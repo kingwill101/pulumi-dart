@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authority_access_url.dart';
 import 'authority_args.dart';
 import 'authority_config.dart';
@@ -2397,15 +2398,19 @@ class Authority extends pulumi.CustomResource {
   /// URLs for accessing content published by this CA, such as the CA certificate and CRLs.
   /// Structure is documented below.
   late final pulumi.Output<List<AuthorityAccessUrl>> accessUrls;
+
   /// The user provided Resource ID for this Certificate Authority.
   late final pulumi.Output<String> certificateAuthorityId;
+
   /// The config used to create a self-signed X.509 certificate or CSR.
   /// Structure is documented below.
   late final pulumi.Output<AuthorityConfig> config;
+
   /// The time at which this CertificateAuthority was created.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine
   /// fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2413,30 +2418,37 @@ class Authority extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the CertificateAuthority.
   /// When the field is set to true or unset in Terraform state, a `pulumi up`
   /// or `terraform destroy` that would delete the CertificateAuthority will fail.
   /// When the field is set to false, deleting the CertificateAuthority is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// Desired state of the CertificateAuthority. Set this field to `STAGED` to create a `STAGED` root CA.
   /// Possible values: ENABLED, DISABLED, STAGED.
   late final pulumi.Output<String?> desiredState;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The name of a Cloud Storage bucket where this CertificateAuthority will publish content,
   /// such as the CA certificate and CRLs. This must be a bucket name, without any prefixes
   /// (such as `gs://`) or suffixes (such as `.googleapis.com`). For example, to use a bucket named
   /// my-bucket, you would simply specify `my-bucket`. If not specified, a managed bucket will be
   /// created.
   late final pulumi.Output<String?> gcsBucket;
+
   /// This field allows the CA to be deleted even if the CA has active certs. Active certs include both unrevoked and unexpired certs.
   /// Use with care. Defaults to `false`.
   late final pulumi.Output<bool?> ignoreActiveCertificatesOnDeletion;
+
   /// Used when issuing certificates for this CertificateAuthority. If this CertificateAuthority
   /// is a self-signed CertificateAuthority, this key is also used to sign the self-signed CA
   /// certificate. Otherwise, it is used to sign a CSR.
   /// Structure is documented below.
   late final pulumi.Output<AuthorityKeySpec> keySpec;
+
   /// Labels with user-defined metadata.
   /// An object containing a list of "key": value pairs. Example: { "name": "wrench", "mass":
   /// "1.3kg", "count": "3" }.
@@ -2444,56 +2456,71 @@ class Authority extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The desired lifetime of the CA certificate. Used to create the "notBeforeTime" and
   /// "notAfterTime" fields inside an X.509 certificate. A duration in seconds with up to nine
   /// fractional digits, terminated by 's'. Example: "3.5s".
   late final pulumi.Output<String?> lifetime;
+
   /// Location of the CertificateAuthority. A full list of valid locations can be found by
   /// running `gcloud privateca locations list`.
   late final pulumi.Output<String> location;
+
   /// The resource name for this CertificateAuthority in the format
   /// projects/*/locations/*/certificateAuthorities/*.
   late final pulumi.Output<String> name;
+
   /// The signed CA certificate issued from the subordinated CA's CSR. This is needed when activating the subordiante CA with a third party issuer.
   late final pulumi.Output<String?> pemCaCertificate;
+
   /// This CertificateAuthority's certificate chain, including the current
   /// CertificateAuthority's certificate. Ordered such that the root issuer is the final
   /// element (consistent with RFC 5246). For a self-signed CA, this will only list the current
   /// CertificateAuthority's certificate.
   late final pulumi.Output<List<String>> pemCaCertificates;
+
   /// The name of the CaPool this Certificate Authority belongs to.
   late final pulumi.Output<String> pool;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// If this flag is set, the Certificate Authority will be deleted as soon as
   /// possible without a 30-day grace period where undeletion would have been
   /// allowed. If you proceed, there will be no way to recover this CA.
   /// Use with care. Defaults to `false`.
   late final pulumi.Output<bool?> skipGracePeriod;
+
   /// The State for this CertificateAuthority.
   late final pulumi.Output<String> state;
+
   /// If this is a subordinate CertificateAuthority, this field will be set
   /// with the subordinate configuration, which describes its issuers.
   /// Structure is documented below.
   late final pulumi.Output<AuthoritySubordinateConfig?> subordinateConfig;
+
   /// The Type of this CertificateAuthority.
   /// &gt; **Note:** For `SUBORDINATE` Certificate Authorities, they need to
   /// be activated before they can issue certificates.
   /// Default value is `SELF_SIGNED`.
   /// Possible values are: `SELF_SIGNED`, `SUBORDINATE`.
   late final pulumi.Output<String?> type;
+
   /// The time at which this CertificateAuthority was updated.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine
   /// fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
+
   /// Custom URLs for accessing content published by this CA, such as the CA certificate and CRLs,
   /// that can be specified by users.
   /// Structure is documented below.
-  late final pulumi.Output<AuthorityUserDefinedAccessUrls?> userDefinedAccessUrls;
+  late final pulumi.Output<AuthorityUserDefinedAccessUrls?>
+  userDefinedAccessUrls;
 
   /// Creates a new [Authority].
   /// [name] The Pulumi resource name.
@@ -2504,38 +2531,90 @@ class Authority extends pulumi.CustomResource {
     AuthorityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:certificateauthority/authority:Authority',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    accessUrls = registerOutput<List<AuthorityAccessUrl>>('accessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorityAccessUrl>(guardedValue, (value) => AuthorityAccessUrl.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:certificateauthority/authority:Authority',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    accessUrls = registerOutput<List<AuthorityAccessUrl>>(
+      'accessUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AuthorityAccessUrl.fromMap),
+      ),
+    );
     certificateAuthorityId = registerOutput<String>('certificateAuthorityId');
-    config = registerOutput<AuthorityConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AuthorityConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     desiredState = registerOutput<String?>('desiredState');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     gcsBucket = registerOutput<String?>('gcsBucket');
-    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>('ignoreActiveCertificatesOnDeletion');
-    keySpec = registerOutput<AuthorityKeySpec>('keySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityKeySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>(
+      'ignoreActiveCertificatesOnDeletion',
+    );
+    keySpec = registerOutput<AuthorityKeySpec>(
+      'keySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityKeySpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pemCaCertificate = registerOutput<String?>('pemCaCertificate');
-    pemCaCertificates = registerOutput<List<String>>('pemCaCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCaCertificates = registerOutput<List<String>>(
+      'pemCaCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipGracePeriod = registerOutput<bool?>('skipGracePeriod');
     state = registerOutput<String>('state');
-    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>('subordinateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthoritySubordinateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>(
+      'subordinateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthoritySubordinateConfig.fromMap),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
-    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>('userDefinedAccessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityUserDefinedAccessUrls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>(
+      'userDefinedAccessUrls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AuthorityUserDefinedAccessUrls.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Authority] resource's state with the given [name] and [id].
@@ -2557,37 +2636,89 @@ class Authority extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:certificateauthority/authority:Authority',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessUrls = registerOutput<List<AuthorityAccessUrl>>('accessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorityAccessUrl>(guardedValue, (value) => AuthorityAccessUrl.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:certificateauthority/authority:Authority',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessUrls = registerOutput<List<AuthorityAccessUrl>>(
+      'accessUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AuthorityAccessUrl.fromMap),
+      ),
+    );
     certificateAuthorityId = registerOutput<String>('certificateAuthorityId');
-    config = registerOutput<AuthorityConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AuthorityConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     desiredState = registerOutput<String?>('desiredState');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     gcsBucket = registerOutput<String?>('gcsBucket');
-    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>('ignoreActiveCertificatesOnDeletion');
-    keySpec = registerOutput<AuthorityKeySpec>('keySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityKeySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>(
+      'ignoreActiveCertificatesOnDeletion',
+    );
+    keySpec = registerOutput<AuthorityKeySpec>(
+      'keySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityKeySpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pemCaCertificate = registerOutput<String?>('pemCaCertificate');
-    pemCaCertificates = registerOutput<List<String>>('pemCaCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCaCertificates = registerOutput<List<String>>(
+      'pemCaCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipGracePeriod = registerOutput<bool?>('skipGracePeriod');
     this.state = registerOutput<String>('state');
-    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>('subordinateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthoritySubordinateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>(
+      'subordinateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthoritySubordinateConfig.fromMap),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
-    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>('userDefinedAccessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityUserDefinedAccessUrls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>(
+      'userDefinedAccessUrls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AuthorityUserDefinedAccessUrls.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Authority] resource.
@@ -2597,34 +2728,86 @@ class Authority extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    accessUrls = registerOutput<List<AuthorityAccessUrl>>('accessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorityAccessUrl>(guardedValue, (value) => AuthorityAccessUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    accessUrls = registerOutput<List<AuthorityAccessUrl>>(
+      'accessUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AuthorityAccessUrl.fromMap),
+      ),
+    );
     certificateAuthorityId = registerOutput<String>('certificateAuthorityId');
-    config = registerOutput<AuthorityConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AuthorityConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     desiredState = registerOutput<String?>('desiredState');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     gcsBucket = registerOutput<String?>('gcsBucket');
-    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>('ignoreActiveCertificatesOnDeletion');
-    keySpec = registerOutput<AuthorityKeySpec>('keySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityKeySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoreActiveCertificatesOnDeletion = registerOutput<bool?>(
+      'ignoreActiveCertificatesOnDeletion',
+    );
+    keySpec = registerOutput<AuthorityKeySpec>(
+      'keySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorityKeySpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pemCaCertificate = registerOutput<String?>('pemCaCertificate');
-    pemCaCertificates = registerOutput<List<String>>('pemCaCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCaCertificates = registerOutput<List<String>>(
+      'pemCaCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipGracePeriod = registerOutput<bool?>('skipGracePeriod');
     state = registerOutput<String>('state');
-    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>('subordinateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthoritySubordinateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subordinateConfig = registerOutput<AuthoritySubordinateConfig?>(
+      'subordinateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthoritySubordinateConfig.fromMap),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
-    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>('userDefinedAccessUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorityUserDefinedAccessUrls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userDefinedAccessUrls = registerOutput<AuthorityUserDefinedAccessUrls?>(
+      'userDefinedAccessUrls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AuthorityUserDefinedAccessUrls.fromMap,
+      ),
+    );
   }
 }

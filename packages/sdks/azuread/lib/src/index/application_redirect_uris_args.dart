@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationRedirectUris.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_redirect_uris_application_redirect_uris_args_doc}
-class ApplicationRedirectUrisArgs {
+class const ApplicationRedirectUrisArgs({
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// A set of redirect URIs to assign to the application.
-  final pulumi.Input<List<String>> redirectUris;
+  required final pulumi.Input<List<String>> redirectUris,
+
   /// The type of redirect URIs to manage. Must be one of: `PublicClient`, `SPA`, or `Web`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ApplicationRedirectUrisArgs].
-  /// [applicationId] The resource ID of the application registration. Changing this forces a new resource to be created.
-  /// [redirectUris] A set of redirect URIs to assign to the application.
-  /// [type] The type of redirect URIs to manage. Must be one of: `PublicClient`, `SPA`, or `Web`. Changing this forces a new resource to be created.
-  const ApplicationRedirectUrisArgs({
-    required this.applicationId,
-    required this.redirectUris,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -32,11 +24,17 @@ class ApplicationRedirectUrisArgs {
     };
   }
 
-  factory ApplicationRedirectUrisArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationRedirectUrisArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      redirectUris: pulumi.Input.fromValue((map['redirectUris'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      redirectUris: pulumi.decodeInput(
+        map['redirectUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Helm artifact profile.
-class HelmArtifactProfileResponse {
+class const HelmArtifactProfileResponse({
   /// Helm package name.
-  final pulumi.Input<String?>? helmPackageName;
+  final pulumi.Input<String?>? helmPackageName,
+
   /// Helm package version range.
-  final pulumi.Input<String?>? helmPackageVersionRange;
+  final pulumi.Input<String?>? helmPackageVersionRange,
+
   /// The image pull secrets values path list.
-  final pulumi.Input<List<String>?>? imagePullSecretsValuesPaths;
+  final pulumi.Input<List<String>?>? imagePullSecretsValuesPaths,
+
   /// The registry values path list.
-  final pulumi.Input<List<String>?>? registryValuesPaths;
-
-  /// Creates a new [HelmArtifactProfileResponse].
-  /// [helmPackageName] Helm package name.
-  /// [helmPackageVersionRange] Helm package version range.
-  /// [imagePullSecretsValuesPaths] The image pull secrets values path list.
-  /// [registryValuesPaths] The registry values path list.
-  const HelmArtifactProfileResponse({
-    this.helmPackageName,
-    this.helmPackageVersionRange,
-    this.imagePullSecretsValuesPaths,
-    this.registryValuesPaths,
-  });
-
+  final pulumi.Input<List<String>?>? registryValuesPaths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'helmPackageName': ?helmPackageName,
@@ -34,12 +25,24 @@ class HelmArtifactProfileResponse {
     };
   }
 
-  factory HelmArtifactProfileResponse.fromMap(Map<String, dynamic> map) {
-    return HelmArtifactProfileResponse(
-      helmPackageName: (() { final guardedValue = map['helmPackageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      helmPackageVersionRange: (() { final guardedValue = map['helmPackageVersionRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imagePullSecretsValuesPaths: (() { final guardedValue = map['imagePullSecretsValuesPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      registryValuesPaths: (() { final guardedValue = map['registryValuesPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      helmPackageName: pulumi.decodeOptionalInput(
+        map['helmPackageName'],
+        pulumi.decodeString,
+      ),
+      helmPackageVersionRange: pulumi.decodeOptionalInput(
+        map['helmPackageVersionRange'],
+        pulumi.decodeString,
+      ),
+      imagePullSecretsValuesPaths: pulumi.decodeOptionalInput(
+        map['imagePullSecretsValuesPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      registryValuesPaths: pulumi.decodeOptionalInput(
+        map['registryValuesPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

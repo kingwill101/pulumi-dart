@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'plan_args.dart';
 import 'plan_associated_alarm.dart';
 import 'plan_report_configuration.dart';
@@ -1722,35 +1723,50 @@ import 'plan_workflow.dart';
 class Plan extends pulumi.CustomResource {
   /// ARN of the plan.
   late final pulumi.Output<String> arn;
+
   /// CloudWatch alarms associated with the plan. See `associatedAlarms` Block for details.
   late final pulumi.Output<List<PlanAssociatedAlarm>?> associatedAlarms;
+
   /// Description of the plan.
   late final pulumi.Output<String?> description;
+
   /// ARN of the IAM role that ARC Region Switch will assume to execute the plan.
   late final pulumi.Output<String> executionRole;
+
   /// Name of the plan. Must be unique within the account.
   late final pulumi.Output<String> name;
+
   /// Primary region for the plan.
   late final pulumi.Output<String?> primaryRegion;
+
   /// Recovery approach for the plan. Valid values: `activeActive`, `activePassive`.
   late final pulumi.Output<String> recoveryApproach;
+
   /// Recovery time objective in minutes.
   late final pulumi.Output<int?> recoveryTimeObjectiveMinutes;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS regions involved in the plan. Must contain at least 2 regions.
   late final pulumi.Output<List<String>> regions;
+
   /// Configuration for automated execution reports. See `reportConfiguration` Block for details.
   late final pulumi.Output<List<PlanReportConfiguration>?> reportConfigurations;
+
   /// Whether to enable service quota checks for the plan.
   late final pulumi.Output<bool> serviceQuotaChecksEnabled;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<PlanTimeouts?> timeouts;
+
   /// Triggers that can initiate the plan execution. See `triggers` Block for details.
   late final pulumi.Output<List<PlanTrigger>?> triggers;
+
   /// Workflows that define the steps to execute. See `workflow` Block for details.
   ///
   /// The following arguments are optional:
@@ -1760,33 +1776,80 @@ class Plan extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Plan]. {@macro pulumi_arcregionswitch_plan_plan_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Plan(
-    String name, {
-    PlanArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:arcregionswitch/plan:Plan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Plan(String name, {PlanArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:arcregionswitch/plan:Plan',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>('associatedAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanAssociatedAlarm>(guardedValue, (value) => PlanAssociatedAlarm.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>(
+      'associatedAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanAssociatedAlarm.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRole = registerOutput<String>('executionRole');
     this.name = registerOutput<String>('name');
     primaryRegion = registerOutput<String?>('primaryRegion');
     recoveryApproach = registerOutput<String>('recoveryApproach');
-    recoveryTimeObjectiveMinutes = registerOutput<int?>('recoveryTimeObjectiveMinutes');
+    recoveryTimeObjectiveMinutes = registerOutput<int?>(
+      'recoveryTimeObjectiveMinutes',
+    );
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    triggers = registerOutput<List<PlanTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanTrigger>(guardedValue, (value) => PlanTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    workflows = registerOutput<List<PlanWorkflow>?>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanWorkflow>(guardedValue, (value) => PlanWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>(
+      'reportConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PlanReportConfiguration.fromMap),
+      ),
+    );
+    serviceQuotaChecksEnabled = registerOutput<bool>(
+      'serviceQuotaChecksEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PlanTimeouts.fromMap),
+    );
+    triggers = registerOutput<List<PlanTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanTrigger.fromMap),
+      ),
+    );
+    workflows = registerOutput<List<PlanWorkflow>?>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanWorkflow.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Plan] resource's state with the given [name] and [id].
@@ -1808,28 +1871,78 @@ class Plan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:arcregionswitch/plan:Plan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:arcregionswitch/plan:Plan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>('associatedAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanAssociatedAlarm>(guardedValue, (value) => PlanAssociatedAlarm.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>(
+      'associatedAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanAssociatedAlarm.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRole = registerOutput<String>('executionRole');
     this.name = registerOutput<String>('name');
     primaryRegion = registerOutput<String?>('primaryRegion');
     recoveryApproach = registerOutput<String>('recoveryApproach');
-    recoveryTimeObjectiveMinutes = registerOutput<int?>('recoveryTimeObjectiveMinutes');
+    recoveryTimeObjectiveMinutes = registerOutput<int?>(
+      'recoveryTimeObjectiveMinutes',
+    );
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    triggers = registerOutput<List<PlanTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanTrigger>(guardedValue, (value) => PlanTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    workflows = registerOutput<List<PlanWorkflow>?>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanWorkflow>(guardedValue, (value) => PlanWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>(
+      'reportConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PlanReportConfiguration.fromMap),
+      ),
+    );
+    serviceQuotaChecksEnabled = registerOutput<bool>(
+      'serviceQuotaChecksEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PlanTimeouts.fromMap),
+    );
+    triggers = registerOutput<List<PlanTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanTrigger.fromMap),
+      ),
+    );
+    workflows = registerOutput<List<PlanWorkflow>?>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanWorkflow.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Plan] resource.
@@ -1842,21 +1955,71 @@ class Plan extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>('associatedAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanAssociatedAlarm>(guardedValue, (value) => PlanAssociatedAlarm.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>(
+      'associatedAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanAssociatedAlarm.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRole = registerOutput<String>('executionRole');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     primaryRegion = registerOutput<String?>('primaryRegion');
     recoveryApproach = registerOutput<String>('recoveryApproach');
-    recoveryTimeObjectiveMinutes = registerOutput<int?>('recoveryTimeObjectiveMinutes');
+    recoveryTimeObjectiveMinutes = registerOutput<int?>(
+      'recoveryTimeObjectiveMinutes',
+    );
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    triggers = registerOutput<List<PlanTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanTrigger>(guardedValue, (value) => PlanTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    workflows = registerOutput<List<PlanWorkflow>?>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanWorkflow>(guardedValue, (value) => PlanWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reportConfigurations = registerOutput<List<PlanReportConfiguration>?>(
+      'reportConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PlanReportConfiguration.fromMap),
+      ),
+    );
+    serviceQuotaChecksEnabled = registerOutput<bool>(
+      'serviceQuotaChecksEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PlanTimeouts.fromMap),
+    );
+    triggers = registerOutput<List<PlanTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanTrigger.fromMap),
+      ),
+    );
+    workflows = registerOutput<List<PlanWorkflow>?>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanWorkflow.fromMap),
+      ),
+    );
   }
 }

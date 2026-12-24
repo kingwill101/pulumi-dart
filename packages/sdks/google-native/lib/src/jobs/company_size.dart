@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The employer's company size.
-enum CompanySize implements pulumi.PulumiEnum<String> {
+enum CompanySize(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   companySizeUnspecified("COMPANY_SIZE_UNSPECIFIED"),
   mini("MINI"),
   small("SMALL"),
@@ -11,16 +12,15 @@ enum CompanySize implements pulumi.PulumiEnum<String> {
   bigger("BIGGER"),
   giant("GIANT");
 
-  const CompanySize(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CompanySize fromValue(String value) {
-    for (final item in CompanySize.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CompanySize value: $value');
-  }
+  static CompanySize fromValue(String value) => switch (value) {
+    "COMPANY_SIZE_UNSPECIFIED" => .companySizeUnspecified,
+    "MINI" => .mini,
+    "SMALL" => .small,
+    "SMEDIUM" => .smedium,
+    "MEDIUM" => .medium,
+    "BIG" => .big,
+    "BIGGER" => .bigger,
+    "GIANT" => .giant,
+    _ => throw ArgumentError('Unknown CompanySize value: $value'),
+  };
 }

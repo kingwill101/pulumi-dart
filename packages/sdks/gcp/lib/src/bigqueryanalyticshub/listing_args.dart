@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listing_bigquery_dataset.dart';
 import 'listing_data_provider.dart';
 import 'listing_publisher.dart';
@@ -11,115 +12,97 @@ import 'listing_restricted_export_config.dart';
 /// The set of arguments for Listing.
 /// {@endtemplate}
 /// {@macro pulumi_bigqueryanalyticshub_listing_listing_args_doc}
-class ListingArgs {
+class const ListingArgs({
   /// If true, the listing is only available to get the resource metadata. Listing is non subscribable.
-  final pulumi.Input<bool?>? allowOnlyMetadataSharing;
+  final pulumi.Input<bool?>? allowOnlyMetadataSharing,
+
   /// Shared dataset i.e. BigQuery dataset source.
   /// Structure is documented below.
-  final pulumi.Input<ListingBigqueryDataset?>? bigqueryDataset;
+  final pulumi.Input<ListingBigqueryDataset?>? bigqueryDataset,
+
   /// Categories of the listing. Up to two categories are allowed.
-  final pulumi.Input<List<String>?>? categories;
+  final pulumi.Input<List<String>?>? categories,
+
   /// The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
-  final pulumi.Input<String> dataExchangeId;
+  required final pulumi.Input<String> dataExchangeId,
+
   /// Details of the data provider who owns the source data.
   /// Structure is documented below.
-  final pulumi.Input<ListingDataProvider?>? dataProvider;
+  final pulumi.Input<ListingDataProvider?>? dataProvider,
+
   /// If the listing is commercial then this field must be set to true, otherwise a failure is thrown. This acts as a safety guard to avoid deleting commercial listings accidentally.
-  final pulumi.Input<bool?>? deleteCommercial;
+  final pulumi.Input<bool?>? deleteCommercial,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF).
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the type of discovery on the discovery page. Cannot be set for a restricted listing. Note that this does not control the visibility of the exchange/listing which is defined by IAM permission.
   /// Possible values are: `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`.
-  final pulumi.Input<String?>? discoveryType;
+  final pulumi.Input<String?>? discoveryType,
+
   /// Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Documentation describing the listing.
-  final pulumi.Input<String?>? documentation;
+  final pulumi.Input<String?>? documentation,
+
   /// Base64 encoded image representing the listing.
-  final pulumi.Input<String?>? icon;
+  final pulumi.Input<String?>? icon,
+
   /// The ID of the listing. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
-  final pulumi.Input<String> listingId;
+  required final pulumi.Input<String> listingId,
+
   /// The name of the location this data exchange listing.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// If true, subscriber email logging is enabled and all queries on the linked dataset will log the email address of the querying user. Once enabled, this setting cannot be turned off.
-  final pulumi.Input<bool?>? logLinkedDatasetQueryUserEmail;
+  final pulumi.Input<bool?>? logLinkedDatasetQueryUserEmail,
+
   /// Email or URL of the primary point of contact of the listing.
-  final pulumi.Input<String?>? primaryContact;
+  final pulumi.Input<String?>? primaryContact,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Details of the publisher who owns the listing and who can share the source data.
   /// Structure is documented below.
-  final pulumi.Input<ListingPublisher?>? publisher;
+  final pulumi.Input<ListingPublisher?>? publisher,
+
   /// Pub/Sub topic source.
   /// Structure is documented below.
-  final pulumi.Input<ListingPubsubTopic?>? pubsubTopic;
+  final pulumi.Input<ListingPubsubTopic?>? pubsubTopic,
+
   /// Email or URL of the request access of the listing. Subscribers can use this reference to request access.
-  final pulumi.Input<String?>? requestAccess;
+  final pulumi.Input<String?>? requestAccess,
+
   /// If set, restricted export configuration will be propagated and enforced on the linked dataset.
   /// Structure is documented below.
-  final pulumi.Input<ListingRestrictedExportConfig?>? restrictedExportConfig;
-
-  /// Creates a new [ListingArgs].
-  /// [allowOnlyMetadataSharing] If true, the listing is only available to get the resource metadata. Listing is non subscribable.
-  /// [bigqueryDataset] Shared dataset i.e. BigQuery dataset source.
-  /// [categories] Categories of the listing. Up to two categories are allowed.
-  /// [dataExchangeId] The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
-  /// [dataProvider] Details of the data provider who owns the source data.
-  /// [deleteCommercial] If the listing is commercial then this field must be set to true, otherwise a failure is thrown. This acts as a safety guard to avoid deleting commercial listings accidentally.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF).
-  /// [discoveryType] Specifies the type of discovery on the discovery page. Cannot be set for a restricted listing. Note that this does not control the visibility of the exchange/listing which is defined by IAM permission.
-  /// [displayName] Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces.
-  /// [documentation] Documentation describing the listing.
-  /// [icon] Base64 encoded image representing the listing.
-  /// [listingId] The ID of the listing. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
-  /// [location] The name of the location this data exchange listing.
-  /// [logLinkedDatasetQueryUserEmail] If true, subscriber email logging is enabled and all queries on the linked dataset will log the email address of the querying user. Once enabled, this setting cannot be turned off.
-  /// [primaryContact] Email or URL of the primary point of contact of the listing.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [publisher] Details of the publisher who owns the listing and who can share the source data.
-  /// [pubsubTopic] Pub/Sub topic source.
-  /// [requestAccess] Email or URL of the request access of the listing. Subscribers can use this reference to request access.
-  /// [restrictedExportConfig] If set, restricted export configuration will be propagated and enforced on the linked dataset.
-  const ListingArgs({
-    this.allowOnlyMetadataSharing,
-    this.bigqueryDataset,
-    this.categories,
-    required this.dataExchangeId,
-    this.dataProvider,
-    this.deleteCommercial,
-    this.deletionPolicy,
-    this.description,
-    this.discoveryType,
-    required this.displayName,
-    this.documentation,
-    this.icon,
-    required this.listingId,
-    required this.location,
-    this.logLinkedDatasetQueryUserEmail,
-    this.primaryContact,
-    this.project,
-    this.publisher,
-    this.pubsubTopic,
-    this.requestAccess,
-    this.restrictedExportConfig,
-  });
-
+  final pulumi.Input<ListingRestrictedExportConfig?>? restrictedExportConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowOnlyMetadataSharing': ?allowOnlyMetadataSharing,
-      'bigqueryDataset': ?pulumi.Input.mapOptionalInputValue<ListingBigqueryDataset, Map<String, dynamic>>(bigqueryDataset, (value) => value.toMap()),
+      'bigqueryDataset':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingBigqueryDataset,
+            Map<String, dynamic>
+          >(bigqueryDataset, (value) => value.toMap()),
       'categories': ?categories,
       'dataExchangeId': dataExchangeId,
-      'dataProvider': ?pulumi.Input.mapOptionalInputValue<ListingDataProvider, Map<String, dynamic>>(dataProvider, (value) => value.toMap()),
+      'dataProvider':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingDataProvider,
+            Map<String, dynamic>
+          >(dataProvider, (value) => value.toMap()),
       'deleteCommercial': ?deleteCommercial,
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
@@ -132,36 +115,96 @@ class ListingArgs {
       'logLinkedDatasetQueryUserEmail': ?logLinkedDatasetQueryUserEmail,
       'primaryContact': ?primaryContact,
       'project': ?project,
-      'publisher': ?pulumi.Input.mapOptionalInputValue<ListingPublisher, Map<String, dynamic>>(publisher, (value) => value.toMap()),
-      'pubsubTopic': ?pulumi.Input.mapOptionalInputValue<ListingPubsubTopic, Map<String, dynamic>>(pubsubTopic, (value) => value.toMap()),
+      'publisher':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingPublisher,
+            Map<String, dynamic>
+          >(publisher, (value) => value.toMap()),
+      'pubsubTopic':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingPubsubTopic,
+            Map<String, dynamic>
+          >(pubsubTopic, (value) => value.toMap()),
       'requestAccess': ?requestAccess,
-      'restrictedExportConfig': ?pulumi.Input.mapOptionalInputValue<ListingRestrictedExportConfig, Map<String, dynamic>>(restrictedExportConfig, (value) => value.toMap()),
+      'restrictedExportConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingRestrictedExportConfig,
+            Map<String, dynamic>
+          >(restrictedExportConfig, (value) => value.toMap()),
     };
   }
 
-  factory ListingArgs.fromMap(Map<String, dynamic> map) {
-    return ListingArgs(
-      allowOnlyMetadataSharing: (() { final guardedValue = map['allowOnlyMetadataSharing']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      bigqueryDataset: (() { final guardedValue = map['bigqueryDataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingBigqueryDataset.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      categories: (() { final guardedValue = map['categories']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      dataExchangeId: pulumi.Input.fromValue(map['dataExchangeId'] as String),
-      dataProvider: (() { final guardedValue = map['dataProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingDataProvider.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deleteCommercial: (() { final guardedValue = map['deleteCommercial']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      discoveryType: (() { final guardedValue = map['discoveryType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      documentation: (() { final guardedValue = map['documentation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      icon: (() { final guardedValue = map['icon']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      listingId: pulumi.Input.fromValue(map['listingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      logLinkedDatasetQueryUserEmail: (() { final guardedValue = map['logLinkedDatasetQueryUserEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      primaryContact: (() { final guardedValue = map['primaryContact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingPublisher.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pubsubTopic: (() { final guardedValue = map['pubsubTopic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingPubsubTopic.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      requestAccess: (() { final guardedValue = map['requestAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restrictedExportConfig: (() { final guardedValue = map['restrictedExportConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingRestrictedExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowOnlyMetadataSharing: pulumi.decodeOptionalInput(
+        map['allowOnlyMetadataSharing'],
+        pulumi.decodeBool,
+      ),
+      bigqueryDataset: pulumi.decodeOptionalObjectInput(
+        map['bigqueryDataset'],
+        ListingBigqueryDataset.fromMap,
+      ),
+      categories: pulumi.decodeOptionalInput(
+        map['categories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dataExchangeId: pulumi.decodeInput(
+        map['dataExchangeId'],
+        pulumi.decodeString,
+      ),
+      dataProvider: pulumi.decodeOptionalObjectInput(
+        map['dataProvider'],
+        ListingDataProvider.fromMap,
+      ),
+      deleteCommercial: pulumi.decodeOptionalInput(
+        map['deleteCommercial'],
+        pulumi.decodeBool,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      discoveryType: pulumi.decodeOptionalInput(
+        map['discoveryType'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      documentation: pulumi.decodeOptionalInput(
+        map['documentation'],
+        pulumi.decodeString,
+      ),
+      icon: pulumi.decodeOptionalInput(map['icon'], pulumi.decodeString),
+      listingId: pulumi.decodeInput(map['listingId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      logLinkedDatasetQueryUserEmail: pulumi.decodeOptionalInput(
+        map['logLinkedDatasetQueryUserEmail'],
+        pulumi.decodeBool,
+      ),
+      primaryContact: pulumi.decodeOptionalInput(
+        map['primaryContact'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      publisher: pulumi.decodeOptionalObjectInput(
+        map['publisher'],
+        ListingPublisher.fromMap,
+      ),
+      pubsubTopic: pulumi.decodeOptionalObjectInput(
+        map['pubsubTopic'],
+        ListingPubsubTopic.fromMap,
+      ),
+      requestAccess: pulumi.decodeOptionalInput(
+        map['requestAccess'],
+        pulumi.decodeString,
+      ),
+      restrictedExportConfig: pulumi.decodeOptionalObjectInput(
+        map['restrictedExportConfig'],
+        ListingRestrictedExportConfig.fromMap,
+      ),
     );
   }
 }

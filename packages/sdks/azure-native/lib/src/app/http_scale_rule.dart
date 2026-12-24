@@ -1,40 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scale_rule_auth.dart';
 
 /// Container App container Http scaling rule.
-class HttpScaleRule {
+class const HttpScaleRule({
   /// Authentication secrets for the custom scale rule.
-  final pulumi.Input<List<ScaleRuleAuth>?>? auth;
+  final pulumi.Input<List<ScaleRuleAuth>?>? auth,
+
   /// The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity.
-  final pulumi.Input<String?>? identity;
+  final pulumi.Input<String?>? identity,
+
   /// Metadata properties to describe http scale rule.
-  final pulumi.Input<Map<String, String>?>? metadata;
-
-  /// Creates a new [HttpScaleRule].
-  /// [auth] Authentication secrets for the custom scale rule.
-  /// [identity] The resource ID of a user-assigned managed identity that is assigned to the Container App, or 'system' for system-assigned identity.
-  /// [metadata] Metadata properties to describe http scale rule.
-  const HttpScaleRule({
-    this.auth,
-    this.identity,
-    this.metadata,
-  });
-
+  final pulumi.Input<Map<String, String>?>? metadata,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'auth': ?pulumi.Input.mapOptionalInputValue<List<ScaleRuleAuth>, List<Map<String, dynamic>>>(auth, (value) => pulumi.Input.encodeList<ScaleRuleAuth, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'auth':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ScaleRuleAuth>,
+            List<Map<String, dynamic>>
+          >(
+            auth,
+            (value) =>
+                pulumi.Input.encodeList<ScaleRuleAuth, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'identity': ?identity,
       'metadata': ?metadata,
     };
   }
 
-  factory HttpScaleRule.fromMap(Map<String, dynamic> map) {
-    return HttpScaleRule(
-      auth: (() { final guardedValue = map['auth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ScaleRuleAuth>(guardedValue, (value) => ScaleRuleAuth.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auth: pulumi.decodeOptionalInput(
+        map['auth'],
+        (value) => pulumi.decodeObjectList(value, ScaleRuleAuth.fromMap),
+      ),
+      identity: pulumi.decodeOptionalInput(
+        map['identity'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

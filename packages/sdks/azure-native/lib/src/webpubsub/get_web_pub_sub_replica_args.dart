@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebPubSubReplica.
 /// {@endtemplate}
 /// {@macro pulumi_webpubsub_get_web_pub_sub_replica_args_doc}
-class GetWebPubSubReplicaArgs {
+class const GetWebPubSubReplicaArgs({
   /// The name of the replica.
-  final pulumi.Input<String> replicaName;
+  required final pulumi.Input<String> replicaName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetWebPubSubReplicaArgs].
-  /// [replicaName] The name of the replica.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the resource.
-  const GetWebPubSubReplicaArgs({
-    required this.replicaName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'replicaName': replicaName,
@@ -32,11 +24,17 @@ class GetWebPubSubReplicaArgs {
     };
   }
 
-  factory GetWebPubSubReplicaArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebPubSubReplicaArgs(
-      replicaName: pulumi.Input.fromValue(map['replicaName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replicaName: pulumi.decodeInput(map['replicaName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

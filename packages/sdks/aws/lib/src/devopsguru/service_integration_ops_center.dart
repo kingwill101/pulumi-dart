@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceIntegrationOpsCenter {
+class const ServiceIntegrationOpsCenter({
   /// Specifies if DevOps Guru is enabled to create an AWS Systems Manager OpsItem for each created insight. Valid values are `DISABLED` and `ENABLED`.
-  final pulumi.Input<String?>? optInStatus;
-
-  /// Creates a new [ServiceIntegrationOpsCenter].
-  /// [optInStatus] Specifies if DevOps Guru is enabled to create an AWS Systems Manager OpsItem for each created insight. Valid values are `DISABLED` and `ENABLED`.
-  const ServiceIntegrationOpsCenter({
-    this.optInStatus,
-  });
-
+  final pulumi.Input<String?>? optInStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'optInStatus': ?optInStatus,
-    };
+    return <String, dynamic>{'optInStatus': ?optInStatus};
   }
 
-  factory ServiceIntegrationOpsCenter.fromMap(Map<String, dynamic> map) {
-    return ServiceIntegrationOpsCenter(
-      optInStatus: (() { final guardedValue = map['optInStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optInStatus: pulumi.decodeOptionalInput(
+        map['optInStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

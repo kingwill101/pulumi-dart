@@ -1,20 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Kernel Type of the notebook.
-enum GoogleCloudDataplexV1ContentNotebookKernelType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDataplexV1ContentNotebookKernelType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   kernelTypeUnspecified("KERNEL_TYPE_UNSPECIFIED"),
   python3("PYTHON3");
 
-  const GoogleCloudDataplexV1ContentNotebookKernelType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDataplexV1ContentNotebookKernelType fromValue(String value) {
-    for (final item in GoogleCloudDataplexV1ContentNotebookKernelType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDataplexV1ContentNotebookKernelType value: $value');
-  }
+  static GoogleCloudDataplexV1ContentNotebookKernelType fromValue(
+    String value,
+  ) => switch (value) {
+    "KERNEL_TYPE_UNSPECIFIED" => .kernelTypeUnspecified,
+    "PYTHON3" => .python3,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDataplexV1ContentNotebookKernelType value: $value',
+    ),
+  };
 }

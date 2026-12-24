@@ -6,38 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EventHubNamespaceAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_event_hub_namespace_authorization_rule_event_hub_namespace_authorization_rule_args_doc}
-class EventHubNamespaceAuthorizationRuleArgs {
+class const EventHubNamespaceAuthorizationRuleArgs({
   /// Grants listen access to this this Authorization Rule. Defaults to `false`.
-  final pulumi.Input<bool?>? listen;
+  final pulumi.Input<bool?>? listen,
+
   /// Grants manage access to this this Authorization Rule. When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
-  final pulumi.Input<bool?>? manage;
+  final pulumi.Input<bool?>? manage,
+
   /// Specifies the name of the Authorization Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the name of the EventHub Namespace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group in which the EventHub Namespace exists. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one of the 3 permissions below needs to be set.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Grants send access to this this Authorization Rule. Defaults to `false`.
-  final pulumi.Input<bool?>? send;
-
-  /// Creates a new [EventHubNamespaceAuthorizationRuleArgs].
-  /// [listen] Grants listen access to this this Authorization Rule. Defaults to `false`.
-  /// [manage] Grants manage access to this this Authorization Rule. When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
-  /// [name] Specifies the name of the Authorization Rule. Changing this forces a new resource to be created.
-  /// [namespaceName] Specifies the name of the EventHub Namespace. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which the EventHub Namespace exists. Changing this forces a new resource to be created.
-  /// [send] Grants send access to this this Authorization Rule. Defaults to `false`.
-  const EventHubNamespaceAuthorizationRuleArgs({
-    this.listen,
-    this.manage,
-    this.name,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    this.send,
-  });
-
+  final pulumi.Input<bool?>? send,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'listen': ?listen,
@@ -49,14 +38,20 @@ class EventHubNamespaceAuthorizationRuleArgs {
     };
   }
 
-  factory EventHubNamespaceAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return EventHubNamespaceAuthorizationRuleArgs(
-      listen: (() { final guardedValue = map['listen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      manage: (() { final guardedValue = map['manage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      send: (() { final guardedValue = map['send']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      listen: pulumi.decodeOptionalInput(map['listen'], pulumi.decodeBool),
+      manage: pulumi.decodeOptionalInput(map['manage'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      send: pulumi.decodeOptionalInput(map['send'], pulumi.decodeBool),
     );
   }
 }

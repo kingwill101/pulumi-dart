@@ -1,39 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invocation_logging_configuration_logging_config_cloudwatch_config_large_data_delivery_s3_config.dart';
 
-class InvocationLoggingConfigurationLoggingConfigCloudwatchConfig {
+class const InvocationLoggingConfigurationLoggingConfigCloudwatchConfig({
   /// S3 configuration for delivering a large amount of data. See `largeDataDeliveryS3Config` Block for details.
-  final pulumi.Input<InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config?>? largeDataDeliveryS3Config;
+  final pulumi.Input<
+    InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config?
+  >?
+  largeDataDeliveryS3Config,
+
   /// Log group name.
-  final pulumi.Input<String> logGroupName;
+  required final pulumi.Input<String> logGroupName,
+
   /// Role ARN.
-  final pulumi.Input<String> roleArn;
-
-  /// Creates a new [InvocationLoggingConfigurationLoggingConfigCloudwatchConfig].
-  /// [largeDataDeliveryS3Config] S3 configuration for delivering a large amount of data. See `largeDataDeliveryS3Config` Block for details.
-  /// [logGroupName] Log group name.
-  /// [roleArn] Role ARN.
-  const InvocationLoggingConfigurationLoggingConfigCloudwatchConfig({
-    this.largeDataDeliveryS3Config,
-    required this.logGroupName,
-    required this.roleArn,
-  });
-
+  required final pulumi.Input<String> roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'largeDataDeliveryS3Config': ?pulumi.Input.mapOptionalInputValue<InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config, Map<String, dynamic>>(largeDataDeliveryS3Config, (value) => value.toMap()),
+      'largeDataDeliveryS3Config':
+          ?pulumi.Input.mapOptionalInputValue<
+            InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config,
+            Map<String, dynamic>
+          >(largeDataDeliveryS3Config, (value) => value.toMap()),
       'logGroupName': logGroupName,
       'roleArn': roleArn,
     };
   }
 
-  factory InvocationLoggingConfigurationLoggingConfigCloudwatchConfig.fromMap(Map<String, dynamic> map) {
-    return InvocationLoggingConfigurationLoggingConfigCloudwatchConfig(
-      largeDataDeliveryS3Config: (() { final guardedValue = map['largeDataDeliveryS3Config']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logGroupName: pulumi.Input.fromValue(map['logGroupName'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      largeDataDeliveryS3Config: pulumi.decodeOptionalObjectInput(
+        map['largeDataDeliveryS3Config'],
+        InvocationLoggingConfigurationLoggingConfigCloudwatchConfigLargeDataDeliveryS3Config
+            .fromMap,
+      ),
+      logGroupName: pulumi.decodeInput(
+        map['logGroupName'],
+        pulumi.decodeString,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

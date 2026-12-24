@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ComputeEnvironmentComputeResourcesLaunchTemplate {
+class const ComputeEnvironmentComputeResourcesLaunchTemplate({
   /// ID of the launch template. You must specify either the launch template ID or launch template name in the request, but not both.
-  final pulumi.Input<String?>? launchTemplateId;
+  final pulumi.Input<String?>? launchTemplateId,
+
   /// Name of the launch template.
-  final pulumi.Input<String?>? launchTemplateName;
+  final pulumi.Input<String?>? launchTemplateName,
+
   /// Version number of the launch template. Default: The default version of the launch template.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [ComputeEnvironmentComputeResourcesLaunchTemplate].
-  /// [launchTemplateId] ID of the launch template. You must specify either the launch template ID or launch template name in the request, but not both.
-  /// [launchTemplateName] Name of the launch template.
-  /// [version] Version number of the launch template. Default: The default version of the launch template.
-  const ComputeEnvironmentComputeResourcesLaunchTemplate({
-    this.launchTemplateId,
-    this.launchTemplateName,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'launchTemplateId': ?launchTemplateId,
@@ -28,11 +20,17 @@ class ComputeEnvironmentComputeResourcesLaunchTemplate {
     };
   }
 
-  factory ComputeEnvironmentComputeResourcesLaunchTemplate.fromMap(Map<String, dynamic> map) {
-    return ComputeEnvironmentComputeResourcesLaunchTemplate(
-      launchTemplateId: (() { final guardedValue = map['launchTemplateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      launchTemplateName: (() { final guardedValue = map['launchTemplateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      launchTemplateId: pulumi.decodeOptionalInput(
+        map['launchTemplateId'],
+        pulumi.decodeString,
+      ),
+      launchTemplateName: pulumi.decodeOptionalInput(
+        map['launchTemplateName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

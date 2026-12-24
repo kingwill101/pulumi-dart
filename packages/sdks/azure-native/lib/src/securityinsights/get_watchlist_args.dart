@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWatchlist.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_watchlist_args_doc}
-class GetWatchlistArgs {
+class const GetWatchlistArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The watchlist alias
-  final pulumi.Input<String> watchlistAlias;
+  required final pulumi.Input<String> watchlistAlias,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetWatchlistArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [watchlistAlias] The watchlist alias
-  /// [workspaceName] The name of the workspace.
-  const GetWatchlistArgs({
-    required this.resourceGroupName,
-    required this.watchlistAlias,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetWatchlistArgs {
     };
   }
 
-  factory GetWatchlistArgs.fromMap(Map<String, dynamic> map) {
-    return GetWatchlistArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      watchlistAlias: pulumi.Input.fromValue(map['watchlistAlias'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      watchlistAlias: pulumi.decodeInput(
+        map['watchlistAlias'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

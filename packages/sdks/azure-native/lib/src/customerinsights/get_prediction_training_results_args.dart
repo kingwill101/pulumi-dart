@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPredictionTrainingResults.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_prediction_training_results_args_doc}
-class GetPredictionTrainingResultsArgs {
+class const GetPredictionTrainingResultsArgs({
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// The name of the Prediction.
-  final pulumi.Input<String> predictionName;
+  required final pulumi.Input<String> predictionName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPredictionTrainingResultsArgs].
-  /// [hubName] The name of the hub.
-  /// [predictionName] The name of the Prediction.
-  /// [resourceGroupName] The name of the resource group.
-  const GetPredictionTrainingResultsArgs({
-    required this.hubName,
-    required this.predictionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubName': hubName,
@@ -32,11 +24,17 @@ class GetPredictionTrainingResultsArgs {
     };
   }
 
-  factory GetPredictionTrainingResultsArgs.fromMap(Map<String, dynamic> map) {
-    return GetPredictionTrainingResultsArgs(
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      predictionName: pulumi.Input.fromValue(map['predictionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      predictionName: pulumi.decodeInput(
+        map['predictionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

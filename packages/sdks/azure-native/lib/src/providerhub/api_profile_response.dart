@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiProfileResponse {
+class const ApiProfileResponse({
   /// Api version.
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Profile version.
-  final pulumi.Input<String?>? profileVersion;
-
-  /// Creates a new [ApiProfileResponse].
-  /// [apiVersion] Api version.
-  /// [profileVersion] Profile version.
-  const ApiProfileResponse({
-    this.apiVersion,
-    this.profileVersion,
-  });
-
+  final pulumi.Input<String?>? profileVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
@@ -23,10 +16,16 @@ class ApiProfileResponse {
     };
   }
 
-  factory ApiProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ApiProfileResponse(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profileVersion: (() { final guardedValue = map['profileVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      profileVersion: pulumi.decodeOptionalInput(
+        map['profileVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

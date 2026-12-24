@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleDeploymentScheduleCustomizations {
+class const RuleDeploymentScheduleCustomizations({
   /// Indicates whether to add additional delays and runs to rules to ensure
   /// enrichment completeness, with the trade-off of more late-arriving detections.
-  final pulumi.Input<bool?>? ensureEnrichmentCompleteness;
+  final pulumi.Input<bool?>? ensureEnrichmentCompleteness,
+
   /// Delay the first rule execution run to account for late-arriving data.
-  final pulumi.Input<String?>? lateArrivingDataAdjustment;
-
-  /// Creates a new [RuleDeploymentScheduleCustomizations].
-  /// [ensureEnrichmentCompleteness] Indicates whether to add additional delays and runs to rules to ensure
-  /// [lateArrivingDataAdjustment] Delay the first rule execution run to account for late-arriving data.
-  const RuleDeploymentScheduleCustomizations({
-    this.ensureEnrichmentCompleteness,
-    this.lateArrivingDataAdjustment,
-  });
-
+  final pulumi.Input<String?>? lateArrivingDataAdjustment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ensureEnrichmentCompleteness': ?ensureEnrichmentCompleteness,
@@ -24,10 +17,16 @@ class RuleDeploymentScheduleCustomizations {
     };
   }
 
-  factory RuleDeploymentScheduleCustomizations.fromMap(Map<String, dynamic> map) {
-    return RuleDeploymentScheduleCustomizations(
-      ensureEnrichmentCompleteness: (() { final guardedValue = map['ensureEnrichmentCompleteness']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lateArrivingDataAdjustment: (() { final guardedValue = map['lateArrivingDataAdjustment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ensureEnrichmentCompleteness: pulumi.decodeOptionalInput(
+        map['ensureEnrichmentCompleteness'],
+        pulumi.decodeBool,
+      ),
+      lateArrivingDataAdjustment: pulumi.decodeOptionalInput(
+        map['lateArrivingDataAdjustment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

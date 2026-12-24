@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMembershipBindingState {
+class const GetMembershipBindingState({
   /// Code describes the state of a MembershipBinding resource.
-  final pulumi.Input<String> code;
-
-  /// Creates a new [GetMembershipBindingState].
-  /// [code] Code describes the state of a MembershipBinding resource.
-  const GetMembershipBindingState({
-    required this.code,
-  });
-
+  required final pulumi.Input<String> code,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-    };
+    return <String, dynamic>{'code': code};
   }
 
-  factory GetMembershipBindingState.fromMap(Map<String, dynamic> map) {
-    return GetMembershipBindingState(
-      code: pulumi.Input.fromValue(map['code'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(code: pulumi.decodeInput(map['code'], pulumi.decodeString));
   }
 }

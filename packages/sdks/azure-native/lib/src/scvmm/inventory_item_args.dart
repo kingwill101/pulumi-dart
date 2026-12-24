@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InventoryItem.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_inventory_item_args_doc}
-class InventoryItemArgs {
+class const InventoryItemArgs({
   /// Name of the inventoryItem.
-  final pulumi.Input<String?>? inventoryItemName;
+  final pulumi.Input<String?>? inventoryItemName,
+
   /// They inventory type.
-  final pulumi.Input<dynamic> inventoryType;
+  required final pulumi.Input<dynamic> inventoryType,
+
   /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the VMMServer.
-  final pulumi.Input<String> vmmServerName;
-
-  /// Creates a new [InventoryItemArgs].
-  /// [inventoryItemName] Name of the inventoryItem.
-  /// [inventoryType] They inventory type.
-  /// [kind] Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  /// [resourceGroupName] The name of the resource group.
-  /// [vmmServerName] Name of the VMMServer.
-  const InventoryItemArgs({
-    this.inventoryItemName,
-    required this.inventoryType,
-    this.kind,
-    required this.resourceGroupName,
-    required this.vmmServerName,
-  });
-
+  required final pulumi.Input<String> vmmServerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inventoryItemName': ?inventoryItemName,
@@ -42,13 +32,22 @@ class InventoryItemArgs {
     };
   }
 
-  factory InventoryItemArgs.fromMap(Map<String, dynamic> map) {
-    return InventoryItemArgs(
-      inventoryItemName: (() { final guardedValue = map['inventoryItemName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inventoryType: pulumi.Input.fromValue(map['inventoryType']),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmmServerName: pulumi.Input.fromValue(map['vmmServerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inventoryItemName: pulumi.decodeOptionalInput(
+        map['inventoryItemName'],
+        pulumi.decodeString,
+      ),
+      inventoryType: pulumi.decodeInput(map['inventoryType'], (value) => value),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmmServerName: pulumi.decodeInput(
+        map['vmmServerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

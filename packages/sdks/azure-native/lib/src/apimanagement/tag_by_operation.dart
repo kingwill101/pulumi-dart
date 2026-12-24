@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_by_operation_args.dart';
 
 /// Tag Contract details.
@@ -168,10 +169,13 @@ import 'tag_by_operation_args.dart';
 class TagByOperation extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Tag name.
   late final pulumi.Output<String> displayName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -184,11 +188,11 @@ class TagByOperation extends pulumi.CustomResource {
     TagByOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:TagByOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:TagByOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -206,7 +210,7 @@ class TagByOperation extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

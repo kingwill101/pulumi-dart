@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Trigger Kind.
-enum TriggerEventType implements pulumi.PulumiEnum<String> {
+enum TriggerEventType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFileEvent("FileEvent"),
   valuePeriodicTimerEvent("PeriodicTimerEvent");
 
-  const TriggerEventType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TriggerEventType fromValue(String value) {
-    for (final item in TriggerEventType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TriggerEventType value: $value');
-  }
+  static TriggerEventType fromValue(String value) => switch (value) {
+    "FileEvent" => .valueFileEvent,
+    "PeriodicTimerEvent" => .valuePeriodicTimerEvent,
+    _ => throw ArgumentError('Unknown TriggerEventType value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scoping_answer_response.dart';
 import 'scoping_configuration_args.dart';
 import 'system_data_response.dart';
@@ -246,14 +247,19 @@ import 'system_data_response.dart';
 class ScopingConfiguration extends pulumi.CustomResource {
   /// List of scoping question answers.
   late final pulumi.Output<List<ScopingAnswerResponse>?> answers;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure lifecycle management
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -266,16 +272,27 @@ class ScopingConfiguration extends pulumi.CustomResource {
     ScopingConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:appcomplianceautomation:ScopingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    answers = registerOutput<List<ScopingAnswerResponse>?>('answers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopingAnswerResponse>(guardedValue, (value) => ScopingAnswerResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:appcomplianceautomation:ScopingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    answers = registerOutput<List<ScopingAnswerResponse>?>(
+      'answers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScopingAnswerResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -288,11 +305,22 @@ class ScopingConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    answers = registerOutput<List<ScopingAnswerResponse>?>('answers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopingAnswerResponse>(guardedValue, (value) => ScopingAnswerResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    answers = registerOutput<List<ScopingAnswerResponse>?>(
+      'answers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScopingAnswerResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

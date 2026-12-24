@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpnConnectionDetailCloudVpn {
+class const VpnConnectionDetailCloudVpn({
   /// (Output)
   /// The created Cloud VPN gateway name.
-  final pulumi.Input<String?>? gateway;
-
-  /// Creates a new [VpnConnectionDetailCloudVpn].
-  /// [gateway] (Output)
-  const VpnConnectionDetailCloudVpn({
-    this.gateway,
-  });
-
+  final pulumi.Input<String?>? gateway,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gateway': ?gateway,
-    };
+    return <String, dynamic>{'gateway': ?gateway};
   }
 
-  factory VpnConnectionDetailCloudVpn.fromMap(Map<String, dynamic> map) {
-    return VpnConnectionDetailCloudVpn(
-      gateway: (() { final guardedValue = map['gateway']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gateway: pulumi.decodeOptionalInput(map['gateway'], pulumi.decodeString),
     );
   }
 }

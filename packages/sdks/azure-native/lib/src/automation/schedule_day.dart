@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Day of the occurrence. Must be one of monday, tuesday, wednesday, thursday, friday, saturday, sunday.
-enum ScheduleDay implements pulumi.PulumiEnum<String> {
+enum ScheduleDay(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   monday("Monday"),
   tuesday("Tuesday"),
   wednesday("Wednesday"),
@@ -10,16 +11,14 @@ enum ScheduleDay implements pulumi.PulumiEnum<String> {
   saturday("Saturday"),
   sunday("Sunday");
 
-  const ScheduleDay(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScheduleDay fromValue(String value) {
-    for (final item in ScheduleDay.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScheduleDay value: $value');
-  }
+  static ScheduleDay fromValue(String value) => switch (value) {
+    "Monday" => .monday,
+    "Tuesday" => .tuesday,
+    "Wednesday" => .wednesday,
+    "Thursday" => .thursday,
+    "Friday" => .friday,
+    "Saturday" => .saturday,
+    "Sunday" => .sunday,
+    _ => throw ArgumentError('Unknown ScheduleDay value: $value'),
+  };
 }

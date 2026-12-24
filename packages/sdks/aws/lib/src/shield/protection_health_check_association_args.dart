@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProtectionHealthCheckAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_shield_protection_health_check_association_protection_health_check_association_args_doc}
-class ProtectionHealthCheckAssociationArgs {
+class const ProtectionHealthCheckAssociationArgs({
   /// ARN of the Route53 Health Check resource which will be associated to the protected resource.
-  final pulumi.Input<String> healthCheckArn;
+  required final pulumi.Input<String> healthCheckArn,
+
   /// The ID of the protected resource.
-  final pulumi.Input<String> shieldProtectionId;
-
-  /// Creates a new [ProtectionHealthCheckAssociationArgs].
-  /// [healthCheckArn] ARN of the Route53 Health Check resource which will be associated to the protected resource.
-  /// [shieldProtectionId] The ID of the protected resource.
-  const ProtectionHealthCheckAssociationArgs({
-    required this.healthCheckArn,
-    required this.shieldProtectionId,
-  });
-
+  required final pulumi.Input<String> shieldProtectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthCheckArn': healthCheckArn,
@@ -27,10 +20,16 @@ class ProtectionHealthCheckAssociationArgs {
     };
   }
 
-  factory ProtectionHealthCheckAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return ProtectionHealthCheckAssociationArgs(
-      healthCheckArn: pulumi.Input.fromValue(map['healthCheckArn'] as String),
-      shieldProtectionId: pulumi.Input.fromValue(map['shieldProtectionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthCheckArn: pulumi.decodeInput(
+        map['healthCheckArn'],
+        pulumi.decodeString,
+      ),
+      shieldProtectionId: pulumi.decodeInput(
+        map['shieldProtectionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

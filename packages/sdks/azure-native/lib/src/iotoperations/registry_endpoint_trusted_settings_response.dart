@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RegistryEndpointTrustedSettings properties
-class RegistryEndpointTrustedSettingsResponse {
+class const RegistryEndpointTrustedSettingsResponse({
   /// The trust properties for the registry endpoint.
-  final pulumi.Input<dynamic> trustedSigningKeys;
-
-  /// Creates a new [RegistryEndpointTrustedSettingsResponse].
-  /// [trustedSigningKeys] The trust properties for the registry endpoint.
-  const RegistryEndpointTrustedSettingsResponse({
-    required this.trustedSigningKeys,
-  });
-
+  required final pulumi.Input<dynamic> trustedSigningKeys,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'trustedSigningKeys': trustedSigningKeys,
-    };
+    return <String, dynamic>{'trustedSigningKeys': trustedSigningKeys};
   }
 
-  factory RegistryEndpointTrustedSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return RegistryEndpointTrustedSettingsResponse(
-      trustedSigningKeys: pulumi.Input.fromValue(map['trustedSigningKeys']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trustedSigningKeys: pulumi.decodeInput(
+        map['trustedSigningKeys'],
+        (value) => value,
+      ),
     );
   }
 }

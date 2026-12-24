@@ -1,39 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workgroup_endpoint_vpc_endpoint.dart';
 
-class WorkgroupEndpoint {
+class const WorkgroupEndpoint({
   /// The DNS address of the VPC endpoint.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// The port number on which the cluster accepts incoming connections.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The VPC endpoint or the Redshift Serverless workgroup. See `VPC Endpoint` below.
-  final pulumi.Input<List<WorkgroupEndpointVpcEndpoint>?>? vpcEndpoints;
-
-  /// Creates a new [WorkgroupEndpoint].
-  /// [address] The DNS address of the VPC endpoint.
-  /// [port] The port number on which the cluster accepts incoming connections.
-  /// [vpcEndpoints] The VPC endpoint or the Redshift Serverless workgroup. See `VPC Endpoint` below.
-  const WorkgroupEndpoint({
-    this.address,
-    this.port,
-    this.vpcEndpoints,
-  });
-
+  final pulumi.Input<List<WorkgroupEndpointVpcEndpoint>?>? vpcEndpoints,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
       'port': ?port,
-      'vpcEndpoints': ?pulumi.Input.mapOptionalInputValue<List<WorkgroupEndpointVpcEndpoint>, List<Map<String, dynamic>>>(vpcEndpoints, (value) => pulumi.Input.encodeList<WorkgroupEndpointVpcEndpoint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'vpcEndpoints':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WorkgroupEndpointVpcEndpoint>,
+            List<Map<String, dynamic>>
+          >(
+            vpcEndpoints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WorkgroupEndpointVpcEndpoint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory WorkgroupEndpoint.fromMap(Map<String, dynamic> map) {
-    return WorkgroupEndpoint(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      vpcEndpoints: (() { final guardedValue = map['vpcEndpoints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WorkgroupEndpointVpcEndpoint>(guardedValue, (value) => WorkgroupEndpointVpcEndpoint.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      vpcEndpoints: pulumi.decodeOptionalInput(
+        map['vpcEndpoints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkgroupEndpointVpcEndpoint.fromMap,
+        ),
+      ),
     );
   }
 }

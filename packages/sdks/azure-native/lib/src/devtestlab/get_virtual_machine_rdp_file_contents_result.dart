@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVirtualMachineRdpFileContents.
-class GetVirtualMachineRdpFileContentsResult {
+class const GetVirtualMachineRdpFileContentsResult({
   /// The contents of the .rdp file
-  final String? contents;
-
-  /// Creates a new [GetVirtualMachineRdpFileContentsResult].
-  /// [contents] The contents of the .rdp file
-  const GetVirtualMachineRdpFileContentsResult({
-    this.contents,
-  });
-
+  final String? contents,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'contents': ?contents,
-    };
+    return <String, dynamic>{'contents': ?contents};
   }
 
-  factory GetVirtualMachineRdpFileContentsResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineRdpFileContentsResult(
-      contents: (() { final guardedValue = map['contents']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contents: pulumi.decodeOptional(map['contents'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The operation to be performed on the object.
-enum StorageTaskOperationName implements pulumi.PulumiEnum<String> {
+enum StorageTaskOperationName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   setBlobTier("SetBlobTier"),
   setBlobTags("SetBlobTags"),
   setBlobImmutabilityPolicy("SetBlobImmutabilityPolicy"),
@@ -10,16 +11,14 @@ enum StorageTaskOperationName implements pulumi.PulumiEnum<String> {
   deleteBlob("DeleteBlob"),
   undeleteBlob("UndeleteBlob");
 
-  const StorageTaskOperationName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StorageTaskOperationName fromValue(String value) {
-    for (final item in StorageTaskOperationName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StorageTaskOperationName value: $value');
-  }
+  static StorageTaskOperationName fromValue(String value) => switch (value) {
+    "SetBlobTier" => .setBlobTier,
+    "SetBlobTags" => .setBlobTags,
+    "SetBlobImmutabilityPolicy" => .setBlobImmutabilityPolicy,
+    "SetBlobLegalHold" => .setBlobLegalHold,
+    "SetBlobExpiry" => .setBlobExpiry,
+    "DeleteBlob" => .deleteBlob,
+    "UndeleteBlob" => .undeleteBlob,
+    _ => throw ArgumentError('Unknown StorageTaskOperationName value: $value'),
+  };
 }

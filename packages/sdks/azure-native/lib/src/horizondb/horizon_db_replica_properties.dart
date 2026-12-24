@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a HorizonDB replica.
-class HorizonDbReplicaProperties {
+class const HorizonDbReplicaProperties({
   /// The availability zone of the replica.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// Role of the replica.
-  final pulumi.Input<dynamic>? role;
-
-  /// Creates a new [HorizonDbReplicaProperties].
-  /// [availabilityZone] The availability zone of the replica.
-  /// [role] Role of the replica.
-  const HorizonDbReplicaProperties({
-    this.availabilityZone,
-    this.role,
-  });
-
+  final pulumi.Input<dynamic>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
@@ -24,10 +17,13 @@ class HorizonDbReplicaProperties {
     };
   }
 
-  factory HorizonDbReplicaProperties.fromMap(Map<String, dynamic> map) {
-    return HorizonDbReplicaProperties(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], (value) => value),
     );
   }
 }

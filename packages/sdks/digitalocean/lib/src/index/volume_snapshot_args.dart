@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VolumeSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_index_volume_snapshot_volume_snapshot_args_doc}
-class VolumeSnapshotArgs {
+class const VolumeSnapshotArgs({
   /// A name for the volume snapshot.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A list of the tags to be applied to this volume snapshot.
-  final pulumi.Input<List<String>?>? tags;
+  final pulumi.Input<List<String>?>? tags,
+
   /// The ID of the volume from which the volume snapshot originated.
-  final pulumi.Input<String> volumeId;
-
-  /// Creates a new [VolumeSnapshotArgs].
-  /// [name] A name for the volume snapshot.
-  /// [tags] A list of the tags to be applied to this volume snapshot.
-  /// [volumeId] The ID of the volume from which the volume snapshot originated.
-  const VolumeSnapshotArgs({
-    this.name,
-    this.tags,
-    required this.volumeId,
-  });
-
+  required final pulumi.Input<String> volumeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -32,11 +24,14 @@ class VolumeSnapshotArgs {
     };
   }
 
-  factory VolumeSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return VolumeSnapshotArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      volumeId: pulumi.Input.fromValue(map['volumeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      volumeId: pulumi.decodeInput(map['volumeId'], pulumi.decodeString),
     );
   }
 }

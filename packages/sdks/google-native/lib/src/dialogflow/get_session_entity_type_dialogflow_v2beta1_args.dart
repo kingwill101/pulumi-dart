@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSessionEntityType.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v2beta1_get_session_entity_type_dialogflow_v2beta1_args_doc}
-class GetSessionEntityTypeDialogflowV2beta1Args {
-  final pulumi.Input<String> entityTypeId;
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sessionId;
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [GetSessionEntityTypeDialogflowV2beta1Args].
-  /// [entityTypeId] Required.
-  /// [environmentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [sessionId] Required.
-  /// [userId] Required.
-  const GetSessionEntityTypeDialogflowV2beta1Args({
-    required this.entityTypeId,
-    required this.environmentId,
-    required this.location,
-    this.project,
-    required this.sessionId,
-    required this.userId,
-  });
-
+class const GetSessionEntityTypeDialogflowV2beta1Args({
+  required final pulumi.Input<String> entityTypeId,
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sessionId,
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityTypeId': entityTypeId,
@@ -41,14 +25,20 @@ class GetSessionEntityTypeDialogflowV2beta1Args {
     };
   }
 
-  factory GetSessionEntityTypeDialogflowV2beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetSessionEntityTypeDialogflowV2beta1Args(
-      entityTypeId: pulumi.Input.fromValue(map['entityTypeId'] as String),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionId: pulumi.Input.fromValue(map['sessionId'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityTypeId: pulumi.decodeInput(
+        map['entityTypeId'],
+        pulumi.decodeString,
+      ),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sessionId: pulumi.decodeInput(map['sessionId'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 import 'policy_custom_rule.dart';
 import 'policy_managed_rules.dart';
@@ -798,20 +799,28 @@ import 'policy_state.dart';
 class Policy extends pulumi.CustomResource {
   /// One or more `customRules` blocks as defined below.
   late final pulumi.Output<List<PolicyCustomRule>?> customRules;
+
   /// A list of HTTP Listener IDs from an `azure.network.ApplicationGateway`.
   late final pulumi.Output<List<String>> httpListenerIds;
+
   /// Resource location. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `managedRules` blocks as defined below.
   late final pulumi.Output<PolicyManagedRules> managedRules;
+
   /// The name of the policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of URL Path Map Path Rule IDs from an `azure.network.ApplicationGateway`.
   late final pulumi.Output<List<String>> pathBasedRuleIds;
+
   /// A `policySettings` block as defined below.
   late final pulumi.Output<PolicyPolicySettings?> policySettings;
+
   /// The name of the resource group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Web Application Firewall Policy.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -819,25 +828,54 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_waf_policy_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:waf/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    customRules = registerOutput<List<PolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyCustomRule>(guardedValue, (value) => PolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
-    httpListenerIds = registerOutput<List<String>>('httpListenerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:waf/policy:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    customRules = registerOutput<List<PolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyCustomRule.fromMap),
+      ),
+    );
+    httpListenerIds = registerOutput<List<String>>(
+      'httpListenerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<PolicyManagedRules>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyManagedRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<PolicyManagedRules>(
+      'managedRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyManagedRules.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    pathBasedRuleIds = registerOutput<List<String>>('pathBasedRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policySettings = registerOutput<PolicyPolicySettings?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pathBasedRuleIds = registerOutput<List<String>>(
+      'pathBasedRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policySettings = registerOutput<PolicyPolicySettings?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicySettings.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Policy] resource's state with the given [name] and [id].
@@ -859,20 +897,52 @@ class Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:waf/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customRules = registerOutput<List<PolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyCustomRule>(guardedValue, (value) => PolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
-    httpListenerIds = registerOutput<List<String>>('httpListenerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:waf/policy:Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customRules = registerOutput<List<PolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyCustomRule.fromMap),
+      ),
+    );
+    httpListenerIds = registerOutput<List<String>>(
+      'httpListenerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<PolicyManagedRules>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyManagedRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<PolicyManagedRules>(
+      'managedRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyManagedRules.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    pathBasedRuleIds = registerOutput<List<String>>('pathBasedRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policySettings = registerOutput<PolicyPolicySettings?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pathBasedRuleIds = registerOutput<List<String>>(
+      'pathBasedRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policySettings = registerOutput<PolicyPolicySettings?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicySettings.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Policy] resource.
@@ -884,14 +954,46 @@ class Policy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customRules = registerOutput<List<PolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyCustomRule>(guardedValue, (value) => PolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
-    httpListenerIds = registerOutput<List<String>>('httpListenerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customRules = registerOutput<List<PolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyCustomRule.fromMap),
+      ),
+    );
+    httpListenerIds = registerOutput<List<String>>(
+      'httpListenerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<PolicyManagedRules>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyManagedRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    pathBasedRuleIds = registerOutput<List<String>>('pathBasedRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policySettings = registerOutput<PolicyPolicySettings?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<PolicyManagedRules>(
+      'managedRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyManagedRules.fromMap),
+    );
+    name = registerOutput<String>('name');
+    pathBasedRuleIds = registerOutput<List<String>>(
+      'pathBasedRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policySettings = registerOutput<PolicyPolicySettings?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicySettings.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

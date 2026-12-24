@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assets_export_job_args.dart';
 import 'assets_export_job_condition.dart';
 import 'assets_export_job_performance_data.dart';
@@ -216,11 +217,14 @@ import 'assets_export_job_state.dart';
 class AssetsExportJob extends pulumi.CustomResource {
   /// The ID to use for the asset export job.
   late final pulumi.Output<String> assetsExportJobId;
+
   /// Conditions for selecting assets to export.
   /// Structure is documented below.
   late final pulumi.Output<AssetsExportJobCondition?> condition;
+
   /// Resource creation time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -228,10 +232,13 @@ class AssetsExportJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Configuration for asset inventory details exports.
   late final pulumi.Output<List<Map<String, dynamic>>> inventories;
+
   /// Labels as key value pairs.
   /// Labels must meet the following constraints:
   /// * Keys and values can contain only lowercase letters, numeric characters,
@@ -244,30 +251,42 @@ class AssetsExportJob extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. Resource name.
   late final pulumi.Output<String> name;
+
   /// Configuration for network dependencies exports.
   late final pulumi.Output<List<Map<String, dynamic>>> networkDependencies;
+
   /// Configuration for performance data exports.
   /// Structure is documented below.
   late final pulumi.Output<AssetsExportJobPerformanceData?> performanceData;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Recent non expired executions of the job.
   /// Structure is documented below.
-  late final pulumi.Output<List<AssetsExportJobRecentExecution>> recentExecutions;
+  late final pulumi.Output<List<AssetsExportJobRecentExecution>>
+  recentExecutions;
+
   /// When this value is set to 'true' the response will include all assets,
   /// including those that are hidden.
   late final pulumi.Output<bool?> showHidden;
+
   /// Signed URI destination configuration.
   /// Structure is documented below.
-  late final pulumi.Output<AssetsExportJobSignedUriDestination?> signedUriDestination;
+  late final pulumi.Output<AssetsExportJobSignedUriDestination?>
+  signedUriDestination;
+
   /// Resource update time.
   late final pulumi.Output<String> updateTime;
 
@@ -280,28 +299,91 @@ class AssetsExportJob extends pulumi.CustomResource {
     AssetsExportJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/assetsExportJob:AssetsExportJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:migrationcenter/assetsExportJob:AssetsExportJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     assetsExportJobId = registerOutput<String>('assetsExportJobId');
-    condition = registerOutput<AssetsExportJobCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AssetsExportJobCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetsExportJobCondition.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inventories = registerOutput<List<Map<String, dynamic>>>('inventories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inventories = registerOutput<List<Map<String, dynamic>>>(
+      'inventories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkDependencies = registerOutput<List<Map<String, dynamic>>>('networkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    performanceData = registerOutput<AssetsExportJobPerformanceData?>('performanceData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobPerformanceData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkDependencies = registerOutput<List<Map<String, dynamic>>>(
+      'networkDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    performanceData = registerOutput<AssetsExportJobPerformanceData?>(
+      'performanceData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobPerformanceData.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>('recentExecutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetsExportJobRecentExecution>(guardedValue, (value) => AssetsExportJobRecentExecution.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>(
+      'recentExecutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AssetsExportJobRecentExecution.fromMap,
+        ),
+      ),
+    );
     showHidden = registerOutput<bool?>('showHidden');
-    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>('signedUriDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobSignedUriDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>(
+      'signedUriDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobSignedUriDestination.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -324,27 +406,90 @@ class AssetsExportJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/assetsExportJob:AssetsExportJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/assetsExportJob:AssetsExportJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assetsExportJobId = registerOutput<String>('assetsExportJobId');
-    condition = registerOutput<AssetsExportJobCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AssetsExportJobCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetsExportJobCondition.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inventories = registerOutput<List<Map<String, dynamic>>>('inventories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inventories = registerOutput<List<Map<String, dynamic>>>(
+      'inventories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkDependencies = registerOutput<List<Map<String, dynamic>>>('networkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    performanceData = registerOutput<AssetsExportJobPerformanceData?>('performanceData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobPerformanceData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkDependencies = registerOutput<List<Map<String, dynamic>>>(
+      'networkDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    performanceData = registerOutput<AssetsExportJobPerformanceData?>(
+      'performanceData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobPerformanceData.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>('recentExecutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetsExportJobRecentExecution>(guardedValue, (value) => AssetsExportJobRecentExecution.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>(
+      'recentExecutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AssetsExportJobRecentExecution.fromMap,
+        ),
+      ),
+    );
     showHidden = registerOutput<bool?>('showHidden');
-    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>('signedUriDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobSignedUriDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>(
+      'signedUriDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobSignedUriDestination.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -355,25 +500,88 @@ class AssetsExportJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     assetsExportJobId = registerOutput<String>('assetsExportJobId');
-    condition = registerOutput<AssetsExportJobCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AssetsExportJobCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetsExportJobCondition.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inventories = registerOutput<List<Map<String, dynamic>>>('inventories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inventories = registerOutput<List<Map<String, dynamic>>>(
+      'inventories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkDependencies = registerOutput<List<Map<String, dynamic>>>('networkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
-    performanceData = registerOutput<AssetsExportJobPerformanceData?>('performanceData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobPerformanceData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkDependencies = registerOutput<List<Map<String, dynamic>>>(
+      'networkDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
+    performanceData = registerOutput<AssetsExportJobPerformanceData?>(
+      'performanceData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobPerformanceData.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>('recentExecutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetsExportJobRecentExecution>(guardedValue, (value) => AssetsExportJobRecentExecution.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    recentExecutions = registerOutput<List<AssetsExportJobRecentExecution>>(
+      'recentExecutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AssetsExportJobRecentExecution.fromMap,
+        ),
+      ),
+    );
     showHidden = registerOutput<bool?>('showHidden');
-    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>('signedUriDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetsExportJobSignedUriDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signedUriDestination = registerOutput<AssetsExportJobSignedUriDestination?>(
+      'signedUriDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssetsExportJobSignedUriDestination.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

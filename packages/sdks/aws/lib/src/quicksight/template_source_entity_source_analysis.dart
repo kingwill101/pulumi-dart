@@ -1,33 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'template_source_entity_source_analysis_data_set_reference.dart';
 
-class TemplateSourceEntitySourceAnalysis {
+class const TemplateSourceEntitySourceAnalysis({
   /// ARN of the resource.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// List of dataset references used as placeholders in the template. See `dataSetReferences` Block.
-  final pulumi.Input<List<TemplateSourceEntitySourceAnalysisDataSetReference>> dataSetReferences;
-
-  /// Creates a new [TemplateSourceEntitySourceAnalysis].
-  /// [arn] ARN of the resource.
-  /// [dataSetReferences] List of dataset references used as placeholders in the template. See `dataSetReferences` Block.
-  const TemplateSourceEntitySourceAnalysis({
-    required this.arn,
-    required this.dataSetReferences,
-  });
-
+  required final pulumi.Input<
+    List<TemplateSourceEntitySourceAnalysisDataSetReference>
+  >
+  dataSetReferences,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
-      'dataSetReferences': pulumi.Input.mapInputValue<List<TemplateSourceEntitySourceAnalysisDataSetReference>, List<Map<String, dynamic>>>(dataSetReferences, (value) => pulumi.Input.encodeList<TemplateSourceEntitySourceAnalysisDataSetReference, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dataSetReferences':
+          pulumi.Input.mapInputValue<
+            List<TemplateSourceEntitySourceAnalysisDataSetReference>,
+            List<Map<String, dynamic>>
+          >(
+            dataSetReferences,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TemplateSourceEntitySourceAnalysisDataSetReference,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory TemplateSourceEntitySourceAnalysis.fromMap(Map<String, dynamic> map) {
-    return TemplateSourceEntitySourceAnalysis(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      dataSetReferences: pulumi.Input.fromValue(pulumi.Input.decodeList<TemplateSourceEntitySourceAnalysisDataSetReference>(map['dataSetReferences']!, (value) => TemplateSourceEntitySourceAnalysisDataSetReference.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      dataSetReferences: pulumi.decodeInput(
+        map['dataSetReferences'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TemplateSourceEntitySourceAnalysisDataSetReference.fromMap,
+        ),
+      ),
     );
   }
 }

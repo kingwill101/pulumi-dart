@@ -9,19 +9,14 @@ class ManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerResponse {
 
   /// Creates a new [ManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerResponse].
   /// [enabled] Whether to enable VPA. Default value is false.
-  ManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerResponse({
-    pulumi.Input<bool>? enabled,
-  }) : enabled = enabled ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool>? enabled})
+    : enabled = enabled ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterWorkloadAutoScalerProfileVerticalPodAutoscalerResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,105 +1,97 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Common Data Service for Apps linked service.
-class CommonDataServiceForAppsLinkedService {
+class const CommonDataServiceForAppsLinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The authentication type to connect to Common Data Service for Apps server. 'Office365' for online scenario, 'Ifd' for on-premises with Ifd scenario. 'AADServicePrincipal' for Server-To-Server authentication in online scenario, 'Active Directory' for Dynamics on-premises with IFD. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> authenticationType;
+  required final pulumi.Input<dynamic> authenticationType,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// The deployment type of the Common Data Service for Apps instance. 'Online' for Common Data Service for Apps Online and 'OnPremisesWithIfd' for Common Data Service for Apps on-premises with Ifd. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> deploymentType;
+  required final pulumi.Input<dynamic> deploymentType,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Active Directory domain that will verify user credentials. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? domain;
+  final pulumi.Input<dynamic>? domain,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The host name of the on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? hostName;
+  final pulumi.Input<dynamic>? hostName,
+
   /// The organization name of the Common Data Service for Apps instance. The property is required for on-prem and required for online when there are more than one Common Data Service for Apps instances associated with the user. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? organizationName;
+  final pulumi.Input<dynamic>? organizationName,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// Password to access the Common Data Service for Apps instance.
-  final pulumi.Input<dynamic>? password;
+  final pulumi.Input<dynamic>? password,
+
   /// The port of on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Default is 443. Type: integer (or Expression with resultType integer), minimum: 0.
-  final pulumi.Input<dynamic>? port;
+  final pulumi.Input<dynamic>? port,
+
   /// The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference.
-  final pulumi.Input<dynamic>? servicePrincipalCredential;
+  final pulumi.Input<dynamic>? servicePrincipalCredential,
+
   /// The service principal credential type to use in Server-To-Server authentication. 'ServicePrincipalKey' for key/secret, 'ServicePrincipalCert' for certificate. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalCredentialType;
+  final pulumi.Input<dynamic>? servicePrincipalCredentialType,
+
   /// The client ID of the application in Azure Active Directory used for Server-To-Server authentication. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalId;
+  final pulumi.Input<dynamic>? servicePrincipalId,
+
   /// The URL to the Microsoft Common Data Service for Apps server. The property is required for on-line and not allowed for on-prem. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? serviceUri;
+  final pulumi.Input<dynamic>? serviceUri,
+
   /// Type of linked service.
   /// Expected value is 'CommonDataServiceForApps'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// User name to access the Common Data Service for Apps instance. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? username;
+  final pulumi.Input<dynamic>? username,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [CommonDataServiceForAppsLinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [authenticationType] The authentication type to connect to Common Data Service for Apps server. 'Office365' for online scenario, 'Ifd' for on-premises with Ifd scenario. 'AADServicePrincipal' for Server-To-Server authentication in online scenario, 'Active Directory' for Dynamics on-premises with IFD. Type: string (or Expression with resultType string).
-  /// [connectVia] The integration runtime reference.
-  /// [deploymentType] The deployment type of the Common Data Service for Apps instance. 'Online' for Common Data Service for Apps Online and 'OnPremisesWithIfd' for Common Data Service for Apps on-premises with Ifd. Type: string (or Expression with resultType string).
-  /// [description] Linked service description.
-  /// [domain] The Active Directory domain that will verify user credentials. Type: string (or Expression with resultType string).
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [hostName] The host name of the on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Type: string (or Expression with resultType string).
-  /// [organizationName] The organization name of the Common Data Service for Apps instance. The property is required for on-prem and required for online when there are more than one Common Data Service for Apps instances associated with the user. Type: string (or Expression with resultType string).
-  /// [parameters] Parameters for linked service.
-  /// [password] Password to access the Common Data Service for Apps instance.
-  /// [port] The port of on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Default is 443. Type: integer (or Expression with resultType integer), minimum: 0.
-  /// [servicePrincipalCredential] The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference.
-  /// [servicePrincipalCredentialType] The service principal credential type to use in Server-To-Server authentication. 'ServicePrincipalKey' for key/secret, 'ServicePrincipalCert' for certificate. Type: string (or Expression with resultType string).
-  /// [servicePrincipalId] The client ID of the application in Azure Active Directory used for Server-To-Server authentication. Type: string (or Expression with resultType string).
-  /// [serviceUri] The URL to the Microsoft Common Data Service for Apps server. The property is required for on-line and not allowed for on-prem. Type: string (or Expression with resultType string).
-  /// [type] Type of linked service.
-  /// [username] User name to access the Common Data Service for Apps instance. Type: string (or Expression with resultType string).
-  /// [version] Version of the linked service.
-  const CommonDataServiceForAppsLinkedService({
-    this.annotations,
-    required this.authenticationType,
-    this.connectVia,
-    required this.deploymentType,
-    this.description,
-    this.domain,
-    this.encryptedCredential,
-    this.hostName,
-    this.organizationName,
-    this.parameters,
-    this.password,
-    this.port,
-    this.servicePrincipalCredential,
-    this.servicePrincipalCredentialType,
-    this.servicePrincipalId,
-    this.serviceUri,
-    required this.type,
-    this.username,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
       'authenticationType': authenticationType,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'deploymentType': deploymentType,
       'description': ?description,
       'domain': ?domain,
       'encryptedCredential': ?encryptedCredential,
       'hostName': ?hostName,
       'organizationName': ?organizationName,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': ?password,
       'port': ?port,
       'servicePrincipalCredential': ?servicePrincipalCredential,
@@ -112,27 +104,64 @@ class CommonDataServiceForAppsLinkedService {
     };
   }
 
-  factory CommonDataServiceForAppsLinkedService.fromMap(Map<String, dynamic> map) {
-    return CommonDataServiceForAppsLinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authenticationType: pulumi.Input.fromValue(map['authenticationType']),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deploymentType: pulumi.Input.fromValue(map['deploymentType']),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostName: (() { final guardedValue = map['hostName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      organizationName: (() { final guardedValue = map['organizationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalCredential: (() { final guardedValue = map['servicePrincipalCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalCredentialType: (() { final guardedValue = map['servicePrincipalCredentialType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalId: (() { final guardedValue = map['servicePrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceUri: (() { final guardedValue = map['serviceUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authenticationType: pulumi.decodeInput(
+        map['authenticationType'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      deploymentType: pulumi.decodeInput(
+        map['deploymentType'],
+        (value) => value,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], (value) => value),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeOptionalInput(map['hostName'], (value) => value),
+      organizationName: pulumi.decodeOptionalInput(
+        map['organizationName'],
+        (value) => value,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      password: pulumi.decodeOptionalInput(map['password'], (value) => value),
+      port: pulumi.decodeOptionalInput(map['port'], (value) => value),
+      servicePrincipalCredential: pulumi.decodeOptionalInput(
+        map['servicePrincipalCredential'],
+        (value) => value,
+      ),
+      servicePrincipalCredentialType: pulumi.decodeOptionalInput(
+        map['servicePrincipalCredentialType'],
+        (value) => value,
+      ),
+      servicePrincipalId: pulumi.decodeOptionalInput(
+        map['servicePrincipalId'],
+        (value) => value,
+      ),
+      serviceUri: pulumi.decodeOptionalInput(
+        map['serviceUri'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(map['username'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

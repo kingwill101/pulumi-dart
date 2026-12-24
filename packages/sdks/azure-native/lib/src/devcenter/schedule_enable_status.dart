@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates whether or not this scheduled task is enabled.
-enum ScheduleEnableStatus implements pulumi.PulumiEnum<String> {
+enum ScheduleEnableStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const ScheduleEnableStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScheduleEnableStatus fromValue(String value) {
-    for (final item in ScheduleEnableStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScheduleEnableStatus value: $value');
-  }
+  static ScheduleEnableStatus fromValue(String value) => switch (value) {
+    "Enabled" => .valueEnabled,
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown ScheduleEnableStatus value: $value'),
+  };
 }

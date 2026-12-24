@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_folder_get_iam_policy_get_iam_policy_args_doc}
-class GetIamPolicyArgs {
+class const GetIamPolicyArgs({
   /// The resource name of the folder the policy is attached to. Its format is folders/{folder_id}.
-  final pulumi.Input<String> folder;
-
-  /// Creates a new [GetIamPolicyArgs].
-  /// [folder] The resource name of the folder the policy is attached to. Its format is folders/{folder_id}.
-  const GetIamPolicyArgs({
-    required this.folder,
-  });
-
+  required final pulumi.Input<String> folder,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'folder': folder,
-    };
+    return <String, dynamic>{'folder': folder};
   }
 
-  factory GetIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetIamPolicyArgs(
-      folder: pulumi.Input.fromValue(map['folder'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(folder: pulumi.decodeInput(map['folder'], pulumi.decodeString));
   }
 }

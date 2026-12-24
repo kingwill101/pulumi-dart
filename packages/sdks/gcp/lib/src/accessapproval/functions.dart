@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_folder_service_account_args.dart';
 import 'get_folder_service_account_result.dart';
 import 'get_organization_service_account_args.dart';
@@ -183,11 +184,13 @@ pulumi.Output<GetFolderServiceAccountResult> getFolderServiceAccountOutput(
   GetFolderServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accessapproval/getFolderServiceAccount:getFolderServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accessapproval/getFolderServiceAccount:getFolderServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderServiceAccountResult.fromMap);
 }
 
 /// Get the email address of an organization's Access Approval service account.
@@ -363,15 +366,18 @@ Future<GetOrganizationServiceAccountResult> getOrganizationServiceAccount(
   return GetOrganizationServiceAccountResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationServiceAccountResult> getOrganizationServiceAccountOutput(
+pulumi.Output<GetOrganizationServiceAccountResult>
+getOrganizationServiceAccountOutput(
   GetOrganizationServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accessapproval/getOrganizationServiceAccount:getOrganizationServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accessapproval/getOrganizationServiceAccount:getOrganizationServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationServiceAccountResult.fromMap);
 }
 
 /// Get the email address of a project's Access Approval service account.
@@ -551,9 +557,11 @@ pulumi.Output<GetProjectServiceAccountResult> getProjectServiceAccountOutput(
   GetProjectServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accessapproval/getProjectServiceAccount:getProjectServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accessapproval/getProjectServiceAccount:getProjectServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectServiceAccountResult.fromMap);
 }

@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImage.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_image_compute_v1_args_doc}
-class GetImageComputeV1Args {
-  final pulumi.Input<String> image;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetImageComputeV1Args].
-  /// [image] Required.
-  /// [project] Optional.
-  const GetImageComputeV1Args({
-    required this.image,
-    this.project,
-  });
-
+class const GetImageComputeV1Args({
+  required final pulumi.Input<String> image,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'image': image,
-      'project': ?project,
-    };
+    return <String, dynamic>{'image': image, 'project': ?project};
   }
 
-  factory GetImageComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetImageComputeV1Args(
-      image: pulumi.Input.fromValue(map['image'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

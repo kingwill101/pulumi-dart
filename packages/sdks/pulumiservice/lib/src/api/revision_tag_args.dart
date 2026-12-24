@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RevisionTag.
 /// {@endtemplate}
 /// {@macro pulumi_api_esc_revision_tag_args_doc}
-class RevisionTagArgs {
+class const RevisionTagArgs({
   /// The environment name
-  final pulumi.Input<String> envName;
+  required final pulumi.Input<String> envName,
+
   /// The name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
+  required final pulumi.Input<String> orgName,
+
   /// The project name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The revision
-  final pulumi.Input<int?>? revision;
-
-  /// Creates a new [RevisionTagArgs].
-  /// [envName] The environment name
-  /// [name] The name
-  /// [orgName] The organization name
-  /// [projectName] The project name
-  /// [revision] The revision
-  const RevisionTagArgs({
-    required this.envName,
-    required this.name,
-    required this.orgName,
-    required this.projectName,
-    this.revision,
-  });
-
+  final pulumi.Input<int?>? revision,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'envName': envName,
@@ -42,13 +32,13 @@ class RevisionTagArgs {
     };
   }
 
-  factory RevisionTagArgs.fromMap(Map<String, dynamic> map) {
-    return RevisionTagArgs(
-      envName: pulumi.Input.fromValue(map['envName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      envName: pulumi.decodeInput(map['envName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      revision: pulumi.decodeOptionalInput(map['revision'], pulumi.decodeInt),
     );
   }
 }

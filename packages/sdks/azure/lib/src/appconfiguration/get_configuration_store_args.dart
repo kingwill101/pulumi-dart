@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationStore.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_get_configuration_store_get_configuration_store_args_doc}
-class GetConfigurationStoreArgs {
+class const GetConfigurationStoreArgs({
   /// The Name of this App Configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the App Configuration exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigurationStoreArgs].
-  /// [name] The Name of this App Configuration.
-  /// [resourceGroupName] The name of the Resource Group where the App Configuration exists.
-  const GetConfigurationStoreArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetConfigurationStoreArgs {
     };
   }
 
-  factory GetConfigurationStoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationStoreArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

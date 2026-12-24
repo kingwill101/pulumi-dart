@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_attachment_args.dart';
 import 'endpoint_attachment_state.dart';
 
@@ -883,6 +884,7 @@ class EndpointAttachment extends pulumi.CustomResource {
   /// State of the endpoint attachment connection to the service attachment.
   /// Possible values are: `CONNECTION_STATE_UNSPECIFIED`, `PENDING`, `ACCEPTED`, `REJECTED`, `CLOSED`.
   late final pulumi.Output<String> connectionState;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -890,18 +892,24 @@ class EndpointAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// ID of the endpoint attachment.
   late final pulumi.Output<String> endpointAttachmentId;
+
   /// Host that can be used in either HTTP Target Endpoint directly, or as the host in Target Server.
   late final pulumi.Output<String> host;
+
   /// The location of the endpoint attachment.
   late final pulumi.Output<String> location;
+
   /// Name of the Endpoint Attachment in the following format:
   /// organizations/{organization}/endpointAttachments/{endpointAttachment}.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee instance,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// The resource URL of the service attachment in the format:
   /// `projects/*/regions/*/serviceAttachments/*`.
   late final pulumi.Output<String> serviceAttachment;
@@ -915,11 +923,11 @@ class EndpointAttachment extends pulumi.CustomResource {
     EndpointAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/endpointAttachment:EndpointAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/endpointAttachment:EndpointAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     connectionState = registerOutput<String>('connectionState');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     endpointAttachmentId = registerOutput<String>('endpointAttachmentId');
@@ -949,11 +957,11 @@ class EndpointAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/endpointAttachment:EndpointAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/endpointAttachment:EndpointAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     connectionState = registerOutput<String>('connectionState');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     endpointAttachmentId = registerOutput<String>('endpointAttachmentId');
@@ -978,7 +986,7 @@ class EndpointAttachment extends pulumi.CustomResource {
     endpointAttachmentId = registerOutput<String>('endpointAttachmentId');
     host = registerOutput<String>('host');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
     serviceAttachment = registerOutput<String>('serviceAttachment');
   }

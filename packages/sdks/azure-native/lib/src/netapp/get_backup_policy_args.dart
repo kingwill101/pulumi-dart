@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_backup_policy_args_doc}
-class GetBackupPolicyArgs {
+class const GetBackupPolicyArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Backup policy Name which uniquely identify backup policy.
-  final pulumi.Input<String> backupPolicyName;
+  required final pulumi.Input<String> backupPolicyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBackupPolicyArgs].
-  /// [accountName] The name of the NetApp account
-  /// [backupPolicyName] Backup policy Name which uniquely identify backup policy.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBackupPolicyArgs({
-    required this.accountName,
-    required this.backupPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetBackupPolicyArgs {
     };
   }
 
-  factory GetBackupPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupPolicyArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      backupPolicyName: pulumi.Input.fromValue(map['backupPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      backupPolicyName: pulumi.decodeInput(
+        map['backupPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

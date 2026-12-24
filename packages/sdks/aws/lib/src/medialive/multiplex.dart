@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multiplex_args.dart';
 import 'multiplex_multiplex_settings.dart';
 import 'multiplex_state.dart';
@@ -260,18 +261,24 @@ import 'multiplex_state.dart';
 class Multiplex extends pulumi.CustomResource {
   /// ARN of the Multiplex.
   late final pulumi.Output<String> arn;
+
   /// List of availability zones. You must specify exactly two.
   late final pulumi.Output<List<String>> availabilityZones;
+
   /// Multiplex settings. See `multiplexSettings` Block for more details.
   late final pulumi.Output<MultiplexMultiplexSettings?> multiplexSettings;
+
   /// name of Multiplex.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to start the Multiplex. Defaults to `false`.
   late final pulumi.Output<bool?> startMultiplex;
+
   /// Map of tags to assign to the Multiplex. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -285,19 +292,41 @@ class Multiplex extends pulumi.CustomResource {
     MultiplexArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/multiplex:Multiplex',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:medialive/multiplex:Multiplex',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>('multiplexSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexMultiplexSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>(
+      'multiplexSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexMultiplexSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     startMultiplex = registerOutput<bool?>('startMultiplex');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Multiplex] resource's state with the given [name] and [id].
@@ -319,19 +348,41 @@ class Multiplex extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/multiplex:Multiplex',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:medialive/multiplex:Multiplex',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>('multiplexSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexMultiplexSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>(
+      'multiplexSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexMultiplexSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     startMultiplex = registerOutput<bool?>('startMultiplex');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Multiplex] resource.
@@ -344,12 +395,34 @@ class Multiplex extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>('multiplexSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexMultiplexSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    multiplexSettings = registerOutput<MultiplexMultiplexSettings?>(
+      'multiplexSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexMultiplexSettings.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     startMultiplex = registerOutput<bool?>('startMultiplex');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

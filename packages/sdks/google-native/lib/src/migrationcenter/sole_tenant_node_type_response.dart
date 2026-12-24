@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Sole Tenant node type.
-class SoleTenantNodeTypeResponse {
+class const SoleTenantNodeTypeResponse({
   /// Name of the Sole Tenant node. Consult https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes
-  final pulumi.Input<String> nodeName;
-
-  /// Creates a new [SoleTenantNodeTypeResponse].
-  /// [nodeName] Name of the Sole Tenant node. Consult https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes
-  const SoleTenantNodeTypeResponse({
-    required this.nodeName,
-  });
-
+  required final pulumi.Input<String> nodeName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nodeName': nodeName,
-    };
+    return <String, dynamic>{'nodeName': nodeName};
   }
 
-  factory SoleTenantNodeTypeResponse.fromMap(Map<String, dynamic> map) {
-    return SoleTenantNodeTypeResponse(
-      nodeName: pulumi.Input.fromValue(map['nodeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeName: pulumi.decodeInput(map['nodeName'], pulumi.decodeString),
     );
   }
 }

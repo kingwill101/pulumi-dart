@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The safety profile of the Gallery Script Version.
-class GalleryScriptVersionSafetyProfileResponse {
+class const GalleryScriptVersionSafetyProfileResponse({
   /// Indicates whether or not removing this Gallery Image Version from replicated regions is allowed.
-  final pulumi.Input<bool?>? allowDeletionOfReplicatedLocations;
-
-  /// Creates a new [GalleryScriptVersionSafetyProfileResponse].
-  /// [allowDeletionOfReplicatedLocations] Indicates whether or not removing this Gallery Image Version from replicated regions is allowed.
-  const GalleryScriptVersionSafetyProfileResponse({
-    this.allowDeletionOfReplicatedLocations,
-  });
-
+  final pulumi.Input<bool?>? allowDeletionOfReplicatedLocations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowDeletionOfReplicatedLocations': ?allowDeletionOfReplicatedLocations,
     };
   }
 
-  factory GalleryScriptVersionSafetyProfileResponse.fromMap(Map<String, dynamic> map) {
-    return GalleryScriptVersionSafetyProfileResponse(
-      allowDeletionOfReplicatedLocations: (() { final guardedValue = map['allowDeletionOfReplicatedLocations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowDeletionOfReplicatedLocations: pulumi.decodeOptionalInput(
+        map['allowDeletionOfReplicatedLocations'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

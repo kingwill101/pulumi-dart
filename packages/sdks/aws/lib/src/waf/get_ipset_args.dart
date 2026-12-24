@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIpset.
 /// {@endtemplate}
 /// {@macro pulumi_waf_get_ipset_get_ipset_args_doc}
-class GetIpsetArgs {
+class const GetIpsetArgs({
   /// Name of the WAF IP set.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetIpsetArgs].
-  /// [name] Name of the WAF IP set.
-  const GetIpsetArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetIpsetArgs.fromMap(Map<String, dynamic> map) {
-    return GetIpsetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

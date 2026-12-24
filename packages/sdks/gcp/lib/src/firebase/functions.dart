@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_admin_sdk_config_args.dart';
 import 'get_admin_sdk_config_result.dart';
 import 'get_android_app_args.dart';
@@ -45,11 +46,13 @@ pulumi.Output<GetAdminSdkConfigResult> getAdminSdkConfigOutput(
   GetAdminSdkConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getAdminSdkConfig:getAdminSdkConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdminSdkConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getAdminSdkConfig:getAdminSdkConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdminSdkConfigResult.fromMap);
 }
 
 /// A Google Cloud Firebase Android application instance
@@ -75,11 +78,13 @@ pulumi.Output<GetAndroidAppResult> getAndroidAppOutput(
   GetAndroidAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getAndroidApp:getAndroidApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAndroidAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getAndroidApp:getAndroidApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAndroidAppResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_firebase_get_android_app_config_get_android_app_config_args_doc}
@@ -101,11 +106,13 @@ pulumi.Output<GetAndroidAppConfigResult> getAndroidAppConfigOutput(
   GetAndroidAppConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getAndroidAppConfig:getAndroidAppConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAndroidAppConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getAndroidAppConfig:getAndroidAppConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAndroidAppConfigResult.fromMap);
 }
 
 /// A Google Cloud Firebase Apple application instance
@@ -131,11 +138,13 @@ pulumi.Output<GetAppleAppResult> getAppleAppOutput(
   GetAppleAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getAppleApp:getAppleApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppleAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getAppleApp:getAppleApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppleAppResult.fromMap);
 }
 
 /// A Google Cloud Firebase Apple application configuration
@@ -167,11 +176,13 @@ pulumi.Output<GetAppleAppConfigResult> getAppleAppConfigOutput(
   GetAppleAppConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getAppleAppConfig:getAppleAppConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppleAppConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getAppleAppConfig:getAppleAppConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppleAppConfigResult.fromMap);
 }
 
 /// A Google Cloud Firebase Hosting Channel instance
@@ -197,11 +208,13 @@ pulumi.Output<GetHostingChannelResult> getHostingChannelOutput(
   GetHostingChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getHostingChannel:getHostingChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostingChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getHostingChannel:getHostingChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostingChannelResult.fromMap);
 }
 
 /// A Google Cloud Firebase web application instance
@@ -227,11 +240,13 @@ pulumi.Output<GetWebAppResult> getWebAppOutput(
   GetWebAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getWebApp:getWebApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getWebApp:getWebApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppResult.fromMap);
 }
 
 /// A Google Cloud Firebase web application configuration
@@ -263,9 +278,11 @@ pulumi.Output<GetWebAppConfigResult> getWebAppConfigOutput(
   GetWebAppConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:firebase/getWebAppConfig:getWebAppConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:firebase/getWebAppConfig:getWebAppConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppConfigResult.fromMap);
 }

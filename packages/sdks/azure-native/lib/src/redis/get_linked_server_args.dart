@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLinkedServer.
 /// {@endtemplate}
 /// {@macro pulumi_redis_get_linked_server_args_doc}
-class GetLinkedServerArgs {
+class const GetLinkedServerArgs({
   /// The name of the RedisLinkedServerWithProperties
-  final pulumi.Input<String> linkedServerName;
+  required final pulumi.Input<String> linkedServerName,
+
   /// The name of the redis cache.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLinkedServerArgs].
-  /// [linkedServerName] The name of the RedisLinkedServerWithProperties
-  /// [name] The name of the redis cache.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLinkedServerArgs({
-    required this.linkedServerName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedServerName': linkedServerName,
@@ -32,11 +24,17 @@ class GetLinkedServerArgs {
     };
   }
 
-  factory GetLinkedServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinkedServerArgs(
-      linkedServerName: pulumi.Input.fromValue(map['linkedServerName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedServerName: pulumi.decodeInput(
+        map['linkedServerName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

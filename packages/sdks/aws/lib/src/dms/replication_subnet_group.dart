@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_subnet_group_args.dart';
 import 'replication_subnet_group_state.dart';
 
@@ -525,16 +526,22 @@ class ReplicationSubnetGroup extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<String> replicationSubnetGroupArn;
+
   /// Description for the subnet group.
   late final pulumi.Output<String> replicationSubnetGroupDescription;
+
   /// Name for the replication subnet group. This value is stored as a lowercase string. It must contain no more than 255 alphanumeric characters, periods, spaces, underscores, or hyphens and cannot be `default`.
   late final pulumi.Output<String> replicationSubnetGroupId;
+
   /// List of at least 2 EC2 subnet IDs for the subnet group. The subnets must cover at least 2 availability zones.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The ID of the VPC the subnet group is in.
   late final pulumi.Output<String> vpcId;
 
@@ -547,18 +554,42 @@ class ReplicationSubnetGroup extends pulumi.CustomResource {
     ReplicationSubnetGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/replicationSubnetGroup:ReplicationSubnetGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dms/replicationSubnetGroup:ReplicationSubnetGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
-    replicationSubnetGroupArn = registerOutput<String>('replicationSubnetGroupArn');
-    replicationSubnetGroupDescription = registerOutput<String>('replicationSubnetGroupDescription');
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    replicationSubnetGroupArn = registerOutput<String>(
+      'replicationSubnetGroupArn',
+    );
+    replicationSubnetGroupDescription = registerOutput<String>(
+      'replicationSubnetGroupDescription',
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -581,18 +612,42 @@ class ReplicationSubnetGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/replicationSubnetGroup:ReplicationSubnetGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dms/replicationSubnetGroup:ReplicationSubnetGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
-    replicationSubnetGroupArn = registerOutput<String>('replicationSubnetGroupArn');
-    replicationSubnetGroupDescription = registerOutput<String>('replicationSubnetGroupDescription');
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    replicationSubnetGroupArn = registerOutput<String>(
+      'replicationSubnetGroupArn',
+    );
+    replicationSubnetGroupDescription = registerOutput<String>(
+      'replicationSubnetGroupDescription',
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -606,12 +661,36 @@ class ReplicationSubnetGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     region = registerOutput<String>('region');
-    replicationSubnetGroupArn = registerOutput<String>('replicationSubnetGroupArn');
-    replicationSubnetGroupDescription = registerOutput<String>('replicationSubnetGroupDescription');
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    replicationSubnetGroupArn = registerOutput<String>(
+      'replicationSubnetGroupArn',
+    );
+    replicationSubnetGroupDescription = registerOutput<String>(
+      'replicationSubnetGroupDescription',
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

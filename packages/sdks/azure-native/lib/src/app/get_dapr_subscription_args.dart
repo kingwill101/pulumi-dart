@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDaprSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_dapr_subscription_args_doc}
-class GetDaprSubscriptionArgs {
+class const GetDaprSubscriptionArgs({
   /// Name of the Managed Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Name of the Dapr subscription.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDaprSubscriptionArgs].
-  /// [environmentName] Name of the Managed Environment.
-  /// [name] Name of the Dapr subscription.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDaprSubscriptionArgs({
-    required this.environmentName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -32,11 +24,17 @@ class GetDaprSubscriptionArgs {
     };
   }
 
-  factory GetDaprSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDaprSubscriptionArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

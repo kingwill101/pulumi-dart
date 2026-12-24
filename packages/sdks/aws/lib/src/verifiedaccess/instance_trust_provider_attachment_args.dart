@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InstanceTrustProviderAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_verifiedaccess_instance_trust_provider_attachment_instance_trust_provider_attachment_args_doc}
-class InstanceTrustProviderAttachmentArgs {
+class const InstanceTrustProviderAttachmentArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Verified Access instance to attach the Trust Provider to.
-  final pulumi.Input<String> verifiedaccessInstanceId;
+  required final pulumi.Input<String> verifiedaccessInstanceId,
+
   /// ID of the Verified Access trust provider.
-  final pulumi.Input<String> verifiedaccessTrustProviderId;
-
-  /// Creates a new [InstanceTrustProviderAttachmentArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [verifiedaccessInstanceId] ID of the Verified Access instance to attach the Trust Provider to.
-  /// [verifiedaccessTrustProviderId] ID of the Verified Access trust provider.
-  const InstanceTrustProviderAttachmentArgs({
-    this.region,
-    required this.verifiedaccessInstanceId,
-    required this.verifiedaccessTrustProviderId,
-  });
-
+  required final pulumi.Input<String> verifiedaccessTrustProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,17 @@ class InstanceTrustProviderAttachmentArgs {
     };
   }
 
-  factory InstanceTrustProviderAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return InstanceTrustProviderAttachmentArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      verifiedaccessInstanceId: pulumi.Input.fromValue(map['verifiedaccessInstanceId'] as String),
-      verifiedaccessTrustProviderId: pulumi.Input.fromValue(map['verifiedaccessTrustProviderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      verifiedaccessInstanceId: pulumi.decodeInput(
+        map['verifiedaccessInstanceId'],
+        pulumi.decodeString,
+      ),
+      verifiedaccessTrustProviderId: pulumi.decodeInput(
+        map['verifiedaccessTrustProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

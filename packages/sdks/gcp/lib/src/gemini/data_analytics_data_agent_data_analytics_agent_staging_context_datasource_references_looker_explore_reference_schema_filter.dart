@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter {
+class const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter({
   /// Required. The field to filter on.
-  final pulumi.Input<String?>? field;
+  final pulumi.Input<String?>? field,
+
   /// Optional. The type of filter present on a datasource, such as ALWAYS_FILTER.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Optional. The value for the field to filter on.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter].
-  /// [field] Required. The field to filter on.
-  /// [type] Optional. The type of filter present on a datasource, such as ALWAYS_FILTER.
-  /// [value] Optional. The value for the field to filter on.
-  const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter({
-    this.field,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'field': ?field, 'type': ?type, 'value': ?value};
   }
 
-  factory DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter.fromMap(Map<String, dynamic> map) {
-    return DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesLookerExploreReferenceSchemaFilter(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

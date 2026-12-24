@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipv4_cidr_block_association_args.dart';
 import 'vpc_ipv4_cidr_block_association_state.dart';
 
@@ -178,12 +179,16 @@ import 'vpc_ipv4_cidr_block_association_state.dart';
 class VpcIpv4CidrBlockAssociation extends pulumi.CustomResource {
   /// IPv4 CIDR block for the VPC. CIDR can be explicitly set or it can be derived from IPAM using `ipv4NetmaskLength`.
   late final pulumi.Output<String> cidrBlock;
+
   /// ID of an IPv4 IPAM pool you want to use for allocating this VPC's CIDR. IPAM is a VPC feature that you can use to automate your IP address management workflows including assigning, tracking, troubleshooting, and auditing IP addresses across AWS Regions and accounts. Using IPAM you can monitor IP address usage throughout your AWS Organization.
   late final pulumi.Output<String?> ipv4IpamPoolId;
+
   /// Netmask length of the IPv4 CIDR you want to allocate to this VPC. Requires specifying a `ipv4IpamPoolId`.
   late final pulumi.Output<int?> ipv4NetmaskLength;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the VPC to make the association with.
   late final pulumi.Output<String> vpcId;
 
@@ -196,11 +201,11 @@ class VpcIpv4CidrBlockAssociation extends pulumi.CustomResource {
     VpcIpv4CidrBlockAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpv4CidrBlockAssociation:VpcIpv4CidrBlockAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpv4CidrBlockAssociation:VpcIpv4CidrBlockAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cidrBlock = registerOutput<String>('cidrBlock');
     ipv4IpamPoolId = registerOutput<String?>('ipv4IpamPoolId');
     ipv4NetmaskLength = registerOutput<int?>('ipv4NetmaskLength');
@@ -227,11 +232,11 @@ class VpcIpv4CidrBlockAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpv4CidrBlockAssociation:VpcIpv4CidrBlockAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpv4CidrBlockAssociation:VpcIpv4CidrBlockAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cidrBlock = registerOutput<String>('cidrBlock');
     ipv4IpamPoolId = registerOutput<String?>('ipv4IpamPoolId');
     ipv4NetmaskLength = registerOutput<int?>('ipv4NetmaskLength');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkOciDnsForwardingConfig {
+class const NetworkOciDnsForwardingConfig({
   /// Domain name for which the DNS queries are forwarded.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// IP address of the OCI DNS listener.
-  final pulumi.Input<String> ociDnsListenerIp;
-
-  /// Creates a new [NetworkOciDnsForwardingConfig].
-  /// [domainName] Domain name for which the DNS queries are forwarded.
-  /// [ociDnsListenerIp] IP address of the OCI DNS listener.
-  const NetworkOciDnsForwardingConfig({
-    required this.domainName,
-    required this.ociDnsListenerIp,
-  });
-
+  required final pulumi.Input<String> ociDnsListenerIp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -23,10 +16,13 @@ class NetworkOciDnsForwardingConfig {
     };
   }
 
-  factory NetworkOciDnsForwardingConfig.fromMap(Map<String, dynamic> map) {
-    return NetworkOciDnsForwardingConfig(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      ociDnsListenerIp: pulumi.Input.fromValue(map['ociDnsListenerIp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      ociDnsListenerIp: pulumi.decodeInput(
+        map['ociDnsListenerIp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

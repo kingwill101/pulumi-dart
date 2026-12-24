@@ -3,60 +3,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the certificate.
-class CertificateResponse {
+class const CertificateResponse({
   /// Certificate created date.
-  final pulumi.Input<String?>? createdDate;
+  final pulumi.Input<String?>? createdDate,
+
   /// The timestamp when the revocation is effective.
-  final pulumi.Input<String?>? effectiveAt;
+  final pulumi.Input<String?>? effectiveAt,
+
   /// Enhanced key usage of the certificate.
-  final pulumi.Input<String?>? enhancedKeyUsage;
+  final pulumi.Input<String?>? enhancedKeyUsage,
+
   /// Certificate expiry date.
-  final pulumi.Input<String?>? expiryDate;
+  final pulumi.Input<String?>? expiryDate,
+
   /// Reason for the revocation failure.
-  final pulumi.Input<String?>? failureReason;
+  final pulumi.Input<String?>? failureReason,
+
   /// Reason for revocation.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// Remarks for the revocation.
-  final pulumi.Input<String?>? remarks;
+  final pulumi.Input<String?>? remarks,
+
   /// The timestamp when the revocation is requested.
-  final pulumi.Input<String?>? requestedAt;
+  final pulumi.Input<String?>? requestedAt,
+
   /// Serial number of the certificate.
-  final pulumi.Input<String?>? serialNumber;
+  final pulumi.Input<String?>? serialNumber,
+
   /// Status of the certificate.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Subject name of the certificate.
-  final pulumi.Input<String?>? subjectName;
+  final pulumi.Input<String?>? subjectName,
+
   /// Thumbprint of the certificate.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [CertificateResponse].
-  /// [createdDate] Certificate created date.
-  /// [effectiveAt] The timestamp when the revocation is effective.
-  /// [enhancedKeyUsage] Enhanced key usage of the certificate.
-  /// [expiryDate] Certificate expiry date.
-  /// [failureReason] Reason for the revocation failure.
-  /// [reason] Reason for revocation.
-  /// [remarks] Remarks for the revocation.
-  /// [requestedAt] The timestamp when the revocation is requested.
-  /// [serialNumber] Serial number of the certificate.
-  /// [status] Status of the certificate.
-  /// [subjectName] Subject name of the certificate.
-  /// [thumbprint] Thumbprint of the certificate.
-  const CertificateResponse({
-    this.createdDate,
-    this.effectiveAt,
-    this.enhancedKeyUsage,
-    this.expiryDate,
-    this.failureReason,
-    this.reason,
-    this.remarks,
-    this.requestedAt,
-    this.serialNumber,
-    required this.status,
-    this.subjectName,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdDate': ?createdDate,
@@ -74,20 +57,47 @@ class CertificateResponse {
     };
   }
 
-  factory CertificateResponse.fromMap(Map<String, dynamic> map) {
-    return CertificateResponse(
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      effectiveAt: (() { final guardedValue = map['effectiveAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enhancedKeyUsage: (() { final guardedValue = map['enhancedKeyUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryDate: (() { final guardedValue = map['expiryDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      failureReason: (() { final guardedValue = map['failureReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      remarks: (() { final guardedValue = map['remarks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestedAt: (() { final guardedValue = map['requestedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      subjectName: (() { final guardedValue = map['subjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdDate: pulumi.decodeOptionalInput(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      effectiveAt: pulumi.decodeOptionalInput(
+        map['effectiveAt'],
+        pulumi.decodeString,
+      ),
+      enhancedKeyUsage: pulumi.decodeOptionalInput(
+        map['enhancedKeyUsage'],
+        pulumi.decodeString,
+      ),
+      expiryDate: pulumi.decodeOptionalInput(
+        map['expiryDate'],
+        pulumi.decodeString,
+      ),
+      failureReason: pulumi.decodeOptionalInput(
+        map['failureReason'],
+        pulumi.decodeString,
+      ),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      remarks: pulumi.decodeOptionalInput(map['remarks'], pulumi.decodeString),
+      requestedAt: pulumi.decodeOptionalInput(
+        map['requestedAt'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeOptionalInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      subjectName: pulumi.decodeOptionalInput(
+        map['subjectName'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

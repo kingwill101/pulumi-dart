@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_instance_args_doc}
-class GetInstanceArgs {
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [instanceId] Required.
-  /// [organizationId] Required.
-  const GetInstanceArgs({
-    required this.instanceId,
-    required this.organizationId,
-  });
-
+class const GetInstanceArgs({
+  required final pulumi.Input<String> instanceId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -25,10 +17,13 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

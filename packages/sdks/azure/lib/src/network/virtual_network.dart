@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_args.dart';
 import 'virtual_network_ddos_protection_plan.dart';
 import 'virtual_network_encryption.dart';
@@ -383,40 +384,55 @@ class VirtualNetwork extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Exactly one of `addressSpace` or `ipAddressPool` must be specified.
   late final pulumi.Output<List<String>?> addressSpaces;
+
   /// The BGP community attribute in format `&lt;as-number&gt;:&lt;community-value&gt;`.
   ///
   /// &gt; **NOTE** The `as-number` segment is the Microsoft ASN, which is always `12076` for now.
   late final pulumi.Output<String?> bgpCommunity;
+
   /// A `ddosProtectionPlan` block as documented below.
-  late final pulumi.Output<VirtualNetworkDdosProtectionPlan?> ddosProtectionPlan;
+  late final pulumi.Output<VirtualNetworkDdosProtectionPlan?>
+  ddosProtectionPlan;
+
   /// List of IP addresses of DNS servers
   ///
   /// &gt; **NOTE** Since `dnsServers` can be configured both inline and via the separate `azure.network.VirtualNetworkDnsServers` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
   late final pulumi.Output<List<String>> dnsServers;
+
   /// Specifies the Edge Zone within the Azure Region where this Virtual Network should exist. Changing this forces a new Virtual Network to be created.
   late final pulumi.Output<String?> edgeZone;
+
   /// A `encryption` block as defined below.
   late final pulumi.Output<VirtualNetworkEncryption?> encryption;
+
   /// The flow timeout in minutes for the Virtual Network, which is used to enable connection tracking for intra-VM flows. Possible values are between `4` and `30` minutes.
   late final pulumi.Output<int?> flowTimeoutInMinutes;
+
   /// The GUID of the Virtual Network.
   late final pulumi.Output<String> guid;
+
   /// One or more `ipAddressPool` blocks as defined below. Only one association of each IP type(IPv4 or IPv6) is allowed.
   ///
   /// &gt; **Note:** Exactly one of `addressSpace` or `ipAddressPool` must be specified.
   late final pulumi.Output<List<VirtualNetworkIpAddressPool>?> ipAddressPools;
+
   /// The location/region where the virtual network is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the virtual network. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Private Endpoint VNet Policies for the Virtual Network. Possible values are `Disabled` and `Basic`. Defaults to `Disabled`.
   late final pulumi.Output<String?> privateEndpointVnetPolicies;
+
   /// The name of the resource group in which to create the virtual network. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Can be specified multiple times to define multiple subnets. Each `subnet` block supports fields documented below.
   ///
   /// &gt; **NOTE** Since `subnet` can be configured both inline and via the separate `azure.network.Subnet` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
   late final pulumi.Output<List<VirtualNetworkSubnet>> subnets;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -429,26 +445,69 @@ class VirtualNetwork extends pulumi.CustomResource {
     VirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetwork:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualNetwork:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     bgpCommunity = registerOutput<String?>('bgpCommunity');
-    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>('ddosProtectionPlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkDdosProtectionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dnsServers = registerOutput<List<String>>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>(
+      'ddosProtectionPlan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkDdosProtectionPlan.fromMap,
+      ),
+    );
+    dnsServers = registerOutput<List<String>>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    encryption = registerOutput<VirtualNetworkEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<VirtualNetworkEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkEncryption.fromMap),
+    );
     flowTimeoutInMinutes = registerOutput<int?>('flowTimeoutInMinutes');
     guid = registerOutput<String>('guid');
-    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>('ipAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkIpAddressPool>(guardedValue, (value) => VirtualNetworkIpAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>(
+      'ipAddressPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualNetworkIpAddressPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointVnetPolicies = registerOutput<String?>('privateEndpointVnetPolicies');
+    privateEndpointVnetPolicies = registerOutput<String?>(
+      'privateEndpointVnetPolicies',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnets = registerOutput<List<VirtualNetworkSubnet>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkSubnet>(guardedValue, (value) => VirtualNetworkSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnets = registerOutput<List<VirtualNetworkSubnet>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualNetworkSubnet.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VirtualNetwork] resource's state with the given [name] and [id].
@@ -470,26 +529,69 @@ class VirtualNetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetwork:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualNetwork:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     bgpCommunity = registerOutput<String?>('bgpCommunity');
-    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>('ddosProtectionPlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkDdosProtectionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dnsServers = registerOutput<List<String>>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>(
+      'ddosProtectionPlan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkDdosProtectionPlan.fromMap,
+      ),
+    );
+    dnsServers = registerOutput<List<String>>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    encryption = registerOutput<VirtualNetworkEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<VirtualNetworkEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkEncryption.fromMap),
+    );
     flowTimeoutInMinutes = registerOutput<int?>('flowTimeoutInMinutes');
     guid = registerOutput<String>('guid');
-    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>('ipAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkIpAddressPool>(guardedValue, (value) => VirtualNetworkIpAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>(
+      'ipAddressPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualNetworkIpAddressPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointVnetPolicies = registerOutput<String?>('privateEndpointVnetPolicies');
+    privateEndpointVnetPolicies = registerOutput<String?>(
+      'privateEndpointVnetPolicies',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnets = registerOutput<List<VirtualNetworkSubnet>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkSubnet>(guardedValue, (value) => VirtualNetworkSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnets = registerOutput<List<VirtualNetworkSubnet>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualNetworkSubnet.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VirtualNetwork] resource.
@@ -501,20 +603,63 @@ class VirtualNetwork extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     bgpCommunity = registerOutput<String?>('bgpCommunity');
-    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>('ddosProtectionPlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkDdosProtectionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dnsServers = registerOutput<List<String>>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddosProtectionPlan = registerOutput<VirtualNetworkDdosProtectionPlan?>(
+      'ddosProtectionPlan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkDdosProtectionPlan.fromMap,
+      ),
+    );
+    dnsServers = registerOutput<List<String>>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    encryption = registerOutput<VirtualNetworkEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<VirtualNetworkEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkEncryption.fromMap),
+    );
     flowTimeoutInMinutes = registerOutput<int?>('flowTimeoutInMinutes');
     guid = registerOutput<String>('guid');
-    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>('ipAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkIpAddressPool>(guardedValue, (value) => VirtualNetworkIpAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAddressPools = registerOutput<List<VirtualNetworkIpAddressPool>?>(
+      'ipAddressPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualNetworkIpAddressPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointVnetPolicies = registerOutput<String?>('privateEndpointVnetPolicies');
+    name = registerOutput<String>('name');
+    privateEndpointVnetPolicies = registerOutput<String?>(
+      'privateEndpointVnetPolicies',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnets = registerOutput<List<VirtualNetworkSubnet>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkSubnet>(guardedValue, (value) => VirtualNetworkSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnets = registerOutput<List<VirtualNetworkSubnet>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualNetworkSubnet.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

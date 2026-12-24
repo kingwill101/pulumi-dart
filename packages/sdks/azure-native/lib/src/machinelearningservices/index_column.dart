@@ -6,28 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class IndexColumn {
   /// Specifies the column name
   final pulumi.Input<String?>? columnName;
+
   /// Specifies the data type
   final pulumi.Input<dynamic>? dataType;
 
   /// Creates a new [IndexColumn].
   /// [columnName] Specifies the column name
   /// [dataType] Specifies the data type
-  IndexColumn({
-    this.columnName,
-    pulumi.Input<dynamic>? dataType,
-  }) : dataType = dataType ?? pulumi.Input.fromValue('String');
+  new({this.columnName, pulumi.Input<dynamic>? dataType})
+    : dataType = dataType ?? pulumi.Input.fromValue('String');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'columnName': ?columnName,
-      'dataType': ?dataType,
-    };
+    return <String, dynamic>{'columnName': ?columnName, 'dataType': ?dataType};
   }
 
-  factory IndexColumn.fromMap(Map<String, dynamic> map) {
-    return IndexColumn(
-      columnName: (() { final guardedValue = map['columnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeOptionalInput(
+        map['columnName'],
+        pulumi.decodeString,
+      ),
+      dataType: pulumi.decodeOptionalInput(map['dataType'], (value) => value),
     );
   }
 }

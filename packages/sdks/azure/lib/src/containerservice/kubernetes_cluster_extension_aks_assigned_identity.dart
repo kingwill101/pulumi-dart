@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterExtensionAksAssignedIdentity {
+class const KubernetesClusterExtensionAksAssignedIdentity({
   /// The principal ID of resource identity.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The tenant ID of resource.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The identity type.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [KubernetesClusterExtensionAksAssignedIdentity].
-  /// [principalId] The principal ID of resource identity.
-  /// [tenantId] The tenant ID of resource.
-  /// [type] The identity type.
-  const KubernetesClusterExtensionAksAssignedIdentity({
-    this.principalId,
-    this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -28,11 +20,17 @@ class KubernetesClusterExtensionAksAssignedIdentity {
     };
   }
 
-  factory KubernetesClusterExtensionAksAssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterExtensionAksAssignedIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

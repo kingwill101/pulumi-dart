@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppHostingBackendManagedResourceRunService {
+class const AppHostingBackendManagedResourceRunService({
   /// (Output)
   /// The name of the Cloud Run
   /// [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service),
   /// in the format:
   /// projects/{project}/locations/{location}/services/{serviceId}
-  final pulumi.Input<String?>? service;
-
-  /// Creates a new [AppHostingBackendManagedResourceRunService].
-  /// [service] (Output)
-  const AppHostingBackendManagedResourceRunService({
-    this.service,
-  });
-
+  final pulumi.Input<String?>? service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'service': ?service,
-    };
+    return <String, dynamic>{'service': ?service};
   }
 
-  factory AppHostingBackendManagedResourceRunService.fromMap(Map<String, dynamic> map) {
-    return AppHostingBackendManagedResourceRunService(
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
     );
   }
 }

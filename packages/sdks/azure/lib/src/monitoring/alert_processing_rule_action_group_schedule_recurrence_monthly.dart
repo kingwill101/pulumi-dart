@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertProcessingRuleActionGroupScheduleRecurrenceMonthly {
+class const AlertProcessingRuleActionGroupScheduleRecurrenceMonthly({
   /// Specifies a list of dayOfMonth to recurrence. Possible values are integers between `1` - `31`.
-  final pulumi.Input<List<int>> daysOfMonths;
+  required final pulumi.Input<List<int>> daysOfMonths,
+
   /// Specifies the recurrence end time (H:M:S).
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Specifies the recurrence start time (H:M:S).
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [AlertProcessingRuleActionGroupScheduleRecurrenceMonthly].
-  /// [daysOfMonths] Specifies a list of dayOfMonth to recurrence. Possible values are integers between `1` - `31`.
-  /// [endTime] Specifies the recurrence end time (H:M:S).
-  /// [startTime] Specifies the recurrence start time (H:M:S).
-  const AlertProcessingRuleActionGroupScheduleRecurrenceMonthly({
-    required this.daysOfMonths,
-    this.endTime,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfMonths': daysOfMonths,
@@ -28,11 +20,17 @@ class AlertProcessingRuleActionGroupScheduleRecurrenceMonthly {
     };
   }
 
-  factory AlertProcessingRuleActionGroupScheduleRecurrenceMonthly.fromMap(Map<String, dynamic> map) {
-    return AlertProcessingRuleActionGroupScheduleRecurrenceMonthly(
-      daysOfMonths: pulumi.Input.fromValue((map['daysOfMonths'] as List).cast<int>()),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfMonths: pulumi.decodeInput(
+        map['daysOfMonths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

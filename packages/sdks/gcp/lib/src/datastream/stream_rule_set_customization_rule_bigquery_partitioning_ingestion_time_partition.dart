@@ -2,26 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition {
+class const StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition({
   /// Partition granularity.
   /// Possible values are: `PARTITIONING_TIME_GRANULARITY_UNSPECIFIED`, `PARTITIONING_TIME_GRANULARITY_HOUR`, `PARTITIONING_TIME_GRANULARITY_DAY`, `PARTITIONING_TIME_GRANULARITY_MONTH`, `PARTITIONING_TIME_GRANULARITY_YEAR`.
-  final pulumi.Input<String?>? partitioningTimeGranularity;
-
-  /// Creates a new [StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition].
-  /// [partitioningTimeGranularity] Partition granularity.
-  const StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition({
-    this.partitioningTimeGranularity,
-  });
-
+  final pulumi.Input<String?>? partitioningTimeGranularity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitioningTimeGranularity': ?partitioningTimeGranularity,
     };
   }
 
-  factory StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition.fromMap(Map<String, dynamic> map) {
-    return StreamRuleSetCustomizationRuleBigqueryPartitioningIngestionTimePartition(
-      partitioningTimeGranularity: (() { final guardedValue = map['partitioningTimeGranularity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitioningTimeGranularity: pulumi.decodeOptionalInput(
+        map['partitioningTimeGranularity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

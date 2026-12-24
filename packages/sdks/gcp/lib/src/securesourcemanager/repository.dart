@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_args.dart';
 import 'repository_initial_config.dart';
 import 'repository_scan_config.dart';
@@ -945,6 +946,7 @@ import 'repository_uri.dart';
 class Repository extends pulumi.CustomResource {
   /// Time the repository was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to PREVENT.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -952,31 +954,43 @@ class Repository extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the repository, which cannot exceed 500 characters.
   late final pulumi.Output<String?> description;
+
   /// Initial configurations for the repository.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryInitialConfig?> initialConfig;
+
   /// The name of the instance in which the repository is hosted.
   late final pulumi.Output<String> instance;
+
   /// The location for the Repository.
   late final pulumi.Output<String> location;
+
   /// The resource name for the Repository.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The ID for the Repository.
   late final pulumi.Output<String> repositoryId;
+
   /// Provides configuration for scanning.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryScanConfig?> scanConfig;
+
   /// Repository level service account.
   late final pulumi.Output<String?> serviceAccount;
+
   /// Unique identifier of the repository.
   late final pulumi.Output<String> uid;
+
   /// Time the repository was updated in UTC.
   late final pulumi.Output<String> updateTime;
+
   /// URIs for the repository.
   /// Structure is documented below.
   late final pulumi.Output<List<RepositoryUri>> uris;
@@ -990,25 +1004,39 @@ class Repository extends pulumi.CustomResource {
     RepositoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securesourcemanager/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    initialConfig = registerOutput<RepositoryInitialConfig?>('initialConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryInitialConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    initialConfig = registerOutput<RepositoryInitialConfig?>(
+      'initialConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryInitialConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     repositoryId = registerOutput<String>('repositoryId');
-    scanConfig = registerOutput<RepositoryScanConfig?>('scanConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryScanConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scanConfig = registerOutput<RepositoryScanConfig?>(
+      'scanConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryScanConfig.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    uris = registerOutput<List<RepositoryUri>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryUri>(guardedValue, (value) => RepositoryUri.fromMap((value as Map).cast<String, dynamic>())); });
+    uris = registerOutput<List<RepositoryUri>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RepositoryUri.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Repository] resource's state with the given [name] and [id].
@@ -1030,25 +1058,39 @@ class Repository extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securesourcemanager/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    initialConfig = registerOutput<RepositoryInitialConfig?>('initialConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryInitialConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    initialConfig = registerOutput<RepositoryInitialConfig?>(
+      'initialConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryInitialConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     repositoryId = registerOutput<String>('repositoryId');
-    scanConfig = registerOutput<RepositoryScanConfig?>('scanConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryScanConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scanConfig = registerOutput<RepositoryScanConfig?>(
+      'scanConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryScanConfig.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    uris = registerOutput<List<RepositoryUri>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryUri>(guardedValue, (value) => RepositoryUri.fromMap((value as Map).cast<String, dynamic>())); });
+    uris = registerOutput<List<RepositoryUri>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RepositoryUri.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Repository] resource.
@@ -1063,16 +1105,30 @@ class Repository extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    initialConfig = registerOutput<RepositoryInitialConfig?>('initialConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryInitialConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    initialConfig = registerOutput<RepositoryInitialConfig?>(
+      'initialConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryInitialConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     repositoryId = registerOutput<String>('repositoryId');
-    scanConfig = registerOutput<RepositoryScanConfig?>('scanConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryScanConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scanConfig = registerOutput<RepositoryScanConfig?>(
+      'scanConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryScanConfig.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    uris = registerOutput<List<RepositoryUri>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryUri>(guardedValue, (value) => RepositoryUri.fromMap((value as Map).cast<String, dynamic>())); });
+    uris = registerOutput<List<RepositoryUri>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RepositoryUri.fromMap),
+      ),
+    );
   }
 }

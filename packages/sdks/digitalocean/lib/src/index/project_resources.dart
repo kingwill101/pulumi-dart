@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_resources_args.dart';
 import 'project_resources_state.dart';
 
@@ -228,6 +229,7 @@ import 'project_resources_state.dart';
 class ProjectResources extends pulumi.CustomResource {
   /// the ID of the project
   late final pulumi.Output<String> project;
+
   /// a list of uniform resource names (URNs) for the resources associated with the project
   late final pulumi.Output<List<String>> resources;
 
@@ -240,13 +242,19 @@ class ProjectResources extends pulumi.CustomResource {
     ProjectResourcesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/projectResources:ProjectResources',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/projectResources:ProjectResources',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     project = registerOutput<String>('project');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ProjectResources] resource's state with the given [name] and [id].
@@ -268,13 +276,19 @@ class ProjectResources extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/projectResources:ProjectResources',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/projectResources:ProjectResources',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     project = registerOutput<String>('project');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ProjectResources] resource.
@@ -287,6 +301,12 @@ class ProjectResources extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     project = registerOutput<String>('project');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

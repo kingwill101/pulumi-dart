@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTrafficPolicyDocumentRuleSecondary {
-  final pulumi.Input<String?>? endpointReference;
-  final pulumi.Input<bool?>? evaluateTargetHealth;
-  final pulumi.Input<String?>? healthCheck;
-  final pulumi.Input<String?>? ruleReference;
-
-  /// Creates a new [GetTrafficPolicyDocumentRuleSecondary].
-  /// [endpointReference] Optional.
-  /// [evaluateTargetHealth] Optional.
-  /// [healthCheck] Optional.
-  /// [ruleReference] Optional.
-  const GetTrafficPolicyDocumentRuleSecondary({
-    this.endpointReference,
-    this.evaluateTargetHealth,
-    this.healthCheck,
-    this.ruleReference,
-  });
-
+class const GetTrafficPolicyDocumentRuleSecondary({
+  final pulumi.Input<String?>? endpointReference,
+  final pulumi.Input<bool?>? evaluateTargetHealth,
+  final pulumi.Input<String?>? healthCheck,
+  final pulumi.Input<String?>? ruleReference,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointReference': ?endpointReference,
@@ -29,12 +17,24 @@ class GetTrafficPolicyDocumentRuleSecondary {
     };
   }
 
-  factory GetTrafficPolicyDocumentRuleSecondary.fromMap(Map<String, dynamic> map) {
-    return GetTrafficPolicyDocumentRuleSecondary(
-      endpointReference: (() { final guardedValue = map['endpointReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      evaluateTargetHealth: (() { final guardedValue = map['evaluateTargetHealth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      healthCheck: (() { final guardedValue = map['healthCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleReference: (() { final guardedValue = map['ruleReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointReference: pulumi.decodeOptionalInput(
+        map['endpointReference'],
+        pulumi.decodeString,
+      ),
+      evaluateTargetHealth: pulumi.decodeOptionalInput(
+        map['evaluateTargetHealth'],
+        pulumi.decodeBool,
+      ),
+      healthCheck: pulumi.decodeOptionalInput(
+        map['healthCheck'],
+        pulumi.decodeString,
+      ),
+      ruleReference: pulumi.decodeOptionalInput(
+        map['ruleReference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

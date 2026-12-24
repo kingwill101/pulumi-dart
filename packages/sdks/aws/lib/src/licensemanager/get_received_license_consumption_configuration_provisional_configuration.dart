@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration {
+class const GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration({
   /// Maximum time for the provisional configuration, in minutes.
-  final pulumi.Input<int> maxTimeToLiveInMinutes;
-
-  /// Creates a new [GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration].
-  /// [maxTimeToLiveInMinutes] Maximum time for the provisional configuration, in minutes.
-  const GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration({
-    required this.maxTimeToLiveInMinutes,
-  });
-
+  required final pulumi.Input<int> maxTimeToLiveInMinutes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxTimeToLiveInMinutes': maxTimeToLiveInMinutes,
-    };
+    return <String, dynamic>{'maxTimeToLiveInMinutes': maxTimeToLiveInMinutes};
   }
 
-  factory GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetReceivedLicenseConsumptionConfigurationProvisionalConfiguration(
-      maxTimeToLiveInMinutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxTimeToLiveInMinutes'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxTimeToLiveInMinutes: pulumi.decodeInput(
+        map['maxTimeToLiveInMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

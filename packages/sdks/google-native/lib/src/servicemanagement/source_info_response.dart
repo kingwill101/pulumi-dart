@@ -3,25 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Source information used to create a Service Config
-class SourceInfoResponse {
+class const SourceInfoResponse({
   /// All files used during config generation.
-  final pulumi.Input<List<Map<String, String>>> sourceFiles;
-
-  /// Creates a new [SourceInfoResponse].
-  /// [sourceFiles] All files used during config generation.
-  const SourceInfoResponse({
-    required this.sourceFiles,
-  });
-
+  required final pulumi.Input<List<Map<String, String>>> sourceFiles,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceFiles': sourceFiles,
-    };
+    return <String, dynamic>{'sourceFiles': sourceFiles};
   }
 
-  factory SourceInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SourceInfoResponse(
-      sourceFiles: pulumi.Input.fromValue(pulumi.Input.decodeList<Map<String, String>>(map['sourceFiles']!, (value) => (value as Map).cast<String, String>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceFiles: pulumi.decodeInput(
+        map['sourceFiles'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

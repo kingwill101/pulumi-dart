@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mirroring_endpoint_group_args.dart';
 import 'mirroring_endpoint_group_association.dart';
 import 'mirroring_endpoint_group_connected_deployment_group.dart';
@@ -520,14 +521,19 @@ import 'mirroring_endpoint_group_state.dart';
 class MirroringEndpointGroup extends pulumi.CustomResource {
   /// List of associations to this endpoint group.
   /// Structure is documented below.
-  late final pulumi.Output<List<MirroringEndpointGroupAssociation>> associations;
+  late final pulumi.Output<List<MirroringEndpointGroupAssociation>>
+  associations;
+
   /// List of details about the connected deployment groups to this endpoint
   /// group.
   /// Structure is documented below.
-  late final pulumi.Output<List<MirroringEndpointGroupConnectedDeploymentGroup>> connectedDeploymentGroups;
+  late final pulumi.Output<List<MirroringEndpointGroupConnectedDeploymentGroup>>
+  connectedDeploymentGroups;
+
   /// The timestamp when the resource was created.
   /// See https://google.aip.dev/148#timestamps.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -535,45 +541,57 @@ class MirroringEndpointGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-provided description of the endpoint group.
   /// Used as additional context for the endpoint group.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Labels are key/value pairs that help to organize and filter resources.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The cloud location of the endpoint group, currently restricted to `global`.
   late final pulumi.Output<String> location;
+
   /// The deployment group that this DIRECT endpoint group is connected to, for example:
   /// `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`.
   /// See https://google.aip.dev/124.
   late final pulumi.Output<String?> mirroringDeploymentGroup;
+
   /// A list of the deployment groups that this BROKER endpoint group is
   /// connected to, for example:
   /// `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`.
   /// See https://google.aip.dev/124.
   late final pulumi.Output<List<String>?> mirroringDeploymentGroups;
+
   /// The ID to use for the endpoint group, which will become the final component
   /// of the endpoint group's resource name.
   late final pulumi.Output<String> mirroringEndpointGroupId;
+
   /// (Output)
   /// The connected deployment group's resource name, for example:
   /// `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`.
   /// See https://google.aip.dev/124.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The current state of the resource does not match the user's intended state,
   /// and the system is working to reconcile them. This is part of the normal
   /// operation (e.g. adding a new association to the group).
   /// See https://google.aip.dev/128.
   late final pulumi.Output<bool> reconciling;
+
   /// (Output)
   /// The current state of the association in this location.
   /// Possible values:
@@ -581,12 +599,14 @@ class MirroringEndpointGroup extends pulumi.CustomResource {
   /// ACTIVE
   /// OUT_OF_SYNC
   late final pulumi.Output<String> state;
+
   /// The type of the endpoint group.
   /// If left unspecified, defaults to DIRECT.
   /// Possible values:
   /// DIRECT
   /// BROKER
   late final pulumi.Output<String?> type;
+
   /// The timestamp when the resource was most recently updated.
   /// See https://google.aip.dev/148#timestamps.
   late final pulumi.Output<String> updateTime;
@@ -600,26 +620,75 @@ class MirroringEndpointGroup extends pulumi.CustomResource {
     MirroringEndpointGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/mirroringEndpointGroup:MirroringEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    associations = registerOutput<List<MirroringEndpointGroupAssociation>>('associations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupAssociation>(guardedValue, (value) => MirroringEndpointGroupAssociation.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedDeploymentGroups = registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>('connectedDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupConnectedDeploymentGroup>(guardedValue, (value) => MirroringEndpointGroupConnectedDeploymentGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:networksecurity/mirroringEndpointGroup:MirroringEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    associations = registerOutput<List<MirroringEndpointGroupAssociation>>(
+      'associations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MirroringEndpointGroupAssociation.fromMap,
+        ),
+      ),
+    );
+    connectedDeploymentGroups =
+        registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>(
+          'connectedDeploymentGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MirroringEndpointGroupConnectedDeploymentGroup.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mirroringDeploymentGroup = registerOutput<String?>('mirroringDeploymentGroup');
-    mirroringDeploymentGroups = registerOutput<List<String>?>('mirroringDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mirroringEndpointGroupId = registerOutput<String>('mirroringEndpointGroupId');
+    mirroringDeploymentGroup = registerOutput<String?>(
+      'mirroringDeploymentGroup',
+    );
+    mirroringDeploymentGroups = registerOutput<List<String>?>(
+      'mirroringDeploymentGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mirroringEndpointGroupId = registerOutput<String>(
+      'mirroringEndpointGroupId',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     state = registerOutput<String>('state');
     type = registerOutput<String?>('type');
@@ -645,25 +714,74 @@ class MirroringEndpointGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/mirroringEndpointGroup:MirroringEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associations = registerOutput<List<MirroringEndpointGroupAssociation>>('associations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupAssociation>(guardedValue, (value) => MirroringEndpointGroupAssociation.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedDeploymentGroups = registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>('connectedDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupConnectedDeploymentGroup>(guardedValue, (value) => MirroringEndpointGroupConnectedDeploymentGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:networksecurity/mirroringEndpointGroup:MirroringEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associations = registerOutput<List<MirroringEndpointGroupAssociation>>(
+      'associations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MirroringEndpointGroupAssociation.fromMap,
+        ),
+      ),
+    );
+    connectedDeploymentGroups =
+        registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>(
+          'connectedDeploymentGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MirroringEndpointGroupConnectedDeploymentGroup.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mirroringDeploymentGroup = registerOutput<String?>('mirroringDeploymentGroup');
-    mirroringDeploymentGroups = registerOutput<List<String>?>('mirroringDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mirroringEndpointGroupId = registerOutput<String>('mirroringEndpointGroupId');
+    mirroringDeploymentGroup = registerOutput<String?>(
+      'mirroringDeploymentGroup',
+    );
+    mirroringDeploymentGroups = registerOutput<List<String>?>(
+      'mirroringDeploymentGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mirroringEndpointGroupId = registerOutput<String>(
+      'mirroringEndpointGroupId',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     this.state = registerOutput<String>('state');
     type = registerOutput<String?>('type');
@@ -677,23 +795,72 @@ class MirroringEndpointGroup extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    associations = registerOutput<List<MirroringEndpointGroupAssociation>>('associations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupAssociation>(guardedValue, (value) => MirroringEndpointGroupAssociation.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedDeploymentGroups = registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>('connectedDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MirroringEndpointGroupConnectedDeploymentGroup>(guardedValue, (value) => MirroringEndpointGroupConnectedDeploymentGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    associations = registerOutput<List<MirroringEndpointGroupAssociation>>(
+      'associations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MirroringEndpointGroupAssociation.fromMap,
+        ),
+      ),
+    );
+    connectedDeploymentGroups =
+        registerOutput<List<MirroringEndpointGroupConnectedDeploymentGroup>>(
+          'connectedDeploymentGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MirroringEndpointGroupConnectedDeploymentGroup.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mirroringDeploymentGroup = registerOutput<String?>('mirroringDeploymentGroup');
-    mirroringDeploymentGroups = registerOutput<List<String>?>('mirroringDeploymentGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mirroringEndpointGroupId = registerOutput<String>('mirroringEndpointGroupId');
-    this.name = registerOutput<String>('name');
+    mirroringDeploymentGroup = registerOutput<String?>(
+      'mirroringDeploymentGroup',
+    );
+    mirroringDeploymentGroups = registerOutput<List<String>?>(
+      'mirroringDeploymentGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mirroringEndpointGroupId = registerOutput<String>(
+      'mirroringEndpointGroupId',
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     state = registerOutput<String>('state');
     type = registerOutput<String?>('type');

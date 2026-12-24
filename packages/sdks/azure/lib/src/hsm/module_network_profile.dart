@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ModuleNetworkProfile {
+class const ModuleNetworkProfile({
   /// The private IPv4 address of the network interface. Changing this forces a new Dedicated Hardware Security Module to be created.
-  final pulumi.Input<List<String>> networkInterfacePrivateIpAddresses;
+  required final pulumi.Input<List<String>> networkInterfacePrivateIpAddresses,
+
   /// The ID of the subnet. Changing this forces a new Dedicated Hardware Security Module to be created.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [ModuleNetworkProfile].
-  /// [networkInterfacePrivateIpAddresses] The private IPv4 address of the network interface. Changing this forces a new Dedicated Hardware Security Module to be created.
-  /// [subnetId] The ID of the subnet. Changing this forces a new Dedicated Hardware Security Module to be created.
-  const ModuleNetworkProfile({
-    required this.networkInterfacePrivateIpAddresses,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkInterfacePrivateIpAddresses': networkInterfacePrivateIpAddresses,
@@ -23,10 +16,13 @@ class ModuleNetworkProfile {
     };
   }
 
-  factory ModuleNetworkProfile.fromMap(Map<String, dynamic> map) {
-    return ModuleNetworkProfile(
-      networkInterfacePrivateIpAddresses: pulumi.Input.fromValue((map['networkInterfacePrivateIpAddresses'] as List).cast<String>()),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkInterfacePrivateIpAddresses: pulumi.decodeInput(
+        map['networkInterfacePrivateIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of Shielded Nodes feature.
-class ShieldedNodesResponse {
+class const ShieldedNodesResponse({
   /// Whether Shielded Nodes features are enabled on all nodes in this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ShieldedNodesResponse].
-  /// [enabled] Whether Shielded Nodes features are enabled on all nodes in this cluster.
-  const ShieldedNodesResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ShieldedNodesResponse.fromMap(Map<String, dynamic> map) {
-    return ShieldedNodesResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

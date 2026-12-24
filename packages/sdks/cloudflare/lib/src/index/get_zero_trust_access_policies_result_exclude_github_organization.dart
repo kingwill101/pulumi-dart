@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPoliciesResultExcludeGithubOrganization {
+class const GetZeroTrustAccessPoliciesResultExcludeGithubOrganization({
   /// The ID of your Github identity provider.
-  final pulumi.Input<String> identityProviderId;
+  required final pulumi.Input<String> identityProviderId,
+
   /// The name of the organization.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the team
-  final pulumi.Input<String> team;
-
-  /// Creates a new [GetZeroTrustAccessPoliciesResultExcludeGithubOrganization].
-  /// [identityProviderId] The ID of your Github identity provider.
-  /// [name] The name of the organization.
-  /// [team] The name of the team
-  const GetZeroTrustAccessPoliciesResultExcludeGithubOrganization({
-    required this.identityProviderId,
-    required this.name,
-    required this.team,
-  });
-
+  required final pulumi.Input<String> team,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityProviderId': identityProviderId,
@@ -28,11 +20,14 @@ class GetZeroTrustAccessPoliciesResultExcludeGithubOrganization {
     };
   }
 
-  factory GetZeroTrustAccessPoliciesResultExcludeGithubOrganization.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPoliciesResultExcludeGithubOrganization(
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      team: pulumi.Input.fromValue(map['team'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      team: pulumi.decodeInput(map['team'], pulumi.decodeString),
     );
   }
 }

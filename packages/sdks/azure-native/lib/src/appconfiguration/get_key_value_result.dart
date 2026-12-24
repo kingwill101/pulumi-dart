@@ -1,65 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKeyValue.
-class GetKeyValueResult {
+class const GetKeyValueResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The content type of the key-value's value.
   /// Providing a proper content-type can enable transformations of values when they are retrieved by applications.
-  final String? contentType;
+  final String? contentType,
+
   /// An ETag indicating the state of a key-value within a configuration store.
-  final String? eTag;
+  final String? eTag,
+
   /// The resource ID.
-  final String? id;
+  final String? id,
+
   /// The primary identifier of a key-value.
   /// The key is used in unison with the label to uniquely identify a key-value.
-  final String? key;
+  final String? key,
+
   /// A value used to group key-values.
   /// The label is used in unison with the key to uniquely identify a key-value.
-  final String? label;
+  final String? label,
+
   /// The last time a modifying operation was performed on the given key-value.
-  final String? lastModified;
+  final String? lastModified,
+
   /// A value indicating whether the key-value is locked.
   /// A locked key-value may not be modified until it is unlocked.
-  final bool? locked;
+  final bool? locked,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// A dictionary of tags that can help identify what a key-value may be applicable for.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource.
-  final String? type;
+  final String? type,
+
   /// The value of the key-value.
-  final String? value;
-
-  /// Creates a new [GetKeyValueResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [contentType] The content type of the key-value's value.
-  /// [eTag] An ETag indicating the state of a key-value within a configuration store.
-  /// [id] The resource ID.
-  /// [key] The primary identifier of a key-value.
-  /// [label] A value used to group key-values.
-  /// [lastModified] The last time a modifying operation was performed on the given key-value.
-  /// [locked] A value indicating whether the key-value is locked.
-  /// [name] The name of the resource.
-  /// [tags] A dictionary of tags that can help identify what a key-value may be applicable for.
-  /// [type] The type of the resource.
-  /// [value] The value of the key-value.
-  const GetKeyValueResult({
-    this.azureApiVersion,
-    this.contentType,
-    this.eTag,
-    this.id,
-    this.key,
-    this.label,
-    this.lastModified,
-    this.locked,
-    this.name,
-    this.tags,
-    this.type,
-    this.value,
-  });
-
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -77,20 +61,32 @@ class GetKeyValueResult {
     };
   }
 
-  factory GetKeyValueResult.fromMap(Map<String, dynamic> map) {
-    return GetKeyValueResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locked: (() { final guardedValue = map['locked']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      eTag: pulumi.decodeOptional(map['eTag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      label: pulumi.decodeOptional(map['label'], pulumi.decodeString),
+      lastModified: pulumi.decodeOptional(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      locked: pulumi.decodeOptional(map['locked'], pulumi.decodeBool),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

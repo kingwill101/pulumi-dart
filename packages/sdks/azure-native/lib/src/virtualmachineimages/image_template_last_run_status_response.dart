@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the latest status of running an image template
-class ImageTemplateLastRunStatusResponse {
+class const ImageTemplateLastRunStatusResponse({
   /// End time of the last run (UTC)
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Verbose information about the last run state
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// State of the last run
-  final pulumi.Input<String?>? runState;
+  final pulumi.Input<String?>? runState,
+
   /// Sub-state of the last run
-  final pulumi.Input<String?>? runSubState;
+  final pulumi.Input<String?>? runSubState,
+
   /// Start time of the last run (UTC)
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [ImageTemplateLastRunStatusResponse].
-  /// [endTime] End time of the last run (UTC)
-  /// [message] Verbose information about the last run state
-  /// [runState] State of the last run
-  /// [runSubState] Sub-state of the last run
-  /// [startTime] Start time of the last run (UTC)
-  const ImageTemplateLastRunStatusResponse({
-    this.endTime,
-    this.message,
-    this.runState,
-    this.runSubState,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': ?endTime,
@@ -39,13 +29,22 @@ class ImageTemplateLastRunStatusResponse {
     };
   }
 
-  factory ImageTemplateLastRunStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ImageTemplateLastRunStatusResponse(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runState: (() { final guardedValue = map['runState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runSubState: (() { final guardedValue = map['runSubState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      runState: pulumi.decodeOptionalInput(
+        map['runState'],
+        pulumi.decodeString,
+      ),
+      runSubState: pulumi.decodeOptionalInput(
+        map['runSubState'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

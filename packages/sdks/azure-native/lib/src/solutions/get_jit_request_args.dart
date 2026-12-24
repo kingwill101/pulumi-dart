@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJitRequest.
 /// {@endtemplate}
 /// {@macro pulumi_solutions_get_jit_request_args_doc}
-class GetJitRequestArgs {
+class const GetJitRequestArgs({
   /// The name of the JIT request.
-  final pulumi.Input<String> jitRequestName;
+  required final pulumi.Input<String> jitRequestName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetJitRequestArgs].
-  /// [jitRequestName] The name of the JIT request.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetJitRequestArgs({
-    required this.jitRequestName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jitRequestName': jitRequestName,
@@ -27,10 +20,16 @@ class GetJitRequestArgs {
     };
   }
 
-  factory GetJitRequestArgs.fromMap(Map<String, dynamic> map) {
-    return GetJitRequestArgs(
-      jitRequestName: pulumi.Input.fromValue(map['jitRequestName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jitRequestName: pulumi.decodeInput(
+        map['jitRequestName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

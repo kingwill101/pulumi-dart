@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSessionHost.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_session_host_args_doc}
-class GetSessionHostArgs {
+class const GetSessionHostArgs({
   /// The name of the host pool within the specified resource group
-  final pulumi.Input<String> hostPoolName;
+  required final pulumi.Input<String> hostPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the session host within the specified host pool
-  final pulumi.Input<String> sessionHostName;
-
-  /// Creates a new [GetSessionHostArgs].
-  /// [hostPoolName] The name of the host pool within the specified resource group
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sessionHostName] The name of the session host within the specified host pool
-  const GetSessionHostArgs({
-    required this.hostPoolName,
-    required this.resourceGroupName,
-    required this.sessionHostName,
-  });
-
+  required final pulumi.Input<String> sessionHostName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostPoolName': hostPoolName,
@@ -32,11 +24,20 @@ class GetSessionHostArgs {
     };
   }
 
-  factory GetSessionHostArgs.fromMap(Map<String, dynamic> map) {
-    return GetSessionHostArgs(
-      hostPoolName: pulumi.Input.fromValue(map['hostPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sessionHostName: pulumi.Input.fromValue(map['sessionHostName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostPoolName: pulumi.decodeInput(
+        map['hostPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sessionHostName: pulumi.decodeInput(
+        map['sessionHostName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

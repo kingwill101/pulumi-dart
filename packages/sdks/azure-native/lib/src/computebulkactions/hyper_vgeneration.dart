@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HyperVGenerations supported by Azure VMs.
-enum HyperVGeneration implements pulumi.PulumiEnum<String> {
+enum HyperVGeneration(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   gen1("Gen1"),
   gen2("Gen2");
 
-  const HyperVGeneration(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HyperVGeneration fromValue(String value) {
-    for (final item in HyperVGeneration.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HyperVGeneration value: $value');
-  }
+  static HyperVGeneration fromValue(String value) => switch (value) {
+    "Gen1" => .gen1,
+    "Gen2" => .gen2,
+    _ => throw ArgumentError('Unknown HyperVGeneration value: $value'),
+  };
 }

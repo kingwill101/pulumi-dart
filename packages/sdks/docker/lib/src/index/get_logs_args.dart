@@ -6,48 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLogs.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_logs_get_logs_args_doc}
-class GetLogsArgs {
-  final pulumi.Input<bool?>? details;
+class const GetLogsArgs({
+  final pulumi.Input<bool?>? details,
+
   /// Discard headers that docker appends to each log entry
-  final pulumi.Input<bool?>? discardHeaders;
-  final pulumi.Input<bool?>? follow;
+  final pulumi.Input<bool?>? discardHeaders,
+  final pulumi.Input<bool?>? follow,
+
   /// If true populate computed value `logsListString`
-  final pulumi.Input<bool?>? logsListStringEnabled;
+  final pulumi.Input<bool?>? logsListStringEnabled,
+
   /// The name of the Docker Container
-  final pulumi.Input<String> name;
-  final pulumi.Input<bool?>? showStderr;
-  final pulumi.Input<bool?>? showStdout;
-  final pulumi.Input<String?>? since;
-  final pulumi.Input<String?>? tail;
-  final pulumi.Input<bool?>? timestamps;
-  final pulumi.Input<String?>? until;
-
-  /// Creates a new [GetLogsArgs].
-  /// [details] Optional.
-  /// [discardHeaders] Discard headers that docker appends to each log entry
-  /// [follow] Optional.
-  /// [logsListStringEnabled] If true populate computed value `logsListString`
-  /// [name] The name of the Docker Container
-  /// [showStderr] Optional.
-  /// [showStdout] Optional.
-  /// [since] Optional.
-  /// [tail] Optional.
-  /// [timestamps] Optional.
-  /// [until] Optional.
-  const GetLogsArgs({
-    this.details,
-    this.discardHeaders,
-    this.follow,
-    this.logsListStringEnabled,
-    required this.name,
-    this.showStderr,
-    this.showStdout,
-    this.since,
-    this.tail,
-    this.timestamps,
-    this.until,
-  });
-
+  required final pulumi.Input<String> name,
+  final pulumi.Input<bool?>? showStderr,
+  final pulumi.Input<bool?>? showStdout,
+  final pulumi.Input<String?>? since,
+  final pulumi.Input<String?>? tail,
+  final pulumi.Input<bool?>? timestamps,
+  final pulumi.Input<String?>? until,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'details': ?details,
@@ -64,19 +41,34 @@ class GetLogsArgs {
     };
   }
 
-  factory GetLogsArgs.fromMap(Map<String, dynamic> map) {
-    return GetLogsArgs(
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      discardHeaders: (() { final guardedValue = map['discardHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      follow: (() { final guardedValue = map['follow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logsListStringEnabled: (() { final guardedValue = map['logsListStringEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      showStderr: (() { final guardedValue = map['showStderr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      showStdout: (() { final guardedValue = map['showStdout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      since: (() { final guardedValue = map['since']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tail: (() { final guardedValue = map['tail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timestamps: (() { final guardedValue = map['timestamps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      until: (() { final guardedValue = map['until']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeOptionalInput(map['details'], pulumi.decodeBool),
+      discardHeaders: pulumi.decodeOptionalInput(
+        map['discardHeaders'],
+        pulumi.decodeBool,
+      ),
+      follow: pulumi.decodeOptionalInput(map['follow'], pulumi.decodeBool),
+      logsListStringEnabled: pulumi.decodeOptionalInput(
+        map['logsListStringEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      showStderr: pulumi.decodeOptionalInput(
+        map['showStderr'],
+        pulumi.decodeBool,
+      ),
+      showStdout: pulumi.decodeOptionalInput(
+        map['showStdout'],
+        pulumi.decodeBool,
+      ),
+      since: pulumi.decodeOptionalInput(map['since'], pulumi.decodeString),
+      tail: pulumi.decodeOptionalInput(map['tail'], pulumi.decodeString),
+      timestamps: pulumi.decodeOptionalInput(
+        map['timestamps'],
+        pulumi.decodeBool,
+      ),
+      until: pulumi.decodeOptionalInput(map['until'], pulumi.decodeString),
     );
   }
 }

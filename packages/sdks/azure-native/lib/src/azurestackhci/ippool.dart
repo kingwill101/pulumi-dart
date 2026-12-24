@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes IPPool
-class IPPool {
+class const IPPool({
   /// End of the IP address pool
-  final pulumi.Input<String?>? end;
+  final pulumi.Input<String?>? end,
+
   /// Type of the IP Pool [vm, vippool]
-  final pulumi.Input<dynamic>? ipPoolType;
+  final pulumi.Input<dynamic>? ipPoolType,
+
   /// Name of the IP-Pool
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Start of the IP address pool
-  final pulumi.Input<String?>? start;
-
-  /// Creates a new [IPPool].
-  /// [end] End of the IP address pool
-  /// [ipPoolType] Type of the IP Pool [vm, vippool]
-  /// [name] Name of the IP-Pool
-  /// [start] Start of the IP address pool
-  const IPPool({
-    this.end,
-    this.ipPoolType,
-    this.name,
-    this.start,
-  });
-
+  final pulumi.Input<String?>? start,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'end': ?end,
@@ -34,12 +25,15 @@ class IPPool {
     };
   }
 
-  factory IPPool.fromMap(Map<String, dynamic> map) {
-    return IPPool(
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipPoolType: (() { final guardedValue = map['ipPoolType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeOptionalInput(map['end'], pulumi.decodeString),
+      ipPoolType: pulumi.decodeOptionalInput(
+        map['ipPoolType'],
+        (value) => value,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeString),
     );
   }
 }

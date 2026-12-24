@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StorageBoxSubaccountAccessSettings {
+class const StorageBoxSubaccountAccessSettings({
   /// Whether access from outside the Hetzner network is allowed.
-  final pulumi.Input<bool?>? reachableExternally;
+  final pulumi.Input<bool?>? reachableExternally,
+
   /// Whether the Subaccount is read-only.
-  final pulumi.Input<bool?>? readonly;
+  final pulumi.Input<bool?>? readonly,
+
   /// Whether the Samba subsystem is enabled.
-  final pulumi.Input<bool?>? sambaEnabled;
+  final pulumi.Input<bool?>? sambaEnabled,
+
   /// Whether the SSH subsystem is enabled.
-  final pulumi.Input<bool?>? sshEnabled;
+  final pulumi.Input<bool?>? sshEnabled,
+
   /// Whether the WebDAV subsystem is enabled.
-  final pulumi.Input<bool?>? webdavEnabled;
-
-  /// Creates a new [StorageBoxSubaccountAccessSettings].
-  /// [reachableExternally] Whether access from outside the Hetzner network is allowed.
-  /// [readonly] Whether the Subaccount is read-only.
-  /// [sambaEnabled] Whether the Samba subsystem is enabled.
-  /// [sshEnabled] Whether the SSH subsystem is enabled.
-  /// [webdavEnabled] Whether the WebDAV subsystem is enabled.
-  const StorageBoxSubaccountAccessSettings({
-    this.reachableExternally,
-    this.readonly,
-    this.sambaEnabled,
-    this.sshEnabled,
-    this.webdavEnabled,
-  });
-
+  final pulumi.Input<bool?>? webdavEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reachableExternally': ?reachableExternally,
@@ -38,13 +28,25 @@ class StorageBoxSubaccountAccessSettings {
     };
   }
 
-  factory StorageBoxSubaccountAccessSettings.fromMap(Map<String, dynamic> map) {
-    return StorageBoxSubaccountAccessSettings(
-      reachableExternally: (() { final guardedValue = map['reachableExternally']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      readonly: (() { final guardedValue = map['readonly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sambaEnabled: (() { final guardedValue = map['sambaEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sshEnabled: (() { final guardedValue = map['sshEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      webdavEnabled: (() { final guardedValue = map['webdavEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reachableExternally: pulumi.decodeOptionalInput(
+        map['reachableExternally'],
+        pulumi.decodeBool,
+      ),
+      readonly: pulumi.decodeOptionalInput(map['readonly'], pulumi.decodeBool),
+      sambaEnabled: pulumi.decodeOptionalInput(
+        map['sambaEnabled'],
+        pulumi.decodeBool,
+      ),
+      sshEnabled: pulumi.decodeOptionalInput(
+        map['sshEnabled'],
+        pulumi.decodeBool,
+      ),
+      webdavEnabled: pulumi.decodeOptionalInput(
+        map['webdavEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Publisher contains information about the publisher of this Note.
-class PublisherContaineranalysisV1alpha1 {
+class const PublisherContaineranalysisV1alpha1({
   /// Provides information about the authority of the issuing party to release the document, in particular, the party's constituency and responsibilities or other obligations.
-  final pulumi.Input<String?>? issuingAuthority;
+  final pulumi.Input<String?>? issuingAuthority,
+
   /// Name of the publisher. Examples: 'Google', 'Google Cloud Platform'.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The context or namespace. Contains a URL which is under control of the issuing party and can be used as a globally unique identifier for that issuing party. Example: https://csaf.io
-  final pulumi.Input<String?>? publisherNamespace;
-
-  /// Creates a new [PublisherContaineranalysisV1alpha1].
-  /// [issuingAuthority] Provides information about the authority of the issuing party to release the document, in particular, the party's constituency and responsibilities or other obligations.
-  /// [name] Name of the publisher. Examples: 'Google', 'Google Cloud Platform'.
-  /// [publisherNamespace] The context or namespace. Contains a URL which is under control of the issuing party and can be used as a globally unique identifier for that issuing party. Example: https://csaf.io
-  const PublisherContaineranalysisV1alpha1({
-    this.issuingAuthority,
-    this.name,
-    this.publisherNamespace,
-  });
-
+  final pulumi.Input<String?>? publisherNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'issuingAuthority': ?issuingAuthority,
@@ -29,11 +21,17 @@ class PublisherContaineranalysisV1alpha1 {
     };
   }
 
-  factory PublisherContaineranalysisV1alpha1.fromMap(Map<String, dynamic> map) {
-    return PublisherContaineranalysisV1alpha1(
-      issuingAuthority: (() { final guardedValue = map['issuingAuthority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisherNamespace: (() { final guardedValue = map['publisherNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuingAuthority: pulumi.decodeOptionalInput(
+        map['issuingAuthority'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      publisherNamespace: pulumi.decodeOptionalInput(
+        map['publisherNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

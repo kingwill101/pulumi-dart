@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This message only contains a field of boolean array.
-class GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse {
+class const GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse({
   /// Boolean array.
-  final pulumi.Input<List<bool>> booleanValues;
-
-  /// Creates a new [GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse].
-  /// [booleanValues] Boolean array.
-  const GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse({
-    required this.booleanValues,
-  });
-
+  required final pulumi.Input<List<bool>> booleanValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'booleanValues': booleanValues,
-    };
+    return <String, dynamic>{'booleanValues': booleanValues};
   }
 
-  factory GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIntegrationsV1alphaBooleanParameterArrayResponse(
-      booleanValues: pulumi.Input.fromValue((map['booleanValues'] as List).cast<bool>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      booleanValues: pulumi.decodeInput(
+        map['booleanValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerPoolOriginHeader {
+class const GetLoadBalancerPoolOriginHeader({
   /// The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin.
-  final pulumi.Input<List<String>> hosts;
-
-  /// Creates a new [GetLoadBalancerPoolOriginHeader].
-  /// [hosts] The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin.
-  const GetLoadBalancerPoolOriginHeader({
-    required this.hosts,
-  });
-
+  required final pulumi.Input<List<String>> hosts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hosts': hosts,
-    };
+    return <String, dynamic>{'hosts': hosts};
   }
 
-  factory GetLoadBalancerPoolOriginHeader.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerPoolOriginHeader(
-      hosts: pulumi.Input.fromValue((map['hosts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hosts: pulumi.decodeInput(
+        map['hosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

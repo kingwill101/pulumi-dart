@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchTemplateTagSpecification {
+class const LaunchTemplateTagSpecification({
   /// The type of resource to tag.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// A map of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [LaunchTemplateTagSpecification].
-  /// [resourceType] The type of resource to tag.
-  /// [tags] A map of tags to assign to the resource.
-  const LaunchTemplateTagSpecification({
-    this.resourceType,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceType': ?resourceType,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'resourceType': ?resourceType, 'tags': ?tags};
   }
 
-  factory LaunchTemplateTagSpecification.fromMap(Map<String, dynamic> map) {
-    return LaunchTemplateTagSpecification(
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_detector_args.dart';
 import 'get_detector_result.dart';
 import 'get_finding_ids_args.dart';
@@ -116,11 +117,13 @@ pulumi.Output<GetDetectorResult> getDetectorOutput(
   GetDetectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:guardduty/getDetector:getDetector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDetectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:guardduty/getDetector:getDetector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDetectorResult.fromMap);
 }
 
 /// Data source for managing an AWS GuardDuty Finding IDs.
@@ -247,9 +250,11 @@ pulumi.Output<GetFindingIdsResult> getFindingIdsOutput(
   GetFindingIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:guardduty/getFindingIds:getFindingIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFindingIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:guardduty/getFindingIds:getFindingIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFindingIdsResult.fromMap);
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_datareplication_get_private_endpoint_connection_args_doc}
-class GetPrivateEndpointConnectionArgs {
+class const GetPrivateEndpointConnectionArgs({
   /// The private endpoint connection name.
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The vault name.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetPrivateEndpointConnectionArgs].
-  /// [privateEndpointConnectionName] The private endpoint connection name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vaultName] The vault name.
-  const GetPrivateEndpointConnectionArgs({
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateEndpointConnectionName': privateEndpointConnectionName,
@@ -32,11 +24,17 @@ class GetPrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetPrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointConnectionArgs(
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

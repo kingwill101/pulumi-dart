@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationAttributeBusinessOwner {
+class const GetApplicationAttributeBusinessOwner({
   /// Optional. Contact's name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Required. Email address of the contacts.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [GetApplicationAttributeBusinessOwner].
-  /// [displayName] Optional. Contact's name.
-  /// [email] Required. Email address of the contacts.
-  const GetApplicationAttributeBusinessOwner({
-    required this.displayName,
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': displayName,
-      'email': email,
-    };
+    return <String, dynamic>{'displayName': displayName, 'email': email};
   }
 
-  factory GetApplicationAttributeBusinessOwner.fromMap(Map<String, dynamic> map) {
-    return GetApplicationAttributeBusinessOwner(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      email: pulumi.Input.fromValue(map['email'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
     );
   }
 }

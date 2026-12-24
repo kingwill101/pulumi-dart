@@ -2,27 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVaultIdentity {
-  final pulumi.Input<List<String>> identityIds;
+class const GetVaultIdentity({
+  required final pulumi.Input<List<String>> identityIds,
+
   /// The Principal ID associated with this Managed Service Identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The Tenant ID associated with this Managed Service Identity.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The identity type of this Managed Service Identity.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetVaultIdentity].
-  /// [identityIds] Required.
-  /// [principalId] The Principal ID associated with this Managed Service Identity.
-  /// [tenantId] The Tenant ID associated with this Managed Service Identity.
-  /// [type] The identity type of this Managed Service Identity.
-  const GetVaultIdentity({
-    required this.identityIds,
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityIds': identityIds,
@@ -32,12 +23,15 @@ class GetVaultIdentity {
     };
   }
 
-  factory GetVaultIdentity.fromMap(Map<String, dynamic> map) {
-    return GetVaultIdentity(
-      identityIds: pulumi.Input.fromValue((map['identityIds'] as List).cast<String>()),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

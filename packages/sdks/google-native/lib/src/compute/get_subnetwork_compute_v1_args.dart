@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubnetwork.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_subnetwork_compute_v1_args_doc}
-class GetSubnetworkComputeV1Args {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> subnetwork;
-
-  /// Creates a new [GetSubnetworkComputeV1Args].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [subnetwork] Required.
-  const GetSubnetworkComputeV1Args({
-    this.project,
-    required this.region,
-    required this.subnetwork,
-  });
-
+class const GetSubnetworkComputeV1Args({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> subnetwork,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetSubnetworkComputeV1Args {
     };
   }
 
-  factory GetSubnetworkComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetSubnetworkComputeV1Args(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      subnetwork: pulumi.Input.fromValue(map['subnetwork'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      subnetwork: pulumi.decodeInput(map['subnetwork'], pulumi.decodeString),
     );
   }
 }

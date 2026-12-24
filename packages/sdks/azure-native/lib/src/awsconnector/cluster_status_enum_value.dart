@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ClusterStatusEnumValue
-class ClusterStatusEnumValue {
+class const ClusterStatusEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [ClusterStatusEnumValue].
-  /// [value] Property value
-  const ClusterStatusEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ClusterStatusEnumValue.fromMap(Map<String, dynamic> map) {
-    return ClusterStatusEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccessRuleConfiguration {
+class const GetAccessRuleConfiguration({
   /// For `target: ip`: The configuration target. You must set the target to `ip` when specifying an IP address in the rule.
-  final pulumi.Input<String> target;
+  required final pulumi.Input<String> target,
+
   /// For `target: ip`: The IP address to match. This address will be compared to the IP address of incoming requests.
   ///
   /// For `target: ip6`: The IPv6 address to match.
@@ -14,27 +15,16 @@ class GetAccessRuleConfiguration {
   /// For `target: asn`: The AS number to match.
   ///
   /// For `target: country`: The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to [IP Access rules: Parameters](https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country).
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetAccessRuleConfiguration].
-  /// [target] For `target: ip`: The configuration target. You must set the target to `ip` when specifying an IP address in the rule.
-  /// [value] For `target: ip`: The IP address to match. This address will be compared to the IP address of incoming requests.
-  const GetAccessRuleConfiguration({
-    required this.target,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'target': target,
-      'value': value,
-    };
+    return <String, dynamic>{'target': target, 'value': value};
   }
 
-  factory GetAccessRuleConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetAccessRuleConfiguration(
-      target: pulumi.Input.fromValue(map['target'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Public IP Address associated with azure firewall.
-class AzureFirewallPublicIPAddressResponse {
+class const AzureFirewallPublicIPAddressResponse({
   /// Public IP Address value.
-  final pulumi.Input<String?>? address;
-
-  /// Creates a new [AzureFirewallPublicIPAddressResponse].
-  /// [address] Public IP Address value.
-  const AzureFirewallPublicIPAddressResponse({
-    this.address,
-  });
-
+  final pulumi.Input<String?>? address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-    };
+    return <String, dynamic>{'address': ?address};
   }
 
-  factory AzureFirewallPublicIPAddressResponse.fromMap(Map<String, dynamic> map) {
-    return AzureFirewallPublicIPAddressResponse(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
     );
   }
 }

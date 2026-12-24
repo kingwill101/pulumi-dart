@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineModelToUploadEncryptionSpec {
+class const AiTrainingPipelineModelToUploadEncryptionSpec({
   /// The Cloud KMS resource identifier of the customer-managed encryption key used to protect the training pipeline.
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [AiTrainingPipelineModelToUploadEncryptionSpec].
-  /// [kmsKeyName] The Cloud KMS resource identifier of the customer-managed encryption key used to protect the training pipeline.
-  const AiTrainingPipelineModelToUploadEncryptionSpec({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory AiTrainingPipelineModelToUploadEncryptionSpec.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineModelToUploadEncryptionSpec(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

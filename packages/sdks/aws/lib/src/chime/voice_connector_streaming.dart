@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'voice_connector_streaming_args.dart';
 import 'voice_connector_streaming_media_insights_configuration.dart';
 import 'voice_connector_streaming_state.dart';
@@ -728,14 +729,20 @@ import 'voice_connector_streaming_state.dart';
 class VoiceConnectorStreaming extends pulumi.CustomResource {
   /// The retention period, in hours, for the Amazon Kinesis data.
   late final pulumi.Output<int> dataRetention;
+
   /// When true, media streaming to Amazon Kinesis is turned off. Default: `false`
   late final pulumi.Output<bool?> disabled;
+
   /// The media insights configuration. See `mediaInsightsConfiguration`.
-  late final pulumi.Output<VoiceConnectorStreamingMediaInsightsConfiguration?> mediaInsightsConfiguration;
+  late final pulumi.Output<VoiceConnectorStreamingMediaInsightsConfiguration?>
+  mediaInsightsConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The streaming notification targets. Valid Values: `EventBridge | SNS | SQS`
   late final pulumi.Output<List<String>?> streamingNotificationTargets;
+
   /// The Amazon Chime Voice Connector ID.
   late final pulumi.Output<String> voiceConnectorId;
 
@@ -748,16 +755,29 @@ class VoiceConnectorStreaming extends pulumi.CustomResource {
     VoiceConnectorStreamingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorStreaming:VoiceConnectorStreaming',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:chime/voiceConnectorStreaming:VoiceConnectorStreaming',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     dataRetention = registerOutput<int>('dataRetention');
     disabled = registerOutput<bool?>('disabled');
-    mediaInsightsConfiguration = registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>('mediaInsightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VoiceConnectorStreamingMediaInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mediaInsightsConfiguration =
+        registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>(
+          'mediaInsightsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VoiceConnectorStreamingMediaInsightsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    streamingNotificationTargets = registerOutput<List<String>?>('streamingNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    streamingNotificationTargets = registerOutput<List<String>?>(
+      'streamingNotificationTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }
 
@@ -780,16 +800,29 @@ class VoiceConnectorStreaming extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorStreaming:VoiceConnectorStreaming',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:chime/voiceConnectorStreaming:VoiceConnectorStreaming',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataRetention = registerOutput<int>('dataRetention');
     disabled = registerOutput<bool?>('disabled');
-    mediaInsightsConfiguration = registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>('mediaInsightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VoiceConnectorStreamingMediaInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mediaInsightsConfiguration =
+        registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>(
+          'mediaInsightsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VoiceConnectorStreamingMediaInsightsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    streamingNotificationTargets = registerOutput<List<String>?>('streamingNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    streamingNotificationTargets = registerOutput<List<String>?>(
+      'streamingNotificationTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }
 
@@ -804,9 +837,22 @@ class VoiceConnectorStreaming extends pulumi.CustomResource {
       ) {
     dataRetention = registerOutput<int>('dataRetention');
     disabled = registerOutput<bool?>('disabled');
-    mediaInsightsConfiguration = registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>('mediaInsightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VoiceConnectorStreamingMediaInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mediaInsightsConfiguration =
+        registerOutput<VoiceConnectorStreamingMediaInsightsConfiguration?>(
+          'mediaInsightsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VoiceConnectorStreamingMediaInsightsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    streamingNotificationTargets = registerOutput<List<String>?>('streamingNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    streamingNotificationTargets = registerOutput<List<String>?>(
+      'streamingNotificationTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }
 }

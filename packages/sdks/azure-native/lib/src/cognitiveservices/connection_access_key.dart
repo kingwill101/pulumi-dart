@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionAccessKey {
-  final pulumi.Input<String?>? accessKeyId;
-  final pulumi.Input<String?>? secretAccessKey;
-
-  /// Creates a new [ConnectionAccessKey].
-  /// [accessKeyId] Optional.
-  /// [secretAccessKey] Optional.
-  const ConnectionAccessKey({
-    this.accessKeyId,
-    this.secretAccessKey,
-  });
-
+class const ConnectionAccessKey({
+  final pulumi.Input<String?>? accessKeyId,
+  final pulumi.Input<String?>? secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -21,10 +13,16 @@ class ConnectionAccessKey {
     };
   }
 
-  factory ConnectionAccessKey.fromMap(Map<String, dynamic> map) {
-    return ConnectionAccessKey(
-      accessKeyId: (() { final guardedValue = map['accessKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretAccessKey: (() { final guardedValue = map['secretAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeOptionalInput(
+        map['accessKeyId'],
+        pulumi.decodeString,
+      ),
+      secretAccessKey: pulumi.decodeOptionalInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

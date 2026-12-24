@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Forest Trust Setting
-class ForestTrust {
+class const ForestTrust({
   /// Friendly Name
-  final pulumi.Input<String?>? friendlyName;
+  final pulumi.Input<String?>? friendlyName,
+
   /// Remote Dns ips
-  final pulumi.Input<String?>? remoteDnsIps;
+  final pulumi.Input<String?>? remoteDnsIps,
+
   /// Trust Direction
-  final pulumi.Input<String?>? trustDirection;
+  final pulumi.Input<String?>? trustDirection,
+
   /// Trust Password
-  final pulumi.Input<String?>? trustPassword;
+  final pulumi.Input<String?>? trustPassword,
+
   /// Trusted Domain FQDN
-  final pulumi.Input<String?>? trustedDomainFqdn;
-
-  /// Creates a new [ForestTrust].
-  /// [friendlyName] Friendly Name
-  /// [remoteDnsIps] Remote Dns ips
-  /// [trustDirection] Trust Direction
-  /// [trustPassword] Trust Password
-  /// [trustedDomainFqdn] Trusted Domain FQDN
-  const ForestTrust({
-    this.friendlyName,
-    this.remoteDnsIps,
-    this.trustDirection,
-    this.trustPassword,
-    this.trustedDomainFqdn,
-  });
-
+  final pulumi.Input<String?>? trustedDomainFqdn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'friendlyName': ?friendlyName,
@@ -39,13 +29,28 @@ class ForestTrust {
     };
   }
 
-  factory ForestTrust.fromMap(Map<String, dynamic> map) {
-    return ForestTrust(
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      remoteDnsIps: (() { final guardedValue = map['remoteDnsIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustDirection: (() { final guardedValue = map['trustDirection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustPassword: (() { final guardedValue = map['trustPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustedDomainFqdn: (() { final guardedValue = map['trustedDomainFqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      friendlyName: pulumi.decodeOptionalInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      remoteDnsIps: pulumi.decodeOptionalInput(
+        map['remoteDnsIps'],
+        pulumi.decodeString,
+      ),
+      trustDirection: pulumi.decodeOptionalInput(
+        map['trustDirection'],
+        pulumi.decodeString,
+      ),
+      trustPassword: pulumi.decodeOptionalInput(
+        map['trustPassword'],
+        pulumi.decodeString,
+      ),
+      trustedDomainFqdn: pulumi.decodeOptionalInput(
+        map['trustedDomainFqdn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

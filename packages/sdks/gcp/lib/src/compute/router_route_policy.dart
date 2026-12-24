@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_route_policy_args.dart';
 import 'router_route_policy_state.dart';
 import 'router_route_policy_term.dart';
@@ -725,21 +726,28 @@ class RouterRoutePolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The fingerprint used for optimistic locking of this resource.  Used
   /// internally during updates.
   late final pulumi.Output<String> fingerprint;
+
   /// Name of the route policy. This policy's name, which must be a resource ID segment and unique within all policies owned by the Router
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where the router and NAT reside.
   late final pulumi.Output<String> region;
+
   /// The name of the Cloud Router in which this route policy will be configured.
   late final pulumi.Output<String> router;
+
   /// List of terms (the order in the list is not important, they are evaluated in order of priority).
   /// Structure is documented below.
   late final pulumi.Output<List<RouterRoutePolicyTerm>> terms;
+
   /// This is policy's type, which is one of IMPORT or EXPORT
   /// Possible values are: `ROUTE_POLICY_TYPE_IMPORT`, `ROUTE_POLICY_TYPE_EXPORT`.
   late final pulumi.Output<String?> type;
@@ -753,18 +761,25 @@ class RouterRoutePolicy extends pulumi.CustomResource {
     RouterRoutePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/routerRoutePolicy:RouterRoutePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/routerRoutePolicy:RouterRoutePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    terms = registerOutput<List<RouterRoutePolicyTerm>>('terms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterRoutePolicyTerm>(guardedValue, (value) => RouterRoutePolicyTerm.fromMap((value as Map).cast<String, dynamic>())); });
+    terms = registerOutput<List<RouterRoutePolicyTerm>>(
+      'terms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterRoutePolicyTerm.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -787,18 +802,25 @@ class RouterRoutePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/routerRoutePolicy:RouterRoutePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/routerRoutePolicy:RouterRoutePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    terms = registerOutput<List<RouterRoutePolicyTerm>>('terms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterRoutePolicyTerm>(guardedValue, (value) => RouterRoutePolicyTerm.fromMap((value as Map).cast<String, dynamic>())); });
+    terms = registerOutput<List<RouterRoutePolicyTerm>>(
+      'terms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterRoutePolicyTerm.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -813,11 +835,18 @@ class RouterRoutePolicy extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    terms = registerOutput<List<RouterRoutePolicyTerm>>('terms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterRoutePolicyTerm>(guardedValue, (value) => RouterRoutePolicyTerm.fromMap((value as Map).cast<String, dynamic>())); });
+    terms = registerOutput<List<RouterRoutePolicyTerm>>(
+      'terms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterRoutePolicyTerm.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 }

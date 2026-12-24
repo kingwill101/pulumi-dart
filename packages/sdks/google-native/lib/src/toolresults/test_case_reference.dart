@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a test case. Test case references are canonically ordered lexicographically by these three factors: * First, by test_suite_name. * Second, by class_name. * Third, by name.
-class TestCaseReference {
+class const TestCaseReference({
   /// The name of the class.
-  final pulumi.Input<String?>? className;
+  final pulumi.Input<String?>? className,
+
   /// The name of the test case. Required.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the test suite to which this test case belongs.
-  final pulumi.Input<String?>? testSuiteName;
-
-  /// Creates a new [TestCaseReference].
-  /// [className] The name of the class.
-  /// [name] The name of the test case. Required.
-  /// [testSuiteName] The name of the test suite to which this test case belongs.
-  const TestCaseReference({
-    this.className,
-    this.name,
-    this.testSuiteName,
-  });
-
+  final pulumi.Input<String?>? testSuiteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'className': ?className,
@@ -29,11 +21,17 @@ class TestCaseReference {
     };
   }
 
-  factory TestCaseReference.fromMap(Map<String, dynamic> map) {
-    return TestCaseReference(
-      className: (() { final guardedValue = map['className']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testSuiteName: (() { final guardedValue = map['testSuiteName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      className: pulumi.decodeOptionalInput(
+        map['className'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      testSuiteName: pulumi.decodeOptionalInput(
+        map['testSuiteName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

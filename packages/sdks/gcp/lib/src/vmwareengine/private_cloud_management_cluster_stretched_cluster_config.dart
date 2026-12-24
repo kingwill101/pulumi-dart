@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateCloudManagementClusterStretchedClusterConfig {
+class const PrivateCloudManagementClusterStretchedClusterConfig({
   /// Zone that will remain operational when connection between the two zones is lost.
   /// Specify the zone in the following format: projects/{project}/locations/{location}.
-  final pulumi.Input<String?>? preferredLocation;
+  final pulumi.Input<String?>? preferredLocation,
+
   /// Additional zone for a higher level of availability and load balancing.
   /// Specify the zone in the following format: projects/{project}/locations/{location}.
-  final pulumi.Input<String?>? secondaryLocation;
-
-  /// Creates a new [PrivateCloudManagementClusterStretchedClusterConfig].
-  /// [preferredLocation] Zone that will remain operational when connection between the two zones is lost.
-  /// [secondaryLocation] Additional zone for a higher level of availability and load balancing.
-  const PrivateCloudManagementClusterStretchedClusterConfig({
-    this.preferredLocation,
-    this.secondaryLocation,
-  });
-
+  final pulumi.Input<String?>? secondaryLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preferredLocation': ?preferredLocation,
@@ -25,10 +18,16 @@ class PrivateCloudManagementClusterStretchedClusterConfig {
     };
   }
 
-  factory PrivateCloudManagementClusterStretchedClusterConfig.fromMap(Map<String, dynamic> map) {
-    return PrivateCloudManagementClusterStretchedClusterConfig(
-      preferredLocation: (() { final guardedValue = map['preferredLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryLocation: (() { final guardedValue = map['secondaryLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredLocation: pulumi.decodeOptionalInput(
+        map['preferredLocation'],
+        pulumi.decodeString,
+      ),
+      secondaryLocation: pulumi.decodeOptionalInput(
+        map['secondaryLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_transformer_args.dart';
 import 'log_transformer_state.dart';
 import 'log_transformer_transformer_config.dart';
@@ -196,10 +197,13 @@ import 'log_transformer_transformer_config.dart';
 class LogTransformer extends pulumi.CustomResource {
   /// Log group ARN to set the transformer for.
   late final pulumi.Output<String> logGroupArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies the configuration of the transformer. You must include at least one configuration, and 20 at most. See `transformerConfig` below for details.
-  late final pulumi.Output<List<LogTransformerTransformerConfig>> transformerConfigs;
+  late final pulumi.Output<List<LogTransformerTransformerConfig>>
+  transformerConfigs;
 
   /// Creates a new [LogTransformer].
   /// [name] The Pulumi resource name.
@@ -210,14 +214,23 @@ class LogTransformer extends pulumi.CustomResource {
     LogTransformerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logTransformer:LogTransformer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logTransformer:LogTransformer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     logGroupArn = registerOutput<String>('logGroupArn');
     region = registerOutput<String>('region');
-    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>('transformerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogTransformerTransformerConfig>(guardedValue, (value) => LogTransformerTransformerConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>(
+      'transformerConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LogTransformerTransformerConfig.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [LogTransformer] resource's state with the given [name] and [id].
@@ -239,14 +252,23 @@ class LogTransformer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logTransformer:LogTransformer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logTransformer:LogTransformer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     logGroupArn = registerOutput<String>('logGroupArn');
     region = registerOutput<String>('region');
-    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>('transformerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogTransformerTransformerConfig>(guardedValue, (value) => LogTransformerTransformerConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>(
+      'transformerConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LogTransformerTransformerConfig.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LogTransformer] resource.
@@ -260,6 +282,15 @@ class LogTransformer extends pulumi.CustomResource {
       ) {
     logGroupArn = registerOutput<String>('logGroupArn');
     region = registerOutput<String>('region');
-    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>('transformerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogTransformerTransformerConfig>(guardedValue, (value) => LogTransformerTransformerConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    transformerConfigs = registerOutput<List<LogTransformerTransformerConfig>>(
+      'transformerConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LogTransformerTransformerConfig.fromMap,
+        ),
+      ),
+    );
   }
 }

@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionAppSiteConfigScmIpRestrictionHeaders {
-  final pulumi.Input<List<String>> xAzureFdids;
-  final pulumi.Input<List<String>> xFdHealthProbes;
-  final pulumi.Input<List<String>> xForwardedFors;
-  final pulumi.Input<List<String>> xForwardedHosts;
-
-  /// Creates a new [GetFunctionAppSiteConfigScmIpRestrictionHeaders].
-  /// [xAzureFdids] Required.
-  /// [xFdHealthProbes] Required.
-  /// [xForwardedFors] Required.
-  /// [xForwardedHosts] Required.
-  const GetFunctionAppSiteConfigScmIpRestrictionHeaders({
-    required this.xAzureFdids,
-    required this.xFdHealthProbes,
-    required this.xForwardedFors,
-    required this.xForwardedHosts,
-  });
-
+class const GetFunctionAppSiteConfigScmIpRestrictionHeaders({
+  required final pulumi.Input<List<String>> xAzureFdids,
+  required final pulumi.Input<List<String>> xFdHealthProbes,
+  required final pulumi.Input<List<String>> xForwardedFors,
+  required final pulumi.Input<List<String>> xForwardedHosts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'xAzureFdids': xAzureFdids,
@@ -29,12 +17,24 @@ class GetFunctionAppSiteConfigScmIpRestrictionHeaders {
     };
   }
 
-  factory GetFunctionAppSiteConfigScmIpRestrictionHeaders.fromMap(Map<String, dynamic> map) {
-    return GetFunctionAppSiteConfigScmIpRestrictionHeaders(
-      xAzureFdids: pulumi.Input.fromValue((map['xAzureFdids'] as List).cast<String>()),
-      xFdHealthProbes: pulumi.Input.fromValue((map['xFdHealthProbes'] as List).cast<String>()),
-      xForwardedFors: pulumi.Input.fromValue((map['xForwardedFors'] as List).cast<String>()),
-      xForwardedHosts: pulumi.Input.fromValue((map['xForwardedHosts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      xAzureFdids: pulumi.decodeInput(
+        map['xAzureFdids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      xFdHealthProbes: pulumi.decodeInput(
+        map['xFdHealthProbes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      xForwardedFors: pulumi.decodeInput(
+        map['xForwardedFors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      xForwardedHosts: pulumi.decodeInput(
+        map['xForwardedHosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

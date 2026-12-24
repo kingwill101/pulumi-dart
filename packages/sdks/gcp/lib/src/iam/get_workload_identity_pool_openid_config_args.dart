@@ -6,27 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadIdentityPoolOpenidConfig.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_workload_identity_pool_openid_config_get_workload_identity_pool_openid_config_args_doc}
-class GetWorkloadIdentityPoolOpenidConfigArgs {
+class const GetWorkloadIdentityPoolOpenidConfigArgs({
   /// The OIDC discovery URI.
   ///
   /// - - -
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetWorkloadIdentityPoolOpenidConfigArgs].
-  /// [resourceName] The OIDC discovery URI.
-  const GetWorkloadIdentityPoolOpenidConfigArgs({
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceName': resourceName,
-    };
+    return <String, dynamic>{'resourceName': resourceName};
   }
 
-  factory GetWorkloadIdentityPoolOpenidConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolOpenidConfigArgs(
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Running Mode of the Broker Deployment.
-enum RunMode implements pulumi.PulumiEnum<String> {
+enum RunMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   auto("auto"),
   distributed("distributed");
 
-  const RunMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RunMode fromValue(String value) {
-    for (final item in RunMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RunMode value: $value');
-  }
+  static RunMode fromValue(String value) => switch (value) {
+    "auto" => .auto,
+    "distributed" => .distributed,
+    _ => throw ArgumentError('Unknown RunMode value: $value'),
+  };
 }

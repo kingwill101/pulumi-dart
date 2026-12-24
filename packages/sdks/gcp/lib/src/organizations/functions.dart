@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_active_folder_args.dart';
 import 'get_active_folder_result.dart';
 import 'get_billing_account_args.dart';
@@ -151,11 +152,13 @@ pulumi.Output<GetActiveFolderResult> getActiveFolderOutput(
   GetActiveFolderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getActiveFolder:getActiveFolder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActiveFolderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getActiveFolder:getActiveFolder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActiveFolderResult.fromMap);
 }
 
 /// Use this data source to get information about a Google Billing Account.
@@ -341,11 +344,13 @@ pulumi.Output<GetBillingAccountResult> getBillingAccountOutput(
   GetBillingAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getBillingAccount:getBillingAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getBillingAccount:getBillingAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountResult.fromMap);
 }
 
 /// Use this data source to access the configuration of the Google Cloud provider.
@@ -586,8 +591,7 @@ pulumi.Output<GetBillingAccountResult> getBillingAccountOutput(
 ///         zone: us-east1-a
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetClientConfigResult> getClientConfig(
-  {
+Future<GetClientConfigResult> getClientConfig({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -599,15 +603,16 @@ Future<GetClientConfigResult> getClientConfig(
   return GetClientConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetClientConfigResult> getClientConfigOutput(
-  {
+pulumi.Output<GetClientConfigResult> getClientConfigOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getClientConfig:getClientConfig',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetClientConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getClientConfig:getClientConfig',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetClientConfigResult.fromMap);
 }
 
 /// Get OpenID userinfo about the credentials used with the Google provider,
@@ -1007,8 +1012,7 @@ pulumi.Output<GetClientConfigResult> getClientConfigOutput(
 ///         zone: us-east1-a
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetClientOpenIdUserInfoResult> getClientOpenIdUserInfo(
-  {
+Future<GetClientOpenIdUserInfoResult> getClientOpenIdUserInfo({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1020,15 +1024,16 @@ Future<GetClientOpenIdUserInfoResult> getClientOpenIdUserInfo(
   return GetClientOpenIdUserInfoResult.fromMap(result);
 }
 
-pulumi.Output<GetClientOpenIdUserInfoResult> getClientOpenIdUserInfoOutput(
-  {
+pulumi.Output<GetClientOpenIdUserInfoResult> getClientOpenIdUserInfoOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getClientOpenIdUserInfo:getClientOpenIdUserInfo',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetClientOpenIdUserInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getClientOpenIdUserInfo:getClientOpenIdUserInfo',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetClientOpenIdUserInfoResult.fromMap);
 }
 
 /// Use this data source to get information about a Google Cloud Folder.
@@ -1208,11 +1213,13 @@ pulumi.Output<GetFolderResult> getFolderOutput(
   GetFolderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getFolder:getFolder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getFolder:getFolder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderResult.fromMap);
 }
 
 /// Retrieve information about a set of folders based on a parent ID. See the
@@ -1371,11 +1378,13 @@ pulumi.Output<GetFoldersResult> getFoldersOutput(
   GetFoldersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getFolders:getFolders',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFoldersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getFolders:getFolders',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFoldersResult.fromMap);
 }
 
 /// Generates an IAM policy document that may be referenced by and applied to
@@ -1401,11 +1410,13 @@ pulumi.Output<GetIAMPolicyResult> getIAMPolicyOutput(
   GetIAMPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getIAMPolicy:getIAMPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIAMPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getIAMPolicy:getIAMPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIAMPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Organization IAM Custom Role. Note that you must have the `roles/iam.organizationRoleViewer` role (or equivalent permissions) at the organization level to use this datasource.
@@ -1584,11 +1595,13 @@ pulumi.Output<GetIamCustomRoleResult> getIamCustomRoleOutput(
   GetIamCustomRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getIamCustomRole:getIamCustomRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamCustomRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getIamCustomRole:getIamCustomRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamCustomRoleResult.fromMap);
 }
 
 /// Get information about a Google Cloud Organization IAM Custom Roles.
@@ -1728,11 +1741,13 @@ pulumi.Output<GetIamCustomRolesResult> getIamCustomRolesOutput(
   GetIamCustomRolesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getIamCustomRoles:getIamCustomRoles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamCustomRolesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getIamCustomRoles:getIamCustomRoles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamCustomRolesResult.fromMap);
 }
 
 /// Get information about a Google Cloud Organization. Note that you must have the `roles/resourcemanager.organizationViewer` role (or equivalent permissions) at the organization level to use this datasource.
@@ -1896,11 +1911,13 @@ pulumi.Output<GetOrganizationResult> getOrganizationOutput(
   GetOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getOrganization:getOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getOrganization:getOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationResult.fromMap);
 }
 
 /// Use this data source to get project details.
@@ -2031,11 +2048,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getProject:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getProject:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Gets a list of all organizations.
@@ -2145,10 +2164,7 @@ pulumi.Output<GetProjectResult> getProjectOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_organizations_get_s_get_sargs_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSResult> getS(
-  GetSArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetSResult> getS(GetSArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'gcp:organizations/getS:getS',
@@ -2162,9 +2178,11 @@ pulumi.Output<GetSResult> getSOutput(
   GetSArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:organizations/getS:getS',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:organizations/getS:getS',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSResult.fromMap);
 }

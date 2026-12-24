@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_security_group_association_args.dart';
 import 'application_security_group_association_state.dart';
 
@@ -806,6 +807,7 @@ import 'application_security_group_association_state.dart';
 class ApplicationSecurityGroupAssociation extends pulumi.CustomResource {
   /// The id of application security group to associate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationSecurityGroupId;
+
   /// The id of private endpoint to associate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> privateEndpointId;
 
@@ -818,12 +820,14 @@ class ApplicationSecurityGroupAssociation extends pulumi.CustomResource {
     ApplicationSecurityGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatelink/applicationSecurityGroupAssociation:ApplicationSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+         'azure:privatelink/applicationSecurityGroupAssociation:ApplicationSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     privateEndpointId = registerOutput<String>('privateEndpointId');
   }
 
@@ -846,12 +850,14 @@ class ApplicationSecurityGroupAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatelink/applicationSecurityGroupAssociation:ApplicationSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+         'azure:privatelink/applicationSecurityGroupAssociation:ApplicationSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     privateEndpointId = registerOutput<String>('privateEndpointId');
   }
 
@@ -864,7 +870,9 @@ class ApplicationSecurityGroupAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     privateEndpointId = registerOutput<String>('privateEndpointId');
   }
 }

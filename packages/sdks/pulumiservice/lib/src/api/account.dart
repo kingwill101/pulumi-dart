@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 
 /// Creates a new Insights account. An Insights account represents a cloud provider account (e.g., AWS, Azure, OCI) configured for resource discovery.
@@ -6,19 +7,26 @@ class Account extends pulumi.CustomResource {
   /// The ID of the agent pool to run account discovery workflows.
   /// If not specified, discovery will use the default agent pool.
   late final pulumi.Output<String?> agentPoolID;
+
   /// The name of the account.
   late final pulumi.Output<String> name;
+
   /// The user with ownership of this Insights account
   late final pulumi.Output<dynamic> ownedBy;
+
   /// The cloud provider for the account (e.g., aws, gcp, azure-native).
   late final pulumi.Output<String> provider;
+
   /// Provider-specific configuration for the account.
   late final pulumi.Output<Map<String, dynamic>?> providerConfig;
+
   /// Reference to an ESC environment containing provider credentials,
   /// in the format 'project/environment' with an optional @version suffix.
   late final pulumi.Output<String?> providerEnvRef;
+
   /// Status of the last discovery scan for this account.
   late final pulumi.Output<dynamic> scanStatus;
+
   /// If true, the account is scheduled for recurring discovery.
   late final pulumi.Output<bool> scheduledScanEnabled;
 
@@ -31,16 +39,22 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/insights:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:api/insights:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentPoolID = registerOutput<String?>('agentPoolID');
     this.name = registerOutput<String>('name');
     ownedBy = registerOutput<dynamic>('ownedBy');
     provider = registerOutput<String>('provider');
-    providerConfig = registerOutput<Map<String, dynamic>?>('providerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    providerConfig = registerOutput<Map<String, dynamic>?>(
+      'providerConfig',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
     providerEnvRef = registerOutput<String?>('providerEnvRef');
     scanStatus = registerOutput<dynamic>('scanStatus');
     scheduledScanEnabled = registerOutput<bool>('scheduledScanEnabled');
@@ -56,10 +70,16 @@ class Account extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     agentPoolID = registerOutput<String?>('agentPoolID');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownedBy = registerOutput<dynamic>('ownedBy');
     provider = registerOutput<String>('provider');
-    providerConfig = registerOutput<Map<String, dynamic>?>('providerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    providerConfig = registerOutput<Map<String, dynamic>?>(
+      'providerConfig',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
     providerEnvRef = registerOutput<String?>('providerEnvRef');
     scanStatus = registerOutput<dynamic>('scanStatus');
     scheduledScanEnabled = registerOutput<bool>('scheduledScanEnabled');

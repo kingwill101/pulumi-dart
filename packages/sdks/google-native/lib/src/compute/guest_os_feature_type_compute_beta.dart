@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The ID of a supported feature. To add multiple values, use commas to separate values. Set to one or more of the following values: - VIRTIO_SCSI_MULTIQUEUE - WINDOWS - MULTI_IP_SUBNET - UEFI_COMPATIBLE - GVNIC - SEV_CAPABLE - SUSPEND_RESUME_COMPATIBLE - SEV_LIVE_MIGRATABLE - SEV_SNP_CAPABLE For more information, see Enabling guest operating system features.
-enum GuestOsFeatureTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum GuestOsFeatureTypeComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   featureTypeUnspecified("FEATURE_TYPE_UNSPECIFIED"),
   gvnic("GVNIC"),
   multiIpSubnet("MULTI_IP_SUBNET"),
@@ -14,16 +15,21 @@ enum GuestOsFeatureTypeComputeBeta implements pulumi.PulumiEnum<String> {
   virtioScsiMultiqueue("VIRTIO_SCSI_MULTIQUEUE"),
   windows("WINDOWS");
 
-  const GuestOsFeatureTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GuestOsFeatureTypeComputeBeta fromValue(String value) {
-    for (final item in GuestOsFeatureTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GuestOsFeatureTypeComputeBeta value: $value');
-  }
+  static GuestOsFeatureTypeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "FEATURE_TYPE_UNSPECIFIED" => .featureTypeUnspecified,
+        "GVNIC" => .gvnic,
+        "MULTI_IP_SUBNET" => .multiIpSubnet,
+        "SECURE_BOOT" => .secureBoot,
+        "SEV_CAPABLE" => .sevCapable,
+        "SEV_LIVE_MIGRATABLE" => .sevLiveMigratable,
+        "SEV_LIVE_MIGRATABLE_V2" => .sevLiveMigratableV2,
+        "SEV_SNP_CAPABLE" => .sevSnpCapable,
+        "UEFI_COMPATIBLE" => .uefiCompatible,
+        "VIRTIO_SCSI_MULTIQUEUE" => .virtioScsiMultiqueue,
+        "WINDOWS" => .windows,
+        _ => throw ArgumentError(
+          'Unknown GuestOsFeatureTypeComputeBeta value: $value',
+        ),
+      };
 }

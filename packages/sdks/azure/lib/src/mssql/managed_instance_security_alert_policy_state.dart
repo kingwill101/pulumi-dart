@@ -3,50 +3,36 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ManagedInstanceSecurityAlertPolicy resources.
-class ManagedInstanceSecurityAlertPolicyState {
+class const ManagedInstanceSecurityAlertPolicyState({
   /// Specifies an array of alerts that are disabled. Possible values are `Sql_Injection`, `Sql_Injection_Vulnerability`, `Access_Anomaly`, `Data_Exfiltration`, `Unsafe_Action` and `Brute_Force`.
-  final pulumi.Input<List<String>?>? disabledAlerts;
+  final pulumi.Input<List<String>?>? disabledAlerts,
+
   /// Boolean flag which specifies if the alert is sent to the account administrators or not. Defaults to `false`.
-  final pulumi.Input<bool?>? emailAccountAdminsEnabled;
+  final pulumi.Input<bool?>? emailAccountAdminsEnabled,
+
   /// Specifies an array of email addresses to which the alert is sent.
-  final pulumi.Input<List<String>?>? emailAddresses;
+  final pulumi.Input<List<String>?>? emailAddresses,
+
   /// Specifies the state of the Security Alert Policy, whether it is enabled or disabled. Possible values are `true`, `false`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Specifies the name of the MS SQL Managed Instance. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? managedInstanceName;
+  final pulumi.Input<String?>? managedInstanceName,
+
   /// The name of the resource group that contains the MS SQL Managed Instance. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Specifies the number of days to keep in the Threat Detection audit logs. Defaults to `0`.
-  final pulumi.Input<int?>? retentionDays;
+  final pulumi.Input<int?>? retentionDays,
+
   /// Specifies the identifier key of the Threat Detection audit storage account. This is mandatory when you use `storageEndpoint` to specify a storage account blob endpoint.
   ///
   /// &gt; **Note:** Please note that storage accounts configured with `sharedAccessKeyEnabled = false` cannot be used to configure `azure.mssql.ManagedInstanceSecurityAlertPolicy` with `storageEndpoint` for now.
-  final pulumi.Input<String?>? storageAccountAccessKey;
+  final pulumi.Input<String?>? storageAccountAccessKey,
+
   /// Specifies the blob storage endpoint (e.g. https://example.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs.
-  final pulumi.Input<String?>? storageEndpoint;
-
-  /// Creates a new [ManagedInstanceSecurityAlertPolicyState].
-  /// [disabledAlerts] Specifies an array of alerts that are disabled. Possible values are `Sql_Injection`, `Sql_Injection_Vulnerability`, `Access_Anomaly`, `Data_Exfiltration`, `Unsafe_Action` and `Brute_Force`.
-  /// [emailAccountAdminsEnabled] Boolean flag which specifies if the alert is sent to the account administrators or not. Defaults to `false`.
-  /// [emailAddresses] Specifies an array of email addresses to which the alert is sent.
-  /// [enabled] Specifies the state of the Security Alert Policy, whether it is enabled or disabled. Possible values are `true`, `false`.
-  /// [managedInstanceName] Specifies the name of the MS SQL Managed Instance. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group that contains the MS SQL Managed Instance. Changing this forces a new resource to be created.
-  /// [retentionDays] Specifies the number of days to keep in the Threat Detection audit logs. Defaults to `0`.
-  /// [storageAccountAccessKey] Specifies the identifier key of the Threat Detection audit storage account. This is mandatory when you use `storageEndpoint` to specify a storage account blob endpoint.
-  /// [storageEndpoint] Specifies the blob storage endpoint (e.g. https://example.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs.
-  const ManagedInstanceSecurityAlertPolicyState({
-    this.disabledAlerts,
-    this.emailAccountAdminsEnabled,
-    this.emailAddresses,
-    this.enabled,
-    this.managedInstanceName,
-    this.resourceGroupName,
-    this.retentionDays,
-    this.storageAccountAccessKey,
-    this.storageEndpoint,
-  });
-
+  final pulumi.Input<String?>? storageEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disabledAlerts': ?disabledAlerts,
@@ -61,17 +47,41 @@ class ManagedInstanceSecurityAlertPolicyState {
     };
   }
 
-  factory ManagedInstanceSecurityAlertPolicyState.fromMap(Map<String, dynamic> map) {
-    return ManagedInstanceSecurityAlertPolicyState(
-      disabledAlerts: (() { final guardedValue = map['disabledAlerts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      emailAccountAdminsEnabled: (() { final guardedValue = map['emailAccountAdminsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      emailAddresses: (() { final guardedValue = map['emailAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      managedInstanceName: (() { final guardedValue = map['managedInstanceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retentionDays: (() { final guardedValue = map['retentionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      storageAccountAccessKey: (() { final guardedValue = map['storageAccountAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageEndpoint: (() { final guardedValue = map['storageEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabledAlerts: pulumi.decodeOptionalInput(
+        map['disabledAlerts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      emailAccountAdminsEnabled: pulumi.decodeOptionalInput(
+        map['emailAccountAdminsEnabled'],
+        pulumi.decodeBool,
+      ),
+      emailAddresses: pulumi.decodeOptionalInput(
+        map['emailAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      managedInstanceName: pulumi.decodeOptionalInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      retentionDays: pulumi.decodeOptionalInput(
+        map['retentionDays'],
+        pulumi.decodeInt,
+      ),
+      storageAccountAccessKey: pulumi.decodeOptionalInput(
+        map['storageAccountAccessKey'],
+        pulumi.decodeString,
+      ),
+      storageEndpoint: pulumi.decodeOptionalInput(
+        map['storageEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

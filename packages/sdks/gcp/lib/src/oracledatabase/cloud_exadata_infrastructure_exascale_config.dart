@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_exadata_infrastructure_exascale_config_args.dart';
 import 'cloud_exadata_infrastructure_exascale_config_state.dart';
 
@@ -263,6 +264,7 @@ import 'cloud_exadata_infrastructure_exascale_config_state.dart';
 class CloudExadataInfrastructureExascaleConfig extends pulumi.CustomResource {
   /// A reference to CloudExadataInfrastructure resource
   late final pulumi.Output<String> cloudExadataInfrastructure;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -270,13 +272,17 @@ class CloudExadataInfrastructureExascaleConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// (Required)
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The total storage to be allocated to Exascale in GBs.
   late final pulumi.Output<int> totalStorageSizeGb;
+
   /// Storage size needed for VM storage on Exascale in GBs.
   late final pulumi.Output<int?> totalVmStorageSizeGb;
 
@@ -289,12 +295,14 @@ class CloudExadataInfrastructureExascaleConfig extends pulumi.CustomResource {
     CloudExadataInfrastructureExascaleConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:oracledatabase/cloudExadataInfrastructureExascaleConfig:CloudExadataInfrastructureExascaleConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    cloudExadataInfrastructure = registerOutput<String>('cloudExadataInfrastructure');
+         'gcp:oracledatabase/cloudExadataInfrastructureExascaleConfig:CloudExadataInfrastructureExascaleConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    cloudExadataInfrastructure = registerOutput<String>(
+      'cloudExadataInfrastructure',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
@@ -321,12 +329,14 @@ class CloudExadataInfrastructureExascaleConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:oracledatabase/cloudExadataInfrastructureExascaleConfig:CloudExadataInfrastructureExascaleConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudExadataInfrastructure = registerOutput<String>('cloudExadataInfrastructure');
+         'gcp:oracledatabase/cloudExadataInfrastructureExascaleConfig:CloudExadataInfrastructureExascaleConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudExadataInfrastructure = registerOutput<String>(
+      'cloudExadataInfrastructure',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
@@ -343,7 +353,9 @@ class CloudExadataInfrastructureExascaleConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cloudExadataInfrastructure = registerOutput<String>('cloudExadataInfrastructure');
+    cloudExadataInfrastructure = registerOutput<String>(
+      'cloudExadataInfrastructure',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');

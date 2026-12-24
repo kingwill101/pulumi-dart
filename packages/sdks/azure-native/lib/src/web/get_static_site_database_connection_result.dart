@@ -1,64 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_site_database_connection_configuration_file_overview_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getStaticSiteDatabaseConnection.
-class GetStaticSiteDatabaseConnectionResult {
+class const GetStaticSiteDatabaseConnectionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// A list of configuration files associated with this database connection.
-  final List<StaticSiteDatabaseConnectionConfigurationFileOverviewResponse>? configurationFiles;
+  final List<StaticSiteDatabaseConnectionConfigurationFileOverviewResponse>?
+  configurationFiles,
+
   /// If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource.
-  final String? connectionIdentity;
+  final String? connectionIdentity,
+
   /// The connection string to use to connect to the database.
-  final String? connectionString;
+  final String? connectionString,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The region of the database resource.
-  final String? region;
+  final String? region,
+
   /// The resource id of the database.
-  final String? resourceId;
+  final String? resourceId,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetStaticSiteDatabaseConnectionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [configurationFiles] A list of configuration files associated with this database connection.
-  /// [connectionIdentity] If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource.
-  /// [connectionString] The connection string to use to connect to the database.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [kind] Kind of resource.
-  /// [name] The name of the resource
-  /// [region] The region of the database resource.
-  /// [resourceId] The resource id of the database.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetStaticSiteDatabaseConnectionResult({
-    this.azureApiVersion,
-    this.configurationFiles,
-    this.connectionIdentity,
-    this.connectionString,
-    this.id,
-    this.kind,
-    this.name,
-    this.region,
-    this.resourceId,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
-      'configurationFiles': ?(() { final guardedValue = configurationFiles; if (guardedValue == null) return null; return pulumi.Input.encodeList<StaticSiteDatabaseConnectionConfigurationFileOverviewResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'configurationFiles': ?switch (configurationFiles) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            StaticSiteDatabaseConnectionConfigurationFileOverviewResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'connectionIdentity': ?connectionIdentity,
       'connectionString': ?connectionString,
       'id': ?id,
@@ -71,19 +64,37 @@ class GetStaticSiteDatabaseConnectionResult {
     };
   }
 
-  factory GetStaticSiteDatabaseConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetStaticSiteDatabaseConnectionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      configurationFiles: (() { final guardedValue = map['configurationFiles']; if (guardedValue == null) return null; return pulumi.Input.decodeList<StaticSiteDatabaseConnectionConfigurationFileOverviewResponse>(guardedValue, (value) => StaticSiteDatabaseConnectionConfigurationFileOverviewResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      connectionIdentity: (() { final guardedValue = map['connectionIdentity']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      configurationFiles: pulumi.decodeOptional(
+        map['configurationFiles'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          StaticSiteDatabaseConnectionConfigurationFileOverviewResponse.fromMap,
+        ),
+      ),
+      connectionIdentity: pulumi.decodeOptional(
+        map['connectionIdentity'],
+        pulumi.decodeString,
+      ),
+      connectionString: pulumi.decodeOptional(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

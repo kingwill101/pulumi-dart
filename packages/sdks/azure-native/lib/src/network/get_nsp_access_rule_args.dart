@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNspAccessRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_nsp_access_rule_args_doc}
-class GetNspAccessRuleArgs {
+class const GetNspAccessRuleArgs({
   /// The name of the NSP access rule.
-  final pulumi.Input<String> accessRuleName;
+  required final pulumi.Input<String> accessRuleName,
+
   /// The name of the network security perimeter.
-  final pulumi.Input<String> networkSecurityPerimeterName;
+  required final pulumi.Input<String> networkSecurityPerimeterName,
+
   /// The name of the NSP profile.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNspAccessRuleArgs].
-  /// [accessRuleName] The name of the NSP access rule.
-  /// [networkSecurityPerimeterName] The name of the network security perimeter.
-  /// [profileName] The name of the NSP profile.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNspAccessRuleArgs({
-    required this.accessRuleName,
-    required this.networkSecurityPerimeterName,
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessRuleName': accessRuleName,
@@ -37,12 +28,21 @@ class GetNspAccessRuleArgs {
     };
   }
 
-  factory GetNspAccessRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetNspAccessRuleArgs(
-      accessRuleName: pulumi.Input.fromValue(map['accessRuleName'] as String),
-      networkSecurityPerimeterName: pulumi.Input.fromValue(map['networkSecurityPerimeterName'] as String),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessRuleName: pulumi.decodeInput(
+        map['accessRuleName'],
+        pulumi.decodeString,
+      ),
+      networkSecurityPerimeterName: pulumi.decodeInput(
+        map['networkSecurityPerimeterName'],
+        pulumi.decodeString,
+      ),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

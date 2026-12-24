@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'posture_args.dart';
 import 'posture_policy_set.dart';
 import 'posture_state.dart';
@@ -994,6 +995,7 @@ import 'posture_state.dart';
 class Posture extends pulumi.CustomResource {
   /// Time the Posture was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1001,29 +1003,40 @@ class Posture extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the posture.
   late final pulumi.Output<String?> description;
+
   /// For Resource freshness validation (https://google.aip.dev/154)
   late final pulumi.Output<String> etag;
+
   /// Location of the resource, eg: global.
   late final pulumi.Output<String> location;
+
   /// Name of the posture.
   late final pulumi.Output<String> name;
+
   /// The parent of the resource, an organization. Format should be `organizations/{organization_id}`.
   late final pulumi.Output<String> parent;
+
   /// List of policy sets for the posture.
   /// Structure is documented below.
   late final pulumi.Output<List<PosturePolicySet>> policySets;
+
   /// Id of the posture. It is an immutable field.
   late final pulumi.Output<String> postureId;
+
   /// If set, there are currently changes in flight to the posture.
   late final pulumi.Output<bool> reconciling;
+
   /// Revision_id of the posture.
   late final pulumi.Output<String> revisionId;
+
   /// State of the posture. Update to state field should not be triggered along with
   /// with other field updates.
   /// Possible values are: `DEPRECATED`, `DRAFT`, `ACTIVE`.
   late final pulumi.Output<String> state;
+
   /// Time the Posture was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -1036,11 +1049,11 @@ class Posture extends pulumi.CustomResource {
     PostureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securityposture/posture:Posture',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securityposture/posture:Posture',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -1048,7 +1061,13 @@ class Posture extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    policySets = registerOutput<List<PosturePolicySet>>('policySets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PosturePolicySet>(guardedValue, (value) => PosturePolicySet.fromMap((value as Map).cast<String, dynamic>())); });
+    policySets = registerOutput<List<PosturePolicySet>>(
+      'policySets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PosturePolicySet.fromMap),
+      ),
+    );
     postureId = registerOutput<String>('postureId');
     reconciling = registerOutput<bool>('reconciling');
     revisionId = registerOutput<String>('revisionId');
@@ -1075,11 +1094,11 @@ class Posture extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securityposture/posture:Posture',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securityposture/posture:Posture',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -1087,7 +1106,13 @@ class Posture extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    policySets = registerOutput<List<PosturePolicySet>>('policySets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PosturePolicySet>(guardedValue, (value) => PosturePolicySet.fromMap((value as Map).cast<String, dynamic>())); });
+    policySets = registerOutput<List<PosturePolicySet>>(
+      'policySets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PosturePolicySet.fromMap),
+      ),
+    );
     postureId = registerOutput<String>('postureId');
     reconciling = registerOutput<bool>('reconciling');
     revisionId = registerOutput<String>('revisionId');
@@ -1109,9 +1134,15 @@ class Posture extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    policySets = registerOutput<List<PosturePolicySet>>('policySets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PosturePolicySet>(guardedValue, (value) => PosturePolicySet.fromMap((value as Map).cast<String, dynamic>())); });
+    policySets = registerOutput<List<PosturePolicySet>>(
+      'policySets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PosturePolicySet.fromMap),
+      ),
+    );
     postureId = registerOutput<String>('postureId');
     reconciling = registerOutput<bool>('reconciling');
     revisionId = registerOutput<String>('revisionId');

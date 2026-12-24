@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAgent.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3_get_agent_args_doc}
-class GetAgentArgs {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAgentArgs].
-  /// [agentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAgentArgs({
-    required this.agentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAgentArgs({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -29,11 +19,11 @@ class GetAgentArgs {
     };
   }
 
-  factory GetAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetAgentArgs(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

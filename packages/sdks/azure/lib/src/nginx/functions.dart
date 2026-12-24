@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_key_args.dart';
 import 'get_api_key_result.dart';
 import 'get_certificate_args.dart';
@@ -159,11 +160,13 @@ pulumi.Output<GetApiKeyResult> getApiKeyOutput(
   GetApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:nginx/getApiKey:getApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:nginx/getApiKey:getApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiKeyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NGINX Certificate.
@@ -317,11 +320,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:nginx/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:nginx/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Nginx Configuration.
@@ -468,11 +473,13 @@ pulumi.Output<GetConfigurationResult> getConfigurationOutput(
   GetConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:nginx/getConfiguration:getConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:nginx/getConfiguration:getConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NGINX Deployment.
@@ -626,9 +633,11 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:nginx/getDeployment:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:nginx/getDeployment:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }

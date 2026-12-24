@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Credential.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_credential_args_doc}
-class CredentialArgs {
+class const CredentialArgs({
   /// The credential resource name.
-  final pulumi.Input<String?>? credentialName;
+  final pulumi.Input<String?>? credentialName,
+
   /// Credential type.
-  final pulumi.Input<dynamic> credentialType;
+  required final pulumi.Input<dynamic> credentialType,
+
   /// Credential display name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [CredentialArgs].
-  /// [credentialName] The credential resource name.
-  /// [credentialType] Credential type.
-  /// [displayName] Credential display name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const CredentialArgs({
-    this.credentialName,
-    required this.credentialType,
-    required this.displayName,
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialName': ?credentialName,
@@ -42,13 +32,25 @@ class CredentialArgs {
     };
   }
 
-  factory CredentialArgs.fromMap(Map<String, dynamic> map) {
-    return CredentialArgs(
-      credentialName: (() { final guardedValue = map['credentialName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentialType: pulumi.Input.fromValue(map['credentialType']),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialName: pulumi.decodeOptionalInput(
+        map['credentialName'],
+        pulumi.decodeString,
+      ),
+      credentialType: pulumi.decodeInput(
+        map['credentialType'],
+        (value) => value,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

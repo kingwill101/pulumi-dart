@@ -1,40 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_injection_match_set_sql_injection_match_tuple.dart';
 
 /// Input properties used for looking up and filtering SqlInjectionMatchSet resources.
-class SqlInjectionMatchSetState {
+class const SqlInjectionMatchSetState({
   /// Name or description of the SQL Injection Match Set.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sqlInjectionMatchTuple` Block below for details.
-  final pulumi.Input<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>? sqlInjectionMatchTuples;
-
-  /// Creates a new [SqlInjectionMatchSetState].
-  /// [name] Name or description of the SQL Injection Match Set.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sqlInjectionMatchTuples] Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sqlInjectionMatchTuple` Block below for details.
-  const SqlInjectionMatchSetState({
-    this.name,
-    this.region,
-    this.sqlInjectionMatchTuples,
-  });
-
+  final pulumi.Input<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>?
+  sqlInjectionMatchTuples,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
       'region': ?region,
-      'sqlInjectionMatchTuples': ?pulumi.Input.mapOptionalInputValue<List<SqlInjectionMatchSetSqlInjectionMatchTuple>, List<Map<String, dynamic>>>(sqlInjectionMatchTuples, (value) => pulumi.Input.encodeList<SqlInjectionMatchSetSqlInjectionMatchTuple, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sqlInjectionMatchTuples':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SqlInjectionMatchSetSqlInjectionMatchTuple>,
+            List<Map<String, dynamic>>
+          >(
+            sqlInjectionMatchTuples,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SqlInjectionMatchSetSqlInjectionMatchTuple,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory SqlInjectionMatchSetState.fromMap(Map<String, dynamic> map) {
-    return SqlInjectionMatchSetState(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlInjectionMatchTuples: (() { final guardedValue = map['sqlInjectionMatchTuples']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SqlInjectionMatchSetSqlInjectionMatchTuple>(guardedValue, (value) => SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sqlInjectionMatchTuples: pulumi.decodeOptionalInput(
+        map['sqlInjectionMatchTuples'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap,
+        ),
+      ),
     );
   }
 }

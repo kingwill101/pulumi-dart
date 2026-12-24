@@ -1,36 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGateway.
-class GetGatewayResult {
+class const GetGatewayResult({
   /// ASN on the Amazon side of the connection.
-  final String? amazonSideAsn;
+  final String? amazonSideAsn,
+
   /// ARN of the gateway.
-  final String? arn;
+  final String? arn,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// AWS Account ID of the gateway.
-  final String? ownerAccountId;
+  final String? ownerAccountId,
+
   /// A map of tags assigned to the gateway.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetGatewayResult].
-  /// [amazonSideAsn] ASN on the Amazon side of the connection.
-  /// [arn] ARN of the gateway.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [ownerAccountId] AWS Account ID of the gateway.
-  /// [tags] A map of tags assigned to the gateway.
-  const GetGatewayResult({
-    this.amazonSideAsn,
-    this.arn,
-    this.id,
-    this.name,
-    this.ownerAccountId,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amazonSideAsn': ?amazonSideAsn,
@@ -42,14 +31,23 @@ class GetGatewayResult {
     };
   }
 
-  factory GetGatewayResult.fromMap(Map<String, dynamic> map) {
-    return GetGatewayResult(
-      amazonSideAsn: (() { final guardedValue = map['amazonSideAsn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ownerAccountId: (() { final guardedValue = map['ownerAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amazonSideAsn: pulumi.decodeOptional(
+        map['amazonSideAsn'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      ownerAccountId: pulumi.decodeOptional(
+        map['ownerAccountId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

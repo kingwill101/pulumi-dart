@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesSerialSourceQemuVdAgentMouse {
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [DomainDevicesSerialSourceQemuVdAgentMouse].
-  /// [mode] Required.
-  const DomainDevicesSerialSourceQemuVdAgentMouse({
-    required this.mode,
-  });
-
+class const DomainDevicesSerialSourceQemuVdAgentMouse({
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory DomainDevicesSerialSourceQemuVdAgentMouse.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesSerialSourceQemuVdAgentMouse(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

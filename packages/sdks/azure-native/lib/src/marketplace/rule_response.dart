@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleResponse {
+class const RuleResponse({
   /// Rule type
-  final pulumi.Input<String?>? type;
-  final pulumi.Input<List<String>?>? value;
-
-  /// Creates a new [RuleResponse].
-  /// [type] Rule type
-  /// [value] Optional.
-  const RuleResponse({
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? type,
+  final pulumi.Input<List<String>?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'type': ?type, 'value': ?value};
   }
 
-  factory RuleResponse.fromMap(Map<String, dynamic> map) {
-    return RuleResponse(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(
+        map['value'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

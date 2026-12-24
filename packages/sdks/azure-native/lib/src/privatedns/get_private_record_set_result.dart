@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aaaa_record_response.dart';
 import 'arecord_response.dart';
 import 'cname_record_response.dart';
@@ -12,88 +13,79 @@ import 'system_data_response.dart';
 import 'txt_record_response.dart';
 
 /// Result data returned by getPrivateRecordSet.
-class GetPrivateRecordSetResult {
+class const GetPrivateRecordSetResult({
   /// The list of A records in the record set.
-  final List<ARecordResponse>? aRecords;
+  final List<ARecordResponse>? aRecords,
+
   /// The list of AAAA records in the record set.
-  final List<AaaaRecordResponse>? aaaaRecords;
+  final List<AaaaRecordResponse>? aaaaRecords,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The CNAME record in the record set.
-  final CnameRecordResponse? cnameRecord;
+  final CnameRecordResponse? cnameRecord,
+
   /// The ETag of the record set.
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified domain name of the record set.
-  final String? fqdn;
+  final String? fqdn,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// Is the record set auto-registered in the Private DNS zone through a virtual network link?
-  final bool? isAutoRegistered;
+  final bool? isAutoRegistered,
+
   /// The metadata attached to the record set.
-  final Map<String, String>? metadata;
+  final Map<String, String>? metadata,
+
   /// The list of MX records in the record set.
-  final List<MxRecordResponse>? mxRecords;
+  final List<MxRecordResponse>? mxRecords,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The list of PTR records in the record set.
-  final List<PtrRecordResponse>? ptrRecords;
+  final List<PtrRecordResponse>? ptrRecords,
+
   /// The SOA record in the record set.
-  final SoaRecordResponse? soaRecord;
+  final SoaRecordResponse? soaRecord,
+
   /// The list of SRV records in the record set.
-  final List<SrvRecordResponse>? srvRecords;
+  final List<SrvRecordResponse>? srvRecords,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The TTL (time-to-live) of the records in the record set.
-  final double? ttl;
+  final double? ttl,
+
   /// The list of TXT records in the record set.
-  final List<TxtRecordResponse>? txtRecords;
+  final List<TxtRecordResponse>? txtRecords,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetPrivateRecordSetResult].
-  /// [aRecords] The list of A records in the record set.
-  /// [aaaaRecords] The list of AAAA records in the record set.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [cnameRecord] The CNAME record in the record set.
-  /// [etag] The ETag of the record set.
-  /// [fqdn] Fully qualified domain name of the record set.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [isAutoRegistered] Is the record set auto-registered in the Private DNS zone through a virtual network link?
-  /// [metadata] The metadata attached to the record set.
-  /// [mxRecords] The list of MX records in the record set.
-  /// [name] The name of the resource
-  /// [ptrRecords] The list of PTR records in the record set.
-  /// [soaRecord] The SOA record in the record set.
-  /// [srvRecords] The list of SRV records in the record set.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [ttl] The TTL (time-to-live) of the records in the record set.
-  /// [txtRecords] The list of TXT records in the record set.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetPrivateRecordSetResult({
-    this.aRecords,
-    this.aaaaRecords,
-    this.azureApiVersion,
-    this.cnameRecord,
-    this.etag,
-    this.fqdn,
-    this.id,
-    this.isAutoRegistered,
-    this.metadata,
-    this.mxRecords,
-    this.name,
-    this.ptrRecords,
-    this.soaRecord,
-    this.srvRecords,
-    this.systemData,
-    this.ttl,
-    this.txtRecords,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'aRecords': ?(() { final guardedValue = aRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<ARecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'aaaaRecords': ?(() { final guardedValue = aaaaRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<AaaaRecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'aRecords': ?switch (aRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ARecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'aaaaRecords': ?switch (aaaaRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<AaaaRecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'azureApiVersion': ?azureApiVersion,
       'cnameRecord': ?cnameRecord?.toMap(),
       'etag': ?etag,
@@ -101,38 +93,102 @@ class GetPrivateRecordSetResult {
       'id': ?id,
       'isAutoRegistered': ?isAutoRegistered,
       'metadata': ?metadata,
-      'mxRecords': ?(() { final guardedValue = mxRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<MxRecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'mxRecords': ?switch (mxRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<MxRecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'name': ?name,
-      'ptrRecords': ?(() { final guardedValue = ptrRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<PtrRecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ptrRecords': ?switch (ptrRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<PtrRecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'soaRecord': ?soaRecord?.toMap(),
-      'srvRecords': ?(() { final guardedValue = srvRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<SrvRecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'srvRecords': ?switch (srvRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SrvRecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'systemData': ?systemData?.toMap(),
       'ttl': ?ttl,
-      'txtRecords': ?(() { final guardedValue = txtRecords; if (guardedValue == null) return null; return pulumi.Input.encodeList<TxtRecordResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'txtRecords': ?switch (txtRecords) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<TxtRecordResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'type': ?type,
     };
   }
 
-  factory GetPrivateRecordSetResult.fromMap(Map<String, dynamic> map) {
-    return GetPrivateRecordSetResult(
-      aRecords: (() { final guardedValue = map['aRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ARecordResponse>(guardedValue, (value) => ARecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      aaaaRecords: (() { final guardedValue = map['aaaaRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<AaaaRecordResponse>(guardedValue, (value) => AaaaRecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cnameRecord: (() { final guardedValue = map['cnameRecord']; if (guardedValue == null) return null; return CnameRecordResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isAutoRegistered: (() { final guardedValue = map['isAutoRegistered']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      mxRecords: (() { final guardedValue = map['mxRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<MxRecordResponse>(guardedValue, (value) => MxRecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ptrRecords: (() { final guardedValue = map['ptrRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PtrRecordResponse>(guardedValue, (value) => PtrRecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      soaRecord: (() { final guardedValue = map['soaRecord']; if (guardedValue == null) return null; return SoaRecordResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      srvRecords: (() { final guardedValue = map['srvRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SrvRecordResponse>(guardedValue, (value) => SrvRecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      txtRecords: (() { final guardedValue = map['txtRecords']; if (guardedValue == null) return null; return pulumi.Input.decodeList<TxtRecordResponse>(guardedValue, (value) => TxtRecordResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aRecords: pulumi.decodeOptional(
+        map['aRecords'],
+        (value) => pulumi.decodeObjectList(value, ARecordResponse.fromMap),
+      ),
+      aaaaRecords: pulumi.decodeOptional(
+        map['aaaaRecords'],
+        (value) => pulumi.decodeObjectList(value, AaaaRecordResponse.fromMap),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      cnameRecord: pulumi.decodeNullableObject(
+        map['cnameRecord'],
+        CnameRecordResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isAutoRegistered: pulumi.decodeOptional(
+        map['isAutoRegistered'],
+        pulumi.decodeBool,
+      ),
+      metadata: pulumi.decodeOptional(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mxRecords: pulumi.decodeOptional(
+        map['mxRecords'],
+        (value) => pulumi.decodeObjectList(value, MxRecordResponse.fromMap),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      ptrRecords: pulumi.decodeOptional(
+        map['ptrRecords'],
+        (value) => pulumi.decodeObjectList(value, PtrRecordResponse.fromMap),
+      ),
+      soaRecord: pulumi.decodeNullableObject(
+        map['soaRecord'],
+        SoaRecordResponse.fromMap,
+      ),
+      srvRecords: pulumi.decodeOptional(
+        map['srvRecords'],
+        (value) => pulumi.decodeObjectList(value, SrvRecordResponse.fromMap),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      ttl: pulumi.decodeOptional(map['ttl'], pulumi.decodeNumber),
+      txtRecords: pulumi.decodeOptional(
+        map['txtRecords'],
+        (value) => pulumi.decodeObjectList(value, TxtRecordResponse.fromMap),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

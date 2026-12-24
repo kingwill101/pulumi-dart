@@ -9,16 +9,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class CustomImageArgs {
   /// The resource name of the test base custom image.
   final pulumi.Input<String?>? customImageName;
+
   /// Image definition name.
   final pulumi.Input<String> definitionName;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Custom image source type.
   final pulumi.Input<dynamic> source;
+
   /// The resource name of the Test Base Account.
   final pulumi.Input<String> testBaseAccountName;
+
   /// Image version name.
   final pulumi.Input<String> versionName;
+
   /// The Id of the associated VHD resource.
   final pulumi.Input<String?>? vhdId;
 
@@ -30,7 +36,7 @@ class CustomImageArgs {
   /// [testBaseAccountName] The resource name of the Test Base Account.
   /// [versionName] Image version name.
   /// [vhdId] The Id of the associated VHD resource.
-  CustomImageArgs({
+  new({
     this.customImageName,
     required this.definitionName,
     required this.resourceGroupName,
@@ -52,15 +58,27 @@ class CustomImageArgs {
     };
   }
 
-  factory CustomImageArgs.fromMap(Map<String, dynamic> map) {
-    return CustomImageArgs(
-      customImageName: (() { final guardedValue = map['customImageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      definitionName: pulumi.Input.fromValue(map['definitionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      source: pulumi.Input.fromValue(map['source']),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
-      versionName: pulumi.Input.fromValue(map['versionName'] as String),
-      vhdId: (() { final guardedValue = map['vhdId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customImageName: pulumi.decodeOptionalInput(
+        map['customImageName'],
+        pulumi.decodeString,
+      ),
+      definitionName: pulumi.decodeInput(
+        map['definitionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeInput(map['source'], (value) => value),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
+      versionName: pulumi.decodeInput(map['versionName'], pulumi.decodeString),
+      vhdId: pulumi.decodeOptionalInput(map['vhdId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_storage_task_args.dart';
 import 'get_storage_task_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetStorageTaskResult> getStorageTaskOutput(
   GetStorageTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storageactions:getStorageTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storageactions:getStorageTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageTaskResult.fromMap);
 }

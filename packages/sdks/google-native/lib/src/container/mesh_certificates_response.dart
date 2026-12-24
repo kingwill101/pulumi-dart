@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for issuance of mTLS keys and certificates to Kubernetes pods.
-class MeshCertificatesResponse {
+class const MeshCertificatesResponse({
   /// enable_certificates controls issuance of workload mTLS certificates. If set, the GKE Workload Identity Certificates controller and node agent will be deployed in the cluster, which can then be configured by creating a WorkloadCertificateConfig Custom Resource. Requires Workload Identity (workload_pool must be non-empty).
-  final pulumi.Input<bool> enableCertificates;
-
-  /// Creates a new [MeshCertificatesResponse].
-  /// [enableCertificates] enable_certificates controls issuance of workload mTLS certificates. If set, the GKE Workload Identity Certificates controller and node agent will be deployed in the cluster, which can then be configured by creating a WorkloadCertificateConfig Custom Resource. Requires Workload Identity (workload_pool must be non-empty).
-  const MeshCertificatesResponse({
-    required this.enableCertificates,
-  });
-
+  required final pulumi.Input<bool> enableCertificates,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableCertificates': enableCertificates,
-    };
+    return <String, dynamic>{'enableCertificates': enableCertificates};
   }
 
-  factory MeshCertificatesResponse.fromMap(Map<String, dynamic> map) {
-    return MeshCertificatesResponse(
-      enableCertificates: pulumi.Input.fromValue(map['enableCertificates'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableCertificates: pulumi.decodeInput(
+        map['enableCertificates'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

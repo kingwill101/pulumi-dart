@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference {
+class const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference({
   /// Required. The dataset that the property graph belongs to.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// Required. The project that the property graph belongs to.
-  final pulumi.Input<String> projectId;
+  required final pulumi.Input<String> projectId,
+
   /// Required. The property graph ID.
-  final pulumi.Input<String> propertyGraphId;
-
-  /// Creates a new [DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference].
-  /// [datasetId] Required. The dataset that the property graph belongs to.
-  /// [projectId] Required. The project that the property graph belongs to.
-  /// [propertyGraphId] Required. The property graph ID.
-  const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference({
-    required this.datasetId,
-    required this.projectId,
-    required this.propertyGraphId,
-  });
-
+  required final pulumi.Input<String> propertyGraphId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -28,11 +20,14 @@ class DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferences
     };
   }
 
-  factory DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference.fromMap(Map<String, dynamic> map) {
-    return DataAnalyticsDataAgentDataAnalyticsAgentStagingContextDatasourceReferencesBqPropertyGraphReference(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      propertyGraphId: pulumi.Input.fromValue(map['propertyGraphId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      propertyGraphId: pulumi.decodeInput(
+        map['propertyGraphId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

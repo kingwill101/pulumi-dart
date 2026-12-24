@@ -16,7 +16,7 @@ func ResourceOutputDecoderExpression(property schemair.Property) string {
 	if !NeedsDecodeConversion(typeSpec) {
 		return ""
 	}
-	return fmt.Sprintf("(raw) { final guardedValue = raw; if (guardedValue == null) return null; return %s; }", DecodeExpression(typeSpec, "guardedValue"))
+	return fmt.Sprintf("(raw) => %s", NullableDecodeExpression(typeSpec, "raw"))
 }
 
 func ResourceRegisterOutputExpression(property schemair.Property) string {

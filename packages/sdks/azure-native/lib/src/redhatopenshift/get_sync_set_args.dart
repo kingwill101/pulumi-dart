@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSyncSet.
 /// {@endtemplate}
 /// {@macro pulumi_redhatopenshift_get_sync_set_args_doc}
-class GetSyncSetArgs {
+class const GetSyncSetArgs({
   /// The name of the SyncSet resource.
-  final pulumi.Input<String> childResourceName;
+  required final pulumi.Input<String> childResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the OpenShift cluster resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetSyncSetArgs].
-  /// [childResourceName] The name of the SyncSet resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the OpenShift cluster resource.
-  const GetSyncSetArgs({
-    required this.childResourceName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childResourceName': childResourceName,
@@ -32,11 +24,20 @@ class GetSyncSetArgs {
     };
   }
 
-  factory GetSyncSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetSyncSetArgs(
-      childResourceName: pulumi.Input.fromValue(map['childResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childResourceName: pulumi.decodeInput(
+        map['childResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

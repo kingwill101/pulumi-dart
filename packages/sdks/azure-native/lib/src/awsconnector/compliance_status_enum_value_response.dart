@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ComplianceStatusEnumValue
-class ComplianceStatusEnumValueResponse {
+class const ComplianceStatusEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ComplianceStatusEnumValueResponse].
-  /// [value] Property value
-  const ComplianceStatusEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ComplianceStatusEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return ComplianceStatusEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

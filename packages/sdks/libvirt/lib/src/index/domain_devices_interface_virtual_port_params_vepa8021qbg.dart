@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceVirtualPortParamsVepa8021qbg {
+class const DomainDevicesInterfaceVirtualPortParamsVepa8021qbg({
   /// Sets the instance ID for the VEPA8021QBG virtual port parameters.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Specifies the manager ID for the VEPA8021QBG virtual port parameters.
-  final pulumi.Input<double?>? managerId;
+  final pulumi.Input<double?>? managerId,
+
   /// Sets the type ID for the VEPA8021QBG virtual port parameters.
-  final pulumi.Input<double?>? typeId;
+  final pulumi.Input<double?>? typeId,
+
   /// Indicates the version of the type ID for the VEPA8021QBG virtual port parameters.
-  final pulumi.Input<double?>? typeIdVersion;
-
-  /// Creates a new [DomainDevicesInterfaceVirtualPortParamsVepa8021qbg].
-  /// [instanceId] Sets the instance ID for the VEPA8021QBG virtual port parameters.
-  /// [managerId] Specifies the manager ID for the VEPA8021QBG virtual port parameters.
-  /// [typeId] Sets the type ID for the VEPA8021QBG virtual port parameters.
-  /// [typeIdVersion] Indicates the version of the type ID for the VEPA8021QBG virtual port parameters.
-  const DomainDevicesInterfaceVirtualPortParamsVepa8021qbg({
-    this.instanceId,
-    this.managerId,
-    this.typeId,
-    this.typeIdVersion,
-  });
-
+  final pulumi.Input<double?>? typeIdVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': ?instanceId,
@@ -33,12 +24,21 @@ class DomainDevicesInterfaceVirtualPortParamsVepa8021qbg {
     };
   }
 
-  factory DomainDevicesInterfaceVirtualPortParamsVepa8021qbg.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceVirtualPortParamsVepa8021qbg(
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managerId: (() { final guardedValue = map['managerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      typeId: (() { final guardedValue = map['typeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      typeIdVersion: (() { final guardedValue = map['typeIdVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      managerId: pulumi.decodeOptionalInput(
+        map['managerId'],
+        pulumi.decodeNumber,
+      ),
+      typeId: pulumi.decodeOptionalInput(map['typeId'], pulumi.decodeNumber),
+      typeIdVersion: pulumi.decodeOptionalInput(
+        map['typeIdVersion'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

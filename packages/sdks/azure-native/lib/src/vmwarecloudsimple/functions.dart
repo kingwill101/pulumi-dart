@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dedicated_cloud_node_args.dart';
 import 'get_dedicated_cloud_node_result.dart';
 import 'get_dedicated_cloud_service_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetDedicatedCloudNodeResult> getDedicatedCloudNodeOutput(
   GetDedicatedCloudNodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:vmwarecloudsimple:getDedicatedCloudNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedCloudNodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:vmwarecloudsimple:getDedicatedCloudNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedCloudNodeResult.fromMap);
 }
 
 /// Returns Dedicate Cloud Service
@@ -57,11 +60,13 @@ pulumi.Output<GetDedicatedCloudServiceResult> getDedicatedCloudServiceOutput(
   GetDedicatedCloudServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:vmwarecloudsimple:getDedicatedCloudService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedCloudServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:vmwarecloudsimple:getDedicatedCloudService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedCloudServiceResult.fromMap);
 }
 
 /// Get virtual machine
@@ -86,9 +91,11 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:vmwarecloudsimple:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:vmwarecloudsimple:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }

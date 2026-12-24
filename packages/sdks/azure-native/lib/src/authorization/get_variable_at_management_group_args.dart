@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVariableAtManagementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_variable_at_management_group_args_doc}
-class GetVariableAtManagementGroupArgs {
+class const GetVariableAtManagementGroupArgs({
   /// The ID of the management group.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The name of the variable to operate on.
-  final pulumi.Input<String> variableName;
-
-  /// Creates a new [GetVariableAtManagementGroupArgs].
-  /// [managementGroupId] The ID of the management group.
-  /// [variableName] The name of the variable to operate on.
-  const GetVariableAtManagementGroupArgs({
-    required this.managementGroupId,
-    required this.variableName,
-  });
-
+  required final pulumi.Input<String> variableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,16 @@ class GetVariableAtManagementGroupArgs {
     };
   }
 
-  factory GetVariableAtManagementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetVariableAtManagementGroupArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      variableName: pulumi.Input.fromValue(map['variableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      variableName: pulumi.decodeInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

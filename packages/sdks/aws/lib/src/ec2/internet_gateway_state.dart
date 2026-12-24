@@ -3,13 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering InternetGateway resources.
-class InternetGatewayState {
+class const InternetGatewayState({
   /// The ARN of the Internet Gateway.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// The ID of the AWS account that owns the internet gateway.
-  final pulumi.Input<String?>? ownerId;
+  final pulumi.Input<String?>? ownerId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// &gt; **Note:** It's recommended to denote that the AWS Instance or Elastic IP depends on the Internet Gateway. For example:
@@ -151,28 +154,14 @@ class InternetGatewayState {
   ///       dependsOn:
   ///         - ${gw}
   /// ```
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// The VPC ID to create in.  See the aws.ec2.InternetGatewayAttachment resource for an alternate way to attach an Internet Gateway to a VPC.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [InternetGatewayState].
-  /// [arn] The ARN of the Internet Gateway.
-  /// [ownerId] The ID of the AWS account that owns the internet gateway.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [vpcId] The VPC ID to create in.  See the aws.ec2.InternetGatewayAttachment resource for an alternate way to attach an Internet Gateway to a VPC.
-  const InternetGatewayState({
-    this.arn,
-    this.ownerId,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -184,14 +173,20 @@ class InternetGatewayState {
     };
   }
 
-  factory InternetGatewayState.fromMap(Map<String, dynamic> map) {
-    return InternetGatewayState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

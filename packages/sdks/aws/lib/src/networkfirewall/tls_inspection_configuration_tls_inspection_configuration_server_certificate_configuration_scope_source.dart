@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource {
+class const TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource({
   /// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
-  final pulumi.Input<String> addressDefinition;
-
-  /// Creates a new [TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource].
-  /// [addressDefinition] IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
-  const TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource({
-    required this.addressDefinition,
-  });
-
+  required final pulumi.Input<String> addressDefinition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressDefinition': addressDefinition,
-    };
+    return <String, dynamic>{'addressDefinition': addressDefinition};
   }
 
-  factory TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource.fromMap(Map<String, dynamic> map) {
-    return TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource(
-      addressDefinition: pulumi.Input.fromValue(map['addressDefinition'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressDefinition: pulumi.decodeInput(
+        map['addressDefinition'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

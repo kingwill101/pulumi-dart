@@ -2,42 +2,30 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicIngestionDataSourceSettingsAzureEventHubs {
+class const TopicIngestionDataSourceSettingsAzureEventHubs({
   /// The Azure event hub client ID to use for ingestion.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The Azure event hub to ingest data from.
-  final pulumi.Input<String?>? eventHub;
+  final pulumi.Input<String?>? eventHub,
+
   /// The GCP service account to be used for Federated Identity authentication
   /// with Azure (via a `AssumeRoleWithWebIdentity` call for the provided
   /// role).
-  final pulumi.Input<String?>? gcpServiceAccount;
+  final pulumi.Input<String?>? gcpServiceAccount,
+
   /// The Azure event hub namespace to ingest data from.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// The name of the resource group within an Azure subscription.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// The Azure event hub subscription ID to use for ingestion.
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// The Azure event hub tenant ID to use for ingestion.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [TopicIngestionDataSourceSettingsAzureEventHubs].
-  /// [clientId] The Azure event hub client ID to use for ingestion.
-  /// [eventHub] The Azure event hub to ingest data from.
-  /// [gcpServiceAccount] The GCP service account to be used for Federated Identity authentication
-  /// [namespace] The Azure event hub namespace to ingest data from.
-  /// [resourceGroup] The name of the resource group within an Azure subscription.
-  /// [subscriptionId] The Azure event hub subscription ID to use for ingestion.
-  /// [tenantId] The Azure event hub tenant ID to use for ingestion.
-  const TopicIngestionDataSourceSettingsAzureEventHubs({
-    this.clientId,
-    this.eventHub,
-    this.gcpServiceAccount,
-    this.namespace,
-    this.resourceGroup,
-    this.subscriptionId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -50,15 +38,36 @@ class TopicIngestionDataSourceSettingsAzureEventHubs {
     };
   }
 
-  factory TopicIngestionDataSourceSettingsAzureEventHubs.fromMap(Map<String, dynamic> map) {
-    return TopicIngestionDataSourceSettingsAzureEventHubs(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventHub: (() { final guardedValue = map['eventHub']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gcpServiceAccount: (() { final guardedValue = map['gcpServiceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      eventHub: pulumi.decodeOptionalInput(
+        map['eventHub'],
+        pulumi.decodeString,
+      ),
+      gcpServiceAccount: pulumi.decodeOptionalInput(
+        map['gcpServiceAccount'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

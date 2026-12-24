@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RouteTable route.
-class HubRouteResponse {
+class const HubRouteResponse({
   /// The type of destinations (eg: CIDR, ResourceId, Service).
-  final pulumi.Input<String> destinationType;
+  required final pulumi.Input<String> destinationType,
+
   /// List of all destinations.
-  final pulumi.Input<List<String>> destinations;
+  required final pulumi.Input<List<String>> destinations,
+
   /// The name of the Route that is unique within a RouteTable. This name can be used to access this route.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// NextHop resource ID.
-  final pulumi.Input<String> nextHop;
+  required final pulumi.Input<String> nextHop,
+
   /// The type of next hop (eg: ResourceId).
-  final pulumi.Input<String> nextHopType;
-
-  /// Creates a new [HubRouteResponse].
-  /// [destinationType] The type of destinations (eg: CIDR, ResourceId, Service).
-  /// [destinations] List of all destinations.
-  /// [name] The name of the Route that is unique within a RouteTable. This name can be used to access this route.
-  /// [nextHop] NextHop resource ID.
-  /// [nextHopType] The type of next hop (eg: ResourceId).
-  const HubRouteResponse({
-    required this.destinationType,
-    required this.destinations,
-    required this.name,
-    required this.nextHop,
-    required this.nextHopType,
-  });
-
+  required final pulumi.Input<String> nextHopType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationType': destinationType,
@@ -39,13 +29,19 @@ class HubRouteResponse {
     };
   }
 
-  factory HubRouteResponse.fromMap(Map<String, dynamic> map) {
-    return HubRouteResponse(
-      destinationType: pulumi.Input.fromValue(map['destinationType'] as String),
-      destinations: pulumi.Input.fromValue((map['destinations'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nextHop: pulumi.Input.fromValue(map['nextHop'] as String),
-      nextHopType: pulumi.Input.fromValue(map['nextHopType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationType: pulumi.decodeInput(
+        map['destinationType'],
+        pulumi.decodeString,
+      ),
+      destinations: pulumi.decodeInput(
+        map['destinations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nextHop: pulumi.decodeInput(map['nextHop'], pulumi.decodeString),
+      nextHopType: pulumi.decodeInput(map['nextHopType'], pulumi.decodeString),
     );
   }
 }

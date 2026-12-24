@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_browser_args.dart';
 import 'agentcore_browser_browser_signing.dart';
 import 'agentcore_browser_certificate.dart';
@@ -713,30 +714,44 @@ import 'agentcore_browser_timeouts.dart';
 class AgentcoreBrowser extends pulumi.CustomResource {
   /// ARN of the Browser.
   late final pulumi.Output<String> browserArn;
+
   /// Unique identifier of the Browser.
   late final pulumi.Output<String> browserId;
+
   /// Browser signing configuration that enables cryptographic agent identification using HTTP message signatures. See `browserSigning` below.
   late final pulumi.Output<AgentcoreBrowserBrowserSigning?> browserSigning;
+
   /// Certificates to install in the browser. See `certificate` below.
   late final pulumi.Output<List<AgentcoreBrowserCertificate>?> certificates;
+
   /// Description of the browser.
   late final pulumi.Output<String?> description;
+
   /// Enterprise policy files to apply to the browser. See `enterprisePolicy` below.
-  late final pulumi.Output<List<AgentcoreBrowserEnterprisePolicy>?> enterprisePolicies;
+  late final pulumi.Output<List<AgentcoreBrowserEnterprisePolicy>?>
+  enterprisePolicies;
+
   /// ARN of the IAM role that the browser assumes for execution.
   late final pulumi.Output<String?> executionRoleArn;
+
   /// Name of the browser.
   late final pulumi.Output<String> name;
+
   /// Network configuration for the browser. See `networkConfiguration` below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<AgentcoreBrowserNetworkConfiguration> networkConfiguration;
+  late final pulumi.Output<AgentcoreBrowserNetworkConfiguration>
+  networkConfiguration;
+
   /// Recording configuration for browser sessions. See `recording` below.
   late final pulumi.Output<AgentcoreBrowserRecording?> recording;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreBrowserTimeouts?> timeouts;
@@ -750,25 +765,74 @@ class AgentcoreBrowser extends pulumi.CustomResource {
     AgentcoreBrowserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreBrowser:AgentcoreBrowser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentcoreBrowser:AgentcoreBrowser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     browserArn = registerOutput<String>('browserArn');
     browserId = registerOutput<String>('browserId');
-    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>('browserSigning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserBrowserSigning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserCertificate>(guardedValue, (value) => AgentcoreBrowserCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>(
+      'browserSigning',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserBrowserSigning.fromMap,
+      ),
+    );
+    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreBrowserCertificate.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    enterprisePolicies = registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>('enterprisePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserEnterprisePolicy>(guardedValue, (value) => AgentcoreBrowserEnterprisePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    enterprisePolicies =
+        registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>(
+          'enterprisePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreBrowserEnterprisePolicy.fromMap,
+            ),
+          ),
+        );
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recording = registerOutput<AgentcoreBrowserRecording?>('recording', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserRecording.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserNetworkConfiguration.fromMap,
+      ),
+    );
+    recording = registerOutput<AgentcoreBrowserRecording?>(
+      'recording',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserRecording.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreBrowserTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreBrowserTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AgentcoreBrowser] resource's state with the given [name] and [id].
@@ -790,25 +854,74 @@ class AgentcoreBrowser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreBrowser:AgentcoreBrowser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcoreBrowser:AgentcoreBrowser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     browserArn = registerOutput<String>('browserArn');
     browserId = registerOutput<String>('browserId');
-    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>('browserSigning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserBrowserSigning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserCertificate>(guardedValue, (value) => AgentcoreBrowserCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>(
+      'browserSigning',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserBrowserSigning.fromMap,
+      ),
+    );
+    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreBrowserCertificate.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    enterprisePolicies = registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>('enterprisePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserEnterprisePolicy>(guardedValue, (value) => AgentcoreBrowserEnterprisePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    enterprisePolicies =
+        registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>(
+          'enterprisePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreBrowserEnterprisePolicy.fromMap,
+            ),
+          ),
+        );
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recording = registerOutput<AgentcoreBrowserRecording?>('recording', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserRecording.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserNetworkConfiguration.fromMap,
+      ),
+    );
+    recording = registerOutput<AgentcoreBrowserRecording?>(
+      'recording',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserRecording.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreBrowserTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreBrowserTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreBrowser] resource.
@@ -822,17 +935,66 @@ class AgentcoreBrowser extends pulumi.CustomResource {
       ) {
     browserArn = registerOutput<String>('browserArn');
     browserId = registerOutput<String>('browserId');
-    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>('browserSigning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserBrowserSigning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserCertificate>(guardedValue, (value) => AgentcoreBrowserCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    browserSigning = registerOutput<AgentcoreBrowserBrowserSigning?>(
+      'browserSigning',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserBrowserSigning.fromMap,
+      ),
+    );
+    certificates = registerOutput<List<AgentcoreBrowserCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreBrowserCertificate.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    enterprisePolicies = registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>('enterprisePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreBrowserEnterprisePolicy>(guardedValue, (value) => AgentcoreBrowserEnterprisePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    enterprisePolicies =
+        registerOutput<List<AgentcoreBrowserEnterprisePolicy>?>(
+          'enterprisePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreBrowserEnterprisePolicy.fromMap,
+            ),
+          ),
+        );
     executionRoleArn = registerOutput<String?>('executionRoleArn');
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recording = registerOutput<AgentcoreBrowserRecording?>('recording', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserRecording.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<AgentcoreBrowserNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreBrowserNetworkConfiguration.fromMap,
+      ),
+    );
+    recording = registerOutput<AgentcoreBrowserRecording?>(
+      'recording',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserRecording.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreBrowserTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreBrowserTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreBrowserTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreBrowserTimeouts.fromMap),
+    );
   }
 }

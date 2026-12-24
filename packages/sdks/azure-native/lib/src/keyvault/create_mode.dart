@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The vault's create mode to indicate whether the vault need to be recovered or not.
-enum CreateMode implements pulumi.PulumiEnum<String> {
+enum CreateMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueRecover("recover"),
   valueDefault("default");
 
-  const CreateMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CreateMode fromValue(String value) {
-    for (final item in CreateMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CreateMode value: $value');
-  }
+  static CreateMode fromValue(String value) => switch (value) {
+    "recover" => .valueRecover,
+    "default" => .valueDefault,
+    _ => throw ArgumentError('Unknown CreateMode value: $value'),
+  };
 }

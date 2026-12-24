@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'link_service_args.dart';
 import 'link_service_nat_ip_configuration.dart';
 import 'link_service_state.dart';
@@ -612,27 +613,40 @@ import 'link_service_state.dart';
 class LinkService extends pulumi.CustomResource {
   /// A globally unique DNS Name for your Private Link Service. You can use this alias to request a connection to your Private Link Service.
   late final pulumi.Output<String> alias;
+
   /// A list of Subscription UUID/GUID's that will be automatically be able to use this Private Link Service.
   late final pulumi.Output<List<String>?> autoApprovalSubscriptionIds;
+
   /// The destination IP address of the Private Link Service.
   late final pulumi.Output<String?> destinationIpAddress;
   late final pulumi.Output<bool> enableProxyProtocol;
+
   /// List of FQDNs allowed for the Private Link Service.
   late final pulumi.Output<List<String>?> fqdns;
+
   /// A list of Frontend IP Configuration IDs from a Standard Load Balancer, where traffic from the Private Link Service should be routed. You can use Load Balancer Rules to direct this traffic to appropriate backend pools where your applications are running. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<String>?> loadBalancerFrontendIpConfigurationIds;
+  late final pulumi.Output<List<String>?>
+  loadBalancerFrontendIpConfigurationIds;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Private Link Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more (up to 8) `natIpConfiguration` block as defined below.
-  late final pulumi.Output<List<LinkServiceNatIpConfiguration>> natIpConfigurations;
+  late final pulumi.Output<List<LinkServiceNatIpConfiguration>>
+  natIpConfigurations;
+
   /// Should the Private Link Service support the Proxy Protocol? Defaults to `false`.
   late final pulumi.Output<bool> proxyProtocolEnabled;
+
   /// The name of the Resource Group where the Private Link Service should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A list of Subscription UUID/GUID's that will be able to see this Private Link Service.
   ///
   /// &gt; **Note:** If no Subscription IDs are specified then Azure allows every Subscription to see this Private Link Service.
@@ -647,24 +661,63 @@ class LinkService extends pulumi.CustomResource {
     LinkServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/linkService:LinkService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:privatedns/linkService:LinkService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     alias = registerOutput<String>('alias');
-    autoApprovalSubscriptionIds = registerOutput<List<String>?>('autoApprovalSubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoApprovalSubscriptionIds = registerOutput<List<String>?>(
+      'autoApprovalSubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     destinationIpAddress = registerOutput<String?>('destinationIpAddress');
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>('loadBalancerFrontendIpConfigurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>(
+      'loadBalancerFrontendIpConfigurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>('natIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkServiceNatIpConfiguration>(guardedValue, (value) => LinkServiceNatIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>(
+      'natIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkServiceNatIpConfiguration.fromMap,
+        ),
+      ),
+    );
     proxyProtocolEnabled = registerOutput<bool>('proxyProtocolEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilitySubscriptionIds = registerOutput<List<String>?>('visibilitySubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilitySubscriptionIds = registerOutput<List<String>?>(
+      'visibilitySubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LinkService] resource's state with the given [name] and [id].
@@ -686,24 +739,63 @@ class LinkService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/linkService:LinkService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:privatedns/linkService:LinkService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String>('alias');
-    autoApprovalSubscriptionIds = registerOutput<List<String>?>('autoApprovalSubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoApprovalSubscriptionIds = registerOutput<List<String>?>(
+      'autoApprovalSubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     destinationIpAddress = registerOutput<String?>('destinationIpAddress');
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>('loadBalancerFrontendIpConfigurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>(
+      'loadBalancerFrontendIpConfigurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>('natIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkServiceNatIpConfiguration>(guardedValue, (value) => LinkServiceNatIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>(
+      'natIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkServiceNatIpConfiguration.fromMap,
+        ),
+      ),
+    );
     proxyProtocolEnabled = registerOutput<bool>('proxyProtocolEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilitySubscriptionIds = registerOutput<List<String>?>('visibilitySubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilitySubscriptionIds = registerOutput<List<String>?>(
+      'visibilitySubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LinkService] resource.
@@ -716,17 +808,56 @@ class LinkService extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     alias = registerOutput<String>('alias');
-    autoApprovalSubscriptionIds = registerOutput<List<String>?>('autoApprovalSubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoApprovalSubscriptionIds = registerOutput<List<String>?>(
+      'autoApprovalSubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     destinationIpAddress = registerOutput<String?>('destinationIpAddress');
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>('loadBalancerFrontendIpConfigurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancerFrontendIpConfigurationIds = registerOutput<List<String>?>(
+      'loadBalancerFrontendIpConfigurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>('natIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkServiceNatIpConfiguration>(guardedValue, (value) => LinkServiceNatIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    natIpConfigurations = registerOutput<List<LinkServiceNatIpConfiguration>>(
+      'natIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkServiceNatIpConfiguration.fromMap,
+        ),
+      ),
+    );
     proxyProtocolEnabled = registerOutput<bool>('proxyProtocolEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilitySubscriptionIds = registerOutput<List<String>?>('visibilitySubscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilitySubscriptionIds = registerOutput<List<String>?>(
+      'visibilitySubscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

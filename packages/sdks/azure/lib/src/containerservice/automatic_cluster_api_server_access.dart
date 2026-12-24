@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomaticClusterApiServerAccess {
+class const AutomaticClusterApiServerAccess({
   /// Set of authorized IP ranges to allow access to API server, e.g. ["198.51.100.0/24"].
-  final pulumi.Input<List<String>?>? authorizedIpRanges;
+  final pulumi.Input<List<String>?>? authorizedIpRanges,
+
   /// The ID of the Subnet where the API server endpoint is delegated to. Is required for bring your own networking.
-  final pulumi.Input<String?>? subnetId;
-
-  /// Creates a new [AutomaticClusterApiServerAccess].
-  /// [authorizedIpRanges] Set of authorized IP ranges to allow access to API server, e.g. ["198.51.100.0/24"].
-  /// [subnetId] The ID of the Subnet where the API server endpoint is delegated to. Is required for bring your own networking.
-  const AutomaticClusterApiServerAccess({
-    this.authorizedIpRanges,
-    this.subnetId,
-  });
-
+  final pulumi.Input<String?>? subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizedIpRanges': ?authorizedIpRanges,
@@ -23,10 +16,16 @@ class AutomaticClusterApiServerAccess {
     };
   }
 
-  factory AutomaticClusterApiServerAccess.fromMap(Map<String, dynamic> map) {
-    return AutomaticClusterApiServerAccess(
-      authorizedIpRanges: (() { final guardedValue = map['authorizedIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedIpRanges: pulumi.decodeOptionalInput(
+        map['authorizedIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RowLevelSecurityStatisticsResponse {
+class const RowLevelSecurityStatisticsResponse({
   /// [Preview] Whether any accessed data was protected by row access policies.
-  final pulumi.Input<bool> rowLevelSecurityApplied;
-
-  /// Creates a new [RowLevelSecurityStatisticsResponse].
-  /// [rowLevelSecurityApplied] [Preview] Whether any accessed data was protected by row access policies.
-  const RowLevelSecurityStatisticsResponse({
-    required this.rowLevelSecurityApplied,
-  });
-
+  required final pulumi.Input<bool> rowLevelSecurityApplied,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'rowLevelSecurityApplied': rowLevelSecurityApplied,
     };
   }
 
-  factory RowLevelSecurityStatisticsResponse.fromMap(Map<String, dynamic> map) {
-    return RowLevelSecurityStatisticsResponse(
-      rowLevelSecurityApplied: pulumi.Input.fromValue(map['rowLevelSecurityApplied'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rowLevelSecurityApplied: pulumi.decodeInput(
+        map['rowLevelSecurityApplied'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

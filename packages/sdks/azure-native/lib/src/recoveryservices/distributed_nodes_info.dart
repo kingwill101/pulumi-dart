@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is used to represent the various nodes of the distributed container.
-class DistributedNodesInfo {
+class const DistributedNodesInfo({
   /// Name of the node under a distributed container.
-  final pulumi.Input<String?>? nodeName;
+  final pulumi.Input<String?>? nodeName,
+
   /// ARM resource id of the node
-  final pulumi.Input<String?>? sourceResourceId;
+  final pulumi.Input<String?>? sourceResourceId,
+
   /// Status of this Node.
   /// Failed | Succeeded
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DistributedNodesInfo].
-  /// [nodeName] Name of the node under a distributed container.
-  /// [sourceResourceId] ARM resource id of the node
-  /// [status] Status of this Node.
-  const DistributedNodesInfo({
-    this.nodeName,
-    this.sourceResourceId,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeName': ?nodeName,
@@ -30,11 +22,17 @@ class DistributedNodesInfo {
     };
   }
 
-  factory DistributedNodesInfo.fromMap(Map<String, dynamic> map) {
-    return DistributedNodesInfo(
-      nodeName: (() { final guardedValue = map['nodeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeName: pulumi.decodeOptionalInput(
+        map['nodeName'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_type_args.dart';
 import 'connection_type_field.dart';
 import 'connection_type_state.dart';
@@ -291,12 +292,16 @@ import 'connection_type_state.dart';
 class ConnectionType extends pulumi.CustomResource {
   /// The name of the automation account in which the Connection is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountName;
+
   /// One or more `field` blocks as defined below. Changing this forces a new Automation to be created.
   late final pulumi.Output<List<ConnectionTypeField>> fields;
+
   /// Whether the connection type is global. Changing this forces a new Automation to be created.
   late final pulumi.Output<bool?> isGlobal;
+
   /// The name which should be used for this Automation Connection Type. Changing this forces a new Automation to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Automation should exist. Changing this forces a new Automation to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -309,13 +314,19 @@ class ConnectionType extends pulumi.CustomResource {
     ConnectionTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/connectionType:ConnectionType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/connectionType:ConnectionType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
-    fields = registerOutput<List<ConnectionTypeField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTypeField>(guardedValue, (value) => ConnectionTypeField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<ConnectionTypeField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionTypeField.fromMap),
+      ),
+    );
     isGlobal = registerOutput<bool?>('isGlobal');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
@@ -340,13 +351,19 @@ class ConnectionType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/connectionType:ConnectionType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/connectionType:ConnectionType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
-    fields = registerOutput<List<ConnectionTypeField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTypeField>(guardedValue, (value) => ConnectionTypeField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<ConnectionTypeField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionTypeField.fromMap),
+      ),
+    );
     isGlobal = registerOutput<bool?>('isGlobal');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
@@ -362,9 +379,15 @@ class ConnectionType extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
-    fields = registerOutput<List<ConnectionTypeField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTypeField>(guardedValue, (value) => ConnectionTypeField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<ConnectionTypeField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionTypeField.fromMap),
+      ),
+    );
     isGlobal = registerOutput<bool?>('isGlobal');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

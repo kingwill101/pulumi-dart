@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listWebPubSubKeys.
 /// {@endtemplate}
 /// {@macro pulumi_webpubsub_list_web_pub_sub_keys_args_doc}
-class ListWebPubSubKeysArgs {
+class const ListWebPubSubKeysArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [ListWebPubSubKeysArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the resource.
-  const ListWebPubSubKeysArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListWebPubSubKeysArgs {
     };
   }
 
-  factory ListWebPubSubKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListWebPubSubKeysArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

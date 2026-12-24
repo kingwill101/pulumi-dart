@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomImage.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_custom_image_args_doc}
-class GetCustomImageArgs {
+class const GetCustomImageArgs({
   /// The resource name of the test base custom image.
-  final pulumi.Input<String> customImageName;
+  required final pulumi.Input<String> customImageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [GetCustomImageArgs].
-  /// [customImageName] The resource name of the test base custom image.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const GetCustomImageArgs({
-    required this.customImageName,
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customImageName': customImageName,
@@ -32,11 +24,20 @@ class GetCustomImageArgs {
     };
   }
 
-  factory GetCustomImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomImageArgs(
-      customImageName: pulumi.Input.fromValue(map['customImageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customImageName: pulumi.decodeInput(
+        map['customImageName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

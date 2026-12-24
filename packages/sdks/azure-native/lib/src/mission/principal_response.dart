@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Principal for maintenance mode or role assignments
-class PrincipalResponse {
+class const PrincipalResponse({
   /// The object id associated with the principal
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The type of the object id. We currently allow users, groups, and service principals
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PrincipalResponse].
-  /// [id] The object id associated with the principal
-  /// [type] The type of the object id. We currently allow users, groups, and service principals
-  const PrincipalResponse({
-    required this.id,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'type': type,
-    };
+    return <String, dynamic>{'id': id, 'type': type};
   }
 
-  factory PrincipalResponse.fromMap(Map<String, dynamic> map) {
-    return PrincipalResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

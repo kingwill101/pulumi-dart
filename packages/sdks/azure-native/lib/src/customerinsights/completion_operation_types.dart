@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of completion operation.
-enum CompletionOperationTypes implements pulumi.PulumiEnum<String> {
+enum CompletionOperationTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDoNothing("DoNothing"),
   valueDeleteFile("DeleteFile"),
   valueMoveFile("MoveFile");
 
-  const CompletionOperationTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CompletionOperationTypes fromValue(String value) {
-    for (final item in CompletionOperationTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CompletionOperationTypes value: $value');
-  }
+  static CompletionOperationTypes fromValue(String value) => switch (value) {
+    "DoNothing" => .valueDoNothing,
+    "DeleteFile" => .valueDeleteFile,
+    "MoveFile" => .valueMoveFile,
+    _ => throw ArgumentError('Unknown CompletionOperationTypes value: $value'),
+  };
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An option to store configuration into different place
-class ConfigurationStoreResponse {
+class const ConfigurationStoreResponse({
   /// The app configuration id to store configuration
-  final pulumi.Input<String?>? appConfigurationId;
-
-  /// Creates a new [ConfigurationStoreResponse].
-  /// [appConfigurationId] The app configuration id to store configuration
-  const ConfigurationStoreResponse({
-    this.appConfigurationId,
-  });
-
+  final pulumi.Input<String?>? appConfigurationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appConfigurationId': ?appConfigurationId,
-    };
+    return <String, dynamic>{'appConfigurationId': ?appConfigurationId};
   }
 
-  factory ConfigurationStoreResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigurationStoreResponse(
-      appConfigurationId: (() { final guardedValue = map['appConfigurationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appConfigurationId: pulumi.decodeOptionalInput(
+        map['appConfigurationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

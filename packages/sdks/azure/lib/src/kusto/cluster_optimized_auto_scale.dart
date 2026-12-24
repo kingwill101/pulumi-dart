@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterOptimizedAutoScale {
+class const ClusterOptimizedAutoScale({
   /// The maximum number of allowed instances. Possible values range between `0` and `1000`.
-  final pulumi.Input<int> maximumInstances;
+  required final pulumi.Input<int> maximumInstances,
+
   /// The minimum number of allowed instances. Possible values range between `0` and `1000`.
-  final pulumi.Input<int> minimumInstances;
-
-  /// Creates a new [ClusterOptimizedAutoScale].
-  /// [maximumInstances] The maximum number of allowed instances. Possible values range between `0` and `1000`.
-  /// [minimumInstances] The minimum number of allowed instances. Possible values range between `0` and `1000`.
-  const ClusterOptimizedAutoScale({
-    required this.maximumInstances,
-    required this.minimumInstances,
-  });
-
+  required final pulumi.Input<int> minimumInstances,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maximumInstances': maximumInstances,
@@ -23,10 +16,16 @@ class ClusterOptimizedAutoScale {
     };
   }
 
-  factory ClusterOptimizedAutoScale.fromMap(Map<String, dynamic> map) {
-    return ClusterOptimizedAutoScale(
-      maximumInstances: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maximumInstances'])),
-      minimumInstances: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minimumInstances'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximumInstances: pulumi.decodeInput(
+        map['maximumInstances'],
+        pulumi.decodeInt,
+      ),
+      minimumInstances: pulumi.decodeInput(
+        map['minimumInstances'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

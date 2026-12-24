@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listNamespaceKeys.
 /// {@endtemplate}
 /// {@macro pulumi_relay_list_namespace_keys_args_doc}
-class ListNamespaceKeysArgs {
+class const ListNamespaceKeysArgs({
   /// The authorization rule name.
-  final pulumi.Input<String> authorizationRuleName;
+  required final pulumi.Input<String> authorizationRuleName,
+
   /// The namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListNamespaceKeysArgs].
-  /// [authorizationRuleName] The authorization rule name.
-  /// [namespaceName] The namespace name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListNamespaceKeysArgs({
-    required this.authorizationRuleName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationRuleName': authorizationRuleName,
@@ -32,11 +24,20 @@ class ListNamespaceKeysArgs {
     };
   }
 
-  factory ListNamespaceKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListNamespaceKeysArgs(
-      authorizationRuleName: pulumi.Input.fromValue(map['authorizationRuleName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationRuleName: pulumi.decodeInput(
+        map['authorizationRuleName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

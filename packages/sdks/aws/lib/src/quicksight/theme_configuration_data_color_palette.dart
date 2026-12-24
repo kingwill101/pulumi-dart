@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThemeConfigurationDataColorPalette {
+class const ThemeConfigurationDataColorPalette({
   /// List of hexadecimal codes for the colors. Minimum of 8 items and maximum of 20 items.
-  final pulumi.Input<List<String>?>? colors;
+  final pulumi.Input<List<String>?>? colors,
+
   /// Hexadecimal code of a color that applies to charts where a lack of data is highlighted.
-  final pulumi.Input<String?>? emptyFillColor;
+  final pulumi.Input<String?>? emptyFillColor,
+
   /// Minimum and maximum hexadecimal codes that describe a color gradient. List of exactly 2 items.
-  final pulumi.Input<List<String>?>? minMaxGradients;
-
-  /// Creates a new [ThemeConfigurationDataColorPalette].
-  /// [colors] List of hexadecimal codes for the colors. Minimum of 8 items and maximum of 20 items.
-  /// [emptyFillColor] Hexadecimal code of a color that applies to charts where a lack of data is highlighted.
-  /// [minMaxGradients] Minimum and maximum hexadecimal codes that describe a color gradient. List of exactly 2 items.
-  const ThemeConfigurationDataColorPalette({
-    this.colors,
-    this.emptyFillColor,
-    this.minMaxGradients,
-  });
-
+  final pulumi.Input<List<String>?>? minMaxGradients,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'colors': ?colors,
@@ -28,11 +20,20 @@ class ThemeConfigurationDataColorPalette {
     };
   }
 
-  factory ThemeConfigurationDataColorPalette.fromMap(Map<String, dynamic> map) {
-    return ThemeConfigurationDataColorPalette(
-      colors: (() { final guardedValue = map['colors']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      emptyFillColor: (() { final guardedValue = map['emptyFillColor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minMaxGradients: (() { final guardedValue = map['minMaxGradients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      colors: pulumi.decodeOptionalInput(
+        map['colors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      emptyFillColor: pulumi.decodeOptionalInput(
+        map['emptyFillColor'],
+        pulumi.decodeString,
+      ),
+      minMaxGradients: pulumi.decodeOptionalInput(
+        map['minMaxGradients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

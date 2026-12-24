@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_clone_job_args.dart';
 import 'get_clone_job_result.dart';
 import 'get_clone_job_vmmigration_v1alpha1_args.dart';
@@ -52,11 +53,13 @@ pulumi.Output<GetCloneJobResult> getCloneJobOutput(
   GetCloneJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getCloneJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloneJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getCloneJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloneJobResult.fromMap);
 }
 
 /// Gets details of a single CutoverJob.
@@ -79,11 +82,13 @@ pulumi.Output<GetCutoverJobResult> getCutoverJobOutput(
   GetCutoverJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getCutoverJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCutoverJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getCutoverJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCutoverJobResult.fromMap);
 }
 
 /// Gets details of a single DatacenterConnector.
@@ -106,11 +111,13 @@ pulumi.Output<GetDatacenterConnectorResult> getDatacenterConnectorOutput(
   GetDatacenterConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getDatacenterConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatacenterConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getDatacenterConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatacenterConnectorResult.fromMap);
 }
 
 /// Gets details of a single Group.
@@ -133,11 +140,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Gets details of a single MigratingVm.
@@ -160,11 +169,13 @@ pulumi.Output<GetMigratingVmResult> getMigratingVmOutput(
   GetMigratingVmArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getMigratingVm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigratingVmResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getMigratingVm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigratingVmResult.fromMap);
 }
 
 /// Gets details of a single Source.
@@ -187,11 +198,13 @@ pulumi.Output<GetSourceResult> getSourceOutput(
   GetSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceResult.fromMap);
 }
 
 /// Gets details of a single TargetProject. NOTE: TargetProject is a global resource; hence the only supported value for location is `global`.
@@ -214,11 +227,13 @@ pulumi.Output<GetTargetProjectResult> getTargetProjectOutput(
   GetTargetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getTargetProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getTargetProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetProjectResult.fromMap);
 }
 
 /// Gets a single Utilization Report.
@@ -241,11 +256,13 @@ pulumi.Output<GetUtilizationReportResult> getUtilizationReportOutput(
   GetUtilizationReportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1:getUtilizationReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUtilizationReportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1:getUtilizationReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUtilizationReportResult.fromMap);
 }
 
 /// Gets details of a single CloneJob.
@@ -264,15 +281,18 @@ Future<GetCloneJobVmmigrationV1alpha1Result> getCloneJobVmmigrationV1alpha1(
   return GetCloneJobVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetCloneJobVmmigrationV1alpha1Result> getCloneJobVmmigrationV1alpha1Output(
+pulumi.Output<GetCloneJobVmmigrationV1alpha1Result>
+getCloneJobVmmigrationV1alpha1Output(
   GetCloneJobVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getCloneJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloneJobVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getCloneJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloneJobVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single CutoverJob.
@@ -291,21 +311,25 @@ Future<GetCutoverJobVmmigrationV1alpha1Result> getCutoverJobVmmigrationV1alpha1(
   return GetCutoverJobVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetCutoverJobVmmigrationV1alpha1Result> getCutoverJobVmmigrationV1alpha1Output(
+pulumi.Output<GetCutoverJobVmmigrationV1alpha1Result>
+getCutoverJobVmmigrationV1alpha1Output(
   GetCutoverJobVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getCutoverJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCutoverJobVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getCutoverJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCutoverJobVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single DatacenterConnector.
 /// [args] Arguments passed to this invoke. {@macro pulumi_vmmigration_v1alpha1_get_datacenter_connector_vmmigration_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatacenterConnectorVmmigrationV1alpha1Result> getDatacenterConnectorVmmigrationV1alpha1(
+Future<GetDatacenterConnectorVmmigrationV1alpha1Result>
+getDatacenterConnectorVmmigrationV1alpha1(
   GetDatacenterConnectorVmmigrationV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -318,15 +342,18 @@ Future<GetDatacenterConnectorVmmigrationV1alpha1Result> getDatacenterConnectorVm
   return GetDatacenterConnectorVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetDatacenterConnectorVmmigrationV1alpha1Result> getDatacenterConnectorVmmigrationV1alpha1Output(
+pulumi.Output<GetDatacenterConnectorVmmigrationV1alpha1Result>
+getDatacenterConnectorVmmigrationV1alpha1Output(
   GetDatacenterConnectorVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getDatacenterConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatacenterConnectorVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getDatacenterConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatacenterConnectorVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single Group.
@@ -345,21 +372,25 @@ Future<GetGroupVmmigrationV1alpha1Result> getGroupVmmigrationV1alpha1(
   return GetGroupVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetGroupVmmigrationV1alpha1Result> getGroupVmmigrationV1alpha1Output(
+pulumi.Output<GetGroupVmmigrationV1alpha1Result>
+getGroupVmmigrationV1alpha1Output(
   GetGroupVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single MigratingVm.
 /// [args] Arguments passed to this invoke. {@macro pulumi_vmmigration_v1alpha1_get_migrating_vm_vmmigration_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMigratingVmVmmigrationV1alpha1Result> getMigratingVmVmmigrationV1alpha1(
+Future<GetMigratingVmVmmigrationV1alpha1Result>
+getMigratingVmVmmigrationV1alpha1(
   GetMigratingVmVmmigrationV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -372,15 +403,18 @@ Future<GetMigratingVmVmmigrationV1alpha1Result> getMigratingVmVmmigrationV1alpha
   return GetMigratingVmVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetMigratingVmVmmigrationV1alpha1Result> getMigratingVmVmmigrationV1alpha1Output(
+pulumi.Output<GetMigratingVmVmmigrationV1alpha1Result>
+getMigratingVmVmmigrationV1alpha1Output(
   GetMigratingVmVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getMigratingVm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigratingVmVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getMigratingVm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigratingVmVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single Source.
@@ -399,21 +433,25 @@ Future<GetSourceVmmigrationV1alpha1Result> getSourceVmmigrationV1alpha1(
   return GetSourceVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetSourceVmmigrationV1alpha1Result> getSourceVmmigrationV1alpha1Output(
+pulumi.Output<GetSourceVmmigrationV1alpha1Result>
+getSourceVmmigrationV1alpha1Output(
   GetSourceVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single TargetProject. NOTE: TargetProject is a global resource; hence the only supported value for location is `global`.
 /// [args] Arguments passed to this invoke. {@macro pulumi_vmmigration_v1alpha1_get_target_project_vmmigration_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTargetProjectVmmigrationV1alpha1Result> getTargetProjectVmmigrationV1alpha1(
+Future<GetTargetProjectVmmigrationV1alpha1Result>
+getTargetProjectVmmigrationV1alpha1(
   GetTargetProjectVmmigrationV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -426,21 +464,25 @@ Future<GetTargetProjectVmmigrationV1alpha1Result> getTargetProjectVmmigrationV1a
   return GetTargetProjectVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetProjectVmmigrationV1alpha1Result> getTargetProjectVmmigrationV1alpha1Output(
+pulumi.Output<GetTargetProjectVmmigrationV1alpha1Result>
+getTargetProjectVmmigrationV1alpha1Output(
   GetTargetProjectVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getTargetProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetProjectVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getTargetProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetProjectVmmigrationV1alpha1Result.fromMap);
 }
 
 /// Gets a single Utilization Report.
 /// [args] Arguments passed to this invoke. {@macro pulumi_vmmigration_v1alpha1_get_utilization_report_vmmigration_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetUtilizationReportVmmigrationV1alpha1Result> getUtilizationReportVmmigrationV1alpha1(
+Future<GetUtilizationReportVmmigrationV1alpha1Result>
+getUtilizationReportVmmigrationV1alpha1(
   GetUtilizationReportVmmigrationV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -453,13 +495,16 @@ Future<GetUtilizationReportVmmigrationV1alpha1Result> getUtilizationReportVmmigr
   return GetUtilizationReportVmmigrationV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetUtilizationReportVmmigrationV1alpha1Result> getUtilizationReportVmmigrationV1alpha1Output(
+pulumi.Output<GetUtilizationReportVmmigrationV1alpha1Result>
+getUtilizationReportVmmigrationV1alpha1Output(
   GetUtilizationReportVmmigrationV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vmmigration/v1alpha1:getUtilizationReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUtilizationReportVmmigrationV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vmmigration/v1alpha1:getUtilizationReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUtilizationReportVmmigrationV1alpha1Result.fromMap);
 }

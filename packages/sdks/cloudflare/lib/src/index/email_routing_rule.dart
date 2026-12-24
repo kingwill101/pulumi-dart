@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_routing_rule_action.dart';
 import 'email_routing_rule_args.dart';
 import 'email_routing_rule_matcher.dart';
@@ -240,24 +241,32 @@ import 'email_routing_rule_state.dart';
 class EmailRoutingRule extends pulumi.CustomResource {
   /// List actions patterns.
   late final pulumi.Output<List<EmailRoutingRuleAction>> actions;
+
   /// Routing rule status.
   late final pulumi.Output<bool> enabled;
+
   /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   late final pulumi.Output<List<EmailRoutingRuleMatcher>> matchers;
+
   /// Routing rule name.
   late final pulumi.Output<String?> name;
+
   /// Public tag (script_tag) of the Worker that owns this rule. Required when
   /// `source` is `wrangler`.
   late final pulumi.Output<String?> ownerWorkerTag;
+
   /// Priority of the routing rule.
   late final pulumi.Output<double> priority;
+
   /// Who manages the rule. `api` covers dashboard, generic API, and Terraform;
   /// `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults
   /// to `api` when omitted on write.
   /// Available values: "api", "wrangler".
   late final pulumi.Output<String> source;
+
   /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
   late final pulumi.Output<String> tag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -270,14 +279,28 @@ class EmailRoutingRule extends pulumi.CustomResource {
     EmailRoutingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingRule:EmailRoutingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    actions = registerOutput<List<EmailRoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleAction>(guardedValue, (value) => EmailRoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/emailRoutingRule:EmailRoutingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    actions = registerOutput<List<EmailRoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingRuleMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleMatcher>(guardedValue, (value) => EmailRoutingRuleMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    matchers = registerOutput<List<EmailRoutingRuleMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleMatcher.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     priority = registerOutput<double>('priority');
@@ -305,14 +328,28 @@ class EmailRoutingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingRule:EmailRoutingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<EmailRoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleAction>(guardedValue, (value) => EmailRoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/emailRoutingRule:EmailRoutingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<EmailRoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingRuleMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleMatcher>(guardedValue, (value) => EmailRoutingRuleMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    matchers = registerOutput<List<EmailRoutingRuleMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleMatcher.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     priority = registerOutput<double>('priority');
@@ -330,10 +367,24 @@ class EmailRoutingRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<EmailRoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleAction>(guardedValue, (value) => EmailRoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<EmailRoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingRuleMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingRuleMatcher>(guardedValue, (value) => EmailRoutingRuleMatcher.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String?>('name');
+    matchers = registerOutput<List<EmailRoutingRuleMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingRuleMatcher.fromMap),
+      ),
+    );
+    name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     priority = registerOutput<double>('priority');
     source = registerOutput<String>('source');

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The operator to be matched.
-enum WebApplicationFirewallOperator implements pulumi.PulumiEnum<String> {
+enum WebApplicationFirewallOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIPMatch("IPMatch"),
   valueEqual("Equal"),
   valueContains("Contains"),
@@ -15,16 +16,22 @@ enum WebApplicationFirewallOperator implements pulumi.PulumiEnum<String> {
   valueGeoMatch("GeoMatch"),
   valueAny("Any");
 
-  const WebApplicationFirewallOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebApplicationFirewallOperator fromValue(String value) {
-    for (final item in WebApplicationFirewallOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebApplicationFirewallOperator value: $value');
-  }
+  static WebApplicationFirewallOperator fromValue(String value) =>
+      switch (value) {
+        "IPMatch" => .valueIPMatch,
+        "Equal" => .valueEqual,
+        "Contains" => .valueContains,
+        "LessThan" => .valueLessThan,
+        "GreaterThan" => .valueGreaterThan,
+        "LessThanOrEqual" => .valueLessThanOrEqual,
+        "GreaterThanOrEqual" => .valueGreaterThanOrEqual,
+        "BeginsWith" => .valueBeginsWith,
+        "EndsWith" => .valueEndsWith,
+        "Regex" => .valueRegex,
+        "GeoMatch" => .valueGeoMatch,
+        "Any" => .valueAny,
+        _ => throw ArgumentError(
+          'Unknown WebApplicationFirewallOperator value: $value',
+        ),
+      };
 }

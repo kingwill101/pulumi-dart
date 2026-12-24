@@ -1,46 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ssisaccess_credential.dart';
 
 /// SSIS package execution log location
-class SSISLogLocation {
+class const SSISLogLocation({
   /// The package execution log access credential.
-  final pulumi.Input<SSISAccessCredential?>? accessCredential;
+  final pulumi.Input<SSISAccessCredential?>? accessCredential,
+
   /// The SSIS package execution log path. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> logPath;
+  required final pulumi.Input<dynamic> logPath,
+
   /// Specifies the interval to refresh log. The default interval is 5 minutes. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  final pulumi.Input<dynamic>? logRefreshInterval;
+  final pulumi.Input<dynamic>? logRefreshInterval,
+
   /// The type of SSIS log location.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [SSISLogLocation].
-  /// [accessCredential] The package execution log access credential.
-  /// [logPath] The SSIS package execution log path. Type: string (or Expression with resultType string).
-  /// [logRefreshInterval] Specifies the interval to refresh log. The default interval is 5 minutes. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  /// [type] The type of SSIS log location.
-  const SSISLogLocation({
-    this.accessCredential,
-    required this.logPath,
-    this.logRefreshInterval,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessCredential': ?pulumi.Input.mapOptionalInputValue<SSISAccessCredential, Map<String, dynamic>>(accessCredential, (value) => value.toMap()),
+      'accessCredential':
+          ?pulumi.Input.mapOptionalInputValue<
+            SSISAccessCredential,
+            Map<String, dynamic>
+          >(accessCredential, (value) => value.toMap()),
       'logPath': logPath,
       'logRefreshInterval': ?logRefreshInterval,
       'type': type,
     };
   }
 
-  factory SSISLogLocation.fromMap(Map<String, dynamic> map) {
-    return SSISLogLocation(
-      accessCredential: (() { final guardedValue = map['accessCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SSISAccessCredential.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logPath: pulumi.Input.fromValue(map['logPath']),
-      logRefreshInterval: (() { final guardedValue = map['logRefreshInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessCredential: pulumi.decodeOptionalObjectInput(
+        map['accessCredential'],
+        SSISAccessCredential.fromMap,
+      ),
+      logPath: pulumi.decodeInput(map['logPath'], (value) => value),
+      logRefreshInterval: pulumi.decodeOptionalInput(
+        map['logRefreshInterval'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_data_class_args.dart';
 import 'zero_trust_dlp_data_class_sensitivity_level.dart';
 import 'zero_trust_dlp_data_class_state.dart';
@@ -195,7 +196,8 @@ class ZeroTrustDlpDataClass extends pulumi.CustomResource {
   late final pulumi.Output<String?> description;
   late final pulumi.Output<String> expression;
   late final pulumi.Output<String> name;
-  late final pulumi.Output<List<ZeroTrustDlpDataClassSensitivityLevel>> sensitivityLevels;
+  late final pulumi.Output<List<ZeroTrustDlpDataClassSensitivityLevel>>
+  sensitivityLevels;
   late final pulumi.Output<String> updatedAt;
 
   /// Creates a new [ZeroTrustDlpDataClass].
@@ -207,18 +209,34 @@ class ZeroTrustDlpDataClass extends pulumi.CustomResource {
     ZeroTrustDlpDataClassArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataClass:ZeroTrustDlpDataClass',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataClass:ZeroTrustDlpDataClass',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    dataTags = registerOutput<List<String>>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataTags = registerOutput<List<String>>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String>('expression');
     this.name = registerOutput<String>('name');
-    sensitivityLevels = registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataClassSensitivityLevel>(guardedValue, (value) => ZeroTrustDlpDataClassSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
+    sensitivityLevels =
+        registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>(
+          'sensitivityLevels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDlpDataClassSensitivityLevel.fromMap,
+            ),
+          ),
+        );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -241,18 +259,34 @@ class ZeroTrustDlpDataClass extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataClass:ZeroTrustDlpDataClass',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataClass:ZeroTrustDlpDataClass',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    dataTags = registerOutput<List<String>>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataTags = registerOutput<List<String>>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String>('expression');
     this.name = registerOutput<String>('name');
-    sensitivityLevels = registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataClassSensitivityLevel>(guardedValue, (value) => ZeroTrustDlpDataClassSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
+    sensitivityLevels =
+        registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>(
+          'sensitivityLevels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDlpDataClassSensitivityLevel.fromMap,
+            ),
+          ),
+        );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -267,11 +301,27 @@ class ZeroTrustDlpDataClass extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    dataTags = registerOutput<List<String>>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataTags = registerOutput<List<String>>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String>('expression');
-    this.name = registerOutput<String>('name');
-    sensitivityLevels = registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataClassSensitivityLevel>(guardedValue, (value) => ZeroTrustDlpDataClassSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    sensitivityLevels =
+        registerOutput<List<ZeroTrustDlpDataClassSensitivityLevel>>(
+          'sensitivityLevels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDlpDataClassSensitivityLevel.fromMap,
+            ),
+          ),
+        );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

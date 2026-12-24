@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of identity used for the Batch Pool.
-enum PoolIdentityType implements pulumi.PulumiEnum<String> {
+enum PoolIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   userAssigned("UserAssigned"),
   none("None");
 
-  const PoolIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PoolIdentityType fromValue(String value) {
-    for (final item in PoolIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PoolIdentityType value: $value');
-  }
+  static PoolIdentityType fromValue(String value) => switch (value) {
+    "UserAssigned" => .userAssigned,
+    "None" => .none,
+    _ => throw ArgumentError('Unknown PoolIdentityType value: $value'),
+  };
 }

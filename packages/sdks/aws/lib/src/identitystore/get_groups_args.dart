@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroups.
 /// {@endtemplate}
 /// {@macro pulumi_identitystore_get_groups_get_groups_args_doc}
-class GetGroupsArgs {
+class const GetGroupsArgs({
   /// Identity Store ID associated with the Single Sign-On (SSO) Instance.
-  final pulumi.Input<String> identityStoreId;
+  required final pulumi.Input<String> identityStoreId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetGroupsArgs].
-  /// [identityStoreId] Identity Store ID associated with the Single Sign-On (SSO) Instance.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetGroupsArgs({
-    required this.identityStoreId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityStoreId': identityStoreId,
@@ -27,10 +20,13 @@ class GetGroupsArgs {
     };
   }
 
-  factory GetGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupsArgs(
-      identityStoreId: pulumi.Input.fromValue(map['identityStoreId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityStoreId: pulumi.decodeInput(
+        map['identityStoreId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

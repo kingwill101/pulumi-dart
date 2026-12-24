@@ -1,39 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_tap_response.dart';
 
 /// Tap configuration in a Network Interface.
-class NetworkInterfaceTapConfigurationResponse {
+class const NetworkInterfaceTapConfigurationResponse({
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The provisioning state of the network interface tap configuration resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Sub Resource type.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The reference to the Virtual Network Tap resource.
-  final pulumi.Input<VirtualNetworkTapResponse?>? virtualNetworkTap;
-
-  /// Creates a new [NetworkInterfaceTapConfigurationResponse].
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [provisioningState] The provisioning state of the network interface tap configuration resource.
-  /// [type] Sub Resource type.
-  /// [virtualNetworkTap] The reference to the Virtual Network Tap resource.
-  const NetworkInterfaceTapConfigurationResponse({
-    required this.etag,
-    this.id,
-    this.name,
-    required this.provisioningState,
-    required this.type,
-    this.virtualNetworkTap,
-  });
-
+  final pulumi.Input<VirtualNetworkTapResponse?>? virtualNetworkTap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': etag,
@@ -41,18 +31,28 @@ class NetworkInterfaceTapConfigurationResponse {
       'name': ?name,
       'provisioningState': provisioningState,
       'type': type,
-      'virtualNetworkTap': ?pulumi.Input.mapOptionalInputValue<VirtualNetworkTapResponse, Map<String, dynamic>>(virtualNetworkTap, (value) => value.toMap()),
+      'virtualNetworkTap':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualNetworkTapResponse,
+            Map<String, dynamic>
+          >(virtualNetworkTap, (value) => value.toMap()),
     };
   }
 
-  factory NetworkInterfaceTapConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceTapConfigurationResponse(
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      virtualNetworkTap: (() { final guardedValue = map['virtualNetworkTap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualNetworkTapResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      virtualNetworkTap: pulumi.decodeOptionalObjectInput(
+        map['virtualNetworkTap'],
+        VirtualNetworkTapResponse.fromMap,
+      ),
     );
   }
 }

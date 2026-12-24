@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstancesResultCustomMetadata {
+class const GetAiSearchInstancesResultCustomMetadata({
   /// Available values: "text", "number", "boolean", "datetime".
-  final pulumi.Input<String> dataType;
-  final pulumi.Input<String> fieldName;
-
-  /// Creates a new [GetAiSearchInstancesResultCustomMetadata].
-  /// [dataType] Available values: "text", "number", "boolean", "datetime".
-  /// [fieldName] Required.
-  const GetAiSearchInstancesResultCustomMetadata({
-    required this.dataType,
-    required this.fieldName,
-  });
-
+  required final pulumi.Input<String> dataType,
+  required final pulumi.Input<String> fieldName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataType': dataType,
-      'fieldName': fieldName,
-    };
+    return <String, dynamic>{'dataType': dataType, 'fieldName': fieldName};
   }
 
-  factory GetAiSearchInstancesResultCustomMetadata.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstancesResultCustomMetadata(
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      fieldName: pulumi.Input.fromValue(map['fieldName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      fieldName: pulumi.decodeInput(map['fieldName'], pulumi.decodeString),
     );
   }
 }

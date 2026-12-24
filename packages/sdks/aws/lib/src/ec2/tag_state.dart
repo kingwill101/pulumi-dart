@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Tag resources.
-class TagState {
+class const TagState({
   /// The tag name.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ID of the EC2 resource to manage the tag for.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// The value of the tag.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TagState].
-  /// [key] The tag name.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceId] The ID of the EC2 resource to manage the tag for.
-  /// [value] The value of the tag.
-  const TagState({
-    this.key,
-    this.region,
-    this.resourceId,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -34,12 +25,15 @@ class TagState {
     };
   }
 
-  factory TagState.fromMap(Map<String, dynamic> map) {
-    return TagState(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

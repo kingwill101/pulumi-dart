@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'disk_args.dart';
 import 'disk_async_primary_disk.dart';
 import 'disk_disk_encryption_key.dart';
@@ -992,19 +993,25 @@ class Disk extends pulumi.CustomResource {
   /// * READ_ONLY_SINGLE: The AccessMode means the disk can be attached to multiple instances in RO mode.
   /// The AccessMode is only valid for Hyperdisk disk types.
   late final pulumi.Output<String> accessMode;
+
   /// The architecture of the disk. Values include `X86_64`, `ARM64`.
   late final pulumi.Output<String?> architecture;
+
   /// A nested object resource.
   /// Structure is documented below.
   late final pulumi.Output<DiskAsyncPrimaryDisk?> asyncPrimaryDisk;
+
   /// If set to true, a snapshot of the disk will be created before it is destroyed.
   /// If your disk is encrypted with customer managed encryption keys these will be reused for the snapshot creation.
   /// The name of the snapshot by default will be `{{disk-name}}-YYYYMMDD-HHmm`
   late final pulumi.Output<bool?> createSnapshotBeforeDestroy;
+
   /// This will set a custom name prefix for the snapshot that's created when the disk is deleted.
   late final pulumi.Output<String?> createSnapshotBeforeDestroyPrefix;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1012,9 +1019,11 @@ class Disk extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Encrypts the disk using a customer-supplied encryption key.
   /// After you encrypt a disk with a customer-supplied key, you must
   /// provide the same key if you use the disk later (e.g. to create a disk
@@ -1029,20 +1038,26 @@ class Disk extends pulumi.CustomResource {
   /// fails at plan time. Other changes to this block recreate the disk.
   /// Structure is documented below.
   late final pulumi.Output<DiskDiskEncryptionKey?> diskEncryptionKey;
+
   /// The unique identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> diskId;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Whether this disk is using confidential compute mode.
   /// Note: Only supported on hyperdisk skus, diskEncryptionKey is required when setting to true
   late final pulumi.Output<bool> enableConfidentialCompute;
+
   /// (Optional, Beta)
   /// Specifies whether the disk restored from a source snapshot should erase Windows specific VSS signature.
   late final pulumi.Output<bool?> eraseWindowsVssSignature;
+
   /// A list of features to enable on the guest operating system.
   /// Applicable only for bootable disks.
   /// Structure is documented below.
   late final pulumi.Output<List<DiskGuestOsFeature>> guestOsFeatures;
+
   /// The image from which to initialize this disk. This can be
   /// one of: the image's `selfLink`, `projects/{project}/global/images/{image}`,
   /// `projects/{project}/global/images/family/{family}`, `global/images/{image}`,
@@ -1053,28 +1068,36 @@ class Disk extends pulumi.CustomResource {
   /// For instance, the image `centos-6-v20180104` includes its family name `centos-6`.
   /// These images can be referred by family name here.
   late final pulumi.Output<String?> image;
+
   /// (Optional, Beta, Deprecated)
   /// Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. The default is SCSI.
   ///
   /// &gt; **Warning:** `interface` is deprecated and will be removed in a future major release. This field is no longer used and can be safely removed from your configurations; disk interfaces are automatically determined on attachment.
   late final pulumi.Output<String?> interface;
+
   /// The fingerprint used for optimistic locking of this resource.  Used
   /// internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this disk.  A list of key-&gt;value pairs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Last attach timestamp in RFC3339 text format.
   late final pulumi.Output<String> lastAttachTimestamp;
+
   /// Last detach timestamp in RFC3339 text format.
   late final pulumi.Output<String> lastDetachTimestamp;
+
   /// Any applicable license URI.
   late final pulumi.Output<List<String>> licenses;
+
   /// (Optional, Beta)
   /// Indicates whether or not the disk can be read/write attached to more than one instance.
   late final pulumi.Output<bool?> multiWriter;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -1083,29 +1106,36 @@ class Disk extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<DiskParams?> params;
+
   /// Physical block size of the persistent disk, in bytes. If not present
   /// in a request, a default value is used. Currently supported sizes
   /// are 4096 and 16384, other sizes may be added in the future.
   /// If an unsupported value is requested, the error message will list
   /// the supported values for the caller's project.
   late final pulumi.Output<int> physicalBlockSizeBytes;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Indicates how many IOPS must be provisioned for the disk.
   /// Note: Updating currently is only supported by hyperdisk skus without the need to delete and recreate the disk, hyperdisk
   /// allows for an update of IOPS every 4 hours. To update your hyperdisk more frequently, you'll need to manually delete and recreate it
   late final pulumi.Output<int> provisionedIops;
+
   /// Indicates how much Throughput must be provisioned for the disk.
   /// Note: Updating currently is only supported by hyperdisk skus without the need to delete and recreate the disk, hyperdisk
   /// allows for an update of Throughput every 4 hours. To update your hyperdisk more frequently, you'll need to manually delete and recreate it
   late final pulumi.Output<int> provisionedThroughput;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// (Optional, Beta)
   /// Resource policies applied to this disk for automatic snapshot creations.
   /// ~&gt;**NOTE** This value does not support updating the
@@ -1114,8 +1144,10 @@ class Disk extends pulumi.CustomResource {
   /// `gcp.compute.DiskResourcePolicyAttachment`
   /// to allow for updating the resource policy attached to the disk.
   late final pulumi.Output<List<String>> resourcePolicies;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Size of the persistent disk, specified in GB. You can specify this
   /// field when creating a persistent disk using the `image` or
   /// `snapshot` parameter, or specify it alone to create an empty
@@ -1128,6 +1160,7 @@ class Disk extends pulumi.CustomResource {
   /// You can add `lifecycle.prevent_destroy` in the config to prevent destroying
   /// and recreating.
   late final pulumi.Output<int> size;
+
   /// The source snapshot used to create this disk. You can provide this as
   /// a partial or full URL to the resource. If the snapshot is in another
   /// project than this disk, you must supply a full URL. For example, the
@@ -1136,6 +1169,7 @@ class Disk extends pulumi.CustomResource {
   /// * `projects/project/global/snapshots/snapshot`
   /// * `global/snapshots/snapshot`
   late final pulumi.Output<String?> snapshot;
+
   /// The source disk used to create this disk. You can provide this as a partial or full URL to the resource.
   /// For example, the following are valid values:
   /// * https://www.googleapis.com/compute/v1/projects/{project}/zones/{zone}/disks/{disk}
@@ -1145,37 +1179,46 @@ class Disk extends pulumi.CustomResource {
   /// * zones/{zone}/disks/{disk}
   /// * regions/{region}/disks/{disk}
   late final pulumi.Output<String?> sourceDisk;
+
   /// The ID value of the disk used to create this image. This value may
   /// be used to determine whether the image was taken from the current
   /// or a previous instance of a given disk name.
   late final pulumi.Output<String> sourceDiskId;
+
   /// The customer-supplied encryption key of the source image. Required if
   /// the source image is protected by a customer-supplied encryption key.
   /// Structure is documented below.
-  late final pulumi.Output<DiskSourceImageEncryptionKey?> sourceImageEncryptionKey;
+  late final pulumi.Output<DiskSourceImageEncryptionKey?>
+  sourceImageEncryptionKey;
+
   /// The ID value of the image used to create this disk. This value
   /// identifies the exact image that was used to create this persistent
   /// disk. For example, if you created the persistent disk from an image
   /// that was later deleted and recreated under the same name, the source
   /// image ID would identify the exact version of the image that was used.
   late final pulumi.Output<String> sourceImageId;
+
   /// The source instant snapshot used to create this disk. You can provide this as a partial or full URL to the resource.
   /// For example, the following are valid values:
   /// * `https://www.googleapis.com/compute/v1/projects/project/zones/zone/instantSnapshots/instantSnapshot`
   /// * `projects/project/zones/zone/instantSnapshots/instantSnapshot`
   /// * `zones/zone/instantSnapshots/instantSnapshot`
   late final pulumi.Output<String?> sourceInstantSnapshot;
+
   /// The unique ID of the instant snapshot used to create this disk. This value identifies
   /// the exact instant snapshot that was used to create this persistent disk.
   /// For example, if you created the persistent disk from an instant snapshot that was later
   /// deleted and recreated under the same name, the source instant snapshot ID would identify
   /// the exact version of the instant snapshot that was used.
   late final pulumi.Output<String> sourceInstantSnapshotId;
+
   /// The customer-supplied encryption key of the source snapshot. Required
   /// if the source snapshot is protected by a customer-supplied encryption
   /// key.
   /// Structure is documented below.
-  late final pulumi.Output<DiskSourceSnapshotEncryptionKey?> sourceSnapshotEncryptionKey;
+  late final pulumi.Output<DiskSourceSnapshotEncryptionKey?>
+  sourceSnapshotEncryptionKey;
+
   /// The unique ID of the snapshot used to create this disk. This value
   /// identifies the exact snapshot that was used to create this persistent
   /// disk. For example, if you created the persistent disk from a snapshot
@@ -1183,12 +1226,14 @@ class Disk extends pulumi.CustomResource {
   /// snapshot ID would identify the exact version of the snapshot that was
   /// used.
   late final pulumi.Output<String> sourceSnapshotId;
+
   /// The full Google Cloud Storage URI where the disk image is stored.
   /// This file must be a gzip-compressed tarball whose name ends in .tar.gz or virtual machine disk whose name ends in vmdk.
   /// Valid URIs may start with gs:// or https://storage.googleapis.com/.
   /// This flag is not optimized for creating multiple disks from a source storage object.
   /// To create many disks from a source storage object, use gcloud compute images import instead.
   late final pulumi.Output<String?> sourceStorageObject;
+
   /// The URL or the name of the storage pool in which the new disk is created.
   /// For example:
   /// * https://www.googleapis.com/compute/v1/projects/{project}/zones/{zone}/storagePools/{storagePool}
@@ -1196,12 +1241,15 @@ class Disk extends pulumi.CustomResource {
   /// * /zones/{zone}/storagePools/{storagePool}
   /// * /{storagePool}
   late final pulumi.Output<String?> storagePool;
+
   /// URL of the disk type resource describing which disk type to use to
   /// create the disk. Provide this when creating the disk.
   late final pulumi.Output<String?> type;
+
   /// Links to the users of the disk (attached instances) in form:
   /// project/zones/zone/instances/instance
   late final pulumi.Output<List<String>> users;
+
   /// A reference to the zone where the disk resides.
   late final pulumi.Output<String> zone;
 
@@ -1209,62 +1257,135 @@ class Disk extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Disk]. {@macro pulumi_compute_disk_disk_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Disk(
-    String name, {
-    DiskArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:compute/disk:Disk',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Disk(String name, {DiskArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:compute/disk:Disk',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     accessMode = registerOutput<String>('accessMode');
     architecture = registerOutput<String?>('architecture');
-    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>('asyncPrimaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncPrimaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createSnapshotBeforeDestroy = registerOutput<bool?>('createSnapshotBeforeDestroy');
-    createSnapshotBeforeDestroyPrefix = registerOutput<String?>('createSnapshotBeforeDestroyPrefix');
+    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>(
+      'asyncPrimaryDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskAsyncPrimaryDisk.fromMap),
+    );
+    createSnapshotBeforeDestroy = registerOutput<bool?>(
+      'createSnapshotBeforeDestroy',
+    );
+    createSnapshotBeforeDestroyPrefix = registerOutput<String?>(
+      'createSnapshotBeforeDestroyPrefix',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>('diskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>(
+      'diskEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskDiskEncryptionKey.fromMap),
+    );
     diskId = registerOutput<String>('diskId');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableConfidentialCompute = registerOutput<bool>('enableConfidentialCompute');
-    eraseWindowsVssSignature = registerOutput<bool?>('eraseWindowsVssSignature');
-    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiskGuestOsFeature>(guardedValue, (value) => DiskGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableConfidentialCompute = registerOutput<bool>(
+      'enableConfidentialCompute',
+    );
+    eraseWindowsVssSignature = registerOutput<bool?>(
+      'eraseWindowsVssSignature',
+    );
+    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiskGuestOsFeature.fromMap),
+      ),
+    );
     image = registerOutput<String?>('image');
     interface = registerOutput<String?>('interface');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastAttachTimestamp = registerOutput<String>('lastAttachTimestamp');
     lastDetachTimestamp = registerOutput<String>('lastDetachTimestamp');
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiWriter = registerOutput<bool?>('multiWriter');
     this.name = registerOutput<String>('name');
-    params = registerOutput<DiskParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<DiskParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DiskParams.fromMap),
+    );
     physicalBlockSizeBytes = registerOutput<int>('physicalBlockSizeBytes');
     project = registerOutput<String>('project');
     provisionedIops = registerOutput<int>('provisionedIops');
     provisionedThroughput = registerOutput<int>('provisionedThroughput');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourcePolicies = registerOutput<List<String>>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourcePolicies = registerOutput<List<String>>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     size = registerOutput<int>('size');
     snapshot = registerOutput<String?>('snapshot');
     sourceDisk = registerOutput<String?>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String>('sourceImageId');
     sourceInstantSnapshot = registerOutput<String?>('sourceInstantSnapshot');
     sourceInstantSnapshotId = registerOutput<String>('sourceInstantSnapshotId');
-    sourceSnapshotEncryptionKey = registerOutput<DiskSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<DiskSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DiskSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
     sourceSnapshotId = registerOutput<String>('sourceSnapshotId');
     sourceStorageObject = registerOutput<String?>('sourceStorageObject');
     storagePool = registerOutput<String?>('storagePool');
     type = registerOutput<String?>('type');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -1287,56 +1408,132 @@ class Disk extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/disk:Disk',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/disk:Disk',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessMode = registerOutput<String>('accessMode');
     architecture = registerOutput<String?>('architecture');
-    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>('asyncPrimaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncPrimaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createSnapshotBeforeDestroy = registerOutput<bool?>('createSnapshotBeforeDestroy');
-    createSnapshotBeforeDestroyPrefix = registerOutput<String?>('createSnapshotBeforeDestroyPrefix');
+    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>(
+      'asyncPrimaryDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskAsyncPrimaryDisk.fromMap),
+    );
+    createSnapshotBeforeDestroy = registerOutput<bool?>(
+      'createSnapshotBeforeDestroy',
+    );
+    createSnapshotBeforeDestroyPrefix = registerOutput<String?>(
+      'createSnapshotBeforeDestroyPrefix',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>('diskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>(
+      'diskEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskDiskEncryptionKey.fromMap),
+    );
     diskId = registerOutput<String>('diskId');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableConfidentialCompute = registerOutput<bool>('enableConfidentialCompute');
-    eraseWindowsVssSignature = registerOutput<bool?>('eraseWindowsVssSignature');
-    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiskGuestOsFeature>(guardedValue, (value) => DiskGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableConfidentialCompute = registerOutput<bool>(
+      'enableConfidentialCompute',
+    );
+    eraseWindowsVssSignature = registerOutput<bool?>(
+      'eraseWindowsVssSignature',
+    );
+    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiskGuestOsFeature.fromMap),
+      ),
+    );
     image = registerOutput<String?>('image');
     interface = registerOutput<String?>('interface');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastAttachTimestamp = registerOutput<String>('lastAttachTimestamp');
     lastDetachTimestamp = registerOutput<String>('lastDetachTimestamp');
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiWriter = registerOutput<bool?>('multiWriter');
     this.name = registerOutput<String>('name');
-    params = registerOutput<DiskParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<DiskParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DiskParams.fromMap),
+    );
     physicalBlockSizeBytes = registerOutput<int>('physicalBlockSizeBytes');
     project = registerOutput<String>('project');
     provisionedIops = registerOutput<int>('provisionedIops');
     provisionedThroughput = registerOutput<int>('provisionedThroughput');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourcePolicies = registerOutput<List<String>>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourcePolicies = registerOutput<List<String>>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     size = registerOutput<int>('size');
     snapshot = registerOutput<String?>('snapshot');
     sourceDisk = registerOutput<String?>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String>('sourceImageId');
     sourceInstantSnapshot = registerOutput<String?>('sourceInstantSnapshot');
     sourceInstantSnapshotId = registerOutput<String>('sourceInstantSnapshotId');
-    sourceSnapshotEncryptionKey = registerOutput<DiskSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<DiskSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DiskSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
     sourceSnapshotId = registerOutput<String>('sourceSnapshotId');
     sourceStorageObject = registerOutput<String?>('sourceStorageObject');
     storagePool = registerOutput<String?>('storagePool');
     type = registerOutput<String?>('type');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -1347,54 +1544,130 @@ class Disk extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     accessMode = registerOutput<String>('accessMode');
     architecture = registerOutput<String?>('architecture');
-    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>('asyncPrimaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncPrimaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createSnapshotBeforeDestroy = registerOutput<bool?>('createSnapshotBeforeDestroy');
-    createSnapshotBeforeDestroyPrefix = registerOutput<String?>('createSnapshotBeforeDestroyPrefix');
+    asyncPrimaryDisk = registerOutput<DiskAsyncPrimaryDisk?>(
+      'asyncPrimaryDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskAsyncPrimaryDisk.fromMap),
+    );
+    createSnapshotBeforeDestroy = registerOutput<bool?>(
+      'createSnapshotBeforeDestroy',
+    );
+    createSnapshotBeforeDestroyPrefix = registerOutput<String?>(
+      'createSnapshotBeforeDestroyPrefix',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>('diskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskEncryptionKey = registerOutput<DiskDiskEncryptionKey?>(
+      'diskEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskDiskEncryptionKey.fromMap),
+    );
     diskId = registerOutput<String>('diskId');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableConfidentialCompute = registerOutput<bool>('enableConfidentialCompute');
-    eraseWindowsVssSignature = registerOutput<bool?>('eraseWindowsVssSignature');
-    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiskGuestOsFeature>(guardedValue, (value) => DiskGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableConfidentialCompute = registerOutput<bool>(
+      'enableConfidentialCompute',
+    );
+    eraseWindowsVssSignature = registerOutput<bool?>(
+      'eraseWindowsVssSignature',
+    );
+    guestOsFeatures = registerOutput<List<DiskGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiskGuestOsFeature.fromMap),
+      ),
+    );
     image = registerOutput<String?>('image');
     interface = registerOutput<String?>('interface');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastAttachTimestamp = registerOutput<String>('lastAttachTimestamp');
     lastDetachTimestamp = registerOutput<String>('lastDetachTimestamp');
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiWriter = registerOutput<bool?>('multiWriter');
-    this.name = registerOutput<String>('name');
-    params = registerOutput<DiskParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    params = registerOutput<DiskParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DiskParams.fromMap),
+    );
     physicalBlockSizeBytes = registerOutput<int>('physicalBlockSizeBytes');
     project = registerOutput<String>('project');
     provisionedIops = registerOutput<int>('provisionedIops');
     provisionedThroughput = registerOutput<int>('provisionedThroughput');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourcePolicies = registerOutput<List<String>>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourcePolicies = registerOutput<List<String>>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     size = registerOutput<int>('size');
     snapshot = registerOutput<String?>('snapshot');
     sourceDisk = registerOutput<String?>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<DiskSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String>('sourceImageId');
     sourceInstantSnapshot = registerOutput<String?>('sourceInstantSnapshot');
     sourceInstantSnapshotId = registerOutput<String>('sourceInstantSnapshotId');
-    sourceSnapshotEncryptionKey = registerOutput<DiskSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<DiskSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DiskSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
     sourceSnapshotId = registerOutput<String>('sourceSnapshotId');
     sourceStorageObject = registerOutput<String?>('sourceStorageObject');
     storagePool = registerOutput<String?>('storagePool');
     type = registerOutput<String?>('type');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zone = registerOutput<String>('zone');
   }
 }

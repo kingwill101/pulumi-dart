@@ -1,48 +1,84 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_intent_confirmation_setting_confirmation_response_message_group_message_custom_payload.dart';
 import 'v2models_intent_confirmation_setting_confirmation_response_message_group_message_image_response_card.dart';
 import 'v2models_intent_confirmation_setting_confirmation_response_message_group_message_plain_text_message.dart';
 import 'v2models_intent_confirmation_setting_confirmation_response_message_group_message_ssml_message.dart';
 
-class V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage {
+class const V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage({
   /// Configuration block for a message in a custom format defined by the client application. See `customPayload`.
-  final pulumi.Input<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload?>? customPayload;
+  final pulumi.Input<
+    V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload?
+  >?
+  customPayload,
+
   /// Configuration block for a message that defines a response card that the client application can show to the user. See `imageResponseCard`.
-  final pulumi.Input<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard?>? imageResponseCard;
+  final pulumi.Input<
+    V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard?
+  >?
+  imageResponseCard,
+
   /// Configuration block for a message in plain text format. See `plainTextMessage`.
-  final pulumi.Input<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage?>? plainTextMessage;
+  final pulumi.Input<
+    V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage?
+  >?
+  plainTextMessage,
+
   /// Configuration block for a message in Speech Synthesis Markup Language (SSML). See `ssmlMessage`.
-  final pulumi.Input<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage?>? ssmlMessage;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage].
-  /// [customPayload] Configuration block for a message in a custom format defined by the client application. See `customPayload`.
-  /// [imageResponseCard] Configuration block for a message that defines a response card that the client application can show to the user. See `imageResponseCard`.
-  /// [plainTextMessage] Configuration block for a message in plain text format. See `plainTextMessage`.
-  /// [ssmlMessage] Configuration block for a message in Speech Synthesis Markup Language (SSML). See `ssmlMessage`.
-  const V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage({
-    this.customPayload,
-    this.imageResponseCard,
-    this.plainTextMessage,
-    this.ssmlMessage,
-  });
-
+  final pulumi.Input<
+    V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage?
+  >?
+  ssmlMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customPayload': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload, Map<String, dynamic>>(customPayload, (value) => value.toMap()),
-      'imageResponseCard': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard, Map<String, dynamic>>(imageResponseCard, (value) => value.toMap()),
-      'plainTextMessage': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage, Map<String, dynamic>>(plainTextMessage, (value) => value.toMap()),
-      'ssmlMessage': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage, Map<String, dynamic>>(ssmlMessage, (value) => value.toMap()),
+      'customPayload':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload,
+            Map<String, dynamic>
+          >(customPayload, (value) => value.toMap()),
+      'imageResponseCard':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard,
+            Map<String, dynamic>
+          >(imageResponseCard, (value) => value.toMap()),
+      'plainTextMessage':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage,
+            Map<String, dynamic>
+          >(plainTextMessage, (value) => value.toMap()),
+      'ssmlMessage':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage,
+            Map<String, dynamic>
+          >(ssmlMessage, (value) => value.toMap()),
     };
   }
 
-  factory V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessage(
-      customPayload: (() { final guardedValue = map['customPayload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      imageResponseCard: (() { final guardedValue = map['imageResponseCard']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      plainTextMessage: (() { final guardedValue = map['plainTextMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ssmlMessage: (() { final guardedValue = map['ssmlMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customPayload: pulumi.decodeOptionalObjectInput(
+        map['customPayload'],
+        V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageCustomPayload
+            .fromMap,
+      ),
+      imageResponseCard: pulumi.decodeOptionalObjectInput(
+        map['imageResponseCard'],
+        V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageImageResponseCard
+            .fromMap,
+      ),
+      plainTextMessage: pulumi.decodeOptionalObjectInput(
+        map['plainTextMessage'],
+        V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessagePlainTextMessage
+            .fromMap,
+      ),
+      ssmlMessage: pulumi.decodeOptionalObjectInput(
+        map['ssmlMessage'],
+        V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupMessageSsmlMessage
+            .fromMap,
+      ),
     );
   }
 }

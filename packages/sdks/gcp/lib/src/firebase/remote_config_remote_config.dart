@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'remote_config_remote_config_args.dart';
 import 'remote_config_remote_config_condition.dart';
 import 'remote_config_remote_config_parameter.dart';
@@ -406,9 +407,11 @@ class RemoteConfigRemoteConfig extends pulumi.CustomResource {
   /// The values of the condition names must be unique.
   /// Structure is documented below.
   late final pulumi.Output<List<RemoteConfigRemoteConfigCondition>?> conditions;
+
   /// (Output)
   /// Display name.
   late final pulumi.Output<String> name;
+
   /// Map of parameter group names to their descriptions and grouped parameters.
   /// A group's name is mutable but must be unique among groups in the config.
   /// The name is limited to 256 characters and intended to be human-readable.
@@ -420,14 +423,18 @@ class RemoteConfigRemoteConfig extends pulumi.CustomResource {
   /// `description` "New mobile search view" and contain parameters for the new
   /// search's layout and font.
   /// Structure is documented below.
-  late final pulumi.Output<List<RemoteConfigRemoteConfigParameterGroup>?> parameterGroups;
+  late final pulumi.Output<List<RemoteConfigRemoteConfigParameterGroup>?>
+  parameterGroups;
+
   /// Map of parameter keys to their optional default values and optional
   /// conditional values.
   /// Structure is documented below.
   late final pulumi.Output<List<RemoteConfigRemoteConfigParameter>?> parameters;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Contains all metadata about a particular version of the Remote Config
   /// template.
   /// All fields are set at the time the specified Remote Config template was
@@ -444,17 +451,54 @@ class RemoteConfigRemoteConfig extends pulumi.CustomResource {
     RemoteConfigRemoteConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/remoteConfigRemoteConfig:RemoteConfigRemoteConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigCondition>(guardedValue, (value) => RemoteConfigRemoteConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:firebase/remoteConfigRemoteConfig:RemoteConfigRemoteConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigCondition.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    parameterGroups = registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>('parameterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameterGroup>(guardedValue, (value) => RemoteConfigRemoteConfigParameterGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameter>(guardedValue, (value) => RemoteConfigRemoteConfigParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameterGroups =
+        registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>(
+          'parameterGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RemoteConfigRemoteConfigParameterGroup.fromMap,
+            ),
+          ),
+        );
+    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigParameter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigVersion>(guardedValue, (value) => RemoteConfigRemoteConfigVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigVersion.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [RemoteConfigRemoteConfig] resource's state with the given [name] and [id].
@@ -476,17 +520,54 @@ class RemoteConfigRemoteConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/remoteConfigRemoteConfig:RemoteConfigRemoteConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigCondition>(guardedValue, (value) => RemoteConfigRemoteConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:firebase/remoteConfigRemoteConfig:RemoteConfigRemoteConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigCondition.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    parameterGroups = registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>('parameterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameterGroup>(guardedValue, (value) => RemoteConfigRemoteConfigParameterGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameter>(guardedValue, (value) => RemoteConfigRemoteConfigParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameterGroups =
+        registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>(
+          'parameterGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RemoteConfigRemoteConfigParameterGroup.fromMap,
+            ),
+          ),
+        );
+    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigParameter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigVersion>(guardedValue, (value) => RemoteConfigRemoteConfigVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigVersion.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RemoteConfigRemoteConfig] resource.
@@ -498,11 +579,48 @@ class RemoteConfigRemoteConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigCondition>(guardedValue, (value) => RemoteConfigRemoteConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    parameterGroups = registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>('parameterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameterGroup>(guardedValue, (value) => RemoteConfigRemoteConfigParameterGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigParameter>(guardedValue, (value) => RemoteConfigRemoteConfigParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<RemoteConfigRemoteConfigCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigCondition.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    parameterGroups =
+        registerOutput<List<RemoteConfigRemoteConfigParameterGroup>?>(
+          'parameterGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RemoteConfigRemoteConfigParameterGroup.fromMap,
+            ),
+          ),
+        );
+    parameters = registerOutput<List<RemoteConfigRemoteConfigParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigParameter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RemoteConfigRemoteConfigVersion>(guardedValue, (value) => RemoteConfigRemoteConfigVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<RemoteConfigRemoteConfigVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemoteConfigRemoteConfigVersion.fromMap,
+        ),
+      ),
+    );
   }
 }

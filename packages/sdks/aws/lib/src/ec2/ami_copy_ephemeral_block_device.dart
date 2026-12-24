@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AmiCopyEphemeralBlockDevice {
+class const AmiCopyEphemeralBlockDevice({
   /// Path at which the device is exposed to created instances.
-  final pulumi.Input<String?>? deviceName;
+  final pulumi.Input<String?>? deviceName,
+
   /// Name for the ephemeral device, of the form "ephemeralN" where
   /// *N* is a volume number starting from zero.
-  final pulumi.Input<String?>? virtualName;
-
-  /// Creates a new [AmiCopyEphemeralBlockDevice].
-  /// [deviceName] Path at which the device is exposed to created instances.
-  /// [virtualName] Name for the ephemeral device, of the form "ephemeralN" where
-  const AmiCopyEphemeralBlockDevice({
-    this.deviceName,
-    this.virtualName,
-  });
-
+  final pulumi.Input<String?>? virtualName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': ?deviceName,
@@ -24,10 +17,16 @@ class AmiCopyEphemeralBlockDevice {
     };
   }
 
-  factory AmiCopyEphemeralBlockDevice.fromMap(Map<String, dynamic> map) {
-    return AmiCopyEphemeralBlockDevice(
-      deviceName: (() { final guardedValue = map['deviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualName: (() { final guardedValue = map['virtualName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeOptionalInput(
+        map['deviceName'],
+        pulumi.decodeString,
+      ),
+      virtualName: pulumi.decodeOptionalInput(
+        map['virtualName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesGic {
+class const DomainFeaturesGic({
   /// Sets the version of the GIC feature supported by the domain.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [DomainFeaturesGic].
-  /// [version] Sets the version of the GIC feature supported by the domain.
-  const DomainFeaturesGic({
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': ?version,
-    };
+    return <String, dynamic>{'version': ?version};
   }
 
-  factory DomainFeaturesGic.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesGic(
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

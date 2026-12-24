@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_state.dart';
 
@@ -436,37 +437,53 @@ import 'instance_state.dart';
 class Instance extends pulumi.CustomResource {
   /// ARN of the instance.
   late final pulumi.Output<String> arn;
+
   /// Specifies whether auto resolve best voices is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> autoResolveBestVoicesEnabled;
+
   /// Specifies whether contact flow logs are enabled. Defaults to `false`.
   late final pulumi.Output<bool?> contactFlowLogsEnabled;
+
   /// Specifies whether contact lens is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> contactLensEnabled;
+
   /// When the instance was created.
   late final pulumi.Output<String> createdTime;
+
   /// The identifier for the directory if identityManagementType is `EXISTING_DIRECTORY`.
   late final pulumi.Output<String?> directoryId;
+
   /// Specifies whether early media for outbound calls is enabled . Defaults to `true` if outbound calls is enabled.
   late final pulumi.Output<bool?> earlyMediaEnabled;
+
   /// Specifies the identity management type attached to the instance. Allowed Values are: `SAML`, `CONNECT_MANAGED`, `EXISTING_DIRECTORY`.
   late final pulumi.Output<String> identityManagementType;
+
   /// Specifies whether inbound calls are enabled.
   late final pulumi.Output<bool> inboundCallsEnabled;
+
   /// Specifies the name of the instance. Required if `directoryId` not specified.
   late final pulumi.Output<String?> instanceAlias;
+
   /// Specifies whether multi-party calls/conference is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> multiPartyConferenceEnabled;
+
   /// Specifies whether outbound calls are enabled.
   late final pulumi.Output<bool> outboundCallsEnabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The service role of the instance.
   late final pulumi.Output<String> serviceRole;
+
   /// The state of the instance.
   late final pulumi.Output<String> status;
+
   /// Tags to apply to the Instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// &lt;!-- * `useCustomTtsVoices` - (Optional) Whether use custom tts voices is enabled. Defaults to `false` --&gt;
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -479,13 +496,15 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autoResolveBestVoicesEnabled = registerOutput<bool?>('autoResolveBestVoicesEnabled');
+    autoResolveBestVoicesEnabled = registerOutput<bool?>(
+      'autoResolveBestVoicesEnabled',
+    );
     contactFlowLogsEnabled = registerOutput<bool?>('contactFlowLogsEnabled');
     contactLensEnabled = registerOutput<bool?>('contactLensEnabled');
     createdTime = registerOutput<String>('createdTime');
@@ -494,13 +513,27 @@ class Instance extends pulumi.CustomResource {
     identityManagementType = registerOutput<String>('identityManagementType');
     inboundCallsEnabled = registerOutput<bool>('inboundCallsEnabled');
     instanceAlias = registerOutput<String?>('instanceAlias');
-    multiPartyConferenceEnabled = registerOutput<bool?>('multiPartyConferenceEnabled');
+    multiPartyConferenceEnabled = registerOutput<bool?>(
+      'multiPartyConferenceEnabled',
+    );
     outboundCallsEnabled = registerOutput<bool>('outboundCallsEnabled');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -522,13 +555,15 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autoResolveBestVoicesEnabled = registerOutput<bool?>('autoResolveBestVoicesEnabled');
+    autoResolveBestVoicesEnabled = registerOutput<bool?>(
+      'autoResolveBestVoicesEnabled',
+    );
     contactFlowLogsEnabled = registerOutput<bool?>('contactFlowLogsEnabled');
     contactLensEnabled = registerOutput<bool?>('contactLensEnabled');
     createdTime = registerOutput<String>('createdTime');
@@ -537,13 +572,27 @@ class Instance extends pulumi.CustomResource {
     identityManagementType = registerOutput<String>('identityManagementType');
     inboundCallsEnabled = registerOutput<bool>('inboundCallsEnabled');
     instanceAlias = registerOutput<String?>('instanceAlias');
-    multiPartyConferenceEnabled = registerOutput<bool?>('multiPartyConferenceEnabled');
+    multiPartyConferenceEnabled = registerOutput<bool?>(
+      'multiPartyConferenceEnabled',
+    );
     outboundCallsEnabled = registerOutput<bool>('outboundCallsEnabled');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -556,7 +605,9 @@ class Instance extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autoResolveBestVoicesEnabled = registerOutput<bool?>('autoResolveBestVoicesEnabled');
+    autoResolveBestVoicesEnabled = registerOutput<bool?>(
+      'autoResolveBestVoicesEnabled',
+    );
     contactFlowLogsEnabled = registerOutput<bool?>('contactFlowLogsEnabled');
     contactLensEnabled = registerOutput<bool?>('contactLensEnabled');
     createdTime = registerOutput<String>('createdTime');
@@ -565,12 +616,26 @@ class Instance extends pulumi.CustomResource {
     identityManagementType = registerOutput<String>('identityManagementType');
     inboundCallsEnabled = registerOutput<bool>('inboundCallsEnabled');
     instanceAlias = registerOutput<String?>('instanceAlias');
-    multiPartyConferenceEnabled = registerOutput<bool?>('multiPartyConferenceEnabled');
+    multiPartyConferenceEnabled = registerOutput<bool?>(
+      'multiPartyConferenceEnabled',
+    );
     outboundCallsEnabled = registerOutput<bool>('outboundCallsEnabled');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSavingsPlan.
 /// {@endtemplate}
 /// {@macro pulumi_savingsplans_get_savings_plan_get_savings_plan_args_doc}
-class GetSavingsPlanArgs {
+class const GetSavingsPlanArgs({
   /// The ID of the Savings Plan.
-  final pulumi.Input<String> savingsPlanId;
-
-  /// Creates a new [GetSavingsPlanArgs].
-  /// [savingsPlanId] The ID of the Savings Plan.
-  const GetSavingsPlanArgs({
-    required this.savingsPlanId,
-  });
-
+  required final pulumi.Input<String> savingsPlanId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'savingsPlanId': savingsPlanId,
-    };
+    return <String, dynamic>{'savingsPlanId': savingsPlanId};
   }
 
-  factory GetSavingsPlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetSavingsPlanArgs(
-      savingsPlanId: pulumi.Input.fromValue(map['savingsPlanId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      savingsPlanId: pulumi.decodeInput(
+        map['savingsPlanId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

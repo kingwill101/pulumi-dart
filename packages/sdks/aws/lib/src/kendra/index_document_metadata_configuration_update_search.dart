@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IndexDocumentMetadataConfigurationUpdateSearch {
+class const IndexDocumentMetadataConfigurationUpdateSearch({
   /// Whether the field is returned in the query response. The default is `true`.
-  final pulumi.Input<bool?>? displayable;
+  final pulumi.Input<bool?>? displayable,
+
   /// Whether the field can be used to create search facets, a count of results for each value in the field. The default is `false`.
-  final pulumi.Input<bool?>? facetable;
+  final pulumi.Input<bool?>? facetable,
+
   /// Whether the field is used in the search. If the Searchable field is true, you can use relevance tuning to manually tune how Amazon Kendra weights the field in the search. The default is `true` for `string` fields and `false` for `number` and `date` fields.
-  final pulumi.Input<bool?>? searchable;
+  final pulumi.Input<bool?>? searchable,
+
   /// Whether the field can be used to sort the results of a query. If you specify sorting on a field that does not have Sortable set to true, Amazon Kendra returns an exception. The default is `false`.
-  final pulumi.Input<bool?>? sortable;
-
-  /// Creates a new [IndexDocumentMetadataConfigurationUpdateSearch].
-  /// [displayable] Whether the field is returned in the query response. The default is `true`.
-  /// [facetable] Whether the field can be used to create search facets, a count of results for each value in the field. The default is `false`.
-  /// [searchable] Whether the field is used in the search. If the Searchable field is true, you can use relevance tuning to manually tune how Amazon Kendra weights the field in the search. The default is `true` for `string` fields and `false` for `number` and `date` fields.
-  /// [sortable] Whether the field can be used to sort the results of a query. If you specify sorting on a field that does not have Sortable set to true, Amazon Kendra returns an exception. The default is `false`.
-  const IndexDocumentMetadataConfigurationUpdateSearch({
-    this.displayable,
-    this.facetable,
-    this.searchable,
-    this.sortable,
-  });
-
+  final pulumi.Input<bool?>? sortable,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayable': ?displayable,
@@ -33,12 +24,21 @@ class IndexDocumentMetadataConfigurationUpdateSearch {
     };
   }
 
-  factory IndexDocumentMetadataConfigurationUpdateSearch.fromMap(Map<String, dynamic> map) {
-    return IndexDocumentMetadataConfigurationUpdateSearch(
-      displayable: (() { final guardedValue = map['displayable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      facetable: (() { final guardedValue = map['facetable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      searchable: (() { final guardedValue = map['searchable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sortable: (() { final guardedValue = map['sortable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayable: pulumi.decodeOptionalInput(
+        map['displayable'],
+        pulumi.decodeBool,
+      ),
+      facetable: pulumi.decodeOptionalInput(
+        map['facetable'],
+        pulumi.decodeBool,
+      ),
+      searchable: pulumi.decodeOptionalInput(
+        map['searchable'],
+        pulumi.decodeBool,
+      ),
+      sortable: pulumi.decodeOptionalInput(map['sortable'], pulumi.decodeBool),
     );
   }
 }

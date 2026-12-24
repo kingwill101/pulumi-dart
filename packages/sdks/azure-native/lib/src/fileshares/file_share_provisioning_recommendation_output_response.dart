@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// File share provisioning parameters recommendation API result.
-class FileShareProvisioningRecommendationOutputResponse {
+class const FileShareProvisioningRecommendationOutputResponse({
   /// Redundancy options for the share.
-  final pulumi.Input<List<String>> availableRedundancyOptions;
+  required final pulumi.Input<List<String>> availableRedundancyOptions,
+
   /// The recommended value of provisioned IO / sec of the share.
-  final pulumi.Input<int> provisionedIOPerSec;
+  required final pulumi.Input<int> provisionedIOPerSec,
+
   /// The recommended value of provisioned throughput / sec of the share.
-  final pulumi.Input<int> provisionedThroughputMiBPerSec;
-
-  /// Creates a new [FileShareProvisioningRecommendationOutputResponse].
-  /// [availableRedundancyOptions] Redundancy options for the share.
-  /// [provisionedIOPerSec] The recommended value of provisioned IO / sec of the share.
-  /// [provisionedThroughputMiBPerSec] The recommended value of provisioned throughput / sec of the share.
-  const FileShareProvisioningRecommendationOutputResponse({
-    required this.availableRedundancyOptions,
-    required this.provisionedIOPerSec,
-    required this.provisionedThroughputMiBPerSec,
-  });
-
+  required final pulumi.Input<int> provisionedThroughputMiBPerSec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availableRedundancyOptions': availableRedundancyOptions,
@@ -29,11 +21,20 @@ class FileShareProvisioningRecommendationOutputResponse {
     };
   }
 
-  factory FileShareProvisioningRecommendationOutputResponse.fromMap(Map<String, dynamic> map) {
-    return FileShareProvisioningRecommendationOutputResponse(
-      availableRedundancyOptions: pulumi.Input.fromValue((map['availableRedundancyOptions'] as List).cast<String>()),
-      provisionedIOPerSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['provisionedIOPerSec'])),
-      provisionedThroughputMiBPerSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['provisionedThroughputMiBPerSec'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availableRedundancyOptions: pulumi.decodeInput(
+        map['availableRedundancyOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisionedIOPerSec: pulumi.decodeInput(
+        map['provisionedIOPerSec'],
+        pulumi.decodeInt,
+      ),
+      provisionedThroughputMiBPerSec: pulumi.decodeInput(
+        map['provisionedThroughputMiBPerSec'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

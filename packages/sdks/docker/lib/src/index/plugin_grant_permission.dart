@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PluginGrantPermission {
+class const PluginGrantPermission({
   /// The name of the permission
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value of the permission
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [PluginGrantPermission].
-  /// [name] The name of the permission
-  /// [values] The value of the permission
-  const PluginGrantPermission({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory PluginGrantPermission.fromMap(Map<String, dynamic> map) {
-    return PluginGrantPermission(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -384,20 +385,28 @@ import 'certificate_state.dart';
 class Certificate extends pulumi.CustomResource {
   /// Specifies the name of the Batch account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accountName;
+
   /// The base64-encoded contents of the certificate.
   late final pulumi.Output<String> certificate;
+
   /// The format of the certificate. Possible values are `Cer` or `Pfx`.
   late final pulumi.Output<String> format;
+
   /// The generated name of the certificate.
   late final pulumi.Output<String> name;
+
   /// The password to access the certificate's private key. This can only be specified when `format` is `Pfx`.
   late final pulumi.Output<String?> password;
+
   /// The public key of the certificate.
   late final pulumi.Output<String> publicData;
+
   /// The name of the resource group in which to create the Batch account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The thumbprint of the certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> thumbprint;
+
   /// The algorithm of the certificate thumbprint. At this time the only supported value is `SHA1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> thumbprintAlgorithm;
 
@@ -410,12 +419,12 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['certificate', 'password'],
-        ) {
+         'azure:batch/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['certificate', 'password'],
+       ) {
     accountName = registerOutput<String>('accountName');
     certificate = registerOutput<String>('certificate', isSecret: true);
     format = registerOutput<String>('format');
@@ -446,11 +455,11 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:batch/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
     certificate = registerOutput<String>('certificate', isSecret: true);
     format = registerOutput<String>('format');
@@ -469,13 +478,13 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificate', 'password'],
+        additionalSecretOutputs: const ['certificate', 'password'],
         isResourceReference: true,
       ) {
     accountName = registerOutput<String>('accountName');
     certificate = registerOutput<String>('certificate', isSecret: true);
     format = registerOutput<String>('format');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     publicData = registerOutput<String>('publicData');
     resourceGroupName = registerOutput<String>('resourceGroupName');

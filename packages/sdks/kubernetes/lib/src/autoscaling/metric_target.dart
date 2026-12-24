@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MetricTarget defines the target value, average value, or average utilization of a specific metric
-class MetricTarget {
+class const MetricTarget({
   /// averageUtilization is the target value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods. Currently only valid for Resource metric source type
-  final pulumi.Input<int?>? averageUtilization;
+  final pulumi.Input<int?>? averageUtilization,
+
   /// averageValue is the target value of the average of the metric across all relevant pods (as a quantity)
-  final pulumi.Input<String?>? averageValue;
+  final pulumi.Input<String?>? averageValue,
+
   /// type represents whether the metric type is Utilization, Value, or AverageValue
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// value is the target value of the metric (as a quantity).
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [MetricTarget].
-  /// [averageUtilization] averageUtilization is the target value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods. Currently only valid for Resource metric source type
-  /// [averageValue] averageValue is the target value of the average of the metric across all relevant pods (as a quantity)
-  /// [type] type represents whether the metric type is Utilization, Value, or AverageValue
-  /// [value] value is the target value of the metric (as a quantity).
-  const MetricTarget({
-    this.averageUtilization,
-    this.averageValue,
-    required this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'averageUtilization': ?averageUtilization,
@@ -34,12 +25,18 @@ class MetricTarget {
     };
   }
 
-  factory MetricTarget.fromMap(Map<String, dynamic> map) {
-    return MetricTarget(
-      averageUtilization: (() { final guardedValue = map['averageUtilization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      averageValue: (() { final guardedValue = map['averageValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      averageUtilization: pulumi.decodeOptionalInput(
+        map['averageUtilization'],
+        pulumi.decodeInt,
+      ),
+      averageValue: pulumi.decodeOptionalInput(
+        map['averageValue'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

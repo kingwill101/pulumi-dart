@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KeySetUserStatusResponse {
+class const KeySetUserStatusResponse({
   /// The user name that will be used for access.
-  final pulumi.Input<String> azureUserName;
+  required final pulumi.Input<String> azureUserName,
+
   /// The indicator of whether the user is currently deployed for access.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// The additional information describing the current status of this user, if any available.
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [KeySetUserStatusResponse].
-  /// [azureUserName] The user name that will be used for access.
-  /// [status] The indicator of whether the user is currently deployed for access.
-  /// [statusMessage] The additional information describing the current status of this user, if any available.
-  const KeySetUserStatusResponse({
-    required this.azureUserName,
-    required this.status,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureUserName': azureUserName,
@@ -28,11 +20,17 @@ class KeySetUserStatusResponse {
     };
   }
 
-  factory KeySetUserStatusResponse.fromMap(Map<String, dynamic> map) {
-    return KeySetUserStatusResponse(
-      azureUserName: pulumi.Input.fromValue(map['azureUserName'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureUserName: pulumi.decodeInput(
+        map['azureUserName'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

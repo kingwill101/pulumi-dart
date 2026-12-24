@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The cloudwatch to kinesis connection configuration
-class DefenderForContainersAwsOfferingCloudWatchToKinesisResponse {
+class const DefenderForContainersAwsOfferingCloudWatchToKinesisResponse({
   /// The cloud role ARN in AWS used by CloudWatch to transfer data into Kinesis
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderForContainersAwsOfferingCloudWatchToKinesisResponse].
-  /// [cloudRoleArn] The cloud role ARN in AWS used by CloudWatch to transfer data into Kinesis
-  const DefenderForContainersAwsOfferingCloudWatchToKinesisResponse({
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudRoleArn': ?cloudRoleArn,
-    };
+    return <String, dynamic>{'cloudRoleArn': ?cloudRoleArn};
   }
 
-  factory DefenderForContainersAwsOfferingCloudWatchToKinesisResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderForContainersAwsOfferingCloudWatchToKinesisResponse(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

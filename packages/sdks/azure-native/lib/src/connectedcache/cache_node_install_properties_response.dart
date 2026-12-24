@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mcc cache node resource install script properties.
-class CacheNodeInstallPropertiesResponse {
+class const CacheNodeInstallPropertiesResponse({
   /// Mcc cache node resource Id.
-  final pulumi.Input<String?>? cacheNodeId;
+  final pulumi.Input<String?>? cacheNodeId,
+
   /// Mcc customer resource Id.
-  final pulumi.Input<String?>? customerId;
+  final pulumi.Input<String?>? customerId,
+
   /// Mcc primary account key. Internal to Mcc.
-  final pulumi.Input<String> primaryAccountKey;
+  required final pulumi.Input<String> primaryAccountKey,
+
   /// Mcc Iot Central temporary device registration key, used once.
-  final pulumi.Input<String> registrationKey;
+  required final pulumi.Input<String> registrationKey,
+
   /// Mcc secondary account key. Internal to Mcc.
-  final pulumi.Input<String> secondaryAccountKey;
-
-  /// Creates a new [CacheNodeInstallPropertiesResponse].
-  /// [cacheNodeId] Mcc cache node resource Id.
-  /// [customerId] Mcc customer resource Id.
-  /// [primaryAccountKey] Mcc primary account key. Internal to Mcc.
-  /// [registrationKey] Mcc Iot Central temporary device registration key, used once.
-  /// [secondaryAccountKey] Mcc secondary account key. Internal to Mcc.
-  const CacheNodeInstallPropertiesResponse({
-    this.cacheNodeId,
-    this.customerId,
-    required this.primaryAccountKey,
-    required this.registrationKey,
-    required this.secondaryAccountKey,
-  });
-
+  required final pulumi.Input<String> secondaryAccountKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheNodeId': ?cacheNodeId,
@@ -39,13 +29,28 @@ class CacheNodeInstallPropertiesResponse {
     };
   }
 
-  factory CacheNodeInstallPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return CacheNodeInstallPropertiesResponse(
-      cacheNodeId: (() { final guardedValue = map['cacheNodeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryAccountKey: pulumi.Input.fromValue(map['primaryAccountKey'] as String),
-      registrationKey: pulumi.Input.fromValue(map['registrationKey'] as String),
-      secondaryAccountKey: pulumi.Input.fromValue(map['secondaryAccountKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheNodeId: pulumi.decodeOptionalInput(
+        map['cacheNodeId'],
+        pulumi.decodeString,
+      ),
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
+      primaryAccountKey: pulumi.decodeInput(
+        map['primaryAccountKey'],
+        pulumi.decodeString,
+      ),
+      registrationKey: pulumi.decodeInput(
+        map['registrationKey'],
+        pulumi.decodeString,
+      ),
+      secondaryAccountKey: pulumi.decodeInput(
+        map['secondaryAccountKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

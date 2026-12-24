@@ -1,31 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getInstanceIamPolicy.
-class GetInstanceIamPolicyResult {
+class const GetInstanceIamPolicyResult({
   /// (Computed) The etag of the IAM policy.
-  final String? etag;
+  final String? etag,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? instance;
+  final String? id,
+  final String? instance,
+
   /// (Computed) The policy data
-  final String? policyData;
-  final String? project;
-
-  /// Creates a new [GetInstanceIamPolicyResult].
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instance] Optional.
-  /// [policyData] (Computed) The policy data
-  /// [project] Optional.
-  const GetInstanceIamPolicyResult({
-    this.etag,
-    this.id,
-    this.instance,
-    this.policyData,
-    this.project,
-  });
-
+  final String? policyData,
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -36,13 +25,13 @@ class GetInstanceIamPolicyResult {
     };
   }
 
-  factory GetInstanceIamPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetInstanceIamPolicyResult(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instance: pulumi.decodeOptional(map['instance'], pulumi.decodeString),
+      policyData: pulumi.decodeOptional(map['policyData'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_account_iam_policy_get_account_iam_policy_args_doc}
-class GetAccountIamPolicyArgs {
+class const GetAccountIamPolicyArgs({
   /// The billing account id.
-  final pulumi.Input<String> billingAccountId;
-
-  /// Creates a new [GetAccountIamPolicyArgs].
-  /// [billingAccountId] The billing account id.
-  const GetAccountIamPolicyArgs({
-    required this.billingAccountId,
-  });
-
+  required final pulumi.Input<String> billingAccountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'billingAccountId': billingAccountId,
-    };
+    return <String, dynamic>{'billingAccountId': billingAccountId};
   }
 
-  factory GetAccountIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountIamPolicyArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

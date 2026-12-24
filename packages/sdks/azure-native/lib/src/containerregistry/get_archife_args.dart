@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getArchife.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_archife_args_doc}
-class GetArchifeArgs {
+class const GetArchifeArgs({
   /// The name of the archive resource.
-  final pulumi.Input<String> archiveName;
+  required final pulumi.Input<String> archiveName,
+
   /// The type of the package resource.
-  final pulumi.Input<String> packageType;
+  required final pulumi.Input<String> packageType,
+
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetArchifeArgs].
-  /// [archiveName] The name of the archive resource.
-  /// [packageType] The type of the package resource.
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetArchifeArgs({
-    required this.archiveName,
-    required this.packageType,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'archiveName': archiveName,
@@ -37,12 +28,18 @@ class GetArchifeArgs {
     };
   }
 
-  factory GetArchifeArgs.fromMap(Map<String, dynamic> map) {
-    return GetArchifeArgs(
-      archiveName: pulumi.Input.fromValue(map['archiveName'] as String),
-      packageType: pulumi.Input.fromValue(map['packageType'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      archiveName: pulumi.decodeInput(map['archiveName'], pulumi.decodeString),
+      packageType: pulumi.decodeInput(map['packageType'], pulumi.decodeString),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

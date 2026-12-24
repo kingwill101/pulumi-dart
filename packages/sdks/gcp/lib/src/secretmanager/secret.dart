@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secret_args.dart';
 import 'secret_replication.dart';
 import 'secret_rotation.dart';
@@ -852,8 +853,10 @@ class Secret extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The time at which the Secret was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -861,18 +864,23 @@ class Secret extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the secret. Defaults to false.
   /// When the field is set to true in Terraform state, a `pulumi up`
   /// or `terraform destroy` that would delete the secret will fail.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Timestamp in UTC when the Secret is scheduled to expire. This is always provided on output, regardless of what was sent on input.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   /// Only one of `expireTime` or `ttl` can be provided.
   late final pulumi.Output<String> expireTime;
+
   /// The labels assigned to this Secret.
   /// Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes,
   /// and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}
@@ -885,24 +893,31 @@ class Secret extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource name of the Secret. Format:
   /// `projects/{{project}}/secrets/{{secret_id}}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The replication policy of the secret data attached to the Secret. It cannot be changed
   /// after the Secret has been created.
   /// Structure is documented below.
   late final pulumi.Output<SecretReplication> replication;
+
   /// The rotation time and period for a Secret. At `nextRotationTime`, Secret Manager will send a Pub/Sub notification to the topics configured on the Secret. `topics` must be set to configure rotation.
   /// Structure is documented below.
   late final pulumi.Output<SecretRotation?> rotation;
+
   /// This must be unique within the project.
   late final pulumi.Output<String> secretId;
+
   /// This defines the type of the secret. Enforces certain structural requirements on the SecretVersions.
   /// For secret of type UNSPECIFIED, the SecretVersions can be of any type.
   /// Supported values are:
@@ -911,17 +926,21 @@ class Secret extends pulumi.CustomResource {
   /// * `CERTIFICATE`: Secrets where the payload contains a certificate.
   /// * `OTHER`: Secrets whose type doesn't belong to any of the above types.
   late final pulumi.Output<String?> secretType;
+
   /// A map of resource manager tags.
   /// Resource manager tag keys and values have the same definition as resource manager tags.
   /// Keys must be in the format tagKeys/{tag_key_id}, and values are in the format tagValues/{tag_value_id}.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A list of up to 10 Pub/Sub topics to which messages are published when control plane operations are called on the secret or its versions.
   /// Structure is documented below.
   late final pulumi.Output<List<SecretTopic>?> topics;
+
   /// The TTL for the Secret.
   /// A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s".
   /// Only one of `ttl` or `expireTime` can be provided.
   late final pulumi.Output<String?> ttl;
+
   /// Mapping from version alias to version name.
   /// A version alias is a string with a maximum length of 63 characters and can contain
   /// uppercase and lowercase letters, numerals, and the hyphen (-) and underscore ('_')
@@ -930,6 +949,7 @@ class Secret extends pulumi.CustomResource {
   /// An object containing a list of "key": value pairs. Example:
   /// { "name": "wrench", "mass": "1.3kg", "count": "3" }.
   late final pulumi.Output<Map<String, String>?> versionAliases;
+
   /// Secret Version TTL after destruction request.
   /// This is a part of the delayed delete feature on Secret Version.
   /// For secret with versionDestroyTtl&gt;0, version destruction doesn't happen immediately
@@ -941,36 +961,91 @@ class Secret extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Secret]. {@macro pulumi_secretmanager_secret_secret_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Secret(
-    String name, {
-    SecretArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:secretmanager/secret:Secret',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+  Secret(String name, {SecretArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:secretmanager/secret:Secret',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expireTime = registerOutput<String>('expireTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replication = registerOutput<SecretReplication>('replication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rotation = registerOutput<SecretRotation?>('rotation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replication = registerOutput<SecretReplication>(
+      'replication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretReplication.fromMap),
+    );
+    rotation = registerOutput<SecretRotation?>(
+      'rotation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotation.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
     secretType = registerOutput<String?>('secretType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<SecretTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretTopic>(guardedValue, (value) => SecretTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<SecretTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecretTopic.fromMap),
+      ),
+    );
     ttl = registerOutput<String?>('ttl');
-    versionAliases = registerOutput<Map<String, String>?>('versionAliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    versionAliases = registerOutput<Map<String, String>?>(
+      'versionAliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionDestroyTtl = registerOutput<String?>('versionDestroyTtl');
   }
 
@@ -993,30 +1068,88 @@ class Secret extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:secretmanager/secret:Secret',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:secretmanager/secret:Secret',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expireTime = registerOutput<String>('expireTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replication = registerOutput<SecretReplication>('replication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rotation = registerOutput<SecretRotation?>('rotation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replication = registerOutput<SecretReplication>(
+      'replication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretReplication.fromMap),
+    );
+    rotation = registerOutput<SecretRotation?>(
+      'rotation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotation.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
     secretType = registerOutput<String?>('secretType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<SecretTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretTopic>(guardedValue, (value) => SecretTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<SecretTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecretTopic.fromMap),
+      ),
+    );
     ttl = registerOutput<String?>('ttl');
-    versionAliases = registerOutput<Map<String, String>?>('versionAliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    versionAliases = registerOutput<Map<String, String>?>(
+      'versionAliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionDestroyTtl = registerOutput<String?>('versionDestroyTtl');
   }
 
@@ -1027,28 +1160,86 @@ class Secret extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expireTime = registerOutput<String>('expireTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replication = registerOutput<SecretReplication>('replication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rotation = registerOutput<SecretRotation?>('rotation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replication = registerOutput<SecretReplication>(
+      'replication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretReplication.fromMap),
+    );
+    rotation = registerOutput<SecretRotation?>(
+      'rotation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotation.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
     secretType = registerOutput<String?>('secretType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<SecretTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretTopic>(guardedValue, (value) => SecretTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<SecretTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecretTopic.fromMap),
+      ),
+    );
     ttl = registerOutput<String?>('ttl');
-    versionAliases = registerOutput<Map<String, String>?>('versionAliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    versionAliases = registerOutput<Map<String, String>?>(
+      'versionAliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionDestroyTtl = registerOutput<String?>('versionDestroyTtl');
   }
 }

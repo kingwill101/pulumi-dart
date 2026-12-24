@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message contains the transport layer information to verify the proxy server.
-class GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo {
+class const GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo({
   /// PEM encoded CA certificate associated with the proxy server certificate.
-  final pulumi.Input<String> serverCaCertPem;
+  required final pulumi.Input<String> serverCaCertPem,
+
   /// Optional. PEM encoded CA certificate associated with the certificate used by proxy server for SSL decryption.
-  final pulumi.Input<String?>? sslDecryptCaCertPem;
-
-  /// Creates a new [GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo].
-  /// [serverCaCertPem] PEM encoded CA certificate associated with the proxy server certificate.
-  /// [sslDecryptCaCertPem] Optional. PEM encoded CA certificate associated with the certificate used by proxy server for SSL decryption.
-  const GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo({
-    required this.serverCaCertPem,
-    this.sslDecryptCaCertPem,
-  });
-
+  final pulumi.Input<String?>? sslDecryptCaCertPem,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serverCaCertPem': serverCaCertPem,
@@ -24,10 +17,16 @@ class GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo {
     };
   }
 
-  factory GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudBeyondcorpPartnerservicesV1alphaTransportInfo(
-      serverCaCertPem: pulumi.Input.fromValue(map['serverCaCertPem'] as String),
-      sslDecryptCaCertPem: (() { final guardedValue = map['sslDecryptCaCertPem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverCaCertPem: pulumi.decodeInput(
+        map['serverCaCertPem'],
+        pulumi.decodeString,
+      ),
+      sslDecryptCaCertPem: pulumi.decodeOptionalInput(
+        map['sslDecryptCaCertPem'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

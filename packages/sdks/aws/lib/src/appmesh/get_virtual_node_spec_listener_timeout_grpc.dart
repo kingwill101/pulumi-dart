@@ -1,34 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_virtual_node_spec_listener_timeout_grpc_idle.dart';
 import 'get_virtual_node_spec_listener_timeout_grpc_per_request.dart';
 
-class GetVirtualNodeSpecListenerTimeoutGrpc {
+class const GetVirtualNodeSpecListenerTimeoutGrpc({
   /// Idle timeout. See `spec.listener.timeout.tcp.idle` Block for details.
-  final pulumi.Input<List<GetVirtualNodeSpecListenerTimeoutGrpcIdle>> idles;
+  required final pulumi.Input<List<GetVirtualNodeSpecListenerTimeoutGrpcIdle>>
+  idles,
+
   /// Per request timeout. See `spec.listener.timeout.http2.per_request` Block for details.
-  final pulumi.Input<List<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest>> perRequests;
-
-  /// Creates a new [GetVirtualNodeSpecListenerTimeoutGrpc].
-  /// [idles] Idle timeout. See `spec.listener.timeout.tcp.idle` Block for details.
-  /// [perRequests] Per request timeout. See `spec.listener.timeout.http2.per_request` Block for details.
-  const GetVirtualNodeSpecListenerTimeoutGrpc({
-    required this.idles,
-    required this.perRequests,
-  });
-
+  required final pulumi.Input<
+    List<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest>
+  >
+  perRequests,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'idles': pulumi.Input.mapInputValue<List<GetVirtualNodeSpecListenerTimeoutGrpcIdle>, List<Map<String, dynamic>>>(idles, (value) => pulumi.Input.encodeList<GetVirtualNodeSpecListenerTimeoutGrpcIdle, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'perRequests': pulumi.Input.mapInputValue<List<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest>, List<Map<String, dynamic>>>(perRequests, (value) => pulumi.Input.encodeList<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'idles':
+          pulumi.Input.mapInputValue<
+            List<GetVirtualNodeSpecListenerTimeoutGrpcIdle>,
+            List<Map<String, dynamic>>
+          >(
+            idles,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetVirtualNodeSpecListenerTimeoutGrpcIdle,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'perRequests':
+          pulumi.Input.mapInputValue<
+            List<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest>,
+            List<Map<String, dynamic>>
+          >(
+            perRequests,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetVirtualNodeSpecListenerTimeoutGrpcPerRequest,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetVirtualNodeSpecListenerTimeoutGrpc.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecListenerTimeoutGrpc(
-      idles: pulumi.Input.fromValue(pulumi.Input.decodeList<GetVirtualNodeSpecListenerTimeoutGrpcIdle>(map['idles']!, (value) => GetVirtualNodeSpecListenerTimeoutGrpcIdle.fromMap((value as Map).cast<String, dynamic>()))),
-      perRequests: pulumi.Input.fromValue(pulumi.Input.decodeList<GetVirtualNodeSpecListenerTimeoutGrpcPerRequest>(map['perRequests']!, (value) => GetVirtualNodeSpecListenerTimeoutGrpcPerRequest.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      idles: pulumi.decodeInput(
+        map['idles'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetVirtualNodeSpecListenerTimeoutGrpcIdle.fromMap,
+        ),
+      ),
+      perRequests: pulumi.decodeInput(
+        map['perRequests'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetVirtualNodeSpecListenerTimeoutGrpcPerRequest.fromMap,
+        ),
+      ),
     );
   }
 }

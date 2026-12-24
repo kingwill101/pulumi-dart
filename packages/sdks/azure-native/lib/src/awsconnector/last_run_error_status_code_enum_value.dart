@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of LastRunErrorStatusCodeEnumValue
-class LastRunErrorStatusCodeEnumValue {
+class const LastRunErrorStatusCodeEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [LastRunErrorStatusCodeEnumValue].
-  /// [value] Property value
-  const LastRunErrorStatusCodeEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory LastRunErrorStatusCodeEnumValue.fromMap(Map<String, dynamic> map) {
-    return LastRunErrorStatusCodeEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

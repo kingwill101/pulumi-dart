@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nat_gateway_eip_association_args.dart';
 import 'nat_gateway_eip_association_state.dart';
 import 'nat_gateway_eip_association_timeouts.dart';
@@ -132,12 +133,15 @@ import 'nat_gateway_eip_association_timeouts.dart';
 class NatGatewayEipAssociation extends pulumi.CustomResource {
   /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
   late final pulumi.Output<String> allocationId;
+
   /// ID of the association between the Elastic IP address and the NAT Gateway.
   late final pulumi.Output<String> associationId;
+
   /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> natGatewayId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<NatGatewayEipAssociationTimeouts?> timeouts;
@@ -151,16 +155,22 @@ class NatGatewayEipAssociation extends pulumi.CustomResource {
     NatGatewayEipAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocationId = registerOutput<String>('allocationId');
     associationId = registerOutput<String>('associationId');
     natGatewayId = registerOutput<String>('natGatewayId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewayEipAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NatGatewayEipAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [NatGatewayEipAssociation] resource's state with the given [name] and [id].
@@ -182,16 +192,22 @@ class NatGatewayEipAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocationId = registerOutput<String>('allocationId');
     associationId = registerOutput<String>('associationId');
     natGatewayId = registerOutput<String>('natGatewayId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewayEipAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NatGatewayEipAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NatGatewayEipAssociation] resource.
@@ -207,6 +223,12 @@ class NatGatewayEipAssociation extends pulumi.CustomResource {
     associationId = registerOutput<String>('associationId');
     natGatewayId = registerOutput<String>('natGatewayId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewayEipAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NatGatewayEipAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NatGatewayEipAssociationTimeouts.fromMap,
+      ),
+    );
   }
 }

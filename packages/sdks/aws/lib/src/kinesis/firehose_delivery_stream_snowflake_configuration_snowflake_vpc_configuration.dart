@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration {
+class const FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration({
   /// VPCE ID for Firehose to privately connect with Snowflake.
-  final pulumi.Input<String> privateLinkVpceId;
-
-  /// Creates a new [FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration].
-  /// [privateLinkVpceId] VPCE ID for Firehose to privately connect with Snowflake.
-  const FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration({
-    required this.privateLinkVpceId,
-  });
-
+  required final pulumi.Input<String> privateLinkVpceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateLinkVpceId': privateLinkVpceId,
-    };
+    return <String, dynamic>{'privateLinkVpceId': privateLinkVpceId};
   }
 
-  factory FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeVpcConfiguration(
-      privateLinkVpceId: pulumi.Input.fromValue(map['privateLinkVpceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateLinkVpceId: pulumi.decodeInput(
+        map['privateLinkVpceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

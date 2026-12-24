@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_alloydb_v1beta_get_instance_alloydb_v1beta_args_doc}
-class GetInstanceAlloydbV1betaArgs {
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetInstanceAlloydbV1betaArgs].
-  /// [clusterId] Required.
-  /// [instanceId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  const GetInstanceAlloydbV1betaArgs({
-    required this.clusterId,
-    required this.instanceId,
-    required this.location,
-    this.project,
-    this.view,
-  });
-
+class const GetInstanceAlloydbV1betaArgs({
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> instanceId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -37,13 +23,13 @@ class GetInstanceAlloydbV1betaArgs {
     };
   }
 
-  factory GetInstanceAlloydbV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceAlloydbV1betaArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

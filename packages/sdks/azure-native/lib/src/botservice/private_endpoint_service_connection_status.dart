@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service.
-enum PrivateEndpointServiceConnectionStatus implements pulumi.PulumiEnum<String> {
+enum PrivateEndpointServiceConnectionStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pending("Pending"),
   approved("Approved"),
   rejected("Rejected");
 
-  const PrivateEndpointServiceConnectionStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PrivateEndpointServiceConnectionStatus fromValue(String value) {
-    for (final item in PrivateEndpointServiceConnectionStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PrivateEndpointServiceConnectionStatus value: $value');
-  }
+  static PrivateEndpointServiceConnectionStatus fromValue(String value) =>
+      switch (value) {
+        "Pending" => .pending,
+        "Approved" => .approved,
+        "Rejected" => .rejected,
+        _ => throw ArgumentError(
+          'Unknown PrivateEndpointServiceConnectionStatus value: $value',
+        ),
+      };
 }

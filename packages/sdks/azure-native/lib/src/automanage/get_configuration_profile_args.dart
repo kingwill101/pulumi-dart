@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationProfile.
 /// {@endtemplate}
 /// {@macro pulumi_automanage_get_configuration_profile_args_doc}
-class GetConfigurationProfileArgs {
+class const GetConfigurationProfileArgs({
   /// The configuration profile name.
-  final pulumi.Input<String> configurationProfileName;
+  required final pulumi.Input<String> configurationProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigurationProfileArgs].
-  /// [configurationProfileName] The configuration profile name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConfigurationProfileArgs({
-    required this.configurationProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationProfileName': configurationProfileName,
@@ -27,10 +20,16 @@ class GetConfigurationProfileArgs {
     };
   }
 
-  factory GetConfigurationProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationProfileArgs(
-      configurationProfileName: pulumi.Input.fromValue(map['configurationProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationProfileName: pulumi.decodeInput(
+        map['configurationProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

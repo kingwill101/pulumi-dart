@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionProfilePostgresqlPrivateConnectivity {
+class const ConnectionProfilePostgresqlPrivateConnectivity({
   /// Required. The resource name (URI) of the private connection.
-  final pulumi.Input<String> privateConnection;
-
-  /// Creates a new [ConnectionProfilePostgresqlPrivateConnectivity].
-  /// [privateConnection] Required. The resource name (URI) of the private connection.
-  const ConnectionProfilePostgresqlPrivateConnectivity({
-    required this.privateConnection,
-  });
-
+  required final pulumi.Input<String> privateConnection,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateConnection': privateConnection,
-    };
+    return <String, dynamic>{'privateConnection': privateConnection};
   }
 
-  factory ConnectionProfilePostgresqlPrivateConnectivity.fromMap(Map<String, dynamic> map) {
-    return ConnectionProfilePostgresqlPrivateConnectivity(
-      privateConnection: pulumi.Input.fromValue(map['privateConnection'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateConnection: pulumi.decodeInput(
+        map['privateConnection'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

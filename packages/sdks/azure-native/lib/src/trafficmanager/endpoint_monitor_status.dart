@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The monitoring status of the endpoint.
-enum EndpointMonitorStatus implements pulumi.PulumiEnum<String> {
+enum EndpointMonitorStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   checkingEndpoint("CheckingEndpoint"),
   online("Online"),
   degraded("Degraded"),
@@ -10,16 +11,14 @@ enum EndpointMonitorStatus implements pulumi.PulumiEnum<String> {
   stopped("Stopped"),
   unmonitored("Unmonitored");
 
-  const EndpointMonitorStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointMonitorStatus fromValue(String value) {
-    for (final item in EndpointMonitorStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointMonitorStatus value: $value');
-  }
+  static EndpointMonitorStatus fromValue(String value) => switch (value) {
+    "CheckingEndpoint" => .checkingEndpoint,
+    "Online" => .online,
+    "Degraded" => .degraded,
+    "Disabled" => .disabled,
+    "Inactive" => .inactive,
+    "Stopped" => .stopped,
+    "Unmonitored" => .unmonitored,
+    _ => throw ArgumentError('Unknown EndpointMonitorStatus value: $value'),
+  };
 }

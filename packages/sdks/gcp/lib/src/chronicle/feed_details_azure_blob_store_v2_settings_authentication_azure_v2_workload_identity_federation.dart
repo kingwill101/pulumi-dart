@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation {
+class const FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation({
   /// OAuth client ID.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Subject ID of the Azure subscription.
-  final pulumi.Input<String> subjectId;
+  required final pulumi.Input<String> subjectId,
+
   /// Tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation].
-  /// [clientId] OAuth client ID.
-  /// [subjectId] Subject ID of the Azure subscription.
-  /// [tenantId] Tenant ID.
-  const FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation({
-    required this.clientId,
-    required this.subjectId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -28,11 +20,11 @@ class FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFe
     };
   }
 
-  factory FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsAzureBlobStoreV2SettingsAuthenticationAzureV2WorkloadIdentityFederation(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      subjectId: pulumi.Input.fromValue(map['subjectId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      subjectId: pulumi.decodeInput(map['subjectId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

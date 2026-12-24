@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase {
+class const GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase({
   /// Whether the knowledge base is deleted
-  final pulumi.Input<bool> isDeleted;
+  required final pulumi.Input<bool> isDeleted,
+
   /// Name of the knowledge base
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Knowledge base UUID
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase].
-  /// [isDeleted] Whether the knowledge base is deleted
-  /// [name] Name of the knowledge base
-  /// [uuid] Knowledge base UUID
-  const GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase({
-    required this.isDeleted,
-    required this.name,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isDeleted': isDeleted,
@@ -28,11 +20,11 @@ class GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase {
     };
   }
 
-  factory GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentVersionsAgentVersionAttachedKnowledgeBase(
-      isDeleted: pulumi.Input.fromValue(map['isDeleted'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isDeleted: pulumi.decodeInput(map['isDeleted'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

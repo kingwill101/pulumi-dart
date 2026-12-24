@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the hardware settings for the Azure Large Instance.
-class HardwareProfile {
+class const HardwareProfile({
   /// Specifies the Azure Large Instance SKU.
-  final pulumi.Input<dynamic>? azureLargeInstanceSize;
+  final pulumi.Input<dynamic>? azureLargeInstanceSize,
+
   /// Name of the hardware type (vendor and/or their product name)
-  final pulumi.Input<dynamic>? hardwareType;
-
-  /// Creates a new [HardwareProfile].
-  /// [azureLargeInstanceSize] Specifies the Azure Large Instance SKU.
-  /// [hardwareType] Name of the hardware type (vendor and/or their product name)
-  const HardwareProfile({
-    this.azureLargeInstanceSize,
-    this.hardwareType,
-  });
-
+  final pulumi.Input<dynamic>? hardwareType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureLargeInstanceSize': ?azureLargeInstanceSize,
@@ -24,10 +17,16 @@ class HardwareProfile {
     };
   }
 
-  factory HardwareProfile.fromMap(Map<String, dynamic> map) {
-    return HardwareProfile(
-      azureLargeInstanceSize: (() { final guardedValue = map['azureLargeInstanceSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      hardwareType: (() { final guardedValue = map['hardwareType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureLargeInstanceSize: pulumi.decodeOptionalInput(
+        map['azureLargeInstanceSize'],
+        (value) => value,
+      ),
+      hardwareType: pulumi.decodeOptionalInput(
+        map['hardwareType'],
+        (value) => value,
+      ),
     );
   }
 }

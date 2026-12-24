@@ -6,50 +6,36 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustCwsTenantStructureNodes.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_cws_tenant_structure_nodes_get_zero_trust_cws_tenant_structure_nodes_args_doc}
-class GetZeroTrustCwsTenantStructureNodesArgs {
+class const GetZeroTrustCwsTenantStructureNodesArgs({
   /// Cloudflare account ID (32-character hexadecimal string)
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Sort direction (default: asc)
   /// Available values: "asc", "desc".
-  final pulumi.Input<String?>? direction;
+  final pulumi.Input<String?>? direction,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Filter by node name (case-insensitive substring match)
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Filter by exact cloud-native identifier
-  final pulumi.Input<String?>? nativeId;
+  final pulumi.Input<String?>? nativeId,
+
   /// Filter by exact node kind
-  final pulumi.Input<String?>? nodeKind;
+  final pulumi.Input<String?>? nodeKind,
+
   /// Field to order results by (default: created*at)
   /// Available values: "name", "created*at", "updatedAt".
-  final pulumi.Input<String?>? order;
+  final pulumi.Input<String?>? order,
+
   /// Filter by exact parent native ID
-  final pulumi.Input<String?>? parent;
+  final pulumi.Input<String?>? parent,
+
   /// ID of the parent tenant structure
-  final pulumi.Input<String> structureId;
-
-  /// Creates a new [GetZeroTrustCwsTenantStructureNodesArgs].
-  /// [accountId] Cloudflare account ID (32-character hexadecimal string)
-  /// [direction] Sort direction (default: asc)
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [name] Filter by node name (case-insensitive substring match)
-  /// [nativeId] Filter by exact cloud-native identifier
-  /// [nodeKind] Filter by exact node kind
-  /// [order] Field to order results by (default: created*at)
-  /// [parent] Filter by exact parent native ID
-  /// [structureId] ID of the parent tenant structure
-  const GetZeroTrustCwsTenantStructureNodesArgs({
-    required this.accountId,
-    this.direction,
-    this.maxItems,
-    this.name,
-    this.nativeId,
-    this.nodeKind,
-    this.order,
-    this.parent,
-    required this.structureId,
-  });
-
+  required final pulumi.Input<String> structureId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -64,17 +50,26 @@ class GetZeroTrustCwsTenantStructureNodesArgs {
     };
   }
 
-  factory GetZeroTrustCwsTenantStructureNodesArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsTenantStructureNodesArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nativeId: (() { final guardedValue = map['nativeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodeKind: (() { final guardedValue = map['nodeKind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      order: (() { final guardedValue = map['order']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      structureId: pulumi.Input.fromValue(map['structureId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nativeId: pulumi.decodeOptionalInput(
+        map['nativeId'],
+        pulumi.decodeString,
+      ),
+      nodeKind: pulumi.decodeOptionalInput(
+        map['nodeKind'],
+        pulumi.decodeString,
+      ),
+      order: pulumi.decodeOptionalInput(map['order'], pulumi.decodeString),
+      parent: pulumi.decodeOptionalInput(map['parent'], pulumi.decodeString),
+      structureId: pulumi.decodeInput(map['structureId'], pulumi.decodeString),
     );
   }
 }

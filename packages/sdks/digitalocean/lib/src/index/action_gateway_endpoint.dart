@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_gateway_endpoint_args.dart';
 import 'action_gateway_endpoint_insights.dart';
 import 'action_gateway_endpoint_state.dart';
@@ -353,18 +354,25 @@ import 'action_gateway_endpoint_version.dart';
 class ActionGatewayEndpoint extends pulumi.CustomResource {
   /// When the endpoint was created.
   late final pulumi.Output<String> createdAt;
+
   /// Insights consent, which applies to every version of the endpoint. See Insights below.
   late final pulumi.Output<ActionGatewayEndpointInsights> insights;
+
   /// Whether this is the default endpoint that a generic `/mcp` request resolves to for your user.
   late final pulumi.Output<bool> isDefault;
+
   /// The MCP URL that follows the endpoint's current head version. Its host can change when a new head version moves the endpoint to a VPC in another region, so do not treat it as a stable hostname.
   late final pulumi.Output<String> mcpUrl;
+
   /// The name of the endpoint, unique among your team's active endpoints. It must contain 1 to 64 characters from `[A-Za-z0-9._-]`. Changing the name renames the endpoint in place.
   late final pulumi.Output<String> name;
+
   /// When the endpoint was last modified.
   late final pulumi.Output<String> updatedAt;
+
   /// The version the configuration describes. See Version below. Changing it publishes a new head version.
   late final pulumi.Output<ActionGatewayEndpointVersion> version;
+
   /// The MCP URL pinned to the current head version. It is stable only while Terraform owns the head.
   late final pulumi.Output<String> versionMcpUrl;
 
@@ -377,18 +385,30 @@ class ActionGatewayEndpoint extends pulumi.CustomResource {
     ActionGatewayEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayEndpoint:ActionGatewayEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/actionGatewayEndpoint:ActionGatewayEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    insights = registerOutput<ActionGatewayEndpointInsights>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<ActionGatewayEndpointInsights>(
+      'insights',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointInsights.fromMap,
+      ),
+    );
     isDefault = registerOutput<bool>('isDefault');
     mcpUrl = registerOutput<String>('mcpUrl');
     this.name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
-    version = registerOutput<ActionGatewayEndpointVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<ActionGatewayEndpointVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointVersion.fromMap,
+      ),
+    );
     versionMcpUrl = registerOutput<String>('versionMcpUrl');
   }
 
@@ -411,18 +431,30 @@ class ActionGatewayEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayEndpoint:ActionGatewayEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/actionGatewayEndpoint:ActionGatewayEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    insights = registerOutput<ActionGatewayEndpointInsights>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<ActionGatewayEndpointInsights>(
+      'insights',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointInsights.fromMap,
+      ),
+    );
     isDefault = registerOutput<bool>('isDefault');
     mcpUrl = registerOutput<String>('mcpUrl');
     this.name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
-    version = registerOutput<ActionGatewayEndpointVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<ActionGatewayEndpointVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointVersion.fromMap,
+      ),
+    );
     versionMcpUrl = registerOutput<String>('versionMcpUrl');
   }
 
@@ -436,12 +468,24 @@ class ActionGatewayEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    insights = registerOutput<ActionGatewayEndpointInsights>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<ActionGatewayEndpointInsights>(
+      'insights',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointInsights.fromMap,
+      ),
+    );
     isDefault = registerOutput<bool>('isDefault');
     mcpUrl = registerOutput<String>('mcpUrl');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
-    version = registerOutput<ActionGatewayEndpointVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayEndpointVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<ActionGatewayEndpointVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActionGatewayEndpointVersion.fromMap,
+      ),
+    );
     versionMcpUrl = registerOutput<String>('versionMcpUrl');
   }
 }

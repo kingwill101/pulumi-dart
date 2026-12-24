@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The encryption options for the Cloud Composer environment and its dependencies.Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
-class EncryptionConfigResponse {
+class const EncryptionConfigResponse({
   /// Optional. Customer-managed Encryption Key available through Google's Key Management Service. Cannot be updated. If not specified, Google-managed key will be used.
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [EncryptionConfigResponse].
-  /// [kmsKeyName] Optional. Customer-managed Encryption Key available through Google's Key Management Service. Cannot be updated. If not specified, Google-managed key will be used.
-  const EncryptionConfigResponse({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory EncryptionConfigResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionConfigResponse(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

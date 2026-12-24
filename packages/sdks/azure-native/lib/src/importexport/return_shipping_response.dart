@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the return carrier and customer's account with the carrier.
-class ReturnShippingResponse {
+class const ReturnShippingResponse({
   /// The customer's account number with the carrier.
-  final pulumi.Input<String> carrierAccountNumber;
+  required final pulumi.Input<String> carrierAccountNumber,
+
   /// The carrier's name.
-  final pulumi.Input<String> carrierName;
-
-  /// Creates a new [ReturnShippingResponse].
-  /// [carrierAccountNumber] The customer's account number with the carrier.
-  /// [carrierName] The carrier's name.
-  const ReturnShippingResponse({
-    required this.carrierAccountNumber,
-    required this.carrierName,
-  });
-
+  required final pulumi.Input<String> carrierName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'carrierAccountNumber': carrierAccountNumber,
@@ -24,10 +17,13 @@ class ReturnShippingResponse {
     };
   }
 
-  factory ReturnShippingResponse.fromMap(Map<String, dynamic> map) {
-    return ReturnShippingResponse(
-      carrierAccountNumber: pulumi.Input.fromValue(map['carrierAccountNumber'] as String),
-      carrierName: pulumi.Input.fromValue(map['carrierName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      carrierAccountNumber: pulumi.decodeInput(
+        map['carrierAccountNumber'],
+        pulumi.decodeString,
+      ),
+      carrierName: pulumi.decodeInput(map['carrierName'], pulumi.decodeString),
     );
   }
 }

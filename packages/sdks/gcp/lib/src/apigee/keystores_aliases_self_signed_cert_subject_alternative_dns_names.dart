@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames {
+class const KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames({
   /// Subject Alternative Name
-  final pulumi.Input<String?>? subjectAlternativeName;
-
-  /// Creates a new [KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames].
-  /// [subjectAlternativeName] Subject Alternative Name
-  const KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames({
-    this.subjectAlternativeName,
-  });
-
+  final pulumi.Input<String?>? subjectAlternativeName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subjectAlternativeName': ?subjectAlternativeName,
-    };
+    return <String, dynamic>{'subjectAlternativeName': ?subjectAlternativeName};
   }
 
-  factory KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames.fromMap(Map<String, dynamic> map) {
-    return KeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames(
-      subjectAlternativeName: (() { final guardedValue = map['subjectAlternativeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subjectAlternativeName: pulumi.decodeOptionalInput(
+        map['subjectAlternativeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

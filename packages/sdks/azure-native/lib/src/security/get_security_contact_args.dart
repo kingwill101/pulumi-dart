@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityContact.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_security_contact_args_doc}
-class GetSecurityContactArgs {
+class const GetSecurityContactArgs({
   /// Name of the security contact object
-  final pulumi.Input<String> securityContactName;
-
-  /// Creates a new [GetSecurityContactArgs].
-  /// [securityContactName] Name of the security contact object
-  const GetSecurityContactArgs({
-    required this.securityContactName,
-  });
-
+  required final pulumi.Input<String> securityContactName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'securityContactName': securityContactName,
-    };
+    return <String, dynamic>{'securityContactName': securityContactName};
   }
 
-  factory GetSecurityContactArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityContactArgs(
-      securityContactName: pulumi.Input.fromValue(map['securityContactName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityContactName: pulumi.decodeInput(
+        map['securityContactName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

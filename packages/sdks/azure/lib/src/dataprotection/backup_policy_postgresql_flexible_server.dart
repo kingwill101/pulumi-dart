@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_policy_postgresql_flexible_server_args.dart';
 import 'backup_policy_postgresql_flexible_server_default_retention_rule.dart';
 import 'backup_policy_postgresql_flexible_server_retention_rule.dart';
@@ -648,14 +649,25 @@ import 'backup_policy_postgresql_flexible_server_state.dart';
 class BackupPolicyPostgresqlFlexibleServer extends pulumi.CustomResource {
   /// Specifies a list of repeating time interval. It supports weekly back. It should follow `ISO 8601` repeating time interval format. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>> backupRepeatingTimeIntervals;
+
   /// A `defaultRetentionRule` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule> defaultRetentionRule;
+  late final pulumi.Output<
+    BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule
+  >
+  defaultRetentionRule;
+
   /// Specifies the name of the Backup Policy for the PostgreSQL Flexible Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `retentionRule` blocks as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?> retentionRules;
+  late final pulumi.Output<
+    List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?
+  >
+  retentionRules;
+
   /// Specifies the Time Zone which should be used by the backup schedule. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> timeZone;
+
   /// The ID of the Backup Vault where the Backup Policy PostgreSQL Flexible Server should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> vaultId;
 
@@ -668,15 +680,42 @@ class BackupPolicyPostgresqlFlexibleServer extends pulumi.CustomResource {
     BackupPolicyPostgresqlFlexibleServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultRetentionRule = registerOutput<BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule>('defaultRetentionRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backupRepeatingTimeIntervals = registerOutput<List<String>>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultRetentionRule =
+        registerOutput<
+          BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule
+        >(
+          'defaultRetentionRule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    retentionRules = registerOutput<List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyPostgresqlFlexibleServerRetentionRule>(guardedValue, (value) => BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    retentionRules =
+        registerOutput<
+          List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?
+        >(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
     vaultId = registerOutput<String>('vaultId');
   }
@@ -700,15 +739,42 @@ class BackupPolicyPostgresqlFlexibleServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultRetentionRule = registerOutput<BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule>('defaultRetentionRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backupRepeatingTimeIntervals = registerOutput<List<String>>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultRetentionRule =
+        registerOutput<
+          BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule
+        >(
+          'defaultRetentionRule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    retentionRules = registerOutput<List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyPostgresqlFlexibleServerRetentionRule>(guardedValue, (value) => BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    retentionRules =
+        registerOutput<
+          List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?
+        >(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
     vaultId = registerOutput<String>('vaultId');
   }
@@ -722,10 +788,37 @@ class BackupPolicyPostgresqlFlexibleServer extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultRetentionRule = registerOutput<BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule>('defaultRetentionRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    retentionRules = registerOutput<List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyPostgresqlFlexibleServerRetentionRule>(guardedValue, (value) => BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    backupRepeatingTimeIntervals = registerOutput<List<String>>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultRetentionRule =
+        registerOutput<
+          BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule
+        >(
+          'defaultRetentionRule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BackupPolicyPostgresqlFlexibleServerDefaultRetentionRule.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    retentionRules =
+        registerOutput<
+          List<BackupPolicyPostgresqlFlexibleServerRetentionRule>?
+        >(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyPostgresqlFlexibleServerRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
     vaultId = registerOutput<String>('vaultId');
   }

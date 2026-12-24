@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku.dart';
 
 /// {@template pulumi_synapse_sql_pool_args_doc}
@@ -10,6 +11,7 @@ import 'sku.dart';
 class SqlPoolArgs {
   /// Collation mode
   final pulumi.Input<String?>? collation;
+
   /// Specifies the mode of sql pool creation.
   ///
   /// Default: regular sql pool creation.
@@ -20,30 +22,43 @@ class SqlPoolArgs {
   ///
   /// Restore: Creates a sql pool by restoring a backup of a deleted sql  pool. SourceDatabaseId should be the sql pool's original resource ID. SourceDatabaseId and sourceDatabaseDeletionDate must be specified.
   final pulumi.Input<dynamic>? createMode;
+
   /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
+
   /// Maximum size in bytes
   final pulumi.Input<double?>? maxSizeBytes;
+
   /// Resource state
   final pulumi.Input<String?>? provisioningState;
+
   /// Backup database to restore from
   final pulumi.Input<String?>? recoverableDatabaseId;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Snapshot time to restore
   final pulumi.Input<String?>? restorePointInTime;
+
   /// SQL pool SKU
   final pulumi.Input<Sku?>? sku;
+
   /// Specifies the time that the sql pool was deleted
   final pulumi.Input<String?>? sourceDatabaseDeletionDate;
+
   /// Source database to create from
   final pulumi.Input<String?>? sourceDatabaseId;
+
   /// SQL pool name
   final pulumi.Input<String?>? sqlPoolName;
+
   /// The storage account type used to store backups for this sql pool.
   final pulumi.Input<dynamic>? storageAccountType;
+
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// The name of the workspace.
   final pulumi.Input<String> workspaceName;
 
@@ -63,7 +78,7 @@ class SqlPoolArgs {
   /// [storageAccountType] The storage account type used to store backups for this sql pool.
   /// [tags] Resource tags.
   /// [workspaceName] The name of the workspace.
-  SqlPoolArgs({
+  new({
     pulumi.Input<String?>? collation,
     this.createMode,
     this.location,
@@ -79,7 +94,8 @@ class SqlPoolArgs {
     pulumi.Input<dynamic>? storageAccountType,
     this.tags,
     required this.workspaceName,
-  }) : collation = collation ?? pulumi.Input.fromValue(''), storageAccountType = storageAccountType ?? pulumi.Input.fromValue('GRS');
+  }) : collation = collation ?? pulumi.Input.fromValue(''),
+       storageAccountType = storageAccountType ?? pulumi.Input.fromValue('GRS');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -91,7 +107,10 @@ class SqlPoolArgs {
       'recoverableDatabaseId': ?recoverableDatabaseId,
       'resourceGroupName': resourceGroupName,
       'restorePointInTime': ?restorePointInTime,
-      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'sourceDatabaseDeletionDate': ?sourceDatabaseDeletionDate,
       'sourceDatabaseId': ?sourceDatabaseId,
       'sqlPoolName': ?sqlPoolName,
@@ -101,23 +120,65 @@ class SqlPoolArgs {
     };
   }
 
-  factory SqlPoolArgs.fromMap(Map<String, dynamic> map) {
-    return SqlPoolArgs(
-      collation: (() { final guardedValue = map['collation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createMode: (() { final guardedValue = map['createMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxSizeBytes: (() { final guardedValue = map['maxSizeBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoverableDatabaseId: (() { final guardedValue = map['recoverableDatabaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      restorePointInTime: (() { final guardedValue = map['restorePointInTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Sku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sourceDatabaseDeletionDate: (() { final guardedValue = map['sourceDatabaseDeletionDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceDatabaseId: (() { final guardedValue = map['sourceDatabaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlPoolName: (() { final guardedValue = map['sqlPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountType: (() { final guardedValue = map['storageAccountType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collation: pulumi.decodeOptionalInput(
+        map['collation'],
+        pulumi.decodeString,
+      ),
+      createMode: pulumi.decodeOptionalInput(
+        map['createMode'],
+        (value) => value,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      maxSizeBytes: pulumi.decodeOptionalInput(
+        map['maxSizeBytes'],
+        pulumi.decodeNumber,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      recoverableDatabaseId: pulumi.decodeOptionalInput(
+        map['recoverableDatabaseId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      restorePointInTime: pulumi.decodeOptionalInput(
+        map['restorePointInTime'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalObjectInput(map['sku'], Sku.fromMap),
+      sourceDatabaseDeletionDate: pulumi.decodeOptionalInput(
+        map['sourceDatabaseDeletionDate'],
+        pulumi.decodeString,
+      ),
+      sourceDatabaseId: pulumi.decodeOptionalInput(
+        map['sourceDatabaseId'],
+        pulumi.decodeString,
+      ),
+      sqlPoolName: pulumi.decodeOptionalInput(
+        map['sqlPoolName'],
+        pulumi.decodeString,
+      ),
+      storageAccountType: pulumi.decodeOptionalInput(
+        map['storageAccountType'],
+        (value) => value,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

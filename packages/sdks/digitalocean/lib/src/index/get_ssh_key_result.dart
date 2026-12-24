@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSshKey.
-class GetSshKeyResult {
+class const GetSshKeyResult({
   /// The fingerprint of the public key of the ssh key.
-  final String? fingerprint;
+  final String? fingerprint,
+
   /// The ID of the ssh key.
-  final int? id;
-  final String? name;
+  final int? id,
+  final String? name,
+
   /// The public key of the ssh key.
-  final String? publicKey;
-
-  /// Creates a new [GetSshKeyResult].
-  /// [fingerprint] The fingerprint of the public key of the ssh key.
-  /// [id] The ID of the ssh key.
-  /// [name] Optional.
-  /// [publicKey] The public key of the ssh key.
-  const GetSshKeyResult({
-    this.fingerprint,
-    this.id,
-    this.name,
-    this.publicKey,
-  });
-
+  final String? publicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fingerprint': ?fingerprint,
@@ -32,12 +23,15 @@ class GetSshKeyResult {
     };
   }
 
-  factory GetSshKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetSshKeyResult(
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fingerprint: pulumi.decodeOptional(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicKey: pulumi.decodeOptional(map['publicKey'], pulumi.decodeString),
     );
   }
 }

@@ -2,32 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CaPoolPublishingOptions {
+class const CaPoolPublishingOptions({
   /// Specifies the encoding format of each CertificateAuthority's CA
   /// certificate and CRLs. If this is omitted, CA certificates and CRLs
   /// will be published in PEM.
   /// Possible values are: `PEM`, `DER`.
-  final pulumi.Input<String?>? encodingFormat;
+  final pulumi.Input<String?>? encodingFormat,
+
   /// When true, publishes each CertificateAuthority's CA certificate and includes its URL in the "Authority Information Access"
   /// X.509 extension in all issued Certificates. If this is false, the CA certificate will not be published and the corresponding
   /// X.509 extension will not be written in issued certificates.
-  final pulumi.Input<bool> publishCaCert;
+  required final pulumi.Input<bool> publishCaCert,
+
   /// When true, publishes each CertificateAuthority's CRL and includes its URL in the "CRL Distribution Points" X.509 extension
   /// in all issued Certificates. If this is false, CRLs will not be published and the corresponding X.509 extension will not
   /// be written in issued certificates. CRLs will expire 7 days from their creation. However, we will rebuild daily. CRLs are
   /// also rebuilt shortly after a certificate is revoked.
-  final pulumi.Input<bool> publishCrl;
-
-  /// Creates a new [CaPoolPublishingOptions].
-  /// [encodingFormat] Specifies the encoding format of each CertificateAuthority's CA
-  /// [publishCaCert] When true, publishes each CertificateAuthority's CA certificate and includes its URL in the "Authority Information Access"
-  /// [publishCrl] When true, publishes each CertificateAuthority's CRL and includes its URL in the "CRL Distribution Points" X.509 extension
-  const CaPoolPublishingOptions({
-    this.encodingFormat,
-    required this.publishCaCert,
-    required this.publishCrl,
-  });
-
+  required final pulumi.Input<bool> publishCrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encodingFormat': ?encodingFormat,
@@ -36,11 +28,17 @@ class CaPoolPublishingOptions {
     };
   }
 
-  factory CaPoolPublishingOptions.fromMap(Map<String, dynamic> map) {
-    return CaPoolPublishingOptions(
-      encodingFormat: (() { final guardedValue = map['encodingFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publishCaCert: pulumi.Input.fromValue(map['publishCaCert'] as bool),
-      publishCrl: pulumi.Input.fromValue(map['publishCrl'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encodingFormat: pulumi.decodeOptionalInput(
+        map['encodingFormat'],
+        pulumi.decodeString,
+      ),
+      publishCaCert: pulumi.decodeInput(
+        map['publishCaCert'],
+        pulumi.decodeBool,
+      ),
+      publishCrl: pulumi.decodeInput(map['publishCrl'], pulumi.decodeBool),
     );
   }
 }

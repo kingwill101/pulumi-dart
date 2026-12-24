@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentSampleUtterance {
+class const V2modelsIntentSampleUtterance({
   /// Sample utterance that Amazon Lex uses to build its machine-learning model to recognize intents.
-  final pulumi.Input<String> utterance;
-
-  /// Creates a new [V2modelsIntentSampleUtterance].
-  /// [utterance] Sample utterance that Amazon Lex uses to build its machine-learning model to recognize intents.
-  const V2modelsIntentSampleUtterance({
-    required this.utterance,
-  });
-
+  required final pulumi.Input<String> utterance,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'utterance': utterance,
-    };
+    return <String, dynamic>{'utterance': utterance};
   }
 
-  factory V2modelsIntentSampleUtterance.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentSampleUtterance(
-      utterance: pulumi.Input.fromValue(map['utterance'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      utterance: pulumi.decodeInput(map['utterance'], pulumi.decodeString),
     );
   }
 }

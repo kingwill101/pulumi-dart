@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentSafeguard.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_deployment_safeguard_args_doc}
-class GetDeploymentSafeguardArgs {
+class const GetDeploymentSafeguardArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetDeploymentSafeguardArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetDeploymentSafeguardArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetDeploymentSafeguardArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentSafeguardArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCassandraResourceCassandraView.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_view_args_doc}
-class GetCassandraResourceCassandraViewArgs {
+class const GetCassandraResourceCassandraViewArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB keyspace name.
-  final pulumi.Input<String> keyspaceName;
+  required final pulumi.Input<String> keyspaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Cosmos DB view name.
-  final pulumi.Input<String> viewName;
-
-  /// Creates a new [GetCassandraResourceCassandraViewArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [keyspaceName] Cosmos DB keyspace name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [viewName] Cosmos DB view name.
-  const GetCassandraResourceCassandraViewArgs({
-    required this.accountName,
-    required this.keyspaceName,
-    required this.resourceGroupName,
-    required this.viewName,
-  });
-
+  required final pulumi.Input<String> viewName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetCassandraResourceCassandraViewArgs {
     };
   }
 
-  factory GetCassandraResourceCassandraViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetCassandraResourceCassandraViewArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      keyspaceName: pulumi.Input.fromValue(map['keyspaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      viewName: pulumi.Input.fromValue(map['viewName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      keyspaceName: pulumi.decodeInput(
+        map['keyspaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      viewName: pulumi.decodeInput(map['viewName'], pulumi.decodeString),
     );
   }
 }

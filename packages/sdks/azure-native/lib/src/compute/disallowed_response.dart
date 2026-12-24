@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the disallowed disk types.
-class DisallowedResponse {
+class const DisallowedResponse({
   /// A list of disk types.
-  final pulumi.Input<List<String>?>? diskTypes;
-
-  /// Creates a new [DisallowedResponse].
-  /// [diskTypes] A list of disk types.
-  const DisallowedResponse({
-    this.diskTypes,
-  });
-
+  final pulumi.Input<List<String>?>? diskTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'diskTypes': ?diskTypes,
-    };
+    return <String, dynamic>{'diskTypes': ?diskTypes};
   }
 
-  factory DisallowedResponse.fromMap(Map<String, dynamic> map) {
-    return DisallowedResponse(
-      diskTypes: (() { final guardedValue = map['diskTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskTypes: pulumi.decodeOptionalInput(
+        map['diskTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

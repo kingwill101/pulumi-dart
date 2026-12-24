@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeReplicationHybridReplicationUserCommand {
+class const VolumeReplicationHybridReplicationUserCommand({
   /// (Output)
   /// List of commands to be executed by the customer.
-  final pulumi.Input<List<String>?>? commands;
-
-  /// Creates a new [VolumeReplicationHybridReplicationUserCommand].
-  /// [commands] (Output)
-  const VolumeReplicationHybridReplicationUserCommand({
-    this.commands,
-  });
-
+  final pulumi.Input<List<String>?>? commands,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'commands': ?commands,
-    };
+    return <String, dynamic>{'commands': ?commands};
   }
 
-  factory VolumeReplicationHybridReplicationUserCommand.fromMap(Map<String, dynamic> map) {
-    return VolumeReplicationHybridReplicationUserCommand(
-      commands: (() { final guardedValue = map['commands']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commands: pulumi.decodeOptionalInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

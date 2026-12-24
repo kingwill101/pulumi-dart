@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the affinity, set this to Cookie to enable session affinity.
-enum SessionAffinity implements pulumi.PulumiEnum<String> {
+enum SessionAffinity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCookie("Cookie"),
   valueNone("None");
 
-  const SessionAffinity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SessionAffinity fromValue(String value) {
-    for (final item in SessionAffinity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SessionAffinity value: $value');
-  }
+  static SessionAffinity fromValue(String value) => switch (value) {
+    "Cookie" => .valueCookie,
+    "None" => .valueNone,
+    _ => throw ArgumentError('Unknown SessionAffinity value: $value'),
+  };
 }

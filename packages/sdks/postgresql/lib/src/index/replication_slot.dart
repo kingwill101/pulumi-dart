@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_slot_args.dart';
 import 'replication_slot_state.dart';
 
@@ -121,8 +122,10 @@ import 'replication_slot_state.dart';
 class ReplicationSlot extends pulumi.CustomResource {
   /// Which database to create the replication slot on. Defaults to provider database.
   late final pulumi.Output<String> database;
+
   /// The name of the replication slot.
   late final pulumi.Output<String> name;
+
   /// Sets the output plugin.
   late final pulumi.Output<String> plugin;
 
@@ -135,11 +138,11 @@ class ReplicationSlot extends pulumi.CustomResource {
     ReplicationSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/replicationSlot:ReplicationSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-        ) {
+         'postgresql:index/replicationSlot:ReplicationSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+       ) {
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
     plugin = registerOutput<String>('plugin');
@@ -164,11 +167,11 @@ class ReplicationSlot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/replicationSlot:ReplicationSlot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'postgresql:index/replicationSlot:ReplicationSlot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
     plugin = registerOutput<String>('plugin');
@@ -184,7 +187,7 @@ class ReplicationSlot extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     database = registerOutput<String>('database');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     plugin = registerOutput<String>('plugin');
   }
 }

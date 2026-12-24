@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerGlbSettingCdn {
+class const GetLoadBalancerGlbSettingCdn({
   /// cache enable flag
-  final pulumi.Input<bool> isEnabled;
-
-  /// Creates a new [GetLoadBalancerGlbSettingCdn].
-  /// [isEnabled] cache enable flag
-  const GetLoadBalancerGlbSettingCdn({
-    required this.isEnabled,
-  });
-
+  required final pulumi.Input<bool> isEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isEnabled': isEnabled,
-    };
+    return <String, dynamic>{'isEnabled': isEnabled};
   }
 
-  factory GetLoadBalancerGlbSettingCdn.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerGlbSettingCdn(
-      isEnabled: pulumi.Input.fromValue(map['isEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isEnabled: pulumi.decodeInput(map['isEnabled'], pulumi.decodeBool),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamKinesisConfiguration {
+class const StreamKinesisConfiguration({
   /// Whether to allow QLDB to publish multiple data records in a single Kinesis Data Streams record, increasing the number of records sent per API call. Default: `true`.
-  final pulumi.Input<bool?>? aggregationEnabled;
+  final pulumi.Input<bool?>? aggregationEnabled,
+
   /// ARN of the Kinesis Data Streams resource.
-  final pulumi.Input<String> streamArn;
-
-  /// Creates a new [StreamKinesisConfiguration].
-  /// [aggregationEnabled] Whether to allow QLDB to publish multiple data records in a single Kinesis Data Streams record, increasing the number of records sent per API call. Default: `true`.
-  /// [streamArn] ARN of the Kinesis Data Streams resource.
-  const StreamKinesisConfiguration({
-    this.aggregationEnabled,
-    required this.streamArn,
-  });
-
+  required final pulumi.Input<String> streamArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aggregationEnabled': ?aggregationEnabled,
@@ -23,10 +16,13 @@ class StreamKinesisConfiguration {
     };
   }
 
-  factory StreamKinesisConfiguration.fromMap(Map<String, dynamic> map) {
-    return StreamKinesisConfiguration(
-      aggregationEnabled: (() { final guardedValue = map['aggregationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      streamArn: pulumi.Input.fromValue(map['streamArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregationEnabled: pulumi.decodeOptionalInput(
+        map['aggregationEnabled'],
+        pulumi.decodeBool,
+      ),
+      streamArn: pulumi.decodeInput(map['streamArn'], pulumi.decodeString),
     );
   }
 }

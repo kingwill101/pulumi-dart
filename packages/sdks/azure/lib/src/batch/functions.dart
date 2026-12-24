@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_application_args.dart';
@@ -159,11 +160,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:batch/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:batch/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Batch Application instance.
@@ -324,11 +327,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:batch/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:batch/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing certificate in a Batch Account.
@@ -491,11 +496,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:batch/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:batch/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Batch pool
@@ -642,9 +649,11 @@ pulumi.Output<GetPoolResult> getPoolOutput(
   GetPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:batch/getPool:getPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:batch/getPool:getPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoolResult.fromMap);
 }

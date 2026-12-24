@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'restore_point_args.dart';
 import 'restore_point_state.dart';
 
@@ -645,10 +646,13 @@ import 'restore_point_state.dart';
 class RestorePoint extends pulumi.CustomResource {
   /// Whether the Consistency Mode of the Virtual Machine Restore Point is set to `CrashConsistent`. Defaults to `false`. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> crashConsistencyModeEnabled;
+
   /// A list of disks that will be excluded from the Virtual Machine Restore Point. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> excludedDisks;
+
   /// Specifies the name of the Virtual Machine Restore Point. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the Virtual Machine Restore Point Collection the Virtual Machine Restore Point will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineRestorePointCollectionId;
 
@@ -661,15 +665,25 @@ class RestorePoint extends pulumi.CustomResource {
     RestorePointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/restorePoint:RestorePoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    crashConsistencyModeEnabled = registerOutput<bool?>('crashConsistencyModeEnabled');
-    excludedDisks = registerOutput<List<String>?>('excludedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:compute/restorePoint:RestorePoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    crashConsistencyModeEnabled = registerOutput<bool?>(
+      'crashConsistencyModeEnabled',
+    );
+    excludedDisks = registerOutput<List<String>?>(
+      'excludedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    virtualMachineRestorePointCollectionId = registerOutput<String>('virtualMachineRestorePointCollectionId');
+    virtualMachineRestorePointCollectionId = registerOutput<String>(
+      'virtualMachineRestorePointCollectionId',
+    );
   }
 
   /// Gets an existing [RestorePoint] resource's state with the given [name] and [id].
@@ -691,15 +705,25 @@ class RestorePoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/restorePoint:RestorePoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    crashConsistencyModeEnabled = registerOutput<bool?>('crashConsistencyModeEnabled');
-    excludedDisks = registerOutput<List<String>?>('excludedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:compute/restorePoint:RestorePoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    crashConsistencyModeEnabled = registerOutput<bool?>(
+      'crashConsistencyModeEnabled',
+    );
+    excludedDisks = registerOutput<List<String>?>(
+      'excludedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    virtualMachineRestorePointCollectionId = registerOutput<String>('virtualMachineRestorePointCollectionId');
+    virtualMachineRestorePointCollectionId = registerOutput<String>(
+      'virtualMachineRestorePointCollectionId',
+    );
   }
 
   /// Creates a typed reference to an existing [RestorePoint] resource.
@@ -711,9 +735,19 @@ class RestorePoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    crashConsistencyModeEnabled = registerOutput<bool?>('crashConsistencyModeEnabled');
-    excludedDisks = registerOutput<List<String>?>('excludedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    virtualMachineRestorePointCollectionId = registerOutput<String>('virtualMachineRestorePointCollectionId');
+    crashConsistencyModeEnabled = registerOutput<bool?>(
+      'crashConsistencyModeEnabled',
+    );
+    excludedDisks = registerOutput<List<String>?>(
+      'excludedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    virtualMachineRestorePointCollectionId = registerOutput<String>(
+      'virtualMachineRestorePointCollectionId',
+    );
   }
 }

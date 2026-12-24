@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'companion_agent_args.dart';
 import 'companion_agent_ces_tool_spec.dart';
 import 'companion_agent_skill_config.dart';
@@ -980,10 +981,13 @@ class CompanionAgent extends pulumi.CustomResource {
   /// List of CES tool specs that the companion agent can choose from.
   /// Structure is documented below.
   late final pulumi.Output<List<CompanionAgentCesToolSpec>?> cesToolSpecs;
+
   /// The ID to use for the companion agent, which will become the final component of the companion agent's resource name.
   late final pulumi.Output<String> companionAgentId;
+
   /// Creation time of this companion agent.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -991,25 +995,33 @@ class CompanionAgent extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description for the companion agent.
   late final pulumi.Output<String?> description;
+
   /// Display name for the companion agent.
   late final pulumi.Output<String?> displayName;
+
   /// The location of the companion agent.
   late final pulumi.Output<String> location;
+
   /// The unique identifier of the companion agent.
   /// Format: `projects/{project}/locations/{location}/companionAgents/{companion_agent}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// List of skill configs for the companion agent.
   /// At most one skill config of each type (for example, at most one `guidanceSkillConfig`) may be configured.
   /// Structure is documented below.
   late final pulumi.Output<List<CompanionAgentSkillConfig>?> skillConfigs;
+
   /// List of CES toolset specs that the companion agent can choose from.
   /// Structure is documented below.
   late final pulumi.Output<List<CompanionAgentToolsetTool>?> toolsetTools;
+
   /// Update time of this companion agent.
   late final pulumi.Output<String> updateTime;
 
@@ -1022,12 +1034,19 @@ class CompanionAgent extends pulumi.CustomResource {
     CompanionAgentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/companionAgent:CompanionAgent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>('cesToolSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentCesToolSpec>(guardedValue, (value) => CompanionAgentCesToolSpec.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:diagflow/companionAgent:CompanionAgent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>(
+      'cesToolSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentCesToolSpec.fromMap),
+      ),
+    );
     companionAgentId = registerOutput<String>('companionAgentId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1036,8 +1055,22 @@ class CompanionAgent extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>('skillConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentSkillConfig>(guardedValue, (value) => CompanionAgentSkillConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>('toolsetTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentToolsetTool>(guardedValue, (value) => CompanionAgentToolsetTool.fromMap((value as Map).cast<String, dynamic>())); });
+    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>(
+      'skillConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentSkillConfig.fromMap),
+      ),
+    );
+    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>(
+      'toolsetTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentToolsetTool.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1060,12 +1093,19 @@ class CompanionAgent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/companionAgent:CompanionAgent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>('cesToolSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentCesToolSpec>(guardedValue, (value) => CompanionAgentCesToolSpec.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:diagflow/companionAgent:CompanionAgent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>(
+      'cesToolSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentCesToolSpec.fromMap),
+      ),
+    );
     companionAgentId = registerOutput<String>('companionAgentId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1074,8 +1114,22 @@ class CompanionAgent extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>('skillConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentSkillConfig>(guardedValue, (value) => CompanionAgentSkillConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>('toolsetTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentToolsetTool>(guardedValue, (value) => CompanionAgentToolsetTool.fromMap((value as Map).cast<String, dynamic>())); });
+    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>(
+      'skillConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentSkillConfig.fromMap),
+      ),
+    );
+    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>(
+      'toolsetTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentToolsetTool.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1088,17 +1142,38 @@ class CompanionAgent extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>('cesToolSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentCesToolSpec>(guardedValue, (value) => CompanionAgentCesToolSpec.fromMap((value as Map).cast<String, dynamic>())); });
+    cesToolSpecs = registerOutput<List<CompanionAgentCesToolSpec>?>(
+      'cesToolSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentCesToolSpec.fromMap),
+      ),
+    );
     companionAgentId = registerOutput<String>('companionAgentId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>('skillConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentSkillConfig>(guardedValue, (value) => CompanionAgentSkillConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>('toolsetTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CompanionAgentToolsetTool>(guardedValue, (value) => CompanionAgentToolsetTool.fromMap((value as Map).cast<String, dynamic>())); });
+    skillConfigs = registerOutput<List<CompanionAgentSkillConfig>?>(
+      'skillConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentSkillConfig.fromMap),
+      ),
+    );
+    toolsetTools = registerOutput<List<CompanionAgentToolsetTool>?>(
+      'toolsetTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CompanionAgentToolsetTool.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

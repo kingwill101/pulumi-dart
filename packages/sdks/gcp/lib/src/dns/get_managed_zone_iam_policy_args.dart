@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedZoneIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dns_get_managed_zone_iam_policy_get_managed_zone_iam_policy_args_doc}
-class GetManagedZoneIamPolicyArgs {
+class const GetManagedZoneIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> managedZone;
+  required final pulumi.Input<String> managedZone,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetManagedZoneIamPolicyArgs].
-  /// [managedZone] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetManagedZoneIamPolicyArgs({
-    required this.managedZone,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedZone': managedZone,
-      'project': ?project,
-    };
+    return <String, dynamic>{'managedZone': managedZone, 'project': ?project};
   }
 
-  factory GetManagedZoneIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedZoneIamPolicyArgs(
-      managedZone: pulumi.Input.fromValue(map['managedZone'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedZone: pulumi.decodeInput(map['managedZone'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

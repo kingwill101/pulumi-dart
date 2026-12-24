@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the policy in case of function's execution failure. If empty, then defaults to ignoring failures (i.e. not retrying them).
-class FailurePolicyResponse {
+class const FailurePolicyResponse({
   /// If specified, then the function will be retried in case of a failure.
-  final pulumi.Input<Map<String, dynamic>> retry;
-
-  /// Creates a new [FailurePolicyResponse].
-  /// [retry] If specified, then the function will be retried in case of a failure.
-  const FailurePolicyResponse({
-    required this.retry,
-  });
-
+  required final pulumi.Input<Map<String, dynamic>> retry,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'retry': retry,
-    };
+    return <String, dynamic>{'retry': retry};
   }
 
-  factory FailurePolicyResponse.fromMap(Map<String, dynamic> map) {
-    return FailurePolicyResponse(
-      retry: pulumi.Input.fromValue((map['retry']! as Map).cast<String, dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retry: pulumi.decodeInput(
+        map['retry'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

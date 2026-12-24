@@ -1,41 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'business_identity.dart';
 import 'edifact_protocol_settings.dart';
 
 /// The Edifact one way agreement.
-class EdifactOneWayAgreement {
+class const EdifactOneWayAgreement({
   /// The EDIFACT protocol settings.
-  final pulumi.Input<EdifactProtocolSettings> protocolSettings;
+  required final pulumi.Input<EdifactProtocolSettings> protocolSettings,
+
   /// The receiver business identity
-  final pulumi.Input<BusinessIdentity> receiverBusinessIdentity;
+  required final pulumi.Input<BusinessIdentity> receiverBusinessIdentity,
+
   /// The sender business identity
-  final pulumi.Input<BusinessIdentity> senderBusinessIdentity;
-
-  /// Creates a new [EdifactOneWayAgreement].
-  /// [protocolSettings] The EDIFACT protocol settings.
-  /// [receiverBusinessIdentity] The receiver business identity
-  /// [senderBusinessIdentity] The sender business identity
-  const EdifactOneWayAgreement({
-    required this.protocolSettings,
-    required this.receiverBusinessIdentity,
-    required this.senderBusinessIdentity,
-  });
-
+  required final pulumi.Input<BusinessIdentity> senderBusinessIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'protocolSettings': pulumi.Input.mapInputValue<EdifactProtocolSettings, Map<String, dynamic>>(protocolSettings, (value) => value.toMap()),
-      'receiverBusinessIdentity': pulumi.Input.mapInputValue<BusinessIdentity, Map<String, dynamic>>(receiverBusinessIdentity, (value) => value.toMap()),
-      'senderBusinessIdentity': pulumi.Input.mapInputValue<BusinessIdentity, Map<String, dynamic>>(senderBusinessIdentity, (value) => value.toMap()),
+      'protocolSettings':
+          pulumi.Input.mapInputValue<
+            EdifactProtocolSettings,
+            Map<String, dynamic>
+          >(protocolSettings, (value) => value.toMap()),
+      'receiverBusinessIdentity':
+          pulumi.Input.mapInputValue<BusinessIdentity, Map<String, dynamic>>(
+            receiverBusinessIdentity,
+            (value) => value.toMap(),
+          ),
+      'senderBusinessIdentity':
+          pulumi.Input.mapInputValue<BusinessIdentity, Map<String, dynamic>>(
+            senderBusinessIdentity,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory EdifactOneWayAgreement.fromMap(Map<String, dynamic> map) {
-    return EdifactOneWayAgreement(
-      protocolSettings: pulumi.Input.fromValue(EdifactProtocolSettings.fromMap((map['protocolSettings']! as Map).cast<String, dynamic>())),
-      receiverBusinessIdentity: pulumi.Input.fromValue(BusinessIdentity.fromMap((map['receiverBusinessIdentity']! as Map).cast<String, dynamic>())),
-      senderBusinessIdentity: pulumi.Input.fromValue(BusinessIdentity.fromMap((map['senderBusinessIdentity']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protocolSettings: pulumi.decodeObjectInput(
+        map['protocolSettings'],
+        EdifactProtocolSettings.fromMap,
+      ),
+      receiverBusinessIdentity: pulumi.decodeObjectInput(
+        map['receiverBusinessIdentity'],
+        BusinessIdentity.fromMap,
+      ),
+      senderBusinessIdentity: pulumi.decodeObjectInput(
+        map['senderBusinessIdentity'],
+        BusinessIdentity.fromMap,
+      ),
     );
   }
 }

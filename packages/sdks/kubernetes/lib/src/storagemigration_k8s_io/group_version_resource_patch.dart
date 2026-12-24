@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The names of the group, the version, and the resource.
-class GroupVersionResourcePatch {
+class const GroupVersionResourcePatch({
   /// The name of the group.
-  final pulumi.Input<String?>? group;
+  final pulumi.Input<String?>? group,
+
   /// The name of the resource.
-  final pulumi.Input<String?>? resource;
+  final pulumi.Input<String?>? resource,
+
   /// The name of the version.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GroupVersionResourcePatch].
-  /// [group] The name of the group.
-  /// [resource] The name of the resource.
-  /// [version] The name of the version.
-  const GroupVersionResourcePatch({
-    this.group,
-    this.resource,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'group': ?group,
@@ -29,11 +21,14 @@ class GroupVersionResourcePatch {
     };
   }
 
-  factory GroupVersionResourcePatch.fromMap(Map<String, dynamic> map) {
-    return GroupVersionResourcePatch(
-      group: (() { final guardedValue = map['group']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeOptionalInput(map['group'], pulumi.decodeString),
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpokeLinkedVpcNetwork {
+class const SpokeLinkedVpcNetwork({
   /// IP ranges encompassing the subnets to be excluded from peering.
-  final pulumi.Input<List<String>?>? excludeExportRanges;
+  final pulumi.Input<List<String>?>? excludeExportRanges,
+
   /// IP ranges allowed to be included from peering.
-  final pulumi.Input<List<String>?>? includeExportRanges;
+  final pulumi.Input<List<String>?>? includeExportRanges,
+
   /// The URI of the VPC network resource.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [SpokeLinkedVpcNetwork].
-  /// [excludeExportRanges] IP ranges encompassing the subnets to be excluded from peering.
-  /// [includeExportRanges] IP ranges allowed to be included from peering.
-  /// [uri] The URI of the VPC network resource.
-  const SpokeLinkedVpcNetwork({
-    this.excludeExportRanges,
-    this.includeExportRanges,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeExportRanges': ?excludeExportRanges,
@@ -28,11 +20,17 @@ class SpokeLinkedVpcNetwork {
     };
   }
 
-  factory SpokeLinkedVpcNetwork.fromMap(Map<String, dynamic> map) {
-    return SpokeLinkedVpcNetwork(
-      excludeExportRanges: (() { final guardedValue = map['excludeExportRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includeExportRanges: (() { final guardedValue = map['includeExportRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeExportRanges: pulumi.decodeOptionalInput(
+        map['excludeExportRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includeExportRanges: pulumi.decodeOptionalInput(
+        map['includeExportRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the app registration for providers that have app ids and app secrets
-class AppRegistration {
+class const AppRegistration({
   /// The App ID of the app used for login.
-  final pulumi.Input<String?>? appId;
+  final pulumi.Input<String?>? appId,
+
   /// The app setting name that contains the app secret.
-  final pulumi.Input<String?>? appSecretSettingName;
-
-  /// Creates a new [AppRegistration].
-  /// [appId] The App ID of the app used for login.
-  /// [appSecretSettingName] The app setting name that contains the app secret.
-  const AppRegistration({
-    this.appId,
-    this.appSecretSettingName,
-  });
-
+  final pulumi.Input<String?>? appSecretSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': ?appId,
@@ -24,10 +17,13 @@ class AppRegistration {
     };
   }
 
-  factory AppRegistration.fromMap(Map<String, dynamic> map) {
-    return AppRegistration(
-      appId: (() { final guardedValue = map['appId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appSecretSettingName: (() { final guardedValue = map['appSecretSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeOptionalInput(map['appId'], pulumi.decodeString),
+      appSecretSettingName: pulumi.decodeOptionalInput(
+        map['appSecretSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

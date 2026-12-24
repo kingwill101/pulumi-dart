@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'peering_attachment_args.dart';
 import 'peering_attachment_options.dart';
 import 'peering_attachment_state.dart';
@@ -267,21 +268,29 @@ import 'peering_attachment_state.dart';
 class PeeringAttachment extends pulumi.CustomResource {
   /// ARN of the attachment.
   late final pulumi.Output<String> arn;
+
   /// Block describing whether dynamic routing is enabled or disabled for the transit gateway peering request. If not configured, the value is populated from the API. See options below for more details!
   late final pulumi.Output<PeeringAttachmentOptions> options;
+
   /// Account ID of EC2 Transit Gateway to peer with. Defaults to the account ID the AWS provider is currently connected to.
   late final pulumi.Output<String> peerAccountId;
+
   /// Region of EC2 Transit Gateway to peer with.
   late final pulumi.Output<String> peerRegion;
+
   /// Identifier of EC2 Transit Gateway to peer with.
   late final pulumi.Output<String> peerTransitGatewayId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<String> state;
+
   /// Key-value tags for the EC2 Transit Gateway Peering Attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Identifier of EC2 Transit Gateway.
   late final pulumi.Output<String> transitGatewayId;
 
@@ -294,20 +303,36 @@ class PeeringAttachment extends pulumi.CustomResource {
     PeeringAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/peeringAttachment:PeeringAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2transitgateway/peeringAttachment:PeeringAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    this.options = registerOutput<PeeringAttachmentOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringAttachmentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<PeeringAttachmentOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PeeringAttachmentOptions.fromMap),
+    );
     peerAccountId = registerOutput<String>('peerAccountId');
     peerRegion = registerOutput<String>('peerRegion');
     peerTransitGatewayId = registerOutput<String>('peerTransitGatewayId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
   }
 
@@ -330,20 +355,36 @@ class PeeringAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/peeringAttachment:PeeringAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2transitgateway/peeringAttachment:PeeringAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    this.options = registerOutput<PeeringAttachmentOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringAttachmentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<PeeringAttachmentOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PeeringAttachmentOptions.fromMap),
+    );
     peerAccountId = registerOutput<String>('peerAccountId');
     peerRegion = registerOutput<String>('peerRegion');
     peerTransitGatewayId = registerOutput<String>('peerTransitGatewayId');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
   }
 
@@ -357,14 +398,30 @@ class PeeringAttachment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.options = registerOutput<PeeringAttachmentOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringAttachmentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    options = registerOutput<PeeringAttachmentOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PeeringAttachmentOptions.fromMap),
+    );
     peerAccountId = registerOutput<String>('peerAccountId');
     peerRegion = registerOutput<String>('peerRegion');
     peerTransitGatewayId = registerOutput<String>('peerTransitGatewayId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
   }
 }

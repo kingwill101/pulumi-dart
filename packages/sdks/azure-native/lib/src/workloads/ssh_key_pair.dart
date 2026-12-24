@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SSH Key-pair used to authenticate with the VM. The key needs to be at least 2048-bit and in ssh-rsa format. For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in Azure](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed).
-class SshKeyPair {
+class const SshKeyPair({
   /// SSH private key.
-  final pulumi.Input<String?>? privateKey;
+  final pulumi.Input<String?>? privateKey,
+
   /// SSH public key
-  final pulumi.Input<String?>? publicKey;
-
-  /// Creates a new [SshKeyPair].
-  /// [privateKey] SSH private key.
-  /// [publicKey] SSH public key
-  const SshKeyPair({
-    this.privateKey,
-    this.publicKey,
-  });
-
+  final pulumi.Input<String?>? publicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateKey': ?privateKey,
@@ -24,10 +17,16 @@ class SshKeyPair {
     };
   }
 
-  factory SshKeyPair.fromMap(Map<String, dynamic> map) {
-    return SshKeyPair(
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

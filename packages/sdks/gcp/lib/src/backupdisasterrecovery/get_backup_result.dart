@@ -1,50 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_backup.dart';
 
 /// Result data returned by getBackup.
-class GetBackupResult {
+class const GetBackupResult({
   /// Name of the Backup Vault associated with Backup.
-  final String? backupVaultId;
+  final String? backupVaultId,
+
   /// List of all backups under data source. Structure is defined below.
-  final List<GetBackupBackup>? backups;
+  final List<GetBackupBackup>? backups,
+
   /// The time when the backup was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Name of the Data Source associated with Backup.
-  final String? dataSourceId;
+  final String? dataSourceId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Location of the resource.
-  final String? location;
+  final String? location,
+
   /// Name of the resource.
-  final String? name;
-  final String? project;
-
-  /// Creates a new [GetBackupResult].
-  /// [backupVaultId] Name of the Backup Vault associated with Backup.
-  /// [backups] List of all backups under data source. Structure is defined below.
-  /// [createTime] The time when the backup was created.
-  /// [dataSourceId] Name of the Data Source associated with Backup.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Location of the resource.
-  /// [name] Name of the resource.
-  /// [project] Optional.
-  const GetBackupResult({
-    this.backupVaultId,
-    this.backups,
-    this.createTime,
-    this.dataSourceId,
-    this.id,
-    this.location,
-    this.name,
-    this.project,
-  });
-
+  final String? name,
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupVaultId': ?backupVaultId,
-      'backups': ?(() { final guardedValue = backups; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetBackupBackup, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'backups': ?switch (backups) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetBackupBackup, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'createTime': ?createTime,
       'dataSourceId': ?dataSourceId,
       'id': ?id,
@@ -54,16 +48,25 @@ class GetBackupResult {
     };
   }
 
-  factory GetBackupResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupResult(
-      backupVaultId: (() { final guardedValue = map['backupVaultId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      backups: (() { final guardedValue = map['backups']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetBackupBackup>(guardedValue, (value) => GetBackupBackup.fromMap((value as Map).cast<String, dynamic>())); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataSourceId: (() { final guardedValue = map['dataSourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupVaultId: pulumi.decodeOptional(
+        map['backupVaultId'],
+        pulumi.decodeString,
+      ),
+      backups: pulumi.decodeOptional(
+        map['backups'],
+        (value) => pulumi.decodeObjectList(value, GetBackupBackup.fromMap),
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      dataSourceId: pulumi.decodeOptional(
+        map['dataSourceId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

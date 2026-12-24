@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource type common attribute management.
-class ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement {
+class const ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement({
   /// Common api versions merge mode.
-  final pulumi.Input<dynamic>? commonApiVersionsMergeMode;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement].
-  /// [commonApiVersionsMergeMode] Common api versions merge mode.
-  const ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement({
-    this.commonApiVersionsMergeMode,
-  });
-
+  final pulumi.Input<dynamic>? commonApiVersionsMergeMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commonApiVersionsMergeMode': ?commonApiVersionsMergeMode,
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceTypeCommonAttributeManagement(
-      commonApiVersionsMergeMode: (() { final guardedValue = map['commonApiVersionsMergeMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonApiVersionsMergeMode: pulumi.decodeOptionalInput(
+        map['commonApiVersionsMergeMode'],
+        (value) => value,
+      ),
     );
   }
 }

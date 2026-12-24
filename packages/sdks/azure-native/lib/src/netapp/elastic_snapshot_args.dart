@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ElasticSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_elastic_snapshot_args_doc}
-class ElasticSnapshotArgs {
+class const ElasticSnapshotArgs({
   /// The name of the ElasticAccount
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the ElasticCapacityPool
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the ElasticSnapshot
-  final pulumi.Input<String?>? snapshotName;
+  final pulumi.Input<String?>? snapshotName,
+
   /// The name of the ElasticVolume
-  final pulumi.Input<String> volumeName;
-
-  /// Creates a new [ElasticSnapshotArgs].
-  /// [accountName] The name of the ElasticAccount
-  /// [poolName] The name of the ElasticCapacityPool
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [snapshotName] The name of the ElasticSnapshot
-  /// [volumeName] The name of the ElasticVolume
-  const ElasticSnapshotArgs({
-    required this.accountName,
-    required this.poolName,
-    required this.resourceGroupName,
-    this.snapshotName,
-    required this.volumeName,
-  });
-
+  required final pulumi.Input<String> volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -42,13 +32,19 @@ class ElasticSnapshotArgs {
     };
   }
 
-  factory ElasticSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return ElasticSnapshotArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeName: pulumi.Input.fromValue(map['volumeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeOptionalInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeInput(map['volumeName'], pulumi.decodeString),
     );
   }
 }

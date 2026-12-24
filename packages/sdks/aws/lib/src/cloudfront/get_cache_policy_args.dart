@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCachePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_get_cache_policy_get_cache_policy_args_doc}
-class GetCachePolicyArgs {
+class const GetCachePolicyArgs({
   /// Identifier for the cache policy.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Unique name to identify the cache policy.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetCachePolicyArgs].
-  /// [id] Identifier for the cache policy.
-  /// [name] Unique name to identify the cache policy.
-  const GetCachePolicyArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetCachePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetCachePolicyArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

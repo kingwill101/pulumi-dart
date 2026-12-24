@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The network connect mode of the Redis instance. If not provided, the connect mode defaults to DIRECT_PEERING.
-enum InstanceConnectMode implements pulumi.PulumiEnum<String> {
+enum InstanceConnectMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   connectModeUnspecified("CONNECT_MODE_UNSPECIFIED"),
   directPeering("DIRECT_PEERING"),
   privateServiceAccess("PRIVATE_SERVICE_ACCESS");
 
-  const InstanceConnectMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceConnectMode fromValue(String value) {
-    for (final item in InstanceConnectMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceConnectMode value: $value');
-  }
+  static InstanceConnectMode fromValue(String value) => switch (value) {
+    "CONNECT_MODE_UNSPECIFIED" => .connectModeUnspecified,
+    "DIRECT_PEERING" => .directPeering,
+    "PRIVATE_SERVICE_ACCESS" => .privateServiceAccess,
+    _ => throw ArgumentError('Unknown InstanceConnectMode value: $value'),
+  };
 }

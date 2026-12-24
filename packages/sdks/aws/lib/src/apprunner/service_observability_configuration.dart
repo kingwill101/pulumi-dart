@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceObservabilityConfiguration {
+class const ServiceObservabilityConfiguration({
   /// ARN of the observability configuration that is associated with the service. Specified only when `observabilityEnabled` is `true`.
-  final pulumi.Input<String?>? observabilityConfigurationArn;
+  final pulumi.Input<String?>? observabilityConfigurationArn,
+
   /// When `true`, an observability configuration resource is associated with the service.
-  final pulumi.Input<bool> observabilityEnabled;
-
-  /// Creates a new [ServiceObservabilityConfiguration].
-  /// [observabilityConfigurationArn] ARN of the observability configuration that is associated with the service. Specified only when `observabilityEnabled` is `true`.
-  /// [observabilityEnabled] When `true`, an observability configuration resource is associated with the service.
-  const ServiceObservabilityConfiguration({
-    this.observabilityConfigurationArn,
-    required this.observabilityEnabled,
-  });
-
+  required final pulumi.Input<bool> observabilityEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'observabilityConfigurationArn': ?observabilityConfigurationArn,
@@ -23,10 +16,16 @@ class ServiceObservabilityConfiguration {
     };
   }
 
-  factory ServiceObservabilityConfiguration.fromMap(Map<String, dynamic> map) {
-    return ServiceObservabilityConfiguration(
-      observabilityConfigurationArn: (() { final guardedValue = map['observabilityConfigurationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      observabilityEnabled: pulumi.Input.fromValue(map['observabilityEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      observabilityConfigurationArn: pulumi.decodeOptionalInput(
+        map['observabilityConfigurationArn'],
+        pulumi.decodeString,
+      ),
+      observabilityEnabled: pulumi.decodeInput(
+        map['observabilityEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

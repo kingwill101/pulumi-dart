@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_privacy_dlp_v2_stored_info_type_version_response.dart';
 import 'stored_info_type_args.dart';
 
@@ -6,12 +7,18 @@ import 'stored_info_type_args.dart';
 /// Auto-naming is currently not supported for this resource.
 class StoredInfoType extends pulumi.CustomResource {
   /// Current version of the stored info type.
-  late final pulumi.Output<GooglePrivacyDlpV2StoredInfoTypeVersionResponse> currentVersion;
+  late final pulumi.Output<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>
+  currentVersion;
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Pending versions of the stored info type. Empty if no versions are pending.
-  late final pulumi.Output<List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>> pendingVersions;
+  late final pulumi.Output<
+    List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>
+  >
+  pendingVersions;
   late final pulumi.Output<String> project;
 
   /// Creates a new [StoredInfoType].
@@ -23,15 +30,35 @@ class StoredInfoType extends pulumi.CustomResource {
     StoredInfoTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:dlp/v2:StoredInfoType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
-    currentVersion = registerOutput<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>('currentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'google-native:dlp/v2:StoredInfoType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
+    currentVersion =
+        registerOutput<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>(
+          'currentVersion',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    pendingVersions = registerOutput<List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>>('pendingVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>(guardedValue, (value) => GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    pendingVersions =
+        registerOutput<List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>>(
+          'pendingVersions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
   }
 
@@ -44,10 +71,27 @@ class StoredInfoType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    currentVersion = registerOutput<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>('currentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentVersion =
+        registerOutput<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>(
+          'currentVersion',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    pendingVersions = registerOutput<List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>>('pendingVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>(guardedValue, (value) => GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    pendingVersions =
+        registerOutput<List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>>(
+          'pendingVersions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
   }
 }

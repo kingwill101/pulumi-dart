@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listControllerConnectionDetails.
 /// {@endtemplate}
 /// {@macro pulumi_devspaces_list_controller_connection_details_args_doc}
-class ListControllerConnectionDetailsArgs {
+class const ListControllerConnectionDetailsArgs({
   /// Name of the resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Resource group to which the resource belongs.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource ID of the target container host mapped to the Azure Dev Spaces Controller.
-  final pulumi.Input<String> targetContainerHostResourceId;
-
-  /// Creates a new [ListControllerConnectionDetailsArgs].
-  /// [name] Name of the resource.
-  /// [resourceGroupName] Resource group to which the resource belongs.
-  /// [targetContainerHostResourceId] Resource ID of the target container host mapped to the Azure Dev Spaces Controller.
-  const ListControllerConnectionDetailsArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.targetContainerHostResourceId,
-  });
-
+  required final pulumi.Input<String> targetContainerHostResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class ListControllerConnectionDetailsArgs {
     };
   }
 
-  factory ListControllerConnectionDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return ListControllerConnectionDetailsArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      targetContainerHostResourceId: pulumi.Input.fromValue(map['targetContainerHostResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      targetContainerHostResourceId: pulumi.decodeInput(
+        map['targetContainerHostResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

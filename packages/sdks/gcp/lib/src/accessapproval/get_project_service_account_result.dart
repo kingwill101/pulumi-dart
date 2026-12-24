@@ -1,29 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProjectServiceAccount.
-class GetProjectServiceAccountResult {
+class const GetProjectServiceAccountResult({
   /// The email address of the service account. This value is
   /// often used to refer to the service account in order to grant IAM permissions.
-  final String? accountEmail;
+  final String? accountEmail,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Access Approval service account resource name. Format is "projects/{project_id}/serviceAccount".
-  final String? name;
-  final String? projectId;
-
-  /// Creates a new [GetProjectServiceAccountResult].
-  /// [accountEmail] The email address of the service account. This value is
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The Access Approval service account resource name. Format is "projects/{project_id}/serviceAccount".
-  /// [projectId] Optional.
-  const GetProjectServiceAccountResult({
-    this.accountEmail,
-    this.id,
-    this.name,
-    this.projectId,
-  });
-
+  final String? name,
+  final String? projectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountEmail': ?accountEmail,
@@ -33,12 +24,15 @@ class GetProjectServiceAccountResult {
     };
   }
 
-  factory GetProjectServiceAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetProjectServiceAccountResult(
-      accountEmail: (() { final guardedValue = map['accountEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountEmail: pulumi.decodeOptional(
+        map['accountEmail'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      projectId: pulumi.decodeOptional(map['projectId'], pulumi.decodeString),
     );
   }
 }

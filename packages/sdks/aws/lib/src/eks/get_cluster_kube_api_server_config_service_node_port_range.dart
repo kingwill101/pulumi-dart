@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterKubeApiServerConfigServiceNodePortRange {
+class const GetClusterKubeApiServerConfigServiceNodePortRange({
   /// The maximum port number in the range.
-  final pulumi.Input<int> maxPort;
+  required final pulumi.Input<int> maxPort,
+
   /// The minimum port number in the range.
-  final pulumi.Input<int> minPort;
-
-  /// Creates a new [GetClusterKubeApiServerConfigServiceNodePortRange].
-  /// [maxPort] The maximum port number in the range.
-  /// [minPort] The minimum port number in the range.
-  const GetClusterKubeApiServerConfigServiceNodePortRange({
-    required this.maxPort,
-    required this.minPort,
-  });
-
+  required final pulumi.Input<int> minPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxPort': maxPort,
-      'minPort': minPort,
-    };
+    return <String, dynamic>{'maxPort': maxPort, 'minPort': minPort};
   }
 
-  factory GetClusterKubeApiServerConfigServiceNodePortRange.fromMap(Map<String, dynamic> map) {
-    return GetClusterKubeApiServerConfigServiceNodePortRange(
-      maxPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPort'])),
-      minPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPort: pulumi.decodeInput(map['maxPort'], pulumi.decodeInt),
+      minPort: pulumi.decodeInput(map['minPort'], pulumi.decodeInt),
     );
   }
 }

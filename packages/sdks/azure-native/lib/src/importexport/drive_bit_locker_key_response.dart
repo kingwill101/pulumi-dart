@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BitLocker recovery key or password to the specified drive
-class DriveBitLockerKeyResponse {
+class const DriveBitLockerKeyResponse({
   /// BitLocker recovery key or password
-  final pulumi.Input<String?>? bitLockerKey;
+  final pulumi.Input<String?>? bitLockerKey,
+
   /// Drive ID
-  final pulumi.Input<String?>? driveId;
-
-  /// Creates a new [DriveBitLockerKeyResponse].
-  /// [bitLockerKey] BitLocker recovery key or password
-  /// [driveId] Drive ID
-  const DriveBitLockerKeyResponse({
-    this.bitLockerKey,
-    this.driveId,
-  });
-
+  final pulumi.Input<String?>? driveId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitLockerKey': ?bitLockerKey,
@@ -24,10 +17,13 @@ class DriveBitLockerKeyResponse {
     };
   }
 
-  factory DriveBitLockerKeyResponse.fromMap(Map<String, dynamic> map) {
-    return DriveBitLockerKeyResponse(
-      bitLockerKey: (() { final guardedValue = map['bitLockerKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      driveId: (() { final guardedValue = map['driveId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitLockerKey: pulumi.decodeOptionalInput(
+        map['bitLockerKey'],
+        pulumi.decodeString,
+      ),
+      driveId: pulumi.decodeOptionalInput(map['driveId'], pulumi.decodeString),
     );
   }
 }

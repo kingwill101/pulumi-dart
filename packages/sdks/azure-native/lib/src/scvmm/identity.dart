@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed service identity.
-class Identity {
+class const Identity({
   /// The type of managed service identity.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [Identity].
-  /// [type] The type of managed service identity.
-  const Identity({
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory Identity.fromMap(Map<String, dynamic> map) {
-    return Identity(
-      type: pulumi.Input.fromValue(map['type']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], (value) => value));
   }
 }

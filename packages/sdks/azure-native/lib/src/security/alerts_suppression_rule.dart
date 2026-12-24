@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alerts_suppression_rule_args.dart';
 import 'suppression_alerts_scope_response.dart';
 import 'system_data_response.dart';
@@ -241,24 +242,35 @@ import 'system_data_response.dart';
 class AlertsSuppressionRule extends pulumi.CustomResource {
   /// Type of the alert to automatically suppress. For all alert types, use '*'
   late final pulumi.Output<String> alertType;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Any comment regarding the rule
   late final pulumi.Output<String?> comment;
+
   /// Expiration date of the rule, if value is not provided or provided as null there will no expiration at all
   late final pulumi.Output<String?> expirationDateUtc;
+
   /// The last time this rule was modified
   late final pulumi.Output<String> lastModifiedUtc;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The reason for dismissing the alert
   late final pulumi.Output<String> reason;
+
   /// Possible states of the rule
   late final pulumi.Output<String> state;
+
   /// The suppression conditions
-  late final pulumi.Output<SuppressionAlertsScopeResponse?> suppressionAlertsScope;
+  late final pulumi.Output<SuppressionAlertsScopeResponse?>
+  suppressionAlertsScope;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -271,11 +283,11 @@ class AlertsSuppressionRule extends pulumi.CustomResource {
     AlertsSuppressionRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:AlertsSuppressionRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:AlertsSuppressionRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alertType = registerOutput<String>('alertType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     comment = registerOutput<String?>('comment');
@@ -284,8 +296,18 @@ class AlertsSuppressionRule extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     reason = registerOutput<String>('reason');
     state = registerOutput<String>('state');
-    suppressionAlertsScope = registerOutput<SuppressionAlertsScopeResponse?>('suppressionAlertsScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SuppressionAlertsScopeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    suppressionAlertsScope = registerOutput<SuppressionAlertsScopeResponse?>(
+      'suppressionAlertsScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SuppressionAlertsScopeResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -303,11 +325,21 @@ class AlertsSuppressionRule extends pulumi.CustomResource {
     comment = registerOutput<String?>('comment');
     expirationDateUtc = registerOutput<String?>('expirationDateUtc');
     lastModifiedUtc = registerOutput<String>('lastModifiedUtc');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     reason = registerOutput<String>('reason');
     state = registerOutput<String>('state');
-    suppressionAlertsScope = registerOutput<SuppressionAlertsScopeResponse?>('suppressionAlertsScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SuppressionAlertsScopeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    suppressionAlertsScope = registerOutput<SuppressionAlertsScopeResponse?>(
+      'suppressionAlertsScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SuppressionAlertsScopeResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

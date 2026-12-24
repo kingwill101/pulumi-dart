@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   sanitizeTypeUnspecified("SANITIZE_TYPE_UNSPECIFIED"),
   scrub("SCRUB"),
   anonymize("ANONYMIZE"),
@@ -9,16 +11,18 @@ enum EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType implements pulumi.Pulumi
   encrypt("ENCRYPT"),
   doNotSanitize("DO_NOT_SANITIZE");
 
-  const EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType fromValue(String value) {
-    for (final item in EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType value: $value');
-  }
+  static EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType fromValue(
+    String value,
+  ) => switch (value) {
+    "SANITIZE_TYPE_UNSPECIFIED" => .sanitizeTypeUnspecified,
+    "SCRUB" => .scrub,
+    "ANONYMIZE" => .anonymize,
+    "ANONYMIZE_LIMITED_REPEATABLE" => .anonymizeLimitedRepeatable,
+    "OBFUSCATE" => .obfuscate,
+    "ENCRYPT" => .encrypt,
+    "DO_NOT_SANITIZE" => .doNotSanitize,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmLoggingGwsSanitizeOptionsSanitizeType value: $value',
+    ),
+  };
 }

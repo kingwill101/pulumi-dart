@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IngressProfile represents an ingress profile.
-class IngressProfile {
+class const IngressProfile({
   /// The ingress profile name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Ingress visibility.
-  final pulumi.Input<dynamic>? visibility;
-
-  /// Creates a new [IngressProfile].
-  /// [name] The ingress profile name.
-  /// [visibility] Ingress visibility.
-  const IngressProfile({
-    this.name,
-    this.visibility,
-  });
-
+  final pulumi.Input<dynamic>? visibility,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'visibility': ?visibility,
-    };
+    return <String, dynamic>{'name': ?name, 'visibility': ?visibility};
   }
 
-  factory IngressProfile.fromMap(Map<String, dynamic> map) {
-    return IngressProfile(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visibility: (() { final guardedValue = map['visibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      visibility: pulumi.decodeOptionalInput(
+        map['visibility'],
+        (value) => value,
+      ),
     );
   }
 }

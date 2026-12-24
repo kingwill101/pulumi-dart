@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Team.
 /// {@endtemplate}
 /// {@macro pulumi_api_teams_team_args_doc}
-class TeamArgs {
+class const TeamArgs({
   /// The description
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The display name
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
-
-  /// Creates a new [TeamArgs].
-  /// [description] The description
-  /// [displayName] The display name
-  /// [name] The name
-  /// [orgName] The organization name
-  const TeamArgs({
-    required this.description,
-    required this.displayName,
-    required this.name,
-    required this.orgName,
-  });
-
+  required final pulumi.Input<String> orgName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -37,12 +28,12 @@ class TeamArgs {
     };
   }
 
-  factory TeamArgs.fromMap(Map<String, dynamic> map) {
-    return TeamArgs(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
     );
   }
 }

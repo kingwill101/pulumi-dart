@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection_args.dart';
 import 'private_endpoint_connection_properties_response.dart';
 
@@ -199,10 +200,14 @@ import 'private_endpoint_connection_properties_response.dart';
 class PrivateEndpointConnectionIothub extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The resource name.
   late final pulumi.Output<String> name;
+
   /// The properties of a private endpoint connection
-  late final pulumi.Output<PrivateEndpointConnectionPropertiesResponse> properties;
+  late final pulumi.Output<PrivateEndpointConnectionPropertiesResponse>
+  properties;
+
   /// The resource type.
   late final pulumi.Output<String> type;
 
@@ -215,14 +220,20 @@ class PrivateEndpointConnectionIothub extends pulumi.CustomResource {
     PrivateEndpointConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:iothub:PrivateEndpointConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:iothub:PrivateEndpointConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<PrivateEndpointConnectionPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointConnectionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<PrivateEndpointConnectionPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateEndpointConnectionPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -236,8 +247,14 @@ class PrivateEndpointConnectionIothub extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<PrivateEndpointConnectionPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointConnectionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<PrivateEndpointConnectionPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateEndpointConnectionPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

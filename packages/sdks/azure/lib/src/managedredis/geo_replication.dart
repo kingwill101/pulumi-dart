@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'geo_replication_args.dart';
 import 'geo_replication_state.dart';
 
@@ -330,6 +331,7 @@ import 'geo_replication_state.dart';
 class GeoReplication extends pulumi.CustomResource {
   /// A set of other Managed Redis IDs to link together in the geo-replication group. The ID of this Managed Redis is always included by default and does not need to be provided here. Can contain up to 4 Managed Redis IDs, making up a group of 5 in total. All Managed Redis must have the same `geoReplicationGroupName` configured. Once linked, the geo-replication state of all Managed Redis will be updated.
   late final pulumi.Output<List<String>> linkedManagedRedisIds;
+
   /// The ID of the Managed Redis through which geo-replication group will be managed. Linking is reciprocal, if A is linked to B, both A and B will have the same linking state. There is no need to have duplicate `azure.managedredis.GeoReplication` resources for each. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managedRedisId;
 
@@ -342,12 +344,18 @@ class GeoReplication extends pulumi.CustomResource {
     GeoReplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedredis/geoReplication:GeoReplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    linkedManagedRedisIds = registerOutput<List<String>>('linkedManagedRedisIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:managedredis/geoReplication:GeoReplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    linkedManagedRedisIds = registerOutput<List<String>>(
+      'linkedManagedRedisIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managedRedisId = registerOutput<String>('managedRedisId');
   }
 
@@ -370,12 +378,18 @@ class GeoReplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedredis/geoReplication:GeoReplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    linkedManagedRedisIds = registerOutput<List<String>>('linkedManagedRedisIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:managedredis/geoReplication:GeoReplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    linkedManagedRedisIds = registerOutput<List<String>>(
+      'linkedManagedRedisIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managedRedisId = registerOutput<String>('managedRedisId');
   }
 
@@ -388,7 +402,13 @@ class GeoReplication extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    linkedManagedRedisIds = registerOutput<List<String>>('linkedManagedRedisIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    linkedManagedRedisIds = registerOutput<List<String>>(
+      'linkedManagedRedisIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managedRedisId = registerOutput<String>('managedRedisId');
   }
 }

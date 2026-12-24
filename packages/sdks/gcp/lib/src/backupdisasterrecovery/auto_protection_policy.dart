@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_protection_policy_args.dart';
 import 'auto_protection_policy_backup_plan_detail.dart';
 import 'auto_protection_policy_binding_summary.dart';
@@ -883,19 +884,26 @@ import 'auto_protection_policy_state.dart';
 class AutoProtectionPolicy extends pulumi.CustomResource {
   /// The ID of the auto protection policy. This becomes the final component of the policy's resource name.
   late final pulumi.Output<String> autoProtectionPolicyId;
+
   /// The backup plans to apply to the resources that match the policy's criteria. Each entry
   /// specifies a resource type and the backup plan that protects resources of that type.
   /// Currently, only one entry is supported.
   /// Structure is documented below.
-  late final pulumi.Output<List<AutoProtectionPolicyBackupPlanDetail>> backupPlanDetails;
+  late final pulumi.Output<List<AutoProtectionPolicyBackupPlanDetail>>
+  backupPlanDetails;
+
   /// A summary of the scopes that the policy is applied to through bindings.
   /// Structure is documented below.
-  late final pulumi.Output<List<AutoProtectionPolicyBindingSummary>> bindingSummaries;
+  late final pulumi.Output<List<AutoProtectionPolicyBindingSummary>>
+  bindingSummaries;
+
   /// The time when the auto protection policy was created.
   late final pulumi.Output<String> createTime;
+
   /// The criteria that a resource must meet to be protected by the policy.
   /// Structure is documented below.
   late final pulumi.Output<AutoProtectionPolicyCriteria> criteria;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -903,24 +911,33 @@ class AutoProtectionPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the auto protection policy.
   late final pulumi.Output<String?> description;
+
   /// The etag of the auto protection policy, used for optimistic concurrency control.
   late final pulumi.Output<String> etag;
+
   /// The location of the auto protection policy.
   late final pulumi.Output<String> location;
+
   /// The resource name of the auto protection policy, in the format
   /// `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy_id}`.
   late final pulumi.Output<String> name;
+
   /// A summary of the last run of the job that applies the policy to matching resources.
   /// Structure is documented below.
-  late final pulumi.Output<List<AutoProtectionPolicyPolicyEvaluationSummary>> policyEvaluationSummaries;
+  late final pulumi.Output<List<AutoProtectionPolicyPolicyEvaluationSummary>>
+  policyEvaluationSummaries;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The current state of the auto protection policy.
   /// Possible values are `CREATING`, `ACTIVE`, `UPDATING`, and `DELETING`.
   late final pulumi.Output<String> state;
+
   /// The time when the auto protection policy was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -933,22 +950,57 @@ class AutoProtectionPolicy extends pulumi.CustomResource {
     AutoProtectionPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/autoProtectionPolicy:AutoProtectionPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:backupdisasterrecovery/autoProtectionPolicy:AutoProtectionPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     autoProtectionPolicyId = registerOutput<String>('autoProtectionPolicyId');
-    backupPlanDetails = registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>('backupPlanDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBackupPlanDetail>(guardedValue, (value) => AutoProtectionPolicyBackupPlanDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>('bindingSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBindingSummary>(guardedValue, (value) => AutoProtectionPolicyBindingSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    backupPlanDetails =
+        registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>(
+          'backupPlanDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyBackupPlanDetail.fromMap,
+            ),
+          ),
+        );
+    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>(
+      'bindingSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutoProtectionPolicyBindingSummary.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    criteria = registerOutput<AutoProtectionPolicyCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoProtectionPolicyCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutoProtectionPolicyCriteria>(
+      'criteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutoProtectionPolicyCriteria.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    policyEvaluationSummaries = registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>('policyEvaluationSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyPolicyEvaluationSummary>(guardedValue, (value) => AutoProtectionPolicyPolicyEvaluationSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    policyEvaluationSummaries =
+        registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>(
+          'policyEvaluationSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyPolicyEvaluationSummary.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -973,22 +1025,57 @@ class AutoProtectionPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/autoProtectionPolicy:AutoProtectionPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:backupdisasterrecovery/autoProtectionPolicy:AutoProtectionPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoProtectionPolicyId = registerOutput<String>('autoProtectionPolicyId');
-    backupPlanDetails = registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>('backupPlanDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBackupPlanDetail>(guardedValue, (value) => AutoProtectionPolicyBackupPlanDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>('bindingSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBindingSummary>(guardedValue, (value) => AutoProtectionPolicyBindingSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    backupPlanDetails =
+        registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>(
+          'backupPlanDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyBackupPlanDetail.fromMap,
+            ),
+          ),
+        );
+    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>(
+      'bindingSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutoProtectionPolicyBindingSummary.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    criteria = registerOutput<AutoProtectionPolicyCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoProtectionPolicyCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutoProtectionPolicyCriteria>(
+      'criteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutoProtectionPolicyCriteria.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    policyEvaluationSummaries = registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>('policyEvaluationSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyPolicyEvaluationSummary>(guardedValue, (value) => AutoProtectionPolicyPolicyEvaluationSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    policyEvaluationSummaries =
+        registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>(
+          'policyEvaluationSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyPolicyEvaluationSummary.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -1004,16 +1091,51 @@ class AutoProtectionPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     autoProtectionPolicyId = registerOutput<String>('autoProtectionPolicyId');
-    backupPlanDetails = registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>('backupPlanDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBackupPlanDetail>(guardedValue, (value) => AutoProtectionPolicyBackupPlanDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>('bindingSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyBindingSummary>(guardedValue, (value) => AutoProtectionPolicyBindingSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    backupPlanDetails =
+        registerOutput<List<AutoProtectionPolicyBackupPlanDetail>>(
+          'backupPlanDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyBackupPlanDetail.fromMap,
+            ),
+          ),
+        );
+    bindingSummaries = registerOutput<List<AutoProtectionPolicyBindingSummary>>(
+      'bindingSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutoProtectionPolicyBindingSummary.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    criteria = registerOutput<AutoProtectionPolicyCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoProtectionPolicyCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutoProtectionPolicyCriteria>(
+      'criteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutoProtectionPolicyCriteria.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    policyEvaluationSummaries = registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>('policyEvaluationSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoProtectionPolicyPolicyEvaluationSummary>(guardedValue, (value) => AutoProtectionPolicyPolicyEvaluationSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    policyEvaluationSummaries =
+        registerOutput<List<AutoProtectionPolicyPolicyEvaluationSummary>>(
+          'policyEvaluationSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutoProtectionPolicyPolicyEvaluationSummary.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');

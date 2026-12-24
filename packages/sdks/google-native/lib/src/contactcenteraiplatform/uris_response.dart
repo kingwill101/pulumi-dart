@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message storing the URIs of the ContactCenter.
-class URIsResponse {
+class const URIsResponse({
   /// Chat Bot Uri of the ContactCenter
-  final pulumi.Input<String> chatBotUri;
+  required final pulumi.Input<String> chatBotUri,
+
   /// Media Uri of the ContactCenter.
-  final pulumi.Input<String> mediaUri;
+  required final pulumi.Input<String> mediaUri,
+
   /// Root Uri of the ContactCenter.
-  final pulumi.Input<String> rootUri;
+  required final pulumi.Input<String> rootUri,
+
   /// Virtual Agent Streaming Service Uri of the ContactCenter.
-  final pulumi.Input<String> virtualAgentStreamingServiceUri;
-
-  /// Creates a new [URIsResponse].
-  /// [chatBotUri] Chat Bot Uri of the ContactCenter
-  /// [mediaUri] Media Uri of the ContactCenter.
-  /// [rootUri] Root Uri of the ContactCenter.
-  /// [virtualAgentStreamingServiceUri] Virtual Agent Streaming Service Uri of the ContactCenter.
-  const URIsResponse({
-    required this.chatBotUri,
-    required this.mediaUri,
-    required this.rootUri,
-    required this.virtualAgentStreamingServiceUri,
-  });
-
+  required final pulumi.Input<String> virtualAgentStreamingServiceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'chatBotUri': chatBotUri,
@@ -34,12 +25,15 @@ class URIsResponse {
     };
   }
 
-  factory URIsResponse.fromMap(Map<String, dynamic> map) {
-    return URIsResponse(
-      chatBotUri: pulumi.Input.fromValue(map['chatBotUri'] as String),
-      mediaUri: pulumi.Input.fromValue(map['mediaUri'] as String),
-      rootUri: pulumi.Input.fromValue(map['rootUri'] as String),
-      virtualAgentStreamingServiceUri: pulumi.Input.fromValue(map['virtualAgentStreamingServiceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chatBotUri: pulumi.decodeInput(map['chatBotUri'], pulumi.decodeString),
+      mediaUri: pulumi.decodeInput(map['mediaUri'], pulumi.decodeString),
+      rootUri: pulumi.decodeInput(map['rootUri'], pulumi.decodeString),
+      virtualAgentStreamingServiceUri: pulumi.decodeInput(
+        map['virtualAgentStreamingServiceUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

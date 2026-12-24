@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxGeneratorLlmModelSettings {
+class const CxGeneratorLlmModelSettings({
   /// The selected LLM model.
-  final pulumi.Input<String?>? model;
+  final pulumi.Input<String?>? model,
+
   /// The custom prompt to use.
-  final pulumi.Input<String?>? promptText;
-
-  /// Creates a new [CxGeneratorLlmModelSettings].
-  /// [model] The selected LLM model.
-  /// [promptText] The custom prompt to use.
-  const CxGeneratorLlmModelSettings({
-    this.model,
-    this.promptText,
-  });
-
+  final pulumi.Input<String?>? promptText,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'model': ?model,
-      'promptText': ?promptText,
-    };
+    return <String, dynamic>{'model': ?model, 'promptText': ?promptText};
   }
 
-  factory CxGeneratorLlmModelSettings.fromMap(Map<String, dynamic> map) {
-    return CxGeneratorLlmModelSettings(
-      model: (() { final guardedValue = map['model']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      promptText: (() { final guardedValue = map['promptText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      model: pulumi.decodeOptionalInput(map['model'], pulumi.decodeString),
+      promptText: pulumi.decodeOptionalInput(
+        map['promptText'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

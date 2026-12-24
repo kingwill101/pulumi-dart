@@ -2,42 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoutersRouterBgpPeer {
-  final pulumi.Input<String> advertiseMode;
-  final pulumi.Input<int> advertisedRoutePriority;
-  final pulumi.Input<String> enable;
-  final pulumi.Input<bool> enableIpv6;
-  final pulumi.Input<String> interfaceName;
-  final pulumi.Input<String> ipAddress;
-  final pulumi.Input<String> managementType;
-  final pulumi.Input<String> name;
-  final pulumi.Input<int> peerAsn;
-  final pulumi.Input<String> peerIpAddress;
-
-  /// Creates a new [GetRoutersRouterBgpPeer].
-  /// [advertiseMode] Required.
-  /// [advertisedRoutePriority] Required.
-  /// [enable] Required.
-  /// [enableIpv6] Required.
-  /// [interfaceName] Required.
-  /// [ipAddress] Required.
-  /// [managementType] Required.
-  /// [name] Required.
-  /// [peerAsn] Required.
-  /// [peerIpAddress] Required.
-  const GetRoutersRouterBgpPeer({
-    required this.advertiseMode,
-    required this.advertisedRoutePriority,
-    required this.enable,
-    required this.enableIpv6,
-    required this.interfaceName,
-    required this.ipAddress,
-    required this.managementType,
-    required this.name,
-    required this.peerAsn,
-    required this.peerIpAddress,
-  });
-
+class const GetRoutersRouterBgpPeer({
+  required final pulumi.Input<String> advertiseMode,
+  required final pulumi.Input<int> advertisedRoutePriority,
+  required final pulumi.Input<String> enable,
+  required final pulumi.Input<bool> enableIpv6,
+  required final pulumi.Input<String> interfaceName,
+  required final pulumi.Input<String> ipAddress,
+  required final pulumi.Input<String> managementType,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<int> peerAsn,
+  required final pulumi.Input<String> peerIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advertiseMode': advertiseMode,
@@ -53,18 +29,33 @@ class GetRoutersRouterBgpPeer {
     };
   }
 
-  factory GetRoutersRouterBgpPeer.fromMap(Map<String, dynamic> map) {
-    return GetRoutersRouterBgpPeer(
-      advertiseMode: pulumi.Input.fromValue(map['advertiseMode'] as String),
-      advertisedRoutePriority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['advertisedRoutePriority'])),
-      enable: pulumi.Input.fromValue(map['enable'] as String),
-      enableIpv6: pulumi.Input.fromValue(map['enableIpv6'] as bool),
-      interfaceName: pulumi.Input.fromValue(map['interfaceName'] as String),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      managementType: pulumi.Input.fromValue(map['managementType'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      peerAsn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['peerAsn'])),
-      peerIpAddress: pulumi.Input.fromValue(map['peerIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advertiseMode: pulumi.decodeInput(
+        map['advertiseMode'],
+        pulumi.decodeString,
+      ),
+      advertisedRoutePriority: pulumi.decodeInput(
+        map['advertisedRoutePriority'],
+        pulumi.decodeInt,
+      ),
+      enable: pulumi.decodeInput(map['enable'], pulumi.decodeString),
+      enableIpv6: pulumi.decodeInput(map['enableIpv6'], pulumi.decodeBool),
+      interfaceName: pulumi.decodeInput(
+        map['interfaceName'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      managementType: pulumi.decodeInput(
+        map['managementType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      peerAsn: pulumi.decodeInput(map['peerAsn'], pulumi.decodeInt),
+      peerIpAddress: pulumi.decodeInput(
+        map['peerIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

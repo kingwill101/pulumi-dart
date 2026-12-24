@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Store rendering strategy
-enum TimeSeriesTableMetricVisualization implements pulumi.PulumiEnum<String> {
+enum TimeSeriesTableMetricVisualization(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   metricVisualizationUnspecified("METRIC_VISUALIZATION_UNSPECIFIED"),
   number("NUMBER"),
   bar("BAR");
 
-  const TimeSeriesTableMetricVisualization(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TimeSeriesTableMetricVisualization fromValue(String value) {
-    for (final item in TimeSeriesTableMetricVisualization.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TimeSeriesTableMetricVisualization value: $value');
-  }
+  static TimeSeriesTableMetricVisualization fromValue(String value) =>
+      switch (value) {
+        "METRIC_VISUALIZATION_UNSPECIFIED" => .metricVisualizationUnspecified,
+        "NUMBER" => .number,
+        "BAR" => .bar,
+        _ => throw ArgumentError(
+          'Unknown TimeSeriesTableMetricVisualization value: $value',
+        ),
+      };
 }

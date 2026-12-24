@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStorageDiscoveryWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_storagediscovery_get_storage_discovery_workspace_args_doc}
-class GetStorageDiscoveryWorkspaceArgs {
+class const GetStorageDiscoveryWorkspaceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the StorageDiscoveryWorkspace
-  final pulumi.Input<String> storageDiscoveryWorkspaceName;
-
-  /// Creates a new [GetStorageDiscoveryWorkspaceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageDiscoveryWorkspaceName] The name of the StorageDiscoveryWorkspace
-  const GetStorageDiscoveryWorkspaceArgs({
-    required this.resourceGroupName,
-    required this.storageDiscoveryWorkspaceName,
-  });
-
+  required final pulumi.Input<String> storageDiscoveryWorkspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetStorageDiscoveryWorkspaceArgs {
     };
   }
 
-  factory GetStorageDiscoveryWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetStorageDiscoveryWorkspaceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageDiscoveryWorkspaceName: pulumi.Input.fromValue(map['storageDiscoveryWorkspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageDiscoveryWorkspaceName: pulumi.decodeInput(
+        map['storageDiscoveryWorkspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLinkedSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_get_linked_subscription_args_doc}
-class GetLinkedSubscriptionArgs {
+class const GetLinkedSubscriptionArgs({
   /// Name of the Linked Subscription resource.
-  final pulumi.Input<String> linkedSubscriptionName;
+  required final pulumi.Input<String> linkedSubscriptionName,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetLinkedSubscriptionArgs].
-  /// [linkedSubscriptionName] Name of the Linked Subscription resource.
-  /// [resourceGroup] Name of the resource group.
-  const GetLinkedSubscriptionArgs({
-    required this.linkedSubscriptionName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedSubscriptionName': linkedSubscriptionName,
@@ -27,10 +20,16 @@ class GetLinkedSubscriptionArgs {
     };
   }
 
-  factory GetLinkedSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinkedSubscriptionArgs(
-      linkedSubscriptionName: pulumi.Input.fromValue(map['linkedSubscriptionName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedSubscriptionName: pulumi.decodeInput(
+        map['linkedSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

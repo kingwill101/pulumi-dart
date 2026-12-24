@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig {
+class const GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig({
   /// The token size limit for each chunk.
   /// Supported values: 100-500 (inclusive). Default value: 500.
-  final pulumi.Input<int> chunkSize;
+  required final pulumi.Input<int> chunkSize,
+
   /// Whether to include appending different levels of headings to chunks from the middle of the document to prevent context loss.
   /// Default value: False.
-  final pulumi.Input<bool> includeAncestorHeadings;
-
-  /// Creates a new [GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig].
-  /// [chunkSize] The token size limit for each chunk.
-  /// [includeAncestorHeadings] Whether to include appending different levels of headings to chunks from the middle of the document to prevent context loss.
-  const GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig({
-    required this.chunkSize,
-    required this.includeAncestorHeadings,
-  });
-
+  required final pulumi.Input<bool> includeAncestorHeadings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'chunkSize': chunkSize,
@@ -25,10 +18,13 @@ class GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfi
     };
   }
 
-  factory GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig.fromMap(Map<String, dynamic> map) {
-    return GetDataStoreDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig(
-      chunkSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['chunkSize'])),
-      includeAncestorHeadings: pulumi.Input.fromValue(map['includeAncestorHeadings'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chunkSize: pulumi.decodeInput(map['chunkSize'], pulumi.decodeInt),
+      includeAncestorHeadings: pulumi.decodeInput(
+        map['includeAncestorHeadings'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

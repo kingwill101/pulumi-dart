@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentAtScope.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_at_scope_args_doc}
-class GetDeploymentAtScopeArgs {
+class const GetDeploymentAtScopeArgs({
   /// The name of the deployment.
-  final pulumi.Input<String> deploymentName;
+  required final pulumi.Input<String> deploymentName,
+
   /// The resource scope.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetDeploymentAtScopeArgs].
-  /// [deploymentName] The name of the deployment.
-  /// [scope] The resource scope.
-  const GetDeploymentAtScopeArgs({
-    required this.deploymentName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentName': deploymentName,
-      'scope': scope,
-    };
+    return <String, dynamic>{'deploymentName': deploymentName, 'scope': scope};
   }
 
-  factory GetDeploymentAtScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentAtScopeArgs(
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

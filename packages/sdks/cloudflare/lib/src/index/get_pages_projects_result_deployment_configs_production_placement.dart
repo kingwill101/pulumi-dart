@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsProductionPlacement {
+class const GetPagesProjectsResultDeploymentConfigsProductionPlacement({
   /// Placement mode.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsProductionPlacement].
-  /// [mode] Placement mode.
-  const GetPagesProjectsResultDeploymentConfigsProductionPlacement({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsProductionPlacement.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsProductionPlacement(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ingestion_args.dart';
 import 'ingestion_state.dart';
 
@@ -136,18 +137,24 @@ import 'ingestion_state.dart';
 class Ingestion extends pulumi.CustomResource {
   /// ARN of the Ingestion.
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// ID of the dataset used in the ingestion.
   late final pulumi.Output<String> dataSetId;
+
   /// ID for the ingestion.
   late final pulumi.Output<String> ingestionId;
+
   /// Ingestion status.
   late final pulumi.Output<String> ingestionStatus;
+
   /// Type of ingestion to be created. Valid values are `INCREMENTAL_REFRESH` and `FULL_REFRESH`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> ingestionType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -160,11 +167,11 @@ class Ingestion extends pulumi.CustomResource {
     IngestionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/ingestion:Ingestion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/ingestion:Ingestion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     dataSetId = registerOutput<String>('dataSetId');
@@ -193,11 +200,11 @@ class Ingestion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/ingestion:Ingestion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/ingestion:Ingestion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     dataSetId = registerOutput<String>('dataSetId');

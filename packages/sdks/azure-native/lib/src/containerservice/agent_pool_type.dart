@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of Agent Pool.
-enum AgentPoolType implements pulumi.PulumiEnum<String> {
+enum AgentPoolType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueVirtualMachineScaleSets("VirtualMachineScaleSets"),
   valueAvailabilitySet("AvailabilitySet"),
   valueVirtualMachines("VirtualMachines");
 
-  const AgentPoolType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AgentPoolType fromValue(String value) {
-    for (final item in AgentPoolType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AgentPoolType value: $value');
-  }
+  static AgentPoolType fromValue(String value) => switch (value) {
+    "VirtualMachineScaleSets" => .valueVirtualMachineScaleSets,
+    "AvailabilitySet" => .valueAvailabilitySet,
+    "VirtualMachines" => .valueVirtualMachines,
+    _ => throw ArgumentError('Unknown AgentPoolType value: $value'),
+  };
 }

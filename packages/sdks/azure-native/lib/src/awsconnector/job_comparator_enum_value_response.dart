@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of JobComparatorEnumValue
-class JobComparatorEnumValueResponse {
+class const JobComparatorEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [JobComparatorEnumValueResponse].
-  /// [value] Property value
-  const JobComparatorEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory JobComparatorEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return JobComparatorEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

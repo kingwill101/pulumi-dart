@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Error details for a failed discovery operation
-class DiscoveryErrorResponse {
+class const DiscoveryErrorResponse({
   /// Additional context information, like resource IDs or query details
-  final pulumi.Input<List<String>> context;
+  required final pulumi.Input<List<String>> context,
+
   /// Error message
-  final pulumi.Input<String> message;
-
-  /// Creates a new [DiscoveryErrorResponse].
-  /// [context] Additional context information, like resource IDs or query details
-  /// [message] Error message
-  const DiscoveryErrorResponse({
-    required this.context,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'context': context,
-      'message': message,
-    };
+    return <String, dynamic>{'context': context, 'message': message};
   }
 
-  factory DiscoveryErrorResponse.fromMap(Map<String, dynamic> map) {
-    return DiscoveryErrorResponse(
-      context: pulumi.Input.fromValue((map['context'] as List).cast<String>()),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeInput(
+        map['context'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

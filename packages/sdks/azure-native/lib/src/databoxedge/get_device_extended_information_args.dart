@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeviceExtendedInformation.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_device_extended_information_args_doc}
-class GetDeviceExtendedInformationArgs {
+class const GetDeviceExtendedInformationArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeviceExtendedInformationArgs].
-  /// [deviceName] The device name.
-  /// [resourceGroupName] The resource group name.
-  const GetDeviceExtendedInformationArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -27,10 +20,13 @@ class GetDeviceExtendedInformationArgs {
     };
   }
 
-  factory GetDeviceExtendedInformationArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeviceExtendedInformationArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

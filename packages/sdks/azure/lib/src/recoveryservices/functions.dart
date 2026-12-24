@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_vault_args.dart';
 import 'get_vault_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetVaultResult> getVaultOutput(
   GetVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:recoveryservices/getVault:getVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:recoveryservices/getVault:getVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVaultResult.fromMap);
 }

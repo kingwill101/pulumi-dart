@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guardrail_action.dart';
 import 'guardrail_args.dart';
 import 'guardrail_code_callback.dart';
@@ -2837,17 +2838,22 @@ class Guardrail extends pulumi.CustomResource {
   /// Action that is taken when a certain precondition is met.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailAction?> action;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> app;
+
   /// Guardrail that blocks the conversation based on the code callbacks
   /// provided.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailCodeCallback?> codeCallback;
+
   /// Guardrail that bans certain content from being used in the conversation.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailContentFilter?> contentFilter;
+
   /// Timestamp when the guardrail was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2855,42 +2861,54 @@ class Guardrail extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the guardrail.
   late final pulumi.Output<String?> description;
+
   /// Display name of the guardrail.
   late final pulumi.Output<String> displayName;
+
   /// Whether the guardrail is enabled.
   late final pulumi.Output<bool?> enabled;
+
   /// Etag used to ensure the object hasn't changed during a read-modify-write
   /// operation. If the etag is empty, the update will overwrite any concurrent
   /// changes.
   late final pulumi.Output<String> etag;
+
   /// The ID to use for the guardrail, which will become the final component of
   /// the guardrail's resource name. If not provided, a unique ID will be
   /// automatically assigned for the guardrail.
   late final pulumi.Output<String> guardrailId;
+
   /// Guardrail that blocks the conversation if the LLM response is considered
   /// violating the policy based on the LLM classification.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailLlmPolicy?> llmPolicy;
+
   /// Guardrail that blocks the conversation if the input is considered unsafe
   /// based on the LLM classification.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailLlmPromptSecurity?> llmPromptSecurity;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Model safety settings overrides. When this is set, it will override the
   /// default settings and trigger the guardrail if the response is considered
   /// unsafe.
   /// Structure is documented below.
   late final pulumi.Output<GuardrailModelSafety?> modelSafety;
+
   /// Identifier. The unique identifier of the guardrail.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Timestamp when the guardrail was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -2903,15 +2921,27 @@ class Guardrail extends pulumi.CustomResource {
     GuardrailArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/guardrail:Guardrail',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    action = registerOutput<GuardrailAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:ces/guardrail:Guardrail',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    action = registerOutput<GuardrailAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailAction.fromMap),
+    );
     app = registerOutput<String>('app');
-    codeCallback = registerOutput<GuardrailCodeCallback?>('codeCallback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailCodeCallback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentFilter = registerOutput<GuardrailContentFilter?>('contentFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailContentFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeCallback = registerOutput<GuardrailCodeCallback?>(
+      'codeCallback',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailCodeCallback.fromMap),
+    );
+    contentFilter = registerOutput<GuardrailContentFilter?>(
+      'contentFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailContentFilter.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2919,10 +2949,22 @@ class Guardrail extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
     guardrailId = registerOutput<String>('guardrailId');
-    llmPolicy = registerOutput<GuardrailLlmPolicy?>('llmPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>('llmPromptSecurity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPromptSecurity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmPolicy = registerOutput<GuardrailLlmPolicy?>(
+      'llmPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPolicy.fromMap),
+    );
+    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>(
+      'llmPromptSecurity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPromptSecurity.fromMap),
+    );
     location = registerOutput<String>('location');
-    modelSafety = registerOutput<GuardrailModelSafety?>('modelSafety', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailModelSafety.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelSafety = registerOutput<GuardrailModelSafety?>(
+      'modelSafety',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailModelSafety.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
@@ -2947,15 +2989,27 @@ class Guardrail extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/guardrail:Guardrail',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<GuardrailAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:ces/guardrail:Guardrail',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<GuardrailAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailAction.fromMap),
+    );
     app = registerOutput<String>('app');
-    codeCallback = registerOutput<GuardrailCodeCallback?>('codeCallback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailCodeCallback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentFilter = registerOutput<GuardrailContentFilter?>('contentFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailContentFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeCallback = registerOutput<GuardrailCodeCallback?>(
+      'codeCallback',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailCodeCallback.fromMap),
+    );
+    contentFilter = registerOutput<GuardrailContentFilter?>(
+      'contentFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailContentFilter.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2963,10 +3017,22 @@ class Guardrail extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
     guardrailId = registerOutput<String>('guardrailId');
-    llmPolicy = registerOutput<GuardrailLlmPolicy?>('llmPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>('llmPromptSecurity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPromptSecurity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmPolicy = registerOutput<GuardrailLlmPolicy?>(
+      'llmPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPolicy.fromMap),
+    );
+    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>(
+      'llmPromptSecurity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPromptSecurity.fromMap),
+    );
     location = registerOutput<String>('location');
-    modelSafety = registerOutput<GuardrailModelSafety?>('modelSafety', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailModelSafety.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelSafety = registerOutput<GuardrailModelSafety?>(
+      'modelSafety',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailModelSafety.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
@@ -2981,10 +3047,22 @@ class Guardrail extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<GuardrailAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<GuardrailAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailAction.fromMap),
+    );
     app = registerOutput<String>('app');
-    codeCallback = registerOutput<GuardrailCodeCallback?>('codeCallback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailCodeCallback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentFilter = registerOutput<GuardrailContentFilter?>('contentFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailContentFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeCallback = registerOutput<GuardrailCodeCallback?>(
+      'codeCallback',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailCodeCallback.fromMap),
+    );
+    contentFilter = registerOutput<GuardrailContentFilter?>(
+      'contentFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailContentFilter.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2992,11 +3070,23 @@ class Guardrail extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
     guardrailId = registerOutput<String>('guardrailId');
-    llmPolicy = registerOutput<GuardrailLlmPolicy?>('llmPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>('llmPromptSecurity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailLlmPromptSecurity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmPolicy = registerOutput<GuardrailLlmPolicy?>(
+      'llmPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPolicy.fromMap),
+    );
+    llmPromptSecurity = registerOutput<GuardrailLlmPromptSecurity?>(
+      'llmPromptSecurity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailLlmPromptSecurity.fromMap),
+    );
     location = registerOutput<String>('location');
-    modelSafety = registerOutput<GuardrailModelSafety?>('modelSafety', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuardrailModelSafety.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    modelSafety = registerOutput<GuardrailModelSafety?>(
+      'modelSafety',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuardrailModelSafety.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

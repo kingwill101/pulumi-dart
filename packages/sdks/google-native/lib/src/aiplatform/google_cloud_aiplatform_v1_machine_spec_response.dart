@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification of a single machine.
-class GoogleCloudAiplatformV1MachineSpecResponse {
+class const GoogleCloudAiplatformV1MachineSpecResponse({
   /// The number of accelerators to attach to the machine.
-  final pulumi.Input<int> acceleratorCount;
+  required final pulumi.Input<int> acceleratorCount,
+
   /// Immutable. The type of accelerator(s) that may be attached to the machine as per accelerator_count.
-  final pulumi.Input<String> acceleratorType;
+  required final pulumi.Input<String> acceleratorType,
+
   /// Immutable. The type of the machine. See the [list of machine types supported for prediction](https://cloud.google.com/vertex-ai/docs/predictions/configure-compute#machine-types) See the [list of machine types supported for custom training](https://cloud.google.com/vertex-ai/docs/training/configure-compute#machine-types). For DeployedModel this field is optional, and the default value is `n1-standard-2`. For BatchPredictionJob or as part of WorkerPoolSpec this field is required.
-  final pulumi.Input<String> machineType;
+  required final pulumi.Input<String> machineType,
+
   /// Immutable. The topology of the TPUs. Corresponds to the TPU topologies available from GKE. (Example: tpu_topology: "2x2x1").
-  final pulumi.Input<String> tpuTopology;
-
-  /// Creates a new [GoogleCloudAiplatformV1MachineSpecResponse].
-  /// [acceleratorCount] The number of accelerators to attach to the machine.
-  /// [acceleratorType] Immutable. The type of accelerator(s) that may be attached to the machine as per accelerator_count.
-  /// [machineType] Immutable. The type of the machine. See the [list of machine types supported for prediction](https://cloud.google.com/vertex-ai/docs/predictions/configure-compute#machine-types) See the [list of machine types supported for custom training](https://cloud.google.com/vertex-ai/docs/training/configure-compute#machine-types). For DeployedModel this field is optional, and the default value is `n1-standard-2`. For BatchPredictionJob or as part of WorkerPoolSpec this field is required.
-  /// [tpuTopology] Immutable. The topology of the TPUs. Corresponds to the TPU topologies available from GKE. (Example: tpu_topology: "2x2x1").
-  const GoogleCloudAiplatformV1MachineSpecResponse({
-    required this.acceleratorCount,
-    required this.acceleratorType,
-    required this.machineType,
-    required this.tpuTopology,
-  });
-
+  required final pulumi.Input<String> tpuTopology,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorCount': acceleratorCount,
@@ -34,12 +25,18 @@ class GoogleCloudAiplatformV1MachineSpecResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1MachineSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1MachineSpecResponse(
-      acceleratorCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['acceleratorCount'])),
-      acceleratorType: pulumi.Input.fromValue(map['acceleratorType'] as String),
-      machineType: pulumi.Input.fromValue(map['machineType'] as String),
-      tpuTopology: pulumi.Input.fromValue(map['tpuTopology'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorCount: pulumi.decodeInput(
+        map['acceleratorCount'],
+        pulumi.decodeInt,
+      ),
+      acceleratorType: pulumi.decodeInput(
+        map['acceleratorType'],
+        pulumi.decodeString,
+      ),
+      machineType: pulumi.decodeInput(map['machineType'], pulumi.decodeString),
+      tpuTopology: pulumi.decodeInput(map['tpuTopology'], pulumi.decodeString),
     );
   }
 }

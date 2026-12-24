@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation {
+class const GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation({
   /// ASN of the Core Network Edge in an AWS Region. By default, the ASN will be a single integer automatically assigned from `asnRanges`
-  final pulumi.Input<String?>? asn;
+  final pulumi.Input<String?>? asn,
+
   /// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
-  final pulumi.Input<List<String>?>? insideCidrBlocks;
+  final pulumi.Input<List<String>?>? insideCidrBlocks,
+
   /// AWS Region code, such as `us-east-1`.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation].
-  /// [asn] ASN of the Core Network Edge in an AWS Region. By default, the ASN will be a single integer automatically assigned from `asnRanges`
-  /// [insideCidrBlocks] Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
-  /// [location] AWS Region code, such as `us-east-1`.
-  const GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation({
-    this.asn,
-    this.insideCidrBlocks,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asn': ?asn,
@@ -28,11 +20,14 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation {
     };
   }
 
-  factory GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation(
-      asn: (() { final guardedValue = map['asn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      insideCidrBlocks: (() { final guardedValue = map['insideCidrBlocks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asn: pulumi.decodeOptionalInput(map['asn'], pulumi.decodeString),
+      insideCidrBlocks: pulumi.decodeOptionalInput(
+        map['insideCidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson {
+class const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson({
   /// Values in the response's JSON that indicate a failed login attempt.
-  final pulumi.Input<List<String>> failureValues;
+  required final pulumi.Input<List<String>> failureValues,
+
   /// Identifier for the value to match against in the JSON.
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// Values in the response's JSON that indicate a successful login attempt.
-  final pulumi.Input<List<String>> successValues;
-
-  /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson].
-  /// [failureValues] Values in the response's JSON that indicate a failed login attempt.
-  /// [identifier] Identifier for the value to match against in the JSON.
-  /// [successValues] Values in the response's JSON that indicate a successful login attempt.
-  const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson({
-    required this.failureValues,
-    required this.identifier,
-    required this.successValues,
-  });
-
+  required final pulumi.Input<List<String>> successValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureValues': failureValues,
@@ -28,11 +20,17 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     };
   }
 
-  factory WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson(
-      failureValues: pulumi.Input.fromValue((map['failureValues'] as List).cast<String>()),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      successValues: pulumi.Input.fromValue((map['successValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureValues: pulumi.decodeInput(
+        map['failureValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      successValues: pulumi.decodeInput(
+        map['successValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

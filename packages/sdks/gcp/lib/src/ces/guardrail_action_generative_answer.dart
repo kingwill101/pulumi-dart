@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailActionGenerativeAnswer {
+class const GuardrailActionGenerativeAnswer({
   /// The prompt to use for the generative answer.
-  final pulumi.Input<String> prompt;
-
-  /// Creates a new [GuardrailActionGenerativeAnswer].
-  /// [prompt] The prompt to use for the generative answer.
-  const GuardrailActionGenerativeAnswer({
-    required this.prompt,
-  });
-
+  required final pulumi.Input<String> prompt,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prompt': prompt,
-    };
+    return <String, dynamic>{'prompt': prompt};
   }
 
-  factory GuardrailActionGenerativeAnswer.fromMap(Map<String, dynamic> map) {
-    return GuardrailActionGenerativeAnswer(
-      prompt: pulumi.Input.fromValue(map['prompt'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(prompt: pulumi.decodeInput(map['prompt'], pulumi.decodeString));
   }
 }

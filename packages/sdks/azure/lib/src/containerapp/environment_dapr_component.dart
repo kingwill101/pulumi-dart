@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_dapr_component_args.dart';
 import 'environment_dapr_component_metadata.dart';
 import 'environment_dapr_component_secret.dart';
@@ -307,22 +308,30 @@ import 'environment_dapr_component_state.dart';
 class EnvironmentDaprComponent extends pulumi.CustomResource {
   /// The Dapr Component Type. For example `state.azure.blobstorage`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> componentType;
+
   /// The ID of the Container App Managed Environment for this Dapr Component. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppEnvironmentId;
+
   /// Should the Dapr sidecar to continue initialisation if the component fails to load. Defaults to `false`
   late final pulumi.Output<bool?> ignoreErrors;
+
   /// The timeout for component initialisation as a `ISO8601` formatted string. e.g. `5s`, `2h`, `1m`. Defaults to `5s`.
   late final pulumi.Output<String?> initTimeout;
+
   /// One or more `metadata` blocks as detailed below.
   late final pulumi.Output<List<EnvironmentDaprComponentMetadata>?> metadatas;
+
   /// The name for this Dapr component. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of scopes to which this component applies.
   ///
   /// &gt; **Note:** See the official docs for more information at https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview?tabs=bicep1%2Cyaml#component-scopes
   late final pulumi.Output<List<String>?> scopes;
+
   /// A `secret` block as detailed below.
   late final pulumi.Output<List<EnvironmentDaprComponentSecret>?> secrets;
+
   /// The version of the component.
   late final pulumi.Output<String> version;
 
@@ -335,20 +344,47 @@ class EnvironmentDaprComponent extends pulumi.CustomResource {
     EnvironmentDaprComponentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentDaprComponent:EnvironmentDaprComponent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['secrets'],
-        ) {
+         'azure:containerapp/environmentDaprComponent:EnvironmentDaprComponent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['secrets'],
+       ) {
     componentType = registerOutput<String>('componentType');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     ignoreErrors = registerOutput<bool?>('ignoreErrors');
     initTimeout = registerOutput<String?>('initTimeout');
-    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentMetadata>(guardedValue, (value) => EnvironmentDaprComponentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentMetadata.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentSecret>(guardedValue, (value) => EnvironmentDaprComponentSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentSecret.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     version = registerOutput<String>('version');
   }
 
@@ -371,19 +407,46 @@ class EnvironmentDaprComponent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentDaprComponent:EnvironmentDaprComponent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerapp/environmentDaprComponent:EnvironmentDaprComponent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     componentType = registerOutput<String>('componentType');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     ignoreErrors = registerOutput<bool?>('ignoreErrors');
     initTimeout = registerOutput<String?>('initTimeout');
-    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentMetadata>(guardedValue, (value) => EnvironmentDaprComponentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentMetadata.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentSecret>(guardedValue, (value) => EnvironmentDaprComponentSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentSecret.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     version = registerOutput<String>('version');
   }
 
@@ -394,17 +457,44 @@ class EnvironmentDaprComponent extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secrets'],
+        additionalSecretOutputs: const ['secrets'],
         isResourceReference: true,
       ) {
     componentType = registerOutput<String>('componentType');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     ignoreErrors = registerOutput<bool?>('ignoreErrors');
     initTimeout = registerOutput<String?>('initTimeout');
-    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentMetadata>(guardedValue, (value) => EnvironmentDaprComponentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDaprComponentSecret>(guardedValue, (value) => EnvironmentDaprComponentSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    metadatas = registerOutput<List<EnvironmentDaprComponentMetadata>?>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentMetadata.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secrets = registerOutput<List<EnvironmentDaprComponentSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentDaprComponentSecret.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     version = registerOutput<String>('version');
   }
 }

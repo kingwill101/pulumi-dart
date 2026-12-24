@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_args.dart';
 import 'project_state.dart';
 
@@ -387,16 +388,22 @@ import 'project_state.dart';
 class Project extends pulumi.CustomResource {
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specify the name of the database migration project. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Name of the resource group in which to create the database migration project. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Name of the database migration service where resource belongs to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> serviceName;
+
   /// The platform type of the migration source. Possible values are `MongoDb`, `MySQL`, `PostgreSql`, `SQL` and `Unknown`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sourcePlatform;
+
   /// A mapping of tags to assigned to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The platform type of the migration target. Possible values are `AzureDbForMySql`, `AzureDbForPostgreSql`, `MongoDb`, `SQLDB`, `SQLMI` and `Unknown`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetPlatform;
 
@@ -409,17 +416,23 @@ class Project extends pulumi.CustomResource {
     ProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:databasemigration/project:Project',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:databasemigration/project:Project',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceName = registerOutput<String>('serviceName');
     sourcePlatform = registerOutput<String>('sourcePlatform');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetPlatform = registerOutput<String>('targetPlatform');
   }
 
@@ -442,17 +455,23 @@ class Project extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:databasemigration/project:Project',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:databasemigration/project:Project',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceName = registerOutput<String>('serviceName');
     sourcePlatform = registerOutput<String>('sourcePlatform');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetPlatform = registerOutput<String>('targetPlatform');
   }
 
@@ -466,11 +485,17 @@ class Project extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceName = registerOutput<String>('serviceName');
     sourcePlatform = registerOutput<String>('sourcePlatform');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetPlatform = registerOutput<String>('targetPlatform');
   }
 }

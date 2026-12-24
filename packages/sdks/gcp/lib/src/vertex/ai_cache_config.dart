@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_cache_config_args.dart';
 import 'ai_cache_config_state.dart';
 
@@ -146,11 +147,14 @@ import 'ai_cache_config_state.dart';
 class AiCacheConfig extends pulumi.CustomResource {
   /// If set to true, disables GenAI caching. Otherwise caching is enabled.
   late final pulumi.Output<bool> disableCache;
+
   /// Identifier. name of the cache config. Format: - `projects/{project}/cacheConfig`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the Vertex AI API endpoint used to manage the cache config, e.g. `us-central1`.
   /// The cache config is a project-level setting, so this only selects which regional endpoint
   /// requests are sent to. If not specified, the provider-level region is used.
@@ -165,11 +169,11 @@ class AiCacheConfig extends pulumi.CustomResource {
     AiCacheConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiCacheConfig:AiCacheConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiCacheConfig:AiCacheConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     disableCache = registerOutput<bool>('disableCache');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -195,11 +199,11 @@ class AiCacheConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiCacheConfig:AiCacheConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiCacheConfig:AiCacheConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     disableCache = registerOutput<bool>('disableCache');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -216,7 +220,7 @@ class AiCacheConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     disableCache = registerOutput<bool>('disableCache');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
   }

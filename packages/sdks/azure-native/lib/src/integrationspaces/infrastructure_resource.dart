@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'infrastructure_resource_args.dart';
 import 'system_data_response.dart';
 
@@ -167,16 +168,22 @@ import 'system_data_response.dart';
 class InfrastructureResource extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the last operation.
   late final pulumi.Output<String> provisioningState;
+
   /// The id of the infrastructure resource.
   late final pulumi.Output<String> resourceId;
+
   /// The type of the infrastructure resource.
   late final pulumi.Output<String> resourceType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -189,17 +196,21 @@ class InfrastructureResource extends pulumi.CustomResource {
     InfrastructureResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:integrationspaces:InfrastructureResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:integrationspaces:InfrastructureResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceId = registerOutput<String>('resourceId');
     resourceType = registerOutput<String>('resourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -213,11 +224,15 @@ class InfrastructureResource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceId = registerOutput<String>('resourceId');
     resourceType = registerOutput<String>('resourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

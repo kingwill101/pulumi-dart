@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status.
-enum ServiceStatus implements pulumi.PulumiEnum<String> {
+enum ServiceStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   active("Active"),
   inactive("Inactive");
 
-  const ServiceStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceStatus fromValue(String value) {
-    for (final item in ServiceStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceStatus value: $value');
-  }
+  static ServiceStatus fromValue(String value) => switch (value) {
+    "Active" => .active,
+    "Inactive" => .inactive,
+    _ => throw ArgumentError('Unknown ServiceStatus value: $value'),
+  };
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The set of properties for control public access.
-class PublicAccessProperties {
+class const PublicAccessProperties({
   /// The allowed set of subnets when access is restricted.
-  final pulumi.Input<List<String>?>? allowedSubnets;
-
-  /// Creates a new [PublicAccessProperties].
-  /// [allowedSubnets] The allowed set of subnets when access is restricted.
-  const PublicAccessProperties({
-    this.allowedSubnets,
-  });
-
+  final pulumi.Input<List<String>?>? allowedSubnets,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedSubnets': ?allowedSubnets,
-    };
+    return <String, dynamic>{'allowedSubnets': ?allowedSubnets};
   }
 
-  factory PublicAccessProperties.fromMap(Map<String, dynamic> map) {
-    return PublicAccessProperties(
-      allowedSubnets: (() { final guardedValue = map['allowedSubnets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedSubnets: pulumi.decodeOptionalInput(
+        map['allowedSubnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

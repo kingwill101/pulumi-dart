@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsLocationEndpointsDotNetwork {
+class const TeamsLocationEndpointsDotNetwork({
   /// Specify the IP address or IP CIDR.
-  final pulumi.Input<String> network;
-
-  /// Creates a new [TeamsLocationEndpointsDotNetwork].
-  /// [network] Specify the IP address or IP CIDR.
-  const TeamsLocationEndpointsDotNetwork({
-    required this.network,
-  });
-
+  required final pulumi.Input<String> network,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'network': network,
-    };
+    return <String, dynamic>{'network': network};
   }
 
-  factory TeamsLocationEndpointsDotNetwork.fromMap(Map<String, dynamic> map) {
-    return TeamsLocationEndpointsDotNetwork(
-      network: pulumi.Input.fromValue(map['network'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
     );
   }
 }

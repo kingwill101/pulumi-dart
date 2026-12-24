@@ -1,16 +1,13 @@
-enum APIKeySource {
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+enum APIKeySource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHEADER("HEADER"),
   valueAUTHORIZER("AUTHORIZER");
 
-  const APIKeySource(this.wireValue);
-  final String wireValue;
-
-  static APIKeySource fromValue(String value) {
-    for (final item in APIKeySource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown APIKeySource value: $value');
-  }
+  static APIKeySource fromValue(String value) => switch (value) {
+    "HEADER" => .valueHEADER,
+    "AUTHORIZER" => .valueAUTHORIZER,
+    _ => throw ArgumentError('Unknown APIKeySource value: $value'),
+  };
 }

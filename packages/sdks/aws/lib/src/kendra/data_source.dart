@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_source_args.dart';
 import 'data_source_configuration.dart';
 import 'data_source_custom_document_enrichment_configuration.dart';
@@ -3024,40 +3025,58 @@ import 'data_source_state.dart';
 class DataSource extends pulumi.CustomResource {
   /// ARN of the Data Source.
   late final pulumi.Output<String> arn;
+
   /// Configuration information to connect to your Data Source repository. You can't specify the `configuration` block when the `type` parameter is set to `CUSTOM`. Detailed below.
   late final pulumi.Output<DataSourceConfiguration?> configuration;
+
   /// Unix time stamp of when the Data Source was created.
   late final pulumi.Output<String> createdAt;
+
   /// Configuration information for altering document metadata and content during the document ingestion process. For more information on how to create, modify and delete document metadata, or make other content alterations when you ingest documents into Amazon Kendra, see [Customizing document metadata during the ingestion process](https://docs.aws.amazon.com/kendra/latest/dg/custom-document-enrichment.html). Detailed below.
-  late final pulumi.Output<DataSourceCustomDocumentEnrichmentConfiguration?> customDocumentEnrichmentConfiguration;
+  late final pulumi.Output<DataSourceCustomDocumentEnrichmentConfiguration?>
+  customDocumentEnrichmentConfiguration;
+
   /// Unique identifiers of the Data Source.
   late final pulumi.Output<String> dataSourceId;
+
   /// Description for the Data Source connector.
   late final pulumi.Output<String?> description;
+
   /// When the Status field value is `FAILED`, contains a description of the error that caused the Data Source to fail.
   late final pulumi.Output<String> errorMessage;
+
   /// Identifier of the index for your Amazon Kendra data source.
   late final pulumi.Output<String> indexId;
+
   /// Code for a language. This allows you to support a language for all documents when creating the Data Source connector. English is supported by default. For more information on supported languages, including their codes, see [Adding documents in languages other than English](https://docs.aws.amazon.com/kendra/latest/dg/in-adding-languages.html).
   late final pulumi.Output<String> languageCode;
+
   /// Name for your data source connector.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of a role with permission to access the data source connector. For more information, see [IAM roles for Amazon Kendra](https://docs.aws.amazon.com/kendra/latest/dg/iam-roles.html). You can't specify the `roleArn` parameter when the `type` parameter is set to `CUSTOM`. The `roleArn` parameter is required for all other data sources.
   late final pulumi.Output<String?> roleArn;
+
   /// Sets the frequency for Amazon Kendra to check the documents in your Data Source repository and update the index. If you don't set a schedule Amazon Kendra will not periodically update the index. You can call the `StartDataSourceSyncJob` API to update the index.
   late final pulumi.Output<String?> schedule;
+
   /// Current status of the Data Source. When the status is `ACTIVE` the Data Source is ready to use. When the status is `FAILED`, the `errorMessage` field contains the reason that the Data Source failed.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of data source repository. For an updated list of values, refer to [Valid Values for Type](https://docs.aws.amazon.com/kendra/latest/dg/API_CreateDataSource.html#Kendra-CreateDataSource-request-Type).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> type;
+
   /// Unix time stamp of when the Data Source was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -3070,15 +3089,26 @@ class DataSource extends pulumi.CustomResource {
     DataSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/dataSource:DataSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kendra/dataSource:DataSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<DataSourceConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<DataSourceConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceConfiguration.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    customDocumentEnrichmentConfiguration = registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>('customDocumentEnrichmentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCustomDocumentEnrichmentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customDocumentEnrichmentConfiguration =
+        registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>(
+          'customDocumentEnrichmentConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceCustomDocumentEnrichmentConfiguration.fromMap,
+          ),
+        );
     dataSourceId = registerOutput<String>('dataSourceId');
     description = registerOutput<String?>('description');
     errorMessage = registerOutput<String>('errorMessage');
@@ -3089,8 +3119,20 @@ class DataSource extends pulumi.CustomResource {
     roleArn = registerOutput<String?>('roleArn');
     schedule = registerOutput<String?>('schedule');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -3114,15 +3156,26 @@ class DataSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/dataSource:DataSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kendra/dataSource:DataSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<DataSourceConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<DataSourceConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceConfiguration.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    customDocumentEnrichmentConfiguration = registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>('customDocumentEnrichmentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCustomDocumentEnrichmentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customDocumentEnrichmentConfiguration =
+        registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>(
+          'customDocumentEnrichmentConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceCustomDocumentEnrichmentConfiguration.fromMap,
+          ),
+        );
     dataSourceId = registerOutput<String>('dataSourceId');
     description = registerOutput<String?>('description');
     errorMessage = registerOutput<String>('errorMessage');
@@ -3133,8 +3186,20 @@ class DataSource extends pulumi.CustomResource {
     roleArn = registerOutput<String?>('roleArn');
     schedule = registerOutput<String?>('schedule');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -3149,21 +3214,44 @@ class DataSource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<DataSourceConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<DataSourceConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceConfiguration.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    customDocumentEnrichmentConfiguration = registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>('customDocumentEnrichmentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCustomDocumentEnrichmentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customDocumentEnrichmentConfiguration =
+        registerOutput<DataSourceCustomDocumentEnrichmentConfiguration?>(
+          'customDocumentEnrichmentConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceCustomDocumentEnrichmentConfiguration.fromMap,
+          ),
+        );
     dataSourceId = registerOutput<String>('dataSourceId');
     description = registerOutput<String?>('description');
     errorMessage = registerOutput<String>('errorMessage');
     indexId = registerOutput<String>('indexId');
     languageCode = registerOutput<String>('languageCode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     schedule = registerOutput<String?>('schedule');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }

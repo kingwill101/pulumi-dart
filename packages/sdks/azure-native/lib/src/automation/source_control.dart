@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_control_args.dart';
 import 'system_data_response.dart';
 
@@ -233,28 +234,40 @@ import 'system_data_response.dart';
 class SourceControl extends pulumi.CustomResource {
   /// The auto sync of the source control. Default is false.
   late final pulumi.Output<bool?> autoSync;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The repo branch of the source control. Include branch as empty string for VsoTfvc.
   late final pulumi.Output<String?> branch;
+
   /// The creation time.
   late final pulumi.Output<String?> creationTime;
+
   /// The description.
   late final pulumi.Output<String?> description;
+
   /// The folder path of the source control.
   late final pulumi.Output<String?> folderPath;
+
   /// The last modified time.
   late final pulumi.Output<String?> lastModifiedTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The auto publish of the source control. Default is true.
   late final pulumi.Output<bool?> publishRunbook;
+
   /// The repo url of the source control.
   late final pulumi.Output<String?> repoUrl;
+
   /// The source type. Must be one of VsoGit, VsoTfvc, GitHub.
   late final pulumi.Output<String?> sourceType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -267,11 +280,11 @@ class SourceControl extends pulumi.CustomResource {
     SourceControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:SourceControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:automation:SourceControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoSync = registerOutput<bool?>('autoSync');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     branch = registerOutput<String?>('branch');
@@ -283,7 +296,11 @@ class SourceControl extends pulumi.CustomResource {
     publishRunbook = registerOutput<bool?>('publishRunbook');
     repoUrl = registerOutput<String?>('repoUrl');
     sourceType = registerOutput<String?>('sourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -303,11 +320,15 @@ class SourceControl extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     folderPath = registerOutput<String?>('folderPath');
     lastModifiedTime = registerOutput<String?>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publishRunbook = registerOutput<bool?>('publishRunbook');
     repoUrl = registerOutput<String?>('repoUrl');
     sourceType = registerOutput<String?>('sourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

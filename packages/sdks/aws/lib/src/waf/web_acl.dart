@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_args.dart';
 import 'web_acl_default_action.dart';
 import 'web_acl_logging_configuration.dart';
@@ -604,18 +605,25 @@ import 'web_acl_state.dart';
 class WebAcl extends pulumi.CustomResource {
   /// ARN of the WAF WebACL.
   late final pulumi.Output<String> arn;
+
   /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
   late final pulumi.Output<WebAclDefaultAction> defaultAction;
+
   /// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
   late final pulumi.Output<WebAclLoggingConfiguration?> loggingConfiguration;
+
   /// Name or description for the Amazon CloudWatch metric of this web ACL.
   late final pulumi.Output<String> metricName;
+
   /// Name or description of the web ACL.
   late final pulumi.Output<String> name;
+
   /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
   late final pulumi.Output<List<WebAclRule>?> rules;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -623,24 +631,47 @@ class WebAcl extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [WebAcl]. {@macro pulumi_waf_web_acl_web_acl_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  WebAcl(
-    String name, {
-    WebAclArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:waf/webAcl:WebAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  WebAcl(String name, {WebAclArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:waf/webAcl:WebAcl',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    defaultAction = registerOutput<WebAclDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<WebAclDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclDefaultAction.fromMap),
+    );
+    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclLoggingConfiguration.fromMap),
+    );
     metricName = registerOutput<String>('metricName');
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<WebAclRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRule>(guardedValue, (value) => WebAclRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<WebAclRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [WebAcl] resource's state with the given [name] and [id].
@@ -662,19 +693,45 @@ class WebAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/webAcl:WebAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:waf/webAcl:WebAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    defaultAction = registerOutput<WebAclDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<WebAclDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclDefaultAction.fromMap),
+    );
+    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclLoggingConfiguration.fromMap),
+    );
     metricName = registerOutput<String>('metricName');
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<WebAclRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRule>(guardedValue, (value) => WebAclRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<WebAclRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WebAcl] resource.
@@ -687,12 +744,38 @@ class WebAcl extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    defaultAction = registerOutput<WebAclDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<WebAclDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclDefaultAction.fromMap),
+    );
+    loggingConfiguration = registerOutput<WebAclLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclLoggingConfiguration.fromMap),
+    );
     metricName = registerOutput<String>('metricName');
-    this.name = registerOutput<String>('name');
-    rules = registerOutput<List<WebAclRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRule>(guardedValue, (value) => WebAclRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    rules = registerOutput<List<WebAclRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

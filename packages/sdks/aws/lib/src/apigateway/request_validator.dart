@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'request_validator_args.dart';
 import 'request_validator_state.dart';
 
@@ -141,12 +142,16 @@ import 'request_validator_state.dart';
 class RequestValidator extends pulumi.CustomResource {
   /// Name of the request validator
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the associated Rest API
   late final pulumi.Output<String> restApi;
+
   /// Boolean whether to validate request body. Defaults to `false`.
   late final pulumi.Output<bool?> validateRequestBody;
+
   /// Boolean whether to validate request parameters. Defaults to `false`.
   late final pulumi.Output<bool?> validateRequestParameters;
 
@@ -159,16 +164,18 @@ class RequestValidator extends pulumi.CustomResource {
     RequestValidatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/requestValidator:RequestValidator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigateway/requestValidator:RequestValidator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     restApi = registerOutput<String>('restApi');
     validateRequestBody = registerOutput<bool?>('validateRequestBody');
-    validateRequestParameters = registerOutput<bool?>('validateRequestParameters');
+    validateRequestParameters = registerOutput<bool?>(
+      'validateRequestParameters',
+    );
   }
 
   /// Gets an existing [RequestValidator] resource's state with the given [name] and [id].
@@ -190,16 +197,18 @@ class RequestValidator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/requestValidator:RequestValidator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/requestValidator:RequestValidator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     restApi = registerOutput<String>('restApi');
     validateRequestBody = registerOutput<bool?>('validateRequestBody');
-    validateRequestParameters = registerOutput<bool?>('validateRequestParameters');
+    validateRequestParameters = registerOutput<bool?>(
+      'validateRequestParameters',
+    );
   }
 
   /// Creates a typed reference to an existing [RequestValidator] resource.
@@ -211,10 +220,12 @@ class RequestValidator extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     restApi = registerOutput<String>('restApi');
     validateRequestBody = registerOutput<bool?>('validateRequestBody');
-    validateRequestParameters = registerOutput<bool?>('validateRequestParameters');
+    validateRequestParameters = registerOutput<bool?>(
+      'validateRequestParameters',
+    );
   }
 }

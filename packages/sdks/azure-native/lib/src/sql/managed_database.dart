@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_database_args.dart';
 
 /// A managed database resource.
@@ -1482,28 +1483,40 @@ import 'managed_database_args.dart';
 class ManagedDatabase extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Collation of the metadata catalog.
   late final pulumi.Output<String?> catalogCollation;
+
   /// Collation of the managed database.
   late final pulumi.Output<String?> collation;
+
   /// Creation date of the database.
   late final pulumi.Output<String> creationDate;
+
   /// Geo paired region.
   late final pulumi.Output<String> defaultSecondaryLocation;
+
   /// Earliest restore point in time for point in time restore.
   late final pulumi.Output<String> earliestRestorePoint;
+
   /// Instance Failover Group resource identifier that this managed database belongs to.
   late final pulumi.Output<String> failoverGroupId;
+
   /// Whether or not this database is a ledger database, which means all tables in the database are ledger tables. Note: the value of this property cannot be changed after the database has been created.
   late final pulumi.Output<bool?> isLedgerOn;
+
   /// Resource location.
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Status of the database.
   late final pulumi.Output<String> status;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -1516,23 +1529,31 @@ class ManagedDatabase extends pulumi.CustomResource {
     ManagedDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ManagedDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:ManagedDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     catalogCollation = registerOutput<String?>('catalogCollation');
     collation = registerOutput<String?>('collation');
     creationDate = registerOutput<String>('creationDate');
-    defaultSecondaryLocation = registerOutput<String>('defaultSecondaryLocation');
+    defaultSecondaryLocation = registerOutput<String>(
+      'defaultSecondaryLocation',
+    );
     earliestRestorePoint = registerOutput<String>('earliestRestorePoint');
     failoverGroupId = registerOutput<String>('failoverGroupId');
     isLedgerOn = registerOutput<bool?>('isLedgerOn');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1549,14 +1570,22 @@ class ManagedDatabase extends pulumi.CustomResource {
     catalogCollation = registerOutput<String?>('catalogCollation');
     collation = registerOutput<String?>('collation');
     creationDate = registerOutput<String>('creationDate');
-    defaultSecondaryLocation = registerOutput<String>('defaultSecondaryLocation');
+    defaultSecondaryLocation = registerOutput<String>(
+      'defaultSecondaryLocation',
+    );
     earliestRestorePoint = registerOutput<String>('earliestRestorePoint');
     failoverGroupId = registerOutput<String>('failoverGroupId');
     isLedgerOn = registerOutput<bool?>('isLedgerOn');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

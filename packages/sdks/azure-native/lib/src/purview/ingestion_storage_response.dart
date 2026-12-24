@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ingestion Storage Account Info
-class IngestionStorageResponse {
+class const IngestionStorageResponse({
   /// Gets or sets the Id.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Gets or sets the primary endpoint.
-  final pulumi.Input<String> primaryEndpoint;
+  required final pulumi.Input<String> primaryEndpoint,
+
   /// Gets or sets the public network access setting
-  final pulumi.Input<String?>? publicNetworkAccess;
-
-  /// Creates a new [IngestionStorageResponse].
-  /// [id] Gets or sets the Id.
-  /// [primaryEndpoint] Gets or sets the primary endpoint.
-  /// [publicNetworkAccess] Gets or sets the public network access setting
-  const IngestionStorageResponse({
-    required this.id,
-    required this.primaryEndpoint,
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<String?>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -29,11 +21,17 @@ class IngestionStorageResponse {
     };
   }
 
-  factory IngestionStorageResponse.fromMap(Map<String, dynamic> map) {
-    return IngestionStorageResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      primaryEndpoint: pulumi.Input.fromValue(map['primaryEndpoint'] as String),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      primaryEndpoint: pulumi.decodeInput(
+        map['primaryEndpoint'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user object receiver value.
-class DistributionGroupListReceiverValue {
+class const DistributionGroupListReceiverValue({
   /// The list of distribution groups.
-  final pulumi.Input<List<String>?>? distributionGroups;
-
-  /// Creates a new [DistributionGroupListReceiverValue].
-  /// [distributionGroups] The list of distribution groups.
-  const DistributionGroupListReceiverValue({
-    this.distributionGroups,
-  });
-
+  final pulumi.Input<List<String>?>? distributionGroups,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'distributionGroups': ?distributionGroups,
-    };
+    return <String, dynamic>{'distributionGroups': ?distributionGroups};
   }
 
-  factory DistributionGroupListReceiverValue.fromMap(Map<String, dynamic> map) {
-    return DistributionGroupListReceiverValue(
-      distributionGroups: (() { final guardedValue = map['distributionGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      distributionGroups: pulumi.decodeOptionalInput(
+        map['distributionGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

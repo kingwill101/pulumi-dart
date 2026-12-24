@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchConfigurationEphemeralBlockDevice {
+class const GetLaunchConfigurationEphemeralBlockDevice({
   /// Name of the device.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// Virtual Name of the device.
-  final pulumi.Input<String> virtualName;
-
-  /// Creates a new [GetLaunchConfigurationEphemeralBlockDevice].
-  /// [deviceName] Name of the device.
-  /// [virtualName] Virtual Name of the device.
-  const GetLaunchConfigurationEphemeralBlockDevice({
-    required this.deviceName,
-    required this.virtualName,
-  });
-
+  required final pulumi.Input<String> virtualName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -23,10 +16,10 @@ class GetLaunchConfigurationEphemeralBlockDevice {
     };
   }
 
-  factory GetLaunchConfigurationEphemeralBlockDevice.fromMap(Map<String, dynamic> map) {
-    return GetLaunchConfigurationEphemeralBlockDevice(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      virtualName: pulumi.Input.fromValue(map['virtualName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      virtualName: pulumi.decodeInput(map['virtualName'], pulumi.decodeString),
     );
   }
 }

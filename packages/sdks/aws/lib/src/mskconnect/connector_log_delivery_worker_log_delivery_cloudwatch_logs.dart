@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs {
+class const ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs({
   /// Whether log delivery to Amazon CloudWatch Logs is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Name of the CloudWatch log group that is the destination for log delivery.
-  final pulumi.Input<String?>? logGroup;
-
-  /// Creates a new [ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs].
-  /// [enabled] Whether log delivery to Amazon CloudWatch Logs is enabled.
-  /// [logGroup] Name of the CloudWatch log group that is the destination for log delivery.
-  const ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs({
-    required this.enabled,
-    this.logGroup,
-  });
-
+  final pulumi.Input<String?>? logGroup,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'logGroup': ?logGroup,
-    };
+    return <String, dynamic>{'enabled': enabled, 'logGroup': ?logGroup};
   }
 
-  factory ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs.fromMap(Map<String, dynamic> map) {
-    return ConnectorLogDeliveryWorkerLogDeliveryCloudwatchLogs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      logGroup: (() { final guardedValue = map['logGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      logGroup: pulumi.decodeOptionalInput(
+        map['logGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

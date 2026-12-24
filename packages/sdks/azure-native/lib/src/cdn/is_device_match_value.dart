@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum IsDeviceMatchValue implements pulumi.PulumiEnum<String> {
+enum IsDeviceMatchValue(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   mobile("Mobile"),
   desktop("Desktop");
 
-  const IsDeviceMatchValue(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IsDeviceMatchValue fromValue(String value) {
-    for (final item in IsDeviceMatchValue.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IsDeviceMatchValue value: $value');
-  }
+  static IsDeviceMatchValue fromValue(String value) => switch (value) {
+    "Mobile" => .mobile,
+    "Desktop" => .desktop,
+    _ => throw ArgumentError('Unknown IsDeviceMatchValue value: $value'),
+  };
 }

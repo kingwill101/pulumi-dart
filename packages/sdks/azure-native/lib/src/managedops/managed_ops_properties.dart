@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'desired_configuration.dart';
 
 /// Properties of the ManagedOps resource.
-class ManagedOpsProperties {
+class const ManagedOpsProperties({
   /// Desired configuration input by the user.
-  final pulumi.Input<DesiredConfiguration> desiredConfiguration;
-
-  /// Creates a new [ManagedOpsProperties].
-  /// [desiredConfiguration] Desired configuration input by the user.
-  const ManagedOpsProperties({
-    required this.desiredConfiguration,
-  });
-
+  required final pulumi.Input<DesiredConfiguration> desiredConfiguration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'desiredConfiguration': pulumi.Input.mapInputValue<DesiredConfiguration, Map<String, dynamic>>(desiredConfiguration, (value) => value.toMap()),
+      'desiredConfiguration':
+          pulumi.Input.mapInputValue<
+            DesiredConfiguration,
+            Map<String, dynamic>
+          >(desiredConfiguration, (value) => value.toMap()),
     };
   }
 
-  factory ManagedOpsProperties.fromMap(Map<String, dynamic> map) {
-    return ManagedOpsProperties(
-      desiredConfiguration: pulumi.Input.fromValue(DesiredConfiguration.fromMap((map['desiredConfiguration']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      desiredConfiguration: pulumi.decodeObjectInput(
+        map['desiredConfiguration'],
+        DesiredConfiguration.fromMap,
+      ),
     );
   }
 }

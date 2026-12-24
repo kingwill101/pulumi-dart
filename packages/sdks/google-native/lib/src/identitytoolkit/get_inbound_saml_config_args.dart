@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInboundSamlConfig.
 /// {@endtemplate}
 /// {@macro pulumi_identitytoolkit_v2_get_inbound_saml_config_args_doc}
-class GetInboundSamlConfigArgs {
-  final pulumi.Input<String> inboundSamlConfigId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetInboundSamlConfigArgs].
-  /// [inboundSamlConfigId] Required.
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetInboundSamlConfigArgs({
-    required this.inboundSamlConfigId,
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetInboundSamlConfigArgs({
+  required final pulumi.Input<String> inboundSamlConfigId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inboundSamlConfigId': inboundSamlConfigId,
@@ -29,11 +19,14 @@ class GetInboundSamlConfigArgs {
     };
   }
 
-  factory GetInboundSamlConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetInboundSamlConfigArgs(
-      inboundSamlConfigId: pulumi.Input.fromValue(map['inboundSamlConfigId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inboundSamlConfigId: pulumi.decodeInput(
+        map['inboundSamlConfigId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

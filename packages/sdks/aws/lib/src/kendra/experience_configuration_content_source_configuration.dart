@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExperienceConfigurationContentSourceConfiguration {
+class const ExperienceConfigurationContentSourceConfiguration({
   /// Identifiers of the data sources you want to use for your Amazon Kendra experience. Maximum number of 100 items.
-  final pulumi.Input<List<String>?>? dataSourceIds;
+  final pulumi.Input<List<String>?>? dataSourceIds,
+
   /// Whether to use documents you indexed directly using the `BatchPutDocument API`. Defaults to `false`.
-  final pulumi.Input<bool?>? directPutContent;
+  final pulumi.Input<bool?>? directPutContent,
+
   /// Identifier of the FAQs that you want to use for your Amazon Kendra experience. Maximum number of 100 items.
-  final pulumi.Input<List<String>?>? faqIds;
-
-  /// Creates a new [ExperienceConfigurationContentSourceConfiguration].
-  /// [dataSourceIds] Identifiers of the data sources you want to use for your Amazon Kendra experience. Maximum number of 100 items.
-  /// [directPutContent] Whether to use documents you indexed directly using the `BatchPutDocument API`. Defaults to `false`.
-  /// [faqIds] Identifier of the FAQs that you want to use for your Amazon Kendra experience. Maximum number of 100 items.
-  const ExperienceConfigurationContentSourceConfiguration({
-    this.dataSourceIds,
-    this.directPutContent,
-    this.faqIds,
-  });
-
+  final pulumi.Input<List<String>?>? faqIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSourceIds': ?dataSourceIds,
@@ -28,11 +20,20 @@ class ExperienceConfigurationContentSourceConfiguration {
     };
   }
 
-  factory ExperienceConfigurationContentSourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return ExperienceConfigurationContentSourceConfiguration(
-      dataSourceIds: (() { final guardedValue = map['dataSourceIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      directPutContent: (() { final guardedValue = map['directPutContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      faqIds: (() { final guardedValue = map['faqIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSourceIds: pulumi.decodeOptionalInput(
+        map['dataSourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      directPutContent: pulumi.decodeOptionalInput(
+        map['directPutContent'],
+        pulumi.decodeBool,
+      ),
+      faqIds: pulumi.decodeOptionalInput(
+        map['faqIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

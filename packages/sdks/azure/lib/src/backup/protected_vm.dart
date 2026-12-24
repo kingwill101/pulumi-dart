@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'protected_vmargs.dart';
 import 'protected_vmstate.dart';
 
@@ -382,18 +383,24 @@ class ProtectedVM extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When `protectionState` is set to `BackupsSuspended` or `ProtectionStopped`, the Azure API may not return `backupPolicyId`. To avoid a perpetual diff, use Terraform's ignoreChanges argument.
   late final pulumi.Output<String?> backupPolicyId;
+
   /// A list of Disks' Logical Unit Numbers (LUN) to be excluded for VM Protection.
   late final pulumi.Output<List<int>?> excludeDiskLuns;
+
   /// A list of Disks' Logical Unit Numbers (LUN) to be included for VM Protection.
   late final pulumi.Output<List<int>?> includeDiskLuns;
+
   /// Specifies Protection state of the backup. Possible values are `Protected`, `BackupsSuspended`, and `ProtectionStopped`.
   ///
   /// &gt; **Note:** `protectionState` cannot be set to `BackupsSuspended` unless the `azure.recoveryservices.Vault` has `immutability` set to `Unlocked` or `Locked`.
   late final pulumi.Output<String> protectionState;
+
   /// Specifies the name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultName;
+
   /// Specifies the name of the Resource Group **associated with** the Recovery Services Vault to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies the ID of the virtual machine to back up. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** After creation, the `sourceVmId` property can be removed without forcing a new resource to be created; however, setting it to a different ID will create a new resource. This allows the source virtual machine to be deleted without having to remove the backup.
@@ -408,14 +415,26 @@ class ProtectedVM extends pulumi.CustomResource {
     ProtectedVMArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/protectedVM:ProtectedVM',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:backup/protectedVM:ProtectedVM',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     backupPolicyId = registerOutput<String?>('backupPolicyId');
-    excludeDiskLuns = registerOutput<List<int>?>('excludeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    includeDiskLuns = registerOutput<List<int>?>('includeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    excludeDiskLuns = registerOutput<List<int>?>(
+      'excludeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    includeDiskLuns = registerOutput<List<int>?>(
+      'includeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     protectionState = registerOutput<String>('protectionState');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
@@ -441,14 +460,26 @@ class ProtectedVM extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/protectedVM:ProtectedVM',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:backup/protectedVM:ProtectedVM',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backupPolicyId = registerOutput<String?>('backupPolicyId');
-    excludeDiskLuns = registerOutput<List<int>?>('excludeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    includeDiskLuns = registerOutput<List<int>?>('includeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    excludeDiskLuns = registerOutput<List<int>?>(
+      'excludeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    includeDiskLuns = registerOutput<List<int>?>(
+      'includeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     protectionState = registerOutput<String>('protectionState');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
@@ -465,8 +496,20 @@ class ProtectedVM extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     backupPolicyId = registerOutput<String?>('backupPolicyId');
-    excludeDiskLuns = registerOutput<List<int>?>('excludeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    includeDiskLuns = registerOutput<List<int>?>('includeDiskLuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    excludeDiskLuns = registerOutput<List<int>?>(
+      'excludeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    includeDiskLuns = registerOutput<List<int>?>(
+      'includeDiskLuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     protectionState = registerOutput<String>('protectionState');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');

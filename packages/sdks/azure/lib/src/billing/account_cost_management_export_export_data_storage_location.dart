@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountCostManagementExportExportDataStorageLocation {
+class const AccountCostManagementExportExportDataStorageLocation({
   /// The Resource Manager ID of the container where exports will be uploaded. Changing this forces a new resource to be created.
-  final pulumi.Input<String> containerId;
+  required final pulumi.Input<String> containerId,
+
   /// The path of the directory where exports will be uploaded. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The Resource Manager ID of a Storage Container is exposed via the `resourceManagerId` attribute of the `azure.storage.Container` resource.
-  final pulumi.Input<String> rootFolderPath;
-
-  /// Creates a new [AccountCostManagementExportExportDataStorageLocation].
-  /// [containerId] The Resource Manager ID of the container where exports will be uploaded. Changing this forces a new resource to be created.
-  /// [rootFolderPath] The path of the directory where exports will be uploaded. Changing this forces a new resource to be created.
-  const AccountCostManagementExportExportDataStorageLocation({
-    required this.containerId,
-    required this.rootFolderPath,
-  });
-
+  required final pulumi.Input<String> rootFolderPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerId': containerId,
@@ -25,10 +18,13 @@ class AccountCostManagementExportExportDataStorageLocation {
     };
   }
 
-  factory AccountCostManagementExportExportDataStorageLocation.fromMap(Map<String, dynamic> map) {
-    return AccountCostManagementExportExportDataStorageLocation(
-      containerId: pulumi.Input.fromValue(map['containerId'] as String),
-      rootFolderPath: pulumi.Input.fromValue(map['rootFolderPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerId: pulumi.decodeInput(map['containerId'], pulumi.decodeString),
+      rootFolderPath: pulumi.decodeInput(
+        map['rootFolderPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

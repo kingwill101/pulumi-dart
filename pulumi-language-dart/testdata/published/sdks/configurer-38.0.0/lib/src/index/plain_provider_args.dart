@@ -7,24 +7,18 @@ import 'configurer.dart';
 /// Arguments for plainProvider.
 /// {@endtemplate}
 /// {@macro pulumi_index_plain_provider_args_doc}
-class PlainProviderArgs {
-  final pulumi.Input<Configurer> self;
-
-  /// Creates a new [PlainProviderArgs].
-  /// [self] Required.
-  const PlainProviderArgs({
-    required this.self,
-  });
-
+class const PlainProviderArgs({
+  required final pulumi.Input<Configurer> self,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
     };
   }
 
-  factory PlainProviderArgs.fromMap(Map<String, dynamic> map) {
-    return PlainProviderArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as Configurer),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as Configurer),
     );
   }
 }

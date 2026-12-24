@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_args.dart';
 import 'get_api_result.dart';
 import 'get_api_version_set_args.dart';
@@ -185,11 +186,13 @@ pulumi.Output<GetApiResult> getApiOutput(
   GetApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getApi:getApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getApi:getApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiResult.fromMap);
 }
 
 /// Uses this data source to access information about an API Version Set within an API Management Service.
@@ -350,11 +353,13 @@ pulumi.Output<GetApiVersionSetResult> getApiVersionSetOutput(
   GetApiVersionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getApiVersionSet:getApiVersionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getApiVersionSet:getApiVersionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionSetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Gateway.
@@ -529,11 +534,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getGateway:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getGateway:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Gateway Host Configuration.
@@ -760,15 +767,18 @@ Future<GetGatewayHostNameConfigurationResult> getGatewayHostNameConfiguration(
   return GetGatewayHostNameConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetGatewayHostNameConfigurationResult> getGatewayHostNameConfigurationOutput(
+pulumi.Output<GetGatewayHostNameConfigurationResult>
+getGatewayHostNameConfigurationOutput(
   GetGatewayHostNameConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getGatewayHostNameConfiguration:getGatewayHostNameConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayHostNameConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getGatewayHostNameConfiguration:getGatewayHostNameConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayHostNameConfigurationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Group.
@@ -929,11 +939,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Product.
@@ -1094,11 +1106,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getProduct:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getProduct:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Service.
@@ -1252,11 +1266,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Subscription.
@@ -1410,11 +1426,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getSubscription:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getSubscription:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management User.
@@ -1575,11 +1593,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Use this data source to access information about an existing API Management Workspace.
@@ -1840,9 +1860,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:apimanagement/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:apimanagement/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

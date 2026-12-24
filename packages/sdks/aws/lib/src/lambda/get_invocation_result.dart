@@ -1,36 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getInvocation.
-class GetInvocationResult {
-  final String? functionName;
+class const GetInvocationResult({
+  final String? functionName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? input;
-  final String? qualifier;
-  final String? region;
+  final String? id,
+  final String? input,
+  final String? qualifier,
+  final String? region,
+
   /// String result of the Lambda function invocation.
-  final String? result;
-  final String? tenantId;
-
-  /// Creates a new [GetInvocationResult].
-  /// [functionName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [input] Optional.
-  /// [qualifier] Optional.
-  /// [region] Optional.
-  /// [result] String result of the Lambda function invocation.
-  /// [tenantId] Optional.
-  const GetInvocationResult({
-    this.functionName,
-    this.id,
-    this.input,
-    this.qualifier,
-    this.region,
-    this.result,
-    this.tenantId,
-  });
-
+  final String? result,
+  final String? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionName': ?functionName,
@@ -43,15 +28,18 @@ class GetInvocationResult {
     };
   }
 
-  factory GetInvocationResult.fromMap(Map<String, dynamic> map) {
-    return GetInvocationResult(
-      functionName: (() { final guardedValue = map['functionName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      input: (() { final guardedValue = map['input']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      qualifier: (() { final guardedValue = map['qualifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      result: (() { final guardedValue = map['result']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionName: pulumi.decodeOptional(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      input: pulumi.decodeOptional(map['input'], pulumi.decodeString),
+      qualifier: pulumi.decodeOptional(map['qualifier'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      result: pulumi.decodeOptional(map['result'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
     );
   }
 }

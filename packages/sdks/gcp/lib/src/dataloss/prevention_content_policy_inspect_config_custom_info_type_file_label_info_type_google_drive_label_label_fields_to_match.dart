@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch {
+class const PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch({
   /// The identifier of the Label Field.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The value of the Label Field to match.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch].
-  /// [id] The identifier of the Label Field.
-  /// [value] The value of the Label Field to match.
-  const PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch({
-    required this.id,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'value': value,
-    };
+    return <String, dynamic>{'id': id, 'value': value};
   }
 
-  factory PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch.fromMap(Map<String, dynamic> map) {
-    return PreventionContentPolicyInspectConfigCustomInfoTypeFileLabelInfoTypeGoogleDriveLabelLabelFieldsToMatch(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

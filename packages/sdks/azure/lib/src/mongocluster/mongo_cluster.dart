@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_cluster_args.dart';
 import 'mongo_cluster_connection_string.dart';
 import 'mongo_cluster_customer_managed_key.dart';
@@ -235,54 +236,77 @@ import 'mongo_cluster_state.dart';
 class MongoCluster extends pulumi.CustomResource {
   /// The Password associated with the `administratorUsername` for the MongoDB Cluster.
   late final pulumi.Output<String?> administratorPassword;
+
   /// The administrator username of the MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> administratorUsername;
+
   /// A list of allowed authentication modes for the MongoDB Cluster. Possible values are `NativeAuth` and `MicrosoftEntraID`.
   late final pulumi.Output<List<String>> authenticationMethods;
+
   /// The compute tier to assign to the MongoDB Cluster. Possible values are `Free`, `M10`, `M20`, `M25`, `M30`, `M40`, `M50`, `M60`, `M80`, and `M200`.
   late final pulumi.Output<String?> computeTier;
+
   /// One or more `connectionStrings` blocks as defined below.
-  late final pulumi.Output<List<MongoClusterConnectionString>> connectionStrings;
+  late final pulumi.Output<List<MongoClusterConnectionString>>
+  connectionStrings;
+
   /// The creation mode for the MongoDB Cluster. Possible values are `Default`, `GeoReplica` and `PointInTimeRestore`. Defaults to `Default`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> createMode;
+
   /// A `customerManagedKey` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<MongoClusterCustomerManagedKey?> customerManagedKey;
+
   /// Is the Data API for the MongoDB Cluster enabled? Defaults to `false`.
   ///
   /// &gt; **Note:** `dataApiModeEnabled` can only be set when `createMode` is `Default`. Once enabled, it can only be disabled by recreating the resource.
   late final pulumi.Output<bool?> dataApiModeEnabled;
+
   /// The high availability mode for the MongoDB Cluster. Possibles values are `Disabled` and `ZoneRedundantPreferred`.
   late final pulumi.Output<String?> highAvailabilityMode;
+
   /// An `identity` block as detailed below.
   ///
   /// &gt; **Note:** When adding or removing `identity`, a resource recreation will be triggered.
   late final pulumi.Output<MongoClusterIdentity?> identity;
+
   /// The supported Azure location where the MongoDB Cluster exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for the MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The preview features that can be enabled on the MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> previewFeatures;
+
   /// The Public Network Access setting for the MongoDB Cluster. Possibles values are `Disabled` and `Enabled`. Defaults to `Enabled`.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// The name of the resource group in which to create the MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `restore` block as defined below. Required when `createMode` is set to `PointInTimeRestore`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When `PointInTimeRestore` is enabled, service API will also assign a value to `sourceServerId`. The user has to explicitly set this property in the Terraform configuration or handle it using `ignoreChanges`.
   late final pulumi.Output<MongoClusterRestore?> restore;
+
   /// The Number of shards to provision on the MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<int?> shardCount;
+
   /// The location of the source MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> sourceLocation;
+
   /// The ID of the replication source MongoDB Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> sourceServerId;
+
   /// The size of the data disk space for the MongoDB Cluster.
   late final pulumi.Output<int?> storageSizeInGb;
+
   /// The storage type for the MongoDB Cluster. Possible values are `PremiumSSD` and `PremiumSSDv2`. Defaults to `PremiumSSD`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> storageType;
+
   /// A mapping of tags to assign to the MongoDB Cluster.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The version for the MongoDB Cluster. Possibles values are `5.0`, `6.0`, `7.0` and `8.0`.
   ///
   /// &gt; **Note:** `version` is required when `createMode` is `Default`.
@@ -297,34 +321,82 @@ class MongoCluster extends pulumi.CustomResource {
     MongoClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mongocluster/mongoCluster:MongoCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['administratorPassword', 'connectionStrings'],
-        ) {
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
+         'azure:mongocluster/mongoCluster:MongoCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'administratorPassword',
+           'connectionStrings',
+         ],
+       ) {
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
     administratorUsername = registerOutput<String?>('administratorUsername');
-    authenticationMethods = registerOutput<List<String>>('authenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationMethods = registerOutput<List<String>>(
+      'authenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     computeTier = registerOutput<String?>('computeTier');
-    connectionStrings = registerOutput<List<MongoClusterConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoClusterConnectionString>(guardedValue, (value) => MongoClusterConnectionString.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    connectionStrings = registerOutput<List<MongoClusterConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoClusterConnectionString.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoClusterCustomerManagedKey.fromMap,
+      ),
+    );
     dataApiModeEnabled = registerOutput<bool?>('dataApiModeEnabled');
     highAvailabilityMode = registerOutput<String?>('highAvailabilityMode');
-    identity = registerOutput<MongoClusterIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<MongoClusterIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    previewFeatures = registerOutput<List<String>?>('previewFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    previewFeatures = registerOutput<List<String>?>(
+      'previewFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<MongoClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<MongoClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterRestore.fromMap),
+    );
     shardCount = registerOutput<int?>('shardCount');
     sourceLocation = registerOutput<String?>('sourceLocation');
     sourceServerId = registerOutput<String?>('sourceServerId');
     storageSizeInGb = registerOutput<int?>('storageSizeInGb');
     storageType = registerOutput<String?>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String?>('version');
   }
 
@@ -347,33 +419,78 @@ class MongoCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mongocluster/mongoCluster:MongoCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
+         'azure:mongocluster/mongoCluster:MongoCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
     administratorUsername = registerOutput<String?>('administratorUsername');
-    authenticationMethods = registerOutput<List<String>>('authenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationMethods = registerOutput<List<String>>(
+      'authenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     computeTier = registerOutput<String?>('computeTier');
-    connectionStrings = registerOutput<List<MongoClusterConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoClusterConnectionString>(guardedValue, (value) => MongoClusterConnectionString.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    connectionStrings = registerOutput<List<MongoClusterConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoClusterConnectionString.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoClusterCustomerManagedKey.fromMap,
+      ),
+    );
     dataApiModeEnabled = registerOutput<bool?>('dataApiModeEnabled');
     highAvailabilityMode = registerOutput<String?>('highAvailabilityMode');
-    identity = registerOutput<MongoClusterIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<MongoClusterIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    previewFeatures = registerOutput<List<String>?>('previewFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    previewFeatures = registerOutput<List<String>?>(
+      'previewFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<MongoClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<MongoClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterRestore.fromMap),
+    );
     shardCount = registerOutput<int?>('shardCount');
     sourceLocation = registerOutput<String?>('sourceLocation');
     sourceServerId = registerOutput<String?>('sourceServerId');
     storageSizeInGb = registerOutput<int?>('storageSizeInGb');
     storageType = registerOutput<String?>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String?>('version');
   }
 
@@ -384,31 +501,79 @@ class MongoCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['administratorPassword', 'connectionStrings'],
+        additionalSecretOutputs: const [
+          'administratorPassword',
+          'connectionStrings',
+        ],
         isResourceReference: true,
       ) {
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
     administratorUsername = registerOutput<String?>('administratorUsername');
-    authenticationMethods = registerOutput<List<String>>('authenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationMethods = registerOutput<List<String>>(
+      'authenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     computeTier = registerOutput<String?>('computeTier');
-    connectionStrings = registerOutput<List<MongoClusterConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoClusterConnectionString>(guardedValue, (value) => MongoClusterConnectionString.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    connectionStrings = registerOutput<List<MongoClusterConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoClusterConnectionString.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<MongoClusterCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoClusterCustomerManagedKey.fromMap,
+      ),
+    );
     dataApiModeEnabled = registerOutput<bool?>('dataApiModeEnabled');
     highAvailabilityMode = registerOutput<String?>('highAvailabilityMode');
-    identity = registerOutput<MongoClusterIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<MongoClusterIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    previewFeatures = registerOutput<List<String>?>('previewFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    previewFeatures = registerOutput<List<String>?>(
+      'previewFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<MongoClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<MongoClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MongoClusterRestore.fromMap),
+    );
     shardCount = registerOutput<int?>('shardCount');
     sourceLocation = registerOutput<String?>('sourceLocation');
     sourceServerId = registerOutput<String?>('sourceServerId');
     storageSizeInGb = registerOutput<int?>('storageSizeInGb');
     storageType = registerOutput<String?>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String?>('version');
   }
 }

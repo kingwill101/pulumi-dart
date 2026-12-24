@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hci_storage_path_args.dart';
 import 'hci_storage_path_state.dart';
 
@@ -215,14 +216,19 @@ import 'hci_storage_path_state.dart';
 class HciStoragePath extends pulumi.CustomResource {
   /// The ID of Custom Location where the Azure Stack HCI Storage Path should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> customLocationId;
+
   /// The Azure Region where the Azure Stack HCI Storage Path should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Azure Stack HCI Storage Path. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The file path on the disk to create the Storage Path. Changing this forces a new resource to be created.
   late final pulumi.Output<String> path;
+
   /// The name of the Resource Group where the Azure Stack HCI Storage Path should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Azure Stack HCI Storage Path.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -235,17 +241,23 @@ class HciStoragePath extends pulumi.CustomResource {
     HciStoragePathArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:stack/hciStoragePath:HciStoragePath',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:stack/hciStoragePath:HciStoragePath',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [HciStoragePath] resource's state with the given [name] and [id].
@@ -267,17 +279,23 @@ class HciStoragePath extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:stack/hciStoragePath:HciStoragePath',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:stack/hciStoragePath:HciStoragePath',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [HciStoragePath] resource.
@@ -291,9 +309,15 @@ class HciStoragePath extends pulumi.CustomResource {
       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

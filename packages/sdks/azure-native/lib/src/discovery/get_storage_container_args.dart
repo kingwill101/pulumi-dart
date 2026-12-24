@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStorageContainer.
 /// {@endtemplate}
 /// {@macro pulumi_discovery_get_storage_container_args_doc}
-class GetStorageContainerArgs {
+class const GetStorageContainerArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the StorageContainer
-  final pulumi.Input<String> storageContainerName;
-
-  /// Creates a new [GetStorageContainerArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageContainerName] The name of the StorageContainer
-  const GetStorageContainerArgs({
-    required this.resourceGroupName,
-    required this.storageContainerName,
-  });
-
+  required final pulumi.Input<String> storageContainerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetStorageContainerArgs {
     };
   }
 
-  factory GetStorageContainerArgs.fromMap(Map<String, dynamic> map) {
-    return GetStorageContainerArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageContainerName: pulumi.Input.fromValue(map['storageContainerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageContainerName: pulumi.decodeInput(
+        map['storageContainerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

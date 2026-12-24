@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatasetBlobStorage.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_dataset_blob_storage_get_dataset_blob_storage_args_doc}
-class GetDatasetBlobStorageArgs {
+class const GetDatasetBlobStorageArgs({
   /// The ID of the Data Share in which this Data Share Blob Storage Dataset should be created.
-  final pulumi.Input<String> dataShareId;
+  required final pulumi.Input<String> dataShareId,
+
   /// The name of this Data Share Blob Storage Dataset.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDatasetBlobStorageArgs].
-  /// [dataShareId] The ID of the Data Share in which this Data Share Blob Storage Dataset should be created.
-  /// [name] The name of this Data Share Blob Storage Dataset.
-  const GetDatasetBlobStorageArgs({
-    required this.dataShareId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataShareId': dataShareId,
-      'name': name,
-    };
+    return <String, dynamic>{'dataShareId': dataShareId, 'name': name};
   }
 
-  factory GetDatasetBlobStorageArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatasetBlobStorageArgs(
-      dataShareId: pulumi.Input.fromValue(map['dataShareId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataShareId: pulumi.decodeInput(map['dataShareId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStorageBoxSubaccount.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_storage_box_subaccount_get_storage_box_subaccount_args_doc}
-class GetStorageBoxSubaccountArgs {
+class const GetStorageBoxSubaccountArgs({
   /// ID of the Storage Box Subaccount.
-  final pulumi.Input<int?>? id;
+  final pulumi.Input<int?>? id,
+
   /// Name of the Storage Box Subaccount.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// ID of the Storage Box.
-  final pulumi.Input<int> storageBoxId;
+  required final pulumi.Input<int> storageBoxId,
+
   /// Username of the Storage Box Subaccount.
-  final pulumi.Input<String?>? username;
+  final pulumi.Input<String?>? username,
+
   /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/hetzner#label-selector).
-  final pulumi.Input<String?>? withSelector;
-
-  /// Creates a new [GetStorageBoxSubaccountArgs].
-  /// [id] ID of the Storage Box Subaccount.
-  /// [name] Name of the Storage Box Subaccount.
-  /// [storageBoxId] ID of the Storage Box.
-  /// [username] Username of the Storage Box Subaccount.
-  /// [withSelector] Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/hetzner#label-selector).
-  const GetStorageBoxSubaccountArgs({
-    this.id,
-    this.name,
-    required this.storageBoxId,
-    this.username,
-    this.withSelector,
-  });
-
+  final pulumi.Input<String?>? withSelector,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -42,13 +32,19 @@ class GetStorageBoxSubaccountArgs {
     };
   }
 
-  factory GetStorageBoxSubaccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetStorageBoxSubaccountArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageBoxId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['storageBoxId'])),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      withSelector: (() { final guardedValue = map['withSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      storageBoxId: pulumi.decodeInput(map['storageBoxId'], pulumi.decodeInt),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
+      withSelector: pulumi.decodeOptionalInput(
+        map['withSelector'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CompanionAgentToolsetToolParameterOverride {
+class const CompanionAgentToolsetToolParameterOverride({
   /// The key of the context reference in ingested context references.
-  final pulumi.Input<String> contextReferenceKey;
+  required final pulumi.Input<String> contextReferenceKey,
+
   /// The path into the JSON object of the latest content ingested under `contextReferenceKey` (e.g. `email` or `user.email`). If omitted, the entire content under `contextReferenceKey` is used.
   /// If the path cannot be resolved when the tool is called, the value predicted by the model is used (or omitted if the model did not predict it).
-  final pulumi.Input<String?>? fieldPath;
+  final pulumi.Input<String?>? fieldPath,
+
   /// The name of the tool input parameter to override, as defined in the tool's input schema. For example, `userEmail`.
-  final pulumi.Input<String> parameterName;
-
-  /// Creates a new [CompanionAgentToolsetToolParameterOverride].
-  /// [contextReferenceKey] The key of the context reference in ingested context references.
-  /// [fieldPath] The path into the JSON object of the latest content ingested under `contextReferenceKey` (e.g. `email` or `user.email`). If omitted, the entire content under `contextReferenceKey` is used.
-  /// [parameterName] The name of the tool input parameter to override, as defined in the tool's input schema. For example, `userEmail`.
-  const CompanionAgentToolsetToolParameterOverride({
-    required this.contextReferenceKey,
-    this.fieldPath,
-    required this.parameterName,
-  });
-
+  required final pulumi.Input<String> parameterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contextReferenceKey': contextReferenceKey,
@@ -29,11 +21,20 @@ class CompanionAgentToolsetToolParameterOverride {
     };
   }
 
-  factory CompanionAgentToolsetToolParameterOverride.fromMap(Map<String, dynamic> map) {
-    return CompanionAgentToolsetToolParameterOverride(
-      contextReferenceKey: pulumi.Input.fromValue(map['contextReferenceKey'] as String),
-      fieldPath: (() { final guardedValue = map['fieldPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameterName: pulumi.Input.fromValue(map['parameterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contextReferenceKey: pulumi.decodeInput(
+        map['contextReferenceKey'],
+        pulumi.decodeString,
+      ),
+      fieldPath: pulumi.decodeOptionalInput(
+        map['fieldPath'],
+        pulumi.decodeString,
+      ),
+      parameterName: pulumi.decodeInput(
+        map['parameterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

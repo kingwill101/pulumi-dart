@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The local administrator login properties.
-class AdministratorProperties {
+class const AdministratorProperties({
   /// The administrator password.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The administrator user name.
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [AdministratorProperties].
-  /// [password] The administrator password.
-  /// [userName] The administrator user name.
-  const AdministratorProperties({
-    this.password,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': ?password,
-      'userName': ?userName,
-    };
+    return <String, dynamic>{'password': ?password, 'userName': ?userName};
   }
 
-  factory AdministratorProperties.fromMap(Map<String, dynamic> map) {
-    return AdministratorProperties(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

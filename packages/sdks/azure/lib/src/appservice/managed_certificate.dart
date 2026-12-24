@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_certificate_args.dart';
 import 'managed_certificate_state.dart';
 
@@ -630,22 +631,31 @@ import 'managed_certificate_state.dart';
 class ManagedCertificate extends pulumi.CustomResource {
   /// The Canonical Name of the Certificate.
   late final pulumi.Output<String> canonicalName;
+
   /// The ID of the App Service Custom Hostname Binding for the Certificate. Changing this forces a new App Service Managed Certificate to be created.
   late final pulumi.Output<String> customHostnameBindingId;
+
   /// The expiration date of the Certificate.
   late final pulumi.Output<String> expirationDate;
+
   /// The friendly name of the Certificate.
   late final pulumi.Output<String> friendlyName;
+
   /// The list of Host Names for the Certificate.
   late final pulumi.Output<List<String>> hostNames;
+
   /// The Start date for the Certificate.
   late final pulumi.Output<String> issueDate;
+
   /// The issuer of the Certificate.
   late final pulumi.Output<String> issuer;
+
   /// The Subject Name for the Certificate.
   late final pulumi.Output<String> subjectName;
+
   /// A mapping of tags which should be assigned to the App Service Managed Certificate.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The Certificate Thumbprint.
   late final pulumi.Output<String> thumbprint;
 
@@ -658,20 +668,32 @@ class ManagedCertificate extends pulumi.CustomResource {
     ManagedCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/managedCertificate:ManagedCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appservice/managedCertificate:ManagedCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     canonicalName = registerOutput<String>('canonicalName');
     customHostnameBindingId = registerOutput<String>('customHostnameBindingId');
     expirationDate = registerOutput<String>('expirationDate');
     friendlyName = registerOutput<String>('friendlyName');
-    hostNames = registerOutput<List<String>>('hostNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostNames = registerOutput<List<String>>(
+      'hostNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 
@@ -694,20 +716,32 @@ class ManagedCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/managedCertificate:ManagedCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/managedCertificate:ManagedCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     canonicalName = registerOutput<String>('canonicalName');
     customHostnameBindingId = registerOutput<String>('customHostnameBindingId');
     expirationDate = registerOutput<String>('expirationDate');
     friendlyName = registerOutput<String>('friendlyName');
-    hostNames = registerOutput<List<String>>('hostNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostNames = registerOutput<List<String>>(
+      'hostNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 
@@ -724,11 +758,23 @@ class ManagedCertificate extends pulumi.CustomResource {
     customHostnameBindingId = registerOutput<String>('customHostnameBindingId');
     expirationDate = registerOutput<String>('expirationDate');
     friendlyName = registerOutput<String>('friendlyName');
-    hostNames = registerOutput<List<String>>('hostNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostNames = registerOutput<List<String>>(
+      'hostNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 }

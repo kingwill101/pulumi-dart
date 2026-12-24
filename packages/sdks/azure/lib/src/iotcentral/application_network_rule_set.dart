@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_network_rule_set_args.dart';
 import 'application_network_rule_set_ip_rule.dart';
 import 'application_network_rule_set_state.dart';
@@ -322,10 +323,13 @@ import 'application_network_rule_set_state.dart';
 class ApplicationNetworkRuleSet extends pulumi.CustomResource {
   /// Whether these IP Rules apply for device connectivity to IoT Hub and Device Provisioning Service associated with this IoT Central Application. Possible values are `true`, `false`. Defaults to `true`
   late final pulumi.Output<bool?> applyToDevice;
+
   /// Specifies the default action for the IoT Central Application Network Rule Set. Possible values are `Allow` and `Deny`. Defaults to `Deny`.
   late final pulumi.Output<String?> defaultAction;
+
   /// The ID of the IoT Central Application. Changing this forces a new resource to be created.
   late final pulumi.Output<String> iotcentralApplicationId;
+
   /// One or more `ipRule` blocks as defined below.
   late final pulumi.Output<List<ApplicationNetworkRuleSetIpRule>?> ipRules;
 
@@ -338,15 +342,24 @@ class ApplicationNetworkRuleSet extends pulumi.CustomResource {
     ApplicationNetworkRuleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iotcentral/applicationNetworkRuleSet:ApplicationNetworkRuleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:iotcentral/applicationNetworkRuleSet:ApplicationNetworkRuleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applyToDevice = registerOutput<bool?>('applyToDevice');
     defaultAction = registerOutput<String?>('defaultAction');
     iotcentralApplicationId = registerOutput<String>('iotcentralApplicationId');
-    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationNetworkRuleSetIpRule>(guardedValue, (value) => ApplicationNetworkRuleSetIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationNetworkRuleSetIpRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ApplicationNetworkRuleSet] resource's state with the given [name] and [id].
@@ -368,15 +381,24 @@ class ApplicationNetworkRuleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iotcentral/applicationNetworkRuleSet:ApplicationNetworkRuleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:iotcentral/applicationNetworkRuleSet:ApplicationNetworkRuleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applyToDevice = registerOutput<bool?>('applyToDevice');
     defaultAction = registerOutput<String?>('defaultAction');
     iotcentralApplicationId = registerOutput<String>('iotcentralApplicationId');
-    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationNetworkRuleSetIpRule>(guardedValue, (value) => ApplicationNetworkRuleSetIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationNetworkRuleSetIpRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApplicationNetworkRuleSet] resource.
@@ -391,6 +413,15 @@ class ApplicationNetworkRuleSet extends pulumi.CustomResource {
     applyToDevice = registerOutput<bool?>('applyToDevice');
     defaultAction = registerOutput<String?>('defaultAction');
     iotcentralApplicationId = registerOutput<String>('iotcentralApplicationId');
-    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationNetworkRuleSetIpRule>(guardedValue, (value) => ApplicationNetworkRuleSetIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<ApplicationNetworkRuleSetIpRule>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationNetworkRuleSetIpRule.fromMap,
+        ),
+      ),
+    );
   }
 }

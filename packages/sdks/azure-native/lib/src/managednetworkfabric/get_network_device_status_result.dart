@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNetworkDeviceStatus.
-class GetNetworkDeviceStatusResult {
+class const GetNetworkDeviceStatusResult({
   /// Primary or Secondary power end.
-  final String? operationalStatus;
+  final String? operationalStatus,
+
   /// On or Off power cycle state.
-  final String? powerCycleState;
+  final String? powerCycleState,
+
   /// The serial number of the device
-  final String? serialNumber;
-
-  /// Creates a new [GetNetworkDeviceStatusResult].
-  /// [operationalStatus] Primary or Secondary power end.
-  /// [powerCycleState] On or Off power cycle state.
-  /// [serialNumber] The serial number of the device
-  const GetNetworkDeviceStatusResult({
-    this.operationalStatus,
-    this.powerCycleState,
-    this.serialNumber,
-  });
-
+  final String? serialNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operationalStatus': ?operationalStatus,
@@ -28,11 +21,20 @@ class GetNetworkDeviceStatusResult {
     };
   }
 
-  factory GetNetworkDeviceStatusResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkDeviceStatusResult(
-      operationalStatus: (() { final guardedValue = map['operationalStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      powerCycleState: (() { final guardedValue = map['powerCycleState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationalStatus: pulumi.decodeOptional(
+        map['operationalStatus'],
+        pulumi.decodeString,
+      ),
+      powerCycleState: pulumi.decodeOptional(
+        map['powerCycleState'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeOptional(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

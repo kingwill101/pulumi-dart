@@ -1,39 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_kubernetes_cluster_key_vault_secrets_provider_secret_identity.dart';
 
-class GetKubernetesClusterKeyVaultSecretsProvider {
+class const GetKubernetesClusterKeyVaultSecretsProvider({
   /// A `secretIdentity` block as documented below.
-  final pulumi.Input<List<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity>> secretIdentities;
+  required final pulumi.Input<
+    List<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity>
+  >
+  secretIdentities,
+
   /// Is secret rotation enabled?
-  final pulumi.Input<bool> secretRotationEnabled;
+  required final pulumi.Input<bool> secretRotationEnabled,
+
   /// The interval to poll for secret rotation.
-  final pulumi.Input<String> secretRotationInterval;
-
-  /// Creates a new [GetKubernetesClusterKeyVaultSecretsProvider].
-  /// [secretIdentities] A `secretIdentity` block as documented below.
-  /// [secretRotationEnabled] Is secret rotation enabled?
-  /// [secretRotationInterval] The interval to poll for secret rotation.
-  const GetKubernetesClusterKeyVaultSecretsProvider({
-    required this.secretIdentities,
-    required this.secretRotationEnabled,
-    required this.secretRotationInterval,
-  });
-
+  required final pulumi.Input<String> secretRotationInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'secretIdentities': pulumi.Input.mapInputValue<List<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity>, List<Map<String, dynamic>>>(secretIdentities, (value) => pulumi.Input.encodeList<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'secretIdentities':
+          pulumi.Input.mapInputValue<
+            List<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity>,
+            List<Map<String, dynamic>>
+          >(
+            secretIdentities,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'secretRotationEnabled': secretRotationEnabled,
       'secretRotationInterval': secretRotationInterval,
     };
   }
 
-  factory GetKubernetesClusterKeyVaultSecretsProvider.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterKeyVaultSecretsProvider(
-      secretIdentities: pulumi.Input.fromValue(pulumi.Input.decodeList<GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity>(map['secretIdentities']!, (value) => GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity.fromMap((value as Map).cast<String, dynamic>()))),
-      secretRotationEnabled: pulumi.Input.fromValue(map['secretRotationEnabled'] as bool),
-      secretRotationInterval: pulumi.Input.fromValue(map['secretRotationInterval'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretIdentities: pulumi.decodeInput(
+        map['secretIdentities'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity.fromMap,
+        ),
+      ),
+      secretRotationEnabled: pulumi.decodeInput(
+        map['secretRotationEnabled'],
+        pulumi.decodeBool,
+      ),
+      secretRotationInterval: pulumi.decodeInput(
+        map['secretRotationInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

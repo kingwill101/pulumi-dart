@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActivityCustomEntityQuery.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_activity_custom_entity_query_args_doc}
-class GetActivityCustomEntityQueryArgs {
+class const GetActivityCustomEntityQueryArgs({
   /// entity query ID
-  final pulumi.Input<String> entityQueryId;
+  required final pulumi.Input<String> entityQueryId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetActivityCustomEntityQueryArgs].
-  /// [entityQueryId] entity query ID
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetActivityCustomEntityQueryArgs({
-    required this.entityQueryId,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityQueryId': entityQueryId,
@@ -32,11 +24,20 @@ class GetActivityCustomEntityQueryArgs {
     };
   }
 
-  factory GetActivityCustomEntityQueryArgs.fromMap(Map<String, dynamic> map) {
-    return GetActivityCustomEntityQueryArgs(
-      entityQueryId: pulumi.Input.fromValue(map['entityQueryId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityQueryId: pulumi.decodeInput(
+        map['entityQueryId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

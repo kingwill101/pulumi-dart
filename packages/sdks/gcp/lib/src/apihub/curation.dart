@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'curation_args.dart';
 import 'curation_endpoint.dart';
 import 'curation_plugin_instance_action.dart';
@@ -210,6 +211,7 @@ import 'curation_state.dart';
 class Curation extends pulumi.CustomResource {
   /// The time at which the curation was created.
   late final pulumi.Output<String> createTime;
+
   /// The ID to use for the curation resource, which will become the final
   /// component of the curations's resource name. This field is optional.
   /// * If provided, the same will be used. The service will throw an error if
@@ -219,6 +221,7 @@ class Curation extends pulumi.CustomResource {
   /// This value should be 4-500 characters, and valid characters
   /// are /a-z[0-9]-_/.
   late final pulumi.Output<String> curationId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -226,10 +229,13 @@ class Curation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the curation.
   late final pulumi.Output<String?> description;
+
   /// The display name of the curation.
   late final pulumi.Output<String> displayName;
+
   /// The endpoint to be triggered for curation.
   /// The endpoint will be invoked with a request payload containing
   /// ApiMetadata.
@@ -237,6 +243,7 @@ class Curation extends pulumi.CustomResource {
   /// ApiMetadata.
   /// Structure is documented below.
   late final pulumi.Output<CurationEndpoint> endpoint;
+
   /// The error code of the last execution of the curation. The error code is
   /// populated only when the last execution state is failed.
   /// Possible values:
@@ -244,29 +251,37 @@ class Curation extends pulumi.CustomResource {
   /// INTERNAL_ERROR
   /// UNAUTHORIZED
   late final pulumi.Output<String> lastExecutionErrorCode;
+
   /// Error message describing the failure, if any, during the last execution of
   /// the curation.
   late final pulumi.Output<String> lastExecutionErrorMessage;
+
   /// The last execution state of the curation.
   /// Possible values:
   /// LAST_EXECUTION_STATE_UNSPECIFIED
   /// SUCCEEDED
   /// FAILED
   late final pulumi.Output<String> lastExecutionState;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The name of the curation.
   /// Format:
   /// `projects/{project}/locations/{location}/curations/{curation}`
   late final pulumi.Output<String> name;
+
   /// The plugin instances and associated actions that are using the curation.
   /// Note: A particular curation could be used by multiple plugin instances or
   /// multiple actions in a plugin instance.
   /// Structure is documented below.
-  late final pulumi.Output<List<CurationPluginInstanceAction>> pluginInstanceActions;
+  late final pulumi.Output<List<CurationPluginInstanceAction>>
+  pluginInstanceActions;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The time at which the curation was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -279,23 +294,38 @@ class Curation extends pulumi.CustomResource {
     CurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apihub/curation:Curation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apihub/curation:Curation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     curationId = registerOutput<String>('curationId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    endpoint = registerOutput<CurationEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CurationEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoint = registerOutput<CurationEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CurationEndpoint.fromMap),
+    );
     lastExecutionErrorCode = registerOutput<String>('lastExecutionErrorCode');
-    lastExecutionErrorMessage = registerOutput<String>('lastExecutionErrorMessage');
+    lastExecutionErrorMessage = registerOutput<String>(
+      'lastExecutionErrorMessage',
+    );
     lastExecutionState = registerOutput<String>('lastExecutionState');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>('pluginInstanceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CurationPluginInstanceAction>(guardedValue, (value) => CurationPluginInstanceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>(
+      'pluginInstanceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CurationPluginInstanceAction.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -319,23 +349,38 @@ class Curation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apihub/curation:Curation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apihub/curation:Curation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     curationId = registerOutput<String>('curationId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    endpoint = registerOutput<CurationEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CurationEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoint = registerOutput<CurationEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CurationEndpoint.fromMap),
+    );
     lastExecutionErrorCode = registerOutput<String>('lastExecutionErrorCode');
-    lastExecutionErrorMessage = registerOutput<String>('lastExecutionErrorMessage');
+    lastExecutionErrorMessage = registerOutput<String>(
+      'lastExecutionErrorMessage',
+    );
     lastExecutionState = registerOutput<String>('lastExecutionState');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>('pluginInstanceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CurationPluginInstanceAction>(guardedValue, (value) => CurationPluginInstanceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>(
+      'pluginInstanceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CurationPluginInstanceAction.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -354,13 +399,28 @@ class Curation extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    endpoint = registerOutput<CurationEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CurationEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoint = registerOutput<CurationEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CurationEndpoint.fromMap),
+    );
     lastExecutionErrorCode = registerOutput<String>('lastExecutionErrorCode');
-    lastExecutionErrorMessage = registerOutput<String>('lastExecutionErrorMessage');
+    lastExecutionErrorMessage = registerOutput<String>(
+      'lastExecutionErrorMessage',
+    );
     lastExecutionState = registerOutput<String>('lastExecutionState');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>('pluginInstanceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CurationPluginInstanceAction>(guardedValue, (value) => CurationPluginInstanceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    pluginInstanceActions = registerOutput<List<CurationPluginInstanceAction>>(
+      'pluginInstanceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CurationPluginInstanceAction.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'script_execution_args.dart';
 import 'system_data_response.dart';
 
@@ -294,42 +295,60 @@ import 'system_data_response.dart';
 class ScriptExecution extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Standard error output stream from the powershell execution
   late final pulumi.Output<List<String>> errors;
+
   /// Error message if the script was able to run, but if the script itself had
   /// errors or powershell threw an exception
   late final pulumi.Output<String?> failureReason;
+
   /// Time the script execution was finished
   late final pulumi.Output<String> finishedAt;
+
   /// Parameters that will be hidden/not visible to ARM, such as passwords and
   /// credentials
   late final pulumi.Output<List<dynamic>?> hiddenParameters;
+
   /// Standard information out stream from the powershell execution
   late final pulumi.Output<List<String>> information;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// User-defined dictionary.
   late final pulumi.Output<Map<String, dynamic>?> namedOutputs;
+
   /// Standard output stream from the powershell execution
   late final pulumi.Output<List<String>?> output;
+
   /// Parameters the script will accept
   late final pulumi.Output<List<dynamic>?> parameters;
+
   /// The state of the script execution resource
   late final pulumi.Output<String> provisioningState;
+
   /// Time to live for the resource. If not provided, will be available for 60 days
   late final pulumi.Output<String?> retention;
+
   /// A reference to the script cmdlet resource if user is running a AVS script
   late final pulumi.Output<String?> scriptCmdletId;
+
   /// Time the script execution was started
   late final pulumi.Output<String> startedAt;
+
   /// Time the script execution was submitted
   late final pulumi.Output<String> submittedAt;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Time limit for execution
   late final pulumi.Output<String> timeout;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Standard warning out stream from the powershell execution
   late final pulumi.Output<List<String>> warnings;
 
@@ -342,30 +361,76 @@ class ScriptExecution extends pulumi.CustomResource {
     ScriptExecutionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:avs:ScriptExecution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:avs:ScriptExecution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     failureReason = registerOutput<String?>('failureReason');
     finishedAt = registerOutput<String>('finishedAt');
-    hiddenParameters = registerOutput<List<dynamic>?>('hiddenParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    information = registerOutput<List<String>>('information', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hiddenParameters = registerOutput<List<dynamic>?>(
+      'hiddenParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    information = registerOutput<List<String>>(
+      'information',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    namedOutputs = registerOutput<Map<String, dynamic>?>('namedOutputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
-    output = registerOutput<List<String>?>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<List<dynamic>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    namedOutputs = registerOutput<Map<String, dynamic>?>(
+      'namedOutputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
+    output = registerOutput<List<String>?>(
+      'output',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<List<dynamic>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     retention = registerOutput<String?>('retention');
     scriptCmdletId = registerOutput<String?>('scriptCmdletId');
     startedAt = registerOutput<String>('startedAt');
     submittedAt = registerOutput<String>('submittedAt');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeout = registerOutput<String>('timeout');
     type = registerOutput<String>('type');
-    warnings = registerOutput<List<String>>('warnings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    warnings = registerOutput<List<String>>(
+      'warnings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ScriptExecution] resource.
@@ -378,23 +443,69 @@ class ScriptExecution extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     failureReason = registerOutput<String?>('failureReason');
     finishedAt = registerOutput<String>('finishedAt');
-    hiddenParameters = registerOutput<List<dynamic>?>('hiddenParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    information = registerOutput<List<String>>('information', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    namedOutputs = registerOutput<Map<String, dynamic>?>('namedOutputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
-    output = registerOutput<List<String>?>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<List<dynamic>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    hiddenParameters = registerOutput<List<dynamic>?>(
+      'hiddenParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    information = registerOutput<List<String>>(
+      'information',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    namedOutputs = registerOutput<Map<String, dynamic>?>(
+      'namedOutputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
+    output = registerOutput<List<String>?>(
+      'output',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<List<dynamic>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     retention = registerOutput<String?>('retention');
     scriptCmdletId = registerOutput<String?>('scriptCmdletId');
     startedAt = registerOutput<String>('startedAt');
     submittedAt = registerOutput<String>('submittedAt');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeout = registerOutput<String>('timeout');
     type = registerOutput<String>('type');
-    warnings = registerOutput<List<String>>('warnings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    warnings = registerOutput<List<String>>(
+      'warnings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

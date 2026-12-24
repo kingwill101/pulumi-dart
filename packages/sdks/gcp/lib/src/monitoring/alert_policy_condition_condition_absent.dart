@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_policy_condition_condition_absent_aggregation.dart';
 import 'alert_policy_condition_condition_absent_trigger.dart';
 
-class AlertPolicyConditionConditionAbsent {
+class const AlertPolicyConditionConditionAbsent({
   /// Specifies the alignment of data points in
   /// individual time series as well as how to
   /// combine the retrieved time series together
@@ -15,13 +16,16 @@ class AlertPolicyConditionConditionAbsent {
   /// Multiple aggregations are applied in the
   /// order specified.
   /// Structure is documented below.
-  final pulumi.Input<List<AlertPolicyConditionConditionAbsentAggregation>?>? aggregations;
+  final pulumi.Input<List<AlertPolicyConditionConditionAbsentAggregation>?>?
+  aggregations,
+
   /// The amount of time that a time series must
   /// fail to report new data to be considered
   /// failing. Currently, only values that are a
   /// multiple of a minute--e.g. 60s, 120s, or 300s
   /// --are supported.
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// A filter that identifies which time series
   /// should be compared with the threshold.The
   /// filter is similar to the one that is
@@ -34,7 +38,8 @@ class AlertPolicyConditionConditionAbsent {
   /// resource labels, and metric labels. This
   /// field may not exceed 2048 Unicode characters
   /// in length.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The number/percent of time series for which
   /// the comparison must hold in order for the
   /// condition to trigger. If unspecified, then
@@ -42,35 +47,47 @@ class AlertPolicyConditionConditionAbsent {
   /// is true for any of the time series that have
   /// been identified by filter and aggregations.
   /// Structure is documented below.
-  final pulumi.Input<AlertPolicyConditionConditionAbsentTrigger?>? trigger;
-
-  /// Creates a new [AlertPolicyConditionConditionAbsent].
-  /// [aggregations] Specifies the alignment of data points in
-  /// [duration] The amount of time that a time series must
-  /// [filter] A filter that identifies which time series
-  /// [trigger] The number/percent of time series for which
-  const AlertPolicyConditionConditionAbsent({
-    this.aggregations,
-    required this.duration,
-    this.filter,
-    this.trigger,
-  });
-
+  final pulumi.Input<AlertPolicyConditionConditionAbsentTrigger?>? trigger,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'aggregations': ?pulumi.Input.mapOptionalInputValue<List<AlertPolicyConditionConditionAbsentAggregation>, List<Map<String, dynamic>>>(aggregations, (value) => pulumi.Input.encodeList<AlertPolicyConditionConditionAbsentAggregation, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'aggregations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AlertPolicyConditionConditionAbsentAggregation>,
+            List<Map<String, dynamic>>
+          >(
+            aggregations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AlertPolicyConditionConditionAbsentAggregation,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'duration': duration,
       'filter': ?filter,
-      'trigger': ?pulumi.Input.mapOptionalInputValue<AlertPolicyConditionConditionAbsentTrigger, Map<String, dynamic>>(trigger, (value) => value.toMap()),
+      'trigger':
+          ?pulumi.Input.mapOptionalInputValue<
+            AlertPolicyConditionConditionAbsentTrigger,
+            Map<String, dynamic>
+          >(trigger, (value) => value.toMap()),
     };
   }
 
-  factory AlertPolicyConditionConditionAbsent.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyConditionConditionAbsent(
-      aggregations: (() { final guardedValue = map['aggregations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AlertPolicyConditionConditionAbsentAggregation>(guardedValue, (value) => AlertPolicyConditionConditionAbsentAggregation.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trigger: (() { final guardedValue = map['trigger']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AlertPolicyConditionConditionAbsentTrigger.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregations: pulumi.decodeOptionalInput(
+        map['aggregations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPolicyConditionConditionAbsentAggregation.fromMap,
+        ),
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      trigger: pulumi.decodeOptionalObjectInput(
+        map['trigger'],
+        AlertPolicyConditionConditionAbsentTrigger.fromMap,
+      ),
     );
   }
 }

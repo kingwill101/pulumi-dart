@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesIbs {
+class const DomainFeaturesIbs({
   /// Sets the value for the Instruction Based Sampling feature's configuration.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DomainFeaturesIbs].
-  /// [value] Sets the value for the Instruction Based Sampling feature's configuration.
-  const DomainFeaturesIbs({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory DomainFeaturesIbs.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesIbs(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

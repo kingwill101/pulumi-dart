@@ -3,35 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of IpamPool resource properties which are specific to the Pool resource.
-class IpamPoolPropertiesResponse {
+class const IpamPoolPropertiesResponse({
   /// List of IP address prefixes of the resource.
-  final pulumi.Input<List<String>> addressPrefixes;
-  final pulumi.Input<String?>? description;
+  required final pulumi.Input<List<String>> addressPrefixes,
+  final pulumi.Input<String?>? description,
+
   /// String representing a friendly name for the resource.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// List of IP address type for the IpamPool.
-  final pulumi.Input<List<String>> ipAddressType;
+  required final pulumi.Input<List<String>> ipAddressType,
+
   /// String representing parent IpamPool resource name. If empty the IpamPool will be a root pool.
-  final pulumi.Input<String?>? parentPoolName;
+  final pulumi.Input<String?>? parentPoolName,
+
   /// Provisioning states of a resource.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [IpamPoolPropertiesResponse].
-  /// [addressPrefixes] List of IP address prefixes of the resource.
-  /// [description] Optional.
-  /// [displayName] String representing a friendly name for the resource.
-  /// [ipAddressType] List of IP address type for the IpamPool.
-  /// [parentPoolName] String representing parent IpamPool resource name. If empty the IpamPool will be a root pool.
-  /// [provisioningState] Provisioning states of a resource.
-  const IpamPoolPropertiesResponse({
-    required this.addressPrefixes,
-    this.description,
-    this.displayName,
-    required this.ipAddressType,
-    this.parentPoolName,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': addressPrefixes,
@@ -43,14 +31,32 @@ class IpamPoolPropertiesResponse {
     };
   }
 
-  factory IpamPoolPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return IpamPoolPropertiesResponse(
-      addressPrefixes: pulumi.Input.fromValue((map['addressPrefixes'] as List).cast<String>()),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddressType: pulumi.Input.fromValue((map['ipAddressType'] as List).cast<String>()),
-      parentPoolName: (() { final guardedValue = map['parentPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      ipAddressType: pulumi.decodeInput(
+        map['ipAddressType'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      parentPoolName: pulumi.decodeOptionalInput(
+        map['parentPoolName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

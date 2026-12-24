@@ -1,53 +1,68 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'parser_changelog.dart';
 import 'parser_creator.dart';
 import 'parser_low_code.dart';
 import 'parser_version_info.dart';
 
 /// Input properties used for looking up and filtering Parser resources.
-class ParserState {
+class const ParserState({
   /// if the parser is built using config
   /// documentation:
   /// https://cloud.google.com/chronicle/docs/preview/parser-extensions/parsing-overview
-  final pulumi.Input<String?>? cbn;
+  final pulumi.Input<String?>? cbn,
+
   /// Changelogs of a parser.
   /// Structure is documented below.
-  final pulumi.Input<List<ParserChangelog>?>? changelogs;
+  final pulumi.Input<List<ParserChangelog>?>? changelogs,
+
   /// (Output)
   /// Time at which changelog was created.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// Information about the creator of the parser.
   /// Structure is documented below.
-  final pulumi.Input<List<ParserCreator>?>? creators;
+  final pulumi.Input<List<ParserCreator>?>? creators,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Dynamic parsing config applied over the parser, if any.
-  final pulumi.Input<String?>? dynamicParsingConfig;
+  final pulumi.Input<String?>? dynamicParsingConfig,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String?>? instance;
+  final pulumi.Input<String?>? instance,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String?>? logtype;
+  final pulumi.Input<String?>? logtype,
+
   /// Message to represent LowCodeParser.
   /// Structure is documented below.
-  final pulumi.Input<ParserLowCode?>? lowCode;
+  final pulumi.Input<ParserLowCode?>? lowCode,
+
   /// name of the parser resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Output only. The server-generated ID of the parser.
-  final pulumi.Input<String?>? parser;
+  final pulumi.Input<String?>? parser,
+
   /// Extension applied over the parser, if any.
-  final pulumi.Input<String?>? parserExtension;
+  final pulumi.Input<String?>? parserExtension,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The release stage of the parser
   /// After internal validations the prebuilt parser will directly start as
   /// Release Candidate. The releaseStage of prebuilt parsers are changed
@@ -70,27 +85,33 @@ class ParserState {
   /// ARCHIVED
   /// FAULTY
   /// ARCHIVED_IN_USE
-  final pulumi.Input<String?>? releaseStage;
+  final pulumi.Input<String?>? releaseStage,
+
   /// The state of the parser
   /// Possible values:
   /// ACTIVE
   /// INACTIVE
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// The type of the parser
   /// Possible values:
   /// CUSTOM
   /// PREBUILT
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Flag to bypass parser validation when no logs are found.
   /// If enabled, the parser won't be be rejected during the validation
   /// phase when no logs are found.
-  final pulumi.Input<bool?>? validatedOnEmptyLogs;
+  final pulumi.Input<bool?>? validatedOnEmptyLogs,
+
   /// The Validation report generated during parser validation.
-  final pulumi.Input<String?>? validationReport;
+  final pulumi.Input<String?>? validationReport,
+
   /// If true, bypasses parser validation.
   /// If enabled, the parser won't be rejected during the validation
   /// phase and validation will be skipped.
-  final pulumi.Input<bool?>? validationSkipped;
+  final pulumi.Input<bool?>? validationSkipped,
+
   /// The validation stage of the parser
   /// When a customer submits a new parser for validation, it starts with a
   /// new stage.
@@ -107,72 +128,51 @@ class ParserState {
   /// DELETE_CANDIDATE
   /// INTERNAL_ERROR
   /// VALIDATION_SKIPPED
-  final pulumi.Input<String?>? validationStage;
+  final pulumi.Input<String?>? validationStage,
+
   /// ParserVersionInfo gives the version information of the parser and related
   /// properties like pinned etc.
   /// Structure is documented below.
-  final pulumi.Input<ParserVersionInfo?>? versionInfo;
-
-  /// Creates a new [ParserState].
-  /// [cbn] if the parser is built using config
-  /// [changelogs] Changelogs of a parser.
-  /// [createTime] (Output)
-  /// [creators] Information about the creator of the parser.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [dynamicParsingConfig] Dynamic parsing config applied over the parser, if any.
-  /// [instance] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [location] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [logtype] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [lowCode] Message to represent LowCodeParser.
-  /// [name] name of the parser resource.
-  /// [parser] Output only. The server-generated ID of the parser.
-  /// [parserExtension] Extension applied over the parser, if any.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [releaseStage] The release stage of the parser
-  /// [state] The state of the parser
-  /// [type] The type of the parser
-  /// [validatedOnEmptyLogs] Flag to bypass parser validation when no logs are found.
-  /// [validationReport] The Validation report generated during parser validation.
-  /// [validationSkipped] If true, bypasses parser validation.
-  /// [validationStage] The validation stage of the parser
-  /// [versionInfo] ParserVersionInfo gives the version information of the parser and related
-  const ParserState({
-    this.cbn,
-    this.changelogs,
-    this.createTime,
-    this.creators,
-    this.deletionPolicy,
-    this.dynamicParsingConfig,
-    this.instance,
-    this.location,
-    this.logtype,
-    this.lowCode,
-    this.name,
-    this.parser,
-    this.parserExtension,
-    this.project,
-    this.releaseStage,
-    this.state,
-    this.type,
-    this.validatedOnEmptyLogs,
-    this.validationReport,
-    this.validationSkipped,
-    this.validationStage,
-    this.versionInfo,
-  });
-
+  final pulumi.Input<ParserVersionInfo?>? versionInfo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cbn': ?cbn,
-      'changelogs': ?pulumi.Input.mapOptionalInputValue<List<ParserChangelog>, List<Map<String, dynamic>>>(changelogs, (value) => pulumi.Input.encodeList<ParserChangelog, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'changelogs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ParserChangelog>,
+            List<Map<String, dynamic>>
+          >(
+            changelogs,
+            (value) =>
+                pulumi.Input.encodeList<ParserChangelog, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'createTime': ?createTime,
-      'creators': ?pulumi.Input.mapOptionalInputValue<List<ParserCreator>, List<Map<String, dynamic>>>(creators, (value) => pulumi.Input.encodeList<ParserCreator, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'creators':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ParserCreator>,
+            List<Map<String, dynamic>>
+          >(
+            creators,
+            (value) =>
+                pulumi.Input.encodeList<ParserCreator, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'deletionPolicy': ?deletionPolicy,
       'dynamicParsingConfig': ?dynamicParsingConfig,
       'instance': ?instance,
       'location': ?location,
       'logtype': ?logtype,
-      'lowCode': ?pulumi.Input.mapOptionalInputValue<ParserLowCode, Map<String, dynamic>>(lowCode, (value) => value.toMap()),
+      'lowCode':
+          ?pulumi.Input.mapOptionalInputValue<
+            ParserLowCode,
+            Map<String, dynamic>
+          >(lowCode, (value) => value.toMap()),
       'name': ?name,
       'parser': ?parser,
       'parserExtension': ?parserExtension,
@@ -184,34 +184,83 @@ class ParserState {
       'validationReport': ?validationReport,
       'validationSkipped': ?validationSkipped,
       'validationStage': ?validationStage,
-      'versionInfo': ?pulumi.Input.mapOptionalInputValue<ParserVersionInfo, Map<String, dynamic>>(versionInfo, (value) => value.toMap()),
+      'versionInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            ParserVersionInfo,
+            Map<String, dynamic>
+          >(versionInfo, (value) => value.toMap()),
     };
   }
 
-  factory ParserState.fromMap(Map<String, dynamic> map) {
-    return ParserState(
-      cbn: (() { final guardedValue = map['cbn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      changelogs: (() { final guardedValue = map['changelogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ParserChangelog>(guardedValue, (value) => ParserChangelog.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      creators: (() { final guardedValue = map['creators']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ParserCreator>(guardedValue, (value) => ParserCreator.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dynamicParsingConfig: (() { final guardedValue = map['dynamicParsingConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logtype: (() { final guardedValue = map['logtype']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lowCode: (() { final guardedValue = map['lowCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ParserLowCode.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parser: (() { final guardedValue = map['parser']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parserExtension: (() { final guardedValue = map['parserExtension']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      releaseStage: (() { final guardedValue = map['releaseStage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validatedOnEmptyLogs: (() { final guardedValue = map['validatedOnEmptyLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      validationReport: (() { final guardedValue = map['validationReport']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationSkipped: (() { final guardedValue = map['validationSkipped']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      validationStage: (() { final guardedValue = map['validationStage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      versionInfo: (() { final guardedValue = map['versionInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ParserVersionInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cbn: pulumi.decodeOptionalInput(map['cbn'], pulumi.decodeString),
+      changelogs: pulumi.decodeOptionalInput(
+        map['changelogs'],
+        (value) => pulumi.decodeObjectList(value, ParserChangelog.fromMap),
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      creators: pulumi.decodeOptionalInput(
+        map['creators'],
+        (value) => pulumi.decodeObjectList(value, ParserCreator.fromMap),
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      dynamicParsingConfig: pulumi.decodeOptionalInput(
+        map['dynamicParsingConfig'],
+        pulumi.decodeString,
+      ),
+      instance: pulumi.decodeOptionalInput(
+        map['instance'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      logtype: pulumi.decodeOptionalInput(map['logtype'], pulumi.decodeString),
+      lowCode: pulumi.decodeOptionalObjectInput(
+        map['lowCode'],
+        ParserLowCode.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parser: pulumi.decodeOptionalInput(map['parser'], pulumi.decodeString),
+      parserExtension: pulumi.decodeOptionalInput(
+        map['parserExtension'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      releaseStage: pulumi.decodeOptionalInput(
+        map['releaseStage'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      validatedOnEmptyLogs: pulumi.decodeOptionalInput(
+        map['validatedOnEmptyLogs'],
+        pulumi.decodeBool,
+      ),
+      validationReport: pulumi.decodeOptionalInput(
+        map['validationReport'],
+        pulumi.decodeString,
+      ),
+      validationSkipped: pulumi.decodeOptionalInput(
+        map['validationSkipped'],
+        pulumi.decodeBool,
+      ),
+      validationStage: pulumi.decodeOptionalInput(
+        map['validationStage'],
+        pulumi.decodeString,
+      ),
+      versionInfo: pulumi.decodeOptionalObjectInput(
+        map['versionInfo'],
+        ParserVersionInfo.fromMap,
+      ),
     );
   }
 }

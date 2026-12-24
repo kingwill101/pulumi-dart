@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details about a vCenter Server management appliance.
-class VcenterResponse {
+class const VcenterResponse({
   /// Fully qualified domain name of the appliance.
-  final pulumi.Input<String> fqdn;
+  required final pulumi.Input<String> fqdn,
+
   /// Internal IP address of the appliance.
-  final pulumi.Input<String> internalIp;
+  required final pulumi.Input<String> internalIp,
+
   /// The state of the appliance.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Version of the appliance.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [VcenterResponse].
-  /// [fqdn] Fully qualified domain name of the appliance.
-  /// [internalIp] Internal IP address of the appliance.
-  /// [state] The state of the appliance.
-  /// [version] Version of the appliance.
-  const VcenterResponse({
-    required this.fqdn,
-    required this.internalIp,
-    required this.state,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdn': fqdn,
@@ -34,12 +25,12 @@ class VcenterResponse {
     };
   }
 
-  factory VcenterResponse.fromMap(Map<String, dynamic> map) {
-    return VcenterResponse(
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-      internalIp: pulumi.Input.fromValue(map['internalIp'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString),
+      internalIp: pulumi.decodeInput(map['internalIp'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

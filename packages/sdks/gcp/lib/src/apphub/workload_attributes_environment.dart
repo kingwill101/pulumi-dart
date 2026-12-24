@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadAttributesEnvironment {
+class const WorkloadAttributesEnvironment({
   /// Environment type.
   /// Possible values are: `PRODUCTION`, `STAGING`, `TEST`, `DEVELOPMENT`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [WorkloadAttributesEnvironment].
-  /// [type] Environment type.
-  const WorkloadAttributesEnvironment({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory WorkloadAttributesEnvironment.fromMap(Map<String, dynamic> map) {
-    return WorkloadAttributesEnvironment(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

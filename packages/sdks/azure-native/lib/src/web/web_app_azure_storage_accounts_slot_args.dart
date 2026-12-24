@@ -1,55 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_storage_info_value.dart';
 
 /// {@template pulumi_web_web_app_azure_storage_accounts_slot_args_doc}
 /// The set of arguments for WebAppAzureStorageAccountsSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_azure_storage_accounts_slot_args_doc}
-class WebAppAzureStorageAccountsSlotArgs {
+class const WebAppAzureStorageAccountsSlotArgs({
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Azure storage accounts.
-  final pulumi.Input<Map<String, AzureStorageInfoValue>?>? properties;
+  final pulumi.Input<Map<String, AzureStorageInfoValue>?>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. By default, this API returns the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [WebAppAzureStorageAccountsSlotArgs].
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [properties] Azure storage accounts.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. By default, this API returns the production slot.
-  const WebAppAzureStorageAccountsSlotArgs({
-    this.kind,
-    required this.name,
-    this.properties,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': ?kind,
       'name': name,
-      'properties': ?pulumi.Input.mapOptionalInputValue<Map<String, AzureStorageInfoValue>, Map<String, Map<String, dynamic>>>(properties, (value) => pulumi.Input.encodeMapValues<AzureStorageInfoValue, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, AzureStorageInfoValue>,
+            Map<String, Map<String, dynamic>>
+          >(
+            properties,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  AzureStorageInfoValue,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'resourceGroupName': resourceGroupName,
       'slot': slot,
     };
   }
 
-  factory WebAppAzureStorageAccountsSlotArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppAzureStorageAccountsSlotArgs(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<AzureStorageInfoValue>(guardedValue, (value) => AzureStorageInfoValue.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeObjectMap(value, AzureStorageInfoValue.fromMap),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

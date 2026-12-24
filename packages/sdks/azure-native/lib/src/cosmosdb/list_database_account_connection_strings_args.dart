@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDatabaseAccountConnectionStrings.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_list_database_account_connection_strings_args_doc}
-class ListDatabaseAccountConnectionStringsArgs {
+class const ListDatabaseAccountConnectionStringsArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListDatabaseAccountConnectionStringsArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListDatabaseAccountConnectionStringsArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class ListDatabaseAccountConnectionStringsArgs {
     };
   }
 
-  factory ListDatabaseAccountConnectionStringsArgs.fromMap(Map<String, dynamic> map) {
-    return ListDatabaseAccountConnectionStringsArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

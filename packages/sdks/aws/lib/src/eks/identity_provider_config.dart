@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_provider_config_args.dart';
 import 'identity_provider_config_oidc.dart';
 import 'identity_provider_config_state.dart';
@@ -170,17 +171,23 @@ import 'identity_provider_config_state.dart';
 class IdentityProviderConfig extends pulumi.CustomResource {
   /// ARN of the EKS Identity Provider Configuration.
   late final pulumi.Output<String> arn;
+
   /// Name of the EKS Cluster.
   late final pulumi.Output<String> clusterName;
   late final pulumi.Output<String> identityProviderConfigName;
+
   /// Nested attribute containing [OpenID Connect](https://openid.net/connect/) identity provider information for the cluster. Detailed below.
   late final pulumi.Output<IdentityProviderConfigOidc> oidc;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the EKS Identity Provider Configuration.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -193,19 +200,37 @@ class IdentityProviderConfig extends pulumi.CustomResource {
     IdentityProviderConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eks/identityProviderConfig:IdentityProviderConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:eks/identityProviderConfig:IdentityProviderConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     clusterName = registerOutput<String>('clusterName');
-    identityProviderConfigName = registerOutput<String>('identityProviderConfigName');
-    oidc = registerOutput<IdentityProviderConfigOidc>('oidc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityProviderConfigOidc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityProviderConfigName = registerOutput<String>(
+      'identityProviderConfigName',
+    );
+    oidc = registerOutput<IdentityProviderConfigOidc>(
+      'oidc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityProviderConfigOidc.fromMap),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [IdentityProviderConfig] resource's state with the given [name] and [id].
@@ -227,19 +252,37 @@ class IdentityProviderConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eks/identityProviderConfig:IdentityProviderConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:eks/identityProviderConfig:IdentityProviderConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     clusterName = registerOutput<String>('clusterName');
-    identityProviderConfigName = registerOutput<String>('identityProviderConfigName');
-    oidc = registerOutput<IdentityProviderConfigOidc>('oidc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityProviderConfigOidc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityProviderConfigName = registerOutput<String>(
+      'identityProviderConfigName',
+    );
+    oidc = registerOutput<IdentityProviderConfigOidc>(
+      'oidc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityProviderConfigOidc.fromMap),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IdentityProviderConfig] resource.
@@ -253,11 +296,29 @@ class IdentityProviderConfig extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     clusterName = registerOutput<String>('clusterName');
-    identityProviderConfigName = registerOutput<String>('identityProviderConfigName');
-    oidc = registerOutput<IdentityProviderConfigOidc>('oidc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityProviderConfigOidc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityProviderConfigName = registerOutput<String>(
+      'identityProviderConfigName',
+    );
+    oidc = registerOutput<IdentityProviderConfigOidc>(
+      'oidc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityProviderConfigOidc.fromMap),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerGroupRole.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_get_server_group_role_args_doc}
-class GetServerGroupRoleArgs {
+class const GetServerGroupRoleArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the cluster role.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [GetServerGroupRoleArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [roleName] The name of the cluster role.
-  const GetServerGroupRoleArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,14 @@ class GetServerGroupRoleArgs {
     };
   }
 
-  factory GetServerGroupRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerGroupRoleArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

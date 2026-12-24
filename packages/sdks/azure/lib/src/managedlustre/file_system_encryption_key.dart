@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FileSystemEncryptionKey {
+class const FileSystemEncryptionKey({
   /// The URL to the Key Vault Key used as the Encryption Key. This can be found as `id` on the `azure.keyvault.Key` resource.
-  final pulumi.Input<String> keyUrl;
+  required final pulumi.Input<String> keyUrl,
+
   /// The ID of the source Key Vault. This can be found as `id` on the `azure.keyvault.KeyVault` resource.
-  final pulumi.Input<String> sourceVaultId;
-
-  /// Creates a new [FileSystemEncryptionKey].
-  /// [keyUrl] The URL to the Key Vault Key used as the Encryption Key. This can be found as `id` on the `azure.keyvault.Key` resource.
-  /// [sourceVaultId] The ID of the source Key Vault. This can be found as `id` on the `azure.keyvault.KeyVault` resource.
-  const FileSystemEncryptionKey({
-    required this.keyUrl,
-    required this.sourceVaultId,
-  });
-
+  required final pulumi.Input<String> sourceVaultId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyUrl': keyUrl,
-      'sourceVaultId': sourceVaultId,
-    };
+    return <String, dynamic>{'keyUrl': keyUrl, 'sourceVaultId': sourceVaultId};
   }
 
-  factory FileSystemEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return FileSystemEncryptionKey(
-      keyUrl: pulumi.Input.fromValue(map['keyUrl'] as String),
-      sourceVaultId: pulumi.Input.fromValue(map['sourceVaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyUrl: pulumi.decodeInput(map['keyUrl'], pulumi.decodeString),
+      sourceVaultId: pulumi.decodeInput(
+        map['sourceVaultId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

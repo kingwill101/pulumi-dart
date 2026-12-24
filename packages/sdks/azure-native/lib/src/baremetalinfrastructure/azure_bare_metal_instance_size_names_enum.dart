@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Azure Bare Metal Instance SKU.
-enum AzureBareMetalInstanceSizeNamesEnum implements pulumi.PulumiEnum<String> {
+enum AzureBareMetalInstanceSizeNamesEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueS72m("S72m"),
   valueS144m("S144m"),
   valueS72("S72"),
@@ -47,16 +48,54 @@ enum AzureBareMetalInstanceSizeNamesEnum implements pulumi.PulumiEnum<String> {
   valueS896ooo("S896ooo"),
   valueS960m("S960m");
 
-  const AzureBareMetalInstanceSizeNamesEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureBareMetalInstanceSizeNamesEnum fromValue(String value) {
-    for (final item in AzureBareMetalInstanceSizeNamesEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureBareMetalInstanceSizeNamesEnum value: $value');
-  }
+  static AzureBareMetalInstanceSizeNamesEnum fromValue(String value) =>
+      switch (value) {
+        "S72m" => .valueS72m,
+        "S144m" => .valueS144m,
+        "S72" => .valueS72,
+        "S144" => .valueS144,
+        "S192" => .valueS192,
+        "S192m" => .valueS192m,
+        "S192xm" => .valueS192xm,
+        "S96" => .valueS96,
+        "S112" => .valueS112,
+        "S224" => .valueS224,
+        "S224m" => .valueS224m,
+        "S224om" => .valueS224om,
+        "S224oo" => .valueS224oo,
+        "S224oom" => .valueS224oom,
+        "S224ooo" => .valueS224ooo,
+        "S384" => .valueS384,
+        "S384m" => .valueS384m,
+        "S384xm" => .valueS384xm,
+        "S384xxm" => .valueS384xxm,
+        "S448" => .valueS448,
+        "S448m" => .valueS448m,
+        "S448om" => .valueS448om,
+        "S448oo" => .valueS448oo,
+        "S448oom" => .valueS448oom,
+        "S448ooo" => .valueS448ooo,
+        "S448se" => .valueS448se,
+        "S576m" => .valueS576m,
+        "S576xm" => .valueS576xm,
+        "S672" => .valueS672,
+        "S672m" => .valueS672m,
+        "S672om" => .valueS672om,
+        "S672oo" => .valueS672oo,
+        "S672oom" => .valueS672oom,
+        "S672ooo" => .valueS672ooo,
+        "S768" => .valueS768,
+        "S768m" => .valueS768m,
+        "S768xm" => .valueS768xm,
+        "S896" => .valueS896,
+        "S896m" => .valueS896m,
+        "S896om" => .valueS896om,
+        "S896oo" => .valueS896oo,
+        "S896oom" => .valueS896oom,
+        "S896ooo" => .valueS896ooo,
+        "S960m" => .valueS960m,
+        _ => throw ArgumentError(
+          'Unknown AzureBareMetalInstanceSizeNamesEnum value: $value',
+        ),
+      };
 }

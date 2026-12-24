@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authorization_rule_args.dart';
 import 'get_authorization_rule_result.dart';
 import 'get_cluster_args.dart';
@@ -169,11 +170,13 @@ pulumi.Output<GetAuthorizationRuleResult> getAuthorizationRuleOutput(
   GetAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getAuthorizationRule:getAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getAuthorizationRule:getAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventHub.
@@ -327,11 +330,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Event Hubs Consumer Group within an Event Hub.
@@ -485,11 +490,13 @@ pulumi.Output<GetConsumeGroupResult> getConsumeGroupOutput(
   GetConsumeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getConsumeGroup:getConsumeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsumeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getConsumeGroup:getConsumeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsumeGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventHub.
@@ -650,11 +657,13 @@ pulumi.Output<GetEventHubResult> getEventHubOutput(
   GetEventHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getEventHub:getEventHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getEventHub:getEventHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventHub Namespace.
@@ -808,11 +817,13 @@ pulumi.Output<GetEventhubNamespaceResult> getEventhubNamespaceOutput(
   GetEventhubNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getEventhubNamespace:getEventhubNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventhubNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getEventhubNamespace:getEventhubNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventhubNamespaceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventHub Namespace.
@@ -966,11 +977,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getNamespace:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getNamespace:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Use this data source to access information about an Authorization Rule for an Event Hub Namespace.
@@ -1127,15 +1140,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Use this data source to obtain a Shared Access Signature (SAS Token) for an existing Event Hub.
@@ -1543,11 +1559,13 @@ pulumi.Output<GetSasResult> getSasOutput(
   GetSasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getSas:getSas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getSas:getSas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSasResult.fromMap);
 }
 
 /// Use this data source to access information about an existing ServiceBus Namespace.
@@ -1701,9 +1719,11 @@ pulumi.Output<GetServiceBusNamespaceResult> getServiceBusNamespaceOutput(
   GetServiceBusNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventhub/getServiceBusNamespace:getServiceBusNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceBusNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventhub/getServiceBusNamespace:getServiceBusNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceBusNamespaceResult.fromMap);
 }

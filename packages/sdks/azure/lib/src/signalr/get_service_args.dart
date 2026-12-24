@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_signalr_get_service_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// Specifies the name of the SignalR service.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the SignalR service is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [name] Specifies the name of the SignalR service.
-  /// [resourceGroupName] Specifies the name of the resource group the SignalR service is located in.
-  const GetServiceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

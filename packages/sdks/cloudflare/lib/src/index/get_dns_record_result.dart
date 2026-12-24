@@ -1,89 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_record_data.dart';
 import 'get_dns_record_filter.dart';
 import 'get_dns_record_meta.dart';
 import 'get_dns_record_settings.dart';
 
 /// Result data returned by getDnsRecord.
-class GetDnsRecordResult {
+class const GetDnsRecordResult({
   /// Comments or notes about the DNS record. This field has no effect on DNS responses.
-  final String? comment;
+  final String? comment,
+
   /// When the record comment was last modified. Omitted if there is no comment.
-  final String? commentModifiedOn;
+  final String? commentModifiedOn,
+
   /// A valid IPv4 address.
-  final String? content;
-  final String? createdOn;
-  final GetDnsRecordData? data;
+  final String? content,
+  final String? createdOn,
+  final GetDnsRecordData? data,
+
   /// Identifier.
-  final String? dnsRecordId;
-  final GetDnsRecordFilter? filter;
-  final String? id;
+  final String? dnsRecordId,
+  final GetDnsRecordFilter? filter,
+  final String? id,
+
   /// Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-  final bool? includeShadowMetadata;
-  final GetDnsRecordMeta? meta;
-  final String? modifiedOn;
-  final String? name;
-  final double? priority;
-  final bool? privateRouting;
-  final bool? proxiable;
-  final bool? proxied;
-  final GetDnsRecordSettings? settings;
-  final List<String>? tags;
-  final String? tagsModifiedOn;
-  final double? ttl;
-  final String? type;
+  final bool? includeShadowMetadata,
+  final GetDnsRecordMeta? meta,
+  final String? modifiedOn,
+  final String? name,
+  final double? priority,
+  final bool? privateRouting,
+  final bool? proxiable,
+  final bool? proxied,
+  final GetDnsRecordSettings? settings,
+  final List<String>? tags,
+  final String? tagsModifiedOn,
+  final double? ttl,
+  final String? type,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetDnsRecordResult].
-  /// [comment] Comments or notes about the DNS record. This field has no effect on DNS responses.
-  /// [commentModifiedOn] When the record comment was last modified. Omitted if there is no comment.
-  /// [content] A valid IPv4 address.
-  /// [createdOn] Optional.
-  /// [data] Optional.
-  /// [dnsRecordId] Identifier.
-  /// [filter] Optional.
-  /// [id] Optional.
-  /// [includeShadowMetadata] Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-  /// [meta] Optional.
-  /// [modifiedOn] Optional.
-  /// [name] Optional.
-  /// [priority] Optional.
-  /// [privateRouting] Optional.
-  /// [proxiable] Optional.
-  /// [proxied] Optional.
-  /// [settings] Optional.
-  /// [tags] Optional.
-  /// [tagsModifiedOn] Optional.
-  /// [ttl] Optional.
-  /// [type] Optional.
-  /// [zoneId] Identifier.
-  const GetDnsRecordResult({
-    this.comment,
-    this.commentModifiedOn,
-    this.content,
-    this.createdOn,
-    this.data,
-    this.dnsRecordId,
-    this.filter,
-    this.id,
-    this.includeShadowMetadata,
-    this.meta,
-    this.modifiedOn,
-    this.name,
-    this.priority,
-    this.privateRouting,
-    this.proxiable,
-    this.proxied,
-    this.settings,
-    this.tags,
-    this.tagsModifiedOn,
-    this.ttl,
-    this.type,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
@@ -111,30 +70,54 @@ class GetDnsRecordResult {
     };
   }
 
-  factory GetDnsRecordResult.fromMap(Map<String, dynamic> map) {
-    return GetDnsRecordResult(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      commentModifiedOn: (() { final guardedValue = map['commentModifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return GetDnsRecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      dnsRecordId: (() { final guardedValue = map['dnsRecordId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetDnsRecordFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includeShadowMetadata: (() { final guardedValue = map['includeShadowMetadata']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      meta: (() { final guardedValue = map['meta']; if (guardedValue == null) return null; return GetDnsRecordMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      privateRouting: (() { final guardedValue = map['privateRouting']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      proxiable: (() { final guardedValue = map['proxiable']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      proxied: (() { final guardedValue = map['proxied']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return GetDnsRecordSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tagsModifiedOn: (() { final guardedValue = map['tagsModifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptional(map['comment'], pulumi.decodeString),
+      commentModifiedOn: pulumi.decodeOptional(
+        map['commentModifiedOn'],
+        pulumi.decodeString,
+      ),
+      content: pulumi.decodeOptional(map['content'], pulumi.decodeString),
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      data: pulumi.decodeNullableObject(map['data'], GetDnsRecordData.fromMap),
+      dnsRecordId: pulumi.decodeOptional(
+        map['dnsRecordId'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetDnsRecordFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      includeShadowMetadata: pulumi.decodeOptional(
+        map['includeShadowMetadata'],
+        pulumi.decodeBool,
+      ),
+      meta: pulumi.decodeNullableObject(map['meta'], GetDnsRecordMeta.fromMap),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeOptional(map['priority'], pulumi.decodeNumber),
+      privateRouting: pulumi.decodeOptional(
+        map['privateRouting'],
+        pulumi.decodeBool,
+      ),
+      proxiable: pulumi.decodeOptional(map['proxiable'], pulumi.decodeBool),
+      proxied: pulumi.decodeOptional(map['proxied'], pulumi.decodeBool),
+      settings: pulumi.decodeNullableObject(
+        map['settings'],
+        GetDnsRecordSettings.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tagsModifiedOn: pulumi.decodeOptional(
+        map['tagsModifiedOn'],
+        pulumi.decodeString,
+      ),
+      ttl: pulumi.decodeOptional(map['ttl'], pulumi.decodeNumber),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

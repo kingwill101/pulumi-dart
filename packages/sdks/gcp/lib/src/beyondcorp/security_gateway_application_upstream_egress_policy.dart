@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityGatewayApplicationUpstreamEgressPolicy {
+class const SecurityGatewayApplicationUpstreamEgressPolicy({
   /// Required. List of regions where the application sends traffic to.
-  final pulumi.Input<List<String>> regions;
-
-  /// Creates a new [SecurityGatewayApplicationUpstreamEgressPolicy].
-  /// [regions] Required. List of regions where the application sends traffic to.
-  const SecurityGatewayApplicationUpstreamEgressPolicy({
-    required this.regions,
-  });
-
+  required final pulumi.Input<List<String>> regions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regions': regions,
-    };
+    return <String, dynamic>{'regions': regions};
   }
 
-  factory SecurityGatewayApplicationUpstreamEgressPolicy.fromMap(Map<String, dynamic> map) {
-    return SecurityGatewayApplicationUpstreamEgressPolicy(
-      regions: pulumi.Input.fromValue((map['regions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regions: pulumi.decodeInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

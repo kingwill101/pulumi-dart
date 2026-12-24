@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterLoggingConfig {
+class const ClusterLoggingConfig({
   /// The GKE components exposing logs. Supported values include: `SYSTEM_COMPONENTS`, `APISERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `WORKLOADS`, `KCP_VPA`, `KCP_CONNECTION`, `KCP_SSHD`, and `KCP_HPA`.
-  final pulumi.Input<List<String>> enableComponents;
-
-  /// Creates a new [ClusterLoggingConfig].
-  /// [enableComponents] The GKE components exposing logs. Supported values include: `SYSTEM_COMPONENTS`, `APISERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `WORKLOADS`, `KCP_VPA`, `KCP_CONNECTION`, `KCP_SSHD`, and `KCP_HPA`.
-  const ClusterLoggingConfig({
-    required this.enableComponents,
-  });
-
+  required final pulumi.Input<List<String>> enableComponents,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableComponents': enableComponents,
-    };
+    return <String, dynamic>{'enableComponents': enableComponents};
   }
 
-  factory ClusterLoggingConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterLoggingConfig(
-      enableComponents: pulumi.Input.fromValue((map['enableComponents'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableComponents: pulumi.decodeInput(
+        map['enableComponents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

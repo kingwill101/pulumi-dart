@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_circuit_peering_args.dart';
 import 'get_circuit_peering_result.dart';
 
@@ -146,9 +147,11 @@ pulumi.Output<GetCircuitPeeringResult> getCircuitPeeringOutput(
   GetCircuitPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:expressroute/getCircuitPeering:getCircuitPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCircuitPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:expressroute/getCircuitPeering:getCircuitPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCircuitPeeringResult.fromMap);
 }

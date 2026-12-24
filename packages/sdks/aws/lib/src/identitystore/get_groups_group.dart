@@ -1,51 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_groups_group_external_id.dart';
 
-class GetGroupsGroup {
+class const GetGroupsGroup({
   /// Description of the specified group.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Group's display name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// List of identifiers issued to this resource by an external identity provider.
-  final pulumi.Input<List<GetGroupsGroupExternalId>> externalIds;
+  required final pulumi.Input<List<GetGroupsGroupExternalId>> externalIds,
+
   /// Identifier of the group in the Identity Store.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// Identity Store ID associated with the Single Sign-On (SSO) Instance.
-  final pulumi.Input<String> identityStoreId;
-
-  /// Creates a new [GetGroupsGroup].
-  /// [description] Description of the specified group.
-  /// [displayName] Group's display name.
-  /// [externalIds] List of identifiers issued to this resource by an external identity provider.
-  /// [groupId] Identifier of the group in the Identity Store.
-  /// [identityStoreId] Identity Store ID associated with the Single Sign-On (SSO) Instance.
-  const GetGroupsGroup({
-    required this.description,
-    required this.displayName,
-    required this.externalIds,
-    required this.groupId,
-    required this.identityStoreId,
-  });
-
+  required final pulumi.Input<String> identityStoreId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
       'displayName': displayName,
-      'externalIds': pulumi.Input.mapInputValue<List<GetGroupsGroupExternalId>, List<Map<String, dynamic>>>(externalIds, (value) => pulumi.Input.encodeList<GetGroupsGroupExternalId, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'externalIds':
+          pulumi.Input.mapInputValue<
+            List<GetGroupsGroupExternalId>,
+            List<Map<String, dynamic>>
+          >(
+            externalIds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetGroupsGroupExternalId,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'groupId': groupId,
       'identityStoreId': identityStoreId,
     };
   }
 
-  factory GetGroupsGroup.fromMap(Map<String, dynamic> map) {
-    return GetGroupsGroup(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      externalIds: pulumi.Input.fromValue(pulumi.Input.decodeList<GetGroupsGroupExternalId>(map['externalIds']!, (value) => GetGroupsGroupExternalId.fromMap((value as Map).cast<String, dynamic>()))),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      identityStoreId: pulumi.Input.fromValue(map['identityStoreId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      externalIds: pulumi.decodeInput(
+        map['externalIds'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetGroupsGroupExternalId.fromMap),
+      ),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      identityStoreId: pulumi.decodeInput(
+        map['identityStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

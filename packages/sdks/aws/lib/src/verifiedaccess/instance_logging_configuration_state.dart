@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_logging_configuration_access_logs.dart';
 
 /// Input properties used for looking up and filtering InstanceLoggingConfiguration resources.
-class InstanceLoggingConfigurationState {
+class const InstanceLoggingConfigurationState({
   /// Block that specifies the configuration options for Verified Access instances. Detailed below.
-  final pulumi.Input<InstanceLoggingConfigurationAccessLogs?>? accessLogs;
+  final pulumi.Input<InstanceLoggingConfigurationAccessLogs?>? accessLogs,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Verified Access instance.
-  final pulumi.Input<String?>? verifiedaccessInstanceId;
-
-  /// Creates a new [InstanceLoggingConfigurationState].
-  /// [accessLogs] Block that specifies the configuration options for Verified Access instances. Detailed below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [verifiedaccessInstanceId] ID of the Verified Access instance.
-  const InstanceLoggingConfigurationState({
-    this.accessLogs,
-    this.region,
-    this.verifiedaccessInstanceId,
-  });
-
+  final pulumi.Input<String?>? verifiedaccessInstanceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessLogs': ?pulumi.Input.mapOptionalInputValue<InstanceLoggingConfigurationAccessLogs, Map<String, dynamic>>(accessLogs, (value) => value.toMap()),
+      'accessLogs':
+          ?pulumi.Input.mapOptionalInputValue<
+            InstanceLoggingConfigurationAccessLogs,
+            Map<String, dynamic>
+          >(accessLogs, (value) => value.toMap()),
       'region': ?region,
       'verifiedaccessInstanceId': ?verifiedaccessInstanceId,
     };
   }
 
-  factory InstanceLoggingConfigurationState.fromMap(Map<String, dynamic> map) {
-    return InstanceLoggingConfigurationState(
-      accessLogs: (() { final guardedValue = map['accessLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceLoggingConfigurationAccessLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      verifiedaccessInstanceId: (() { final guardedValue = map['verifiedaccessInstanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessLogs: pulumi.decodeOptionalObjectInput(
+        map['accessLogs'],
+        InstanceLoggingConfigurationAccessLogs.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      verifiedaccessInstanceId: pulumi.decodeOptionalInput(
+        map['verifiedaccessInstanceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

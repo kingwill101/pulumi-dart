@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getModernizeProject.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_modernize_project_args_doc}
-class GetModernizeProjectArgs {
+class const GetModernizeProjectArgs({
   /// Modernize project name.
-  final pulumi.Input<String> modernizeProjectName;
+  required final pulumi.Input<String> modernizeProjectName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Subscription Id in which project was created.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [GetModernizeProjectArgs].
-  /// [modernizeProjectName] Modernize project name.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  /// [subscriptionId] Azure Subscription Id in which project was created.
-  const GetModernizeProjectArgs({
-    required this.modernizeProjectName,
-    required this.resourceGroupName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modernizeProjectName': modernizeProjectName,
@@ -32,11 +24,20 @@ class GetModernizeProjectArgs {
     };
   }
 
-  factory GetModernizeProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetModernizeProjectArgs(
-      modernizeProjectName: pulumi.Input.fromValue(map['modernizeProjectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modernizeProjectName: pulumi.decodeInput(
+        map['modernizeProjectName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

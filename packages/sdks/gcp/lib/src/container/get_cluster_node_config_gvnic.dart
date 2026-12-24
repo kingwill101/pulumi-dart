@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigGvnic {
+class const GetClusterNodeConfigGvnic({
   /// Whether or not gvnic is enabled
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterNodeConfigGvnic].
-  /// [enabled] Whether or not gvnic is enabled
-  const GetClusterNodeConfigGvnic({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterNodeConfigGvnic.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigGvnic(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Available cluster add-on features
-enum ManagedClusterAddOnFeature implements pulumi.PulumiEnum<String> {
+enum ManagedClusterAddOnFeature(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDnsService("DnsService"),
   valueBackupRestoreService("BackupRestoreService"),
   valueResourceMonitorService("ResourceMonitorService");
 
-  const ManagedClusterAddOnFeature(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedClusterAddOnFeature fromValue(String value) {
-    for (final item in ManagedClusterAddOnFeature.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedClusterAddOnFeature value: $value');
-  }
+  static ManagedClusterAddOnFeature fromValue(String value) => switch (value) {
+    "DnsService" => .valueDnsService,
+    "BackupRestoreService" => .valueBackupRestoreService,
+    "ResourceMonitorService" => .valueResourceMonitorService,
+    _ => throw ArgumentError(
+      'Unknown ManagedClusterAddOnFeature value: $value',
+    ),
+  };
 }

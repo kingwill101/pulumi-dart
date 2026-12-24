@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The definition of a filtering tag. Filtering tags are used for capturing resources and include/exclude them from being monitored.
-class FilteringTagResponse {
+class const FilteringTagResponse({
   /// Valid actions for a filtering tag.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The name (also known as the key) of the tag.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The value of the tag.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [FilteringTagResponse].
-  /// [action] Valid actions for a filtering tag.
-  /// [name] The name (also known as the key) of the tag.
-  /// [value] The value of the tag.
-  const FilteringTagResponse({
-    this.action,
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'action': ?action, 'name': ?name, 'value': ?value};
   }
 
-  factory FilteringTagResponse.fromMap(Map<String, dynamic> map) {
-    return FilteringTagResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

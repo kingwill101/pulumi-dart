@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLocations.
-class GetLocationsResult {
+class const GetLocationsResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The list of Cloud Run locations available for the given project.
-  final List<String>? locations;
-  final String? project;
-
-  /// Creates a new [GetLocationsResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [locations] The list of Cloud Run locations available for the given project.
-  /// [project] Optional.
-  const GetLocationsResult({
-    this.id,
-    this.locations,
-    this.project,
-  });
-
+  final List<String>? locations,
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -27,11 +19,14 @@ class GetLocationsResult {
     };
   }
 
-  factory GetLocationsResult.fromMap(Map<String, dynamic> map) {
-    return GetLocationsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locations: (() { final guardedValue = map['locations']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      locations: pulumi.decodeOptional(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

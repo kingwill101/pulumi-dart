@@ -1,33 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAddonVersion.
-class GetAddonVersionResult {
-  final String? addonName;
+class const GetAddonVersionResult({
+  final String? addonName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? kubernetesVersion;
-  final bool? mostRecent;
-  final String? region;
+  final String? id,
+  final String? kubernetesVersion,
+  final bool? mostRecent,
+  final String? region,
+
   /// Version of the EKS add-on.
-  final String? version;
-
-  /// Creates a new [GetAddonVersionResult].
-  /// [addonName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [kubernetesVersion] Optional.
-  /// [mostRecent] Optional.
-  /// [region] Optional.
-  /// [version] Version of the EKS add-on.
-  const GetAddonVersionResult({
-    this.addonName,
-    this.id,
-    this.kubernetesVersion,
-    this.mostRecent,
-    this.region,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonName': ?addonName,
@@ -39,14 +26,17 @@ class GetAddonVersionResult {
     };
   }
 
-  factory GetAddonVersionResult.fromMap(Map<String, dynamic> map) {
-    return GetAddonVersionResult(
-      addonName: (() { final guardedValue = map['addonName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kubernetesVersion: (() { final guardedValue = map['kubernetesVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mostRecent: (() { final guardedValue = map['mostRecent']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonName: pulumi.decodeOptional(map['addonName'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kubernetesVersion: pulumi.decodeOptional(
+        map['kubernetesVersion'],
+        pulumi.decodeString,
+      ),
+      mostRecent: pulumi.decodeOptional(map['mostRecent'], pulumi.decodeBool),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

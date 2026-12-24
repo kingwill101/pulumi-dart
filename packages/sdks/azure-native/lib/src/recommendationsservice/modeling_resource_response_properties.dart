@@ -1,52 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'modeling_input_data_response.dart';
 
 /// Modeling resource properties.
-class ModelingResourceResponseProperties {
+class const ModelingResourceResponseProperties({
   /// Modeling features controls the set of supported scenarios\models being computed. This can only be set at Modeling creation.
-  final pulumi.Input<String?>? features;
+  final pulumi.Input<String?>? features,
+
   /// Modeling frequency controls the modeling compute frequency.
-  final pulumi.Input<String?>? frequency;
+  final pulumi.Input<String?>? frequency,
+
   /// The configuration to raw CDM data to be used as Modeling resource input.
-  final pulumi.Input<ModelingInputDataResponse?>? inputData;
+  final pulumi.Input<ModelingInputDataResponse?>? inputData,
+
   /// The resource provisioning state.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Modeling size controls the maximum supported input data size.
-  final pulumi.Input<String?>? size;
-
-  /// Creates a new [ModelingResourceResponseProperties].
-  /// [features] Modeling features controls the set of supported scenarios\models being computed. This can only be set at Modeling creation.
-  /// [frequency] Modeling frequency controls the modeling compute frequency.
-  /// [inputData] The configuration to raw CDM data to be used as Modeling resource input.
-  /// [provisioningState] The resource provisioning state.
-  /// [size] Modeling size controls the maximum supported input data size.
-  const ModelingResourceResponseProperties({
-    this.features,
-    this.frequency,
-    this.inputData,
-    required this.provisioningState,
-    this.size,
-  });
-
+  final pulumi.Input<String?>? size,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'features': ?features,
       'frequency': ?frequency,
-      'inputData': ?pulumi.Input.mapOptionalInputValue<ModelingInputDataResponse, Map<String, dynamic>>(inputData, (value) => value.toMap()),
+      'inputData':
+          ?pulumi.Input.mapOptionalInputValue<
+            ModelingInputDataResponse,
+            Map<String, dynamic>
+          >(inputData, (value) => value.toMap()),
       'provisioningState': provisioningState,
       'size': ?size,
     };
   }
 
-  factory ModelingResourceResponseProperties.fromMap(Map<String, dynamic> map) {
-    return ModelingResourceResponseProperties(
-      features: (() { final guardedValue = map['features']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputData: (() { final guardedValue = map['inputData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ModelingInputDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      features: pulumi.decodeOptionalInput(
+        map['features'],
+        pulumi.decodeString,
+      ),
+      frequency: pulumi.decodeOptionalInput(
+        map['frequency'],
+        pulumi.decodeString,
+      ),
+      inputData: pulumi.decodeOptionalObjectInput(
+        map['inputData'],
+        ModelingInputDataResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeString),
     );
   }
 }

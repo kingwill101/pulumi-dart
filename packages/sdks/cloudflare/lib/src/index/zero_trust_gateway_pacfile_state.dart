@@ -3,42 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ZeroTrustGatewayPacfile resources.
-class ZeroTrustGatewayPacfileState {
+class const ZeroTrustGatewayPacfileState({
   /// Specify the Cloudflare account identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Actual contents of the PAC file
-  final pulumi.Input<String?>? contents;
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? contents,
+  final pulumi.Input<String?>? createdAt,
+
   /// Detailed description of the PAC file.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the PAC file.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// URL-friendly version of the PAC file name. If not provided, it will be auto-generated
-  final pulumi.Input<String?>? slug;
-  final pulumi.Input<String?>? updatedAt;
+  final pulumi.Input<String?>? slug,
+  final pulumi.Input<String?>? updatedAt,
+
   /// Unique URL to download the PAC file.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [ZeroTrustGatewayPacfileState].
-  /// [accountId] Specify the Cloudflare account identifier.
-  /// [contents] Actual contents of the PAC file
-  /// [createdAt] Optional.
-  /// [description] Detailed description of the PAC file.
-  /// [name] Name of the PAC file.
-  /// [slug] URL-friendly version of the PAC file name. If not provided, it will be auto-generated
-  /// [updatedAt] Optional.
-  /// [url] Unique URL to download the PAC file.
-  const ZeroTrustGatewayPacfileState({
-    this.accountId,
-    this.contents,
-    this.createdAt,
-    this.description,
-    this.name,
-    this.slug,
-    this.updatedAt,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -52,16 +37,31 @@ class ZeroTrustGatewayPacfileState {
     };
   }
 
-  factory ZeroTrustGatewayPacfileState.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPacfileState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contents: (() { final guardedValue = map['contents']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slug: (() { final guardedValue = map['slug']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      contents: pulumi.decodeOptionalInput(
+        map['contents'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      slug: pulumi.decodeOptionalInput(map['slug'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptionalInput(
+        map['updatedAt'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

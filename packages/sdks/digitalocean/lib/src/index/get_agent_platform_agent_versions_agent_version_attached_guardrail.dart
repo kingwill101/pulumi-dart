@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail {
+class const GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail({
   /// Whether the guardrail is deleted
-  final pulumi.Input<bool> isDeleted;
+  required final pulumi.Input<bool> isDeleted,
+
   /// Name of the guardrail
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Guardrail priority
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// Guardrail UUID
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail].
-  /// [isDeleted] Whether the guardrail is deleted
-  /// [name] Name of the guardrail
-  /// [priority] Guardrail priority
-  /// [uuid] Guardrail UUID
-  const GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail({
-    required this.isDeleted,
-    required this.name,
-    required this.priority,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isDeleted': isDeleted,
@@ -33,12 +24,12 @@ class GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail {
     };
   }
 
-  factory GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformAgentVersionsAgentVersionAttachedGuardrail(
-      isDeleted: pulumi.Input.fromValue(map['isDeleted'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isDeleted: pulumi.decodeInput(map['isDeleted'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

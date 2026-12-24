@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AutomationRolloutMetadata contains Automation-related actions that were performed on a rollout.
-class AutomationRolloutMetadataResponse {
+class const AutomationRolloutMetadataResponse({
   /// The IDs of the AutomationRuns initiated by an advance rollout rule.
-  final pulumi.Input<List<String>> advanceAutomationRuns;
+  required final pulumi.Input<List<String>> advanceAutomationRuns,
+
   /// The ID of the AutomationRun initiated by a promote release rule.
-  final pulumi.Input<String> promoteAutomationRun;
+  required final pulumi.Input<String> promoteAutomationRun,
+
   /// The IDs of the AutomationRuns initiated by a repair rollout rule.
-  final pulumi.Input<List<String>> repairAutomationRuns;
-
-  /// Creates a new [AutomationRolloutMetadataResponse].
-  /// [advanceAutomationRuns] The IDs of the AutomationRuns initiated by an advance rollout rule.
-  /// [promoteAutomationRun] The ID of the AutomationRun initiated by a promote release rule.
-  /// [repairAutomationRuns] The IDs of the AutomationRuns initiated by a repair rollout rule.
-  const AutomationRolloutMetadataResponse({
-    required this.advanceAutomationRuns,
-    required this.promoteAutomationRun,
-    required this.repairAutomationRuns,
-  });
-
+  required final pulumi.Input<List<String>> repairAutomationRuns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advanceAutomationRuns': advanceAutomationRuns,
@@ -29,11 +21,20 @@ class AutomationRolloutMetadataResponse {
     };
   }
 
-  factory AutomationRolloutMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return AutomationRolloutMetadataResponse(
-      advanceAutomationRuns: pulumi.Input.fromValue((map['advanceAutomationRuns'] as List).cast<String>()),
-      promoteAutomationRun: pulumi.Input.fromValue(map['promoteAutomationRun'] as String),
-      repairAutomationRuns: pulumi.Input.fromValue((map['repairAutomationRuns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advanceAutomationRuns: pulumi.decodeInput(
+        map['advanceAutomationRuns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      promoteAutomationRun: pulumi.decodeInput(
+        map['promoteAutomationRun'],
+        pulumi.decodeString,
+      ),
+      repairAutomationRuns: pulumi.decodeInput(
+        map['repairAutomationRuns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'recorder_args.dart';
 import 'recorder_recording_group.dart';
 import 'recorder_recording_mode.dart';
@@ -714,12 +715,16 @@ import 'recorder_state.dart';
 class Recorder extends pulumi.CustomResource {
   /// The name of the configuration recorder. Defaults to `default`. Changing it recreates the resource.
   late final pulumi.Output<String> name;
+
   /// Recording group - see below.
   late final pulumi.Output<RecorderRecordingGroup> recordingGroup;
+
   /// Recording mode - see below.
   late final pulumi.Output<RecorderRecordingMode> recordingMode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role. Used to make read or write requests to the delivery channel and to describe the AWS resources associated with the account. See [AWS Docs](http://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html) for more details.
   late final pulumi.Output<String> roleArn;
 
@@ -732,14 +737,22 @@ class Recorder extends pulumi.CustomResource {
     RecorderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/recorder:Recorder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cfg/recorder:Recorder',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    recordingGroup = registerOutput<RecorderRecordingGroup>('recordingGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordingMode = registerOutput<RecorderRecordingMode>('recordingMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recordingGroup = registerOutput<RecorderRecordingGroup>(
+      'recordingGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingGroup.fromMap),
+    );
+    recordingMode = registerOutput<RecorderRecordingMode>(
+      'recordingMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingMode.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
   }
@@ -763,14 +776,22 @@ class Recorder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/recorder:Recorder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cfg/recorder:Recorder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    recordingGroup = registerOutput<RecorderRecordingGroup>('recordingGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordingMode = registerOutput<RecorderRecordingMode>('recordingMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recordingGroup = registerOutput<RecorderRecordingGroup>(
+      'recordingGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingGroup.fromMap),
+    );
+    recordingMode = registerOutput<RecorderRecordingMode>(
+      'recordingMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingMode.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
   }
@@ -784,9 +805,17 @@ class Recorder extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    recordingGroup = registerOutput<RecorderRecordingGroup>('recordingGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordingMode = registerOutput<RecorderRecordingMode>('recordingMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecorderRecordingMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    recordingGroup = registerOutput<RecorderRecordingGroup>(
+      'recordingGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingGroup.fromMap),
+    );
+    recordingMode = registerOutput<RecorderRecordingMode>(
+      'recordingMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecorderRecordingMode.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
   }

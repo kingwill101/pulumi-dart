@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum IntentDefaultResponsePlatformsItem implements pulumi.PulumiEnum<String> {
+enum IntentDefaultResponsePlatformsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   platformUnspecified("PLATFORM_UNSPECIFIED"),
   facebook("FACEBOOK"),
   slack("SLACK"),
@@ -12,16 +13,20 @@ enum IntentDefaultResponsePlatformsItem implements pulumi.PulumiEnum<String> {
   actionsOnGoogle("ACTIONS_ON_GOOGLE"),
   googleHangouts("GOOGLE_HANGOUTS");
 
-  const IntentDefaultResponsePlatformsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IntentDefaultResponsePlatformsItem fromValue(String value) {
-    for (final item in IntentDefaultResponsePlatformsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IntentDefaultResponsePlatformsItem value: $value');
-  }
+  static IntentDefaultResponsePlatformsItem fromValue(String value) =>
+      switch (value) {
+        "PLATFORM_UNSPECIFIED" => .platformUnspecified,
+        "FACEBOOK" => .facebook,
+        "SLACK" => .slack,
+        "TELEGRAM" => .telegram,
+        "KIK" => .kik,
+        "SKYPE" => .skype,
+        "LINE" => .line,
+        "VIBER" => .viber,
+        "ACTIONS_ON_GOOGLE" => .actionsOnGoogle,
+        "GOOGLE_HANGOUTS" => .googleHangouts,
+        _ => throw ArgumentError(
+          'Unknown IntentDefaultResponsePlatformsItem value: $value',
+        ),
+      };
 }

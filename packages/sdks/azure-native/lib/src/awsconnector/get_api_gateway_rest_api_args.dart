@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiGatewayRestApi.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_api_gateway_rest_api_args_doc}
-class GetApiGatewayRestApiArgs {
+class const GetApiGatewayRestApiArgs({
   /// Name of ApiGatewayRestApi
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApiGatewayRestApiArgs].
-  /// [name] Name of ApiGatewayRestApi
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetApiGatewayRestApiArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetApiGatewayRestApiArgs {
     };
   }
 
-  factory GetApiGatewayRestApiArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiGatewayRestApiArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

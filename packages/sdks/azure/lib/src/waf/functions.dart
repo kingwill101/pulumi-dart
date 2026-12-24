@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewall_policy_args.dart';
 import 'get_firewall_policy_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
   GetFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:waf/getFirewallPolicy:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:waf/getFirewallPolicy:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyResult.fromMap);
 }

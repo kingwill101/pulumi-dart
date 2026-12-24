@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations {
+class const ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations({
   /// List of locations.
-  final pulumi.Input<List<String>> locations;
-
-  /// Creates a new [ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations].
-  /// [locations] List of locations.
-  const ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations({
-    required this.locations,
-  });
-
+  required final pulumi.Input<List<String>> locations,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locations': locations,
-    };
+    return <String, dynamic>{'locations': locations};
   }
 
-  factory ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations.fromMap(Map<String, dynamic> map) {
-    return ControlProjectIntelligenceConfigFilterIncludedCloudStorageLocations(
-      locations: pulumi.Input.fromValue((map['locations'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locations: pulumi.decodeInput(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attestation_provider_args.dart';
 import 'get_attestation_provider_result.dart';
 import 'get_private_endpoint_connection_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAttestationProviderResult> getAttestationProviderOutput(
   GetAttestationProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:attestation:getAttestationProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestationProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:attestation:getAttestationProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestationProviderResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the attestation provider.
@@ -51,13 +54,16 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:attestation:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:attestation:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }

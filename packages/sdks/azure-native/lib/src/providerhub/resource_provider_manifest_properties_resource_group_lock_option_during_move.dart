@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource group lock option during move.
-class ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove {
+class const ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove({
   /// The action verb that will be blocked when the resource group is locked during move.
-  final pulumi.Input<dynamic>? blockActionVerb;
-
-  /// Creates a new [ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove].
-  /// [blockActionVerb] The action verb that will be blocked when the resource group is locked during move.
-  const ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove({
-    this.blockActionVerb,
-  });
-
+  final pulumi.Input<dynamic>? blockActionVerb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'blockActionVerb': ?blockActionVerb,
-    };
+    return <String, dynamic>{'blockActionVerb': ?blockActionVerb};
   }
 
-  factory ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManifestPropertiesResourceGroupLockOptionDuringMove(
-      blockActionVerb: (() { final guardedValue = map['blockActionVerb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blockActionVerb: pulumi.decodeOptionalInput(
+        map['blockActionVerb'],
+        (value) => value,
+      ),
     );
   }
 }

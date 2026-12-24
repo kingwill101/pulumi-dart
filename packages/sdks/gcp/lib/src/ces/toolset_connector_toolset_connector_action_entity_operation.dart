@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolsetConnectorToolsetConnectorActionEntityOperation {
+class const ToolsetConnectorToolsetConnectorActionEntityOperation({
   /// ID of the entity.
-  final pulumi.Input<String> entityId;
+  required final pulumi.Input<String> entityId,
+
   /// Operation to perform on the entity.
   /// Possible values:
   /// LIST
@@ -12,27 +13,16 @@ class ToolsetConnectorToolsetConnectorActionEntityOperation {
   /// CREATE
   /// UPDATE
   /// DELETE
-  final pulumi.Input<String> operation;
-
-  /// Creates a new [ToolsetConnectorToolsetConnectorActionEntityOperation].
-  /// [entityId] ID of the entity.
-  /// [operation] Operation to perform on the entity.
-  const ToolsetConnectorToolsetConnectorActionEntityOperation({
-    required this.entityId,
-    required this.operation,
-  });
-
+  required final pulumi.Input<String> operation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'entityId': entityId,
-      'operation': operation,
-    };
+    return <String, dynamic>{'entityId': entityId, 'operation': operation};
   }
 
-  factory ToolsetConnectorToolsetConnectorActionEntityOperation.fromMap(Map<String, dynamic> map) {
-    return ToolsetConnectorToolsetConnectorActionEntityOperation(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
     );
   }
 }

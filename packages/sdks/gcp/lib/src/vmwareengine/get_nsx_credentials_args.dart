@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNsxCredentials.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_get_nsx_credentials_get_nsx_credentials_args_doc}
-class GetNsxCredentialsArgs {
+class const GetNsxCredentialsArgs({
   /// The resource name of the private cloud which contains the NSX.
-  final pulumi.Input<String> parent;
-
-  /// Creates a new [GetNsxCredentialsArgs].
-  /// [parent] The resource name of the private cloud which contains the NSX.
-  const GetNsxCredentialsArgs({
-    required this.parent,
-  });
-
+  required final pulumi.Input<String> parent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parent': parent,
-    };
+    return <String, dynamic>{'parent': parent};
   }
 
-  factory GetNsxCredentialsArgs.fromMap(Map<String, dynamic> map) {
-    return GetNsxCredentialsArgs(
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(parent: pulumi.decodeInput(map['parent'], pulumi.decodeString));
   }
 }

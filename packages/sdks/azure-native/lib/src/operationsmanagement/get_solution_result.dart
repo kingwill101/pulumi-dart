@@ -1,47 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'solution_plan_response.dart';
 import 'solution_properties_response.dart';
 
 /// Result data returned by getSolution.
-class GetSolutionResult {
+class const GetSolutionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Plan for solution object supported by the OperationsManagement resource provider.
-  final SolutionPlanResponse? plan;
+  final SolutionPlanResponse? plan,
+
   /// Properties for solution object supported by the OperationsManagement resource provider.
-  final SolutionPropertiesResponse? properties;
+  final SolutionPropertiesResponse? properties,
+
   /// Resource tags
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetSolutionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [location] Resource location
-  /// [name] Resource name.
-  /// [plan] Plan for solution object supported by the OperationsManagement resource provider.
-  /// [properties] Properties for solution object supported by the OperationsManagement resource provider.
-  /// [tags] Resource tags
-  /// [type] Resource type.
-  const GetSolutionResult({
-    this.azureApiVersion,
-    this.id,
-    this.location,
-    this.name,
-    this.plan,
-    this.properties,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -55,16 +44,28 @@ class GetSolutionResult {
     };
   }
 
-  factory GetSolutionResult.fromMap(Map<String, dynamic> map) {
-    return GetSolutionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      plan: (() { final guardedValue = map['plan']; if (guardedValue == null) return null; return SolutionPlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return SolutionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      plan: pulumi.decodeNullableObject(
+        map['plan'],
+        SolutionPlanResponse.fromMap,
+      ),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        SolutionPropertiesResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

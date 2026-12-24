@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPlatformImage.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_platform_image_get_platform_image_args_doc}
-class GetPlatformImageArgs {
+class const GetPlatformImageArgs({
   /// Specifies the Location to pull information about this Platform Image from.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Specifies the Offer associated with the Platform Image.
-  final pulumi.Input<String> offer;
+  required final pulumi.Input<String> offer,
+
   /// Specifies the Publisher associated with the Platform Image.
-  final pulumi.Input<String> publisher;
+  required final pulumi.Input<String> publisher,
+
   /// Specifies the SKU of the Platform Image.
-  final pulumi.Input<String> sku;
+  required final pulumi.Input<String> sku,
+
   /// The version of the Platform Image.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GetPlatformImageArgs].
-  /// [location] Specifies the Location to pull information about this Platform Image from.
-  /// [offer] Specifies the Offer associated with the Platform Image.
-  /// [publisher] Specifies the Publisher associated with the Platform Image.
-  /// [sku] Specifies the SKU of the Platform Image.
-  /// [version] The version of the Platform Image.
-  const GetPlatformImageArgs({
-    required this.location,
-    required this.offer,
-    required this.publisher,
-    required this.sku,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -42,13 +32,13 @@ class GetPlatformImageArgs {
     };
   }
 
-  factory GetPlatformImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetPlatformImageArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      offer: pulumi.Input.fromValue(map['offer'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
-      sku: pulumi.Input.fromValue(map['sku'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      offer: pulumi.decodeInput(map['offer'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
+      sku: pulumi.decodeInput(map['sku'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

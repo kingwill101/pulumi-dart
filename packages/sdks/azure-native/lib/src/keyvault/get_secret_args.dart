@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecret.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_secret_args_doc}
-class GetSecretArgs {
+class const GetSecretArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the secret.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// The name of the vault.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetSecretArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [secretName] The name of the secret.
-  /// [vaultName] The name of the vault.
-  const GetSecretArgs({
-    required this.resourceGroupName,
-    required this.secretName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetSecretArgs {
     };
   }
 
-  factory GetSecretArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecretArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

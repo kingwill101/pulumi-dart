@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_metadata_args.dart';
 import 'project_metadata_state.dart';
 
@@ -319,10 +320,12 @@ class ProjectMetadata extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A series of key value pairs.
   ///
   /// - - -
   late final pulumi.Output<Map<String, String>> metadata;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -336,13 +339,19 @@ class ProjectMetadata extends pulumi.CustomResource {
     ProjectMetadataArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectMetadata:ProjectMetadata',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/projectMetadata:ProjectMetadata',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -365,13 +374,19 @@ class ProjectMetadata extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectMetadata:ProjectMetadata',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/projectMetadata:ProjectMetadata',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -385,7 +400,13 @@ class ProjectMetadata extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
   }
 }

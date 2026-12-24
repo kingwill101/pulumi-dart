@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFluidRelayPrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_fluidrelay_get_fluid_relay_private_endpoint_connection_args_doc}
-class GetFluidRelayPrivateEndpointConnectionArgs {
+class const GetFluidRelayPrivateEndpointConnectionArgs({
   /// The Fluid Relay server resource name.
-  final pulumi.Input<String> fluidRelayServerName;
+  required final pulumi.Input<String> fluidRelayServerName,
+
   /// The name of the private endpoint connection associated with the Azure resource.
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The resource group containing the resource.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetFluidRelayPrivateEndpointConnectionArgs].
-  /// [fluidRelayServerName] The Fluid Relay server resource name.
-  /// [privateEndpointConnectionName] The name of the private endpoint connection associated with the Azure resource.
-  /// [resourceGroup] The resource group containing the resource.
-  const GetFluidRelayPrivateEndpointConnectionArgs({
-    required this.fluidRelayServerName,
-    required this.privateEndpointConnectionName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fluidRelayServerName': fluidRelayServerName,
@@ -32,11 +24,20 @@ class GetFluidRelayPrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetFluidRelayPrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetFluidRelayPrivateEndpointConnectionArgs(
-      fluidRelayServerName: pulumi.Input.fromValue(map['fluidRelayServerName'] as String),
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fluidRelayServerName: pulumi.decodeInput(
+        map['fluidRelayServerName'],
+        pulumi.decodeString,
+      ),
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

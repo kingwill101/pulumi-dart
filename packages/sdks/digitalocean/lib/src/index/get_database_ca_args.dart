@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseCa.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_database_ca_get_database_ca_args_doc}
-class GetDatabaseCaArgs {
+class const GetDatabaseCaArgs({
   /// The ID of the source database cluster.
-  final pulumi.Input<String> clusterId;
-
-  /// Creates a new [GetDatabaseCaArgs].
-  /// [clusterId] The ID of the source database cluster.
-  const GetDatabaseCaArgs({
-    required this.clusterId,
-  });
-
+  required final pulumi.Input<String> clusterId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterId': clusterId,
-    };
+    return <String, dynamic>{'clusterId': clusterId};
   }
 
-  factory GetDatabaseCaArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseCaArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
     );
   }
 }

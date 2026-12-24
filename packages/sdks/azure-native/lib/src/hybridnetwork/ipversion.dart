@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP address version.
-enum IPVersion implements pulumi.PulumiEnum<String> {
+enum IPVersion(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueIPv4("IPv4");
 
-  const IPVersion(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IPVersion fromValue(String value) {
-    for (final item in IPVersion.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IPVersion value: $value');
-  }
+  static IPVersion fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "IPv4" => .valueIPv4,
+    _ => throw ArgumentError('Unknown IPVersion value: $value'),
+  };
 }

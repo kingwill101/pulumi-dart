@@ -3,24 +3,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information for connecting over HTTP(s).
-class AddressableResponse {
-  final pulumi.Input<String> url;
-
-  /// Creates a new [AddressableResponse].
-  /// [url] Required.
-  const AddressableResponse({
-    required this.url,
-  });
-
+class const AddressableResponse({required final pulumi.Input<String> url}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': url,
-    };
+    return <String, dynamic>{'url': url};
   }
 
-  factory AddressableResponse.fromMap(Map<String, dynamic> map) {
-    return AddressableResponse(
-      url: pulumi.Input.fromValue(map['url'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(url: pulumi.decodeInput(map['url'], pulumi.decodeString));
   }
 }

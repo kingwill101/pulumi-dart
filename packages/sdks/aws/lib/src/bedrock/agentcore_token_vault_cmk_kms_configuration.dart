@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreTokenVaultCmkKmsConfiguration {
+class const AgentcoreTokenVaultCmkKmsConfiguration({
   /// Type of KMS key. Valid values: `CustomerManagedKey`, `ServiceManagedKey`.
-  final pulumi.Input<String> keyType;
+  required final pulumi.Input<String> keyType,
+
   /// ARN of the KMS key.
-  final pulumi.Input<String?>? kmsKeyArn;
-
-  /// Creates a new [AgentcoreTokenVaultCmkKmsConfiguration].
-  /// [keyType] Type of KMS key. Valid values: `CustomerManagedKey`, `ServiceManagedKey`.
-  /// [kmsKeyArn] ARN of the KMS key.
-  const AgentcoreTokenVaultCmkKmsConfiguration({
-    required this.keyType,
-    this.kmsKeyArn,
-  });
-
+  final pulumi.Input<String?>? kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyType': keyType,
-      'kmsKeyArn': ?kmsKeyArn,
-    };
+    return <String, dynamic>{'keyType': keyType, 'kmsKeyArn': ?kmsKeyArn};
   }
 
-  factory AgentcoreTokenVaultCmkKmsConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreTokenVaultCmkKmsConfiguration(
-      keyType: pulumi.Input.fromValue(map['keyType'] as String),
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyType: pulumi.decodeInput(map['keyType'], pulumi.decodeString),
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

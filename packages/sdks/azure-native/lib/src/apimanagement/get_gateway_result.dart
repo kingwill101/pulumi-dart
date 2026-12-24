@@ -1,38 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_location_data_contract_response.dart';
 
 /// Result data returned by getGateway.
-class GetGatewayResult {
+class const GetGatewayResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gateway description
-  final String? description;
+  final String? description,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// Gateway location.
-  final ResourceLocationDataContractResponse? locationData;
+  final ResourceLocationDataContractResponse? locationData,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetGatewayResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [description] Gateway description
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [locationData] Gateway location.
-  /// [name] The name of the resource
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetGatewayResult({
-    this.azureApiVersion,
-    this.description,
-    this.id,
-    this.locationData,
-    this.name,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -44,14 +35,23 @@ class GetGatewayResult {
     };
   }
 
-  factory GetGatewayResult.fromMap(Map<String, dynamic> map) {
-    return GetGatewayResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locationData: (() { final guardedValue = map['locationData']; if (guardedValue == null) return null; return ResourceLocationDataContractResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      locationData: pulumi.decodeNullableObject(
+        map['locationData'],
+        ResourceLocationDataContractResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

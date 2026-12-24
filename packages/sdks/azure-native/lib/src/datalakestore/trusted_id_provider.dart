@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trusted_id_provider_args.dart';
 
 /// Data Lake Store trusted identity provider information.
@@ -159,10 +160,13 @@ import 'trusted_id_provider_args.dart';
 class TrustedIdProvider extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The URL of this trusted identity provider.
   late final pulumi.Output<String> idProvider;
+
   /// The resource name.
   late final pulumi.Output<String> name;
+
   /// The resource type.
   late final pulumi.Output<String> type;
 
@@ -175,11 +179,11 @@ class TrustedIdProvider extends pulumi.CustomResource {
     TrustedIdProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datalakestore:TrustedIdProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datalakestore:TrustedIdProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     idProvider = registerOutput<String>('idProvider');
     this.name = registerOutput<String>('name');
@@ -197,7 +201,7 @@ class TrustedIdProvider extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     idProvider = registerOutput<String>('idProvider');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

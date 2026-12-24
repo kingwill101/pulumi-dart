@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'd1_database_args.dart';
 import 'd1_database_read_replication.dart';
 import 'd1_database_state.dart';
@@ -172,25 +173,34 @@ import 'd1_database_state.dart';
 class D1Database extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// Specifies the timestamp the resource was created as an ISO8601 string.
   late final pulumi.Output<String> createdAt;
+
   /// Comma-separated list of fields to include in the response. When omitted,
   /// all fields are returned.
   late final pulumi.Output<List<String>?> fields;
+
   /// The D1 database's size, in bytes.
   late final pulumi.Output<double> fileSize;
+
   /// Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
   /// Available values: "eu", "fedramp", "us".
   late final pulumi.Output<String?> jurisdiction;
+
   /// D1 database name.
   late final pulumi.Output<String> name;
+
   /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
   late final pulumi.Output<double> numTables;
+
   /// Specify the region to create the D1 primary, if available. If this option is omitted, the D1 will be created as close as possible to the current user.
   /// Available values: "wnam", "enam", "weur", "eeur", "apac", "oc".
   late final pulumi.Output<String?> primaryLocationHint;
+
   /// Configuration for D1 read replication.
   late final pulumi.Output<D1DatabaseReadReplication> readReplication;
+
   /// D1 database identifier (UUID).
   late final pulumi.Output<String> uuid;
   late final pulumi.Output<String> version;
@@ -204,20 +214,30 @@ class D1Database extends pulumi.CustomResource {
     D1DatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/d1Database:D1Database',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/d1Database:D1Database',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    fields = registerOutput<List<String>?>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fields = registerOutput<List<String>?>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fileSize = registerOutput<double>('fileSize');
     jurisdiction = registerOutput<String?>('jurisdiction');
     this.name = registerOutput<String>('name');
     numTables = registerOutput<double>('numTables');
     primaryLocationHint = registerOutput<String?>('primaryLocationHint');
-    readReplication = registerOutput<D1DatabaseReadReplication>('readReplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return D1DatabaseReadReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readReplication = registerOutput<D1DatabaseReadReplication>(
+      'readReplication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, D1DatabaseReadReplication.fromMap),
+    );
     uuid = registerOutput<String>('uuid');
     version = registerOutput<String>('version');
   }
@@ -241,20 +261,30 @@ class D1Database extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/d1Database:D1Database',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/d1Database:D1Database',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    fields = registerOutput<List<String>?>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fields = registerOutput<List<String>?>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fileSize = registerOutput<double>('fileSize');
     jurisdiction = registerOutput<String?>('jurisdiction');
     this.name = registerOutput<String>('name');
     numTables = registerOutput<double>('numTables');
     primaryLocationHint = registerOutput<String?>('primaryLocationHint');
-    readReplication = registerOutput<D1DatabaseReadReplication>('readReplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return D1DatabaseReadReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readReplication = registerOutput<D1DatabaseReadReplication>(
+      'readReplication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, D1DatabaseReadReplication.fromMap),
+    );
     uuid = registerOutput<String>('uuid');
     version = registerOutput<String>('version');
   }
@@ -270,13 +300,23 @@ class D1Database extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    fields = registerOutput<List<String>?>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fields = registerOutput<List<String>?>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fileSize = registerOutput<double>('fileSize');
     jurisdiction = registerOutput<String?>('jurisdiction');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numTables = registerOutput<double>('numTables');
     primaryLocationHint = registerOutput<String?>('primaryLocationHint');
-    readReplication = registerOutput<D1DatabaseReadReplication>('readReplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return D1DatabaseReadReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readReplication = registerOutput<D1DatabaseReadReplication>(
+      'readReplication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, D1DatabaseReadReplication.fromMap),
+    );
     uuid = registerOutput<String>('uuid');
     version = registerOutput<String>('version');
   }

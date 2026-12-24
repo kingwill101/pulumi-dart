@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Spring Apps components' environment variable.
-class EnvVarResponse {
+class const EnvVarResponse({
   /// Environment variable name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// secret environment variable value.
-  final pulumi.Input<String?>? secretValue;
+  final pulumi.Input<String?>? secretValue,
+
   /// Non-secret environment variable value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [EnvVarResponse].
-  /// [name] Environment variable name.
-  /// [secretValue] secret environment variable value.
-  /// [value] Non-secret environment variable value.
-  const EnvVarResponse({
-    this.name,
-    this.secretValue,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,14 @@ class EnvVarResponse {
     };
   }
 
-  factory EnvVarResponse.fromMap(Map<String, dynamic> map) {
-    return EnvVarResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretValue: (() { final guardedValue = map['secretValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      secretValue: pulumi.decodeOptionalInput(
+        map['secretValue'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

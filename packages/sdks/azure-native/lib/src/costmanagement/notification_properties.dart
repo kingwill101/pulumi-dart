@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the scheduled action notification.
-class NotificationProperties {
+class const NotificationProperties({
   /// Locale of the email.
-  final pulumi.Input<String?>? language;
+  final pulumi.Input<String?>? language,
+
   /// Optional message to be added in the email. Length is limited to 250 characters.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Regional format used for formatting date/time and currency values in the email.
-  final pulumi.Input<String?>? regionalFormat;
+  final pulumi.Input<String?>? regionalFormat,
+
   /// Subject of the email. Length is limited to 70 characters.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// Array of email addresses.
-  final pulumi.Input<List<String>> to;
-
-  /// Creates a new [NotificationProperties].
-  /// [language] Locale of the email.
-  /// [message] Optional message to be added in the email. Length is limited to 250 characters.
-  /// [regionalFormat] Regional format used for formatting date/time and currency values in the email.
-  /// [subject] Subject of the email. Length is limited to 70 characters.
-  /// [to] Array of email addresses.
-  const NotificationProperties({
-    this.language,
-    this.message,
-    this.regionalFormat,
-    required this.subject,
-    required this.to,
-  });
-
+  required final pulumi.Input<List<String>> to,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'language': ?language,
@@ -39,13 +29,22 @@ class NotificationProperties {
     };
   }
 
-  factory NotificationProperties.fromMap(Map<String, dynamic> map) {
-    return NotificationProperties(
-      language: (() { final guardedValue = map['language']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalFormat: (() { final guardedValue = map['regionalFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      to: pulumi.Input.fromValue((map['to'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      language: pulumi.decodeOptionalInput(
+        map['language'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      regionalFormat: pulumi.decodeOptionalInput(
+        map['regionalFormat'],
+        pulumi.decodeString,
+      ),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      to: pulumi.decodeInput(
+        map['to'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

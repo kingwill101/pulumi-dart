@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerlessClusterVpcConfig {
+class const ServerlessClusterVpcConfig({
   /// Up to five security groups that control inbound and outbound traffic for the serverless cluster.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// List of subnets in at least two different Availability Zones that host your client applications.
-  final pulumi.Input<List<String>> subnetIds;
-
-  /// Creates a new [ServerlessClusterVpcConfig].
-  /// [securityGroupIds] Up to five security groups that control inbound and outbound traffic for the serverless cluster.
-  /// [subnetIds] List of subnets in at least two different Availability Zones that host your client applications.
-  const ServerlessClusterVpcConfig({
-    this.securityGroupIds,
-    required this.subnetIds,
-  });
-
+  required final pulumi.Input<List<String>> subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': ?securityGroupIds,
@@ -23,10 +16,16 @@ class ServerlessClusterVpcConfig {
     };
   }
 
-  factory ServerlessClusterVpcConfig.fromMap(Map<String, dynamic> map) {
-    return ServerlessClusterVpcConfig(
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

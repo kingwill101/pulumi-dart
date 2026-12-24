@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProtectedItemModelPropertiesResponseLastTestFailoverJob {
+class const ProtectedItemModelPropertiesResponseLastTestFailoverJob({
   /// Gets or sets the workflow friendly display name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Gets or sets end time of the workflow.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Gets or sets workflow Id.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Gets or sets workflow name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Gets or sets protection scenario name.
-  final pulumi.Input<String> scenarioName;
+  required final pulumi.Input<String> scenarioName,
+
   /// Gets or sets start time of the workflow.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Gets or sets workflow state.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [ProtectedItemModelPropertiesResponseLastTestFailoverJob].
-  /// [displayName] Gets or sets the workflow friendly display name.
-  /// [endTime] Gets or sets end time of the workflow.
-  /// [id] Gets or sets workflow Id.
-  /// [name] Gets or sets workflow name.
-  /// [scenarioName] Gets or sets protection scenario name.
-  /// [startTime] Gets or sets start time of the workflow.
-  /// [state] Gets or sets workflow state.
-  const ProtectedItemModelPropertiesResponseLastTestFailoverJob({
-    required this.displayName,
-    required this.endTime,
-    required this.id,
-    required this.name,
-    required this.scenarioName,
-    required this.startTime,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -48,15 +36,18 @@ class ProtectedItemModelPropertiesResponseLastTestFailoverJob {
     };
   }
 
-  factory ProtectedItemModelPropertiesResponseLastTestFailoverJob.fromMap(Map<String, dynamic> map) {
-    return ProtectedItemModelPropertiesResponseLastTestFailoverJob(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      scenarioName: pulumi.Input.fromValue(map['scenarioName'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      scenarioName: pulumi.decodeInput(
+        map['scenarioName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

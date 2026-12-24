@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Relationship properties
-class RelationshipProperties {
+class const RelationshipProperties({
   /// Resource name of the child entity
-  final pulumi.Input<String> childEntityName;
+  required final pulumi.Input<String> childEntityName,
+
   /// Display name
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Optional set of labels (key-value pairs)
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Resource name of the parent entity
-  final pulumi.Input<String> parentEntityName;
-
-  /// Creates a new [RelationshipProperties].
-  /// [childEntityName] Resource name of the child entity
-  /// [displayName] Display name
-  /// [labels] Optional set of labels (key-value pairs)
-  /// [parentEntityName] Resource name of the parent entity
-  const RelationshipProperties({
-    required this.childEntityName,
-    this.displayName,
-    this.labels,
-    required this.parentEntityName,
-  });
-
+  required final pulumi.Input<String> parentEntityName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childEntityName': childEntityName,
@@ -34,12 +25,24 @@ class RelationshipProperties {
     };
   }
 
-  factory RelationshipProperties.fromMap(Map<String, dynamic> map) {
-    return RelationshipProperties(
-      childEntityName: pulumi.Input.fromValue(map['childEntityName'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      parentEntityName: pulumi.Input.fromValue(map['parentEntityName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childEntityName: pulumi.decodeInput(
+        map['childEntityName'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      parentEntityName: pulumi.decodeInput(
+        map['parentEntityName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,28 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataExchangeIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_bigqueryanalyticshub_get_data_exchange_iam_policy_get_data_exchange_iam_policy_args_doc}
-class GetDataExchangeIamPolicyArgs {
+class const GetDataExchangeIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> dataExchangeId;
+  required final pulumi.Input<String> dataExchangeId,
+
   /// The name of the location this data exchange.
   /// Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no location is provided in the parent identifier and no
   /// location is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataExchangeIamPolicyArgs].
-  /// [dataExchangeId] Used to find the parent resource to bind the IAM policy to
-  /// [location] The name of the location this data exchange.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetDataExchangeIamPolicyArgs({
-    required this.dataExchangeId,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataExchangeId': dataExchangeId,
@@ -36,11 +28,17 @@ class GetDataExchangeIamPolicyArgs {
     };
   }
 
-  factory GetDataExchangeIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataExchangeIamPolicyArgs(
-      dataExchangeId: pulumi.Input.fromValue(map['dataExchangeId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataExchangeId: pulumi.decodeInput(
+        map['dataExchangeId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

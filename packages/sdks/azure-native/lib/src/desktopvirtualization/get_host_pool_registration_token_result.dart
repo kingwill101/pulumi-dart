@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getHostPoolRegistrationToken.
-class GetHostPoolRegistrationTokenResult {
+class const GetHostPoolRegistrationTokenResult({
   /// Expiration time of registration token.
-  final String? expirationTime;
+  final String? expirationTime,
+
   /// The type of resetting the token.
-  final String? registrationTokenOperation;
+  final String? registrationTokenOperation,
+
   /// The registration token base64 encoded string.
-  final String? token;
-
-  /// Creates a new [GetHostPoolRegistrationTokenResult].
-  /// [expirationTime] Expiration time of registration token.
-  /// [registrationTokenOperation] The type of resetting the token.
-  /// [token] The registration token base64 encoded string.
-  const GetHostPoolRegistrationTokenResult({
-    this.expirationTime,
-    this.registrationTokenOperation,
-    this.token,
-  });
-
+  final String? token,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTime': ?expirationTime,
@@ -28,11 +21,17 @@ class GetHostPoolRegistrationTokenResult {
     };
   }
 
-  factory GetHostPoolRegistrationTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetHostPoolRegistrationTokenResult(
-      expirationTime: (() { final guardedValue = map['expirationTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      registrationTokenOperation: (() { final guardedValue = map['registrationTokenOperation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTime: pulumi.decodeOptional(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      registrationTokenOperation: pulumi.decodeOptional(
+        map['registrationTokenOperation'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
     );
   }
 }

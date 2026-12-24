@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listKustoPoolLanguageExtensions.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_list_kusto_pool_language_extensions_args_doc}
-class ListKustoPoolLanguageExtensionsArgs {
+class const ListKustoPoolLanguageExtensionsArgs({
   /// The name of the Kusto pool.
-  final pulumi.Input<String> kustoPoolName;
+  required final pulumi.Input<String> kustoPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ListKustoPoolLanguageExtensionsArgs].
-  /// [kustoPoolName] The name of the Kusto pool.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const ListKustoPoolLanguageExtensionsArgs({
-    required this.kustoPoolName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kustoPoolName': kustoPoolName,
@@ -32,11 +24,20 @@ class ListKustoPoolLanguageExtensionsArgs {
     };
   }
 
-  factory ListKustoPoolLanguageExtensionsArgs.fromMap(Map<String, dynamic> map) {
-    return ListKustoPoolLanguageExtensionsArgs(
-      kustoPoolName: pulumi.Input.fromValue(map['kustoPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kustoPoolName: pulumi.decodeInput(
+        map['kustoPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

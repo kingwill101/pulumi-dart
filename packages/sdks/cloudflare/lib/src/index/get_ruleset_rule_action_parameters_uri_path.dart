@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersUriPath {
+class const GetRulesetRuleActionParametersUriPath({
   /// An expression that evaluates to a value to rewrite the URI path to.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// A value to rewrite the URI path to.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetRulesetRuleActionParametersUriPath].
-  /// [expression] An expression that evaluates to a value to rewrite the URI path to.
-  /// [value] A value to rewrite the URI path to.
-  const GetRulesetRuleActionParametersUriPath({
-    required this.expression,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'value': value,
-    };
+    return <String, dynamic>{'expression': expression, 'value': value};
   }
 
-  factory GetRulesetRuleActionParametersUriPath.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersUriPath(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

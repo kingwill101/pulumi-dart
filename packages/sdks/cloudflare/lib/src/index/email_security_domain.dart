@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_domain_args.dart';
 import 'email_security_domain_authorization.dart';
 import 'email_security_domain_emails_processed.dart';
@@ -236,42 +237,58 @@ import 'email_security_domain_state.dart';
 class EmailSecurityDomain extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Delivery modes to onboard the domain through.
   late final pulumi.Output<List<String>> allowedDeliveryModes;
   late final pulumi.Output<EmailSecurityDomainAuthorization> authorization;
   late final pulumi.Output<String> createdAt;
+
   /// Available values: "none", "good", "invalid".
   late final pulumi.Output<String> dmarcStatus;
+
   /// The email domain to protect.
   late final pulumi.Output<String> domain;
+
   /// Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`.
   late final pulumi.Output<List<String>> dropDispositions;
   late final pulumi.Output<EmailSecurityDomainEmailsProcessed> emailsProcessed;
+
   /// The mailbox folder to scan, for API-scanning domains.
   /// Available values: "AllItems", "Inbox".
   late final pulumi.Output<String> folder;
+
   /// Available values: "Microsoft", "Google".
   late final pulumi.Output<String> inboxProvider;
+
   /// Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
   late final pulumi.Output<String?> integrationId;
+
   /// Source IP ranges mail is accepted from. Any other source is rejected.
   late final pulumi.Output<List<String>> ipRestrictions;
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
   late final pulumi.Output<String> lastModified;
+
   /// Number of hops to trace back through received headers when reconstructing the original message (1-20).
   late final pulumi.Output<int> lookbackHops;
   late final pulumi.Output<String> modifiedAt;
   late final pulumi.Output<String> o365TenantId;
+
   /// Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`.
   late final pulumi.Output<List<String>> regions;
+
   /// Require TLS on inbound connections.
   late final pulumi.Output<bool> requireTlsInbound;
+
   /// Require TLS on outbound connections.
   late final pulumi.Output<bool> requireTlsOutbound;
+
   /// Available values: "none", "good", "neutral", "open", "invalid".
   late final pulumi.Output<String> spfStatus;
+
   /// Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
   late final pulumi.Output<String> status;
+
   /// The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. `mx.example.com`).
   late final pulumi.Output<String?> transport;
 
@@ -284,28 +301,64 @@ class EmailSecurityDomain extends pulumi.CustomResource {
     EmailSecurityDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityDomain:EmailSecurityDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSecurityDomain:EmailSecurityDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    allowedDeliveryModes = registerOutput<List<String>>('allowedDeliveryModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authorization = registerOutput<EmailSecurityDomainAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedDeliveryModes = registerOutput<List<String>>(
+      'allowedDeliveryModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<EmailSecurityDomainAuthorization>(
+      'authorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainAuthorization.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     dmarcStatus = registerOutput<String>('dmarcStatus');
     domain = registerOutput<String>('domain');
-    dropDispositions = registerOutput<List<String>>('dropDispositions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>('emailsProcessed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainEmailsProcessed.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dropDispositions = registerOutput<List<String>>(
+      'dropDispositions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>(
+      'emailsProcessed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainEmailsProcessed.fromMap,
+      ),
+    );
     folder = registerOutput<String>('folder');
     inboxProvider = registerOutput<String>('inboxProvider');
     integrationId = registerOutput<String?>('integrationId');
-    ipRestrictions = registerOutput<List<String>>('ipRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipRestrictions = registerOutput<List<String>>(
+      'ipRestrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lookbackHops = registerOutput<int>('lookbackHops');
     modifiedAt = registerOutput<String>('modifiedAt');
     o365TenantId = registerOutput<String>('o365TenantId');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requireTlsInbound = registerOutput<bool>('requireTlsInbound');
     requireTlsOutbound = registerOutput<bool>('requireTlsOutbound');
     spfStatus = registerOutput<String>('spfStatus');
@@ -332,28 +385,64 @@ class EmailSecurityDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityDomain:EmailSecurityDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSecurityDomain:EmailSecurityDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    allowedDeliveryModes = registerOutput<List<String>>('allowedDeliveryModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authorization = registerOutput<EmailSecurityDomainAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedDeliveryModes = registerOutput<List<String>>(
+      'allowedDeliveryModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<EmailSecurityDomainAuthorization>(
+      'authorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainAuthorization.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     dmarcStatus = registerOutput<String>('dmarcStatus');
     domain = registerOutput<String>('domain');
-    dropDispositions = registerOutput<List<String>>('dropDispositions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>('emailsProcessed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainEmailsProcessed.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dropDispositions = registerOutput<List<String>>(
+      'dropDispositions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>(
+      'emailsProcessed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainEmailsProcessed.fromMap,
+      ),
+    );
     folder = registerOutput<String>('folder');
     inboxProvider = registerOutput<String>('inboxProvider');
     integrationId = registerOutput<String?>('integrationId');
-    ipRestrictions = registerOutput<List<String>>('ipRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipRestrictions = registerOutput<List<String>>(
+      'ipRestrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lookbackHops = registerOutput<int>('lookbackHops');
     modifiedAt = registerOutput<String>('modifiedAt');
     o365TenantId = registerOutput<String>('o365TenantId');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requireTlsInbound = registerOutput<bool>('requireTlsInbound');
     requireTlsOutbound = registerOutput<bool>('requireTlsOutbound');
     spfStatus = registerOutput<String>('spfStatus');
@@ -371,22 +460,58 @@ class EmailSecurityDomain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    allowedDeliveryModes = registerOutput<List<String>>('allowedDeliveryModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authorization = registerOutput<EmailSecurityDomainAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedDeliveryModes = registerOutput<List<String>>(
+      'allowedDeliveryModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<EmailSecurityDomainAuthorization>(
+      'authorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainAuthorization.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     dmarcStatus = registerOutput<String>('dmarcStatus');
     domain = registerOutput<String>('domain');
-    dropDispositions = registerOutput<List<String>>('dropDispositions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>('emailsProcessed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailSecurityDomainEmailsProcessed.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dropDispositions = registerOutput<List<String>>(
+      'dropDispositions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailsProcessed = registerOutput<EmailSecurityDomainEmailsProcessed>(
+      'emailsProcessed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailSecurityDomainEmailsProcessed.fromMap,
+      ),
+    );
     folder = registerOutput<String>('folder');
     inboxProvider = registerOutput<String>('inboxProvider');
     integrationId = registerOutput<String?>('integrationId');
-    ipRestrictions = registerOutput<List<String>>('ipRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipRestrictions = registerOutput<List<String>>(
+      'ipRestrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lookbackHops = registerOutput<int>('lookbackHops');
     modifiedAt = registerOutput<String>('modifiedAt');
     o365TenantId = registerOutput<String>('o365TenantId');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requireTlsInbound = registerOutput<bool>('requireTlsInbound');
     requireTlsOutbound = registerOutput<bool>('requireTlsOutbound');
     spfStatus = registerOutput<String>('spfStatus');

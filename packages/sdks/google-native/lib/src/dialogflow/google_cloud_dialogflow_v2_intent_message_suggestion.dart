@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The suggestion chip message that the user can tap to quickly post a reply to the conversation.
-class GoogleCloudDialogflowV2IntentMessageSuggestion {
+class const GoogleCloudDialogflowV2IntentMessageSuggestion({
   /// The text shown the in the suggestion chip.
-  final pulumi.Input<String> title;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageSuggestion].
-  /// [title] The text shown the in the suggestion chip.
-  const GoogleCloudDialogflowV2IntentMessageSuggestion({
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'title': title,
-    };
+    return <String, dynamic>{'title': title};
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageSuggestion.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageSuggestion(
-      title: pulumi.Input.fromValue(map['title'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(title: pulumi.decodeInput(map['title'], pulumi.decodeString));
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about a service principal identity for the cluster to use for manipulating Azure APIs.
-class ManagedClusterServicePrincipalProfileResponse {
+class const ManagedClusterServicePrincipalProfileResponse({
   /// The ID for the service principal.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The secret password associated with the service principal in plain text.
-  final pulumi.Input<String?>? secret;
-
-  /// Creates a new [ManagedClusterServicePrincipalProfileResponse].
-  /// [clientId] The ID for the service principal.
-  /// [secret] The secret password associated with the service principal in plain text.
-  const ManagedClusterServicePrincipalProfileResponse({
-    required this.clientId,
-    this.secret,
-  });
-
+  final pulumi.Input<String?>? secret,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': clientId,
-      'secret': ?secret,
-    };
+    return <String, dynamic>{'clientId': clientId, 'secret': ?secret};
   }
 
-  factory ManagedClusterServicePrincipalProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterServicePrincipalProfileResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      secret: (() { final guardedValue = map['secret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      secret: pulumi.decodeOptionalInput(map['secret'], pulumi.decodeString),
     );
   }
 }

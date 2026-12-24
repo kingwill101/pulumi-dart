@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourcePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkfirewall_resource_policy_resource_policy_args_doc}
-class ResourcePolicyArgs {
+class const ResourcePolicyArgs({
   /// JSON formatted policy document that controls access to the Network Firewall resource. The policy must be provided **without whitespaces**.  We recommend using jsonencode for formatting as seen in the examples above. For more details, including available policy statement Actions, see the [Policy](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_PutResourcePolicy.html#API_PutResourcePolicy_RequestSyntax) parameter in the AWS API documentation.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the rule group or firewall policy.
-  final pulumi.Input<String> resourceArn;
-
-  /// Creates a new [ResourcePolicyArgs].
-  /// [policy] JSON formatted policy document that controls access to the Network Firewall resource. The policy must be provided **without whitespaces**.  We recommend using jsonencode for formatting as seen in the examples above. For more details, including available policy statement Actions, see the [Policy](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_PutResourcePolicy.html#API_PutResourcePolicy_RequestSyntax) parameter in the AWS API documentation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the rule group or firewall policy.
-  const ResourcePolicyArgs({
-    required this.policy,
-    this.region,
-    required this.resourceArn,
-  });
-
+  required final pulumi.Input<String> resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,
@@ -32,11 +24,11 @@ class ResourcePolicyArgs {
     };
   }
 
-  factory ResourcePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyArgs(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
     );
   }
 }

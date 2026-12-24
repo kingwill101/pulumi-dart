@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPage.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3beta1_get_page_dialogflow_v3beta1_args_doc}
-class GetPageDialogflowV3beta1Args {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> flowId;
-  final pulumi.Input<String?>? languageCode;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> pageId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPageDialogflowV3beta1Args].
-  /// [agentId] Required.
-  /// [flowId] Required.
-  /// [languageCode] Optional.
-  /// [location] Required.
-  /// [pageId] Required.
-  /// [project] Optional.
-  const GetPageDialogflowV3beta1Args({
-    required this.agentId,
-    required this.flowId,
-    this.languageCode,
-    required this.location,
-    required this.pageId,
-    this.project,
-  });
-
+class const GetPageDialogflowV3beta1Args({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> flowId,
+  final pulumi.Input<String?>? languageCode,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> pageId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -41,14 +25,17 @@ class GetPageDialogflowV3beta1Args {
     };
   }
 
-  factory GetPageDialogflowV3beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetPageDialogflowV3beta1Args(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      flowId: pulumi.Input.fromValue(map['flowId'] as String),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      pageId: pulumi.Input.fromValue(map['pageId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      flowId: pulumi.decodeInput(map['flowId'], pulumi.decodeString),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      pageId: pulumi.decodeInput(map['pageId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn {
+class const DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn({
   /// Sets a name attribute for the iSCSI initiator's IQN for identification purposes.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn].
-  /// [name] Sets a name attribute for the iSCSI initiator's IQN for identification purposes.
-  const DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorBackingStoreSourceNetworkInitiatorIqn(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

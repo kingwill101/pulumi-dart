@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration {
+class const FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration({
   /// Whether the Snowflake role is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Snowflake role.
-  final pulumi.Input<String?>? snowflakeRole;
-
-  /// Creates a new [FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration].
-  /// [enabled] Whether the Snowflake role is enabled.
-  /// [snowflakeRole] Snowflake role.
-  const FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration({
-    this.enabled,
-    this.snowflakeRole,
-  });
-
+  final pulumi.Input<String?>? snowflakeRole,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -23,10 +16,13 @@ class FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration {
     };
   }
 
-  factory FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamSnowflakeConfigurationSnowflakeRoleConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      snowflakeRole: (() { final guardedValue = map['snowflakeRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      snowflakeRole: pulumi.decodeOptionalInput(
+        map['snowflakeRole'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

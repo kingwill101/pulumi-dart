@@ -28,13 +28,13 @@ class ResourceType extends pulumi.CustomResource {
           additionalSecretOutputs: const ['private', 'privateArray', 'privateData', 'privateDataArray', 'privateDataMap', 'privateMap'],
         ) {
     private = registerOutput<String>('private', isSecret: true);
-    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); }, isSecret: true);
-    privateData = registerOutput<Data>('privateData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
-    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)), isSecret: true);
+    privateData = registerOutput<Data>('privateData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap), isSecret: true);
+    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)), isSecret: true);
+    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectMap(value, Data.fromMap)), isSecret: true);
+    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)), isSecret: true);
     public = registerOutput<String>('public');
-    publicData = registerOutput<Data>('publicData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicData = registerOutput<Data>('publicData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -48,12 +48,12 @@ class ResourceType extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     private = registerOutput<String>('private', isSecret: true);
-    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); }, isSecret: true);
-    privateData = registerOutput<Data>('privateData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
-    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)), isSecret: true);
+    privateData = registerOutput<Data>('privateData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap), isSecret: true);
+    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)), isSecret: true);
+    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectMap(value, Data.fromMap)), isSecret: true);
+    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)), isSecret: true);
     public = registerOutput<String>('public');
-    publicData = registerOutput<Data>('publicData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicData = registerOutput<Data>('publicData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 }

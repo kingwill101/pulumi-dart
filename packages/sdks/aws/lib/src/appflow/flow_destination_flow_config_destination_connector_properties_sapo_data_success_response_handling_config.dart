@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig {
-  final pulumi.Input<String?>? bucketName;
-  final pulumi.Input<String?>? bucketPrefix;
-
-  /// Creates a new [FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig].
-  /// [bucketName] Optional.
-  /// [bucketPrefix] Optional.
-  const FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig({
-    this.bucketName,
-    this.bucketPrefix,
-  });
-
+class const FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig({
+  final pulumi.Input<String?>? bucketName,
+  final pulumi.Input<String?>? bucketPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -21,10 +13,16 @@ class FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResp
     };
   }
 
-  factory FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig.fromMap(Map<String, dynamic> map) {
-    return FlowDestinationFlowConfigDestinationConnectorPropertiesSapoDataSuccessResponseHandlingConfig(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bucketPrefix: (() { final guardedValue = map['bucketPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      bucketPrefix: pulumi.decodeOptionalInput(
+        map['bucketPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

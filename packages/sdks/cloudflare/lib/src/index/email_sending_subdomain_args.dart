@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EmailSendingSubdomain.
 /// {@endtemplate}
 /// {@macro pulumi_index_email_sending_subdomain_email_sending_subdomain_args_doc}
-class EmailSendingSubdomainArgs {
+class const EmailSendingSubdomainArgs({
   /// Whether a send request that includes a recipient suppressed on
   /// this subdomain drops that recipient and still delivers to the
   /// rest, instead of failing the entire request.
-  final pulumi.Input<bool?>? dropSuppressedRecipients;
+  final pulumi.Input<bool?>? dropSuppressedRecipients,
+
   /// The domain name within the zone. A wildcard is allowed only as the complete leftmost label (`*.example.com`) and requires the account wildcard Email Sending entitlement. The derived Return-Path hostname, including its bounce prefix, must be at most 201 characters after ASCII conversion; wildcards use the base hostname.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Whether sent messages from this subdomain can be previewed in the activity log.
-  final pulumi.Input<bool?>? previewEnabled;
+  final pulumi.Input<bool?>? previewEnabled,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [EmailSendingSubdomainArgs].
-  /// [dropSuppressedRecipients] Whether a send request that includes a recipient suppressed on
-  /// [name] The domain name within the zone. A wildcard is allowed only as the complete leftmost label (`*.example.com`) and requires the account wildcard Email Sending entitlement. The derived Return-Path hostname, including its bounce prefix, must be at most 201 characters after ASCII conversion; wildcards use the base hostname.
-  /// [previewEnabled] Whether sent messages from this subdomain can be previewed in the activity log.
-  /// [zoneId] Identifier.
-  const EmailSendingSubdomainArgs({
-    this.dropSuppressedRecipients,
-    required this.name,
-    this.previewEnabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dropSuppressedRecipients': ?dropSuppressedRecipients,
@@ -39,12 +30,18 @@ class EmailSendingSubdomainArgs {
     };
   }
 
-  factory EmailSendingSubdomainArgs.fromMap(Map<String, dynamic> map) {
-    return EmailSendingSubdomainArgs(
-      dropSuppressedRecipients: (() { final guardedValue = map['dropSuppressedRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      previewEnabled: (() { final guardedValue = map['previewEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dropSuppressedRecipients: pulumi.decodeOptionalInput(
+        map['dropSuppressedRecipients'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      previewEnabled: pulumi.decodeOptionalInput(
+        map['previewEnabled'],
+        pulumi.decodeBool,
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

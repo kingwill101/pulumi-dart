@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEdgeMachine.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_edge_machine_args_doc}
-class GetEdgeMachineArgs {
+class const GetEdgeMachineArgs({
   /// Name of Device
-  final pulumi.Input<String> edgeMachineName;
+  required final pulumi.Input<String> edgeMachineName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEdgeMachineArgs].
-  /// [edgeMachineName] Name of Device
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEdgeMachineArgs({
-    required this.edgeMachineName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeMachineName': edgeMachineName,
@@ -27,10 +20,16 @@ class GetEdgeMachineArgs {
     };
   }
 
-  factory GetEdgeMachineArgs.fromMap(Map<String, dynamic> map) {
-    return GetEdgeMachineArgs(
-      edgeMachineName: pulumi.Input.fromValue(map['edgeMachineName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeMachineName: pulumi.decodeInput(
+        map['edgeMachineName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

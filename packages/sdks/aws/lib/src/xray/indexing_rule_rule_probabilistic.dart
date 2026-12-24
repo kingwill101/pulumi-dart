@@ -2,19 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IndexingRuleRuleProbabilistic {
-  final pulumi.Input<double?>? actualSamplingPercentage;
+class const IndexingRuleRuleProbabilistic({
+  final pulumi.Input<double?>? actualSamplingPercentage,
+
   /// Configured sampling percentage of traceIds.
-  final pulumi.Input<double> desiredSamplingPercentage;
-
-  /// Creates a new [IndexingRuleRuleProbabilistic].
-  /// [actualSamplingPercentage] Optional.
-  /// [desiredSamplingPercentage] Configured sampling percentage of traceIds.
-  const IndexingRuleRuleProbabilistic({
-    this.actualSamplingPercentage,
-    required this.desiredSamplingPercentage,
-  });
-
+  required final pulumi.Input<double> desiredSamplingPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actualSamplingPercentage': ?actualSamplingPercentage,
@@ -22,10 +15,16 @@ class IndexingRuleRuleProbabilistic {
     };
   }
 
-  factory IndexingRuleRuleProbabilistic.fromMap(Map<String, dynamic> map) {
-    return IndexingRuleRuleProbabilistic(
-      actualSamplingPercentage: (() { final guardedValue = map['actualSamplingPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      desiredSamplingPercentage: pulumi.Input.fromValue((map['desiredSamplingPercentage'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actualSamplingPercentage: pulumi.decodeOptionalInput(
+        map['actualSamplingPercentage'],
+        pulumi.decodeNumber,
+      ),
+      desiredSamplingPercentage: pulumi.decodeInput(
+        map['desiredSamplingPercentage'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

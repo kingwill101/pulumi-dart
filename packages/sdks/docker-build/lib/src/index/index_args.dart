@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry.dart';
 
 /// {@template pulumi_index_index_args_doc}
@@ -12,12 +13,15 @@ class IndexArgs {
   ///
   /// Defaults to `true`.
   final pulumi.Input<bool?>? push;
+
   /// Authentication for the registry where the tagged index will be pushed.
   ///
   /// Credentials can also be included with the provider's configuration.
   final pulumi.Input<Registry?>? registry;
+
   /// Existing images to include in the index.
   final pulumi.Input<List<String>> sources;
+
   /// The tag to apply to the index.
   final pulumi.Input<String> tag;
 
@@ -26,7 +30,7 @@ class IndexArgs {
   /// [registry] Authentication for the registry where the tagged index will be pushed.
   /// [sources] Existing images to include in the index.
   /// [tag] The tag to apply to the index.
-  IndexArgs({
+  new({
     pulumi.Input<bool?>? push,
     this.registry,
     required this.sources,
@@ -36,18 +40,28 @@ class IndexArgs {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'push': ?push,
-      'registry': ?pulumi.Input.mapOptionalInputValue<Registry, Map<String, dynamic>>(registry, (value) => value.toMap()),
+      'registry':
+          ?pulumi.Input.mapOptionalInputValue<Registry, Map<String, dynamic>>(
+            registry,
+            (value) => value.toMap(),
+          ),
       'sources': sources,
       'tag': tag,
     };
   }
 
-  factory IndexArgs.fromMap(Map<String, dynamic> map) {
-    return IndexArgs(
-      push: (() { final guardedValue = map['push']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      registry: (() { final guardedValue = map['registry']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Registry.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sources: pulumi.Input.fromValue((map['sources'] as List).cast<String>()),
-      tag: pulumi.Input.fromValue(map['tag'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      push: pulumi.decodeOptionalInput(map['push'], pulumi.decodeBool),
+      registry: pulumi.decodeOptionalObjectInput(
+        map['registry'],
+        Registry.fromMap,
+      ),
+      sources: pulumi.decodeInput(
+        map['sources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tag: pulumi.decodeInput(map['tag'], pulumi.decodeString),
     );
   }
 }

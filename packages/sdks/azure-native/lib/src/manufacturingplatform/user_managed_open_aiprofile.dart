@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties related to User Managed OpenAI Resource
-class UserManagedOpenAIProfile {
+class const UserManagedOpenAIProfile({
   /// Embedding Model Deployment Name
-  final pulumi.Input<String> embeddingModelDeploymentName;
+  required final pulumi.Input<String> embeddingModelDeploymentName,
+
   /// GPT Model Deployment Name
-  final pulumi.Input<String> gptModelDeploymentName;
+  required final pulumi.Input<String> gptModelDeploymentName,
+
   /// Resource Id of OpenAI Resource
-  final pulumi.Input<String> id;
-
-  /// Creates a new [UserManagedOpenAIProfile].
-  /// [embeddingModelDeploymentName] Embedding Model Deployment Name
-  /// [gptModelDeploymentName] GPT Model Deployment Name
-  /// [id] Resource Id of OpenAI Resource
-  const UserManagedOpenAIProfile({
-    required this.embeddingModelDeploymentName,
-    required this.gptModelDeploymentName,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'embeddingModelDeploymentName': embeddingModelDeploymentName,
@@ -29,11 +21,17 @@ class UserManagedOpenAIProfile {
     };
   }
 
-  factory UserManagedOpenAIProfile.fromMap(Map<String, dynamic> map) {
-    return UserManagedOpenAIProfile(
-      embeddingModelDeploymentName: pulumi.Input.fromValue(map['embeddingModelDeploymentName'] as String),
-      gptModelDeploymentName: pulumi.Input.fromValue(map['gptModelDeploymentName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      embeddingModelDeploymentName: pulumi.decodeInput(
+        map['embeddingModelDeploymentName'],
+        pulumi.decodeString,
+      ),
+      gptModelDeploymentName: pulumi.decodeInput(
+        map['gptModelDeploymentName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

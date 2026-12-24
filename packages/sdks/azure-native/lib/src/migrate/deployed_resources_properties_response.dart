@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Class for deployed resource properties.
-class DeployedResourcesPropertiesResponse {
+class const DeployedResourcesPropertiesResponse({
   /// Gets or sets the context of deployed resources.
-  final pulumi.Input<String> context;
+  required final pulumi.Input<String> context,
+
   /// Gets or sets the deployed resource id.
-  final pulumi.Input<String> deployedResourceId;
+  required final pulumi.Input<String> deployedResourceId,
+
   /// Gets or sets the deployment timestamp.
-  final pulumi.Input<String> deploymentTimestamp;
+  required final pulumi.Input<String> deploymentTimestamp,
+
   /// Gets or sets the name of deployed resources.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Gets or sets the ID.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Gets or sets a value indicating whether resources are cleaned up from target.
-  final pulumi.Input<bool> isCleanUpDone;
+  required final pulumi.Input<bool> isCleanUpDone,
+
   /// Gets or sets a value indicating whether scenario is test migration.
-  final pulumi.Input<bool> isTestMigration;
+  required final pulumi.Input<bool> isTestMigration,
+
   /// Gets or sets the status of deployed resources.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Gets or sets the type of deployed resources.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DeployedResourcesPropertiesResponse].
-  /// [context] Gets or sets the context of deployed resources.
-  /// [deployedResourceId] Gets or sets the deployed resource id.
-  /// [deploymentTimestamp] Gets or sets the deployment timestamp.
-  /// [displayName] Gets or sets the name of deployed resources.
-  /// [id] Gets or sets the ID.
-  /// [isCleanUpDone] Gets or sets a value indicating whether resources are cleaned up from target.
-  /// [isTestMigration] Gets or sets a value indicating whether scenario is test migration.
-  /// [status] Gets or sets the status of deployed resources.
-  /// [type] Gets or sets the type of deployed resources.
-  const DeployedResourcesPropertiesResponse({
-    required this.context,
-    required this.deployedResourceId,
-    required this.deploymentTimestamp,
-    required this.displayName,
-    required this.id,
-    required this.isCleanUpDone,
-    required this.isTestMigration,
-    required this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'context': context,
@@ -59,17 +45,29 @@ class DeployedResourcesPropertiesResponse {
     };
   }
 
-  factory DeployedResourcesPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DeployedResourcesPropertiesResponse(
-      context: pulumi.Input.fromValue(map['context'] as String),
-      deployedResourceId: pulumi.Input.fromValue(map['deployedResourceId'] as String),
-      deploymentTimestamp: pulumi.Input.fromValue(map['deploymentTimestamp'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      isCleanUpDone: pulumi.Input.fromValue(map['isCleanUpDone'] as bool),
-      isTestMigration: pulumi.Input.fromValue(map['isTestMigration'] as bool),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeInput(map['context'], pulumi.decodeString),
+      deployedResourceId: pulumi.decodeInput(
+        map['deployedResourceId'],
+        pulumi.decodeString,
+      ),
+      deploymentTimestamp: pulumi.decodeInput(
+        map['deploymentTimestamp'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      isCleanUpDone: pulumi.decodeInput(
+        map['isCleanUpDone'],
+        pulumi.decodeBool,
+      ),
+      isTestMigration: pulumi.decodeInput(
+        map['isTestMigration'],
+        pulumi.decodeBool,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThingGroupPropertiesAttributePayload {
+class const ThingGroupPropertiesAttributePayload({
   /// Key-value map.
-  final pulumi.Input<Map<String, String>?>? attributes;
-
-  /// Creates a new [ThingGroupPropertiesAttributePayload].
-  /// [attributes] Key-value map.
-  const ThingGroupPropertiesAttributePayload({
-    this.attributes,
-  });
-
+  final pulumi.Input<Map<String, String>?>? attributes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attributes': ?attributes,
-    };
+    return <String, dynamic>{'attributes': ?attributes};
   }
 
-  factory ThingGroupPropertiesAttributePayload.fromMap(Map<String, dynamic> map) {
-    return ThingGroupPropertiesAttributePayload(
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeOptionalInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

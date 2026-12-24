@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionEksPropertyPodPropertyContainerEnv {
+class const GetJobDefinitionEksPropertyPodPropertyContainerEnv({
   /// Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Quantity of the specified resource to reserve for the container.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetJobDefinitionEksPropertyPodPropertyContainerEnv].
-  /// [name] Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  /// [value] Quantity of the specified resource to reserve for the container.
-  const GetJobDefinitionEksPropertyPodPropertyContainerEnv({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory GetJobDefinitionEksPropertyPodPropertyContainerEnv.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionEksPropertyPodPropertyContainerEnv(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

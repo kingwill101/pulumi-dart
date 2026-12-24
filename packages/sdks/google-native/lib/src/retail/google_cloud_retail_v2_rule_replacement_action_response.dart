@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Replaces a term in the query. Multiple replacement candidates can be specified. All `query_terms` will be replaced with the replacement term. Example: Replace "gShoe" with "google shoe".
-class GoogleCloudRetailV2RuleReplacementActionResponse {
+class const GoogleCloudRetailV2RuleReplacementActionResponse({
   /// Terms from the search query. Will be replaced by replacement term. Can specify up to 100 terms.
-  final pulumi.Input<List<String>> queryTerms;
+  required final pulumi.Input<List<String>> queryTerms,
+
   /// Term that will be used for replacement.
-  final pulumi.Input<String> replacementTerm;
+  required final pulumi.Input<String> replacementTerm,
+
   /// Will be [deprecated = true] post migration;
-  final pulumi.Input<String> term;
-
-  /// Creates a new [GoogleCloudRetailV2RuleReplacementActionResponse].
-  /// [queryTerms] Terms from the search query. Will be replaced by replacement term. Can specify up to 100 terms.
-  /// [replacementTerm] Term that will be used for replacement.
-  /// [term] Will be [deprecated = true] post migration;
-  const GoogleCloudRetailV2RuleReplacementActionResponse({
-    required this.queryTerms,
-    required this.replacementTerm,
-    required this.term,
-  });
-
+  required final pulumi.Input<String> term,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queryTerms': queryTerms,
@@ -29,11 +21,17 @@ class GoogleCloudRetailV2RuleReplacementActionResponse {
     };
   }
 
-  factory GoogleCloudRetailV2RuleReplacementActionResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2RuleReplacementActionResponse(
-      queryTerms: pulumi.Input.fromValue((map['queryTerms'] as List).cast<String>()),
-      replacementTerm: pulumi.Input.fromValue(map['replacementTerm'] as String),
-      term: pulumi.Input.fromValue(map['term'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queryTerms: pulumi.decodeInput(
+        map['queryTerms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      replacementTerm: pulumi.decodeInput(
+        map['replacementTerm'],
+        pulumi.decodeString,
+      ),
+      term: pulumi.decodeInput(map['term'], pulumi.decodeString),
     );
   }
 }

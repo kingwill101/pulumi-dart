@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ListingCategoriesItem implements pulumi.PulumiEnum<String> {
+enum ListingCategoriesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   categoryUnspecified("CATEGORY_UNSPECIFIED"),
   categoryOthers("CATEGORY_OTHERS"),
   categoryAdvertisingAndMarketing("CATEGORY_ADVERTISING_AND_MARKETING"),
@@ -22,16 +23,28 @@ enum ListingCategoriesItem implements pulumi.PulumiEnum<String> {
   categoryTransportationAndLogistics("CATEGORY_TRANSPORTATION_AND_LOGISTICS"),
   categoryTravelAndTourism("CATEGORY_TRAVEL_AND_TOURISM");
 
-  const ListingCategoriesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ListingCategoriesItem fromValue(String value) {
-    for (final item in ListingCategoriesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ListingCategoriesItem value: $value');
-  }
+  static ListingCategoriesItem fromValue(String value) => switch (value) {
+    "CATEGORY_UNSPECIFIED" => .categoryUnspecified,
+    "CATEGORY_OTHERS" => .categoryOthers,
+    "CATEGORY_ADVERTISING_AND_MARKETING" => .categoryAdvertisingAndMarketing,
+    "CATEGORY_COMMERCE" => .categoryCommerce,
+    "CATEGORY_CLIMATE_AND_ENVIRONMENT" => .categoryClimateAndEnvironment,
+    "CATEGORY_DEMOGRAPHICS" => .categoryDemographics,
+    "CATEGORY_ECONOMICS" => .categoryEconomics,
+    "CATEGORY_EDUCATION" => .categoryEducation,
+    "CATEGORY_ENERGY" => .categoryEnergy,
+    "CATEGORY_FINANCIAL" => .categoryFinancial,
+    "CATEGORY_GAMING" => .categoryGaming,
+    "CATEGORY_GEOSPATIAL" => .categoryGeospatial,
+    "CATEGORY_HEALTHCARE_AND_LIFE_SCIENCE" => .categoryHealthcareAndLifeScience,
+    "CATEGORY_MEDIA" => .categoryMedia,
+    "CATEGORY_PUBLIC_SECTOR" => .categoryPublicSector,
+    "CATEGORY_RETAIL" => .categoryRetail,
+    "CATEGORY_SPORTS" => .categorySports,
+    "CATEGORY_SCIENCE_AND_RESEARCH" => .categoryScienceAndResearch,
+    "CATEGORY_TRANSPORTATION_AND_LOGISTICS" =>
+      .categoryTransportationAndLogistics,
+    "CATEGORY_TRAVEL_AND_TOURISM" => .categoryTravelAndTourism,
+    _ => throw ArgumentError('Unknown ListingCategoriesItem value: $value'),
+  };
 }

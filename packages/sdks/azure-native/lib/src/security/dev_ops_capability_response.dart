@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details about DevOps capability.
-class DevOpsCapabilityResponse {
+class const DevOpsCapabilityResponse({
   /// Gets the name of the DevOps capability.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Gets the value of the DevOps capability.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DevOpsCapabilityResponse].
-  /// [name] Gets the name of the DevOps capability.
-  /// [value] Gets the value of the DevOps capability.
-  const DevOpsCapabilityResponse({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory DevOpsCapabilityResponse.fromMap(Map<String, dynamic> map) {
-    return DevOpsCapabilityResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

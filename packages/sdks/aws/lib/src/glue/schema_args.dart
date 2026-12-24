@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Schema.
 /// {@endtemplate}
 /// {@macro pulumi_glue_schema_schema_args_doc}
-class SchemaArgs {
+class const SchemaArgs({
   /// Compatibility mode of the schema. Values values are: `NONE`, `DISABLED`, `BACKWARD`, `BACKWARD_ALL`, `FORWARD`, `FORWARD_ALL`, `FULL`, and `FULL_ALL`.
-  final pulumi.Input<String> compatibility;
+  required final pulumi.Input<String> compatibility,
+
   /// Data format of the schema definition. Valid values are `AVRO`, `JSON` and `PROTOBUF`.
-  final pulumi.Input<String> dataFormat;
+  required final pulumi.Input<String> dataFormat,
+
   /// Description of the schema.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the Glue Registry to create the schema in.
-  final pulumi.Input<String?>? registryArn;
+  final pulumi.Input<String?>? registryArn,
+
   /// Schema definition using the `dataFormat` setting for `schemaName`.
-  final pulumi.Input<String> schemaDefinition;
+  required final pulumi.Input<String> schemaDefinition,
+
   /// Name of the schema.
-  final pulumi.Input<String> schemaName;
+  required final pulumi.Input<String> schemaName,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SchemaArgs].
-  /// [compatibility] Compatibility mode of the schema. Values values are: `NONE`, `DISABLED`, `BACKWARD`, `BACKWARD_ALL`, `FORWARD`, `FORWARD_ALL`, `FULL`, and `FULL_ALL`.
-  /// [dataFormat] Data format of the schema definition. Valid values are `AVRO`, `JSON` and `PROTOBUF`.
-  /// [description] Description of the schema.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [registryArn] ARN of the Glue Registry to create the schema in.
-  /// [schemaDefinition] Schema definition using the `dataFormat` setting for `schemaName`.
-  /// [schemaName] Name of the schema.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const SchemaArgs({
-    required this.compatibility,
-    required this.dataFormat,
-    this.description,
-    this.region,
-    this.registryArn,
-    required this.schemaDefinition,
-    required this.schemaName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compatibility': compatibility,
@@ -57,16 +44,31 @@ class SchemaArgs {
     };
   }
 
-  factory SchemaArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaArgs(
-      compatibility: pulumi.Input.fromValue(map['compatibility'] as String),
-      dataFormat: pulumi.Input.fromValue(map['dataFormat'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryArn: (() { final guardedValue = map['registryArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaDefinition: pulumi.Input.fromValue(map['schemaDefinition'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compatibility: pulumi.decodeInput(
+        map['compatibility'],
+        pulumi.decodeString,
+      ),
+      dataFormat: pulumi.decodeInput(map['dataFormat'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      registryArn: pulumi.decodeOptionalInput(
+        map['registryArn'],
+        pulumi.decodeString,
+      ),
+      schemaDefinition: pulumi.decodeInput(
+        map['schemaDefinition'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

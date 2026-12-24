@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSink.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_sink_args_doc}
-class GetSinkArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sinkId;
-
-  /// Creates a new [GetSinkArgs].
-  /// [project] Optional.
-  /// [sinkId] Required.
-  const GetSinkArgs({
-    this.project,
-    required this.sinkId,
-  });
-
+class const GetSinkArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sinkId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'sinkId': sinkId,
-    };
+    return <String, dynamic>{'project': ?project, 'sinkId': sinkId};
   }
 
-  factory GetSinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetSinkArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sinkId: pulumi.Input.fromValue(map['sinkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sinkId: pulumi.decodeInput(map['sinkId'], pulumi.decodeString),
     );
   }
 }

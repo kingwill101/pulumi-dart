@@ -2,31 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerDefaultActionRedirect {
-  final pulumi.Input<String> host;
-  final pulumi.Input<String> path;
+class const GetListenerDefaultActionRedirect({
+  required final pulumi.Input<String> host,
+  required final pulumi.Input<String> path,
+
   /// Port of the listener. Required if `arn` is not set.
-  final pulumi.Input<String> port;
-  final pulumi.Input<String> protocol;
-  final pulumi.Input<String> query;
-  final pulumi.Input<String> statusCode;
-
-  /// Creates a new [GetListenerDefaultActionRedirect].
-  /// [host] Required.
-  /// [path] Required.
-  /// [port] Port of the listener. Required if `arn` is not set.
-  /// [protocol] Required.
-  /// [query] Required.
-  /// [statusCode] Required.
-  const GetListenerDefaultActionRedirect({
-    required this.host,
-    required this.path,
-    required this.port,
-    required this.protocol,
-    required this.query,
-    required this.statusCode,
-  });
-
+  required final pulumi.Input<String> port,
+  required final pulumi.Input<String> protocol,
+  required final pulumi.Input<String> query,
+  required final pulumi.Input<String> statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': host,
@@ -38,14 +23,14 @@ class GetListenerDefaultActionRedirect {
     };
   }
 
-  factory GetListenerDefaultActionRedirect.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultActionRedirect(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      port: pulumi.Input.fromValue(map['port'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      query: pulumi.Input.fromValue(map['query'] as String),
-      statusCode: pulumi.Input.fromValue(map['statusCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeString),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      query: pulumi.decodeInput(map['query'], pulumi.decodeString),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeString),
     );
   }
 }

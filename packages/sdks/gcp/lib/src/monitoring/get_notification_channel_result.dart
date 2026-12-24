@@ -1,62 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_notification_channel_sensitive_label.dart';
 
 /// Result data returned by getNotificationChannel.
-class GetNotificationChannelResult {
-  final String? deletionPolicy;
+class const GetNotificationChannelResult({
+  final String? deletionPolicy,
+
   /// An optional human-readable description of this notification channel.
-  final String? description;
-  final String? displayName;
+  final String? description,
+  final String? displayName,
+
   /// Whether notifications are forwarded to the described channel.
-  final bool? enabled;
-  final bool? forceDelete;
+  final bool? enabled,
+  final bool? forceDelete,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Configuration fields that define the channel and its behavior.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// The full REST resource name for this channel. The syntax is:
   /// `projects/[PROJECT_ID]/notificationChannels/[CHANNEL_ID]`.
-  final String? name;
-  final String? project;
-  final List<GetNotificationChannelSensitiveLabel>? sensitiveLabels;
-  final String? type;
+  final String? name,
+  final String? project,
+  final List<GetNotificationChannelSensitiveLabel>? sensitiveLabels,
+  final String? type,
+
   /// User-supplied key/value data that does not need to conform to the corresponding NotificationChannelDescriptor's schema, unlike the labels field.
-  final Map<String, String>? userLabels;
+  final Map<String, String>? userLabels,
+
   /// Indicates whether this channel has been verified or not.
-  final String? verificationStatus;
-
-  /// Creates a new [GetNotificationChannelResult].
-  /// [deletionPolicy] Optional.
-  /// [description] An optional human-readable description of this notification channel.
-  /// [displayName] Optional.
-  /// [enabled] Whether notifications are forwarded to the described channel.
-  /// [forceDelete] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [labels] Configuration fields that define the channel and its behavior.
-  /// [name] The full REST resource name for this channel. The syntax is:
-  /// [project] Optional.
-  /// [sensitiveLabels] Optional.
-  /// [type] Optional.
-  /// [userLabels] User-supplied key/value data that does not need to conform to the corresponding NotificationChannelDescriptor's schema, unlike the labels field.
-  /// [verificationStatus] Indicates whether this channel has been verified or not.
-  const GetNotificationChannelResult({
-    this.deletionPolicy,
-    this.description,
-    this.displayName,
-    this.enabled,
-    this.forceDelete,
-    this.id,
-    this.labels,
-    this.name,
-    this.project,
-    this.sensitiveLabels,
-    this.type,
-    this.userLabels,
-    this.verificationStatus,
-  });
-
+  final String? verificationStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
@@ -68,28 +46,59 @@ class GetNotificationChannelResult {
       'labels': ?labels,
       'name': ?name,
       'project': ?project,
-      'sensitiveLabels': ?(() { final guardedValue = sensitiveLabels; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetNotificationChannelSensitiveLabel, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'sensitiveLabels': ?switch (sensitiveLabels) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetNotificationChannelSensitiveLabel,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'type': ?type,
       'userLabels': ?userLabels,
       'verificationStatus': ?verificationStatus,
     };
   }
 
-  factory GetNotificationChannelResult.fromMap(Map<String, dynamic> map) {
-    return GetNotificationChannelResult(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      forceDelete: (() { final guardedValue = map['forceDelete']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sensitiveLabels: (() { final guardedValue = map['sensitiveLabels']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetNotificationChannelSensitiveLabel>(guardedValue, (value) => GetNotificationChannelSensitiveLabel.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userLabels: (() { final guardedValue = map['userLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      verificationStatus: (() { final guardedValue = map['verificationStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      forceDelete: pulumi.decodeOptional(map['forceDelete'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      sensitiveLabels: pulumi.decodeOptional(
+        map['sensitiveLabels'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetNotificationChannelSensitiveLabel.fromMap,
+        ),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      userLabels: pulumi.decodeOptional(
+        map['userLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      verificationStatus: pulumi.decodeOptional(
+        map['verificationStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

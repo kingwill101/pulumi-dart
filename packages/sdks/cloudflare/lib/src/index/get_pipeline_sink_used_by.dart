@@ -2,38 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPipelineSinkUsedBy {
+class const GetPipelineSinkUsedBy({
   /// Indicates the API URL of the pipeline.
-  final pulumi.Input<String> href;
+  required final pulumi.Input<String> href,
+
   /// Indicates the unique identifier of the pipeline.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Indicates the type of resource using this sink.
   /// Available values: "pipeline".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetPipelineSinkUsedBy].
-  /// [href] Indicates the API URL of the pipeline.
-  /// [id] Indicates the unique identifier of the pipeline.
-  /// [type] Indicates the type of resource using this sink.
-  const GetPipelineSinkUsedBy({
-    required this.href,
-    required this.id,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'href': href,
-      'id': id,
-      'type': type,
-    };
+    return <String, dynamic>{'href': href, 'id': id, 'type': type};
   }
 
-  factory GetPipelineSinkUsedBy.fromMap(Map<String, dynamic> map) {
-    return GetPipelineSinkUsedBy(
-      href: pulumi.Input.fromValue(map['href'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      href: pulumi.decodeInput(map['href'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

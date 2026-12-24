@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkstationConfigHostGceInstanceConfidentialInstanceConfig {
+class const WorkstationConfigHostGceInstanceConfidentialInstanceConfig({
   /// Whether the instance has confidential compute enabled.
-  final pulumi.Input<bool?>? enableConfidentialCompute;
-
-  /// Creates a new [WorkstationConfigHostGceInstanceConfidentialInstanceConfig].
-  /// [enableConfidentialCompute] Whether the instance has confidential compute enabled.
-  const WorkstationConfigHostGceInstanceConfidentialInstanceConfig({
-    this.enableConfidentialCompute,
-  });
-
+  final pulumi.Input<bool?>? enableConfidentialCompute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableConfidentialCompute': ?enableConfidentialCompute,
     };
   }
 
-  factory WorkstationConfigHostGceInstanceConfidentialInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return WorkstationConfigHostGceInstanceConfidentialInstanceConfig(
-      enableConfidentialCompute: (() { final guardedValue = map['enableConfidentialCompute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableConfidentialCompute: pulumi.decodeOptionalInput(
+        map['enableConfidentialCompute'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mover_source_endpoint_args.dart';
 import 'mover_source_endpoint_state.dart';
 
@@ -243,14 +244,19 @@ import 'mover_source_endpoint_state.dart';
 class MoverSourceEndpoint extends pulumi.CustomResource {
   /// Specifies a description for the Storage Mover Source Endpoint.
   late final pulumi.Output<String?> description;
+
   /// Specifies the directory being exported from the server. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> export;
+
   /// Specifies the host name or IP address of the server exporting the file system. Changing this forces a new resource to be created.
   late final pulumi.Output<String> host;
+
   /// Specifies the name which should be used for this Storage Mover Source Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the NFS protocol version. Possible values are `NFSauto`, `NFSv3` and `NFSv4`. Defaults to `NFSauto`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> nfsVersion;
+
   /// Specifies the ID of the Storage Mover for this Storage Mover Source Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageMoverId;
 
@@ -263,11 +269,11 @@ class MoverSourceEndpoint extends pulumi.CustomResource {
     MoverSourceEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/moverSourceEndpoint:MoverSourceEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/moverSourceEndpoint:MoverSourceEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     export = registerOutput<String?>('export');
     host = registerOutput<String>('host');
@@ -295,11 +301,11 @@ class MoverSourceEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/moverSourceEndpoint:MoverSourceEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/moverSourceEndpoint:MoverSourceEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     export = registerOutput<String?>('export');
     host = registerOutput<String>('host');
@@ -320,7 +326,7 @@ class MoverSourceEndpoint extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     export = registerOutput<String?>('export');
     host = registerOutput<String>('host');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nfsVersion = registerOutput<String?>('nfsVersion');
     storageMoverId = registerOutput<String>('storageMoverId');
   }

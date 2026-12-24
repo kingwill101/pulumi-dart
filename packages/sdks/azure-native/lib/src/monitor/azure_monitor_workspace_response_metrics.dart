@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties related to the metrics container in the Azure Monitor Workspace
-class AzureMonitorWorkspaceResponseMetrics {
+class const AzureMonitorWorkspaceResponseMetrics({
   /// An internal identifier for the metrics container. Only to be used by the system
-  final pulumi.Input<String> internalId;
+  required final pulumi.Input<String> internalId,
+
   /// The Prometheus query endpoint for the Azure Monitor Workspace
-  final pulumi.Input<String> prometheusQueryEndpoint;
-
-  /// Creates a new [AzureMonitorWorkspaceResponseMetrics].
-  /// [internalId] An internal identifier for the metrics container. Only to be used by the system
-  /// [prometheusQueryEndpoint] The Prometheus query endpoint for the Azure Monitor Workspace
-  const AzureMonitorWorkspaceResponseMetrics({
-    required this.internalId,
-    required this.prometheusQueryEndpoint,
-  });
-
+  required final pulumi.Input<String> prometheusQueryEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'internalId': internalId,
@@ -24,10 +17,13 @@ class AzureMonitorWorkspaceResponseMetrics {
     };
   }
 
-  factory AzureMonitorWorkspaceResponseMetrics.fromMap(Map<String, dynamic> map) {
-    return AzureMonitorWorkspaceResponseMetrics(
-      internalId: pulumi.Input.fromValue(map['internalId'] as String),
-      prometheusQueryEndpoint: pulumi.Input.fromValue(map['prometheusQueryEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      internalId: pulumi.decodeInput(map['internalId'], pulumi.decodeString),
+      prometheusQueryEndpoint: pulumi.decodeInput(
+        map['prometheusQueryEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

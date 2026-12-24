@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoadBalancerMonitorGroupMember {
+class const LoadBalancerMonitorGroupMember({
   /// The timestamp of when the monitor was added to the group
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// Whether this monitor is enabled in the group
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The ID of the Monitor to use for checking the health of origins within this pool.
-  final pulumi.Input<String> monitorId;
+  required final pulumi.Input<String> monitorId,
+
   /// Whether this monitor is used for monitoring only (does not affect pool health)
-  final pulumi.Input<bool> monitoringOnly;
+  required final pulumi.Input<bool> monitoringOnly,
+
   /// Whether this monitor must be healthy for the pool to be considered healthy
-  final pulumi.Input<bool> mustBeHealthy;
+  required final pulumi.Input<bool> mustBeHealthy,
+
   /// The timestamp of when the monitor group member was last updated
-  final pulumi.Input<String?>? updatedAt;
-
-  /// Creates a new [LoadBalancerMonitorGroupMember].
-  /// [createdAt] The timestamp of when the monitor was added to the group
-  /// [enabled] Whether this monitor is enabled in the group
-  /// [monitorId] The ID of the Monitor to use for checking the health of origins within this pool.
-  /// [monitoringOnly] Whether this monitor is used for monitoring only (does not affect pool health)
-  /// [mustBeHealthy] Whether this monitor must be healthy for the pool to be considered healthy
-  /// [updatedAt] The timestamp of when the monitor group member was last updated
-  const LoadBalancerMonitorGroupMember({
-    this.createdAt,
-    required this.enabled,
-    required this.monitorId,
-    required this.monitoringOnly,
-    required this.mustBeHealthy,
-    this.updatedAt,
-  });
-
+  final pulumi.Input<String?>? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -43,14 +32,26 @@ class LoadBalancerMonitorGroupMember {
     };
   }
 
-  factory LoadBalancerMonitorGroupMember.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerMonitorGroupMember(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      monitorId: pulumi.Input.fromValue(map['monitorId'] as String),
-      monitoringOnly: pulumi.Input.fromValue(map['monitoringOnly'] as bool),
-      mustBeHealthy: pulumi.Input.fromValue(map['mustBeHealthy'] as bool),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      monitorId: pulumi.decodeInput(map['monitorId'], pulumi.decodeString),
+      monitoringOnly: pulumi.decodeInput(
+        map['monitoringOnly'],
+        pulumi.decodeBool,
+      ),
+      mustBeHealthy: pulumi.decodeInput(
+        map['mustBeHealthy'],
+        pulumi.decodeBool,
+      ),
+      updatedAt: pulumi.decodeOptionalInput(
+        map['updatedAt'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

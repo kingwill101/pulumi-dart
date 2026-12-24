@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NGroups load balancer backend address pool
-class LoadBalancerBackendAddressPool {
+class const LoadBalancerBackendAddressPool({
   /// The Load Balancer backend address pool ARM resource Id.
-  final pulumi.Input<String?>? resource;
-
-  /// Creates a new [LoadBalancerBackendAddressPool].
-  /// [resource] The Load Balancer backend address pool ARM resource Id.
-  const LoadBalancerBackendAddressPool({
-    this.resource,
-  });
-
+  final pulumi.Input<String?>? resource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resource': ?resource,
-    };
+    return <String, dynamic>{'resource': ?resource};
   }
 
-  factory LoadBalancerBackendAddressPool.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerBackendAddressPool(
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

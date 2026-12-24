@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityConfigurationEncryptionConfigurationS3Encryption {
+class const SecurityConfigurationEncryptionConfigurationS3Encryption({
   /// ARN of the KMS key to be used to encrypt the data.
-  final pulumi.Input<String?>? kmsKeyArn;
+  final pulumi.Input<String?>? kmsKeyArn,
+
   /// Encryption mode to use for S3 data. Valid values: `DISABLED`, `SSE-KMS`, `SSE-S3`. Default value: `DISABLED`.
-  final pulumi.Input<String?>? s3EncryptionMode;
-
-  /// Creates a new [SecurityConfigurationEncryptionConfigurationS3Encryption].
-  /// [kmsKeyArn] ARN of the KMS key to be used to encrypt the data.
-  /// [s3EncryptionMode] Encryption mode to use for S3 data. Valid values: `DISABLED`, `SSE-KMS`, `SSE-S3`. Default value: `DISABLED`.
-  const SecurityConfigurationEncryptionConfigurationS3Encryption({
-    this.kmsKeyArn,
-    this.s3EncryptionMode,
-  });
-
+  final pulumi.Input<String?>? s3EncryptionMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyArn': ?kmsKeyArn,
@@ -23,10 +16,16 @@ class SecurityConfigurationEncryptionConfigurationS3Encryption {
     };
   }
 
-  factory SecurityConfigurationEncryptionConfigurationS3Encryption.fromMap(Map<String, dynamic> map) {
-    return SecurityConfigurationEncryptionConfigurationS3Encryption(
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3EncryptionMode: (() { final guardedValue = map['s3EncryptionMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
+      s3EncryptionMode: pulumi.decodeOptionalInput(
+        map['s3EncryptionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

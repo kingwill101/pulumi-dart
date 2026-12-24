@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_serial_port_args.dart';
 import 'get_serial_port_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetSerialPortResult> getSerialPortOutput(
   GetSerialPortArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:serialconsole:getSerialPort',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSerialPortResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:serialconsole:getSerialPort',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSerialPortResult.fromMap);
 }

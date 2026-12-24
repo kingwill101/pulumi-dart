@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of job.
-enum JobInputType implements pulumi.PulumiEnum<String> {
+enum JobInputType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   literal("literal"),
   uriFile("uri_file"),
   uriFolder("uri_folder"),
@@ -10,16 +11,14 @@ enum JobInputType implements pulumi.PulumiEnum<String> {
   mlflowModel("mlflow_model"),
   tritonModel("triton_model");
 
-  const JobInputType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobInputType fromValue(String value) {
-    for (final item in JobInputType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobInputType value: $value');
-  }
+  static JobInputType fromValue(String value) => switch (value) {
+    "literal" => .literal,
+    "uri_file" => .uriFile,
+    "uri_folder" => .uriFolder,
+    "mltable" => .mltable,
+    "custom_model" => .customModel,
+    "mlflow_model" => .mlflowModel,
+    "triton_model" => .tritonModel,
+    _ => throw ArgumentError('Unknown JobInputType value: $value'),
+  };
 }

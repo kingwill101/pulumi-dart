@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerListener {
-  final pulumi.Input<int> instancePort;
-  final pulumi.Input<String> instanceProtocol;
-  final pulumi.Input<int> lbPort;
-  final pulumi.Input<String> lbProtocol;
-  final pulumi.Input<String> sslCertificateId;
-
-  /// Creates a new [GetLoadBalancerListener].
-  /// [instancePort] Required.
-  /// [instanceProtocol] Required.
-  /// [lbPort] Required.
-  /// [lbProtocol] Required.
-  /// [sslCertificateId] Required.
-  const GetLoadBalancerListener({
-    required this.instancePort,
-    required this.instanceProtocol,
-    required this.lbPort,
-    required this.lbProtocol,
-    required this.sslCertificateId,
-  });
-
+class const GetLoadBalancerListener({
+  required final pulumi.Input<int> instancePort,
+  required final pulumi.Input<String> instanceProtocol,
+  required final pulumi.Input<int> lbPort,
+  required final pulumi.Input<String> lbProtocol,
+  required final pulumi.Input<String> sslCertificateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instancePort': instancePort,
@@ -33,13 +19,19 @@ class GetLoadBalancerListener {
     };
   }
 
-  factory GetLoadBalancerListener.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerListener(
-      instancePort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['instancePort'])),
-      instanceProtocol: pulumi.Input.fromValue(map['instanceProtocol'] as String),
-      lbPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['lbPort'])),
-      lbProtocol: pulumi.Input.fromValue(map['lbProtocol'] as String),
-      sslCertificateId: pulumi.Input.fromValue(map['sslCertificateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instancePort: pulumi.decodeInput(map['instancePort'], pulumi.decodeInt),
+      instanceProtocol: pulumi.decodeInput(
+        map['instanceProtocol'],
+        pulumi.decodeString,
+      ),
+      lbPort: pulumi.decodeInput(map['lbPort'], pulumi.decodeInt),
+      lbProtocol: pulumi.decodeInput(map['lbProtocol'], pulumi.decodeString),
+      sslCertificateId: pulumi.decodeInput(
+        map['sslCertificateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

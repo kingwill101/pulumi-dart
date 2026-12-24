@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_firestore_v1_get_backup_schedule_args_doc}
-class GetBackupScheduleArgs {
-  final pulumi.Input<String> backupScheduleId;
-  final pulumi.Input<String> databaseId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBackupScheduleArgs].
-  /// [backupScheduleId] Required.
-  /// [databaseId] Required.
-  /// [project] Optional.
-  const GetBackupScheduleArgs({
-    required this.backupScheduleId,
-    required this.databaseId,
-    this.project,
-  });
-
+class const GetBackupScheduleArgs({
+  required final pulumi.Input<String> backupScheduleId,
+  required final pulumi.Input<String> databaseId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupScheduleId': backupScheduleId,
@@ -29,11 +19,14 @@ class GetBackupScheduleArgs {
     };
   }
 
-  factory GetBackupScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupScheduleArgs(
-      backupScheduleId: pulumi.Input.fromValue(map['backupScheduleId'] as String),
-      databaseId: pulumi.Input.fromValue(map['databaseId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupScheduleId: pulumi.decodeInput(
+        map['backupScheduleId'],
+        pulumi.decodeString,
+      ),
+      databaseId: pulumi.decodeInput(map['databaseId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

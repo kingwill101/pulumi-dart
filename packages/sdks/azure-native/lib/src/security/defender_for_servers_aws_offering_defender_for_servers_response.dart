@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Defender for servers connection configuration
-class DefenderForServersAwsOfferingDefenderForServersResponse {
+class const DefenderForServersAwsOfferingDefenderForServersResponse({
   /// The cloud role ARN in AWS for this feature
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderForServersAwsOfferingDefenderForServersResponse].
-  /// [cloudRoleArn] The cloud role ARN in AWS for this feature
-  const DefenderForServersAwsOfferingDefenderForServersResponse({
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudRoleArn': ?cloudRoleArn,
-    };
+    return <String, dynamic>{'cloudRoleArn': ?cloudRoleArn};
   }
 
-  factory DefenderForServersAwsOfferingDefenderForServersResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderForServersAwsOfferingDefenderForServersResponse(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

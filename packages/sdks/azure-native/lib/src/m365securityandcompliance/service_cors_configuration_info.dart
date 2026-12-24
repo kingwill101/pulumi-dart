@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings for the CORS configuration of the service instance.
-class ServiceCorsConfigurationInfo {
+class const ServiceCorsConfigurationInfo({
   /// If credentials are allowed via CORS.
-  final pulumi.Input<bool?>? allowCredentials;
+  final pulumi.Input<bool?>? allowCredentials,
+
   /// The headers to be allowed via CORS.
-  final pulumi.Input<List<String>?>? headers;
+  final pulumi.Input<List<String>?>? headers,
+
   /// The max age to be allowed via CORS.
-  final pulumi.Input<double?>? maxAge;
+  final pulumi.Input<double?>? maxAge,
+
   /// The methods to be allowed via CORS.
-  final pulumi.Input<List<String>?>? methods;
+  final pulumi.Input<List<String>?>? methods,
+
   /// The origins to be allowed via CORS.
-  final pulumi.Input<List<String>?>? origins;
-
-  /// Creates a new [ServiceCorsConfigurationInfo].
-  /// [allowCredentials] If credentials are allowed via CORS.
-  /// [headers] The headers to be allowed via CORS.
-  /// [maxAge] The max age to be allowed via CORS.
-  /// [methods] The methods to be allowed via CORS.
-  /// [origins] The origins to be allowed via CORS.
-  const ServiceCorsConfigurationInfo({
-    this.allowCredentials,
-    this.headers,
-    this.maxAge,
-    this.methods,
-    this.origins,
-  });
-
+  final pulumi.Input<List<String>?>? origins,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowCredentials': ?allowCredentials,
@@ -39,13 +29,25 @@ class ServiceCorsConfigurationInfo {
     };
   }
 
-  factory ServiceCorsConfigurationInfo.fromMap(Map<String, dynamic> map) {
-    return ServiceCorsConfigurationInfo(
-      allowCredentials: (() { final guardedValue = map['allowCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxAge: (() { final guardedValue = map['maxAge']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      methods: (() { final guardedValue = map['methods']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      origins: (() { final guardedValue = map['origins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowCredentials: pulumi.decodeOptionalInput(
+        map['allowCredentials'],
+        pulumi.decodeBool,
+      ),
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxAge: pulumi.decodeOptionalInput(map['maxAge'], pulumi.decodeNumber),
+      methods: pulumi.decodeOptionalInput(
+        map['methods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      origins: pulumi.decodeOptionalInput(
+        map['origins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

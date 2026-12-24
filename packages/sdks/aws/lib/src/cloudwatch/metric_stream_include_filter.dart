@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetricStreamIncludeFilter {
+class const MetricStreamIncludeFilter({
   /// An array that defines the metrics you want to include for this metric namespace
-  final pulumi.Input<List<String>?>? metricNames;
+  final pulumi.Input<List<String>?>? metricNames,
+
   /// Name of the metric namespace in the filter.
-  final pulumi.Input<String> namespace;
-
-  /// Creates a new [MetricStreamIncludeFilter].
-  /// [metricNames] An array that defines the metrics you want to include for this metric namespace
-  /// [namespace] Name of the metric namespace in the filter.
-  const MetricStreamIncludeFilter({
-    this.metricNames,
-    required this.namespace,
-  });
-
+  required final pulumi.Input<String> namespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metricNames': ?metricNames,
@@ -23,10 +16,13 @@ class MetricStreamIncludeFilter {
     };
   }
 
-  factory MetricStreamIncludeFilter.fromMap(Map<String, dynamic> map) {
-    return MetricStreamIncludeFilter(
-      metricNames: (() { final guardedValue = map['metricNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricNames: pulumi.decodeOptionalInput(
+        map['metricNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
     );
   }
 }

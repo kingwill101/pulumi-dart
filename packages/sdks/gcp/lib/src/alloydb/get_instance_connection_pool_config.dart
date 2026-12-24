@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceConnectionPoolConfig {
+class const GetInstanceConnectionPoolConfig({
   /// Whether to enabled Managed Connection Pool.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Flags for configuring managed connection pooling when it is enabled.
   /// These flags will only be set if 'connection_pool_config.enabled' is
   /// true.
@@ -14,20 +15,11 @@ class GetInstanceConnectionPoolConfig {
   /// in Terraform, please remove the "connection-pooling-" prefix and use
   /// underscores instead of dashes in the name. For example,
   /// "connection-pooling-pool-mode" would be "poolMode".
-  final pulumi.Input<Map<String, String>> flags;
+  required final pulumi.Input<Map<String, String>> flags,
+
   /// The number of running poolers per instance.
-  final pulumi.Input<int> poolerCount;
-
-  /// Creates a new [GetInstanceConnectionPoolConfig].
-  /// [enabled] Whether to enabled Managed Connection Pool.
-  /// [flags] Flags for configuring managed connection pooling when it is enabled.
-  /// [poolerCount] The number of running poolers per instance.
-  const GetInstanceConnectionPoolConfig({
-    required this.enabled,
-    required this.flags,
-    required this.poolerCount,
-  });
-
+  required final pulumi.Input<int> poolerCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -36,11 +28,14 @@ class GetInstanceConnectionPoolConfig {
     };
   }
 
-  factory GetInstanceConnectionPoolConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstanceConnectionPoolConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      flags: pulumi.Input.fromValue((map['flags'] as Map).cast<String, String>()),
-      poolerCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['poolerCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      flags: pulumi.decodeInput(
+        map['flags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      poolerCount: pulumi.decodeInput(map['poolerCount'], pulumi.decodeInt),
     );
   }
 }

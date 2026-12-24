@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_plugin_args.dart';
 import 'custom_plugin_location.dart';
 import 'custom_plugin_state.dart';
@@ -254,22 +255,31 @@ import 'custom_plugin_state.dart';
 class CustomPlugin extends pulumi.CustomResource {
   /// the ARN of the custom plugin.
   late final pulumi.Output<String> arn;
+
   /// Type of the plugin file. Allowed values are `ZIP` and `JAR`.
   late final pulumi.Output<String> contentType;
+
   /// Summary description of the custom plugin.
   late final pulumi.Output<String?> description;
+
   /// an ID of the latest successfully created revision of the custom plugin.
   late final pulumi.Output<int> latestRevision;
+
   /// Information about the location of a custom plugin. See `location` Block for details.
   late final pulumi.Output<CustomPluginLocation> location;
+
   /// Name of the custom plugin.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// the state of the custom plugin.
   late final pulumi.Output<String> state;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -282,21 +292,37 @@ class CustomPlugin extends pulumi.CustomResource {
     CustomPluginArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mskconnect/customPlugin:CustomPlugin',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mskconnect/customPlugin:CustomPlugin',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     contentType = registerOutput<String>('contentType');
     description = registerOutput<String?>('description');
     latestRevision = registerOutput<int>('latestRevision');
-    location = registerOutput<CustomPluginLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPluginLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<CustomPluginLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomPluginLocation.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CustomPlugin] resource's state with the given [name] and [id].
@@ -318,21 +344,37 @@ class CustomPlugin extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mskconnect/customPlugin:CustomPlugin',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mskconnect/customPlugin:CustomPlugin',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     contentType = registerOutput<String>('contentType');
     description = registerOutput<String?>('description');
     latestRevision = registerOutput<int>('latestRevision');
-    location = registerOutput<CustomPluginLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPluginLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<CustomPluginLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomPluginLocation.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomPlugin] resource.
@@ -348,11 +390,27 @@ class CustomPlugin extends pulumi.CustomResource {
     contentType = registerOutput<String>('contentType');
     description = registerOutput<String?>('description');
     latestRevision = registerOutput<int>('latestRevision');
-    location = registerOutput<CustomPluginLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPluginLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    location = registerOutput<CustomPluginLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomPluginLocation.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

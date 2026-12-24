@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_casb_integration_anthropic.dart';
 import 'zero_trust_casb_integration_args.dart';
 import 'zero_trust_casb_integration_aws.dart';
@@ -895,28 +896,42 @@ import 'zero_trust_casb_integration_state.dart';
 class ZeroTrustCasbIntegration extends pulumi.CustomResource {
   /// Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Anthropic integration configuration.
   late final pulumi.Output<ZeroTrustCasbIntegrationAnthropic?> anthropic;
+
   /// AWS integration configuration.
   late final pulumi.Output<ZeroTrustCasbIntegrationAws?> aws;
+
   /// Box integration configuration.
   late final pulumi.Output<ZeroTrustCasbIntegrationBox?> box;
+
   /// DLP profile IDs to associate with the integration.
   late final pulumi.Output<List<String>> dlpProfiles;
+
   /// Google Cloud Platform integration configuration.
-  late final pulumi.Output<ZeroTrustCasbIntegrationGoogleCloudPlatform?> googleCloudPlatform;
+  late final pulumi.Output<ZeroTrustCasbIntegrationGoogleCloudPlatform?>
+  googleCloudPlatform;
+
   /// Google Workspace integration configuration.
-  late final pulumi.Output<ZeroTrustCasbIntegrationGoogleWorkspace?> googleWorkspace;
+  late final pulumi.Output<ZeroTrustCasbIntegrationGoogleWorkspace?>
+  googleWorkspace;
+
   /// Name of the integration.
   late final pulumi.Output<String> name;
+
   /// OpenAI integration configuration.
   late final pulumi.Output<ZeroTrustCasbIntegrationOpenai?> openai;
+
   /// Whether the integration is paused.
   late final pulumi.Output<bool> paused;
+
   /// Permission scopes granted to the integration.
   late final pulumi.Output<List<String>?> permissions;
+
   /// Secure digest of the confidential arguments. Managed by the provider.
   late final pulumi.Output<String> secretsDigest;
+
   /// Use cases to enroll the integration in.
   late final pulumi.Output<List<String>> useCases;
 
@@ -929,24 +944,75 @@ class ZeroTrustCasbIntegration extends pulumi.CustomResource {
     ZeroTrustCasbIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbIntegration:ZeroTrustCasbIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCasbIntegration:ZeroTrustCasbIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>('anthropic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAnthropic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aws = registerOutput<ZeroTrustCasbIntegrationAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    box = registerOutput<ZeroTrustCasbIntegrationBox?>('box', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationBox.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dlpProfiles = registerOutput<List<String>>('dlpProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    googleCloudPlatform = registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>('googleCloudPlatform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>('googleWorkspace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleWorkspace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>(
+      'anthropic',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationAnthropic.fromMap,
+      ),
+    );
+    aws = registerOutput<ZeroTrustCasbIntegrationAws?>(
+      'aws',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationAws.fromMap),
+    );
+    box = registerOutput<ZeroTrustCasbIntegrationBox?>(
+      'box',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationBox.fromMap),
+    );
+    dlpProfiles = registerOutput<List<String>>(
+      'dlpProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    googleCloudPlatform =
+        registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>(
+          'googleCloudPlatform',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap,
+          ),
+        );
+    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>(
+      'googleWorkspace',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationGoogleWorkspace.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>('openai', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationOpenai.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>(
+      'openai',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationOpenai.fromMap,
+      ),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     secretsDigest = registerOutput<String>('secretsDigest');
-    useCases = registerOutput<List<String>>('useCases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    useCases = registerOutput<List<String>>(
+      'useCases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustCasbIntegration] resource's state with the given [name] and [id].
@@ -968,24 +1034,75 @@ class ZeroTrustCasbIntegration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbIntegration:ZeroTrustCasbIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCasbIntegration:ZeroTrustCasbIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>('anthropic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAnthropic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aws = registerOutput<ZeroTrustCasbIntegrationAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    box = registerOutput<ZeroTrustCasbIntegrationBox?>('box', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationBox.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dlpProfiles = registerOutput<List<String>>('dlpProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    googleCloudPlatform = registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>('googleCloudPlatform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>('googleWorkspace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleWorkspace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>(
+      'anthropic',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationAnthropic.fromMap,
+      ),
+    );
+    aws = registerOutput<ZeroTrustCasbIntegrationAws?>(
+      'aws',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationAws.fromMap),
+    );
+    box = registerOutput<ZeroTrustCasbIntegrationBox?>(
+      'box',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationBox.fromMap),
+    );
+    dlpProfiles = registerOutput<List<String>>(
+      'dlpProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    googleCloudPlatform =
+        registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>(
+          'googleCloudPlatform',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap,
+          ),
+        );
+    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>(
+      'googleWorkspace',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationGoogleWorkspace.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>('openai', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationOpenai.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>(
+      'openai',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationOpenai.fromMap,
+      ),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     secretsDigest = registerOutput<String>('secretsDigest');
-    useCases = registerOutput<List<String>>('useCases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    useCases = registerOutput<List<String>>(
+      'useCases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustCasbIntegration] resource.
@@ -998,17 +1115,68 @@ class ZeroTrustCasbIntegration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>('anthropic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAnthropic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aws = registerOutput<ZeroTrustCasbIntegrationAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    box = registerOutput<ZeroTrustCasbIntegrationBox?>('box', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationBox.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dlpProfiles = registerOutput<List<String>>('dlpProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    googleCloudPlatform = registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>('googleCloudPlatform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>('googleWorkspace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationGoogleWorkspace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>('openai', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbIntegrationOpenai.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anthropic = registerOutput<ZeroTrustCasbIntegrationAnthropic?>(
+      'anthropic',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationAnthropic.fromMap,
+      ),
+    );
+    aws = registerOutput<ZeroTrustCasbIntegrationAws?>(
+      'aws',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationAws.fromMap),
+    );
+    box = registerOutput<ZeroTrustCasbIntegrationBox?>(
+      'box',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbIntegrationBox.fromMap),
+    );
+    dlpProfiles = registerOutput<List<String>>(
+      'dlpProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    googleCloudPlatform =
+        registerOutput<ZeroTrustCasbIntegrationGoogleCloudPlatform?>(
+          'googleCloudPlatform',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustCasbIntegrationGoogleCloudPlatform.fromMap,
+          ),
+        );
+    googleWorkspace = registerOutput<ZeroTrustCasbIntegrationGoogleWorkspace?>(
+      'googleWorkspace',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationGoogleWorkspace.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    openai = registerOutput<ZeroTrustCasbIntegrationOpenai?>(
+      'openai',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbIntegrationOpenai.fromMap,
+      ),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     secretsDigest = registerOutput<String>('secretsDigest');
-    useCases = registerOutput<List<String>>('useCases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    useCases = registerOutput<List<String>>(
+      'useCases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

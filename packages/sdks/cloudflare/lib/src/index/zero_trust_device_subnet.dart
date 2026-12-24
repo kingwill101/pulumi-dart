@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_subnet_args.dart';
 import 'zero_trust_device_subnet_capacity.dart';
 import 'zero_trust_device_subnet_state.dart';
@@ -151,20 +152,28 @@ import 'zero_trust_device_subnet_state.dart';
 class ZeroTrustDeviceSubnet extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// IP capacity information for the subnet.
   late final pulumi.Output<ZeroTrustDeviceSubnetCapacity> capacity;
+
   /// An optional description of the subnet.
   late final pulumi.Output<String> comment;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
   late final pulumi.Output<String> deletedAt;
+
   /// If `true`, this is the default subnet for the account. There can only be one default subnet per account.
   late final pulumi.Output<bool> isDefaultNetwork;
+
   /// A user-friendly name for the subnet.
   late final pulumi.Output<String> name;
+
   /// The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
   late final pulumi.Output<String> network;
+
   /// The type of subnet.
   /// Available values: "cloudflare*source", "initial*resolved_ip", "warp".
   late final pulumi.Output<String> subnetType;
@@ -178,13 +187,19 @@ class ZeroTrustDeviceSubnet extends pulumi.CustomResource {
     ZeroTrustDeviceSubnetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceSubnet:ZeroTrustDeviceSubnet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceSubnet:ZeroTrustDeviceSubnet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceSubnetCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceSubnetCapacity.fromMap,
+      ),
+    );
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
@@ -213,13 +228,19 @@ class ZeroTrustDeviceSubnet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceSubnet:ZeroTrustDeviceSubnet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceSubnet:ZeroTrustDeviceSubnet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceSubnetCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceSubnetCapacity.fromMap,
+      ),
+    );
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
@@ -239,12 +260,18 @@ class ZeroTrustDeviceSubnet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceSubnetCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacity = registerOutput<ZeroTrustDeviceSubnetCapacity>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceSubnetCapacity.fromMap,
+      ),
+    );
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
     isDefaultNetwork = registerOutput<bool>('isDefaultNetwork');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     subnetType = registerOutput<String>('subnetType');
   }

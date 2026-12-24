@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a subnet.
-class SubnetPropertiesResponse {
+class const SubnetPropertiesResponse({
   /// Subnet name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SubnetPropertiesResponse].
-  /// [name] Subnet name.
-  const SubnetPropertiesResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory SubnetPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SubnetPropertiesResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

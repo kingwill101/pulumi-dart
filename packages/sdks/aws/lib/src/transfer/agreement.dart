@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agreement_args.dart';
 import 'agreement_state.dart';
 
@@ -157,24 +158,34 @@ import 'agreement_state.dart';
 class Agreement extends pulumi.CustomResource {
   /// IAM Role which provides read and write access to the parent directory of the file location mentioned in the StartFileTransfer request.
   late final pulumi.Output<String> accessRole;
+
   /// Unique identifier for the AS2 agreement.
   late final pulumi.Output<String> agreementId;
+
   /// ARN of the agreement.
   late final pulumi.Output<String> arn;
+
   /// Landing directory for the files transferred by using the AS2 protocol.
   late final pulumi.Output<String> baseDirectory;
+
   /// Optional description of the transdfer.
   late final pulumi.Output<String?> description;
+
   /// Unique identifier for the AS2 local profile.
   late final pulumi.Output<String> localProfileId;
+
   /// Unique identifier for the AS2 partner profile.
   late final pulumi.Output<String> partnerProfileId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique server identifier for the server instance. This is the specific server the agreement uses.
   late final pulumi.Output<String> serverId;
+
   /// Status of the agreement which is either ACTIVE or INACTIVE.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -188,11 +199,11 @@ class Agreement extends pulumi.CustomResource {
     AgreementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/agreement:Agreement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:transfer/agreement:Agreement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accessRole = registerOutput<String>('accessRole');
     agreementId = registerOutput<String>('agreementId');
     arn = registerOutput<String>('arn');
@@ -203,8 +214,20 @@ class Agreement extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Agreement] resource's state with the given [name] and [id].
@@ -226,11 +249,11 @@ class Agreement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/agreement:Agreement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transfer/agreement:Agreement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessRole = registerOutput<String>('accessRole');
     agreementId = registerOutput<String>('agreementId');
     arn = registerOutput<String>('arn');
@@ -241,8 +264,20 @@ class Agreement extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Agreement] resource.
@@ -264,7 +299,19 @@ class Agreement extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

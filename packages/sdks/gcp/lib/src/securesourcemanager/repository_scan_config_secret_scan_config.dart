@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryScanConfigSecretScanConfig {
+class const RepositoryScanConfigSecretScanConfig({
   /// Enables secret scanning for the repository.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The DLP inspect template to use for secret scanning.
-  final pulumi.Input<String?>? inspectTemplate;
-
-  /// Creates a new [RepositoryScanConfigSecretScanConfig].
-  /// [enabled] Enables secret scanning for the repository.
-  /// [inspectTemplate] The DLP inspect template to use for secret scanning.
-  const RepositoryScanConfigSecretScanConfig({
-    this.enabled,
-    this.inspectTemplate,
-  });
-
+  final pulumi.Input<String?>? inspectTemplate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -23,10 +16,13 @@ class RepositoryScanConfigSecretScanConfig {
     };
   }
 
-  factory RepositoryScanConfigSecretScanConfig.fromMap(Map<String, dynamic> map) {
-    return RepositoryScanConfigSecretScanConfig(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      inspectTemplate: (() { final guardedValue = map['inspectTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      inspectTemplate: pulumi.decodeOptionalInput(
+        map['inspectTemplate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_cluster_update.dart';
 import 'update_run_strategy.dart';
 
@@ -8,19 +9,24 @@ import 'update_run_strategy.dart';
 /// The set of arguments for UpdateRun.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_update_run_args_doc}
-class UpdateRunArgs {
+class const UpdateRunArgs({
   /// The name of the Fleet resource.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The update to be applied to all clusters in the UpdateRun. The managedClusterUpdate can be modified until the run is started.
-  final pulumi.Input<ManagedClusterUpdate> managedClusterUpdate;
+  required final pulumi.Input<ManagedClusterUpdate> managedClusterUpdate,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The strategy defines the order in which the clusters will be updated.
   /// If not set, all members will be updated sequentially. The UpdateRun status will show a single UpdateStage and a single UpdateGroup targeting all members.
   /// The strategy of the UpdateRun can be modified until the run is started.
-  final pulumi.Input<UpdateRunStrategy?>? strategy;
+  final pulumi.Input<UpdateRunStrategy?>? strategy,
+
   /// The name of the UpdateRun resource.
-  final pulumi.Input<String?>? updateRunName;
+  final pulumi.Input<String?>? updateRunName,
+
   /// The resource id of the FleetUpdateStrategy resource to reference.
   ///
   /// When creating a new run, there are three ways to define a strategy for the run:
@@ -33,43 +39,50 @@ class UpdateRunArgs {
   /// UpdateRuns created by "updateStrategyId" snapshot the referenced UpdateStrategy at the time of creation and store it in the "strategy" field.
   /// Subsequent changes to the referenced FleetUpdateStrategy resource do not propagate.
   /// UpdateRunStrategy changes can be made directly on the "strategy" field before launching the UpdateRun.
-  final pulumi.Input<String?>? updateStrategyId;
-
-  /// Creates a new [UpdateRunArgs].
-  /// [fleetName] The name of the Fleet resource.
-  /// [managedClusterUpdate] The update to be applied to all clusters in the UpdateRun. The managedClusterUpdate can be modified until the run is started.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [strategy] The strategy defines the order in which the clusters will be updated.
-  /// [updateRunName] The name of the UpdateRun resource.
-  /// [updateStrategyId] The resource id of the FleetUpdateStrategy resource to reference.
-  const UpdateRunArgs({
-    required this.fleetName,
-    required this.managedClusterUpdate,
-    required this.resourceGroupName,
-    this.strategy,
-    this.updateRunName,
-    this.updateStrategyId,
-  });
-
+  final pulumi.Input<String?>? updateStrategyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetName': fleetName,
-      'managedClusterUpdate': pulumi.Input.mapInputValue<ManagedClusterUpdate, Map<String, dynamic>>(managedClusterUpdate, (value) => value.toMap()),
+      'managedClusterUpdate':
+          pulumi.Input.mapInputValue<
+            ManagedClusterUpdate,
+            Map<String, dynamic>
+          >(managedClusterUpdate, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
-      'strategy': ?pulumi.Input.mapOptionalInputValue<UpdateRunStrategy, Map<String, dynamic>>(strategy, (value) => value.toMap()),
+      'strategy':
+          ?pulumi.Input.mapOptionalInputValue<
+            UpdateRunStrategy,
+            Map<String, dynamic>
+          >(strategy, (value) => value.toMap()),
       'updateRunName': ?updateRunName,
       'updateStrategyId': ?updateStrategyId,
     };
   }
 
-  factory UpdateRunArgs.fromMap(Map<String, dynamic> map) {
-    return UpdateRunArgs(
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      managedClusterUpdate: pulumi.Input.fromValue(ManagedClusterUpdate.fromMap((map['managedClusterUpdate']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      strategy: (() { final guardedValue = map['strategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UpdateRunStrategy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      updateRunName: (() { final guardedValue = map['updateRunName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateStrategyId: (() { final guardedValue = map['updateStrategyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      managedClusterUpdate: pulumi.decodeObjectInput(
+        map['managedClusterUpdate'],
+        ManagedClusterUpdate.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      strategy: pulumi.decodeOptionalObjectInput(
+        map['strategy'],
+        UpdateRunStrategy.fromMap,
+      ),
+      updateRunName: pulumi.decodeOptionalInput(
+        map['updateRunName'],
+        pulumi.decodeString,
+      ),
+      updateStrategyId: pulumi.decodeOptionalInput(
+        map['updateStrategyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

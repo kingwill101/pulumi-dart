@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Solution resource properties.
-class SolutionProperties {
+class const SolutionProperties({
   /// SaaS application Marketplace Publisher Id.
-  final pulumi.Input<String> marketplacePublisherId;
+  required final pulumi.Input<String> marketplacePublisherId,
+
   /// SaaS application Offer Id.
-  final pulumi.Input<String> offerId;
+  required final pulumi.Input<String> offerId,
+
   /// SaaS application Plan Id.
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// Role Assignment Id.
-  final pulumi.Input<String?>? roleAssignmentId;
+  final pulumi.Input<String?>? roleAssignmentId,
+
   /// SaaS subscriptionId of the installed SaaS application.
-  final pulumi.Input<String> saasSubscriptionId;
+  required final pulumi.Input<String> saasSubscriptionId,
+
   /// SaaS subscription name of the installed SaaS application.
-  final pulumi.Input<String> saasSubscriptionName;
+  required final pulumi.Input<String> saasSubscriptionName,
+
   /// SaaS application Term Id.
-  final pulumi.Input<String> termId;
-
-  /// Creates a new [SolutionProperties].
-  /// [marketplacePublisherId] SaaS application Marketplace Publisher Id.
-  /// [offerId] SaaS application Offer Id.
-  /// [planId] SaaS application Plan Id.
-  /// [roleAssignmentId] Role Assignment Id.
-  /// [saasSubscriptionId] SaaS subscriptionId of the installed SaaS application.
-  /// [saasSubscriptionName] SaaS subscription name of the installed SaaS application.
-  /// [termId] SaaS application Term Id.
-  const SolutionProperties({
-    required this.marketplacePublisherId,
-    required this.offerId,
-    required this.planId,
-    this.roleAssignmentId,
-    required this.saasSubscriptionId,
-    required this.saasSubscriptionName,
-    required this.termId,
-  });
-
+  required final pulumi.Input<String> termId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketplacePublisherId': marketplacePublisherId,
@@ -49,15 +37,27 @@ class SolutionProperties {
     };
   }
 
-  factory SolutionProperties.fromMap(Map<String, dynamic> map) {
-    return SolutionProperties(
-      marketplacePublisherId: pulumi.Input.fromValue(map['marketplacePublisherId'] as String),
-      offerId: pulumi.Input.fromValue(map['offerId'] as String),
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      roleAssignmentId: (() { final guardedValue = map['roleAssignmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      saasSubscriptionId: pulumi.Input.fromValue(map['saasSubscriptionId'] as String),
-      saasSubscriptionName: pulumi.Input.fromValue(map['saasSubscriptionName'] as String),
-      termId: pulumi.Input.fromValue(map['termId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplacePublisherId: pulumi.decodeInput(
+        map['marketplacePublisherId'],
+        pulumi.decodeString,
+      ),
+      offerId: pulumi.decodeInput(map['offerId'], pulumi.decodeString),
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      roleAssignmentId: pulumi.decodeOptionalInput(
+        map['roleAssignmentId'],
+        pulumi.decodeString,
+      ),
+      saasSubscriptionId: pulumi.decodeInput(
+        map['saasSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      saasSubscriptionName: pulumi.decodeInput(
+        map['saasSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      termId: pulumi.decodeInput(map['termId'], pulumi.decodeString),
     );
   }
 }

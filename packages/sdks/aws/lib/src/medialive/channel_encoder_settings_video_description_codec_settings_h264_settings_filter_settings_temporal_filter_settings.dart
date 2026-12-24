@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings {
+class const ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings({
   /// Post filter sharpening.
-  final pulumi.Input<String?>? postFilterSharpening;
+  final pulumi.Input<String?>? postFilterSharpening,
+
   /// Filter strength.
-  final pulumi.Input<String?>? strength;
-
-  /// Creates a new [ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings].
-  /// [postFilterSharpening] Post filter sharpening.
-  /// [strength] Filter strength.
-  const ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings({
-    this.postFilterSharpening,
-    this.strength,
-  });
-
+  final pulumi.Input<String?>? strength,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'postFilterSharpening': ?postFilterSharpening,
@@ -23,10 +16,16 @@ class ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSetti
     };
   }
 
-  factory ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsVideoDescriptionCodecSettingsH264SettingsFilterSettingsTemporalFilterSettings(
-      postFilterSharpening: (() { final guardedValue = map['postFilterSharpening']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      strength: (() { final guardedValue = map['strength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      postFilterSharpening: pulumi.decodeOptionalInput(
+        map['postFilterSharpening'],
+        pulumi.decodeString,
+      ),
+      strength: pulumi.decodeOptionalInput(
+        map['strength'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

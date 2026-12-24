@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreRegistryApprovalConfiguration {
+class const AgentcoreRegistryApprovalConfiguration({
   /// Whether to auto-approve registry records. When set to `true`, records are automatically approved upon creation. When set to `false` (the default), records require explicit approval.
-  final pulumi.Input<bool> autoApproval;
-
-  /// Creates a new [AgentcoreRegistryApprovalConfiguration].
-  /// [autoApproval] Whether to auto-approve registry records. When set to `true`, records are automatically approved upon creation. When set to `false` (the default), records require explicit approval.
-  const AgentcoreRegistryApprovalConfiguration({
-    required this.autoApproval,
-  });
-
+  required final pulumi.Input<bool> autoApproval,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'autoApproval': autoApproval,
-    };
+    return <String, dynamic>{'autoApproval': autoApproval};
   }
 
-  factory AgentcoreRegistryApprovalConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreRegistryApprovalConfiguration(
-      autoApproval: pulumi.Input.fromValue(map['autoApproval'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoApproval: pulumi.decodeInput(map['autoApproval'], pulumi.decodeBool),
     );
   }
 }

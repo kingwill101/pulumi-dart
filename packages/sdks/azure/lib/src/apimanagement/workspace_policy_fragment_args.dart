@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspacePolicyFragment.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_workspace_policy_fragment_workspace_policy_fragment_args_doc}
-class WorkspacePolicyFragmentArgs {
+class const WorkspacePolicyFragmentArgs({
   /// Specifies the ID of the API Management Workspace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementWorkspaceId;
+  required final pulumi.Input<String> apiManagementWorkspaceId,
+
   /// Specifies the description for the API Management Workspace Policy Fragment.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the name of the API Management Workspace Policy Fragment. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the XML content of the API Management Workspace Policy Fragment.
-  final pulumi.Input<String> xmlContent;
+  required final pulumi.Input<String> xmlContent,
+
   /// Specifies the XML format of the API Management Workspace Policy Fragment. Possible values are `xml` or `rawxml`. Defaults to `xml`.
-  final pulumi.Input<String?>? xmlFormat;
-
-  /// Creates a new [WorkspacePolicyFragmentArgs].
-  /// [apiManagementWorkspaceId] Specifies the ID of the API Management Workspace. Changing this forces a new resource to be created.
-  /// [description] Specifies the description for the API Management Workspace Policy Fragment.
-  /// [name] Specifies the name of the API Management Workspace Policy Fragment. Changing this forces a new resource to be created.
-  /// [xmlContent] Specifies the XML content of the API Management Workspace Policy Fragment.
-  /// [xmlFormat] Specifies the XML format of the API Management Workspace Policy Fragment. Possible values are `xml` or `rawxml`. Defaults to `xml`.
-  const WorkspacePolicyFragmentArgs({
-    required this.apiManagementWorkspaceId,
-    this.description,
-    this.name,
-    required this.xmlContent,
-    this.xmlFormat,
-  });
-
+  final pulumi.Input<String?>? xmlFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementWorkspaceId': apiManagementWorkspaceId,
@@ -42,13 +32,22 @@ class WorkspacePolicyFragmentArgs {
     };
   }
 
-  factory WorkspacePolicyFragmentArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspacePolicyFragmentArgs(
-      apiManagementWorkspaceId: pulumi.Input.fromValue(map['apiManagementWorkspaceId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      xmlContent: pulumi.Input.fromValue(map['xmlContent'] as String),
-      xmlFormat: (() { final guardedValue = map['xmlFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementWorkspaceId: pulumi.decodeInput(
+        map['apiManagementWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      xmlContent: pulumi.decodeInput(map['xmlContent'], pulumi.decodeString),
+      xmlFormat: pulumi.decodeOptionalInput(
+        map['xmlFormat'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -11,7 +11,7 @@ class InvokeWithDefaultArgs {
 
   /// Creates a new [InvokeWithDefaultArgs].
   /// [value] Optional.
-  InvokeWithDefaultArgs({
+  new({
     pulumi.Input<String?>? value,
   }) : value = value ?? pulumi.Input.fromValue('default');
 
@@ -21,9 +21,9 @@ class InvokeWithDefaultArgs {
     };
   }
 
-  factory InvokeWithDefaultArgs.fromMap(Map<String, dynamic> map) {
-    return InvokeWithDefaultArgs(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains properties that are applicable to both Spot and Regular.
-class PriorityProfile {
+class const PriorityProfile({
   /// Allocation strategy to follow when determining the VM sizes distribution.
-  final pulumi.Input<dynamic>? allocationStrategy;
+  final pulumi.Input<dynamic>? allocationStrategy,
+
   /// Eviction Policy to follow when evicting Spot VMs.
-  final pulumi.Input<dynamic>? evictionPolicy;
+  final pulumi.Input<dynamic>? evictionPolicy,
+
   /// Price per hour of each Spot VM will never exceed this.
-  final pulumi.Input<double?>? maxPricePerVM;
+  final pulumi.Input<double?>? maxPricePerVM,
+
   /// Specifies the type of Virtual Machine.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [PriorityProfile].
-  /// [allocationStrategy] Allocation strategy to follow when determining the VM sizes distribution.
-  /// [evictionPolicy] Eviction Policy to follow when evicting Spot VMs.
-  /// [maxPricePerVM] Price per hour of each Spot VM will never exceed this.
-  /// [type] Specifies the type of Virtual Machine.
-  const PriorityProfile({
-    this.allocationStrategy,
-    this.evictionPolicy,
-    this.maxPricePerVM,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationStrategy': ?allocationStrategy,
@@ -34,12 +25,21 @@ class PriorityProfile {
     };
   }
 
-  factory PriorityProfile.fromMap(Map<String, dynamic> map) {
-    return PriorityProfile(
-      allocationStrategy: (() { final guardedValue = map['allocationStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      evictionPolicy: (() { final guardedValue = map['evictionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxPricePerVM: (() { final guardedValue = map['maxPricePerVM']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationStrategy: pulumi.decodeOptionalInput(
+        map['allocationStrategy'],
+        (value) => value,
+      ),
+      evictionPolicy: pulumi.decodeOptionalInput(
+        map['evictionPolicy'],
+        (value) => value,
+      ),
+      maxPricePerVM: pulumi.decodeOptionalInput(
+        map['maxPricePerVM'],
+        pulumi.decodeNumber,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'compute_environment_args.dart';
 import 'compute_environment_compute_resources.dart';
 import 'compute_environment_eks_configuration.dart';
@@ -1280,34 +1281,50 @@ import 'compute_environment_update_policy.dart';
 class ComputeEnvironment extends pulumi.CustomResource {
   /// ARN of the compute environment.
   late final pulumi.Output<String> arn;
+
   /// Details of the compute resources managed by the compute environment. This parameter is required for managed compute environments. See details below.
   late final pulumi.Output<ComputeEnvironmentComputeResources> computeResources;
+
   /// ARN of the underlying Amazon ECS cluster used by the compute environment.
   late final pulumi.Output<String> ecsClusterArn;
+
   /// Details for the Amazon EKS cluster that supports the compute environment. See details below.
-  late final pulumi.Output<ComputeEnvironmentEksConfiguration?> eksConfiguration;
+  late final pulumi.Output<ComputeEnvironmentEksConfiguration?>
+  eksConfiguration;
+
   /// Name for your compute environment. Up to 128 letters (uppercase and lowercase), numbers, and underscores are allowed. If omitted, the provider will assign a random, unique name.
   late final pulumi.Output<String> name;
+
   /// Creates a unique compute environment name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Full ARN of the IAM role that allows AWS Batch to make calls to other AWS services on your behalf.
   late final pulumi.Output<String> serviceRole;
+
   /// State of the compute environment. If the state is `ENABLED`, then the compute environment accepts jobs from a queue and can scale out automatically based on queues. Valid items are `ENABLED` or `DISABLED`. Defaults to `ENABLED`.
   late final pulumi.Output<String?> state;
+
   /// Current status of the compute environment (for example, CREATING or VALID).
   late final pulumi.Output<String> status;
+
   /// Short, human-readable string to provide additional details about the current status of the compute environment.
   late final pulumi.Output<String> statusReason;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of the compute environment. Valid items are `MANAGED` or `UNMANAGED`.
   late final pulumi.Output<String> type;
+
   /// Number of vCPUs for an unmanaged compute environment. This parameter is only used for fair-share scheduling to ensure that each compute environment has the correct number of vCPUs when it is used in a fair-share job queue. Only valid when `type` is `UNMANAGED`.
   late final pulumi.Output<int> unmanagedVcpus;
+
   /// Infrastructure update policy for the compute environment. See details below.
   late final pulumi.Output<ComputeEnvironmentUpdatePolicy> updatePolicy;
 
@@ -1320,15 +1337,27 @@ class ComputeEnvironment extends pulumi.CustomResource {
     ComputeEnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:batch/computeEnvironment:ComputeEnvironment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:batch/computeEnvironment:ComputeEnvironment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    computeResources = registerOutput<ComputeEnvironmentComputeResources>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentComputeResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    computeResources = registerOutput<ComputeEnvironmentComputeResources>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentComputeResources.fromMap,
+      ),
+    );
     ecsClusterArn = registerOutput<String>('ecsClusterArn');
-    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>('eksConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentEksConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>(
+      'eksConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentEksConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
@@ -1336,11 +1365,29 @@ class ComputeEnvironment extends pulumi.CustomResource {
     state = registerOutput<String?>('state');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     unmanagedVcpus = registerOutput<int>('unmanagedVcpus');
-    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentUpdatePolicy.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ComputeEnvironment] resource's state with the given [name] and [id].
@@ -1362,15 +1409,27 @@ class ComputeEnvironment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:batch/computeEnvironment:ComputeEnvironment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:batch/computeEnvironment:ComputeEnvironment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    computeResources = registerOutput<ComputeEnvironmentComputeResources>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentComputeResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    computeResources = registerOutput<ComputeEnvironmentComputeResources>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentComputeResources.fromMap,
+      ),
+    );
     ecsClusterArn = registerOutput<String>('ecsClusterArn');
-    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>('eksConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentEksConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>(
+      'eksConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentEksConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
@@ -1378,11 +1437,29 @@ class ComputeEnvironment extends pulumi.CustomResource {
     this.state = registerOutput<String?>('state');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     unmanagedVcpus = registerOutput<int>('unmanagedVcpus');
-    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentUpdatePolicy.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ComputeEnvironment] resource.
@@ -1395,20 +1472,50 @@ class ComputeEnvironment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    computeResources = registerOutput<ComputeEnvironmentComputeResources>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentComputeResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    computeResources = registerOutput<ComputeEnvironmentComputeResources>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentComputeResources.fromMap,
+      ),
+    );
     ecsClusterArn = registerOutput<String>('ecsClusterArn');
-    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>('eksConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentEksConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    eksConfiguration = registerOutput<ComputeEnvironmentEksConfiguration?>(
+      'eksConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentEksConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     state = registerOutput<String?>('state');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     unmanagedVcpus = registerOutput<int>('unmanagedVcpus');
-    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeEnvironmentUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updatePolicy = registerOutput<ComputeEnvironmentUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ComputeEnvironmentUpdatePolicy.fromMap,
+      ),
+    );
   }
 }

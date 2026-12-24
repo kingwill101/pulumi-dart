@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_blob_target_args.dart';
 import 'cache_blob_target_state.dart';
 
@@ -18,14 +19,19 @@ import 'cache_blob_target_state.dart';
 class CacheBlobTarget extends pulumi.CustomResource {
   /// The name of the access policy applied to this target. Defaults to `default`.
   late final pulumi.Output<String?> accessPolicyName;
+
   /// The name HPC Cache, which the HPC Cache Blob Target will be added to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cacheName;
+
   /// The name of the HPC Cache Blob Target. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The client-facing file path of the HPC Cache Blob Target.
   late final pulumi.Output<String> namespacePath;
+
   /// The name of the Resource Group in which to create the HPC Cache Blob Target. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Resource Manager ID of the Storage Container used as the HPC Cache Blob Target. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This is the Resource Manager ID of the Storage Container, rather than the regular ID - and can be accessed on the `azure.storage.Container` Data Source/Resource as `resourceManagerId`.
@@ -40,11 +46,11 @@ class CacheBlobTarget extends pulumi.CustomResource {
     CacheBlobTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hpc/cacheBlobTarget:CacheBlobTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:hpc/cacheBlobTarget:CacheBlobTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accessPolicyName = registerOutput<String?>('accessPolicyName');
     cacheName = registerOutput<String>('cacheName');
     this.name = registerOutput<String>('name');
@@ -72,11 +78,11 @@ class CacheBlobTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hpc/cacheBlobTarget:CacheBlobTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hpc/cacheBlobTarget:CacheBlobTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPolicyName = registerOutput<String?>('accessPolicyName');
     cacheName = registerOutput<String>('cacheName');
     this.name = registerOutput<String>('name');
@@ -96,7 +102,7 @@ class CacheBlobTarget extends pulumi.CustomResource {
       ) {
     accessPolicyName = registerOutput<String?>('accessPolicyName');
     cacheName = registerOutput<String>('cacheName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespacePath = registerOutput<String>('namespacePath');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageContainerId = registerOutput<String>('storageContainerId');

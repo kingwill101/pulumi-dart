@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TemplateSourceEntitySourceTemplate {
+class const TemplateSourceEntitySourceTemplate({
   /// ARN of the resource.
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [TemplateSourceEntitySourceTemplate].
-  /// [arn] ARN of the resource.
-  const TemplateSourceEntitySourceTemplate({
-    required this.arn,
-  });
-
+  required final pulumi.Input<String> arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-    };
+    return <String, dynamic>{'arn': arn};
   }
 
-  factory TemplateSourceEntitySourceTemplate.fromMap(Map<String, dynamic> map) {
-    return TemplateSourceEntitySourceTemplate(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(arn: pulumi.decodeInput(map['arn'], pulumi.decodeString));
   }
 }

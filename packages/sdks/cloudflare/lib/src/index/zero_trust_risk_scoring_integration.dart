@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_risk_scoring_integration_args.dart';
 import 'zero_trust_risk_scoring_integration_state.dart';
 
@@ -142,19 +143,26 @@ import 'zero_trust_risk_scoring_integration_state.dart';
 /// ```
 class ZeroTrustRiskScoringIntegration extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The Cloudflare account tag.
   late final pulumi.Output<String> accountTag;
+
   /// Whether this integration is enabled. If disabled, no risk changes will be exported to the third-party.
   late final pulumi.Output<bool?> active;
+
   /// When the integration was created in RFC3339 format.
   late final pulumi.Output<String> createdAt;
+
   /// Available values: "Okta".
   late final pulumi.Output<String> integrationType;
+
   /// A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4).
   /// https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider
   late final pulumi.Output<String?> referenceId;
+
   /// The base url of the tenant, e.g. "https://tenant.okta.com".
   late final pulumi.Output<String> tenantUrl;
+
   /// The URL for the Shared Signals Framework configuration, e.g. "/.well-known/sse-configuration/{integration*uuid}/". https://openid.net/specs/openid-sse-framework-1*0.html#rfc.section.6.2.1.
   late final pulumi.Output<String> wellKnownUrl;
 
@@ -167,11 +175,11 @@ class ZeroTrustRiskScoringIntegration extends pulumi.CustomResource {
     ZeroTrustRiskScoringIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustRiskScoringIntegration:ZeroTrustRiskScoringIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustRiskScoringIntegration:ZeroTrustRiskScoringIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     accountTag = registerOutput<String>('accountTag');
     active = registerOutput<bool?>('active');
@@ -201,11 +209,11 @@ class ZeroTrustRiskScoringIntegration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustRiskScoringIntegration:ZeroTrustRiskScoringIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustRiskScoringIntegration:ZeroTrustRiskScoringIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     accountTag = registerOutput<String>('accountTag');
     active = registerOutput<bool?>('active');

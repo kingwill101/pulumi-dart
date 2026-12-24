@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClusterJob.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_cluster_job_args_doc}
-class ClusterJobArgs {
+class const ClusterJobArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Name of ClusterJob
-  final pulumi.Input<String?>? jobsName;
+  final pulumi.Input<String?>? jobsName,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ClusterJobArgs].
-  /// [clusterName] The name of the cluster.
-  /// [jobsName] Name of ClusterJob
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ClusterJobArgs({
-    required this.clusterName,
-    this.jobsName,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -37,12 +28,21 @@ class ClusterJobArgs {
     };
   }
 
-  factory ClusterJobArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterJobArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      jobsName: (() { final guardedValue = map['jobsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      jobsName: pulumi.decodeOptionalInput(
+        map['jobsName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

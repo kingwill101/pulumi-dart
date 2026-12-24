@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Endpoint
-class RdsDbClusterEndpointResponse {
+class const RdsDbClusterEndpointResponse({
   /// The connection endpoint for the DB cluster.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// The port number that will accept connections on this DB cluster.
-  final pulumi.Input<String?>? port;
-
-  /// Creates a new [RdsDbClusterEndpointResponse].
-  /// [address] The connection endpoint for the DB cluster.
-  /// [port] The port number that will accept connections on this DB cluster.
-  const RdsDbClusterEndpointResponse({
-    this.address,
-    this.port,
-  });
-
+  final pulumi.Input<String?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-      'port': ?port,
-    };
+    return <String, dynamic>{'address': ?address, 'port': ?port};
   }
 
-  factory RdsDbClusterEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return RdsDbClusterEndpointResponse(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
     );
   }
 }

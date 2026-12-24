@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ActivityLogAlertAction {
+class const ActivityLogAlertAction({
   /// The ID of the Action Group can be sourced from the `azure.monitoring.ActionGroup` resource.
-  final pulumi.Input<String> actionGroupId;
+  required final pulumi.Input<String> actionGroupId,
+
   /// The map of custom string properties to include with the post operation. These data are appended to the webhook payload.
-  final pulumi.Input<Map<String, String>?>? webhookProperties;
-
-  /// Creates a new [ActivityLogAlertAction].
-  /// [actionGroupId] The ID of the Action Group can be sourced from the `azure.monitoring.ActionGroup` resource.
-  /// [webhookProperties] The map of custom string properties to include with the post operation. These data are appended to the webhook payload.
-  const ActivityLogAlertAction({
-    required this.actionGroupId,
-    this.webhookProperties,
-  });
-
+  final pulumi.Input<Map<String, String>?>? webhookProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionGroupId': actionGroupId,
@@ -23,10 +16,16 @@ class ActivityLogAlertAction {
     };
   }
 
-  factory ActivityLogAlertAction.fromMap(Map<String, dynamic> map) {
-    return ActivityLogAlertAction(
-      actionGroupId: pulumi.Input.fromValue(map['actionGroupId'] as String),
-      webhookProperties: (() { final guardedValue = map['webhookProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroupId: pulumi.decodeInput(
+        map['actionGroupId'],
+        pulumi.decodeString,
+      ),
+      webhookProperties: pulumi.decodeOptionalInput(
+        map['webhookProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceAuth {
+class const ServiceAuth({
   /// The password
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The address of the server for the authentication
-  final pulumi.Input<String> serverAddress;
+  required final pulumi.Input<String> serverAddress,
+
   /// The username
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [ServiceAuth].
-  /// [password] The password
-  /// [serverAddress] The address of the server for the authentication
-  /// [username] The username
-  const ServiceAuth({
-    this.password,
-    required this.serverAddress,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -28,11 +20,20 @@ class ServiceAuth {
     };
   }
 
-  factory ServiceAuth.fromMap(Map<String, dynamic> map) {
-    return ServiceAuth(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverAddress: pulumi.Input.fromValue(map['serverAddress'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      serverAddress: pulumi.decodeInput(
+        map['serverAddress'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

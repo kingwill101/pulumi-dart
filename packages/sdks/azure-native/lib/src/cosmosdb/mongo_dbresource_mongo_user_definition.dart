@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_dbresource_mongo_user_definition_args.dart';
 import 'role_response.dart';
 
@@ -224,20 +225,28 @@ import 'role_response.dart';
 class MongoDBResourceMongoUserDefinition extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A custom definition for the USer Definition.
   late final pulumi.Output<String?> customData;
+
   /// The database name for which access is being granted for this User Definition.
   late final pulumi.Output<String?> databaseName;
+
   /// The Mongo Auth mechanism. For now, we only support auth mechanism SCRAM-SHA-256.
   late final pulumi.Output<String?> mechanisms;
+
   /// The name of the database account.
   late final pulumi.Output<String> name;
+
   /// The password for User Definition. Response does not contain user password.
   late final pulumi.Output<String?> password;
+
   /// The set of roles inherited by the User Definition.
   late final pulumi.Output<List<RoleResponse>?> roles;
+
   /// The type of Azure resource.
   late final pulumi.Output<String> type;
+
   /// The user name for User Definition.
   late final pulumi.Output<String?> userName;
 
@@ -250,18 +259,24 @@ class MongoDBResourceMongoUserDefinition extends pulumi.CustomResource {
     MongoDBResourceMongoUserDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:MongoDBResourceMongoUserDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cosmosdb:MongoDBResourceMongoUserDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customData = registerOutput<String?>('customData');
     databaseName = registerOutput<String?>('databaseName');
     mechanisms = registerOutput<String?>('mechanisms');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password');
-    roles = registerOutput<List<RoleResponse>?>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleResponse>(guardedValue, (value) => RoleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    roles = registerOutput<List<RoleResponse>?>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     userName = registerOutput<String?>('userName');
   }
@@ -279,9 +294,15 @@ class MongoDBResourceMongoUserDefinition extends pulumi.CustomResource {
     customData = registerOutput<String?>('customData');
     databaseName = registerOutput<String?>('databaseName');
     mechanisms = registerOutput<String?>('mechanisms');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password');
-    roles = registerOutput<List<RoleResponse>?>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleResponse>(guardedValue, (value) => RoleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    roles = registerOutput<List<RoleResponse>?>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     userName = registerOutput<String?>('userName');
   }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkServiceDesignGroup.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_network_service_design_group_args_doc}
-class GetNetworkServiceDesignGroupArgs {
+class const GetNetworkServiceDesignGroupArgs({
   /// The name of the network service design group.
-  final pulumi.Input<String> networkServiceDesignGroupName;
+  required final pulumi.Input<String> networkServiceDesignGroupName,
+
   /// The name of the publisher.
-  final pulumi.Input<String> publisherName;
+  required final pulumi.Input<String> publisherName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkServiceDesignGroupArgs].
-  /// [networkServiceDesignGroupName] The name of the network service design group.
-  /// [publisherName] The name of the publisher.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkServiceDesignGroupArgs({
-    required this.networkServiceDesignGroupName,
-    required this.publisherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkServiceDesignGroupName': networkServiceDesignGroupName,
@@ -32,11 +24,20 @@ class GetNetworkServiceDesignGroupArgs {
     };
   }
 
-  factory GetNetworkServiceDesignGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkServiceDesignGroupArgs(
-      networkServiceDesignGroupName: pulumi.Input.fromValue(map['networkServiceDesignGroupName'] as String),
-      publisherName: pulumi.Input.fromValue(map['publisherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkServiceDesignGroupName: pulumi.decodeInput(
+        map['networkServiceDesignGroupName'],
+        pulumi.decodeString,
+      ),
+      publisherName: pulumi.decodeInput(
+        map['publisherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

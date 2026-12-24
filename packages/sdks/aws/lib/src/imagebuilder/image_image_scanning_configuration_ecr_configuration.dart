@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImageImageScanningConfigurationEcrConfiguration {
+class const ImageImageScanningConfigurationEcrConfiguration({
   /// Set of tags for Image Builder to apply to the output container image that that Amazon Inspector scans.
-  final pulumi.Input<List<String>?>? containerTags;
+  final pulumi.Input<List<String>?>? containerTags,
+
   /// The name of the container repository that Amazon Inspector scans to identify findings for your container images.
-  final pulumi.Input<String?>? repositoryName;
-
-  /// Creates a new [ImageImageScanningConfigurationEcrConfiguration].
-  /// [containerTags] Set of tags for Image Builder to apply to the output container image that that Amazon Inspector scans.
-  /// [repositoryName] The name of the container repository that Amazon Inspector scans to identify findings for your container images.
-  const ImageImageScanningConfigurationEcrConfiguration({
-    this.containerTags,
-    this.repositoryName,
-  });
-
+  final pulumi.Input<String?>? repositoryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerTags': ?containerTags,
@@ -23,10 +16,16 @@ class ImageImageScanningConfigurationEcrConfiguration {
     };
   }
 
-  factory ImageImageScanningConfigurationEcrConfiguration.fromMap(Map<String, dynamic> map) {
-    return ImageImageScanningConfigurationEcrConfiguration(
-      containerTags: (() { final guardedValue = map['containerTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      repositoryName: (() { final guardedValue = map['repositoryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerTags: pulumi.decodeOptionalInput(
+        map['containerTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      repositoryName: pulumi.decodeOptionalInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

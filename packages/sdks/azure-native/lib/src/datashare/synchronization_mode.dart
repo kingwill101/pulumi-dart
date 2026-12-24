@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Synchronization mode
-enum SynchronizationMode implements pulumi.PulumiEnum<String> {
+enum SynchronizationMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIncremental("Incremental"),
   valueFullSync("FullSync");
 
-  const SynchronizationMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SynchronizationMode fromValue(String value) {
-    for (final item in SynchronizationMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SynchronizationMode value: $value');
-  }
+  static SynchronizationMode fromValue(String value) => switch (value) {
+    "Incremental" => .valueIncremental,
+    "FullSync" => .valueFullSync,
+    _ => throw ArgumentError('Unknown SynchronizationMode value: $value'),
+  };
 }

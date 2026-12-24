@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesXenPassthrough {
+class const DomainFeaturesXenPassthrough({
   /// Sets the mode of the passthrough feature, which affects how devices are exposed to the guest.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Configures the state of the passthrough feature, indicating its activation status.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainFeaturesXenPassthrough].
-  /// [mode] Sets the mode of the passthrough feature, which affects how devices are exposed to the guest.
-  /// [state] Configures the state of the passthrough feature, indicating its activation status.
-  const DomainFeaturesXenPassthrough({
-    this.mode,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': ?mode,
-      'state': ?state,
-    };
+    return <String, dynamic>{'mode': ?mode, 'state': ?state};
   }
 
-  factory DomainFeaturesXenPassthrough.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesXenPassthrough(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

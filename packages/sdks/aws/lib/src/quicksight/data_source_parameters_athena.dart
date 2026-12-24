@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersAthena {
+class const DataSourceParametersAthena({
   /// Use the `roleArn` to override an account-wide role for a specific Athena data source.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Work-group to which to connect.
-  final pulumi.Input<String?>? workGroup;
-
-  /// Creates a new [DataSourceParametersAthena].
-  /// [roleArn] Use the `roleArn` to override an account-wide role for a specific Athena data source.
-  /// [workGroup] Work-group to which to connect.
-  const DataSourceParametersAthena({
-    this.roleArn,
-    this.workGroup,
-  });
-
+  final pulumi.Input<String?>? workGroup,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'roleArn': ?roleArn,
-      'workGroup': ?workGroup,
-    };
+    return <String, dynamic>{'roleArn': ?roleArn, 'workGroup': ?workGroup};
   }
 
-  factory DataSourceParametersAthena.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersAthena(
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workGroup: (() { final guardedValue = map['workGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      workGroup: pulumi.decodeOptionalInput(
+        map['workGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,37 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPolicies.
-class GetPoliciesResult {
-  final String? filter;
+class const GetPoliciesResult({
+  final String? filter,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// List of all the policy IDs found.
-  final List<String>? ids;
-
-  /// Creates a new [GetPoliciesResult].
-  /// [filter] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ids] List of all the policy IDs found.
-  const GetPoliciesResult({
-    this.filter,
-    this.id,
-    this.ids,
-  });
-
+  final List<String>? ids,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': ?filter,
-      'id': ?id,
-      'ids': ?ids,
-    };
+    return <String, dynamic>{'filter': ?filter, 'id': ?id, 'ids': ?ids};
   }
 
-  factory GetPoliciesResult.fromMap(Map<String, dynamic> map) {
-    return GetPoliciesResult(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ids: (() { final guardedValue = map['ids']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptional(map['filter'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ids: pulumi.decodeOptional(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

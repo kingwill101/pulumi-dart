@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains information about amount of some resource in the cluster. For memory, value should be in GB.
-class ResourceLimitResponse {
+class const ResourceLimitResponse({
   /// Maximum amount of the resource in the cluster.
-  final pulumi.Input<String> maximum;
+  required final pulumi.Input<String> maximum,
+
   /// Minimum amount of the resource in the cluster.
-  final pulumi.Input<String> minimum;
+  required final pulumi.Input<String> minimum,
+
   /// Resource name "cpu", "memory" or gpu-specific string.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [ResourceLimitResponse].
-  /// [maximum] Maximum amount of the resource in the cluster.
-  /// [minimum] Minimum amount of the resource in the cluster.
-  /// [resourceType] Resource name "cpu", "memory" or gpu-specific string.
-  const ResourceLimitResponse({
-    required this.maximum,
-    required this.minimum,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maximum': maximum,
@@ -29,11 +21,14 @@ class ResourceLimitResponse {
     };
   }
 
-  factory ResourceLimitResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceLimitResponse(
-      maximum: pulumi.Input.fromValue(map['maximum'] as String),
-      minimum: pulumi.Input.fromValue(map['minimum'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximum: pulumi.decodeInput(map['maximum'], pulumi.decodeString),
+      minimum: pulumi.decodeInput(map['minimum'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

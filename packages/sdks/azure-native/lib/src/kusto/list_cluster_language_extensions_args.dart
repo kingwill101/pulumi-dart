@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listClusterLanguageExtensions.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_list_cluster_language_extensions_args_doc}
-class ListClusterLanguageExtensionsArgs {
+class const ListClusterLanguageExtensionsArgs({
   /// The name of the Kusto cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListClusterLanguageExtensionsArgs].
-  /// [clusterName] The name of the Kusto cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListClusterLanguageExtensionsArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class ListClusterLanguageExtensionsArgs {
     };
   }
 
-  factory ListClusterLanguageExtensionsArgs.fromMap(Map<String, dynamic> map) {
-    return ListClusterLanguageExtensionsArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

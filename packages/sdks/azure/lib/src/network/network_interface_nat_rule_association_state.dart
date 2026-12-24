@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering NetworkInterfaceNatRuleAssociation resources.
-class NetworkInterfaceNatRuleAssociationState {
+class const NetworkInterfaceNatRuleAssociationState({
   /// The Name of the IP Configuration within the Network Interface which should be connected to the NAT Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? ipConfigurationName;
+  final pulumi.Input<String?>? ipConfigurationName,
+
   /// The ID of the Load Balancer NAT Rule which this Network Interface which should be connected to. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? natRuleId;
+  final pulumi.Input<String?>? natRuleId,
+
   /// The ID of the Network Interface. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? networkInterfaceId;
-
-  /// Creates a new [NetworkInterfaceNatRuleAssociationState].
-  /// [ipConfigurationName] The Name of the IP Configuration within the Network Interface which should be connected to the NAT Rule. Changing this forces a new resource to be created.
-  /// [natRuleId] The ID of the Load Balancer NAT Rule which this Network Interface which should be connected to. Changing this forces a new resource to be created.
-  /// [networkInterfaceId] The ID of the Network Interface. Changing this forces a new resource to be created.
-  const NetworkInterfaceNatRuleAssociationState({
-    this.ipConfigurationName,
-    this.natRuleId,
-    this.networkInterfaceId,
-  });
-
+  final pulumi.Input<String?>? networkInterfaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipConfigurationName': ?ipConfigurationName,
@@ -29,11 +21,20 @@ class NetworkInterfaceNatRuleAssociationState {
     };
   }
 
-  factory NetworkInterfaceNatRuleAssociationState.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceNatRuleAssociationState(
-      ipConfigurationName: (() { final guardedValue = map['ipConfigurationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      natRuleId: (() { final guardedValue = map['natRuleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkInterfaceId: (() { final guardedValue = map['networkInterfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipConfigurationName: pulumi.decodeOptionalInput(
+        map['ipConfigurationName'],
+        pulumi.decodeString,
+      ),
+      natRuleId: pulumi.decodeOptionalInput(
+        map['natRuleId'],
+        pulumi.decodeString,
+      ),
+      networkInterfaceId: pulumi.decodeOptionalInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

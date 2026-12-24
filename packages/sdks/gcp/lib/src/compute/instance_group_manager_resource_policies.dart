@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerResourcePolicies {
+class const InstanceGroupManagerResourcePolicies({
   /// The URL of the workload policy that is specified for this managed instance group. It can be a full or partial URL.
-  final pulumi.Input<String?>? workloadPolicy;
-
-  /// Creates a new [InstanceGroupManagerResourcePolicies].
-  /// [workloadPolicy] The URL of the workload policy that is specified for this managed instance group. It can be a full or partial URL.
-  const InstanceGroupManagerResourcePolicies({
-    this.workloadPolicy,
-  });
-
+  final pulumi.Input<String?>? workloadPolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workloadPolicy': ?workloadPolicy,
-    };
+    return <String, dynamic>{'workloadPolicy': ?workloadPolicy};
   }
 
-  factory InstanceGroupManagerResourcePolicies.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerResourcePolicies(
-      workloadPolicy: (() { final guardedValue = map['workloadPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workloadPolicy: pulumi.decodeOptionalInput(
+        map['workloadPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

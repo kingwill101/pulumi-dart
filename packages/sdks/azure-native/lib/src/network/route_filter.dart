@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_peering_response.dart';
 import 'route_filter_args.dart';
 import 'route_filter_rule_response.dart';
@@ -240,22 +241,32 @@ import 'route_filter_rule_response.dart';
 class RouteFilter extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// A collection of references to express route circuit ipv6 peerings.
-  late final pulumi.Output<List<ExpressRouteCircuitPeeringResponse>> ipv6Peerings;
+  late final pulumi.Output<List<ExpressRouteCircuitPeeringResponse>>
+  ipv6Peerings;
+
   /// Resource location.
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// A collection of references to express route circuit peerings.
   late final pulumi.Output<List<ExpressRouteCircuitPeeringResponse>> peerings;
+
   /// The provisioning state of the route filter resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Collection of RouteFilterRules contained within a route filter.
   late final pulumi.Output<List<RouteFilterRuleResponse>?> rules;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -268,20 +279,51 @@ class RouteFilter extends pulumi.CustomResource {
     RouteFilterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:RouteFilter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:RouteFilter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    ipv6Peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>('ipv6Peerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitPeeringResponse>(guardedValue, (value) => ExpressRouteCircuitPeeringResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipv6Peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>(
+      'ipv6Peerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitPeeringResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>('peerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitPeeringResponse>(guardedValue, (value) => ExpressRouteCircuitPeeringResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>(
+      'peerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitPeeringResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    rules = registerOutput<List<RouteFilterRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteFilterRuleResponse>(guardedValue, (value) => RouteFilterRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<RouteFilterRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouteFilterRuleResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -296,13 +338,44 @@ class RouteFilter extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    ipv6Peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>('ipv6Peerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitPeeringResponse>(guardedValue, (value) => ExpressRouteCircuitPeeringResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipv6Peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>(
+      'ipv6Peerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitPeeringResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>('peerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitPeeringResponse>(guardedValue, (value) => ExpressRouteCircuitPeeringResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    peerings = registerOutput<List<ExpressRouteCircuitPeeringResponse>>(
+      'peerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitPeeringResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    rules = registerOutput<List<RouteFilterRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteFilterRuleResponse>(guardedValue, (value) => RouteFilterRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<RouteFilterRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouteFilterRuleResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

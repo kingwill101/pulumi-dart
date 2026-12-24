@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingAccountSink.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_billing_account_sink_args_doc}
-class GetBillingAccountSinkArgs {
-  final pulumi.Input<String> billingAccountId;
-  final pulumi.Input<String> sinkId;
-
-  /// Creates a new [GetBillingAccountSinkArgs].
-  /// [billingAccountId] Required.
-  /// [sinkId] Required.
-  const GetBillingAccountSinkArgs({
-    required this.billingAccountId,
-    required this.sinkId,
-  });
-
+class const GetBillingAccountSinkArgs({
+  required final pulumi.Input<String> billingAccountId,
+  required final pulumi.Input<String> sinkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -25,10 +17,13 @@ class GetBillingAccountSinkArgs {
     };
   }
 
-  factory GetBillingAccountSinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingAccountSinkArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      sinkId: pulumi.Input.fromValue(map['sinkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      sinkId: pulumi.decodeInput(map['sinkId'], pulumi.decodeString),
     );
   }
 }

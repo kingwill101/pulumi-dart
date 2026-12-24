@@ -6,25 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNfsSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_nfs_snapshot_get_nfs_snapshot_args_doc}
-class GetNfsSnapshotArgs {
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? nameRegex;
+class const GetNfsSnapshotArgs({
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? nameRegex,
+
   /// The region where the NFS snapshot is located.
-  final pulumi.Input<String?>? region;
-  final pulumi.Input<String> shareId;
-
-  /// Creates a new [GetNfsSnapshotArgs].
-  /// [name] Optional.
-  /// [nameRegex] Optional.
-  /// [region] The region where the NFS snapshot is located.
-  /// [shareId] Required.
-  const GetNfsSnapshotArgs({
-    this.name,
-    this.nameRegex,
-    this.region,
-    required this.shareId,
-  });
-
+  final pulumi.Input<String?>? region,
+  required final pulumi.Input<String> shareId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -34,12 +23,15 @@ class GetNfsSnapshotArgs {
     };
   }
 
-  factory GetNfsSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetNfsSnapshotArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nameRegex: (() { final guardedValue = map['nameRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shareId: pulumi.Input.fromValue(map['shareId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nameRegex: pulumi.decodeOptionalInput(
+        map['nameRegex'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      shareId: pulumi.decodeInput(map['shareId'], pulumi.decodeString),
     );
   }
 }

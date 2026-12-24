@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for doHelloWorld.
 /// {@endtemplate}
 /// {@macro pulumi_index_do_hello_world_args_doc}
-class DoHelloWorldArgs {
-  final pulumi.Input<String> input;
-
-  /// Creates a new [DoHelloWorldArgs].
-  /// [input] Required.
-  const DoHelloWorldArgs({
-    required this.input,
-  });
-
+class const DoHelloWorldArgs({
+  required final pulumi.Input<String> input,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'input': input,
     };
   }
 
-  factory DoHelloWorldArgs.fromMap(Map<String, dynamic> map) {
-    return DoHelloWorldArgs(
-      input: pulumi.Input.fromValue(map['input'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      input: pulumi.decodeInput(map['input'], pulumi.decodeString),
     );
   }
 }

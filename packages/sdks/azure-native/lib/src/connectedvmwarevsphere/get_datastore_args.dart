@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatastore.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_datastore_args_doc}
-class GetDatastoreArgs {
+class const GetDatastoreArgs({
   /// Name of the datastore.
-  final pulumi.Input<String> datastoreName;
+  required final pulumi.Input<String> datastoreName,
+
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDatastoreArgs].
-  /// [datastoreName] Name of the datastore.
-  /// [resourceGroupName] The Resource Group Name.
-  const GetDatastoreArgs({
-    required this.datastoreName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datastoreName': datastoreName,
@@ -27,10 +20,16 @@ class GetDatastoreArgs {
     };
   }
 
-  factory GetDatastoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatastoreArgs(
-      datastoreName: pulumi.Input.fromValue(map['datastoreName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datastoreName: pulumi.decodeInput(
+        map['datastoreName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

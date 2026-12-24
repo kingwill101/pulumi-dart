@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_datastore_admin_v1_indexed_property_response.dart';
 import 'index_args.dart';
 
@@ -7,13 +8,18 @@ import 'index_args.dart';
 class Index extends pulumi.CustomResource {
   /// The index's ancestor mode. Must not be ANCESTOR_MODE_UNSPECIFIED.
   late final pulumi.Output<String> ancestor;
+
   /// The resource ID of the index.
   late final pulumi.Output<String> indexId;
+
   /// The entity kind to which this index applies.
   late final pulumi.Output<String> kind;
   late final pulumi.Output<String> project;
+
   /// An ordered sequence of property names and their index attributes. Requires: * A maximum of 100 properties.
-  late final pulumi.Output<List<GoogleDatastoreAdminV1IndexedPropertyResponse>> properties;
+  late final pulumi.Output<List<GoogleDatastoreAdminV1IndexedPropertyResponse>>
+  properties;
+
   /// The state of the index.
   late final pulumi.Output<String> state;
 
@@ -21,21 +27,31 @@ class Index extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Index]. {@macro pulumi_datastore_v1_index_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Index(
-    String name, {
-    IndexArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'google-native:datastore/v1:Index',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['project']).merge(options),
-        ) {
+  Index(String name, {IndexArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'google-native:datastore/v1:Index',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(
+          version: '0.32.0',
+          replaceOnChanges: ['project'],
+        ).merge(options),
+      ) {
     ancestor = registerOutput<String>('ancestor');
     indexId = registerOutput<String>('indexId');
     kind = registerOutput<String>('kind');
     project = registerOutput<String>('project');
-    properties = registerOutput<List<GoogleDatastoreAdminV1IndexedPropertyResponse>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleDatastoreAdminV1IndexedPropertyResponse>(guardedValue, (value) => GoogleDatastoreAdminV1IndexedPropertyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    properties =
+        registerOutput<List<GoogleDatastoreAdminV1IndexedPropertyResponse>>(
+          'properties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleDatastoreAdminV1IndexedPropertyResponse.fromMap,
+            ),
+          ),
+        );
     state = registerOutput<String>('state');
   }
 
@@ -52,7 +68,17 @@ class Index extends pulumi.CustomResource {
     indexId = registerOutput<String>('indexId');
     kind = registerOutput<String>('kind');
     project = registerOutput<String>('project');
-    properties = registerOutput<List<GoogleDatastoreAdminV1IndexedPropertyResponse>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleDatastoreAdminV1IndexedPropertyResponse>(guardedValue, (value) => GoogleDatastoreAdminV1IndexedPropertyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    properties =
+        registerOutput<List<GoogleDatastoreAdminV1IndexedPropertyResponse>>(
+          'properties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleDatastoreAdminV1IndexedPropertyResponse.fromMap,
+            ),
+          ),
+        );
     state = registerOutput<String>('state');
   }
 }

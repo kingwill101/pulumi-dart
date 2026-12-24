@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkPeering.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_network_peering_get_network_peering_args_doc}
-class GetNetworkPeeringArgs {
+class const GetNetworkPeeringArgs({
   /// Name of the peering.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The primary network of the peering.
-  final pulumi.Input<String> network;
-
-  /// Creates a new [GetNetworkPeeringArgs].
-  /// [name] Name of the peering.
-  /// [network] The primary network of the peering.
-  const GetNetworkPeeringArgs({
-    required this.name,
-    required this.network,
-  });
-
+  required final pulumi.Input<String> network,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'network': network,
-    };
+    return <String, dynamic>{'name': name, 'network': network};
   }
 
-  factory GetNetworkPeeringArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkPeeringArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      network: pulumi.Input.fromValue(map['network'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
     );
   }
 }

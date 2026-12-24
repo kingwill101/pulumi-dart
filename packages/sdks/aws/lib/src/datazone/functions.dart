@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_args.dart';
 import 'get_domain_result.dart';
 import 'get_environment_blueprint_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:datazone/getDomain:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:datazone/getDomain:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Data source for managing an AWS DataZone Environment Blueprint.
@@ -312,9 +315,11 @@ pulumi.Output<GetEnvironmentBlueprintResult> getEnvironmentBlueprintOutput(
   GetEnvironmentBlueprintArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:datazone/getEnvironmentBlueprint:getEnvironmentBlueprint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentBlueprintResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:datazone/getEnvironmentBlueprint:getEnvironmentBlueprint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentBlueprintResult.fromMap);
 }

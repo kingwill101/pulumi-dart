@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BrokerLogs {
+class const BrokerLogs({
   /// Whether to enable audit logging. Only possible for `engineType` of `ActiveMQ`. Logs user management actions via JMX or ActiveMQ Web Console. Defaults to `false`.
-  final pulumi.Input<bool?>? audit;
+  final pulumi.Input<bool?>? audit,
+
   /// Whether to enable general logging via CloudWatch. Defaults to `false`.
-  final pulumi.Input<bool?>? general;
-
-  /// Creates a new [BrokerLogs].
-  /// [audit] Whether to enable audit logging. Only possible for `engineType` of `ActiveMQ`. Logs user management actions via JMX or ActiveMQ Web Console. Defaults to `false`.
-  /// [general] Whether to enable general logging via CloudWatch. Defaults to `false`.
-  const BrokerLogs({
-    this.audit,
-    this.general,
-  });
-
+  final pulumi.Input<bool?>? general,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'audit': ?audit,
-      'general': ?general,
-    };
+    return <String, dynamic>{'audit': ?audit, 'general': ?general};
   }
 
-  factory BrokerLogs.fromMap(Map<String, dynamic> map) {
-    return BrokerLogs(
-      audit: (() { final guardedValue = map['audit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      general: (() { final guardedValue = map['general']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audit: pulumi.decodeOptionalInput(map['audit'], pulumi.decodeBool),
+      general: pulumi.decodeOptionalInput(map['general'], pulumi.decodeBool),
     );
   }
 }

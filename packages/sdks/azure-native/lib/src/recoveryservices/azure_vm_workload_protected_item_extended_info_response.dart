@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional information on Azure Workload for SQL specific backup item.
-class AzureVmWorkloadProtectedItemExtendedInfoResponse {
+class const AzureVmWorkloadProtectedItemExtendedInfoResponse({
   /// The latest backup copy available for this backup item in archive tier
-  final pulumi.Input<String?>? newestRecoveryPointInArchive;
+  final pulumi.Input<String?>? newestRecoveryPointInArchive,
+
   /// The oldest backup copy available for this backup item across all tiers.
-  final pulumi.Input<String?>? oldestRecoveryPoint;
+  final pulumi.Input<String?>? oldestRecoveryPoint,
+
   /// The oldest backup copy available for this backup item in archive tier
-  final pulumi.Input<String?>? oldestRecoveryPointInArchive;
+  final pulumi.Input<String?>? oldestRecoveryPointInArchive,
+
   /// The oldest backup copy available for this backup item in vault tier
-  final pulumi.Input<String?>? oldestRecoveryPointInVault;
+  final pulumi.Input<String?>? oldestRecoveryPointInVault,
+
   /// Indicates consistency of policy object and policy applied to this backup item.
-  final pulumi.Input<String?>? policyState;
+  final pulumi.Input<String?>? policyState,
+
   /// Indicates consistency of policy object and policy applied to this backup item.
-  final pulumi.Input<String?>? recoveryModel;
+  final pulumi.Input<String?>? recoveryModel,
+
   /// Number of backup copies available for this backup item.
-  final pulumi.Input<int?>? recoveryPointCount;
-
-  /// Creates a new [AzureVmWorkloadProtectedItemExtendedInfoResponse].
-  /// [newestRecoveryPointInArchive] The latest backup copy available for this backup item in archive tier
-  /// [oldestRecoveryPoint] The oldest backup copy available for this backup item across all tiers.
-  /// [oldestRecoveryPointInArchive] The oldest backup copy available for this backup item in archive tier
-  /// [oldestRecoveryPointInVault] The oldest backup copy available for this backup item in vault tier
-  /// [policyState] Indicates consistency of policy object and policy applied to this backup item.
-  /// [recoveryModel] Indicates consistency of policy object and policy applied to this backup item.
-  /// [recoveryPointCount] Number of backup copies available for this backup item.
-  const AzureVmWorkloadProtectedItemExtendedInfoResponse({
-    this.newestRecoveryPointInArchive,
-    this.oldestRecoveryPoint,
-    this.oldestRecoveryPointInArchive,
-    this.oldestRecoveryPointInVault,
-    this.policyState,
-    this.recoveryModel,
-    this.recoveryPointCount,
-  });
-
+  final pulumi.Input<int?>? recoveryPointCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'newestRecoveryPointInArchive': ?newestRecoveryPointInArchive,
@@ -49,15 +37,36 @@ class AzureVmWorkloadProtectedItemExtendedInfoResponse {
     };
   }
 
-  factory AzureVmWorkloadProtectedItemExtendedInfoResponse.fromMap(Map<String, dynamic> map) {
-    return AzureVmWorkloadProtectedItemExtendedInfoResponse(
-      newestRecoveryPointInArchive: (() { final guardedValue = map['newestRecoveryPointInArchive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPoint: (() { final guardedValue = map['oldestRecoveryPoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPointInArchive: (() { final guardedValue = map['oldestRecoveryPointInArchive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPointInVault: (() { final guardedValue = map['oldestRecoveryPointInVault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyState: (() { final guardedValue = map['policyState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryModel: (() { final guardedValue = map['recoveryModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryPointCount: (() { final guardedValue = map['recoveryPointCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      newestRecoveryPointInArchive: pulumi.decodeOptionalInput(
+        map['newestRecoveryPointInArchive'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPoint: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPoint'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPointInArchive: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPointInArchive'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPointInVault: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPointInVault'],
+        pulumi.decodeString,
+      ),
+      policyState: pulumi.decodeOptionalInput(
+        map['policyState'],
+        pulumi.decodeString,
+      ),
+      recoveryModel: pulumi.decodeOptionalInput(
+        map['recoveryModel'],
+        pulumi.decodeString,
+      ),
+      recoveryPointCount: pulumi.decodeOptionalInput(
+        map['recoveryPointCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

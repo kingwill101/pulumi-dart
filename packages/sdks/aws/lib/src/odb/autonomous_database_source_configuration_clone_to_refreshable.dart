@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutonomousDatabaseSourceConfigurationCloneToRefreshable {
+class const AutonomousDatabaseSourceConfigurationCloneToRefreshable({
   /// Automatic refresh frequency in seconds.
-  final pulumi.Input<int?>? autoRefreshFrequencyInSeconds;
+  final pulumi.Input<int?>? autoRefreshFrequencyInSeconds,
+
   /// Refresh lag in seconds.
-  final pulumi.Input<int?>? autoRefreshPointLagInSeconds;
+  final pulumi.Input<int?>? autoRefreshPointLagInSeconds,
+
   /// Clone type.
-  final pulumi.Input<String?>? cloneType;
+  final pulumi.Input<String?>? cloneType,
+
   /// Clone open mode.
-  final pulumi.Input<String?>? openMode;
+  final pulumi.Input<String?>? openMode,
+
   /// Refresh mode.
-  final pulumi.Input<String?>? refreshableMode;
+  final pulumi.Input<String?>? refreshableMode,
+
   /// ID of the source Autonomous Database.
-  final pulumi.Input<String> sourceAutonomousDatabaseId;
+  required final pulumi.Input<String> sourceAutonomousDatabaseId,
+
   /// RFC3339 automatic refresh start timestamp.
-  final pulumi.Input<String?>? timeOfAutoRefreshStart;
-
-  /// Creates a new [AutonomousDatabaseSourceConfigurationCloneToRefreshable].
-  /// [autoRefreshFrequencyInSeconds] Automatic refresh frequency in seconds.
-  /// [autoRefreshPointLagInSeconds] Refresh lag in seconds.
-  /// [cloneType] Clone type.
-  /// [openMode] Clone open mode.
-  /// [refreshableMode] Refresh mode.
-  /// [sourceAutonomousDatabaseId] ID of the source Autonomous Database.
-  /// [timeOfAutoRefreshStart] RFC3339 automatic refresh start timestamp.
-  const AutonomousDatabaseSourceConfigurationCloneToRefreshable({
-    this.autoRefreshFrequencyInSeconds,
-    this.autoRefreshPointLagInSeconds,
-    this.cloneType,
-    this.openMode,
-    this.refreshableMode,
-    required this.sourceAutonomousDatabaseId,
-    this.timeOfAutoRefreshStart,
-  });
-
+  final pulumi.Input<String?>? timeOfAutoRefreshStart,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRefreshFrequencyInSeconds': ?autoRefreshFrequencyInSeconds,
@@ -48,15 +36,36 @@ class AutonomousDatabaseSourceConfigurationCloneToRefreshable {
     };
   }
 
-  factory AutonomousDatabaseSourceConfigurationCloneToRefreshable.fromMap(Map<String, dynamic> map) {
-    return AutonomousDatabaseSourceConfigurationCloneToRefreshable(
-      autoRefreshFrequencyInSeconds: (() { final guardedValue = map['autoRefreshFrequencyInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      autoRefreshPointLagInSeconds: (() { final guardedValue = map['autoRefreshPointLagInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      cloneType: (() { final guardedValue = map['cloneType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openMode: (() { final guardedValue = map['openMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshableMode: (() { final guardedValue = map['refreshableMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceAutonomousDatabaseId: pulumi.Input.fromValue(map['sourceAutonomousDatabaseId'] as String),
-      timeOfAutoRefreshStart: (() { final guardedValue = map['timeOfAutoRefreshStart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRefreshFrequencyInSeconds: pulumi.decodeOptionalInput(
+        map['autoRefreshFrequencyInSeconds'],
+        pulumi.decodeInt,
+      ),
+      autoRefreshPointLagInSeconds: pulumi.decodeOptionalInput(
+        map['autoRefreshPointLagInSeconds'],
+        pulumi.decodeInt,
+      ),
+      cloneType: pulumi.decodeOptionalInput(
+        map['cloneType'],
+        pulumi.decodeString,
+      ),
+      openMode: pulumi.decodeOptionalInput(
+        map['openMode'],
+        pulumi.decodeString,
+      ),
+      refreshableMode: pulumi.decodeOptionalInput(
+        map['refreshableMode'],
+        pulumi.decodeString,
+      ),
+      sourceAutonomousDatabaseId: pulumi.decodeInput(
+        map['sourceAutonomousDatabaseId'],
+        pulumi.decodeString,
+      ),
+      timeOfAutoRefreshStart: pulumi.decodeOptionalInput(
+        map['timeOfAutoRefreshStart'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

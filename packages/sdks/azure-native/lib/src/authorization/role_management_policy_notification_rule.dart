@@ -1,48 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_management_policy_rule_target.dart';
 
 /// The role management policy notification rule.
-class RoleManagementPolicyNotificationRule {
+class const RoleManagementPolicyNotificationRule({
   /// The id of the rule.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Determines if the notification will be sent to the recipient type specified in the policy rule.
-  final pulumi.Input<bool?>? isDefaultRecipientsEnabled;
+  final pulumi.Input<bool?>? isDefaultRecipientsEnabled,
+
   /// The notification level.
-  final pulumi.Input<dynamic>? notificationLevel;
+  final pulumi.Input<dynamic>? notificationLevel,
+
   /// The list of notification recipients.
-  final pulumi.Input<List<String>?>? notificationRecipients;
+  final pulumi.Input<List<String>?>? notificationRecipients,
+
   /// The type of notification.
-  final pulumi.Input<dynamic>? notificationType;
+  final pulumi.Input<dynamic>? notificationType,
+
   /// The recipient type.
-  final pulumi.Input<dynamic>? recipientType;
+  final pulumi.Input<dynamic>? recipientType,
+
   /// The type of rule
   /// Expected value is 'RoleManagementPolicyNotificationRule'.
-  final pulumi.Input<String> ruleType;
+  required final pulumi.Input<String> ruleType,
+
   /// The target of the current rule.
-  final pulumi.Input<RoleManagementPolicyRuleTarget?>? target;
-
-  /// Creates a new [RoleManagementPolicyNotificationRule].
-  /// [id] The id of the rule.
-  /// [isDefaultRecipientsEnabled] Determines if the notification will be sent to the recipient type specified in the policy rule.
-  /// [notificationLevel] The notification level.
-  /// [notificationRecipients] The list of notification recipients.
-  /// [notificationType] The type of notification.
-  /// [recipientType] The recipient type.
-  /// [ruleType] The type of rule
-  /// [target] The target of the current rule.
-  const RoleManagementPolicyNotificationRule({
-    this.id,
-    this.isDefaultRecipientsEnabled,
-    this.notificationLevel,
-    this.notificationRecipients,
-    this.notificationType,
-    this.recipientType,
-    required this.ruleType,
-    this.target,
-  });
-
+  final pulumi.Input<RoleManagementPolicyRuleTarget?>? target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -52,20 +40,42 @@ class RoleManagementPolicyNotificationRule {
       'notificationType': ?notificationType,
       'recipientType': ?recipientType,
       'ruleType': ruleType,
-      'target': ?pulumi.Input.mapOptionalInputValue<RoleManagementPolicyRuleTarget, Map<String, dynamic>>(target, (value) => value.toMap()),
+      'target':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoleManagementPolicyRuleTarget,
+            Map<String, dynamic>
+          >(target, (value) => value.toMap()),
     };
   }
 
-  factory RoleManagementPolicyNotificationRule.fromMap(Map<String, dynamic> map) {
-    return RoleManagementPolicyNotificationRule(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefaultRecipientsEnabled: (() { final guardedValue = map['isDefaultRecipientsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notificationLevel: (() { final guardedValue = map['notificationLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      notificationRecipients: (() { final guardedValue = map['notificationRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notificationType: (() { final guardedValue = map['notificationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      recipientType: (() { final guardedValue = map['recipientType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ruleType: pulumi.Input.fromValue(map['ruleType'] as String),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoleManagementPolicyRuleTarget.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      isDefaultRecipientsEnabled: pulumi.decodeOptionalInput(
+        map['isDefaultRecipientsEnabled'],
+        pulumi.decodeBool,
+      ),
+      notificationLevel: pulumi.decodeOptionalInput(
+        map['notificationLevel'],
+        (value) => value,
+      ),
+      notificationRecipients: pulumi.decodeOptionalInput(
+        map['notificationRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notificationType: pulumi.decodeOptionalInput(
+        map['notificationType'],
+        (value) => value,
+      ),
+      recipientType: pulumi.decodeOptionalInput(
+        map['recipientType'],
+        (value) => value,
+      ),
+      ruleType: pulumi.decodeInput(map['ruleType'], pulumi.decodeString),
+      target: pulumi.decodeOptionalObjectInput(
+        map['target'],
+        RoleManagementPolicyRuleTarget.fromMap,
+      ),
     );
   }
 }

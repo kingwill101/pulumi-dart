@@ -6,28 +6,40 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ElasticBackupPropertiesResponse {
   /// Type of backup Manual or Scheduled
   final pulumi.Input<String> backupType;
+
   /// The completion date of the backup
   final pulumi.Input<String> completionDate;
+
   /// The creation date of the backup
   final pulumi.Input<String> creationDate;
+
   /// ResourceId used to identify the elastic backup policy
   final pulumi.Input<String> elasticBackupPolicyResourceId;
+
   /// ResourceId used to identify the elastic snapshot resource. This is required when an existing snapshot needs to be used for creating a manual backup
   final pulumi.Input<String?>? elasticSnapshotResourceId;
+
   /// ResourceId used to identify the Elastic Volume
   final pulumi.Input<String> elasticVolumeResourceId;
+
   /// Failure reason
   final pulumi.Input<String> failureReason;
+
   /// Label for backup
   final pulumi.Input<String?>? label;
+
   /// Azure lifecycle management.
   final pulumi.Input<String> provisioningState;
+
   /// Size of backup in bytes
   final pulumi.Input<double> size;
+
   /// The snapshot creation date of the backup
   final pulumi.Input<String> snapshotCreationDate;
+
   /// Manual backup using an already existing snapshot. This will always be CreateNewSnapshot for scheduled backups and UseExistingSnapshot/CreateNewSnapshot for manual backups
   final pulumi.Input<String?>? snapshotUsage;
+
   /// Specifies if the backup is for a large volume.
   final pulumi.Input<String> volumeSize;
 
@@ -45,7 +57,7 @@ class ElasticBackupPropertiesResponse {
   /// [snapshotCreationDate] The snapshot creation date of the backup
   /// [snapshotUsage] Manual backup using an already existing snapshot. This will always be CreateNewSnapshot for scheduled backups and UseExistingSnapshot/CreateNewSnapshot for manual backups
   /// [volumeSize] Specifies if the backup is for a large volume.
-  ElasticBackupPropertiesResponse({
+  new({
     required this.backupType,
     required this.completionDate,
     required this.creationDate,
@@ -59,7 +71,8 @@ class ElasticBackupPropertiesResponse {
     required this.snapshotCreationDate,
     pulumi.Input<String?>? snapshotUsage,
     required this.volumeSize,
-  }) : snapshotUsage = snapshotUsage ?? pulumi.Input.fromValue('CreateNewSnapshot');
+  }) : snapshotUsage =
+           snapshotUsage ?? pulumi.Input.fromValue('CreateNewSnapshot');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -79,21 +92,48 @@ class ElasticBackupPropertiesResponse {
     };
   }
 
-  factory ElasticBackupPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticBackupPropertiesResponse(
-      backupType: pulumi.Input.fromValue(map['backupType'] as String),
-      completionDate: pulumi.Input.fromValue(map['completionDate'] as String),
-      creationDate: pulumi.Input.fromValue(map['creationDate'] as String),
-      elasticBackupPolicyResourceId: pulumi.Input.fromValue(map['elasticBackupPolicyResourceId'] as String),
-      elasticSnapshotResourceId: (() { final guardedValue = map['elasticSnapshotResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      elasticVolumeResourceId: pulumi.Input.fromValue(map['elasticVolumeResourceId'] as String),
-      failureReason: pulumi.Input.fromValue(map['failureReason'] as String),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      size: pulumi.Input.fromValue((map['size'] as num).toDouble()),
-      snapshotCreationDate: pulumi.Input.fromValue(map['snapshotCreationDate'] as String),
-      snapshotUsage: (() { final guardedValue = map['snapshotUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeSize: pulumi.Input.fromValue(map['volumeSize'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupType: pulumi.decodeInput(map['backupType'], pulumi.decodeString),
+      completionDate: pulumi.decodeInput(
+        map['completionDate'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeInput(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      elasticBackupPolicyResourceId: pulumi.decodeInput(
+        map['elasticBackupPolicyResourceId'],
+        pulumi.decodeString,
+      ),
+      elasticSnapshotResourceId: pulumi.decodeOptionalInput(
+        map['elasticSnapshotResourceId'],
+        pulumi.decodeString,
+      ),
+      elasticVolumeResourceId: pulumi.decodeInput(
+        map['elasticVolumeResourceId'],
+        pulumi.decodeString,
+      ),
+      failureReason: pulumi.decodeInput(
+        map['failureReason'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeNumber),
+      snapshotCreationDate: pulumi.decodeInput(
+        map['snapshotCreationDate'],
+        pulumi.decodeString,
+      ),
+      snapshotUsage: pulumi.decodeOptionalInput(
+        map['snapshotUsage'],
+        pulumi.decodeString,
+      ),
+      volumeSize: pulumi.decodeInput(map['volumeSize'], pulumi.decodeString),
     );
   }
 }

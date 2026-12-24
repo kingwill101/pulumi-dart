@@ -2,13 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OrganizationSecurityPolicyRuleMatchConfigLayer4Config {
+class const OrganizationSecurityPolicyRuleMatchConfigLayer4Config({
   /// The IP protocol to which this rule applies. The protocol
   /// type is required when creating a firewall rule.
   /// This value can either be one of the following well
   /// known protocol strings (tcp, udp, icmp, esp, ah, ipip, sctp),
   /// or the IP protocol number.
-  final pulumi.Input<String> ipProtocol;
+  required final pulumi.Input<String> ipProtocol,
+
   /// An optional list of ports to which this rule applies. This field
   /// is only applicable for UDP or TCP protocol. Each entry must be
   /// either an integer or a range. If not specified, this rule
@@ -16,27 +17,19 @@ class OrganizationSecurityPolicyRuleMatchConfigLayer4Config {
   ///
   /// Example inputs include: ["22"], ["80","443"], and
   /// ["12345-12349"].
-  final pulumi.Input<List<String>?>? ports;
-
-  /// Creates a new [OrganizationSecurityPolicyRuleMatchConfigLayer4Config].
-  /// [ipProtocol] The IP protocol to which this rule applies. The protocol
-  /// [ports] An optional list of ports to which this rule applies. This field
-  const OrganizationSecurityPolicyRuleMatchConfigLayer4Config({
-    required this.ipProtocol,
-    this.ports,
-  });
-
+  final pulumi.Input<List<String>?>? ports,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipProtocol': ipProtocol,
-      'ports': ?ports,
-    };
+    return <String, dynamic>{'ipProtocol': ipProtocol, 'ports': ?ports};
   }
 
-  factory OrganizationSecurityPolicyRuleMatchConfigLayer4Config.fromMap(Map<String, dynamic> map) {
-    return OrganizationSecurityPolicyRuleMatchConfigLayer4Config(
-      ipProtocol: pulumi.Input.fromValue(map['ipProtocol'] as String),
-      ports: (() { final guardedValue = map['ports']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipProtocol: pulumi.decodeInput(map['ipProtocol'], pulumi.decodeString),
+      ports: pulumi.decodeOptionalInput(
+        map['ports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

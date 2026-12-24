@@ -1,28 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'relationship_note_type.dart';
 
 /// RelationshipNote represents an SPDX Relationship section: https://spdx.github.io/spdx-spec/7-relationships-between-SPDX-elements/
-class RelationshipNote {
+class const RelationshipNote({
   /// The type of relationship between the source and target SPDX elements
-  final pulumi.Input<RelationshipNoteType?>? type;
-
-  /// Creates a new [RelationshipNote].
-  /// [type] The type of relationship between the source and target SPDX elements
-  const RelationshipNote({
-    this.type,
-  });
-
+  final pulumi.Input<RelationshipNoteType?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': ?pulumi.Input.mapOptionalInputValue<RelationshipNoteType, String>(type, (value) => value.wireValue),
+      'type': ?pulumi.Input.mapOptionalInputValue<RelationshipNoteType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory RelationshipNote.fromMap(Map<String, dynamic> map) {
-    return RelationshipNote(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RelationshipNoteType.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumOptionalInput(
+        map['type'],
+        RelationshipNoteType.fromValue,
+      ),
     );
   }
 }

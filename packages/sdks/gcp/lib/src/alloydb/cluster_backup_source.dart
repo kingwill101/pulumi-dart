@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterBackupSource {
+class const ClusterBackupSource({
   /// The name of the backup resource.
-  final pulumi.Input<String?>? backupName;
-
-  /// Creates a new [ClusterBackupSource].
-  /// [backupName] The name of the backup resource.
-  const ClusterBackupSource({
-    this.backupName,
-  });
-
+  final pulumi.Input<String?>? backupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'backupName': ?backupName,
-    };
+    return <String, dynamic>{'backupName': ?backupName};
   }
 
-  factory ClusterBackupSource.fromMap(Map<String, dynamic> map) {
-    return ClusterBackupSource(
-      backupName: (() { final guardedValue = map['backupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupName: pulumi.decodeOptionalInput(
+        map['backupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

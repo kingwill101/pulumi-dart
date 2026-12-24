@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesEncode {
+class const DashboardChartDashboardChartVisualizationSeriesEncode({
   /// (Optional)
-  final pulumi.Input<String?>? itemName;
-  /// (Optional)
-  final pulumi.Input<String?>? value;
-  /// (Optional)
-  final pulumi.Input<String?>? x;
-  /// (Optional)
-  final pulumi.Input<String?>? y;
+  final pulumi.Input<String?>? itemName,
 
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesEncode].
-  /// [itemName] (Optional)
-  /// [value] (Optional)
-  /// [x] (Optional)
-  /// [y] (Optional)
-  const DashboardChartDashboardChartVisualizationSeriesEncode({
-    this.itemName,
-    this.value,
-    this.x,
-    this.y,
-  });
+  /// (Optional)
+  final pulumi.Input<String?>? value,
 
+  /// (Optional)
+  final pulumi.Input<String?>? x,
+
+  /// (Optional)
+  final pulumi.Input<String?>? y,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'itemName': ?itemName,
@@ -33,12 +24,15 @@ class DashboardChartDashboardChartVisualizationSeriesEncode {
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesEncode.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesEncode(
-      itemName: (() { final guardedValue = map['itemName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      x: (() { final guardedValue = map['x']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      y: (() { final guardedValue = map['y']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      itemName: pulumi.decodeOptionalInput(
+        map['itemName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      x: pulumi.decodeOptionalInput(map['x'], pulumi.decodeString),
+      y: pulumi.decodeOptionalInput(map['y'], pulumi.decodeString),
     );
   }
 }

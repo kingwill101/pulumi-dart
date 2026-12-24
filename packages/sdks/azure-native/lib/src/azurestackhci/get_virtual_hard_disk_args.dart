@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualHardDisk.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_virtual_hard_disk_args_doc}
-class GetVirtualHardDiskArgs {
+class const GetVirtualHardDiskArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the virtual hard disk
-  final pulumi.Input<String> virtualHardDiskName;
-
-  /// Creates a new [GetVirtualHardDiskArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualHardDiskName] Name of the virtual hard disk
-  const GetVirtualHardDiskArgs({
-    required this.resourceGroupName,
-    required this.virtualHardDiskName,
-  });
-
+  required final pulumi.Input<String> virtualHardDiskName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualHardDiskArgs {
     };
   }
 
-  factory GetVirtualHardDiskArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualHardDiskArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualHardDiskName: pulumi.Input.fromValue(map['virtualHardDiskName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualHardDiskName: pulumi.decodeInput(
+        map['virtualHardDiskName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

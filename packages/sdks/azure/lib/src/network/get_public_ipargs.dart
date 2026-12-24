@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublicIP.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_public_ip_get_public_ipargs_doc}
-class GetPublicIPArgs {
+class const GetPublicIPArgs({
   /// Specifies the name of the public IP address.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPublicIPArgs].
-  /// [name] Specifies the name of the public IP address.
-  /// [resourceGroupName] Specifies the name of the resource group.
-  const GetPublicIPArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetPublicIPArgs {
     };
   }
 
-  factory GetPublicIPArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublicIPArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

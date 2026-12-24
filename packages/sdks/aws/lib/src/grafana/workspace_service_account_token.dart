@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_service_account_token_args.dart';
 import 'workspace_service_account_token_state.dart';
 
@@ -184,20 +185,28 @@ import 'workspace_service_account_token_state.dart';
 class WorkspaceServiceAccountToken extends pulumi.CustomResource {
   /// When the service account token was created.
   late final pulumi.Output<String> createdAt;
+
   /// When the service account token will expire.
   late final pulumi.Output<String> expiresAt;
+
   /// Key for the service account token. Used when making calls to the Grafana HTTP APIs to authenticate and authorize the requests.
   late final pulumi.Output<String> key;
+
   /// Name for the token to create. The name must be unique within the workspace.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Sets how long the token will be valid, in seconds. You can set the time up to 30 days in the future.
   late final pulumi.Output<int> secondsToLive;
+
   /// ID of the service account for which to create a token.
   late final pulumi.Output<String> serviceAccountId;
+
   /// Identifier of the service account token in the given Grafana workspace.
   late final pulumi.Output<String> serviceAccountTokenId;
+
   /// Grafana workspace with which the service account token is associated.
   late final pulumi.Output<String> workspaceId;
 
@@ -210,12 +219,12 @@ class WorkspaceServiceAccountToken extends pulumi.CustomResource {
     WorkspaceServiceAccountTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceServiceAccountToken:WorkspaceServiceAccountToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['key'],
-        ) {
+         'aws:grafana/workspaceServiceAccountToken:WorkspaceServiceAccountToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['key'],
+       ) {
     createdAt = registerOutput<String>('createdAt');
     expiresAt = registerOutput<String>('expiresAt');
     key = registerOutput<String>('key', isSecret: true);
@@ -246,11 +255,11 @@ class WorkspaceServiceAccountToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceServiceAccountToken:WorkspaceServiceAccountToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:grafana/workspaceServiceAccountToken:WorkspaceServiceAccountToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     expiresAt = registerOutput<String>('expiresAt');
     key = registerOutput<String>('key', isSecret: true);
@@ -269,13 +278,13 @@ class WorkspaceServiceAccountToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['key'],
+        additionalSecretOutputs: const ['key'],
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
     expiresAt = registerOutput<String>('expiresAt');
     key = registerOutput<String>('key', isSecret: true);
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     secondsToLive = registerOutput<int>('secondsToLive');
     serviceAccountId = registerOutput<String>('serviceAccountId');

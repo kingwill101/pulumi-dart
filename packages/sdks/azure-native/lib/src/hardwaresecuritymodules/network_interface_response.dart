@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The network interface definition.
-class NetworkInterfaceResponse {
+class const NetworkInterfaceResponse({
   /// Private Ip address of the interface
-  final pulumi.Input<String?>? privateIpAddress;
+  final pulumi.Input<String?>? privateIpAddress,
+
   /// The Azure resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/...
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [NetworkInterfaceResponse].
-  /// [privateIpAddress] Private Ip address of the interface
-  /// [resourceId] The Azure resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/...
-  const NetworkInterfaceResponse({
-    this.privateIpAddress,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateIpAddress': ?privateIpAddress,
@@ -24,10 +17,13 @@ class NetworkInterfaceResponse {
     };
   }
 
-  factory NetworkInterfaceResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceResponse(
-      privateIpAddress: (() { final guardedValue = map['privateIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateIpAddress: pulumi.decodeOptionalInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWebAppHybridConnectionKeysSlot.
-class ListWebAppHybridConnectionKeysSlotResult {
+class const ListWebAppHybridConnectionKeysSlotResult({
   /// Resource Id.
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// Resource Name.
-  final String? name;
+  final String? name,
+
   /// The name of the send key.
-  final String? sendKeyName;
+  final String? sendKeyName,
+
   /// The value of the send key.
-  final String? sendKeyValue;
+  final String? sendKeyValue,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [ListWebAppHybridConnectionKeysSlotResult].
-  /// [id] Resource Id.
-  /// [kind] Kind of resource.
-  /// [name] Resource Name.
-  /// [sendKeyName] The name of the send key.
-  /// [sendKeyValue] The value of the send key.
-  /// [type] Resource type.
-  const ListWebAppHybridConnectionKeysSlotResult({
-    this.id,
-    this.kind,
-    this.name,
-    this.sendKeyName,
-    this.sendKeyValue,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -43,14 +33,20 @@ class ListWebAppHybridConnectionKeysSlotResult {
     };
   }
 
-  factory ListWebAppHybridConnectionKeysSlotResult.fromMap(Map<String, dynamic> map) {
-    return ListWebAppHybridConnectionKeysSlotResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sendKeyName: (() { final guardedValue = map['sendKeyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sendKeyValue: (() { final guardedValue = map['sendKeyValue']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sendKeyName: pulumi.decodeOptional(
+        map['sendKeyName'],
+        pulumi.decodeString,
+      ),
+      sendKeyValue: pulumi.decodeOptional(
+        map['sendKeyValue'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Mode of operation for binauthz policy evaluation.
-enum BinaryAuthorizationConfigEvaluationModeGkehubV1alpha implements pulumi.PulumiEnum<String> {
+enum BinaryAuthorizationConfigEvaluationModeGkehubV1alpha(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   evaluationModeUnspecified("EVALUATION_MODE_UNSPECIFIED"),
   disabled("DISABLED"),
   policyBindings("POLICY_BINDINGS");
 
-  const BinaryAuthorizationConfigEvaluationModeGkehubV1alpha(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BinaryAuthorizationConfigEvaluationModeGkehubV1alpha fromValue(String value) {
-    for (final item in BinaryAuthorizationConfigEvaluationModeGkehubV1alpha.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BinaryAuthorizationConfigEvaluationModeGkehubV1alpha value: $value');
-  }
+  static BinaryAuthorizationConfigEvaluationModeGkehubV1alpha fromValue(
+    String value,
+  ) => switch (value) {
+    "EVALUATION_MODE_UNSPECIFIED" => .evaluationModeUnspecified,
+    "DISABLED" => .disabled,
+    "POLICY_BINDINGS" => .policyBindings,
+    _ => throw ArgumentError(
+      'Unknown BinaryAuthorizationConfigEvaluationModeGkehubV1alpha value: $value',
+    ),
+  };
 }

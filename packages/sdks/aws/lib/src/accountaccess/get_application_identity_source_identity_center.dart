@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationIdentitySourceIdentityCenter {
+class const GetApplicationIdentitySourceIdentityCenter({
   /// ARN of the IAM Identity Center application for this account access manager application.
-  final pulumi.Input<String> applicationArn;
+  required final pulumi.Input<String> applicationArn,
+
   /// ARN of the IAM Identity Center instance.
-  final pulumi.Input<String> instanceArn;
-
-  /// Creates a new [GetApplicationIdentitySourceIdentityCenter].
-  /// [applicationArn] ARN of the IAM Identity Center application for this account access manager application.
-  /// [instanceArn] ARN of the IAM Identity Center instance.
-  const GetApplicationIdentitySourceIdentityCenter({
-    required this.applicationArn,
-    required this.instanceArn,
-  });
-
+  required final pulumi.Input<String> instanceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationArn': applicationArn,
@@ -23,10 +16,13 @@ class GetApplicationIdentitySourceIdentityCenter {
     };
   }
 
-  factory GetApplicationIdentitySourceIdentityCenter.fromMap(Map<String, dynamic> map) {
-    return GetApplicationIdentitySourceIdentityCenter(
-      applicationArn: pulumi.Input.fromValue(map['applicationArn'] as String),
-      instanceArn: pulumi.Input.fromValue(map['instanceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationArn: pulumi.decodeInput(
+        map['applicationArn'],
+        pulumi.decodeString,
+      ),
+      instanceArn: pulumi.decodeInput(map['instanceArn'], pulumi.decodeString),
     );
   }
 }

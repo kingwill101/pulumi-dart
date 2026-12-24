@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listFleetCredentials.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_list_fleet_credentials_args_doc}
-class ListFleetCredentialsArgs {
+class const ListFleetCredentialsArgs({
   /// The name of the Fleet resource.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListFleetCredentialsArgs].
-  /// [fleetName] The name of the Fleet resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListFleetCredentialsArgs({
-    required this.fleetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetName': fleetName,
@@ -27,10 +20,13 @@ class ListFleetCredentialsArgs {
     };
   }
 
-  factory ListFleetCredentialsArgs.fromMap(Map<String, dynamic> map) {
-    return ListFleetCredentialsArgs(
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

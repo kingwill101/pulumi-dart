@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiskAccess.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_disk_access_args_doc}
-class GetDiskAccessArgs {
+class const GetDiskAccessArgs({
   /// The name of the disk access resource that is being created. The name can't be changed after the disk encryption set is created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  final pulumi.Input<String> diskAccessName;
+  required final pulumi.Input<String> diskAccessName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiskAccessArgs].
-  /// [diskAccessName] The name of the disk access resource that is being created. The name can't be changed after the disk encryption set is created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiskAccessArgs({
-    required this.diskAccessName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskAccessName': diskAccessName,
@@ -27,10 +20,16 @@ class GetDiskAccessArgs {
     };
   }
 
-  factory GetDiskAccessArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskAccessArgs(
-      diskAccessName: pulumi.Input.fromValue(map['diskAccessName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskAccessName: pulumi.decodeInput(
+        map['diskAccessName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

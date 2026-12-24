@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_report_definition_args.dart';
 import 'get_report_definition_result.dart';
 
@@ -128,9 +129,11 @@ pulumi.Output<GetReportDefinitionResult> getReportDefinitionOutput(
   GetReportDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cur/getReportDefinition:getReportDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cur/getReportDefinition:getReportDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportDefinitionResult.fromMap);
 }

@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Fixed input data definition.
-class FixedInputData {
+class const FixedInputData({
   /// Mapping of column names to special uses.
-  final pulumi.Input<Map<String, String>?>? columns;
+  final pulumi.Input<Map<String, String>?>? columns,
+
   /// The context metadata of the data source.
-  final pulumi.Input<String?>? dataContext;
+  final pulumi.Input<String?>? dataContext,
+
   /// Monitoring input data type enum.
   /// Expected value is 'Fixed'.
-  final pulumi.Input<String> inputDataType;
+  required final pulumi.Input<String> inputDataType,
+
   /// [Required] Specifies the type of job.
-  final pulumi.Input<dynamic> jobInputType;
+  required final pulumi.Input<dynamic> jobInputType,
+
   /// [Required] Input Asset URI.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [FixedInputData].
-  /// [columns] Mapping of column names to special uses.
-  /// [dataContext] The context metadata of the data source.
-  /// [inputDataType] Monitoring input data type enum.
-  /// [jobInputType] [Required] Specifies the type of job.
-  /// [uri] [Required] Input Asset URI.
-  const FixedInputData({
-    this.columns,
-    this.dataContext,
-    required this.inputDataType,
-    required this.jobInputType,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': ?columns,
@@ -40,13 +30,22 @@ class FixedInputData {
     };
   }
 
-  factory FixedInputData.fromMap(Map<String, dynamic> map) {
-    return FixedInputData(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      dataContext: (() { final guardedValue = map['dataContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputDataType: pulumi.Input.fromValue(map['inputDataType'] as String),
-      jobInputType: pulumi.Input.fromValue(map['jobInputType']),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      dataContext: pulumi.decodeOptionalInput(
+        map['dataContext'],
+        pulumi.decodeString,
+      ),
+      inputDataType: pulumi.decodeInput(
+        map['inputDataType'],
+        pulumi.decodeString,
+      ),
+      jobInputType: pulumi.decodeInput(map['jobInputType'], (value) => value),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

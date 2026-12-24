@@ -1,42 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_tap.dart';
 
 /// {@template pulumi_network_network_interface_tap_configuration_args_doc}
 /// The set of arguments for NetworkInterfaceTapConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_interface_tap_configuration_args_doc}
-class NetworkInterfaceTapConfigurationArgs {
+class const NetworkInterfaceTapConfigurationArgs({
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the network interface.
-  final pulumi.Input<String> networkInterfaceName;
+  required final pulumi.Input<String> networkInterfaceName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the tap configuration.
-  final pulumi.Input<String?>? tapConfigurationName;
+  final pulumi.Input<String?>? tapConfigurationName,
+
   /// The reference to the Virtual Network Tap resource.
-  final pulumi.Input<VirtualNetworkTap?>? virtualNetworkTap;
-
-  /// Creates a new [NetworkInterfaceTapConfigurationArgs].
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [networkInterfaceName] The name of the network interface.
-  /// [resourceGroupName] The name of the resource group.
-  /// [tapConfigurationName] The name of the tap configuration.
-  /// [virtualNetworkTap] The reference to the Virtual Network Tap resource.
-  const NetworkInterfaceTapConfigurationArgs({
-    this.id,
-    this.name,
-    required this.networkInterfaceName,
-    required this.resourceGroupName,
-    this.tapConfigurationName,
-    this.virtualNetworkTap,
-  });
-
+  final pulumi.Input<VirtualNetworkTap?>? virtualNetworkTap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -44,18 +34,34 @@ class NetworkInterfaceTapConfigurationArgs {
       'networkInterfaceName': networkInterfaceName,
       'resourceGroupName': resourceGroupName,
       'tapConfigurationName': ?tapConfigurationName,
-      'virtualNetworkTap': ?pulumi.Input.mapOptionalInputValue<VirtualNetworkTap, Map<String, dynamic>>(virtualNetworkTap, (value) => value.toMap()),
+      'virtualNetworkTap':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualNetworkTap,
+            Map<String, dynamic>
+          >(virtualNetworkTap, (value) => value.toMap()),
     };
   }
 
-  factory NetworkInterfaceTapConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceTapConfigurationArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkInterfaceName: pulumi.Input.fromValue(map['networkInterfaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tapConfigurationName: (() { final guardedValue = map['tapConfigurationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkTap: (() { final guardedValue = map['virtualNetworkTap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualNetworkTap.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkInterfaceName: pulumi.decodeInput(
+        map['networkInterfaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tapConfigurationName: pulumi.decodeOptionalInput(
+        map['tapConfigurationName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkTap: pulumi.decodeOptionalObjectInput(
+        map['virtualNetworkTap'],
+        VirtualNetworkTap.fromMap,
+      ),
     );
   }
 }

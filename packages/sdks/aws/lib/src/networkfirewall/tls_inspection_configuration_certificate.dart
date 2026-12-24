@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TlsInspectionConfigurationCertificate {
+class const TlsInspectionConfigurationCertificate({
   /// ARN of the certificate.
-  final pulumi.Input<String> certificateArn;
+  required final pulumi.Input<String> certificateArn,
+
   /// Serial number of the certificate.
-  final pulumi.Input<String> certificateSerial;
+  required final pulumi.Input<String> certificateSerial,
+
   /// Status of the certificate.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Details about the certificate status, including information about certificate errors.
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [TlsInspectionConfigurationCertificate].
-  /// [certificateArn] ARN of the certificate.
-  /// [certificateSerial] Serial number of the certificate.
-  /// [status] Status of the certificate.
-  /// [statusMessage] Details about the certificate status, including information about certificate errors.
-  const TlsInspectionConfigurationCertificate({
-    required this.certificateArn,
-    required this.certificateSerial,
-    required this.status,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateArn': certificateArn,
@@ -33,12 +24,21 @@ class TlsInspectionConfigurationCertificate {
     };
   }
 
-  factory TlsInspectionConfigurationCertificate.fromMap(Map<String, dynamic> map) {
-    return TlsInspectionConfigurationCertificate(
-      certificateArn: pulumi.Input.fromValue(map['certificateArn'] as String),
-      certificateSerial: pulumi.Input.fromValue(map['certificateSerial'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      certificateSerial: pulumi.decodeInput(
+        map['certificateSerial'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ConfigurationGroupValue.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_configuration_group_value_args_doc}
-class ConfigurationGroupValueArgs {
+class const ConfigurationGroupValueArgs({
   /// The name of the configuration group value.
-  final pulumi.Input<String?>? configurationGroupValueName;
+  final pulumi.Input<String?>? configurationGroupValueName,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Hybrid configuration group value properties.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ConfigurationGroupValueArgs].
-  /// [configurationGroupValueName] The name of the configuration group value.
-  /// [location] The geo-location where the resource lives
-  /// [properties] Hybrid configuration group value properties.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const ConfigurationGroupValueArgs({
-    this.configurationGroupValueName,
-    this.location,
-    this.properties,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupValueName': ?configurationGroupValueName,
@@ -42,13 +32,28 @@ class ConfigurationGroupValueArgs {
     };
   }
 
-  factory ConfigurationGroupValueArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigurationGroupValueArgs(
-      configurationGroupValueName: (() { final guardedValue = map['configurationGroupValueName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationGroupValueName: pulumi.decodeOptionalInput(
+        map['configurationGroupValueName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

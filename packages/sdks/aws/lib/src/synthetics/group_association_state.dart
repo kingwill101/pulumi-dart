@@ -3,31 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GroupAssociation resources.
-class GroupAssociationState {
+class const GroupAssociationState({
   /// ARN of the canary.
-  final pulumi.Input<String?>? canaryArn;
-  final pulumi.Input<String?>? groupArn;
+  final pulumi.Input<String?>? canaryArn,
+  final pulumi.Input<String?>? groupArn,
+
   /// ID of the Group.
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// Name of the group that the canary will be associated with.
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GroupAssociationState].
-  /// [canaryArn] ARN of the canary.
-  /// [groupArn] Optional.
-  /// [groupId] ID of the Group.
-  /// [groupName] Name of the group that the canary will be associated with.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GroupAssociationState({
-    this.canaryArn,
-    this.groupArn,
-    this.groupId,
-    this.groupName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'canaryArn': ?canaryArn,
@@ -38,13 +27,22 @@ class GroupAssociationState {
     };
   }
 
-  factory GroupAssociationState.fromMap(Map<String, dynamic> map) {
-    return GroupAssociationState(
-      canaryArn: (() { final guardedValue = map['canaryArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupArn: (() { final guardedValue = map['groupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canaryArn: pulumi.decodeOptionalInput(
+        map['canaryArn'],
+        pulumi.decodeString,
+      ),
+      groupArn: pulumi.decodeOptionalInput(
+        map['groupArn'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

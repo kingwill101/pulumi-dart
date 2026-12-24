@@ -3,36 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ProjectExclusion resources.
-class ProjectExclusionState {
+class const ProjectExclusionState({
   /// A human-readable description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether this exclusion rule should be disabled or not. This defaults to
   /// false.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// The filter to apply when excluding logs. Only log entries that match the filter are excluded.
   /// See [Advanced Log Filters](https://cloud.google.com/logging/docs/view/advanced-filters) for information on how to
   /// write a filter.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The name of the logging exclusion.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The project to create the exclusion in. If omitted, the project associated with the provider is
   /// used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [ProjectExclusionState].
-  /// [description] A human-readable description.
-  /// [disabled] Whether this exclusion rule should be disabled or not. This defaults to
-  /// [filter] The filter to apply when excluding logs. Only log entries that match the filter are excluded.
-  /// [name] The name of the logging exclusion.
-  /// [project] The project to create the exclusion in. If omitted, the project associated with the provider is
-  const ProjectExclusionState({
-    this.description,
-    this.disabled,
-    this.filter,
-    this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -43,13 +33,16 @@ class ProjectExclusionState {
     };
   }
 
-  factory ProjectExclusionState.fromMap(Map<String, dynamic> map) {
-    return ProjectExclusionState(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCallsTurnApp.
-class GetCallsTurnAppResult {
+class const GetCallsTurnAppResult({
   /// The account identifier tag.
-  final String? accountId;
+  final String? accountId,
+
   /// The date and time the item was created.
-  final String? created;
+  final String? created,
+
   /// A Cloudflare-generated unique identifier for a item.
-  final String? keyId;
+  final String? keyId,
+
   /// The date and time the item was last modified.
-  final String? modified;
+  final String? modified,
+
   /// A short description of a Realtime SFU app, not shown to end users.
-  final String? name;
+  final String? name,
+
   /// A Cloudflare-generated unique identifier for a item.
-  final String? uid;
-
-  /// Creates a new [GetCallsTurnAppResult].
-  /// [accountId] The account identifier tag.
-  /// [created] The date and time the item was created.
-  /// [keyId] A Cloudflare-generated unique identifier for a item.
-  /// [modified] The date and time the item was last modified.
-  /// [name] A short description of a Realtime SFU app, not shown to end users.
-  /// [uid] A Cloudflare-generated unique identifier for a item.
-  const GetCallsTurnAppResult({
-    this.accountId,
-    this.created,
-    this.keyId,
-    this.modified,
-    this.name,
-    this.uid,
-  });
-
+  final String? uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -43,14 +33,14 @@ class GetCallsTurnAppResult {
     };
   }
 
-  factory GetCallsTurnAppResult.fromMap(Map<String, dynamic> map) {
-    return GetCallsTurnAppResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyId: (() { final guardedValue = map['keyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modified: (() { final guardedValue = map['modified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      keyId: pulumi.decodeOptional(map['keyId'], pulumi.decodeString),
+      modified: pulumi.decodeOptional(map['modified'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      uid: pulumi.decodeOptional(map['uid'], pulumi.decodeString),
     );
   }
 }

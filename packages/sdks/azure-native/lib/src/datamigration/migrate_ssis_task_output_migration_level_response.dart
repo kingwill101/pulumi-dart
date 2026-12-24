@@ -1,67 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reportable_exception_response.dart';
 
-class MigrateSsisTaskOutputMigrationLevelResponse {
+class const MigrateSsisTaskOutputMigrationLevelResponse({
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Migration exceptions and warnings.
-  final pulumi.Input<List<ReportableExceptionResponse>> exceptionsAndWarnings;
+  required final pulumi.Input<List<ReportableExceptionResponse>>
+  exceptionsAndWarnings,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Migration progress message
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Result type
   /// Expected value is 'MigrationLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Source server brand version
-  final pulumi.Input<String> sourceServerBrandVersion;
+  required final pulumi.Input<String> sourceServerBrandVersion,
+
   /// Source server version
-  final pulumi.Input<String> sourceServerVersion;
+  required final pulumi.Input<String> sourceServerVersion,
+
   /// Stage of SSIS migration.
-  final pulumi.Input<String> stage;
+  required final pulumi.Input<String> stage,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Current status of migration
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Target server brand version
-  final pulumi.Input<String> targetServerBrandVersion;
+  required final pulumi.Input<String> targetServerBrandVersion,
+
   /// Target server version
-  final pulumi.Input<String> targetServerVersion;
-
-  /// Creates a new [MigrateSsisTaskOutputMigrationLevelResponse].
-  /// [endedOn] Migration end time
-  /// [exceptionsAndWarnings] Migration exceptions and warnings.
-  /// [id] Result identifier
-  /// [message] Migration progress message
-  /// [resultType] Result type
-  /// [sourceServerBrandVersion] Source server brand version
-  /// [sourceServerVersion] Source server version
-  /// [stage] Stage of SSIS migration.
-  /// [startedOn] Migration start time
-  /// [status] Current status of migration
-  /// [targetServerBrandVersion] Target server brand version
-  /// [targetServerVersion] Target server version
-  const MigrateSsisTaskOutputMigrationLevelResponse({
-    required this.endedOn,
-    required this.exceptionsAndWarnings,
-    required this.id,
-    required this.message,
-    required this.resultType,
-    required this.sourceServerBrandVersion,
-    required this.sourceServerVersion,
-    required this.stage,
-    required this.startedOn,
-    required this.status,
-    required this.targetServerBrandVersion,
-    required this.targetServerVersion,
-  });
-
+  required final pulumi.Input<String> targetServerVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endedOn': endedOn,
-      'exceptionsAndWarnings': pulumi.Input.mapInputValue<List<ReportableExceptionResponse>, List<Map<String, dynamic>>>(exceptionsAndWarnings, (value) => pulumi.Input.encodeList<ReportableExceptionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exceptionsAndWarnings':
+          pulumi.Input.mapInputValue<
+            List<ReportableExceptionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            exceptionsAndWarnings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReportableExceptionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'id': id,
       'message': message,
       'resultType': resultType,
@@ -75,20 +71,36 @@ class MigrateSsisTaskOutputMigrationLevelResponse {
     };
   }
 
-  factory MigrateSsisTaskOutputMigrationLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateSsisTaskOutputMigrationLevelResponse(
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      exceptionsAndWarnings: pulumi.Input.fromValue(pulumi.Input.decodeList<ReportableExceptionResponse>(map['exceptionsAndWarnings']!, (value) => ReportableExceptionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      sourceServerBrandVersion: pulumi.Input.fromValue(map['sourceServerBrandVersion'] as String),
-      sourceServerVersion: pulumi.Input.fromValue(map['sourceServerVersion'] as String),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      targetServerBrandVersion: pulumi.Input.fromValue(map['targetServerBrandVersion'] as String),
-      targetServerVersion: pulumi.Input.fromValue(map['targetServerVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      exceptionsAndWarnings: pulumi.decodeInput(
+        map['exceptionsAndWarnings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ReportableExceptionResponse.fromMap),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      sourceServerBrandVersion: pulumi.decodeInput(
+        map['sourceServerBrandVersion'],
+        pulumi.decodeString,
+      ),
+      sourceServerVersion: pulumi.decodeInput(
+        map['sourceServerVersion'],
+        pulumi.decodeString,
+      ),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      targetServerBrandVersion: pulumi.decodeInput(
+        map['targetServerBrandVersion'],
+        pulumi.decodeString,
+      ),
+      targetServerVersion: pulumi.decodeInput(
+        map['targetServerVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

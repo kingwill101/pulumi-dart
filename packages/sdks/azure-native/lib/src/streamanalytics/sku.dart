@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties that are associated with a SKU.
-class Sku {
+class const Sku({
   /// The name of the SKU. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<dynamic>? name;
-
-  /// Creates a new [Sku].
-  /// [name] The name of the SKU. Required on PUT (CreateOrReplace) requests.
-  const Sku({
-    this.name,
-  });
-
+  final pulumi.Input<dynamic>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
     );
   }
 }

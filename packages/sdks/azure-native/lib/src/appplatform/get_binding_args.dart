@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBinding.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_binding_args_doc}
-class GetBindingArgs {
+class const GetBindingArgs({
   /// The name of the App resource.
-  final pulumi.Input<String> appName;
+  required final pulumi.Input<String> appName,
+
   /// The name of the Binding resource.
-  final pulumi.Input<String> bindingName;
+  required final pulumi.Input<String> bindingName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetBindingArgs].
-  /// [appName] The name of the App resource.
-  /// [bindingName] The name of the Binding resource.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const GetBindingArgs({
-    required this.appName,
-    required this.bindingName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appName': appName,
@@ -37,12 +28,15 @@ class GetBindingArgs {
     };
   }
 
-  factory GetBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetBindingArgs(
-      appName: pulumi.Input.fromValue(map['appName'] as String),
-      bindingName: pulumi.Input.fromValue(map['bindingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appName: pulumi.decodeInput(map['appName'], pulumi.decodeString),
+      bindingName: pulumi.decodeInput(map['bindingName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

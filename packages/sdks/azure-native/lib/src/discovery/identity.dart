@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For user assigned identity resource property.
-class Identity {
+class const Identity({
   /// The resource ID of the user assigned identity.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [Identity].
-  /// [id] The resource ID of the user assigned identity.
-  const Identity({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory Identity.fromMap(Map<String, dynamic> map) {
-    return Identity(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

@@ -2,60 +2,45 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WidgetConfigUiSettingsGenerativeAnswerConfig {
+class const WidgetConfigUiSettingsGenerativeAnswerConfig({
   /// Whether generated answer contains suggested related questions.
-  final pulumi.Input<bool?>? disableRelatedQuestions;
+  final pulumi.Input<bool?>? disableRelatedQuestions,
+
   /// Specifies whether to filter out queries that are adversarial.
-  final pulumi.Input<bool?>? ignoreAdversarialQuery;
+  final pulumi.Input<bool?>? ignoreAdversarialQuery,
+
   /// Specifies whether to filter out queries that are not relevant to the content.
-  final pulumi.Input<bool?>? ignoreLowRelevantContent;
+  final pulumi.Input<bool?>? ignoreLowRelevantContent,
+
   /// Specifies whether to filter out queries that are not answer-seeking.
   /// The default value is `false`. No answer is returned if the search query
   /// is classified as a non-answer seeking query.
   /// If this field is set to `true`, we skip generating answers for
   /// non-answer seeking queries and return fallback messages instead.
-  final pulumi.Input<bool?>? ignoreNonAnswerSeekingQuery;
+  final pulumi.Input<bool?>? ignoreNonAnswerSeekingQuery,
+
   /// Source of image returned in the answer.
   /// Possible values are: `ALL_AVAILABLE_SOURCES`, `CORPUS_IMAGE_ONLY`, `FIGURE_GENERATION_ONLY`.
-  final pulumi.Input<String?>? imageSource;
+  final pulumi.Input<String?>? imageSource,
+
   /// Language code for Summary. Use language tags defined by
   /// [BCP47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). Note: This
   /// is an experimental feature.
-  final pulumi.Input<String?>? languageCode;
+  final pulumi.Input<String?>? languageCode,
+
   /// Max rephrase steps. The max number is 5 steps. If not set or
   /// set to &lt; 1, it will be set to 1 by default.
-  final pulumi.Input<int?>? maxRephraseSteps;
+  final pulumi.Input<int?>? maxRephraseSteps,
+
   /// Text at the beginning of the prompt that instructs the model that generates the answer.
-  final pulumi.Input<String?>? modelPromptPreamble;
+  final pulumi.Input<String?>? modelPromptPreamble,
+
   /// The model version used to generate the answer.
-  final pulumi.Input<String?>? modelVersion;
+  final pulumi.Input<String?>? modelVersion,
+
   /// The number of top results to generate the answer from. Up to 10.
-  final pulumi.Input<int?>? resultCount;
-
-  /// Creates a new [WidgetConfigUiSettingsGenerativeAnswerConfig].
-  /// [disableRelatedQuestions] Whether generated answer contains suggested related questions.
-  /// [ignoreAdversarialQuery] Specifies whether to filter out queries that are adversarial.
-  /// [ignoreLowRelevantContent] Specifies whether to filter out queries that are not relevant to the content.
-  /// [ignoreNonAnswerSeekingQuery] Specifies whether to filter out queries that are not answer-seeking.
-  /// [imageSource] Source of image returned in the answer.
-  /// [languageCode] Language code for Summary. Use language tags defined by
-  /// [maxRephraseSteps] Max rephrase steps. The max number is 5 steps. If not set or
-  /// [modelPromptPreamble] Text at the beginning of the prompt that instructs the model that generates the answer.
-  /// [modelVersion] The model version used to generate the answer.
-  /// [resultCount] The number of top results to generate the answer from. Up to 10.
-  const WidgetConfigUiSettingsGenerativeAnswerConfig({
-    this.disableRelatedQuestions,
-    this.ignoreAdversarialQuery,
-    this.ignoreLowRelevantContent,
-    this.ignoreNonAnswerSeekingQuery,
-    this.imageSource,
-    this.languageCode,
-    this.maxRephraseSteps,
-    this.modelPromptPreamble,
-    this.modelVersion,
-    this.resultCount,
-  });
-
+  final pulumi.Input<int?>? resultCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableRelatedQuestions': ?disableRelatedQuestions,
@@ -71,18 +56,48 @@ class WidgetConfigUiSettingsGenerativeAnswerConfig {
     };
   }
 
-  factory WidgetConfigUiSettingsGenerativeAnswerConfig.fromMap(Map<String, dynamic> map) {
-    return WidgetConfigUiSettingsGenerativeAnswerConfig(
-      disableRelatedQuestions: (() { final guardedValue = map['disableRelatedQuestions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ignoreAdversarialQuery: (() { final guardedValue = map['ignoreAdversarialQuery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ignoreLowRelevantContent: (() { final guardedValue = map['ignoreLowRelevantContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ignoreNonAnswerSeekingQuery: (() { final guardedValue = map['ignoreNonAnswerSeekingQuery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      imageSource: (() { final guardedValue = map['imageSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxRephraseSteps: (() { final guardedValue = map['maxRephraseSteps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      modelPromptPreamble: (() { final guardedValue = map['modelPromptPreamble']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modelVersion: (() { final guardedValue = map['modelVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resultCount: (() { final guardedValue = map['resultCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableRelatedQuestions: pulumi.decodeOptionalInput(
+        map['disableRelatedQuestions'],
+        pulumi.decodeBool,
+      ),
+      ignoreAdversarialQuery: pulumi.decodeOptionalInput(
+        map['ignoreAdversarialQuery'],
+        pulumi.decodeBool,
+      ),
+      ignoreLowRelevantContent: pulumi.decodeOptionalInput(
+        map['ignoreLowRelevantContent'],
+        pulumi.decodeBool,
+      ),
+      ignoreNonAnswerSeekingQuery: pulumi.decodeOptionalInput(
+        map['ignoreNonAnswerSeekingQuery'],
+        pulumi.decodeBool,
+      ),
+      imageSource: pulumi.decodeOptionalInput(
+        map['imageSource'],
+        pulumi.decodeString,
+      ),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      maxRephraseSteps: pulumi.decodeOptionalInput(
+        map['maxRephraseSteps'],
+        pulumi.decodeInt,
+      ),
+      modelPromptPreamble: pulumi.decodeOptionalInput(
+        map['modelPromptPreamble'],
+        pulumi.decodeString,
+      ),
+      modelVersion: pulumi.decodeOptionalInput(
+        map['modelVersion'],
+        pulumi.decodeString,
+      ),
+      resultCount: pulumi.decodeOptionalInput(
+        map['resultCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

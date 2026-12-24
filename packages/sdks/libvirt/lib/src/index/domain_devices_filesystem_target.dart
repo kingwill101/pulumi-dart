@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesFilesystemTarget {
+class const DomainDevicesFilesystemTarget({
   /// Configures the directory path for the target where the filesystem is mounted.
-  final pulumi.Input<String> dir;
-
-  /// Creates a new [DomainDevicesFilesystemTarget].
-  /// [dir] Configures the directory path for the target where the filesystem is mounted.
-  const DomainDevicesFilesystemTarget({
-    required this.dir,
-  });
-
+  required final pulumi.Input<String> dir,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dir': dir,
-    };
+    return <String, dynamic>{'dir': dir};
   }
 
-  factory DomainDevicesFilesystemTarget.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesFilesystemTarget(
-      dir: pulumi.Input.fromValue(map['dir'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dir: pulumi.decodeInput(map['dir'], pulumi.decodeString));
   }
 }

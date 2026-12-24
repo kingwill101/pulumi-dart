@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsAccountSettingsBrowserIsolation {
+class const TeamsAccountSettingsBrowserIsolation({
   /// Specify whether to enable non-identity onramp support for Browser Isolation.
-  final pulumi.Input<bool?>? nonIdentityEnabled;
+  final pulumi.Input<bool?>? nonIdentityEnabled,
+
   /// Specify whether to enable Clientless Browser Isolation.
-  final pulumi.Input<bool?>? urlBrowserIsolationEnabled;
-
-  /// Creates a new [TeamsAccountSettingsBrowserIsolation].
-  /// [nonIdentityEnabled] Specify whether to enable non-identity onramp support for Browser Isolation.
-  /// [urlBrowserIsolationEnabled] Specify whether to enable Clientless Browser Isolation.
-  const TeamsAccountSettingsBrowserIsolation({
-    this.nonIdentityEnabled,
-    this.urlBrowserIsolationEnabled,
-  });
-
+  final pulumi.Input<bool?>? urlBrowserIsolationEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nonIdentityEnabled': ?nonIdentityEnabled,
@@ -23,10 +16,16 @@ class TeamsAccountSettingsBrowserIsolation {
     };
   }
 
-  factory TeamsAccountSettingsBrowserIsolation.fromMap(Map<String, dynamic> map) {
-    return TeamsAccountSettingsBrowserIsolation(
-      nonIdentityEnabled: (() { final guardedValue = map['nonIdentityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      urlBrowserIsolationEnabled: (() { final guardedValue = map['urlBrowserIsolationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nonIdentityEnabled: pulumi.decodeOptionalInput(
+        map['nonIdentityEnabled'],
+        pulumi.decodeBool,
+      ),
+      urlBrowserIsolationEnabled: pulumi.decodeOptionalInput(
+        map['urlBrowserIsolationEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IotHubDpsLinkedHub {
+class const IotHubDpsLinkedHub({
   /// The weight applied to the IoT Hub. Defaults to `1`.
-  final pulumi.Input<int?>? allocationWeight;
+  final pulumi.Input<int?>? allocationWeight,
+
   /// Determines whether to apply allocation policies to the IoT Hub. Defaults to `true`.
-  final pulumi.Input<bool?>? applyAllocationPolicy;
+  final pulumi.Input<bool?>? applyAllocationPolicy,
+
   /// The connection string to connect to the IoT Hub.
-  final pulumi.Input<String> connectionString;
+  required final pulumi.Input<String> connectionString,
+
   /// The IoT Hub hostname.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// The location of the IoT hub.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [IotHubDpsLinkedHub].
-  /// [allocationWeight] The weight applied to the IoT Hub. Defaults to `1`.
-  /// [applyAllocationPolicy] Determines whether to apply allocation policies to the IoT Hub. Defaults to `true`.
-  /// [connectionString] The connection string to connect to the IoT Hub.
-  /// [hostname] The IoT Hub hostname.
-  /// [location] The location of the IoT hub.
-  const IotHubDpsLinkedHub({
-    this.allocationWeight,
-    this.applyAllocationPolicy,
-    required this.connectionString,
-    this.hostname,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationWeight': ?allocationWeight,
@@ -38,13 +28,25 @@ class IotHubDpsLinkedHub {
     };
   }
 
-  factory IotHubDpsLinkedHub.fromMap(Map<String, dynamic> map) {
-    return IotHubDpsLinkedHub(
-      allocationWeight: (() { final guardedValue = map['allocationWeight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      applyAllocationPolicy: (() { final guardedValue = map['applyAllocationPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationWeight: pulumi.decodeOptionalInput(
+        map['allocationWeight'],
+        pulumi.decodeInt,
+      ),
+      applyAllocationPolicy: pulumi.decodeOptionalInput(
+        map['applyAllocationPolicy'],
+        pulumi.decodeBool,
+      ),
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

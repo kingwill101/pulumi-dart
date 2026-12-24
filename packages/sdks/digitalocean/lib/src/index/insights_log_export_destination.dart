@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insights_log_export_destination_args.dart';
 import 'insights_log_export_destination_header.dart';
 import 'insights_log_export_destination_state.dart';
@@ -220,18 +221,25 @@ import 'insights_log_export_destination_status.dart';
 class InsightsLogExportDestination extends pulumi.CustomResource {
   /// The time the destination was created.
   late final pulumi.Output<String> createdAt;
+
   /// Whether logs are sent to this destination. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The HTTPS OTLP/HTTP base URL. Credentials must not appear in the URL.
   late final pulumi.Output<String> endpoint;
+
   /// One or more headers sent with each export request. At most 20 headers.
   late final pulumi.Output<List<InsightsLogExportDestinationHeader>?> headers;
+
   /// The destination's display name. Must be unique within the team.
   late final pulumi.Output<String> name;
+
   /// Delivery status of the destination.
   late final pulumi.Output<List<InsightsLogExportDestinationStatus>> statuses;
+
   /// The time the destination was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The UUID of the destination.
   late final pulumi.Output<String> uuid;
 
@@ -244,17 +252,35 @@ class InsightsLogExportDestination extends pulumi.CustomResource {
     InsightsLogExportDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool?>('enabled');
     endpoint = registerOutput<String>('endpoint');
-    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationHeader>(guardedValue, (value) => InsightsLogExportDestinationHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationHeader.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationStatus>(guardedValue, (value) => InsightsLogExportDestinationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationStatus.fromMap,
+        ),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }
@@ -278,17 +304,35 @@ class InsightsLogExportDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool?>('enabled');
     endpoint = registerOutput<String>('endpoint');
-    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationHeader>(guardedValue, (value) => InsightsLogExportDestinationHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationHeader.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationStatus>(guardedValue, (value) => InsightsLogExportDestinationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationStatus.fromMap,
+        ),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }
@@ -305,9 +349,27 @@ class InsightsLogExportDestination extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool?>('enabled');
     endpoint = registerOutput<String>('endpoint');
-    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationHeader>(guardedValue, (value) => InsightsLogExportDestinationHeader.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsLogExportDestinationStatus>(guardedValue, (value) => InsightsLogExportDestinationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<InsightsLogExportDestinationHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationHeader.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    statuses = registerOutput<List<InsightsLogExportDestinationStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsLogExportDestinationStatus.fromMap,
+        ),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }

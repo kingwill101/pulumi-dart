@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sensor integration request model.
-class SensorIntegration {
+class const SensorIntegration({
   /// Sensor integration enable state.
-  final pulumi.Input<String?>? enabled;
-
-  /// Creates a new [SensorIntegration].
-  /// [enabled] Sensor integration enable state.
-  const SensorIntegration({
-    this.enabled,
-  });
-
+  final pulumi.Input<String?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory SensorIntegration.fromMap(Map<String, dynamic> map) {
-    return SensorIntegration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeString),
     );
   }
 }

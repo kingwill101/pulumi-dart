@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedHardwareSecurityModuleRoleDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_managed_hardware_security_module_role_definition_get_managed_hardware_security_module_role_definition_args_doc}
-class GetManagedHardwareSecurityModuleRoleDefinitionArgs {
+class const GetManagedHardwareSecurityModuleRoleDefinitionArgs({
   /// The ID of the Key Vault Managed Hardware Security Module.
-  final pulumi.Input<String> managedHsmId;
+  required final pulumi.Input<String> managedHsmId,
+
   /// The name in UUID notation of this Key Vault Managed Hardware Security Module Role Definition.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetManagedHardwareSecurityModuleRoleDefinitionArgs].
-  /// [managedHsmId] The ID of the Key Vault Managed Hardware Security Module.
-  /// [name] The name in UUID notation of this Key Vault Managed Hardware Security Module Role Definition.
-  const GetManagedHardwareSecurityModuleRoleDefinitionArgs({
-    required this.managedHsmId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedHsmId': managedHsmId,
-      'name': name,
-    };
+    return <String, dynamic>{'managedHsmId': managedHsmId, 'name': name};
   }
 
-  factory GetManagedHardwareSecurityModuleRoleDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedHardwareSecurityModuleRoleDefinitionArgs(
-      managedHsmId: pulumi.Input.fromValue(map['managedHsmId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedHsmId: pulumi.decodeInput(
+        map['managedHsmId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

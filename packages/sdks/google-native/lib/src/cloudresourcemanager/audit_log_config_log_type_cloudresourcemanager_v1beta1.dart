@@ -1,22 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The log type that this config enables.
-enum AuditLogConfigLogTypeCloudresourcemanagerV1beta1 implements pulumi.PulumiEnum<String> {
+enum AuditLogConfigLogTypeCloudresourcemanagerV1beta1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   logTypeUnspecified("LOG_TYPE_UNSPECIFIED"),
   adminRead("ADMIN_READ"),
   dataWrite("DATA_WRITE"),
   dataRead("DATA_READ");
 
-  const AuditLogConfigLogTypeCloudresourcemanagerV1beta1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuditLogConfigLogTypeCloudresourcemanagerV1beta1 fromValue(String value) {
-    for (final item in AuditLogConfigLogTypeCloudresourcemanagerV1beta1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuditLogConfigLogTypeCloudresourcemanagerV1beta1 value: $value');
-  }
+  static AuditLogConfigLogTypeCloudresourcemanagerV1beta1 fromValue(
+    String value,
+  ) => switch (value) {
+    "LOG_TYPE_UNSPECIFIED" => .logTypeUnspecified,
+    "ADMIN_READ" => .adminRead,
+    "DATA_WRITE" => .dataWrite,
+    "DATA_READ" => .dataRead,
+    _ => throw ArgumentError(
+      'Unknown AuditLogConfigLogTypeCloudresourcemanagerV1beta1 value: $value',
+    ),
+  };
 }

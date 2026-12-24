@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainLogPublishingOption {
+class const DomainLogPublishingOption({
   /// ARN of the CloudWatch log group to which log needs to be published.
-  final pulumi.Input<String> cloudwatchLogGroupArn;
+  required final pulumi.Input<String> cloudwatchLogGroupArn,
+
   /// Whether given log publishing option is enabled or not.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Type of OpenSearch log. Valid values: `INDEX_SLOW_LOGS`, `SEARCH_SLOW_LOGS`, `ES_APPLICATION_LOGS`, `AUDIT_LOGS`.
-  final pulumi.Input<String> logType;
-
-  /// Creates a new [DomainLogPublishingOption].
-  /// [cloudwatchLogGroupArn] ARN of the CloudWatch log group to which log needs to be published.
-  /// [enabled] Whether given log publishing option is enabled or not.
-  /// [logType] Type of OpenSearch log. Valid values: `INDEX_SLOW_LOGS`, `SEARCH_SLOW_LOGS`, `ES_APPLICATION_LOGS`, `AUDIT_LOGS`.
-  const DomainLogPublishingOption({
-    required this.cloudwatchLogGroupArn,
-    this.enabled,
-    required this.logType,
-  });
-
+  required final pulumi.Input<String> logType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLogGroupArn': cloudwatchLogGroupArn,
@@ -28,11 +20,14 @@ class DomainLogPublishingOption {
     };
   }
 
-  factory DomainLogPublishingOption.fromMap(Map<String, dynamic> map) {
-    return DomainLogPublishingOption(
-      cloudwatchLogGroupArn: pulumi.Input.fromValue(map['cloudwatchLogGroupArn'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logType: pulumi.Input.fromValue(map['logType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogGroupArn: pulumi.decodeInput(
+        map['cloudwatchLogGroupArn'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      logType: pulumi.decodeInput(map['logType'], pulumi.decodeString),
     );
   }
 }

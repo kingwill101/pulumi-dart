@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum QueryStringOperator implements pulumi.PulumiEnum<String> {
+enum QueryStringOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   equal("Equal"),
   contains("Contains"),
@@ -13,16 +14,17 @@ enum QueryStringOperator implements pulumi.PulumiEnum<String> {
   greaterThanOrEqual("GreaterThanOrEqual"),
   regEx("RegEx");
 
-  const QueryStringOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static QueryStringOperator fromValue(String value) {
-    for (final item in QueryStringOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown QueryStringOperator value: $value');
-  }
+  static QueryStringOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    "LessThan" => .lessThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThan" => .greaterThan,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "RegEx" => .regEx,
+    _ => throw ArgumentError('Unknown QueryStringOperator value: $value'),
+  };
 }

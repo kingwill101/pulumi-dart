@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listClusterFollowerDatabases.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_list_cluster_follower_databases_args_doc}
-class ListClusterFollowerDatabasesArgs {
+class const ListClusterFollowerDatabasesArgs({
   /// The name of the Kusto cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListClusterFollowerDatabasesArgs].
-  /// [clusterName] The name of the Kusto cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListClusterFollowerDatabasesArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class ListClusterFollowerDatabasesArgs {
     };
   }
 
-  factory ListClusterFollowerDatabasesArgs.fromMap(Map<String, dynamic> map) {
-    return ListClusterFollowerDatabasesArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

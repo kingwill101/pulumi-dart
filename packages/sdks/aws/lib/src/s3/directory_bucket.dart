@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'directory_bucket_args.dart';
 import 'directory_bucket_location.dart';
 import 'directory_bucket_state.dart';
@@ -294,20 +295,28 @@ import 'directory_bucket_state.dart';
 class DirectoryBucket extends pulumi.CustomResource {
   /// ARN of the bucket.
   late final pulumi.Output<String> arn;
+
   /// Name of the bucket. The name must be in the format `[bucketName]--[azid]--x-s3`. Use the `aws.s3.Bucket` resource to manage general purpose buckets.
   late final pulumi.Output<String> bucket;
+
   /// Data redundancy. Valid values: `SingleAvailabilityZone`, `SingleLocalZone`. The default value depends on the value of the `location.type` attribute.
   late final pulumi.Output<String> dataRedundancy;
+
   /// Boolean that indicates all objects should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
   late final pulumi.Output<bool> forceDestroy;
+
   /// Bucket location. See Location below for more details.
   late final pulumi.Output<DirectoryBucketLocation> location;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the bucket. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Bucket type. Valid values: `Directory`.
   late final pulumi.Output<String> type;
 
@@ -320,19 +329,35 @@ class DirectoryBucket extends pulumi.CustomResource {
     DirectoryBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/directoryBucket:DirectoryBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/directoryBucket:DirectoryBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
     dataRedundancy = registerOutput<String>('dataRedundancy');
     forceDestroy = registerOutput<bool>('forceDestroy');
-    location = registerOutput<DirectoryBucketLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DirectoryBucketLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectoryBucketLocation.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -355,19 +380,35 @@ class DirectoryBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/directoryBucket:DirectoryBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/directoryBucket:DirectoryBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
     dataRedundancy = registerOutput<String>('dataRedundancy');
     forceDestroy = registerOutput<bool>('forceDestroy');
-    location = registerOutput<DirectoryBucketLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DirectoryBucketLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectoryBucketLocation.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -384,10 +425,26 @@ class DirectoryBucket extends pulumi.CustomResource {
     bucket = registerOutput<String>('bucket');
     dataRedundancy = registerOutput<String>('dataRedundancy');
     forceDestroy = registerOutput<bool>('forceDestroy');
-    location = registerOutput<DirectoryBucketLocation>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DirectoryBucketLocation>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectoryBucketLocation.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

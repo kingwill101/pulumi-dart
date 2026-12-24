@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_hold_args.dart';
 import 'zone_hold_state.dart';
 
@@ -173,17 +174,20 @@ import 'zone_hold_state.dart';
 /// ```
 class ZoneHold extends pulumi.CustomResource {
   late final pulumi.Output<bool> hold;
+
   /// If `holdAfter` is provided and future-dated, the hold will be temporarily disabled,
   /// then automatically re-enabled by the system at the time specified
   /// in this RFC3339-formatted timestamp. A past-dated `holdAfter` value will have
   /// no effect on an existing, enabled hold. Providing an empty string will set its value
   /// to the current time. Providing `null` will disable the hold indefinitely.
   late final pulumi.Output<String> holdAfter;
+
   /// If `true`, the zone hold will extend to block any subdomain of the given zone, as well
   /// as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname
   /// 'example.com' and include_subdomains=true will block 'example.com',
   /// 'staging.example.com', 'api.staging.example.com', etc.
   late final pulumi.Output<bool> includeSubdomains;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -196,11 +200,11 @@ class ZoneHold extends pulumi.CustomResource {
     ZoneHoldArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneHold:ZoneHold',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zoneHold:ZoneHold',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     hold = registerOutput<bool>('hold');
     holdAfter = registerOutput<String>('holdAfter');
     includeSubdomains = registerOutput<bool>('includeSubdomains');
@@ -226,11 +230,11 @@ class ZoneHold extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneHold:ZoneHold',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zoneHold:ZoneHold',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     hold = registerOutput<bool>('hold');
     holdAfter = registerOutput<String>('holdAfter');
     includeSubdomains = registerOutput<bool>('includeSubdomains');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_network_hostname_route_args.dart';
 import 'zero_trust_network_hostname_route_state.dart';
 
@@ -145,19 +146,26 @@ import 'zero_trust_network_hostname_route_state.dart';
 class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// An optional description of the hostname route.
   late final pulumi.Output<String> comment;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
   late final pulumi.Output<String> deletedAt;
+
   /// The hostname of the route.
   late final pulumi.Output<String?> hostname;
+
   /// The type of tunnel.
   /// Available values: "cfd*tunnel", "warp*connector", "warp", "magic", "ipSec", "gre", "cni".
   late final pulumi.Output<String> tunType;
+
   /// UUID of the tunnel.
   late final pulumi.Output<String?> tunnelId;
+
   /// A user-friendly name for a tunnel.
   late final pulumi.Output<String> tunnelName;
 
@@ -170,11 +178,11 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
     ZeroTrustNetworkHostnameRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustNetworkHostnameRoute:ZeroTrustNetworkHostnameRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustNetworkHostnameRoute:ZeroTrustNetworkHostnameRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
@@ -204,11 +212,11 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustNetworkHostnameRoute:ZeroTrustNetworkHostnameRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustNetworkHostnameRoute:ZeroTrustNetworkHostnameRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');

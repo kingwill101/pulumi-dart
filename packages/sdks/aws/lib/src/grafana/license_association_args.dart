@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LicenseAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_grafana_license_association_license_association_args_doc}
-class LicenseAssociationArgs {
+class const LicenseAssociationArgs({
   /// Token from Grafana Labs that ties your AWS account with a Grafana Labs account.
-  final pulumi.Input<String?>? grafanaToken;
+  final pulumi.Input<String?>? grafanaToken,
+
   /// Type of license for the workspace license association. Valid values are `ENTERPRISE` and `ENTERPRISE_FREE_TRIAL`.
-  final pulumi.Input<String> licenseType;
+  required final pulumi.Input<String> licenseType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Workspace ID.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [LicenseAssociationArgs].
-  /// [grafanaToken] Token from Grafana Labs that ties your AWS account with a Grafana Labs account.
-  /// [licenseType] Type of license for the workspace license association. Valid values are `ENTERPRISE` and `ENTERPRISE_FREE_TRIAL`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [workspaceId] Workspace ID.
-  const LicenseAssociationArgs({
-    this.grafanaToken,
-    required this.licenseType,
-    this.region,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grafanaToken': ?grafanaToken,
@@ -37,12 +28,15 @@ class LicenseAssociationArgs {
     };
   }
 
-  factory LicenseAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return LicenseAssociationArgs(
-      grafanaToken: (() { final guardedValue = map['grafanaToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      licenseType: pulumi.Input.fromValue(map['licenseType'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grafanaToken: pulumi.decodeOptionalInput(
+        map['grafanaToken'],
+        pulumi.decodeString,
+      ),
+      licenseType: pulumi.decodeInput(map['licenseType'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

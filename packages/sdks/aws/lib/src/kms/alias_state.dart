@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Alias resources.
-class AliasState {
+class const AliasState({
   /// ARN of the key alias.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Display name of the alias. The name must start with the word "alias" followed by a forward slash (alias/).
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Creates a unique alias beginning with the specified prefix. The name must start with the word "alias" followed by a forward slash (alias/). Conflicts with `name`.
-  final pulumi.Input<String?>? namePrefix;
+  final pulumi.Input<String?>? namePrefix,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the target key identifier.
-  final pulumi.Input<String?>? targetKeyArn;
+  final pulumi.Input<String?>? targetKeyArn,
+
   /// Identifier for the key for which the alias is for, can be either an ARN or key_id.
-  final pulumi.Input<String?>? targetKeyId;
-
-  /// Creates a new [AliasState].
-  /// [arn] ARN of the key alias.
-  /// [name] Display name of the alias. The name must start with the word "alias" followed by a forward slash (alias/).
-  /// [namePrefix] Creates a unique alias beginning with the specified prefix. The name must start with the word "alias" followed by a forward slash (alias/). Conflicts with `name`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [targetKeyArn] ARN of the target key identifier.
-  /// [targetKeyId] Identifier for the key for which the alias is for, can be either an ARN or key_id.
-  const AliasState({
-    this.arn,
-    this.name,
-    this.namePrefix,
-    this.region,
-    this.targetKeyArn,
-    this.targetKeyId,
-  });
-
+  final pulumi.Input<String?>? targetKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -44,14 +33,23 @@ class AliasState {
     };
   }
 
-  factory AliasState.fromMap(Map<String, dynamic> map) {
-    return AliasState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namePrefix: (() { final guardedValue = map['namePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetKeyArn: (() { final guardedValue = map['targetKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetKeyId: (() { final guardedValue = map['targetKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namePrefix: pulumi.decodeOptionalInput(
+        map['namePrefix'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      targetKeyArn: pulumi.decodeOptionalInput(
+        map['targetKeyArn'],
+        pulumi.decodeString,
+      ),
+      targetKeyId: pulumi.decodeOptionalInput(
+        map['targetKeyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

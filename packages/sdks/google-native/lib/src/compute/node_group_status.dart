@@ -1,21 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NodeGroupStatus implements pulumi.PulumiEnum<String> {
+enum NodeGroupStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   creating("CREATING"),
   deleting("DELETING"),
   invalid("INVALID"),
   ready("READY");
 
-  const NodeGroupStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeGroupStatus fromValue(String value) {
-    for (final item in NodeGroupStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeGroupStatus value: $value');
-  }
+  static NodeGroupStatus fromValue(String value) => switch (value) {
+    "CREATING" => .creating,
+    "DELETING" => .deleting,
+    "INVALID" => .invalid,
+    "READY" => .ready,
+    _ => throw ArgumentError('Unknown NodeGroupStatus value: $value'),
+  };
 }

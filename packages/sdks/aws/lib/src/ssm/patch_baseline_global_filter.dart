@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PatchBaselineGlobalFilter {
-  final pulumi.Input<String> key;
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [PatchBaselineGlobalFilter].
-  /// [key] Required.
-  /// [values] Required.
-  const PatchBaselineGlobalFilter({
-    required this.key,
-    required this.values,
-  });
-
+class const PatchBaselineGlobalFilter({
+  required final pulumi.Input<String> key,
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory PatchBaselineGlobalFilter.fromMap(Map<String, dynamic> map) {
-    return PatchBaselineGlobalFilter(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

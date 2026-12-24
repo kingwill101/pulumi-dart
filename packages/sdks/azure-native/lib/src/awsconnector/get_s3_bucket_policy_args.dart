@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getS3BucketPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_s3_bucket_policy_args_doc}
-class GetS3BucketPolicyArgs {
+class const GetS3BucketPolicyArgs({
   /// Name of S3BucketPolicy
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetS3BucketPolicyArgs].
-  /// [name] Name of S3BucketPolicy
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetS3BucketPolicyArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetS3BucketPolicyArgs {
     };
   }
 
-  factory GetS3BucketPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetS3BucketPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Site address properties
-class SiteAddressPropertiesResponse {
+class const SiteAddressPropertiesResponse({
   /// City of the address
-  final pulumi.Input<String?>? city;
+  final pulumi.Input<String?>? city,
+
   /// Country of the address
-  final pulumi.Input<String?>? country;
+  final pulumi.Input<String?>? country,
+
   /// Postal or ZIP code of the address
-  final pulumi.Input<String?>? postalCode;
+  final pulumi.Input<String?>? postalCode,
+
   /// State or province of the address
-  final pulumi.Input<String?>? stateOrProvince;
+  final pulumi.Input<String?>? stateOrProvince,
+
   /// First line of the street address
-  final pulumi.Input<String?>? streetAddress1;
+  final pulumi.Input<String?>? streetAddress1,
+
   /// Second line of the street address
-  final pulumi.Input<String?>? streetAddress2;
-
-  /// Creates a new [SiteAddressPropertiesResponse].
-  /// [city] City of the address
-  /// [country] Country of the address
-  /// [postalCode] Postal or ZIP code of the address
-  /// [stateOrProvince] State or province of the address
-  /// [streetAddress1] First line of the street address
-  /// [streetAddress2] Second line of the street address
-  const SiteAddressPropertiesResponse({
-    this.city,
-    this.country,
-    this.postalCode,
-    this.stateOrProvince,
-    this.streetAddress1,
-    this.streetAddress2,
-  });
-
+  final pulumi.Input<String?>? streetAddress2,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'city': ?city,
@@ -44,14 +33,26 @@ class SiteAddressPropertiesResponse {
     };
   }
 
-  factory SiteAddressPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SiteAddressPropertiesResponse(
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      country: (() { final guardedValue = map['country']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postalCode: (() { final guardedValue = map['postalCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stateOrProvince: (() { final guardedValue = map['stateOrProvince']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress1: (() { final guardedValue = map['streetAddress1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress2: (() { final guardedValue = map['streetAddress2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      country: pulumi.decodeOptionalInput(map['country'], pulumi.decodeString),
+      postalCode: pulumi.decodeOptionalInput(
+        map['postalCode'],
+        pulumi.decodeString,
+      ),
+      stateOrProvince: pulumi.decodeOptionalInput(
+        map['stateOrProvince'],
+        pulumi.decodeString,
+      ),
+      streetAddress1: pulumi.decodeOptionalInput(
+        map['streetAddress1'],
+        pulumi.decodeString,
+      ),
+      streetAddress2: pulumi.decodeOptionalInput(
+        map['streetAddress2'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

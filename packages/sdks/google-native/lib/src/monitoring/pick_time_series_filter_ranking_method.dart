@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ranking_method is applied to each time series independently to produce the value which will be used to compare the time series to other time series.
-enum PickTimeSeriesFilterRankingMethod implements pulumi.PulumiEnum<String> {
+enum PickTimeSeriesFilterRankingMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   methodUnspecified("METHOD_UNSPECIFIED"),
   methodMean("METHOD_MEAN"),
   methodMax("METHOD_MAX"),
@@ -9,16 +10,16 @@ enum PickTimeSeriesFilterRankingMethod implements pulumi.PulumiEnum<String> {
   methodSum("METHOD_SUM"),
   methodLatest("METHOD_LATEST");
 
-  const PickTimeSeriesFilterRankingMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PickTimeSeriesFilterRankingMethod fromValue(String value) {
-    for (final item in PickTimeSeriesFilterRankingMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PickTimeSeriesFilterRankingMethod value: $value');
-  }
+  static PickTimeSeriesFilterRankingMethod fromValue(String value) =>
+      switch (value) {
+        "METHOD_UNSPECIFIED" => .methodUnspecified,
+        "METHOD_MEAN" => .methodMean,
+        "METHOD_MAX" => .methodMax,
+        "METHOD_MIN" => .methodMin,
+        "METHOD_SUM" => .methodSum,
+        "METHOD_LATEST" => .methodLatest,
+        _ => throw ArgumentError(
+          'Unknown PickTimeSeriesFilterRankingMethod value: $value',
+        ),
+      };
 }

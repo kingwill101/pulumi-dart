@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a single followup intent in the chain.
-class GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse {
+class const GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse({
   /// The unique identifier of the followup intent. Format: `projects//agent/intents/`.
-  final pulumi.Input<String> followupIntentName;
+  required final pulumi.Input<String> followupIntentName,
+
   /// The unique identifier of the followup intent's parent. Format: `projects//agent/intents/`.
-  final pulumi.Input<String> parentFollowupIntentName;
-
-  /// Creates a new [GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse].
-  /// [followupIntentName] The unique identifier of the followup intent. Format: `projects//agent/intents/`.
-  /// [parentFollowupIntentName] The unique identifier of the followup intent's parent. Format: `projects//agent/intents/`.
-  const GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse({
-    required this.followupIntentName,
-    required this.parentFollowupIntentName,
-  });
-
+  required final pulumi.Input<String> parentFollowupIntentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'followupIntentName': followupIntentName,
@@ -24,10 +17,16 @@ class GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse {
     };
   }
 
-  factory GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2beta1IntentFollowupIntentInfoResponse(
-      followupIntentName: pulumi.Input.fromValue(map['followupIntentName'] as String),
-      parentFollowupIntentName: pulumi.Input.fromValue(map['parentFollowupIntentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      followupIntentName: pulumi.decodeInput(
+        map['followupIntentName'],
+        pulumi.decodeString,
+      ),
+      parentFollowupIntentName: pulumi.decodeInput(
+        map['parentFollowupIntentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

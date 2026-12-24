@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStandardSiteConfigScmIpRestrictionHeaders {
+class const GetStandardSiteConfigScmIpRestrictionHeaders({
   /// A list of allowed Azure FrontDoor IDs in UUID notation.
-  final pulumi.Input<List<String>> xAzureFdids;
+  required final pulumi.Input<List<String>> xAzureFdids,
+
   /// A list to allow the Azure FrontDoor health probe header.
-  final pulumi.Input<String> xFdHealthProbe;
+  required final pulumi.Input<String> xFdHealthProbe,
+
   /// A list of allowed 'X-Forwarded-For' IPs in CIDR notation.
-  final pulumi.Input<List<String>> xForwardedFors;
+  required final pulumi.Input<List<String>> xForwardedFors,
+
   /// A list of allowed 'X-Forwarded-Host' domains.
-  final pulumi.Input<List<String>> xForwardedHosts;
-
-  /// Creates a new [GetStandardSiteConfigScmIpRestrictionHeaders].
-  /// [xAzureFdids] A list of allowed Azure FrontDoor IDs in UUID notation.
-  /// [xFdHealthProbe] A list to allow the Azure FrontDoor health probe header.
-  /// [xForwardedFors] A list of allowed 'X-Forwarded-For' IPs in CIDR notation.
-  /// [xForwardedHosts] A list of allowed 'X-Forwarded-Host' domains.
-  const GetStandardSiteConfigScmIpRestrictionHeaders({
-    required this.xAzureFdids,
-    required this.xFdHealthProbe,
-    required this.xForwardedFors,
-    required this.xForwardedHosts,
-  });
-
+  required final pulumi.Input<List<String>> xForwardedHosts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'xAzureFdids': xAzureFdids,
@@ -33,12 +24,24 @@ class GetStandardSiteConfigScmIpRestrictionHeaders {
     };
   }
 
-  factory GetStandardSiteConfigScmIpRestrictionHeaders.fromMap(Map<String, dynamic> map) {
-    return GetStandardSiteConfigScmIpRestrictionHeaders(
-      xAzureFdids: pulumi.Input.fromValue((map['xAzureFdids'] as List).cast<String>()),
-      xFdHealthProbe: pulumi.Input.fromValue(map['xFdHealthProbe'] as String),
-      xForwardedFors: pulumi.Input.fromValue((map['xForwardedFors'] as List).cast<String>()),
-      xForwardedHosts: pulumi.Input.fromValue((map['xForwardedHosts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      xAzureFdids: pulumi.decodeInput(
+        map['xAzureFdids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      xFdHealthProbe: pulumi.decodeInput(
+        map['xFdHealthProbe'],
+        pulumi.decodeString,
+      ),
+      xForwardedFors: pulumi.decodeInput(
+        map['xForwardedFors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      xForwardedHosts: pulumi.decodeInput(
+        map['xForwardedHosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

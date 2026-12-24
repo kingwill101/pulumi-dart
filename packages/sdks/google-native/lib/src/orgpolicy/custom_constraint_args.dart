@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_constraint_action_type.dart';
 import 'custom_constraint_method_types_item.dart';
 
@@ -8,66 +9,91 @@ import 'custom_constraint_method_types_item.dart';
 /// The set of arguments for CustomConstraint.
 /// {@endtemplate}
 /// {@macro pulumi_orgpolicy_v2_custom_constraint_args_doc}
-class CustomConstraintArgs {
+class const CustomConstraintArgs({
   /// Allow or deny type.
-  final pulumi.Input<CustomConstraintActionType?>? actionType;
+  final pulumi.Input<CustomConstraintActionType?>? actionType,
+
   /// Org policy condition/expression. For example: `resource.instanceName.matches("[production|test]_.*_(\d)+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters.
-  final pulumi.Input<String?>? condition;
+  final pulumi.Input<String?>? condition,
+
   /// Detailed information about this custom policy constraint. The max length of the description is 2000 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// One line display name for the UI. The max length of the display_name is 200 characters.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// All the operations being applied for this constraint.
-  final pulumi.Input<List<CustomConstraintMethodTypesItem>?>? methodTypes;
+  final pulumi.Input<List<CustomConstraintMethodTypesItem>?>? methodTypes,
+
   /// Immutable. Name of the constraint. This is unique within the organization. Format of the name should be * `organizations/{organization_id}/customConstraints/{custom_constraint_id}` Example: `organizations/123/customConstraints/custom.createOnlyE2TypeVms` The max length is 70 characters and the minimum length is 1. Note that the prefix `organizations/{organization_id}/customConstraints/` is not counted.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+
   /// Immutable. The resource instance type on which this policy applies. Format will be of the form : `/` Example: * `compute.googleapis.com/Instance`.
-  final pulumi.Input<List<String>?>? resourceTypes;
-
-  /// Creates a new [CustomConstraintArgs].
-  /// [actionType] Allow or deny type.
-  /// [condition] Org policy condition/expression. For example: `resource.instanceName.matches("[production|test]_.*_(\d)+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters.
-  /// [description] Detailed information about this custom policy constraint. The max length of the description is 2000 characters.
-  /// [displayName] One line display name for the UI. The max length of the display_name is 200 characters.
-  /// [methodTypes] All the operations being applied for this constraint.
-  /// [name] Immutable. Name of the constraint. This is unique within the organization. Format of the name should be * `organizations/{organization_id}/customConstraints/{custom_constraint_id}` Example: `organizations/123/customConstraints/custom.createOnlyE2TypeVms` The max length is 70 characters and the minimum length is 1. Note that the prefix `organizations/{organization_id}/customConstraints/` is not counted.
-  /// [organizationId] Required.
-  /// [resourceTypes] Immutable. The resource instance type on which this policy applies. Format will be of the form : `/` Example: * `compute.googleapis.com/Instance`.
-  const CustomConstraintArgs({
-    this.actionType,
-    this.condition,
-    this.description,
-    this.displayName,
-    this.methodTypes,
-    this.name,
-    required this.organizationId,
-    this.resourceTypes,
-  });
-
+  final pulumi.Input<List<String>?>? resourceTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'actionType': ?pulumi.Input.mapOptionalInputValue<CustomConstraintActionType, String>(actionType, (value) => value.wireValue),
+      'actionType':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomConstraintActionType,
+            String
+          >(actionType, (value) => value.wireValue),
       'condition': ?condition,
       'description': ?description,
       'displayName': ?displayName,
-      'methodTypes': ?pulumi.Input.mapOptionalInputValue<List<CustomConstraintMethodTypesItem>, List<String>>(methodTypes, (value) => pulumi.Input.encodeList<CustomConstraintMethodTypesItem, String>(value, (value) => value.wireValue)),
+      'methodTypes':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomConstraintMethodTypesItem>,
+            List<String>
+          >(
+            methodTypes,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomConstraintMethodTypesItem,
+                  String
+                >(value, (value) => value.wireValue),
+          ),
       'name': ?name,
       'organizationId': organizationId,
       'resourceTypes': ?resourceTypes,
     };
   }
 
-  factory CustomConstraintArgs.fromMap(Map<String, dynamic> map) {
-    return CustomConstraintArgs(
-      actionType: (() { final guardedValue = map['actionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomConstraintActionType.fromValue(guardedValue as String)); })(),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      methodTypes: (() { final guardedValue = map['methodTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomConstraintMethodTypesItem>(guardedValue, (value) => CustomConstraintMethodTypesItem.fromValue(value as String))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      resourceTypes: (() { final guardedValue = map['resourceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeEnumOptionalInput(
+        map['actionType'],
+        CustomConstraintActionType.fromValue,
+      ),
+      condition: pulumi.decodeOptionalInput(
+        map['condition'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      methodTypes: pulumi.decodeOptionalInput(
+        map['methodTypes'],
+        (value) => pulumi.decodeEnumList(
+          value,
+          CustomConstraintMethodTypesItem.fromValue,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      resourceTypes: pulumi.decodeOptionalInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,24 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Response options.
-class ResourceProviderManifestPropertiesResponseOptionsResponse {
-  final pulumi.Input<String?>? serviceClientOptionsType;
-
-  /// Creates a new [ResourceProviderManifestPropertiesResponseOptionsResponse].
-  /// [serviceClientOptionsType] Optional.
-  const ResourceProviderManifestPropertiesResponseOptionsResponse({
-    this.serviceClientOptionsType,
-  });
-
+class const ResourceProviderManifestPropertiesResponseOptionsResponse({
+  final pulumi.Input<String?>? serviceClientOptionsType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceClientOptionsType': ?serviceClientOptionsType,
     };
   }
 
-  factory ResourceProviderManifestPropertiesResponseOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManifestPropertiesResponseOptionsResponse(
-      serviceClientOptionsType: (() { final guardedValue = map['serviceClientOptionsType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceClientOptionsType: pulumi.decodeOptionalInput(
+        map['serviceClientOptionsType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

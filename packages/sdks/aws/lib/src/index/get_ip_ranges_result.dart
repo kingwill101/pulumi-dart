@@ -1,42 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getIpRanges.
-class GetIpRangesResult {
+class const GetIpRangesResult({
   /// Lexically ordered list of CIDR blocks.
-  final List<String>? cidrBlocks;
+  final List<String>? cidrBlocks,
+
   /// Publication time of the IP ranges (e.g., `2016-08-03-23-46-05`).
-  final String? createDate;
-  final String? id;
+  final String? createDate,
+  final String? id,
+
   /// Lexically ordered list of IPv6 CIDR blocks.
-  final List<String>? ipv6CidrBlocks;
-  final List<String>? regions;
-  final List<String>? services;
+  final List<String>? ipv6CidrBlocks,
+  final List<String>? regions,
+  final List<String>? services,
+
   /// Publication time of the IP ranges, in Unix epoch time format
   /// (e.g., `1470267965`).
-  final int? syncToken;
-  final String? url;
-
-  /// Creates a new [GetIpRangesResult].
-  /// [cidrBlocks] Lexically ordered list of CIDR blocks.
-  /// [createDate] Publication time of the IP ranges (e.g., `2016-08-03-23-46-05`).
-  /// [id] Optional.
-  /// [ipv6CidrBlocks] Lexically ordered list of IPv6 CIDR blocks.
-  /// [regions] Optional.
-  /// [services] Optional.
-  /// [syncToken] Publication time of the IP ranges, in Unix epoch time format
-  /// [url] Optional.
-  const GetIpRangesResult({
-    this.cidrBlocks,
-    this.createDate,
-    this.id,
-    this.ipv6CidrBlocks,
-    this.regions,
-    this.services,
-    this.syncToken,
-    this.url,
-  });
-
+  final int? syncToken,
+  final String? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlocks': ?cidrBlocks,
@@ -50,16 +34,28 @@ class GetIpRangesResult {
     };
   }
 
-  factory GetIpRangesResult.fromMap(Map<String, dynamic> map) {
-    return GetIpRangesResult(
-      cidrBlocks: (() { final guardedValue = map['cidrBlocks']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      createDate: (() { final guardedValue = map['createDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipv6CidrBlocks: (() { final guardedValue = map['ipv6CidrBlocks']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      syncToken: (() { final guardedValue = map['syncToken']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlocks: pulumi.decodeOptional(
+        map['cidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      createDate: pulumi.decodeOptional(map['createDate'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipv6CidrBlocks: pulumi.decodeOptional(
+        map['ipv6CidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      regions: pulumi.decodeOptional(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      services: pulumi.decodeOptional(
+        map['services'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      syncToken: pulumi.decodeOptional(map['syncToken'], pulumi.decodeInt),
+      url: pulumi.decodeOptional(map['url'], pulumi.decodeString),
     );
   }
 }

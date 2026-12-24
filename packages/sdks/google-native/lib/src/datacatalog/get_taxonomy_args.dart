@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTaxonomy.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_v1_get_taxonomy_args_doc}
-class GetTaxonomyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> taxonomyId;
-
-  /// Creates a new [GetTaxonomyArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [taxonomyId] Required.
-  const GetTaxonomyArgs({
-    required this.location,
-    this.project,
-    required this.taxonomyId,
-  });
-
+class const GetTaxonomyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> taxonomyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTaxonomyArgs {
     };
   }
 
-  factory GetTaxonomyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTaxonomyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taxonomyId: pulumi.Input.fromValue(map['taxonomyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      taxonomyId: pulumi.decodeInput(map['taxonomyId'], pulumi.decodeString),
     );
   }
 }

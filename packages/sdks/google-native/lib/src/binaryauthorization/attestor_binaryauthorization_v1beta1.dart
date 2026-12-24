@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attestor_binaryauthorization_v1beta1_args.dart';
 import 'user_owned_drydock_note_response.dart';
 
@@ -6,15 +7,20 @@ import 'user_owned_drydock_note_response.dart';
 class AttestorBinaryauthorizationV1beta1 extends pulumi.CustomResource {
   /// Required. The attestors ID.
   late final pulumi.Output<String> attestorId;
+
   /// Optional. A descriptive comment. This field may be updated. The field may be displayed in chooser dialogs.
   late final pulumi.Output<String> description;
+
   /// Optional. A checksum, returned by the server, that can be sent on update requests to ensure the attestor has an up-to-date value before attempting to update it. See https://google.aip.dev/154.
   late final pulumi.Output<String> etag;
+
   /// The resource name, in the format: `projects/*/attestors/*`. This field may not be updated.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// Time when the attestor was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// A Drydock ATTESTATION_AUTHORITY Note, created by the user.
   late final pulumi.Output<UserOwnedDrydockNoteResponse> userOwnedDrydockNote;
 
@@ -27,18 +33,27 @@ class AttestorBinaryauthorizationV1beta1 extends pulumi.CustomResource {
     AttestorBinaryauthorizationV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:binaryauthorization/v1beta1:Attestor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['attestorId', 'project']).merge(options),
-        ) {
+         'google-native:binaryauthorization/v1beta1:Attestor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['attestorId', 'project'],
+         ).merge(options),
+       ) {
     attestorId = registerOutput<String>('attestorId');
     description = registerOutput<String>('description');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    userOwnedDrydockNote = registerOutput<UserOwnedDrydockNoteResponse>('userOwnedDrydockNote', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserOwnedDrydockNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userOwnedDrydockNote = registerOutput<UserOwnedDrydockNoteResponse>(
+      'userOwnedDrydockNote',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserOwnedDrydockNoteResponse.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AttestorBinaryauthorizationV1beta1] resource.
@@ -53,9 +68,15 @@ class AttestorBinaryauthorizationV1beta1 extends pulumi.CustomResource {
     attestorId = registerOutput<String>('attestorId');
     description = registerOutput<String>('description');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    userOwnedDrydockNote = registerOutput<UserOwnedDrydockNoteResponse>('userOwnedDrydockNote', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserOwnedDrydockNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userOwnedDrydockNote = registerOutput<UserOwnedDrydockNoteResponse>(
+      'userOwnedDrydockNote',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserOwnedDrydockNoteResponse.fromMap,
+      ),
+    );
   }
 }

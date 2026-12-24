@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig {
+class const PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig({
   /// ARN of the cross-account role to assume.
-  final pulumi.Input<String?>? crossAccountRole;
+  final pulumi.Input<String?>? crossAccountRole,
+
   /// Map of regions to DB instance ARNs. Provide an ARN for each region in the plan.
-  final pulumi.Input<Map<String, String>> dbInstanceArnMap;
+  required final pulumi.Input<Map<String, String>> dbInstanceArnMap,
+
   /// External ID for cross-account role assumption.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// Timeout in minutes.
-  final pulumi.Input<int?>? timeoutMinutes;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig].
-  /// [crossAccountRole] ARN of the cross-account role to assume.
-  /// [dbInstanceArnMap] Map of regions to DB instance ARNs. Provide an ARN for each region in the plan.
-  /// [externalId] External ID for cross-account role assumption.
-  /// [timeoutMinutes] Timeout in minutes.
-  const PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig({
-    this.crossAccountRole,
-    required this.dbInstanceArnMap,
-    this.externalId,
-    this.timeoutMinutes,
-  });
-
+  final pulumi.Input<int?>? timeoutMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossAccountRole': ?crossAccountRole,
@@ -33,12 +24,24 @@ class PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig {
     };
   }
 
-  factory PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepRdsPromoteReadReplicaConfig(
-      crossAccountRole: (() { final guardedValue = map['crossAccountRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dbInstanceArnMap: pulumi.Input.fromValue((map['dbInstanceArnMap'] as Map).cast<String, String>()),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeoutMinutes: (() { final guardedValue = map['timeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossAccountRole: pulumi.decodeOptionalInput(
+        map['crossAccountRole'],
+        pulumi.decodeString,
+      ),
+      dbInstanceArnMap: pulumi.decodeInput(
+        map['dbInstanceArnMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      timeoutMinutes: pulumi.decodeOptionalInput(
+        map['timeoutMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

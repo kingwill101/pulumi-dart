@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listFeatureSubscription.
-class ListFeatureSubscriptionResult {
+class const ListFeatureSubscriptionResult({
   /// Features with enabled status
-  final Map<String, bool>? features;
-
-  /// Creates a new [ListFeatureSubscriptionResult].
-  /// [features] Features with enabled status
-  const ListFeatureSubscriptionResult({
-    this.features,
-  });
-
+  final Map<String, bool>? features,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'features': ?features,
-    };
+    return <String, dynamic>{'features': ?features};
   }
 
-  factory ListFeatureSubscriptionResult.fromMap(Map<String, dynamic> map) {
-    return ListFeatureSubscriptionResult(
-      features: (() { final guardedValue = map['features']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      features: pulumi.decodeOptional(
+        map['features'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
     );
   }
 }

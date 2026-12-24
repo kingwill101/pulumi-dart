@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connector_args.dart';
 import 'get_connector_result.dart';
 import 'get_organization_args.dart';
@@ -50,11 +51,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Get the properties of a specific Organization resource.
@@ -81,11 +84,13 @@ pulumi.Output<GetOrganizationResult> getOrganizationOutput(
   GetOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:getOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:getOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationResult.fromMap);
 }
 
 /// Get cluster by Id
@@ -108,15 +113,18 @@ Future<GetOrganizationClusterByIdResult> getOrganizationClusterById(
   return GetOrganizationClusterByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationClusterByIdResult> getOrganizationClusterByIdOutput(
+pulumi.Output<GetOrganizationClusterByIdResult>
+getOrganizationClusterByIdOutput(
   GetOrganizationClusterByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:getOrganizationClusterById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationClusterByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:getOrganizationClusterById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationClusterByIdResult.fromMap);
 }
 
 /// Get Environment details by environment Id
@@ -139,15 +147,18 @@ Future<GetOrganizationEnvironmentByIdResult> getOrganizationEnvironmentById(
   return GetOrganizationEnvironmentByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationEnvironmentByIdResult> getOrganizationEnvironmentByIdOutput(
+pulumi.Output<GetOrganizationEnvironmentByIdResult>
+getOrganizationEnvironmentByIdOutput(
   GetOrganizationEnvironmentByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:getOrganizationEnvironmentById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationEnvironmentByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:getOrganizationEnvironmentById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationEnvironmentByIdResult.fromMap);
 }
 
 /// Get confluent topic by Name
@@ -174,11 +185,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Cluster details
@@ -205,11 +218,13 @@ pulumi.Output<ListAccessClustersResult> listAccessClustersOutput(
   ListAccessClustersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessClusters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessClustersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessClusters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessClustersResult.fromMap);
 }
 
 /// Environment list of an organization
@@ -236,11 +251,13 @@ pulumi.Output<ListAccessEnvironmentsResult> listAccessEnvironmentsOutput(
   ListAccessEnvironmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessEnvironments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessEnvironmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessEnvironments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessEnvironmentsResult.fromMap);
 }
 
 /// Organization accounts invitation details
@@ -267,11 +284,13 @@ pulumi.Output<ListAccessInvitationsResult> listAccessInvitationsOutput(
   ListAccessInvitationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessInvitations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessInvitationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessInvitations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessInvitationsResult.fromMap);
 }
 
 /// Organization role bindings
@@ -298,11 +317,13 @@ pulumi.Output<ListAccessRoleBindingNameResult> listAccessRoleBindingNameOutput(
   ListAccessRoleBindingNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessRoleBindingName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessRoleBindingNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessRoleBindingName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessRoleBindingNameResult.fromMap);
 }
 
 /// Organization role bindings
@@ -329,11 +350,13 @@ pulumi.Output<ListAccessRoleBindingsResult> listAccessRoleBindingsOutput(
   ListAccessRoleBindingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessRoleBindings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessRoleBindingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessRoleBindings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessRoleBindingsResult.fromMap);
 }
 
 /// Organization service accounts details
@@ -360,11 +383,13 @@ pulumi.Output<ListAccessServiceAccountsResult> listAccessServiceAccountsOutput(
   ListAccessServiceAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessServiceAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessServiceAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessServiceAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessServiceAccountsResult.fromMap);
 }
 
 /// Organization users details
@@ -391,11 +416,13 @@ pulumi.Output<ListAccessUsersResult> listAccessUsersOutput(
   ListAccessUsersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listAccessUsers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccessUsersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listAccessUsers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccessUsersResult.fromMap);
 }
 
 /// cloud provider regions available for creating Schema Registry clusters.
@@ -422,9 +449,11 @@ pulumi.Output<ListOrganizationRegionsResult> listOrganizationRegionsOutput(
   ListOrganizationRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confluent:listOrganizationRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListOrganizationRegionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confluent:listOrganizationRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListOrganizationRegionsResult.fromMap);
 }

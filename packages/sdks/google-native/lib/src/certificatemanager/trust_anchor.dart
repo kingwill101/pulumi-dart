@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a trust anchor.
-class TrustAnchor {
+class const TrustAnchor({
   /// PEM root certificate of the PKI used for validation. Each certificate provided in PEM format may occupy up to 5kB.
-  final pulumi.Input<String?>? pemCertificate;
-
-  /// Creates a new [TrustAnchor].
-  /// [pemCertificate] PEM root certificate of the PKI used for validation. Each certificate provided in PEM format may occupy up to 5kB.
-  const TrustAnchor({
-    this.pemCertificate,
-  });
-
+  final pulumi.Input<String?>? pemCertificate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pemCertificate': ?pemCertificate,
-    };
+    return <String, dynamic>{'pemCertificate': ?pemCertificate};
   }
 
-  factory TrustAnchor.fromMap(Map<String, dynamic> map) {
-    return TrustAnchor(
-      pemCertificate: (() { final guardedValue = map['pemCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pemCertificate: pulumi.decodeOptionalInput(
+        map['pemCertificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

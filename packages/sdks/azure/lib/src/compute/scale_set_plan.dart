@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScaleSetPlan {
+class const ScaleSetPlan({
   /// Specifies the name of the image from the marketplace.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the product of the image from the marketplace.
-  final pulumi.Input<String> product;
+  required final pulumi.Input<String> product,
+
   /// Specifies the publisher of the image.
-  final pulumi.Input<String> publisher;
-
-  /// Creates a new [ScaleSetPlan].
-  /// [name] Specifies the name of the image from the marketplace.
-  /// [product] Specifies the product of the image from the marketplace.
-  /// [publisher] Specifies the publisher of the image.
-  const ScaleSetPlan({
-    required this.name,
-    required this.product,
-    required this.publisher,
-  });
-
+  required final pulumi.Input<String> publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,11 @@ class ScaleSetPlan {
     };
   }
 
-  factory ScaleSetPlan.fromMap(Map<String, dynamic> map) {
-    return ScaleSetPlan(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      product: pulumi.Input.fromValue(map['product'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      product: pulumi.decodeInput(map['product'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
     );
   }
 }

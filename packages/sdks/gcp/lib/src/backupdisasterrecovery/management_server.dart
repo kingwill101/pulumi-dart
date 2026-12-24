@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'management_server_args.dart';
 import 'management_server_management_uri.dart';
 import 'management_server_network.dart';
@@ -324,21 +325,28 @@ class ManagementServer extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location for the management server (management console)
   late final pulumi.Output<String> location;
+
   /// The management console URI
   /// Structure is documented below.
   late final pulumi.Output<List<ManagementServerManagementUri>> managementUris;
+
   /// The name of management server (management console)
   late final pulumi.Output<String> name;
+
   /// Network details to create management server (management console).
   /// Structure is documented below.
   late final pulumi.Output<List<ManagementServerNetwork>?> networks;
+
   /// The oauth2ClientId of management console.
   late final pulumi.Output<String> oauth2ClientId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The type of management server (management console).
   /// Default value is `BACKUP_RESTORE`.
   /// Possible values are: `BACKUP_RESTORE`.
@@ -353,16 +361,32 @@ class ManagementServer extends pulumi.CustomResource {
     ManagementServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/managementServer:ManagementServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:backupdisasterrecovery/managementServer:ManagementServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    managementUris = registerOutput<List<ManagementServerManagementUri>>('managementUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerManagementUri>(guardedValue, (value) => ManagementServerManagementUri.fromMap((value as Map).cast<String, dynamic>())); });
+    managementUris = registerOutput<List<ManagementServerManagementUri>>(
+      'managementUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagementServerManagementUri.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ManagementServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerNetwork>(guardedValue, (value) => ManagementServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ManagementServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementServerNetwork.fromMap),
+      ),
+    );
     oauth2ClientId = registerOutput<String>('oauth2ClientId');
     project = registerOutput<String>('project');
     type = registerOutput<String?>('type');
@@ -387,16 +411,32 @@ class ManagementServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/managementServer:ManagementServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:backupdisasterrecovery/managementServer:ManagementServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    managementUris = registerOutput<List<ManagementServerManagementUri>>('managementUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerManagementUri>(guardedValue, (value) => ManagementServerManagementUri.fromMap((value as Map).cast<String, dynamic>())); });
+    managementUris = registerOutput<List<ManagementServerManagementUri>>(
+      'managementUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagementServerManagementUri.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ManagementServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerNetwork>(guardedValue, (value) => ManagementServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ManagementServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementServerNetwork.fromMap),
+      ),
+    );
     oauth2ClientId = registerOutput<String>('oauth2ClientId');
     project = registerOutput<String>('project');
     type = registerOutput<String?>('type');
@@ -413,9 +453,25 @@ class ManagementServer extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    managementUris = registerOutput<List<ManagementServerManagementUri>>('managementUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerManagementUri>(guardedValue, (value) => ManagementServerManagementUri.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ManagementServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementServerNetwork>(guardedValue, (value) => ManagementServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    managementUris = registerOutput<List<ManagementServerManagementUri>>(
+      'managementUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagementServerManagementUri.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networks = registerOutput<List<ManagementServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementServerNetwork.fromMap),
+      ),
+    );
     oauth2ClientId = registerOutput<String>('oauth2ClientId');
     project = registerOutput<String>('project');
     type = registerOutput<String?>('type');

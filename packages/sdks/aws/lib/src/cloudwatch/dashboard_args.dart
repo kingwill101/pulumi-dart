@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Dashboard.
 /// {@endtemplate}
 /// {@macro pulumi_cloudwatch_dashboard_dashboard_args_doc}
-class DashboardArgs {
+class const DashboardArgs({
   /// The detailed information about the dashboard, including what widgets are included and their location on the dashboard. You can read more about the body structure in the [documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html).
-  final pulumi.Input<String> dashboardBody;
+  required final pulumi.Input<String> dashboardBody,
+
   /// The name of the dashboard.
-  final pulumi.Input<String> dashboardName;
+  required final pulumi.Input<String> dashboardName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DashboardArgs].
-  /// [dashboardBody] The detailed information about the dashboard, including what widgets are included and their location on the dashboard. You can read more about the body structure in the [documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html).
-  /// [dashboardName] The name of the dashboard.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DashboardArgs({
-    required this.dashboardBody,
-    required this.dashboardName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dashboardBody': dashboardBody,
@@ -32,11 +24,17 @@ class DashboardArgs {
     };
   }
 
-  factory DashboardArgs.fromMap(Map<String, dynamic> map) {
-    return DashboardArgs(
-      dashboardBody: pulumi.Input.fromValue(map['dashboardBody'] as String),
-      dashboardName: pulumi.Input.fromValue(map['dashboardName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dashboardBody: pulumi.decodeInput(
+        map['dashboardBody'],
+        pulumi.decodeString,
+      ),
+      dashboardName: pulumi.decodeInput(
+        map['dashboardName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

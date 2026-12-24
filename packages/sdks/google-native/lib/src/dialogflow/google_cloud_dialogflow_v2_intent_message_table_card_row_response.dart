@@ -1,34 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_dialogflow_v2_intent_message_table_card_cell_response.dart';
 
 /// Row of TableCard.
-class GoogleCloudDialogflowV2IntentMessageTableCardRowResponse {
+class const GoogleCloudDialogflowV2IntentMessageTableCardRowResponse({
   /// Optional. List of cells that make up this row.
-  final pulumi.Input<List<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse>> cells;
+  required final pulumi.Input<
+    List<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse>
+  >
+  cells,
+
   /// Optional. Whether to add a visual divider after this row.
-  final pulumi.Input<bool> dividerAfter;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageTableCardRowResponse].
-  /// [cells] Optional. List of cells that make up this row.
-  /// [dividerAfter] Optional. Whether to add a visual divider after this row.
-  const GoogleCloudDialogflowV2IntentMessageTableCardRowResponse({
-    required this.cells,
-    required this.dividerAfter,
-  });
-
+  required final pulumi.Input<bool> dividerAfter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'cells': pulumi.Input.mapInputValue<List<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse>, List<Map<String, dynamic>>>(cells, (value) => pulumi.Input.encodeList<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'cells':
+          pulumi.Input.mapInputValue<
+            List<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse>,
+            List<Map<String, dynamic>>
+          >(
+            cells,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GoogleCloudDialogflowV2IntentMessageTableCardCellResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dividerAfter': dividerAfter,
     };
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageTableCardRowResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageTableCardRowResponse(
-      cells: pulumi.Input.fromValue(pulumi.Input.decodeList<GoogleCloudDialogflowV2IntentMessageTableCardCellResponse>(map['cells']!, (value) => GoogleCloudDialogflowV2IntentMessageTableCardCellResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      dividerAfter: pulumi.Input.fromValue(map['dividerAfter'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cells: pulumi.decodeInput(
+        map['cells'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudDialogflowV2IntentMessageTableCardCellResponse.fromMap,
+        ),
+      ),
+      dividerAfter: pulumi.decodeInput(map['dividerAfter'], pulumi.decodeBool),
     );
   }
 }

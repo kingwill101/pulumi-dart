@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of DataSourceLevelMetricsBehaviorEnumValue
-class DataSourceLevelMetricsBehaviorEnumValue {
+class const DataSourceLevelMetricsBehaviorEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [DataSourceLevelMetricsBehaviorEnumValue].
-  /// [value] Property value
-  const DataSourceLevelMetricsBehaviorEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory DataSourceLevelMetricsBehaviorEnumValue.fromMap(Map<String, dynamic> map) {
-    return DataSourceLevelMetricsBehaviorEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

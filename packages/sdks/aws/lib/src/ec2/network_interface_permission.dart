@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_interface_permission_args.dart';
 import 'network_interface_permission_state.dart';
 import 'network_interface_permission_timeouts.dart';
@@ -228,12 +229,16 @@ import 'network_interface_permission_timeouts.dart';
 class NetworkInterfacePermission extends pulumi.CustomResource {
   /// Amazon Web Services account ID.
   late final pulumi.Output<String> awsAccountId;
+
   /// ID of the network interface.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// ENI permission ID.
   late final pulumi.Output<String> networkInterfacePermissionId;
+
   /// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
   late final pulumi.Output<String> permission;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<NetworkInterfacePermissionTimeouts?> timeouts;
@@ -247,17 +252,25 @@ class NetworkInterfacePermission extends pulumi.CustomResource {
     NetworkInterfacePermissionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInterfacePermission:NetworkInterfacePermission',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/networkInterfacePermission:NetworkInterfacePermission',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
-    networkInterfacePermissionId = registerOutput<String>('networkInterfacePermissionId');
+    networkInterfacePermissionId = registerOutput<String>(
+      'networkInterfacePermissionId',
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkInterfacePermissionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkInterfacePermissionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [NetworkInterfacePermission] resource's state with the given [name] and [id].
@@ -279,17 +292,25 @@ class NetworkInterfacePermission extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInterfacePermission:NetworkInterfacePermission',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/networkInterfacePermission:NetworkInterfacePermission',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
-    networkInterfacePermissionId = registerOutput<String>('networkInterfacePermissionId');
+    networkInterfacePermissionId = registerOutput<String>(
+      'networkInterfacePermissionId',
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkInterfacePermissionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkInterfacePermissionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkInterfacePermission] resource.
@@ -303,9 +324,17 @@ class NetworkInterfacePermission extends pulumi.CustomResource {
       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
-    networkInterfacePermissionId = registerOutput<String>('networkInterfacePermissionId');
+    networkInterfacePermissionId = registerOutput<String>(
+      'networkInterfacePermissionId',
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkInterfacePermissionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NetworkInterfacePermissionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkInterfacePermissionTimeouts.fromMap,
+      ),
+    );
   }
 }

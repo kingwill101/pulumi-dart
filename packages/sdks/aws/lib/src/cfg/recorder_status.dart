@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'recorder_status_args.dart';
 import 'recorder_status_state.dart';
 
@@ -583,8 +584,10 @@ import 'recorder_status_state.dart';
 class RecorderStatus extends pulumi.CustomResource {
   /// Whether the configuration recorder should be enabled or disabled.
   late final pulumi.Output<bool> isEnabled;
+
   /// The name of the configuration recorder.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -597,11 +600,11 @@ class RecorderStatus extends pulumi.CustomResource {
     RecorderStatusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/recorderStatus:RecorderStatus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cfg/recorderStatus:RecorderStatus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     isEnabled = registerOutput<bool>('isEnabled');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -626,11 +629,11 @@ class RecorderStatus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/recorderStatus:RecorderStatus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cfg/recorderStatus:RecorderStatus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     isEnabled = registerOutput<bool>('isEnabled');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -646,7 +649,7 @@ class RecorderStatus extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     isEnabled = registerOutput<bool>('isEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

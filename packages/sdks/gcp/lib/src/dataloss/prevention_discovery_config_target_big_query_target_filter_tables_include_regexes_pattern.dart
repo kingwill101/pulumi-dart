@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern {
+class const PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern({
   /// if unset, this property matches all datasets
-  final pulumi.Input<String?>? datasetIdRegex;
+  final pulumi.Input<String?>? datasetIdRegex,
+
   /// For organizations, if unset, will match all projects. Has no effect for data profile configurations created within a project.
-  final pulumi.Input<String?>? projectIdRegex;
+  final pulumi.Input<String?>? projectIdRegex,
+
   /// if unset, this property matches all tables
-  final pulumi.Input<String?>? tableIdRegex;
-
-  /// Creates a new [PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern].
-  /// [datasetIdRegex] if unset, this property matches all datasets
-  /// [projectIdRegex] For organizations, if unset, will match all projects. Has no effect for data profile configurations created within a project.
-  /// [tableIdRegex] if unset, this property matches all tables
-  const PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern({
-    this.datasetIdRegex,
-    this.projectIdRegex,
-    this.tableIdRegex,
-  });
-
+  final pulumi.Input<String?>? tableIdRegex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetIdRegex': ?datasetIdRegex,
@@ -28,11 +20,20 @@ class PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPat
     };
   }
 
-  factory PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern.fromMap(Map<String, dynamic> map) {
-    return PreventionDiscoveryConfigTargetBigQueryTargetFilterTablesIncludeRegexesPattern(
-      datasetIdRegex: (() { final guardedValue = map['datasetIdRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectIdRegex: (() { final guardedValue = map['projectIdRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableIdRegex: (() { final guardedValue = map['tableIdRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetIdRegex: pulumi.decodeOptionalInput(
+        map['datasetIdRegex'],
+        pulumi.decodeString,
+      ),
+      projectIdRegex: pulumi.decodeOptionalInput(
+        map['projectIdRegex'],
+        pulumi.decodeString,
+      ),
+      tableIdRegex: pulumi.decodeOptionalInput(
+        map['tableIdRegex'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

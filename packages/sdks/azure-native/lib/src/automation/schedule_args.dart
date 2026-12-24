@@ -1,65 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'advanced_schedule.dart';
 
 /// {@template pulumi_automation_schedule_args_doc}
 /// The set of arguments for Schedule.
 /// {@endtemplate}
 /// {@macro pulumi_automation_schedule_args_doc}
-class ScheduleArgs {
+class const ScheduleArgs({
   /// Gets or sets the AdvancedSchedule.
-  final pulumi.Input<AdvancedSchedule?>? advancedSchedule;
+  final pulumi.Input<AdvancedSchedule?>? advancedSchedule,
+
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// Gets or sets the description of the schedule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets or sets the end time of the schedule.
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// Gets or sets the frequency of the schedule.
-  final pulumi.Input<dynamic> frequency;
+  required final pulumi.Input<dynamic> frequency,
+
   /// Gets or sets the interval of the schedule.
-  final pulumi.Input<dynamic>? interval;
+  final pulumi.Input<dynamic>? interval,
+
   /// Gets or sets the name of the Schedule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The schedule name.
-  final pulumi.Input<String?>? scheduleName;
+  final pulumi.Input<String?>? scheduleName,
+
   /// Gets or sets the start time of the schedule.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Gets or sets the time zone of the schedule.
-  final pulumi.Input<String?>? timeZone;
-
-  /// Creates a new [ScheduleArgs].
-  /// [advancedSchedule] Gets or sets the AdvancedSchedule.
-  /// [automationAccountName] The name of the automation account.
-  /// [description] Gets or sets the description of the schedule.
-  /// [expiryTime] Gets or sets the end time of the schedule.
-  /// [frequency] Gets or sets the frequency of the schedule.
-  /// [interval] Gets or sets the interval of the schedule.
-  /// [name] Gets or sets the name of the Schedule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scheduleName] The schedule name.
-  /// [startTime] Gets or sets the start time of the schedule.
-  /// [timeZone] Gets or sets the time zone of the schedule.
-  const ScheduleArgs({
-    this.advancedSchedule,
-    required this.automationAccountName,
-    this.description,
-    this.expiryTime,
-    required this.frequency,
-    this.interval,
-    required this.name,
-    required this.resourceGroupName,
-    this.scheduleName,
-    required this.startTime,
-    this.timeZone,
-  });
-
+  final pulumi.Input<String?>? timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedSchedule': ?pulumi.Input.mapOptionalInputValue<AdvancedSchedule, Map<String, dynamic>>(advancedSchedule, (value) => value.toMap()),
+      'advancedSchedule':
+          ?pulumi.Input.mapOptionalInputValue<
+            AdvancedSchedule,
+            Map<String, dynamic>
+          >(advancedSchedule, (value) => value.toMap()),
       'automationAccountName': automationAccountName,
       'description': ?description,
       'expiryTime': ?expiryTime,
@@ -73,19 +62,40 @@ class ScheduleArgs {
     };
   }
 
-  factory ScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return ScheduleArgs(
-      advancedSchedule: (() { final guardedValue = map['advancedSchedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AdvancedSchedule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frequency: pulumi.Input.fromValue(map['frequency']),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scheduleName: (() { final guardedValue = map['scheduleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedSchedule: pulumi.decodeOptionalObjectInput(
+        map['advancedSchedule'],
+        AdvancedSchedule.fromMap,
+      ),
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      frequency: pulumi.decodeInput(map['frequency'], (value) => value),
+      interval: pulumi.decodeOptionalInput(map['interval'], (value) => value),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scheduleName: pulumi.decodeOptionalInput(
+        map['scheduleName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

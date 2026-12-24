@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_queue_iam_policy_args.dart';
 import 'get_queue_iam_policy_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetQueueIamPolicyResult> getQueueIamPolicyOutput(
   GetQueueIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudtasks/getQueueIamPolicy:getQueueIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudtasks/getQueueIamPolicy:getQueueIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueIamPolicyResult.fromMap);
 }

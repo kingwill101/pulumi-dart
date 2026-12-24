@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDedicatedInferenceSizesSizeGpus {
+class const GetDedicatedInferenceSizesSizeGpus({
   /// The number of GPUs.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// The GPU model slug.
-  final pulumi.Input<String> slug;
+  required final pulumi.Input<String> slug,
+
   /// The VRAM per GPU in GiB.
-  final pulumi.Input<int> vramGb;
-
-  /// Creates a new [GetDedicatedInferenceSizesSizeGpus].
-  /// [count] The number of GPUs.
-  /// [slug] The GPU model slug.
-  /// [vramGb] The VRAM per GPU in GiB.
-  const GetDedicatedInferenceSizesSizeGpus({
-    required this.count,
-    required this.slug,
-    required this.vramGb,
-  });
-
+  required final pulumi.Input<int> vramGb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'slug': slug,
-      'vramGb': vramGb,
-    };
+    return <String, dynamic>{'count': count, 'slug': slug, 'vramGb': vramGb};
   }
 
-  factory GetDedicatedInferenceSizesSizeGpus.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedInferenceSizesSizeGpus(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      slug: pulumi.Input.fromValue(map['slug'] as String),
-      vramGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vramGb'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      slug: pulumi.decodeInput(map['slug'], pulumi.decodeString),
+      vramGb: pulumi.decodeInput(map['vramGb'], pulumi.decodeInt),
     );
   }
 }

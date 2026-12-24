@@ -6,26 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutokeyConfig.
 /// {@endtemplate}
 /// {@macro pulumi_kms_get_autokey_config_get_autokey_config_args_doc}
-class GetAutokeyConfigArgs {
+class const GetAutokeyConfigArgs({
   /// The folder in which the AutokeyConfig is configured. If it
   /// is not provided, the provider folder is used.
-  final pulumi.Input<String> folder;
-
-  /// Creates a new [GetAutokeyConfigArgs].
-  /// [folder] The folder in which the AutokeyConfig is configured. If it
-  const GetAutokeyConfigArgs({
-    required this.folder,
-  });
-
+  required final pulumi.Input<String> folder,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'folder': folder,
-    };
+    return <String, dynamic>{'folder': folder};
   }
 
-  factory GetAutokeyConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutokeyConfigArgs(
-      folder: pulumi.Input.fromValue(map['folder'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(folder: pulumi.decodeInput(map['folder'], pulumi.decodeString));
   }
 }

@@ -39,7 +39,7 @@ func TestGeneratePackageAllowsPartialInlineReturnTypeProperties(t *testing.T) {
 	require.NoError(t, err)
 
 	_, content := readGeneratedPackageLibraries(t, targetDir, "pulumi_sample")
-	assert.Contains(t, content, "class GetValuesResult")
-	assert.Contains(t, content, "final List<String>? results;")
-	assert.Contains(t, content, "this.results")
+	assert.Contains(t, content, "class const GetValuesResult({")
+	assert.Contains(t, content, "final List<String>? results,")
+	assert.Contains(t, content, "factory fromMap(Map<String, dynamic> map)")
 }

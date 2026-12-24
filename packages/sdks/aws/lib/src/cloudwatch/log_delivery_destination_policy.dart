@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_delivery_destination_policy_args.dart';
 import 'log_delivery_destination_policy_state.dart';
 
@@ -141,8 +142,10 @@ import 'log_delivery_destination_policy_state.dart';
 class LogDeliveryDestinationPolicy extends pulumi.CustomResource {
   /// The name of the delivery destination to assign this policy to.
   late final pulumi.Output<String> deliveryDestinationName;
+
   /// The contents of the policy.
   late final pulumi.Output<String> deliveryDestinationPolicy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -155,13 +158,15 @@ class LogDeliveryDestinationPolicy extends pulumi.CustomResource {
     LogDeliveryDestinationPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logDeliveryDestinationPolicy:LogDeliveryDestinationPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logDeliveryDestinationPolicy:LogDeliveryDestinationPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     deliveryDestinationName = registerOutput<String>('deliveryDestinationName');
-    deliveryDestinationPolicy = registerOutput<String>('deliveryDestinationPolicy');
+    deliveryDestinationPolicy = registerOutput<String>(
+      'deliveryDestinationPolicy',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -184,13 +189,15 @@ class LogDeliveryDestinationPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logDeliveryDestinationPolicy:LogDeliveryDestinationPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logDeliveryDestinationPolicy:LogDeliveryDestinationPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deliveryDestinationName = registerOutput<String>('deliveryDestinationName');
-    deliveryDestinationPolicy = registerOutput<String>('deliveryDestinationPolicy');
+    deliveryDestinationPolicy = registerOutput<String>(
+      'deliveryDestinationPolicy',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -204,7 +211,9 @@ class LogDeliveryDestinationPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deliveryDestinationName = registerOutput<String>('deliveryDestinationName');
-    deliveryDestinationPolicy = registerOutput<String>('deliveryDestinationPolicy');
+    deliveryDestinationPolicy = registerOutput<String>(
+      'deliveryDestinationPolicy',
+    );
     region = registerOutput<String>('region');
   }
 }

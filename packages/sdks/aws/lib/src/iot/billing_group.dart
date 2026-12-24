@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'billing_group_args.dart';
 import 'billing_group_metadata.dart';
 import 'billing_group_properties.dart';
@@ -164,15 +165,20 @@ class BillingGroup extends pulumi.CustomResource {
   /// The ARN of the Billing Group.
   late final pulumi.Output<String> arn;
   late final pulumi.Output<List<BillingGroupMetadata>> metadatas;
+
   /// The name of the Billing Group.
   late final pulumi.Output<String> name;
+
   /// The Billing Group properties. Defined below.
   late final pulumi.Output<BillingGroupProperties?> properties;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The current version of the Billing Group record in the registry.
   late final pulumi.Output<int> version;
 
@@ -185,18 +191,40 @@ class BillingGroup extends pulumi.CustomResource {
     BillingGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/billingGroup:BillingGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iot/billingGroup:BillingGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    metadatas = registerOutput<List<BillingGroupMetadata>>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BillingGroupMetadata>(guardedValue, (value) => BillingGroupMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    metadatas = registerOutput<List<BillingGroupMetadata>>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BillingGroupMetadata.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    properties = registerOutput<BillingGroupProperties?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BillingGroupProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<BillingGroupProperties?>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BillingGroupProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -219,18 +247,40 @@ class BillingGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/billingGroup:BillingGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iot/billingGroup:BillingGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    metadatas = registerOutput<List<BillingGroupMetadata>>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BillingGroupMetadata>(guardedValue, (value) => BillingGroupMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    metadatas = registerOutput<List<BillingGroupMetadata>>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BillingGroupMetadata.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    properties = registerOutput<BillingGroupProperties?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BillingGroupProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<BillingGroupProperties?>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BillingGroupProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -244,12 +294,34 @@ class BillingGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    metadatas = registerOutput<List<BillingGroupMetadata>>('metadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BillingGroupMetadata>(guardedValue, (value) => BillingGroupMetadata.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<BillingGroupProperties?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BillingGroupProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadatas = registerOutput<List<BillingGroupMetadata>>(
+      'metadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BillingGroupMetadata.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    properties = registerOutput<BillingGroupProperties?>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BillingGroupProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

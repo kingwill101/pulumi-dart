@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImagePipelineSchedule {
+class const GetImagePipelineSchedule({
   /// Condition when the pipeline should trigger a new image build.
-  final pulumi.Input<String> pipelineExecutionStartCondition;
+  required final pulumi.Input<String> pipelineExecutionStartCondition,
+
   /// Cron expression of how often the pipeline start condition is evaluated.
-  final pulumi.Input<String> scheduleExpression;
-
-  /// Creates a new [GetImagePipelineSchedule].
-  /// [pipelineExecutionStartCondition] Condition when the pipeline should trigger a new image build.
-  /// [scheduleExpression] Cron expression of how often the pipeline start condition is evaluated.
-  const GetImagePipelineSchedule({
-    required this.pipelineExecutionStartCondition,
-    required this.scheduleExpression,
-  });
-
+  required final pulumi.Input<String> scheduleExpression,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pipelineExecutionStartCondition': pipelineExecutionStartCondition,
@@ -23,10 +16,16 @@ class GetImagePipelineSchedule {
     };
   }
 
-  factory GetImagePipelineSchedule.fromMap(Map<String, dynamic> map) {
-    return GetImagePipelineSchedule(
-      pipelineExecutionStartCondition: pulumi.Input.fromValue(map['pipelineExecutionStartCondition'] as String),
-      scheduleExpression: pulumi.Input.fromValue(map['scheduleExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipelineExecutionStartCondition: pulumi.decodeInput(
+        map['pipelineExecutionStartCondition'],
+        pulumi.decodeString,
+      ),
+      scheduleExpression: pulumi.decodeInput(
+        map['scheduleExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

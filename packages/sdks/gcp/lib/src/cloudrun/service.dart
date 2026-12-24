@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_metadata.dart';
 import 'service_state.dart';
@@ -3112,6 +3113,7 @@ class Service extends pulumi.CustomResource {
   /// (For legacy support, if `template.metadata.name` is unset in state while
   /// this field is set to false, the revision name will still autogenerate.)
   late final pulumi.Output<bool?> autogenerateRevisionName;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3119,23 +3121,29 @@ class Service extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location of the cloud run instance. eg us-central1
   late final pulumi.Output<String> location;
+
   /// Metadata associated with this Service, including name, namespace, labels,
   /// and annotations.
   /// Structure is documented below.
   late final pulumi.Output<ServiceMetadata> metadata;
+
   /// Name must be unique within a Google Cloud project and region.
   /// Is required when creating resources. Name is primarily intended
   /// for creation idempotence and configuration definition. Cannot be updated.
   /// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// (Output)
   /// Status of the condition, one of True, False, Unknown.
   late final pulumi.Output<List<ServiceStatus>> statuses;
+
   /// template holds the latest specification for the Revision to
   /// be stamped out. The template references the container image, and may also
   /// include labels and annotations that should be attached to the Revision.
@@ -3147,6 +3155,7 @@ class Service extends pulumi.CustomResource {
   /// responsible for materializing the container image from source.
   /// Structure is documented below.
   late final pulumi.Output<ServiceTemplate?> template;
+
   /// Traffic specifies how to distribute traffic over a collection of Knative Revisions
   /// and Configurations
   /// Structure is documented below.
@@ -3161,20 +3170,42 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrun/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    autogenerateRevisionName = registerOutput<bool?>('autogenerateRevisionName');
+         'gcp:cloudrun/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    autogenerateRevisionName = registerOutput<bool?>(
+      'autogenerateRevisionName',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<ServiceMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ServiceMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMetadata.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    statuses = registerOutput<List<ServiceStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceStatus>(guardedValue, (value) => ServiceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    template = registerOutput<ServiceTemplate?>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<ServiceStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceStatus.fromMap),
+      ),
+    );
+    template = registerOutput<ServiceTemplate?>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -3196,20 +3227,42 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrun/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autogenerateRevisionName = registerOutput<bool?>('autogenerateRevisionName');
+         'gcp:cloudrun/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autogenerateRevisionName = registerOutput<bool?>(
+      'autogenerateRevisionName',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<ServiceMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ServiceMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMetadata.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    statuses = registerOutput<List<ServiceStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceStatus>(guardedValue, (value) => ServiceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    template = registerOutput<ServiceTemplate?>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<ServiceStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceStatus.fromMap),
+      ),
+    );
+    template = registerOutput<ServiceTemplate?>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -3221,14 +3274,36 @@ class Service extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autogenerateRevisionName = registerOutput<bool?>('autogenerateRevisionName');
+    autogenerateRevisionName = registerOutput<bool?>(
+      'autogenerateRevisionName',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<ServiceMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<ServiceMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMetadata.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    statuses = registerOutput<List<ServiceStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceStatus>(guardedValue, (value) => ServiceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    template = registerOutput<ServiceTemplate?>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<ServiceStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceStatus.fromMap),
+      ),
+    );
+    template = registerOutput<ServiceTemplate?>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
   }
 }

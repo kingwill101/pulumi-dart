@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewall.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_firewall_get_firewall_args_doc}
-class GetFirewallArgs {
+class const GetFirewallArgs({
   /// Whether DNS proxy is enabled. It will forward DNS requests to the DNS servers when it is `true`.
-  final pulumi.Input<bool?>? dnsProxyEnabled;
+  final pulumi.Input<bool?>? dnsProxyEnabled,
+
   /// The name of the Azure Firewall.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group in which the Azure Firewall exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFirewallArgs].
-  /// [dnsProxyEnabled] Whether DNS proxy is enabled. It will forward DNS requests to the DNS servers when it is `true`.
-  /// [name] The name of the Azure Firewall.
-  /// [resourceGroupName] The name of the Resource Group in which the Azure Firewall exists.
-  const GetFirewallArgs({
-    this.dnsProxyEnabled,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsProxyEnabled': ?dnsProxyEnabled,
@@ -32,11 +24,17 @@ class GetFirewallArgs {
     };
   }
 
-  factory GetFirewallArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallArgs(
-      dnsProxyEnabled: (() { final guardedValue = map['dnsProxyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsProxyEnabled: pulumi.decodeOptionalInput(
+        map['dnsProxyEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

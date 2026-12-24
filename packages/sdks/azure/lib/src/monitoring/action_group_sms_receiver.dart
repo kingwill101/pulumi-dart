@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ActionGroupSmsReceiver {
+class const ActionGroupSmsReceiver({
   /// The country code of the SMS receiver.
-  final pulumi.Input<String> countryCode;
+  required final pulumi.Input<String> countryCode,
+
   /// The name of the SMS receiver. Names must be unique (case-insensitive) across all receivers within an action group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The phone number of the SMS receiver.
-  final pulumi.Input<String> phoneNumber;
-
-  /// Creates a new [ActionGroupSmsReceiver].
-  /// [countryCode] The country code of the SMS receiver.
-  /// [name] The name of the SMS receiver. Names must be unique (case-insensitive) across all receivers within an action group.
-  /// [phoneNumber] The phone number of the SMS receiver.
-  const ActionGroupSmsReceiver({
-    required this.countryCode,
-    required this.name,
-    required this.phoneNumber,
-  });
-
+  required final pulumi.Input<String> phoneNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'countryCode': countryCode,
@@ -28,11 +20,11 @@ class ActionGroupSmsReceiver {
     };
   }
 
-  factory ActionGroupSmsReceiver.fromMap(Map<String, dynamic> map) {
-    return ActionGroupSmsReceiver(
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
     );
   }
 }

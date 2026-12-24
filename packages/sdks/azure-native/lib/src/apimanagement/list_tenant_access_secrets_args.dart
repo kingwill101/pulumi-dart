@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listTenantAccessSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_list_tenant_access_secrets_args_doc}
-class ListTenantAccessSecretsArgs {
+class const ListTenantAccessSecretsArgs({
   /// The identifier of the Access configuration.
-  final pulumi.Input<String> accessName;
+  required final pulumi.Input<String> accessName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListTenantAccessSecretsArgs].
-  /// [accessName] The identifier of the Access configuration.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const ListTenantAccessSecretsArgs({
-    required this.accessName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessName': accessName,
@@ -32,11 +24,14 @@ class ListTenantAccessSecretsArgs {
     };
   }
 
-  factory ListTenantAccessSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListTenantAccessSecretsArgs(
-      accessName: pulumi.Input.fromValue(map['accessName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessName: pulumi.decodeInput(map['accessName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDirectory.
 /// {@endtemplate}
 /// {@macro pulumi_workspaces_get_directory_get_directory_args_doc}
-class GetDirectoryArgs {
+class const GetDirectoryArgs({
   /// Directory identifier for registration in WorkSpaces service.
-  final pulumi.Input<String> directoryId;
+  required final pulumi.Input<String> directoryId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the WorkSpaces directory.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetDirectoryArgs].
-  /// [directoryId] Directory identifier for registration in WorkSpaces service.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the WorkSpaces directory.
-  const GetDirectoryArgs({
-    required this.directoryId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'directoryId': directoryId,
@@ -32,11 +24,14 @@ class GetDirectoryArgs {
     };
   }
 
-  factory GetDirectoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetDirectoryArgs(
-      directoryId: pulumi.Input.fromValue(map['directoryId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directoryId: pulumi.decodeInput(map['directoryId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

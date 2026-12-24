@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata {
+class const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata({
   /// Identifies which speaker is speaking this turn.
-  final pulumi.Input<String?>? speaker;
+  final pulumi.Input<String?>? speaker,
+
   /// Natural language description of the vocal style (e.g., "cheerful").
-  final pulumi.Input<String?>? style;
-
-  /// Creates a new [AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata].
-  /// [speaker] Identifies which speaker is speaking this turn.
-  /// [style] Natural language description of the vocal style (e.g., "cheerful").
-  const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata({
-    this.speaker,
-    this.style,
-  });
-
+  final pulumi.Input<String?>? style,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'speaker': ?speaker,
-      'style': ?style,
-    };
+    return <String, dynamic>{'speaker': ?speaker, 'style': ?style};
   }
 
-  factory AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartSpeechMetadata(
-      speaker: (() { final guardedValue = map['speaker']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      style: (() { final guardedValue = map['style']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      speaker: pulumi.decodeOptionalInput(map['speaker'], pulumi.decodeString),
+      style: pulumi.decodeOptionalInput(map['style'], pulumi.decodeString),
     );
   }
 }

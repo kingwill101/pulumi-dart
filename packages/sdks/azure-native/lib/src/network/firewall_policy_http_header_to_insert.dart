@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// name and value of HTTP/S header to insert
-class FirewallPolicyHttpHeaderToInsert {
+class const FirewallPolicyHttpHeaderToInsert({
   /// Contains the name of the header
-  final pulumi.Input<String?>? headerName;
+  final pulumi.Input<String?>? headerName,
+
   /// Contains the value of the header
-  final pulumi.Input<String?>? headerValue;
-
-  /// Creates a new [FirewallPolicyHttpHeaderToInsert].
-  /// [headerName] Contains the name of the header
-  /// [headerValue] Contains the value of the header
-  const FirewallPolicyHttpHeaderToInsert({
-    this.headerName,
-    this.headerValue,
-  });
-
+  final pulumi.Input<String?>? headerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': ?headerName,
@@ -24,10 +17,16 @@ class FirewallPolicyHttpHeaderToInsert {
     };
   }
 
-  factory FirewallPolicyHttpHeaderToInsert.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyHttpHeaderToInsert(
-      headerName: (() { final guardedValue = map['headerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerValue: (() { final guardedValue = map['headerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeOptionalInput(
+        map['headerName'],
+        pulumi.decodeString,
+      ),
+      headerValue: pulumi.decodeOptionalInput(
+        map['headerValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

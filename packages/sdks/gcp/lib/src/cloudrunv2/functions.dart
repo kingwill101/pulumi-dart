@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_iam_policy_args.dart';
 import 'get_instance_iam_policy_result.dart';
 import 'get_job_args.dart';
@@ -151,11 +152,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getInstanceIamPolicy:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getInstanceIamPolicy:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Run v2 Job. For more information see
@@ -289,11 +292,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getJob:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getJob:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for job
@@ -433,11 +438,13 @@ pulumi.Output<GetJobIamPolicyResult> getJobIamPolicyOutput(
   GetJobIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getJobIamPolicy:getJobIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getJobIamPolicy:getJobIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Run v2 Service. For more information see
@@ -571,11 +578,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for service
@@ -715,11 +724,13 @@ pulumi.Output<GetServiceIamPolicyResult> getServiceIamPolicyOutput(
   GetServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getServiceIamPolicy:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getServiceIamPolicy:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Run v2 Worker Pool. For more information see
@@ -853,11 +864,13 @@ pulumi.Output<GetWorkerPoolResult> getWorkerPoolOutput(
   GetWorkerPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getWorkerPool:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getWorkerPool:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for workerpool
@@ -997,9 +1010,11 @@ pulumi.Output<GetWorkerPoolIamPolicyResult> getWorkerPoolIamPolicyOutput(
   GetWorkerPoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudrunv2/getWorkerPoolIamPolicy:getWorkerPoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudrunv2/getWorkerPoolIamPolicy:getWorkerPoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolIamPolicyResult.fromMap);
 }

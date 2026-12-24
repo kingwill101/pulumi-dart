@@ -1,58 +1,77 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_lifecycle_configuration_v2_rule.dart';
 import 'bucket_lifecycle_configuration_v2_timeouts.dart';
 
 /// Input properties used for looking up and filtering BucketLifecycleConfigurationV2 resources.
-class BucketLifecycleConfigurationV2State {
+class const BucketLifecycleConfigurationV2State({
   /// Name of the source S3 bucket you want Amazon S3 to monitor.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error.
-  final pulumi.Input<String?>? expectedBucketOwner;
+  final pulumi.Input<String?>? expectedBucketOwner,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of configuration blocks describing the rules managing the replication. See below.
-  final pulumi.Input<List<BucketLifecycleConfigurationV2Rule>?>? rules;
-  final pulumi.Input<BucketLifecycleConfigurationV2Timeouts?>? timeouts;
+  final pulumi.Input<List<BucketLifecycleConfigurationV2Rule>?>? rules,
+  final pulumi.Input<BucketLifecycleConfigurationV2Timeouts?>? timeouts,
+
   /// Default minimum object size behavior applied to the lifecycle configuration. Valid values: `all_storage_classes_128K` (default), `variesByStorageClass`. To customize the minimum object size for any transition you can add a `filter` that specifies a custom `objectSizeGreaterThan` or `objectSizeLessThan` value. Custom filters always take precedence over the default transition behavior.
-  final pulumi.Input<String?>? transitionDefaultMinimumObjectSize;
-
-  /// Creates a new [BucketLifecycleConfigurationV2State].
-  /// [bucket] Name of the source S3 bucket you want Amazon S3 to monitor.
-  /// [expectedBucketOwner] Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [rules] List of configuration blocks describing the rules managing the replication. See below.
-  /// [timeouts] Optional.
-  /// [transitionDefaultMinimumObjectSize] Default minimum object size behavior applied to the lifecycle configuration. Valid values: `all_storage_classes_128K` (default), `variesByStorageClass`. To customize the minimum object size for any transition you can add a `filter` that specifies a custom `objectSizeGreaterThan` or `objectSizeLessThan` value. Custom filters always take precedence over the default transition behavior.
-  const BucketLifecycleConfigurationV2State({
-    this.bucket,
-    this.expectedBucketOwner,
-    this.region,
-    this.rules,
-    this.timeouts,
-    this.transitionDefaultMinimumObjectSize,
-  });
-
+  final pulumi.Input<String?>? transitionDefaultMinimumObjectSize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
       'expectedBucketOwner': ?expectedBucketOwner,
       'region': ?region,
-      'rules': ?pulumi.Input.mapOptionalInputValue<List<BucketLifecycleConfigurationV2Rule>, List<Map<String, dynamic>>>(rules, (value) => pulumi.Input.encodeList<BucketLifecycleConfigurationV2Rule, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<BucketLifecycleConfigurationV2Timeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'rules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BucketLifecycleConfigurationV2Rule>,
+            List<Map<String, dynamic>>
+          >(
+            rules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BucketLifecycleConfigurationV2Rule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            BucketLifecycleConfigurationV2Timeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'transitionDefaultMinimumObjectSize': ?transitionDefaultMinimumObjectSize,
     };
   }
 
-  factory BucketLifecycleConfigurationV2State.fromMap(Map<String, dynamic> map) {
-    return BucketLifecycleConfigurationV2State(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expectedBucketOwner: (() { final guardedValue = map['expectedBucketOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BucketLifecycleConfigurationV2Rule>(guardedValue, (value) => BucketLifecycleConfigurationV2Rule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BucketLifecycleConfigurationV2Timeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      transitionDefaultMinimumObjectSize: (() { final guardedValue = map['transitionDefaultMinimumObjectSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      expectedBucketOwner: pulumi.decodeOptionalInput(
+        map['expectedBucketOwner'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      rules: pulumi.decodeOptionalInput(
+        map['rules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketLifecycleConfigurationV2Rule.fromMap,
+        ),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        BucketLifecycleConfigurationV2Timeouts.fromMap,
+      ),
+      transitionDefaultMinimumObjectSize: pulumi.decodeOptionalInput(
+        map['transitionDefaultMinimumObjectSize'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

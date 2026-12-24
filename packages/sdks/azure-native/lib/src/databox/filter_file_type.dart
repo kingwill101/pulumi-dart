@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the filter file.
-enum FilterFileType implements pulumi.PulumiEnum<String> {
+enum FilterFileType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureBlob("AzureBlob"),
   valueAzureFile("AzureFile");
 
-  const FilterFileType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FilterFileType fromValue(String value) {
-    for (final item in FilterFileType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FilterFileType value: $value');
-  }
+  static FilterFileType fromValue(String value) => switch (value) {
+    "AzureBlob" => .valueAzureBlob,
+    "AzureFile" => .valueAzureFile,
+    _ => throw ArgumentError('Unknown FilterFileType value: $value'),
+  };
 }

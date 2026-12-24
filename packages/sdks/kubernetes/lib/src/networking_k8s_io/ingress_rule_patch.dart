@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'httpingress_rule_value_patch.dart';
 
 /// IngressRule represents the rules mapping the paths under a specified host to the related backend services. Incoming requests are first evaluated for a host match, then routed to the backend associated with the matching IngressRuleValue.
-class IngressRulePatch {
+class const IngressRulePatch({
   /// host is the fully qualified domain name of a network host, as defined by RFC 3986. Note the following deviations from the "host" part of the URI as defined in RFC 3986: 1. IPs are not allowed. Currently an IngressRuleValue can only apply to
   /// the IP in the Spec of the parent Ingress.
   /// 2. The `:` delimiter is not respected because ports are not allowed.
@@ -13,29 +14,29 @@ class IngressRulePatch {
   /// Both these may change in the future. Incoming requests are matched against the host before the IngressRuleValue. If the host is unspecified, the Ingress routes all traffic based on the specified IngressRuleValue.
   ///
   /// host can be "precise" which is a domain name without the terminating dot of a network host (e.g. "foo.bar.com") or "wildcard", which is a domain name prefixed with a single wildcard label (e.g. "*.foo.com"). The wildcard character '*' must appear by itself as the first DNS label and matches only a single label. You cannot have a wildcard label by itself (e.g. Host == "*"). Requests will be matched against the Host field in the following way: 1. If host is precise, the request matches this rule if the http host header is equal to Host. 2. If host is a wildcard, then the request matches this rule if the http host header is to equal to the suffix (removing the first label) of the wildcard rule.
-  final pulumi.Input<String?>? host;
+  final pulumi.Input<String?>? host,
+
   /// http is a HTTP IngressRuleValue, which contains a list of http selectors
-  final pulumi.Input<HTTPIngressRuleValuePatch?>? http;
-
-  /// Creates a new [IngressRulePatch].
-  /// [host] host is the fully qualified domain name of a network host, as defined by RFC 3986. Note the following deviations from the "host" part of the URI as defined in RFC 3986: 1. IPs are not allowed. Currently an IngressRuleValue can only apply to
-  /// [http] http is a HTTP IngressRuleValue, which contains a list of http selectors
-  const IngressRulePatch({
-    this.host,
-    this.http,
-  });
-
+  final pulumi.Input<HTTPIngressRuleValuePatch?>? http,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,
-      'http': ?pulumi.Input.mapOptionalInputValue<HTTPIngressRuleValuePatch, Map<String, dynamic>>(http, (value) => value.toMap()),
+      'http':
+          ?pulumi.Input.mapOptionalInputValue<
+            HTTPIngressRuleValuePatch,
+            Map<String, dynamic>
+          >(http, (value) => value.toMap()),
     };
   }
 
-  factory IngressRulePatch.fromMap(Map<String, dynamic> map) {
-    return IngressRulePatch(
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      http: (() { final guardedValue = map['http']; if (guardedValue == null) return null; return pulumi.Input.fromValue(HTTPIngressRuleValuePatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      http: pulumi.decodeOptionalObjectInput(
+        map['http'],
+        HTTPIngressRuleValuePatch.fromMap,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Format of the Content in which the API is getting imported. New formats can be added in the future
-enum ContentFormat implements pulumi.PulumiEnum<String> {
+enum ContentFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWadlXml("wadl-xml"),
   valueWadlLinkJson("wadl-link-json"),
   valueSwaggerJson("swagger-json"),
@@ -18,16 +19,22 @@ enum ContentFormat implements pulumi.PulumiEnum<String> {
   valueGrpc("grpc"),
   valueGrpcLink("grpc-link");
 
-  const ContentFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContentFormat fromValue(String value) {
-    for (final item in ContentFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContentFormat value: $value');
-  }
+  static ContentFormat fromValue(String value) => switch (value) {
+    "wadl-xml" => .valueWadlXml,
+    "wadl-link-json" => .valueWadlLinkJson,
+    "swagger-json" => .valueSwaggerJson,
+    "swagger-link-json" => .valueSwaggerLinkJson,
+    "wsdl" => .valueWsdl,
+    "wsdl-link" => .valueWsdlLink,
+    "openapi" => .valueOpenapi,
+    "openapi+json" => .valueOpenapiJson,
+    "openapi-link" => .valueOpenapiLink,
+    "openapi+json-link" => .valueOpenapiJsonLink,
+    "graphql-link" => .valueGraphqlLink,
+    "odata" => .valueOdata,
+    "odata-link" => .valueOdataLink,
+    "grpc" => .valueGrpc,
+    "grpc-link" => .valueGrpcLink,
+    _ => throw ArgumentError('Unknown ContentFormat value: $value'),
+  };
 }

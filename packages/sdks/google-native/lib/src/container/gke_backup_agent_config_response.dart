@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the Backup for GKE Agent.
-class GkeBackupAgentConfigResponse {
+class const GkeBackupAgentConfigResponse({
   /// Whether the Backup for GKE agent is enabled for this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GkeBackupAgentConfigResponse].
-  /// [enabled] Whether the Backup for GKE agent is enabled for this cluster.
-  const GkeBackupAgentConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GkeBackupAgentConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GkeBackupAgentConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kubernetes_node_pool_args.dart';
 import 'kubernetes_node_pool_node.dart';
 import 'kubernetes_node_pool_state.dart';
@@ -459,30 +460,42 @@ import 'kubernetes_node_pool_taint.dart';
 class KubernetesNodePool extends pulumi.CustomResource {
   /// A computed field representing the actual number of nodes in the node pool, which is especially useful when auto-scaling is enabled.
   late final pulumi.Output<int> actualNodeCount;
+
   /// Enable auto-scaling of the number of nodes in the node pool within the given min/max range.
   late final pulumi.Output<bool?> autoScale;
+
   /// The ID of the Kubernetes cluster to which the node pool is associated.
   late final pulumi.Output<String> clusterId;
+
   /// The AMD GPU partition mode to use for nodes in this pool. Valid values are `AMD_PARTITION_MODE_SPX_NPS1` and `AMD_PARTITION_MODE_DPX_NPS2`. This can only be set when the pool is created.
   ///
   /// This resource supports customized create timeouts. The default timeout is 30 minutes.
   late final pulumi.Output<String?> gpuPartitionMode;
+
   /// A map of key/value pairs to apply to nodes in the pool. The labels are exposed in the Kubernetes API as labels in the metadata of the corresponding [Node resources](https://kubernetes.io/docs/concepts/architecture/nodes/).
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// If auto-scaling is enabled, this represents the maximum number of nodes that the node pool can be scaled up to.
   late final pulumi.Output<int?> maxNodes;
+
   /// If auto-scaling is enabled, this represents the minimum number of nodes that the node pool can be scaled down to.
   late final pulumi.Output<int?> minNodes;
+
   /// A name for the node pool.
   late final pulumi.Output<String> name;
+
   /// The number of Droplet instances in the node pool. If auto-scaling is enabled, this should only be set if the desired result is to explicitly reset the number of nodes to this value. If auto-scaling is enabled, and the node count is outside of the given min/max range, it will use the min nodes value.
   late final pulumi.Output<int?> nodeCount;
+
   /// A list of nodes in the pool. Each node exports the following attributes:
   late final pulumi.Output<List<KubernetesNodePoolNode>> nodes;
+
   /// The slug identifier for the type of Droplet to be used as workers in the node pool.
   late final pulumi.Output<String> size;
+
   /// A list of tag names to be applied to the Kubernetes cluster.
   late final pulumi.Output<List<String>?> tags;
+
   /// A list of taints applied to all nodes in the pool.
   late final pulumi.Output<List<KubernetesNodePoolTaint>?> taints;
 
@@ -495,24 +508,50 @@ class KubernetesNodePool extends pulumi.CustomResource {
     KubernetesNodePoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/kubernetesNodePool:KubernetesNodePool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/kubernetesNodePool:KubernetesNodePool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     actualNodeCount = registerOutput<int>('actualNodeCount');
     autoScale = registerOutput<bool?>('autoScale');
     clusterId = registerOutput<String>('clusterId');
     gpuPartitionMode = registerOutput<String?>('gpuPartitionMode');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     maxNodes = registerOutput<int?>('maxNodes');
     minNodes = registerOutput<int?>('minNodes');
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int?>('nodeCount');
-    nodes = registerOutput<List<KubernetesNodePoolNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolNode>(guardedValue, (value) => KubernetesNodePoolNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<KubernetesNodePoolNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolNode.fromMap),
+      ),
+    );
     size = registerOutput<String>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    taints = registerOutput<List<KubernetesNodePoolTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolTaint>(guardedValue, (value) => KubernetesNodePoolTaint.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<KubernetesNodePoolTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolTaint.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [KubernetesNodePool] resource's state with the given [name] and [id].
@@ -534,24 +573,50 @@ class KubernetesNodePool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/kubernetesNodePool:KubernetesNodePool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/kubernetesNodePool:KubernetesNodePool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     actualNodeCount = registerOutput<int>('actualNodeCount');
     autoScale = registerOutput<bool?>('autoScale');
     clusterId = registerOutput<String>('clusterId');
     gpuPartitionMode = registerOutput<String?>('gpuPartitionMode');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     maxNodes = registerOutput<int?>('maxNodes');
     minNodes = registerOutput<int?>('minNodes');
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int?>('nodeCount');
-    nodes = registerOutput<List<KubernetesNodePoolNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolNode>(guardedValue, (value) => KubernetesNodePoolNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<KubernetesNodePoolNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolNode.fromMap),
+      ),
+    );
     size = registerOutput<String>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    taints = registerOutput<List<KubernetesNodePoolTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolTaint>(guardedValue, (value) => KubernetesNodePoolTaint.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<KubernetesNodePoolTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolTaint.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [KubernetesNodePool] resource.
@@ -567,14 +632,40 @@ class KubernetesNodePool extends pulumi.CustomResource {
     autoScale = registerOutput<bool?>('autoScale');
     clusterId = registerOutput<String>('clusterId');
     gpuPartitionMode = registerOutput<String?>('gpuPartitionMode');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     maxNodes = registerOutput<int?>('maxNodes');
     minNodes = registerOutput<int?>('minNodes');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nodeCount = registerOutput<int?>('nodeCount');
-    nodes = registerOutput<List<KubernetesNodePoolNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolNode>(guardedValue, (value) => KubernetesNodePoolNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<KubernetesNodePoolNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolNode.fromMap),
+      ),
+    );
     size = registerOutput<String>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    taints = registerOutput<List<KubernetesNodePoolTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesNodePoolTaint>(guardedValue, (value) => KubernetesNodePoolTaint.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<KubernetesNodePoolTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesNodePoolTaint.fromMap),
+      ),
+    );
   }
 }

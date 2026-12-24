@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Name of the stage.
-enum NotificationStageName implements pulumi.PulumiEnum<String> {
+enum NotificationStageName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDevicePrepared("DevicePrepared"),
   valueDispatched("Dispatched"),
   valueDelivered("Delivered"),
@@ -11,16 +12,15 @@ enum NotificationStageName implements pulumi.PulumiEnum<String> {
   valueCreated("Created"),
   valueShippedToCustomer("ShippedToCustomer");
 
-  const NotificationStageName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NotificationStageName fromValue(String value) {
-    for (final item in NotificationStageName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NotificationStageName value: $value');
-  }
+  static NotificationStageName fromValue(String value) => switch (value) {
+    "DevicePrepared" => .valueDevicePrepared,
+    "Dispatched" => .valueDispatched,
+    "Delivered" => .valueDelivered,
+    "PickedUp" => .valuePickedUp,
+    "AtAzureDC" => .valueAtAzureDC,
+    "DataCopy" => .valueDataCopy,
+    "Created" => .valueCreated,
+    "ShippedToCustomer" => .valueShippedToCustomer,
+    _ => throw ArgumentError('Unknown NotificationStageName value: $value'),
+  };
 }

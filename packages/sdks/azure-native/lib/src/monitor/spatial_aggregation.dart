@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the spatial aggregation model.
-class SpatialAggregation {
+class const SpatialAggregation({
   /// Dimensions considered for spatial aggregation.
-  final pulumi.Input<List<String>> dimensions;
+  required final pulumi.Input<List<String>> dimensions,
+
   /// Type of spatial aggregation.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [SpatialAggregation].
-  /// [dimensions] Dimensions considered for spatial aggregation.
-  /// [type] Type of spatial aggregation.
-  const SpatialAggregation({
-    required this.dimensions,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dimensions': dimensions,
-      'type': type,
-    };
+    return <String, dynamic>{'dimensions': dimensions, 'type': type};
   }
 
-  factory SpatialAggregation.fromMap(Map<String, dynamic> map) {
-    return SpatialAggregation(
-      dimensions: pulumi.Input.fromValue((map['dimensions'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensions: pulumi.decodeInput(
+        map['dimensions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

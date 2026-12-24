@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum Algorithm implements pulumi.PulumiEnum<String> {
+enum Algorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   roundRobin("round_robin"),
   leastConnections("least_connections");
 
-  const Algorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Algorithm fromValue(String value) {
-    for (final item in Algorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Algorithm value: $value');
-  }
+  static Algorithm fromValue(String value) => switch (value) {
+    "round_robin" => .roundRobin,
+    "least_connections" => .leastConnections,
+    _ => throw ArgumentError('Unknown Algorithm value: $value'),
+  };
 }

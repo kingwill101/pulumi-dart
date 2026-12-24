@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureClusterAuthorizationAdminUser {
+class const AzureClusterAuthorizationAdminUser({
   /// The name of the user, e.g. `my-gcp-id@gmail.com`.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [AzureClusterAuthorizationAdminUser].
-  /// [username] The name of the user, e.g. `my-gcp-id@gmail.com`.
-  const AzureClusterAuthorizationAdminUser({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory AzureClusterAuthorizationAdminUser.fromMap(Map<String, dynamic> map) {
-    return AzureClusterAuthorizationAdminUser(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

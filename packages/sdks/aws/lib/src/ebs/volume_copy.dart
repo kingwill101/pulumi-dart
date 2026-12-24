@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_copy_args.dart';
 import 'volume_copy_state.dart';
 import 'volume_copy_timeouts.dart';
@@ -219,23 +220,32 @@ import 'volume_copy_timeouts.dart';
 class VolumeCopy extends pulumi.CustomResource {
   /// ARN of the copied EBS volume.
   late final pulumi.Output<String> arn;
+
   /// Availability Zone for the copied volume.
   late final pulumi.Output<String> availabilityZone;
+
   /// Provisioned IOPS for the copied volume. Use only with volume types that support provisioned IOPS, such as `gp3`.
   late final pulumi.Output<int> iops;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration. This must match the Region of the source EBS volume referenced by `sourceVolumeId`.
   late final pulumi.Output<String> region;
+
   /// Size of the copied volume, in GiB.
   late final pulumi.Output<int> size;
+
   /// ID of the source EBS volume to copy. Changing this value forces replacement of the resource.
   late final pulumi.Output<String> sourceVolumeId;
+
   /// A map of tags to assign to the copied volume. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Throughput for the copied volume, in MiB/s. Valid only when `volumeType` is `gp3`.
   late final pulumi.Output<int> throughput;
   late final pulumi.Output<VolumeCopyTimeouts?> timeouts;
+
   /// Type of the copied EBS volume. Valid values include `gp2`, `gp3`, `io1`, `io2`, `sc1`, `st1`, and `standard`.
   ///
   /// &gt; **NOTE:** When changing the `size`, `iops` or `type` of a volume, there are [considerations](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) to be aware of.
@@ -250,21 +260,37 @@ class VolumeCopy extends pulumi.CustomResource {
     VolumeCopyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/volumeCopy:VolumeCopy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ebs/volumeCopy:VolumeCopy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     iops = registerOutput<int>('iops');
     region = registerOutput<String>('region');
     size = registerOutput<int>('size');
     sourceVolumeId = registerOutput<String>('sourceVolumeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
-    timeouts = registerOutput<VolumeCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<VolumeCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeCopyTimeouts.fromMap),
+    );
     volumeType = registerOutput<String>('volumeType');
   }
 
@@ -287,21 +313,37 @@ class VolumeCopy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/volumeCopy:VolumeCopy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ebs/volumeCopy:VolumeCopy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     iops = registerOutput<int>('iops');
     region = registerOutput<String>('region');
     size = registerOutput<int>('size');
     sourceVolumeId = registerOutput<String>('sourceVolumeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
-    timeouts = registerOutput<VolumeCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<VolumeCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeCopyTimeouts.fromMap),
+    );
     volumeType = registerOutput<String>('volumeType');
   }
 
@@ -320,10 +362,26 @@ class VolumeCopy extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     size = registerOutput<int>('size');
     sourceVolumeId = registerOutput<String>('sourceVolumeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
-    timeouts = registerOutput<VolumeCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<VolumeCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeCopyTimeouts.fromMap),
+    );
     volumeType = registerOutput<String>('volumeType');
   }
 }

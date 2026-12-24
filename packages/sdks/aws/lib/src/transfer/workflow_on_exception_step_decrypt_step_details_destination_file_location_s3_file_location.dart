@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation {
+class const WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation({
   /// S3 bucket for the customer input file.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Name assigned to the file when it was created in S3. You use the object key to retrieve the object.
-  final pulumi.Input<String?>? key;
-
-  /// Creates a new [WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation].
-  /// [bucket] S3 bucket for the customer input file.
-  /// [key] Name assigned to the file when it was created in S3. You use the object key to retrieve the object.
-  const WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation({
-    this.bucket,
-    this.key,
-  });
-
+  final pulumi.Input<String?>? key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': ?bucket,
-      'key': ?key,
-    };
+    return <String, dynamic>{'bucket': ?bucket, 'key': ?key};
   }
 
-  factory WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation.fromMap(Map<String, dynamic> map) {
-    return WorkflowOnExceptionStepDecryptStepDetailsDestinationFileLocationS3FileLocation(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
     );
   }
 }

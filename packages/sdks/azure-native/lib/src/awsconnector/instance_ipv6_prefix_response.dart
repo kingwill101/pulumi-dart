@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of InstanceIpv6Prefix
-class InstanceIpv6PrefixResponse {
+class const InstanceIpv6PrefixResponse({
   /// &lt;p&gt;One or more IPv6 prefixes assigned to the network interface.&lt;/p&gt;
-  final pulumi.Input<String?>? ipv6Prefix;
-
-  /// Creates a new [InstanceIpv6PrefixResponse].
-  /// [ipv6Prefix] &lt;p&gt;One or more IPv6 prefixes assigned to the network interface.&lt;/p&gt;
-  const InstanceIpv6PrefixResponse({
-    this.ipv6Prefix,
-  });
-
+  final pulumi.Input<String?>? ipv6Prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipv6Prefix': ?ipv6Prefix,
-    };
+    return <String, dynamic>{'ipv6Prefix': ?ipv6Prefix};
   }
 
-  factory InstanceIpv6PrefixResponse.fromMap(Map<String, dynamic> map) {
-    return InstanceIpv6PrefixResponse(
-      ipv6Prefix: (() { final guardedValue = map['ipv6Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv6Prefix: pulumi.decodeOptionalInput(
+        map['ipv6Prefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

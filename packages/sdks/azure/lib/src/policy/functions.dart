@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_policy_assignment_args.dart';
 import 'get_policy_assignment_result.dart';
 import 'get_policy_defintion_args.dart';
@@ -161,11 +162,13 @@ pulumi.Output<GetPolicyAssignmentResult> getPolicyAssignmentOutput(
   GetPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:policy/getPolicyAssignment:getPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:policy/getPolicyAssignment:getPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyAssignmentResult.fromMap);
 }
 
 /// Use this data source to access information about a Policy Definition, both custom and built in. Retrieves Policy Definitions from your current subscription by default.
@@ -304,11 +307,13 @@ pulumi.Output<GetPolicyDefintionResult> getPolicyDefintionOutput(
   GetPolicyDefintionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:policy/getPolicyDefintion:getPolicyDefintion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefintionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:policy/getPolicyDefintion:getPolicyDefintion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefintionResult.fromMap);
 }
 
 /// Use this data source to access information about a Built-In Policy Definition. Retrieves Policy Definitions from your current subscription by default.
@@ -447,11 +452,13 @@ pulumi.Output<GetPolicyDefintionBuiltInResult> getPolicyDefintionBuiltInOutput(
   GetPolicyDefintionBuiltInArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:policy/getPolicyDefintionBuiltIn:getPolicyDefintionBuiltIn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefintionBuiltInResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:policy/getPolicyDefintionBuiltIn:getPolicyDefintionBuiltIn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefintionBuiltInResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Policy Set Definition.
@@ -590,11 +597,13 @@ pulumi.Output<GetPolicySetDefinitionResult> getPolicySetDefinitionOutput(
   GetPolicySetDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:policy/getPolicySetDefinition:getPolicySetDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicySetDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:policy/getPolicySetDefinition:getPolicySetDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicySetDefinitionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Guest Configuration Policy.
@@ -738,7 +747,8 @@ pulumi.Output<GetPolicySetDefinitionResult> getPolicySetDefinitionOutput(
 /// * `Microsoft.Compute` - 2024-04-05
 /// [args] Arguments passed to this invoke. {@macro pulumi_policy_get_virtual_machine_configuration_assignment_get_virtual_machine_configuration_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineConfigurationAssignmentResult> getVirtualMachineConfigurationAssignment(
+Future<GetVirtualMachineConfigurationAssignmentResult>
+getVirtualMachineConfigurationAssignment(
   GetVirtualMachineConfigurationAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -751,13 +761,16 @@ Future<GetVirtualMachineConfigurationAssignmentResult> getVirtualMachineConfigur
   return GetVirtualMachineConfigurationAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineConfigurationAssignmentResult> getVirtualMachineConfigurationAssignmentOutput(
+pulumi.Output<GetVirtualMachineConfigurationAssignmentResult>
+getVirtualMachineConfigurationAssignmentOutput(
   GetVirtualMachineConfigurationAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:policy/getVirtualMachineConfigurationAssignment:getVirtualMachineConfigurationAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineConfigurationAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:policy/getVirtualMachineConfigurationAssignment:getVirtualMachineConfigurationAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineConfigurationAssignmentResult.fromMap);
 }

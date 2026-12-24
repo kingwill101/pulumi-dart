@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterClusterNode {
+class const GetClusterClusterNode({
   /// Whether the node is a leader node or a compute node
-  final pulumi.Input<String> nodeRole;
+  required final pulumi.Input<String> nodeRole,
+
   /// Private IP address of a node within a cluster
-  final pulumi.Input<String> privateIpAddress;
+  required final pulumi.Input<String> privateIpAddress,
+
   /// Public IP address of a node within a cluster
-  final pulumi.Input<String> publicIpAddress;
-
-  /// Creates a new [GetClusterClusterNode].
-  /// [nodeRole] Whether the node is a leader node or a compute node
-  /// [privateIpAddress] Private IP address of a node within a cluster
-  /// [publicIpAddress] Public IP address of a node within a cluster
-  const GetClusterClusterNode({
-    required this.nodeRole,
-    required this.privateIpAddress,
-    required this.publicIpAddress,
-  });
-
+  required final pulumi.Input<String> publicIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeRole': nodeRole,
@@ -28,11 +20,17 @@ class GetClusterClusterNode {
     };
   }
 
-  factory GetClusterClusterNode.fromMap(Map<String, dynamic> map) {
-    return GetClusterClusterNode(
-      nodeRole: pulumi.Input.fromValue(map['nodeRole'] as String),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      publicIpAddress: pulumi.Input.fromValue(map['publicIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeRole: pulumi.decodeInput(map['nodeRole'], pulumi.decodeString),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      publicIpAddress: pulumi.decodeInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

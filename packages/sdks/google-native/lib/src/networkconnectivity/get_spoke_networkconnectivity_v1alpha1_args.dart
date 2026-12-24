@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpoke.
 /// {@endtemplate}
 /// {@macro pulumi_networkconnectivity_v1alpha1_get_spoke_networkconnectivity_v1alpha1_args_doc}
-class GetSpokeNetworkconnectivityV1alpha1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> spokeId;
-
-  /// Creates a new [GetSpokeNetworkconnectivityV1alpha1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [spokeId] Required.
-  const GetSpokeNetworkconnectivityV1alpha1Args({
-    required this.location,
-    this.project,
-    required this.spokeId,
-  });
-
+class const GetSpokeNetworkconnectivityV1alpha1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> spokeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetSpokeNetworkconnectivityV1alpha1Args {
     };
   }
 
-  factory GetSpokeNetworkconnectivityV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetSpokeNetworkconnectivityV1alpha1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spokeId: pulumi.Input.fromValue(map['spokeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      spokeId: pulumi.decodeInput(map['spokeId'], pulumi.decodeString),
     );
   }
 }

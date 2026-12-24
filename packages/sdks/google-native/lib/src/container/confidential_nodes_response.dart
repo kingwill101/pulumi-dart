@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ConfidentialNodes is configuration for the confidential nodes feature, which makes nodes run on confidential VMs.
-class ConfidentialNodesResponse {
+class const ConfidentialNodesResponse({
   /// Whether Confidential Nodes feature is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ConfidentialNodesResponse].
-  /// [enabled] Whether Confidential Nodes feature is enabled.
-  const ConfidentialNodesResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ConfidentialNodesResponse.fromMap(Map<String, dynamic> map) {
-    return ConfidentialNodesResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

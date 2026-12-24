@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerConfig.
 /// {@endtemplate}
 /// {@macro pulumi_container_v1_get_server_config_args_doc}
-class GetServerConfigArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? projectId;
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetServerConfigArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [projectId] Optional.
-  /// [zone] Optional.
-  const GetServerConfigArgs({
-    required this.location,
-    this.project,
-    this.projectId,
-    this.zone,
-  });
-
+class const GetServerConfigArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? projectId,
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetServerConfigArgs {
     };
   }
 
-  factory GetServerConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerConfigArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIncidentComment.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_incident_comment_args_doc}
-class GetIncidentCommentArgs {
+class const GetIncidentCommentArgs({
   /// Incident comment ID
-  final pulumi.Input<String> incidentCommentId;
+  required final pulumi.Input<String> incidentCommentId,
+
   /// Incident ID
-  final pulumi.Input<String> incidentId;
+  required final pulumi.Input<String> incidentId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetIncidentCommentArgs].
-  /// [incidentCommentId] Incident comment ID
-  /// [incidentId] Incident ID
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetIncidentCommentArgs({
-    required this.incidentCommentId,
-    required this.incidentId,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'incidentCommentId': incidentCommentId,
@@ -37,12 +28,21 @@ class GetIncidentCommentArgs {
     };
   }
 
-  factory GetIncidentCommentArgs.fromMap(Map<String, dynamic> map) {
-    return GetIncidentCommentArgs(
-      incidentCommentId: pulumi.Input.fromValue(map['incidentCommentId'] as String),
-      incidentId: pulumi.Input.fromValue(map['incidentId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      incidentCommentId: pulumi.decodeInput(
+        map['incidentCommentId'],
+        pulumi.decodeString,
+      ),
+      incidentId: pulumi.decodeInput(map['incidentId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

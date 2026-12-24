@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_iambinding_args.dart';
 import 'job_iambinding_condition.dart';
 import 'job_iambinding_state.dart';
@@ -895,12 +896,15 @@ import 'job_iambinding_state.dart';
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class JobIAMBinding extends pulumi.CustomResource {
   late final pulumi.Output<JobIAMBindingCondition?> condition;
+
   /// (Computed) The etag of the jobs's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// The name or relative resource id of the job to manage IAM policies for.
   ///
   /// For `gcp.dataproc.JobIAMMember` or `gcp.dataproc.JobIAMBinding`:
   late final pulumi.Output<String> jobId;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -910,12 +914,15 @@ class JobIAMBinding extends pulumi.CustomResource {
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
   late final pulumi.Output<List<String>> members;
+
   /// The project in which the job belongs. If it
   /// is not provided, the provider will use a default.
   late final pulumi.Output<String> project;
+
   /// The region in which the job belongs. If it
   /// is not provided, the provider will use a default.
   late final pulumi.Output<String> region;
+
   /// The role that should be applied. Only one
   /// `gcp.dataproc.JobIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -932,15 +939,25 @@ class JobIAMBinding extends pulumi.CustomResource {
     JobIAMBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/jobIAMBinding:JobIAMBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<JobIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataproc/jobIAMBinding:JobIAMBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<JobIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobIAMBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     jobId = registerOutput<String>('jobId');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
@@ -965,15 +982,25 @@ class JobIAMBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/jobIAMBinding:JobIAMBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<JobIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataproc/jobIAMBinding:JobIAMBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<JobIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobIAMBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     jobId = registerOutput<String>('jobId');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
@@ -988,10 +1015,20 @@ class JobIAMBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<JobIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<JobIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobIAMBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     jobId = registerOutput<String>('jobId');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');

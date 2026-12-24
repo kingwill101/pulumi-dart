@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'remediation_configuration_execution_controls.dart';
 import 'remediation_configuration_parameter.dart';
 
@@ -8,65 +9,65 @@ import 'remediation_configuration_parameter.dart';
 /// The set of arguments for RemediationConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_cfg_remediation_configuration_remediation_configuration_args_doc}
-class RemediationConfigurationArgs {
+class const RemediationConfigurationArgs({
   /// Remediation is triggered automatically if `true`.
-  final pulumi.Input<bool?>? automatic;
+  final pulumi.Input<bool?>? automatic,
+
   /// Name of the AWS Config rule.
-  final pulumi.Input<String> configRuleName;
+  required final pulumi.Input<String> configRuleName,
+
   /// Configuration block for execution controls. See below.
-  final pulumi.Input<RemediationConfigurationExecutionControls?>? executionControls;
+  final pulumi.Input<RemediationConfigurationExecutionControls?>?
+  executionControls,
+
   /// Maximum number of failed attempts for auto-remediation. If you do not select a number, the default is 5.
-  final pulumi.Input<int?>? maximumAutomaticAttempts;
+  final pulumi.Input<int?>? maximumAutomaticAttempts,
+
   /// Can be specified multiple times for each parameter. Each parameter block supports arguments below.
-  final pulumi.Input<List<RemediationConfigurationParameter>?>? parameters;
+  final pulumi.Input<List<RemediationConfigurationParameter>?>? parameters,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Type of resource.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// Maximum time in seconds that AWS Config runs auto-remediation. If you do not select a number, the default is 60 seconds.
-  final pulumi.Input<int?>? retryAttemptSeconds;
+  final pulumi.Input<int?>? retryAttemptSeconds,
+
   /// Target ID is the name of the public document.
-  final pulumi.Input<String> targetId;
+  required final pulumi.Input<String> targetId,
+
   /// Type of the target. Target executes remediation. For example, SSM document.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> targetType;
+  required final pulumi.Input<String> targetType,
+
   /// Version of the target. For example, version of the SSM document
-  final pulumi.Input<String?>? targetVersion;
-
-  /// Creates a new [RemediationConfigurationArgs].
-  /// [automatic] Remediation is triggered automatically if `true`.
-  /// [configRuleName] Name of the AWS Config rule.
-  /// [executionControls] Configuration block for execution controls. See below.
-  /// [maximumAutomaticAttempts] Maximum number of failed attempts for auto-remediation. If you do not select a number, the default is 5.
-  /// [parameters] Can be specified multiple times for each parameter. Each parameter block supports arguments below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceType] Type of resource.
-  /// [retryAttemptSeconds] Maximum time in seconds that AWS Config runs auto-remediation. If you do not select a number, the default is 60 seconds.
-  /// [targetId] Target ID is the name of the public document.
-  /// [targetType] Type of the target. Target executes remediation. For example, SSM document.
-  /// [targetVersion] Version of the target. For example, version of the SSM document
-  const RemediationConfigurationArgs({
-    this.automatic,
-    required this.configRuleName,
-    this.executionControls,
-    this.maximumAutomaticAttempts,
-    this.parameters,
-    this.region,
-    this.resourceType,
-    this.retryAttemptSeconds,
-    required this.targetId,
-    required this.targetType,
-    this.targetVersion,
-  });
-
+  final pulumi.Input<String?>? targetVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automatic': ?automatic,
       'configRuleName': configRuleName,
-      'executionControls': ?pulumi.Input.mapOptionalInputValue<RemediationConfigurationExecutionControls, Map<String, dynamic>>(executionControls, (value) => value.toMap()),
+      'executionControls':
+          ?pulumi.Input.mapOptionalInputValue<
+            RemediationConfigurationExecutionControls,
+            Map<String, dynamic>
+          >(executionControls, (value) => value.toMap()),
       'maximumAutomaticAttempts': ?maximumAutomaticAttempts,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<List<RemediationConfigurationParameter>, List<Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeList<RemediationConfigurationParameter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RemediationConfigurationParameter>,
+            List<Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RemediationConfigurationParameter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'resourceType': ?resourceType,
       'retryAttemptSeconds': ?retryAttemptSeconds,
@@ -76,19 +77,46 @@ class RemediationConfigurationArgs {
     };
   }
 
-  factory RemediationConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return RemediationConfigurationArgs(
-      automatic: (() { final guardedValue = map['automatic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      configRuleName: pulumi.Input.fromValue(map['configRuleName'] as String),
-      executionControls: (() { final guardedValue = map['executionControls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RemediationConfigurationExecutionControls.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      maximumAutomaticAttempts: (() { final guardedValue = map['maximumAutomaticAttempts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RemediationConfigurationParameter>(guardedValue, (value) => RemediationConfigurationParameter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retryAttemptSeconds: (() { final guardedValue = map['retryAttemptSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetId: pulumi.Input.fromValue(map['targetId'] as String),
-      targetType: pulumi.Input.fromValue(map['targetType'] as String),
-      targetVersion: (() { final guardedValue = map['targetVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automatic: pulumi.decodeOptionalInput(
+        map['automatic'],
+        pulumi.decodeBool,
+      ),
+      configRuleName: pulumi.decodeInput(
+        map['configRuleName'],
+        pulumi.decodeString,
+      ),
+      executionControls: pulumi.decodeOptionalObjectInput(
+        map['executionControls'],
+        RemediationConfigurationExecutionControls.fromMap,
+      ),
+      maximumAutomaticAttempts: pulumi.decodeOptionalInput(
+        map['maximumAutomaticAttempts'],
+        pulumi.decodeInt,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RemediationConfigurationParameter.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      retryAttemptSeconds: pulumi.decodeOptionalInput(
+        map['retryAttemptSeconds'],
+        pulumi.decodeInt,
+      ),
+      targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
+      targetType: pulumi.decodeInput(map['targetType'], pulumi.decodeString),
+      targetVersion: pulumi.decodeOptionalInput(
+        map['targetVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

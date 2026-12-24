@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PartnerNamespaceInboundIpRule {
+class const PartnerNamespaceInboundIpRule({
   /// The action to take when the rule is matched. The only possible value is `Allow`. Defaults to `Allow`.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The IP mask (CIDR) to match on.
-  final pulumi.Input<String> ipMask;
-
-  /// Creates a new [PartnerNamespaceInboundIpRule].
-  /// [action] The action to take when the rule is matched. The only possible value is `Allow`. Defaults to `Allow`.
-  /// [ipMask] The IP mask (CIDR) to match on.
-  const PartnerNamespaceInboundIpRule({
-    this.action,
-    required this.ipMask,
-  });
-
+  required final pulumi.Input<String> ipMask,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-      'ipMask': ipMask,
-    };
+    return <String, dynamic>{'action': ?action, 'ipMask': ipMask};
   }
 
-  factory PartnerNamespaceInboundIpRule.fromMap(Map<String, dynamic> map) {
-    return PartnerNamespaceInboundIpRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipMask: pulumi.Input.fromValue(map['ipMask'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      ipMask: pulumi.decodeInput(map['ipMask'], pulumi.decodeString),
     );
   }
 }

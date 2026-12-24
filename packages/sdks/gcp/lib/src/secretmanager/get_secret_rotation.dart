@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecretRotation {
+class const GetSecretRotation({
   /// Timestamp in UTC at which the Secret is scheduled to rotate.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  final pulumi.Input<String> nextRotationTime;
+  required final pulumi.Input<String> nextRotationTime,
+
   /// The Duration between rotation notifications. Must be in seconds and at least 3600s (1h) and at most 3153600000s (100 years).
   /// If rotationPeriod is set, 'next_rotation_time' must be set. 'next_rotation_time' will be advanced by this period when the service automatically sends rotation notifications.
-  final pulumi.Input<String> rotationPeriod;
-
-  /// Creates a new [GetSecretRotation].
-  /// [nextRotationTime] Timestamp in UTC at which the Secret is scheduled to rotate.
-  /// [rotationPeriod] The Duration between rotation notifications. Must be in seconds and at least 3600s (1h) and at most 3153600000s (100 years).
-  const GetSecretRotation({
-    required this.nextRotationTime,
-    required this.rotationPeriod,
-  });
-
+  required final pulumi.Input<String> rotationPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextRotationTime': nextRotationTime,
@@ -25,10 +18,16 @@ class GetSecretRotation {
     };
   }
 
-  factory GetSecretRotation.fromMap(Map<String, dynamic> map) {
-    return GetSecretRotation(
-      nextRotationTime: pulumi.Input.fromValue(map['nextRotationTime'] as String),
-      rotationPeriod: pulumi.Input.fromValue(map['rotationPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextRotationTime: pulumi.decodeInput(
+        map['nextRotationTime'],
+        pulumi.decodeString,
+      ),
+      rotationPeriod: pulumi.decodeInput(
+        map['rotationPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

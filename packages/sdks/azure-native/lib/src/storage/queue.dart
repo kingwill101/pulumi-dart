@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'queue_args.dart';
 
 /// Uses Azure REST API version 2024-01-01. In version 2.x of the Azure Native provider, it used API version 2022-09-01.
@@ -313,12 +314,16 @@ import 'queue_args.dart';
 class Queue extends pulumi.CustomResource {
   /// Integer indicating an approximate number of messages in the queue. This number is not lower than the actual number of messages in the queue, but could be higher.
   late final pulumi.Output<int> approximateMessageCount;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A name-value pair that represents queue metadata.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -326,19 +331,22 @@ class Queue extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Queue]. {@macro pulumi_storage_queue_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Queue(
-    String name, {
-    QueueArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:storage:Queue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Queue(String name, {QueueArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:storage:Queue',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     approximateMessageCount = registerOutput<int>('approximateMessageCount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -354,8 +362,14 @@ class Queue extends pulumi.CustomResource {
       ) {
     approximateMessageCount = registerOutput<int>('approximateMessageCount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

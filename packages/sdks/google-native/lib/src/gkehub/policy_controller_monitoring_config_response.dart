@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MonitoringConfig specifies the backends Policy Controller should export metrics to. For example, to specify metrics should be exported to Cloud Monitoring and Prometheus, specify backends: ["cloudmonitoring", "prometheus"]
-class PolicyControllerMonitoringConfigResponse {
+class const PolicyControllerMonitoringConfigResponse({
   /// Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export.
-  final pulumi.Input<List<String>> backends;
-
-  /// Creates a new [PolicyControllerMonitoringConfigResponse].
-  /// [backends] Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export.
-  const PolicyControllerMonitoringConfigResponse({
-    required this.backends,
-  });
-
+  required final pulumi.Input<List<String>> backends,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'backends': backends,
-    };
+    return <String, dynamic>{'backends': backends};
   }
 
-  factory PolicyControllerMonitoringConfigResponse.fromMap(Map<String, dynamic> map) {
-    return PolicyControllerMonitoringConfigResponse(
-      backends: pulumi.Input.fromValue((map['backends'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backends: pulumi.decodeInput(
+        map['backends'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

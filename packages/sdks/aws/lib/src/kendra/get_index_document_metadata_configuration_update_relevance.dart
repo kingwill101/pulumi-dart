@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIndexDocumentMetadataConfigurationUpdateRelevance {
+class const GetIndexDocumentMetadataConfigurationUpdateRelevance({
   /// Time period that the boost applies to. For more information, refer to [Duration](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-Duration).
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// How "fresh" a document is. For more information, refer to [Freshness](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-Freshness).
-  final pulumi.Input<bool> freshness;
+  required final pulumi.Input<bool> freshness,
+
   /// Relative importance of the field in the search. Larger numbers provide more of a boost than smaller numbers. Minimum value of 1. Maximum value of 10.
-  final pulumi.Input<int> importance;
+  required final pulumi.Input<int> importance,
+
   /// How values should be interpreted. For more information, refer to [RankOrder](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-RankOrder).
-  final pulumi.Input<String> rankOrder;
+  required final pulumi.Input<String> rankOrder,
+
   /// List of values that should be given a different boost when they appear in the result list. For more information, refer to [ValueImportanceMap](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-ValueImportanceMap).
-  final pulumi.Input<Map<String, int>> valuesImportanceMap;
-
-  /// Creates a new [GetIndexDocumentMetadataConfigurationUpdateRelevance].
-  /// [duration] Time period that the boost applies to. For more information, refer to [Duration](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-Duration).
-  /// [freshness] How "fresh" a document is. For more information, refer to [Freshness](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-Freshness).
-  /// [importance] Relative importance of the field in the search. Larger numbers provide more of a boost than smaller numbers. Minimum value of 1. Maximum value of 10.
-  /// [rankOrder] How values should be interpreted. For more information, refer to [RankOrder](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-RankOrder).
-  /// [valuesImportanceMap] List of values that should be given a different boost when they appear in the result list. For more information, refer to [ValueImportanceMap](https://docs.aws.amazon.com/kendra/latest/APIReference/API_Relevance.html#Kendra-Type-Relevance-ValueImportanceMap).
-  const GetIndexDocumentMetadataConfigurationUpdateRelevance({
-    required this.duration,
-    required this.freshness,
-    required this.importance,
-    required this.rankOrder,
-    required this.valuesImportanceMap,
-  });
-
+  required final pulumi.Input<Map<String, int>> valuesImportanceMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'duration': duration,
@@ -38,13 +28,16 @@ class GetIndexDocumentMetadataConfigurationUpdateRelevance {
     };
   }
 
-  factory GetIndexDocumentMetadataConfigurationUpdateRelevance.fromMap(Map<String, dynamic> map) {
-    return GetIndexDocumentMetadataConfigurationUpdateRelevance(
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      freshness: pulumi.Input.fromValue(map['freshness'] as bool),
-      importance: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['importance'])),
-      rankOrder: pulumi.Input.fromValue(map['rankOrder'] as String),
-      valuesImportanceMap: pulumi.Input.fromValue((map['valuesImportanceMap'] as Map).cast<String, int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      freshness: pulumi.decodeInput(map['freshness'], pulumi.decodeBool),
+      importance: pulumi.decodeInput(map['importance'], pulumi.decodeInt),
+      rankOrder: pulumi.decodeInput(map['rankOrder'], pulumi.decodeString),
+      valuesImportanceMap: pulumi.decodeInput(
+        map['valuesImportanceMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
     );
   }
 }

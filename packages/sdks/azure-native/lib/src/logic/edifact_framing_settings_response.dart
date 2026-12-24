@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Edifact agreement framing settings.
-class EdifactFramingSettingsResponse {
+class const EdifactFramingSettingsResponse({
   /// The character encoding.
-  final pulumi.Input<String?>? characterEncoding;
+  final pulumi.Input<String?>? characterEncoding,
+
   /// The EDIFACT frame setting characterSet.
-  final pulumi.Input<String> characterSet;
+  required final pulumi.Input<String> characterSet,
+
   /// The component separator.
-  final pulumi.Input<int> componentSeparator;
+  required final pulumi.Input<int> componentSeparator,
+
   /// The data element separator.
-  final pulumi.Input<int> dataElementSeparator;
+  required final pulumi.Input<int> dataElementSeparator,
+
   /// The EDIFACT frame setting decimal indicator.
-  final pulumi.Input<String> decimalPointIndicator;
+  required final pulumi.Input<String> decimalPointIndicator,
+
   /// The protocol version.
-  final pulumi.Input<int> protocolVersion;
+  required final pulumi.Input<int> protocolVersion,
+
   /// The release indicator.
-  final pulumi.Input<int> releaseIndicator;
+  required final pulumi.Input<int> releaseIndicator,
+
   /// The repetition separator.
-  final pulumi.Input<int> repetitionSeparator;
+  required final pulumi.Input<int> repetitionSeparator,
+
   /// The segment terminator.
-  final pulumi.Input<int> segmentTerminator;
+  required final pulumi.Input<int> segmentTerminator,
+
   /// The EDIFACT frame setting segment terminator suffix.
-  final pulumi.Input<String> segmentTerminatorSuffix;
+  required final pulumi.Input<String> segmentTerminatorSuffix,
+
   /// The service code list directory version.
-  final pulumi.Input<String?>? serviceCodeListDirectoryVersion;
-
-  /// Creates a new [EdifactFramingSettingsResponse].
-  /// [characterEncoding] The character encoding.
-  /// [characterSet] The EDIFACT frame setting characterSet.
-  /// [componentSeparator] The component separator.
-  /// [dataElementSeparator] The data element separator.
-  /// [decimalPointIndicator] The EDIFACT frame setting decimal indicator.
-  /// [protocolVersion] The protocol version.
-  /// [releaseIndicator] The release indicator.
-  /// [repetitionSeparator] The repetition separator.
-  /// [segmentTerminator] The segment terminator.
-  /// [segmentTerminatorSuffix] The EDIFACT frame setting segment terminator suffix.
-  /// [serviceCodeListDirectoryVersion] The service code list directory version.
-  const EdifactFramingSettingsResponse({
-    this.characterEncoding,
-    required this.characterSet,
-    required this.componentSeparator,
-    required this.dataElementSeparator,
-    required this.decimalPointIndicator,
-    required this.protocolVersion,
-    required this.releaseIndicator,
-    required this.repetitionSeparator,
-    required this.segmentTerminator,
-    required this.segmentTerminatorSuffix,
-    this.serviceCodeListDirectoryVersion,
-  });
-
+  final pulumi.Input<String?>? serviceCodeListDirectoryVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'characterEncoding': ?characterEncoding,
@@ -69,19 +53,52 @@ class EdifactFramingSettingsResponse {
     };
   }
 
-  factory EdifactFramingSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return EdifactFramingSettingsResponse(
-      characterEncoding: (() { final guardedValue = map['characterEncoding']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      characterSet: pulumi.Input.fromValue(map['characterSet'] as String),
-      componentSeparator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['componentSeparator'])),
-      dataElementSeparator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataElementSeparator'])),
-      decimalPointIndicator: pulumi.Input.fromValue(map['decimalPointIndicator'] as String),
-      protocolVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['protocolVersion'])),
-      releaseIndicator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['releaseIndicator'])),
-      repetitionSeparator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['repetitionSeparator'])),
-      segmentTerminator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['segmentTerminator'])),
-      segmentTerminatorSuffix: pulumi.Input.fromValue(map['segmentTerminatorSuffix'] as String),
-      serviceCodeListDirectoryVersion: (() { final guardedValue = map['serviceCodeListDirectoryVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      characterEncoding: pulumi.decodeOptionalInput(
+        map['characterEncoding'],
+        pulumi.decodeString,
+      ),
+      characterSet: pulumi.decodeInput(
+        map['characterSet'],
+        pulumi.decodeString,
+      ),
+      componentSeparator: pulumi.decodeInput(
+        map['componentSeparator'],
+        pulumi.decodeInt,
+      ),
+      dataElementSeparator: pulumi.decodeInput(
+        map['dataElementSeparator'],
+        pulumi.decodeInt,
+      ),
+      decimalPointIndicator: pulumi.decodeInput(
+        map['decimalPointIndicator'],
+        pulumi.decodeString,
+      ),
+      protocolVersion: pulumi.decodeInput(
+        map['protocolVersion'],
+        pulumi.decodeInt,
+      ),
+      releaseIndicator: pulumi.decodeInput(
+        map['releaseIndicator'],
+        pulumi.decodeInt,
+      ),
+      repetitionSeparator: pulumi.decodeInput(
+        map['repetitionSeparator'],
+        pulumi.decodeInt,
+      ),
+      segmentTerminator: pulumi.decodeInput(
+        map['segmentTerminator'],
+        pulumi.decodeInt,
+      ),
+      segmentTerminatorSuffix: pulumi.decodeInput(
+        map['segmentTerminatorSuffix'],
+        pulumi.decodeString,
+      ),
+      serviceCodeListDirectoryVersion: pulumi.decodeOptionalInput(
+        map['serviceCodeListDirectoryVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

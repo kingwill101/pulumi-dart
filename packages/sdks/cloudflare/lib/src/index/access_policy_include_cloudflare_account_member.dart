@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessPolicyIncludeCloudflareAccountMember {
+class const AccessPolicyIncludeCloudflareAccountMember({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [AccessPolicyIncludeCloudflareAccountMember].
-  /// [accountId] Identifier.
-  const AccessPolicyIncludeCloudflareAccountMember({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory AccessPolicyIncludeCloudflareAccountMember.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyIncludeCloudflareAccountMember(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

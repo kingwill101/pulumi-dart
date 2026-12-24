@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Discovery Details.
-class DiscoveryConfiguration {
+class const DiscoveryConfiguration({
   /// The virtual machine ID of the Central Server.
-  final pulumi.Input<String?>? centralServerVmId;
+  final pulumi.Input<String?>? centralServerVmId,
+
   /// The configuration Type.
   /// Expected value is 'Discovery'.
-  final pulumi.Input<String> configurationType;
+  required final pulumi.Input<String> configurationType,
+
   /// The custom storage account name for the storage account created by the service in the managed resource group created as part of VIS deployment.&lt;br&gt;&lt;br&gt;Refer to the storage account naming rules [here](https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules#microsoftstorage).&lt;br&gt;&lt;br&gt;If not provided, the service will create the storage account with a random name.
-  final pulumi.Input<String?>? managedRgStorageAccountName;
-
-  /// Creates a new [DiscoveryConfiguration].
-  /// [centralServerVmId] The virtual machine ID of the Central Server.
-  /// [configurationType] The configuration Type.
-  /// [managedRgStorageAccountName] The custom storage account name for the storage account created by the service in the managed resource group created as part of VIS deployment.&lt;br&gt;&lt;br&gt;Refer to the storage account naming rules [here](https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules#microsoftstorage).&lt;br&gt;&lt;br&gt;If not provided, the service will create the storage account with a random name.
-  const DiscoveryConfiguration({
-    this.centralServerVmId,
-    required this.configurationType,
-    this.managedRgStorageAccountName,
-  });
-
+  final pulumi.Input<String?>? managedRgStorageAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'centralServerVmId': ?centralServerVmId,
@@ -30,11 +22,20 @@ class DiscoveryConfiguration {
     };
   }
 
-  factory DiscoveryConfiguration.fromMap(Map<String, dynamic> map) {
-    return DiscoveryConfiguration(
-      centralServerVmId: (() { final guardedValue = map['centralServerVmId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationType: pulumi.Input.fromValue(map['configurationType'] as String),
-      managedRgStorageAccountName: (() { final guardedValue = map['managedRgStorageAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      centralServerVmId: pulumi.decodeOptionalInput(
+        map['centralServerVmId'],
+        pulumi.decodeString,
+      ),
+      configurationType: pulumi.decodeInput(
+        map['configurationType'],
+        pulumi.decodeString,
+      ),
+      managedRgStorageAccountName: pulumi.decodeOptionalInput(
+        map['managedRgStorageAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

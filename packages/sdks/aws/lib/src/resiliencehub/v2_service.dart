@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_service_args.dart';
 import 'v2_service_associated_system.dart';
 import 'v2_service_permission_model.dart';
@@ -608,28 +609,39 @@ import 'v2_service_state.dart';
 class V2Service extends pulumi.CustomResource {
   /// ARN of the service.
   late final pulumi.Output<String> arn;
+
   /// Systems to associate with the service. See `associatedSystem` Block below.
   late final pulumi.Output<List<V2ServiceAssociatedSystem>?> associatedSystems;
+
   /// Dependency discovery. Valid values: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> dependencyDiscovery;
+
   /// Description of the service.
   late final pulumi.Output<String?> description;
+
   /// KMS key ARN.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Name of the service. Changing this value requires creating a new resource.
   late final pulumi.Output<String> name;
+
   /// Permission model for resource discovery. See `permissionModel` Block below.
   late final pulumi.Output<V2ServicePermissionModel> permissionModel;
+
   /// ARN of the resilience policy to associate with this service.
   late final pulumi.Output<String?> policyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS regions where the service operates.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> regions;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -642,23 +654,52 @@ class V2Service extends pulumi.CustomResource {
     V2ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Service:V2Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2Service:V2Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>('associatedSystems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ServiceAssociatedSystem>(guardedValue, (value) => V2ServiceAssociatedSystem.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>(
+      'associatedSystems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ServiceAssociatedSystem.fromMap),
+      ),
+    );
     dependencyDiscovery = registerOutput<String>('dependencyDiscovery');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    permissionModel = registerOutput<V2ServicePermissionModel>('permissionModel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ServicePermissionModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionModel = registerOutput<V2ServicePermissionModel>(
+      'permissionModel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2ServicePermissionModel.fromMap),
+    );
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [V2Service] resource's state with the given [name] and [id].
@@ -680,23 +721,52 @@ class V2Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Service:V2Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2Service:V2Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>('associatedSystems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ServiceAssociatedSystem>(guardedValue, (value) => V2ServiceAssociatedSystem.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>(
+      'associatedSystems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ServiceAssociatedSystem.fromMap),
+      ),
+    );
     dependencyDiscovery = registerOutput<String>('dependencyDiscovery');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    permissionModel = registerOutput<V2ServicePermissionModel>('permissionModel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ServicePermissionModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionModel = registerOutput<V2ServicePermissionModel>(
+      'permissionModel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2ServicePermissionModel.fromMap),
+    );
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [V2Service] resource.
@@ -709,16 +779,45 @@ class V2Service extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>('associatedSystems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ServiceAssociatedSystem>(guardedValue, (value) => V2ServiceAssociatedSystem.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedSystems = registerOutput<List<V2ServiceAssociatedSystem>?>(
+      'associatedSystems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ServiceAssociatedSystem.fromMap),
+      ),
+    );
     dependencyDiscovery = registerOutput<String>('dependencyDiscovery');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    this.name = registerOutput<String>('name');
-    permissionModel = registerOutput<V2ServicePermissionModel>('permissionModel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ServicePermissionModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    permissionModel = registerOutput<V2ServicePermissionModel>(
+      'permissionModel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2ServicePermissionModel.fromMap),
+    );
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

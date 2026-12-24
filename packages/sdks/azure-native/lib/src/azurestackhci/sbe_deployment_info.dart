@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Solution builder extension (SBE) package and manifest information for the solution builder extension staged for AzureStackHCI cluster deployment.
-class SbeDeploymentInfo {
+class const SbeDeploymentInfo({
   /// SBE family name.
-  final pulumi.Input<String?>? family;
+  final pulumi.Input<String?>? family,
+
   /// SBE manifest publisher.
-  final pulumi.Input<String?>? publisher;
+  final pulumi.Input<String?>? publisher,
+
   /// SBE Manifest Creation Date.
-  final pulumi.Input<String?>? sbeManifestCreationDate;
+  final pulumi.Input<String?>? sbeManifestCreationDate,
+
   /// SBE Manifest Source.
-  final pulumi.Input<String?>? sbeManifestSource;
+  final pulumi.Input<String?>? sbeManifestSource,
+
   /// SBE package version.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [SbeDeploymentInfo].
-  /// [family] SBE family name.
-  /// [publisher] SBE manifest publisher.
-  /// [sbeManifestCreationDate] SBE Manifest Creation Date.
-  /// [sbeManifestSource] SBE Manifest Source.
-  /// [version] SBE package version.
-  const SbeDeploymentInfo({
-    this.family,
-    this.publisher,
-    this.sbeManifestCreationDate,
-    this.sbeManifestSource,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'family': ?family,
@@ -39,13 +29,22 @@ class SbeDeploymentInfo {
     };
   }
 
-  factory SbeDeploymentInfo.fromMap(Map<String, dynamic> map) {
-    return SbeDeploymentInfo(
-      family: (() { final guardedValue = map['family']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sbeManifestCreationDate: (() { final guardedValue = map['sbeManifestCreationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sbeManifestSource: (() { final guardedValue = map['sbeManifestSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeOptionalInput(map['family'], pulumi.decodeString),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
+      sbeManifestCreationDate: pulumi.decodeOptionalInput(
+        map['sbeManifestCreationDate'],
+        pulumi.decodeString,
+      ),
+      sbeManifestSource: pulumi.decodeOptionalInput(
+        map['sbeManifestSource'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

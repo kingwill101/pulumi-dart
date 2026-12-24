@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum BuildOptionsSourceProvenanceHashItem implements pulumi.PulumiEnum<String> {
+enum BuildOptionsSourceProvenanceHashItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("NONE"),
   sha256("SHA256"),
   md5("MD5"),
   sha512("SHA512");
 
-  const BuildOptionsSourceProvenanceHashItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BuildOptionsSourceProvenanceHashItem fromValue(String value) {
-    for (final item in BuildOptionsSourceProvenanceHashItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BuildOptionsSourceProvenanceHashItem value: $value');
-  }
+  static BuildOptionsSourceProvenanceHashItem fromValue(String value) =>
+      switch (value) {
+        "NONE" => .none,
+        "SHA256" => .sha256,
+        "MD5" => .md5,
+        "SHA512" => .sha512,
+        _ => throw ArgumentError(
+          'Unknown BuildOptionsSourceProvenanceHashItem value: $value',
+        ),
+      };
 }

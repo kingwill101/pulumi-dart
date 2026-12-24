@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NfsExportOptionsSecurityFlavorsItem implements pulumi.PulumiEnum<String> {
+enum NfsExportOptionsSecurityFlavorsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   securityFlavorUnspecified("SECURITY_FLAVOR_UNSPECIFIED"),
   authSys("AUTH_SYS"),
   krb5("KRB5"),
   krb5i("KRB5I"),
   krb5p("KRB5P");
 
-  const NfsExportOptionsSecurityFlavorsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NfsExportOptionsSecurityFlavorsItem fromValue(String value) {
-    for (final item in NfsExportOptionsSecurityFlavorsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NfsExportOptionsSecurityFlavorsItem value: $value');
-  }
+  static NfsExportOptionsSecurityFlavorsItem fromValue(String value) =>
+      switch (value) {
+        "SECURITY_FLAVOR_UNSPECIFIED" => .securityFlavorUnspecified,
+        "AUTH_SYS" => .authSys,
+        "KRB5" => .krb5,
+        "KRB5I" => .krb5i,
+        "KRB5P" => .krb5p,
+        _ => throw ArgumentError(
+          'Unknown NfsExportOptionsSecurityFlavorsItem value: $value',
+        ),
+      };
 }

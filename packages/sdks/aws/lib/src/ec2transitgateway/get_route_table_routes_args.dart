@@ -1,46 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_route_table_routes_filter.dart';
 
 /// {@template pulumi_ec2transitgateway_get_route_table_routes_get_route_table_routes_args_doc}
 /// Arguments for getRouteTableRoutes.
 /// {@endtemplate}
 /// {@macro pulumi_ec2transitgateway_get_route_table_routes_get_route_table_routes_args_doc}
-class GetRouteTableRoutesArgs {
+class const GetRouteTableRoutesArgs({
   /// Custom filter block as described below.
-  final pulumi.Input<List<GetRouteTableRoutesFilter>> filters;
+  required final pulumi.Input<List<GetRouteTableRoutesFilter>> filters,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier of EC2 Transit Gateway Route Table.
   ///
   /// More complex filters can be expressed using one or more `filter` sub-blocks,
   /// which take the following arguments:
-  final pulumi.Input<String> transitGatewayRouteTableId;
-
-  /// Creates a new [GetRouteTableRoutesArgs].
-  /// [filters] Custom filter block as described below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [transitGatewayRouteTableId] Identifier of EC2 Transit Gateway Route Table.
-  const GetRouteTableRoutesArgs({
-    required this.filters,
-    this.region,
-    required this.transitGatewayRouteTableId,
-  });
-
+  required final pulumi.Input<String> transitGatewayRouteTableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': pulumi.Input.mapInputValue<List<GetRouteTableRoutesFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<GetRouteTableRoutesFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          pulumi.Input.mapInputValue<
+            List<GetRouteTableRoutesFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetRouteTableRoutesFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'transitGatewayRouteTableId': transitGatewayRouteTableId,
     };
   }
 
-  factory GetRouteTableRoutesArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteTableRoutesArgs(
-      filters: pulumi.Input.fromValue(pulumi.Input.decodeList<GetRouteTableRoutesFilter>(map['filters']!, (value) => GetRouteTableRoutesFilter.fromMap((value as Map).cast<String, dynamic>()))),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transitGatewayRouteTableId: pulumi.Input.fromValue(map['transitGatewayRouteTableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeInput(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetRouteTableRoutesFilter.fromMap),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      transitGatewayRouteTableId: pulumi.decodeInput(
+        map['transitGatewayRouteTableId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

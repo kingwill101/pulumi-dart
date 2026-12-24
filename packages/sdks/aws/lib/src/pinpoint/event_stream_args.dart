@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EventStream.
 /// {@endtemplate}
 /// {@macro pulumi_pinpoint_event_stream_event_stream_args_doc}
-class EventStreamArgs {
+class const EventStreamArgs({
   /// Application ID.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
-  final pulumi.Input<String> destinationStreamArn;
+  required final pulumi.Input<String> destinationStreamArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
-  final pulumi.Input<String> roleArn;
-
-  /// Creates a new [EventStreamArgs].
-  /// [applicationId] Application ID.
-  /// [destinationStreamArn] ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
-  const EventStreamArgs({
-    required this.applicationId,
-    required this.destinationStreamArn,
-    this.region,
-    required this.roleArn,
-  });
-
+  required final pulumi.Input<String> roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -37,12 +28,18 @@ class EventStreamArgs {
     };
   }
 
-  factory EventStreamArgs.fromMap(Map<String, dynamic> map) {
-    return EventStreamArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      destinationStreamArn: pulumi.Input.fromValue(map['destinationStreamArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      destinationStreamArn: pulumi.decodeInput(
+        map['destinationStreamArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

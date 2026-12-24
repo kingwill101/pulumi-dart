@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_route_args.dart';
 import 'ip_route_state.dart';
 import 'ip_route_timeouts.dart';
@@ -333,17 +334,22 @@ import 'ip_route_timeouts.dart';
 class IpRoute extends pulumi.CustomResource {
   /// IPv4 CIDR block, such as `10.0.0.0/24`. For a single address, use a `/32` block, such as `10.0.0.0/32`. Exactly one of `cidrIp` or `cidrIpv6` must be set. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> cidrIp;
+
   /// IPv6 CIDR block, such as `2001:db8::/64`. For a single address, use a `/128` block. Exactly one of `cidrIp` or `cidrIpv6` must be set. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> cidrIpv6;
+
   /// Description of the address block. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> description;
+
   /// Identifier of the directory to which to add the IP route. Changing this forces a new resource to be created.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> directoryId;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<IpRouteTimeouts?> timeouts;
+
   /// Whether to update the inbound and outbound rules of the security group for the directory controllers. Changing this forces a new resource to be created. Defaults to `false`.
   late final pulumi.Output<bool> updateSecurityGroupForDirectoryControllers;
 
@@ -356,18 +362,24 @@ class IpRoute extends pulumi.CustomResource {
     IpRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/ipRoute:IpRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directoryservice/ipRoute:IpRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cidrIp = registerOutput<String?>('cidrIp');
     cidrIpv6 = registerOutput<String?>('cidrIpv6');
     description = registerOutput<String?>('description');
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRouteTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRouteTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRouteTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRouteTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 
   /// Gets an existing [IpRoute] resource's state with the given [name] and [id].
@@ -389,18 +401,24 @@ class IpRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/ipRoute:IpRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservice/ipRoute:IpRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cidrIp = registerOutput<String?>('cidrIp');
     cidrIpv6 = registerOutput<String?>('cidrIpv6');
     description = registerOutput<String?>('description');
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRouteTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRouteTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRouteTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRouteTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 
   /// Creates a typed reference to an existing [IpRoute] resource.
@@ -417,7 +435,13 @@ class IpRoute extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRouteTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRouteTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRouteTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRouteTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User details for an organization
-class LiftrBaseUserDetails {
+class const LiftrBaseUserDetails({
   /// Email address of the user
-  final pulumi.Input<String?>? emailAddress;
+  final pulumi.Input<String?>? emailAddress,
+
   /// First name of the user
-  final pulumi.Input<String?>? firstName;
+  final pulumi.Input<String?>? firstName,
+
   /// Last name of the user
-  final pulumi.Input<String?>? lastName;
+  final pulumi.Input<String?>? lastName,
+
   /// User's phone number
-  final pulumi.Input<String?>? phoneNumber;
+  final pulumi.Input<String?>? phoneNumber,
+
   /// User's principal name
-  final pulumi.Input<String?>? upn;
-
-  /// Creates a new [LiftrBaseUserDetails].
-  /// [emailAddress] Email address of the user
-  /// [firstName] First name of the user
-  /// [lastName] Last name of the user
-  /// [phoneNumber] User's phone number
-  /// [upn] User's principal name
-  const LiftrBaseUserDetails({
-    this.emailAddress,
-    this.firstName,
-    this.lastName,
-    this.phoneNumber,
-    this.upn,
-  });
-
+  final pulumi.Input<String?>? upn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emailAddress': ?emailAddress,
@@ -39,13 +29,25 @@ class LiftrBaseUserDetails {
     };
   }
 
-  factory LiftrBaseUserDetails.fromMap(Map<String, dynamic> map) {
-    return LiftrBaseUserDetails(
-      emailAddress: (() { final guardedValue = map['emailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      firstName: (() { final guardedValue = map['firstName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastName: (() { final guardedValue = map['lastName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: (() { final guardedValue = map['phoneNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      upn: (() { final guardedValue = map['upn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailAddress: pulumi.decodeOptionalInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      firstName: pulumi.decodeOptionalInput(
+        map['firstName'],
+        pulumi.decodeString,
+      ),
+      lastName: pulumi.decodeOptionalInput(
+        map['lastName'],
+        pulumi.decodeString,
+      ),
+      phoneNumber: pulumi.decodeOptionalInput(
+        map['phoneNumber'],
+        pulumi.decodeString,
+      ),
+      upn: pulumi.decodeOptionalInput(map['upn'], pulumi.decodeString),
     );
   }
 }

@@ -1,63 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_https_configuration_response.dart';
 import 'frontend_endpoint_update_parameters_web_application_firewall_policy_link_response.dart';
 
 /// A frontend endpoint used for routing.
-class FrontendEndpointResponse {
+class const FrontendEndpointResponse({
   /// The configuration specifying how to enable HTTPS
-  final pulumi.Input<CustomHttpsConfigurationResponse> customHttpsConfiguration;
+  required final pulumi.Input<CustomHttpsConfigurationResponse>
+  customHttpsConfiguration,
+
   /// Provisioning status of Custom Https of the frontendEndpoint.
-  final pulumi.Input<String> customHttpsProvisioningState;
+  required final pulumi.Input<String> customHttpsProvisioningState,
+
   /// Provisioning substate shows the progress of custom HTTPS enabling/disabling process step by step.
-  final pulumi.Input<String> customHttpsProvisioningSubstate;
+  required final pulumi.Input<String> customHttpsProvisioningSubstate,
+
   /// The host name of the frontendEndpoint. Must be a domain name.
-  final pulumi.Input<String?>? hostName;
+  final pulumi.Input<String?>? hostName,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Resource name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Resource status.
-  final pulumi.Input<String> resourceState;
+  required final pulumi.Input<String> resourceState,
+
   /// Whether to allow session affinity on this host. Valid options are 'Enabled' or 'Disabled'
-  final pulumi.Input<String?>? sessionAffinityEnabledState;
+  final pulumi.Input<String?>? sessionAffinityEnabledState,
+
   /// UNUSED. This field will be ignored. The TTL to use in seconds for session affinity, if applicable.
-  final pulumi.Input<int?>? sessionAffinityTtlSeconds;
+  final pulumi.Input<int?>? sessionAffinityTtlSeconds,
+
   /// Resource type.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Defines the Web Application Firewall policy for each host (if applicable)
-  final pulumi.Input<FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse?>? webApplicationFirewallPolicyLink;
-
-  /// Creates a new [FrontendEndpointResponse].
-  /// [customHttpsConfiguration] The configuration specifying how to enable HTTPS
-  /// [customHttpsProvisioningState] Provisioning status of Custom Https of the frontendEndpoint.
-  /// [customHttpsProvisioningSubstate] Provisioning substate shows the progress of custom HTTPS enabling/disabling process step by step.
-  /// [hostName] The host name of the frontendEndpoint. Must be a domain name.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [resourceState] Resource status.
-  /// [sessionAffinityEnabledState] Whether to allow session affinity on this host. Valid options are 'Enabled' or 'Disabled'
-  /// [sessionAffinityTtlSeconds] UNUSED. This field will be ignored. The TTL to use in seconds for session affinity, if applicable.
-  /// [type] Resource type.
-  /// [webApplicationFirewallPolicyLink] Defines the Web Application Firewall policy for each host (if applicable)
-  const FrontendEndpointResponse({
-    required this.customHttpsConfiguration,
-    required this.customHttpsProvisioningState,
-    required this.customHttpsProvisioningSubstate,
-    this.hostName,
-    this.id,
-    this.name,
-    required this.resourceState,
-    this.sessionAffinityEnabledState,
-    this.sessionAffinityTtlSeconds,
-    required this.type,
-    this.webApplicationFirewallPolicyLink,
-  });
-
+  final pulumi.Input<
+    FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse?
+  >?
+  webApplicationFirewallPolicyLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customHttpsConfiguration': pulumi.Input.mapInputValue<CustomHttpsConfigurationResponse, Map<String, dynamic>>(customHttpsConfiguration, (value) => value.toMap()),
+      'customHttpsConfiguration':
+          pulumi.Input.mapInputValue<
+            CustomHttpsConfigurationResponse,
+            Map<String, dynamic>
+          >(customHttpsConfiguration, (value) => value.toMap()),
       'customHttpsProvisioningState': customHttpsProvisioningState,
       'customHttpsProvisioningSubstate': customHttpsProvisioningSubstate,
       'hostName': ?hostName,
@@ -67,23 +60,52 @@ class FrontendEndpointResponse {
       'sessionAffinityEnabledState': ?sessionAffinityEnabledState,
       'sessionAffinityTtlSeconds': ?sessionAffinityTtlSeconds,
       'type': type,
-      'webApplicationFirewallPolicyLink': ?pulumi.Input.mapOptionalInputValue<FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse, Map<String, dynamic>>(webApplicationFirewallPolicyLink, (value) => value.toMap()),
+      'webApplicationFirewallPolicyLink':
+          ?pulumi.Input.mapOptionalInputValue<
+            FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse,
+            Map<String, dynamic>
+          >(webApplicationFirewallPolicyLink, (value) => value.toMap()),
     };
   }
 
-  factory FrontendEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return FrontendEndpointResponse(
-      customHttpsConfiguration: pulumi.Input.fromValue(CustomHttpsConfigurationResponse.fromMap((map['customHttpsConfiguration']! as Map).cast<String, dynamic>())),
-      customHttpsProvisioningState: pulumi.Input.fromValue(map['customHttpsProvisioningState'] as String),
-      customHttpsProvisioningSubstate: pulumi.Input.fromValue(map['customHttpsProvisioningSubstate'] as String),
-      hostName: (() { final guardedValue = map['hostName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceState: pulumi.Input.fromValue(map['resourceState'] as String),
-      sessionAffinityEnabledState: (() { final guardedValue = map['sessionAffinityEnabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionAffinityTtlSeconds: (() { final guardedValue = map['sessionAffinityTtlSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      webApplicationFirewallPolicyLink: (() { final guardedValue = map['webApplicationFirewallPolicyLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customHttpsConfiguration: pulumi.decodeObjectInput(
+        map['customHttpsConfiguration'],
+        CustomHttpsConfigurationResponse.fromMap,
+      ),
+      customHttpsProvisioningState: pulumi.decodeInput(
+        map['customHttpsProvisioningState'],
+        pulumi.decodeString,
+      ),
+      customHttpsProvisioningSubstate: pulumi.decodeInput(
+        map['customHttpsProvisioningSubstate'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeOptionalInput(
+        map['hostName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceState: pulumi.decodeInput(
+        map['resourceState'],
+        pulumi.decodeString,
+      ),
+      sessionAffinityEnabledState: pulumi.decodeOptionalInput(
+        map['sessionAffinityEnabledState'],
+        pulumi.decodeString,
+      ),
+      sessionAffinityTtlSeconds: pulumi.decodeOptionalInput(
+        map['sessionAffinityTtlSeconds'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      webApplicationFirewallPolicyLink: pulumi.decodeOptionalObjectInput(
+        map['webApplicationFirewallPolicyLink'],
+        FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLinkResponse
+            .fromMap,
+      ),
     );
   }
 }

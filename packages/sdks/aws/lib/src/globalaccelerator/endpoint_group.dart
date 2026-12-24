@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_group_args.dart';
 import 'endpoint_group_endpoint_configuration.dart';
 import 'endpoint_group_port_override.dart';
@@ -163,24 +164,35 @@ import 'endpoint_group_state.dart';
 class EndpointGroup extends pulumi.CustomResource {
   /// ARN of the endpoint group.
   late final pulumi.Output<String> arn;
+
   /// Endpoint objects. See `endpointConfiguration` below.
-  late final pulumi.Output<List<EndpointGroupEndpointConfiguration>?> endpointConfigurations;
+  late final pulumi.Output<List<EndpointGroupEndpointConfiguration>?>
+  endpointConfigurations;
+
   /// AWS Region where the endpoint group is located.
   late final pulumi.Output<String> endpointGroupRegion;
+
   /// Time—10 seconds or 30 seconds—between each health check for an endpoint. The default value is 30.
   late final pulumi.Output<int?> healthCheckIntervalSeconds;
+
   /// If the protocol is HTTP/S, then this specifies the path that is the destination for health check targets. The default value is slash (`/`). the provider will only perform drift detection of its value when present in a configuration.
   late final pulumi.Output<String> healthCheckPath;
+
   /// Port that AWS Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default port is the listener port that this endpoint group is associated with. If listener port is a list of ports, Global Accelerator uses the first port in the list.   the provider will only perform drift detection of its value when present in a configuration.
   late final pulumi.Output<int> healthCheckPort;
+
   /// Protocol that AWS Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default value is TCP.
   late final pulumi.Output<String?> healthCheckProtocol;
+
   /// ARN of the listener.
   late final pulumi.Output<String> listenerArn;
+
   /// Override specific listener ports used to route traffic to endpoints that are part of this endpoint group. See `portOverride` below.
   late final pulumi.Output<List<EndpointGroupPortOverride>?> portOverrides;
+
   /// Number of consecutive health checks required to set the state of a healthy endpoint to unhealthy, or to set an unhealthy endpoint to healthy. The default value is 3.
   late final pulumi.Output<int?> thresholdCount;
+
   /// Percentage of traffic to send to an AWS Region. Additional traffic is distributed to other endpoint groups for this listener. The default value is 100.
   late final pulumi.Output<double?> trafficDialPercentage;
 
@@ -193,20 +205,39 @@ class EndpointGroup extends pulumi.CustomResource {
     EndpointGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/endpointGroup:EndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:globalaccelerator/endpointGroup:EndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    endpointConfigurations = registerOutput<List<EndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupEndpointConfiguration>(guardedValue, (value) => EndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointConfigurations =
+        registerOutput<List<EndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
-    healthCheckIntervalSeconds = registerOutput<int?>('healthCheckIntervalSeconds');
+    healthCheckIntervalSeconds = registerOutput<int?>(
+      'healthCheckIntervalSeconds',
+    );
     healthCheckPath = registerOutput<String>('healthCheckPath');
     healthCheckPort = registerOutput<int>('healthCheckPort');
     healthCheckProtocol = registerOutput<String?>('healthCheckProtocol');
     listenerArn = registerOutput<String>('listenerArn');
-    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>('portOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupPortOverride>(guardedValue, (value) => EndpointGroupPortOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>(
+      'portOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointGroupPortOverride.fromMap),
+      ),
+    );
     thresholdCount = registerOutput<int?>('thresholdCount');
     trafficDialPercentage = registerOutput<double?>('trafficDialPercentage');
   }
@@ -230,20 +261,39 @@ class EndpointGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/endpointGroup:EndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:globalaccelerator/endpointGroup:EndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    endpointConfigurations = registerOutput<List<EndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupEndpointConfiguration>(guardedValue, (value) => EndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointConfigurations =
+        registerOutput<List<EndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
-    healthCheckIntervalSeconds = registerOutput<int?>('healthCheckIntervalSeconds');
+    healthCheckIntervalSeconds = registerOutput<int?>(
+      'healthCheckIntervalSeconds',
+    );
     healthCheckPath = registerOutput<String>('healthCheckPath');
     healthCheckPort = registerOutput<int>('healthCheckPort');
     healthCheckProtocol = registerOutput<String?>('healthCheckProtocol');
     listenerArn = registerOutput<String>('listenerArn');
-    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>('portOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupPortOverride>(guardedValue, (value) => EndpointGroupPortOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>(
+      'portOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointGroupPortOverride.fromMap),
+      ),
+    );
     thresholdCount = registerOutput<int?>('thresholdCount');
     trafficDialPercentage = registerOutput<double?>('trafficDialPercentage');
   }
@@ -258,14 +308,33 @@ class EndpointGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    endpointConfigurations = registerOutput<List<EndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupEndpointConfiguration>(guardedValue, (value) => EndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointConfigurations =
+        registerOutput<List<EndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
-    healthCheckIntervalSeconds = registerOutput<int?>('healthCheckIntervalSeconds');
+    healthCheckIntervalSeconds = registerOutput<int?>(
+      'healthCheckIntervalSeconds',
+    );
     healthCheckPath = registerOutput<String>('healthCheckPath');
     healthCheckPort = registerOutput<int>('healthCheckPort');
     healthCheckProtocol = registerOutput<String?>('healthCheckProtocol');
     listenerArn = registerOutput<String>('listenerArn');
-    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>('portOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGroupPortOverride>(guardedValue, (value) => EndpointGroupPortOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    portOverrides = registerOutput<List<EndpointGroupPortOverride>?>(
+      'portOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointGroupPortOverride.fromMap),
+      ),
+    );
     thresholdCount = registerOutput<int?>('thresholdCount');
     trafficDialPercentage = registerOutput<double?>('trafficDialPercentage');
   }

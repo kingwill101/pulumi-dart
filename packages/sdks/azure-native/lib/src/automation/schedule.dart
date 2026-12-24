@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'advanced_schedule_response.dart';
 import 'schedule_args.dart';
 import 'system_data_response.dart';
@@ -207,38 +208,55 @@ import 'system_data_response.dart';
 class Schedule extends pulumi.CustomResource {
   /// Gets or sets the advanced schedule.
   late final pulumi.Output<AdvancedScheduleResponse?> advancedSchedule;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the creation time.
   late final pulumi.Output<String?> creationTime;
+
   /// Gets or sets the description.
   late final pulumi.Output<String?> description;
+
   /// Gets or sets the end time of the schedule.
   late final pulumi.Output<String?> expiryTime;
+
   /// Gets or sets the expiry time's offset in minutes.
   late final pulumi.Output<double?> expiryTimeOffsetMinutes;
+
   /// Gets or sets the frequency of the schedule.
   late final pulumi.Output<String?> frequency;
+
   /// Gets or sets the interval of the schedule.
   late final pulumi.Output<dynamic> interval;
+
   /// Gets or sets a value indicating whether this schedule is enabled.
   late final pulumi.Output<bool?> isEnabled;
+
   /// Gets or sets the last modified time.
   late final pulumi.Output<String?> lastModifiedTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets or sets the next run time of the schedule.
   late final pulumi.Output<String?> nextRun;
+
   /// Gets or sets the next run time's offset in minutes.
   late final pulumi.Output<double?> nextRunOffsetMinutes;
+
   /// Gets or sets the start time of the schedule.
   late final pulumi.Output<String?> startTime;
+
   /// Gets the start time's offset in minutes.
   late final pulumi.Output<double> startTimeOffsetMinutes;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Gets or sets the time zone of the schedule.
   late final pulumi.Output<String?> timeZone;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -251,17 +269,23 @@ class Schedule extends pulumi.CustomResource {
     ScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:Schedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    advancedSchedule = registerOutput<AdvancedScheduleResponse?>('advancedSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdvancedScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:automation:Schedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    advancedSchedule = registerOutput<AdvancedScheduleResponse?>(
+      'advancedSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdvancedScheduleResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
     expiryTime = registerOutput<String?>('expiryTime');
-    expiryTimeOffsetMinutes = registerOutput<double?>('expiryTimeOffsetMinutes');
+    expiryTimeOffsetMinutes = registerOutput<double?>(
+      'expiryTimeOffsetMinutes',
+    );
     frequency = registerOutput<String?>('frequency');
     interval = registerOutput<dynamic>('interval');
     isEnabled = registerOutput<bool?>('isEnabled');
@@ -271,7 +295,11 @@ class Schedule extends pulumi.CustomResource {
     nextRunOffsetMinutes = registerOutput<double?>('nextRunOffsetMinutes');
     startTime = registerOutput<String?>('startTime');
     startTimeOffsetMinutes = registerOutput<double>('startTimeOffsetMinutes');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeZone = registerOutput<String?>('timeZone');
     type = registerOutput<String>('type');
   }
@@ -285,22 +313,32 @@ class Schedule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    advancedSchedule = registerOutput<AdvancedScheduleResponse?>('advancedSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdvancedScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedSchedule = registerOutput<AdvancedScheduleResponse?>(
+      'advancedSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdvancedScheduleResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
     expiryTime = registerOutput<String?>('expiryTime');
-    expiryTimeOffsetMinutes = registerOutput<double?>('expiryTimeOffsetMinutes');
+    expiryTimeOffsetMinutes = registerOutput<double?>(
+      'expiryTimeOffsetMinutes',
+    );
     frequency = registerOutput<String?>('frequency');
     interval = registerOutput<dynamic>('interval');
     isEnabled = registerOutput<bool?>('isEnabled');
     lastModifiedTime = registerOutput<String?>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nextRun = registerOutput<String?>('nextRun');
     nextRunOffsetMinutes = registerOutput<double?>('nextRunOffsetMinutes');
     startTime = registerOutput<String?>('startTime');
     startTimeOffsetMinutes = registerOutput<double>('startTimeOffsetMinutes');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeZone = registerOutput<String?>('timeZone');
     type = registerOutput<String>('type');
   }

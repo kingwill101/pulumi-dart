@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReferenceListScopeInfoReferenceListScope {
+class const ReferenceListScopeInfoReferenceListScope({
   /// Optional. The list of scope names of the reference list. The scope names should be
   /// full resource names and should be of the format:
   /// "projects/{project}/locations/{location}/instances/{instance}/dataAccessScopes/{scope_name}".
-  final pulumi.Input<List<String>?>? scopeNames;
-
-  /// Creates a new [ReferenceListScopeInfoReferenceListScope].
-  /// [scopeNames] Optional. The list of scope names of the reference list. The scope names should be
-  const ReferenceListScopeInfoReferenceListScope({
-    this.scopeNames,
-  });
-
+  final pulumi.Input<List<String>?>? scopeNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scopeNames': ?scopeNames,
-    };
+    return <String, dynamic>{'scopeNames': ?scopeNames};
   }
 
-  factory ReferenceListScopeInfoReferenceListScope.fromMap(Map<String, dynamic> map) {
-    return ReferenceListScopeInfoReferenceListScope(
-      scopeNames: (() { final guardedValue = map['scopeNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scopeNames: pulumi.decodeOptionalInput(
+        map['scopeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

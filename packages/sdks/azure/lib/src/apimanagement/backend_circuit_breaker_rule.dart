@@ -1,45 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_circuit_breaker_rule_failure_condition.dart';
 
-class BackendCircuitBreakerRule {
+class const BackendCircuitBreakerRule({
   /// Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
-  final pulumi.Input<bool?>? acceptRetryAfterEnabled;
+  final pulumi.Input<bool?>? acceptRetryAfterEnabled,
+
   /// A `failureCondition` block as defined below.
-  final pulumi.Input<BackendCircuitBreakerRuleFailureCondition> failureCondition;
+  required final pulumi.Input<BackendCircuitBreakerRuleFailureCondition>
+  failureCondition,
+
   /// The name of the circuit breaker rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the duration for which the circuit remains open before retrying, in ISO 8601 format.
-  final pulumi.Input<String> tripDuration;
-
-  /// Creates a new [BackendCircuitBreakerRule].
-  /// [acceptRetryAfterEnabled] Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
-  /// [failureCondition] A `failureCondition` block as defined below.
-  /// [name] The name of the circuit breaker rule.
-  /// [tripDuration] Specifies the duration for which the circuit remains open before retrying, in ISO 8601 format.
-  const BackendCircuitBreakerRule({
-    this.acceptRetryAfterEnabled,
-    required this.failureCondition,
-    required this.name,
-    required this.tripDuration,
-  });
-
+  required final pulumi.Input<String> tripDuration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptRetryAfterEnabled': ?acceptRetryAfterEnabled,
-      'failureCondition': pulumi.Input.mapInputValue<BackendCircuitBreakerRuleFailureCondition, Map<String, dynamic>>(failureCondition, (value) => value.toMap()),
+      'failureCondition':
+          pulumi.Input.mapInputValue<
+            BackendCircuitBreakerRuleFailureCondition,
+            Map<String, dynamic>
+          >(failureCondition, (value) => value.toMap()),
       'name': name,
       'tripDuration': tripDuration,
     };
   }
 
-  factory BackendCircuitBreakerRule.fromMap(Map<String, dynamic> map) {
-    return BackendCircuitBreakerRule(
-      acceptRetryAfterEnabled: (() { final guardedValue = map['acceptRetryAfterEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      failureCondition: pulumi.Input.fromValue(BackendCircuitBreakerRuleFailureCondition.fromMap((map['failureCondition']! as Map).cast<String, dynamic>())),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tripDuration: pulumi.Input.fromValue(map['tripDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptRetryAfterEnabled: pulumi.decodeOptionalInput(
+        map['acceptRetryAfterEnabled'],
+        pulumi.decodeBool,
+      ),
+      failureCondition: pulumi.decodeObjectInput(
+        map['failureCondition'],
+        BackendCircuitBreakerRuleFailureCondition.fromMap,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tripDuration: pulumi.decodeInput(
+        map['tripDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

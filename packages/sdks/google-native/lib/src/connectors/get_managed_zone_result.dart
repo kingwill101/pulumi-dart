@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getManagedZone.
-class GetManagedZoneResult {
+class const GetManagedZoneResult({
   /// Created time.
-  final String? createTime;
+  final String? createTime,
+
   /// Optional. Description of the resource.
-  final String? description;
+  final String? description,
+
   /// DNS Name of the resource
-  final String? dns;
+  final String? dns,
+
   /// Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}
-  final String? name;
+  final String? name,
+
   /// The name of the Target Project
-  final String? targetProject;
+  final String? targetProject,
+
   /// The name of the Target Project VPC Network
-  final String? targetVpc;
+  final String? targetVpc,
+
   /// Updated time.
-  final String? updateTime;
-
-  /// Creates a new [GetManagedZoneResult].
-  /// [createTime] Created time.
-  /// [description] Optional. Description of the resource.
-  /// [dns] DNS Name of the resource
-  /// [labels] Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources
-  /// [name] Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}
-  /// [targetProject] The name of the Target Project
-  /// [targetVpc] The name of the Target Project VPC Network
-  /// [updateTime] Updated time.
-  const GetManagedZoneResult({
-    this.createTime,
-    this.description,
-    this.dns,
-    this.labels,
-    this.name,
-    this.targetProject,
-    this.targetVpc,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -53,16 +41,25 @@ class GetManagedZoneResult {
     };
   }
 
-  factory GetManagedZoneResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedZoneResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dns: (() { final guardedValue = map['dns']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetProject: (() { final guardedValue = map['targetProject']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetVpc: (() { final guardedValue = map['targetVpc']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dns: pulumi.decodeOptional(map['dns'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      targetProject: pulumi.decodeOptional(
+        map['targetProject'],
+        pulumi.decodeString,
+      ),
+      targetVpc: pulumi.decodeOptional(map['targetVpc'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

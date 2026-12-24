@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiKey.
 /// {@endtemplate}
 /// {@macro pulumi_nginx_get_api_key_get_api_key_args_doc}
-class GetApiKeyArgs {
+class const GetApiKeyArgs({
   /// The name of the NGINX Dataplane API Key.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the NGINX Deployment that the API key is associated with.
-  final pulumi.Input<String> nginxDeploymentId;
-
-  /// Creates a new [GetApiKeyArgs].
-  /// [name] The name of the NGINX Dataplane API Key.
-  /// [nginxDeploymentId] The ID of the NGINX Deployment that the API key is associated with.
-  const GetApiKeyArgs({
-    required this.name,
-    required this.nginxDeploymentId,
-  });
-
+  required final pulumi.Input<String> nginxDeploymentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetApiKeyArgs {
     };
   }
 
-  factory GetApiKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiKeyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nginxDeploymentId: pulumi.Input.fromValue(map['nginxDeploymentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nginxDeploymentId: pulumi.decodeInput(
+        map['nginxDeploymentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

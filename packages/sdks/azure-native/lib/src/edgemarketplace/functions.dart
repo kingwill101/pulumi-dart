@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_offer_access_token_args.dart';
 import 'get_offer_access_token_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetOfferAccessTokenResult> getOfferAccessTokenOutput(
   GetOfferAccessTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edgemarketplace:getOfferAccessToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOfferAccessTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edgemarketplace:getOfferAccessToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOfferAccessTokenResult.fromMap);
 }

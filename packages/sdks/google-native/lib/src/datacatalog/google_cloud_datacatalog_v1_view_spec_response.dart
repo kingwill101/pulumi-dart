@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Table view specification.
-class GoogleCloudDatacatalogV1ViewSpecResponse {
+class const GoogleCloudDatacatalogV1ViewSpecResponse({
   /// The query that defines the table view.
-  final pulumi.Input<String> viewQuery;
-
-  /// Creates a new [GoogleCloudDatacatalogV1ViewSpecResponse].
-  /// [viewQuery] The query that defines the table view.
-  const GoogleCloudDatacatalogV1ViewSpecResponse({
-    required this.viewQuery,
-  });
-
+  required final pulumi.Input<String> viewQuery,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'viewQuery': viewQuery,
-    };
+    return <String, dynamic>{'viewQuery': viewQuery};
   }
 
-  factory GoogleCloudDatacatalogV1ViewSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1ViewSpecResponse(
-      viewQuery: pulumi.Input.fromValue(map['viewQuery'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      viewQuery: pulumi.decodeInput(map['viewQuery'], pulumi.decodeString),
     );
   }
 }

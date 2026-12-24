@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstancePeriodicExportConfigStartTime {
+class const InstancePeriodicExportConfigStartTime({
   /// Hours of day in 24 hour format. Should be from 0 to 23.
-  final pulumi.Input<int?>? hours;
+  final pulumi.Input<int?>? hours,
+
   /// Minutes of hour of day. Must be from 0 to 59.
-  final pulumi.Input<int?>? minutes;
+  final pulumi.Input<int?>? minutes,
+
   /// Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999.
-  final pulumi.Input<int?>? nanos;
+  final pulumi.Input<int?>? nanos,
+
   /// Seconds of minutes of the time. Must normally be from 0 to 59.
-  final pulumi.Input<int?>? seconds;
-
-  /// Creates a new [InstancePeriodicExportConfigStartTime].
-  /// [hours] Hours of day in 24 hour format. Should be from 0 to 23.
-  /// [minutes] Minutes of hour of day. Must be from 0 to 59.
-  /// [nanos] Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999.
-  /// [seconds] Seconds of minutes of the time. Must normally be from 0 to 59.
-  const InstancePeriodicExportConfigStartTime({
-    this.hours,
-    this.minutes,
-    this.nanos,
-    this.seconds,
-  });
-
+  final pulumi.Input<int?>? seconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hours': ?hours,
@@ -33,12 +24,12 @@ class InstancePeriodicExportConfigStartTime {
     };
   }
 
-  factory InstancePeriodicExportConfigStartTime.fromMap(Map<String, dynamic> map) {
-    return InstancePeriodicExportConfigStartTime(
-      hours: (() { final guardedValue = map['hours']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minutes: (() { final guardedValue = map['minutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      nanos: (() { final guardedValue = map['nanos']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      seconds: (() { final guardedValue = map['seconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hours: pulumi.decodeOptionalInput(map['hours'], pulumi.decodeInt),
+      minutes: pulumi.decodeOptionalInput(map['minutes'], pulumi.decodeInt),
+      nanos: pulumi.decodeOptionalInput(map['nanos'], pulumi.decodeInt),
+      seconds: pulumi.decodeOptionalInput(map['seconds'], pulumi.decodeInt),
     );
   }
 }

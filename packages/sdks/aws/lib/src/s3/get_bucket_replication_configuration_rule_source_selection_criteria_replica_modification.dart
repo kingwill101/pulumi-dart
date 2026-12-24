@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification {
+class const GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification({
   /// Whether Amazon S3 replicates objects created with server-side encryption using an AWS KMS key stored in KMS.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification].
-  /// [status] Whether Amazon S3 replicates objects created with server-side encryption using an AWS KMS key stored in KMS.
-  const GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification({
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': status,
-    };
+    return <String, dynamic>{'status': status};
   }
 
-  factory GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification.fromMap(Map<String, dynamic> map) {
-    return GetBucketReplicationConfigurationRuleSourceSelectionCriteriaReplicaModification(
-      status: pulumi.Input.fromValue(map['status'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(status: pulumi.decodeInput(map['status'], pulumi.decodeString));
   }
 }

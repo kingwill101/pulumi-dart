@@ -2,81 +2,59 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse {
+class const MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse({
   /// Number of applied changes
-  final pulumi.Input<double> appliedChanges;
+  required final pulumi.Input<double> appliedChanges,
+
   /// Number of cdc deletes
-  final pulumi.Input<double> cdcDeleteCounter;
+  required final pulumi.Input<double> cdcDeleteCounter,
+
   /// Number of cdc inserts
-  final pulumi.Input<double> cdcInsertCounter;
+  required final pulumi.Input<double> cdcInsertCounter,
+
   /// Number of cdc updates
-  final pulumi.Input<double> cdcUpdateCounter;
+  required final pulumi.Input<double> cdcUpdateCounter,
+
   /// Name of the database
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Number of tables completed in full load
-  final pulumi.Input<double> fullLoadCompletedTables;
+  required final pulumi.Input<double> fullLoadCompletedTables,
+
   /// Number of tables errored in full load
-  final pulumi.Input<double> fullLoadErroredTables;
+  required final pulumi.Input<double> fullLoadErroredTables,
+
   /// Number of tables loading in full load
-  final pulumi.Input<double> fullLoadLoadingTables;
+  required final pulumi.Input<double> fullLoadLoadingTables,
+
   /// Number of tables queued in full load
-  final pulumi.Input<double> fullLoadQueuedTables;
+  required final pulumi.Input<double> fullLoadQueuedTables,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Number of incoming changes
-  final pulumi.Input<double> incomingChanges;
+  required final pulumi.Input<double> incomingChanges,
+
   /// Indicates if initial load (full load) has been completed
-  final pulumi.Input<bool> initializationCompleted;
+  required final pulumi.Input<bool> initializationCompleted,
+
   /// CDC apply latency
-  final pulumi.Input<double> latency;
+  required final pulumi.Input<double> latency,
+
   /// Migration state that this database is in
-  final pulumi.Input<String> migrationState;
+  required final pulumi.Input<String> migrationState,
+
   /// Result type
   /// Expected value is 'DatabaseLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
-
-  /// Creates a new [MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse].
-  /// [appliedChanges] Number of applied changes
-  /// [cdcDeleteCounter] Number of cdc deletes
-  /// [cdcInsertCounter] Number of cdc inserts
-  /// [cdcUpdateCounter] Number of cdc updates
-  /// [databaseName] Name of the database
-  /// [endedOn] Migration end time
-  /// [fullLoadCompletedTables] Number of tables completed in full load
-  /// [fullLoadErroredTables] Number of tables errored in full load
-  /// [fullLoadLoadingTables] Number of tables loading in full load
-  /// [fullLoadQueuedTables] Number of tables queued in full load
-  /// [id] Result identifier
-  /// [incomingChanges] Number of incoming changes
-  /// [initializationCompleted] Indicates if initial load (full load) has been completed
-  /// [latency] CDC apply latency
-  /// [migrationState] Migration state that this database is in
-  /// [resultType] Result type
-  /// [startedOn] Migration start time
-  const MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse({
-    required this.appliedChanges,
-    required this.cdcDeleteCounter,
-    required this.cdcInsertCounter,
-    required this.cdcUpdateCounter,
-    required this.databaseName,
-    required this.endedOn,
-    required this.fullLoadCompletedTables,
-    required this.fullLoadErroredTables,
-    required this.fullLoadLoadingTables,
-    required this.fullLoadQueuedTables,
-    required this.id,
-    required this.incomingChanges,
-    required this.initializationCompleted,
-    required this.latency,
-    required this.migrationState,
-    required this.resultType,
-    required this.startedOn,
-  });
-
+  required final pulumi.Input<String> startedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appliedChanges': appliedChanges,
@@ -99,25 +77,61 @@ class MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse {
     };
   }
 
-  factory MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateOracleAzureDbPostgreSqlSyncTaskOutputDatabaseLevelResponse(
-      appliedChanges: pulumi.Input.fromValue((map['appliedChanges'] as num).toDouble()),
-      cdcDeleteCounter: pulumi.Input.fromValue((map['cdcDeleteCounter'] as num).toDouble()),
-      cdcInsertCounter: pulumi.Input.fromValue((map['cdcInsertCounter'] as num).toDouble()),
-      cdcUpdateCounter: pulumi.Input.fromValue((map['cdcUpdateCounter'] as num).toDouble()),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      fullLoadCompletedTables: pulumi.Input.fromValue((map['fullLoadCompletedTables'] as num).toDouble()),
-      fullLoadErroredTables: pulumi.Input.fromValue((map['fullLoadErroredTables'] as num).toDouble()),
-      fullLoadLoadingTables: pulumi.Input.fromValue((map['fullLoadLoadingTables'] as num).toDouble()),
-      fullLoadQueuedTables: pulumi.Input.fromValue((map['fullLoadQueuedTables'] as num).toDouble()),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      incomingChanges: pulumi.Input.fromValue((map['incomingChanges'] as num).toDouble()),
-      initializationCompleted: pulumi.Input.fromValue(map['initializationCompleted'] as bool),
-      latency: pulumi.Input.fromValue((map['latency'] as num).toDouble()),
-      migrationState: pulumi.Input.fromValue(map['migrationState'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appliedChanges: pulumi.decodeInput(
+        map['appliedChanges'],
+        pulumi.decodeNumber,
+      ),
+      cdcDeleteCounter: pulumi.decodeInput(
+        map['cdcDeleteCounter'],
+        pulumi.decodeNumber,
+      ),
+      cdcInsertCounter: pulumi.decodeInput(
+        map['cdcInsertCounter'],
+        pulumi.decodeNumber,
+      ),
+      cdcUpdateCounter: pulumi.decodeInput(
+        map['cdcUpdateCounter'],
+        pulumi.decodeNumber,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      fullLoadCompletedTables: pulumi.decodeInput(
+        map['fullLoadCompletedTables'],
+        pulumi.decodeNumber,
+      ),
+      fullLoadErroredTables: pulumi.decodeInput(
+        map['fullLoadErroredTables'],
+        pulumi.decodeNumber,
+      ),
+      fullLoadLoadingTables: pulumi.decodeInput(
+        map['fullLoadLoadingTables'],
+        pulumi.decodeNumber,
+      ),
+      fullLoadQueuedTables: pulumi.decodeInput(
+        map['fullLoadQueuedTables'],
+        pulumi.decodeNumber,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      incomingChanges: pulumi.decodeInput(
+        map['incomingChanges'],
+        pulumi.decodeNumber,
+      ),
+      initializationCompleted: pulumi.decodeInput(
+        map['initializationCompleted'],
+        pulumi.decodeBool,
+      ),
+      latency: pulumi.decodeInput(map['latency'], pulumi.decodeNumber),
+      migrationState: pulumi.decodeInput(
+        map['migrationState'],
+        pulumi.decodeString,
+      ),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
     );
   }
 }

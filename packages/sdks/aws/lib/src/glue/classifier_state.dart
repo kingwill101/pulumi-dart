@@ -1,61 +1,79 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'classifier_csv_classifier.dart';
 import 'classifier_grok_classifier.dart';
 import 'classifier_json_classifier.dart';
 import 'classifier_xml_classifier.dart';
 
 /// Input properties used for looking up and filtering Classifier resources.
-class ClassifierState {
+class const ClassifierState({
   /// Classifier for CSV content. Defined below.
-  final pulumi.Input<ClassifierCsvClassifier?>? csvClassifier;
+  final pulumi.Input<ClassifierCsvClassifier?>? csvClassifier,
+
   /// Classifier that uses grok patterns. Defined below.
-  final pulumi.Input<ClassifierGrokClassifier?>? grokClassifier;
+  final pulumi.Input<ClassifierGrokClassifier?>? grokClassifier,
+
   /// Classifier for JSON content. Defined below.
-  final pulumi.Input<ClassifierJsonClassifier?>? jsonClassifier;
+  final pulumi.Input<ClassifierJsonClassifier?>? jsonClassifier,
+
   /// Name of the classifier.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Classifier for XML content. Defined below.
-  final pulumi.Input<ClassifierXmlClassifier?>? xmlClassifier;
-
-  /// Creates a new [ClassifierState].
-  /// [csvClassifier] Classifier for CSV content. Defined below.
-  /// [grokClassifier] Classifier that uses grok patterns. Defined below.
-  /// [jsonClassifier] Classifier for JSON content. Defined below.
-  /// [name] Name of the classifier.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [xmlClassifier] Classifier for XML content. Defined below.
-  const ClassifierState({
-    this.csvClassifier,
-    this.grokClassifier,
-    this.jsonClassifier,
-    this.name,
-    this.region,
-    this.xmlClassifier,
-  });
-
+  final pulumi.Input<ClassifierXmlClassifier?>? xmlClassifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'csvClassifier': ?pulumi.Input.mapOptionalInputValue<ClassifierCsvClassifier, Map<String, dynamic>>(csvClassifier, (value) => value.toMap()),
-      'grokClassifier': ?pulumi.Input.mapOptionalInputValue<ClassifierGrokClassifier, Map<String, dynamic>>(grokClassifier, (value) => value.toMap()),
-      'jsonClassifier': ?pulumi.Input.mapOptionalInputValue<ClassifierJsonClassifier, Map<String, dynamic>>(jsonClassifier, (value) => value.toMap()),
+      'csvClassifier':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClassifierCsvClassifier,
+            Map<String, dynamic>
+          >(csvClassifier, (value) => value.toMap()),
+      'grokClassifier':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClassifierGrokClassifier,
+            Map<String, dynamic>
+          >(grokClassifier, (value) => value.toMap()),
+      'jsonClassifier':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClassifierJsonClassifier,
+            Map<String, dynamic>
+          >(jsonClassifier, (value) => value.toMap()),
       'name': ?name,
       'region': ?region,
-      'xmlClassifier': ?pulumi.Input.mapOptionalInputValue<ClassifierXmlClassifier, Map<String, dynamic>>(xmlClassifier, (value) => value.toMap()),
+      'xmlClassifier':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClassifierXmlClassifier,
+            Map<String, dynamic>
+          >(xmlClassifier, (value) => value.toMap()),
     };
   }
 
-  factory ClassifierState.fromMap(Map<String, dynamic> map) {
-    return ClassifierState(
-      csvClassifier: (() { final guardedValue = map['csvClassifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClassifierCsvClassifier.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      grokClassifier: (() { final guardedValue = map['grokClassifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClassifierGrokClassifier.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jsonClassifier: (() { final guardedValue = map['jsonClassifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClassifierJsonClassifier.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      xmlClassifier: (() { final guardedValue = map['xmlClassifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClassifierXmlClassifier.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      csvClassifier: pulumi.decodeOptionalObjectInput(
+        map['csvClassifier'],
+        ClassifierCsvClassifier.fromMap,
+      ),
+      grokClassifier: pulumi.decodeOptionalObjectInput(
+        map['grokClassifier'],
+        ClassifierGrokClassifier.fromMap,
+      ),
+      jsonClassifier: pulumi.decodeOptionalObjectInput(
+        map['jsonClassifier'],
+        ClassifierJsonClassifier.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      xmlClassifier: pulumi.decodeOptionalObjectInput(
+        map['xmlClassifier'],
+        ClassifierXmlClassifier.fromMap,
+      ),
     );
   }
 }

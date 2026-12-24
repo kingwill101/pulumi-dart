@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_network_policy_traffic_classification_rule_action.dart';
 import 'region_network_policy_traffic_classification_rule_args.dart';
 import 'region_network_policy_traffic_classification_rule_match.dart';
@@ -328,12 +329,16 @@ import 'region_network_policy_traffic_classification_rule_target_secure_tag.dart
 /// $ pulumi import gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule default {{region}}/{{network_policy}}/{{priority}}
 /// $ pulumi import gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule default {{network_policy}}/{{priority}}
 /// ```
-class RegionNetworkPolicyTrafficClassificationRule extends pulumi.CustomResource {
+class RegionNetworkPolicyTrafficClassificationRule
+    extends pulumi.CustomResource {
   /// The Action to perform when the client connection triggers the rule.
   /// Structure is documented below.
-  late final pulumi.Output<RegionNetworkPolicyTrafficClassificationRuleAction?> action;
+  late final pulumi.Output<RegionNetworkPolicyTrafficClassificationRuleAction?>
+  action;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -341,37 +346,53 @@ class RegionNetworkPolicyTrafficClassificationRule extends pulumi.CustomResource
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description for this resource.
   late final pulumi.Output<String?> description;
+
   /// Denotes whether the network policy rule is disabled.
   /// When set to true, the network policy rule is not enforced and traffic behaves as if it did not exist.
   /// If this is unspecified, the network policy rule will be enabled.
   late final pulumi.Output<bool?> disabled;
+
   /// Type of the resource. Alwayscompute#networkPolicyTrafficClassificationRule for network policy traffic classification rules
   late final pulumi.Output<String> kind;
+
   /// A match condition that incoming traffic is evaluated against. If it evaluates to true, the corresponding 'action' is enforced.
   /// Structure is documented below.
-  late final pulumi.Output<RegionNetworkPolicyTrafficClassificationRuleMatch> match;
+  late final pulumi.Output<RegionNetworkPolicyTrafficClassificationRuleMatch>
+  match;
+
   /// The firewall policy of the resource.
   late final pulumi.Output<String> networkPolicy;
+
   /// An integer indicating the priority of a rule in the list. The priority must be a positive value between 1 and 2147482647.
   /// The priority values from 2147482648 to 2147483647 (1000) are reserved for system default network policy rules.
   /// Rules are evaluated from highest to lowest priority where 1 is the highest priority and 2147483647 is the lowest priority.
   late final pulumi.Output<int> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The location of this resource.
   late final pulumi.Output<String> region;
+
   /// An optional name for the rule. This field is not a unique identifier and can be updated.
   late final pulumi.Output<String?> ruleName;
+
   /// Calculation of the complexity of a single network policy rule.
   late final pulumi.Output<int> ruleTupleCount;
+
   /// A list of secure tags that controls which instances the traffic classification rule applies to.
   /// If targetSecureTag are specified, then the traffic classification rule applies only to instances in the VPC network that have one of those EFFECTIVE secure tags, if all the targetSecureTag are in INEFFECTIVE state, then this rule will be ignored.
   /// targetSecureTag may not be set at the same time as targetServiceAccounts. If neither targetServiceAccounts nor targetSecureTag are specified, the firewall rule applies to all instances on the specified network. Maximum number of target label tags allowed is 256.
   /// Structure is documented below.
-  late final pulumi.Output<List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?> targetSecureTags;
+  late final pulumi.Output<
+    List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?
+  >
+  targetSecureTags;
+
   /// A list of service accounts indicating the sets of instances that are applied with this rule.
   late final pulumi.Output<List<String>?> targetServiceAccounts;
 
@@ -384,26 +405,58 @@ class RegionNetworkPolicyTrafficClassificationRule extends pulumi.CustomResource
     RegionNetworkPolicyTrafficClassificationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    action = registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    action =
+        registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>(
+          'action',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkPolicyTrafficClassificationRuleAction.fromMap,
+          ),
+        );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     kind = registerOutput<String>('kind');
-    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap,
+      ),
+    );
     networkPolicy = registerOutput<String>('networkPolicy');
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     ruleName = registerOutput<String?>('ruleName');
     ruleTupleCount = registerOutput<int>('ruleTupleCount');
-    targetSecureTags = registerOutput<List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?>('targetSecureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>(guardedValue, (value) => RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetSecureTags =
+        registerOutput<
+          List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?
+        >(
+          'targetSecureTags',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag
+                  .fromMap,
+            ),
+          ),
+        );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RegionNetworkPolicyTrafficClassificationRule] resource's state with the given [name] and [id].
@@ -425,26 +478,58 @@ class RegionNetworkPolicyTrafficClassificationRule extends pulumi.CustomResource
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionNetworkPolicyTrafficClassificationRule:RegionNetworkPolicyTrafficClassificationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action =
+        registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>(
+          'action',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkPolicyTrafficClassificationRuleAction.fromMap,
+          ),
+        );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     kind = registerOutput<String>('kind');
-    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap,
+      ),
+    );
     networkPolicy = registerOutput<String>('networkPolicy');
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     ruleName = registerOutput<String?>('ruleName');
     ruleTupleCount = registerOutput<int>('ruleTupleCount');
-    targetSecureTags = registerOutput<List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?>('targetSecureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>(guardedValue, (value) => RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetSecureTags =
+        registerOutput<
+          List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?
+        >(
+          'targetSecureTags',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag
+                  .fromMap,
+            ),
+          ),
+        );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RegionNetworkPolicyTrafficClassificationRule] resource.
@@ -456,20 +541,52 @@ class RegionNetworkPolicyTrafficClassificationRule extends pulumi.CustomResource
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action =
+        registerOutput<RegionNetworkPolicyTrafficClassificationRuleAction?>(
+          'action',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkPolicyTrafficClassificationRuleAction.fromMap,
+          ),
+        );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     kind = registerOutput<String>('kind');
-    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    match = registerOutput<RegionNetworkPolicyTrafficClassificationRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkPolicyTrafficClassificationRuleMatch.fromMap,
+      ),
+    );
     networkPolicy = registerOutput<String>('networkPolicy');
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     ruleName = registerOutput<String?>('ruleName');
     ruleTupleCount = registerOutput<int>('ruleTupleCount');
-    targetSecureTags = registerOutput<List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?>('targetSecureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>(guardedValue, (value) => RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetSecureTags =
+        registerOutput<
+          List<RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag>?
+        >(
+          'targetSecureTags',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionNetworkPolicyTrafficClassificationRuleTargetSecureTag
+                  .fromMap,
+            ),
+          ),
+        );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

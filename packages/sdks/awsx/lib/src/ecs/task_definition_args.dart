@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_definition.dart';
 import 'cpu_architecture.dart';
 import 'task_compatibility.dart';
@@ -9,7 +10,7 @@ import 'task_compatibility.dart';
 /// The set of arguments for TaskDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_ecs_task_definition_args_doc}
-class TaskDefinitionArgs {
+class const TaskDefinitionArgs({
   /// Compute environments this task definition must support. When multiple environments are
   /// selected, the task must satisfy every selected environment's restrictions. Including Fargate
   /// enables automatic task sizing using valid Fargate CPU and memory configurations.
@@ -17,16 +18,19 @@ class TaskDefinitionArgs {
   /// This does not select where tasks run. Configure capacity separately on the service.
   ///
   /// Default - FARGATE.
-  final pulumi.Input<List<TaskCompatibility>?>? compatibilities;
+  final pulumi.Input<List<TaskCompatibility>?>? compatibilities,
+
   /// Containers in the task, keyed by container name.
   ///
   /// AWSX uses each map key as the corresponding ECS container name.
-  final pulumi.Input<Map<String, ContainerDefinition>> containers;
+  required final pulumi.Input<Map<String, ContainerDefinition>> containers,
+
   /// The CpuArchitecture of the task.
   ///
   /// Default - AWS default of X86_64 for Fargate. EC2 and Managed Instances default is based on the
   /// selected capacity provider on the service.
-  final pulumi.Input<CpuArchitecture?>? cpuArchitecture;
+  final pulumi.Input<CpuArchitecture?>? cpuArchitecture,
+
   /// The number of cpu units used by the task. For tasks using the Fargate launch type, this field
   /// is required and you must use one of the following values, which determines your range of valid
   /// values for the memory parameter:
@@ -54,13 +58,15 @@ class TaskDefinitionArgs {
   ///
   /// Default - Select a valid task size from container requirements when Fargate is included,
   /// otherwise leave the task-wide limit unset.
-  final pulumi.Input<double?>? cpuUnits;
+  final pulumi.Input<double?>? cpuUnits,
+
   /// The amount (in GiB) of ephemeral storage to be allocated to the task.
   ///
   /// Requires Fargate-only compatibility
   ///
   /// Default - AWS default of 20GiB ephemeral storage.
-  final pulumi.Input<double?>? ephemeralStorageGiB;
+  final pulumi.Input<double?>? ephemeralStorageGiB,
+
   /// The ARN of the IAM task execution role that will be used by the ECS Task.
   ///
   /// The execution role grants access required by the configured containers, such as pulling images
@@ -72,12 +78,14 @@ class TaskDefinitionArgs {
   /// removed, preserving access for older task definitions using this role.
   ///
   /// Default - An execution role will be automatically created for you
-  final pulumi.Input<String?>? executionRoleArn;
+  final pulumi.Input<String?>? executionRoleArn,
+
   /// The name of a family that this task definition is registered to. A family groups multiple
   /// versions of a task definition.
   ///
   /// Default - The Pulumi resource name of this component
-  final pulumi.Input<String?>? family;
+  final pulumi.Input<String?>? family,
+
   /// The amount (in MiB) of memory used by the task. For tasks using the Fargate launch type, this
   /// field is required and must be valid for the selected CPU value:
   ///
@@ -101,49 +109,52 @@ class TaskDefinitionArgs {
   /// calculated. When omitted, every container must specify memoryMiB or memoryReservationMiB
   ///
   /// Default - Select a valid task size when Fargate is included, otherwise leave unset.
-  final pulumi.Input<double?>? memoryMiB;
+  final pulumi.Input<double?>? memoryMiB,
+
   /// Region where this task and its supporting resources will be managed.
   ///
   /// The AWS Native provider must use this region and the same account as the AWS provider. This
   /// input does not override the AWS Native provider configuration.
   ///
   /// Default - Region set in the AWS provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARN of the IAM role that grants containers in the task permission to call AWS APIs on your
   /// behalf.
   ///
   /// Default - A task role is automatically created for you.
-  final pulumi.Input<String?>? taskRoleArn;
-
-  /// Creates a new [TaskDefinitionArgs].
-  /// [compatibilities] Compute environments this task definition must support. When multiple environments are
-  /// [containers] Containers in the task, keyed by container name.
-  /// [cpuArchitecture] The CpuArchitecture of the task.
-  /// [cpuUnits] The number of cpu units used by the task. For tasks using the Fargate launch type, this field
-  /// [ephemeralStorageGiB] The amount (in GiB) of ephemeral storage to be allocated to the task.
-  /// [executionRoleArn] The ARN of the IAM task execution role that will be used by the ECS Task.
-  /// [family] The name of a family that this task definition is registered to. A family groups multiple
-  /// [memoryMiB] The amount (in MiB) of memory used by the task. For tasks using the Fargate launch type, this
-  /// [region] Region where this task and its supporting resources will be managed.
-  /// [taskRoleArn] The ARN of the IAM role that grants containers in the task permission to call AWS APIs on your
-  const TaskDefinitionArgs({
-    this.compatibilities,
-    required this.containers,
-    this.cpuArchitecture,
-    this.cpuUnits,
-    this.ephemeralStorageGiB,
-    this.executionRoleArn,
-    this.family,
-    this.memoryMiB,
-    this.region,
-    this.taskRoleArn,
-  });
-
+  final pulumi.Input<String?>? taskRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'compatibilities': ?pulumi.Input.mapOptionalInputValue<List<TaskCompatibility>, List<String>>(compatibilities, (value) => pulumi.Input.encodeList<TaskCompatibility, String>(value, (value) => value.wireValue)),
-      'containers': pulumi.Input.mapInputValue<Map<String, ContainerDefinition>, Map<String, Map<String, dynamic>>>(containers, (value) => pulumi.Input.encodeMapValues<ContainerDefinition, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'cpuArchitecture': ?pulumi.Input.mapOptionalInputValue<CpuArchitecture, String>(cpuArchitecture, (value) => value.wireValue),
+      'compatibilities':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TaskCompatibility>,
+            List<String>
+          >(
+            compatibilities,
+            (value) => pulumi.Input.encodeList<TaskCompatibility, String>(
+              value,
+              (value) => value.wireValue,
+            ),
+          ),
+      'containers':
+          pulumi.Input.mapInputValue<
+            Map<String, ContainerDefinition>,
+            Map<String, Map<String, dynamic>>
+          >(
+            containers,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ContainerDefinition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'cpuArchitecture':
+          ?pulumi.Input.mapOptionalInputValue<CpuArchitecture, String>(
+            cpuArchitecture,
+            (value) => value.wireValue,
+          ),
       'cpuUnits': ?cpuUnits,
       'ephemeralStorageGiB': ?ephemeralStorageGiB,
       'executionRoleArn': ?executionRoleArn,
@@ -154,18 +165,42 @@ class TaskDefinitionArgs {
     };
   }
 
-  factory TaskDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionArgs(
-      compatibilities: (() { final guardedValue = map['compatibilities']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TaskCompatibility>(guardedValue, (value) => TaskCompatibility.fromValue(value as String))); })(),
-      containers: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ContainerDefinition>(map['containers']!, (value) => ContainerDefinition.fromMap((value as Map).cast<String, dynamic>()))),
-      cpuArchitecture: (() { final guardedValue = map['cpuArchitecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CpuArchitecture.fromValue(guardedValue as String)); })(),
-      cpuUnits: (() { final guardedValue = map['cpuUnits']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      ephemeralStorageGiB: (() { final guardedValue = map['ephemeralStorageGiB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      executionRoleArn: (() { final guardedValue = map['executionRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      family: (() { final guardedValue = map['family']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryMiB: (() { final guardedValue = map['memoryMiB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taskRoleArn: (() { final guardedValue = map['taskRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compatibilities: pulumi.decodeOptionalInput(
+        map['compatibilities'],
+        (value) => pulumi.decodeEnumList(value, TaskCompatibility.fromValue),
+      ),
+      containers: pulumi.decodeInput(
+        map['containers'],
+        (value) => pulumi.decodeObjectMap(value, ContainerDefinition.fromMap),
+      ),
+      cpuArchitecture: pulumi.decodeEnumOptionalInput(
+        map['cpuArchitecture'],
+        CpuArchitecture.fromValue,
+      ),
+      cpuUnits: pulumi.decodeOptionalInput(
+        map['cpuUnits'],
+        pulumi.decodeNumber,
+      ),
+      ephemeralStorageGiB: pulumi.decodeOptionalInput(
+        map['ephemeralStorageGiB'],
+        pulumi.decodeNumber,
+      ),
+      executionRoleArn: pulumi.decodeOptionalInput(
+        map['executionRoleArn'],
+        pulumi.decodeString,
+      ),
+      family: pulumi.decodeOptionalInput(map['family'], pulumi.decodeString),
+      memoryMiB: pulumi.decodeOptionalInput(
+        map['memoryMiB'],
+        pulumi.decodeNumber,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      taskRoleArn: pulumi.decodeOptionalInput(
+        map['taskRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

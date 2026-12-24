@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getMonitorDefaultKey.
-class GetMonitorDefaultKeyResult {
+class const GetMonitorDefaultKeyResult({
   /// The time of creation of the API key.
-  final String? created;
+  final String? created,
+
   /// The user that created the API key.
-  final String? createdBy;
+  final String? createdBy,
+
   /// The value of the API key.
-  final String? key;
+  final String? key,
+
   /// The name of the API key.
-  final String? name;
-
-  /// Creates a new [GetMonitorDefaultKeyResult].
-  /// [created] The time of creation of the API key.
-  /// [createdBy] The user that created the API key.
-  /// [key] The value of the API key.
-  /// [name] The name of the API key.
-  const GetMonitorDefaultKeyResult({
-    this.created,
-    this.createdBy,
-    this.key,
-    this.name,
-  });
-
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': ?created,
@@ -33,12 +25,12 @@ class GetMonitorDefaultKeyResult {
     };
   }
 
-  factory GetMonitorDefaultKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetMonitorDefaultKeyResult(
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      createdBy: pulumi.decodeOptional(map['createdBy'], pulumi.decodeString),
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig {
+class const AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig({
   /// (Output)
   /// The email address of the service account used for authenticatation. CES
   /// uses this service account to exchange an access token and the access token
@@ -11,23 +11,18 @@ class AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuth
   /// `roles/iam.serviceAccountTokenCreator` role granted to the
   /// CES service agent
   /// `service-@gcp-sa-ces.iam.gserviceaccount.com`.
-  final pulumi.Input<String?>? serviceAccount;
-
-  /// Creates a new [AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig].
-  /// [serviceAccount] (Output)
-  const AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig({
-    this.serviceAccount,
-  });
-
+  final pulumi.Input<String?>? serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceAccount': ?serviceAccount,
-    };
+    return <String, dynamic>{'serviceAccount': ?serviceAccount};
   }
 
-  factory AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotToolsetOpenApiToolsetApiAuthenticationServiceAccountAuthConfig(
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

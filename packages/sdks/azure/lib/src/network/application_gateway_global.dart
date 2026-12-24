@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationGatewayGlobal {
+class const ApplicationGatewayGlobal({
   /// Whether Application Gateway's Request buffer is enabled.
-  final pulumi.Input<bool> requestBufferingEnabled;
+  required final pulumi.Input<bool> requestBufferingEnabled,
+
   /// Whether Application Gateway's Response buffer is enabled.
-  final pulumi.Input<bool> responseBufferingEnabled;
-
-  /// Creates a new [ApplicationGatewayGlobal].
-  /// [requestBufferingEnabled] Whether Application Gateway's Request buffer is enabled.
-  /// [responseBufferingEnabled] Whether Application Gateway's Response buffer is enabled.
-  const ApplicationGatewayGlobal({
-    required this.requestBufferingEnabled,
-    required this.responseBufferingEnabled,
-  });
-
+  required final pulumi.Input<bool> responseBufferingEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'requestBufferingEnabled': requestBufferingEnabled,
@@ -23,10 +16,16 @@ class ApplicationGatewayGlobal {
     };
   }
 
-  factory ApplicationGatewayGlobal.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayGlobal(
-      requestBufferingEnabled: pulumi.Input.fromValue(map['requestBufferingEnabled'] as bool),
-      responseBufferingEnabled: pulumi.Input.fromValue(map['responseBufferingEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requestBufferingEnabled: pulumi.decodeInput(
+        map['requestBufferingEnabled'],
+        pulumi.decodeBool,
+      ),
+      responseBufferingEnabled: pulumi.decodeInput(
+        map['responseBufferingEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

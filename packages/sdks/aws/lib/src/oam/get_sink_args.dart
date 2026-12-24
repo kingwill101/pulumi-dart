@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSink.
 /// {@endtemplate}
 /// {@macro pulumi_oam_get_sink_get_sink_args_doc}
-class GetSinkArgs {
+class const GetSinkArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the sink.
-  final pulumi.Input<String> sinkIdentifier;
+  required final pulumi.Input<String> sinkIdentifier,
+
   /// Tags assigned to the sink.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetSinkArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sinkIdentifier] ARN of the sink.
-  /// [tags] Tags assigned to the sink.
-  const GetSinkArgs({
-    this.region,
-    required this.sinkIdentifier,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,17 @@ class GetSinkArgs {
     };
   }
 
-  factory GetSinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetSinkArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sinkIdentifier: pulumi.Input.fromValue(map['sinkIdentifier'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sinkIdentifier: pulumi.decodeInput(
+        map['sinkIdentifier'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

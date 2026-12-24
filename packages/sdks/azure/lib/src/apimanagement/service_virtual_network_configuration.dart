@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceVirtualNetworkConfiguration {
+class const ServiceVirtualNetworkConfiguration({
   /// The id of the subnet that will be used for the API Management.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [ServiceVirtualNetworkConfiguration].
-  /// [subnetId] The id of the subnet that will be used for the API Management.
-  const ServiceVirtualNetworkConfiguration({
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subnetId': subnetId,
-    };
+    return <String, dynamic>{'subnetId': subnetId};
   }
 
-  factory ServiceVirtualNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return ServiceVirtualNetworkConfiguration(
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

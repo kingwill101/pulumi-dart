@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEventHub.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_event_hub_args_doc}
-class GetEventHubArgs {
+class const GetEventHubArgs({
   /// The Event Hub name
-  final pulumi.Input<String> eventHubName;
+  required final pulumi.Input<String> eventHubName,
+
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEventHubArgs].
-  /// [eventHubName] The Event Hub name
-  /// [namespaceName] The Namespace name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  const GetEventHubArgs({
-    required this.eventHubName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventHubName': eventHubName,
@@ -32,11 +24,20 @@ class GetEventHubArgs {
     };
   }
 
-  factory GetEventHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetEventHubArgs(
-      eventHubName: pulumi.Input.fromValue(map['eventHubName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventHubName: pulumi.decodeInput(
+        map['eventHubName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNatGateway.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_nat_gateway_args_doc}
-class GetNatGatewayArgs {
+class const GetNatGatewayArgs({
   /// Name of the nat gateway
-  final pulumi.Input<String> natGatewayName;
+  required final pulumi.Input<String> natGatewayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNatGatewayArgs].
-  /// [natGatewayName] Name of the nat gateway
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNatGatewayArgs({
-    required this.natGatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'natGatewayName': natGatewayName,
@@ -27,10 +20,16 @@ class GetNatGatewayArgs {
     };
   }
 
-  factory GetNatGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetNatGatewayArgs(
-      natGatewayName: pulumi.Input.fromValue(map['natGatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      natGatewayName: pulumi.decodeInput(
+        map['natGatewayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

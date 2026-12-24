@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchConfigurationEphemeralBlockDevice {
+class const LaunchConfigurationEphemeralBlockDevice({
   /// The name of the block device to mount on the instance.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// Whether the device in the block device mapping of the AMI is suppressed.
-  final pulumi.Input<bool?>? noDevice;
+  final pulumi.Input<bool?>? noDevice,
+
   /// The [Instance Store Device Name](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#InstanceStoreDeviceNames).
-  final pulumi.Input<String?>? virtualName;
-
-  /// Creates a new [LaunchConfigurationEphemeralBlockDevice].
-  /// [deviceName] The name of the block device to mount on the instance.
-  /// [noDevice] Whether the device in the block device mapping of the AMI is suppressed.
-  /// [virtualName] The [Instance Store Device Name](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#InstanceStoreDeviceNames).
-  const LaunchConfigurationEphemeralBlockDevice({
-    required this.deviceName,
-    this.noDevice,
-    this.virtualName,
-  });
-
+  final pulumi.Input<String?>? virtualName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -28,11 +20,14 @@ class LaunchConfigurationEphemeralBlockDevice {
     };
   }
 
-  factory LaunchConfigurationEphemeralBlockDevice.fromMap(Map<String, dynamic> map) {
-    return LaunchConfigurationEphemeralBlockDevice(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      noDevice: (() { final guardedValue = map['noDevice']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualName: (() { final guardedValue = map['virtualName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      noDevice: pulumi.decodeOptionalInput(map['noDevice'], pulumi.decodeBool),
+      virtualName: pulumi.decodeOptionalInput(
+        map['virtualName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

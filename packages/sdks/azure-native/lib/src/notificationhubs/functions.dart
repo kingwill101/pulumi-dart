@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_namespace_args.dart';
 import 'get_namespace_authorization_rule_args.dart';
 import 'get_namespace_authorization_rule_result.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Gets an authorization rule for a namespace by name.
@@ -69,15 +72,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Lists the PNS credentials associated with a namespace.
@@ -100,15 +106,18 @@ Future<GetNamespacePnsCredentialsResult> getNamespacePnsCredentials(
   return GetNamespacePnsCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespacePnsCredentialsResult> getNamespacePnsCredentialsOutput(
+pulumi.Output<GetNamespacePnsCredentialsResult>
+getNamespacePnsCredentialsOutput(
   GetNamespacePnsCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNamespacePnsCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespacePnsCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNamespacePnsCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespacePnsCredentialsResult.fromMap);
 }
 
 /// Gets the notification hub.
@@ -135,11 +144,13 @@ pulumi.Output<GetNotificationHubResult> getNotificationHubOutput(
   GetNotificationHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNotificationHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNotificationHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationHubResult.fromMap);
 }
 
 /// Gets an authorization rule for a NotificationHub by name.
@@ -149,7 +160,8 @@ pulumi.Output<GetNotificationHubResult> getNotificationHubOutput(
 /// Other available API versions: 2023-01-01-preview, 2023-09-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native notificationhubs [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_notificationhubs_get_notification_hub_authorization_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNotificationHubAuthorizationRuleResult> getNotificationHubAuthorizationRule(
+Future<GetNotificationHubAuthorizationRuleResult>
+getNotificationHubAuthorizationRule(
   GetNotificationHubAuthorizationRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -162,15 +174,18 @@ Future<GetNotificationHubAuthorizationRuleResult> getNotificationHubAuthorizatio
   return GetNotificationHubAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationHubAuthorizationRuleResult> getNotificationHubAuthorizationRuleOutput(
+pulumi.Output<GetNotificationHubAuthorizationRuleResult>
+getNotificationHubAuthorizationRuleOutput(
   GetNotificationHubAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNotificationHubAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationHubAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNotificationHubAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationHubAuthorizationRuleResult.fromMap);
 }
 
 /// Lists the PNS Credentials associated with a notification hub.
@@ -193,15 +208,18 @@ Future<GetNotificationHubPnsCredentialsResult> getNotificationHubPnsCredentials(
   return GetNotificationHubPnsCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationHubPnsCredentialsResult> getNotificationHubPnsCredentialsOutput(
+pulumi.Output<GetNotificationHubPnsCredentialsResult>
+getNotificationHubPnsCredentialsOutput(
   GetNotificationHubPnsCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getNotificationHubPnsCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationHubPnsCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getNotificationHubPnsCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationHubPnsCredentialsResult.fromMap);
 }
 
 /// Returns a Private Endpoint Connection with a given name.
@@ -225,15 +243,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the Primary and Secondary ConnectionStrings to the namespace.
@@ -260,11 +281,13 @@ pulumi.Output<ListNamespaceKeysResult> listNamespaceKeysOutput(
   ListNamespaceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:listNamespaceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:listNamespaceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceKeysResult.fromMap);
 }
 
 /// Gets the Primary and Secondary ConnectionStrings to the NotificationHub
@@ -291,9 +314,11 @@ pulumi.Output<ListNotificationHubKeysResult> listNotificationHubKeysOutput(
   ListNotificationHubKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:notificationhubs:listNotificationHubKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNotificationHubKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:notificationhubs:listNotificationHubKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNotificationHubKeysResult.fromMap);
 }

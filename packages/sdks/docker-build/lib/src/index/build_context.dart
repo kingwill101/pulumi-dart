@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'context.dart';
 
-class BuildContext {
+class const BuildContext({
   /// Resources to use for build context.
   ///
   /// The location can be:
@@ -12,34 +13,41 @@ class BuildContext {
   /// * A remote URL of a Git repository, tarball, or plain text file
   /// (`https://github.com/user/myrepo.git`, `http://server/context.tar.gz`,
   /// etc.).
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Additional build contexts to use.
   ///
   /// These contexts are accessed with `FROM name` or `--from=name`
   /// statements when using Dockerfile 1.4+ syntax.
   ///
   /// Values can be local paths, HTTP URLs, or  `docker-image://` images.
-  final pulumi.Input<Map<String, Context>?>? named;
-
-  /// Creates a new [BuildContext].
-  /// [location] Resources to use for build context.
-  /// [named] Additional build contexts to use.
-  const BuildContext({
-    required this.location,
-    this.named,
-  });
-
+  final pulumi.Input<Map<String, Context>?>? named,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
-      'named': ?pulumi.Input.mapOptionalInputValue<Map<String, Context>, Map<String, Map<String, dynamic>>>(named, (value) => pulumi.Input.encodeMapValues<Context, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'named':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, Context>,
+            Map<String, Map<String, dynamic>>
+          >(
+            named,
+            (value) =>
+                pulumi.Input.encodeMapValues<Context, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory BuildContext.fromMap(Map<String, dynamic> map) {
-    return BuildContext(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      named: (() { final guardedValue = map['named']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<Context>(guardedValue, (value) => Context.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      named: pulumi.decodeOptionalInput(
+        map['named'],
+        (value) => pulumi.decodeObjectMap(value, Context.fromMap),
+      ),
     );
   }
 }

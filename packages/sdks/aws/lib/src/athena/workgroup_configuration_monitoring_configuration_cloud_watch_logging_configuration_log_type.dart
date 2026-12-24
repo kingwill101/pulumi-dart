@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType {
+class const WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType({
   /// Type of worker to deliver logs to CloudWatch (for example, `SPARK_DRIVER` and `SPARK_EXECUTOR`).
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// List of log types to be delivered to CloudWatch (for example, `STDOUT` and `STDERR`).
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType].
-  /// [key] Type of worker to deliver logs to CloudWatch (for example, `SPARK_DRIVER` and `SPARK_EXECUTOR`).
-  /// [values] List of log types to be delivered to CloudWatch (for example, `STDOUT` and `STDERR`).
-  const WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType.fromMap(Map<String, dynamic> map) {
-    return WorkgroupConfigurationMonitoringConfigurationCloudWatchLoggingConfigurationLogType(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

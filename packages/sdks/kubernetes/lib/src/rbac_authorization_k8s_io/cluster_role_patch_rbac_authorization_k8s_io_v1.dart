@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'aggregation_rule_patch.dart';
 import 'cluster_role_patch_args.dart';
@@ -14,12 +15,16 @@ import 'policy_rule_patch.dart';
 class ClusterRolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
   /// aggregationRule is an optional field that describes how to build the Rules for this ClusterRole. If AggregationRule is set, then the Rules are controller managed and direct changes to Rules will be stomped by the controller.
   late final pulumi.Output<AggregationRulePatch?> aggregationRule;
+
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// metadata is the standard object's metadata.
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// rules holds all the PolicyRules for this ClusterRole
   late final pulumi.Output<List<PolicyRulePatch>?> rules;
 
@@ -32,16 +37,30 @@ class ClusterRolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
     ClusterRolePatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:rbac.authorization.k8s.io/v1:ClusterRolePatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aggregationRule = registerOutput<AggregationRulePatch?>('aggregationRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AggregationRulePatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'kubernetes:rbac.authorization.k8s.io/v1:ClusterRolePatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aggregationRule = registerOutput<AggregationRulePatch?>(
+      'aggregationRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AggregationRulePatch.fromMap),
+    );
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRulePatch>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRulePatch>(guardedValue, (value) => PolicyRulePatch.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    rules = registerOutput<List<PolicyRulePatch>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyRulePatch.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterRolePatchRbacAuthorizationK8sIoV1] resource.
@@ -53,10 +72,24 @@ class ClusterRolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aggregationRule = registerOutput<AggregationRulePatch?>('aggregationRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AggregationRulePatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    aggregationRule = registerOutput<AggregationRulePatch?>(
+      'aggregationRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AggregationRulePatch.fromMap),
+    );
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRulePatch>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRulePatch>(guardedValue, (value) => PolicyRulePatch.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    rules = registerOutput<List<PolicyRulePatch>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyRulePatch.fromMap),
+      ),
+    );
   }
 }

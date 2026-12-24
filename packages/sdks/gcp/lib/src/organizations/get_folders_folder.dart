@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFoldersFolder {
+class const GetFoldersFolder({
   /// The timestamp of when the folder was created
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// The timestamp of when the folder was requested to be deleted (if applicable)
-  final pulumi.Input<String> deleteTime;
+  required final pulumi.Input<String> deleteTime,
+
   /// The display name of the folder
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Entity tag identifier of the folder
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// The id of the folder
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The parent id of the folder
-  final pulumi.Input<String> parent;
+  required final pulumi.Input<String> parent,
+
   /// The lifecycle state of the folder
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The timestamp of when the folder was last modified
-  final pulumi.Input<String> updateTime;
-
-  /// Creates a new [GetFoldersFolder].
-  /// [createTime] The timestamp of when the folder was created
-  /// [deleteTime] The timestamp of when the folder was requested to be deleted (if applicable)
-  /// [displayName] The display name of the folder
-  /// [etag] Entity tag identifier of the folder
-  /// [name] The id of the folder
-  /// [parent] The parent id of the folder
-  /// [state] The lifecycle state of the folder
-  /// [updateTime] The timestamp of when the folder was last modified
-  const GetFoldersFolder({
-    required this.createTime,
-    required this.deleteTime,
-    required this.displayName,
-    required this.etag,
-    required this.name,
-    required this.parent,
-    required this.state,
-    required this.updateTime,
-  });
-
+  required final pulumi.Input<String> updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': createTime,
@@ -53,16 +40,16 @@ class GetFoldersFolder {
     };
   }
 
-  factory GetFoldersFolder.fromMap(Map<String, dynamic> map) {
-    return GetFoldersFolder(
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      deleteTime: pulumi.Input.fromValue(map['deleteTime'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      deleteTime: pulumi.decodeInput(map['deleteTime'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      parent: pulumi.decodeInput(map['parent'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
     );
   }
 }

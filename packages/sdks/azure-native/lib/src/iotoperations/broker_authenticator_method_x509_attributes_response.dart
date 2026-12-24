@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BrokerAuthenticatorMethodX509Attributes properties.
-class BrokerAuthenticatorMethodX509AttributesResponse {
+class const BrokerAuthenticatorMethodX509AttributesResponse({
   /// Attributes object.
-  final pulumi.Input<Map<String, String>> attributes;
+  required final pulumi.Input<Map<String, String>> attributes,
+
   /// Subject of the X509 attribute.
-  final pulumi.Input<String> subject;
-
-  /// Creates a new [BrokerAuthenticatorMethodX509AttributesResponse].
-  /// [attributes] Attributes object.
-  /// [subject] Subject of the X509 attribute.
-  const BrokerAuthenticatorMethodX509AttributesResponse({
-    required this.attributes,
-    required this.subject,
-  });
-
+  required final pulumi.Input<String> subject,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attributes': attributes,
-      'subject': subject,
-    };
+    return <String, dynamic>{'attributes': attributes, 'subject': subject};
   }
 
-  factory BrokerAuthenticatorMethodX509AttributesResponse.fromMap(Map<String, dynamic> map) {
-    return BrokerAuthenticatorMethodX509AttributesResponse(
-      attributes: pulumi.Input.fromValue((map['attributes'] as Map).cast<String, String>()),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
     );
   }
 }

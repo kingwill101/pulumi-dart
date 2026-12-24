@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed application billing details definition.
-class ApplicationBillingDetailsDefinitionResponse {
+class const ApplicationBillingDetailsDefinitionResponse({
   /// The managed application resource usage Id.
-  final pulumi.Input<String?>? resourceUsageId;
-
-  /// Creates a new [ApplicationBillingDetailsDefinitionResponse].
-  /// [resourceUsageId] The managed application resource usage Id.
-  const ApplicationBillingDetailsDefinitionResponse({
-    this.resourceUsageId,
-  });
-
+  final pulumi.Input<String?>? resourceUsageId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUsageId': ?resourceUsageId,
-    };
+    return <String, dynamic>{'resourceUsageId': ?resourceUsageId};
   }
 
-  factory ApplicationBillingDetailsDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationBillingDetailsDefinitionResponse(
-      resourceUsageId: (() { final guardedValue = map['resourceUsageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUsageId: pulumi.decodeOptionalInput(
+        map['resourceUsageId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

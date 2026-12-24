@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionDiagnosticSetting.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_subscription_diagnostic_setting_args_doc}
-class GetSubscriptionDiagnosticSettingArgs {
+class const GetSubscriptionDiagnosticSettingArgs({
   /// The name of the diagnostic setting.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetSubscriptionDiagnosticSettingArgs].
-  /// [name] The name of the diagnostic setting.
-  const GetSubscriptionDiagnosticSettingArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetSubscriptionDiagnosticSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionDiagnosticSettingArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

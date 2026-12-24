@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessPolicyRequireAuthMethod {
+class const ZeroTrustAccessPolicyRequireAuthMethod({
   /// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
-  final pulumi.Input<String> authMethod;
-
-  /// Creates a new [ZeroTrustAccessPolicyRequireAuthMethod].
-  /// [authMethod] The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
-  const ZeroTrustAccessPolicyRequireAuthMethod({
-    required this.authMethod,
-  });
-
+  required final pulumi.Input<String> authMethod,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authMethod': authMethod,
-    };
+    return <String, dynamic>{'authMethod': authMethod};
   }
 
-  factory ZeroTrustAccessPolicyRequireAuthMethod.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessPolicyRequireAuthMethod(
-      authMethod: pulumi.Input.fromValue(map['authMethod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authMethod: pulumi.decodeInput(map['authMethod'], pulumi.decodeString),
     );
   }
 }

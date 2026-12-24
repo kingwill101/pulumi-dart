@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_subscription_push_config_no_wrapper.dart';
 import 'get_subscription_push_config_oidc_token.dart';
 
-class GetSubscriptionPushConfig {
+class const GetSubscriptionPushConfig({
   /// Endpoint configuration attributes.
   ///
   /// Every endpoint has a set of API supported attributes that can
@@ -28,45 +29,78 @@ class GetSubscriptionPushConfig {
   ///
   /// - v1beta1: uses the push format defined in the v1beta1 Pub/Sub API.
   /// - v1 or v1beta2: uses the push format defined in the v1 Pub/Sub API.
-  final pulumi.Input<Map<String, String>> attributes;
+  required final pulumi.Input<Map<String, String>> attributes,
+
   /// When set, the payload to the push endpoint is not wrapped.Sets the
   /// 'data' field as the HTTP body for delivery.
-  final pulumi.Input<List<GetSubscriptionPushConfigNoWrapper>> noWrappers;
+  required final pulumi.Input<List<GetSubscriptionPushConfigNoWrapper>>
+  noWrappers,
+
   /// If specified, Pub/Sub will generate and attach an OIDC JWT token as
   /// an Authorization header in the HTTP request for every pushed message.
-  final pulumi.Input<List<GetSubscriptionPushConfigOidcToken>> oidcTokens;
+  required final pulumi.Input<List<GetSubscriptionPushConfigOidcToken>>
+  oidcTokens,
+
   /// A URL locating the endpoint to which messages should be pushed.
   /// For example, a Webhook endpoint might use
   /// "https://example.com/push".
-  final pulumi.Input<String> pushEndpoint;
-
-  /// Creates a new [GetSubscriptionPushConfig].
-  /// [attributes] Endpoint configuration attributes.
-  /// [noWrappers] When set, the payload to the push endpoint is not wrapped.Sets the
-  /// [oidcTokens] If specified, Pub/Sub will generate and attach an OIDC JWT token as
-  /// [pushEndpoint] A URL locating the endpoint to which messages should be pushed.
-  const GetSubscriptionPushConfig({
-    required this.attributes,
-    required this.noWrappers,
-    required this.oidcTokens,
-    required this.pushEndpoint,
-  });
-
+  required final pulumi.Input<String> pushEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributes': attributes,
-      'noWrappers': pulumi.Input.mapInputValue<List<GetSubscriptionPushConfigNoWrapper>, List<Map<String, dynamic>>>(noWrappers, (value) => pulumi.Input.encodeList<GetSubscriptionPushConfigNoWrapper, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'oidcTokens': pulumi.Input.mapInputValue<List<GetSubscriptionPushConfigOidcToken>, List<Map<String, dynamic>>>(oidcTokens, (value) => pulumi.Input.encodeList<GetSubscriptionPushConfigOidcToken, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'noWrappers':
+          pulumi.Input.mapInputValue<
+            List<GetSubscriptionPushConfigNoWrapper>,
+            List<Map<String, dynamic>>
+          >(
+            noWrappers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetSubscriptionPushConfigNoWrapper,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'oidcTokens':
+          pulumi.Input.mapInputValue<
+            List<GetSubscriptionPushConfigOidcToken>,
+            List<Map<String, dynamic>>
+          >(
+            oidcTokens,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetSubscriptionPushConfigOidcToken,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'pushEndpoint': pushEndpoint,
     };
   }
 
-  factory GetSubscriptionPushConfig.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionPushConfig(
-      attributes: pulumi.Input.fromValue((map['attributes'] as Map).cast<String, String>()),
-      noWrappers: pulumi.Input.fromValue(pulumi.Input.decodeList<GetSubscriptionPushConfigNoWrapper>(map['noWrappers']!, (value) => GetSubscriptionPushConfigNoWrapper.fromMap((value as Map).cast<String, dynamic>()))),
-      oidcTokens: pulumi.Input.fromValue(pulumi.Input.decodeList<GetSubscriptionPushConfigOidcToken>(map['oidcTokens']!, (value) => GetSubscriptionPushConfigOidcToken.fromMap((value as Map).cast<String, dynamic>()))),
-      pushEndpoint: pulumi.Input.fromValue(map['pushEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      noWrappers: pulumi.decodeInput(
+        map['noWrappers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetSubscriptionPushConfigNoWrapper.fromMap,
+        ),
+      ),
+      oidcTokens: pulumi.decodeInput(
+        map['oidcTokens'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetSubscriptionPushConfigOidcToken.fromMap,
+        ),
+      ),
+      pushEndpoint: pulumi.decodeInput(
+        map['pushEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

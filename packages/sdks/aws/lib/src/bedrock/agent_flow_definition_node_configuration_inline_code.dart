@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationInlineCode {
+class const AgentFlowDefinitionNodeConfigurationInlineCode({
   /// Code that's executed in your inline code node.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Programming language used by your inline code node.
-  final pulumi.Input<String> language;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationInlineCode].
-  /// [code] Code that's executed in your inline code node.
-  /// [language] Programming language used by your inline code node.
-  const AgentFlowDefinitionNodeConfigurationInlineCode({
-    required this.code,
-    required this.language,
-  });
-
+  required final pulumi.Input<String> language,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-      'language': language,
-    };
+    return <String, dynamic>{'code': code, 'language': language};
   }
 
-  factory AgentFlowDefinitionNodeConfigurationInlineCode.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationInlineCode(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      language: pulumi.Input.fromValue(map['language'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      language: pulumi.decodeInput(map['language'], pulumi.decodeString),
     );
   }
 }

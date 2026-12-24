@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBlobContainer.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_blob_container_args_doc}
-class GetBlobContainerArgs {
+class const GetBlobContainerArgs({
   /// The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// The name of the resource group within the user's subscription. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBlobContainerArgs].
-  /// [accountName] The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  /// [containerName] The name of the blob container within the specified storage account. Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only. Every dash (-) character must be immediately preceded and followed by a letter or number.
-  /// [resourceGroupName] The name of the resource group within the user's subscription. The name is case insensitive.
-  const GetBlobContainerArgs({
-    required this.accountName,
-    required this.containerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetBlobContainerArgs {
     };
   }
 
-  factory GetBlobContainerArgs.fromMap(Map<String, dynamic> map) {
-    return GetBlobContainerArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

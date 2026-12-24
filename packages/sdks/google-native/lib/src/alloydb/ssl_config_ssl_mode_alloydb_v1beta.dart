@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. SSL mode. Specifies client-server SSL/TLS connection behavior.
-enum SslConfigSslModeAlloydbV1beta implements pulumi.PulumiEnum<String> {
+enum SslConfigSslModeAlloydbV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sslModeUnspecified("SSL_MODE_UNSPECIFIED"),
   sslModeAllow("SSL_MODE_ALLOW"),
   sslModeRequire("SSL_MODE_REQUIRE"),
@@ -9,16 +10,16 @@ enum SslConfigSslModeAlloydbV1beta implements pulumi.PulumiEnum<String> {
   allowUnencryptedAndEncrypted("ALLOW_UNENCRYPTED_AND_ENCRYPTED"),
   encryptedOnly("ENCRYPTED_ONLY");
 
-  const SslConfigSslModeAlloydbV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SslConfigSslModeAlloydbV1beta fromValue(String value) {
-    for (final item in SslConfigSslModeAlloydbV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SslConfigSslModeAlloydbV1beta value: $value');
-  }
+  static SslConfigSslModeAlloydbV1beta fromValue(String value) =>
+      switch (value) {
+        "SSL_MODE_UNSPECIFIED" => .sslModeUnspecified,
+        "SSL_MODE_ALLOW" => .sslModeAllow,
+        "SSL_MODE_REQUIRE" => .sslModeRequire,
+        "SSL_MODE_VERIFY_CA" => .sslModeVerifyCa,
+        "ALLOW_UNENCRYPTED_AND_ENCRYPTED" => .allowUnencryptedAndEncrypted,
+        "ENCRYPTED_ONLY" => .encryptedOnly,
+        _ => throw ArgumentError(
+          'Unknown SslConfigSslModeAlloydbV1beta value: $value',
+        ),
+      };
 }

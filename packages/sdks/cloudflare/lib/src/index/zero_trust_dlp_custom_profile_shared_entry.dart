@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDlpCustomProfileSharedEntry {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> entryId;
+class const ZeroTrustDlpCustomProfileSharedEntry({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> entryId,
+
   /// Available values: "custom", "predefined", "integration", "exact*data", "document*fingerprint".
-  final pulumi.Input<String> entryType;
-
-  /// Creates a new [ZeroTrustDlpCustomProfileSharedEntry].
-  /// [enabled] Required.
-  /// [entryId] Required.
-  /// [entryType] Available values: "custom", "predefined", "integration", "exact*data", "document*fingerprint".
-  const ZeroTrustDlpCustomProfileSharedEntry({
-    required this.enabled,
-    required this.entryId,
-    required this.entryType,
-  });
-
+  required final pulumi.Input<String> entryType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -26,11 +17,11 @@ class ZeroTrustDlpCustomProfileSharedEntry {
     };
   }
 
-  factory ZeroTrustDlpCustomProfileSharedEntry.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpCustomProfileSharedEntry(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      entryId: pulumi.Input.fromValue(map['entryId'] as String),
-      entryType: pulumi.Input.fromValue(map['entryType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      entryId: pulumi.decodeInput(map['entryId'], pulumi.decodeString),
+      entryType: pulumi.decodeInput(map['entryType'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetQuickConnectQuickConnectConfigQueueConfig {
+class const GetQuickConnectQuickConnectConfigQueueConfig({
   /// Identifier of the contact flow.
-  final pulumi.Input<String> contactFlowId;
+  required final pulumi.Input<String> contactFlowId,
+
   /// Identifier for the queue.
-  final pulumi.Input<String> queueId;
-
-  /// Creates a new [GetQuickConnectQuickConnectConfigQueueConfig].
-  /// [contactFlowId] Identifier of the contact flow.
-  /// [queueId] Identifier for the queue.
-  const GetQuickConnectQuickConnectConfigQueueConfig({
-    required this.contactFlowId,
-    required this.queueId,
-  });
-
+  required final pulumi.Input<String> queueId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactFlowId': contactFlowId,
@@ -23,10 +16,13 @@ class GetQuickConnectQuickConnectConfigQueueConfig {
     };
   }
 
-  factory GetQuickConnectQuickConnectConfigQueueConfig.fromMap(Map<String, dynamic> map) {
-    return GetQuickConnectQuickConnectConfigQueueConfig(
-      contactFlowId: pulumi.Input.fromValue(map['contactFlowId'] as String),
-      queueId: pulumi.Input.fromValue(map['queueId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactFlowId: pulumi.decodeInput(
+        map['contactFlowId'],
+        pulumi.decodeString,
+      ),
+      queueId: pulumi.decodeInput(map['queueId'], pulumi.decodeString),
     );
   }
 }

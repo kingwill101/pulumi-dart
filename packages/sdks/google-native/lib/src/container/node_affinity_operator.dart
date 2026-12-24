@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Operator for NodeAffinity.
-enum NodeAffinityOperator implements pulumi.PulumiEnum<String> {
+enum NodeAffinityOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   operatorUnspecified("OPERATOR_UNSPECIFIED"),
   in_("IN"),
   notIn("NOT_IN");
 
-  const NodeAffinityOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeAffinityOperator fromValue(String value) {
-    for (final item in NodeAffinityOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeAffinityOperator value: $value');
-  }
+  static NodeAffinityOperator fromValue(String value) => switch (value) {
+    "OPERATOR_UNSPECIFIED" => .operatorUnspecified,
+    "IN" => .in_,
+    "NOT_IN" => .notIn,
+    _ => throw ArgumentError('Unknown NodeAffinityOperator value: $value'),
+  };
 }

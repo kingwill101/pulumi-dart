@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleDestinationVpcConfiguration {
+class const TopicRuleDestinationVpcConfiguration({
   /// The ARN of a role that has permission to create and attach to elastic network interfaces (ENIs).
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The security groups of the VPC destination.
-  final pulumi.Input<List<String>?>? securityGroups;
+  final pulumi.Input<List<String>?>? securityGroups,
+
   /// The subnet IDs of the VPC destination.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// The ID of the VPC.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [TopicRuleDestinationVpcConfiguration].
-  /// [roleArn] The ARN of a role that has permission to create and attach to elastic network interfaces (ENIs).
-  /// [securityGroups] The security groups of the VPC destination.
-  /// [subnetIds] The subnet IDs of the VPC destination.
-  /// [vpcId] The ID of the VPC.
-  const TopicRuleDestinationVpcConfiguration({
-    required this.roleArn,
-    this.securityGroups,
-    required this.subnetIds,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleArn': roleArn,
@@ -33,12 +24,18 @@ class TopicRuleDestinationVpcConfiguration {
     };
   }
 
-  factory TopicRuleDestinationVpcConfiguration.fromMap(Map<String, dynamic> map) {
-    return TopicRuleDestinationVpcConfiguration(
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      securityGroups: (() { final guardedValue = map['securityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      securityGroups: pulumi.decodeOptionalInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

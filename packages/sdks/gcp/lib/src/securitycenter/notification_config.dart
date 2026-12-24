@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_config_args.dart';
 import 'notification_config_state.dart';
 import 'notification_config_streaming_config.dart';
@@ -218,8 +219,10 @@ import 'notification_config_streaming_config.dart';
 class NotificationConfig extends pulumi.CustomResource {
   /// This must be unique within the organization.
   late final pulumi.Output<String> configId;
+
   /// Indicates whether the notifications will be sent for deleted findings.
   late final pulumi.Output<bool?> deletionNotificationsEnabled;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -227,20 +230,26 @@ class NotificationConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the notification config (max of 1024 characters).
   late final pulumi.Output<String?> description;
+
   /// The resource name of this notification config, in the format
   /// `organizations/{{organization}}/notificationConfigs/{{config_id}}`.
   late final pulumi.Output<String> name;
+
   /// The organization whose Cloud Security Command Center the Notification
   /// Config lives in.
   late final pulumi.Output<String> organization;
+
   /// The Pub/Sub topic to send notifications to. Its format is
   /// "projects/[projectId]/topics/[topic]".
   late final pulumi.Output<String> pubsubTopic;
+
   /// The service account that needs "pubsub.topics.publish" permission to
   /// publish to the Pub/Sub topic.
   late final pulumi.Output<String> serviceAccount;
+
   /// The config for triggering streaming-based notifications.
   /// Structure is documented below.
   late final pulumi.Output<NotificationConfigStreamingConfig> streamingConfig;
@@ -254,20 +263,28 @@ class NotificationConfig extends pulumi.CustomResource {
     NotificationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/notificationConfig:NotificationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/notificationConfig:NotificationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     pubsubTopic = registerOutput<String>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<NotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig = registerOutput<NotificationConfigStreamingConfig>(
+      'streamingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotificationConfigStreamingConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [NotificationConfig] resource's state with the given [name] and [id].
@@ -289,20 +306,28 @@ class NotificationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/notificationConfig:NotificationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/notificationConfig:NotificationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     pubsubTopic = registerOutput<String>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<NotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig = registerOutput<NotificationConfigStreamingConfig>(
+      'streamingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotificationConfigStreamingConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NotificationConfig] resource.
@@ -315,13 +340,21 @@ class NotificationConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     pubsubTopic = registerOutput<String>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<NotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig = registerOutput<NotificationConfigStreamingConfig>(
+      'streamingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotificationConfigStreamingConfig.fromMap,
+      ),
+    );
   }
 }

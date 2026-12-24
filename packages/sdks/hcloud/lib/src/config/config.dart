@@ -55,7 +55,6 @@ class HcloudConfig {
   }
 
   bool get tokenIsSecret => _isSecret('token');
-
 }
 
 const config = HcloudConfig();

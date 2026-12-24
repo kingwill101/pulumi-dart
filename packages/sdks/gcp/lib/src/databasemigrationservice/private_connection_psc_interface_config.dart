@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateConnectionPscInterfaceConfig {
+class const PrivateConnectionPscInterfaceConfig({
   /// Fully qualified name of the Network Attachment that DMS will connect to.
   /// Format: projects/{project}/regions/{region}/networkAttachments/{name}
-  final pulumi.Input<String> networkAttachment;
-
-  /// Creates a new [PrivateConnectionPscInterfaceConfig].
-  /// [networkAttachment] Fully qualified name of the Network Attachment that DMS will connect to.
-  const PrivateConnectionPscInterfaceConfig({
-    required this.networkAttachment,
-  });
-
+  required final pulumi.Input<String> networkAttachment,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'networkAttachment': networkAttachment,
-    };
+    return <String, dynamic>{'networkAttachment': networkAttachment};
   }
 
-  factory PrivateConnectionPscInterfaceConfig.fromMap(Map<String, dynamic> map) {
-    return PrivateConnectionPscInterfaceConfig(
-      networkAttachment: pulumi.Input.fromValue(map['networkAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkAttachment: pulumi.decodeInput(
+        map['networkAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

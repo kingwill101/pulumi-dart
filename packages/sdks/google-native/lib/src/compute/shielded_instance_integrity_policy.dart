@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The policy describes the baseline against which Instance boot integrity is measured.
-class ShieldedInstanceIntegrityPolicy {
+class const ShieldedInstanceIntegrityPolicy({
   /// Updates the integrity policy baseline using the measurements from the VM instance's most recent boot.
-  final pulumi.Input<bool?>? updateAutoLearnPolicy;
-
-  /// Creates a new [ShieldedInstanceIntegrityPolicy].
-  /// [updateAutoLearnPolicy] Updates the integrity policy baseline using the measurements from the VM instance's most recent boot.
-  const ShieldedInstanceIntegrityPolicy({
-    this.updateAutoLearnPolicy,
-  });
-
+  final pulumi.Input<bool?>? updateAutoLearnPolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'updateAutoLearnPolicy': ?updateAutoLearnPolicy,
-    };
+    return <String, dynamic>{'updateAutoLearnPolicy': ?updateAutoLearnPolicy};
   }
 
-  factory ShieldedInstanceIntegrityPolicy.fromMap(Map<String, dynamic> map) {
-    return ShieldedInstanceIntegrityPolicy(
-      updateAutoLearnPolicy: (() { final guardedValue = map['updateAutoLearnPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      updateAutoLearnPolicy: pulumi.decodeOptionalInput(
+        map['updateAutoLearnPolicy'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

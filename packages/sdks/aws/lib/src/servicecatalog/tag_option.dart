@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_option_args.dart';
 import 'tag_option_state.dart';
 
@@ -129,11 +130,14 @@ import 'tag_option_state.dart';
 class TagOption extends pulumi.CustomResource {
   /// Whether tag option is active. Default is `true`.
   late final pulumi.Output<bool?> active;
+
   /// Tag option key.
   late final pulumi.Output<String> key;
   late final pulumi.Output<String> owner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tag option value.
   ///
   /// The following arguments are optional:
@@ -148,11 +152,11 @@ class TagOption extends pulumi.CustomResource {
     TagOptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/tagOption:TagOption',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:servicecatalog/tagOption:TagOption',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     active = registerOutput<bool?>('active');
     key = registerOutput<String>('key');
     owner = registerOutput<String>('owner');
@@ -179,11 +183,11 @@ class TagOption extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/tagOption:TagOption',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:servicecatalog/tagOption:TagOption',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
     key = registerOutput<String>('key');
     owner = registerOutput<String>('owner');

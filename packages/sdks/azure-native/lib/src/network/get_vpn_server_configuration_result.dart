@@ -1,46 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpn_server_configuration_properties_response.dart';
 
 /// Result data returned by getVpnServerConfiguration.
-class GetVpnServerConfigurationResult {
+class const GetVpnServerConfigurationResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Properties of the P2SVpnServer configuration.
-  final VpnServerConfigurationPropertiesResponse? properties;
+  final VpnServerConfigurationPropertiesResponse? properties,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetVpnServerConfigurationResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [properties] Properties of the P2SVpnServer configuration.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetVpnServerConfigurationResult({
-    this.azureApiVersion,
-    this.etag,
-    this.id,
-    this.location,
-    this.name,
-    this.properties,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -54,16 +43,25 @@ class GetVpnServerConfigurationResult {
     };
   }
 
-  factory GetVpnServerConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetVpnServerConfigurationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return VpnServerConfigurationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        VpnServerConfigurationPropertiesResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

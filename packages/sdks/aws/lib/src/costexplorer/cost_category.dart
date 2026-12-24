@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cost_category_args.dart';
 import 'cost_category_rule.dart';
 import 'cost_category_split_charge_rule.dart';
@@ -393,24 +394,33 @@ import 'cost_category_state.dart';
 class CostCategory extends pulumi.CustomResource {
   /// ARN of the cost category.
   late final pulumi.Output<String> arn;
+
   /// Default value for the cost category.
   late final pulumi.Output<String?> defaultValue;
+
   /// Effective end data of your Cost Category.
   late final pulumi.Output<String> effectiveEnd;
+
   /// The Cost Category's effective start date. It can only be a billing start date (first day of the month). If the date isn't provided, it's the first day of the current month. Dates can't be before the previous twelve months, or in the future. For example `2022-11-01T00:00:00Z`.
   late final pulumi.Output<String> effectiveStart;
+
   /// Unique name for the Cost Category.
   late final pulumi.Output<String> name;
+
   /// Rule schema version in this particular Cost Category.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> ruleVersion;
+
   /// Configuration block for the Cost Category rules used to categorize costs. See below.
   late final pulumi.Output<List<CostCategoryRule>> rules;
+
   /// Configuration block for the split charge rules used to allocate your charges between your Cost Category values. See below.
   late final pulumi.Output<List<CostCategorySplitChargeRule>?> splitChargeRules;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -423,21 +433,46 @@ class CostCategory extends pulumi.CustomResource {
     CostCategoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:costexplorer/costCategory:CostCategory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:costexplorer/costCategory:CostCategory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     defaultValue = registerOutput<String?>('defaultValue');
     effectiveEnd = registerOutput<String>('effectiveEnd');
     effectiveStart = registerOutput<String>('effectiveStart');
     this.name = registerOutput<String>('name');
     ruleVersion = registerOutput<String>('ruleVersion');
-    rules = registerOutput<List<CostCategoryRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategoryRule>(guardedValue, (value) => CostCategoryRule.fromMap((value as Map).cast<String, dynamic>())); });
-    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>('splitChargeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategorySplitChargeRule>(guardedValue, (value) => CostCategorySplitChargeRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<CostCategoryRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CostCategoryRule.fromMap),
+      ),
+    );
+    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>(
+      'splitChargeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CostCategorySplitChargeRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CostCategory] resource's state with the given [name] and [id].
@@ -459,21 +494,46 @@ class CostCategory extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:costexplorer/costCategory:CostCategory',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:costexplorer/costCategory:CostCategory',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     defaultValue = registerOutput<String?>('defaultValue');
     effectiveEnd = registerOutput<String>('effectiveEnd');
     effectiveStart = registerOutput<String>('effectiveStart');
     this.name = registerOutput<String>('name');
     ruleVersion = registerOutput<String>('ruleVersion');
-    rules = registerOutput<List<CostCategoryRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategoryRule>(guardedValue, (value) => CostCategoryRule.fromMap((value as Map).cast<String, dynamic>())); });
-    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>('splitChargeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategorySplitChargeRule>(guardedValue, (value) => CostCategorySplitChargeRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<CostCategoryRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CostCategoryRule.fromMap),
+      ),
+    );
+    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>(
+      'splitChargeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CostCategorySplitChargeRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CostCategory] resource.
@@ -489,11 +549,36 @@ class CostCategory extends pulumi.CustomResource {
     defaultValue = registerOutput<String?>('defaultValue');
     effectiveEnd = registerOutput<String>('effectiveEnd');
     effectiveStart = registerOutput<String>('effectiveStart');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ruleVersion = registerOutput<String>('ruleVersion');
-    rules = registerOutput<List<CostCategoryRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategoryRule>(guardedValue, (value) => CostCategoryRule.fromMap((value as Map).cast<String, dynamic>())); });
-    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>('splitChargeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CostCategorySplitChargeRule>(guardedValue, (value) => CostCategorySplitChargeRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<CostCategoryRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CostCategoryRule.fromMap),
+      ),
+    );
+    splitChargeRules = registerOutput<List<CostCategorySplitChargeRule>?>(
+      'splitChargeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CostCategorySplitChargeRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

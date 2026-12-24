@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZoneSetting.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zone_setting_get_zone_setting_args_doc}
-class GetZoneSettingArgs {
+class const GetZoneSettingArgs({
   /// Setting name
-  final pulumi.Input<String> settingId;
+  required final pulumi.Input<String> settingId,
+
   /// Identifier
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetZoneSettingArgs].
-  /// [settingId] Setting name
-  /// [zoneId] Identifier
-  const GetZoneSettingArgs({
-    required this.settingId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'settingId': settingId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'settingId': settingId, 'zoneId': ?zoneId};
   }
 
-  factory GetZoneSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetZoneSettingArgs(
-      settingId: pulumi.Input.fromValue(map['settingId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      settingId: pulumi.decodeInput(map['settingId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

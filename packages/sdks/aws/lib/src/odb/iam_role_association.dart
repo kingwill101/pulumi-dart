@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iam_role_association_args.dart';
 import 'iam_role_association_state.dart';
 import 'iam_role_association_timeouts.dart';
@@ -139,16 +140,21 @@ import 'iam_role_association_timeouts.dart';
 class IamRoleAssociation extends pulumi.CustomResource {
   /// AWS integration configuration for the IAM role association. Valid value: `KmsTde`.
   late final pulumi.Output<String> awsIntegration;
+
   /// IAM role ARN to associate.
   late final pulumi.Output<String> iamRoleArn;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Oracle Database@AWS resource ARN to associate the IAM role with.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> resourceArn;
+
   /// Current IAM role association status.
   late final pulumi.Output<String> status;
+
   /// Additional details about the current status, when available.
   late final pulumi.Output<String> statusReason;
   late final pulumi.Output<IamRoleAssociationTimeouts?> timeouts;
@@ -162,18 +168,22 @@ class IamRoleAssociation extends pulumi.CustomResource {
     IamRoleAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/iamRoleAssociation:IamRoleAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:odb/iamRoleAssociation:IamRoleAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsIntegration = registerOutput<String>('awsIntegration');
     iamRoleArn = registerOutput<String>('iamRoleArn');
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<IamRoleAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamRoleAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IamRoleAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IamRoleAssociationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [IamRoleAssociation] resource's state with the given [name] and [id].
@@ -195,18 +205,22 @@ class IamRoleAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/iamRoleAssociation:IamRoleAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:odb/iamRoleAssociation:IamRoleAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsIntegration = registerOutput<String>('awsIntegration');
     iamRoleArn = registerOutput<String>('iamRoleArn');
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<IamRoleAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamRoleAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IamRoleAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IamRoleAssociationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [IamRoleAssociation] resource.
@@ -224,6 +238,10 @@ class IamRoleAssociation extends pulumi.CustomResource {
     resourceArn = registerOutput<String>('resourceArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<IamRoleAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamRoleAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IamRoleAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IamRoleAssociationTimeouts.fromMap),
+    );
   }
 }

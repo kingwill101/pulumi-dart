@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomRoutingEndpointGroupEndpointConfiguration {
+class const CustomRoutingEndpointGroupEndpointConfiguration({
   /// ID for the endpoint. For custom routing accelerators, this is the VPC subnet ID.
-  final pulumi.Input<String?>? endpointId;
-
-  /// Creates a new [CustomRoutingEndpointGroupEndpointConfiguration].
-  /// [endpointId] ID for the endpoint. For custom routing accelerators, this is the VPC subnet ID.
-  const CustomRoutingEndpointGroupEndpointConfiguration({
-    this.endpointId,
-  });
-
+  final pulumi.Input<String?>? endpointId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpointId': ?endpointId,
-    };
+    return <String, dynamic>{'endpointId': ?endpointId};
   }
 
-  factory CustomRoutingEndpointGroupEndpointConfiguration.fromMap(Map<String, dynamic> map) {
-    return CustomRoutingEndpointGroupEndpointConfiguration(
-      endpointId: (() { final guardedValue = map['endpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointId: pulumi.decodeOptionalInput(
+        map['endpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

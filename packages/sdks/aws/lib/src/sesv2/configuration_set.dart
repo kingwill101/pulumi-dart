@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_set_args.dart';
 import 'configuration_set_delivery_options.dart';
 import 'configuration_set_reputation_options.dart';
@@ -269,23 +270,33 @@ import 'configuration_set_vdm_options.dart';
 class ConfigurationSet extends pulumi.CustomResource {
   /// ARN of the Configuration Set.
   late final pulumi.Output<String> arn;
+
   /// Name of the configuration set.
   late final pulumi.Output<String> configurationSetName;
+
   /// Object that defines the dedicated IP pool that is used to send emails that you send using the configuration set. See `deliveryOptions` Block for details.
   late final pulumi.Output<ConfigurationSetDeliveryOptions?> deliveryOptions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set. See `reputationOptions` Block for details.
   late final pulumi.Output<ConfigurationSetReputationOptions> reputationOptions;
+
   /// Object that defines whether or not Amazon SES can send email that you send using the configuration set. See `sendingOptions` Block for details.
   late final pulumi.Output<ConfigurationSetSendingOptions> sendingOptions;
+
   /// Object that contains information about the suppression list preferences for your account. See `suppressionOptions` Block for details.
-  late final pulumi.Output<ConfigurationSetSuppressionOptions?> suppressionOptions;
+  late final pulumi.Output<ConfigurationSetSuppressionOptions?>
+  suppressionOptions;
+
   /// Map of tags to assign to the service. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Object that defines the open and click tracking options for emails that you send using the configuration set. See `trackingOptions` Block for details.
   late final pulumi.Output<ConfigurationSetTrackingOptions?> trackingOptions;
+
   /// Object that defines the VDM settings that apply to emails that you send using the configuration set. See `vdmOptions` Block for details.
   late final pulumi.Output<ConfigurationSetVdmOptions?> vdmOptions;
 
@@ -298,22 +309,68 @@ class ConfigurationSet extends pulumi.CustomResource {
     ConfigurationSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/configurationSet:ConfigurationSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/configurationSet:ConfigurationSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String>('configurationSetName');
-    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>('deliveryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetDeliveryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>(
+      'deliveryOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetDeliveryOptions.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    reputationOptions = registerOutput<ConfigurationSetReputationOptions>('reputationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetReputationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sendingOptions = registerOutput<ConfigurationSetSendingOptions>('sendingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSendingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>('suppressionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSuppressionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>('trackingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetTrackingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>('vdmOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetVdmOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reputationOptions = registerOutput<ConfigurationSetReputationOptions>(
+      'reputationOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetReputationOptions.fromMap,
+      ),
+    );
+    sendingOptions = registerOutput<ConfigurationSetSendingOptions>(
+      'sendingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSendingOptions.fromMap,
+      ),
+    );
+    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>(
+      'suppressionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSuppressionOptions.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>(
+      'trackingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetTrackingOptions.fromMap,
+      ),
+    );
+    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>(
+      'vdmOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationSetVdmOptions.fromMap),
+    );
   }
 
   /// Gets an existing [ConfigurationSet] resource's state with the given [name] and [id].
@@ -335,22 +392,68 @@ class ConfigurationSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/configurationSet:ConfigurationSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/configurationSet:ConfigurationSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String>('configurationSetName');
-    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>('deliveryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetDeliveryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>(
+      'deliveryOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetDeliveryOptions.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    reputationOptions = registerOutput<ConfigurationSetReputationOptions>('reputationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetReputationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sendingOptions = registerOutput<ConfigurationSetSendingOptions>('sendingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSendingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>('suppressionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSuppressionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>('trackingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetTrackingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>('vdmOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetVdmOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reputationOptions = registerOutput<ConfigurationSetReputationOptions>(
+      'reputationOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetReputationOptions.fromMap,
+      ),
+    );
+    sendingOptions = registerOutput<ConfigurationSetSendingOptions>(
+      'sendingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSendingOptions.fromMap,
+      ),
+    );
+    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>(
+      'suppressionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSuppressionOptions.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>(
+      'trackingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetTrackingOptions.fromMap,
+      ),
+    );
+    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>(
+      'vdmOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationSetVdmOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ConfigurationSet] resource.
@@ -364,14 +467,60 @@ class ConfigurationSet extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String>('configurationSetName');
-    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>('deliveryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetDeliveryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryOptions = registerOutput<ConfigurationSetDeliveryOptions?>(
+      'deliveryOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetDeliveryOptions.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    reputationOptions = registerOutput<ConfigurationSetReputationOptions>('reputationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetReputationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sendingOptions = registerOutput<ConfigurationSetSendingOptions>('sendingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSendingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>('suppressionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetSuppressionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>('trackingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetTrackingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>('vdmOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetVdmOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reputationOptions = registerOutput<ConfigurationSetReputationOptions>(
+      'reputationOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetReputationOptions.fromMap,
+      ),
+    );
+    sendingOptions = registerOutput<ConfigurationSetSendingOptions>(
+      'sendingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSendingOptions.fromMap,
+      ),
+    );
+    suppressionOptions = registerOutput<ConfigurationSetSuppressionOptions?>(
+      'suppressionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetSuppressionOptions.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trackingOptions = registerOutput<ConfigurationSetTrackingOptions?>(
+      'trackingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationSetTrackingOptions.fromMap,
+      ),
+    );
+    vdmOptions = registerOutput<ConfigurationSetVdmOptions?>(
+      'vdmOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationSetVdmOptions.fromMap),
+    );
   }
 }

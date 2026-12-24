@@ -29,14 +29,14 @@ class SampleConfig {
 
   WidgetMetadata? get metadata {
     final raw = _raw('metadata');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMetadata.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();
+    return pulumi.decodeOptional(raw, (value) => pulumi.decodeObject(jsonDecode(value), WidgetMetadata.fromMap));
   }
 
   bool get metadataIsSecret => _isSecret('metadata');
 
   WidgetMode? get mode {
     final raw = _raw('mode');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMode.fromValue(guardedValue as String); })();
+    return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue as String) };
   }
 
   WidgetMode requireMode() {
@@ -124,24 +124,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWidgetDetails.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_widget_details_args_doc}
-class GetWidgetDetailsArgs {
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetWidgetDetailsArgs].
-  /// [id] Required.
-  const GetWidgetDetailsArgs({
-    required this.id,
-  });
-
+class const GetWidgetDetailsArgs({
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
     };
   }
 
-  factory GetWidgetDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return GetWidgetDetailsArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }
@@ -149,22 +143,15 @@ class GetWidgetDetailsArgs {
 // FILE: index/get_widget_details_result.dart
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 import 'widget_metadata.dart';
 import 'widget_mode.dart';
 
 /// Result data returned by getWidgetDetails.
-class GetWidgetDetailsResult {
-  final WidgetMetadata? metadata;
-  final WidgetMode? mode;
-
-  /// Creates a new [GetWidgetDetailsResult].
-  /// [metadata] Optional.
-  /// [mode] Optional.
-  const GetWidgetDetailsResult({
-    this.metadata,
-    this.mode,
-  });
-
+class const GetWidgetDetailsResult({
+  final WidgetMetadata? metadata,
+  final WidgetMode? mode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadata': ?metadata?.toMap(),
@@ -172,10 +159,10 @@ class GetWidgetDetailsResult {
     };
   }
 
-  factory GetWidgetDetailsResult.fromMap(Map<String, dynamic> map) {
-    return GetWidgetDetailsResult(
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return WidgetMode.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadata: pulumi.decodeNullableObject(map['metadata'], WidgetMetadata.fromMap),
+      mode: pulumi.decodeEnumOptional(map['mode'], WidgetMode.fromValue),
     );
   }
 }
@@ -204,7 +191,7 @@ class Widget extends pulumi.CustomResource {
           pulumi.CustomResourceOptions(version: '1.2.3').merge(options),
         ) {
     arn = registerOutput<String>('arn');
-    mode = registerOutput<WidgetMode>('mode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMode.fromValue(guardedValue as String); });
+    mode = registerOutput<WidgetMode>('mode', decoder: (raw) => pulumi.decodeEnumOptional(raw, WidgetMode.fromValue));
   }
 
   /// Creates a typed reference to an existing [Widget] resource.
@@ -217,7 +204,7 @@ class Widget extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    mode = registerOutput<WidgetMode>('mode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMode.fromValue(guardedValue as String); });
+    mode = registerOutput<WidgetMode>('mode', decoder: (raw) => pulumi.decodeEnumOptional(raw, WidgetMode.fromValue));
   }
 }
 
@@ -232,18 +219,10 @@ import 'widget_mode.dart';
 /// The set of arguments for Widget.
 /// {@endtemplate}
 /// {@macro pulumi_index_widget_args_doc}
-class WidgetArgs {
-  final pulumi.Input<WidgetMetadata?>? metadata;
-  final pulumi.Input<WidgetMode> mode;
-
-  /// Creates a new [WidgetArgs].
-  /// [metadata] Optional.
-  /// [mode] Required.
-  const WidgetArgs({
-    this.metadata,
-    required this.mode,
-  });
-
+class const WidgetArgs({
+  final pulumi.Input<WidgetMetadata?>? metadata,
+  required final pulumi.Input<WidgetMode> mode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadata': ?pulumi.Input.mapOptionalInputValue<WidgetMetadata, Map<String, dynamic>>(metadata, (value) => value.toMap()),
@@ -251,10 +230,10 @@ class WidgetArgs {
     };
   }
 
-  factory WidgetArgs.fromMap(Map<String, dynamic> map) {
-    return WidgetArgs(
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mode: pulumi.Input.fromValue(WidgetMode.fromValue(map['mode']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadata: pulumi.decodeOptionalObjectInput(map['metadata'], WidgetMetadata.fromMap),
+      mode: pulumi.decodeEnumInput(map['mode'], WidgetMode.fromValue),
     );
   }
 }
@@ -265,18 +244,10 @@ class WidgetArgs {
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'widget_mode.dart';
 
-class WidgetMetadata {
-  final pulumi.Input<WidgetMode> mode;
-  final pulumi.Input<String> owner;
-
-  /// Creates a new [WidgetMetadata].
-  /// [mode] Required.
-  /// [owner] Required.
-  const WidgetMetadata({
-    required this.mode,
-    required this.owner,
-  });
-
+class const WidgetMetadata({
+  required final pulumi.Input<WidgetMode> mode,
+  required final pulumi.Input<String> owner,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': pulumi.Input.mapInputValue<WidgetMode, String>(mode, (value) => value.wireValue),
@@ -284,10 +255,10 @@ class WidgetMetadata {
     };
   }
 
-  factory WidgetMetadata.fromMap(Map<String, dynamic> map) {
-    return WidgetMetadata(
-      mode: pulumi.Input.fromValue(WidgetMode.fromValue(map['mode']! as String)),
-      owner: pulumi.Input.fromValue(map['owner'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeEnumInput(map['mode'], WidgetMode.fromValue),
+      owner: pulumi.decodeInput(map['owner'], pulumi.decodeString),
     );
   }
 }
@@ -295,22 +266,15 @@ class WidgetMetadata {
 // FILE: index/widget_mode.dart
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WidgetMode implements pulumi.PulumiEnum<String> {
+enum WidgetMode(@override final String wireValue) implements pulumi.PulumiEnum<String> {
   readOnly("read-only"),
   readWrite("read-write");
 
-  const WidgetMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WidgetMode fromValue(String value) {
-    for (final item in WidgetMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WidgetMode value: $value');
-  }
+  static WidgetMode fromValue(String value) => switch (value) {
+    "read-only" => .readOnly,
+    "read-write" => .readWrite,
+    _ => throw ArgumentError('Unknown WidgetMode value: $value'),
+  };
 }
 
 // FILE: providers.dart

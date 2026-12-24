@@ -1,77 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_db_error_response.dart';
 
 /// Describes the progress of a collection
-class MongoDbCollectionProgressResponse {
+class const MongoDbCollectionProgressResponse({
   /// The number of document bytes copied during the Copying stage
-  final pulumi.Input<double> bytesCopied;
+  required final pulumi.Input<double> bytesCopied,
+
   /// The number of documents copied during the Copying stage
-  final pulumi.Input<double> documentsCopied;
+  required final pulumi.Input<double> documentsCopied,
+
   /// The elapsed time in the format [ddd.]hh:mm:ss[.fffffff] (i.e. TimeSpan format)
-  final pulumi.Input<String> elapsedTime;
+  required final pulumi.Input<String> elapsedTime,
+
   /// The errors and warnings that have occurred for the current object. The keys are the error codes.
-  final pulumi.Input<Map<String, MongoDbErrorResponse>> errors;
+  required final pulumi.Input<Map<String, MongoDbErrorResponse>> errors,
+
   /// The number of oplog events awaiting replay
-  final pulumi.Input<double> eventsPending;
+  required final pulumi.Input<double> eventsPending,
+
   /// The number of oplog events replayed so far
-  final pulumi.Input<double> eventsReplayed;
+  required final pulumi.Input<double> eventsReplayed,
+
   /// The timestamp of the last oplog event received, or null if no oplog event has been received yet
-  final pulumi.Input<String?>? lastEventTime;
+  final pulumi.Input<String?>? lastEventTime,
+
   /// The timestamp of the last oplog event replayed, or null if no oplog event has been replayed yet
-  final pulumi.Input<String?>? lastReplayTime;
+  final pulumi.Input<String?>? lastReplayTime,
+
   /// The name of the progress object. For a collection, this is the unqualified collection name. For a database, this is the database name. For the overall migration, this is null.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The qualified name of the progress object. For a collection, this is the database-qualified name. For a database, this is the database name. For the overall migration, this is null.
-  final pulumi.Input<String?>? qualifiedName;
+  final pulumi.Input<String?>? qualifiedName,
+
   /// The type of progress object
   /// Expected value is 'Collection'.
-  final pulumi.Input<String> resultType;
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> resultType,
+  required final pulumi.Input<String> state,
+
   /// The total number of document bytes on the source at the beginning of the Copying stage, or -1 if the total size was unknown
-  final pulumi.Input<double> totalBytes;
+  required final pulumi.Input<double> totalBytes,
+
   /// The total number of documents on the source at the beginning of the Copying stage, or -1 if the total count was unknown
-  final pulumi.Input<double> totalDocuments;
-
-  /// Creates a new [MongoDbCollectionProgressResponse].
-  /// [bytesCopied] The number of document bytes copied during the Copying stage
-  /// [documentsCopied] The number of documents copied during the Copying stage
-  /// [elapsedTime] The elapsed time in the format [ddd.]hh:mm:ss[.fffffff] (i.e. TimeSpan format)
-  /// [errors] The errors and warnings that have occurred for the current object. The keys are the error codes.
-  /// [eventsPending] The number of oplog events awaiting replay
-  /// [eventsReplayed] The number of oplog events replayed so far
-  /// [lastEventTime] The timestamp of the last oplog event received, or null if no oplog event has been received yet
-  /// [lastReplayTime] The timestamp of the last oplog event replayed, or null if no oplog event has been replayed yet
-  /// [name] The name of the progress object. For a collection, this is the unqualified collection name. For a database, this is the database name. For the overall migration, this is null.
-  /// [qualifiedName] The qualified name of the progress object. For a collection, this is the database-qualified name. For a database, this is the database name. For the overall migration, this is null.
-  /// [resultType] The type of progress object
-  /// [state] Required.
-  /// [totalBytes] The total number of document bytes on the source at the beginning of the Copying stage, or -1 if the total size was unknown
-  /// [totalDocuments] The total number of documents on the source at the beginning of the Copying stage, or -1 if the total count was unknown
-  const MongoDbCollectionProgressResponse({
-    required this.bytesCopied,
-    required this.documentsCopied,
-    required this.elapsedTime,
-    required this.errors,
-    required this.eventsPending,
-    required this.eventsReplayed,
-    this.lastEventTime,
-    this.lastReplayTime,
-    this.name,
-    this.qualifiedName,
-    required this.resultType,
-    required this.state,
-    required this.totalBytes,
-    required this.totalDocuments,
-  });
-
+  required final pulumi.Input<double> totalDocuments,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bytesCopied': bytesCopied,
       'documentsCopied': documentsCopied,
       'elapsedTime': elapsedTime,
-      'errors': pulumi.Input.mapInputValue<Map<String, MongoDbErrorResponse>, Map<String, Map<String, dynamic>>>(errors, (value) => pulumi.Input.encodeMapValues<MongoDbErrorResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'errors':
+          pulumi.Input.mapInputValue<
+            Map<String, MongoDbErrorResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            errors,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  MongoDbErrorResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'eventsPending': eventsPending,
       'eventsReplayed': eventsReplayed,
       'lastEventTime': ?lastEventTime,
@@ -85,22 +77,46 @@ class MongoDbCollectionProgressResponse {
     };
   }
 
-  factory MongoDbCollectionProgressResponse.fromMap(Map<String, dynamic> map) {
-    return MongoDbCollectionProgressResponse(
-      bytesCopied: pulumi.Input.fromValue((map['bytesCopied'] as num).toDouble()),
-      documentsCopied: pulumi.Input.fromValue((map['documentsCopied'] as num).toDouble()),
-      elapsedTime: pulumi.Input.fromValue(map['elapsedTime'] as String),
-      errors: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<MongoDbErrorResponse>(map['errors']!, (value) => MongoDbErrorResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      eventsPending: pulumi.Input.fromValue((map['eventsPending'] as num).toDouble()),
-      eventsReplayed: pulumi.Input.fromValue((map['eventsReplayed'] as num).toDouble()),
-      lastEventTime: (() { final guardedValue = map['lastEventTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastReplayTime: (() { final guardedValue = map['lastReplayTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      qualifiedName: (() { final guardedValue = map['qualifiedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      totalBytes: pulumi.Input.fromValue((map['totalBytes'] as num).toDouble()),
-      totalDocuments: pulumi.Input.fromValue((map['totalDocuments'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytesCopied: pulumi.decodeInput(map['bytesCopied'], pulumi.decodeNumber),
+      documentsCopied: pulumi.decodeInput(
+        map['documentsCopied'],
+        pulumi.decodeNumber,
+      ),
+      elapsedTime: pulumi.decodeInput(map['elapsedTime'], pulumi.decodeString),
+      errors: pulumi.decodeInput(
+        map['errors'],
+        (value) => pulumi.decodeObjectMap(value, MongoDbErrorResponse.fromMap),
+      ),
+      eventsPending: pulumi.decodeInput(
+        map['eventsPending'],
+        pulumi.decodeNumber,
+      ),
+      eventsReplayed: pulumi.decodeInput(
+        map['eventsReplayed'],
+        pulumi.decodeNumber,
+      ),
+      lastEventTime: pulumi.decodeOptionalInput(
+        map['lastEventTime'],
+        pulumi.decodeString,
+      ),
+      lastReplayTime: pulumi.decodeOptionalInput(
+        map['lastReplayTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      qualifiedName: pulumi.decodeOptionalInput(
+        map['qualifiedName'],
+        pulumi.decodeString,
+      ),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      totalBytes: pulumi.decodeInput(map['totalBytes'], pulumi.decodeNumber),
+      totalDocuments: pulumi.decodeInput(
+        map['totalDocuments'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

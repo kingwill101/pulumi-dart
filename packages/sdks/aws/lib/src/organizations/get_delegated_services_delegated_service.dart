@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDelegatedServicesDelegatedService {
+class const GetDelegatedServicesDelegatedService({
   /// Date that the account became a delegated administrator for this service.
-  final pulumi.Input<String> delegationEnabledDate;
+  required final pulumi.Input<String> delegationEnabledDate,
+
   /// Name of an AWS service that can request an operation for the specified service.
-  final pulumi.Input<String> servicePrincipal;
-
-  /// Creates a new [GetDelegatedServicesDelegatedService].
-  /// [delegationEnabledDate] Date that the account became a delegated administrator for this service.
-  /// [servicePrincipal] Name of an AWS service that can request an operation for the specified service.
-  const GetDelegatedServicesDelegatedService({
-    required this.delegationEnabledDate,
-    required this.servicePrincipal,
-  });
-
+  required final pulumi.Input<String> servicePrincipal,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'delegationEnabledDate': delegationEnabledDate,
@@ -23,10 +16,16 @@ class GetDelegatedServicesDelegatedService {
     };
   }
 
-  factory GetDelegatedServicesDelegatedService.fromMap(Map<String, dynamic> map) {
-    return GetDelegatedServicesDelegatedService(
-      delegationEnabledDate: pulumi.Input.fromValue(map['delegationEnabledDate'] as String),
-      servicePrincipal: pulumi.Input.fromValue(map['servicePrincipal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delegationEnabledDate: pulumi.decodeInput(
+        map['delegationEnabledDate'],
+        pulumi.decodeString,
+      ),
+      servicePrincipal: pulumi.decodeInput(
+        map['servicePrincipal'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

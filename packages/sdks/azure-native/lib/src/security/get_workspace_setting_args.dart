@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspaceSetting.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_workspace_setting_args_doc}
-class GetWorkspaceSettingArgs {
+class const GetWorkspaceSettingArgs({
   /// Name of the security setting
-  final pulumi.Input<String> workspaceSettingName;
-
-  /// Creates a new [GetWorkspaceSettingArgs].
-  /// [workspaceSettingName] Name of the security setting
-  const GetWorkspaceSettingArgs({
-    required this.workspaceSettingName,
-  });
-
+  required final pulumi.Input<String> workspaceSettingName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workspaceSettingName': workspaceSettingName,
-    };
+    return <String, dynamic>{'workspaceSettingName': workspaceSettingName};
   }
 
-  factory GetWorkspaceSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceSettingArgs(
-      workspaceSettingName: pulumi.Input.fromValue(map['workspaceSettingName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workspaceSettingName: pulumi.decodeInput(
+        map['workspaceSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

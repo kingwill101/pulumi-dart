@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_endpoint_connection_notification_args.dart';
 import 'vpc_endpoint_connection_notification_state.dart';
 
@@ -357,16 +358,22 @@ import 'vpc_endpoint_connection_notification_state.dart';
 class VpcEndpointConnectionNotification extends pulumi.CustomResource {
   /// One or more endpoint [events](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcEndpointConnectionNotification.html#API_CreateVpcEndpointConnectionNotification_RequestParameters) for which to receive notifications.
   late final pulumi.Output<List<String>> connectionEvents;
+
   /// ARN of the SNS topic for the notifications.
   late final pulumi.Output<String> connectionNotificationArn;
+
   /// Type of notification.
   late final pulumi.Output<String> notificationType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the notification.
   late final pulumi.Output<String> state;
+
   /// ID of the VPC Endpoint to receive notifications for.
   late final pulumi.Output<String?> vpcEndpointId;
+
   /// ID of the VPC Endpoint Service to receive notifications for.
   ///
   /// &gt; **NOTE:** One of `vpcEndpointServiceId` or `vpcEndpointId` must be specified.
@@ -381,13 +388,21 @@ class VpcEndpointConnectionNotification extends pulumi.CustomResource {
     VpcEndpointConnectionNotificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointConnectionNotification:VpcEndpointConnectionNotification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    connectionEvents = registerOutput<List<String>>('connectionEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionNotificationArn = registerOutput<String>('connectionNotificationArn');
+         'aws:ec2/vpcEndpointConnectionNotification:VpcEndpointConnectionNotification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    connectionEvents = registerOutput<List<String>>(
+      'connectionEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionNotificationArn = registerOutput<String>(
+      'connectionNotificationArn',
+    );
     notificationType = registerOutput<String>('notificationType');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
@@ -414,13 +429,21 @@ class VpcEndpointConnectionNotification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointConnectionNotification:VpcEndpointConnectionNotification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectionEvents = registerOutput<List<String>>('connectionEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionNotificationArn = registerOutput<String>('connectionNotificationArn');
+         'aws:ec2/vpcEndpointConnectionNotification:VpcEndpointConnectionNotification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectionEvents = registerOutput<List<String>>(
+      'connectionEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionNotificationArn = registerOutput<String>(
+      'connectionNotificationArn',
+    );
     notificationType = registerOutput<String>('notificationType');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
@@ -437,8 +460,16 @@ class VpcEndpointConnectionNotification extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectionEvents = registerOutput<List<String>>('connectionEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionNotificationArn = registerOutput<String>('connectionNotificationArn');
+    connectionEvents = registerOutput<List<String>>(
+      'connectionEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionNotificationArn = registerOutput<String>(
+      'connectionNotificationArn',
+    );
     notificationType = registerOutput<String>('notificationType');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');

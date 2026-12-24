@@ -1,49 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_task_assignment_properties.dart';
 
 /// {@template pulumi_storage_storage_task_assignment_args_doc}
 /// The set of arguments for StorageTaskAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_storage_storage_task_assignment_args_doc}
-class StorageTaskAssignmentArgs {
+class const StorageTaskAssignmentArgs({
   /// The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Properties of the storage task assignment.
-  final pulumi.Input<StorageTaskAssignmentProperties> properties;
+  required final pulumi.Input<StorageTaskAssignmentProperties> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the storage task assignment within the specified resource group. Storage task assignment names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  final pulumi.Input<String?>? storageTaskAssignmentName;
-
-  /// Creates a new [StorageTaskAssignmentArgs].
-  /// [accountName] The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  /// [properties] Properties of the storage task assignment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageTaskAssignmentName] The name of the storage task assignment within the specified resource group. Storage task assignment names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-  const StorageTaskAssignmentArgs({
-    required this.accountName,
-    required this.properties,
-    required this.resourceGroupName,
-    this.storageTaskAssignmentName,
-  });
-
+  final pulumi.Input<String?>? storageTaskAssignmentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
-      'properties': pulumi.Input.mapInputValue<StorageTaskAssignmentProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          pulumi.Input.mapInputValue<
+            StorageTaskAssignmentProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'storageTaskAssignmentName': ?storageTaskAssignmentName,
     };
   }
 
-  factory StorageTaskAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return StorageTaskAssignmentArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      properties: pulumi.Input.fromValue(StorageTaskAssignmentProperties.fromMap((map['properties']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageTaskAssignmentName: (() { final guardedValue = map['storageTaskAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      properties: pulumi.decodeObjectInput(
+        map['properties'],
+        StorageTaskAssignmentProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageTaskAssignmentName: pulumi.decodeOptionalInput(
+        map['storageTaskAssignmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

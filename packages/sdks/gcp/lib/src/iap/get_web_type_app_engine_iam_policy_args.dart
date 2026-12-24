@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebTypeAppEngineIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iap_get_web_type_app_engine_iam_policy_get_web_type_app_engine_iam_policy_args_doc}
-class GetWebTypeAppEngineIamPolicyArgs {
+class const GetWebTypeAppEngineIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetWebTypeAppEngineIamPolicyArgs].
-  /// [appId] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetWebTypeAppEngineIamPolicyArgs({
-    required this.appId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'appId': appId, 'project': ?project};
   }
 
-  factory GetWebTypeAppEngineIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebTypeAppEngineIamPolicyArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

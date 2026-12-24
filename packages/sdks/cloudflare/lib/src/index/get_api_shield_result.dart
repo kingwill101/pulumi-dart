@@ -1,45 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_shield_auth_id_characteristic.dart';
 
 /// Result data returned by getApiShield.
-class GetApiShieldResult {
-  final List<GetApiShieldAuthIdCharacteristic>? authIdCharacteristics;
+class const GetApiShieldResult({
+  final List<GetApiShieldAuthIdCharacteristic>? authIdCharacteristics,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Ensures that the configuration is written or retrieved in normalized fashion
-  final bool? normalize;
+  final bool? normalize,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetApiShieldResult].
-  /// [authIdCharacteristics] Optional.
-  /// [id] Identifier.
-  /// [normalize] Ensures that the configuration is written or retrieved in normalized fashion
-  /// [zoneId] Identifier.
-  const GetApiShieldResult({
-    this.authIdCharacteristics,
-    this.id,
-    this.normalize,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authIdCharacteristics': ?(() { final guardedValue = authIdCharacteristics; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetApiShieldAuthIdCharacteristic, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'authIdCharacteristics': ?switch (authIdCharacteristics) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetApiShieldAuthIdCharacteristic,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'normalize': ?normalize,
       'zoneId': ?zoneId,
     };
   }
 
-  factory GetApiShieldResult.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldResult(
-      authIdCharacteristics: (() { final guardedValue = map['authIdCharacteristics']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetApiShieldAuthIdCharacteristic>(guardedValue, (value) => GetApiShieldAuthIdCharacteristic.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      normalize: (() { final guardedValue = map['normalize']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authIdCharacteristics: pulumi.decodeOptional(
+        map['authIdCharacteristics'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetApiShieldAuthIdCharacteristic.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      normalize: pulumi.decodeOptional(map['normalize'], pulumi.decodeBool),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

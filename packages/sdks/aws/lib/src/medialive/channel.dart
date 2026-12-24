@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_args.dart';
 import 'channel_cdi_input_specification.dart';
 import 'channel_destination.dart';
@@ -621,40 +622,56 @@ import 'channel_vpc.dart';
 class Channel extends pulumi.CustomResource {
   /// ARN of the Channel.
   late final pulumi.Output<String> arn;
+
   /// Specification of CDI inputs for this channel. See `cdiInputSpecification` Block for details.
   late final pulumi.Output<ChannelCdiInputSpecification?> cdiInputSpecification;
+
   /// Class of the channel. Valid values: `STANDARD`, `SINGLE_PIPELINE`.
   late final pulumi.Output<String> channelClass;
+
   /// ID of the Channel.
   late final pulumi.Output<String> channelId;
+
   /// Destinations for the channel. See `destinations` Block for details.
   late final pulumi.Output<List<ChannelDestination>> destinations;
+
   /// Encoder settings. See `encoderSettings` Block for details.
   late final pulumi.Output<ChannelEncoderSettings> encoderSettings;
+
   /// Input attachments for the channel. See `inputAttachments` Block for details.
   late final pulumi.Output<List<ChannelInputAttachment>> inputAttachments;
+
   /// Specification of network and file inputs for the channel. See `inputSpecification` Block for details.
   late final pulumi.Output<ChannelInputSpecification> inputSpecification;
+
   /// Level of verbosity for the logs written to CloudWatch Logs.
   late final pulumi.Output<String> logLevel;
+
   /// Maintenance settings for this channel. See `maintenance` Block for details.
   late final pulumi.Output<ChannelMaintenance> maintenance;
+
   /// Name of the channel.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role for the channel.
   late final pulumi.Output<String?> roleArn;
+
   /// Whether to start/stop channel. Default: `false`.
   late final pulumi.Output<bool?> startChannel;
+
   /// Map of tags to assign to the channel. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// * `vpc[0].availability_zones` - Availability zones where the network interfaces are created.
   /// * `vpc[0].network_interface_ids` - Network interface IDs created in the output VPC.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Settings for the VPC outputs. See `vpc` Block for details.
   late final pulumi.Output<ChannelVpc?> vpc;
 
@@ -667,28 +684,74 @@ class Channel extends pulumi.CustomResource {
     ChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/channel:Channel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:medialive/channel:Channel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>('cdiInputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelCdiInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>(
+      'cdiInputSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelCdiInputSpecification.fromMap,
+      ),
+    );
     channelClass = registerOutput<String>('channelClass');
     channelId = registerOutput<String>('channelId');
-    destinations = registerOutput<List<ChannelDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDestination>(guardedValue, (value) => ChannelDestination.fromMap((value as Map).cast<String, dynamic>())); });
-    encoderSettings = registerOutput<ChannelEncoderSettings>('encoderSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncoderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputAttachments = registerOutput<List<ChannelInputAttachment>>('inputAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelInputAttachment>(guardedValue, (value) => ChannelInputAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    inputSpecification = registerOutput<ChannelInputSpecification>('inputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinations = registerOutput<List<ChannelDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelDestination.fromMap),
+      ),
+    );
+    encoderSettings = registerOutput<ChannelEncoderSettings>(
+      'encoderSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelEncoderSettings.fromMap),
+    );
+    inputAttachments = registerOutput<List<ChannelInputAttachment>>(
+      'inputAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelInputAttachment.fromMap),
+      ),
+    );
+    inputSpecification = registerOutput<ChannelInputSpecification>(
+      'inputSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelInputSpecification.fromMap),
+    );
     logLevel = registerOutput<String>('logLevel');
-    maintenance = registerOutput<ChannelMaintenance>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenance = registerOutput<ChannelMaintenance>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelMaintenance.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     startChannel = registerOutput<bool?>('startChannel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpc = registerOutput<ChannelVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpc = registerOutput<ChannelVpc?>(
+      'vpc',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ChannelVpc.fromMap),
+    );
   }
 
   /// Gets an existing [Channel] resource's state with the given [name] and [id].
@@ -710,28 +773,74 @@ class Channel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/channel:Channel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:medialive/channel:Channel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>('cdiInputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelCdiInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>(
+      'cdiInputSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelCdiInputSpecification.fromMap,
+      ),
+    );
     channelClass = registerOutput<String>('channelClass');
     channelId = registerOutput<String>('channelId');
-    destinations = registerOutput<List<ChannelDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDestination>(guardedValue, (value) => ChannelDestination.fromMap((value as Map).cast<String, dynamic>())); });
-    encoderSettings = registerOutput<ChannelEncoderSettings>('encoderSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncoderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputAttachments = registerOutput<List<ChannelInputAttachment>>('inputAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelInputAttachment>(guardedValue, (value) => ChannelInputAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    inputSpecification = registerOutput<ChannelInputSpecification>('inputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinations = registerOutput<List<ChannelDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelDestination.fromMap),
+      ),
+    );
+    encoderSettings = registerOutput<ChannelEncoderSettings>(
+      'encoderSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelEncoderSettings.fromMap),
+    );
+    inputAttachments = registerOutput<List<ChannelInputAttachment>>(
+      'inputAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelInputAttachment.fromMap),
+      ),
+    );
+    inputSpecification = registerOutput<ChannelInputSpecification>(
+      'inputSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelInputSpecification.fromMap),
+    );
     logLevel = registerOutput<String>('logLevel');
-    maintenance = registerOutput<ChannelMaintenance>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenance = registerOutput<ChannelMaintenance>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelMaintenance.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     startChannel = registerOutput<bool?>('startChannel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpc = registerOutput<ChannelVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpc = registerOutput<ChannelVpc?>(
+      'vpc',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ChannelVpc.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Channel] resource.
@@ -744,21 +853,67 @@ class Channel extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>('cdiInputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelCdiInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cdiInputSpecification = registerOutput<ChannelCdiInputSpecification?>(
+      'cdiInputSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelCdiInputSpecification.fromMap,
+      ),
+    );
     channelClass = registerOutput<String>('channelClass');
     channelId = registerOutput<String>('channelId');
-    destinations = registerOutput<List<ChannelDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDestination>(guardedValue, (value) => ChannelDestination.fromMap((value as Map).cast<String, dynamic>())); });
-    encoderSettings = registerOutput<ChannelEncoderSettings>('encoderSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncoderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputAttachments = registerOutput<List<ChannelInputAttachment>>('inputAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelInputAttachment>(guardedValue, (value) => ChannelInputAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    inputSpecification = registerOutput<ChannelInputSpecification>('inputSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelInputSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinations = registerOutput<List<ChannelDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelDestination.fromMap),
+      ),
+    );
+    encoderSettings = registerOutput<ChannelEncoderSettings>(
+      'encoderSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelEncoderSettings.fromMap),
+    );
+    inputAttachments = registerOutput<List<ChannelInputAttachment>>(
+      'inputAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelInputAttachment.fromMap),
+      ),
+    );
+    inputSpecification = registerOutput<ChannelInputSpecification>(
+      'inputSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelInputSpecification.fromMap),
+    );
     logLevel = registerOutput<String>('logLevel');
-    maintenance = registerOutput<ChannelMaintenance>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    maintenance = registerOutput<ChannelMaintenance>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelMaintenance.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     startChannel = registerOutput<bool?>('startChannel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpc = registerOutput<ChannelVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpc = registerOutput<ChannelVpc?>(
+      'vpc',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ChannelVpc.fromMap),
+    );
   }
 }

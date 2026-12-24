@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerPreviewsBaseConfigEnv {
+class const GetWorkerPreviewsBaseConfigEnv({
   /// The kind of resource that the binding provides.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetWorkerPreviewsBaseConfigEnv].
-  /// [type] The kind of resource that the binding provides.
-  const GetWorkerPreviewsBaseConfigEnv({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetWorkerPreviewsBaseConfigEnv.fromMap(Map<String, dynamic> map) {
-    return GetWorkerPreviewsBaseConfigEnv(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional information of the container.
-class MabContainerExtendedInfo {
+class const MabContainerExtendedInfo({
   /// Type of backup items associated with this container.
-  final pulumi.Input<dynamic>? backupItemType;
+  final pulumi.Input<dynamic>? backupItemType,
+
   /// List of backup items associated with this container.
-  final pulumi.Input<List<String>?>? backupItems;
+  final pulumi.Input<List<String>?>? backupItems,
+
   /// Latest backup status of this container.
-  final pulumi.Input<String?>? lastBackupStatus;
+  final pulumi.Input<String?>? lastBackupStatus,
+
   /// Time stamp when this container was refreshed.
-  final pulumi.Input<String?>? lastRefreshedAt;
+  final pulumi.Input<String?>? lastRefreshedAt,
+
   /// Backup policy associated with this container.
-  final pulumi.Input<String?>? policyName;
-
-  /// Creates a new [MabContainerExtendedInfo].
-  /// [backupItemType] Type of backup items associated with this container.
-  /// [backupItems] List of backup items associated with this container.
-  /// [lastBackupStatus] Latest backup status of this container.
-  /// [lastRefreshedAt] Time stamp when this container was refreshed.
-  /// [policyName] Backup policy associated with this container.
-  const MabContainerExtendedInfo({
-    this.backupItemType,
-    this.backupItems,
-    this.lastBackupStatus,
-    this.lastRefreshedAt,
-    this.policyName,
-  });
-
+  final pulumi.Input<String?>? policyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupItemType': ?backupItemType,
@@ -39,13 +29,28 @@ class MabContainerExtendedInfo {
     };
   }
 
-  factory MabContainerExtendedInfo.fromMap(Map<String, dynamic> map) {
-    return MabContainerExtendedInfo(
-      backupItemType: (() { final guardedValue = map['backupItemType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      backupItems: (() { final guardedValue = map['backupItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      lastBackupStatus: (() { final guardedValue = map['lastBackupStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastRefreshedAt: (() { final guardedValue = map['lastRefreshedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupItemType: pulumi.decodeOptionalInput(
+        map['backupItemType'],
+        (value) => value,
+      ),
+      backupItems: pulumi.decodeOptionalInput(
+        map['backupItems'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      lastBackupStatus: pulumi.decodeOptionalInput(
+        map['lastBackupStatus'],
+        pulumi.decodeString,
+      ),
+      lastRefreshedAt: pulumi.decodeOptionalInput(
+        map['lastRefreshedAt'],
+        pulumi.decodeString,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

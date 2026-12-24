@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an object for the environment field in in-toto links. The suggested fields are "variables", "filesystem", and "workdir".
-class EnvironmentResponse {
-  final pulumi.Input<Map<String, String>> customValues;
-
-  /// Creates a new [EnvironmentResponse].
-  /// [customValues] Required.
-  const EnvironmentResponse({
-    required this.customValues,
-  });
-
+class const EnvironmentResponse({
+  required final pulumi.Input<Map<String, String>> customValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customValues': customValues,
-    };
+    return <String, dynamic>{'customValues': customValues};
   }
 
-  factory EnvironmentResponse.fromMap(Map<String, dynamic> map) {
-    return EnvironmentResponse(
-      customValues: pulumi.Input.fromValue((map['customValues'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customValues: pulumi.decodeInput(
+        map['customValues'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

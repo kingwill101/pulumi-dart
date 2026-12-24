@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDeviceCustomProfileVirtualNetworks {
+class const GetZeroTrustDeviceCustomProfileVirtualNetworks({
   /// List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
-  final pulumi.Input<List<String>> alloweds;
+  required final pulumi.Input<List<String>> alloweds,
+
   /// The default virtual network ID. Must be included in the `allowed` list.
-  final pulumi.Input<String> default_;
-
-  /// Creates a new [GetZeroTrustDeviceCustomProfileVirtualNetworks].
-  /// [alloweds] List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
-  /// [default_] The default virtual network ID. Must be included in the `allowed` list.
-  const GetZeroTrustDeviceCustomProfileVirtualNetworks({
-    required this.alloweds,
-    required this.default_,
-  });
-
+  required final pulumi.Input<String> default_,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alloweds': alloweds,
-      'default': default_,
-    };
+    return <String, dynamic>{'alloweds': alloweds, 'default': default_};
   }
 
-  factory GetZeroTrustDeviceCustomProfileVirtualNetworks.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDeviceCustomProfileVirtualNetworks(
-      alloweds: pulumi.Input.fromValue((map['alloweds'] as List).cast<String>()),
-      default_: pulumi.Input.fromValue(map['default'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alloweds: pulumi.decodeInput(
+        map['alloweds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      default_: pulumi.decodeInput(map['default'], pulumi.decodeString),
     );
   }
 }

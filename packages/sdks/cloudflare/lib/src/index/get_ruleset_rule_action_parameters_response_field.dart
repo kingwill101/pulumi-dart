@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersResponseField {
+class const GetRulesetRuleActionParametersResponseField({
   /// The name of the response header.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Whether to log duplicate values of the same header.
-  final pulumi.Input<bool> preserveDuplicates;
-
-  /// Creates a new [GetRulesetRuleActionParametersResponseField].
-  /// [name] The name of the response header.
-  /// [preserveDuplicates] Whether to log duplicate values of the same header.
-  const GetRulesetRuleActionParametersResponseField({
-    required this.name,
-    required this.preserveDuplicates,
-  });
-
+  required final pulumi.Input<bool> preserveDuplicates,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -23,10 +16,13 @@ class GetRulesetRuleActionParametersResponseField {
     };
   }
 
-  factory GetRulesetRuleActionParametersResponseField.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersResponseField(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      preserveDuplicates: pulumi.Input.fromValue(map['preserveDuplicates'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      preserveDuplicates: pulumi.decodeInput(
+        map['preserveDuplicates'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

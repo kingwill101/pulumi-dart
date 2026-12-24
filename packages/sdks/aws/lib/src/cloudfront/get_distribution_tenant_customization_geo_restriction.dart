@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDistributionTenantCustomizationGeoRestriction {
-  final pulumi.Input<List<String>> locations;
-  final pulumi.Input<String> restrictionType;
-
-  /// Creates a new [GetDistributionTenantCustomizationGeoRestriction].
-  /// [locations] Required.
-  /// [restrictionType] Required.
-  const GetDistributionTenantCustomizationGeoRestriction({
-    required this.locations,
-    required this.restrictionType,
-  });
-
+class const GetDistributionTenantCustomizationGeoRestriction({
+  required final pulumi.Input<List<String>> locations,
+  required final pulumi.Input<String> restrictionType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locations': locations,
@@ -21,10 +13,16 @@ class GetDistributionTenantCustomizationGeoRestriction {
     };
   }
 
-  factory GetDistributionTenantCustomizationGeoRestriction.fromMap(Map<String, dynamic> map) {
-    return GetDistributionTenantCustomizationGeoRestriction(
-      locations: pulumi.Input.fromValue((map['locations'] as List).cast<String>()),
-      restrictionType: pulumi.Input.fromValue(map['restrictionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locations: pulumi.decodeInput(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      restrictionType: pulumi.decodeInput(
+        map['restrictionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nat_gateway_args.dart';
 import 'nat_gateway_sku_response.dart';
 import 'sub_resource_response.dart';
@@ -231,30 +232,43 @@ import 'sub_resource_response.dart';
 class NatGatewayNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The idle timeout of the nat gateway.
   late final pulumi.Output<int?> idleTimeoutInMinutes;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the NAT gateway resource.
   late final pulumi.Output<String> provisioningState;
+
   /// An array of public ip addresses associated with the nat gateway resource.
   late final pulumi.Output<List<SubResourceResponse>?> publicIpAddresses;
+
   /// An array of public ip prefixes associated with the nat gateway resource.
   late final pulumi.Output<List<SubResourceResponse>?> publicIpPrefixes;
+
   /// The resource GUID property of the NAT gateway resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// The nat gateway SKU.
   late final pulumi.Output<NatGatewaySkuResponse?> sku;
+
   /// An array of references to the subnets using this nat gateway resource.
   late final pulumi.Output<List<SubResourceResponse>> subnets;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// A list of availability zones denoting the zone in which Nat Gateway should be deployed.
   late final pulumi.Output<List<String>?> zones;
 
@@ -267,25 +281,59 @@ class NatGatewayNetwork extends pulumi.CustomResource {
     NatGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NatGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:NatGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     idleTimeoutInMinutes = registerOutput<int?>('idleTimeoutInMinutes');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    publicIpAddresses = registerOutput<List<SubResourceResponse>?>('publicIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    publicIpPrefixes = registerOutput<List<SubResourceResponse>?>('publicIpPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    publicIpAddresses = registerOutput<List<SubResourceResponse>?>(
+      'publicIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    publicIpPrefixes = registerOutput<List<SubResourceResponse>?>(
+      'publicIpPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<NatGatewaySkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewaySkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnets = registerOutput<List<SubResourceResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<NatGatewaySkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NatGatewaySkuResponse.fromMap),
+    );
+    subnets = registerOutput<List<SubResourceResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NatGatewayNetwork] resource.
@@ -301,15 +349,49 @@ class NatGatewayNetwork extends pulumi.CustomResource {
     etag = registerOutput<String>('etag');
     idleTimeoutInMinutes = registerOutput<int?>('idleTimeoutInMinutes');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    publicIpAddresses = registerOutput<List<SubResourceResponse>?>('publicIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    publicIpPrefixes = registerOutput<List<SubResourceResponse>?>('publicIpPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    publicIpAddresses = registerOutput<List<SubResourceResponse>?>(
+      'publicIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    publicIpPrefixes = registerOutput<List<SubResourceResponse>?>(
+      'publicIpPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<NatGatewaySkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewaySkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnets = registerOutput<List<SubResourceResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<NatGatewaySkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NatGatewaySkuResponse.fromMap),
+    );
+    subnets = registerOutput<List<SubResourceResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

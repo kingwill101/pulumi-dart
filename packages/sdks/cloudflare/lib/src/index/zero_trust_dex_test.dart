@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dex_test_args.dart';
 import 'zero_trust_dex_test_data.dart';
 import 'zero_trust_dex_test_state.dart';
@@ -231,19 +232,26 @@ import 'zero_trust_dex_test_target_policy.dart';
 class ZeroTrustDexTest extends pulumi.CustomResource {
   /// Unique identifier linked to an account.
   late final pulumi.Output<String> accountId;
+
   /// The configuration object which contains the details for the WARP client to conduct the test.
   late final pulumi.Output<ZeroTrustDexTestData> data;
+
   /// Additional details about the test.
   late final pulumi.Output<String?> description;
+
   /// Determines whether or not the test is active.
   late final pulumi.Output<bool> enabled;
+
   /// How often the test will run.
   late final pulumi.Output<String> interval;
+
   /// The name of the DEX test. Must be unique.
   late final pulumi.Output<String> name;
+
   /// DEX rules targeted by this test
   late final pulumi.Output<List<ZeroTrustDexTestTargetPolicy>> targetPolicies;
   late final pulumi.Output<bool> targeted;
+
   /// The unique identifier for the test.
   late final pulumi.Output<String> testId;
 
@@ -256,18 +264,31 @@ class ZeroTrustDexTest extends pulumi.CustomResource {
     ZeroTrustDexTestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDexTest:ZeroTrustDexTest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDexTest:ZeroTrustDexTest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    data = registerOutput<ZeroTrustDexTestData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDexTestData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<ZeroTrustDexTestData>(
+      'data',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDexTestData.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     interval = registerOutput<String>('interval');
     this.name = registerOutput<String>('name');
-    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>('targetPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDexTestTargetPolicy>(guardedValue, (value) => ZeroTrustDexTestTargetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>(
+      'targetPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDexTestTargetPolicy.fromMap,
+        ),
+      ),
+    );
     targeted = registerOutput<bool>('targeted');
     testId = registerOutput<String>('testId');
   }
@@ -291,18 +312,31 @@ class ZeroTrustDexTest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDexTest:ZeroTrustDexTest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDexTest:ZeroTrustDexTest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    data = registerOutput<ZeroTrustDexTestData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDexTestData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<ZeroTrustDexTestData>(
+      'data',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDexTestData.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     interval = registerOutput<String>('interval');
     this.name = registerOutput<String>('name');
-    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>('targetPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDexTestTargetPolicy>(guardedValue, (value) => ZeroTrustDexTestTargetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>(
+      'targetPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDexTestTargetPolicy.fromMap,
+        ),
+      ),
+    );
     targeted = registerOutput<bool>('targeted');
     testId = registerOutput<String>('testId');
   }
@@ -317,12 +351,25 @@ class ZeroTrustDexTest extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    data = registerOutput<ZeroTrustDexTestData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDexTestData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<ZeroTrustDexTestData>(
+      'data',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDexTestData.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     interval = registerOutput<String>('interval');
-    this.name = registerOutput<String>('name');
-    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>('targetPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDexTestTargetPolicy>(guardedValue, (value) => ZeroTrustDexTestTargetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    targetPolicies = registerOutput<List<ZeroTrustDexTestTargetPolicy>>(
+      'targetPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDexTestTargetPolicy.fromMap,
+        ),
+      ),
+    );
     targeted = registerOutput<bool>('targeted');
     testId = registerOutput<String>('testId');
   }

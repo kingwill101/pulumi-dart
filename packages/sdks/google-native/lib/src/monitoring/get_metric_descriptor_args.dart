@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMetricDescriptor.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_v3_get_metric_descriptor_args_doc}
-class GetMetricDescriptorArgs {
-  final pulumi.Input<String> metricDescriptorId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMetricDescriptorArgs].
-  /// [metricDescriptorId] Required.
-  /// [project] Optional.
-  const GetMetricDescriptorArgs({
-    required this.metricDescriptorId,
-    this.project,
-  });
-
+class const GetMetricDescriptorArgs({
+  required final pulumi.Input<String> metricDescriptorId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metricDescriptorId': metricDescriptorId,
@@ -25,10 +17,13 @@ class GetMetricDescriptorArgs {
     };
   }
 
-  factory GetMetricDescriptorArgs.fromMap(Map<String, dynamic> map) {
-    return GetMetricDescriptorArgs(
-      metricDescriptorId: pulumi.Input.fromValue(map['metricDescriptorId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricDescriptorId: pulumi.decodeInput(
+        map['metricDescriptorId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -11,6 +11,7 @@ import (
 func TestBuildGeneratedPubspecUsesExplicitPulumiDependency(t *testing.T) {
 	pulumiDependency := map[string]string{"path": "../pulumi"}
 	pubspec := buildGeneratedPubspec("pulumi_sample", nil, nil, pulumiDependency)
+	assert.Equal(t, ">=3.13.0 <4.0.0", pubspec.Environment["sdk"])
 
 	assert.Equal(t, pulumiDependency, pubspec.Dependencies["pulumi"])
 }

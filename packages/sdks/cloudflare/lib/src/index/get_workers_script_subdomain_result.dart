@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkersScriptSubdomain.
-class GetWorkersScriptSubdomainResult {
+class const GetWorkersScriptSubdomainResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Whether the Worker is available on the workers.dev subdomain.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Whether the Worker's Preview URLs are available on the workers.dev subdomain.
-  final bool? previewsEnabled;
+  final bool? previewsEnabled,
+
   /// Name of the script.
-  final String? scriptName;
-
-  /// Creates a new [GetWorkersScriptSubdomainResult].
-  /// [accountId] Identifier.
-  /// [enabled] Whether the Worker is available on the workers.dev subdomain.
-  /// [previewsEnabled] Whether the Worker's Preview URLs are available on the workers.dev subdomain.
-  /// [scriptName] Name of the script.
-  const GetWorkersScriptSubdomainResult({
-    this.accountId,
-    this.enabled,
-    this.previewsEnabled,
-    this.scriptName,
-  });
-
+  final String? scriptName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -33,12 +25,15 @@ class GetWorkersScriptSubdomainResult {
     };
   }
 
-  factory GetWorkersScriptSubdomainResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkersScriptSubdomainResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      previewsEnabled: (() { final guardedValue = map['previewsEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      scriptName: (() { final guardedValue = map['scriptName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      previewsEnabled: pulumi.decodeOptional(
+        map['previewsEnabled'],
+        pulumi.decodeBool,
+      ),
+      scriptName: pulumi.decodeOptional(map['scriptName'], pulumi.decodeString),
     );
   }
 }

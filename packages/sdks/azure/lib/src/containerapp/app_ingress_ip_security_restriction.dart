@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppIngressIpSecurityRestriction {
+class const AppIngressIpSecurityRestriction({
   /// The IP-filter action. `Allow` or `Deny`.
   ///
   /// &gt; **Note:** The `action` types in an all `ipSecurityRestriction` blocks must be the same for the `ingress`, mixing `Allow` and `Deny` rules is not currently supported by the service.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Describe the IP restriction rule that is being sent to the container-app.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The incoming IP address or range of IP addresses (in CIDR notation).
-  final pulumi.Input<String> ipAddressRange;
+  required final pulumi.Input<String> ipAddressRange,
+
   /// Name for the IP restriction rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AppIngressIpSecurityRestriction].
-  /// [action] The IP-filter action. `Allow` or `Deny`.
-  /// [description] Describe the IP restriction rule that is being sent to the container-app.
-  /// [ipAddressRange] The incoming IP address or range of IP addresses (in CIDR notation).
-  /// [name] Name for the IP restriction rule.
-  const AppIngressIpSecurityRestriction({
-    required this.action,
-    this.description,
-    required this.ipAddressRange,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -35,12 +26,18 @@ class AppIngressIpSecurityRestriction {
     };
   }
 
-  factory AppIngressIpSecurityRestriction.fromMap(Map<String, dynamic> map) {
-    return AppIngressIpSecurityRestriction(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddressRange: pulumi.Input.fromValue(map['ipAddressRange'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      ipAddressRange: pulumi.decodeInput(
+        map['ipAddressRange'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

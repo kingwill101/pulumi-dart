@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mode of Authentication.
-enum DataLakeStorageAuthMethod implements pulumi.PulumiEnum<String> {
+enum DataLakeStorageAuthMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   systemAssignedManagedIdentity("SystemAssignedManagedIdentity"),
   userAssignedManagedIdentity("UserAssignedManagedIdentity"),
   accessToken("AccessToken");
 
-  const DataLakeStorageAuthMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataLakeStorageAuthMethod fromValue(String value) {
-    for (final item in DataLakeStorageAuthMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataLakeStorageAuthMethod value: $value');
-  }
+  static DataLakeStorageAuthMethod fromValue(String value) => switch (value) {
+    "SystemAssignedManagedIdentity" => .systemAssignedManagedIdentity,
+    "UserAssignedManagedIdentity" => .userAssignedManagedIdentity,
+    "AccessToken" => .accessToken,
+    _ => throw ArgumentError('Unknown DataLakeStorageAuthMethod value: $value'),
+  };
 }

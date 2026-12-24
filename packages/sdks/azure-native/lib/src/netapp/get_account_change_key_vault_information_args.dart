@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountChangeKeyVaultInformation.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_account_change_key_vault_information_args_doc}
-class GetAccountChangeKeyVaultInformationArgs {
+class const GetAccountChangeKeyVaultInformationArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAccountChangeKeyVaultInformationArgs].
-  /// [accountName] The name of the NetApp account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAccountChangeKeyVaultInformationArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class GetAccountChangeKeyVaultInformationArgs {
     };
   }
 
-  factory GetAccountChangeKeyVaultInformationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountChangeKeyVaultInformationArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

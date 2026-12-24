@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Layer holds metadata specific to a layer of a Docker image.
-class LayerResponse {
+class const LayerResponse({
   /// The recovered arguments to the Dockerfile directive.
-  final pulumi.Input<String> arguments;
+  required final pulumi.Input<String> arguments,
+
   /// The recovered Dockerfile directive used to construct this layer. See https://docs.docker.com/engine/reference/builder/ for more information.
-  final pulumi.Input<String> directive;
-
-  /// Creates a new [LayerResponse].
-  /// [arguments] The recovered arguments to the Dockerfile directive.
-  /// [directive] The recovered Dockerfile directive used to construct this layer. See https://docs.docker.com/engine/reference/builder/ for more information.
-  const LayerResponse({
-    required this.arguments,
-    required this.directive,
-  });
-
+  required final pulumi.Input<String> directive,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arguments': arguments,
-      'directive': directive,
-    };
+    return <String, dynamic>{'arguments': arguments, 'directive': directive};
   }
 
-  factory LayerResponse.fromMap(Map<String, dynamic> map) {
-    return LayerResponse(
-      arguments: pulumi.Input.fromValue(map['arguments'] as String),
-      directive: pulumi.Input.fromValue(map['directive'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arguments: pulumi.decodeInput(map['arguments'], pulumi.decodeString),
+      directive: pulumi.decodeInput(map['directive'], pulumi.decodeString),
     );
   }
 }

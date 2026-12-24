@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The reference to the transport protocol used by the load balancing rule.
-enum TransportProtocol implements pulumi.PulumiEnum<String> {
+enum TransportProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUdp("Udp"),
   valueTcp("Tcp"),
   valueAll("All");
 
-  const TransportProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransportProtocol fromValue(String value) {
-    for (final item in TransportProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransportProtocol value: $value');
-  }
+  static TransportProtocol fromValue(String value) => switch (value) {
+    "Udp" => .valueUdp,
+    "Tcp" => .valueTcp,
+    "All" => .valueAll,
+    _ => throw ArgumentError('Unknown TransportProtocol value: $value'),
+  };
 }

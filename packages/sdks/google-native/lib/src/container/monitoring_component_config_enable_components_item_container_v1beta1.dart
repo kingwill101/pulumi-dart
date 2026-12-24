@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum MonitoringComponentConfigEnableComponentsItemContainerV1beta1 implements pulumi.PulumiEnum<String> {
+enum MonitoringComponentConfigEnableComponentsItemContainerV1beta1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   componentUnspecified("COMPONENT_UNSPECIFIED"),
   systemComponents("SYSTEM_COMPONENTS"),
   workloads("WORKLOADS"),
@@ -14,16 +16,22 @@ enum MonitoringComponentConfigEnableComponentsItemContainerV1beta1 implements pu
   deployment("DEPLOYMENT"),
   statefulset("STATEFULSET");
 
-  const MonitoringComponentConfigEnableComponentsItemContainerV1beta1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MonitoringComponentConfigEnableComponentsItemContainerV1beta1 fromValue(String value) {
-    for (final item in MonitoringComponentConfigEnableComponentsItemContainerV1beta1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MonitoringComponentConfigEnableComponentsItemContainerV1beta1 value: $value');
-  }
+  static MonitoringComponentConfigEnableComponentsItemContainerV1beta1
+  fromValue(String value) => switch (value) {
+    "COMPONENT_UNSPECIFIED" => .componentUnspecified,
+    "SYSTEM_COMPONENTS" => .systemComponents,
+    "WORKLOADS" => .workloads,
+    "APISERVER" => .apiserver,
+    "SCHEDULER" => .scheduler,
+    "CONTROLLER_MANAGER" => .controllerManager,
+    "STORAGE" => .storage,
+    "HPA" => .hpa,
+    "POD" => .pod,
+    "DAEMONSET" => .daemonset,
+    "DEPLOYMENT" => .deployment,
+    "STATEFULSET" => .statefulset,
+    _ => throw ArgumentError(
+      'Unknown MonitoringComponentConfigEnableComponentsItemContainerV1beta1 value: $value',
+    ),
+  };
 }

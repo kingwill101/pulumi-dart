@@ -1,127 +1,96 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'watchlist_user_info_response.dart';
 
 /// Result data returned by getWatchlist.
-class GetWatchlistResult {
+class const GetWatchlistResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The content type of the raw content. Example : text/csv or text/tsv
-  final String? contentType;
+  final String? contentType,
+
   /// The time the watchlist was created
-  final String? created;
+  final String? created,
+
   /// Describes a user that created the watchlist
-  final WatchlistUserInfoResponse? createdBy;
+  final WatchlistUserInfoResponse? createdBy,
+
   /// The default duration of a watchlist (in ISO 8601 duration format)
-  final String? defaultDuration;
+  final String? defaultDuration,
+
   /// A description of the watchlist
-  final String? description;
+  final String? description,
+
   /// The display name of the watchlist
-  final String? displayName;
+  final String? displayName,
+
   /// Etag of the azure resource
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// A flag that indicates if the watchlist is deleted or not
-  final bool? isDeleted;
+  final bool? isDeleted,
+
   /// The search key is used to optimize query performance when using watchlists for joins with other data. For example, enable a column with IP addresses to be the designated SearchKey field, then use this field as the key field when joining to other event data by IP address.
-  final String? itemsSearchKey;
+  final String? itemsSearchKey,
+
   /// List of labels relevant to this watchlist
-  final List<String>? labels;
+  final List<String>? labels,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The number of lines in a csv/tsv content to skip before the header
-  final int? numberOfLinesToSkip;
+  final int? numberOfLinesToSkip,
+
   /// The provider of the watchlist
-  final String? provider;
+  final String? provider,
+
   /// Describes provisioning state
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The raw content that represents to watchlist items to create. In case of csv/tsv content type, it's the content of the file that will parsed by the endpoint
-  final String? rawContent;
+  final String? rawContent,
+
   /// The filename of the watchlist, called 'source'
-  final String? source;
+  final String? source,
+
   /// The sourceType of the watchlist
-  final String? sourceType;
+  final String? sourceType,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The tenantId where the watchlist belongs to
-  final String? tenantId;
+  final String? tenantId,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The last time the watchlist was updated
-  final String? updated;
+  final String? updated,
+
   /// Describes a user that updated the watchlist
-  final WatchlistUserInfoResponse? updatedBy;
+  final WatchlistUserInfoResponse? updatedBy,
+
   /// The status of the Watchlist upload : New, InProgress or Complete. **Note** : When a Watchlist upload status is InProgress, the Watchlist cannot be deleted
-  final String? uploadStatus;
+  final String? uploadStatus,
+
   /// The alias of the watchlist
-  final String? watchlistAlias;
+  final String? watchlistAlias,
+
   /// The id (a Guid) of the watchlist
-  final String? watchlistId;
+  final String? watchlistId,
+
   /// The type of the watchlist
-  final String? watchlistType;
-
-  /// Creates a new [GetWatchlistResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [contentType] The content type of the raw content. Example : text/csv or text/tsv
-  /// [created] The time the watchlist was created
-  /// [createdBy] Describes a user that created the watchlist
-  /// [defaultDuration] The default duration of a watchlist (in ISO 8601 duration format)
-  /// [description] A description of the watchlist
-  /// [displayName] The display name of the watchlist
-  /// [etag] Etag of the azure resource
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [isDeleted] A flag that indicates if the watchlist is deleted or not
-  /// [itemsSearchKey] The search key is used to optimize query performance when using watchlists for joins with other data. For example, enable a column with IP addresses to be the designated SearchKey field, then use this field as the key field when joining to other event data by IP address.
-  /// [labels] List of labels relevant to this watchlist
-  /// [name] The name of the resource
-  /// [numberOfLinesToSkip] The number of lines in a csv/tsv content to skip before the header
-  /// [provider] The provider of the watchlist
-  /// [provisioningState] Describes provisioning state
-  /// [rawContent] The raw content that represents to watchlist items to create. In case of csv/tsv content type, it's the content of the file that will parsed by the endpoint
-  /// [source] The filename of the watchlist, called 'source'
-  /// [sourceType] The sourceType of the watchlist
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tenantId] The tenantId where the watchlist belongs to
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [updated] The last time the watchlist was updated
-  /// [updatedBy] Describes a user that updated the watchlist
-  /// [uploadStatus] The status of the Watchlist upload : New, InProgress or Complete. **Note** : When a Watchlist upload status is InProgress, the Watchlist cannot be deleted
-  /// [watchlistAlias] The alias of the watchlist
-  /// [watchlistId] The id (a Guid) of the watchlist
-  /// [watchlistType] The type of the watchlist
-  const GetWatchlistResult({
-    this.azureApiVersion,
-    this.contentType,
-    this.created,
-    this.createdBy,
-    this.defaultDuration,
-    this.description,
-    this.displayName,
-    this.etag,
-    this.id,
-    this.isDeleted,
-    this.itemsSearchKey,
-    this.labels,
-    this.name,
-    this.numberOfLinesToSkip,
-    this.provider,
-    this.provisioningState,
-    this.rawContent,
-    this.source,
-    this.sourceType,
-    this.systemData,
-    this.tenantId,
-    this.type,
-    this.updated,
-    this.updatedBy,
-    this.uploadStatus,
-    this.watchlistAlias,
-    this.watchlistId,
-    this.watchlistType,
-  });
-
+  final String? watchlistType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -155,36 +124,84 @@ class GetWatchlistResult {
     };
   }
 
-  factory GetWatchlistResult.fromMap(Map<String, dynamic> map) {
-    return GetWatchlistResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return WatchlistUserInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      defaultDuration: (() { final guardedValue = map['defaultDuration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isDeleted: (() { final guardedValue = map['isDeleted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      itemsSearchKey: (() { final guardedValue = map['itemsSearchKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      numberOfLinesToSkip: (() { final guardedValue = map['numberOfLinesToSkip']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      provider: (() { final guardedValue = map['provider']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rawContent: (() { final guardedValue = map['rawContent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceType: (() { final guardedValue = map['sourceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedBy: (() { final guardedValue = map['updatedBy']; if (guardedValue == null) return null; return WatchlistUserInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      uploadStatus: (() { final guardedValue = map['uploadStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      watchlistAlias: (() { final guardedValue = map['watchlistAlias']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      watchlistId: (() { final guardedValue = map['watchlistId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      watchlistType: (() { final guardedValue = map['watchlistType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      createdBy: pulumi.decodeNullableObject(
+        map['createdBy'],
+        WatchlistUserInfoResponse.fromMap,
+      ),
+      defaultDuration: pulumi.decodeOptional(
+        map['defaultDuration'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isDeleted: pulumi.decodeOptional(map['isDeleted'], pulumi.decodeBool),
+      itemsSearchKey: pulumi.decodeOptional(
+        map['itemsSearchKey'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      numberOfLinesToSkip: pulumi.decodeOptional(
+        map['numberOfLinesToSkip'],
+        pulumi.decodeInt,
+      ),
+      provider: pulumi.decodeOptional(map['provider'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      rawContent: pulumi.decodeOptional(map['rawContent'], pulumi.decodeString),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      sourceType: pulumi.decodeOptional(map['sourceType'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updated: pulumi.decodeOptional(map['updated'], pulumi.decodeString),
+      updatedBy: pulumi.decodeNullableObject(
+        map['updatedBy'],
+        WatchlistUserInfoResponse.fromMap,
+      ),
+      uploadStatus: pulumi.decodeOptional(
+        map['uploadStatus'],
+        pulumi.decodeString,
+      ),
+      watchlistAlias: pulumi.decodeOptional(
+        map['watchlistAlias'],
+        pulumi.decodeString,
+      ),
+      watchlistId: pulumi.decodeOptional(
+        map['watchlistId'],
+        pulumi.decodeString,
+      ),
+      watchlistType: pulumi.decodeOptional(
+        map['watchlistType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

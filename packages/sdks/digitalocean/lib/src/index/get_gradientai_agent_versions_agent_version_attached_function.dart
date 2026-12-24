@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentVersionsAgentVersionAttachedFunction {
+class const GetGradientaiAgentVersionsAgentVersionAttachedFunction({
   /// Description of the function
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// FaaS name of the function
-  final pulumi.Input<String> faasName;
+  required final pulumi.Input<String> faasName,
+
   /// FaaS namespace of the function
-  final pulumi.Input<String> faasNamespace;
+  required final pulumi.Input<String> faasNamespace,
+
   /// Function is deleted
-  final pulumi.Input<bool> isDeleted;
+  required final pulumi.Input<bool> isDeleted,
+
   /// Name of the function
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetGradientaiAgentVersionsAgentVersionAttachedFunction].
-  /// [description] Description of the function
-  /// [faasName] FaaS name of the function
-  /// [faasNamespace] FaaS namespace of the function
-  /// [isDeleted] Function is deleted
-  /// [name] Name of the function
-  const GetGradientaiAgentVersionsAgentVersionAttachedFunction({
-    required this.description,
-    required this.faasName,
-    required this.faasNamespace,
-    required this.isDeleted,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -38,13 +28,16 @@ class GetGradientaiAgentVersionsAgentVersionAttachedFunction {
     };
   }
 
-  factory GetGradientaiAgentVersionsAgentVersionAttachedFunction.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentVersionsAgentVersionAttachedFunction(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      faasName: pulumi.Input.fromValue(map['faasName'] as String),
-      faasNamespace: pulumi.Input.fromValue(map['faasNamespace'] as String),
-      isDeleted: pulumi.Input.fromValue(map['isDeleted'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      faasName: pulumi.decodeInput(map['faasName'], pulumi.decodeString),
+      faasNamespace: pulumi.decodeInput(
+        map['faasNamespace'],
+        pulumi.decodeString,
+      ),
+      isDeleted: pulumi.decodeInput(map['isDeleted'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

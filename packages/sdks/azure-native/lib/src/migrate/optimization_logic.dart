@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets SQL optimization logic.
-enum OptimizationLogic implements pulumi.PulumiEnum<String> {
+enum OptimizationLogic(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMinimizeCost("MinimizeCost"),
   valueModernizeToPaaS("ModernizeToPaaS"),
   valueModernizeToAzureSqlMi("ModernizeToAzureSqlMi"),
   valueModernizeToAzureSqlDb("ModernizeToAzureSqlDb");
 
-  const OptimizationLogic(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OptimizationLogic fromValue(String value) {
-    for (final item in OptimizationLogic.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OptimizationLogic value: $value');
-  }
+  static OptimizationLogic fromValue(String value) => switch (value) {
+    "MinimizeCost" => .valueMinimizeCost,
+    "ModernizeToPaaS" => .valueModernizeToPaaS,
+    "ModernizeToAzureSqlMi" => .valueModernizeToAzureSqlMi,
+    "ModernizeToAzureSqlDb" => .valueModernizeToAzureSqlDb,
+    _ => throw ArgumentError('Unknown OptimizationLogic value: $value'),
+  };
 }

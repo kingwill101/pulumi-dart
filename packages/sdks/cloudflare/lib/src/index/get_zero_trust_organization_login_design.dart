@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustOrganizationLoginDesign {
+class const GetZeroTrustOrganizationLoginDesign({
   /// The background color on your login page.
-  final pulumi.Input<String> backgroundColor;
+  required final pulumi.Input<String> backgroundColor,
+
   /// The text at the bottom of your login page.
-  final pulumi.Input<String> footerText;
+  required final pulumi.Input<String> footerText,
+
   /// The text at the top of your login page.
-  final pulumi.Input<String> headerText;
+  required final pulumi.Input<String> headerText,
+
   /// The URL of the logo on your login page.
-  final pulumi.Input<String> logoPath;
+  required final pulumi.Input<String> logoPath,
+
   /// The text color on your login page.
-  final pulumi.Input<String> textColor;
-
-  /// Creates a new [GetZeroTrustOrganizationLoginDesign].
-  /// [backgroundColor] The background color on your login page.
-  /// [footerText] The text at the bottom of your login page.
-  /// [headerText] The text at the top of your login page.
-  /// [logoPath] The URL of the logo on your login page.
-  /// [textColor] The text color on your login page.
-  const GetZeroTrustOrganizationLoginDesign({
-    required this.backgroundColor,
-    required this.footerText,
-    required this.headerText,
-    required this.logoPath,
-    required this.textColor,
-  });
-
+  required final pulumi.Input<String> textColor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backgroundColor': backgroundColor,
@@ -38,13 +28,16 @@ class GetZeroTrustOrganizationLoginDesign {
     };
   }
 
-  factory GetZeroTrustOrganizationLoginDesign.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustOrganizationLoginDesign(
-      backgroundColor: pulumi.Input.fromValue(map['backgroundColor'] as String),
-      footerText: pulumi.Input.fromValue(map['footerText'] as String),
-      headerText: pulumi.Input.fromValue(map['headerText'] as String),
-      logoPath: pulumi.Input.fromValue(map['logoPath'] as String),
-      textColor: pulumi.Input.fromValue(map['textColor'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backgroundColor: pulumi.decodeInput(
+        map['backgroundColor'],
+        pulumi.decodeString,
+      ),
+      footerText: pulumi.decodeInput(map['footerText'], pulumi.decodeString),
+      headerText: pulumi.decodeInput(map['headerText'], pulumi.decodeString),
+      logoPath: pulumi.decodeInput(map['logoPath'], pulumi.decodeString),
+      textColor: pulumi.decodeInput(map['textColor'], pulumi.decodeString),
     );
   }
 }

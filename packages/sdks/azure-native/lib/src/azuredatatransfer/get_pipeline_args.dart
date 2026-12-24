@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPipeline.
 /// {@endtemplate}
 /// {@macro pulumi_azuredatatransfer_get_pipeline_args_doc}
-class GetPipelineArgs {
+class const GetPipelineArgs({
   /// The name for the pipeline that is to be requested.
-  final pulumi.Input<String> pipelineName;
+  required final pulumi.Input<String> pipelineName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPipelineArgs].
-  /// [pipelineName] The name for the pipeline that is to be requested.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPipelineArgs({
-    required this.pipelineName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pipelineName': pipelineName,
@@ -27,10 +20,16 @@ class GetPipelineArgs {
     };
   }
 
-  factory GetPipelineArgs.fromMap(Map<String, dynamic> map) {
-    return GetPipelineArgs(
-      pipelineName: pulumi.Input.fromValue(map['pipelineName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipelineName: pulumi.decodeInput(
+        map['pipelineName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

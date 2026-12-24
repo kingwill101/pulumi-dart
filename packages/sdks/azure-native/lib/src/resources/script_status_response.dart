@@ -1,58 +1,64 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'error_detail_response.dart';
 
 /// Generic object modeling results of script execution.
-class ScriptStatusResponse {
+class const ScriptStatusResponse({
   /// ACI resource Id.
-  final pulumi.Input<String> containerInstanceId;
+  required final pulumi.Input<String> containerInstanceId,
+
   /// End time of the script execution.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Error that is relayed from the script execution.
-  final pulumi.Input<ErrorDetailResponse?>? error;
+  final pulumi.Input<ErrorDetailResponse?>? error,
+
   /// Time the deployment script resource will expire.
-  final pulumi.Input<String> expirationTime;
+  required final pulumi.Input<String> expirationTime,
+
   /// Start time of the script execution.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Storage account resource Id.
-  final pulumi.Input<String> storageAccountId;
-
-  /// Creates a new [ScriptStatusResponse].
-  /// [containerInstanceId] ACI resource Id.
-  /// [endTime] End time of the script execution.
-  /// [error] Error that is relayed from the script execution.
-  /// [expirationTime] Time the deployment script resource will expire.
-  /// [startTime] Start time of the script execution.
-  /// [storageAccountId] Storage account resource Id.
-  const ScriptStatusResponse({
-    required this.containerInstanceId,
-    required this.endTime,
-    this.error,
-    required this.expirationTime,
-    required this.startTime,
-    required this.storageAccountId,
-  });
-
+  required final pulumi.Input<String> storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerInstanceId': containerInstanceId,
       'endTime': endTime,
-      'error': ?pulumi.Input.mapOptionalInputValue<ErrorDetailResponse, Map<String, dynamic>>(error, (value) => value.toMap()),
+      'error':
+          ?pulumi.Input.mapOptionalInputValue<
+            ErrorDetailResponse,
+            Map<String, dynamic>
+          >(error, (value) => value.toMap()),
       'expirationTime': expirationTime,
       'startTime': startTime,
       'storageAccountId': storageAccountId,
     };
   }
 
-  factory ScriptStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ScriptStatusResponse(
-      containerInstanceId: pulumi.Input.fromValue(map['containerInstanceId'] as String),
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ErrorDetailResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      expirationTime: pulumi.Input.fromValue(map['expirationTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerInstanceId: pulumi.decodeInput(
+        map['containerInstanceId'],
+        pulumi.decodeString,
+      ),
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      error: pulumi.decodeOptionalObjectInput(
+        map['error'],
+        ErrorDetailResponse.fromMap,
+      ),
+      expirationTime: pulumi.decodeInput(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

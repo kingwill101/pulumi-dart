@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_value_args.dart';
 
 /// The key-value resource along with all resource properties.
@@ -189,28 +190,38 @@ import 'key_value_args.dart';
 class KeyValue extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The content type of the key-value's value.
   /// Providing a proper content-type can enable transformations of values when they are retrieved by applications.
   late final pulumi.Output<String?> contentType;
+
   /// An ETag indicating the state of a key-value within a configuration store.
   late final pulumi.Output<String> eTag;
+
   /// The primary identifier of a key-value.
   /// The key is used in unison with the label to uniquely identify a key-value.
   late final pulumi.Output<String> key;
+
   /// A value used to group key-values.
   /// The label is used in unison with the key to uniquely identify a key-value.
   late final pulumi.Output<String> label;
+
   /// The last time a modifying operation was performed on the given key-value.
   late final pulumi.Output<String> lastModified;
+
   /// A value indicating whether the key-value is locked.
   /// A locked key-value may not be modified until it is unlocked.
   late final pulumi.Output<bool> locked;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// A dictionary of tags that can help identify what a key-value may be applicable for.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource.
   late final pulumi.Output<String> type;
+
   /// The value of the key-value.
   late final pulumi.Output<String?> value;
 
@@ -223,11 +234,11 @@ class KeyValue extends pulumi.CustomResource {
     KeyValueArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:appconfiguration:KeyValue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:appconfiguration:KeyValue',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     contentType = registerOutput<String?>('contentType');
     eTag = registerOutput<String>('eTag');
@@ -236,7 +247,13 @@ class KeyValue extends pulumi.CustomResource {
     lastModified = registerOutput<String>('lastModified');
     locked = registerOutput<bool>('locked');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     value = registerOutput<String?>('value');
   }
@@ -257,8 +274,14 @@ class KeyValue extends pulumi.CustomResource {
     label = registerOutput<String>('label');
     lastModified = registerOutput<String>('lastModified');
     locked = registerOutput<bool>('locked');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     value = registerOutput<String?>('value');
   }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SmsChannel.
 /// {@endtemplate}
 /// {@macro pulumi_pinpoint_sms_channel_sms_channel_args_doc}
-class SmsChannelArgs {
+class const SmsChannelArgs({
   /// ID of the application.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Whether the channel is enabled or disabled. By default, it is set to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier of the sender for your messages.
-  final pulumi.Input<String?>? senderId;
+  final pulumi.Input<String?>? senderId,
+
   /// Short Code registered with the phone provider.
-  final pulumi.Input<String?>? shortCode;
-
-  /// Creates a new [SmsChannelArgs].
-  /// [applicationId] ID of the application.
-  /// [enabled] Whether the channel is enabled or disabled. By default, it is set to `true`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [senderId] Identifier of the sender for your messages.
-  /// [shortCode] Short Code registered with the phone provider.
-  const SmsChannelArgs({
-    required this.applicationId,
-    this.enabled,
-    this.region,
-    this.senderId,
-    this.shortCode,
-  });
-
+  final pulumi.Input<String?>? shortCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -42,13 +32,22 @@ class SmsChannelArgs {
     };
   }
 
-  factory SmsChannelArgs.fromMap(Map<String, dynamic> map) {
-    return SmsChannelArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      senderId: (() { final guardedValue = map['senderId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shortCode: (() { final guardedValue = map['shortCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      senderId: pulumi.decodeOptionalInput(
+        map['senderId'],
+        pulumi.decodeString,
+      ),
+      shortCode: pulumi.decodeOptionalInput(
+        map['shortCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiGateway.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_api_gateway_args_doc}
-class GetApiGatewayArgs {
+class const GetApiGatewayArgs({
   /// The name of the API Management gateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApiGatewayArgs].
-  /// [gatewayName] The name of the API Management gateway.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetApiGatewayArgs({
-    required this.gatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
@@ -27,10 +20,13 @@ class GetApiGatewayArgs {
     };
   }
 
-  factory GetApiGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiGatewayArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

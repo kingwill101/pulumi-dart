@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkersRoute.
-class GetWorkersRouteResult {
+class const GetWorkersRouteResult({
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
-  final String? pattern;
+  final String? pattern,
+
   /// Identifier.
-  final String? routeId;
+  final String? routeId,
+
   /// Name of the script to run if the route matches.
-  final String? script;
+  final String? script,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetWorkersRouteResult].
-  /// [id] Identifier.
-  /// [pattern] Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
-  /// [routeId] Identifier.
-  /// [script] Name of the script to run if the route matches.
-  /// [zoneId] Identifier.
-  const GetWorkersRouteResult({
-    this.id,
-    this.pattern,
-    this.routeId,
-    this.script,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -38,13 +29,13 @@ class GetWorkersRouteResult {
     };
   }
 
-  factory GetWorkersRouteResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkersRouteResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      routeId: (() { final guardedValue = map['routeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      script: (() { final guardedValue = map['script']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      pattern: pulumi.decodeOptional(map['pattern'], pulumi.decodeString),
+      routeId: pulumi.decodeOptional(map['routeId'], pulumi.decodeString),
+      script: pulumi.decodeOptional(map['script'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

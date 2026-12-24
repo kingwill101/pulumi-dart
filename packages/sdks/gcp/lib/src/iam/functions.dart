@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_rule_args.dart';
 import 'get_rule_result.dart';
 import 'get_testable_permissions_args.dart';
@@ -150,11 +151,13 @@ pulumi.Output<GetRuleResult> getRuleOutput(
   GetRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getRule:getRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getRule:getRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleResult.fromMap);
 }
 
 /// Retrieve a list of testable permissions for a resource. Testable permissions mean the permissions that user can add or remove in a role at a given resource. The resource can be referenced either via the full resource name or via a URI.
@@ -305,11 +308,13 @@ pulumi.Output<GetTestablePermissionsResult> getTestablePermissionsOutput(
   GetTestablePermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getTestablePermissions:getTestablePermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestablePermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getTestablePermissions:getTestablePermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestablePermissionsResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for workforcepool
@@ -442,11 +447,13 @@ pulumi.Output<GetWorkforcePoolIamPolicyResult> getWorkforcePoolIamPolicyOutput(
   GetWorkforcePoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkforcePoolIamPolicy:getWorkforcePoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkforcePoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkforcePoolIamPolicy:getWorkforcePoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkforcePoolIamPolicyResult.fromMap);
 }
 
 /// Get a IAM workload identity pool from Google Cloud by its id.
@@ -576,11 +583,13 @@ pulumi.Output<GetWorkloadIdentityPoolResult> getWorkloadIdentityPoolOutput(
   GetWorkloadIdentityPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkloadIdentityPool:getWorkloadIdentityPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkloadIdentityPool:getWorkloadIdentityPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for workloadidentitypool
@@ -709,15 +718,18 @@ Future<GetWorkloadIdentityPoolIamPolicyResult> getWorkloadIdentityPoolIamPolicy(
   return GetWorkloadIdentityPoolIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadIdentityPoolIamPolicyResult> getWorkloadIdentityPoolIamPolicyOutput(
+pulumi.Output<GetWorkloadIdentityPoolIamPolicyResult>
+getWorkloadIdentityPoolIamPolicyOutput(
   GetWorkloadIdentityPoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkloadIdentityPoolIamPolicy:getWorkloadIdentityPoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkloadIdentityPoolIamPolicy:getWorkloadIdentityPoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolIamPolicyResult.fromMap);
 }
 
 /// Get the JSON Web Key Set (JWKS) public keys (`/openid/jwks`) for an Agent Workload Identity Pool from GCP.
@@ -866,15 +878,18 @@ Future<GetWorkloadIdentityPoolJwksResult> getWorkloadIdentityPoolJwks(
   return GetWorkloadIdentityPoolJwksResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadIdentityPoolJwksResult> getWorkloadIdentityPoolJwksOutput(
+pulumi.Output<GetWorkloadIdentityPoolJwksResult>
+getWorkloadIdentityPoolJwksOutput(
   GetWorkloadIdentityPoolJwksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkloadIdentityPoolJwks:getWorkloadIdentityPoolJwks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolJwksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkloadIdentityPoolJwks:getWorkloadIdentityPoolJwks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolJwksResult.fromMap);
 }
 
 /// Get the OpenID provider configuration (`/.well-known/openid-configuration`) for an Agent Workload Identity Pool from Google Cloud.
@@ -982,7 +997,8 @@ pulumi.Output<GetWorkloadIdentityPoolJwksResult> getWorkloadIdentityPoolJwksOutp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iam_get_workload_identity_pool_openid_config_get_workload_identity_pool_openid_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkloadIdentityPoolOpenidConfigResult> getWorkloadIdentityPoolOpenidConfig(
+Future<GetWorkloadIdentityPoolOpenidConfigResult>
+getWorkloadIdentityPoolOpenidConfig(
   GetWorkloadIdentityPoolOpenidConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -995,15 +1011,18 @@ Future<GetWorkloadIdentityPoolOpenidConfigResult> getWorkloadIdentityPoolOpenidC
   return GetWorkloadIdentityPoolOpenidConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadIdentityPoolOpenidConfigResult> getWorkloadIdentityPoolOpenidConfigOutput(
+pulumi.Output<GetWorkloadIdentityPoolOpenidConfigResult>
+getWorkloadIdentityPoolOpenidConfigOutput(
   GetWorkloadIdentityPoolOpenidConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkloadIdentityPoolOpenidConfig:getWorkloadIdentityPoolOpenidConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolOpenidConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkloadIdentityPoolOpenidConfig:getWorkloadIdentityPoolOpenidConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolOpenidConfigResult.fromMap);
 }
 
 /// Get a IAM workload identity provider from Google Cloud by its id.
@@ -1134,13 +1153,16 @@ Future<GetWorkloadIdentityPoolProviderResult> getWorkloadIdentityPoolProvider(
   return GetWorkloadIdentityPoolProviderResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadIdentityPoolProviderResult> getWorkloadIdentityPoolProviderOutput(
+pulumi.Output<GetWorkloadIdentityPoolProviderResult>
+getWorkloadIdentityPoolProviderOutput(
   GetWorkloadIdentityPoolProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iam/getWorkloadIdentityPoolProvider:getWorkloadIdentityPoolProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iam/getWorkloadIdentityPoolProvider:getWorkloadIdentityPoolProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolProviderResult.fromMap);
 }

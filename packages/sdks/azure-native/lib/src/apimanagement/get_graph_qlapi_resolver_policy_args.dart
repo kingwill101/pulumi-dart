@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGraphQLApiResolverPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_graph_qlapi_resolver_policy_args_doc}
-class GetGraphQLApiResolverPolicyArgs {
+class const GetGraphQLApiResolverPolicyArgs({
   /// API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Policy Export Format.
-  final pulumi.Input<String?>? format;
+  final pulumi.Input<String?>? format,
+
   /// The identifier of the Policy.
-  final pulumi.Input<String> policyId;
+  required final pulumi.Input<String> policyId,
+
   /// Resolver identifier within a GraphQL API. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> resolverId;
+  required final pulumi.Input<String> resolverId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetGraphQLApiResolverPolicyArgs].
-  /// [apiId] API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  /// [format] Policy Export Format.
-  /// [policyId] The identifier of the Policy.
-  /// [resolverId] Resolver identifier within a GraphQL API. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetGraphQLApiResolverPolicyArgs({
-    required this.apiId,
-    this.format,
-    required this.policyId,
-    required this.resolverId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -47,14 +36,17 @@ class GetGraphQLApiResolverPolicyArgs {
     };
   }
 
-  factory GetGraphQLApiResolverPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetGraphQLApiResolverPolicyArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
-      resolverId: pulumi.Input.fromValue(map['resolverId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      format: pulumi.decodeOptionalInput(map['format'], pulumi.decodeString),
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
+      resolverId: pulumi.decodeInput(map['resolverId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

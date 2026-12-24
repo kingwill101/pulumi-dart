@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the job action type.
-enum JobActionType implements pulumi.PulumiEnum<String> {
+enum JobActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHttp("Http"),
   valueHttps("Https"),
   valueStorageQueue("StorageQueue"),
   valueServiceBusQueue("ServiceBusQueue"),
   valueServiceBusTopic("ServiceBusTopic");
 
-  const JobActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobActionType fromValue(String value) {
-    for (final item in JobActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobActionType value: $value');
-  }
+  static JobActionType fromValue(String value) => switch (value) {
+    "Http" => .valueHttp,
+    "Https" => .valueHttps,
+    "StorageQueue" => .valueStorageQueue,
+    "ServiceBusQueue" => .valueServiceBusQueue,
+    "ServiceBusTopic" => .valueServiceBusTopic,
+    _ => throw ArgumentError('Unknown JobActionType value: $value'),
+  };
 }

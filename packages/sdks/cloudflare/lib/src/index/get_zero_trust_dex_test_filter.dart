@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDexTestFilter {
+class const GetZeroTrustDexTestFilter({
   /// Filter by test type.
   /// Available values: "http", "traceroute".
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Filter by test name.
-  final pulumi.Input<String?>? testName;
-
-  /// Creates a new [GetZeroTrustDexTestFilter].
-  /// [kind] Filter by test type.
-  /// [testName] Filter by test name.
-  const GetZeroTrustDexTestFilter({
-    this.kind,
-    this.testName,
-  });
-
+  final pulumi.Input<String?>? testName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': ?kind,
-      'testName': ?testName,
-    };
+    return <String, dynamic>{'kind': ?kind, 'testName': ?testName};
   }
 
-  factory GetZeroTrustDexTestFilter.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDexTestFilter(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testName: (() { final guardedValue = map['testName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      testName: pulumi.decodeOptionalInput(
+        map['testName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

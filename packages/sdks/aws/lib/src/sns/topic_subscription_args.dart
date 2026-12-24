@@ -6,66 +6,48 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TopicSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_sns_topic_subscription_topic_subscription_args_doc}
-class TopicSubscriptionArgs {
+class const TopicSubscriptionArgs({
   /// Integer indicating number of minutes to wait in retrying mode for fetching subscription ARN before marking it as failure. Only applicable for HTTP and HTTPS protocols. Default is `1`.
-  final pulumi.Input<int?>? confirmationTimeoutInMinutes;
+  final pulumi.Input<int?>? confirmationTimeoutInMinutes,
+
   /// JSON String with the delivery policy (retries, backoff, etc.) that will be used in the subscription - this only applies to HTTP/S subscriptions. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for more details.
-  final pulumi.Input<String?>? deliveryPolicy;
+  final pulumi.Input<String?>? deliveryPolicy,
+
   /// Endpoint to send data to. The contents vary with the protocol. See details below.
-  final pulumi.Input<String> endpoint;
+  required final pulumi.Input<String> endpoint,
+
   /// Whether the endpoint is capable of [auto confirming subscription](http://docs.aws.amazon.com/sns/latest/dg/SendMessageToHttp.html#SendMessageToHttp.prepare) (e.g., PagerDuty). Default is `false`.
-  final pulumi.Input<bool?>? endpointAutoConfirms;
+  final pulumi.Input<bool?>? endpointAutoConfirms,
+
   /// JSON String with the filter policy that will be used in the subscription to filter messages seen by the target resource. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/message-filtering.html) for more details.
-  final pulumi.Input<String?>? filterPolicy;
+  final pulumi.Input<String?>? filterPolicy,
+
   /// Whether the `filterPolicy` applies to `MessageAttributes` (default) or `MessageBody`.
-  final pulumi.Input<String?>? filterPolicyScope;
+  final pulumi.Input<String?>? filterPolicyScope,
+
   /// Protocol to use. Valid values are: `sqs`, `sms`, `lambda`, `firehose`, and `application`. Protocols `email`, `email-json`, `http` and `https` are also valid but partially supported. See details below.
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// Whether to enable raw message delivery (the original message is directly passed, not wrapped in JSON with the original message in the message property). Default is `false`.
-  final pulumi.Input<bool?>? rawMessageDelivery;
+  final pulumi.Input<bool?>? rawMessageDelivery,
+
   /// JSON String with the redrive policy that will be used in the subscription. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/sns-dead-letter-queues.html#how-messages-moved-into-dead-letter-queue) for more details.
-  final pulumi.Input<String?>? redrivePolicy;
+  final pulumi.Input<String?>? redrivePolicy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// JSON String with the archived message replay policy that will be used in the subscription. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/message-archiving-and-replay-subscriber.html) for more details.
-  final pulumi.Input<String?>? replayPolicy;
+  final pulumi.Input<String?>? replayPolicy,
+
   /// ARN of the IAM role to publish to Kinesis Data Firehose delivery stream. Refer to [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html).
-  final pulumi.Input<String?>? subscriptionRoleArn;
+  final pulumi.Input<String?>? subscriptionRoleArn,
+
   /// ARN of the SNS topic to subscribe to.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<dynamic> topic;
-
-  /// Creates a new [TopicSubscriptionArgs].
-  /// [confirmationTimeoutInMinutes] Integer indicating number of minutes to wait in retrying mode for fetching subscription ARN before marking it as failure. Only applicable for HTTP and HTTPS protocols. Default is `1`.
-  /// [deliveryPolicy] JSON String with the delivery policy (retries, backoff, etc.) that will be used in the subscription - this only applies to HTTP/S subscriptions. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for more details.
-  /// [endpoint] Endpoint to send data to. The contents vary with the protocol. See details below.
-  /// [endpointAutoConfirms] Whether the endpoint is capable of [auto confirming subscription](http://docs.aws.amazon.com/sns/latest/dg/SendMessageToHttp.html#SendMessageToHttp.prepare) (e.g., PagerDuty). Default is `false`.
-  /// [filterPolicy] JSON String with the filter policy that will be used in the subscription to filter messages seen by the target resource. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/message-filtering.html) for more details.
-  /// [filterPolicyScope] Whether the `filterPolicy` applies to `MessageAttributes` (default) or `MessageBody`.
-  /// [protocol] Protocol to use. Valid values are: `sqs`, `sms`, `lambda`, `firehose`, and `application`. Protocols `email`, `email-json`, `http` and `https` are also valid but partially supported. See details below.
-  /// [rawMessageDelivery] Whether to enable raw message delivery (the original message is directly passed, not wrapped in JSON with the original message in the message property). Default is `false`.
-  /// [redrivePolicy] JSON String with the redrive policy that will be used in the subscription. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/sns-dead-letter-queues.html#how-messages-moved-into-dead-letter-queue) for more details.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replayPolicy] JSON String with the archived message replay policy that will be used in the subscription. Refer to the [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/message-archiving-and-replay-subscriber.html) for more details.
-  /// [subscriptionRoleArn] ARN of the IAM role to publish to Kinesis Data Firehose delivery stream. Refer to [SNS docs](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html).
-  /// [topic] ARN of the SNS topic to subscribe to.
-  const TopicSubscriptionArgs({
-    this.confirmationTimeoutInMinutes,
-    this.deliveryPolicy,
-    required this.endpoint,
-    this.endpointAutoConfirms,
-    this.filterPolicy,
-    this.filterPolicyScope,
-    required this.protocol,
-    this.rawMessageDelivery,
-    this.redrivePolicy,
-    this.region,
-    this.replayPolicy,
-    this.subscriptionRoleArn,
-    required this.topic,
-  });
-
+  required final pulumi.Input<dynamic> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confirmationTimeoutInMinutes': ?confirmationTimeoutInMinutes,
@@ -84,21 +66,48 @@ class TopicSubscriptionArgs {
     };
   }
 
-  factory TopicSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return TopicSubscriptionArgs(
-      confirmationTimeoutInMinutes: (() { final guardedValue = map['confirmationTimeoutInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      deliveryPolicy: (() { final guardedValue = map['deliveryPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
-      endpointAutoConfirms: (() { final guardedValue = map['endpointAutoConfirms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      filterPolicy: (() { final guardedValue = map['filterPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filterPolicyScope: (() { final guardedValue = map['filterPolicyScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      rawMessageDelivery: (() { final guardedValue = map['rawMessageDelivery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      redrivePolicy: (() { final guardedValue = map['redrivePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replayPolicy: (() { final guardedValue = map['replayPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionRoleArn: (() { final guardedValue = map['subscriptionRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topic: pulumi.Input.fromValue(map['topic']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confirmationTimeoutInMinutes: pulumi.decodeOptionalInput(
+        map['confirmationTimeoutInMinutes'],
+        pulumi.decodeInt,
+      ),
+      deliveryPolicy: pulumi.decodeOptionalInput(
+        map['deliveryPolicy'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
+      endpointAutoConfirms: pulumi.decodeOptionalInput(
+        map['endpointAutoConfirms'],
+        pulumi.decodeBool,
+      ),
+      filterPolicy: pulumi.decodeOptionalInput(
+        map['filterPolicy'],
+        pulumi.decodeString,
+      ),
+      filterPolicyScope: pulumi.decodeOptionalInput(
+        map['filterPolicyScope'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      rawMessageDelivery: pulumi.decodeOptionalInput(
+        map['rawMessageDelivery'],
+        pulumi.decodeBool,
+      ),
+      redrivePolicy: pulumi.decodeOptionalInput(
+        map['redrivePolicy'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replayPolicy: pulumi.decodeOptionalInput(
+        map['replayPolicy'],
+        pulumi.decodeString,
+      ),
+      subscriptionRoleArn: pulumi.decodeOptionalInput(
+        map['subscriptionRoleArn'],
+        pulumi.decodeString,
+      ),
+      topic: pulumi.decodeInput(map['topic'], (value) => value),
     );
   }
 }

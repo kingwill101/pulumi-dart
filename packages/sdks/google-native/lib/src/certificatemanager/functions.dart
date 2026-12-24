@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_args.dart';
 import 'get_certificate_issuance_config_args.dart';
 import 'get_certificate_issuance_config_result.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Gets details of a single CertificateIssuanceConfig.
@@ -55,15 +58,18 @@ Future<GetCertificateIssuanceConfigResult> getCertificateIssuanceConfig(
   return GetCertificateIssuanceConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateIssuanceConfigResult> getCertificateIssuanceConfigOutput(
+pulumi.Output<GetCertificateIssuanceConfigResult>
+getCertificateIssuanceConfigOutput(
   GetCertificateIssuanceConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getCertificateIssuanceConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateIssuanceConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getCertificateIssuanceConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateIssuanceConfigResult.fromMap);
 }
 
 /// Gets details of a single CertificateMap.
@@ -86,11 +92,13 @@ pulumi.Output<GetCertificateMapResult> getCertificateMapOutput(
   GetCertificateMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getCertificateMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getCertificateMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateMapResult.fromMap);
 }
 
 /// Gets details of a single CertificateMapEntry.
@@ -113,11 +121,13 @@ pulumi.Output<GetCertificateMapEntryResult> getCertificateMapEntryOutput(
   GetCertificateMapEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getCertificateMapEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateMapEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getCertificateMapEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateMapEntryResult.fromMap);
 }
 
 /// Gets details of a single DnsAuthorization.
@@ -140,11 +150,13 @@ pulumi.Output<GetDnsAuthorizationResult> getDnsAuthorizationOutput(
   GetDnsAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getDnsAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getDnsAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsAuthorizationResult.fromMap);
 }
 
 /// Gets details of a single TrustConfig.
@@ -167,9 +179,11 @@ pulumi.Output<GetTrustConfigResult> getTrustConfigOutput(
   GetTrustConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:certificatemanager/v1:getTrustConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrustConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:certificatemanager/v1:getTrustConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrustConfigResult.fromMap);
 }

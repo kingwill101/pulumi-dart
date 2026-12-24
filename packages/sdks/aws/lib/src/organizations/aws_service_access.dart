@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aws_service_access_args.dart';
 import 'aws_service_access_state.dart';
 
@@ -134,6 +135,7 @@ import 'aws_service_access_state.dart';
 class AwsServiceAccess extends pulumi.CustomResource {
   /// Date and time that the service was enabled, in RFC 3339 format.
   late final pulumi.Output<String> dateEnabled;
+
   /// Service principal of the AWS service to enable. For example, `tagpolicies.tag.amazonaws.com`. Changing this value will force a new resource.
   late final pulumi.Output<String> servicePrincipal;
 
@@ -146,11 +148,11 @@ class AwsServiceAccess extends pulumi.CustomResource {
     AwsServiceAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/awsServiceAccess:AwsServiceAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:organizations/awsServiceAccess:AwsServiceAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     dateEnabled = registerOutput<String>('dateEnabled');
     servicePrincipal = registerOutput<String>('servicePrincipal');
   }
@@ -174,11 +176,11 @@ class AwsServiceAccess extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/awsServiceAccess:AwsServiceAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:organizations/awsServiceAccess:AwsServiceAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dateEnabled = registerOutput<String>('dateEnabled');
     servicePrincipal = registerOutput<String>('servicePrincipal');
   }

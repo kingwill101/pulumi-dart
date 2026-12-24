@@ -6,22 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Version.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v2_version_args_doc}
-class VersionArgs {
+class const VersionArgs({
   /// Optional. The developer-provided description of this version.
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [VersionArgs].
-  /// [description] Optional. The developer-provided description of this version.
-  /// [location] Optional.
-  /// [project] Optional.
-  const VersionArgs({
-    this.description,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -30,11 +20,17 @@ class VersionArgs {
     };
   }
 
-  factory VersionArgs.fromMap(Map<String, dynamic> map) {
-    return VersionArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

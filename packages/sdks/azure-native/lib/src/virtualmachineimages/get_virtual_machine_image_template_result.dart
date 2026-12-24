@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_template_auto_run_response.dart';
 import 'image_template_identity_response.dart';
 import 'image_template_last_run_status_response.dart';
@@ -14,48 +16,70 @@ import 'system_data_response.dart';
 class GetVirtualMachineImageTemplateResult {
   /// Indicates whether or not to automatically run the image template build on template creation or update.
   final ImageTemplateAutoRunResponse? autoRun;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Maximum duration to wait while building the image template (includes all customizations, optimization, validations, and distributions). Omit or specify 0 to use the default (4 hours).
   final int? buildTimeoutInMinutes;
+
   /// Specifies the properties used to describe the customization steps of the image, like Image source etc
   final List<dynamic>? customize;
+
   /// The distribution targets where the image output needs to go to.
   final List<dynamic>? distribute;
+
   /// Error handling options upon a build failure
   final ImageTemplatePropertiesResponseErrorHandling? errorHandling;
+
   /// The staging resource group id in the same subscription as the image template that will be used to build the image. This read-only field differs from 'stagingResourceGroup' only if the value specified in the 'stagingResourceGroup' field is empty.
   final String? exactStagingResourceGroup;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The identity of the image template, if configured.
   final ImageTemplateIdentityResponse? identity;
+
   /// State of 'run' that is currently executing or was last executed.
   final ImageTemplateLastRunStatusResponse? lastRunStatus;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Tags that will be applied to the resource group and/or resources created by the service.
   final Map<String, String>? managedResourceTags;
+
   /// The name of the resource
   final String? name;
+
   /// Specifies optimization to be performed on image.
   final ImageTemplatePropertiesResponseOptimize? optimize;
+
   /// Provisioning error, if any
   final ProvisioningErrorResponse? provisioningError;
+
   /// Provisioning state of the resource
   final String? provisioningState;
+
   /// Specifies the properties used to describe the source image.
   final dynamic source;
+
   /// The staging resource group id in the same subscription as the image template that will be used to build the image. If this field is empty, a resource group with a random name will be created. If the resource group specified in this field doesn't exist, it will be created with the same name. If the resource group specified exists, it must be empty and in the same region as the image template. The resource group created will be deleted during template deletion if this field is empty or the resource group specified doesn't exist, but if the resource group specified exists the resources created in the resource group will be deleted during template deletion and the resource group itself will remain.
   final String? stagingResourceGroup;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Configuration options and list of validations to be performed on the resulting image.
   final ImageTemplatePropertiesResponseValidate? validate;
+
   /// Describes how virtual machine is set up to build images
   final ImageTemplateVmProfileResponse? vmProfile;
 
@@ -83,7 +107,7 @@ class GetVirtualMachineImageTemplateResult {
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [validate] Configuration options and list of validations to be performed on the resulting image.
   /// [vmProfile] Describes how virtual machine is set up to build images
-  GetVirtualMachineImageTemplateResult({
+  new({
     this.autoRun,
     this.azureApiVersion,
     int? buildTimeoutInMinutes,
@@ -137,31 +161,85 @@ class GetVirtualMachineImageTemplateResult {
     };
   }
 
-  factory GetVirtualMachineImageTemplateResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineImageTemplateResult(
-      autoRun: (() { final guardedValue = map['autoRun']; if (guardedValue == null) return null; return ImageTemplateAutoRunResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      buildTimeoutInMinutes: (() { final guardedValue = map['buildTimeoutInMinutes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      customize: (() { final guardedValue = map['customize']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      distribute: (() { final guardedValue = map['distribute']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      errorHandling: (() { final guardedValue = map['errorHandling']; if (guardedValue == null) return null; return ImageTemplatePropertiesResponseErrorHandling.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      exactStagingResourceGroup: (() { final guardedValue = map['exactStagingResourceGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ImageTemplateIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      lastRunStatus: (() { final guardedValue = map['lastRunStatus']; if (guardedValue == null) return null; return ImageTemplateLastRunStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedResourceTags: (() { final guardedValue = map['managedResourceTags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      optimize: (() { final guardedValue = map['optimize']; if (guardedValue == null) return null; return ImageTemplatePropertiesResponseOptimize.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningError: (() { final guardedValue = map['provisioningError']; if (guardedValue == null) return null; return ProvisioningErrorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue; })(),
-      stagingResourceGroup: (() { final guardedValue = map['stagingResourceGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validate: (() { final guardedValue = map['validate']; if (guardedValue == null) return null; return ImageTemplatePropertiesResponseValidate.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      vmProfile: (() { final guardedValue = map['vmProfile']; if (guardedValue == null) return null; return ImageTemplateVmProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRun: pulumi.decodeNullableObject(
+        map['autoRun'],
+        ImageTemplateAutoRunResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      buildTimeoutInMinutes: pulumi.decodeOptional(
+        map['buildTimeoutInMinutes'],
+        pulumi.decodeInt,
+      ),
+      customize: pulumi.decodeOptional(
+        map['customize'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      distribute: pulumi.decodeOptional(
+        map['distribute'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      errorHandling: pulumi.decodeNullableObject(
+        map['errorHandling'],
+        ImageTemplatePropertiesResponseErrorHandling.fromMap,
+      ),
+      exactStagingResourceGroup: pulumi.decodeOptional(
+        map['exactStagingResourceGroup'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ImageTemplateIdentityResponse.fromMap,
+      ),
+      lastRunStatus: pulumi.decodeNullableObject(
+        map['lastRunStatus'],
+        ImageTemplateLastRunStatusResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managedResourceTags: pulumi.decodeOptional(
+        map['managedResourceTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      optimize: pulumi.decodeNullableObject(
+        map['optimize'],
+        ImageTemplatePropertiesResponseOptimize.fromMap,
+      ),
+      provisioningError: pulumi.decodeNullableObject(
+        map['provisioningError'],
+        ProvisioningErrorResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptional(map['source'], (value) => value),
+      stagingResourceGroup: pulumi.decodeOptional(
+        map['stagingResourceGroup'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      validate: pulumi.decodeNullableObject(
+        map['validate'],
+        ImageTemplatePropertiesResponseValidate.fromMap,
+      ),
+      vmProfile: pulumi.decodeNullableObject(
+        map['vmProfile'],
+        ImageTemplateVmProfileResponse.fromMap,
+      ),
     );
   }
 }

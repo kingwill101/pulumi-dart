@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_gateway_route_table_virtual_interface_group_association_args.dart';
 import 'local_gateway_route_table_virtual_interface_group_association_state.dart';
 
@@ -203,25 +204,34 @@ import 'local_gateway_route_table_virtual_interface_group_association_state.dart
 /// ```sh
 /// $ pulumi import aws:ec2/localGatewayRouteTableVirtualInterfaceGroupAssociation:LocalGatewayRouteTableVirtualInterfaceGroupAssociation example lgw-vif-grp-assoc-1234567890abcdef
 /// ```
-class LocalGatewayRouteTableVirtualInterfaceGroupAssociation extends pulumi.CustomResource {
+class LocalGatewayRouteTableVirtualInterfaceGroupAssociation
+    extends pulumi.CustomResource {
   /// Identifier of the EC2 Local Gateway.
   late final pulumi.Output<String> localGatewayId;
+
   /// ARN of the EC2 Local Gateway Route Table.
   late final pulumi.Output<String> localGatewayRouteTableArn;
+
   /// Identifier of EC2 Local Gateway Route Table.
   late final pulumi.Output<String> localGatewayRouteTableId;
+
   /// Identifier of EC2 Local Gateway Virtual Interface Group.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> localGatewayVirtualInterfaceGroupId;
+
   /// Identifier of the AWS account that owns the EC2 Local Gateway Virtual Interface Group Association.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the EC2 Local Gateway Route Table Virtual Interface Group Association.
   late final pulumi.Output<String> state;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -234,20 +244,38 @@ class LocalGatewayRouteTableVirtualInterfaceGroupAssociation extends pulumi.Cust
     LocalGatewayRouteTableVirtualInterfaceGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/localGatewayRouteTableVirtualInterfaceGroupAssociation:LocalGatewayRouteTableVirtualInterfaceGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/localGatewayRouteTableVirtualInterfaceGroupAssociation:LocalGatewayRouteTableVirtualInterfaceGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     localGatewayId = registerOutput<String>('localGatewayId');
-    localGatewayRouteTableArn = registerOutput<String>('localGatewayRouteTableArn');
-    localGatewayRouteTableId = registerOutput<String>('localGatewayRouteTableId');
-    localGatewayVirtualInterfaceGroupId = registerOutput<String>('localGatewayVirtualInterfaceGroupId');
+    localGatewayRouteTableArn = registerOutput<String>(
+      'localGatewayRouteTableArn',
+    );
+    localGatewayRouteTableId = registerOutput<String>(
+      'localGatewayRouteTableId',
+    );
+    localGatewayVirtualInterfaceGroupId = registerOutput<String>(
+      'localGatewayVirtualInterfaceGroupId',
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LocalGatewayRouteTableVirtualInterfaceGroupAssociation] resource's state with the given [name] and [id].
@@ -269,20 +297,38 @@ class LocalGatewayRouteTableVirtualInterfaceGroupAssociation extends pulumi.Cust
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/localGatewayRouteTableVirtualInterfaceGroupAssociation:LocalGatewayRouteTableVirtualInterfaceGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/localGatewayRouteTableVirtualInterfaceGroupAssociation:LocalGatewayRouteTableVirtualInterfaceGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     localGatewayId = registerOutput<String>('localGatewayId');
-    localGatewayRouteTableArn = registerOutput<String>('localGatewayRouteTableArn');
-    localGatewayRouteTableId = registerOutput<String>('localGatewayRouteTableId');
-    localGatewayVirtualInterfaceGroupId = registerOutput<String>('localGatewayVirtualInterfaceGroupId');
+    localGatewayRouteTableArn = registerOutput<String>(
+      'localGatewayRouteTableArn',
+    );
+    localGatewayRouteTableId = registerOutput<String>(
+      'localGatewayRouteTableId',
+    );
+    localGatewayVirtualInterfaceGroupId = registerOutput<String>(
+      'localGatewayVirtualInterfaceGroupId',
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LocalGatewayRouteTableVirtualInterfaceGroupAssociation] resource.
@@ -295,13 +341,31 @@ class LocalGatewayRouteTableVirtualInterfaceGroupAssociation extends pulumi.Cust
         isResourceReference: true,
       ) {
     localGatewayId = registerOutput<String>('localGatewayId');
-    localGatewayRouteTableArn = registerOutput<String>('localGatewayRouteTableArn');
-    localGatewayRouteTableId = registerOutput<String>('localGatewayRouteTableId');
-    localGatewayVirtualInterfaceGroupId = registerOutput<String>('localGatewayVirtualInterfaceGroupId');
+    localGatewayRouteTableArn = registerOutput<String>(
+      'localGatewayRouteTableArn',
+    );
+    localGatewayRouteTableId = registerOutput<String>(
+      'localGatewayRouteTableId',
+    );
+    localGatewayVirtualInterfaceGroupId = registerOutput<String>(
+      'localGatewayVirtualInterfaceGroupId',
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

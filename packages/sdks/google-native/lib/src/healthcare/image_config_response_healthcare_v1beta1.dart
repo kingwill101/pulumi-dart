@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how to handle de-identification of image pixels.
-class ImageConfigResponseHealthcareV1beta1 {
+class const ImageConfigResponseHealthcareV1beta1({
   /// Additional InfoTypes to redact in the images in addition to those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT`, `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS` or `TEXT_REDACTION_MODE_UNSPECIFIED`.
-  final pulumi.Input<List<String>> additionalInfoTypes;
+  required final pulumi.Input<List<String>> additionalInfoTypes,
+
   /// InfoTypes to skip redacting, overriding those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT` or `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS`.
-  final pulumi.Input<List<String>> excludeInfoTypes;
+  required final pulumi.Input<List<String>> excludeInfoTypes,
+
   /// Determines how to redact text from image.
-  final pulumi.Input<String> textRedactionMode;
-
-  /// Creates a new [ImageConfigResponseHealthcareV1beta1].
-  /// [additionalInfoTypes] Additional InfoTypes to redact in the images in addition to those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT`, `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS` or `TEXT_REDACTION_MODE_UNSPECIFIED`.
-  /// [excludeInfoTypes] InfoTypes to skip redacting, overriding those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT` or `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS`.
-  /// [textRedactionMode] Determines how to redact text from image.
-  const ImageConfigResponseHealthcareV1beta1({
-    required this.additionalInfoTypes,
-    required this.excludeInfoTypes,
-    required this.textRedactionMode,
-  });
-
+  required final pulumi.Input<String> textRedactionMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalInfoTypes': additionalInfoTypes,
@@ -29,11 +21,20 @@ class ImageConfigResponseHealthcareV1beta1 {
     };
   }
 
-  factory ImageConfigResponseHealthcareV1beta1.fromMap(Map<String, dynamic> map) {
-    return ImageConfigResponseHealthcareV1beta1(
-      additionalInfoTypes: pulumi.Input.fromValue((map['additionalInfoTypes'] as List).cast<String>()),
-      excludeInfoTypes: pulumi.Input.fromValue((map['excludeInfoTypes'] as List).cast<String>()),
-      textRedactionMode: pulumi.Input.fromValue(map['textRedactionMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalInfoTypes: pulumi.decodeInput(
+        map['additionalInfoTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludeInfoTypes: pulumi.decodeInput(
+        map['excludeInfoTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      textRedactionMode: pulumi.decodeInput(
+        map['textRedactionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_fleet_args.dart';
 import 'instance_fleet_instance_type_config.dart';
 import 'instance_fleet_launch_specifications.dart';
@@ -372,22 +373,32 @@ import 'instance_fleet_state.dart';
 class InstanceFleet extends pulumi.CustomResource {
   /// ID of the EMR Cluster to attach to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterId;
+
   /// Configuration block for instance fleet
-  late final pulumi.Output<List<InstanceFleetInstanceTypeConfig>?> instanceTypeConfigs;
+  late final pulumi.Output<List<InstanceFleetInstanceTypeConfig>?>
+  instanceTypeConfigs;
+
   /// Configuration block for launch specification
-  late final pulumi.Output<InstanceFleetLaunchSpecifications?> launchSpecifications;
+  late final pulumi.Output<InstanceFleetLaunchSpecifications?>
+  launchSpecifications;
+
   /// Friendly name given to the instance fleet.
   late final pulumi.Output<String> name;
+
   /// The number of On-Demand units that have been provisioned for the instance
   /// fleet to fulfill TargetOnDemandCapacity. This provisioned capacity might be less than or greater than TargetOnDemandCapacity.
   late final pulumi.Output<int> provisionedOnDemandCapacity;
+
   /// The number of Spot units that have been provisioned for this instance fleet
   /// to fulfill TargetSpotCapacity. This provisioned capacity might be less than or greater than TargetSpotCapacity.
   late final pulumi.Output<int> provisionedSpotCapacity;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The target capacity of On-Demand units for the instance fleet, which determines how many On-Demand instances to provision.
   late final pulumi.Output<int?> targetOnDemandCapacity;
+
   /// The target capacity of Spot units for the instance fleet, which determines how many Spot instances to provision.
   late final pulumi.Output<int?> targetSpotCapacity;
 
@@ -400,16 +411,34 @@ class InstanceFleet extends pulumi.CustomResource {
     InstanceFleetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/instanceFleet:InstanceFleet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emr/instanceFleet:InstanceFleet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    instanceTypeConfigs = registerOutput<List<InstanceFleetInstanceTypeConfig>?>('instanceTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceFleetInstanceTypeConfig>(guardedValue, (value) => InstanceFleetInstanceTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>('launchSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFleetLaunchSpecifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceTypeConfigs =
+        registerOutput<List<InstanceFleetInstanceTypeConfig>?>(
+          'instanceTypeConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceFleetInstanceTypeConfig.fromMap,
+            ),
+          ),
+        );
+    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>(
+      'launchSpecifications',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceFleetLaunchSpecifications.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    provisionedOnDemandCapacity = registerOutput<int>('provisionedOnDemandCapacity');
+    provisionedOnDemandCapacity = registerOutput<int>(
+      'provisionedOnDemandCapacity',
+    );
     provisionedSpotCapacity = registerOutput<int>('provisionedSpotCapacity');
     region = registerOutput<String>('region');
     targetOnDemandCapacity = registerOutput<int?>('targetOnDemandCapacity');
@@ -435,16 +464,34 @@ class InstanceFleet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/instanceFleet:InstanceFleet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emr/instanceFleet:InstanceFleet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    instanceTypeConfigs = registerOutput<List<InstanceFleetInstanceTypeConfig>?>('instanceTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceFleetInstanceTypeConfig>(guardedValue, (value) => InstanceFleetInstanceTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>('launchSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFleetLaunchSpecifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceTypeConfigs =
+        registerOutput<List<InstanceFleetInstanceTypeConfig>?>(
+          'instanceTypeConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceFleetInstanceTypeConfig.fromMap,
+            ),
+          ),
+        );
+    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>(
+      'launchSpecifications',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceFleetLaunchSpecifications.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    provisionedOnDemandCapacity = registerOutput<int>('provisionedOnDemandCapacity');
+    provisionedOnDemandCapacity = registerOutput<int>(
+      'provisionedOnDemandCapacity',
+    );
     provisionedSpotCapacity = registerOutput<int>('provisionedSpotCapacity');
     region = registerOutput<String>('region');
     targetOnDemandCapacity = registerOutput<int?>('targetOnDemandCapacity');
@@ -461,10 +508,28 @@ class InstanceFleet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    instanceTypeConfigs = registerOutput<List<InstanceFleetInstanceTypeConfig>?>('instanceTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceFleetInstanceTypeConfig>(guardedValue, (value) => InstanceFleetInstanceTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>('launchSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFleetLaunchSpecifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    provisionedOnDemandCapacity = registerOutput<int>('provisionedOnDemandCapacity');
+    instanceTypeConfigs =
+        registerOutput<List<InstanceFleetInstanceTypeConfig>?>(
+          'instanceTypeConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceFleetInstanceTypeConfig.fromMap,
+            ),
+          ),
+        );
+    launchSpecifications = registerOutput<InstanceFleetLaunchSpecifications?>(
+      'launchSpecifications',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceFleetLaunchSpecifications.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    provisionedOnDemandCapacity = registerOutput<int>(
+      'provisionedOnDemandCapacity',
+    );
     provisionedSpotCapacity = registerOutput<int>('provisionedSpotCapacity');
     region = registerOutput<String>('region');
     targetOnDemandCapacity = registerOutput<int?>('targetOnDemandCapacity');

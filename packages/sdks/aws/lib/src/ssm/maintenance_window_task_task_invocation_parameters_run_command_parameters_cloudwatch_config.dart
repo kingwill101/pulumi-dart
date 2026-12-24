@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig {
+class const MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig({
   /// The name of the CloudWatch log group where you want to send command output. If you don't specify a group name, Systems Manager automatically creates a log group for you. The log group uses the following naming format: aws/ssm/SystemsManagerDocumentName.
-  final pulumi.Input<String?>? cloudwatchLogGroupName;
+  final pulumi.Input<String?>? cloudwatchLogGroupName,
+
   /// Enables Systems Manager to send command output to CloudWatch Logs.
-  final pulumi.Input<bool?>? cloudwatchOutputEnabled;
-
-  /// Creates a new [MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig].
-  /// [cloudwatchLogGroupName] The name of the CloudWatch log group where you want to send command output. If you don't specify a group name, Systems Manager automatically creates a log group for you. The log group uses the following naming format: aws/ssm/SystemsManagerDocumentName.
-  /// [cloudwatchOutputEnabled] Enables Systems Manager to send command output to CloudWatch Logs.
-  const MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig({
-    this.cloudwatchLogGroupName,
-    this.cloudwatchOutputEnabled,
-  });
-
+  final pulumi.Input<bool?>? cloudwatchOutputEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLogGroupName': ?cloudwatchLogGroupName,
@@ -23,10 +16,16 @@ class MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatc
     };
   }
 
-  factory MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig.fromMap(Map<String, dynamic> map) {
-    return MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersCloudwatchConfig(
-      cloudwatchLogGroupName: (() { final guardedValue = map['cloudwatchLogGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudwatchOutputEnabled: (() { final guardedValue = map['cloudwatchOutputEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogGroupName: pulumi.decodeOptionalInput(
+        map['cloudwatchLogGroupName'],
+        pulumi.decodeString,
+      ),
+      cloudwatchOutputEnabled: pulumi.decodeOptionalInput(
+        map['cloudwatchOutputEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

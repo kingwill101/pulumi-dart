@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_get_virtual_network_args_doc}
-class GetVirtualNetworkArgs {
+class const GetVirtualNetworkArgs({
   /// Specifies the name of the Virtual Network.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Virtual Network is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetVirtualNetworkArgs].
-  /// [name] Specifies the name of the Virtual Network.
-  /// [resourceGroupName] Specifies the name of the resource group the Virtual Network is located in.
-  const GetVirtualNetworkArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetVirtualNetworkArgs {
     };
   }
 
-  factory GetVirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

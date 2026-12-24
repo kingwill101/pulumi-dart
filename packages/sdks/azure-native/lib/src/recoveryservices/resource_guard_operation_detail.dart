@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceGuardOperationDetail {
-  final pulumi.Input<String?>? defaultResourceRequest;
-  final pulumi.Input<String?>? vaultCriticalOperation;
-
-  /// Creates a new [ResourceGuardOperationDetail].
-  /// [defaultResourceRequest] Optional.
-  /// [vaultCriticalOperation] Optional.
-  const ResourceGuardOperationDetail({
-    this.defaultResourceRequest,
-    this.vaultCriticalOperation,
-  });
-
+class const ResourceGuardOperationDetail({
+  final pulumi.Input<String?>? defaultResourceRequest,
+  final pulumi.Input<String?>? vaultCriticalOperation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultResourceRequest': ?defaultResourceRequest,
@@ -21,10 +13,16 @@ class ResourceGuardOperationDetail {
     };
   }
 
-  factory ResourceGuardOperationDetail.fromMap(Map<String, dynamic> map) {
-    return ResourceGuardOperationDetail(
-      defaultResourceRequest: (() { final guardedValue = map['defaultResourceRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vaultCriticalOperation: (() { final guardedValue = map['vaultCriticalOperation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultResourceRequest: pulumi.decodeOptionalInput(
+        map['defaultResourceRequest'],
+        pulumi.decodeString,
+      ),
+      vaultCriticalOperation: pulumi.decodeOptionalInput(
+        map['vaultCriticalOperation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_organization_trust_settings_args.dart';
 import 'zero_trust_organization_trust_settings_state.dart';
 
@@ -148,8 +149,10 @@ import 'zero_trust_organization_trust_settings_state.dart';
 class ZeroTrustOrganizationTrustSettings extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Whether all accounts in the organization are trusted to use this account's cross-account Access resources.
   late final pulumi.Output<bool> grantTrustToAllAccountsInOrg;
+
   /// Explicit account IDs trusted to use this account's cross-account Access resources. At most 100 unique valid account IDs are accepted. Omitted from responses when empty.
   late final pulumi.Output<List<String>?> trustingAccounts;
 
@@ -162,14 +165,22 @@ class ZeroTrustOrganizationTrustSettings extends pulumi.CustomResource {
     ZeroTrustOrganizationTrustSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustOrganizationTrustSettings:ZeroTrustOrganizationTrustSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustOrganizationTrustSettings:ZeroTrustOrganizationTrustSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    grantTrustToAllAccountsInOrg = registerOutput<bool>('grantTrustToAllAccountsInOrg');
-    trustingAccounts = registerOutput<List<String>?>('trustingAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTrustToAllAccountsInOrg = registerOutput<bool>(
+      'grantTrustToAllAccountsInOrg',
+    );
+    trustingAccounts = registerOutput<List<String>?>(
+      'trustingAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustOrganizationTrustSettings] resource's state with the given [name] and [id].
@@ -191,14 +202,22 @@ class ZeroTrustOrganizationTrustSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustOrganizationTrustSettings:ZeroTrustOrganizationTrustSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustOrganizationTrustSettings:ZeroTrustOrganizationTrustSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    grantTrustToAllAccountsInOrg = registerOutput<bool>('grantTrustToAllAccountsInOrg');
-    trustingAccounts = registerOutput<List<String>?>('trustingAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTrustToAllAccountsInOrg = registerOutput<bool>(
+      'grantTrustToAllAccountsInOrg',
+    );
+    trustingAccounts = registerOutput<List<String>?>(
+      'trustingAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustOrganizationTrustSettings] resource.
@@ -211,7 +230,15 @@ class ZeroTrustOrganizationTrustSettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    grantTrustToAllAccountsInOrg = registerOutput<bool>('grantTrustToAllAccountsInOrg');
-    trustingAccounts = registerOutput<List<String>?>('trustingAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTrustToAllAccountsInOrg = registerOutput<bool>(
+      'grantTrustToAllAccountsInOrg',
+    );
+    trustingAccounts = registerOutput<List<String>?>(
+      'trustingAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

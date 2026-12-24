@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ImportPipelineSourcePropertiesResponse {
   /// They key vault secret uri to obtain the source storage SAS token.
   final pulumi.Input<String> keyVaultUri;
+
   /// The type of source for the import pipeline.
   final pulumi.Input<String?>? type;
+
   /// The source uri of the import pipeline.
   /// When 'AzureStorageBlob': "https://accountName.blob.core.windows.net/containerName/blobName"
   /// When 'AzureStorageBlobContainer': "https://accountName.blob.core.windows.net/containerName"
@@ -17,11 +19,8 @@ class ImportPipelineSourcePropertiesResponse {
   /// [keyVaultUri] They key vault secret uri to obtain the source storage SAS token.
   /// [type] The type of source for the import pipeline.
   /// [uri] The source uri of the import pipeline.
-  ImportPipelineSourcePropertiesResponse({
-    required this.keyVaultUri,
-    pulumi.Input<String?>? type,
-    this.uri,
-  }) : type = type ?? pulumi.Input.fromValue('AzureStorageBlobContainer');
+  new({required this.keyVaultUri, pulumi.Input<String?>? type, this.uri})
+    : type = type ?? pulumi.Input.fromValue('AzureStorageBlobContainer');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -31,11 +30,11 @@ class ImportPipelineSourcePropertiesResponse {
     };
   }
 
-  factory ImportPipelineSourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ImportPipelineSourcePropertiesResponse(
-      keyVaultUri: pulumi.Input.fromValue(map['keyVaultUri'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultUri: pulumi.decodeInput(map['keyVaultUri'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

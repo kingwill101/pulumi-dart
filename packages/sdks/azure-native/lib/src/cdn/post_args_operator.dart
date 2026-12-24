@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum PostArgsOperator implements pulumi.PulumiEnum<String> {
+enum PostArgsOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   equal("Equal"),
   contains("Contains"),
@@ -13,16 +14,17 @@ enum PostArgsOperator implements pulumi.PulumiEnum<String> {
   greaterThanOrEqual("GreaterThanOrEqual"),
   regEx("RegEx");
 
-  const PostArgsOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PostArgsOperator fromValue(String value) {
-    for (final item in PostArgsOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PostArgsOperator value: $value');
-  }
+  static PostArgsOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    "LessThan" => .lessThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThan" => .greaterThan,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "RegEx" => .regEx,
+    _ => throw ArgumentError('Unknown PostArgsOperator value: $value'),
+  };
 }

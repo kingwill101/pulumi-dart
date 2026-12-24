@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] The categorical data quality metric to calculate.
-enum CategoricalDataQualityMetric implements pulumi.PulumiEnum<String> {
+enum CategoricalDataQualityMetric(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nullValueRate("NullValueRate"),
   dataTypeErrorRate("DataTypeErrorRate"),
   outOfBoundsRate("OutOfBoundsRate");
 
-  const CategoricalDataQualityMetric(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CategoricalDataQualityMetric fromValue(String value) {
-    for (final item in CategoricalDataQualityMetric.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CategoricalDataQualityMetric value: $value');
-  }
+  static CategoricalDataQualityMetric fromValue(String value) =>
+      switch (value) {
+        "NullValueRate" => .nullValueRate,
+        "DataTypeErrorRate" => .dataTypeErrorRate,
+        "OutOfBoundsRate" => .outOfBoundsRate,
+        _ => throw ArgumentError(
+          'Unknown CategoricalDataQualityMetric value: $value',
+        ),
+      };
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ClaimsMappingPolicy resources.
-class ClaimsMappingPolicyState {
+class const ClaimsMappingPolicyState({
   /// The claims mapping policy. This is a JSON formatted string, for which the `jsonencode()` function can be used.
-  final pulumi.Input<List<String>?>? definitions;
+  final pulumi.Input<List<String>?>? definitions,
+
   /// The display name for this Claims Mapping Policy.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [ClaimsMappingPolicyState].
-  /// [definitions] The claims mapping policy. This is a JSON formatted string, for which the `jsonencode()` function can be used.
-  /// [displayName] The display name for this Claims Mapping Policy.
-  const ClaimsMappingPolicyState({
-    this.definitions,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'definitions': ?definitions,
@@ -24,10 +17,16 @@ class ClaimsMappingPolicyState {
     };
   }
 
-  factory ClaimsMappingPolicyState.fromMap(Map<String, dynamic> map) {
-    return ClaimsMappingPolicyState(
-      definitions: (() { final guardedValue = map['definitions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definitions: pulumi.decodeOptionalInput(
+        map['definitions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

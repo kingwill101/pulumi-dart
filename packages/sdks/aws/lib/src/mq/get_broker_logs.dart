@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBrokerLogs {
+class const GetBrokerLogs({
   /// Whether audit logging is enabled.
-  final pulumi.Input<bool> audit;
+  required final pulumi.Input<bool> audit,
+
   /// Whether general logging is enabled.
-  final pulumi.Input<bool> general;
-
-  /// Creates a new [GetBrokerLogs].
-  /// [audit] Whether audit logging is enabled.
-  /// [general] Whether general logging is enabled.
-  const GetBrokerLogs({
-    required this.audit,
-    required this.general,
-  });
-
+  required final pulumi.Input<bool> general,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'audit': audit,
-      'general': general,
-    };
+    return <String, dynamic>{'audit': audit, 'general': general};
   }
 
-  factory GetBrokerLogs.fromMap(Map<String, dynamic> map) {
-    return GetBrokerLogs(
-      audit: pulumi.Input.fromValue(map['audit'] as bool),
-      general: pulumi.Input.fromValue(map['general'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audit: pulumi.decodeInput(map['audit'], pulumi.decodeBool),
+      general: pulumi.decodeInput(map['general'], pulumi.decodeBool),
     );
   }
 }

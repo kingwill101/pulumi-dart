@@ -1,27 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_statement_rule_group_reference_statement_rule_action_override_action_to_use_block_custom_response.dart';
 
-class WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock {
+class const WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock({
   /// Custom response configuration. See Custom Response below.
-  final pulumi.Input<WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse?>? customResponse;
-
-  /// Creates a new [WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock].
-  /// [customResponse] Custom response configuration. See Custom Response below.
-  const WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock({
-    this.customResponse,
-  });
-
+  final pulumi.Input<
+    WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse?
+  >?
+  customResponse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customResponse': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse, Map<String, dynamic>>(customResponse, (value) => value.toMap()),
+      'customResponse':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse,
+            Map<String, dynamic>
+          >(customResponse, (value) => value.toMap()),
     };
   }
 
-  factory WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlock(
-      customResponse: (() { final guardedValue = map['customResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customResponse: pulumi.decodeOptionalObjectInput(
+        map['customResponse'],
+        WebAclRuleStatementRuleGroupReferenceStatementRuleActionOverrideActionToUseBlockCustomResponse
+            .fromMap,
+      ),
     );
   }
 }

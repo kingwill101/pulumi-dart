@@ -1,51 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'settings_properties_response_cache.dart';
 
 /// Result data returned by getSetting.
-class GetSettingResult {
+class const GetSettingResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Array of scopes with additional details used by Cost Management in the Azure portal.
-  final List<SettingsPropertiesResponseCache>? cache;
+  final List<SettingsPropertiesResponseCache>? cache,
+
   /// Resource Id.
-  final String? id;
+  final String? id,
+
   /// Resource kind.
-  final String? kind;
+  final String? kind,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Sets the default scope the current user will see when they sign into Azure Cost Management in the Azure portal.
-  final String? scope;
+  final String? scope,
+
   /// Indicates what scope Cost Management in the Azure portal should default to. Allowed values: LastUsed.
-  final String? startOn;
+  final String? startOn,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetSettingResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [cache] Array of scopes with additional details used by Cost Management in the Azure portal.
-  /// [id] Resource Id.
-  /// [kind] Resource kind.
-  /// [name] Resource name.
-  /// [scope] Sets the default scope the current user will see when they sign into Azure Cost Management in the Azure portal.
-  /// [startOn] Indicates what scope Cost Management in the Azure portal should default to. Allowed values: LastUsed.
-  /// [type] Resource type.
-  const GetSettingResult({
-    this.azureApiVersion,
-    this.cache,
-    this.id,
-    this.kind,
-    this.name,
-    this.scope,
-    this.startOn,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
-      'cache': ?(() { final guardedValue = cache; if (guardedValue == null) return null; return pulumi.Input.encodeList<SettingsPropertiesResponseCache, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'cache': ?switch (cache) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            SettingsPropertiesResponseCache,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'kind': ?kind,
       'name': ?name,
@@ -55,16 +50,25 @@ class GetSettingResult {
     };
   }
 
-  factory GetSettingResult.fromMap(Map<String, dynamic> map) {
-    return GetSettingResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cache: (() { final guardedValue = map['cache']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SettingsPropertiesResponseCache>(guardedValue, (value) => SettingsPropertiesResponseCache.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startOn: (() { final guardedValue = map['startOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      cache: pulumi.decodeOptional(
+        map['cache'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SettingsPropertiesResponseCache.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      scope: pulumi.decodeOptional(map['scope'], pulumi.decodeString),
+      startOn: pulumi.decodeOptional(map['startOn'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

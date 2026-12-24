@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kind of synchronization on trigger.
-enum TriggerKind implements pulumi.PulumiEnum<String> {
+enum TriggerKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueScheduleBased("ScheduleBased");
 
-  const TriggerKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TriggerKind fromValue(String value) {
-    for (final item in TriggerKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TriggerKind value: $value');
-  }
+  static TriggerKind fromValue(String value) => switch (value) {
+    "ScheduleBased" => .valueScheduleBased,
+    _ => throw ArgumentError('Unknown TriggerKind value: $value'),
+  };
 }

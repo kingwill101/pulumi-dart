@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource {
+class const RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
   /// Identifier of the VPC Lattice resource configuration, specified as a resource configuration ID or ARN.
-  final pulumi.Input<String?>? resourceConfigurationIdentifier;
-
-  /// Creates a new [RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource].
-  /// [resourceConfigurationIdentifier] Identifier of the VPC Lattice resource configuration, specified as a resource configuration ID or ARN.
-  const RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
-    this.resourceConfigurationIdentifier,
-  });
-
+  final pulumi.Input<String?>? resourceConfigurationIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceConfigurationIdentifier': ?resourceConfigurationIdentifier,
     };
   }
 
-  factory RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource.fromMap(Map<String, dynamic> map) {
-    return RegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource(
-      resourceConfigurationIdentifier: (() { final guardedValue = map['resourceConfigurationIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceConfigurationIdentifier: pulumi.decodeOptionalInput(
+        map['resourceConfigurationIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

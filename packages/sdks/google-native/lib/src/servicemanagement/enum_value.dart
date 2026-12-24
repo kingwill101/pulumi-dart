@@ -1,40 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'option.dart';
 
 /// Enum value definition.
-class EnumValue {
+class const EnumValue({
   /// Enum value name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Enum value number.
-  final pulumi.Input<int?>? number;
+  final pulumi.Input<int?>? number,
+
   /// Protocol buffer options.
-  final pulumi.Input<List<Option>?>? options;
-
-  /// Creates a new [EnumValue].
-  /// [name] Enum value name.
-  /// [number] Enum value number.
-  /// [options] Protocol buffer options.
-  const EnumValue({
-    this.name,
-    this.number,
-    this.options,
-  });
-
+  final pulumi.Input<List<Option>?>? options,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
       'number': ?number,
-      'options': ?pulumi.Input.mapOptionalInputValue<List<Option>, List<Map<String, dynamic>>>(options, (value) => pulumi.Input.encodeList<Option, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'options':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Option>,
+            List<Map<String, dynamic>>
+          >(
+            options,
+            (value) => pulumi.Input.encodeList<Option, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory EnumValue.fromMap(Map<String, dynamic> map) {
-    return EnumValue(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      number: (() { final guardedValue = map['number']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      options: (() { final guardedValue = map['options']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Option>(guardedValue, (value) => Option.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      number: pulumi.decodeOptionalInput(map['number'], pulumi.decodeInt),
+      options: pulumi.decodeOptionalInput(
+        map['options'],
+        (value) => pulumi.decodeObjectList(value, Option.fromMap),
+      ),
     );
   }
 }

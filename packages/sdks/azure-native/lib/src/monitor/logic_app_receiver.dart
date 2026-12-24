@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class LogicAppReceiver {
   /// The callback url where http request sent to.
   final pulumi.Input<String> callbackUrl;
+
   /// The principal id of the managed identity. The value can be "None", "SystemAssigned"
   final pulumi.Input<String?>? managedIdentity;
+
   /// The name of the logic app receiver. Names must be unique across all receivers within an action group.
   final pulumi.Input<String> name;
+
   /// The azure resource id of the logic app receiver.
   final pulumi.Input<String> resourceId;
+
   /// Indicates whether to use common alert schema.
   final pulumi.Input<bool?>? useCommonAlertSchema;
 
@@ -21,13 +25,14 @@ class LogicAppReceiver {
   /// [name] The name of the logic app receiver. Names must be unique across all receivers within an action group.
   /// [resourceId] The azure resource id of the logic app receiver.
   /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  LogicAppReceiver({
+  new({
     required this.callbackUrl,
     this.managedIdentity,
     required this.name,
     required this.resourceId,
     pulumi.Input<bool?>? useCommonAlertSchema,
-  }) : useCommonAlertSchema = useCommonAlertSchema ?? pulumi.Input.fromValue(false);
+  }) : useCommonAlertSchema =
+           useCommonAlertSchema ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -39,13 +44,19 @@ class LogicAppReceiver {
     };
   }
 
-  factory LogicAppReceiver.fromMap(Map<String, dynamic> map) {
-    return LogicAppReceiver(
-      callbackUrl: pulumi.Input.fromValue(map['callbackUrl'] as String),
-      managedIdentity: (() { final guardedValue = map['managedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      useCommonAlertSchema: (() { final guardedValue = map['useCommonAlertSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      callbackUrl: pulumi.decodeInput(map['callbackUrl'], pulumi.decodeString),
+      managedIdentity: pulumi.decodeOptionalInput(
+        map['managedIdentity'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      useCommonAlertSchema: pulumi.decodeOptionalInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

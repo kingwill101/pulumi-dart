@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_control_list_args.dart';
 import 'get_access_control_list_result.dart';
 import 'get_external_network_args.dart';
@@ -78,11 +79,13 @@ pulumi.Output<GetAccessControlListResult> getAccessControlListOutput(
   GetAccessControlListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getAccessControlList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessControlListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getAccessControlList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessControlListResult.fromMap);
 }
 
 /// Implements ExternalNetworks GET method.
@@ -109,11 +112,13 @@ pulumi.Output<GetExternalNetworkResult> getExternalNetworkOutput(
   GetExternalNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getExternalNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getExternalNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalNetworkResult.fromMap);
 }
 
 /// Gets a InternalNetworks.
@@ -140,11 +145,13 @@ pulumi.Output<GetInternalNetworkResult> getInternalNetworkOutput(
   GetInternalNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getInternalNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInternalNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getInternalNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInternalNetworkResult.fromMap);
 }
 
 /// Implements Gateway GET method.
@@ -171,11 +178,13 @@ pulumi.Output<GetInternetGatewayResult> getInternetGatewayOutput(
   GetInternetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getInternetGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInternetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getInternetGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInternetGatewayResult.fromMap);
 }
 
 /// Gets an Internet Gateway Rule resource.
@@ -202,11 +211,13 @@ pulumi.Output<GetInternetGatewayRuleResult> getInternetGatewayRuleOutput(
   GetInternetGatewayRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getInternetGatewayRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInternetGatewayRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getInternetGatewayRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInternetGatewayRuleResult.fromMap);
 }
 
 /// Implements an IP Community GET method.
@@ -233,11 +244,13 @@ pulumi.Output<GetIpCommunityResult> getIpCommunityOutput(
   GetIpCommunityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getIpCommunity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpCommunityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getIpCommunity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpCommunityResult.fromMap);
 }
 
 /// Implements IP Extended Community GET method.
@@ -264,11 +277,13 @@ pulumi.Output<GetIpExtendedCommunityResult> getIpExtendedCommunityOutput(
   GetIpExtendedCommunityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getIpExtendedCommunity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpExtendedCommunityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getIpExtendedCommunity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpExtendedCommunityResult.fromMap);
 }
 
 /// Implements IP Prefix GET method.
@@ -295,11 +310,13 @@ pulumi.Output<GetIpPrefixResult> getIpPrefixOutput(
   GetIpPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getIpPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getIpPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpPrefixResult.fromMap);
 }
 
 /// Implements L2 Isolation Domain GET method.
@@ -326,11 +343,13 @@ pulumi.Output<GetL2IsolationDomainResult> getL2IsolationDomainOutput(
   GetL2IsolationDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getL2IsolationDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetL2IsolationDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getL2IsolationDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetL2IsolationDomainResult.fromMap);
 }
 
 /// Retrieves details of this L3 Isolation Domain.
@@ -357,11 +376,13 @@ pulumi.Output<GetL3IsolationDomainResult> getL3IsolationDomainOutput(
   GetL3IsolationDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getL3IsolationDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetL3IsolationDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getL3IsolationDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetL3IsolationDomainResult.fromMap);
 }
 
 /// Gets the Neighbor Group.
@@ -388,11 +409,13 @@ pulumi.Output<GetNeighborGroupResult> getNeighborGroupOutput(
   GetNeighborGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNeighborGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNeighborGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNeighborGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNeighborGroupResult.fromMap);
 }
 
 /// Gets a Network Bootstrap Device resource details.
@@ -417,11 +440,13 @@ pulumi.Output<GetNetworkBootstrapDeviceResult> getNetworkBootstrapDeviceOutput(
   GetNetworkBootstrapDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkBootstrapDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkBootstrapDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkBootstrapDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkBootstrapDeviceResult.fromMap);
 }
 
 /// Get the Network Bootstrap Interface resource details.
@@ -442,15 +467,18 @@ Future<GetNetworkBootstrapInterfaceResult> getNetworkBootstrapInterface(
   return GetNetworkBootstrapInterfaceResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkBootstrapInterfaceResult> getNetworkBootstrapInterfaceOutput(
+pulumi.Output<GetNetworkBootstrapInterfaceResult>
+getNetworkBootstrapInterfaceOutput(
   GetNetworkBootstrapInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkBootstrapInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkBootstrapInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkBootstrapInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkBootstrapInterfaceResult.fromMap);
 }
 
 /// Gets the Network Device resource details.
@@ -477,11 +505,13 @@ pulumi.Output<GetNetworkDeviceResult> getNetworkDeviceOutput(
   GetNetworkDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkDeviceResult.fromMap);
 }
 
 /// Get the running status of the Network Device.
@@ -506,11 +536,13 @@ pulumi.Output<GetNetworkDeviceStatusResult> getNetworkDeviceStatusOutput(
   GetNetworkDeviceStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkDeviceStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkDeviceStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkDeviceStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkDeviceStatusResult.fromMap);
 }
 
 /// Get Network Fabric resource details.
@@ -537,11 +569,13 @@ pulumi.Output<GetNetworkFabricResult> getNetworkFabricOutput(
   GetNetworkFabricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkFabric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFabricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkFabric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFabricResult.fromMap);
 }
 
 /// Shows the provisioning status of Network Fabric Controller.
@@ -564,15 +598,18 @@ Future<GetNetworkFabricControllerResult> getNetworkFabricController(
   return GetNetworkFabricControllerResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFabricControllerResult> getNetworkFabricControllerOutput(
+pulumi.Output<GetNetworkFabricControllerResult>
+getNetworkFabricControllerOutput(
   GetNetworkFabricControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkFabricController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFabricControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkFabricController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFabricControllerResult.fromMap);
 }
 
 /// Gets Topology of the underlying resources in the given Network Fabric instance.
@@ -599,11 +636,13 @@ pulumi.Output<GetNetworkFabricTopologyResult> getNetworkFabricTopologyOutput(
   GetNetworkFabricTopologyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkFabricTopology',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFabricTopologyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkFabricTopology',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFabricTopologyResult.fromMap);
 }
 
 /// Get the Network Interface resource details.
@@ -630,11 +669,13 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
   GetNetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceResult.fromMap);
 }
 
 /// Get the running status of the Network Interface.
@@ -659,11 +700,13 @@ pulumi.Output<GetNetworkInterfaceStatusResult> getNetworkInterfaceStatusOutput(
   GetNetworkInterfaceStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkInterfaceStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkInterfaceStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceStatusResult.fromMap);
 }
 
 /// Implements NetworkMonitor GET method.
@@ -690,11 +733,13 @@ pulumi.Output<GetNetworkMonitorResult> getNetworkMonitorOutput(
   GetNetworkMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkMonitorResult.fromMap);
 }
 
 /// Retrieves details of this Network Packet Broker.
@@ -721,11 +766,13 @@ pulumi.Output<GetNetworkPacketBrokerResult> getNetworkPacketBrokerOutput(
   GetNetworkPacketBrokerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkPacketBroker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkPacketBrokerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkPacketBroker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkPacketBrokerResult.fromMap);
 }
 
 /// Get Network Rack resource details.
@@ -752,11 +799,13 @@ pulumi.Output<GetNetworkRackResult> getNetworkRackOutput(
   GetNetworkRackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkRack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkRackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkRack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkRackResult.fromMap);
 }
 
 /// Retrieves details of this Network Tap.
@@ -783,11 +832,13 @@ pulumi.Output<GetNetworkTapResult> getNetworkTapOutput(
   GetNetworkTapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkTap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkTapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkTap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkTapResult.fromMap);
 }
 
 /// Get Network Tap Rule resource details.
@@ -814,11 +865,13 @@ pulumi.Output<GetNetworkTapRuleResult> getNetworkTapRuleOutput(
   GetNetworkTapRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkTapRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkTapRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkTapRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkTapRuleResult.fromMap);
 }
 
 /// Implements NetworkToNetworkInterconnects GET method.
@@ -841,15 +894,18 @@ Future<GetNetworkToNetworkInterconnectResult> getNetworkToNetworkInterconnect(
   return GetNetworkToNetworkInterconnectResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkToNetworkInterconnectResult> getNetworkToNetworkInterconnectOutput(
+pulumi.Output<GetNetworkToNetworkInterconnectResult>
+getNetworkToNetworkInterconnectOutput(
   GetNetworkToNetworkInterconnectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getNetworkToNetworkInterconnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkToNetworkInterconnectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getNetworkToNetworkInterconnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkToNetworkInterconnectResult.fromMap);
 }
 
 /// Implements Route Policy GET method.
@@ -876,9 +932,11 @@ pulumi.Output<GetRoutePolicyResult> getRoutePolicyOutput(
   GetRoutePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetworkfabric:getRoutePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetworkfabric:getRoutePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutePolicyResult.fromMap);
 }

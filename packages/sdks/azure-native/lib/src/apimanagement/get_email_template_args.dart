@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEmailTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_email_template_args_doc}
-class GetEmailTemplateArgs {
+class const GetEmailTemplateArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Email Template Name Identifier.
-  final pulumi.Input<String> templateName;
-
-  /// Creates a new [GetEmailTemplateArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [templateName] Email Template Name Identifier.
-  const GetEmailTemplateArgs({
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.templateName,
-  });
-
+  required final pulumi.Input<String> templateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetEmailTemplateArgs {
     };
   }
 
-  factory GetEmailTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetEmailTemplateArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      templateName: pulumi.Input.fromValue(map['templateName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      templateName: pulumi.decodeInput(
+        map['templateName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

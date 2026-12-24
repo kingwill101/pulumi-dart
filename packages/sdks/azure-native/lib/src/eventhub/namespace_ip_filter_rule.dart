@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_ip_filter_rule_args.dart';
 
 /// Single item in a List or Get IpFilterRules operation
@@ -173,14 +174,19 @@ import 'namespace_ip_filter_rule_args.dart';
 class NamespaceIpFilterRule extends pulumi.CustomResource {
   /// The IP Filter Action
   late final pulumi.Output<String?> action;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// IP Filter name
   late final pulumi.Output<String?> filterName;
+
   /// IP Mask
   late final pulumi.Output<String?> ipMask;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -193,11 +199,11 @@ class NamespaceIpFilterRule extends pulumi.CustomResource {
     NamespaceIpFilterRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:eventhub:NamespaceIpFilterRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:eventhub:NamespaceIpFilterRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String?>('action');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     filterName = registerOutput<String?>('filterName');
@@ -219,7 +225,7 @@ class NamespaceIpFilterRule extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     filterName = registerOutput<String?>('filterName');
     ipMask = registerOutput<String?>('ipMask');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

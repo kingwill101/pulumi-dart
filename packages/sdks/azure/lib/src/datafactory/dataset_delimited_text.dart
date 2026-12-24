@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_delimited_text_args.dart';
 import 'dataset_delimited_text_azure_blob_fs_location.dart';
 import 'dataset_delimited_text_azure_blob_storage_location.dart';
@@ -367,48 +368,72 @@ class DatasetDelimitedText extends pulumi.CustomResource {
   ///
   /// The following supported locations for a Delimited Text Dataset (exactly one of them must be set):
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Dataset.
   late final pulumi.Output<List<String>?> annotations;
+
   /// An `azureBlobFsLocation` block as defined below.
-  late final pulumi.Output<DatasetDelimitedTextAzureBlobFsLocation?> azureBlobFsLocation;
+  late final pulumi.Output<DatasetDelimitedTextAzureBlobFsLocation?>
+  azureBlobFsLocation;
+
   /// An `azureBlobStorageLocation` block as defined below.
-  late final pulumi.Output<DatasetDelimitedTextAzureBlobStorageLocation?> azureBlobStorageLocation;
+  late final pulumi.Output<DatasetDelimitedTextAzureBlobStorageLocation?>
+  azureBlobStorageLocation;
+
   /// The column delimiter. Defaults to `,`.
   late final pulumi.Output<String?> columnDelimiter;
+
   /// The compression codec used to read/write text files. Valid values are `None`, `bzip2`, `gzip`, `deflate`, `ZipDeflate`, `TarGzip`, `Tar`, `snappy` and `lz4`. Please note these values are case sensitive.
   late final pulumi.Output<String?> compressionCodec;
+
   /// The compression ratio for the Data Factory Dataset. Valid values are `Fastest` or `Optimal`. Please note these values are case sensitive.
   late final pulumi.Output<String?> compressionLevel;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Dataset.
   late final pulumi.Output<String?> description;
+
   /// The encoding format for the file.
   late final pulumi.Output<String?> encoding;
+
   /// The escape character. Defaults to `\`.
   late final pulumi.Output<String?> escapeCharacter;
+
   /// When used as input, treat the first row of data as headers. When used as output, write the headers into the output as the first row of data. Defaults to `false`.
   late final pulumi.Output<bool?> firstRowAsHeader;
+
   /// The folder that this Dataset is in. If not specified, the Dataset will appear at the root level.
   late final pulumi.Output<String?> folder;
+
   /// A `httpServerLocation` block as defined below.
   ///
   /// The following supported arguments are specific to Delimited Text Dataset:
-  late final pulumi.Output<DatasetDelimitedTextHttpServerLocation?> httpServerLocation;
+  late final pulumi.Output<DatasetDelimitedTextHttpServerLocation?>
+  httpServerLocation;
+
   /// The Data Factory Linked Service name in which to associate the Dataset with.
   late final pulumi.Output<String> linkedServiceName;
+
   /// Specifies the name of the Data Factory Dataset. Changing this forces a new resource to be created. Must be globally unique. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// The null value string. Defaults to `""`.
   late final pulumi.Output<String?> nullValue;
+
   /// A map of parameters to associate with the Data Factory Dataset.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The quote character. Defaults to `"`.
   late final pulumi.Output<String?> quoteCharacter;
+
   /// The row delimiter. Defaults to any of the following values on read: `\r\n`, `\r`, `\n`, and `\n` or `\r\n` on write by mapping data flow and Copy activity respectively.
   late final pulumi.Output<String?> rowDelimiter;
+
   /// A `schemaColumn` block as defined below.
-  late final pulumi.Output<List<DatasetDelimitedTextSchemaColumn>?> schemaColumns;
+  late final pulumi.Output<List<DatasetDelimitedTextSchemaColumn>?>
+  schemaColumns;
 
   /// Creates a new [DatasetDelimitedText].
   /// [name] The Pulumi resource name.
@@ -419,15 +444,41 @@ class DatasetDelimitedText extends pulumi.CustomResource {
     DatasetDelimitedTextArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetDelimitedText:DatasetDelimitedText',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobFsLocation = registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>('azureBlobFsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobFsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azureBlobStorageLocation = registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/datasetDelimitedText:DatasetDelimitedText',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobFsLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>(
+          'azureBlobFsLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobFsLocation.fromMap,
+          ),
+        );
+    azureBlobStorageLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobStorageLocation.fromMap,
+          ),
+        );
     columnDelimiter = registerOutput<String?>('columnDelimiter');
     compressionCodec = registerOutput<String?>('compressionCodec');
     compressionLevel = registerOutput<String?>('compressionLevel');
@@ -437,14 +488,36 @@ class DatasetDelimitedText extends pulumi.CustomResource {
     escapeCharacter = registerOutput<String?>('escapeCharacter');
     firstRowAsHeader = registerOutput<bool?>('firstRowAsHeader');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetDelimitedTextHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation =
+        registerOutput<DatasetDelimitedTextHttpServerLocation?>(
+          'httpServerLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextHttpServerLocation.fromMap,
+          ),
+        );
     linkedServiceName = registerOutput<String>('linkedServiceName');
     this.name = registerOutput<String>('name');
     nullValue = registerOutput<String?>('nullValue');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     quoteCharacter = registerOutput<String?>('quoteCharacter');
     rowDelimiter = registerOutput<String?>('rowDelimiter');
-    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetDelimitedTextSchemaColumn>(guardedValue, (value) => DatasetDelimitedTextSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetDelimitedTextSchemaColumn.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [DatasetDelimitedText] resource's state with the given [name] and [id].
@@ -466,15 +539,41 @@ class DatasetDelimitedText extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetDelimitedText:DatasetDelimitedText',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobFsLocation = registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>('azureBlobFsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobFsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azureBlobStorageLocation = registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/datasetDelimitedText:DatasetDelimitedText',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobFsLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>(
+          'azureBlobFsLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobFsLocation.fromMap,
+          ),
+        );
+    azureBlobStorageLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobStorageLocation.fromMap,
+          ),
+        );
     columnDelimiter = registerOutput<String?>('columnDelimiter');
     compressionCodec = registerOutput<String?>('compressionCodec');
     compressionLevel = registerOutput<String?>('compressionLevel');
@@ -484,14 +583,36 @@ class DatasetDelimitedText extends pulumi.CustomResource {
     escapeCharacter = registerOutput<String?>('escapeCharacter');
     firstRowAsHeader = registerOutput<bool?>('firstRowAsHeader');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetDelimitedTextHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation =
+        registerOutput<DatasetDelimitedTextHttpServerLocation?>(
+          'httpServerLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextHttpServerLocation.fromMap,
+          ),
+        );
     linkedServiceName = registerOutput<String>('linkedServiceName');
     this.name = registerOutput<String>('name');
     nullValue = registerOutput<String?>('nullValue');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     quoteCharacter = registerOutput<String?>('quoteCharacter');
     rowDelimiter = registerOutput<String?>('rowDelimiter');
-    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetDelimitedTextSchemaColumn>(guardedValue, (value) => DatasetDelimitedTextSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetDelimitedTextSchemaColumn.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DatasetDelimitedText] resource.
@@ -503,10 +624,36 @@ class DatasetDelimitedText extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobFsLocation = registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>('azureBlobFsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobFsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azureBlobStorageLocation = registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobFsLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobFsLocation?>(
+          'azureBlobFsLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobFsLocation.fromMap,
+          ),
+        );
+    azureBlobStorageLocation =
+        registerOutput<DatasetDelimitedTextAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextAzureBlobStorageLocation.fromMap,
+          ),
+        );
     columnDelimiter = registerOutput<String?>('columnDelimiter');
     compressionCodec = registerOutput<String?>('compressionCodec');
     compressionLevel = registerOutput<String?>('compressionLevel');
@@ -516,13 +663,35 @@ class DatasetDelimitedText extends pulumi.CustomResource {
     escapeCharacter = registerOutput<String?>('escapeCharacter');
     firstRowAsHeader = registerOutput<bool?>('firstRowAsHeader');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetDelimitedTextHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDelimitedTextHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation =
+        registerOutput<DatasetDelimitedTextHttpServerLocation?>(
+          'httpServerLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDelimitedTextHttpServerLocation.fromMap,
+          ),
+        );
     linkedServiceName = registerOutput<String>('linkedServiceName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nullValue = registerOutput<String?>('nullValue');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     quoteCharacter = registerOutput<String?>('quoteCharacter');
     rowDelimiter = registerOutput<String?>('rowDelimiter');
-    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetDelimitedTextSchemaColumn>(guardedValue, (value) => DatasetDelimitedTextSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetDelimitedTextSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetDelimitedTextSchemaColumn.fromMap,
+        ),
+      ),
+    );
   }
 }

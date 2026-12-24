@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstanceSettingSqlServerAuditConfig {
+class const GetDatabaseInstanceSettingSqlServerAuditConfig({
   /// The name of the destination bucket (e.g., gs://mybucket).
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// How long to keep generated audit files. A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s"..
-  final pulumi.Input<String> retentionInterval;
+  required final pulumi.Input<String> retentionInterval,
+
   /// How often to upload generated audit files. A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s".
-  final pulumi.Input<String> uploadInterval;
-
-  /// Creates a new [GetDatabaseInstanceSettingSqlServerAuditConfig].
-  /// [bucket] The name of the destination bucket (e.g., gs://mybucket).
-  /// [retentionInterval] How long to keep generated audit files. A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s"..
-  /// [uploadInterval] How often to upload generated audit files. A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s".
-  const GetDatabaseInstanceSettingSqlServerAuditConfig({
-    required this.bucket,
-    required this.retentionInterval,
-    required this.uploadInterval,
-  });
-
+  required final pulumi.Input<String> uploadInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,17 @@ class GetDatabaseInstanceSettingSqlServerAuditConfig {
     };
   }
 
-  factory GetDatabaseInstanceSettingSqlServerAuditConfig.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceSettingSqlServerAuditConfig(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      retentionInterval: pulumi.Input.fromValue(map['retentionInterval'] as String),
-      uploadInterval: pulumi.Input.fromValue(map['uploadInterval'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      retentionInterval: pulumi.decodeInput(
+        map['retentionInterval'],
+        pulumi.decodeString,
+      ),
+      uploadInterval: pulumi.decodeInput(
+        map['uploadInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

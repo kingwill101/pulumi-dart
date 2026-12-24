@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceDynamodbConfigDeltaSyncConfig {
+class const DataSourceDynamodbConfigDeltaSyncConfig({
   /// Number of minutes that an Item is stored in the data source.
-  final pulumi.Input<int?>? baseTableTtl;
+  final pulumi.Input<int?>? baseTableTtl,
+
   /// Table name.
-  final pulumi.Input<String> deltaSyncTableName;
+  required final pulumi.Input<String> deltaSyncTableName,
+
   /// Number of minutes that a Delta Sync log entry is stored in the Delta Sync table.
-  final pulumi.Input<int?>? deltaSyncTableTtl;
-
-  /// Creates a new [DataSourceDynamodbConfigDeltaSyncConfig].
-  /// [baseTableTtl] Number of minutes that an Item is stored in the data source.
-  /// [deltaSyncTableName] Table name.
-  /// [deltaSyncTableTtl] Number of minutes that a Delta Sync log entry is stored in the Delta Sync table.
-  const DataSourceDynamodbConfigDeltaSyncConfig({
-    this.baseTableTtl,
-    required this.deltaSyncTableName,
-    this.deltaSyncTableTtl,
-  });
-
+  final pulumi.Input<int?>? deltaSyncTableTtl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baseTableTtl': ?baseTableTtl,
@@ -28,11 +20,20 @@ class DataSourceDynamodbConfigDeltaSyncConfig {
     };
   }
 
-  factory DataSourceDynamodbConfigDeltaSyncConfig.fromMap(Map<String, dynamic> map) {
-    return DataSourceDynamodbConfigDeltaSyncConfig(
-      baseTableTtl: (() { final guardedValue = map['baseTableTtl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      deltaSyncTableName: pulumi.Input.fromValue(map['deltaSyncTableName'] as String),
-      deltaSyncTableTtl: (() { final guardedValue = map['deltaSyncTableTtl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baseTableTtl: pulumi.decodeOptionalInput(
+        map['baseTableTtl'],
+        pulumi.decodeInt,
+      ),
+      deltaSyncTableName: pulumi.decodeInput(
+        map['deltaSyncTableName'],
+        pulumi.decodeString,
+      ),
+      deltaSyncTableTtl: pulumi.decodeOptionalInput(
+        map['deltaSyncTableTtl'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subnet configuration for segment
-class WorkloadNetworkSegmentSubnetResponse {
+class const WorkloadNetworkSegmentSubnetResponse({
   /// DHCP Range assigned for subnet.
-  final pulumi.Input<List<String>?>? dhcpRanges;
+  final pulumi.Input<List<String>?>? dhcpRanges,
+
   /// Gateway address.
-  final pulumi.Input<String?>? gatewayAddress;
-
-  /// Creates a new [WorkloadNetworkSegmentSubnetResponse].
-  /// [dhcpRanges] DHCP Range assigned for subnet.
-  /// [gatewayAddress] Gateway address.
-  const WorkloadNetworkSegmentSubnetResponse({
-    this.dhcpRanges,
-    this.gatewayAddress,
-  });
-
+  final pulumi.Input<String?>? gatewayAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhcpRanges': ?dhcpRanges,
@@ -24,10 +17,16 @@ class WorkloadNetworkSegmentSubnetResponse {
     };
   }
 
-  factory WorkloadNetworkSegmentSubnetResponse.fromMap(Map<String, dynamic> map) {
-    return WorkloadNetworkSegmentSubnetResponse(
-      dhcpRanges: (() { final guardedValue = map['dhcpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      gatewayAddress: (() { final guardedValue = map['gatewayAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dhcpRanges: pulumi.decodeOptionalInput(
+        map['dhcpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      gatewayAddress: pulumi.decodeOptionalInput(
+        map['gatewayAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

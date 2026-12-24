@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'query_logging_configuration_args.dart';
 import 'query_logging_configuration_destination.dart';
 import 'query_logging_configuration_state.dart';
@@ -241,10 +242,13 @@ import 'query_logging_configuration_timeouts.dart';
 /// ```
 class QueryLoggingConfiguration extends pulumi.CustomResource {
   /// Configuration block for the logging destinations. See `destination` Block.
-  late final pulumi.Output<List<QueryLoggingConfigurationDestination>> destinations;
+  late final pulumi.Output<List<QueryLoggingConfigurationDestination>>
+  destinations;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<QueryLoggingConfigurationTimeouts?> timeouts;
+
   /// ID of the AMP workspace for which to configure query logging.
   ///
   /// The following arguments are optional:
@@ -259,14 +263,29 @@ class QueryLoggingConfiguration extends pulumi.CustomResource {
     QueryLoggingConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/queryLoggingConfiguration:QueryLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueryLoggingConfigurationDestination>(guardedValue, (value) => QueryLoggingConfigurationDestination.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:amp/queryLoggingConfiguration:QueryLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          QueryLoggingConfigurationDestination.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QueryLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -289,14 +308,29 @@ class QueryLoggingConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/queryLoggingConfiguration:QueryLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueryLoggingConfigurationDestination>(guardedValue, (value) => QueryLoggingConfigurationDestination.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:amp/queryLoggingConfiguration:QueryLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          QueryLoggingConfigurationDestination.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QueryLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -309,9 +343,24 @@ class QueryLoggingConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueryLoggingConfigurationDestination>(guardedValue, (value) => QueryLoggingConfigurationDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    destinations = registerOutput<List<QueryLoggingConfigurationDestination>>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          QueryLoggingConfigurationDestination.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<QueryLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QueryLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

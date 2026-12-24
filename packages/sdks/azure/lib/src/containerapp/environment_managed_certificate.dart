@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_managed_certificate_args.dart';
 import 'environment_managed_certificate_state.dart';
 
@@ -550,16 +551,21 @@ import 'environment_managed_certificate_state.dart';
 class EnvironmentManagedCertificate extends pulumi.CustomResource {
   /// The Container App Managed Environment ID to configure this Managed Certificate on. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppEnvironmentId;
+
   /// The domain control validation type for the managed certificate. Possible values are `CNAME` and `HTTP`. Defaults to `HTTP`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The supported validation methods depend on the domain. Azure will validate domain ownership based on the specified method. `HTTP` validation requires an HTTP endpoint at the domain, `CNAME` validation requires DNS CNAME record configuration.
   late final pulumi.Output<String?> domainControlValidation;
+
   /// The name of the Container Apps Environment Managed Certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Subject Name of the Certificate. Must be a valid domain name. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subjectName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The validation token for the managed certificate.
   late final pulumi.Output<String> validationToken;
 
@@ -572,16 +578,26 @@ class EnvironmentManagedCertificate extends pulumi.CustomResource {
     EnvironmentManagedCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentManagedCertificate:EnvironmentManagedCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
-    domainControlValidation = registerOutput<String?>('domainControlValidation');
+         'azure:containerapp/environmentManagedCertificate:EnvironmentManagedCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
+    domainControlValidation = registerOutput<String?>(
+      'domainControlValidation',
+    );
     this.name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 
@@ -604,16 +620,26 @@ class EnvironmentManagedCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentManagedCertificate:EnvironmentManagedCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
-    domainControlValidation = registerOutput<String?>('domainControlValidation');
+         'azure:containerapp/environmentManagedCertificate:EnvironmentManagedCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
+    domainControlValidation = registerOutput<String?>(
+      'domainControlValidation',
+    );
     this.name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 
@@ -626,11 +652,21 @@ class EnvironmentManagedCertificate extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
-    domainControlValidation = registerOutput<String?>('domainControlValidation');
-    this.name = registerOutput<String>('name');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
+    domainControlValidation = registerOutput<String?>(
+      'domainControlValidation',
+    );
+    name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 }

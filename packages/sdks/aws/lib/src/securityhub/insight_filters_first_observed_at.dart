@@ -1,39 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insight_filters_first_observed_at_date_range.dart';
 
-class InsightFiltersFirstObservedAt {
+class const InsightFiltersFirstObservedAt({
   /// A configuration block of the date range for the date filter. See dateRange below for more details.
-  final pulumi.Input<InsightFiltersFirstObservedAtDateRange?>? dateRange;
+  final pulumi.Input<InsightFiltersFirstObservedAtDateRange?>? dateRange,
+
   /// An end date for the date filter. Required with `start` if `dateRange` is not specified.
-  final pulumi.Input<String?>? end;
+  final pulumi.Input<String?>? end,
+
   /// A start date for the date filter. Required with `end` if `dateRange` is not specified.
-  final pulumi.Input<String?>? start;
-
-  /// Creates a new [InsightFiltersFirstObservedAt].
-  /// [dateRange] A configuration block of the date range for the date filter. See dateRange below for more details.
-  /// [end] An end date for the date filter. Required with `start` if `dateRange` is not specified.
-  /// [start] A start date for the date filter. Required with `end` if `dateRange` is not specified.
-  const InsightFiltersFirstObservedAt({
-    this.dateRange,
-    this.end,
-    this.start,
-  });
-
+  final pulumi.Input<String?>? start,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dateRange': ?pulumi.Input.mapOptionalInputValue<InsightFiltersFirstObservedAtDateRange, Map<String, dynamic>>(dateRange, (value) => value.toMap()),
+      'dateRange':
+          ?pulumi.Input.mapOptionalInputValue<
+            InsightFiltersFirstObservedAtDateRange,
+            Map<String, dynamic>
+          >(dateRange, (value) => value.toMap()),
       'end': ?end,
       'start': ?start,
     };
   }
 
-  factory InsightFiltersFirstObservedAt.fromMap(Map<String, dynamic> map) {
-    return InsightFiltersFirstObservedAt(
-      dateRange: (() { final guardedValue = map['dateRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InsightFiltersFirstObservedAtDateRange.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dateRange: pulumi.decodeOptionalObjectInput(
+        map['dateRange'],
+        InsightFiltersFirstObservedAtDateRange.fromMap,
+      ),
+      end: pulumi.decodeOptionalInput(map['end'], pulumi.decodeString),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeString),
     );
   }
 }

@@ -9,19 +9,16 @@ class DiagnosticsLogs {
 
   /// Creates a new [DiagnosticsLogs].
   /// [level] The log level. Examples - 'debug', 'info', 'warn', 'error', 'trace'.
-  DiagnosticsLogs({
-    pulumi.Input<String?>? level,
-  }) : level = level ?? pulumi.Input.fromValue('info');
+  new({pulumi.Input<String?>? level})
+    : level = level ?? pulumi.Input.fromValue('info');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'level': ?level,
-    };
+    return <String, dynamic>{'level': ?level};
   }
 
-  factory DiagnosticsLogs.fromMap(Map<String, dynamic> map) {
-    return DiagnosticsLogs(
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
     );
   }
 }

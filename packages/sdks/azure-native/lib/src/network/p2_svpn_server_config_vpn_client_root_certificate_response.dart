@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VPN client root certificate of P2SVpnServerConfiguration.
-class P2SVpnServerConfigVpnClientRootCertificateResponse {
+class const P2SVpnServerConfigVpnClientRootCertificateResponse({
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The provisioning state of the VPN client root certificate resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The certificate public data.
-  final pulumi.Input<String> publicCertData;
-
-  /// Creates a new [P2SVpnServerConfigVpnClientRootCertificateResponse].
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [provisioningState] The provisioning state of the VPN client root certificate resource.
-  /// [publicCertData] The certificate public data.
-  const P2SVpnServerConfigVpnClientRootCertificateResponse({
-    this.etag,
-    this.id,
-    this.name,
-    required this.provisioningState,
-    required this.publicCertData,
-  });
-
+  required final pulumi.Input<String> publicCertData,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -39,13 +29,19 @@ class P2SVpnServerConfigVpnClientRootCertificateResponse {
     };
   }
 
-  factory P2SVpnServerConfigVpnClientRootCertificateResponse.fromMap(Map<String, dynamic> map) {
-    return P2SVpnServerConfigVpnClientRootCertificateResponse(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicCertData: pulumi.Input.fromValue(map['publicCertData'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicCertData: pulumi.decodeInput(
+        map['publicCertData'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

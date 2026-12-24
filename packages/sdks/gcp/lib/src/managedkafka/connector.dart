@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_state.dart';
 import 'connector_task_restart_policy.dart';
@@ -758,10 +759,13 @@ import 'connector_task_restart_policy.dart';
 class Connector extends pulumi.CustomResource {
   /// Connector config as keys/values. The keys of the map are connector property names, for example: `connector.class`, `tasks.max`, `key.converter`.
   late final pulumi.Output<Map<String, String>?> configs;
+
   /// The connect cluster name.
   late final pulumi.Output<String> connectCluster;
+
   /// The ID to use for the connector, which will become the final component of the connector's name. This value is structured like: `my-connector-id`.
   late final pulumi.Output<String> connectorId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -769,15 +773,20 @@ class Connector extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// ID of the location of the Kafka Connect resource. See https://cloud.google.com/managed-kafka/docs/locations for a list of supported locations.
   late final pulumi.Output<String> location;
+
   /// The name of the connector. The `connector` segment is used when connecting directly to the connect cluster. Structured like: `projects/PROJECT_ID/locations/LOCATION/connectClusters/CONNECT_CLUSTER/connectors/CONNECTOR_ID`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The current state of the connect. Possible values: `STATE_UNSPECIFIED`, `UNASSIGNED`, `RUNNING`, `PAUSED`, `FAILED`, `RESTARTING`, and `STOPPED`.
   late final pulumi.Output<String> state;
+
   /// A policy that specifies how to restart the failed connectors/tasks in a Cluster resource. If not set, the failed connectors/tasks won't be restarted.
   /// Structure is documented below.
   late final pulumi.Output<ConnectorTaskRestartPolicy?> taskRestartPolicy;
@@ -791,12 +800,18 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    configs = registerOutput<Map<String, String>?>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:managedkafka/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    configs = registerOutput<Map<String, String>?>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     connectCluster = registerOutput<String>('connectCluster');
     connectorId = registerOutput<String>('connectorId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -804,7 +819,11 @@ class Connector extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>('taskRestartPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorTaskRestartPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>(
+      'taskRestartPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorTaskRestartPolicy.fromMap),
+    );
   }
 
   /// Gets an existing [Connector] resource's state with the given [name] and [id].
@@ -826,12 +845,18 @@ class Connector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configs = registerOutput<Map<String, String>?>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:managedkafka/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configs = registerOutput<Map<String, String>?>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     connectCluster = registerOutput<String>('connectCluster');
     connectorId = registerOutput<String>('connectorId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -839,7 +864,11 @@ class Connector extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
-    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>('taskRestartPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorTaskRestartPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>(
+      'taskRestartPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorTaskRestartPolicy.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Connector] resource.
@@ -851,14 +880,24 @@ class Connector extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configs = registerOutput<Map<String, String>?>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    configs = registerOutput<Map<String, String>?>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     connectCluster = registerOutput<String>('connectCluster');
     connectorId = registerOutput<String>('connectorId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>('taskRestartPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorTaskRestartPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskRestartPolicy = registerOutput<ConnectorTaskRestartPolicy?>(
+      'taskRestartPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorTaskRestartPolicy.fromMap),
+    );
   }
 }

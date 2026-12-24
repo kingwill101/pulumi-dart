@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_monitor_group_args.dart';
 import 'load_balancer_monitor_group_member.dart';
 import 'load_balancer_monitor_group_state.dart';
@@ -178,12 +179,16 @@ import 'load_balancer_monitor_group_state.dart';
 class LoadBalancerMonitorGroup extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The timestamp of when the monitor group was created
   late final pulumi.Output<String> createdOn;
+
   /// A short description of the monitor group
   late final pulumi.Output<String> description;
+
   /// List of monitors in this group
   late final pulumi.Output<List<LoadBalancerMonitorGroupMember>> members;
+
   /// The timestamp of when the monitor group was last updated
   late final pulumi.Output<String> modifiedOn;
 
@@ -196,15 +201,24 @@ class LoadBalancerMonitorGroup extends pulumi.CustomResource {
     LoadBalancerMonitorGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerMonitorGroup:LoadBalancerMonitorGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/loadBalancerMonitorGroup:LoadBalancerMonitorGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
-    members = registerOutput<List<LoadBalancerMonitorGroupMember>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerMonitorGroupMember>(guardedValue, (value) => LoadBalancerMonitorGroupMember.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<LoadBalancerMonitorGroupMember>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerMonitorGroupMember.fromMap,
+        ),
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
   }
 
@@ -227,15 +241,24 @@ class LoadBalancerMonitorGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerMonitorGroup:LoadBalancerMonitorGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/loadBalancerMonitorGroup:LoadBalancerMonitorGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
-    members = registerOutput<List<LoadBalancerMonitorGroupMember>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerMonitorGroupMember>(guardedValue, (value) => LoadBalancerMonitorGroupMember.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<LoadBalancerMonitorGroupMember>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerMonitorGroupMember.fromMap,
+        ),
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
   }
 
@@ -251,7 +274,16 @@ class LoadBalancerMonitorGroup extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
-    members = registerOutput<List<LoadBalancerMonitorGroupMember>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerMonitorGroupMember>(guardedValue, (value) => LoadBalancerMonitorGroupMember.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<LoadBalancerMonitorGroupMember>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerMonitorGroupMember.fromMap,
+        ),
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
   }
 }

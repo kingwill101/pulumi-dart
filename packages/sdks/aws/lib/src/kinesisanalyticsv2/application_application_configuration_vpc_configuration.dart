@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationVpcConfiguration {
+class const ApplicationApplicationConfigurationVpcConfiguration({
   /// Security Group IDs used by the VPC configuration.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// Subnet IDs used by the VPC configuration.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// Identifier of the VPC configuration.
-  final pulumi.Input<String?>? vpcConfigurationId;
+  final pulumi.Input<String?>? vpcConfigurationId,
+
   /// Identifier of the VPC.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [ApplicationApplicationConfigurationVpcConfiguration].
-  /// [securityGroupIds] Security Group IDs used by the VPC configuration.
-  /// [subnetIds] Subnet IDs used by the VPC configuration.
-  /// [vpcConfigurationId] Identifier of the VPC configuration.
-  /// [vpcId] Identifier of the VPC.
-  const ApplicationApplicationConfigurationVpcConfiguration({
-    required this.securityGroupIds,
-    required this.subnetIds,
-    this.vpcConfigurationId,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -33,12 +24,21 @@ class ApplicationApplicationConfigurationVpcConfiguration {
     };
   }
 
-  factory ApplicationApplicationConfigurationVpcConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationVpcConfiguration(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcConfigurationId: (() { final guardedValue = map['vpcConfigurationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcConfigurationId: pulumi.decodeOptionalInput(
+        map['vpcConfigurationId'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

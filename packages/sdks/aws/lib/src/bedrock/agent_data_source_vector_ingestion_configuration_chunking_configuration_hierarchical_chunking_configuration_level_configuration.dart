@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration {
+class const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration({
   /// Maximum number of tokens that a chunk can contain in this layer.
-  final pulumi.Input<int> maxTokens;
-
-  /// Creates a new [AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration].
-  /// [maxTokens] Maximum number of tokens that a chunk can contain in this layer.
-  const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration({
-    required this.maxTokens,
-  });
-
+  required final pulumi.Input<int> maxTokens,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxTokens': maxTokens,
-    };
+    return <String, dynamic>{'maxTokens': maxTokens};
   }
 
-  factory AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceVectorIngestionConfigurationChunkingConfigurationHierarchicalChunkingConfigurationLevelConfiguration(
-      maxTokens: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxTokens'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxTokens: pulumi.decodeInput(map['maxTokens'], pulumi.decodeInt),
     );
   }
 }

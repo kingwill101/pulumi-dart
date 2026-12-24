@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getService.
-class GetServiceResult {
+class const GetServiceResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
+  final String? id,
+  final String? region,
+
   /// Code of the service.
-  final String? serviceCode;
-  final String? serviceName;
-
-  /// Creates a new [GetServiceResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [serviceCode] Code of the service.
-  /// [serviceName] Optional.
-  const GetServiceResult({
-    this.id,
-    this.region,
-    this.serviceCode,
-    this.serviceName,
-  });
-
+  final String? serviceCode,
+  final String? serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -31,12 +21,18 @@ class GetServiceResult {
     };
   }
 
-  factory GetServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetServiceResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceCode: (() { final guardedValue = map['serviceCode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      serviceCode: pulumi.decodeOptional(
+        map['serviceCode'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeOptional(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

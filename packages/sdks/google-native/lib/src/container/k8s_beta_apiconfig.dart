@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// K8sBetaAPIConfig , configuration for beta APIs
-class K8sBetaAPIConfig {
+class const K8sBetaAPIConfig({
   /// Enabled k8s beta APIs.
-  final pulumi.Input<List<String>?>? enabledApis;
-
-  /// Creates a new [K8sBetaAPIConfig].
-  /// [enabledApis] Enabled k8s beta APIs.
-  const K8sBetaAPIConfig({
-    this.enabledApis,
-  });
-
+  final pulumi.Input<List<String>?>? enabledApis,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledApis': ?enabledApis,
-    };
+    return <String, dynamic>{'enabledApis': ?enabledApis};
   }
 
-  factory K8sBetaAPIConfig.fromMap(Map<String, dynamic> map) {
-    return K8sBetaAPIConfig(
-      enabledApis: (() { final guardedValue = map['enabledApis']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledApis: pulumi.decodeOptionalInput(
+        map['enabledApis'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes where the config file that kicked off the build came from. This is effectively a pointer to the source where buildConfig came from.
-class GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse {
-  final pulumi.Input<Map<String, String>> digest;
-  final pulumi.Input<String> entryPoint;
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse].
-  /// [digest] Required.
-  /// [entryPoint] Required.
-  /// [uri] Required.
-  const GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse({
-    required this.digest,
-    required this.entryPoint,
-    required this.uri,
-  });
-
+class const GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse({
+  required final pulumi.Input<Map<String, String>> digest,
+  required final pulumi.Input<String> entryPoint,
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': digest,
@@ -26,11 +16,14 @@ class GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse {
     };
   }
 
-  factory GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse.fromMap(Map<String, dynamic> map) {
-    return GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSourceResponse(
-      digest: pulumi.Input.fromValue((map['digest'] as Map).cast<String, String>()),
-      entryPoint: pulumi.Input.fromValue(map['entryPoint'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeInput(
+        map['digest'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      entryPoint: pulumi.decodeInput(map['entryPoint'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

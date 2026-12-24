@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AttachmentRoutingPolicyLabel resources.
-class AttachmentRoutingPolicyLabelState {
+class const AttachmentRoutingPolicyLabelState({
   /// ID of the attachment to apply the routing policy label to.
-  final pulumi.Input<String?>? attachmentId;
+  final pulumi.Input<String?>? attachmentId,
+
   /// ID of the core network containing the attachment.
-  final pulumi.Input<String?>? coreNetworkId;
+  final pulumi.Input<String?>? coreNetworkId,
+
   /// Routing policy label to apply to the attachment.
-  final pulumi.Input<String?>? routingPolicyLabel;
-
-  /// Creates a new [AttachmentRoutingPolicyLabelState].
-  /// [attachmentId] ID of the attachment to apply the routing policy label to.
-  /// [coreNetworkId] ID of the core network containing the attachment.
-  /// [routingPolicyLabel] Routing policy label to apply to the attachment.
-  const AttachmentRoutingPolicyLabelState({
-    this.attachmentId,
-    this.coreNetworkId,
-    this.routingPolicyLabel,
-  });
-
+  final pulumi.Input<String?>? routingPolicyLabel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachmentId': ?attachmentId,
@@ -29,11 +21,20 @@ class AttachmentRoutingPolicyLabelState {
     };
   }
 
-  factory AttachmentRoutingPolicyLabelState.fromMap(Map<String, dynamic> map) {
-    return AttachmentRoutingPolicyLabelState(
-      attachmentId: (() { final guardedValue = map['attachmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coreNetworkId: (() { final guardedValue = map['coreNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingPolicyLabel: (() { final guardedValue = map['routingPolicyLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentId: pulumi.decodeOptionalInput(
+        map['attachmentId'],
+        pulumi.decodeString,
+      ),
+      coreNetworkId: pulumi.decodeOptionalInput(
+        map['coreNetworkId'],
+        pulumi.decodeString,
+      ),
+      routingPolicyLabel: pulumi.decodeOptionalInput(
+        map['routingPolicyLabel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

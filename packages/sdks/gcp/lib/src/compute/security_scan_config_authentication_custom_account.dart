@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityScanConfigAuthenticationCustomAccount {
+class const SecurityScanConfigAuthenticationCustomAccount({
   /// The login form URL of the website.
-  final pulumi.Input<String> loginUrl;
+  required final pulumi.Input<String> loginUrl,
+
   /// The password of the custom account. The credential is stored encrypted
   /// in GCP.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The user name of the custom account.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [SecurityScanConfigAuthenticationCustomAccount].
-  /// [loginUrl] The login form URL of the website.
-  /// [password] The password of the custom account. The credential is stored encrypted
-  /// [username] The user name of the custom account.
-  const SecurityScanConfigAuthenticationCustomAccount({
-    required this.loginUrl,
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loginUrl': loginUrl,
@@ -30,11 +22,11 @@ class SecurityScanConfigAuthenticationCustomAccount {
     };
   }
 
-  factory SecurityScanConfigAuthenticationCustomAccount.fromMap(Map<String, dynamic> map) {
-    return SecurityScanConfigAuthenticationCustomAccount(
-      loginUrl: pulumi.Input.fromValue(map['loginUrl'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loginUrl: pulumi.decodeInput(map['loginUrl'], pulumi.decodeString),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

@@ -3,49 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VM-Host placement policy properties
-class VmHostPlacementPolicyPropertiesResponse {
+class const VmHostPlacementPolicyPropertiesResponse({
   /// vm-host placement policy affinity strength (should/must)
-  final pulumi.Input<String?>? affinityStrength;
+  final pulumi.Input<String?>? affinityStrength,
+
   /// placement policy affinity type
-  final pulumi.Input<String> affinityType;
+  required final pulumi.Input<String> affinityType,
+
   /// placement policy azure hybrid benefit opt-in type
-  final pulumi.Input<String?>? azureHybridBenefitType;
+  final pulumi.Input<String?>? azureHybridBenefitType,
+
   /// Display name of the placement policy
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Host members list
-  final pulumi.Input<List<String>> hostMembers;
+  required final pulumi.Input<List<String>> hostMembers,
+
   /// The provisioning state
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Whether the placement policy is enabled or disabled
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Placement Policy type
   /// Expected value is 'VmHost'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Virtual machine members list
-  final pulumi.Input<List<String>> vmMembers;
-
-  /// Creates a new [VmHostPlacementPolicyPropertiesResponse].
-  /// [affinityStrength] vm-host placement policy affinity strength (should/must)
-  /// [affinityType] placement policy affinity type
-  /// [azureHybridBenefitType] placement policy azure hybrid benefit opt-in type
-  /// [displayName] Display name of the placement policy
-  /// [hostMembers] Host members list
-  /// [provisioningState] The provisioning state
-  /// [state] Whether the placement policy is enabled or disabled
-  /// [type] Placement Policy type
-  /// [vmMembers] Virtual machine members list
-  const VmHostPlacementPolicyPropertiesResponse({
-    this.affinityStrength,
-    required this.affinityType,
-    this.azureHybridBenefitType,
-    this.displayName,
-    required this.hostMembers,
-    required this.provisioningState,
-    this.state,
-    required this.type,
-    required this.vmMembers,
-  });
-
+  required final pulumi.Input<List<String>> vmMembers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affinityStrength': ?affinityStrength,
@@ -60,17 +46,38 @@ class VmHostPlacementPolicyPropertiesResponse {
     };
   }
 
-  factory VmHostPlacementPolicyPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VmHostPlacementPolicyPropertiesResponse(
-      affinityStrength: (() { final guardedValue = map['affinityStrength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      affinityType: pulumi.Input.fromValue(map['affinityType'] as String),
-      azureHybridBenefitType: (() { final guardedValue = map['azureHybridBenefitType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostMembers: pulumi.Input.fromValue((map['hostMembers'] as List).cast<String>()),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      vmMembers: pulumi.Input.fromValue((map['vmMembers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinityStrength: pulumi.decodeOptionalInput(
+        map['affinityStrength'],
+        pulumi.decodeString,
+      ),
+      affinityType: pulumi.decodeInput(
+        map['affinityType'],
+        pulumi.decodeString,
+      ),
+      azureHybridBenefitType: pulumi.decodeOptionalInput(
+        map['azureHybridBenefitType'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      hostMembers: pulumi.decodeInput(
+        map['hostMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      vmMembers: pulumi.decodeInput(
+        map['vmMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

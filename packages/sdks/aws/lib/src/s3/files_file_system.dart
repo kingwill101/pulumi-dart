@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'files_file_system_args.dart';
 import 'files_file_system_state.dart';
 import 'files_file_system_timeouts.dart';
@@ -140,32 +141,45 @@ import 'files_file_system_timeouts.dart';
 class FilesFileSystem extends pulumi.CustomResource {
   /// Set to `true` to acknowledge and accept any warnings related to the bucket configuration. If not specified, the operation may fail when such warnings are present. For example, warnings may be raised when creating a file system scoped to a prefix containing a large number of objects (approximately 12 million objects). See [the AWS documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization.html#s3-files-sync-rename-move) for more details.
   late final pulumi.Output<bool?> acceptBucketWarning;
+
   /// ARN of the file system.
   late final pulumi.Output<String> arn;
+
   /// S3 bucket ARN. Changing this value forces replacement.
   late final pulumi.Output<String> bucket;
+
   /// Creation time.
   late final pulumi.Output<String> creationTime;
+
   /// KMS key ID for encryption. Changing this value forces replacement.
   late final pulumi.Output<String> kmsKeyId;
+
   /// File system name.
   late final pulumi.Output<String> name;
+
   /// AWS account ID of the owner.
   late final pulumi.Output<String> ownerId;
+
   /// S3 bucket prefix. Changing this value forces replacement.
   late final pulumi.Output<String?> prefix;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM role ARN for S3 access. Changing this value forces replacement.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// File system status.
   late final pulumi.Output<String> status;
+
   /// Status message.
   late final pulumi.Output<String> statusMessage;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<FilesFileSystemTimeouts?> timeouts;
@@ -179,11 +193,11 @@ class FilesFileSystem extends pulumi.CustomResource {
     FilesFileSystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesFileSystem:FilesFileSystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/filesFileSystem:FilesFileSystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceptBucketWarning = registerOutput<bool?>('acceptBucketWarning');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
@@ -196,9 +210,25 @@ class FilesFileSystem extends pulumi.CustomResource {
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<FilesFileSystemTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesFileSystemTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<FilesFileSystemTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesFileSystemTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [FilesFileSystem] resource's state with the given [name] and [id].
@@ -220,11 +250,11 @@ class FilesFileSystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesFileSystem:FilesFileSystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/filesFileSystem:FilesFileSystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptBucketWarning = registerOutput<bool?>('acceptBucketWarning');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
@@ -237,9 +267,25 @@ class FilesFileSystem extends pulumi.CustomResource {
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<FilesFileSystemTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesFileSystemTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<FilesFileSystemTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesFileSystemTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [FilesFileSystem] resource.
@@ -256,15 +302,31 @@ class FilesFileSystem extends pulumi.CustomResource {
     bucket = registerOutput<String>('bucket');
     creationTime = registerOutput<String>('creationTime');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerId = registerOutput<String>('ownerId');
     prefix = registerOutput<String?>('prefix');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<FilesFileSystemTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesFileSystemTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<FilesFileSystemTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesFileSystemTimeouts.fromMap),
+    );
   }
 }

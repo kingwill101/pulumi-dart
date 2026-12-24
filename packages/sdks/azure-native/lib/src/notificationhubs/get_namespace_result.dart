@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_acls_response.dart';
 import 'pns_credentials_response.dart';
 import 'private_endpoint_connection_resource_response.dart';
@@ -11,58 +12,85 @@ import 'system_data_response.dart';
 class GetNamespaceResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Time when the namespace was created.
   final String? createdAt;
+
   /// Gets or sets whether or not the namespace is set as Critical.
   final bool? critical;
+
   /// Deprecated.
   final String? dataCenter;
+
   /// Gets or sets whether or not the namespace is currently enabled.
   final bool? enabled;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Azure Insights Metrics id.
   final String? metricId;
+
   /// The name of the resource
   final String? name;
+
   /// Defines values for NamespaceType.
   final String? namespaceType;
+
   /// A collection of network authorization rules.
   final NetworkAclsResponse? networkAcls;
+
   /// Collection of Notification Hub or Notification Hub Namespace PNS credentials.
   final PnsCredentialsResponse? pnsCredentials;
+
   /// Private Endpoint Connections for namespace
-  final List<PrivateEndpointConnectionResourceResponse>? privateEndpointConnections;
+  final List<PrivateEndpointConnectionResourceResponse>?
+  privateEndpointConnections;
+
   /// Defines values for OperationProvisioningState.
   final String? provisioningState;
+
   /// Type of public network access.
   final String? publicNetworkAccess;
+
   /// Region. The value is always set to the same value as Namespace.Location, so we are deprecating
   /// this property.
   final String? region;
+
   /// Allowed replication region
   final String? replicationRegion;
+
   /// Gets or sets scaleUnit where the namespace gets created
   final String? scaleUnit;
+
   /// Gets or sets endpoint you can use to perform NotificationHub
   /// operations.
   final String? serviceBusEndpoint;
+
   /// The Sku description for a namespace
   final SkuResponse? sku;
+
   /// Namespace status.
   final String? status;
+
   /// Namespace subscription id.
   final String? subscriptionId;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Time when the namespace was updated.
   final String? updatedAt;
+
   /// Namespace SKU name.
   final String? zoneRedundancy;
 
@@ -94,7 +122,7 @@ class GetNamespaceResult {
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [updatedAt] Time when the namespace was updated.
   /// [zoneRedundancy] Namespace SKU name.
-  GetNamespaceResult({
+  new({
     this.azureApiVersion,
     this.createdAt,
     this.critical,
@@ -122,7 +150,8 @@ class GetNamespaceResult {
     this.type,
     this.updatedAt,
     String? zoneRedundancy,
-  }) : publicNetworkAccess = publicNetworkAccess ?? 'Enabled', zoneRedundancy = zoneRedundancy ?? 'Disabled';
+  }) : publicNetworkAccess = publicNetworkAccess ?? 'Enabled',
+       zoneRedundancy = zoneRedundancy ?? 'Disabled';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -138,7 +167,14 @@ class GetNamespaceResult {
       'namespaceType': ?namespaceType,
       'networkAcls': ?networkAcls?.toMap(),
       'pnsCredentials': ?pnsCredentials?.toMap(),
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionResourceResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
       'region': ?region,
@@ -156,35 +192,77 @@ class GetNamespaceResult {
     };
   }
 
-  factory GetNamespaceResult.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      critical: (() { final guardedValue = map['critical']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      dataCenter: (() { final guardedValue = map['dataCenter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      metricId: (() { final guardedValue = map['metricId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      namespaceType: (() { final guardedValue = map['namespaceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkAcls: (() { final guardedValue = map['networkAcls']; if (guardedValue == null) return null; return NetworkAclsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      pnsCredentials: (() { final guardedValue = map['pnsCredentials']; if (guardedValue == null) return null; return PnsCredentialsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResourceResponse>(guardedValue, (value) => PrivateEndpointConnectionResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      replicationRegion: (() { final guardedValue = map['replicationRegion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scaleUnit: (() { final guardedValue = map['scaleUnit']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceBusEndpoint: (() { final guardedValue = map['serviceBusEndpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneRedundancy: (() { final guardedValue = map['zoneRedundancy']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      critical: pulumi.decodeOptional(map['critical'], pulumi.decodeBool),
+      dataCenter: pulumi.decodeOptional(map['dataCenter'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      metricId: pulumi.decodeOptional(map['metricId'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      namespaceType: pulumi.decodeOptional(
+        map['namespaceType'],
+        pulumi.decodeString,
+      ),
+      networkAcls: pulumi.decodeNullableObject(
+        map['networkAcls'],
+        NetworkAclsResponse.fromMap,
+      ),
+      pnsCredentials: pulumi.decodeNullableObject(
+        map['pnsCredentials'],
+        PnsCredentialsResponse.fromMap,
+      ),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionResourceResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      replicationRegion: pulumi.decodeOptional(
+        map['replicationRegion'],
+        pulumi.decodeString,
+      ),
+      scaleUnit: pulumi.decodeOptional(map['scaleUnit'], pulumi.decodeString),
+      serviceBusEndpoint: pulumi.decodeOptional(
+        map['serviceBusEndpoint'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeOptional(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
+      zoneRedundancy: pulumi.decodeOptional(
+        map['zoneRedundancy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

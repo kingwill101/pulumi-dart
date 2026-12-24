@@ -1,52 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_definition_response.dart';
 import 'report_delivery_info_response.dart';
 import 'report_schedule_response.dart';
 
 /// Result data returned by getReportByDepartment.
-class GetReportByDepartmentResult {
+class const GetReportByDepartmentResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Has definition for the report.
-  final ReportDefinitionResponse? definition;
+  final ReportDefinitionResponse? definition,
+
   /// Has delivery information for the report.
-  final ReportDeliveryInfoResponse? deliveryInfo;
+  final ReportDeliveryInfoResponse? deliveryInfo,
+
   /// The format of the report being delivered.
-  final String? format;
+  final String? format,
+
   /// Resource Id.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Has schedule information for the report.
-  final ReportScheduleResponse? schedule;
+  final ReportScheduleResponse? schedule,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetReportByDepartmentResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [definition] Has definition for the report.
-  /// [deliveryInfo] Has delivery information for the report.
-  /// [format] The format of the report being delivered.
-  /// [id] Resource Id.
-  /// [name] Resource name.
-  /// [schedule] Has schedule information for the report.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetReportByDepartmentResult({
-    this.azureApiVersion,
-    this.definition,
-    this.deliveryInfo,
-    this.format,
-    this.id,
-    this.name,
-    this.schedule,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -61,17 +49,32 @@ class GetReportByDepartmentResult {
     };
   }
 
-  factory GetReportByDepartmentResult.fromMap(Map<String, dynamic> map) {
-    return GetReportByDepartmentResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      definition: (() { final guardedValue = map['definition']; if (guardedValue == null) return null; return ReportDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      deliveryInfo: (() { final guardedValue = map['deliveryInfo']; if (guardedValue == null) return null; return ReportDeliveryInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return ReportScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      definition: pulumi.decodeNullableObject(
+        map['definition'],
+        ReportDefinitionResponse.fromMap,
+      ),
+      deliveryInfo: pulumi.decodeNullableObject(
+        map['deliveryInfo'],
+        ReportDeliveryInfoResponse.fromMap,
+      ),
+      format: pulumi.decodeOptional(map['format'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      schedule: pulumi.decodeNullableObject(
+        map['schedule'],
+        ReportScheduleResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

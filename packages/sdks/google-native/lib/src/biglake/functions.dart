@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_catalog_args.dart';
 import 'get_catalog_result.dart';
 import 'get_database_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
   GetCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:biglake/v1:getCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:biglake/v1:getCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogResult.fromMap);
 }
 
 /// Gets the database specified by the resource name.
@@ -53,11 +56,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:biglake/v1:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:biglake/v1:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Gets the table specified by the resource name.
@@ -80,9 +85,11 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:biglake/v1:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:biglake/v1:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }

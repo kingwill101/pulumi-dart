@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBulkAction.
 /// {@endtemplate}
 /// {@macro pulumi_computebulkactions_get_bulk_action_args_doc}
-class GetBulkActionArgs {
+class const GetBulkActionArgs({
   /// The location name.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of the LaunchBulkInstancesOperation.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBulkActionArgs].
-  /// [location] The location name.
-  /// [name] The name of the LaunchBulkInstancesOperation.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBulkActionArgs({
-    required this.location,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -32,11 +24,14 @@ class GetBulkActionArgs {
     };
   }
 
-  factory GetBulkActionArgs.fromMap(Map<String, dynamic> map) {
-    return GetBulkActionArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

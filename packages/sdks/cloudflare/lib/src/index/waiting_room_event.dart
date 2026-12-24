@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'waiting_room_event_args.dart';
 import 'waiting_room_event_state.dart';
 
@@ -233,40 +234,56 @@ import 'waiting_room_event_state.dart';
 /// ```
 class WaitingRoomEvent extends pulumi.CustomResource {
   late final pulumi.Output<String> createdOn;
+
   /// If set, the event will override the waiting room's `customPageHtml` property while it is active. If null, the event will inherit it.
   late final pulumi.Output<String?> customPageHtml;
+
   /// A note that you can use to add more details about the event.
   late final pulumi.Output<String> description;
+
   /// If set, the event will override the waiting room's `disableSessionRenewal` property while it is active. If null, the event will inherit it.
   late final pulumi.Output<bool?> disableSessionRenewal;
+
   /// An ISO 8601 timestamp that marks the end of the event.
   late final pulumi.Output<String> eventEndTime;
+
   /// An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `eventEndTime`.
   late final pulumi.Output<String> eventStartTime;
   late final pulumi.Output<String> modifiedOn;
+
   /// A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
   late final pulumi.Output<String> name;
+
   /// If set, the event will override the waiting room's `newUsersPerMinute` property while it is active. If null, the event will inherit it. This can only be set if the event's `totalActiveUsers` property is also set.
   late final pulumi.Output<int?> newUsersPerMinute;
+
   /// An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `eventStartTime`.
   late final pulumi.Output<String?> prequeueStartTime;
+
   /// If set, the event will override the waiting room's `queueingMethod` property while it is active. If null, the event will inherit it.
   late final pulumi.Output<String?> queueingMethod;
+
   /// If set, the event will override the waiting room's `sessionDuration` property while it is active. If null, the event will inherit it.
   late final pulumi.Output<int?> sessionDuration;
+
   /// If enabled, users in the prequeue will be shuffled randomly at the `eventStartTime`. Requires that `prequeueStartTime` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueingMethod` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary.
   late final pulumi.Output<bool> shuffleAtEventStart;
+
   /// Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration.
   late final pulumi.Output<bool> suspended;
+
   /// If set, the event will override the waiting room's `totalActiveUsers` property while it is active. If null, the event will inherit it. This can only be set if the event's `newUsersPerMinute` property is also set.
   late final pulumi.Output<int?> totalActiveUsers;
+
   /// If set, the event will override the waiting room's `turnstileAction` property while it is active. If null, the event will inherit it.
   /// Available values: "log", "infiniteQueue".
   late final pulumi.Output<String?> turnstileAction;
+
   /// If set, the event will override the waiting room's `turnstileMode` property while it is active. If null, the event will inherit it.
   /// Available values: "off", "invisible", "visible*non*interactive", "visibleManaged".
   late final pulumi.Output<String?> turnstileMode;
   late final pulumi.Output<String> waitingRoomId;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -279,11 +296,11 @@ class WaitingRoomEvent extends pulumi.CustomResource {
     WaitingRoomEventArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomEvent:WaitingRoomEvent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/waitingRoomEvent:WaitingRoomEvent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     customPageHtml = registerOutput<String?>('customPageHtml');
     description = registerOutput<String>('description');
@@ -324,11 +341,11 @@ class WaitingRoomEvent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomEvent:WaitingRoomEvent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/waitingRoomEvent:WaitingRoomEvent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     customPageHtml = registerOutput<String?>('customPageHtml');
     description = registerOutput<String>('description');
@@ -366,7 +383,7 @@ class WaitingRoomEvent extends pulumi.CustomResource {
     eventEndTime = registerOutput<String>('eventEndTime');
     eventStartTime = registerOutput<String>('eventStartTime');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     newUsersPerMinute = registerOutput<int?>('newUsersPerMinute');
     prequeueStartTime = registerOutput<String?>('prequeueStartTime');
     queueingMethod = registerOutput<String?>('queueingMethod');

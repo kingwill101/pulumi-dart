@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppScmAllowed.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_scm_allowed_args_doc}
-class WebAppScmAllowedArgs {
+class const WebAppScmAllowedArgs({
   /// &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool> allow;
+  required final pulumi.Input<bool> allow,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [WebAppScmAllowedArgs].
-  /// [allow] &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const WebAppScmAllowedArgs({
-    required this.allow,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allow': allow,
@@ -37,12 +28,15 @@ class WebAppScmAllowedArgs {
     };
   }
 
-  factory WebAppScmAllowedArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppScmAllowedArgs(
-      allow: pulumi.Input.fromValue(map['allow'] as bool),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allow: pulumi.decodeInput(map['allow'], pulumi.decodeBool),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

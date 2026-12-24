@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitor_args.dart';
 import 'monitor_datadog_organization.dart';
 import 'monitor_identity.dart';
@@ -449,22 +450,31 @@ import 'monitor_user.dart';
 class Monitor extends pulumi.CustomResource {
   /// A `datadogOrganization` block as defined below.
   late final pulumi.Output<MonitorDatadogOrganization> datadogOrganization;
+
   /// A `identity` block as defined below.
   late final pulumi.Output<MonitorIdentity?> identity;
+
   /// The Azure Region where the Datadog Monitor should exist. Changing this forces a new Datadog Monitor to be created.
   late final pulumi.Output<String> location;
+
   /// Flag specifying the Marketplace Subscription Status of the resource. If payment is not made in time, the resource will go in Suspended state.
   late final pulumi.Output<String> marketplaceSubscriptionStatus;
+
   /// Is monitoring enabled? Defaults to `true`.
   late final pulumi.Output<bool?> monitoringEnabled;
+
   /// The name of the user that will be associated with the Datadog Monitor. Changing this forces a new Datadog Monitor to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Datadog Monitor should exist. Changing this forces a new Datadog Monitor to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name which should be used for this sku.
   late final pulumi.Output<String> skuName;
+
   /// A mapping of tags which should be assigned to the Datadog Monitor.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `user` block as defined below.
   late final pulumi.Output<MonitorUser> user;
 
@@ -477,21 +487,40 @@ class Monitor extends pulumi.CustomResource {
     MonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datadog/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    datadogOrganization = registerOutput<MonitorDatadogOrganization>('datadogOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorDatadogOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<MonitorIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datadog/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    datadogOrganization = registerOutput<MonitorDatadogOrganization>(
+      'datadogOrganization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorDatadogOrganization.fromMap),
+    );
+    identity = registerOutput<MonitorIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    marketplaceSubscriptionStatus = registerOutput<String>('marketplaceSubscriptionStatus');
+    marketplaceSubscriptionStatus = registerOutput<String>(
+      'marketplaceSubscriptionStatus',
+    );
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 
   /// Gets an existing [Monitor] resource's state with the given [name] and [id].
@@ -513,21 +542,40 @@ class Monitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datadog/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    datadogOrganization = registerOutput<MonitorDatadogOrganization>('datadogOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorDatadogOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<MonitorIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datadog/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    datadogOrganization = registerOutput<MonitorDatadogOrganization>(
+      'datadogOrganization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorDatadogOrganization.fromMap),
+    );
+    identity = registerOutput<MonitorIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    marketplaceSubscriptionStatus = registerOutput<String>('marketplaceSubscriptionStatus');
+    marketplaceSubscriptionStatus = registerOutput<String>(
+      'marketplaceSubscriptionStatus',
+    );
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Monitor] resource.
@@ -539,15 +587,34 @@ class Monitor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    datadogOrganization = registerOutput<MonitorDatadogOrganization>('datadogOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorDatadogOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<MonitorIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datadogOrganization = registerOutput<MonitorDatadogOrganization>(
+      'datadogOrganization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorDatadogOrganization.fromMap),
+    );
+    identity = registerOutput<MonitorIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    marketplaceSubscriptionStatus = registerOutput<String>('marketplaceSubscriptionStatus');
+    marketplaceSubscriptionStatus = registerOutput<String>(
+      'marketplaceSubscriptionStatus',
+    );
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 }

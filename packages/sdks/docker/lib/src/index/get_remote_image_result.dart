@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRemoteImage.
-class GetRemoteImageResult {
+class const GetRemoteImageResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The name of the Docker image, including any tags or SHA256 repo digests.
-  final String? name;
+  final String? name,
+
   /// The image sha256 digest in the form of `repo[:tag]@sha256:&lt;hash&gt;`. It may be empty in the edge case where the local image was pulled from a repo, tagged locally, and then referred to in the data source by that local name/tag.
-  final String? repoDigest;
-
-  /// Creates a new [GetRemoteImageResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The name of the Docker image, including any tags or SHA256 repo digests.
-  /// [repoDigest] The image sha256 digest in the form of `repo[:tag]@sha256:&lt;hash&gt;`. It may be empty in the edge case where the local image was pulled from a repo, tagged locally, and then referred to in the data source by that local name/tag.
-  const GetRemoteImageResult({
-    this.id,
-    this.name,
-    this.repoDigest,
-  });
-
+  final String? repoDigest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -28,11 +21,11 @@ class GetRemoteImageResult {
     };
   }
 
-  factory GetRemoteImageResult.fromMap(Map<String, dynamic> map) {
-    return GetRemoteImageResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      repoDigest: (() { final guardedValue = map['repoDigest']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      repoDigest: pulumi.decodeOptional(map['repoDigest'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_automation_args.dart';
 import 'get_automation_result.dart';
 import 'get_delivery_pipeline_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetAutomationResult> getAutomationOutput(
   GetAutomationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getAutomation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutomationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getAutomation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutomationResult.fromMap);
 }
 
 /// Gets details of a single DeliveryPipeline.
@@ -61,11 +64,13 @@ pulumi.Output<GetDeliveryPipelineResult> getDeliveryPipelineOutput(
   GetDeliveryPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getDeliveryPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeliveryPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getDeliveryPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeliveryPipelineResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -84,15 +89,18 @@ Future<GetDeliveryPipelineIamPolicyResult> getDeliveryPipelineIamPolicy(
   return GetDeliveryPipelineIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetDeliveryPipelineIamPolicyResult> getDeliveryPipelineIamPolicyOutput(
+pulumi.Output<GetDeliveryPipelineIamPolicyResult>
+getDeliveryPipelineIamPolicyOutput(
   GetDeliveryPipelineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getDeliveryPipelineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeliveryPipelineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getDeliveryPipelineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeliveryPipelineIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single Release.
@@ -115,11 +123,13 @@ pulumi.Output<GetReleaseResult> getReleaseOutput(
   GetReleaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getRelease',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReleaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getRelease',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReleaseResult.fromMap);
 }
 
 /// Gets details of a single Rollout.
@@ -142,11 +152,13 @@ pulumi.Output<GetRolloutResult> getRolloutOutput(
   GetRolloutArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getRollout',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRolloutResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getRollout',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRolloutResult.fromMap);
 }
 
 /// Gets details of a single Target.
@@ -169,11 +181,13 @@ pulumi.Output<GetTargetResult> getTargetOutput(
   GetTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -196,9 +210,11 @@ pulumi.Output<GetTargetIamPolicyResult> getTargetIamPolicyOutput(
   GetTargetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:clouddeploy/v1:getTargetIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:clouddeploy/v1:getTargetIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetIamPolicyResult.fromMap);
 }

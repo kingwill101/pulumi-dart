@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_table_custom_log_args.dart';
 import 'workspace_table_custom_log_column.dart';
 import 'workspace_table_custom_log_standard_column.dart';
@@ -273,28 +274,38 @@ import 'workspace_table_custom_log_state.dart';
 class WorkspaceTableCustomLog extends pulumi.CustomResource {
   /// One or more `column` blocks as defined below.
   late final pulumi.Output<List<WorkspaceTableCustomLogColumn>> columns;
+
   /// The description of the table.
   late final pulumi.Output<String?> description;
+
   /// The display name of the table.
   late final pulumi.Output<String?> displayName;
+
   /// Specifies the name of the Log Analytics Workspace Table Custom Log. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `name` must end with `_CL`.
   late final pulumi.Output<String> name;
+
   /// Specify the system how to handle and charge the logs ingested to the table. Possible values are `Analytics` and `Basic`. Defaults to `Analytics`.
   ///
   /// &gt; **Note:** Changing the table's `plan` is limited to once a week.
   late final pulumi.Output<String?> plan;
+
   /// The table's retention in days. Possible values range between `4` and `730`.
   ///
   /// &gt; **Note:** `retentionInDays` cannot be set when `plan` is set to `Basic` because the retention is fixed.
   late final pulumi.Output<int?> retentionInDays;
+
   /// A list of solutions associated with the table.
   late final pulumi.Output<List<String>> solutions;
+
   /// One or more `standardColumn` blocks as defined below.
-  late final pulumi.Output<List<WorkspaceTableCustomLogStandardColumn>> standardColumns;
+  late final pulumi.Output<List<WorkspaceTableCustomLogStandardColumn>>
+  standardColumns;
+
   /// The table's total retention in days. Possible values range between `4` and `730`; or `1095`, `1460`, `1826`, `2191`, `2556`, `2922`, `3288`, `3653`, `4018`, or `4383`.
   late final pulumi.Output<int?> totalRetentionInDays;
+
   /// The object ID of the Log Analytics Workspace that contains the table. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -307,19 +318,44 @@ class WorkspaceTableCustomLog extends pulumi.CustomResource {
     WorkspaceTableCustomLogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/workspaceTableCustomLog:WorkspaceTableCustomLog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogColumn>(guardedValue, (value) => WorkspaceTableCustomLogColumn.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:loganalytics/workspaceTableCustomLog:WorkspaceTableCustomLog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableCustomLogColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     plan = registerOutput<String?>('plan');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableCustomLogStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogStandardColumn>(guardedValue, (value) => WorkspaceTableCustomLogStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableCustomLogStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableCustomLogStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -343,19 +379,44 @@ class WorkspaceTableCustomLog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/workspaceTableCustomLog:WorkspaceTableCustomLog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogColumn>(guardedValue, (value) => WorkspaceTableCustomLogColumn.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:loganalytics/workspaceTableCustomLog:WorkspaceTableCustomLog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableCustomLogColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     plan = registerOutput<String?>('plan');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableCustomLogStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogStandardColumn>(guardedValue, (value) => WorkspaceTableCustomLogStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableCustomLogStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableCustomLogStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -369,14 +430,39 @@ class WorkspaceTableCustomLog extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogColumn>(guardedValue, (value) => WorkspaceTableCustomLogColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<WorkspaceTableCustomLogColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableCustomLogColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     plan = registerOutput<String?>('plan');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableCustomLogStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableCustomLogStandardColumn>(guardedValue, (value) => WorkspaceTableCustomLogStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableCustomLogStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableCustomLogStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }

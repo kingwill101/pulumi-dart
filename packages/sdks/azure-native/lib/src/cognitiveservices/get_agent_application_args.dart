@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAgentApplication.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_agent_application_args_doc}
-class GetAgentApplicationArgs {
+class const GetAgentApplicationArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Name for the Agent Application.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of Cognitive Services account's project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAgentApplicationArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [name] Name for the Agent Application.
-  /// [projectName] The name of Cognitive Services account's project.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAgentApplicationArgs({
-    required this.accountName,
-    required this.name,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,15 @@ class GetAgentApplicationArgs {
     };
   }
 
-  factory GetAgentApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAgentApplicationArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

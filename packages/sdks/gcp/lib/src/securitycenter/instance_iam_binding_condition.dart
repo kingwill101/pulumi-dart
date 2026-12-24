@@ -2,22 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceIamBindingCondition {
+class const InstanceIamBindingCondition({
   /// An optional description of the instance.
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> expression;
-  final pulumi.Input<String> title;
-
-  /// Creates a new [InstanceIamBindingCondition].
-  /// [description] An optional description of the instance.
-  /// [expression] Required.
-  /// [title] Required.
-  const InstanceIamBindingCondition({
-    this.description,
-    required this.expression,
-    required this.title,
-  });
-
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> expression,
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -26,11 +16,14 @@ class InstanceIamBindingCondition {
     };
   }
 
-  factory InstanceIamBindingCondition.fromMap(Map<String, dynamic> map) {
-    return InstanceIamBindingCondition(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

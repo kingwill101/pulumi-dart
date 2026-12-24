@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_file_system_args.dart';
 import 'windows_file_system_audit_log_configuration.dart';
 import 'windows_file_system_disk_iops_configuration.dart';
@@ -670,66 +671,99 @@ import 'windows_file_system_state.dart';
 class WindowsFileSystem extends pulumi.CustomResource {
   /// ID for an existing Microsoft Active Directory instance that the file system should join when it's created. Cannot be specified with `selfManagedActiveDirectory`.
   late final pulumi.Output<String?> activeDirectoryId;
+
   /// Array DNS alias names that you want to associate with the Amazon FSx file system.  For more information, see [Working with DNS Aliases](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-dns-aliases.html)
   late final pulumi.Output<List<String>?> aliases;
+
   /// ARN of the file system.
   late final pulumi.Output<String> arn;
+
   /// Configuration that Amazon FSx for Windows File Server uses to audit and log user accesses of files, folders, and file shares on the Amazon FSx for Windows File Server file system. See `auditLogConfiguration` Block for details.
-  late final pulumi.Output<WindowsFileSystemAuditLogConfiguration> auditLogConfiguration;
+  late final pulumi.Output<WindowsFileSystemAuditLogConfiguration>
+  auditLogConfiguration;
+
   /// Number of days to retain automatic backups. Minimum of `0` and maximum of `90`. Defaults to `7`. Set to `0` to disable.
   late final pulumi.Output<int?> automaticBackupRetentionDays;
+
   /// ID of the source backup to create the filesystem from.
   late final pulumi.Output<String?> backupId;
+
   /// Whether to copy tags on the file system to backups. Defaults to `false`.
   late final pulumi.Output<bool?> copyTagsToBackups;
+
   /// Preferred time (in `HH:MM` format) to take daily automatic backups, in the UTC time zone.
   late final pulumi.Output<String> dailyAutomaticBackupStartTime;
+
   /// File system deployment type. Valid values are `MULTI_AZ_1`, `SINGLE_AZ_1` and `SINGLE_AZ_2`. Default value is `SINGLE_AZ_1`.
   late final pulumi.Output<String?> deploymentType;
+
   /// SSD IOPS configuration for the Amazon FSx for Windows File Server file system. See `diskIopsConfiguration` Block for details.
-  late final pulumi.Output<WindowsFileSystemDiskIopsConfiguration> diskIopsConfiguration;
+  late final pulumi.Output<WindowsFileSystemDiskIopsConfiguration>
+  diskIopsConfiguration;
+
   /// DNS name for the file system, e.g., `fs-12345678.corp.example.com` (domain name matching the Active Directory domain name)
   late final pulumi.Output<String> dnsName;
+
   /// Map of tags to apply to the file system's final backup.
   late final pulumi.Output<Map<String, String>?> finalBackupTags;
+
   /// ARN for the KMS Key to encrypt the file system at rest. Defaults to an AWS managed KMS Key.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Set of Elastic Network Interface identifiers from which the file system is accessible.
   late final pulumi.Output<List<String>> networkInterfaceIds;
+
   /// Network type. Valid values are `IPV4` and `DUAL`. Default value is `IPV4`.
   late final pulumi.Output<String> networkType;
+
   /// AWS account identifier that created the file system.
   late final pulumi.Output<String> ownerId;
+
   /// IP address of the primary, or preferred, file server.
   late final pulumi.Output<String> preferredFileServerIp;
+
   /// Subnet in which you want the preferred file server to be located. Required for when deployment type is `MULTI_AZ_1`.
   late final pulumi.Output<String> preferredSubnetId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// For `MULTI_AZ_1` deployment types, use this endpoint when performing administrative tasks on the file system using Amazon FSx Remote PowerShell. For `SINGLE_AZ_1` deployment types, this is the DNS name of the file system.
   late final pulumi.Output<String> remoteAdministrationEndpoint;
+
   /// List of IDs for the security groups that apply to the specified network interfaces created for file system access. These security groups will apply to all network interfaces.
   late final pulumi.Output<List<String>?> securityGroupIds;
+
   /// Configuration block that Amazon FSx uses to join the Windows File Server instance to your self-managed (including on-premises) Microsoft Active Directory (AD) directory. Cannot be specified with `activeDirectoryId`. See `selfManagedActiveDirectory` Block for details.
-  late final pulumi.Output<WindowsFileSystemSelfManagedActiveDirectory?> selfManagedActiveDirectory;
+  late final pulumi.Output<WindowsFileSystemSelfManagedActiveDirectory?>
+  selfManagedActiveDirectory;
+
   /// When enabled, will skip the default final backup taken when the file system is deleted. This configuration must be applied separately before attempting to delete the resource to have the desired behavior. Defaults to `false`.
   late final pulumi.Output<bool?> skipFinalBackup;
+
   /// Storage capacity (GiB) of the file system. Minimum of 32 and maximum of 65536. If the storage type is set to `HDD` the minimum value is 2000. Required when not creating filesystem for a backup.
   late final pulumi.Output<int> storageCapacity;
+
   /// Storage type. Valid values are `SSD` and `HDD`. `HDD` is supported on `SINGLE_AZ_2` and `MULTI_AZ_1` Windows file system deployment types. Default value is `SSD`.
   late final pulumi.Output<String?> storageType;
+
   /// List of IDs for the subnets that the file system will be accessible from. To specify more than a single subnet set `deploymentType` to `MULTI_AZ_1`.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Map of tags to assign to the file system. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Throughput (megabytes per second) of the file system. For valid values, refer to the [AWS documentation](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/performance.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> throughputCapacity;
+
   /// Identifier of the VPC for the file system.
   late final pulumi.Output<String> vpcId;
+
   /// Preferred start time (in `d:HH:MM` format) to perform weekly maintenance, in the UTC time zone.
   late final pulumi.Output<String> weeklyMaintenanceStartTime;
 
@@ -742,42 +776,113 @@ class WindowsFileSystem extends pulumi.CustomResource {
     WindowsFileSystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/windowsFileSystem:WindowsFileSystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:fsx/windowsFileSystem:WindowsFileSystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     activeDirectoryId = registerOutput<String?>('activeDirectoryId');
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    auditLogConfiguration = registerOutput<WindowsFileSystemAuditLogConfiguration>('auditLogConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemAuditLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
+    auditLogConfiguration =
+        registerOutput<WindowsFileSystemAuditLogConfiguration>(
+          'auditLogConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemAuditLogConfiguration.fromMap,
+          ),
+        );
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
     backupId = registerOutput<String?>('backupId');
     copyTagsToBackups = registerOutput<bool?>('copyTagsToBackups');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String?>('deploymentType');
-    diskIopsConfiguration = registerOutput<WindowsFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<WindowsFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
-    finalBackupTags = registerOutput<Map<String, String>?>('finalBackupTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    finalBackupTags = registerOutput<Map<String, String>?>(
+      'finalBackupTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredFileServerIp = registerOutput<String>('preferredFileServerIp');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    remoteAdministrationEndpoint = registerOutput<String>('remoteAdministrationEndpoint');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selfManagedActiveDirectory = registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>('selfManagedActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemSelfManagedActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAdministrationEndpoint = registerOutput<String>(
+      'remoteAdministrationEndpoint',
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selfManagedActiveDirectory =
+        registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>(
+          'selfManagedActiveDirectory',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemSelfManagedActiveDirectory.fromMap,
+          ),
+        );
     skipFinalBackup = registerOutput<bool?>('skipFinalBackup');
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 
   /// Gets an existing [WindowsFileSystem] resource's state with the given [name] and [id].
@@ -799,42 +904,113 @@ class WindowsFileSystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/windowsFileSystem:WindowsFileSystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fsx/windowsFileSystem:WindowsFileSystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activeDirectoryId = registerOutput<String?>('activeDirectoryId');
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    auditLogConfiguration = registerOutput<WindowsFileSystemAuditLogConfiguration>('auditLogConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemAuditLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
+    auditLogConfiguration =
+        registerOutput<WindowsFileSystemAuditLogConfiguration>(
+          'auditLogConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemAuditLogConfiguration.fromMap,
+          ),
+        );
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
     backupId = registerOutput<String?>('backupId');
     copyTagsToBackups = registerOutput<bool?>('copyTagsToBackups');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String?>('deploymentType');
-    diskIopsConfiguration = registerOutput<WindowsFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<WindowsFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
-    finalBackupTags = registerOutput<Map<String, String>?>('finalBackupTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    finalBackupTags = registerOutput<Map<String, String>?>(
+      'finalBackupTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredFileServerIp = registerOutput<String>('preferredFileServerIp');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    remoteAdministrationEndpoint = registerOutput<String>('remoteAdministrationEndpoint');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selfManagedActiveDirectory = registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>('selfManagedActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemSelfManagedActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAdministrationEndpoint = registerOutput<String>(
+      'remoteAdministrationEndpoint',
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selfManagedActiveDirectory =
+        registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>(
+          'selfManagedActiveDirectory',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemSelfManagedActiveDirectory.fromMap,
+          ),
+        );
     skipFinalBackup = registerOutput<bool?>('skipFinalBackup');
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 
   /// Creates a typed reference to an existing [WindowsFileSystem] resource.
@@ -847,35 +1023,106 @@ class WindowsFileSystem extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     activeDirectoryId = registerOutput<String?>('activeDirectoryId');
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    auditLogConfiguration = registerOutput<WindowsFileSystemAuditLogConfiguration>('auditLogConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemAuditLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
+    auditLogConfiguration =
+        registerOutput<WindowsFileSystemAuditLogConfiguration>(
+          'auditLogConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemAuditLogConfiguration.fromMap,
+          ),
+        );
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
     backupId = registerOutput<String?>('backupId');
     copyTagsToBackups = registerOutput<bool?>('copyTagsToBackups');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String?>('deploymentType');
-    diskIopsConfiguration = registerOutput<WindowsFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<WindowsFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
-    finalBackupTags = registerOutput<Map<String, String>?>('finalBackupTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    finalBackupTags = registerOutput<Map<String, String>?>(
+      'finalBackupTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredFileServerIp = registerOutput<String>('preferredFileServerIp');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    remoteAdministrationEndpoint = registerOutput<String>('remoteAdministrationEndpoint');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selfManagedActiveDirectory = registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>('selfManagedActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFileSystemSelfManagedActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAdministrationEndpoint = registerOutput<String>(
+      'remoteAdministrationEndpoint',
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selfManagedActiveDirectory =
+        registerOutput<WindowsFileSystemSelfManagedActiveDirectory?>(
+          'selfManagedActiveDirectory',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsFileSystemSelfManagedActiveDirectory.fromMap,
+          ),
+        );
     skipFinalBackup = registerOutput<bool?>('skipFinalBackup');
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 }

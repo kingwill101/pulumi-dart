@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capability_args.dart';
 import 'capability_state.dart';
 
@@ -339,8 +340,10 @@ import 'capability_state.dart';
 class Capability extends pulumi.CustomResource {
   /// The capability that should be applied to the Chaos Studio Target. For supported values please see this Chaos Studio [Fault Library](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-library). Changing this forces a new Chaos Studio Capability to be created.
   late final pulumi.Output<String> capabilityType;
+
   /// The Unique Resource Name of the Capability.
   late final pulumi.Output<String> capabilityUrn;
+
   /// The Chaos Studio Target that the capability should be applied to. Changing this forces a new Chaos Studio Capability to be created.
   late final pulumi.Output<String> chaosStudioTargetId;
 
@@ -353,11 +356,11 @@ class Capability extends pulumi.CustomResource {
     CapabilityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:chaosstudio/capability:Capability',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:chaosstudio/capability:Capability',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     capabilityType = registerOutput<String>('capabilityType');
     capabilityUrn = registerOutput<String>('capabilityUrn');
     chaosStudioTargetId = registerOutput<String>('chaosStudioTargetId');
@@ -382,11 +385,11 @@ class Capability extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:chaosstudio/capability:Capability',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:chaosstudio/capability:Capability',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     capabilityType = registerOutput<String>('capabilityType');
     capabilityUrn = registerOutput<String>('capabilityUrn');
     chaosStudioTargetId = registerOutput<String>('chaosStudioTargetId');

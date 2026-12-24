@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_center_resource_response_properties.dart';
 
 /// Result data returned by getCassandraDataCenter.
-class GetCassandraDataCenterResult {
+class const GetCassandraDataCenterResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The unique resource identifier of the database account.
-  final String? id;
+  final String? id,
+
   /// The name of the database account.
-  final String? name;
+  final String? name,
+
   /// Properties of a managed Cassandra data center.
-  final DataCenterResourceResponseProperties? properties;
+  final DataCenterResourceResponseProperties? properties,
+
   /// The type of Azure resource.
-  final String? type;
-
-  /// Creates a new [GetCassandraDataCenterResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] The unique resource identifier of the database account.
-  /// [name] The name of the database account.
-  /// [properties] Properties of a managed Cassandra data center.
-  /// [type] The type of Azure resource.
-  const GetCassandraDataCenterResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -39,13 +31,19 @@ class GetCassandraDataCenterResult {
     };
   }
 
-  factory GetCassandraDataCenterResult.fromMap(Map<String, dynamic> map) {
-    return GetCassandraDataCenterResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return DataCenterResourceResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        DataCenterResourceResponseProperties.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

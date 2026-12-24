@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZoneCacheReserve.
 /// {@endtemplate}
 /// {@macro pulumi_index_zone_cache_reserve_zone_cache_reserve_args_doc}
-class ZoneCacheReserveArgs {
+class const ZoneCacheReserveArgs({
   /// Value of the Cache Reserve zone setting.
   /// Available values: "on", "off".
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ZoneCacheReserveArgs].
-  /// [value] Value of the Cache Reserve zone setting.
-  /// [zoneId] Identifier.
-  const ZoneCacheReserveArgs({
-    this.value,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'value': ?value, 'zoneId': zoneId};
   }
 
-  factory ZoneCacheReserveArgs.fromMap(Map<String, dynamic> map) {
-    return ZoneCacheReserveArgs(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

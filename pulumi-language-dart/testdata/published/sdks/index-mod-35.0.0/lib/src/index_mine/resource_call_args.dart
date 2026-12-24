@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for Resource.call.
 /// {@endtemplate}
 /// {@macro pulumi_index_mine_nested_resource_call_args_doc}
-class ResourceCallArgs {
-  final pulumi.Input<String> input;
-
-  /// Creates a new [ResourceCallArgs].
-  /// [input] Required.
-  const ResourceCallArgs({
-    required this.input,
-  });
-
+class const ResourceCallArgs({
+  required final pulumi.Input<String> input,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'input': input,
     };
   }
 
-  factory ResourceCallArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceCallArgs(
-      input: pulumi.Input.fromValue(map['input'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      input: pulumi.decodeInput(map['input'], pulumi.decodeString),
     );
   }
 }

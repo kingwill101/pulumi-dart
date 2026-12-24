@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Used with unidirectional glossaries.
-class LanguageCodePair {
+class const LanguageCodePair({
   /// The ISO-639 language code of the input text, for example, "en-US". Expected to be an exact match for GlossaryTerm.language_code.
-  final pulumi.Input<String> sourceLanguageCode;
+  required final pulumi.Input<String> sourceLanguageCode,
+
   /// The ISO-639 language code for translation output, for example, "zh-CN". Expected to be an exact match for GlossaryTerm.language_code.
-  final pulumi.Input<String> targetLanguageCode;
-
-  /// Creates a new [LanguageCodePair].
-  /// [sourceLanguageCode] The ISO-639 language code of the input text, for example, "en-US". Expected to be an exact match for GlossaryTerm.language_code.
-  /// [targetLanguageCode] The ISO-639 language code for translation output, for example, "zh-CN". Expected to be an exact match for GlossaryTerm.language_code.
-  const LanguageCodePair({
-    required this.sourceLanguageCode,
-    required this.targetLanguageCode,
-  });
-
+  required final pulumi.Input<String> targetLanguageCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceLanguageCode': sourceLanguageCode,
@@ -24,10 +17,16 @@ class LanguageCodePair {
     };
   }
 
-  factory LanguageCodePair.fromMap(Map<String, dynamic> map) {
-    return LanguageCodePair(
-      sourceLanguageCode: pulumi.Input.fromValue(map['sourceLanguageCode'] as String),
-      targetLanguageCode: pulumi.Input.fromValue(map['targetLanguageCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceLanguageCode: pulumi.decodeInput(
+        map['sourceLanguageCode'],
+        pulumi.decodeString,
+      ),
+      targetLanguageCode: pulumi.decodeInput(
+        map['targetLanguageCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

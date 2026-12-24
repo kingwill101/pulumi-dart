@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadComplianceStatus {
+class const WorkloadComplianceStatus({
   /// Number of current orgPolicy violations which are acknowledged.
-  final pulumi.Input<List<int>?>? acknowledgedViolationCounts;
+  final pulumi.Input<List<int>?>? acknowledgedViolationCounts,
+
   /// Number of current orgPolicy violations which are not acknowledged.
-  final pulumi.Input<List<int>?>? activeViolationCounts;
-
-  /// Creates a new [WorkloadComplianceStatus].
-  /// [acknowledgedViolationCounts] Number of current orgPolicy violations which are acknowledged.
-  /// [activeViolationCounts] Number of current orgPolicy violations which are not acknowledged.
-  const WorkloadComplianceStatus({
-    this.acknowledgedViolationCounts,
-    this.activeViolationCounts,
-  });
-
+  final pulumi.Input<List<int>?>? activeViolationCounts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acknowledgedViolationCounts': ?acknowledgedViolationCounts,
@@ -23,10 +16,16 @@ class WorkloadComplianceStatus {
     };
   }
 
-  factory WorkloadComplianceStatus.fromMap(Map<String, dynamic> map) {
-    return WorkloadComplianceStatus(
-      acknowledgedViolationCounts: (() { final guardedValue = map['acknowledgedViolationCounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      activeViolationCounts: (() { final guardedValue = map['activeViolationCounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acknowledgedViolationCounts: pulumi.decodeOptionalInput(
+        map['acknowledgedViolationCounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      activeViolationCounts: pulumi.decodeOptionalInput(
+        map['activeViolationCounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

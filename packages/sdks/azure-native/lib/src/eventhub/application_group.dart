@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_group_args.dart';
 import 'system_data_response.dart';
 import 'throttling_policy_response.dart';
@@ -302,18 +303,25 @@ import 'throttling_policy_response.dart';
 class ApplicationGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The Unique identifier for application group.Supports SAS(SASKeyName=KeyName) or AAD(AADAppID=Guid)
   late final pulumi.Output<String> clientAppGroupIdentifier;
+
   /// Determines if Application Group is allowed to create connection with namespace or not. Once the isEnabled is set to false, all the existing connections of application group gets dropped and no new connections will be allowed
   late final pulumi.Output<bool?> isEnabled;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// List of group policies that define the behavior of application group. The policies can support resource governance scenarios such as limiting ingress or egress traffic.
   late final pulumi.Output<List<ThrottlingPolicyResponse>?> policies;
+
   /// The system meta data relating to this resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.EventHub/Namespaces" or "Microsoft.EventHub/Namespaces/EventHubs"
   late final pulumi.Output<String> type;
 
@@ -326,18 +334,31 @@ class ApplicationGroup extends pulumi.CustomResource {
     ApplicationGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:eventhub:ApplicationGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:eventhub:ApplicationGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clientAppGroupIdentifier = registerOutput<String>('clientAppGroupIdentifier');
+    clientAppGroupIdentifier = registerOutput<String>(
+      'clientAppGroupIdentifier',
+    );
     isEnabled = registerOutput<bool?>('isEnabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    policies = registerOutput<List<ThrottlingPolicyResponse>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThrottlingPolicyResponse>(guardedValue, (value) => ThrottlingPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policies = registerOutput<List<ThrottlingPolicyResponse>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ThrottlingPolicyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -351,12 +372,25 @@ class ApplicationGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clientAppGroupIdentifier = registerOutput<String>('clientAppGroupIdentifier');
+    clientAppGroupIdentifier = registerOutput<String>(
+      'clientAppGroupIdentifier',
+    );
     isEnabled = registerOutput<bool?>('isEnabled');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    policies = registerOutput<List<ThrottlingPolicyResponse>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThrottlingPolicyResponse>(guardedValue, (value) => ThrottlingPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    policies = registerOutput<List<ThrottlingPolicyResponse>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ThrottlingPolicyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

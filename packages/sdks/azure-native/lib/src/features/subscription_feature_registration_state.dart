@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state.
-enum SubscriptionFeatureRegistrationState implements pulumi.PulumiEnum<String> {
+enum SubscriptionFeatureRegistrationState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueNotRegistered("NotRegistered"),
   valuePending("Pending"),
@@ -10,16 +11,17 @@ enum SubscriptionFeatureRegistrationState implements pulumi.PulumiEnum<String> {
   valueUnregistering("Unregistering"),
   valueUnregistered("Unregistered");
 
-  const SubscriptionFeatureRegistrationState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubscriptionFeatureRegistrationState fromValue(String value) {
-    for (final item in SubscriptionFeatureRegistrationState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubscriptionFeatureRegistrationState value: $value');
-  }
+  static SubscriptionFeatureRegistrationState fromValue(String value) =>
+      switch (value) {
+        "NotSpecified" => .valueNotSpecified,
+        "NotRegistered" => .valueNotRegistered,
+        "Pending" => .valuePending,
+        "Registering" => .valueRegistering,
+        "Registered" => .valueRegistered,
+        "Unregistering" => .valueUnregistering,
+        "Unregistered" => .valueUnregistered,
+        _ => throw ArgumentError(
+          'Unknown SubscriptionFeatureRegistrationState value: $value',
+        ),
+      };
 }

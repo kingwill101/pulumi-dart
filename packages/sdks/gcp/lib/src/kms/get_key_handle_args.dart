@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKeyHandle.
 /// {@endtemplate}
 /// {@macro pulumi_kms_get_key_handle_get_key_handle_args_doc}
-class GetKeyHandleArgs {
+class const GetKeyHandleArgs({
   /// The Google Cloud Platform location for the KeyHandle.
   /// A full list of valid locations can be found by running `gcloud kms locations list`.
   ///
   /// - - -
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The KeyHandle's name.
   /// A KeyHandle name must exist within the provided location and must be valid UUID.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetKeyHandleArgs].
-  /// [location] The Google Cloud Platform location for the KeyHandle.
-  /// [name] The KeyHandle's name.
-  /// [project] The project in which the resource belongs. If it
-  const GetKeyHandleArgs({
-    required this.location,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,11 +29,11 @@ class GetKeyHandleArgs {
     };
   }
 
-  factory GetKeyHandleArgs.fromMap(Map<String, dynamic> map) {
-    return GetKeyHandleArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

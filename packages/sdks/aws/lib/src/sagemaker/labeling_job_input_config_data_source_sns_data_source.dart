@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LabelingJobInputConfigDataSourceSnsDataSource {
+class const LabelingJobInputConfigDataSourceSnsDataSource({
   /// SNS input topic ARN.
-  final pulumi.Input<String> snsTopicArn;
-
-  /// Creates a new [LabelingJobInputConfigDataSourceSnsDataSource].
-  /// [snsTopicArn] SNS input topic ARN.
-  const LabelingJobInputConfigDataSourceSnsDataSource({
-    required this.snsTopicArn,
-  });
-
+  required final pulumi.Input<String> snsTopicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'snsTopicArn': snsTopicArn,
-    };
+    return <String, dynamic>{'snsTopicArn': snsTopicArn};
   }
 
-  factory LabelingJobInputConfigDataSourceSnsDataSource.fromMap(Map<String, dynamic> map) {
-    return LabelingJobInputConfigDataSourceSnsDataSource(
-      snsTopicArn: pulumi.Input.fromValue(map['snsTopicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      snsTopicArn: pulumi.decodeInput(map['snsTopicArn'], pulumi.decodeString),
     );
   }
 }

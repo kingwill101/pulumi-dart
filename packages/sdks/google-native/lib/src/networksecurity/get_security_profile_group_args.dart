@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityProfileGroup.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1beta1_get_security_profile_group_args_doc}
-class GetSecurityProfileGroupArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> securityProfileGroupId;
-
-  /// Creates a new [GetSecurityProfileGroupArgs].
-  /// [location] Required.
-  /// [organizationId] Required.
-  /// [securityProfileGroupId] Required.
-  const GetSecurityProfileGroupArgs({
-    required this.location,
-    required this.organizationId,
-    required this.securityProfileGroupId,
-  });
-
+class const GetSecurityProfileGroupArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> securityProfileGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,17 @@ class GetSecurityProfileGroupArgs {
     };
   }
 
-  factory GetSecurityProfileGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityProfileGroupArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      securityProfileGroupId: pulumi.Input.fromValue(map['securityProfileGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      securityProfileGroupId: pulumi.decodeInput(
+        map['securityProfileGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Symptom instance.
-class SymptomResponseTpuV2 {
+class const SymptomResponseTpuV2({
   /// Timestamp when the Symptom is created.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// Detailed information of the current Symptom.
-  final pulumi.Input<String> details;
+  required final pulumi.Input<String> details,
+
   /// Type of the Symptom.
-  final pulumi.Input<String> symptomType;
+  required final pulumi.Input<String> symptomType,
+
   /// A string used to uniquely distinguish a worker within a TPU node.
-  final pulumi.Input<String> workerId;
-
-  /// Creates a new [SymptomResponseTpuV2].
-  /// [createTime] Timestamp when the Symptom is created.
-  /// [details] Detailed information of the current Symptom.
-  /// [symptomType] Type of the Symptom.
-  /// [workerId] A string used to uniquely distinguish a worker within a TPU node.
-  const SymptomResponseTpuV2({
-    required this.createTime,
-    required this.details,
-    required this.symptomType,
-    required this.workerId,
-  });
-
+  required final pulumi.Input<String> workerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': createTime,
@@ -34,12 +25,12 @@ class SymptomResponseTpuV2 {
     };
   }
 
-  factory SymptomResponseTpuV2.fromMap(Map<String, dynamic> map) {
-    return SymptomResponseTpuV2(
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      details: pulumi.Input.fromValue(map['details'] as String),
-      symptomType: pulumi.Input.fromValue(map['symptomType'] as String),
-      workerId: pulumi.Input.fromValue(map['workerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      details: pulumi.decodeInput(map['details'], pulumi.decodeString),
+      symptomType: pulumi.decodeInput(map['symptomType'], pulumi.decodeString),
+      workerId: pulumi.decodeInput(map['workerId'], pulumi.decodeString),
     );
   }
 }

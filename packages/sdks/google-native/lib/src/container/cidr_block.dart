@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CidrBlock contains an optional name and one CIDR block.
-class CidrBlock {
+class const CidrBlock({
   /// cidr_block must be specified in CIDR notation.
-  final pulumi.Input<String?>? cidrBlock;
+  final pulumi.Input<String?>? cidrBlock,
+
   /// display_name is an optional field for users to identify CIDR blocks.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [CidrBlock].
-  /// [cidrBlock] cidr_block must be specified in CIDR notation.
-  /// [displayName] display_name is an optional field for users to identify CIDR blocks.
-  const CidrBlock({
-    this.cidrBlock,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlock': ?cidrBlock,
@@ -24,10 +17,16 @@ class CidrBlock {
     };
   }
 
-  factory CidrBlock.fromMap(Map<String, dynamic> map) {
-    return CidrBlock(
-      cidrBlock: (() { final guardedValue = map['cidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlock: pulumi.decodeOptionalInput(
+        map['cidrBlock'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

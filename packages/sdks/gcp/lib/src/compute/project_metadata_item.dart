@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_metadata_item_args.dart';
 import 'project_metadata_item_state.dart';
 
@@ -142,11 +143,14 @@ class ProjectMetadataItem extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The metadata key to set.
   late final pulumi.Output<String> key;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The value to set for the given metadata key.
   ///
   /// - - -
@@ -161,11 +165,11 @@ class ProjectMetadataItem extends pulumi.CustomResource {
     ProjectMetadataItemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectMetadataItem:ProjectMetadataItem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/projectMetadataItem:ProjectMetadataItem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     key = registerOutput<String>('key');
     project = registerOutput<String>('project');
@@ -191,11 +195,11 @@ class ProjectMetadataItem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectMetadataItem:ProjectMetadataItem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/projectMetadataItem:ProjectMetadataItem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     key = registerOutput<String>('key');
     project = registerOutput<String>('project');

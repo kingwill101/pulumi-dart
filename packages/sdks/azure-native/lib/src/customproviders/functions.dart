@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_association_args.dart';
 import 'get_association_result.dart';
 import 'get_custom_resource_provider_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAssociationResult> getAssociationOutput(
   GetAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customproviders:getAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customproviders:getAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssociationResult.fromMap);
 }
 
 /// Gets the custom resource provider manifest.
@@ -55,9 +58,11 @@ pulumi.Output<GetCustomResourceProviderResult> getCustomResourceProviderOutput(
   GetCustomResourceProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customproviders:getCustomResourceProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomResourceProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customproviders:getCustomResourceProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomResourceProviderResult.fromMap);
 }

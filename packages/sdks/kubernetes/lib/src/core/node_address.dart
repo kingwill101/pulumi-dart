@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NodeAddress contains information for the node's address.
-class NodeAddress {
+class const NodeAddress({
   /// The node address.
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// Node address type, one of Hostname, ExternalIP or InternalIP.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [NodeAddress].
-  /// [address] The node address.
-  /// [type] Node address type, one of Hostname, ExternalIP or InternalIP.
-  const NodeAddress({
-    required this.address,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': address,
-      'type': type,
-    };
+    return <String, dynamic>{'address': address, 'type': type};
   }
 
-  factory NodeAddress.fromMap(Map<String, dynamic> map) {
-    return NodeAddress(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

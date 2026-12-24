@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus {
+class const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus({
   /// Location of the Zendesk resource.
-  final pulumi.Input<String> instanceUrl;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus].
-  /// [instanceUrl] Location of the Zendesk resource.
-  const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus({
-    required this.instanceUrl,
-  });
-
+  required final pulumi.Input<String> instanceUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceUrl': instanceUrl,
-    };
+    return <String, dynamic>{'instanceUrl': instanceUrl};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesInforNexus(
-      instanceUrl: pulumi.Input.fromValue(map['instanceUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceUrl: pulumi.decodeInput(map['instanceUrl'], pulumi.decodeString),
     );
   }
 }

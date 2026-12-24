@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_merge_info_response.dart';
 import 'account_properties_account_status_response.dart';
@@ -163,55 +164,83 @@ import 'system_data_response.dart';
 /// ```
 class Account extends pulumi.CustomResource {
   /// Gets or sets the status of the account.
-  late final pulumi.Output<AccountPropertiesAccountStatusResponse> accountStatus;
+  late final pulumi.Output<AccountPropertiesAccountStatusResponse>
+  accountStatus;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// External Cloud Service connectors
   late final pulumi.Output<CloudConnectorsResponse?> cloudConnectors;
+
   /// Gets the time at which the entity was created.
   late final pulumi.Output<String> createdAt;
+
   /// Gets the creator of the entity.
   late final pulumi.Output<String> createdBy;
+
   /// Gets the creators of the entity's object id.
   late final pulumi.Output<String> createdByObjectId;
+
   /// Gets the default domain in the account.
   late final pulumi.Output<String> defaultDomain;
+
   /// The URIs that are the public endpoints of the account.
   late final pulumi.Output<AccountPropertiesEndpointsResponse> endpoints;
+
   /// Gets or sets the friendly name.
   late final pulumi.Output<String> friendlyName;
+
   /// The Managed Identity of the resource
   late final pulumi.Output<IdentityResponse?> identity;
+
   /// Ingestion Storage Account Info
   late final pulumi.Output<IngestionStorageResponse?> ingestionStorage;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// Gets or sets the state of managed eventhub. If enabled managed eventhub will be created, if disabled the managed eventhub will be removed.
   late final pulumi.Output<String?> managedEventHubState;
+
   /// Gets or sets the managed resource group name
   late final pulumi.Output<String?> managedResourceGroupName;
+
   /// Gets the resource identifiers of the managed resources.
-  late final pulumi.Output<AccountPropertiesManagedResourcesResponse> managedResources;
+  late final pulumi.Output<AccountPropertiesManagedResourcesResponse>
+  managedResources;
+
   /// Gets or sets the public network access for managed resources.
   late final pulumi.Output<String?> managedResourcesPublicNetworkAccess;
+
   /// Gets or sets the Merge Info.
   late final pulumi.Output<AccountMergeInfoResponse?> mergeInfo;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets the private endpoint connections information.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// Gets or sets the state of the provisioning.
   late final pulumi.Output<String> provisioningState;
+
   /// Gets or sets the public network access.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Gets or sets the Sku.
   late final pulumi.Output<AccountSkuResponse?> sku;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Gets or sets the state of tenant endpoint.
   late final pulumi.Output<String?> tenantEndpointState;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -224,35 +253,98 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:purview:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accountStatus = registerOutput<AccountPropertiesAccountStatusResponse>('accountStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesAccountStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:purview:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accountStatus = registerOutput<AccountPropertiesAccountStatusResponse>(
+      'accountStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountPropertiesAccountStatusResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cloudConnectors = registerOutput<CloudConnectorsResponse?>('cloudConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudConnectorsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudConnectors = registerOutput<CloudConnectorsResponse?>(
+      'cloudConnectors',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudConnectorsResponse.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     createdByObjectId = registerOutput<String>('createdByObjectId');
     defaultDomain = registerOutput<String>('defaultDomain');
-    endpoints = registerOutput<AccountPropertiesEndpointsResponse>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesEndpointsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<AccountPropertiesEndpointsResponse>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountPropertiesEndpointsResponse.fromMap,
+      ),
+    );
     friendlyName = registerOutput<String>('friendlyName');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingestionStorage = registerOutput<IngestionStorageResponse?>('ingestionStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngestionStorageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
+    ingestionStorage = registerOutput<IngestionStorageResponse?>(
+      'ingestionStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IngestionStorageResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     managedEventHubState = registerOutput<String?>('managedEventHubState');
-    managedResourceGroupName = registerOutput<String?>('managedResourceGroupName');
-    managedResources = registerOutput<AccountPropertiesManagedResourcesResponse>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesManagedResourcesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourcesPublicNetworkAccess = registerOutput<String?>('managedResourcesPublicNetworkAccess');
-    mergeInfo = registerOutput<AccountMergeInfoResponse?>('mergeInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountMergeInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedResourceGroupName = registerOutput<String?>(
+      'managedResourceGroupName',
+    );
+    managedResources =
+        registerOutput<AccountPropertiesManagedResourcesResponse>(
+          'managedResources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountPropertiesManagedResourcesResponse.fromMap,
+          ),
+        );
+    managedResourcesPublicNetworkAccess = registerOutput<String?>(
+      'managedResourcesPublicNetworkAccess',
+    );
+    mergeInfo = registerOutput<AccountMergeInfoResponse?>(
+      'mergeInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountMergeInfoResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    sku = registerOutput<AccountSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<AccountSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantEndpointState = registerOutput<String?>('tenantEndpointState');
     type = registerOutput<String>('type');
   }
@@ -266,30 +358,93 @@ class Account extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accountStatus = registerOutput<AccountPropertiesAccountStatusResponse>('accountStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesAccountStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accountStatus = registerOutput<AccountPropertiesAccountStatusResponse>(
+      'accountStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountPropertiesAccountStatusResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cloudConnectors = registerOutput<CloudConnectorsResponse?>('cloudConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudConnectorsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudConnectors = registerOutput<CloudConnectorsResponse?>(
+      'cloudConnectors',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudConnectorsResponse.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     createdByObjectId = registerOutput<String>('createdByObjectId');
     defaultDomain = registerOutput<String>('defaultDomain');
-    endpoints = registerOutput<AccountPropertiesEndpointsResponse>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesEndpointsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<AccountPropertiesEndpointsResponse>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountPropertiesEndpointsResponse.fromMap,
+      ),
+    );
     friendlyName = registerOutput<String>('friendlyName');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingestionStorage = registerOutput<IngestionStorageResponse?>('ingestionStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngestionStorageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
+    ingestionStorage = registerOutput<IngestionStorageResponse?>(
+      'ingestionStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IngestionStorageResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     managedEventHubState = registerOutput<String?>('managedEventHubState');
-    managedResourceGroupName = registerOutput<String?>('managedResourceGroupName');
-    managedResources = registerOutput<AccountPropertiesManagedResourcesResponse>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountPropertiesManagedResourcesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourcesPublicNetworkAccess = registerOutput<String?>('managedResourcesPublicNetworkAccess');
-    mergeInfo = registerOutput<AccountMergeInfoResponse?>('mergeInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountMergeInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResourceGroupName = registerOutput<String?>(
+      'managedResourceGroupName',
+    );
+    managedResources =
+        registerOutput<AccountPropertiesManagedResourcesResponse>(
+          'managedResources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountPropertiesManagedResourcesResponse.fromMap,
+          ),
+        );
+    managedResourcesPublicNetworkAccess = registerOutput<String?>(
+      'managedResourcesPublicNetworkAccess',
+    );
+    mergeInfo = registerOutput<AccountMergeInfoResponse?>(
+      'mergeInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountMergeInfoResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    sku = registerOutput<AccountSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<AccountSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantEndpointState = registerOutput<String?>('tenantEndpointState');
     type = registerOutput<String>('type');
   }

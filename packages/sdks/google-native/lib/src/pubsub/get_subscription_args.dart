@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_v1_get_subscription_args_doc}
-class GetSubscriptionArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [GetSubscriptionArgs].
-  /// [project] Optional.
-  /// [subscriptionId] Required.
-  const GetSubscriptionArgs({
-    this.project,
-    required this.subscriptionId,
-  });
-
+class const GetSubscriptionArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetSubscriptionArgs {
     };
   }
 
-  factory GetSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// List of properties of the device.
-class DeviceProperties {
+class const DeviceProperties({
   /// Model of the device.
-  final pulumi.Input<String?>? deviceModel;
+  final pulumi.Input<String?>? deviceModel,
+
   /// Name of the device Vendor.
-  final pulumi.Input<String?>? deviceVendor;
+  final pulumi.Input<String?>? deviceVendor,
+
   /// Link speed.
-  final pulumi.Input<int?>? linkSpeedInMbps;
-
-  /// Creates a new [DeviceProperties].
-  /// [deviceModel] Model of the device.
-  /// [deviceVendor] Name of the device Vendor.
-  /// [linkSpeedInMbps] Link speed.
-  const DeviceProperties({
-    this.deviceModel,
-    this.deviceVendor,
-    this.linkSpeedInMbps,
-  });
-
+  final pulumi.Input<int?>? linkSpeedInMbps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceModel': ?deviceModel,
@@ -29,11 +21,20 @@ class DeviceProperties {
     };
   }
 
-  factory DeviceProperties.fromMap(Map<String, dynamic> map) {
-    return DeviceProperties(
-      deviceModel: (() { final guardedValue = map['deviceModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceVendor: (() { final guardedValue = map['deviceVendor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkSpeedInMbps: (() { final guardedValue = map['linkSpeedInMbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceModel: pulumi.decodeOptionalInput(
+        map['deviceModel'],
+        pulumi.decodeString,
+      ),
+      deviceVendor: pulumi.decodeOptionalInput(
+        map['deviceVendor'],
+        pulumi.decodeString,
+      ),
+      linkSpeedInMbps: pulumi.decodeOptionalInput(
+        map['linkSpeedInMbps'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

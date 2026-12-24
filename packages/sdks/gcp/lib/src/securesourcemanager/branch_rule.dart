@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'branch_rule_args.dart';
 import 'branch_rule_state.dart';
 
@@ -538,10 +539,13 @@ import 'branch_rule_state.dart';
 class BranchRule extends pulumi.CustomResource {
   /// Determines if allow stale reviews or approvals before merging to the branch.
   late final pulumi.Output<bool?> allowStaleReviews;
+
   /// The ID for the BranchRule.
   late final pulumi.Output<String> branchRuleId;
+
   /// Time the BranchRule was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -549,31 +553,44 @@ class BranchRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Determines if the branch rule is disabled or not.
   late final pulumi.Output<bool?> disabled;
+
   /// The BranchRule matches branches based on the specified regular expression. Use .* to match all branches.
   late final pulumi.Output<String> includePattern;
+
   /// The location for the Repository.
   late final pulumi.Output<String> location;
+
   /// The minimum number of approvals required for the branch rule to be matched.
   late final pulumi.Output<int?> minimumApprovalsCount;
+
   /// The minimum number of reviews required for the branch rule to be matched.
   late final pulumi.Output<int?> minimumReviewsCount;
+
   /// The resource name for the BranchRule.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The ID for the Repository.
   late final pulumi.Output<String> repositoryId;
+
   /// Determines if require comments resolved before merging to the branch.
   late final pulumi.Output<bool?> requireCommentsResolved;
+
   /// Determines if require linear history before merging to the branch.
   late final pulumi.Output<bool?> requireLinearHistory;
+
   /// Determines if the branch rule requires a pull request or not.
   late final pulumi.Output<bool?> requirePullRequest;
+
   /// Unique identifier of the BranchRule.
   late final pulumi.Output<String> uid;
+
   /// Time the BranchRule was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -586,11 +603,11 @@ class BranchRule extends pulumi.CustomResource {
     BranchRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/branchRule:BranchRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securesourcemanager/branchRule:BranchRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     allowStaleReviews = registerOutput<bool?>('allowStaleReviews');
     branchRuleId = registerOutput<String>('branchRuleId');
     createTime = registerOutput<String>('createTime');
@@ -629,11 +646,11 @@ class BranchRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/branchRule:BranchRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securesourcemanager/branchRule:BranchRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowStaleReviews = registerOutput<bool?>('allowStaleReviews');
     branchRuleId = registerOutput<String>('branchRuleId');
     createTime = registerOutput<String>('createTime');
@@ -671,7 +688,7 @@ class BranchRule extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     minimumApprovalsCount = registerOutput<int?>('minimumApprovalsCount');
     minimumReviewsCount = registerOutput<int?>('minimumReviewsCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     repositoryId = registerOutput<String>('repositoryId');
     requireCommentsResolved = registerOutput<bool?>('requireCommentsResolved');

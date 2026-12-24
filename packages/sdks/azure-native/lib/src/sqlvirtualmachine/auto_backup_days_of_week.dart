@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AutoBackupDaysOfWeek implements pulumi.PulumiEnum<String> {
+enum AutoBackupDaysOfWeek(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   monday("Monday"),
   tuesday("Tuesday"),
   wednesday("Wednesday"),
@@ -9,16 +10,14 @@ enum AutoBackupDaysOfWeek implements pulumi.PulumiEnum<String> {
   saturday("Saturday"),
   sunday("Sunday");
 
-  const AutoBackupDaysOfWeek(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutoBackupDaysOfWeek fromValue(String value) {
-    for (final item in AutoBackupDaysOfWeek.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutoBackupDaysOfWeek value: $value');
-  }
+  static AutoBackupDaysOfWeek fromValue(String value) => switch (value) {
+    "Monday" => .monday,
+    "Tuesday" => .tuesday,
+    "Wednesday" => .wednesday,
+    "Thursday" => .thursday,
+    "Friday" => .friday,
+    "Saturday" => .saturday,
+    "Sunday" => .sunday,
+    _ => throw ArgumentError('Unknown AutoBackupDaysOfWeek value: $value'),
+  };
 }

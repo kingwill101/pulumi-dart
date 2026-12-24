@@ -1,102 +1,87 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_variable_response.dart';
 import 'system_data_response.dart';
 import 'volume_mount_response.dart';
 
 /// Result data returned by getWebAppSiteContainer.
-class GetWebAppSiteContainerResult {
+class const GetWebAppSiteContainerResult({
   /// Auth Type
-  final String? authType;
+  final String? authType,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Created Time
-  final String? createdTime;
+  final String? createdTime,
+
   /// List of environment variables
-  final List<EnvironmentVariableResponse>? environmentVariables;
+  final List<EnvironmentVariableResponse>? environmentVariables,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Image Name
-  final String? image;
+  final String? image,
+
   /// &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise.
-  final bool? inheritAppSettingsAndConnectionStrings;
+  final bool? inheritAppSettingsAndConnectionStrings,
+
   /// &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise.
-  final bool? isMain;
+  final bool? isMain,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// Last Modified Time
-  final String? lastModifiedTime;
+  final String? lastModifiedTime,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Password Secret
-  final String? passwordSecret;
+  final String? passwordSecret,
+
   /// StartUp Command
-  final String? startUpCommand;
+  final String? startUpCommand,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Target Port
-  final String? targetPort;
+  final String? targetPort,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// UserManagedIdentity ClientId
-  final String? userManagedIdentityClientId;
+  final String? userManagedIdentityClientId,
+
   /// User Name
-  final String? userName;
+  final String? userName,
+
   /// List of volume mounts
-  final List<VolumeMountResponse>? volumeMounts;
-
-  /// Creates a new [GetWebAppSiteContainerResult].
-  /// [authType] Auth Type
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [createdTime] Created Time
-  /// [environmentVariables] List of environment variables
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [image] Image Name
-  /// [inheritAppSettingsAndConnectionStrings] &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise.
-  /// [isMain] &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise.
-  /// [kind] Kind of resource.
-  /// [lastModifiedTime] Last Modified Time
-  /// [name] The name of the resource
-  /// [passwordSecret] Password Secret
-  /// [startUpCommand] StartUp Command
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [targetPort] Target Port
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [userManagedIdentityClientId] UserManagedIdentity ClientId
-  /// [userName] User Name
-  /// [volumeMounts] List of volume mounts
-  const GetWebAppSiteContainerResult({
-    this.authType,
-    this.azureApiVersion,
-    this.createdTime,
-    this.environmentVariables,
-    this.id,
-    this.image,
-    this.inheritAppSettingsAndConnectionStrings,
-    this.isMain,
-    this.kind,
-    this.lastModifiedTime,
-    this.name,
-    this.passwordSecret,
-    this.startUpCommand,
-    this.systemData,
-    this.targetPort,
-    this.type,
-    this.userManagedIdentityClientId,
-    this.userName,
-    this.volumeMounts,
-  });
-
+  final List<VolumeMountResponse>? volumeMounts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authType': ?authType,
       'azureApiVersion': ?azureApiVersion,
       'createdTime': ?createdTime,
-      'environmentVariables': ?(() { final guardedValue = environmentVariables; if (guardedValue == null) return null; return pulumi.Input.encodeList<EnvironmentVariableResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'environmentVariables': ?switch (environmentVariables) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            EnvironmentVariableResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'image': ?image,
-      'inheritAppSettingsAndConnectionStrings': ?inheritAppSettingsAndConnectionStrings,
+      'inheritAppSettingsAndConnectionStrings':
+          ?inheritAppSettingsAndConnectionStrings,
       'isMain': ?isMain,
       'kind': ?kind,
       'lastModifiedTime': ?lastModifiedTime,
@@ -108,31 +93,69 @@ class GetWebAppSiteContainerResult {
       'type': ?type,
       'userManagedIdentityClientId': ?userManagedIdentityClientId,
       'userName': ?userName,
-      'volumeMounts': ?(() { final guardedValue = volumeMounts; if (guardedValue == null) return null; return pulumi.Input.encodeList<VolumeMountResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'volumeMounts': ?switch (volumeMounts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<VolumeMountResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetWebAppSiteContainerResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppSiteContainerResult(
-      authType: (() { final guardedValue = map['authType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTime: (() { final guardedValue = map['createdTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      environmentVariables: (() { final guardedValue = map['environmentVariables']; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentVariableResponse>(guardedValue, (value) => EnvironmentVariableResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      image: (() { final guardedValue = map['image']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      inheritAppSettingsAndConnectionStrings: (() { final guardedValue = map['inheritAppSettingsAndConnectionStrings']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      isMain: (() { final guardedValue = map['isMain']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModifiedTime: (() { final guardedValue = map['lastModifiedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      passwordSecret: (() { final guardedValue = map['passwordSecret']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startUpCommand: (() { final guardedValue = map['startUpCommand']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      targetPort: (() { final guardedValue = map['targetPort']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userManagedIdentityClientId: (() { final guardedValue = map['userManagedIdentityClientId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      volumeMounts: (() { final guardedValue = map['volumeMounts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeMountResponse>(guardedValue, (value) => VolumeMountResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeOptional(map['authType'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdTime: pulumi.decodeOptional(
+        map['createdTime'],
+        pulumi.decodeString,
+      ),
+      environmentVariables: pulumi.decodeOptional(
+        map['environmentVariables'],
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentVariableResponse.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      image: pulumi.decodeOptional(map['image'], pulumi.decodeString),
+      inheritAppSettingsAndConnectionStrings: pulumi.decodeOptional(
+        map['inheritAppSettingsAndConnectionStrings'],
+        pulumi.decodeBool,
+      ),
+      isMain: pulumi.decodeOptional(map['isMain'], pulumi.decodeBool),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      lastModifiedTime: pulumi.decodeOptional(
+        map['lastModifiedTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      passwordSecret: pulumi.decodeOptional(
+        map['passwordSecret'],
+        pulumi.decodeString,
+      ),
+      startUpCommand: pulumi.decodeOptional(
+        map['startUpCommand'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      targetPort: pulumi.decodeOptional(map['targetPort'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      userManagedIdentityClientId: pulumi.decodeOptional(
+        map['userManagedIdentityClientId'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptional(map['userName'], pulumi.decodeString),
+      volumeMounts: pulumi.decodeOptional(
+        map['volumeMounts'],
+        (value) => pulumi.decodeObjectList(value, VolumeMountResponse.fromMap),
+      ),
     );
   }
 }

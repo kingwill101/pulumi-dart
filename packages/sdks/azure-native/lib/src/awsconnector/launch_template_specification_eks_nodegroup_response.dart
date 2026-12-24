@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of LaunchTemplateSpecification
-class LaunchTemplateSpecificationEksNodegroupResponse {
+class const LaunchTemplateSpecificationEksNodegroupResponse({
   /// Property id
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Property name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Property version
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [LaunchTemplateSpecificationEksNodegroupResponse].
-  /// [id] Property id
-  /// [name] Property name
-  /// [version] Property version
-  const LaunchTemplateSpecificationEksNodegroupResponse({
-    this.id,
-    this.name,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-      'version': ?version,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name, 'version': ?version};
   }
 
-  factory LaunchTemplateSpecificationEksNodegroupResponse.fromMap(Map<String, dynamic> map) {
-    return LaunchTemplateSpecificationEksNodegroupResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

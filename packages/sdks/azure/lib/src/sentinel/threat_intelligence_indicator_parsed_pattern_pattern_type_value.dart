@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThreatIntelligenceIndicatorParsedPatternPatternTypeValue {
+class const ThreatIntelligenceIndicatorParsedPatternPatternTypeValue({
   /// The value of the parsed pattern type.
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// The type of the value of the parsed pattern type value.
-  final pulumi.Input<String?>? valueType;
-
-  /// Creates a new [ThreatIntelligenceIndicatorParsedPatternPatternTypeValue].
-  /// [value] The value of the parsed pattern type.
-  /// [valueType] The type of the value of the parsed pattern type value.
-  const ThreatIntelligenceIndicatorParsedPatternPatternTypeValue({
-    this.value,
-    this.valueType,
-  });
-
+  final pulumi.Input<String?>? valueType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-      'valueType': ?valueType,
-    };
+    return <String, dynamic>{'value': ?value, 'valueType': ?valueType};
   }
 
-  factory ThreatIntelligenceIndicatorParsedPatternPatternTypeValue.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelligenceIndicatorParsedPatternPatternTypeValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueType: (() { final guardedValue = map['valueType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      valueType: pulumi.decodeOptionalInput(
+        map['valueType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

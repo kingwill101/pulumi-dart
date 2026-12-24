@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_pool_workload_group_args.dart';
 
 /// Workload group operations for a sql pool
@@ -364,20 +365,28 @@ import 'sql_pool_workload_group_args.dart';
 class SqlPoolWorkloadGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The workload group importance level.
   late final pulumi.Output<String?> importance;
+
   /// The workload group cap percentage resource.
   late final pulumi.Output<int> maxResourcePercent;
+
   /// The workload group request maximum grant percentage.
   late final pulumi.Output<double?> maxResourcePercentPerRequest;
+
   /// The workload group minimum percentage resource.
   late final pulumi.Output<int> minResourcePercent;
+
   /// The workload group request minimum grant percentage.
   late final pulumi.Output<double> minResourcePercentPerRequest;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The workload group query execution timeout.
   late final pulumi.Output<int?> queryExecutionTimeout;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -390,17 +399,21 @@ class SqlPoolWorkloadGroup extends pulumi.CustomResource {
     SqlPoolWorkloadGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:synapse:SqlPoolWorkloadGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:synapse:SqlPoolWorkloadGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     importance = registerOutput<String?>('importance');
     maxResourcePercent = registerOutput<int>('maxResourcePercent');
-    maxResourcePercentPerRequest = registerOutput<double?>('maxResourcePercentPerRequest');
+    maxResourcePercentPerRequest = registerOutput<double?>(
+      'maxResourcePercentPerRequest',
+    );
     minResourcePercent = registerOutput<int>('minResourcePercent');
-    minResourcePercentPerRequest = registerOutput<double>('minResourcePercentPerRequest');
+    minResourcePercentPerRequest = registerOutput<double>(
+      'minResourcePercentPerRequest',
+    );
     this.name = registerOutput<String>('name');
     queryExecutionTimeout = registerOutput<int?>('queryExecutionTimeout');
     type = registerOutput<String>('type');
@@ -418,10 +431,14 @@ class SqlPoolWorkloadGroup extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     importance = registerOutput<String?>('importance');
     maxResourcePercent = registerOutput<int>('maxResourcePercent');
-    maxResourcePercentPerRequest = registerOutput<double?>('maxResourcePercentPerRequest');
+    maxResourcePercentPerRequest = registerOutput<double?>(
+      'maxResourcePercentPerRequest',
+    );
     minResourcePercent = registerOutput<int>('minResourcePercent');
-    minResourcePercentPerRequest = registerOutput<double>('minResourcePercentPerRequest');
-    this.name = registerOutput<String>('name');
+    minResourcePercentPerRequest = registerOutput<double>(
+      'minResourcePercentPerRequest',
+    );
+    name = registerOutput<String>('name');
     queryExecutionTimeout = registerOutput<int?>('queryExecutionTimeout');
     type = registerOutput<String>('type');
   }

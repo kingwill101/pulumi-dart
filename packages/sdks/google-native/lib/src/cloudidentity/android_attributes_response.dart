@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource representing the Android specific attributes of a Device.
-class AndroidAttributesResponse {
+class const AndroidAttributesResponse({
   /// Whether the device passes Android CTS compliance.
-  final pulumi.Input<bool> ctsProfileMatch;
+  required final pulumi.Input<bool> ctsProfileMatch,
+
   /// Whether applications from unknown sources can be installed on device.
-  final pulumi.Input<bool> enabledUnknownSources;
+  required final pulumi.Input<bool> enabledUnknownSources,
+
   /// Whether any potentially harmful apps were detected on the device.
-  final pulumi.Input<bool> hasPotentiallyHarmfulApps;
+  required final pulumi.Input<bool> hasPotentiallyHarmfulApps,
+
   /// Whether this account is on an owner/primary profile. For phones, only true for owner profiles. Android 4+ devices can have secondary or restricted user profiles.
-  final pulumi.Input<bool> ownerProfileAccount;
+  required final pulumi.Input<bool> ownerProfileAccount,
+
   /// Ownership privileges on device.
-  final pulumi.Input<String> ownershipPrivilege;
+  required final pulumi.Input<String> ownershipPrivilege,
+
   /// Whether device supports Android work profiles. If false, this service will not block access to corp data even if an administrator turns on the "Enforce Work Profile" policy.
-  final pulumi.Input<bool> supportsWorkProfile;
+  required final pulumi.Input<bool> supportsWorkProfile,
+
   /// Whether Android verified boot status is GREEN.
-  final pulumi.Input<bool> verifiedBoot;
+  required final pulumi.Input<bool> verifiedBoot,
+
   /// Whether Google Play Protect Verify Apps is enabled.
-  final pulumi.Input<bool> verifyAppsEnabled;
-
-  /// Creates a new [AndroidAttributesResponse].
-  /// [ctsProfileMatch] Whether the device passes Android CTS compliance.
-  /// [enabledUnknownSources] Whether applications from unknown sources can be installed on device.
-  /// [hasPotentiallyHarmfulApps] Whether any potentially harmful apps were detected on the device.
-  /// [ownerProfileAccount] Whether this account is on an owner/primary profile. For phones, only true for owner profiles. Android 4+ devices can have secondary or restricted user profiles.
-  /// [ownershipPrivilege] Ownership privileges on device.
-  /// [supportsWorkProfile] Whether device supports Android work profiles. If false, this service will not block access to corp data even if an administrator turns on the "Enforce Work Profile" policy.
-  /// [verifiedBoot] Whether Android verified boot status is GREEN.
-  /// [verifyAppsEnabled] Whether Google Play Protect Verify Apps is enabled.
-  const AndroidAttributesResponse({
-    required this.ctsProfileMatch,
-    required this.enabledUnknownSources,
-    required this.hasPotentiallyHarmfulApps,
-    required this.ownerProfileAccount,
-    required this.ownershipPrivilege,
-    required this.supportsWorkProfile,
-    required this.verifiedBoot,
-    required this.verifyAppsEnabled,
-  });
-
+  required final pulumi.Input<bool> verifyAppsEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ctsProfileMatch': ctsProfileMatch,
@@ -54,16 +41,37 @@ class AndroidAttributesResponse {
     };
   }
 
-  factory AndroidAttributesResponse.fromMap(Map<String, dynamic> map) {
-    return AndroidAttributesResponse(
-      ctsProfileMatch: pulumi.Input.fromValue(map['ctsProfileMatch'] as bool),
-      enabledUnknownSources: pulumi.Input.fromValue(map['enabledUnknownSources'] as bool),
-      hasPotentiallyHarmfulApps: pulumi.Input.fromValue(map['hasPotentiallyHarmfulApps'] as bool),
-      ownerProfileAccount: pulumi.Input.fromValue(map['ownerProfileAccount'] as bool),
-      ownershipPrivilege: pulumi.Input.fromValue(map['ownershipPrivilege'] as String),
-      supportsWorkProfile: pulumi.Input.fromValue(map['supportsWorkProfile'] as bool),
-      verifiedBoot: pulumi.Input.fromValue(map['verifiedBoot'] as bool),
-      verifyAppsEnabled: pulumi.Input.fromValue(map['verifyAppsEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ctsProfileMatch: pulumi.decodeInput(
+        map['ctsProfileMatch'],
+        pulumi.decodeBool,
+      ),
+      enabledUnknownSources: pulumi.decodeInput(
+        map['enabledUnknownSources'],
+        pulumi.decodeBool,
+      ),
+      hasPotentiallyHarmfulApps: pulumi.decodeInput(
+        map['hasPotentiallyHarmfulApps'],
+        pulumi.decodeBool,
+      ),
+      ownerProfileAccount: pulumi.decodeInput(
+        map['ownerProfileAccount'],
+        pulumi.decodeBool,
+      ),
+      ownershipPrivilege: pulumi.decodeInput(
+        map['ownershipPrivilege'],
+        pulumi.decodeString,
+      ),
+      supportsWorkProfile: pulumi.decodeInput(
+        map['supportsWorkProfile'],
+        pulumi.decodeBool,
+      ),
+      verifiedBoot: pulumi.decodeInput(map['verifiedBoot'], pulumi.decodeBool),
+      verifyAppsEnabled: pulumi.decodeInput(
+        map['verifyAppsEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

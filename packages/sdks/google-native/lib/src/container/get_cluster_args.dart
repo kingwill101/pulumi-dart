@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCluster.
 /// {@endtemplate}
 /// {@macro pulumi_container_v1_get_cluster_args_doc}
-class GetClusterArgs {
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? projectId;
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetClusterArgs].
-  /// [clusterId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [projectId] Optional.
-  /// [zone] Optional.
-  const GetClusterArgs({
-    required this.clusterId,
-    required this.location,
-    this.project,
-    this.projectId,
-    this.zone,
-  });
-
+class const GetClusterArgs({
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? projectId,
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -37,13 +23,16 @@ class GetClusterArgs {
     };
   }
 
-  factory GetClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetClusterArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

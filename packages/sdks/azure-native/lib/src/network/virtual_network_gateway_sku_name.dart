@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gateway SKU name.
-enum VirtualNetworkGatewaySkuName implements pulumi.PulumiEnum<String> {
+enum VirtualNetworkGatewaySkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBasic("Basic"),
   valueHighPerformance("HighPerformance"),
   valueStandard("Standard"),
@@ -21,16 +22,28 @@ enum VirtualNetworkGatewaySkuName implements pulumi.PulumiEnum<String> {
   valueErGw3AZ("ErGw3AZ"),
   valueErGwScale("ErGwScale");
 
-  const VirtualNetworkGatewaySkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VirtualNetworkGatewaySkuName fromValue(String value) {
-    for (final item in VirtualNetworkGatewaySkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VirtualNetworkGatewaySkuName value: $value');
-  }
+  static VirtualNetworkGatewaySkuName fromValue(String value) =>
+      switch (value) {
+        "Basic" => .valueBasic,
+        "HighPerformance" => .valueHighPerformance,
+        "Standard" => .valueStandard,
+        "UltraPerformance" => .valueUltraPerformance,
+        "VpnGw1" => .valueVpnGw1,
+        "VpnGw2" => .valueVpnGw2,
+        "VpnGw3" => .valueVpnGw3,
+        "VpnGw4" => .valueVpnGw4,
+        "VpnGw5" => .valueVpnGw5,
+        "VpnGw1AZ" => .valueVpnGw1AZ,
+        "VpnGw2AZ" => .valueVpnGw2AZ,
+        "VpnGw3AZ" => .valueVpnGw3AZ,
+        "VpnGw4AZ" => .valueVpnGw4AZ,
+        "VpnGw5AZ" => .valueVpnGw5AZ,
+        "ErGw1AZ" => .valueErGw1AZ,
+        "ErGw2AZ" => .valueErGw2AZ,
+        "ErGw3AZ" => .valueErGw3AZ,
+        "ErGwScale" => .valueErGwScale,
+        _ => throw ArgumentError(
+          'Unknown VirtualNetworkGatewaySkuName value: $value',
+        ),
+      };
 }

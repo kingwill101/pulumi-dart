@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_args.dart';
 import 'virtual_machine_assessment.dart';
 import 'virtual_machine_auto_backup.dart';
@@ -256,36 +257,54 @@ import 'virtual_machine_wsfc_domain_credential.dart';
 class VirtualMachine extends pulumi.CustomResource {
   /// An `assessment` block as defined below.
   late final pulumi.Output<VirtualMachineAssessment?> assessment;
+
   /// An `autoBackup` block as defined below. This block can be added to an existing resource, but removing this block forces a new resource to be created.
   late final pulumi.Output<VirtualMachineAutoBackup?> autoBackup;
+
   /// An `autoPatching` block as defined below.
   late final pulumi.Output<VirtualMachineAutoPatching?> autoPatching;
+
   /// An `keyVaultCredential` block as defined below.
-  late final pulumi.Output<VirtualMachineKeyVaultCredential?> keyVaultCredential;
+  late final pulumi.Output<VirtualMachineKeyVaultCredential?>
+  keyVaultCredential;
+
   /// Should R Services be enabled?
   late final pulumi.Output<bool?> rServicesEnabled;
+
   /// The SQL Server port. Defaults to `1433`.
   late final pulumi.Output<int?> sqlConnectivityPort;
+
   /// The connectivity type used for this SQL Server. Possible values are `LOCAL`, `PRIVATE` and `PUBLIC`. Defaults to `PRIVATE`.
   late final pulumi.Output<String?> sqlConnectivityType;
+
   /// The SQL Server sysadmin login password.
   late final pulumi.Output<String?> sqlConnectivityUpdatePassword;
+
   /// The SQL Server sysadmin login to create.
   late final pulumi.Output<String?> sqlConnectivityUpdateUsername;
+
   /// A `sqlInstance` block as defined below.
   late final pulumi.Output<VirtualMachineSqlInstance?> sqlInstance;
+
   /// The SQL Server license type. Possible values are `AHUB` (Azure Hybrid Benefit), `DR` (Disaster Recovery), and `PAYG` (Pay-As-You-Go). Changing this forces a new resource to be created.
   late final pulumi.Output<String?> sqlLicenseType;
+
   /// The ID of the SQL Virtual Machine Group that the SQL Virtual Machine belongs to.
   late final pulumi.Output<String?> sqlVirtualMachineGroupId;
+
   /// An `storageConfiguration` block as defined below.
-  late final pulumi.Output<VirtualMachineStorageConfiguration?> storageConfiguration;
+  late final pulumi.Output<VirtualMachineStorageConfiguration?>
+  storageConfiguration;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The ID of the Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineId;
+
   /// A `wsfcDomainCredential` block as defined below
-  late final pulumi.Output<VirtualMachineWsfcDomainCredential?> wsfcDomainCredential;
+  late final pulumi.Output<VirtualMachineWsfcDomainCredential?>
+  wsfcDomainCredential;
 
   /// Creates a new [VirtualMachine].
   /// [name] The Pulumi resource name.
@@ -296,28 +315,79 @@ class VirtualMachine extends pulumi.CustomResource {
     VirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/virtualMachine:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['sqlConnectivityUpdatePassword', 'sqlConnectivityUpdateUsername'],
-        ) {
-    assessment = registerOutput<VirtualMachineAssessment?>('assessment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAssessment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoBackup = registerOutput<VirtualMachineAutoBackup?>('autoBackup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoPatching = registerOutput<VirtualMachineAutoPatching?>('autoPatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoPatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>('keyVaultCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineKeyVaultCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:mssql/virtualMachine:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'sqlConnectivityUpdatePassword',
+           'sqlConnectivityUpdateUsername',
+         ],
+       ) {
+    assessment = registerOutput<VirtualMachineAssessment?>(
+      'assessment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAssessment.fromMap),
+    );
+    autoBackup = registerOutput<VirtualMachineAutoBackup?>(
+      'autoBackup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoBackup.fromMap),
+    );
+    autoPatching = registerOutput<VirtualMachineAutoPatching?>(
+      'autoPatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoPatching.fromMap),
+    );
+    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>(
+      'keyVaultCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineKeyVaultCredential.fromMap,
+      ),
+    );
     rServicesEnabled = registerOutput<bool?>('rServicesEnabled');
     sqlConnectivityPort = registerOutput<int?>('sqlConnectivityPort');
     sqlConnectivityType = registerOutput<String?>('sqlConnectivityType');
-    sqlConnectivityUpdatePassword = registerOutput<String?>('sqlConnectivityUpdatePassword', isSecret: true);
-    sqlConnectivityUpdateUsername = registerOutput<String?>('sqlConnectivityUpdateUsername', isSecret: true);
-    sqlInstance = registerOutput<VirtualMachineSqlInstance?>('sqlInstance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineSqlInstance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sqlConnectivityUpdatePassword = registerOutput<String?>(
+      'sqlConnectivityUpdatePassword',
+      isSecret: true,
+    );
+    sqlConnectivityUpdateUsername = registerOutput<String?>(
+      'sqlConnectivityUpdateUsername',
+      isSecret: true,
+    );
+    sqlInstance = registerOutput<VirtualMachineSqlInstance?>(
+      'sqlInstance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineSqlInstance.fromMap),
+    );
     sqlLicenseType = registerOutput<String?>('sqlLicenseType');
-    sqlVirtualMachineGroupId = registerOutput<String?>('sqlVirtualMachineGroupId');
-    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqlVirtualMachineGroupId = registerOutput<String?>(
+      'sqlVirtualMachineGroupId',
+    );
+    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
-    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>('wsfcDomainCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineWsfcDomainCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>(
+      'wsfcDomainCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineWsfcDomainCredential.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [VirtualMachine] resource's state with the given [name] and [id].
@@ -339,27 +409,75 @@ class VirtualMachine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/virtualMachine:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assessment = registerOutput<VirtualMachineAssessment?>('assessment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAssessment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoBackup = registerOutput<VirtualMachineAutoBackup?>('autoBackup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoPatching = registerOutput<VirtualMachineAutoPatching?>('autoPatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoPatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>('keyVaultCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineKeyVaultCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:mssql/virtualMachine:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assessment = registerOutput<VirtualMachineAssessment?>(
+      'assessment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAssessment.fromMap),
+    );
+    autoBackup = registerOutput<VirtualMachineAutoBackup?>(
+      'autoBackup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoBackup.fromMap),
+    );
+    autoPatching = registerOutput<VirtualMachineAutoPatching?>(
+      'autoPatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoPatching.fromMap),
+    );
+    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>(
+      'keyVaultCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineKeyVaultCredential.fromMap,
+      ),
+    );
     rServicesEnabled = registerOutput<bool?>('rServicesEnabled');
     sqlConnectivityPort = registerOutput<int?>('sqlConnectivityPort');
     sqlConnectivityType = registerOutput<String?>('sqlConnectivityType');
-    sqlConnectivityUpdatePassword = registerOutput<String?>('sqlConnectivityUpdatePassword', isSecret: true);
-    sqlConnectivityUpdateUsername = registerOutput<String?>('sqlConnectivityUpdateUsername', isSecret: true);
-    sqlInstance = registerOutput<VirtualMachineSqlInstance?>('sqlInstance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineSqlInstance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sqlConnectivityUpdatePassword = registerOutput<String?>(
+      'sqlConnectivityUpdatePassword',
+      isSecret: true,
+    );
+    sqlConnectivityUpdateUsername = registerOutput<String?>(
+      'sqlConnectivityUpdateUsername',
+      isSecret: true,
+    );
+    sqlInstance = registerOutput<VirtualMachineSqlInstance?>(
+      'sqlInstance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineSqlInstance.fromMap),
+    );
     sqlLicenseType = registerOutput<String?>('sqlLicenseType');
-    sqlVirtualMachineGroupId = registerOutput<String?>('sqlVirtualMachineGroupId');
-    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqlVirtualMachineGroupId = registerOutput<String?>(
+      'sqlVirtualMachineGroupId',
+    );
+    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
-    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>('wsfcDomainCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineWsfcDomainCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>(
+      'wsfcDomainCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineWsfcDomainCredential.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VirtualMachine] resource.
@@ -369,24 +487,75 @@ class VirtualMachine extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sqlConnectivityUpdatePassword', 'sqlConnectivityUpdateUsername'],
+        additionalSecretOutputs: const [
+          'sqlConnectivityUpdatePassword',
+          'sqlConnectivityUpdateUsername',
+        ],
         isResourceReference: true,
       ) {
-    assessment = registerOutput<VirtualMachineAssessment?>('assessment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAssessment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoBackup = registerOutput<VirtualMachineAutoBackup?>('autoBackup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoPatching = registerOutput<VirtualMachineAutoPatching?>('autoPatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAutoPatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>('keyVaultCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineKeyVaultCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assessment = registerOutput<VirtualMachineAssessment?>(
+      'assessment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAssessment.fromMap),
+    );
+    autoBackup = registerOutput<VirtualMachineAutoBackup?>(
+      'autoBackup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoBackup.fromMap),
+    );
+    autoPatching = registerOutput<VirtualMachineAutoPatching?>(
+      'autoPatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineAutoPatching.fromMap),
+    );
+    keyVaultCredential = registerOutput<VirtualMachineKeyVaultCredential?>(
+      'keyVaultCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineKeyVaultCredential.fromMap,
+      ),
+    );
     rServicesEnabled = registerOutput<bool?>('rServicesEnabled');
     sqlConnectivityPort = registerOutput<int?>('sqlConnectivityPort');
     sqlConnectivityType = registerOutput<String?>('sqlConnectivityType');
-    sqlConnectivityUpdatePassword = registerOutput<String?>('sqlConnectivityUpdatePassword', isSecret: true);
-    sqlConnectivityUpdateUsername = registerOutput<String?>('sqlConnectivityUpdateUsername', isSecret: true);
-    sqlInstance = registerOutput<VirtualMachineSqlInstance?>('sqlInstance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineSqlInstance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sqlConnectivityUpdatePassword = registerOutput<String?>(
+      'sqlConnectivityUpdatePassword',
+      isSecret: true,
+    );
+    sqlConnectivityUpdateUsername = registerOutput<String?>(
+      'sqlConnectivityUpdateUsername',
+      isSecret: true,
+    );
+    sqlInstance = registerOutput<VirtualMachineSqlInstance?>(
+      'sqlInstance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineSqlInstance.fromMap),
+    );
     sqlLicenseType = registerOutput<String?>('sqlLicenseType');
-    sqlVirtualMachineGroupId = registerOutput<String?>('sqlVirtualMachineGroupId');
-    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqlVirtualMachineGroupId = registerOutput<String?>(
+      'sqlVirtualMachineGroupId',
+    );
+    storageConfiguration = registerOutput<VirtualMachineStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
-    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>('wsfcDomainCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineWsfcDomainCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wsfcDomainCredential = registerOutput<VirtualMachineWsfcDomainCredential?>(
+      'wsfcDomainCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineWsfcDomainCredential.fromMap,
+      ),
+    );
   }
 }

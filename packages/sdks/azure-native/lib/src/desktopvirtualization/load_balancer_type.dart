@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the load balancer.
-enum LoadBalancerType implements pulumi.PulumiEnum<String> {
+enum LoadBalancerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBreadthFirst("BreadthFirst"),
   valueDepthFirst("DepthFirst"),
   valuePersistent("Persistent");
 
-  const LoadBalancerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LoadBalancerType fromValue(String value) {
-    for (final item in LoadBalancerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LoadBalancerType value: $value');
-  }
+  static LoadBalancerType fromValue(String value) => switch (value) {
+    "BreadthFirst" => .valueBreadthFirst,
+    "DepthFirst" => .valueDepthFirst,
+    "Persistent" => .valuePersistent,
+    _ => throw ArgumentError('Unknown LoadBalancerType value: $value'),
+  };
 }

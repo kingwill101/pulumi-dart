@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration of the destination of the data.
-class DCRConfigurationResponse {
+class const DCRConfigurationResponse({
   /// Represents the data collection ingestion endpoint in log analytics.
-  final pulumi.Input<String> dataCollectionEndpoint;
+  required final pulumi.Input<String> dataCollectionEndpoint,
+
   /// The data collection rule immutable id, the rule defines the transformation and data destination.
-  final pulumi.Input<String> dataCollectionRuleImmutableId;
+  required final pulumi.Input<String> dataCollectionRuleImmutableId,
+
   /// The stream we are sending the data to.
-  final pulumi.Input<String> streamName;
-
-  /// Creates a new [DCRConfigurationResponse].
-  /// [dataCollectionEndpoint] Represents the data collection ingestion endpoint in log analytics.
-  /// [dataCollectionRuleImmutableId] The data collection rule immutable id, the rule defines the transformation and data destination.
-  /// [streamName] The stream we are sending the data to.
-  const DCRConfigurationResponse({
-    required this.dataCollectionEndpoint,
-    required this.dataCollectionRuleImmutableId,
-    required this.streamName,
-  });
-
+  required final pulumi.Input<String> streamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataCollectionEndpoint': dataCollectionEndpoint,
@@ -29,11 +21,17 @@ class DCRConfigurationResponse {
     };
   }
 
-  factory DCRConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return DCRConfigurationResponse(
-      dataCollectionEndpoint: pulumi.Input.fromValue(map['dataCollectionEndpoint'] as String),
-      dataCollectionRuleImmutableId: pulumi.Input.fromValue(map['dataCollectionRuleImmutableId'] as String),
-      streamName: pulumi.Input.fromValue(map['streamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataCollectionEndpoint: pulumi.decodeInput(
+        map['dataCollectionEndpoint'],
+        pulumi.decodeString,
+      ),
+      dataCollectionRuleImmutableId: pulumi.decodeInput(
+        map['dataCollectionRuleImmutableId'],
+        pulumi.decodeString,
+      ),
+      streamName: pulumi.decodeInput(map['streamName'], pulumi.decodeString),
     );
   }
 }

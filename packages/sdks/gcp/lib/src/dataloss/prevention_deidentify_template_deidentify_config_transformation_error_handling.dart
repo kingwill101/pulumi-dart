@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling {
+class const PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling({
   /// Ignore errors
-  final pulumi.Input<Map<String, dynamic>?>? leaveUntransformed;
+  final pulumi.Input<Map<String, dynamic>?>? leaveUntransformed,
+
   /// Throw an error
-  final pulumi.Input<Map<String, dynamic>?>? throwError;
-
-  /// Creates a new [PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling].
-  /// [leaveUntransformed] Ignore errors
-  /// [throwError] Throw an error
-  const PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling({
-    this.leaveUntransformed,
-    this.throwError,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? throwError,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'leaveUntransformed': ?leaveUntransformed,
@@ -23,10 +16,16 @@ class PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling {
     };
   }
 
-  factory PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling.fromMap(Map<String, dynamic> map) {
-    return PreventionDeidentifyTemplateDeidentifyConfigTransformationErrorHandling(
-      leaveUntransformed: (() { final guardedValue = map['leaveUntransformed']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      throwError: (() { final guardedValue = map['throwError']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      leaveUntransformed: pulumi.decodeOptionalInput(
+        map['leaveUntransformed'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      throwError: pulumi.decodeOptionalInput(
+        map['throwError'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

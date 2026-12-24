@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_defined_function_args.dart';
 import 'user_defined_function_resource_uri.dart';
 import 'user_defined_function_state.dart';
@@ -220,22 +221,31 @@ import 'user_defined_function_state.dart';
 class UserDefinedFunction extends pulumi.CustomResource {
   /// ARN of the Glue User Defined Function.
   late final pulumi.Output<String> arn;
+
   /// ID of the Glue Catalog to create the function in. If omitted, this defaults to the AWS Account ID.
   late final pulumi.Output<String?> catalogId;
+
   /// Java class that contains the function code.
   late final pulumi.Output<String> className;
+
   /// Time at which the function was created.
   late final pulumi.Output<String> createTime;
+
   /// Name of the Database to create the Function.
   late final pulumi.Output<String> databaseName;
+
   /// Name of the function.
   late final pulumi.Output<String> name;
+
   /// Owner of the function.
   late final pulumi.Output<String> ownerName;
+
   /// Owner type. can be one of `USER`, `ROLE`, and `GROUP`.
   late final pulumi.Output<String> ownerType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for Resource URIs. See `resourceUris` Block below for more details.
   late final pulumi.Output<List<UserDefinedFunctionResourceUri>?> resourceUris;
 
@@ -248,11 +258,11 @@ class UserDefinedFunction extends pulumi.CustomResource {
     UserDefinedFunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/userDefinedFunction:UserDefinedFunction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/userDefinedFunction:UserDefinedFunction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String?>('catalogId');
     className = registerOutput<String>('className');
@@ -262,7 +272,16 @@ class UserDefinedFunction extends pulumi.CustomResource {
     ownerName = registerOutput<String>('ownerName');
     ownerType = registerOutput<String>('ownerType');
     region = registerOutput<String>('region');
-    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>('resourceUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserDefinedFunctionResourceUri>(guardedValue, (value) => UserDefinedFunctionResourceUri.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>(
+      'resourceUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserDefinedFunctionResourceUri.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [UserDefinedFunction] resource's state with the given [name] and [id].
@@ -284,11 +303,11 @@ class UserDefinedFunction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/userDefinedFunction:UserDefinedFunction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/userDefinedFunction:UserDefinedFunction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String?>('catalogId');
     className = registerOutput<String>('className');
@@ -298,7 +317,16 @@ class UserDefinedFunction extends pulumi.CustomResource {
     ownerName = registerOutput<String>('ownerName');
     ownerType = registerOutput<String>('ownerType');
     region = registerOutput<String>('region');
-    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>('resourceUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserDefinedFunctionResourceUri>(guardedValue, (value) => UserDefinedFunctionResourceUri.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>(
+      'resourceUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserDefinedFunctionResourceUri.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [UserDefinedFunction] resource.
@@ -315,10 +343,19 @@ class UserDefinedFunction extends pulumi.CustomResource {
     className = registerOutput<String>('className');
     createTime = registerOutput<String>('createTime');
     databaseName = registerOutput<String>('databaseName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerName = registerOutput<String>('ownerName');
     ownerType = registerOutput<String>('ownerType');
     region = registerOutput<String>('region');
-    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>('resourceUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserDefinedFunctionResourceUri>(guardedValue, (value) => UserDefinedFunctionResourceUri.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceUris = registerOutput<List<UserDefinedFunctionResourceUri>?>(
+      'resourceUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserDefinedFunctionResourceUri.fromMap,
+        ),
+      ),
+    );
   }
 }

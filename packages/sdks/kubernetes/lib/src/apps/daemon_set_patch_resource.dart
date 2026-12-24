@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'daemon_set_patch_apps_v1beta2_args.dart';
 import 'daemon_set_spec_patch_apps_v1beta2.dart';
@@ -14,12 +15,16 @@ import 'daemon_set_status_patch_apps_v1beta2.dart';
 class DaemonSetPatchResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<DaemonSetSpecPatchAppsV1beta2?> spec;
+
   /// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<DaemonSetStatusPatchAppsV1beta2?> status;
 
@@ -32,16 +37,32 @@ class DaemonSetPatchResource extends pulumi.CustomResource {
     DaemonSetPatchAppsV1beta2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:apps/v1beta2:DaemonSetPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:apps/v1beta2:DaemonSetPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DaemonSetSpecPatchAppsV1beta2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonSetSpecPatchAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DaemonSetStatusPatchAppsV1beta2?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonSetStatusPatchAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<DaemonSetSpecPatchAppsV1beta2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonSetSpecPatchAppsV1beta2.fromMap,
+      ),
+    );
+    status = registerOutput<DaemonSetStatusPatchAppsV1beta2?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonSetStatusPatchAppsV1beta2.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DaemonSetPatchResource] resource.
@@ -55,8 +76,24 @@ class DaemonSetPatchResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DaemonSetSpecPatchAppsV1beta2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonSetSpecPatchAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DaemonSetStatusPatchAppsV1beta2?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonSetStatusPatchAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<DaemonSetSpecPatchAppsV1beta2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonSetSpecPatchAppsV1beta2.fromMap,
+      ),
+    );
+    status = registerOutput<DaemonSetStatusPatchAppsV1beta2?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonSetStatusPatchAppsV1beta2.fromMap,
+      ),
+    );
   }
 }

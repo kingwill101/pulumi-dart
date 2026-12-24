@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProjectEnvironmentType.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_project_environment_type_get_project_environment_type_args_doc}
-class GetProjectEnvironmentTypeArgs {
+class const GetProjectEnvironmentTypeArgs({
   /// The ID of the associated Dev Center Project.
-  final pulumi.Input<String> devCenterProjectId;
+  required final pulumi.Input<String> devCenterProjectId,
+
   /// The name of this Dev Center Project Environment Type.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetProjectEnvironmentTypeArgs].
-  /// [devCenterProjectId] The ID of the associated Dev Center Project.
-  /// [name] The name of this Dev Center Project Environment Type.
-  const GetProjectEnvironmentTypeArgs({
-    required this.devCenterProjectId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'devCenterProjectId': devCenterProjectId,
@@ -27,10 +20,13 @@ class GetProjectEnvironmentTypeArgs {
     };
   }
 
-  factory GetProjectEnvironmentTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectEnvironmentTypeArgs(
-      devCenterProjectId: pulumi.Input.fromValue(map['devCenterProjectId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devCenterProjectId: pulumi.decodeInput(
+        map['devCenterProjectId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

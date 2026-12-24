@@ -2,31 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoadBalancerSubnetMapping {
+class const LoadBalancerSubnetMapping({
   /// Allocation ID of the Elastic IP address for an internet-facing load balancer.
-  final pulumi.Input<String?>? allocationId;
+  final pulumi.Input<String?>? allocationId,
+
   /// IPv6 address. You associate IPv6 CIDR blocks with your VPC and choose the subnets where you launch both internet-facing and internal Application Load Balancers or Network Load Balancers.
-  final pulumi.Input<String?>? ipv6Address;
-  final pulumi.Input<String?>? outpostId;
+  final pulumi.Input<String?>? ipv6Address,
+  final pulumi.Input<String?>? outpostId,
+
   /// Private IPv4 address for an internal load balancer.
-  final pulumi.Input<String?>? privateIpv4Address;
+  final pulumi.Input<String?>? privateIpv4Address,
+
   /// ID of the subnet of which to attach to the load balancer. You can specify only one subnet per Availability Zone.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [LoadBalancerSubnetMapping].
-  /// [allocationId] Allocation ID of the Elastic IP address for an internet-facing load balancer.
-  /// [ipv6Address] IPv6 address. You associate IPv6 CIDR blocks with your VPC and choose the subnets where you launch both internet-facing and internal Application Load Balancers or Network Load Balancers.
-  /// [outpostId] Optional.
-  /// [privateIpv4Address] Private IPv4 address for an internal load balancer.
-  /// [subnetId] ID of the subnet of which to attach to the load balancer. You can specify only one subnet per Availability Zone.
-  const LoadBalancerSubnetMapping({
-    this.allocationId,
-    this.ipv6Address,
-    this.outpostId,
-    this.privateIpv4Address,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationId': ?allocationId,
@@ -37,13 +26,25 @@ class LoadBalancerSubnetMapping {
     };
   }
 
-  factory LoadBalancerSubnetMapping.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerSubnetMapping(
-      allocationId: (() { final guardedValue = map['allocationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv6Address: (() { final guardedValue = map['ipv6Address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outpostId: (() { final guardedValue = map['outpostId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIpv4Address: (() { final guardedValue = map['privateIpv4Address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationId: pulumi.decodeOptionalInput(
+        map['allocationId'],
+        pulumi.decodeString,
+      ),
+      ipv6Address: pulumi.decodeOptionalInput(
+        map['ipv6Address'],
+        pulumi.decodeString,
+      ),
+      outpostId: pulumi.decodeOptionalInput(
+        map['outpostId'],
+        pulumi.decodeString,
+      ),
+      privateIpv4Address: pulumi.decodeOptionalInput(
+        map['privateIpv4Address'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

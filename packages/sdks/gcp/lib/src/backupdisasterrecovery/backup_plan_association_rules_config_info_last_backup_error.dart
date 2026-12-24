@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupPlanAssociationRulesConfigInfoLastBackupError {
+class const BackupPlanAssociationRulesConfigInfoLastBackupError({
   /// (Output)
   /// The status code, which should be an enum value of [google.rpc.Code]
-  final pulumi.Input<double?>? code;
+  final pulumi.Input<double?>? code,
+
   /// (Output)
   /// A developer-facing error message, which should be in English.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [BackupPlanAssociationRulesConfigInfoLastBackupError].
-  /// [code] (Output)
-  /// [message] (Output)
-  const BackupPlanAssociationRulesConfigInfoLastBackupError({
-    this.code,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-      'message': ?message,
-    };
+    return <String, dynamic>{'code': ?code, 'message': ?message};
   }
 
-  factory BackupPlanAssociationRulesConfigInfoLastBackupError.fromMap(Map<String, dynamic> map) {
-    return BackupPlanAssociationRulesConfigInfoLastBackupError(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeNumber),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

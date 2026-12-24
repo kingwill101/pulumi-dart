@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpcIpamOperatingRegion {
+class const GetVpcIpamOperatingRegion({
   /// Name of the Region.
-  final pulumi.Input<String> regionName;
-
-  /// Creates a new [GetVpcIpamOperatingRegion].
-  /// [regionName] Name of the Region.
-  const GetVpcIpamOperatingRegion({
-    required this.regionName,
-  });
-
+  required final pulumi.Input<String> regionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regionName': regionName,
-    };
+    return <String, dynamic>{'regionName': regionName};
   }
 
-  factory GetVpcIpamOperatingRegion.fromMap(Map<String, dynamic> map) {
-    return GetVpcIpamOperatingRegion(
-      regionName: pulumi.Input.fromValue(map['regionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regionName: pulumi.decodeInput(map['regionName'], pulumi.decodeString),
     );
   }
 }

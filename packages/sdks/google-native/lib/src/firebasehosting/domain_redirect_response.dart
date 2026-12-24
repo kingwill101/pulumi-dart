@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the behavior of a domain-level redirect. Domain redirects preserve the path of the redirect but replace the requested domain with the one specified in the redirect configuration.
-class DomainRedirectResponse {
+class const DomainRedirectResponse({
   /// The domain name to redirect to.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The redirect status code.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DomainRedirectResponse].
-  /// [domainName] The domain name to redirect to.
-  /// [type] The redirect status code.
-  const DomainRedirectResponse({
-    required this.domainName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainName': domainName,
-      'type': type,
-    };
+    return <String, dynamic>{'domainName': domainName, 'type': type};
   }
 
-  factory DomainRedirectResponse.fromMap(Map<String, dynamic> map) {
-    return DomainRedirectResponse(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiGatewayFilter {
+class const GetAiGatewayFilter({
   /// Search by id
-  final pulumi.Input<String?>? search;
-
-  /// Creates a new [GetAiGatewayFilter].
-  /// [search] Search by id
-  const GetAiGatewayFilter({
-    this.search,
-  });
-
+  final pulumi.Input<String?>? search,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'search': ?search,
-    };
+    return <String, dynamic>{'search': ?search};
   }
 
-  factory GetAiGatewayFilter.fromMap(Map<String, dynamic> map) {
-    return GetAiGatewayFilter(
-      search: (() { final guardedValue = map['search']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      search: pulumi.decodeOptionalInput(map['search'], pulumi.decodeString),
     );
   }
 }

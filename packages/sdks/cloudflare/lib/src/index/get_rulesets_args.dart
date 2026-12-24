@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRulesets.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_rulesets_get_rulesets_args_doc}
-class GetRulesetsArgs {
+class const GetRulesetsArgs({
   /// The unique ID of the account.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Maximum number of rulesets to fetch (defaults to 1000).
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// The unique ID of the zone.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetRulesetsArgs].
-  /// [accountId] The unique ID of the account.
-  /// [maxItems] Maximum number of rulesets to fetch (defaults to 1000).
-  /// [zoneId] The unique ID of the zone.
-  const GetRulesetsArgs({
-    this.accountId,
-    this.maxItems,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -32,11 +24,14 @@ class GetRulesetsArgs {
     };
   }
 
-  factory GetRulesetsArgs.fromMap(Map<String, dynamic> map) {
-    return GetRulesetsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

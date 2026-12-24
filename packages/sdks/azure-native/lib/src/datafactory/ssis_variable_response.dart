@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ssis variable.
-class SsisVariableResponse {
+class const SsisVariableResponse({
   /// Variable type.
-  final pulumi.Input<String?>? dataType;
+  final pulumi.Input<String?>? dataType,
+
   /// Variable description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Variable id.
-  final pulumi.Input<double?>? id;
+  final pulumi.Input<double?>? id,
+
   /// Variable name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Whether variable is sensitive.
-  final pulumi.Input<bool?>? sensitive;
+  final pulumi.Input<bool?>? sensitive,
+
   /// Variable sensitive value.
-  final pulumi.Input<String?>? sensitiveValue;
+  final pulumi.Input<String?>? sensitiveValue,
+
   /// Variable value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [SsisVariableResponse].
-  /// [dataType] Variable type.
-  /// [description] Variable description.
-  /// [id] Variable id.
-  /// [name] Variable name.
-  /// [sensitive] Whether variable is sensitive.
-  /// [sensitiveValue] Variable sensitive value.
-  /// [value] Variable value.
-  const SsisVariableResponse({
-    this.dataType,
-    this.description,
-    this.id,
-    this.name,
-    this.sensitive,
-    this.sensitiveValue,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataType': ?dataType,
@@ -49,15 +37,27 @@ class SsisVariableResponse {
     };
   }
 
-  factory SsisVariableResponse.fromMap(Map<String, dynamic> map) {
-    return SsisVariableResponse(
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sensitive: (() { final guardedValue = map['sensitive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sensitiveValue: (() { final guardedValue = map['sensitiveValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeOptionalInput(
+        map['dataType'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeNumber),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sensitive: pulumi.decodeOptionalInput(
+        map['sensitive'],
+        pulumi.decodeBool,
+      ),
+      sensitiveValue: pulumi.decodeOptionalInput(
+        map['sensitiveValue'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

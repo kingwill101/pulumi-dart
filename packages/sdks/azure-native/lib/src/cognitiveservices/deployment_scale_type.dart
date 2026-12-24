@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Deployment scale type.
-enum DeploymentScaleType implements pulumi.PulumiEnum<String> {
+enum DeploymentScaleType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard"),
   valueManual("Manual");
 
-  const DeploymentScaleType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DeploymentScaleType fromValue(String value) {
-    for (final item in DeploymentScaleType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DeploymentScaleType value: $value');
-  }
+  static DeploymentScaleType fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    "Manual" => .valueManual,
+    _ => throw ArgumentError('Unknown DeploymentScaleType value: $value'),
+  };
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessPolicyExcludeAzureAd {
+class const AccessPolicyExcludeAzureAd({
   /// The ID of an Azure group.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The ID of your Azure identity provider.
-  final pulumi.Input<String> identityProviderId;
-
-  /// Creates a new [AccessPolicyExcludeAzureAd].
-  /// [id] The ID of an Azure group.
-  /// [identityProviderId] The ID of your Azure identity provider.
-  const AccessPolicyExcludeAzureAd({
-    required this.id,
-    required this.identityProviderId,
-  });
-
+  required final pulumi.Input<String> identityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -23,10 +16,13 @@ class AccessPolicyExcludeAzureAd {
     };
   }
 
-  factory AccessPolicyExcludeAzureAd.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyExcludeAzureAd(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

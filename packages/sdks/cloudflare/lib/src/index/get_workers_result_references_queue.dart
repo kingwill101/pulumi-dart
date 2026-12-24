@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkersResultReferencesQueue {
+class const GetWorkersResultReferencesQueue({
   /// ID of the queue consumer configuration.
-  final pulumi.Input<String> queueConsumerId;
+  required final pulumi.Input<String> queueConsumerId,
+
   /// ID of the queue.
-  final pulumi.Input<String> queueId;
+  required final pulumi.Input<String> queueId,
+
   /// Name of the queue.
-  final pulumi.Input<String> queueName;
-
-  /// Creates a new [GetWorkersResultReferencesQueue].
-  /// [queueConsumerId] ID of the queue consumer configuration.
-  /// [queueId] ID of the queue.
-  /// [queueName] Name of the queue.
-  const GetWorkersResultReferencesQueue({
-    required this.queueConsumerId,
-    required this.queueId,
-    required this.queueName,
-  });
-
+  required final pulumi.Input<String> queueName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queueConsumerId': queueConsumerId,
@@ -28,11 +20,14 @@ class GetWorkersResultReferencesQueue {
     };
   }
 
-  factory GetWorkersResultReferencesQueue.fromMap(Map<String, dynamic> map) {
-    return GetWorkersResultReferencesQueue(
-      queueConsumerId: pulumi.Input.fromValue(map['queueConsumerId'] as String),
-      queueId: pulumi.Input.fromValue(map['queueId'] as String),
-      queueName: pulumi.Input.fromValue(map['queueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queueConsumerId: pulumi.decodeInput(
+        map['queueConsumerId'],
+        pulumi.decodeString,
+      ),
+      queueId: pulumi.decodeInput(map['queueId'], pulumi.decodeString),
+      queueName: pulumi.decodeInput(map['queueName'], pulumi.decodeString),
     );
   }
 }

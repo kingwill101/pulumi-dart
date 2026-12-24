@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFactoryDataPlaneAccess.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_get_factory_data_plane_access_args_doc}
-class GetFactoryDataPlaneAccessArgs {
+class const GetFactoryDataPlaneAccessArgs({
   /// The resource path to get access relative to factory. Currently only empty string is supported which corresponds to the factory resource.
-  final pulumi.Input<String?>? accessResourcePath;
+  final pulumi.Input<String?>? accessResourcePath,
+
   /// Expiration time for the token. Maximum duration for the token is eight hours and by default the token will expire in eight hours.
-  final pulumi.Input<String?>? expireTime;
+  final pulumi.Input<String?>? expireTime,
+
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// The string with permissions for Data Plane access. Currently only 'r' is supported which grants read only access.
-  final pulumi.Input<String?>? permissions;
+  final pulumi.Input<String?>? permissions,
+
   /// The name of the profile. Currently only the default is supported. The default value is DefaultProfile.
-  final pulumi.Input<String?>? profileName;
+  final pulumi.Input<String?>? profileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Start time for the token. If not specified the current time will be used.
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [GetFactoryDataPlaneAccessArgs].
-  /// [accessResourcePath] The resource path to get access relative to factory. Currently only empty string is supported which corresponds to the factory resource.
-  /// [expireTime] Expiration time for the token. Maximum duration for the token is eight hours and by default the token will expire in eight hours.
-  /// [factoryName] The factory name.
-  /// [permissions] The string with permissions for Data Plane access. Currently only 'r' is supported which grants read only access.
-  /// [profileName] The name of the profile. Currently only the default is supported. The default value is DefaultProfile.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [startTime] Start time for the token. If not specified the current time will be used.
-  const GetFactoryDataPlaneAccessArgs({
-    this.accessResourcePath,
-    this.expireTime,
-    required this.factoryName,
-    this.permissions,
-    this.profileName,
-    required this.resourceGroupName,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessResourcePath': ?accessResourcePath,
@@ -52,15 +40,33 @@ class GetFactoryDataPlaneAccessArgs {
     };
   }
 
-  factory GetFactoryDataPlaneAccessArgs.fromMap(Map<String, dynamic> map) {
-    return GetFactoryDataPlaneAccessArgs(
-      accessResourcePath: (() { final guardedValue = map['accessResourcePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      permissions: (() { final guardedValue = map['permissions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profileName: (() { final guardedValue = map['profileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessResourcePath: pulumi.decodeOptionalInput(
+        map['accessResourcePath'],
+        pulumi.decodeString,
+      ),
+      expireTime: pulumi.decodeOptionalInput(
+        map['expireTime'],
+        pulumi.decodeString,
+      ),
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      permissions: pulumi.decodeOptionalInput(
+        map['permissions'],
+        pulumi.decodeString,
+      ),
+      profileName: pulumi.decodeOptionalInput(
+        map['profileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

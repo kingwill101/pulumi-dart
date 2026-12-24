@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_website_configuration_v2_error_document.dart';
 import 'bucket_website_configuration_v2_index_document.dart';
 import 'bucket_website_configuration_v2_redirect_all_requests_to.dart';
@@ -10,67 +11,100 @@ import 'bucket_website_configuration_v2_routing_rule.dart';
 /// The set of arguments for BucketWebsiteConfigurationV2.
 /// {@endtemplate}
 /// {@macro pulumi_s3_bucket_website_configuration_v2_bucket_website_configuration_v2_args_doc}
-class BucketWebsiteConfigurationV2Args {
+class const BucketWebsiteConfigurationV2Args({
   /// Name of the bucket.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Name of the error document for the website. See below.
-  final pulumi.Input<BucketWebsiteConfigurationV2ErrorDocument?>? errorDocument;
+  final pulumi.Input<BucketWebsiteConfigurationV2ErrorDocument?>? errorDocument,
+
   /// Account ID of the expected bucket owner.
-  final pulumi.Input<String?>? expectedBucketOwner;
+  final pulumi.Input<String?>? expectedBucketOwner,
+
   /// Name of the index document for the website. See below.
-  final pulumi.Input<BucketWebsiteConfigurationV2IndexDocument?>? indexDocument;
+  final pulumi.Input<BucketWebsiteConfigurationV2IndexDocument?>? indexDocument,
+
   /// Redirect behavior for every request to this bucket's website endpoint. See below. Conflicts with `errorDocument`, `indexDocument`, and `routingRule`.
-  final pulumi.Input<BucketWebsiteConfigurationV2RedirectAllRequestsTo?>? redirectAllRequestsTo;
+  final pulumi.Input<BucketWebsiteConfigurationV2RedirectAllRequestsTo?>?
+  redirectAllRequestsTo,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// JSON array containing [routing rules](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-websiteconfiguration-routingrules.html) describing redirect behavior and when redirects are applied. Use this parameter when your routing rules contain empty String values (`""`) as seen in the example above.
-  final pulumi.Input<String?>? routingRuleDetails;
+  final pulumi.Input<String?>? routingRuleDetails,
+
   /// List of rules that define when a redirect is applied and the redirect behavior. See below.
-  final pulumi.Input<List<BucketWebsiteConfigurationV2RoutingRule>?>? routingRules;
-
-  /// Creates a new [BucketWebsiteConfigurationV2Args].
-  /// [bucket] Name of the bucket.
-  /// [errorDocument] Name of the error document for the website. See below.
-  /// [expectedBucketOwner] Account ID of the expected bucket owner.
-  /// [indexDocument] Name of the index document for the website. See below.
-  /// [redirectAllRequestsTo] Redirect behavior for every request to this bucket's website endpoint. See below. Conflicts with `errorDocument`, `indexDocument`, and `routingRule`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routingRuleDetails] JSON array containing [routing rules](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-websiteconfiguration-routingrules.html) describing redirect behavior and when redirects are applied. Use this parameter when your routing rules contain empty String values (`""`) as seen in the example above.
-  /// [routingRules] List of rules that define when a redirect is applied and the redirect behavior. See below.
-  const BucketWebsiteConfigurationV2Args({
-    required this.bucket,
-    this.errorDocument,
-    this.expectedBucketOwner,
-    this.indexDocument,
-    this.redirectAllRequestsTo,
-    this.region,
-    this.routingRuleDetails,
-    this.routingRules,
-  });
-
+  final pulumi.Input<List<BucketWebsiteConfigurationV2RoutingRule>?>?
+  routingRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
-      'errorDocument': ?pulumi.Input.mapOptionalInputValue<BucketWebsiteConfigurationV2ErrorDocument, Map<String, dynamic>>(errorDocument, (value) => value.toMap()),
+      'errorDocument':
+          ?pulumi.Input.mapOptionalInputValue<
+            BucketWebsiteConfigurationV2ErrorDocument,
+            Map<String, dynamic>
+          >(errorDocument, (value) => value.toMap()),
       'expectedBucketOwner': ?expectedBucketOwner,
-      'indexDocument': ?pulumi.Input.mapOptionalInputValue<BucketWebsiteConfigurationV2IndexDocument, Map<String, dynamic>>(indexDocument, (value) => value.toMap()),
-      'redirectAllRequestsTo': ?pulumi.Input.mapOptionalInputValue<BucketWebsiteConfigurationV2RedirectAllRequestsTo, Map<String, dynamic>>(redirectAllRequestsTo, (value) => value.toMap()),
+      'indexDocument':
+          ?pulumi.Input.mapOptionalInputValue<
+            BucketWebsiteConfigurationV2IndexDocument,
+            Map<String, dynamic>
+          >(indexDocument, (value) => value.toMap()),
+      'redirectAllRequestsTo':
+          ?pulumi.Input.mapOptionalInputValue<
+            BucketWebsiteConfigurationV2RedirectAllRequestsTo,
+            Map<String, dynamic>
+          >(redirectAllRequestsTo, (value) => value.toMap()),
       'region': ?region,
       'routingRuleDetails': ?routingRuleDetails,
-      'routingRules': ?pulumi.Input.mapOptionalInputValue<List<BucketWebsiteConfigurationV2RoutingRule>, List<Map<String, dynamic>>>(routingRules, (value) => pulumi.Input.encodeList<BucketWebsiteConfigurationV2RoutingRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'routingRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BucketWebsiteConfigurationV2RoutingRule>,
+            List<Map<String, dynamic>>
+          >(
+            routingRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BucketWebsiteConfigurationV2RoutingRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory BucketWebsiteConfigurationV2Args.fromMap(Map<String, dynamic> map) {
-    return BucketWebsiteConfigurationV2Args(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      errorDocument: (() { final guardedValue = map['errorDocument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BucketWebsiteConfigurationV2ErrorDocument.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      expectedBucketOwner: (() { final guardedValue = map['expectedBucketOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indexDocument: (() { final guardedValue = map['indexDocument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BucketWebsiteConfigurationV2IndexDocument.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      redirectAllRequestsTo: (() { final guardedValue = map['redirectAllRequestsTo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BucketWebsiteConfigurationV2RedirectAllRequestsTo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingRuleDetails: (() { final guardedValue = map['routingRuleDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingRules: (() { final guardedValue = map['routingRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BucketWebsiteConfigurationV2RoutingRule>(guardedValue, (value) => BucketWebsiteConfigurationV2RoutingRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      errorDocument: pulumi.decodeOptionalObjectInput(
+        map['errorDocument'],
+        BucketWebsiteConfigurationV2ErrorDocument.fromMap,
+      ),
+      expectedBucketOwner: pulumi.decodeOptionalInput(
+        map['expectedBucketOwner'],
+        pulumi.decodeString,
+      ),
+      indexDocument: pulumi.decodeOptionalObjectInput(
+        map['indexDocument'],
+        BucketWebsiteConfigurationV2IndexDocument.fromMap,
+      ),
+      redirectAllRequestsTo: pulumi.decodeOptionalObjectInput(
+        map['redirectAllRequestsTo'],
+        BucketWebsiteConfigurationV2RedirectAllRequestsTo.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routingRuleDetails: pulumi.decodeOptionalInput(
+        map['routingRuleDetails'],
+        pulumi.decodeString,
+      ),
+      routingRules: pulumi.decodeOptionalInput(
+        map['routingRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketWebsiteConfigurationV2RoutingRule.fromMap,
+        ),
+      ),
     );
   }
 }

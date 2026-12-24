@@ -1,33 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scope_target_target_identifier_target_id.dart';
 
-class ScopeTargetTargetIdentifier {
+class const ScopeTargetTargetIdentifier({
   /// Identifier for a target, which is currently always an account ID.
-  final pulumi.Input<ScopeTargetTargetIdentifierTargetId> targetId;
+  required final pulumi.Input<ScopeTargetTargetIdentifierTargetId> targetId,
+
   /// Type of a target. A target type is currently always `ACCOUNT`.
-  final pulumi.Input<String> targetType;
-
-  /// Creates a new [ScopeTargetTargetIdentifier].
-  /// [targetId] Identifier for a target, which is currently always an account ID.
-  /// [targetType] Type of a target. A target type is currently always `ACCOUNT`.
-  const ScopeTargetTargetIdentifier({
-    required this.targetId,
-    required this.targetType,
-  });
-
+  required final pulumi.Input<String> targetType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'targetId': pulumi.Input.mapInputValue<ScopeTargetTargetIdentifierTargetId, Map<String, dynamic>>(targetId, (value) => value.toMap()),
+      'targetId':
+          pulumi.Input.mapInputValue<
+            ScopeTargetTargetIdentifierTargetId,
+            Map<String, dynamic>
+          >(targetId, (value) => value.toMap()),
       'targetType': targetType,
     };
   }
 
-  factory ScopeTargetTargetIdentifier.fromMap(Map<String, dynamic> map) {
-    return ScopeTargetTargetIdentifier(
-      targetId: pulumi.Input.fromValue(ScopeTargetTargetIdentifierTargetId.fromMap((map['targetId']! as Map).cast<String, dynamic>())),
-      targetType: pulumi.Input.fromValue(map['targetType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetId: pulumi.decodeObjectInput(
+        map['targetId'],
+        ScopeTargetTargetIdentifierTargetId.fromMap,
+      ),
+      targetType: pulumi.decodeInput(map['targetType'], pulumi.decodeString),
     );
   }
 }

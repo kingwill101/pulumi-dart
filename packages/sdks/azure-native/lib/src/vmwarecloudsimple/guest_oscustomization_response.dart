@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Guest OS Customization properties
-class GuestOSCustomizationResponse {
+class const GuestOSCustomizationResponse({
   /// List of dns servers to use
-  final pulumi.Input<List<String>?>? dnsServers;
+  final pulumi.Input<List<String>?>? dnsServers,
+
   /// Virtual Machine hostname
-  final pulumi.Input<String?>? hostName;
+  final pulumi.Input<String?>? hostName,
+
   /// Password for login
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// id of customization policy
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// Username for login
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [GuestOSCustomizationResponse].
-  /// [dnsServers] List of dns servers to use
-  /// [hostName] Virtual Machine hostname
-  /// [password] Password for login
-  /// [policyId] id of customization policy
-  /// [username] Username for login
-  const GuestOSCustomizationResponse({
-    this.dnsServers,
-    this.hostName,
-    this.password,
-    this.policyId,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsServers': ?dnsServers,
@@ -39,13 +29,28 @@ class GuestOSCustomizationResponse {
     };
   }
 
-  factory GuestOSCustomizationResponse.fromMap(Map<String, dynamic> map) {
-    return GuestOSCustomizationResponse(
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      hostName: (() { final guardedValue = map['hostName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hostName: pulumi.decodeOptionalInput(
+        map['hostName'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

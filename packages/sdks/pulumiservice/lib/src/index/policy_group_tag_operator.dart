@@ -1,21 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum PolicyGroupTagOperator implements pulumi.PulumiEnum<String> {
+enum PolicyGroupTagOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   equals("equals"),
   notEquals("notEquals"),
   exists("exists"),
   notExists("notExists");
 
-  const PolicyGroupTagOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyGroupTagOperator fromValue(String value) {
-    for (final item in PolicyGroupTagOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyGroupTagOperator value: $value');
-  }
+  static PolicyGroupTagOperator fromValue(String value) => switch (value) {
+    "equals" => .equals,
+    "notEquals" => .notEquals,
+    "exists" => .exists,
+    "notExists" => .notExists,
+    _ => throw ArgumentError('Unknown PolicyGroupTagOperator value: $value'),
+  };
 }

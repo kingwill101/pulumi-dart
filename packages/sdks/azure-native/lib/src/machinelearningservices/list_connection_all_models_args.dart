@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listConnectionAllModels.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_list_connection_all_models_args_doc}
-class ListConnectionAllModelsArgs {
+class const ListConnectionAllModelsArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ListConnectionAllModelsArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const ListConnectionAllModelsArgs({
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListConnectionAllModelsArgs {
     };
   }
 
-  factory ListConnectionAllModelsArgs.fromMap(Map<String, dynamic> map) {
-    return ListConnectionAllModelsArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

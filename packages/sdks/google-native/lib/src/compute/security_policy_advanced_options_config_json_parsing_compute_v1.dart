@@ -1,20 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1 implements pulumi.PulumiEnum<String> {
+enum SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   disabled("DISABLED"),
   standard("STANDARD"),
   standardWithGraphql("STANDARD_WITH_GRAPHQL");
 
-  const SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1 fromValue(String value) {
-    for (final item in SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1 value: $value');
-  }
+  static SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1 fromValue(
+    String value,
+  ) => switch (value) {
+    "DISABLED" => .disabled,
+    "STANDARD" => .standard,
+    "STANDARD_WITH_GRAPHQL" => .standardWithGraphql,
+    _ => throw ArgumentError(
+      'Unknown SecurityPolicyAdvancedOptionsConfigJsonParsingComputeV1 value: $value',
+    ),
+  };
 }

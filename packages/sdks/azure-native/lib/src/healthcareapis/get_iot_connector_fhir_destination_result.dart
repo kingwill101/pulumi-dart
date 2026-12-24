@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iot_mapping_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getIotConnectorFhirDestination.
-class GetIotConnectorFhirDestinationResult {
+class const GetIotConnectorFhirDestinationResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// An etag associated with the resource, used for optimistic concurrency when editing it.
-  final String? etag;
+  final String? etag,
+
   /// FHIR Mappings
-  final IotMappingPropertiesResponse? fhirMapping;
+  final IotMappingPropertiesResponse? fhirMapping,
+
   /// Fully qualified resource id of the FHIR service to connect to.
-  final String? fhirServiceResourceId;
+  final String? fhirServiceResourceId,
+
   /// The resource identifier.
-  final String? id;
+  final String? id,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// The resource name.
-  final String? name;
+  final String? name,
+
   /// Determines how resource identity is resolved on the destination.
-  final String? resourceIdentityResolutionType;
+  final String? resourceIdentityResolutionType,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The resource type.
-  final String? type;
-
-  /// Creates a new [GetIotConnectorFhirDestinationResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] An etag associated with the resource, used for optimistic concurrency when editing it.
-  /// [fhirMapping] FHIR Mappings
-  /// [fhirServiceResourceId] Fully qualified resource id of the FHIR service to connect to.
-  /// [id] The resource identifier.
-  /// [location] The resource location.
-  /// [name] The resource name.
-  /// [resourceIdentityResolutionType] Determines how resource identity is resolved on the destination.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [type] The resource type.
-  const GetIotConnectorFhirDestinationResult({
-    this.azureApiVersion,
-    this.etag,
-    this.fhirMapping,
-    this.fhirServiceResourceId,
-    this.id,
-    this.location,
-    this.name,
-    this.resourceIdentityResolutionType,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,18 +52,33 @@ class GetIotConnectorFhirDestinationResult {
     };
   }
 
-  factory GetIotConnectorFhirDestinationResult.fromMap(Map<String, dynamic> map) {
-    return GetIotConnectorFhirDestinationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fhirMapping: (() { final guardedValue = map['fhirMapping']; if (guardedValue == null) return null; return IotMappingPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      fhirServiceResourceId: (() { final guardedValue = map['fhirServiceResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceIdentityResolutionType: (() { final guardedValue = map['resourceIdentityResolutionType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      fhirMapping: pulumi.decodeNullableObject(
+        map['fhirMapping'],
+        IotMappingPropertiesResponse.fromMap,
+      ),
+      fhirServiceResourceId: pulumi.decodeOptional(
+        map['fhirServiceResourceId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceIdentityResolutionType: pulumi.decodeOptional(
+        map['resourceIdentityResolutionType'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

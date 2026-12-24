@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resiliency_policy_args.dart';
 import 'resiliency_policy_policy.dart';
 import 'resiliency_policy_state.dart';
@@ -274,27 +275,36 @@ import 'resiliency_policy_timeouts.dart';
 class ResiliencyPolicy extends pulumi.CustomResource {
   /// ARN of the Resiliency Policy.
   late final pulumi.Output<String> arn;
+
   /// Data Location Constraint of the Policy.
   /// Valid values are `AnyLocation`, `SameContinent`, and `SameCountry`.
   late final pulumi.Output<String> dataLocationConstraint;
+
   /// Description of Resiliency Policy.
   late final pulumi.Output<String?> description;
+
   /// Estimated Cost Tier of the Resiliency Policy.
   late final pulumi.Output<String> estimatedCostTier;
+
   /// Name of Resiliency Policy.
   /// Must be between 2 and 60 characters long.
   /// Must start with an alphanumeric character and contain alphanumeric characters, underscores, or hyphens.
   late final pulumi.Output<String> name;
+
   /// The type of resiliency policy to be created, including the recovery time objective (RTO) and recovery point objective (RPO) in seconds. See `policy`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<ResiliencyPolicyPolicy?> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Resiliency Policy Tier.
   /// Valid values are `MissionCritical`, `Critical`, `Important`, `CoreServices`, `NonCritical`, and `NotApplicable`.
   late final pulumi.Output<String> tier;
@@ -309,22 +319,42 @@ class ResiliencyPolicy extends pulumi.CustomResource {
     ResiliencyPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/resiliencyPolicy:ResiliencyPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/resiliencyPolicy:ResiliencyPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     dataLocationConstraint = registerOutput<String>('dataLocationConstraint');
     description = registerOutput<String?>('description');
     estimatedCostTier = registerOutput<String>('estimatedCostTier');
     this.name = registerOutput<String>('name');
-    policy = registerOutput<ResiliencyPolicyPolicy?>('policy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policy = registerOutput<ResiliencyPolicyPolicy?>(
+      'policy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
-    timeouts = registerOutput<ResiliencyPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResiliencyPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ResiliencyPolicy] resource's state with the given [name] and [id].
@@ -346,22 +376,42 @@ class ResiliencyPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/resiliencyPolicy:ResiliencyPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/resiliencyPolicy:ResiliencyPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     dataLocationConstraint = registerOutput<String>('dataLocationConstraint');
     description = registerOutput<String?>('description');
     estimatedCostTier = registerOutput<String>('estimatedCostTier');
     this.name = registerOutput<String>('name');
-    policy = registerOutput<ResiliencyPolicyPolicy?>('policy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policy = registerOutput<ResiliencyPolicyPolicy?>(
+      'policy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
-    timeouts = registerOutput<ResiliencyPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResiliencyPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ResiliencyPolicy] resource.
@@ -377,12 +427,32 @@ class ResiliencyPolicy extends pulumi.CustomResource {
     dataLocationConstraint = registerOutput<String>('dataLocationConstraint');
     description = registerOutput<String?>('description');
     estimatedCostTier = registerOutput<String>('estimatedCostTier');
-    this.name = registerOutput<String>('name');
-    policy = registerOutput<ResiliencyPolicyPolicy?>('policy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    policy = registerOutput<ResiliencyPolicyPolicy?>(
+      'policy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
-    timeouts = registerOutput<ResiliencyPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResiliencyPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResiliencyPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResiliencyPolicyTimeouts.fromMap),
+    );
   }
 }

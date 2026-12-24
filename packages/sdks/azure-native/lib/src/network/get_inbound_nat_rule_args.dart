@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInboundNatRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_inbound_nat_rule_args_doc}
-class GetInboundNatRuleArgs {
+class const GetInboundNatRuleArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the inbound NAT rule.
-  final pulumi.Input<String> inboundNatRuleName;
+  required final pulumi.Input<String> inboundNatRuleName,
+
   /// The name of the load balancer.
-  final pulumi.Input<String> loadBalancerName;
+  required final pulumi.Input<String> loadBalancerName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInboundNatRuleArgs].
-  /// [expand] Expands referenced resources.
-  /// [inboundNatRuleName] The name of the inbound NAT rule.
-  /// [loadBalancerName] The name of the load balancer.
-  /// [resourceGroupName] The name of the resource group.
-  const GetInboundNatRuleArgs({
-    this.expand,
-    required this.inboundNatRuleName,
-    required this.loadBalancerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,21 @@ class GetInboundNatRuleArgs {
     };
   }
 
-  factory GetInboundNatRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetInboundNatRuleArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inboundNatRuleName: pulumi.Input.fromValue(map['inboundNatRuleName'] as String),
-      loadBalancerName: pulumi.Input.fromValue(map['loadBalancerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      inboundNatRuleName: pulumi.decodeInput(
+        map['inboundNatRuleName'],
+        pulumi.decodeString,
+      ),
+      loadBalancerName: pulumi.decodeInput(
+        map['loadBalancerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

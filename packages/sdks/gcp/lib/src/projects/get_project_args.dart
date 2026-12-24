@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProject.
 /// {@endtemplate}
 /// {@macro pulumi_projects_get_project_get_project_args_doc}
-class GetProjectArgs {
+class const GetProjectArgs({
   /// A string filter as defined in the [REST API](https://docs.cloud.google.com/resource-manager/reference/rest/v1/projects/list#query-parameters).
-  final pulumi.Input<String> filter;
-
-  /// Creates a new [GetProjectArgs].
-  /// [filter] A string filter as defined in the [REST API](https://docs.cloud.google.com/resource-manager/reference/rest/v1/projects/list#query-parameters).
-  const GetProjectArgs({
-    required this.filter,
-  });
-
+  required final pulumi.Input<String> filter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': filter,
-    };
+    return <String, dynamic>{'filter': filter};
   }
 
-  factory GetProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectArgs(
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(filter: pulumi.decodeInput(map['filter'], pulumi.decodeString));
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProvisionedProductOutput {
+class const ProvisionedProductOutput({
   /// The description of the output.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The output key.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The output value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ProvisionedProductOutput].
-  /// [description] The description of the output.
-  /// [key] The output key.
-  /// [value] The output value.
-  const ProvisionedProductOutput({
-    this.description,
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,14 @@ class ProvisionedProductOutput {
     };
   }
 
-  factory ProvisionedProductOutput.fromMap(Map<String, dynamic> map) {
-    return ProvisionedProductOutput(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

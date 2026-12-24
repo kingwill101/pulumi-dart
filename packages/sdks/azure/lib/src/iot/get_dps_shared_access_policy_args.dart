@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDpsSharedAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iot_get_dps_shared_access_policy_get_dps_shared_access_policy_args_doc}
-class GetDpsSharedAccessPolicyArgs {
+class const GetDpsSharedAccessPolicyArgs({
   /// Specifies the name of the IoT Hub Device Provisioning service to which the Shared Access Policy belongs.
-  final pulumi.Input<String> iothubDpsName;
+  required final pulumi.Input<String> iothubDpsName,
+
   /// Specifies the name of the IotHub Shared Access Policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group under which the IotHub Shared Access Policy resource exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDpsSharedAccessPolicyArgs].
-  /// [iothubDpsName] Specifies the name of the IoT Hub Device Provisioning service to which the Shared Access Policy belongs.
-  /// [name] Specifies the name of the IotHub Shared Access Policy.
-  /// [resourceGroupName] Specifies the name of the resource group under which the IotHub Shared Access Policy resource exists.
-  const GetDpsSharedAccessPolicyArgs({
-    required this.iothubDpsName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'iothubDpsName': iothubDpsName,
@@ -32,11 +24,17 @@ class GetDpsSharedAccessPolicyArgs {
     };
   }
 
-  factory GetDpsSharedAccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDpsSharedAccessPolicyArgs(
-      iothubDpsName: pulumi.Input.fromValue(map['iothubDpsName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      iothubDpsName: pulumi.decodeInput(
+        map['iothubDpsName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

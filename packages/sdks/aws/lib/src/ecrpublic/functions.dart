@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authorization_token_args.dart';
 import 'get_authorization_token_result.dart';
 import 'get_images_args.dart';
@@ -118,11 +119,13 @@ pulumi.Output<GetAuthorizationTokenResult> getAuthorizationTokenOutput(
   GetAuthorizationTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecrpublic/getAuthorizationToken:getAuthorizationToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecrpublic/getAuthorizationToken:getAuthorizationToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationTokenResult.fromMap);
 }
 
 /// The ECR Public Images data source allows the list of images in a specified public repository to be retrieved.
@@ -229,9 +232,11 @@ pulumi.Output<GetImagesResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecrpublic/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecrpublic/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesResult.fromMap);
 }

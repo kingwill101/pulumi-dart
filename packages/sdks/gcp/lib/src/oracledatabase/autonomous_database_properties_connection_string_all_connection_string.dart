@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutonomousDatabasePropertiesConnectionStringAllConnectionString {
+class const AutonomousDatabasePropertiesConnectionStringAllConnectionString({
   /// The database service provides the highest level of resources to each SQL
   /// statement.
-  final pulumi.Input<String?>? high;
+  final pulumi.Input<String?>? high,
+
   /// The database service provides the least level of resources to each SQL
   /// statement.
-  final pulumi.Input<String?>? low;
+  final pulumi.Input<String?>? low,
+
   /// The database service provides a lower level of resources to each SQL
   /// statement.
-  final pulumi.Input<String?>? medium;
-
-  /// Creates a new [AutonomousDatabasePropertiesConnectionStringAllConnectionString].
-  /// [high] The database service provides the highest level of resources to each SQL
-  /// [low] The database service provides the least level of resources to each SQL
-  /// [medium] The database service provides a lower level of resources to each SQL
-  const AutonomousDatabasePropertiesConnectionStringAllConnectionString({
-    this.high,
-    this.low,
-    this.medium,
-  });
-
+  final pulumi.Input<String?>? medium,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'high': ?high,
-      'low': ?low,
-      'medium': ?medium,
-    };
+    return <String, dynamic>{'high': ?high, 'low': ?low, 'medium': ?medium};
   }
 
-  factory AutonomousDatabasePropertiesConnectionStringAllConnectionString.fromMap(Map<String, dynamic> map) {
-    return AutonomousDatabasePropertiesConnectionStringAllConnectionString(
-      high: (() { final guardedValue = map['high']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      low: (() { final guardedValue = map['low']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      medium: (() { final guardedValue = map['medium']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      high: pulumi.decodeOptionalInput(map['high'], pulumi.decodeString),
+      low: pulumi.decodeOptionalInput(map['low'], pulumi.decodeString),
+      medium: pulumi.decodeOptionalInput(map['medium'], pulumi.decodeString),
     );
   }
 }

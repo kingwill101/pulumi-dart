@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureClusterControlPlaneSshConfig {
+class const AzureClusterControlPlaneSshConfig({
   /// The SSH public key data for VMs managed by Anthos. This accepts the authorizedKeys file format used in OpenSSH according to the sshd(8) manual page.
-  final pulumi.Input<String> authorizedKey;
-
-  /// Creates a new [AzureClusterControlPlaneSshConfig].
-  /// [authorizedKey] The SSH public key data for VMs managed by Anthos. This accepts the authorizedKeys file format used in OpenSSH according to the sshd(8) manual page.
-  const AzureClusterControlPlaneSshConfig({
-    required this.authorizedKey,
-  });
-
+  required final pulumi.Input<String> authorizedKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authorizedKey': authorizedKey,
-    };
+    return <String, dynamic>{'authorizedKey': authorizedKey};
   }
 
-  factory AzureClusterControlPlaneSshConfig.fromMap(Map<String, dynamic> map) {
-    return AzureClusterControlPlaneSshConfig(
-      authorizedKey: pulumi.Input.fromValue(map['authorizedKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedKey: pulumi.decodeInput(
+        map['authorizedKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

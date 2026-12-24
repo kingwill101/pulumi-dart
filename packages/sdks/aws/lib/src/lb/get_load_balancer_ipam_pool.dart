@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerIpamPool {
-  final pulumi.Input<String> ipv4IpamPoolId;
-
-  /// Creates a new [GetLoadBalancerIpamPool].
-  /// [ipv4IpamPoolId] Required.
-  const GetLoadBalancerIpamPool({
-    required this.ipv4IpamPoolId,
-  });
-
+class const GetLoadBalancerIpamPool({
+  required final pulumi.Input<String> ipv4IpamPoolId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipv4IpamPoolId': ipv4IpamPoolId,
-    };
+    return <String, dynamic>{'ipv4IpamPoolId': ipv4IpamPoolId};
   }
 
-  factory GetLoadBalancerIpamPool.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerIpamPool(
-      ipv4IpamPoolId: pulumi.Input.fromValue(map['ipv4IpamPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4IpamPoolId: pulumi.decodeInput(
+        map['ipv4IpamPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

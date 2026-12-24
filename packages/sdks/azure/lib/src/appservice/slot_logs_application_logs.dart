@@ -1,33 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slot_logs_application_logs_azure_blob_storage.dart';
 
-class SlotLogsApplicationLogs {
+class const SlotLogsApplicationLogs({
   /// An `azureBlobStorage` block as defined below.
-  final pulumi.Input<SlotLogsApplicationLogsAzureBlobStorage?>? azureBlobStorage;
+  final pulumi.Input<SlotLogsApplicationLogsAzureBlobStorage?>?
+  azureBlobStorage,
+
   /// The file system log level. Possible values are `Off`, `Error`, `Warning`, `Information`, and `Verbose`. Defaults to `Off`.
-  final pulumi.Input<String?>? fileSystemLevel;
-
-  /// Creates a new [SlotLogsApplicationLogs].
-  /// [azureBlobStorage] An `azureBlobStorage` block as defined below.
-  /// [fileSystemLevel] The file system log level. Possible values are `Off`, `Error`, `Warning`, `Information`, and `Verbose`. Defaults to `Off`.
-  const SlotLogsApplicationLogs({
-    this.azureBlobStorage,
-    this.fileSystemLevel,
-  });
-
+  final pulumi.Input<String?>? fileSystemLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'azureBlobStorage': ?pulumi.Input.mapOptionalInputValue<SlotLogsApplicationLogsAzureBlobStorage, Map<String, dynamic>>(azureBlobStorage, (value) => value.toMap()),
+      'azureBlobStorage':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotLogsApplicationLogsAzureBlobStorage,
+            Map<String, dynamic>
+          >(azureBlobStorage, (value) => value.toMap()),
       'fileSystemLevel': ?fileSystemLevel,
     };
   }
 
-  factory SlotLogsApplicationLogs.fromMap(Map<String, dynamic> map) {
-    return SlotLogsApplicationLogs(
-      azureBlobStorage: (() { final guardedValue = map['azureBlobStorage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotLogsApplicationLogsAzureBlobStorage.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fileSystemLevel: (() { final guardedValue = map['fileSystemLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureBlobStorage: pulumi.decodeOptionalObjectInput(
+        map['azureBlobStorage'],
+        SlotLogsApplicationLogsAzureBlobStorage.fromMap,
+      ),
+      fileSystemLevel: pulumi.decodeOptionalInput(
+        map['fileSystemLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

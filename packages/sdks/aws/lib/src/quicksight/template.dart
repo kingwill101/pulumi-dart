@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'template_args.dart';
 import 'template_permission.dart';
 import 'template_source_entity.dart';
@@ -671,34 +672,48 @@ import 'template_state.dart';
 class Template extends pulumi.CustomResource {
   /// ARN of the template.
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Time that the template was created.
   late final pulumi.Output<String> createdTime;
+
   /// Time that the template was last updated.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// Display name for the template.
   late final pulumi.Output<String> name;
+
   /// Set of resource permissions on the template. Maximum of 64 items. See `permissions` Block.
   late final pulumi.Output<List<TemplatePermission>?> permissions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Entity that you are using as a source when you create the template (analysis or template). Only one of `definition` or `sourceEntity` should be configured. See `sourceEntity` Block.
   late final pulumi.Output<TemplateSourceEntity?> sourceEntity;
+
   /// ARN of an analysis or template that was used to create this template.
   late final pulumi.Output<String> sourceEntityArn;
+
   /// Template creation status.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Identifier for the template.
   late final pulumi.Output<String> templateId;
+
   /// Description of the current template version being created/updated.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> versionDescription;
+
   /// Version number of the template version.
   late final pulumi.Output<int> versionNumber;
 
@@ -711,23 +726,45 @@ class Template extends pulumi.CustomResource {
     TemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/template:Template',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/template:Template',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     createdTime = registerOutput<String>('createdTime');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<TemplatePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TemplatePermission>(guardedValue, (value) => TemplatePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<TemplatePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TemplatePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sourceEntity = registerOutput<TemplateSourceEntity?>('sourceEntity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TemplateSourceEntity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceEntity = registerOutput<TemplateSourceEntity?>(
+      'sourceEntity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TemplateSourceEntity.fromMap),
+    );
     sourceEntityArn = registerOutput<String>('sourceEntityArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     versionDescription = registerOutput<String>('versionDescription');
     versionNumber = registerOutput<int>('versionNumber');
@@ -752,23 +789,45 @@ class Template extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/template:Template',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/template:Template',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     createdTime = registerOutput<String>('createdTime');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<TemplatePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TemplatePermission>(guardedValue, (value) => TemplatePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<TemplatePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TemplatePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sourceEntity = registerOutput<TemplateSourceEntity?>('sourceEntity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TemplateSourceEntity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceEntity = registerOutput<TemplateSourceEntity?>(
+      'sourceEntity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TemplateSourceEntity.fromMap),
+    );
     sourceEntityArn = registerOutput<String>('sourceEntityArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     versionDescription = registerOutput<String>('versionDescription');
     versionNumber = registerOutput<int>('versionNumber');
@@ -787,14 +846,36 @@ class Template extends pulumi.CustomResource {
     awsAccountId = registerOutput<String>('awsAccountId');
     createdTime = registerOutput<String>('createdTime');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<TemplatePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TemplatePermission>(guardedValue, (value) => TemplatePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    permissions = registerOutput<List<TemplatePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TemplatePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sourceEntity = registerOutput<TemplateSourceEntity?>('sourceEntity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TemplateSourceEntity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceEntity = registerOutput<TemplateSourceEntity?>(
+      'sourceEntity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TemplateSourceEntity.fromMap),
+    );
     sourceEntityArn = registerOutput<String>('sourceEntityArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     versionDescription = registerOutput<String>('versionDescription');
     versionNumber = registerOutput<int>('versionNumber');

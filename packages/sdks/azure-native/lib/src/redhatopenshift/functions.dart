@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_machine_pool_args.dart';
 import 'get_machine_pool_result.dart';
 import 'get_open_shift_cluster_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetMachinePoolResult> getMachinePoolOutput(
   GetMachinePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:getMachinePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachinePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:getMachinePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachinePoolResult.fromMap);
 }
 
 /// The operation returns properties of a OpenShift cluster.
@@ -69,11 +72,13 @@ pulumi.Output<GetOpenShiftClusterResult> getOpenShiftClusterOutput(
   GetOpenShiftClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:getOpenShiftCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenShiftClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:getOpenShiftCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenShiftClusterResult.fromMap);
 }
 
 /// The operation returns properties of a Secret.
@@ -100,11 +105,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// The operation returns properties of a SyncIdentityProvider.
@@ -131,11 +138,13 @@ pulumi.Output<GetSyncIdentityProviderResult> getSyncIdentityProviderOutput(
   GetSyncIdentityProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:getSyncIdentityProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSyncIdentityProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:getSyncIdentityProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSyncIdentityProviderResult.fromMap);
 }
 
 /// The operation returns properties of a SyncSet.
@@ -162,11 +171,13 @@ pulumi.Output<GetSyncSetResult> getSyncSetOutput(
   GetSyncSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:getSyncSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSyncSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:getSyncSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSyncSetResult.fromMap);
 }
 
 /// The operation returns the admin kubeconfig.
@@ -176,7 +187,8 @@ pulumi.Output<GetSyncSetResult> getSyncSetOutput(
 /// Other available API versions: 2022-09-04, 2023-04-01, 2023-07-01-preview, 2023-09-04, 2024-08-12-preview, 2025-07-25. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native redhatopenshift [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_redhatopenshift_list_open_shift_cluster_admin_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListOpenShiftClusterAdminCredentialsResult> listOpenShiftClusterAdminCredentials(
+Future<ListOpenShiftClusterAdminCredentialsResult>
+listOpenShiftClusterAdminCredentials(
   ListOpenShiftClusterAdminCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -189,15 +201,18 @@ Future<ListOpenShiftClusterAdminCredentialsResult> listOpenShiftClusterAdminCred
   return ListOpenShiftClusterAdminCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListOpenShiftClusterAdminCredentialsResult> listOpenShiftClusterAdminCredentialsOutput(
+pulumi.Output<ListOpenShiftClusterAdminCredentialsResult>
+listOpenShiftClusterAdminCredentialsOutput(
   ListOpenShiftClusterAdminCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:listOpenShiftClusterAdminCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListOpenShiftClusterAdminCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:listOpenShiftClusterAdminCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListOpenShiftClusterAdminCredentialsResult.fromMap);
 }
 
 /// The operation returns the credentials.
@@ -220,13 +235,16 @@ Future<ListOpenShiftClusterCredentialsResult> listOpenShiftClusterCredentials(
   return ListOpenShiftClusterCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListOpenShiftClusterCredentialsResult> listOpenShiftClusterCredentialsOutput(
+pulumi.Output<ListOpenShiftClusterCredentialsResult>
+listOpenShiftClusterCredentialsOutput(
   ListOpenShiftClusterCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redhatopenshift:listOpenShiftClusterCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListOpenShiftClusterCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redhatopenshift:listOpenShiftClusterCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListOpenShiftClusterCredentialsResult.fromMap);
 }

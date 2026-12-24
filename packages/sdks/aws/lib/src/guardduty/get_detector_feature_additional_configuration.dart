@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDetectorFeatureAdditionalConfiguration {
+class const GetDetectorFeatureAdditionalConfiguration({
   /// Name of the detector feature.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Current status of the detector.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetDetectorFeatureAdditionalConfiguration].
-  /// [name] Name of the detector feature.
-  /// [status] Current status of the detector.
-  const GetDetectorFeatureAdditionalConfiguration({
-    required this.name,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'status': status,
-    };
+    return <String, dynamic>{'name': name, 'status': status};
   }
 
-  factory GetDetectorFeatureAdditionalConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetDetectorFeatureAdditionalConfiguration(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

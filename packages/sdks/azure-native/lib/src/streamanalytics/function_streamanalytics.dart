@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_args.dart';
 
 /// A function object, containing all information associated with the named function. All functions are contained under a streaming job.
@@ -598,10 +599,13 @@ import 'function_args.dart';
 class FunctionStreamanalytics extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource name
   late final pulumi.Output<String?> name;
+
   /// The properties that are associated with a function.
   late final pulumi.Output<dynamic> properties;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -614,11 +618,11 @@ class FunctionStreamanalytics extends pulumi.CustomResource {
     FunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:streamanalytics:Function',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:streamanalytics:Function',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String?>('name');
     properties = registerOutput<dynamic>('properties');
@@ -635,7 +639,7 @@ class FunctionStreamanalytics extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     properties = registerOutput<dynamic>('properties');
     type = registerOutput<String>('type');
   }

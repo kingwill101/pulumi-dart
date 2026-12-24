@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProvider.
 /// {@endtemplate}
 /// {@macro pulumi_attestation_get_provider_get_provider_args_doc}
-class GetProviderArgs {
+class const GetProviderArgs({
   /// The name of this Attestation Provider.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Attestation Provider exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProviderArgs].
-  /// [name] The name of this Attestation Provider.
-  /// [resourceGroupName] The name of the Resource Group where the Attestation Provider exists.
-  const GetProviderArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetProviderArgs {
     };
   }
 
-  factory GetProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetProviderArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

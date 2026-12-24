@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the parameters for the url rewrite action.
-class UrlRewriteActionParametersResponse {
+class const UrlRewriteActionParametersResponse({
   /// Define the relative URL to which the above requests will be rewritten by.
-  final pulumi.Input<String> destination;
+  required final pulumi.Input<String> destination,
+
   /// Whether to preserve unmatched path. Default value is true.
-  final pulumi.Input<bool?>? preserveUnmatchedPath;
+  final pulumi.Input<bool?>? preserveUnmatchedPath,
+
   /// define a request URI pattern that identifies the type of requests that may be rewritten. If value is blank, all strings are matched.
-  final pulumi.Input<String> sourcePattern;
+  required final pulumi.Input<String> sourcePattern,
+
   /// Expected value is 'DeliveryRuleUrlRewriteActionParameters'.
-  final pulumi.Input<String> typeName;
-
-  /// Creates a new [UrlRewriteActionParametersResponse].
-  /// [destination] Define the relative URL to which the above requests will be rewritten by.
-  /// [preserveUnmatchedPath] Whether to preserve unmatched path. Default value is true.
-  /// [sourcePattern] define a request URI pattern that identifies the type of requests that may be rewritten. If value is blank, all strings are matched.
-  /// [typeName] Expected value is 'DeliveryRuleUrlRewriteActionParameters'.
-  const UrlRewriteActionParametersResponse({
-    required this.destination,
-    this.preserveUnmatchedPath,
-    required this.sourcePattern,
-    required this.typeName,
-  });
-
+  required final pulumi.Input<String> typeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destination': destination,
@@ -34,12 +25,18 @@ class UrlRewriteActionParametersResponse {
     };
   }
 
-  factory UrlRewriteActionParametersResponse.fromMap(Map<String, dynamic> map) {
-    return UrlRewriteActionParametersResponse(
-      destination: pulumi.Input.fromValue(map['destination'] as String),
-      preserveUnmatchedPath: (() { final guardedValue = map['preserveUnmatchedPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sourcePattern: pulumi.Input.fromValue(map['sourcePattern'] as String),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeInput(map['destination'], pulumi.decodeString),
+      preserveUnmatchedPath: pulumi.decodeOptionalInput(
+        map['preserveUnmatchedPath'],
+        pulumi.decodeBool,
+      ),
+      sourcePattern: pulumi.decodeInput(
+        map['sourcePattern'],
+        pulumi.decodeString,
+      ),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

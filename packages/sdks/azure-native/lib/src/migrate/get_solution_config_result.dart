@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSolutionConfig.
-class GetSolutionConfigResult {
+class const GetSolutionConfigResult({
   /// Gets or sets the publisher sas uri for the solution.
-  final String? publisherSasUri;
-
-  /// Creates a new [GetSolutionConfigResult].
-  /// [publisherSasUri] Gets or sets the publisher sas uri for the solution.
-  const GetSolutionConfigResult({
-    this.publisherSasUri,
-  });
-
+  final String? publisherSasUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publisherSasUri': ?publisherSasUri,
-    };
+    return <String, dynamic>{'publisherSasUri': ?publisherSasUri};
   }
 
-  factory GetSolutionConfigResult.fromMap(Map<String, dynamic> map) {
-    return GetSolutionConfigResult(
-      publisherSasUri: (() { final guardedValue = map['publisherSasUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publisherSasUri: pulumi.decodeOptional(
+        map['publisherSasUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

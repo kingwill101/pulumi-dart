@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_gateway_mcp_server_args.dart';
 import 'action_gateway_mcp_server_discovered_tool.dart';
 import 'action_gateway_mcp_server_state.dart';
@@ -608,58 +609,85 @@ import 'action_gateway_mcp_server_state.dart';
 class ActionGatewayMcpServer extends pulumi.CustomResource {
   /// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
   late final pulumi.Output<String?> apiKey;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
   late final pulumi.Output<String?> apiKeyWo;
+
   /// The version of `apiKeyWo`. Changing it registers the server again with the new key.
   late final pulumi.Output<int?> apiKeyWoVersion;
+
   /// When the server was registered.
   late final pulumi.Output<String> createdAt;
+
   /// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
   late final pulumi.Output<String> credentialRef;
+
   /// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
   late final pulumi.Output<String> credentialRefSource;
+
   /// The description shown on the server's catalog card, at most 1024 characters.
   late final pulumi.Output<String?> description;
+
   /// The tools discovered on the server.
-  late final pulumi.Output<List<ActionGatewayMcpServerDiscoveredTool>> discoveredTools;
+  late final pulumi.Output<List<ActionGatewayMcpServerDiscoveredTool>>
+  discoveredTools;
+
   /// The slugs of the discovered tools to enable, such as `docsSearch`. Every other tool of the server is disabled. When omitted, Terraform does not manage which tools are enabled. Changing this discovers the server's tools again before enabling them.
   late final pulumi.Output<List<String>> enabledTools;
+
   /// The HTTPS URL of the server's MCP endpoint. Its host must resolve only to public IP addresses.
   late final pulumi.Output<String> endpoint;
+
   /// When the server's tools were last discovered.
   late final pulumi.Output<String> lastSyncedAt;
+
   /// How long, in seconds, a user's authorization may be reused before they must consent again. `0` means 30 days.
   late final pulumi.Output<int> oauthAuthorizationTtlSeconds;
+
   /// For `connection`: the OAuth authorization endpoint, on the endpoint's host or another host under the same registrable domain.
   late final pulumi.Output<String?> oauthAuthorizeUrl;
+
   /// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
   late final pulumi.Output<String?> oauthClientId;
+
   /// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
   late final pulumi.Output<String?> oauthClientSecret;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
   late final pulumi.Output<String?> oauthClientSecretWo;
+
   /// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
   late final pulumi.Output<int?> oauthClientSecretWoVersion;
+
   /// For `connection`: the scopes to request from each user, 1 to 64 of them.
   late final pulumi.Output<List<String>?> oauthScopes;
+
   /// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
   late final pulumi.Output<String?> oauthTokenUrl;
+
   /// The MCP protocol version the server reported.
   late final pulumi.Output<String> protocolVersion;
+
   /// The identifier for the server, unique within your team. It must start with a lowercase letter and contain at most 64 characters from `[a-z0-9-]`.
   late final pulumi.Output<String> serverRef;
+
   /// The error from the most recent tool discovery, if any.
   late final pulumi.Output<String> syncError;
+
   /// The status of the most recent tool discovery.
   late final pulumi.Output<String> syncStatus;
+
   /// For `connection`: the actor ID of a user who has authorized the server. The tools of such a server are discovered and verified as this user, so `enabledTools` requires it. Adding or changing it discovers the server's tools again.
   late final pulumi.Output<String?> syncUserId;
+
   /// The number of tools discovered on the server.
   late final pulumi.Output<int> toolCount;
+
   /// The MCP transport. Only `streamableHttp`, the default, is supported.
   late final pulumi.Output<String> transport;
+
   /// When the server was last modified.
   late final pulumi.Output<String> updatedAt;
 
@@ -672,12 +700,17 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
     ActionGatewayMcpServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo', 'oauthClientSecret', 'oauthClientSecretWo'],
-        ) {
+         'digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const [
+           'apiKey',
+           'apiKeyWo',
+           'oauthClientSecret',
+           'oauthClientSecretWo',
+         ],
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
@@ -685,17 +718,49 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
     credentialRef = registerOutput<String>('credentialRef');
     credentialRefSource = registerOutput<String>('credentialRefSource');
     description = registerOutput<String?>('description');
-    discoveredTools = registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>('discoveredTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayMcpServerDiscoveredTool>(guardedValue, (value) => ActionGatewayMcpServerDiscoveredTool.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledTools = registerOutput<List<String>>('enabledTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    discoveredTools =
+        registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>(
+          'discoveredTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGatewayMcpServerDiscoveredTool.fromMap,
+            ),
+          ),
+        );
+    enabledTools = registerOutput<List<String>>(
+      'enabledTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     lastSyncedAt = registerOutput<String>('lastSyncedAt');
-    oauthAuthorizationTtlSeconds = registerOutput<int>('oauthAuthorizationTtlSeconds');
+    oauthAuthorizationTtlSeconds = registerOutput<int>(
+      'oauthAuthorizationTtlSeconds',
+    );
     oauthAuthorizeUrl = registerOutput<String?>('oauthAuthorizeUrl');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    oauthClientSecret = registerOutput<String?>('oauthClientSecret', isSecret: true);
-    oauthClientSecretWo = registerOutput<String?>('oauthClientSecretWo', isSecret: true);
-    oauthClientSecretWoVersion = registerOutput<int?>('oauthClientSecretWoVersion');
-    oauthScopes = registerOutput<List<String>?>('oauthScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    oauthClientSecret = registerOutput<String?>(
+      'oauthClientSecret',
+      isSecret: true,
+    );
+    oauthClientSecretWo = registerOutput<String?>(
+      'oauthClientSecretWo',
+      isSecret: true,
+    );
+    oauthClientSecretWoVersion = registerOutput<int?>(
+      'oauthClientSecretWoVersion',
+    );
+    oauthScopes = registerOutput<List<String>?>(
+      'oauthScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     oauthTokenUrl = registerOutput<String?>('oauthTokenUrl');
     protocolVersion = registerOutput<String>('protocolVersion');
     serverRef = registerOutput<String>('serverRef');
@@ -726,11 +791,11 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
@@ -738,17 +803,49 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
     credentialRef = registerOutput<String>('credentialRef');
     credentialRefSource = registerOutput<String>('credentialRefSource');
     description = registerOutput<String?>('description');
-    discoveredTools = registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>('discoveredTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayMcpServerDiscoveredTool>(guardedValue, (value) => ActionGatewayMcpServerDiscoveredTool.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledTools = registerOutput<List<String>>('enabledTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    discoveredTools =
+        registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>(
+          'discoveredTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGatewayMcpServerDiscoveredTool.fromMap,
+            ),
+          ),
+        );
+    enabledTools = registerOutput<List<String>>(
+      'enabledTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     lastSyncedAt = registerOutput<String>('lastSyncedAt');
-    oauthAuthorizationTtlSeconds = registerOutput<int>('oauthAuthorizationTtlSeconds');
+    oauthAuthorizationTtlSeconds = registerOutput<int>(
+      'oauthAuthorizationTtlSeconds',
+    );
     oauthAuthorizeUrl = registerOutput<String?>('oauthAuthorizeUrl');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    oauthClientSecret = registerOutput<String?>('oauthClientSecret', isSecret: true);
-    oauthClientSecretWo = registerOutput<String?>('oauthClientSecretWo', isSecret: true);
-    oauthClientSecretWoVersion = registerOutput<int?>('oauthClientSecretWoVersion');
-    oauthScopes = registerOutput<List<String>?>('oauthScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    oauthClientSecret = registerOutput<String?>(
+      'oauthClientSecret',
+      isSecret: true,
+    );
+    oauthClientSecretWo = registerOutput<String?>(
+      'oauthClientSecretWo',
+      isSecret: true,
+    );
+    oauthClientSecretWoVersion = registerOutput<int?>(
+      'oauthClientSecretWoVersion',
+    );
+    oauthScopes = registerOutput<List<String>?>(
+      'oauthScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     oauthTokenUrl = registerOutput<String?>('oauthTokenUrl');
     protocolVersion = registerOutput<String>('protocolVersion');
     serverRef = registerOutput<String>('serverRef');
@@ -767,7 +864,12 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo', 'oauthClientSecret', 'oauthClientSecretWo'],
+        additionalSecretOutputs: const [
+          'apiKey',
+          'apiKeyWo',
+          'oauthClientSecret',
+          'oauthClientSecretWo',
+        ],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
@@ -777,17 +879,49 @@ class ActionGatewayMcpServer extends pulumi.CustomResource {
     credentialRef = registerOutput<String>('credentialRef');
     credentialRefSource = registerOutput<String>('credentialRefSource');
     description = registerOutput<String?>('description');
-    discoveredTools = registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>('discoveredTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayMcpServerDiscoveredTool>(guardedValue, (value) => ActionGatewayMcpServerDiscoveredTool.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledTools = registerOutput<List<String>>('enabledTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    discoveredTools =
+        registerOutput<List<ActionGatewayMcpServerDiscoveredTool>>(
+          'discoveredTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGatewayMcpServerDiscoveredTool.fromMap,
+            ),
+          ),
+        );
+    enabledTools = registerOutput<List<String>>(
+      'enabledTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     lastSyncedAt = registerOutput<String>('lastSyncedAt');
-    oauthAuthorizationTtlSeconds = registerOutput<int>('oauthAuthorizationTtlSeconds');
+    oauthAuthorizationTtlSeconds = registerOutput<int>(
+      'oauthAuthorizationTtlSeconds',
+    );
     oauthAuthorizeUrl = registerOutput<String?>('oauthAuthorizeUrl');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    oauthClientSecret = registerOutput<String?>('oauthClientSecret', isSecret: true);
-    oauthClientSecretWo = registerOutput<String?>('oauthClientSecretWo', isSecret: true);
-    oauthClientSecretWoVersion = registerOutput<int?>('oauthClientSecretWoVersion');
-    oauthScopes = registerOutput<List<String>?>('oauthScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    oauthClientSecret = registerOutput<String?>(
+      'oauthClientSecret',
+      isSecret: true,
+    );
+    oauthClientSecretWo = registerOutput<String?>(
+      'oauthClientSecretWo',
+      isSecret: true,
+    );
+    oauthClientSecretWoVersion = registerOutput<int?>(
+      'oauthClientSecretWoVersion',
+    );
+    oauthScopes = registerOutput<List<String>?>(
+      'oauthScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     oauthTokenUrl = registerOutput<String?>('oauthTokenUrl');
     protocolVersion = registerOutput<String>('protocolVersion');
     serverRef = registerOutput<String>('serverRef');

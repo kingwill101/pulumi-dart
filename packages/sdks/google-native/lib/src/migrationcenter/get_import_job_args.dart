@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImportJob.
 /// {@endtemplate}
 /// {@macro pulumi_migrationcenter_v1_get_import_job_args_doc}
-class GetImportJobArgs {
-  final pulumi.Input<String> importJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetImportJobArgs].
-  /// [importJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  const GetImportJobArgs({
-    required this.importJobId,
-    required this.location,
-    this.project,
-    this.view,
-  });
-
+class const GetImportJobArgs({
+  required final pulumi.Input<String> importJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'importJobId': importJobId,
@@ -33,12 +21,12 @@ class GetImportJobArgs {
     };
   }
 
-  factory GetImportJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetImportJobArgs(
-      importJobId: pulumi.Input.fromValue(map['importJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importJobId: pulumi.decodeInput(map['importJobId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

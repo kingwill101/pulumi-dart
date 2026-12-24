@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the principal
-class ExpandedPropertiesResponsePrincipal {
+class const ExpandedPropertiesResponsePrincipal({
   /// Display name of the principal
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Email id of the principal
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// Id of the principal
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Type of the principal
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ExpandedPropertiesResponsePrincipal].
-  /// [displayName] Display name of the principal
-  /// [email] Email id of the principal
-  /// [id] Id of the principal
-  /// [type] Type of the principal
-  const ExpandedPropertiesResponsePrincipal({
-    this.displayName,
-    this.email,
-    this.id,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -34,12 +25,15 @@ class ExpandedPropertiesResponsePrincipal {
     };
   }
 
-  factory ExpandedPropertiesResponsePrincipal.fromMap(Map<String, dynamic> map) {
-    return ExpandedPropertiesResponsePrincipal(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

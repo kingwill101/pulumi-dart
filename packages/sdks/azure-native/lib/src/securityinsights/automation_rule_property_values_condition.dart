@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomationRulePropertyValuesCondition {
-  final pulumi.Input<dynamic>? operator;
+class const AutomationRulePropertyValuesCondition({
+  final pulumi.Input<dynamic>? operator,
+
   /// The property to evaluate in an automation rule property condition.
-  final pulumi.Input<dynamic>? propertyName;
-  final pulumi.Input<List<String>?>? propertyValues;
-
-  /// Creates a new [AutomationRulePropertyValuesCondition].
-  /// [operator] Optional.
-  /// [propertyName] The property to evaluate in an automation rule property condition.
-  /// [propertyValues] Optional.
-  const AutomationRulePropertyValuesCondition({
-    this.operator,
-    this.propertyName,
-    this.propertyValues,
-  });
-
+  final pulumi.Input<dynamic>? propertyName,
+  final pulumi.Input<List<String>?>? propertyValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operator': ?operator,
@@ -26,11 +17,17 @@ class AutomationRulePropertyValuesCondition {
     };
   }
 
-  factory AutomationRulePropertyValuesCondition.fromMap(Map<String, dynamic> map) {
-    return AutomationRulePropertyValuesCondition(
-      operator: (() { final guardedValue = map['operator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      propertyName: (() { final guardedValue = map['propertyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      propertyValues: (() { final guardedValue = map['propertyValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeOptionalInput(map['operator'], (value) => value),
+      propertyName: pulumi.decodeOptionalInput(
+        map['propertyName'],
+        (value) => value,
+      ),
+      propertyValues: pulumi.decodeOptionalInput(
+        map['propertyValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

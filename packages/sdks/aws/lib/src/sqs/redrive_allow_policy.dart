@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'redrive_allow_policy_args.dart';
 import 'redrive_allow_policy_state.dart';
 
@@ -274,8 +275,10 @@ import 'redrive_allow_policy_state.dart';
 class RedriveAllowPolicy extends pulumi.CustomResource {
   /// The URL of the SQS Queue to which to attach the policy
   late final pulumi.Output<String> queueUrl;
+
   /// The JSON redrive allow policy for the SQS queue. Learn more in the [Amazon SQS dead-letter queues documentation](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html).
   late final pulumi.Output<String> redriveAllowPolicy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -288,11 +291,11 @@ class RedriveAllowPolicy extends pulumi.CustomResource {
     RedriveAllowPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sqs/redriveAllowPolicy:RedriveAllowPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sqs/redriveAllowPolicy:RedriveAllowPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     queueUrl = registerOutput<String>('queueUrl');
     redriveAllowPolicy = registerOutput<String>('redriveAllowPolicy');
     region = registerOutput<String>('region');
@@ -317,11 +320,11 @@ class RedriveAllowPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sqs/redriveAllowPolicy:RedriveAllowPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sqs/redriveAllowPolicy:RedriveAllowPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     queueUrl = registerOutput<String>('queueUrl');
     redriveAllowPolicy = registerOutput<String>('redriveAllowPolicy');
     region = registerOutput<String>('region');

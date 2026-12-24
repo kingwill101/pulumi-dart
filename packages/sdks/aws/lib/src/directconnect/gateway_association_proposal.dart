@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gateway_association_proposal_args.dart';
 import 'gateway_association_proposal_state.dart';
 
@@ -150,16 +151,22 @@ import 'gateway_association_proposal_state.dart';
 class GatewayAssociationProposal extends pulumi.CustomResource {
   /// VPC prefixes (CIDRs) to advertise to the Direct Connect gateway. Defaults to the CIDR block of the VPC associated with the Virtual Gateway. To enable drift detection, must be configured.
   late final pulumi.Output<List<String>> allowedPrefixes;
+
   /// The ID of the VGW or transit gateway with which to associate the Direct Connect gateway.
   late final pulumi.Output<String> associatedGatewayId;
+
   /// The ID of the AWS account that owns the VGW or transit gateway with which to associate the Direct Connect gateway.
   late final pulumi.Output<String> associatedGatewayOwnerAccountId;
+
   /// The type of the associated gateway, `transitGateway` or `virtualPrivateGateway`.
   late final pulumi.Output<String> associatedGatewayType;
+
   /// Direct Connect Gateway identifier.
   late final pulumi.Output<String> dxGatewayId;
+
   /// AWS Account identifier of the Direct Connect Gateway's owner.
   late final pulumi.Output<String> dxGatewayOwnerAccountId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -172,14 +179,22 @@ class GatewayAssociationProposal extends pulumi.CustomResource {
     GatewayAssociationProposalArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/gatewayAssociationProposal:GatewayAssociationProposal',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    allowedPrefixes = registerOutput<List<String>>('allowedPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:directconnect/gatewayAssociationProposal:GatewayAssociationProposal',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    allowedPrefixes = registerOutput<List<String>>(
+      'allowedPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     associatedGatewayId = registerOutput<String>('associatedGatewayId');
-    associatedGatewayOwnerAccountId = registerOutput<String>('associatedGatewayOwnerAccountId');
+    associatedGatewayOwnerAccountId = registerOutput<String>(
+      'associatedGatewayOwnerAccountId',
+    );
     associatedGatewayType = registerOutput<String>('associatedGatewayType');
     dxGatewayId = registerOutput<String>('dxGatewayId');
     dxGatewayOwnerAccountId = registerOutput<String>('dxGatewayOwnerAccountId');
@@ -205,14 +220,22 @@ class GatewayAssociationProposal extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/gatewayAssociationProposal:GatewayAssociationProposal',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedPrefixes = registerOutput<List<String>>('allowedPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:directconnect/gatewayAssociationProposal:GatewayAssociationProposal',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedPrefixes = registerOutput<List<String>>(
+      'allowedPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     associatedGatewayId = registerOutput<String>('associatedGatewayId');
-    associatedGatewayOwnerAccountId = registerOutput<String>('associatedGatewayOwnerAccountId');
+    associatedGatewayOwnerAccountId = registerOutput<String>(
+      'associatedGatewayOwnerAccountId',
+    );
     associatedGatewayType = registerOutput<String>('associatedGatewayType');
     dxGatewayId = registerOutput<String>('dxGatewayId');
     dxGatewayOwnerAccountId = registerOutput<String>('dxGatewayOwnerAccountId');
@@ -228,9 +251,17 @@ class GatewayAssociationProposal extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedPrefixes = registerOutput<List<String>>('allowedPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedPrefixes = registerOutput<List<String>>(
+      'allowedPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     associatedGatewayId = registerOutput<String>('associatedGatewayId');
-    associatedGatewayOwnerAccountId = registerOutput<String>('associatedGatewayOwnerAccountId');
+    associatedGatewayOwnerAccountId = registerOutput<String>(
+      'associatedGatewayOwnerAccountId',
+    );
     associatedGatewayType = registerOutput<String>('associatedGatewayType');
     dxGatewayId = registerOutput<String>('dxGatewayId');
     dxGatewayOwnerAccountId = registerOutput<String>('dxGatewayOwnerAccountId');

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAndroidMAMPolicyByName.
 /// {@endtemplate}
 /// {@macro pulumi_intune_get_android_mampolicy_by_name_args_doc}
-class GetAndroidMAMPolicyByNameArgs {
+class const GetAndroidMAMPolicyByNameArgs({
   /// Location hostName for the tenant
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// Unique name for the policy
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// select specific fields in entity.
-  final pulumi.Input<String?>? select;
-
-  /// Creates a new [GetAndroidMAMPolicyByNameArgs].
-  /// [hostName] Location hostName for the tenant
-  /// [policyName] Unique name for the policy
-  /// [select] select specific fields in entity.
-  const GetAndroidMAMPolicyByNameArgs({
-    required this.hostName,
-    required this.policyName,
-    this.select,
-  });
-
+  final pulumi.Input<String?>? select,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostName': hostName,
@@ -32,11 +24,11 @@ class GetAndroidMAMPolicyByNameArgs {
     };
   }
 
-  factory GetAndroidMAMPolicyByNameArgs.fromMap(Map<String, dynamic> map) {
-    return GetAndroidMAMPolicyByNameArgs(
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      select: (() { final guardedValue = map['select']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      select: pulumi.decodeOptionalInput(map['select'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_network_gateway_args.dart';
 import 'local_network_gateway_bgp_settings.dart';
 import 'local_network_gateway_state.dart';
@@ -202,20 +203,27 @@ import 'local_network_gateway_state.dart';
 class LocalNetworkGateway extends pulumi.CustomResource {
   /// The list of string CIDRs representing the address spaces the gateway exposes.
   late final pulumi.Output<List<String>?> addressSpaces;
+
   /// A `bgpSettings` block as defined below containing the Local Network Gateway's BGP speaker settings.
   late final pulumi.Output<LocalNetworkGatewayBgpSettings?> bgpSettings;
+
   /// The gateway IP address to connect with.
   late final pulumi.Output<String?> gatewayAddress;
+
   /// The gateway FQDN to connect with.
   ///
   /// &gt; **Note:** Either `gatewayAddress` or `gatewayFqdn` should be specified.
   late final pulumi.Output<String?> gatewayFqdn;
+
   /// The location/region where the local network gateway is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the local network gateway. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the local network gateway. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -228,19 +236,37 @@ class LocalNetworkGateway extends pulumi.CustomResource {
     LocalNetworkGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/localNetworkGateway:LocalNetworkGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalNetworkGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:network/localNetworkGateway:LocalNetworkGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>(
+      'bgpSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalNetworkGatewayBgpSettings.fromMap,
+      ),
+    );
     gatewayAddress = registerOutput<String?>('gatewayAddress');
     gatewayFqdn = registerOutput<String?>('gatewayFqdn');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LocalNetworkGateway] resource's state with the given [name] and [id].
@@ -262,19 +288,37 @@ class LocalNetworkGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/localNetworkGateway:LocalNetworkGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalNetworkGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:network/localNetworkGateway:LocalNetworkGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>(
+      'bgpSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalNetworkGatewayBgpSettings.fromMap,
+      ),
+    );
     gatewayAddress = registerOutput<String?>('gatewayAddress');
     gatewayFqdn = registerOutput<String?>('gatewayFqdn');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LocalNetworkGateway] resource.
@@ -286,13 +330,31 @@ class LocalNetworkGateway extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressSpaces = registerOutput<List<String>?>('addressSpaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalNetworkGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    addressSpaces = registerOutput<List<String>?>(
+      'addressSpaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bgpSettings = registerOutput<LocalNetworkGatewayBgpSettings?>(
+      'bgpSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalNetworkGatewayBgpSettings.fromMap,
+      ),
+    );
     gatewayAddress = registerOutput<String?>('gatewayAddress');
     gatewayFqdn = registerOutput<String?>('gatewayFqdn');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

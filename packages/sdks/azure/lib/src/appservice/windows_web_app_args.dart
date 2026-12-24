@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_web_app_auth_settings.dart';
 import 'windows_web_app_auth_settings_v2.dart';
 import 'windows_web_app_backup.dart';
@@ -15,207 +16,310 @@ import 'windows_web_app_storage_account.dart';
 /// The set of arguments for WindowsWebApp.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_windows_web_app_windows_web_app_args_doc}
-class WindowsWebAppArgs {
+class const WindowsWebAppArgs({
   /// A map of key-value pairs of App Settings.
-  final pulumi.Input<Map<String, String>?>? appSettings;
+  final pulumi.Input<Map<String, String>?>? appSettings,
+
   /// An `authSettings` block as defined below.
-  final pulumi.Input<WindowsWebAppAuthSettings?>? authSettings;
+  final pulumi.Input<WindowsWebAppAuthSettings?>? authSettings,
+
   /// An `authSettingsV2` block as defined below.
-  final pulumi.Input<WindowsWebAppAuthSettingsV2?>? authSettingsV2;
+  final pulumi.Input<WindowsWebAppAuthSettingsV2?>? authSettingsV2,
+
   /// A `backup` block as defined below.
-  final pulumi.Input<WindowsWebAppBackup?>? backup;
+  final pulumi.Input<WindowsWebAppBackup?>? backup,
+
   /// Should Client Affinity be enabled?
-  final pulumi.Input<bool?>? clientAffinityEnabled;
+  final pulumi.Input<bool?>? clientAffinityEnabled,
+
   /// Should Client Certificates be enabled?
-  final pulumi.Input<bool?>? clientCertificateEnabled;
+  final pulumi.Input<bool?>? clientCertificateEnabled,
+
   /// Paths to exclude when using client certificates, separated by ;
   ///
   /// &gt; **Note:** TLS 1.3 and HTTP 2.0 don't support TLS renegotiation. These protocols will not work if your app is configured with client certificate settings that use TLS renegotiation. Either set `clientCertificateEnabled` to `false`, or set `clientCertificateMode` to `Optional` or `Required` and remove all `clientCertificateExclusionPaths`.
-  final pulumi.Input<String?>? clientCertificateExclusionPaths;
+  final pulumi.Input<String?>? clientCertificateExclusionPaths,
+
   /// The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `clientCertificateEnabled` is `false`. Defaults to `Required`.
-  final pulumi.Input<String?>? clientCertificateMode;
+  final pulumi.Input<String?>? clientCertificateMode,
+
   /// One or more `connectionString` blocks as defined below.
-  final pulumi.Input<List<WindowsWebAppConnectionString>?>? connectionStrings;
+  final pulumi.Input<List<WindowsWebAppConnectionString>?>? connectionStrings,
+
   /// Should the Windows Web App be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
-  final pulumi.Input<bool?>? ftpPublishBasicAuthenticationEnabled;
+  final pulumi.Input<bool?>? ftpPublishBasicAuthenticationEnabled,
+
   /// Should the Windows Web App require HTTPS connections. Defaults to `false`.
-  final pulumi.Input<bool?>? httpsOnly;
+  final pulumi.Input<bool?>? httpsOnly,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<WindowsWebAppIdentity?>? identity;
+  final pulumi.Input<WindowsWebAppIdentity?>? identity,
+
   /// The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
-  final pulumi.Input<String?>? keyVaultReferenceIdentityId;
+  final pulumi.Input<String?>? keyVaultReferenceIdentityId,
+
   /// The Azure Region where the Windows Web App should exist. Changing this forces a new Windows Web App to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// A `logs` block as defined below.
-  final pulumi.Input<WindowsWebAppLogs?>? logs;
+  final pulumi.Input<WindowsWebAppLogs?>? logs,
+
   /// The name which should be used for this Windows Web App. Changing this forces a new Windows Web App to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Should public network access be enabled for the Web App. Defaults to `true`.
-  final pulumi.Input<bool?>? publicNetworkAccessEnabled;
+  final pulumi.Input<bool?>? publicNetworkAccessEnabled,
+
   /// The name of the Resource Group where the Windows Web App should exist. Changing this forces a new Windows Web App to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The ID of the Service Plan that this Windows App Service will be created in.
-  final pulumi.Input<String> servicePlanId;
+  required final pulumi.Input<String> servicePlanId,
+
   /// A `siteConfig` block as defined below.
-  final pulumi.Input<WindowsWebAppSiteConfig> siteConfig;
+  required final pulumi.Input<WindowsWebAppSiteConfig> siteConfig,
+
   /// A `stickySettings` block as defined below.
-  final pulumi.Input<WindowsWebAppStickySettings?>? stickySettings;
+  final pulumi.Input<WindowsWebAppStickySettings?>? stickySettings,
+
   /// One or more `storageAccount` blocks as defined below.
   ///
   /// &gt; **Note:** Using this value requires `WEBSITE_RUN_FROM_PACKAGE=1` to be set on the App in `appSettings`. Refer to the [Azure docs](https://docs.microsoft.com/en-us/azure/app-service/deploy-run-package) for further details.
-  final pulumi.Input<List<WindowsWebAppStorageAccount>?>? storageAccounts;
+  final pulumi.Input<List<WindowsWebAppStorageAccount>?>? storageAccounts,
+
   /// A mapping of tags which should be assigned to the Windows Web App.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? virtualNetworkBackupRestoreEnabled;
+  final pulumi.Input<bool?>? virtualNetworkBackupRestoreEnabled,
+
   /// Whether traffic for the image pull should be routed over the virtual network.
   ///
   /// &gt; **Note:** `virtualNetworkImagePullEnabled` must be set to `true` when running in an App Service Environment.
-  final pulumi.Input<bool?>? virtualNetworkImagePullEnabled;
+  final pulumi.Input<bool?>? virtualNetworkImagePullEnabled,
+
   /// The subnet id which will be used by this Web App for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
   ///
   /// &gt; **Note:** The AzureRM Terraform provider provides regional virtual network integration via the standalone resource appServiceVirtualNetworkSwiftConnection and in-line within this resource using the `virtualNetworkSubnetId` property. You cannot use both methods simultaneously. If the virtual network is set via the resource `appServiceVirtualNetworkSwiftConnection` then `ignoreChanges` should be used in the web app configuration.
   ///
   /// &gt; **Note:** Assigning the `virtualNetworkSubnetId` property requires [RBAC permissions on the subnet](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#permissions)
-  final pulumi.Input<String?>? virtualNetworkSubnetId;
+  final pulumi.Input<String?>? virtualNetworkSubnetId,
+
   /// Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
   ///
   /// &gt; **Note:** Setting this value to true will disable the ability to use `zipDeployFile` which currently relies on the default publishing profile.
-  final pulumi.Input<bool?>? webdeployPublishBasicAuthenticationEnabled;
+  final pulumi.Input<bool?>? webdeployPublishBasicAuthenticationEnabled,
+
   /// The local path and filename of the Zip packaged application to deploy to this Windows Web App.
   ///
   /// &gt; **Note:** Using this value requires either `WEBSITE_RUN_FROM_PACKAGE=1` or `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to be set on the App in `appSettings`. Refer to the Azure docs on [running the Web App directly from the Zip package](https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package), or [automating the build for Zip deploy](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip#enable-build-automation-for-zip-deploy) for further details.
-  final pulumi.Input<String?>? zipDeployFile;
-
-  /// Creates a new [WindowsWebAppArgs].
-  /// [appSettings] A map of key-value pairs of App Settings.
-  /// [authSettings] An `authSettings` block as defined below.
-  /// [authSettingsV2] An `authSettingsV2` block as defined below.
-  /// [backup] A `backup` block as defined below.
-  /// [clientAffinityEnabled] Should Client Affinity be enabled?
-  /// [clientCertificateEnabled] Should Client Certificates be enabled?
-  /// [clientCertificateExclusionPaths] Paths to exclude when using client certificates, separated by ;
-  /// [clientCertificateMode] The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `clientCertificateEnabled` is `false`. Defaults to `Required`.
-  /// [connectionStrings] One or more `connectionString` blocks as defined below.
-  /// [enabled] Should the Windows Web App be enabled? Defaults to `true`.
-  /// [ftpPublishBasicAuthenticationEnabled] Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
-  /// [httpsOnly] Should the Windows Web App require HTTPS connections. Defaults to `false`.
-  /// [identity] An `identity` block as defined below.
-  /// [keyVaultReferenceIdentityId] The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
-  /// [location] The Azure Region where the Windows Web App should exist. Changing this forces a new Windows Web App to be created.
-  /// [logs] A `logs` block as defined below.
-  /// [name] The name which should be used for this Windows Web App. Changing this forces a new Windows Web App to be created.
-  /// [publicNetworkAccessEnabled] Should public network access be enabled for the Web App. Defaults to `true`.
-  /// [resourceGroupName] The name of the Resource Group where the Windows Web App should exist. Changing this forces a new Windows Web App to be created.
-  /// [servicePlanId] The ID of the Service Plan that this Windows App Service will be created in.
-  /// [siteConfig] A `siteConfig` block as defined below.
-  /// [stickySettings] A `stickySettings` block as defined below.
-  /// [storageAccounts] One or more `storageAccount` blocks as defined below.
-  /// [tags] A mapping of tags which should be assigned to the Windows Web App.
-  /// [virtualNetworkBackupRestoreEnabled] Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
-  /// [virtualNetworkImagePullEnabled] Whether traffic for the image pull should be routed over the virtual network.
-  /// [virtualNetworkSubnetId] The subnet id which will be used by this Web App for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
-  /// [webdeployPublishBasicAuthenticationEnabled] Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
-  /// [zipDeployFile] The local path and filename of the Zip packaged application to deploy to this Windows Web App.
-  const WindowsWebAppArgs({
-    this.appSettings,
-    this.authSettings,
-    this.authSettingsV2,
-    this.backup,
-    this.clientAffinityEnabled,
-    this.clientCertificateEnabled,
-    this.clientCertificateExclusionPaths,
-    this.clientCertificateMode,
-    this.connectionStrings,
-    this.enabled,
-    this.ftpPublishBasicAuthenticationEnabled,
-    this.httpsOnly,
-    this.identity,
-    this.keyVaultReferenceIdentityId,
-    this.location,
-    this.logs,
-    this.name,
-    this.publicNetworkAccessEnabled,
-    required this.resourceGroupName,
-    required this.servicePlanId,
-    required this.siteConfig,
-    this.stickySettings,
-    this.storageAccounts,
-    this.tags,
-    this.virtualNetworkBackupRestoreEnabled,
-    this.virtualNetworkImagePullEnabled,
-    this.virtualNetworkSubnetId,
-    this.webdeployPublishBasicAuthenticationEnabled,
-    this.zipDeployFile,
-  });
-
+  final pulumi.Input<String?>? zipDeployFile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appSettings': ?appSettings,
-      'authSettings': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppAuthSettings, Map<String, dynamic>>(authSettings, (value) => value.toMap()),
-      'authSettingsV2': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppAuthSettingsV2, Map<String, dynamic>>(authSettingsV2, (value) => value.toMap()),
-      'backup': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppBackup, Map<String, dynamic>>(backup, (value) => value.toMap()),
+      'authSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppAuthSettings,
+            Map<String, dynamic>
+          >(authSettings, (value) => value.toMap()),
+      'authSettingsV2':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppAuthSettingsV2,
+            Map<String, dynamic>
+          >(authSettingsV2, (value) => value.toMap()),
+      'backup':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppBackup,
+            Map<String, dynamic>
+          >(backup, (value) => value.toMap()),
       'clientAffinityEnabled': ?clientAffinityEnabled,
       'clientCertificateEnabled': ?clientCertificateEnabled,
       'clientCertificateExclusionPaths': ?clientCertificateExclusionPaths,
       'clientCertificateMode': ?clientCertificateMode,
-      'connectionStrings': ?pulumi.Input.mapOptionalInputValue<List<WindowsWebAppConnectionString>, List<Map<String, dynamic>>>(connectionStrings, (value) => pulumi.Input.encodeList<WindowsWebAppConnectionString, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectionStrings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WindowsWebAppConnectionString>,
+            List<Map<String, dynamic>>
+          >(
+            connectionStrings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WindowsWebAppConnectionString,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'enabled': ?enabled,
-      'ftpPublishBasicAuthenticationEnabled': ?ftpPublishBasicAuthenticationEnabled,
+      'ftpPublishBasicAuthenticationEnabled':
+          ?ftpPublishBasicAuthenticationEnabled,
       'httpsOnly': ?httpsOnly,
-      'identity': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'keyVaultReferenceIdentityId': ?keyVaultReferenceIdentityId,
       'location': ?location,
-      'logs': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppLogs, Map<String, dynamic>>(logs, (value) => value.toMap()),
+      'logs':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppLogs,
+            Map<String, dynamic>
+          >(logs, (value) => value.toMap()),
       'name': ?name,
       'publicNetworkAccessEnabled': ?publicNetworkAccessEnabled,
       'resourceGroupName': resourceGroupName,
       'servicePlanId': servicePlanId,
-      'siteConfig': pulumi.Input.mapInputValue<WindowsWebAppSiteConfig, Map<String, dynamic>>(siteConfig, (value) => value.toMap()),
-      'stickySettings': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppStickySettings, Map<String, dynamic>>(stickySettings, (value) => value.toMap()),
-      'storageAccounts': ?pulumi.Input.mapOptionalInputValue<List<WindowsWebAppStorageAccount>, List<Map<String, dynamic>>>(storageAccounts, (value) => pulumi.Input.encodeList<WindowsWebAppStorageAccount, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'siteConfig':
+          pulumi.Input.mapInputValue<
+            WindowsWebAppSiteConfig,
+            Map<String, dynamic>
+          >(siteConfig, (value) => value.toMap()),
+      'stickySettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppStickySettings,
+            Map<String, dynamic>
+          >(stickySettings, (value) => value.toMap()),
+      'storageAccounts':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WindowsWebAppStorageAccount>,
+            List<Map<String, dynamic>>
+          >(
+            storageAccounts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WindowsWebAppStorageAccount,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
       'virtualNetworkBackupRestoreEnabled': ?virtualNetworkBackupRestoreEnabled,
       'virtualNetworkImagePullEnabled': ?virtualNetworkImagePullEnabled,
       'virtualNetworkSubnetId': ?virtualNetworkSubnetId,
-      'webdeployPublishBasicAuthenticationEnabled': ?webdeployPublishBasicAuthenticationEnabled,
+      'webdeployPublishBasicAuthenticationEnabled':
+          ?webdeployPublishBasicAuthenticationEnabled,
       'zipDeployFile': ?zipDeployFile,
     };
   }
 
-  factory WindowsWebAppArgs.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppArgs(
-      appSettings: (() { final guardedValue = map['appSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      authSettings: (() { final guardedValue = map['authSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      authSettingsV2: (() { final guardedValue = map['authSettingsV2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      backup: (() { final guardedValue = map['backup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppBackup.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clientAffinityEnabled: (() { final guardedValue = map['clientAffinityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      clientCertificateEnabled: (() { final guardedValue = map['clientCertificateEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      clientCertificateExclusionPaths: (() { final guardedValue = map['clientCertificateExclusionPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientCertificateMode: (() { final guardedValue = map['clientCertificateMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionStrings: (() { final guardedValue = map['connectionStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WindowsWebAppConnectionString>(guardedValue, (value) => WindowsWebAppConnectionString.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ftpPublishBasicAuthenticationEnabled: (() { final guardedValue = map['ftpPublishBasicAuthenticationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      keyVaultReferenceIdentityId: (() { final guardedValue = map['keyVaultReferenceIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logs: (() { final guardedValue = map['logs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccessEnabled: (() { final guardedValue = map['publicNetworkAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      servicePlanId: pulumi.Input.fromValue(map['servicePlanId'] as String),
-      siteConfig: pulumi.Input.fromValue(WindowsWebAppSiteConfig.fromMap((map['siteConfig']! as Map).cast<String, dynamic>())),
-      stickySettings: (() { final guardedValue = map['stickySettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppStickySettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      storageAccounts: (() { final guardedValue = map['storageAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WindowsWebAppStorageAccount>(guardedValue, (value) => WindowsWebAppStorageAccount.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      virtualNetworkBackupRestoreEnabled: (() { final guardedValue = map['virtualNetworkBackupRestoreEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualNetworkImagePullEnabled: (() { final guardedValue = map['virtualNetworkImagePullEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualNetworkSubnetId: (() { final guardedValue = map['virtualNetworkSubnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webdeployPublishBasicAuthenticationEnabled: (() { final guardedValue = map['webdeployPublishBasicAuthenticationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zipDeployFile: (() { final guardedValue = map['zipDeployFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSettings: pulumi.decodeOptionalInput(
+        map['appSettings'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authSettings: pulumi.decodeOptionalObjectInput(
+        map['authSettings'],
+        WindowsWebAppAuthSettings.fromMap,
+      ),
+      authSettingsV2: pulumi.decodeOptionalObjectInput(
+        map['authSettingsV2'],
+        WindowsWebAppAuthSettingsV2.fromMap,
+      ),
+      backup: pulumi.decodeOptionalObjectInput(
+        map['backup'],
+        WindowsWebAppBackup.fromMap,
+      ),
+      clientAffinityEnabled: pulumi.decodeOptionalInput(
+        map['clientAffinityEnabled'],
+        pulumi.decodeBool,
+      ),
+      clientCertificateEnabled: pulumi.decodeOptionalInput(
+        map['clientCertificateEnabled'],
+        pulumi.decodeBool,
+      ),
+      clientCertificateExclusionPaths: pulumi.decodeOptionalInput(
+        map['clientCertificateExclusionPaths'],
+        pulumi.decodeString,
+      ),
+      clientCertificateMode: pulumi.decodeOptionalInput(
+        map['clientCertificateMode'],
+        pulumi.decodeString,
+      ),
+      connectionStrings: pulumi.decodeOptionalInput(
+        map['connectionStrings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsWebAppConnectionString.fromMap,
+        ),
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      ftpPublishBasicAuthenticationEnabled: pulumi.decodeOptionalInput(
+        map['ftpPublishBasicAuthenticationEnabled'],
+        pulumi.decodeBool,
+      ),
+      httpsOnly: pulumi.decodeOptionalInput(
+        map['httpsOnly'],
+        pulumi.decodeBool,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        WindowsWebAppIdentity.fromMap,
+      ),
+      keyVaultReferenceIdentityId: pulumi.decodeOptionalInput(
+        map['keyVaultReferenceIdentityId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      logs: pulumi.decodeOptionalObjectInput(
+        map['logs'],
+        WindowsWebAppLogs.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      publicNetworkAccessEnabled: pulumi.decodeOptionalInput(
+        map['publicNetworkAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      servicePlanId: pulumi.decodeInput(
+        map['servicePlanId'],
+        pulumi.decodeString,
+      ),
+      siteConfig: pulumi.decodeObjectInput(
+        map['siteConfig'],
+        WindowsWebAppSiteConfig.fromMap,
+      ),
+      stickySettings: pulumi.decodeOptionalObjectInput(
+        map['stickySettings'],
+        WindowsWebAppStickySettings.fromMap,
+      ),
+      storageAccounts: pulumi.decodeOptionalInput(
+        map['storageAccounts'],
+        (value) =>
+            pulumi.decodeObjectList(value, WindowsWebAppStorageAccount.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      virtualNetworkBackupRestoreEnabled: pulumi.decodeOptionalInput(
+        map['virtualNetworkBackupRestoreEnabled'],
+        pulumi.decodeBool,
+      ),
+      virtualNetworkImagePullEnabled: pulumi.decodeOptionalInput(
+        map['virtualNetworkImagePullEnabled'],
+        pulumi.decodeBool,
+      ),
+      virtualNetworkSubnetId: pulumi.decodeOptionalInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
+      webdeployPublishBasicAuthenticationEnabled: pulumi.decodeOptionalInput(
+        map['webdeployPublishBasicAuthenticationEnabled'],
+        pulumi.decodeBool,
+      ),
+      zipDeployFile: pulumi.decodeOptionalInput(
+        map['zipDeployFile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

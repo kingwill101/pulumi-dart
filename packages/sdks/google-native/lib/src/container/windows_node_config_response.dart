@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters that can be configured on Windows nodes. Windows Node Config that define the parameters that will be used to configure the Windows node pool settings
-class WindowsNodeConfigResponse {
+class const WindowsNodeConfigResponse({
   /// OSVersion specifies the Windows node config to be used on the node
-  final pulumi.Input<String> osVersion;
-
-  /// Creates a new [WindowsNodeConfigResponse].
-  /// [osVersion] OSVersion specifies the Windows node config to be used on the node
-  const WindowsNodeConfigResponse({
-    required this.osVersion,
-  });
-
+  required final pulumi.Input<String> osVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'osVersion': osVersion,
-    };
+    return <String, dynamic>{'osVersion': osVersion};
   }
 
-  factory WindowsNodeConfigResponse.fromMap(Map<String, dynamic> map) {
-    return WindowsNodeConfigResponse(
-      osVersion: pulumi.Input.fromValue(map['osVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osVersion: pulumi.decodeInput(map['osVersion'], pulumi.decodeString),
     );
   }
 }

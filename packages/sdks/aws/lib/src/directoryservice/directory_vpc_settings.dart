@@ -2,23 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DirectoryVpcSettings {
-  final pulumi.Input<List<String>?>? availabilityZones;
+class const DirectoryVpcSettings({
+  final pulumi.Input<List<String>?>? availabilityZones,
+
   /// The identifiers of the subnets for the directory servers (2 subnets in 2 different AZs).
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// The identifier of the VPC that the directory is in.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [DirectoryVpcSettings].
-  /// [availabilityZones] Optional.
-  /// [subnetIds] The identifiers of the subnets for the directory servers (2 subnets in 2 different AZs).
-  /// [vpcId] The identifier of the VPC that the directory is in.
-  const DirectoryVpcSettings({
-    this.availabilityZones,
-    required this.subnetIds,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZones': ?availabilityZones,
@@ -27,11 +19,17 @@ class DirectoryVpcSettings {
     };
   }
 
-  factory DirectoryVpcSettings.fromMap(Map<String, dynamic> map) {
-    return DirectoryVpcSettings(
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZones: pulumi.decodeOptionalInput(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

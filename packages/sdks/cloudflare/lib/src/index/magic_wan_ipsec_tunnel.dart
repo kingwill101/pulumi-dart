@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_wan_ipsec_tunnel_args.dart';
 import 'magic_wan_ipsec_tunnel_bgp.dart';
 import 'magic_wan_ipsec_tunnel_bgp_status.dart';
@@ -328,34 +329,48 @@ import 'magic_wan_ipsec_tunnel_state.dart';
 class MagicWanIpsecTunnel extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2).
   late final pulumi.Output<bool> allowNullCipher;
+
   /// True if automatic stateful return routing should be enabled for a tunnel, false otherwise.
   late final pulumi.Output<bool> automaticReturnRouting;
   late final pulumi.Output<MagicWanIpsecTunnelBgp?> bgp;
   late final pulumi.Output<MagicWanIpsecTunnelBgpStatus> bgpStatus;
+
   /// The IP address assigned to the Cloudflare side of the IPsec tunnel.
   late final pulumi.Output<String> cloudflareEndpoint;
+
   /// The date and time the tunnel was created.
   late final pulumi.Output<String> createdOn;
-  late final pulumi.Output<MagicWanIpsecTunnelCustomRemoteIdentities?> customRemoteIdentities;
+  late final pulumi.Output<MagicWanIpsecTunnelCustomRemoteIdentities?>
+  customRemoteIdentities;
+
   /// The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work.
   late final pulumi.Output<String?> customerEndpoint;
+
   /// An optional description forthe IPsec tunnel.
   late final pulumi.Output<String> description;
   late final pulumi.Output<MagicWanIpsecTunnelHealthCheck> healthCheck;
+
   /// A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0–10.255.255.255, 172.16.0.0–172.31.255.255, 192.168.0.0–192.168.255.255.
   late final pulumi.Output<String> interfaceAddress;
+
   /// A 127 bit IPV6 prefix from within the virtual*subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual*subnet6. Eg if virtual*subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface*address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127
   late final pulumi.Output<String?> interfaceAddress6;
+
   /// The date and time the tunnel was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The name of the IPsec tunnel. The name cannot share a name with other tunnels.
   late final pulumi.Output<String> name;
+
   /// A randomly generated or provided string for use in the IPsec tunnel.
   late final pulumi.Output<String?> psk;
+
   /// The PSK metadata that includes when the PSK was generated.
   late final pulumi.Output<MagicWanIpsecTunnelPskMetadata> pskMetadata;
+
   /// If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction.
   late final pulumi.Output<bool> replayProtection;
 
@@ -368,29 +383,58 @@ class MagicWanIpsecTunnel extends pulumi.CustomResource {
     MagicWanIpsecTunnelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicWanIpsecTunnel:MagicWanIpsecTunnel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['psk'],
-        ) {
+         'cloudflare:index/magicWanIpsecTunnel:MagicWanIpsecTunnel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['psk'],
+       ) {
     accountId = registerOutput<String>('accountId');
     allowNullCipher = registerOutput<bool>('allowNullCipher');
     automaticReturnRouting = registerOutput<bool>('automaticReturnRouting');
-    bgp = registerOutput<MagicWanIpsecTunnelBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>('bgpStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgpStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgp = registerOutput<MagicWanIpsecTunnelBgp?>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicWanIpsecTunnelBgp.fromMap),
+    );
+    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>(
+      'bgpStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelBgpStatus.fromMap,
+      ),
+    );
     cloudflareEndpoint = registerOutput<String>('cloudflareEndpoint');
     createdOn = registerOutput<String>('createdOn');
-    customRemoteIdentities = registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>('customRemoteIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelCustomRemoteIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customRemoteIdentities =
+        registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>(
+          'customRemoteIdentities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MagicWanIpsecTunnelCustomRemoteIdentities.fromMap,
+          ),
+        );
     customerEndpoint = registerOutput<String?>('customerEndpoint');
     description = registerOutput<String>('description');
-    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>(
+      'healthCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelHealthCheck.fromMap,
+      ),
+    );
     interfaceAddress = registerOutput<String>('interfaceAddress');
     interfaceAddress6 = registerOutput<String?>('interfaceAddress6');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     psk = registerOutput<String?>('psk', isSecret: true);
-    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>('pskMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelPskMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>(
+      'pskMetadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelPskMetadata.fromMap,
+      ),
+    );
     replayProtection = registerOutput<bool>('replayProtection');
   }
 
@@ -413,28 +457,57 @@ class MagicWanIpsecTunnel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicWanIpsecTunnel:MagicWanIpsecTunnel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicWanIpsecTunnel:MagicWanIpsecTunnel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowNullCipher = registerOutput<bool>('allowNullCipher');
     automaticReturnRouting = registerOutput<bool>('automaticReturnRouting');
-    bgp = registerOutput<MagicWanIpsecTunnelBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>('bgpStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgpStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgp = registerOutput<MagicWanIpsecTunnelBgp?>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicWanIpsecTunnelBgp.fromMap),
+    );
+    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>(
+      'bgpStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelBgpStatus.fromMap,
+      ),
+    );
     cloudflareEndpoint = registerOutput<String>('cloudflareEndpoint');
     createdOn = registerOutput<String>('createdOn');
-    customRemoteIdentities = registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>('customRemoteIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelCustomRemoteIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customRemoteIdentities =
+        registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>(
+          'customRemoteIdentities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MagicWanIpsecTunnelCustomRemoteIdentities.fromMap,
+          ),
+        );
     customerEndpoint = registerOutput<String?>('customerEndpoint');
     description = registerOutput<String>('description');
-    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>(
+      'healthCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelHealthCheck.fromMap,
+      ),
+    );
     interfaceAddress = registerOutput<String>('interfaceAddress');
     interfaceAddress6 = registerOutput<String?>('interfaceAddress6');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     psk = registerOutput<String?>('psk', isSecret: true);
-    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>('pskMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelPskMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>(
+      'pskMetadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelPskMetadata.fromMap,
+      ),
+    );
     replayProtection = registerOutput<bool>('replayProtection');
   }
 
@@ -445,26 +518,55 @@ class MagicWanIpsecTunnel extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['psk'],
+        additionalSecretOutputs: const ['psk'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     allowNullCipher = registerOutput<bool>('allowNullCipher');
     automaticReturnRouting = registerOutput<bool>('automaticReturnRouting');
-    bgp = registerOutput<MagicWanIpsecTunnelBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>('bgpStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelBgpStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgp = registerOutput<MagicWanIpsecTunnelBgp?>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicWanIpsecTunnelBgp.fromMap),
+    );
+    bgpStatus = registerOutput<MagicWanIpsecTunnelBgpStatus>(
+      'bgpStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelBgpStatus.fromMap,
+      ),
+    );
     cloudflareEndpoint = registerOutput<String>('cloudflareEndpoint');
     createdOn = registerOutput<String>('createdOn');
-    customRemoteIdentities = registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>('customRemoteIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelCustomRemoteIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customRemoteIdentities =
+        registerOutput<MagicWanIpsecTunnelCustomRemoteIdentities?>(
+          'customRemoteIdentities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MagicWanIpsecTunnelCustomRemoteIdentities.fromMap,
+          ),
+        );
     customerEndpoint = registerOutput<String?>('customerEndpoint');
     description = registerOutput<String>('description');
-    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<MagicWanIpsecTunnelHealthCheck>(
+      'healthCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelHealthCheck.fromMap,
+      ),
+    );
     interfaceAddress = registerOutput<String>('interfaceAddress');
     interfaceAddress6 = registerOutput<String?>('interfaceAddress6');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     psk = registerOutput<String?>('psk', isSecret: true);
-    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>('pskMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicWanIpsecTunnelPskMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pskMetadata = registerOutput<MagicWanIpsecTunnelPskMetadata>(
+      'pskMetadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicWanIpsecTunnelPskMetadata.fromMap,
+      ),
+    );
     replayProtection = registerOutput<bool>('replayProtection');
   }
 }

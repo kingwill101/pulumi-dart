@@ -1,22 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// How the parameter should be scaled. Leave unset for `CATEGORICAL` parameters.
-enum GoogleCloudAiplatformV1StudySpecParameterSpecScaleType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAiplatformV1StudySpecParameterSpecScaleType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   scaleTypeUnspecified("SCALE_TYPE_UNSPECIFIED"),
   unitLinearScale("UNIT_LINEAR_SCALE"),
   unitLogScale("UNIT_LOG_SCALE"),
   unitReverseLogScale("UNIT_REVERSE_LOG_SCALE");
 
-  const GoogleCloudAiplatformV1StudySpecParameterSpecScaleType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAiplatformV1StudySpecParameterSpecScaleType fromValue(String value) {
-    for (final item in GoogleCloudAiplatformV1StudySpecParameterSpecScaleType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAiplatformV1StudySpecParameterSpecScaleType value: $value');
-  }
+  static GoogleCloudAiplatformV1StudySpecParameterSpecScaleType fromValue(
+    String value,
+  ) => switch (value) {
+    "SCALE_TYPE_UNSPECIFIED" => .scaleTypeUnspecified,
+    "UNIT_LINEAR_SCALE" => .unitLinearScale,
+    "UNIT_LOG_SCALE" => .unitLogScale,
+    "UNIT_REVERSE_LOG_SCALE" => .unitReverseLogScale,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudAiplatformV1StudySpecParameterSpecScaleType value: $value',
+    ),
+  };
 }

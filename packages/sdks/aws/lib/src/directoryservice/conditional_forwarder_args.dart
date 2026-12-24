@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ConditionalForwarder.
 /// {@endtemplate}
 /// {@macro pulumi_directoryservice_conditional_forwarder_conditional_forwarder_args_doc}
-class ConditionalForwarderArgs {
+class const ConditionalForwarderArgs({
   /// ID of directory.
-  final pulumi.Input<String> directoryId;
+  required final pulumi.Input<String> directoryId,
+
   /// A list of forwarder IP addresses.
-  final pulumi.Input<List<String>> dnsIps;
+  required final pulumi.Input<List<String>> dnsIps,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The fully qualified domain name of the remote domain for which forwarders will be used.
-  final pulumi.Input<String> remoteDomainName;
-
-  /// Creates a new [ConditionalForwarderArgs].
-  /// [directoryId] ID of directory.
-  /// [dnsIps] A list of forwarder IP addresses.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [remoteDomainName] The fully qualified domain name of the remote domain for which forwarders will be used.
-  const ConditionalForwarderArgs({
-    required this.directoryId,
-    required this.dnsIps,
-    this.region,
-    required this.remoteDomainName,
-  });
-
+  required final pulumi.Input<String> remoteDomainName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'directoryId': directoryId,
@@ -37,12 +28,18 @@ class ConditionalForwarderArgs {
     };
   }
 
-  factory ConditionalForwarderArgs.fromMap(Map<String, dynamic> map) {
-    return ConditionalForwarderArgs(
-      directoryId: pulumi.Input.fromValue(map['directoryId'] as String),
-      dnsIps: pulumi.Input.fromValue((map['dnsIps'] as List).cast<String>()),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      remoteDomainName: pulumi.Input.fromValue(map['remoteDomainName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directoryId: pulumi.decodeInput(map['directoryId'], pulumi.decodeString),
+      dnsIps: pulumi.decodeInput(
+        map['dnsIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      remoteDomainName: pulumi.decodeInput(
+        map['remoteDomainName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

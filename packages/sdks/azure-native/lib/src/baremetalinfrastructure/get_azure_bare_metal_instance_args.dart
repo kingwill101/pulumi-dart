@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureBareMetalInstance.
 /// {@endtemplate}
 /// {@macro pulumi_baremetalinfrastructure_get_azure_bare_metal_instance_args_doc}
-class GetAzureBareMetalInstanceArgs {
+class const GetAzureBareMetalInstanceArgs({
   /// Name of the Azure Bare Metal Instance, also known as the ResourceName.
-  final pulumi.Input<String> azureBareMetalInstanceName;
+  required final pulumi.Input<String> azureBareMetalInstanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAzureBareMetalInstanceArgs].
-  /// [azureBareMetalInstanceName] Name of the Azure Bare Metal Instance, also known as the ResourceName.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAzureBareMetalInstanceArgs({
-    required this.azureBareMetalInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureBareMetalInstanceName': azureBareMetalInstanceName,
@@ -27,10 +20,16 @@ class GetAzureBareMetalInstanceArgs {
     };
   }
 
-  factory GetAzureBareMetalInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureBareMetalInstanceArgs(
-      azureBareMetalInstanceName: pulumi.Input.fromValue(map['azureBareMetalInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureBareMetalInstanceName: pulumi.decodeInput(
+        map['azureBareMetalInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

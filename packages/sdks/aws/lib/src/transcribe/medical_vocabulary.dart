@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'medical_vocabulary_args.dart';
 import 'medical_vocabulary_state.dart';
 
@@ -290,17 +291,23 @@ import 'medical_vocabulary_state.dart';
 class MedicalVocabulary extends pulumi.CustomResource {
   /// ARN of the MedicalVocabulary.
   late final pulumi.Output<String> arn;
+
   /// Generated download URI.
   late final pulumi.Output<String> downloadUri;
+
   /// Language code you selected for your medical vocabulary. US English (en-US) is the only language supported with Amazon Transcribe Medical.
   late final pulumi.Output<String> languageCode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the MedicalVocabulary. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Amazon S3 location (URI) of the text file that contains your custom medical vocabulary.
   late final pulumi.Output<String> vocabularyFileUri;
+
   /// Name of the Medical Vocabulary.
   ///
   /// The following arguments are optional:
@@ -315,17 +322,29 @@ class MedicalVocabulary extends pulumi.CustomResource {
     MedicalVocabularyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/medicalVocabulary:MedicalVocabulary',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:transcribe/medicalVocabulary:MedicalVocabulary',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }
@@ -349,17 +368,29 @@ class MedicalVocabulary extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/medicalVocabulary:MedicalVocabulary',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transcribe/medicalVocabulary:MedicalVocabulary',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }
@@ -377,8 +408,20 @@ class MedicalVocabulary extends pulumi.CustomResource {
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }

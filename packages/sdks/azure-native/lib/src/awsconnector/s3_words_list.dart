@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of S3WordsList
-class S3WordsList {
+class const S3WordsList({
   /// Property bucketName
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// Property objectKey
-  final pulumi.Input<String?>? objectKey;
-
-  /// Creates a new [S3WordsList].
-  /// [bucketName] Property bucketName
-  /// [objectKey] Property objectKey
-  const S3WordsList({
-    this.bucketName,
-    this.objectKey,
-  });
-
+  final pulumi.Input<String?>? objectKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -24,10 +17,16 @@ class S3WordsList {
     };
   }
 
-  factory S3WordsList.fromMap(Map<String, dynamic> map) {
-    return S3WordsList(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectKey: (() { final guardedValue = map['objectKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      objectKey: pulumi.decodeOptionalInput(
+        map['objectKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

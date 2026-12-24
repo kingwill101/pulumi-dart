@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceSetResourceDnsTargetResourceTargetResourceNlbResource {
+class const ResourceSetResourceDnsTargetResourceTargetResourceNlbResource({
   /// NLB resource ARN.
-  final pulumi.Input<String?>? arn;
-
-  /// Creates a new [ResourceSetResourceDnsTargetResourceTargetResourceNlbResource].
-  /// [arn] NLB resource ARN.
-  const ResourceSetResourceDnsTargetResourceTargetResourceNlbResource({
-    this.arn,
-  });
-
+  final pulumi.Input<String?>? arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': ?arn,
-    };
+    return <String, dynamic>{'arn': ?arn};
   }
 
-  factory ResourceSetResourceDnsTargetResourceTargetResourceNlbResource.fromMap(Map<String, dynamic> map) {
-    return ResourceSetResourceDnsTargetResourceTargetResourceNlbResource(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
     );
   }
 }

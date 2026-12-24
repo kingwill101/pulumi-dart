@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A test of an iOS application that uses the XCTest framework.
-class IosXcTestResponse {
+class const IosXcTestResponse({
   /// Bundle ID of the app.
-  final pulumi.Input<String> bundleId;
+  required final pulumi.Input<String> bundleId,
+
   /// Xcode version that the test was run with.
-  final pulumi.Input<String> xcodeVersion;
-
-  /// Creates a new [IosXcTestResponse].
-  /// [bundleId] Bundle ID of the app.
-  /// [xcodeVersion] Xcode version that the test was run with.
-  const IosXcTestResponse({
-    required this.bundleId,
-    required this.xcodeVersion,
-  });
-
+  required final pulumi.Input<String> xcodeVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundleId': bundleId,
@@ -24,10 +17,13 @@ class IosXcTestResponse {
     };
   }
 
-  factory IosXcTestResponse.fromMap(Map<String, dynamic> map) {
-    return IosXcTestResponse(
-      bundleId: pulumi.Input.fromValue(map['bundleId'] as String),
-      xcodeVersion: pulumi.Input.fromValue(map['xcodeVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleId: pulumi.decodeInput(map['bundleId'], pulumi.decodeString),
+      xcodeVersion: pulumi.decodeInput(
+        map['xcodeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

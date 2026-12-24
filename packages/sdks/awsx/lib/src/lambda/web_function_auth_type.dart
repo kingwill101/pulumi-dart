@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WebFunctionAuthType implements pulumi.PulumiEnum<String> {
+enum WebFunctionAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   iAM("IamAuth"),
   aPPLICATIONMANAGED("ApplicationManaged");
 
-  const WebFunctionAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebFunctionAuthType fromValue(String value) {
-    for (final item in WebFunctionAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebFunctionAuthType value: $value');
-  }
+  static WebFunctionAuthType fromValue(String value) => switch (value) {
+    "IamAuth" => .iAM,
+    "ApplicationManaged" => .aPPLICATIONMANAGED,
+    _ => throw ArgumentError('Unknown WebFunctionAuthType value: $value'),
+  };
 }

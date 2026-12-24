@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Dynamic Configuration Properties
-class DynamicConfigurationVersionProperties {
+class const DynamicConfigurationVersionProperties({
   /// Values of configuration version
-  final pulumi.Input<String> values;
-
-  /// Creates a new [DynamicConfigurationVersionProperties].
-  /// [values] Values of configuration version
-  const DynamicConfigurationVersionProperties({
-    required this.values,
-  });
-
+  required final pulumi.Input<String> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': values,
-    };
+    return <String, dynamic>{'values': values};
   }
 
-  factory DynamicConfigurationVersionProperties.fromMap(Map<String, dynamic> map) {
-    return DynamicConfigurationVersionProperties(
-      values: pulumi.Input.fromValue(map['values'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(values: pulumi.decodeInput(map['values'], pulumi.decodeString));
   }
 }

@@ -1,34 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_hsm_sku_name.dart';
 
 /// SKU details
-class ManagedHsmSku {
+class const ManagedHsmSku({
   /// SKU Family of the managed HSM Pool
-  final pulumi.Input<dynamic> family;
+  required final pulumi.Input<dynamic> family,
+
   /// SKU of the managed HSM Pool
-  final pulumi.Input<ManagedHsmSkuName> name;
-
-  /// Creates a new [ManagedHsmSku].
-  /// [family] SKU Family of the managed HSM Pool
-  /// [name] SKU of the managed HSM Pool
-  const ManagedHsmSku({
-    required this.family,
-    required this.name,
-  });
-
+  required final pulumi.Input<ManagedHsmSkuName> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'family': family,
-      'name': pulumi.Input.mapInputValue<ManagedHsmSkuName, String>(name, (value) => value.wireValue),
+      'name': pulumi.Input.mapInputValue<ManagedHsmSkuName, String>(
+        name,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory ManagedHsmSku.fromMap(Map<String, dynamic> map) {
-    return ManagedHsmSku(
-      family: pulumi.Input.fromValue(map['family']),
-      name: pulumi.Input.fromValue(ManagedHsmSkuName.fromValue(map['name']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeInput(map['family'], (value) => value),
+      name: pulumi.decodeEnumInput(map['name'], ManagedHsmSkuName.fromValue),
     );
   }
 }

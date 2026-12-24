@@ -2,13 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiModelDevelopmentClusterClusterEvent {
+class const AiModelDevelopmentClusterClusterEvent({
   /// (Output)
   /// The detailed description of the cluster event.
-  final pulumi.Input<String?>? eventMessage;
+  final pulumi.Input<String?>? eventMessage,
+
   /// (Output)
   /// The occurrence time of the cluster event.
-  final pulumi.Input<String?>? eventTime;
+  final pulumi.Input<String?>? eventTime,
+
   /// (Output)
   /// The type of the cluster event.
   /// Possible values:
@@ -21,18 +23,8 @@ class AiModelDevelopmentClusterClusterEvent {
   /// VM_DELETION
   /// VM_REPORT_AND_REPLACEMENT
   /// VM_REBOOT
-  final pulumi.Input<String?>? eventType;
-
-  /// Creates a new [AiModelDevelopmentClusterClusterEvent].
-  /// [eventMessage] (Output)
-  /// [eventTime] (Output)
-  /// [eventType] (Output)
-  const AiModelDevelopmentClusterClusterEvent({
-    this.eventMessage,
-    this.eventTime,
-    this.eventType,
-  });
-
+  final pulumi.Input<String?>? eventType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventMessage': ?eventMessage,
@@ -41,11 +33,20 @@ class AiModelDevelopmentClusterClusterEvent {
     };
   }
 
-  factory AiModelDevelopmentClusterClusterEvent.fromMap(Map<String, dynamic> map) {
-    return AiModelDevelopmentClusterClusterEvent(
-      eventMessage: (() { final guardedValue = map['eventMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventTime: (() { final guardedValue = map['eventTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventType: (() { final guardedValue = map['eventType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventMessage: pulumi.decodeOptionalInput(
+        map['eventMessage'],
+        pulumi.decodeString,
+      ),
+      eventTime: pulumi.decodeOptionalInput(
+        map['eventTime'],
+        pulumi.decodeString,
+      ),
+      eventType: pulumi.decodeOptionalInput(
+        map['eventType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

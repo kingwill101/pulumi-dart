@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedNotificationAdditionalChannelAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_notifications_managed_notification_additional_channel_association_managed_notification_additional_channel_association_args_doc}
-class ManagedNotificationAdditionalChannelAssociationArgs {
+class const ManagedNotificationAdditionalChannelAssociationArgs({
   /// ARN of the channel to associate with the managed notification.
-  final pulumi.Input<String> channelArn;
+  required final pulumi.Input<String> channelArn,
+
   /// ARN of the managed notification to associate the channel with.
-  final pulumi.Input<String> managedNotificationArn;
-
-  /// Creates a new [ManagedNotificationAdditionalChannelAssociationArgs].
-  /// [channelArn] ARN of the channel to associate with the managed notification.
-  /// [managedNotificationArn] ARN of the managed notification to associate the channel with.
-  const ManagedNotificationAdditionalChannelAssociationArgs({
-    required this.channelArn,
-    required this.managedNotificationArn,
-  });
-
+  required final pulumi.Input<String> managedNotificationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelArn': channelArn,
@@ -27,10 +20,13 @@ class ManagedNotificationAdditionalChannelAssociationArgs {
     };
   }
 
-  factory ManagedNotificationAdditionalChannelAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedNotificationAdditionalChannelAssociationArgs(
-      channelArn: pulumi.Input.fromValue(map['channelArn'] as String),
-      managedNotificationArn: pulumi.Input.fromValue(map['managedNotificationArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelArn: pulumi.decodeInput(map['channelArn'], pulumi.decodeString),
+      managedNotificationArn: pulumi.decodeInput(
+        map['managedNotificationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

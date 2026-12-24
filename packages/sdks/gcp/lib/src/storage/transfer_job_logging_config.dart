@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TransferJobLoggingConfig {
+class const TransferJobLoggingConfig({
   /// For transfers with a PosixFilesystem source, this option enables the Cloud Storage transfer logs for this transfer.
-  final pulumi.Input<bool?>? enableOnPremGcsTransferLogs;
+  final pulumi.Input<bool?>? enableOnPremGcsTransferLogs,
+
   /// States in which logActions are logged. Not supported for transfers with PosifxFilesystem data sources; use enableOnPremGcsTransferLogs instead.
-  final pulumi.Input<List<String>?>? logActionStates;
+  final pulumi.Input<List<String>?>? logActionStates,
+
   /// Specifies the actions to be logged. Not supported for transfers with PosifxFilesystem data sources; use enableOnPremGcsTransferLogs instead.
-  final pulumi.Input<List<String>?>? logActions;
-
-  /// Creates a new [TransferJobLoggingConfig].
-  /// [enableOnPremGcsTransferLogs] For transfers with a PosixFilesystem source, this option enables the Cloud Storage transfer logs for this transfer.
-  /// [logActionStates] States in which logActions are logged. Not supported for transfers with PosifxFilesystem data sources; use enableOnPremGcsTransferLogs instead.
-  /// [logActions] Specifies the actions to be logged. Not supported for transfers with PosifxFilesystem data sources; use enableOnPremGcsTransferLogs instead.
-  const TransferJobLoggingConfig({
-    this.enableOnPremGcsTransferLogs,
-    this.logActionStates,
-    this.logActions,
-  });
-
+  final pulumi.Input<List<String>?>? logActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableOnPremGcsTransferLogs': ?enableOnPremGcsTransferLogs,
@@ -28,11 +20,20 @@ class TransferJobLoggingConfig {
     };
   }
 
-  factory TransferJobLoggingConfig.fromMap(Map<String, dynamic> map) {
-    return TransferJobLoggingConfig(
-      enableOnPremGcsTransferLogs: (() { final guardedValue = map['enableOnPremGcsTransferLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logActionStates: (() { final guardedValue = map['logActionStates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      logActions: (() { final guardedValue = map['logActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableOnPremGcsTransferLogs: pulumi.decodeOptionalInput(
+        map['enableOnPremGcsTransferLogs'],
+        pulumi.decodeBool,
+      ),
+      logActionStates: pulumi.decodeOptionalInput(
+        map['logActionStates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      logActions: pulumi.decodeOptionalInput(
+        map['logActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

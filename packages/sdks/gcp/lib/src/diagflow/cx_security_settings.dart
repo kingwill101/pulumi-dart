@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_security_settings_args.dart';
 import 'cx_security_settings_audio_export_settings.dart';
 import 'cx_security_settings_insights_export_settings.dart';
@@ -666,11 +667,14 @@ class CxSecuritySettings extends pulumi.CustomResource {
   /// If audio export is enabled, audio is recorded and saved to gcs_bucket, subject to retention policy of gcs_bucket.
   /// This setting won't effect audio input for implicit sessions via [Sessions.DetectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.sessions/detectIntent#google.cloud.dialogflow.cx.v3.Sessions.DetectIntent).
   /// Structure is documented below.
-  late final pulumi.Output<CxSecuritySettingsAudioExportSettings?> audioExportSettings;
+  late final pulumi.Output<CxSecuritySettingsAudioExportSettings?>
+  audioExportSettings;
+
   /// [DLP](https://cloud.google.com/dlp/docs) deidentify template name. Use this template to define de-identification configuration for the content. If empty, Dialogflow replaces sensitive info with [redacted] text.
   /// Note: deidentifyTemplate must be located in the same region as the SecuritySettings.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/deidentifyTemplates/&lt;Template ID&gt; OR organizations/&lt;Organization ID&gt;/locations/&lt;Location ID&gt;/deidentifyTemplates/&lt;Template ID&gt;
   late final pulumi.Output<String?> deidentifyTemplate;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -678,40 +682,52 @@ class CxSecuritySettings extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human-readable name of the security settings, unique within the location.
   late final pulumi.Output<String> displayName;
+
   /// Controls conversation exporting settings to Insights after conversation is completed.
   /// If retentionStrategy is set to REMOVE_AFTER_CONVERSATION, Insights export is disabled no matter what you configure here.
   /// Structure is documented below.
-  late final pulumi.Output<CxSecuritySettingsInsightsExportSettings?> insightsExportSettings;
+  late final pulumi.Output<CxSecuritySettingsInsightsExportSettings?>
+  insightsExportSettings;
+
   /// [DLP](https://cloud.google.com/dlp/docs) inspect template name. Use this template to define inspect base settings. If empty, we use the default DLP inspect config.
   /// Note: inspectTemplate must be located in the same region as the SecuritySettings.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/inspectTemplates/&lt;Template ID&gt; OR organizations/&lt;Organization ID&gt;/locations/&lt;Location ID&gt;/inspectTemplates/&lt;Template ID&gt;
   late final pulumi.Output<String?> inspectTemplate;
+
   /// The location these settings are located in. Settings can only be applied to an agent in the same location.
   /// See [Available Regions](https://cloud.google.com/dialogflow/cx/docs/concept/region#avail) for a list of supported locations.
   late final pulumi.Output<String> location;
+
   /// The unique identifier of the settings.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/securitySettings/&lt;Security Settings ID&gt;.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// List of types of data to remove when retention settings triggers purge.
   /// Each value may be one of: `DIALOGFLOW_HISTORY`.
   late final pulumi.Output<List<String>?> purgeDataTypes;
+
   /// Defines what types of data to redact. If not set, defaults to not redacting any kind of data.
   /// * REDACT_DISK_STORAGE: On data to be written to disk or similar devices that are capable of holding data even if power is disconnected. This includes data that are temporarily saved on disk.
   /// Possible values are: `REDACT_DISK_STORAGE`.
   late final pulumi.Output<String?> redactionScope;
+
   /// Defines how we redact data. If not set, defaults to not redacting.
   /// * REDACT_WITH_SERVICE: Call redaction service to clean up the data to be persisted.
   /// Possible values are: `REDACT_WITH_SERVICE`.
   late final pulumi.Output<String?> redactionStrategy;
+
   /// Defines how long we retain persisted data that contains sensitive info. Only one of `retentionWindowDays` and `retentionStrategy` may be set.
   /// * REMOVE_AFTER_CONVERSATION: Removes data when the conversation ends. If there is no conversation explicitly established, a default conversation ends when the corresponding Dialogflow session ends.
   /// Possible values are: `REMOVE_AFTER_CONVERSATION`.
   late final pulumi.Output<String?> retentionStrategy;
+
   /// Retains the data for the specified number of days. User must set a value lower than Dialogflow's default 365d TTL (30 days for Agent Assist traffic), higher value will be ignored and use default. Setting a value higher than that has no effect. A missing value or setting to 0 also means we use default TTL.
   /// Only one of `retentionWindowDays` and `retentionStrategy` may be set.
   late final pulumi.Output<int?> retentionWindowDays;
@@ -725,21 +741,41 @@ class CxSecuritySettings extends pulumi.CustomResource {
     CxSecuritySettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxSecuritySettings:CxSecuritySettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    audioExportSettings = registerOutput<CxSecuritySettingsAudioExportSettings?>('audioExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsAudioExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/cxSecuritySettings:CxSecuritySettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    audioExportSettings =
+        registerOutput<CxSecuritySettingsAudioExportSettings?>(
+          'audioExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsAudioExportSettings.fromMap,
+          ),
+        );
     deidentifyTemplate = registerOutput<String?>('deidentifyTemplate');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    insightsExportSettings = registerOutput<CxSecuritySettingsInsightsExportSettings?>('insightsExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsInsightsExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsExportSettings =
+        registerOutput<CxSecuritySettingsInsightsExportSettings?>(
+          'insightsExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsInsightsExportSettings.fromMap,
+          ),
+        );
     inspectTemplate = registerOutput<String?>('inspectTemplate');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    purgeDataTypes = registerOutput<List<String>?>('purgeDataTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    purgeDataTypes = registerOutput<List<String>?>(
+      'purgeDataTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     redactionScope = registerOutput<String?>('redactionScope');
     redactionStrategy = registerOutput<String?>('redactionStrategy');
     retentionStrategy = registerOutput<String?>('retentionStrategy');
@@ -765,21 +801,41 @@ class CxSecuritySettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxSecuritySettings:CxSecuritySettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    audioExportSettings = registerOutput<CxSecuritySettingsAudioExportSettings?>('audioExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsAudioExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/cxSecuritySettings:CxSecuritySettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    audioExportSettings =
+        registerOutput<CxSecuritySettingsAudioExportSettings?>(
+          'audioExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsAudioExportSettings.fromMap,
+          ),
+        );
     deidentifyTemplate = registerOutput<String?>('deidentifyTemplate');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    insightsExportSettings = registerOutput<CxSecuritySettingsInsightsExportSettings?>('insightsExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsInsightsExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsExportSettings =
+        registerOutput<CxSecuritySettingsInsightsExportSettings?>(
+          'insightsExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsInsightsExportSettings.fromMap,
+          ),
+        );
     inspectTemplate = registerOutput<String?>('inspectTemplate');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    purgeDataTypes = registerOutput<List<String>?>('purgeDataTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    purgeDataTypes = registerOutput<List<String>?>(
+      'purgeDataTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     redactionScope = registerOutput<String?>('redactionScope');
     redactionStrategy = registerOutput<String?>('redactionStrategy');
     retentionStrategy = registerOutput<String?>('retentionStrategy');
@@ -795,16 +851,36 @@ class CxSecuritySettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    audioExportSettings = registerOutput<CxSecuritySettingsAudioExportSettings?>('audioExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsAudioExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audioExportSettings =
+        registerOutput<CxSecuritySettingsAudioExportSettings?>(
+          'audioExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsAudioExportSettings.fromMap,
+          ),
+        );
     deidentifyTemplate = registerOutput<String?>('deidentifyTemplate');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    insightsExportSettings = registerOutput<CxSecuritySettingsInsightsExportSettings?>('insightsExportSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxSecuritySettingsInsightsExportSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsExportSettings =
+        registerOutput<CxSecuritySettingsInsightsExportSettings?>(
+          'insightsExportSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxSecuritySettingsInsightsExportSettings.fromMap,
+          ),
+        );
     inspectTemplate = registerOutput<String?>('inspectTemplate');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    purgeDataTypes = registerOutput<List<String>?>('purgeDataTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    purgeDataTypes = registerOutput<List<String>?>(
+      'purgeDataTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     redactionScope = registerOutput<String?>('redactionScope');
     redactionStrategy = registerOutput<String?>('redactionStrategy');
     retentionStrategy = registerOutput<String?>('retentionStrategy');

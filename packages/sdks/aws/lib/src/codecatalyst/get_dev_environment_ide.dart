@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDevEnvironmentIde {
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> runtime;
-
-  /// Creates a new [GetDevEnvironmentIde].
-  /// [name] Required.
-  /// [runtime] Required.
-  const GetDevEnvironmentIde({
-    required this.name,
-    required this.runtime,
-  });
-
+class const GetDevEnvironmentIde({
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> runtime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'runtime': runtime,
-    };
+    return <String, dynamic>{'name': name, 'runtime': runtime};
   }
 
-  factory GetDevEnvironmentIde.fromMap(Map<String, dynamic> map) {
-    return GetDevEnvironmentIde(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      runtime: pulumi.Input.fromValue(map['runtime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      runtime: pulumi.decodeInput(map['runtime'], pulumi.decodeString),
     );
   }
 }

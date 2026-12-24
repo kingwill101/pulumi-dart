@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'distribution_args.dart';
 import 'distribution_cache_behavior.dart';
 import 'distribution_cache_behavior_settings.dart';
@@ -1133,47 +1134,69 @@ import 'distribution_state.dart';
 class Distribution extends pulumi.CustomResource {
   /// Alternate domain names of the distribution.
   late final pulumi.Output<List<String>> alternativeDomainNames;
+
   /// ARN of the distribution.
   late final pulumi.Output<String> arn;
+
   /// Bundle ID to use for the distribution.
   late final pulumi.Output<String> bundleId;
+
   /// Cache behavior settings of the distribution. See below.
-  late final pulumi.Output<DistributionCacheBehaviorSettings?> cacheBehaviorSettings;
+  late final pulumi.Output<DistributionCacheBehaviorSettings?>
+  cacheBehaviorSettings;
+
   /// Per-path cache behavior of the distribution. See below.
   late final pulumi.Output<List<DistributionCacheBehavior>?> cacheBehaviors;
+
   /// Name of the SSL/TLS certificate attached to the distribution.
   late final pulumi.Output<String?> certificateName;
+
   /// Timestamp when the distribution was created.
   late final pulumi.Output<String> createdAt;
+
   /// Default cache behavior of the distribution. See below.
-  late final pulumi.Output<DistributionDefaultCacheBehavior> defaultCacheBehavior;
+  late final pulumi.Output<DistributionDefaultCacheBehavior>
+  defaultCacheBehavior;
+
   /// Domain name of the distribution.
   late final pulumi.Output<String> domainName;
+
   /// IP address type of the distribution. Valid values: `dualstack`, `ipv4`. Default: `dualstack`.
   late final pulumi.Output<String?> ipAddressType;
+
   /// Whether the distribution is enabled. Default: `true`.
   late final pulumi.Output<bool?> isEnabled;
+
   /// Location of the distribution, such as the AWS Region and Availability Zone. See below.
   late final pulumi.Output<List<DistributionLocation>> locations;
+
   /// Name of the distribution.
   late final pulumi.Output<String> name;
+
   /// Origin resource of the distribution, such as a Lightsail instance, bucket, or load balancer. See below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<DistributionOrigin> origin;
+
   /// Public DNS of the origin.
   /// * `origin[0].resource_type` - Resource type of the origin resource (e.g., Instance).
   late final pulumi.Output<String> originPublicDns;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Lightsail resource type (e.g., Distribution).
   late final pulumi.Output<String> resourceType;
+
   /// Status of the distribution.
   late final pulumi.Output<String> status;
+
   /// Support code. Include this code in your email to support when you have questions about your Lightsail distribution. This code enables our support team to look up your Lightsail information more easily.
   late final pulumi.Output<String> supportCode;
+
   /// Map of tags for the Lightsail Distribution. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1186,32 +1209,79 @@ class Distribution extends pulumi.CustomResource {
     DistributionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/distribution:Distribution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    alternativeDomainNames = registerOutput<List<String>>('alternativeDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lightsail/distribution:Distribution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    alternativeDomainNames = registerOutput<List<String>>(
+      'alternativeDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     bundleId = registerOutput<String>('bundleId');
-    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>('cacheBehaviorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionCacheBehaviorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>('cacheBehaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionCacheBehavior>(guardedValue, (value) => DistributionCacheBehavior.fromMap((value as Map).cast<String, dynamic>())); });
+    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>(
+      'cacheBehaviorSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionCacheBehaviorSettings.fromMap,
+      ),
+    );
+    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>(
+      'cacheBehaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DistributionCacheBehavior.fromMap),
+      ),
+    );
     certificateName = registerOutput<String?>('certificateName');
     createdAt = registerOutput<String>('createdAt');
-    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>('defaultCacheBehavior', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionDefaultCacheBehavior.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>(
+      'defaultCacheBehavior',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionDefaultCacheBehavior.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     ipAddressType = registerOutput<String?>('ipAddressType');
     isEnabled = registerOutput<bool?>('isEnabled');
-    locations = registerOutput<List<DistributionLocation>>('locations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionLocation>(guardedValue, (value) => DistributionLocation.fromMap((value as Map).cast<String, dynamic>())); });
+    locations = registerOutput<List<DistributionLocation>>(
+      'locations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DistributionLocation.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    origin = registerOutput<DistributionOrigin>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    origin = registerOutput<DistributionOrigin>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DistributionOrigin.fromMap),
+    );
     originPublicDns = registerOutput<String>('originPublicDns');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
     status = registerOutput<String>('status');
     supportCode = registerOutput<String>('supportCode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Distribution] resource's state with the given [name] and [id].
@@ -1233,32 +1303,79 @@ class Distribution extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/distribution:Distribution',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    alternativeDomainNames = registerOutput<List<String>>('alternativeDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lightsail/distribution:Distribution',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    alternativeDomainNames = registerOutput<List<String>>(
+      'alternativeDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     bundleId = registerOutput<String>('bundleId');
-    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>('cacheBehaviorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionCacheBehaviorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>('cacheBehaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionCacheBehavior>(guardedValue, (value) => DistributionCacheBehavior.fromMap((value as Map).cast<String, dynamic>())); });
+    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>(
+      'cacheBehaviorSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionCacheBehaviorSettings.fromMap,
+      ),
+    );
+    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>(
+      'cacheBehaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DistributionCacheBehavior.fromMap),
+      ),
+    );
     certificateName = registerOutput<String?>('certificateName');
     createdAt = registerOutput<String>('createdAt');
-    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>('defaultCacheBehavior', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionDefaultCacheBehavior.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>(
+      'defaultCacheBehavior',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionDefaultCacheBehavior.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     ipAddressType = registerOutput<String?>('ipAddressType');
     isEnabled = registerOutput<bool?>('isEnabled');
-    locations = registerOutput<List<DistributionLocation>>('locations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionLocation>(guardedValue, (value) => DistributionLocation.fromMap((value as Map).cast<String, dynamic>())); });
+    locations = registerOutput<List<DistributionLocation>>(
+      'locations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DistributionLocation.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    origin = registerOutput<DistributionOrigin>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    origin = registerOutput<DistributionOrigin>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DistributionOrigin.fromMap),
+    );
     originPublicDns = registerOutput<String>('originPublicDns');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
     status = registerOutput<String>('status');
     supportCode = registerOutput<String>('supportCode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Distribution] resource.
@@ -1270,26 +1387,73 @@ class Distribution extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    alternativeDomainNames = registerOutput<List<String>>('alternativeDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    alternativeDomainNames = registerOutput<List<String>>(
+      'alternativeDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     bundleId = registerOutput<String>('bundleId');
-    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>('cacheBehaviorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionCacheBehaviorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>('cacheBehaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionCacheBehavior>(guardedValue, (value) => DistributionCacheBehavior.fromMap((value as Map).cast<String, dynamic>())); });
+    cacheBehaviorSettings = registerOutput<DistributionCacheBehaviorSettings?>(
+      'cacheBehaviorSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionCacheBehaviorSettings.fromMap,
+      ),
+    );
+    cacheBehaviors = registerOutput<List<DistributionCacheBehavior>?>(
+      'cacheBehaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DistributionCacheBehavior.fromMap),
+      ),
+    );
     certificateName = registerOutput<String?>('certificateName');
     createdAt = registerOutput<String>('createdAt');
-    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>('defaultCacheBehavior', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionDefaultCacheBehavior.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultCacheBehavior = registerOutput<DistributionDefaultCacheBehavior>(
+      'defaultCacheBehavior',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DistributionDefaultCacheBehavior.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     ipAddressType = registerOutput<String?>('ipAddressType');
     isEnabled = registerOutput<bool?>('isEnabled');
-    locations = registerOutput<List<DistributionLocation>>('locations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributionLocation>(guardedValue, (value) => DistributionLocation.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    origin = registerOutput<DistributionOrigin>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DistributionOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    locations = registerOutput<List<DistributionLocation>>(
+      'locations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DistributionLocation.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    origin = registerOutput<DistributionOrigin>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DistributionOrigin.fromMap),
+    );
     originPublicDns = registerOutput<String>('originPublicDns');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
     status = registerOutput<String>('status');
     supportCode = registerOutput<String>('supportCode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

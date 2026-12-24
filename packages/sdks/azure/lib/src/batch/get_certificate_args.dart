@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_batch_get_certificate_get_certificate_args_doc}
-class GetCertificateArgs {
+class const GetCertificateArgs({
   /// The name of the Batch account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Batch certificate.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where this Batch account exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCertificateArgs].
-  /// [accountName] The name of the Batch account.
-  /// [name] The name of the Batch certificate.
-  /// [resourceGroupName] The Name of the Resource Group where this Batch account exists.
-  const GetCertificateArgs({
-    required this.accountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetCertificateArgs {
     };
   }
 
-  factory GetCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

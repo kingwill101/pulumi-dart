@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketIpFilterPublicNetworkSource {
+class const GetBucketIpFilterPublicNetworkSource({
   /// The list of public IPv4, IPv6 cidr ranges that are allowed to access the bucket.
-  final pulumi.Input<List<String>> allowedIpCidrRanges;
-
-  /// Creates a new [GetBucketIpFilterPublicNetworkSource].
-  /// [allowedIpCidrRanges] The list of public IPv4, IPv6 cidr ranges that are allowed to access the bucket.
-  const GetBucketIpFilterPublicNetworkSource({
-    required this.allowedIpCidrRanges,
-  });
-
+  required final pulumi.Input<List<String>> allowedIpCidrRanges,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedIpCidrRanges': allowedIpCidrRanges,
-    };
+    return <String, dynamic>{'allowedIpCidrRanges': allowedIpCidrRanges};
   }
 
-  factory GetBucketIpFilterPublicNetworkSource.fromMap(Map<String, dynamic> map) {
-    return GetBucketIpFilterPublicNetworkSource(
-      allowedIpCidrRanges: pulumi.Input.fromValue((map['allowedIpCidrRanges'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedIpCidrRanges: pulumi.decodeInput(
+        map['allowedIpCidrRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

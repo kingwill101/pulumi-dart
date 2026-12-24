@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'files_mount_target_args.dart';
 import 'files_mount_target_state.dart';
 import 'files_mount_target_timeouts.dart';
@@ -140,31 +141,43 @@ import 'files_mount_target_timeouts.dart';
 class FilesMountTarget extends pulumi.CustomResource {
   /// Availability Zone ID.
   late final pulumi.Output<String> availabilityZoneId;
+
   /// File system ID. Changing this value forces replacement.
   late final pulumi.Output<String> fileSystemId;
+
   /// IP address type.
   late final pulumi.Output<String?> ipAddressType;
+
   /// IPv4 address.
   late final pulumi.Output<String> ipv4Address;
+
   /// IPv6 address.
   late final pulumi.Output<String> ipv6Address;
+
   /// Network interface ID.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// AWS account ID of the owner.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Security group IDs.
   late final pulumi.Output<List<String>> securityGroups;
+
   /// Mount target status.
   late final pulumi.Output<String> status;
+
   /// Status message.
   late final pulumi.Output<String> statusMessage;
+
   /// Subnet ID. Changing this value forces replacement.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> subnetId;
   late final pulumi.Output<FilesMountTargetTimeouts?> timeouts;
+
   /// VPC ID.
   late final pulumi.Output<String> vpcId;
 
@@ -177,11 +190,11 @@ class FilesMountTarget extends pulumi.CustomResource {
     FilesMountTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesMountTarget:FilesMountTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/filesMountTarget:FilesMountTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     fileSystemId = registerOutput<String>('fileSystemId');
     ipAddressType = registerOutput<String?>('ipAddressType');
@@ -190,11 +203,21 @@ class FilesMountTarget extends pulumi.CustomResource {
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroups = registerOutput<List<String>>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroups = registerOutput<List<String>>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
     subnetId = registerOutput<String>('subnetId');
-    timeouts = registerOutput<FilesMountTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesMountTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FilesMountTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesMountTargetTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -217,11 +240,11 @@ class FilesMountTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesMountTarget:FilesMountTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/filesMountTarget:FilesMountTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     fileSystemId = registerOutput<String>('fileSystemId');
     ipAddressType = registerOutput<String?>('ipAddressType');
@@ -230,11 +253,21 @@ class FilesMountTarget extends pulumi.CustomResource {
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroups = registerOutput<List<String>>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroups = registerOutput<List<String>>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
     subnetId = registerOutput<String>('subnetId');
-    timeouts = registerOutput<FilesMountTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesMountTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FilesMountTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesMountTargetTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -255,11 +288,21 @@ class FilesMountTarget extends pulumi.CustomResource {
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroups = registerOutput<List<String>>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroups = registerOutput<List<String>>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
     subnetId = registerOutput<String>('subnetId');
-    timeouts = registerOutput<FilesMountTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilesMountTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FilesMountTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilesMountTargetTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

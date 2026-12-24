@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Instructions for labeling job
-class LabelingJobInstructionsResponse {
+class const LabelingJobInstructionsResponse({
   /// The link to a page with detailed labeling instructions for labelers.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [LabelingJobInstructionsResponse].
-  /// [uri] The link to a page with detailed labeling instructions for labelers.
-  const LabelingJobInstructionsResponse({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory LabelingJobInstructionsResponse.fromMap(Map<String, dynamic> map) {
-    return LabelingJobInstructionsResponse(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

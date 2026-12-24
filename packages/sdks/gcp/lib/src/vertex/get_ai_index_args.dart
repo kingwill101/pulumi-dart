@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAiIndex.
 /// {@endtemplate}
 /// {@macro pulumi_vertex_get_ai_index_get_ai_index_args_doc}
-class GetAiIndexArgs {
+class const GetAiIndexArgs({
   /// The name of the index.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region of the index.
   ///
   /// - - -
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetAiIndexArgs].
-  /// [name] The name of the index.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The region of the index.
-  const GetAiIndexArgs({
-    required this.name,
-    this.project,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,11 +26,11 @@ class GetAiIndexArgs {
     };
   }
 
-  factory GetAiIndexArgs.fromMap(Map<String, dynamic> map) {
-    return GetAiIndexArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

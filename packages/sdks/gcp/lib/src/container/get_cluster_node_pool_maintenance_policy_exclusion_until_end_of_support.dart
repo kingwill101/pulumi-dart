@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport {
+class const GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport({
   /// Whether to enable the maintenance exclusion until the end of support for this NodePool.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// End time of the maintenance exclusion.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Start time of the maintenance exclusion.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport].
-  /// [enabled] Whether to enable the maintenance exclusion until the end of support for this NodePool.
-  /// [endTime] End time of the maintenance exclusion.
-  /// [startTime] Start time of the maintenance exclusion.
-  const GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport({
-    required this.enabled,
-    required this.endTime,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -28,11 +20,11 @@ class GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport {
     };
   }
 
-  factory GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolMaintenancePolicyExclusionUntilEndOfSupport(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

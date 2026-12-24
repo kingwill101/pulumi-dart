@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU (Stock Keeping Unit) assigned to this durable task scheduler
-class SchedulerSku {
+class const SchedulerSku({
   /// The SKU capacity. This allows scale out/in for the resource and impacts zone redundancy
-  final pulumi.Input<int?>? capacity;
+  final pulumi.Input<int?>? capacity,
+
   /// The name of the SKU
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [SchedulerSku].
-  /// [capacity] The SKU capacity. This allows scale out/in for the resource and impacts zone redundancy
-  /// [name] The name of the SKU
-  const SchedulerSku({
-    this.capacity,
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacity': ?capacity,
-      'name': name,
-    };
+    return <String, dynamic>{'capacity': ?capacity, 'name': name};
   }
 
-  factory SchedulerSku.fromMap(Map<String, dynamic> map) {
-    return SchedulerSku(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(map['capacity'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], (value) => value),
     );
   }
 }

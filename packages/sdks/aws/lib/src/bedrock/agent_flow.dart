@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_flow_args.dart';
 import 'agent_flow_definition.dart';
 import 'agent_flow_state.dart';
@@ -925,31 +926,43 @@ import 'agent_flow_timeouts.dart';
 class AgentFlow extends pulumi.CustomResource {
   /// ARN of the flow.
   late final pulumi.Output<String> arn;
+
   /// Time at which the flow was created.
   late final pulumi.Output<String> createdAt;
+
   /// ARN of the KMS key to encrypt the flow.
   late final pulumi.Output<String?> customerEncryptionKeyArn;
+
   /// Nodes and connections between nodes in the flow. See `definition` Block for details.
   late final pulumi.Output<AgentFlowDefinition?> definition;
+
   /// Description for the flow.
   late final pulumi.Output<String?> description;
+
   /// ARN of the service role with permissions to create and manage a flow. For more information, see [Create a service role for flows in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html) in the Amazon Bedrock User Guide.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Name for the flow.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the flow.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentFlowTimeouts?> timeouts;
+
   /// Time at which the flow was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Version of the flow.
   late final pulumi.Output<String> version;
 
@@ -962,23 +975,45 @@ class AgentFlow extends pulumi.CustomResource {
     AgentFlowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentFlow:AgentFlow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentFlow:AgentFlow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyArn = registerOutput<String?>('customerEncryptionKeyArn');
-    definition = registerOutput<AgentFlowDefinition?>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyArn = registerOutput<String?>(
+      'customerEncryptionKeyArn',
+    );
+    definition = registerOutput<AgentFlowDefinition?>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String>('executionRoleArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentFlowTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentFlowTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -1002,23 +1037,45 @@ class AgentFlow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentFlow:AgentFlow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentFlow:AgentFlow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyArn = registerOutput<String?>('customerEncryptionKeyArn');
-    definition = registerOutput<AgentFlowDefinition?>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyArn = registerOutput<String?>(
+      'customerEncryptionKeyArn',
+    );
+    definition = registerOutput<AgentFlowDefinition?>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String>('executionRoleArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentFlowTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentFlowTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -1034,16 +1091,38 @@ class AgentFlow extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyArn = registerOutput<String?>('customerEncryptionKeyArn');
-    definition = registerOutput<AgentFlowDefinition?>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyArn = registerOutput<String?>(
+      'customerEncryptionKeyArn',
+    );
+    definition = registerOutput<AgentFlowDefinition?>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String>('executionRoleArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentFlowTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentFlowTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentFlowTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentFlowTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }

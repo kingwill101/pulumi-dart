@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultiRegionEndpointDetailsRoutesDetails {
+class const MultiRegionEndpointDetailsRoutesDetails({
   /// Name of the secondary AWS region.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [MultiRegionEndpointDetailsRoutesDetails].
-  /// [region] Name of the secondary AWS region.
-  const MultiRegionEndpointDetailsRoutesDetails({
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': region,
-    };
+    return <String, dynamic>{'region': region};
   }
 
-  factory MultiRegionEndpointDetailsRoutesDetails.fromMap(Map<String, dynamic> map) {
-    return MultiRegionEndpointDetailsRoutesDetails(
-      region: pulumi.Input.fromValue(map['region'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(region: pulumi.decodeInput(map['region'], pulumi.decodeString));
   }
 }

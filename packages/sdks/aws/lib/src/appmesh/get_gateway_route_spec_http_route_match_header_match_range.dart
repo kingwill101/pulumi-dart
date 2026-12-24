@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange {
-  final pulumi.Input<int> end;
-  final pulumi.Input<int> start;
-
-  /// Creates a new [GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange].
-  /// [end] Required.
-  /// [start] Required.
-  const GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange({
-    required this.end,
-    required this.start,
-  });
-
+class const GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange({
+  required final pulumi.Input<int> end,
+  required final pulumi.Input<int> start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': end,
-      'start': start,
-    };
+    return <String, dynamic>{'end': end, 'start': start};
   }
 
-  factory GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange.fromMap(Map<String, dynamic> map) {
-    return GetGatewayRouteSpecHttpRouteMatchHeaderMatchRange(
-      end: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['end'])),
-      start: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['start'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeInput(map['end'], pulumi.decodeInt),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeInt),
     );
   }
 }

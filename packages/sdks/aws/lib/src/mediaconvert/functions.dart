@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_queue_args.dart';
 import 'get_queue_result.dart';
 
@@ -124,9 +125,11 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:mediaconvert/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:mediaconvert/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }

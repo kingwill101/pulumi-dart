@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ledger_args.dart';
 import 'get_ledger_result.dart';
 import 'get_managed_ccfargs.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetLedgerResult> getLedgerOutput(
   GetLedgerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confidentialledger:getLedger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLedgerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confidentialledger:getLedger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLedgerResult.fromMap);
 }
 
 /// Retrieves the properties of a Managed CCF app.
@@ -59,9 +62,11 @@ pulumi.Output<GetManagedCCFResult> getManagedCCFOutput(
   GetManagedCCFArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:confidentialledger:getManagedCCF',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedCCFResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:confidentialledger:getManagedCCF',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedCCFResult.fromMap);
 }

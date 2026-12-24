@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineStageOnFailureConditionRuleRuleTypeId {
+class const PipelineStageOnFailureConditionRuleRuleTypeId({
   /// A category defines what kind of rule can be run in the stage, and constrains the provider type for the rule. The valid category is `Rule`.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// The creator of the rule being called. The valid value for the Owner field in the rule category is `AWS`.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// The rule provider, such as the DeploymentWindow rule. For a list of rule provider names, see the rules listed in the [AWS CodePipeline rule reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference.html).
-  final pulumi.Input<String> provider;
+  required final pulumi.Input<String> provider,
+
   /// A string that describes the rule version.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [PipelineStageOnFailureConditionRuleRuleTypeId].
-  /// [category] A category defines what kind of rule can be run in the stage, and constrains the provider type for the rule. The valid category is `Rule`.
-  /// [owner] The creator of the rule being called. The valid value for the Owner field in the rule category is `AWS`.
-  /// [provider] The rule provider, such as the DeploymentWindow rule. For a list of rule provider names, see the rules listed in the [AWS CodePipeline rule reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference.html).
-  /// [version] A string that describes the rule version.
-  const PipelineStageOnFailureConditionRuleRuleTypeId({
-    required this.category,
-    this.owner,
-    required this.provider,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': category,
@@ -33,12 +24,12 @@ class PipelineStageOnFailureConditionRuleRuleTypeId {
     };
   }
 
-  factory PipelineStageOnFailureConditionRuleRuleTypeId.fromMap(Map<String, dynamic> map) {
-    return PipelineStageOnFailureConditionRuleRuleTypeId(
-      category: pulumi.Input.fromValue(map['category'] as String),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provider: pulumi.Input.fromValue(map['provider'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      provider: pulumi.decodeInput(map['provider'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

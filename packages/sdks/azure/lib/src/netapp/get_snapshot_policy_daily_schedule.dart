@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSnapshotPolicyDailySchedule {
+class const GetSnapshotPolicyDailySchedule({
   /// Hour of the day that the snapshots will be created.
-  final pulumi.Input<int> hour;
+  required final pulumi.Input<int> hour,
+
   /// Minute of the hour that the snapshots will be created.
-  final pulumi.Input<int> minute;
+  required final pulumi.Input<int> minute,
+
   /// How many hourly snapshots to keep.
-  final pulumi.Input<int> snapshotsToKeep;
-
-  /// Creates a new [GetSnapshotPolicyDailySchedule].
-  /// [hour] Hour of the day that the snapshots will be created.
-  /// [minute] Minute of the hour that the snapshots will be created.
-  /// [snapshotsToKeep] How many hourly snapshots to keep.
-  const GetSnapshotPolicyDailySchedule({
-    required this.hour,
-    required this.minute,
-    required this.snapshotsToKeep,
-  });
-
+  required final pulumi.Input<int> snapshotsToKeep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hour': hour,
@@ -28,11 +20,14 @@ class GetSnapshotPolicyDailySchedule {
     };
   }
 
-  factory GetSnapshotPolicyDailySchedule.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotPolicyDailySchedule(
-      hour: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hour'])),
-      minute: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minute'])),
-      snapshotsToKeep: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['snapshotsToKeep'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hour: pulumi.decodeInput(map['hour'], pulumi.decodeInt),
+      minute: pulumi.decodeInput(map['minute'], pulumi.decodeInt),
+      snapshotsToKeep: pulumi.decodeInput(
+        map['snapshotsToKeep'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

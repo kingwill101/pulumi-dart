@@ -1,19 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum InstanceSuspensionReasonsItem implements pulumi.PulumiEnum<String> {
+enum InstanceSuspensionReasonsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   suspensionReasonUnspecified("SUSPENSION_REASON_UNSPECIFIED"),
   customerManagedKeyIssue("CUSTOMER_MANAGED_KEY_ISSUE");
 
-  const InstanceSuspensionReasonsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceSuspensionReasonsItem fromValue(String value) {
-    for (final item in InstanceSuspensionReasonsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceSuspensionReasonsItem value: $value');
-  }
+  static InstanceSuspensionReasonsItem fromValue(String value) =>
+      switch (value) {
+        "SUSPENSION_REASON_UNSPECIFIED" => .suspensionReasonUnspecified,
+        "CUSTOMER_MANAGED_KEY_ISSUE" => .customerManagedKeyIssue,
+        _ => throw ArgumentError(
+          'Unknown InstanceSuspensionReasonsItem value: $value',
+        ),
+      };
 }

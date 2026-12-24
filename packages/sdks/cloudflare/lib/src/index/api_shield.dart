@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_args.dart';
 import 'api_shield_auth_id_characteristic.dart';
 import 'api_shield_state.dart';
@@ -163,9 +164,12 @@ import 'api_shield_state.dart';
 /// $ pulumi import cloudflare:index/apiShield:ApiShield example '<zone_id>'
 /// ```
 class ApiShield extends pulumi.CustomResource {
-  late final pulumi.Output<List<ApiShieldAuthIdCharacteristic>> authIdCharacteristics;
+  late final pulumi.Output<List<ApiShieldAuthIdCharacteristic>>
+  authIdCharacteristics;
+
   /// Ensures that the configuration is written or retrieved in normalized fashion
   late final pulumi.Output<bool?> normalize;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -178,12 +182,21 @@ class ApiShield extends pulumi.CustomResource {
     ApiShieldArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShield:ApiShield',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>('authIdCharacteristics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiShieldAuthIdCharacteristic>(guardedValue, (value) => ApiShieldAuthIdCharacteristic.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/apiShield:ApiShield',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>(
+      'authIdCharacteristics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiShieldAuthIdCharacteristic.fromMap,
+        ),
+      ),
+    );
     normalize = registerOutput<bool?>('normalize');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -207,12 +220,21 @@ class ApiShield extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShield:ApiShield',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>('authIdCharacteristics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiShieldAuthIdCharacteristic>(guardedValue, (value) => ApiShieldAuthIdCharacteristic.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/apiShield:ApiShield',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>(
+      'authIdCharacteristics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiShieldAuthIdCharacteristic.fromMap,
+        ),
+      ),
+    );
     normalize = registerOutput<bool?>('normalize');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -226,7 +248,16 @@ class ApiShield extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>('authIdCharacteristics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiShieldAuthIdCharacteristic>(guardedValue, (value) => ApiShieldAuthIdCharacteristic.fromMap((value as Map).cast<String, dynamic>())); });
+    authIdCharacteristics = registerOutput<List<ApiShieldAuthIdCharacteristic>>(
+      'authIdCharacteristics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiShieldAuthIdCharacteristic.fromMap,
+        ),
+      ),
+    );
     normalize = registerOutput<bool?>('normalize');
     zoneId = registerOutput<String>('zoneId');
   }

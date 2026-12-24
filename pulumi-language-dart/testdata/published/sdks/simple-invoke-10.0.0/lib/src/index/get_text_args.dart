@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getText.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_text_args_doc}
-class GetTextArgs {
-  final pulumi.Input<String> text;
-
-  /// Creates a new [GetTextArgs].
-  /// [text] Required.
-  const GetTextArgs({
-    required this.text,
-  });
-
+class const GetTextArgs({
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'text': text,
     };
   }
 
-  factory GetTextArgs.fromMap(Map<String, dynamic> map) {
-    return GetTextArgs(
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

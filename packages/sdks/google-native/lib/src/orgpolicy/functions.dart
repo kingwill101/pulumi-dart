@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_custom_constraint_args.dart';
 import 'get_custom_constraint_result.dart';
 import 'get_folder_policy_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetCustomConstraintResult> getCustomConstraintOutput(
   GetCustomConstraintArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:orgpolicy/v2:getCustomConstraint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomConstraintResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:orgpolicy/v2:getCustomConstraint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomConstraintResult.fromMap);
 }
 
 /// Gets a policy on a resource. If no policy is set on the resource, `NOT_FOUND` is returned. The `etag` value can be used with `UpdatePolicy()` to update a policy during read-modify-write.
@@ -55,11 +58,13 @@ pulumi.Output<GetFolderPolicyResult> getFolderPolicyOutput(
   GetFolderPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:orgpolicy/v2:getFolderPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:orgpolicy/v2:getFolderPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderPolicyResult.fromMap);
 }
 
 /// Gets a policy on a resource. If no policy is set on the resource, `NOT_FOUND` is returned. The `etag` value can be used with `UpdatePolicy()` to update a policy during read-modify-write.
@@ -82,11 +87,13 @@ pulumi.Output<GetOrganizationPolicyResult> getOrganizationPolicyOutput(
   GetOrganizationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:orgpolicy/v2:getOrganizationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:orgpolicy/v2:getOrganizationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationPolicyResult.fromMap);
 }
 
 /// Gets a policy on a resource. If no policy is set on the resource, `NOT_FOUND` is returned. The `etag` value can be used with `UpdatePolicy()` to update a policy during read-modify-write.
@@ -109,9 +116,11 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:orgpolicy/v2:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:orgpolicy/v2:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }

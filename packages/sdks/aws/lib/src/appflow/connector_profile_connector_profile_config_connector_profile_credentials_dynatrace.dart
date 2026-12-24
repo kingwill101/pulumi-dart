@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace {
+class const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace({
   /// API token used by the Dynatrace API to authenticate various API calls.
-  final pulumi.Input<String> apiToken;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace].
-  /// [apiToken] API token used by the Dynatrace API to authenticate various API calls.
-  const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace({
-    required this.apiToken,
-  });
-
+  required final pulumi.Input<String> apiToken,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiToken': apiToken,
-    };
+    return <String, dynamic>{'apiToken': apiToken};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsDynatrace(
-      apiToken: pulumi.Input.fromValue(map['apiToken'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiToken: pulumi.decodeInput(map['apiToken'], pulumi.decodeString),
     );
   }
 }

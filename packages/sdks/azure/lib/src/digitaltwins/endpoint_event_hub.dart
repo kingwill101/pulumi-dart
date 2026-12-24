@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_event_hub_args.dart';
 import 'endpoint_event_hub_state.dart';
 
@@ -420,12 +421,16 @@ import 'endpoint_event_hub_state.dart';
 class EndpointEventHub extends pulumi.CustomResource {
   /// The storage secret of the dead-lettering, whose format is `https://&lt;storageAccountname&gt;.blob.core.windows.net/&lt;containerName&gt;?&lt;SASToken&gt;`. When an endpoint can't deliver an event within a certain time period or after trying to deliver the event a certain number of times, it can send the undelivered event to a storage account.
   late final pulumi.Output<String?> deadLetterStorageSecret;
+
   /// The resource ID of the Digital Twins Instance. Changing this forces a new Digital Twins Event Hub Endpoint to be created.
   late final pulumi.Output<String> digitalTwinsId;
+
   /// The primary connection string of the Event Hub Authorization Rule with a minimum of `send` permission.
   late final pulumi.Output<String> eventhubPrimaryConnectionString;
+
   /// The secondary connection string of the Event Hub Authorization Rule with a minimum of `send` permission.
   late final pulumi.Output<String> eventhubSecondaryConnectionString;
+
   /// The name which should be used for this Digital Twins Event Hub Endpoint. Changing this forces a new Digital Twins Event Hub Endpoint to be created.
   late final pulumi.Output<String> name;
 
@@ -438,16 +443,29 @@ class EndpointEventHub extends pulumi.CustomResource {
     EndpointEventHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:digitaltwins/endpointEventHub:EndpointEventHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['deadLetterStorageSecret', 'eventhubPrimaryConnectionString', 'eventhubSecondaryConnectionString'],
-        ) {
-    deadLetterStorageSecret = registerOutput<String?>('deadLetterStorageSecret', isSecret: true);
+         'azure:digitaltwins/endpointEventHub:EndpointEventHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'deadLetterStorageSecret',
+           'eventhubPrimaryConnectionString',
+           'eventhubSecondaryConnectionString',
+         ],
+       ) {
+    deadLetterStorageSecret = registerOutput<String?>(
+      'deadLetterStorageSecret',
+      isSecret: true,
+    );
     digitalTwinsId = registerOutput<String>('digitalTwinsId');
-    eventhubPrimaryConnectionString = registerOutput<String>('eventhubPrimaryConnectionString', isSecret: true);
-    eventhubSecondaryConnectionString = registerOutput<String>('eventhubSecondaryConnectionString', isSecret: true);
+    eventhubPrimaryConnectionString = registerOutput<String>(
+      'eventhubPrimaryConnectionString',
+      isSecret: true,
+    );
+    eventhubSecondaryConnectionString = registerOutput<String>(
+      'eventhubSecondaryConnectionString',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -470,15 +488,24 @@ class EndpointEventHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:digitaltwins/endpointEventHub:EndpointEventHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    deadLetterStorageSecret = registerOutput<String?>('deadLetterStorageSecret', isSecret: true);
+         'azure:digitaltwins/endpointEventHub:EndpointEventHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    deadLetterStorageSecret = registerOutput<String?>(
+      'deadLetterStorageSecret',
+      isSecret: true,
+    );
     digitalTwinsId = registerOutput<String>('digitalTwinsId');
-    eventhubPrimaryConnectionString = registerOutput<String>('eventhubPrimaryConnectionString', isSecret: true);
-    eventhubSecondaryConnectionString = registerOutput<String>('eventhubSecondaryConnectionString', isSecret: true);
+    eventhubPrimaryConnectionString = registerOutput<String>(
+      'eventhubPrimaryConnectionString',
+      isSecret: true,
+    );
+    eventhubSecondaryConnectionString = registerOutput<String>(
+      'eventhubSecondaryConnectionString',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -489,13 +516,26 @@ class EndpointEventHub extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['deadLetterStorageSecret', 'eventhubPrimaryConnectionString', 'eventhubSecondaryConnectionString'],
+        additionalSecretOutputs: const [
+          'deadLetterStorageSecret',
+          'eventhubPrimaryConnectionString',
+          'eventhubSecondaryConnectionString',
+        ],
         isResourceReference: true,
       ) {
-    deadLetterStorageSecret = registerOutput<String?>('deadLetterStorageSecret', isSecret: true);
+    deadLetterStorageSecret = registerOutput<String?>(
+      'deadLetterStorageSecret',
+      isSecret: true,
+    );
     digitalTwinsId = registerOutput<String>('digitalTwinsId');
-    eventhubPrimaryConnectionString = registerOutput<String>('eventhubPrimaryConnectionString', isSecret: true);
-    eventhubSecondaryConnectionString = registerOutput<String>('eventhubSecondaryConnectionString', isSecret: true);
-    this.name = registerOutput<String>('name');
+    eventhubPrimaryConnectionString = registerOutput<String>(
+      'eventhubPrimaryConnectionString',
+      isSecret: true,
+    );
+    eventhubSecondaryConnectionString = registerOutput<String>(
+      'eventhubSecondaryConnectionString',
+      isSecret: true,
+    );
+    name = registerOutput<String>('name');
   }
 }

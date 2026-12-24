@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_target_type_iam_policy_args.dart';
 import 'custom_target_type_iam_policy_state.dart';
 
@@ -18,11 +19,11 @@ class CustomTargetTypeIamPolicy extends pulumi.CustomResource {
     CustomTargetTypeIamPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:clouddeploy/customTargetTypeIamPolicy:CustomTargetTypeIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:clouddeploy/customTargetTypeIamPolicy:CustomTargetTypeIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -49,11 +50,11 @@ class CustomTargetTypeIamPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:clouddeploy/customTargetTypeIamPolicy:CustomTargetTypeIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:clouddeploy/customTargetTypeIamPolicy:CustomTargetTypeIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -72,7 +73,7 @@ class CustomTargetTypeIamPolicy extends pulumi.CustomResource {
       ) {
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyData = registerOutput<String>('policyData');
     project = registerOutput<String>('project');
   }

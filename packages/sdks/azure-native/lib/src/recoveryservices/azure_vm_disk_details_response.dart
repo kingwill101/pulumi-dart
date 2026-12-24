@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Disk details for E2A provider.
-class AzureVmDiskDetailsResponse {
+class const AzureVmDiskDetailsResponse({
   /// The custom target Azure disk name.
-  final pulumi.Input<String?>? customTargetDiskName;
+  final pulumi.Input<String?>? customTargetDiskName,
+
   /// The DiskEncryptionSet ARM ID.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// The disk resource id.
-  final pulumi.Input<String?>? diskId;
+  final pulumi.Input<String?>? diskId,
+
   /// Ordinal\LunId of the disk for the Azure VM.
-  final pulumi.Input<String?>? lunId;
+  final pulumi.Input<String?>? lunId,
+
   /// Max side in MB.
-  final pulumi.Input<String?>? maxSizeMB;
+  final pulumi.Input<String?>? maxSizeMB,
+
   /// Blob uri of the Azure disk.
-  final pulumi.Input<String?>? targetDiskLocation;
+  final pulumi.Input<String?>? targetDiskLocation,
+
   /// The target Azure disk name.
-  final pulumi.Input<String?>? targetDiskName;
+  final pulumi.Input<String?>? targetDiskName,
+
   /// The VHD id.
-  final pulumi.Input<String?>? vhdId;
+  final pulumi.Input<String?>? vhdId,
+
   /// VHD name.
-  final pulumi.Input<String?>? vhdName;
+  final pulumi.Input<String?>? vhdName,
+
   /// VHD type.
-  final pulumi.Input<String?>? vhdType;
-
-  /// Creates a new [AzureVmDiskDetailsResponse].
-  /// [customTargetDiskName] The custom target Azure disk name.
-  /// [diskEncryptionSetId] The DiskEncryptionSet ARM ID.
-  /// [diskId] The disk resource id.
-  /// [lunId] Ordinal\LunId of the disk for the Azure VM.
-  /// [maxSizeMB] Max side in MB.
-  /// [targetDiskLocation] Blob uri of the Azure disk.
-  /// [targetDiskName] The target Azure disk name.
-  /// [vhdId] The VHD id.
-  /// [vhdName] VHD name.
-  /// [vhdType] VHD type.
-  const AzureVmDiskDetailsResponse({
-    this.customTargetDiskName,
-    this.diskEncryptionSetId,
-    this.diskId,
-    this.lunId,
-    this.maxSizeMB,
-    this.targetDiskLocation,
-    this.targetDiskName,
-    this.vhdId,
-    this.vhdName,
-    this.vhdType,
-  });
-
+  final pulumi.Input<String?>? vhdType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customTargetDiskName': ?customTargetDiskName,
@@ -64,18 +49,33 @@ class AzureVmDiskDetailsResponse {
     };
   }
 
-  factory AzureVmDiskDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return AzureVmDiskDetailsResponse(
-      customTargetDiskName: (() { final guardedValue = map['customTargetDiskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskId: (() { final guardedValue = map['diskId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lunId: (() { final guardedValue = map['lunId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxSizeMB: (() { final guardedValue = map['maxSizeMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetDiskLocation: (() { final guardedValue = map['targetDiskLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetDiskName: (() { final guardedValue = map['targetDiskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vhdId: (() { final guardedValue = map['vhdId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vhdName: (() { final guardedValue = map['vhdName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vhdType: (() { final guardedValue = map['vhdType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customTargetDiskName: pulumi.decodeOptionalInput(
+        map['customTargetDiskName'],
+        pulumi.decodeString,
+      ),
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      diskId: pulumi.decodeOptionalInput(map['diskId'], pulumi.decodeString),
+      lunId: pulumi.decodeOptionalInput(map['lunId'], pulumi.decodeString),
+      maxSizeMB: pulumi.decodeOptionalInput(
+        map['maxSizeMB'],
+        pulumi.decodeString,
+      ),
+      targetDiskLocation: pulumi.decodeOptionalInput(
+        map['targetDiskLocation'],
+        pulumi.decodeString,
+      ),
+      targetDiskName: pulumi.decodeOptionalInput(
+        map['targetDiskName'],
+        pulumi.decodeString,
+      ),
+      vhdId: pulumi.decodeOptionalInput(map['vhdId'], pulumi.decodeString),
+      vhdName: pulumi.decodeOptionalInput(map['vhdName'], pulumi.decodeString),
+      vhdType: pulumi.decodeOptionalInput(map['vhdType'], pulumi.decodeString),
     );
   }
 }

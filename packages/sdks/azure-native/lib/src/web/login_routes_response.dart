@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The routes that specify the endpoints used for login and logout requests.
-class LoginRoutesResponse {
+class const LoginRoutesResponse({
   /// The endpoint at which a logout request should be made.
-  final pulumi.Input<String?>? logoutEndpoint;
-
-  /// Creates a new [LoginRoutesResponse].
-  /// [logoutEndpoint] The endpoint at which a logout request should be made.
-  const LoginRoutesResponse({
-    this.logoutEndpoint,
-  });
-
+  final pulumi.Input<String?>? logoutEndpoint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logoutEndpoint': ?logoutEndpoint,
-    };
+    return <String, dynamic>{'logoutEndpoint': ?logoutEndpoint};
   }
 
-  factory LoginRoutesResponse.fromMap(Map<String, dynamic> map) {
-    return LoginRoutesResponse(
-      logoutEndpoint: (() { final guardedValue = map['logoutEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logoutEndpoint: pulumi.decodeOptionalInput(
+        map['logoutEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

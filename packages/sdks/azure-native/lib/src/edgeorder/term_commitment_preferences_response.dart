@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Term Commitment preference received from customer.
-class TermCommitmentPreferencesResponse {
+class const TermCommitmentPreferencesResponse({
   /// Customer preferred Term Duration.
-  final pulumi.Input<String?>? preferredTermCommitmentDuration;
+  final pulumi.Input<String?>? preferredTermCommitmentDuration,
+
   /// Term Commitment Type
-  final pulumi.Input<String> preferredTermCommitmentType;
-
-  /// Creates a new [TermCommitmentPreferencesResponse].
-  /// [preferredTermCommitmentDuration] Customer preferred Term Duration.
-  /// [preferredTermCommitmentType] Term Commitment Type
-  const TermCommitmentPreferencesResponse({
-    this.preferredTermCommitmentDuration,
-    required this.preferredTermCommitmentType,
-  });
-
+  required final pulumi.Input<String> preferredTermCommitmentType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preferredTermCommitmentDuration': ?preferredTermCommitmentDuration,
@@ -24,10 +17,16 @@ class TermCommitmentPreferencesResponse {
     };
   }
 
-  factory TermCommitmentPreferencesResponse.fromMap(Map<String, dynamic> map) {
-    return TermCommitmentPreferencesResponse(
-      preferredTermCommitmentDuration: (() { final guardedValue = map['preferredTermCommitmentDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preferredTermCommitmentType: pulumi.Input.fromValue(map['preferredTermCommitmentType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredTermCommitmentDuration: pulumi.decodeOptionalInput(
+        map['preferredTermCommitmentDuration'],
+        pulumi.decodeString,
+      ),
+      preferredTermCommitmentType: pulumi.decodeInput(
+        map['preferredTermCommitmentType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

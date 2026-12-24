@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'url_normalization_settings_args.dart';
 import 'url_normalization_settings_state.dart';
 
@@ -181,9 +182,11 @@ class UrlNormalizationSettings extends pulumi.CustomResource {
   /// The scope of the URL normalization.
   /// Available values: "incoming", "both", "none".
   late final pulumi.Output<String> scope;
+
   /// The type of URL normalization performed by Cloudflare.
   /// Available values: "cloudflare", "rfc3986".
   late final pulumi.Output<String> type;
+
   /// The unique ID of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -196,11 +199,11 @@ class UrlNormalizationSettings extends pulumi.CustomResource {
     UrlNormalizationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/urlNormalizationSettings:UrlNormalizationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/urlNormalizationSettings:UrlNormalizationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     scope = registerOutput<String>('scope');
     type = registerOutput<String>('type');
     zoneId = registerOutput<String>('zoneId');
@@ -225,11 +228,11 @@ class UrlNormalizationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/urlNormalizationSettings:UrlNormalizationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/urlNormalizationSettings:UrlNormalizationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     scope = registerOutput<String>('scope');
     type = registerOutput<String>('type');
     zoneId = registerOutput<String>('zoneId');

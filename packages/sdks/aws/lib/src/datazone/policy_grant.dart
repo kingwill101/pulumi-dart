@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_grant_args.dart';
 import 'policy_grant_detail.dart';
 import 'policy_grant_principal.dart';
@@ -626,24 +627,33 @@ import 'policy_grant_state.dart';
 class PolicyGrant extends pulumi.CustomResource {
   /// Timestamp when the policy grant was created (RFC3339 format).
   late final pulumi.Output<String> createdAt;
+
   /// User who created the policy grant.
   late final pulumi.Output<String> createdBy;
+
   /// Policy grant detail. Exactly one sub-block must be specified. See `detail` Block below.
   late final pulumi.Output<PolicyGrantDetail> detail;
+
   /// Identifier of the domain where the policy grant is created.
   late final pulumi.Output<String> domainIdentifier;
+
   /// Identifier of the entity to which the policy grant applies.
   late final pulumi.Output<String> entityIdentifier;
+
   /// Type of entity to which the policy grant applies. Valid values: `ASSET_TYPE`, `DOMAIN_UNIT`, `ENVIRONMENT_BLUEPRINT_CONFIGURATION`, `ENVIRONMENT_PROFILE`.
   late final pulumi.Output<String> entityType;
+
   /// Identifier of the policy grant.
   late final pulumi.Output<String> grantId;
+
   /// Type of the managed policy. Valid values: `ADD_TO_PROJECT_MEMBER_POOL`, `CREATE_ASSET_TYPE`, `CREATE_DOMAIN_UNIT`, `CREATE_ENVIRONMENT`, `CREATE_ENVIRONMENT_FROM_BLUEPRINT`, `CREATE_ENVIRONMENT_PROFILE`, `CREATE_FORM_TYPE`, `CREATE_GLOSSARY`, `CREATE_PROJECT`, `CREATE_PROJECT_FROM_PROJECT_PROFILE`, `DELEGATE_CREATE_ENVIRONMENT_PROFILE`, `OVERRIDE_DOMAIN_UNIT_OWNERS`, `OVERRIDE_PROJECT_OWNERS`, `USE_ASSET_TYPE`.
   late final pulumi.Output<String> policyType;
+
   /// Principal to which the policy grant applies. Exactly one sub-block must be specified. See `principal` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<PolicyGrantPrincipal> principal;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -656,20 +666,28 @@ class PolicyGrant extends pulumi.CustomResource {
     PolicyGrantArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/policyGrant:PolicyGrant',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datazone/policyGrant:PolicyGrant',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
-    detail = registerOutput<PolicyGrantDetail>('detail', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantDetail.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detail = registerOutput<PolicyGrantDetail>(
+      'detail',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantDetail.fromMap),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     entityIdentifier = registerOutput<String>('entityIdentifier');
     entityType = registerOutput<String>('entityType');
     grantId = registerOutput<String>('grantId');
     policyType = registerOutput<String>('policyType');
-    principal = registerOutput<PolicyGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<PolicyGrantPrincipal>(
+      'principal',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantPrincipal.fromMap),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -692,20 +710,28 @@ class PolicyGrant extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/policyGrant:PolicyGrant',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/policyGrant:PolicyGrant',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
-    detail = registerOutput<PolicyGrantDetail>('detail', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantDetail.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detail = registerOutput<PolicyGrantDetail>(
+      'detail',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantDetail.fromMap),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     entityIdentifier = registerOutput<String>('entityIdentifier');
     entityType = registerOutput<String>('entityType');
     grantId = registerOutput<String>('grantId');
     policyType = registerOutput<String>('policyType');
-    principal = registerOutput<PolicyGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<PolicyGrantPrincipal>(
+      'principal',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantPrincipal.fromMap),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -720,13 +746,21 @@ class PolicyGrant extends pulumi.CustomResource {
       ) {
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
-    detail = registerOutput<PolicyGrantDetail>('detail', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantDetail.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detail = registerOutput<PolicyGrantDetail>(
+      'detail',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantDetail.fromMap),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     entityIdentifier = registerOutput<String>('entityIdentifier');
     entityType = registerOutput<String>('entityType');
     grantId = registerOutput<String>('grantId');
     policyType = registerOutput<String>('policyType');
-    principal = registerOutput<PolicyGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<PolicyGrantPrincipal>(
+      'principal',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyGrantPrincipal.fromMap),
+    );
     region = registerOutput<String>('region');
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container App registry information.
-class RegistryInfo {
+class const RegistryInfo({
   /// registry secret.
-  final pulumi.Input<String?>? registryPassword;
+  final pulumi.Input<String?>? registryPassword,
+
   /// registry server Url.
-  final pulumi.Input<String?>? registryUrl;
+  final pulumi.Input<String?>? registryUrl,
+
   /// registry username.
-  final pulumi.Input<String?>? registryUserName;
-
-  /// Creates a new [RegistryInfo].
-  /// [registryPassword] registry secret.
-  /// [registryUrl] registry server Url.
-  /// [registryUserName] registry username.
-  const RegistryInfo({
-    this.registryPassword,
-    this.registryUrl,
-    this.registryUserName,
-  });
-
+  final pulumi.Input<String?>? registryUserName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryPassword': ?registryPassword,
@@ -29,11 +21,20 @@ class RegistryInfo {
     };
   }
 
-  factory RegistryInfo.fromMap(Map<String, dynamic> map) {
-    return RegistryInfo(
-      registryPassword: (() { final guardedValue = map['registryPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryUrl: (() { final guardedValue = map['registryUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryUserName: (() { final guardedValue = map['registryUserName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryPassword: pulumi.decodeOptionalInput(
+        map['registryPassword'],
+        pulumi.decodeString,
+      ),
+      registryUrl: pulumi.decodeOptionalInput(
+        map['registryUrl'],
+        pulumi.decodeString,
+      ),
+      registryUserName: pulumi.decodeOptionalInput(
+        map['registryUserName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

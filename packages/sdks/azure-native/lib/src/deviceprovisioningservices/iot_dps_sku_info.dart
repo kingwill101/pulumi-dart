@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// List of possible provisioning service SKUs.
-class IotDpsSkuInfo {
+class const IotDpsSkuInfo({
   /// The number of units to provision
-  final pulumi.Input<double?>? capacity;
+  final pulumi.Input<double?>? capacity,
+
   /// Sku name.
-  final pulumi.Input<dynamic>? name;
-
-  /// Creates a new [IotDpsSkuInfo].
-  /// [capacity] The number of units to provision
-  /// [name] Sku name.
-  const IotDpsSkuInfo({
-    this.capacity,
-    this.name,
-  });
-
+  final pulumi.Input<dynamic>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacity': ?capacity,
-      'name': ?name,
-    };
+    return <String, dynamic>{'capacity': ?capacity, 'name': ?name};
   }
 
-  factory IotDpsSkuInfo.fromMap(Map<String, dynamic> map) {
-    return IotDpsSkuInfo(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(
+        map['capacity'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_vm_cluster_args.dart';
 import 'cloud_vm_cluster_data_collection_options.dart';
 import 'cloud_vm_cluster_iorm_config_cache.dart';
@@ -872,99 +873,147 @@ import 'cloud_vm_cluster_timeouts.dart';
 class CloudVmCluster extends pulumi.CustomResource {
   /// ARN for the cloud vm cluster.
   late final pulumi.Output<String> arn;
+
   /// ARN of the Exadata infrastructure for this VM cluster. Changing this will create a new resource. Either the combination of cloudExadataInfrastructureId and odbNetworkId or cloudExadataInfrastructureArn and odbNetworkArn must be used.
   late final pulumi.Output<String> cloudExadataInfrastructureArn;
+
   /// Unique identifier of the Exadata infrastructure for this VM cluster. Changing this will create a new resource. Either the combination of cloudExadataInfrastructureId and odbNetworkId or cloudExadataInfrastructureArn and odbNetworkArn must be used.
   late final pulumi.Output<String> cloudExadataInfrastructureId;
+
   /// Name of the Grid Infrastructure (GI) cluster. Changing this will create a new resource.
   late final pulumi.Output<String> clusterName;
+
   /// Compute model used when the instance is created or cloned — either ECPU or OCPU. ECPU is a virtualized compute unit; OCPU is a physical processor core with hyper-threading.
   late final pulumi.Output<String> computeModel;
+
   /// Number of CPU cores to enable on the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<int> cpuCoreCount;
+
   /// Timestamp when the VM cluster was created.
   late final pulumi.Output<String> createdAt;
+
   /// Set of preferences for the various diagnostic collection options for the VM cluster. See `dataCollectionOptions` Block below. Changing this will create a new resource.
-  late final pulumi.Output<CloudVmClusterDataCollectionOptions> dataCollectionOptions;
+  late final pulumi.Output<CloudVmClusterDataCollectionOptions>
+  dataCollectionOptions;
+
   /// Size of the data disk group, in terabytes (TBs), to allocate for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<double> dataStorageSizeInTbs;
+
   /// Amount of local node storage, in gigabytes (GBs), to allocate for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<int> dbNodeStorageSizeInGbs;
+
   /// List of database servers for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<List<String>> dbServers;
+
   /// Type of redundancy for the VM cluster: NORMAL (2-way) or HIGH (3-way).
   late final pulumi.Output<String> diskRedundancy;
+
   /// User-friendly name for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<String> displayName;
+
   /// Domain name associated with the VM cluster.
   late final pulumi.Output<String> domain;
+
   /// Valid Oracle Grid Infrastructure (GI) software version. To get valid values, use the ListGiVersions operation for the Exadata infrastructure shape. Example: `19.0.0.0`. Changing this creates a new resource. Prefer to provide `odb:input_gi_version` tag. If `odb:input_gi_version` tag is provided, its value must exactly match `giVersion`, otherwise Terraform returns an error. See the `With GI Version Tag` example above.
   late final pulumi.Output<String> giVersion;
+
   /// Complete software version of Oracle Grid Infrastructure (GI).
   late final pulumi.Output<String> giVersionComputed;
+
   /// Host name prefix for the VM cluster. Constraints: - Can't be "localhost" or "hostname". - Can't contain "-version". - Maximum length of the combined hostname and domain is 63 characters. - Hostname must be unique within the subnet. Changing this will create a new resource.
   late final pulumi.Output<String> hostnamePrefix;
+
   /// Host name for the VM cluster. Constraints: - Can't be "localhost" or "hostname". - Can't contain "-version". - Maximum length of the combined hostname and domain is 63 characters. - Hostname must be unique within the subnet.
   late final pulumi.Output<String> hostnamePrefixComputed;
+
   /// Exadata IORM (I/O Resource Manager) configuration cache details for the VM cluster. See `iormConfigCache` Block below.
-  late final pulumi.Output<List<CloudVmClusterIormConfigCache>> iormConfigCaches;
+  late final pulumi.Output<List<CloudVmClusterIormConfigCache>>
+  iormConfigCaches;
+
   /// Whether to enable database backups to local Exadata storage for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<bool> isLocalBackupEnabled;
+
   /// Whether to create a sparse disk group for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<bool> isSparseDiskgroupEnabled;
+
   /// OCID of the most recent maintenance update history entry.
   late final pulumi.Output<String> lastUpdateHistoryEntryId;
+
   /// Oracle license model to apply to the VM cluster. Default: LICENSE_INCLUDED. Changing this will create a new resource.
   late final pulumi.Output<String> licenseModel;
+
   /// Listener port number configured on the VM cluster.
   late final pulumi.Output<int> listenerPort;
+
   /// Amount of memory, in gigabytes (GBs), to allocate for the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<int> memorySizeInGbs;
+
   /// Total number of nodes in the VM cluster.
   late final pulumi.Output<int> nodeCount;
+
   /// Name of the OCI resource anchor associated with the VM cluster.
   late final pulumi.Output<String> ociResourceAnchorName;
+
   /// HTTPS link to the VM cluster resource in OCI.
   late final pulumi.Output<String> ociUrl;
+
   /// OCID (Oracle Cloud Identifier) of the VM cluster.
   late final pulumi.Output<String> ocid;
+
   /// ARN of the ODB network for the VM cluster. Changing this will create a new resource. Either the combination of cloudExadataInfrastructureId and odbNetworkId or cloudExadataInfrastructureArn and odbNetworkArn must be used.
   late final pulumi.Output<String> odbNetworkArn;
+
   /// Unique identifier of the ODB network for the VM cluster. Changing this will create a new resource. Either the combination of cloudExadataInfrastructureId and odbNetworkId or cloudExadataInfrastructureArn and odbNetworkArn must be used.
   late final pulumi.Output<String> odbNetworkId;
+
   /// Percentage of progress made on the current operation for the VM cluster.
   late final pulumi.Output<double> percentProgress;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Fully qualified domain name (FQDN) for the SCAN IP addresses associated with the VM cluster.
   late final pulumi.Output<String> scanDnsName;
+
   /// OCID of the DNS record for the SCAN IPs linked to the VM cluster.
   late final pulumi.Output<String> scanDnsRecordId;
+
   /// List of OCIDs for SCAN IP addresses associated with the VM cluster.
   late final pulumi.Output<List<String>> scanIpIds;
+
   /// Port number for TCP connections to the single client access name (SCAN) listener. Valid values: 1024–8999, except 2484, 6100, 6200, 7060, 7070, 7085, and 7879. Default: 1521. Changing this will create a new resource.
   late final pulumi.Output<int> scanListenerPortTcp;
+
   /// Hardware model name of the Exadata infrastructure running the VM cluster.
   late final pulumi.Output<String> shape;
+
   /// Public key portion of one or more key pairs used for SSH access to the VM cluster. Changing this will create a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> sshPublicKeys;
+
   /// Current lifecycle status of the VM cluster.
   late final pulumi.Output<String> status;
+
   /// Additional information regarding the current status of the VM cluster.
   late final pulumi.Output<String> statusReason;
+
   /// Local node storage allocated to the VM cluster, in gigabytes (GB).
   late final pulumi.Output<int> storageSizeInGbs;
+
   /// Operating system version of the image chosen for the VM cluster.
   late final pulumi.Output<String> systemVersion;
+
   /// Map of tags to assign to the exadata infrastructure. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Combined set of user-defined and provider-defined tags.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<CloudVmClusterTimeouts?> timeouts;
+
   /// Configured time zone of the VM cluster. Changing this will create a new resource.
   late final pulumi.Output<String> timezone;
+
   /// Virtual IP (VIP) addresses assigned to the VM cluster. CRS assigns one VIP per node for failover support.
   late final pulumi.Output<List<String>> vipIds;
 
@@ -977,22 +1026,38 @@ class CloudVmCluster extends pulumi.CustomResource {
     CloudVmClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/cloudVmCluster:CloudVmCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:odb/cloudVmCluster:CloudVmCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     clusterName = registerOutput<String>('clusterName');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>('dataCollectionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterDataCollectionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>(
+      'dataCollectionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudVmClusterDataCollectionOptions.fromMap,
+      ),
+    );
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     dbNodeStorageSizeInGbs = registerOutput<int>('dbNodeStorageSizeInGbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     diskRedundancy = registerOutput<String>('diskRedundancy');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
@@ -1000,10 +1065,21 @@ class CloudVmCluster extends pulumi.CustomResource {
     giVersionComputed = registerOutput<String>('giVersionComputed');
     hostnamePrefix = registerOutput<String>('hostnamePrefix');
     hostnamePrefixComputed = registerOutput<String>('hostnamePrefixComputed');
-    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>('iormConfigCaches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudVmClusterIormConfigCache>(guardedValue, (value) => CloudVmClusterIormConfigCache.fromMap((value as Map).cast<String, dynamic>())); });
+    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>(
+      'iormConfigCaches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CloudVmClusterIormConfigCache.fromMap,
+        ),
+      ),
+    );
     isLocalBackupEnabled = registerOutput<bool>('isLocalBackupEnabled');
     isSparseDiskgroupEnabled = registerOutput<bool>('isSparseDiskgroupEnabled');
-    lastUpdateHistoryEntryId = registerOutput<String>('lastUpdateHistoryEntryId');
+    lastUpdateHistoryEntryId = registerOutput<String>(
+      'lastUpdateHistoryEntryId',
+    );
     licenseModel = registerOutput<String>('licenseModel');
     listenerPort = registerOutput<int>('listenerPort');
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
@@ -1017,19 +1093,53 @@ class CloudVmCluster extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     scanDnsName = registerOutput<String>('scanDnsName');
     scanDnsRecordId = registerOutput<String>('scanDnsRecordId');
-    scanIpIds = registerOutput<List<String>>('scanIpIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scanIpIds = registerOutput<List<String>>(
+      'scanIpIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scanListenerPortTcp = registerOutput<int>('scanListenerPortTcp');
     shape = registerOutput<String>('shape');
-    sshPublicKeys = registerOutput<List<String>>('sshPublicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshPublicKeys = registerOutput<List<String>>(
+      'sshPublicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
     storageSizeInGbs = registerOutput<int>('storageSizeInGbs');
     systemVersion = registerOutput<String>('systemVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CloudVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CloudVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudVmClusterTimeouts.fromMap),
+    );
     timezone = registerOutput<String>('timezone');
-    vipIds = registerOutput<List<String>>('vipIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vipIds = registerOutput<List<String>>(
+      'vipIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CloudVmCluster] resource's state with the given [name] and [id].
@@ -1051,22 +1161,38 @@ class CloudVmCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/cloudVmCluster:CloudVmCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:odb/cloudVmCluster:CloudVmCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     clusterName = registerOutput<String>('clusterName');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>('dataCollectionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterDataCollectionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>(
+      'dataCollectionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudVmClusterDataCollectionOptions.fromMap,
+      ),
+    );
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     dbNodeStorageSizeInGbs = registerOutput<int>('dbNodeStorageSizeInGbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     diskRedundancy = registerOutput<String>('diskRedundancy');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
@@ -1074,10 +1200,21 @@ class CloudVmCluster extends pulumi.CustomResource {
     giVersionComputed = registerOutput<String>('giVersionComputed');
     hostnamePrefix = registerOutput<String>('hostnamePrefix');
     hostnamePrefixComputed = registerOutput<String>('hostnamePrefixComputed');
-    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>('iormConfigCaches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudVmClusterIormConfigCache>(guardedValue, (value) => CloudVmClusterIormConfigCache.fromMap((value as Map).cast<String, dynamic>())); });
+    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>(
+      'iormConfigCaches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CloudVmClusterIormConfigCache.fromMap,
+        ),
+      ),
+    );
     isLocalBackupEnabled = registerOutput<bool>('isLocalBackupEnabled');
     isSparseDiskgroupEnabled = registerOutput<bool>('isSparseDiskgroupEnabled');
-    lastUpdateHistoryEntryId = registerOutput<String>('lastUpdateHistoryEntryId');
+    lastUpdateHistoryEntryId = registerOutput<String>(
+      'lastUpdateHistoryEntryId',
+    );
     licenseModel = registerOutput<String>('licenseModel');
     listenerPort = registerOutput<int>('listenerPort');
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
@@ -1091,19 +1228,53 @@ class CloudVmCluster extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     scanDnsName = registerOutput<String>('scanDnsName');
     scanDnsRecordId = registerOutput<String>('scanDnsRecordId');
-    scanIpIds = registerOutput<List<String>>('scanIpIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scanIpIds = registerOutput<List<String>>(
+      'scanIpIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scanListenerPortTcp = registerOutput<int>('scanListenerPortTcp');
     shape = registerOutput<String>('shape');
-    sshPublicKeys = registerOutput<List<String>>('sshPublicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshPublicKeys = registerOutput<List<String>>(
+      'sshPublicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
     storageSizeInGbs = registerOutput<int>('storageSizeInGbs');
     systemVersion = registerOutput<String>('systemVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CloudVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CloudVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudVmClusterTimeouts.fromMap),
+    );
     timezone = registerOutput<String>('timezone');
-    vipIds = registerOutput<List<String>>('vipIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vipIds = registerOutput<List<String>>(
+      'vipIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CloudVmCluster] resource.
@@ -1116,16 +1287,32 @@ class CloudVmCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     clusterName = registerOutput<String>('clusterName');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>('dataCollectionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterDataCollectionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataCollectionOptions = registerOutput<CloudVmClusterDataCollectionOptions>(
+      'dataCollectionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudVmClusterDataCollectionOptions.fromMap,
+      ),
+    );
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     dbNodeStorageSizeInGbs = registerOutput<int>('dbNodeStorageSizeInGbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     diskRedundancy = registerOutput<String>('diskRedundancy');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
@@ -1133,10 +1320,21 @@ class CloudVmCluster extends pulumi.CustomResource {
     giVersionComputed = registerOutput<String>('giVersionComputed');
     hostnamePrefix = registerOutput<String>('hostnamePrefix');
     hostnamePrefixComputed = registerOutput<String>('hostnamePrefixComputed');
-    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>('iormConfigCaches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudVmClusterIormConfigCache>(guardedValue, (value) => CloudVmClusterIormConfigCache.fromMap((value as Map).cast<String, dynamic>())); });
+    iormConfigCaches = registerOutput<List<CloudVmClusterIormConfigCache>>(
+      'iormConfigCaches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CloudVmClusterIormConfigCache.fromMap,
+        ),
+      ),
+    );
     isLocalBackupEnabled = registerOutput<bool>('isLocalBackupEnabled');
     isSparseDiskgroupEnabled = registerOutput<bool>('isSparseDiskgroupEnabled');
-    lastUpdateHistoryEntryId = registerOutput<String>('lastUpdateHistoryEntryId');
+    lastUpdateHistoryEntryId = registerOutput<String>(
+      'lastUpdateHistoryEntryId',
+    );
     licenseModel = registerOutput<String>('licenseModel');
     listenerPort = registerOutput<int>('listenerPort');
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
@@ -1150,18 +1348,52 @@ class CloudVmCluster extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     scanDnsName = registerOutput<String>('scanDnsName');
     scanDnsRecordId = registerOutput<String>('scanDnsRecordId');
-    scanIpIds = registerOutput<List<String>>('scanIpIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scanIpIds = registerOutput<List<String>>(
+      'scanIpIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scanListenerPortTcp = registerOutput<int>('scanListenerPortTcp');
     shape = registerOutput<String>('shape');
-    sshPublicKeys = registerOutput<List<String>>('sshPublicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshPublicKeys = registerOutput<List<String>>(
+      'sshPublicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
     storageSizeInGbs = registerOutput<int>('storageSizeInGbs');
     systemVersion = registerOutput<String>('systemVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CloudVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CloudVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudVmClusterTimeouts.fromMap),
+    );
     timezone = registerOutput<String>('timezone');
-    vipIds = registerOutput<List<String>>('vipIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vipIds = registerOutput<List<String>>(
+      'vipIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

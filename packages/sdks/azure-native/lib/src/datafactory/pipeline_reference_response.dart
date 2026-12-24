@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Pipeline reference type.
-class PipelineReferenceResponse {
+class const PipelineReferenceResponse({
   /// Reference name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Reference pipeline name.
-  final pulumi.Input<String> referenceName;
+  required final pulumi.Input<String> referenceName,
+
   /// Pipeline reference type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PipelineReferenceResponse].
-  /// [name] Reference name.
-  /// [referenceName] Reference pipeline name.
-  /// [type] Pipeline reference type.
-  const PipelineReferenceResponse({
-    this.name,
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,14 @@ class PipelineReferenceResponse {
     };
   }
 
-  factory PipelineReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return PipelineReferenceResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      referenceName: pulumi.Input.fromValue(map['referenceName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      referenceName: pulumi.decodeInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,23 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityGateway.
 /// {@endtemplate}
 /// {@macro pulumi_beyondcorp_get_security_gateway_get_security_gateway_args_doc}
-class GetSecurityGatewayArgs {
+class const GetSecurityGatewayArgs({
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The name of the Security Gateway resource.
   ///
   /// - - -
-  final pulumi.Input<String> securityGatewayId;
-
-  /// Creates a new [GetSecurityGatewayArgs].
-  /// [project] The project in which the resource belongs. If it
-  /// [securityGatewayId] The name of the Security Gateway resource.
-  const GetSecurityGatewayArgs({
-    this.project,
-    required this.securityGatewayId,
-  });
-
+  required final pulumi.Input<String> securityGatewayId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -30,10 +23,13 @@ class GetSecurityGatewayArgs {
     };
   }
 
-  factory GetSecurityGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityGatewayArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGatewayId: pulumi.Input.fromValue(map['securityGatewayId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      securityGatewayId: pulumi.decodeInput(
+        map['securityGatewayId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

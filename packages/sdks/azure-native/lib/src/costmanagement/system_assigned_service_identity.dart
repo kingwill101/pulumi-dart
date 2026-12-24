@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed service identity (either system assigned, or none)
-class SystemAssignedServiceIdentity {
+class const SystemAssignedServiceIdentity({
   /// Type of managed service identity (either system assigned, or none).
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [SystemAssignedServiceIdentity].
-  /// [type] Type of managed service identity (either system assigned, or none).
-  const SystemAssignedServiceIdentity({
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory SystemAssignedServiceIdentity.fromMap(Map<String, dynamic> map) {
-    return SystemAssignedServiceIdentity(
-      type: pulumi.Input.fromValue(map['type']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], (value) => value));
   }
 }

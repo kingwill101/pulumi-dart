@@ -6,24 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInboundSamlSsoProfile.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_v1_get_inbound_saml_sso_profile_args_doc}
-class GetInboundSamlSsoProfileArgs {
-  final pulumi.Input<String> inboundSamlSsoProfileId;
-
-  /// Creates a new [GetInboundSamlSsoProfileArgs].
-  /// [inboundSamlSsoProfileId] Required.
-  const GetInboundSamlSsoProfileArgs({
-    required this.inboundSamlSsoProfileId,
-  });
-
+class const GetInboundSamlSsoProfileArgs({
+  required final pulumi.Input<String> inboundSamlSsoProfileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inboundSamlSsoProfileId': inboundSamlSsoProfileId,
     };
   }
 
-  factory GetInboundSamlSsoProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetInboundSamlSsoProfileArgs(
-      inboundSamlSsoProfileId: pulumi.Input.fromValue(map['inboundSamlSsoProfileId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inboundSamlSsoProfileId: pulumi.decodeInput(
+        map['inboundSamlSsoProfileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

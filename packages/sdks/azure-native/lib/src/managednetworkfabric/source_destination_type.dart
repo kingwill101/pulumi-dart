@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP Address type that needs to be matched.
-enum SourceDestinationType implements pulumi.PulumiEnum<String> {
+enum SourceDestinationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSourceIP("SourceIP"),
   valueDestinationIP("DestinationIP");
 
-  const SourceDestinationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SourceDestinationType fromValue(String value) {
-    for (final item in SourceDestinationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SourceDestinationType value: $value');
-  }
+  static SourceDestinationType fromValue(String value) => switch (value) {
+    "SourceIP" => .valueSourceIP,
+    "DestinationIP" => .valueDestinationIP,
+    _ => throw ArgumentError('Unknown SourceDestinationType value: $value'),
+  };
 }

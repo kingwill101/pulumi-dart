@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_watermark_args.dart';
 import 'stream_watermark_state.dart';
 
@@ -163,30 +164,43 @@ import 'stream_watermark_state.dart';
 class StreamWatermarkResource extends pulumi.CustomResource {
   /// The account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The date and a time a watermark profile was created.
   late final pulumi.Output<String> created;
+
   /// The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null.
   late final pulumi.Output<String> downloadedFrom;
+
   /// The height of the image in pixels.
   late final pulumi.Output<int> height;
+
   /// The unique identifier for a watermark profile.
   late final pulumi.Output<String?> identifier;
+
   /// A short description of the watermark profile.
   late final pulumi.Output<String> name;
+
   /// The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque.
   late final pulumi.Output<double> opacity;
+
   /// The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm.
   late final pulumi.Output<double> padding;
+
   /// The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter.
   late final pulumi.Output<String> position;
+
   /// The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0`fills the entire video.
   late final pulumi.Output<double> scale;
+
   /// The size of the image in bytes.
   late final pulumi.Output<double> size;
+
   /// The unique identifier for a watermark profile.
   late final pulumi.Output<String> uid;
+
   /// URL of the watermark image to copy.
   late final pulumi.Output<String?> url;
+
   /// The width of the image in pixels.
   late final pulumi.Output<int> width;
 
@@ -199,11 +213,11 @@ class StreamWatermarkResource extends pulumi.CustomResource {
     StreamWatermarkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamWatermark:StreamWatermark',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/streamWatermark:StreamWatermark',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     downloadedFrom = registerOutput<String>('downloadedFrom');
@@ -239,11 +253,11 @@ class StreamWatermarkResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamWatermark:StreamWatermark',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamWatermark:StreamWatermark',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     downloadedFrom = registerOutput<String>('downloadedFrom');
@@ -274,7 +288,7 @@ class StreamWatermarkResource extends pulumi.CustomResource {
     downloadedFrom = registerOutput<String>('downloadedFrom');
     height = registerOutput<int>('height');
     identifier = registerOutput<String?>('identifier');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     opacity = registerOutput<double>('opacity');
     padding = registerOutput<double>('padding');
     position = registerOutput<String>('position');

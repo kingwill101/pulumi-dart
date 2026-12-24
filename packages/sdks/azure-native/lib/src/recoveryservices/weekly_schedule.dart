@@ -1,32 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'day_of_week.dart';
 
-class WeeklySchedule {
-  final pulumi.Input<List<DayOfWeek>?>? scheduleRunDays;
+class const WeeklySchedule({
+  final pulumi.Input<List<DayOfWeek>?>? scheduleRunDays,
+
   /// List of times of day this schedule has to be run.
-  final pulumi.Input<List<String>?>? scheduleRunTimes;
-
-  /// Creates a new [WeeklySchedule].
-  /// [scheduleRunDays] Optional.
-  /// [scheduleRunTimes] List of times of day this schedule has to be run.
-  const WeeklySchedule({
-    this.scheduleRunDays,
-    this.scheduleRunTimes,
-  });
-
+  final pulumi.Input<List<String>?>? scheduleRunTimes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'scheduleRunDays': ?pulumi.Input.mapOptionalInputValue<List<DayOfWeek>, List<String>>(scheduleRunDays, (value) => pulumi.Input.encodeList<DayOfWeek, String>(value, (value) => value.wireValue)),
+      'scheduleRunDays':
+          ?pulumi.Input.mapOptionalInputValue<List<DayOfWeek>, List<String>>(
+            scheduleRunDays,
+            (value) => pulumi.Input.encodeList<DayOfWeek, String>(
+              value,
+              (value) => value.wireValue,
+            ),
+          ),
       'scheduleRunTimes': ?scheduleRunTimes,
     };
   }
 
-  factory WeeklySchedule.fromMap(Map<String, dynamic> map) {
-    return WeeklySchedule(
-      scheduleRunDays: (() { final guardedValue = map['scheduleRunDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DayOfWeek>(guardedValue, (value) => DayOfWeek.fromValue(value as String))); })(),
-      scheduleRunTimes: (() { final guardedValue = map['scheduleRunTimes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheduleRunDays: pulumi.decodeOptionalInput(
+        map['scheduleRunDays'],
+        (value) => pulumi.decodeEnumList(value, DayOfWeek.fromValue),
+      ),
+      scheduleRunTimes: pulumi.decodeOptionalInput(
+        map['scheduleRunTimes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

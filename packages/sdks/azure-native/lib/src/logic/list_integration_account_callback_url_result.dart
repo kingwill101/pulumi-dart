@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listIntegrationAccountCallbackUrl.
-class ListIntegrationAccountCallbackUrlResult {
+class const ListIntegrationAccountCallbackUrlResult({
   /// The URL value.
-  final String? value;
-
-  /// Creates a new [ListIntegrationAccountCallbackUrlResult].
-  /// [value] The URL value.
-  const ListIntegrationAccountCallbackUrlResult({
-    this.value,
-  });
-
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ListIntegrationAccountCallbackUrlResult.fromMap(Map<String, dynamic> map) {
-    return ListIntegrationAccountCallbackUrlResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -21,7 +21,7 @@ func ConfigTypeRequiresJSONDecode(typeSpec schemair.Type) bool {
 func ConfigPropertyParseExpression(property schemair.Property, rawExpr string) string {
 	typeSpec := PropertyType(property)
 	if ConfigTypeRequiresJSONDecode(typeSpec) {
-		return NullGuardedExpression(rawExpr, DecodeExpression(typeSpec, "jsonDecode(guardedValue)"))
+		return fmt.Sprintf("pulumi.decodeOptional(%s, (value) => %s)", rawExpr, DecodeExpression(typeSpec, "jsonDecode(value)"))
 	}
 	if typeSpec.Kind == "enum" {
 		wireType := typeSpec.ReferenceWireType

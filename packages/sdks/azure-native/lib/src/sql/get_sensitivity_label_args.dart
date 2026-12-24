@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSensitivityLabel.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_sensitivity_label_args_doc}
-class GetSensitivityLabelArgs {
+class const GetSensitivityLabelArgs({
   /// The name of the column.
-  final pulumi.Input<String> columnName;
+  required final pulumi.Input<String> columnName,
+
   /// The name of the database.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the schema.
-  final pulumi.Input<String> schemaName;
+  required final pulumi.Input<String> schemaName,
+
   /// The source of the sensitivity label.
-  final pulumi.Input<String> sensitivityLabelSource;
+  required final pulumi.Input<String> sensitivityLabelSource,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name of the table.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [GetSensitivityLabelArgs].
-  /// [columnName] The name of the column.
-  /// [databaseName] The name of the database.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [schemaName] The name of the schema.
-  /// [sensitivityLabelSource] The source of the sensitivity label.
-  /// [serverName] The name of the server.
-  /// [tableName] The name of the table.
-  const GetSensitivityLabelArgs({
-    required this.columnName,
-    required this.databaseName,
-    required this.resourceGroupName,
-    required this.schemaName,
-    required this.sensitivityLabelSource,
-    required this.serverName,
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnName': columnName,
@@ -52,15 +40,24 @@ class GetSensitivityLabelArgs {
     };
   }
 
-  factory GetSensitivityLabelArgs.fromMap(Map<String, dynamic> map) {
-    return GetSensitivityLabelArgs(
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
-      sensitivityLabelSource: pulumi.Input.fromValue(map['sensitivityLabelSource'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
+      sensitivityLabelSource: pulumi.decodeInput(
+        map['sensitivityLabelSource'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

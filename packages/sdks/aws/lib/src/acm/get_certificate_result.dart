@@ -1,55 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCertificate.
-class GetCertificateResult {
+class const GetCertificateResult({
   /// ARN of the found certificate, suitable for referencing in other resources that support ACM certificates.
-  final String? arn;
+  final String? arn,
+
   /// ACM-issued certificate.
-  final String? certificate;
+  final String? certificate,
+
   /// Certificates forming the requested ACM-issued certificate's chain of trust. The chain consists of the certificate of the issuing CA and the intermediate certificates of any other subordinate CAs.
-  final String? certificateChain;
-  final String? domain;
+  final String? certificateChain,
+  final String? domain,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<String>? keyTypes;
-  final bool? mostRecent;
-  final String? region;
+  final String? id,
+  final List<String>? keyTypes,
+  final bool? mostRecent,
+  final String? region,
+
   /// Status of the found certificate.
-  final String? status;
-  final List<String>? statuses;
+  final String? status,
+  final List<String>? statuses,
+
   /// Mapping of tags for the resource.
-  final Map<String, String>? tags;
-  final List<String>? types;
-
-  /// Creates a new [GetCertificateResult].
-  /// [arn] ARN of the found certificate, suitable for referencing in other resources that support ACM certificates.
-  /// [certificate] ACM-issued certificate.
-  /// [certificateChain] Certificates forming the requested ACM-issued certificate's chain of trust. The chain consists of the certificate of the issuing CA and the intermediate certificates of any other subordinate CAs.
-  /// [domain] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [keyTypes] Optional.
-  /// [mostRecent] Optional.
-  /// [region] Optional.
-  /// [status] Status of the found certificate.
-  /// [statuses] Optional.
-  /// [tags] Mapping of tags for the resource.
-  /// [types] Optional.
-  const GetCertificateResult({
-    this.arn,
-    this.certificate,
-    this.certificateChain,
-    this.domain,
-    this.id,
-    this.keyTypes,
-    this.mostRecent,
-    this.region,
-    this.status,
-    this.statuses,
-    this.tags,
-    this.types,
-  });
-
+  final Map<String, String>? tags,
+  final List<String>? types,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -67,20 +45,38 @@ class GetCertificateResult {
     };
   }
 
-  factory GetCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificateResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateChain: (() { final guardedValue = map['certificateChain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyTypes: (() { final guardedValue = map['keyTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      mostRecent: (() { final guardedValue = map['mostRecent']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      types: (() { final guardedValue = map['types']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      certificate: pulumi.decodeOptional(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      certificateChain: pulumi.decodeOptional(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptional(map['domain'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      keyTypes: pulumi.decodeOptional(
+        map['keyTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mostRecent: pulumi.decodeOptional(map['mostRecent'], pulumi.decodeBool),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      statuses: pulumi.decodeOptional(
+        map['statuses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      types: pulumi.decodeOptional(
+        map['types'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

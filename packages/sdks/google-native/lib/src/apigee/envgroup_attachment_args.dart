@@ -6,26 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EnvgroupAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_envgroup_attachment_args_doc}
-class EnvgroupAttachmentArgs {
-  final pulumi.Input<String> envgroupId;
+class const EnvgroupAttachmentArgs({
+  required final pulumi.Input<String> envgroupId,
+
   /// ID of the attached environment.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// ID of the environment group attachment.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [EnvgroupAttachmentArgs].
-  /// [envgroupId] Required.
-  /// [environment] ID of the attached environment.
-  /// [name] ID of the environment group attachment.
-  /// [organizationId] Required.
-  const EnvgroupAttachmentArgs({
-    required this.envgroupId,
-    required this.environment,
-    this.name,
-    required this.organizationId,
-  });
-
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'envgroupId': envgroupId,
@@ -35,12 +25,15 @@ class EnvgroupAttachmentArgs {
     };
   }
 
-  factory EnvgroupAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return EnvgroupAttachmentArgs(
-      envgroupId: pulumi.Input.fromValue(map['envgroupId'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      envgroupId: pulumi.decodeInput(map['envgroupId'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

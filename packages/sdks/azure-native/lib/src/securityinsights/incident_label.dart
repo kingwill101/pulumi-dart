@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an incident label
-class IncidentLabel {
+class const IncidentLabel({
   /// The name of the label
-  final pulumi.Input<String> labelName;
-
-  /// Creates a new [IncidentLabel].
-  /// [labelName] The name of the label
-  const IncidentLabel({
-    required this.labelName,
-  });
-
+  required final pulumi.Input<String> labelName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labelName': labelName,
-    };
+    return <String, dynamic>{'labelName': labelName};
   }
 
-  factory IncidentLabel.fromMap(Map<String, dynamic> map) {
-    return IncidentLabel(
-      labelName: pulumi.Input.fromValue(map['labelName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelName: pulumi.decodeInput(map['labelName'], pulumi.decodeString),
     );
   }
 }

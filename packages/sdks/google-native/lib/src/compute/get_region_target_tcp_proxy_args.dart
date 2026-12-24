@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionTargetTcpProxy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_region_target_tcp_proxy_args_doc}
-class GetRegionTargetTcpProxyArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> targetTcpProxy;
-
-  /// Creates a new [GetRegionTargetTcpProxyArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [targetTcpProxy] Required.
-  const GetRegionTargetTcpProxyArgs({
-    this.project,
-    required this.region,
-    required this.targetTcpProxy,
-  });
-
+class const GetRegionTargetTcpProxyArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> targetTcpProxy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetRegionTargetTcpProxyArgs {
     };
   }
 
-  factory GetRegionTargetTcpProxyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionTargetTcpProxyArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      targetTcpProxy: pulumi.Input.fromValue(map['targetTcpProxy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      targetTcpProxy: pulumi.decodeInput(
+        map['targetTcpProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

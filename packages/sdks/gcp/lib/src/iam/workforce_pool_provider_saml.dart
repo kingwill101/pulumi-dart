@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkforcePoolProviderSaml {
+class const WorkforcePoolProviderSaml({
   /// SAML Identity provider configuration metadata xml doc.
   /// The xml document should comply with [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf).
   /// The max size of the acceptable xml document will be bounded to 128k characters.
@@ -16,23 +16,18 @@ class WorkforcePoolProviderSaml {
   /// When updating the provider's metadata xml, at least one non-expired signing key
   /// must overlap with the existing metadata. This requirement is skipped if there are
   /// no non-expired signing keys present in the existing metadata.
-  final pulumi.Input<String> idpMetadataXml;
-
-  /// Creates a new [WorkforcePoolProviderSaml].
-  /// [idpMetadataXml] SAML Identity provider configuration metadata xml doc.
-  const WorkforcePoolProviderSaml({
-    required this.idpMetadataXml,
-  });
-
+  required final pulumi.Input<String> idpMetadataXml,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'idpMetadataXml': idpMetadataXml,
-    };
+    return <String, dynamic>{'idpMetadataXml': idpMetadataXml};
   }
 
-  factory WorkforcePoolProviderSaml.fromMap(Map<String, dynamic> map) {
-    return WorkforcePoolProviderSaml(
-      idpMetadataXml: pulumi.Input.fromValue(map['idpMetadataXml'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      idpMetadataXml: pulumi.decodeInput(
+        map['idpMetadataXml'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

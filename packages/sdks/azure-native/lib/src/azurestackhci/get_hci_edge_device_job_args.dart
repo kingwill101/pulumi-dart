@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHciEdgeDeviceJob.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_hci_edge_device_job_args_doc}
-class GetHciEdgeDeviceJobArgs {
+class const GetHciEdgeDeviceJobArgs({
   /// The name of the EdgeDevice
-  final pulumi.Input<String> edgeDeviceName;
+  required final pulumi.Input<String> edgeDeviceName,
+
   /// Name of EdgeDevice Job
-  final pulumi.Input<String> jobsName;
+  required final pulumi.Input<String> jobsName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetHciEdgeDeviceJobArgs].
-  /// [edgeDeviceName] The name of the EdgeDevice
-  /// [jobsName] Name of EdgeDevice Job
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetHciEdgeDeviceJobArgs({
-    required this.edgeDeviceName,
-    required this.jobsName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeDeviceName': edgeDeviceName,
@@ -32,11 +24,14 @@ class GetHciEdgeDeviceJobArgs {
     };
   }
 
-  factory GetHciEdgeDeviceJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetHciEdgeDeviceJobArgs(
-      edgeDeviceName: pulumi.Input.fromValue(map['edgeDeviceName'] as String),
-      jobsName: pulumi.Input.fromValue(map['jobsName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeDeviceName: pulumi.decodeInput(
+        map['edgeDeviceName'],
+        pulumi.decodeString,
+      ),
+      jobsName: pulumi.decodeInput(map['jobsName'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

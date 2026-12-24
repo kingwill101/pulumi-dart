@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_maintenance_get_configuration_get_configuration_args_doc}
-class GetConfigurationArgs {
+class const GetConfigurationArgs({
   /// Specifies the name of the Maintenance Configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the Resource Group where this Maintenance Configuration exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigurationArgs].
-  /// [name] Specifies the name of the Maintenance Configuration.
-  /// [resourceGroupName] Specifies the name of the Resource Group where this Maintenance Configuration exists.
-  const GetConfigurationArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetConfigurationArgs {
     };
   }
 
-  factory GetConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

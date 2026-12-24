@@ -17,7 +17,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// RestoreLongTermRetentionBackup: Creates a database by restoring from a long term retention vault. recoveryServicesRecoveryPointResourceId must be specified as the recovery point resource ID.
 ///
 /// Copy, Secondary, and RestoreLongTermRetentionBackup are not supported for DataWarehouse edition.
-enum CreateMode implements pulumi.PulumiEnum<String> {
+enum CreateMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("Default"),
   valueCopy("Copy"),
   valueSecondary("Secondary"),
@@ -29,16 +30,17 @@ enum CreateMode implements pulumi.PulumiEnum<String> {
   valueRestoreLongTermRetentionBackup("RestoreLongTermRetentionBackup"),
   valueOnlineSecondary("OnlineSecondary");
 
-  const CreateMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CreateMode fromValue(String value) {
-    for (final item in CreateMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CreateMode value: $value');
-  }
+  static CreateMode fromValue(String value) => switch (value) {
+    "Default" => .valueDefault,
+    "Copy" => .valueCopy,
+    "Secondary" => .valueSecondary,
+    "PointInTimeRestore" => .valuePointInTimeRestore,
+    "Restore" => .valueRestore,
+    "Recovery" => .valueRecovery,
+    "RestoreExternalBackup" => .valueRestoreExternalBackup,
+    "RestoreExternalBackupSecondary" => .valueRestoreExternalBackupSecondary,
+    "RestoreLongTermRetentionBackup" => .valueRestoreLongTermRetentionBackup,
+    "OnlineSecondary" => .valueOnlineSecondary,
+    _ => throw ArgumentError('Unknown CreateMode value: $value'),
+  };
 }

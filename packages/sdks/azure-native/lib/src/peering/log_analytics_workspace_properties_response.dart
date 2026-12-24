@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties that define a Log Analytics Workspace.
-class LogAnalyticsWorkspacePropertiesResponse {
+class const LogAnalyticsWorkspacePropertiesResponse({
   /// The list of connected agents.
-  final pulumi.Input<List<String>> connectedAgents;
+  required final pulumi.Input<List<String>> connectedAgents,
+
   /// The Workspace Key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The Workspace ID.
-  final pulumi.Input<String> workspaceID;
-
-  /// Creates a new [LogAnalyticsWorkspacePropertiesResponse].
-  /// [connectedAgents] The list of connected agents.
-  /// [key] The Workspace Key.
-  /// [workspaceID] The Workspace ID.
-  const LogAnalyticsWorkspacePropertiesResponse({
-    required this.connectedAgents,
-    required this.key,
-    required this.workspaceID,
-  });
-
+  required final pulumi.Input<String> workspaceID,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectedAgents': connectedAgents,
@@ -29,11 +21,14 @@ class LogAnalyticsWorkspacePropertiesResponse {
     };
   }
 
-  factory LogAnalyticsWorkspacePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsWorkspacePropertiesResponse(
-      connectedAgents: pulumi.Input.fromValue((map['connectedAgents'] as List).cast<String>()),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      workspaceID: pulumi.Input.fromValue(map['workspaceID'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectedAgents: pulumi.decodeInput(
+        map['connectedAgents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      workspaceID: pulumi.decodeInput(map['workspaceID'], pulumi.decodeString),
     );
   }
 }

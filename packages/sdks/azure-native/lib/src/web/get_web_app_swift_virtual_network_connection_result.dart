@@ -1,46 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getWebAppSwiftVirtualNetworkConnection.
-class GetWebAppSwiftVirtualNetworkConnectionResult {
+class const GetWebAppSwiftVirtualNetworkConnectionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The Virtual Network subnet's resource ID. This is the subnet that this Web App will join. This subnet must have a delegation to Microsoft.Web/serverFarms defined first.
-  final String? subnetResourceId;
+  final String? subnetResourceId,
+
   /// A flag that specifies if the scale unit this Web App is on supports Swift integration.
-  final bool? swiftSupported;
+  final bool? swiftSupported,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetWebAppSwiftVirtualNetworkConnectionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [kind] Kind of resource.
-  /// [name] The name of the resource
-  /// [subnetResourceId] The Virtual Network subnet's resource ID. This is the subnet that this Web App will join. This subnet must have a delegation to Microsoft.Web/serverFarms defined first.
-  /// [swiftSupported] A flag that specifies if the scale unit this Web App is on supports Swift integration.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetWebAppSwiftVirtualNetworkConnectionResult({
-    this.azureApiVersion,
-    this.id,
-    this.kind,
-    this.name,
-    this.subnetResourceId,
-    this.swiftSupported,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -54,16 +43,28 @@ class GetWebAppSwiftVirtualNetworkConnectionResult {
     };
   }
 
-  factory GetWebAppSwiftVirtualNetworkConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppSwiftVirtualNetworkConnectionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetResourceId: (() { final guardedValue = map['subnetResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      swiftSupported: (() { final guardedValue = map['swiftSupported']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      subnetResourceId: pulumi.decodeOptional(
+        map['subnetResourceId'],
+        pulumi.decodeString,
+      ),
+      swiftSupported: pulumi.decodeOptional(
+        map['swiftSupported'],
+        pulumi.decodeBool,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

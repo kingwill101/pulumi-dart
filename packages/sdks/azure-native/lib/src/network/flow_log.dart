@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flow_log_args.dart';
 import 'flow_log_format_parameters_response.dart';
 import 'managed_service_identity_response.dart';
@@ -20,34 +21,50 @@ import 'traffic_analytics_properties_response.dart';
 class FlowLog extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Flag to enable/disable flow logging.
   late final pulumi.Output<bool?> enabled;
+
   /// Optional field to filter network traffic logs based on SrcIP, SrcPort, DstIP, DstPort, Protocol, Encryption, Direction and Action. If not specified, all network traffic will be logged.
   late final pulumi.Output<String?> enabledFilteringCriteria;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Parameters that define the configuration of traffic analytics.
-  late final pulumi.Output<TrafficAnalyticsPropertiesResponse?> flowAnalyticsConfiguration;
+  late final pulumi.Output<TrafficAnalyticsPropertiesResponse?>
+  flowAnalyticsConfiguration;
+
   /// Parameters that define the flow log format.
   late final pulumi.Output<FlowLogFormatParametersResponse?> format;
+
   /// FlowLog resource Managed Identity
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the flow log.
   late final pulumi.Output<String> provisioningState;
+
   /// Parameters that define the retention policy for flow log.
   late final pulumi.Output<RetentionPolicyParametersResponse?> retentionPolicy;
+
   /// ID of the storage account which is used to store the flow log.
   late final pulumi.Output<String> storageId;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Guid of network security group to which flow log will be applied.
   late final pulumi.Output<String> targetResourceGuid;
+
   /// ID of network security group to which flow log will be applied.
   late final pulumi.Output<String> targetResourceId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -60,24 +77,57 @@ class FlowLog extends pulumi.CustomResource {
     FlowLogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:FlowLog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:FlowLog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     enabled = registerOutput<bool?>('enabled');
-    enabledFilteringCriteria = registerOutput<String?>('enabledFilteringCriteria');
+    enabledFilteringCriteria = registerOutput<String?>(
+      'enabledFilteringCriteria',
+    );
     etag = registerOutput<String>('etag');
-    flowAnalyticsConfiguration = registerOutput<TrafficAnalyticsPropertiesResponse?>('flowAnalyticsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficAnalyticsPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    format = registerOutput<FlowLogFormatParametersResponse?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowLogFormatParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    flowAnalyticsConfiguration =
+        registerOutput<TrafficAnalyticsPropertiesResponse?>(
+          'flowAnalyticsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrafficAnalyticsPropertiesResponse.fromMap,
+          ),
+        );
+    format = registerOutput<FlowLogFormatParametersResponse?>(
+      'format',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlowLogFormatParametersResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    retentionPolicy = registerOutput<RetentionPolicyParametersResponse?>('retentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RetentionPolicyParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionPolicy = registerOutput<RetentionPolicyParametersResponse?>(
+      'retentionPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RetentionPolicyParametersResponse.fromMap,
+      ),
+    );
     storageId = registerOutput<String>('storageId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceGuid = registerOutput<String>('targetResourceGuid');
     targetResourceId = registerOutput<String>('targetResourceId');
     type = registerOutput<String>('type');
@@ -94,17 +144,50 @@ class FlowLog extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     enabled = registerOutput<bool?>('enabled');
-    enabledFilteringCriteria = registerOutput<String?>('enabledFilteringCriteria');
+    enabledFilteringCriteria = registerOutput<String?>(
+      'enabledFilteringCriteria',
+    );
     etag = registerOutput<String>('etag');
-    flowAnalyticsConfiguration = registerOutput<TrafficAnalyticsPropertiesResponse?>('flowAnalyticsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficAnalyticsPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    format = registerOutput<FlowLogFormatParametersResponse?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowLogFormatParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    flowAnalyticsConfiguration =
+        registerOutput<TrafficAnalyticsPropertiesResponse?>(
+          'flowAnalyticsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrafficAnalyticsPropertiesResponse.fromMap,
+          ),
+        );
+    format = registerOutput<FlowLogFormatParametersResponse?>(
+      'format',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlowLogFormatParametersResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    retentionPolicy = registerOutput<RetentionPolicyParametersResponse?>('retentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RetentionPolicyParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionPolicy = registerOutput<RetentionPolicyParametersResponse?>(
+      'retentionPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RetentionPolicyParametersResponse.fromMap,
+      ),
+    );
     storageId = registerOutput<String>('storageId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceGuid = registerOutput<String>('targetResourceGuid');
     targetResourceId = registerOutput<String>('targetResourceId');
     type = registerOutput<String>('type');

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for encrypting secret payloads using customer-managed encryption keys (CMEK).
-class CustomerManagedEncryption {
+class const CustomerManagedEncryption({
   /// The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in `global`. The expected format is `projects/*/locations/*/keyRings/*/cryptoKeys/*`.
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [CustomerManagedEncryption].
-  /// [kmsKeyName] The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in `global`. The expected format is `projects/*/locations/*/keyRings/*/cryptoKeys/*`.
-  const CustomerManagedEncryption({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory CustomerManagedEncryption.fromMap(Map<String, dynamic> map) {
-    return CustomerManagedEncryption(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

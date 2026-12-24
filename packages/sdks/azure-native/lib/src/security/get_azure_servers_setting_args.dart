@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureServersSetting.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_azure_servers_setting_args_doc}
-class GetAzureServersSettingArgs {
+class const GetAzureServersSettingArgs({
   /// The kind of the server vulnerability assessments setting
-  final pulumi.Input<String> settingKind;
-
-  /// Creates a new [GetAzureServersSettingArgs].
-  /// [settingKind] The kind of the server vulnerability assessments setting
-  const GetAzureServersSettingArgs({
-    required this.settingKind,
-  });
-
+  required final pulumi.Input<String> settingKind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'settingKind': settingKind,
-    };
+    return <String, dynamic>{'settingKind': settingKind};
   }
 
-  factory GetAzureServersSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureServersSettingArgs(
-      settingKind: pulumi.Input.fromValue(map['settingKind'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      settingKind: pulumi.decodeInput(map['settingKind'], pulumi.decodeString),
     );
   }
 }

@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableColumnFamily {
+class const TableColumnFamily({
   /// The name of the column family.
-  final pulumi.Input<String> family;
+  required final pulumi.Input<String> family,
+
   /// The type of the column family.
   ///
   /// -----
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [TableColumnFamily].
-  /// [family] The name of the column family.
-  /// [type] The type of the column family.
-  const TableColumnFamily({
-    required this.family,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'family': family,
-      'type': ?type,
-    };
+    return <String, dynamic>{'family': family, 'type': ?type};
   }
 
-  factory TableColumnFamily.fromMap(Map<String, dynamic> map) {
-    return TableColumnFamily(
-      family: pulumi.Input.fromValue(map['family'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeInput(map['family'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

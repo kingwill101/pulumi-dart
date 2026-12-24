@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProject.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_project_args_doc}
-class GetProjectArgs {
+class const GetProjectArgs({
   /// Name of the Azure Migrate project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProjectArgs].
-  /// [projectName] Name of the Azure Migrate project.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  const GetProjectArgs({
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'projectName': projectName,
@@ -27,10 +20,13 @@ class GetProjectArgs {
     };
   }
 
-  factory GetProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectArgs(
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

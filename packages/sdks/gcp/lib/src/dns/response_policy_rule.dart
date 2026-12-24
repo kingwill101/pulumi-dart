@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'response_policy_rule_args.dart';
 import 'response_policy_rule_local_data.dart';
 import 'response_policy_rule_state.dart';
@@ -384,6 +385,7 @@ class ResponsePolicyRule extends pulumi.CustomResource {
   /// (Optional, Beta)
   /// Answer this query with a behavior rather than DNS data. Acceptable values are 'behaviorUnspecified', and 'bypassResponsePolicy'
   late final pulumi.Output<String?> behavior;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -391,17 +393,22 @@ class ResponsePolicyRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The DNS name (wildcard or exact) to apply this rule to. Must be unique within the Response Policy Rule.
   late final pulumi.Output<String> dnsName;
+
   /// Answer this query directly with DNS data. These ResourceRecordSets override any other DNS behavior for the matched name;
   /// in particular they override private zones, the public internet, and GCP internal DNS. No SOA nor NS types are allowed.
   /// Structure is documented below.
   late final pulumi.Output<ResponsePolicyRuleLocalData?> localData;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Identifies the response policy addressed by this request.
   late final pulumi.Output<String> responsePolicy;
+
   /// An identifier for this rule. Must be unique with the ResponsePolicy.
   late final pulumi.Output<String> ruleName;
 
@@ -414,15 +421,19 @@ class ResponsePolicyRule extends pulumi.CustomResource {
     ResponsePolicyRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/responsePolicyRule:ResponsePolicyRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dns/responsePolicyRule:ResponsePolicyRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     behavior = registerOutput<String?>('behavior');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsName = registerOutput<String>('dnsName');
-    localData = registerOutput<ResponsePolicyRuleLocalData?>('localData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResponsePolicyRuleLocalData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localData = registerOutput<ResponsePolicyRuleLocalData?>(
+      'localData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResponsePolicyRuleLocalData.fromMap),
+    );
     project = registerOutput<String>('project');
     responsePolicy = registerOutput<String>('responsePolicy');
     ruleName = registerOutput<String>('ruleName');
@@ -447,15 +458,19 @@ class ResponsePolicyRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/responsePolicyRule:ResponsePolicyRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dns/responsePolicyRule:ResponsePolicyRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     behavior = registerOutput<String?>('behavior');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsName = registerOutput<String>('dnsName');
-    localData = registerOutput<ResponsePolicyRuleLocalData?>('localData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResponsePolicyRuleLocalData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localData = registerOutput<ResponsePolicyRuleLocalData?>(
+      'localData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResponsePolicyRuleLocalData.fromMap),
+    );
     project = registerOutput<String>('project');
     responsePolicy = registerOutput<String>('responsePolicy');
     ruleName = registerOutput<String>('ruleName');
@@ -473,7 +488,11 @@ class ResponsePolicyRule extends pulumi.CustomResource {
     behavior = registerOutput<String?>('behavior');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsName = registerOutput<String>('dnsName');
-    localData = registerOutput<ResponsePolicyRuleLocalData?>('localData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResponsePolicyRuleLocalData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localData = registerOutput<ResponsePolicyRuleLocalData?>(
+      'localData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResponsePolicyRuleLocalData.fromMap),
+    );
     project = registerOutput<String>('project');
     responsePolicy = registerOutput<String>('responsePolicy');
     ruleName = registerOutput<String>('ruleName');

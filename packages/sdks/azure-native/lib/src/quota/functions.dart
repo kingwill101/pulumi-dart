@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_group_quota_args.dart';
 import 'get_group_quota_result.dart';
 import 'get_group_quota_subscription_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetGroupQuotaResult> getGroupQuotaOutput(
   GetGroupQuotaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:quota:getGroupQuota',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupQuotaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:quota:getGroupQuota',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupQuotaResult.fromMap);
 }
 
 /// Returns the subscriptionIds along with its provisioning state for being associated with the GroupQuota. If the subscription is not a member of GroupQuota, it will return 404, else 200.
@@ -59,9 +62,11 @@ pulumi.Output<GetGroupQuotaSubscriptionResult> getGroupQuotaSubscriptionOutput(
   GetGroupQuotaSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:quota:getGroupQuotaSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupQuotaSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:quota:getGroupQuotaSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupQuotaSubscriptionResult.fromMap);
 }

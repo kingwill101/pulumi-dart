@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh {
+class const GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh({
   /// Enables using Identity Provider email alias as SSH username.
-  final pulumi.Input<bool> allowEmailAlias;
+  required final pulumi.Input<bool> allowEmailAlias,
+
   /// Contains the Unix usernames that may be used when connecting over SSH.
-  final pulumi.Input<List<String>> usernames;
-
-  /// Creates a new [GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh].
-  /// [allowEmailAlias] Enables using Identity Provider email alias as SSH username.
-  /// [usernames] Contains the Unix usernames that may be used when connecting over SSH.
-  const GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh({
-    required this.allowEmailAlias,
-    required this.usernames,
-  });
-
+  required final pulumi.Input<List<String>> usernames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowEmailAlias': allowEmailAlias,
@@ -23,10 +16,16 @@ class GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh {
     };
   }
 
-  factory GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationsResultPolicyConnectionRulesSsh(
-      allowEmailAlias: pulumi.Input.fromValue(map['allowEmailAlias'] as bool),
-      usernames: pulumi.Input.fromValue((map['usernames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowEmailAlias: pulumi.decodeInput(
+        map['allowEmailAlias'],
+        pulumi.decodeBool,
+      ),
+      usernames: pulumi.decodeInput(
+        map['usernames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

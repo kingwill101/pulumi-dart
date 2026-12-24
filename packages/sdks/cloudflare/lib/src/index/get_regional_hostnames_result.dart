@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionalHostnamesResult {
+class const GetRegionalHostnamesResult({
   /// When the regional hostname was created
-  final pulumi.Input<String> createdOn;
+  required final pulumi.Input<String> createdOn,
+
   /// DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Identifying key for the region
-  final pulumi.Input<String> regionKey;
+  required final pulumi.Input<String> regionKey,
+
   /// Configure which routing method to use for the regional hostname
-  final pulumi.Input<String> routing;
-
-  /// Creates a new [GetRegionalHostnamesResult].
-  /// [createdOn] When the regional hostname was created
-  /// [hostname] DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
-  /// [id] DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
-  /// [regionKey] Identifying key for the region
-  /// [routing] Configure which routing method to use for the regional hostname
-  const GetRegionalHostnamesResult({
-    required this.createdOn,
-    required this.hostname,
-    required this.id,
-    required this.regionKey,
-    required this.routing,
-  });
-
+  required final pulumi.Input<String> routing,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': createdOn,
@@ -38,13 +28,13 @@ class GetRegionalHostnamesResult {
     };
   }
 
-  factory GetRegionalHostnamesResult.fromMap(Map<String, dynamic> map) {
-    return GetRegionalHostnamesResult(
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      regionKey: pulumi.Input.fromValue(map['regionKey'] as String),
-      routing: pulumi.Input.fromValue(map['routing'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      regionKey: pulumi.decodeInput(map['regionKey'], pulumi.decodeString),
+      routing: pulumi.decodeInput(map['routing'], pulumi.decodeString),
     );
   }
 }

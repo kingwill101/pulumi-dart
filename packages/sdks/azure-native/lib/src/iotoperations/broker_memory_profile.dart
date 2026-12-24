@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Memory profile of Broker.
-enum BrokerMemoryProfile implements pulumi.PulumiEnum<String> {
+enum BrokerMemoryProfile(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tiny("Tiny"),
   low("Low"),
   medium("Medium"),
   high("High");
 
-  const BrokerMemoryProfile(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BrokerMemoryProfile fromValue(String value) {
-    for (final item in BrokerMemoryProfile.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BrokerMemoryProfile value: $value');
-  }
+  static BrokerMemoryProfile fromValue(String value) => switch (value) {
+    "Tiny" => .tiny,
+    "Low" => .low,
+    "Medium" => .medium,
+    "High" => .high,
+    _ => throw ArgumentError('Unknown BrokerMemoryProfile value: $value'),
+  };
 }

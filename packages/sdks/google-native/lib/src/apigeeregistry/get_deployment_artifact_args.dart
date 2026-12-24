@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_apigeeregistry_v1_get_deployment_artifact_args_doc}
-class GetDeploymentArtifactArgs {
-  final pulumi.Input<String> apiId;
-  final pulumi.Input<String> artifactId;
-  final pulumi.Input<String> deploymentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDeploymentArtifactArgs].
-  /// [apiId] Required.
-  /// [artifactId] Required.
-  /// [deploymentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDeploymentArtifactArgs({
-    required this.apiId,
-    required this.artifactId,
-    required this.deploymentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDeploymentArtifactArgs({
+  required final pulumi.Input<String> apiId,
+  required final pulumi.Input<String> artifactId,
+  required final pulumi.Input<String> deploymentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -37,13 +23,16 @@ class GetDeploymentArtifactArgs {
     };
   }
 
-  factory GetDeploymentArtifactArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentArtifactArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      artifactId: pulumi.Input.fromValue(map['artifactId'] as String),
-      deploymentId: pulumi.Input.fromValue(map['deploymentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      artifactId: pulumi.decodeInput(map['artifactId'], pulumi.decodeString),
+      deploymentId: pulumi.decodeInput(
+        map['deploymentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

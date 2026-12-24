@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventTargetKinesisTarget {
+class const EventTargetKinesisTarget({
   /// The JSON path to be extracted from the event and used as the partition key.
-  final pulumi.Input<String?>? partitionKeyPath;
-
-  /// Creates a new [EventTargetKinesisTarget].
-  /// [partitionKeyPath] The JSON path to be extracted from the event and used as the partition key.
-  const EventTargetKinesisTarget({
-    this.partitionKeyPath,
-  });
-
+  final pulumi.Input<String?>? partitionKeyPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partitionKeyPath': ?partitionKeyPath,
-    };
+    return <String, dynamic>{'partitionKeyPath': ?partitionKeyPath};
   }
 
-  factory EventTargetKinesisTarget.fromMap(Map<String, dynamic> map) {
-    return EventTargetKinesisTarget(
-      partitionKeyPath: (() { final guardedValue = map['partitionKeyPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionKeyPath: pulumi.decodeOptionalInput(
+        map['partitionKeyPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

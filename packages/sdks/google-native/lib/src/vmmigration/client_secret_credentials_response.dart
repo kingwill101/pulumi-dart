@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message describing Azure Credentials using tenant ID, client ID and secret.
-class ClientSecretCredentialsResponse {
+class const ClientSecretCredentialsResponse({
   /// Azure client ID.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Input only. Azure client secret.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// Azure tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ClientSecretCredentialsResponse].
-  /// [clientId] Azure client ID.
-  /// [clientSecret] Input only. Azure client secret.
-  /// [tenantId] Azure tenant ID.
-  const ClientSecretCredentialsResponse({
-    required this.clientId,
-    required this.clientSecret,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -29,11 +21,14 @@ class ClientSecretCredentialsResponse {
     };
   }
 
-  factory ClientSecretCredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return ClientSecretCredentialsResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -1,11 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kubernetes_cluster_aci_connector_linux_connector_identity.dart';
 
-class KubernetesClusterAciConnectorLinux {
+class const KubernetesClusterAciConnectorLinux({
   /// A `connectorIdentity` block is exported. The exported attributes are defined below.
-  final pulumi.Input<List<KubernetesClusterAciConnectorLinuxConnectorIdentity>?>? connectorIdentities;
+  final pulumi.Input<
+    List<KubernetesClusterAciConnectorLinuxConnectorIdentity>?
+  >?
+  connectorIdentities,
+
   /// The subnet name for the virtual nodes to run.
   ///
   /// &gt; **Note:** At this time ACI Connectors are not supported in Azure China.
@@ -166,27 +171,36 @@ class KubernetesClusterAciConnectorLinux {
   ///             actions:
   ///               - Microsoft.Network/virtualNetworks/subnets/action
   /// ```
-  final pulumi.Input<String> subnetName;
-
-  /// Creates a new [KubernetesClusterAciConnectorLinux].
-  /// [connectorIdentities] A `connectorIdentity` block is exported. The exported attributes are defined below.
-  /// [subnetName] The subnet name for the virtual nodes to run.
-  const KubernetesClusterAciConnectorLinux({
-    this.connectorIdentities,
-    required this.subnetName,
-  });
-
+  required final pulumi.Input<String> subnetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'connectorIdentities': ?pulumi.Input.mapOptionalInputValue<List<KubernetesClusterAciConnectorLinuxConnectorIdentity>, List<Map<String, dynamic>>>(connectorIdentities, (value) => pulumi.Input.encodeList<KubernetesClusterAciConnectorLinuxConnectorIdentity, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectorIdentities':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<KubernetesClusterAciConnectorLinuxConnectorIdentity>,
+            List<Map<String, dynamic>>
+          >(
+            connectorIdentities,
+            (value) =>
+                pulumi.Input.encodeList<
+                  KubernetesClusterAciConnectorLinuxConnectorIdentity,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'subnetName': subnetName,
     };
   }
 
-  factory KubernetesClusterAciConnectorLinux.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterAciConnectorLinux(
-      connectorIdentities: (() { final guardedValue = map['connectorIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<KubernetesClusterAciConnectorLinuxConnectorIdentity>(guardedValue, (value) => KubernetesClusterAciConnectorLinuxConnectorIdentity.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      subnetName: pulumi.Input.fromValue(map['subnetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorIdentities: pulumi.decodeOptionalInput(
+        map['connectorIdentities'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          KubernetesClusterAciConnectorLinuxConnectorIdentity.fromMap,
+        ),
+      ),
+      subnetName: pulumi.decodeInput(map['subnetName'], pulumi.decodeString),
     );
   }
 }

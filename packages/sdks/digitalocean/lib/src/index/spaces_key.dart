@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spaces_key_args.dart';
 import 'spaces_key_grant.dart';
 import 'spaces_key_state.dart';
@@ -403,12 +404,16 @@ import 'spaces_key_state.dart';
 class SpacesKey extends pulumi.CustomResource {
   /// The access key ID of the key
   late final pulumi.Output<String> accessKey;
+
   /// The creation time of the key
   late final pulumi.Output<String> createdAt;
+
   /// A grant for the key (documented below).
   late final pulumi.Output<List<SpacesKeyGrant>?> grants;
+
   /// The name of the key
   late final pulumi.Output<String> name;
+
   /// The access key secret of the key
   late final pulumi.Output<String> secretKey;
 
@@ -421,15 +426,21 @@ class SpacesKey extends pulumi.CustomResource {
     SpacesKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesKey:SpacesKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['secretKey'],
-        ) {
+         'digitalocean:index/spacesKey:SpacesKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['secretKey'],
+       ) {
     accessKey = registerOutput<String>('accessKey');
     createdAt = registerOutput<String>('createdAt');
-    grants = registerOutput<List<SpacesKeyGrant>?>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesKeyGrant>(guardedValue, (value) => SpacesKeyGrant.fromMap((value as Map).cast<String, dynamic>())); });
+    grants = registerOutput<List<SpacesKeyGrant>?>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesKeyGrant.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     secretKey = registerOutput<String>('secretKey', isSecret: true);
   }
@@ -453,14 +464,20 @@ class SpacesKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesKey:SpacesKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/spacesKey:SpacesKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessKey = registerOutput<String>('accessKey');
     createdAt = registerOutput<String>('createdAt');
-    grants = registerOutput<List<SpacesKeyGrant>?>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesKeyGrant>(guardedValue, (value) => SpacesKeyGrant.fromMap((value as Map).cast<String, dynamic>())); });
+    grants = registerOutput<List<SpacesKeyGrant>?>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesKeyGrant.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     secretKey = registerOutput<String>('secretKey', isSecret: true);
   }
@@ -472,13 +489,19 @@ class SpacesKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secretKey'],
+        additionalSecretOutputs: const ['secretKey'],
         isResourceReference: true,
       ) {
     accessKey = registerOutput<String>('accessKey');
     createdAt = registerOutput<String>('createdAt');
-    grants = registerOutput<List<SpacesKeyGrant>?>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesKeyGrant>(guardedValue, (value) => SpacesKeyGrant.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    grants = registerOutput<List<SpacesKeyGrant>?>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesKeyGrant.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     secretKey = registerOutput<String>('secretKey', isSecret: true);
   }
 }

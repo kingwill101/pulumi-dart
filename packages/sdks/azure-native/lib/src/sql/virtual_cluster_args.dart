@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VirtualCluster.
 /// {@endtemplate}
 /// {@macro pulumi_sql_virtual_cluster_args_doc}
-class VirtualClusterArgs {
+class const VirtualClusterArgs({
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Virtual cluster version.
-  final pulumi.Input<String?>? version;
+  final pulumi.Input<String?>? version,
+
   /// The name of the virtual cluster.
-  final pulumi.Input<String?>? virtualClusterName;
-
-  /// Creates a new [VirtualClusterArgs].
-  /// [location] Resource location.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [tags] Resource tags.
-  /// [version] Virtual cluster version.
-  /// [virtualClusterName] The name of the virtual cluster.
-  const VirtualClusterArgs({
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-    this.version,
-    this.virtualClusterName,
-  });
-
+  final pulumi.Input<String?>? virtualClusterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -42,13 +32,25 @@ class VirtualClusterArgs {
     };
   }
 
-  factory VirtualClusterArgs.fromMap(Map<String, dynamic> map) {
-    return VirtualClusterArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualClusterName: (() { final guardedValue = map['virtualClusterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
+      virtualClusterName: pulumi.decodeOptionalInput(
+        map['virtualClusterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of PortRange
-class PortRange {
+class const PortRange({
   /// Property fromPort
-  final pulumi.Input<int?>? fromPort;
+  final pulumi.Input<int?>? fromPort,
+
   /// Property toPort
-  final pulumi.Input<int?>? toPort;
-
-  /// Creates a new [PortRange].
-  /// [fromPort] Property fromPort
-  /// [toPort] Property toPort
-  const PortRange({
-    this.fromPort,
-    this.toPort,
-  });
-
+  final pulumi.Input<int?>? toPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fromPort': ?fromPort,
-      'toPort': ?toPort,
-    };
+    return <String, dynamic>{'fromPort': ?fromPort, 'toPort': ?toPort};
   }
 
-  factory PortRange.fromMap(Map<String, dynamic> map) {
-    return PortRange(
-      fromPort: (() { final guardedValue = map['fromPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      toPort: (() { final guardedValue = map['toPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fromPort: pulumi.decodeOptionalInput(map['fromPort'], pulumi.decodeInt),
+      toPort: pulumi.decodeOptionalInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

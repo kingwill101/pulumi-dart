@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_source_args.dart';
 import 'data_source_credentials.dart';
 import 'data_source_parameters.dart';
@@ -982,32 +983,45 @@ import 'data_source_vpc_connection_properties.dart';
 class DataSource extends pulumi.CustomResource {
   /// ARN of the data source
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Credentials Amazon QuickSight uses to connect to your underlying source. See `credentials` Block below for more details.
   late final pulumi.Output<DataSourceCredentials?> credentials;
+
   /// Identifier for the data source.
   late final pulumi.Output<String> dataSourceId;
+
   /// Name for the data source, maximum of 128 characters.
   late final pulumi.Output<String> name;
+
   /// Parameters used to connect to this data source (exactly one). See `parameters` Block for details.
   late final pulumi.Output<DataSourceParameters> parameters;
+
   /// Set of resource permissions on the data source. Maximum of 64 items. See `permission` Block below for more details.
   late final pulumi.Output<List<DataSourcePermission>?> permissions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Secure Socket Layer (SSL) properties that apply when Amazon QuickSight connects to your underlying source. See `sslProperties` Block below for more details.
   late final pulumi.Output<DataSourceSslProperties> sslProperties;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of the data source. See the [AWS Documentation](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateDataSource.html#QS-CreateDataSource-request-Type) for the complete list of valid values.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> type;
+
   /// Use this parameter only when you want Amazon QuickSight to use a VPC connection when connecting to your underlying source. See `vpcConnectionProperties` Block below for more details.
-  late final pulumi.Output<DataSourceVpcConnectionProperties?> vpcConnectionProperties;
+  late final pulumi.Output<DataSourceVpcConnectionProperties?>
+  vpcConnectionProperties;
 
   /// Creates a new [DataSource].
   /// [name] The Pulumi resource name.
@@ -1018,24 +1032,61 @@ class DataSource extends pulumi.CustomResource {
     DataSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/dataSource:DataSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/dataSource:DataSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    credentials = registerOutput<DataSourceCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<DataSourceCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceCredentials.fromMap),
+    );
     dataSourceId = registerOutput<String>('dataSourceId');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<DataSourceParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    permissions = registerOutput<List<DataSourcePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSourcePermission>(guardedValue, (value) => DataSourcePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<DataSourceParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceParameters.fromMap),
+    );
+    permissions = registerOutput<List<DataSourcePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSourcePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sslProperties = registerOutput<DataSourceSslProperties>('sslProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceSslProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sslProperties = registerOutput<DataSourceSslProperties>(
+      'sslProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceSslProperties.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    vpcConnectionProperties = registerOutput<DataSourceVpcConnectionProperties?>('vpcConnectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceVpcConnectionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConnectionProperties =
+        registerOutput<DataSourceVpcConnectionProperties?>(
+          'vpcConnectionProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceVpcConnectionProperties.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [DataSource] resource's state with the given [name] and [id].
@@ -1057,24 +1108,61 @@ class DataSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/dataSource:DataSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/dataSource:DataSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    credentials = registerOutput<DataSourceCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<DataSourceCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceCredentials.fromMap),
+    );
     dataSourceId = registerOutput<String>('dataSourceId');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<DataSourceParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    permissions = registerOutput<List<DataSourcePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSourcePermission>(guardedValue, (value) => DataSourcePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<DataSourceParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceParameters.fromMap),
+    );
+    permissions = registerOutput<List<DataSourcePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSourcePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sslProperties = registerOutput<DataSourceSslProperties>('sslProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceSslProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sslProperties = registerOutput<DataSourceSslProperties>(
+      'sslProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceSslProperties.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    vpcConnectionProperties = registerOutput<DataSourceVpcConnectionProperties?>('vpcConnectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceVpcConnectionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConnectionProperties =
+        registerOutput<DataSourceVpcConnectionProperties?>(
+          'vpcConnectionProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceVpcConnectionProperties.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [DataSource] resource.
@@ -1088,16 +1176,53 @@ class DataSource extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    credentials = registerOutput<DataSourceCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<DataSourceCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceCredentials.fromMap),
+    );
     dataSourceId = registerOutput<String>('dataSourceId');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<DataSourceParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    permissions = registerOutput<List<DataSourcePermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSourcePermission>(guardedValue, (value) => DataSourcePermission.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<DataSourceParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceParameters.fromMap),
+    );
+    permissions = registerOutput<List<DataSourcePermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSourcePermission.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    sslProperties = registerOutput<DataSourceSslProperties>('sslProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceSslProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sslProperties = registerOutput<DataSourceSslProperties>(
+      'sslProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSourceSslProperties.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    vpcConnectionProperties = registerOutput<DataSourceVpcConnectionProperties?>('vpcConnectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSourceVpcConnectionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConnectionProperties =
+        registerOutput<DataSourceVpcConnectionProperties?>(
+          'vpcConnectionProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSourceVpcConnectionProperties.fromMap,
+          ),
+        );
   }
 }

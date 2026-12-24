@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_catalog_item_args.dart';
 import 'get_catalog_item_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetCatalogItemResult> getCatalogItemOutput(
   GetCatalogItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:recommendationengine/v1beta1:getCatalogItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:recommendationengine/v1beta1:getCatalogItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogItemResult.fromMap);
 }

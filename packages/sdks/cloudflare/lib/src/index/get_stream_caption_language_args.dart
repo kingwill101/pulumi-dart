@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStreamCaptionLanguage.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_stream_caption_language_get_stream_caption_language_args_doc}
-class GetStreamCaptionLanguageArgs {
+class const GetStreamCaptionLanguageArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// A Cloudflare-generated unique identifier for a media item.
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// The language tag in BCP 47 format.
-  final pulumi.Input<String> language;
-
-  /// Creates a new [GetStreamCaptionLanguageArgs].
-  /// [accountId] Identifier.
-  /// [identifier] A Cloudflare-generated unique identifier for a media item.
-  /// [language] The language tag in BCP 47 format.
-  const GetStreamCaptionLanguageArgs({
-    required this.accountId,
-    required this.identifier,
-    required this.language,
-  });
-
+  required final pulumi.Input<String> language,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,11 @@ class GetStreamCaptionLanguageArgs {
     };
   }
 
-  factory GetStreamCaptionLanguageArgs.fromMap(Map<String, dynamic> map) {
-    return GetStreamCaptionLanguageArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      language: pulumi.Input.fromValue(map['language'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      language: pulumi.decodeInput(map['language'], pulumi.decodeString),
     );
   }
 }

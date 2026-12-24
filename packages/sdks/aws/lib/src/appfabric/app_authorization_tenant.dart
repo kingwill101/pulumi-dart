@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppAuthorizationTenant {
+class const AppAuthorizationTenant({
   /// Display name of the tenant.
-  final pulumi.Input<String> tenantDisplayName;
+  required final pulumi.Input<String> tenantDisplayName,
+
   /// ID of the application tenant.
-  final pulumi.Input<String> tenantIdentifier;
-
-  /// Creates a new [AppAuthorizationTenant].
-  /// [tenantDisplayName] Display name of the tenant.
-  /// [tenantIdentifier] ID of the application tenant.
-  const AppAuthorizationTenant({
-    required this.tenantDisplayName,
-    required this.tenantIdentifier,
-  });
-
+  required final pulumi.Input<String> tenantIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'tenantDisplayName': tenantDisplayName,
@@ -23,10 +16,16 @@ class AppAuthorizationTenant {
     };
   }
 
-  factory AppAuthorizationTenant.fromMap(Map<String, dynamic> map) {
-    return AppAuthorizationTenant(
-      tenantDisplayName: pulumi.Input.fromValue(map['tenantDisplayName'] as String),
-      tenantIdentifier: pulumi.Input.fromValue(map['tenantIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tenantDisplayName: pulumi.decodeInput(
+        map['tenantDisplayName'],
+        pulumi.decodeString,
+      ),
+      tenantIdentifier: pulumi.decodeInput(
+        map['tenantIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

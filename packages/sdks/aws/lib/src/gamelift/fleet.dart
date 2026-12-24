@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fleet_args.dart';
 import 'fleet_certificate_configuration.dart';
 import 'fleet_ec2_inbound_permission.dart';
@@ -194,44 +195,67 @@ import 'fleet_state.dart';
 class Fleet extends pulumi.CustomResource {
   /// Fleet ARN.
   late final pulumi.Output<String> arn;
+
   /// Build ARN.
   late final pulumi.Output<String> buildArn;
+
   /// ID of the GameLift Build to be deployed on the fleet. Conflicts with `scriptId`.
   late final pulumi.Output<String?> buildId;
+
   /// Prompts GameLift to generate a TLS/SSL certificate for the fleet. See certificate_configuration.
-  late final pulumi.Output<FleetCertificateConfiguration> certificateConfiguration;
+  late final pulumi.Output<FleetCertificateConfiguration>
+  certificateConfiguration;
+
   /// Human-readable description of the fleet.
   late final pulumi.Output<String?> description;
+
   /// Range of IP addresses and port settings that permit inbound traffic to access server processes running on the fleet. See below.
-  late final pulumi.Output<List<FleetEc2InboundPermission>> ec2InboundPermissions;
+  late final pulumi.Output<List<FleetEc2InboundPermission>>
+  ec2InboundPermissions;
+
   /// Name of an EC2 instance typeE.g., `t2.micro`
   late final pulumi.Output<String> ec2InstanceType;
+
   /// Type of fleet. This value must be `ON_DEMAND` or `SPOT`. Defaults to `ON_DEMAND`.
   late final pulumi.Output<String?> fleetType;
+
   /// ARN of an IAM role that instances in the fleet can assume.
   late final pulumi.Output<String?> instanceRoleArn;
+
   /// List of paths from which the fleet captures logs.
   late final pulumi.Output<List<String>> logPaths;
+
   /// List of names of metric groups to add this fleet to. A metric group tracks metrics across all fleets in the group. Defaults to `default`.
   late final pulumi.Output<List<String>> metricGroups;
+
   /// Name of the fleet.
   late final pulumi.Output<String> name;
+
   /// Game session protection policy to apply to all instances in this fleetE.g., `FullProtection`. Defaults to `NoProtection`.
   late final pulumi.Output<String?> newGameSessionProtectionPolicy;
+
   /// Operating system of the fleet's computing resources.
   late final pulumi.Output<String> operatingSystem;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Policy that limits the number of game sessions an individual player can create over a span of time for this fleet. See below.
-  late final pulumi.Output<FleetResourceCreationLimitPolicy?> resourceCreationLimitPolicy;
+  late final pulumi.Output<FleetResourceCreationLimitPolicy?>
+  resourceCreationLimitPolicy;
+
   /// Instructions for launching server processes on each instance in the fleet. See below.
   late final pulumi.Output<FleetRuntimeConfiguration?> runtimeConfiguration;
+
   /// Script ARN.
   late final pulumi.Output<String> scriptArn;
+
   /// ID of the GameLift Script to be deployed on the fleet. Conflicts with `buildId`.
   late final pulumi.Output<String?> scriptId;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -239,37 +263,84 @@ class Fleet extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Fleet]. {@macro pulumi_gamelift_fleet_fleet_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Fleet(
-    String name, {
-    FleetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:gamelift/fleet:Fleet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Fleet(String name, {FleetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:gamelift/fleet:Fleet',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     buildArn = registerOutput<String>('buildArn');
     buildId = registerOutput<String?>('buildId');
-    certificateConfiguration = registerOutput<FleetCertificateConfiguration>('certificateConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetCertificateConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateConfiguration = registerOutput<FleetCertificateConfiguration>(
+      'certificateConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetCertificateConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>('ec2InboundPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetEc2InboundPermission>(guardedValue, (value) => FleetEc2InboundPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>(
+      'ec2InboundPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FleetEc2InboundPermission.fromMap),
+      ),
+    );
     ec2InstanceType = registerOutput<String>('ec2InstanceType');
     fleetType = registerOutput<String?>('fleetType');
     instanceRoleArn = registerOutput<String?>('instanceRoleArn');
-    logPaths = registerOutput<List<String>>('logPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    metricGroups = registerOutput<List<String>>('metricGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logPaths = registerOutput<List<String>>(
+      'logPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    metricGroups = registerOutput<List<String>>(
+      'metricGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    newGameSessionProtectionPolicy = registerOutput<String?>('newGameSessionProtectionPolicy');
+    newGameSessionProtectionPolicy = registerOutput<String?>(
+      'newGameSessionProtectionPolicy',
+    );
     operatingSystem = registerOutput<String>('operatingSystem');
     region = registerOutput<String>('region');
-    resourceCreationLimitPolicy = registerOutput<FleetResourceCreationLimitPolicy?>('resourceCreationLimitPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetResourceCreationLimitPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>('runtimeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetRuntimeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceCreationLimitPolicy =
+        registerOutput<FleetResourceCreationLimitPolicy?>(
+          'resourceCreationLimitPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetResourceCreationLimitPolicy.fromMap,
+          ),
+        );
+    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>(
+      'runtimeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FleetRuntimeConfiguration.fromMap),
+    );
     scriptArn = registerOutput<String>('scriptArn');
     scriptId = registerOutput<String?>('scriptId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Fleet] resource's state with the given [name] and [id].
@@ -291,32 +362,82 @@ class Fleet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:gamelift/fleet:Fleet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:gamelift/fleet:Fleet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     buildArn = registerOutput<String>('buildArn');
     buildId = registerOutput<String?>('buildId');
-    certificateConfiguration = registerOutput<FleetCertificateConfiguration>('certificateConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetCertificateConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateConfiguration = registerOutput<FleetCertificateConfiguration>(
+      'certificateConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetCertificateConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>('ec2InboundPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetEc2InboundPermission>(guardedValue, (value) => FleetEc2InboundPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>(
+      'ec2InboundPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FleetEc2InboundPermission.fromMap),
+      ),
+    );
     ec2InstanceType = registerOutput<String>('ec2InstanceType');
     fleetType = registerOutput<String?>('fleetType');
     instanceRoleArn = registerOutput<String?>('instanceRoleArn');
-    logPaths = registerOutput<List<String>>('logPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    metricGroups = registerOutput<List<String>>('metricGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logPaths = registerOutput<List<String>>(
+      'logPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    metricGroups = registerOutput<List<String>>(
+      'metricGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    newGameSessionProtectionPolicy = registerOutput<String?>('newGameSessionProtectionPolicy');
+    newGameSessionProtectionPolicy = registerOutput<String?>(
+      'newGameSessionProtectionPolicy',
+    );
     operatingSystem = registerOutput<String>('operatingSystem');
     region = registerOutput<String>('region');
-    resourceCreationLimitPolicy = registerOutput<FleetResourceCreationLimitPolicy?>('resourceCreationLimitPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetResourceCreationLimitPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>('runtimeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetRuntimeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceCreationLimitPolicy =
+        registerOutput<FleetResourceCreationLimitPolicy?>(
+          'resourceCreationLimitPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetResourceCreationLimitPolicy.fromMap,
+          ),
+        );
+    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>(
+      'runtimeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FleetRuntimeConfiguration.fromMap),
+    );
     scriptArn = registerOutput<String>('scriptArn');
     scriptId = registerOutput<String?>('scriptId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Fleet] resource.
@@ -331,23 +452,73 @@ class Fleet extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     buildArn = registerOutput<String>('buildArn');
     buildId = registerOutput<String?>('buildId');
-    certificateConfiguration = registerOutput<FleetCertificateConfiguration>('certificateConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetCertificateConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateConfiguration = registerOutput<FleetCertificateConfiguration>(
+      'certificateConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetCertificateConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>('ec2InboundPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetEc2InboundPermission>(guardedValue, (value) => FleetEc2InboundPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    ec2InboundPermissions = registerOutput<List<FleetEc2InboundPermission>>(
+      'ec2InboundPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FleetEc2InboundPermission.fromMap),
+      ),
+    );
     ec2InstanceType = registerOutput<String>('ec2InstanceType');
     fleetType = registerOutput<String?>('fleetType');
     instanceRoleArn = registerOutput<String?>('instanceRoleArn');
-    logPaths = registerOutput<List<String>>('logPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    metricGroups = registerOutput<List<String>>('metricGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    newGameSessionProtectionPolicy = registerOutput<String?>('newGameSessionProtectionPolicy');
+    logPaths = registerOutput<List<String>>(
+      'logPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    metricGroups = registerOutput<List<String>>(
+      'metricGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    newGameSessionProtectionPolicy = registerOutput<String?>(
+      'newGameSessionProtectionPolicy',
+    );
     operatingSystem = registerOutput<String>('operatingSystem');
     region = registerOutput<String>('region');
-    resourceCreationLimitPolicy = registerOutput<FleetResourceCreationLimitPolicy?>('resourceCreationLimitPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetResourceCreationLimitPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>('runtimeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetRuntimeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceCreationLimitPolicy =
+        registerOutput<FleetResourceCreationLimitPolicy?>(
+          'resourceCreationLimitPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetResourceCreationLimitPolicy.fromMap,
+          ),
+        );
+    runtimeConfiguration = registerOutput<FleetRuntimeConfiguration?>(
+      'runtimeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FleetRuntimeConfiguration.fromMap),
+    );
     scriptArn = registerOutput<String>('scriptArn');
     scriptId = registerOutput<String?>('scriptId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

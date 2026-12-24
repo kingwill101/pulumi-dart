@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration {
+class const AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration({
   /// Whether image extraction is enabled. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String> imageExtractionStatus;
-
-  /// Creates a new [AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration].
-  /// [imageExtractionStatus] Whether image extraction is enabled. Valid values: `ENABLED`, `DISABLED`.
-  const AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration({
-    required this.imageExtractionStatus,
-  });
-
+  required final pulumi.Input<String> imageExtractionStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'imageExtractionStatus': imageExtractionStatus,
-    };
+    return <String, dynamic>{'imageExtractionStatus': imageExtractionStatus};
   }
 
-  factory AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationImageExtractionConfiguration(
-      imageExtractionStatus: pulumi.Input.fromValue(map['imageExtractionStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageExtractionStatus: pulumi.decodeInput(
+        map['imageExtractionStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

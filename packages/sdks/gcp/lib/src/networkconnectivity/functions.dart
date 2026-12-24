@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hub_iam_policy_args.dart';
 import 'get_hub_iam_policy_result.dart';
 
@@ -132,9 +133,11 @@ pulumi.Output<GetHubIamPolicyResult> getHubIamPolicyOutput(
   GetHubIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networkconnectivity/getHubIamPolicy:getHubIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHubIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networkconnectivity/getHubIamPolicy:getHubIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHubIamPolicyResult.fromMap);
 }

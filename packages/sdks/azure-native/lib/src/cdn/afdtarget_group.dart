@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'afdtarget_group_args.dart';
 import 'system_data_response.dart';
 import 'target_endpoint_response.dart';
@@ -255,14 +256,19 @@ class AFDTargetGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
   late final pulumi.Output<String> deploymentStatus;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Provisioning status
   late final pulumi.Output<String> provisioningState;
+
   /// Read only system data
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// TargetEndpoint list referenced by this target group.
   late final pulumi.Output<List<TargetEndpointResponse>> targetEndpoints;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -275,17 +281,28 @@ class AFDTargetGroup extends pulumi.CustomResource {
     AFDTargetGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cdn:AFDTargetGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cdn:AFDTargetGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     deploymentStatus = registerOutput<String>('deploymentStatus');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetEndpoints = registerOutput<List<TargetEndpointResponse>>('targetEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetEndpointResponse>(guardedValue, (value) => TargetEndpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetEndpoints = registerOutput<List<TargetEndpointResponse>>(
+      'targetEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetEndpointResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -300,10 +317,21 @@ class AFDTargetGroup extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     deploymentStatus = registerOutput<String>('deploymentStatus');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetEndpoints = registerOutput<List<TargetEndpointResponse>>('targetEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetEndpointResponse>(guardedValue, (value) => TargetEndpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetEndpoints = registerOutput<List<TargetEndpointResponse>>(
+      'targetEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetEndpointResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

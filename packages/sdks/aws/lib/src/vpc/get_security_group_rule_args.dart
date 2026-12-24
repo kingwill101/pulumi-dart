@@ -1,43 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_security_group_rule_filter.dart';
 
 /// {@template pulumi_vpc_get_security_group_rule_get_security_group_rule_args_doc}
 /// Arguments for getSecurityGroupRule.
 /// {@endtemplate}
 /// {@macro pulumi_vpc_get_security_group_rule_get_security_group_rule_args_doc}
-class GetSecurityGroupRuleArgs {
+class const GetSecurityGroupRuleArgs({
   /// Configuration block(s) for filtering. Detailed below.
-  final pulumi.Input<List<GetSecurityGroupRuleFilter>?>? filters;
+  final pulumi.Input<List<GetSecurityGroupRuleFilter>?>? filters,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the security group rule to select.
-  final pulumi.Input<String?>? securityGroupRuleId;
-
-  /// Creates a new [GetSecurityGroupRuleArgs].
-  /// [filters] Configuration block(s) for filtering. Detailed below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroupRuleId] ID of the security group rule to select.
-  const GetSecurityGroupRuleArgs({
-    this.filters,
-    this.region,
-    this.securityGroupRuleId,
-  });
-
+  final pulumi.Input<String?>? securityGroupRuleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<GetSecurityGroupRuleFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<GetSecurityGroupRuleFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GetSecurityGroupRuleFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetSecurityGroupRuleFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'securityGroupRuleId': ?securityGroupRuleId,
     };
   }
 
-  factory GetSecurityGroupRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityGroupRuleArgs(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetSecurityGroupRuleFilter>(guardedValue, (value) => GetSecurityGroupRuleFilter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupRuleId: (() { final guardedValue = map['securityGroupRuleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetSecurityGroupRuleFilter.fromMap),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroupRuleId: pulumi.decodeOptionalInput(
+        map['securityGroupRuleId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

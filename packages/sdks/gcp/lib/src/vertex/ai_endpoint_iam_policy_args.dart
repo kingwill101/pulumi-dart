@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AiEndpointIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_vertex_ai_endpoint_iam_policy_ai_endpoint_iam_policy_args_doc}
-class AiEndpointIamPolicyArgs {
-  final pulumi.Input<String> endpoint;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String> policyData;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [AiEndpointIamPolicyArgs].
-  /// [endpoint] Required.
-  /// [location] Optional.
-  /// [policyData] Required.
-  /// [project] Optional.
-  const AiEndpointIamPolicyArgs({
-    required this.endpoint,
-    this.location,
-    required this.policyData,
-    this.project,
-  });
-
+class const AiEndpointIamPolicyArgs({
+  required final pulumi.Input<String> endpoint,
+  final pulumi.Input<String?>? location,
+  required final pulumi.Input<String> policyData,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': endpoint,
@@ -33,12 +21,15 @@ class AiEndpointIamPolicyArgs {
     };
   }
 
-  factory AiEndpointIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return AiEndpointIamPolicyArgs(
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyData: pulumi.Input.fromValue(map['policyData'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      policyData: pulumi.decodeInput(map['policyData'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

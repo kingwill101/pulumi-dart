@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'
-class TrackedResource {
+class const TrackedResource({
   /// The geo-location where the resource lives
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [TrackedResource].
-  /// [location] The geo-location where the resource lives
-  /// [tags] Resource tags.
-  const TrackedResource({
-    required this.location,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'location': location, 'tags': ?tags};
   }
 
-  factory TrackedResource.fromMap(Map<String, dynamic> map) {
-    return TrackedResource(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

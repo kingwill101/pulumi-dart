@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetActionGroupAzureFunctionReceiver {
+class const GetActionGroupAzureFunctionReceiver({
   /// The Azure resource ID of the function app.
-  final pulumi.Input<String> functionAppResourceId;
+  required final pulumi.Input<String> functionAppResourceId,
+
   /// The function name in the function app.
-  final pulumi.Input<String> functionName;
+  required final pulumi.Input<String> functionName,
+
   /// The HTTP trigger url where HTTP request sent to.
-  final pulumi.Input<String> httpTriggerUrl;
+  required final pulumi.Input<String> httpTriggerUrl,
+
   /// Specifies the name of the Action Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Indicates whether to use common alert schema.
-  final pulumi.Input<bool> useCommonAlertSchema;
-
-  /// Creates a new [GetActionGroupAzureFunctionReceiver].
-  /// [functionAppResourceId] The Azure resource ID of the function app.
-  /// [functionName] The function name in the function app.
-  /// [httpTriggerUrl] The HTTP trigger url where HTTP request sent to.
-  /// [name] Specifies the name of the Action Group.
-  /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  const GetActionGroupAzureFunctionReceiver({
-    required this.functionAppResourceId,
-    required this.functionName,
-    required this.httpTriggerUrl,
-    required this.name,
-    required this.useCommonAlertSchema,
-  });
-
+  required final pulumi.Input<bool> useCommonAlertSchema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionAppResourceId': functionAppResourceId,
@@ -38,13 +28,25 @@ class GetActionGroupAzureFunctionReceiver {
     };
   }
 
-  factory GetActionGroupAzureFunctionReceiver.fromMap(Map<String, dynamic> map) {
-    return GetActionGroupAzureFunctionReceiver(
-      functionAppResourceId: pulumi.Input.fromValue(map['functionAppResourceId'] as String),
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
-      httpTriggerUrl: pulumi.Input.fromValue(map['httpTriggerUrl'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      useCommonAlertSchema: pulumi.Input.fromValue(map['useCommonAlertSchema'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionAppResourceId: pulumi.decodeInput(
+        map['functionAppResourceId'],
+        pulumi.decodeString,
+      ),
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      httpTriggerUrl: pulumi.decodeInput(
+        map['httpTriggerUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      useCommonAlertSchema: pulumi.decodeInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

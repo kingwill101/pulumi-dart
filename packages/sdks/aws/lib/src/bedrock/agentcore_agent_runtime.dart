@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_agent_runtime_agent_runtime_artifact.dart';
 import 'agentcore_agent_runtime_args.dart';
 import 'agentcore_agent_runtime_authorizer_configuration.dart';
@@ -1284,45 +1285,71 @@ import 'agentcore_agent_runtime_workload_identity_detail.dart';
 class AgentcoreAgentRuntime extends pulumi.CustomResource {
   /// ARN of the Agent Runtime.
   late final pulumi.Output<String> agentRuntimeArn;
+
   /// Artifact configuration for the agent runtime, either a container image or code stored in Amazon S3. See `agentRuntimeArtifact` below.
-  late final pulumi.Output<AgentcoreAgentRuntimeAgentRuntimeArtifact> agentRuntimeArtifact;
+  late final pulumi.Output<AgentcoreAgentRuntimeAgentRuntimeArtifact>
+  agentRuntimeArtifact;
+
   /// Unique identifier of the Agent Runtime.
   late final pulumi.Output<String> agentRuntimeId;
+
   /// Name of the agent runtime.
   late final pulumi.Output<String> agentRuntimeName;
+
   /// Version of the Agent Runtime.
   late final pulumi.Output<String> agentRuntimeVersion;
+
   /// Authorization configuration for authenticating incoming requests. See `authorizerConfiguration` below.
-  late final pulumi.Output<AgentcoreAgentRuntimeAuthorizerConfiguration?> authorizerConfiguration;
+  late final pulumi.Output<AgentcoreAgentRuntimeAuthorizerConfiguration?>
+  authorizerConfiguration;
+
   /// Description of the agent runtime.
   late final pulumi.Output<String?> description;
+
   /// Map of environment variables to pass to the container.
   late final pulumi.Output<Map<String, String>?> environmentVariables;
+
   /// List of filesystems to mount into the agent runtime. Up to 5 entries are supported. Each entry is one of session storage, Amazon S3 Files access point, or Amazon EFS access point. See `filesystemConfiguration` below.
-  late final pulumi.Output<List<AgentcoreAgentRuntimeFilesystemConfiguration>?> filesystemConfigurations;
+  late final pulumi.Output<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>
+  filesystemConfigurations;
+
   /// Runtime session and resource lifecycle configuration for the agent runtime. See `lifecycleConfiguration` below.
-  late final pulumi.Output<List<AgentcoreAgentRuntimeLifecycleConfiguration>> lifecycleConfigurations;
+  late final pulumi.Output<List<AgentcoreAgentRuntimeLifecycleConfiguration>>
+  lifecycleConfigurations;
+
   /// Network configuration for the agent runtime. See `networkConfiguration` below.
-  late final pulumi.Output<AgentcoreAgentRuntimeNetworkConfiguration> networkConfiguration;
+  late final pulumi.Output<AgentcoreAgentRuntimeNetworkConfiguration>
+  networkConfiguration;
+
   /// Platform version that controls how the agent runtime starts your agent. Valid values: `V1`, `V2`. When omitted, a new agent runtime uses `V1` and an existing agent runtime keeps its current platform version. `V2` restores each instance from a prepared snapshot, which keeps cold starts consistent regardless of image size. On `V2`, creates and updates take minutes rather than seconds, `environmentVariables` has a smaller total size limit, and availability is limited to a subset of Regions. See [Platform versions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-platform-versions) for details.
   late final pulumi.Output<String> platformVersion;
+
   /// Protocol configuration for the agent runtime. See `protocolConfiguration` below.
-  late final pulumi.Output<AgentcoreAgentRuntimeProtocolConfiguration?> protocolConfiguration;
+  late final pulumi.Output<AgentcoreAgentRuntimeProtocolConfiguration?>
+  protocolConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration for HTTP request headers that will be passed through to the runtime. See `requestHeaderConfiguration` below.
-  late final pulumi.Output<AgentcoreAgentRuntimeRequestHeaderConfiguration?> requestHeaderConfiguration;
+  late final pulumi.Output<AgentcoreAgentRuntimeRequestHeaderConfiguration?>
+  requestHeaderConfiguration;
+
   /// ARN of the IAM role that the agent runtime assumes to access AWS services.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreAgentRuntimeTimeouts?> timeouts;
+
   /// Workload identity details for the agent runtime. See `workloadIdentityDetails` below.
-  late final pulumi.Output<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>> workloadIdentityDetails;
+  late final pulumi.Output<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>
+  workloadIdentityDetails;
 
   /// Creates a new [AgentcoreAgentRuntime].
   /// [name] The Pulumi resource name.
@@ -1333,31 +1360,120 @@ class AgentcoreAgentRuntime extends pulumi.CustomResource {
     AgentcoreAgentRuntimeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreAgentRuntime:AgentcoreAgentRuntime',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentcoreAgentRuntime:AgentcoreAgentRuntime',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     agentRuntimeArn = registerOutput<String>('agentRuntimeArn');
-    agentRuntimeArtifact = registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>('agentRuntimeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentRuntimeArtifact =
+        registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>(
+          'agentRuntimeArtifact',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap,
+          ),
+        );
     agentRuntimeId = registerOutput<String>('agentRuntimeId');
     agentRuntimeName = registerOutput<String>('agentRuntimeName');
     agentRuntimeVersion = registerOutput<String>('agentRuntimeVersion');
-    authorizerConfiguration = registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    filesystemConfigurations = registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>('filesystemConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeFilesystemConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeFilesystemConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    lifecycleConfigurations = registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>('lifecycleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeLifecycleConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeLifecycleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    filesystemConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>(
+          'filesystemConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeFilesystemConfiguration.fromMap,
+            ),
+          ),
+        );
+    lifecycleConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>(
+          'lifecycleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeLifecycleConfiguration.fromMap,
+            ),
+          ),
+        );
+    networkConfiguration =
+        registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeNetworkConfiguration.fromMap,
+          ),
+        );
     platformVersion = registerOutput<String>('platformVersion');
-    protocolConfiguration = registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocolConfiguration =
+        registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeProtocolConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    requestHeaderConfiguration = registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>('requestHeaderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestHeaderConfiguration =
+        registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>(
+          'requestHeaderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap,
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreAgentRuntimeTimeouts.fromMap,
+      ),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [AgentcoreAgentRuntime] resource's state with the given [name] and [id].
@@ -1379,31 +1495,120 @@ class AgentcoreAgentRuntime extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreAgentRuntime:AgentcoreAgentRuntime',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcoreAgentRuntime:AgentcoreAgentRuntime',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentRuntimeArn = registerOutput<String>('agentRuntimeArn');
-    agentRuntimeArtifact = registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>('agentRuntimeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentRuntimeArtifact =
+        registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>(
+          'agentRuntimeArtifact',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap,
+          ),
+        );
     agentRuntimeId = registerOutput<String>('agentRuntimeId');
     agentRuntimeName = registerOutput<String>('agentRuntimeName');
     agentRuntimeVersion = registerOutput<String>('agentRuntimeVersion');
-    authorizerConfiguration = registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    filesystemConfigurations = registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>('filesystemConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeFilesystemConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeFilesystemConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    lifecycleConfigurations = registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>('lifecycleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeLifecycleConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeLifecycleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    filesystemConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>(
+          'filesystemConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeFilesystemConfiguration.fromMap,
+            ),
+          ),
+        );
+    lifecycleConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>(
+          'lifecycleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeLifecycleConfiguration.fromMap,
+            ),
+          ),
+        );
+    networkConfiguration =
+        registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeNetworkConfiguration.fromMap,
+          ),
+        );
     platformVersion = registerOutput<String>('platformVersion');
-    protocolConfiguration = registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocolConfiguration =
+        registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeProtocolConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    requestHeaderConfiguration = registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>('requestHeaderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestHeaderConfiguration =
+        registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>(
+          'requestHeaderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap,
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreAgentRuntimeTimeouts.fromMap,
+      ),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AgentcoreAgentRuntime] resource.
@@ -1416,24 +1621,113 @@ class AgentcoreAgentRuntime extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     agentRuntimeArn = registerOutput<String>('agentRuntimeArn');
-    agentRuntimeArtifact = registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>('agentRuntimeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentRuntimeArtifact =
+        registerOutput<AgentcoreAgentRuntimeAgentRuntimeArtifact>(
+          'agentRuntimeArtifact',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAgentRuntimeArtifact.fromMap,
+          ),
+        );
     agentRuntimeId = registerOutput<String>('agentRuntimeId');
     agentRuntimeName = registerOutput<String>('agentRuntimeName');
     agentRuntimeVersion = registerOutput<String>('agentRuntimeVersion');
-    authorizerConfiguration = registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreAgentRuntimeAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeAuthorizerConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    filesystemConfigurations = registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>('filesystemConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeFilesystemConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeFilesystemConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    lifecycleConfigurations = registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>('lifecycleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeLifecycleConfiguration>(guardedValue, (value) => AgentcoreAgentRuntimeLifecycleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    filesystemConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeFilesystemConfiguration>?>(
+          'filesystemConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeFilesystemConfiguration.fromMap,
+            ),
+          ),
+        );
+    lifecycleConfigurations =
+        registerOutput<List<AgentcoreAgentRuntimeLifecycleConfiguration>>(
+          'lifecycleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeLifecycleConfiguration.fromMap,
+            ),
+          ),
+        );
+    networkConfiguration =
+        registerOutput<AgentcoreAgentRuntimeNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeNetworkConfiguration.fromMap,
+          ),
+        );
     platformVersion = registerOutput<String>('platformVersion');
-    protocolConfiguration = registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocolConfiguration =
+        registerOutput<AgentcoreAgentRuntimeProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeProtocolConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    requestHeaderConfiguration = registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>('requestHeaderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestHeaderConfiguration =
+        registerOutput<AgentcoreAgentRuntimeRequestHeaderConfiguration?>(
+          'requestHeaderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap,
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreAgentRuntimeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreAgentRuntimeWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreAgentRuntimeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreAgentRuntimeTimeouts.fromMap,
+      ),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreAgentRuntimeWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreAgentRuntimeWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 }

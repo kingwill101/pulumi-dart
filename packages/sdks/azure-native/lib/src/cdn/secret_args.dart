@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Secret.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_secret_args_doc}
-class SecretArgs {
+class const SecretArgs({
   /// object which contains secret parameters
-  final pulumi.Input<dynamic>? parameters;
+  final pulumi.Input<dynamic>? parameters,
+
   /// Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Secret under the profile.
-  final pulumi.Input<String?>? secretName;
-
-  /// Creates a new [SecretArgs].
-  /// [parameters] object which contains secret parameters
-  /// [profileName] Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [secretName] Name of the Secret under the profile.
-  const SecretArgs({
-    this.parameters,
-    required this.profileName,
-    required this.resourceGroupName,
-    this.secretName,
-  });
-
+  final pulumi.Input<String?>? secretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
@@ -37,12 +28,21 @@ class SecretArgs {
     };
   }
 
-  factory SecretArgs.fromMap(Map<String, dynamic> map) {
-    return SecretArgs(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretName: (() { final guardedValue = map['secretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeOptionalInput(
+        map['secretName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

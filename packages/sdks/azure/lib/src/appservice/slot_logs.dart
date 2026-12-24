@@ -1,46 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slot_logs_application_logs.dart';
 import 'slot_logs_http_logs.dart';
 
-class SlotLogs {
+class const SlotLogs({
   /// An `applicationLogs` block as defined below.
-  final pulumi.Input<SlotLogsApplicationLogs?>? applicationLogs;
+  final pulumi.Input<SlotLogsApplicationLogs?>? applicationLogs,
+
   /// Should `Detailed error messages` be enabled on this App Service slot? Defaults to `false`.
-  final pulumi.Input<bool?>? detailedErrorMessagesEnabled;
+  final pulumi.Input<bool?>? detailedErrorMessagesEnabled,
+
   /// Should `Failed request tracing` be enabled on this App Service slot? Defaults to `false`.
-  final pulumi.Input<bool?>? failedRequestTracingEnabled;
+  final pulumi.Input<bool?>? failedRequestTracingEnabled,
+
   /// An `httpLogs` block as defined below.
-  final pulumi.Input<SlotLogsHttpLogs?>? httpLogs;
-
-  /// Creates a new [SlotLogs].
-  /// [applicationLogs] An `applicationLogs` block as defined below.
-  /// [detailedErrorMessagesEnabled] Should `Detailed error messages` be enabled on this App Service slot? Defaults to `false`.
-  /// [failedRequestTracingEnabled] Should `Failed request tracing` be enabled on this App Service slot? Defaults to `false`.
-  /// [httpLogs] An `httpLogs` block as defined below.
-  const SlotLogs({
-    this.applicationLogs,
-    this.detailedErrorMessagesEnabled,
-    this.failedRequestTracingEnabled,
-    this.httpLogs,
-  });
-
+  final pulumi.Input<SlotLogsHttpLogs?>? httpLogs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'applicationLogs': ?pulumi.Input.mapOptionalInputValue<SlotLogsApplicationLogs, Map<String, dynamic>>(applicationLogs, (value) => value.toMap()),
+      'applicationLogs':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotLogsApplicationLogs,
+            Map<String, dynamic>
+          >(applicationLogs, (value) => value.toMap()),
       'detailedErrorMessagesEnabled': ?detailedErrorMessagesEnabled,
       'failedRequestTracingEnabled': ?failedRequestTracingEnabled,
-      'httpLogs': ?pulumi.Input.mapOptionalInputValue<SlotLogsHttpLogs, Map<String, dynamic>>(httpLogs, (value) => value.toMap()),
+      'httpLogs':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotLogsHttpLogs,
+            Map<String, dynamic>
+          >(httpLogs, (value) => value.toMap()),
     };
   }
 
-  factory SlotLogs.fromMap(Map<String, dynamic> map) {
-    return SlotLogs(
-      applicationLogs: (() { final guardedValue = map['applicationLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotLogsApplicationLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      detailedErrorMessagesEnabled: (() { final guardedValue = map['detailedErrorMessagesEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      failedRequestTracingEnabled: (() { final guardedValue = map['failedRequestTracingEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      httpLogs: (() { final guardedValue = map['httpLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotLogsHttpLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationLogs: pulumi.decodeOptionalObjectInput(
+        map['applicationLogs'],
+        SlotLogsApplicationLogs.fromMap,
+      ),
+      detailedErrorMessagesEnabled: pulumi.decodeOptionalInput(
+        map['detailedErrorMessagesEnabled'],
+        pulumi.decodeBool,
+      ),
+      failedRequestTracingEnabled: pulumi.decodeOptionalInput(
+        map['failedRequestTracingEnabled'],
+        pulumi.decodeBool,
+      ),
+      httpLogs: pulumi.decodeOptionalObjectInput(
+        map['httpLogs'],
+        SlotLogsHttpLogs.fromMap,
+      ),
     );
   }
 }

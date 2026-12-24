@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference {
+class const RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference({
   /// Set of Managed Prefix IP ARN(s)
-  final pulumi.Input<String> referenceArn;
-
-  /// Creates a new [RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference].
-  /// [referenceArn] Set of Managed Prefix IP ARN(s)
-  const RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference({
-    required this.referenceArn,
-  });
-
+  required final pulumi.Input<String> referenceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceArn': referenceArn,
-    };
+    return <String, dynamic>{'referenceArn': referenceArn};
   }
 
-  factory RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference(
-      referenceArn: pulumi.Input.fromValue(map['referenceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceArn: pulumi.decodeInput(
+        map['referenceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

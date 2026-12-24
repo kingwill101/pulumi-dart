@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines configuration for DRM systems in use.
-class DrmSystemsResponse {
+class const DrmSystemsResponse({
   /// Clearkey configuration.
-  final pulumi.Input<Map<String, dynamic>> clearkey;
+  required final pulumi.Input<Map<String, dynamic>> clearkey,
+
   /// Fairplay configuration.
-  final pulumi.Input<Map<String, dynamic>> fairplay;
+  required final pulumi.Input<Map<String, dynamic>> fairplay,
+
   /// Playready configuration.
-  final pulumi.Input<Map<String, dynamic>> playready;
+  required final pulumi.Input<Map<String, dynamic>> playready,
+
   /// Widevine configuration.
-  final pulumi.Input<Map<String, dynamic>> widevine;
-
-  /// Creates a new [DrmSystemsResponse].
-  /// [clearkey] Clearkey configuration.
-  /// [fairplay] Fairplay configuration.
-  /// [playready] Playready configuration.
-  /// [widevine] Widevine configuration.
-  const DrmSystemsResponse({
-    required this.clearkey,
-    required this.fairplay,
-    required this.playready,
-    required this.widevine,
-  });
-
+  required final pulumi.Input<Map<String, dynamic>> widevine,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clearkey': clearkey,
@@ -34,12 +25,24 @@ class DrmSystemsResponse {
     };
   }
 
-  factory DrmSystemsResponse.fromMap(Map<String, dynamic> map) {
-    return DrmSystemsResponse(
-      clearkey: pulumi.Input.fromValue((map['clearkey']! as Map).cast<String, dynamic>()),
-      fairplay: pulumi.Input.fromValue((map['fairplay']! as Map).cast<String, dynamic>()),
-      playready: pulumi.Input.fromValue((map['playready']! as Map).cast<String, dynamic>()),
-      widevine: pulumi.Input.fromValue((map['widevine']! as Map).cast<String, dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clearkey: pulumi.decodeInput(
+        map['clearkey'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      fairplay: pulumi.decodeInput(
+        map['fairplay'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      playready: pulumi.decodeInput(
+        map['playready'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      widevine: pulumi.decodeInput(
+        map['widevine'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

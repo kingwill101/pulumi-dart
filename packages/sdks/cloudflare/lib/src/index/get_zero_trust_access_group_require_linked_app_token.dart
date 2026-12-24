@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessGroupRequireLinkedAppToken {
+class const GetZeroTrustAccessGroupRequireLinkedAppToken({
   /// The ID of an Access OIDC SaaS application
-  final pulumi.Input<String> appUid;
-
-  /// Creates a new [GetZeroTrustAccessGroupRequireLinkedAppToken].
-  /// [appUid] The ID of an Access OIDC SaaS application
-  const GetZeroTrustAccessGroupRequireLinkedAppToken({
-    required this.appUid,
-  });
-
+  required final pulumi.Input<String> appUid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appUid': appUid,
-    };
+    return <String, dynamic>{'appUid': appUid};
   }
 
-  factory GetZeroTrustAccessGroupRequireLinkedAppToken.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessGroupRequireLinkedAppToken(
-      appUid: pulumi.Input.fromValue(map['appUid'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(appUid: pulumi.decodeInput(map['appUid'], pulumi.decodeString));
   }
 }

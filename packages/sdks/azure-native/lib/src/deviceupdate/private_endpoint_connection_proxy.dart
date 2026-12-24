@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection_proxy_args.dart';
 import 'remote_private_endpoint_response.dart';
 import 'system_data_response.dart';
@@ -278,18 +279,26 @@ import 'system_data_response.dart';
 class PrivateEndpointConnectionProxy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// ETag from NRP.
   late final pulumi.Output<String> eTag;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the private endpoint connection proxy resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Remote private endpoint details.
-  late final pulumi.Output<RemotePrivateEndpointResponse?> remotePrivateEndpoint;
+  late final pulumi.Output<RemotePrivateEndpointResponse?>
+  remotePrivateEndpoint;
+
   /// Operation status.
   late final pulumi.Output<String?> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -302,18 +311,28 @@ class PrivateEndpointConnectionProxy extends pulumi.CustomResource {
     PrivateEndpointConnectionProxyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:deviceupdate:PrivateEndpointConnectionProxy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:deviceupdate:PrivateEndpointConnectionProxy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String>('eTag');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    remotePrivateEndpoint = registerOutput<RemotePrivateEndpointResponse?>('remotePrivateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RemotePrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remotePrivateEndpoint = registerOutput<RemotePrivateEndpointResponse?>(
+      'remotePrivateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RemotePrivateEndpointResponse.fromMap,
+      ),
+    );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -328,11 +347,21 @@ class PrivateEndpointConnectionProxy extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String>('eTag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    remotePrivateEndpoint = registerOutput<RemotePrivateEndpointResponse?>('remotePrivateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RemotePrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remotePrivateEndpoint = registerOutput<RemotePrivateEndpointResponse?>(
+      'remotePrivateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RemotePrivateEndpointResponse.fromMap,
+      ),
+    );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

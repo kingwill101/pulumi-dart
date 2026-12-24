@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The fact name of the policy (e.g. LabVmCount, LabVmSize, MaxVmsAllowedPerLab, etc.
-enum PolicyFactName implements pulumi.PulumiEnum<String> {
+enum PolicyFactName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   userOwnedLabVmCount("UserOwnedLabVmCount"),
   userOwnedLabPremiumVmCount("UserOwnedLabPremiumVmCount"),
   labVmCount("LabVmCount"),
@@ -13,16 +14,17 @@ enum PolicyFactName implements pulumi.PulumiEnum<String> {
   environmentTemplate("EnvironmentTemplate"),
   scheduleEditPermission("ScheduleEditPermission");
 
-  const PolicyFactName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyFactName fromValue(String value) {
-    for (final item in PolicyFactName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyFactName value: $value');
-  }
+  static PolicyFactName fromValue(String value) => switch (value) {
+    "UserOwnedLabVmCount" => .userOwnedLabVmCount,
+    "UserOwnedLabPremiumVmCount" => .userOwnedLabPremiumVmCount,
+    "LabVmCount" => .labVmCount,
+    "LabPremiumVmCount" => .labPremiumVmCount,
+    "LabVmSize" => .labVmSize,
+    "GalleryImage" => .galleryImage,
+    "UserOwnedLabVmCountInSubnet" => .userOwnedLabVmCountInSubnet,
+    "LabTargetCost" => .labTargetCost,
+    "EnvironmentTemplate" => .environmentTemplate,
+    "ScheduleEditPermission" => .scheduleEditPermission,
+    _ => throw ArgumentError('Unknown PolicyFactName value: $value'),
+  };
 }

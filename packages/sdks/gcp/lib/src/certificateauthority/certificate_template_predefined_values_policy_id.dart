@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateTemplatePredefinedValuesPolicyId {
+class const CertificateTemplatePredefinedValuesPolicyId({
   /// Required. The parts of an OID path. The most significant parts of the path come first.
-  final pulumi.Input<List<int>> objectIdPaths;
-
-  /// Creates a new [CertificateTemplatePredefinedValuesPolicyId].
-  /// [objectIdPaths] Required. The parts of an OID path. The most significant parts of the path come first.
-  const CertificateTemplatePredefinedValuesPolicyId({
-    required this.objectIdPaths,
-  });
-
+  required final pulumi.Input<List<int>> objectIdPaths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectIdPaths': objectIdPaths,
-    };
+    return <String, dynamic>{'objectIdPaths': objectIdPaths};
   }
 
-  factory CertificateTemplatePredefinedValuesPolicyId.fromMap(Map<String, dynamic> map) {
-    return CertificateTemplatePredefinedValuesPolicyId(
-      objectIdPaths: pulumi.Input.fromValue((map['objectIdPaths'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectIdPaths: pulumi.decodeInput(
+        map['objectIdPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

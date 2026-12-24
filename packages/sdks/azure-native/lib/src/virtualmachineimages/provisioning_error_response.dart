@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the error happened when create or update an image template
-class ProvisioningErrorResponse {
+class const ProvisioningErrorResponse({
   /// Verbose error message about the provisioning failure
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Error code of the provisioning failure
-  final pulumi.Input<String?>? provisioningErrorCode;
-
-  /// Creates a new [ProvisioningErrorResponse].
-  /// [message] Verbose error message about the provisioning failure
-  /// [provisioningErrorCode] Error code of the provisioning failure
-  const ProvisioningErrorResponse({
-    this.message,
-    this.provisioningErrorCode,
-  });
-
+  final pulumi.Input<String?>? provisioningErrorCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'message': ?message,
@@ -24,10 +17,13 @@ class ProvisioningErrorResponse {
     };
   }
 
-  factory ProvisioningErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ProvisioningErrorResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningErrorCode: (() { final guardedValue = map['provisioningErrorCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      provisioningErrorCode: pulumi.decodeOptionalInput(
+        map['provisioningErrorCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

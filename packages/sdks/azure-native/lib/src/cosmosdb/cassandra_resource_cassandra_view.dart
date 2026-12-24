@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cassandra_resource_cassandra_view_args.dart';
 import 'cassandra_view_get_properties_response_options.dart';
 import 'cassandra_view_get_properties_response_resource.dart';
@@ -210,16 +211,22 @@ import 'managed_service_identity_response.dart';
 class CassandraResourceCassandraView extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Identity for the resource.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The location of the resource group to which the resource belongs.
   late final pulumi.Output<String?> location;
+
   /// The name of the ARM resource.
   late final pulumi.Output<String> name;
   late final pulumi.Output<CassandraViewGetPropertiesResponseOptions?> options;
-  late final pulumi.Output<CassandraViewGetPropertiesResponseResource?> resource;
+  late final pulumi.Output<CassandraViewGetPropertiesResponseResource?>
+  resource;
+
   /// Tags are a list of key-value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. For example, the default experience for a template type is set with "defaultExperience": "Cassandra". Current "defaultExperience" values also include "Table", "Graph", "DocumentDB", and "MongoDB".
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of Azure resource.
   late final pulumi.Output<String> type;
 
@@ -232,18 +239,42 @@ class CassandraResourceCassandraView extends pulumi.CustomResource {
     CassandraResourceCassandraViewArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:CassandraResourceCassandraView',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cosmosdb:CassandraResourceCassandraView',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    this.options = registerOutput<CassandraViewGetPropertiesResponseOptions?>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CassandraViewGetPropertiesResponseOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resource = registerOutput<CassandraViewGetPropertiesResponseResource?>('resource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CassandraViewGetPropertiesResponseResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    this.options = registerOutput<CassandraViewGetPropertiesResponseOptions?>(
+      'options',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CassandraViewGetPropertiesResponseOptions.fromMap,
+      ),
+    );
+    resource = registerOutput<CassandraViewGetPropertiesResponseResource?>(
+      'resource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CassandraViewGetPropertiesResponseResource.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -257,12 +288,36 @@ class CassandraResourceCassandraView extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    this.options = registerOutput<CassandraViewGetPropertiesResponseOptions?>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CassandraViewGetPropertiesResponseOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resource = registerOutput<CassandraViewGetPropertiesResponseResource?>('resource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CassandraViewGetPropertiesResponseResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    options = registerOutput<CassandraViewGetPropertiesResponseOptions?>(
+      'options',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CassandraViewGetPropertiesResponseOptions.fromMap,
+      ),
+    );
+    resource = registerOutput<CassandraViewGetPropertiesResponseResource?>(
+      'resource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CassandraViewGetPropertiesResponseResource.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

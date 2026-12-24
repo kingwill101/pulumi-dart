@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// the operator that is used to compare the metric data and the threshold.
-enum ComparisonOperationType implements pulumi.PulumiEnum<String> {
+enum ComparisonOperationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEquals("Equals"),
   valueNotEquals("NotEquals"),
   valueGreaterThan("GreaterThan"),
@@ -9,16 +10,13 @@ enum ComparisonOperationType implements pulumi.PulumiEnum<String> {
   valueLessThan("LessThan"),
   valueLessThanOrEqual("LessThanOrEqual");
 
-  const ComparisonOperationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ComparisonOperationType fromValue(String value) {
-    for (final item in ComparisonOperationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ComparisonOperationType value: $value');
-  }
+  static ComparisonOperationType fromValue(String value) => switch (value) {
+    "Equals" => .valueEquals,
+    "NotEquals" => .valueNotEquals,
+    "GreaterThan" => .valueGreaterThan,
+    "GreaterThanOrEqual" => .valueGreaterThanOrEqual,
+    "LessThan" => .valueLessThan,
+    "LessThanOrEqual" => .valueLessThanOrEqual,
+    _ => throw ArgumentError('Unknown ComparisonOperationType value: $value'),
+  };
 }

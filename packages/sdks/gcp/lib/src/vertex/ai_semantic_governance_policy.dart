@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_semantic_governance_policy_agent_response_customization.dart';
 import 'ai_semantic_governance_policy_args.dart';
 import 'ai_semantic_governance_policy_mcp_tools.dart';
@@ -371,15 +372,22 @@ import 'ai_semantic_governance_policy_state.dart';
 class AiSemanticGovernancePolicy extends pulumi.CustomResource {
   /// The name of the agent in Agent Registry that is affected by this policy.
   late final pulumi.Output<String> agent;
+
   /// Represents the principal of the agent, used by the Policy Decision Point (PDP) for governance checks.
   /// For more information, see https://docs.cloud.google.com/agent-builder/agent-engine/agent-identity.
   /// Format: `principal://TRUST_DOMAIN/NAMESPACE/AGENT_NAME`
   late final pulumi.Output<String> agentIdentity;
+
   /// Settings for customizing the agent's response to end users when this policy is evaluated.
   /// Structure is documented below.
-  late final pulumi.Output<AiSemanticGovernancePolicyAgentResponseCustomization?> agentResponseCustomization;
+  late final pulumi.Output<
+    AiSemanticGovernancePolicyAgentResponseCustomization?
+  >
+  agentResponseCustomization;
+
   /// The time the SemanticGovernancePolicy was created, in RFC3339 UTC "Zulu" format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -387,28 +395,38 @@ class AiSemanticGovernancePolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the SemanticGovernancePolicy.
   late final pulumi.Output<String?> description;
+
   /// The user-defined name of the SemanticGovernancePolicy.
   late final pulumi.Output<String?> displayName;
+
   /// Used to perform consistent read-modify-write transactions.
   late final pulumi.Output<String> etag;
+
   /// The McpTools that are affected by this policy.
   /// Structure is documented below.
   late final pulumi.Output<AiSemanticGovernancePolicyMcpTools?> mcpTools;
+
   /// The resource name of the SemanticGovernancePolicy, in the form
   /// 'projects/{project}/locations/{location}/semanticGovernancePolicies/{semantic_governance_policy}'.
   late final pulumi.Output<String> name;
+
   /// The natural language constraint of the SemanticGovernancePolicy.
   late final pulumi.Output<String> naturalLanguageConstraint;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the SemanticGovernancePolicy, e.g. 'us-central1'.
   late final pulumi.Output<String?> region;
+
   /// The ID of the SemanticGovernancePolicy, which will become the final component of the resource name.
   /// This value may be up to 63 characters, and valid characters are [a-z0-9-]. The first character cannot be a number or hyphen. The last character must be a letter or a number.
   late final pulumi.Output<String> semanticGovernancePolicyId;
+
   /// The time the SemanticGovernancePolicy was last updated, in RFC3339 UTC "Zulu" format.
   late final pulumi.Output<String> updateTime;
 
@@ -421,25 +439,42 @@ class AiSemanticGovernancePolicy extends pulumi.CustomResource {
     AiSemanticGovernancePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiSemanticGovernancePolicy:AiSemanticGovernancePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiSemanticGovernancePolicy:AiSemanticGovernancePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     agent = registerOutput<String>('agent');
     agentIdentity = registerOutput<String>('agentIdentity');
-    agentResponseCustomization = registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>('agentResponseCustomization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyAgentResponseCustomization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentResponseCustomization =
+        registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>(
+          'agentResponseCustomization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSemanticGovernancePolicyAgentResponseCustomization.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>('mcpTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyMcpTools.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>(
+      'mcpTools',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiSemanticGovernancePolicyMcpTools.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    naturalLanguageConstraint = registerOutput<String>('naturalLanguageConstraint');
+    naturalLanguageConstraint = registerOutput<String>(
+      'naturalLanguageConstraint',
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    semanticGovernancePolicyId = registerOutput<String>('semanticGovernancePolicyId');
+    semanticGovernancePolicyId = registerOutput<String>(
+      'semanticGovernancePolicyId',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -462,25 +497,42 @@ class AiSemanticGovernancePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiSemanticGovernancePolicy:AiSemanticGovernancePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiSemanticGovernancePolicy:AiSemanticGovernancePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agent = registerOutput<String>('agent');
     agentIdentity = registerOutput<String>('agentIdentity');
-    agentResponseCustomization = registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>('agentResponseCustomization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyAgentResponseCustomization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentResponseCustomization =
+        registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>(
+          'agentResponseCustomization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSemanticGovernancePolicyAgentResponseCustomization.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>('mcpTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyMcpTools.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>(
+      'mcpTools',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiSemanticGovernancePolicyMcpTools.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    naturalLanguageConstraint = registerOutput<String>('naturalLanguageConstraint');
+    naturalLanguageConstraint = registerOutput<String>(
+      'naturalLanguageConstraint',
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    semanticGovernancePolicyId = registerOutput<String>('semanticGovernancePolicyId');
+    semanticGovernancePolicyId = registerOutput<String>(
+      'semanticGovernancePolicyId',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -495,18 +547,35 @@ class AiSemanticGovernancePolicy extends pulumi.CustomResource {
       ) {
     agent = registerOutput<String>('agent');
     agentIdentity = registerOutput<String>('agentIdentity');
-    agentResponseCustomization = registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>('agentResponseCustomization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyAgentResponseCustomization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentResponseCustomization =
+        registerOutput<AiSemanticGovernancePolicyAgentResponseCustomization?>(
+          'agentResponseCustomization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSemanticGovernancePolicyAgentResponseCustomization.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>('mcpTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSemanticGovernancePolicyMcpTools.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    naturalLanguageConstraint = registerOutput<String>('naturalLanguageConstraint');
+    mcpTools = registerOutput<AiSemanticGovernancePolicyMcpTools?>(
+      'mcpTools',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiSemanticGovernancePolicyMcpTools.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    naturalLanguageConstraint = registerOutput<String>(
+      'naturalLanguageConstraint',
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    semanticGovernancePolicyId = registerOutput<String>('semanticGovernancePolicyId');
+    semanticGovernancePolicyId = registerOutput<String>(
+      'semanticGovernancePolicyId',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

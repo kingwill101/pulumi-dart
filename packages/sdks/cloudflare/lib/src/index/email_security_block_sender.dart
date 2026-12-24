@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_block_sender_args.dart';
 import 'email_security_block_sender_state.dart';
 
@@ -159,15 +160,20 @@ class EmailSecurityBlockSender extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String?> comments;
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration.
   late final pulumi.Output<String?> expiresAt;
+
   /// Whether `pattern` is a regular expression instead of a literal value.
   late final pulumi.Output<bool> isRegex;
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
   late final pulumi.Output<String> lastModified;
   late final pulumi.Output<String> modifiedAt;
+
   /// The pattern value to match. The format depends on `patternType`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
   late final pulumi.Output<String> pattern;
+
   /// Type of pattern matching.
   /// - EMAIL: matches a full email address (e.g. `user@example.com`)
   /// - DOMAIN: matches a domain name (e.g. `example.com`)
@@ -185,11 +191,11 @@ class EmailSecurityBlockSender extends pulumi.CustomResource {
     EmailSecurityBlockSenderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityBlockSender:EmailSecurityBlockSender',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSecurityBlockSender:EmailSecurityBlockSender',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');
@@ -220,11 +226,11 @@ class EmailSecurityBlockSender extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityBlockSender:EmailSecurityBlockSender',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSecurityBlockSender:EmailSecurityBlockSender',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');

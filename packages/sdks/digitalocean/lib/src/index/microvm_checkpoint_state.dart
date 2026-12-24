@@ -1,64 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'microvm_checkpoint_size.dart';
 import 'microvm_checkpoint_source.dart';
 
 /// Input properties used for looking up and filtering MicrovmCheckpoint resources.
-class MicrovmCheckpointState {
+class const MicrovmCheckpointState({
   /// The date and time the checkpoint was created.
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// The size of the persisted disk image in bytes.
-  final pulumi.Input<int?>? diskBytes;
+  final pulumi.Input<int?>? diskBytes,
+
   /// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
-  final pulumi.Input<String?>? failureReason;
+  final pulumi.Input<String?>? failureReason,
+
   /// The size of the persisted memory image in bytes.
-  final pulumi.Input<int?>? memoryBytes;
+  final pulumi.Input<int?>? memoryBytes,
+
   /// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-  final pulumi.Input<String?>? microvmId;
+  final pulumi.Input<String?>? microvmId,
+
   /// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
-  final pulumi.Input<String?>? microvmName;
+  final pulumi.Input<String?>? microvmName,
+
   /// A name for the checkpoint. Changing this forces a new checkpoint.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
-  final pulumi.Input<String?>? ociRef;
+  final pulumi.Input<String?>? ociRef,
+
   /// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
-  final pulumi.Input<List<MicrovmCheckpointSize>?>? sizes;
+  final pulumi.Input<List<MicrovmCheckpointSize>?>? sizes,
+
   /// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
-  final pulumi.Input<MicrovmCheckpointSource?>? source;
+  final pulumi.Input<MicrovmCheckpointSource?>? source,
+
   /// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [MicrovmCheckpointState].
-  /// [createdAt] The date and time the checkpoint was created.
-  /// [diskBytes] The size of the persisted disk image in bytes.
-  /// [failureReason] Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
-  /// [memoryBytes] The size of the persisted memory image in bytes.
-  /// [microvmId] The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-  /// [microvmName] The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
-  /// [name] A name for the checkpoint. Changing this forces a new checkpoint.
-  /// [ociRef] The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
-  /// [region] The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
-  /// [sizes] The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
-  /// [source] The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
-  /// [status] The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
-  const MicrovmCheckpointState({
-    this.createdAt,
-    this.diskBytes,
-    this.failureReason,
-    this.memoryBytes,
-    this.microvmId,
-    this.microvmName,
-    this.name,
-    this.ociRef,
-    this.region,
-    this.sizes,
-    this.source,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -70,26 +54,63 @@ class MicrovmCheckpointState {
       'name': ?name,
       'ociRef': ?ociRef,
       'region': ?region,
-      'sizes': ?pulumi.Input.mapOptionalInputValue<List<MicrovmCheckpointSize>, List<Map<String, dynamic>>>(sizes, (value) => pulumi.Input.encodeList<MicrovmCheckpointSize, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'source': ?pulumi.Input.mapOptionalInputValue<MicrovmCheckpointSource, Map<String, dynamic>>(source, (value) => value.toMap()),
+      'sizes':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MicrovmCheckpointSize>,
+            List<Map<String, dynamic>>
+          >(
+            sizes,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MicrovmCheckpointSize,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'source':
+          ?pulumi.Input.mapOptionalInputValue<
+            MicrovmCheckpointSource,
+            Map<String, dynamic>
+          >(source, (value) => value.toMap()),
       'status': ?status,
     };
   }
 
-  factory MicrovmCheckpointState.fromMap(Map<String, dynamic> map) {
-    return MicrovmCheckpointState(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskBytes: (() { final guardedValue = map['diskBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      failureReason: (() { final guardedValue = map['failureReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryBytes: (() { final guardedValue = map['memoryBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      microvmId: (() { final guardedValue = map['microvmId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      microvmName: (() { final guardedValue = map['microvmName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ociRef: (() { final guardedValue = map['ociRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sizes: (() { final guardedValue = map['sizes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MicrovmCheckpointSize>(guardedValue, (value) => MicrovmCheckpointSize.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MicrovmCheckpointSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      diskBytes: pulumi.decodeOptionalInput(map['diskBytes'], pulumi.decodeInt),
+      failureReason: pulumi.decodeOptionalInput(
+        map['failureReason'],
+        pulumi.decodeString,
+      ),
+      memoryBytes: pulumi.decodeOptionalInput(
+        map['memoryBytes'],
+        pulumi.decodeInt,
+      ),
+      microvmId: pulumi.decodeOptionalInput(
+        map['microvmId'],
+        pulumi.decodeString,
+      ),
+      microvmName: pulumi.decodeOptionalInput(
+        map['microvmName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ociRef: pulumi.decodeOptionalInput(map['ociRef'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sizes: pulumi.decodeOptionalInput(
+        map['sizes'],
+        (value) =>
+            pulumi.decodeObjectList(value, MicrovmCheckpointSize.fromMap),
+      ),
+      source: pulumi.decodeOptionalObjectInput(
+        map['source'],
+        MicrovmCheckpointSource.fromMap,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

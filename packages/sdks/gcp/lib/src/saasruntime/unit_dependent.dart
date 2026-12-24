@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UnitDependent {
+class const UnitDependent({
   /// (Output)
   /// Alias for the name of the dependency.
-  final pulumi.Input<String?>? alias;
+  final pulumi.Input<String?>? alias,
+
   /// (Output)
   /// A reference to the Unit object.
-  final pulumi.Input<String?>? unit;
-
-  /// Creates a new [UnitDependent].
-  /// [alias] (Output)
-  /// [unit] (Output)
-  const UnitDependent({
-    this.alias,
-    this.unit,
-  });
-
+  final pulumi.Input<String?>? unit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alias': ?alias,
-      'unit': ?unit,
-    };
+    return <String, dynamic>{'alias': ?alias, 'unit': ?unit};
   }
 
-  factory UnitDependent.fromMap(Map<String, dynamic> map) {
-    return UnitDependent(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptionalInput(map['alias'], pulumi.decodeString),
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
     );
   }
 }

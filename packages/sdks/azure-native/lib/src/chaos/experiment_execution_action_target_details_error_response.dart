@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model that represents the Experiment action target details error model.
-class ExperimentExecutionActionTargetDetailsErrorResponse {
+class const ExperimentExecutionActionTargetDetailsErrorResponse({
   /// The error code.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// The error message
-  final pulumi.Input<String> message;
-
-  /// Creates a new [ExperimentExecutionActionTargetDetailsErrorResponse].
-  /// [code] The error code.
-  /// [message] The error message
-  const ExperimentExecutionActionTargetDetailsErrorResponse({
-    required this.code,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-      'message': message,
-    };
+    return <String, dynamic>{'code': code, 'message': message};
   }
 
-  factory ExperimentExecutionActionTargetDetailsErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ExperimentExecutionActionTargetDetailsErrorResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

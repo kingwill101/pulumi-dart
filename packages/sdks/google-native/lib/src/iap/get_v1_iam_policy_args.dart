@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getV1IamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iap_v1_get_v1_iam_policy_args_doc}
-class GetV1IamPolicyArgs {
-  final pulumi.Input<String> v1Id;
-
-  /// Creates a new [GetV1IamPolicyArgs].
-  /// [v1Id] Required.
-  const GetV1IamPolicyArgs({
-    required this.v1Id,
-  });
-
+class const GetV1IamPolicyArgs({required final pulumi.Input<String> v1Id}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'v1Id': v1Id,
-    };
+    return <String, dynamic>{'v1Id': v1Id};
   }
 
-  factory GetV1IamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetV1IamPolicyArgs(
-      v1Id: pulumi.Input.fromValue(map['v1Id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(v1Id: pulumi.decodeInput(map['v1Id'], pulumi.decodeString));
   }
 }

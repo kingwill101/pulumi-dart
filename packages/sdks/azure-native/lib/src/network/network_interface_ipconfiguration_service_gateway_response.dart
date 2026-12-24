@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_backend_address_pool_response.dart';
 import 'application_security_group_response.dart';
 import 'backend_address_pool_response.dart';
@@ -12,133 +13,242 @@ import 'subnet_response.dart';
 import 'virtual_network_tap_service_gateway_response.dart';
 
 /// IPConfiguration in a network interface.
-class NetworkInterfaceIPConfigurationServiceGatewayResponse {
+class const NetworkInterfaceIPConfigurationServiceGatewayResponse({
   /// The reference to ApplicationGatewayBackendAddressPool resource.
-  final pulumi.Input<List<ApplicationGatewayBackendAddressPoolResponse>?>? applicationGatewayBackendAddressPools;
+  final pulumi.Input<List<ApplicationGatewayBackendAddressPoolResponse>?>?
+  applicationGatewayBackendAddressPools,
+
   /// Application security groups in which the IP configuration is included.
-  final pulumi.Input<List<ApplicationSecurityGroupResponse>?>? applicationSecurityGroups;
+  final pulumi.Input<List<ApplicationSecurityGroupResponse>?>?
+  applicationSecurityGroups,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// The reference to gateway load balancer frontend IP.
-  final pulumi.Input<SubResourceResponse?>? gatewayLoadBalancer;
+  final pulumi.Input<SubResourceResponse?>? gatewayLoadBalancer,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The reference to LoadBalancerBackendAddressPool resource.
-  final pulumi.Input<List<BackendAddressPoolResponse>?>? loadBalancerBackendAddressPools;
+  final pulumi.Input<List<BackendAddressPoolResponse>?>?
+  loadBalancerBackendAddressPools,
+
   /// A list of references of LoadBalancerInboundNatRules.
-  final pulumi.Input<List<InboundNatRuleResponse>?>? loadBalancerInboundNatRules;
+  final pulumi.Input<List<InboundNatRuleResponse>?>?
+  loadBalancerInboundNatRules,
+
   /// Name of the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Whether this is a primary customer address on the network interface.
-  final pulumi.Input<bool?>? primary;
+  final pulumi.Input<bool?>? primary,
+
   /// Private IP address of the IP configuration. It can be a single IP address or a CIDR block in the format &lt;address&gt;/&lt;prefix-length&gt;.
-  final pulumi.Input<String?>? privateIPAddress;
+  final pulumi.Input<String?>? privateIPAddress,
+
   /// The private IP address prefix length. If specified and the allocation method is dynamic, the service will allocate a CIDR block instead of a single IP address.
-  final pulumi.Input<int?>? privateIPAddressPrefixLength;
+  final pulumi.Input<int?>? privateIPAddressPrefixLength,
+
   /// Whether the specific IP configuration is IPv4 or IPv6. Default is IPv4.
-  final pulumi.Input<String?>? privateIPAddressVersion;
+  final pulumi.Input<String?>? privateIPAddressVersion,
+
   /// The private IP address allocation method.
-  final pulumi.Input<String?>? privateIPAllocationMethod;
+  final pulumi.Input<String?>? privateIPAllocationMethod,
+
   /// PrivateLinkConnection properties for the network interface.
-  final pulumi.Input<NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse> privateLinkConnectionProperties;
+  required final pulumi.Input<
+    NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse
+  >
+  privateLinkConnectionProperties,
+
   /// The provisioning state of the network interface IP configuration.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Public IP address bound to the IP configuration.
-  final pulumi.Input<PublicIPAddressServiceGatewayResponse?>? publicIPAddress;
+  final pulumi.Input<PublicIPAddressServiceGatewayResponse?>? publicIPAddress,
+
   /// Subnet bound to the IP configuration.
-  final pulumi.Input<SubnetResponse?>? subnet;
+  final pulumi.Input<SubnetResponse?>? subnet,
+
   /// Resource type.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The reference to Virtual Network Taps.
-  final pulumi.Input<List<VirtualNetworkTapServiceGatewayResponse>?>? virtualNetworkTaps;
-
-  /// Creates a new [NetworkInterfaceIPConfigurationServiceGatewayResponse].
-  /// [applicationGatewayBackendAddressPools] The reference to ApplicationGatewayBackendAddressPool resource.
-  /// [applicationSecurityGroups] Application security groups in which the IP configuration is included.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [gatewayLoadBalancer] The reference to gateway load balancer frontend IP.
-  /// [id] Resource ID.
-  /// [loadBalancerBackendAddressPools] The reference to LoadBalancerBackendAddressPool resource.
-  /// [loadBalancerInboundNatRules] A list of references of LoadBalancerInboundNatRules.
-  /// [name] Name of the resource.
-  /// [primary] Whether this is a primary customer address on the network interface.
-  /// [privateIPAddress] Private IP address of the IP configuration. It can be a single IP address or a CIDR block in the format &lt;address&gt;/&lt;prefix-length&gt;.
-  /// [privateIPAddressPrefixLength] The private IP address prefix length. If specified and the allocation method is dynamic, the service will allocate a CIDR block instead of a single IP address.
-  /// [privateIPAddressVersion] Whether the specific IP configuration is IPv4 or IPv6. Default is IPv4.
-  /// [privateIPAllocationMethod] The private IP address allocation method.
-  /// [privateLinkConnectionProperties] PrivateLinkConnection properties for the network interface.
-  /// [provisioningState] The provisioning state of the network interface IP configuration.
-  /// [publicIPAddress] Public IP address bound to the IP configuration.
-  /// [subnet] Subnet bound to the IP configuration.
-  /// [type] Resource type.
-  /// [virtualNetworkTaps] The reference to Virtual Network Taps.
-  const NetworkInterfaceIPConfigurationServiceGatewayResponse({
-    this.applicationGatewayBackendAddressPools,
-    this.applicationSecurityGroups,
-    required this.etag,
-    this.gatewayLoadBalancer,
-    this.id,
-    this.loadBalancerBackendAddressPools,
-    this.loadBalancerInboundNatRules,
-    this.name,
-    this.primary,
-    this.privateIPAddress,
-    this.privateIPAddressPrefixLength,
-    this.privateIPAddressVersion,
-    this.privateIPAllocationMethod,
-    required this.privateLinkConnectionProperties,
-    required this.provisioningState,
-    this.publicIPAddress,
-    this.subnet,
-    required this.type,
-    this.virtualNetworkTaps,
-  });
-
+  final pulumi.Input<List<VirtualNetworkTapServiceGatewayResponse>?>?
+  virtualNetworkTaps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'applicationGatewayBackendAddressPools': ?pulumi.Input.mapOptionalInputValue<List<ApplicationGatewayBackendAddressPoolResponse>, List<Map<String, dynamic>>>(applicationGatewayBackendAddressPools, (value) => pulumi.Input.encodeList<ApplicationGatewayBackendAddressPoolResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'applicationSecurityGroups': ?pulumi.Input.mapOptionalInputValue<List<ApplicationSecurityGroupResponse>, List<Map<String, dynamic>>>(applicationSecurityGroups, (value) => pulumi.Input.encodeList<ApplicationSecurityGroupResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'applicationGatewayBackendAddressPools':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ApplicationGatewayBackendAddressPoolResponse>,
+            List<Map<String, dynamic>>
+          >(
+            applicationGatewayBackendAddressPools,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplicationGatewayBackendAddressPoolResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'applicationSecurityGroups':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ApplicationSecurityGroupResponse>,
+            List<Map<String, dynamic>>
+          >(
+            applicationSecurityGroups,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplicationSecurityGroupResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'etag': etag,
-      'gatewayLoadBalancer': ?pulumi.Input.mapOptionalInputValue<SubResourceResponse, Map<String, dynamic>>(gatewayLoadBalancer, (value) => value.toMap()),
+      'gatewayLoadBalancer':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubResourceResponse,
+            Map<String, dynamic>
+          >(gatewayLoadBalancer, (value) => value.toMap()),
       'id': ?id,
-      'loadBalancerBackendAddressPools': ?pulumi.Input.mapOptionalInputValue<List<BackendAddressPoolResponse>, List<Map<String, dynamic>>>(loadBalancerBackendAddressPools, (value) => pulumi.Input.encodeList<BackendAddressPoolResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'loadBalancerInboundNatRules': ?pulumi.Input.mapOptionalInputValue<List<InboundNatRuleResponse>, List<Map<String, dynamic>>>(loadBalancerInboundNatRules, (value) => pulumi.Input.encodeList<InboundNatRuleResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'loadBalancerBackendAddressPools':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BackendAddressPoolResponse>,
+            List<Map<String, dynamic>>
+          >(
+            loadBalancerBackendAddressPools,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BackendAddressPoolResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'loadBalancerInboundNatRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InboundNatRuleResponse>,
+            List<Map<String, dynamic>>
+          >(
+            loadBalancerInboundNatRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  InboundNatRuleResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'primary': ?primary,
       'privateIPAddress': ?privateIPAddress,
       'privateIPAddressPrefixLength': ?privateIPAddressPrefixLength,
       'privateIPAddressVersion': ?privateIPAddressVersion,
       'privateIPAllocationMethod': ?privateIPAllocationMethod,
-      'privateLinkConnectionProperties': pulumi.Input.mapInputValue<NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse, Map<String, dynamic>>(privateLinkConnectionProperties, (value) => value.toMap()),
+      'privateLinkConnectionProperties':
+          pulumi.Input.mapInputValue<
+            NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse,
+            Map<String, dynamic>
+          >(privateLinkConnectionProperties, (value) => value.toMap()),
       'provisioningState': provisioningState,
-      'publicIPAddress': ?pulumi.Input.mapOptionalInputValue<PublicIPAddressServiceGatewayResponse, Map<String, dynamic>>(publicIPAddress, (value) => value.toMap()),
-      'subnet': ?pulumi.Input.mapOptionalInputValue<SubnetResponse, Map<String, dynamic>>(subnet, (value) => value.toMap()),
+      'publicIPAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            PublicIPAddressServiceGatewayResponse,
+            Map<String, dynamic>
+          >(publicIPAddress, (value) => value.toMap()),
+      'subnet':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubnetResponse,
+            Map<String, dynamic>
+          >(subnet, (value) => value.toMap()),
       'type': type,
-      'virtualNetworkTaps': ?pulumi.Input.mapOptionalInputValue<List<VirtualNetworkTapServiceGatewayResponse>, List<Map<String, dynamic>>>(virtualNetworkTaps, (value) => pulumi.Input.encodeList<VirtualNetworkTapServiceGatewayResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'virtualNetworkTaps':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VirtualNetworkTapServiceGatewayResponse>,
+            List<Map<String, dynamic>>
+          >(
+            virtualNetworkTaps,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VirtualNetworkTapServiceGatewayResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory NetworkInterfaceIPConfigurationServiceGatewayResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceIPConfigurationServiceGatewayResponse(
-      applicationGatewayBackendAddressPools: (() { final guardedValue = map['applicationGatewayBackendAddressPools']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ApplicationGatewayBackendAddressPoolResponse>(guardedValue, (value) => ApplicationGatewayBackendAddressPoolResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      applicationSecurityGroups: (() { final guardedValue = map['applicationSecurityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ApplicationSecurityGroupResponse>(guardedValue, (value) => ApplicationSecurityGroupResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      gatewayLoadBalancer: (() { final guardedValue = map['gatewayLoadBalancer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerBackendAddressPools: (() { final guardedValue = map['loadBalancerBackendAddressPools']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BackendAddressPoolResponse>(guardedValue, (value) => BackendAddressPoolResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      loadBalancerInboundNatRules: (() { final guardedValue = map['loadBalancerInboundNatRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InboundNatRuleResponse>(guardedValue, (value) => InboundNatRuleResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primary: (() { final guardedValue = map['primary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      privateIPAddress: (() { final guardedValue = map['privateIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIPAddressPrefixLength: (() { final guardedValue = map['privateIPAddressPrefixLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      privateIPAddressVersion: (() { final guardedValue = map['privateIPAddressVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIPAllocationMethod: (() { final guardedValue = map['privateIPAllocationMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkConnectionProperties: pulumi.Input.fromValue(NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse.fromMap((map['privateLinkConnectionProperties']! as Map).cast<String, dynamic>())),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicIPAddress: (() { final guardedValue = map['publicIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PublicIPAddressServiceGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubnetResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      virtualNetworkTaps: (() { final guardedValue = map['virtualNetworkTaps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VirtualNetworkTapServiceGatewayResponse>(guardedValue, (value) => VirtualNetworkTapServiceGatewayResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationGatewayBackendAddressPools: pulumi.decodeOptionalInput(
+        map['applicationGatewayBackendAddressPools'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayBackendAddressPoolResponse.fromMap,
+        ),
+      ),
+      applicationSecurityGroups: pulumi.decodeOptionalInput(
+        map['applicationSecurityGroups'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationSecurityGroupResponse.fromMap,
+        ),
+      ),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      gatewayLoadBalancer: pulumi.decodeOptionalObjectInput(
+        map['gatewayLoadBalancer'],
+        SubResourceResponse.fromMap,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      loadBalancerBackendAddressPools: pulumi.decodeOptionalInput(
+        map['loadBalancerBackendAddressPools'],
+        (value) =>
+            pulumi.decodeObjectList(value, BackendAddressPoolResponse.fromMap),
+      ),
+      loadBalancerInboundNatRules: pulumi.decodeOptionalInput(
+        map['loadBalancerInboundNatRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, InboundNatRuleResponse.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      primary: pulumi.decodeOptionalInput(map['primary'], pulumi.decodeBool),
+      privateIPAddress: pulumi.decodeOptionalInput(
+        map['privateIPAddress'],
+        pulumi.decodeString,
+      ),
+      privateIPAddressPrefixLength: pulumi.decodeOptionalInput(
+        map['privateIPAddressPrefixLength'],
+        pulumi.decodeInt,
+      ),
+      privateIPAddressVersion: pulumi.decodeOptionalInput(
+        map['privateIPAddressVersion'],
+        pulumi.decodeString,
+      ),
+      privateIPAllocationMethod: pulumi.decodeOptionalInput(
+        map['privateIPAllocationMethod'],
+        pulumi.decodeString,
+      ),
+      privateLinkConnectionProperties: pulumi.decodeObjectInput(
+        map['privateLinkConnectionProperties'],
+        NetworkInterfaceIPConfigurationPrivateLinkConnectionPropertiesResponse
+            .fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicIPAddress: pulumi.decodeOptionalObjectInput(
+        map['publicIPAddress'],
+        PublicIPAddressServiceGatewayResponse.fromMap,
+      ),
+      subnet: pulumi.decodeOptionalObjectInput(
+        map['subnet'],
+        SubnetResponse.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      virtualNetworkTaps: pulumi.decodeOptionalInput(
+        map['virtualNetworkTaps'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualNetworkTapServiceGatewayResponse.fromMap,
+        ),
+      ),
     );
   }
 }

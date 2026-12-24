@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppAuthSettingsTwitter {
+class const WindowsWebAppAuthSettingsTwitter({
   /// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-  final pulumi.Input<String> consumerKey;
+  required final pulumi.Input<String> consumerKey,
+
   /// The OAuth 1.0a consumer secret of the Twitter application used for sign-in. Cannot be specified with `consumerSecretSettingName`.
-  final pulumi.Input<String?>? consumerSecret;
+  final pulumi.Input<String?>? consumerSecret,
+
   /// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in. Cannot be specified with `consumerSecret`.
-  final pulumi.Input<String?>? consumerSecretSettingName;
-
-  /// Creates a new [WindowsWebAppAuthSettingsTwitter].
-  /// [consumerKey] The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-  /// [consumerSecret] The OAuth 1.0a consumer secret of the Twitter application used for sign-in. Cannot be specified with `consumerSecretSettingName`.
-  /// [consumerSecretSettingName] The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in. Cannot be specified with `consumerSecret`.
-  const WindowsWebAppAuthSettingsTwitter({
-    required this.consumerKey,
-    this.consumerSecret,
-    this.consumerSecretSettingName,
-  });
-
+  final pulumi.Input<String?>? consumerSecretSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerKey': consumerKey,
@@ -28,11 +20,17 @@ class WindowsWebAppAuthSettingsTwitter {
     };
   }
 
-  factory WindowsWebAppAuthSettingsTwitter.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppAuthSettingsTwitter(
-      consumerKey: pulumi.Input.fromValue(map['consumerKey'] as String),
-      consumerSecret: (() { final guardedValue = map['consumerSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      consumerSecretSettingName: (() { final guardedValue = map['consumerSecretSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerKey: pulumi.decodeInput(map['consumerKey'], pulumi.decodeString),
+      consumerSecret: pulumi.decodeOptionalInput(
+        map['consumerSecret'],
+        pulumi.decodeString,
+      ),
+      consumerSecretSettingName: pulumi.decodeOptionalInput(
+        map['consumerSecretSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

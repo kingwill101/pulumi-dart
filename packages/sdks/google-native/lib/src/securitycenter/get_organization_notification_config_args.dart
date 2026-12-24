@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationNotificationConfig.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_organization_notification_config_args_doc}
-class GetOrganizationNotificationConfigArgs {
-  final pulumi.Input<String> notificationConfigId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationNotificationConfigArgs].
-  /// [notificationConfigId] Required.
-  /// [organizationId] Required.
-  const GetOrganizationNotificationConfigArgs({
-    required this.notificationConfigId,
-    required this.organizationId,
-  });
-
+class const GetOrganizationNotificationConfigArgs({
+  required final pulumi.Input<String> notificationConfigId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notificationConfigId': notificationConfigId,
@@ -25,10 +17,16 @@ class GetOrganizationNotificationConfigArgs {
     };
   }
 
-  factory GetOrganizationNotificationConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationNotificationConfigArgs(
-      notificationConfigId: pulumi.Input.fromValue(map['notificationConfigId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationConfigId: pulumi.decodeInput(
+        map['notificationConfigId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

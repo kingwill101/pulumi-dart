@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcEndpointRouteTableAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpc_endpoint_route_table_association_vpc_endpoint_route_table_association_args_doc}
-class VpcEndpointRouteTableAssociationArgs {
+class const VpcEndpointRouteTableAssociationArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier of the EC2 Route Table to be associated with the VPC Endpoint.
-  final pulumi.Input<String> routeTableId;
+  required final pulumi.Input<String> routeTableId,
+
   /// Identifier of the VPC Endpoint with which the EC2 Route Table will be associated.
-  final pulumi.Input<String> vpcEndpointId;
-
-  /// Creates a new [VpcEndpointRouteTableAssociationArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routeTableId] Identifier of the EC2 Route Table to be associated with the VPC Endpoint.
-  /// [vpcEndpointId] Identifier of the VPC Endpoint with which the EC2 Route Table will be associated.
-  const VpcEndpointRouteTableAssociationArgs({
-    this.region,
-    required this.routeTableId,
-    required this.vpcEndpointId,
-  });
-
+  required final pulumi.Input<String> vpcEndpointId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,17 @@ class VpcEndpointRouteTableAssociationArgs {
     };
   }
 
-  factory VpcEndpointRouteTableAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointRouteTableAssociationArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeTableId: pulumi.Input.fromValue(map['routeTableId'] as String),
-      vpcEndpointId: pulumi.Input.fromValue(map['vpcEndpointId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routeTableId: pulumi.decodeInput(
+        map['routeTableId'],
+        pulumi.decodeString,
+      ),
+      vpcEndpointId: pulumi.decodeInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the Connection resource.
-class ConnectionProperties {
+class const ConnectionProperties({
   /// A description for the Connection.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// List of job definitions associated with this connection.
-  final pulumi.Input<List<String>?>? jobList;
+  final pulumi.Input<List<String>?>? jobList,
+
   /// The PrivateLinkServiceId for the connection.
-  final pulumi.Input<String> privateLinkServiceId;
-
-  /// Creates a new [ConnectionProperties].
-  /// [description] A description for the Connection.
-  /// [jobList] List of job definitions associated with this connection.
-  /// [privateLinkServiceId] The PrivateLinkServiceId for the connection.
-  const ConnectionProperties({
-    this.description,
-    this.jobList,
-    required this.privateLinkServiceId,
-  });
-
+  required final pulumi.Input<String> privateLinkServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,20 @@ class ConnectionProperties {
     };
   }
 
-  factory ConnectionProperties.fromMap(Map<String, dynamic> map) {
-    return ConnectionProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobList: (() { final guardedValue = map['jobList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      privateLinkServiceId: pulumi.Input.fromValue(map['privateLinkServiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobList: pulumi.decodeOptionalInput(
+        map['jobList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      privateLinkServiceId: pulumi.decodeInput(
+        map['privateLinkServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration {
+class const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration({
   /// Rule name.
-  final pulumi.Input<String> ruleName;
+  required final pulumi.Input<String> ruleName,
+
   /// Sentiment type to match.
-  final pulumi.Input<String> sentimentType;
+  required final pulumi.Input<String> sentimentType,
+
   /// Analysis interval.
-  final pulumi.Input<int> timePeriod;
-
-  /// Creates a new [MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration].
-  /// [ruleName] Rule name.
-  /// [sentimentType] Sentiment type to match.
-  /// [timePeriod] Analysis interval.
-  const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration({
-    required this.ruleName,
-    required this.sentimentType,
-    required this.timePeriod,
-  });
-
+  required final pulumi.Input<int> timePeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ruleName': ruleName,
@@ -28,11 +20,14 @@ class MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentC
     };
   }
 
-  factory MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration.fromMap(Map<String, dynamic> map) {
-    return MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleSentimentConfiguration(
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
-      sentimentType: pulumi.Input.fromValue(map['sentimentType'] as String),
-      timePeriod: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['timePeriod'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
+      sentimentType: pulumi.decodeInput(
+        map['sentimentType'],
+        pulumi.decodeString,
+      ),
+      timePeriod: pulumi.decodeInput(map['timePeriod'], pulumi.decodeInt),
     );
   }
 }

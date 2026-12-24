@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_args.dart';
 import 'channel_encryption_configuration.dart';
 import 'channel_iceberg_destination.dart';
@@ -655,27 +656,39 @@ import 'channel_topic_configuration.dart';
 class Channel extends pulumi.CustomResource {
   /// ARN of the channel.
   late final pulumi.Output<String> arn;
+
   /// Name of the channel. Must be unique within the cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> channelName;
+
   /// ARN that uniquely identifies the cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterArn;
+
   /// Type of destination configured for the channel.
   late final pulumi.Output<String> destinationType;
+
   /// AWS KMS encryption configuration applied to data at rest. Changing this forces a new resource to be created. See `encryptionConfiguration` Block below.
-  late final pulumi.Output<ChannelEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<ChannelEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Apache Iceberg destination for the channel. Exactly one of `icebergDestination` or `s3Destination` is required. With the exception of `dataFreshnessInSeconds`, changing an argument in this block forces a new resource to be created. See `icebergDestination` Block below.
   late final pulumi.Output<ChannelIcebergDestination?> icebergDestination;
+
   /// Destinations to which the channel publishes operational logs. Changing this forces a new resource to be created. See `loggingInfo` Block below.
   late final pulumi.Output<ChannelLoggingInfo?> loggingInfo;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amazon S3 destination for the channel. Exactly one of `icebergDestination` or `s3Destination` is required. With the exception of `dataFreshnessInSeconds`, changing an argument in this block forces a new resource to be created. See `s3Destination` Block below.
   late final pulumi.Output<ChannelS3Destination?> s3Destination;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ChannelTimeouts?> timeouts;
+
   /// Configuration of the Apache Kafka topic that feeds the channel. Changing this forces a new resource to be created. See `topicConfiguration` Block below.
   ///
   /// The following arguments are optional:
@@ -690,24 +703,62 @@ class Channel extends pulumi.CustomResource {
     ChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/channel:Channel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/channel:Channel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     channelName = registerOutput<String>('channelName');
     clusterArn = registerOutput<String>('clusterArn');
     destinationType = registerOutput<String>('destinationType');
-    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergDestination = registerOutput<ChannelIcebergDestination?>('icebergDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelIcebergDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingInfo = registerOutput<ChannelLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelEncryptionConfiguration.fromMap,
+      ),
+    );
+    icebergDestination = registerOutput<ChannelIcebergDestination?>(
+      'icebergDestination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelIcebergDestination.fromMap),
+    );
+    loggingInfo = registerOutput<ChannelLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelLoggingInfo.fromMap),
+    );
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ChannelS3Destination?>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ChannelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    topicConfiguration = registerOutput<ChannelTopicConfiguration>('topicConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTopicConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ChannelS3Destination?>(
+      's3Destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelS3Destination.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ChannelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTimeouts.fromMap),
+    );
+    topicConfiguration = registerOutput<ChannelTopicConfiguration>(
+      'topicConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTopicConfiguration.fromMap),
+    );
   }
 
   /// Gets an existing [Channel] resource's state with the given [name] and [id].
@@ -729,24 +780,62 @@ class Channel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/channel:Channel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/channel:Channel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     channelName = registerOutput<String>('channelName');
     clusterArn = registerOutput<String>('clusterArn');
     destinationType = registerOutput<String>('destinationType');
-    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergDestination = registerOutput<ChannelIcebergDestination?>('icebergDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelIcebergDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingInfo = registerOutput<ChannelLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelEncryptionConfiguration.fromMap,
+      ),
+    );
+    icebergDestination = registerOutput<ChannelIcebergDestination?>(
+      'icebergDestination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelIcebergDestination.fromMap),
+    );
+    loggingInfo = registerOutput<ChannelLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelLoggingInfo.fromMap),
+    );
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ChannelS3Destination?>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ChannelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    topicConfiguration = registerOutput<ChannelTopicConfiguration>('topicConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTopicConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ChannelS3Destination?>(
+      's3Destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelS3Destination.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ChannelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTimeouts.fromMap),
+    );
+    topicConfiguration = registerOutput<ChannelTopicConfiguration>(
+      'topicConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTopicConfiguration.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Channel] resource.
@@ -762,14 +851,52 @@ class Channel extends pulumi.CustomResource {
     channelName = registerOutput<String>('channelName');
     clusterArn = registerOutput<String>('clusterArn');
     destinationType = registerOutput<String>('destinationType');
-    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergDestination = registerOutput<ChannelIcebergDestination?>('icebergDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelIcebergDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingInfo = registerOutput<ChannelLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ChannelEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelEncryptionConfiguration.fromMap,
+      ),
+    );
+    icebergDestination = registerOutput<ChannelIcebergDestination?>(
+      'icebergDestination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelIcebergDestination.fromMap),
+    );
+    loggingInfo = registerOutput<ChannelLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelLoggingInfo.fromMap),
+    );
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ChannelS3Destination?>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ChannelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    topicConfiguration = registerOutput<ChannelTopicConfiguration>('topicConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelTopicConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ChannelS3Destination?>(
+      's3Destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelS3Destination.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ChannelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTimeouts.fromMap),
+    );
+    topicConfiguration = registerOutput<ChannelTopicConfiguration>(
+      'topicConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChannelTopicConfiguration.fromMap),
+    );
   }
 }

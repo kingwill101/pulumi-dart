@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit {
+class const GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit({
   /// Maximum indexing capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  final pulumi.Input<double> maxIndexingCapacityInOcu;
+  required final pulumi.Input<double> maxIndexingCapacityInOcu,
+
   /// Maximum search capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  final pulumi.Input<double> maxSearchCapacityInOcu;
+  required final pulumi.Input<double> maxSearchCapacityInOcu,
+
   /// Minimum indexing capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  final pulumi.Input<double> minIndexingCapacityInOcu;
+  required final pulumi.Input<double> minIndexingCapacityInOcu,
+
   /// Minimum search capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  final pulumi.Input<double> minSearchCapacityInOcu;
-
-  /// Creates a new [GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit].
-  /// [maxIndexingCapacityInOcu] Maximum indexing capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  /// [maxSearchCapacityInOcu] Maximum search capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  /// [minIndexingCapacityInOcu] Minimum indexing capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  /// [minSearchCapacityInOcu] Minimum search capacity, in OpenSearch Compute Units (OCUs), for the collection group.
-  const GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit({
-    required this.maxIndexingCapacityInOcu,
-    required this.maxSearchCapacityInOcu,
-    required this.minIndexingCapacityInOcu,
-    required this.minSearchCapacityInOcu,
-  });
-
+  required final pulumi.Input<double> minSearchCapacityInOcu,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxIndexingCapacityInOcu': maxIndexingCapacityInOcu,
@@ -33,12 +24,24 @@ class GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit {
     };
   }
 
-  factory GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit.fromMap(Map<String, dynamic> map) {
-    return GetServerlessCollectionGroupsCollectionGroupSummaryCapacityLimit(
-      maxIndexingCapacityInOcu: pulumi.Input.fromValue((map['maxIndexingCapacityInOcu'] as num).toDouble()),
-      maxSearchCapacityInOcu: pulumi.Input.fromValue((map['maxSearchCapacityInOcu'] as num).toDouble()),
-      minIndexingCapacityInOcu: pulumi.Input.fromValue((map['minIndexingCapacityInOcu'] as num).toDouble()),
-      minSearchCapacityInOcu: pulumi.Input.fromValue((map['minSearchCapacityInOcu'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxIndexingCapacityInOcu: pulumi.decodeInput(
+        map['maxIndexingCapacityInOcu'],
+        pulumi.decodeNumber,
+      ),
+      maxSearchCapacityInOcu: pulumi.decodeInput(
+        map['maxSearchCapacityInOcu'],
+        pulumi.decodeNumber,
+      ),
+      minIndexingCapacityInOcu: pulumi.decodeInput(
+        map['minIndexingCapacityInOcu'],
+        pulumi.decodeNumber,
+      ),
+      minSearchCapacityInOcu: pulumi.decodeInput(
+        map['minSearchCapacityInOcu'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

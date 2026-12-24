@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SavedQueryLoggingQuerySummaryField {
+class const SavedQueryLoggingQuerySummaryField({
   /// The field from the LogEntry to include in the summary line.
-  final pulumi.Input<String?>? field;
-
-  /// Creates a new [SavedQueryLoggingQuerySummaryField].
-  /// [field] The field from the LogEntry to include in the summary line.
-  const SavedQueryLoggingQuerySummaryField({
-    this.field,
-  });
-
+  final pulumi.Input<String?>? field,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-    };
+    return <String, dynamic>{'field': ?field};
   }
 
-  factory SavedQueryLoggingQuerySummaryField.fromMap(Map<String, dynamic> map) {
-    return SavedQueryLoggingQuerySummaryField(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig {
+class const DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig({
   /// The ID of your Amazon EFS file system.
-  final pulumi.Input<String> fileSystemId;
+  required final pulumi.Input<String> fileSystemId,
+
   /// The path to the file system directory that is accessible in Amazon SageMaker AI Studio. Permitted users can access only this directory and below.
-  final pulumi.Input<String> fileSystemPath;
-
-  /// Creates a new [DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig].
-  /// [fileSystemId] The ID of your Amazon EFS file system.
-  /// [fileSystemPath] The path to the file system directory that is accessible in Amazon SageMaker AI Studio. Permitted users can access only this directory and below.
-  const DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig({
-    required this.fileSystemId,
-    required this.fileSystemPath,
-  });
-
+  required final pulumi.Input<String> fileSystemPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileSystemId': fileSystemId,
@@ -23,10 +16,16 @@ class DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig {
     };
   }
 
-  factory DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig.fromMap(Map<String, dynamic> map) {
-    return DomainDefaultUserSettingsCustomFileSystemConfigEfsFileSystemConfig(
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
-      fileSystemPath: pulumi.Input.fromValue(map['fileSystemPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      fileSystemPath: pulumi.decodeInput(
+        map['fileSystemPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

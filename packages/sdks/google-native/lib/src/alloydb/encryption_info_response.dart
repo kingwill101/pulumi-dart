@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// EncryptionInfo describes the encryption information of a cluster or a backup.
-class EncryptionInfoResponse {
+class const EncryptionInfoResponse({
   /// Type of encryption.
-  final pulumi.Input<String> encryptionType;
+  required final pulumi.Input<String> encryptionType,
+
   /// Cloud KMS key versions that are being used to protect the database or the backup.
-  final pulumi.Input<List<String>> kmsKeyVersions;
-
-  /// Creates a new [EncryptionInfoResponse].
-  /// [encryptionType] Type of encryption.
-  /// [kmsKeyVersions] Cloud KMS key versions that are being used to protect the database or the backup.
-  const EncryptionInfoResponse({
-    required this.encryptionType,
-    required this.kmsKeyVersions,
-  });
-
+  required final pulumi.Input<List<String>> kmsKeyVersions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionType': encryptionType,
@@ -24,10 +17,16 @@ class EncryptionInfoResponse {
     };
   }
 
-  factory EncryptionInfoResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionInfoResponse(
-      encryptionType: pulumi.Input.fromValue(map['encryptionType'] as String),
-      kmsKeyVersions: pulumi.Input.fromValue((map['kmsKeyVersions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionType: pulumi.decodeInput(
+        map['encryptionType'],
+        pulumi.decodeString,
+      ),
+      kmsKeyVersions: pulumi.decodeInput(
+        map['kmsKeyVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

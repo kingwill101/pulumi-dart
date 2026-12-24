@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMeshSpecServiceDiscovery {
-  final pulumi.Input<String> ipPreference;
-
-  /// Creates a new [GetMeshSpecServiceDiscovery].
-  /// [ipPreference] Required.
-  const GetMeshSpecServiceDiscovery({
-    required this.ipPreference,
-  });
-
+class const GetMeshSpecServiceDiscovery({
+  required final pulumi.Input<String> ipPreference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipPreference': ipPreference,
-    };
+    return <String, dynamic>{'ipPreference': ipPreference};
   }
 
-  factory GetMeshSpecServiceDiscovery.fromMap(Map<String, dynamic> map) {
-    return GetMeshSpecServiceDiscovery(
-      ipPreference: pulumi.Input.fromValue(map['ipPreference'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipPreference: pulumi.decodeInput(
+        map['ipPreference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

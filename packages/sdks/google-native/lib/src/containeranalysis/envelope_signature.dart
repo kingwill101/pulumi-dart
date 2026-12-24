@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvelopeSignature {
-  final pulumi.Input<String?>? keyid;
-  final pulumi.Input<String?>? sig;
-
-  /// Creates a new [EnvelopeSignature].
-  /// [keyid] Optional.
-  /// [sig] Optional.
-  const EnvelopeSignature({
-    this.keyid,
-    this.sig,
-  });
-
+class const EnvelopeSignature({
+  final pulumi.Input<String?>? keyid,
+  final pulumi.Input<String?>? sig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyid': ?keyid,
-      'sig': ?sig,
-    };
+    return <String, dynamic>{'keyid': ?keyid, 'sig': ?sig};
   }
 
-  factory EnvelopeSignature.fromMap(Map<String, dynamic> map) {
-    return EnvelopeSignature(
-      keyid: (() { final guardedValue = map['keyid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sig: (() { final guardedValue = map['sig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyid: pulumi.decodeOptionalInput(map['keyid'], pulumi.decodeString),
+      sig: pulumi.decodeOptionalInput(map['sig'], pulumi.decodeString),
     );
   }
 }

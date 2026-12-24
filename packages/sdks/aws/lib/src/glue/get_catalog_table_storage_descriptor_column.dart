@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCatalogTableStorageDescriptorColumn {
+class const GetCatalogTableStorageDescriptorColumn({
   /// Free-form text comment.
-  final pulumi.Input<String> comment;
+  required final pulumi.Input<String> comment,
+
   /// Name of the table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Map of initialization parameters for the SerDe, in key-value form.
-  final pulumi.Input<Map<String, String>> parameters;
+  required final pulumi.Input<Map<String, String>> parameters,
+
   /// Datatype of data in the Column.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetCatalogTableStorageDescriptorColumn].
-  /// [comment] Free-form text comment.
-  /// [name] Name of the table.
-  /// [parameters] Map of initialization parameters for the SerDe, in key-value form.
-  /// [type] Datatype of data in the Column.
-  const GetCatalogTableStorageDescriptorColumn({
-    required this.comment,
-    required this.name,
-    required this.parameters,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': comment,
@@ -33,12 +24,15 @@ class GetCatalogTableStorageDescriptorColumn {
     };
   }
 
-  factory GetCatalogTableStorageDescriptorColumn.fromMap(Map<String, dynamic> map) {
-    return GetCatalogTableStorageDescriptorColumn(
-      comment: pulumi.Input.fromValue(map['comment'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      parameters: pulumi.Input.fromValue((map['parameters'] as Map).cast<String, String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeInput(map['comment'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      parameters: pulumi.decodeInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

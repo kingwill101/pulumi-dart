@@ -1,60 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reportable_exception_response.dart';
 
-class MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse {
+class const MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse({
   /// Name of the database
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Migration exceptions and warnings
-  final pulumi.Input<List<ReportableExceptionResponse>> exceptionsAndWarnings;
+  required final pulumi.Input<List<ReportableExceptionResponse>>
+  exceptionsAndWarnings,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Migration progress message
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Result type
   /// Expected value is 'DatabaseLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Size of the database in megabytes
-  final pulumi.Input<double> sizeMB;
+  required final pulumi.Input<double> sizeMB,
+
   /// Current stage of migration
-  final pulumi.Input<String> stage;
+  required final pulumi.Input<String> stage,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Current state of migration
-  final pulumi.Input<String> state;
-
-  /// Creates a new [MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse].
-  /// [databaseName] Name of the database
-  /// [endedOn] Migration end time
-  /// [exceptionsAndWarnings] Migration exceptions and warnings
-  /// [id] Result identifier
-  /// [message] Migration progress message
-  /// [resultType] Result type
-  /// [sizeMB] Size of the database in megabytes
-  /// [stage] Current stage of migration
-  /// [startedOn] Migration start time
-  /// [state] Current state of migration
-  const MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse({
-    required this.databaseName,
-    required this.endedOn,
-    required this.exceptionsAndWarnings,
-    required this.id,
-    required this.message,
-    required this.resultType,
-    required this.sizeMB,
-    required this.stage,
-    required this.startedOn,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
       'endedOn': endedOn,
-      'exceptionsAndWarnings': pulumi.Input.mapInputValue<List<ReportableExceptionResponse>, List<Map<String, dynamic>>>(exceptionsAndWarnings, (value) => pulumi.Input.encodeList<ReportableExceptionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exceptionsAndWarnings':
+          pulumi.Input.mapInputValue<
+            List<ReportableExceptionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            exceptionsAndWarnings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReportableExceptionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'id': id,
       'message': message,
       'resultType': resultType,
@@ -65,18 +63,25 @@ class MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse {
     };
   }
 
-  factory MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateSqlServerSqlMITaskOutputDatabaseLevelResponse(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      exceptionsAndWarnings: pulumi.Input.fromValue(pulumi.Input.decodeList<ReportableExceptionResponse>(map['exceptionsAndWarnings']!, (value) => ReportableExceptionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      sizeMB: pulumi.Input.fromValue((map['sizeMB'] as num).toDouble()),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      exceptionsAndWarnings: pulumi.decodeInput(
+        map['exceptionsAndWarnings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ReportableExceptionResponse.fromMap),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      sizeMB: pulumi.decodeInput(map['sizeMB'], pulumi.decodeNumber),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

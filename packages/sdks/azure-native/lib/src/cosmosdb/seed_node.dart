@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SeedNode {
+class const SeedNode({
   /// IP address of this seed node.
-  final pulumi.Input<String?>? ipAddress;
-
-  /// Creates a new [SeedNode].
-  /// [ipAddress] IP address of this seed node.
-  const SeedNode({
-    this.ipAddress,
-  });
-
+  final pulumi.Input<String?>? ipAddress,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddress': ?ipAddress,
-    };
+    return <String, dynamic>{'ipAddress': ?ipAddress};
   }
 
-  factory SeedNode.fromMap(Map<String, dynamic> map) {
-    return SeedNode(
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

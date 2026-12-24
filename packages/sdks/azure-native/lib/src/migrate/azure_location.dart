@@ -2,7 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the Azure Location or Azure region where to which the machines
 /// will be migrated.
-enum AzureLocation implements pulumi.PulumiEnum<String> {
+enum AzureLocation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   eastAsia("EastAsia"),
   southeastAsia("SoutheastAsia"),
@@ -71,16 +72,74 @@ enum AzureLocation implements pulumi.PulumiEnum<String> {
   newZealandNorth("NewZealandNorth"),
   spainCentral("SpainCentral");
 
-  const AzureLocation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureLocation fromValue(String value) {
-    for (final item in AzureLocation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureLocation value: $value');
-  }
+  static AzureLocation fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "EastAsia" => .eastAsia,
+    "SoutheastAsia" => .southeastAsia,
+    "AustraliaEast" => .australiaEast,
+    "AustraliaSoutheast" => .australiaSoutheast,
+    "BrazilSouth" => .brazilSouth,
+    "CanadaCentral" => .canadaCentral,
+    "CanadaEast" => .canadaEast,
+    "WestEurope" => .westEurope,
+    "NorthEurope" => .northEurope,
+    "CentralIndia" => .centralIndia,
+    "SouthIndia" => .southIndia,
+    "WestIndia" => .westIndia,
+    "JapanEast" => .japanEast,
+    "JapanWest" => .japanWest,
+    "KoreaCentral" => .koreaCentral,
+    "KoreaSouth" => .koreaSouth,
+    "UkWest" => .ukWest,
+    "UkSouth" => .ukSouth,
+    "NorthCentralUs" => .northCentralUs,
+    "EastUs" => .eastUs,
+    "WestUs2" => .westUs2,
+    "SouthCentralUs" => .southCentralUs,
+    "CentralUs" => .centralUs,
+    "EastUs2" => .eastUs2,
+    "WestUs" => .westUs,
+    "WestCentralUs" => .westCentralUs,
+    "GermanyCentral" => .germanyCentral,
+    "GermanyNortheast" => .germanyNortheast,
+    "ChinaNorth" => .chinaNorth,
+    "ChinaEast" => .chinaEast,
+    "USGovArizona" => .uSGovArizona,
+    "USGovTexas" => .uSGovTexas,
+    "USGovIowa" => .uSGovIowa,
+    "USGovVirginia" => .uSGovVirginia,
+    "USDoDCentral" => .uSDoDCentral,
+    "USDoDEast" => .uSDoDEast,
+    "FranceCentral" => .franceCentral,
+    "AustraliaCentral" => .australiaCentral,
+    "SouthAfricaNorth" => .southAfricaNorth,
+    "FranceSouth" => .franceSouth,
+    "AustraliaCentral2" => .australiaCentral2,
+    "SouthAfricaWest" => .southAfricaWest,
+    "GermanyNorth" => .germanyNorth,
+    "GermanyWestCentral" => .germanyWestCentral,
+    "NorwayEast" => .norwayEast,
+    "NorwayWest" => .norwayWest,
+    "ChinaEast2" => .chinaEast2,
+    "ChinaNorth2" => .chinaNorth2,
+    "SwitzerlandNorth" => .switzerlandNorth,
+    "SwitzerlandWest" => .switzerlandWest,
+    "UAENorth" => .uAENorth,
+    "UAECentral" => .uAECentral,
+    "UsNatEast" => .usNatEast,
+    "UsNatWest" => .usNatWest,
+    "UsSecEast" => .usSecEast,
+    "UsSecCentral" => .usSecCentral,
+    "UsSecWest" => .usSecWest,
+    "SwedenCentral" => .swedenCentral,
+    "QatarCentral" => .qatarCentral,
+    "JioIndiaWest" => .jioIndiaWest,
+    "ItalyNorth" => .italyNorth,
+    "PolandCentral" => .polandCentral,
+    "IsraelCentral" => .israelCentral,
+    "MexicoCentral" => .mexicoCentral,
+    "NewZealandNorth" => .newZealandNorth,
+    "SpainCentral" => .spainCentral,
+    _ => throw ArgumentError('Unknown AzureLocation value: $value'),
+  };
 }

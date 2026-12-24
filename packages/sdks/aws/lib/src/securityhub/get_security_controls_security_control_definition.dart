@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecurityControlsSecurityControlDefinition {
+class const GetSecurityControlsSecurityControlDefinition({
   /// Whether the security control is available in the current AWS Region. Valid values: `AVAILABLE`, `UNAVAILABLE`.
-  final pulumi.Input<String> currentRegionAvailability;
+  required final pulumi.Input<String> currentRegionAvailability,
+
   /// Security control properties that you can customize.
-  final pulumi.Input<List<String>> customizableProperties;
+  required final pulumi.Input<List<String>> customizableProperties,
+
   /// Description of the security control across standards.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Link to Security Hub CSPM documentation that explains how to remediate a failed finding for the security control.
-  final pulumi.Input<String> remediationUrl;
+  required final pulumi.Input<String> remediationUrl,
+
   /// Unique identifier of the security control across standards.
-  final pulumi.Input<String> securityControlId;
+  required final pulumi.Input<String> securityControlId,
+
   /// Severity of the security control. Valid values: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
-  final pulumi.Input<String> severityRating;
+  required final pulumi.Input<String> severityRating,
+
   /// Title of the security control.
-  final pulumi.Input<String> title;
-
-  /// Creates a new [GetSecurityControlsSecurityControlDefinition].
-  /// [currentRegionAvailability] Whether the security control is available in the current AWS Region. Valid values: `AVAILABLE`, `UNAVAILABLE`.
-  /// [customizableProperties] Security control properties that you can customize.
-  /// [description] Description of the security control across standards.
-  /// [remediationUrl] Link to Security Hub CSPM documentation that explains how to remediate a failed finding for the security control.
-  /// [securityControlId] Unique identifier of the security control across standards.
-  /// [severityRating] Severity of the security control. Valid values: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
-  /// [title] Title of the security control.
-  const GetSecurityControlsSecurityControlDefinition({
-    required this.currentRegionAvailability,
-    required this.customizableProperties,
-    required this.description,
-    required this.remediationUrl,
-    required this.securityControlId,
-    required this.severityRating,
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentRegionAvailability': currentRegionAvailability,
@@ -48,15 +36,30 @@ class GetSecurityControlsSecurityControlDefinition {
     };
   }
 
-  factory GetSecurityControlsSecurityControlDefinition.fromMap(Map<String, dynamic> map) {
-    return GetSecurityControlsSecurityControlDefinition(
-      currentRegionAvailability: pulumi.Input.fromValue(map['currentRegionAvailability'] as String),
-      customizableProperties: pulumi.Input.fromValue((map['customizableProperties'] as List).cast<String>()),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      remediationUrl: pulumi.Input.fromValue(map['remediationUrl'] as String),
-      securityControlId: pulumi.Input.fromValue(map['securityControlId'] as String),
-      severityRating: pulumi.Input.fromValue(map['severityRating'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentRegionAvailability: pulumi.decodeInput(
+        map['currentRegionAvailability'],
+        pulumi.decodeString,
+      ),
+      customizableProperties: pulumi.decodeInput(
+        map['customizableProperties'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      remediationUrl: pulumi.decodeInput(
+        map['remediationUrl'],
+        pulumi.decodeString,
+      ),
+      securityControlId: pulumi.decodeInput(
+        map['securityControlId'],
+        pulumi.decodeString,
+      ),
+      severityRating: pulumi.decodeInput(
+        map['severityRating'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

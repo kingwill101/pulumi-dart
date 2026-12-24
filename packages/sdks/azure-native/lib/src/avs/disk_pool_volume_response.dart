@@ -6,11 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DiskPoolVolumeResponse {
   /// Name of the LUN to be used for datastore
   final pulumi.Input<String> lunName;
+
   /// Mode that describes whether the LUN has to be mounted as a datastore or
   /// attached as a LUN
   final pulumi.Input<String?>? mountOption;
+
   /// Device path
   final pulumi.Input<String> path;
+
   /// Azure resource ID of the iSCSI target
   final pulumi.Input<String> targetId;
 
@@ -19,7 +22,7 @@ class DiskPoolVolumeResponse {
   /// [mountOption] Mode that describes whether the LUN has to be mounted as a datastore or
   /// [path] Device path
   /// [targetId] Azure resource ID of the iSCSI target
-  DiskPoolVolumeResponse({
+  new({
     required this.lunName,
     pulumi.Input<String?>? mountOption,
     required this.path,
@@ -35,12 +38,15 @@ class DiskPoolVolumeResponse {
     };
   }
 
-  factory DiskPoolVolumeResponse.fromMap(Map<String, dynamic> map) {
-    return DiskPoolVolumeResponse(
-      lunName: pulumi.Input.fromValue(map['lunName'] as String),
-      mountOption: (() { final guardedValue = map['mountOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      targetId: pulumi.Input.fromValue(map['targetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lunName: pulumi.decodeInput(map['lunName'], pulumi.decodeString),
+      mountOption: pulumi.decodeOptionalInput(
+        map['mountOption'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
     );
   }
 }

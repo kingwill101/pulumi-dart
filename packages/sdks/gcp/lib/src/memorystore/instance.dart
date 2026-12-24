@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_automated_backup_config.dart';
 import 'instance_cross_instance_replication_config.dart';
@@ -3810,24 +3811,33 @@ class Instance extends pulumi.CustomResource {
   /// The name of the ACL policy to attach to the instance.
   /// Format: projects/{project}/locations/{location}/aclPolicies/{acl_policy}
   late final pulumi.Output<String?> aclPolicy;
+
   /// Optional. Authorization mode of the instance. Possible values:
   /// AUTH_DISABLED
   /// IAM_AUTH
   /// TOKEN_AUTH
   late final pulumi.Output<String> authorizationMode;
+
   /// The automated backup config for a instance.
   /// Structure is documented below.
-  late final pulumi.Output<InstanceAutomatedBackupConfig?> automatedBackupConfig;
+  late final pulumi.Output<InstanceAutomatedBackupConfig?>
+  automatedBackupConfig;
+
   /// This field is used to determine the available maintenance versions for the self service update.
   late final pulumi.Output<List<String>> availableMaintenanceVersions;
+
   /// The backup collection full resource name.
   /// Example: projects/{project}/locations/{location}/backupCollections/{collection}
   late final pulumi.Output<String> backupCollection;
+
   /// Output only. Creation timestamp of the instance.
   late final pulumi.Output<String> createTime;
+
   /// Cross instance replication config
   /// Structure is documented below.
-  late final pulumi.Output<InstanceCrossInstanceReplicationConfig> crossInstanceReplicationConfig;
+  late final pulumi.Output<InstanceCrossInstanceReplicationConfig>
+  crossInstanceReplicationConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3835,32 +3845,45 @@ class Instance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. If set to true deletion of the instance will fail.
   late final pulumi.Output<bool?> deletionProtectionEnabled;
+
   /// Immutable. User inputs for the auto-created endpoints connections.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceDesiredAutoCreatedEndpoint>?> desiredAutoCreatedEndpoints;
+  late final pulumi.Output<List<InstanceDesiredAutoCreatedEndpoint>?>
+  desiredAutoCreatedEndpoints;
+
   /// `desiredPscAutoConnections` is deprecated  Use `desiredAutoCreatedEndpoints` instead `pulumi import` will only work with desiredAutoCreatedEndpoints`.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceDesiredPscAutoConnection>?> desiredPscAutoConnections;
+  late final pulumi.Output<List<InstanceDesiredPscAutoConnection>?>
+  desiredPscAutoConnections;
+
   /// (Deprecated)
   /// Deprecated. Output only. Endpoints clients can connect to the instance through.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceDiscoveryEndpoint>> discoveryEndpoints;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// This field represents the actual maintenance version of the cluster.
   late final pulumi.Output<String> effectiveMaintenanceVersion;
+
   /// Endpoints for the instance.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceEndpoint>> endpoints;
+
   /// Optional. User-provided engine configurations for the instance.
   late final pulumi.Output<Map<String, String>?> engineConfigs;
+
   /// Optional. Engine version of the instance.
   late final pulumi.Output<String> engineVersion;
+
   /// GCS source for the instance.
   /// Structure is documented below.
   late final pulumi.Output<InstanceGcsSource?> gcsSource;
+
   /// Required. The ID to use for the instance, which will become the final component of
   /// the instance's resource name.
   /// This value is subject to the following restrictions:
@@ -3870,43 +3893,57 @@ class Instance extends pulumi.CustomResource {
   /// * Must not end with a hyphen
   /// * Must be unique within a location
   late final pulumi.Output<String> instanceId;
+
   /// Whether the ACL policy is in sync with the cluster.
   late final pulumi.Output<bool> isAclPolicyInSync;
+
   /// The KMS key used to encrypt the at-rest data of the cluster
   late final pulumi.Output<String?> kmsKey;
+
   /// Optional. Labels to represent user-provided metadata.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122. See documentation for resource type `memorystore.googleapis.com/CertificateAuthority`.
   late final pulumi.Output<String> location;
+
   /// Maintenance policy for a cluster
   /// Structure is documented below.
   late final pulumi.Output<InstanceMaintenancePolicy?> maintenancePolicy;
+
   /// Upcoming maintenance schedule.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceMaintenanceSchedule>> maintenanceSchedules;
+  late final pulumi.Output<List<InstanceMaintenanceSchedule>>
+  maintenanceSchedules;
+
   /// This field can be used to trigger self service update to indicate the desired maintenance version. The input to this field can be determined by the availableMaintenanceVersions field.
   /// *Note*: This field can only be specified when updating an existing cluster to a newer version. Downgrades are currently not supported!
   late final pulumi.Output<String?> maintenanceVersion;
+
   /// Managed backup source for the instance.
   /// Structure is documented below.
   late final pulumi.Output<InstanceManagedBackupSource?> managedBackupSource;
+
   /// Instance's Certificate Authority. This field will only be populated if instance's transitEncryptionMode is SERVER_AUTHENTICATION
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceManagedServerCa>> managedServerCas;
+
   /// Optional. cluster or cluster-disabled.
   /// Possible values:
   /// CLUSTER
   /// CLUSTER_DISABLED
   /// Possible values are: `CLUSTER`, `CLUSTER_DISABLED`.
   late final pulumi.Output<String> mode;
+
   /// Identifier. Unique name of the instance.
   /// Format: projects/{project}/locations/{location}/instances/{instance}
   late final pulumi.Output<String> name;
+
   /// Represents configuration for nodes of the instance.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceNodeConfig>> nodeConfigs;
+
   /// Optional. Machine type for individual nodes of the instance.
   /// Possible values:
   /// SHARED_CORE_NANO
@@ -3920,34 +3957,45 @@ class Instance extends pulumi.CustomResource {
   /// STANDARD_LARGE
   /// HIGHMEM_2XLARGE
   late final pulumi.Output<String> nodeType;
+
   /// Represents persistence configuration for a instance.
   /// Structure is documented below.
   late final pulumi.Output<InstancePersistenceConfig> persistenceConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configuration of a service attachment of the cluster, for creating PSC connections.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstancePscAttachmentDetail>> pscAttachmentDetails;
+  late final pulumi.Output<List<InstancePscAttachmentDetail>>
+  pscAttachmentDetails;
+
   /// (Deprecated)
   /// Output only. User inputs and resource details of the auto-created PSC connections.
   /// Structure is documented below.
   late final pulumi.Output<List<InstancePscAutoConnection>> pscAutoConnections;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Optional. Number of replica nodes per shard. If omitted the default is 0 replicas.
   late final pulumi.Output<int> replicaCount;
+
   /// The serverCaMode for the TLS enabled Memorystore instance.
   /// If not provided, GOOGLE_MANAGED_PER_INSTANCE_CA will be used as default
   /// Possible values are: `GOOGLE_MANAGED_PER_INSTANCE_CA`, `GOOGLE_MANAGED_SHARED_CA`, `CUSTOMER_MANAGED_CAS_CA`, `SERVER_CA_MODE_UNSPECIFIED`.
   late final pulumi.Output<String> serverCaMode;
+
   /// The resource name of the server CA pool for an instance with CUSTOMER_MANAGED_CAS_CA
   /// as the server_ca_mode.
   /// Format: projects/{project}/locations/{region}/caPools/{caPoolId}
   late final pulumi.Output<String?> serverCaPool;
+
   /// Required. Number of shards for the instance.
   late final pulumi.Output<int> shardCount;
+
   /// Output only. Current state of the instance.
   /// Possible values:
   /// CREATING
@@ -3955,21 +4003,27 @@ class Instance extends pulumi.CustomResource {
   /// UPDATING
   /// DELETING
   late final pulumi.Output<String> state;
+
   /// Additional information about the state of the instance.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceStateInfo>> stateInfos;
+
   /// Optional. Immutable. In-transit encryption mode of the instance.
   /// Possible values:
   /// TRANSIT_ENCRYPTION_DISABLED
   /// SERVER_AUTHENTICATION
   late final pulumi.Output<String> transitEncryptionMode;
+
   /// Output only. System assigned, unique identifier for the instance.
   late final pulumi.Output<String> uid;
+
   /// Output only. Latest update timestamp of the instance.
   late final pulumi.Output<String> updateTime;
+
   /// Zone distribution configuration for allocation of instance resources.
   /// Structure is documented below.
-  late final pulumi.Output<InstanceZoneDistributionConfig> zoneDistributionConfig;
+  late final pulumi.Output<InstanceZoneDistributionConfig>
+  zoneDistributionConfig;
 
   /// Creates a new [Instance].
   /// [name] The Pulumi resource name.
@@ -3980,59 +4034,203 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:memorystore/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String>('authorizationMode');
-    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossInstanceReplicationConfig = registerOutput<InstanceCrossInstanceReplicationConfig>('crossInstanceReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceCrossInstanceReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossInstanceReplicationConfig =
+        registerOutput<InstanceCrossInstanceReplicationConfig>(
+          'crossInstanceReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceCrossInstanceReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    desiredAutoCreatedEndpoints = registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>('desiredAutoCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredAutoCreatedEndpoint>(guardedValue, (value) => InstanceDesiredAutoCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    desiredPscAutoConnections = registerOutput<List<InstanceDesiredPscAutoConnection>?>('desiredPscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredPscAutoConnection>(guardedValue, (value) => InstanceDesiredPscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDiscoveryEndpoint>(guardedValue, (value) => InstanceDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    endpoints = registerOutput<List<InstanceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceEndpoint>(guardedValue, (value) => InstanceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    engineConfigs = registerOutput<Map<String, String>?>('engineConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    desiredAutoCreatedEndpoints =
+        registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>(
+          'desiredAutoCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredAutoCreatedEndpoint.fromMap,
+            ),
+          ),
+        );
+    desiredPscAutoConnections =
+        registerOutput<List<InstanceDesiredPscAutoConnection>?>(
+          'desiredPscAutoConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredPscAutoConnection.fromMap,
+            ),
+          ),
+        );
+    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    endpoints = registerOutput<List<InstanceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceEndpoint.fromMap),
+      ),
+    );
+    engineConfigs = registerOutput<Map<String, String>?>(
+      'engineConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     engineVersion = registerOutput<String>('engineVersion');
-    gcsSource = registerOutput<InstanceGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsSource = registerOutput<InstanceGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGcsSource.fromMap),
+    );
     instanceId = registerOutput<String>('instanceId');
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<InstanceManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<InstanceManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceManagedServerCa>(guardedValue, (value) => InstanceManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
+    managedBackupSource = registerOutput<InstanceManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<InstanceManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceManagedServerCa.fromMap),
+      ),
+    );
     mode = registerOutput<String>('mode');
     this.name = registerOutput<String>('name');
-    nodeConfigs = registerOutput<List<InstanceNodeConfig>>('nodeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceNodeConfig>(guardedValue, (value) => InstanceNodeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeConfigs = registerOutput<List<InstanceNodeConfig>>(
+      'nodeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceNodeConfig.fromMap),
+      ),
+    );
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<InstancePersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<InstancePersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePersistenceConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>('pscAttachmentDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAttachmentDetail>(guardedValue, (value) => InstancePscAttachmentDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>('pscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAutoConnection>(guardedValue, (value) => InstancePscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>(
+      'pscAttachmentDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAttachmentDetail.fromMap),
+      ),
+    );
+    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>(
+      'pscAutoConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAutoConnection.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicaCount = registerOutput<int>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
     serverCaPool = registerOutput<String?>('serverCaPool');
     shardCount = registerOutput<int>('shardCount');
     state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<InstanceStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceStateInfo>(guardedValue, (value) => InstanceStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<InstanceStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -4054,58 +4252,202 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:memorystore/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String>('authorizationMode');
-    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossInstanceReplicationConfig = registerOutput<InstanceCrossInstanceReplicationConfig>('crossInstanceReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceCrossInstanceReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossInstanceReplicationConfig =
+        registerOutput<InstanceCrossInstanceReplicationConfig>(
+          'crossInstanceReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceCrossInstanceReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    desiredAutoCreatedEndpoints = registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>('desiredAutoCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredAutoCreatedEndpoint>(guardedValue, (value) => InstanceDesiredAutoCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    desiredPscAutoConnections = registerOutput<List<InstanceDesiredPscAutoConnection>?>('desiredPscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredPscAutoConnection>(guardedValue, (value) => InstanceDesiredPscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDiscoveryEndpoint>(guardedValue, (value) => InstanceDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    endpoints = registerOutput<List<InstanceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceEndpoint>(guardedValue, (value) => InstanceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    engineConfigs = registerOutput<Map<String, String>?>('engineConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    desiredAutoCreatedEndpoints =
+        registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>(
+          'desiredAutoCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredAutoCreatedEndpoint.fromMap,
+            ),
+          ),
+        );
+    desiredPscAutoConnections =
+        registerOutput<List<InstanceDesiredPscAutoConnection>?>(
+          'desiredPscAutoConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredPscAutoConnection.fromMap,
+            ),
+          ),
+        );
+    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    endpoints = registerOutput<List<InstanceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceEndpoint.fromMap),
+      ),
+    );
+    engineConfigs = registerOutput<Map<String, String>?>(
+      'engineConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     engineVersion = registerOutput<String>('engineVersion');
-    gcsSource = registerOutput<InstanceGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsSource = registerOutput<InstanceGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGcsSource.fromMap),
+    );
     instanceId = registerOutput<String>('instanceId');
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<InstanceManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<InstanceManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceManagedServerCa>(guardedValue, (value) => InstanceManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
+    managedBackupSource = registerOutput<InstanceManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<InstanceManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceManagedServerCa.fromMap),
+      ),
+    );
     mode = registerOutput<String>('mode');
     this.name = registerOutput<String>('name');
-    nodeConfigs = registerOutput<List<InstanceNodeConfig>>('nodeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceNodeConfig>(guardedValue, (value) => InstanceNodeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeConfigs = registerOutput<List<InstanceNodeConfig>>(
+      'nodeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceNodeConfig.fromMap),
+      ),
+    );
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<InstancePersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<InstancePersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePersistenceConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>('pscAttachmentDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAttachmentDetail>(guardedValue, (value) => InstancePscAttachmentDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>('pscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAutoConnection>(guardedValue, (value) => InstancePscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>(
+      'pscAttachmentDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAttachmentDetail.fromMap),
+      ),
+    );
+    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>(
+      'pscAutoConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAutoConnection.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicaCount = registerOutput<int>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
     serverCaPool = registerOutput<String?>('serverCaPool');
     shardCount = registerOutput<int>('shardCount');
     this.state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<InstanceStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceStateInfo>(guardedValue, (value) => InstanceStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<InstanceStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -4115,55 +4457,199 @@ class Instance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String>('authorizationMode');
-    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<InstanceAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossInstanceReplicationConfig = registerOutput<InstanceCrossInstanceReplicationConfig>('crossInstanceReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceCrossInstanceReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossInstanceReplicationConfig =
+        registerOutput<InstanceCrossInstanceReplicationConfig>(
+          'crossInstanceReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceCrossInstanceReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    desiredAutoCreatedEndpoints = registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>('desiredAutoCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredAutoCreatedEndpoint>(guardedValue, (value) => InstanceDesiredAutoCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    desiredPscAutoConnections = registerOutput<List<InstanceDesiredPscAutoConnection>?>('desiredPscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredPscAutoConnection>(guardedValue, (value) => InstanceDesiredPscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDiscoveryEndpoint>(guardedValue, (value) => InstanceDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    endpoints = registerOutput<List<InstanceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceEndpoint>(guardedValue, (value) => InstanceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    engineConfigs = registerOutput<Map<String, String>?>('engineConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    desiredAutoCreatedEndpoints =
+        registerOutput<List<InstanceDesiredAutoCreatedEndpoint>?>(
+          'desiredAutoCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredAutoCreatedEndpoint.fromMap,
+            ),
+          ),
+        );
+    desiredPscAutoConnections =
+        registerOutput<List<InstanceDesiredPscAutoConnection>?>(
+          'desiredPscAutoConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredPscAutoConnection.fromMap,
+            ),
+          ),
+        );
+    discoveryEndpoints = registerOutput<List<InstanceDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    endpoints = registerOutput<List<InstanceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceEndpoint.fromMap),
+      ),
+    );
+    engineConfigs = registerOutput<Map<String, String>?>(
+      'engineConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     engineVersion = registerOutput<String>('engineVersion');
-    gcsSource = registerOutput<InstanceGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsSource = registerOutput<InstanceGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGcsSource.fromMap),
+    );
     instanceId = registerOutput<String>('instanceId');
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<InstanceManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<InstanceManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceManagedServerCa>(guardedValue, (value) => InstanceManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
+    managedBackupSource = registerOutput<InstanceManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<InstanceManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceManagedServerCa.fromMap),
+      ),
+    );
     mode = registerOutput<String>('mode');
-    this.name = registerOutput<String>('name');
-    nodeConfigs = registerOutput<List<InstanceNodeConfig>>('nodeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceNodeConfig>(guardedValue, (value) => InstanceNodeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nodeConfigs = registerOutput<List<InstanceNodeConfig>>(
+      'nodeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceNodeConfig.fromMap),
+      ),
+    );
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<InstancePersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<InstancePersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePersistenceConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>('pscAttachmentDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAttachmentDetail>(guardedValue, (value) => InstancePscAttachmentDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>('pscAutoConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstancePscAutoConnection>(guardedValue, (value) => InstancePscAutoConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscAttachmentDetails = registerOutput<List<InstancePscAttachmentDetail>>(
+      'pscAttachmentDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAttachmentDetail.fromMap),
+      ),
+    );
+    pscAutoConnections = registerOutput<List<InstancePscAutoConnection>>(
+      'pscAutoConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstancePscAutoConnection.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicaCount = registerOutput<int>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
     serverCaPool = registerOutput<String?>('serverCaPool');
     shardCount = registerOutput<int>('shardCount');
     state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<InstanceStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceStateInfo>(guardedValue, (value) => InstanceStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<InstanceStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<InstanceZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 }

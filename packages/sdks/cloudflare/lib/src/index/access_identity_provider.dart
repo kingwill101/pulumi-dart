@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_identity_provider_args.dart';
 import 'access_identity_provider_config.dart';
 import 'access_identity_provider_saml_certificate_set.dart';
@@ -289,24 +290,33 @@ import 'access_identity_provider_state.dart';
 class AccessIdentityProvider extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/).
   late final pulumi.Output<AccessIdentityProviderConfig> config;
+
   /// The name of the identity provider, shown to users on the login page.
   late final pulumi.Output<String> name;
+
   /// Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
   late final pulumi.Output<bool?> readOnly;
+
   /// The SAML encryption certificate set details, including current and previous certificates.
   /// Only present for SAML identity providers with a certificate set assigned.
-  late final pulumi.Output<AccessIdentityProviderSamlCertificateSet> samlCertificateSet;
+  late final pulumi.Output<AccessIdentityProviderSamlCertificateSet>
+  samlCertificateSet;
+
   /// The UID of the SAML encryption certificate set assigned to this Identity Provider.
   /// Only present for SAML identity providers with encryption configured.
   /// Create a certificate set via POST to `/identity_providers/{id}/saml_certificate`.
   late final pulumi.Output<String?> samlCertificateSetId;
+
   /// The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider.
   late final pulumi.Output<AccessIdentityProviderScimConfig> scimConfig;
+
   /// The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/).
   /// Available values: "onetimepin", "azureAD", "saml", "centrify", "facebook", "github", "google-apps", "google", "linkedin", "oidc", "duo", "okta", "onelogin", "pingone", "yandex", "cloudflare", "passkeys".
   late final pulumi.Output<String> type;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -319,18 +329,37 @@ class AccessIdentityProvider extends pulumi.CustomResource {
     AccessIdentityProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessIdentityProvider:AccessIdentityProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessIdentityProvider:AccessIdentityProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    config = registerOutput<AccessIdentityProviderConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AccessIdentityProviderConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     readOnly = registerOutput<bool?>('readOnly');
-    samlCertificateSet = registerOutput<AccessIdentityProviderSamlCertificateSet>('samlCertificateSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderSamlCertificateSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlCertificateSet =
+        registerOutput<AccessIdentityProviderSamlCertificateSet>(
+          'samlCertificateSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessIdentityProviderSamlCertificateSet.fromMap,
+          ),
+        );
     samlCertificateSetId = registerOutput<String?>('samlCertificateSetId');
-    scimConfig = registerOutput<AccessIdentityProviderScimConfig>('scimConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderScimConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scimConfig = registerOutput<AccessIdentityProviderScimConfig>(
+      'scimConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderScimConfig.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     zoneId = registerOutput<String?>('zoneId');
   }
@@ -354,18 +383,37 @@ class AccessIdentityProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessIdentityProvider:AccessIdentityProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessIdentityProvider:AccessIdentityProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    config = registerOutput<AccessIdentityProviderConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AccessIdentityProviderConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     readOnly = registerOutput<bool?>('readOnly');
-    samlCertificateSet = registerOutput<AccessIdentityProviderSamlCertificateSet>('samlCertificateSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderSamlCertificateSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlCertificateSet =
+        registerOutput<AccessIdentityProviderSamlCertificateSet>(
+          'samlCertificateSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessIdentityProviderSamlCertificateSet.fromMap,
+          ),
+        );
     samlCertificateSetId = registerOutput<String?>('samlCertificateSetId');
-    scimConfig = registerOutput<AccessIdentityProviderScimConfig>('scimConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderScimConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scimConfig = registerOutput<AccessIdentityProviderScimConfig>(
+      'scimConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderScimConfig.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     zoneId = registerOutput<String?>('zoneId');
   }
@@ -380,12 +428,31 @@ class AccessIdentityProvider extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    config = registerOutput<AccessIdentityProviderConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    config = registerOutput<AccessIdentityProviderConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     readOnly = registerOutput<bool?>('readOnly');
-    samlCertificateSet = registerOutput<AccessIdentityProviderSamlCertificateSet>('samlCertificateSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderSamlCertificateSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlCertificateSet =
+        registerOutput<AccessIdentityProviderSamlCertificateSet>(
+          'samlCertificateSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessIdentityProviderSamlCertificateSet.fromMap,
+          ),
+        );
     samlCertificateSetId = registerOutput<String?>('samlCertificateSetId');
-    scimConfig = registerOutput<AccessIdentityProviderScimConfig>('scimConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessIdentityProviderScimConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scimConfig = registerOutput<AccessIdentityProviderScimConfig>(
+      'scimConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessIdentityProviderScimConfig.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     zoneId = registerOutput<String?>('zoneId');
   }

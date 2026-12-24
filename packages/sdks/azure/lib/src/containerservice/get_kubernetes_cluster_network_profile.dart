@@ -2,43 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterNetworkProfile {
+class const GetKubernetesClusterNetworkProfile({
   /// IP address within the Kubernetes service address range used by cluster service discovery (kube-dns).
-  final pulumi.Input<String> dnsServiceIp;
+  required final pulumi.Input<String> dnsServiceIp,
+
   /// IP address (in CIDR notation) used as the Docker bridge IP address on nodes.
-  final pulumi.Input<String> dockerBridgeCidr;
-  final pulumi.Input<String> loadBalancerSku;
+  required final pulumi.Input<String> dockerBridgeCidr,
+  required final pulumi.Input<String> loadBalancerSku,
+
   /// Network plugin used such as `azure` or `kubenet`.
-  final pulumi.Input<String> networkPlugin;
+  required final pulumi.Input<String> networkPlugin,
+
   /// Network policy to be used with Azure CNI. e.g. `calico` or `azure`
-  final pulumi.Input<String> networkPolicy;
+  required final pulumi.Input<String> networkPolicy,
+
   /// The outbound (egress) routing method which is used for cluster egress traffic.
-  final pulumi.Input<String> outboundType;
+  required final pulumi.Input<String> outboundType,
+
   /// The CIDR used for pod IP addresses.
-  final pulumi.Input<String> podCidr;
+  required final pulumi.Input<String> podCidr,
+
   /// Network range used by the Kubernetes service.
-  final pulumi.Input<String> serviceCidr;
-
-  /// Creates a new [GetKubernetesClusterNetworkProfile].
-  /// [dnsServiceIp] IP address within the Kubernetes service address range used by cluster service discovery (kube-dns).
-  /// [dockerBridgeCidr] IP address (in CIDR notation) used as the Docker bridge IP address on nodes.
-  /// [loadBalancerSku] Required.
-  /// [networkPlugin] Network plugin used such as `azure` or `kubenet`.
-  /// [networkPolicy] Network policy to be used with Azure CNI. e.g. `calico` or `azure`
-  /// [outboundType] The outbound (egress) routing method which is used for cluster egress traffic.
-  /// [podCidr] The CIDR used for pod IP addresses.
-  /// [serviceCidr] Network range used by the Kubernetes service.
-  const GetKubernetesClusterNetworkProfile({
-    required this.dnsServiceIp,
-    required this.dockerBridgeCidr,
-    required this.loadBalancerSku,
-    required this.networkPlugin,
-    required this.networkPolicy,
-    required this.outboundType,
-    required this.podCidr,
-    required this.serviceCidr,
-  });
-
+  required final pulumi.Input<String> serviceCidr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsServiceIp': dnsServiceIp,
@@ -52,16 +38,34 @@ class GetKubernetesClusterNetworkProfile {
     };
   }
 
-  factory GetKubernetesClusterNetworkProfile.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterNetworkProfile(
-      dnsServiceIp: pulumi.Input.fromValue(map['dnsServiceIp'] as String),
-      dockerBridgeCidr: pulumi.Input.fromValue(map['dockerBridgeCidr'] as String),
-      loadBalancerSku: pulumi.Input.fromValue(map['loadBalancerSku'] as String),
-      networkPlugin: pulumi.Input.fromValue(map['networkPlugin'] as String),
-      networkPolicy: pulumi.Input.fromValue(map['networkPolicy'] as String),
-      outboundType: pulumi.Input.fromValue(map['outboundType'] as String),
-      podCidr: pulumi.Input.fromValue(map['podCidr'] as String),
-      serviceCidr: pulumi.Input.fromValue(map['serviceCidr'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServiceIp: pulumi.decodeInput(
+        map['dnsServiceIp'],
+        pulumi.decodeString,
+      ),
+      dockerBridgeCidr: pulumi.decodeInput(
+        map['dockerBridgeCidr'],
+        pulumi.decodeString,
+      ),
+      loadBalancerSku: pulumi.decodeInput(
+        map['loadBalancerSku'],
+        pulumi.decodeString,
+      ),
+      networkPlugin: pulumi.decodeInput(
+        map['networkPlugin'],
+        pulumi.decodeString,
+      ),
+      networkPolicy: pulumi.decodeInput(
+        map['networkPolicy'],
+        pulumi.decodeString,
+      ),
+      outboundType: pulumi.decodeInput(
+        map['outboundType'],
+        pulumi.decodeString,
+      ),
+      podCidr: pulumi.decodeInput(map['podCidr'], pulumi.decodeString),
+      serviceCidr: pulumi.decodeInput(map['serviceCidr'], pulumi.decodeString),
     );
   }
 }

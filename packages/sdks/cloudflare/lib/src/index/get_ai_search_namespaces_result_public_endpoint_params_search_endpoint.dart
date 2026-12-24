@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint {
+class const GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint({
   /// Disable search endpoint for this public endpoint.
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint].
-  /// [disabled] Disable search endpoint for this public endpoint.
-  const GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchNamespacesResultPublicEndpointParamsSearchEndpoint(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_association_args.dart';
 import 'resource_association_state.dart';
 
@@ -142,8 +143,10 @@ import 'resource_association_state.dart';
 class ResourceAssociation extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the resource to associate with the RAM Resource Share.
   late final pulumi.Output<String> resourceArn;
+
   /// ARN of the RAM Resource Share.
   late final pulumi.Output<String> resourceShareArn;
 
@@ -156,11 +159,11 @@ class ResourceAssociation extends pulumi.CustomResource {
     ResourceAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceAssociation:ResourceAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ram/resourceAssociation:ResourceAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     resourceShareArn = registerOutput<String>('resourceShareArn');
@@ -185,11 +188,11 @@ class ResourceAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceAssociation:ResourceAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ram/resourceAssociation:ResourceAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     resourceShareArn = registerOutput<String>('resourceShareArn');

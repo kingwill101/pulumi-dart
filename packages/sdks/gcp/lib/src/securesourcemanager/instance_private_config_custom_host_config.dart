@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstancePrivateConfigCustomHostConfig {
+class const InstancePrivateConfigCustomHostConfig({
   /// API hostname.
-  final pulumi.Input<String> api;
+  required final pulumi.Input<String> api,
+
   /// Git HTTP hostname.
-  final pulumi.Input<String> gitHttp;
+  required final pulumi.Input<String> gitHttp,
+
   /// Git SSH hostname.
-  final pulumi.Input<String> gitSsh;
+  required final pulumi.Input<String> gitSsh,
+
   /// HTML hostname.
-  final pulumi.Input<String> html;
-
-  /// Creates a new [InstancePrivateConfigCustomHostConfig].
-  /// [api] API hostname.
-  /// [gitHttp] Git HTTP hostname.
-  /// [gitSsh] Git SSH hostname.
-  /// [html] HTML hostname.
-  const InstancePrivateConfigCustomHostConfig({
-    required this.api,
-    required this.gitHttp,
-    required this.gitSsh,
-    required this.html,
-  });
-
+  required final pulumi.Input<String> html,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'api': api,
@@ -33,12 +24,12 @@ class InstancePrivateConfigCustomHostConfig {
     };
   }
 
-  factory InstancePrivateConfigCustomHostConfig.fromMap(Map<String, dynamic> map) {
-    return InstancePrivateConfigCustomHostConfig(
-      api: pulumi.Input.fromValue(map['api'] as String),
-      gitHttp: pulumi.Input.fromValue(map['gitHttp'] as String),
-      gitSsh: pulumi.Input.fromValue(map['gitSsh'] as String),
-      html: pulumi.Input.fromValue(map['html'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      api: pulumi.decodeInput(map['api'], pulumi.decodeString),
+      gitHttp: pulumi.decodeInput(map['gitHttp'], pulumi.decodeString),
+      gitSsh: pulumi.decodeInput(map['gitSsh'], pulumi.decodeString),
+      html: pulumi.decodeInput(map['html'], pulumi.decodeString),
     );
   }
 }

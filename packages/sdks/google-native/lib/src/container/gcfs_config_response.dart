@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GcfsConfig contains configurations of Google Container File System (image streaming).
-class GcfsConfigResponse {
+class const GcfsConfigResponse({
   /// Whether to use GCFS.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GcfsConfigResponse].
-  /// [enabled] Whether to use GCFS.
-  const GcfsConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GcfsConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GcfsConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

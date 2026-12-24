@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication type to use.
-enum ServiceNowAuthenticationType implements pulumi.PulumiEnum<String> {
+enum ServiceNowAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   basic("Basic"),
   oAuth2("OAuth2");
 
-  const ServiceNowAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceNowAuthenticationType fromValue(String value) {
-    for (final item in ServiceNowAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceNowAuthenticationType value: $value');
-  }
+  static ServiceNowAuthenticationType fromValue(String value) =>
+      switch (value) {
+        "Basic" => .basic,
+        "OAuth2" => .oAuth2,
+        _ => throw ArgumentError(
+          'Unknown ServiceNowAuthenticationType value: $value',
+        ),
+      };
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the source resource that this restore point collection is created from.
-class RestorePointCollectionSourcePropertiesResponse {
+class const RestorePointCollectionSourcePropertiesResponse({
   /// Resource Id of the source resource used to create this restore point collection
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Location of the source resource used to create this restore point collection.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [RestorePointCollectionSourcePropertiesResponse].
-  /// [id] Resource Id of the source resource used to create this restore point collection
-  /// [location] Location of the source resource used to create this restore point collection.
-  const RestorePointCollectionSourcePropertiesResponse({
-    this.id,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'location': location,
-    };
+    return <String, dynamic>{'id': ?id, 'location': location};
   }
 
-  factory RestorePointCollectionSourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return RestorePointCollectionSourcePropertiesResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'vnet_route_response.dart';
 import 'web_app_vnet_connection_slot_args.dart';
@@ -18,26 +19,37 @@ import 'web_app_vnet_connection_slot_args.dart';
 class WebAppVnetConnectionSlot extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection.
   late final pulumi.Output<String?> certBlob;
+
   /// The client certificate thumbprint.
   late final pulumi.Output<String> certThumbprint;
+
   /// DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses.
   late final pulumi.Output<String?> dnsServers;
+
   /// Flag that is used to denote if this is VNET injection
   late final pulumi.Output<bool?> isSwift;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// &lt;code&gt;true&lt;/code&gt; if a resync is required; otherwise, &lt;code&gt;false&lt;/code&gt;.
   late final pulumi.Output<bool> resyncRequired;
+
   /// The routes that this Virtual Network connection uses.
   late final pulumi.Output<List<VnetRouteResponse>> routes;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The Virtual Network's resource ID.
   late final pulumi.Output<String?> vnetResourceId;
 
@@ -50,11 +62,11 @@ class WebAppVnetConnectionSlot extends pulumi.CustomResource {
     WebAppVnetConnectionSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppVnetConnectionSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppVnetConnectionSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certBlob = registerOutput<String?>('certBlob');
     certThumbprint = registerOutput<String>('certThumbprint');
@@ -63,8 +75,18 @@ class WebAppVnetConnectionSlot extends pulumi.CustomResource {
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
     resyncRequired = registerOutput<bool>('resyncRequired');
-    routes = registerOutput<List<VnetRouteResponse>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VnetRouteResponse>(guardedValue, (value) => VnetRouteResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routes = registerOutput<List<VnetRouteResponse>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VnetRouteResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     vnetResourceId = registerOutput<String?>('vnetResourceId');
   }
@@ -84,10 +106,20 @@ class WebAppVnetConnectionSlot extends pulumi.CustomResource {
     dnsServers = registerOutput<String?>('dnsServers');
     isSwift = registerOutput<bool?>('isSwift');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resyncRequired = registerOutput<bool>('resyncRequired');
-    routes = registerOutput<List<VnetRouteResponse>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VnetRouteResponse>(guardedValue, (value) => VnetRouteResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routes = registerOutput<List<VnetRouteResponse>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VnetRouteResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     vnetResourceId = registerOutput<String?>('vnetResourceId');
   }

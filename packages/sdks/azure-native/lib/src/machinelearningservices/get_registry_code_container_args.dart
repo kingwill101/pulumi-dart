@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistryCodeContainer.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_registry_code_container_args_doc}
-class GetRegistryCodeContainerArgs {
+class const GetRegistryCodeContainerArgs({
   /// Container name.
-  final pulumi.Input<String> codeName;
+  required final pulumi.Input<String> codeName,
+
   /// Name of Azure Machine Learning registry. This is case-insensitive
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRegistryCodeContainerArgs].
-  /// [codeName] Container name.
-  /// [registryName] Name of Azure Machine Learning registry. This is case-insensitive
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRegistryCodeContainerArgs({
-    required this.codeName,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codeName': codeName,
@@ -32,11 +24,17 @@ class GetRegistryCodeContainerArgs {
     };
   }
 
-  factory GetRegistryCodeContainerArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistryCodeContainerArgs(
-      codeName: pulumi.Input.fromValue(map['codeName'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeName: pulumi.decodeInput(map['codeName'], pulumi.decodeString),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

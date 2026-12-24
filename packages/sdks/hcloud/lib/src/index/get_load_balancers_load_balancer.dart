@@ -1,67 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_load_balancers_load_balancer_algorithm.dart';
 import 'get_load_balancers_load_balancer_service.dart';
 import 'get_load_balancers_load_balancer_target.dart';
 
-class GetLoadBalancersLoadBalancer {
-  final pulumi.Input<List<GetLoadBalancersLoadBalancerAlgorithm>> algorithms;
-  final pulumi.Input<bool> deleteProtection;
-  final pulumi.Input<int> id;
-  final pulumi.Input<String> ipv4;
-  final pulumi.Input<int> ipv4Id;
-  final pulumi.Input<String> ipv6;
-  final pulumi.Input<int> ipv6Id;
-  final pulumi.Input<Map<String, String>> labels;
-  final pulumi.Input<String> loadBalancerType;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<int> networkId;
-  final pulumi.Input<String> networkIp;
-  final pulumi.Input<String> networkZone;
-  final pulumi.Input<List<GetLoadBalancersLoadBalancerService>> services;
-  final pulumi.Input<List<GetLoadBalancersLoadBalancerTarget>> targets;
-
-  /// Creates a new [GetLoadBalancersLoadBalancer].
-  /// [algorithms] Required.
-  /// [deleteProtection] Required.
-  /// [id] Required.
-  /// [ipv4] Required.
-  /// [ipv4Id] Required.
-  /// [ipv6] Required.
-  /// [ipv6Id] Required.
-  /// [labels] Required.
-  /// [loadBalancerType] Required.
-  /// [location] Required.
-  /// [name] Optional.
-  /// [networkId] Required.
-  /// [networkIp] Required.
-  /// [networkZone] Required.
-  /// [services] Required.
-  /// [targets] Required.
-  const GetLoadBalancersLoadBalancer({
-    required this.algorithms,
-    required this.deleteProtection,
-    required this.id,
-    required this.ipv4,
-    required this.ipv4Id,
-    required this.ipv6,
-    required this.ipv6Id,
-    required this.labels,
-    required this.loadBalancerType,
-    required this.location,
-    this.name,
-    required this.networkId,
-    required this.networkIp,
-    required this.networkZone,
-    required this.services,
-    required this.targets,
-  });
-
+class const GetLoadBalancersLoadBalancer({
+  required final pulumi.Input<List<GetLoadBalancersLoadBalancerAlgorithm>>
+  algorithms,
+  required final pulumi.Input<bool> deleteProtection,
+  required final pulumi.Input<int> id,
+  required final pulumi.Input<String> ipv4,
+  required final pulumi.Input<int> ipv4Id,
+  required final pulumi.Input<String> ipv6,
+  required final pulumi.Input<int> ipv6Id,
+  required final pulumi.Input<Map<String, String>> labels,
+  required final pulumi.Input<String> loadBalancerType,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<int> networkId,
+  required final pulumi.Input<String> networkIp,
+  required final pulumi.Input<String> networkZone,
+  required final pulumi.Input<List<GetLoadBalancersLoadBalancerService>>
+  services,
+  required final pulumi.Input<List<GetLoadBalancersLoadBalancerTarget>> targets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'algorithms': pulumi.Input.mapInputValue<List<GetLoadBalancersLoadBalancerAlgorithm>, List<Map<String, dynamic>>>(algorithms, (value) => pulumi.Input.encodeList<GetLoadBalancersLoadBalancerAlgorithm, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'algorithms':
+          pulumi.Input.mapInputValue<
+            List<GetLoadBalancersLoadBalancerAlgorithm>,
+            List<Map<String, dynamic>>
+          >(
+            algorithms,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLoadBalancersLoadBalancerAlgorithm,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'deleteProtection': deleteProtection,
       'id': id,
       'ipv4': ipv4,
@@ -75,29 +53,78 @@ class GetLoadBalancersLoadBalancer {
       'networkId': networkId,
       'networkIp': networkIp,
       'networkZone': networkZone,
-      'services': pulumi.Input.mapInputValue<List<GetLoadBalancersLoadBalancerService>, List<Map<String, dynamic>>>(services, (value) => pulumi.Input.encodeList<GetLoadBalancersLoadBalancerService, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'targets': pulumi.Input.mapInputValue<List<GetLoadBalancersLoadBalancerTarget>, List<Map<String, dynamic>>>(targets, (value) => pulumi.Input.encodeList<GetLoadBalancersLoadBalancerTarget, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'services':
+          pulumi.Input.mapInputValue<
+            List<GetLoadBalancersLoadBalancerService>,
+            List<Map<String, dynamic>>
+          >(
+            services,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLoadBalancersLoadBalancerService,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'targets':
+          pulumi.Input.mapInputValue<
+            List<GetLoadBalancersLoadBalancerTarget>,
+            List<Map<String, dynamic>>
+          >(
+            targets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLoadBalancersLoadBalancerTarget,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetLoadBalancersLoadBalancer.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancersLoadBalancer(
-      algorithms: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLoadBalancersLoadBalancerAlgorithm>(map['algorithms']!, (value) => GetLoadBalancersLoadBalancerAlgorithm.fromMap((value as Map).cast<String, dynamic>()))),
-      deleteProtection: pulumi.Input.fromValue(map['deleteProtection'] as bool),
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
-      ipv4: pulumi.Input.fromValue(map['ipv4'] as String),
-      ipv4Id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ipv4Id'])),
-      ipv6: pulumi.Input.fromValue(map['ipv6'] as String),
-      ipv6Id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ipv6Id'])),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      loadBalancerType: pulumi.Input.fromValue(map['loadBalancerType'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['networkId'])),
-      networkIp: pulumi.Input.fromValue(map['networkIp'] as String),
-      networkZone: pulumi.Input.fromValue(map['networkZone'] as String),
-      services: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLoadBalancersLoadBalancerService>(map['services']!, (value) => GetLoadBalancersLoadBalancerService.fromMap((value as Map).cast<String, dynamic>()))),
-      targets: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLoadBalancersLoadBalancerTarget>(map['targets']!, (value) => GetLoadBalancersLoadBalancerTarget.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithms: pulumi.decodeInput(
+        map['algorithms'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLoadBalancersLoadBalancerAlgorithm.fromMap,
+        ),
+      ),
+      deleteProtection: pulumi.decodeInput(
+        map['deleteProtection'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
+      ipv4: pulumi.decodeInput(map['ipv4'], pulumi.decodeString),
+      ipv4Id: pulumi.decodeInput(map['ipv4Id'], pulumi.decodeInt),
+      ipv6: pulumi.decodeInput(map['ipv6'], pulumi.decodeString),
+      ipv6Id: pulumi.decodeInput(map['ipv6Id'], pulumi.decodeInt),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      loadBalancerType: pulumi.decodeInput(
+        map['loadBalancerType'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkId: pulumi.decodeInput(map['networkId'], pulumi.decodeInt),
+      networkIp: pulumi.decodeInput(map['networkIp'], pulumi.decodeString),
+      networkZone: pulumi.decodeInput(map['networkZone'], pulumi.decodeString),
+      services: pulumi.decodeInput(
+        map['services'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLoadBalancersLoadBalancerService.fromMap,
+        ),
+      ),
+      targets: pulumi.decodeInput(
+        map['targets'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLoadBalancersLoadBalancerTarget.fromMap,
+        ),
+      ),
     );
   }
 }

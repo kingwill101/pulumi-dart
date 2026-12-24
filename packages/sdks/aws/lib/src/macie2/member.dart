@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'member_args.dart';
 import 'member_state.dart';
 
@@ -185,32 +186,46 @@ import 'member_state.dart';
 class Member extends pulumi.CustomResource {
   /// AWS account ID for the account.
   late final pulumi.Output<String> accountId;
+
   /// AWS account ID for the administrator account.
   late final pulumi.Output<String> administratorAccountId;
+
   /// ARN of the account.
   late final pulumi.Output<String> arn;
+
   /// Email address for the account.
   late final pulumi.Output<String> email;
+
   /// Whether to send an email notification to the root user of each account that the invitation will be sent to. This notification is in addition to an alert that the root user receives in AWS Personal Health Dashboard. To send an email notification to the root user of each account, set this value to `true`.
   late final pulumi.Output<bool?> invitationDisableEmailNotification;
+
   /// Custom message to include in the invitation. Amazon Macie adds this message to the standard content that it sends for an invitation.
   late final pulumi.Output<String?> invitationMessage;
+
   /// Whether to send an invitation to a member.
   late final pulumi.Output<bool> invite;
+
   /// Date and time, in UTC and extended RFC 3339 format, when an Amazon Macie membership invitation was last sent to the account. This value is null if a Macie invitation hasn't been sent to the account.
   late final pulumi.Output<String> invitedAt;
+
   /// AWS account ID for the master account.
   late final pulumi.Output<String> masterAccountId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current status of the relationship between the account and the administrator account.
   late final pulumi.Output<String> relationshipStatus;
+
   /// Status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to `ENABLED`. Valid values are `ENABLED` or `PAUSED`.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Date and time, in UTC and extended RFC 3339 format, of the most recent change to the status of the relationship between the account and the administrator account.
   late final pulumi.Output<String> updatedAt;
 
@@ -218,21 +233,20 @@ class Member extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Member]. {@macro pulumi_macie2_member_member_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Member(
-    String name, {
-    MemberArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:macie2/member:Member',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Member(String name, {MemberArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:macie2/member:Member',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     administratorAccountId = registerOutput<String>('administratorAccountId');
     arn = registerOutput<String>('arn');
     email = registerOutput<String>('email');
-    invitationDisableEmailNotification = registerOutput<bool?>('invitationDisableEmailNotification');
+    invitationDisableEmailNotification = registerOutput<bool?>(
+      'invitationDisableEmailNotification',
+    );
     invitationMessage = registerOutput<String?>('invitationMessage');
     invite = registerOutput<bool>('invite');
     invitedAt = registerOutput<String>('invitedAt');
@@ -240,8 +254,20 @@ class Member extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     relationshipStatus = registerOutput<String>('relationshipStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -264,16 +290,18 @@ class Member extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:macie2/member:Member',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:macie2/member:Member',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     administratorAccountId = registerOutput<String>('administratorAccountId');
     arn = registerOutput<String>('arn');
     email = registerOutput<String>('email');
-    invitationDisableEmailNotification = registerOutput<bool?>('invitationDisableEmailNotification');
+    invitationDisableEmailNotification = registerOutput<bool?>(
+      'invitationDisableEmailNotification',
+    );
     invitationMessage = registerOutput<String?>('invitationMessage');
     invite = registerOutput<bool>('invite');
     invitedAt = registerOutput<String>('invitedAt');
@@ -281,8 +309,20 @@ class Member extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     relationshipStatus = registerOutput<String>('relationshipStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -299,7 +339,9 @@ class Member extends pulumi.CustomResource {
     administratorAccountId = registerOutput<String>('administratorAccountId');
     arn = registerOutput<String>('arn');
     email = registerOutput<String>('email');
-    invitationDisableEmailNotification = registerOutput<bool?>('invitationDisableEmailNotification');
+    invitationDisableEmailNotification = registerOutput<bool?>(
+      'invitationDisableEmailNotification',
+    );
     invitationMessage = registerOutput<String?>('invitationMessage');
     invite = registerOutput<bool>('invite');
     invitedAt = registerOutput<String>('invitedAt');
@@ -307,8 +349,20 @@ class Member extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     relationshipStatus = registerOutput<String>('relationshipStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

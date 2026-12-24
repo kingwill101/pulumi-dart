@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_preview_next_cidr_args.dart';
 import 'vpc_ipam_preview_next_cidr_state.dart';
 
@@ -310,12 +311,16 @@ import 'vpc_ipam_preview_next_cidr_state.dart';
 class VpcIpamPreviewNextCidr extends pulumi.CustomResource {
   /// Previewed CIDR from the pool.
   late final pulumi.Output<String> cidr;
+
   /// Exclude a particular CIDR range from being returned by the pool.
   late final pulumi.Output<List<String>?> disallowedCidrs;
+
   /// ID of the pool to which you want to assign a CIDR.
   late final pulumi.Output<String> ipamPoolId;
+
   /// Netmask length of the CIDR you would like to preview from the IPAM pool.
   late final pulumi.Output<int?> netmaskLength;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -328,13 +333,19 @@ class VpcIpamPreviewNextCidr extends pulumi.CustomResource {
     VpcIpamPreviewNextCidrArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamPreviewNextCidr:VpcIpamPreviewNextCidr',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpamPreviewNextCidr:VpcIpamPreviewNextCidr',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cidr = registerOutput<String>('cidr');
-    disallowedCidrs = registerOutput<List<String>?>('disallowedCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disallowedCidrs = registerOutput<List<String>?>(
+      'disallowedCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
     netmaskLength = registerOutput<int?>('netmaskLength');
     region = registerOutput<String>('region');
@@ -359,13 +370,19 @@ class VpcIpamPreviewNextCidr extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamPreviewNextCidr:VpcIpamPreviewNextCidr',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpamPreviewNextCidr:VpcIpamPreviewNextCidr',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cidr = registerOutput<String>('cidr');
-    disallowedCidrs = registerOutput<List<String>?>('disallowedCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disallowedCidrs = registerOutput<List<String>?>(
+      'disallowedCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
     netmaskLength = registerOutput<int?>('netmaskLength');
     region = registerOutput<String>('region');
@@ -381,7 +398,13 @@ class VpcIpamPreviewNextCidr extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cidr = registerOutput<String>('cidr');
-    disallowedCidrs = registerOutput<List<String>?>('disallowedCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disallowedCidrs = registerOutput<List<String>?>(
+      'disallowedCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
     netmaskLength = registerOutput<int?>('netmaskLength');
     region = registerOutput<String>('region');

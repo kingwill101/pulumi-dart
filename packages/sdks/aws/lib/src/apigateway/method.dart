@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'method_args.dart';
 import 'method_state.dart';
 
@@ -584,26 +585,37 @@ import 'method_state.dart';
 class Method extends pulumi.CustomResource {
   /// Specify if the method requires an API key
   late final pulumi.Output<bool?> apiKeyRequired;
+
   /// Type of authorization used for the method (`NONE`, `CUSTOM`, `AWS_IAM`, `COGNITO_USER_POOLS`)
   late final pulumi.Output<String> authorization;
+
   /// Authorization scopes used when the authorization is `COGNITO_USER_POOLS`
   late final pulumi.Output<List<String>?> authorizationScopes;
+
   /// Authorizer ID to be used when the authorization is `CUSTOM` or `COGNITO_USER_POOLS`
   late final pulumi.Output<String?> authorizerId;
+
   /// HTTP Method (`GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `ANY`)
   late final pulumi.Output<String> httpMethod;
+
   /// Function name that will be given to the method when generating an SDK through API Gateway. If omitted, API Gateway will generate a function name based on the resource path and HTTP verb.
   late final pulumi.Output<String?> operationName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of the API models used for the request's content type where key is the content type (e.g., `application/json`) and value is either `Error`, `Empty` (built-in models) or `aws.apigateway.Model`'s `name`.
   late final pulumi.Output<Map<String, String>?> requestModels;
+
   /// Map of request parameters (from the path, query string and headers) that should be passed to the integration. The boolean value indicates whether the parameter is required (`true`) or optional (`false`). For example: `requestParameters = {"method.request.header.X-Some-Header" = true "method.request.querystring.some-query-param" = true}` would define that the header `X-Some-Header` and the query string `some-query-param` must be provided in the request.
   late final pulumi.Output<Map<String, bool>?> requestParameters;
+
   /// ID of a `aws.apigateway.RequestValidator`
   late final pulumi.Output<String?> requestValidatorId;
+
   /// API resource ID
   late final pulumi.Output<String> resourceId;
+
   /// ID of the associated REST API
   late final pulumi.Output<String> restApi;
 
@@ -611,25 +623,40 @@ class Method extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Method]. {@macro pulumi_apigateway_method_method_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Method(
-    String name, {
-    MethodArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:apigateway/method:Method',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Method(String name, {MethodArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:apigateway/method:Method',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     apiKeyRequired = registerOutput<bool?>('apiKeyRequired');
     authorization = registerOutput<String>('authorization');
-    authorizationScopes = registerOutput<List<String>?>('authorizationScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationScopes = registerOutput<List<String>?>(
+      'authorizationScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     authorizerId = registerOutput<String?>('authorizerId');
     httpMethod = registerOutput<String>('httpMethod');
     operationName = registerOutput<String?>('operationName');
     region = registerOutput<String>('region');
-    requestModels = registerOutput<Map<String, String>?>('requestModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestParameters = registerOutput<Map<String, bool>?>('requestParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    requestModels = registerOutput<Map<String, String>?>(
+      'requestModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestParameters = registerOutput<Map<String, bool>?>(
+      'requestParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     requestValidatorId = registerOutput<String?>('requestValidatorId');
     resourceId = registerOutput<String>('resourceId');
     restApi = registerOutput<String>('restApi');
@@ -654,20 +681,38 @@ class Method extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/method:Method',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/method:Method',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKeyRequired = registerOutput<bool?>('apiKeyRequired');
     authorization = registerOutput<String>('authorization');
-    authorizationScopes = registerOutput<List<String>?>('authorizationScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationScopes = registerOutput<List<String>?>(
+      'authorizationScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     authorizerId = registerOutput<String?>('authorizerId');
     httpMethod = registerOutput<String>('httpMethod');
     operationName = registerOutput<String?>('operationName');
     region = registerOutput<String>('region');
-    requestModels = registerOutput<Map<String, String>?>('requestModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestParameters = registerOutput<Map<String, bool>?>('requestParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    requestModels = registerOutput<Map<String, String>?>(
+      'requestModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestParameters = registerOutput<Map<String, bool>?>(
+      'requestParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     requestValidatorId = registerOutput<String?>('requestValidatorId');
     resourceId = registerOutput<String>('resourceId');
     restApi = registerOutput<String>('restApi');
@@ -684,13 +729,31 @@ class Method extends pulumi.CustomResource {
       ) {
     apiKeyRequired = registerOutput<bool?>('apiKeyRequired');
     authorization = registerOutput<String>('authorization');
-    authorizationScopes = registerOutput<List<String>?>('authorizationScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationScopes = registerOutput<List<String>?>(
+      'authorizationScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     authorizerId = registerOutput<String?>('authorizerId');
     httpMethod = registerOutput<String>('httpMethod');
     operationName = registerOutput<String?>('operationName');
     region = registerOutput<String>('region');
-    requestModels = registerOutput<Map<String, String>?>('requestModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestParameters = registerOutput<Map<String, bool>?>('requestParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    requestModels = registerOutput<Map<String, String>?>(
+      'requestModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestParameters = registerOutput<Map<String, bool>?>(
+      'requestParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     requestValidatorId = registerOutput<String?>('requestValidatorId');
     resourceId = registerOutput<String>('resourceId');
     restApi = registerOutput<String>('restApi');

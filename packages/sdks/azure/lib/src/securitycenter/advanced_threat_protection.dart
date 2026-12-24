@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'advanced_threat_protection_args.dart';
 import 'advanced_threat_protection_state.dart';
 
@@ -249,6 +250,7 @@ import 'advanced_threat_protection_state.dart';
 class AdvancedThreatProtection extends pulumi.CustomResource {
   /// Should Advanced Threat Protection be enabled on this resource?
   late final pulumi.Output<bool> enabled;
+
   /// The ID of the Azure Resource which to enable Advanced Threat Protection on. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetResourceId;
 
@@ -261,11 +263,11 @@ class AdvancedThreatProtection extends pulumi.CustomResource {
     AdvancedThreatProtectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/advancedThreatProtection:AdvancedThreatProtection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:securitycenter/advancedThreatProtection:AdvancedThreatProtection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     targetResourceId = registerOutput<String>('targetResourceId');
   }
@@ -289,11 +291,11 @@ class AdvancedThreatProtection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/advancedThreatProtection:AdvancedThreatProtection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:securitycenter/advancedThreatProtection:AdvancedThreatProtection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     targetResourceId = registerOutput<String>('targetResourceId');
   }

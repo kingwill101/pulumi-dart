@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_online_evaluator_args.dart';
 import 'ai_online_evaluator_cloud_observability.dart';
 import 'ai_online_evaluator_config.dart';
@@ -1230,19 +1231,24 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
   /// and link the evaluation results with relevant dashboards/UIs. This field
   /// is immutable; once set, it cannot be changed.
   late final pulumi.Output<String> agentResource;
+
   /// Data source for the OnlineEvaluator, based on the Google Cloud
   /// Observability stack (Cloud Trace & Cloud Logging). The data source type is
   /// immutable once set. Within `cloudObservability`, `logView` and
   /// `traceView` can be updated; the eval scope (`traceScope` /
   /// `sessionScope`) and the convention (`openTelemetry`) are immutable.
   /// Structure is documented below.
-  late final pulumi.Output<AiOnlineEvaluatorCloudObservability> cloudObservability;
+  late final pulumi.Output<AiOnlineEvaluatorCloudObservability>
+  cloudObservability;
+
   /// Configuration for sampling behavior of the OnlineEvaluator. The
   /// OnlineEvaluator runs at a fixed interval of 10 minutes.
   /// Structure is documented below.
   late final pulumi.Output<AiOnlineEvaluatorConfig> config;
+
   /// Timestamp when the OnlineEvaluator was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1250,10 +1256,12 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable name for the OnlineEvaluator. The name doesn't have to be
   /// unique. The name can consist of any UTF-8 characters. The maximum length
   /// is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// A list of metric sources to be used for evaluating samples. At least one
   /// metric source must be provided. Only predefined metrics (inline `metric`)
   /// and registered metrics (`metricResourceName`) are supported. Every
@@ -1263,22 +1271,28 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
   /// `metricResourceName` must be set per metric source.
   /// Structure is documented below.
   late final pulumi.Output<List<AiOnlineEvaluatorMetricSource>> metricSources;
+
   /// The resource name of the OnlineEvaluator. This is the final component of
   /// the resource path.
   /// Format: projects/{{project}}/locations/{{region}}/onlineEvaluators/{{id}}.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the OnlineEvaluator (e.g. us-central1). If unset, the provider's region is used.
   late final pulumi.Output<String?> region;
+
   /// The state of the OnlineEvaluator. Possible values are: ACTIVE, SUSPENDED,
   /// FAILED, WARNING.
   late final pulumi.Output<String> state;
+
   /// Contains additional information about the state of the OnlineEvaluator.
   /// This is used to provide more details in the event of a failure.
   /// Structure is documented below.
   late final pulumi.Output<List<AiOnlineEvaluatorStateDetail>> stateDetails;
+
   /// Timestamp when the OnlineEvaluator was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1291,23 +1305,51 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
     AiOnlineEvaluatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiOnlineEvaluator:AiOnlineEvaluator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiOnlineEvaluator:AiOnlineEvaluator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     agentResource = registerOutput<String>('agentResource');
-    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>('cloudObservability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorCloudObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<AiOnlineEvaluatorConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>(
+      'cloudObservability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiOnlineEvaluatorCloudObservability.fromMap,
+      ),
+    );
+    config = registerOutput<AiOnlineEvaluatorConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiOnlineEvaluatorConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>('metricSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorMetricSource>(guardedValue, (value) => AiOnlineEvaluatorMetricSource.fromMap((value as Map).cast<String, dynamic>())); });
+    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>(
+      'metricSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorMetricSource.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     state = registerOutput<String>('state');
-    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>('stateDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorStateDetail>(guardedValue, (value) => AiOnlineEvaluatorStateDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>(
+      'stateDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorStateDetail.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1330,23 +1372,51 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiOnlineEvaluator:AiOnlineEvaluator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiOnlineEvaluator:AiOnlineEvaluator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentResource = registerOutput<String>('agentResource');
-    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>('cloudObservability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorCloudObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<AiOnlineEvaluatorConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>(
+      'cloudObservability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiOnlineEvaluatorCloudObservability.fromMap,
+      ),
+    );
+    config = registerOutput<AiOnlineEvaluatorConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiOnlineEvaluatorConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>('metricSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorMetricSource>(guardedValue, (value) => AiOnlineEvaluatorMetricSource.fromMap((value as Map).cast<String, dynamic>())); });
+    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>(
+      'metricSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorMetricSource.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     this.state = registerOutput<String>('state');
-    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>('stateDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorStateDetail>(guardedValue, (value) => AiOnlineEvaluatorStateDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>(
+      'stateDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorStateDetail.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1360,17 +1430,45 @@ class AiOnlineEvaluator extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     agentResource = registerOutput<String>('agentResource');
-    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>('cloudObservability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorCloudObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<AiOnlineEvaluatorConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiOnlineEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudObservability = registerOutput<AiOnlineEvaluatorCloudObservability>(
+      'cloudObservability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiOnlineEvaluatorCloudObservability.fromMap,
+      ),
+    );
+    config = registerOutput<AiOnlineEvaluatorConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiOnlineEvaluatorConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>('metricSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorMetricSource>(guardedValue, (value) => AiOnlineEvaluatorMetricSource.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    metricSources = registerOutput<List<AiOnlineEvaluatorMetricSource>>(
+      'metricSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorMetricSource.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     state = registerOutput<String>('state');
-    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>('stateDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiOnlineEvaluatorStateDetail>(guardedValue, (value) => AiOnlineEvaluatorStateDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    stateDetails = registerOutput<List<AiOnlineEvaluatorStateDetail>>(
+      'stateDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiOnlineEvaluatorStateDetail.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

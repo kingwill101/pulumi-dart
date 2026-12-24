@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the assignment resource
-class AssignmentStatusResponse {
+class const AssignmentStatusResponse({
   /// Reason for the status
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// State of the assignment resource
-  final pulumi.Input<String> state;
-
-  /// Creates a new [AssignmentStatusResponse].
-  /// [message] Reason for the status
-  /// [state] State of the assignment resource
-  const AssignmentStatusResponse({
-    this.message,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'state': state,
-    };
+    return <String, dynamic>{'message': ?message, 'state': state};
   }
 
-  factory AssignmentStatusResponse.fromMap(Map<String, dynamic> map) {
-    return AssignmentStatusResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

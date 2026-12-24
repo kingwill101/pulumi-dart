@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listWorkflowTriggerCallbackUrl.
 /// {@endtemplate}
 /// {@macro pulumi_web_list_workflow_trigger_callback_url_args_doc}
-class ListWorkflowTriggerCallbackUrlArgs {
+class const ListWorkflowTriggerCallbackUrlArgs({
   /// Site name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The workflow trigger name.
-  final pulumi.Input<String> triggerName;
+  required final pulumi.Input<String> triggerName,
+
   /// The workflow name.
-  final pulumi.Input<String> workflowName;
-
-  /// Creates a new [ListWorkflowTriggerCallbackUrlArgs].
-  /// [name] Site name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [triggerName] The workflow trigger name.
-  /// [workflowName] The workflow name.
-  const ListWorkflowTriggerCallbackUrlArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.triggerName,
-    required this.workflowName,
-  });
-
+  required final pulumi.Input<String> workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class ListWorkflowTriggerCallbackUrlArgs {
     };
   }
 
-  factory ListWorkflowTriggerCallbackUrlArgs.fromMap(Map<String, dynamic> map) {
-    return ListWorkflowTriggerCallbackUrlArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      triggerName: pulumi.Input.fromValue(map['triggerName'] as String),
-      workflowName: pulumi.Input.fromValue(map['workflowName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeInput(map['triggerName'], pulumi.decodeString),
+      workflowName: pulumi.decodeInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

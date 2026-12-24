@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualMachineScaleSetVMRunCommand.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_virtual_machine_scale_set_vmrun_command_args_doc}
-class GetVirtualMachineScaleSetVMRunCommandArgs {
+class const GetVirtualMachineScaleSetVMRunCommandArgs({
   /// The expand expression to apply on the operation.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the VirtualMachineScaleSetVM
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VirtualMachineRunCommand
-  final pulumi.Input<String> runCommandName;
+  required final pulumi.Input<String> runCommandName,
+
   /// The name of the VirtualMachineScaleSet
-  final pulumi.Input<String> vmScaleSetName;
-
-  /// Creates a new [GetVirtualMachineScaleSetVMRunCommandArgs].
-  /// [expand] The expand expression to apply on the operation.
-  /// [instanceId] The name of the VirtualMachineScaleSetVM
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [runCommandName] The name of the VirtualMachineRunCommand
-  /// [vmScaleSetName] The name of the VirtualMachineScaleSet
-  const GetVirtualMachineScaleSetVMRunCommandArgs({
-    this.expand,
-    required this.instanceId,
-    required this.resourceGroupName,
-    required this.runCommandName,
-    required this.vmScaleSetName,
-  });
-
+  required final pulumi.Input<String> vmScaleSetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -42,13 +32,22 @@ class GetVirtualMachineScaleSetVMRunCommandArgs {
     };
   }
 
-  factory GetVirtualMachineScaleSetVMRunCommandArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineScaleSetVMRunCommandArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      runCommandName: pulumi.Input.fromValue(map['runCommandName'] as String),
-      vmScaleSetName: pulumi.Input.fromValue(map['vmScaleSetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      runCommandName: pulumi.decodeInput(
+        map['runCommandName'],
+        pulumi.decodeString,
+      ),
+      vmScaleSetName: pulumi.decodeInput(
+        map['vmScaleSetName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

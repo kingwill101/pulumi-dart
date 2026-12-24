@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration {
+class const AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration({
   /// ARN of the KMS key used to encrypt the managed knowledge base.
   ///
   /// &gt; **Note:** `storageConfiguration` is not required when `knowledge_base_configuration.type` is `MANAGED`. Amazon Bedrock manages the vector store automatically for managed knowledge bases.
-  final pulumi.Input<String?>? kmsKeyArn;
-
-  /// Creates a new [AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration].
-  /// [kmsKeyArn] ARN of the KMS key used to encrypt the managed knowledge base.
-  const AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration({
-    this.kmsKeyArn,
-  });
-
+  final pulumi.Input<String?>? kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyArn': ?kmsKeyArn,
-    };
+    return <String, dynamic>{'kmsKeyArn': ?kmsKeyArn};
   }
 
-  factory AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationServerSideEncryptionConfiguration(
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

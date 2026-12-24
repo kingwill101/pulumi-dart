@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes fields that are relavent to the revocation of a Certificate.
-class RevocationDetailsResponse {
+class const RevocationDetailsResponse({
   /// Indicates why a Certificate was revoked.
-  final pulumi.Input<String> revocationState;
+  required final pulumi.Input<String> revocationState,
+
   /// The time at which this Certificate was revoked.
-  final pulumi.Input<String> revocationTime;
-
-  /// Creates a new [RevocationDetailsResponse].
-  /// [revocationState] Indicates why a Certificate was revoked.
-  /// [revocationTime] The time at which this Certificate was revoked.
-  const RevocationDetailsResponse({
-    required this.revocationState,
-    required this.revocationTime,
-  });
-
+  required final pulumi.Input<String> revocationTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'revocationState': revocationState,
@@ -24,10 +17,16 @@ class RevocationDetailsResponse {
     };
   }
 
-  factory RevocationDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return RevocationDetailsResponse(
-      revocationState: pulumi.Input.fromValue(map['revocationState'] as String),
-      revocationTime: pulumi.Input.fromValue(map['revocationTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revocationState: pulumi.decodeInput(
+        map['revocationState'],
+        pulumi.decodeString,
+      ),
+      revocationTime: pulumi.decodeInput(
+        map['revocationTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBackupPlanBackupRuleStandardScheduleBackupWindow {
+class const GetBackupPlanBackupRuleStandardScheduleBackupWindow({
   /// The hour of the day (1-24) when the window ends, for example, if the value of end hour of the day is 10, that means the backup window end time is 10:00.
   /// The end hour of the day should be greater than the start
-  final pulumi.Input<int> endHourOfDay;
+  required final pulumi.Input<int> endHourOfDay,
+
   /// The hour of the day (0-23) when the window starts, for example, if the value of the start hour of the day is 6, that means the backup window starts at 6:00.
-  final pulumi.Input<int> startHourOfDay;
-
-  /// Creates a new [GetBackupPlanBackupRuleStandardScheduleBackupWindow].
-  /// [endHourOfDay] The hour of the day (1-24) when the window ends, for example, if the value of end hour of the day is 10, that means the backup window end time is 10:00.
-  /// [startHourOfDay] The hour of the day (0-23) when the window starts, for example, if the value of the start hour of the day is 6, that means the backup window starts at 6:00.
-  const GetBackupPlanBackupRuleStandardScheduleBackupWindow({
-    required this.endHourOfDay,
-    required this.startHourOfDay,
-  });
-
+  required final pulumi.Input<int> startHourOfDay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endHourOfDay': endHourOfDay,
@@ -24,10 +17,13 @@ class GetBackupPlanBackupRuleStandardScheduleBackupWindow {
     };
   }
 
-  factory GetBackupPlanBackupRuleStandardScheduleBackupWindow.fromMap(Map<String, dynamic> map) {
-    return GetBackupPlanBackupRuleStandardScheduleBackupWindow(
-      endHourOfDay: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endHourOfDay'])),
-      startHourOfDay: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['startHourOfDay'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endHourOfDay: pulumi.decodeInput(map['endHourOfDay'], pulumi.decodeInt),
+      startHourOfDay: pulumi.decodeInput(
+        map['startHourOfDay'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

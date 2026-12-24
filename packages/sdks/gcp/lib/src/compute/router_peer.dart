@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_peer_advertised_ip_range.dart';
 import 'router_peer_args.dart';
 import 'router_peer_bfd.dart';
@@ -2877,6 +2878,7 @@ class RouterPeer extends pulumi.CustomResource {
   /// Default value is `DEFAULT`.
   /// Possible values are: `DEFAULT`, `CUSTOM`.
   late final pulumi.Output<String?> advertiseMode;
+
   /// User-specified list of prefix groups to advertise in custom
   /// mode, which currently supports the following option:
   /// * `ALL_SUBNETS`: Advertises all of the router's own VPC subnets.
@@ -2888,30 +2890,38 @@ class RouterPeer extends pulumi.CustomResource {
   /// These groups are advertised in addition to any specified prefixes.
   /// Leave this field blank to advertise no custom groups.
   late final pulumi.Output<List<String>?> advertisedGroups;
+
   /// User-specified list of individual IP ranges to advertise in
   /// custom mode. This field can only be populated if advertiseMode
   /// is `CUSTOM` and is advertised to all peers of the router. These IP
   /// ranges will be advertised in addition to any specified groups.
   /// Leave this field blank to advertise no custom IP ranges.
   /// Structure is documented below.
-  late final pulumi.Output<List<RouterPeerAdvertisedIpRange>?> advertisedIpRanges;
+  late final pulumi.Output<List<RouterPeerAdvertisedIpRange>?>
+  advertisedIpRanges;
+
   /// The priority of routes advertised to this BGP peer.
   /// Where there is more than one matching route of maximum
   /// length, the routes with the lowest priority value win.
   late final pulumi.Output<int?> advertisedRoutePriority;
+
   /// BFD configuration for the BGP peering.
   /// Structure is documented below.
   late final pulumi.Output<RouterPeerBfd> bfd;
+
   /// The custom learned route IP address range. Must be a valid CIDR-formatted prefix.
   /// If an IP address is provided without a subnet mask, it is interpreted as, for IPv4,
   /// a /32 singular IP address range, and, for IPv6, /128.
   /// Structure is documented below.
-  late final pulumi.Output<List<RouterPeerCustomLearnedIpRange>?> customLearnedIpRanges;
+  late final pulumi.Output<List<RouterPeerCustomLearnedIpRange>?>
+  customLearnedIpRanges;
+
   /// The user-defined custom learned route priority for a BGP session.
   /// This value is applied to all custom learned route ranges for the session.
   /// You can choose a value from 0 to 65335. If you don't provide a value,
   /// Google Cloud assigns a priority of 100 to the ranges.
   late final pulumi.Output<int?> customLearnedRoutePriority;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2919,39 +2929,51 @@ class RouterPeer extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The status of the BGP peer connection. If set to false, any active session
   /// with the peer is terminated and all associated routing information is removed.
   /// If set to true, the peer connection can be established with routing information.
   /// The default is true.
   late final pulumi.Output<bool?> enable;
+
   /// Enable IPv4 traffic over BGP Peer. It is enabled by default if the peerIpAddress is version 4.
   late final pulumi.Output<bool> enableIpv4;
+
   /// Enable IPv6 traffic over BGP Peer. If not specified, it is disabled by default.
   late final pulumi.Output<bool?> enableIpv6;
+
   /// (Optional, Beta)
   /// routers.list of export policies applied to this peer, in the order they must be evaluated.
   /// The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_EXPORT type.
   late final pulumi.Output<List<String>?> exportPolicies;
+
   /// (Optional, Beta)
   /// routers.list of import policies applied to this peer, in the order they must be evaluated.
   /// The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_IMPORT type.
   late final pulumi.Output<List<String>?> importPolicies;
+
   /// Name of the interface the BGP peer is associated with.
   late final pulumi.Output<String> interface;
+
   /// IP address of the interface inside Google Cloud Platform.
   /// Only IPv4 is supported.
   late final pulumi.Output<String> ipAddress;
+
   /// IPv4 address of the interface inside Google Cloud Platform.
   late final pulumi.Output<String> ipv4NexthopAddress;
+
   /// IPv6 address of the interface inside Google Cloud Platform.
   /// The address must be in the range 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64.
   /// If you do not specify the next hop addresses, Google Cloud automatically
   /// assigns unused addresses from the 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64 range for you.
   late final pulumi.Output<String> ipv6NexthopAddress;
+
   /// An internal boolean field for provider use for zero_advertised_route_priority.
   late final pulumi.Output<bool> isAdvertisedRoutePrioritySet;
+
   /// An internal boolean field for provider use.
   late final pulumi.Output<bool> isCustomLearnedPrioritySet;
+
   /// The resource that configures and manages this BGP peer.
   /// * `MANAGED_BY_USER` is the default value and can be managed by
   /// you or other users
@@ -2962,9 +2984,12 @@ class RouterPeer extends pulumi.CustomResource {
   /// PARTNER InterconnectAttachment is created, updated,
   /// or deleted.
   late final pulumi.Output<String> managementType;
+
   /// Configuration for MD5 authentication on the BGP session.
   /// Structure is documented below.
-  late final pulumi.Output<RouterPeerMd5AuthenticationKey?> md5AuthenticationKey;
+  late final pulumi.Output<RouterPeerMd5AuthenticationKey?>
+  md5AuthenticationKey;
+
   /// Name of this BGP peer. The name must be 1-63 characters long,
   /// and comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?` which
@@ -2972,38 +2997,48 @@ class RouterPeer extends pulumi.CustomResource {
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Peer BGP Autonomous System Number (ASN).
   /// Each BGP interface may use a different value.
   late final pulumi.Output<int> peerAsn;
+
   /// IP address of the BGP interface outside Google Cloud Platform.
   /// Only IPv4 is supported. Required if `ipAddress` is set.
   late final pulumi.Output<String> peerIpAddress;
+
   /// IPv4 address of the BGP interface outside Google Cloud Platform.
   late final pulumi.Output<String> peerIpv4NexthopAddress;
+
   /// IPv6 address of the BGP interface outside Google Cloud Platform.
   /// The address must be in the range 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64.
   /// If you do not specify the next hop addresses, Google Cloud automatically
   /// assigns unused addresses from the 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64 range for you.
   late final pulumi.Output<String> peerIpv6NexthopAddress;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where the router and BgpPeer reside.
   /// If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// The name of the Cloud Router in which this BgpPeer will be configured.
   ///
   ///
   /// - - -
   late final pulumi.Output<String> router;
+
   /// The URI of the VM instance that is used as third-party router appliances
   /// such as Next Gen Firewalls, Virtual Routers, or Router Appliances.
   /// The VM instance must be located in zones contained in the same region as
   /// this Cloud Router. The VM instance is the peer side of the BGP session.
   late final pulumi.Output<String?> routerApplianceInstance;
+
   /// The user-defined zero-advertised-route-priority for a advertised-route-priority in BGP session.
   /// This value has to be set true to force the advertisedRoutePriority to be 0.
   late final pulumi.Output<bool?> zeroAdvertisedRoutePriority;
+
   /// The user-defined zero-custom-learned-route-priority for a custom-learned-route-priority in BGP session.
   /// This value has to be set true to force the customLearnedRoutePriority to be 0.
   late final pulumi.Output<bool?> zeroCustomLearnedRoutePriority;
@@ -3017,32 +3052,82 @@ class RouterPeer extends pulumi.CustomResource {
     RouterPeerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/routerPeer:RouterPeer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/routerPeer:RouterPeer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     advertiseMode = registerOutput<String?>('advertiseMode');
-    advertisedGroups = registerOutput<List<String>?>('advertisedGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>('advertisedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerAdvertisedIpRange>(guardedValue, (value) => RouterPeerAdvertisedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    advertisedGroups = registerOutput<List<String>?>(
+      'advertisedGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>(
+      'advertisedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterPeerAdvertisedIpRange.fromMap),
+      ),
+    );
     advertisedRoutePriority = registerOutput<int?>('advertisedRoutePriority');
-    bfd = registerOutput<RouterPeerBfd>('bfd', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerBfd.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customLearnedIpRanges = registerOutput<List<RouterPeerCustomLearnedIpRange>?>('customLearnedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerCustomLearnedIpRange>(guardedValue, (value) => RouterPeerCustomLearnedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    customLearnedRoutePriority = registerOutput<int?>('customLearnedRoutePriority');
+    bfd = registerOutput<RouterPeerBfd>(
+      'bfd',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterPeerBfd.fromMap),
+    );
+    customLearnedIpRanges =
+        registerOutput<List<RouterPeerCustomLearnedIpRange>?>(
+          'customLearnedIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RouterPeerCustomLearnedIpRange.fromMap,
+            ),
+          ),
+        );
+    customLearnedRoutePriority = registerOutput<int?>(
+      'customLearnedRoutePriority',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enable = registerOutput<bool?>('enable');
     enableIpv4 = registerOutput<bool>('enableIpv4');
     enableIpv6 = registerOutput<bool?>('enableIpv6');
-    exportPolicies = registerOutput<List<String>?>('exportPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    importPolicies = registerOutput<List<String>?>('importPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    exportPolicies = registerOutput<List<String>?>(
+      'exportPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    importPolicies = registerOutput<List<String>?>(
+      'importPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interface = registerOutput<String>('interface');
     ipAddress = registerOutput<String>('ipAddress');
     ipv4NexthopAddress = registerOutput<String>('ipv4NexthopAddress');
     ipv6NexthopAddress = registerOutput<String>('ipv6NexthopAddress');
-    isAdvertisedRoutePrioritySet = registerOutput<bool>('isAdvertisedRoutePrioritySet');
-    isCustomLearnedPrioritySet = registerOutput<bool>('isCustomLearnedPrioritySet');
+    isAdvertisedRoutePrioritySet = registerOutput<bool>(
+      'isAdvertisedRoutePrioritySet',
+    );
+    isCustomLearnedPrioritySet = registerOutput<bool>(
+      'isCustomLearnedPrioritySet',
+    );
     managementType = registerOutput<String>('managementType');
-    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>('md5AuthenticationKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerMd5AuthenticationKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>(
+      'md5AuthenticationKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouterPeerMd5AuthenticationKey.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIpAddress = registerOutput<String>('peerIpAddress');
@@ -3051,9 +3136,15 @@ class RouterPeer extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    routerApplianceInstance = registerOutput<String?>('routerApplianceInstance');
-    zeroAdvertisedRoutePriority = registerOutput<bool?>('zeroAdvertisedRoutePriority');
-    zeroCustomLearnedRoutePriority = registerOutput<bool?>('zeroCustomLearnedRoutePriority');
+    routerApplianceInstance = registerOutput<String?>(
+      'routerApplianceInstance',
+    );
+    zeroAdvertisedRoutePriority = registerOutput<bool?>(
+      'zeroAdvertisedRoutePriority',
+    );
+    zeroCustomLearnedRoutePriority = registerOutput<bool?>(
+      'zeroCustomLearnedRoutePriority',
+    );
   }
 
   /// Gets an existing [RouterPeer] resource's state with the given [name] and [id].
@@ -3075,32 +3166,82 @@ class RouterPeer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/routerPeer:RouterPeer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/routerPeer:RouterPeer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     advertiseMode = registerOutput<String?>('advertiseMode');
-    advertisedGroups = registerOutput<List<String>?>('advertisedGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>('advertisedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerAdvertisedIpRange>(guardedValue, (value) => RouterPeerAdvertisedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    advertisedGroups = registerOutput<List<String>?>(
+      'advertisedGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>(
+      'advertisedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterPeerAdvertisedIpRange.fromMap),
+      ),
+    );
     advertisedRoutePriority = registerOutput<int?>('advertisedRoutePriority');
-    bfd = registerOutput<RouterPeerBfd>('bfd', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerBfd.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customLearnedIpRanges = registerOutput<List<RouterPeerCustomLearnedIpRange>?>('customLearnedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerCustomLearnedIpRange>(guardedValue, (value) => RouterPeerCustomLearnedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    customLearnedRoutePriority = registerOutput<int?>('customLearnedRoutePriority');
+    bfd = registerOutput<RouterPeerBfd>(
+      'bfd',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterPeerBfd.fromMap),
+    );
+    customLearnedIpRanges =
+        registerOutput<List<RouterPeerCustomLearnedIpRange>?>(
+          'customLearnedIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RouterPeerCustomLearnedIpRange.fromMap,
+            ),
+          ),
+        );
+    customLearnedRoutePriority = registerOutput<int?>(
+      'customLearnedRoutePriority',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enable = registerOutput<bool?>('enable');
     enableIpv4 = registerOutput<bool>('enableIpv4');
     enableIpv6 = registerOutput<bool?>('enableIpv6');
-    exportPolicies = registerOutput<List<String>?>('exportPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    importPolicies = registerOutput<List<String>?>('importPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    exportPolicies = registerOutput<List<String>?>(
+      'exportPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    importPolicies = registerOutput<List<String>?>(
+      'importPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interface = registerOutput<String>('interface');
     ipAddress = registerOutput<String>('ipAddress');
     ipv4NexthopAddress = registerOutput<String>('ipv4NexthopAddress');
     ipv6NexthopAddress = registerOutput<String>('ipv6NexthopAddress');
-    isAdvertisedRoutePrioritySet = registerOutput<bool>('isAdvertisedRoutePrioritySet');
-    isCustomLearnedPrioritySet = registerOutput<bool>('isCustomLearnedPrioritySet');
+    isAdvertisedRoutePrioritySet = registerOutput<bool>(
+      'isAdvertisedRoutePrioritySet',
+    );
+    isCustomLearnedPrioritySet = registerOutput<bool>(
+      'isCustomLearnedPrioritySet',
+    );
     managementType = registerOutput<String>('managementType');
-    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>('md5AuthenticationKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerMd5AuthenticationKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>(
+      'md5AuthenticationKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouterPeerMd5AuthenticationKey.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIpAddress = registerOutput<String>('peerIpAddress');
@@ -3109,9 +3250,15 @@ class RouterPeer extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    routerApplianceInstance = registerOutput<String?>('routerApplianceInstance');
-    zeroAdvertisedRoutePriority = registerOutput<bool?>('zeroAdvertisedRoutePriority');
-    zeroCustomLearnedRoutePriority = registerOutput<bool?>('zeroCustomLearnedRoutePriority');
+    routerApplianceInstance = registerOutput<String?>(
+      'routerApplianceInstance',
+    );
+    zeroAdvertisedRoutePriority = registerOutput<bool?>(
+      'zeroAdvertisedRoutePriority',
+    );
+    zeroCustomLearnedRoutePriority = registerOutput<bool?>(
+      'zeroCustomLearnedRoutePriority',
+    );
   }
 
   /// Creates a typed reference to an existing [RouterPeer] resource.
@@ -3124,27 +3271,77 @@ class RouterPeer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     advertiseMode = registerOutput<String?>('advertiseMode');
-    advertisedGroups = registerOutput<List<String>?>('advertisedGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>('advertisedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerAdvertisedIpRange>(guardedValue, (value) => RouterPeerAdvertisedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    advertisedGroups = registerOutput<List<String>?>(
+      'advertisedGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    advertisedIpRanges = registerOutput<List<RouterPeerAdvertisedIpRange>?>(
+      'advertisedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RouterPeerAdvertisedIpRange.fromMap),
+      ),
+    );
     advertisedRoutePriority = registerOutput<int?>('advertisedRoutePriority');
-    bfd = registerOutput<RouterPeerBfd>('bfd', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerBfd.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customLearnedIpRanges = registerOutput<List<RouterPeerCustomLearnedIpRange>?>('customLearnedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouterPeerCustomLearnedIpRange>(guardedValue, (value) => RouterPeerCustomLearnedIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    customLearnedRoutePriority = registerOutput<int?>('customLearnedRoutePriority');
+    bfd = registerOutput<RouterPeerBfd>(
+      'bfd',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterPeerBfd.fromMap),
+    );
+    customLearnedIpRanges =
+        registerOutput<List<RouterPeerCustomLearnedIpRange>?>(
+          'customLearnedIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RouterPeerCustomLearnedIpRange.fromMap,
+            ),
+          ),
+        );
+    customLearnedRoutePriority = registerOutput<int?>(
+      'customLearnedRoutePriority',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enable = registerOutput<bool?>('enable');
     enableIpv4 = registerOutput<bool>('enableIpv4');
     enableIpv6 = registerOutput<bool?>('enableIpv6');
-    exportPolicies = registerOutput<List<String>?>('exportPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    importPolicies = registerOutput<List<String>?>('importPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    exportPolicies = registerOutput<List<String>?>(
+      'exportPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    importPolicies = registerOutput<List<String>?>(
+      'importPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interface = registerOutput<String>('interface');
     ipAddress = registerOutput<String>('ipAddress');
     ipv4NexthopAddress = registerOutput<String>('ipv4NexthopAddress');
     ipv6NexthopAddress = registerOutput<String>('ipv6NexthopAddress');
-    isAdvertisedRoutePrioritySet = registerOutput<bool>('isAdvertisedRoutePrioritySet');
-    isCustomLearnedPrioritySet = registerOutput<bool>('isCustomLearnedPrioritySet');
+    isAdvertisedRoutePrioritySet = registerOutput<bool>(
+      'isAdvertisedRoutePrioritySet',
+    );
+    isCustomLearnedPrioritySet = registerOutput<bool>(
+      'isCustomLearnedPrioritySet',
+    );
     managementType = registerOutput<String>('managementType');
-    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>('md5AuthenticationKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterPeerMd5AuthenticationKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    md5AuthenticationKey = registerOutput<RouterPeerMd5AuthenticationKey?>(
+      'md5AuthenticationKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouterPeerMd5AuthenticationKey.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIpAddress = registerOutput<String>('peerIpAddress');
     peerIpv4NexthopAddress = registerOutput<String>('peerIpv4NexthopAddress');
@@ -3152,8 +3349,14 @@ class RouterPeer extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     router = registerOutput<String>('router');
-    routerApplianceInstance = registerOutput<String?>('routerApplianceInstance');
-    zeroAdvertisedRoutePriority = registerOutput<bool?>('zeroAdvertisedRoutePriority');
-    zeroCustomLearnedRoutePriority = registerOutput<bool?>('zeroCustomLearnedRoutePriority');
+    routerApplianceInstance = registerOutput<String?>(
+      'routerApplianceInstance',
+    );
+    zeroAdvertisedRoutePriority = registerOutput<bool?>(
+      'zeroAdvertisedRoutePriority',
+    );
+    zeroCustomLearnedRoutePriority = registerOutput<bool?>(
+      'zeroCustomLearnedRoutePriority',
+    );
   }
 }

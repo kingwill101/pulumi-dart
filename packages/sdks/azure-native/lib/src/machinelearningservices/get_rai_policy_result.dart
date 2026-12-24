@@ -1,39 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rai_policy_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getRaiPolicy.
-class GetRaiPolicyResult {
+class const GetRaiPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Azure OpenAI Content Filters properties.
-  final RaiPolicyPropertiesResponse? properties;
+  final RaiPolicyPropertiesResponse? properties,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetRaiPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [properties] Azure OpenAI Content Filters properties.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetRaiPolicyResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -45,14 +36,23 @@ class GetRaiPolicyResult {
     };
   }
 
-  factory GetRaiPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetRaiPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return RaiPolicyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        RaiPolicyPropertiesResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

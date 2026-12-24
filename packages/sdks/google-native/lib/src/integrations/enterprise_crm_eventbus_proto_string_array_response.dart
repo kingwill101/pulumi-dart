@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmEventbusProtoStringArrayResponse {
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoStringArrayResponse].
-  /// [values] Required.
-  const EnterpriseCrmEventbusProtoStringArrayResponse({
-    required this.values,
-  });
-
+class const EnterpriseCrmEventbusProtoStringArrayResponse({
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': values,
-    };
+    return <String, dynamic>{'values': values};
   }
 
-  factory EnterpriseCrmEventbusProtoStringArrayResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoStringArrayResponse(
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

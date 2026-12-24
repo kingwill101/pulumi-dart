@@ -1,50 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logically_air_gapped_vault_timeouts.dart';
 
 /// Input properties used for looking up and filtering LogicallyAirGappedVault resources.
-class LogicallyAirGappedVaultState {
+class const LogicallyAirGappedVaultState({
   /// ARN of the Logically Air Gapped Backup Vault.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// AWS KMS key identifier (ARN) used to encrypt the backups in the logically air-gapped vault.
-  final pulumi.Input<String?>? encryptionKeyArn;
+  final pulumi.Input<String?>? encryptionKeyArn,
+
   /// Maximum retention period that the Logically Air Gapped Backup Vault retains recovery points.
-  final pulumi.Input<int?>? maxRetentionDays;
+  final pulumi.Input<int?>? maxRetentionDays,
+
   /// Minimum retention period that the Logically Air Gapped Backup Vault retains recovery points.
-  final pulumi.Input<int?>? minRetentionDays;
+  final pulumi.Input<int?>? minRetentionDays,
+
   /// Name of the Logically Air Gapped Backup Vault to create.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Metadata that you can assign to help organize the resources that you create. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<LogicallyAirGappedVaultTimeouts?>? timeouts;
-
-  /// Creates a new [LogicallyAirGappedVaultState].
-  /// [arn] ARN of the Logically Air Gapped Backup Vault.
-  /// [encryptionKeyArn] AWS KMS key identifier (ARN) used to encrypt the backups in the logically air-gapped vault.
-  /// [maxRetentionDays] Maximum retention period that the Logically Air Gapped Backup Vault retains recovery points.
-  /// [minRetentionDays] Minimum retention period that the Logically Air Gapped Backup Vault retains recovery points.
-  /// [name] Name of the Logically Air Gapped Backup Vault to create.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Metadata that you can assign to help organize the resources that you create. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  const LogicallyAirGappedVaultState({
-    this.arn,
-    this.encryptionKeyArn,
-    this.maxRetentionDays,
-    this.minRetentionDays,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<LogicallyAirGappedVaultTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -55,21 +41,43 @@ class LogicallyAirGappedVaultState {
       'region': ?region,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<LogicallyAirGappedVaultTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            LogicallyAirGappedVaultTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory LogicallyAirGappedVaultState.fromMap(Map<String, dynamic> map) {
-    return LogicallyAirGappedVaultState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptionKeyArn: (() { final guardedValue = map['encryptionKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxRetentionDays: (() { final guardedValue = map['maxRetentionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minRetentionDays: (() { final guardedValue = map['minRetentionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LogicallyAirGappedVaultTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      encryptionKeyArn: pulumi.decodeOptionalInput(
+        map['encryptionKeyArn'],
+        pulumi.decodeString,
+      ),
+      maxRetentionDays: pulumi.decodeOptionalInput(
+        map['maxRetentionDays'],
+        pulumi.decodeInt,
+      ),
+      minRetentionDays: pulumi.decodeOptionalInput(
+        map['minRetentionDays'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        LogicallyAirGappedVaultTimeouts.fromMap,
+      ),
     );
   }
 }

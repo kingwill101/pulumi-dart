@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlexibleAppVersionAutomaticScalingCpuUtilization {
+class const FlexibleAppVersionAutomaticScalingCpuUtilization({
   /// Period of time over which CPU utilization is calculated.
-  final pulumi.Input<String?>? aggregationWindowLength;
+  final pulumi.Input<String?>? aggregationWindowLength,
+
   /// Target CPU utilization ratio to maintain when scaling. Must be between 0 and 1.
-  final pulumi.Input<double> targetUtilization;
-
-  /// Creates a new [FlexibleAppVersionAutomaticScalingCpuUtilization].
-  /// [aggregationWindowLength] Period of time over which CPU utilization is calculated.
-  /// [targetUtilization] Target CPU utilization ratio to maintain when scaling. Must be between 0 and 1.
-  const FlexibleAppVersionAutomaticScalingCpuUtilization({
-    this.aggregationWindowLength,
-    required this.targetUtilization,
-  });
-
+  required final pulumi.Input<double> targetUtilization,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aggregationWindowLength': ?aggregationWindowLength,
@@ -23,10 +16,16 @@ class FlexibleAppVersionAutomaticScalingCpuUtilization {
     };
   }
 
-  factory FlexibleAppVersionAutomaticScalingCpuUtilization.fromMap(Map<String, dynamic> map) {
-    return FlexibleAppVersionAutomaticScalingCpuUtilization(
-      aggregationWindowLength: (() { final guardedValue = map['aggregationWindowLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetUtilization: pulumi.Input.fromValue((map['targetUtilization'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregationWindowLength: pulumi.decodeOptionalInput(
+        map['aggregationWindowLength'],
+        pulumi.decodeString,
+      ),
+      targetUtilization: pulumi.decodeInput(
+        map['targetUtilization'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

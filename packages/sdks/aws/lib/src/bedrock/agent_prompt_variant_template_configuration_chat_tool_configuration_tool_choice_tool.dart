@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool {
+class const AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool({
   /// Name of the prompt.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool].
-  /// [name] Name of the prompt.
-  const AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool.fromMap(Map<String, dynamic> map) {
-    return AgentPromptVariantTemplateConfigurationChatToolConfigurationToolChoiceTool(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

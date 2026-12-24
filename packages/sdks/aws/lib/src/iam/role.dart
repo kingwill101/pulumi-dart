@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_args.dart';
 import 'role_inline_policy.dart';
 import 'role_state.dart';
@@ -1429,36 +1430,50 @@ import 'role_state.dart';
 class Role extends pulumi.CustomResource {
   /// ARN specifying the role.
   late final pulumi.Output<String> arn;
+
   /// Policy that grants an entity permission to assume the role.
   ///
   /// &gt; **NOTE:** The `assumeRolePolicy` is very similar to but slightly different than a standard IAM policy and cannot use an `aws.iam.Policy` resource.  However, it _can_ use an `aws.iam.getPolicyDocument` data source. See the example above of how this works.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> assumeRolePolicy;
+
   /// Creation date of the IAM role.
   late final pulumi.Output<String> createDate;
+
   /// Description of the role.
   late final pulumi.Output<String?> description;
+
   /// Whether to force detaching any policies the role has before destroying it. Defaults to `false`.
   late final pulumi.Output<bool?> forceDetachPolicies;
+
   /// Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Pulumi will not manage any inline policies in this resource. Configuring one empty block (i.e., `inlinePolicy {}`) will cause Pulumi to remove _all_ inline policies added out of band on `apply`.
   late final pulumi.Output<List<RoleInlinePolicy>> inlinePolicies;
+
   /// Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Pulumi will ignore policy attachments to this resource. When configured, Pulumi will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., `managedPolicyArns = []`) will cause Pulumi to remove _all_ managed policy attachments.
   late final pulumi.Output<List<String>> managedPolicyArns;
+
   /// Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.
   late final pulumi.Output<int?> maxSessionDuration;
+
   /// Friendly name of the role. If omitted, the provider will assign a random, unique name. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
   late final pulumi.Output<String> name;
+
   /// Creates a unique friendly name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Path to the role. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
   late final pulumi.Output<String?> path;
+
   /// ARN of the policy that is used to set the permissions boundary for the role.
   late final pulumi.Output<String?> permissionsBoundary;
+
   /// Key-value mapping of tags for the IAM role. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Stable and unique string identifying the role.
   late final pulumi.Output<String> uniqueId;
 
@@ -1466,30 +1481,51 @@ class Role extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Role]. {@macro pulumi_iam_role_role_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Role(
-    String name, {
-    RoleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:iam/role:Role',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Role(String name, {RoleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:iam/role:Role',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     assumeRolePolicy = registerOutput<String>('assumeRolePolicy');
     createDate = registerOutput<String>('createDate');
     description = registerOutput<String?>('description');
     forceDetachPolicies = registerOutput<bool?>('forceDetachPolicies');
-    inlinePolicies = registerOutput<List<RoleInlinePolicy>>('inlinePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleInlinePolicy>(guardedValue, (value) => RoleInlinePolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    managedPolicyArns = registerOutput<List<String>>('managedPolicyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inlinePolicies = registerOutput<List<RoleInlinePolicy>>(
+      'inlinePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoleInlinePolicy.fromMap),
+      ),
+    );
+    managedPolicyArns = registerOutput<List<String>>(
+      'managedPolicyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     maxSessionDuration = registerOutput<int?>('maxSessionDuration');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     path = registerOutput<String?>('path');
     permissionsBoundary = registerOutput<String?>('permissionsBoundary');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
   }
 
@@ -1512,25 +1548,49 @@ class Role extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/role:Role',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/role:Role',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     assumeRolePolicy = registerOutput<String>('assumeRolePolicy');
     createDate = registerOutput<String>('createDate');
     description = registerOutput<String?>('description');
     forceDetachPolicies = registerOutput<bool?>('forceDetachPolicies');
-    inlinePolicies = registerOutput<List<RoleInlinePolicy>>('inlinePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleInlinePolicy>(guardedValue, (value) => RoleInlinePolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    managedPolicyArns = registerOutput<List<String>>('managedPolicyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inlinePolicies = registerOutput<List<RoleInlinePolicy>>(
+      'inlinePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoleInlinePolicy.fromMap),
+      ),
+    );
+    managedPolicyArns = registerOutput<List<String>>(
+      'managedPolicyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     maxSessionDuration = registerOutput<int?>('maxSessionDuration');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     path = registerOutput<String?>('path');
     permissionsBoundary = registerOutput<String?>('permissionsBoundary');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
   }
 
@@ -1548,15 +1608,39 @@ class Role extends pulumi.CustomResource {
     createDate = registerOutput<String>('createDate');
     description = registerOutput<String?>('description');
     forceDetachPolicies = registerOutput<bool?>('forceDetachPolicies');
-    inlinePolicies = registerOutput<List<RoleInlinePolicy>>('inlinePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleInlinePolicy>(guardedValue, (value) => RoleInlinePolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    managedPolicyArns = registerOutput<List<String>>('managedPolicyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inlinePolicies = registerOutput<List<RoleInlinePolicy>>(
+      'inlinePolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoleInlinePolicy.fromMap),
+      ),
+    );
+    managedPolicyArns = registerOutput<List<String>>(
+      'managedPolicyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     maxSessionDuration = registerOutput<int?>('maxSessionDuration');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     path = registerOutput<String?>('path');
     permissionsBoundary = registerOutput<String?>('permissionsBoundary');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
   }
 }

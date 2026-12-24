@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'global_network_endpoint_args.dart';
 import 'global_network_endpoint_state.dart';
 
@@ -207,15 +208,20 @@ class GlobalNetworkEndpoint extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Fully qualified domain name of network endpoint.
   /// This can only be specified when networkEndpointType of the NEG is INTERNET_FQDN_PORT.
   late final pulumi.Output<String?> fqdn;
+
   /// The global network endpoint group this endpoint is part of.
   late final pulumi.Output<String> globalNetworkEndpointGroup;
+
   /// IPv4 address external endpoint.
   late final pulumi.Output<String?> ipAddress;
+
   /// Port number of the external endpoint.
   late final pulumi.Output<int> port;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -229,14 +235,16 @@ class GlobalNetworkEndpoint extends pulumi.CustomResource {
     GlobalNetworkEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/globalNetworkEndpoint:GlobalNetworkEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/globalNetworkEndpoint:GlobalNetworkEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fqdn = registerOutput<String?>('fqdn');
-    globalNetworkEndpointGroup = registerOutput<String>('globalNetworkEndpointGroup');
+    globalNetworkEndpointGroup = registerOutput<String>(
+      'globalNetworkEndpointGroup',
+    );
     ipAddress = registerOutput<String?>('ipAddress');
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
@@ -261,14 +269,16 @@ class GlobalNetworkEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/globalNetworkEndpoint:GlobalNetworkEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/globalNetworkEndpoint:GlobalNetworkEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fqdn = registerOutput<String?>('fqdn');
-    globalNetworkEndpointGroup = registerOutput<String>('globalNetworkEndpointGroup');
+    globalNetworkEndpointGroup = registerOutput<String>(
+      'globalNetworkEndpointGroup',
+    );
     ipAddress = registerOutput<String?>('ipAddress');
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
@@ -285,7 +295,9 @@ class GlobalNetworkEndpoint extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fqdn = registerOutput<String?>('fqdn');
-    globalNetworkEndpointGroup = registerOutput<String>('globalNetworkEndpointGroup');
+    globalNetworkEndpointGroup = registerOutput<String>(
+      'globalNetworkEndpointGroup',
+    );
     ipAddress = registerOutput<String?>('ipAddress');
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');

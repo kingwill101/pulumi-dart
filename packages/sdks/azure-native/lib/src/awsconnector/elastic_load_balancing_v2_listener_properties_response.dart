@@ -1,56 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aws_elastic_load_balancing_v2_listener_properties_response.dart';
 
 /// Definition of ElasticLoadBalancingV2Listener
-class ElasticLoadBalancingV2ListenerPropertiesResponse {
+class const ElasticLoadBalancingV2ListenerPropertiesResponse({
   /// Amazon Resource Name (ARN)
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// AWS Account ID
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// AWS Properties
-  final pulumi.Input<AwsElasticLoadBalancingV2ListenerPropertiesResponse?>? awsProperties;
+  final pulumi.Input<AwsElasticLoadBalancingV2ListenerPropertiesResponse?>?
+  awsProperties,
+
   /// AWS Region
-  final pulumi.Input<String?>? awsRegion;
+  final pulumi.Input<String?>? awsRegion,
+
   /// AWS Source Schema
-  final pulumi.Input<String?>? awsSourceSchema;
+  final pulumi.Input<String?>? awsSourceSchema,
+
   /// AWS Tags
-  final pulumi.Input<Map<String, String>?>? awsTags;
+  final pulumi.Input<Map<String, String>?>? awsTags,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Public Cloud Connectors Resource ID
-  final pulumi.Input<String?>? publicCloudConnectorsResourceId;
+  final pulumi.Input<String?>? publicCloudConnectorsResourceId,
+
   /// Public Cloud Resource Name
-  final pulumi.Input<String?>? publicCloudResourceName;
-
-  /// Creates a new [ElasticLoadBalancingV2ListenerPropertiesResponse].
-  /// [arn] Amazon Resource Name (ARN)
-  /// [awsAccountId] AWS Account ID
-  /// [awsProperties] AWS Properties
-  /// [awsRegion] AWS Region
-  /// [awsSourceSchema] AWS Source Schema
-  /// [awsTags] AWS Tags
-  /// [provisioningState] The status of the last operation.
-  /// [publicCloudConnectorsResourceId] Public Cloud Connectors Resource ID
-  /// [publicCloudResourceName] Public Cloud Resource Name
-  const ElasticLoadBalancingV2ListenerPropertiesResponse({
-    this.arn,
-    this.awsAccountId,
-    this.awsProperties,
-    this.awsRegion,
-    this.awsSourceSchema,
-    this.awsTags,
-    required this.provisioningState,
-    this.publicCloudConnectorsResourceId,
-    this.publicCloudResourceName,
-  });
-
+  final pulumi.Input<String?>? publicCloudResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'awsAccountId': ?awsAccountId,
-      'awsProperties': ?pulumi.Input.mapOptionalInputValue<AwsElasticLoadBalancingV2ListenerPropertiesResponse, Map<String, dynamic>>(awsProperties, (value) => value.toMap()),
+      'awsProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            AwsElasticLoadBalancingV2ListenerPropertiesResponse,
+            Map<String, dynamic>
+          >(awsProperties, (value) => value.toMap()),
       'awsRegion': ?awsRegion,
       'awsSourceSchema': ?awsSourceSchema,
       'awsTags': ?awsTags,
@@ -60,17 +52,41 @@ class ElasticLoadBalancingV2ListenerPropertiesResponse {
     };
   }
 
-  factory ElasticLoadBalancingV2ListenerPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticLoadBalancingV2ListenerPropertiesResponse(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsProperties: (() { final guardedValue = map['awsProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AwsElasticLoadBalancingV2ListenerPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      awsRegion: (() { final guardedValue = map['awsRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsSourceSchema: (() { final guardedValue = map['awsSourceSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsTags: (() { final guardedValue = map['awsTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicCloudConnectorsResourceId: (() { final guardedValue = map['publicCloudConnectorsResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicCloudResourceName: (() { final guardedValue = map['publicCloudResourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      awsProperties: pulumi.decodeOptionalObjectInput(
+        map['awsProperties'],
+        AwsElasticLoadBalancingV2ListenerPropertiesResponse.fromMap,
+      ),
+      awsRegion: pulumi.decodeOptionalInput(
+        map['awsRegion'],
+        pulumi.decodeString,
+      ),
+      awsSourceSchema: pulumi.decodeOptionalInput(
+        map['awsSourceSchema'],
+        pulumi.decodeString,
+      ),
+      awsTags: pulumi.decodeOptionalInput(
+        map['awsTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicCloudConnectorsResourceId: pulumi.decodeOptionalInput(
+        map['publicCloudConnectorsResourceId'],
+        pulumi.decodeString,
+      ),
+      publicCloudResourceName: pulumi.decodeOptionalInput(
+        map['publicCloudResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

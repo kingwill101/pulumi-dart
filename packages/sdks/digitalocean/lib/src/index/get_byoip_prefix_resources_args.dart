@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getByoipPrefixResources.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_byoip_prefix_resources_get_byoip_prefix_resources_args_doc}
-class GetByoipPrefixResourcesArgs {
+class const GetByoipPrefixResourcesArgs({
   /// The UUID of the BYOIP prefix to list addresses from.
-  final pulumi.Input<String> byoipPrefixUuid;
-
-  /// Creates a new [GetByoipPrefixResourcesArgs].
-  /// [byoipPrefixUuid] The UUID of the BYOIP prefix to list addresses from.
-  const GetByoipPrefixResourcesArgs({
-    required this.byoipPrefixUuid,
-  });
-
+  required final pulumi.Input<String> byoipPrefixUuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'byoipPrefixUuid': byoipPrefixUuid,
-    };
+    return <String, dynamic>{'byoipPrefixUuid': byoipPrefixUuid};
   }
 
-  factory GetByoipPrefixResourcesArgs.fromMap(Map<String, dynamic> map) {
-    return GetByoipPrefixResourcesArgs(
-      byoipPrefixUuid: pulumi.Input.fromValue(map['byoipPrefixUuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      byoipPrefixUuid: pulumi.decodeInput(
+        map['byoipPrefixUuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

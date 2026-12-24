@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_algorithm.dart';
 import 'load_balancer_args.dart';
 import 'load_balancer_state.dart';
@@ -233,28 +234,40 @@ import 'load_balancer_target.dart';
 class LoadBalancer extends pulumi.CustomResource {
   /// Configuration of the algorithm the Load Balancer use.
   late final pulumi.Output<LoadBalancerAlgorithm> algorithm;
+
   /// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
   late final pulumi.Output<bool?> deleteProtection;
+
   /// (string) IPv4 Address of the Load Balancer.
   late final pulumi.Output<String> ipv4;
+
   /// ID of the Primary IPv4 for the Load Balancer.
   late final pulumi.Output<int> ipv4Id;
+
   /// (string) IPv6 Address of the Load Balancer.
   late final pulumi.Output<String> ipv6;
+
   /// ID of the Primary IPv6 for the Load Balancer.
   late final pulumi.Output<int> ipv6Id;
+
   /// User-defined labels (key-value pairs) should be created with.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Type of the Load Balancer.
   late final pulumi.Output<String> loadBalancerType;
+
   /// The location name of the Load Balancer. Require when no networkZone is set. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
   late final pulumi.Output<String> location;
+
   /// Name of the Load Balancer.
   late final pulumi.Output<String> name;
+
   /// (int) ID of the first private network that this Load Balancer is connected to.
   late final pulumi.Output<int> networkId;
+
   /// (string) IP of the Load Balancer in the first private network that it is connected to.
   late final pulumi.Output<String> networkIp;
+
   /// The Network Zone of the Load Balancer. Require when no location is set.
   late final pulumi.Output<String> networkZone;
   late final pulumi.Output<List<LoadBalancerTarget>> targets;
@@ -268,25 +281,41 @@ class LoadBalancer extends pulumi.CustomResource {
     LoadBalancerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
-    algorithm = registerOutput<LoadBalancerAlgorithm>('algorithm', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAlgorithm.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
+    algorithm = registerOutput<LoadBalancerAlgorithm>(
+      'algorithm',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAlgorithm.fromMap),
+    );
     deleteProtection = registerOutput<bool?>('deleteProtection');
     ipv4 = registerOutput<String>('ipv4');
     ipv4Id = registerOutput<int>('ipv4Id');
     ipv6 = registerOutput<String>('ipv6');
     ipv6Id = registerOutput<int>('ipv6Id');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancerType = registerOutput<String>('loadBalancerType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkId = registerOutput<int>('networkId');
     networkIp = registerOutput<String>('networkIp');
     networkZone = registerOutput<String>('networkZone');
-    targets = registerOutput<List<LoadBalancerTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerTarget>(guardedValue, (value) => LoadBalancerTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<LoadBalancerTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerTarget.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [LoadBalancer] resource's state with the given [name] and [id].
@@ -308,25 +337,41 @@ class LoadBalancer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    algorithm = registerOutput<LoadBalancerAlgorithm>('algorithm', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAlgorithm.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    algorithm = registerOutput<LoadBalancerAlgorithm>(
+      'algorithm',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAlgorithm.fromMap),
+    );
     deleteProtection = registerOutput<bool?>('deleteProtection');
     ipv4 = registerOutput<String>('ipv4');
     ipv4Id = registerOutput<int>('ipv4Id');
     ipv6 = registerOutput<String>('ipv6');
     ipv6Id = registerOutput<int>('ipv6Id');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancerType = registerOutput<String>('loadBalancerType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkId = registerOutput<int>('networkId');
     networkIp = registerOutput<String>('networkIp');
     networkZone = registerOutput<String>('networkZone');
-    targets = registerOutput<List<LoadBalancerTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerTarget>(guardedValue, (value) => LoadBalancerTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<LoadBalancerTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerTarget.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LoadBalancer] resource.
@@ -338,19 +383,35 @@ class LoadBalancer extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    algorithm = registerOutput<LoadBalancerAlgorithm>('algorithm', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAlgorithm.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    algorithm = registerOutput<LoadBalancerAlgorithm>(
+      'algorithm',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAlgorithm.fromMap),
+    );
     deleteProtection = registerOutput<bool?>('deleteProtection');
     ipv4 = registerOutput<String>('ipv4');
     ipv4Id = registerOutput<int>('ipv4Id');
     ipv6 = registerOutput<String>('ipv6');
     ipv6Id = registerOutput<int>('ipv6Id');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancerType = registerOutput<String>('loadBalancerType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkId = registerOutput<int>('networkId');
     networkIp = registerOutput<String>('networkIp');
     networkZone = registerOutput<String>('networkZone');
-    targets = registerOutput<List<LoadBalancerTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerTarget>(guardedValue, (value) => LoadBalancerTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<LoadBalancerTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerTarget.fromMap),
+      ),
+    );
   }
 }

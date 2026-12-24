@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis {
+class const ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis({
   /// Partition key used for partitioning, which can be a default measureName or a customer defined partition key.
-  final pulumi.Input<List<String>?>? partitionKeys;
+  final pulumi.Input<List<String>?>? partitionKeys,
+
   /// ARN of the table which is queried with the largest time range.
-  final pulumi.Input<String?>? tableArn;
+  final pulumi.Input<String?>? tableArn,
+
   /// Maximum duration in nanoseconds between the start and end of the query.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis].
-  /// [partitionKeys] Partition key used for partitioning, which can be a default measureName or a customer defined partition key.
-  /// [tableArn] ARN of the table which is queried with the largest time range.
-  /// [value] Maximum duration in nanoseconds between the start and end of the query.
-  const ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis({
-    this.partitionKeys,
-    this.tableArn,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitionKeys': ?partitionKeys,
@@ -28,11 +20,17 @@ class ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMa
     };
   }
 
-  factory ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis.fromMap(Map<String, dynamic> map) {
-    return ScheduledQueryRecentlyFailedRunQueryInsightsResponseQuerySpatialCoverageMaxis(
-      partitionKeys: (() { final guardedValue = map['partitionKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tableArn: (() { final guardedValue = map['tableArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionKeys: pulumi.decodeOptionalInput(
+        map['partitionKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tableArn: pulumi.decodeOptionalInput(
+        map['tableArn'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

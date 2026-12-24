@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of the artifact signing account.
-class AccountSkuResponse {
+class const AccountSkuResponse({
   /// Name of the SKU.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AccountSkuResponse].
-  /// [name] Name of the SKU.
-  const AccountSkuResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory AccountSkuResponse.fromMap(Map<String, dynamic> map) {
-    return AccountSkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

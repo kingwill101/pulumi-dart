@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContainerRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_container_registry_get_container_registry_args_doc}
-class GetContainerRegistryArgs {
+class const GetContainerRegistryArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetContainerRegistryArgs].
-  /// [name] The name of the container registry.
-  const GetContainerRegistryArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetContainerRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return GetContainerRegistryArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

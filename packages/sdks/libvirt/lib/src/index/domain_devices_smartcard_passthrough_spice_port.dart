@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesSmartcardPassthroughSpicePort {
+class const DomainDevicesSmartcardPassthroughSpicePort({
   /// Sets the channel attribute for the SPICE port in the random number generator backend.
-  final pulumi.Input<String> channel;
-
-  /// Creates a new [DomainDevicesSmartcardPassthroughSpicePort].
-  /// [channel] Sets the channel attribute for the SPICE port in the random number generator backend.
-  const DomainDevicesSmartcardPassthroughSpicePort({
-    required this.channel,
-  });
-
+  required final pulumi.Input<String> channel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channel': channel,
-    };
+    return <String, dynamic>{'channel': channel};
   }
 
-  factory DomainDevicesSmartcardPassthroughSpicePort.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesSmartcardPassthroughSpicePort(
-      channel: pulumi.Input.fromValue(map['channel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channel: pulumi.decodeInput(map['channel'], pulumi.decodeString),
     );
   }
 }

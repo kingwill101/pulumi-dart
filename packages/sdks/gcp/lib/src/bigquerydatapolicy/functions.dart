@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_iam_policy_args.dart';
 import 'get_iam_policy_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetIamPolicyResult> getIamPolicyOutput(
   GetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquerydatapolicy/getIamPolicy:getIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquerydatapolicy/getIamPolicy:getIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamPolicyResult.fromMap);
 }

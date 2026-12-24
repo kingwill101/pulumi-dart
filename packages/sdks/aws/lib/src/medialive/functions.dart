@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_input_args.dart';
 import 'get_input_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetInputResult> getInputOutput(
   GetInputArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:medialive/getInput:getInput',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInputResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:medialive/getInput:getInput',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInputResult.fromMap);
 }

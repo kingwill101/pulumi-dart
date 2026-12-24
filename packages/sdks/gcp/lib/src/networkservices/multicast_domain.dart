@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multicast_domain_args.dart';
 import 'multicast_domain_connection_config.dart';
 import 'multicast_domain_networkservices_state.dart';
@@ -280,11 +281,14 @@ class MulticastDomain extends pulumi.CustomResource {
   /// Use the following format:
   /// `projects/{project}/locations/global/networks/{network}`.
   late final pulumi.Output<String> adminNetwork;
+
   /// VPC connectivity information.
   /// Structure is documented below.
   late final pulumi.Output<MulticastDomainConnectionConfig> connectionConfig;
+
   /// The timestamp when the multicast domain was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -292,35 +296,45 @@ class MulticastDomain extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional text description of the multicast domain.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Labels as key-value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The multicast domain group this domain should be associated with.
   /// Use the following format:
   /// `projects/{project}/locations/global/multicastDomainGroups/{multicast_domain_group}`.
   late final pulumi.Output<String?> multicastDomainGroup;
+
   /// A unique name for the multicast domain.
   /// The name is restricted to letters, numbers, and hyphen, with the first
   /// character a letter, and the last a letter or a number. The name must not
   /// exceed 48 characters.
   late final pulumi.Output<String> multicastDomainId;
+
   /// Identifier. The resource name of the multicast domain.
   /// Use the following format:
   /// `projects/*/locations/global/multicastDomains/*`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// (Output)
   /// The state of the multicast resource.
   /// Possible values:
@@ -332,14 +346,18 @@ class MulticastDomain extends pulumi.CustomResource {
   /// UPDATE_FAILED
   /// INACTIVE
   late final pulumi.Output<List<MulticastDomainState>> states;
+
   /// Information for an Ultra-Low-Latency multicast domain.
   /// Structure is documented below.
-  late final pulumi.Output<MulticastDomainUllMulticastDomain?> ullMulticastDomain;
+  late final pulumi.Output<MulticastDomainUllMulticastDomain?>
+  ullMulticastDomain;
+
   /// The Google-generated UUID for the resource. This value is
   /// unique across all multicast domain resources. If a domain is deleted and
   /// another with the same name is created, the new domain is assigned a
   /// different unique_id.
   late final pulumi.Output<String> uniqueId;
+
   /// The timestamp when the multicast domain was most recently
   /// updated.
   late final pulumi.Output<String> updateTime;
@@ -353,27 +371,65 @@ class MulticastDomain extends pulumi.CustomResource {
     MulticastDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/multicastDomain:MulticastDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkservices/multicastDomain:MulticastDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     adminNetwork = registerOutput<String>('adminNetwork');
-    connectionConfig = registerOutput<MulticastDomainConnectionConfig>('connectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainConnectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionConfig = registerOutput<MulticastDomainConnectionConfig>(
+      'connectionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainConnectionConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     multicastDomainGroup = registerOutput<String?>('multicastDomainGroup');
     multicastDomainId = registerOutput<String>('multicastDomainId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    states = registerOutput<List<MulticastDomainState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastDomainState>(guardedValue, (value) => MulticastDomainState.fromMap((value as Map).cast<String, dynamic>())); });
-    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>('ullMulticastDomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainUllMulticastDomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    states = registerOutput<List<MulticastDomainState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MulticastDomainState.fromMap),
+      ),
+    );
+    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>(
+      'ullMulticastDomain',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainUllMulticastDomain.fromMap,
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -397,26 +453,64 @@ class MulticastDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/multicastDomain:MulticastDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkservices/multicastDomain:MulticastDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adminNetwork = registerOutput<String>('adminNetwork');
-    connectionConfig = registerOutput<MulticastDomainConnectionConfig>('connectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainConnectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionConfig = registerOutput<MulticastDomainConnectionConfig>(
+      'connectionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainConnectionConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     multicastDomainGroup = registerOutput<String?>('multicastDomainGroup');
     multicastDomainId = registerOutput<String>('multicastDomainId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    states = registerOutput<List<MulticastDomainState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastDomainState>(guardedValue, (value) => MulticastDomainState.fromMap((value as Map).cast<String, dynamic>())); });
-    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>('ullMulticastDomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainUllMulticastDomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    states = registerOutput<List<MulticastDomainState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MulticastDomainState.fromMap),
+      ),
+    );
+    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>(
+      'ullMulticastDomain',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainUllMulticastDomain.fromMap,
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -428,24 +522,62 @@ class MulticastDomain extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     adminNetwork = registerOutput<String>('adminNetwork');
-    connectionConfig = registerOutput<MulticastDomainConnectionConfig>('connectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainConnectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionConfig = registerOutput<MulticastDomainConnectionConfig>(
+      'connectionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainConnectionConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     multicastDomainGroup = registerOutput<String?>('multicastDomainGroup');
     multicastDomainId = registerOutput<String>('multicastDomainId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    states = registerOutput<List<MulticastDomainState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastDomainState>(guardedValue, (value) => MulticastDomainState.fromMap((value as Map).cast<String, dynamic>())); });
-    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>('ullMulticastDomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastDomainUllMulticastDomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    states = registerOutput<List<MulticastDomainState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MulticastDomainState.fromMap),
+      ),
+    );
+    ullMulticastDomain = registerOutput<MulticastDomainUllMulticastDomain?>(
+      'ullMulticastDomain',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastDomainUllMulticastDomain.fromMap,
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkInsightsAnalysisExplanationClassicLoadBalancerListener {
-  final pulumi.Input<int?>? instancePort;
-  final pulumi.Input<int?>? loadBalancerPort;
-
-  /// Creates a new [NetworkInsightsAnalysisExplanationClassicLoadBalancerListener].
-  /// [instancePort] Optional.
-  /// [loadBalancerPort] Optional.
-  const NetworkInsightsAnalysisExplanationClassicLoadBalancerListener({
-    this.instancePort,
-    this.loadBalancerPort,
-  });
-
+class const NetworkInsightsAnalysisExplanationClassicLoadBalancerListener({
+  final pulumi.Input<int?>? instancePort,
+  final pulumi.Input<int?>? loadBalancerPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instancePort': ?instancePort,
@@ -21,10 +13,16 @@ class NetworkInsightsAnalysisExplanationClassicLoadBalancerListener {
     };
   }
 
-  factory NetworkInsightsAnalysisExplanationClassicLoadBalancerListener.fromMap(Map<String, dynamic> map) {
-    return NetworkInsightsAnalysisExplanationClassicLoadBalancerListener(
-      instancePort: (() { final guardedValue = map['instancePort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      loadBalancerPort: (() { final guardedValue = map['loadBalancerPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instancePort: pulumi.decodeOptionalInput(
+        map['instancePort'],
+        pulumi.decodeInt,
+      ),
+      loadBalancerPort: pulumi.decodeOptionalInput(
+        map['loadBalancerPort'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

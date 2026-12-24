@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessConnectorPropertiesResponse {
+class const AccessConnectorPropertiesResponse({
   /// Provisioning status of the Access Connector.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// List of workspaces referring this Access Connector.
-  final pulumi.Input<List<String>> referedBy;
-
-  /// Creates a new [AccessConnectorPropertiesResponse].
-  /// [provisioningState] Provisioning status of the Access Connector.
-  /// [referedBy] List of workspaces referring this Access Connector.
-  const AccessConnectorPropertiesResponse({
-    required this.provisioningState,
-    required this.referedBy,
-  });
-
+  required final pulumi.Input<List<String>> referedBy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -23,10 +16,16 @@ class AccessConnectorPropertiesResponse {
     };
   }
 
-  factory AccessConnectorPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AccessConnectorPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      referedBy: pulumi.Input.fromValue((map['referedBy'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      referedBy: pulumi.decodeInput(
+        map['referedBy'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

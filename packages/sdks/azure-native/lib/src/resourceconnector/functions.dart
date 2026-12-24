@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_appliance_args.dart';
 import 'get_appliance_result.dart';
 import 'list_appliance_cluster_customer_user_credential_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetApplianceResult> getApplianceOutput(
   GetApplianceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resourceconnector:getAppliance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplianceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resourceconnector:getAppliance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplianceResult.fromMap);
 }
 
 /// Returns the cluster customer user credentials for the dedicated appliance.
@@ -44,7 +47,8 @@ pulumi.Output<GetApplianceResult> getApplianceOutput(
 /// Uses Azure REST API version 2022-04-15-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resourceconnector_list_appliance_cluster_customer_user_credential_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListApplianceClusterCustomerUserCredentialResult> listApplianceClusterCustomerUserCredential(
+Future<ListApplianceClusterCustomerUserCredentialResult>
+listApplianceClusterCustomerUserCredential(
   ListApplianceClusterCustomerUserCredentialArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -57,15 +61,18 @@ Future<ListApplianceClusterCustomerUserCredentialResult> listApplianceClusterCus
   return ListApplianceClusterCustomerUserCredentialResult.fromMap(result);
 }
 
-pulumi.Output<ListApplianceClusterCustomerUserCredentialResult> listApplianceClusterCustomerUserCredentialOutput(
+pulumi.Output<ListApplianceClusterCustomerUserCredentialResult>
+listApplianceClusterCustomerUserCredentialOutput(
   ListApplianceClusterCustomerUserCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resourceconnector:listApplianceClusterCustomerUserCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplianceClusterCustomerUserCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resourceconnector:listApplianceClusterCustomerUserCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplianceClusterCustomerUserCredentialResult.fromMap);
 }
 
 /// Returns the cluster user credentials for the dedicated appliance.
@@ -75,7 +82,8 @@ pulumi.Output<ListApplianceClusterCustomerUserCredentialResult> listApplianceClu
 /// Other available API versions: 2022-04-15-preview, 2025-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native resourceconnector [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resourceconnector_list_appliance_cluster_user_credential_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListApplianceClusterUserCredentialResult> listApplianceClusterUserCredential(
+Future<ListApplianceClusterUserCredentialResult>
+listApplianceClusterUserCredential(
   ListApplianceClusterUserCredentialArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -88,15 +96,18 @@ Future<ListApplianceClusterUserCredentialResult> listApplianceClusterUserCredent
   return ListApplianceClusterUserCredentialResult.fromMap(result);
 }
 
-pulumi.Output<ListApplianceClusterUserCredentialResult> listApplianceClusterUserCredentialOutput(
+pulumi.Output<ListApplianceClusterUserCredentialResult>
+listApplianceClusterUserCredentialOutput(
   ListApplianceClusterUserCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resourceconnector:listApplianceClusterUserCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplianceClusterUserCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resourceconnector:listApplianceClusterUserCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplianceClusterUserCredentialResult.fromMap);
 }
 
 /// Returns the cluster customer credentials for the dedicated appliance.
@@ -123,9 +134,11 @@ pulumi.Output<ListApplianceKeysResult> listApplianceKeysOutput(
   ListApplianceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resourceconnector:listApplianceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplianceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resourceconnector:listApplianceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplianceKeysResult.fromMap);
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkManager.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_manager_args_doc}
-class GetNetworkManagerArgs {
+class const GetNetworkManagerArgs({
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkManagerArgs].
-  /// [networkManagerName] The name of the network manager.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNetworkManagerArgs({
-    required this.networkManagerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerName': networkManagerName,
@@ -27,10 +20,16 @@ class GetNetworkManagerArgs {
     };
   }
 
-  factory GetNetworkManagerArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerArgs(
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

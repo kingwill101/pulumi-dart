@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Value specification for a parameter in `DOUBLE` type.
-class GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec {
+class const GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec({
   /// A default value for a `DOUBLE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline.
-  final pulumi.Input<double?>? defaultValue;
+  final pulumi.Input<double?>? defaultValue,
+
   /// Inclusive maximum value of the parameter.
-  final pulumi.Input<double> maxValue;
+  required final pulumi.Input<double> maxValue,
+
   /// Inclusive minimum value of the parameter.
-  final pulumi.Input<double> minValue;
-
-  /// Creates a new [GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec].
-  /// [defaultValue] A default value for a `DOUBLE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline.
-  /// [maxValue] Inclusive maximum value of the parameter.
-  /// [minValue] Inclusive minimum value of the parameter.
-  const GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec({
-    this.defaultValue,
-    required this.maxValue,
-    required this.minValue,
-  });
-
+  required final pulumi.Input<double> minValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultValue': ?defaultValue,
@@ -29,11 +21,14 @@ class GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec {
     };
   }
 
-  factory GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1StudySpecParameterSpecDoubleValueSpec(
-      defaultValue: (() { final guardedValue = map['defaultValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxValue: pulumi.Input.fromValue((map['maxValue'] as num).toDouble()),
-      minValue: pulumi.Input.fromValue((map['minValue'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultValue: pulumi.decodeOptionalInput(
+        map['defaultValue'],
+        pulumi.decodeNumber,
+      ),
+      maxValue: pulumi.decodeInput(map['maxValue'], pulumi.decodeNumber),
+      minValue: pulumi.decodeInput(map['minValue'], pulumi.decodeNumber),
     );
   }
 }

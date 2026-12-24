@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedHsm.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_managed_hsm_args_doc}
-class GetManagedHsmArgs {
+class const GetManagedHsmArgs({
   /// The name of the managed HSM Pool.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedHsmArgs].
-  /// [name] The name of the managed HSM Pool.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetManagedHsmArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetManagedHsmArgs {
     };
   }
 
-  factory GetManagedHsmArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedHsmArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

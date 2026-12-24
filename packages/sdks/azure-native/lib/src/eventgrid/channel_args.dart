@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'partner_topic_info.dart';
 
 /// {@template pulumi_eventgrid_channel_args_doc}
 /// The set of arguments for Channel.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_channel_args_doc}
-class ChannelArgs {
+class const ChannelArgs({
   /// Name of the channel.
-  final pulumi.Input<String?>? channelName;
+  final pulumi.Input<String?>? channelName,
+
   /// The type of the event channel which represents the direction flow of events.
-  final pulumi.Input<dynamic>? channelType;
+  final pulumi.Input<dynamic>? channelType,
+
   /// Expiration time of the channel. If this timer expires while the corresponding partner topic is never activated,
   /// the channel and corresponding partner topic are deleted.
-  final pulumi.Input<String?>? expirationTimeIfNotActivatedUtc;
+  final pulumi.Input<String?>? expirationTimeIfNotActivatedUtc,
+
   /// Context or helpful message that can be used during the approval process by the subscriber.
-  final pulumi.Input<String?>? messageForActivation;
+  final pulumi.Input<String?>? messageForActivation,
+
   /// Name of the partner namespace.
-  final pulumi.Input<String> partnerNamespaceName;
+  required final pulumi.Input<String> partnerNamespaceName,
+
   /// This property should be populated when channelType is PartnerTopic and represents information about the partner topic resource corresponding to the channel.
-  final pulumi.Input<PartnerTopicInfo?>? partnerTopicInfo;
+  final pulumi.Input<PartnerTopicInfo?>? partnerTopicInfo,
+
   /// Provisioning state of the channel.
-  final pulumi.Input<dynamic>? provisioningState;
+  final pulumi.Input<dynamic>? provisioningState,
+
   /// The readiness state of the corresponding partner topic.
-  final pulumi.Input<dynamic>? readinessState;
+  final pulumi.Input<dynamic>? readinessState,
+
   /// The name of the resource group within the partners subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ChannelArgs].
-  /// [channelName] Name of the channel.
-  /// [channelType] The type of the event channel which represents the direction flow of events.
-  /// [expirationTimeIfNotActivatedUtc] Expiration time of the channel. If this timer expires while the corresponding partner topic is never activated,
-  /// [messageForActivation] Context or helpful message that can be used during the approval process by the subscriber.
-  /// [partnerNamespaceName] Name of the partner namespace.
-  /// [partnerTopicInfo] This property should be populated when channelType is PartnerTopic and represents information about the partner topic resource corresponding to the channel.
-  /// [provisioningState] Provisioning state of the channel.
-  /// [readinessState] The readiness state of the corresponding partner topic.
-  /// [resourceGroupName] The name of the resource group within the partners subscription.
-  const ChannelArgs({
-    this.channelName,
-    this.channelType,
-    this.expirationTimeIfNotActivatedUtc,
-    this.messageForActivation,
-    required this.partnerNamespaceName,
-    this.partnerTopicInfo,
-    this.provisioningState,
-    this.readinessState,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelName': ?channelName,
@@ -57,24 +44,55 @@ class ChannelArgs {
       'expirationTimeIfNotActivatedUtc': ?expirationTimeIfNotActivatedUtc,
       'messageForActivation': ?messageForActivation,
       'partnerNamespaceName': partnerNamespaceName,
-      'partnerTopicInfo': ?pulumi.Input.mapOptionalInputValue<PartnerTopicInfo, Map<String, dynamic>>(partnerTopicInfo, (value) => value.toMap()),
+      'partnerTopicInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            PartnerTopicInfo,
+            Map<String, dynamic>
+          >(partnerTopicInfo, (value) => value.toMap()),
       'provisioningState': ?provisioningState,
       'readinessState': ?readinessState,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory ChannelArgs.fromMap(Map<String, dynamic> map) {
-    return ChannelArgs(
-      channelName: (() { final guardedValue = map['channelName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      channelType: (() { final guardedValue = map['channelType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      expirationTimeIfNotActivatedUtc: (() { final guardedValue = map['expirationTimeIfNotActivatedUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      messageForActivation: (() { final guardedValue = map['messageForActivation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerNamespaceName: pulumi.Input.fromValue(map['partnerNamespaceName'] as String),
-      partnerTopicInfo: (() { final guardedValue = map['partnerTopicInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PartnerTopicInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      readinessState: (() { final guardedValue = map['readinessState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelName: pulumi.decodeOptionalInput(
+        map['channelName'],
+        pulumi.decodeString,
+      ),
+      channelType: pulumi.decodeOptionalInput(
+        map['channelType'],
+        (value) => value,
+      ),
+      expirationTimeIfNotActivatedUtc: pulumi.decodeOptionalInput(
+        map['expirationTimeIfNotActivatedUtc'],
+        pulumi.decodeString,
+      ),
+      messageForActivation: pulumi.decodeOptionalInput(
+        map['messageForActivation'],
+        pulumi.decodeString,
+      ),
+      partnerNamespaceName: pulumi.decodeInput(
+        map['partnerNamespaceName'],
+        pulumi.decodeString,
+      ),
+      partnerTopicInfo: pulumi.decodeOptionalObjectInput(
+        map['partnerTopicInfo'],
+        PartnerTopicInfo.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        (value) => value,
+      ),
+      readinessState: pulumi.decodeOptionalInput(
+        map['readinessState'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

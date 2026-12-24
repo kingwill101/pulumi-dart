@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServiceTask.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_service_task_args_doc}
-class ServiceTaskArgs {
+class const ServiceTaskArgs({
   /// Name of the resource group
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Custom task properties
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// Name of the service
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Name of the Task
-  final pulumi.Input<String?>? taskName;
-
-  /// Creates a new [ServiceTaskArgs].
-  /// [groupName] Name of the resource group
-  /// [properties] Custom task properties
-  /// [serviceName] Name of the service
-  /// [taskName] Name of the Task
-  const ServiceTaskArgs({
-    required this.groupName,
-    this.properties,
-    required this.serviceName,
-    this.taskName,
-  });
-
+  final pulumi.Input<String?>? taskName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -37,12 +28,18 @@ class ServiceTaskArgs {
     };
   }
 
-  factory ServiceTaskArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceTaskArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      taskName: (() { final guardedValue = map['taskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      taskName: pulumi.decodeOptionalInput(
+        map['taskName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

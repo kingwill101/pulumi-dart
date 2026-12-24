@@ -6,29 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_spanner_get_instance_get_instance_args_doc}
-class GetInstanceArgs {
-  final pulumi.Input<String?>? config;
-  final pulumi.Input<String?>? displayName;
+class const GetInstanceArgs({
+  final pulumi.Input<String?>? config,
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the spanner instance.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [config] Optional.
-  /// [displayName] Optional.
-  /// [name] The name of the spanner instance.
-  /// [project] The project in which the resource belongs. If it
-  const GetInstanceArgs({
-    this.config,
-    this.displayName,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'config': ?config,
@@ -38,12 +28,15 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeOptionalInput(map['config'], pulumi.decodeString),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

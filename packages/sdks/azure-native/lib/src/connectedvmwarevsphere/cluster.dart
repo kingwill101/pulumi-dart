@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'extended_location_response.dart';
 import 'resource_status_response.dart';
@@ -200,46 +201,67 @@ import 'system_data_response.dart';
 class Cluster extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets the name of the corresponding resource in Kubernetes.
   late final pulumi.Output<String> customResourceName;
+
   /// Gets the datastore ARM ids.
   late final pulumi.Output<List<String>> datastoreIds;
+
   /// Gets or sets the extended location.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// Gets or sets the inventory Item ID for the cluster.
   late final pulumi.Output<String?> inventoryItemId;
+
   /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
   late final pulumi.Output<String?> kind;
+
   /// Gets or sets the location.
   late final pulumi.Output<String> location;
+
   /// Gets or sets the vCenter Managed Object name for the cluster.
   late final pulumi.Output<String> moName;
+
   /// Gets or sets the vCenter MoRef (Managed Object Reference) ID for the cluster.
   late final pulumi.Output<String?> moRefId;
+
   /// Gets or sets the name.
   late final pulumi.Output<String> name;
+
   /// Gets the network ARM ids.
   late final pulumi.Output<List<String>> networkIds;
+
   /// Gets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource status information.
   late final pulumi.Output<List<ResourceStatusResponse>> statuses;
+
   /// The system data.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Gets or sets the Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Gets the max CPU usage across all cores on the cluster in MHz.
   late final pulumi.Output<double> totalCpuMHz;
+
   /// Gets the total amount of physical memory on the cluster in GB.
   late final pulumi.Output<double> totalMemoryGB;
+
   /// Gets or sets the type of the resource.
   late final pulumi.Output<String> type;
+
   /// Gets the used CPU usage across all cores on the cluster in MHz.
   late final pulumi.Output<double> usedCpuMHz;
+
   /// Gets the used physical memory on the cluster in GB.
   late final pulumi.Output<double> usedMemoryGB;
+
   /// Gets or sets a unique identifier for this resource.
   late final pulumi.Output<String> uuid;
+
   /// Gets or sets the ARM Id of the vCenter resource in which this cluster resides.
   late final pulumi.Output<String?> vCenterId;
 
@@ -252,26 +274,59 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:connectedvmwarevsphere:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:connectedvmwarevsphere:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customResourceName = registerOutput<String>('customResourceName');
-    datastoreIds = registerOutput<List<String>>('datastoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datastoreIds = registerOutput<List<String>>(
+      'datastoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
     moName = registerOutput<String>('moName');
     moRefId = registerOutput<String?>('moRefId');
     this.name = registerOutput<String>('name');
-    networkIds = registerOutput<List<String>>('networkIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkIds = registerOutput<List<String>>(
+      'networkIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    statuses = registerOutput<List<ResourceStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceStatusResponse>(guardedValue, (value) => ResourceStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statuses = registerOutput<List<ResourceStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     totalCpuMHz = registerOutput<double>('totalCpuMHz');
     totalMemoryGB = registerOutput<double>('totalMemoryGB');
     type = registerOutput<String>('type');
@@ -292,19 +347,52 @@ class Cluster extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customResourceName = registerOutput<String>('customResourceName');
-    datastoreIds = registerOutput<List<String>>('datastoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datastoreIds = registerOutput<List<String>>(
+      'datastoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
     moName = registerOutput<String>('moName');
     moRefId = registerOutput<String?>('moRefId');
-    this.name = registerOutput<String>('name');
-    networkIds = registerOutput<List<String>>('networkIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    networkIds = registerOutput<List<String>>(
+      'networkIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    statuses = registerOutput<List<ResourceStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceStatusResponse>(guardedValue, (value) => ResourceStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statuses = registerOutput<List<ResourceStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     totalCpuMHz = registerOutput<double>('totalCpuMHz');
     totalMemoryGB = registerOutput<double>('totalMemoryGB');
     type = registerOutput<String>('type');

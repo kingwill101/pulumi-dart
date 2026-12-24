@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceLbPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1beta1_get_service_lb_policy_args_doc}
-class GetServiceLbPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceLbPolicyId;
-
-  /// Creates a new [GetServiceLbPolicyArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [serviceLbPolicyId] Required.
-  const GetServiceLbPolicyArgs({
-    required this.location,
-    this.project,
-    required this.serviceLbPolicyId,
-  });
-
+class const GetServiceLbPolicyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceLbPolicyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetServiceLbPolicyArgs {
     };
   }
 
-  factory GetServiceLbPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceLbPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceLbPolicyId: pulumi.Input.fromValue(map['serviceLbPolicyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceLbPolicyId: pulumi.decodeInput(
+        map['serviceLbPolicyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

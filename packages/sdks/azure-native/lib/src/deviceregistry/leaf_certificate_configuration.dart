@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The leaf certificate configuration.
-class LeafCertificateConfiguration {
+class const LeafCertificateConfiguration({
   /// The validity period in days.
-  final pulumi.Input<int> validityPeriodInDays;
-
-  /// Creates a new [LeafCertificateConfiguration].
-  /// [validityPeriodInDays] The validity period in days.
-  const LeafCertificateConfiguration({
-    required this.validityPeriodInDays,
-  });
-
+  required final pulumi.Input<int> validityPeriodInDays,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'validityPeriodInDays': validityPeriodInDays,
-    };
+    return <String, dynamic>{'validityPeriodInDays': validityPeriodInDays};
   }
 
-  factory LeafCertificateConfiguration.fromMap(Map<String, dynamic> map) {
-    return LeafCertificateConfiguration(
-      validityPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['validityPeriodInDays'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      validityPeriodInDays: pulumi.decodeInput(
+        map['validityPeriodInDays'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

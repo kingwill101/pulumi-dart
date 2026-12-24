@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowEndpoint Authentication Sasl properties
-class DataflowEndpointAuthenticationSaslResponse {
+class const DataflowEndpointAuthenticationSaslResponse({
   /// Type of SASL authentication. Can be PLAIN, SCRAM-SHA-256, or SCRAM-SHA-512.
-  final pulumi.Input<String> saslType;
+  required final pulumi.Input<String> saslType,
+
   /// Token secret name.
-  final pulumi.Input<String> secretRef;
-
-  /// Creates a new [DataflowEndpointAuthenticationSaslResponse].
-  /// [saslType] Type of SASL authentication. Can be PLAIN, SCRAM-SHA-256, or SCRAM-SHA-512.
-  /// [secretRef] Token secret name.
-  const DataflowEndpointAuthenticationSaslResponse({
-    required this.saslType,
-    required this.secretRef,
-  });
-
+  required final pulumi.Input<String> secretRef,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'saslType': saslType,
-      'secretRef': secretRef,
-    };
+    return <String, dynamic>{'saslType': saslType, 'secretRef': secretRef};
   }
 
-  factory DataflowEndpointAuthenticationSaslResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointAuthenticationSaslResponse(
-      saslType: pulumi.Input.fromValue(map['saslType'] as String),
-      secretRef: pulumi.Input.fromValue(map['secretRef'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      saslType: pulumi.decodeInput(map['saslType'], pulumi.decodeString),
+      secretRef: pulumi.decodeInput(map['secretRef'], pulumi.decodeString),
     );
   }
 }

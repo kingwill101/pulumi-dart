@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_schema_iam_policy_args.dart';
 import 'get_schema_iam_policy_result.dart';
 import 'get_subscription_args.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetSchemaIamPolicyResult> getSchemaIamPolicyOutput(
   GetSchemaIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:pubsub/getSchemaIamPolicy:getSchemaIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:pubsub/getSchemaIamPolicy:getSchemaIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Pub/Sub Subscription. For more information see
@@ -271,11 +274,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:pubsub/getSubscription:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:pubsub/getSubscription:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Pubsub subscription.
@@ -400,11 +405,13 @@ pulumi.Output<GetSubscriptionIamPolicyResult> getSubscriptionIamPolicyOutput(
   GetSubscriptionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:pubsub/getSubscriptionIamPolicy:getSubscriptionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:pubsub/getSubscriptionIamPolicy:getSubscriptionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Cloud Pub/Sub Topic. For more information see
@@ -531,11 +538,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:pubsub/getTopic:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:pubsub/getTopic:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for topic
@@ -668,9 +677,11 @@ pulumi.Output<GetTopicIamPolicyResult> getTopicIamPolicyOutput(
   GetTopicIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:pubsub/getTopicIamPolicy:getTopicIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:pubsub/getTopicIamPolicy:getTopicIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicIamPolicyResult.fromMap);
 }

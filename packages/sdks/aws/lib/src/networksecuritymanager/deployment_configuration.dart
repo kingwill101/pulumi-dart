@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeploymentConfiguration {
+class const DeploymentConfiguration({
   /// Whether to enable cross-account visibility for the deployment.
-  final pulumi.Input<bool> enableCrossAccountVisibility;
-
-  /// Creates a new [DeploymentConfiguration].
-  /// [enableCrossAccountVisibility] Whether to enable cross-account visibility for the deployment.
-  const DeploymentConfiguration({
-    required this.enableCrossAccountVisibility,
-  });
-
+  required final pulumi.Input<bool> enableCrossAccountVisibility,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableCrossAccountVisibility': enableCrossAccountVisibility,
     };
   }
 
-  factory DeploymentConfiguration.fromMap(Map<String, dynamic> map) {
-    return DeploymentConfiguration(
-      enableCrossAccountVisibility: pulumi.Input.fromValue(map['enableCrossAccountVisibility'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableCrossAccountVisibility: pulumi.decodeInput(
+        map['enableCrossAccountVisibility'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

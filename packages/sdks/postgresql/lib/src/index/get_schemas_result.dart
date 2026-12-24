@@ -1,39 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSchemas.
-class GetSchemasResult {
-  final String? database;
+class const GetSchemasResult({
+  final String? database,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final bool? includeSystemSchemas;
-  final List<String>? likeAllPatterns;
-  final List<String>? likeAnyPatterns;
-  final List<String>? notLikeAllPatterns;
-  final String? regexPattern;
+  final String? id,
+  final bool? includeSystemSchemas,
+  final List<String>? likeAllPatterns,
+  final List<String>? likeAnyPatterns,
+  final List<String>? notLikeAllPatterns,
+  final String? regexPattern,
+
   /// A list of full names of found schemas.
-  final List<String>? schemas;
-
-  /// Creates a new [GetSchemasResult].
-  /// [database] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [includeSystemSchemas] Optional.
-  /// [likeAllPatterns] Optional.
-  /// [likeAnyPatterns] Optional.
-  /// [notLikeAllPatterns] Optional.
-  /// [regexPattern] Optional.
-  /// [schemas] A list of full names of found schemas.
-  const GetSchemasResult({
-    this.database,
-    this.id,
-    this.includeSystemSchemas,
-    this.likeAllPatterns,
-    this.likeAnyPatterns,
-    this.notLikeAllPatterns,
-    this.regexPattern,
-    this.schemas,
-  });
-
+  final List<String>? schemas,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'database': ?database,
@@ -47,16 +30,34 @@ class GetSchemasResult {
     };
   }
 
-  factory GetSchemasResult.fromMap(Map<String, dynamic> map) {
-    return GetSchemasResult(
-      database: (() { final guardedValue = map['database']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includeSystemSchemas: (() { final guardedValue = map['includeSystemSchemas']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      likeAllPatterns: (() { final guardedValue = map['likeAllPatterns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      likeAnyPatterns: (() { final guardedValue = map['likeAnyPatterns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      notLikeAllPatterns: (() { final guardedValue = map['notLikeAllPatterns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      regexPattern: (() { final guardedValue = map['regexPattern']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      schemas: (() { final guardedValue = map['schemas']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeOptional(map['database'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      includeSystemSchemas: pulumi.decodeOptional(
+        map['includeSystemSchemas'],
+        pulumi.decodeBool,
+      ),
+      likeAllPatterns: pulumi.decodeOptional(
+        map['likeAllPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      likeAnyPatterns: pulumi.decodeOptional(
+        map['likeAnyPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notLikeAllPatterns: pulumi.decodeOptional(
+        map['notLikeAllPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      regexPattern: pulumi.decodeOptional(
+        map['regexPattern'],
+        pulumi.decodeString,
+      ),
+      schemas: pulumi.decodeOptional(
+        map['schemas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

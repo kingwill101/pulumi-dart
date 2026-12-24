@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiRagCorpusVectorDbConfigPinecone {
+class const AiRagCorpusVectorDbConfigPinecone({
   /// Pinecone index name. This value cannot be changed after it's set.
-  final pulumi.Input<String> indexName;
-
-  /// Creates a new [AiRagCorpusVectorDbConfigPinecone].
-  /// [indexName] Pinecone index name. This value cannot be changed after it's set.
-  const AiRagCorpusVectorDbConfigPinecone({
-    required this.indexName,
-  });
-
+  required final pulumi.Input<String> indexName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'indexName': indexName,
-    };
+    return <String, dynamic>{'indexName': indexName};
   }
 
-  factory AiRagCorpusVectorDbConfigPinecone.fromMap(Map<String, dynamic> map) {
-    return AiRagCorpusVectorDbConfigPinecone(
-      indexName: pulumi.Input.fromValue(map['indexName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexName: pulumi.decodeInput(map['indexName'], pulumi.decodeString),
     );
   }
 }

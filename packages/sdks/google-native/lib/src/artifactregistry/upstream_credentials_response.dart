@@ -1,28 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'username_password_credentials_response.dart';
 
 /// The credentials to access the remote repository.
-class UpstreamCredentialsResponse {
+class const UpstreamCredentialsResponse({
   /// Use username and password to access the remote repository.
-  final pulumi.Input<UsernamePasswordCredentialsResponse> usernamePasswordCredentials;
-
-  /// Creates a new [UpstreamCredentialsResponse].
-  /// [usernamePasswordCredentials] Use username and password to access the remote repository.
-  const UpstreamCredentialsResponse({
-    required this.usernamePasswordCredentials,
-  });
-
+  required final pulumi.Input<UsernamePasswordCredentialsResponse>
+  usernamePasswordCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'usernamePasswordCredentials': pulumi.Input.mapInputValue<UsernamePasswordCredentialsResponse, Map<String, dynamic>>(usernamePasswordCredentials, (value) => value.toMap()),
+      'usernamePasswordCredentials':
+          pulumi.Input.mapInputValue<
+            UsernamePasswordCredentialsResponse,
+            Map<String, dynamic>
+          >(usernamePasswordCredentials, (value) => value.toMap()),
     };
   }
 
-  factory UpstreamCredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return UpstreamCredentialsResponse(
-      usernamePasswordCredentials: pulumi.Input.fromValue(UsernamePasswordCredentialsResponse.fromMap((map['usernamePasswordCredentials']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      usernamePasswordCredentials: pulumi.decodeObjectInput(
+        map['usernamePasswordCredentials'],
+        UsernamePasswordCredentialsResponse.fromMap,
+      ),
     );
   }
 }

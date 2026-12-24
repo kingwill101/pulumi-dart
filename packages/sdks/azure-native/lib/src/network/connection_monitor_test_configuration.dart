@@ -1,73 +1,95 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_monitor_http_configuration.dart';
 import 'connection_monitor_icmp_configuration.dart';
 import 'connection_monitor_success_threshold.dart';
 import 'connection_monitor_tcp_configuration.dart';
 
 /// Describes a connection monitor test configuration.
-class ConnectionMonitorTestConfiguration {
+class const ConnectionMonitorTestConfiguration({
   /// The parameters used to perform test evaluation over HTTP.
-  final pulumi.Input<ConnectionMonitorHttpConfiguration?>? httpConfiguration;
+  final pulumi.Input<ConnectionMonitorHttpConfiguration?>? httpConfiguration,
+
   /// The parameters used to perform test evaluation over ICMP.
-  final pulumi.Input<ConnectionMonitorIcmpConfiguration?>? icmpConfiguration;
+  final pulumi.Input<ConnectionMonitorIcmpConfiguration?>? icmpConfiguration,
+
   /// The name of the connection monitor test configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The preferred IP version to use in test evaluation. The connection monitor may choose to use a different version depending on other parameters.
-  final pulumi.Input<dynamic>? preferredIPVersion;
+  final pulumi.Input<dynamic>? preferredIPVersion,
+
   /// The protocol to use in test evaluation.
-  final pulumi.Input<dynamic> protocol;
+  required final pulumi.Input<dynamic> protocol,
+
   /// The threshold for declaring a test successful.
-  final pulumi.Input<ConnectionMonitorSuccessThreshold?>? successThreshold;
+  final pulumi.Input<ConnectionMonitorSuccessThreshold?>? successThreshold,
+
   /// The parameters used to perform test evaluation over TCP.
-  final pulumi.Input<ConnectionMonitorTcpConfiguration?>? tcpConfiguration;
+  final pulumi.Input<ConnectionMonitorTcpConfiguration?>? tcpConfiguration,
+
   /// The frequency of test evaluation, in seconds.
-  final pulumi.Input<int?>? testFrequencySec;
-
-  /// Creates a new [ConnectionMonitorTestConfiguration].
-  /// [httpConfiguration] The parameters used to perform test evaluation over HTTP.
-  /// [icmpConfiguration] The parameters used to perform test evaluation over ICMP.
-  /// [name] The name of the connection monitor test configuration.
-  /// [preferredIPVersion] The preferred IP version to use in test evaluation. The connection monitor may choose to use a different version depending on other parameters.
-  /// [protocol] The protocol to use in test evaluation.
-  /// [successThreshold] The threshold for declaring a test successful.
-  /// [tcpConfiguration] The parameters used to perform test evaluation over TCP.
-  /// [testFrequencySec] The frequency of test evaluation, in seconds.
-  const ConnectionMonitorTestConfiguration({
-    this.httpConfiguration,
-    this.icmpConfiguration,
-    required this.name,
-    this.preferredIPVersion,
-    required this.protocol,
-    this.successThreshold,
-    this.tcpConfiguration,
-    this.testFrequencySec,
-  });
-
+  final pulumi.Input<int?>? testFrequencySec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'httpConfiguration': ?pulumi.Input.mapOptionalInputValue<ConnectionMonitorHttpConfiguration, Map<String, dynamic>>(httpConfiguration, (value) => value.toMap()),
-      'icmpConfiguration': ?pulumi.Input.mapOptionalInputValue<ConnectionMonitorIcmpConfiguration, Map<String, dynamic>>(icmpConfiguration, (value) => value.toMap()),
+      'httpConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionMonitorHttpConfiguration,
+            Map<String, dynamic>
+          >(httpConfiguration, (value) => value.toMap()),
+      'icmpConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionMonitorIcmpConfiguration,
+            Map<String, dynamic>
+          >(icmpConfiguration, (value) => value.toMap()),
       'name': name,
       'preferredIPVersion': ?preferredIPVersion,
       'protocol': protocol,
-      'successThreshold': ?pulumi.Input.mapOptionalInputValue<ConnectionMonitorSuccessThreshold, Map<String, dynamic>>(successThreshold, (value) => value.toMap()),
-      'tcpConfiguration': ?pulumi.Input.mapOptionalInputValue<ConnectionMonitorTcpConfiguration, Map<String, dynamic>>(tcpConfiguration, (value) => value.toMap()),
+      'successThreshold':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionMonitorSuccessThreshold,
+            Map<String, dynamic>
+          >(successThreshold, (value) => value.toMap()),
+      'tcpConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionMonitorTcpConfiguration,
+            Map<String, dynamic>
+          >(tcpConfiguration, (value) => value.toMap()),
       'testFrequencySec': ?testFrequencySec,
     };
   }
 
-  factory ConnectionMonitorTestConfiguration.fromMap(Map<String, dynamic> map) {
-    return ConnectionMonitorTestConfiguration(
-      httpConfiguration: (() { final guardedValue = map['httpConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionMonitorHttpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      icmpConfiguration: (() { final guardedValue = map['icmpConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionMonitorIcmpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      preferredIPVersion: (() { final guardedValue = map['preferredIPVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      protocol: pulumi.Input.fromValue(map['protocol']),
-      successThreshold: (() { final guardedValue = map['successThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionMonitorSuccessThreshold.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tcpConfiguration: (() { final guardedValue = map['tcpConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionMonitorTcpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      testFrequencySec: (() { final guardedValue = map['testFrequencySec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpConfiguration: pulumi.decodeOptionalObjectInput(
+        map['httpConfiguration'],
+        ConnectionMonitorHttpConfiguration.fromMap,
+      ),
+      icmpConfiguration: pulumi.decodeOptionalObjectInput(
+        map['icmpConfiguration'],
+        ConnectionMonitorIcmpConfiguration.fromMap,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      preferredIPVersion: pulumi.decodeOptionalInput(
+        map['preferredIPVersion'],
+        (value) => value,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], (value) => value),
+      successThreshold: pulumi.decodeOptionalObjectInput(
+        map['successThreshold'],
+        ConnectionMonitorSuccessThreshold.fromMap,
+      ),
+      tcpConfiguration: pulumi.decodeOptionalObjectInput(
+        map['tcpConfiguration'],
+        ConnectionMonitorTcpConfiguration.fromMap,
+      ),
+      testFrequencySec: pulumi.decodeOptionalInput(
+        map['testFrequencySec'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

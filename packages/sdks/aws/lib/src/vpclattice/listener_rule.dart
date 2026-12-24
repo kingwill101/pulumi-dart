@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listener_rule_action.dart';
 import 'listener_rule_args.dart';
 import 'listener_rule_match.dart';
@@ -607,26 +608,36 @@ import 'listener_rule_state.dart';
 class ListenerRule extends pulumi.CustomResource {
   /// Action for the listener rule. See `action` Block for details.
   late final pulumi.Output<ListenerRuleAction> action;
+
   /// ARN for the listener rule.
   late final pulumi.Output<String> arn;
+
   /// ID or ARN of the listener.
   late final pulumi.Output<String> listenerIdentifier;
+
   /// Rule match. See `match` Block for details.
   late final pulumi.Output<ListenerRuleMatch> match;
+
   /// Name of the rule. Must be unique within the listener. Valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
   late final pulumi.Output<String> name;
+
   /// Priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique identifier for the listener rule.
   late final pulumi.Output<String> ruleId;
+
   /// ID or ARN of the service.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> serviceIdentifier;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -639,22 +650,42 @@ class ListenerRule extends pulumi.CustomResource {
     ListenerRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/listenerRule:ListenerRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    action = registerOutput<ListenerRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:vpclattice/listenerRule:ListenerRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    action = registerOutput<ListenerRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     listenerIdentifier = registerOutput<String>('listenerIdentifier');
-    match = registerOutput<ListenerRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    match = registerOutput<ListenerRuleMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleMatch.fromMap),
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ListenerRule] resource's state with the given [name] and [id].
@@ -676,22 +707,42 @@ class ListenerRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/listenerRule:ListenerRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<ListenerRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:vpclattice/listenerRule:ListenerRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<ListenerRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     listenerIdentifier = registerOutput<String>('listenerIdentifier');
-    match = registerOutput<ListenerRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    match = registerOutput<ListenerRuleMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleMatch.fromMap),
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ListenerRule] resource.
@@ -703,16 +754,36 @@ class ListenerRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<ListenerRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<ListenerRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     listenerIdentifier = registerOutput<String>('listenerIdentifier');
-    match = registerOutput<ListenerRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    match = registerOutput<ListenerRuleMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerRuleMatch.fromMap),
+    );
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

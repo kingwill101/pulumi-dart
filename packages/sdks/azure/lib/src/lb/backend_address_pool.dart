@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_address_pool_args.dart';
 import 'backend_address_pool_state.dart';
 import 'backend_address_pool_tunnel_interface.dart';
@@ -314,22 +315,31 @@ import 'backend_address_pool_tunnel_interface.dart';
 class BackendAddressPool extends pulumi.CustomResource {
   /// The Backend IP Configurations associated with this Backend Address Pool.
   late final pulumi.Output<List<String>> backendIpConfigurations;
+
   /// An array of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool.
   late final pulumi.Output<List<String>> inboundNatRules;
+
   /// The Load Balancing Rules associated with this Backend Address Pool.
   late final pulumi.Output<List<String>> loadBalancingRules;
+
   /// The ID of the Load Balancer in which to create the Backend Address Pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> loadbalancerId;
+
   /// Specifies the name of the Backend Address Pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// An array of the Load Balancing Outbound Rules associated with this Backend Address Pool.
   late final pulumi.Output<List<String>> outboundRules;
+
   /// The backend address synchronous mode for the Backend Address Pool. Possible values are `Automatic` and `Manual`. This is required with `virtualNetworkId`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `synchronousMode` can set only for Load Balancer with `Standard` SKU.
   late final pulumi.Output<String?> synchronousMode;
+
   /// One or more `tunnelInterface` blocks as defined below.
-  late final pulumi.Output<List<BackendAddressPoolTunnelInterface>?> tunnelInterfaces;
+  late final pulumi.Output<List<BackendAddressPoolTunnelInterface>?>
+  tunnelInterfaces;
+
   /// The ID of the Virtual Network within which the Backend Address Pool should exist.
   late final pulumi.Output<String?> virtualNetworkId;
 
@@ -342,19 +352,52 @@ class BackendAddressPool extends pulumi.CustomResource {
     BackendAddressPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/backendAddressPool:BackendAddressPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backendIpConfigurations = registerOutput<List<String>>('backendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNatRules = registerOutput<List<String>>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingRules = registerOutput<List<String>>('loadBalancingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:lb/backendAddressPool:BackendAddressPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backendIpConfigurations = registerOutput<List<String>>(
+      'backendIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNatRules = registerOutput<List<String>>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingRules = registerOutput<List<String>>(
+      'loadBalancingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadbalancerId = registerOutput<String>('loadbalancerId');
     this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<String>>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundRules = registerOutput<List<String>>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     synchronousMode = registerOutput<String?>('synchronousMode');
-    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>('tunnelInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolTunnelInterface>(guardedValue, (value) => BackendAddressPoolTunnelInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>(
+      'tunnelInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackendAddressPoolTunnelInterface.fromMap,
+        ),
+      ),
+    );
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
   }
 
@@ -377,19 +420,52 @@ class BackendAddressPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/backendAddressPool:BackendAddressPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backendIpConfigurations = registerOutput<List<String>>('backendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNatRules = registerOutput<List<String>>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingRules = registerOutput<List<String>>('loadBalancingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:lb/backendAddressPool:BackendAddressPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backendIpConfigurations = registerOutput<List<String>>(
+      'backendIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNatRules = registerOutput<List<String>>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingRules = registerOutput<List<String>>(
+      'loadBalancingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadbalancerId = registerOutput<String>('loadbalancerId');
     this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<String>>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundRules = registerOutput<List<String>>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     synchronousMode = registerOutput<String?>('synchronousMode');
-    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>('tunnelInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolTunnelInterface>(guardedValue, (value) => BackendAddressPoolTunnelInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>(
+      'tunnelInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackendAddressPoolTunnelInterface.fromMap,
+        ),
+      ),
+    );
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
   }
 
@@ -402,14 +478,47 @@ class BackendAddressPool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backendIpConfigurations = registerOutput<List<String>>('backendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNatRules = registerOutput<List<String>>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingRules = registerOutput<List<String>>('loadBalancingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    backendIpConfigurations = registerOutput<List<String>>(
+      'backendIpConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNatRules = registerOutput<List<String>>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingRules = registerOutput<List<String>>(
+      'loadBalancingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadbalancerId = registerOutput<String>('loadbalancerId');
-    this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<String>>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    outboundRules = registerOutput<List<String>>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     synchronousMode = registerOutput<String?>('synchronousMode');
-    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>('tunnelInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolTunnelInterface>(guardedValue, (value) => BackendAddressPoolTunnelInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    tunnelInterfaces = registerOutput<List<BackendAddressPoolTunnelInterface>?>(
+      'tunnelInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackendAddressPoolTunnelInterface.fromMap,
+        ),
+      ),
+    );
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
   }
 }

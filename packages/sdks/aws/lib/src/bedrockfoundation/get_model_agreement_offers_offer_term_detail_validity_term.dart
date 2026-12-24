@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetModelAgreementOffersOfferTermDetailValidityTerm {
+class const GetModelAgreementOffersOfferTermDetailValidityTerm({
   /// Duration of the agreement.
-  final pulumi.Input<String> agreementDuration;
-
-  /// Creates a new [GetModelAgreementOffersOfferTermDetailValidityTerm].
-  /// [agreementDuration] Duration of the agreement.
-  const GetModelAgreementOffersOfferTermDetailValidityTerm({
-    required this.agreementDuration,
-  });
-
+  required final pulumi.Input<String> agreementDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'agreementDuration': agreementDuration,
-    };
+    return <String, dynamic>{'agreementDuration': agreementDuration};
   }
 
-  factory GetModelAgreementOffersOfferTermDetailValidityTerm.fromMap(Map<String, dynamic> map) {
-    return GetModelAgreementOffersOfferTermDetailValidityTerm(
-      agreementDuration: pulumi.Input.fromValue(map['agreementDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agreementDuration: pulumi.decodeInput(
+        map['agreementDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_object_global_rulestack_args.dart';
 import 'system_data_response.dart';
 
@@ -309,22 +310,31 @@ import 'system_data_response.dart';
 class CertificateObjectGlobalRulestack extends pulumi.CustomResource {
   /// comment for this object
   late final pulumi.Output<String?> auditComment;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// use certificate self signed
   late final pulumi.Output<String> certificateSelfSigned;
+
   /// Resource Id of certificate signer, to be populated only when certificateSelfSigned is false
   late final pulumi.Output<String?> certificateSignerResourceId;
+
   /// user description for this object
   late final pulumi.Output<String?> description;
+
   /// read only string representing last create or update
   late final pulumi.Output<String?> etag;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -337,20 +347,26 @@ class CertificateObjectGlobalRulestack extends pulumi.CustomResource {
     CertificateObjectGlobalRulestackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cloudngfw:CertificateObjectGlobalRulestack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cloudngfw:CertificateObjectGlobalRulestack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateSelfSigned = registerOutput<String>('certificateSelfSigned');
-    certificateSignerResourceId = registerOutput<String?>('certificateSignerResourceId');
+    certificateSignerResourceId = registerOutput<String?>(
+      'certificateSignerResourceId',
+    );
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -366,12 +382,18 @@ class CertificateObjectGlobalRulestack extends pulumi.CustomResource {
     auditComment = registerOutput<String?>('auditComment');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateSelfSigned = registerOutput<String>('certificateSelfSigned');
-    certificateSignerResourceId = registerOutput<String?>('certificateSignerResourceId');
+    certificateSignerResourceId = registerOutput<String?>(
+      'certificateSignerResourceId',
+    );
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyDefinitionStatic {
+class const PolicyDefinitionStatic({
   /// Description of the static policy.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Statement of the static policy.
-  final pulumi.Input<String> statement;
-
-  /// Creates a new [PolicyDefinitionStatic].
-  /// [description] Description of the static policy.
-  /// [statement] Statement of the static policy.
-  const PolicyDefinitionStatic({
-    this.description,
-    required this.statement,
-  });
-
+  required final pulumi.Input<String> statement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -23,10 +16,13 @@ class PolicyDefinitionStatic {
     };
   }
 
-  factory PolicyDefinitionStatic.fromMap(Map<String, dynamic> map) {
-    return PolicyDefinitionStatic(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statement: pulumi.Input.fromValue(map['statement'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      statement: pulumi.decodeInput(map['statement'], pulumi.decodeString),
     );
   }
 }

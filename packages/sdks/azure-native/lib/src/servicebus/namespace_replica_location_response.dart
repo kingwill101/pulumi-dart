@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Namespace replication properties
-class NamespaceReplicaLocationResponse {
+class const NamespaceReplicaLocationResponse({
   /// Azure regions where a replica of the namespace is maintained
-  final pulumi.Input<String?>? locationName;
+  final pulumi.Input<String?>? locationName,
+
   /// GeoDR Role Types
-  final pulumi.Input<String?>? roleType;
-
-  /// Creates a new [NamespaceReplicaLocationResponse].
-  /// [locationName] Azure regions where a replica of the namespace is maintained
-  /// [roleType] GeoDR Role Types
-  const NamespaceReplicaLocationResponse({
-    this.locationName,
-    this.roleType,
-  });
-
+  final pulumi.Input<String?>? roleType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locationName': ?locationName,
@@ -24,10 +17,16 @@ class NamespaceReplicaLocationResponse {
     };
   }
 
-  factory NamespaceReplicaLocationResponse.fromMap(Map<String, dynamic> map) {
-    return NamespaceReplicaLocationResponse(
-      locationName: (() { final guardedValue = map['locationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleType: (() { final guardedValue = map['roleType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationName: pulumi.decodeOptionalInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
+      roleType: pulumi.decodeOptionalInput(
+        map['roleType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPoliciesResultMfaConfig {
+class const GetZeroTrustAccessPoliciesResultMfaConfig({
   /// Lists the MFA methods that users can authenticate with.
-  final pulumi.Input<List<String>> allowedAuthenticators;
+  required final pulumi.Input<List<String>> allowedAuthenticators,
+
   /// Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
-  final pulumi.Input<bool> mfaDisabled;
+  required final pulumi.Input<bool> mfaDisabled,
+
   /// Defines the duration of an MFA session. Must be in minutes (m) or hours (h). Minimum: 0m. Maximum: 720h (30 days). Examples:`5m` or `24h`.
-  final pulumi.Input<String> sessionDuration;
-
-  /// Creates a new [GetZeroTrustAccessPoliciesResultMfaConfig].
-  /// [allowedAuthenticators] Lists the MFA methods that users can authenticate with.
-  /// [mfaDisabled] Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
-  /// [sessionDuration] Defines the duration of an MFA session. Must be in minutes (m) or hours (h). Minimum: 0m. Maximum: 720h (30 days). Examples:`5m` or `24h`.
-  const GetZeroTrustAccessPoliciesResultMfaConfig({
-    required this.allowedAuthenticators,
-    required this.mfaDisabled,
-    required this.sessionDuration,
-  });
-
+  required final pulumi.Input<String> sessionDuration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAuthenticators': allowedAuthenticators,
@@ -28,11 +20,17 @@ class GetZeroTrustAccessPoliciesResultMfaConfig {
     };
   }
 
-  factory GetZeroTrustAccessPoliciesResultMfaConfig.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPoliciesResultMfaConfig(
-      allowedAuthenticators: pulumi.Input.fromValue((map['allowedAuthenticators'] as List).cast<String>()),
-      mfaDisabled: pulumi.Input.fromValue(map['mfaDisabled'] as bool),
-      sessionDuration: pulumi.Input.fromValue(map['sessionDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAuthenticators: pulumi.decodeInput(
+        map['allowedAuthenticators'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mfaDisabled: pulumi.decodeInput(map['mfaDisabled'], pulumi.decodeBool),
+      sessionDuration: pulumi.decodeInput(
+        map['sessionDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

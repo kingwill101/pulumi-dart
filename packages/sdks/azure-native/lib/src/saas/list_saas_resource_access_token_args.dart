@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listSaasResourceAccessToken.
 /// {@endtemplate}
 /// {@macro pulumi_saas_list_saas_resource_access_token_args_doc}
-class ListSaasResourceAccessTokenArgs {
+class const ListSaasResourceAccessTokenArgs({
   /// The Saas resource ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [ListSaasResourceAccessTokenArgs].
-  /// [resourceId] The Saas resource ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)
-  const ListSaasResourceAccessTokenArgs({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory ListSaasResourceAccessTokenArgs.fromMap(Map<String, dynamic> map) {
-    return ListSaasResourceAccessTokenArgs(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

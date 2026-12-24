@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AuthenticatedOriginPullsSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_authenticated_origin_pulls_settings_authenticated_origin_pulls_settings_args_doc}
-class AuthenticatedOriginPullsSettingsArgs {
+class const AuthenticatedOriginPullsSettingsArgs({
   /// Indicates whether zone-level authenticated origin pulls is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [AuthenticatedOriginPullsSettingsArgs].
-  /// [enabled] Indicates whether zone-level authenticated origin pulls is enabled.
-  /// [zoneId] Identifier.
-  const AuthenticatedOriginPullsSettingsArgs({
-    required this.enabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'enabled': enabled, 'zoneId': zoneId};
   }
 
-  factory AuthenticatedOriginPullsSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return AuthenticatedOriginPullsSettingsArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

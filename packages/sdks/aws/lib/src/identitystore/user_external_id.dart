@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserExternalId {
+class const UserExternalId({
   /// The identifier issued to this resource by an external identity provider.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The issuer for an external identifier.
-  final pulumi.Input<String?>? issuer;
-
-  /// Creates a new [UserExternalId].
-  /// [id] The identifier issued to this resource by an external identity provider.
-  /// [issuer] The issuer for an external identifier.
-  const UserExternalId({
-    this.id,
-    this.issuer,
-  });
-
+  final pulumi.Input<String?>? issuer,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'issuer': ?issuer,
-    };
+    return <String, dynamic>{'id': ?id, 'issuer': ?issuer};
   }
 
-  factory UserExternalId.fromMap(Map<String, dynamic> map) {
-    return UserExternalId(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
     );
   }
 }

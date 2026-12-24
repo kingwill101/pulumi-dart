@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_pricing_args.dart';
 import 'subscription_pricing_extension.dart';
 import 'subscription_pricing_state.dart';
@@ -363,10 +364,13 @@ import 'subscription_pricing_state.dart';
 class SubscriptionPricing extends pulumi.CustomResource {
   /// One or more `extension` blocks as defined below.
   late final pulumi.Output<List<SubscriptionPricingExtension>?> extensions;
+
   /// The resource type this setting affects. Possible values are `AI`, `Api`, `AppServices`, `ContainerRegistry`, `KeyVaults`, `KubernetesService`, `SqlServers`, `SqlServerVirtualMachines`, `StorageAccounts`, `VirtualMachines`, `Arm`, `Dns`, `OpenSourceRelationalDatabases`, `Containers`, `CosmosDbs` and `CloudPosture`. Defaults to `VirtualMachines`
   late final pulumi.Output<String?> resourceType;
+
   /// Resource type pricing subplan. Contact your MSFT representative for possible values. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> subplan;
+
   /// The pricing tier to use. Possible values are `Free` and `Standard`.
   late final pulumi.Output<String> tier;
 
@@ -379,12 +383,21 @@ class SubscriptionPricing extends pulumi.CustomResource {
     SubscriptionPricingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/subscriptionPricing:SubscriptionPricing',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    extensions = registerOutput<List<SubscriptionPricingExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPricingExtension>(guardedValue, (value) => SubscriptionPricingExtension.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:securitycenter/subscriptionPricing:SubscriptionPricing',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    extensions = registerOutput<List<SubscriptionPricingExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPricingExtension.fromMap,
+        ),
+      ),
+    );
     resourceType = registerOutput<String?>('resourceType');
     subplan = registerOutput<String?>('subplan');
     tier = registerOutput<String>('tier');
@@ -409,12 +422,21 @@ class SubscriptionPricing extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/subscriptionPricing:SubscriptionPricing',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    extensions = registerOutput<List<SubscriptionPricingExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPricingExtension>(guardedValue, (value) => SubscriptionPricingExtension.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:securitycenter/subscriptionPricing:SubscriptionPricing',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    extensions = registerOutput<List<SubscriptionPricingExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPricingExtension.fromMap,
+        ),
+      ),
+    );
     resourceType = registerOutput<String?>('resourceType');
     subplan = registerOutput<String?>('subplan');
     tier = registerOutput<String>('tier');
@@ -429,7 +451,16 @@ class SubscriptionPricing extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    extensions = registerOutput<List<SubscriptionPricingExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPricingExtension>(guardedValue, (value) => SubscriptionPricingExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensions = registerOutput<List<SubscriptionPricingExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPricingExtension.fromMap,
+        ),
+      ),
+    );
     resourceType = registerOutput<String?>('resourceType');
     subplan = registerOutput<String?>('subplan');
     tier = registerOutput<String>('tier');

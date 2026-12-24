@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowEndpoint Authentication Access Token properties
-class DataflowEndpointAuthenticationAccessTokenResponse {
+class const DataflowEndpointAuthenticationAccessTokenResponse({
   /// Token secret name.
-  final pulumi.Input<String> secretRef;
-
-  /// Creates a new [DataflowEndpointAuthenticationAccessTokenResponse].
-  /// [secretRef] Token secret name.
-  const DataflowEndpointAuthenticationAccessTokenResponse({
-    required this.secretRef,
-  });
-
+  required final pulumi.Input<String> secretRef,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretRef': secretRef,
-    };
+    return <String, dynamic>{'secretRef': secretRef};
   }
 
-  factory DataflowEndpointAuthenticationAccessTokenResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointAuthenticationAccessTokenResponse(
-      secretRef: pulumi.Input.fromValue(map['secretRef'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretRef: pulumi.decodeInput(map['secretRef'], pulumi.decodeString),
     );
   }
 }

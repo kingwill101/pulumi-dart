@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_args.dart';
 import 'device_aws_location.dart';
 import 'device_location.dart';
@@ -131,28 +132,39 @@ import 'device_state.dart';
 class Device extends pulumi.CustomResource {
   /// ARN of the device.
   late final pulumi.Output<String> arn;
+
   /// AWS location of the device. Documented below.
   late final pulumi.Output<DeviceAwsLocation?> awsLocation;
+
   /// Description of the device.
   late final pulumi.Output<String?> description;
+
   /// ID of the global network.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> globalNetworkId;
+
   /// Location of the device. Documented below.
   late final pulumi.Output<DeviceLocation?> location;
+
   /// Model of device.
   late final pulumi.Output<String?> model;
+
   /// Serial number of the device.
   late final pulumi.Output<String?> serialNumber;
+
   /// ID of the site.
   late final pulumi.Output<String?> siteId;
+
   /// Key-value tags for the device. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of device.
   late final pulumi.Output<String?> type;
+
   /// Vendor of the device.
   late final pulumi.Output<String?> vendor;
 
@@ -160,26 +172,43 @@ class Device extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Device]. {@macro pulumi_networkmanager_device_device_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Device(
-    String name, {
-    DeviceArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:networkmanager/device:Device',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Device(String name, {DeviceArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:networkmanager/device:Device',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    awsLocation = registerOutput<DeviceAwsLocation?>('awsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceAwsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    awsLocation = registerOutput<DeviceAwsLocation?>(
+      'awsLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceAwsLocation.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
-    location = registerOutput<DeviceLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DeviceLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceLocation.fromMap),
+    );
     model = registerOutput<String?>('model');
     serialNumber = registerOutput<String?>('serialNumber');
     siteId = registerOutput<String?>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
     vendor = registerOutput<String?>('vendor');
   }
@@ -203,21 +232,41 @@ class Device extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/device:Device',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/device:Device',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    awsLocation = registerOutput<DeviceAwsLocation?>('awsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceAwsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    awsLocation = registerOutput<DeviceAwsLocation?>(
+      'awsLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceAwsLocation.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
-    location = registerOutput<DeviceLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DeviceLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceLocation.fromMap),
+    );
     model = registerOutput<String?>('model');
     serialNumber = registerOutput<String?>('serialNumber');
     siteId = registerOutput<String?>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
     vendor = registerOutput<String?>('vendor');
   }
@@ -232,15 +281,35 @@ class Device extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    awsLocation = registerOutput<DeviceAwsLocation?>('awsLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceAwsLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    awsLocation = registerOutput<DeviceAwsLocation?>(
+      'awsLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceAwsLocation.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
-    location = registerOutput<DeviceLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<DeviceLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceLocation.fromMap),
+    );
     model = registerOutput<String?>('model');
     serialNumber = registerOutput<String?>('serialNumber');
     siteId = registerOutput<String?>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
     vendor = registerOutput<String?>('vendor');
   }

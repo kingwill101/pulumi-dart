@@ -1,14 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFeaturesetVersionFeature.
 class GetFeaturesetVersionFeatureResult {
   /// Specifies type
   final String? dataType;
+
   /// Specifies description
   final String? description;
+
   /// Specifies name
   final String? featureName;
+
   /// Specifies tags
   final Map<String, String>? tags;
 
@@ -17,12 +21,8 @@ class GetFeaturesetVersionFeatureResult {
   /// [description] Specifies description
   /// [featureName] Specifies name
   /// [tags] Specifies tags
-  GetFeaturesetVersionFeatureResult({
-    String? dataType,
-    this.description,
-    this.featureName,
-    this.tags,
-  }) : dataType = dataType ?? 'String';
+  new({String? dataType, this.description, this.featureName, this.tags})
+    : dataType = dataType ?? 'String';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -33,12 +33,21 @@ class GetFeaturesetVersionFeatureResult {
     };
   }
 
-  factory GetFeaturesetVersionFeatureResult.fromMap(Map<String, dynamic> map) {
-    return GetFeaturesetVersionFeatureResult(
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      featureName: (() { final guardedValue = map['featureName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeOptional(map['dataType'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      featureName: pulumi.decodeOptional(
+        map['featureName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

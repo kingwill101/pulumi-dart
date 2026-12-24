@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_point_args.dart';
 import 'get_access_point_result.dart';
 import 'get_access_points_args.dart';
@@ -163,11 +164,13 @@ pulumi.Output<GetAccessPointResult> getAccessPointOutput(
   GetAccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getAccessPoint:getAccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getAccessPoint:getAccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPointResult.fromMap);
 }
 
 /// The S3 account public access block data source returns account-level public access block configuration.
@@ -278,15 +281,18 @@ Future<GetAccountPublicAccessBlockResult> getAccountPublicAccessBlock(
   return GetAccountPublicAccessBlockResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountPublicAccessBlockResult> getAccountPublicAccessBlockOutput(
+pulumi.Output<GetAccountPublicAccessBlockResult>
+getAccountPublicAccessBlockOutput(
   GetAccountPublicAccessBlockArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getAccountPublicAccessBlock:getAccountPublicAccessBlock',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountPublicAccessBlockResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getAccountPublicAccessBlock:getAccountPublicAccessBlock',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountPublicAccessBlockResult.fromMap);
 }
 
 /// Provides details about a specific S3 bucket.
@@ -690,11 +696,13 @@ pulumi.Output<GetBucketResult> getBucketOutput(
   GetBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucket:getBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucket:getBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketResult.fromMap);
 }
 
 /// Provides details about the notification configuration of an S3 bucket.
@@ -1426,11 +1434,13 @@ pulumi.Output<GetBucketNotificationResult> getBucketNotificationOutput(
   GetBucketNotificationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketNotification:getBucketNotification',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketNotificationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketNotification:getBucketNotification',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketNotificationResult.fromMap);
 }
 
 /// &gt; **NOTE:** The `aws.s3.BucketObject` data source is DEPRECATED and will be removed in a future version! Use `aws.s3.BucketObjectv2` instead, where new features and fixes will be added.
@@ -1817,11 +1827,13 @@ pulumi.Output<GetBucketObjectResult> getBucketObjectOutput(
   GetBucketObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketObject:getBucketObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketObject:getBucketObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketObjectResult.fromMap);
 }
 
 /// Provides details about an AWS S3 (Simple Storage) Bucket Object Lock Configuration.
@@ -1944,15 +1956,18 @@ Future<GetBucketObjectLockConfigurationResult> getBucketObjectLockConfiguration(
   return GetBucketObjectLockConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetBucketObjectLockConfigurationResult> getBucketObjectLockConfigurationOutput(
+pulumi.Output<GetBucketObjectLockConfigurationResult>
+getBucketObjectLockConfigurationOutput(
   GetBucketObjectLockConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketObjectLockConfiguration:getBucketObjectLockConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketObjectLockConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketObjectLockConfiguration:getBucketObjectLockConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketObjectLockConfigurationResult.fromMap);
 }
 
 /// &gt; **NOTE:** The `aws.s3.getBucketObjects` data source is DEPRECATED and will be removed in a future version! Use `aws.s3.getObjects` instead, where new features and fixes will be added.
@@ -1979,11 +1994,13 @@ pulumi.Output<GetBucketObjectsResult> getBucketObjectsOutput(
   GetBucketObjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketObjects:getBucketObjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketObjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketObjects:getBucketObjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketObjectsResult.fromMap);
 }
 
 /// The bucket policy data source returns IAM policy of an S3 bucket.
@@ -2124,11 +2141,13 @@ pulumi.Output<GetBucketPolicyResult> getBucketPolicyOutput(
   GetBucketPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketPolicy:getBucketPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketPolicy:getBucketPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketPolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS S3 (Simple Storage) Bucket Replication Configuration.
@@ -2238,7 +2257,8 @@ pulumi.Output<GetBucketPolicyResult> getBucketPolicyOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_s3_get_bucket_replication_configuration_get_bucket_replication_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBucketReplicationConfigurationResult> getBucketReplicationConfiguration(
+Future<GetBucketReplicationConfigurationResult>
+getBucketReplicationConfiguration(
   GetBucketReplicationConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2251,15 +2271,18 @@ Future<GetBucketReplicationConfigurationResult> getBucketReplicationConfiguratio
   return GetBucketReplicationConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetBucketReplicationConfigurationResult> getBucketReplicationConfigurationOutput(
+pulumi.Output<GetBucketReplicationConfigurationResult>
+getBucketReplicationConfigurationOutput(
   GetBucketReplicationConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBucketReplicationConfiguration:getBucketReplicationConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketReplicationConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBucketReplicationConfiguration:getBucketReplicationConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketReplicationConfigurationResult.fromMap);
 }
 
 /// Provides details about AWS S3 (Simple Storage) buckets with optional filters.
@@ -2493,11 +2516,13 @@ pulumi.Output<GetBucketsResult> getBucketsOutput(
   GetBucketsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getBuckets:getBuckets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getBuckets:getBuckets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketsResult.fromMap);
 }
 
 /// The Canonical User ID data source allows access to the [canonical user ID](http://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html)
@@ -2609,8 +2634,7 @@ pulumi.Output<GetBucketsResult> getBucketsOutput(
 ///   canonicalUserId: ${current.id}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetCanonicalUserIdResult> getCanonicalUserId(
-  {
+Future<GetCanonicalUserIdResult> getCanonicalUserId({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2622,15 +2646,16 @@ Future<GetCanonicalUserIdResult> getCanonicalUserId(
   return GetCanonicalUserIdResult.fromMap(result);
 }
 
-pulumi.Output<GetCanonicalUserIdResult> getCanonicalUserIdOutput(
-  {
+pulumi.Output<GetCanonicalUserIdResult> getCanonicalUserIdOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getCanonicalUserId:getCanonicalUserId',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetCanonicalUserIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getCanonicalUserId:getCanonicalUserId',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetCanonicalUserIdResult.fromMap);
 }
 
 /// Lists Amazon S3 Express directory buckets.
@@ -2745,11 +2770,13 @@ pulumi.Output<GetDirectoryBucketsResult> getDirectoryBucketsOutput(
   GetDirectoryBucketsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getDirectoryBuckets:getDirectoryBuckets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDirectoryBucketsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getDirectoryBuckets:getDirectoryBuckets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDirectoryBucketsResult.fromMap);
 }
 
 /// Data source for managing an S3 Files Access Point.
@@ -2874,11 +2901,13 @@ pulumi.Output<GetFilesAccessPointResult> getFilesAccessPointOutput(
   GetFilesAccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getFilesAccessPoint:getFilesAccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFilesAccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getFilesAccessPoint:getFilesAccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFilesAccessPointResult.fromMap);
 }
 
 /// Get information on an S3 Files File System.
@@ -3003,11 +3032,13 @@ pulumi.Output<GetFilesFileSystemResult> getFilesFileSystemOutput(
   GetFilesFileSystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getFilesFileSystem:getFilesFileSystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFilesFileSystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getFilesFileSystem:getFilesFileSystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFilesFileSystemResult.fromMap);
 }
 
 /// Provides details about S3 Files File Systems.
@@ -3122,11 +3153,13 @@ pulumi.Output<GetFilesFileSystemsResult> getFilesFileSystemsOutput(
   GetFilesFileSystemsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getFilesFileSystems:getFilesFileSystems',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFilesFileSystemsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getFilesFileSystems:getFilesFileSystems',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFilesFileSystemsResult.fromMap);
 }
 
 /// Provides details about an S3 Files Mount Target.
@@ -3251,11 +3284,13 @@ pulumi.Output<GetFilesMountTargetResult> getFilesMountTargetOutput(
   GetFilesMountTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getFilesMountTarget:getFilesMountTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFilesMountTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getFilesMountTarget:getFilesMountTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFilesMountTargetResult.fromMap);
 }
 
 /// The S3 object data source allows access to the metadata and
@@ -3641,11 +3676,13 @@ pulumi.Output<GetObjectResult> getObjectOutput(
   GetObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getObject:getObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getObject:getObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetObjectResult.fromMap);
 }
 
 /// &gt; **NOTE on `maxKeys`:** Retrieving very large numbers of keys can adversely affect the provider's performance.
@@ -3670,11 +3707,13 @@ pulumi.Output<GetObjectsResult> getObjectsOutput(
   GetObjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3/getObjects:getObjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetObjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3/getObjects:getObjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetObjectsResult.fromMap);
 }
 
 /// Provides details about an AWS S3 Control Access Points.
@@ -3894,11 +3933,13 @@ pulumi.Output<GetAccessPointsResult> getAccessPointsOutput(
   GetAccessPointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3control/getAccessPoints:getAccessPoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3control/getAccessPoints:getAccessPoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPointsResult.fromMap);
 }
 
 /// Provides details on a specific S3 Multi-Region Access Point.
@@ -4023,11 +4064,13 @@ pulumi.Output<GetMultiRegionAccessPointResult> getMultiRegionAccessPointOutput(
   GetMultiRegionAccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3control/getMultiRegionAccessPoint:getMultiRegionAccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMultiRegionAccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3control/getMultiRegionAccessPoint:getMultiRegionAccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMultiRegionAccessPointResult.fromMap);
 }
 
 /// Provides details about AWS S3 Control Multi-Region Access Points.
@@ -4140,13 +4183,16 @@ Future<GetMultiRegionAccessPointsResult> getMultiRegionAccessPoints(
   return GetMultiRegionAccessPointsResult.fromMap(result);
 }
 
-pulumi.Output<GetMultiRegionAccessPointsResult> getMultiRegionAccessPointsOutput(
+pulumi.Output<GetMultiRegionAccessPointsResult>
+getMultiRegionAccessPointsOutput(
   GetMultiRegionAccessPointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:s3control/getMultiRegionAccessPoints:getMultiRegionAccessPoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMultiRegionAccessPointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:s3control/getMultiRegionAccessPoints:getMultiRegionAccessPoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMultiRegionAccessPointsResult.fromMap);
 }

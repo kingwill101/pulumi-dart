@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_args.dart';
 import 'rule_group_custom_response_body.dart';
 import 'rule_group_monetization_config.dart';
@@ -2370,31 +2371,45 @@ import 'rule_group_visibility_config.dart';
 class RuleGroup extends pulumi.CustomResource {
   /// ARN of the WAF rule group.
   late final pulumi.Output<String> arn;
+
   /// Web ACL capacity units (WCUs) required for this rule group. See [here](https://docs.aws.amazon.com/waf/latest/APIReference/API_CreateRuleGroup.html#API_CreateRuleGroup_RequestSyntax) for general information and [here](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statements-list.html) for capacity specific information.
   late final pulumi.Output<int> capacity;
+
   /// Custom response bodies that can be referenced by `customResponse` actions. See Custom Response Body below for details.
-  late final pulumi.Output<List<RuleGroupCustomResponseBody>?> customResponseBodies;
+  late final pulumi.Output<List<RuleGroupCustomResponseBody>?>
+  customResponseBodies;
+
   /// Friendly description of the rule group.
   late final pulumi.Output<String?> description;
   late final pulumi.Output<String> lockToken;
+
   /// Monetization configuration for the rule group. Required when any rule uses the `monetize` action. See `monetizationConfig` below for details.
   late final pulumi.Output<RuleGroupMonetizationConfig?> monetizationConfig;
+
   /// Friendly name of the rule group.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Rule blocks used to identify the web requests that you want to `allow`, `block`, or `count`. See Rules below for details.
   late final pulumi.Output<List<RuleGroupRule>?> rules;
+
   /// Raw JSON string to allow more than three nested statements. Conflicts with `rule` attribute. This is for advanced use cases where more than 3 levels of nested statements are required. **There is no drift detection at this time**. If you use this attribute instead of `rule`, you will be foregoing drift detection. Additionally, importing an existing rule group into a configuration with `rulesJson` set will result in a one time in-place update as the remote rule configuration is initially written to the `rule` attribute. See the AWS [documentation](https://docs.aws.amazon.com/waf/latest/APIReference/API_CreateRuleGroup.html) for the JSON structure.
   late final pulumi.Output<String?> rulesJson;
+
   /// Scope of the rule group, either an AWS CloudFront distribution or a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
   late final pulumi.Output<String> scope;
+
   /// Array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Amazon CloudWatch metrics and web request sample collection configuration. See Visibility Configuration below for details.
   late final pulumi.Output<RuleGroupVisibilityConfig> visibilityConfig;
 
@@ -2407,26 +2422,59 @@ class RuleGroup extends pulumi.CustomResource {
     RuleGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/ruleGroup:RuleGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:wafv2/ruleGroup:RuleGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
-    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>('customResponseBodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupCustomResponseBody>(guardedValue, (value) => RuleGroupCustomResponseBody.fromMap((value as Map).cast<String, dynamic>())); });
+    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>(
+      'customResponseBodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RuleGroupCustomResponseBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     lockToken = registerOutput<String>('lockToken');
-    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>('monetizationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupMonetizationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>(
+      'monetizationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupMonetizationConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RuleGroupRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupRule>(guardedValue, (value) => RuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RuleGroupRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleGroupRule.fromMap),
+      ),
+    );
     rulesJson = registerOutput<String?>('rulesJson');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupVisibilityConfig.fromMap),
+    );
   }
 
   /// Gets an existing [RuleGroup] resource's state with the given [name] and [id].
@@ -2448,26 +2496,59 @@ class RuleGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/ruleGroup:RuleGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafv2/ruleGroup:RuleGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
-    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>('customResponseBodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupCustomResponseBody>(guardedValue, (value) => RuleGroupCustomResponseBody.fromMap((value as Map).cast<String, dynamic>())); });
+    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>(
+      'customResponseBodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RuleGroupCustomResponseBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     lockToken = registerOutput<String>('lockToken');
-    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>('monetizationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupMonetizationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>(
+      'monetizationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupMonetizationConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RuleGroupRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupRule>(guardedValue, (value) => RuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RuleGroupRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleGroupRule.fromMap),
+      ),
+    );
     rulesJson = registerOutput<String?>('rulesJson');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupVisibilityConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [RuleGroup] resource.
@@ -2481,18 +2562,51 @@ class RuleGroup extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
-    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>('customResponseBodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupCustomResponseBody>(guardedValue, (value) => RuleGroupCustomResponseBody.fromMap((value as Map).cast<String, dynamic>())); });
+    customResponseBodies = registerOutput<List<RuleGroupCustomResponseBody>?>(
+      'customResponseBodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RuleGroupCustomResponseBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     lockToken = registerOutput<String>('lockToken');
-    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>('monetizationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupMonetizationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    monetizationConfig = registerOutput<RuleGroupMonetizationConfig?>(
+      'monetizationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupMonetizationConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RuleGroupRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupRule>(guardedValue, (value) => RuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RuleGroupRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleGroupRule.fromMap),
+      ),
+    );
     rulesJson = registerOutput<String?>('rulesJson');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    visibilityConfig = registerOutput<RuleGroupVisibilityConfig>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupVisibilityConfig.fromMap),
+    );
   }
 }

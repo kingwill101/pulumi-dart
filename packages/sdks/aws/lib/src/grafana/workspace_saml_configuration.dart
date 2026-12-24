@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_saml_configuration_args.dart';
 import 'workspace_saml_configuration_state.dart';
 
@@ -329,32 +330,46 @@ import 'workspace_saml_configuration_state.dart';
 class WorkspaceSamlConfiguration extends pulumi.CustomResource {
   /// Admin role values.
   late final pulumi.Output<List<String>?> adminRoleValues;
+
   /// Allowed organizations.
   late final pulumi.Output<List<String>?> allowedOrganizations;
+
   /// Editor role values.
   late final pulumi.Output<List<String>> editorRoleValues;
+
   /// Email assertion.
   late final pulumi.Output<String> emailAssertion;
+
   /// Groups assertion.
   late final pulumi.Output<String?> groupsAssertion;
+
   /// IDP Metadata URL. Note that either `idpMetadataUrl` or `idpMetadataXml` (but not both) must be specified.
   late final pulumi.Output<String?> idpMetadataUrl;
+
   /// IDP Metadata XML. Note that either `idpMetadataUrl` or `idpMetadataXml` (but not both) must be specified.
   late final pulumi.Output<String?> idpMetadataXml;
+
   /// Login assertion.
   late final pulumi.Output<String> loginAssertion;
+
   /// Login validity duration.
   late final pulumi.Output<int> loginValidityDuration;
+
   /// Name assertion.
   late final pulumi.Output<String> nameAssertion;
+
   /// Org assertion.
   late final pulumi.Output<String?> orgAssertion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Role assertion.
   late final pulumi.Output<String?> roleAssertion;
+
   /// Status of the SAML configuration.
   late final pulumi.Output<String> status;
+
   /// Workspace ID.
   ///
   /// The following arguments are optional:
@@ -369,14 +384,32 @@ class WorkspaceSamlConfiguration extends pulumi.CustomResource {
     WorkspaceSamlConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceSamlConfiguration:WorkspaceSamlConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    adminRoleValues = registerOutput<List<String>?>('adminRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedOrganizations = registerOutput<List<String>?>('allowedOrganizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    editorRoleValues = registerOutput<List<String>>('editorRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:grafana/workspaceSamlConfiguration:WorkspaceSamlConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    adminRoleValues = registerOutput<List<String>?>(
+      'adminRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedOrganizations = registerOutput<List<String>?>(
+      'allowedOrganizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    editorRoleValues = registerOutput<List<String>>(
+      'editorRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     emailAssertion = registerOutput<String>('emailAssertion');
     groupsAssertion = registerOutput<String?>('groupsAssertion');
     idpMetadataUrl = registerOutput<String?>('idpMetadataUrl');
@@ -410,14 +443,32 @@ class WorkspaceSamlConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceSamlConfiguration:WorkspaceSamlConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    adminRoleValues = registerOutput<List<String>?>('adminRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedOrganizations = registerOutput<List<String>?>('allowedOrganizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    editorRoleValues = registerOutput<List<String>>('editorRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:grafana/workspaceSamlConfiguration:WorkspaceSamlConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    adminRoleValues = registerOutput<List<String>?>(
+      'adminRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedOrganizations = registerOutput<List<String>?>(
+      'allowedOrganizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    editorRoleValues = registerOutput<List<String>>(
+      'editorRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     emailAssertion = registerOutput<String>('emailAssertion');
     groupsAssertion = registerOutput<String?>('groupsAssertion');
     idpMetadataUrl = registerOutput<String?>('idpMetadataUrl');
@@ -441,9 +492,27 @@ class WorkspaceSamlConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    adminRoleValues = registerOutput<List<String>?>('adminRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedOrganizations = registerOutput<List<String>?>('allowedOrganizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    editorRoleValues = registerOutput<List<String>>('editorRoleValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    adminRoleValues = registerOutput<List<String>?>(
+      'adminRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedOrganizations = registerOutput<List<String>?>(
+      'allowedOrganizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    editorRoleValues = registerOutput<List<String>>(
+      'editorRoleValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     emailAssertion = registerOutput<String>('emailAssertion');
     groupsAssertion = registerOutput<String?>('groupsAssertion');
     idpMetadataUrl = registerOutput<String?>('idpMetadataUrl');

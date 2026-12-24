@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inventory_args.dart';
 import 'inventory_destination.dart';
 import 'inventory_filter.dart';
@@ -533,20 +534,28 @@ import 'inventory_state.dart';
 class Inventory extends pulumi.CustomResource {
   /// Name of the source bucket that inventory lists the objects for. Both general purpose and directory buckets are supported.
   late final pulumi.Output<String> bucket;
+
   /// Where to publish the inventory results. See `destination` Block below.
   late final pulumi.Output<InventoryDestination> destination;
+
   /// Whether to enable the inventory.
   late final pulumi.Output<bool?> enabled;
+
   /// Inventory filter. The inventory only includes objects that meet the filter's criteria. See `filter` Block below.
   late final pulumi.Output<InventoryFilter?> filter;
+
   /// Object versions to include in the inventory list. Valid values: `All`, `Current`.
   late final pulumi.Output<String> includedObjectVersions;
+
   /// Unique identifier of the inventory configuration for the bucket.
   late final pulumi.Output<String> name;
+
   /// List of optional fields that are included in the inventory results. Please refer to the S3 [documentation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_InventoryConfiguration.html#AmazonS3-Type-InventoryConfiguration-OptionalFields) for more details.
   late final pulumi.Output<List<String>?> optionalFields;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Schedule for generating inventory results. See `schedule` Block below.
   ///
   /// The following arguments are optional:
@@ -561,20 +570,38 @@ class Inventory extends pulumi.CustomResource {
     InventoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/inventory:Inventory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/inventory:Inventory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
-    destination = registerOutput<InventoryDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<InventoryDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryDestination.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    filter = registerOutput<InventoryFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<InventoryFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryFilter.fromMap),
+    );
     includedObjectVersions = registerOutput<String>('includedObjectVersions');
     this.name = registerOutput<String>('name');
-    optionalFields = registerOutput<List<String>?>('optionalFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    optionalFields = registerOutput<List<String>?>(
+      'optionalFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    schedule = registerOutput<InventorySchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventorySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<InventorySchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventorySchedule.fromMap),
+    );
   }
 
   /// Gets an existing [Inventory] resource's state with the given [name] and [id].
@@ -596,20 +623,38 @@ class Inventory extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/inventory:Inventory',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/inventory:Inventory',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
-    destination = registerOutput<InventoryDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<InventoryDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryDestination.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    filter = registerOutput<InventoryFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<InventoryFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryFilter.fromMap),
+    );
     includedObjectVersions = registerOutput<String>('includedObjectVersions');
     this.name = registerOutput<String>('name');
-    optionalFields = registerOutput<List<String>?>('optionalFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    optionalFields = registerOutput<List<String>?>(
+      'optionalFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    schedule = registerOutput<InventorySchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventorySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<InventorySchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventorySchedule.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Inventory] resource.
@@ -622,13 +667,31 @@ class Inventory extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
-    destination = registerOutput<InventoryDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<InventoryDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryDestination.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    filter = registerOutput<InventoryFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventoryFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<InventoryFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventoryFilter.fromMap),
+    );
     includedObjectVersions = registerOutput<String>('includedObjectVersions');
-    this.name = registerOutput<String>('name');
-    optionalFields = registerOutput<List<String>?>('optionalFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    optionalFields = registerOutput<List<String>?>(
+      'optionalFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    schedule = registerOutput<InventorySchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InventorySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<InventorySchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InventorySchedule.fromMap),
+    );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The application client type
-enum ClientType implements pulumi.PulumiEnum<String> {
+enum ClientType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("none"),
   valueDotnet("dotnet"),
   valueJava("java"),
@@ -16,16 +17,20 @@ enum ClientType implements pulumi.PulumiEnum<String> {
   valueJmsSpringBoot("jms-springBoot"),
   valueDapr("dapr");
 
-  const ClientType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClientType fromValue(String value) {
-    for (final item in ClientType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClientType value: $value');
-  }
+  static ClientType fromValue(String value) => switch (value) {
+    "none" => .valueNone,
+    "dotnet" => .valueDotnet,
+    "java" => .valueJava,
+    "python" => .valuePython,
+    "go" => .valueGo,
+    "php" => .valuePhp,
+    "ruby" => .valueRuby,
+    "django" => .valueDjango,
+    "nodejs" => .valueNodejs,
+    "springBoot" => .valueSpringBoot,
+    "kafka-springBoot" => .valueKafkaSpringBoot,
+    "jms-springBoot" => .valueJmsSpringBoot,
+    "dapr" => .valueDapr,
+    _ => throw ArgumentError('Unknown ClientType value: $value'),
+  };
 }

@@ -1,39 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getBackup.
 class GetBackupResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// UUID v4 used to identify the Backup
   final String? backupId;
+
   /// ResourceId used to identify the backup policy
   final String? backupPolicyResourceId;
+
   /// Type of backup Manual or Scheduled
   final String? backupType;
+
   /// The creation date of the backup
   final String? creationDate;
+
   /// Failure reason
   final String? failureReason;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// Label for backup
   final String? label;
+
   /// The name of the resource
   final String? name;
+
   /// Azure lifecycle management
   final String? provisioningState;
+
   /// Size of backup in bytes
   final double? size;
+
   /// The name of the snapshot
   final String? snapshotName;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Manual backup an already existing snapshot. This will always be false for scheduled backups and true/false for manual backups
   final bool? useExistingSnapshot;
+
   /// ResourceId used to identify the Volume
   final String? volumeResourceId;
 
@@ -54,7 +71,7 @@ class GetBackupResult {
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [useExistingSnapshot] Manual backup an already existing snapshot. This will always be false for scheduled backups and true/false for manual backups
   /// [volumeResourceId] ResourceId used to identify the Volume
-  GetBackupResult({
+  new({
     this.azureApiVersion,
     this.backupId,
     this.backupPolicyResourceId,
@@ -94,24 +111,51 @@ class GetBackupResult {
     };
   }
 
-  factory GetBackupResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      backupId: (() { final guardedValue = map['backupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      backupPolicyResourceId: (() { final guardedValue = map['backupPolicyResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      backupType: (() { final guardedValue = map['backupType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      failureReason: (() { final guardedValue = map['failureReason']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      useExistingSnapshot: (() { final guardedValue = map['useExistingSnapshot']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      volumeResourceId: (() { final guardedValue = map['volumeResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      backupId: pulumi.decodeOptional(map['backupId'], pulumi.decodeString),
+      backupPolicyResourceId: pulumi.decodeOptional(
+        map['backupPolicyResourceId'],
+        pulumi.decodeString,
+      ),
+      backupType: pulumi.decodeOptional(map['backupType'], pulumi.decodeString),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      failureReason: pulumi.decodeOptional(
+        map['failureReason'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      label: pulumi.decodeOptional(map['label'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeNumber),
+      snapshotName: pulumi.decodeOptional(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      useExistingSnapshot: pulumi.decodeOptional(
+        map['useExistingSnapshot'],
+        pulumi.decodeBool,
+      ),
+      volumeResourceId: pulumi.decodeOptional(
+        map['volumeResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

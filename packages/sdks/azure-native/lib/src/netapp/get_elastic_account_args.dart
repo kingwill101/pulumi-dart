@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getElasticAccount.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_elastic_account_args_doc}
-class GetElasticAccountArgs {
+class const GetElasticAccountArgs({
   /// The name of the ElasticAccount
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetElasticAccountArgs].
-  /// [accountName] The name of the ElasticAccount
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetElasticAccountArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class GetElasticAccountArgs {
     };
   }
 
-  factory GetElasticAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetElasticAccountArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

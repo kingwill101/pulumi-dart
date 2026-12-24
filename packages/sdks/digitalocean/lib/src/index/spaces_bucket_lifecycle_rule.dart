@@ -1,61 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spaces_bucket_lifecycle_rule_expiration.dart';
 import 'spaces_bucket_lifecycle_rule_noncurrent_version_expiration.dart';
 
-class SpacesBucketLifecycleRule {
+class const SpacesBucketLifecycleRule({
   /// Specifies the number of days after initiating a multipart
   /// upload when the multipart upload must be completed or else Spaces will abort the upload.
-  final pulumi.Input<int?>? abortIncompleteMultipartUploadDays;
+  final pulumi.Input<int?>? abortIncompleteMultipartUploadDays,
+
   /// Specifies lifecycle rule status.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Specifies a time period after which applicable objects expire (documented below).
-  final pulumi.Input<SpacesBucketLifecycleRuleExpiration?>? expiration;
+  final pulumi.Input<SpacesBucketLifecycleRuleExpiration?>? expiration,
+
   /// Unique identifier for the rule.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Specifies when non-current object versions expire (documented below).
   ///
   /// At least one of `expiration` or `noncurrentVersionExpiration` must be specified.
-  final pulumi.Input<SpacesBucketLifecycleRuleNoncurrentVersionExpiration?>? noncurrentVersionExpiration;
+  final pulumi.Input<SpacesBucketLifecycleRuleNoncurrentVersionExpiration?>?
+  noncurrentVersionExpiration,
+
   /// Object key prefix identifying one or more objects to which the rule applies.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [SpacesBucketLifecycleRule].
-  /// [abortIncompleteMultipartUploadDays] Specifies the number of days after initiating a multipart
-  /// [enabled] Specifies lifecycle rule status.
-  /// [expiration] Specifies a time period after which applicable objects expire (documented below).
-  /// [id] Unique identifier for the rule.
-  /// [noncurrentVersionExpiration] Specifies when non-current object versions expire (documented below).
-  /// [prefix] Object key prefix identifying one or more objects to which the rule applies.
-  const SpacesBucketLifecycleRule({
-    this.abortIncompleteMultipartUploadDays,
-    required this.enabled,
-    this.expiration,
-    this.id,
-    this.noncurrentVersionExpiration,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'abortIncompleteMultipartUploadDays': ?abortIncompleteMultipartUploadDays,
       'enabled': enabled,
-      'expiration': ?pulumi.Input.mapOptionalInputValue<SpacesBucketLifecycleRuleExpiration, Map<String, dynamic>>(expiration, (value) => value.toMap()),
+      'expiration':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpacesBucketLifecycleRuleExpiration,
+            Map<String, dynamic>
+          >(expiration, (value) => value.toMap()),
       'id': ?id,
-      'noncurrentVersionExpiration': ?pulumi.Input.mapOptionalInputValue<SpacesBucketLifecycleRuleNoncurrentVersionExpiration, Map<String, dynamic>>(noncurrentVersionExpiration, (value) => value.toMap()),
+      'noncurrentVersionExpiration':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpacesBucketLifecycleRuleNoncurrentVersionExpiration,
+            Map<String, dynamic>
+          >(noncurrentVersionExpiration, (value) => value.toMap()),
       'prefix': ?prefix,
     };
   }
 
-  factory SpacesBucketLifecycleRule.fromMap(Map<String, dynamic> map) {
-    return SpacesBucketLifecycleRule(
-      abortIncompleteMultipartUploadDays: (() { final guardedValue = map['abortIncompleteMultipartUploadDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      expiration: (() { final guardedValue = map['expiration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpacesBucketLifecycleRuleExpiration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      noncurrentVersionExpiration: (() { final guardedValue = map['noncurrentVersionExpiration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpacesBucketLifecycleRuleNoncurrentVersionExpiration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      abortIncompleteMultipartUploadDays: pulumi.decodeOptionalInput(
+        map['abortIncompleteMultipartUploadDays'],
+        pulumi.decodeInt,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      expiration: pulumi.decodeOptionalObjectInput(
+        map['expiration'],
+        SpacesBucketLifecycleRuleExpiration.fromMap,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      noncurrentVersionExpiration: pulumi.decodeOptionalObjectInput(
+        map['noncurrentVersionExpiration'],
+        SpacesBucketLifecycleRuleNoncurrentVersionExpiration.fromMap,
+      ),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

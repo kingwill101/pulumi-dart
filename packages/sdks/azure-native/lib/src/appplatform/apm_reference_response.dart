@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to the APM
-class ApmReferenceResponse {
+class const ApmReferenceResponse({
   /// Resource Id of the APM
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [ApmReferenceResponse].
-  /// [resourceId] Resource Id of the APM
-  const ApmReferenceResponse({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory ApmReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return ApmReferenceResponse(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

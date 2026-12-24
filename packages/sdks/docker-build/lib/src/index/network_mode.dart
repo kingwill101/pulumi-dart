@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NetworkMode implements pulumi.PulumiEnum<String> {
+enum NetworkMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("default"),
   valueHost("host"),
   valueNone("none");
 
-  const NetworkMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkMode fromValue(String value) {
-    for (final item in NetworkMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkMode value: $value');
-  }
+  static NetworkMode fromValue(String value) => switch (value) {
+    "default" => .valueDefault,
+    "host" => .valueHost,
+    "none" => .valueNone,
+    _ => throw ArgumentError('Unknown NetworkMode value: $value'),
+  };
 }

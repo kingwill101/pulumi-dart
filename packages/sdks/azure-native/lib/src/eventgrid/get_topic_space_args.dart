@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTopicSpace.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_topic_space_args_doc}
-class GetTopicSpaceArgs {
+class const GetTopicSpaceArgs({
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Topic space.
-  final pulumi.Input<String> topicSpaceName;
-
-  /// Creates a new [GetTopicSpaceArgs].
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  /// [topicSpaceName] Name of the Topic space.
-  const GetTopicSpaceArgs({
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.topicSpaceName,
-  });
-
+  required final pulumi.Input<String> topicSpaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetTopicSpaceArgs {
     };
   }
 
-  factory GetTopicSpaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetTopicSpaceArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicSpaceName: pulumi.Input.fromValue(map['topicSpaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicSpaceName: pulumi.decodeInput(
+        map['topicSpaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

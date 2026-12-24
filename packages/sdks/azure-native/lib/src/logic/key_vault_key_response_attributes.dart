@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The key attributes.
-class KeyVaultKeyResponseAttributes {
+class const KeyVaultKeyResponseAttributes({
   /// When the key was created.
-  final pulumi.Input<double?>? created;
+  final pulumi.Input<double?>? created,
+
   /// Whether the key is enabled or not.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// When the key was updated.
-  final pulumi.Input<double?>? updated;
-
-  /// Creates a new [KeyVaultKeyResponseAttributes].
-  /// [created] When the key was created.
-  /// [enabled] Whether the key is enabled or not.
-  /// [updated] When the key was updated.
-  const KeyVaultKeyResponseAttributes({
-    this.created,
-    this.enabled,
-    this.updated,
-  });
-
+  final pulumi.Input<double?>? updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': ?created,
@@ -29,11 +21,11 @@ class KeyVaultKeyResponseAttributes {
     };
   }
 
-  factory KeyVaultKeyResponseAttributes.fromMap(Map<String, dynamic> map) {
-    return KeyVaultKeyResponseAttributes(
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeNumber),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      updated: pulumi.decodeOptionalInput(map['updated'], pulumi.decodeNumber),
     );
   }
 }

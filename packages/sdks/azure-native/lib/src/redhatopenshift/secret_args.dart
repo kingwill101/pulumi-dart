@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Secret.
 /// {@endtemplate}
 /// {@macro pulumi_redhatopenshift_secret_args_doc}
-class SecretArgs {
+class const SecretArgs({
   /// The name of the Secret resource.
-  final pulumi.Input<String?>? childResourceName;
+  final pulumi.Input<String?>? childResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the OpenShift cluster resource.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// The Secrets Resources.
-  final pulumi.Input<String?>? secretResources;
-
-  /// Creates a new [SecretArgs].
-  /// [childResourceName] The name of the Secret resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the OpenShift cluster resource.
-  /// [secretResources] The Secrets Resources.
-  const SecretArgs({
-    this.childResourceName,
-    required this.resourceGroupName,
-    required this.resourceName,
-    this.secretResources,
-  });
-
+  final pulumi.Input<String?>? secretResources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childResourceName': ?childResourceName,
@@ -37,12 +28,24 @@ class SecretArgs {
     };
   }
 
-  factory SecretArgs.fromMap(Map<String, dynamic> map) {
-    return SecretArgs(
-      childResourceName: (() { final guardedValue = map['childResourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      secretResources: (() { final guardedValue = map['secretResources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childResourceName: pulumi.decodeOptionalInput(
+        map['childResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      secretResources: pulumi.decodeOptionalInput(
+        map['secretResources'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

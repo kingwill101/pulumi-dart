@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataCollector.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_data_collector_args_doc}
-class GetDataCollectorArgs {
-  final pulumi.Input<String> datacollectorId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetDataCollectorArgs].
-  /// [datacollectorId] Required.
-  /// [organizationId] Required.
-  const GetDataCollectorArgs({
-    required this.datacollectorId,
-    required this.organizationId,
-  });
-
+class const GetDataCollectorArgs({
+  required final pulumi.Input<String> datacollectorId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datacollectorId': datacollectorId,
@@ -25,10 +17,16 @@ class GetDataCollectorArgs {
     };
   }
 
-  factory GetDataCollectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectorArgs(
-      datacollectorId: pulumi.Input.fromValue(map['datacollectorId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datacollectorId: pulumi.decodeInput(
+        map['datacollectorId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

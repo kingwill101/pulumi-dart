@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hosted_zone_id_args.dart';
 import 'get_hosted_zone_id_result.dart';
 
@@ -205,9 +206,11 @@ pulumi.Output<GetHostedZoneIdResult> getHostedZoneIdOutput(
   GetHostedZoneIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apprunner/getHostedZoneId:getHostedZoneId',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostedZoneIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apprunner/getHostedZoneId:getHostedZoneId',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostedZoneIdResult.fromMap);
 }

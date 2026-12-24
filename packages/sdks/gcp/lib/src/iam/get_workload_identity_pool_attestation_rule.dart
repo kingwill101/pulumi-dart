@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkloadIdentityPoolAttestationRule {
+class const GetWorkloadIdentityPoolAttestationRule({
   /// A single workload operating on Google Cloud. For example:
   /// '//run.googleapis.com/projects/123/type/Service/*'.
-  final pulumi.Input<String> googleCloudResource;
-
-  /// Creates a new [GetWorkloadIdentityPoolAttestationRule].
-  /// [googleCloudResource] A single workload operating on Google Cloud. For example:
-  const GetWorkloadIdentityPoolAttestationRule({
-    required this.googleCloudResource,
-  });
-
+  required final pulumi.Input<String> googleCloudResource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'googleCloudResource': googleCloudResource,
-    };
+    return <String, dynamic>{'googleCloudResource': googleCloudResource};
   }
 
-  factory GetWorkloadIdentityPoolAttestationRule.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolAttestationRule(
-      googleCloudResource: pulumi.Input.fromValue(map['googleCloudResource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      googleCloudResource: pulumi.decodeInput(
+        map['googleCloudResource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

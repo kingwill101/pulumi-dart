@@ -1,47 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_resource_properties.dart';
 
 /// DatasourceSet details of datasource to be backed up
-class DatasourceSet {
+class const DatasourceSet({
   /// DatasourceType of the resource.
-  final pulumi.Input<String?>? datasourceType;
+  final pulumi.Input<String?>? datasourceType,
+
   /// Type of Datasource object, used to initialize the right inherited type
-  final pulumi.Input<String?>? objectType;
+  final pulumi.Input<String?>? objectType,
+
   /// Full ARM ID of the resource. For azure resources, this is ARM ID. For non azure resources, this will be the ID created by backup service via Fabric/Vault.
-  final pulumi.Input<String> resourceID;
+  required final pulumi.Input<String> resourceID,
+
   /// Location of datasource.
-  final pulumi.Input<String?>? resourceLocation;
+  final pulumi.Input<String?>? resourceLocation,
+
   /// Unique identifier of the resource in the context of parent.
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// Properties specific to data source set
-  final pulumi.Input<DefaultResourceProperties?>? resourceProperties;
+  final pulumi.Input<DefaultResourceProperties?>? resourceProperties,
+
   /// Resource Type of Datasource.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// Uri of the resource.
-  final pulumi.Input<String?>? resourceUri;
-
-  /// Creates a new [DatasourceSet].
-  /// [datasourceType] DatasourceType of the resource.
-  /// [objectType] Type of Datasource object, used to initialize the right inherited type
-  /// [resourceID] Full ARM ID of the resource. For azure resources, this is ARM ID. For non azure resources, this will be the ID created by backup service via Fabric/Vault.
-  /// [resourceLocation] Location of datasource.
-  /// [resourceName] Unique identifier of the resource in the context of parent.
-  /// [resourceProperties] Properties specific to data source set
-  /// [resourceType] Resource Type of Datasource.
-  /// [resourceUri] Uri of the resource.
-  const DatasourceSet({
-    this.datasourceType,
-    this.objectType,
-    required this.resourceID,
-    this.resourceLocation,
-    this.resourceName,
-    this.resourceProperties,
-    this.resourceType,
-    this.resourceUri,
-  });
-
+  final pulumi.Input<String?>? resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasourceType': ?datasourceType,
@@ -49,22 +37,47 @@ class DatasourceSet {
       'resourceID': resourceID,
       'resourceLocation': ?resourceLocation,
       'resourceName': ?resourceName,
-      'resourceProperties': ?pulumi.Input.mapOptionalInputValue<DefaultResourceProperties, Map<String, dynamic>>(resourceProperties, (value) => value.toMap()),
+      'resourceProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            DefaultResourceProperties,
+            Map<String, dynamic>
+          >(resourceProperties, (value) => value.toMap()),
       'resourceType': ?resourceType,
       'resourceUri': ?resourceUri,
     };
   }
 
-  factory DatasourceSet.fromMap(Map<String, dynamic> map) {
-    return DatasourceSet(
-      datasourceType: (() { final guardedValue = map['datasourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectType: (() { final guardedValue = map['objectType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceID: pulumi.Input.fromValue(map['resourceID'] as String),
-      resourceLocation: (() { final guardedValue = map['resourceLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceProperties: (() { final guardedValue = map['resourceProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DefaultResourceProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUri: (() { final guardedValue = map['resourceUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasourceType: pulumi.decodeOptionalInput(
+        map['datasourceType'],
+        pulumi.decodeString,
+      ),
+      objectType: pulumi.decodeOptionalInput(
+        map['objectType'],
+        pulumi.decodeString,
+      ),
+      resourceID: pulumi.decodeInput(map['resourceID'], pulumi.decodeString),
+      resourceLocation: pulumi.decodeOptionalInput(
+        map['resourceLocation'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      resourceProperties: pulumi.decodeOptionalObjectInput(
+        map['resourceProperties'],
+        DefaultResourceProperties.fromMap,
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeOptionalInput(
+        map['resourceUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

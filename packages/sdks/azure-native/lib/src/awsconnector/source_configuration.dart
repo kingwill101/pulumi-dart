@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of SourceConfiguration
-class SourceConfiguration {
+class const SourceConfiguration({
   /// The name of the application associated with the configuration.
-  final pulumi.Input<String?>? applicationName;
+  final pulumi.Input<String?>? applicationName,
+
   /// The name of the configuration template.
-  final pulumi.Input<String?>? templateName;
-
-  /// Creates a new [SourceConfiguration].
-  /// [applicationName] The name of the application associated with the configuration.
-  /// [templateName] The name of the configuration template.
-  const SourceConfiguration({
-    this.applicationName,
-    this.templateName,
-  });
-
+  final pulumi.Input<String?>? templateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': ?applicationName,
@@ -24,10 +17,16 @@ class SourceConfiguration {
     };
   }
 
-  factory SourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return SourceConfiguration(
-      applicationName: (() { final guardedValue = map['applicationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      templateName: (() { final guardedValue = map['templateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeOptionalInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      templateName: pulumi.decodeOptionalInput(
+        map['templateName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Permissions granted to the AW Partner SA account for the customer workload
-class GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse {
+class const GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse({
   /// Optional. Allow partner to view violation alerts.
-  final pulumi.Input<bool> assuredWorkloadsMonitoring;
+  required final pulumi.Input<bool> assuredWorkloadsMonitoring,
+
   /// Allow the partner to view inspectability logs and monitoring violations.
-  final pulumi.Input<bool> dataLogsViewer;
+  required final pulumi.Input<bool> dataLogsViewer,
+
   /// Optional. Allow partner to view access approval logs.
-  final pulumi.Input<bool> serviceAccessApprover;
-
-  /// Creates a new [GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse].
-  /// [assuredWorkloadsMonitoring] Optional. Allow partner to view violation alerts.
-  /// [dataLogsViewer] Allow the partner to view inspectability logs and monitoring violations.
-  /// [serviceAccessApprover] Optional. Allow partner to view access approval logs.
-  const GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse({
-    required this.assuredWorkloadsMonitoring,
-    required this.dataLogsViewer,
-    required this.serviceAccessApprover,
-  });
-
+  required final pulumi.Input<bool> serviceAccessApprover,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assuredWorkloadsMonitoring': assuredWorkloadsMonitoring,
@@ -29,11 +21,20 @@ class GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse {
     };
   }
 
-  factory GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissionsResponse(
-      assuredWorkloadsMonitoring: pulumi.Input.fromValue(map['assuredWorkloadsMonitoring'] as bool),
-      dataLogsViewer: pulumi.Input.fromValue(map['dataLogsViewer'] as bool),
-      serviceAccessApprover: pulumi.Input.fromValue(map['serviceAccessApprover'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assuredWorkloadsMonitoring: pulumi.decodeInput(
+        map['assuredWorkloadsMonitoring'],
+        pulumi.decodeBool,
+      ),
+      dataLogsViewer: pulumi.decodeInput(
+        map['dataLogsViewer'],
+        pulumi.decodeBool,
+      ),
+      serviceAccessApprover: pulumi.decodeInput(
+        map['serviceAccessApprover'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

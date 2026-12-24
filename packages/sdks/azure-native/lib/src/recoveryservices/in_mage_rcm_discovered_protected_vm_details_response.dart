@@ -3,60 +3,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMageRcm discovered protected VM details.
-class InMageRcmDiscoveredProtectedVmDetailsResponse {
+class const InMageRcmDiscoveredProtectedVmDetailsResponse({
   /// The SDS created timestamp.
-  final pulumi.Input<String> createdTimestamp;
+  required final pulumi.Input<String> createdTimestamp,
+
   /// The list of datastores.
-  final pulumi.Input<List<String>> datastores;
+  required final pulumi.Input<List<String>> datastores,
+
   /// The list of IP addresses.
-  final pulumi.Input<List<String>> ipAddresses;
+  required final pulumi.Input<List<String>> ipAddresses,
+
   /// A value indicating whether the VM is deleted.
-  final pulumi.Input<bool> isDeleted;
+  required final pulumi.Input<bool> isDeleted,
+
   /// The last time when SDS information discovered in SRS.
-  final pulumi.Input<String> lastDiscoveryTimeInUtc;
+  required final pulumi.Input<String> lastDiscoveryTimeInUtc,
+
   /// The VM's OS name.
-  final pulumi.Input<String> osName;
+  required final pulumi.Input<String> osName,
+
   /// The VM power status.
-  final pulumi.Input<String> powerStatus;
+  required final pulumi.Input<String> powerStatus,
+
   /// The SDS updated timestamp.
-  final pulumi.Input<String> updatedTimestamp;
+  required final pulumi.Input<String> updatedTimestamp,
+
   /// The VCenter fqdn.
-  final pulumi.Input<String> vCenterFqdn;
+  required final pulumi.Input<String> vCenterFqdn,
+
   /// The VCenter Id.
-  final pulumi.Input<String> vCenterId;
+  required final pulumi.Input<String> vCenterId,
+
   /// The VM fqdn.
-  final pulumi.Input<String> vmFqdn;
+  required final pulumi.Input<String> vmFqdn,
+
   /// The VMware tools status.
-  final pulumi.Input<String> vmwareToolsStatus;
-
-  /// Creates a new [InMageRcmDiscoveredProtectedVmDetailsResponse].
-  /// [createdTimestamp] The SDS created timestamp.
-  /// [datastores] The list of datastores.
-  /// [ipAddresses] The list of IP addresses.
-  /// [isDeleted] A value indicating whether the VM is deleted.
-  /// [lastDiscoveryTimeInUtc] The last time when SDS information discovered in SRS.
-  /// [osName] The VM's OS name.
-  /// [powerStatus] The VM power status.
-  /// [updatedTimestamp] The SDS updated timestamp.
-  /// [vCenterFqdn] The VCenter fqdn.
-  /// [vCenterId] The VCenter Id.
-  /// [vmFqdn] The VM fqdn.
-  /// [vmwareToolsStatus] The VMware tools status.
-  const InMageRcmDiscoveredProtectedVmDetailsResponse({
-    required this.createdTimestamp,
-    required this.datastores,
-    required this.ipAddresses,
-    required this.isDeleted,
-    required this.lastDiscoveryTimeInUtc,
-    required this.osName,
-    required this.powerStatus,
-    required this.updatedTimestamp,
-    required this.vCenterFqdn,
-    required this.vCenterId,
-    required this.vmFqdn,
-    required this.vmwareToolsStatus,
-  });
-
+  required final pulumi.Input<String> vmwareToolsStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdTimestamp': createdTimestamp,
@@ -74,20 +57,38 @@ class InMageRcmDiscoveredProtectedVmDetailsResponse {
     };
   }
 
-  factory InMageRcmDiscoveredProtectedVmDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageRcmDiscoveredProtectedVmDetailsResponse(
-      createdTimestamp: pulumi.Input.fromValue(map['createdTimestamp'] as String),
-      datastores: pulumi.Input.fromValue((map['datastores'] as List).cast<String>()),
-      ipAddresses: pulumi.Input.fromValue((map['ipAddresses'] as List).cast<String>()),
-      isDeleted: pulumi.Input.fromValue(map['isDeleted'] as bool),
-      lastDiscoveryTimeInUtc: pulumi.Input.fromValue(map['lastDiscoveryTimeInUtc'] as String),
-      osName: pulumi.Input.fromValue(map['osName'] as String),
-      powerStatus: pulumi.Input.fromValue(map['powerStatus'] as String),
-      updatedTimestamp: pulumi.Input.fromValue(map['updatedTimestamp'] as String),
-      vCenterFqdn: pulumi.Input.fromValue(map['vCenterFqdn'] as String),
-      vCenterId: pulumi.Input.fromValue(map['vCenterId'] as String),
-      vmFqdn: pulumi.Input.fromValue(map['vmFqdn'] as String),
-      vmwareToolsStatus: pulumi.Input.fromValue(map['vmwareToolsStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdTimestamp: pulumi.decodeInput(
+        map['createdTimestamp'],
+        pulumi.decodeString,
+      ),
+      datastores: pulumi.decodeInput(
+        map['datastores'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipAddresses: pulumi.decodeInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isDeleted: pulumi.decodeInput(map['isDeleted'], pulumi.decodeBool),
+      lastDiscoveryTimeInUtc: pulumi.decodeInput(
+        map['lastDiscoveryTimeInUtc'],
+        pulumi.decodeString,
+      ),
+      osName: pulumi.decodeInput(map['osName'], pulumi.decodeString),
+      powerStatus: pulumi.decodeInput(map['powerStatus'], pulumi.decodeString),
+      updatedTimestamp: pulumi.decodeInput(
+        map['updatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      vCenterFqdn: pulumi.decodeInput(map['vCenterFqdn'], pulumi.decodeString),
+      vCenterId: pulumi.decodeInput(map['vCenterId'], pulumi.decodeString),
+      vmFqdn: pulumi.decodeInput(map['vmFqdn'], pulumi.decodeString),
+      vmwareToolsStatus: pulumi.decodeInput(
+        map['vmwareToolsStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The field type.
-enum FieldKind implements pulumi.PulumiEnum<String> {
+enum FieldKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnknown("TYPE_UNKNOWN"),
   typeDouble("TYPE_DOUBLE"),
   typeFloat("TYPE_FLOAT"),
@@ -22,16 +23,26 @@ enum FieldKind implements pulumi.PulumiEnum<String> {
   typeSint32("TYPE_SINT32"),
   typeSint64("TYPE_SINT64");
 
-  const FieldKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FieldKind fromValue(String value) {
-    for (final item in FieldKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FieldKind value: $value');
-  }
+  static FieldKind fromValue(String value) => switch (value) {
+    "TYPE_UNKNOWN" => .typeUnknown,
+    "TYPE_DOUBLE" => .typeDouble,
+    "TYPE_FLOAT" => .typeFloat,
+    "TYPE_INT64" => .typeInt64,
+    "TYPE_UINT64" => .typeUint64,
+    "TYPE_INT32" => .typeInt32,
+    "TYPE_FIXED64" => .typeFixed64,
+    "TYPE_FIXED32" => .typeFixed32,
+    "TYPE_BOOL" => .typeBool,
+    "TYPE_STRING" => .typeString,
+    "TYPE_GROUP" => .typeGroup,
+    "TYPE_MESSAGE" => .typeMessage,
+    "TYPE_BYTES" => .typeBytes,
+    "TYPE_UINT32" => .typeUint32,
+    "TYPE_ENUM" => .typeEnum,
+    "TYPE_SFIXED32" => .typeSfixed32,
+    "TYPE_SFIXED64" => .typeSfixed64,
+    "TYPE_SINT32" => .typeSint32,
+    "TYPE_SINT64" => .typeSint64,
+    _ => throw ArgumentError('Unknown FieldKind value: $value'),
+  };
 }

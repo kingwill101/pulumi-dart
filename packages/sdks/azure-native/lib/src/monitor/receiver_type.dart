@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of receiver.
-enum ReceiverType implements pulumi.PulumiEnum<String> {
+enum ReceiverType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   syslog("Syslog"),
   ama("Ama"),
   pipelineGroup("PipelineGroup"),
   oTLP("OTLP"),
   uDP("UDP");
 
-  const ReceiverType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReceiverType fromValue(String value) {
-    for (final item in ReceiverType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReceiverType value: $value');
-  }
+  static ReceiverType fromValue(String value) => switch (value) {
+    "Syslog" => .syslog,
+    "Ama" => .ama,
+    "PipelineGroup" => .pipelineGroup,
+    "OTLP" => .oTLP,
+    "UDP" => .uDP,
+    _ => throw ArgumentError('Unknown ReceiverType value: $value'),
+  };
 }

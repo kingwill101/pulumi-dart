@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Database Fleet properties.
-class FleetProperties {
+class const FleetProperties({
   /// Fleet description.
-  final pulumi.Input<String?>? description;
-
-  /// Creates a new [FleetProperties].
-  /// [description] Fleet description.
-  const FleetProperties({
-    this.description,
-  });
-
+  final pulumi.Input<String?>? description,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-    };
+    return <String, dynamic>{'description': ?description};
   }
 
-  factory FleetProperties.fromMap(Map<String, dynamic> map) {
-    return FleetProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

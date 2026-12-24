@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The X12 character set.
-enum X12CharacterSet implements pulumi.PulumiEnum<String> {
+enum X12CharacterSet(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueBasic("Basic"),
   valueExtended("Extended"),
   valueUTF8("UTF8");
 
-  const X12CharacterSet(this.wireValue);
-  @override
-  final String wireValue;
-
-  static X12CharacterSet fromValue(String value) {
-    for (final item in X12CharacterSet.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown X12CharacterSet value: $value');
-  }
+  static X12CharacterSet fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "Basic" => .valueBasic,
+    "Extended" => .valueExtended,
+    "UTF8" => .valueUTF8,
+    _ => throw ArgumentError('Unknown X12CharacterSet value: $value'),
+  };
 }

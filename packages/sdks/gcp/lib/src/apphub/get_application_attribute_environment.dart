@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationAttributeEnvironment {
+class const GetApplicationAttributeEnvironment({
   /// Environment type. Possible values: ["PRODUCTION", "STAGING", "TEST", "DEVELOPMENT"]
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetApplicationAttributeEnvironment].
-  /// [type] Environment type. Possible values: ["PRODUCTION", "STAGING", "TEST", "DEVELOPMENT"]
-  const GetApplicationAttributeEnvironment({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetApplicationAttributeEnvironment.fromMap(Map<String, dynamic> map) {
-    return GetApplicationAttributeEnvironment(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

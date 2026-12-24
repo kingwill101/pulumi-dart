@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpnServerConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_vpn_server_configuration_args_doc}
-class GetVpnServerConfigurationArgs {
+class const GetVpnServerConfigurationArgs({
   /// The resource group name of the VpnServerConfiguration.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VpnServerConfiguration being retrieved.
-  final pulumi.Input<String> vpnServerConfigurationName;
-
-  /// Creates a new [GetVpnServerConfigurationArgs].
-  /// [resourceGroupName] The resource group name of the VpnServerConfiguration.
-  /// [vpnServerConfigurationName] The name of the VpnServerConfiguration being retrieved.
-  const GetVpnServerConfigurationArgs({
-    required this.resourceGroupName,
-    required this.vpnServerConfigurationName,
-  });
-
+  required final pulumi.Input<String> vpnServerConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVpnServerConfigurationArgs {
     };
   }
 
-  factory GetVpnServerConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpnServerConfigurationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vpnServerConfigurationName: pulumi.Input.fromValue(map['vpnServerConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vpnServerConfigurationName: pulumi.decodeInput(
+        map['vpnServerConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

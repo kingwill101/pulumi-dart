@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IotHubDeviceUpdateInstanceDiagnosticStorageAccount {
+class const IotHubDeviceUpdateInstanceDiagnosticStorageAccount({
   /// Connection String of the Diagnostic Storage Account.
-  final pulumi.Input<String> connectionString;
+  required final pulumi.Input<String> connectionString,
+
   /// Resource ID of the Diagnostic Storage Account.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [IotHubDeviceUpdateInstanceDiagnosticStorageAccount].
-  /// [connectionString] Connection String of the Diagnostic Storage Account.
-  /// [id] Resource ID of the Diagnostic Storage Account.
-  const IotHubDeviceUpdateInstanceDiagnosticStorageAccount({
-    required this.connectionString,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionString': connectionString,
-      'id': id,
-    };
+    return <String, dynamic>{'connectionString': connectionString, 'id': id};
   }
 
-  factory IotHubDeviceUpdateInstanceDiagnosticStorageAccount.fromMap(Map<String, dynamic> map) {
-    return IotHubDeviceUpdateInstanceDiagnosticStorageAccount(
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

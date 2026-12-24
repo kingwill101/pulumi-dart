@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_vpcservice_project_args.dart';
 import 'shared_vpcservice_project_state.dart';
 
@@ -142,8 +143,10 @@ import 'shared_vpcservice_project_state.dart';
 class SharedVPCServiceProject extends pulumi.CustomResource {
   /// The deletion policy for the shared VPC service. Setting ABANDON allows the resource to be abandoned rather than deleted. Possible values are: "ABANDON".
   late final pulumi.Output<String?> deletionPolicy;
+
   /// The ID of a host project to associate.
   late final pulumi.Output<String> hostProject;
+
   /// The ID of the project that will serve as a Shared VPC service project.
   late final pulumi.Output<String> serviceProject;
 
@@ -156,11 +159,11 @@ class SharedVPCServiceProject extends pulumi.CustomResource {
     SharedVPCServiceProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sharedVPCServiceProject:SharedVPCServiceProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/sharedVPCServiceProject:SharedVPCServiceProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String?>('deletionPolicy');
     hostProject = registerOutput<String>('hostProject');
     serviceProject = registerOutput<String>('serviceProject');
@@ -185,11 +188,11 @@ class SharedVPCServiceProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sharedVPCServiceProject:SharedVPCServiceProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/sharedVPCServiceProject:SharedVPCServiceProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String?>('deletionPolicy');
     hostProject = registerOutput<String>('hostProject');
     serviceProject = registerOutput<String>('serviceProject');

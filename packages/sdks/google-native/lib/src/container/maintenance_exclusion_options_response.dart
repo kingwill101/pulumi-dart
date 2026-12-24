@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the Maintenance exclusion option.
-class MaintenanceExclusionOptionsResponse {
+class const MaintenanceExclusionOptionsResponse({
   /// Scope specifies the upgrade scope which upgrades are blocked by the exclusion.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [MaintenanceExclusionOptionsResponse].
-  /// [scope] Scope specifies the upgrade scope which upgrades are blocked by the exclusion.
-  const MaintenanceExclusionOptionsResponse({
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scope': scope,
-    };
+    return <String, dynamic>{'scope': scope};
   }
 
-  factory MaintenanceExclusionOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return MaintenanceExclusionOptionsResponse(
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(scope: pulumi.decodeInput(map['scope'], pulumi.decodeString));
   }
 }

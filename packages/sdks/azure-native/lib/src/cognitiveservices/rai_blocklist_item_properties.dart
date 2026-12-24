@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RAI Custom Blocklist Item properties.
-class RaiBlocklistItemProperties {
+class const RaiBlocklistItemProperties({
   /// If the pattern is a regex pattern.
-  final pulumi.Input<bool?>? isRegex;
+  final pulumi.Input<bool?>? isRegex,
+
   /// Pattern to match against.
-  final pulumi.Input<String?>? pattern;
-
-  /// Creates a new [RaiBlocklistItemProperties].
-  /// [isRegex] If the pattern is a regex pattern.
-  /// [pattern] Pattern to match against.
-  const RaiBlocklistItemProperties({
-    this.isRegex,
-    this.pattern,
-  });
-
+  final pulumi.Input<String?>? pattern,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isRegex': ?isRegex,
-      'pattern': ?pattern,
-    };
+    return <String, dynamic>{'isRegex': ?isRegex, 'pattern': ?pattern};
   }
 
-  factory RaiBlocklistItemProperties.fromMap(Map<String, dynamic> map) {
-    return RaiBlocklistItemProperties(
-      isRegex: (() { final guardedValue = map['isRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isRegex: pulumi.decodeOptionalInput(map['isRegex'], pulumi.decodeBool),
+      pattern: pulumi.decodeOptionalInput(map['pattern'], pulumi.decodeString),
     );
   }
 }

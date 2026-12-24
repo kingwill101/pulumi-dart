@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_group_args.dart';
 import 'app_group_attribute.dart';
 import 'app_group_state.dart';
@@ -988,15 +989,20 @@ import 'app_group_state.dart';
 class AppGroup extends pulumi.CustomResource {
   /// Internal identifier that cannot be edited
   late final pulumi.Output<String> appGroupId;
+
   /// A list of attributes
   /// Structure is documented below.
   late final pulumi.Output<List<AppGroupAttribute>?> attributes;
+
   /// Channel identifier identifies the owner maintaining this grouping.
   late final pulumi.Output<String?> channelId;
+
   /// A reference to the associated storefront/marketplace.
   late final pulumi.Output<String?> channelUri;
+
   /// Created time as milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1004,17 +1010,23 @@ class AppGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// App group name displayed in the UI
   late final pulumi.Output<String?> displayName;
+
   /// Modified time as milliseconds since epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9._-$ %.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee app group,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// App group name displayed in the UI
   late final pulumi.Output<String> organization;
+
   /// Valid values are active or inactive. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as active or inactive.
   /// Possible values are: `active`, `inactive`.
   late final pulumi.Output<String?> status;
@@ -1028,13 +1040,19 @@ class AppGroup extends pulumi.CustomResource {
     AppGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/appGroup:AppGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/appGroup:AppGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     appGroupId = registerOutput<String>('appGroupId');
-    attributes = registerOutput<List<AppGroupAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppGroupAttribute>(guardedValue, (value) => AppGroupAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<AppGroupAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppGroupAttribute.fromMap),
+      ),
+    );
     channelId = registerOutput<String?>('channelId');
     channelUri = registerOutput<String?>('channelUri');
     createdAt = registerOutput<String>('createdAt');
@@ -1066,13 +1084,19 @@ class AppGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/appGroup:AppGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/appGroup:AppGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appGroupId = registerOutput<String>('appGroupId');
-    attributes = registerOutput<List<AppGroupAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppGroupAttribute>(guardedValue, (value) => AppGroupAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<AppGroupAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppGroupAttribute.fromMap),
+      ),
+    );
     channelId = registerOutput<String?>('channelId');
     channelUri = registerOutput<String?>('channelUri');
     createdAt = registerOutput<String>('createdAt');
@@ -1095,14 +1119,20 @@ class AppGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appGroupId = registerOutput<String>('appGroupId');
-    attributes = registerOutput<List<AppGroupAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppGroupAttribute>(guardedValue, (value) => AppGroupAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<AppGroupAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppGroupAttribute.fromMap),
+      ),
+    );
     channelId = registerOutput<String?>('channelId');
     channelUri = registerOutput<String?>('channelUri');
     createdAt = registerOutput<String>('createdAt');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
     organization = registerOutput<String>('organization');
     status = registerOutput<String?>('status');

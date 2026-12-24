@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceAccessRole {
+class const ResourceAccessRole({
   /// The actions.
-  final pulumi.Input<List<String>?>? actions;
+  final pulumi.Input<List<String>?>? actions,
+
   /// The allowed group claims.
-  final pulumi.Input<List<String>?>? allowedGroupClaims;
-
-  /// Creates a new [ResourceAccessRole].
-  /// [actions] The actions.
-  /// [allowedGroupClaims] The allowed group claims.
-  const ResourceAccessRole({
-    this.actions,
-    this.allowedGroupClaims,
-  });
-
+  final pulumi.Input<List<String>?>? allowedGroupClaims,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?actions,
@@ -23,10 +16,16 @@ class ResourceAccessRole {
     };
   }
 
-  factory ResourceAccessRole.fromMap(Map<String, dynamic> map) {
-    return ResourceAccessRole(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedGroupClaims: (() { final guardedValue = map['allowedGroupClaims']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedGroupClaims: pulumi.decodeOptionalInput(
+        map['allowedGroupClaims'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

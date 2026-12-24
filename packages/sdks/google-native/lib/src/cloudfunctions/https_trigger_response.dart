@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes HttpsTrigger, could be used to connect web hooks to function.
-class HttpsTriggerResponse {
+class const HttpsTriggerResponse({
   /// The security level for the function.
-  final pulumi.Input<String> securityLevel;
+  required final pulumi.Input<String> securityLevel,
+
   /// The deployed url for the function.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [HttpsTriggerResponse].
-  /// [securityLevel] The security level for the function.
-  /// [url] The deployed url for the function.
-  const HttpsTriggerResponse({
-    required this.securityLevel,
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'securityLevel': securityLevel,
-      'url': url,
-    };
+    return <String, dynamic>{'securityLevel': securityLevel, 'url': url};
   }
 
-  factory HttpsTriggerResponse.fromMap(Map<String, dynamic> map) {
-    return HttpsTriggerResponse(
-      securityLevel: pulumi.Input.fromValue(map['securityLevel'] as String),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityLevel: pulumi.decodeInput(
+        map['securityLevel'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

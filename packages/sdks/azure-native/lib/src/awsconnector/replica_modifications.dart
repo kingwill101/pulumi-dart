@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ReplicaModifications
-class ReplicaModifications {
+class const ReplicaModifications({
   /// Specifies whether Amazon S3 replicates modifications on replicas.  *Allowed values*: ``Enabled`` | ``Disabled``
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [ReplicaModifications].
-  /// [status] Specifies whether Amazon S3 replicates modifications on replicas.  *Allowed values*: ``Enabled`` | ``Disabled``
-  const ReplicaModifications({
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory ReplicaModifications.fromMap(Map<String, dynamic> map) {
-    return ReplicaModifications(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

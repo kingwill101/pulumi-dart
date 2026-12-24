@@ -17,7 +17,7 @@ class ResourceArgs {
   /// [float] Optional.
   /// [integer] Optional.
   /// [string_] Optional.
-  ResourceArgs({
+  new({
     pulumi.Input<bool?>? boolean,
     pulumi.Input<double?>? float,
     pulumi.Input<int?>? integer,
@@ -33,12 +33,12 @@ class ResourceArgs {
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      boolean: (() { final guardedValue = map['boolean']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      float: (() { final guardedValue = map['float']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      integer: (() { final guardedValue = map['integer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      string_: (() { final guardedValue = map['string']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boolean: pulumi.decodeOptionalInput(map['boolean'], pulumi.decodeBool),
+      float: pulumi.decodeOptionalInput(map['float'], pulumi.decodeNumber),
+      integer: pulumi.decodeOptionalInput(map['integer'], pulumi.decodeInt),
+      string_: pulumi.decodeOptionalInput(map['string'], pulumi.decodeString),
     );
   }
 }

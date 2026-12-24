@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoryCleanupPolicyMostRecentVersion {
+class const GetRepositoryCleanupPolicyMostRecentVersion({
   /// Minimum number of versions to keep.
-  final pulumi.Input<int> keepCount;
+  required final pulumi.Input<int> keepCount,
+
   /// Match versions by package prefix. Applied on any prefix match.
-  final pulumi.Input<List<String>> packageNamePrefixes;
-
-  /// Creates a new [GetRepositoryCleanupPolicyMostRecentVersion].
-  /// [keepCount] Minimum number of versions to keep.
-  /// [packageNamePrefixes] Match versions by package prefix. Applied on any prefix match.
-  const GetRepositoryCleanupPolicyMostRecentVersion({
-    required this.keepCount,
-    required this.packageNamePrefixes,
-  });
-
+  required final pulumi.Input<List<String>> packageNamePrefixes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keepCount': keepCount,
@@ -23,10 +16,13 @@ class GetRepositoryCleanupPolicyMostRecentVersion {
     };
   }
 
-  factory GetRepositoryCleanupPolicyMostRecentVersion.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryCleanupPolicyMostRecentVersion(
-      keepCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['keepCount'])),
-      packageNamePrefixes: pulumi.Input.fromValue((map['packageNamePrefixes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keepCount: pulumi.decodeInput(map['keepCount'], pulumi.decodeInt),
+      packageNamePrefixes: pulumi.decodeInput(
+        map['packageNamePrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

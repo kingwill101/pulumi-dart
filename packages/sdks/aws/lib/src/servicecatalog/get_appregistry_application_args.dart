@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAppregistryApplication.
 /// {@endtemplate}
 /// {@macro pulumi_servicecatalog_get_appregistry_application_get_appregistry_application_args_doc}
-class GetAppregistryApplicationArgs {
+class const GetAppregistryApplicationArgs({
   /// Application identifier.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetAppregistryApplicationArgs].
-  /// [id] Application identifier.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetAppregistryApplicationArgs({
-    required this.id,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'region': ?region,
-    };
+    return <String, dynamic>{'id': id, 'region': ?region};
   }
 
-  factory GetAppregistryApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppregistryApplicationArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

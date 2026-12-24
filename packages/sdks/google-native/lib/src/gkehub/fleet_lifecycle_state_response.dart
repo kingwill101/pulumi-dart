@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FleetLifecycleState describes the state of a Fleet resource.
-class FleetLifecycleStateResponse {
+class const FleetLifecycleStateResponse({
   /// The current state of the Fleet resource.
-  final pulumi.Input<String> code;
-
-  /// Creates a new [FleetLifecycleStateResponse].
-  /// [code] The current state of the Fleet resource.
-  const FleetLifecycleStateResponse({
-    required this.code,
-  });
-
+  required final pulumi.Input<String> code,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-    };
+    return <String, dynamic>{'code': code};
   }
 
-  factory FleetLifecycleStateResponse.fromMap(Map<String, dynamic> map) {
-    return FleetLifecycleStateResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(code: pulumi.decodeInput(map['code'], pulumi.decodeString));
   }
 }

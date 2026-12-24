@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Request variable to compare with.
-enum MatchVariable implements pulumi.PulumiEnum<String> {
+enum MatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   remoteAddr("RemoteAddr"),
   requestMethod("RequestMethod"),
   queryString("QueryString"),
@@ -13,16 +14,17 @@ enum MatchVariable implements pulumi.PulumiEnum<String> {
   socketAddr("SocketAddr"),
   jA4("JA4");
 
-  const MatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MatchVariable fromValue(String value) {
-    for (final item in MatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MatchVariable value: $value');
-  }
+  static MatchVariable fromValue(String value) => switch (value) {
+    "RemoteAddr" => .remoteAddr,
+    "RequestMethod" => .requestMethod,
+    "QueryString" => .queryString,
+    "PostArgs" => .postArgs,
+    "RequestUri" => .requestUri,
+    "RequestHeader" => .requestHeader,
+    "RequestBody" => .requestBody,
+    "Cookies" => .cookies,
+    "SocketAddr" => .socketAddr,
+    "JA4" => .jA4,
+    _ => throw ArgumentError('Unknown MatchVariable value: $value'),
+  };
 }

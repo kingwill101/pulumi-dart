@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_rule_list_response.dart';
 import 'frontend_endpoint_link_response.dart';
 import 'managed_rule_set_list_response.dart';
@@ -1210,32 +1211,48 @@ import 'sku_response.dart';
 class Policy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Describes custom rules inside the policy.
   late final pulumi.Output<CustomRuleListResponse?> customRules;
+
   /// Gets a unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String?> etag;
+
   /// Describes Frontend Endpoints associated with this Web Application Firewall policy.
-  late final pulumi.Output<List<FrontendEndpointLinkResponse>> frontendEndpointLinks;
+  late final pulumi.Output<List<FrontendEndpointLinkResponse>>
+  frontendEndpointLinks;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Describes managed rules inside the policy.
   late final pulumi.Output<ManagedRuleSetListResponse?> managedRules;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Describes settings for the policy.
   late final pulumi.Output<PolicySettingsResponse?> policySettings;
+
   /// Provisioning state of the policy.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource status of the policy.
   late final pulumi.Output<String> resourceState;
+
   /// Describes Routing Rules associated with this Web Application Firewall policy.
   late final pulumi.Output<List<RoutingRuleLinkResponse>> routingRuleLinks;
+
   /// Describes Security Policy associated with this Web Application Firewall policy.
-  late final pulumi.Output<List<SecurityPolicyLinkResponse>> securityPolicyLinks;
+  late final pulumi.Output<List<SecurityPolicyLinkResponse>>
+  securityPolicyLinks;
+
   /// The pricing tier of web application firewall policy. Defaults to Classic_AzureFrontDoor if not specified.
   late final pulumi.Output<SkuResponse?> sku;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -1243,30 +1260,71 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_frontdoor_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:frontdoor:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:frontdoor:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customRules = registerOutput<CustomRuleListResponse?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomRuleListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customRules = registerOutput<CustomRuleListResponse?>(
+      'customRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomRuleListResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
-    frontendEndpointLinks = registerOutput<List<FrontendEndpointLinkResponse>>('frontendEndpointLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendEndpointLinkResponse>(guardedValue, (value) => FrontendEndpointLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    frontendEndpointLinks = registerOutput<List<FrontendEndpointLinkResponse>>(
+      'frontendEndpointLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontendEndpointLinkResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managedRules = registerOutput<ManagedRuleSetListResponse?>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRuleSetListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<ManagedRuleSetListResponse?>(
+      'managedRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedRuleSetListResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    policySettings = registerOutput<PolicySettingsResponse?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policySettings = registerOutput<PolicySettingsResponse?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicySettingsResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    routingRuleLinks = registerOutput<List<RoutingRuleLinkResponse>>('routingRuleLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleLinkResponse>(guardedValue, (value) => RoutingRuleLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    securityPolicyLinks = registerOutput<List<SecurityPolicyLinkResponse>>('securityPolicyLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityPolicyLinkResponse>(guardedValue, (value) => SecurityPolicyLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingRuleLinks = registerOutput<List<RoutingRuleLinkResponse>>(
+      'routingRuleLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingRuleLinkResponse.fromMap),
+      ),
+    );
+    securityPolicyLinks = registerOutput<List<SecurityPolicyLinkResponse>>(
+      'securityPolicyLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SecurityPolicyLinkResponse.fromMap),
+      ),
+    );
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1280,19 +1338,63 @@ class Policy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customRules = registerOutput<CustomRuleListResponse?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomRuleListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customRules = registerOutput<CustomRuleListResponse?>(
+      'customRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomRuleListResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
-    frontendEndpointLinks = registerOutput<List<FrontendEndpointLinkResponse>>('frontendEndpointLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendEndpointLinkResponse>(guardedValue, (value) => FrontendEndpointLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    frontendEndpointLinks = registerOutput<List<FrontendEndpointLinkResponse>>(
+      'frontendEndpointLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontendEndpointLinkResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managedRules = registerOutput<ManagedRuleSetListResponse?>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRuleSetListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    policySettings = registerOutput<PolicySettingsResponse?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<ManagedRuleSetListResponse?>(
+      'managedRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedRuleSetListResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    policySettings = registerOutput<PolicySettingsResponse?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicySettingsResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    routingRuleLinks = registerOutput<List<RoutingRuleLinkResponse>>('routingRuleLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleLinkResponse>(guardedValue, (value) => RoutingRuleLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    securityPolicyLinks = registerOutput<List<SecurityPolicyLinkResponse>>('securityPolicyLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityPolicyLinkResponse>(guardedValue, (value) => SecurityPolicyLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingRuleLinks = registerOutput<List<RoutingRuleLinkResponse>>(
+      'routingRuleLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingRuleLinkResponse.fromMap),
+      ),
+    );
+    securityPolicyLinks = registerOutput<List<SecurityPolicyLinkResponse>>(
+      'securityPolicyLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SecurityPolicyLinkResponse.fromMap),
+      ),
+    );
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

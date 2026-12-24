@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of an APM
-class ApmProperties {
+class const ApmProperties({
   /// Non-sensitive properties for the APM
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Sensitive properties for the APM
-  final pulumi.Input<Map<String, String>?>? secrets;
+  final pulumi.Input<Map<String, String>?>? secrets,
+
   /// APM Type
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ApmProperties].
-  /// [properties] Non-sensitive properties for the APM
-  /// [secrets] Sensitive properties for the APM
-  /// [type] APM Type
-  const ApmProperties({
-    this.properties,
-    this.secrets,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'properties': ?properties,
@@ -29,11 +21,17 @@ class ApmProperties {
     };
   }
 
-  factory ApmProperties.fromMap(Map<String, dynamic> map) {
-    return ApmProperties(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      secrets: (() { final guardedValue = map['secrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      secrets: pulumi.decodeOptionalInput(
+        map['secrets'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

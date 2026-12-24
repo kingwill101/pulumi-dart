@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNatRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_nat_rule_args_doc}
-class GetNatRuleArgs {
+class const GetNatRuleArgs({
   /// The name of the gateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// The name of the nat rule.
-  final pulumi.Input<String> natRuleName;
+  required final pulumi.Input<String> natRuleName,
+
   /// The resource group name of the VpnGateway.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNatRuleArgs].
-  /// [gatewayName] The name of the gateway.
-  /// [natRuleName] The name of the nat rule.
-  /// [resourceGroupName] The resource group name of the VpnGateway.
-  const GetNatRuleArgs({
-    required this.gatewayName,
-    required this.natRuleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
@@ -32,11 +24,14 @@ class GetNatRuleArgs {
     };
   }
 
-  factory GetNatRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetNatRuleArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      natRuleName: pulumi.Input.fromValue(map['natRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      natRuleName: pulumi.decodeInput(map['natRuleName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

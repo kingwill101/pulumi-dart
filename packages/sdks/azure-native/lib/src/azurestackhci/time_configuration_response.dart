@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Time configuration.
-class TimeConfigurationResponse {
+class const TimeConfigurationResponse({
   /// Primary NTP server.
-  final pulumi.Input<String?>? primaryTimeServer;
+  final pulumi.Input<String?>? primaryTimeServer,
+
   /// Secondary NTP server.
-  final pulumi.Input<String?>? secondaryTimeServer;
+  final pulumi.Input<String?>? secondaryTimeServer,
+
   /// Time zone.
-  final pulumi.Input<String?>? timeZone;
-
-  /// Creates a new [TimeConfigurationResponse].
-  /// [primaryTimeServer] Primary NTP server.
-  /// [secondaryTimeServer] Secondary NTP server.
-  /// [timeZone] Time zone.
-  const TimeConfigurationResponse({
-    this.primaryTimeServer,
-    this.secondaryTimeServer,
-    this.timeZone,
-  });
-
+  final pulumi.Input<String?>? timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryTimeServer': ?primaryTimeServer,
@@ -29,11 +21,20 @@ class TimeConfigurationResponse {
     };
   }
 
-  factory TimeConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return TimeConfigurationResponse(
-      primaryTimeServer: (() { final guardedValue = map['primaryTimeServer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryTimeServer: (() { final guardedValue = map['secondaryTimeServer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryTimeServer: pulumi.decodeOptionalInput(
+        map['primaryTimeServer'],
+        pulumi.decodeString,
+      ),
+      secondaryTimeServer: pulumi.decodeOptionalInput(
+        map['secondaryTimeServer'],
+        pulumi.decodeString,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

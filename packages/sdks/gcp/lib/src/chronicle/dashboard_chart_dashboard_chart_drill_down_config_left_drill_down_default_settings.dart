@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings {
+class const DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings({
   /// (Required)
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings].
-  /// [enabled] (Required)
-  const DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartDrillDownConfigLeftDrillDownDefaultSettings(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

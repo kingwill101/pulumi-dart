@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_service_ssh_configuration.dart';
 
 /// Profile for Linux VMs in the container service cluster.
-class ContainerServiceLinuxProfile {
+class const ContainerServiceLinuxProfile({
   /// The administrator username to use for Linux VMs.
-  final pulumi.Input<String> adminUsername;
+  required final pulumi.Input<String> adminUsername,
+
   /// The SSH configuration for Linux-based VMs running on Azure.
-  final pulumi.Input<ContainerServiceSshConfiguration> ssh;
-
-  /// Creates a new [ContainerServiceLinuxProfile].
-  /// [adminUsername] The administrator username to use for Linux VMs.
-  /// [ssh] The SSH configuration for Linux-based VMs running on Azure.
-  const ContainerServiceLinuxProfile({
-    required this.adminUsername,
-    required this.ssh,
-  });
-
+  required final pulumi.Input<ContainerServiceSshConfiguration> ssh,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminUsername': adminUsername,
-      'ssh': pulumi.Input.mapInputValue<ContainerServiceSshConfiguration, Map<String, dynamic>>(ssh, (value) => value.toMap()),
+      'ssh':
+          pulumi.Input.mapInputValue<
+            ContainerServiceSshConfiguration,
+            Map<String, dynamic>
+          >(ssh, (value) => value.toMap()),
     };
   }
 
-  factory ContainerServiceLinuxProfile.fromMap(Map<String, dynamic> map) {
-    return ContainerServiceLinuxProfile(
-      adminUsername: pulumi.Input.fromValue(map['adminUsername'] as String),
-      ssh: pulumi.Input.fromValue(ContainerServiceSshConfiguration.fromMap((map['ssh']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminUsername: pulumi.decodeInput(
+        map['adminUsername'],
+        pulumi.decodeString,
+      ),
+      ssh: pulumi.decodeObjectInput(
+        map['ssh'],
+        ContainerServiceSshConfiguration.fromMap,
+      ),
     );
   }
 }

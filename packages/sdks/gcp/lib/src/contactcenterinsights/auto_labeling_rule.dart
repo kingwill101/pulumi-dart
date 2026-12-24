@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_labeling_rule_args.dart';
 import 'auto_labeling_rule_condition.dart';
 import 'auto_labeling_rule_state.dart';
@@ -35,17 +36,21 @@ import 'auto_labeling_rule_state.dart';
 class AutoLabelingRule extends pulumi.CustomResource {
   /// Whether the rule is active.
   late final pulumi.Output<bool?> active;
+
   /// A unique ID for the new AutoLabelingRule. This ID will become the final
   /// component of the AutoLabelingRule's resource name. If no ID is specified,
   /// a server-generated ID will be used.
   /// This value should be 4-64 characters and must match the regular
   /// expression `^[A-Za-z0-9]{4,64}$`.
   late final pulumi.Output<String?> autoLabelingRuleId;
+
   /// Conditions to apply for auto-labeling the label_key.
   /// Structure is documented below.
   late final pulumi.Output<List<AutoLabelingRuleCondition>?> conditions;
+
   /// The time at which this rule was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -53,24 +58,32 @@ class AutoLabelingRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the rule.
   late final pulumi.Output<String?> description;
+
   /// Display Name of the auto labeling rule.
   late final pulumi.Output<String?> displayName;
+
   /// The label key.
   late final pulumi.Output<String?> labelKey;
+
   /// The type of the label key.
   /// Possible values are: `LABEL_KEY_TYPE_UNSPECIFIED`, `LABEL_KEY_TYPE_CUSTOM`.
   late final pulumi.Output<String?> labelKeyType;
+
   /// Location of the resource.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the auto labeling rule.
   /// Format:
   /// projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The most recent time at which this rule was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -83,14 +96,21 @@ class AutoLabelingRule extends pulumi.CustomResource {
     AutoLabelingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/autoLabelingRule:AutoLabelingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:contactcenterinsights/autoLabelingRule:AutoLabelingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     active = registerOutput<bool?>('active');
     autoLabelingRuleId = registerOutput<String?>('autoLabelingRuleId');
-    conditions = registerOutput<List<AutoLabelingRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoLabelingRuleCondition>(guardedValue, (value) => AutoLabelingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<AutoLabelingRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutoLabelingRuleCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -122,14 +142,21 @@ class AutoLabelingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/autoLabelingRule:AutoLabelingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:contactcenterinsights/autoLabelingRule:AutoLabelingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
     autoLabelingRuleId = registerOutput<String?>('autoLabelingRuleId');
-    conditions = registerOutput<List<AutoLabelingRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoLabelingRuleCondition>(guardedValue, (value) => AutoLabelingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<AutoLabelingRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutoLabelingRuleCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -153,7 +180,14 @@ class AutoLabelingRule extends pulumi.CustomResource {
       ) {
     active = registerOutput<bool?>('active');
     autoLabelingRuleId = registerOutput<String?>('autoLabelingRuleId');
-    conditions = registerOutput<List<AutoLabelingRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutoLabelingRuleCondition>(guardedValue, (value) => AutoLabelingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<AutoLabelingRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutoLabelingRuleCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -161,7 +195,7 @@ class AutoLabelingRule extends pulumi.CustomResource {
     labelKey = registerOutput<String?>('labelKey');
     labelKeyType = registerOutput<String?>('labelKeyType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

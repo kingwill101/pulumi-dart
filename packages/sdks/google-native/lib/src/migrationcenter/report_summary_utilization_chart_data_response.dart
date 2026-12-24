@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Utilization Chart is a specific type of visualization which displays a metric classified into "Used" and "Free" buckets.
-class ReportSummaryUtilizationChartDataResponse {
+class const ReportSummaryUtilizationChartDataResponse({
   /// Aggregate value which falls into the "Free" bucket.
-  final pulumi.Input<String> free;
+  required final pulumi.Input<String> free,
+
   /// Aggregate value which falls into the "Used" bucket.
-  final pulumi.Input<String> used;
-
-  /// Creates a new [ReportSummaryUtilizationChartDataResponse].
-  /// [free] Aggregate value which falls into the "Free" bucket.
-  /// [used] Aggregate value which falls into the "Used" bucket.
-  const ReportSummaryUtilizationChartDataResponse({
-    required this.free,
-    required this.used,
-  });
-
+  required final pulumi.Input<String> used,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'free': free,
-      'used': used,
-    };
+    return <String, dynamic>{'free': free, 'used': used};
   }
 
-  factory ReportSummaryUtilizationChartDataResponse.fromMap(Map<String, dynamic> map) {
-    return ReportSummaryUtilizationChartDataResponse(
-      free: pulumi.Input.fromValue(map['free'] as String),
-      used: pulumi.Input.fromValue(map['used'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      free: pulumi.decodeInput(map['free'], pulumi.decodeString),
+      used: pulumi.decodeInput(map['used'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// `DASH` manifest configuration.
-class DashConfigResponse {
+class const DashConfigResponse({
   /// The segment reference scheme for a `DASH` manifest. The default is `SEGMENT_LIST`.
-  final pulumi.Input<String> segmentReferenceScheme;
-
-  /// Creates a new [DashConfigResponse].
-  /// [segmentReferenceScheme] The segment reference scheme for a `DASH` manifest. The default is `SEGMENT_LIST`.
-  const DashConfigResponse({
-    required this.segmentReferenceScheme,
-  });
-
+  required final pulumi.Input<String> segmentReferenceScheme,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'segmentReferenceScheme': segmentReferenceScheme,
-    };
+    return <String, dynamic>{'segmentReferenceScheme': segmentReferenceScheme};
   }
 
-  factory DashConfigResponse.fromMap(Map<String, dynamic> map) {
-    return DashConfigResponse(
-      segmentReferenceScheme: pulumi.Input.fromValue(map['segmentReferenceScheme'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      segmentReferenceScheme: pulumi.decodeInput(
+        map['segmentReferenceScheme'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

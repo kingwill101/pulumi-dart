@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Legal agreement for a top level domain.
-class TldLegalAgreementResponse {
+class const TldLegalAgreementResponse({
   /// Unique identifier for the agreement.
-  final pulumi.Input<String> agreementKey;
+  required final pulumi.Input<String> agreementKey,
+
   /// Agreement details.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// Agreement title.
-  final pulumi.Input<String> title;
+  required final pulumi.Input<String> title,
+
   /// URL where a copy of the agreement details is hosted.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [TldLegalAgreementResponse].
-  /// [agreementKey] Unique identifier for the agreement.
-  /// [content] Agreement details.
-  /// [title] Agreement title.
-  /// [url] URL where a copy of the agreement details is hosted.
-  const TldLegalAgreementResponse({
-    required this.agreementKey,
-    required this.content,
-    required this.title,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agreementKey': agreementKey,
@@ -34,12 +25,15 @@ class TldLegalAgreementResponse {
     };
   }
 
-  factory TldLegalAgreementResponse.fromMap(Map<String, dynamic> map) {
-    return TldLegalAgreementResponse(
-      agreementKey: pulumi.Input.fromValue(map['agreementKey'] as String),
-      content: pulumi.Input.fromValue(map['content'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agreementKey: pulumi.decodeInput(
+        map['agreementKey'],
+        pulumi.decodeString,
+      ),
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

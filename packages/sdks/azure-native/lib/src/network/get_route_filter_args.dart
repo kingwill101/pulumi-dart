@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouteFilter.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_route_filter_args_doc}
-class GetRouteFilterArgs {
+class const GetRouteFilterArgs({
   /// Expands referenced express route bgp peering resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the route filter.
-  final pulumi.Input<String> routeFilterName;
-
-  /// Creates a new [GetRouteFilterArgs].
-  /// [expand] Expands referenced express route bgp peering resources.
-  /// [resourceGroupName] The name of the resource group.
-  /// [routeFilterName] The name of the route filter.
-  const GetRouteFilterArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.routeFilterName,
-  });
-
+  required final pulumi.Input<String> routeFilterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetRouteFilterArgs {
     };
   }
 
-  factory GetRouteFilterArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteFilterArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeFilterName: pulumi.Input.fromValue(map['routeFilterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeFilterName: pulumi.decodeInput(
+        map['routeFilterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

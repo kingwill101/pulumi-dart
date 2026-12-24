@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property protocol
-enum HeaderProtocol implements pulumi.PulumiEnum<String> {
+enum HeaderProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dCERPC("DCERPC"),
   dHCP("DHCP"),
   dNS("DNS"),
@@ -22,16 +23,26 @@ enum HeaderProtocol implements pulumi.PulumiEnum<String> {
   tLS("TLS"),
   uDP("UDP");
 
-  const HeaderProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HeaderProtocol fromValue(String value) {
-    for (final item in HeaderProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HeaderProtocol value: $value');
-  }
+  static HeaderProtocol fromValue(String value) => switch (value) {
+    "DCERPC" => .dCERPC,
+    "DHCP" => .dHCP,
+    "DNS" => .dNS,
+    "FTP" => .fTP,
+    "HTTP" => .hTTP,
+    "ICMP" => .iCMP,
+    "IKEV2" => .iKEV2,
+    "IMAP" => .iMAP,
+    "IP" => .iP,
+    "KRB5" => .kRB5,
+    "MSN" => .mSN,
+    "NTP" => .nTP,
+    "SMB" => .sMB,
+    "SMTP" => .sMTP,
+    "SSH" => .sSH,
+    "TCP" => .tCP,
+    "TFTP" => .tFTP,
+    "TLS" => .tLS,
+    "UDP" => .uDP,
+    _ => throw ArgumentError('Unknown HeaderProtocol value: $value'),
+  };
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppDomainOwnershipIdentifier.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_domain_ownership_identifier_args_doc}
-class WebAppDomainOwnershipIdentifierArgs {
+class const WebAppDomainOwnershipIdentifierArgs({
   /// Name of domain ownership identifier.
-  final pulumi.Input<String?>? domainOwnershipIdentifierName;
+  final pulumi.Input<String?>? domainOwnershipIdentifierName,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// String representation of the identity.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [WebAppDomainOwnershipIdentifierArgs].
-  /// [domainOwnershipIdentifierName] Name of domain ownership identifier.
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [value] String representation of the identity.
-  const WebAppDomainOwnershipIdentifierArgs({
-    this.domainOwnershipIdentifierName,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainOwnershipIdentifierName': ?domainOwnershipIdentifierName,
@@ -42,13 +32,19 @@ class WebAppDomainOwnershipIdentifierArgs {
     };
   }
 
-  factory WebAppDomainOwnershipIdentifierArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppDomainOwnershipIdentifierArgs(
-      domainOwnershipIdentifierName: (() { final guardedValue = map['domainOwnershipIdentifierName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainOwnershipIdentifierName: pulumi.decodeOptionalInput(
+        map['domainOwnershipIdentifierName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

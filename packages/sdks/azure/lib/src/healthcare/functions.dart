@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dicom_service_args.dart';
 import 'get_dicom_service_result.dart';
 import 'get_fhir_service_args.dart';
@@ -161,11 +162,13 @@ pulumi.Output<GetDicomServiceResult> getDicomServiceOutput(
   GetDicomServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:healthcare/getDicomService:getDicomService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDicomServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:healthcare/getDicomService:getDicomService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDicomServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Healthcare FHIR Service(Fast Healthcare Interoperability Resources).
@@ -188,11 +191,13 @@ pulumi.Output<GetFhirServiceResult> getFhirServiceOutput(
   GetFhirServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:healthcare/getFhirService:getFhirService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFhirServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:healthcare/getFhirService:getFhirService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFhirServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Healthcare Med Tech Service
@@ -346,11 +351,13 @@ pulumi.Output<GetMedtechServiceResult> getMedtechServiceOutput(
   GetMedtechServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:healthcare/getMedtechService:getMedtechService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMedtechServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:healthcare/getMedtechService:getMedtechService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMedtechServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Healthcare Service
@@ -511,11 +518,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:healthcare/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:healthcare/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Healthcare Workspace
@@ -669,9 +678,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:healthcare/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:healthcare/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

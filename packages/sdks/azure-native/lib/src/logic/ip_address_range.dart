@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The ip address range.
-class IpAddressRange {
+class const IpAddressRange({
   /// The IP address range.
-  final pulumi.Input<String?>? addressRange;
-
-  /// Creates a new [IpAddressRange].
-  /// [addressRange] The IP address range.
-  const IpAddressRange({
-    this.addressRange,
-  });
-
+  final pulumi.Input<String?>? addressRange,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressRange': ?addressRange,
-    };
+    return <String, dynamic>{'addressRange': ?addressRange};
   }
 
-  factory IpAddressRange.fromMap(Map<String, dynamic> map) {
-    return IpAddressRange(
-      addressRange: (() { final guardedValue = map['addressRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressRange: pulumi.decodeOptionalInput(
+        map['addressRange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

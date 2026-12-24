@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_args.dart';
 import 'workspace_state.dart';
 
@@ -201,18 +202,25 @@ import 'workspace_state.dart';
 class Workspace extends pulumi.CustomResource {
   /// The ID of the managed default Data Collection Endpoint created with the Azure Monitor Workspace.
   late final pulumi.Output<String> defaultDataCollectionEndpointId;
+
   /// The ID of the managed default Data Collection Rule created with the Azure Monitor Workspace.
   late final pulumi.Output<String> defaultDataCollectionRuleId;
+
   /// Specifies the Azure Region where the Azure Monitor Workspace should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Azure Monitor Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Is public network access enabled? Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The query endpoint for the Azure Monitor Workspace.
   late final pulumi.Output<String> queryEndpoint;
+
   /// Specifies the name of the Resource Group where the Azure Monitor Workspace should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Azure Monitor Workspace.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -225,19 +233,31 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    defaultDataCollectionEndpointId = registerOutput<String>('defaultDataCollectionEndpointId');
-    defaultDataCollectionRuleId = registerOutput<String>('defaultDataCollectionRuleId');
+         'azure:monitoring/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    defaultDataCollectionEndpointId = registerOutput<String>(
+      'defaultDataCollectionEndpointId',
+    );
+    defaultDataCollectionRuleId = registerOutput<String>(
+      'defaultDataCollectionRuleId',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     queryEndpoint = registerOutput<String>('queryEndpoint');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Workspace] resource's state with the given [name] and [id].
@@ -259,19 +279,31 @@ class Workspace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    defaultDataCollectionEndpointId = registerOutput<String>('defaultDataCollectionEndpointId');
-    defaultDataCollectionRuleId = registerOutput<String>('defaultDataCollectionRuleId');
+         'azure:monitoring/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    defaultDataCollectionEndpointId = registerOutput<String>(
+      'defaultDataCollectionEndpointId',
+    );
+    defaultDataCollectionRuleId = registerOutput<String>(
+      'defaultDataCollectionRuleId',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     queryEndpoint = registerOutput<String>('queryEndpoint');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Workspace] resource.
@@ -283,13 +315,25 @@ class Workspace extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    defaultDataCollectionEndpointId = registerOutput<String>('defaultDataCollectionEndpointId');
-    defaultDataCollectionRuleId = registerOutput<String>('defaultDataCollectionRuleId');
+    defaultDataCollectionEndpointId = registerOutput<String>(
+      'defaultDataCollectionEndpointId',
+    );
+    defaultDataCollectionRuleId = registerOutput<String>(
+      'defaultDataCollectionRuleId',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    name = registerOutput<String>('name');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     queryEndpoint = registerOutput<String>('queryEndpoint');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

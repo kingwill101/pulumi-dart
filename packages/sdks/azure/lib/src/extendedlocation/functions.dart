@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_custom_location_args.dart';
 import 'get_custom_location_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetCustomLocationResult> getCustomLocationOutput(
   GetCustomLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:extendedlocation/getCustomLocation:getCustomLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:extendedlocation/getCustomLocation:getCustomLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomLocationResult.fromMap);
 }

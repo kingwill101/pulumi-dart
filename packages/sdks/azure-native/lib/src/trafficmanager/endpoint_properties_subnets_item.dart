@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subnet first address, scope, and/or last address.
-class EndpointPropertiesSubnetsItem {
+class const EndpointPropertiesSubnetsItem({
   /// First address in the subnet.
-  final pulumi.Input<String?>? first;
+  final pulumi.Input<String?>? first,
+
   /// Last address in the subnet.
-  final pulumi.Input<String?>? last;
+  final pulumi.Input<String?>? last,
+
   /// Block size (number of leading bits in the subnet mask).
-  final pulumi.Input<int?>? scope;
-
-  /// Creates a new [EndpointPropertiesSubnetsItem].
-  /// [first] First address in the subnet.
-  /// [last] Last address in the subnet.
-  /// [scope] Block size (number of leading bits in the subnet mask).
-  const EndpointPropertiesSubnetsItem({
-    this.first,
-    this.last,
-    this.scope,
-  });
-
+  final pulumi.Input<int?>? scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'first': ?first,
-      'last': ?last,
-      'scope': ?scope,
-    };
+    return <String, dynamic>{'first': ?first, 'last': ?last, 'scope': ?scope};
   }
 
-  factory EndpointPropertiesSubnetsItem.fromMap(Map<String, dynamic> map) {
-    return EndpointPropertiesSubnetsItem(
-      first: (() { final guardedValue = map['first']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      last: (() { final guardedValue = map['last']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      first: pulumi.decodeOptionalInput(map['first'], pulumi.decodeString),
+      last: pulumi.decodeOptionalInput(map['last'], pulumi.decodeString),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeInt),
     );
   }
 }

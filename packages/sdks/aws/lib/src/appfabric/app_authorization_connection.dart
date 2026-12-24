@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_authorization_connection_args.dart';
 import 'app_authorization_connection_auth_request.dart';
 import 'app_authorization_connection_state.dart';
@@ -123,16 +124,21 @@ import 'app_authorization_connection_timeouts.dart';
 class AppAuthorizationConnection extends pulumi.CustomResource {
   /// Name of the application.
   late final pulumi.Output<String> app;
+
   /// ARN or Universal Unique Identifier (UUID) of the app authorization to use for the request.
   late final pulumi.Output<String> appAuthorizationArn;
+
   /// ARN of the app bundle to use for the request.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> appBundleArn;
+
   /// OAuth2 authorization information. Required if the app authorization for the request is configured with an OAuth2 (`oauth2`) authorization type. See `authRequest` Block for details.
   late final pulumi.Output<AppAuthorizationConnectionAuthRequest?> authRequest;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Information about an application tenant. See `tenant` Block below.
   late final pulumi.Output<List<AppAuthorizationConnectionTenant>> tenants;
   late final pulumi.Output<AppAuthorizationConnectionTimeouts?> timeouts;
@@ -146,18 +152,39 @@ class AppAuthorizationConnection extends pulumi.CustomResource {
     AppAuthorizationConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appfabric/appAuthorizationConnection:AppAuthorizationConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appfabric/appAuthorizationConnection:AppAuthorizationConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     appAuthorizationArn = registerOutput<String>('appAuthorizationArn');
     appBundleArn = registerOutput<String>('appBundleArn');
-    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>('authRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionAuthRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>(
+      'authRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionAuthRequest.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationConnectionTenant>(guardedValue, (value) => AppAuthorizationConnectionTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppAuthorizationConnectionTenant.fromMap,
+        ),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AppAuthorizationConnection] resource's state with the given [name] and [id].
@@ -179,18 +206,39 @@ class AppAuthorizationConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appfabric/appAuthorizationConnection:AppAuthorizationConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appfabric/appAuthorizationConnection:AppAuthorizationConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     appAuthorizationArn = registerOutput<String>('appAuthorizationArn');
     appBundleArn = registerOutput<String>('appBundleArn');
-    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>('authRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionAuthRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>(
+      'authRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionAuthRequest.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationConnectionTenant>(guardedValue, (value) => AppAuthorizationConnectionTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppAuthorizationConnectionTenant.fromMap,
+        ),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AppAuthorizationConnection] resource.
@@ -205,9 +253,30 @@ class AppAuthorizationConnection extends pulumi.CustomResource {
     app = registerOutput<String>('app');
     appAuthorizationArn = registerOutput<String>('appAuthorizationArn');
     appBundleArn = registerOutput<String>('appBundleArn');
-    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>('authRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionAuthRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authRequest = registerOutput<AppAuthorizationConnectionAuthRequest?>(
+      'authRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionAuthRequest.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationConnectionTenant>(guardedValue, (value) => AppAuthorizationConnectionTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenants = registerOutput<List<AppAuthorizationConnectionTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppAuthorizationConnectionTenant.fromMap,
+        ),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppAuthorizationConnectionTimeouts.fromMap,
+      ),
+    );
   }
 }

@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Installed data manager for Agriculture solution detail.
-class SolutionResponse {
+class const SolutionResponse({
   /// Application name of the solution.
-  final pulumi.Input<String?>? applicationName;
+  final pulumi.Input<String?>? applicationName,
+
   /// Marketplace publisher Id.
-  final pulumi.Input<String?>? marketPlacePublisherId;
+  final pulumi.Input<String?>? marketPlacePublisherId,
+
   /// Partner Id.
-  final pulumi.Input<String?>? partnerId;
+  final pulumi.Input<String?>? partnerId,
+
   /// Plan Id.
-  final pulumi.Input<String?>? planId;
+  final pulumi.Input<String?>? planId,
+
   /// Saas subscription Id.
-  final pulumi.Input<String?>? saasSubscriptionId;
+  final pulumi.Input<String?>? saasSubscriptionId,
+
   /// Saas subscription name.
-  final pulumi.Input<String?>? saasSubscriptionName;
-
-  /// Creates a new [SolutionResponse].
-  /// [applicationName] Application name of the solution.
-  /// [marketPlacePublisherId] Marketplace publisher Id.
-  /// [partnerId] Partner Id.
-  /// [planId] Plan Id.
-  /// [saasSubscriptionId] Saas subscription Id.
-  /// [saasSubscriptionName] Saas subscription name.
-  const SolutionResponse({
-    this.applicationName,
-    this.marketPlacePublisherId,
-    this.partnerId,
-    this.planId,
-    this.saasSubscriptionId,
-    this.saasSubscriptionName,
-  });
-
+  final pulumi.Input<String?>? saasSubscriptionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': ?applicationName,
@@ -44,14 +33,29 @@ class SolutionResponse {
     };
   }
 
-  factory SolutionResponse.fromMap(Map<String, dynamic> map) {
-    return SolutionResponse(
-      applicationName: (() { final guardedValue = map['applicationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      marketPlacePublisherId: (() { final guardedValue = map['marketPlacePublisherId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerId: (() { final guardedValue = map['partnerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      planId: (() { final guardedValue = map['planId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      saasSubscriptionId: (() { final guardedValue = map['saasSubscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      saasSubscriptionName: (() { final guardedValue = map['saasSubscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeOptionalInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      marketPlacePublisherId: pulumi.decodeOptionalInput(
+        map['marketPlacePublisherId'],
+        pulumi.decodeString,
+      ),
+      partnerId: pulumi.decodeOptionalInput(
+        map['partnerId'],
+        pulumi.decodeString,
+      ),
+      planId: pulumi.decodeOptionalInput(map['planId'], pulumi.decodeString),
+      saasSubscriptionId: pulumi.decodeOptionalInput(
+        map['saasSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      saasSubscriptionName: pulumi.decodeOptionalInput(
+        map['saasSubscriptionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGalleryImage.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_gallery_image_args_doc}
-class GetGalleryImageArgs {
+class const GetGalleryImageArgs({
   /// Name of the gallery image
-  final pulumi.Input<String> galleryImageName;
+  required final pulumi.Input<String> galleryImageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGalleryImageArgs].
-  /// [galleryImageName] Name of the gallery image
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGalleryImageArgs({
-    required this.galleryImageName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'galleryImageName': galleryImageName,
@@ -27,10 +20,16 @@ class GetGalleryImageArgs {
     };
   }
 
-  factory GetGalleryImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetGalleryImageArgs(
-      galleryImageName: pulumi.Input.fromValue(map['galleryImageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      galleryImageName: pulumi.decodeInput(
+        map['galleryImageName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

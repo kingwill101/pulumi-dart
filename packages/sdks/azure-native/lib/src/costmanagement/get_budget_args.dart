@@ -6,9 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBudget.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_budget_args_doc}
-class GetBudgetArgs {
+class const GetBudgetArgs({
   /// Budget Name.
-  final pulumi.Input<String> budgetName;
+  required final pulumi.Input<String> budgetName,
+
   /// The scope associated with budget operations.
   ///
   /// Supported scopes for **CategoryType: Cost**
@@ -38,27 +39,16 @@ class GetBudgetArgs {
   /// MCA (Modern Customer Agreement) Scopes:
   /// - '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billingProfile scope (non-CSP only)
   /// - '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}' for customer scope (CSP only)
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetBudgetArgs].
-  /// [budgetName] Budget Name.
-  /// [scope] The scope associated with budget operations.
-  const GetBudgetArgs({
-    required this.budgetName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'budgetName': budgetName,
-      'scope': scope,
-    };
+    return <String, dynamic>{'budgetName': budgetName, 'scope': scope};
   }
 
-  factory GetBudgetArgs.fromMap(Map<String, dynamic> map) {
-    return GetBudgetArgs(
-      budgetName: pulumi.Input.fromValue(map['budgetName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      budgetName: pulumi.decodeInput(map['budgetName'], pulumi.decodeString),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

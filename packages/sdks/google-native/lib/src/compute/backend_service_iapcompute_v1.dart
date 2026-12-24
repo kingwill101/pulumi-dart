@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity-Aware Proxy
-class BackendServiceIAPComputeV1 {
+class const BackendServiceIAPComputeV1({
   /// Whether the serving infrastructure will authenticate and authorize all incoming requests.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// OAuth2 client ID to use for the authentication flow.
-  final pulumi.Input<String?>? oauth2ClientId;
+  final pulumi.Input<String?>? oauth2ClientId,
+
   /// OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly
-  final pulumi.Input<String?>? oauth2ClientSecret;
-
-  /// Creates a new [BackendServiceIAPComputeV1].
-  /// [enabled] Whether the serving infrastructure will authenticate and authorize all incoming requests.
-  /// [oauth2ClientId] OAuth2 client ID to use for the authentication flow.
-  /// [oauth2ClientSecret] OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly
-  const BackendServiceIAPComputeV1({
-    this.enabled,
-    this.oauth2ClientId,
-    this.oauth2ClientSecret,
-  });
-
+  final pulumi.Input<String?>? oauth2ClientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,17 @@ class BackendServiceIAPComputeV1 {
     };
   }
 
-  factory BackendServiceIAPComputeV1.fromMap(Map<String, dynamic> map) {
-    return BackendServiceIAPComputeV1(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      oauth2ClientId: (() { final guardedValue = map['oauth2ClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oauth2ClientSecret: (() { final guardedValue = map['oauth2ClientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      oauth2ClientId: pulumi.decodeOptionalInput(
+        map['oauth2ClientId'],
+        pulumi.decodeString,
+      ),
+      oauth2ClientSecret: pulumi.decodeOptionalInput(
+        map['oauth2ClientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

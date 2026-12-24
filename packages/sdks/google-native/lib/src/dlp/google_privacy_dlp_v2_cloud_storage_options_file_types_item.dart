@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem implements pulumi.PulumiEnum<String> {
+enum GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   fileTypeUnspecified("FILE_TYPE_UNSPECIFIED"),
   binaryFile("BINARY_FILE"),
   textFile("TEXT_FILE"),
@@ -13,16 +15,22 @@ enum GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem implements pulumi.Pulumi
   powerpoint("POWERPOINT"),
   excel("EXCEL");
 
-  const GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem fromValue(String value) {
-    for (final item in GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem value: $value');
-  }
+  static GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem fromValue(
+    String value,
+  ) => switch (value) {
+    "FILE_TYPE_UNSPECIFIED" => .fileTypeUnspecified,
+    "BINARY_FILE" => .binaryFile,
+    "TEXT_FILE" => .textFile,
+    "IMAGE" => .image,
+    "WORD" => .word,
+    "PDF" => .pdf,
+    "AVRO" => .avro,
+    "CSV" => .csv,
+    "TSV" => .tsv,
+    "POWERPOINT" => .powerpoint,
+    "EXCEL" => .excel,
+    _ => throw ArgumentError(
+      'Unknown GooglePrivacyDlpV2CloudStorageOptionsFileTypesItem value: $value',
+    ),
+  };
 }

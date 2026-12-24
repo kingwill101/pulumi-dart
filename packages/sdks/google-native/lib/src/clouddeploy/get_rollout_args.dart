@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRollout.
 /// {@endtemplate}
 /// {@macro pulumi_clouddeploy_v1_get_rollout_args_doc}
-class GetRolloutArgs {
-  final pulumi.Input<String> deliveryPipelineId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> releaseId;
-  final pulumi.Input<String> rolloutId;
-
-  /// Creates a new [GetRolloutArgs].
-  /// [deliveryPipelineId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [releaseId] Required.
-  /// [rolloutId] Required.
-  const GetRolloutArgs({
-    required this.deliveryPipelineId,
-    required this.location,
-    this.project,
-    required this.releaseId,
-    required this.rolloutId,
-  });
-
+class const GetRolloutArgs({
+  required final pulumi.Input<String> deliveryPipelineId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> releaseId,
+  required final pulumi.Input<String> rolloutId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryPipelineId': deliveryPipelineId,
@@ -37,13 +23,16 @@ class GetRolloutArgs {
     };
   }
 
-  factory GetRolloutArgs.fromMap(Map<String, dynamic> map) {
-    return GetRolloutArgs(
-      deliveryPipelineId: pulumi.Input.fromValue(map['deliveryPipelineId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      releaseId: pulumi.Input.fromValue(map['releaseId'] as String),
-      rolloutId: pulumi.Input.fromValue(map['rolloutId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryPipelineId: pulumi.decodeInput(
+        map['deliveryPipelineId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      releaseId: pulumi.decodeInput(map['releaseId'], pulumi.decodeString),
+      rolloutId: pulumi.decodeInput(map['rolloutId'], pulumi.decodeString),
     );
   }
 }

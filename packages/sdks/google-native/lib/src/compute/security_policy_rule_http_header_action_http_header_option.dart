@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityPolicyRuleHttpHeaderActionHttpHeaderOption {
+class const SecurityPolicyRuleHttpHeaderActionHttpHeaderOption({
   /// The name of the header to set.
-  final pulumi.Input<String?>? headerName;
+  final pulumi.Input<String?>? headerName,
+
   /// The value to set the named header to.
-  final pulumi.Input<String?>? headerValue;
-
-  /// Creates a new [SecurityPolicyRuleHttpHeaderActionHttpHeaderOption].
-  /// [headerName] The name of the header to set.
-  /// [headerValue] The value to set the named header to.
-  const SecurityPolicyRuleHttpHeaderActionHttpHeaderOption({
-    this.headerName,
-    this.headerValue,
-  });
-
+  final pulumi.Input<String?>? headerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': ?headerName,
@@ -23,10 +16,16 @@ class SecurityPolicyRuleHttpHeaderActionHttpHeaderOption {
     };
   }
 
-  factory SecurityPolicyRuleHttpHeaderActionHttpHeaderOption.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyRuleHttpHeaderActionHttpHeaderOption(
-      headerName: (() { final guardedValue = map['headerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerValue: (() { final guardedValue = map['headerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeOptionalInput(
+        map['headerName'],
+        pulumi.decodeString,
+      ),
+      headerValue: pulumi.decodeOptionalInput(
+        map['headerValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

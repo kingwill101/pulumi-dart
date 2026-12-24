@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'signing_key_response.dart';
 import 'sub_resource_response.dart';
 import 'system_data_response.dart';
@@ -176,32 +177,48 @@ import 'zone_args.dart';
 class Zone extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The etag of the zone.
   late final pulumi.Output<String?> etag;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The maximum number of record sets that can be created in this DNS zone.  This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<double> maxNumberOfRecordSets;
+
   /// The maximum number of records per record set that can be created in this DNS zone.  This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<double> maxNumberOfRecordsPerRecordSet;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The name servers for this DNS zone. This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<List<String>> nameServers;
+
   /// The current number of record sets in this DNS zone.  This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<double> numberOfRecordSets;
+
   /// A list of references to virtual networks that register hostnames in this DNS zone. This is a only when ZoneType is Private.
-  late final pulumi.Output<List<SubResourceResponse>?> registrationVirtualNetworks;
+  late final pulumi.Output<List<SubResourceResponse>?>
+  registrationVirtualNetworks;
+
   /// A list of references to virtual networks that resolve records in this DNS zone. This is a only when ZoneType is Private.
-  late final pulumi.Output<List<SubResourceResponse>?> resolutionVirtualNetworks;
+  late final pulumi.Output<List<SubResourceResponse>?>
+  resolutionVirtualNetworks;
+
   /// The list of signing keys.
   late final pulumi.Output<List<SigningKeyResponse>> signingKeys;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The type of this DNS zone (Public or Private).
   late final pulumi.Output<String?> zoneType;
 
@@ -209,29 +226,62 @@ class Zone extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Zone]. {@macro pulumi_dns_zone_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Zone(
-    String name, {
-    ZoneArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:dns:Zone',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Zone(String name, {ZoneArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:dns:Zone',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String?>('etag');
     location = registerOutput<String>('location');
     maxNumberOfRecordSets = registerOutput<double>('maxNumberOfRecordSets');
-    maxNumberOfRecordsPerRecordSet = registerOutput<double>('maxNumberOfRecordsPerRecordSet');
+    maxNumberOfRecordsPerRecordSet = registerOutput<double>(
+      'maxNumberOfRecordsPerRecordSet',
+    );
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberOfRecordSets = registerOutput<double>('numberOfRecordSets');
-    registrationVirtualNetworks = registerOutput<List<SubResourceResponse>?>('registrationVirtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    resolutionVirtualNetworks = registerOutput<List<SubResourceResponse>?>('resolutionVirtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    signingKeys = registerOutput<List<SigningKeyResponse>>('signingKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SigningKeyResponse>(guardedValue, (value) => SigningKeyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    registrationVirtualNetworks = registerOutput<List<SubResourceResponse>?>(
+      'registrationVirtualNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    resolutionVirtualNetworks = registerOutput<List<SubResourceResponse>?>(
+      'resolutionVirtualNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    signingKeys = registerOutput<List<SigningKeyResponse>>(
+      'signingKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SigningKeyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     zoneType = registerOutput<String?>('zoneType');
   }
@@ -249,15 +299,51 @@ class Zone extends pulumi.CustomResource {
     etag = registerOutput<String?>('etag');
     location = registerOutput<String>('location');
     maxNumberOfRecordSets = registerOutput<double>('maxNumberOfRecordSets');
-    maxNumberOfRecordsPerRecordSet = registerOutput<double>('maxNumberOfRecordsPerRecordSet');
-    this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    maxNumberOfRecordsPerRecordSet = registerOutput<double>(
+      'maxNumberOfRecordsPerRecordSet',
+    );
+    name = registerOutput<String>('name');
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberOfRecordSets = registerOutput<double>('numberOfRecordSets');
-    registrationVirtualNetworks = registerOutput<List<SubResourceResponse>?>('registrationVirtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    resolutionVirtualNetworks = registerOutput<List<SubResourceResponse>?>('resolutionVirtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    signingKeys = registerOutput<List<SigningKeyResponse>>('signingKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SigningKeyResponse>(guardedValue, (value) => SigningKeyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    registrationVirtualNetworks = registerOutput<List<SubResourceResponse>?>(
+      'registrationVirtualNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    resolutionVirtualNetworks = registerOutput<List<SubResourceResponse>?>(
+      'resolutionVirtualNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    signingKeys = registerOutput<List<SigningKeyResponse>>(
+      'signingKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SigningKeyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     zoneType = registerOutput<String?>('zoneType');
   }

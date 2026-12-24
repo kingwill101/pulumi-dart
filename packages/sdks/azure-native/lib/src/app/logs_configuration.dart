@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of Open Telemetry logs
-class LogsConfiguration {
+class const LogsConfiguration({
   /// Open telemetry logs destinations
-  final pulumi.Input<List<String>?>? destinations;
-
-  /// Creates a new [LogsConfiguration].
-  /// [destinations] Open telemetry logs destinations
-  const LogsConfiguration({
-    this.destinations,
-  });
-
+  final pulumi.Input<List<String>?>? destinations,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'destinations': ?destinations,
-    };
+    return <String, dynamic>{'destinations': ?destinations};
   }
 
-  factory LogsConfiguration.fromMap(Map<String, dynamic> map) {
-    return LogsConfiguration(
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinations: pulumi.decodeOptionalInput(
+        map['destinations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,42 +2,30 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentRemoteA2aAgentA2aConfigAgentCardSkill {
+class const AgentRemoteA2aAgentA2aConfigAgentCardSkill({
   /// A detailed description of the skill.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Example prompts or scenarios that this skill can handle.
-  final pulumi.Input<List<String>?>? examples;
+  final pulumi.Input<List<String>?>? examples,
+
   /// A unique identifier for the agent's skill.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The set of supported input media types for this skill, overriding the
   /// agent's defaults.
-  final pulumi.Input<List<String>?>? inputModes;
+  final pulumi.Input<List<String>?>? inputModes,
+
   /// A human-readable name for the skill.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The set of supported output media types for this skill, overriding the
   /// agent's defaults.
-  final pulumi.Input<List<String>?>? outputModes;
+  final pulumi.Input<List<String>?>? outputModes,
+
   /// A set of keywords describing the skill's capabilities.
-  final pulumi.Input<List<String>> tags;
-
-  /// Creates a new [AgentRemoteA2aAgentA2aConfigAgentCardSkill].
-  /// [description] A detailed description of the skill.
-  /// [examples] Example prompts or scenarios that this skill can handle.
-  /// [id] A unique identifier for the agent's skill.
-  /// [inputModes] The set of supported input media types for this skill, overriding the
-  /// [name] A human-readable name for the skill.
-  /// [outputModes] The set of supported output media types for this skill, overriding the
-  /// [tags] A set of keywords describing the skill's capabilities.
-  const AgentRemoteA2aAgentA2aConfigAgentCardSkill({
-    required this.description,
-    this.examples,
-    required this.id,
-    this.inputModes,
-    required this.name,
-    this.outputModes,
-    required this.tags,
-  });
-
+  required final pulumi.Input<List<String>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -50,15 +38,27 @@ class AgentRemoteA2aAgentA2aConfigAgentCardSkill {
     };
   }
 
-  factory AgentRemoteA2aAgentA2aConfigAgentCardSkill.fromMap(Map<String, dynamic> map) {
-    return AgentRemoteA2aAgentA2aConfigAgentCardSkill(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      examples: (() { final guardedValue = map['examples']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      inputModes: (() { final guardedValue = map['inputModes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      outputModes: (() { final guardedValue = map['outputModes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: pulumi.Input.fromValue((map['tags'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      examples: pulumi.decodeOptionalInput(
+        map['examples'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      inputModes: pulumi.decodeOptionalInput(
+        map['inputModes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      outputModes: pulumi.decodeOptionalInput(
+        map['outputModes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

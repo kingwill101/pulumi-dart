@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_protection_settings_args.dart';
 import 'data_protection_settings_inline_redaction_configuration.dart';
 import 'data_protection_settings_state.dart';
@@ -782,24 +783,34 @@ import 'data_protection_settings_state.dart';
 class DataProtectionSettings extends pulumi.CustomResource {
   /// Additional encryption context for the data protection settings.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
+
   /// List of web portal ARNs that this data protection settings resource is associated with.
   late final pulumi.Output<List<String>> associatedPortalArns;
+
   /// ARN of the customer managed KMS key.
   late final pulumi.Output<String?> customerManagedKey;
+
   /// ARN of the data protection settings resource.
   late final pulumi.Output<String> dataProtectionSettingsArn;
+
   /// Description of the data protection settings.
   late final pulumi.Output<String?> description;
+
   /// Display name of the data protection settings.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> displayName;
+
   /// Inline redaction configuration of the data protection settings. Detailed below.
-  late final pulumi.Output<DataProtectionSettingsInlineRedactionConfiguration?> inlineRedactionConfiguration;
+  late final pulumi.Output<DataProtectionSettingsInlineRedactionConfiguration?>
+  inlineRedactionConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -812,21 +823,54 @@ class DataProtectionSettings extends pulumi.CustomResource {
     DataProtectionSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/dataProtectionSettings:DataProtectionSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:workspacesweb/dataProtectionSettings:DataProtectionSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    inlineRedactionConfiguration = registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>('inlineRedactionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProtectionSettingsInlineRedactionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inlineRedactionConfiguration =
+        registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>(
+          'inlineRedactionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataProtectionSettingsInlineRedactionConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DataProtectionSettings] resource's state with the given [name] and [id].
@@ -848,21 +892,54 @@ class DataProtectionSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/dataProtectionSettings:DataProtectionSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:workspacesweb/dataProtectionSettings:DataProtectionSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    inlineRedactionConfiguration = registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>('inlineRedactionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProtectionSettingsInlineRedactionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inlineRedactionConfiguration =
+        registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>(
+          'inlineRedactionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataProtectionSettingsInlineRedactionConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataProtectionSettings] resource.
@@ -874,15 +951,48 @@ class DataProtectionSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    inlineRedactionConfiguration = registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>('inlineRedactionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProtectionSettingsInlineRedactionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inlineRedactionConfiguration =
+        registerOutput<DataProtectionSettingsInlineRedactionConfiguration?>(
+          'inlineRedactionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataProtectionSettingsInlineRedactionConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

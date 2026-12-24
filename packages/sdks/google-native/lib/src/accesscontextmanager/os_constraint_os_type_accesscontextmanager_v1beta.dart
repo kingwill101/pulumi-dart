@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The allowed OS type.
-enum OsConstraintOsTypeAccesscontextmanagerV1beta implements pulumi.PulumiEnum<String> {
+enum OsConstraintOsTypeAccesscontextmanagerV1beta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   osUnspecified("OS_UNSPECIFIED"),
   desktopMac("DESKTOP_MAC"),
   desktopWindows("DESKTOP_WINDOWS"),
@@ -10,16 +12,17 @@ enum OsConstraintOsTypeAccesscontextmanagerV1beta implements pulumi.PulumiEnum<S
   android("ANDROID"),
   ios("IOS");
 
-  const OsConstraintOsTypeAccesscontextmanagerV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OsConstraintOsTypeAccesscontextmanagerV1beta fromValue(String value) {
-    for (final item in OsConstraintOsTypeAccesscontextmanagerV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OsConstraintOsTypeAccesscontextmanagerV1beta value: $value');
-  }
+  static OsConstraintOsTypeAccesscontextmanagerV1beta fromValue(String value) =>
+      switch (value) {
+        "OS_UNSPECIFIED" => .osUnspecified,
+        "DESKTOP_MAC" => .desktopMac,
+        "DESKTOP_WINDOWS" => .desktopWindows,
+        "DESKTOP_LINUX" => .desktopLinux,
+        "DESKTOP_CHROME_OS" => .desktopChromeOs,
+        "ANDROID" => .android,
+        "IOS" => .ios,
+        _ => throw ArgumentError(
+          'Unknown OsConstraintOsTypeAccesscontextmanagerV1beta value: $value',
+        ),
+      };
 }

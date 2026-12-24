@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceConnectionAccessKeyResponse {
-  final pulumi.Input<String?>? accessKeyId;
-  final pulumi.Input<String?>? secretAccessKey;
-
-  /// Creates a new [WorkspaceConnectionAccessKeyResponse].
-  /// [accessKeyId] Optional.
-  /// [secretAccessKey] Optional.
-  const WorkspaceConnectionAccessKeyResponse({
-    this.accessKeyId,
-    this.secretAccessKey,
-  });
-
+class const WorkspaceConnectionAccessKeyResponse({
+  final pulumi.Input<String?>? accessKeyId,
+  final pulumi.Input<String?>? secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -21,10 +13,16 @@ class WorkspaceConnectionAccessKeyResponse {
     };
   }
 
-  factory WorkspaceConnectionAccessKeyResponse.fromMap(Map<String, dynamic> map) {
-    return WorkspaceConnectionAccessKeyResponse(
-      accessKeyId: (() { final guardedValue = map['accessKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretAccessKey: (() { final guardedValue = map['secretAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeOptionalInput(
+        map['accessKeyId'],
+        pulumi.decodeString,
+      ),
+      secretAccessKey: pulumi.decodeOptionalInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

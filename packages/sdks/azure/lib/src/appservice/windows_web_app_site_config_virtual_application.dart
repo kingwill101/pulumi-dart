@@ -1,45 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_web_app_site_config_virtual_application_virtual_directory.dart';
 
-class WindowsWebAppSiteConfigVirtualApplication {
+class const WindowsWebAppSiteConfigVirtualApplication({
   /// The physical path for the Virtual Application.
-  final pulumi.Input<String> physicalPath;
+  required final pulumi.Input<String> physicalPath,
+
   /// Should pre-loading be enabled.
-  final pulumi.Input<bool> preload;
+  required final pulumi.Input<bool> preload,
+
   /// One or more `virtualDirectory` blocks as defined below.
-  final pulumi.Input<List<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory>?>? virtualDirectories;
+  final pulumi.Input<
+    List<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory>?
+  >?
+  virtualDirectories,
+
   /// The Virtual Path for the Virtual Application.
-  final pulumi.Input<String> virtualPath;
-
-  /// Creates a new [WindowsWebAppSiteConfigVirtualApplication].
-  /// [physicalPath] The physical path for the Virtual Application.
-  /// [preload] Should pre-loading be enabled.
-  /// [virtualDirectories] One or more `virtualDirectory` blocks as defined below.
-  /// [virtualPath] The Virtual Path for the Virtual Application.
-  const WindowsWebAppSiteConfigVirtualApplication({
-    required this.physicalPath,
-    required this.preload,
-    this.virtualDirectories,
-    required this.virtualPath,
-  });
-
+  required final pulumi.Input<String> virtualPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'physicalPath': physicalPath,
       'preload': preload,
-      'virtualDirectories': ?pulumi.Input.mapOptionalInputValue<List<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory>, List<Map<String, dynamic>>>(virtualDirectories, (value) => pulumi.Input.encodeList<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'virtualDirectories':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory>,
+            List<Map<String, dynamic>>
+          >(
+            virtualDirectories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'virtualPath': virtualPath,
     };
   }
 
-  factory WindowsWebAppSiteConfigVirtualApplication.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSiteConfigVirtualApplication(
-      physicalPath: pulumi.Input.fromValue(map['physicalPath'] as String),
-      preload: pulumi.Input.fromValue(map['preload'] as bool),
-      virtualDirectories: (() { final guardedValue = map['virtualDirectories']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory>(guardedValue, (value) => WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      virtualPath: pulumi.Input.fromValue(map['virtualPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      physicalPath: pulumi.decodeInput(
+        map['physicalPath'],
+        pulumi.decodeString,
+      ),
+      preload: pulumi.decodeInput(map['preload'], pulumi.decodeBool),
+      virtualDirectories: pulumi.decodeOptionalInput(
+        map['virtualDirectories'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory.fromMap,
+        ),
+      ),
+      virtualPath: pulumi.decodeInput(map['virtualPath'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_product_args.dart';
 import 'get_product_result.dart';
 import 'get_product_set_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vision/v1:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vision/v1:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Gets information associated with a ProductSet. Possible errors: * Returns NOT_FOUND if the ProductSet does not exist.
@@ -53,11 +56,13 @@ pulumi.Output<GetProductSetResult> getProductSetOutput(
   GetProductSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vision/v1:getProductSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vision/v1:getProductSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductSetResult.fromMap);
 }
 
 /// Gets information associated with a ReferenceImage. Possible errors: * Returns NOT_FOUND if the specified image does not exist.
@@ -80,9 +85,11 @@ pulumi.Output<GetReferenceImageResult> getReferenceImageOutput(
   GetReferenceImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vision/v1:getReferenceImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReferenceImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vision/v1:getReferenceImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReferenceImageResult.fromMap);
 }

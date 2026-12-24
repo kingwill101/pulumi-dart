@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2PolicyMultiAz {
+class const V2PolicyMultiAz({
   /// Multi-AZ disaster recovery approach. Valid values: `ACTIVE_ACTIVE`, `HOT_STANDBY`, `WARM_STANDBY`, `PILOT_LIGHT`, `BACKUP_AND_RESTORE`.
-  final pulumi.Input<String> disasterRecoveryApproach;
+  required final pulumi.Input<String> disasterRecoveryApproach,
+
   /// Recovery point objective in minutes.
-  final pulumi.Input<int?>? rpoInMinutes;
+  final pulumi.Input<int?>? rpoInMinutes,
+
   /// Recovery time objective in minutes.
-  final pulumi.Input<int?>? rtoInMinutes;
-
-  /// Creates a new [V2PolicyMultiAz].
-  /// [disasterRecoveryApproach] Multi-AZ disaster recovery approach. Valid values: `ACTIVE_ACTIVE`, `HOT_STANDBY`, `WARM_STANDBY`, `PILOT_LIGHT`, `BACKUP_AND_RESTORE`.
-  /// [rpoInMinutes] Recovery point objective in minutes.
-  /// [rtoInMinutes] Recovery time objective in minutes.
-  const V2PolicyMultiAz({
-    required this.disasterRecoveryApproach,
-    this.rpoInMinutes,
-    this.rtoInMinutes,
-  });
-
+  final pulumi.Input<int?>? rtoInMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disasterRecoveryApproach': disasterRecoveryApproach,
@@ -28,11 +20,20 @@ class V2PolicyMultiAz {
     };
   }
 
-  factory V2PolicyMultiAz.fromMap(Map<String, dynamic> map) {
-    return V2PolicyMultiAz(
-      disasterRecoveryApproach: pulumi.Input.fromValue(map['disasterRecoveryApproach'] as String),
-      rpoInMinutes: (() { final guardedValue = map['rpoInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      rtoInMinutes: (() { final guardedValue = map['rtoInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disasterRecoveryApproach: pulumi.decodeInput(
+        map['disasterRecoveryApproach'],
+        pulumi.decodeString,
+      ),
+      rpoInMinutes: pulumi.decodeOptionalInput(
+        map['rpoInMinutes'],
+        pulumi.decodeInt,
+      ),
+      rtoInMinutes: pulumi.decodeOptionalInput(
+        map['rtoInMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

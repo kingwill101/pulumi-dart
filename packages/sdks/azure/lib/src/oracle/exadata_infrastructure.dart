@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'exadata_infrastructure_args.dart';
 import 'exadata_infrastructure_maintenance_window.dart';
 import 'exadata_infrastructure_state.dart';
@@ -238,28 +239,41 @@ import 'exadata_infrastructure_state.dart';
 class ExadataInfrastructure extends pulumi.CustomResource {
   /// The number of compute servers for the Cloud Exadata Infrastructure. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<int> computeCount;
+
   /// The email address used by Oracle to send notifications regarding databases and infrastructure. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<List<String>> customerContacts;
+
   /// The database server model type of the cloud Exadata infrastructure resource. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> databaseServerType;
+
   /// The user-friendly name for the Cloud Exadata Infrastructure resource. The name does not need to be unique. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> displayName;
+
   /// The Azure Region where the Cloud Exadata Infrastructure should exist. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> location;
+
   /// One or more `maintenanceWindow` blocks as defined below. Changing this forces a new Cloud Exadata Infrastructure to be created.
-  late final pulumi.Output<List<ExadataInfrastructureMaintenanceWindow>> maintenanceWindows;
+  late final pulumi.Output<List<ExadataInfrastructureMaintenanceWindow>>
+  maintenanceWindows;
+
   /// The name which should be used for this Cloud Exadata Infrastructure. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the ODB@A Infrastructure should exist. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The shape of the ODB@A infrastructure resource. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> shape;
+
   /// The number of storage servers for the Cloud Exadata Infrastructure. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<int> storageCount;
+
   /// The storage server model type of the cloud Exadata infrastructure resource. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<String> storageServerType;
+
   /// A mapping of tags which should be assigned to the Cloud Exadata Infrastructure.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Cloud Exadata Infrastructure zones. Changing this forces a new Cloud Exadata Infrastructure to be created.
   late final pulumi.Output<List<String>> zones;
 
@@ -272,24 +286,52 @@ class ExadataInfrastructure extends pulumi.CustomResource {
     ExadataInfrastructureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:oracle/exadataInfrastructure:ExadataInfrastructure',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:oracle/exadataInfrastructure:ExadataInfrastructure',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     computeCount = registerOutput<int>('computeCount');
-    customerContacts = registerOutput<List<String>>('customerContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customerContacts = registerOutput<List<String>>(
+      'customerContacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     databaseServerType = registerOutput<String>('databaseServerType');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    maintenanceWindows = registerOutput<List<ExadataInfrastructureMaintenanceWindow>>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadataInfrastructureMaintenanceWindow>(guardedValue, (value) => ExadataInfrastructureMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenanceWindows =
+        registerOutput<List<ExadataInfrastructureMaintenanceWindow>>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExadataInfrastructureMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shape = registerOutput<String>('shape');
     storageCount = registerOutput<int>('storageCount');
     storageServerType = registerOutput<String>('storageServerType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ExadataInfrastructure] resource's state with the given [name] and [id].
@@ -311,24 +353,52 @@ class ExadataInfrastructure extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:oracle/exadataInfrastructure:ExadataInfrastructure',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:oracle/exadataInfrastructure:ExadataInfrastructure',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     computeCount = registerOutput<int>('computeCount');
-    customerContacts = registerOutput<List<String>>('customerContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customerContacts = registerOutput<List<String>>(
+      'customerContacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     databaseServerType = registerOutput<String>('databaseServerType');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    maintenanceWindows = registerOutput<List<ExadataInfrastructureMaintenanceWindow>>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadataInfrastructureMaintenanceWindow>(guardedValue, (value) => ExadataInfrastructureMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenanceWindows =
+        registerOutput<List<ExadataInfrastructureMaintenanceWindow>>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExadataInfrastructureMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shape = registerOutput<String>('shape');
     storageCount = registerOutput<int>('storageCount');
     storageServerType = registerOutput<String>('storageServerType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ExadataInfrastructure] resource.
@@ -341,17 +411,45 @@ class ExadataInfrastructure extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     computeCount = registerOutput<int>('computeCount');
-    customerContacts = registerOutput<List<String>>('customerContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customerContacts = registerOutput<List<String>>(
+      'customerContacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     databaseServerType = registerOutput<String>('databaseServerType');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    maintenanceWindows = registerOutput<List<ExadataInfrastructureMaintenanceWindow>>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadataInfrastructureMaintenanceWindow>(guardedValue, (value) => ExadataInfrastructureMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    maintenanceWindows =
+        registerOutput<List<ExadataInfrastructureMaintenanceWindow>>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExadataInfrastructureMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shape = registerOutput<String>('shape');
     storageCount = registerOutput<int>('storageCount');
     storageServerType = registerOutput<String>('storageServerType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

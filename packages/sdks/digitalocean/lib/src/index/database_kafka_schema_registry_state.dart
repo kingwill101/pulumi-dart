@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DatabaseKafkaSchemaRegistry resources.
-class DatabaseKafkaSchemaRegistryState {
+class const DatabaseKafkaSchemaRegistryState({
   /// The ID of the target Kafka cluster.
-  final pulumi.Input<String?>? clusterId;
+  final pulumi.Input<String?>? clusterId,
+
   /// The schema definition as a string.
-  final pulumi.Input<String?>? schema;
+  final pulumi.Input<String?>? schema,
+
   /// The schema type. Available values are: avro, json, or protobuf.
-  final pulumi.Input<String?>? schemaType;
+  final pulumi.Input<String?>? schemaType,
+
   /// The name of the schema subject.
-  final pulumi.Input<String?>? subjectName;
-
-  /// Creates a new [DatabaseKafkaSchemaRegistryState].
-  /// [clusterId] The ID of the target Kafka cluster.
-  /// [schema] The schema definition as a string.
-  /// [schemaType] The schema type. Available values are: avro, json, or protobuf.
-  /// [subjectName] The name of the schema subject.
-  const DatabaseKafkaSchemaRegistryState({
-    this.clusterId,
-    this.schema,
-    this.schemaType,
-    this.subjectName,
-  });
-
+  final pulumi.Input<String?>? subjectName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': ?clusterId,
@@ -34,12 +25,21 @@ class DatabaseKafkaSchemaRegistryState {
     };
   }
 
-  factory DatabaseKafkaSchemaRegistryState.fromMap(Map<String, dynamic> map) {
-    return DatabaseKafkaSchemaRegistryState(
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaType: (() { final guardedValue = map['schemaType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subjectName: (() { final guardedValue = map['subjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeOptionalInput(
+        map['clusterId'],
+        pulumi.decodeString,
+      ),
+      schema: pulumi.decodeOptionalInput(map['schema'], pulumi.decodeString),
+      schemaType: pulumi.decodeOptionalInput(
+        map['schemaType'],
+        pulumi.decodeString,
+      ),
+      subjectName: pulumi.decodeOptionalInput(
+        map['subjectName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

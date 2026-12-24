@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_network_get_network_args_doc}
-class GetNetworkArgs {
+class const GetNetworkArgs({
   /// The name of the Docker network.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetNetworkArgs].
-  /// [name] The name of the Docker network.
-  const GetNetworkArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Plugin certificates information for Service Mesh.
-class IstioPluginCertificateAuthority {
+class const IstioPluginCertificateAuthority({
   /// Certificate chain object name in Azure Key Vault.
-  final pulumi.Input<String?>? certChainObjectName;
+  final pulumi.Input<String?>? certChainObjectName,
+
   /// Intermediate certificate object name in Azure Key Vault.
-  final pulumi.Input<String?>? certObjectName;
+  final pulumi.Input<String?>? certObjectName,
+
   /// Intermediate certificate private key object name in Azure Key Vault.
-  final pulumi.Input<String?>? keyObjectName;
+  final pulumi.Input<String?>? keyObjectName,
+
   /// The resource ID of the Key Vault.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// Root certificate object name in Azure Key Vault.
-  final pulumi.Input<String?>? rootCertObjectName;
-
-  /// Creates a new [IstioPluginCertificateAuthority].
-  /// [certChainObjectName] Certificate chain object name in Azure Key Vault.
-  /// [certObjectName] Intermediate certificate object name in Azure Key Vault.
-  /// [keyObjectName] Intermediate certificate private key object name in Azure Key Vault.
-  /// [keyVaultId] The resource ID of the Key Vault.
-  /// [rootCertObjectName] Root certificate object name in Azure Key Vault.
-  const IstioPluginCertificateAuthority({
-    this.certChainObjectName,
-    this.certObjectName,
-    this.keyObjectName,
-    this.keyVaultId,
-    this.rootCertObjectName,
-  });
-
+  final pulumi.Input<String?>? rootCertObjectName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certChainObjectName': ?certChainObjectName,
@@ -39,13 +29,28 @@ class IstioPluginCertificateAuthority {
     };
   }
 
-  factory IstioPluginCertificateAuthority.fromMap(Map<String, dynamic> map) {
-    return IstioPluginCertificateAuthority(
-      certChainObjectName: (() { final guardedValue = map['certChainObjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certObjectName: (() { final guardedValue = map['certObjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyObjectName: (() { final guardedValue = map['keyObjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rootCertObjectName: (() { final guardedValue = map['rootCertObjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certChainObjectName: pulumi.decodeOptionalInput(
+        map['certChainObjectName'],
+        pulumi.decodeString,
+      ),
+      certObjectName: pulumi.decodeOptionalInput(
+        map['certObjectName'],
+        pulumi.decodeString,
+      ),
+      keyObjectName: pulumi.decodeOptionalInput(
+        map['keyObjectName'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      rootCertObjectName: pulumi.decodeOptionalInput(
+        map['rootCertObjectName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

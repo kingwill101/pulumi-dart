@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeGroupScalingConfig {
+class const NodeGroupScalingConfig({
   /// Desired number of worker nodes.
-  final pulumi.Input<int> desiredSize;
+  required final pulumi.Input<int> desiredSize,
+
   /// Maximum number of worker nodes.
-  final pulumi.Input<int> maxSize;
+  required final pulumi.Input<int> maxSize,
+
   /// Minimum number of worker nodes.
-  final pulumi.Input<int> minSize;
-
-  /// Creates a new [NodeGroupScalingConfig].
-  /// [desiredSize] Desired number of worker nodes.
-  /// [maxSize] Maximum number of worker nodes.
-  /// [minSize] Minimum number of worker nodes.
-  const NodeGroupScalingConfig({
-    required this.desiredSize,
-    required this.maxSize,
-    required this.minSize,
-  });
-
+  required final pulumi.Input<int> minSize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'desiredSize': desiredSize,
@@ -28,11 +20,11 @@ class NodeGroupScalingConfig {
     };
   }
 
-  factory NodeGroupScalingConfig.fromMap(Map<String, dynamic> map) {
-    return NodeGroupScalingConfig(
-      desiredSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['desiredSize'])),
-      maxSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxSize'])),
-      minSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minSize'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      desiredSize: pulumi.decodeInput(map['desiredSize'], pulumi.decodeInt),
+      maxSize: pulumi.decodeInput(map['maxSize'], pulumi.decodeInt),
+      minSize: pulumi.decodeInput(map['minSize'], pulumi.decodeInt),
     );
   }
 }

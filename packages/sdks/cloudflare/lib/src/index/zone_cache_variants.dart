@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_cache_variants_args.dart';
 import 'zone_cache_variants_state.dart';
 import 'zone_cache_variants_value.dart';
@@ -404,10 +405,13 @@ import 'zone_cache_variants_value.dart';
 class ZoneCacheVariants extends pulumi.CustomResource {
   /// Whether the setting is editable.
   late final pulumi.Output<bool> editable;
+
   /// Last time this setting was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Value of the zone setting.
   late final pulumi.Output<ZoneCacheVariantsValue> value;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -420,14 +424,18 @@ class ZoneCacheVariants extends pulumi.CustomResource {
     ZoneCacheVariantsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneCacheVariants:ZoneCacheVariants',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zoneCacheVariants:ZoneCacheVariants',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<ZoneCacheVariantsValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneCacheVariantsValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ZoneCacheVariantsValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneCacheVariantsValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -450,14 +458,18 @@ class ZoneCacheVariants extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneCacheVariants:ZoneCacheVariants',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zoneCacheVariants:ZoneCacheVariants',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<ZoneCacheVariantsValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneCacheVariantsValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ZoneCacheVariantsValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneCacheVariantsValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -472,7 +484,11 @@ class ZoneCacheVariants extends pulumi.CustomResource {
       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<ZoneCacheVariantsValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneCacheVariantsValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ZoneCacheVariantsValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneCacheVariantsValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cache_policy_args.dart';
 import 'get_cache_policy_result.dart';
 import 'get_connection_group_args.dart';
@@ -280,11 +281,13 @@ pulumi.Output<GetCachePolicyResult> getCachePolicyOutput(
   GetCachePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getCachePolicy:getCachePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCachePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getCachePolicy:getCachePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCachePolicyResult.fromMap);
 }
 
 /// Use this data source to retrieve information about a CloudFront connection group.
@@ -409,11 +412,13 @@ pulumi.Output<GetConnectionGroupResult> getConnectionGroupOutput(
   GetConnectionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getConnectionGroup:getConnectionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getConnectionGroup:getConnectionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionGroupResult.fromMap);
 }
 
 /// Use this data source to retrieve information about a CloudFront distribution.
@@ -538,11 +543,13 @@ pulumi.Output<GetDistributionResult> getDistributionOutput(
   GetDistributionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getDistribution:getDistribution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDistributionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getDistribution:getDistribution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDistributionResult.fromMap);
 }
 
 /// Use this data source to retrieve information about a CloudFront distribution tenant.
@@ -667,11 +674,13 @@ pulumi.Output<GetDistributionTenantResult> getDistributionTenantOutput(
   GetDistributionTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getDistributionTenant:getDistributionTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDistributionTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getDistributionTenant:getDistributionTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDistributionTenantResult.fromMap);
 }
 
 /// Provides information about a CloudFront Function.
@@ -821,11 +830,13 @@ pulumi.Output<GetFunctionResult> getFunctionOutput(
   GetFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getFunction:getFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getFunction:getFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionResult.fromMap);
 }
 
 /// The CloudFront Log Delivery Canonical User ID data source allows access to the [canonical user ID](http://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html) of the AWS `awslogsdelivery` account for CloudFront bucket logging.
@@ -1186,15 +1197,18 @@ Future<GetLogDeliveryCanonicalUserIdResult> getLogDeliveryCanonicalUserId(
   return GetLogDeliveryCanonicalUserIdResult.fromMap(result);
 }
 
-pulumi.Output<GetLogDeliveryCanonicalUserIdResult> getLogDeliveryCanonicalUserIdOutput(
+pulumi.Output<GetLogDeliveryCanonicalUserIdResult>
+getLogDeliveryCanonicalUserIdOutput(
   GetLogDeliveryCanonicalUserIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getLogDeliveryCanonicalUserId:getLogDeliveryCanonicalUserId',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogDeliveryCanonicalUserIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getLogDeliveryCanonicalUserId:getLogDeliveryCanonicalUserId',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogDeliveryCanonicalUserIdResult.fromMap);
 }
 
 /// Use this data source to retrieve information for an Amazon CloudFront origin access control config.
@@ -1321,11 +1335,13 @@ pulumi.Output<GetOriginAccessControlResult> getOriginAccessControlOutput(
   GetOriginAccessControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getOriginAccessControl:getOriginAccessControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginAccessControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getOriginAccessControl:getOriginAccessControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginAccessControlResult.fromMap);
 }
 
 /// Use this data source to get ARNs, IDs and S3 canonical user IDs of Amazon CloudFront origin access identities.
@@ -1564,11 +1580,13 @@ pulumi.Output<GetOriginAccessIdentitiesResult> getOriginAccessIdentitiesOutput(
   GetOriginAccessIdentitiesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getOriginAccessIdentities:getOriginAccessIdentities',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginAccessIdentitiesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getOriginAccessIdentities:getOriginAccessIdentities',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginAccessIdentitiesResult.fromMap);
 }
 
 /// Use this data source to retrieve information for an Amazon CloudFront origin access identity.
@@ -1695,11 +1713,13 @@ pulumi.Output<GetOriginAccessIdentityResult> getOriginAccessIdentityOutput(
   GetOriginAccessIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getOriginAccessIdentity:getOriginAccessIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginAccessIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getOriginAccessIdentity:getOriginAccessIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginAccessIdentityResult.fromMap);
 }
 
 /// ## Example Usage
@@ -1929,11 +1949,13 @@ pulumi.Output<GetOriginRequestPolicyResult> getOriginRequestPolicyOutput(
   GetOriginRequestPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getOriginRequestPolicy:getOriginRequestPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginRequestPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getOriginRequestPolicy:getOriginRequestPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginRequestPolicyResult.fromMap);
 }
 
 /// Provides a CloudFront real-time log configuration resource.
@@ -2058,11 +2080,13 @@ pulumi.Output<GetRealtimeLogConfigResult> getRealtimeLogConfigOutput(
   GetRealtimeLogConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getRealtimeLogConfig:getRealtimeLogConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRealtimeLogConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getRealtimeLogConfig:getRealtimeLogConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRealtimeLogConfigResult.fromMap);
 }
 
 /// Use this data source to retrieve information about a CloudFront cache policy.
@@ -2294,9 +2318,11 @@ pulumi.Output<GetResponseHeadersPolicyResult> getResponseHeadersPolicyOutput(
   GetResponseHeadersPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudfront/getResponseHeadersPolicy:getResponseHeadersPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResponseHeadersPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudfront/getResponseHeadersPolicy:getResponseHeadersPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResponseHeadersPolicyResult.fromMap);
 }

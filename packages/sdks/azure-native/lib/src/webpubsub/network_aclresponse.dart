@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network ACL
-class NetworkACLResponse {
+class const NetworkACLResponse({
   /// Allowed request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI.
-  final pulumi.Input<List<String>?>? allow;
+  final pulumi.Input<List<String>?>? allow,
+
   /// Denied request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI.
-  final pulumi.Input<List<String>?>? deny;
-
-  /// Creates a new [NetworkACLResponse].
-  /// [allow] Allowed request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI.
-  /// [deny] Denied request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI.
-  const NetworkACLResponse({
-    this.allow,
-    this.deny,
-  });
-
+  final pulumi.Input<List<String>?>? deny,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allow': ?allow,
-      'deny': ?deny,
-    };
+    return <String, dynamic>{'allow': ?allow, 'deny': ?deny};
   }
 
-  factory NetworkACLResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkACLResponse(
-      allow: (() { final guardedValue = map['allow']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      deny: (() { final guardedValue = map['deny']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allow: pulumi.decodeOptionalInput(
+        map['allow'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      deny: pulumi.decodeOptionalInput(
+        map['deny'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

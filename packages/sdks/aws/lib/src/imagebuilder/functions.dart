@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_component_args.dart';
 import 'get_component_result.dart';
 import 'get_components_args.dart';
@@ -148,11 +149,13 @@ pulumi.Output<GetComponentResult> getComponentOutput(
   GetComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getComponent:getComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getComponent:getComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComponentResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Components matching the specified criteria.
@@ -317,11 +320,13 @@ pulumi.Output<GetComponentsResult> getComponentsOutput(
   GetComponentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getComponents:getComponents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComponentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getComponents:getComponents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComponentsResult.fromMap);
 }
 
 /// Provides details about an Image builder Container Recipe.
@@ -446,11 +451,13 @@ pulumi.Output<GetContainerRecipeResult> getContainerRecipeOutput(
   GetContainerRecipeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getContainerRecipe:getContainerRecipe',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerRecipeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getContainerRecipe:getContainerRecipe',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerRecipeResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Container Recipes matching the specified criteria.
@@ -615,11 +622,13 @@ pulumi.Output<GetContainerRecipesResult> getContainerRecipesOutput(
   GetContainerRecipesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getContainerRecipes:getContainerRecipes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerRecipesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getContainerRecipes:getContainerRecipes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerRecipesResult.fromMap);
 }
 
 /// Provides details about an Image Builder Distribution Configuration.
@@ -740,15 +749,18 @@ Future<GetDistributionConfigurationResult> getDistributionConfiguration(
   return GetDistributionConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetDistributionConfigurationResult> getDistributionConfigurationOutput(
+pulumi.Output<GetDistributionConfigurationResult>
+getDistributionConfigurationOutput(
   GetDistributionConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getDistributionConfiguration:getDistributionConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDistributionConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getDistributionConfiguration:getDistributionConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDistributionConfigurationResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Distribution Configurations matching the specified criteria.
@@ -902,15 +914,18 @@ Future<GetDistributionConfigurationsResult> getDistributionConfigurations(
   return GetDistributionConfigurationsResult.fromMap(result);
 }
 
-pulumi.Output<GetDistributionConfigurationsResult> getDistributionConfigurationsOutput(
+pulumi.Output<GetDistributionConfigurationsResult>
+getDistributionConfigurationsOutput(
   GetDistributionConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getDistributionConfigurations:getDistributionConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDistributionConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getDistributionConfigurations:getDistributionConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDistributionConfigurationsResult.fromMap);
 }
 
 /// Provides details about an Image Builder Image.
@@ -1037,11 +1052,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Provides details about an Image Builder Image Pipeline.
@@ -1166,11 +1183,13 @@ pulumi.Output<GetImagePipelineResult> getImagePipelineOutput(
   GetImagePipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getImagePipeline:getImagePipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagePipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getImagePipeline:getImagePipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagePipelineResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Image Pipelines matching the specified criteria.
@@ -1328,11 +1347,13 @@ pulumi.Output<GetImagePipelinesResult> getImagePipelinesOutput(
   GetImagePipelinesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getImagePipelines:getImagePipelines',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagePipelinesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getImagePipelines:getImagePipelines',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagePipelinesResult.fromMap);
 }
 
 /// Provides details about an Image Builder Image Recipe.
@@ -1457,11 +1478,13 @@ pulumi.Output<GetImageRecipeResult> getImageRecipeOutput(
   GetImageRecipeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getImageRecipe:getImageRecipe',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageRecipeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getImageRecipe:getImageRecipe',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageRecipeResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Image Recipes matching the specified criteria.
@@ -1626,11 +1649,13 @@ pulumi.Output<GetImageRecipesResult> getImageRecipesOutput(
   GetImageRecipesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getImageRecipes:getImageRecipes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageRecipesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getImageRecipes:getImageRecipes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageRecipesResult.fromMap);
 }
 
 /// Provides details about an Image Builder Infrastructure Configuration.
@@ -1751,15 +1776,18 @@ Future<GetInfrastructureConfigurationResult> getInfrastructureConfiguration(
   return GetInfrastructureConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetInfrastructureConfigurationResult> getInfrastructureConfigurationOutput(
+pulumi.Output<GetInfrastructureConfigurationResult>
+getInfrastructureConfigurationOutput(
   GetInfrastructureConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getInfrastructureConfiguration:getInfrastructureConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInfrastructureConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getInfrastructureConfiguration:getInfrastructureConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInfrastructureConfigurationResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Image Builder Infrastructure Configurations matching the specified criteria.
@@ -1913,13 +1941,16 @@ Future<GetInfrastructureConfigurationsResult> getInfrastructureConfigurations(
   return GetInfrastructureConfigurationsResult.fromMap(result);
 }
 
-pulumi.Output<GetInfrastructureConfigurationsResult> getInfrastructureConfigurationsOutput(
+pulumi.Output<GetInfrastructureConfigurationsResult>
+getInfrastructureConfigurationsOutput(
   GetInfrastructureConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:imagebuilder/getInfrastructureConfigurations:getInfrastructureConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInfrastructureConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:imagebuilder/getInfrastructureConfigurations:getInfrastructureConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInfrastructureConfigurationsResult.fromMap);
 }

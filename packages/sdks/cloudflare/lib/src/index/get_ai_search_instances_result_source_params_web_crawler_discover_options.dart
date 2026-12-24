@@ -2,32 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions {
-  final pulumi.Input<double> depth;
-  final pulumi.Input<bool> includeExternalLinks;
-  final pulumi.Input<bool> includeSubdomains;
+class const GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions({
+  required final pulumi.Input<double> depth,
+  required final pulumi.Input<bool> includeExternalLinks,
+  required final pulumi.Input<bool> includeSubdomains,
+
   /// Maximum number of pages to crawl. New values have a maximum of 100000; instances configured before that cap may report a higher stored value, which the crawler clamps at run time.
-  final pulumi.Input<double> limit;
-  final pulumi.Input<double> maxAge;
+  required final pulumi.Input<double> limit,
+  required final pulumi.Input<double> maxAge,
+
   /// Available values: "all", "sitemaps", "links".
-  final pulumi.Input<String> source;
-
-  /// Creates a new [GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions].
-  /// [depth] Required.
-  /// [includeExternalLinks] Required.
-  /// [includeSubdomains] Required.
-  /// [limit] Maximum number of pages to crawl. New values have a maximum of 100000; instances configured before that cap may report a higher stored value, which the crawler clamps at run time.
-  /// [maxAge] Required.
-  /// [source] Available values: "all", "sitemaps", "links".
-  const GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions({
-    required this.depth,
-    required this.includeExternalLinks,
-    required this.includeSubdomains,
-    required this.limit,
-    required this.maxAge,
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'depth': depth,
@@ -39,14 +25,20 @@ class GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions {
     };
   }
 
-  factory GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions(
-      depth: pulumi.Input.fromValue((map['depth'] as num).toDouble()),
-      includeExternalLinks: pulumi.Input.fromValue(map['includeExternalLinks'] as bool),
-      includeSubdomains: pulumi.Input.fromValue(map['includeSubdomains'] as bool),
-      limit: pulumi.Input.fromValue((map['limit'] as num).toDouble()),
-      maxAge: pulumi.Input.fromValue((map['maxAge'] as num).toDouble()),
-      source: pulumi.Input.fromValue(map['source'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      depth: pulumi.decodeInput(map['depth'], pulumi.decodeNumber),
+      includeExternalLinks: pulumi.decodeInput(
+        map['includeExternalLinks'],
+        pulumi.decodeBool,
+      ),
+      includeSubdomains: pulumi.decodeInput(
+        map['includeSubdomains'],
+        pulumi.decodeBool,
+      ),
+      limit: pulumi.decodeInput(map['limit'], pulumi.decodeNumber),
+      maxAge: pulumi.decodeInput(map['maxAge'], pulumi.decodeNumber),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
     );
   }
 }

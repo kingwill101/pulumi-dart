@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPipelineRun.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_pipeline_run_args_doc}
-class GetPipelineRunArgs {
+class const GetPipelineRunArgs({
   /// The name of the pipeline run.
-  final pulumi.Input<String> pipelineRunName;
+  required final pulumi.Input<String> pipelineRunName,
+
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPipelineRunArgs].
-  /// [pipelineRunName] The name of the pipeline run.
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPipelineRunArgs({
-    required this.pipelineRunName,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pipelineRunName': pipelineRunName,
@@ -32,11 +24,20 @@ class GetPipelineRunArgs {
     };
   }
 
-  factory GetPipelineRunArgs.fromMap(Map<String, dynamic> map) {
-    return GetPipelineRunArgs(
-      pipelineRunName: pulumi.Input.fromValue(map['pipelineRunName'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipelineRunName: pulumi.decodeInput(
+        map['pipelineRunName'],
+        pulumi.decodeString,
+      ),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

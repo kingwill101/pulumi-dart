@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LinkAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_link_association_link_association_args_doc}
-class LinkAssociationArgs {
+class const LinkAssociationArgs({
   /// ID of the device.
-  final pulumi.Input<String> deviceId;
+  required final pulumi.Input<String> deviceId,
+
   /// ID of the global network.
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// ID of the link.
-  final pulumi.Input<String> linkId;
-
-  /// Creates a new [LinkAssociationArgs].
-  /// [deviceId] ID of the device.
-  /// [globalNetworkId] ID of the global network.
-  /// [linkId] ID of the link.
-  const LinkAssociationArgs({
-    required this.deviceId,
-    required this.globalNetworkId,
-    required this.linkId,
-  });
-
+  required final pulumi.Input<String> linkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceId': deviceId,
@@ -32,11 +24,14 @@ class LinkAssociationArgs {
     };
   }
 
-  factory LinkAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return LinkAssociationArgs(
-      deviceId: pulumi.Input.fromValue(map['deviceId'] as String),
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      linkId: pulumi.Input.fromValue(map['linkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceId: pulumi.decodeInput(map['deviceId'], pulumi.decodeString),
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      linkId: pulumi.decodeInput(map['linkId'], pulumi.decodeString),
     );
   }
 }

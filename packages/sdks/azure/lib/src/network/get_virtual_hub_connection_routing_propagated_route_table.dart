@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualHubConnectionRoutingPropagatedRouteTable {
+class const GetVirtualHubConnectionRoutingPropagatedRouteTable({
   /// The list of labels assigned to this route table.
-  final pulumi.Input<List<String>> labels;
+  required final pulumi.Input<List<String>> labels,
+
   /// A list of Route Table IDs associated with this Virtual Hub Connection.
-  final pulumi.Input<List<String>> routeTableIds;
-
-  /// Creates a new [GetVirtualHubConnectionRoutingPropagatedRouteTable].
-  /// [labels] The list of labels assigned to this route table.
-  /// [routeTableIds] A list of Route Table IDs associated with this Virtual Hub Connection.
-  const GetVirtualHubConnectionRoutingPropagatedRouteTable({
-    required this.labels,
-    required this.routeTableIds,
-  });
-
+  required final pulumi.Input<List<String>> routeTableIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labels': labels,
-      'routeTableIds': routeTableIds,
-    };
+    return <String, dynamic>{'labels': labels, 'routeTableIds': routeTableIds};
   }
 
-  factory GetVirtualHubConnectionRoutingPropagatedRouteTable.fromMap(Map<String, dynamic> map) {
-    return GetVirtualHubConnectionRoutingPropagatedRouteTable(
-      labels: pulumi.Input.fromValue((map['labels'] as List).cast<String>()),
-      routeTableIds: pulumi.Input.fromValue((map['routeTableIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      routeTableIds: pulumi.decodeInput(
+        map['routeTableIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

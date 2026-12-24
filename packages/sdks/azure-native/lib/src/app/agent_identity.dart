@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Agent identity configuration
-class AgentIdentity {
+class const AgentIdentity({
   /// Initial sponsor group ID (required for agent identity)
-  final pulumi.Input<String> initialSponsorGroupId;
-
-  /// Creates a new [AgentIdentity].
-  /// [initialSponsorGroupId] Initial sponsor group ID (required for agent identity)
-  const AgentIdentity({
-    required this.initialSponsorGroupId,
-  });
-
+  required final pulumi.Input<String> initialSponsorGroupId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'initialSponsorGroupId': initialSponsorGroupId,
-    };
+    return <String, dynamic>{'initialSponsorGroupId': initialSponsorGroupId};
   }
 
-  factory AgentIdentity.fromMap(Map<String, dynamic> map) {
-    return AgentIdentity(
-      initialSponsorGroupId: pulumi.Input.fromValue(map['initialSponsorGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      initialSponsorGroupId: pulumi.decodeInput(
+        map['initialSponsorGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

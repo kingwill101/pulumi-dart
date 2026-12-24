@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registration_assignment_args.dart';
 import 'registration_assignment_properties_response.dart';
 import 'system_data_response.dart';
@@ -169,12 +170,16 @@ import 'system_data_response.dart';
 class RegistrationAssignment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the registration assignment.
   late final pulumi.Output<String> name;
+
   /// The properties of a registration assignment.
   late final pulumi.Output<RegistrationAssignmentPropertiesResponse> properties;
+
   /// The metadata for the registration assignment resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the Azure resource (Microsoft.ManagedServices/registrationAssignments).
   late final pulumi.Output<String> type;
 
@@ -187,15 +192,25 @@ class RegistrationAssignment extends pulumi.CustomResource {
     RegistrationAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:managedservices:RegistrationAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:managedservices:RegistrationAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<RegistrationAssignmentPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistrationAssignmentPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<RegistrationAssignmentPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistrationAssignmentPropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -209,9 +224,19 @@ class RegistrationAssignment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<RegistrationAssignmentPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistrationAssignmentPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<RegistrationAssignmentPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistrationAssignmentPropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

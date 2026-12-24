@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersLambdaFunctionParameters {
+class const PipeTargetParametersLambdaFunctionParameters({
   /// Whether to invoke the function synchronously or asynchronously. Valid Values: REQUEST_RESPONSE, FIRE_AND_FORGET.
-  final pulumi.Input<String> invocationType;
-
-  /// Creates a new [PipeTargetParametersLambdaFunctionParameters].
-  /// [invocationType] Whether to invoke the function synchronously or asynchronously. Valid Values: REQUEST_RESPONSE, FIRE_AND_FORGET.
-  const PipeTargetParametersLambdaFunctionParameters({
-    required this.invocationType,
-  });
-
+  required final pulumi.Input<String> invocationType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'invocationType': invocationType,
-    };
+    return <String, dynamic>{'invocationType': invocationType};
   }
 
-  factory PipeTargetParametersLambdaFunctionParameters.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersLambdaFunctionParameters(
-      invocationType: pulumi.Input.fromValue(map['invocationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invocationType: pulumi.decodeInput(
+        map['invocationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

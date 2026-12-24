@@ -1,96 +1,73 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_vpc_endpoint_service_filter.dart';
 
 /// Result data returned by getVpcEndpointService.
-class GetVpcEndpointServiceResult {
+class const GetVpcEndpointServiceResult({
   /// Whether or not VPC endpoint connection requests to the service must be accepted by the service owner - `true` or `false`.
-  final bool? acceptanceRequired;
+  final bool? acceptanceRequired,
+
   /// ARN of the VPC endpoint service.
-  final String? arn;
+  final String? arn,
+
   /// Availability Zones in which the service is available. Not available for endpoint services in other regions.
-  final List<String>? availabilityZones;
+  final List<String>? availabilityZones,
+
   /// DNS names for the service.
-  final List<String>? baseEndpointDnsNames;
-  final List<GetVpcEndpointServiceFilter>? filters;
+  final List<String>? baseEndpointDnsNames,
+  final List<GetVpcEndpointServiceFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Whether or not the service manages its VPC endpoints - `true` or `false`.
-  final bool? managesVpcEndpoints;
+  final bool? managesVpcEndpoints,
+
   /// AWS account ID of the service owner or `amazon`.
-  final String? owner;
+  final String? owner,
+
   /// Private DNS name for the service.
-  final String? privateDnsName;
+  final String? privateDnsName,
+
   /// Private DNS names assigned to the VPC endpoint service.
-  final List<String>? privateDnsNames;
+  final List<String>? privateDnsNames,
+
   /// (**Deprecated**) Region of the endpoint service. Use `serviceRegion` instead.
-  final String? region;
-  final String? service;
+  final String? region,
+  final String? service,
+
   /// ID of the endpoint service.
-  final String? serviceId;
-  final String? serviceName;
+  final String? serviceId,
+  final String? serviceName,
+
   /// Region of the endpoint service.
-  final String? serviceRegion;
-  final List<String>? serviceRegions;
-  final String? serviceType;
+  final String? serviceRegion,
+  final List<String>? serviceRegions,
+  final String? serviceType,
+
   /// Supported IP address types.
-  final List<String>? supportedIpAddressTypes;
-  final Map<String, String>? tags;
+  final List<String>? supportedIpAddressTypes,
+  final Map<String, String>? tags,
+
   /// Whether or not the service supports endpoint policies - `true` or `false`.
-  final bool? vpcEndpointPolicySupported;
-
-  /// Creates a new [GetVpcEndpointServiceResult].
-  /// [acceptanceRequired] Whether or not VPC endpoint connection requests to the service must be accepted by the service owner - `true` or `false`.
-  /// [arn] ARN of the VPC endpoint service.
-  /// [availabilityZones] Availability Zones in which the service is available. Not available for endpoint services in other regions.
-  /// [baseEndpointDnsNames] DNS names for the service.
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [managesVpcEndpoints] Whether or not the service manages its VPC endpoints - `true` or `false`.
-  /// [owner] AWS account ID of the service owner or `amazon`.
-  /// [privateDnsName] Private DNS name for the service.
-  /// [privateDnsNames] Private DNS names assigned to the VPC endpoint service.
-  /// [region] (**Deprecated**) Region of the endpoint service. Use `serviceRegion` instead.
-  /// [service] Optional.
-  /// [serviceId] ID of the endpoint service.
-  /// [serviceName] Optional.
-  /// [serviceRegion] Region of the endpoint service.
-  /// [serviceRegions] Optional.
-  /// [serviceType] Optional.
-  /// [supportedIpAddressTypes] Supported IP address types.
-  /// [tags] Optional.
-  /// [vpcEndpointPolicySupported] Whether or not the service supports endpoint policies - `true` or `false`.
-  const GetVpcEndpointServiceResult({
-    this.acceptanceRequired,
-    this.arn,
-    this.availabilityZones,
-    this.baseEndpointDnsNames,
-    this.filters,
-    this.id,
-    this.managesVpcEndpoints,
-    this.owner,
-    this.privateDnsName,
-    this.privateDnsNames,
-    this.region,
-    this.service,
-    this.serviceId,
-    this.serviceName,
-    this.serviceRegion,
-    this.serviceRegions,
-    this.serviceType,
-    this.supportedIpAddressTypes,
-    this.tags,
-    this.vpcEndpointPolicySupported,
-  });
-
+  final bool? vpcEndpointPolicySupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptanceRequired': ?acceptanceRequired,
       'arn': ?arn,
       'availabilityZones': ?availabilityZones,
       'baseEndpointDnsNames': ?baseEndpointDnsNames,
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVpcEndpointServiceFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetVpcEndpointServiceFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'managesVpcEndpoints': ?managesVpcEndpoints,
       'owner': ?owner,
@@ -109,28 +86,71 @@ class GetVpcEndpointServiceResult {
     };
   }
 
-  factory GetVpcEndpointServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetVpcEndpointServiceResult(
-      acceptanceRequired: (() { final guardedValue = map['acceptanceRequired']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      baseEndpointDnsNames: (() { final guardedValue = map['baseEndpointDnsNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVpcEndpointServiceFilter>(guardedValue, (value) => GetVpcEndpointServiceFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managesVpcEndpoints: (() { final guardedValue = map['managesVpcEndpoints']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateDnsName: (() { final guardedValue = map['privateDnsName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateDnsNames: (() { final guardedValue = map['privateDnsNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceId: (() { final guardedValue = map['serviceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceRegion: (() { final guardedValue = map['serviceRegion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceRegions: (() { final guardedValue = map['serviceRegions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      serviceType: (() { final guardedValue = map['serviceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportedIpAddressTypes: (() { final guardedValue = map['supportedIpAddressTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      vpcEndpointPolicySupported: (() { final guardedValue = map['vpcEndpointPolicySupported']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptanceRequired: pulumi.decodeOptional(
+        map['acceptanceRequired'],
+        pulumi.decodeBool,
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      availabilityZones: pulumi.decodeOptional(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      baseEndpointDnsNames: pulumi.decodeOptional(
+        map['baseEndpointDnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetVpcEndpointServiceFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      managesVpcEndpoints: pulumi.decodeOptional(
+        map['managesVpcEndpoints'],
+        pulumi.decodeBool,
+      ),
+      owner: pulumi.decodeOptional(map['owner'], pulumi.decodeString),
+      privateDnsName: pulumi.decodeOptional(
+        map['privateDnsName'],
+        pulumi.decodeString,
+      ),
+      privateDnsNames: pulumi.decodeOptional(
+        map['privateDnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      service: pulumi.decodeOptional(map['service'], pulumi.decodeString),
+      serviceId: pulumi.decodeOptional(map['serviceId'], pulumi.decodeString),
+      serviceName: pulumi.decodeOptional(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
+      serviceRegion: pulumi.decodeOptional(
+        map['serviceRegion'],
+        pulumi.decodeString,
+      ),
+      serviceRegions: pulumi.decodeOptional(
+        map['serviceRegions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceType: pulumi.decodeOptional(
+        map['serviceType'],
+        pulumi.decodeString,
+      ),
+      supportedIpAddressTypes: pulumi.decodeOptional(
+        map['supportedIpAddressTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcEndpointPolicySupported: pulumi.decodeOptional(
+        map['vpcEndpointPolicySupported'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

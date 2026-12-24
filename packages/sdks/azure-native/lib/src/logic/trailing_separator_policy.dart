@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The trailing separator policy.
-enum TrailingSeparatorPolicy implements pulumi.PulumiEnum<String> {
+enum TrailingSeparatorPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueNotAllowed("NotAllowed"),
   valueOptional("Optional"),
   valueMandatory("Mandatory");
 
-  const TrailingSeparatorPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TrailingSeparatorPolicy fromValue(String value) {
-    for (final item in TrailingSeparatorPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TrailingSeparatorPolicy value: $value');
-  }
+  static TrailingSeparatorPolicy fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "NotAllowed" => .valueNotAllowed,
+    "Optional" => .valueOptional,
+    "Mandatory" => .valueMandatory,
+    _ => throw ArgumentError('Unknown TrailingSeparatorPolicy value: $value'),
+  };
 }

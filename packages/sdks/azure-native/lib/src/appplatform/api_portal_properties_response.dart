@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_portal_instance_response.dart';
 import 'api_portal_resource_requests_response.dart';
 import 'sso_properties_response.dart';
@@ -9,22 +10,31 @@ import 'sso_properties_response.dart';
 class ApiPortalPropertiesResponse {
   /// Indicates whether the API try-out feature is enabled or disabled. When enabled, users can try out the API by sending requests and viewing responses in API portal. When disabled, users cannot try out the API.
   final pulumi.Input<String?>? apiTryOutEnabledState;
+
   /// The array of resource Ids of gateway to integrate with API portal.
   final pulumi.Input<List<String>?>? gatewayIds;
+
   /// Indicate if only https is allowed.
   final pulumi.Input<bool?>? httpsOnly;
+
   /// Collection of instances belong to API portal.
   final pulumi.Input<List<ApiPortalInstanceResponse>> instances;
+
   /// State of the API portal.
   final pulumi.Input<String> provisioningState;
+
   /// Indicates whether the API portal exposes endpoint.
   final pulumi.Input<bool?>? public;
+
   /// The requested resource quantity for required CPU and Memory.
   final pulumi.Input<ApiPortalResourceRequestsResponse> resourceRequests;
+
   /// Collection of OpenAPI source URL locations.
   final pulumi.Input<List<String>?>? sourceUrls;
+
   /// Single sign-on related configuration
   final pulumi.Input<SsoPropertiesResponse?>? ssoProperties;
+
   /// URL of the API portal, exposed when 'public' is true.
   final pulumi.Input<String> url;
 
@@ -39,7 +49,7 @@ class ApiPortalPropertiesResponse {
   /// [sourceUrls] Collection of OpenAPI source URL locations.
   /// [ssoProperties] Single sign-on related configuration
   /// [url] URL of the API portal, exposed when 'public' is true.
-  ApiPortalPropertiesResponse({
+  new({
     pulumi.Input<String?>? apiTryOutEnabledState,
     this.gatewayIds,
     pulumi.Input<bool?>? httpsOnly,
@@ -50,35 +60,82 @@ class ApiPortalPropertiesResponse {
     this.sourceUrls,
     this.ssoProperties,
     required this.url,
-  }) : apiTryOutEnabledState = apiTryOutEnabledState ?? pulumi.Input.fromValue('Enabled'), httpsOnly = httpsOnly ?? pulumi.Input.fromValue(false), public = public ?? pulumi.Input.fromValue(false);
+  }) : apiTryOutEnabledState =
+           apiTryOutEnabledState ?? pulumi.Input.fromValue('Enabled'),
+       httpsOnly = httpsOnly ?? pulumi.Input.fromValue(false),
+       public = public ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiTryOutEnabledState': ?apiTryOutEnabledState,
       'gatewayIds': ?gatewayIds,
       'httpsOnly': ?httpsOnly,
-      'instances': pulumi.Input.mapInputValue<List<ApiPortalInstanceResponse>, List<Map<String, dynamic>>>(instances, (value) => pulumi.Input.encodeList<ApiPortalInstanceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'instances':
+          pulumi.Input.mapInputValue<
+            List<ApiPortalInstanceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            instances,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApiPortalInstanceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'provisioningState': provisioningState,
       'public': ?public,
-      'resourceRequests': pulumi.Input.mapInputValue<ApiPortalResourceRequestsResponse, Map<String, dynamic>>(resourceRequests, (value) => value.toMap()),
+      'resourceRequests':
+          pulumi.Input.mapInputValue<
+            ApiPortalResourceRequestsResponse,
+            Map<String, dynamic>
+          >(resourceRequests, (value) => value.toMap()),
       'sourceUrls': ?sourceUrls,
-      'ssoProperties': ?pulumi.Input.mapOptionalInputValue<SsoPropertiesResponse, Map<String, dynamic>>(ssoProperties, (value) => value.toMap()),
+      'ssoProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            SsoPropertiesResponse,
+            Map<String, dynamic>
+          >(ssoProperties, (value) => value.toMap()),
       'url': url,
     };
   }
 
-  factory ApiPortalPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ApiPortalPropertiesResponse(
-      apiTryOutEnabledState: (() { final guardedValue = map['apiTryOutEnabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gatewayIds: (() { final guardedValue = map['gatewayIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      instances: pulumi.Input.fromValue(pulumi.Input.decodeList<ApiPortalInstanceResponse>(map['instances']!, (value) => ApiPortalInstanceResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      public: (() { final guardedValue = map['public']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceRequests: pulumi.Input.fromValue(ApiPortalResourceRequestsResponse.fromMap((map['resourceRequests']! as Map).cast<String, dynamic>())),
-      sourceUrls: (() { final guardedValue = map['sourceUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ssoProperties: (() { final guardedValue = map['ssoProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SsoPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiTryOutEnabledState: pulumi.decodeOptionalInput(
+        map['apiTryOutEnabledState'],
+        pulumi.decodeString,
+      ),
+      gatewayIds: pulumi.decodeOptionalInput(
+        map['gatewayIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      httpsOnly: pulumi.decodeOptionalInput(
+        map['httpsOnly'],
+        pulumi.decodeBool,
+      ),
+      instances: pulumi.decodeInput(
+        map['instances'],
+        (value) =>
+            pulumi.decodeObjectList(value, ApiPortalInstanceResponse.fromMap),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      public: pulumi.decodeOptionalInput(map['public'], pulumi.decodeBool),
+      resourceRequests: pulumi.decodeObjectInput(
+        map['resourceRequests'],
+        ApiPortalResourceRequestsResponse.fromMap,
+      ),
+      sourceUrls: pulumi.decodeOptionalInput(
+        map['sourceUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ssoProperties: pulumi.decodeOptionalObjectInput(
+        map['ssoProperties'],
+        SsoPropertiesResponse.fromMap,
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

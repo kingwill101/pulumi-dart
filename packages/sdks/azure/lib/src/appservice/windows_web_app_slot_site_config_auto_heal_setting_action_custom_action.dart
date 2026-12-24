@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction {
+class const WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction({
   /// The executable to run for the `customAction`.
-  final pulumi.Input<String> executable;
+  required final pulumi.Input<String> executable,
+
   /// The parameters to pass to the specified `executable`.
-  final pulumi.Input<String?>? parameters;
-
-  /// Creates a new [WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction].
-  /// [executable] The executable to run for the `customAction`.
-  /// [parameters] The parameters to pass to the specified `executable`.
-  const WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction({
-    required this.executable,
-    this.parameters,
-  });
-
+  final pulumi.Input<String?>? parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executable': executable,
@@ -23,10 +16,13 @@ class WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction {
     };
   }
 
-  factory WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSlotSiteConfigAutoHealSettingActionCustomAction(
-      executable: pulumi.Input.fromValue(map['executable'] as String),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executable: pulumi.decodeInput(map['executable'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

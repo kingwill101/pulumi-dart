@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_matching.dart';
 import 'domain_rule_based_matching.dart';
@@ -644,24 +645,33 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// ARN of the Customer Profiles Domain.
   late final pulumi.Output<String> arn;
+
   /// The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.
   late final pulumi.Output<String?> deadLetterQueueUrl;
+
   /// The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.
   late final pulumi.Output<String?> defaultEncryptionKey;
+
   /// The default number of days until the data within the domain expires.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> defaultExpirationDays;
+
   /// The name for your Customer Profile domain. It must be unique for your AWS account.
   late final pulumi.Output<String> domainName;
+
   /// A block that specifies the process of matching duplicate profiles. Documented below.
   late final pulumi.Output<DomainMatching?> matching;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A block that specifies the process of matching duplicate profiles using the Rule-Based matching. Documented below.
   late final pulumi.Output<DomainRuleBasedMatching?> ruleBasedMatching;
+
   /// Tags to apply to the domain. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -669,26 +679,43 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_customerprofiles_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:customerprofiles/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:customerprofiles/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     deadLetterQueueUrl = registerOutput<String?>('deadLetterQueueUrl');
     defaultEncryptionKey = registerOutput<String?>('defaultEncryptionKey');
     defaultExpirationDays = registerOutput<int>('defaultExpirationDays');
     domainName = registerOutput<String>('domainName');
-    matching = registerOutput<DomainMatching?>('matching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    matching = registerOutput<DomainMatching?>(
+      'matching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMatching.fromMap),
+    );
     region = registerOutput<String>('region');
-    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>('ruleBasedMatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRuleBasedMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>(
+      'ruleBasedMatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRuleBasedMatching.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Domain] resource's state with the given [name] and [id].
@@ -710,21 +737,41 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:customerprofiles/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:customerprofiles/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     deadLetterQueueUrl = registerOutput<String?>('deadLetterQueueUrl');
     defaultEncryptionKey = registerOutput<String?>('defaultEncryptionKey');
     defaultExpirationDays = registerOutput<int>('defaultExpirationDays');
     domainName = registerOutput<String>('domainName');
-    matching = registerOutput<DomainMatching?>('matching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    matching = registerOutput<DomainMatching?>(
+      'matching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMatching.fromMap),
+    );
     region = registerOutput<String>('region');
-    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>('ruleBasedMatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRuleBasedMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>(
+      'ruleBasedMatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRuleBasedMatching.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Domain] resource.
@@ -741,10 +788,30 @@ class Domain extends pulumi.CustomResource {
     defaultEncryptionKey = registerOutput<String?>('defaultEncryptionKey');
     defaultExpirationDays = registerOutput<int>('defaultExpirationDays');
     domainName = registerOutput<String>('domainName');
-    matching = registerOutput<DomainMatching?>('matching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    matching = registerOutput<DomainMatching?>(
+      'matching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMatching.fromMap),
+    );
     region = registerOutput<String>('region');
-    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>('ruleBasedMatching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRuleBasedMatching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ruleBasedMatching = registerOutput<DomainRuleBasedMatching?>(
+      'ruleBasedMatching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRuleBasedMatching.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

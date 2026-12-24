@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bundle_args.dart';
 import 'get_bundle_result.dart';
 import 'get_directory_args.dart';
@@ -242,11 +243,13 @@ pulumi.Output<GetBundleResult> getBundleOutput(
   GetBundleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:workspaces/getBundle:getBundle',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBundleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:workspaces/getBundle:getBundle',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBundleResult.fromMap);
 }
 
 /// Retrieve information about an AWS WorkSpaces directory.
@@ -371,11 +374,13 @@ pulumi.Output<GetDirectoryResult> getDirectoryOutput(
   GetDirectoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:workspaces/getDirectory:getDirectory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDirectoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:workspaces/getDirectory:getDirectory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDirectoryResult.fromMap);
 }
 
 /// Use this data source to get information about a WorkSpaces image.
@@ -500,11 +505,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:workspaces/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:workspaces/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Use this data source to get information about a workspace in [AWS WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html) Service.
@@ -741,9 +748,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:workspaces/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:workspaces/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

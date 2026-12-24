@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of TagCriterionPairForJob
-class TagCriterionPairForJob {
+class const TagCriterionPairForJob({
   /// &lt;p&gt;The value for the tag key to use in the condition.&lt;/p&gt;
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// &lt;p&gt;The tag value to use in the condition.&lt;/p&gt;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TagCriterionPairForJob].
-  /// [key] &lt;p&gt;The value for the tag key to use in the condition.&lt;/p&gt;
-  /// [value] &lt;p&gt;The tag value to use in the condition.&lt;/p&gt;
-  const TagCriterionPairForJob({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory TagCriterionPairForJob.fromMap(Map<String, dynamic> map) {
-    return TagCriterionPairForJob(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authenticated_origin_pulls_args.dart';
 import 'authenticated_origin_pulls_config.dart';
 import 'authenticated_origin_pulls_state.dart';
@@ -159,37 +160,52 @@ import 'authenticated_origin_pulls_state.dart';
 class AuthenticatedOriginPulls extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> certId;
+
   /// Status of the certificate or the association.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deleted", "deployment*timed*out", "deletion*timed*out".
   late final pulumi.Output<String> certStatus;
+
   /// The time when the certificate was updated.
   late final pulumi.Output<String> certUpdatedAt;
+
   /// The time when the certificate was uploaded.
   late final pulumi.Output<String> certUploadedOn;
+
   /// The hostname certificate.
   late final pulumi.Output<String> certificate;
   late final pulumi.Output<List<AuthenticatedOriginPullsConfig>> configs;
+
   /// The time when the certificate was created.
   late final pulumi.Output<String> createdAt;
+
   /// Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association.
   late final pulumi.Output<bool> enabled;
+
   /// The date when the certificate expires.
   late final pulumi.Output<String> expiresOn;
+
   /// The hostname on the origin for which the client certificate uploaded will be used.
   late final pulumi.Output<String> hostname;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
+
   /// The hostname certificate's private key.
   late final pulumi.Output<String> privateKey;
+
   /// The serial number on the uploaded certificate.
   late final pulumi.Output<String> serialNumber;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// Status of the certificate or the association.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deleted", "deployment*timed*out", "deletion*timed*out".
   late final pulumi.Output<String> status;
+
   /// The time when the certificate was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -202,18 +218,27 @@ class AuthenticatedOriginPulls extends pulumi.CustomResource {
     AuthenticatedOriginPullsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPulls:AuthenticatedOriginPulls',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'cloudflare:index/authenticatedOriginPulls:AuthenticatedOriginPulls',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     certId = registerOutput<String>('certId');
     certStatus = registerOutput<String>('certStatus');
     certUpdatedAt = registerOutput<String>('certUpdatedAt');
     certUploadedOn = registerOutput<String>('certUploadedOn');
     certificate = registerOutput<String>('certificate');
-    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthenticatedOriginPullsConfig>(guardedValue, (value) => AuthenticatedOriginPullsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AuthenticatedOriginPullsConfig.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool>('enabled');
     expiresOn = registerOutput<String>('expiresOn');
@@ -246,17 +271,26 @@ class AuthenticatedOriginPulls extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPulls:AuthenticatedOriginPulls',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/authenticatedOriginPulls:AuthenticatedOriginPulls',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certId = registerOutput<String>('certId');
     certStatus = registerOutput<String>('certStatus');
     certUpdatedAt = registerOutput<String>('certUpdatedAt');
     certUploadedOn = registerOutput<String>('certUploadedOn');
     certificate = registerOutput<String>('certificate');
-    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthenticatedOriginPullsConfig>(guardedValue, (value) => AuthenticatedOriginPullsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AuthenticatedOriginPullsConfig.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool>('enabled');
     expiresOn = registerOutput<String>('expiresOn');
@@ -277,7 +311,7 @@ class AuthenticatedOriginPulls extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     certId = registerOutput<String>('certId');
@@ -285,7 +319,16 @@ class AuthenticatedOriginPulls extends pulumi.CustomResource {
     certUpdatedAt = registerOutput<String>('certUpdatedAt');
     certUploadedOn = registerOutput<String>('certUploadedOn');
     certificate = registerOutput<String>('certificate');
-    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthenticatedOriginPullsConfig>(guardedValue, (value) => AuthenticatedOriginPullsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<AuthenticatedOriginPullsConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AuthenticatedOriginPullsConfig.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     enabled = registerOutput<bool>('enabled');
     expiresOn = registerOutput<String>('expiresOn');

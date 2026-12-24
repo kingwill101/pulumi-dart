@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanTriggerCondition {
+class const PlanTriggerCondition({
   /// Name of the associated alarm.
-  final pulumi.Input<String> associatedAlarmName;
+  required final pulumi.Input<String> associatedAlarmName,
+
   /// Condition to check. Valid values: `red`, `green`.
-  final pulumi.Input<String> condition;
-
-  /// Creates a new [PlanTriggerCondition].
-  /// [associatedAlarmName] Name of the associated alarm.
-  /// [condition] Condition to check. Valid values: `red`, `green`.
-  const PlanTriggerCondition({
-    required this.associatedAlarmName,
-    required this.condition,
-  });
-
+  required final pulumi.Input<String> condition,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associatedAlarmName': associatedAlarmName,
@@ -23,10 +16,13 @@ class PlanTriggerCondition {
     };
   }
 
-  factory PlanTriggerCondition.fromMap(Map<String, dynamic> map) {
-    return PlanTriggerCondition(
-      associatedAlarmName: pulumi.Input.fromValue(map['associatedAlarmName'] as String),
-      condition: pulumi.Input.fromValue(map['condition'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedAlarmName: pulumi.decodeInput(
+        map['associatedAlarmName'],
+        pulumi.decodeString,
+      ),
+      condition: pulumi.decodeInput(map['condition'], pulumi.decodeString),
     );
   }
 }

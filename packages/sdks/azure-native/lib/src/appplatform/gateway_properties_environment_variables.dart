@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Environment variables of Spring Cloud Gateway
-class GatewayPropertiesEnvironmentVariables {
+class const GatewayPropertiesEnvironmentVariables({
   /// Non-sensitive properties
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Sensitive properties
-  final pulumi.Input<Map<String, String>?>? secrets;
-
-  /// Creates a new [GatewayPropertiesEnvironmentVariables].
-  /// [properties] Non-sensitive properties
-  /// [secrets] Sensitive properties
-  const GatewayPropertiesEnvironmentVariables({
-    this.properties,
-    this.secrets,
-  });
-
+  final pulumi.Input<Map<String, String>?>? secrets,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'properties': ?properties,
-      'secrets': ?secrets,
-    };
+    return <String, dynamic>{'properties': ?properties, 'secrets': ?secrets};
   }
 
-  factory GatewayPropertiesEnvironmentVariables.fromMap(Map<String, dynamic> map) {
-    return GatewayPropertiesEnvironmentVariables(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      secrets: (() { final guardedValue = map['secrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      secrets: pulumi.decodeOptionalInput(
+        map['secrets'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains cluster daemon metrics, such as HDFS and YARN stats.Beta Feature: This report is available for testing purposes only. It may be changed before final release.
-class ClusterMetricsResponse {
+class const ClusterMetricsResponse({
   /// The HDFS metrics.
-  final pulumi.Input<Map<String, String>> hdfsMetrics;
+  required final pulumi.Input<Map<String, String>> hdfsMetrics,
+
   /// YARN metrics.
-  final pulumi.Input<Map<String, String>> yarnMetrics;
-
-  /// Creates a new [ClusterMetricsResponse].
-  /// [hdfsMetrics] The HDFS metrics.
-  /// [yarnMetrics] YARN metrics.
-  const ClusterMetricsResponse({
-    required this.hdfsMetrics,
-    required this.yarnMetrics,
-  });
-
+  required final pulumi.Input<Map<String, String>> yarnMetrics,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hdfsMetrics': hdfsMetrics,
@@ -24,10 +17,16 @@ class ClusterMetricsResponse {
     };
   }
 
-  factory ClusterMetricsResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterMetricsResponse(
-      hdfsMetrics: pulumi.Input.fromValue((map['hdfsMetrics'] as Map).cast<String, String>()),
-      yarnMetrics: pulumi.Input.fromValue((map['yarnMetrics'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hdfsMetrics: pulumi.decodeInput(
+        map['hdfsMetrics'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      yarnMetrics: pulumi.decodeInput(
+        map['yarnMetrics'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

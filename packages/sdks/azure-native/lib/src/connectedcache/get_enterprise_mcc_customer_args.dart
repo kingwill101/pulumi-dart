@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnterpriseMccCustomer.
 /// {@endtemplate}
 /// {@macro pulumi_connectedcache_get_enterprise_mcc_customer_args_doc}
-class GetEnterpriseMccCustomerArgs {
+class const GetEnterpriseMccCustomerArgs({
   /// Name of the Customer resource
-  final pulumi.Input<String> customerResourceName;
+  required final pulumi.Input<String> customerResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEnterpriseMccCustomerArgs].
-  /// [customerResourceName] Name of the Customer resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEnterpriseMccCustomerArgs({
-    required this.customerResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerResourceName': customerResourceName,
@@ -27,10 +20,16 @@ class GetEnterpriseMccCustomerArgs {
     };
   }
 
-  factory GetEnterpriseMccCustomerArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnterpriseMccCustomerArgs(
-      customerResourceName: pulumi.Input.fromValue(map['customerResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerResourceName: pulumi.decodeInput(
+        map['customerResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

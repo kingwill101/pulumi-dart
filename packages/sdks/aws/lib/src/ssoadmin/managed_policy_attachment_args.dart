@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedPolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_ssoadmin_managed_policy_attachment_managed_policy_attachment_args_doc}
-class ManagedPolicyAttachmentArgs {
+class const ManagedPolicyAttachmentArgs({
   /// ARN of the SSO Instance under which the operation will be executed.
-  final pulumi.Input<String> instanceArn;
+  required final pulumi.Input<String> instanceArn,
+
   /// IAM managed policy ARN to be attached to the Permission Set.
-  final pulumi.Input<String> managedPolicyArn;
+  required final pulumi.Input<String> managedPolicyArn,
+
   /// ARN of the Permission Set.
-  final pulumi.Input<String> permissionSetArn;
+  required final pulumi.Input<String> permissionSetArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ManagedPolicyAttachmentArgs].
-  /// [instanceArn] ARN of the SSO Instance under which the operation will be executed.
-  /// [managedPolicyArn] IAM managed policy ARN to be attached to the Permission Set.
-  /// [permissionSetArn] ARN of the Permission Set.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ManagedPolicyAttachmentArgs({
-    required this.instanceArn,
-    required this.managedPolicyArn,
-    required this.permissionSetArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceArn': instanceArn,
@@ -37,12 +28,18 @@ class ManagedPolicyAttachmentArgs {
     };
   }
 
-  factory ManagedPolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedPolicyAttachmentArgs(
-      instanceArn: pulumi.Input.fromValue(map['instanceArn'] as String),
-      managedPolicyArn: pulumi.Input.fromValue(map['managedPolicyArn'] as String),
-      permissionSetArn: pulumi.Input.fromValue(map['permissionSetArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceArn: pulumi.decodeInput(map['instanceArn'], pulumi.decodeString),
+      managedPolicyArn: pulumi.decodeInput(
+        map['managedPolicyArn'],
+        pulumi.decodeString,
+      ),
+      permissionSetArn: pulumi.decodeInput(
+        map['permissionSetArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

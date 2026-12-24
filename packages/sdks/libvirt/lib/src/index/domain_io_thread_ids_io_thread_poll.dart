@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainIoThreadIDsIoThreadPoll {
+class const DomainIoThreadIDsIoThreadPoll({
   /// Sets the policy for growing the I/O thread's polling behavior.
-  final pulumi.Input<double?>? grow;
+  final pulumi.Input<double?>? grow,
+
   /// Configures the maximum polling rate for the I/O thread.
-  final pulumi.Input<double?>? max;
+  final pulumi.Input<double?>? max,
+
   /// Sets the policy for shrinking the I/O thread's polling behavior.
-  final pulumi.Input<double?>? shrink;
-
-  /// Creates a new [DomainIoThreadIDsIoThreadPoll].
-  /// [grow] Sets the policy for growing the I/O thread's polling behavior.
-  /// [max] Configures the maximum polling rate for the I/O thread.
-  /// [shrink] Sets the policy for shrinking the I/O thread's polling behavior.
-  const DomainIoThreadIDsIoThreadPoll({
-    this.grow,
-    this.max,
-    this.shrink,
-  });
-
+  final pulumi.Input<double?>? shrink,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'grow': ?grow,
-      'max': ?max,
-      'shrink': ?shrink,
-    };
+    return <String, dynamic>{'grow': ?grow, 'max': ?max, 'shrink': ?shrink};
   }
 
-  factory DomainIoThreadIDsIoThreadPoll.fromMap(Map<String, dynamic> map) {
-    return DomainIoThreadIDsIoThreadPoll(
-      grow: (() { final guardedValue = map['grow']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      shrink: (() { final guardedValue = map['shrink']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grow: pulumi.decodeOptionalInput(map['grow'], pulumi.decodeNumber),
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeNumber),
+      shrink: pulumi.decodeOptionalInput(map['shrink'], pulumi.decodeNumber),
     );
   }
 }

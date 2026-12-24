@@ -1,43 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServerlessVpcEndpoint.
-class GetServerlessVpcEndpointResult {
+class const GetServerlessVpcEndpointResult({
   /// Date the endpoint was created.
-  final String? createdDate;
+  final String? createdDate,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Name of the endpoint.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
-  final List<String>? securityGroupIds;
+  final List<String>? securityGroupIds,
+
   /// IDs of the subnets from which you access OpenSearch Serverless.
-  final List<String>? subnetIds;
-  final String? vpcEndpointId;
+  final List<String>? subnetIds,
+  final String? vpcEndpointId,
+
   /// ID of the VPC from which you access OpenSearch Serverless.
-  final String? vpcId;
-
-  /// Creates a new [GetServerlessVpcEndpointResult].
-  /// [createdDate] Date the endpoint was created.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the endpoint.
-  /// [region] Optional.
-  /// [securityGroupIds] IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
-  /// [subnetIds] IDs of the subnets from which you access OpenSearch Serverless.
-  /// [vpcEndpointId] Optional.
-  /// [vpcId] ID of the VPC from which you access OpenSearch Serverless.
-  const GetServerlessVpcEndpointResult({
-    this.createdDate,
-    this.id,
-    this.name,
-    this.region,
-    this.securityGroupIds,
-    this.subnetIds,
-    this.vpcEndpointId,
-    this.vpcId,
-  });
-
+  final String? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdDate': ?createdDate,
@@ -51,16 +37,28 @@ class GetServerlessVpcEndpointResult {
     };
   }
 
-  factory GetServerlessVpcEndpointResult.fromMap(Map<String, dynamic> map) {
-    return GetServerlessVpcEndpointResult(
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      vpcEndpointId: (() { final guardedValue = map['vpcEndpointId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      securityGroupIds: pulumi.decodeOptional(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeOptional(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcEndpointId: pulumi.decodeOptional(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptional(map['vpcId'], pulumi.decodeString),
     );
   }
 }

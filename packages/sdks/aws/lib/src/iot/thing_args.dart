@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Thing.
 /// {@endtemplate}
 /// {@macro pulumi_iot_thing_thing_args_doc}
-class ThingArgs {
+class const ThingArgs({
   /// Map of attributes of the thing.
-  final pulumi.Input<Map<String, String>?>? attributes;
+  final pulumi.Input<Map<String, String>?>? attributes,
+
   /// The name of the thing.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The thing type name.
-  final pulumi.Input<String?>? thingTypeName;
-
-  /// Creates a new [ThingArgs].
-  /// [attributes] Map of attributes of the thing.
-  /// [name] The name of the thing.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [thingTypeName] The thing type name.
-  const ThingArgs({
-    this.attributes,
-    this.name,
-    this.region,
-    this.thingTypeName,
-  });
-
+  final pulumi.Input<String?>? thingTypeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributes': ?attributes,
@@ -37,12 +28,18 @@ class ThingArgs {
     };
   }
 
-  factory ThingArgs.fromMap(Map<String, dynamic> map) {
-    return ThingArgs(
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thingTypeName: (() { final guardedValue = map['thingTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeOptionalInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      thingTypeName: pulumi.decodeOptionalInput(
+        map['thingTypeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

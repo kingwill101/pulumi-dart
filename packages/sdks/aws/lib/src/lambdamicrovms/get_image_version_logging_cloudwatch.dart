@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageVersionLoggingCloudwatch {
+class const GetImageVersionLoggingCloudwatch({
   /// Name of the CloudWatch Logs log group.
-  final pulumi.Input<String> logGroup;
+  required final pulumi.Input<String> logGroup,
+
   /// Name of the CloudWatch Logs log stream.
-  final pulumi.Input<String> logStream;
-
-  /// Creates a new [GetImageVersionLoggingCloudwatch].
-  /// [logGroup] Name of the CloudWatch Logs log group.
-  /// [logStream] Name of the CloudWatch Logs log stream.
-  const GetImageVersionLoggingCloudwatch({
-    required this.logGroup,
-    required this.logStream,
-  });
-
+  required final pulumi.Input<String> logStream,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroup': logGroup,
-      'logStream': logStream,
-    };
+    return <String, dynamic>{'logGroup': logGroup, 'logStream': logStream};
   }
 
-  factory GetImageVersionLoggingCloudwatch.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionLoggingCloudwatch(
-      logGroup: pulumi.Input.fromValue(map['logGroup'] as String),
-      logStream: pulumi.Input.fromValue(map['logStream'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroup: pulumi.decodeInput(map['logGroup'], pulumi.decodeString),
+      logStream: pulumi.decodeInput(map['logStream'], pulumi.decodeString),
     );
   }
 }

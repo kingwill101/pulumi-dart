@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'random_password_args.dart';
 import 'random_password_state.dart';
 
@@ -212,30 +213,43 @@ import 'random_password_state.dart';
 class RandomPassword extends pulumi.CustomResource {
   /// A bcrypt hash of the generated random password. **NOTE**: If the generated random password is greater than 72 bytes in length, `bcryptHash` will contain a hash of the first 72 bytes.
   late final pulumi.Output<String> bcryptHash;
+
   /// Arbitrary map of values that, when changed, will trigger recreation of resource. See the main provider documentation for more information.
   late final pulumi.Output<Map<String, String>?> keepers;
+
   /// The length of the password desired. The minimum value for length is 1 and, length must also be &gt;= (`minUpper` + `minLower` + `minNumeric` + `minSpecial`).
   late final pulumi.Output<int> length;
+
   /// Include lowercase alphabet characters in the result. Default value is `true`.
   late final pulumi.Output<bool> lower;
+
   /// Minimum number of lowercase alphabet characters in the result. Default value is `0`.
   late final pulumi.Output<int> minLower;
+
   /// Minimum number of numeric characters in the result. Default value is `0`.
   late final pulumi.Output<int> minNumeric;
+
   /// Minimum number of special characters in the result. Default value is `0`.
   late final pulumi.Output<int> minSpecial;
+
   /// Minimum number of uppercase alphabet characters in the result. Default value is `0`.
   late final pulumi.Output<int> minUpper;
+
   /// Include numeric characters in the result. Default value is `true`. If `number`, `upper`, `lower`, and `special` are all configured, at least one of them must be set to `true`. **NOTE**: This is deprecated, use `numeric` instead.
   late final pulumi.Output<bool> number;
+
   /// Include numeric characters in the result. Default value is `true`. If `numeric`, `upper`, `lower`, and `special` are all configured, at least one of them must be set to `true`.
   late final pulumi.Output<bool> numeric;
+
   /// Supply your own list of special characters to use for password generation.  This overrides the default character list in the special argument.  The `special` argument must still be set to true for any overwritten characters to be used in generation.
   late final pulumi.Output<String?> overrideSpecial;
+
   /// The generated random password.
   late final pulumi.Output<String> result;
+
   /// Include special characters in the result. These are `!@#$%&*()-_=+[]{}&lt;&gt;:?`. Default value is `true`.
   late final pulumi.Output<bool> special;
+
   /// Include uppercase alphabet characters in the result. Default value is `true`.
   late final pulumi.Output<bool> upper;
 
@@ -248,14 +262,20 @@ class RandomPassword extends pulumi.CustomResource {
     RandomPasswordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomPassword:RandomPassword',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
-          additionalSecretOutputs: const ['bcryptHash', 'result'],
-        ) {
+         'random:index/randomPassword:RandomPassword',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
+         additionalSecretOutputs: const ['bcryptHash', 'result'],
+       ) {
     bcryptHash = registerOutput<String>('bcryptHash', isSecret: true);
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     lower = registerOutput<bool>('lower');
     minLower = registerOutput<int>('minLower');
@@ -289,13 +309,19 @@ class RandomPassword extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomPassword:RandomPassword',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'random:index/randomPassword:RandomPassword',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bcryptHash = registerOutput<String>('bcryptHash', isSecret: true);
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     lower = registerOutput<bool>('lower');
     minLower = registerOutput<int>('minLower');
@@ -317,11 +343,17 @@ class RandomPassword extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['bcryptHash', 'result'],
+        additionalSecretOutputs: const ['bcryptHash', 'result'],
         isResourceReference: true,
       ) {
     bcryptHash = registerOutput<String>('bcryptHash', isSecret: true);
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     lower = registerOutput<bool>('lower');
     minLower = registerOutput<int>('minLower');

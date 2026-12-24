@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPimRoleEligibilitySchedule.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_pim_role_eligibility_schedule_args_doc}
-class GetPimRoleEligibilityScheduleArgs {
+class const GetPimRoleEligibilityScheduleArgs({
   /// The name (guid) of the role eligibility schedule request to get.
-  final pulumi.Input<String> roleEligibilityScheduleRequestName;
+  required final pulumi.Input<String> roleEligibilityScheduleRequestName,
+
   /// The scope of the role eligibility schedule request.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetPimRoleEligibilityScheduleArgs].
-  /// [roleEligibilityScheduleRequestName] The name (guid) of the role eligibility schedule request to get.
-  /// [scope] The scope of the role eligibility schedule request.
-  const GetPimRoleEligibilityScheduleArgs({
-    required this.roleEligibilityScheduleRequestName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleEligibilityScheduleRequestName': roleEligibilityScheduleRequestName,
@@ -27,10 +20,13 @@ class GetPimRoleEligibilityScheduleArgs {
     };
   }
 
-  factory GetPimRoleEligibilityScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetPimRoleEligibilityScheduleArgs(
-      roleEligibilityScheduleRequestName: pulumi.Input.fromValue(map['roleEligibilityScheduleRequestName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleEligibilityScheduleRequestName: pulumi.decodeInput(
+        map['roleEligibilityScheduleRequestName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

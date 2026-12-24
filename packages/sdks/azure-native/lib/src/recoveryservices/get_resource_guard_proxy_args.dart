@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourceGuardProxy.
 /// {@endtemplate}
 /// {@macro pulumi_recoveryservices_get_resource_guard_proxy_args_doc}
-class GetResourceGuardProxyArgs {
+class const GetResourceGuardProxyArgs({
   /// The name of the resource group where the recovery services vault is present.
-  final pulumi.Input<String> resourceGroupName;
-  final pulumi.Input<String> resourceGuardProxyName;
+  required final pulumi.Input<String> resourceGroupName,
+  required final pulumi.Input<String> resourceGuardProxyName,
+
   /// The name of the recovery services vault.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetResourceGuardProxyArgs].
-  /// [resourceGroupName] The name of the resource group where the recovery services vault is present.
-  /// [resourceGuardProxyName] Required.
-  /// [vaultName] The name of the recovery services vault.
-  const GetResourceGuardProxyArgs({
-    required this.resourceGroupName,
-    required this.resourceGuardProxyName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -31,11 +22,17 @@ class GetResourceGuardProxyArgs {
     };
   }
 
-  factory GetResourceGuardProxyArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceGuardProxyArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceGuardProxyName: pulumi.Input.fromValue(map['resourceGuardProxyName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGuardProxyName: pulumi.decodeInput(
+        map['resourceGuardProxyName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

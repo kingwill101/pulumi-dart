@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The subscription state.
-enum SubscriptionState implements pulumi.PulumiEnum<String> {
+enum SubscriptionState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notDefined("NotDefined"),
   enabled("Enabled"),
   warned("Warned"),
@@ -9,16 +10,13 @@ enum SubscriptionState implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   deleted("Deleted");
 
-  const SubscriptionState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubscriptionState fromValue(String value) {
-    for (final item in SubscriptionState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubscriptionState value: $value');
-  }
+  static SubscriptionState fromValue(String value) => switch (value) {
+    "NotDefined" => .notDefined,
+    "Enabled" => .enabled,
+    "Warned" => .warned,
+    "PastDue" => .pastDue,
+    "Disabled" => .disabled,
+    "Deleted" => .deleted,
+    _ => throw ArgumentError('Unknown SubscriptionState value: $value'),
+  };
 }

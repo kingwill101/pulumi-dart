@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataCollectionRuleAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_data_collection_rule_association_args_doc}
-class GetDataCollectionRuleAssociationArgs {
+class const GetDataCollectionRuleAssociationArgs({
   /// The name of the association. The name is case insensitive.
-  final pulumi.Input<String> associationName;
+  required final pulumi.Input<String> associationName,
+
   /// The identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetDataCollectionRuleAssociationArgs].
-  /// [associationName] The name of the association. The name is case insensitive.
-  /// [resourceUri] The identifier of the resource.
-  const GetDataCollectionRuleAssociationArgs({
-    required this.associationName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associationName': associationName,
@@ -27,10 +20,13 @@ class GetDataCollectionRuleAssociationArgs {
     };
   }
 
-  factory GetDataCollectionRuleAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleAssociationArgs(
-      associationName: pulumi.Input.fromValue(map['associationName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associationName: pulumi.decodeInput(
+        map['associationName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

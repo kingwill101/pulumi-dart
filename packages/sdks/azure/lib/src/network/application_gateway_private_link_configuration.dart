@@ -1,11 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_private_link_configuration_ip_configuration.dart';
 
-class ApplicationGatewayPrivateLinkConfiguration {
+class const ApplicationGatewayPrivateLinkConfiguration({
   /// The ID of the Rewrite Rule Set
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// One or more `ipConfiguration` blocks as defined below.
   ///
   /// &gt; **Note:** The `AllowApplicationGatewayPrivateLink` feature must be registered on the subscription before enabling private link
@@ -13,33 +15,44 @@ class ApplicationGatewayPrivateLinkConfiguration {
   /// ```bash
   /// az feature register --name AllowApplicationGatewayPrivateLink --namespace Microsoft.Network
   /// ```
-  final pulumi.Input<List<ApplicationGatewayPrivateLinkConfigurationIpConfiguration>> ipConfigurations;
+  required final pulumi.Input<
+    List<ApplicationGatewayPrivateLinkConfigurationIpConfiguration>
+  >
+  ipConfigurations,
+
   /// The name of the private link configuration.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ApplicationGatewayPrivateLinkConfiguration].
-  /// [id] The ID of the Rewrite Rule Set
-  /// [ipConfigurations] One or more `ipConfiguration` blocks as defined below.
-  /// [name] The name of the private link configuration.
-  const ApplicationGatewayPrivateLinkConfiguration({
-    this.id,
-    required this.ipConfigurations,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
-      'ipConfigurations': pulumi.Input.mapInputValue<List<ApplicationGatewayPrivateLinkConfigurationIpConfiguration>, List<Map<String, dynamic>>>(ipConfigurations, (value) => pulumi.Input.encodeList<ApplicationGatewayPrivateLinkConfigurationIpConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipConfigurations':
+          pulumi.Input.mapInputValue<
+            List<ApplicationGatewayPrivateLinkConfigurationIpConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            ipConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplicationGatewayPrivateLinkConfigurationIpConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': name,
     };
   }
 
-  factory ApplicationGatewayPrivateLinkConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayPrivateLinkConfiguration(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipConfigurations: pulumi.Input.fromValue(pulumi.Input.decodeList<ApplicationGatewayPrivateLinkConfigurationIpConfiguration>(map['ipConfigurations']!, (value) => ApplicationGatewayPrivateLinkConfigurationIpConfiguration.fromMap((value as Map).cast<String, dynamic>()))),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      ipConfigurations: pulumi.decodeInput(
+        map['ipConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayPrivateLinkConfigurationIpConfiguration.fromMap,
+        ),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_appversion_lifecycle.dart';
 import 'application_args.dart';
 import 'application_state.dart';
@@ -168,16 +169,22 @@ import 'application_state.dart';
 /// ```
 class Application extends pulumi.CustomResource {
   late final pulumi.Output<ApplicationAppversionLifecycle?> appversionLifecycle;
+
   /// The ARN assigned by AWS for this Elastic Beanstalk Application.
   late final pulumi.Output<String> arn;
+
   /// Short description of the application
   late final pulumi.Output<String?> description;
+
   /// The name of the application, must be unique within your account
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of tags for the Elastic Beanstalk Application. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -190,18 +197,36 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticbeanstalk/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>('appversionLifecycle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAppversionLifecycle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:elasticbeanstalk/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>(
+      'appversionLifecycle',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAppversionLifecycle.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Application] resource's state with the given [name] and [id].
@@ -223,18 +248,36 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticbeanstalk/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>('appversionLifecycle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAppversionLifecycle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:elasticbeanstalk/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>(
+      'appversionLifecycle',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAppversionLifecycle.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Application] resource.
@@ -246,12 +289,30 @@ class Application extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>('appversionLifecycle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAppversionLifecycle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appversionLifecycle = registerOutput<ApplicationAppversionLifecycle?>(
+      'appversionLifecycle',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAppversionLifecycle.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

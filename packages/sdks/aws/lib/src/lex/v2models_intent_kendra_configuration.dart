@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentKendraConfiguration {
+class const V2modelsIntentKendraConfiguration({
   /// ARN of the Kendra index.
-  final pulumi.Input<String> kendraIndex;
+  required final pulumi.Input<String> kendraIndex,
+
   /// Query filter string for Kendra.
-  final pulumi.Input<String?>? queryFilterString;
+  final pulumi.Input<String?>? queryFilterString,
+
   /// Whether the query filter string is enabled.
-  final pulumi.Input<bool?>? queryFilterStringEnabled;
-
-  /// Creates a new [V2modelsIntentKendraConfiguration].
-  /// [kendraIndex] ARN of the Kendra index.
-  /// [queryFilterString] Query filter string for Kendra.
-  /// [queryFilterStringEnabled] Whether the query filter string is enabled.
-  const V2modelsIntentKendraConfiguration({
-    required this.kendraIndex,
-    this.queryFilterString,
-    this.queryFilterStringEnabled,
-  });
-
+  final pulumi.Input<bool?>? queryFilterStringEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kendraIndex': kendraIndex,
@@ -28,11 +20,17 @@ class V2modelsIntentKendraConfiguration {
     };
   }
 
-  factory V2modelsIntentKendraConfiguration.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentKendraConfiguration(
-      kendraIndex: pulumi.Input.fromValue(map['kendraIndex'] as String),
-      queryFilterString: (() { final guardedValue = map['queryFilterString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryFilterStringEnabled: (() { final guardedValue = map['queryFilterStringEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kendraIndex: pulumi.decodeInput(map['kendraIndex'], pulumi.decodeString),
+      queryFilterString: pulumi.decodeOptionalInput(
+        map['queryFilterString'],
+        pulumi.decodeString,
+      ),
+      queryFilterStringEnabled: pulumi.decodeOptionalInput(
+        map['queryFilterStringEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ActionCustom.
 /// {@endtemplate}
 /// {@macro pulumi_logicapps_action_custom_action_custom_args_doc}
-class ActionCustomArgs {
+class const ActionCustomArgs({
   /// Specifies the JSON Blob defining the Body of this Custom Action.
-  final pulumi.Input<String> body;
+  required final pulumi.Input<String> body,
+
   /// Specifies the ID of the Logic App Workflow. Changing this forces a new resource to be created.
-  final pulumi.Input<String> logicAppId;
+  required final pulumi.Input<String> logicAppId,
+
   /// Specifies the name of the HTTP Action to be created within the Logic App Workflow. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** This name must be unique across all Actions within the Logic App Workflow.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ActionCustomArgs].
-  /// [body] Specifies the JSON Blob defining the Body of this Custom Action.
-  /// [logicAppId] Specifies the ID of the Logic App Workflow. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the HTTP Action to be created within the Logic App Workflow. Changing this forces a new resource to be created.
-  const ActionCustomArgs({
-    required this.body,
-    required this.logicAppId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': body,
@@ -34,11 +26,11 @@ class ActionCustomArgs {
     };
   }
 
-  factory ActionCustomArgs.fromMap(Map<String, dynamic> map) {
-    return ActionCustomArgs(
-      body: pulumi.Input.fromValue(map['body'] as String),
-      logicAppId: pulumi.Input.fromValue(map['logicAppId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeInput(map['body'], pulumi.decodeString),
+      logicAppId: pulumi.decodeInput(map['logicAppId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

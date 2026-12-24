@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField {
+class const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField({
   /// Name of the username field.
-  final pulumi.Input<String> identifier;
-
-  /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField].
-  /// [identifier] Name of the username field.
-  const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField({
-    required this.identifier,
-  });
-
+  required final pulumi.Input<String> identifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identifier': identifier,
-    };
+    return <String, dynamic>{'identifier': identifier};
   }
 
-  factory WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField(
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
     );
   }
 }

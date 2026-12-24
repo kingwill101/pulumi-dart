@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'acl_acl_entry.dart';
 import 'acl_args.dart';
 import 'acl_state.dart';
@@ -394,14 +395,17 @@ class Acl extends pulumi.CustomResource {
   /// The acl entries that apply to the resource pattern. The maximum number of allowed entries is 100.
   /// Structure is documented below.
   late final pulumi.Output<List<AclAclEntry>> aclEntries;
+
   /// The ID to use for the acl, which will become the final component of the acl's name. The structure of `aclId` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. `aclId` is structured like one of the following:
   /// For acls on the cluster: `cluster`
   /// For acls on a single resource within the cluster: `topic/{resource_name}` `consumerGroup/{resource_name}` `transactionalId/{resource_name}`
   /// For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}`
   /// For acls on all resources of a given type (i.e. the wildcard literal '*''): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`).
   late final pulumi.Output<String> aclId;
+
   /// The cluster name.
   late final pulumi.Output<String> cluster;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -409,6 +413,7 @@ class Acl extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// `etag` is used for concurrency control. An `etag` is returned in the
   /// response to `GetAcl` and `CreateAcl`. Callers are required to put that etag
   /// in the request to `UpdateAcl` to ensure that their change will be applied
@@ -416,17 +421,23 @@ class Acl extends pulumi.CustomResource {
   /// A terminal 'T' character in the etag indicates that the AclEntries were
   /// truncated due to repeated field limits.
   late final pulumi.Output<String> etag;
+
   /// ID of the location of the Kafka resource. See https://cloud.google.com/managed-kafka/docs/locations for a list of supported locations.
   late final pulumi.Output<String> location;
+
   /// The name of the acl. The `ACL_ID` segment is used when connecting directly to the cluster. Must be in the format `projects/PROJECT_ID/locations/LOCATION/clusters/CLUSTER_ID/acls/ACL_ID`.
   late final pulumi.Output<String> name;
+
   /// The acl pattern type derived from the name. One of: LITERAL, PREFIXED.
   late final pulumi.Output<String> patternType;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The acl resource name derived from the name. For cluster resource_type, this is always "kafka-cluster". Can be the wildcard literal "*".
   late final pulumi.Output<String> resourceName;
+
   /// The acl resource type derived from the name. One of: CLUSTER, TOPIC, GROUP, TRANSACTIONAL_ID.
   late final pulumi.Output<String> resourceType;
 
@@ -434,17 +445,20 @@ class Acl extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Acl]. {@macro pulumi_managedkafka_acl_acl_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Acl(
-    String name, {
-    AclArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:managedkafka/acl:Acl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    aclEntries = registerOutput<List<AclAclEntry>>('aclEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclAclEntry>(guardedValue, (value) => AclAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
+  Acl(String name, {AclArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:managedkafka/acl:Acl',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    aclEntries = registerOutput<List<AclAclEntry>>(
+      'aclEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclAclEntry.fromMap),
+      ),
+    );
     aclId = registerOutput<String>('aclId');
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -476,12 +490,18 @@ class Acl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/acl:Acl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aclEntries = registerOutput<List<AclAclEntry>>('aclEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclAclEntry>(guardedValue, (value) => AclAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:managedkafka/acl:Acl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aclEntries = registerOutput<List<AclAclEntry>>(
+      'aclEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclAclEntry.fromMap),
+      ),
+    );
     aclId = registerOutput<String>('aclId');
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -503,13 +523,19 @@ class Acl extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aclEntries = registerOutput<List<AclAclEntry>>('aclEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclAclEntry>(guardedValue, (value) => AclAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    aclEntries = registerOutput<List<AclAclEntry>>(
+      'aclEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclAclEntry.fromMap),
+      ),
+    );
     aclId = registerOutput<String>('aclId');
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     patternType = registerOutput<String>('patternType');
     project = registerOutput<String>('project');
     resourceName = registerOutput<String>('resourceName');

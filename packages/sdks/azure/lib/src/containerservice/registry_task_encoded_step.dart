@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistryTaskEncodedStep {
+class const RegistryTaskEncodedStep({
   /// The token (Git PAT or SAS token of storage account blob) associated with the context for this step.
-  final pulumi.Input<String?>? contextAccessToken;
+  final pulumi.Input<String?>? contextAccessToken,
+
   /// The URL (absolute or relative) of the source context for this step.
-  final pulumi.Input<String?>? contextPath;
+  final pulumi.Input<String?>? contextPath,
+
   /// Specifies a map of secret values that can be passed when running a task.
-  final pulumi.Input<Map<String, String>?>? secretValues;
+  final pulumi.Input<Map<String, String>?>? secretValues,
+
   /// The (optionally base64 encoded) content of the build template.
-  final pulumi.Input<String> taskContent;
+  required final pulumi.Input<String> taskContent,
+
   /// The (optionally base64 encoded) content of the build parameters.
-  final pulumi.Input<String?>? valueContent;
+  final pulumi.Input<String?>? valueContent,
+
   /// Specifies a map of values that can be passed when running a task.
-  final pulumi.Input<Map<String, String>?>? values;
-
-  /// Creates a new [RegistryTaskEncodedStep].
-  /// [contextAccessToken] The token (Git PAT or SAS token of storage account blob) associated with the context for this step.
-  /// [contextPath] The URL (absolute or relative) of the source context for this step.
-  /// [secretValues] Specifies a map of secret values that can be passed when running a task.
-  /// [taskContent] The (optionally base64 encoded) content of the build template.
-  /// [valueContent] The (optionally base64 encoded) content of the build parameters.
-  /// [values] Specifies a map of values that can be passed when running a task.
-  const RegistryTaskEncodedStep({
-    this.contextAccessToken,
-    this.contextPath,
-    this.secretValues,
-    required this.taskContent,
-    this.valueContent,
-    this.values,
-  });
-
+  final pulumi.Input<Map<String, String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contextAccessToken': ?contextAccessToken,
@@ -43,14 +32,29 @@ class RegistryTaskEncodedStep {
     };
   }
 
-  factory RegistryTaskEncodedStep.fromMap(Map<String, dynamic> map) {
-    return RegistryTaskEncodedStep(
-      contextAccessToken: (() { final guardedValue = map['contextAccessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contextPath: (() { final guardedValue = map['contextPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretValues: (() { final guardedValue = map['secretValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      taskContent: pulumi.Input.fromValue(map['taskContent'] as String),
-      valueContent: (() { final guardedValue = map['valueContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contextAccessToken: pulumi.decodeOptionalInput(
+        map['contextAccessToken'],
+        pulumi.decodeString,
+      ),
+      contextPath: pulumi.decodeOptionalInput(
+        map['contextPath'],
+        pulumi.decodeString,
+      ),
+      secretValues: pulumi.decodeOptionalInput(
+        map['secretValues'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      taskContent: pulumi.decodeInput(map['taskContent'], pulumi.decodeString),
+      valueContent: pulumi.decodeOptionalInput(
+        map['valueContent'],
+        pulumi.decodeString,
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

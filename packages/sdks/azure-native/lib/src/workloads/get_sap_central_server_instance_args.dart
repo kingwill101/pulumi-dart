@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSapCentralServerInstance.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sap_central_server_instance_args_doc}
-class GetSapCentralServerInstanceArgs {
+class const GetSapCentralServerInstanceArgs({
   /// Central Services Instance resource name string modeled as parameter for auto generation to work correctly.
-  final pulumi.Input<String> centralInstanceName;
+  required final pulumi.Input<String> centralInstanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Virtual Instances for SAP solutions resource
-  final pulumi.Input<String> sapVirtualInstanceName;
-
-  /// Creates a new [GetSapCentralServerInstanceArgs].
-  /// [centralInstanceName] Central Services Instance resource name string modeled as parameter for auto generation to work correctly.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sapVirtualInstanceName] The name of the Virtual Instances for SAP solutions resource
-  const GetSapCentralServerInstanceArgs({
-    required this.centralInstanceName,
-    required this.resourceGroupName,
-    required this.sapVirtualInstanceName,
-  });
-
+  required final pulumi.Input<String> sapVirtualInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'centralInstanceName': centralInstanceName,
@@ -32,11 +24,20 @@ class GetSapCentralServerInstanceArgs {
     };
   }
 
-  factory GetSapCentralServerInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSapCentralServerInstanceArgs(
-      centralInstanceName: pulumi.Input.fromValue(map['centralInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sapVirtualInstanceName: pulumi.Input.fromValue(map['sapVirtualInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      centralInstanceName: pulumi.decodeInput(
+        map['centralInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sapVirtualInstanceName: pulumi.decodeInput(
+        map['sapVirtualInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

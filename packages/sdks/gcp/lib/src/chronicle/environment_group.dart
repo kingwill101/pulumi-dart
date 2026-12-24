@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_group_args.dart';
 import 'environment_group_state.dart';
 
@@ -179,24 +180,32 @@ class EnvironmentGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The EnvironmentGroup description.
   /// This value is optional. This value should be up to
   /// 250 characters, and valid characters are /a-z-/.
   late final pulumi.Output<String> description;
+
   /// The group name.
   late final pulumi.Output<String> displayName;
+
   /// Id of the environment group record.
   late final pulumi.Output<String> environmentGroupId;
+
   /// The environment IDs for the group.
   late final pulumi.Output<List<String>> environmentsIds;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the environment group.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/environmentGroups/{environment_group}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -210,16 +219,22 @@ class EnvironmentGroup extends pulumi.CustomResource {
     EnvironmentGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/environmentGroup:EnvironmentGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/environmentGroup:EnvironmentGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     environmentGroupId = registerOutput<String>('environmentGroupId');
-    environmentsIds = registerOutput<List<String>>('environmentsIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    environmentsIds = registerOutput<List<String>>(
+      'environmentsIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -245,16 +260,22 @@ class EnvironmentGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/environmentGroup:EnvironmentGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/environmentGroup:EnvironmentGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     environmentGroupId = registerOutput<String>('environmentGroupId');
-    environmentsIds = registerOutput<List<String>>('environmentsIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    environmentsIds = registerOutput<List<String>>(
+      'environmentsIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -274,10 +295,16 @@ class EnvironmentGroup extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     environmentGroupId = registerOutput<String>('environmentGroupId');
-    environmentsIds = registerOutput<List<String>>('environmentsIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    environmentsIds = registerOutput<List<String>>(
+      'environmentsIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

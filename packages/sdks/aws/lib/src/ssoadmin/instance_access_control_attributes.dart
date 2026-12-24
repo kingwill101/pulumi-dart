@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_access_control_attributes_args.dart';
 import 'instance_access_control_attributes_attribute.dart';
 import 'instance_access_control_attributes_state.dart';
@@ -259,9 +260,12 @@ import 'instance_access_control_attributes_state.dart';
 /// ```
 class InstanceAccessControlAttributes extends pulumi.CustomResource {
   /// See AccessControlAttribute for more details.
-  late final pulumi.Output<List<InstanceAccessControlAttributesAttribute>> attributes;
+  late final pulumi.Output<List<InstanceAccessControlAttributesAttribute>>
+  attributes;
+
   /// ARN of the SSO Instance.
   late final pulumi.Output<String> instanceArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<String> status;
@@ -276,12 +280,21 @@ class InstanceAccessControlAttributes extends pulumi.CustomResource {
     InstanceAccessControlAttributesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/instanceAccessControlAttributes:InstanceAccessControlAttributes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceAccessControlAttributesAttribute>(guardedValue, (value) => InstanceAccessControlAttributesAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ssoadmin/instanceAccessControlAttributes:InstanceAccessControlAttributes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceAccessControlAttributesAttribute.fromMap,
+        ),
+      ),
+    );
     instanceArn = registerOutput<String>('instanceArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
@@ -307,12 +320,21 @@ class InstanceAccessControlAttributes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/instanceAccessControlAttributes:InstanceAccessControlAttributes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceAccessControlAttributesAttribute>(guardedValue, (value) => InstanceAccessControlAttributesAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ssoadmin/instanceAccessControlAttributes:InstanceAccessControlAttributes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceAccessControlAttributesAttribute.fromMap,
+        ),
+      ),
+    );
     instanceArn = registerOutput<String>('instanceArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
@@ -328,7 +350,16 @@ class InstanceAccessControlAttributes extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceAccessControlAttributesAttribute>(guardedValue, (value) => InstanceAccessControlAttributesAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<InstanceAccessControlAttributesAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceAccessControlAttributesAttribute.fromMap,
+        ),
+      ),
+    );
     instanceArn = registerOutput<String>('instanceArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');

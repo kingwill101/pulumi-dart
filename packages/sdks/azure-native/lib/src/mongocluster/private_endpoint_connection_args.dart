@@ -1,49 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection_properties.dart';
 
 /// {@template pulumi_mongocluster_private_endpoint_connection_args_doc}
 /// The set of arguments for PrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_mongocluster_private_endpoint_connection_args_doc}
-class PrivateEndpointConnectionArgs {
+class const PrivateEndpointConnectionArgs({
   /// The name of the mongo cluster.
-  final pulumi.Input<String> mongoClusterName;
+  required final pulumi.Input<String> mongoClusterName,
+
   /// The name of the private endpoint connection associated with the Azure resource.
-  final pulumi.Input<String?>? privateEndpointConnectionName;
+  final pulumi.Input<String?>? privateEndpointConnectionName,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<PrivateEndpointConnectionProperties?>? properties;
+  final pulumi.Input<PrivateEndpointConnectionProperties?>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [PrivateEndpointConnectionArgs].
-  /// [mongoClusterName] The name of the mongo cluster.
-  /// [privateEndpointConnectionName] The name of the private endpoint connection associated with the Azure resource.
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const PrivateEndpointConnectionArgs({
-    required this.mongoClusterName,
-    this.privateEndpointConnectionName,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mongoClusterName': mongoClusterName,
       'privateEndpointConnectionName': ?privateEndpointConnectionName,
-      'properties': ?pulumi.Input.mapOptionalInputValue<PrivateEndpointConnectionProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            PrivateEndpointConnectionProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory PrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointConnectionArgs(
-      mongoClusterName: pulumi.Input.fromValue(map['mongoClusterName'] as String),
-      privateEndpointConnectionName: (() { final guardedValue = map['privateEndpointConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PrivateEndpointConnectionProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mongoClusterName: pulumi.decodeInput(
+        map['mongoClusterName'],
+        pulumi.decodeString,
+      ),
+      privateEndpointConnectionName: pulumi.decodeOptionalInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        PrivateEndpointConnectionProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

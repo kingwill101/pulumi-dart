@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration to set up an ICA.
-class CertificateAuthorityConfiguration {
+class const CertificateAuthorityConfiguration({
   /// Crypto type: ECC.
-  final pulumi.Input<dynamic> keyType;
-
-  /// Creates a new [CertificateAuthorityConfiguration].
-  /// [keyType] Crypto type: ECC.
-  const CertificateAuthorityConfiguration({
-    required this.keyType,
-  });
-
+  required final pulumi.Input<dynamic> keyType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyType': keyType,
-    };
+    return <String, dynamic>{'keyType': keyType};
   }
 
-  factory CertificateAuthorityConfiguration.fromMap(Map<String, dynamic> map) {
-    return CertificateAuthorityConfiguration(
-      keyType: pulumi.Input.fromValue(map['keyType']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(keyType: pulumi.decodeInput(map['keyType'], (value) => value));
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolutionTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_solution_template_args_doc}
-class GetSolutionTemplateArgs {
+class const GetSolutionTemplateArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the SolutionTemplate
-  final pulumi.Input<String> solutionTemplateName;
-
-  /// Creates a new [GetSolutionTemplateArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionTemplateName] The name of the SolutionTemplate
-  const GetSolutionTemplateArgs({
-    required this.resourceGroupName,
-    required this.solutionTemplateName,
-  });
-
+  required final pulumi.Input<String> solutionTemplateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSolutionTemplateArgs {
     };
   }
 
-  factory GetSolutionTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionTemplateArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionTemplateName: pulumi.Input.fromValue(map['solutionTemplateName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionTemplateName: pulumi.decodeInput(
+        map['solutionTemplateName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

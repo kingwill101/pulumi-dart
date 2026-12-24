@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_map_args.dart';
 import 'route_map_rule_response.dart';
 
@@ -337,18 +338,25 @@ import 'route_map_rule_response.dart';
 class RouteMap extends pulumi.CustomResource {
   /// List of connections which have this RoutMap associated for inbound traffic.
   late final pulumi.Output<List<String>?> associatedInboundConnections;
+
   /// List of connections which have this RoutMap associated for outbound traffic.
   late final pulumi.Output<List<String>?> associatedOutboundConnections;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the RouteMap resource.
   late final pulumi.Output<String> provisioningState;
+
   /// List of RouteMap rules to be applied.
   late final pulumi.Output<List<RouteMapRuleResponse>?> rules;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -361,18 +369,36 @@ class RouteMap extends pulumi.CustomResource {
     RouteMapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:RouteMap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedInboundConnections = registerOutput<List<String>?>('associatedInboundConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    associatedOutboundConnections = registerOutput<List<String>?>('associatedOutboundConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:network:RouteMap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedInboundConnections = registerOutput<List<String>?>(
+      'associatedInboundConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    associatedOutboundConnections = registerOutput<List<String>?>(
+      'associatedOutboundConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    rules = registerOutput<List<RouteMapRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteMapRuleResponse>(guardedValue, (value) => RouteMapRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RouteMapRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteMapRuleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -385,13 +411,31 @@ class RouteMap extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associatedInboundConnections = registerOutput<List<String>?>('associatedInboundConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    associatedOutboundConnections = registerOutput<List<String>?>('associatedOutboundConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedInboundConnections = registerOutput<List<String>?>(
+      'associatedInboundConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    associatedOutboundConnections = registerOutput<List<String>?>(
+      'associatedOutboundConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    rules = registerOutput<List<RouteMapRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteMapRuleResponse>(guardedValue, (value) => RouteMapRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RouteMapRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteMapRuleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

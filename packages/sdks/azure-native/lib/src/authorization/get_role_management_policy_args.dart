@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoleManagementPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_role_management_policy_args_doc}
-class GetRoleManagementPolicyArgs {
+class const GetRoleManagementPolicyArgs({
   /// The name (guid) of the role management policy to get.
-  final pulumi.Input<String> roleManagementPolicyName;
+  required final pulumi.Input<String> roleManagementPolicyName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetRoleManagementPolicyArgs].
-  /// [roleManagementPolicyName] The name (guid) of the role management policy to get.
-  /// [scope] The fully qualified Azure Resource manager identifier of the resource.
-  const GetRoleManagementPolicyArgs({
-    required this.roleManagementPolicyName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleManagementPolicyName': roleManagementPolicyName,
@@ -27,10 +20,13 @@ class GetRoleManagementPolicyArgs {
     };
   }
 
-  factory GetRoleManagementPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoleManagementPolicyArgs(
-      roleManagementPolicyName: pulumi.Input.fromValue(map['roleManagementPolicyName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleManagementPolicyName: pulumi.decodeInput(
+        map['roleManagementPolicyName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

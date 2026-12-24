@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Group connectivity details.
-class GroupConnectivityInformationResponse {
+class const GroupConnectivityInformationResponse({
   /// List of customer visible FQDNs.
-  final pulumi.Input<List<String>?>? customerVisibleFqdns;
+  final pulumi.Input<List<String>?>? customerVisibleFqdns,
+
   /// Group ID.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// Internal FQDN.
-  final pulumi.Input<String> internalFqdn;
+  required final pulumi.Input<String> internalFqdn,
+
   /// Member name.
-  final pulumi.Input<String> memberName;
+  required final pulumi.Input<String> memberName,
+
   /// PrivateLinkService ARM region.
-  final pulumi.Input<String?>? privateLinkServiceArmRegion;
+  final pulumi.Input<String?>? privateLinkServiceArmRegion,
+
   /// Redirect map ID.
-  final pulumi.Input<String?>? redirectMapId;
-
-  /// Creates a new [GroupConnectivityInformationResponse].
-  /// [customerVisibleFqdns] List of customer visible FQDNs.
-  /// [groupId] Group ID.
-  /// [internalFqdn] Internal FQDN.
-  /// [memberName] Member name.
-  /// [privateLinkServiceArmRegion] PrivateLinkService ARM region.
-  /// [redirectMapId] Redirect map ID.
-  const GroupConnectivityInformationResponse({
-    this.customerVisibleFqdns,
-    required this.groupId,
-    required this.internalFqdn,
-    required this.memberName,
-    this.privateLinkServiceArmRegion,
-    this.redirectMapId,
-  });
-
+  final pulumi.Input<String?>? redirectMapId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerVisibleFqdns': ?customerVisibleFqdns,
@@ -44,14 +33,26 @@ class GroupConnectivityInformationResponse {
     };
   }
 
-  factory GroupConnectivityInformationResponse.fromMap(Map<String, dynamic> map) {
-    return GroupConnectivityInformationResponse(
-      customerVisibleFqdns: (() { final guardedValue = map['customerVisibleFqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      internalFqdn: pulumi.Input.fromValue(map['internalFqdn'] as String),
-      memberName: pulumi.Input.fromValue(map['memberName'] as String),
-      privateLinkServiceArmRegion: (() { final guardedValue = map['privateLinkServiceArmRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redirectMapId: (() { final guardedValue = map['redirectMapId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerVisibleFqdns: pulumi.decodeOptionalInput(
+        map['customerVisibleFqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      internalFqdn: pulumi.decodeInput(
+        map['internalFqdn'],
+        pulumi.decodeString,
+      ),
+      memberName: pulumi.decodeInput(map['memberName'], pulumi.decodeString),
+      privateLinkServiceArmRegion: pulumi.decodeOptionalInput(
+        map['privateLinkServiceArmRegion'],
+        pulumi.decodeString,
+      ),
+      redirectMapId: pulumi.decodeOptionalInput(
+        map['redirectMapId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

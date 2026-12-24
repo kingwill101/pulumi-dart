@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of RuleOption
-class RuleOption {
+class const RuleOption({
   /// Property keyword
-  final pulumi.Input<String?>? keyword;
+  final pulumi.Input<String?>? keyword,
+
   /// Property settings
-  final pulumi.Input<List<String>?>? settings;
-
-  /// Creates a new [RuleOption].
-  /// [keyword] Property keyword
-  /// [settings] Property settings
-  const RuleOption({
-    this.keyword,
-    this.settings,
-  });
-
+  final pulumi.Input<List<String>?>? settings,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyword': ?keyword,
-      'settings': ?settings,
-    };
+    return <String, dynamic>{'keyword': ?keyword, 'settings': ?settings};
   }
 
-  factory RuleOption.fromMap(Map<String, dynamic> map) {
-    return RuleOption(
-      keyword: (() { final guardedValue = map['keyword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyword: pulumi.decodeOptionalInput(map['keyword'], pulumi.decodeString),
+      settings: pulumi.decodeOptionalInput(
+        map['settings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataBaseMigrationAssessmentResponseDatabaseAssessments {
-  final pulumi.Input<String?>? appliesToMigrationTargetPlatform;
-  final pulumi.Input<String?>? featureId;
-  final pulumi.Input<String?>? issueCategory;
-  final pulumi.Input<String?>? moreInformation;
-
-  /// Creates a new [DataBaseMigrationAssessmentResponseDatabaseAssessments].
-  /// [appliesToMigrationTargetPlatform] Optional.
-  /// [featureId] Optional.
-  /// [issueCategory] Optional.
-  /// [moreInformation] Optional.
-  const DataBaseMigrationAssessmentResponseDatabaseAssessments({
-    this.appliesToMigrationTargetPlatform,
-    this.featureId,
-    this.issueCategory,
-    this.moreInformation,
-  });
-
+class const DataBaseMigrationAssessmentResponseDatabaseAssessments({
+  final pulumi.Input<String?>? appliesToMigrationTargetPlatform,
+  final pulumi.Input<String?>? featureId,
+  final pulumi.Input<String?>? issueCategory,
+  final pulumi.Input<String?>? moreInformation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appliesToMigrationTargetPlatform': ?appliesToMigrationTargetPlatform,
@@ -29,12 +17,24 @@ class DataBaseMigrationAssessmentResponseDatabaseAssessments {
     };
   }
 
-  factory DataBaseMigrationAssessmentResponseDatabaseAssessments.fromMap(Map<String, dynamic> map) {
-    return DataBaseMigrationAssessmentResponseDatabaseAssessments(
-      appliesToMigrationTargetPlatform: (() { final guardedValue = map['appliesToMigrationTargetPlatform']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureId: (() { final guardedValue = map['featureId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issueCategory: (() { final guardedValue = map['issueCategory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      moreInformation: (() { final guardedValue = map['moreInformation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appliesToMigrationTargetPlatform: pulumi.decodeOptionalInput(
+        map['appliesToMigrationTargetPlatform'],
+        pulumi.decodeString,
+      ),
+      featureId: pulumi.decodeOptionalInput(
+        map['featureId'],
+        pulumi.decodeString,
+      ),
+      issueCategory: pulumi.decodeOptionalInput(
+        map['issueCategory'],
+        pulumi.decodeString,
+      ),
+      moreInformation: pulumi.decodeOptionalInput(
+        map['moreInformation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

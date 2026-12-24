@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 import 'provider_terraform_config_result.dart';
 
@@ -23,11 +24,11 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'mysql',
-          name,
-          pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
-          pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
-        ) {
+         'mysql',
+         name,
+         pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
+         pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
+       ) {
     authenticationPlugin = registerOutput<String?>('authenticationPlugin');
     endpoint = registerOutput<String?>('endpoint');
     password = registerOutput<String?>('password');

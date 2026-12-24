@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_storagesync_get_cloud_endpoint_args_doc}
-class GetCloudEndpointArgs {
+class const GetCloudEndpointArgs({
   /// Name of Cloud Endpoint object.
-  final pulumi.Input<String> cloudEndpointName;
+  required final pulumi.Input<String> cloudEndpointName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Storage Sync Service resource.
-  final pulumi.Input<String> storageSyncServiceName;
+  required final pulumi.Input<String> storageSyncServiceName,
+
   /// Name of Sync Group resource.
-  final pulumi.Input<String> syncGroupName;
-
-  /// Creates a new [GetCloudEndpointArgs].
-  /// [cloudEndpointName] Name of Cloud Endpoint object.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageSyncServiceName] Name of Storage Sync Service resource.
-  /// [syncGroupName] Name of Sync Group resource.
-  const GetCloudEndpointArgs({
-    required this.cloudEndpointName,
-    required this.resourceGroupName,
-    required this.storageSyncServiceName,
-    required this.syncGroupName,
-  });
-
+  required final pulumi.Input<String> syncGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudEndpointName': cloudEndpointName,
@@ -37,12 +28,24 @@ class GetCloudEndpointArgs {
     };
   }
 
-  factory GetCloudEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudEndpointArgs(
-      cloudEndpointName: pulumi.Input.fromValue(map['cloudEndpointName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageSyncServiceName: pulumi.Input.fromValue(map['storageSyncServiceName'] as String),
-      syncGroupName: pulumi.Input.fromValue(map['syncGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudEndpointName: pulumi.decodeInput(
+        map['cloudEndpointName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageSyncServiceName: pulumi.decodeInput(
+        map['storageSyncServiceName'],
+        pulumi.decodeString,
+      ),
+      syncGroupName: pulumi.decodeInput(
+        map['syncGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

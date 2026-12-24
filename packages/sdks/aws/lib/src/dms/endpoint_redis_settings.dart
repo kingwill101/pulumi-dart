@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointRedisSettings {
+class const EndpointRedisSettings({
   /// The password provided with the auth-role and auth-token options of the AuthType setting for a Redis target endpoint.
-  final pulumi.Input<String?>? authPassword;
+  final pulumi.Input<String?>? authPassword,
+
   /// The type of authentication to perform when connecting to a Redis target. Options include `none`, `auth-token`, and `auth-role`. The `auth-token` option requires an `authPassword` value to be provided. The `auth-role` option requires `authUserName` and `authPassword` values to be provided.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// The username provided with the `auth-role` option of the AuthType setting for a Redis target endpoint.
-  final pulumi.Input<String?>? authUserName;
+  final pulumi.Input<String?>? authUserName,
+
   /// TCP port for the endpoint.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Fully qualified domain name of the endpoint.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// ARN for the certificate authority (CA) that DMS uses to connect to your Redis target endpoint.
-  final pulumi.Input<String?>? sslCaCertificateArn;
+  final pulumi.Input<String?>? sslCaCertificateArn,
+
   /// The plaintext option doesn't provide TLS encryption for traffic between endpoint and database. Options include `plaintext`, `ssl-encryption`. The default is `ssl-encryption`.
-  final pulumi.Input<String?>? sslSecurityProtocol;
-
-  /// Creates a new [EndpointRedisSettings].
-  /// [authPassword] The password provided with the auth-role and auth-token options of the AuthType setting for a Redis target endpoint.
-  /// [authType] The type of authentication to perform when connecting to a Redis target. Options include `none`, `auth-token`, and `auth-role`. The `auth-token` option requires an `authPassword` value to be provided. The `auth-role` option requires `authUserName` and `authPassword` values to be provided.
-  /// [authUserName] The username provided with the `auth-role` option of the AuthType setting for a Redis target endpoint.
-  /// [port] TCP port for the endpoint.
-  /// [serverName] Fully qualified domain name of the endpoint.
-  /// [sslCaCertificateArn] ARN for the certificate authority (CA) that DMS uses to connect to your Redis target endpoint.
-  /// [sslSecurityProtocol] The plaintext option doesn't provide TLS encryption for traffic between endpoint and database. Options include `plaintext`, `ssl-encryption`. The default is `ssl-encryption`.
-  const EndpointRedisSettings({
-    this.authPassword,
-    required this.authType,
-    this.authUserName,
-    required this.port,
-    required this.serverName,
-    this.sslCaCertificateArn,
-    this.sslSecurityProtocol,
-  });
-
+  final pulumi.Input<String?>? sslSecurityProtocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authPassword': ?authPassword,
@@ -48,15 +36,27 @@ class EndpointRedisSettings {
     };
   }
 
-  factory EndpointRedisSettings.fromMap(Map<String, dynamic> map) {
-    return EndpointRedisSettings(
-      authPassword: (() { final guardedValue = map['authPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      authUserName: (() { final guardedValue = map['authUserName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      sslCaCertificateArn: (() { final guardedValue = map['sslCaCertificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sslSecurityProtocol: (() { final guardedValue = map['sslSecurityProtocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authPassword: pulumi.decodeOptionalInput(
+        map['authPassword'],
+        pulumi.decodeString,
+      ),
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      authUserName: pulumi.decodeOptionalInput(
+        map['authUserName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      sslCaCertificateArn: pulumi.decodeOptionalInput(
+        map['sslCaCertificateArn'],
+        pulumi.decodeString,
+      ),
+      sslSecurityProtocol: pulumi.decodeOptionalInput(
+        map['sslSecurityProtocol'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

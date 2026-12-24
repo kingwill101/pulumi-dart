@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The node image upgrade to be applied to the target nodes in update run.
-class NodeImageSelection {
+class const NodeImageSelection({
   /// The node image upgrade type.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [NodeImageSelection].
-  /// [type] The node image upgrade type.
-  const NodeImageSelection({
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory NodeImageSelection.fromMap(Map<String, dynamic> map) {
-    return NodeImageSelection(
-      type: pulumi.Input.fromValue(map['type']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], (value) => value));
   }
 }

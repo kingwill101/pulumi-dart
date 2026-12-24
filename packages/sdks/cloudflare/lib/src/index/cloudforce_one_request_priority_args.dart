@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CloudforceOneRequestPriority.
 /// {@endtemplate}
 /// {@macro pulumi_index_cloudforce_one_request_priority_cloudforce_one_request_priority_args_doc}
-class CloudforceOneRequestPriorityArgs {
+class const CloudforceOneRequestPriorityArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// List of labels.
-  final pulumi.Input<List<String>> labels;
+  required final pulumi.Input<List<String>> labels,
+
   /// Priority.
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// Requirement.
-  final pulumi.Input<String> requirement;
+  required final pulumi.Input<String> requirement,
+
   /// The CISA defined Traffic Light Protocol (TLP).
   /// Available values: "clear", "amber", "amber-strict", "green", "red".
-  final pulumi.Input<String> tlp;
-
-  /// Creates a new [CloudforceOneRequestPriorityArgs].
-  /// [accountId] Identifier.
-  /// [labels] List of labels.
-  /// [priority] Priority.
-  /// [requirement] Requirement.
-  /// [tlp] The CISA defined Traffic Light Protocol (TLP).
-  const CloudforceOneRequestPriorityArgs({
-    required this.accountId,
-    required this.labels,
-    required this.priority,
-    required this.requirement,
-    required this.tlp,
-  });
-
+  required final pulumi.Input<String> tlp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -43,13 +33,16 @@ class CloudforceOneRequestPriorityArgs {
     };
   }
 
-  factory CloudforceOneRequestPriorityArgs.fromMap(Map<String, dynamic> map) {
-    return CloudforceOneRequestPriorityArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      labels: pulumi.Input.fromValue((map['labels'] as List).cast<String>()),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      requirement: pulumi.Input.fromValue(map['requirement'] as String),
-      tlp: pulumi.Input.fromValue(map['tlp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      requirement: pulumi.decodeInput(map['requirement'], pulumi.decodeString),
+      tlp: pulumi.decodeInput(map['tlp'], pulumi.decodeString),
     );
   }
 }

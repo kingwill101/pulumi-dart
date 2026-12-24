@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProject.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v1_get_project_args_doc}
-class GetProjectArgs {
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetProjectArgs].
-  /// [project] Optional.
-  const GetProjectArgs({
-    this.project,
-  });
-
+class const GetProjectArgs({final pulumi.Input<String?>? project}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_package_args.dart';
 import 'get_access_package_catalog_args.dart';
 import 'get_access_package_catalog_result.dart';
@@ -280,11 +281,13 @@ pulumi.Output<GetAccessPackageResult> getAccessPackageOutput(
   GetAccessPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getAccessPackage:getAccessPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getAccessPackage:getAccessPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPackageResult.fromMap);
 }
 
 /// i
@@ -523,11 +526,13 @@ pulumi.Output<GetAccessPackageCatalogResult> getAccessPackageCatalogOutput(
   GetAccessPackageCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getAccessPackageCatalog:getAccessPackageCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPackageCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getAccessPackageCatalog:getAccessPackageCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPackageCatalogResult.fromMap);
 }
 
 /// Gets information about an access package catalog role.
@@ -761,15 +766,18 @@ Future<GetAccessPackageCatalogRoleResult> getAccessPackageCatalogRole(
   return GetAccessPackageCatalogRoleResult.fromMap(result);
 }
 
-pulumi.Output<GetAccessPackageCatalogRoleResult> getAccessPackageCatalogRoleOutput(
+pulumi.Output<GetAccessPackageCatalogRoleResult>
+getAccessPackageCatalogRoleOutput(
   GetAccessPackageCatalogRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getAccessPackageCatalogRole:getAccessPackageCatalogRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPackageCatalogRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getAccessPackageCatalogRole:getAccessPackageCatalogRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPackageCatalogRoleResult.fromMap);
 }
 
 /// Gets information about an adminisrative unit in Azure Active Directory.
@@ -1007,11 +1015,13 @@ pulumi.Output<GetAdministrativeUnitResult> getAdministrativeUnitOutput(
   GetAdministrativeUnitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getAdministrativeUnit:getAdministrativeUnit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdministrativeUnitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getAdministrativeUnit:getAdministrativeUnit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdministrativeUnitResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Application within Azure Active Directory.
@@ -1158,11 +1168,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Use this data source to discover application IDs for APIs published by Microsoft.
@@ -1538,8 +1550,7 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetApplicationPublishedAppIdsResult> getApplicationPublishedAppIds(
-  {
+Future<GetApplicationPublishedAppIdsResult> getApplicationPublishedAppIds({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1551,15 +1562,15 @@ Future<GetApplicationPublishedAppIdsResult> getApplicationPublishedAppIds(
   return GetApplicationPublishedAppIdsResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationPublishedAppIdsResult> getApplicationPublishedAppIdsOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getApplicationPublishedAppIds:getApplicationPublishedAppIds',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetApplicationPublishedAppIdsResult.fromMap);
+pulumi.Output<GetApplicationPublishedAppIdsResult>
+getApplicationPublishedAppIdsOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getApplicationPublishedAppIds:getApplicationPublishedAppIds',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetApplicationPublishedAppIdsResult.fromMap);
 }
 
 /// Use this data source to access information about an Application Template from the [Azure AD App Gallery](https://azuremarketplace.microsoft.com/en-US/marketplace/apps/category/azure-active-directory-apps).
@@ -1702,11 +1713,13 @@ pulumi.Output<GetApplicationTemplateResult> getApplicationTemplateOutput(
   GetApplicationTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getApplicationTemplate:getApplicationTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getApplicationTemplate:getApplicationTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationTemplateResult.fromMap);
 }
 
 /// Use this data source to retrieve information about an authentication strength policy within Azure Active Directory. This can be used to read either the built-in policies supplied by Microsoft, or custom policies created in the tenant.
@@ -2049,15 +2062,18 @@ Future<GetAuthenticationStrengthPolicyResult> getAuthenticationStrengthPolicy(
   return GetAuthenticationStrengthPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticationStrengthPolicyResult> getAuthenticationStrengthPolicyOutput(
+pulumi.Output<GetAuthenticationStrengthPolicyResult>
+getAuthenticationStrengthPolicyOutput(
   GetAuthenticationStrengthPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getAuthenticationStrengthPolicy:getAuthenticationStrengthPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticationStrengthPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getAuthenticationStrengthPolicy:getAuthenticationStrengthPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticationStrengthPolicyResult.fromMap);
 }
 
 /// Use this data source to access the configuration of the AzureAD provider.
@@ -2170,8 +2186,7 @@ pulumi.Output<GetAuthenticationStrengthPolicyResult> getAuthenticationStrengthPo
 ///   objectId: ${current.objectId}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetClientConfigResult> getClientConfig(
-  {
+Future<GetClientConfigResult> getClientConfig({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2183,15 +2198,16 @@ Future<GetClientConfigResult> getClientConfig(
   return GetClientConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetClientConfigResult> getClientConfigOutput(
-  {
+pulumi.Output<GetClientConfigResult> getClientConfigOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getClientConfig:getClientConfig',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetClientConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getClientConfig:getClientConfig',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetClientConfigResult.fromMap);
 }
 
 /// Retrieves the OData type for a generic directory object having the provided object ID.
@@ -2347,11 +2363,13 @@ pulumi.Output<GetDirectoryObjectResult> getDirectoryObjectOutput(
   GetDirectoryObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getDirectoryObject:getDirectoryObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDirectoryObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getDirectoryObject:getDirectoryObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDirectoryObjectResult.fromMap);
 }
 
 /// Use this data source to access information about directory role templates within Azure Active Directory.
@@ -2468,8 +2486,7 @@ pulumi.Output<GetDirectoryObjectResult> getDirectoryObjectOutput(
 ///   roles: ${current.objectIds}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplates(
-  {
+Future<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplates({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2481,15 +2498,16 @@ Future<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplates(
   return GetDirectoryRoleTemplatesResult.fromMap(result);
 }
 
-pulumi.Output<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplatesOutput(
-  {
+pulumi.Output<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplatesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getDirectoryRoleTemplates:getDirectoryRoleTemplates',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDirectoryRoleTemplatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getDirectoryRoleTemplates:getDirectoryRoleTemplates',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDirectoryRoleTemplatesResult.fromMap);
 }
 
 /// Use this data source to access information about activated directory roles within Azure Active Directory.
@@ -2606,8 +2624,7 @@ pulumi.Output<GetDirectoryRoleTemplatesResult> getDirectoryRoleTemplatesOutput(
 ///   roles: ${current.objectIds}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDirectoryRolesResult> getDirectoryRoles(
-  {
+Future<GetDirectoryRolesResult> getDirectoryRoles({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2619,15 +2636,16 @@ Future<GetDirectoryRolesResult> getDirectoryRoles(
   return GetDirectoryRolesResult.fromMap(result);
 }
 
-pulumi.Output<GetDirectoryRolesResult> getDirectoryRolesOutput(
-  {
+pulumi.Output<GetDirectoryRolesResult> getDirectoryRolesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getDirectoryRoles:getDirectoryRoles',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDirectoryRolesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getDirectoryRoles:getDirectoryRoles',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDirectoryRolesResult.fromMap);
 }
 
 /// Use this data source to access information about existing Domains within Azure Active Directory.
@@ -2755,11 +2773,13 @@ pulumi.Output<GetDomainsResult> getDomainsOutput(
   GetDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getDomains:getDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getDomains:getDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainsResult.fromMap);
 }
 
 /// Gets information about an Azure Active Directory group.
@@ -2901,11 +2921,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Use this data source to retrieve a role policy for an Azure AD group.
@@ -3079,15 +3101,18 @@ Future<GetGroupRoleManagementPolicyResult> getGroupRoleManagementPolicy(
   return GetGroupRoleManagementPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetGroupRoleManagementPolicyResult> getGroupRoleManagementPolicyOutput(
+pulumi.Output<GetGroupRoleManagementPolicyResult>
+getGroupRoleManagementPolicyOutput(
   GetGroupRoleManagementPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getGroupRoleManagementPolicy:getGroupRoleManagementPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupRoleManagementPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getGroupRoleManagementPolicy:getGroupRoleManagementPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupRoleManagementPolicyResult.fromMap);
 }
 
 /// Gets Object IDs or Display Names for multiple Azure Active Directory groups.
@@ -3667,11 +3692,13 @@ pulumi.Output<GetGroupsResult> getGroupsOutput(
   GetGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getGroups:getGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getGroups:getGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupsResult.fromMap);
 }
 
 /// Gets information about a Named Location within Azure Active Directory.
@@ -3828,11 +3855,13 @@ pulumi.Output<GetNamedLocationResult> getNamedLocationOutput(
   GetNamedLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getNamedLocation:getNamedLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamedLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getNamedLocation:getNamedLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamedLocationResult.fromMap);
 }
 
 /// Gets information about an existing service principal associated with an application within Azure Active Directory.
@@ -4173,11 +4202,13 @@ pulumi.Output<GetServicePrincipalResult> getServicePrincipalOutput(
   GetServicePrincipalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getServicePrincipal:getServicePrincipal',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePrincipalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getServicePrincipal:getServicePrincipal',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePrincipalResult.fromMap);
 }
 
 /// Gets basic information for multiple Azure Active Directory service principals.
@@ -4581,11 +4612,13 @@ pulumi.Output<GetServicePrincipalsResult> getServicePrincipalsOutput(
   GetServicePrincipalsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getServicePrincipals:getServicePrincipals',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePrincipalsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getServicePrincipals:getServicePrincipals',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePrincipalsResult.fromMap);
 }
 
 /// Gets information about an Azure Active Directory user.
@@ -4718,11 +4751,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Gets basic information for multiple Azure Active Directory users.
@@ -4872,9 +4907,11 @@ pulumi.Output<GetUsersResult> getUsersOutput(
   GetUsersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azuread:index/getUsers:getUsers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUsersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azuread:index/getUsers:getUsers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUsersResult.fromMap);
 }

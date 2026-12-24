@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVersion.
-class GetVersionDialogflowV2beta1Result {
+class const GetVersionDialogflowV2beta1Result({
   /// The creation time of this version. This field is read-only, i.e., it cannot be set by create and update methods.
-  final String? createTime;
+  final String? createTime,
+
   /// Optional. The developer-provided description of this version.
-  final String? description;
+  final String? description,
+
   /// The unique identifier of this agent version. Supported formats: - `projects//agent/versions/` - `projects//locations//agent/versions/`
-  final String? name;
+  final String? name,
+
   /// The status of this version. This field is read-only and cannot be set by create and update methods.
-  final String? status;
+  final String? status,
+
   /// The sequential number of this version. This field is read-only which means it cannot be set by create and update methods.
-  final int? versionNumber;
-
-  /// Creates a new [GetVersionDialogflowV2beta1Result].
-  /// [createTime] The creation time of this version. This field is read-only, i.e., it cannot be set by create and update methods.
-  /// [description] Optional. The developer-provided description of this version.
-  /// [name] The unique identifier of this agent version. Supported formats: - `projects//agent/versions/` - `projects//locations//agent/versions/`
-  /// [status] The status of this version. This field is read-only and cannot be set by create and update methods.
-  /// [versionNumber] The sequential number of this version. This field is read-only which means it cannot be set by create and update methods.
-  const GetVersionDialogflowV2beta1Result({
-    this.createTime,
-    this.description,
-    this.name,
-    this.status,
-    this.versionNumber,
-  });
-
+  final int? versionNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -38,13 +29,19 @@ class GetVersionDialogflowV2beta1Result {
     };
   }
 
-  factory GetVersionDialogflowV2beta1Result.fromMap(Map<String, dynamic> map) {
-    return GetVersionDialogflowV2beta1Result(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      versionNumber: (() { final guardedValue = map['versionNumber']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      versionNumber: pulumi.decodeOptional(
+        map['versionNumber'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

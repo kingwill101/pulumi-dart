@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOauthClient.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_oauth_client_get_oauth_client_args_doc}
-class GetOauthClientArgs {
+class const GetOauthClientArgs({
   /// Account identifier tag.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The unique identifier for an OAuth client.
-  final pulumi.Input<String> oauthClientId;
-
-  /// Creates a new [GetOauthClientArgs].
-  /// [accountId] Account identifier tag.
-  /// [oauthClientId] The unique identifier for an OAuth client.
-  const GetOauthClientArgs({
-    required this.accountId,
-    required this.oauthClientId,
-  });
-
+  required final pulumi.Input<String> oauthClientId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -27,10 +20,13 @@ class GetOauthClientArgs {
     };
   }
 
-  factory GetOauthClientArgs.fromMap(Map<String, dynamic> map) {
-    return GetOauthClientArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      oauthClientId: pulumi.Input.fromValue(map['oauthClientId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      oauthClientId: pulumi.decodeInput(
+        map['oauthClientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

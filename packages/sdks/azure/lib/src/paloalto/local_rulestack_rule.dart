@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_rulestack_rule_args.dart';
 import 'local_rulestack_rule_category.dart';
 import 'local_rulestack_rule_destination.dart';
@@ -315,44 +316,62 @@ import 'local_rulestack_rule_state.dart';
 class LocalRulestackRule extends pulumi.CustomResource {
   /// The action to take on the rule being triggered. Possible values are `Allow`, `DenyResetBoth`, `DenyResetServer` and `DenySilent`.
   late final pulumi.Output<String> action;
+
   /// Specifies a list of Applications.
   late final pulumi.Output<List<String>> applications;
+
   /// The comment for Audit purposes.
   late final pulumi.Output<String?> auditComment;
+
   /// A `category` block as defined below.
   late final pulumi.Output<LocalRulestackRuleCategory?> category;
+
   /// The type of Decryption to perform on the rule. Possible values include `SSLInboundInspection`, `SSLOutboundInspection`, and `None`. Defaults to `None`.
   late final pulumi.Output<String?> decryptionRuleType;
+
   /// The description for the rule.
   late final pulumi.Output<String?> description;
+
   /// One or more `destination` blocks as defined below.
   late final pulumi.Output<LocalRulestackRuleDestination> destination;
+
   /// Should this Rule be enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The ID of the certificate for inbound inspection. Only valid when `decryptionRuleType` is set to `SSLInboundInspection`.
   late final pulumi.Output<String?> inspectionCertificateId;
+
   /// Should Logging be enabled? Defaults to `false`.
   late final pulumi.Output<bool?> loggingEnabled;
+
   /// The name which should be used for this Palo Alto Local Rulestack Rule.
   late final pulumi.Output<String> name;
+
   /// Should the inverse of the Destination configuration be used. Defaults to `false`.
   late final pulumi.Output<bool?> negateDestination;
+
   /// Should the inverse of the Source configuration be used. Defaults to `false`.
   late final pulumi.Output<bool?> negateSource;
+
   /// The Priority of this rule. Rules are executed in numerical order. Possible values are between 1 and 1000000. Changing this forces a new Palo Alto Local Rulestack Rule to be created.
   ///
   /// &gt; **Note:** This is the primary identifier of a rule, as such it is not possible to change the Priority of a rule once created.
   late final pulumi.Output<int> priority;
+
   /// The Protocol and port to use in the form `[protocol]:[portNumber]` e.g. `TCP:8080` or `UDP:53`. Conflicts with `protocolPorts`.
   ///
   /// &gt; **Note:** In 4.0 or later versions, the default of `protocol` will no longer be set by provider, exactly one of `protocol` and `protocolPorts` must be specified. You need to explicitly specify `protocol="application-default"` to keep the the current default of the `protocol`.
   late final pulumi.Output<String?> protocol;
+
   /// Specifies a list of Protocol:Port entries. E.g. `[ "TCP:80", "UDP:5431" ]`. Conflicts with `protocol`.
   late final pulumi.Output<List<String>?> protocolPorts;
+
   /// The ID of the Local Rulestack in which to create this Rule. Changing this forces a new Palo Alto Local Rulestack Rule to be created.
   late final pulumi.Output<String> rulestackId;
+
   /// One or more `source` blocks as defined below.
   late final pulumi.Output<LocalRulestackRuleSource> source;
+
   /// A mapping of tags which should be assigned to the Palo Alto Local Rulestack Rule.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -365,30 +384,64 @@ class LocalRulestackRule extends pulumi.CustomResource {
     LocalRulestackRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackRule:LocalRulestackRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:paloalto/localRulestackRule:LocalRulestackRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     action = registerOutput<String>('action');
-    applications = registerOutput<List<String>>('applications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    applications = registerOutput<List<String>>(
+      'applications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auditComment = registerOutput<String?>('auditComment');
-    category = registerOutput<LocalRulestackRuleCategory?>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<LocalRulestackRuleCategory?>(
+      'category',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleCategory.fromMap),
+    );
     decryptionRuleType = registerOutput<String?>('decryptionRuleType');
     description = registerOutput<String?>('description');
-    destination = registerOutput<LocalRulestackRuleDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<LocalRulestackRuleDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalRulestackRuleDestination.fromMap,
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    inspectionCertificateId = registerOutput<String?>('inspectionCertificateId');
+    inspectionCertificateId = registerOutput<String?>(
+      'inspectionCertificateId',
+    );
     loggingEnabled = registerOutput<bool?>('loggingEnabled');
     this.name = registerOutput<String>('name');
     negateDestination = registerOutput<bool?>('negateDestination');
     negateSource = registerOutput<bool?>('negateSource');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String?>('protocol');
-    protocolPorts = registerOutput<List<String>?>('protocolPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocolPorts = registerOutput<List<String>?>(
+      'protocolPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
-    source = registerOutput<LocalRulestackRuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<LocalRulestackRuleSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LocalRulestackRule] resource's state with the given [name] and [id].
@@ -410,30 +463,64 @@ class LocalRulestackRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackRule:LocalRulestackRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:paloalto/localRulestackRule:LocalRulestackRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
-    applications = registerOutput<List<String>>('applications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    applications = registerOutput<List<String>>(
+      'applications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auditComment = registerOutput<String?>('auditComment');
-    category = registerOutput<LocalRulestackRuleCategory?>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<LocalRulestackRuleCategory?>(
+      'category',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleCategory.fromMap),
+    );
     decryptionRuleType = registerOutput<String?>('decryptionRuleType');
     description = registerOutput<String?>('description');
-    destination = registerOutput<LocalRulestackRuleDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<LocalRulestackRuleDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalRulestackRuleDestination.fromMap,
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    inspectionCertificateId = registerOutput<String?>('inspectionCertificateId');
+    inspectionCertificateId = registerOutput<String?>(
+      'inspectionCertificateId',
+    );
     loggingEnabled = registerOutput<bool?>('loggingEnabled');
     this.name = registerOutput<String>('name');
     negateDestination = registerOutput<bool?>('negateDestination');
     negateSource = registerOutput<bool?>('negateSource');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String?>('protocol');
-    protocolPorts = registerOutput<List<String>?>('protocolPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocolPorts = registerOutput<List<String>?>(
+      'protocolPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
-    source = registerOutput<LocalRulestackRuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<LocalRulestackRuleSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LocalRulestackRule] resource.
@@ -446,23 +533,57 @@ class LocalRulestackRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     action = registerOutput<String>('action');
-    applications = registerOutput<List<String>>('applications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    applications = registerOutput<List<String>>(
+      'applications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auditComment = registerOutput<String?>('auditComment');
-    category = registerOutput<LocalRulestackRuleCategory?>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<LocalRulestackRuleCategory?>(
+      'category',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleCategory.fromMap),
+    );
     decryptionRuleType = registerOutput<String?>('decryptionRuleType');
     description = registerOutput<String?>('description');
-    destination = registerOutput<LocalRulestackRuleDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<LocalRulestackRuleDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocalRulestackRuleDestination.fromMap,
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    inspectionCertificateId = registerOutput<String?>('inspectionCertificateId');
+    inspectionCertificateId = registerOutput<String?>(
+      'inspectionCertificateId',
+    );
     loggingEnabled = registerOutput<bool?>('loggingEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     negateDestination = registerOutput<bool?>('negateDestination');
     negateSource = registerOutput<bool?>('negateSource');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String?>('protocol');
-    protocolPorts = registerOutput<List<String>?>('protocolPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocolPorts = registerOutput<List<String>?>(
+      'protocolPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
-    source = registerOutput<LocalRulestackRuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocalRulestackRuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<LocalRulestackRuleSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocalRulestackRuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

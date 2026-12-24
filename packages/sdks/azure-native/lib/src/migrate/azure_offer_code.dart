@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Offer Code.
-enum AzureOfferCode implements pulumi.PulumiEnum<String> {
+enum AzureOfferCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   msazr0003P("MSAZR0003P"),
   msazr0044P("MSAZR0044P"),
@@ -46,16 +47,50 @@ enum AzureOfferCode implements pulumi.PulumiEnum<String> {
   savingsPlan1Year("SavingsPlan1Year"),
   savingsPlan3Year("SavingsPlan3Year");
 
-  const AzureOfferCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureOfferCode fromValue(String value) {
-    for (final item in AzureOfferCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureOfferCode value: $value');
-  }
+  static AzureOfferCode fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "MSAZR0003P" => .msazr0003P,
+    "MSAZR0044P" => .msazr0044P,
+    "MSAZR0059P" => .msazr0059P,
+    "MSAZR0060P" => .msazr0060P,
+    "MSAZR0062P" => .msazr0062P,
+    "MSAZR0063P" => .msazr0063P,
+    "MSAZR0064P" => .msazr0064P,
+    "MSAZR0029P" => .msazr0029P,
+    "MSAZR0022P" => .msazr0022P,
+    "MSAZR0023P" => .msazr0023P,
+    "MSAZR0148P" => .msazr0148P,
+    "MSAZR0025P" => .msazr0025P,
+    "MSAZR0036P" => .msazr0036P,
+    "MSAZR0120P" => .msazr0120P,
+    "MSAZR0121P" => .msazr0121P,
+    "MSAZR0122P" => .msazr0122P,
+    "MSAZR0123P" => .msazr0123P,
+    "MSAZR0124P" => .msazr0124P,
+    "MSAZR0125P" => .msazr0125P,
+    "MSAZR0126P" => .msazr0126P,
+    "MSAZR0127P" => .msazr0127P,
+    "MSAZR0128P" => .msazr0128P,
+    "MSAZR0129P" => .msazr0129P,
+    "MSAZR0130P" => .msazr0130P,
+    "MSAZR0111P" => .msazr0111P,
+    "MSAZR0144P" => .msazr0144P,
+    "MSAZR0149P" => .msazr0149P,
+    "MSMCAZR0044P" => .msmcazr0044P,
+    "MSMCAZR0059P" => .msmcazr0059P,
+    "MSMCAZR0060P" => .msmcazr0060P,
+    "MSMCAZR0063P" => .msmcazr0063P,
+    "MSMCAZR0120P" => .msmcazr0120P,
+    "MSMCAZR0121P" => .msmcazr0121P,
+    "MSMCAZR0125P" => .msmcazr0125P,
+    "MSMCAZR0128P" => .msmcazr0128P,
+    "MSAZRDE0003P" => .msazrde0003P,
+    "MSAZRDE0044P" => .msazrde0044P,
+    "MSAZRUSGOV0003P" => .msazrusgov0003P,
+    "EA" => .eA,
+    "MSAZR0243P" => .msazr0243P,
+    "SavingsPlan1Year" => .savingsPlan1Year,
+    "SavingsPlan3Year" => .savingsPlan3Year,
+    _ => throw ArgumentError('Unknown AzureOfferCode value: $value'),
+  };
 }

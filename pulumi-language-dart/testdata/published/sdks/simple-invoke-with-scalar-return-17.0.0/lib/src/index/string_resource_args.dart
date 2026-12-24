@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StringResource.
 /// {@endtemplate}
 /// {@macro pulumi_index_string_resource_args_doc}
-class StringResourceArgs {
-  final pulumi.Input<String> text;
-
-  /// Creates a new [StringResourceArgs].
-  /// [text] Required.
-  const StringResourceArgs({
-    required this.text,
-  });
-
+class const StringResourceArgs({
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'text': text,
     };
   }
 
-  factory StringResourceArgs.fromMap(Map<String, dynamic> map) {
-    return StringResourceArgs(
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

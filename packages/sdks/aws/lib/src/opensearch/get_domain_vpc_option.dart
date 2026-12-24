@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainVpcOption {
+class const GetDomainVpcOption({
   /// Availability zones used by the domain.
-  final pulumi.Input<List<String>> availabilityZones;
+  required final pulumi.Input<List<String>> availabilityZones,
+
   /// Security groups used by the domain.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// Subnets used by the domain.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// VPC used by the domain.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [GetDomainVpcOption].
-  /// [availabilityZones] Availability zones used by the domain.
-  /// [securityGroupIds] Security groups used by the domain.
-  /// [subnetIds] Subnets used by the domain.
-  /// [vpcId] VPC used by the domain.
-  const GetDomainVpcOption({
-    required this.availabilityZones,
-    required this.securityGroupIds,
-    required this.subnetIds,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZones': availabilityZones,
@@ -33,12 +24,21 @@ class GetDomainVpcOption {
     };
   }
 
-  factory GetDomainVpcOption.fromMap(Map<String, dynamic> map) {
-    return GetDomainVpcOption(
-      availabilityZones: pulumi.Input.fromValue((map['availabilityZones'] as List).cast<String>()),
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZones: pulumi.decodeInput(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

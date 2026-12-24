@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authenticated_origin_pulls_hostname_certificate_args.dart';
 import 'authenticated_origin_pulls_hostname_certificate_state.dart';
 
@@ -490,24 +491,33 @@ import 'authenticated_origin_pulls_hostname_certificate_state.dart';
 /// ```sh
 /// $ pulumi import cloudflare:index/authenticatedOriginPullsHostnameCertificate:AuthenticatedOriginPullsHostnameCertificate example '<zone_id>/<certificate_id>'
 /// ```
-class AuthenticatedOriginPullsHostnameCertificate extends pulumi.CustomResource {
+class AuthenticatedOriginPullsHostnameCertificate
+    extends pulumi.CustomResource {
   /// The hostname certificate.
   late final pulumi.Output<String> certificate;
+
   /// The date when the certificate expires.
   late final pulumi.Output<String> expiresOn;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
+
   /// The hostname certificate's private key.
   late final pulumi.Output<String> privateKey;
+
   /// The serial number on the uploaded certificate.
   late final pulumi.Output<String> serialNumber;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// Status of the certificate or the association.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deleted", "deployment*timed*out", "deletion*timed*out".
   late final pulumi.Output<String> status;
+
   /// The time when the certificate was uploaded.
   late final pulumi.Output<String> uploadedOn;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -520,12 +530,12 @@ class AuthenticatedOriginPullsHostnameCertificate extends pulumi.CustomResource 
     AuthenticatedOriginPullsHostnameCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsHostnameCertificate:AuthenticatedOriginPullsHostnameCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'cloudflare:index/authenticatedOriginPullsHostnameCertificate:AuthenticatedOriginPullsHostnameCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     issuer = registerOutput<String>('issuer');
@@ -556,11 +566,11 @@ class AuthenticatedOriginPullsHostnameCertificate extends pulumi.CustomResource 
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsHostnameCertificate:AuthenticatedOriginPullsHostnameCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/authenticatedOriginPullsHostnameCertificate:AuthenticatedOriginPullsHostnameCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     issuer = registerOutput<String>('issuer');
@@ -579,7 +589,7 @@ class AuthenticatedOriginPullsHostnameCertificate extends pulumi.CustomResource 
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     certificate = registerOutput<String>('certificate');

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionNetworkEndpointGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_network_endpoint_group_compute_beta_args_doc}
-class GetRegionNetworkEndpointGroupComputeBetaArgs {
-  final pulumi.Input<String> networkEndpointGroup;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionNetworkEndpointGroupComputeBetaArgs].
-  /// [networkEndpointGroup] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionNetworkEndpointGroupComputeBetaArgs({
-    required this.networkEndpointGroup,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionNetworkEndpointGroupComputeBetaArgs({
+  required final pulumi.Input<String> networkEndpointGroup,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkEndpointGroup': networkEndpointGroup,
@@ -29,11 +19,14 @@ class GetRegionNetworkEndpointGroupComputeBetaArgs {
     };
   }
 
-  factory GetRegionNetworkEndpointGroupComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionNetworkEndpointGroupComputeBetaArgs(
-      networkEndpointGroup: pulumi.Input.fromValue(map['networkEndpointGroup'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkEndpointGroup: pulumi.decodeInput(
+        map['networkEndpointGroup'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

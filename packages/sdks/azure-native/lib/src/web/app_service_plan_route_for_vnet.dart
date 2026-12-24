@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_service_plan_route_for_vnet_args.dart';
 import 'system_data_response.dart';
 
@@ -17,12 +18,16 @@ import 'system_data_response.dart';
 class AppServicePlanRouteForVnet extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The ending address for this route. If the start address is specified in CIDR notation, this must be omitted.
   late final pulumi.Output<String?> endAddress;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of route this is:
   /// DEFAULT - By default, every app has routes to the local address ranges specified by RFC1918
   /// INHERITED - Routes inherited from the real Virtual Network routes
@@ -30,10 +35,13 @@ class AppServicePlanRouteForVnet extends pulumi.CustomResource {
   ///
   /// These values will be used for syncing an app's routes with those from a Virtual Network.
   late final pulumi.Output<String?> routeType;
+
   /// The starting address for this route. This may also include a CIDR notation, in which case the end address must not be specified.
   late final pulumi.Output<String?> startAddress;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -46,18 +54,22 @@ class AppServicePlanRouteForVnet extends pulumi.CustomResource {
     AppServicePlanRouteForVnetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:AppServicePlanRouteForVnet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:AppServicePlanRouteForVnet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     endAddress = registerOutput<String?>('endAddress');
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
     routeType = registerOutput<String?>('routeType');
     startAddress = registerOutput<String?>('startAddress');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -73,10 +85,14 @@ class AppServicePlanRouteForVnet extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     endAddress = registerOutput<String?>('endAddress');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     routeType = registerOutput<String?>('routeType');
     startAddress = registerOutput<String?>('startAddress');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

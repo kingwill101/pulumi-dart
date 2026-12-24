@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_gateway_args.dart';
 import 'ai_gateway_dlp.dart';
 import 'ai_gateway_guardrails.dart';
@@ -870,10 +871,13 @@ import 'ai_gateway_stripe.dart';
 /// ```
 class AiGateway extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Unique identifier of the AI Gateway within the account.
   late final pulumi.Output<String> aiGatewayId;
+
   /// Require authentication for gateway access. New gateways must have authentication enabled. Once enabled, authentication cannot be disabled.
   late final pulumi.Output<bool> authentication;
+
   /// Requires customer-provided provider credentials and prevents fallback to Unified Billing.
   late final pulumi.Output<bool> byokOnly;
   late final pulumi.Output<bool> cacheInvalidateOnUpdate;
@@ -881,41 +885,52 @@ class AiGateway extends pulumi.CustomResource {
   late final pulumi.Output<bool> collectLogs;
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<AiGatewayDlp?> dlp;
+
   /// FedRAMP compliance level: fedramp-medium or fedramp-high.
   /// Available values: "fedramp-medium", "fedramp-high".
   late final pulumi.Output<String> fedrampLevel;
+
   /// FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters.
   /// Available values: "prefer", "require".
   late final pulumi.Output<String> fedrampMode;
   late final pulumi.Output<AiGatewayGuardrails?> guardrails;
+
   /// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
   late final pulumi.Output<String> internalId;
   late final pulumi.Output<bool> isDefault;
   late final pulumi.Output<bool> logClassification;
   late final pulumi.Output<int> logManagement;
+
   /// Available values: "STOP*INSERTING", "DELETE*OLDEST".
   late final pulumi.Output<String> logManagementStrategy;
   late final pulumi.Output<bool> logpush;
   late final pulumi.Output<String?> logpushPublicKey;
   late final pulumi.Output<String> modifiedAt;
+
   /// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
   late final pulumi.Output<bool> multiproviderEnabled;
   late final pulumi.Output<List<AiGatewayOtel>> otels;
   late final pulumi.Output<int> rateLimitingInterval;
   late final pulumi.Output<int> rateLimitingLimit;
+
   /// Available values: "fixed", "sliding".
   late final pulumi.Output<String?> rateLimitingTechnique;
+
   /// Backoff strategy for retry delays
   /// Available values: "constant", "linear", "exponential".
   late final pulumi.Output<String?> retryBackoff;
+
   /// Delay between retry attempts in milliseconds (0-60000)
   late final pulumi.Output<int?> retryDelay;
+
   /// Maximum number of retry attempts for failed requests (1-5)
   late final pulumi.Output<int?> retryMaxAttempts;
   late final pulumi.Output<AiGatewaySpendLimits> spendLimits;
+
   /// Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
   late final pulumi.Output<String> storeId;
   late final pulumi.Output<AiGatewayStripe?> stripe;
+
   /// Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway.
   /// Available values: "postpaid", "unified".
   late final pulumi.Output<String> workersAiBillingMode;
@@ -930,11 +945,11 @@ class AiGateway extends pulumi.CustomResource {
     AiGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiGateway:AiGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/aiGateway:AiGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiGatewayId = registerOutput<String>('aiGatewayId');
     authentication = registerOutput<bool>('authentication');
@@ -943,10 +958,17 @@ class AiGateway extends pulumi.CustomResource {
     cacheTtl = registerOutput<int>('cacheTtl');
     collectLogs = registerOutput<bool>('collectLogs');
     createdAt = registerOutput<String>('createdAt');
-    dlp = registerOutput<AiGatewayDlp?>('dlp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDlp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dlp = registerOutput<AiGatewayDlp?>(
+      'dlp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AiGatewayDlp.fromMap),
+    );
     fedrampLevel = registerOutput<String>('fedrampLevel');
     fedrampMode = registerOutput<String>('fedrampMode');
-    guardrails = registerOutput<AiGatewayGuardrails?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayGuardrails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<AiGatewayGuardrails?>(
+      'guardrails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayGuardrails.fromMap),
+    );
     internalId = registerOutput<String>('internalId');
     isDefault = registerOutput<bool>('isDefault');
     logClassification = registerOutput<bool>('logClassification');
@@ -956,16 +978,30 @@ class AiGateway extends pulumi.CustomResource {
     logpushPublicKey = registerOutput<String?>('logpushPublicKey');
     modifiedAt = registerOutput<String>('modifiedAt');
     multiproviderEnabled = registerOutput<bool>('multiproviderEnabled');
-    otels = registerOutput<List<AiGatewayOtel>>('otels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayOtel>(guardedValue, (value) => AiGatewayOtel.fromMap((value as Map).cast<String, dynamic>())); });
+    otels = registerOutput<List<AiGatewayOtel>>(
+      'otels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiGatewayOtel.fromMap),
+      ),
+    );
     rateLimitingInterval = registerOutput<int>('rateLimitingInterval');
     rateLimitingLimit = registerOutput<int>('rateLimitingLimit');
     rateLimitingTechnique = registerOutput<String?>('rateLimitingTechnique');
     retryBackoff = registerOutput<String?>('retryBackoff');
     retryDelay = registerOutput<int?>('retryDelay');
     retryMaxAttempts = registerOutput<int?>('retryMaxAttempts');
-    spendLimits = registerOutput<AiGatewaySpendLimits>('spendLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewaySpendLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spendLimits = registerOutput<AiGatewaySpendLimits>(
+      'spendLimits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewaySpendLimits.fromMap),
+    );
     storeId = registerOutput<String>('storeId');
-    stripe = registerOutput<AiGatewayStripe?>('stripe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayStripe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stripe = registerOutput<AiGatewayStripe?>(
+      'stripe',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayStripe.fromMap),
+    );
     workersAiBillingMode = registerOutput<String>('workersAiBillingMode');
     zdr = registerOutput<bool>('zdr');
   }
@@ -989,11 +1025,11 @@ class AiGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiGateway:AiGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/aiGateway:AiGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiGatewayId = registerOutput<String>('aiGatewayId');
     authentication = registerOutput<bool>('authentication');
@@ -1002,10 +1038,17 @@ class AiGateway extends pulumi.CustomResource {
     cacheTtl = registerOutput<int>('cacheTtl');
     collectLogs = registerOutput<bool>('collectLogs');
     createdAt = registerOutput<String>('createdAt');
-    dlp = registerOutput<AiGatewayDlp?>('dlp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDlp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dlp = registerOutput<AiGatewayDlp?>(
+      'dlp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AiGatewayDlp.fromMap),
+    );
     fedrampLevel = registerOutput<String>('fedrampLevel');
     fedrampMode = registerOutput<String>('fedrampMode');
-    guardrails = registerOutput<AiGatewayGuardrails?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayGuardrails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<AiGatewayGuardrails?>(
+      'guardrails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayGuardrails.fromMap),
+    );
     internalId = registerOutput<String>('internalId');
     isDefault = registerOutput<bool>('isDefault');
     logClassification = registerOutput<bool>('logClassification');
@@ -1015,16 +1058,30 @@ class AiGateway extends pulumi.CustomResource {
     logpushPublicKey = registerOutput<String?>('logpushPublicKey');
     modifiedAt = registerOutput<String>('modifiedAt');
     multiproviderEnabled = registerOutput<bool>('multiproviderEnabled');
-    otels = registerOutput<List<AiGatewayOtel>>('otels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayOtel>(guardedValue, (value) => AiGatewayOtel.fromMap((value as Map).cast<String, dynamic>())); });
+    otels = registerOutput<List<AiGatewayOtel>>(
+      'otels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiGatewayOtel.fromMap),
+      ),
+    );
     rateLimitingInterval = registerOutput<int>('rateLimitingInterval');
     rateLimitingLimit = registerOutput<int>('rateLimitingLimit');
     rateLimitingTechnique = registerOutput<String?>('rateLimitingTechnique');
     retryBackoff = registerOutput<String?>('retryBackoff');
     retryDelay = registerOutput<int?>('retryDelay');
     retryMaxAttempts = registerOutput<int?>('retryMaxAttempts');
-    spendLimits = registerOutput<AiGatewaySpendLimits>('spendLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewaySpendLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spendLimits = registerOutput<AiGatewaySpendLimits>(
+      'spendLimits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewaySpendLimits.fromMap),
+    );
     storeId = registerOutput<String>('storeId');
-    stripe = registerOutput<AiGatewayStripe?>('stripe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayStripe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stripe = registerOutput<AiGatewayStripe?>(
+      'stripe',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayStripe.fromMap),
+    );
     workersAiBillingMode = registerOutput<String>('workersAiBillingMode');
     zdr = registerOutput<bool>('zdr');
   }
@@ -1046,10 +1103,17 @@ class AiGateway extends pulumi.CustomResource {
     cacheTtl = registerOutput<int>('cacheTtl');
     collectLogs = registerOutput<bool>('collectLogs');
     createdAt = registerOutput<String>('createdAt');
-    dlp = registerOutput<AiGatewayDlp?>('dlp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDlp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dlp = registerOutput<AiGatewayDlp?>(
+      'dlp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AiGatewayDlp.fromMap),
+    );
     fedrampLevel = registerOutput<String>('fedrampLevel');
     fedrampMode = registerOutput<String>('fedrampMode');
-    guardrails = registerOutput<AiGatewayGuardrails?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayGuardrails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<AiGatewayGuardrails?>(
+      'guardrails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayGuardrails.fromMap),
+    );
     internalId = registerOutput<String>('internalId');
     isDefault = registerOutput<bool>('isDefault');
     logClassification = registerOutput<bool>('logClassification');
@@ -1059,16 +1123,30 @@ class AiGateway extends pulumi.CustomResource {
     logpushPublicKey = registerOutput<String?>('logpushPublicKey');
     modifiedAt = registerOutput<String>('modifiedAt');
     multiproviderEnabled = registerOutput<bool>('multiproviderEnabled');
-    otels = registerOutput<List<AiGatewayOtel>>('otels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayOtel>(guardedValue, (value) => AiGatewayOtel.fromMap((value as Map).cast<String, dynamic>())); });
+    otels = registerOutput<List<AiGatewayOtel>>(
+      'otels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiGatewayOtel.fromMap),
+      ),
+    );
     rateLimitingInterval = registerOutput<int>('rateLimitingInterval');
     rateLimitingLimit = registerOutput<int>('rateLimitingLimit');
     rateLimitingTechnique = registerOutput<String?>('rateLimitingTechnique');
     retryBackoff = registerOutput<String?>('retryBackoff');
     retryDelay = registerOutput<int?>('retryDelay');
     retryMaxAttempts = registerOutput<int?>('retryMaxAttempts');
-    spendLimits = registerOutput<AiGatewaySpendLimits>('spendLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewaySpendLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spendLimits = registerOutput<AiGatewaySpendLimits>(
+      'spendLimits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewaySpendLimits.fromMap),
+    );
     storeId = registerOutput<String>('storeId');
-    stripe = registerOutput<AiGatewayStripe?>('stripe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayStripe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stripe = registerOutput<AiGatewayStripe?>(
+      'stripe',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiGatewayStripe.fromMap),
+    );
     workersAiBillingMode = registerOutput<String>('workersAiBillingMode');
     zdr = registerOutput<bool>('zdr');
   }

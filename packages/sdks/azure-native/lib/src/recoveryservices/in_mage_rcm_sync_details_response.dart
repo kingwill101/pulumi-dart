@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMageRcm disk level sync details.
-class InMageRcmSyncDetailsResponse {
+class const InMageRcmSyncDetailsResponse({
   /// The bytes transferred in last 15 minutes from source VM to azure.
-  final pulumi.Input<double> last15MinutesTransferredBytes;
+  required final pulumi.Input<double> last15MinutesTransferredBytes,
+
   /// The time of the last data transfer from source VM to azure.
-  final pulumi.Input<String> lastDataTransferTimeUtc;
+  required final pulumi.Input<String> lastDataTransferTimeUtc,
+
   /// The last refresh time.
-  final pulumi.Input<String> lastRefreshTime;
+  required final pulumi.Input<String> lastRefreshTime,
+
   /// The total processed bytes. This includes bytes that are transferred from source VM to azure and matched bytes.
-  final pulumi.Input<double> processedBytes;
+  required final pulumi.Input<double> processedBytes,
+
   /// The progress health.
-  final pulumi.Input<String> progressHealth;
+  required final pulumi.Input<String> progressHealth,
+
   /// Progress in percentage. Progress percentage is calculated based on processed bytes.
-  final pulumi.Input<int> progressPercentage;
+  required final pulumi.Input<int> progressPercentage,
+
   /// The start time.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// The transferred bytes from source VM to azure for the disk.
-  final pulumi.Input<double> transferredBytes;
-
-  /// Creates a new [InMageRcmSyncDetailsResponse].
-  /// [last15MinutesTransferredBytes] The bytes transferred in last 15 minutes from source VM to azure.
-  /// [lastDataTransferTimeUtc] The time of the last data transfer from source VM to azure.
-  /// [lastRefreshTime] The last refresh time.
-  /// [processedBytes] The total processed bytes. This includes bytes that are transferred from source VM to azure and matched bytes.
-  /// [progressHealth] The progress health.
-  /// [progressPercentage] Progress in percentage. Progress percentage is calculated based on processed bytes.
-  /// [startTime] The start time.
-  /// [transferredBytes] The transferred bytes from source VM to azure for the disk.
-  const InMageRcmSyncDetailsResponse({
-    required this.last15MinutesTransferredBytes,
-    required this.lastDataTransferTimeUtc,
-    required this.lastRefreshTime,
-    required this.processedBytes,
-    required this.progressHealth,
-    required this.progressPercentage,
-    required this.startTime,
-    required this.transferredBytes,
-  });
-
+  required final pulumi.Input<double> transferredBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'last15MinutesTransferredBytes': last15MinutesTransferredBytes,
@@ -54,16 +41,37 @@ class InMageRcmSyncDetailsResponse {
     };
   }
 
-  factory InMageRcmSyncDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageRcmSyncDetailsResponse(
-      last15MinutesTransferredBytes: pulumi.Input.fromValue((map['last15MinutesTransferredBytes'] as num).toDouble()),
-      lastDataTransferTimeUtc: pulumi.Input.fromValue(map['lastDataTransferTimeUtc'] as String),
-      lastRefreshTime: pulumi.Input.fromValue(map['lastRefreshTime'] as String),
-      processedBytes: pulumi.Input.fromValue((map['processedBytes'] as num).toDouble()),
-      progressHealth: pulumi.Input.fromValue(map['progressHealth'] as String),
-      progressPercentage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['progressPercentage'])),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      transferredBytes: pulumi.Input.fromValue((map['transferredBytes'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      last15MinutesTransferredBytes: pulumi.decodeInput(
+        map['last15MinutesTransferredBytes'],
+        pulumi.decodeNumber,
+      ),
+      lastDataTransferTimeUtc: pulumi.decodeInput(
+        map['lastDataTransferTimeUtc'],
+        pulumi.decodeString,
+      ),
+      lastRefreshTime: pulumi.decodeInput(
+        map['lastRefreshTime'],
+        pulumi.decodeString,
+      ),
+      processedBytes: pulumi.decodeInput(
+        map['processedBytes'],
+        pulumi.decodeNumber,
+      ),
+      progressHealth: pulumi.decodeInput(
+        map['progressHealth'],
+        pulumi.decodeString,
+      ),
+      progressPercentage: pulumi.decodeInput(
+        map['progressPercentage'],
+        pulumi.decodeInt,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      transferredBytes: pulumi.decodeInput(
+        map['transferredBytes'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

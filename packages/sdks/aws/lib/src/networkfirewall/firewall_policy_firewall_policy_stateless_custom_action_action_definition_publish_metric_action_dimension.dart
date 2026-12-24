@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
+class const FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension({
   /// String value to use in the custom metric dimension.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension].
-  /// [value] String value to use in the custom metric dimension.
-  const FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

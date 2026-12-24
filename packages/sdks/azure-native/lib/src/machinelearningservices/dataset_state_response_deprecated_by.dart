@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to better Dataset or a Definition
-class DatasetStateResponseDeprecatedBy {
+class const DatasetStateResponseDeprecatedBy({
   /// Unique Dataset identifier.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// Definition Version
-  final pulumi.Input<String?>? definitionVersion;
-
-  /// Creates a new [DatasetStateResponseDeprecatedBy].
-  /// [datasetId] Unique Dataset identifier.
-  /// [definitionVersion] Definition Version
-  const DatasetStateResponseDeprecatedBy({
-    required this.datasetId,
-    this.definitionVersion,
-  });
-
+  final pulumi.Input<String?>? definitionVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -24,10 +17,13 @@ class DatasetStateResponseDeprecatedBy {
     };
   }
 
-  factory DatasetStateResponseDeprecatedBy.fromMap(Map<String, dynamic> map) {
-    return DatasetStateResponseDeprecatedBy(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      definitionVersion: (() { final guardedValue = map['definitionVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      definitionVersion: pulumi.decodeOptionalInput(
+        map['definitionVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

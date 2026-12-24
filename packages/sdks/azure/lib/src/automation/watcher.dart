@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'watcher_args.dart';
 import 'watcher_state.dart';
 
@@ -453,24 +454,34 @@ import 'watcher_state.dart';
 class Watcher extends pulumi.CustomResource {
   /// The ID of Automation Account to manage this Watcher. Changing this forces a new Watcher to be created.
   late final pulumi.Output<String> automationAccountId;
+
   /// A description of this Automation Watcher.
   late final pulumi.Output<String?> description;
+
   /// A string of etag assigned to this Automation Watcher.
   late final pulumi.Output<String?> etag;
+
   /// Specify the frequency at which the watcher is invoked.
   late final pulumi.Output<int> executionFrequencyInSeconds;
+
   /// The Azure Region where the Automation Watcher should exist. Changing this forces a new Automation Watcher to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Automation Watcher. Changing this forces a new Automation Watcher to be created.
   late final pulumi.Output<String> name;
+
   /// Specify the name of an existing runbook this watcher is attached to. Changing this forces a new Automation to be created.
   late final pulumi.Output<String> scriptName;
+
   /// Specifies a list of key-vaule parameters. Changing this forces a new Automation watcher to be created.
   late final pulumi.Output<Map<String, String>?> scriptParameters;
+
   /// Specify the name of the Hybrid work group the watcher will run on.
   late final pulumi.Output<String> scriptRunOn;
+
   /// The current status of the Automation Watcher.
   late final pulumi.Output<String> status;
+
   /// A mapping of tags which should be assigned to the Automation Watcher.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -483,22 +494,36 @@ class Watcher extends pulumi.CustomResource {
     WatcherArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/watcher:Watcher',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/watcher:Watcher',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
-    executionFrequencyInSeconds = registerOutput<int>('executionFrequencyInSeconds');
+    executionFrequencyInSeconds = registerOutput<int>(
+      'executionFrequencyInSeconds',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     scriptName = registerOutput<String>('scriptName');
-    scriptParameters = registerOutput<Map<String, String>?>('scriptParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scriptParameters = registerOutput<Map<String, String>?>(
+      'scriptParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scriptRunOn = registerOutput<String>('scriptRunOn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Watcher] resource's state with the given [name] and [id].
@@ -520,22 +545,36 @@ class Watcher extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/watcher:Watcher',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/watcher:Watcher',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
-    executionFrequencyInSeconds = registerOutput<int>('executionFrequencyInSeconds');
+    executionFrequencyInSeconds = registerOutput<int>(
+      'executionFrequencyInSeconds',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     scriptName = registerOutput<String>('scriptName');
-    scriptParameters = registerOutput<Map<String, String>?>('scriptParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scriptParameters = registerOutput<Map<String, String>?>(
+      'scriptParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scriptRunOn = registerOutput<String>('scriptRunOn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Watcher] resource.
@@ -550,13 +589,27 @@ class Watcher extends pulumi.CustomResource {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
-    executionFrequencyInSeconds = registerOutput<int>('executionFrequencyInSeconds');
+    executionFrequencyInSeconds = registerOutput<int>(
+      'executionFrequencyInSeconds',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     scriptName = registerOutput<String>('scriptName');
-    scriptParameters = registerOutput<Map<String, String>?>('scriptParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scriptParameters = registerOutput<Map<String, String>?>(
+      'scriptParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scriptRunOn = registerOutput<String>('scriptRunOn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

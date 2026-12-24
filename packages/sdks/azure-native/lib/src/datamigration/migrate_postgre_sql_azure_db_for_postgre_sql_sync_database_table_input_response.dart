@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Selected tables for the migration
-class MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse {
+class const MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse({
   /// Name of the table to migrate
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse].
-  /// [name] Name of the table to migrate
-  const MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse.fromMap(Map<String, dynamic> map) {
-    return MigratePostgreSqlAzureDbForPostgreSqlSyncDatabaseTableInputResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

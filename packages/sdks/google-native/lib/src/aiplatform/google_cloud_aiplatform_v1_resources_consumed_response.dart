@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Statistics information about resource consumption.
-class GoogleCloudAiplatformV1ResourcesConsumedResponse {
+class const GoogleCloudAiplatformV1ResourcesConsumedResponse({
   /// The number of replica hours used. Note that many replicas may run in parallel, and additionally any given work may be queued for some time. Therefore this value is not strictly related to wall time.
-  final pulumi.Input<double> replicaHours;
-
-  /// Creates a new [GoogleCloudAiplatformV1ResourcesConsumedResponse].
-  /// [replicaHours] The number of replica hours used. Note that many replicas may run in parallel, and additionally any given work may be queued for some time. Therefore this value is not strictly related to wall time.
-  const GoogleCloudAiplatformV1ResourcesConsumedResponse({
-    required this.replicaHours,
-  });
-
+  required final pulumi.Input<double> replicaHours,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'replicaHours': replicaHours,
-    };
+    return <String, dynamic>{'replicaHours': replicaHours};
   }
 
-  factory GoogleCloudAiplatformV1ResourcesConsumedResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1ResourcesConsumedResponse(
-      replicaHours: pulumi.Input.fromValue((map['replicaHours'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replicaHours: pulumi.decodeInput(
+        map['replicaHours'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

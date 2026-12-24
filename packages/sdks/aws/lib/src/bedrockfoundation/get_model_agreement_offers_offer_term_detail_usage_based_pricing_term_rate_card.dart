@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard {
+class const GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard({
   /// Description of the price rate.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Dimension for the price rate.
-  final pulumi.Input<String> dimension;
+  required final pulumi.Input<String> dimension,
+
   /// Single-dimensional rate information.
-  final pulumi.Input<String> price;
+  required final pulumi.Input<String> price,
+
   /// Unit associated with the price.
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard].
-  /// [description] Description of the price rate.
-  /// [dimension] Dimension for the price rate.
-  /// [price] Single-dimensional rate information.
-  /// [unit] Unit associated with the price.
-  const GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard({
-    required this.description,
-    required this.dimension,
-    required this.price,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -33,12 +24,12 @@ class GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard {
     };
   }
 
-  factory GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard.fromMap(Map<String, dynamic> map) {
-    return GetModelAgreementOffersOfferTermDetailUsageBasedPricingTermRateCard(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      dimension: pulumi.Input.fromValue(map['dimension'] as String),
-      price: pulumi.Input.fromValue(map['price'] as String),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      dimension: pulumi.decodeInput(map['dimension'], pulumi.decodeString),
+      price: pulumi.decodeInput(map['price'], pulumi.decodeString),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

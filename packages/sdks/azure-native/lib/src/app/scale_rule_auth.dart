@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auth Secrets for Scale Rule
-class ScaleRuleAuth {
+class const ScaleRuleAuth({
   /// Name of the secret from which to pull the auth params.
-  final pulumi.Input<String?>? secretRef;
+  final pulumi.Input<String?>? secretRef,
+
   /// Trigger Parameter that uses the secret
-  final pulumi.Input<String?>? triggerParameter;
-
-  /// Creates a new [ScaleRuleAuth].
-  /// [secretRef] Name of the secret from which to pull the auth params.
-  /// [triggerParameter] Trigger Parameter that uses the secret
-  const ScaleRuleAuth({
-    this.secretRef,
-    this.triggerParameter,
-  });
-
+  final pulumi.Input<String?>? triggerParameter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretRef': ?secretRef,
@@ -24,10 +17,16 @@ class ScaleRuleAuth {
     };
   }
 
-  factory ScaleRuleAuth.fromMap(Map<String, dynamic> map) {
-    return ScaleRuleAuth(
-      secretRef: (() { final guardedValue = map['secretRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerParameter: (() { final guardedValue = map['triggerParameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretRef: pulumi.decodeOptionalInput(
+        map['secretRef'],
+        pulumi.decodeString,
+      ),
+      triggerParameter: pulumi.decodeOptionalInput(
+        map['triggerParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

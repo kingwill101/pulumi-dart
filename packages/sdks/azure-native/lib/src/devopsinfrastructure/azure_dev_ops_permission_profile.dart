@@ -3,37 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the type of Azure DevOps pool permission.
-class AzureDevOpsPermissionProfile {
+class const AzureDevOpsPermissionProfile({
   /// Group email addresses
-  final pulumi.Input<List<String>?>? groups;
+  final pulumi.Input<List<String>?>? groups,
+
   /// Determines who has admin permissions to the Azure DevOps pool.
-  final pulumi.Input<dynamic> kind;
+  required final pulumi.Input<dynamic> kind,
+
   /// User email addresses
-  final pulumi.Input<List<String>?>? users;
-
-  /// Creates a new [AzureDevOpsPermissionProfile].
-  /// [groups] Group email addresses
-  /// [kind] Determines who has admin permissions to the Azure DevOps pool.
-  /// [users] User email addresses
-  const AzureDevOpsPermissionProfile({
-    this.groups,
-    required this.kind,
-    this.users,
-  });
-
+  final pulumi.Input<List<String>?>? users,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groups': ?groups,
-      'kind': kind,
-      'users': ?users,
-    };
+    return <String, dynamic>{'groups': ?groups, 'kind': kind, 'users': ?users};
   }
 
-  factory AzureDevOpsPermissionProfile.fromMap(Map<String, dynamic> map) {
-    return AzureDevOpsPermissionProfile(
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kind: pulumi.Input.fromValue(map['kind']),
-      users: (() { final guardedValue = map['users']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kind: pulumi.decodeInput(map['kind'], (value) => value),
+      users: pulumi.decodeOptionalInput(
+        map['users'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'disaster_recovery_config_args.dart';
 import 'system_data_response.dart';
 
@@ -169,22 +170,31 @@ import 'system_data_response.dart';
 class DisasterRecoveryConfig extends pulumi.CustomResource {
   /// Primary/Secondary eventhub namespace name, which is part of GEO DR pairing
   late final pulumi.Output<String?> alternateName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// ARM Id of the Primary/Secondary eventhub namespace name, which is part of GEO DR pairing
   late final pulumi.Output<String?> partnerNamespace;
+
   /// Number of entities pending to be replicated.
   late final pulumi.Output<double> pendingReplicationOperationsCount;
+
   /// Provisioning state of the Alias(Disaster Recovery configuration) - possible values 'Accepted' or 'Succeeded' or 'Failed'
   late final pulumi.Output<String> provisioningState;
+
   /// role of namespace in GEO DR - possible values 'Primary' or 'PrimaryNotReplicating' or 'Secondary'
   late final pulumi.Output<String> role;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -197,20 +207,26 @@ class DisasterRecoveryConfig extends pulumi.CustomResource {
     DisasterRecoveryConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicebus:DisasterRecoveryConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicebus:DisasterRecoveryConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alternateName = registerOutput<String?>('alternateName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     partnerNamespace = registerOutput<String?>('partnerNamespace');
-    pendingReplicationOperationsCount = registerOutput<double>('pendingReplicationOperationsCount');
+    pendingReplicationOperationsCount = registerOutput<double>(
+      'pendingReplicationOperationsCount',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     role = registerOutput<String>('role');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -226,12 +242,18 @@ class DisasterRecoveryConfig extends pulumi.CustomResource {
     alternateName = registerOutput<String?>('alternateName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     partnerNamespace = registerOutput<String?>('partnerNamespace');
-    pendingReplicationOperationsCount = registerOutput<double>('pendingReplicationOperationsCount');
+    pendingReplicationOperationsCount = registerOutput<double>(
+      'pendingReplicationOperationsCount',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     role = registerOutput<String>('role');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

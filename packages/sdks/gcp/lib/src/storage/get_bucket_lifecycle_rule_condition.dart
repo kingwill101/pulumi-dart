@@ -2,81 +2,59 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketLifecycleRuleCondition {
+class const GetBucketLifecycleRuleCondition({
   /// Minimum age of an object in days to satisfy this condition.
-  final pulumi.Input<int> age;
+  required final pulumi.Input<int> age,
+
   /// Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  final pulumi.Input<String> createdBefore;
+  required final pulumi.Input<String> createdBefore,
+
   /// Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  final pulumi.Input<String> customTimeBefore;
+  required final pulumi.Input<String> customTimeBefore,
+
   /// Number of days elapsed since the user-specified timestamp set on an object.
-  final pulumi.Input<int> daysSinceCustomTime;
+  required final pulumi.Input<int> daysSinceCustomTime,
+
   /// Number of days elapsed since the noncurrent timestamp of an object. This
   /// condition is relevant only for versioned objects.
-  final pulumi.Input<int> daysSinceNoncurrentTime;
+  required final pulumi.Input<int> daysSinceNoncurrentTime,
+
   /// One or more matching name prefixes to satisfy this condition.
-  final pulumi.Input<List<String>> matchesPrefixes;
+  required final pulumi.Input<List<String>> matchesPrefixes,
+
   /// Storage Class of objects to satisfy this condition. Supported values include: MULTI_REGIONAL, REGIONAL, NEARLINE, COLDLINE, ARCHIVE, STANDARD, DURABLE_REDUCED_AVAILABILITY.
-  final pulumi.Input<List<String>> matchesStorageClasses;
+  required final pulumi.Input<List<String>> matchesStorageClasses,
+
   /// One or more matching name suffixes to satisfy this condition.
-  final pulumi.Input<List<String>> matchesSuffixes;
+  required final pulumi.Input<List<String>> matchesSuffixes,
+
   /// Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  final pulumi.Input<String> noncurrentTimeBefore;
+  required final pulumi.Input<String> noncurrentTimeBefore,
+
   /// Relevant only for versioned objects. The number of newer versions of an object to satisfy this condition.
-  final pulumi.Input<int> numNewerVersions;
+  required final pulumi.Input<int> numNewerVersions,
+
   /// While set true, age value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the age field. It can be used alone or together with age.
-  final pulumi.Input<bool> sendAgeIfZero;
+  required final pulumi.Input<bool> sendAgeIfZero,
+
   /// While set true, daysSinceCustomTime value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the daysSinceCustomTime field. It can be used alone or together with days_since_custom_time.
-  final pulumi.Input<bool> sendDaysSinceCustomTimeIfZero;
+  required final pulumi.Input<bool> sendDaysSinceCustomTimeIfZero,
+
   /// While set true, daysSinceNoncurrentTime value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the daysSinceNoncurrentTime field. It can be used alone or together with days_since_noncurrent_time.
-  final pulumi.Input<bool> sendDaysSinceNoncurrentTimeIfZero;
+  required final pulumi.Input<bool> sendDaysSinceNoncurrentTimeIfZero,
+
   /// While set true, numNewerVersions value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the numNewerVersions field. It can be used alone or together with num_newer_versions.
-  final pulumi.Input<bool> sendNumNewerVersionsIfZero;
+  required final pulumi.Input<bool> sendNumNewerVersionsIfZero,
+
   /// Objects having a size greater than this value in bytes will be matched.
-  final pulumi.Input<int> sizeAboveBytes;
+  required final pulumi.Input<int> sizeAboveBytes,
+
   /// Objects having a size less than this value in bytes will be matched.
-  final pulumi.Input<int> sizeBelowBytes;
+  required final pulumi.Input<int> sizeBelowBytes,
+
   /// Match to live and/or archived objects. Unversioned buckets have only live objects. Supported values include: "LIVE", "ARCHIVED", "ANY".
-  final pulumi.Input<String> withState;
-
-  /// Creates a new [GetBucketLifecycleRuleCondition].
-  /// [age] Minimum age of an object in days to satisfy this condition.
-  /// [createdBefore] Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  /// [customTimeBefore] Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  /// [daysSinceCustomTime] Number of days elapsed since the user-specified timestamp set on an object.
-  /// [daysSinceNoncurrentTime] Number of days elapsed since the noncurrent timestamp of an object. This
-  /// [matchesPrefixes] One or more matching name prefixes to satisfy this condition.
-  /// [matchesStorageClasses] Storage Class of objects to satisfy this condition. Supported values include: MULTI_REGIONAL, REGIONAL, NEARLINE, COLDLINE, ARCHIVE, STANDARD, DURABLE_REDUCED_AVAILABILITY.
-  /// [matchesSuffixes] One or more matching name suffixes to satisfy this condition.
-  /// [noncurrentTimeBefore] Creation date of an object in RFC 3339 (e.g. 2017-06-13) to satisfy this condition.
-  /// [numNewerVersions] Relevant only for versioned objects. The number of newer versions of an object to satisfy this condition.
-  /// [sendAgeIfZero] While set true, age value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the age field. It can be used alone or together with age.
-  /// [sendDaysSinceCustomTimeIfZero] While set true, daysSinceCustomTime value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the daysSinceCustomTime field. It can be used alone or together with days_since_custom_time.
-  /// [sendDaysSinceNoncurrentTimeIfZero] While set true, daysSinceNoncurrentTime value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the daysSinceNoncurrentTime field. It can be used alone or together with days_since_noncurrent_time.
-  /// [sendNumNewerVersionsIfZero] While set true, numNewerVersions value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the numNewerVersions field. It can be used alone or together with num_newer_versions.
-  /// [sizeAboveBytes] Objects having a size greater than this value in bytes will be matched.
-  /// [sizeBelowBytes] Objects having a size less than this value in bytes will be matched.
-  /// [withState] Match to live and/or archived objects. Unversioned buckets have only live objects. Supported values include: "LIVE", "ARCHIVED", "ANY".
-  const GetBucketLifecycleRuleCondition({
-    required this.age,
-    required this.createdBefore,
-    required this.customTimeBefore,
-    required this.daysSinceCustomTime,
-    required this.daysSinceNoncurrentTime,
-    required this.matchesPrefixes,
-    required this.matchesStorageClasses,
-    required this.matchesSuffixes,
-    required this.noncurrentTimeBefore,
-    required this.numNewerVersions,
-    required this.sendAgeIfZero,
-    required this.sendDaysSinceCustomTimeIfZero,
-    required this.sendDaysSinceNoncurrentTimeIfZero,
-    required this.sendNumNewerVersionsIfZero,
-    required this.sizeAboveBytes,
-    required this.sizeBelowBytes,
-    required this.withState,
-  });
-
+  required final pulumi.Input<String> withState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'age': age,
@@ -99,25 +77,70 @@ class GetBucketLifecycleRuleCondition {
     };
   }
 
-  factory GetBucketLifecycleRuleCondition.fromMap(Map<String, dynamic> map) {
-    return GetBucketLifecycleRuleCondition(
-      age: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['age'])),
-      createdBefore: pulumi.Input.fromValue(map['createdBefore'] as String),
-      customTimeBefore: pulumi.Input.fromValue(map['customTimeBefore'] as String),
-      daysSinceCustomTime: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['daysSinceCustomTime'])),
-      daysSinceNoncurrentTime: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['daysSinceNoncurrentTime'])),
-      matchesPrefixes: pulumi.Input.fromValue((map['matchesPrefixes'] as List).cast<String>()),
-      matchesStorageClasses: pulumi.Input.fromValue((map['matchesStorageClasses'] as List).cast<String>()),
-      matchesSuffixes: pulumi.Input.fromValue((map['matchesSuffixes'] as List).cast<String>()),
-      noncurrentTimeBefore: pulumi.Input.fromValue(map['noncurrentTimeBefore'] as String),
-      numNewerVersions: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['numNewerVersions'])),
-      sendAgeIfZero: pulumi.Input.fromValue(map['sendAgeIfZero'] as bool),
-      sendDaysSinceCustomTimeIfZero: pulumi.Input.fromValue(map['sendDaysSinceCustomTimeIfZero'] as bool),
-      sendDaysSinceNoncurrentTimeIfZero: pulumi.Input.fromValue(map['sendDaysSinceNoncurrentTimeIfZero'] as bool),
-      sendNumNewerVersionsIfZero: pulumi.Input.fromValue(map['sendNumNewerVersionsIfZero'] as bool),
-      sizeAboveBytes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sizeAboveBytes'])),
-      sizeBelowBytes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sizeBelowBytes'])),
-      withState: pulumi.Input.fromValue(map['withState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      age: pulumi.decodeInput(map['age'], pulumi.decodeInt),
+      createdBefore: pulumi.decodeInput(
+        map['createdBefore'],
+        pulumi.decodeString,
+      ),
+      customTimeBefore: pulumi.decodeInput(
+        map['customTimeBefore'],
+        pulumi.decodeString,
+      ),
+      daysSinceCustomTime: pulumi.decodeInput(
+        map['daysSinceCustomTime'],
+        pulumi.decodeInt,
+      ),
+      daysSinceNoncurrentTime: pulumi.decodeInput(
+        map['daysSinceNoncurrentTime'],
+        pulumi.decodeInt,
+      ),
+      matchesPrefixes: pulumi.decodeInput(
+        map['matchesPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      matchesStorageClasses: pulumi.decodeInput(
+        map['matchesStorageClasses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      matchesSuffixes: pulumi.decodeInput(
+        map['matchesSuffixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      noncurrentTimeBefore: pulumi.decodeInput(
+        map['noncurrentTimeBefore'],
+        pulumi.decodeString,
+      ),
+      numNewerVersions: pulumi.decodeInput(
+        map['numNewerVersions'],
+        pulumi.decodeInt,
+      ),
+      sendAgeIfZero: pulumi.decodeInput(
+        map['sendAgeIfZero'],
+        pulumi.decodeBool,
+      ),
+      sendDaysSinceCustomTimeIfZero: pulumi.decodeInput(
+        map['sendDaysSinceCustomTimeIfZero'],
+        pulumi.decodeBool,
+      ),
+      sendDaysSinceNoncurrentTimeIfZero: pulumi.decodeInput(
+        map['sendDaysSinceNoncurrentTimeIfZero'],
+        pulumi.decodeBool,
+      ),
+      sendNumNewerVersionsIfZero: pulumi.decodeInput(
+        map['sendNumNewerVersionsIfZero'],
+        pulumi.decodeBool,
+      ),
+      sizeAboveBytes: pulumi.decodeInput(
+        map['sizeAboveBytes'],
+        pulumi.decodeInt,
+      ),
+      sizeBelowBytes: pulumi.decodeInput(
+        map['sizeBelowBytes'],
+        pulumi.decodeInt,
+      ),
+      withState: pulumi.decodeInput(map['withState'], pulumi.decodeString),
     );
   }
 }

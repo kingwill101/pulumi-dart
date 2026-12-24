@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_check_debug_token_args.dart';
 import 'app_check_debug_token_state.dart';
 
@@ -295,8 +296,10 @@ class AppCheckDebugToken extends pulumi.CustomResource {
   /// [Apple App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.iosApps#IosApp.FIELDS.app_id),
   /// or [Android App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps#AndroidApp.FIELDS.app_id)
   late final pulumi.Output<String> appId;
+
   /// The last segment of the resource name of the debug token.
   late final pulumi.Output<String> debugTokenId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -304,11 +307,14 @@ class AppCheckDebugToken extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A human readable display name used to identify this debug token.
   late final pulumi.Output<String> displayName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The secret token itself. Must be provided during creation, and must be a UUID4,
   /// case insensitive. You may use a method of your choice such as random/random_uuid
   /// to generate the token.
@@ -327,12 +333,12 @@ class AppCheckDebugToken extends pulumi.CustomResource {
     AppCheckDebugTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckDebugToken:AppCheckDebugToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'gcp:firebase/appCheckDebugToken:AppCheckDebugToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     appId = registerOutput<String>('appId');
     debugTokenId = registerOutput<String>('debugTokenId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -360,11 +366,11 @@ class AppCheckDebugToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckDebugToken:AppCheckDebugToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appCheckDebugToken:AppCheckDebugToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String>('appId');
     debugTokenId = registerOutput<String>('debugTokenId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -380,7 +386,7 @@ class AppCheckDebugToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token'],
+        additionalSecretOutputs: const ['token'],
         isResourceReference: true,
       ) {
     appId = registerOutput<String>('appId');

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBookshelf.
 /// {@endtemplate}
 /// {@macro pulumi_discovery_get_bookshelf_args_doc}
-class GetBookshelfArgs {
+class const GetBookshelfArgs({
   /// The name of the Bookshelf
-  final pulumi.Input<String> bookshelfName;
+  required final pulumi.Input<String> bookshelfName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBookshelfArgs].
-  /// [bookshelfName] The name of the Bookshelf
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBookshelfArgs({
-    required this.bookshelfName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bookshelfName': bookshelfName,
@@ -27,10 +20,16 @@ class GetBookshelfArgs {
     };
   }
 
-  factory GetBookshelfArgs.fromMap(Map<String, dynamic> map) {
-    return GetBookshelfArgs(
-      bookshelfName: pulumi.Input.fromValue(map['bookshelfName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bookshelfName: pulumi.decodeInput(
+        map['bookshelfName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

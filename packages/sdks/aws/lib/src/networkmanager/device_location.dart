@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeviceLocation {
+class const DeviceLocation({
   /// Physical address.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Latitude.
-  final pulumi.Input<String?>? latitude;
+  final pulumi.Input<String?>? latitude,
+
   /// Longitude.
-  final pulumi.Input<String?>? longitude;
-
-  /// Creates a new [DeviceLocation].
-  /// [address] Physical address.
-  /// [latitude] Latitude.
-  /// [longitude] Longitude.
-  const DeviceLocation({
-    this.address,
-    this.latitude,
-    this.longitude,
-  });
-
+  final pulumi.Input<String?>? longitude,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -28,11 +20,17 @@ class DeviceLocation {
     };
   }
 
-  factory DeviceLocation.fromMap(Map<String, dynamic> map) {
-    return DeviceLocation(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      latitude: (() { final guardedValue = map['latitude']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      longitude: (() { final guardedValue = map['longitude']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      latitude: pulumi.decodeOptionalInput(
+        map['latitude'],
+        pulumi.decodeString,
+      ),
+      longitude: pulumi.decodeOptionalInput(
+        map['longitude'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

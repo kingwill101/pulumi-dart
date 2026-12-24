@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_extension_args.dart';
 import 'get_extension_result.dart';
 import 'get_flux_configuration_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetExtensionResult> getExtensionOutput(
   GetExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kubernetesconfiguration:getExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kubernetesconfiguration:getExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionResult.fromMap);
 }
 
 /// Gets details of the Flux Configuration.
@@ -65,11 +68,13 @@ pulumi.Output<GetFluxConfigurationResult> getFluxConfigurationOutput(
   GetFluxConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kubernetesconfiguration:getFluxConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFluxConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kubernetesconfiguration:getFluxConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFluxConfigurationResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -92,15 +97,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kubernetesconfiguration:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kubernetesconfiguration:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns a Azure Arc PrivateLinkScope.
@@ -127,11 +135,13 @@ pulumi.Output<GetPrivateLinkScopeResult> getPrivateLinkScopeOutput(
   GetPrivateLinkScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kubernetesconfiguration:getPrivateLinkScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kubernetesconfiguration:getPrivateLinkScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkScopeResult.fromMap);
 }
 
 /// Gets details of the Source Control Configuration.
@@ -154,13 +164,16 @@ Future<GetSourceControlConfigurationResult> getSourceControlConfiguration(
   return GetSourceControlConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSourceControlConfigurationResult> getSourceControlConfigurationOutput(
+pulumi.Output<GetSourceControlConfigurationResult>
+getSourceControlConfigurationOutput(
   GetSourceControlConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kubernetesconfiguration:getSourceControlConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceControlConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kubernetesconfiguration:getSourceControlConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceControlConfigurationResult.fromMap);
 }

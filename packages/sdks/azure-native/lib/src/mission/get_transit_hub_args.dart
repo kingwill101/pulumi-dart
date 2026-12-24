@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTransitHub.
 /// {@endtemplate}
 /// {@macro pulumi_mission_get_transit_hub_args_doc}
-class GetTransitHubArgs {
+class const GetTransitHubArgs({
   /// The name of the communityResource Resource
-  final pulumi.Input<String> communityName;
+  required final pulumi.Input<String> communityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the TransitHub Resource
-  final pulumi.Input<String> transitHubName;
-
-  /// Creates a new [GetTransitHubArgs].
-  /// [communityName] The name of the communityResource Resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [transitHubName] The name of the TransitHub Resource
-  const GetTransitHubArgs({
-    required this.communityName,
-    required this.resourceGroupName,
-    required this.transitHubName,
-  });
-
+  required final pulumi.Input<String> transitHubName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communityName': communityName,
@@ -32,11 +24,20 @@ class GetTransitHubArgs {
     };
   }
 
-  factory GetTransitHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetTransitHubArgs(
-      communityName: pulumi.Input.fromValue(map['communityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      transitHubName: pulumi.Input.fromValue(map['transitHubName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communityName: pulumi.decodeInput(
+        map['communityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      transitHubName: pulumi.decodeInput(
+        map['transitHubName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Include to use an existing data crypto key wrapped by KMS. The wrapped key must be a 128-, 192-, or 256-bit key. The key must grant the Cloud IAM permission `cloudkms.cryptoKeyVersions.useToDecrypt` to the project's Cloud Healthcare Service Agent service account. For more information, see [Creating a wrapped key] (https://cloud.google.com/dlp/docs/create-wrapped-key).
-class KmsWrappedCryptoKey {
+class const KmsWrappedCryptoKey({
   /// The resource name of the KMS CryptoKey to use for unwrapping. For example, `projects/{project_id}/locations/{location_id}/keyRings/{keyring}/cryptoKeys/{key}`.
-  final pulumi.Input<String> cryptoKey;
+  required final pulumi.Input<String> cryptoKey,
+
   /// The wrapped data crypto key.
-  final pulumi.Input<String> wrappedKey;
-
-  /// Creates a new [KmsWrappedCryptoKey].
-  /// [cryptoKey] The resource name of the KMS CryptoKey to use for unwrapping. For example, `projects/{project_id}/locations/{location_id}/keyRings/{keyring}/cryptoKeys/{key}`.
-  /// [wrappedKey] The wrapped data crypto key.
-  const KmsWrappedCryptoKey({
-    required this.cryptoKey,
-    required this.wrappedKey,
-  });
-
+  required final pulumi.Input<String> wrappedKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cryptoKey': cryptoKey,
-      'wrappedKey': wrappedKey,
-    };
+    return <String, dynamic>{'cryptoKey': cryptoKey, 'wrappedKey': wrappedKey};
   }
 
-  factory KmsWrappedCryptoKey.fromMap(Map<String, dynamic> map) {
-    return KmsWrappedCryptoKey(
-      cryptoKey: pulumi.Input.fromValue(map['cryptoKey'] as String),
-      wrappedKey: pulumi.Input.fromValue(map['wrappedKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cryptoKey: pulumi.decodeInput(map['cryptoKey'], pulumi.decodeString),
+      wrappedKey: pulumi.decodeInput(map['wrappedKey'], pulumi.decodeString),
     );
   }
 }

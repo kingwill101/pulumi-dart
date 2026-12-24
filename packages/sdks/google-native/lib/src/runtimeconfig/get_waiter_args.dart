@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWaiter.
 /// {@endtemplate}
 /// {@macro pulumi_runtimeconfig_v1beta1_get_waiter_args_doc}
-class GetWaiterArgs {
-  final pulumi.Input<String> configId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> waiterId;
-
-  /// Creates a new [GetWaiterArgs].
-  /// [configId] Required.
-  /// [project] Optional.
-  /// [waiterId] Required.
-  const GetWaiterArgs({
-    required this.configId,
-    this.project,
-    required this.waiterId,
-  });
-
+class const GetWaiterArgs({
+  required final pulumi.Input<String> configId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> waiterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configId': configId,
@@ -29,11 +19,11 @@ class GetWaiterArgs {
     };
   }
 
-  factory GetWaiterArgs.fromMap(Map<String, dynamic> map) {
-    return GetWaiterArgs(
-      configId: pulumi.Input.fromValue(map['configId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      waiterId: pulumi.Input.fromValue(map['waiterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configId: pulumi.decodeInput(map['configId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      waiterId: pulumi.decodeInput(map['waiterId'], pulumi.decodeString),
     );
   }
 }

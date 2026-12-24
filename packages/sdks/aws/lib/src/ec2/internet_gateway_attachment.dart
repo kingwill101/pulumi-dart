@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'internet_gateway_attachment_args.dart';
 import 'internet_gateway_attachment_state.dart';
 
@@ -176,8 +177,10 @@ import 'internet_gateway_attachment_state.dart';
 class InternetGatewayAttachment extends pulumi.CustomResource {
   /// The ID of the internet gateway.
   late final pulumi.Output<String> internetGatewayId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ID of the VPC.
   late final pulumi.Output<String> vpcId;
 
@@ -190,11 +193,11 @@ class InternetGatewayAttachment extends pulumi.CustomResource {
     InternetGatewayAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/internetGatewayAttachment:InternetGatewayAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/internetGatewayAttachment:InternetGatewayAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     internetGatewayId = registerOutput<String>('internetGatewayId');
     region = registerOutput<String>('region');
     vpcId = registerOutput<String>('vpcId');
@@ -219,11 +222,11 @@ class InternetGatewayAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/internetGatewayAttachment:InternetGatewayAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/internetGatewayAttachment:InternetGatewayAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     internetGatewayId = registerOutput<String>('internetGatewayId');
     region = registerOutput<String>('region');
     vpcId = registerOutput<String>('vpcId');

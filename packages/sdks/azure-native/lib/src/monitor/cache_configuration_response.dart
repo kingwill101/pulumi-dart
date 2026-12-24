@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cache configurations.
-class CacheConfigurationResponse {
+class const CacheConfigurationResponse({
   /// Max storage usage in megabytes.
-  final pulumi.Input<int?>? maxStorageUsage;
+  final pulumi.Input<int?>? maxStorageUsage,
+
   /// Retention period in minutes.
-  final pulumi.Input<int?>? retentionPeriod;
-
-  /// Creates a new [CacheConfigurationResponse].
-  /// [maxStorageUsage] Max storage usage in megabytes.
-  /// [retentionPeriod] Retention period in minutes.
-  const CacheConfigurationResponse({
-    this.maxStorageUsage,
-    this.retentionPeriod,
-  });
-
+  final pulumi.Input<int?>? retentionPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxStorageUsage': ?maxStorageUsage,
@@ -24,10 +17,16 @@ class CacheConfigurationResponse {
     };
   }
 
-  factory CacheConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return CacheConfigurationResponse(
-      maxStorageUsage: (() { final guardedValue = map['maxStorageUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      retentionPeriod: (() { final guardedValue = map['retentionPeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxStorageUsage: pulumi.decodeOptionalInput(
+        map['maxStorageUsage'],
+        pulumi.decodeInt,
+      ),
+      retentionPeriod: pulumi.decodeOptionalInput(
+        map['retentionPeriod'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,36 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAccountPublicAccessBlock.
-class GetAccountPublicAccessBlockResult {
-  final String? accountId;
+class const GetAccountPublicAccessBlockResult({
+  final String? accountId,
+
   /// Whether or not Amazon S3 should block public ACLs for buckets in this account is enabled. Returns as `true` or `false`.
-  final bool? blockPublicAcls;
+  final bool? blockPublicAcls,
+
   /// Whether or not Amazon S3 should block public bucket policies for buckets in this account is enabled. Returns as `true` or `false`.
-  final bool? blockPublicPolicy;
+  final bool? blockPublicPolicy,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Whether or not Amazon S3 should ignore public ACLs for buckets in this account is enabled. Returns as `true` or `false`.
-  final bool? ignorePublicAcls;
+  final bool? ignorePublicAcls,
+
   /// Whether or not Amazon S3 should restrict public bucket policies for buckets in this account is enabled. Returns as `true` or `false`.
-  final bool? restrictPublicBuckets;
-
-  /// Creates a new [GetAccountPublicAccessBlockResult].
-  /// [accountId] Optional.
-  /// [blockPublicAcls] Whether or not Amazon S3 should block public ACLs for buckets in this account is enabled. Returns as `true` or `false`.
-  /// [blockPublicPolicy] Whether or not Amazon S3 should block public bucket policies for buckets in this account is enabled. Returns as `true` or `false`.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ignorePublicAcls] Whether or not Amazon S3 should ignore public ACLs for buckets in this account is enabled. Returns as `true` or `false`.
-  /// [restrictPublicBuckets] Whether or not Amazon S3 should restrict public bucket policies for buckets in this account is enabled. Returns as `true` or `false`.
-  const GetAccountPublicAccessBlockResult({
-    this.accountId,
-    this.blockPublicAcls,
-    this.blockPublicPolicy,
-    this.id,
-    this.ignorePublicAcls,
-    this.restrictPublicBuckets,
-  });
-
+  final bool? restrictPublicBuckets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -42,14 +32,26 @@ class GetAccountPublicAccessBlockResult {
     };
   }
 
-  factory GetAccountPublicAccessBlockResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountPublicAccessBlockResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      blockPublicAcls: (() { final guardedValue = map['blockPublicAcls']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      blockPublicPolicy: (() { final guardedValue = map['blockPublicPolicy']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ignorePublicAcls: (() { final guardedValue = map['ignorePublicAcls']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      restrictPublicBuckets: (() { final guardedValue = map['restrictPublicBuckets']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      blockPublicAcls: pulumi.decodeOptional(
+        map['blockPublicAcls'],
+        pulumi.decodeBool,
+      ),
+      blockPublicPolicy: pulumi.decodeOptional(
+        map['blockPublicPolicy'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ignorePublicAcls: pulumi.decodeOptional(
+        map['ignorePublicAcls'],
+        pulumi.decodeBool,
+      ),
+      restrictPublicBuckets: pulumi.decodeOptional(
+        map['restrictPublicBuckets'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

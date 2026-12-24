@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListenerRuleActionFixedResponse {
+class const ListenerRuleActionFixedResponse({
   /// The content type. Valid values are `text/plain`, `text/css`, `text/html`, `application/javascript` and `application/json`.
-  final pulumi.Input<String> contentType;
+  required final pulumi.Input<String> contentType,
+
   /// The message body.
-  final pulumi.Input<String?>? messageBody;
+  final pulumi.Input<String?>? messageBody,
+
   /// The HTTP response code. Valid values are `2XX`, `4XX`, or `5XX`.
-  final pulumi.Input<String?>? statusCode;
-
-  /// Creates a new [ListenerRuleActionFixedResponse].
-  /// [contentType] The content type. Valid values are `text/plain`, `text/css`, `text/html`, `application/javascript` and `application/json`.
-  /// [messageBody] The message body.
-  /// [statusCode] The HTTP response code. Valid values are `2XX`, `4XX`, or `5XX`.
-  const ListenerRuleActionFixedResponse({
-    required this.contentType,
-    this.messageBody,
-    this.statusCode,
-  });
-
+  final pulumi.Input<String?>? statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': contentType,
@@ -28,11 +20,17 @@ class ListenerRuleActionFixedResponse {
     };
   }
 
-  factory ListenerRuleActionFixedResponse.fromMap(Map<String, dynamic> map) {
-    return ListenerRuleActionFixedResponse(
-      contentType: pulumi.Input.fromValue(map['contentType'] as String),
-      messageBody: (() { final guardedValue = map['messageBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusCode: (() { final guardedValue = map['statusCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeInput(map['contentType'], pulumi.decodeString),
+      messageBody: pulumi.decodeOptionalInput(
+        map['messageBody'],
+        pulumi.decodeString,
+      ),
+      statusCode: pulumi.decodeOptionalInput(
+        map['statusCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

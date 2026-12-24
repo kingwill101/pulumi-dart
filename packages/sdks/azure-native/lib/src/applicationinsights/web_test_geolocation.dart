@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Geo-physical location to run a WebTest from. You must specify one or more locations for the test to run from.
-class WebTestGeolocation {
+class const WebTestGeolocation({
   /// Location ID for the WebTest to run from.
-  final pulumi.Input<String?>? location;
-
-  /// Creates a new [WebTestGeolocation].
-  /// [location] Location ID for the WebTest to run from.
-  const WebTestGeolocation({
-    this.location,
-  });
-
+  final pulumi.Input<String?>? location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': ?location,
-    };
+    return <String, dynamic>{'location': ?location};
   }
 
-  factory WebTestGeolocation.fromMap(Map<String, dynamic> map) {
-    return WebTestGeolocation(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

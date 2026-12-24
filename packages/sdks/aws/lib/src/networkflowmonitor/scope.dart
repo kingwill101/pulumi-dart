@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scope_args.dart';
 import 'scope_state.dart';
 import 'scope_target.dart';
@@ -229,14 +230,19 @@ import 'scope_timeouts.dart';
 class Scope extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the scope.
   late final pulumi.Output<String> scopeArn;
+
   /// Identifier for the scope that includes the resources you want to get data results for.
   late final pulumi.Output<String> scopeId;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
   ///
   /// The following arguments are optional:
@@ -247,23 +253,41 @@ class Scope extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Scope]. {@macro pulumi_networkflowmonitor_scope_scope_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Scope(
-    String name, {
-    ScopeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:networkflowmonitor/scope:Scope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Scope(String name, {ScopeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:networkflowmonitor/scope:Scope',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     region = registerOutput<String>('region');
     scopeArn = registerOutput<String>('scopeArn');
     scopeId = registerOutput<String>('scopeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ScopeTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeTarget>(guardedValue, (value) => ScopeTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<ScopeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ScopeTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScopeTarget.fromMap),
+      ),
+    );
+    timeouts = registerOutput<ScopeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScopeTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Scope] resource's state with the given [name] and [id].
@@ -285,18 +309,39 @@ class Scope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkflowmonitor/scope:Scope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkflowmonitor/scope:Scope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     scopeArn = registerOutput<String>('scopeArn');
     scopeId = registerOutput<String>('scopeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ScopeTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeTarget>(guardedValue, (value) => ScopeTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<ScopeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ScopeTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScopeTarget.fromMap),
+      ),
+    );
+    timeouts = registerOutput<ScopeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScopeTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Scope] resource.
@@ -311,9 +356,30 @@ class Scope extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     scopeArn = registerOutput<String>('scopeArn');
     scopeId = registerOutput<String>('scopeId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ScopeTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeTarget>(guardedValue, (value) => ScopeTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<ScopeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ScopeTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScopeTarget.fromMap),
+      ),
+    );
+    timeouts = registerOutput<ScopeTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScopeTimeouts.fromMap),
+    );
   }
 }

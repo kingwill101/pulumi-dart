@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataCollectionRuleDataSourceExtension {
+class const GetDataCollectionRuleDataSourceExtension({
   /// A JSON String which specifies the extension setting.
-  final pulumi.Input<String> extensionJson;
+  required final pulumi.Input<String> extensionJson,
+
   /// The name of the VM extension.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// Specifies a list of data sources this extension needs data from. An item should be a name of a supported data source which produces only one stream. Supported data sources type: `performanceCounter`, `windowsEventLog`,and `syslog`.
-  final pulumi.Input<List<String>> inputDataSources;
+  required final pulumi.Input<List<String>> inputDataSources,
+
   /// Specifies the name of the Data Collection Rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies a list of streams that this data source will be sent to. A stream indicates what schema will be used for this data and usually what table in Log Analytics the data will be sent to.
-  final pulumi.Input<List<String>> streams;
-
-  /// Creates a new [GetDataCollectionRuleDataSourceExtension].
-  /// [extensionJson] A JSON String which specifies the extension setting.
-  /// [extensionName] The name of the VM extension.
-  /// [inputDataSources] Specifies a list of data sources this extension needs data from. An item should be a name of a supported data source which produces only one stream. Supported data sources type: `performanceCounter`, `windowsEventLog`,and `syslog`.
-  /// [name] Specifies the name of the Data Collection Rule.
-  /// [streams] Specifies a list of streams that this data source will be sent to. A stream indicates what schema will be used for this data and usually what table in Log Analytics the data will be sent to.
-  const GetDataCollectionRuleDataSourceExtension({
-    required this.extensionJson,
-    required this.extensionName,
-    required this.inputDataSources,
-    required this.name,
-    required this.streams,
-  });
-
+  required final pulumi.Input<List<String>> streams,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extensionJson': extensionJson,
@@ -38,13 +28,25 @@ class GetDataCollectionRuleDataSourceExtension {
     };
   }
 
-  factory GetDataCollectionRuleDataSourceExtension.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleDataSourceExtension(
-      extensionJson: pulumi.Input.fromValue(map['extensionJson'] as String),
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      inputDataSources: pulumi.Input.fromValue((map['inputDataSources'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      streams: pulumi.Input.fromValue((map['streams'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extensionJson: pulumi.decodeInput(
+        map['extensionJson'],
+        pulumi.decodeString,
+      ),
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      inputDataSources: pulumi.decodeInput(
+        map['inputDataSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      streams: pulumi.decodeInput(
+        map['streams'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

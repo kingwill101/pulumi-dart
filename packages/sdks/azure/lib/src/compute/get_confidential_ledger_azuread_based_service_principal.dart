@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfidentialLedgerAzureadBasedServicePrincipal {
+class const GetConfidentialLedgerAzureadBasedServicePrincipal({
   /// The Ledger Role to grant this Certificate Security Principal.
-  final pulumi.Input<String> ledgerRoleName;
+  required final pulumi.Input<String> ledgerRoleName,
+
   /// The Principal ID of the AzureAD Service Principal.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The Tenant ID for this AzureAD Service Principal.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetConfidentialLedgerAzureadBasedServicePrincipal].
-  /// [ledgerRoleName] The Ledger Role to grant this Certificate Security Principal.
-  /// [principalId] The Principal ID of the AzureAD Service Principal.
-  /// [tenantId] The Tenant ID for this AzureAD Service Principal.
-  const GetConfidentialLedgerAzureadBasedServicePrincipal({
-    required this.ledgerRoleName,
-    required this.principalId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ledgerRoleName': ledgerRoleName,
@@ -28,11 +20,14 @@ class GetConfidentialLedgerAzureadBasedServicePrincipal {
     };
   }
 
-  factory GetConfidentialLedgerAzureadBasedServicePrincipal.fromMap(Map<String, dynamic> map) {
-    return GetConfidentialLedgerAzureadBasedServicePrincipal(
-      ledgerRoleName: pulumi.Input.fromValue(map['ledgerRoleName'] as String),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ledgerRoleName: pulumi.decodeInput(
+        map['ledgerRoleName'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

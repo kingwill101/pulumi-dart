@@ -6,22 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWaitingRoomEvent.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_waiting_room_event_get_waiting_room_event_args_doc}
-class GetWaitingRoomEventArgs {
-  final pulumi.Input<String> eventId;
-  final pulumi.Input<String> waitingRoomId;
+class const GetWaitingRoomEventArgs({
+  required final pulumi.Input<String> eventId,
+  required final pulumi.Input<String> waitingRoomId,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetWaitingRoomEventArgs].
-  /// [eventId] Required.
-  /// [waitingRoomId] Required.
-  /// [zoneId] Identifier.
-  const GetWaitingRoomEventArgs({
-    required this.eventId,
-    required this.waitingRoomId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventId': eventId,
@@ -30,11 +21,14 @@ class GetWaitingRoomEventArgs {
     };
   }
 
-  factory GetWaitingRoomEventArgs.fromMap(Map<String, dynamic> map) {
-    return GetWaitingRoomEventArgs(
-      eventId: pulumi.Input.fromValue(map['eventId'] as String),
-      waitingRoomId: pulumi.Input.fromValue(map['waitingRoomId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventId: pulumi.decodeInput(map['eventId'], pulumi.decodeString),
+      waitingRoomId: pulumi.decodeInput(
+        map['waitingRoomId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

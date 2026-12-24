@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDdosProtectionPlan.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_ddos_protection_plan_args_doc}
-class GetDdosProtectionPlanArgs {
+class const GetDdosProtectionPlanArgs({
   /// The name of the DDoS protection plan.
-  final pulumi.Input<String> ddosProtectionPlanName;
+  required final pulumi.Input<String> ddosProtectionPlanName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDdosProtectionPlanArgs].
-  /// [ddosProtectionPlanName] The name of the DDoS protection plan.
-  /// [resourceGroupName] The name of the resource group.
-  const GetDdosProtectionPlanArgs({
-    required this.ddosProtectionPlanName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ddosProtectionPlanName': ddosProtectionPlanName,
@@ -27,10 +20,16 @@ class GetDdosProtectionPlanArgs {
     };
   }
 
-  factory GetDdosProtectionPlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetDdosProtectionPlanArgs(
-      ddosProtectionPlanName: pulumi.Input.fromValue(map['ddosProtectionPlanName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ddosProtectionPlanName: pulumi.decodeInput(
+        map['ddosProtectionPlanName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelLoggingInfoCloudwatchLogs {
+class const ChannelLoggingInfoCloudwatchLogs({
   /// Whether the CloudWatch Logs destination is enabled.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Name of the CloudWatch log group that receives the logs.
-  final pulumi.Input<String?>? logGroup;
-
-  /// Creates a new [ChannelLoggingInfoCloudwatchLogs].
-  /// [enabled] Whether the CloudWatch Logs destination is enabled.
-  /// [logGroup] Name of the CloudWatch log group that receives the logs.
-  const ChannelLoggingInfoCloudwatchLogs({
-    required this.enabled,
-    this.logGroup,
-  });
-
+  final pulumi.Input<String?>? logGroup,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'logGroup': ?logGroup,
-    };
+    return <String, dynamic>{'enabled': enabled, 'logGroup': ?logGroup};
   }
 
-  factory ChannelLoggingInfoCloudwatchLogs.fromMap(Map<String, dynamic> map) {
-    return ChannelLoggingInfoCloudwatchLogs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      logGroup: (() { final guardedValue = map['logGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      logGroup: pulumi.decodeOptionalInput(
+        map['logGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

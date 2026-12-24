@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkIpamConfig {
+class const NetworkIpamConfig({
   /// Auxiliary IPv4 or IPv6 addresses used by Network driver
-  final pulumi.Input<Map<String, String>?>? auxAddress;
+  final pulumi.Input<Map<String, String>?>? auxAddress,
+
   /// The IP address of the gateway
-  final pulumi.Input<String?>? gateway;
+  final pulumi.Input<String?>? gateway,
+
   /// The ip range in CIDR form
-  final pulumi.Input<String?>? ipRange;
+  final pulumi.Input<String?>? ipRange,
+
   /// The subnet in CIDR form
-  final pulumi.Input<String?>? subnet;
-
-  /// Creates a new [NetworkIpamConfig].
-  /// [auxAddress] Auxiliary IPv4 or IPv6 addresses used by Network driver
-  /// [gateway] The IP address of the gateway
-  /// [ipRange] The ip range in CIDR form
-  /// [subnet] The subnet in CIDR form
-  const NetworkIpamConfig({
-    this.auxAddress,
-    this.gateway,
-    this.ipRange,
-    this.subnet,
-  });
-
+  final pulumi.Input<String?>? subnet,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auxAddress': ?auxAddress,
@@ -33,12 +24,15 @@ class NetworkIpamConfig {
     };
   }
 
-  factory NetworkIpamConfig.fromMap(Map<String, dynamic> map) {
-    return NetworkIpamConfig(
-      auxAddress: (() { final guardedValue = map['auxAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      gateway: (() { final guardedValue = map['gateway']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipRange: (() { final guardedValue = map['ipRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auxAddress: pulumi.decodeOptionalInput(
+        map['auxAddress'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      gateway: pulumi.decodeOptionalInput(map['gateway'], pulumi.decodeString),
+      ipRange: pulumi.decodeOptionalInput(map['ipRange'], pulumi.decodeString),
+      subnet: pulumi.decodeOptionalInput(map['subnet'], pulumi.decodeString),
     );
   }
 }

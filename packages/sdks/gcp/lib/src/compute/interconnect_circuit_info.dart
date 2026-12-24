@@ -2,28 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InterconnectCircuitInfo {
+class const InterconnectCircuitInfo({
   /// (Output)
   /// Customer-side demarc ID for this circuit.
-  final pulumi.Input<String?>? customerDemarcId;
+  final pulumi.Input<String?>? customerDemarcId,
+
   /// (Output)
   /// Google-assigned unique ID for this circuit. Assigned at circuit turn-up.
-  final pulumi.Input<String?>? googleCircuitId;
+  final pulumi.Input<String?>? googleCircuitId,
+
   /// (Output)
   /// Google-side demarc ID for this circuit. Assigned at circuit turn-up and provided by
   /// Google to the customer in the LOA.
-  final pulumi.Input<String?>? googleDemarcId;
-
-  /// Creates a new [InterconnectCircuitInfo].
-  /// [customerDemarcId] (Output)
-  /// [googleCircuitId] (Output)
-  /// [googleDemarcId] (Output)
-  const InterconnectCircuitInfo({
-    this.customerDemarcId,
-    this.googleCircuitId,
-    this.googleDemarcId,
-  });
-
+  final pulumi.Input<String?>? googleDemarcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerDemarcId': ?customerDemarcId,
@@ -32,11 +24,20 @@ class InterconnectCircuitInfo {
     };
   }
 
-  factory InterconnectCircuitInfo.fromMap(Map<String, dynamic> map) {
-    return InterconnectCircuitInfo(
-      customerDemarcId: (() { final guardedValue = map['customerDemarcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      googleCircuitId: (() { final guardedValue = map['googleCircuitId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      googleDemarcId: (() { final guardedValue = map['googleDemarcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerDemarcId: pulumi.decodeOptionalInput(
+        map['customerDemarcId'],
+        pulumi.decodeString,
+      ),
+      googleCircuitId: pulumi.decodeOptionalInput(
+        map['googleCircuitId'],
+        pulumi.decodeString,
+      ),
+      googleDemarcId: pulumi.decodeOptionalInput(
+        map['googleDemarcId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

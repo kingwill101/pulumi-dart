@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistrationDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_managedservices_get_registration_definition_args_doc}
-class GetRegistrationDefinitionArgs {
+class const GetRegistrationDefinitionArgs({
   /// The GUID of the registration definition.
-  final pulumi.Input<String> registrationDefinitionId;
+  required final pulumi.Input<String> registrationDefinitionId,
+
   /// The scope of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetRegistrationDefinitionArgs].
-  /// [registrationDefinitionId] The GUID of the registration definition.
-  /// [scope] The scope of the resource.
-  const GetRegistrationDefinitionArgs({
-    required this.registrationDefinitionId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registrationDefinitionId': registrationDefinitionId,
@@ -27,10 +20,13 @@ class GetRegistrationDefinitionArgs {
     };
   }
 
-  factory GetRegistrationDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistrationDefinitionArgs(
-      registrationDefinitionId: pulumi.Input.fromValue(map['registrationDefinitionId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registrationDefinitionId: pulumi.decodeInput(
+        map['registrationDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

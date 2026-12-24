@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The job agent identity type
-enum JobAgentIdentityType implements pulumi.PulumiEnum<String> {
+enum JobAgentIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned"),
   valueSystemAssignedUserAssigned("SystemAssignedUserAssigned");
 
-  const JobAgentIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobAgentIdentityType fromValue(String value) {
-    for (final item in JobAgentIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobAgentIdentityType value: $value');
-  }
+  static JobAgentIdentityType fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "SystemAssigned" => .valueSystemAssigned,
+    "UserAssigned" => .valueUserAssigned,
+    "SystemAssignedUserAssigned" => .valueSystemAssignedUserAssigned,
+    _ => throw ArgumentError('Unknown JobAgentIdentityType value: $value'),
+  };
 }

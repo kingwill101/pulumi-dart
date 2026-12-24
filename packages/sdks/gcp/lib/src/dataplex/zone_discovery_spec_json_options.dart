@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZoneDiscoverySpecJsonOptions {
+class const ZoneDiscoverySpecJsonOptions({
   /// Optional. Whether to disable the inference of data type for Json data. If true, all columns will be registered as their primitive types (strings, number or boolean).
-  final pulumi.Input<bool?>? disableTypeInference;
+  final pulumi.Input<bool?>? disableTypeInference,
+
   /// Optional. The character encoding of the data. The default is UTF-8.
-  final pulumi.Input<String?>? encoding;
-
-  /// Creates a new [ZoneDiscoverySpecJsonOptions].
-  /// [disableTypeInference] Optional. Whether to disable the inference of data type for Json data. If true, all columns will be registered as their primitive types (strings, number or boolean).
-  /// [encoding] Optional. The character encoding of the data. The default is UTF-8.
-  const ZoneDiscoverySpecJsonOptions({
-    this.disableTypeInference,
-    this.encoding,
-  });
-
+  final pulumi.Input<String?>? encoding,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableTypeInference': ?disableTypeInference,
@@ -23,10 +16,16 @@ class ZoneDiscoverySpecJsonOptions {
     };
   }
 
-  factory ZoneDiscoverySpecJsonOptions.fromMap(Map<String, dynamic> map) {
-    return ZoneDiscoverySpecJsonOptions(
-      disableTypeInference: (() { final guardedValue = map['disableTypeInference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      encoding: (() { final guardedValue = map['encoding']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableTypeInference: pulumi.decodeOptionalInput(
+        map['disableTypeInference'],
+        pulumi.decodeBool,
+      ),
+      encoding: pulumi.decodeOptionalInput(
+        map['encoding'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

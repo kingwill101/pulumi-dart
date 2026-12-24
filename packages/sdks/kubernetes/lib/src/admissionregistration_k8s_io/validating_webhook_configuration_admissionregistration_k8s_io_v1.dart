@@ -1,16 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'validating_webhook.dart';
 import 'validating_webhook_configuration_args.dart';
 
 /// ValidatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and object without changing it.
-class ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1 extends pulumi.CustomResource {
+class ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// webhooks is a list of webhooks and the affected resources and operations.
   late final pulumi.Output<List<ValidatingWebhook>> webhooks;
 
@@ -23,20 +28,30 @@ class ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1 extends pulumi.
     ValidatingWebhookConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:admissionregistration.k8s.io/v1:ValidatingWebhookConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:admissionregistration.k8s.io/v1:ValidatingWebhookConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webhooks = registerOutput<List<ValidatingWebhook>>('webhooks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ValidatingWebhook>(guardedValue, (value) => ValidatingWebhook.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    webhooks = registerOutput<List<ValidatingWebhook>>(
+      'webhooks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ValidatingWebhook.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1] resource.
-  ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1.reference(String urn)
-    : super(
+  ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1.reference(
+    String urn,
+  ) : super(
         'kubernetes:admissionregistration.k8s.io/v1:ValidatingWebhookConfiguration',
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
@@ -45,7 +60,16 @@ class ValidatingWebhookConfigurationAdmissionregistrationK8sIoV1 extends pulumi.
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webhooks = registerOutput<List<ValidatingWebhook>>('webhooks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ValidatingWebhook>(guardedValue, (value) => ValidatingWebhook.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    webhooks = registerOutput<List<ValidatingWebhook>>(
+      'webhooks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ValidatingWebhook.fromMap),
+      ),
+    );
   }
 }

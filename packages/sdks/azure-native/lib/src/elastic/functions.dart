@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_billing_info_args.dart';
 import 'get_billing_info_result.dart';
 import 'get_monitor_args.dart';
@@ -53,11 +54,13 @@ pulumi.Output<GetBillingInfoResult> getBillingInfoOutput(
   GetBillingInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getBillingInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getBillingInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingInfoResult.fromMap);
 }
 
 /// Monitor resource.
@@ -84,11 +87,13 @@ pulumi.Output<GetMonitorResult> getMonitorOutput(
   GetMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorResult.fromMap);
 }
 
 /// The request to update subscriptions needed to be monitored by the Elastic monitor resource.
@@ -115,11 +120,13 @@ pulumi.Output<GetMonitoredSubscriptionResult> getMonitoredSubscriptionOutput(
   GetMonitoredSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getMonitoredSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitoredSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getMonitoredSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitoredSubscriptionResult.fromMap);
 }
 
 /// Capture properties of Open AI resource Integration.
@@ -146,11 +153,13 @@ pulumi.Output<GetOpenAIResult> getOpenAIOutput(
   GetOpenAIArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getOpenAI',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenAIResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getOpenAI',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenAIResult.fromMap);
 }
 
 /// Status of the OpenAI Integration
@@ -177,11 +186,13 @@ pulumi.Output<GetOpenAIStatusResult> getOpenAIStatusOutput(
   GetOpenAIStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getOpenAIStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenAIStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getOpenAIStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenAIStatusResult.fromMap);
 }
 
 /// Fetch User API Key from internal database, if it was generated and stored while creating the Elasticsearch Organization.
@@ -208,11 +219,13 @@ pulumi.Output<GetOrganizationApiKeyResult> getOrganizationApiKeyOutput(
   GetOrganizationApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getOrganizationApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getOrganizationApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationApiKeyResult.fromMap);
 }
 
 /// Get Elastic Organization To Azure Subscription Mapping details for the logged-in user.
@@ -221,8 +234,8 @@ pulumi.Output<GetOrganizationApiKeyResult> getOrganizationApiKeyOutput(
 ///
 /// Other available API versions: 2023-06-15-preview, 2023-07-01-preview, 2023-10-01-preview, 2023-11-01-preview, 2024-01-01-preview, 2024-05-01-preview, 2024-06-15-preview, 2024-10-01-preview, 2025-01-15-preview, 2025-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native elastic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationElasticToAzureSubscriptionMappingResult> getOrganizationElasticToAzureSubscriptionMapping(
-  {
+Future<GetOrganizationElasticToAzureSubscriptionMappingResult>
+getOrganizationElasticToAzureSubscriptionMapping({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -234,15 +247,17 @@ Future<GetOrganizationElasticToAzureSubscriptionMappingResult> getOrganizationEl
   return GetOrganizationElasticToAzureSubscriptionMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationElasticToAzureSubscriptionMappingResult> getOrganizationElasticToAzureSubscriptionMappingOutput(
-  {
+pulumi.Output<GetOrganizationElasticToAzureSubscriptionMappingResult>
+getOrganizationElasticToAzureSubscriptionMappingOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getOrganizationElasticToAzureSubscriptionMapping',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetOrganizationElasticToAzureSubscriptionMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getOrganizationElasticToAzureSubscriptionMapping',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetOrganizationElasticToAzureSubscriptionMappingResult.fromMap);
 }
 
 /// Capture logs and metrics of Azure resources based on ARM tags.
@@ -269,11 +284,13 @@ pulumi.Output<GetTagRuleResult> getTagRuleOutput(
   GetTagRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:getTagRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:getTagRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagRuleResult.fromMap);
 }
 
 /// List of elastic traffic filters in the account
@@ -300,11 +317,13 @@ pulumi.Output<ListAllTrafficFilterResult> listAllTrafficFilterOutput(
   ListAllTrafficFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listAllTrafficFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAllTrafficFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listAllTrafficFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAllTrafficFilterResult.fromMap);
 }
 
 /// List of all active elastic deployments.
@@ -327,15 +346,18 @@ Future<ListConnectedPartnerResourceResult> listConnectedPartnerResource(
   return ListConnectedPartnerResourceResult.fromMap(result);
 }
 
-pulumi.Output<ListConnectedPartnerResourceResult> listConnectedPartnerResourceOutput(
+pulumi.Output<ListConnectedPartnerResourceResult>
+listConnectedPartnerResourceOutput(
   ListConnectedPartnerResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listConnectedPartnerResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListConnectedPartnerResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listConnectedPartnerResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListConnectedPartnerResourceResult.fromMap);
 }
 
 /// The properties of deployment in Elastic cloud corresponding to the Elastic monitor resource.
@@ -362,11 +384,13 @@ pulumi.Output<ListDeploymentInfoResult> listDeploymentInfoOutput(
   ListDeploymentInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listDeploymentInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDeploymentInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listDeploymentInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDeploymentInfoResult.fromMap);
 }
 
 /// List of elastic traffic filters in the account
@@ -389,15 +413,18 @@ Future<ListListAssociatedTrafficFilterResult> listListAssociatedTrafficFilter(
   return ListListAssociatedTrafficFilterResult.fromMap(result);
 }
 
-pulumi.Output<ListListAssociatedTrafficFilterResult> listListAssociatedTrafficFilterOutput(
+pulumi.Output<ListListAssociatedTrafficFilterResult>
+listListAssociatedTrafficFilterOutput(
   ListListAssociatedTrafficFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listListAssociatedTrafficFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListAssociatedTrafficFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listListAssociatedTrafficFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListAssociatedTrafficFilterResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -424,11 +451,13 @@ pulumi.Output<ListMonitoredResourceResult> listMonitoredResourceOutput(
   ListMonitoredResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listMonitoredResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMonitoredResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listMonitoredResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMonitoredResourceResult.fromMap);
 }
 
 /// Stack Versions that this version can upgrade to
@@ -451,15 +480,18 @@ Future<ListUpgradableVersionDetailsResult> listUpgradableVersionDetails(
   return ListUpgradableVersionDetailsResult.fromMap(result);
 }
 
-pulumi.Output<ListUpgradableVersionDetailsResult> listUpgradableVersionDetailsOutput(
+pulumi.Output<ListUpgradableVersionDetailsResult>
+listUpgradableVersionDetailsOutput(
   ListUpgradableVersionDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listUpgradableVersionDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListUpgradableVersionDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listUpgradableVersionDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListUpgradableVersionDetailsResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -486,9 +518,11 @@ pulumi.Output<ListVMHostResult> listVMHostOutput(
   ListVMHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elastic:listVMHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVMHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elastic:listVMHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVMHostResult.fromMap);
 }

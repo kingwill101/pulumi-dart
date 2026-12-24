@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration {
+class const DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration({
   /// List of sitemap URLs of the websites you want to crawl. The list can include a maximum of `3` sitemap URLs.
-  final pulumi.Input<List<String>> siteMaps;
-
-  /// Creates a new [DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration].
-  /// [siteMaps] List of sitemap URLs of the websites you want to crawl. The list can include a maximum of `3` sitemap URLs.
-  const DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration({
-    required this.siteMaps,
-  });
-
+  required final pulumi.Input<List<String>> siteMaps,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'siteMaps': siteMaps,
-    };
+    return <String, dynamic>{'siteMaps': siteMaps};
   }
 
-  factory DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration.fromMap(Map<String, dynamic> map) {
-    return DataSourceConfigurationWebCrawlerConfigurationUrlsSiteMapsConfiguration(
-      siteMaps: pulumi.Input.fromValue((map['siteMaps'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      siteMaps: pulumi.decodeInput(
+        map['siteMaps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_peering_config.dart';
 import 'ipv6_express_route_circuit_peering_config.dart';
 
@@ -8,79 +9,67 @@ import 'ipv6_express_route_circuit_peering_config.dart';
 /// The set of arguments for ExpressRouteCrossConnectionPeering.
 /// {@endtemplate}
 /// {@macro pulumi_network_express_route_cross_connection_peering_args_doc}
-class ExpressRouteCrossConnectionPeeringArgs {
+class const ExpressRouteCrossConnectionPeeringArgs({
   /// The name of the ExpressRouteCrossConnection.
-  final pulumi.Input<String> crossConnectionName;
+  required final pulumi.Input<String> crossConnectionName,
+
   /// The GatewayManager Etag.
-  final pulumi.Input<String?>? gatewayManagerEtag;
+  final pulumi.Input<String?>? gatewayManagerEtag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The IPv6 peering configuration.
-  final pulumi.Input<Ipv6ExpressRouteCircuitPeeringConfig?>? ipv6PeeringConfig;
+  final pulumi.Input<Ipv6ExpressRouteCircuitPeeringConfig?>? ipv6PeeringConfig,
+
   /// The Microsoft peering configuration.
-  final pulumi.Input<ExpressRouteCircuitPeeringConfig?>? microsoftPeeringConfig;
+  final pulumi.Input<ExpressRouteCircuitPeeringConfig?>? microsoftPeeringConfig,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The peer ASN.
-  final pulumi.Input<double?>? peerASN;
+  final pulumi.Input<double?>? peerASN,
+
   /// The name of the peering.
-  final pulumi.Input<String?>? peeringName;
+  final pulumi.Input<String?>? peeringName,
+
   /// The peering type.
-  final pulumi.Input<dynamic>? peeringType;
+  final pulumi.Input<dynamic>? peeringType,
+
   /// The primary address prefix.
-  final pulumi.Input<String?>? primaryPeerAddressPrefix;
+  final pulumi.Input<String?>? primaryPeerAddressPrefix,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The secondary address prefix.
-  final pulumi.Input<String?>? secondaryPeerAddressPrefix;
+  final pulumi.Input<String?>? secondaryPeerAddressPrefix,
+
   /// The shared key.
-  final pulumi.Input<String?>? sharedKey;
+  final pulumi.Input<String?>? sharedKey,
+
   /// The peering state.
-  final pulumi.Input<dynamic>? state;
+  final pulumi.Input<dynamic>? state,
+
   /// The VLAN ID.
-  final pulumi.Input<int?>? vlanId;
-
-  /// Creates a new [ExpressRouteCrossConnectionPeeringArgs].
-  /// [crossConnectionName] The name of the ExpressRouteCrossConnection.
-  /// [gatewayManagerEtag] The GatewayManager Etag.
-  /// [id] Resource ID.
-  /// [ipv6PeeringConfig] The IPv6 peering configuration.
-  /// [microsoftPeeringConfig] The Microsoft peering configuration.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [peerASN] The peer ASN.
-  /// [peeringName] The name of the peering.
-  /// [peeringType] The peering type.
-  /// [primaryPeerAddressPrefix] The primary address prefix.
-  /// [resourceGroupName] The name of the resource group.
-  /// [secondaryPeerAddressPrefix] The secondary address prefix.
-  /// [sharedKey] The shared key.
-  /// [state] The peering state.
-  /// [vlanId] The VLAN ID.
-  const ExpressRouteCrossConnectionPeeringArgs({
-    required this.crossConnectionName,
-    this.gatewayManagerEtag,
-    this.id,
-    this.ipv6PeeringConfig,
-    this.microsoftPeeringConfig,
-    this.name,
-    this.peerASN,
-    this.peeringName,
-    this.peeringType,
-    this.primaryPeerAddressPrefix,
-    required this.resourceGroupName,
-    this.secondaryPeerAddressPrefix,
-    this.sharedKey,
-    this.state,
-    this.vlanId,
-  });
-
+  final pulumi.Input<int?>? vlanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossConnectionName': crossConnectionName,
       'gatewayManagerEtag': ?gatewayManagerEtag,
       'id': ?id,
-      'ipv6PeeringConfig': ?pulumi.Input.mapOptionalInputValue<Ipv6ExpressRouteCircuitPeeringConfig, Map<String, dynamic>>(ipv6PeeringConfig, (value) => value.toMap()),
-      'microsoftPeeringConfig': ?pulumi.Input.mapOptionalInputValue<ExpressRouteCircuitPeeringConfig, Map<String, dynamic>>(microsoftPeeringConfig, (value) => value.toMap()),
+      'ipv6PeeringConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            Ipv6ExpressRouteCircuitPeeringConfig,
+            Map<String, dynamic>
+          >(ipv6PeeringConfig, (value) => value.toMap()),
+      'microsoftPeeringConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExpressRouteCircuitPeeringConfig,
+            Map<String, dynamic>
+          >(microsoftPeeringConfig, (value) => value.toMap()),
       'name': ?name,
       'peerASN': ?peerASN,
       'peeringName': ?peeringName,
@@ -94,23 +83,53 @@ class ExpressRouteCrossConnectionPeeringArgs {
     };
   }
 
-  factory ExpressRouteCrossConnectionPeeringArgs.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteCrossConnectionPeeringArgs(
-      crossConnectionName: pulumi.Input.fromValue(map['crossConnectionName'] as String),
-      gatewayManagerEtag: (() { final guardedValue = map['gatewayManagerEtag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv6PeeringConfig: (() { final guardedValue = map['ipv6PeeringConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Ipv6ExpressRouteCircuitPeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      microsoftPeeringConfig: (() { final guardedValue = map['microsoftPeeringConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExpressRouteCircuitPeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerASN: (() { final guardedValue = map['peerASN']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      peeringName: (() { final guardedValue = map['peeringName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peeringType: (() { final guardedValue = map['peeringType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      primaryPeerAddressPrefix: (() { final guardedValue = map['primaryPeerAddressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secondaryPeerAddressPrefix: (() { final guardedValue = map['secondaryPeerAddressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      vlanId: (() { final guardedValue = map['vlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossConnectionName: pulumi.decodeInput(
+        map['crossConnectionName'],
+        pulumi.decodeString,
+      ),
+      gatewayManagerEtag: pulumi.decodeOptionalInput(
+        map['gatewayManagerEtag'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      ipv6PeeringConfig: pulumi.decodeOptionalObjectInput(
+        map['ipv6PeeringConfig'],
+        Ipv6ExpressRouteCircuitPeeringConfig.fromMap,
+      ),
+      microsoftPeeringConfig: pulumi.decodeOptionalObjectInput(
+        map['microsoftPeeringConfig'],
+        ExpressRouteCircuitPeeringConfig.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      peerASN: pulumi.decodeOptionalInput(map['peerASN'], pulumi.decodeNumber),
+      peeringName: pulumi.decodeOptionalInput(
+        map['peeringName'],
+        pulumi.decodeString,
+      ),
+      peeringType: pulumi.decodeOptionalInput(
+        map['peeringType'],
+        (value) => value,
+      ),
+      primaryPeerAddressPrefix: pulumi.decodeOptionalInput(
+        map['primaryPeerAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secondaryPeerAddressPrefix: pulumi.decodeOptionalInput(
+        map['secondaryPeerAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      sharedKey: pulumi.decodeOptionalInput(
+        map['sharedKey'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
+      vlanId: pulumi.decodeOptionalInput(map['vlanId'], pulumi.decodeInt),
     );
   }
 }

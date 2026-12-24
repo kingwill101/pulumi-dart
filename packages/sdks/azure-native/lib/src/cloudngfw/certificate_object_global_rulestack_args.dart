@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CertificateObjectGlobalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_certificate_object_global_rulestack_args_doc}
-class CertificateObjectGlobalRulestackArgs {
+class const CertificateObjectGlobalRulestackArgs({
   /// comment for this object
-  final pulumi.Input<String?>? auditComment;
+  final pulumi.Input<String?>? auditComment,
+
   /// use certificate self signed
-  final pulumi.Input<dynamic> certificateSelfSigned;
+  required final pulumi.Input<dynamic> certificateSelfSigned,
+
   /// Resource Id of certificate signer, to be populated only when certificateSelfSigned is false
-  final pulumi.Input<String?>? certificateSignerResourceId;
+  final pulumi.Input<String?>? certificateSignerResourceId,
+
   /// user description for this object
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
+  required final pulumi.Input<String> globalRulestackName,
+
   /// certificate name
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CertificateObjectGlobalRulestackArgs].
-  /// [auditComment] comment for this object
-  /// [certificateSelfSigned] use certificate self signed
-  /// [certificateSignerResourceId] Resource Id of certificate signer, to be populated only when certificateSelfSigned is false
-  /// [description] user description for this object
-  /// [globalRulestackName] GlobalRulestack resource name
-  /// [name] certificate name
-  const CertificateObjectGlobalRulestackArgs({
-    this.auditComment,
-    required this.certificateSelfSigned,
-    this.certificateSignerResourceId,
-    this.description,
-    required this.globalRulestackName,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auditComment': ?auditComment,
@@ -47,14 +36,29 @@ class CertificateObjectGlobalRulestackArgs {
     };
   }
 
-  factory CertificateObjectGlobalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return CertificateObjectGlobalRulestackArgs(
-      auditComment: (() { final guardedValue = map['auditComment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateSelfSigned: pulumi.Input.fromValue(map['certificateSelfSigned']),
-      certificateSignerResourceId: (() { final guardedValue = map['certificateSignerResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditComment: pulumi.decodeOptionalInput(
+        map['auditComment'],
+        pulumi.decodeString,
+      ),
+      certificateSelfSigned: pulumi.decodeInput(
+        map['certificateSelfSigned'],
+        (value) => value,
+      ),
+      certificateSignerResourceId: pulumi.decodeOptionalInput(
+        map['certificateSignerResourceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

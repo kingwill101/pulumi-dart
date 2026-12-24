@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineOsProfileSecretVaultCertificate {
+class const VirtualMachineOsProfileSecretVaultCertificate({
   /// (Required, on windows machines) Specifies the certificate store on the Virtual Machine where the certificate should be added to, such as `My`.
-  final pulumi.Input<String?>? certificateStore;
+  final pulumi.Input<String?>? certificateStore,
+
   /// The ID of the Key Vault Secret. Stored secret is the Base64 encoding of a JSON Object that which is encoded in UTF-8 of which the contents need to be:
   ///
   /// ```json
@@ -16,16 +17,8 @@ class VirtualMachineOsProfileSecretVaultCertificate {
   /// ```
   ///
   /// &gt; **NOTE:** If your certificate is stored in Azure Key Vault - this can be sourced from the `secretId` property on the `azure.keyvault.Certificate` resource.
-  final pulumi.Input<String> certificateUrl;
-
-  /// Creates a new [VirtualMachineOsProfileSecretVaultCertificate].
-  /// [certificateStore] (Required, on windows machines) Specifies the certificate store on the Virtual Machine where the certificate should be added to, such as `My`.
-  /// [certificateUrl] The ID of the Key Vault Secret. Stored secret is the Base64 encoding of a JSON Object that which is encoded in UTF-8 of which the contents need to be:
-  const VirtualMachineOsProfileSecretVaultCertificate({
-    this.certificateStore,
-    required this.certificateUrl,
-  });
-
+  required final pulumi.Input<String> certificateUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateStore': ?certificateStore,
@@ -33,10 +26,16 @@ class VirtualMachineOsProfileSecretVaultCertificate {
     };
   }
 
-  factory VirtualMachineOsProfileSecretVaultCertificate.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineOsProfileSecretVaultCertificate(
-      certificateStore: (() { final guardedValue = map['certificateStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateUrl: pulumi.Input.fromValue(map['certificateUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateStore: pulumi.decodeOptionalInput(
+        map['certificateStore'],
+        pulumi.decodeString,
+      ),
+      certificateUrl: pulumi.decodeInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

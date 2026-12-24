@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBusinessCaseOperation.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_business_case_operation_args_doc}
-class GetBusinessCaseOperationArgs {
+class const GetBusinessCaseOperationArgs({
   /// Business case ARM name
-  final pulumi.Input<String> businessCaseName;
+  required final pulumi.Input<String> businessCaseName,
+
   /// Assessment Project Name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBusinessCaseOperationArgs].
-  /// [businessCaseName] Business case ARM name
-  /// [projectName] Assessment Project Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBusinessCaseOperationArgs({
-    required this.businessCaseName,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'businessCaseName': businessCaseName,
@@ -32,11 +24,17 @@ class GetBusinessCaseOperationArgs {
     };
   }
 
-  factory GetBusinessCaseOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetBusinessCaseOperationArgs(
-      businessCaseName: pulumi.Input.fromValue(map['businessCaseName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      businessCaseName: pulumi.decodeInput(
+        map['businessCaseName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

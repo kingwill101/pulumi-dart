@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_managed_database_args_doc}
-class GetManagedDatabaseArgs {
+class const GetManagedDatabaseArgs({
   /// The name of the database.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the managed instance.
-  final pulumi.Input<String> managedInstanceName;
+  required final pulumi.Input<String> managedInstanceName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedDatabaseArgs].
-  /// [databaseName] The name of the database.
-  /// [managedInstanceName] The name of the managed instance.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetManagedDatabaseArgs({
-    required this.databaseName,
-    required this.managedInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -32,11 +24,20 @@ class GetManagedDatabaseArgs {
     };
   }
 
-  factory GetManagedDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedDatabaseArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      managedInstanceName: pulumi.Input.fromValue(map['managedInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      managedInstanceName: pulumi.decodeInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

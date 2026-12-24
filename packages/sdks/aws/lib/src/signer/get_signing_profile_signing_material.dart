@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSigningProfileSigningMaterial {
+class const GetSigningProfileSigningMaterial({
   /// ARN of the certificate used for signing.
-  final pulumi.Input<String> certificateArn;
-
-  /// Creates a new [GetSigningProfileSigningMaterial].
-  /// [certificateArn] ARN of the certificate used for signing.
-  const GetSigningProfileSigningMaterial({
-    required this.certificateArn,
-  });
-
+  required final pulumi.Input<String> certificateArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateArn': certificateArn,
-    };
+    return <String, dynamic>{'certificateArn': certificateArn};
   }
 
-  factory GetSigningProfileSigningMaterial.fromMap(Map<String, dynamic> map) {
-    return GetSigningProfileSigningMaterial(
-      certificateArn: pulumi.Input.fromValue(map['certificateArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

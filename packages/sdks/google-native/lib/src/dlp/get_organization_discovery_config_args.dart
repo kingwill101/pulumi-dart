@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationDiscoveryConfig.
 /// {@endtemplate}
 /// {@macro pulumi_dlp_v2_get_organization_discovery_config_args_doc}
-class GetOrganizationDiscoveryConfigArgs {
-  final pulumi.Input<String> discoveryConfigId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationDiscoveryConfigArgs].
-  /// [discoveryConfigId] Required.
-  /// [location] Required.
-  /// [organizationId] Required.
-  const GetOrganizationDiscoveryConfigArgs({
-    required this.discoveryConfigId,
-    required this.location,
-    required this.organizationId,
-  });
-
+class const GetOrganizationDiscoveryConfigArgs({
+  required final pulumi.Input<String> discoveryConfigId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoveryConfigId': discoveryConfigId,
@@ -29,11 +19,17 @@ class GetOrganizationDiscoveryConfigArgs {
     };
   }
 
-  factory GetOrganizationDiscoveryConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationDiscoveryConfigArgs(
-      discoveryConfigId: pulumi.Input.fromValue(map['discoveryConfigId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoveryConfigId: pulumi.decodeInput(
+        map['discoveryConfigId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

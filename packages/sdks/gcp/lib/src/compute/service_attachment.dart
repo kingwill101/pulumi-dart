@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_attachment_args.dart';
 import 'service_attachment_connected_endpoint.dart';
 import 'service_attachment_consumer_accept_list.dart';
@@ -4398,17 +4399,23 @@ class ServiceAttachment extends pulumi.CustomResource {
   /// An array of the consumer forwarding rules connected to this service
   /// attachment.
   /// Structure is documented below.
-  late final pulumi.Output<List<ServiceAttachmentConnectedEndpoint>> connectedEndpoints;
+  late final pulumi.Output<List<ServiceAttachmentConnectedEndpoint>>
+  connectedEndpoints;
+
   /// The connection preference to use for this service attachment. Valid
   /// values include "ACCEPT_AUTOMATIC", "ACCEPT_MANUAL".
   late final pulumi.Output<String> connectionPreference;
+
   /// An array of projects that are allowed to connect to this service
   /// attachment.
   /// Structure is documented below.
-  late final pulumi.Output<List<ServiceAttachmentConsumerAcceptList>?> consumerAcceptLists;
+  late final pulumi.Output<List<ServiceAttachmentConsumerAcceptList>?>
+  consumerAcceptLists;
+
   /// An array of projects that are not allowed to connect to this service
   /// attachment.
   late final pulumi.Output<List<String>?> consumerRejectLists;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -4416,20 +4423,25 @@ class ServiceAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// If specified, the domain name will be used during the integration between
   /// the PSC connected endpoints and the Cloud DNS. For example, this is a
   /// valid domain name: "p.mycompany.com.". Current max number of domain names
   /// supported is 1.
   late final pulumi.Output<List<String>?> domainNames;
+
   /// If true, enable the proxy protocol which is for supplying client TCP/IP
   /// address data in TCP connections that traverse proxies on their way to
   /// destination servers.
   late final pulumi.Output<bool> enableProxyProtocol;
+
   /// Fingerprint of this resource. This field is used internally during
   /// updates of this resource.
   late final pulumi.Output<String> fingerprint;
+
   /// Name of the resource. The name must be 1-63 characters long, and
   /// comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?`
@@ -4437,43 +4449,57 @@ class ServiceAttachment extends pulumi.CustomResource {
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The number of NAT IPs allocated per connected endpoint.
   late final pulumi.Output<int?> natIpsPerEndpoint;
+
   /// An array of subnets that is provided for NAT in this service attachment.
   late final pulumi.Output<List<String>> natSubnets;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center.
   /// This limit lets the service producer limit how many propagated Private Service Connect connections can be established to this service attachment from a single consumer.
   /// If the connection preference of the service attachment is ACCEPT_MANUAL, the limit applies to each project or network that is listed in the consumer accept list.
   /// If the connection preference of the service attachment is ACCEPT_AUTOMATIC, the limit applies to each project that contains a connected endpoint.
   /// If unspecified, the default propagated connection limit is 250. To explicitly send a zero value, set `sendPropagatedConnectionLimitIfZero = true`.
   late final pulumi.Output<int> propagatedConnectionLimit;
+
   /// An 128-bit global unique ID of the PSC service attachment.
   /// Structure is documented below.
-  late final pulumi.Output<List<ServiceAttachmentPscServiceAttachmentId>> pscServiceAttachmentIds;
+  late final pulumi.Output<List<ServiceAttachmentPscServiceAttachmentId>>
+  pscServiceAttachmentIds;
+
   /// This flag determines whether a consumer accept/reject list change can reconcile the statuses of existing ACCEPTED or REJECTED PSC endpoints.
   /// If false, connection policy update will only affect existing PENDING PSC endpoints. Existing ACCEPTED/REJECTED endpoints will remain untouched regardless how the connection policy is modified .
   /// If true, update will affect both PENDING and ACCEPTED/REJECTED PSC endpoints. For example, an ACCEPTED PSC endpoint will be moved to REJECTED if its project is added to the reject list.
   late final pulumi.Output<bool> reconcileConnections;
+
   /// URL of the region where the resource resides.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Controls the behavior of propagated_connection_limit.
   /// When false, setting propagatedConnectionLimit to zero causes the provider to use to the API's default value.
   /// When true, the provider will set propagatedConnectionLimit to zero.
   /// Defaults to false.
   late final pulumi.Output<bool?> sendPropagatedConnectionLimitIfZero;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> serviceAttachmentId;
+
   /// NOTE: This field is temporarily non-functional due to an underlying API issue.
   /// Any value provided here will be ignored until the API issue is resolved, expected around 2026-03.
   /// [If true, show NAT IPs of all connected endpoints.]
   late final pulumi.Output<bool?> showNatIps;
+
   /// The URL of a service serving the endpoint identified by this service attachment.
   late final pulumi.Output<String> targetService;
+
   /// (Optional, Beta)
   /// Tunneling configuration for this service attachment.
   /// Structure is documented below.
@@ -4488,34 +4514,92 @@ class ServiceAttachment extends pulumi.CustomResource {
     ServiceAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/serviceAttachment:ServiceAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    connectedEndpoints = registerOutput<List<ServiceAttachmentConnectedEndpoint>>('connectedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConnectedEndpoint>(guardedValue, (value) => ServiceAttachmentConnectedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/serviceAttachment:ServiceAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    connectedEndpoints =
+        registerOutput<List<ServiceAttachmentConnectedEndpoint>>(
+          'connectedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConnectedEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
-    consumerAcceptLists = registerOutput<List<ServiceAttachmentConsumerAcceptList>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConsumerAcceptList>(guardedValue, (value) => ServiceAttachmentConsumerAcceptList.fromMap((value as Map).cast<String, dynamic>())); });
-    consumerRejectLists = registerOutput<List<String>?>('consumerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    consumerAcceptLists =
+        registerOutput<List<ServiceAttachmentConsumerAcceptList>?>(
+          'consumerAcceptLists',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConsumerAcceptList.fromMap,
+            ),
+          ),
+        );
+    consumerRejectLists = registerOutput<List<String>?>(
+      'consumerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    domainNames = registerOutput<List<String>?>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>?>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
     natIpsPerEndpoint = registerOutput<int?>('natIpsPerEndpoint');
-    natSubnets = registerOutput<List<String>>('natSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    natSubnets = registerOutput<List<String>>(
+      'natSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    propagatedConnectionLimit = registerOutput<int>('propagatedConnectionLimit');
-    pscServiceAttachmentIds = registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>('pscServiceAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentPscServiceAttachmentId>(guardedValue, (value) => ServiceAttachmentPscServiceAttachmentId.fromMap((value as Map).cast<String, dynamic>())); });
+    propagatedConnectionLimit = registerOutput<int>(
+      'propagatedConnectionLimit',
+    );
+    pscServiceAttachmentIds =
+        registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>(
+          'pscServiceAttachmentIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentPscServiceAttachmentId.fromMap,
+            ),
+          ),
+        );
     reconcileConnections = registerOutput<bool>('reconcileConnections');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>('sendPropagatedConnectionLimitIfZero');
+    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>(
+      'sendPropagatedConnectionLimitIfZero',
+    );
     serviceAttachmentId = registerOutput<int>('serviceAttachmentId');
     showNatIps = registerOutput<bool?>('showNatIps');
     targetService = registerOutput<String>('targetService');
-    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>('tunnelingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttachmentTunnelingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>(
+      'tunnelingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceAttachmentTunnelingConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ServiceAttachment] resource's state with the given [name] and [id].
@@ -4537,34 +4621,92 @@ class ServiceAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/serviceAttachment:ServiceAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectedEndpoints = registerOutput<List<ServiceAttachmentConnectedEndpoint>>('connectedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConnectedEndpoint>(guardedValue, (value) => ServiceAttachmentConnectedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/serviceAttachment:ServiceAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectedEndpoints =
+        registerOutput<List<ServiceAttachmentConnectedEndpoint>>(
+          'connectedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConnectedEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
-    consumerAcceptLists = registerOutput<List<ServiceAttachmentConsumerAcceptList>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConsumerAcceptList>(guardedValue, (value) => ServiceAttachmentConsumerAcceptList.fromMap((value as Map).cast<String, dynamic>())); });
-    consumerRejectLists = registerOutput<List<String>?>('consumerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    consumerAcceptLists =
+        registerOutput<List<ServiceAttachmentConsumerAcceptList>?>(
+          'consumerAcceptLists',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConsumerAcceptList.fromMap,
+            ),
+          ),
+        );
+    consumerRejectLists = registerOutput<List<String>?>(
+      'consumerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    domainNames = registerOutput<List<String>?>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>?>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
     natIpsPerEndpoint = registerOutput<int?>('natIpsPerEndpoint');
-    natSubnets = registerOutput<List<String>>('natSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    natSubnets = registerOutput<List<String>>(
+      'natSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    propagatedConnectionLimit = registerOutput<int>('propagatedConnectionLimit');
-    pscServiceAttachmentIds = registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>('pscServiceAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentPscServiceAttachmentId>(guardedValue, (value) => ServiceAttachmentPscServiceAttachmentId.fromMap((value as Map).cast<String, dynamic>())); });
+    propagatedConnectionLimit = registerOutput<int>(
+      'propagatedConnectionLimit',
+    );
+    pscServiceAttachmentIds =
+        registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>(
+          'pscServiceAttachmentIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentPscServiceAttachmentId.fromMap,
+            ),
+          ),
+        );
     reconcileConnections = registerOutput<bool>('reconcileConnections');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>('sendPropagatedConnectionLimitIfZero');
+    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>(
+      'sendPropagatedConnectionLimitIfZero',
+    );
     serviceAttachmentId = registerOutput<int>('serviceAttachmentId');
     showNatIps = registerOutput<bool?>('showNatIps');
     targetService = registerOutput<String>('targetService');
-    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>('tunnelingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttachmentTunnelingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>(
+      'tunnelingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceAttachmentTunnelingConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServiceAttachment] resource.
@@ -4576,28 +4718,86 @@ class ServiceAttachment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectedEndpoints = registerOutput<List<ServiceAttachmentConnectedEndpoint>>('connectedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConnectedEndpoint>(guardedValue, (value) => ServiceAttachmentConnectedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    connectedEndpoints =
+        registerOutput<List<ServiceAttachmentConnectedEndpoint>>(
+          'connectedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConnectedEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
-    consumerAcceptLists = registerOutput<List<ServiceAttachmentConsumerAcceptList>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentConsumerAcceptList>(guardedValue, (value) => ServiceAttachmentConsumerAcceptList.fromMap((value as Map).cast<String, dynamic>())); });
-    consumerRejectLists = registerOutput<List<String>?>('consumerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    consumerAcceptLists =
+        registerOutput<List<ServiceAttachmentConsumerAcceptList>?>(
+          'consumerAcceptLists',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentConsumerAcceptList.fromMap,
+            ),
+          ),
+        );
+    consumerRejectLists = registerOutput<List<String>?>(
+      'consumerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    domainNames = registerOutput<List<String>?>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>?>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enableProxyProtocol = registerOutput<bool>('enableProxyProtocol');
     fingerprint = registerOutput<String>('fingerprint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     natIpsPerEndpoint = registerOutput<int?>('natIpsPerEndpoint');
-    natSubnets = registerOutput<List<String>>('natSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    natSubnets = registerOutput<List<String>>(
+      'natSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    propagatedConnectionLimit = registerOutput<int>('propagatedConnectionLimit');
-    pscServiceAttachmentIds = registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>('pscServiceAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAttachmentPscServiceAttachmentId>(guardedValue, (value) => ServiceAttachmentPscServiceAttachmentId.fromMap((value as Map).cast<String, dynamic>())); });
+    propagatedConnectionLimit = registerOutput<int>(
+      'propagatedConnectionLimit',
+    );
+    pscServiceAttachmentIds =
+        registerOutput<List<ServiceAttachmentPscServiceAttachmentId>>(
+          'pscServiceAttachmentIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAttachmentPscServiceAttachmentId.fromMap,
+            ),
+          ),
+        );
     reconcileConnections = registerOutput<bool>('reconcileConnections');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>('sendPropagatedConnectionLimitIfZero');
+    sendPropagatedConnectionLimitIfZero = registerOutput<bool?>(
+      'sendPropagatedConnectionLimitIfZero',
+    );
     serviceAttachmentId = registerOutput<int>('serviceAttachmentId');
     showNatIps = registerOutput<bool?>('showNatIps');
     targetService = registerOutput<String>('targetService');
-    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>('tunnelingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttachmentTunnelingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnelingConfig = registerOutput<ServiceAttachmentTunnelingConfig?>(
+      'tunnelingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceAttachmentTunnelingConfig.fromMap,
+      ),
+    );
   }
 }

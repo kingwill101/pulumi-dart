@@ -1,52 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extension_instance_view_response.dart';
 
 /// Status of Arc Extension for a particular node in HCI Cluster.
-class PerNodeExtensionStateResponse {
+class const PerNodeExtensionStateResponse({
   /// Fully qualified resource ID for the particular Arc Extension on this node.
-  final pulumi.Input<String> extension;
+  required final pulumi.Input<String> extension,
+
   /// The extension instance view.
-  final pulumi.Input<ExtensionInstanceViewResponse> instanceView;
+  required final pulumi.Input<ExtensionInstanceViewResponse> instanceView,
+
   /// Name of the node in HCI Cluster.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// State of Arc Extension in this node.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Specifies the version of the script handler.
-  final pulumi.Input<String> typeHandlerVersion;
-
-  /// Creates a new [PerNodeExtensionStateResponse].
-  /// [extension] Fully qualified resource ID for the particular Arc Extension on this node.
-  /// [instanceView] The extension instance view.
-  /// [name] Name of the node in HCI Cluster.
-  /// [state] State of Arc Extension in this node.
-  /// [typeHandlerVersion] Specifies the version of the script handler.
-  const PerNodeExtensionStateResponse({
-    required this.extension,
-    required this.instanceView,
-    required this.name,
-    required this.state,
-    required this.typeHandlerVersion,
-  });
-
+  required final pulumi.Input<String> typeHandlerVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extension': extension,
-      'instanceView': pulumi.Input.mapInputValue<ExtensionInstanceViewResponse, Map<String, dynamic>>(instanceView, (value) => value.toMap()),
+      'instanceView':
+          pulumi.Input.mapInputValue<
+            ExtensionInstanceViewResponse,
+            Map<String, dynamic>
+          >(instanceView, (value) => value.toMap()),
       'name': name,
       'state': state,
       'typeHandlerVersion': typeHandlerVersion,
     };
   }
 
-  factory PerNodeExtensionStateResponse.fromMap(Map<String, dynamic> map) {
-    return PerNodeExtensionStateResponse(
-      extension: pulumi.Input.fromValue(map['extension'] as String),
-      instanceView: pulumi.Input.fromValue(ExtensionInstanceViewResponse.fromMap((map['instanceView']! as Map).cast<String, dynamic>())),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      typeHandlerVersion: pulumi.Input.fromValue(map['typeHandlerVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extension: pulumi.decodeInput(map['extension'], pulumi.decodeString),
+      instanceView: pulumi.decodeObjectInput(
+        map['instanceView'],
+        ExtensionInstanceViewResponse.fromMap,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      typeHandlerVersion: pulumi.decodeInput(
+        map['typeHandlerVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

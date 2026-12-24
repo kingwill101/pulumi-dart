@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureClusterAuthorizationAdminGroup {
+class const AzureClusterAuthorizationAdminGroup({
   /// The name of the group, e.g. `my-group@domain.com`.
-  final pulumi.Input<String> group;
-
-  /// Creates a new [AzureClusterAuthorizationAdminGroup].
-  /// [group] The name of the group, e.g. `my-group@domain.com`.
-  const AzureClusterAuthorizationAdminGroup({
-    required this.group,
-  });
-
+  required final pulumi.Input<String> group,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'group': group,
-    };
+    return <String, dynamic>{'group': group};
   }
 
-  factory AzureClusterAuthorizationAdminGroup.fromMap(Map<String, dynamic> map) {
-    return AzureClusterAuthorizationAdminGroup(
-      group: pulumi.Input.fromValue(map['group'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(group: pulumi.decodeInput(map['group'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_blockchain_node_args.dart';
 import 'get_blockchain_node_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetBlockchainNodeResult> getBlockchainNodeOutput(
   GetBlockchainNodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:blockchainnodeengine/v1:getBlockchainNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlockchainNodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:blockchainnodeengine/v1:getBlockchainNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlockchainNodeResult.fromMap);
 }

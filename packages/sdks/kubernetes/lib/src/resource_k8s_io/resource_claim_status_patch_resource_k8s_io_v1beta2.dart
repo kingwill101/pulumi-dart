@@ -1,16 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'allocated_device_status_patch_resource_k8s_io_v1beta2.dart';
 import 'allocation_result_patch_resource_k8s_io_v1beta2.dart';
 import 'resource_claim_consumer_reference_patch_resource_k8s_io_v1beta2.dart';
 
 /// ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
-class ResourceClaimStatusPatchResourceK8sIoV1beta2 {
+class const ResourceClaimStatusPatchResourceK8sIoV1beta2({
   /// Allocation is set once the claim has been allocated successfully.
-  final pulumi.Input<AllocationResultPatchResourceK8sIoV1beta2?>? allocation;
+  final pulumi.Input<AllocationResultPatchResourceK8sIoV1beta2?>? allocation,
+
   /// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
-  final pulumi.Input<List<AllocatedDeviceStatusPatchResourceK8sIoV1beta2>?>? devices;
+  final pulumi.Input<List<AllocatedDeviceStatusPatchResourceK8sIoV1beta2>?>?
+  devices,
+
   /// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
   ///
   /// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
@@ -18,31 +22,65 @@ class ResourceClaimStatusPatchResourceK8sIoV1beta2 {
   /// Both schedulers try to add their pod to the claim.status.reservedFor field, but only the update that reaches the API server first gets stored. The other one fails with an error and the scheduler which issued it knows that it must put the pod back into the queue, waiting for the ResourceClaim to become usable again.
   ///
   /// There can be at most 256 such reservations. This may get increased in the future, but not reduced.
-  final pulumi.Input<List<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2>?>? reservedFor;
-
-  /// Creates a new [ResourceClaimStatusPatchResourceK8sIoV1beta2].
-  /// [allocation] Allocation is set once the claim has been allocated successfully.
-  /// [devices] Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
-  /// [reservedFor] ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
-  const ResourceClaimStatusPatchResourceK8sIoV1beta2({
-    this.allocation,
-    this.devices,
-    this.reservedFor,
-  });
-
+  final pulumi.Input<
+    List<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2>?
+  >?
+  reservedFor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'allocation': ?pulumi.Input.mapOptionalInputValue<AllocationResultPatchResourceK8sIoV1beta2, Map<String, dynamic>>(allocation, (value) => value.toMap()),
-      'devices': ?pulumi.Input.mapOptionalInputValue<List<AllocatedDeviceStatusPatchResourceK8sIoV1beta2>, List<Map<String, dynamic>>>(devices, (value) => pulumi.Input.encodeList<AllocatedDeviceStatusPatchResourceK8sIoV1beta2, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'reservedFor': ?pulumi.Input.mapOptionalInputValue<List<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2>, List<Map<String, dynamic>>>(reservedFor, (value) => pulumi.Input.encodeList<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'allocation':
+          ?pulumi.Input.mapOptionalInputValue<
+            AllocationResultPatchResourceK8sIoV1beta2,
+            Map<String, dynamic>
+          >(allocation, (value) => value.toMap()),
+      'devices':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AllocatedDeviceStatusPatchResourceK8sIoV1beta2>,
+            List<Map<String, dynamic>>
+          >(
+            devices,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AllocatedDeviceStatusPatchResourceK8sIoV1beta2,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'reservedFor':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2>,
+            List<Map<String, dynamic>>
+          >(
+            reservedFor,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ResourceClaimStatusPatchResourceK8sIoV1beta2.fromMap(Map<String, dynamic> map) {
-    return ResourceClaimStatusPatchResourceK8sIoV1beta2(
-      allocation: (() { final guardedValue = map['allocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AllocationResultPatchResourceK8sIoV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      devices: (() { final guardedValue = map['devices']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AllocatedDeviceStatusPatchResourceK8sIoV1beta2>(guardedValue, (value) => AllocatedDeviceStatusPatchResourceK8sIoV1beta2.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      reservedFor: (() { final guardedValue = map['reservedFor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2>(guardedValue, (value) => ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocation: pulumi.decodeOptionalObjectInput(
+        map['allocation'],
+        AllocationResultPatchResourceK8sIoV1beta2.fromMap,
+      ),
+      devices: pulumi.decodeOptionalInput(
+        map['devices'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AllocatedDeviceStatusPatchResourceK8sIoV1beta2.fromMap,
+        ),
+      ),
+      reservedFor: pulumi.decodeOptionalInput(
+        map['reservedFor'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResourceClaimConsumerReferencePatchResourceK8sIoV1beta2.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -1,103 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkspace.
-class GetWorkspaceResult {
+class const GetWorkspaceResult({
   /// Type of account access for the workspace. Valid values are `CURRENT_ACCOUNT` and `ORGANIZATION`. If `ORGANIZATION` is specified, then `organizationalUnits` must also be present.
-  final String? accountAccessType;
+  final String? accountAccessType,
+
   /// ARN of the Grafana workspace.
-  final String? arn;
+  final String? arn,
+
   /// Authentication providers for the workspace. Valid values are `AWS_SSO`, `SAML`, or both.
-  final List<String>? authenticationProviders;
+  final List<String>? authenticationProviders,
+
   /// Creation date of the Grafana workspace.
-  final String? createdDate;
+  final String? createdDate,
+
   /// Data sources for the workspace.
-  final List<String>? dataSources;
+  final List<String>? dataSources,
+
   /// Workspace description.
-  final String? description;
+  final String? description,
+
   /// Endpoint of the Grafana workspace.
-  final String? endpoint;
+  final String? endpoint,
+
   /// Version of Grafana running on the workspace.
-  final String? grafanaVersion;
+  final String? grafanaVersion,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// ID or ARN of the AWS KMS key for encrypting workspace data.
-  final String? kmsKeyId;
+  final String? kmsKeyId,
+
   /// Last updated date of the Grafana workspace.
-  final String? lastUpdatedDate;
+  final String? lastUpdatedDate,
+
   /// Grafana workspace name.
-  final String? name;
+  final String? name,
+
   /// Notification destinations.
-  final List<String>? notificationDestinations;
+  final List<String>? notificationDestinations,
+
   /// Role name that the workspace uses to access resources through Amazon Organizations.
-  final String? organizationRoleName;
+  final String? organizationRoleName,
+
   /// Amazon Organizations organizational units that the workspace is authorized to use data sources from.
-  final List<String>? organizationalUnits;
+  final List<String>? organizationalUnits,
+
   /// Permission type of the workspace.
-  final String? permissionType;
-  final String? region;
+  final String? permissionType,
+  final String? region,
+
   /// IAM role ARN that the workspace assumes.
-  final String? roleArn;
+  final String? roleArn,
+
   /// Status of the SAML configuration.
-  final String? samlConfigurationStatus;
+  final String? samlConfigurationStatus,
+
   /// AWS CloudFormation stack set name that provisions IAM roles to be used by the workspace.
-  final String? stackSetName;
+  final String? stackSetName,
+
   /// Status of the Grafana workspace.
-  final String? status;
+  final String? status,
+
   /// Tags assigned to the resource
-  final Map<String, String>? tags;
-  final String? workspaceId;
-
-  /// Creates a new [GetWorkspaceResult].
-  /// [accountAccessType] Type of account access for the workspace. Valid values are `CURRENT_ACCOUNT` and `ORGANIZATION`. If `ORGANIZATION` is specified, then `organizationalUnits` must also be present.
-  /// [arn] ARN of the Grafana workspace.
-  /// [authenticationProviders] Authentication providers for the workspace. Valid values are `AWS_SSO`, `SAML`, or both.
-  /// [createdDate] Creation date of the Grafana workspace.
-  /// [dataSources] Data sources for the workspace.
-  /// [description] Workspace description.
-  /// [endpoint] Endpoint of the Grafana workspace.
-  /// [grafanaVersion] Version of Grafana running on the workspace.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [kmsKeyId] ID or ARN of the AWS KMS key for encrypting workspace data.
-  /// [lastUpdatedDate] Last updated date of the Grafana workspace.
-  /// [name] Grafana workspace name.
-  /// [notificationDestinations] Notification destinations.
-  /// [organizationRoleName] Role name that the workspace uses to access resources through Amazon Organizations.
-  /// [organizationalUnits] Amazon Organizations organizational units that the workspace is authorized to use data sources from.
-  /// [permissionType] Permission type of the workspace.
-  /// [region] Optional.
-  /// [roleArn] IAM role ARN that the workspace assumes.
-  /// [samlConfigurationStatus] Status of the SAML configuration.
-  /// [stackSetName] AWS CloudFormation stack set name that provisions IAM roles to be used by the workspace.
-  /// [status] Status of the Grafana workspace.
-  /// [tags] Tags assigned to the resource
-  /// [workspaceId] Optional.
-  const GetWorkspaceResult({
-    this.accountAccessType,
-    this.arn,
-    this.authenticationProviders,
-    this.createdDate,
-    this.dataSources,
-    this.description,
-    this.endpoint,
-    this.grafanaVersion,
-    this.id,
-    this.kmsKeyId,
-    this.lastUpdatedDate,
-    this.name,
-    this.notificationDestinations,
-    this.organizationRoleName,
-    this.organizationalUnits,
-    this.permissionType,
-    this.region,
-    this.roleArn,
-    this.samlConfigurationStatus,
-    this.stackSetName,
-    this.status,
-    this.tags,
-    this.workspaceId,
-  });
-
+  final Map<String, String>? tags,
+  final String? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountAccessType': ?accountAccessType,
@@ -126,31 +97,76 @@ class GetWorkspaceResult {
     };
   }
 
-  factory GetWorkspaceResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceResult(
-      accountAccessType: (() { final guardedValue = map['accountAccessType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authenticationProviders: (() { final guardedValue = map['authenticationProviders']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataSources: (() { final guardedValue = map['dataSources']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      grafanaVersion: (() { final guardedValue = map['grafanaVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastUpdatedDate: (() { final guardedValue = map['lastUpdatedDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notificationDestinations: (() { final guardedValue = map['notificationDestinations']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      organizationRoleName: (() { final guardedValue = map['organizationRoleName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      organizationalUnits: (() { final guardedValue = map['organizationalUnits']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      permissionType: (() { final guardedValue = map['permissionType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      samlConfigurationStatus: (() { final guardedValue = map['samlConfigurationStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stackSetName: (() { final guardedValue = map['stackSetName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountAccessType: pulumi.decodeOptional(
+        map['accountAccessType'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      authenticationProviders: pulumi.decodeOptional(
+        map['authenticationProviders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      dataSources: pulumi.decodeOptional(
+        map['dataSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      grafanaVersion: pulumi.decodeOptional(
+        map['grafanaVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kmsKeyId: pulumi.decodeOptional(map['kmsKeyId'], pulumi.decodeString),
+      lastUpdatedDate: pulumi.decodeOptional(
+        map['lastUpdatedDate'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      notificationDestinations: pulumi.decodeOptional(
+        map['notificationDestinations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      organizationRoleName: pulumi.decodeOptional(
+        map['organizationRoleName'],
+        pulumi.decodeString,
+      ),
+      organizationalUnits: pulumi.decodeOptional(
+        map['organizationalUnits'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permissionType: pulumi.decodeOptional(
+        map['permissionType'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptional(map['roleArn'], pulumi.decodeString),
+      samlConfigurationStatus: pulumi.decodeOptional(
+        map['samlConfigurationStatus'],
+        pulumi.decodeString,
+      ),
+      stackSetName: pulumi.decodeOptional(
+        map['stackSetName'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptional(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

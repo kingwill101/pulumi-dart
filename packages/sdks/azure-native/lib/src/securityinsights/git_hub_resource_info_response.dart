@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resources created in GitHub repository.
-class GitHubResourceInfoResponse {
+class const GitHubResourceInfoResponse({
   /// GitHub application installation id.
-  final pulumi.Input<String?>? appInstallationId;
-
-  /// Creates a new [GitHubResourceInfoResponse].
-  /// [appInstallationId] GitHub application installation id.
-  const GitHubResourceInfoResponse({
-    this.appInstallationId,
-  });
-
+  final pulumi.Input<String?>? appInstallationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appInstallationId': ?appInstallationId,
-    };
+    return <String, dynamic>{'appInstallationId': ?appInstallationId};
   }
 
-  factory GitHubResourceInfoResponse.fromMap(Map<String, dynamic> map) {
-    return GitHubResourceInfoResponse(
-      appInstallationId: (() { final guardedValue = map['appInstallationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appInstallationId: pulumi.decodeOptionalInput(
+        map['appInstallationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

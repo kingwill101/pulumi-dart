@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The encryption identity properties.
-class EncryptionIdentityResponse {
+class const EncryptionIdentityResponse({
   /// The principal identifier associated with the encryption.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant identifier associated with the encryption.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The type of encryption being used. Currently the only supported type is 'SystemAssigned'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [EncryptionIdentityResponse].
-  /// [principalId] The principal identifier associated with the encryption.
-  /// [tenantId] The tenant identifier associated with the encryption.
-  /// [type] The type of encryption being used. Currently the only supported type is 'SystemAssigned'.
-  const EncryptionIdentityResponse({
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -29,11 +21,11 @@ class EncryptionIdentityResponse {
     };
   }
 
-  factory EncryptionIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionIdentityResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

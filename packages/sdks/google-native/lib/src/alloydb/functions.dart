@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_alloydb_v1alpha_args.dart';
 import 'get_backup_alloydb_v1alpha_result.dart';
 import 'get_backup_alloydb_v1beta_args.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// Gets details of a single Cluster.
@@ -71,11 +74,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -98,11 +103,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Gets details of a single User.
@@ -125,11 +132,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Gets details of a single Backup.
@@ -152,11 +161,13 @@ pulumi.Output<GetBackupAlloydbV1alphaResult> getBackupAlloydbV1alphaOutput(
   GetBackupAlloydbV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1alpha:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupAlloydbV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1alpha:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupAlloydbV1alphaResult.fromMap);
 }
 
 /// Gets details of a single Cluster.
@@ -179,11 +190,13 @@ pulumi.Output<GetClusterAlloydbV1alphaResult> getClusterAlloydbV1alphaOutput(
   GetClusterAlloydbV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1alpha:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterAlloydbV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1alpha:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterAlloydbV1alphaResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -206,11 +219,13 @@ pulumi.Output<GetInstanceAlloydbV1alphaResult> getInstanceAlloydbV1alphaOutput(
   GetInstanceAlloydbV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1alpha:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceAlloydbV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1alpha:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceAlloydbV1alphaResult.fromMap);
 }
 
 /// Gets details of a single User.
@@ -233,11 +248,13 @@ pulumi.Output<GetUserAlloydbV1alphaResult> getUserAlloydbV1alphaOutput(
   GetUserAlloydbV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1alpha:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAlloydbV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1alpha:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAlloydbV1alphaResult.fromMap);
 }
 
 /// Gets details of a single Backup.
@@ -260,11 +277,13 @@ pulumi.Output<GetBackupAlloydbV1betaResult> getBackupAlloydbV1betaOutput(
   GetBackupAlloydbV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1beta:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupAlloydbV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1beta:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupAlloydbV1betaResult.fromMap);
 }
 
 /// Gets details of a single Cluster.
@@ -287,11 +306,13 @@ pulumi.Output<GetClusterAlloydbV1betaResult> getClusterAlloydbV1betaOutput(
   GetClusterAlloydbV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1beta:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterAlloydbV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1beta:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterAlloydbV1betaResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -314,11 +335,13 @@ pulumi.Output<GetInstanceAlloydbV1betaResult> getInstanceAlloydbV1betaOutput(
   GetInstanceAlloydbV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1beta:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceAlloydbV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1beta:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceAlloydbV1betaResult.fromMap);
 }
 
 /// Gets details of a single User.
@@ -341,9 +364,11 @@ pulumi.Output<GetUserAlloydbV1betaResult> getUserAlloydbV1betaOutput(
   GetUserAlloydbV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:alloydb/v1beta:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAlloydbV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:alloydb/v1beta:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAlloydbV1betaResult.fromMap);
 }

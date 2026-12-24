@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage {
+class const ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage({
   /// The full name of the Shared Storage Account. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? accountName;
+  final pulumi.Input<String?>? accountName,
+
   /// The full name of Private Endpoint for the Shared Storage Account. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? privateEndpointName;
-
-  /// Creates a new [ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage].
-  /// [accountName] The full name of the Shared Storage Account. Changing this forces a new resource to be created.
-  /// [privateEndpointName] The full name of Private Endpoint for the Shared Storage Account. Changing this forces a new resource to be created.
-  const ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage({
-    this.accountName,
-    this.privateEndpointName,
-  });
-
+  final pulumi.Input<String?>? privateEndpointName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -23,10 +16,16 @@ class ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage {
     };
   }
 
-  factory ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage.fromMap(Map<String, dynamic> map) {
-    return ThreeTierVirtualInstanceThreeTierConfigurationResourceNamesSharedStorage(
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateEndpointName: (() { final guardedValue = map['privateEndpointName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeOptionalInput(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      privateEndpointName: pulumi.decodeOptionalInput(
+        map['privateEndpointName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

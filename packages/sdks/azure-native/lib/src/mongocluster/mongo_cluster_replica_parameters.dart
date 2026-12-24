@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters used for replica operations.
-class MongoClusterReplicaParameters {
+class const MongoClusterReplicaParameters({
   /// The location of the source cluster
-  final pulumi.Input<String> sourceLocation;
+  required final pulumi.Input<String> sourceLocation,
+
   /// The id of the replication source cluster.
-  final pulumi.Input<String> sourceResourceId;
-
-  /// Creates a new [MongoClusterReplicaParameters].
-  /// [sourceLocation] The location of the source cluster
-  /// [sourceResourceId] The id of the replication source cluster.
-  const MongoClusterReplicaParameters({
-    required this.sourceLocation,
-    required this.sourceResourceId,
-  });
-
+  required final pulumi.Input<String> sourceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceLocation': sourceLocation,
@@ -24,10 +17,16 @@ class MongoClusterReplicaParameters {
     };
   }
 
-  factory MongoClusterReplicaParameters.fromMap(Map<String, dynamic> map) {
-    return MongoClusterReplicaParameters(
-      sourceLocation: pulumi.Input.fromValue(map['sourceLocation'] as String),
-      sourceResourceId: pulumi.Input.fromValue(map['sourceResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceLocation: pulumi.decodeInput(
+        map['sourceLocation'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

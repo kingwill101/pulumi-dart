@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_access.dart';
 import 'dataset_args.dart';
 import 'dataset_default_encryption_configuration.dart';
@@ -1760,13 +1761,16 @@ class Dataset extends pulumi.CustomResource {
   /// An array of objects that define dataset access for one or more entities.
   /// Structure is documented below.
   late final pulumi.Output<List<DatasetAccess>> accesses;
+
   /// The time when this dataset was created, in milliseconds since the
   /// epoch.
   late final pulumi.Output<int> creationTime;
+
   /// A unique ID for this dataset, without the project name. The ID
   /// must contain only letters (a-z, A-Z), numbers (0-9), or
   /// underscores (_). The maximum length is 1,024 characters.
   late final pulumi.Output<String> datasetId;
+
   /// Defines the default collation specification of future tables created
   /// in the dataset. If a table is created in this dataset without table-level
   /// default collation, then the table inherits the dataset default collation,
@@ -1777,11 +1781,14 @@ class Dataset extends pulumi.CustomResource {
   /// - 'und:ci': undetermined locale, case insensitive.
   /// - '': empty string. Default to case-sensitive behavior.
   late final pulumi.Output<String?> defaultCollation;
+
   /// The default encryption key for all tables in the dataset. Once this property is set,
   /// all newly-created partitioned tables in the dataset will have encryption key set to
   /// this value, unless table creation request (or query) overrides the key.
   /// Structure is documented below.
-  late final pulumi.Output<DatasetDefaultEncryptionConfiguration?> defaultEncryptionConfiguration;
+  late final pulumi.Output<DatasetDefaultEncryptionConfiguration?>
+  defaultEncryptionConfiguration;
+
   /// The default partition expiration for all partitioned tables in
   /// the dataset, in milliseconds.
   /// Once this property is set, all newly-created partitioned tables in
@@ -1796,6 +1803,7 @@ class Dataset extends pulumi.CustomResource {
   /// creating or updating a partitioned table, that value takes precedence
   /// over the default partition expiration time indicated by this property.
   late final pulumi.Output<int?> defaultPartitionExpirationMs;
+
   /// Defines the default rounding mode specification of new tables created
   /// within this dataset. During table creation, if this field is specified,
   /// the table within this dataset will inherit the default rounding mode of
@@ -1805,6 +1813,7 @@ class Dataset extends pulumi.CustomResource {
   /// table's default rounding mode, unless otherwise specified.
   /// Possible values are: `ROUND_HALF_AWAY_FROM_ZERO`, `ROUND_HALF_EVEN`.
   late final pulumi.Output<String?> defaultRoundingMode;
+
   /// The default lifetime of all tables in the dataset, in milliseconds.
   /// The minimum value is 3600000 milliseconds (one hour).
   /// Once this property is set, all newly-created tables in the dataset
@@ -1817,10 +1826,12 @@ class Dataset extends pulumi.CustomResource {
   /// creating a table, that value takes precedence over the default
   /// expiration time indicated by this property.
   late final pulumi.Output<int?> defaultTableExpirationMs;
+
   /// If set to `true`, delete all the tables in the
   /// dataset when destroying the resource; otherwise,
   /// destroying the resource will fail if tables are present.
   late final pulumi.Output<bool?> deleteContentsOnDestroy;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1828,34 +1839,46 @@ class Dataset extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-friendly description of the dataset
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// A hash of the resource.
   late final pulumi.Output<String> etag;
+
   /// Options defining open source compatible datasets living in the BigQuery catalog. Contains
   /// metadata of open source database, schema or namespace represented by the current dataset.
   /// Structure is documented below.
-  late final pulumi.Output<DatasetExternalCatalogDatasetOptions?> externalCatalogDatasetOptions;
+  late final pulumi.Output<DatasetExternalCatalogDatasetOptions?>
+  externalCatalogDatasetOptions;
+
   /// Information about the external metadata storage where the dataset is defined.
   /// Structure is documented below.
-  late final pulumi.Output<DatasetExternalDatasetReference?> externalDatasetReference;
+  late final pulumi.Output<DatasetExternalDatasetReference?>
+  externalDatasetReference;
+
   /// A descriptive name for the dataset
   late final pulumi.Output<String?> friendlyName;
+
   /// TRUE if the dataset and its table names are case-insensitive, otherwise FALSE.
   /// By default, this is FALSE, which means the dataset and its table names are
   /// case-sensitive. This field does not affect routine references.
   late final pulumi.Output<bool> isCaseInsensitive;
+
   /// The labels associated with this dataset. You can use these to
   /// organize and group your datasets.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The date when this dataset or any of its tables was last modified, in
   /// milliseconds since the epoch.
   late final pulumi.Output<int> lastModifiedTime;
+
   /// The geographic location where the dataset should reside.
   /// See [official docs](https://cloud.google.com/bigquery/docs/dataset-locations).
   /// There are two types of locations, regional or multi-regional. A regional
@@ -1865,22 +1888,28 @@ class Dataset extends pulumi.CustomResource {
   /// The default value is multi-regional location `US`.
   /// Changing this forces a new resource to be created.
   late final pulumi.Output<String?> location;
+
   /// Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days).
   late final pulumi.Output<String> maxTimeTravelHours;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The tags attached to this table. Tag keys are globally unique. Tag key is expected to be
   /// in the namespaced format, for example "123456789012/environment" where 123456789012 is the
   /// ID of the parent organization or project resource for this tag key. Tag value is expected
   /// to be the short name, for example "Production". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions)
   /// for more details.
   late final pulumi.Output<Map<String, String>?> resourceTags;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Specifies the storage billing model for the dataset.
   /// Set this flag value to LOGICAL to use logical bytes for storage billing,
   /// or to PHYSICAL to use physical bytes instead.
@@ -1896,36 +1925,90 @@ class Dataset extends pulumi.CustomResource {
     DatasetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataset:Dataset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    accesses = registerOutput<List<DatasetAccess>>('accesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAccess>(guardedValue, (value) => DatasetAccess.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigquery/dataset:Dataset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    accesses = registerOutput<List<DatasetAccess>>(
+      'accesses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatasetAccess.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     datasetId = registerOutput<String>('datasetId');
     defaultCollation = registerOutput<String?>('defaultCollation');
-    defaultEncryptionConfiguration = registerOutput<DatasetDefaultEncryptionConfiguration?>('defaultEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDefaultEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultPartitionExpirationMs = registerOutput<int?>('defaultPartitionExpirationMs');
+    defaultEncryptionConfiguration =
+        registerOutput<DatasetDefaultEncryptionConfiguration?>(
+          'defaultEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDefaultEncryptionConfiguration.fromMap,
+          ),
+        );
+    defaultPartitionExpirationMs = registerOutput<int?>(
+      'defaultPartitionExpirationMs',
+    );
     defaultRoundingMode = registerOutput<String?>('defaultRoundingMode');
     defaultTableExpirationMs = registerOutput<int?>('defaultTableExpirationMs');
     deleteContentsOnDestroy = registerOutput<bool?>('deleteContentsOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    externalCatalogDatasetOptions = registerOutput<DatasetExternalCatalogDatasetOptions?>('externalCatalogDatasetOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalCatalogDatasetOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>('externalDatasetReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalDatasetReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    externalCatalogDatasetOptions =
+        registerOutput<DatasetExternalCatalogDatasetOptions?>(
+          'externalCatalogDatasetOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetExternalCatalogDatasetOptions.fromMap,
+          ),
+        );
+    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>(
+      'externalDatasetReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetExternalDatasetReference.fromMap,
+      ),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     isCaseInsensitive = registerOutput<bool>('isCaseInsensitive');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     location = registerOutput<String?>('location');
     maxTimeTravelHours = registerOutput<String>('maxTimeTravelHours');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     storageBillingModel = registerOutput<String>('storageBillingModel');
   }
@@ -1949,35 +2032,89 @@ class Dataset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataset:Dataset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accesses = registerOutput<List<DatasetAccess>>('accesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAccess>(guardedValue, (value) => DatasetAccess.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigquery/dataset:Dataset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accesses = registerOutput<List<DatasetAccess>>(
+      'accesses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatasetAccess.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     datasetId = registerOutput<String>('datasetId');
     defaultCollation = registerOutput<String?>('defaultCollation');
-    defaultEncryptionConfiguration = registerOutput<DatasetDefaultEncryptionConfiguration?>('defaultEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDefaultEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultPartitionExpirationMs = registerOutput<int?>('defaultPartitionExpirationMs');
+    defaultEncryptionConfiguration =
+        registerOutput<DatasetDefaultEncryptionConfiguration?>(
+          'defaultEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDefaultEncryptionConfiguration.fromMap,
+          ),
+        );
+    defaultPartitionExpirationMs = registerOutput<int?>(
+      'defaultPartitionExpirationMs',
+    );
     defaultRoundingMode = registerOutput<String?>('defaultRoundingMode');
     defaultTableExpirationMs = registerOutput<int?>('defaultTableExpirationMs');
     deleteContentsOnDestroy = registerOutput<bool?>('deleteContentsOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    externalCatalogDatasetOptions = registerOutput<DatasetExternalCatalogDatasetOptions?>('externalCatalogDatasetOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalCatalogDatasetOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>('externalDatasetReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalDatasetReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    externalCatalogDatasetOptions =
+        registerOutput<DatasetExternalCatalogDatasetOptions?>(
+          'externalCatalogDatasetOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetExternalCatalogDatasetOptions.fromMap,
+          ),
+        );
+    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>(
+      'externalDatasetReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetExternalDatasetReference.fromMap,
+      ),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     isCaseInsensitive = registerOutput<bool>('isCaseInsensitive');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     location = registerOutput<String?>('location');
     maxTimeTravelHours = registerOutput<String>('maxTimeTravelHours');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     storageBillingModel = registerOutput<String>('storageBillingModel');
   }
@@ -1989,33 +2126,87 @@ class Dataset extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    accesses = registerOutput<List<DatasetAccess>>('accesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAccess>(guardedValue, (value) => DatasetAccess.fromMap((value as Map).cast<String, dynamic>())); });
+    accesses = registerOutput<List<DatasetAccess>>(
+      'accesses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatasetAccess.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     datasetId = registerOutput<String>('datasetId');
     defaultCollation = registerOutput<String?>('defaultCollation');
-    defaultEncryptionConfiguration = registerOutput<DatasetDefaultEncryptionConfiguration?>('defaultEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetDefaultEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultPartitionExpirationMs = registerOutput<int?>('defaultPartitionExpirationMs');
+    defaultEncryptionConfiguration =
+        registerOutput<DatasetDefaultEncryptionConfiguration?>(
+          'defaultEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetDefaultEncryptionConfiguration.fromMap,
+          ),
+        );
+    defaultPartitionExpirationMs = registerOutput<int?>(
+      'defaultPartitionExpirationMs',
+    );
     defaultRoundingMode = registerOutput<String?>('defaultRoundingMode');
     defaultTableExpirationMs = registerOutput<int?>('defaultTableExpirationMs');
     deleteContentsOnDestroy = registerOutput<bool?>('deleteContentsOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    externalCatalogDatasetOptions = registerOutput<DatasetExternalCatalogDatasetOptions?>('externalCatalogDatasetOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalCatalogDatasetOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>('externalDatasetReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetExternalDatasetReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    externalCatalogDatasetOptions =
+        registerOutput<DatasetExternalCatalogDatasetOptions?>(
+          'externalCatalogDatasetOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetExternalCatalogDatasetOptions.fromMap,
+          ),
+        );
+    externalDatasetReference = registerOutput<DatasetExternalDatasetReference?>(
+      'externalDatasetReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetExternalDatasetReference.fromMap,
+      ),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     isCaseInsensitive = registerOutput<bool>('isCaseInsensitive');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     location = registerOutput<String?>('location');
     maxTimeTravelHours = registerOutput<String>('maxTimeTravelHours');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     storageBillingModel = registerOutput<String>('storageBillingModel');
   }

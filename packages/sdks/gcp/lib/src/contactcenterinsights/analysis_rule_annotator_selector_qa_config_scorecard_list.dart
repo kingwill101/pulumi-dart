@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalysisRuleAnnotatorSelectorQaConfigScorecardList {
+class const AnalysisRuleAnnotatorSelectorQaConfigScorecardList({
   /// List of QaScorecardRevisions.
-  final pulumi.Input<List<String>?>? qaScorecardRevisions;
-
-  /// Creates a new [AnalysisRuleAnnotatorSelectorQaConfigScorecardList].
-  /// [qaScorecardRevisions] List of QaScorecardRevisions.
-  const AnalysisRuleAnnotatorSelectorQaConfigScorecardList({
-    this.qaScorecardRevisions,
-  });
-
+  final pulumi.Input<List<String>?>? qaScorecardRevisions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'qaScorecardRevisions': ?qaScorecardRevisions,
-    };
+    return <String, dynamic>{'qaScorecardRevisions': ?qaScorecardRevisions};
   }
 
-  factory AnalysisRuleAnnotatorSelectorQaConfigScorecardList.fromMap(Map<String, dynamic> map) {
-    return AnalysisRuleAnnotatorSelectorQaConfigScorecardList(
-      qaScorecardRevisions: (() { final guardedValue = map['qaScorecardRevisions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      qaScorecardRevisions: pulumi.decodeOptionalInput(
+        map['qaScorecardRevisions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

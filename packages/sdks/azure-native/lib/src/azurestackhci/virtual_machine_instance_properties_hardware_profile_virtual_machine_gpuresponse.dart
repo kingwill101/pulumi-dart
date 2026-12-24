@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GPU properties - describes the GPU configuration.
-class VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse {
+class const VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse({
   /// GPU assignment type
-  final pulumi.Input<String> assignmentType;
+  required final pulumi.Input<String> assignmentType,
+
   /// Name of the GPU
-  final pulumi.Input<String?>? gpuName;
+  final pulumi.Input<String?>? gpuName,
+
   /// Size of gpu partition in MB for GPU-P
-  final pulumi.Input<double?>? partitionSizeMB;
-
-  /// Creates a new [VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse].
-  /// [assignmentType] GPU assignment type
-  /// [gpuName] Name of the GPU
-  /// [partitionSizeMB] Size of gpu partition in MB for GPU-P
-  const VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse({
-    required this.assignmentType,
-    this.gpuName,
-    this.partitionSizeMB,
-  });
-
+  final pulumi.Input<double?>? partitionSizeMB,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignmentType': assignmentType,
@@ -29,11 +21,17 @@ class VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse {
     };
   }
 
-  factory VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse(
-      assignmentType: pulumi.Input.fromValue(map['assignmentType'] as String),
-      gpuName: (() { final guardedValue = map['gpuName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partitionSizeMB: (() { final guardedValue = map['partitionSizeMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignmentType: pulumi.decodeInput(
+        map['assignmentType'],
+        pulumi.decodeString,
+      ),
+      gpuName: pulumi.decodeOptionalInput(map['gpuName'], pulumi.decodeString),
+      partitionSizeMB: pulumi.decodeOptionalInput(
+        map['partitionSizeMB'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

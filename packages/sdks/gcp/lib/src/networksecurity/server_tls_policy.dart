@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_tls_policy_args.dart';
 import 'server_tls_policy_mtls_policy.dart';
 import 'server_tls_policy_server_certificate.dart';
@@ -1378,8 +1379,10 @@ class ServerTlsPolicy extends pulumi.CustomResource {
   /// Determines if server allows plaintext connections. If set to true, server allows plain text connections. By default, it is set to false. This setting is not exclusive of other encryption modes. For example, if allowOpen and mtlsPolicy are set, server allows both plain text and mTLS connections. See documentation of other encryption modes to confirm compatibility.
   /// Consider using it if you wish to upgrade in place your deployment to TLS while having mixed TLS and non-TLS traffic reaching port :80.
   late final pulumi.Output<bool?> allowOpen;
+
   /// Time the ServerTlsPolicy was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1387,32 +1390,42 @@ class ServerTlsPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A free-text description of the resource. Max length 1024 characters.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Set of label tags associated with the ServerTlsPolicy resource.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the server tls policy.
   /// The default value is `global`.
   late final pulumi.Output<String?> location;
+
   /// This field is required if the policy is used with external HTTPS load balancers. This field can be empty for Traffic Director.
   /// Defines a mechanism to provision peer validation certificates for peer to peer authentication (Mutual TLS - mTLS). If not specified, client certificate will not be requested. The connection is treated as TLS and not mTLS. If allowOpen and mtlsPolicy are set, server allows both plain text and mTLS connections.
   /// Structure is documented below.
   late final pulumi.Output<ServerTlsPolicyMtlsPolicy?> mtlsPolicy;
+
   /// Name of the ServerTlsPolicy resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Defines a mechanism to provision client identity (public and private keys) for peer to peer authentication. The presence of this dictates mTLS.
   /// Structure is documented below.
   late final pulumi.Output<ServerTlsPolicyServerCertificate?> serverCertificate;
+
   /// Time the ServerTlsPolicy was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -1425,24 +1438,54 @@ class ServerTlsPolicy extends pulumi.CustomResource {
     ServerTlsPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/serverTlsPolicy:ServerTlsPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networksecurity/serverTlsPolicy:ServerTlsPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     allowOpen = registerOutput<bool?>('allowOpen');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>('mtlsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyMtlsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>(
+      'mtlsPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerTlsPolicyMtlsPolicy.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>('serverCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyServerCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>(
+      'serverCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerTlsPolicyServerCertificate.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1465,23 +1508,53 @@ class ServerTlsPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/serverTlsPolicy:ServerTlsPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networksecurity/serverTlsPolicy:ServerTlsPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowOpen = registerOutput<bool?>('allowOpen');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>('mtlsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyMtlsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>(
+      'mtlsPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerTlsPolicyMtlsPolicy.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>('serverCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyServerCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>(
+      'serverCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerTlsPolicyServerCertificate.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1492,21 +1565,51 @@ class ServerTlsPolicy extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     allowOpen = registerOutput<bool?>('allowOpen');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>('mtlsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyMtlsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    mtlsPolicy = registerOutput<ServerTlsPolicyMtlsPolicy?>(
+      'mtlsPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerTlsPolicyMtlsPolicy.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>('serverCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerTlsPolicyServerCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    serverCertificate = registerOutput<ServerTlsPolicyServerCertificate?>(
+      'serverCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerTlsPolicyServerCertificate.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntegrationServiceEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_logic_get_integration_service_environment_args_doc}
-class GetIntegrationServiceEnvironmentArgs {
+class const GetIntegrationServiceEnvironmentArgs({
   /// The integration service environment name.
-  final pulumi.Input<String> integrationServiceEnvironmentName;
+  required final pulumi.Input<String> integrationServiceEnvironmentName,
+
   /// The resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetIntegrationServiceEnvironmentArgs].
-  /// [integrationServiceEnvironmentName] The integration service environment name.
-  /// [resourceGroup] The resource group.
-  const GetIntegrationServiceEnvironmentArgs({
-    required this.integrationServiceEnvironmentName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationServiceEnvironmentName': integrationServiceEnvironmentName,
@@ -27,10 +20,16 @@ class GetIntegrationServiceEnvironmentArgs {
     };
   }
 
-  factory GetIntegrationServiceEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationServiceEnvironmentArgs(
-      integrationServiceEnvironmentName: pulumi.Input.fromValue(map['integrationServiceEnvironmentName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationServiceEnvironmentName: pulumi.decodeInput(
+        map['integrationServiceEnvironmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

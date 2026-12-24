@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'blob_data_set_args.dart';
 import 'system_data_response.dart';
 
@@ -1041,25 +1042,35 @@ import 'system_data_response.dart';
 class BlobDataSet extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Container that has the file path.
   late final pulumi.Output<String> containerName;
+
   /// Unique id for identifying a data set resource
   late final pulumi.Output<String> dataSetId;
+
   /// File path within the source data set
   late final pulumi.Output<String> filePath;
+
   /// Kind of data set.
   /// Expected value is 'Blob'.
   late final pulumi.Output<String> kind;
+
   /// Name of the azure resource
   late final pulumi.Output<String> name;
+
   /// Resource group of storage account
   late final pulumi.Output<String> resourceGroup;
+
   /// Storage account name of the source data set
   late final pulumi.Output<String> storageAccountName;
+
   /// Subscription id of storage account
   late final pulumi.Output<String> subscriptionId;
+
   /// System Data of the Azure resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the azure resource
   late final pulumi.Output<String> type;
 
@@ -1072,11 +1083,11 @@ class BlobDataSet extends pulumi.CustomResource {
     BlobDataSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datashare:BlobDataSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datashare:BlobDataSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     containerName = registerOutput<String>('containerName');
     dataSetId = registerOutput<String>('dataSetId');
@@ -1086,7 +1097,11 @@ class BlobDataSet extends pulumi.CustomResource {
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1104,11 +1119,15 @@ class BlobDataSet extends pulumi.CustomResource {
     dataSetId = registerOutput<String>('dataSetId');
     filePath = registerOutput<String>('filePath');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

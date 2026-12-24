@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_gateway_args.dart';
 import 'get_gateway_result.dart';
 
@@ -133,9 +134,11 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networkservices/getGateway:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networkservices/getGateway:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }

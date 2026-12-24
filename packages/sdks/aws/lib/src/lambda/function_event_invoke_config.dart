@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_event_invoke_config_args.dart';
 import 'function_event_invoke_config_destination_config.dart';
 import 'function_event_invoke_config_state.dart';
@@ -1300,17 +1301,23 @@ import 'function_event_invoke_config_state.dart';
 /// ```
 class FunctionEventInvokeConfig extends pulumi.CustomResource {
   /// Configuration block with destination configuration. See below.
-  late final pulumi.Output<FunctionEventInvokeConfigDestinationConfig?> destinationConfig;
+  late final pulumi.Output<FunctionEventInvokeConfigDestinationConfig?>
+  destinationConfig;
+
   /// Name or ARN of the Lambda Function, omitting any version or alias qualifier.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> functionName;
+
   /// Maximum age of a request that Lambda sends to a function for processing in seconds. Valid values between 60 and 21600.
   late final pulumi.Output<int?> maximumEventAgeInSeconds;
+
   /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 2. Defaults to 2.
   late final pulumi.Output<int?> maximumRetryAttempts;
+
   /// Lambda Function published version, `$LATEST`, or Lambda Alias name.
   late final pulumi.Output<String?> qualifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -1323,12 +1330,19 @@ class FunctionEventInvokeConfig extends pulumi.CustomResource {
     FunctionEventInvokeConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/functionEventInvokeConfig:FunctionEventInvokeConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    destinationConfig = registerOutput<FunctionEventInvokeConfigDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEventInvokeConfigDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:lambda/functionEventInvokeConfig:FunctionEventInvokeConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    destinationConfig =
+        registerOutput<FunctionEventInvokeConfigDestinationConfig?>(
+          'destinationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionEventInvokeConfigDestinationConfig.fromMap,
+          ),
+        );
     functionName = registerOutput<String>('functionName');
     maximumEventAgeInSeconds = registerOutput<int?>('maximumEventAgeInSeconds');
     maximumRetryAttempts = registerOutput<int?>('maximumRetryAttempts');
@@ -1355,12 +1369,19 @@ class FunctionEventInvokeConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/functionEventInvokeConfig:FunctionEventInvokeConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationConfig = registerOutput<FunctionEventInvokeConfigDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEventInvokeConfigDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:lambda/functionEventInvokeConfig:FunctionEventInvokeConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationConfig =
+        registerOutput<FunctionEventInvokeConfigDestinationConfig?>(
+          'destinationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionEventInvokeConfigDestinationConfig.fromMap,
+          ),
+        );
     functionName = registerOutput<String>('functionName');
     maximumEventAgeInSeconds = registerOutput<int?>('maximumEventAgeInSeconds');
     maximumRetryAttempts = registerOutput<int?>('maximumRetryAttempts');
@@ -1377,7 +1398,14 @@ class FunctionEventInvokeConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationConfig = registerOutput<FunctionEventInvokeConfigDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEventInvokeConfigDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfig =
+        registerOutput<FunctionEventInvokeConfigDestinationConfig?>(
+          'destinationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionEventInvokeConfigDestinationConfig.fromMap,
+          ),
+        );
     functionName = registerOutput<String>('functionName');
     maximumEventAgeInSeconds = registerOutput<int?>('maximumEventAgeInSeconds');
     maximumRetryAttempts = registerOutput<int?>('maximumRetryAttempts');

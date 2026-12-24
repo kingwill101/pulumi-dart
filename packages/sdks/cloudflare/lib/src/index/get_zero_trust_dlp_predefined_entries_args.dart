@@ -6,30 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDlpPredefinedEntries.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_dlp_predefined_entries_get_zero_trust_dlp_predefined_entries_args_doc}
-class GetZeroTrustDlpPredefinedEntriesArgs {
-  final pulumi.Input<String?>? accountId;
+class const GetZeroTrustDlpPredefinedEntriesArgs({
+  final pulumi.Input<String?>? accountId,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
-
-  /// Creates a new [GetZeroTrustDlpPredefinedEntriesArgs].
-  /// [accountId] Optional.
-  /// [maxItems] Max items to fetch, default: 1000
-  const GetZeroTrustDlpPredefinedEntriesArgs({
-    this.accountId,
-    this.maxItems,
-  });
-
+  final pulumi.Input<int?>? maxItems,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'maxItems': ?maxItems,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'maxItems': ?maxItems};
   }
 
-  factory GetZeroTrustDlpPredefinedEntriesArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpPredefinedEntriesArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
     );
   }
 }

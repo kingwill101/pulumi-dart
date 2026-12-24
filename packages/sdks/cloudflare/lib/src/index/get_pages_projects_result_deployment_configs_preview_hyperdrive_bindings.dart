@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings {
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings].
-  /// [id] Required.
-  const GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings({
-    required this.id,
-  });
-
+class const GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings({
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsPreviewHyperdriveBindings(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

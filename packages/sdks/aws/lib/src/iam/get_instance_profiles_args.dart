@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstanceProfiles.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_instance_profiles_get_instance_profiles_args_doc}
-class GetInstanceProfilesArgs {
+class const GetInstanceProfilesArgs({
   /// IAM role name.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [GetInstanceProfilesArgs].
-  /// [roleName] IAM role name.
-  const GetInstanceProfilesArgs({
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'roleName': roleName,
-    };
+    return <String, dynamic>{'roleName': roleName};
   }
 
-  factory GetInstanceProfilesArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceProfilesArgs(
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

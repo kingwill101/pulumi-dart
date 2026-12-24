@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolFsCommandlineOption {
+class const PoolFsCommandlineOption({
   /// Sets the unique name for the storage pool, required for identification on the host.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [PoolFsCommandlineOption].
-  /// [name] Sets the unique name for the storage pool, required for identification on the host.
-  const PoolFsCommandlineOption({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory PoolFsCommandlineOption.fromMap(Map<String, dynamic> map) {
-    return PoolFsCommandlineOption(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

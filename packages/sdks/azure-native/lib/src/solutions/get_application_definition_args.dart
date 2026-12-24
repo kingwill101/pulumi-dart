@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplicationDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_solutions_get_application_definition_args_doc}
-class GetApplicationDefinitionArgs {
+class const GetApplicationDefinitionArgs({
   /// The name of the managed application definition.
-  final pulumi.Input<String> applicationDefinitionName;
+  required final pulumi.Input<String> applicationDefinitionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApplicationDefinitionArgs].
-  /// [applicationDefinitionName] The name of the managed application definition.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetApplicationDefinitionArgs({
-    required this.applicationDefinitionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationDefinitionName': applicationDefinitionName,
@@ -27,10 +20,16 @@ class GetApplicationDefinitionArgs {
     };
   }
 
-  factory GetApplicationDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationDefinitionArgs(
-      applicationDefinitionName: pulumi.Input.fromValue(map['applicationDefinitionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationDefinitionName: pulumi.decodeInput(
+        map['applicationDefinitionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

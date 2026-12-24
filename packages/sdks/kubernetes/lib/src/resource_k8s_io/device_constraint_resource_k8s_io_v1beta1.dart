@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DeviceConstraint must have exactly one field set besides Requests.
-class DeviceConstraintResourceK8sIoV1beta1 {
+class const DeviceConstraintResourceK8sIoV1beta1({
   /// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
   ///
   /// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
@@ -13,7 +13,8 @@ class DeviceConstraintResourceK8sIoV1beta1 {
   /// This constraint is used to avoid allocating multiple requests to the same device by ensuring attribute-level differentiation.
   ///
   /// This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
-  final pulumi.Input<String?>? distinctAttribute;
+  final pulumi.Input<String?>? distinctAttribute,
+
   /// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
   ///
   /// For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
@@ -21,22 +22,13 @@ class DeviceConstraintResourceK8sIoV1beta1 {
   /// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics(i.e., element order and duplicates are ignored): list-valued attributes match when the intersection across all devices is non-empty. Scalar values are treated as singleton sets for backward compatibility.
   ///
   /// Must include the domain qualifier.
-  final pulumi.Input<String?>? matchAttribute;
+  final pulumi.Input<String?>? matchAttribute,
+
   /// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
   ///
   /// References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
-  final pulumi.Input<List<String>?>? requests;
-
-  /// Creates a new [DeviceConstraintResourceK8sIoV1beta1].
-  /// [distinctAttribute] DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
-  /// [matchAttribute] MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
-  /// [requests] Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
-  const DeviceConstraintResourceK8sIoV1beta1({
-    this.distinctAttribute,
-    this.matchAttribute,
-    this.requests,
-  });
-
+  final pulumi.Input<List<String>?>? requests,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'distinctAttribute': ?distinctAttribute,
@@ -45,11 +37,20 @@ class DeviceConstraintResourceK8sIoV1beta1 {
     };
   }
 
-  factory DeviceConstraintResourceK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return DeviceConstraintResourceK8sIoV1beta1(
-      distinctAttribute: (() { final guardedValue = map['distinctAttribute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchAttribute: (() { final guardedValue = map['matchAttribute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requests: (() { final guardedValue = map['requests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      distinctAttribute: pulumi.decodeOptionalInput(
+        map['distinctAttribute'],
+        pulumi.decodeString,
+      ),
+      matchAttribute: pulumi.decodeOptionalInput(
+        map['matchAttribute'],
+        pulumi.decodeString,
+      ),
+      requests: pulumi.decodeOptionalInput(
+        map['requests'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

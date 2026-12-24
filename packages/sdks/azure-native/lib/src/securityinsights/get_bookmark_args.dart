@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBookmark.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_bookmark_args_doc}
-class GetBookmarkArgs {
+class const GetBookmarkArgs({
   /// Bookmark ID
-  final pulumi.Input<String> bookmarkId;
+  required final pulumi.Input<String> bookmarkId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetBookmarkArgs].
-  /// [bookmarkId] Bookmark ID
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetBookmarkArgs({
-    required this.bookmarkId,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bookmarkId': bookmarkId,
@@ -32,11 +24,17 @@ class GetBookmarkArgs {
     };
   }
 
-  factory GetBookmarkArgs.fromMap(Map<String, dynamic> map) {
-    return GetBookmarkArgs(
-      bookmarkId: pulumi.Input.fromValue(map['bookmarkId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bookmarkId: pulumi.decodeInput(map['bookmarkId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

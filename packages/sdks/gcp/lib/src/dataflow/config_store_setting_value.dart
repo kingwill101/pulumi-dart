@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigStoreSettingValue {
+class const ConfigStoreSettingValue({
   /// Represents a boolean value.
-  final pulumi.Input<bool?>? boolValue;
+  final pulumi.Input<bool?>? boolValue,
+
   /// Represents a string value.
-  final pulumi.Input<String?>? stringValue;
-
-  /// Creates a new [ConfigStoreSettingValue].
-  /// [boolValue] Represents a boolean value.
-  /// [stringValue] Represents a string value.
-  const ConfigStoreSettingValue({
-    this.boolValue,
-    this.stringValue,
-  });
-
+  final pulumi.Input<String?>? stringValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'boolValue': ?boolValue,
@@ -23,10 +16,16 @@ class ConfigStoreSettingValue {
     };
   }
 
-  factory ConfigStoreSettingValue.fromMap(Map<String, dynamic> map) {
-    return ConfigStoreSettingValue(
-      boolValue: (() { final guardedValue = map['boolValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      stringValue: (() { final guardedValue = map['stringValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boolValue: pulumi.decodeOptionalInput(
+        map['boolValue'],
+        pulumi.decodeBool,
+      ),
+      stringValue: pulumi.decodeOptionalInput(
+        map['stringValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

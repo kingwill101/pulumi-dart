@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_delegated_administrators_args.dart';
@@ -152,11 +153,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Get a list of AWS accounts that are designated as delegated administrators in this organization
@@ -277,15 +280,18 @@ Future<GetDelegatedAdministratorsResult> getDelegatedAdministrators(
   return GetDelegatedAdministratorsResult.fromMap(result);
 }
 
-pulumi.Output<GetDelegatedAdministratorsResult> getDelegatedAdministratorsOutput(
+pulumi.Output<GetDelegatedAdministratorsResult>
+getDelegatedAdministratorsOutput(
   GetDelegatedAdministratorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getDelegatedAdministrators:getDelegatedAdministrators',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDelegatedAdministratorsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getDelegatedAdministrators:getDelegatedAdministrators',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDelegatedAdministratorsResult.fromMap);
 }
 
 /// Get a list the AWS services for which the specified account is a delegated administrator
@@ -410,11 +416,13 @@ pulumi.Output<GetDelegatedServicesResult> getDelegatedServicesOutput(
   GetDelegatedServicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getDelegatedServices:getDelegatedServices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDelegatedServicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getDelegatedServices:getDelegatedServices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDelegatedServicesResult.fromMap);
 }
 
 /// Get the [entity path](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed-view-data-orgs.html#access_policies_last-accessed-viewing-orgs-entity-path) for an entity. An entity's path is the text representation of the structure of that AWS Organizations entity.
@@ -539,11 +547,13 @@ pulumi.Output<GetEntityPathResult> getEntityPathOutput(
   GetEntityPathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getEntityPath:getEntityPath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityPathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getEntityPath:getEntityPath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityPathResult.fromMap);
 }
 
 /// Get information about the organization that the users account belongs to.
@@ -1002,11 +1012,13 @@ pulumi.Output<GetOrganizationResult> getOrganizationOutput(
   GetOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganization:getOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganization:getOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationResult.fromMap);
 }
 
 /// Data source for getting an AWS Organizations Organizational Unit.
@@ -1158,11 +1170,13 @@ pulumi.Output<GetOrganizationalUnitResult> getOrganizationalUnitOutput(
   GetOrganizationalUnitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganizationalUnit:getOrganizationalUnit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationalUnitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganizationalUnit:getOrganizationalUnit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationalUnitResult.fromMap);
 }
 
 /// Get all direct child accounts under a parent organizational unit. This only provides immediate children, not all children.
@@ -1288,7 +1302,8 @@ pulumi.Output<GetOrganizationalUnitResult> getOrganizationalUnitOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_organizations_get_organizational_unit_child_accounts_get_organizational_unit_child_accounts_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationalUnitChildAccountsResult> getOrganizationalUnitChildAccounts(
+Future<GetOrganizationalUnitChildAccountsResult>
+getOrganizationalUnitChildAccounts(
   GetOrganizationalUnitChildAccountsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1301,15 +1316,18 @@ Future<GetOrganizationalUnitChildAccountsResult> getOrganizationalUnitChildAccou
   return GetOrganizationalUnitChildAccountsResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationalUnitChildAccountsResult> getOrganizationalUnitChildAccountsOutput(
+pulumi.Output<GetOrganizationalUnitChildAccountsResult>
+getOrganizationalUnitChildAccountsOutput(
   GetOrganizationalUnitChildAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganizationalUnitChildAccounts:getOrganizationalUnitChildAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationalUnitChildAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganizationalUnitChildAccounts:getOrganizationalUnitChildAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationalUnitChildAccountsResult.fromMap);
 }
 
 /// Get all direct child accounts under a parent organizational unit. This provides all children.
@@ -1435,7 +1453,8 @@ pulumi.Output<GetOrganizationalUnitChildAccountsResult> getOrganizationalUnitChi
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_organizations_get_organizational_unit_descendant_accounts_get_organizational_unit_descendant_accounts_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationalUnitDescendantAccountsResult> getOrganizationalUnitDescendantAccounts(
+Future<GetOrganizationalUnitDescendantAccountsResult>
+getOrganizationalUnitDescendantAccounts(
   GetOrganizationalUnitDescendantAccountsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1448,15 +1467,18 @@ Future<GetOrganizationalUnitDescendantAccountsResult> getOrganizationalUnitDesce
   return GetOrganizationalUnitDescendantAccountsResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationalUnitDescendantAccountsResult> getOrganizationalUnitDescendantAccountsOutput(
+pulumi.Output<GetOrganizationalUnitDescendantAccountsResult>
+getOrganizationalUnitDescendantAccountsOutput(
   GetOrganizationalUnitDescendantAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganizationalUnitDescendantAccounts:getOrganizationalUnitDescendantAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationalUnitDescendantAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganizationalUnitDescendantAccounts:getOrganizationalUnitDescendantAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationalUnitDescendantAccountsResult.fromMap);
 }
 
 /// Get all direct child organizational units under a parent organizational unit. This provides all children.
@@ -1582,7 +1604,8 @@ pulumi.Output<GetOrganizationalUnitDescendantAccountsResult> getOrganizationalUn
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_organizations_get_organizational_unit_descendant_organizational_units_get_organizational_unit_descendant_organizational_units_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationalUnitDescendantOrganizationalUnitsResult> getOrganizationalUnitDescendantOrganizationalUnits(
+Future<GetOrganizationalUnitDescendantOrganizationalUnitsResult>
+getOrganizationalUnitDescendantOrganizationalUnits(
   GetOrganizationalUnitDescendantOrganizationalUnitsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1592,18 +1615,23 @@ Future<GetOrganizationalUnitDescendantOrganizationalUnitsResult> getOrganization
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationalUnitDescendantOrganizationalUnitsResult.fromMap(result);
+  return GetOrganizationalUnitDescendantOrganizationalUnitsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationalUnitDescendantOrganizationalUnitsResult> getOrganizationalUnitDescendantOrganizationalUnitsOutput(
+pulumi.Output<GetOrganizationalUnitDescendantOrganizationalUnitsResult>
+getOrganizationalUnitDescendantOrganizationalUnitsOutput(
   GetOrganizationalUnitDescendantOrganizationalUnitsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganizationalUnitDescendantOrganizationalUnits:getOrganizationalUnitDescendantOrganizationalUnits',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationalUnitDescendantOrganizationalUnitsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganizationalUnitDescendantOrganizationalUnits:getOrganizationalUnitDescendantOrganizationalUnits',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationalUnitDescendantOrganizationalUnitsResult.fromMap);
 }
 
 /// Get all direct child organizational units under a parent organizational unit. This only provides immediate children, not all children.
@@ -1746,11 +1774,13 @@ pulumi.Output<GetOrganizationalUnitsResult> getOrganizationalUnitsOutput(
   GetOrganizationalUnitsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getOrganizationalUnits:getOrganizationalUnits',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationalUnitsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getOrganizationalUnits:getOrganizationalUnits',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationalUnitsResult.fromMap);
 }
 
 /// Data source for managing an AWS Organizations Policies.
@@ -1855,11 +1885,13 @@ pulumi.Output<GetPoliciesResult> getPoliciesOutput(
   GetPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getPolicies:getPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoliciesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getPolicies:getPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoliciesResult.fromMap);
 }
 
 /// Data source for managing an AWS Organizations Policies For Target.
@@ -1974,11 +2006,13 @@ pulumi.Output<GetPoliciesForTargetResult> getPoliciesForTargetOutput(
   GetPoliciesForTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getPoliciesForTarget:getPoliciesForTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoliciesForTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getPoliciesForTarget:getPoliciesForTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoliciesForTargetResult.fromMap);
 }
 
 /// Data source for managing an AWS Organizations Policy.
@@ -2001,11 +2035,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getPolicy:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getPolicy:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Get tags attached to the specified AWS Organizations resource.
@@ -2130,9 +2166,11 @@ pulumi.Output<GetResourceTagsResult> getResourceTagsOutput(
   GetResourceTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:organizations/getResourceTags:getResourceTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:organizations/getResourceTags:getResourceTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceTagsResult.fromMap);
 }

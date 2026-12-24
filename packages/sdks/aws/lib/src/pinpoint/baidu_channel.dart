@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'baidu_channel_args.dart';
 import 'baidu_channel_state.dart';
 
@@ -153,12 +154,16 @@ import 'baidu_channel_state.dart';
 class BaiduChannel extends pulumi.CustomResource {
   /// Platform credential API key from Baidu.
   late final pulumi.Output<String> apiKey;
+
   /// Application ID.
   late final pulumi.Output<String> applicationId;
+
   /// Whether to enable the channel. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Platform credential Secret key from Baidu.
   late final pulumi.Output<String> secretKey;
 
@@ -171,12 +176,12 @@ class BaiduChannel extends pulumi.CustomResource {
     BaiduChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/baiduChannel:BaiduChannel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'secretKey'],
-        ) {
+         'aws:pinpoint/baiduChannel:BaiduChannel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['apiKey', 'secretKey'],
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     applicationId = registerOutput<String>('applicationId');
     enabled = registerOutput<bool?>('enabled');
@@ -203,11 +208,11 @@ class BaiduChannel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/baiduChannel:BaiduChannel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/baiduChannel:BaiduChannel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     applicationId = registerOutput<String>('applicationId');
     enabled = registerOutput<bool?>('enabled');
@@ -222,7 +227,7 @@ class BaiduChannel extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'secretKey'],
+        additionalSecretOutputs: const ['apiKey', 'secretKey'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);

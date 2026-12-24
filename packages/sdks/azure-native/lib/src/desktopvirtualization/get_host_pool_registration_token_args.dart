@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostPoolRegistrationToken.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_host_pool_registration_token_args_doc}
-class GetHostPoolRegistrationTokenArgs {
+class const GetHostPoolRegistrationTokenArgs({
   /// The name of the host pool within the specified resource group
-  final pulumi.Input<String> hostPoolName;
+  required final pulumi.Input<String> hostPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHostPoolRegistrationTokenArgs].
-  /// [hostPoolName] The name of the host pool within the specified resource group
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetHostPoolRegistrationTokenArgs({
-    required this.hostPoolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostPoolName': hostPoolName,
@@ -27,10 +20,16 @@ class GetHostPoolRegistrationTokenArgs {
     };
   }
 
-  factory GetHostPoolRegistrationTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostPoolRegistrationTokenArgs(
-      hostPoolName: pulumi.Input.fromValue(map['hostPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostPoolName: pulumi.decodeInput(
+        map['hostPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

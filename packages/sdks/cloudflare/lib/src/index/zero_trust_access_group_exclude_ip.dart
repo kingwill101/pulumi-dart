@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupExcludeIp {
+class const ZeroTrustAccessGroupExcludeIp({
   /// An IPv4 or IPv6 CIDR block.
-  final pulumi.Input<String> ip;
-
-  /// Creates a new [ZeroTrustAccessGroupExcludeIp].
-  /// [ip] An IPv4 or IPv6 CIDR block.
-  const ZeroTrustAccessGroupExcludeIp({
-    required this.ip,
-  });
-
+  required final pulumi.Input<String> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ip': ip,
-    };
+    return <String, dynamic>{'ip': ip};
   }
 
-  factory ZeroTrustAccessGroupExcludeIp.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupExcludeIp(
-      ip: pulumi.Input.fromValue(map['ip'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(ip: pulumi.decodeInput(map['ip'], pulumi.decodeString));
   }
 }

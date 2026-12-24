@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicyVM.
 /// {@endtemplate}
 /// {@macro pulumi_backup_get_policy_vm_get_policy_vmargs_doc}
-class GetPolicyVMArgs {
+class const GetPolicyVMArgs({
   /// Specifies the name of the VM Backup Policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the Recovery Services Vault.
-  final pulumi.Input<String> recoveryVaultName;
+  required final pulumi.Input<String> recoveryVaultName,
+
   /// The name of the resource group in which the VM Backup Policy resides.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPolicyVMArgs].
-  /// [name] Specifies the name of the VM Backup Policy.
-  /// [recoveryVaultName] Specifies the name of the Recovery Services Vault.
-  /// [resourceGroupName] The name of the resource group in which the VM Backup Policy resides.
-  const GetPolicyVMArgs({
-    required this.name,
-    required this.recoveryVaultName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetPolicyVMArgs {
     };
   }
 
-  factory GetPolicyVMArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyVMArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      recoveryVaultName: pulumi.Input.fromValue(map['recoveryVaultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      recoveryVaultName: pulumi.decodeInput(
+        map['recoveryVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

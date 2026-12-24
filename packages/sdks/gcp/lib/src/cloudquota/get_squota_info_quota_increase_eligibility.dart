@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSQuotaInfoQuotaIncreaseEligibility {
+class const GetSQuotaInfoQuotaIncreaseEligibility({
   /// The enumeration of reasons when it is ineligible to request increase adjustment.
-  final pulumi.Input<String> ineligibilityReason;
+  required final pulumi.Input<String> ineligibilityReason,
+
   /// Whether a higher quota value can be requested for the quota.
-  final pulumi.Input<bool> isEligible;
-
-  /// Creates a new [GetSQuotaInfoQuotaIncreaseEligibility].
-  /// [ineligibilityReason] The enumeration of reasons when it is ineligible to request increase adjustment.
-  /// [isEligible] Whether a higher quota value can be requested for the quota.
-  const GetSQuotaInfoQuotaIncreaseEligibility({
-    required this.ineligibilityReason,
-    required this.isEligible,
-  });
-
+  required final pulumi.Input<bool> isEligible,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ineligibilityReason': ineligibilityReason,
@@ -23,10 +16,13 @@ class GetSQuotaInfoQuotaIncreaseEligibility {
     };
   }
 
-  factory GetSQuotaInfoQuotaIncreaseEligibility.fromMap(Map<String, dynamic> map) {
-    return GetSQuotaInfoQuotaIncreaseEligibility(
-      ineligibilityReason: pulumi.Input.fromValue(map['ineligibilityReason'] as String),
-      isEligible: pulumi.Input.fromValue(map['isEligible'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ineligibilityReason: pulumi.decodeInput(
+        map['ineligibilityReason'],
+        pulumi.decodeString,
+      ),
+      isEligible: pulumi.decodeInput(map['isEligible'], pulumi.decodeBool),
     );
   }
 }

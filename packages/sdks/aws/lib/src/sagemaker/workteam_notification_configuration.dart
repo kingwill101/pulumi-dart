@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkteamNotificationConfiguration {
+class const WorkteamNotificationConfiguration({
   /// The ARN for the SNS topic to which notifications should be published.
-  final pulumi.Input<String?>? notificationTopicArn;
-
-  /// Creates a new [WorkteamNotificationConfiguration].
-  /// [notificationTopicArn] The ARN for the SNS topic to which notifications should be published.
-  const WorkteamNotificationConfiguration({
-    this.notificationTopicArn,
-  });
-
+  final pulumi.Input<String?>? notificationTopicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'notificationTopicArn': ?notificationTopicArn,
-    };
+    return <String, dynamic>{'notificationTopicArn': ?notificationTopicArn};
   }
 
-  factory WorkteamNotificationConfiguration.fromMap(Map<String, dynamic> map) {
-    return WorkteamNotificationConfiguration(
-      notificationTopicArn: (() { final guardedValue = map['notificationTopicArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationTopicArn: pulumi.decodeOptionalInput(
+        map['notificationTopicArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

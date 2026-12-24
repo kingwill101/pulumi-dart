@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_environment_type_args.dart';
 import 'project_environment_type_identity.dart';
 import 'project_environment_type_state.dart';
@@ -413,20 +414,28 @@ import 'project_environment_type_user_role_assignment.dart';
 class ProjectEnvironmentType extends pulumi.CustomResource {
   /// A list of roles to assign to the environment creator.
   late final pulumi.Output<List<String>?> creatorRoleAssignmentRoles;
+
   /// The ID of the subscription that the Environment Type will be mapped to. The environment's resources will be deployed into this subscription.
   late final pulumi.Output<String> deploymentTargetId;
+
   /// The ID of the associated Dev Center Project. Changing this forces a new resource to be created.
   late final pulumi.Output<String> devCenterProjectId;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ProjectEnvironmentTypeIdentity> identity;
+
   /// The Azure Region where the Dev Center Project Environment Type should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Dev Center Project Environment Type. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags which should be assigned to the Dev Center Project Environment Type.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `userRoleAssignment` block as defined below.
-  late final pulumi.Output<List<ProjectEnvironmentTypeUserRoleAssignment>?> userRoleAssignments;
+  late final pulumi.Output<List<ProjectEnvironmentTypeUserRoleAssignment>?>
+  userRoleAssignments;
 
   /// Creates a new [ProjectEnvironmentType].
   /// [name] The Pulumi resource name.
@@ -437,19 +446,47 @@ class ProjectEnvironmentType extends pulumi.CustomResource {
     ProjectEnvironmentTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devcenter/projectEnvironmentType:ProjectEnvironmentType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    creatorRoleAssignmentRoles = registerOutput<List<String>?>('creatorRoleAssignmentRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:devcenter/projectEnvironmentType:ProjectEnvironmentType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    creatorRoleAssignmentRoles = registerOutput<List<String>?>(
+      'creatorRoleAssignmentRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deploymentTargetId = registerOutput<String>('deploymentTargetId');
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ProjectEnvironmentTypeIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEnvironmentTypeIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ProjectEnvironmentTypeIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEnvironmentTypeIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userRoleAssignments = registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>('userRoleAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectEnvironmentTypeUserRoleAssignment>(guardedValue, (value) => ProjectEnvironmentTypeUserRoleAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userRoleAssignments =
+        registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>(
+          'userRoleAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProjectEnvironmentTypeUserRoleAssignment.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ProjectEnvironmentType] resource's state with the given [name] and [id].
@@ -471,19 +508,47 @@ class ProjectEnvironmentType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devcenter/projectEnvironmentType:ProjectEnvironmentType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    creatorRoleAssignmentRoles = registerOutput<List<String>?>('creatorRoleAssignmentRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:devcenter/projectEnvironmentType:ProjectEnvironmentType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    creatorRoleAssignmentRoles = registerOutput<List<String>?>(
+      'creatorRoleAssignmentRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deploymentTargetId = registerOutput<String>('deploymentTargetId');
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ProjectEnvironmentTypeIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEnvironmentTypeIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ProjectEnvironmentTypeIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEnvironmentTypeIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userRoleAssignments = registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>('userRoleAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectEnvironmentTypeUserRoleAssignment>(guardedValue, (value) => ProjectEnvironmentTypeUserRoleAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userRoleAssignments =
+        registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>(
+          'userRoleAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProjectEnvironmentTypeUserRoleAssignment.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ProjectEnvironmentType] resource.
@@ -495,13 +560,41 @@ class ProjectEnvironmentType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    creatorRoleAssignmentRoles = registerOutput<List<String>?>('creatorRoleAssignmentRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    creatorRoleAssignmentRoles = registerOutput<List<String>?>(
+      'creatorRoleAssignmentRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deploymentTargetId = registerOutput<String>('deploymentTargetId');
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ProjectEnvironmentTypeIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEnvironmentTypeIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ProjectEnvironmentTypeIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEnvironmentTypeIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userRoleAssignments = registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>('userRoleAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectEnvironmentTypeUserRoleAssignment>(guardedValue, (value) => ProjectEnvironmentTypeUserRoleAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userRoleAssignments =
+        registerOutput<List<ProjectEnvironmentTypeUserRoleAssignment>?>(
+          'userRoleAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProjectEnvironmentTypeUserRoleAssignment.fromMap,
+            ),
+          ),
+        );
   }
 }

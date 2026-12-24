@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerlessEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_serverless_endpoint_args_doc}
-class GetServerlessEndpointArgs {
+class const GetServerlessEndpointArgs({
   /// Serverless Endpoint name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetServerlessEndpointArgs].
-  /// [name] Serverless Endpoint name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const GetServerlessEndpointArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetServerlessEndpointArgs {
     };
   }
 
-  factory GetServerlessEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerlessEndpointArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

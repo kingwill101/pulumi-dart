@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcEndpointFilter {
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [VpcEndpointFilter].
-  /// [name] Required.
-  /// [values] Required.
-  const VpcEndpointFilter({
-    required this.name,
-    required this.values,
-  });
-
+class const VpcEndpointFilter({
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory VpcEndpointFilter.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointFilter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogTransformerTransformerConfigLowerCaseString {
+class const LogTransformerTransformerConfigLowerCaseString({
   /// Specifies the keys of the fields to convert to lowercase.
-  final pulumi.Input<List<String>> withKeys;
-
-  /// Creates a new [LogTransformerTransformerConfigLowerCaseString].
-  /// [withKeys] Specifies the keys of the fields to convert to lowercase.
-  const LogTransformerTransformerConfigLowerCaseString({
-    required this.withKeys,
-  });
-
+  required final pulumi.Input<List<String>> withKeys,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'withKeys': withKeys,
-    };
+    return <String, dynamic>{'withKeys': withKeys};
   }
 
-  factory LogTransformerTransformerConfigLowerCaseString.fromMap(Map<String, dynamic> map) {
-    return LogTransformerTransformerConfigLowerCaseString(
-      withKeys: pulumi.Input.fromValue((map['withKeys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      withKeys: pulumi.decodeInput(
+        map['withKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

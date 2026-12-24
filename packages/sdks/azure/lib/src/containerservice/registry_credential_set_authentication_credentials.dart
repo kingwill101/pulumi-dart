@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistryCredentialSetAuthenticationCredentials {
+class const RegistryCredentialSetAuthenticationCredentials({
   /// The URI of the secret containing the password in a Key Vault.
   ///
   /// &gt; **Note:** Be aware that you will need to permit the Identity that is created for the Container Registry to have `get` on secrets to the Key Vault, e.g. using the `azure.keyvault.AccessPolicy` resource.
-  final pulumi.Input<String> passwordSecretId;
+  required final pulumi.Input<String> passwordSecretId,
+
   /// The URI of the secret containing the username in a Key Vault.
-  final pulumi.Input<String> usernameSecretId;
-
-  /// Creates a new [RegistryCredentialSetAuthenticationCredentials].
-  /// [passwordSecretId] The URI of the secret containing the password in a Key Vault.
-  /// [usernameSecretId] The URI of the secret containing the username in a Key Vault.
-  const RegistryCredentialSetAuthenticationCredentials({
-    required this.passwordSecretId,
-    required this.usernameSecretId,
-  });
-
+  required final pulumi.Input<String> usernameSecretId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'passwordSecretId': passwordSecretId,
@@ -25,10 +18,16 @@ class RegistryCredentialSetAuthenticationCredentials {
     };
   }
 
-  factory RegistryCredentialSetAuthenticationCredentials.fromMap(Map<String, dynamic> map) {
-    return RegistryCredentialSetAuthenticationCredentials(
-      passwordSecretId: pulumi.Input.fromValue(map['passwordSecretId'] as String),
-      usernameSecretId: pulumi.Input.fromValue(map['usernameSecretId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      passwordSecretId: pulumi.decodeInput(
+        map['passwordSecretId'],
+        pulumi.decodeString,
+      ),
+      usernameSecretId: pulumi.decodeInput(
+        map['usernameSecretId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

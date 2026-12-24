@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An observed value of a metric.
-class GoogleCloudMlV1HyperparameterOutputHyperparameterMetric {
+class const GoogleCloudMlV1HyperparameterOutputHyperparameterMetric({
   /// The objective value at this training step.
-  final pulumi.Input<double?>? objectiveValue;
+  final pulumi.Input<double?>? objectiveValue,
+
   /// The global training step for this metric.
-  final pulumi.Input<String?>? trainingStep;
-
-  /// Creates a new [GoogleCloudMlV1HyperparameterOutputHyperparameterMetric].
-  /// [objectiveValue] The objective value at this training step.
-  /// [trainingStep] The global training step for this metric.
-  const GoogleCloudMlV1HyperparameterOutputHyperparameterMetric({
-    this.objectiveValue,
-    this.trainingStep,
-  });
-
+  final pulumi.Input<String?>? trainingStep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'objectiveValue': ?objectiveValue,
@@ -24,10 +17,16 @@ class GoogleCloudMlV1HyperparameterOutputHyperparameterMetric {
     };
   }
 
-  factory GoogleCloudMlV1HyperparameterOutputHyperparameterMetric.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1HyperparameterOutputHyperparameterMetric(
-      objectiveValue: (() { final guardedValue = map['objectiveValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      trainingStep: (() { final guardedValue = map['trainingStep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectiveValue: pulumi.decodeOptionalInput(
+        map['objectiveValue'],
+        pulumi.decodeNumber,
+      ),
+      trainingStep: pulumi.decodeOptionalInput(
+        map['trainingStep'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

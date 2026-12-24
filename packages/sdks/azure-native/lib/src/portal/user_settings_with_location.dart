@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_properties_response.dart';
 import 'user_settings_with_location_args.dart';
 
@@ -247,6 +248,7 @@ import 'user_settings_with_location_args.dart';
 class UserSettingsWithLocation extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The cloud shell user settings properties.
   late final pulumi.Output<UserPropertiesResponse> properties;
 
@@ -259,13 +261,17 @@ class UserSettingsWithLocation extends pulumi.CustomResource {
     UserSettingsWithLocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:portal:UserSettingsWithLocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:portal:UserSettingsWithLocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    properties = registerOutput<UserPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<UserPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserPropertiesResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [UserSettingsWithLocation] resource.
@@ -278,6 +284,10 @@ class UserSettingsWithLocation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    properties = registerOutput<UserPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<UserPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserPropertiesResponse.fromMap),
+    );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the savings options.
-enum SavingsOptions implements pulumi.PulumiEnum<String> {
+enum SavingsOptions(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   rI1Year("RI1Year"),
   rI3Year("RI3Year"),
@@ -9,16 +10,13 @@ enum SavingsOptions implements pulumi.PulumiEnum<String> {
   savingsPlan3Year("SavingsPlan3Year"),
   customAzureOfferCode("CustomAzureOfferCode");
 
-  const SavingsOptions(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SavingsOptions fromValue(String value) {
-    for (final item in SavingsOptions.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SavingsOptions value: $value');
-  }
+  static SavingsOptions fromValue(String value) => switch (value) {
+    "None" => .none,
+    "RI1Year" => .rI1Year,
+    "RI3Year" => .rI3Year,
+    "SavingsPlan1Year" => .savingsPlan1Year,
+    "SavingsPlan3Year" => .savingsPlan3Year,
+    "CustomAzureOfferCode" => .customAzureOfferCode,
+    _ => throw ArgumentError('Unknown SavingsOptions value: $value'),
+  };
 }

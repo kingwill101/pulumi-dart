@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAncestry.
 /// {@endtemplate}
 /// {@macro pulumi_projects_get_ancestry_get_ancestry_args_doc}
-class GetAncestryArgs {
+class const GetAncestryArgs({
   /// The ID of the project. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAncestryArgs].
-  /// [project] The ID of the project. If it is not provided, the provider project is used.
-  const GetAncestryArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetAncestryArgs.fromMap(Map<String, dynamic> map) {
-    return GetAncestryArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

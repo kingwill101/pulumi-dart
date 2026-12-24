@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBundleComputeType {
+class const GetBundleComputeType({
   /// Name of the bundle. You cannot combine this parameter with `bundleId`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetBundleComputeType].
-  /// [name] Name of the bundle. You cannot combine this parameter with `bundleId`.
-  const GetBundleComputeType({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetBundleComputeType.fromMap(Map<String, dynamic> map) {
-    return GetBundleComputeType(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

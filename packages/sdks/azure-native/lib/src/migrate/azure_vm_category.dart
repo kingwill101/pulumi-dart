@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets azure VM category.
-enum AzureVmCategory implements pulumi.PulumiEnum<String> {
+enum AzureVmCategory(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   all("All"),
   computeOptimized("ComputeOptimized"),
   generalPurpose("GeneralPurpose"),
@@ -11,16 +12,15 @@ enum AzureVmCategory implements pulumi.PulumiEnum<String> {
   storageOptimized("StorageOptimized"),
   isolated("Isolated");
 
-  const AzureVmCategory(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureVmCategory fromValue(String value) {
-    for (final item in AzureVmCategory.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureVmCategory value: $value');
-  }
+  static AzureVmCategory fromValue(String value) => switch (value) {
+    "All" => .all,
+    "ComputeOptimized" => .computeOptimized,
+    "GeneralPurpose" => .generalPurpose,
+    "GpuOptimized" => .gpuOptimized,
+    "HighPerformanceCompute" => .highPerformanceCompute,
+    "MemoryOptimized" => .memoryOptimized,
+    "StorageOptimized" => .storageOptimized,
+    "Isolated" => .isolated,
+    _ => throw ArgumentError('Unknown AzureVmCategory value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_image_args.dart';
 import 'custom_image_state.dart';
 
@@ -207,30 +208,43 @@ import 'custom_image_state.dart';
 class CustomImage extends pulumi.CustomResource {
   /// A time value given in ISO8601 combined date and time format that represents when the image was created.
   late final pulumi.Output<String> createdAt;
+
   /// An optional description for the image.
   late final pulumi.Output<String?> description;
+
   /// An optional distribution name for the image. Valid values are documented [here](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Images/operation/images_create_custom)
   late final pulumi.Output<String?> distribution;
+
   /// A unique number that can be used to identify and reference a specific image.
   late final pulumi.Output<int> imageId;
+
   /// The minimum disk size in GB required for a Droplet to use this image.
   late final pulumi.Output<int> minDiskSize;
+
   /// A name for the Custom Image.
   late final pulumi.Output<String> name;
+
   /// Indicates whether the image in question is public or not.
   late final pulumi.Output<bool> public;
+
   /// A list of regions. (Currently only one is supported).
   late final pulumi.Output<List<String>> regions;
+
   /// The size of the image in gigabytes.
   late final pulumi.Output<double> sizeGigabytes;
+
   /// A uniquely identifying string for each image.
   late final pulumi.Output<String> slug;
+
   /// A status string indicating the state of a custom image.
   late final pulumi.Output<String> status;
+
   /// A list of optional tags for the image.
   late final pulumi.Output<List<String>?> tags;
+
   /// Describes the kind of image.
   late final pulumi.Output<String> type;
+
   /// A URL from which the custom Linux virtual machine image may be retrieved.
   late final pulumi.Output<String> url;
 
@@ -243,11 +257,11 @@ class CustomImage extends pulumi.CustomResource {
     CustomImageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/customImage:CustomImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/customImage:CustomImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     distribution = registerOutput<String?>('distribution');
@@ -255,11 +269,23 @@ class CustomImage extends pulumi.CustomResource {
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
     public = registerOutput<bool>('public');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sizeGigabytes = registerOutput<double>('sizeGigabytes');
     slug = registerOutput<String>('slug');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     url = registerOutput<String>('url');
   }
@@ -283,11 +309,11 @@ class CustomImage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/customImage:CustomImage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/customImage:CustomImage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     distribution = registerOutput<String?>('distribution');
@@ -295,11 +321,23 @@ class CustomImage extends pulumi.CustomResource {
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
     public = registerOutput<bool>('public');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sizeGigabytes = registerOutput<double>('sizeGigabytes');
     slug = registerOutput<String>('slug');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     url = registerOutput<String>('url');
   }
@@ -318,13 +356,25 @@ class CustomImage extends pulumi.CustomResource {
     distribution = registerOutput<String?>('distribution');
     imageId = registerOutput<int>('imageId');
     minDiskSize = registerOutput<int>('minDiskSize');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     public = registerOutput<bool>('public');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sizeGigabytes = registerOutput<double>('sizeGigabytes');
     slug = registerOutput<String>('slug');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     url = registerOutput<String>('url');
   }

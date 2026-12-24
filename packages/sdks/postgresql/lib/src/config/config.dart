@@ -1,7 +1,9 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'dart:convert';
+
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'clientcert.dart';
 
 /// Configuration values for the postgresql package.
@@ -40,7 +42,8 @@ class PostgresqlConfig {
     return raw;
   }
 
-  bool get awsRdsIamProviderRoleArnIsSecret => _isSecret('awsRdsIamProviderRoleArn');
+  bool get awsRdsIamProviderRoleArnIsSecret =>
+      _isSecret('awsRdsIamProviderRoleArn');
 
   /// AWS region to use for IAM auth
   String? get awsRdsIamRegion {
@@ -69,7 +72,10 @@ class PostgresqlConfig {
   /// SSL client certificate if required by the database.
   Clientcert? get clientcert {
     final raw = _raw('clientcert');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return Clientcert.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeObject(jsonDecode(value), Clientcert.fromMap),
+    );
   }
 
   bool get clientcertIsSecret => _isSecret('clientcert');
@@ -112,7 +118,8 @@ class PostgresqlConfig {
     return raw;
   }
 
-  bool get gcpIamImpersonateServiceAccountIsSecret => _isSecret('gcpIamImpersonateServiceAccount');
+  bool get gcpIamImpersonateServiceAccountIsSecret =>
+      _isSecret('gcpIamImpersonateServiceAccount');
 
   /// Name of PostgreSQL server address to connect to
   String? get host {
@@ -191,7 +198,6 @@ class PostgresqlConfig {
   }
 
   bool get usernameIsSecret => _isSecret('username');
-
 }
 
 const config = PostgresqlConfig();

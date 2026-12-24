@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Allowed replication region
-enum ReplicationRegion implements pulumi.PulumiEnum<String> {
+enum ReplicationRegion(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("Default"),
   westUs2("WestUs2"),
   northEurope("NorthEurope"),
@@ -11,16 +12,15 @@ enum ReplicationRegion implements pulumi.PulumiEnum<String> {
   southAfricaNorth("SouthAfricaNorth"),
   none("None");
 
-  const ReplicationRegion(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReplicationRegion fromValue(String value) {
-    for (final item in ReplicationRegion.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReplicationRegion value: $value');
-  }
+  static ReplicationRegion fromValue(String value) => switch (value) {
+    "Default" => .default_,
+    "WestUs2" => .westUs2,
+    "NorthEurope" => .northEurope,
+    "AustraliaEast" => .australiaEast,
+    "BrazilSouth" => .brazilSouth,
+    "SouthEastAsia" => .southEastAsia,
+    "SouthAfricaNorth" => .southAfricaNorth,
+    "None" => .none,
+    _ => throw ArgumentError('Unknown ReplicationRegion value: $value'),
+  };
 }

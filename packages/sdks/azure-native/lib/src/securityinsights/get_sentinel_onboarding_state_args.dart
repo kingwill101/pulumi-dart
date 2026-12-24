@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSentinelOnboardingState.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_sentinel_onboarding_state_args_doc}
-class GetSentinelOnboardingStateArgs {
+class const GetSentinelOnboardingStateArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The Sentinel onboarding state name. Supports - default
-  final pulumi.Input<String> sentinelOnboardingStateName;
+  required final pulumi.Input<String> sentinelOnboardingStateName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetSentinelOnboardingStateArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sentinelOnboardingStateName] The Sentinel onboarding state name. Supports - default
-  /// [workspaceName] The name of the workspace.
-  const GetSentinelOnboardingStateArgs({
-    required this.resourceGroupName,
-    required this.sentinelOnboardingStateName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetSentinelOnboardingStateArgs {
     };
   }
 
-  factory GetSentinelOnboardingStateArgs.fromMap(Map<String, dynamic> map) {
-    return GetSentinelOnboardingStateArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sentinelOnboardingStateName: pulumi.Input.fromValue(map['sentinelOnboardingStateName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sentinelOnboardingStateName: pulumi.decodeInput(
+        map['sentinelOnboardingStateName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

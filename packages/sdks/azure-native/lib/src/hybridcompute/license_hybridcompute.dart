@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'license_args.dart';
 import 'license_details_response.dart';
 import 'system_data_response.dart';
@@ -213,22 +214,31 @@ import 'system_data_response.dart';
 class LicenseHybridcompute extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Describes the properties of a License.
   late final pulumi.Output<LicenseDetailsResponse?> licenseDetails;
+
   /// The type of the license resource.
   late final pulumi.Output<String?> licenseType;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state, which only appears in the response.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Describes the tenant id.
   late final pulumi.Output<String?> tenantId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -241,19 +251,33 @@ class LicenseHybridcompute extends pulumi.CustomResource {
     LicenseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:hybridcompute:License',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:hybridcompute:License',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    licenseDetails = registerOutput<LicenseDetailsResponse?>('licenseDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LicenseDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    licenseDetails = registerOutput<LicenseDetailsResponse?>(
+      'licenseDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LicenseDetailsResponse.fromMap),
+    );
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String?>('tenantId');
     type = registerOutput<String>('type');
   }
@@ -268,13 +292,27 @@ class LicenseHybridcompute extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    licenseDetails = registerOutput<LicenseDetailsResponse?>('licenseDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LicenseDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    licenseDetails = registerOutput<LicenseDetailsResponse?>(
+      'licenseDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LicenseDetailsResponse.fromMap),
+    );
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String?>('tenantId');
     type = registerOutput<String>('type');
   }

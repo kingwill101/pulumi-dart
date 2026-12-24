@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NlpVerticalFeaturizationSettings {
+class const NlpVerticalFeaturizationSettings({
   /// Dataset language, useful for the text data.
-  final pulumi.Input<String?>? datasetLanguage;
-
-  /// Creates a new [NlpVerticalFeaturizationSettings].
-  /// [datasetLanguage] Dataset language, useful for the text data.
-  const NlpVerticalFeaturizationSettings({
-    this.datasetLanguage,
-  });
-
+  final pulumi.Input<String?>? datasetLanguage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetLanguage': ?datasetLanguage,
-    };
+    return <String, dynamic>{'datasetLanguage': ?datasetLanguage};
   }
 
-  factory NlpVerticalFeaturizationSettings.fromMap(Map<String, dynamic> map) {
-    return NlpVerticalFeaturizationSettings(
-      datasetLanguage: (() { final guardedValue = map['datasetLanguage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetLanguage: pulumi.decodeOptionalInput(
+        map['datasetLanguage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

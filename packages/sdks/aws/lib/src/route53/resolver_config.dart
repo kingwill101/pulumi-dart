@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_config_args.dart';
 import 'resolver_config_state.dart';
 
@@ -175,10 +176,13 @@ import 'resolver_config_state.dart';
 class ResolverConfig extends pulumi.CustomResource {
   /// Indicates whether or not the Resolver will create autodefined rules for reverse DNS lookups. Valid values: `ENABLE`, `DISABLE`.
   late final pulumi.Output<String> autodefinedReverseFlag;
+
   /// The AWS account ID of the owner of the VPC that this resolver configuration applies to.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ID of the VPC that the configuration is for.
   late final pulumi.Output<String> resourceId;
 
@@ -191,11 +195,11 @@ class ResolverConfig extends pulumi.CustomResource {
     ResolverConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/resolverConfig:ResolverConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53/resolverConfig:ResolverConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     autodefinedReverseFlag = registerOutput<String>('autodefinedReverseFlag');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
@@ -221,11 +225,11 @@ class ResolverConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/resolverConfig:ResolverConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53/resolverConfig:ResolverConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autodefinedReverseFlag = registerOutput<String>('autodefinedReverseFlag');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');

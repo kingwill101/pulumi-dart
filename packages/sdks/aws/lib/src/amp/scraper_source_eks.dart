@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScraperSourceEks {
+class const ScraperSourceEks({
   /// ARN of the source EKS cluster.
-  final pulumi.Input<String> clusterArn;
+  required final pulumi.Input<String> clusterArn,
+
   /// List of the security group IDs for the Amazon EKS cluster VPC configuration.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// List of subnet IDs. Must be in at least two different availability zones.
-  final pulumi.Input<List<String>> subnetIds;
-
-  /// Creates a new [ScraperSourceEks].
-  /// [clusterArn] ARN of the source EKS cluster.
-  /// [securityGroupIds] List of the security group IDs for the Amazon EKS cluster VPC configuration.
-  /// [subnetIds] List of subnet IDs. Must be in at least two different availability zones.
-  const ScraperSourceEks({
-    required this.clusterArn,
-    this.securityGroupIds,
-    required this.subnetIds,
-  });
-
+  required final pulumi.Input<List<String>> subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterArn': clusterArn,
@@ -28,11 +20,17 @@ class ScraperSourceEks {
     };
   }
 
-  factory ScraperSourceEks.fromMap(Map<String, dynamic> map) {
-    return ScraperSourceEks(
-      clusterArn: pulumi.Input.fromValue(map['clusterArn'] as String),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterArn: pulumi.decodeInput(map['clusterArn'], pulumi.decodeString),
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

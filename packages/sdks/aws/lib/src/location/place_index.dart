@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'place_index_args.dart';
 import 'place_index_data_source_configuration.dart';
 import 'place_index_state.dart';
@@ -128,24 +129,34 @@ import 'place_index_state.dart';
 class PlaceIndex extends pulumi.CustomResource {
   /// Timestamp for when the place index resource was created in ISO 8601 format.
   late final pulumi.Output<String> createTime;
+
   /// Geospatial data provider for the new place index.
   late final pulumi.Output<String> dataSource;
+
   /// Configuration block with the data storage option chosen for requesting Places. Detailed below.
-  late final pulumi.Output<PlaceIndexDataSourceConfiguration> dataSourceConfiguration;
+  late final pulumi.Output<PlaceIndexDataSourceConfiguration>
+  dataSourceConfiguration;
+
   /// Optional description for the place index resource.
   late final pulumi.Output<String?> description;
+
   /// ARN for the place index resource. Used to specify a resource across AWS.
   late final pulumi.Output<String> indexArn;
+
   /// Name of the place index resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> indexName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value tags for the place index. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Timestamp for when the place index resource was last updated in ISO 8601 format.
   late final pulumi.Output<String> updateTime;
 
@@ -158,20 +169,38 @@ class PlaceIndex extends pulumi.CustomResource {
     PlaceIndexArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/placeIndex:PlaceIndex',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:location/placeIndex:PlaceIndex',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
-    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>('dataSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlaceIndexDataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>(
+      'dataSourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PlaceIndexDataSourceConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -194,20 +223,38 @@ class PlaceIndex extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/placeIndex:PlaceIndex',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:location/placeIndex:PlaceIndex',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
-    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>('dataSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlaceIndexDataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>(
+      'dataSourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PlaceIndexDataSourceConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -222,13 +269,31 @@ class PlaceIndex extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
-    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>('dataSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlaceIndexDataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSourceConfiguration = registerOutput<PlaceIndexDataSourceConfiguration>(
+      'dataSourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PlaceIndexDataSourceConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

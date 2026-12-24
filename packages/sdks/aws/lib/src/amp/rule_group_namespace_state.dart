@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RuleGroupNamespace resources.
-class RuleGroupNamespaceState {
+class const RuleGroupNamespaceState({
   /// ARN of the rule group namespace.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// the rule group namespace data that you want to be applied. See more [in AWS Docs](https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-Ruler.html).
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Name of the rule group namespace.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ID of the prometheus workspace the rule group namespace should be linked to.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [RuleGroupNamespaceState].
-  /// [arn] ARN of the rule group namespace.
-  /// [data] the rule group namespace data that you want to be applied. See more [in AWS Docs](https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-Ruler.html).
-  /// [name] Name of the rule group namespace.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [workspaceId] ID of the prometheus workspace the rule group namespace should be linked to.
-  const RuleGroupNamespaceState({
-    this.arn,
-    this.data,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -49,15 +37,24 @@ class RuleGroupNamespaceState {
     };
   }
 
-  factory RuleGroupNamespaceState.fromMap(Map<String, dynamic> map) {
-    return RuleGroupNamespaceState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

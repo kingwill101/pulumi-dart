@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inbound_saml_sso_profile_cloudidentity_v1beta1_args.dart';
 import 'saml_idp_config_response_cloudidentity_v1beta1.dart';
 import 'saml_sp_config_response_cloudidentity_v1beta1.dart';
@@ -8,12 +9,16 @@ import 'saml_sp_config_response_cloudidentity_v1beta1.dart';
 class InboundSamlSsoProfileCloudidentityV1beta1 extends pulumi.CustomResource {
   /// Immutable. The customer. For example: `customers/C0123abc`.
   late final pulumi.Output<String> customer;
+
   /// Human-readable name of the SAML SSO profile.
   late final pulumi.Output<String> displayName;
+
   /// SAML identity provider configuration.
   late final pulumi.Output<SamlIdpConfigResponseCloudidentityV1beta1> idpConfig;
+
   /// [Resource name](https://cloud.google.com/apis/design/resource_names) of the SAML SSO profile.
   late final pulumi.Output<String> name;
+
   /// SAML service provider configuration for this SAML SSO profile. These are the service provider details provided by Google that should be configured on the corresponding identity provider.
   late final pulumi.Output<SamlSpConfigResponseCloudidentityV1beta1> spConfig;
 
@@ -26,16 +31,28 @@ class InboundSamlSsoProfileCloudidentityV1beta1 extends pulumi.CustomResource {
     InboundSamlSsoProfileCloudidentityV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:cloudidentity/v1beta1:InboundSamlSsoProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
-        ) {
+         'google-native:cloudidentity/v1beta1:InboundSamlSsoProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
+       ) {
     customer = registerOutput<String>('customer');
     displayName = registerOutput<String>('displayName');
-    idpConfig = registerOutput<SamlIdpConfigResponseCloudidentityV1beta1>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SamlIdpConfigResponseCloudidentityV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<SamlIdpConfigResponseCloudidentityV1beta1>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SamlIdpConfigResponseCloudidentityV1beta1.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    spConfig = registerOutput<SamlSpConfigResponseCloudidentityV1beta1>('spConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SamlSpConfigResponseCloudidentityV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spConfig = registerOutput<SamlSpConfigResponseCloudidentityV1beta1>(
+      'spConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SamlSpConfigResponseCloudidentityV1beta1.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InboundSamlSsoProfileCloudidentityV1beta1] resource.
@@ -49,8 +66,20 @@ class InboundSamlSsoProfileCloudidentityV1beta1 extends pulumi.CustomResource {
       ) {
     customer = registerOutput<String>('customer');
     displayName = registerOutput<String>('displayName');
-    idpConfig = registerOutput<SamlIdpConfigResponseCloudidentityV1beta1>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SamlIdpConfigResponseCloudidentityV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    spConfig = registerOutput<SamlSpConfigResponseCloudidentityV1beta1>('spConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SamlSpConfigResponseCloudidentityV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<SamlIdpConfigResponseCloudidentityV1beta1>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SamlIdpConfigResponseCloudidentityV1beta1.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    spConfig = registerOutput<SamlSpConfigResponseCloudidentityV1beta1>(
+      'spConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SamlSpConfigResponseCloudidentityV1beta1.fromMap,
+      ),
+    );
   }
 }

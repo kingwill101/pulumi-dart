@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines whether a feature can be used or what values are accepted.
-class GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse {
+class const GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse({
   /// A list of acceptable values. Only effective when the policy is `RESTRICTED`.
-  final pulumi.Input<List<String>> allowedValues;
+  required final pulumi.Input<List<String>> allowedValues,
+
   /// The policy of the feature.
-  final pulumi.Input<String> policy;
-
-  /// Creates a new [GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse].
-  /// [allowedValues] A list of acceptable values. Only effective when the policy is `RESTRICTED`.
-  /// [policy] The policy of the feature.
-  const GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse({
-    required this.allowedValues,
-    required this.policy,
-  });
-
+  required final pulumi.Input<String> policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedValues': allowedValues,
-      'policy': policy,
-    };
+    return <String, dynamic>{'allowedValues': allowedValues, 'policy': policy};
   }
 
-  factory GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleDevtoolsRemotebuildexecutionAdminV1alphaFeaturePolicyFeatureResponse(
-      allowedValues: pulumi.Input.fromValue((map['allowedValues'] as List).cast<String>()),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
     );
   }
 }

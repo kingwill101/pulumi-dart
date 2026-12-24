@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDeploymentWebApplicationFirewallStatusComponentVersion {
-  final pulumi.Input<String> wafEngineVersion;
-  final pulumi.Input<String> wafNginxVersion;
-
-  /// Creates a new [GetDeploymentWebApplicationFirewallStatusComponentVersion].
-  /// [wafEngineVersion] Required.
-  /// [wafNginxVersion] Required.
-  const GetDeploymentWebApplicationFirewallStatusComponentVersion({
-    required this.wafEngineVersion,
-    required this.wafNginxVersion,
-  });
-
+class const GetDeploymentWebApplicationFirewallStatusComponentVersion({
+  required final pulumi.Input<String> wafEngineVersion,
+  required final pulumi.Input<String> wafNginxVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'wafEngineVersion': wafEngineVersion,
@@ -21,10 +13,16 @@ class GetDeploymentWebApplicationFirewallStatusComponentVersion {
     };
   }
 
-  factory GetDeploymentWebApplicationFirewallStatusComponentVersion.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentWebApplicationFirewallStatusComponentVersion(
-      wafEngineVersion: pulumi.Input.fromValue(map['wafEngineVersion'] as String),
-      wafNginxVersion: pulumi.Input.fromValue(map['wafNginxVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      wafEngineVersion: pulumi.decodeInput(
+        map['wafEngineVersion'],
+        pulumi.decodeString,
+      ),
+      wafNginxVersion: pulumi.decodeInput(
+        map['wafNginxVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

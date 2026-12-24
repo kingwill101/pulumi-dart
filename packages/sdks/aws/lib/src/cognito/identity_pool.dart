@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_pool_args.dart';
 import 'identity_pool_cognito_identity_provider.dart';
 import 'identity_pool_state.dart';
@@ -336,27 +337,39 @@ import 'identity_pool_state.dart';
 class IdentityPool extends pulumi.CustomResource {
   /// Enables or disables the classic / basic authentication flow. Default is `false`.
   late final pulumi.Output<bool?> allowClassicFlow;
+
   /// Whether the identity pool supports unauthenticated logins or not.
   late final pulumi.Output<bool?> allowUnauthenticatedIdentities;
+
   /// The ARN of the identity pool.
   late final pulumi.Output<String> arn;
+
   /// An array of Amazon Cognito Identity user pools and their client IDs.
-  late final pulumi.Output<List<IdentityPoolCognitoIdentityProvider>?> cognitoIdentityProviders;
+  late final pulumi.Output<List<IdentityPoolCognitoIdentityProvider>?>
+  cognitoIdentityProviders;
+
   /// The "domain" by which Cognito will refer to your users. This name acts as a placeholder that allows your
   /// backend and the Cognito service to communicate about the developer provider.
   late final pulumi.Output<String?> developerProviderName;
+
   /// The Cognito Identity Pool name.
   late final pulumi.Output<String> identityPoolName;
+
   /// Set of OpendID Connect provider ARNs.
   late final pulumi.Output<List<String>?> openidConnectProviderArns;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// An array of ARNs of the SAML provider for your identity.
   late final pulumi.Output<List<String>?> samlProviderArns;
+
   /// Key-Value pairs mapping provider names to provider app IDs.
   late final pulumi.Output<Map<String, String>?> supportedLoginProviders;
+
   /// A map of tags to assign to the Identity Pool. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -369,23 +382,65 @@ class IdentityPool extends pulumi.CustomResource {
     IdentityPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/identityPool:IdentityPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cognito/identityPool:IdentityPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allowClassicFlow = registerOutput<bool?>('allowClassicFlow');
-    allowUnauthenticatedIdentities = registerOutput<bool?>('allowUnauthenticatedIdentities');
+    allowUnauthenticatedIdentities = registerOutput<bool?>(
+      'allowUnauthenticatedIdentities',
+    );
     arn = registerOutput<String>('arn');
-    cognitoIdentityProviders = registerOutput<List<IdentityPoolCognitoIdentityProvider>?>('cognitoIdentityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IdentityPoolCognitoIdentityProvider>(guardedValue, (value) => IdentityPoolCognitoIdentityProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    cognitoIdentityProviders =
+        registerOutput<List<IdentityPoolCognitoIdentityProvider>?>(
+          'cognitoIdentityProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IdentityPoolCognitoIdentityProvider.fromMap,
+            ),
+          ),
+        );
     developerProviderName = registerOutput<String?>('developerProviderName');
     identityPoolName = registerOutput<String>('identityPoolName');
-    openidConnectProviderArns = registerOutput<List<String>?>('openidConnectProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    openidConnectProviderArns = registerOutput<List<String>?>(
+      'openidConnectProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    samlProviderArns = registerOutput<List<String>?>('samlProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedLoginProviders = registerOutput<Map<String, String>?>('supportedLoginProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    samlProviderArns = registerOutput<List<String>?>(
+      'samlProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedLoginProviders = registerOutput<Map<String, String>?>(
+      'supportedLoginProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [IdentityPool] resource's state with the given [name] and [id].
@@ -407,23 +462,65 @@ class IdentityPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/identityPool:IdentityPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cognito/identityPool:IdentityPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowClassicFlow = registerOutput<bool?>('allowClassicFlow');
-    allowUnauthenticatedIdentities = registerOutput<bool?>('allowUnauthenticatedIdentities');
+    allowUnauthenticatedIdentities = registerOutput<bool?>(
+      'allowUnauthenticatedIdentities',
+    );
     arn = registerOutput<String>('arn');
-    cognitoIdentityProviders = registerOutput<List<IdentityPoolCognitoIdentityProvider>?>('cognitoIdentityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IdentityPoolCognitoIdentityProvider>(guardedValue, (value) => IdentityPoolCognitoIdentityProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    cognitoIdentityProviders =
+        registerOutput<List<IdentityPoolCognitoIdentityProvider>?>(
+          'cognitoIdentityProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IdentityPoolCognitoIdentityProvider.fromMap,
+            ),
+          ),
+        );
     developerProviderName = registerOutput<String?>('developerProviderName');
     identityPoolName = registerOutput<String>('identityPoolName');
-    openidConnectProviderArns = registerOutput<List<String>?>('openidConnectProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    openidConnectProviderArns = registerOutput<List<String>?>(
+      'openidConnectProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    samlProviderArns = registerOutput<List<String>?>('samlProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedLoginProviders = registerOutput<Map<String, String>?>('supportedLoginProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    samlProviderArns = registerOutput<List<String>?>(
+      'samlProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedLoginProviders = registerOutput<Map<String, String>?>(
+      'supportedLoginProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IdentityPool] resource.
@@ -436,16 +533,58 @@ class IdentityPool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     allowClassicFlow = registerOutput<bool?>('allowClassicFlow');
-    allowUnauthenticatedIdentities = registerOutput<bool?>('allowUnauthenticatedIdentities');
+    allowUnauthenticatedIdentities = registerOutput<bool?>(
+      'allowUnauthenticatedIdentities',
+    );
     arn = registerOutput<String>('arn');
-    cognitoIdentityProviders = registerOutput<List<IdentityPoolCognitoIdentityProvider>?>('cognitoIdentityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IdentityPoolCognitoIdentityProvider>(guardedValue, (value) => IdentityPoolCognitoIdentityProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    cognitoIdentityProviders =
+        registerOutput<List<IdentityPoolCognitoIdentityProvider>?>(
+          'cognitoIdentityProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IdentityPoolCognitoIdentityProvider.fromMap,
+            ),
+          ),
+        );
     developerProviderName = registerOutput<String?>('developerProviderName');
     identityPoolName = registerOutput<String>('identityPoolName');
-    openidConnectProviderArns = registerOutput<List<String>?>('openidConnectProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    openidConnectProviderArns = registerOutput<List<String>?>(
+      'openidConnectProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    samlProviderArns = registerOutput<List<String>?>('samlProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedLoginProviders = registerOutput<Map<String, String>?>('supportedLoginProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    samlProviderArns = registerOutput<List<String>?>(
+      'samlProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedLoginProviders = registerOutput<Map<String, String>?>(
+      'supportedLoginProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

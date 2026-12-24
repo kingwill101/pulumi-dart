@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authorized_application_args.dart';
 import 'get_authorized_application_result.dart';
 import 'get_custom_rollout_args.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetAuthorizedApplicationResult> getAuthorizedApplicationOutput(
   GetAuthorizedApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getAuthorizedApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizedApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getAuthorizedApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizedApplicationResult.fromMap);
 }
 
 /// Gets the custom rollout details.
@@ -73,11 +76,13 @@ pulumi.Output<GetCustomRolloutResult> getCustomRolloutOutput(
   GetCustomRolloutArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getCustomRollout',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomRolloutResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getCustomRollout',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomRolloutResult.fromMap);
 }
 
 /// Gets the default rollout details.
@@ -104,11 +109,13 @@ pulumi.Output<GetDefaultRolloutResult> getDefaultRolloutOutput(
   GetDefaultRolloutArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getDefaultRollout',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultRolloutResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getDefaultRollout',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultRolloutResult.fromMap);
 }
 
 /// Gets the notification registration details.
@@ -131,15 +138,18 @@ Future<GetNotificationRegistrationResult> getNotificationRegistration(
   return GetNotificationRegistrationResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationRegistrationResult> getNotificationRegistrationOutput(
+pulumi.Output<GetNotificationRegistrationResult>
+getNotificationRegistrationOutput(
   GetNotificationRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getNotificationRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getNotificationRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationRegistrationResult.fromMap);
 }
 
 /// Gets the provider monitor setting details.
@@ -164,11 +174,13 @@ pulumi.Output<GetProviderMonitorSettingResult> getProviderMonitorSettingOutput(
   GetProviderMonitorSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getProviderMonitorSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderMonitorSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getProviderMonitorSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderMonitorSettingResult.fromMap);
 }
 
 /// Gets the provider registration details.
@@ -195,11 +207,13 @@ pulumi.Output<GetProviderRegistrationResult> getProviderRegistrationOutput(
   GetProviderRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getProviderRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getProviderRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderRegistrationResult.fromMap);
 }
 
 /// Gets a resource type details in the given subscription and provider.
@@ -222,15 +236,18 @@ Future<GetResourceTypeRegistrationResult> getResourceTypeRegistration(
   return GetResourceTypeRegistrationResult.fromMap(result);
 }
 
-pulumi.Output<GetResourceTypeRegistrationResult> getResourceTypeRegistrationOutput(
+pulumi.Output<GetResourceTypeRegistrationResult>
+getResourceTypeRegistrationOutput(
   GetResourceTypeRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getResourceTypeRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceTypeRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getResourceTypeRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceTypeRegistrationResult.fromMap);
 }
 
 /// Gets the sku details for the given resource type and sku name.
@@ -257,11 +274,13 @@ pulumi.Output<GetSkusResult> getSkusOutput(
   GetSkusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getSkus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSkusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getSkus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSkusResult.fromMap);
 }
 
 /// Gets the sku details for the given resource type and sku name.
@@ -284,15 +303,18 @@ Future<GetSkusNestedResourceTypeFirstResult> getSkusNestedResourceTypeFirst(
   return GetSkusNestedResourceTypeFirstResult.fromMap(result);
 }
 
-pulumi.Output<GetSkusNestedResourceTypeFirstResult> getSkusNestedResourceTypeFirstOutput(
+pulumi.Output<GetSkusNestedResourceTypeFirstResult>
+getSkusNestedResourceTypeFirstOutput(
   GetSkusNestedResourceTypeFirstArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getSkusNestedResourceTypeFirst',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSkusNestedResourceTypeFirstResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getSkusNestedResourceTypeFirst',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSkusNestedResourceTypeFirstResult.fromMap);
 }
 
 /// Gets the sku details for the given resource type and sku name.
@@ -315,15 +337,18 @@ Future<GetSkusNestedResourceTypeSecondResult> getSkusNestedResourceTypeSecond(
   return GetSkusNestedResourceTypeSecondResult.fromMap(result);
 }
 
-pulumi.Output<GetSkusNestedResourceTypeSecondResult> getSkusNestedResourceTypeSecondOutput(
+pulumi.Output<GetSkusNestedResourceTypeSecondResult>
+getSkusNestedResourceTypeSecondOutput(
   GetSkusNestedResourceTypeSecondArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getSkusNestedResourceTypeSecond',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSkusNestedResourceTypeSecondResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getSkusNestedResourceTypeSecond',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSkusNestedResourceTypeSecondResult.fromMap);
 }
 
 /// Gets the sku details for the given resource type and sku name.
@@ -346,13 +371,16 @@ Future<GetSkusNestedResourceTypeThirdResult> getSkusNestedResourceTypeThird(
   return GetSkusNestedResourceTypeThirdResult.fromMap(result);
 }
 
-pulumi.Output<GetSkusNestedResourceTypeThirdResult> getSkusNestedResourceTypeThirdOutput(
+pulumi.Output<GetSkusNestedResourceTypeThirdResult>
+getSkusNestedResourceTypeThirdOutput(
   GetSkusNestedResourceTypeThirdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:providerhub:getSkusNestedResourceTypeThird',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSkusNestedResourceTypeThirdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:providerhub:getSkusNestedResourceTypeThird',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSkusNestedResourceTypeThirdResult.fromMap);
 }

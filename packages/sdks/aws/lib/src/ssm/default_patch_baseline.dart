@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_patch_baseline_args.dart';
 import 'default_patch_baseline_state.dart';
 
@@ -197,6 +198,7 @@ class DefaultPatchBaseline extends pulumi.CustomResource {
   /// Can be an ID or an ARN.
   /// When specifying an AWS-provided patch baseline, must be the ARN.
   late final pulumi.Output<String> baselineId;
+
   /// The operating system the patch baseline applies to.
   /// Valid values are
   /// `AMAZON_LINUX`,
@@ -214,6 +216,7 @@ class DefaultPatchBaseline extends pulumi.CustomResource {
   /// `UBUNTU`, and
   /// `WINDOWS`.
   late final pulumi.Output<String> operatingSystem;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -226,11 +229,11 @@ class DefaultPatchBaseline extends pulumi.CustomResource {
     DefaultPatchBaselineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/defaultPatchBaseline:DefaultPatchBaseline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/defaultPatchBaseline:DefaultPatchBaseline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     baselineId = registerOutput<String>('baselineId');
     operatingSystem = registerOutput<String>('operatingSystem');
     region = registerOutput<String>('region');
@@ -255,11 +258,11 @@ class DefaultPatchBaseline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/defaultPatchBaseline:DefaultPatchBaseline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/defaultPatchBaseline:DefaultPatchBaseline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     baselineId = registerOutput<String>('baselineId');
     operatingSystem = registerOutput<String>('operatingSystem');
     region = registerOutput<String>('region');

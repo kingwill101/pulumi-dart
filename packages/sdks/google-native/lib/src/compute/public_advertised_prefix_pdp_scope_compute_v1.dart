@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how child public delegated prefix will be scoped. It could be one of following values: - `REGIONAL`: The public delegated prefix is regional only. The provisioning will take a few minutes. - `GLOBAL`: The public delegated prefix is global only. The provisioning will take ~4 weeks. - `GLOBAL_AND_REGIONAL` [output only]: The public delegated prefixes is BYOIP V1 legacy prefix. This is output only value and no longer supported in BYOIP V2.
-enum PublicAdvertisedPrefixPdpScopeComputeV1 implements pulumi.PulumiEnum<String> {
+enum PublicAdvertisedPrefixPdpScopeComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   global("GLOBAL"),
   globalAndRegional("GLOBAL_AND_REGIONAL"),
   regional("REGIONAL");
 
-  const PublicAdvertisedPrefixPdpScopeComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PublicAdvertisedPrefixPdpScopeComputeV1 fromValue(String value) {
-    for (final item in PublicAdvertisedPrefixPdpScopeComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PublicAdvertisedPrefixPdpScopeComputeV1 value: $value');
-  }
+  static PublicAdvertisedPrefixPdpScopeComputeV1 fromValue(String value) =>
+      switch (value) {
+        "GLOBAL" => .global,
+        "GLOBAL_AND_REGIONAL" => .globalAndRegional,
+        "REGIONAL" => .regional,
+        _ => throw ArgumentError(
+          'Unknown PublicAdvertisedPrefixPdpScopeComputeV1 value: $value',
+        ),
+      };
 }

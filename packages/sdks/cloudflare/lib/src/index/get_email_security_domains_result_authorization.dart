@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEmailSecurityDomainsResultAuthorization {
-  final pulumi.Input<bool> authorized;
-  final pulumi.Input<String> statusMessage;
-  final pulumi.Input<String> timestamp;
-
-  /// Creates a new [GetEmailSecurityDomainsResultAuthorization].
-  /// [authorized] Required.
-  /// [statusMessage] Required.
-  /// [timestamp] Required.
-  const GetEmailSecurityDomainsResultAuthorization({
-    required this.authorized,
-    required this.statusMessage,
-    required this.timestamp,
-  });
-
+class const GetEmailSecurityDomainsResultAuthorization({
+  required final pulumi.Input<bool> authorized,
+  required final pulumi.Input<String> statusMessage,
+  required final pulumi.Input<String> timestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorized': authorized,
@@ -25,11 +15,14 @@ class GetEmailSecurityDomainsResultAuthorization {
     };
   }
 
-  factory GetEmailSecurityDomainsResultAuthorization.fromMap(Map<String, dynamic> map) {
-    return GetEmailSecurityDomainsResultAuthorization(
-      authorized: pulumi.Input.fromValue(map['authorized'] as bool),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
-      timestamp: pulumi.Input.fromValue(map['timestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorized: pulumi.decodeInput(map['authorized'], pulumi.decodeBool),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
+      timestamp: pulumi.decodeInput(map['timestamp'], pulumi.decodeString),
     );
   }
 }

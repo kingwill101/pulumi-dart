@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityAction.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_security_action_args_doc}
-class GetSecurityActionArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> securityActionId;
-
-  /// Creates a new [GetSecurityActionArgs].
-  /// [environmentId] Required.
-  /// [organizationId] Required.
-  /// [securityActionId] Required.
-  const GetSecurityActionArgs({
-    required this.environmentId,
-    required this.organizationId,
-    required this.securityActionId,
-  });
-
+class const GetSecurityActionArgs({
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> securityActionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -29,11 +19,20 @@ class GetSecurityActionArgs {
     };
   }
 
-  factory GetSecurityActionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityActionArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      securityActionId: pulumi.Input.fromValue(map['securityActionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      securityActionId: pulumi.decodeInput(
+        map['securityActionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

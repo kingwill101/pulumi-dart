@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupRequireGeo {
+class const ZeroTrustAccessGroupRequireGeo({
   /// The country code that should be matched.
-  final pulumi.Input<String> countryCode;
-
-  /// Creates a new [ZeroTrustAccessGroupRequireGeo].
-  /// [countryCode] The country code that should be matched.
-  const ZeroTrustAccessGroupRequireGeo({
-    required this.countryCode,
-  });
-
+  required final pulumi.Input<String> countryCode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'countryCode': countryCode,
-    };
+    return <String, dynamic>{'countryCode': countryCode};
   }
 
-  factory ZeroTrustAccessGroupRequireGeo.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupRequireGeo(
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Vault properties.
-class VaultModelProperties {
+class const VaultModelProperties({
   /// Gets or sets the type of vault.
-  final pulumi.Input<dynamic>? vaultType;
-
-  /// Creates a new [VaultModelProperties].
-  /// [vaultType] Gets or sets the type of vault.
-  const VaultModelProperties({
-    this.vaultType,
-  });
-
+  final pulumi.Input<dynamic>? vaultType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vaultType': ?vaultType,
-    };
+    return <String, dynamic>{'vaultType': ?vaultType};
   }
 
-  factory VaultModelProperties.fromMap(Map<String, dynamic> map) {
-    return VaultModelProperties(
-      vaultType: (() { final guardedValue = map['vaultType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vaultType: pulumi.decodeOptionalInput(map['vaultType'], (value) => value),
     );
   }
 }

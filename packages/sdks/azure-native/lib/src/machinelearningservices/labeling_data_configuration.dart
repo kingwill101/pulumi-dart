@@ -6,16 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class LabelingDataConfiguration {
   /// Resource Id of the data asset to perform labeling.
   final pulumi.Input<String?>? dataId;
+
   /// Indicates whether to enable incremental data refresh.
   final pulumi.Input<dynamic>? incrementalDataRefresh;
 
   /// Creates a new [LabelingDataConfiguration].
   /// [dataId] Resource Id of the data asset to perform labeling.
   /// [incrementalDataRefresh] Indicates whether to enable incremental data refresh.
-  LabelingDataConfiguration({
-    this.dataId,
-    pulumi.Input<dynamic>? incrementalDataRefresh,
-  }) : incrementalDataRefresh = incrementalDataRefresh ?? pulumi.Input.fromValue('Disabled');
+  new({this.dataId, pulumi.Input<dynamic>? incrementalDataRefresh})
+    : incrementalDataRefresh =
+          incrementalDataRefresh ?? pulumi.Input.fromValue('Disabled');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +24,13 @@ class LabelingDataConfiguration {
     };
   }
 
-  factory LabelingDataConfiguration.fromMap(Map<String, dynamic> map) {
-    return LabelingDataConfiguration(
-      dataId: (() { final guardedValue = map['dataId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      incrementalDataRefresh: (() { final guardedValue = map['incrementalDataRefresh']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataId: pulumi.decodeOptionalInput(map['dataId'], pulumi.decodeString),
+      incrementalDataRefresh: pulumi.decodeOptionalInput(
+        map['incrementalDataRefresh'],
+        (value) => value,
+      ),
     );
   }
 }

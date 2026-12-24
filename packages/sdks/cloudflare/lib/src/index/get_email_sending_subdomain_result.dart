@@ -1,63 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getEmailSendingSubdomain.
-class GetEmailSendingSubdomainResult {
+class const GetEmailSendingSubdomainResult({
   /// The date and time the destination address has been created.
-  final String? created;
+  final String? created,
+
   /// The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`.
-  final String? dkimSelector;
+  final String? dkimSelector,
+
   /// Whether a send request that includes a recipient suppressed on
   /// this subdomain drops that recipient and still delivers to the
   /// rest, instead of failing the entire request.
-  final bool? dropSuppressedRecipients;
+  final bool? dropSuppressedRecipients,
+
   /// Whether Email Sending is enabled on this subdomain.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Sending subdomain identifier.
-  final String? id;
+  final String? id,
+
   /// The date and time the destination address was last modified.
-  final String? modified;
+  final String? modified,
+
   /// The exact domain name or a leftmost wildcard such as `*.example.com`.
-  final String? name;
+  final String? name,
+
   /// Whether sent messages from this subdomain can be previewed in the activity log.
-  final bool? previewEnabled;
+  final bool? previewEnabled,
+
   /// The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`.
-  final String? returnPathDomain;
+  final String? returnPathDomain,
+
   /// Sending subdomain identifier.
-  final String? subdomainId;
+  final String? subdomainId,
+
   /// Sending subdomain identifier.
-  final String? tag;
+  final String? tag,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetEmailSendingSubdomainResult].
-  /// [created] The date and time the destination address has been created.
-  /// [dkimSelector] The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`.
-  /// [dropSuppressedRecipients] Whether a send request that includes a recipient suppressed on
-  /// [enabled] Whether Email Sending is enabled on this subdomain.
-  /// [id] Sending subdomain identifier.
-  /// [modified] The date and time the destination address was last modified.
-  /// [name] The exact domain name or a leftmost wildcard such as `*.example.com`.
-  /// [previewEnabled] Whether sent messages from this subdomain can be previewed in the activity log.
-  /// [returnPathDomain] The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`.
-  /// [subdomainId] Sending subdomain identifier.
-  /// [tag] Sending subdomain identifier.
-  /// [zoneId] Identifier.
-  const GetEmailSendingSubdomainResult({
-    this.created,
-    this.dkimSelector,
-    this.dropSuppressedRecipients,
-    this.enabled,
-    this.id,
-    this.modified,
-    this.name,
-    this.previewEnabled,
-    this.returnPathDomain,
-    this.subdomainId,
-    this.tag,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': ?created,
@@ -75,20 +59,35 @@ class GetEmailSendingSubdomainResult {
     };
   }
 
-  factory GetEmailSendingSubdomainResult.fromMap(Map<String, dynamic> map) {
-    return GetEmailSendingSubdomainResult(
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dkimSelector: (() { final guardedValue = map['dkimSelector']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dropSuppressedRecipients: (() { final guardedValue = map['dropSuppressedRecipients']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modified: (() { final guardedValue = map['modified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      previewEnabled: (() { final guardedValue = map['previewEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      returnPathDomain: (() { final guardedValue = map['returnPathDomain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subdomainId: (() { final guardedValue = map['subdomainId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      dkimSelector: pulumi.decodeOptional(
+        map['dkimSelector'],
+        pulumi.decodeString,
+      ),
+      dropSuppressedRecipients: pulumi.decodeOptional(
+        map['dropSuppressedRecipients'],
+        pulumi.decodeBool,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modified: pulumi.decodeOptional(map['modified'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      previewEnabled: pulumi.decodeOptional(
+        map['previewEnabled'],
+        pulumi.decodeBool,
+      ),
+      returnPathDomain: pulumi.decodeOptional(
+        map['returnPathDomain'],
+        pulumi.decodeString,
+      ),
+      subdomainId: pulumi.decodeOptional(
+        map['subdomainId'],
+        pulumi.decodeString,
+      ),
+      tag: pulumi.decodeOptional(map['tag'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

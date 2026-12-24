@@ -1,57 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_encoder_settings_caption_description_destination_settings.dart';
 
-class ChannelEncoderSettingsCaptionDescription {
+class const ChannelEncoderSettingsCaptionDescription({
   /// Whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds.
-  final pulumi.Input<String?>? accessibility;
+  final pulumi.Input<String?>? accessibility,
+
   /// Input caption selector to use as a caption source when generating output captions. Must match a caption selector name.
-  final pulumi.Input<String> captionSelectorName;
+  required final pulumi.Input<String> captionSelectorName,
+
   /// Additional settings for the captions destination that depend on the destination type. See `destinationSettings` Block for details.
-  final pulumi.Input<ChannelEncoderSettingsCaptionDescriptionDestinationSettings?>? destinationSettings;
+  final pulumi.Input<
+    ChannelEncoderSettingsCaptionDescriptionDestinationSettings?
+  >?
+  destinationSettings,
+
   /// ISO 639-2 three-digit code.
-  final pulumi.Input<String?>? languageCode;
+  final pulumi.Input<String?>? languageCode,
+
   /// Human-readable information to indicate the captions available for players. For example, English or Spanish.
-  final pulumi.Input<String?>? languageDescription;
+  final pulumi.Input<String?>? languageDescription,
+
   /// Name of the caption description. Used to associate a caption description with an output. Must be unique within an event.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ChannelEncoderSettingsCaptionDescription].
-  /// [accessibility] Whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds.
-  /// [captionSelectorName] Input caption selector to use as a caption source when generating output captions. Must match a caption selector name.
-  /// [destinationSettings] Additional settings for the captions destination that depend on the destination type. See `destinationSettings` Block for details.
-  /// [languageCode] ISO 639-2 three-digit code.
-  /// [languageDescription] Human-readable information to indicate the captions available for players. For example, English or Spanish.
-  /// [name] Name of the caption description. Used to associate a caption description with an output. Must be unique within an event.
-  const ChannelEncoderSettingsCaptionDescription({
-    this.accessibility,
-    required this.captionSelectorName,
-    this.destinationSettings,
-    this.languageCode,
-    this.languageDescription,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessibility': ?accessibility,
       'captionSelectorName': captionSelectorName,
-      'destinationSettings': ?pulumi.Input.mapOptionalInputValue<ChannelEncoderSettingsCaptionDescriptionDestinationSettings, Map<String, dynamic>>(destinationSettings, (value) => value.toMap()),
+      'destinationSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ChannelEncoderSettingsCaptionDescriptionDestinationSettings,
+            Map<String, dynamic>
+          >(destinationSettings, (value) => value.toMap()),
       'languageCode': ?languageCode,
       'languageDescription': ?languageDescription,
       'name': name,
     };
   }
 
-  factory ChannelEncoderSettingsCaptionDescription.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsCaptionDescription(
-      accessibility: (() { final guardedValue = map['accessibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      captionSelectorName: pulumi.Input.fromValue(map['captionSelectorName'] as String),
-      destinationSettings: (() { final guardedValue = map['destinationSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ChannelEncoderSettingsCaptionDescriptionDestinationSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      languageDescription: (() { final guardedValue = map['languageDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessibility: pulumi.decodeOptionalInput(
+        map['accessibility'],
+        pulumi.decodeString,
+      ),
+      captionSelectorName: pulumi.decodeInput(
+        map['captionSelectorName'],
+        pulumi.decodeString,
+      ),
+      destinationSettings: pulumi.decodeOptionalObjectInput(
+        map['destinationSettings'],
+        ChannelEncoderSettingsCaptionDescriptionDestinationSettings.fromMap,
+      ),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      languageDescription: pulumi.decodeOptionalInput(
+        map['languageDescription'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

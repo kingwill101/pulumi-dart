@@ -6,43 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DocumentAiWarehouseLocation.
 /// {@endtemplate}
 /// {@macro pulumi_essentialcontacts_document_ai_warehouse_location_document_ai_warehouse_location_args_doc}
-class DocumentAiWarehouseLocationArgs {
+class const DocumentAiWarehouseLocationArgs({
   /// The access control mode for accessing the customer data.
   /// Possible values are: `ACL_MODE_DOCUMENT_LEVEL_ACCESS_CONTROL_GCI`, `ACL_MODE_DOCUMENT_LEVEL_ACCESS_CONTROL_BYOID`, `ACL_MODE_UNIVERSAL_ACCESS`.
-  final pulumi.Input<String> accessControlMode;
+  required final pulumi.Input<String> accessControlMode,
+
   /// The type of database used to store customer data.
   /// Possible values are: `DB_INFRA_SPANNER`, `DB_CLOUD_SQL_POSTGRES`.
-  final pulumi.Input<String> databaseType;
+  required final pulumi.Input<String> databaseType,
+
   /// The default role for the person who create a document.
   /// Possible values are: `DOCUMENT_ADMIN`, `DOCUMENT_EDITOR`, `DOCUMENT_VIEWER`.
-  final pulumi.Input<String?>? documentCreatorDefaultRole;
+  final pulumi.Input<String?>? documentCreatorDefaultRole,
+
   /// The KMS key used for CMEK encryption. It is required that
   /// the kms key is in the same region as the endpoint. The
   /// same key will be used for all provisioned resources, if
   /// encryption is available. If the kmsKey is left empty, no
   /// encryption will be enforced.
-  final pulumi.Input<String?>? kmsKey;
+  final pulumi.Input<String?>? kmsKey,
+
   /// The location in which the instance is to be provisioned. It takes the form projects/{projectNumber}/locations/{location}.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The unique identifier of the project.
-  final pulumi.Input<String> projectNumber;
-
-  /// Creates a new [DocumentAiWarehouseLocationArgs].
-  /// [accessControlMode] The access control mode for accessing the customer data.
-  /// [databaseType] The type of database used to store customer data.
-  /// [documentCreatorDefaultRole] The default role for the person who create a document.
-  /// [kmsKey] The KMS key used for CMEK encryption. It is required that
-  /// [location] The location in which the instance is to be provisioned. It takes the form projects/{projectNumber}/locations/{location}.
-  /// [projectNumber] The unique identifier of the project.
-  const DocumentAiWarehouseLocationArgs({
-    required this.accessControlMode,
-    required this.databaseType,
-    this.documentCreatorDefaultRole,
-    this.kmsKey,
-    required this.location,
-    required this.projectNumber,
-  });
-
+  required final pulumi.Input<String> projectNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessControlMode': accessControlMode,
@@ -54,14 +43,26 @@ class DocumentAiWarehouseLocationArgs {
     };
   }
 
-  factory DocumentAiWarehouseLocationArgs.fromMap(Map<String, dynamic> map) {
-    return DocumentAiWarehouseLocationArgs(
-      accessControlMode: pulumi.Input.fromValue(map['accessControlMode'] as String),
-      databaseType: pulumi.Input.fromValue(map['databaseType'] as String),
-      documentCreatorDefaultRole: (() { final guardedValue = map['documentCreatorDefaultRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKey: (() { final guardedValue = map['kmsKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      projectNumber: pulumi.Input.fromValue(map['projectNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessControlMode: pulumi.decodeInput(
+        map['accessControlMode'],
+        pulumi.decodeString,
+      ),
+      databaseType: pulumi.decodeInput(
+        map['databaseType'],
+        pulumi.decodeString,
+      ),
+      documentCreatorDefaultRole: pulumi.decodeOptionalInput(
+        map['documentCreatorDefaultRole'],
+        pulumi.decodeString,
+      ),
+      kmsKey: pulumi.decodeOptionalInput(map['kmsKey'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      projectNumber: pulumi.decodeInput(
+        map['projectNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credit breakdown item representing a milestone, line-item, or no-charge service
-class CreditPolicies {
+class const CreditPolicies({
   /// Expiration policy of the Credit
-  final pulumi.Input<dynamic>? expiration;
+  final pulumi.Input<dynamic>? expiration,
+
   /// Redemption policy of the Credit
-  final pulumi.Input<dynamic>? redemption;
-
-  /// Creates a new [CreditPolicies].
-  /// [expiration] Expiration policy of the Credit
-  /// [redemption] Redemption policy of the Credit
-  const CreditPolicies({
-    this.expiration,
-    this.redemption,
-  });
-
+  final pulumi.Input<dynamic>? redemption,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expiration': ?expiration,
@@ -24,10 +17,16 @@ class CreditPolicies {
     };
   }
 
-  factory CreditPolicies.fromMap(Map<String, dynamic> map) {
-    return CreditPolicies(
-      expiration: (() { final guardedValue = map['expiration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      redemption: (() { final guardedValue = map['redemption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expiration: pulumi.decodeOptionalInput(
+        map['expiration'],
+        (value) => value,
+      ),
+      redemption: pulumi.decodeOptionalInput(
+        map['redemption'],
+        (value) => value,
+      ),
     );
   }
 }

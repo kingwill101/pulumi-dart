@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional SQL Server feature settings.
-class AdditionalFeaturesServerConfigurations {
+class const AdditionalFeaturesServerConfigurations({
   /// Enable or disable R services (SQL 2016 onwards).
-  final pulumi.Input<bool?>? isRServicesEnabled;
-
-  /// Creates a new [AdditionalFeaturesServerConfigurations].
-  /// [isRServicesEnabled] Enable or disable R services (SQL 2016 onwards).
-  const AdditionalFeaturesServerConfigurations({
-    this.isRServicesEnabled,
-  });
-
+  final pulumi.Input<bool?>? isRServicesEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isRServicesEnabled': ?isRServicesEnabled,
-    };
+    return <String, dynamic>{'isRServicesEnabled': ?isRServicesEnabled};
   }
 
-  factory AdditionalFeaturesServerConfigurations.fromMap(Map<String, dynamic> map) {
-    return AdditionalFeaturesServerConfigurations(
-      isRServicesEnabled: (() { final guardedValue = map['isRServicesEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isRServicesEnabled: pulumi.decodeOptionalInput(
+        map['isRServicesEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

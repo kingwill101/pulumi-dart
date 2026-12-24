@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_event_trigger_config.dart';
 import 'job_identity.dart';
 import 'job_manual_trigger_config.dart';
@@ -13,111 +14,170 @@ import 'job_template.dart';
 /// The set of arguments for Job.
 /// {@endtemplate}
 /// {@macro pulumi_containerapp_job_job_args_doc}
-class JobArgs {
+class const JobArgs({
   /// The ID of the Container App Environment in which to create the Container App Job. Changing this forces a new resource to be created.
-  final pulumi.Input<String> containerAppEnvironmentId;
+  required final pulumi.Input<String> containerAppEnvironmentId,
+
   /// A `eventTriggerConfig` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<JobEventTriggerConfig?>? eventTriggerConfig;
+  final pulumi.Input<JobEventTriggerConfig?>? eventTriggerConfig,
+
   /// A `identity` block as defined below.
-  final pulumi.Input<JobIdentity?>? identity;
+  final pulumi.Input<JobIdentity?>? identity,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// A `manualTriggerConfig` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<JobManualTriggerConfig?>? manualTriggerConfig;
+  final pulumi.Input<JobManualTriggerConfig?>? manualTriggerConfig,
+
   /// Specifies the name of the Container App Job resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// One or more `registry` blocks as defined below.
-  final pulumi.Input<List<JobRegistry>?>? registries;
+  final pulumi.Input<List<JobRegistry>?>? registries,
+
   /// The maximum number of times a replica is allowed to retry.
-  final pulumi.Input<int?>? replicaRetryLimit;
+  final pulumi.Input<int?>? replicaRetryLimit,
+
   /// The maximum number of seconds a replica is allowed to run.
-  final pulumi.Input<int> replicaTimeoutInSeconds;
+  required final pulumi.Input<int> replicaTimeoutInSeconds,
+
   /// The name of the resource group in which to create the Container App Job. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A `scheduleTriggerConfig` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Only one of `manualTriggerConfig`, `eventTriggerConfig` or `scheduleTriggerConfig` can be specified.
-  final pulumi.Input<JobScheduleTriggerConfig?>? scheduleTriggerConfig;
+  final pulumi.Input<JobScheduleTriggerConfig?>? scheduleTriggerConfig,
+
   /// One or more `secret` blocks as defined below.
-  final pulumi.Input<List<JobSecret>?>? secrets;
+  final pulumi.Input<List<JobSecret>?>? secrets,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A `template` block as defined below.
-  final pulumi.Input<JobTemplate> template;
+  required final pulumi.Input<JobTemplate> template,
+
   /// The name of the workload profile to use for the Container App Job.
-  final pulumi.Input<String?>? workloadProfileName;
-
-  /// Creates a new [JobArgs].
-  /// [containerAppEnvironmentId] The ID of the Container App Environment in which to create the Container App Job. Changing this forces a new resource to be created.
-  /// [eventTriggerConfig] A `eventTriggerConfig` block as defined below. Changing this forces a new resource to be created.
-  /// [identity] A `identity` block as defined below.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [manualTriggerConfig] A `manualTriggerConfig` block as defined below. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the Container App Job resource. Changing this forces a new resource to be created.
-  /// [registries] One or more `registry` blocks as defined below.
-  /// [replicaRetryLimit] The maximum number of times a replica is allowed to retry.
-  /// [replicaTimeoutInSeconds] The maximum number of seconds a replica is allowed to run.
-  /// [resourceGroupName] The name of the resource group in which to create the Container App Job. Changing this forces a new resource to be created.
-  /// [scheduleTriggerConfig] A `scheduleTriggerConfig` block as defined below. Changing this forces a new resource to be created.
-  /// [secrets] One or more `secret` blocks as defined below.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [template] A `template` block as defined below.
-  /// [workloadProfileName] The name of the workload profile to use for the Container App Job.
-  const JobArgs({
-    required this.containerAppEnvironmentId,
-    this.eventTriggerConfig,
-    this.identity,
-    this.location,
-    this.manualTriggerConfig,
-    this.name,
-    this.registries,
-    this.replicaRetryLimit,
-    required this.replicaTimeoutInSeconds,
-    required this.resourceGroupName,
-    this.scheduleTriggerConfig,
-    this.secrets,
-    this.tags,
-    required this.template,
-    this.workloadProfileName,
-  });
-
+  final pulumi.Input<String?>? workloadProfileName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerAppEnvironmentId': containerAppEnvironmentId,
-      'eventTriggerConfig': ?pulumi.Input.mapOptionalInputValue<JobEventTriggerConfig, Map<String, dynamic>>(eventTriggerConfig, (value) => value.toMap()),
-      'identity': ?pulumi.Input.mapOptionalInputValue<JobIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'eventTriggerConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            JobEventTriggerConfig,
+            Map<String, dynamic>
+          >(eventTriggerConfig, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            JobIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'location': ?location,
-      'manualTriggerConfig': ?pulumi.Input.mapOptionalInputValue<JobManualTriggerConfig, Map<String, dynamic>>(manualTriggerConfig, (value) => value.toMap()),
+      'manualTriggerConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            JobManualTriggerConfig,
+            Map<String, dynamic>
+          >(manualTriggerConfig, (value) => value.toMap()),
       'name': ?name,
-      'registries': ?pulumi.Input.mapOptionalInputValue<List<JobRegistry>, List<Map<String, dynamic>>>(registries, (value) => pulumi.Input.encodeList<JobRegistry, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'registries':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<JobRegistry>,
+            List<Map<String, dynamic>>
+          >(
+            registries,
+            (value) =>
+                pulumi.Input.encodeList<JobRegistry, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'replicaRetryLimit': ?replicaRetryLimit,
       'replicaTimeoutInSeconds': replicaTimeoutInSeconds,
       'resourceGroupName': resourceGroupName,
-      'scheduleTriggerConfig': ?pulumi.Input.mapOptionalInputValue<JobScheduleTriggerConfig, Map<String, dynamic>>(scheduleTriggerConfig, (value) => value.toMap()),
-      'secrets': ?pulumi.Input.mapOptionalInputValue<List<JobSecret>, List<Map<String, dynamic>>>(secrets, (value) => pulumi.Input.encodeList<JobSecret, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'scheduleTriggerConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            JobScheduleTriggerConfig,
+            Map<String, dynamic>
+          >(scheduleTriggerConfig, (value) => value.toMap()),
+      'secrets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<JobSecret>,
+            List<Map<String, dynamic>>
+          >(
+            secrets,
+            (value) => pulumi.Input.encodeList<JobSecret, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'tags': ?tags,
-      'template': pulumi.Input.mapInputValue<JobTemplate, Map<String, dynamic>>(template, (value) => value.toMap()),
+      'template': pulumi.Input.mapInputValue<JobTemplate, Map<String, dynamic>>(
+        template,
+        (value) => value.toMap(),
+      ),
       'workloadProfileName': ?workloadProfileName,
     };
   }
 
-  factory JobArgs.fromMap(Map<String, dynamic> map) {
-    return JobArgs(
-      containerAppEnvironmentId: pulumi.Input.fromValue(map['containerAppEnvironmentId'] as String),
-      eventTriggerConfig: (() { final guardedValue = map['eventTriggerConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(JobEventTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(JobIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      manualTriggerConfig: (() { final guardedValue = map['manualTriggerConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(JobManualTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registries: (() { final guardedValue = map['registries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<JobRegistry>(guardedValue, (value) => JobRegistry.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      replicaRetryLimit: (() { final guardedValue = map['replicaRetryLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      replicaTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['replicaTimeoutInSeconds'])),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scheduleTriggerConfig: (() { final guardedValue = map['scheduleTriggerConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(JobScheduleTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      secrets: (() { final guardedValue = map['secrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<JobSecret>(guardedValue, (value) => JobSecret.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      template: pulumi.Input.fromValue(JobTemplate.fromMap((map['template']! as Map).cast<String, dynamic>())),
-      workloadProfileName: (() { final guardedValue = map['workloadProfileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerAppEnvironmentId: pulumi.decodeInput(
+        map['containerAppEnvironmentId'],
+        pulumi.decodeString,
+      ),
+      eventTriggerConfig: pulumi.decodeOptionalObjectInput(
+        map['eventTriggerConfig'],
+        JobEventTriggerConfig.fromMap,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        JobIdentity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      manualTriggerConfig: pulumi.decodeOptionalObjectInput(
+        map['manualTriggerConfig'],
+        JobManualTriggerConfig.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      registries: pulumi.decodeOptionalInput(
+        map['registries'],
+        (value) => pulumi.decodeObjectList(value, JobRegistry.fromMap),
+      ),
+      replicaRetryLimit: pulumi.decodeOptionalInput(
+        map['replicaRetryLimit'],
+        pulumi.decodeInt,
+      ),
+      replicaTimeoutInSeconds: pulumi.decodeInput(
+        map['replicaTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scheduleTriggerConfig: pulumi.decodeOptionalObjectInput(
+        map['scheduleTriggerConfig'],
+        JobScheduleTriggerConfig.fromMap,
+      ),
+      secrets: pulumi.decodeOptionalInput(
+        map['secrets'],
+        (value) => pulumi.decodeObjectList(value, JobSecret.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      template: pulumi.decodeObjectInput(map['template'], JobTemplate.fromMap),
+      workloadProfileName: pulumi.decodeOptionalInput(
+        map['workloadProfileName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

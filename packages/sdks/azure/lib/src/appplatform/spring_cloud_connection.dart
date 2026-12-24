@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_connection_args.dart';
 import 'spring_cloud_connection_authentication.dart';
 import 'spring_cloud_connection_secret_store.dart';
@@ -612,11 +613,14 @@ class SpringCloudConnection extends pulumi.CustomResource {
   /// The authentication info. An `authentication` block as defined below.
   late final pulumi.Output<SpringCloudConnectionAuthentication> authentication;
   late final pulumi.Output<String?> clientType;
+
   /// The name of the service connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
   late final pulumi.Output<SpringCloudConnectionSecretStore?> secretStore;
+
   /// The ID of the data source spring cloud. Changing this forces a new resource to be created.
   late final pulumi.Output<String> springCloudId;
+
   /// The ID of the target resource. Changing this forces a new resource to be created. Possible target resources are `Postgres`, `PostgresFlexible`, `Mysql`, `Sql`, `Redis`, `RedisEnterprise`, `CosmosCassandra`, `CosmosGremlin`, `CosmosMongo`, `CosmosSql`, `CosmosTable`, `StorageBlob`, `StorageQueue`, `StorageFile`, `StorageTable`, `AppConfig`, `EventHub`, `ServiceBus`, `SignalR`, `WebPubSub`, `ConfluentKafka`. The integration guide can be found [here](https://learn.microsoft.com/en-us/azure/service-connector/how-to-integrate-postgres).
   late final pulumi.Output<String> targetResourceId;
   late final pulumi.Output<String?> vnetSolution;
@@ -630,15 +634,27 @@ class SpringCloudConnection extends pulumi.CustomResource {
     SpringCloudConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudConnection:SpringCloudConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    authentication = registerOutput<SpringCloudConnectionAuthentication>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appplatform/springCloudConnection:SpringCloudConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    authentication = registerOutput<SpringCloudConnectionAuthentication>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionAuthentication.fromMap,
+      ),
+    );
     clientType = registerOutput<String?>('clientType');
     this.name = registerOutput<String>('name');
-    secretStore = registerOutput<SpringCloudConnectionSecretStore?>('secretStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionSecretStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secretStore = registerOutput<SpringCloudConnectionSecretStore?>(
+      'secretStore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionSecretStore.fromMap,
+      ),
+    );
     springCloudId = registerOutput<String>('springCloudId');
     targetResourceId = registerOutput<String>('targetResourceId');
     vnetSolution = registerOutput<String?>('vnetSolution');
@@ -663,15 +679,27 @@ class SpringCloudConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudConnection:SpringCloudConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authentication = registerOutput<SpringCloudConnectionAuthentication>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appplatform/springCloudConnection:SpringCloudConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authentication = registerOutput<SpringCloudConnectionAuthentication>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionAuthentication.fromMap,
+      ),
+    );
     clientType = registerOutput<String?>('clientType');
     this.name = registerOutput<String>('name');
-    secretStore = registerOutput<SpringCloudConnectionSecretStore?>('secretStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionSecretStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secretStore = registerOutput<SpringCloudConnectionSecretStore?>(
+      'secretStore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionSecretStore.fromMap,
+      ),
+    );
     springCloudId = registerOutput<String>('springCloudId');
     targetResourceId = registerOutput<String>('targetResourceId');
     vnetSolution = registerOutput<String?>('vnetSolution');
@@ -686,10 +714,22 @@ class SpringCloudConnection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authentication = registerOutput<SpringCloudConnectionAuthentication>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authentication = registerOutput<SpringCloudConnectionAuthentication>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionAuthentication.fromMap,
+      ),
+    );
     clientType = registerOutput<String?>('clientType');
-    this.name = registerOutput<String>('name');
-    secretStore = registerOutput<SpringCloudConnectionSecretStore?>('secretStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudConnectionSecretStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    secretStore = registerOutput<SpringCloudConnectionSecretStore?>(
+      'secretStore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpringCloudConnectionSecretStore.fromMap,
+      ),
+    );
     springCloudId = registerOutput<String>('springCloudId');
     targetResourceId = registerOutput<String>('targetResourceId');
     vnetSolution = registerOutput<String?>('vnetSolution');

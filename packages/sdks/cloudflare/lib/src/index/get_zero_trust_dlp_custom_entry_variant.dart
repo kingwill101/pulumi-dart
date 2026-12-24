@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDlpCustomEntryVariant {
+class const GetZeroTrustDlpCustomEntryVariant({
   /// For `type: PromptTopic`: A customer-facing explanation of what this predefined AI prompt topic represents.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Available values: "Intent", "Content".
-  final pulumi.Input<String> topicType;
+  required final pulumi.Input<String> topicType,
+
   /// Available values: "PromptTopic", "General".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetZeroTrustDlpCustomEntryVariant].
-  /// [description] For `type: PromptTopic`: A customer-facing explanation of what this predefined AI prompt topic represents.
-  /// [topicType] Available values: "Intent", "Content".
-  /// [type] Available values: "PromptTopic", "General".
-  const GetZeroTrustDlpCustomEntryVariant({
-    required this.description,
-    required this.topicType,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -28,11 +20,11 @@ class GetZeroTrustDlpCustomEntryVariant {
     };
   }
 
-  factory GetZeroTrustDlpCustomEntryVariant.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpCustomEntryVariant(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      topicType: pulumi.Input.fromValue(map['topicType'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      topicType: pulumi.decodeInput(map['topicType'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

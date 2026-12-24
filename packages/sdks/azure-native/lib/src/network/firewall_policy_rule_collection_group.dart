@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_rule_collection_group_args.dart';
 
 /// Rule Collection Group resource.
@@ -1573,18 +1574,25 @@ import 'firewall_policy_rule_collection_group_args.dart';
 class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// Priority of the Firewall Policy Rule Collection Group resource.
   late final pulumi.Output<int?> priority;
+
   /// The provisioning state of the firewall policy rule collection group resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Group of Firewall Policy rule collections.
   late final pulumi.Output<List<dynamic>?> ruleCollections;
+
   /// A read-only string that represents the size of the FirewallPolicyRuleCollectionGroupProperties in MB. (ex 1.2MB)
   late final pulumi.Output<String> size;
+
   /// Rule Group type.
   late final pulumi.Output<String> type;
 
@@ -1597,17 +1605,23 @@ class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
     FirewallPolicyRuleCollectionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:FirewallPolicyRuleCollectionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:FirewallPolicyRuleCollectionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String?>('name');
     priority = registerOutput<int?>('priority');
     provisioningState = registerOutput<String>('provisioningState');
-    ruleCollections = registerOutput<List<dynamic>?>('ruleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    ruleCollections = registerOutput<List<dynamic>?>(
+      'ruleCollections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     size = registerOutput<String>('size');
     type = registerOutput<String>('type');
   }
@@ -1623,10 +1637,16 @@ class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     priority = registerOutput<int?>('priority');
     provisioningState = registerOutput<String>('provisioningState');
-    ruleCollections = registerOutput<List<dynamic>?>('ruleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    ruleCollections = registerOutput<List<dynamic>?>(
+      'ruleCollections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     size = registerOutput<String>('size');
     type = registerOutput<String>('type');
   }

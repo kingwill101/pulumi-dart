@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The issue properties
-class IssueProperties {
+class const IssueProperties({
   /// The issue impact time (in UTC)
-  final pulumi.Input<String> impactTime;
+  required final pulumi.Input<String> impactTime,
+
   /// The issue severity
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// The issue status
-  final pulumi.Input<dynamic> status;
+  required final pulumi.Input<dynamic> status,
+
   /// The issue title
-  final pulumi.Input<String> title;
-
-  /// Creates a new [IssueProperties].
-  /// [impactTime] The issue impact time (in UTC)
-  /// [severity] The issue severity
-  /// [status] The issue status
-  /// [title] The issue title
-  const IssueProperties({
-    required this.impactTime,
-    required this.severity,
-    required this.status,
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'impactTime': impactTime,
@@ -34,12 +25,12 @@ class IssueProperties {
     };
   }
 
-  factory IssueProperties.fromMap(Map<String, dynamic> map) {
-    return IssueProperties(
-      impactTime: pulumi.Input.fromValue(map['impactTime'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      status: pulumi.Input.fromValue(map['status']),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      impactTime: pulumi.decodeInput(map['impactTime'], pulumi.decodeString),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], (value) => value),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

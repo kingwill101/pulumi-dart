@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'option_group_args.dart';
 import 'option_group_option.dart';
 import 'option_group_state.dart';
@@ -296,24 +297,34 @@ import 'option_group_state.dart';
 class OptionGroup extends pulumi.CustomResource {
   /// ARN of the DB option group.
   late final pulumi.Output<String> arn;
+
   /// Name of the engine that this option group should be associated with.
   late final pulumi.Output<String> engineName;
+
   /// Major version of the engine that this option group should be associated with.
   late final pulumi.Output<String> majorEngineVersion;
+
   /// Name of the option group. If omitted, the provider will assign a random, unique name. Must be lowercase, to match as it is stored in AWS.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`. Must be lowercase, to match as it is stored in AWS.
   late final pulumi.Output<String> namePrefix;
+
   /// Description of the option group. Defaults to "Managed by Pulumi".
   late final pulumi.Output<String> optionGroupDescription;
+
   /// Options to apply. See `option` Block below for more details.
   late final pulumi.Output<List<OptionGroupOption>?> options;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Set to true if you do not wish the option group to be deleted at destroy time, and instead just remove the option group from the Pulumi state.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -326,22 +337,40 @@ class OptionGroup extends pulumi.CustomResource {
     OptionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/optionGroup:OptionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/optionGroup:OptionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     engineName = registerOutput<String>('engineName');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     optionGroupDescription = registerOutput<String>('optionGroupDescription');
-    this.options = registerOutput<List<OptionGroupOption>?>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptionGroupOption>(guardedValue, (value) => OptionGroupOption.fromMap((value as Map).cast<String, dynamic>())); });
+    this.options = registerOutput<List<OptionGroupOption>?>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptionGroupOption.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [OptionGroup] resource's state with the given [name] and [id].
@@ -363,22 +392,40 @@ class OptionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/optionGroup:OptionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/optionGroup:OptionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     engineName = registerOutput<String>('engineName');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     optionGroupDescription = registerOutput<String>('optionGroupDescription');
-    this.options = registerOutput<List<OptionGroupOption>?>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptionGroupOption>(guardedValue, (value) => OptionGroupOption.fromMap((value as Map).cast<String, dynamic>())); });
+    this.options = registerOutput<List<OptionGroupOption>?>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptionGroupOption.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OptionGroup] resource.
@@ -393,13 +440,31 @@ class OptionGroup extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     engineName = registerOutput<String>('engineName');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     optionGroupDescription = registerOutput<String>('optionGroupDescription');
-    this.options = registerOutput<List<OptionGroupOption>?>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptionGroupOption>(guardedValue, (value) => OptionGroupOption.fromMap((value as Map).cast<String, dynamic>())); });
+    options = registerOutput<List<OptionGroupOption>?>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptionGroupOption.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

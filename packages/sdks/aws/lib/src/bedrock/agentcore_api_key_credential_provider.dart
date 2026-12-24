@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_api_key_credential_provider_api_key_secret_arn.dart';
 import 'agentcore_api_key_credential_provider_api_key_secret_config.dart';
 import 'agentcore_api_key_credential_provider_args.dart';
@@ -409,27 +410,41 @@ import 'agentcore_api_key_credential_provider_state.dart';
 class AgentcoreApiKeyCredentialProvider extends pulumi.CustomResource {
   /// API key value. Exactly one of `apiKey`, `apiKeySecretConfig`, or `apiKeyWo` must be set. This value is stored in plain text in the Terraform state; use `apiKeyWo` to avoid this.
   late final pulumi.Output<String?> apiKey;
+
   /// ARN of the AWS Secrets Manager secret containing the API key.
-  late final pulumi.Output<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>> apiKeySecretArns;
+  late final pulumi.Output<
+    List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>
+  >
+  apiKeySecretArns;
+
   /// Reference to a customer-managed AWS Secrets Manager secret that stores the API key. Requires `apiKeySecretSource = "EXTERNAL"`. See below.
-  late final pulumi.Output<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?> apiKeySecretConfig;
+  late final pulumi.Output<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>
+  apiKeySecretConfig;
+
   /// Source of the secret backing the credential provider. Valid values are `MANAGED` (AgentCore creates and manages the secret from the supplied `apiKey`) and `EXTERNAL` (the provider references a customer-managed AWS Secrets Manager secret via `apiKeySecretConfig`). Changing between `MANAGED` and `EXTERNAL` forces replacement of the resource.
   late final pulumi.Output<String> apiKeySecretSource;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Write-only API key value. Conflicts with `apiKey` and `apiKeySecretConfig`. If set, requires `apiKeyWoVersion` to be set.
   late final pulumi.Output<String?> apiKeyWo;
+
   /// Version used together with the write-only API key. Required when `apiKeyWo` is set. Changing this value triggers an update to `apiKeyWo`.
   late final pulumi.Output<int?> apiKeyWoVersion;
+
   /// ARN of the API Key credential provider.
   late final pulumi.Output<String> credentialProviderArn;
+
   /// Name of the API Key credential provider. Forces replacement when changed.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -442,23 +457,52 @@ class AgentcoreApiKeyCredentialProvider extends pulumi.CustomResource {
     AgentcoreApiKeyCredentialProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreApiKeyCredentialProvider:AgentcoreApiKeyCredentialProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo'],
-        ) {
+         'aws:bedrock/agentcoreApiKeyCredentialProvider:AgentcoreApiKeyCredentialProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['apiKey', 'apiKeyWo'],
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
-    apiKeySecretArns = registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>('apiKeySecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreApiKeyCredentialProviderApiKeySecretArn>(guardedValue, (value) => AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap((value as Map).cast<String, dynamic>())); });
-    apiKeySecretConfig = registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>('apiKeySecretConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiKeySecretArns =
+        registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>(
+          'apiKeySecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap,
+            ),
+          ),
+        );
+    apiKeySecretConfig =
+        registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>(
+          'apiKeySecretConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap,
+          ),
+        );
     apiKeySecretSource = registerOutput<String>('apiKeySecretSource');
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreApiKeyCredentialProvider] resource's state with the given [name] and [id].
@@ -480,22 +524,51 @@ class AgentcoreApiKeyCredentialProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreApiKeyCredentialProvider:AgentcoreApiKeyCredentialProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcoreApiKeyCredentialProvider:AgentcoreApiKeyCredentialProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
-    apiKeySecretArns = registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>('apiKeySecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreApiKeyCredentialProviderApiKeySecretArn>(guardedValue, (value) => AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap((value as Map).cast<String, dynamic>())); });
-    apiKeySecretConfig = registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>('apiKeySecretConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiKeySecretArns =
+        registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>(
+          'apiKeySecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap,
+            ),
+          ),
+        );
+    apiKeySecretConfig =
+        registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>(
+          'apiKeySecretConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap,
+          ),
+        );
     apiKeySecretSource = registerOutput<String>('apiKeySecretSource');
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreApiKeyCredentialProvider] resource.
@@ -505,19 +578,48 @@ class AgentcoreApiKeyCredentialProvider extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo'],
+        additionalSecretOutputs: const ['apiKey', 'apiKeyWo'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
-    apiKeySecretArns = registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>('apiKeySecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreApiKeyCredentialProviderApiKeySecretArn>(guardedValue, (value) => AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap((value as Map).cast<String, dynamic>())); });
-    apiKeySecretConfig = registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>('apiKeySecretConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiKeySecretArns =
+        registerOutput<List<AgentcoreApiKeyCredentialProviderApiKeySecretArn>>(
+          'apiKeySecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreApiKeyCredentialProviderApiKeySecretArn.fromMap,
+            ),
+          ),
+        );
+    apiKeySecretConfig =
+        registerOutput<AgentcoreApiKeyCredentialProviderApiKeySecretConfig?>(
+          'apiKeySecretConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap,
+          ),
+        );
     apiKeySecretSource = registerOutput<String>('apiKeySecretSource');
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

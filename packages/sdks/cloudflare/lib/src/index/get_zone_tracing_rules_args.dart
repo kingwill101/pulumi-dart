@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZoneTracingRules.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zone_tracing_rules_get_zone_tracing_rules_args_doc}
-class GetZoneTracingRulesArgs {
+class const GetZoneTracingRulesArgs({
   /// Specify the zone ID.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetZoneTracingRulesArgs].
-  /// [zoneId] Specify the zone ID.
-  const GetZoneTracingRulesArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetZoneTracingRulesArgs.fromMap(Map<String, dynamic> map) {
-    return GetZoneTracingRulesArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

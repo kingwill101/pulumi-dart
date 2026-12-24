@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specify the Datadog organization name. In the case of linking to existing organizations, Id, ApiKey, and Applicationkey is required as well.
-class DatadogOrganizationProperties {
+class const DatadogOrganizationProperties({
   /// Api key associated to the Datadog organization.
-  final pulumi.Input<String?>? apiKey;
+  final pulumi.Input<String?>? apiKey,
+
   /// Application key associated to the Datadog organization.
-  final pulumi.Input<String?>? applicationKey;
+  final pulumi.Input<String?>? applicationKey,
+
   /// The configuration which describes the state of cloud security posture management. This collects configuration information for all resources in a subscription and track conformance to industry benchmarks.
-  final pulumi.Input<bool?>? cspm;
+  final pulumi.Input<bool?>? cspm,
+
   /// The Id of the Enterprise App used for Single sign on.
-  final pulumi.Input<String?>? enterpriseAppId;
+  final pulumi.Input<String?>? enterpriseAppId,
+
   /// Id of the Datadog organization.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The auth code used to linking to an existing Datadog organization.
-  final pulumi.Input<String?>? linkingAuthCode;
+  final pulumi.Input<String?>? linkingAuthCode,
+
   /// The client_id from an existing in exchange for an auth token to link organization.
-  final pulumi.Input<String?>? linkingClientId;
+  final pulumi.Input<String?>? linkingClientId,
+
   /// Name of the Datadog organization.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The redirect URI for linking.
-  final pulumi.Input<String?>? redirectUri;
-
-  /// Creates a new [DatadogOrganizationProperties].
-  /// [apiKey] Api key associated to the Datadog organization.
-  /// [applicationKey] Application key associated to the Datadog organization.
-  /// [cspm] The configuration which describes the state of cloud security posture management. This collects configuration information for all resources in a subscription and track conformance to industry benchmarks.
-  /// [enterpriseAppId] The Id of the Enterprise App used for Single sign on.
-  /// [id] Id of the Datadog organization.
-  /// [linkingAuthCode] The auth code used to linking to an existing Datadog organization.
-  /// [linkingClientId] The client_id from an existing in exchange for an auth token to link organization.
-  /// [name] Name of the Datadog organization.
-  /// [redirectUri] The redirect URI for linking.
-  const DatadogOrganizationProperties({
-    this.apiKey,
-    this.applicationKey,
-    this.cspm,
-    this.enterpriseAppId,
-    this.id,
-    this.linkingAuthCode,
-    this.linkingClientId,
-    this.name,
-    this.redirectUri,
-  });
-
+  final pulumi.Input<String?>? redirectUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiKey': ?apiKey,
@@ -59,17 +45,32 @@ class DatadogOrganizationProperties {
     };
   }
 
-  factory DatadogOrganizationProperties.fromMap(Map<String, dynamic> map) {
-    return DatadogOrganizationProperties(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationKey: (() { final guardedValue = map['applicationKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cspm: (() { final guardedValue = map['cspm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enterpriseAppId: (() { final guardedValue = map['enterpriseAppId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkingAuthCode: (() { final guardedValue = map['linkingAuthCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkingClientId: (() { final guardedValue = map['linkingClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redirectUri: (() { final guardedValue = map['redirectUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
+      applicationKey: pulumi.decodeOptionalInput(
+        map['applicationKey'],
+        pulumi.decodeString,
+      ),
+      cspm: pulumi.decodeOptionalInput(map['cspm'], pulumi.decodeBool),
+      enterpriseAppId: pulumi.decodeOptionalInput(
+        map['enterpriseAppId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      linkingAuthCode: pulumi.decodeOptionalInput(
+        map['linkingAuthCode'],
+        pulumi.decodeString,
+      ),
+      linkingClientId: pulumi.decodeOptionalInput(
+        map['linkingClientId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      redirectUri: pulumi.decodeOptionalInput(
+        map['redirectUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceNetworkOutboundRuleFqdn resources.
-class WorkspaceNetworkOutboundRuleFqdnState {
+class const WorkspaceNetworkOutboundRuleFqdnState({
   /// Specifies the fully qualified domain name to allow for outbound traffic.
-  final pulumi.Input<String?>? destinationFqdn;
+  final pulumi.Input<String?>? destinationFqdn,
+
   /// Specifies the name of the Machine Learning Workspace FQDN Network Outbound Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the Machine Learning Workspace. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [WorkspaceNetworkOutboundRuleFqdnState].
-  /// [destinationFqdn] Specifies the fully qualified domain name to allow for outbound traffic.
-  /// [name] Specifies the name of the Machine Learning Workspace FQDN Network Outbound Rule. Changing this forces a new resource to be created.
-  /// [workspaceId] Specifies the ID of the Machine Learning Workspace. Changing this forces a new resource to be created.
-  const WorkspaceNetworkOutboundRuleFqdnState({
-    this.destinationFqdn,
-    this.name,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationFqdn': ?destinationFqdn,
@@ -29,11 +21,17 @@ class WorkspaceNetworkOutboundRuleFqdnState {
     };
   }
 
-  factory WorkspaceNetworkOutboundRuleFqdnState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceNetworkOutboundRuleFqdnState(
-      destinationFqdn: (() { final guardedValue = map['destinationFqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationFqdn: pulumi.decodeOptionalInput(
+        map['destinationFqdn'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

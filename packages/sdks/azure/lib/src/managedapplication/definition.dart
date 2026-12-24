@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'definition_args.dart';
 import 'definition_authorization.dart';
 import 'definition_state.dart';
@@ -264,26 +265,37 @@ import 'definition_state.dart';
 class Definition extends pulumi.CustomResource {
   /// One or more `authorization` block defined below.
   late final pulumi.Output<List<DefinitionAuthorization>?> authorizations;
+
   /// Specifies the `createUiDefinition` JSON for the backing template with `Microsoft.Solutions/applications` resource.
   late final pulumi.Output<String?> createUiDefinition;
+
   /// Specifies the managed application definition description.
   late final pulumi.Output<String?> description;
+
   /// Specifies the managed application definition display name.
   late final pulumi.Output<String> displayName;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the managed application lock level. Valid values include `CanNotDelete`, `None`, `ReadOnly`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> lockLevel;
+
   /// Specifies the inline main template JSON which has resources to be provisioned.
   late final pulumi.Output<String?> mainTemplate;
+
   /// Specifies the name of the Managed Application Definition. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Is the package enabled? Defaults to `true`.
   late final pulumi.Output<bool?> packageEnabled;
+
   /// Specifies the managed application definition package file Uri.
   late final pulumi.Output<String?> packageFileUri;
+
   /// The name of the Resource Group where the Managed Application Definition should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   ///
   /// &gt; **Note:** If either `createUiDefinition` or `mainTemplate` is set they both must be set.
@@ -298,12 +310,19 @@ class Definition extends pulumi.CustomResource {
     DefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedapplication/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>?>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:managedapplication/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    authorizations = registerOutput<List<DefinitionAuthorization>?>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     createUiDefinition = registerOutput<String?>('createUiDefinition');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -314,7 +333,13 @@ class Definition extends pulumi.CustomResource {
     packageEnabled = registerOutput<bool?>('packageEnabled');
     packageFileUri = registerOutput<String?>('packageFileUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Definition] resource's state with the given [name] and [id].
@@ -336,12 +361,19 @@ class Definition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedapplication/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>?>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:managedapplication/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authorizations = registerOutput<List<DefinitionAuthorization>?>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     createUiDefinition = registerOutput<String?>('createUiDefinition');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -352,7 +384,13 @@ class Definition extends pulumi.CustomResource {
     packageEnabled = registerOutput<bool?>('packageEnabled');
     packageFileUri = registerOutput<String?>('packageFileUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Definition] resource.
@@ -364,17 +402,30 @@ class Definition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>?>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    authorizations = registerOutput<List<DefinitionAuthorization>?>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     createUiDefinition = registerOutput<String?>('createUiDefinition');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
     lockLevel = registerOutput<String>('lockLevel');
     mainTemplate = registerOutput<String?>('mainTemplate');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packageEnabled = registerOutput<bool?>('packageEnabled');
     packageFileUri = registerOutput<String?>('packageFileUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

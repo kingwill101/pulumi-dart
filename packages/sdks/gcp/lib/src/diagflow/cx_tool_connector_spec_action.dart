@@ -1,48 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_tool_connector_spec_action_entity_operation.dart';
 
-class CxToolConnectorSpecAction {
+class const CxToolConnectorSpecAction({
   /// ID of a Connection action for the tool to use. This field is part of a required union field `actionSpec`.
-  final pulumi.Input<String?>? connectionActionId;
+  final pulumi.Input<String?>? connectionActionId,
+
   /// Entity operation configuration for the tool to use. This field is part of a required union field `actionSpec`.
   /// Structure is documented below.
-  final pulumi.Input<CxToolConnectorSpecActionEntityOperation?>? entityOperation;
+  final pulumi.Input<CxToolConnectorSpecActionEntityOperation?>?
+  entityOperation,
+
   /// Entity fields to use as inputs for the operation.
   /// If no fields are specified, all fields of the Entity will be used.
-  final pulumi.Input<List<String>?>? inputFields;
+  final pulumi.Input<List<String>?>? inputFields,
+
   /// Entity fields to return from the operation.
   /// If no fields are specified, all fields of the Entity will be returned.
-  final pulumi.Input<List<String>?>? outputFields;
-
-  /// Creates a new [CxToolConnectorSpecAction].
-  /// [connectionActionId] ID of a Connection action for the tool to use. This field is part of a required union field `actionSpec`.
-  /// [entityOperation] Entity operation configuration for the tool to use. This field is part of a required union field `actionSpec`.
-  /// [inputFields] Entity fields to use as inputs for the operation.
-  /// [outputFields] Entity fields to return from the operation.
-  const CxToolConnectorSpecAction({
-    this.connectionActionId,
-    this.entityOperation,
-    this.inputFields,
-    this.outputFields,
-  });
-
+  final pulumi.Input<List<String>?>? outputFields,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionActionId': ?connectionActionId,
-      'entityOperation': ?pulumi.Input.mapOptionalInputValue<CxToolConnectorSpecActionEntityOperation, Map<String, dynamic>>(entityOperation, (value) => value.toMap()),
+      'entityOperation':
+          ?pulumi.Input.mapOptionalInputValue<
+            CxToolConnectorSpecActionEntityOperation,
+            Map<String, dynamic>
+          >(entityOperation, (value) => value.toMap()),
       'inputFields': ?inputFields,
       'outputFields': ?outputFields,
     };
   }
 
-  factory CxToolConnectorSpecAction.fromMap(Map<String, dynamic> map) {
-    return CxToolConnectorSpecAction(
-      connectionActionId: (() { final guardedValue = map['connectionActionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityOperation: (() { final guardedValue = map['entityOperation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CxToolConnectorSpecActionEntityOperation.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      inputFields: (() { final guardedValue = map['inputFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      outputFields: (() { final guardedValue = map['outputFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionActionId: pulumi.decodeOptionalInput(
+        map['connectionActionId'],
+        pulumi.decodeString,
+      ),
+      entityOperation: pulumi.decodeOptionalObjectInput(
+        map['entityOperation'],
+        CxToolConnectorSpecActionEntityOperation.fromMap,
+      ),
+      inputFields: pulumi.decodeOptionalInput(
+        map['inputFields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      outputFields: pulumi.decodeOptionalInput(
+        map['outputFields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

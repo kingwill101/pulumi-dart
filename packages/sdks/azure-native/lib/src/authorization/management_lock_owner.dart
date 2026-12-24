@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Lock owner properties.
-class ManagementLockOwner {
+class const ManagementLockOwner({
   /// The application ID of the lock owner.
-  final pulumi.Input<String?>? applicationId;
-
-  /// Creates a new [ManagementLockOwner].
-  /// [applicationId] The application ID of the lock owner.
-  const ManagementLockOwner({
-    this.applicationId,
-  });
-
+  final pulumi.Input<String?>? applicationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'applicationId': ?applicationId,
-    };
+    return <String, dynamic>{'applicationId': ?applicationId};
   }
 
-  factory ManagementLockOwner.fromMap(Map<String, dynamic> map) {
-    return ManagementLockOwner(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

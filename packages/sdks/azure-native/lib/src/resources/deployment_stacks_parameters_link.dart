@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Entity representing the reference to the deployment parameters.
-class DeploymentStacksParametersLink {
+class const DeploymentStacksParametersLink({
   /// If included, must match the ContentVersion in the template.
-  final pulumi.Input<String?>? contentVersion;
+  final pulumi.Input<String?>? contentVersion,
+
   /// The URI of the parameters file.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [DeploymentStacksParametersLink].
-  /// [contentVersion] If included, must match the ContentVersion in the template.
-  /// [uri] The URI of the parameters file.
-  const DeploymentStacksParametersLink({
-    this.contentVersion,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'contentVersion': ?contentVersion,
-      'uri': uri,
-    };
+    return <String, dynamic>{'contentVersion': ?contentVersion, 'uri': uri};
   }
 
-  factory DeploymentStacksParametersLink.fromMap(Map<String, dynamic> map) {
-    return DeploymentStacksParametersLink(
-      contentVersion: (() { final guardedValue = map['contentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentVersion: pulumi.decodeOptionalInput(
+        map['contentVersion'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

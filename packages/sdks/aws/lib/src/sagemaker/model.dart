@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'model_args.dart';
 import 'model_container.dart';
 import 'model_inference_execution_config.dart';
@@ -956,24 +957,35 @@ import 'model_vpc_config.dart';
 class Model extends pulumi.CustomResource {
   /// ARN assigned by AWS to this model.
   late final pulumi.Output<String> arn;
+
   /// Specifies containers in the inference pipeline. If not specified, the `primaryContainer` argument is required. Fields are documented below.
   late final pulumi.Output<List<ModelContainer>?> containers;
+
   /// Isolates the model container. No inbound or outbound network calls can be made to or from the model container.
   late final pulumi.Output<bool?> enableNetworkIsolation;
+
   /// A role that SageMaker AI can assume to access model artifacts and docker images for deployment.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Specifies details of how containers in a multi-container endpoint are called. See Inference Execution Config.
-  late final pulumi.Output<ModelInferenceExecutionConfig> inferenceExecutionConfig;
+  late final pulumi.Output<ModelInferenceExecutionConfig>
+  inferenceExecutionConfig;
+
   /// Name of the model (must be unique). If omitted, the provider will assign a random, unique name.
   late final pulumi.Output<String> name;
+
   /// Primary docker image containing inference code that is used when the model is deployed for predictions.  If not specified, the `container` argument is required. Fields are documented below.
   late final pulumi.Output<ModelPrimaryContainer?> primaryContainer;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Specifies the VPC that you want your model to connect to. This configuration is used in hosting services and in batch transform. See VPC Config.
   late final pulumi.Output<ModelVpcConfig?> vpcConfig;
 
@@ -981,27 +993,56 @@ class Model extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Model]. {@macro pulumi_sagemaker_model_model_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Model(
-    String name, {
-    ModelArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sagemaker/model:Model',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Model(String name, {ModelArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sagemaker/model:Model',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    containers = registerOutput<List<ModelContainer>?>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ModelContainer>(guardedValue, (value) => ModelContainer.fromMap((value as Map).cast<String, dynamic>())); });
+    containers = registerOutput<List<ModelContainer>?>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ModelContainer.fromMap),
+      ),
+    );
     enableNetworkIsolation = registerOutput<bool?>('enableNetworkIsolation');
     executionRoleArn = registerOutput<String>('executionRoleArn');
-    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>('inferenceExecutionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelInferenceExecutionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>(
+      'inferenceExecutionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModelInferenceExecutionConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    primaryContainer = registerOutput<ModelPrimaryContainer?>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelPrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    primaryContainer = registerOutput<ModelPrimaryContainer?>(
+      'primaryContainer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelPrimaryContainer.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfig = registerOutput<ModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfig = registerOutput<ModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [Model] resource's state with the given [name] and [id].
@@ -1023,22 +1064,54 @@ class Model extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/model:Model',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/model:Model',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    containers = registerOutput<List<ModelContainer>?>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ModelContainer>(guardedValue, (value) => ModelContainer.fromMap((value as Map).cast<String, dynamic>())); });
+    containers = registerOutput<List<ModelContainer>?>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ModelContainer.fromMap),
+      ),
+    );
     enableNetworkIsolation = registerOutput<bool?>('enableNetworkIsolation');
     executionRoleArn = registerOutput<String>('executionRoleArn');
-    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>('inferenceExecutionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelInferenceExecutionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>(
+      'inferenceExecutionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModelInferenceExecutionConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    primaryContainer = registerOutput<ModelPrimaryContainer?>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelPrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    primaryContainer = registerOutput<ModelPrimaryContainer?>(
+      'primaryContainer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelPrimaryContainer.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfig = registerOutput<ModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfig = registerOutput<ModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Model] resource.
@@ -1051,15 +1124,47 @@ class Model extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    containers = registerOutput<List<ModelContainer>?>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ModelContainer>(guardedValue, (value) => ModelContainer.fromMap((value as Map).cast<String, dynamic>())); });
+    containers = registerOutput<List<ModelContainer>?>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ModelContainer.fromMap),
+      ),
+    );
     enableNetworkIsolation = registerOutput<bool?>('enableNetworkIsolation');
     executionRoleArn = registerOutput<String>('executionRoleArn');
-    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>('inferenceExecutionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelInferenceExecutionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    primaryContainer = registerOutput<ModelPrimaryContainer?>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelPrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceExecutionConfig = registerOutput<ModelInferenceExecutionConfig>(
+      'inferenceExecutionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModelInferenceExecutionConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    primaryContainer = registerOutput<ModelPrimaryContainer?>(
+      'primaryContainer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelPrimaryContainer.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfig = registerOutput<ModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfig = registerOutput<ModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelVpcConfig.fromMap),
+    );
   }
 }

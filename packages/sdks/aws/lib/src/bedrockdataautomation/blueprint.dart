@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'blueprint_args.dart';
 import 'blueprint_encryption_configuration.dart';
 import 'blueprint_state.dart';
@@ -282,24 +283,35 @@ import 'blueprint_state.dart';
 class Blueprint extends pulumi.CustomResource {
   /// ARN of the blueprint.
   late final pulumi.Output<String> arn;
+
   /// Stage of the blueprint.
   late final pulumi.Output<String> blueprintStage;
+
   /// Time the blueprint was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Encryption settings for the blueprint. See `encryptionConfiguration` below.
-  late final pulumi.Output<BlueprintEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<BlueprintEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Time the blueprint was last modified, in RFC3339 format.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Name of the blueprint. Changing this value forces a new resource.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// JSON schema of the blueprint, defining the fields to extract.
   late final pulumi.Output<String> schema;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Modality of the blueprint. Valid values: `DOCUMENT`, `IMAGE`, `AUDIO`, `VIDEO`. Changing this value forces a new resource.
   ///
   /// The following arguments are optional:
@@ -314,21 +326,39 @@ class Blueprint extends pulumi.CustomResource {
     BlueprintArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/blueprint:Blueprint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrockdataautomation/blueprint:Blueprint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     blueprintStage = registerOutput<String>('blueprintStage');
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BlueprintEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BlueprintEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     schema = registerOutput<String>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -351,21 +381,39 @@ class Blueprint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/blueprint:Blueprint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrockdataautomation/blueprint:Blueprint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     blueprintStage = registerOutput<String>('blueprintStage');
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BlueprintEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BlueprintEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     schema = registerOutput<String>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -381,13 +429,31 @@ class Blueprint extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     blueprintStage = registerOutput<String>('blueprintStage');
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BlueprintEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<BlueprintEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BlueprintEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     schema = registerOutput<String>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'migration_config_args.dart';
 import 'system_data_response.dart';
 
@@ -169,22 +170,31 @@ import 'system_data_response.dart';
 class MigrationConfig extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// State in which Standard to Premium Migration is, possible values : Unknown, Reverting, Completing, Initiating, Syncing, Active
   late final pulumi.Output<String> migrationState;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Number of entities pending to be replicated.
   late final pulumi.Output<double> pendingReplicationOperationsCount;
+
   /// Name to access Standard Namespace after migration
   late final pulumi.Output<String> postMigrationName;
+
   /// Provisioning state of Migration ConfigurationProvisioning state of Migration Configuration
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Existing premium Namespace ARM Id name which has no entities, will be used for migration
   late final pulumi.Output<String> targetNamespace;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -197,19 +207,25 @@ class MigrationConfig extends pulumi.CustomResource {
     MigrationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicebus:MigrationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicebus:MigrationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     migrationState = registerOutput<String>('migrationState');
     this.name = registerOutput<String>('name');
-    pendingReplicationOperationsCount = registerOutput<double>('pendingReplicationOperationsCount');
+    pendingReplicationOperationsCount = registerOutput<double>(
+      'pendingReplicationOperationsCount',
+    );
     postMigrationName = registerOutput<String>('postMigrationName');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     targetNamespace = registerOutput<String>('targetNamespace');
     type = registerOutput<String>('type');
   }
@@ -226,11 +242,17 @@ class MigrationConfig extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     migrationState = registerOutput<String>('migrationState');
-    this.name = registerOutput<String>('name');
-    pendingReplicationOperationsCount = registerOutput<double>('pendingReplicationOperationsCount');
+    name = registerOutput<String>('name');
+    pendingReplicationOperationsCount = registerOutput<double>(
+      'pendingReplicationOperationsCount',
+    );
     postMigrationName = registerOutput<String>('postMigrationName');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     targetNamespace = registerOutput<String>('targetNamespace');
     type = registerOutput<String>('type');
   }

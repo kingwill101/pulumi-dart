@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPlaceIndexDataSourceConfiguration {
-  final pulumi.Input<String> intendedUse;
-
-  /// Creates a new [GetPlaceIndexDataSourceConfiguration].
-  /// [intendedUse] Required.
-  const GetPlaceIndexDataSourceConfiguration({
-    required this.intendedUse,
-  });
-
+class const GetPlaceIndexDataSourceConfiguration({
+  required final pulumi.Input<String> intendedUse,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'intendedUse': intendedUse,
-    };
+    return <String, dynamic>{'intendedUse': intendedUse};
   }
 
-  factory GetPlaceIndexDataSourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetPlaceIndexDataSourceConfiguration(
-      intendedUse: pulumi.Input.fromValue(map['intendedUse'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      intendedUse: pulumi.decodeInput(map['intendedUse'], pulumi.decodeString),
     );
   }
 }

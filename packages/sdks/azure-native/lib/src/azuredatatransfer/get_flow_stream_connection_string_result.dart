@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFlowStreamConnectionString.
-class GetFlowStreamConnectionStringResult {
+class const GetFlowStreamConnectionStringResult({
   /// The connection string for the specified streaming flow
-  final String? connectionString;
-
-  /// Creates a new [GetFlowStreamConnectionStringResult].
-  /// [connectionString] The connection string for the specified streaming flow
-  const GetFlowStreamConnectionStringResult({
-    this.connectionString,
-  });
-
+  final String? connectionString,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionString': ?connectionString,
-    };
+    return <String, dynamic>{'connectionString': ?connectionString};
   }
 
-  factory GetFlowStreamConnectionStringResult.fromMap(Map<String, dynamic> map) {
-    return GetFlowStreamConnectionStringResult(
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeOptional(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alarm_mute_rule_args.dart';
 import 'alarm_mute_rule_mute_targets.dart';
 import 'alarm_mute_rule_rule.dart';
@@ -639,30 +640,42 @@ import 'alarm_mute_rule_state.dart';
 class AlarmMuteRule extends pulumi.CustomResource {
   /// ARN of the Alarm Mute Rule.
   late final pulumi.Output<String> arn;
+
   /// Description of the alarm mute rule.
   late final pulumi.Output<String?> description;
+
   /// Date and time in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) when the mute rule expires. Seconds must be set to `00` (e.g., `2026-12-31T23:59:00Z`). Must not be set when using `at()` expressions.
   late final pulumi.Output<String?> expireDate;
+
   /// Timestamp of when the mute rule was last updated.
   late final pulumi.Output<String> lastUpdatedTimestamp;
+
   /// Alarms to mute. See `muteTargets` block below for details.
   late final pulumi.Output<AlarmMuteRuleMuteTargets?> muteTargets;
+
   /// Indicates whether the mute rule is one-time or recurring. Valid values are `ONE_TIME` or `RECURRING`. See [Alarm mute rules](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-mute-rules.html) for details.
   late final pulumi.Output<String> muteType;
+
   /// Name of the alarm mute rule. Changing this forces a new resource.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Rule definition for the mute rule. See `rule` block below for details.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<AlarmMuteRuleRule?> rule;
+
   /// Date and time in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) when the mute rule becomes active. Seconds must be set to `00` (e.g., `2026-01-01T00:00:00Z`). Must not be set when using `at()` expressions.
   late final pulumi.Output<String?> startDate;
+
   /// Current status of the mute rule. Valid values are `SCHEDULED`, `ACTIVE`, or `EXPIRED`.
   late final pulumi.Output<String> status;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -675,24 +688,44 @@ class AlarmMuteRule extends pulumi.CustomResource {
     AlarmMuteRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/alarmMuteRule:AlarmMuteRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/alarmMuteRule:AlarmMuteRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     expireDate = registerOutput<String?>('expireDate');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
-    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>('muteTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleMuteTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>(
+      'muteTargets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleMuteTargets.fromMap),
+    );
     muteType = registerOutput<String>('muteType');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlarmMuteRuleRule?>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlarmMuteRuleRule?>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleRule.fromMap),
+    );
     startDate = registerOutput<String?>('startDate');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AlarmMuteRule] resource's state with the given [name] and [id].
@@ -714,24 +747,44 @@ class AlarmMuteRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/alarmMuteRule:AlarmMuteRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/alarmMuteRule:AlarmMuteRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     expireDate = registerOutput<String?>('expireDate');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
-    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>('muteTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleMuteTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>(
+      'muteTargets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleMuteTargets.fromMap),
+    );
     muteType = registerOutput<String>('muteType');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlarmMuteRuleRule?>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlarmMuteRuleRule?>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleRule.fromMap),
+    );
     startDate = registerOutput<String?>('startDate');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AlarmMuteRule] resource.
@@ -747,14 +800,34 @@ class AlarmMuteRule extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     expireDate = registerOutput<String?>('expireDate');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
-    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>('muteTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleMuteTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    muteTargets = registerOutput<AlarmMuteRuleMuteTargets?>(
+      'muteTargets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleMuteTargets.fromMap),
+    );
     muteType = registerOutput<String>('muteType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlarmMuteRuleRule?>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlarmMuteRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlarmMuteRuleRule?>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlarmMuteRuleRule.fromMap),
+    );
     startDate = registerOutput<String?>('startDate');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

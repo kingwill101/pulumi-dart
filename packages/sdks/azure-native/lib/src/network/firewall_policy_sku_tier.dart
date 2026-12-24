@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tier of Firewall Policy.
-enum FirewallPolicySkuTier implements pulumi.PulumiEnum<String> {
+enum FirewallPolicySkuTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard"),
   valuePremium("Premium"),
   valueBasic("Basic");
 
-  const FirewallPolicySkuTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FirewallPolicySkuTier fromValue(String value) {
-    for (final item in FirewallPolicySkuTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FirewallPolicySkuTier value: $value');
-  }
+  static FirewallPolicySkuTier fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    "Premium" => .valuePremium,
+    "Basic" => .valueBasic,
+    _ => throw ArgumentError('Unknown FirewallPolicySkuTier value: $value'),
+  };
 }

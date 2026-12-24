@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum for all classification models supported by AutoML.
-enum BlockedTransformers implements pulumi.PulumiEnum<String> {
+enum BlockedTransformers(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   textTargetEncoder("TextTargetEncoder"),
   oneHotEncoder("OneHotEncoder"),
   catTargetEncoder("CatTargetEncoder"),
@@ -13,16 +14,17 @@ enum BlockedTransformers implements pulumi.PulumiEnum<String> {
   countVectorizer("CountVectorizer"),
   hashOneHotEncoder("HashOneHotEncoder");
 
-  const BlockedTransformers(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BlockedTransformers fromValue(String value) {
-    for (final item in BlockedTransformers.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BlockedTransformers value: $value');
-  }
+  static BlockedTransformers fromValue(String value) => switch (value) {
+    "TextTargetEncoder" => .textTargetEncoder,
+    "OneHotEncoder" => .oneHotEncoder,
+    "CatTargetEncoder" => .catTargetEncoder,
+    "TfIdf" => .tfIdf,
+    "WoETargetEncoder" => .woETargetEncoder,
+    "LabelEncoder" => .labelEncoder,
+    "WordEmbedding" => .wordEmbedding,
+    "NaiveBayes" => .naiveBayes,
+    "CountVectorizer" => .countVectorizer,
+    "HashOneHotEncoder" => .hashOneHotEncoder,
+    _ => throw ArgumentError('Unknown BlockedTransformers value: $value'),
+  };
 }

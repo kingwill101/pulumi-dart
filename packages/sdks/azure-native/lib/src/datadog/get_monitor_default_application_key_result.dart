@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getMonitorDefaultApplicationKey.
-class GetMonitorDefaultApplicationKeyResult {
+class const GetMonitorDefaultApplicationKeyResult({
   /// The user that created the Application key.
-  final String? createdBy;
+  final String? createdBy,
+
   /// The value of the Application key.
-  final String? key;
+  final String? key,
+
   /// The name of the Application key.
-  final String? name;
-
-  /// Creates a new [GetMonitorDefaultApplicationKeyResult].
-  /// [createdBy] The user that created the Application key.
-  /// [key] The value of the Application key.
-  /// [name] The name of the Application key.
-  const GetMonitorDefaultApplicationKeyResult({
-    this.createdBy,
-    this.key,
-    this.name,
-  });
-
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdBy': ?createdBy,
@@ -28,11 +21,11 @@ class GetMonitorDefaultApplicationKeyResult {
     };
   }
 
-  factory GetMonitorDefaultApplicationKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetMonitorDefaultApplicationKeyResult(
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdBy: pulumi.decodeOptional(map['createdBy'], pulumi.decodeString),
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

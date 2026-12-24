@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cassandra_cluster_args.dart';
 import 'get_cassandra_cluster_result.dart';
 import 'get_cassandra_data_center_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetCassandraClusterResult> getCassandraClusterOutput(
   GetCassandraClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraClusterResult.fromMap);
 }
 
 /// Get the properties of a managed Cassandra data center.
@@ -163,11 +166,13 @@ pulumi.Output<GetCassandraDataCenterResult> getCassandraDataCenterOutput(
   GetCassandraDataCenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraDataCenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraDataCenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraDataCenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraDataCenterResult.fromMap);
 }
 
 /// Gets the Cassandra keyspaces under an existing Azure Cosmos DB database account with the provided name.
@@ -177,7 +182,8 @@ pulumi.Output<GetCassandraDataCenterResult> getCassandraDataCenterOutput(
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_keyspace_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCassandraResourceCassandraKeyspaceResult> getCassandraResourceCassandraKeyspace(
+Future<GetCassandraResourceCassandraKeyspaceResult>
+getCassandraResourceCassandraKeyspace(
   GetCassandraResourceCassandraKeyspaceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -190,15 +196,18 @@ Future<GetCassandraResourceCassandraKeyspaceResult> getCassandraResourceCassandr
   return GetCassandraResourceCassandraKeyspaceResult.fromMap(result);
 }
 
-pulumi.Output<GetCassandraResourceCassandraKeyspaceResult> getCassandraResourceCassandraKeyspaceOutput(
+pulumi.Output<GetCassandraResourceCassandraKeyspaceResult>
+getCassandraResourceCassandraKeyspaceOutput(
   GetCassandraResourceCassandraKeyspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraResourceCassandraKeyspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraResourceCassandraKeyspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraResourceCassandraKeyspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraResourceCassandraKeyspaceResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Assignment with the given Id.
@@ -208,7 +217,8 @@ pulumi.Output<GetCassandraResourceCassandraKeyspaceResult> getCassandraResourceC
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_role_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCassandraResourceCassandraRoleAssignmentResult> getCassandraResourceCassandraRoleAssignment(
+Future<GetCassandraResourceCassandraRoleAssignmentResult>
+getCassandraResourceCassandraRoleAssignment(
   GetCassandraResourceCassandraRoleAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -221,15 +231,18 @@ Future<GetCassandraResourceCassandraRoleAssignmentResult> getCassandraResourceCa
   return GetCassandraResourceCassandraRoleAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetCassandraResourceCassandraRoleAssignmentResult> getCassandraResourceCassandraRoleAssignmentOutput(
+pulumi.Output<GetCassandraResourceCassandraRoleAssignmentResult>
+getCassandraResourceCassandraRoleAssignmentOutput(
   GetCassandraResourceCassandraRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraResourceCassandraRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraResourceCassandraRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraResourceCassandraRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraResourceCassandraRoleAssignmentResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Definition with the given Id.
@@ -239,7 +252,8 @@ pulumi.Output<GetCassandraResourceCassandraRoleAssignmentResult> getCassandraRes
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_role_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCassandraResourceCassandraRoleDefinitionResult> getCassandraResourceCassandraRoleDefinition(
+Future<GetCassandraResourceCassandraRoleDefinitionResult>
+getCassandraResourceCassandraRoleDefinition(
   GetCassandraResourceCassandraRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -252,15 +266,18 @@ Future<GetCassandraResourceCassandraRoleDefinitionResult> getCassandraResourceCa
   return GetCassandraResourceCassandraRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetCassandraResourceCassandraRoleDefinitionResult> getCassandraResourceCassandraRoleDefinitionOutput(
+pulumi.Output<GetCassandraResourceCassandraRoleDefinitionResult>
+getCassandraResourceCassandraRoleDefinitionOutput(
   GetCassandraResourceCassandraRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraResourceCassandraRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraResourceCassandraRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraResourceCassandraRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraResourceCassandraRoleDefinitionResult.fromMap);
 }
 
 /// Gets the Cassandra table under an existing Azure Cosmos DB database account.
@@ -270,7 +287,8 @@ pulumi.Output<GetCassandraResourceCassandraRoleDefinitionResult> getCassandraRes
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_table_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCassandraResourceCassandraTableResult> getCassandraResourceCassandraTable(
+Future<GetCassandraResourceCassandraTableResult>
+getCassandraResourceCassandraTable(
   GetCassandraResourceCassandraTableArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -283,15 +301,18 @@ Future<GetCassandraResourceCassandraTableResult> getCassandraResourceCassandraTa
   return GetCassandraResourceCassandraTableResult.fromMap(result);
 }
 
-pulumi.Output<GetCassandraResourceCassandraTableResult> getCassandraResourceCassandraTableOutput(
+pulumi.Output<GetCassandraResourceCassandraTableResult>
+getCassandraResourceCassandraTableOutput(
   GetCassandraResourceCassandraTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraResourceCassandraTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraResourceCassandraTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraResourceCassandraTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraResourceCassandraTableResult.fromMap);
 }
 
 /// Gets the Cassandra view under an existing Azure Cosmos DB database account.
@@ -301,7 +322,8 @@ pulumi.Output<GetCassandraResourceCassandraTableResult> getCassandraResourceCass
 /// Other available API versions: 2021-07-01-preview, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15-preview, 2022-08-15-preview, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15-preview, 2023-09-15-preview, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15-preview, 2024-09-01-preview, 2025-05-01-preview, 2025-11-01-preview, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_cassandra_resource_cassandra_view_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCassandraResourceCassandraViewResult> getCassandraResourceCassandraView(
+Future<GetCassandraResourceCassandraViewResult>
+getCassandraResourceCassandraView(
   GetCassandraResourceCassandraViewArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -314,15 +336,18 @@ Future<GetCassandraResourceCassandraViewResult> getCassandraResourceCassandraVie
   return GetCassandraResourceCassandraViewResult.fromMap(result);
 }
 
-pulumi.Output<GetCassandraResourceCassandraViewResult> getCassandraResourceCassandraViewOutput(
+pulumi.Output<GetCassandraResourceCassandraViewResult>
+getCassandraResourceCassandraViewOutput(
   GetCassandraResourceCassandraViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getCassandraResourceCassandraView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCassandraResourceCassandraViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getCassandraResourceCassandraView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCassandraResourceCassandraViewResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB database account.
@@ -349,11 +374,13 @@ pulumi.Output<GetDatabaseAccountResult> getDatabaseAccountOutput(
   GetDatabaseAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountResult.fromMap);
 }
 
 /// Gets the Cassandra keyspaces under an existing Azure Cosmos DB database account with the provided name.
@@ -363,7 +390,8 @@ pulumi.Output<GetDatabaseAccountResult> getDatabaseAccountOutput(
 /// Other available API versions: 2015-04-01, 2015-04-08, 2015-11-06, 2016-03-19. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_database_account_cassandra_keyspace_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseAccountCassandraKeyspaceResult> getDatabaseAccountCassandraKeyspace(
+Future<GetDatabaseAccountCassandraKeyspaceResult>
+getDatabaseAccountCassandraKeyspace(
   GetDatabaseAccountCassandraKeyspaceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -376,15 +404,18 @@ Future<GetDatabaseAccountCassandraKeyspaceResult> getDatabaseAccountCassandraKey
   return GetDatabaseAccountCassandraKeyspaceResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountCassandraKeyspaceResult> getDatabaseAccountCassandraKeyspaceOutput(
+pulumi.Output<GetDatabaseAccountCassandraKeyspaceResult>
+getDatabaseAccountCassandraKeyspaceOutput(
   GetDatabaseAccountCassandraKeyspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountCassandraKeyspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountCassandraKeyspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountCassandraKeyspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountCassandraKeyspaceResult.fromMap);
 }
 
 /// Gets the Cassandra table under an existing Azure Cosmos DB database account.
@@ -407,15 +438,18 @@ Future<GetDatabaseAccountCassandraTableResult> getDatabaseAccountCassandraTable(
   return GetDatabaseAccountCassandraTableResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountCassandraTableResult> getDatabaseAccountCassandraTableOutput(
+pulumi.Output<GetDatabaseAccountCassandraTableResult>
+getDatabaseAccountCassandraTableOutput(
   GetDatabaseAccountCassandraTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountCassandraTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountCassandraTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountCassandraTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountCassandraTableResult.fromMap);
 }
 
 /// Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.
@@ -425,7 +459,8 @@ pulumi.Output<GetDatabaseAccountCassandraTableResult> getDatabaseAccountCassandr
 /// Other available API versions: 2015-04-01, 2015-04-08, 2015-11-06, 2016-03-19. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_database_account_gremlin_database_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseAccountGremlinDatabaseResult> getDatabaseAccountGremlinDatabase(
+Future<GetDatabaseAccountGremlinDatabaseResult>
+getDatabaseAccountGremlinDatabase(
   GetDatabaseAccountGremlinDatabaseArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -438,15 +473,18 @@ Future<GetDatabaseAccountGremlinDatabaseResult> getDatabaseAccountGremlinDatabas
   return GetDatabaseAccountGremlinDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountGremlinDatabaseResult> getDatabaseAccountGremlinDatabaseOutput(
+pulumi.Output<GetDatabaseAccountGremlinDatabaseResult>
+getDatabaseAccountGremlinDatabaseOutput(
   GetDatabaseAccountGremlinDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountGremlinDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountGremlinDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountGremlinDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountGremlinDatabaseResult.fromMap);
 }
 
 /// Gets the Gremlin graph under an existing Azure Cosmos DB database account.
@@ -469,15 +507,18 @@ Future<GetDatabaseAccountGremlinGraphResult> getDatabaseAccountGremlinGraph(
   return GetDatabaseAccountGremlinGraphResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountGremlinGraphResult> getDatabaseAccountGremlinGraphOutput(
+pulumi.Output<GetDatabaseAccountGremlinGraphResult>
+getDatabaseAccountGremlinGraphOutput(
   GetDatabaseAccountGremlinGraphArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountGremlinGraph',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountGremlinGraphResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountGremlinGraph',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountGremlinGraphResult.fromMap);
 }
 
 /// Gets the MongoDB collection under an existing Azure Cosmos DB database account.
@@ -487,7 +528,8 @@ pulumi.Output<GetDatabaseAccountGremlinGraphResult> getDatabaseAccountGremlinGra
 /// Other available API versions: 2015-04-01, 2015-04-08, 2015-11-06, 2016-03-19. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_database_account_mongo_dbcollection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseAccountMongoDBCollectionResult> getDatabaseAccountMongoDBCollection(
+Future<GetDatabaseAccountMongoDBCollectionResult>
+getDatabaseAccountMongoDBCollection(
   GetDatabaseAccountMongoDBCollectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -500,15 +542,18 @@ Future<GetDatabaseAccountMongoDBCollectionResult> getDatabaseAccountMongoDBColle
   return GetDatabaseAccountMongoDBCollectionResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountMongoDBCollectionResult> getDatabaseAccountMongoDBCollectionOutput(
+pulumi.Output<GetDatabaseAccountMongoDBCollectionResult>
+getDatabaseAccountMongoDBCollectionOutput(
   GetDatabaseAccountMongoDBCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountMongoDBCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountMongoDBCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountMongoDBCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountMongoDBCollectionResult.fromMap);
 }
 
 /// Gets the MongoDB databases under an existing Azure Cosmos DB database account with the provided name.
@@ -518,7 +563,8 @@ pulumi.Output<GetDatabaseAccountMongoDBCollectionResult> getDatabaseAccountMongo
 /// Other available API versions: 2015-04-01, 2015-04-08, 2015-11-06, 2016-03-19. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_database_account_mongo_dbdatabase_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseAccountMongoDBDatabaseResult> getDatabaseAccountMongoDBDatabase(
+Future<GetDatabaseAccountMongoDBDatabaseResult>
+getDatabaseAccountMongoDBDatabase(
   GetDatabaseAccountMongoDBDatabaseArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -531,15 +577,18 @@ Future<GetDatabaseAccountMongoDBDatabaseResult> getDatabaseAccountMongoDBDatabas
   return GetDatabaseAccountMongoDBDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountMongoDBDatabaseResult> getDatabaseAccountMongoDBDatabaseOutput(
+pulumi.Output<GetDatabaseAccountMongoDBDatabaseResult>
+getDatabaseAccountMongoDBDatabaseOutput(
   GetDatabaseAccountMongoDBDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountMongoDBDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountMongoDBDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountMongoDBDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountMongoDBDatabaseResult.fromMap);
 }
 
 /// Gets the SQL container under an existing Azure Cosmos DB database account.
@@ -562,15 +611,18 @@ Future<GetDatabaseAccountSqlContainerResult> getDatabaseAccountSqlContainer(
   return GetDatabaseAccountSqlContainerResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountSqlContainerResult> getDatabaseAccountSqlContainerOutput(
+pulumi.Output<GetDatabaseAccountSqlContainerResult>
+getDatabaseAccountSqlContainerOutput(
   GetDatabaseAccountSqlContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountSqlContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountSqlContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountSqlContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountSqlContainerResult.fromMap);
 }
 
 /// Gets the SQL database under an existing Azure Cosmos DB database account with the provided name.
@@ -593,15 +645,18 @@ Future<GetDatabaseAccountSqlDatabaseResult> getDatabaseAccountSqlDatabase(
   return GetDatabaseAccountSqlDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseAccountSqlDatabaseResult> getDatabaseAccountSqlDatabaseOutput(
+pulumi.Output<GetDatabaseAccountSqlDatabaseResult>
+getDatabaseAccountSqlDatabaseOutput(
   GetDatabaseAccountSqlDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountSqlDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountSqlDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountSqlDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountSqlDatabaseResult.fromMap);
 }
 
 /// Gets the Tables under an existing Azure Cosmos DB database account with the provided name.
@@ -628,11 +683,13 @@ pulumi.Output<GetDatabaseAccountTableResult> getDatabaseAccountTableOutput(
   GetDatabaseAccountTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getDatabaseAccountTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseAccountTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getDatabaseAccountTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseAccountTableResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB fleet under a subscription
@@ -659,11 +716,13 @@ pulumi.Output<GetFleetResult> getFleetOutput(
   GetFleetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB FleetAnalytics under a fleet
@@ -690,11 +749,13 @@ pulumi.Output<GetFleetAnalyticResult> getFleetAnalyticOutput(
   GetFleetAnalyticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getFleetAnalytic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetAnalyticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getFleetAnalytic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetAnalyticResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB fleetspace under a fleet
@@ -721,11 +782,13 @@ pulumi.Output<GetFleetspaceResult> getFleetspaceOutput(
   GetFleetspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getFleetspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getFleetspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetspaceResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB fleetspace account under a fleetspace
@@ -752,11 +815,13 @@ pulumi.Output<GetFleetspaceAccountResult> getFleetspaceAccountOutput(
   GetFleetspaceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getFleetspaceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetspaceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getFleetspaceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetspaceAccountResult.fromMap);
 }
 
 /// Get the properties of a Garnet cache cluster.
@@ -783,11 +848,13 @@ pulumi.Output<GetGarnetClusterResult> getGarnetClusterOutput(
   GetGarnetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGarnetCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGarnetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGarnetCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGarnetClusterResult.fromMap);
 }
 
 /// Gets the Graph resource under an existing Azure Cosmos DB database account with the provided name.
@@ -814,11 +881,13 @@ pulumi.Output<GetGraphResourceGraphResult> getGraphResourceGraphOutput(
   GetGraphResourceGraphArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGraphResourceGraph',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGraphResourceGraphResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGraphResourceGraph',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGraphResourceGraphResult.fromMap);
 }
 
 /// Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.
@@ -828,7 +897,8 @@ pulumi.Output<GetGraphResourceGraphResult> getGraphResourceGraphOutput(
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_gremlin_resource_gremlin_database_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGremlinResourceGremlinDatabaseResult> getGremlinResourceGremlinDatabase(
+Future<GetGremlinResourceGremlinDatabaseResult>
+getGremlinResourceGremlinDatabase(
   GetGremlinResourceGremlinDatabaseArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -841,15 +911,18 @@ Future<GetGremlinResourceGremlinDatabaseResult> getGremlinResourceGremlinDatabas
   return GetGremlinResourceGremlinDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetGremlinResourceGremlinDatabaseResult> getGremlinResourceGremlinDatabaseOutput(
+pulumi.Output<GetGremlinResourceGremlinDatabaseResult>
+getGremlinResourceGremlinDatabaseOutput(
   GetGremlinResourceGremlinDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGremlinResourceGremlinDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGremlinResourceGremlinDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGremlinResourceGremlinDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGremlinResourceGremlinDatabaseResult.fromMap);
 }
 
 /// Gets the Gremlin graph under an existing Azure Cosmos DB database account.
@@ -872,15 +945,18 @@ Future<GetGremlinResourceGremlinGraphResult> getGremlinResourceGremlinGraph(
   return GetGremlinResourceGremlinGraphResult.fromMap(result);
 }
 
-pulumi.Output<GetGremlinResourceGremlinGraphResult> getGremlinResourceGremlinGraphOutput(
+pulumi.Output<GetGremlinResourceGremlinGraphResult>
+getGremlinResourceGremlinGraphOutput(
   GetGremlinResourceGremlinGraphArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGremlinResourceGremlinGraph',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGremlinResourceGremlinGraphResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGremlinResourceGremlinGraph',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGremlinResourceGremlinGraphResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Gremlin Role Assignment with the given Id.
@@ -890,7 +966,8 @@ pulumi.Output<GetGremlinResourceGremlinGraphResult> getGremlinResourceGremlinGra
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_gremlin_resource_gremlin_role_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGremlinResourceGremlinRoleAssignmentResult> getGremlinResourceGremlinRoleAssignment(
+Future<GetGremlinResourceGremlinRoleAssignmentResult>
+getGremlinResourceGremlinRoleAssignment(
   GetGremlinResourceGremlinRoleAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -903,15 +980,18 @@ Future<GetGremlinResourceGremlinRoleAssignmentResult> getGremlinResourceGremlinR
   return GetGremlinResourceGremlinRoleAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetGremlinResourceGremlinRoleAssignmentResult> getGremlinResourceGremlinRoleAssignmentOutput(
+pulumi.Output<GetGremlinResourceGremlinRoleAssignmentResult>
+getGremlinResourceGremlinRoleAssignmentOutput(
   GetGremlinResourceGremlinRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGremlinResourceGremlinRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGremlinResourceGremlinRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGremlinResourceGremlinRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGremlinResourceGremlinRoleAssignmentResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Gremlin Role Definition with the given Id.
@@ -921,7 +1001,8 @@ pulumi.Output<GetGremlinResourceGremlinRoleAssignmentResult> getGremlinResourceG
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_gremlin_resource_gremlin_role_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGremlinResourceGremlinRoleDefinitionResult> getGremlinResourceGremlinRoleDefinition(
+Future<GetGremlinResourceGremlinRoleDefinitionResult>
+getGremlinResourceGremlinRoleDefinition(
   GetGremlinResourceGremlinRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -934,15 +1015,18 @@ Future<GetGremlinResourceGremlinRoleDefinitionResult> getGremlinResourceGremlinR
   return GetGremlinResourceGremlinRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetGremlinResourceGremlinRoleDefinitionResult> getGremlinResourceGremlinRoleDefinitionOutput(
+pulumi.Output<GetGremlinResourceGremlinRoleDefinitionResult>
+getGremlinResourceGremlinRoleDefinitionOutput(
   GetGremlinResourceGremlinRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getGremlinResourceGremlinRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGremlinResourceGremlinRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getGremlinResourceGremlinRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGremlinResourceGremlinRoleDefinitionResult.fromMap);
 }
 
 /// Gets information about a mongo cluster.
@@ -969,11 +1053,13 @@ pulumi.Output<GetMongoClusterResult> getMongoClusterOutput(
   GetMongoClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoClusterResult.fromMap);
 }
 
 /// Gets information about a mongo cluster firewall rule.
@@ -996,15 +1082,18 @@ Future<GetMongoClusterFirewallRuleResult> getMongoClusterFirewallRule(
   return GetMongoClusterFirewallRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoClusterFirewallRuleResult> getMongoClusterFirewallRuleOutput(
+pulumi.Output<GetMongoClusterFirewallRuleResult>
+getMongoClusterFirewallRuleOutput(
   GetMongoClusterFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoClusterFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoClusterFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoClusterFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoClusterFirewallRuleResult.fromMap);
 }
 
 /// Gets the MongoDB collection under an existing Azure Cosmos DB database account.
@@ -1014,7 +1103,8 @@ pulumi.Output<GetMongoClusterFirewallRuleResult> getMongoClusterFirewallRuleOutp
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_dbresource_mongo_dbcollection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoDBResourceMongoDBCollectionResult> getMongoDBResourceMongoDBCollection(
+Future<GetMongoDBResourceMongoDBCollectionResult>
+getMongoDBResourceMongoDBCollection(
   GetMongoDBResourceMongoDBCollectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1027,15 +1117,18 @@ Future<GetMongoDBResourceMongoDBCollectionResult> getMongoDBResourceMongoDBColle
   return GetMongoDBResourceMongoDBCollectionResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoDBResourceMongoDBCollectionResult> getMongoDBResourceMongoDBCollectionOutput(
+pulumi.Output<GetMongoDBResourceMongoDBCollectionResult>
+getMongoDBResourceMongoDBCollectionOutput(
   GetMongoDBResourceMongoDBCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoDBResourceMongoDBCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoDBResourceMongoDBCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoDBResourceMongoDBCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoDBResourceMongoDBCollectionResult.fromMap);
 }
 
 /// Gets the MongoDB databases under an existing Azure Cosmos DB database account with the provided name.
@@ -1045,7 +1138,8 @@ pulumi.Output<GetMongoDBResourceMongoDBCollectionResult> getMongoDBResourceMongo
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_dbresource_mongo_dbdatabase_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoDBResourceMongoDBDatabaseResult> getMongoDBResourceMongoDBDatabase(
+Future<GetMongoDBResourceMongoDBDatabaseResult>
+getMongoDBResourceMongoDBDatabase(
   GetMongoDBResourceMongoDBDatabaseArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1058,15 +1152,18 @@ Future<GetMongoDBResourceMongoDBDatabaseResult> getMongoDBResourceMongoDBDatabas
   return GetMongoDBResourceMongoDBDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoDBResourceMongoDBDatabaseResult> getMongoDBResourceMongoDBDatabaseOutput(
+pulumi.Output<GetMongoDBResourceMongoDBDatabaseResult>
+getMongoDBResourceMongoDBDatabaseOutput(
   GetMongoDBResourceMongoDBDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoDBResourceMongoDBDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoDBResourceMongoDBDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoDBResourceMongoDBDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoDBResourceMongoDBDatabaseResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Mongo Role Definition with the given Id.
@@ -1076,7 +1173,8 @@ pulumi.Output<GetMongoDBResourceMongoDBDatabaseResult> getMongoDBResourceMongoDB
 /// Other available API versions: 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_dbresource_mongo_role_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoDBResourceMongoRoleDefinitionResult> getMongoDBResourceMongoRoleDefinition(
+Future<GetMongoDBResourceMongoRoleDefinitionResult>
+getMongoDBResourceMongoRoleDefinition(
   GetMongoDBResourceMongoRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1089,15 +1187,18 @@ Future<GetMongoDBResourceMongoRoleDefinitionResult> getMongoDBResourceMongoRoleD
   return GetMongoDBResourceMongoRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoDBResourceMongoRoleDefinitionResult> getMongoDBResourceMongoRoleDefinitionOutput(
+pulumi.Output<GetMongoDBResourceMongoRoleDefinitionResult>
+getMongoDBResourceMongoRoleDefinitionOutput(
   GetMongoDBResourceMongoRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoDBResourceMongoRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoDBResourceMongoRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoDBResourceMongoRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoDBResourceMongoRoleDefinitionResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Mongo User Definition with the given Id.
@@ -1107,7 +1208,8 @@ pulumi.Output<GetMongoDBResourceMongoRoleDefinitionResult> getMongoDBResourceMon
 /// Other available API versions: 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_dbresource_mongo_user_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoDBResourceMongoUserDefinitionResult> getMongoDBResourceMongoUserDefinition(
+Future<GetMongoDBResourceMongoUserDefinitionResult>
+getMongoDBResourceMongoUserDefinition(
   GetMongoDBResourceMongoUserDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1120,15 +1222,18 @@ Future<GetMongoDBResourceMongoUserDefinitionResult> getMongoDBResourceMongoUserD
   return GetMongoDBResourceMongoUserDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoDBResourceMongoUserDefinitionResult> getMongoDBResourceMongoUserDefinitionOutput(
+pulumi.Output<GetMongoDBResourceMongoUserDefinitionResult>
+getMongoDBResourceMongoUserDefinitionOutput(
   GetMongoDBResourceMongoUserDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoDBResourceMongoUserDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoDBResourceMongoUserDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoDBResourceMongoUserDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoDBResourceMongoUserDefinitionResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB MongoMI Role Assignment with the given Id.
@@ -1138,7 +1243,8 @@ pulumi.Output<GetMongoDBResourceMongoUserDefinitionResult> getMongoDBResourceMon
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_miresource_mongo_mirole_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoMIResourceMongoMIRoleAssignmentResult> getMongoMIResourceMongoMIRoleAssignment(
+Future<GetMongoMIResourceMongoMIRoleAssignmentResult>
+getMongoMIResourceMongoMIRoleAssignment(
   GetMongoMIResourceMongoMIRoleAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1151,15 +1257,18 @@ Future<GetMongoMIResourceMongoMIRoleAssignmentResult> getMongoMIResourceMongoMIR
   return GetMongoMIResourceMongoMIRoleAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoMIResourceMongoMIRoleAssignmentResult> getMongoMIResourceMongoMIRoleAssignmentOutput(
+pulumi.Output<GetMongoMIResourceMongoMIRoleAssignmentResult>
+getMongoMIResourceMongoMIRoleAssignmentOutput(
   GetMongoMIResourceMongoMIRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoMIResourceMongoMIRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoMIResourceMongoMIRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoMIResourceMongoMIRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoMIResourceMongoMIRoleAssignmentResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB MongoMI Role Definition with the given Id.
@@ -1169,7 +1278,8 @@ pulumi.Output<GetMongoMIResourceMongoMIRoleAssignmentResult> getMongoMIResourceM
 /// Other available API versions: 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_mongo_miresource_mongo_mirole_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMongoMIResourceMongoMIRoleDefinitionResult> getMongoMIResourceMongoMIRoleDefinition(
+Future<GetMongoMIResourceMongoMIRoleDefinitionResult>
+getMongoMIResourceMongoMIRoleDefinition(
   GetMongoMIResourceMongoMIRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1182,15 +1292,18 @@ Future<GetMongoMIResourceMongoMIRoleDefinitionResult> getMongoMIResourceMongoMIR
   return GetMongoMIResourceMongoMIRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetMongoMIResourceMongoMIRoleDefinitionResult> getMongoMIResourceMongoMIRoleDefinitionOutput(
+pulumi.Output<GetMongoMIResourceMongoMIRoleDefinitionResult>
+getMongoMIResourceMongoMIRoleDefinitionOutput(
   GetMongoMIResourceMongoMIRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getMongoMIResourceMongoMIRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoMIResourceMongoMIRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getMongoMIResourceMongoMIRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoMIResourceMongoMIRoleDefinitionResult.fromMap);
 }
 
 /// Gets the notebook workspace for a Cosmos DB account.
@@ -1217,11 +1330,13 @@ pulumi.Output<GetNotebookWorkspaceResult> getNotebookWorkspaceOutput(
   GetNotebookWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getNotebookWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotebookWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getNotebookWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotebookWorkspaceResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -1244,15 +1359,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the status of service.
@@ -1279,11 +1397,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Gets the SQL container under an existing Azure Cosmos DB database account.
@@ -1306,15 +1426,18 @@ Future<GetSqlResourceSqlContainerResult> getSqlResourceSqlContainer(
   return GetSqlResourceSqlContainerResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlResourceSqlContainerResult> getSqlResourceSqlContainerOutput(
+pulumi.Output<GetSqlResourceSqlContainerResult>
+getSqlResourceSqlContainerOutput(
   GetSqlResourceSqlContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlContainerResult.fromMap);
 }
 
 /// Gets the SQL database under an existing Azure Cosmos DB database account with the provided name.
@@ -1341,11 +1464,13 @@ pulumi.Output<GetSqlResourceSqlDatabaseResult> getSqlResourceSqlDatabaseOutput(
   GetSqlResourceSqlDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlDatabaseResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB SQL Role Assignment with the given Id.
@@ -1368,15 +1493,18 @@ Future<GetSqlResourceSqlRoleAssignmentResult> getSqlResourceSqlRoleAssignment(
   return GetSqlResourceSqlRoleAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlResourceSqlRoleAssignmentResult> getSqlResourceSqlRoleAssignmentOutput(
+pulumi.Output<GetSqlResourceSqlRoleAssignmentResult>
+getSqlResourceSqlRoleAssignmentOutput(
   GetSqlResourceSqlRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlRoleAssignmentResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB SQL Role Definition with the given Id.
@@ -1399,15 +1527,18 @@ Future<GetSqlResourceSqlRoleDefinitionResult> getSqlResourceSqlRoleDefinition(
   return GetSqlResourceSqlRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlResourceSqlRoleDefinitionResult> getSqlResourceSqlRoleDefinitionOutput(
+pulumi.Output<GetSqlResourceSqlRoleDefinitionResult>
+getSqlResourceSqlRoleDefinitionOutput(
   GetSqlResourceSqlRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlRoleDefinitionResult.fromMap);
 }
 
 /// Gets the SQL storedProcedure under an existing Azure Cosmos DB database account.
@@ -1430,15 +1561,18 @@ Future<GetSqlResourceSqlStoredProcedureResult> getSqlResourceSqlStoredProcedure(
   return GetSqlResourceSqlStoredProcedureResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlResourceSqlStoredProcedureResult> getSqlResourceSqlStoredProcedureOutput(
+pulumi.Output<GetSqlResourceSqlStoredProcedureResult>
+getSqlResourceSqlStoredProcedureOutput(
   GetSqlResourceSqlStoredProcedureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlStoredProcedure',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlStoredProcedureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlStoredProcedure',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlStoredProcedureResult.fromMap);
 }
 
 /// Gets the SQL trigger under an existing Azure Cosmos DB database account.
@@ -1465,11 +1599,13 @@ pulumi.Output<GetSqlResourceSqlTriggerResult> getSqlResourceSqlTriggerOutput(
   GetSqlResourceSqlTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlTriggerResult.fromMap);
 }
 
 /// Gets the SQL userDefinedFunction under an existing Azure Cosmos DB database account.
@@ -1479,7 +1615,8 @@ pulumi.Output<GetSqlResourceSqlTriggerResult> getSqlResourceSqlTriggerOutput(
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_sql_resource_sql_user_defined_function_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSqlResourceSqlUserDefinedFunctionResult> getSqlResourceSqlUserDefinedFunction(
+Future<GetSqlResourceSqlUserDefinedFunctionResult>
+getSqlResourceSqlUserDefinedFunction(
   GetSqlResourceSqlUserDefinedFunctionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1492,15 +1629,18 @@ Future<GetSqlResourceSqlUserDefinedFunctionResult> getSqlResourceSqlUserDefinedF
   return GetSqlResourceSqlUserDefinedFunctionResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlResourceSqlUserDefinedFunctionResult> getSqlResourceSqlUserDefinedFunctionOutput(
+pulumi.Output<GetSqlResourceSqlUserDefinedFunctionResult>
+getSqlResourceSqlUserDefinedFunctionOutput(
   GetSqlResourceSqlUserDefinedFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getSqlResourceSqlUserDefinedFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlResourceSqlUserDefinedFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getSqlResourceSqlUserDefinedFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlResourceSqlUserDefinedFunctionResult.fromMap);
 }
 
 /// Gets the Tables under an existing Azure Cosmos DB database account with the provided name.
@@ -1527,11 +1667,13 @@ pulumi.Output<GetTableResourceTableResult> getTableResourceTableOutput(
   GetTableResourceTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getTableResourceTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResourceTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getTableResourceTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResourceTableResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Table Role Assignment with the given Id.
@@ -1541,7 +1683,8 @@ pulumi.Output<GetTableResourceTableResult> getTableResourceTableOutput(
 /// Other available API versions: 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_table_resource_table_role_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTableResourceTableRoleAssignmentResult> getTableResourceTableRoleAssignment(
+Future<GetTableResourceTableRoleAssignmentResult>
+getTableResourceTableRoleAssignment(
   GetTableResourceTableRoleAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1554,15 +1697,18 @@ Future<GetTableResourceTableRoleAssignmentResult> getTableResourceTableRoleAssig
   return GetTableResourceTableRoleAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetTableResourceTableRoleAssignmentResult> getTableResourceTableRoleAssignmentOutput(
+pulumi.Output<GetTableResourceTableRoleAssignmentResult>
+getTableResourceTableRoleAssignmentOutput(
   GetTableResourceTableRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getTableResourceTableRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResourceTableRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getTableResourceTableRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResourceTableRoleAssignmentResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Table Role Definition with the given Id.
@@ -1572,7 +1718,8 @@ pulumi.Output<GetTableResourceTableRoleAssignmentResult> getTableResourceTableRo
 /// Other available API versions: 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_get_table_resource_table_role_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTableResourceTableRoleDefinitionResult> getTableResourceTableRoleDefinition(
+Future<GetTableResourceTableRoleDefinitionResult>
+getTableResourceTableRoleDefinition(
   GetTableResourceTableRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1585,15 +1732,18 @@ Future<GetTableResourceTableRoleDefinitionResult> getTableResourceTableRoleDefin
   return GetTableResourceTableRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetTableResourceTableRoleDefinitionResult> getTableResourceTableRoleDefinitionOutput(
+pulumi.Output<GetTableResourceTableRoleDefinitionResult>
+getTableResourceTableRoleDefinitionOutput(
   GetTableResourceTableRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getTableResourceTableRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResourceTableRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getTableResourceTableRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResourceTableRoleDefinitionResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Throughput Pool
@@ -1620,11 +1770,13 @@ pulumi.Output<GetThroughputPoolResult> getThroughputPoolOutput(
   GetThroughputPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getThroughputPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetThroughputPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getThroughputPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetThroughputPoolResult.fromMap);
 }
 
 /// Retrieves the properties of an existing Azure Cosmos DB Throughput Pool
@@ -1651,11 +1803,13 @@ pulumi.Output<GetThroughputPoolAccountResult> getThroughputPoolAccountOutput(
   GetThroughputPoolAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:getThroughputPoolAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetThroughputPoolAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:getThroughputPoolAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetThroughputPoolAccountResult.fromMap);
 }
 
 /// Lists the connection strings for the specified Azure Cosmos DB database account.
@@ -1665,7 +1819,8 @@ pulumi.Output<GetThroughputPoolAccountResult> getThroughputPoolAccountOutput(
 /// Other available API versions: 2015-04-01, 2015-04-08, 2015-11-06, 2016-03-19, 2016-03-31, 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_list_database_account_connection_strings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListDatabaseAccountConnectionStringsResult> listDatabaseAccountConnectionStrings(
+Future<ListDatabaseAccountConnectionStringsResult>
+listDatabaseAccountConnectionStrings(
   ListDatabaseAccountConnectionStringsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1678,15 +1833,18 @@ Future<ListDatabaseAccountConnectionStringsResult> listDatabaseAccountConnection
   return ListDatabaseAccountConnectionStringsResult.fromMap(result);
 }
 
-pulumi.Output<ListDatabaseAccountConnectionStringsResult> listDatabaseAccountConnectionStringsOutput(
+pulumi.Output<ListDatabaseAccountConnectionStringsResult>
+listDatabaseAccountConnectionStringsOutput(
   ListDatabaseAccountConnectionStringsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:listDatabaseAccountConnectionStrings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDatabaseAccountConnectionStringsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:listDatabaseAccountConnectionStrings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDatabaseAccountConnectionStringsResult.fromMap);
 }
 
 /// Lists the access keys for the specified Azure Cosmos DB database account.
@@ -1713,11 +1871,13 @@ pulumi.Output<ListDatabaseAccountKeysResult> listDatabaseAccountKeysOutput(
   ListDatabaseAccountKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:listDatabaseAccountKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDatabaseAccountKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:listDatabaseAccountKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDatabaseAccountKeysResult.fromMap);
 }
 
 /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
@@ -1727,7 +1887,8 @@ pulumi.Output<ListDatabaseAccountKeysResult> listDatabaseAccountKeysOutput(
 /// Other available API versions: 2023-03-01-preview, 2023-03-15-preview, 2023-09-15-preview, 2023-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_list_mongo_cluster_connection_strings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionStrings(
+Future<ListMongoClusterConnectionStringsResult>
+listMongoClusterConnectionStrings(
   ListMongoClusterConnectionStringsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1740,15 +1901,18 @@ Future<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionString
   return ListMongoClusterConnectionStringsResult.fromMap(result);
 }
 
-pulumi.Output<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionStringsOutput(
+pulumi.Output<ListMongoClusterConnectionStringsResult>
+listMongoClusterConnectionStringsOutput(
   ListMongoClusterConnectionStringsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:listMongoClusterConnectionStrings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMongoClusterConnectionStringsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:listMongoClusterConnectionStrings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMongoClusterConnectionStringsResult.fromMap);
 }
 
 /// Retrieves the connection info for the notebook workspace
@@ -1758,7 +1922,8 @@ pulumi.Output<ListMongoClusterConnectionStringsResult> listMongoClusterConnectio
 /// Other available API versions: 2019-08-01, 2019-12-12, 2020-03-01, 2020-04-01, 2020-06-01-preview, 2020-09-01, 2021-01-15, 2021-03-01-preview, 2021-03-15, 2021-04-01-preview, 2021-04-15, 2021-05-15, 2021-06-15, 2021-07-01-preview, 2021-10-15, 2021-10-15-preview, 2021-11-15-preview, 2022-02-15-preview, 2022-05-15, 2022-05-15-preview, 2022-08-15, 2022-08-15-preview, 2022-11-15, 2022-11-15-preview, 2023-03-01-preview, 2023-03-15, 2023-03-15-preview, 2023-04-15, 2023-09-15, 2023-09-15-preview, 2023-11-15, 2023-11-15-preview, 2024-02-15-preview, 2024-05-15, 2024-05-15-preview, 2024-08-15, 2024-09-01-preview, 2024-11-15, 2024-12-01-preview, 2025-04-15, 2025-05-01-preview, 2025-11-01-preview, 2026-03-15, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cosmosdb [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cosmosdb_list_notebook_workspace_connection_info_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNotebookWorkspaceConnectionInfoResult> listNotebookWorkspaceConnectionInfo(
+Future<ListNotebookWorkspaceConnectionInfoResult>
+listNotebookWorkspaceConnectionInfo(
   ListNotebookWorkspaceConnectionInfoArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1771,13 +1936,16 @@ Future<ListNotebookWorkspaceConnectionInfoResult> listNotebookWorkspaceConnectio
   return ListNotebookWorkspaceConnectionInfoResult.fromMap(result);
 }
 
-pulumi.Output<ListNotebookWorkspaceConnectionInfoResult> listNotebookWorkspaceConnectionInfoOutput(
+pulumi.Output<ListNotebookWorkspaceConnectionInfoResult>
+listNotebookWorkspaceConnectionInfoOutput(
   ListNotebookWorkspaceConnectionInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cosmosdb:listNotebookWorkspaceConnectionInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNotebookWorkspaceConnectionInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cosmosdb:listNotebookWorkspaceConnectionInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNotebookWorkspaceConnectionInfoResult.fromMap);
 }

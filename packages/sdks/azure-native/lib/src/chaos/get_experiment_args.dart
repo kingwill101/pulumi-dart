@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExperiment.
 /// {@endtemplate}
 /// {@macro pulumi_chaos_get_experiment_args_doc}
-class GetExperimentArgs {
+class const GetExperimentArgs({
   /// String that represents a Experiment resource name.
-  final pulumi.Input<String> experimentName;
+  required final pulumi.Input<String> experimentName,
+
   /// String that represents an Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExperimentArgs].
-  /// [experimentName] String that represents a Experiment resource name.
-  /// [resourceGroupName] String that represents an Azure resource group.
-  const GetExperimentArgs({
-    required this.experimentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'experimentName': experimentName,
@@ -27,10 +20,16 @@ class GetExperimentArgs {
     };
   }
 
-  factory GetExperimentArgs.fromMap(Map<String, dynamic> map) {
-    return GetExperimentArgs(
-      experimentName: pulumi.Input.fromValue(map['experimentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      experimentName: pulumi.decodeInput(
+        map['experimentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

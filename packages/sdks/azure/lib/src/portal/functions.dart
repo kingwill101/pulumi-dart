@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azurerm_portal_dashboard_args.dart';
 import 'azurerm_portal_dashboard_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<AzurermPortalDashboardResult> azurermPortalDashboardOutput(
   AzurermPortalDashboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:portal/azurerm_portal_dashboard:azurerm_portal_dashboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(AzurermPortalDashboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:portal/azurerm_portal_dashboard:azurerm_portal_dashboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(AzurermPortalDashboardResult.fromMap);
 }

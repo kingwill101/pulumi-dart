@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A GCP vlan attachment.
-class IntakeVlanAttachmentResponse {
+class const IntakeVlanAttachmentResponse({
   /// Attachment pairing key.
-  final pulumi.Input<String> pairingKey;
-
-  /// Creates a new [IntakeVlanAttachmentResponse].
-  /// [pairingKey] Attachment pairing key.
-  const IntakeVlanAttachmentResponse({
-    required this.pairingKey,
-  });
-
+  required final pulumi.Input<String> pairingKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pairingKey': pairingKey,
-    };
+    return <String, dynamic>{'pairingKey': pairingKey};
   }
 
-  factory IntakeVlanAttachmentResponse.fromMap(Map<String, dynamic> map) {
-    return IntakeVlanAttachmentResponse(
-      pairingKey: pulumi.Input.fromValue(map['pairingKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pairingKey: pulumi.decodeInput(map['pairingKey'], pulumi.decodeString),
     );
   }
 }

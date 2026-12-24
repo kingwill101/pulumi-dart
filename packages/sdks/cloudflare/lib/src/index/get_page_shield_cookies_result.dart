@@ -1,66 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPageShieldCookies.
-class GetPageShieldCookiesResult {
+class const GetPageShieldCookiesResult({
   /// Identifier
-  final String? cookieId;
-  final String? domainAttribute;
-  final String? expiresAttribute;
-  final String? firstSeenAt;
-  final String? host;
-  final bool? httpOnlyAttribute;
+  final String? cookieId,
+  final String? domainAttribute,
+  final String? expiresAttribute,
+  final String? firstSeenAt,
+  final String? host,
+  final bool? httpOnlyAttribute,
+
   /// Identifier
-  final String? id;
-  final String? lastSeenAt;
-  final int? maxAgeAttribute;
-  final String? name;
-  final List<String>? pageUrls;
-  final String? pathAttribute;
+  final String? id,
+  final String? lastSeenAt,
+  final int? maxAgeAttribute,
+  final String? name,
+  final List<String>? pageUrls,
+  final String? pathAttribute,
+
   /// Available values: "lax", "strict", "none".
-  final String? sameSiteAttribute;
-  final bool? secureAttribute;
+  final String? sameSiteAttribute,
+  final bool? secureAttribute,
+
   /// Available values: "firstParty", "unknown".
-  final String? type;
+  final String? type,
+
   /// Identifier
-  final String? zoneId;
-
-  /// Creates a new [GetPageShieldCookiesResult].
-  /// [cookieId] Identifier
-  /// [domainAttribute] Optional.
-  /// [expiresAttribute] Optional.
-  /// [firstSeenAt] Optional.
-  /// [host] Optional.
-  /// [httpOnlyAttribute] Optional.
-  /// [id] Identifier
-  /// [lastSeenAt] Optional.
-  /// [maxAgeAttribute] Optional.
-  /// [name] Optional.
-  /// [pageUrls] Optional.
-  /// [pathAttribute] Optional.
-  /// [sameSiteAttribute] Available values: "lax", "strict", "none".
-  /// [secureAttribute] Optional.
-  /// [type] Available values: "firstParty", "unknown".
-  /// [zoneId] Identifier
-  const GetPageShieldCookiesResult({
-    this.cookieId,
-    this.domainAttribute,
-    this.expiresAttribute,
-    this.firstSeenAt,
-    this.host,
-    this.httpOnlyAttribute,
-    this.id,
-    this.lastSeenAt,
-    this.maxAgeAttribute,
-    this.name,
-    this.pageUrls,
-    this.pathAttribute,
-    this.sameSiteAttribute,
-    this.secureAttribute,
-    this.type,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cookieId': ?cookieId,
@@ -82,24 +51,51 @@ class GetPageShieldCookiesResult {
     };
   }
 
-  factory GetPageShieldCookiesResult.fromMap(Map<String, dynamic> map) {
-    return GetPageShieldCookiesResult(
-      cookieId: (() { final guardedValue = map['cookieId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainAttribute: (() { final guardedValue = map['domainAttribute']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiresAttribute: (() { final guardedValue = map['expiresAttribute']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      firstSeenAt: (() { final guardedValue = map['firstSeenAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      httpOnlyAttribute: (() { final guardedValue = map['httpOnlyAttribute']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastSeenAt: (() { final guardedValue = map['lastSeenAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxAgeAttribute: (() { final guardedValue = map['maxAgeAttribute']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pageUrls: (() { final guardedValue = map['pageUrls']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      pathAttribute: (() { final guardedValue = map['pathAttribute']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sameSiteAttribute: (() { final guardedValue = map['sameSiteAttribute']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secureAttribute: (() { final guardedValue = map['secureAttribute']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cookieId: pulumi.decodeOptional(map['cookieId'], pulumi.decodeString),
+      domainAttribute: pulumi.decodeOptional(
+        map['domainAttribute'],
+        pulumi.decodeString,
+      ),
+      expiresAttribute: pulumi.decodeOptional(
+        map['expiresAttribute'],
+        pulumi.decodeString,
+      ),
+      firstSeenAt: pulumi.decodeOptional(
+        map['firstSeenAt'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeOptional(map['host'], pulumi.decodeString),
+      httpOnlyAttribute: pulumi.decodeOptional(
+        map['httpOnlyAttribute'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastSeenAt: pulumi.decodeOptional(map['lastSeenAt'], pulumi.decodeString),
+      maxAgeAttribute: pulumi.decodeOptional(
+        map['maxAgeAttribute'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      pageUrls: pulumi.decodeOptional(
+        map['pageUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pathAttribute: pulumi.decodeOptional(
+        map['pathAttribute'],
+        pulumi.decodeString,
+      ),
+      sameSiteAttribute: pulumi.decodeOptional(
+        map['sameSiteAttribute'],
+        pulumi.decodeString,
+      ),
+      secureAttribute: pulumi.decodeOptional(
+        map['secureAttribute'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

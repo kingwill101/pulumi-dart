@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterSecretSyncConfigRotationConfig {
+class const GetClusterSecretSyncConfigRotationConfig({
   /// Enable the Secret sync auto rotation.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The interval between two consecutive rotations. Default rotation interval is 2 minutes
-  final pulumi.Input<String> rotationInterval;
-
-  /// Creates a new [GetClusterSecretSyncConfigRotationConfig].
-  /// [enabled] Enable the Secret sync auto rotation.
-  /// [rotationInterval] The interval between two consecutive rotations. Default rotation interval is 2 minutes
-  const GetClusterSecretSyncConfigRotationConfig({
-    required this.enabled,
-    required this.rotationInterval,
-  });
-
+  required final pulumi.Input<String> rotationInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class GetClusterSecretSyncConfigRotationConfig {
     };
   }
 
-  factory GetClusterSecretSyncConfigRotationConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterSecretSyncConfigRotationConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      rotationInterval: pulumi.Input.fromValue(map['rotationInterval'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      rotationInterval: pulumi.decodeInput(
+        map['rotationInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_args.dart';
 
 /// Builds a docker image and pushes to the ECR repository
@@ -15,12 +16,12 @@ class Image extends pulumi.ComponentResource {
     ImageArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecr:Image',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:ecr:Image',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     imageUri = registerOutput<String?>('imageUri');
   }
 }

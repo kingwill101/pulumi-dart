@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Set the server/instance-level settings for SQL Server.
-class SQLInstanceSettings {
+class const SQLInstanceSettings({
   /// SQL Server Collation.
-  final pulumi.Input<String?>? collation;
+  final pulumi.Input<String?>? collation,
+
   /// SQL Server IFI.
-  final pulumi.Input<bool?>? isIfiEnabled;
+  final pulumi.Input<bool?>? isIfiEnabled,
+
   /// SQL Server LPIM.
-  final pulumi.Input<bool?>? isLpimEnabled;
+  final pulumi.Input<bool?>? isLpimEnabled,
+
   /// SQL Server Optimize for Adhoc workloads.
-  final pulumi.Input<bool?>? isOptimizeForAdHocWorkloadsEnabled;
+  final pulumi.Input<bool?>? isOptimizeForAdHocWorkloadsEnabled,
+
   /// SQL Server MAXDOP.
-  final pulumi.Input<int?>? maxDop;
+  final pulumi.Input<int?>? maxDop,
+
   /// SQL Server maximum memory.
-  final pulumi.Input<int?>? maxServerMemoryMB;
+  final pulumi.Input<int?>? maxServerMemoryMB,
+
   /// SQL Server minimum memory.
-  final pulumi.Input<int?>? minServerMemoryMB;
-
-  /// Creates a new [SQLInstanceSettings].
-  /// [collation] SQL Server Collation.
-  /// [isIfiEnabled] SQL Server IFI.
-  /// [isLpimEnabled] SQL Server LPIM.
-  /// [isOptimizeForAdHocWorkloadsEnabled] SQL Server Optimize for Adhoc workloads.
-  /// [maxDop] SQL Server MAXDOP.
-  /// [maxServerMemoryMB] SQL Server maximum memory.
-  /// [minServerMemoryMB] SQL Server minimum memory.
-  const SQLInstanceSettings({
-    this.collation,
-    this.isIfiEnabled,
-    this.isLpimEnabled,
-    this.isOptimizeForAdHocWorkloadsEnabled,
-    this.maxDop,
-    this.maxServerMemoryMB,
-    this.minServerMemoryMB,
-  });
-
+  final pulumi.Input<int?>? minServerMemoryMB,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collation': ?collation,
@@ -49,15 +37,33 @@ class SQLInstanceSettings {
     };
   }
 
-  factory SQLInstanceSettings.fromMap(Map<String, dynamic> map) {
-    return SQLInstanceSettings(
-      collation: (() { final guardedValue = map['collation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isIfiEnabled: (() { final guardedValue = map['isIfiEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isLpimEnabled: (() { final guardedValue = map['isLpimEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isOptimizeForAdHocWorkloadsEnabled: (() { final guardedValue = map['isOptimizeForAdHocWorkloadsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxDop: (() { final guardedValue = map['maxDop']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxServerMemoryMB: (() { final guardedValue = map['maxServerMemoryMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minServerMemoryMB: (() { final guardedValue = map['minServerMemoryMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collation: pulumi.decodeOptionalInput(
+        map['collation'],
+        pulumi.decodeString,
+      ),
+      isIfiEnabled: pulumi.decodeOptionalInput(
+        map['isIfiEnabled'],
+        pulumi.decodeBool,
+      ),
+      isLpimEnabled: pulumi.decodeOptionalInput(
+        map['isLpimEnabled'],
+        pulumi.decodeBool,
+      ),
+      isOptimizeForAdHocWorkloadsEnabled: pulumi.decodeOptionalInput(
+        map['isOptimizeForAdHocWorkloadsEnabled'],
+        pulumi.decodeBool,
+      ),
+      maxDop: pulumi.decodeOptionalInput(map['maxDop'], pulumi.decodeInt),
+      maxServerMemoryMB: pulumi.decodeOptionalInput(
+        map['maxServerMemoryMB'],
+        pulumi.decodeInt,
+      ),
+      minServerMemoryMB: pulumi.decodeOptionalInput(
+        map['minServerMemoryMB'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

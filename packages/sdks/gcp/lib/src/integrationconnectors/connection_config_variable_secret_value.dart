@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionConfigVariableSecretValue {
+class const ConnectionConfigVariableSecretValue({
   /// Secret version of Secret Value for Config variable.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [ConnectionConfigVariableSecretValue].
-  /// [secretVersion] Secret version of Secret Value for Config variable.
-  const ConnectionConfigVariableSecretValue({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory ConnectionConfigVariableSecretValue.fromMap(Map<String, dynamic> map) {
-    return ConnectionConfigVariableSecretValue(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

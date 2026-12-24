@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScopeRbacRoleBinding.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1alpha_get_scope_rbac_role_binding_args_doc}
-class GetScopeRbacRoleBindingArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> rbacrolebindingId;
-  final pulumi.Input<String> scopeId;
-
-  /// Creates a new [GetScopeRbacRoleBindingArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [rbacrolebindingId] Required.
-  /// [scopeId] Required.
-  const GetScopeRbacRoleBindingArgs({
-    required this.location,
-    this.project,
-    required this.rbacrolebindingId,
-    required this.scopeId,
-  });
-
+class const GetScopeRbacRoleBindingArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> rbacrolebindingId,
+  required final pulumi.Input<String> scopeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetScopeRbacRoleBindingArgs {
     };
   }
 
-  factory GetScopeRbacRoleBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetScopeRbacRoleBindingArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rbacrolebindingId: pulumi.Input.fromValue(map['rbacrolebindingId'] as String),
-      scopeId: pulumi.Input.fromValue(map['scopeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      rbacrolebindingId: pulumi.decodeInput(
+        map['rbacrolebindingId'],
+        pulumi.decodeString,
+      ),
+      scopeId: pulumi.decodeInput(map['scopeId'], pulumi.decodeString),
     );
   }
 }

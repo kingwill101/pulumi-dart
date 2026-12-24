@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Workflow resources.
-class WorkflowState {
+class const WorkflowState({
   /// ARN of Glue Workflow
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Map of default run properties for this workflow. These properties are passed to all jobs associated to the workflow.
-  final pulumi.Input<Map<String, String>?>? defaultRunProperties;
+  final pulumi.Input<Map<String, String>?>? defaultRunProperties,
+
   /// Description of the workflow.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Prevents exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.
-  final pulumi.Input<int?>? maxConcurrentRuns;
+  final pulumi.Input<int?>? maxConcurrentRuns,
+
   /// Name you assign to this workflow.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [WorkflowState].
-  /// [arn] ARN of Glue Workflow
-  /// [defaultRunProperties] Map of default run properties for this workflow. These properties are passed to all jobs associated to the workflow.
-  /// [description] Description of the workflow.
-  /// [maxConcurrentRuns] Prevents exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.
-  /// [name] Name you assign to this workflow.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const WorkflowState({
-    this.arn,
-    this.defaultRunProperties,
-    this.description,
-    this.maxConcurrentRuns,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -54,16 +41,31 @@ class WorkflowState {
     };
   }
 
-  factory WorkflowState.fromMap(Map<String, dynamic> map) {
-    return WorkflowState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultRunProperties: (() { final guardedValue = map['defaultRunProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxConcurrentRuns: (() { final guardedValue = map['maxConcurrentRuns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      defaultRunProperties: pulumi.decodeOptionalInput(
+        map['defaultRunProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      maxConcurrentRuns: pulumi.decodeOptionalInput(
+        map['maxConcurrentRuns'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

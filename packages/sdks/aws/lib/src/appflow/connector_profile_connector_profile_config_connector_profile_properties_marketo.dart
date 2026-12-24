@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo {
+class const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo({
   /// Location of the Zendesk resource.
-  final pulumi.Input<String> instanceUrl;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo].
-  /// [instanceUrl] Location of the Zendesk resource.
-  const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo({
-    required this.instanceUrl,
-  });
-
+  required final pulumi.Input<String> instanceUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceUrl': instanceUrl,
-    };
+    return <String, dynamic>{'instanceUrl': instanceUrl};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesMarketo(
-      instanceUrl: pulumi.Input.fromValue(map['instanceUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceUrl: pulumi.decodeInput(map['instanceUrl'], pulumi.decodeString),
     );
   }
 }

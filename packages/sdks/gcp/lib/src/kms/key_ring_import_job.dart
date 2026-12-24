@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_ring_import_job_args.dart';
 import 'key_ring_import_job_attestation.dart';
 import 'key_ring_import_job_public_key.dart';
@@ -41,6 +42,7 @@ class KeyRingImportJob extends pulumi.CustomResource {
   /// Only present if the chosen ImportMethod is one with a protection level of HSM.
   /// Structure is documented below.
   late final pulumi.Output<List<KeyRingImportJobAttestation>> attestations;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -48,26 +50,34 @@ class KeyRingImportJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The time at which this resource is scheduled for expiration and can no longer be used.
   /// This is in RFC3339 text format.
   late final pulumi.Output<String> expireTime;
+
   /// It must be unique within a KeyRing and match the regular expression [a-zA-Z0-9_-]{1,63}
   late final pulumi.Output<String> importJobId;
+
   /// The wrapping method to be used for incoming key material.
   /// Possible values are: `RSA_OAEP_3072_SHA1_AES_256`, `RSA_OAEP_4096_SHA1_AES_256`, `RSA_OAEP_3072_SHA256_AES_256`, `RSA_OAEP_4096_SHA256_AES_256`, `RSA_OAEP_3072_SHA256`, `RSA_OAEP_4096_SHA256`.
   late final pulumi.Output<String> importMethod;
+
   /// The KeyRing that this import job belongs to.
   /// Format: `'projects/{{project}}/locations/{{location}}/keyRings/{{keyRing}}'`.
   late final pulumi.Output<String> keyRing;
+
   /// The resource name for this ImportJob in the format projects/*/locations/*/keyRings/*/importJobs/*.
   late final pulumi.Output<String> name;
+
   /// The protection level of the ImportJob. This must match the protectionLevel of the
   /// versionTemplate on the CryptoKey you attempt to import into.
   /// Possible values are: `SOFTWARE`, `HSM`, `EXTERNAL`.
   late final pulumi.Output<String> protectionLevel;
+
   /// The public key with which to wrap key material prior to import. Only returned if state is `ACTIVE`.
   /// Structure is documented below.
   late final pulumi.Output<List<KeyRingImportJobPublicKey>> publicKeys;
+
   /// The current state of the ImportJob, indicating if it can be used.
   late final pulumi.Output<String> state;
 
@@ -80,12 +90,19 @@ class KeyRingImportJob extends pulumi.CustomResource {
     KeyRingImportJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/keyRingImportJob:KeyRingImportJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attestations = registerOutput<List<KeyRingImportJobAttestation>>('attestations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobAttestation>(guardedValue, (value) => KeyRingImportJobAttestation.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:kms/keyRingImportJob:KeyRingImportJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attestations = registerOutput<List<KeyRingImportJobAttestation>>(
+      'attestations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobAttestation.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
     importJobId = registerOutput<String>('importJobId');
@@ -93,7 +110,14 @@ class KeyRingImportJob extends pulumi.CustomResource {
     keyRing = registerOutput<String>('keyRing');
     this.name = registerOutput<String>('name');
     protectionLevel = registerOutput<String>('protectionLevel');
-    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>('publicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobPublicKey>(guardedValue, (value) => KeyRingImportJobPublicKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>(
+      'publicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobPublicKey.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -116,12 +140,19 @@ class KeyRingImportJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/keyRingImportJob:KeyRingImportJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attestations = registerOutput<List<KeyRingImportJobAttestation>>('attestations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobAttestation>(guardedValue, (value) => KeyRingImportJobAttestation.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:kms/keyRingImportJob:KeyRingImportJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attestations = registerOutput<List<KeyRingImportJobAttestation>>(
+      'attestations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobAttestation.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
     importJobId = registerOutput<String>('importJobId');
@@ -129,7 +160,14 @@ class KeyRingImportJob extends pulumi.CustomResource {
     keyRing = registerOutput<String>('keyRing');
     this.name = registerOutput<String>('name');
     protectionLevel = registerOutput<String>('protectionLevel');
-    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>('publicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobPublicKey>(guardedValue, (value) => KeyRingImportJobPublicKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>(
+      'publicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobPublicKey.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -142,15 +180,29 @@ class KeyRingImportJob extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attestations = registerOutput<List<KeyRingImportJobAttestation>>('attestations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobAttestation>(guardedValue, (value) => KeyRingImportJobAttestation.fromMap((value as Map).cast<String, dynamic>())); });
+    attestations = registerOutput<List<KeyRingImportJobAttestation>>(
+      'attestations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobAttestation.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
     importJobId = registerOutput<String>('importJobId');
     importMethod = registerOutput<String>('importMethod');
     keyRing = registerOutput<String>('keyRing');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protectionLevel = registerOutput<String>('protectionLevel');
-    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>('publicKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyRingImportJobPublicKey>(guardedValue, (value) => KeyRingImportJobPublicKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicKeys = registerOutput<List<KeyRingImportJobPublicKey>>(
+      'publicKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KeyRingImportJobPublicKey.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

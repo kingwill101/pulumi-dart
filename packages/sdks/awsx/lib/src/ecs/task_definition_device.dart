@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionDevice {
-  final pulumi.Input<String?>? containerPath;
-  final pulumi.Input<String?>? hostPath;
-  final pulumi.Input<List<String>?>? permissions;
-
-  /// Creates a new [TaskDefinitionDevice].
-  /// [containerPath] Optional.
-  /// [hostPath] Optional.
-  /// [permissions] Optional.
-  const TaskDefinitionDevice({
-    this.containerPath,
-    this.hostPath,
-    this.permissions,
-  });
-
+class const TaskDefinitionDevice({
+  final pulumi.Input<String?>? containerPath,
+  final pulumi.Input<String?>? hostPath,
+  final pulumi.Input<List<String>?>? permissions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerPath': ?containerPath,
@@ -25,11 +15,20 @@ class TaskDefinitionDevice {
     };
   }
 
-  factory TaskDefinitionDevice.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionDevice(
-      containerPath: (() { final guardedValue = map['containerPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostPath: (() { final guardedValue = map['hostPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      permissions: (() { final guardedValue = map['permissions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPath: pulumi.decodeOptionalInput(
+        map['containerPath'],
+        pulumi.decodeString,
+      ),
+      hostPath: pulumi.decodeOptionalInput(
+        map['hostPath'],
+        pulumi.decodeString,
+      ),
+      permissions: pulumi.decodeOptionalInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

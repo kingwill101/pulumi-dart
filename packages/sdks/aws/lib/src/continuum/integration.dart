@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_args.dart';
 import 'integration_provider_configuration.dart';
 import 'integration_state.dart';
@@ -526,18 +527,25 @@ import 'integration_state.dart';
 class Integration extends pulumi.CustomResource {
   /// ARN of the integration.
   late final pulumi.Output<String> arn;
+
   /// Time the integration was created.
   late final pulumi.Output<String> createdAt;
+
   /// Type of the integration: `GITHUB`, `GITLAB` or `S3`.
   late final pulumi.Output<String> integrationType;
+
   /// Name of the integration. Must be between 1 and 255 characters.
   late final pulumi.Output<String> name;
+
   /// Code source configuration. See `providerConfiguration` below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<IntegrationProviderConfiguration> providerConfiguration;
+  late final pulumi.Output<IntegrationProviderConfiguration>
+  providerConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Time the integration was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -550,16 +558,22 @@ class Integration extends pulumi.CustomResource {
     IntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:continuum/integration:Integration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:continuum/integration:Integration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     integrationType = registerOutput<String>('integrationType');
     this.name = registerOutput<String>('name');
-    providerConfiguration = registerOutput<IntegrationProviderConfiguration>('providerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    providerConfiguration = registerOutput<IntegrationProviderConfiguration>(
+      'providerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationProviderConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -583,16 +597,22 @@ class Integration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:continuum/integration:Integration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:continuum/integration:Integration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     integrationType = registerOutput<String>('integrationType');
     this.name = registerOutput<String>('name');
-    providerConfiguration = registerOutput<IntegrationProviderConfiguration>('providerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    providerConfiguration = registerOutput<IntegrationProviderConfiguration>(
+      'providerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationProviderConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -609,8 +629,14 @@ class Integration extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     integrationType = registerOutput<String>('integrationType');
-    this.name = registerOutput<String>('name');
-    providerConfiguration = registerOutput<IntegrationProviderConfiguration>('providerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    providerConfiguration = registerOutput<IntegrationProviderConfiguration>(
+      'providerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationProviderConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }

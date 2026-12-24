@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the type of serialization that the input or output uses. Required on PUT (CreateOrReplace) requests.
-enum EventSerializationType implements pulumi.PulumiEnum<String> {
+enum EventSerializationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCsv("Csv"),
   valueAvro("Avro"),
   valueJson("Json"),
   valueParquet("Parquet");
 
-  const EventSerializationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventSerializationType fromValue(String value) {
-    for (final item in EventSerializationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventSerializationType value: $value');
-  }
+  static EventSerializationType fromValue(String value) => switch (value) {
+    "Csv" => .valueCsv,
+    "Avro" => .valueAvro,
+    "Json" => .valueJson,
+    "Parquet" => .valueParquet,
+    _ => throw ArgumentError('Unknown EventSerializationType value: $value'),
+  };
 }

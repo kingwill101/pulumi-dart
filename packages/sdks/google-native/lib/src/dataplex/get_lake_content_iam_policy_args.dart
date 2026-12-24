@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLakeContentIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_lake_content_iam_policy_args_doc}
-class GetLakeContentIamPolicyArgs {
-  final pulumi.Input<String> contentId;
-  final pulumi.Input<String> lakeId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLakeContentIamPolicyArgs].
-  /// [contentId] Required.
-  /// [lakeId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetLakeContentIamPolicyArgs({
-    required this.contentId,
-    required this.lakeId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetLakeContentIamPolicyArgs({
+  required final pulumi.Input<String> contentId,
+  required final pulumi.Input<String> lakeId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentId': contentId,
@@ -37,13 +23,16 @@ class GetLakeContentIamPolicyArgs {
     };
   }
 
-  factory GetLakeContentIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetLakeContentIamPolicyArgs(
-      contentId: pulumi.Input.fromValue(map['contentId'] as String),
-      lakeId: pulumi.Input.fromValue(map['lakeId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentId: pulumi.decodeInput(map['contentId'], pulumi.decodeString),
+      lakeId: pulumi.decodeInput(map['lakeId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_queued_resource_args.dart';
 import 'v2_queued_resource_state.dart';
 import 'v2_queued_resource_tpu.dart';
@@ -598,14 +599,18 @@ class V2QueuedResource extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The immutable name of the Queued Resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Defines a TPU resource.
   /// Structure is documented below.
   late final pulumi.Output<V2QueuedResourceTpu?> tpu;
+
   /// The GCP location for the Queued Resource. If it is not provided, the provider zone is used.
   late final pulumi.Output<String> zone;
 
@@ -618,15 +623,19 @@ class V2QueuedResource extends pulumi.CustomResource {
     V2QueuedResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:tpu/v2QueuedResource:V2QueuedResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:tpu/v2QueuedResource:V2QueuedResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    tpu = registerOutput<V2QueuedResourceTpu?>('tpu', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2QueuedResourceTpu.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpu = registerOutput<V2QueuedResourceTpu?>(
+      'tpu',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2QueuedResourceTpu.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -649,15 +658,19 @@ class V2QueuedResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:tpu/v2QueuedResource:V2QueuedResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:tpu/v2QueuedResource:V2QueuedResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    tpu = registerOutput<V2QueuedResourceTpu?>('tpu', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2QueuedResourceTpu.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpu = registerOutput<V2QueuedResourceTpu?>(
+      'tpu',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2QueuedResourceTpu.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -671,9 +684,13 @@ class V2QueuedResource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    tpu = registerOutput<V2QueuedResourceTpu?>('tpu', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2QueuedResourceTpu.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpu = registerOutput<V2QueuedResourceTpu?>(
+      'tpu',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2QueuedResourceTpu.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 }

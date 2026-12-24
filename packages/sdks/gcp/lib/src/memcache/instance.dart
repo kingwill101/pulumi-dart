@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_maintenance_policy.dart';
 import 'instance_maintenance_schedule.dart';
@@ -518,8 +519,10 @@ class Instance extends pulumi.CustomResource {
   /// The full name of the GCE network to connect the instance to.  If not provided,
   /// 'default' will be used.
   late final pulumi.Output<String> authorizedNetwork;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -527,6 +530,7 @@ class Instance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the instance.
   /// When a `terraform destroy` or `pulumi up` would delete the instance,
   /// the command will fail if this field is not set to false in Terraform state.
@@ -534,56 +538,75 @@ class Instance extends pulumi.CustomResource {
   /// or `terraform destroy` that would delete the instance will fail.
   /// When the field is set to false, deleting the instance is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// Endpoint for Discovery API
   late final pulumi.Output<String> discoveryEndpoint;
+
   /// A user-visible name for the instance.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Resource labels to represent user-provided metadata.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Maintenance policy for an instance.
   /// Structure is documented below.
   late final pulumi.Output<InstanceMaintenancePolicy?> maintenancePolicy;
+
   /// Output only. Published maintenance schedule.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceMaintenanceSchedule>> maintenanceSchedules;
+  late final pulumi.Output<List<InstanceMaintenanceSchedule>>
+  maintenanceSchedules;
+
   /// The full version of memcached server running on this instance.
   late final pulumi.Output<String> memcacheFullVersion;
+
   /// Additional information about the instance state, if available.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceMemcacheNode>> memcacheNodes;
+
   /// User-specified parameters for this memcache instance.
   /// Structure is documented below.
   late final pulumi.Output<InstanceMemcacheParameters?> memcacheParameters;
+
   /// The major version of Memcached software. If not provided, latest supported version will be used.
   /// Currently the latest supported major version is MEMCACHE_1_5. The minor version will be automatically
   /// determined by our system based on the latest supported minor version.
   /// Default value is `MEMCACHE_1_5`.
   /// Possible values are: `MEMCACHE_1_5`, `MEMCACHE_1_6_15`.
   late final pulumi.Output<String?> memcacheVersion;
+
   /// The resource name of the instance.
   late final pulumi.Output<String> name;
+
   /// Configuration for memcache nodes.
   /// Structure is documented below.
   late final pulumi.Output<InstanceNodeConfig> nodeConfig;
+
   /// Number of nodes in the memcache instance.
   late final pulumi.Output<int> nodeCount;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the Memcache instance. If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// Contains the name of allocated IP address ranges associated with
   /// the private service access connection for example, "test-default"
   /// associated with IP range 10.0.0.0/29.
   late final pulumi.Output<List<String>?> reservedIpRangeIds;
+
   /// Zones where memcache nodes should be provisioned.  If not
   /// provided, all zones will be used.
   late final pulumi.Output<List<String>> zones;
@@ -597,34 +620,91 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memcache/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:memcache/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     authorizedNetwork = registerOutput<String>('authorizedNetwork');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     discoveryEndpoint = registerOutput<String>('discoveryEndpoint');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     memcacheFullVersion = registerOutput<String>('memcacheFullVersion');
-    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>('memcacheNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMemcacheNode>(guardedValue, (value) => InstanceMemcacheNode.fromMap((value as Map).cast<String, dynamic>())); });
-    memcacheParameters = registerOutput<InstanceMemcacheParameters?>('memcacheParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMemcacheParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>(
+      'memcacheNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceMemcacheNode.fromMap),
+      ),
+    );
+    memcacheParameters = registerOutput<InstanceMemcacheParameters?>(
+      'memcacheParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMemcacheParameters.fromMap),
+    );
     memcacheVersion = registerOutput<String?>('memcacheVersion');
     this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<InstanceNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeConfig = registerOutput<InstanceNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceNodeConfig.fromMap),
+    );
     nodeCount = registerOutput<int>('nodeCount');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    reservedIpRangeIds = registerOutput<List<String>?>('reservedIpRangeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedIpRangeIds = registerOutput<List<String>?>(
+      'reservedIpRangeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -646,33 +726,90 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memcache/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:memcache/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authorizedNetwork = registerOutput<String>('authorizedNetwork');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     discoveryEndpoint = registerOutput<String>('discoveryEndpoint');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     memcacheFullVersion = registerOutput<String>('memcacheFullVersion');
-    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>('memcacheNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMemcacheNode>(guardedValue, (value) => InstanceMemcacheNode.fromMap((value as Map).cast<String, dynamic>())); });
-    memcacheParameters = registerOutput<InstanceMemcacheParameters?>('memcacheParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMemcacheParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>(
+      'memcacheNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceMemcacheNode.fromMap),
+      ),
+    );
+    memcacheParameters = registerOutput<InstanceMemcacheParameters?>(
+      'memcacheParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMemcacheParameters.fromMap),
+    );
     memcacheVersion = registerOutput<String?>('memcacheVersion');
     this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<InstanceNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeConfig = registerOutput<InstanceNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceNodeConfig.fromMap),
+    );
     nodeCount = registerOutput<int>('nodeCount');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    reservedIpRangeIds = registerOutput<List<String>?>('reservedIpRangeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedIpRangeIds = registerOutput<List<String>?>(
+      'reservedIpRangeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -682,7 +819,7 @@ class Instance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     authorizedNetwork = registerOutput<String>('authorizedNetwork');
@@ -691,21 +828,78 @@ class Instance extends pulumi.CustomResource {
     deletionProtection = registerOutput<bool?>('deletionProtection');
     discoveryEndpoint = registerOutput<String>('discoveryEndpoint');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMaintenanceSchedule>(guardedValue, (value) => InstanceMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<InstanceMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceMaintenanceSchedule.fromMap),
+      ),
+    );
     memcacheFullVersion = registerOutput<String>('memcacheFullVersion');
-    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>('memcacheNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceMemcacheNode>(guardedValue, (value) => InstanceMemcacheNode.fromMap((value as Map).cast<String, dynamic>())); });
-    memcacheParameters = registerOutput<InstanceMemcacheParameters?>('memcacheParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMemcacheParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memcacheNodes = registerOutput<List<InstanceMemcacheNode>>(
+      'memcacheNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceMemcacheNode.fromMap),
+      ),
+    );
+    memcacheParameters = registerOutput<InstanceMemcacheParameters?>(
+      'memcacheParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMemcacheParameters.fromMap),
+    );
     memcacheVersion = registerOutput<String?>('memcacheVersion');
-    this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<InstanceNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    nodeConfig = registerOutput<InstanceNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceNodeConfig.fromMap),
+    );
     nodeCount = registerOutput<int>('nodeCount');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    reservedIpRangeIds = registerOutput<List<String>?>('reservedIpRangeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedIpRangeIds = registerOutput<List<String>?>(
+      'reservedIpRangeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

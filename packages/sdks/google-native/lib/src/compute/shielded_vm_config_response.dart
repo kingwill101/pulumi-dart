@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A set of Shielded VM options.
-class ShieldedVmConfigResponse {
+class const ShieldedVmConfigResponse({
   /// Defines whether the instance has integrity monitoring enabled.
-  final pulumi.Input<bool> enableIntegrityMonitoring;
+  required final pulumi.Input<bool> enableIntegrityMonitoring,
+
   /// Defines whether the instance has Secure Boot enabled.
-  final pulumi.Input<bool> enableSecureBoot;
+  required final pulumi.Input<bool> enableSecureBoot,
+
   /// Defines whether the instance has the vTPM enabled.
-  final pulumi.Input<bool> enableVtpm;
-
-  /// Creates a new [ShieldedVmConfigResponse].
-  /// [enableIntegrityMonitoring] Defines whether the instance has integrity monitoring enabled.
-  /// [enableSecureBoot] Defines whether the instance has Secure Boot enabled.
-  /// [enableVtpm] Defines whether the instance has the vTPM enabled.
-  const ShieldedVmConfigResponse({
-    required this.enableIntegrityMonitoring,
-    required this.enableSecureBoot,
-    required this.enableVtpm,
-  });
-
+  required final pulumi.Input<bool> enableVtpm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIntegrityMonitoring': enableIntegrityMonitoring,
@@ -29,11 +21,17 @@ class ShieldedVmConfigResponse {
     };
   }
 
-  factory ShieldedVmConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ShieldedVmConfigResponse(
-      enableIntegrityMonitoring: pulumi.Input.fromValue(map['enableIntegrityMonitoring'] as bool),
-      enableSecureBoot: pulumi.Input.fromValue(map['enableSecureBoot'] as bool),
-      enableVtpm: pulumi.Input.fromValue(map['enableVtpm'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIntegrityMonitoring: pulumi.decodeInput(
+        map['enableIntegrityMonitoring'],
+        pulumi.decodeBool,
+      ),
+      enableSecureBoot: pulumi.decodeInput(
+        map['enableSecureBoot'],
+        pulumi.decodeBool,
+      ),
+      enableVtpm: pulumi.decodeInput(map['enableVtpm'], pulumi.decodeBool),
     );
   }
 }

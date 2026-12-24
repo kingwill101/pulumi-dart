@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'experiment_template_action.dart';
 import 'experiment_template_args.dart';
 import 'experiment_template_experiment_options.dart';
@@ -1208,25 +1209,38 @@ import 'experiment_template_target.dart';
 class ExperimentTemplate extends pulumi.CustomResource {
   /// Action to be performed during an experiment. See below.
   late final pulumi.Output<List<ExperimentTemplateAction>> actions;
+
   /// Description for the experiment template.
   late final pulumi.Output<String> description;
+
   /// Experiment options for the experiment template. See experimentOptions below for more details!
-  late final pulumi.Output<ExperimentTemplateExperimentOptions> experimentOptions;
+  late final pulumi.Output<ExperimentTemplateExperimentOptions>
+  experimentOptions;
+
   /// Configuration for [experiment reporting](https://docs.aws.amazon.com/fis/latest/userguide/experiment-report-configuration.html). See below.
-  late final pulumi.Output<ExperimentTemplateExperimentReportConfiguration?> experimentReportConfiguration;
+  late final pulumi.Output<ExperimentTemplateExperimentReportConfiguration?>
+  experimentReportConfiguration;
+
   /// Configuration for experiment logging. See below.
-  late final pulumi.Output<ExperimentTemplateLogConfiguration?> logConfiguration;
+  late final pulumi.Output<ExperimentTemplateLogConfiguration?>
+  logConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of an IAM role that grants the AWS FIS service permission to perform service actions on your behalf.
   late final pulumi.Output<String> roleArn;
+
   /// When an ongoing experiment should be stopped. See below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<List<ExperimentTemplateStopCondition>> stopConditions;
+  late final pulumi.Output<List<ExperimentTemplateStopCondition>>
+  stopConditions;
+
   /// Key-value mapping of tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Target of an action. See below.
   late final pulumi.Output<List<ExperimentTemplateTarget>?> targets;
 
@@ -1239,22 +1253,76 @@ class ExperimentTemplate extends pulumi.CustomResource {
     ExperimentTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fis/experimentTemplate:ExperimentTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    actions = registerOutput<List<ExperimentTemplateAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateAction>(guardedValue, (value) => ExperimentTemplateAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:fis/experimentTemplate:ExperimentTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    actions = registerOutput<List<ExperimentTemplateAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateAction.fromMap),
+      ),
+    );
     description = registerOutput<String>('description');
-    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>('experimentOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    experimentReportConfiguration = registerOutput<ExperimentTemplateExperimentReportConfiguration?>('experimentReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>(
+      'experimentOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateExperimentOptions.fromMap,
+      ),
+    );
+    experimentReportConfiguration =
+        registerOutput<ExperimentTemplateExperimentReportConfiguration?>(
+          'experimentReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExperimentTemplateExperimentReportConfiguration.fromMap,
+          ),
+        );
+    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>('stopConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateStopCondition>(guardedValue, (value) => ExperimentTemplateStopCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ExperimentTemplateTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateTarget>(guardedValue, (value) => ExperimentTemplateTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>(
+      'stopConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExperimentTemplateStopCondition.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ExperimentTemplateTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateTarget.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ExperimentTemplate] resource's state with the given [name] and [id].
@@ -1276,22 +1344,76 @@ class ExperimentTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fis/experimentTemplate:ExperimentTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<ExperimentTemplateAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateAction>(guardedValue, (value) => ExperimentTemplateAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:fis/experimentTemplate:ExperimentTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<ExperimentTemplateAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateAction.fromMap),
+      ),
+    );
     description = registerOutput<String>('description');
-    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>('experimentOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    experimentReportConfiguration = registerOutput<ExperimentTemplateExperimentReportConfiguration?>('experimentReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>(
+      'experimentOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateExperimentOptions.fromMap,
+      ),
+    );
+    experimentReportConfiguration =
+        registerOutput<ExperimentTemplateExperimentReportConfiguration?>(
+          'experimentReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExperimentTemplateExperimentReportConfiguration.fromMap,
+          ),
+        );
+    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>('stopConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateStopCondition>(guardedValue, (value) => ExperimentTemplateStopCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ExperimentTemplateTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateTarget>(guardedValue, (value) => ExperimentTemplateTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>(
+      'stopConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExperimentTemplateStopCondition.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ExperimentTemplateTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateTarget.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ExperimentTemplate] resource.
@@ -1303,16 +1425,70 @@ class ExperimentTemplate extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<ExperimentTemplateAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateAction>(guardedValue, (value) => ExperimentTemplateAction.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<ExperimentTemplateAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateAction.fromMap),
+      ),
+    );
     description = registerOutput<String>('description');
-    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>('experimentOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    experimentReportConfiguration = registerOutput<ExperimentTemplateExperimentReportConfiguration?>('experimentReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateExperimentReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperimentTemplateLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    experimentOptions = registerOutput<ExperimentTemplateExperimentOptions>(
+      'experimentOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateExperimentOptions.fromMap,
+      ),
+    );
+    experimentReportConfiguration =
+        registerOutput<ExperimentTemplateExperimentReportConfiguration?>(
+          'experimentReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExperimentTemplateExperimentReportConfiguration.fromMap,
+          ),
+        );
+    logConfiguration = registerOutput<ExperimentTemplateLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExperimentTemplateLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>('stopConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateStopCondition>(guardedValue, (value) => ExperimentTemplateStopCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<ExperimentTemplateTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperimentTemplateTarget>(guardedValue, (value) => ExperimentTemplateTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    stopConditions = registerOutput<List<ExperimentTemplateStopCondition>>(
+      'stopConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExperimentTemplateStopCondition.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<ExperimentTemplateTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateTarget.fromMap),
+      ),
+    );
   }
 }

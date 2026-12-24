@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff {
+class const GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff({
   /// The maximum duration the backoff delay can accrue to for container restarts.
-  final pulumi.Input<String> maxContainerRestartPeriod;
-
-  /// Creates a new [GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff].
-  /// [maxContainerRestartPeriod] The maximum duration the backoff delay can accrue to for container restarts.
-  const GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff({
-    required this.maxContainerRestartPeriod,
-  });
-
+  required final pulumi.Input<String> maxContainerRestartPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxContainerRestartPeriod': maxContainerRestartPeriod,
     };
   }
 
-  factory GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolNodeConfigKubeletConfigCrashLoopBackOff(
-      maxContainerRestartPeriod: pulumi.Input.fromValue(map['maxContainerRestartPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxContainerRestartPeriod: pulumi.decodeInput(
+        map['maxContainerRestartPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

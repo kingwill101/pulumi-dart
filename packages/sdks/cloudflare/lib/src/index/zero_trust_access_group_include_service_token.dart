@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupIncludeServiceToken {
+class const ZeroTrustAccessGroupIncludeServiceToken({
   /// The ID of a Service Token.
-  final pulumi.Input<String> tokenId;
-
-  /// Creates a new [ZeroTrustAccessGroupIncludeServiceToken].
-  /// [tokenId] The ID of a Service Token.
-  const ZeroTrustAccessGroupIncludeServiceToken({
-    required this.tokenId,
-  });
-
+  required final pulumi.Input<String> tokenId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tokenId': tokenId,
-    };
+    return <String, dynamic>{'tokenId': tokenId};
   }
 
-  factory ZeroTrustAccessGroupIncludeServiceToken.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupIncludeServiceToken(
-      tokenId: pulumi.Input.fromValue(map['tokenId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tokenId: pulumi.decodeInput(map['tokenId'], pulumi.decodeString),
     );
   }
 }

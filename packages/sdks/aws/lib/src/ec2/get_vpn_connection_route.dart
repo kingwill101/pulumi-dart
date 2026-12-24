@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpnConnectionRoute {
+class const GetVpnConnectionRoute({
   /// CIDR block associated with the local subnet of the customer data center.
-  final pulumi.Input<String> destinationCidrBlock;
+  required final pulumi.Input<String> destinationCidrBlock,
+
   /// How the routes were provided.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Current state of the static route.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetVpnConnectionRoute].
-  /// [destinationCidrBlock] CIDR block associated with the local subnet of the customer data center.
-  /// [source] How the routes were provided.
-  /// [state] Current state of the static route.
-  const GetVpnConnectionRoute({
-    required this.destinationCidrBlock,
-    required this.source,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationCidrBlock': destinationCidrBlock,
@@ -28,11 +20,14 @@ class GetVpnConnectionRoute {
     };
   }
 
-  factory GetVpnConnectionRoute.fromMap(Map<String, dynamic> map) {
-    return GetVpnConnectionRoute(
-      destinationCidrBlock: pulumi.Input.fromValue(map['destinationCidrBlock'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationCidrBlock: pulumi.decodeInput(
+        map['destinationCidrBlock'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

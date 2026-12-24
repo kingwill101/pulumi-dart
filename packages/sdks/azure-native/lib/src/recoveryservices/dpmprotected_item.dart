@@ -1,96 +1,72 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dpmprotected_item_extended_info.dart';
 
 /// Additional information on Backup engine specific backup item.
-class DPMProtectedItem {
+class const DPMProtectedItem({
   /// Backup Management server protecting this backup item
-  final pulumi.Input<String?>? backupEngineName;
+  final pulumi.Input<String?>? backupEngineName,
+
   /// Name of the backup set the backup item belongs to
-  final pulumi.Input<String?>? backupSetName;
+  final pulumi.Input<String?>? backupSetName,
+
   /// Unique name of container
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// Create mode to indicate recovery of existing soft deleted data source or creation of new data source.
-  final pulumi.Input<dynamic>? createMode;
+  final pulumi.Input<dynamic>? createMode,
+
   /// Time for deferred deletion in UTC
-  final pulumi.Input<String?>? deferredDeleteTimeInUTC;
+  final pulumi.Input<String?>? deferredDeleteTimeInUTC,
+
   /// Time remaining before the DS marked for deferred delete is permanently deleted
-  final pulumi.Input<String?>? deferredDeleteTimeRemaining;
+  final pulumi.Input<String?>? deferredDeleteTimeRemaining,
+
   /// Extended info of the backup item.
-  final pulumi.Input<DPMProtectedItemExtendedInfo?>? extendedInfo;
+  final pulumi.Input<DPMProtectedItemExtendedInfo?>? extendedInfo,
+
   /// Friendly name of the managed item
-  final pulumi.Input<String?>? friendlyName;
+  final pulumi.Input<String?>? friendlyName,
+
   /// Flag to identify whether datasource is protected in archive
-  final pulumi.Input<bool?>? isArchiveEnabled;
+  final pulumi.Input<bool?>? isArchiveEnabled,
+
   /// Flag to identify whether the deferred deleted DS is to be purged soon
-  final pulumi.Input<bool?>? isDeferredDeleteScheduleUpcoming;
+  final pulumi.Input<bool?>? isDeferredDeleteScheduleUpcoming,
+
   /// Flag to identify that deferred deleted DS is to be moved into Pause state
-  final pulumi.Input<bool?>? isRehydrate;
+  final pulumi.Input<bool?>? isRehydrate,
+
   /// Flag to identify whether the DS is scheduled for deferred delete
-  final pulumi.Input<bool?>? isScheduledForDeferredDelete;
+  final pulumi.Input<bool?>? isScheduledForDeferredDelete,
+
   /// Timestamp when the last (latest) backup copy was created for this backup item.
-  final pulumi.Input<String?>? lastRecoveryPoint;
+  final pulumi.Input<String?>? lastRecoveryPoint,
+
   /// ID of the backup policy with which this item is backed up.
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// Name of the policy used for protection
-  final pulumi.Input<String?>? policyName;
+  final pulumi.Input<String?>? policyName,
+
   /// backup item type.
   /// Expected value is 'DPMProtectedItem'.
-  final pulumi.Input<String> protectedItemType;
+  required final pulumi.Input<String> protectedItemType,
+
   /// Protection state of the backup engine
-  final pulumi.Input<dynamic>? protectionState;
+  final pulumi.Input<dynamic>? protectionState,
+
   /// ResourceGuardOperationRequests on which LAC check will be performed
-  final pulumi.Input<List<String>?>? resourceGuardOperationRequests;
+  final pulumi.Input<List<String>?>? resourceGuardOperationRequests,
+
   /// Soft delete retention period in days
-  final pulumi.Input<int?>? softDeleteRetentionPeriodInDays;
+  final pulumi.Input<int?>? softDeleteRetentionPeriodInDays,
+
   /// ARM ID of the resource to be backed up.
-  final pulumi.Input<String?>? sourceResourceId;
-
-  /// Creates a new [DPMProtectedItem].
-  /// [backupEngineName] Backup Management server protecting this backup item
-  /// [backupSetName] Name of the backup set the backup item belongs to
-  /// [containerName] Unique name of container
-  /// [createMode] Create mode to indicate recovery of existing soft deleted data source or creation of new data source.
-  /// [deferredDeleteTimeInUTC] Time for deferred deletion in UTC
-  /// [deferredDeleteTimeRemaining] Time remaining before the DS marked for deferred delete is permanently deleted
-  /// [extendedInfo] Extended info of the backup item.
-  /// [friendlyName] Friendly name of the managed item
-  /// [isArchiveEnabled] Flag to identify whether datasource is protected in archive
-  /// [isDeferredDeleteScheduleUpcoming] Flag to identify whether the deferred deleted DS is to be purged soon
-  /// [isRehydrate] Flag to identify that deferred deleted DS is to be moved into Pause state
-  /// [isScheduledForDeferredDelete] Flag to identify whether the DS is scheduled for deferred delete
-  /// [lastRecoveryPoint] Timestamp when the last (latest) backup copy was created for this backup item.
-  /// [policyId] ID of the backup policy with which this item is backed up.
-  /// [policyName] Name of the policy used for protection
-  /// [protectedItemType] backup item type.
-  /// [protectionState] Protection state of the backup engine
-  /// [resourceGuardOperationRequests] ResourceGuardOperationRequests on which LAC check will be performed
-  /// [softDeleteRetentionPeriodInDays] Soft delete retention period in days
-  /// [sourceResourceId] ARM ID of the resource to be backed up.
-  const DPMProtectedItem({
-    this.backupEngineName,
-    this.backupSetName,
-    this.containerName,
-    this.createMode,
-    this.deferredDeleteTimeInUTC,
-    this.deferredDeleteTimeRemaining,
-    this.extendedInfo,
-    this.friendlyName,
-    this.isArchiveEnabled,
-    this.isDeferredDeleteScheduleUpcoming,
-    this.isRehydrate,
-    this.isScheduledForDeferredDelete,
-    this.lastRecoveryPoint,
-    this.policyId,
-    this.policyName,
-    required this.protectedItemType,
-    this.protectionState,
-    this.resourceGuardOperationRequests,
-    this.softDeleteRetentionPeriodInDays,
-    this.sourceResourceId,
-  });
-
+  final pulumi.Input<String?>? sourceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupEngineName': ?backupEngineName,
@@ -99,7 +75,11 @@ class DPMProtectedItem {
       'createMode': ?createMode,
       'deferredDeleteTimeInUTC': ?deferredDeleteTimeInUTC,
       'deferredDeleteTimeRemaining': ?deferredDeleteTimeRemaining,
-      'extendedInfo': ?pulumi.Input.mapOptionalInputValue<DPMProtectedItemExtendedInfo, Map<String, dynamic>>(extendedInfo, (value) => value.toMap()),
+      'extendedInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            DPMProtectedItemExtendedInfo,
+            Map<String, dynamic>
+          >(extendedInfo, (value) => value.toMap()),
       'friendlyName': ?friendlyName,
       'isArchiveEnabled': ?isArchiveEnabled,
       'isDeferredDeleteScheduleUpcoming': ?isDeferredDeleteScheduleUpcoming,
@@ -116,28 +96,88 @@ class DPMProtectedItem {
     };
   }
 
-  factory DPMProtectedItem.fromMap(Map<String, dynamic> map) {
-    return DPMProtectedItem(
-      backupEngineName: (() { final guardedValue = map['backupEngineName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      backupSetName: (() { final guardedValue = map['backupSetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createMode: (() { final guardedValue = map['createMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      deferredDeleteTimeInUTC: (() { final guardedValue = map['deferredDeleteTimeInUTC']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deferredDeleteTimeRemaining: (() { final guardedValue = map['deferredDeleteTimeRemaining']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extendedInfo: (() { final guardedValue = map['extendedInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DPMProtectedItemExtendedInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isArchiveEnabled: (() { final guardedValue = map['isArchiveEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isDeferredDeleteScheduleUpcoming: (() { final guardedValue = map['isDeferredDeleteScheduleUpcoming']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isRehydrate: (() { final guardedValue = map['isRehydrate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isScheduledForDeferredDelete: (() { final guardedValue = map['isScheduledForDeferredDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastRecoveryPoint: (() { final guardedValue = map['lastRecoveryPoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectedItemType: pulumi.Input.fromValue(map['protectedItemType'] as String),
-      protectionState: (() { final guardedValue = map['protectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGuardOperationRequests: (() { final guardedValue = map['resourceGuardOperationRequests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      softDeleteRetentionPeriodInDays: (() { final guardedValue = map['softDeleteRetentionPeriodInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupEngineName: pulumi.decodeOptionalInput(
+        map['backupEngineName'],
+        pulumi.decodeString,
+      ),
+      backupSetName: pulumi.decodeOptionalInput(
+        map['backupSetName'],
+        pulumi.decodeString,
+      ),
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      createMode: pulumi.decodeOptionalInput(
+        map['createMode'],
+        (value) => value,
+      ),
+      deferredDeleteTimeInUTC: pulumi.decodeOptionalInput(
+        map['deferredDeleteTimeInUTC'],
+        pulumi.decodeString,
+      ),
+      deferredDeleteTimeRemaining: pulumi.decodeOptionalInput(
+        map['deferredDeleteTimeRemaining'],
+        pulumi.decodeString,
+      ),
+      extendedInfo: pulumi.decodeOptionalObjectInput(
+        map['extendedInfo'],
+        DPMProtectedItemExtendedInfo.fromMap,
+      ),
+      friendlyName: pulumi.decodeOptionalInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      isArchiveEnabled: pulumi.decodeOptionalInput(
+        map['isArchiveEnabled'],
+        pulumi.decodeBool,
+      ),
+      isDeferredDeleteScheduleUpcoming: pulumi.decodeOptionalInput(
+        map['isDeferredDeleteScheduleUpcoming'],
+        pulumi.decodeBool,
+      ),
+      isRehydrate: pulumi.decodeOptionalInput(
+        map['isRehydrate'],
+        pulumi.decodeBool,
+      ),
+      isScheduledForDeferredDelete: pulumi.decodeOptionalInput(
+        map['isScheduledForDeferredDelete'],
+        pulumi.decodeBool,
+      ),
+      lastRecoveryPoint: pulumi.decodeOptionalInput(
+        map['lastRecoveryPoint'],
+        pulumi.decodeString,
+      ),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      protectedItemType: pulumi.decodeInput(
+        map['protectedItemType'],
+        pulumi.decodeString,
+      ),
+      protectionState: pulumi.decodeOptionalInput(
+        map['protectionState'],
+        (value) => value,
+      ),
+      resourceGuardOperationRequests: pulumi.decodeOptionalInput(
+        map['resourceGuardOperationRequests'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      softDeleteRetentionPeriodInDays: pulumi.decodeOptionalInput(
+        map['softDeleteRetentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

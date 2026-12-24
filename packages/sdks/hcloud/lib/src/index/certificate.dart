@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -25,17 +26,29 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'hcloud:index/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     certificate = registerOutput<String>('certificate');
     created = registerOutput<String>('created');
-    domainNames = registerOutput<List<String>>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     notValidAfter = registerOutput<String>('notValidAfter');
     notValidBefore = registerOutput<String>('notValidBefore');
@@ -62,16 +75,28 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
     created = registerOutput<String>('created');
-    domainNames = registerOutput<List<String>>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     notValidAfter = registerOutput<String>('notValidAfter');
     notValidBefore = registerOutput<String>('notValidBefore');
@@ -86,15 +111,27 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     certificate = registerOutput<String>('certificate');
     created = registerOutput<String>('created');
-    domainNames = registerOutput<List<String>>('domainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainNames = registerOutput<List<String>>(
+      'domainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     notValidAfter = registerOutput<String>('notValidAfter');
     notValidBefore = registerOutput<String>('notValidBefore');
     privateKey = registerOutput<String>('privateKey', isSecret: true);

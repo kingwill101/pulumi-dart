@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Accepted protocol schemes.
-enum FrontDoorProtocol implements pulumi.PulumiEnum<String> {
+enum FrontDoorProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   http("Http"),
   https("Https");
 
-  const FrontDoorProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FrontDoorProtocol fromValue(String value) {
-    for (final item in FrontDoorProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FrontDoorProtocol value: $value');
-  }
+  static FrontDoorProtocol fromValue(String value) => switch (value) {
+    "Http" => .http,
+    "Https" => .https,
+    _ => throw ArgumentError('Unknown FrontDoorProtocol value: $value'),
+  };
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetComputeEnvironmentUpdatePolicy {
+class const GetComputeEnvironmentUpdatePolicy({
   /// Time, in minutes, that a job can run before the compute environment infrastructure is updated.
-  final pulumi.Input<int> jobExecutionTimeoutMinutes;
+  required final pulumi.Input<int> jobExecutionTimeoutMinutes,
+
   /// Whether running jobs are terminated when the compute environment infrastructure is updated.
-  final pulumi.Input<bool> terminateJobsOnUpdate;
-
-  /// Creates a new [GetComputeEnvironmentUpdatePolicy].
-  /// [jobExecutionTimeoutMinutes] Time, in minutes, that a job can run before the compute environment infrastructure is updated.
-  /// [terminateJobsOnUpdate] Whether running jobs are terminated when the compute environment infrastructure is updated.
-  const GetComputeEnvironmentUpdatePolicy({
-    required this.jobExecutionTimeoutMinutes,
-    required this.terminateJobsOnUpdate,
-  });
-
+  required final pulumi.Input<bool> terminateJobsOnUpdate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobExecutionTimeoutMinutes': jobExecutionTimeoutMinutes,
@@ -23,10 +16,16 @@ class GetComputeEnvironmentUpdatePolicy {
     };
   }
 
-  factory GetComputeEnvironmentUpdatePolicy.fromMap(Map<String, dynamic> map) {
-    return GetComputeEnvironmentUpdatePolicy(
-      jobExecutionTimeoutMinutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['jobExecutionTimeoutMinutes'])),
-      terminateJobsOnUpdate: pulumi.Input.fromValue(map['terminateJobsOnUpdate'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobExecutionTimeoutMinutes: pulumi.decodeInput(
+        map['jobExecutionTimeoutMinutes'],
+        pulumi.decodeInt,
+      ),
+      terminateJobsOnUpdate: pulumi.decodeInput(
+        map['terminateJobsOnUpdate'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

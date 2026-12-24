@@ -1,63 +1,79 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_metric_threshold.dart';
 
-class CustomMonitoringSignal {
+class const CustomMonitoringSignal({
   /// [Required] Reference to the component asset used to calculate the custom metrics.
-  final pulumi.Input<String> componentId;
+  required final pulumi.Input<String> componentId,
+
   /// Monitoring assets to take as input. Key is the component input port name, value is the data asset.
-  final pulumi.Input<Map<String, dynamic>?>? inputAssets;
+  final pulumi.Input<Map<String, dynamic>?>? inputAssets,
+
   /// Extra component parameters to take as input. Key is the component literal input port name, value is the parameter value.
-  final pulumi.Input<Map<String, dynamic>?>? inputs;
+  final pulumi.Input<Map<String, dynamic>?>? inputs,
+
   /// [Required] A list of metrics to calculate and their associated thresholds.
-  final pulumi.Input<List<CustomMetricThreshold>> metricThresholds;
+  required final pulumi.Input<List<CustomMetricThreshold>> metricThresholds,
+
   /// The current notification mode for this signal.
-  final pulumi.Input<List<dynamic>?>? notificationTypes;
+  final pulumi.Input<List<dynamic>?>? notificationTypes,
+
   /// Property dictionary. Properties can be added, but not removed or altered.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Expected value is 'Custom'.
-  final pulumi.Input<String> signalType;
-
-  /// Creates a new [CustomMonitoringSignal].
-  /// [componentId] [Required] Reference to the component asset used to calculate the custom metrics.
-  /// [inputAssets] Monitoring assets to take as input. Key is the component input port name, value is the data asset.
-  /// [inputs] Extra component parameters to take as input. Key is the component literal input port name, value is the parameter value.
-  /// [metricThresholds] [Required] A list of metrics to calculate and their associated thresholds.
-  /// [notificationTypes] The current notification mode for this signal.
-  /// [properties] Property dictionary. Properties can be added, but not removed or altered.
-  /// [signalType] Expected value is 'Custom'.
-  const CustomMonitoringSignal({
-    required this.componentId,
-    this.inputAssets,
-    this.inputs,
-    required this.metricThresholds,
-    this.notificationTypes,
-    this.properties,
-    required this.signalType,
-  });
-
+  required final pulumi.Input<String> signalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': componentId,
       'inputAssets': ?inputAssets,
       'inputs': ?inputs,
-      'metricThresholds': pulumi.Input.mapInputValue<List<CustomMetricThreshold>, List<Map<String, dynamic>>>(metricThresholds, (value) => pulumi.Input.encodeList<CustomMetricThreshold, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'metricThresholds':
+          pulumi.Input.mapInputValue<
+            List<CustomMetricThreshold>,
+            List<Map<String, dynamic>>
+          >(
+            metricThresholds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomMetricThreshold,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'notificationTypes': ?notificationTypes,
       'properties': ?properties,
       'signalType': signalType,
     };
   }
 
-  factory CustomMonitoringSignal.fromMap(Map<String, dynamic> map) {
-    return CustomMonitoringSignal(
-      componentId: pulumi.Input.fromValue(map['componentId'] as String),
-      inputAssets: (() { final guardedValue = map['inputAssets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      inputs: (() { final guardedValue = map['inputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      metricThresholds: pulumi.Input.fromValue(pulumi.Input.decodeList<CustomMetricThreshold>(map['metricThresholds']!, (value) => CustomMetricThreshold.fromMap((value as Map).cast<String, dynamic>()))),
-      notificationTypes: (() { final guardedValue = map['notificationTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      signalType: pulumi.Input.fromValue(map['signalType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentId: pulumi.decodeInput(map['componentId'], pulumi.decodeString),
+      inputAssets: pulumi.decodeOptionalInput(
+        map['inputAssets'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      inputs: pulumi.decodeOptionalInput(
+        map['inputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      metricThresholds: pulumi.decodeInput(
+        map['metricThresholds'],
+        (value) =>
+            pulumi.decodeObjectList(value, CustomMetricThreshold.fromMap),
+      ),
+      notificationTypes: pulumi.decodeOptionalInput(
+        map['notificationTypes'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
 }

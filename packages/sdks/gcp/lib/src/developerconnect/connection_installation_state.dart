@@ -2,13 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionInstallationState {
+class const ConnectionInstallationState({
   /// Output only. Link to follow for next action. Empty string if the installation is already
   /// complete.
-  final pulumi.Input<String?>? actionUri;
+  final pulumi.Input<String?>? actionUri,
+
   /// Output only. Message of what the user should do next to continue the installation.
   /// Empty string if the installation is already complete.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// (Output)
   /// Output only. Current step of the installation process.
   /// Possible values:
@@ -17,18 +19,8 @@ class ConnectionInstallationState {
   /// PENDING_USER_OAUTH
   /// PENDING_INSTALL_APP
   /// COMPLETE
-  final pulumi.Input<String?>? stage;
-
-  /// Creates a new [ConnectionInstallationState].
-  /// [actionUri] Output only. Link to follow for next action. Empty string if the installation is already
-  /// [message] Output only. Message of what the user should do next to continue the installation.
-  /// [stage] (Output)
-  const ConnectionInstallationState({
-    this.actionUri,
-    this.message,
-    this.stage,
-  });
-
+  final pulumi.Input<String?>? stage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionUri': ?actionUri,
@@ -37,11 +29,14 @@ class ConnectionInstallationState {
     };
   }
 
-  factory ConnectionInstallationState.fromMap(Map<String, dynamic> map) {
-    return ConnectionInstallationState(
-      actionUri: (() { final guardedValue = map['actionUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stage: (() { final guardedValue = map['stage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionUri: pulumi.decodeOptionalInput(
+        map['actionUri'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      stage: pulumi.decodeOptionalInput(map['stage'], pulumi.decodeString),
     );
   }
 }

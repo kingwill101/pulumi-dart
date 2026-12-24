@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SANs for certificate.
-class SanForCertResponse {
+class const SanForCertResponse({
   /// DNS SANs.
-  final pulumi.Input<List<String>> dns;
+  required final pulumi.Input<List<String>> dns,
+
   /// IP address SANs.
-  final pulumi.Input<List<String>> ip;
-
-  /// Creates a new [SanForCertResponse].
-  /// [dns] DNS SANs.
-  /// [ip] IP address SANs.
-  const SanForCertResponse({
-    required this.dns,
-    required this.ip,
-  });
-
+  required final pulumi.Input<List<String>> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dns': dns,
-      'ip': ip,
-    };
+    return <String, dynamic>{'dns': dns, 'ip': ip};
   }
 
-  factory SanForCertResponse.fromMap(Map<String, dynamic> map) {
-    return SanForCertResponse(
-      dns: pulumi.Input.fromValue((map['dns'] as List).cast<String>()),
-      ip: pulumi.Input.fromValue((map['ip'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dns: pulumi.decodeInput(
+        map['dns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ip: pulumi.decodeInput(
+        map['ip'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

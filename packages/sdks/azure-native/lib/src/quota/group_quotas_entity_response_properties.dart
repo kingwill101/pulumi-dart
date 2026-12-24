@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupQuotasEntityResponseProperties {
+class const GroupQuotasEntityResponseProperties({
   /// Display name of the GroupQuota entity.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Provisioning state of the operation.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [GroupQuotasEntityResponseProperties].
-  /// [displayName] Display name of the GroupQuota entity.
-  /// [provisioningState] Provisioning state of the operation.
-  const GroupQuotasEntityResponseProperties({
-    this.displayName,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -23,10 +16,16 @@ class GroupQuotasEntityResponseProperties {
     };
   }
 
-  factory GroupQuotasEntityResponseProperties.fromMap(Map<String, dynamic> map) {
-    return GroupQuotasEntityResponseProperties(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

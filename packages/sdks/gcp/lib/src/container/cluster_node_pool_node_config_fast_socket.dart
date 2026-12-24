@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodePoolNodeConfigFastSocket {
+class const ClusterNodePoolNodeConfigFastSocket({
   /// Whether or not the NCCL Fast Socket is enabled
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterNodePoolNodeConfigFastSocket].
-  /// [enabled] Whether or not the NCCL Fast Socket is enabled
-  const ClusterNodePoolNodeConfigFastSocket({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterNodePoolNodeConfigFastSocket.fromMap(Map<String, dynamic> map) {
-    return ClusterNodePoolNodeConfigFastSocket(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

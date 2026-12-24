@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_custom_location_args.dart';
 import 'get_custom_location_result.dart';
 import 'get_resource_sync_rule_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetCustomLocationResult> getCustomLocationOutput(
   GetCustomLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:extendedlocation:getCustomLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:extendedlocation:getCustomLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomLocationResult.fromMap);
 }
 
 /// Gets the details of the resourceSyncRule with a specified resource group, subscription id Custom Location resource name and Resource Sync Rule name.
@@ -59,9 +62,11 @@ pulumi.Output<GetResourceSyncRuleResult> getResourceSyncRuleOutput(
   GetResourceSyncRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:extendedlocation:getResourceSyncRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceSyncRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:extendedlocation:getResourceSyncRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceSyncRuleResult.fromMap);
 }

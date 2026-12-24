@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_domain_args.dart';
 import 'custom_domain_developer_portal.dart';
 import 'custom_domain_gateway.dart';
@@ -675,14 +676,19 @@ import 'custom_domain_state.dart';
 class CustomDomain extends pulumi.CustomResource {
   /// The ID of the API Management service for which to configure Custom Domains. Changing this forces a new API Management Custom Domain resource to be created.
   late final pulumi.Output<String> apiManagementId;
+
   /// One or more `developerPortal` blocks as defined below.
   late final pulumi.Output<List<CustomDomainDeveloperPortal>?> developerPortals;
+
   /// One or more `gateway` blocks as defined below.
   late final pulumi.Output<List<CustomDomainGateway>?> gateways;
+
   /// One or more `management` blocks as defined below.
   late final pulumi.Output<List<CustomDomainManagement>?> managements;
+
   /// One or more `portal` blocks as defined below.
   late final pulumi.Output<List<CustomDomainPortal>?> portals;
+
   /// One or more `scm` blocks as defined below.
   late final pulumi.Output<List<CustomDomainScm>?> scms;
 
@@ -695,17 +701,49 @@ class CustomDomain extends pulumi.CustomResource {
     CustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/customDomain:CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/customDomain:CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
-    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>('developerPortals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainDeveloperPortal>(guardedValue, (value) => CustomDomainDeveloperPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    gateways = registerOutput<List<CustomDomainGateway>?>('gateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainGateway>(guardedValue, (value) => CustomDomainGateway.fromMap((value as Map).cast<String, dynamic>())); });
-    managements = registerOutput<List<CustomDomainManagement>?>('managements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainManagement>(guardedValue, (value) => CustomDomainManagement.fromMap((value as Map).cast<String, dynamic>())); });
-    portals = registerOutput<List<CustomDomainPortal>?>('portals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainPortal>(guardedValue, (value) => CustomDomainPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    scms = registerOutput<List<CustomDomainScm>?>('scms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainScm>(guardedValue, (value) => CustomDomainScm.fromMap((value as Map).cast<String, dynamic>())); });
+    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>(
+      'developerPortals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainDeveloperPortal.fromMap),
+      ),
+    );
+    gateways = registerOutput<List<CustomDomainGateway>?>(
+      'gateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainGateway.fromMap),
+      ),
+    );
+    managements = registerOutput<List<CustomDomainManagement>?>(
+      'managements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainManagement.fromMap),
+      ),
+    );
+    portals = registerOutput<List<CustomDomainPortal>?>(
+      'portals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainPortal.fromMap),
+      ),
+    );
+    scms = registerOutput<List<CustomDomainScm>?>(
+      'scms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainScm.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [CustomDomain] resource's state with the given [name] and [id].
@@ -727,17 +765,49 @@ class CustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/customDomain:CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/customDomain:CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
-    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>('developerPortals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainDeveloperPortal>(guardedValue, (value) => CustomDomainDeveloperPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    gateways = registerOutput<List<CustomDomainGateway>?>('gateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainGateway>(guardedValue, (value) => CustomDomainGateway.fromMap((value as Map).cast<String, dynamic>())); });
-    managements = registerOutput<List<CustomDomainManagement>?>('managements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainManagement>(guardedValue, (value) => CustomDomainManagement.fromMap((value as Map).cast<String, dynamic>())); });
-    portals = registerOutput<List<CustomDomainPortal>?>('portals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainPortal>(guardedValue, (value) => CustomDomainPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    scms = registerOutput<List<CustomDomainScm>?>('scms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainScm>(guardedValue, (value) => CustomDomainScm.fromMap((value as Map).cast<String, dynamic>())); });
+    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>(
+      'developerPortals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainDeveloperPortal.fromMap),
+      ),
+    );
+    gateways = registerOutput<List<CustomDomainGateway>?>(
+      'gateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainGateway.fromMap),
+      ),
+    );
+    managements = registerOutput<List<CustomDomainManagement>?>(
+      'managements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainManagement.fromMap),
+      ),
+    );
+    portals = registerOutput<List<CustomDomainPortal>?>(
+      'portals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainPortal.fromMap),
+      ),
+    );
+    scms = registerOutput<List<CustomDomainScm>?>(
+      'scms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainScm.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomDomain] resource.
@@ -750,10 +820,42 @@ class CustomDomain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
-    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>('developerPortals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainDeveloperPortal>(guardedValue, (value) => CustomDomainDeveloperPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    gateways = registerOutput<List<CustomDomainGateway>?>('gateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainGateway>(guardedValue, (value) => CustomDomainGateway.fromMap((value as Map).cast<String, dynamic>())); });
-    managements = registerOutput<List<CustomDomainManagement>?>('managements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainManagement>(guardedValue, (value) => CustomDomainManagement.fromMap((value as Map).cast<String, dynamic>())); });
-    portals = registerOutput<List<CustomDomainPortal>?>('portals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainPortal>(guardedValue, (value) => CustomDomainPortal.fromMap((value as Map).cast<String, dynamic>())); });
-    scms = registerOutput<List<CustomDomainScm>?>('scms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomDomainScm>(guardedValue, (value) => CustomDomainScm.fromMap((value as Map).cast<String, dynamic>())); });
+    developerPortals = registerOutput<List<CustomDomainDeveloperPortal>?>(
+      'developerPortals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainDeveloperPortal.fromMap),
+      ),
+    );
+    gateways = registerOutput<List<CustomDomainGateway>?>(
+      'gateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainGateway.fromMap),
+      ),
+    );
+    managements = registerOutput<List<CustomDomainManagement>?>(
+      'managements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomDomainManagement.fromMap),
+      ),
+    );
+    portals = registerOutput<List<CustomDomainPortal>?>(
+      'portals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainPortal.fromMap),
+      ),
+    );
+    scms = registerOutput<List<CustomDomainScm>?>(
+      'scms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CustomDomainScm.fromMap),
+      ),
+    );
   }
 }

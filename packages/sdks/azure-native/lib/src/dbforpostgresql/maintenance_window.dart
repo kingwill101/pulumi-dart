@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MaintenanceWindow {
   /// Indicates whether custom window is enabled or disabled.
   final pulumi.Input<String?>? customWindow;
+
   /// Day of the week to be used for maintenance window.
   final pulumi.Input<int?>? dayOfWeek;
+
   /// Start hour to be used for maintenance window.
   final pulumi.Input<int?>? startHour;
+
   /// Start minute to be used for maintenance window.
   final pulumi.Input<int?>? startMinute;
 
@@ -18,12 +21,15 @@ class MaintenanceWindow {
   /// [dayOfWeek] Day of the week to be used for maintenance window.
   /// [startHour] Start hour to be used for maintenance window.
   /// [startMinute] Start minute to be used for maintenance window.
-  MaintenanceWindow({
+  new({
     pulumi.Input<String?>? customWindow,
     pulumi.Input<int?>? dayOfWeek,
     pulumi.Input<int?>? startHour,
     pulumi.Input<int?>? startMinute,
-  }) : customWindow = customWindow ?? pulumi.Input.fromValue('Disabled'), dayOfWeek = dayOfWeek ?? pulumi.Input.fromValue(0), startHour = startHour ?? pulumi.Input.fromValue(0), startMinute = startMinute ?? pulumi.Input.fromValue(0);
+  }) : customWindow = customWindow ?? pulumi.Input.fromValue('Disabled'),
+       dayOfWeek = dayOfWeek ?? pulumi.Input.fromValue(0),
+       startHour = startHour ?? pulumi.Input.fromValue(0),
+       startMinute = startMinute ?? pulumi.Input.fromValue(0);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +40,18 @@ class MaintenanceWindow {
     };
   }
 
-  factory MaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return MaintenanceWindow(
-      customWindow: (() { final guardedValue = map['customWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dayOfWeek: (() { final guardedValue = map['dayOfWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startHour: (() { final guardedValue = map['startHour']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startMinute: (() { final guardedValue = map['startMinute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customWindow: pulumi.decodeOptionalInput(
+        map['customWindow'],
+        pulumi.decodeString,
+      ),
+      dayOfWeek: pulumi.decodeOptionalInput(map['dayOfWeek'], pulumi.decodeInt),
+      startHour: pulumi.decodeOptionalInput(map['startHour'], pulumi.decodeInt),
+      startMinute: pulumi.decodeOptionalInput(
+        map['startMinute'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

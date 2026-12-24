@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_access_point_args.dart';
 import 'multi_region_access_point_details.dart';
 import 'multi_region_access_point_state.dart';
@@ -262,18 +263,25 @@ import 'multi_region_access_point_state.dart';
 class MultiRegionAccessPoint extends pulumi.CustomResource {
   /// AWS account ID for the owner of the buckets for which you want to create a Multi-Region Access Point. Defaults to automatically determined account ID of the AWS provider.
   late final pulumi.Output<String> accountId;
+
   /// Alias for the Multi-Region Access Point.
   late final pulumi.Output<String> alias;
+
   /// ARN of the Multi-Region Access Point.
   late final pulumi.Output<String> arn;
+
   /// Configuration block containing details about the Multi-Region Access Point. See `details` Block below.
   late final pulumi.Output<MultiRegionAccessPointDetails> details;
+
   /// DNS domain name of the S3 Multi-Region Access Point in the format _`alias`_.accesspoint.s3-global.amazonaws.com. For more information, see the documentation on [Multi-Region Access Point Requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequests.html).
   late final pulumi.Output<String> domainName;
+
   /// Name of the Multi-Region Access Point.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the Multi-Region Access Point. One of: `READY`, `INCONSISTENT_ACROSS_REGIONS`, `CREATING`, `PARTIALLY_CREATED`, `PARTIALLY_DELETED`, `DELETING`.
   late final pulumi.Output<String> status;
 
@@ -286,15 +294,21 @@ class MultiRegionAccessPoint extends pulumi.CustomResource {
     MultiRegionAccessPointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPoint:MultiRegionAccessPoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/multiRegionAccessPoint:MultiRegionAccessPoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionAccessPointDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointDetails.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -320,15 +334,21 @@ class MultiRegionAccessPoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPoint:MultiRegionAccessPoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/multiRegionAccessPoint:MultiRegionAccessPoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionAccessPointDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointDetails.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -347,9 +367,15 @@ class MultiRegionAccessPoint extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionAccessPointDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointDetails.fromMap,
+      ),
+    );
     domainName = registerOutput<String>('domainName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }

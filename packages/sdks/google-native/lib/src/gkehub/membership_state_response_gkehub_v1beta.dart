@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MembershipState describes the state of a Membership resource.
-class MembershipStateResponseGkehubV1beta {
+class const MembershipStateResponseGkehubV1beta({
   /// The current state of the Membership resource.
-  final pulumi.Input<String> code;
-
-  /// Creates a new [MembershipStateResponseGkehubV1beta].
-  /// [code] The current state of the Membership resource.
-  const MembershipStateResponseGkehubV1beta({
-    required this.code,
-  });
-
+  required final pulumi.Input<String> code,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-    };
+    return <String, dynamic>{'code': code};
   }
 
-  factory MembershipStateResponseGkehubV1beta.fromMap(Map<String, dynamic> map) {
-    return MembershipStateResponseGkehubV1beta(
-      code: pulumi.Input.fromValue(map['code'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(code: pulumi.decodeInput(map['code'], pulumi.decodeString));
   }
 }

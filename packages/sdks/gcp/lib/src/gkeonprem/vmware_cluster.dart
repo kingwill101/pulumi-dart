@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vmware_cluster_anti_affinity_groups.dart';
 import 'vmware_cluster_args.dart';
 import 'vmware_cluster_authorization.dart';
@@ -1855,6 +1856,7 @@ class VMwareCluster extends pulumi.CustomResource {
   /// In the future, references to other resource types might be allowed if
   /// admin clusters are modeled as their own resources.
   late final pulumi.Output<String> adminClusterMembership;
+
   /// Annotations on the VMware User Cluster.
   /// This field has the same restrictions as Kubernetes annotations.
   /// The total size of all keys and values combined is limited to 256k.
@@ -1867,26 +1869,34 @@ class VMwareCluster extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// AAGConfig specifies whether to spread VMware User Cluster nodes across at
   /// least three physical hosts in the datacenter.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterAntiAffinityGroups> antiAffinityGroups;
+
   /// RBAC policy that will be applied and managed by GKE On-Prem.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterAuthorization?> authorization;
+
   /// Configuration for auto repairing.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterAutoRepairConfig> autoRepairConfig;
+
   /// VMware User Cluster control plane nodes must have either 1 or 3 replicas.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterControlPlaneNode> controlPlaneNode;
+
   /// The time at which VMware User Cluster was created.
   late final pulumi.Output<String> createTime;
+
   /// VmwareDataplaneV2Config specifies configuration for Dataplane V2.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterDataplaneV2> dataplaneV2;
+
   /// The time at which VMware User Cluster was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1894,30 +1904,40 @@ class VMwareCluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A human readable description of this VMware User Cluster.
   late final pulumi.Output<String?> description;
+
   /// Disable bundled ingress.
   late final pulumi.Output<bool?> disableBundledIngress;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// Enable advanced cluster. Default to false.
   late final pulumi.Output<bool?> enableAdvancedCluster;
+
   /// Enable control plane V2. Default to false.
   late final pulumi.Output<bool?> enableControlPlaneV2;
+
   /// The DNS name of VMware User Cluster's API server.
   late final pulumi.Output<String> endpoint;
+
   /// This checksum is computed by the server based on the value of other
   /// fields, and may be sent on update and delete requests to ensure the
   /// client has an up-to-date value before proceeding.
   /// Allows clients to perform consistent read-modify-writes
   /// through optimistic concurrency control.
   late final pulumi.Output<String> etag;
+
   /// Fleet configuration for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<List<VMwareClusterFleet>> fleets;
+
   /// Load Balancer configuration.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterLoadBalancer?> loadBalancer;
+
   /// The object name of the VMware OnPremUserCluster custom resource on the
   /// associated admin cluster. This field is used to support conflicting
   /// names when enrolling existing clusters to the API. When used as a part of
@@ -1929,47 +1949,63 @@ class VMwareCluster extends pulumi.CustomResource {
   /// kubectl and should expect to see the local name when viewing admin
   /// cluster controller logs.
   late final pulumi.Output<String> localName;
+
   /// The location of the resource.
   late final pulumi.Output<String> location;
+
   /// The VMware cluster name.
   late final pulumi.Output<String> name;
+
   /// The VMware User Cluster network configuration.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterNetworkConfig?> networkConfig;
+
   /// The Anthos clusters on the VMware version for your user cluster.
   late final pulumi.Output<String> onPremVersion;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// If set, there are currently changes in flight to the VMware User Cluster.
   late final pulumi.Output<bool> reconciling;
+
   /// A list of validations to skip during preflight checks.
   /// Each value may be one of: `VALIDATION_SKIP_UNSPECIFIED`, `ALL`, `WORKSTATION`, `CONFIG`, `DOCKER`, `INFRA`, `LOAD_BALANCER`, `VIPS`, `NODE_IPS`, `DNS`, `TOD`, `NET_CONFIG`, `STORAGE_DRIVER`, `PROXY`, `INTERNET`, `GCP`, `GKEHUB`, `RESERVED_IPS`, `STACKDRIVER`, `NODEPOOL_AUTOSCALING`, `OS_IMAGES`, `CLUSTER_VERSION`, `CLUSTER_HEALTH`, `WINDOWS`, `HSM_SECRET_ENCRYPTION`, `BACKUP_ADMIN`, `CONNECTIVITY`, `CLUSTER_SECRETS_CONFIG`, `CSI_WORKLOAD`, `VSPHERE_VERSION`, `MIGRATION`.
   late final pulumi.Output<List<String>?> skipValidations;
+
   /// (Output)
   /// The lifecycle state of the condition.
   late final pulumi.Output<String> state;
+
   /// (Output)
   /// Specifies the detailed validation check status
   /// Structure is documented below.
   late final pulumi.Output<List<VMwareClusterStatus>> statuses;
+
   /// Storage configuration.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterStorage> storage;
+
   /// The unique identifier of the VMware User Cluster.
   late final pulumi.Output<String> uid;
+
   /// The time at which VMware User Cluster was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// Specifies upgrade policy for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterUpgradePolicy?> upgradePolicy;
+
   /// ValidationCheck represents the result of the preflight check job.
   /// Structure is documented below.
   late final pulumi.Output<List<VMwareClusterValidationCheck>> validationChecks;
+
   /// VmwareVCenterConfig specifies vCenter config for the user cluster.
   /// Inherited from the admin cluster.
   /// Structure is documented below.
   late final pulumi.Output<VMwareClusterVcenter> vcenter;
+
   /// Enable VM tracking.
   late final pulumi.Output<bool> vmTrackingEnabled;
 
@@ -1982,46 +2018,131 @@ class VMwareCluster extends pulumi.CustomResource {
     VMwareClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkeonprem/vMwareCluster:VMwareCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:gkeonprem/vMwareCluster:VMwareCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     adminClusterMembership = registerOutput<String>('adminClusterMembership');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>('antiAffinityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAntiAffinityGroups.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authorization = registerOutput<VMwareClusterAuthorization?>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>('autoRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAutoRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>('controlPlaneNode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterControlPlaneNode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>(
+      'antiAffinityGroups',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAntiAffinityGroups.fromMap,
+      ),
+    );
+    authorization = registerOutput<VMwareClusterAuthorization?>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterAuthorization.fromMap),
+    );
+    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>(
+      'autoRepairConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAutoRepairConfig.fromMap,
+      ),
+    );
+    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>(
+      'controlPlaneNode',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterControlPlaneNode.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>('dataplaneV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterDataplaneV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>(
+      'dataplaneV2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterDataplaneV2.fromMap),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disableBundledIngress = registerOutput<bool?>('disableBundledIngress');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     enableAdvancedCluster = registerOutput<bool?>('enableAdvancedCluster');
     enableControlPlaneV2 = registerOutput<bool?>('enableControlPlaneV2');
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleets = registerOutput<List<VMwareClusterFleet>>('fleets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterFleet>(guardedValue, (value) => VMwareClusterFleet.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>('loadBalancer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterLoadBalancer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleets = registerOutput<List<VMwareClusterFleet>>(
+      'fleets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterFleet.fromMap),
+      ),
+    );
+    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>(
+      'loadBalancer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterLoadBalancer.fromMap),
+    );
     localName = registerOutput<String>('localName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<VMwareClusterNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<VMwareClusterNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterNetworkConfig.fromMap),
+    );
     onPremVersion = registerOutput<String>('onPremVersion');
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
-    skipValidations = registerOutput<List<String>?>('skipValidations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    skipValidations = registerOutput<List<String>?>(
+      'skipValidations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
-    statuses = registerOutput<List<VMwareClusterStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterStatus>(guardedValue, (value) => VMwareClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    storage = registerOutput<VMwareClusterStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statuses = registerOutput<List<VMwareClusterStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterStatus.fromMap),
+      ),
+    );
+    storage = registerOutput<VMwareClusterStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterStorage.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>('validationChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterValidationCheck>(guardedValue, (value) => VMwareClusterValidationCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    vcenter = registerOutput<VMwareClusterVcenter>('vcenter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterVcenter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterUpgradePolicy.fromMap),
+    );
+    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>(
+      'validationChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VMwareClusterValidationCheck.fromMap,
+        ),
+      ),
+    );
+    vcenter = registerOutput<VMwareClusterVcenter>(
+      'vcenter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterVcenter.fromMap),
+    );
     vmTrackingEnabled = registerOutput<bool>('vmTrackingEnabled');
   }
 
@@ -2044,46 +2165,131 @@ class VMwareCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkeonprem/vMwareCluster:VMwareCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:gkeonprem/vMwareCluster:VMwareCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adminClusterMembership = registerOutput<String>('adminClusterMembership');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>('antiAffinityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAntiAffinityGroups.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authorization = registerOutput<VMwareClusterAuthorization?>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>('autoRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAutoRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>('controlPlaneNode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterControlPlaneNode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>(
+      'antiAffinityGroups',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAntiAffinityGroups.fromMap,
+      ),
+    );
+    authorization = registerOutput<VMwareClusterAuthorization?>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterAuthorization.fromMap),
+    );
+    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>(
+      'autoRepairConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAutoRepairConfig.fromMap,
+      ),
+    );
+    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>(
+      'controlPlaneNode',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterControlPlaneNode.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>('dataplaneV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterDataplaneV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>(
+      'dataplaneV2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterDataplaneV2.fromMap),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disableBundledIngress = registerOutput<bool?>('disableBundledIngress');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     enableAdvancedCluster = registerOutput<bool?>('enableAdvancedCluster');
     enableControlPlaneV2 = registerOutput<bool?>('enableControlPlaneV2');
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleets = registerOutput<List<VMwareClusterFleet>>('fleets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterFleet>(guardedValue, (value) => VMwareClusterFleet.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>('loadBalancer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterLoadBalancer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleets = registerOutput<List<VMwareClusterFleet>>(
+      'fleets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterFleet.fromMap),
+      ),
+    );
+    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>(
+      'loadBalancer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterLoadBalancer.fromMap),
+    );
     localName = registerOutput<String>('localName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<VMwareClusterNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<VMwareClusterNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterNetworkConfig.fromMap),
+    );
     onPremVersion = registerOutput<String>('onPremVersion');
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
-    skipValidations = registerOutput<List<String>?>('skipValidations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    skipValidations = registerOutput<List<String>?>(
+      'skipValidations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.state = registerOutput<String>('state');
-    statuses = registerOutput<List<VMwareClusterStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterStatus>(guardedValue, (value) => VMwareClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    storage = registerOutput<VMwareClusterStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statuses = registerOutput<List<VMwareClusterStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterStatus.fromMap),
+      ),
+    );
+    storage = registerOutput<VMwareClusterStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterStorage.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>('validationChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterValidationCheck>(guardedValue, (value) => VMwareClusterValidationCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    vcenter = registerOutput<VMwareClusterVcenter>('vcenter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterVcenter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterUpgradePolicy.fromMap),
+    );
+    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>(
+      'validationChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VMwareClusterValidationCheck.fromMap,
+        ),
+      ),
+    );
+    vcenter = registerOutput<VMwareClusterVcenter>(
+      'vcenter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterVcenter.fromMap),
+    );
     vmTrackingEnabled = registerOutput<bool>('vmTrackingEnabled');
   }
 
@@ -2097,40 +2303,125 @@ class VMwareCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     adminClusterMembership = registerOutput<String>('adminClusterMembership');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>('antiAffinityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAntiAffinityGroups.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authorization = registerOutput<VMwareClusterAuthorization?>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>('autoRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterAutoRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>('controlPlaneNode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterControlPlaneNode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    antiAffinityGroups = registerOutput<VMwareClusterAntiAffinityGroups>(
+      'antiAffinityGroups',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAntiAffinityGroups.fromMap,
+      ),
+    );
+    authorization = registerOutput<VMwareClusterAuthorization?>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterAuthorization.fromMap),
+    );
+    autoRepairConfig = registerOutput<VMwareClusterAutoRepairConfig>(
+      'autoRepairConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterAutoRepairConfig.fromMap,
+      ),
+    );
+    controlPlaneNode = registerOutput<VMwareClusterControlPlaneNode>(
+      'controlPlaneNode',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VMwareClusterControlPlaneNode.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>('dataplaneV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterDataplaneV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplaneV2 = registerOutput<VMwareClusterDataplaneV2>(
+      'dataplaneV2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterDataplaneV2.fromMap),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disableBundledIngress = registerOutput<bool?>('disableBundledIngress');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     enableAdvancedCluster = registerOutput<bool?>('enableAdvancedCluster');
     enableControlPlaneV2 = registerOutput<bool?>('enableControlPlaneV2');
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleets = registerOutput<List<VMwareClusterFleet>>('fleets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterFleet>(guardedValue, (value) => VMwareClusterFleet.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>('loadBalancer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterLoadBalancer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleets = registerOutput<List<VMwareClusterFleet>>(
+      'fleets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterFleet.fromMap),
+      ),
+    );
+    loadBalancer = registerOutput<VMwareClusterLoadBalancer?>(
+      'loadBalancer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterLoadBalancer.fromMap),
+    );
     localName = registerOutput<String>('localName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<VMwareClusterNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfig = registerOutput<VMwareClusterNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterNetworkConfig.fromMap),
+    );
     onPremVersion = registerOutput<String>('onPremVersion');
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
-    skipValidations = registerOutput<List<String>?>('skipValidations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    skipValidations = registerOutput<List<String>?>(
+      'skipValidations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
-    statuses = registerOutput<List<VMwareClusterStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterStatus>(guardedValue, (value) => VMwareClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    storage = registerOutput<VMwareClusterStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statuses = registerOutput<List<VMwareClusterStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VMwareClusterStatus.fromMap),
+      ),
+    );
+    storage = registerOutput<VMwareClusterStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterStorage.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>('validationChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VMwareClusterValidationCheck>(guardedValue, (value) => VMwareClusterValidationCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    vcenter = registerOutput<VMwareClusterVcenter>('vcenter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VMwareClusterVcenter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<VMwareClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterUpgradePolicy.fromMap),
+    );
+    validationChecks = registerOutput<List<VMwareClusterValidationCheck>>(
+      'validationChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VMwareClusterValidationCheck.fromMap,
+        ),
+      ),
+    );
+    vcenter = registerOutput<VMwareClusterVcenter>(
+      'vcenter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VMwareClusterVcenter.fromMap),
+    );
     vmTrackingEnabled = registerOutput<bool>('vmTrackingEnabled');
   }
 }

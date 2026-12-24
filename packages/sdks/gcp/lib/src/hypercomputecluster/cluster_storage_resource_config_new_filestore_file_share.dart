@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterStorageResourceConfigNewFilestoreFileShare {
+class const ClusterStorageResourceConfigNewFilestoreFileShare({
   /// Size of the filestore in GB. Must be between 1024 and 102400, and must meet
   /// scalability requirements described at
   /// https://cloud.google.com/filestore/docs/service-tiers.
-  final pulumi.Input<String> capacityGb;
+  required final pulumi.Input<String> capacityGb,
+
   /// Filestore share location
-  final pulumi.Input<String> fileShare;
-
-  /// Creates a new [ClusterStorageResourceConfigNewFilestoreFileShare].
-  /// [capacityGb] Size of the filestore in GB. Must be between 1024 and 102400, and must meet
-  /// [fileShare] Filestore share location
-  const ClusterStorageResourceConfigNewFilestoreFileShare({
-    required this.capacityGb,
-    required this.fileShare,
-  });
-
+  required final pulumi.Input<String> fileShare,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacityGb': capacityGb,
-      'fileShare': fileShare,
-    };
+    return <String, dynamic>{'capacityGb': capacityGb, 'fileShare': fileShare};
   }
 
-  factory ClusterStorageResourceConfigNewFilestoreFileShare.fromMap(Map<String, dynamic> map) {
-    return ClusterStorageResourceConfigNewFilestoreFileShare(
-      capacityGb: pulumi.Input.fromValue(map['capacityGb'] as String),
-      fileShare: pulumi.Input.fromValue(map['fileShare'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityGb: pulumi.decodeInput(map['capacityGb'], pulumi.decodeString),
+      fileShare: pulumi.decodeInput(map['fileShare'], pulumi.decodeString),
     );
   }
 }

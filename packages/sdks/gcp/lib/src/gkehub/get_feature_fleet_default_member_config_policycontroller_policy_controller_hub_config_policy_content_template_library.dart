@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary {
+class const GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary({
   /// Configures the manner in which the template library is installed on the cluster. Possible values: ["INSTALLATION_UNSPECIFIED", "NOT_INSTALLED", "ALL"]
-  final pulumi.Input<String> installation;
-
-  /// Creates a new [GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary].
-  /// [installation] Configures the manner in which the template library is installed on the cluster. Possible values: ["INSTALLATION_UNSPECIFIED", "NOT_INSTALLED", "ALL"]
-  const GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary({
-    required this.installation,
-  });
-
+  required final pulumi.Input<String> installation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'installation': installation,
-    };
+    return <String, dynamic>{'installation': installation};
   }
 
-  factory GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary.fromMap(Map<String, dynamic> map) {
-    return GetFeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentTemplateLibrary(
-      installation: pulumi.Input.fromValue(map['installation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      installation: pulumi.decodeInput(
+        map['installation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

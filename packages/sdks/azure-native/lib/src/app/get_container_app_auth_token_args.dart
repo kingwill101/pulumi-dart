@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContainerAppAuthToken.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_container_app_auth_token_args_doc}
-class GetContainerAppAuthTokenArgs {
+class const GetContainerAppAuthTokenArgs({
   /// Name of the Container App.
-  final pulumi.Input<String> containerAppName;
+  required final pulumi.Input<String> containerAppName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetContainerAppAuthTokenArgs].
-  /// [containerAppName] Name of the Container App.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetContainerAppAuthTokenArgs({
-    required this.containerAppName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerAppName': containerAppName,
@@ -27,10 +20,16 @@ class GetContainerAppAuthTokenArgs {
     };
   }
 
-  factory GetContainerAppAuthTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetContainerAppAuthTokenArgs(
-      containerAppName: pulumi.Input.fromValue(map['containerAppName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerAppName: pulumi.decodeInput(
+        map['containerAppName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ontap_file_system_args.dart';
 import 'ontap_file_system_disk_iops_configuration.dart';
 import 'ontap_file_system_endpoint.dart';
@@ -740,56 +741,83 @@ import 'ontap_file_system_state.dart';
 class OntapFileSystem extends pulumi.CustomResource {
   /// ARN of the file system.
   late final pulumi.Output<String> arn;
+
   /// Number of days to retain automatic backups. Setting this to 0 disables automatic backups. You can retain automatic backups for a maximum of 90 days.
   late final pulumi.Output<int?> automaticBackupRetentionDays;
+
   /// Recurring daily time, in the format HH:MM. HH is the zero-padded hour of the day (0-23), and MM is the zero-padded minute of the hour. For example, 05:00 specifies 5 AM daily. Requires `automaticBackupRetentionDays` to be set.
   late final pulumi.Output<String> dailyAutomaticBackupStartTime;
+
   /// Filesystem deployment type. Supports `MULTI_AZ_1`, `MULTI_AZ_2`, `SINGLE_AZ_1`, and `SINGLE_AZ_2`.
   late final pulumi.Output<String> deploymentType;
+
   /// SSD IOPS configuration for the Amazon FSx for NetApp ONTAP file system. See `diskIopsConfiguration` below.
-  late final pulumi.Output<OntapFileSystemDiskIopsConfiguration> diskIopsConfiguration;
+  late final pulumi.Output<OntapFileSystemDiskIopsConfiguration>
+  diskIopsConfiguration;
+
   /// Domain Name Service (DNS) name for the file system. You can mount your file system using its DNS name.
   late final pulumi.Output<String> dnsName;
+
   /// IP address range in which the endpoints to access your file system will be created. By default, Amazon FSx selects an unused IP address range for you from the 198.19.\* range. Note that the 198.19.\* range is also used by AWS services such as WorkSpaces and AppStream 2.0 for their [management network interfaces](https://docs.aws.amazon.com/appstream2/latest/developerguide/management_ports.html).
   late final pulumi.Output<String> endpointIpAddressRange;
+
   /// Endpoints that are used to access data or to manage the file system using the NetApp ONTAP CLI, REST API, or NetApp SnapMirror. See `endpoints` below.
   late final pulumi.Output<List<OntapFileSystemEndpoint>> endpoints;
+
   /// ONTAP administrative password for the fsxadmin user that you can use to administer your file system using the ONTAP CLI and REST API.
   late final pulumi.Output<String?> fsxAdminPassword;
+
   /// Number of haPairs to deploy for the file system. Valid value is 1 for `SINGLE_AZ_1` or `MULTI_AZ_1` and `MULTI_AZ_2`. Valid values are 1 through 12 for `SINGLE_AZ_2`.
   late final pulumi.Output<int> haPairs;
+
   /// ARN for the KMS Key to encrypt the file system at rest, Defaults to an AWS managed KMS Key.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Set of Elastic Network Interface identifiers from which the file system is accessible The first network interface returned is the primary network interface.
   late final pulumi.Output<List<String>> networkInterfaceIds;
+
   /// Network type. Valid values are `IPV4` and `DUAL`. Default value is `IPV4`.
   late final pulumi.Output<String> networkType;
+
   /// AWS account identifier that created the file system.
   late final pulumi.Output<String> ownerId;
+
   /// ID for a subnet. A subnet is a range of IP addresses in your VPC.
   late final pulumi.Output<String> preferredSubnetId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// VPC route tables in which your file system's endpoints will be created. You should specify all VPC route tables associated with the subnets in which your clients are located. By default, Amazon FSx selects your VPC's default route table.
   late final pulumi.Output<List<String>> routeTableIds;
+
   /// List of IDs for the security groups that apply to the specified network interfaces created for file system access. These security groups will apply to all network interfaces.
   late final pulumi.Output<List<String>?> securityGroupIds;
+
   /// Storage capacity (GiB) of the file system. Valid values between `1024` and `196608` for file systems with deploymentType `SINGLE_AZ_1` and `MULTI_AZ_1`. Valid values are between `1024` and `524288` for `MULTI_AZ_2`. Valid values between `1024` (`1024` per ha pair) and `1048576` for file systems with deploymentType `SINGLE_AZ_2`. For `SINGLE_AZ_2`, the `1048576` (1PB) maximum is only supported when using 2 or more ha_pairs, the maximum is `524288` (512TB) when using 1 ha_pair.
   late final pulumi.Output<int> storageCapacity;
+
   /// Filesystem storage type. Defaults to `SSD`.
   late final pulumi.Output<String?> storageType;
+
   /// List of IDs for the subnets that the file system will be accessible from. Up to 2 subnets can be provided.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Map of tags to assign to the file system. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Sets the throughput capacity (in MBps) for the file system that you're creating. Valid values are `128`, `256`, `512`, `1024`, `2048`, and `4096`. This parameter is only supported when not using the haPairs parameter. Either throughputCapacity or throughputCapacityPerHaPair must be specified.
   late final pulumi.Output<int> throughputCapacity;
+
   /// Sets the per-HA-pair throughput capacity (in MBps) for the file system that you're creating, as opposed to `throughputCapacity` which specifies the total throughput capacity for the file system. Valid value for `MULTI_AZ_1` and `SINGLE_AZ_1` are `128`, `256`, `512`, `1024`, `2048`, and `4096`. Valid values for deployment type `MULTI_AZ_2` and `SINGLE_AZ_2` are `384`,`768`,`1536`,`3072`,`6144` where `haPairs` is `1`. Valid values for deployment type `SINGLE_AZ_2` are `1536`, `3072`, and `6144` where `haPairs` is greater than 1. This parameter is only supported when specifying the haPairs parameter. Either throughputCapacity or throughputCapacityPerHaPair must be specified.
   late final pulumi.Output<int> throughputCapacityPerHaPair;
+
   /// Identifier of the VPC for the file system.
   late final pulumi.Output<String> vpcId;
+
   /// Preferred start time (in `d:HH:MM` format) to perform weekly maintenance, in the UTC time zone.
   late final pulumi.Output<String> weeklyMaintenanceStartTime;
 
@@ -802,39 +830,100 @@ class OntapFileSystem extends pulumi.CustomResource {
     OntapFileSystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/ontapFileSystem:OntapFileSystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['fsxAdminPassword'],
-        ) {
+         'aws:fsx/ontapFileSystem:OntapFileSystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['fsxAdminPassword'],
+       ) {
     arn = registerOutput<String>('arn');
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String>('deploymentType');
-    diskIopsConfiguration = registerOutput<OntapFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<OntapFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     endpointIpAddressRange = registerOutput<String>('endpointIpAddressRange');
-    endpoints = registerOutput<List<OntapFileSystemEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapFileSystemEndpoint>(guardedValue, (value) => OntapFileSystemEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    fsxAdminPassword = registerOutput<String?>('fsxAdminPassword', isSecret: true);
+    endpoints = registerOutput<List<OntapFileSystemEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OntapFileSystemEndpoint.fromMap),
+      ),
+    );
+    fsxAdminPassword = registerOutput<String?>(
+      'fsxAdminPassword',
+      isSecret: true,
+    );
     haPairs = registerOutput<int>('haPairs');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    routeTableIds = registerOutput<List<String>>('routeTableIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routeTableIds = registerOutput<List<String>>(
+      'routeTableIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
-    throughputCapacityPerHaPair = registerOutput<int>('throughputCapacityPerHaPair');
+    throughputCapacityPerHaPair = registerOutput<int>(
+      'throughputCapacityPerHaPair',
+    );
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 
   /// Gets an existing [OntapFileSystem] resource's state with the given [name] and [id].
@@ -856,38 +945,99 @@ class OntapFileSystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/ontapFileSystem:OntapFileSystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fsx/ontapFileSystem:OntapFileSystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String>('deploymentType');
-    diskIopsConfiguration = registerOutput<OntapFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<OntapFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     endpointIpAddressRange = registerOutput<String>('endpointIpAddressRange');
-    endpoints = registerOutput<List<OntapFileSystemEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapFileSystemEndpoint>(guardedValue, (value) => OntapFileSystemEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    fsxAdminPassword = registerOutput<String?>('fsxAdminPassword', isSecret: true);
+    endpoints = registerOutput<List<OntapFileSystemEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OntapFileSystemEndpoint.fromMap),
+      ),
+    );
+    fsxAdminPassword = registerOutput<String?>(
+      'fsxAdminPassword',
+      isSecret: true,
+    );
     haPairs = registerOutput<int>('haPairs');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    routeTableIds = registerOutput<List<String>>('routeTableIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routeTableIds = registerOutput<List<String>>(
+      'routeTableIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
-    throughputCapacityPerHaPair = registerOutput<int>('throughputCapacityPerHaPair');
+    throughputCapacityPerHaPair = registerOutput<int>(
+      'throughputCapacityPerHaPair',
+    );
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 
   /// Creates a typed reference to an existing [OntapFileSystem] resource.
@@ -897,35 +1047,96 @@ class OntapFileSystem extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['fsxAdminPassword'],
+        additionalSecretOutputs: const ['fsxAdminPassword'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    automaticBackupRetentionDays = registerOutput<int?>('automaticBackupRetentionDays');
-    dailyAutomaticBackupStartTime = registerOutput<String>('dailyAutomaticBackupStartTime');
+    automaticBackupRetentionDays = registerOutput<int?>(
+      'automaticBackupRetentionDays',
+    );
+    dailyAutomaticBackupStartTime = registerOutput<String>(
+      'dailyAutomaticBackupStartTime',
+    );
     deploymentType = registerOutput<String>('deploymentType');
-    diskIopsConfiguration = registerOutput<OntapFileSystemDiskIopsConfiguration>('diskIopsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapFileSystemDiskIopsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    diskIopsConfiguration =
+        registerOutput<OntapFileSystemDiskIopsConfiguration>(
+          'diskIopsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapFileSystemDiskIopsConfiguration.fromMap,
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     endpointIpAddressRange = registerOutput<String>('endpointIpAddressRange');
-    endpoints = registerOutput<List<OntapFileSystemEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapFileSystemEndpoint>(guardedValue, (value) => OntapFileSystemEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    fsxAdminPassword = registerOutput<String?>('fsxAdminPassword', isSecret: true);
+    endpoints = registerOutput<List<OntapFileSystemEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OntapFileSystemEndpoint.fromMap),
+      ),
+    );
+    fsxAdminPassword = registerOutput<String?>(
+      'fsxAdminPassword',
+      isSecret: true,
+    );
     haPairs = registerOutput<int>('haPairs');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     networkType = registerOutput<String>('networkType');
     ownerId = registerOutput<String>('ownerId');
     preferredSubnetId = registerOutput<String>('preferredSubnetId');
     region = registerOutput<String>('region');
-    routeTableIds = registerOutput<List<String>>('routeTableIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routeTableIds = registerOutput<List<String>>(
+      'routeTableIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
     storageType = registerOutput<String?>('storageType');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     throughputCapacity = registerOutput<int>('throughputCapacity');
-    throughputCapacityPerHaPair = registerOutput<int>('throughputCapacityPerHaPair');
+    throughputCapacityPerHaPair = registerOutput<int>(
+      'throughputCapacityPerHaPair',
+    );
     vpcId = registerOutput<String>('vpcId');
-    weeklyMaintenanceStartTime = registerOutput<String>('weeklyMaintenanceStartTime');
+    weeklyMaintenanceStartTime = registerOutput<String>(
+      'weeklyMaintenanceStartTime',
+    );
   }
 }

@@ -1,110 +1,100 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_link_response.dart';
 import 'managed_service_identity_response.dart';
 import 'sub_resource_response.dart';
 
 /// Result data returned by getExpressRoutePort.
-class GetExpressRoutePortResult {
+class const GetExpressRoutePortResult({
   /// Date of the physical port allocation to be used in Letter of Authorization.
-  final String? allocationDate;
+  final String? allocationDate,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Bandwidth of procured ports in Gbps.
-  final int? bandwidthInGbps;
+  final int? bandwidthInGbps,
+
   /// The billing type of the ExpressRoutePort resource.
-  final String? billingType;
+  final String? billingType,
+
   /// Reference the ExpressRoute circuit(s) that are provisioned on this ExpressRoutePort resource.
-  final List<SubResourceResponse>? circuits;
+  final List<SubResourceResponse>? circuits,
+
   /// Encapsulation method on physical ports.
-  final String? encapsulation;
+  final String? encapsulation,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Ether type of the physical port.
-  final String? etherType;
+  final String? etherType,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The identity of ExpressRoutePort, if configured.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The set of physical links of the ExpressRoutePort resource.
-  final List<ExpressRouteLinkResponse>? links;
+  final List<ExpressRouteLinkResponse>? links,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Maximum transmission unit of the physical port pair(s).
-  final String? mtu;
+  final String? mtu,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The name of the peering location that the ExpressRoutePort is mapped to physically.
-  final String? peeringLocation;
+  final String? peeringLocation,
+
   /// Aggregate Gbps of associated circuit bandwidths.
-  final double? provisionedBandwidthInGbps;
+  final double? provisionedBandwidthInGbps,
+
   /// The provisioning state of the express route port resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The resource GUID property of the express route port resource.
-  final String? resourceGuid;
+  final String? resourceGuid,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetExpressRoutePortResult].
-  /// [allocationDate] Date of the physical port allocation to be used in Letter of Authorization.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [bandwidthInGbps] Bandwidth of procured ports in Gbps.
-  /// [billingType] The billing type of the ExpressRoutePort resource.
-  /// [circuits] Reference the ExpressRoute circuit(s) that are provisioned on this ExpressRoutePort resource.
-  /// [encapsulation] Encapsulation method on physical ports.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [etherType] Ether type of the physical port.
-  /// [id] Resource ID.
-  /// [identity] The identity of ExpressRoutePort, if configured.
-  /// [links] The set of physical links of the ExpressRoutePort resource.
-  /// [location] Resource location.
-  /// [mtu] Maximum transmission unit of the physical port pair(s).
-  /// [name] Resource name.
-  /// [peeringLocation] The name of the peering location that the ExpressRoutePort is mapped to physically.
-  /// [provisionedBandwidthInGbps] Aggregate Gbps of associated circuit bandwidths.
-  /// [provisioningState] The provisioning state of the express route port resource.
-  /// [resourceGuid] The resource GUID property of the express route port resource.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetExpressRoutePortResult({
-    this.allocationDate,
-    this.azureApiVersion,
-    this.bandwidthInGbps,
-    this.billingType,
-    this.circuits,
-    this.encapsulation,
-    this.etag,
-    this.etherType,
-    this.id,
-    this.identity,
-    this.links,
-    this.location,
-    this.mtu,
-    this.name,
-    this.peeringLocation,
-    this.provisionedBandwidthInGbps,
-    this.provisioningState,
-    this.resourceGuid,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationDate': ?allocationDate,
       'azureApiVersion': ?azureApiVersion,
       'bandwidthInGbps': ?bandwidthInGbps,
       'billingType': ?billingType,
-      'circuits': ?(() { final guardedValue = circuits; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'circuits': ?switch (circuits) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'encapsulation': ?encapsulation,
       'etag': ?etag,
       'etherType': ?etherType,
       'id': ?id,
       'identity': ?identity?.toMap(),
-      'links': ?(() { final guardedValue = links; if (guardedValue == null) return null; return pulumi.Input.encodeList<ExpressRouteLinkResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'links': ?switch (links) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ExpressRouteLinkResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'location': ?location,
       'mtu': ?mtu,
       'name': ?name,
@@ -117,28 +107,68 @@ class GetExpressRoutePortResult {
     };
   }
 
-  factory GetExpressRoutePortResult.fromMap(Map<String, dynamic> map) {
-    return GetExpressRoutePortResult(
-      allocationDate: (() { final guardedValue = map['allocationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bandwidthInGbps: (() { final guardedValue = map['bandwidthInGbps']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      billingType: (() { final guardedValue = map['billingType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      circuits: (() { final guardedValue = map['circuits']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      encapsulation: (() { final guardedValue = map['encapsulation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etherType: (() { final guardedValue = map['etherType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      links: (() { final guardedValue = map['links']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteLinkResponse>(guardedValue, (value) => ExpressRouteLinkResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mtu: (() { final guardedValue = map['mtu']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peeringLocation: (() { final guardedValue = map['peeringLocation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisionedBandwidthInGbps: (() { final guardedValue = map['provisionedBandwidthInGbps']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGuid: (() { final guardedValue = map['resourceGuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationDate: pulumi.decodeOptional(
+        map['allocationDate'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      bandwidthInGbps: pulumi.decodeOptional(
+        map['bandwidthInGbps'],
+        pulumi.decodeInt,
+      ),
+      billingType: pulumi.decodeOptional(
+        map['billingType'],
+        pulumi.decodeString,
+      ),
+      circuits: pulumi.decodeOptional(
+        map['circuits'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      encapsulation: pulumi.decodeOptional(
+        map['encapsulation'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      etherType: pulumi.decodeOptional(map['etherType'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      links: pulumi.decodeOptional(
+        map['links'],
+        (value) =>
+            pulumi.decodeObjectList(value, ExpressRouteLinkResponse.fromMap),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      mtu: pulumi.decodeOptional(map['mtu'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peeringLocation: pulumi.decodeOptional(
+        map['peeringLocation'],
+        pulumi.decodeString,
+      ),
+      provisionedBandwidthInGbps: pulumi.decodeOptional(
+        map['provisionedBandwidthInGbps'],
+        pulumi.decodeNumber,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceGuid: pulumi.decodeOptional(
+        map['resourceGuid'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

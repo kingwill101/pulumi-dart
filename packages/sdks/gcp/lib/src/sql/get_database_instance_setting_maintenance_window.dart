@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstanceSettingMaintenanceWindow {
+class const GetDatabaseInstanceSettingMaintenanceWindow({
   /// Day of week (1-7), starting on Monday
-  final pulumi.Input<int> day;
+  required final pulumi.Input<int> day,
+
   /// Hour of day (0-23), ignored if day not set
-  final pulumi.Input<int> hour;
+  required final pulumi.Input<int> hour,
+
   /// Receive updates after one week (canary) or after two weeks (stable) or after five weeks (week5) of notification.
-  final pulumi.Input<String> updateTrack;
-
-  /// Creates a new [GetDatabaseInstanceSettingMaintenanceWindow].
-  /// [day] Day of week (1-7), starting on Monday
-  /// [hour] Hour of day (0-23), ignored if day not set
-  /// [updateTrack] Receive updates after one week (canary) or after two weeks (stable) or after five weeks (week5) of notification.
-  const GetDatabaseInstanceSettingMaintenanceWindow({
-    required this.day,
-    required this.hour,
-    required this.updateTrack,
-  });
-
+  required final pulumi.Input<String> updateTrack,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'day': day,
@@ -28,11 +20,11 @@ class GetDatabaseInstanceSettingMaintenanceWindow {
     };
   }
 
-  factory GetDatabaseInstanceSettingMaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceSettingMaintenanceWindow(
-      day: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['day'])),
-      hour: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hour'])),
-      updateTrack: pulumi.Input.fromValue(map['updateTrack'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      day: pulumi.decodeInput(map['day'], pulumi.decodeInt),
+      hour: pulumi.decodeInput(map['hour'], pulumi.decodeInt),
+      updateTrack: pulumi.decodeInput(map['updateTrack'], pulumi.decodeString),
     );
   }
 }

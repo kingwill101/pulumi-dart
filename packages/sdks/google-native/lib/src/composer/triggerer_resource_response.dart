@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for resources used by Airflow triggerers.
-class TriggererResourceResponse {
+class const TriggererResourceResponse({
   /// Optional. The number of triggerers.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// Optional. CPU request and limit for a single Airflow triggerer replica.
-  final pulumi.Input<double> cpu;
+  required final pulumi.Input<double> cpu,
+
   /// Optional. Memory (GB) request and limit for a single Airflow triggerer replica.
-  final pulumi.Input<double> memoryGb;
-
-  /// Creates a new [TriggererResourceResponse].
-  /// [count] Optional. The number of triggerers.
-  /// [cpu] Optional. CPU request and limit for a single Airflow triggerer replica.
-  /// [memoryGb] Optional. Memory (GB) request and limit for a single Airflow triggerer replica.
-  const TriggererResourceResponse({
-    required this.count,
-    required this.cpu,
-    required this.memoryGb,
-  });
-
+  required final pulumi.Input<double> memoryGb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'cpu': cpu,
-      'memoryGb': memoryGb,
-    };
+    return <String, dynamic>{'count': count, 'cpu': cpu, 'memoryGb': memoryGb};
   }
 
-  factory TriggererResourceResponse.fromMap(Map<String, dynamic> map) {
-    return TriggererResourceResponse(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      cpu: pulumi.Input.fromValue((map['cpu'] as num).toDouble()),
-      memoryGb: pulumi.Input.fromValue((map['memoryGb'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeNumber),
+      memoryGb: pulumi.decodeInput(map['memoryGb'], pulumi.decodeNumber),
     );
   }
 }

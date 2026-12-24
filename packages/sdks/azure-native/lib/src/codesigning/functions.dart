@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_profile_args.dart';
 import 'get_certificate_profile_result.dart';
 import 'get_code_signing_account_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetCertificateProfileResult> getCertificateProfileOutput(
   GetCertificateProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:codesigning:getCertificateProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:codesigning:getCertificateProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateProfileResult.fromMap);
 }
 
 /// Get an artifact Signing Account.
@@ -59,9 +62,11 @@ pulumi.Output<GetCodeSigningAccountResult> getCodeSigningAccountOutput(
   GetCodeSigningAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:codesigning:getCodeSigningAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCodeSigningAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:codesigning:getCodeSigningAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCodeSigningAccountResult.fromMap);
 }

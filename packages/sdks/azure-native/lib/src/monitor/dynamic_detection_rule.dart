@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ML-based evaluation rule for a signal definition
-class DynamicDetectionRule {
+class const DynamicDetectionRule({
   /// Threshold direction
-  final pulumi.Input<dynamic> dynamicThresholdDirection;
+  required final pulumi.Input<dynamic> dynamicThresholdDirection,
+
   /// ML model to use for dynamic thresholds
-  final pulumi.Input<dynamic> dynamicThresholdModel;
+  required final pulumi.Input<dynamic> dynamicThresholdModel,
+
   /// ML model sensitivity. Lowest value = high sensitivity. Supported step size = 0.5
-  final pulumi.Input<double> modelSensitivity;
+  required final pulumi.Input<double> modelSensitivity,
+
   /// Start time of the training in UTC.
-  final pulumi.Input<String?>? trainingStartTime;
-
-  /// Creates a new [DynamicDetectionRule].
-  /// [dynamicThresholdDirection] Threshold direction
-  /// [dynamicThresholdModel] ML model to use for dynamic thresholds
-  /// [modelSensitivity] ML model sensitivity. Lowest value = high sensitivity. Supported step size = 0.5
-  /// [trainingStartTime] Start time of the training in UTC.
-  const DynamicDetectionRule({
-    required this.dynamicThresholdDirection,
-    required this.dynamicThresholdModel,
-    required this.modelSensitivity,
-    this.trainingStartTime,
-  });
-
+  final pulumi.Input<String?>? trainingStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dynamicThresholdDirection': dynamicThresholdDirection,
@@ -34,12 +25,24 @@ class DynamicDetectionRule {
     };
   }
 
-  factory DynamicDetectionRule.fromMap(Map<String, dynamic> map) {
-    return DynamicDetectionRule(
-      dynamicThresholdDirection: pulumi.Input.fromValue(map['dynamicThresholdDirection']),
-      dynamicThresholdModel: pulumi.Input.fromValue(map['dynamicThresholdModel']),
-      modelSensitivity: pulumi.Input.fromValue((map['modelSensitivity'] as num).toDouble()),
-      trainingStartTime: (() { final guardedValue = map['trainingStartTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dynamicThresholdDirection: pulumi.decodeInput(
+        map['dynamicThresholdDirection'],
+        (value) => value,
+      ),
+      dynamicThresholdModel: pulumi.decodeInput(
+        map['dynamicThresholdModel'],
+        (value) => value,
+      ),
+      modelSensitivity: pulumi.decodeInput(
+        map['modelSensitivity'],
+        pulumi.decodeNumber,
+      ),
+      trainingStartTime: pulumi.decodeOptionalInput(
+        map['trainingStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

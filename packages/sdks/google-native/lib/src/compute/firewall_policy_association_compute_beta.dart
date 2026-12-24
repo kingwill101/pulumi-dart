@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyAssociationComputeBeta {
+class const FirewallPolicyAssociationComputeBeta({
   /// The target that the firewall policy is attached to.
-  final pulumi.Input<String?>? attachmentTarget;
+  final pulumi.Input<String?>? attachmentTarget,
+
   /// The name for an association.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [FirewallPolicyAssociationComputeBeta].
-  /// [attachmentTarget] The target that the firewall policy is attached to.
-  /// [name] The name for an association.
-  const FirewallPolicyAssociationComputeBeta({
-    this.attachmentTarget,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachmentTarget': ?attachmentTarget,
@@ -23,10 +16,13 @@ class FirewallPolicyAssociationComputeBeta {
     };
   }
 
-  factory FirewallPolicyAssociationComputeBeta.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyAssociationComputeBeta(
-      attachmentTarget: (() { final guardedValue = map['attachmentTarget']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentTarget: pulumi.decodeOptionalInput(
+        map['attachmentTarget'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

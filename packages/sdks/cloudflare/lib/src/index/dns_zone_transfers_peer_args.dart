@@ -6,35 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DnsZoneTransfersPeer.
 /// {@endtemplate}
 /// {@macro pulumi_index_dns_zone_transfers_peer_dns_zone_transfers_peer_args_doc}
-class DnsZoneTransfersPeerArgs {
-  final pulumi.Input<String> accountId;
+class const DnsZoneTransfersPeerArgs({
+  required final pulumi.Input<String> accountId,
+
   /// IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to.
-  final pulumi.Input<String?>? ip;
+  final pulumi.Input<String?>? ip,
+
   /// Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones.
-  final pulumi.Input<bool?>? ixfrEnable;
+  final pulumi.Input<bool?>? ixfrEnable,
+
   /// The name of the peer.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// DNS port of primary or secondary nameserver, depending on what zone this peer is linked to.
-  final pulumi.Input<double?>? port;
+  final pulumi.Input<double?>? port,
+
   /// TSIG authentication will be used for zone transfer if configured.
-  final pulumi.Input<String?>? tsigId;
-
-  /// Creates a new [DnsZoneTransfersPeerArgs].
-  /// [accountId] Required.
-  /// [ip] IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to.
-  /// [ixfrEnable] Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones.
-  /// [name] The name of the peer.
-  /// [port] DNS port of primary or secondary nameserver, depending on what zone this peer is linked to.
-  /// [tsigId] TSIG authentication will be used for zone transfer if configured.
-  const DnsZoneTransfersPeerArgs({
-    required this.accountId,
-    this.ip,
-    this.ixfrEnable,
-    required this.name,
-    this.port,
-    this.tsigId,
-  });
-
+  final pulumi.Input<String?>? tsigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -46,14 +35,17 @@ class DnsZoneTransfersPeerArgs {
     };
   }
 
-  factory DnsZoneTransfersPeerArgs.fromMap(Map<String, dynamic> map) {
-    return DnsZoneTransfersPeerArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      ip: (() { final guardedValue = map['ip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ixfrEnable: (() { final guardedValue = map['ixfrEnable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      tsigId: (() { final guardedValue = map['tsigId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      ip: pulumi.decodeOptionalInput(map['ip'], pulumi.decodeString),
+      ixfrEnable: pulumi.decodeOptionalInput(
+        map['ixfrEnable'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeNumber),
+      tsigId: pulumi.decodeOptionalInput(map['tsigId'], pulumi.decodeString),
     );
   }
 }

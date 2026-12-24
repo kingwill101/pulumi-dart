@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listNamedValue.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_list_named_value_args_doc}
-class ListNamedValueArgs {
+class const ListNamedValueArgs({
   /// Identifier of the NamedValue.
-  final pulumi.Input<String> namedValueId;
+  required final pulumi.Input<String> namedValueId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListNamedValueArgs].
-  /// [namedValueId] Identifier of the NamedValue.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const ListNamedValueArgs({
-    required this.namedValueId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namedValueId': namedValueId,
@@ -32,11 +24,17 @@ class ListNamedValueArgs {
     };
   }
 
-  factory ListNamedValueArgs.fromMap(Map<String, dynamic> map) {
-    return ListNamedValueArgs(
-      namedValueId: pulumi.Input.fromValue(map['namedValueId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namedValueId: pulumi.decodeInput(
+        map['namedValueId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

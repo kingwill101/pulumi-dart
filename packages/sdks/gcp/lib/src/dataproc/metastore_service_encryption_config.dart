@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetastoreServiceEncryptionConfig {
+class const MetastoreServiceEncryptionConfig({
   /// The fully qualified customer provided Cloud KMS key name to use for customer data encryption.
   /// Use the following format: `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`
-  final pulumi.Input<String> kmsKey;
-
-  /// Creates a new [MetastoreServiceEncryptionConfig].
-  /// [kmsKey] The fully qualified customer provided Cloud KMS key name to use for customer data encryption.
-  const MetastoreServiceEncryptionConfig({
-    required this.kmsKey,
-  });
-
+  required final pulumi.Input<String> kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKey': kmsKey,
-    };
+    return <String, dynamic>{'kmsKey': kmsKey};
   }
 
-  factory MetastoreServiceEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return MetastoreServiceEncryptionConfig(
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString));
   }
 }

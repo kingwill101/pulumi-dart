@@ -1,17 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'urlmap_path_matcher_route_rule_route_action_url_rewrite_regex_rewrite.dart';
 
-class URLMapPathMatcherRouteRuleRouteActionUrlRewrite {
+class const URLMapPathMatcherRouteRuleRouteActionUrlRewrite({
   /// Prior to forwarding the request to the selected service, the request's host header is replaced
   /// with contents of hostRewrite.
   /// The value must be between 1 and 255 characters.
-  final pulumi.Input<String?>? hostRewrite;
+  final pulumi.Input<String?>? hostRewrite,
+
   /// Prior to forwarding the request to the selected backend service, the matching portion of the
   /// request's path is replaced by pathPrefixRewrite.
   /// The value must be between 1 and 1024 characters.
-  final pulumi.Input<String?>? pathPrefixRewrite;
+  final pulumi.Input<String?>? pathPrefixRewrite,
+
   /// Prior to forwarding the request to the selected origin, if the
   /// request matched a pathTemplateMatch, the matching portion of the
   /// request's path is replaced re-written using the pattern specified
@@ -23,40 +26,48 @@ class URLMapPathMatcherRouteRuleRouteActionUrlRewrite {
   /// MatchRules specify pathTemplate.
   /// Only one of pathPrefixRewrite, pathTemplateRewrite, or regexRewrite may be
   /// specified.
-  final pulumi.Input<String?>? pathTemplateRewrite;
+  final pulumi.Input<String?>? pathTemplateRewrite,
+
   /// The regex rewrite to be applied to the URL. Only one of
   /// pathPrefixRewrite, pathTemplateRewrite, or regexRewrite may be
   /// specified.
   /// Structure is documented below.
-  final pulumi.Input<URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite?>? regexRewrite;
-
-  /// Creates a new [URLMapPathMatcherRouteRuleRouteActionUrlRewrite].
-  /// [hostRewrite] Prior to forwarding the request to the selected service, the request's host header is replaced
-  /// [pathPrefixRewrite] Prior to forwarding the request to the selected backend service, the matching portion of the
-  /// [pathTemplateRewrite] Prior to forwarding the request to the selected origin, if the
-  /// [regexRewrite] The regex rewrite to be applied to the URL. Only one of
-  const URLMapPathMatcherRouteRuleRouteActionUrlRewrite({
-    this.hostRewrite,
-    this.pathPrefixRewrite,
-    this.pathTemplateRewrite,
-    this.regexRewrite,
-  });
-
+  final pulumi.Input<
+    URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite?
+  >?
+  regexRewrite,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostRewrite': ?hostRewrite,
       'pathPrefixRewrite': ?pathPrefixRewrite,
       'pathTemplateRewrite': ?pathTemplateRewrite,
-      'regexRewrite': ?pulumi.Input.mapOptionalInputValue<URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite, Map<String, dynamic>>(regexRewrite, (value) => value.toMap()),
+      'regexRewrite':
+          ?pulumi.Input.mapOptionalInputValue<
+            URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite,
+            Map<String, dynamic>
+          >(regexRewrite, (value) => value.toMap()),
     };
   }
 
-  factory URLMapPathMatcherRouteRuleRouteActionUrlRewrite.fromMap(Map<String, dynamic> map) {
-    return URLMapPathMatcherRouteRuleRouteActionUrlRewrite(
-      hostRewrite: (() { final guardedValue = map['hostRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathPrefixRewrite: (() { final guardedValue = map['pathPrefixRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathTemplateRewrite: (() { final guardedValue = map['pathTemplateRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regexRewrite: (() { final guardedValue = map['regexRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostRewrite: pulumi.decodeOptionalInput(
+        map['hostRewrite'],
+        pulumi.decodeString,
+      ),
+      pathPrefixRewrite: pulumi.decodeOptionalInput(
+        map['pathPrefixRewrite'],
+        pulumi.decodeString,
+      ),
+      pathTemplateRewrite: pulumi.decodeOptionalInput(
+        map['pathTemplateRewrite'],
+        pulumi.decodeString,
+      ),
+      regexRewrite: pulumi.decodeOptionalObjectInput(
+        map['regexRewrite'],
+        URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite.fromMap,
+      ),
     );
   }
 }

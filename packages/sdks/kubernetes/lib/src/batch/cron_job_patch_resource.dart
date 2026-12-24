@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'cron_job_patch_batch_v1beta1_args.dart';
 import 'cron_job_spec_patch_batch_v1beta1.dart';
@@ -14,12 +15,16 @@ import 'cron_job_status_patch_batch_v1beta1.dart';
 class CronJobPatchResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<CronJobSpecPatchBatchV1beta1?> spec;
+
   /// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<CronJobStatusPatchBatchV1beta1?> status;
 
@@ -32,16 +37,32 @@ class CronJobPatchResource extends pulumi.CustomResource {
     CronJobPatchBatchV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:batch/v1beta1:CronJobPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:batch/v1beta1:CronJobPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<CronJobSpecPatchBatchV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CronJobSpecPatchBatchV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<CronJobStatusPatchBatchV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CronJobStatusPatchBatchV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<CronJobSpecPatchBatchV1beta1?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CronJobSpecPatchBatchV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<CronJobStatusPatchBatchV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CronJobStatusPatchBatchV1beta1.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CronJobPatchResource] resource.
@@ -55,8 +76,24 @@ class CronJobPatchResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<CronJobSpecPatchBatchV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CronJobSpecPatchBatchV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<CronJobStatusPatchBatchV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CronJobStatusPatchBatchV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<CronJobSpecPatchBatchV1beta1?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CronJobSpecPatchBatchV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<CronJobStatusPatchBatchV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CronJobStatusPatchBatchV1beta1.fromMap,
+      ),
+    );
   }
 }

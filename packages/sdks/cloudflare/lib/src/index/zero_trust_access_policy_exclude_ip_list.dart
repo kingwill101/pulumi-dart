@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessPolicyExcludeIpList {
+class const ZeroTrustAccessPolicyExcludeIpList({
   /// The ID of a previously created IP list.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ZeroTrustAccessPolicyExcludeIpList].
-  /// [id] The ID of a previously created IP list.
-  const ZeroTrustAccessPolicyExcludeIpList({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory ZeroTrustAccessPolicyExcludeIpList.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessPolicyExcludeIpList(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

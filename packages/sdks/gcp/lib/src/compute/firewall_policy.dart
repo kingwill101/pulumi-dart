@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_args.dart';
 import 'firewall_policy_state.dart';
 
@@ -154,6 +155,7 @@ import 'firewall_policy_state.dart';
 class FirewallPolicy extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -161,22 +163,31 @@ class FirewallPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of the resource. This field is used internally during updates of this resource.
   late final pulumi.Output<String> fingerprint;
+
   /// The unique identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> firewallPolicyId;
+
   /// Name of the resource. It is a numeric ID allocated by GCP which uniquely identifies the Firewall Policy.
   late final pulumi.Output<String> name;
+
   /// The parent of the firewall policy.
   late final pulumi.Output<String> parent;
+
   /// Total count of all firewall policy rule tuples. A firewall policy can not exceed a set number of tuples.
   late final pulumi.Output<int> ruleTupleCount;
+
   /// Server-defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Server-defined URL for this resource with the resource id.
   late final pulumi.Output<String> selfLinkWithId;
+
   /// User-provided name of the Organization firewall policy. The name should be unique in the organization in which the firewall policy is created.
   /// This field is not applicable to network firewall policies. This name must be set on creation and cannot be changed. The name must be 1-63 characters long, and comply with RFC1035.
   /// Specifically, the name must be 1-63 characters long and match the regular expression a-z? which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
@@ -191,11 +202,11 @@ class FirewallPolicy extends pulumi.CustomResource {
     FirewallPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -228,11 +239,11 @@ class FirewallPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -260,7 +271,7 @@ class FirewallPolicy extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
     firewallPolicyId = registerOutput<String>('firewallPolicyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     ruleTupleCount = registerOutput<int>('ruleTupleCount');
     selfLink = registerOutput<String>('selfLink');

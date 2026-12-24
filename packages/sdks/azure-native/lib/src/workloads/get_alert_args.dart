@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAlert.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_alert_args_doc}
-class GetAlertArgs {
+class const GetAlertArgs({
   /// Name of the SAP monitor alert resource.
-  final pulumi.Input<String> alertName;
+  required final pulumi.Input<String> alertName,
+
   /// Name of the SAP monitor resource.
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAlertArgs].
-  /// [alertName] Name of the SAP monitor alert resource.
-  /// [monitorName] Name of the SAP monitor resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAlertArgs({
-    required this.alertName,
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertName': alertName,
@@ -32,11 +24,14 @@ class GetAlertArgs {
     };
   }
 
-  factory GetAlertArgs.fromMap(Map<String, dynamic> map) {
-    return GetAlertArgs(
-      alertName: pulumi.Input.fromValue(map['alertName'] as String),
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertName: pulumi.decodeInput(map['alertName'], pulumi.decodeString),
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcDhcpOptionsAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpc_dhcp_options_association_vpc_dhcp_options_association_args_doc}
-class VpcDhcpOptionsAssociationArgs {
+class const VpcDhcpOptionsAssociationArgs({
   /// ID of the DHCP Options Set to associate to the VPC.
-  final pulumi.Input<String> dhcpOptionsId;
+  required final pulumi.Input<String> dhcpOptionsId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPC to which we would like to associate a DHCP Options Set.
   ///
   /// &gt; **Note:** Only one DHCP Options Set can be associated to a given VPC. Removing the association automatically sets AWS's `default` DHCP Options Set to the VPC.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [VpcDhcpOptionsAssociationArgs].
-  /// [dhcpOptionsId] ID of the DHCP Options Set to associate to the VPC.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcId] ID of the VPC to which we would like to associate a DHCP Options Set.
-  const VpcDhcpOptionsAssociationArgs({
-    required this.dhcpOptionsId,
-    this.region,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhcpOptionsId': dhcpOptionsId,
@@ -34,11 +26,14 @@ class VpcDhcpOptionsAssociationArgs {
     };
   }
 
-  factory VpcDhcpOptionsAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return VpcDhcpOptionsAssociationArgs(
-      dhcpOptionsId: pulumi.Input.fromValue(map['dhcpOptionsId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dhcpOptionsId: pulumi.decodeInput(
+        map['dhcpOptionsId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

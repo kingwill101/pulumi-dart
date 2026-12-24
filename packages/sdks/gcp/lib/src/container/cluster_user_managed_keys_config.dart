@@ -2,54 +2,41 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterUserManagedKeysConfig {
+class const ClusterUserManagedKeysConfig({
   /// The Certificate Authority Service caPool to use for the aggreation CA in this cluster.
-  final pulumi.Input<String?>? aggregationCa;
+  final pulumi.Input<String?>? aggregationCa,
+
   /// The Certificate Authority Service caPool to use for the cluster CA in this cluster.
-  final pulumi.Input<String?>? clusterCa;
+  final pulumi.Input<String?>? clusterCa,
+
   /// The Cloud KMS cryptoKey to use for Confidential Hyperdisk on the control plane nodes.
-  final pulumi.Input<String?>? controlPlaneDiskEncryptionKey;
+  final pulumi.Input<String?>? controlPlaneDiskEncryptionKey,
+
   /// The Cloud KMS cryptoKey versions to use for Confidential Hyperdisk on the control plane nodes.
-  final pulumi.Input<List<String>?>? controlPlaneDiskEncryptionKeyVersions;
+  final pulumi.Input<List<String>?>? controlPlaneDiskEncryptionKeyVersions,
+
   /// The Certificate Authority Service caPool to use for the etcd API CA in this cluster.
-  final pulumi.Input<String?>? etcdApiCa;
+  final pulumi.Input<String?>? etcdApiCa,
+
   /// The Certificate Authority Service caPool to use for the etcd peer CA in this cluster.
-  final pulumi.Input<String?>? etcdPeerCa;
+  final pulumi.Input<String?>? etcdPeerCa,
+
   /// Resource path of the Cloud KMS cryptoKey to use for encryption of internal etcd backups.
-  final pulumi.Input<String?>? gkeopsEtcdBackupEncryptionKey;
+  final pulumi.Input<String?>? gkeopsEtcdBackupEncryptionKey,
+
   /// The Cloud KMS cryptoKeyVersions to use for signing service account JWTs issued by this cluster.
-  final pulumi.Input<List<String>?>? serviceAccountSigningKeys;
+  final pulumi.Input<List<String>?>? serviceAccountSigningKeys,
+
   /// The Cloud KMS cryptoKeyVersions to use for verifying service account JWTs issued by this cluster.
-  final pulumi.Input<List<String>?>? serviceAccountVerificationKeys;
-
-  /// Creates a new [ClusterUserManagedKeysConfig].
-  /// [aggregationCa] The Certificate Authority Service caPool to use for the aggreation CA in this cluster.
-  /// [clusterCa] The Certificate Authority Service caPool to use for the cluster CA in this cluster.
-  /// [controlPlaneDiskEncryptionKey] The Cloud KMS cryptoKey to use for Confidential Hyperdisk on the control plane nodes.
-  /// [controlPlaneDiskEncryptionKeyVersions] The Cloud KMS cryptoKey versions to use for Confidential Hyperdisk on the control plane nodes.
-  /// [etcdApiCa] The Certificate Authority Service caPool to use for the etcd API CA in this cluster.
-  /// [etcdPeerCa] The Certificate Authority Service caPool to use for the etcd peer CA in this cluster.
-  /// [gkeopsEtcdBackupEncryptionKey] Resource path of the Cloud KMS cryptoKey to use for encryption of internal etcd backups.
-  /// [serviceAccountSigningKeys] The Cloud KMS cryptoKeyVersions to use for signing service account JWTs issued by this cluster.
-  /// [serviceAccountVerificationKeys] The Cloud KMS cryptoKeyVersions to use for verifying service account JWTs issued by this cluster.
-  const ClusterUserManagedKeysConfig({
-    this.aggregationCa,
-    this.clusterCa,
-    this.controlPlaneDiskEncryptionKey,
-    this.controlPlaneDiskEncryptionKeyVersions,
-    this.etcdApiCa,
-    this.etcdPeerCa,
-    this.gkeopsEtcdBackupEncryptionKey,
-    this.serviceAccountSigningKeys,
-    this.serviceAccountVerificationKeys,
-  });
-
+  final pulumi.Input<List<String>?>? serviceAccountVerificationKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aggregationCa': ?aggregationCa,
       'clusterCa': ?clusterCa,
       'controlPlaneDiskEncryptionKey': ?controlPlaneDiskEncryptionKey,
-      'controlPlaneDiskEncryptionKeyVersions': ?controlPlaneDiskEncryptionKeyVersions,
+      'controlPlaneDiskEncryptionKeyVersions':
+          ?controlPlaneDiskEncryptionKeyVersions,
       'etcdApiCa': ?etcdApiCa,
       'etcdPeerCa': ?etcdPeerCa,
       'gkeopsEtcdBackupEncryptionKey': ?gkeopsEtcdBackupEncryptionKey,
@@ -58,17 +45,44 @@ class ClusterUserManagedKeysConfig {
     };
   }
 
-  factory ClusterUserManagedKeysConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterUserManagedKeysConfig(
-      aggregationCa: (() { final guardedValue = map['aggregationCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterCa: (() { final guardedValue = map['clusterCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      controlPlaneDiskEncryptionKey: (() { final guardedValue = map['controlPlaneDiskEncryptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      controlPlaneDiskEncryptionKeyVersions: (() { final guardedValue = map['controlPlaneDiskEncryptionKeyVersions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      etcdApiCa: (() { final guardedValue = map['etcdApiCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etcdPeerCa: (() { final guardedValue = map['etcdPeerCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gkeopsEtcdBackupEncryptionKey: (() { final guardedValue = map['gkeopsEtcdBackupEncryptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccountSigningKeys: (() { final guardedValue = map['serviceAccountSigningKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      serviceAccountVerificationKeys: (() { final guardedValue = map['serviceAccountVerificationKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregationCa: pulumi.decodeOptionalInput(
+        map['aggregationCa'],
+        pulumi.decodeString,
+      ),
+      clusterCa: pulumi.decodeOptionalInput(
+        map['clusterCa'],
+        pulumi.decodeString,
+      ),
+      controlPlaneDiskEncryptionKey: pulumi.decodeOptionalInput(
+        map['controlPlaneDiskEncryptionKey'],
+        pulumi.decodeString,
+      ),
+      controlPlaneDiskEncryptionKeyVersions: pulumi.decodeOptionalInput(
+        map['controlPlaneDiskEncryptionKeyVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      etcdApiCa: pulumi.decodeOptionalInput(
+        map['etcdApiCa'],
+        pulumi.decodeString,
+      ),
+      etcdPeerCa: pulumi.decodeOptionalInput(
+        map['etcdPeerCa'],
+        pulumi.decodeString,
+      ),
+      gkeopsEtcdBackupEncryptionKey: pulumi.decodeOptionalInput(
+        map['gkeopsEtcdBackupEncryptionKey'],
+        pulumi.decodeString,
+      ),
+      serviceAccountSigningKeys: pulumi.decodeOptionalInput(
+        map['serviceAccountSigningKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceAccountVerificationKeys: pulumi.decodeOptionalInput(
+        map['serviceAccountVerificationKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

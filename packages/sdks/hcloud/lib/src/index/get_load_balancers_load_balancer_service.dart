@@ -1,52 +1,81 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_load_balancers_load_balancer_service_health_check.dart';
 import 'get_load_balancers_load_balancer_service_http.dart';
 
-class GetLoadBalancersLoadBalancerService {
-  final pulumi.Input<int> destinationPort;
-  final pulumi.Input<List<GetLoadBalancersLoadBalancerServiceHealthCheck>> healthChecks;
-  final pulumi.Input<List<GetLoadBalancersLoadBalancerServiceHttp>> https;
-  final pulumi.Input<int> listenPort;
-  final pulumi.Input<String> protocol;
-  final pulumi.Input<bool> proxyprotocol;
-
-  /// Creates a new [GetLoadBalancersLoadBalancerService].
-  /// [destinationPort] Required.
-  /// [healthChecks] Required.
-  /// [https] Required.
-  /// [listenPort] Required.
-  /// [protocol] Required.
-  /// [proxyprotocol] Required.
-  const GetLoadBalancersLoadBalancerService({
-    required this.destinationPort,
-    required this.healthChecks,
-    required this.https,
-    required this.listenPort,
-    required this.protocol,
-    required this.proxyprotocol,
-  });
-
+class const GetLoadBalancersLoadBalancerService({
+  required final pulumi.Input<int> destinationPort,
+  required final pulumi.Input<
+    List<GetLoadBalancersLoadBalancerServiceHealthCheck>
+  >
+  healthChecks,
+  required final pulumi.Input<List<GetLoadBalancersLoadBalancerServiceHttp>>
+  https,
+  required final pulumi.Input<int> listenPort,
+  required final pulumi.Input<String> protocol,
+  required final pulumi.Input<bool> proxyprotocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationPort': destinationPort,
-      'healthChecks': pulumi.Input.mapInputValue<List<GetLoadBalancersLoadBalancerServiceHealthCheck>, List<Map<String, dynamic>>>(healthChecks, (value) => pulumi.Input.encodeList<GetLoadBalancersLoadBalancerServiceHealthCheck, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'https': pulumi.Input.mapInputValue<List<GetLoadBalancersLoadBalancerServiceHttp>, List<Map<String, dynamic>>>(https, (value) => pulumi.Input.encodeList<GetLoadBalancersLoadBalancerServiceHttp, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'healthChecks':
+          pulumi.Input.mapInputValue<
+            List<GetLoadBalancersLoadBalancerServiceHealthCheck>,
+            List<Map<String, dynamic>>
+          >(
+            healthChecks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLoadBalancersLoadBalancerServiceHealthCheck,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'https':
+          pulumi.Input.mapInputValue<
+            List<GetLoadBalancersLoadBalancerServiceHttp>,
+            List<Map<String, dynamic>>
+          >(
+            https,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLoadBalancersLoadBalancerServiceHttp,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'listenPort': listenPort,
       'protocol': protocol,
       'proxyprotocol': proxyprotocol,
     };
   }
 
-  factory GetLoadBalancersLoadBalancerService.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancersLoadBalancerService(
-      destinationPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['destinationPort'])),
-      healthChecks: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLoadBalancersLoadBalancerServiceHealthCheck>(map['healthChecks']!, (value) => GetLoadBalancersLoadBalancerServiceHealthCheck.fromMap((value as Map).cast<String, dynamic>()))),
-      https: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLoadBalancersLoadBalancerServiceHttp>(map['https']!, (value) => GetLoadBalancersLoadBalancerServiceHttp.fromMap((value as Map).cast<String, dynamic>()))),
-      listenPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['listenPort'])),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      proxyprotocol: pulumi.Input.fromValue(map['proxyprotocol'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationPort: pulumi.decodeInput(
+        map['destinationPort'],
+        pulumi.decodeInt,
+      ),
+      healthChecks: pulumi.decodeInput(
+        map['healthChecks'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLoadBalancersLoadBalancerServiceHealthCheck.fromMap,
+        ),
+      ),
+      https: pulumi.decodeInput(
+        map['https'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLoadBalancersLoadBalancerServiceHttp.fromMap,
+        ),
+      ),
+      listenPort: pulumi.decodeInput(map['listenPort'], pulumi.decodeInt),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      proxyprotocol: pulumi.decodeInput(
+        map['proxyprotocol'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

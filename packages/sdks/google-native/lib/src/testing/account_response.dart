@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identifies an account and how to log into it.
-class AccountResponse {
+class const AccountResponse({
   /// An automatic google login account.
-  final pulumi.Input<Map<String, dynamic>> googleAuto;
-
-  /// Creates a new [AccountResponse].
-  /// [googleAuto] An automatic google login account.
-  const AccountResponse({
-    required this.googleAuto,
-  });
-
+  required final pulumi.Input<Map<String, dynamic>> googleAuto,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'googleAuto': googleAuto,
-    };
+    return <String, dynamic>{'googleAuto': googleAuto};
   }
 
-  factory AccountResponse.fromMap(Map<String, dynamic> map) {
-    return AccountResponse(
-      googleAuto: pulumi.Input.fromValue((map['googleAuto']! as Map).cast<String, dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      googleAuto: pulumi.decodeInput(
+        map['googleAuto'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

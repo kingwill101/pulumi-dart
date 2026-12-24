@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AssignmentVirtualMachine.
 /// {@endtemplate}
 /// {@macro pulumi_maintenance_assignment_virtual_machine_assignment_virtual_machine_args_doc}
-class AssignmentVirtualMachineArgs {
+class const AssignmentVirtualMachineArgs({
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the ID of the Maintenance Configuration Resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String> maintenanceConfigurationId;
+  required final pulumi.Input<String> maintenanceConfigurationId,
+
   /// Specifies the Virtual Machine ID to which the Maintenance Configuration will be assigned. Changing this forces a new resource to be created.
-  final pulumi.Input<String> virtualMachineId;
-
-  /// Creates a new [AssignmentVirtualMachineArgs].
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [maintenanceConfigurationId] Specifies the ID of the Maintenance Configuration Resource. Changing this forces a new resource to be created.
-  /// [virtualMachineId] Specifies the Virtual Machine ID to which the Maintenance Configuration will be assigned. Changing this forces a new resource to be created.
-  const AssignmentVirtualMachineArgs({
-    this.location,
-    required this.maintenanceConfigurationId,
-    required this.virtualMachineId,
-  });
-
+  required final pulumi.Input<String> virtualMachineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -32,11 +24,20 @@ class AssignmentVirtualMachineArgs {
     };
   }
 
-  factory AssignmentVirtualMachineArgs.fromMap(Map<String, dynamic> map) {
-    return AssignmentVirtualMachineArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maintenanceConfigurationId: pulumi.Input.fromValue(map['maintenanceConfigurationId'] as String),
-      virtualMachineId: pulumi.Input.fromValue(map['virtualMachineId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      maintenanceConfigurationId: pulumi.decodeInput(
+        map['maintenanceConfigurationId'],
+        pulumi.decodeString,
+      ),
+      virtualMachineId: pulumi.decodeInput(
+        map['virtualMachineId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

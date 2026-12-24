@@ -1,19 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Compute Instance Authorization type. Available values are personal (default).
-enum ComputeInstanceAuthorizationType implements pulumi.PulumiEnum<String> {
+enum ComputeInstanceAuthorizationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   personal("personal");
 
-  const ComputeInstanceAuthorizationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ComputeInstanceAuthorizationType fromValue(String value) {
-    for (final item in ComputeInstanceAuthorizationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ComputeInstanceAuthorizationType value: $value');
-  }
+  static ComputeInstanceAuthorizationType fromValue(String value) =>
+      switch (value) {
+        "personal" => .personal,
+        _ => throw ArgumentError(
+          'Unknown ComputeInstanceAuthorizationType value: $value',
+        ),
+      };
 }

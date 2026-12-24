@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_encryption.dart';
 import 'account_identity.dart';
@@ -211,29 +212,42 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// The Primary Access Key for the DSC Endpoint associated with this Automation Account.
   late final pulumi.Output<String> dscPrimaryAccessKey;
+
   /// The Secondary Access Key for the DSC Endpoint associated with this Automation Account.
   late final pulumi.Output<String> dscSecondaryAccessKey;
+
   /// The DSC Server Endpoint associated with this Automation Account.
   late final pulumi.Output<String> dscServerEndpoint;
+
   /// An `encryption` block as defined below.
   late final pulumi.Output<List<AccountEncryption>?> encryptions;
+
   /// The URL of automation hybrid service which is used for hybrid worker on-boarding With this Automation Account.
   late final pulumi.Output<String> hybridServiceUrl;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AccountIdentity?> identity;
+
   /// Whether requests using non-AAD authentication are blocked. Defaults to `true`.
   late final pulumi.Output<bool?> localAuthenticationEnabled;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Automation Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
-  late final pulumi.Output<List<AccountPrivateEndpointConnection>> privateEndpointConnections;
+  late final pulumi.Output<List<AccountPrivateEndpointConnection>>
+  privateEndpointConnections;
+
   /// Whether public network access is allowed for the automation account. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group in which the Automation Account is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU of the account. Possible values are `Basic` and `Free`.
   late final pulumi.Output<String> skuName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -246,26 +260,65 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['dscPrimaryAccessKey', 'dscSecondaryAccessKey'],
-        ) {
-    dscPrimaryAccessKey = registerOutput<String>('dscPrimaryAccessKey', isSecret: true);
-    dscSecondaryAccessKey = registerOutput<String>('dscSecondaryAccessKey', isSecret: true);
+         'azure:automation/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'dscPrimaryAccessKey',
+           'dscSecondaryAccessKey',
+         ],
+       ) {
+    dscPrimaryAccessKey = registerOutput<String>(
+      'dscPrimaryAccessKey',
+      isSecret: true,
+    );
+    dscSecondaryAccessKey = registerOutput<String>(
+      'dscSecondaryAccessKey',
+      isSecret: true,
+    );
     dscServerEndpoint = registerOutput<String>('dscServerEndpoint');
-    encryptions = registerOutput<List<AccountEncryption>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountEncryption>(guardedValue, (value) => AccountEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptions = registerOutput<List<AccountEncryption>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountEncryption.fromMap),
+      ),
+    );
     hybridServiceUrl = registerOutput<String>('hybridServiceUrl');
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<AccountPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountPrivateEndpointConnection>(guardedValue, (value) => AccountPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    privateEndpointConnections =
+        registerOutput<List<AccountPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -287,25 +340,61 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dscPrimaryAccessKey = registerOutput<String>('dscPrimaryAccessKey', isSecret: true);
-    dscSecondaryAccessKey = registerOutput<String>('dscSecondaryAccessKey', isSecret: true);
+         'azure:automation/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dscPrimaryAccessKey = registerOutput<String>(
+      'dscPrimaryAccessKey',
+      isSecret: true,
+    );
+    dscSecondaryAccessKey = registerOutput<String>(
+      'dscSecondaryAccessKey',
+      isSecret: true,
+    );
     dscServerEndpoint = registerOutput<String>('dscServerEndpoint');
-    encryptions = registerOutput<List<AccountEncryption>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountEncryption>(guardedValue, (value) => AccountEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptions = registerOutput<List<AccountEncryption>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountEncryption.fromMap),
+      ),
+    );
     hybridServiceUrl = registerOutput<String>('hybridServiceUrl');
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<AccountPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountPrivateEndpointConnection>(guardedValue, (value) => AccountPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    privateEndpointConnections =
+        registerOutput<List<AccountPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -315,22 +404,61 @@ class Account extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['dscPrimaryAccessKey', 'dscSecondaryAccessKey'],
+        additionalSecretOutputs: const [
+          'dscPrimaryAccessKey',
+          'dscSecondaryAccessKey',
+        ],
         isResourceReference: true,
       ) {
-    dscPrimaryAccessKey = registerOutput<String>('dscPrimaryAccessKey', isSecret: true);
-    dscSecondaryAccessKey = registerOutput<String>('dscSecondaryAccessKey', isSecret: true);
+    dscPrimaryAccessKey = registerOutput<String>(
+      'dscPrimaryAccessKey',
+      isSecret: true,
+    );
+    dscSecondaryAccessKey = registerOutput<String>(
+      'dscSecondaryAccessKey',
+      isSecret: true,
+    );
     dscServerEndpoint = registerOutput<String>('dscServerEndpoint');
-    encryptions = registerOutput<List<AccountEncryption>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountEncryption>(guardedValue, (value) => AccountEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptions = registerOutput<List<AccountEncryption>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountEncryption.fromMap),
+      ),
+    );
     hybridServiceUrl = registerOutput<String>('hybridServiceUrl');
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<AccountPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountPrivateEndpointConnection>(guardedValue, (value) => AccountPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    name = registerOutput<String>('name');
+    privateEndpointConnections =
+        registerOutput<List<AccountPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

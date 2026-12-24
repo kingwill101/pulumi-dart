@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_magic_wan_ipsec_tunnel_ipsec_tunnel.dart';
 
 /// Result data returned by getMagicWanIpsecTunnel.
-class GetMagicWanIpsecTunnelResult {
+class const GetMagicWanIpsecTunnelResult({
   /// Identifier
-  final String? accountId;
-  /// Identifier
-  final String? id;
-  final GetMagicWanIpsecTunnelIpsecTunnel? ipsecTunnel;
-  /// Identifier
-  final String? ipsecTunnelId;
+  final String? accountId,
 
-  /// Creates a new [GetMagicWanIpsecTunnelResult].
-  /// [accountId] Identifier
-  /// [id] Identifier
-  /// [ipsecTunnel] Optional.
-  /// [ipsecTunnelId] Identifier
-  const GetMagicWanIpsecTunnelResult({
-    this.accountId,
-    this.id,
-    this.ipsecTunnel,
-    this.ipsecTunnelId,
-  });
+  /// Identifier
+  final String? id,
+  final GetMagicWanIpsecTunnelIpsecTunnel? ipsecTunnel,
 
+  /// Identifier
+  final String? ipsecTunnelId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -33,12 +25,18 @@ class GetMagicWanIpsecTunnelResult {
     };
   }
 
-  factory GetMagicWanIpsecTunnelResult.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanIpsecTunnelResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipsecTunnel: (() { final guardedValue = map['ipsecTunnel']; if (guardedValue == null) return null; return GetMagicWanIpsecTunnelIpsecTunnel.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ipsecTunnelId: (() { final guardedValue = map['ipsecTunnelId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipsecTunnel: pulumi.decodeNullableObject(
+        map['ipsecTunnel'],
+        GetMagicWanIpsecTunnelIpsecTunnel.fromMap,
+      ),
+      ipsecTunnelId: pulumi.decodeOptional(
+        map['ipsecTunnelId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

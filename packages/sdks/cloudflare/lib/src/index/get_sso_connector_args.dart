@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSsoConnector.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_sso_connector_get_sso_connector_args_doc}
-class GetSsoConnectorArgs {
+class const GetSsoConnectorArgs({
   /// Account identifier tag.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// SSO Connector identifier tag.
-  final pulumi.Input<String> ssoConnectorId;
-
-  /// Creates a new [GetSsoConnectorArgs].
-  /// [accountId] Account identifier tag.
-  /// [ssoConnectorId] SSO Connector identifier tag.
-  const GetSsoConnectorArgs({
-    this.accountId,
-    required this.ssoConnectorId,
-  });
-
+  required final pulumi.Input<String> ssoConnectorId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -27,10 +20,16 @@ class GetSsoConnectorArgs {
     };
   }
 
-  factory GetSsoConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetSsoConnectorArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ssoConnectorId: pulumi.Input.fromValue(map['ssoConnectorId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      ssoConnectorId: pulumi.decodeInput(
+        map['ssoConnectorId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

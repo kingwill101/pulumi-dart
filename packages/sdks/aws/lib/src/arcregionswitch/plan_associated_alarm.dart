@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanAssociatedAlarm {
+class const PlanAssociatedAlarm({
   /// Type of alarm. Valid values: `applicationHealth`, `trigger`.
-  final pulumi.Input<String> alarmType;
+  required final pulumi.Input<String> alarmType,
+
   /// ARN of the cross-account role to assume.
-  final pulumi.Input<String?>? crossAccountRole;
+  final pulumi.Input<String?>? crossAccountRole,
+
   /// External ID for cross-account role assumption.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// Name of the alarm.
-  final pulumi.Input<String> mapBlockKey;
+  required final pulumi.Input<String> mapBlockKey,
+
   /// Resource identifier (ARN) of the CloudWatch alarm.
-  final pulumi.Input<String> resourceIdentifier;
-
-  /// Creates a new [PlanAssociatedAlarm].
-  /// [alarmType] Type of alarm. Valid values: `applicationHealth`, `trigger`.
-  /// [crossAccountRole] ARN of the cross-account role to assume.
-  /// [externalId] External ID for cross-account role assumption.
-  /// [mapBlockKey] Name of the alarm.
-  /// [resourceIdentifier] Resource identifier (ARN) of the CloudWatch alarm.
-  const PlanAssociatedAlarm({
-    required this.alarmType,
-    this.crossAccountRole,
-    this.externalId,
-    required this.mapBlockKey,
-    required this.resourceIdentifier,
-  });
-
+  required final pulumi.Input<String> resourceIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alarmType': alarmType,
@@ -38,13 +28,22 @@ class PlanAssociatedAlarm {
     };
   }
 
-  factory PlanAssociatedAlarm.fromMap(Map<String, dynamic> map) {
-    return PlanAssociatedAlarm(
-      alarmType: pulumi.Input.fromValue(map['alarmType'] as String),
-      crossAccountRole: (() { final guardedValue = map['crossAccountRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mapBlockKey: pulumi.Input.fromValue(map['mapBlockKey'] as String),
-      resourceIdentifier: pulumi.Input.fromValue(map['resourceIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmType: pulumi.decodeInput(map['alarmType'], pulumi.decodeString),
+      crossAccountRole: pulumi.decodeOptionalInput(
+        map['crossAccountRole'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      mapBlockKey: pulumi.decodeInput(map['mapBlockKey'], pulumi.decodeString),
+      resourceIdentifier: pulumi.decodeInput(
+        map['resourceIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseMigrationsMongoToCosmosDbRUMongo.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_get_database_migrations_mongo_to_cosmos_db_rumongo_args_doc}
-class GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs {
+class const GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs({
   /// Name of the migration.
-  final pulumi.Input<String> migrationName;
+  required final pulumi.Input<String> migrationName,
+
   /// Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the target resource/account.
-  final pulumi.Input<String> targetResourceName;
-
-  /// Creates a new [GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs].
-  /// [migrationName] Name of the migration.
-  /// [resourceGroupName] Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [targetResourceName] The name of the target resource/account.
-  const GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs({
-    required this.migrationName,
-    required this.resourceGroupName,
-    required this.targetResourceName,
-  });
-
+  required final pulumi.Input<String> targetResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'migrationName': migrationName,
@@ -32,11 +24,20 @@ class GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs {
     };
   }
 
-  factory GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs(
-      migrationName: pulumi.Input.fromValue(map['migrationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      targetResourceName: pulumi.Input.fromValue(map['targetResourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      migrationName: pulumi.decodeInput(
+        map['migrationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      targetResourceName: pulumi.decodeInput(
+        map['targetResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

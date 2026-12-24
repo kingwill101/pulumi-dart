@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Techniques of the assessment
-enum Techniques implements pulumi.PulumiEnum<String> {
+enum Techniques(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAbuseElevationControlMechanism("Abuse Elevation Control Mechanism"),
   valueAccessTokenManipulation("Access Token Manipulation"),
   valueAccountDiscovery("Account Discovery"),
@@ -31,19 +32,25 @@ enum Techniques implements pulumi.PulumiEnum<String> {
   valueDataManipulation("Data Manipulation"),
   valueDataStaged("Data Staged"),
   valueDefacement("Defacement"),
-  valueDeobfuscateDecodeFilesOrInformation("Deobfuscate/Decode Files or Information"),
+  valueDeobfuscateDecodeFilesOrInformation(
+    "Deobfuscate/Decode Files or Information",
+  ),
   valueDiskWipe("Disk Wipe"),
   valueDomainTrustDiscovery("Domain Trust Discovery"),
   valueDriveByCompromise("Drive-by Compromise"),
   valueDynamicResolution("Dynamic Resolution"),
   valueEndpointDenialOfService("Endpoint Denial of Service"),
   valueEventTriggeredExecution("Event Triggered Execution"),
-  valueExfiltrationOverAlternativeProtocol("Exfiltration Over Alternative Protocol"),
+  valueExfiltrationOverAlternativeProtocol(
+    "Exfiltration Over Alternative Protocol",
+  ),
   valueExploitPublicFacingApplication("Exploit Public-Facing Application"),
   valueExploitationForClientExecution("Exploitation for Client Execution"),
   valueExploitationForCredentialAccess("Exploitation for Credential Access"),
   valueExploitationForDefenseEvasion("Exploitation for Defense Evasion"),
-  valueExploitationForPrivilegeEscalation("Exploitation for Privilege Escalation"),
+  valueExploitationForPrivilegeEscalation(
+    "Exploitation for Privilege Escalation",
+  ),
   valueExploitationOfRemoteServices("Exploitation of Remote Services"),
   valueExternalRemoteServices("External Remote Services"),
   valueFallbackChannels("Fallback Channels"),
@@ -105,18 +112,124 @@ enum Techniques implements pulumi.PulumiEnum<String> {
   valueUserExecution("User Execution"),
   valueValidAccounts("Valid Accounts"),
   valueWindowsManagementInstrumentation("Windows Management Instrumentation"),
-  valueFileAndDirectoryPermissionsModification("File and Directory Permissions Modification");
+  valueFileAndDirectoryPermissionsModification(
+    "File and Directory Permissions Modification",
+  );
 
-  const Techniques(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Techniques fromValue(String value) {
-    for (final item in Techniques.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Techniques value: $value');
-  }
+  static Techniques fromValue(String value) => switch (value) {
+    "Abuse Elevation Control Mechanism" => .valueAbuseElevationControlMechanism,
+    "Access Token Manipulation" => .valueAccessTokenManipulation,
+    "Account Discovery" => .valueAccountDiscovery,
+    "Account Manipulation" => .valueAccountManipulation,
+    "Active Scanning" => .valueActiveScanning,
+    "Application Layer Protocol" => .valueApplicationLayerProtocol,
+    "Audio Capture" => .valueAudioCapture,
+    "Boot or Logon Autostart Execution" => .valueBootOrLogonAutostartExecution,
+    "Boot or Logon Initialization Scripts" =>
+      .valueBootOrLogonInitializationScripts,
+    "Brute Force" => .valueBruteForce,
+    "Cloud Infrastructure Discovery" => .valueCloudInfrastructureDiscovery,
+    "Cloud Service Dashboard" => .valueCloudServiceDashboard,
+    "Cloud Service Discovery" => .valueCloudServiceDiscovery,
+    "Command and Scripting Interpreter" => .valueCommandAndScriptingInterpreter,
+    "Compromise Client Software Binary" => .valueCompromiseClientSoftwareBinary,
+    "Compromise Infrastructure" => .valueCompromiseInfrastructure,
+    "Container and Resource Discovery" => .valueContainerAndResourceDiscovery,
+    "Create Account" => .valueCreateAccount,
+    "Create or Modify System Process" => .valueCreateOrModifySystemProcess,
+    "Credentials from Password Stores" => .valueCredentialsFromPasswordStores,
+    "Data Destruction" => .valueDataDestruction,
+    "Data Encrypted for Impact" => .valueDataEncryptedForImpact,
+    "Data from Cloud Storage Object" => .valueDataFromCloudStorageObject,
+    "Data from Configuration Repository" =>
+      .valueDataFromConfigurationRepository,
+    "Data from Information Repositories" =>
+      .valueDataFromInformationRepositories,
+    "Data from Local System" => .valueDataFromLocalSystem,
+    "Data Manipulation" => .valueDataManipulation,
+    "Data Staged" => .valueDataStaged,
+    "Defacement" => .valueDefacement,
+    "Deobfuscate/Decode Files or Information" =>
+      .valueDeobfuscateDecodeFilesOrInformation,
+    "Disk Wipe" => .valueDiskWipe,
+    "Domain Trust Discovery" => .valueDomainTrustDiscovery,
+    "Drive-by Compromise" => .valueDriveByCompromise,
+    "Dynamic Resolution" => .valueDynamicResolution,
+    "Endpoint Denial of Service" => .valueEndpointDenialOfService,
+    "Event Triggered Execution" => .valueEventTriggeredExecution,
+    "Exfiltration Over Alternative Protocol" =>
+      .valueExfiltrationOverAlternativeProtocol,
+    "Exploit Public-Facing Application" => .valueExploitPublicFacingApplication,
+    "Exploitation for Client Execution" => .valueExploitationForClientExecution,
+    "Exploitation for Credential Access" =>
+      .valueExploitationForCredentialAccess,
+    "Exploitation for Defense Evasion" => .valueExploitationForDefenseEvasion,
+    "Exploitation for Privilege Escalation" =>
+      .valueExploitationForPrivilegeEscalation,
+    "Exploitation of Remote Services" => .valueExploitationOfRemoteServices,
+    "External Remote Services" => .valueExternalRemoteServices,
+    "Fallback Channels" => .valueFallbackChannels,
+    "File and Directory Discovery" => .valueFileAndDirectoryDiscovery,
+    "Gather Victim Network Information" => .valueGatherVictimNetworkInformation,
+    "Hide Artifacts" => .valueHideArtifacts,
+    "Hijack Execution Flow" => .valueHijackExecutionFlow,
+    "Impair Defenses" => .valueImpairDefenses,
+    "Implant Container Image" => .valueImplantContainerImage,
+    "Indicator Removal on Host" => .valueIndicatorRemovalOnHost,
+    "Indirect Command Execution" => .valueIndirectCommandExecution,
+    "Ingress Tool Transfer" => .valueIngressToolTransfer,
+    "Input Capture" => .valueInputCapture,
+    "Inter-Process Communication" => .valueInterProcessCommunication,
+    "Lateral Tool Transfer" => .valueLateralToolTransfer,
+    "Man-in-the-Middle" => .valueManInTheMiddle,
+    "Masquerading" => .valueMasquerading,
+    "Modify Authentication Process" => .valueModifyAuthenticationProcess,
+    "Modify Registry" => .valueModifyRegistry,
+    "Network Denial of Service" => .valueNetworkDenialOfService,
+    "Network Service Scanning" => .valueNetworkServiceScanning,
+    "Network Sniffing" => .valueNetworkSniffing,
+    "Non-Application Layer Protocol" => .valueNonApplicationLayerProtocol,
+    "Non-Standard Port" => .valueNonStandardPort,
+    "Obtain Capabilities" => .valueObtainCapabilities,
+    "Obfuscated Files or Information" => .valueObfuscatedFilesOrInformation,
+    "Office Application Startup" => .valueOfficeApplicationStartup,
+    "OS Credential Dumping" => .valueOSCredentialDumping,
+    "Permission Groups Discovery" => .valuePermissionGroupsDiscovery,
+    "Phishing" => .valuePhishing,
+    "Pre-OS Boot" => .valuePreOSBoot,
+    "Process Discovery" => .valueProcessDiscovery,
+    "Process Injection" => .valueProcessInjection,
+    "Protocol Tunneling" => .valueProtocolTunneling,
+    "Proxy" => .valueProxy,
+    "Query Registry" => .valueQueryRegistry,
+    "Remote Access Software" => .valueRemoteAccessSoftware,
+    "Remote Service Session Hijacking" => .valueRemoteServiceSessionHijacking,
+    "Remote Services" => .valueRemoteServices,
+    "Remote System Discovery" => .valueRemoteSystemDiscovery,
+    "Resource Hijacking" => .valueResourceHijacking,
+    "Scheduled Task/Job" => .valueScheduledTaskJob,
+    "Screen Capture" => .valueScreenCapture,
+    "Search Victim-Owned Websites" => .valueSearchVictimOwnedWebsites,
+    "Server Software Component" => .valueServerSoftwareComponent,
+    "Service Stop" => .valueServiceStop,
+    "Signed Binary Proxy Execution" => .valueSignedBinaryProxyExecution,
+    "Software Deployment Tools" => .valueSoftwareDeploymentTools,
+    "SQL Stored Procedures" => .valueSQLStoredProcedures,
+    "Steal or Forge Kerberos Tickets" => .valueStealOrForgeKerberosTickets,
+    "Subvert Trust Controls" => .valueSubvertTrustControls,
+    "Supply Chain Compromise" => .valueSupplyChainCompromise,
+    "System Information Discovery" => .valueSystemInformationDiscovery,
+    "Taint Shared Content" => .valueTaintSharedContent,
+    "Traffic Signaling" => .valueTrafficSignaling,
+    "Transfer Data to Cloud Account" => .valueTransferDataToCloudAccount,
+    "Trusted Relationship" => .valueTrustedRelationship,
+    "Unsecured Credentials" => .valueUnsecuredCredentials,
+    "User Execution" => .valueUserExecution,
+    "Valid Accounts" => .valueValidAccounts,
+    "Windows Management Instrumentation" =>
+      .valueWindowsManagementInstrumentation,
+    "File and Directory Permissions Modification" =>
+      .valueFileAndDirectoryPermissionsModification,
+    _ => throw ArgumentError('Unknown Techniques value: $value'),
+  };
 }

@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAdbsNationalCharacterSets.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_adbs_national_character_sets_get_adbs_national_character_sets_args_doc}
-class GetAdbsNationalCharacterSetsArgs {
+class const GetAdbsNationalCharacterSetsArgs({
   /// The Azure Region to query for the national character sets in.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetAdbsNationalCharacterSetsArgs].
-  /// [location] The Azure Region to query for the national character sets in.
-  const GetAdbsNationalCharacterSetsArgs({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory GetAdbsNationalCharacterSetsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAdbsNationalCharacterSetsArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

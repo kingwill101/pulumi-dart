@@ -31,7 +31,7 @@ The repository contains:
 
 ## Requirements
 
-- Dart SDK `>=3.11.0 <4.0.0`
+- Dart SDK `>=3.13.0 <4.0.0`
 - the [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/)
 - `pulumi-language-dart` on `PATH`
 

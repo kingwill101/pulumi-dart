@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Built-in authorization policy scoped to organization/tenant.
-class OrganizationSharedBuiltInAuthorizationPolicyResponse {
+class const OrganizationSharedBuiltInAuthorizationPolicyResponse({
   /// Authorization scheme type.
   /// Expected value is 'OrganizationScope'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [OrganizationSharedBuiltInAuthorizationPolicyResponse].
-  /// [type] Authorization scheme type.
-  const OrganizationSharedBuiltInAuthorizationPolicyResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory OrganizationSharedBuiltInAuthorizationPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return OrganizationSharedBuiltInAuthorizationPolicyResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

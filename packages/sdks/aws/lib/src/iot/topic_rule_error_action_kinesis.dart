@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleErrorActionKinesis {
+class const TopicRuleErrorActionKinesis({
   /// The partition key.
-  final pulumi.Input<String?>? partitionKey;
+  final pulumi.Input<String?>? partitionKey,
+
   /// The ARN of the IAM role that grants access to the Amazon Kinesis stream.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The name of the Amazon Kinesis stream.
-  final pulumi.Input<String> streamName;
-
-  /// Creates a new [TopicRuleErrorActionKinesis].
-  /// [partitionKey] The partition key.
-  /// [roleArn] The ARN of the IAM role that grants access to the Amazon Kinesis stream.
-  /// [streamName] The name of the Amazon Kinesis stream.
-  const TopicRuleErrorActionKinesis({
-    this.partitionKey,
-    required this.roleArn,
-    required this.streamName,
-  });
-
+  required final pulumi.Input<String> streamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitionKey': ?partitionKey,
@@ -28,11 +20,14 @@ class TopicRuleErrorActionKinesis {
     };
   }
 
-  factory TopicRuleErrorActionKinesis.fromMap(Map<String, dynamic> map) {
-    return TopicRuleErrorActionKinesis(
-      partitionKey: (() { final guardedValue = map['partitionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      streamName: pulumi.Input.fromValue(map['streamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionKey: pulumi.decodeOptionalInput(
+        map['partitionKey'],
+        pulumi.decodeString,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      streamName: pulumi.decodeInput(map['streamName'], pulumi.decodeString),
     );
   }
 }

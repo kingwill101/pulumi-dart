@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stateful_rule_group_override_response.dart';
 
 /// Definition of StatefulRuleGroupReference
-class StatefulRuleGroupReferenceResponse {
+class const StatefulRuleGroupReferenceResponse({
   /// Property override
-  final pulumi.Input<StatefulRuleGroupOverrideResponse?>? override;
+  final pulumi.Input<StatefulRuleGroupOverrideResponse?>? override,
+
   /// Property priority
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// A resource ARN.
-  final pulumi.Input<String?>? resourceArn;
-
-  /// Creates a new [StatefulRuleGroupReferenceResponse].
-  /// [override] Property override
-  /// [priority] Property priority
-  /// [resourceArn] A resource ARN.
-  const StatefulRuleGroupReferenceResponse({
-    this.override,
-    this.priority,
-    this.resourceArn,
-  });
-
+  final pulumi.Input<String?>? resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'override': ?pulumi.Input.mapOptionalInputValue<StatefulRuleGroupOverrideResponse, Map<String, dynamic>>(override, (value) => value.toMap()),
+      'override':
+          ?pulumi.Input.mapOptionalInputValue<
+            StatefulRuleGroupOverrideResponse,
+            Map<String, dynamic>
+          >(override, (value) => value.toMap()),
       'priority': ?priority,
       'resourceArn': ?resourceArn,
     };
   }
 
-  factory StatefulRuleGroupReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return StatefulRuleGroupReferenceResponse(
-      override: (() { final guardedValue = map['override']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StatefulRuleGroupOverrideResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      override: pulumi.decodeOptionalObjectInput(
+        map['override'],
+        StatefulRuleGroupOverrideResponse.fromMap,
+      ),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

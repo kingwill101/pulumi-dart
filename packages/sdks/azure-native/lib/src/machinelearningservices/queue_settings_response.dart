@@ -8,19 +8,16 @@ class QueueSettingsResponse {
 
   /// Creates a new [QueueSettingsResponse].
   /// [jobTier] Enum to determine the job tier.
-  QueueSettingsResponse({
-    pulumi.Input<String?>? jobTier,
-  }) : jobTier = jobTier ?? pulumi.Input.fromValue('Null');
+  new({pulumi.Input<String?>? jobTier})
+    : jobTier = jobTier ?? pulumi.Input.fromValue('Null');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'jobTier': ?jobTier,
-    };
+    return <String, dynamic>{'jobTier': ?jobTier};
   }
 
-  factory QueueSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return QueueSettingsResponse(
-      jobTier: (() { final guardedValue = map['jobTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobTier: pulumi.decodeOptionalInput(map['jobTier'], pulumi.decodeString),
     );
   }
 }

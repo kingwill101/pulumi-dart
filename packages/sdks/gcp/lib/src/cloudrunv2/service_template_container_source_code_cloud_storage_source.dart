@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTemplateContainerSourceCodeCloudStorageSource {
+class const ServiceTemplateContainerSourceCodeCloudStorageSource({
   /// The Cloud Storage bucket name.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// The Cloud Storage object generation. The is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
-  final pulumi.Input<String?>? generation;
+  final pulumi.Input<String?>? generation,
+
   /// The Cloud Storage object name.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [ServiceTemplateContainerSourceCodeCloudStorageSource].
-  /// [bucket] The Cloud Storage bucket name.
-  /// [generation] The Cloud Storage object generation. The is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
-  /// [object_] The Cloud Storage object name.
-  const ServiceTemplateContainerSourceCodeCloudStorageSource({
-    required this.bucket,
-    this.generation,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,14 @@ class ServiceTemplateContainerSourceCodeCloudStorageSource {
     };
   }
 
-  factory ServiceTemplateContainerSourceCodeCloudStorageSource.fromMap(Map<String, dynamic> map) {
-    return ServiceTemplateContainerSourceCodeCloudStorageSource(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeString,
+      ),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

@@ -1,34 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_identity_type.dart';
 
 /// The workspace managed identity
-class ManagedIdentity {
+class const ManagedIdentity({
   /// The type of managed identity for the workspace
-  final pulumi.Input<ResourceIdentityType?>? type;
+  final pulumi.Input<ResourceIdentityType?>? type,
+
   /// The user assigned managed identities.
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [ManagedIdentity].
-  /// [type] The type of managed identity for the workspace
-  /// [userAssignedIdentities] The user assigned managed identities.
-  const ManagedIdentity({
-    this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': ?pulumi.Input.mapOptionalInputValue<ResourceIdentityType, String>(type, (value) => value.wireValue),
+      'type': ?pulumi.Input.mapOptionalInputValue<ResourceIdentityType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
       'userAssignedIdentities': ?userAssignedIdentities,
     };
   }
 
-  factory ManagedIdentity.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResourceIdentityType.fromValue(guardedValue as String)); })(),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumOptionalInput(
+        map['type'],
+        ResourceIdentityType.fromValue,
+      ),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

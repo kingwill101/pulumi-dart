@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_routes_exclusive_args.dart';
 import 'ip_routes_exclusive_ip_route.dart';
 import 'ip_routes_exclusive_state.dart';
@@ -516,11 +517,14 @@ class IpRoutesExclusive extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> directoryId;
+
   /// Set of IP routes the directory should have. Omit all `ipRoute` blocks to remove every IP route from the directory. See `ipRoute` Block below.
   late final pulumi.Output<List<IpRoutesExclusiveIpRoute>?> ipRoutes;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<IpRoutesExclusiveTimeouts?> timeouts;
+
   /// Whether to update the inbound and outbound rules of the security group for the directory controllers when adding IP routes. Applies only to IP routes added by this resource. Defaults to `false`.
   late final pulumi.Output<bool> updateSecurityGroupForDirectoryControllers;
 
@@ -533,16 +537,29 @@ class IpRoutesExclusive extends pulumi.CustomResource {
     IpRoutesExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/ipRoutesExclusive:IpRoutesExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directoryservice/ipRoutesExclusive:IpRoutesExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     directoryId = registerOutput<String>('directoryId');
-    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>('ipRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpRoutesExclusiveIpRoute>(guardedValue, (value) => IpRoutesExclusiveIpRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>(
+      'ipRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IpRoutesExclusiveIpRoute.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRoutesExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRoutesExclusiveTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 
   /// Gets an existing [IpRoutesExclusive] resource's state with the given [name] and [id].
@@ -564,16 +581,29 @@ class IpRoutesExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/ipRoutesExclusive:IpRoutesExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservice/ipRoutesExclusive:IpRoutesExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     directoryId = registerOutput<String>('directoryId');
-    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>('ipRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpRoutesExclusiveIpRoute>(guardedValue, (value) => IpRoutesExclusiveIpRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>(
+      'ipRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IpRoutesExclusiveIpRoute.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRoutesExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRoutesExclusiveTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 
   /// Creates a typed reference to an existing [IpRoutesExclusive] resource.
@@ -586,9 +616,22 @@ class IpRoutesExclusive extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     directoryId = registerOutput<String>('directoryId');
-    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>('ipRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpRoutesExclusiveIpRoute>(guardedValue, (value) => IpRoutesExclusiveIpRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRoutes = registerOutput<List<IpRoutesExclusiveIpRoute>?>(
+      'ipRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IpRoutesExclusiveIpRoute.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpRoutesExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    updateSecurityGroupForDirectoryControllers = registerOutput<bool>('updateSecurityGroupForDirectoryControllers');
+    timeouts = registerOutput<IpRoutesExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpRoutesExclusiveTimeouts.fromMap),
+    );
+    updateSecurityGroupForDirectoryControllers = registerOutput<bool>(
+      'updateSecurityGroupForDirectoryControllers',
+    );
   }
 }

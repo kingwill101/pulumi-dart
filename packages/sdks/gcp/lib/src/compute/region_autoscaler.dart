@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_autoscaler_args.dart';
 import 'region_autoscaler_autoscaling_policy.dart';
 import 'region_autoscaler_state.dart';
@@ -590,8 +591,10 @@ class RegionAutoscaler extends pulumi.CustomResource {
   /// on cpuUtilization to 0.6 or 60%.
   /// Structure is documented below.
   late final pulumi.Output<RegionAutoscalerAutoscalingPolicy> autoscalingPolicy;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -599,21 +602,27 @@ class RegionAutoscaler extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Name of the resource. The name must be 1-63 characters long and match
   /// the regular expression `a-z?` which means the
   /// first character must be a lowercase letter, and all following
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// URL of the region where the instance group resides.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// URL of the managed instance group that this autoscaler will scale.
   late final pulumi.Output<String> target;
 
@@ -626,12 +635,18 @@ class RegionAutoscaler extends pulumi.CustomResource {
     RegionAutoscalerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionAutoscaler:RegionAutoscaler',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>('autoscalingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionAutoscalerAutoscalingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionAutoscaler:RegionAutoscaler',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>(
+      'autoscalingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionAutoscalerAutoscalingPolicy.fromMap,
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -661,12 +676,18 @@ class RegionAutoscaler extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionAutoscaler:RegionAutoscaler',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>('autoscalingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionAutoscalerAutoscalingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionAutoscaler:RegionAutoscaler',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>(
+      'autoscalingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionAutoscalerAutoscalingPolicy.fromMap,
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -686,11 +707,17 @@ class RegionAutoscaler extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>('autoscalingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionAutoscalerAutoscalingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscalingPolicy = registerOutput<RegionAutoscalerAutoscalingPolicy>(
+      'autoscalingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionAutoscalerAutoscalingPolicy.fromMap,
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');

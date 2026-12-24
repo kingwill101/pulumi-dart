@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_instance_administrator_args.dart';
 
 /// An Azure SQL managed instance administrator.
@@ -343,16 +344,22 @@ import 'managed_instance_administrator_args.dart';
 class ManagedInstanceAdministrator extends pulumi.CustomResource {
   /// Type of the managed instance administrator.
   late final pulumi.Output<String> administratorType;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Login name of the managed instance administrator.
   late final pulumi.Output<String> login;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// SID (object ID) of the managed instance administrator.
   late final pulumi.Output<String> sid;
+
   /// Tenant ID of the managed instance administrator.
   late final pulumi.Output<String?> tenantId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -365,11 +372,11 @@ class ManagedInstanceAdministrator extends pulumi.CustomResource {
     ManagedInstanceAdministratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ManagedInstanceAdministrator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:ManagedInstanceAdministrator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     administratorType = registerOutput<String>('administratorType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     login = registerOutput<String>('login');
@@ -391,7 +398,7 @@ class ManagedInstanceAdministrator extends pulumi.CustomResource {
     administratorType = registerOutput<String>('administratorType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     login = registerOutput<String>('login');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sid = registerOutput<String>('sid');
     tenantId = registerOutput<String?>('tenantId');
     type = registerOutput<String>('type');

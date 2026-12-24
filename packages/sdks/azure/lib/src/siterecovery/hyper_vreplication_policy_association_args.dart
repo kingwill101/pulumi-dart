@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HyperVReplicationPolicyAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_siterecovery_hyper_vreplication_policy_association_hyper_vreplication_policy_association_args_doc}
-class HyperVReplicationPolicyAssociationArgs {
+class const HyperVReplicationPolicyAssociationArgs({
   /// The ID of the HyperV site to which the policy should be associated. Changing this forces a new association to be created.
-  final pulumi.Input<String> hypervSiteId;
+  required final pulumi.Input<String> hypervSiteId,
+
   /// The name of the replication policy association. Changing this forces a new association to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the HyperV replication policy which to be associated. Changing this forces a new association to be created.
-  final pulumi.Input<String> policyId;
-
-  /// Creates a new [HyperVReplicationPolicyAssociationArgs].
-  /// [hypervSiteId] The ID of the HyperV site to which the policy should be associated. Changing this forces a new association to be created.
-  /// [name] The name of the replication policy association. Changing this forces a new association to be created.
-  /// [policyId] The ID of the HyperV replication policy which to be associated. Changing this forces a new association to be created.
-  const HyperVReplicationPolicyAssociationArgs({
-    required this.hypervSiteId,
-    this.name,
-    required this.policyId,
-  });
-
+  required final pulumi.Input<String> policyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hypervSiteId': hypervSiteId,
@@ -32,11 +24,14 @@ class HyperVReplicationPolicyAssociationArgs {
     };
   }
 
-  factory HyperVReplicationPolicyAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return HyperVReplicationPolicyAssociationArgs(
-      hypervSiteId: pulumi.Input.fromValue(map['hypervSiteId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hypervSiteId: pulumi.decodeInput(
+        map['hypervSiteId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
     );
   }
 }

@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The event grouping aggregation kinds
-enum EventGroupingAggregationKind implements pulumi.PulumiEnum<String> {
+enum EventGroupingAggregationKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSingleAlert("SingleAlert"),
   valueAlertPerResult("AlertPerResult");
 
-  const EventGroupingAggregationKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventGroupingAggregationKind fromValue(String value) {
-    for (final item in EventGroupingAggregationKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventGroupingAggregationKind value: $value');
-  }
+  static EventGroupingAggregationKind fromValue(String value) =>
+      switch (value) {
+        "SingleAlert" => .valueSingleAlert,
+        "AlertPerResult" => .valueAlertPerResult,
+        _ => throw ArgumentError(
+          'Unknown EventGroupingAggregationKind value: $value',
+        ),
+      };
 }

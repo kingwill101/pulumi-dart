@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainNumaTuneMemNode {
+class const DomainNumaTuneMemNode({
   /// Sets the cell ID for the NUMA nodes, identifying the specific physical memory locality.
-  final pulumi.Input<double> cellId;
+  required final pulumi.Input<double> cellId,
+
   /// Defines the allocation mode for memory on NUMA nodes, which can optimize performance based on architecture.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// Specifies the nodeset for memory allocation within the NUMA architecture, impacting memory distribution.
-  final pulumi.Input<String> nodeset;
-
-  /// Creates a new [DomainNumaTuneMemNode].
-  /// [cellId] Sets the cell ID for the NUMA nodes, identifying the specific physical memory locality.
-  /// [mode] Defines the allocation mode for memory on NUMA nodes, which can optimize performance based on architecture.
-  /// [nodeset] Specifies the nodeset for memory allocation within the NUMA architecture, impacting memory distribution.
-  const DomainNumaTuneMemNode({
-    required this.cellId,
-    required this.mode,
-    required this.nodeset,
-  });
-
+  required final pulumi.Input<String> nodeset,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cellId': cellId,
@@ -28,11 +20,11 @@ class DomainNumaTuneMemNode {
     };
   }
 
-  factory DomainNumaTuneMemNode.fromMap(Map<String, dynamic> map) {
-    return DomainNumaTuneMemNode(
-      cellId: pulumi.Input.fromValue((map['cellId'] as num).toDouble()),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      nodeset: pulumi.Input.fromValue(map['nodeset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cellId: pulumi.decodeInput(map['cellId'], pulumi.decodeNumber),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      nodeset: pulumi.decodeInput(map['nodeset'], pulumi.decodeString),
     );
   }
 }

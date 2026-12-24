@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'delegation_set_args.dart';
 import 'delegation_set_state.dart';
 
@@ -193,9 +194,11 @@ import 'delegation_set_state.dart';
 class DelegationSet extends pulumi.CustomResource {
   /// ARN of the Delegation Set.
   late final pulumi.Output<String> arn;
+
   /// A list of authoritative name servers for the hosted zone
   /// (effectively a list of NS records).
   late final pulumi.Output<List<String>> nameServers;
+
   /// This is a reference name used in Caller Reference
   /// (helpful for identifying single delegation set amongst others)
   late final pulumi.Output<String?> referenceName;
@@ -209,13 +212,19 @@ class DelegationSet extends pulumi.CustomResource {
     DelegationSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/delegationSet:DelegationSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53/delegationSet:DelegationSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     referenceName = registerOutput<String?>('referenceName');
   }
 
@@ -238,13 +247,19 @@ class DelegationSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/delegationSet:DelegationSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53/delegationSet:DelegationSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     referenceName = registerOutput<String?>('referenceName');
   }
 
@@ -258,7 +273,13 @@ class DelegationSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     referenceName = registerOutput<String?>('referenceName');
   }
 }

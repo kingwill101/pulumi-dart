@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_blueprint_configuration_args.dart';
 import 'environment_blueprint_configuration_state.dart';
 
@@ -268,22 +269,30 @@ import 'environment_blueprint_configuration_state.dart';
 class EnvironmentBlueprintConfiguration extends pulumi.CustomResource {
   /// ID of the Domain.
   late final pulumi.Output<String> domainId;
+
   /// Regions in which the blueprint is enabled
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> enabledRegions;
+
   /// ID of the Environment Blueprint
   late final pulumi.Output<String> environmentBlueprintId;
+
   /// A map of global parameters to configure for the blueprint across all regions.
   late final pulumi.Output<Map<String, String>?> globalParameters;
+
   /// ARN of the manage access role with which this blueprint is created.
   late final pulumi.Output<String?> manageAccessRoleArn;
+
   /// ARN of the provisioning role with which this blueprint is created.
   late final pulumi.Output<String?> provisioningRoleArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Parameters for each region in which the blueprint is enabled
-  late final pulumi.Output<Map<String, Map<String, String>>?> regionalParameters;
+  late final pulumi.Output<Map<String, Map<String, String>>?>
+  regionalParameters;
 
   /// Creates a new [EnvironmentBlueprintConfiguration].
   /// [name] The Pulumi resource name.
@@ -294,19 +303,40 @@ class EnvironmentBlueprintConfiguration extends pulumi.CustomResource {
     EnvironmentBlueprintConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environmentBlueprintConfiguration:EnvironmentBlueprintConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datazone/environmentBlueprintConfiguration:EnvironmentBlueprintConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     domainId = registerOutput<String>('domainId');
-    enabledRegions = registerOutput<List<String>>('enabledRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledRegions = registerOutput<List<String>>(
+      'enabledRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     environmentBlueprintId = registerOutput<String>('environmentBlueprintId');
-    globalParameters = registerOutput<Map<String, String>?>('globalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    globalParameters = registerOutput<Map<String, String>?>(
+      'globalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     manageAccessRoleArn = registerOutput<String?>('manageAccessRoleArn');
     provisioningRoleArn = registerOutput<String?>('provisioningRoleArn');
     region = registerOutput<String>('region');
-    regionalParameters = registerOutput<Map<String, Map<String, String>>?>('regionalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    regionalParameters = registerOutput<Map<String, Map<String, String>>?>(
+      'regionalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [EnvironmentBlueprintConfiguration] resource's state with the given [name] and [id].
@@ -328,19 +358,40 @@ class EnvironmentBlueprintConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environmentBlueprintConfiguration:EnvironmentBlueprintConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/environmentBlueprintConfiguration:EnvironmentBlueprintConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainId = registerOutput<String>('domainId');
-    enabledRegions = registerOutput<List<String>>('enabledRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledRegions = registerOutput<List<String>>(
+      'enabledRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     environmentBlueprintId = registerOutput<String>('environmentBlueprintId');
-    globalParameters = registerOutput<Map<String, String>?>('globalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    globalParameters = registerOutput<Map<String, String>?>(
+      'globalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     manageAccessRoleArn = registerOutput<String?>('manageAccessRoleArn');
     provisioningRoleArn = registerOutput<String?>('provisioningRoleArn');
     region = registerOutput<String>('region');
-    regionalParameters = registerOutput<Map<String, Map<String, String>>?>('regionalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    regionalParameters = registerOutput<Map<String, Map<String, String>>?>(
+      'regionalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EnvironmentBlueprintConfiguration] resource.
@@ -353,12 +404,33 @@ class EnvironmentBlueprintConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     domainId = registerOutput<String>('domainId');
-    enabledRegions = registerOutput<List<String>>('enabledRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledRegions = registerOutput<List<String>>(
+      'enabledRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     environmentBlueprintId = registerOutput<String>('environmentBlueprintId');
-    globalParameters = registerOutput<Map<String, String>?>('globalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    globalParameters = registerOutput<Map<String, String>?>(
+      'globalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     manageAccessRoleArn = registerOutput<String?>('manageAccessRoleArn');
     provisioningRoleArn = registerOutput<String?>('provisioningRoleArn');
     region = registerOutput<String>('region');
-    regionalParameters = registerOutput<Map<String, Map<String, String>>?>('regionalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    regionalParameters = registerOutput<Map<String, Map<String, String>>?>(
+      'regionalParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
   }
 }

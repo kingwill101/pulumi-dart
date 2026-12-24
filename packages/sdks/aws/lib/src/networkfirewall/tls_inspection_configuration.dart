@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tls_inspection_configuration_args.dart';
 import 'tls_inspection_configuration_certificate.dart';
 import 'tls_inspection_configuration_certificate_authority.dart';
@@ -1960,30 +1961,47 @@ import 'tls_inspection_configuration_tls_inspection_configuration.dart';
 class TlsInspectionConfiguration extends pulumi.CustomResource {
   /// ARN of the TLS Inspection Configuration.
   late final pulumi.Output<String> arn;
+
   /// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
-  late final pulumi.Output<List<TlsInspectionConfigurationCertificateAuthority>> certificateAuthorities;
+  late final pulumi.Output<List<TlsInspectionConfigurationCertificateAuthority>>
+  certificateAuthorities;
+
   /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
-  late final pulumi.Output<List<TlsInspectionConfigurationCertificate>> certificates;
+  late final pulumi.Output<List<TlsInspectionConfigurationCertificate>>
+  certificates;
+
   /// Description of the TLS inspection configuration.
   late final pulumi.Output<String?> description;
+
   /// Encryption configuration block. Detailed below.
-  late final pulumi.Output<List<TlsInspectionConfigurationEncryptionConfiguration>> encryptionConfigurations;
+  late final pulumi.Output<
+    List<TlsInspectionConfigurationEncryptionConfiguration>
+  >
+  encryptionConfigurations;
+
   /// Descriptive name of the TLS inspection configuration.
   late final pulumi.Output<String> name;
+
   /// Number of firewall policies that use this TLS inspection configuration.
   late final pulumi.Output<int> numberOfAssociations;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<TlsInspectionConfigurationTimeouts?> timeouts;
+
   /// TLS inspection configuration block. Detailed below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<TlsInspectionConfigurationTlsInspectionConfiguration> tlsInspectionConfiguration;
+  late final pulumi.Output<TlsInspectionConfigurationTlsInspectionConfiguration>
+  tlsInspectionConfiguration;
+
   /// Unique identifier for the TLS inspection configuration.
   late final pulumi.Output<String> tlsInspectionConfigurationId;
+
   /// String token used when updating the rule group.
   late final pulumi.Output<String> updateToken;
 
@@ -1996,24 +2014,80 @@ class TlsInspectionConfiguration extends pulumi.CustomResource {
     TlsInspectionConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/tlsInspectionConfiguration:TlsInspectionConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkfirewall/tlsInspectionConfiguration:TlsInspectionConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorities = registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>('certificateAuthorities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificateAuthority>(guardedValue, (value) => TlsInspectionConfigurationCertificateAuthority.fromMap((value as Map).cast<String, dynamic>())); });
-    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificate>(guardedValue, (value) => TlsInspectionConfigurationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateAuthorities =
+        registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>(
+          'certificateAuthorities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationCertificateAuthority.fromMap,
+            ),
+          ),
+        );
+    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TlsInspectionConfigurationCertificate.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
-    encryptionConfigurations = registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationEncryptionConfiguration>(guardedValue, (value) => TlsInspectionConfigurationEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     numberOfAssociations = registerOutput<int>('numberOfAssociations');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfiguration = registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>('tlsInspectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTlsInspectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfigurationId = registerOutput<String>('tlsInspectionConfigurationId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TlsInspectionConfigurationTimeouts.fromMap,
+      ),
+    );
+    tlsInspectionConfiguration =
+        registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>(
+          'tlsInspectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TlsInspectionConfigurationTlsInspectionConfiguration.fromMap,
+          ),
+        );
+    tlsInspectionConfigurationId = registerOutput<String>(
+      'tlsInspectionConfigurationId',
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 
@@ -2036,24 +2110,80 @@ class TlsInspectionConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/tlsInspectionConfiguration:TlsInspectionConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkfirewall/tlsInspectionConfiguration:TlsInspectionConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorities = registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>('certificateAuthorities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificateAuthority>(guardedValue, (value) => TlsInspectionConfigurationCertificateAuthority.fromMap((value as Map).cast<String, dynamic>())); });
-    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificate>(guardedValue, (value) => TlsInspectionConfigurationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateAuthorities =
+        registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>(
+          'certificateAuthorities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationCertificateAuthority.fromMap,
+            ),
+          ),
+        );
+    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TlsInspectionConfigurationCertificate.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
-    encryptionConfigurations = registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationEncryptionConfiguration>(guardedValue, (value) => TlsInspectionConfigurationEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     numberOfAssociations = registerOutput<int>('numberOfAssociations');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfiguration = registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>('tlsInspectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTlsInspectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfigurationId = registerOutput<String>('tlsInspectionConfigurationId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TlsInspectionConfigurationTimeouts.fromMap,
+      ),
+    );
+    tlsInspectionConfiguration =
+        registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>(
+          'tlsInspectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TlsInspectionConfigurationTlsInspectionConfiguration.fromMap,
+          ),
+        );
+    tlsInspectionConfigurationId = registerOutput<String>(
+      'tlsInspectionConfigurationId',
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 
@@ -2067,18 +2197,74 @@ class TlsInspectionConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorities = registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>('certificateAuthorities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificateAuthority>(guardedValue, (value) => TlsInspectionConfigurationCertificateAuthority.fromMap((value as Map).cast<String, dynamic>())); });
-    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationCertificate>(guardedValue, (value) => TlsInspectionConfigurationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateAuthorities =
+        registerOutput<List<TlsInspectionConfigurationCertificateAuthority>>(
+          'certificateAuthorities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationCertificateAuthority.fromMap,
+            ),
+          ),
+        );
+    certificates = registerOutput<List<TlsInspectionConfigurationCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TlsInspectionConfigurationCertificate.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
-    encryptionConfigurations = registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TlsInspectionConfigurationEncryptionConfiguration>(guardedValue, (value) => TlsInspectionConfigurationEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    encryptionConfigurations =
+        registerOutput<List<TlsInspectionConfigurationEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TlsInspectionConfigurationEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     numberOfAssociations = registerOutput<int>('numberOfAssociations');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfiguration = registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>('tlsInspectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TlsInspectionConfigurationTlsInspectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tlsInspectionConfigurationId = registerOutput<String>('tlsInspectionConfigurationId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<TlsInspectionConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TlsInspectionConfigurationTimeouts.fromMap,
+      ),
+    );
+    tlsInspectionConfiguration =
+        registerOutput<TlsInspectionConfigurationTlsInspectionConfiguration>(
+          'tlsInspectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TlsInspectionConfigurationTlsInspectionConfiguration.fromMap,
+          ),
+        );
+    tlsInspectionConfigurationId = registerOutput<String>(
+      'tlsInspectionConfigurationId',
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 }

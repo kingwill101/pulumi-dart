@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'form_type_args.dart';
 import 'form_type_import.dart';
 import 'form_type_model.dart';
@@ -742,27 +743,38 @@ import 'form_type_timeouts.dart';
 class FormType extends pulumi.CustomResource {
   /// Creation time of the Form Type.
   late final pulumi.Output<String> createdAt;
+
   /// Creator of the Form Type.
   late final pulumi.Output<String> createdBy;
+
   /// Description of form type. Must have a length of between 1 and 2048 characters.
   late final pulumi.Output<String?> description;
+
   /// Identifier of the domain.
   late final pulumi.Output<String> domainIdentifier;
   late final pulumi.Output<List<FormTypeImport>> imports;
+
   /// Object of the model of the form type that contains the following attributes.
   late final pulumi.Output<FormTypeModel> model;
+
   /// Name of the form type. Must be the name of the structure in smithy document.
   late final pulumi.Output<String> name;
+
   /// Origin domain ID of the Form Type.
   late final pulumi.Output<String> originDomainId;
+
   /// Origin project ID of the Form Type.
   late final pulumi.Output<String> originProjectId;
+
   /// Identifier of project that owns the form type. Must follow regex of ^[a-zA-Z0-9_-]{1,36}.
   late final pulumi.Output<String> owningProjectIdentifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Revision of the Form Type.
   late final pulumi.Output<String> revision;
+
   /// Status of form type. Must be "ENABLED" or "DISABLED" If status is set to "ENABLED" terraform cannot delete the resource until it is manually changed in the AWS console.
   late final pulumi.Output<String> status;
   late final pulumi.Output<FormTypeTimeouts?> timeouts;
@@ -776,17 +788,26 @@ class FormType extends pulumi.CustomResource {
     FormTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/formType:FormType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datazone/formType:FormType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    imports = registerOutput<List<FormTypeImport>>('imports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FormTypeImport>(guardedValue, (value) => FormTypeImport.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<FormTypeModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imports = registerOutput<List<FormTypeImport>>(
+      'imports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FormTypeImport.fromMap),
+      ),
+    );
+    model = registerOutput<FormTypeModel>(
+      'model',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FormTypeModel.fromMap),
+    );
     this.name = registerOutput<String>('name');
     originDomainId = registerOutput<String>('originDomainId');
     originProjectId = registerOutput<String>('originProjectId');
@@ -794,7 +815,11 @@ class FormType extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     revision = registerOutput<String>('revision');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<FormTypeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FormTypeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FormTypeTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [FormType] resource's state with the given [name] and [id].
@@ -816,17 +841,26 @@ class FormType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/formType:FormType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/formType:FormType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    imports = registerOutput<List<FormTypeImport>>('imports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FormTypeImport>(guardedValue, (value) => FormTypeImport.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<FormTypeModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imports = registerOutput<List<FormTypeImport>>(
+      'imports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FormTypeImport.fromMap),
+      ),
+    );
+    model = registerOutput<FormTypeModel>(
+      'model',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FormTypeModel.fromMap),
+    );
     this.name = registerOutput<String>('name');
     originDomainId = registerOutput<String>('originDomainId');
     originProjectId = registerOutput<String>('originProjectId');
@@ -834,7 +868,11 @@ class FormType extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     revision = registerOutput<String>('revision');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<FormTypeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FormTypeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FormTypeTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [FormType] resource.
@@ -850,15 +888,28 @@ class FormType extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    imports = registerOutput<List<FormTypeImport>>('imports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FormTypeImport>(guardedValue, (value) => FormTypeImport.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<FormTypeModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    imports = registerOutput<List<FormTypeImport>>(
+      'imports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FormTypeImport.fromMap),
+      ),
+    );
+    model = registerOutput<FormTypeModel>(
+      'model',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FormTypeModel.fromMap),
+    );
+    name = registerOutput<String>('name');
     originDomainId = registerOutput<String>('originDomainId');
     originProjectId = registerOutput<String>('originProjectId');
     owningProjectIdentifier = registerOutput<String>('owningProjectIdentifier');
     region = registerOutput<String>('region');
     revision = registerOutput<String>('revision');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<FormTypeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FormTypeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FormTypeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FormTypeTimeouts.fromMap),
+    );
   }
 }

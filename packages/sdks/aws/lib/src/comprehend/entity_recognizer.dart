@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entity_recognizer_args.dart';
 import 'entity_recognizer_input_data_config.dart';
 import 'entity_recognizer_state.dart';
@@ -316,28 +317,37 @@ import 'entity_recognizer_vpc_config.dart';
 class EntityRecognizer extends pulumi.CustomResource {
   /// ARN of the Entity Recognizer version.
   late final pulumi.Output<String> arn;
+
   /// The ARN for an IAM Role which allows Comprehend to read the training and testing data.
   late final pulumi.Output<String> dataAccessRoleArn;
+
   /// Configuration for the training and testing data.
   /// See the `inputDataConfig` Configuration Block section below.
   late final pulumi.Output<EntityRecognizerInputDataConfig> inputDataConfig;
+
   /// Two-letter language code for the language.
   /// One of `en`, `es`, `fr`, `it`, `de`, or `pt`.
   late final pulumi.Output<String> languageCode;
+
   /// The ID or ARN of a KMS Key used to encrypt trained Entity Recognizers.
   late final pulumi.Output<String?> modelKmsKeyId;
+
   /// Name for the Entity Recognizer.
   /// Has a maximum length of 63 characters.
   /// Can contain upper- and lower-case letters, numbers, and hyphen (`-`).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` Configuration Block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Name for the version of the Entity Recognizer.
   /// Each version must have a unique name within the Entity Recognizer.
   /// If omitted, the provider will assign a random, unique version name.
@@ -346,13 +356,16 @@ class EntityRecognizer extends pulumi.CustomResource {
   /// Can contain upper- and lower-case letters, numbers, and hyphen (`-`).
   /// Conflicts with `versionNamePrefix`.
   late final pulumi.Output<String> versionName;
+
   /// Creates a unique version name beginning with the specified prefix.
   /// Has a maximum length of 37 characters.
   /// Can contain upper- and lower-case letters, numbers, and hyphen (`-`).
   /// Conflicts with `versionName`.
   late final pulumi.Output<String> versionNamePrefix;
+
   /// ID or ARN of a KMS Key used to encrypt storage volumes during job processing.
   late final pulumi.Output<String?> volumeKmsKeyId;
+
   /// Configuration parameters for VPC to contain Entity Recognizer resources.
   /// See the `vpcConfig` Configuration Block section below.
   late final pulumi.Output<EntityRecognizerVpcConfig?> vpcConfig;
@@ -366,24 +379,46 @@ class EntityRecognizer extends pulumi.CustomResource {
     EntityRecognizerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:comprehend/entityRecognizer:EntityRecognizer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:comprehend/entityRecognizer:EntityRecognizer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
-    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EntityRecognizerInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelKmsKeyId = registerOutput<String?>('modelKmsKeyId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionName = registerOutput<String>('versionName');
     versionNamePrefix = registerOutput<String>('versionNamePrefix');
     volumeKmsKeyId = registerOutput<String?>('volumeKmsKeyId');
-    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntityRecognizerVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [EntityRecognizer] resource's state with the given [name] and [id].
@@ -405,24 +440,46 @@ class EntityRecognizer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:comprehend/entityRecognizer:EntityRecognizer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:comprehend/entityRecognizer:EntityRecognizer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
-    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EntityRecognizerInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelKmsKeyId = registerOutput<String?>('modelKmsKeyId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionName = registerOutput<String>('versionName');
     versionNamePrefix = registerOutput<String>('versionNamePrefix');
     volumeKmsKeyId = registerOutput<String?>('volumeKmsKeyId');
-    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntityRecognizerVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [EntityRecognizer] resource.
@@ -436,16 +493,38 @@ class EntityRecognizer extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
-    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<EntityRecognizerInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EntityRecognizerInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelKmsKeyId = registerOutput<String?>('modelKmsKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionName = registerOutput<String>('versionName');
     versionNamePrefix = registerOutput<String>('versionNamePrefix');
     volumeKmsKeyId = registerOutput<String?>('volumeKmsKeyId');
-    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntityRecognizerVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<EntityRecognizerVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntityRecognizerVpcConfig.fromMap),
+    );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ControlRedirectAction {
+class const ControlRedirectAction({
   /// The URI to redirect to.
-  final pulumi.Input<String> redirectUri;
-
-  /// Creates a new [ControlRedirectAction].
-  /// [redirectUri] The URI to redirect to.
-  const ControlRedirectAction({
-    required this.redirectUri,
-  });
-
+  required final pulumi.Input<String> redirectUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'redirectUri': redirectUri,
-    };
+    return <String, dynamic>{'redirectUri': redirectUri};
   }
 
-  factory ControlRedirectAction.fromMap(Map<String, dynamic> map) {
-    return ControlRedirectAction(
-      redirectUri: pulumi.Input.fromValue(map['redirectUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      redirectUri: pulumi.decodeInput(map['redirectUri'], pulumi.decodeString),
     );
   }
 }

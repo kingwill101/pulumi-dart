@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The location of file server dataset.
-class AzureFileStorageLocationResponse {
+class const AzureFileStorageLocationResponse({
   /// Specify the file name of dataset. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? fileName;
+  final pulumi.Input<dynamic>? fileName,
+
   /// Specify the folder path of dataset. Type: string (or Expression with resultType string)
-  final pulumi.Input<dynamic>? folderPath;
+  final pulumi.Input<dynamic>? folderPath,
+
   /// Type of dataset storage location.
   /// Expected value is 'AzureFileStorageLocation'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AzureFileStorageLocationResponse].
-  /// [fileName] Specify the file name of dataset. Type: string (or Expression with resultType string).
-  /// [folderPath] Specify the folder path of dataset. Type: string (or Expression with resultType string)
-  /// [type] Type of dataset storage location.
-  const AzureFileStorageLocationResponse({
-    this.fileName,
-    this.folderPath,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileName': ?fileName,
@@ -30,11 +22,14 @@ class AzureFileStorageLocationResponse {
     };
   }
 
-  factory AzureFileStorageLocationResponse.fromMap(Map<String, dynamic> map) {
-    return AzureFileStorageLocationResponse(
-      fileName: (() { final guardedValue = map['fileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      folderPath: (() { final guardedValue = map['folderPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileName: pulumi.decodeOptionalInput(map['fileName'], (value) => value),
+      folderPath: pulumi.decodeOptionalInput(
+        map['folderPath'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_database_args.dart';
 import 'get_database_result.dart';
 import 'get_elastic_pool_args.dart';
@@ -270,11 +271,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getDatabase:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getDatabase:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about an existing SQL elastic pool.
@@ -435,11 +438,13 @@ pulumi.Output<GetElasticPoolResult> getElasticPoolOutput(
   GetElasticPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getElasticPool:getElasticPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getElasticPool:getElasticPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticPoolResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Microsoft Azure SQL Failover Group.
@@ -593,11 +598,13 @@ pulumi.Output<GetFailoverGroupResult> getFailoverGroupOutput(
   GetFailoverGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getFailoverGroup:getFailoverGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFailoverGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getFailoverGroup:getFailoverGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFailoverGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Azure SQL Azure Managed Database.
@@ -744,11 +751,13 @@ pulumi.Output<GetManagedDatabaseResult> getManagedDatabaseOutput(
   GetManagedDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getManagedDatabase:getManagedDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getManagedDatabase:getManagedDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Microsoft SQL Azure Managed Instance.
@@ -888,11 +897,13 @@ pulumi.Output<GetManagedInstanceResult> getManagedInstanceOutput(
   GetManagedInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getManagedInstance:getManagedInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getManagedInstance:getManagedInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedInstanceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Microsoft SQL Server.
@@ -1046,9 +1057,11 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mssql/getServer:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mssql/getServer:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }

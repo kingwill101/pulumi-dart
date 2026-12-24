@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiOperationRequestRepresentationFormParameterExample {
+class const ApiOperationRequestRepresentationFormParameterExample({
   /// A long description for this example.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A URL that points to the literal example.
-  final pulumi.Input<String?>? externalValue;
+  final pulumi.Input<String?>? externalValue,
+
   /// The name of this example.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A short description for this example.
-  final pulumi.Input<String?>? summary;
+  final pulumi.Input<String?>? summary,
+
   /// The example of the representation.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ApiOperationRequestRepresentationFormParameterExample].
-  /// [description] A long description for this example.
-  /// [externalValue] A URL that points to the literal example.
-  /// [name] The name of this example.
-  /// [summary] A short description for this example.
-  /// [value] The example of the representation.
-  const ApiOperationRequestRepresentationFormParameterExample({
-    this.description,
-    this.externalValue,
-    required this.name,
-    this.summary,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -38,13 +28,19 @@ class ApiOperationRequestRepresentationFormParameterExample {
     };
   }
 
-  factory ApiOperationRequestRepresentationFormParameterExample.fromMap(Map<String, dynamic> map) {
-    return ApiOperationRequestRepresentationFormParameterExample(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalValue: (() { final guardedValue = map['externalValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      summary: (() { final guardedValue = map['summary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      externalValue: pulumi.decodeOptionalInput(
+        map['externalValue'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      summary: pulumi.decodeOptionalInput(map['summary'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

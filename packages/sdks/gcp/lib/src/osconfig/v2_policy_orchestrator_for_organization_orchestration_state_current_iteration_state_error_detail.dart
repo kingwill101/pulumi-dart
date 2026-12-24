@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail {
+class const V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail({
   /// A URL/resource name that uniquely identifies the type of the serialized protocol buffer message
-  final pulumi.Input<String?>? typeUrl;
+  final pulumi.Input<String?>? typeUrl,
+
   /// (Optional)
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail].
-  /// [typeUrl] A URL/resource name that uniquely identifies the type of the serialized protocol buffer message
-  /// [value] (Optional)
-  const V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail({
-    this.typeUrl,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'typeUrl': ?typeUrl,
-      'value': ?value,
-    };
+    return <String, dynamic>{'typeUrl': ?typeUrl, 'value': ?value};
   }
 
-  factory V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail.fromMap(Map<String, dynamic> map) {
-    return V2PolicyOrchestratorForOrganizationOrchestrationStateCurrentIterationStateErrorDetail(
-      typeUrl: (() { final guardedValue = map['typeUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      typeUrl: pulumi.decodeOptionalInput(map['typeUrl'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

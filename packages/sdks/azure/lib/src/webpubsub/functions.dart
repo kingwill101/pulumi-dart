@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_private_link_resource_args.dart';
 import 'get_private_link_resource_result.dart';
 import 'get_service_args.dart';
@@ -235,11 +236,13 @@ pulumi.Output<GetPrivateLinkResourceResult> getPrivateLinkResourceOutput(
   GetPrivateLinkResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:webpubsub/getPrivateLinkResource:getPrivateLinkResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:webpubsub/getPrivateLinkResource:getPrivateLinkResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkResourceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Azure Web Pubsub service.
@@ -379,9 +382,11 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:webpubsub/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:webpubsub/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }

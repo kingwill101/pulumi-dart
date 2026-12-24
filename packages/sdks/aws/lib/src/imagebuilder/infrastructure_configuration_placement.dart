@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InfrastructureConfigurationPlacement {
+class const InfrastructureConfigurationPlacement({
   /// Availability Zone where your build and test instances will launch.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// ID of the Dedicated Host on which build and test instances run. Conflicts with `hostResourceGroupArn`.
-  final pulumi.Input<String?>? hostId;
+  final pulumi.Input<String?>? hostId,
+
   /// ARN of the host resource group in which to launch build and test instances. Conflicts with `hostId`.
-  final pulumi.Input<String?>? hostResourceGroupArn;
+  final pulumi.Input<String?>? hostResourceGroupArn,
+
   /// Placement tenancy of the instance. Valid values: `default`, `dedicated` and `host`.
-  final pulumi.Input<String?>? tenancy;
-
-  /// Creates a new [InfrastructureConfigurationPlacement].
-  /// [availabilityZone] Availability Zone where your build and test instances will launch.
-  /// [hostId] ID of the Dedicated Host on which build and test instances run. Conflicts with `hostResourceGroupArn`.
-  /// [hostResourceGroupArn] ARN of the host resource group in which to launch build and test instances. Conflicts with `hostId`.
-  /// [tenancy] Placement tenancy of the instance. Valid values: `default`, `dedicated` and `host`.
-  const InfrastructureConfigurationPlacement({
-    this.availabilityZone,
-    this.hostId,
-    this.hostResourceGroupArn,
-    this.tenancy,
-  });
-
+  final pulumi.Input<String?>? tenancy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
@@ -33,12 +24,18 @@ class InfrastructureConfigurationPlacement {
     };
   }
 
-  factory InfrastructureConfigurationPlacement.fromMap(Map<String, dynamic> map) {
-    return InfrastructureConfigurationPlacement(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostId: (() { final guardedValue = map['hostId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostResourceGroupArn: (() { final guardedValue = map['hostResourceGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenancy: (() { final guardedValue = map['tenancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      hostId: pulumi.decodeOptionalInput(map['hostId'], pulumi.decodeString),
+      hostResourceGroupArn: pulumi.decodeOptionalInput(
+        map['hostResourceGroupArn'],
+        pulumi.decodeString,
+      ),
+      tenancy: pulumi.decodeOptionalInput(map['tenancy'], pulumi.decodeString),
     );
   }
 }

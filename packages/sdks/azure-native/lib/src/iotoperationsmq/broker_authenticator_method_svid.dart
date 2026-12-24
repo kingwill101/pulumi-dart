@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class BrokerAuthenticatorMethodSvid {
   /// Mounted socket path for spiffe agent.
   final pulumi.Input<String> agentSocketPath;
+
   /// Maximum number of re-tries to fetch identity.
   final pulumi.Input<double?>? identityMaxRetry;
+
   /// Maximum time to wait before fetching identity again.
   final pulumi.Input<double?>? identityWaitRetryMs;
 
@@ -15,11 +17,13 @@ class BrokerAuthenticatorMethodSvid {
   /// [agentSocketPath] Mounted socket path for spiffe agent.
   /// [identityMaxRetry] Maximum number of re-tries to fetch identity.
   /// [identityWaitRetryMs] Maximum time to wait before fetching identity again.
-  BrokerAuthenticatorMethodSvid({
+  new({
     required this.agentSocketPath,
     pulumi.Input<double?>? identityMaxRetry,
     pulumi.Input<double?>? identityWaitRetryMs,
-  }) : identityMaxRetry = identityMaxRetry ?? pulumi.Input.fromValue(3), identityWaitRetryMs = identityWaitRetryMs ?? pulumi.Input.fromValue(5000);
+  }) : identityMaxRetry = identityMaxRetry ?? pulumi.Input.fromValue(3),
+       identityWaitRetryMs =
+           identityWaitRetryMs ?? pulumi.Input.fromValue(5000);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +33,20 @@ class BrokerAuthenticatorMethodSvid {
     };
   }
 
-  factory BrokerAuthenticatorMethodSvid.fromMap(Map<String, dynamic> map) {
-    return BrokerAuthenticatorMethodSvid(
-      agentSocketPath: pulumi.Input.fromValue(map['agentSocketPath'] as String),
-      identityMaxRetry: (() { final guardedValue = map['identityMaxRetry']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      identityWaitRetryMs: (() { final guardedValue = map['identityWaitRetryMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentSocketPath: pulumi.decodeInput(
+        map['agentSocketPath'],
+        pulumi.decodeString,
+      ),
+      identityMaxRetry: pulumi.decodeOptionalInput(
+        map['identityMaxRetry'],
+        pulumi.decodeNumber,
+      ),
+      identityWaitRetryMs: pulumi.decodeOptionalInput(
+        map['identityWaitRetryMs'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

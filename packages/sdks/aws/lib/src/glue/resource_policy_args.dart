@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourcePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_glue_resource_policy_resource_policy_args_doc}
-class ResourcePolicyArgs {
+class const ResourcePolicyArgs({
   /// Whether you are using both methods to grant cross-account. Valid values are `TRUE` and `FALSE`. Note that the provider does not perform drift detection on this field because it is not returned on read.
-  final pulumi.Input<String?>? enableHybrid;
+  final pulumi.Input<String?>? enableHybrid,
+
   /// Policy to be applied to the aws glue data catalog.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ResourcePolicyArgs].
-  /// [enableHybrid] Whether you are using both methods to grant cross-account. Valid values are `TRUE` and `FALSE`. Note that the provider does not perform drift detection on this field because it is not returned on read.
-  /// [policy] Policy to be applied to the aws glue data catalog.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ResourcePolicyArgs({
-    this.enableHybrid,
-    required this.policy,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableHybrid': ?enableHybrid,
@@ -32,11 +24,14 @@ class ResourcePolicyArgs {
     };
   }
 
-  factory ResourcePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyArgs(
-      enableHybrid: (() { final guardedValue = map['enableHybrid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableHybrid: pulumi.decodeOptionalInput(
+        map['enableHybrid'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

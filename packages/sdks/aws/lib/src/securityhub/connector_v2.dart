@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_v2_args.dart';
 import 'connector_v2_connector_provider.dart';
 import 'connector_v2_health.dart';
@@ -449,22 +450,31 @@ import 'connector_v2_state.dart';
 class ConnectorV2 extends pulumi.CustomResource {
   /// ARN of the connector.
   late final pulumi.Output<String> arn;
+
   /// ID of the connector.
   late final pulumi.Output<String> connectorId;
+
   /// Third-party provider details. See `connectorProvider` below.
   late final pulumi.Output<ConnectorV2ConnectorProvider> connectorProvider;
+
   /// A description of the connector.
   late final pulumi.Output<String?> description;
+
   /// Current health status. See `health` below.
   late final pulumi.Output<List<ConnectorV2Health>> healths;
+
   /// ARN of KMS key for connector encryption.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// The name of the connector.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -477,21 +487,45 @@ class ConnectorV2 extends pulumi.CustomResource {
     ConnectorV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/connectorV2:ConnectorV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securityhub/connectorV2:ConnectorV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     connectorId = registerOutput<String>('connectorId');
-    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>('connectorProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorV2ConnectorProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>(
+      'connectorProvider',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorV2ConnectorProvider.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    healths = registerOutput<List<ConnectorV2Health>>('healths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorV2Health>(guardedValue, (value) => ConnectorV2Health.fromMap((value as Map).cast<String, dynamic>())); });
+    healths = registerOutput<List<ConnectorV2Health>>(
+      'healths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorV2Health.fromMap),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ConnectorV2] resource's state with the given [name] and [id].
@@ -513,21 +547,45 @@ class ConnectorV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/connectorV2:ConnectorV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/connectorV2:ConnectorV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     connectorId = registerOutput<String>('connectorId');
-    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>('connectorProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorV2ConnectorProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>(
+      'connectorProvider',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorV2ConnectorProvider.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    healths = registerOutput<List<ConnectorV2Health>>('healths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorV2Health>(guardedValue, (value) => ConnectorV2Health.fromMap((value as Map).cast<String, dynamic>())); });
+    healths = registerOutput<List<ConnectorV2Health>>(
+      'healths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorV2Health.fromMap),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ConnectorV2] resource.
@@ -541,13 +599,37 @@ class ConnectorV2 extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     connectorId = registerOutput<String>('connectorId');
-    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>('connectorProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorV2ConnectorProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProvider = registerOutput<ConnectorV2ConnectorProvider>(
+      'connectorProvider',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorV2ConnectorProvider.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    healths = registerOutput<List<ConnectorV2Health>>('healths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorV2Health>(guardedValue, (value) => ConnectorV2Health.fromMap((value as Map).cast<String, dynamic>())); });
+    healths = registerOutput<List<ConnectorV2Health>>(
+      'healths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorV2Health.fromMap),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

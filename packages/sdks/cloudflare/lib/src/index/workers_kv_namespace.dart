@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_kv_namespace_args.dart';
 import 'workers_kv_namespace_state.dart';
 
@@ -144,14 +145,18 @@ import 'workers_kv_namespace_state.dart';
 class WorkersKvNamespace extends pulumi.CustomResource {
   /// ID of the Cloudflare account that owns the Workers KV namespaces.
   late final pulumi.Output<String> accountId;
+
   /// Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time.
   /// Available values: "eu", "fedramp", "us".
   late final pulumi.Output<String?> jurisdiction;
+
   /// The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value.
   /// Available values: "instant".
   late final pulumi.Output<String?> mode;
+
   /// True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?".
   late final pulumi.Output<bool> supportsUrlEncoding;
+
   /// Human-readable string name for a Workers KV namespace.
   late final pulumi.Output<String> title;
 
@@ -164,11 +169,11 @@ class WorkersKvNamespace extends pulumi.CustomResource {
     WorkersKvNamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersKvNamespace:WorkersKvNamespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersKvNamespace:WorkersKvNamespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     jurisdiction = registerOutput<String?>('jurisdiction');
     mode = registerOutput<String?>('mode');
@@ -195,11 +200,11 @@ class WorkersKvNamespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersKvNamespace:WorkersKvNamespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersKvNamespace:WorkersKvNamespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     jurisdiction = registerOutput<String?>('jurisdiction');
     mode = registerOutput<String?>('mode');

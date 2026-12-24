@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_sensitivity_level_args.dart';
 import 'zero_trust_dlp_sensitivity_level_state.dart';
 
@@ -157,11 +158,11 @@ class ZeroTrustDlpSensitivityLevel extends pulumi.CustomResource {
     ZeroTrustDlpSensitivityLevelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpSensitivityLevel:ZeroTrustDlpSensitivityLevel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpSensitivityLevel:ZeroTrustDlpSensitivityLevel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -189,11 +190,11 @@ class ZeroTrustDlpSensitivityLevel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpSensitivityLevel:ZeroTrustDlpSensitivityLevel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpSensitivityLevel:ZeroTrustDlpSensitivityLevel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -214,7 +215,7 @@ class ZeroTrustDlpSensitivityLevel extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sensitivityGroupId = registerOutput<String>('sensitivityGroupId');
     updatedAt = registerOutput<String>('updatedAt');
   }

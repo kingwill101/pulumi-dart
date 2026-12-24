@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceDataSourceConfigurationS3Configuration {
+class const AgentDataSourceDataSourceConfigurationS3Configuration({
   /// ARN of the bucket that contains the data source.
-  final pulumi.Input<String> bucketArn;
+  required final pulumi.Input<String> bucketArn,
+
   /// Bucket account owner ID for the S3 bucket.
-  final pulumi.Input<String?>? bucketOwnerAccountId;
+  final pulumi.Input<String?>? bucketOwnerAccountId,
+
   /// List of S3 prefixes that define the object containing the data sources. For more information, see [Organizing objects using prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html).
-  final pulumi.Input<List<String>?>? inclusionPrefixes;
-
-  /// Creates a new [AgentDataSourceDataSourceConfigurationS3Configuration].
-  /// [bucketArn] ARN of the bucket that contains the data source.
-  /// [bucketOwnerAccountId] Bucket account owner ID for the S3 bucket.
-  /// [inclusionPrefixes] List of S3 prefixes that define the object containing the data sources. For more information, see [Organizing objects using prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html).
-  const AgentDataSourceDataSourceConfigurationS3Configuration({
-    required this.bucketArn,
-    this.bucketOwnerAccountId,
-    this.inclusionPrefixes,
-  });
-
+  final pulumi.Input<List<String>?>? inclusionPrefixes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketArn': bucketArn,
@@ -28,11 +20,17 @@ class AgentDataSourceDataSourceConfigurationS3Configuration {
     };
   }
 
-  factory AgentDataSourceDataSourceConfigurationS3Configuration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceDataSourceConfigurationS3Configuration(
-      bucketArn: pulumi.Input.fromValue(map['bucketArn'] as String),
-      bucketOwnerAccountId: (() { final guardedValue = map['bucketOwnerAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inclusionPrefixes: (() { final guardedValue = map['inclusionPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketArn: pulumi.decodeInput(map['bucketArn'], pulumi.decodeString),
+      bucketOwnerAccountId: pulumi.decodeOptionalInput(
+        map['bucketOwnerAccountId'],
+        pulumi.decodeString,
+      ),
+      inclusionPrefixes: pulumi.decodeOptionalInput(
+        map['inclusionPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

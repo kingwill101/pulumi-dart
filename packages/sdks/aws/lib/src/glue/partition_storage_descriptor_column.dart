@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PartitionStorageDescriptorColumn {
+class const PartitionStorageDescriptorColumn({
   /// Free-form text comment.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// Name of the Column.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Datatype of data in the Column.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [PartitionStorageDescriptorColumn].
-  /// [comment] Free-form text comment.
-  /// [name] Name of the Column.
-  /// [type] Datatype of data in the Column.
-  const PartitionStorageDescriptorColumn({
-    this.comment,
-    required this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comment': ?comment,
-      'name': name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'comment': ?comment, 'name': name, 'type': ?type};
   }
 
-  factory PartitionStorageDescriptorColumn.fromMap(Map<String, dynamic> map) {
-    return PartitionStorageDescriptorColumn(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

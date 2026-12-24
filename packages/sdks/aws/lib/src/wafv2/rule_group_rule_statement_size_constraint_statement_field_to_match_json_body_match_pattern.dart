@@ -2,30 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern {
+class const RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern({
   /// Empty configuration block that is used for inspecting all headers.
-  final pulumi.Input<Map<String, dynamic>?>? all;
-  final pulumi.Input<List<String>?>? includedPaths;
-
-  /// Creates a new [RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern].
-  /// [all] Empty configuration block that is used for inspecting all headers.
-  /// [includedPaths] Optional.
-  const RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern({
-    this.all,
-    this.includedPaths,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? all,
+  final pulumi.Input<List<String>?>? includedPaths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'all': ?all,
-      'includedPaths': ?includedPaths,
-    };
+    return <String, dynamic>{'all': ?all, 'includedPaths': ?includedPaths};
   }
 
-  factory RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      includedPaths: (() { final guardedValue = map['includedPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(
+        map['all'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      includedPaths: pulumi.decodeOptionalInput(
+        map['includedPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

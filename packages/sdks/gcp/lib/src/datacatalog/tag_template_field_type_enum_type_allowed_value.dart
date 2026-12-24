@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TagTemplateFieldTypeEnumTypeAllowedValue {
+class const TagTemplateFieldTypeEnumTypeAllowedValue({
   /// The display name of the enum value.
-  final pulumi.Input<String> displayName;
-
-  /// Creates a new [TagTemplateFieldTypeEnumTypeAllowedValue].
-  /// [displayName] The display name of the enum value.
-  const TagTemplateFieldTypeEnumTypeAllowedValue({
-    required this.displayName,
-  });
-
+  required final pulumi.Input<String> displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': displayName,
-    };
+    return <String, dynamic>{'displayName': displayName};
   }
 
-  factory TagTemplateFieldTypeEnumTypeAllowedValue.fromMap(Map<String, dynamic> map) {
-    return TagTemplateFieldTypeEnumTypeAllowedValue(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
     );
   }
 }

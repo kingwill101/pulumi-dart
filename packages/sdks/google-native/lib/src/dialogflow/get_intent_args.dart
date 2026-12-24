@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntent.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v2_get_intent_args_doc}
-class GetIntentArgs {
-  final pulumi.Input<String> intentId;
-  final pulumi.Input<String?>? intentView;
-  final pulumi.Input<String?>? languageCode;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetIntentArgs].
-  /// [intentId] Required.
-  /// [intentView] Optional.
-  /// [languageCode] Optional.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetIntentArgs({
-    required this.intentId,
-    this.intentView,
-    this.languageCode,
-    required this.location,
-    this.project,
-  });
-
+class const GetIntentArgs({
+  required final pulumi.Input<String> intentId,
+  final pulumi.Input<String?>? intentView,
+  final pulumi.Input<String?>? languageCode,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'intentId': intentId,
@@ -37,13 +23,19 @@ class GetIntentArgs {
     };
   }
 
-  factory GetIntentArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntentArgs(
-      intentId: pulumi.Input.fromValue(map['intentId'] as String),
-      intentView: (() { final guardedValue = map['intentView']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      intentId: pulumi.decodeInput(map['intentId'], pulumi.decodeString),
+      intentView: pulumi.decodeOptionalInput(
+        map['intentView'],
+        pulumi.decodeString,
+      ),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listBuildServiceBuilderDeployments.
-class ListBuildServiceBuilderDeploymentsResult {
+class const ListBuildServiceBuilderDeploymentsResult({
   /// A list of deployment resource ids.
-  final List<String>? deployments;
-
-  /// Creates a new [ListBuildServiceBuilderDeploymentsResult].
-  /// [deployments] A list of deployment resource ids.
-  const ListBuildServiceBuilderDeploymentsResult({
-    this.deployments,
-  });
-
+  final List<String>? deployments,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deployments': ?deployments,
-    };
+    return <String, dynamic>{'deployments': ?deployments};
   }
 
-  factory ListBuildServiceBuilderDeploymentsResult.fromMap(Map<String, dynamic> map) {
-    return ListBuildServiceBuilderDeploymentsResult(
-      deployments: (() { final guardedValue = map['deployments']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deployments: pulumi.decodeOptional(
+        map['deployments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

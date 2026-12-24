@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HcxEnterpriseSite.
 /// {@endtemplate}
 /// {@macro pulumi_avs_hcx_enterprise_site_args_doc}
-class HcxEnterpriseSiteArgs {
+class const HcxEnterpriseSiteArgs({
   /// Name of the HCX Enterprise Site
-  final pulumi.Input<String?>? hcxEnterpriseSiteName;
+  final pulumi.Input<String?>? hcxEnterpriseSiteName,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [HcxEnterpriseSiteArgs].
-  /// [hcxEnterpriseSiteName] Name of the HCX Enterprise Site
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const HcxEnterpriseSiteArgs({
-    this.hcxEnterpriseSiteName,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hcxEnterpriseSiteName': ?hcxEnterpriseSiteName,
@@ -32,11 +24,20 @@ class HcxEnterpriseSiteArgs {
     };
   }
 
-  factory HcxEnterpriseSiteArgs.fromMap(Map<String, dynamic> map) {
-    return HcxEnterpriseSiteArgs(
-      hcxEnterpriseSiteName: (() { final guardedValue = map['hcxEnterpriseSiteName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hcxEnterpriseSiteName: pulumi.decodeOptionalInput(
+        map['hcxEnterpriseSiteName'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

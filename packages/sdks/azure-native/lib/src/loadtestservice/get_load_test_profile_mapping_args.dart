@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLoadTestProfileMapping.
 /// {@endtemplate}
 /// {@macro pulumi_loadtestservice_get_load_test_profile_mapping_args_doc}
-class GetLoadTestProfileMappingArgs {
+class const GetLoadTestProfileMappingArgs({
   /// Load Test Profile Mapping name
-  final pulumi.Input<String> loadTestProfileMappingName;
+  required final pulumi.Input<String> loadTestProfileMappingName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetLoadTestProfileMappingArgs].
-  /// [loadTestProfileMappingName] Load Test Profile Mapping name
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetLoadTestProfileMappingArgs({
-    required this.loadTestProfileMappingName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loadTestProfileMappingName': loadTestProfileMappingName,
@@ -27,10 +20,13 @@ class GetLoadTestProfileMappingArgs {
     };
   }
 
-  factory GetLoadTestProfileMappingArgs.fromMap(Map<String, dynamic> map) {
-    return GetLoadTestProfileMappingArgs(
-      loadTestProfileMappingName: pulumi.Input.fromValue(map['loadTestProfileMappingName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadTestProfileMappingName: pulumi.decodeInput(
+        map['loadTestProfileMappingName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

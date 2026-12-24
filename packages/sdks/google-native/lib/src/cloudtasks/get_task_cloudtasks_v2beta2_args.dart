@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTask.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtasks_v2beta2_get_task_cloudtasks_v2beta2_args_doc}
-class GetTaskCloudtasksV2beta2Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> queueId;
-  final pulumi.Input<String?>? responseView;
-  final pulumi.Input<String> taskId;
-
-  /// Creates a new [GetTaskCloudtasksV2beta2Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [queueId] Required.
-  /// [responseView] Optional.
-  /// [taskId] Required.
-  const GetTaskCloudtasksV2beta2Args({
-    required this.location,
-    this.project,
-    required this.queueId,
-    this.responseView,
-    required this.taskId,
-  });
-
+class const GetTaskCloudtasksV2beta2Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> queueId,
+  final pulumi.Input<String?>? responseView,
+  required final pulumi.Input<String> taskId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,13 +23,16 @@ class GetTaskCloudtasksV2beta2Args {
     };
   }
 
-  factory GetTaskCloudtasksV2beta2Args.fromMap(Map<String, dynamic> map) {
-    return GetTaskCloudtasksV2beta2Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueId: pulumi.Input.fromValue(map['queueId'] as String),
-      responseView: (() { final guardedValue = map['responseView']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taskId: pulumi.Input.fromValue(map['taskId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      queueId: pulumi.decodeInput(map['queueId'], pulumi.decodeString),
+      responseView: pulumi.decodeOptionalInput(
+        map['responseView'],
+        pulumi.decodeString,
+      ),
+      taskId: pulumi.decodeInput(map['taskId'], pulumi.decodeString),
     );
   }
 }

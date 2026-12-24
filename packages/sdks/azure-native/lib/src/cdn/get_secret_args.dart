@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecret.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_get_secret_args_doc}
-class GetSecretArgs {
+class const GetSecretArgs({
   /// Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Secret under the profile.
-  final pulumi.Input<String> secretName;
-
-  /// Creates a new [GetSecretArgs].
-  /// [profileName] Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [secretName] Name of the Secret under the profile.
-  const GetSecretArgs({
-    required this.profileName,
-    required this.resourceGroupName,
-    required this.secretName,
-  });
-
+  required final pulumi.Input<String> secretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'profileName': profileName,
@@ -32,11 +24,14 @@ class GetSecretArgs {
     };
   }
 
-  factory GetSecretArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecretArgs(
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
     );
   }
 }

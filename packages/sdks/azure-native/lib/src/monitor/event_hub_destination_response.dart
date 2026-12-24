@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventHubDestinationResponse {
+class const EventHubDestinationResponse({
   /// The resource ID of the event hub.
-  final pulumi.Input<String?>? eventHubResourceId;
+  final pulumi.Input<String?>? eventHubResourceId,
+
   /// A friendly name for the destination.
   /// This name should be unique across all destinations (regardless of type) within the data collection rule.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [EventHubDestinationResponse].
-  /// [eventHubResourceId] The resource ID of the event hub.
-  /// [name] A friendly name for the destination.
-  const EventHubDestinationResponse({
-    this.eventHubResourceId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventHubResourceId': ?eventHubResourceId,
@@ -24,10 +17,13 @@ class EventHubDestinationResponse {
     };
   }
 
-  factory EventHubDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return EventHubDestinationResponse(
-      eventHubResourceId: (() { final guardedValue = map['eventHubResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventHubResourceId: pulumi.decodeOptionalInput(
+        map['eventHubResourceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

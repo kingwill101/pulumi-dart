@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the sandbox to use for the node.
-enum SandboxConfigType implements pulumi.PulumiEnum<String> {
+enum SandboxConfigType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unspecified("UNSPECIFIED"),
   gvisor("GVISOR");
 
-  const SandboxConfigType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SandboxConfigType fromValue(String value) {
-    for (final item in SandboxConfigType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SandboxConfigType value: $value');
-  }
+  static SandboxConfigType fromValue(String value) => switch (value) {
+    "UNSPECIFIED" => .unspecified,
+    "GVISOR" => .gvisor,
+    _ => throw ArgumentError('Unknown SandboxConfigType value: $value'),
+  };
 }

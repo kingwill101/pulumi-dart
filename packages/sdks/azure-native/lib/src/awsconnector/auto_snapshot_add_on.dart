@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of AutoSnapshotAddOn
-class AutoSnapshotAddOn {
+class const AutoSnapshotAddOn({
   /// The daily time when an automatic snapshot will be created.
-  final pulumi.Input<String?>? snapshotTimeOfDay;
-
-  /// Creates a new [AutoSnapshotAddOn].
-  /// [snapshotTimeOfDay] The daily time when an automatic snapshot will be created.
-  const AutoSnapshotAddOn({
-    this.snapshotTimeOfDay,
-  });
-
+  final pulumi.Input<String?>? snapshotTimeOfDay,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'snapshotTimeOfDay': ?snapshotTimeOfDay,
-    };
+    return <String, dynamic>{'snapshotTimeOfDay': ?snapshotTimeOfDay};
   }
 
-  factory AutoSnapshotAddOn.fromMap(Map<String, dynamic> map) {
-    return AutoSnapshotAddOn(
-      snapshotTimeOfDay: (() { final guardedValue = map['snapshotTimeOfDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      snapshotTimeOfDay: pulumi.decodeOptionalInput(
+        map['snapshotTimeOfDay'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

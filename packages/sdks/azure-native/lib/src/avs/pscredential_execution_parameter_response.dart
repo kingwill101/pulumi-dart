@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// a powershell credential object
-class PSCredentialExecutionParameterResponse {
+class const PSCredentialExecutionParameterResponse({
   /// The parameter name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// password for login
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// script execution parameter type
   /// Expected value is 'Credential'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// username for login
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [PSCredentialExecutionParameterResponse].
-  /// [name] The parameter name
-  /// [password] password for login
-  /// [type] script execution parameter type
-  /// [username] username for login
-  const PSCredentialExecutionParameterResponse({
-    required this.name,
-    this.password,
-    required this.type,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -35,12 +26,18 @@ class PSCredentialExecutionParameterResponse {
     };
   }
 
-  factory PSCredentialExecutionParameterResponse.fromMap(Map<String, dynamic> map) {
-    return PSCredentialExecutionParameterResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolManagement {
+class const GetClusterNodePoolManagement({
   /// Whether the nodes will be automatically repaired. Enabled by default.
-  final pulumi.Input<bool> autoRepair;
+  required final pulumi.Input<bool> autoRepair,
+
   /// Whether the nodes will be automatically upgraded. Enabled by default.
-  final pulumi.Input<bool> autoUpgrade;
-
-  /// Creates a new [GetClusterNodePoolManagement].
-  /// [autoRepair] Whether the nodes will be automatically repaired. Enabled by default.
-  /// [autoUpgrade] Whether the nodes will be automatically upgraded. Enabled by default.
-  const GetClusterNodePoolManagement({
-    required this.autoRepair,
-    required this.autoUpgrade,
-  });
-
+  required final pulumi.Input<bool> autoUpgrade,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRepair': autoRepair,
@@ -23,10 +16,10 @@ class GetClusterNodePoolManagement {
     };
   }
 
-  factory GetClusterNodePoolManagement.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolManagement(
-      autoRepair: pulumi.Input.fromValue(map['autoRepair'] as bool),
-      autoUpgrade: pulumi.Input.fromValue(map['autoUpgrade'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRepair: pulumi.decodeInput(map['autoRepair'], pulumi.decodeBool),
+      autoUpgrade: pulumi.decodeInput(map['autoUpgrade'], pulumi.decodeBool),
     );
   }
 }

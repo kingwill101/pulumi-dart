@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data used when creating a target resource from a source resource.
-class CreationData {
+class const CreationData({
   /// This is the ARM ID of the source object to be used to create the target object.
-  final pulumi.Input<String?>? sourceResourceId;
-
-  /// Creates a new [CreationData].
-  /// [sourceResourceId] This is the ARM ID of the source object to be used to create the target object.
-  const CreationData({
-    this.sourceResourceId,
-  });
-
+  final pulumi.Input<String?>? sourceResourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceResourceId': ?sourceResourceId,
-    };
+    return <String, dynamic>{'sourceResourceId': ?sourceResourceId};
   }
 
-  factory CreationData.fromMap(Map<String, dynamic> map) {
-    return CreationData(
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

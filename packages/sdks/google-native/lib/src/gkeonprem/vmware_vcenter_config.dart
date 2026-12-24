@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents configuration for the VMware VCenter for the user cluster.
-class VmwareVCenterConfig {
+class const VmwareVCenterConfig({
   /// Contains the vCenter CA certificate public key for SSL verification.
-  final pulumi.Input<String?>? caCertData;
+  final pulumi.Input<String?>? caCertData,
+
   /// The name of the vCenter cluster for the user cluster.
-  final pulumi.Input<String?>? cluster;
+  final pulumi.Input<String?>? cluster,
+
   /// The name of the vCenter datacenter for the user cluster.
-  final pulumi.Input<String?>? datacenter;
+  final pulumi.Input<String?>? datacenter,
+
   /// The name of the vCenter datastore for the user cluster.
-  final pulumi.Input<String?>? datastore;
+  final pulumi.Input<String?>? datastore,
+
   /// The name of the vCenter folder for the user cluster.
-  final pulumi.Input<String?>? folder;
+  final pulumi.Input<String?>? folder,
+
   /// The name of the vCenter resource pool for the user cluster.
-  final pulumi.Input<String?>? resourcePool;
+  final pulumi.Input<String?>? resourcePool,
+
   /// The name of the vCenter storage policy for the user cluster.
-  final pulumi.Input<String?>? storagePolicyName;
-
-  /// Creates a new [VmwareVCenterConfig].
-  /// [caCertData] Contains the vCenter CA certificate public key for SSL verification.
-  /// [cluster] The name of the vCenter cluster for the user cluster.
-  /// [datacenter] The name of the vCenter datacenter for the user cluster.
-  /// [datastore] The name of the vCenter datastore for the user cluster.
-  /// [folder] The name of the vCenter folder for the user cluster.
-  /// [resourcePool] The name of the vCenter resource pool for the user cluster.
-  /// [storagePolicyName] The name of the vCenter storage policy for the user cluster.
-  const VmwareVCenterConfig({
-    this.caCertData,
-    this.cluster,
-    this.datacenter,
-    this.datastore,
-    this.folder,
-    this.resourcePool,
-    this.storagePolicyName,
-  });
-
+  final pulumi.Input<String?>? storagePolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caCertData': ?caCertData,
@@ -49,15 +37,30 @@ class VmwareVCenterConfig {
     };
   }
 
-  factory VmwareVCenterConfig.fromMap(Map<String, dynamic> map) {
-    return VmwareVCenterConfig(
-      caCertData: (() { final guardedValue = map['caCertData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cluster: (() { final guardedValue = map['cluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datacenter: (() { final guardedValue = map['datacenter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datastore: (() { final guardedValue = map['datastore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePool: (() { final guardedValue = map['resourcePool']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storagePolicyName: (() { final guardedValue = map['storagePolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caCertData: pulumi.decodeOptionalInput(
+        map['caCertData'],
+        pulumi.decodeString,
+      ),
+      cluster: pulumi.decodeOptionalInput(map['cluster'], pulumi.decodeString),
+      datacenter: pulumi.decodeOptionalInput(
+        map['datacenter'],
+        pulumi.decodeString,
+      ),
+      datastore: pulumi.decodeOptionalInput(
+        map['datastore'],
+        pulumi.decodeString,
+      ),
+      folder: pulumi.decodeOptionalInput(map['folder'], pulumi.decodeString),
+      resourcePool: pulumi.decodeOptionalInput(
+        map['resourcePool'],
+        pulumi.decodeString,
+      ),
+      storagePolicyName: pulumi.decodeOptionalInput(
+        map['storagePolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

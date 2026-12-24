@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'springbootsites_model_extended_location.dart';
 import 'springbootsites_properties.dart';
 
@@ -8,55 +9,70 @@ import 'springbootsites_properties.dart';
 /// The set of arguments for Springbootsite.
 /// {@endtemplate}
 /// {@macro pulumi_offazurespringboot_springbootsite_args_doc}
-class SpringbootsiteArgs {
+class const SpringbootsiteArgs({
   /// The extended location definition.
-  final pulumi.Input<SpringbootsitesModelExtendedLocation?>? extendedLocation;
+  final pulumi.Input<SpringbootsitesModelExtendedLocation?>? extendedLocation,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The springbootsites resource definition.
-  final pulumi.Input<SpringbootsitesProperties?>? properties;
+  final pulumi.Input<SpringbootsitesProperties?>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The springbootsites name.
-  final pulumi.Input<String?>? springbootsitesName;
+  final pulumi.Input<String?>? springbootsitesName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SpringbootsiteArgs].
-  /// [extendedLocation] The extended location definition.
-  /// [location] The geo-location where the resource lives
-  /// [properties] The springbootsites resource definition.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [springbootsitesName] The springbootsites name.
-  /// [tags] Resource tags.
-  const SpringbootsiteArgs({
-    this.extendedLocation,
-    this.location,
-    this.properties,
-    required this.resourceGroupName,
-    this.springbootsitesName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'extendedLocation': ?pulumi.Input.mapOptionalInputValue<SpringbootsitesModelExtendedLocation, Map<String, dynamic>>(extendedLocation, (value) => value.toMap()),
+      'extendedLocation':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpringbootsitesModelExtendedLocation,
+            Map<String, dynamic>
+          >(extendedLocation, (value) => value.toMap()),
       'location': ?location,
-      'properties': ?pulumi.Input.mapOptionalInputValue<SpringbootsitesProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpringbootsitesProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'springbootsitesName': ?springbootsitesName,
       'tags': ?tags,
     };
   }
 
-  factory SpringbootsiteArgs.fromMap(Map<String, dynamic> map) {
-    return SpringbootsiteArgs(
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpringbootsitesModelExtendedLocation.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpringbootsitesProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      springbootsitesName: (() { final guardedValue = map['springbootsitesName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extendedLocation: pulumi.decodeOptionalObjectInput(
+        map['extendedLocation'],
+        SpringbootsitesModelExtendedLocation.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        SpringbootsitesProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      springbootsitesName: pulumi.decodeOptionalInput(
+        map['springbootsitesName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

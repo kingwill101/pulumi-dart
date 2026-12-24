@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'calls_sfu_app_args.dart';
 import 'calls_sfu_app_state.dart';
 
@@ -130,16 +131,22 @@ import 'calls_sfu_app_state.dart';
 class CallsSfuApp extends pulumi.CustomResource {
   /// The account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// A Cloudflare-generated unique identifier for a item.
   late final pulumi.Output<String?> appId;
+
   /// The date and time the item was created.
   late final pulumi.Output<String> created;
+
   /// The date and time the item was last modified.
   late final pulumi.Output<String> modified;
+
   /// A short description of a Realtime SFU app, not shown to end users.
   late final pulumi.Output<String> name;
+
   /// Bearer token
   late final pulumi.Output<String> secret;
+
   /// A Cloudflare-generated unique identifier for a item.
   late final pulumi.Output<String> uid;
 
@@ -152,12 +159,12 @@ class CallsSfuApp extends pulumi.CustomResource {
     CallsSfuAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/callsSfuApp:CallsSfuApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'cloudflare:index/callsSfuApp:CallsSfuApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     appId = registerOutput<String?>('appId');
     created = registerOutput<String>('created');
@@ -186,11 +193,11 @@ class CallsSfuApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/callsSfuApp:CallsSfuApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/callsSfuApp:CallsSfuApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     appId = registerOutput<String?>('appId');
     created = registerOutput<String>('created');
@@ -207,14 +214,14 @@ class CallsSfuApp extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     appId = registerOutput<String?>('appId');
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secret = registerOutput<String>('secret', isSecret: true);
     uid = registerOutput<String>('uid');
   }

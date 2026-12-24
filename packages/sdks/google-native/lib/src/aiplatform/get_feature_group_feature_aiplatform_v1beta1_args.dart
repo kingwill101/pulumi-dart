@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFeatureGroupFeature.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_feature_group_feature_aiplatform_v1beta1_args_doc}
-class GetFeatureGroupFeatureAiplatformV1beta1Args {
-  final pulumi.Input<String> featureGroupId;
-  final pulumi.Input<String> featureId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFeatureGroupFeatureAiplatformV1beta1Args].
-  /// [featureGroupId] Required.
-  /// [featureId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFeatureGroupFeatureAiplatformV1beta1Args({
-    required this.featureGroupId,
-    required this.featureId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFeatureGroupFeatureAiplatformV1beta1Args({
+  required final pulumi.Input<String> featureGroupId,
+  required final pulumi.Input<String> featureId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureGroupId': featureGroupId,
@@ -33,12 +21,15 @@ class GetFeatureGroupFeatureAiplatformV1beta1Args {
     };
   }
 
-  factory GetFeatureGroupFeatureAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetFeatureGroupFeatureAiplatformV1beta1Args(
-      featureGroupId: pulumi.Input.fromValue(map['featureGroupId'] as String),
-      featureId: pulumi.Input.fromValue(map['featureId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureGroupId: pulumi.decodeInput(
+        map['featureGroupId'],
+        pulumi.decodeString,
+      ),
+      featureId: pulumi.decodeInput(map['featureId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

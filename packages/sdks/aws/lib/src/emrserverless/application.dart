@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_args.dart';
 import 'application_auto_start_configuration.dart';
 import 'application_auto_stop_configuration.dart';
@@ -1033,39 +1034,64 @@ import 'application_state.dart';
 class Application extends pulumi.CustomResource {
   /// The CPU architecture of an application. Valid values are `ARM64` or `X86_64`. Default value is `X86_64`.
   late final pulumi.Output<String?> architecture;
+
   /// ARN of the cluster.
   late final pulumi.Output<String> arn;
+
   /// The configuration for an application to automatically start on job submission.
-  late final pulumi.Output<ApplicationAutoStartConfiguration> autoStartConfiguration;
+  late final pulumi.Output<ApplicationAutoStartConfiguration>
+  autoStartConfiguration;
+
   /// The configuration for an application to automatically stop after a certain amount of time being idle.
-  late final pulumi.Output<ApplicationAutoStopConfiguration> autoStopConfiguration;
+  late final pulumi.Output<ApplicationAutoStopConfiguration>
+  autoStopConfiguration;
+
   /// The image configuration applied to all worker types.
   late final pulumi.Output<ApplicationImageConfiguration> imageConfiguration;
+
   /// The capacity to initialize when the application is created.
   late final pulumi.Output<List<ApplicationInitialCapacity>?> initialCapacities;
+
   /// Enables the interactive use cases to use when running an application.
-  late final pulumi.Output<ApplicationInteractiveConfiguration> interactiveConfiguration;
-  late final pulumi.Output<ApplicationJobLevelCostAllocationConfiguration> jobLevelCostAllocationConfiguration;
+  late final pulumi.Output<ApplicationInteractiveConfiguration>
+  interactiveConfiguration;
+  late final pulumi.Output<ApplicationJobLevelCostAllocationConfiguration>
+  jobLevelCostAllocationConfiguration;
+
   /// The maximum capacity to allocate when the application is created. This is cumulative across all workers at any given point in time, not just when an application is created. No new resources will be created once any one of the defined limits is hit.
   late final pulumi.Output<ApplicationMaximumCapacity> maximumCapacity;
+
   /// The configuration setting for monitoring.
-  late final pulumi.Output<ApplicationMonitoringConfiguration?> monitoringConfiguration;
+  late final pulumi.Output<ApplicationMonitoringConfiguration?>
+  monitoringConfiguration;
+
   /// The name of the application.
   late final pulumi.Output<String> name;
+
   /// The network configuration for customer VPC connectivity.
-  late final pulumi.Output<ApplicationNetworkConfiguration?> networkConfiguration;
+  late final pulumi.Output<ApplicationNetworkConfiguration?>
+  networkConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The EMR release version associated with the application.
   late final pulumi.Output<String> releaseLabel;
+
   /// A configuration specification to be used when provisioning an application. A configuration consists of a classification, properties, and optional nested configurations. A classification refers to an application-specific configuration file. Properties are the settings you want to change in that file.
-  late final pulumi.Output<List<ApplicationRuntimeConfiguration>?> runtimeConfigurations;
+  late final pulumi.Output<List<ApplicationRuntimeConfiguration>?>
+  runtimeConfigurations;
+
   /// Scheduler configuration for batch and streaming jobs running on this application. Supported with release labels `emr-7.0.0` and above. See schedulerConfiguration Arguments below.
-  late final pulumi.Output<ApplicationSchedulerConfiguration?> schedulerConfiguration;
+  late final pulumi.Output<ApplicationSchedulerConfiguration?>
+  schedulerConfiguration;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The type of application you want to start, such as `spark` or `hive`.
   late final pulumi.Output<String> type;
 
@@ -1078,29 +1104,113 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emrserverless/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emrserverless/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     architecture = registerOutput<String?>('architecture');
     arn = registerOutput<String>('arn');
-    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>('autoStartConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStartConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>('autoStopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageConfiguration = registerOutput<ApplicationImageConfiguration>('imageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationImageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>('initialCapacities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationInitialCapacity>(guardedValue, (value) => ApplicationInitialCapacity.fromMap((value as Map).cast<String, dynamic>())); });
-    interactiveConfiguration = registerOutput<ApplicationInteractiveConfiguration>('interactiveConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationInteractiveConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobLevelCostAllocationConfiguration = registerOutput<ApplicationJobLevelCostAllocationConfiguration>('jobLevelCostAllocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationJobLevelCostAllocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maximumCapacity = registerOutput<ApplicationMaximumCapacity>('maximumCapacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMaximumCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitoringConfiguration = registerOutput<ApplicationMonitoringConfiguration?>('monitoringConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMonitoringConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>(
+      'autoStartConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStartConfiguration.fromMap,
+      ),
+    );
+    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>(
+      'autoStopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStopConfiguration.fromMap,
+      ),
+    );
+    imageConfiguration = registerOutput<ApplicationImageConfiguration>(
+      'imageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationImageConfiguration.fromMap,
+      ),
+    );
+    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>(
+      'initialCapacities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationInitialCapacity.fromMap),
+      ),
+    );
+    interactiveConfiguration =
+        registerOutput<ApplicationInteractiveConfiguration>(
+          'interactiveConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationInteractiveConfiguration.fromMap,
+          ),
+        );
+    jobLevelCostAllocationConfiguration =
+        registerOutput<ApplicationJobLevelCostAllocationConfiguration>(
+          'jobLevelCostAllocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationJobLevelCostAllocationConfiguration.fromMap,
+          ),
+        );
+    maximumCapacity = registerOutput<ApplicationMaximumCapacity>(
+      'maximumCapacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationMaximumCapacity.fromMap),
+    );
+    monitoringConfiguration =
+        registerOutput<ApplicationMonitoringConfiguration?>(
+          'monitoringConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationMonitoringConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     releaseLabel = registerOutput<String>('releaseLabel');
-    runtimeConfigurations = registerOutput<List<ApplicationRuntimeConfiguration>?>('runtimeConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRuntimeConfiguration>(guardedValue, (value) => ApplicationRuntimeConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>('schedulerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSchedulerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    runtimeConfigurations =
+        registerOutput<List<ApplicationRuntimeConfiguration>?>(
+          'runtimeConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRuntimeConfiguration.fromMap,
+            ),
+          ),
+        );
+    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>(
+      'schedulerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSchedulerConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1123,29 +1233,113 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emrserverless/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emrserverless/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     architecture = registerOutput<String?>('architecture');
     arn = registerOutput<String>('arn');
-    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>('autoStartConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStartConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>('autoStopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageConfiguration = registerOutput<ApplicationImageConfiguration>('imageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationImageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>('initialCapacities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationInitialCapacity>(guardedValue, (value) => ApplicationInitialCapacity.fromMap((value as Map).cast<String, dynamic>())); });
-    interactiveConfiguration = registerOutput<ApplicationInteractiveConfiguration>('interactiveConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationInteractiveConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobLevelCostAllocationConfiguration = registerOutput<ApplicationJobLevelCostAllocationConfiguration>('jobLevelCostAllocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationJobLevelCostAllocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maximumCapacity = registerOutput<ApplicationMaximumCapacity>('maximumCapacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMaximumCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitoringConfiguration = registerOutput<ApplicationMonitoringConfiguration?>('monitoringConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMonitoringConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>(
+      'autoStartConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStartConfiguration.fromMap,
+      ),
+    );
+    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>(
+      'autoStopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStopConfiguration.fromMap,
+      ),
+    );
+    imageConfiguration = registerOutput<ApplicationImageConfiguration>(
+      'imageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationImageConfiguration.fromMap,
+      ),
+    );
+    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>(
+      'initialCapacities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationInitialCapacity.fromMap),
+      ),
+    );
+    interactiveConfiguration =
+        registerOutput<ApplicationInteractiveConfiguration>(
+          'interactiveConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationInteractiveConfiguration.fromMap,
+          ),
+        );
+    jobLevelCostAllocationConfiguration =
+        registerOutput<ApplicationJobLevelCostAllocationConfiguration>(
+          'jobLevelCostAllocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationJobLevelCostAllocationConfiguration.fromMap,
+          ),
+        );
+    maximumCapacity = registerOutput<ApplicationMaximumCapacity>(
+      'maximumCapacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationMaximumCapacity.fromMap),
+    );
+    monitoringConfiguration =
+        registerOutput<ApplicationMonitoringConfiguration?>(
+          'monitoringConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationMonitoringConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     releaseLabel = registerOutput<String>('releaseLabel');
-    runtimeConfigurations = registerOutput<List<ApplicationRuntimeConfiguration>?>('runtimeConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRuntimeConfiguration>(guardedValue, (value) => ApplicationRuntimeConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>('schedulerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSchedulerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    runtimeConfigurations =
+        registerOutput<List<ApplicationRuntimeConfiguration>?>(
+          'runtimeConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRuntimeConfiguration.fromMap,
+            ),
+          ),
+        );
+    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>(
+      'schedulerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSchedulerConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1160,22 +1354,106 @@ class Application extends pulumi.CustomResource {
       ) {
     architecture = registerOutput<String?>('architecture');
     arn = registerOutput<String>('arn');
-    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>('autoStartConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStartConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>('autoStopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAutoStopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageConfiguration = registerOutput<ApplicationImageConfiguration>('imageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationImageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>('initialCapacities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationInitialCapacity>(guardedValue, (value) => ApplicationInitialCapacity.fromMap((value as Map).cast<String, dynamic>())); });
-    interactiveConfiguration = registerOutput<ApplicationInteractiveConfiguration>('interactiveConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationInteractiveConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobLevelCostAllocationConfiguration = registerOutput<ApplicationJobLevelCostAllocationConfiguration>('jobLevelCostAllocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationJobLevelCostAllocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maximumCapacity = registerOutput<ApplicationMaximumCapacity>('maximumCapacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMaximumCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitoringConfiguration = registerOutput<ApplicationMonitoringConfiguration?>('monitoringConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationMonitoringConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoStartConfiguration = registerOutput<ApplicationAutoStartConfiguration>(
+      'autoStartConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStartConfiguration.fromMap,
+      ),
+    );
+    autoStopConfiguration = registerOutput<ApplicationAutoStopConfiguration>(
+      'autoStopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationAutoStopConfiguration.fromMap,
+      ),
+    );
+    imageConfiguration = registerOutput<ApplicationImageConfiguration>(
+      'imageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationImageConfiguration.fromMap,
+      ),
+    );
+    initialCapacities = registerOutput<List<ApplicationInitialCapacity>?>(
+      'initialCapacities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationInitialCapacity.fromMap),
+      ),
+    );
+    interactiveConfiguration =
+        registerOutput<ApplicationInteractiveConfiguration>(
+          'interactiveConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationInteractiveConfiguration.fromMap,
+          ),
+        );
+    jobLevelCostAllocationConfiguration =
+        registerOutput<ApplicationJobLevelCostAllocationConfiguration>(
+          'jobLevelCostAllocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationJobLevelCostAllocationConfiguration.fromMap,
+          ),
+        );
+    maximumCapacity = registerOutput<ApplicationMaximumCapacity>(
+      'maximumCapacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationMaximumCapacity.fromMap),
+    );
+    monitoringConfiguration =
+        registerOutput<ApplicationMonitoringConfiguration?>(
+          'monitoringConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationMonitoringConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<ApplicationNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     releaseLabel = registerOutput<String>('releaseLabel');
-    runtimeConfigurations = registerOutput<List<ApplicationRuntimeConfiguration>?>('runtimeConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRuntimeConfiguration>(guardedValue, (value) => ApplicationRuntimeConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>('schedulerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSchedulerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    runtimeConfigurations =
+        registerOutput<List<ApplicationRuntimeConfiguration>?>(
+          'runtimeConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRuntimeConfiguration.fromMap,
+            ),
+          ),
+        );
+    schedulerConfiguration = registerOutput<ApplicationSchedulerConfiguration?>(
+      'schedulerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSchedulerConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

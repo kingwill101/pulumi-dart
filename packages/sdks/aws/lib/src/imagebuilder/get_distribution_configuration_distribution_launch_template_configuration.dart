@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDistributionConfigurationDistributionLaunchTemplateConfiguration {
+class const GetDistributionConfigurationDistributionLaunchTemplateConfiguration({
   /// The account ID that this configuration applies to.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Whether the specified Amazon EC2 launch template is set as the default launch template.
-  final pulumi.Input<bool> default_;
+  required final pulumi.Input<bool> default_,
+
   /// ID of the Amazon EC2 launch template.
-  final pulumi.Input<String> launchTemplateId;
-
-  /// Creates a new [GetDistributionConfigurationDistributionLaunchTemplateConfiguration].
-  /// [accountId] The account ID that this configuration applies to.
-  /// [default_] Whether the specified Amazon EC2 launch template is set as the default launch template.
-  /// [launchTemplateId] ID of the Amazon EC2 launch template.
-  const GetDistributionConfigurationDistributionLaunchTemplateConfiguration({
-    required this.accountId,
-    required this.default_,
-    required this.launchTemplateId,
-  });
-
+  required final pulumi.Input<String> launchTemplateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -28,11 +20,14 @@ class GetDistributionConfigurationDistributionLaunchTemplateConfiguration {
     };
   }
 
-  factory GetDistributionConfigurationDistributionLaunchTemplateConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetDistributionConfigurationDistributionLaunchTemplateConfiguration(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      default_: pulumi.Input.fromValue(map['default'] as bool),
-      launchTemplateId: pulumi.Input.fromValue(map['launchTemplateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      default_: pulumi.decodeInput(map['default'], pulumi.decodeBool),
+      launchTemplateId: pulumi.decodeInput(
+        map['launchTemplateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

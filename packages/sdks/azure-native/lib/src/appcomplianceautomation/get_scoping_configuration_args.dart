@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScopingConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_appcomplianceautomation_get_scoping_configuration_args_doc}
-class GetScopingConfigurationArgs {
+class const GetScopingConfigurationArgs({
   /// Report Name.
-  final pulumi.Input<String> reportName;
+  required final pulumi.Input<String> reportName,
+
   /// The scoping configuration of the specific report.
-  final pulumi.Input<String> scopingConfigurationName;
-
-  /// Creates a new [GetScopingConfigurationArgs].
-  /// [reportName] Report Name.
-  /// [scopingConfigurationName] The scoping configuration of the specific report.
-  const GetScopingConfigurationArgs({
-    required this.reportName,
-    required this.scopingConfigurationName,
-  });
-
+  required final pulumi.Input<String> scopingConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reportName': reportName,
@@ -27,10 +20,13 @@ class GetScopingConfigurationArgs {
     };
   }
 
-  factory GetScopingConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetScopingConfigurationArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
-      scopingConfigurationName: pulumi.Input.fromValue(map['scopingConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
+      scopingConfigurationName: pulumi.decodeInput(
+        map['scopingConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

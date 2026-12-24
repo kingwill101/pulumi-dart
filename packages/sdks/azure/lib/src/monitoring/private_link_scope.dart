@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_link_scope_args.dart';
 import 'private_link_scope_state.dart';
 
@@ -189,12 +190,16 @@ import 'private_link_scope_state.dart';
 class PrivateLinkScope extends pulumi.CustomResource {
   /// The default ingestion access mode for the associated private endpoints in scope. Possible values are `Open` and `PrivateOnly`. Defaults to `Open`.
   late final pulumi.Output<String?> ingestionAccessMode;
+
   /// The name of the Azure Monitor Private Link Scope. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The default query access mode for hte associated private endpoints in scope. Possible values are `Open` and `PrivateOnly`. Defaults to `Open`.
   late final pulumi.Output<String?> queryAccessMode;
+
   /// The name of the Resource Group where the Azure Monitor Private Link Scope should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Azure Monitor Private Link Scope.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -207,16 +212,22 @@ class PrivateLinkScope extends pulumi.CustomResource {
     PrivateLinkScopeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/privateLinkScope:PrivateLinkScope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:monitoring/privateLinkScope:PrivateLinkScope',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     ingestionAccessMode = registerOutput<String?>('ingestionAccessMode');
     this.name = registerOutput<String>('name');
     queryAccessMode = registerOutput<String?>('queryAccessMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [PrivateLinkScope] resource's state with the given [name] and [id].
@@ -238,16 +249,22 @@ class PrivateLinkScope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/privateLinkScope:PrivateLinkScope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:monitoring/privateLinkScope:PrivateLinkScope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     ingestionAccessMode = registerOutput<String?>('ingestionAccessMode');
     this.name = registerOutput<String>('name');
     queryAccessMode = registerOutput<String?>('queryAccessMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PrivateLinkScope] resource.
@@ -260,9 +277,15 @@ class PrivateLinkScope extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     ingestionAccessMode = registerOutput<String?>('ingestionAccessMode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     queryAccessMode = registerOutput<String?>('queryAccessMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

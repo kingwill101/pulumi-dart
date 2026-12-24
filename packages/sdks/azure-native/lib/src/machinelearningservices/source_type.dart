@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data source type.
-enum SourceType implements pulumi.PulumiEnum<String> {
+enum SourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDelimitedFiles("delimited_files"),
   valueJsonLinesFiles("json_lines_files"),
   valueParquetFiles("parquet_files");
 
-  const SourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SourceType fromValue(String value) {
-    for (final item in SourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SourceType value: $value');
-  }
+  static SourceType fromValue(String value) => switch (value) {
+    "delimited_files" => .valueDelimitedFiles,
+    "json_lines_files" => .valueJsonLinesFiles,
+    "parquet_files" => .valueParquetFiles,
+    _ => throw ArgumentError('Unknown SourceType value: $value'),
+  };
 }

@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Protocol type.
-enum AzureFirewallApplicationRuleProtocolType implements pulumi.PulumiEnum<String> {
+enum AzureFirewallApplicationRuleProtocolType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHttp("Http"),
   valueHttps("Https"),
   valueMssql("Mssql");
 
-  const AzureFirewallApplicationRuleProtocolType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureFirewallApplicationRuleProtocolType fromValue(String value) {
-    for (final item in AzureFirewallApplicationRuleProtocolType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureFirewallApplicationRuleProtocolType value: $value');
-  }
+  static AzureFirewallApplicationRuleProtocolType fromValue(String value) =>
+      switch (value) {
+        "Http" => .valueHttp,
+        "Https" => .valueHttps,
+        "Mssql" => .valueMssql,
+        _ => throw ArgumentError(
+          'Unknown AzureFirewallApplicationRuleProtocolType value: $value',
+        ),
+      };
 }

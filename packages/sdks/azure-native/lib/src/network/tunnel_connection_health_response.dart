@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VirtualNetworkGatewayConnection properties.
-class TunnelConnectionHealthResponse {
+class const TunnelConnectionHealthResponse({
   /// Virtual Network Gateway connection status.
-  final pulumi.Input<String> connectionStatus;
+  required final pulumi.Input<String> connectionStatus,
+
   /// The Egress Bytes Transferred in this connection.
-  final pulumi.Input<double> egressBytesTransferred;
+  required final pulumi.Input<double> egressBytesTransferred,
+
   /// The Ingress Bytes Transferred in this connection.
-  final pulumi.Input<double> ingressBytesTransferred;
+  required final pulumi.Input<double> ingressBytesTransferred,
+
   /// The time at which connection was established in Utc format.
-  final pulumi.Input<String> lastConnectionEstablishedUtcTime;
+  required final pulumi.Input<String> lastConnectionEstablishedUtcTime,
+
   /// Tunnel name.
-  final pulumi.Input<String> tunnel;
-
-  /// Creates a new [TunnelConnectionHealthResponse].
-  /// [connectionStatus] Virtual Network Gateway connection status.
-  /// [egressBytesTransferred] The Egress Bytes Transferred in this connection.
-  /// [ingressBytesTransferred] The Ingress Bytes Transferred in this connection.
-  /// [lastConnectionEstablishedUtcTime] The time at which connection was established in Utc format.
-  /// [tunnel] Tunnel name.
-  const TunnelConnectionHealthResponse({
-    required this.connectionStatus,
-    required this.egressBytesTransferred,
-    required this.ingressBytesTransferred,
-    required this.lastConnectionEstablishedUtcTime,
-    required this.tunnel,
-  });
-
+  required final pulumi.Input<String> tunnel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionStatus': connectionStatus,
@@ -39,13 +29,25 @@ class TunnelConnectionHealthResponse {
     };
   }
 
-  factory TunnelConnectionHealthResponse.fromMap(Map<String, dynamic> map) {
-    return TunnelConnectionHealthResponse(
-      connectionStatus: pulumi.Input.fromValue(map['connectionStatus'] as String),
-      egressBytesTransferred: pulumi.Input.fromValue((map['egressBytesTransferred'] as num).toDouble()),
-      ingressBytesTransferred: pulumi.Input.fromValue((map['ingressBytesTransferred'] as num).toDouble()),
-      lastConnectionEstablishedUtcTime: pulumi.Input.fromValue(map['lastConnectionEstablishedUtcTime'] as String),
-      tunnel: pulumi.Input.fromValue(map['tunnel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionStatus: pulumi.decodeInput(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      egressBytesTransferred: pulumi.decodeInput(
+        map['egressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      ingressBytesTransferred: pulumi.decodeInput(
+        map['ingressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      lastConnectionEstablishedUtcTime: pulumi.decodeInput(
+        map['lastConnectionEstablishedUtcTime'],
+        pulumi.decodeString,
+      ),
+      tunnel: pulumi.decodeInput(map['tunnel'], pulumi.decodeString),
     );
   }
 }

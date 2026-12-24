@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'link_args.dart';
 import 'participant_property_reference_response.dart';
 import 'type_properties_mapping_response.dart';
@@ -295,34 +296,50 @@ import 'type_properties_mapping_response.dart';
 class Link extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Localized descriptions for the Link.
   late final pulumi.Output<Map<String, String>?> description;
+
   /// Localized display name for the Link.
   late final pulumi.Output<Map<String, String>?> displayName;
+
   /// The link name.
   late final pulumi.Output<String> linkName;
+
   /// The set of properties mappings between the source and target Types.
   late final pulumi.Output<List<TypePropertiesMappingResponse>?> mappings;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Determines whether this link is supposed to create or delete instances if Link is NOT Reference Only.
   late final pulumi.Output<String?> operationType;
+
   /// The properties that represent the participating profile.
-  late final pulumi.Output<List<ParticipantPropertyReferenceResponse>> participantPropertyReferences;
+  late final pulumi.Output<List<ParticipantPropertyReferenceResponse>>
+  participantPropertyReferences;
+
   /// Provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Indicating whether the link is reference only link. This flag is ignored if the Mappings are defined. If the mappings are not defined and it is set to true, links processing will not create or update profiles.
   late final pulumi.Output<bool?> referenceOnly;
+
   /// Type of source entity.
   late final pulumi.Output<String> sourceEntityType;
+
   /// Name of the source Entity Type.
   late final pulumi.Output<String> sourceEntityTypeName;
+
   /// Type of target entity.
   late final pulumi.Output<String> targetEntityType;
+
   /// Name of the target Entity Type.
   late final pulumi.Output<String> targetEntityTypeName;
+
   /// The hub name.
   late final pulumi.Output<String> tenantId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -330,24 +347,52 @@ class Link extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Link]. {@macro pulumi_customerinsights_link_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Link(
-    String name, {
-    LinkArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:customerinsights:Link',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Link(String name, {LinkArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:customerinsights:Link',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     linkName = registerOutput<String>('linkName');
-    mappings = registerOutput<List<TypePropertiesMappingResponse>?>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TypePropertiesMappingResponse>(guardedValue, (value) => TypePropertiesMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    mappings = registerOutput<List<TypePropertiesMappingResponse>?>(
+      'mappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TypePropertiesMappingResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     operationType = registerOutput<String?>('operationType');
-    participantPropertyReferences = registerOutput<List<ParticipantPropertyReferenceResponse>>('participantPropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantPropertyReferenceResponse>(guardedValue, (value) => ParticipantPropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    participantPropertyReferences =
+        registerOutput<List<ParticipantPropertyReferenceResponse>>(
+          'participantPropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantPropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     referenceOnly = registerOutput<bool?>('referenceOnly');
     sourceEntityType = registerOutput<String>('sourceEntityType');
@@ -368,13 +413,44 @@ class Link extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     linkName = registerOutput<String>('linkName');
-    mappings = registerOutput<List<TypePropertiesMappingResponse>?>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TypePropertiesMappingResponse>(guardedValue, (value) => TypePropertiesMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    mappings = registerOutput<List<TypePropertiesMappingResponse>?>(
+      'mappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TypePropertiesMappingResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     operationType = registerOutput<String?>('operationType');
-    participantPropertyReferences = registerOutput<List<ParticipantPropertyReferenceResponse>>('participantPropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantPropertyReferenceResponse>(guardedValue, (value) => ParticipantPropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    participantPropertyReferences =
+        registerOutput<List<ParticipantPropertyReferenceResponse>>(
+          'participantPropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantPropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     referenceOnly = registerOutput<bool?>('referenceOnly');
     sourceEntityType = registerOutput<String>('sourceEntityType');

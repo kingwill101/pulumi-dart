@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The container config map.
-class ConfigMap {
+class const ConfigMap({
   /// The key value pairs dictionary in the config map.
-  final pulumi.Input<Map<String, String>?>? keyValuePairs;
-
-  /// Creates a new [ConfigMap].
-  /// [keyValuePairs] The key value pairs dictionary in the config map.
-  const ConfigMap({
-    this.keyValuePairs,
-  });
-
+  final pulumi.Input<Map<String, String>?>? keyValuePairs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyValuePairs': ?keyValuePairs,
-    };
+    return <String, dynamic>{'keyValuePairs': ?keyValuePairs};
   }
 
-  factory ConfigMap.fromMap(Map<String, dynamic> map) {
-    return ConfigMap(
-      keyValuePairs: (() { final guardedValue = map['keyValuePairs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyValuePairs: pulumi.decodeOptionalInput(
+        map['keyValuePairs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

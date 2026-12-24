@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an operation to be performed on the object
-class StorageTaskOperation {
+class const StorageTaskOperation({
   /// The operation to be performed on the object.
-  final pulumi.Input<dynamic> name;
+  required final pulumi.Input<dynamic> name,
+
   /// Action to be taken when the operation fails for a object.
-  final pulumi.Input<dynamic>? onFailure;
+  final pulumi.Input<dynamic>? onFailure,
+
   /// Action to be taken when the operation is successful for a object.
-  final pulumi.Input<dynamic>? onSuccess;
+  final pulumi.Input<dynamic>? onSuccess,
+
   /// Key-value parameters for the operation.
-  final pulumi.Input<Map<String, String>?>? parameters;
-
-  /// Creates a new [StorageTaskOperation].
-  /// [name] The operation to be performed on the object.
-  /// [onFailure] Action to be taken when the operation fails for a object.
-  /// [onSuccess] Action to be taken when the operation is successful for a object.
-  /// [parameters] Key-value parameters for the operation.
-  const StorageTaskOperation({
-    required this.name,
-    this.onFailure,
-    this.onSuccess,
-    this.parameters,
-  });
-
+  final pulumi.Input<Map<String, String>?>? parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,12 +25,15 @@ class StorageTaskOperation {
     };
   }
 
-  factory StorageTaskOperation.fromMap(Map<String, dynamic> map) {
-    return StorageTaskOperation(
-      name: pulumi.Input.fromValue(map['name']),
-      onFailure: (() { final guardedValue = map['onFailure']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      onSuccess: (() { final guardedValue = map['onSuccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], (value) => value),
+      onFailure: pulumi.decodeOptionalInput(map['onFailure'], (value) => value),
+      onSuccess: pulumi.decodeOptionalInput(map['onSuccess'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_device_args.dart';
 import 'get_device_result.dart';
 import 'get_registry_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetDeviceResult> getDeviceOutput(
   GetDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudiot/v1:getDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudiot/v1:getDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceResult.fromMap);
 }
 
 /// Gets a device registry configuration.
@@ -55,11 +58,13 @@ pulumi.Output<GetRegistryResult> getRegistryOutput(
   GetRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudiot/v1:getRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudiot/v1:getRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -82,11 +87,13 @@ pulumi.Output<GetRegistryGroupIamPolicyResult> getRegistryGroupIamPolicyOutput(
   GetRegistryGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudiot/v1:getRegistryGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudiot/v1:getRegistryGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryGroupIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -109,9 +116,11 @@ pulumi.Output<GetRegistryIamPolicyResult> getRegistryIamPolicyOutput(
   GetRegistryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudiot/v1:getRegistryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudiot/v1:getRegistryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryIamPolicyResult.fromMap);
 }

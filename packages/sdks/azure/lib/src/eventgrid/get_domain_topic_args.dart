@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainTopic.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_domain_topic_get_domain_topic_args_doc}
-class GetDomainTopicArgs {
+class const GetDomainTopicArgs({
   /// The name of the EventGrid Domain Topic domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The name of the EventGrid Domain Topic resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group in which the EventGrid Domain Topic exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDomainTopicArgs].
-  /// [domainName] The name of the EventGrid Domain Topic domain.
-  /// [name] The name of the EventGrid Domain Topic resource.
-  /// [resourceGroupName] The name of the resource group in which the EventGrid Domain Topic exists.
-  const GetDomainTopicArgs({
-    required this.domainName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -32,11 +24,14 @@ class GetDomainTopicArgs {
     };
   }
 
-  factory GetDomainTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainTopicArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

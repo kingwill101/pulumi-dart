@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AllowedMethods implements pulumi.PulumiEnum<String> {
+enum AllowedMethods(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDELETE("DELETE"),
   valueGET("GET"),
   valueHEAD("HEAD"),
@@ -12,16 +13,17 @@ enum AllowedMethods implements pulumi.PulumiEnum<String> {
   valueCONNECT("CONNECT"),
   valueTRACE("TRACE");
 
-  const AllowedMethods(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AllowedMethods fromValue(String value) {
-    for (final item in AllowedMethods.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AllowedMethods value: $value');
-  }
+  static AllowedMethods fromValue(String value) => switch (value) {
+    "DELETE" => .valueDELETE,
+    "GET" => .valueGET,
+    "HEAD" => .valueHEAD,
+    "MERGE" => .valueMERGE,
+    "POST" => .valuePOST,
+    "OPTIONS" => .valueOPTIONS,
+    "PUT" => .valuePUT,
+    "PATCH" => .valuePATCH,
+    "CONNECT" => .valueCONNECT,
+    "TRACE" => .valueTRACE,
+    _ => throw ArgumentError('Unknown AllowedMethods value: $value'),
+  };
 }

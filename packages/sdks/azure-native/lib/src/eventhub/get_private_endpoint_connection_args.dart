@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_private_endpoint_connection_args_doc}
-class GetPrivateEndpointConnectionArgs {
+class const GetPrivateEndpointConnectionArgs({
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The PrivateEndpointConnection name
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateEndpointConnectionArgs].
-  /// [namespaceName] The Namespace name
-  /// [privateEndpointConnectionName] The PrivateEndpointConnection name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  const GetPrivateEndpointConnectionArgs({
-    required this.namespaceName,
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetPrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetPrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointConnectionArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

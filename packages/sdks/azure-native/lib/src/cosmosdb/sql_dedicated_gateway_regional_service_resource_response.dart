@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource for a regional service location.
-class SqlDedicatedGatewayRegionalServiceResourceResponse {
+class const SqlDedicatedGatewayRegionalServiceResourceResponse({
   /// The location name.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The regional service name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The regional endpoint for SqlDedicatedGateway.
-  final pulumi.Input<String> sqlDedicatedGatewayEndpoint;
+  required final pulumi.Input<String> sqlDedicatedGatewayEndpoint,
+
   /// Describes the status of a service.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [SqlDedicatedGatewayRegionalServiceResourceResponse].
-  /// [location] The location name.
-  /// [name] The regional service name.
-  /// [sqlDedicatedGatewayEndpoint] The regional endpoint for SqlDedicatedGateway.
-  /// [status] Describes the status of a service.
-  const SqlDedicatedGatewayRegionalServiceResourceResponse({
-    required this.location,
-    required this.name,
-    required this.sqlDedicatedGatewayEndpoint,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -34,12 +25,15 @@ class SqlDedicatedGatewayRegionalServiceResourceResponse {
     };
   }
 
-  factory SqlDedicatedGatewayRegionalServiceResourceResponse.fromMap(Map<String, dynamic> map) {
-    return SqlDedicatedGatewayRegionalServiceResourceResponse(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sqlDedicatedGatewayEndpoint: pulumi.Input.fromValue(map['sqlDedicatedGatewayEndpoint'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sqlDedicatedGatewayEndpoint: pulumi.decodeInput(
+        map['sqlDedicatedGatewayEndpoint'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

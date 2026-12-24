@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_vcsrepository_args.dart';
 
 /// Adds a repository to a custom VCS integration. The repository name must be unique within the integration. Returns 409 Conflict if a repository with the same name is already configured.
@@ -12,11 +13,11 @@ class CustomVCSRepository extends pulumi.CustomResource {
     CustomVCSRepositoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/integrations:CustomVCSRepository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        );
+         'pulumiservice:api/integrations:CustomVCSRepository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       );
 
   /// Creates a typed reference to an existing [CustomVCSRepository] resource.
   CustomVCSRepository.reference(String urn)

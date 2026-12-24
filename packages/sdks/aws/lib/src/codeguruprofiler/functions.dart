@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_profiling_group_args.dart';
 import 'get_profiling_group_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetProfilingGroupResult> getProfilingGroupOutput(
   GetProfilingGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codeguruprofiler/getProfilingGroup:getProfilingGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfilingGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codeguruprofiler/getProfilingGroup:getProfilingGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfilingGroupResult.fromMap);
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A dashboard part metadata.
-class DashboardPartMetadataResponse {
+class const DashboardPartMetadataResponse({
   /// Inputs to dashboard part.
-  final pulumi.Input<List<dynamic>?>? inputs;
+  final pulumi.Input<List<dynamic>?>? inputs,
+
   /// Settings of dashboard part.
-  final pulumi.Input<Map<String, dynamic>?>? settings;
+  final pulumi.Input<Map<String, dynamic>?>? settings,
+
   /// The type of dashboard part.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DashboardPartMetadataResponse].
-  /// [inputs] Inputs to dashboard part.
-  /// [settings] Settings of dashboard part.
-  /// [type] The type of dashboard part.
-  const DashboardPartMetadataResponse({
-    this.inputs,
-    this.settings,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputs': ?inputs,
@@ -29,11 +21,17 @@ class DashboardPartMetadataResponse {
     };
   }
 
-  factory DashboardPartMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return DashboardPartMetadataResponse(
-      inputs: (() { final guardedValue = map['inputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputs: pulumi.decodeOptionalInput(
+        map['inputs'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      settings: pulumi.decodeOptionalInput(
+        map['settings'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

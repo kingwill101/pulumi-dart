@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOriginAccessIdentity.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_get_origin_access_identity_get_origin_access_identity_args_doc}
-class GetOriginAccessIdentityArgs {
+class const GetOriginAccessIdentityArgs({
   /// The identifier for the origin access identity. For example: `E1ZAKK699EOLAL`.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetOriginAccessIdentityArgs].
-  /// [id] The identifier for the origin access identity. For example: `E1ZAKK699EOLAL`.
-  const GetOriginAccessIdentityArgs({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetOriginAccessIdentityArgs.fromMap(Map<String, dynamic> map) {
-    return GetOriginAccessIdentityArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

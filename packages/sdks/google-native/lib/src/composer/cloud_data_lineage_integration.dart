@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for Cloud Data Lineage integration.
-class CloudDataLineageIntegration {
+class const CloudDataLineageIntegration({
   /// Optional. Whether or not Cloud Data Lineage integration is enabled.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [CloudDataLineageIntegration].
-  /// [enabled] Optional. Whether or not Cloud Data Lineage integration is enabled.
-  const CloudDataLineageIntegration({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory CloudDataLineageIntegration.fromMap(Map<String, dynamic> map) {
-    return CloudDataLineageIntegration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

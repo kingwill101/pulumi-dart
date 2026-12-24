@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_entry_args.dart';
 import 'get_access_entry_result.dart';
 import 'get_access_policies_args.dart';
@@ -163,11 +164,13 @@ pulumi.Output<GetAccessEntryResult> getAccessEntryOutput(
   GetAccessEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getAccessEntry:getAccessEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getAccessEntry:getAccessEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessEntryResult.fromMap);
 }
 
 /// Data source for managing AWS EKS (Elastic Kubernetes) Access Policies.
@@ -260,11 +263,13 @@ pulumi.Output<GetAccessPoliciesResult> getAccessPoliciesOutput(
   GetAccessPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getAccessPolicies:getAccessPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPoliciesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getAccessPolicies:getAccessPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPoliciesResult.fromMap);
 }
 
 /// Retrieve information about an EKS add-on.
@@ -410,11 +415,13 @@ pulumi.Output<GetAddonResult> getAddonOutput(
   GetAddonArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getAddon:getAddon',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddonResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getAddon:getAddon',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddonResult.fromMap);
 }
 
 /// Retrieve information about a specific EKS add-on version compatible with an EKS cluster version.
@@ -662,11 +669,13 @@ pulumi.Output<GetAddonVersionResult> getAddonVersionOutput(
   GetAddonVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getAddonVersion:getAddonVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddonVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getAddonVersion:getAddonVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddonVersionResult.fromMap);
 }
 
 /// Retrieve information about an EKS Cluster.
@@ -818,11 +827,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get an authentication token to communicate with an EKS cluster.
@@ -982,11 +993,13 @@ pulumi.Output<GetClusterAuthResult> getClusterAuthOutput(
   GetClusterAuthArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getClusterAuth:getClusterAuth',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterAuthResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getClusterAuth:getClusterAuth',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterAuthResult.fromMap);
 }
 
 /// Data source for managing AWS EKS (Elastic Kubernetes) Cluster Versions.
@@ -1285,11 +1298,13 @@ pulumi.Output<GetClusterVersionsResult> getClusterVersionsOutput(
   GetClusterVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getClusterVersions:getClusterVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getClusterVersions:getClusterVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterVersionsResult.fromMap);
 }
 
 /// Retrieve EKS Clusters list
@@ -1386,11 +1401,13 @@ pulumi.Output<GetClustersResult> getClustersOutput(
   GetClustersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getClusters:getClusters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClustersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getClusters:getClusters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClustersResult.fromMap);
 }
 
 /// Retrieve information about an EKS Node Group.
@@ -1522,11 +1539,13 @@ pulumi.Output<GetNodeGroupResult> getNodeGroupOutput(
   GetNodeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getNodeGroup:getNodeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getNodeGroup:getNodeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupResult.fromMap);
 }
 
 /// Retrieve the EKS Node Groups associated with a named EKS cluster. This will allow you to pass a list of Node Group names to other resources.
@@ -1622,9 +1641,11 @@ pulumi.Output<GetNodeGroupsResult> getNodeGroupsOutput(
   GetNodeGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:eks/getNodeGroups:getNodeGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:eks/getNodeGroups:getNodeGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupsResult.fromMap);
 }

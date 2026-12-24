@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Defender for Containers for JFrog Artifactory offering
-class DefenderForContainersJFrogOffering {
+class const DefenderForContainersJFrogOffering({
   /// The type of the security offering.
   /// Expected value is 'DefenderForContainersJFrog'.
-  final pulumi.Input<String> offeringType;
-
-  /// Creates a new [DefenderForContainersJFrogOffering].
-  /// [offeringType] The type of the security offering.
-  const DefenderForContainersJFrogOffering({
-    required this.offeringType,
-  });
-
+  required final pulumi.Input<String> offeringType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'offeringType': offeringType,
-    };
+    return <String, dynamic>{'offeringType': offeringType};
   }
 
-  factory DefenderForContainersJFrogOffering.fromMap(Map<String, dynamic> map) {
-    return DefenderForContainersJFrogOffering(
-      offeringType: pulumi.Input.fromValue(map['offeringType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offeringType: pulumi.decodeInput(
+        map['offeringType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

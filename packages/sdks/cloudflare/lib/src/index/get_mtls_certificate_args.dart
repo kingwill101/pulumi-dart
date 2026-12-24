@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMtlsCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_mtls_certificate_get_mtls_certificate_args_doc}
-class GetMtlsCertificateArgs {
+class const GetMtlsCertificateArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Identifier.
-  final pulumi.Input<String> mtlsCertificateId;
-
-  /// Creates a new [GetMtlsCertificateArgs].
-  /// [accountId] Identifier.
-  /// [mtlsCertificateId] Identifier.
-  const GetMtlsCertificateArgs({
-    required this.accountId,
-    required this.mtlsCertificateId,
-  });
-
+  required final pulumi.Input<String> mtlsCertificateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -27,10 +20,13 @@ class GetMtlsCertificateArgs {
     };
   }
 
-  factory GetMtlsCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetMtlsCertificateArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      mtlsCertificateId: pulumi.Input.fromValue(map['mtlsCertificateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      mtlsCertificateId: pulumi.decodeInput(
+        map['mtlsCertificateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

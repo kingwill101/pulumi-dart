@@ -19,7 +19,7 @@ class Sink extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '32.0.0').merge(options),
         ) {
-    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi_enum_index.StringEnum.fromValue(guardedValue as String); });
+    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
   }
 
   /// Creates a typed reference to an existing [Sink] resource.
@@ -31,6 +31,6 @@ class Sink extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi_enum_index.StringEnum.fromValue(guardedValue as String); });
+    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
   }
 }

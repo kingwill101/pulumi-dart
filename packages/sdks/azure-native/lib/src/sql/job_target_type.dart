@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The target type.
-enum JobTargetType implements pulumi.PulumiEnum<String> {
+enum JobTargetType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTargetGroup("TargetGroup"),
   valueSqlDatabase("SqlDatabase"),
   valueSqlElasticPool("SqlElasticPool"),
   valueSqlShardMap("SqlShardMap"),
   valueSqlServer("SqlServer");
 
-  const JobTargetType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobTargetType fromValue(String value) {
-    for (final item in JobTargetType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobTargetType value: $value');
-  }
+  static JobTargetType fromValue(String value) => switch (value) {
+    "TargetGroup" => .valueTargetGroup,
+    "SqlDatabase" => .valueSqlDatabase,
+    "SqlElasticPool" => .valueSqlElasticPool,
+    "SqlShardMap" => .valueSqlShardMap,
+    "SqlServer" => .valueSqlServer,
+    _ => throw ArgumentError('Unknown JobTargetType value: $value'),
+  };
 }

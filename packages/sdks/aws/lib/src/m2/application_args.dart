@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_definition.dart';
 import 'application_timeouts.dart';
 
@@ -8,52 +9,41 @@ import 'application_timeouts.dart';
 /// The set of arguments for Application.
 /// {@endtemplate}
 /// {@macro pulumi_m2_application_application_args_doc}
-class ApplicationArgs {
+class const ApplicationArgs({
   /// Application definition for this application. You can specify either inline JSON or an S3 bucket location.
-  final pulumi.Input<ApplicationDefinition> definition;
+  required final pulumi.Input<ApplicationDefinition> definition,
+
   /// Description of the application.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Engine type must be `microfocus | bluage`.
-  final pulumi.Input<String> engineType;
+  required final pulumi.Input<String> engineType,
+
   /// KMS Key to use for the Application.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Unique identifier of the application.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of role for application to use to access AWS resources.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<ApplicationTimeouts?>? timeouts;
-
-  /// Creates a new [ApplicationArgs].
-  /// [definition] Application definition for this application. You can specify either inline JSON or an S3 bucket location.
-  /// [description] Description of the application.
-  /// [engineType] Engine type must be `microfocus | bluage`.
-  /// [kmsKeyId] KMS Key to use for the Application.
-  /// [name] Unique identifier of the application.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of role for application to use to access AWS resources.
-  /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [timeouts] Optional.
-  const ApplicationArgs({
-    required this.definition,
-    this.description,
-    required this.engineType,
-    this.kmsKeyId,
-    this.name,
-    this.region,
-    this.roleArn,
-    this.tags,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<ApplicationTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'definition': pulumi.Input.mapInputValue<ApplicationDefinition, Map<String, dynamic>>(definition, (value) => value.toMap()),
+      'definition':
+          pulumi.Input.mapInputValue<
+            ApplicationDefinition,
+            Map<String, dynamic>
+          >(definition, (value) => value.toMap()),
       'description': ?description,
       'engineType': engineType,
       'kmsKeyId': ?kmsKeyId,
@@ -61,21 +51,40 @@ class ApplicationArgs {
       'region': ?region,
       'roleArn': ?roleArn,
       'tags': ?tags,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<ApplicationTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            ApplicationTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory ApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationArgs(
-      definition: pulumi.Input.fromValue(ApplicationDefinition.fromMap((map['definition']! as Map).cast<String, dynamic>())),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engineType: pulumi.Input.fromValue(map['engineType'] as String),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ApplicationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definition: pulumi.decodeObjectInput(
+        map['definition'],
+        ApplicationDefinition.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      engineType: pulumi.decodeInput(map['engineType'], pulumi.decodeString),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        ApplicationTimeouts.fromMap,
+      ),
     );
   }
 }

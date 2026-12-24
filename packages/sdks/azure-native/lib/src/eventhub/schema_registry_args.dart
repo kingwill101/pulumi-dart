@@ -6,34 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SchemaRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_schema_registry_args_doc}
-class SchemaRegistryArgs {
+class const SchemaRegistryArgs({
   /// dictionary object for SchemaGroup group properties
-  final pulumi.Input<Map<String, String>?>? groupProperties;
+  final pulumi.Input<Map<String, String>?>? groupProperties,
+
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-  final pulumi.Input<dynamic>? schemaCompatibility;
+  required final pulumi.Input<String> resourceGroupName,
+  final pulumi.Input<dynamic>? schemaCompatibility,
+
   /// The Schema Group name
-  final pulumi.Input<String?>? schemaGroupName;
-  final pulumi.Input<dynamic>? schemaType;
-
-  /// Creates a new [SchemaRegistryArgs].
-  /// [groupProperties] dictionary object for SchemaGroup group properties
-  /// [namespaceName] The Namespace name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  /// [schemaCompatibility] Optional.
-  /// [schemaGroupName] The Schema Group name
-  /// [schemaType] Optional.
-  const SchemaRegistryArgs({
-    this.groupProperties,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    this.schemaCompatibility,
-    this.schemaGroupName,
-    this.schemaType,
-  });
-
+  final pulumi.Input<String?>? schemaGroupName,
+  final pulumi.Input<dynamic>? schemaType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupProperties': ?groupProperties,
@@ -45,14 +32,32 @@ class SchemaRegistryArgs {
     };
   }
 
-  factory SchemaRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaRegistryArgs(
-      groupProperties: (() { final guardedValue = map['groupProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaCompatibility: (() { final guardedValue = map['schemaCompatibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      schemaGroupName: (() { final guardedValue = map['schemaGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaType: (() { final guardedValue = map['schemaType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupProperties: pulumi.decodeOptionalInput(
+        map['groupProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaCompatibility: pulumi.decodeOptionalInput(
+        map['schemaCompatibility'],
+        (value) => value,
+      ),
+      schemaGroupName: pulumi.decodeOptionalInput(
+        map['schemaGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeOptionalInput(
+        map['schemaType'],
+        (value) => value,
+      ),
     );
   }
 }

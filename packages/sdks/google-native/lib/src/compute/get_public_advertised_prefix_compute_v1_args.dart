@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublicAdvertisedPrefix.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_public_advertised_prefix_compute_v1_args_doc}
-class GetPublicAdvertisedPrefixComputeV1Args {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> publicAdvertisedPrefix;
-
-  /// Creates a new [GetPublicAdvertisedPrefixComputeV1Args].
-  /// [project] Optional.
-  /// [publicAdvertisedPrefix] Required.
-  const GetPublicAdvertisedPrefixComputeV1Args({
-    this.project,
-    required this.publicAdvertisedPrefix,
-  });
-
+class const GetPublicAdvertisedPrefixComputeV1Args({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> publicAdvertisedPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetPublicAdvertisedPrefixComputeV1Args {
     };
   }
 
-  factory GetPublicAdvertisedPrefixComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetPublicAdvertisedPrefixComputeV1Args(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicAdvertisedPrefix: pulumi.Input.fromValue(map['publicAdvertisedPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      publicAdvertisedPrefix: pulumi.decodeInput(
+        map['publicAdvertisedPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

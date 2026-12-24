@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty {
-  final pulumi.Input<bool> uniqueKey;
-
-  /// Creates a new [GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty].
-  /// [uniqueKey] Required.
-  const GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty({
-    required this.uniqueKey,
-  });
-
+class const GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty({
+  required final pulumi.Input<bool> uniqueKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uniqueKey': uniqueKey,
-    };
+    return <String, dynamic>{'uniqueKey': uniqueKey};
   }
 
-  factory GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty.fromMap(Map<String, dynamic> map) {
-    return GetDataSetLogicalTableMapSourceJoinInstructionRightJoinKeyProperty(
-      uniqueKey: pulumi.Input.fromValue(map['uniqueKey'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uniqueKey: pulumi.decodeInput(map['uniqueKey'], pulumi.decodeBool),
     );
   }
 }

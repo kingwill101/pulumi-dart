@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_feature_registration_response_properties.dart';
 
 /// Result data returned by getSubscriptionFeatureRegistration.
-class GetSubscriptionFeatureRegistrationResult {
+class const GetSubscriptionFeatureRegistrationResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Azure resource Id.
-  final String? id;
+  final String? id,
+
   /// Azure resource name.
-  final String? name;
-  final SubscriptionFeatureRegistrationResponseProperties? properties;
+  final String? name,
+  final SubscriptionFeatureRegistrationResponseProperties? properties,
+
   /// Azure resource type.
-  final String? type;
-
-  /// Creates a new [GetSubscriptionFeatureRegistrationResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Azure resource Id.
-  /// [name] Azure resource name.
-  /// [properties] Optional.
-  /// [type] Azure resource type.
-  const GetSubscriptionFeatureRegistrationResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -38,13 +29,19 @@ class GetSubscriptionFeatureRegistrationResult {
     };
   }
 
-  factory GetSubscriptionFeatureRegistrationResult.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionFeatureRegistrationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return SubscriptionFeatureRegistrationResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        SubscriptionFeatureRegistrationResponseProperties.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NotificationRecipientEmail.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_notification_recipient_email_notification_recipient_email_args_doc}
-class NotificationRecipientEmailArgs {
+class const NotificationRecipientEmailArgs({
   /// The ID of the API Management Service from which to create this Notification Recipient Email. Changing this forces a new API Management Notification Recipient Email to be created.
-  final pulumi.Input<String> apiManagementId;
+  required final pulumi.Input<String> apiManagementId,
+
   /// The recipient email address. Changing this forces a new API Management Notification Recipient Email to be created.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// The Notification Name to be received. Changing this forces a new API Management Notification Recipient Email to be created. Possible values are `AccountClosedPublisher`, `BCC`, `NewApplicationNotificationMessage`, `NewIssuePublisherNotificationMessage`, `PurchasePublisherNotificationMessage`, `QuotaLimitApproachingPublisherNotificationMessage`, and `RequestPublisherNotificationMessage`.
-  final pulumi.Input<String> notificationType;
-
-  /// Creates a new [NotificationRecipientEmailArgs].
-  /// [apiManagementId] The ID of the API Management Service from which to create this Notification Recipient Email. Changing this forces a new API Management Notification Recipient Email to be created.
-  /// [email] The recipient email address. Changing this forces a new API Management Notification Recipient Email to be created.
-  /// [notificationType] The Notification Name to be received. Changing this forces a new API Management Notification Recipient Email to be created. Possible values are `AccountClosedPublisher`, `BCC`, `NewApplicationNotificationMessage`, `NewIssuePublisherNotificationMessage`, `PurchasePublisherNotificationMessage`, `QuotaLimitApproachingPublisherNotificationMessage`, and `RequestPublisherNotificationMessage`.
-  const NotificationRecipientEmailArgs({
-    required this.apiManagementId,
-    required this.email,
-    required this.notificationType,
-  });
-
+  required final pulumi.Input<String> notificationType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementId': apiManagementId,
@@ -32,11 +24,17 @@ class NotificationRecipientEmailArgs {
     };
   }
 
-  factory NotificationRecipientEmailArgs.fromMap(Map<String, dynamic> map) {
-    return NotificationRecipientEmailArgs(
-      apiManagementId: pulumi.Input.fromValue(map['apiManagementId'] as String),
-      email: pulumi.Input.fromValue(map['email'] as String),
-      notificationType: pulumi.Input.fromValue(map['notificationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementId: pulumi.decodeInput(
+        map['apiManagementId'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      notificationType: pulumi.decodeInput(
+        map['notificationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

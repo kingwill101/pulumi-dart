@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloudforce_one_request_args.dart';
 import 'cloudforce_one_request_state.dart';
 
@@ -158,27 +159,37 @@ class CloudforceOneRequest extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> completed;
+
   /// Request content.
   late final pulumi.Output<String?> content;
   late final pulumi.Output<String> created;
+
   /// Tokens for the request messages.
   late final pulumi.Output<int> messageTokens;
+
   /// Priority for analyzing the request.
   late final pulumi.Output<String?> priority;
+
   /// Readable Request ID.
   late final pulumi.Output<String> readableId;
+
   /// Requested information from request.
   late final pulumi.Output<String> request;
+
   /// Requested information from request.
   late final pulumi.Output<String?> requestType;
+
   /// Request Status.
   /// Available values: "open", "accepted", "reported", "approved", "completed", "declined".
   late final pulumi.Output<String> status;
+
   /// Brief description of the request.
   late final pulumi.Output<String?> summary;
+
   /// The CISA defined Traffic Light Protocol (TLP).
   /// Available values: "clear", "amber", "amber-strict", "green", "red".
   late final pulumi.Output<String?> tlp;
+
   /// Tokens for the request.
   late final pulumi.Output<int> tokens;
   late final pulumi.Output<String> updated;
@@ -192,11 +203,11 @@ class CloudforceOneRequest extends pulumi.CustomResource {
     CloudforceOneRequestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequest:CloudforceOneRequest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/cloudforceOneRequest:CloudforceOneRequest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     completed = registerOutput<String>('completed');
     content = registerOutput<String?>('content');
@@ -232,11 +243,11 @@ class CloudforceOneRequest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequest:CloudforceOneRequest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/cloudforceOneRequest:CloudforceOneRequest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     completed = registerOutput<String>('completed');
     content = registerOutput<String?>('content');

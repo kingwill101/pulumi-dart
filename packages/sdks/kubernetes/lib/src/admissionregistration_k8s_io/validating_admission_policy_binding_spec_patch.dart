@@ -1,17 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'match_resources_patch.dart';
 import 'param_ref_patch.dart';
 
 /// ValidatingAdmissionPolicyBindingSpec is the specification of the ValidatingAdmissionPolicyBinding.
-class ValidatingAdmissionPolicyBindingSpecPatch {
+class const ValidatingAdmissionPolicyBindingSpecPatch({
   /// matchResources declares what resources match this binding and will be validated by it. Note that this is intersected with the policy's matchConstraints, so only requests that are matched by the policy can be selected by this. If this is unset, all resources matched by the policy are validated by this binding When resourceRules is unset, it does not constrain resource matching. If a resource is matched by the other fields of this object, it will be validated. Note that this is differs from ValidatingAdmissionPolicy matchConstraints, where resourceRules are required.
-  final pulumi.Input<MatchResourcesPatch?>? matchResources;
+  final pulumi.Input<MatchResourcesPatch?>? matchResources,
+
   /// paramRef specifies the parameter resource used to configure the admission control policy. It should point to a resource of the type specified in ParamKind of the bound ValidatingAdmissionPolicy. If the policy specifies a ParamKind and the resource referred to by ParamRef does not exist, this binding is considered mis-configured and the FailurePolicy of the ValidatingAdmissionPolicy applied. If the policy does not specify a ParamKind then this field is ignored, and the rules are evaluated without a param.
-  final pulumi.Input<ParamRefPatch?>? paramRef;
+  final pulumi.Input<ParamRefPatch?>? paramRef,
+
   /// policyName references a ValidatingAdmissionPolicy name which the ValidatingAdmissionPolicyBinding binds to. If the referenced resource does not exist, this binding is considered invalid and will be ignored Required.
-  final pulumi.Input<String?>? policyName;
+  final pulumi.Input<String?>? policyName,
+
   /// validationActions declares how Validations of the referenced ValidatingAdmissionPolicy are enforced. If a validation evaluates to false it is always enforced according to these actions.
   ///
   /// Failures defined by the ValidatingAdmissionPolicy's FailurePolicy are enforced according to these actions only if the FailurePolicy is set to Fail, otherwise the failures are ignored. This includes compilation errors, runtime errors and misconfigurations of the policy.
@@ -31,35 +35,43 @@ class ValidatingAdmissionPolicyBindingSpecPatch {
   /// "Deny" and "Warn" may not be used together since this combination needlessly duplicates the validation failure both in the API response body and the HTTP warning headers.
   ///
   /// Required.
-  final pulumi.Input<List<String>?>? validationActions;
-
-  /// Creates a new [ValidatingAdmissionPolicyBindingSpecPatch].
-  /// [matchResources] matchResources declares what resources match this binding and will be validated by it. Note that this is intersected with the policy's matchConstraints, so only requests that are matched by the policy can be selected by this. If this is unset, all resources matched by the policy are validated by this binding When resourceRules is unset, it does not constrain resource matching. If a resource is matched by the other fields of this object, it will be validated. Note that this is differs from ValidatingAdmissionPolicy matchConstraints, where resourceRules are required.
-  /// [paramRef] paramRef specifies the parameter resource used to configure the admission control policy. It should point to a resource of the type specified in ParamKind of the bound ValidatingAdmissionPolicy. If the policy specifies a ParamKind and the resource referred to by ParamRef does not exist, this binding is considered mis-configured and the FailurePolicy of the ValidatingAdmissionPolicy applied. If the policy does not specify a ParamKind then this field is ignored, and the rules are evaluated without a param.
-  /// [policyName] policyName references a ValidatingAdmissionPolicy name which the ValidatingAdmissionPolicyBinding binds to. If the referenced resource does not exist, this binding is considered invalid and will be ignored Required.
-  /// [validationActions] validationActions declares how Validations of the referenced ValidatingAdmissionPolicy are enforced. If a validation evaluates to false it is always enforced according to these actions.
-  const ValidatingAdmissionPolicyBindingSpecPatch({
-    this.matchResources,
-    this.paramRef,
-    this.policyName,
-    this.validationActions,
-  });
-
+  final pulumi.Input<List<String>?>? validationActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'matchResources': ?pulumi.Input.mapOptionalInputValue<MatchResourcesPatch, Map<String, dynamic>>(matchResources, (value) => value.toMap()),
-      'paramRef': ?pulumi.Input.mapOptionalInputValue<ParamRefPatch, Map<String, dynamic>>(paramRef, (value) => value.toMap()),
+      'matchResources':
+          ?pulumi.Input.mapOptionalInputValue<
+            MatchResourcesPatch,
+            Map<String, dynamic>
+          >(matchResources, (value) => value.toMap()),
+      'paramRef':
+          ?pulumi.Input.mapOptionalInputValue<
+            ParamRefPatch,
+            Map<String, dynamic>
+          >(paramRef, (value) => value.toMap()),
       'policyName': ?policyName,
       'validationActions': ?validationActions,
     };
   }
 
-  factory ValidatingAdmissionPolicyBindingSpecPatch.fromMap(Map<String, dynamic> map) {
-    return ValidatingAdmissionPolicyBindingSpecPatch(
-      matchResources: (() { final guardedValue = map['matchResources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MatchResourcesPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      paramRef: (() { final guardedValue = map['paramRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ParamRefPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationActions: (() { final guardedValue = map['validationActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchResources: pulumi.decodeOptionalObjectInput(
+        map['matchResources'],
+        MatchResourcesPatch.fromMap,
+      ),
+      paramRef: pulumi.decodeOptionalObjectInput(
+        map['paramRef'],
+        ParamRefPatch.fromMap,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      validationActions: pulumi.decodeOptionalInput(
+        map['validationActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

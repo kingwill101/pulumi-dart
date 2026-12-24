@@ -1,33 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_input_attachment_input_settings_network_input_settings_hls_input_settings.dart';
 
-class ChannelInputAttachmentInputSettingsNetworkInputSettings {
+class const ChannelInputAttachmentInputSettingsNetworkInputSettings({
   /// HLS input settings when the URI is for an HLS manifest. See `hlsInputSettings` Block for details.
-  final pulumi.Input<ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings?>? hlsInputSettings;
+  final pulumi.Input<
+    ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings?
+  >?
+  hlsInputSettings,
+
   /// Check HTTPS server certificates.
-  final pulumi.Input<String?>? serverValidation;
-
-  /// Creates a new [ChannelInputAttachmentInputSettingsNetworkInputSettings].
-  /// [hlsInputSettings] HLS input settings when the URI is for an HLS manifest. See `hlsInputSettings` Block for details.
-  /// [serverValidation] Check HTTPS server certificates.
-  const ChannelInputAttachmentInputSettingsNetworkInputSettings({
-    this.hlsInputSettings,
-    this.serverValidation,
-  });
-
+  final pulumi.Input<String?>? serverValidation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'hlsInputSettings': ?pulumi.Input.mapOptionalInputValue<ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings, Map<String, dynamic>>(hlsInputSettings, (value) => value.toMap()),
+      'hlsInputSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings,
+            Map<String, dynamic>
+          >(hlsInputSettings, (value) => value.toMap()),
       'serverValidation': ?serverValidation,
     };
   }
 
-  factory ChannelInputAttachmentInputSettingsNetworkInputSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelInputAttachmentInputSettingsNetworkInputSettings(
-      hlsInputSettings: (() { final guardedValue = map['hlsInputSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      serverValidation: (() { final guardedValue = map['serverValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hlsInputSettings: pulumi.decodeOptionalObjectInput(
+        map['hlsInputSettings'],
+        ChannelInputAttachmentInputSettingsNetworkInputSettingsHlsInputSettings
+            .fromMap,
+      ),
+      serverValidation: pulumi.decodeOptionalInput(
+        map['serverValidation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

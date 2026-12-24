@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of MitigationInEffectEnumEnumValue
-class MitigationInEffectEnumEnumValueResponse {
+class const MitigationInEffectEnumEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [MitigationInEffectEnumEnumValueResponse].
-  /// [value] Property value
-  const MitigationInEffectEnumEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory MitigationInEffectEnumEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return MitigationInEffectEnumEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -1,68 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prometheus_rule_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getPrometheusRuleGroup.
-class GetPrometheusRuleGroupResult {
+class const GetPrometheusRuleGroupResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Apply rule to data from a specific cluster.
-  final String? clusterName;
+  final String? clusterName,
+
   /// Rule group description.
-  final String? description;
+  final String? description,
+
   /// Enable/disable rule group.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The interval in which to run the Prometheus rule group represented in ISO 8601 duration format. Should be between 1 and 15 minutes
-  final String? interval;
+  final String? interval,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Defines the rules in the Prometheus rule group.
-  final List<PrometheusRuleResponse>? rules;
+  final List<PrometheusRuleResponse>? rules,
+
   /// Target Azure Monitor workspaces resource ids. This api-version is currently limited to creating with one scope. This may change in future.
-  final List<String>? scopes;
+  final List<String>? scopes,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetPrometheusRuleGroupResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [clusterName] Apply rule to data from a specific cluster.
-  /// [description] Rule group description.
-  /// [enabled] Enable/disable rule group.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [interval] The interval in which to run the Prometheus rule group represented in ISO 8601 duration format. Should be between 1 and 15 minutes
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [rules] Defines the rules in the Prometheus rule group.
-  /// [scopes] Target Azure Monitor workspaces resource ids. This api-version is currently limited to creating with one scope. This may change in future.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetPrometheusRuleGroupResult({
-    this.azureApiVersion,
-    this.clusterName,
-    this.description,
-    this.enabled,
-    this.id,
-    this.interval,
-    this.location,
-    this.name,
-    this.rules,
-    this.scopes,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -73,7 +56,14 @@ class GetPrometheusRuleGroupResult {
       'interval': ?interval,
       'location': ?location,
       'name': ?name,
-      'rules': ?(() { final guardedValue = rules; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrometheusRuleResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'rules': ?switch (rules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<PrometheusRuleResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'scopes': ?scopes,
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
@@ -81,21 +71,43 @@ class GetPrometheusRuleGroupResult {
     };
   }
 
-  factory GetPrometheusRuleGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetPrometheusRuleGroupResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterName: (() { final guardedValue = map['clusterName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrometheusRuleResponse>(guardedValue, (value) => PrometheusRuleResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeOptional(
+        map['clusterName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      interval: pulumi.decodeOptional(map['interval'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      rules: pulumi.decodeOptional(
+        map['rules'],
+        (value) =>
+            pulumi.decodeObjectList(value, PrometheusRuleResponse.fromMap),
+      ),
+      scopes: pulumi.decodeOptional(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

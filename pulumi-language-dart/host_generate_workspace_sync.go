@@ -63,6 +63,7 @@ func syncGeneratedCodeToWorkspaceMember(generatedDir, packageName string) error 
 	}
 
 	didMutate := applyGeneratedPulumiDependency(packagePubspec, generatedPubspec)
+	didMutate = applyGeneratedSDKFloor(packagePubspec, generatedPubspec) || didMutate
 	didMutate = applyLocalPathPublishPolicy(packagePubspec) || didMutate
 
 	missingDependencies := missingRequiredDependencies(packagePubspec, generatedPubspec.Dependencies)

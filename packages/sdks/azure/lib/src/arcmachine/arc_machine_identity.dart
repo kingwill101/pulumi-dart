@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ArcMachineIdentity {
+class const ArcMachineIdentity({
   /// The Principal ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The Tenant ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// Specifies the type of Managed Service Identity assigned to this Arc Machine. At this time the only possible value is `SystemAssigned`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ArcMachineIdentity].
-  /// [principalId] The Principal ID associated with this Managed Service Identity.
-  /// [tenantId] The Tenant ID associated with this Managed Service Identity.
-  /// [type] Specifies the type of Managed Service Identity assigned to this Arc Machine. At this time the only possible value is `SystemAssigned`.
-  const ArcMachineIdentity({
-    this.principalId,
-    this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -28,11 +20,17 @@ class ArcMachineIdentity {
     };
   }
 
-  factory ArcMachineIdentity.fromMap(Map<String, dynamic> map) {
-    return ArcMachineIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

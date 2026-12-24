@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreHarnessEnvironmentArtifactContainerConfiguration {
+class const AgentcoreHarnessEnvironmentArtifactContainerConfiguration({
   /// URI of the container image.
-  final pulumi.Input<String> containerUri;
-
-  /// Creates a new [AgentcoreHarnessEnvironmentArtifactContainerConfiguration].
-  /// [containerUri] URI of the container image.
-  const AgentcoreHarnessEnvironmentArtifactContainerConfiguration({
-    required this.containerUri,
-  });
-
+  required final pulumi.Input<String> containerUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'containerUri': containerUri,
-    };
+    return <String, dynamic>{'containerUri': containerUri};
   }
 
-  factory AgentcoreHarnessEnvironmentArtifactContainerConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreHarnessEnvironmentArtifactContainerConfiguration(
-      containerUri: pulumi.Input.fromValue(map['containerUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerUri: pulumi.decodeInput(
+        map['containerUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

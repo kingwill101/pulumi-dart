@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagedClusterAuthenticationActiveDirectory {
+class const ManagedClusterAuthenticationActiveDirectory({
   /// The ID of the Client Application.
-  final pulumi.Input<String> clientApplicationId;
+  required final pulumi.Input<String> clientApplicationId,
+
   /// The ID of the Cluster Application.
-  final pulumi.Input<String> clusterApplicationId;
+  required final pulumi.Input<String> clusterApplicationId,
+
   /// The ID of the Tenant.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ManagedClusterAuthenticationActiveDirectory].
-  /// [clientApplicationId] The ID of the Client Application.
-  /// [clusterApplicationId] The ID of the Cluster Application.
-  /// [tenantId] The ID of the Tenant.
-  const ManagedClusterAuthenticationActiveDirectory({
-    required this.clientApplicationId,
-    required this.clusterApplicationId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientApplicationId': clientApplicationId,
@@ -28,11 +20,17 @@ class ManagedClusterAuthenticationActiveDirectory {
     };
   }
 
-  factory ManagedClusterAuthenticationActiveDirectory.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterAuthenticationActiveDirectory(
-      clientApplicationId: pulumi.Input.fromValue(map['clientApplicationId'] as String),
-      clusterApplicationId: pulumi.Input.fromValue(map['clusterApplicationId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientApplicationId: pulumi.decodeInput(
+        map['clientApplicationId'],
+        pulumi.decodeString,
+      ),
+      clusterApplicationId: pulumi.decodeInput(
+        map['clusterApplicationId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

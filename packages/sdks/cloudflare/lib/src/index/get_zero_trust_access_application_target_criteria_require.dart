@@ -1,33 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_access_application_target_criteria_require_target_attributes.dart';
 
-class GetZeroTrustAccessApplicationTargetCriteriaRequire {
+class const GetZeroTrustAccessApplicationTargetCriteriaRequire({
   /// Map of target tag keys to values. Values within a key are OR'd.
-  final pulumi.Input<Map<String, List<String>>> tags;
+  required final pulumi.Input<Map<String, List<String>>> tags,
+
   /// Hostname selector map. Only the hostname key is supported.
-  final pulumi.Input<GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes> targetAttributes;
-
-  /// Creates a new [GetZeroTrustAccessApplicationTargetCriteriaRequire].
-  /// [tags] Map of target tag keys to values. Values within a key are OR'd.
-  /// [targetAttributes] Hostname selector map. Only the hostname key is supported.
-  const GetZeroTrustAccessApplicationTargetCriteriaRequire({
-    required this.tags,
-    required this.targetAttributes,
-  });
-
+  required final pulumi.Input<
+    GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes
+  >
+  targetAttributes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'tags': tags,
-      'targetAttributes': pulumi.Input.mapInputValue<GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes, Map<String, dynamic>>(targetAttributes, (value) => value.toMap()),
+      'targetAttributes':
+          pulumi.Input.mapInputValue<
+            GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes,
+            Map<String, dynamic>
+          >(targetAttributes, (value) => value.toMap()),
     };
   }
 
-  factory GetZeroTrustAccessApplicationTargetCriteriaRequire.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationTargetCriteriaRequire(
-      tags: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<List<String>>(map['tags']!, (value) => (value as List).cast<String>())),
-      targetAttributes: pulumi.Input.fromValue(GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes.fromMap((map['targetAttributes']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+      targetAttributes: pulumi.decodeObjectInput(
+        map['targetAttributes'],
+        GetZeroTrustAccessApplicationTargetCriteriaRequireTargetAttributes
+            .fromMap,
+      ),
     );
   }
 }

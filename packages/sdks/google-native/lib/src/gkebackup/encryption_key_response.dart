@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defined a customer managed encryption key that will be used to encrypt Backup artifacts.
-class EncryptionKeyResponse {
+class const EncryptionKeyResponse({
   /// Optional. Google Cloud KMS encryption key. Format: `projects/*/locations/*/keyRings/*/cryptoKeys/*`
-  final pulumi.Input<String> gcpKmsEncryptionKey;
-
-  /// Creates a new [EncryptionKeyResponse].
-  /// [gcpKmsEncryptionKey] Optional. Google Cloud KMS encryption key. Format: `projects/*/locations/*/keyRings/*/cryptoKeys/*`
-  const EncryptionKeyResponse({
-    required this.gcpKmsEncryptionKey,
-  });
-
+  required final pulumi.Input<String> gcpKmsEncryptionKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gcpKmsEncryptionKey': gcpKmsEncryptionKey,
-    };
+    return <String, dynamic>{'gcpKmsEncryptionKey': gcpKmsEncryptionKey};
   }
 
-  factory EncryptionKeyResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionKeyResponse(
-      gcpKmsEncryptionKey: pulumi.Input.fromValue(map['gcpKmsEncryptionKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpKmsEncryptionKey: pulumi.decodeInput(
+        map['gcpKmsEncryptionKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

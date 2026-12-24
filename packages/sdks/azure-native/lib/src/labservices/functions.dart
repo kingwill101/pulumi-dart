@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_lab_args.dart';
 import 'get_lab_plan_args.dart';
 import 'get_lab_plan_result.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetLabResult> getLabOutput(
   GetLabArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:labservices:getLab',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLabResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:labservices:getLab',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLabResult.fromMap);
 }
 
 /// Retrieves the properties of a Lab Plan.
@@ -63,11 +66,13 @@ pulumi.Output<GetLabPlanResult> getLabPlanOutput(
   GetLabPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:labservices:getLabPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLabPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:labservices:getLabPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLabPlanResult.fromMap);
 }
 
 /// Returns the properties of a lab Schedule.
@@ -94,11 +99,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:labservices:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:labservices:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Returns the properties of a lab user.
@@ -125,9 +132,11 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:labservices:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:labservices:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }

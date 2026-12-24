@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CloudEdgeManagementRole.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_cloud_edge_management_role_args_doc}
-class CloudEdgeManagementRoleArgs {
+class const CloudEdgeManagementRoleArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// Role type.
   /// Expected value is 'CloudEdgeManagement'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The role name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Role status.
-  final pulumi.Input<dynamic> roleStatus;
-
-  /// Creates a new [CloudEdgeManagementRoleArgs].
-  /// [deviceName] The device name.
-  /// [kind] Role type.
-  /// [name] The role name.
-  /// [resourceGroupName] The resource group name.
-  /// [roleStatus] Role status.
-  const CloudEdgeManagementRoleArgs({
-    required this.deviceName,
-    required this.kind,
-    this.name,
-    required this.resourceGroupName,
-    required this.roleStatus,
-  });
-
+  required final pulumi.Input<dynamic> roleStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -43,13 +33,16 @@ class CloudEdgeManagementRoleArgs {
     };
   }
 
-  factory CloudEdgeManagementRoleArgs.fromMap(Map<String, dynamic> map) {
-    return CloudEdgeManagementRoleArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleStatus: pulumi.Input.fromValue(map['roleStatus']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleStatus: pulumi.decodeInput(map['roleStatus'], (value) => value),
     );
   }
 }

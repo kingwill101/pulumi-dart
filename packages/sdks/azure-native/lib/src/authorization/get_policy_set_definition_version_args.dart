@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicySetDefinitionVersion.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_policy_set_definition_version_args_doc}
-class GetPolicySetDefinitionVersionArgs {
+class const GetPolicySetDefinitionVersionArgs({
   /// Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The policy set definition version.  The format is x.y.z where x is the major version number, y is the minor version number, and z is the patch number
-  final pulumi.Input<String> policyDefinitionVersion;
+  required final pulumi.Input<String> policyDefinitionVersion,
+
   /// The name of the policy set definition.
-  final pulumi.Input<String> policySetDefinitionName;
-
-  /// Creates a new [GetPolicySetDefinitionVersionArgs].
-  /// [expand] Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
-  /// [policyDefinitionVersion] The policy set definition version.  The format is x.y.z where x is the major version number, y is the minor version number, and z is the patch number
-  /// [policySetDefinitionName] The name of the policy set definition.
-  const GetPolicySetDefinitionVersionArgs({
-    this.expand,
-    required this.policyDefinitionVersion,
-    required this.policySetDefinitionName,
-  });
-
+  required final pulumi.Input<String> policySetDefinitionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetPolicySetDefinitionVersionArgs {
     };
   }
 
-  factory GetPolicySetDefinitionVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicySetDefinitionVersionArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyDefinitionVersion: pulumi.Input.fromValue(map['policyDefinitionVersion'] as String),
-      policySetDefinitionName: pulumi.Input.fromValue(map['policySetDefinitionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      policyDefinitionVersion: pulumi.decodeInput(
+        map['policyDefinitionVersion'],
+        pulumi.decodeString,
+      ),
+      policySetDefinitionName: pulumi.decodeInput(
+        map['policySetDefinitionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

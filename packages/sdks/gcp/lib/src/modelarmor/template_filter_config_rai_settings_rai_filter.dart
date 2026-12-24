@@ -2,27 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TemplateFilterConfigRaiSettingsRaiFilter {
+class const TemplateFilterConfigRaiSettingsRaiFilter({
   /// Possible values:
   /// LOW_AND_ABOVE
   /// MEDIUM_AND_ABOVE
   /// HIGH
-  final pulumi.Input<String?>? confidenceLevel;
+  final pulumi.Input<String?>? confidenceLevel,
+
   /// Possible values:
   /// SEXUALLY_EXPLICIT
   /// HATE_SPEECH
   /// HARASSMENT
   /// DANGEROUS
-  final pulumi.Input<String> filterType;
-
-  /// Creates a new [TemplateFilterConfigRaiSettingsRaiFilter].
-  /// [confidenceLevel] Possible values:
-  /// [filterType] Possible values:
-  const TemplateFilterConfigRaiSettingsRaiFilter({
-    this.confidenceLevel,
-    required this.filterType,
-  });
-
+  required final pulumi.Input<String> filterType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidenceLevel': ?confidenceLevel,
@@ -30,10 +23,13 @@ class TemplateFilterConfigRaiSettingsRaiFilter {
     };
   }
 
-  factory TemplateFilterConfigRaiSettingsRaiFilter.fromMap(Map<String, dynamic> map) {
-    return TemplateFilterConfigRaiSettingsRaiFilter(
-      confidenceLevel: (() { final guardedValue = map['confidenceLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filterType: pulumi.Input.fromValue(map['filterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidenceLevel: pulumi.decodeOptionalInput(
+        map['confidenceLevel'],
+        pulumi.decodeString,
+      ),
+      filterType: pulumi.decodeInput(map['filterType'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Maintenance window. This specifies when Dataproc Metastore may perform system maintenance operation to the service.
-class MaintenanceWindowResponse {
+class const MaintenanceWindowResponse({
   /// The day of week, when the window starts.
-  final pulumi.Input<String> dayOfWeek;
+  required final pulumi.Input<String> dayOfWeek,
+
   /// The hour of day (0-23) when the window starts.
-  final pulumi.Input<int> hourOfDay;
-
-  /// Creates a new [MaintenanceWindowResponse].
-  /// [dayOfWeek] The day of week, when the window starts.
-  /// [hourOfDay] The hour of day (0-23) when the window starts.
-  const MaintenanceWindowResponse({
-    required this.dayOfWeek,
-    required this.hourOfDay,
-  });
-
+  required final pulumi.Input<int> hourOfDay,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dayOfWeek': dayOfWeek,
-      'hourOfDay': hourOfDay,
-    };
+    return <String, dynamic>{'dayOfWeek': dayOfWeek, 'hourOfDay': hourOfDay};
   }
 
-  factory MaintenanceWindowResponse.fromMap(Map<String, dynamic> map) {
-    return MaintenanceWindowResponse(
-      dayOfWeek: pulumi.Input.fromValue(map['dayOfWeek'] as String),
-      hourOfDay: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hourOfDay'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeInput(map['dayOfWeek'], pulumi.decodeString),
+      hourOfDay: pulumi.decodeInput(map['hourOfDay'], pulumi.decodeInt),
     );
   }
 }

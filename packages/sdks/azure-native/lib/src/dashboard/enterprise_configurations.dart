@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enterprise settings of a Grafana instance
-class EnterpriseConfigurations {
+class const EnterpriseConfigurations({
   /// The AutoRenew setting of the Enterprise subscription
-  final pulumi.Input<dynamic>? marketplaceAutoRenew;
+  final pulumi.Input<dynamic>? marketplaceAutoRenew,
+
   /// The Plan Id of the Azure Marketplace subscription for the Enterprise plugins
-  final pulumi.Input<String?>? marketplacePlanId;
-
-  /// Creates a new [EnterpriseConfigurations].
-  /// [marketplaceAutoRenew] The AutoRenew setting of the Enterprise subscription
-  /// [marketplacePlanId] The Plan Id of the Azure Marketplace subscription for the Enterprise plugins
-  const EnterpriseConfigurations({
-    this.marketplaceAutoRenew,
-    this.marketplacePlanId,
-  });
-
+  final pulumi.Input<String?>? marketplacePlanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketplaceAutoRenew': ?marketplaceAutoRenew,
@@ -24,10 +17,16 @@ class EnterpriseConfigurations {
     };
   }
 
-  factory EnterpriseConfigurations.fromMap(Map<String, dynamic> map) {
-    return EnterpriseConfigurations(
-      marketplaceAutoRenew: (() { final guardedValue = map['marketplaceAutoRenew']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      marketplacePlanId: (() { final guardedValue = map['marketplacePlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplaceAutoRenew: pulumi.decodeOptionalInput(
+        map['marketplaceAutoRenew'],
+        (value) => value,
+      ),
+      marketplacePlanId: pulumi.decodeOptionalInput(
+        map['marketplacePlanId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

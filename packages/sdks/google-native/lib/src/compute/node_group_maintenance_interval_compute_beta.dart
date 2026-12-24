@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the frequency of planned maintenance events. The accepted values are: `AS_NEEDED` and `RECURRENT`.
-enum NodeGroupMaintenanceIntervalComputeBeta implements pulumi.PulumiEnum<String> {
+enum NodeGroupMaintenanceIntervalComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   asNeeded("AS_NEEDED"),
   periodic("PERIODIC"),
   recurrent("RECURRENT");
 
-  const NodeGroupMaintenanceIntervalComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeGroupMaintenanceIntervalComputeBeta fromValue(String value) {
-    for (final item in NodeGroupMaintenanceIntervalComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeGroupMaintenanceIntervalComputeBeta value: $value');
-  }
+  static NodeGroupMaintenanceIntervalComputeBeta fromValue(String value) =>
+      switch (value) {
+        "AS_NEEDED" => .asNeeded,
+        "PERIODIC" => .periodic,
+        "RECURRENT" => .recurrent,
+        _ => throw ArgumentError(
+          'Unknown NodeGroupMaintenanceIntervalComputeBeta value: $value',
+        ),
+      };
 }

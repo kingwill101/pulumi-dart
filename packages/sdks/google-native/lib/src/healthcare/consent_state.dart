@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Indicates the current state of this Consent.
-enum ConsentState implements pulumi.PulumiEnum<String> {
+enum ConsentState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   active("ACTIVE"),
   archived("ARCHIVED"),
@@ -9,16 +10,13 @@ enum ConsentState implements pulumi.PulumiEnum<String> {
   draft("DRAFT"),
   rejected("REJECTED");
 
-  const ConsentState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConsentState fromValue(String value) {
-    for (final item in ConsentState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConsentState value: $value');
-  }
+  static ConsentState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "ACTIVE" => .active,
+    "ARCHIVED" => .archived,
+    "REVOKED" => .revoked,
+    "DRAFT" => .draft,
+    "REJECTED" => .rejected,
+    _ => throw ArgumentError('Unknown ConsentState value: $value'),
+  };
 }

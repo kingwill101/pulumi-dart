@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'runtime_environment_args.dart';
 import 'runtime_environment_state.dart';
 
@@ -303,18 +304,25 @@ import 'runtime_environment_state.dart';
 class RuntimeEnvironment extends pulumi.CustomResource {
   /// The ID of the automation account in which the Automation Runtime Environment is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountId;
+
   /// A description of the Automation Runtime Environment.
   late final pulumi.Output<String?> description;
+
   /// The location where the Automation Runtime Environment is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name for the Automation Runtime Environment. Changing this forces a new Automation Runtime Environment to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of default packages to be installed in the Automation Runtime Environment. The default packages can only be used with PowerShell runtime environments. Removing packages will force a new Automation Runtime Environment, adding new packages will update the existing Automation Runtime Environment.
   late final pulumi.Output<Map<String, String>?> runtimeDefaultPackages;
+
   /// The programming language used by the Automation Runtime Environment. Possible values are `Python` and `PowerShell`. Changing this forces a new Automation Runtime Environment to be created.
   late final pulumi.Output<String> runtimeLanguage;
+
   /// The version of the runtime environment. Changing this forces a new Automation Runtime Environment to be created.
   late final pulumi.Output<String> runtimeVersion;
+
   /// A mapping of tags which should be assigned to the Automation Runtime Environment.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -327,19 +335,31 @@ class RuntimeEnvironment extends pulumi.CustomResource {
     RuntimeEnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runtimeEnvironment:RuntimeEnvironment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/runtimeEnvironment:RuntimeEnvironment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    runtimeDefaultPackages = registerOutput<Map<String, String>?>('runtimeDefaultPackages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    runtimeDefaultPackages = registerOutput<Map<String, String>?>(
+      'runtimeDefaultPackages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     runtimeLanguage = registerOutput<String>('runtimeLanguage');
     runtimeVersion = registerOutput<String>('runtimeVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RuntimeEnvironment] resource's state with the given [name] and [id].
@@ -361,19 +381,31 @@ class RuntimeEnvironment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runtimeEnvironment:RuntimeEnvironment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/runtimeEnvironment:RuntimeEnvironment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    runtimeDefaultPackages = registerOutput<Map<String, String>?>('runtimeDefaultPackages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    runtimeDefaultPackages = registerOutput<Map<String, String>?>(
+      'runtimeDefaultPackages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     runtimeLanguage = registerOutput<String>('runtimeLanguage');
     runtimeVersion = registerOutput<String>('runtimeVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RuntimeEnvironment] resource.
@@ -388,10 +420,22 @@ class RuntimeEnvironment extends pulumi.CustomResource {
     automationAccountId = registerOutput<String>('automationAccountId');
     description = registerOutput<String?>('description');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    runtimeDefaultPackages = registerOutput<Map<String, String>?>('runtimeDefaultPackages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    runtimeDefaultPackages = registerOutput<Map<String, String>?>(
+      'runtimeDefaultPackages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     runtimeLanguage = registerOutput<String>('runtimeLanguage');
     runtimeVersion = registerOutput<String>('runtimeVersion');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

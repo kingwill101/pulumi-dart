@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flow_args.dart';
 import 'flow_destination_flow_config.dart';
 import 'flow_metadata_catalog_config.dart';
@@ -897,28 +898,41 @@ import 'flow_trigger_config.dart';
 class Flow extends pulumi.CustomResource {
   /// Flow's ARN.
   late final pulumi.Output<String> arn;
+
   /// Description of the flow.
   late final pulumi.Output<String?> description;
+
   /// Configuration that controls how Amazon AppFlow places data in the destination connector. See the `destinationFlowConfig` Block for details.
-  late final pulumi.Output<List<FlowDestinationFlowConfig>> destinationFlowConfigs;
+  late final pulumi.Output<List<FlowDestinationFlowConfig>>
+  destinationFlowConfigs;
+
   /// Current status of the flow.
   late final pulumi.Output<String> flowStatus;
+
   /// ARN of the KMS key you provide for encryption. Required if you do not want to use the Amazon AppFlow-managed KMS key. Uses the Amazon AppFlow-managed KMS key when not provided.
   late final pulumi.Output<String> kmsArn;
+
   /// Configuration that determines how Amazon AppFlow catalogs the data that the flow transfers. See the `metadataCatalogConfig` Block for details.
   late final pulumi.Output<FlowMetadataCatalogConfig> metadataCatalogConfig;
+
   /// Name of the flow.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration that controls how Amazon AppFlow retrieves data from the source connector. See the `sourceFlowConfig` Block for details.
   late final pulumi.Output<FlowSourceFlowConfig> sourceFlowConfig;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Tasks that Amazon AppFlow performs while transferring the data in the flow run. See the `task` Block for details.
   late final pulumi.Output<List<FlowTask>> tasks;
+
   /// Configuration that determines how and when the flow runs. See the `triggerConfig` Block for details.
   late final pulumi.Output<FlowTriggerConfig> triggerConfig;
 
@@ -926,29 +940,63 @@ class Flow extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Flow]. {@macro pulumi_appflow_flow_flow_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Flow(
-    String name, {
-    FlowArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:appflow/flow:Flow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Flow(String name, {FlowArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:appflow/flow:Flow',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>('destinationFlowConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowDestinationFlowConfig>(guardedValue, (value) => FlowDestinationFlowConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>(
+      'destinationFlowConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowDestinationFlowConfig.fromMap),
+      ),
+    );
     flowStatus = registerOutput<String>('flowStatus');
     kmsArn = registerOutput<String>('kmsArn');
-    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>('metadataCatalogConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowMetadataCatalogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>(
+      'metadataCatalogConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowMetadataCatalogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>('sourceFlowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowSourceFlowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tasks = registerOutput<List<FlowTask>>('tasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowTask>(guardedValue, (value) => FlowTask.fromMap((value as Map).cast<String, dynamic>())); });
-    triggerConfig = registerOutput<FlowTriggerConfig>('triggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>(
+      'sourceFlowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowSourceFlowConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tasks = registerOutput<List<FlowTask>>(
+      'tasks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowTask.fromMap),
+      ),
+    );
+    triggerConfig = registerOutput<FlowTriggerConfig>(
+      'triggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowTriggerConfig.fromMap),
+    );
   }
 
   /// Gets an existing [Flow] resource's state with the given [name] and [id].
@@ -970,24 +1018,61 @@ class Flow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appflow/flow:Flow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appflow/flow:Flow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>('destinationFlowConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowDestinationFlowConfig>(guardedValue, (value) => FlowDestinationFlowConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>(
+      'destinationFlowConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowDestinationFlowConfig.fromMap),
+      ),
+    );
     flowStatus = registerOutput<String>('flowStatus');
     kmsArn = registerOutput<String>('kmsArn');
-    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>('metadataCatalogConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowMetadataCatalogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>(
+      'metadataCatalogConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowMetadataCatalogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>('sourceFlowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowSourceFlowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tasks = registerOutput<List<FlowTask>>('tasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowTask>(guardedValue, (value) => FlowTask.fromMap((value as Map).cast<String, dynamic>())); });
-    triggerConfig = registerOutput<FlowTriggerConfig>('triggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>(
+      'sourceFlowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowSourceFlowConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tasks = registerOutput<List<FlowTask>>(
+      'tasks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowTask.fromMap),
+      ),
+    );
+    triggerConfig = registerOutput<FlowTriggerConfig>(
+      'triggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowTriggerConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Flow] resource.
@@ -1001,16 +1086,53 @@ class Flow extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>('destinationFlowConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowDestinationFlowConfig>(guardedValue, (value) => FlowDestinationFlowConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationFlowConfigs = registerOutput<List<FlowDestinationFlowConfig>>(
+      'destinationFlowConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowDestinationFlowConfig.fromMap),
+      ),
+    );
     flowStatus = registerOutput<String>('flowStatus');
     kmsArn = registerOutput<String>('kmsArn');
-    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>('metadataCatalogConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowMetadataCatalogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    metadataCatalogConfig = registerOutput<FlowMetadataCatalogConfig>(
+      'metadataCatalogConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowMetadataCatalogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>('sourceFlowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowSourceFlowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tasks = registerOutput<List<FlowTask>>('tasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowTask>(guardedValue, (value) => FlowTask.fromMap((value as Map).cast<String, dynamic>())); });
-    triggerConfig = registerOutput<FlowTriggerConfig>('triggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceFlowConfig = registerOutput<FlowSourceFlowConfig>(
+      'sourceFlowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowSourceFlowConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tasks = registerOutput<List<FlowTask>>(
+      'tasks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowTask.fromMap),
+      ),
+    );
+    triggerConfig = registerOutput<FlowTriggerConfig>(
+      'triggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowTriggerConfig.fromMap),
+    );
   }
 }

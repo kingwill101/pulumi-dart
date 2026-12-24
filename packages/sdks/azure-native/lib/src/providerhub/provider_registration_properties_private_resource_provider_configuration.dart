@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The private resource provider configuration.
-class ProviderRegistrationPropertiesPrivateResourceProviderConfiguration {
+class const ProviderRegistrationPropertiesPrivateResourceProviderConfiguration({
   /// The allowed subscriptions.
-  final pulumi.Input<List<String>?>? allowedSubscriptions;
-
-  /// Creates a new [ProviderRegistrationPropertiesPrivateResourceProviderConfiguration].
-  /// [allowedSubscriptions] The allowed subscriptions.
-  const ProviderRegistrationPropertiesPrivateResourceProviderConfiguration({
-    this.allowedSubscriptions,
-  });
-
+  final pulumi.Input<List<String>?>? allowedSubscriptions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedSubscriptions': ?allowedSubscriptions,
-    };
+    return <String, dynamic>{'allowedSubscriptions': ?allowedSubscriptions};
   }
 
-  factory ProviderRegistrationPropertiesPrivateResourceProviderConfiguration.fromMap(Map<String, dynamic> map) {
-    return ProviderRegistrationPropertiesPrivateResourceProviderConfiguration(
-      allowedSubscriptions: (() { final guardedValue = map['allowedSubscriptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedSubscriptions: pulumi.decodeOptionalInput(
+        map['allowedSubscriptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

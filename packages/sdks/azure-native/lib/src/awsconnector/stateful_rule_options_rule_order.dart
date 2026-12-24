@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property ruleOrder
-enum StatefulRuleOptionsRuleOrder implements pulumi.PulumiEnum<String> {
+enum StatefulRuleOptionsRuleOrder(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dEFAULTACTIONORDER("DEFAULT_ACTION_ORDER"),
   sTRICTORDER("STRICT_ORDER");
 
-  const StatefulRuleOptionsRuleOrder(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StatefulRuleOptionsRuleOrder fromValue(String value) {
-    for (final item in StatefulRuleOptionsRuleOrder.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StatefulRuleOptionsRuleOrder value: $value');
-  }
+  static StatefulRuleOptionsRuleOrder fromValue(String value) =>
+      switch (value) {
+        "DEFAULT_ACTION_ORDER" => .dEFAULTACTIONORDER,
+        "STRICT_ORDER" => .sTRICTORDER,
+        _ => throw ArgumentError(
+          'Unknown StatefulRuleOptionsRuleOrder value: $value',
+        ),
+      };
 }

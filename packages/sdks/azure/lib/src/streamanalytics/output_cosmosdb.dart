@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_cosmosdb_args.dart';
 import 'output_cosmosdb_state.dart';
 
@@ -486,18 +487,25 @@ import 'output_cosmosdb_state.dart';
 class OutputCosmosdb extends pulumi.CustomResource {
   /// The authentication mode for the CosmosDB database. Possible values are `ConnectionString` and `Msi`. Defaults to `ConnectionString`.
   late final pulumi.Output<String?> authenticationMode;
+
   /// The name of the CosmosDB container.
   late final pulumi.Output<String> containerName;
+
   /// The account key for the CosmosDB database.
   late final pulumi.Output<String> cosmosdbAccountKey;
+
   /// The ID of the CosmosDB database.
   late final pulumi.Output<String> cosmosdbSqlDatabaseId;
+
   /// The name of the field in output events used to specify the primary key which insert or update operations are based on.
   late final pulumi.Output<String?> documentId;
+
   /// The name of the Stream Analytics Output. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the field in output events used to specify the key for partitioning output across collections. If `containerName` contains `{partition}` token, this property is required to be specified.
   late final pulumi.Output<String?> partitionKey;
+
   /// The ID of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobId;
 
@@ -510,15 +518,18 @@ class OutputCosmosdb extends pulumi.CustomResource {
     OutputCosmosdbArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputCosmosdb:OutputCosmosdb',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['cosmosdbAccountKey'],
-        ) {
+         'azure:streamanalytics/outputCosmosdb:OutputCosmosdb',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['cosmosdbAccountKey'],
+       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     containerName = registerOutput<String>('containerName');
-    cosmosdbAccountKey = registerOutput<String>('cosmosdbAccountKey', isSecret: true);
+    cosmosdbAccountKey = registerOutput<String>(
+      'cosmosdbAccountKey',
+      isSecret: true,
+    );
     cosmosdbSqlDatabaseId = registerOutput<String>('cosmosdbSqlDatabaseId');
     documentId = registerOutput<String?>('documentId');
     this.name = registerOutput<String>('name');
@@ -545,14 +556,17 @@ class OutputCosmosdb extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputCosmosdb:OutputCosmosdb',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/outputCosmosdb:OutputCosmosdb',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     containerName = registerOutput<String>('containerName');
-    cosmosdbAccountKey = registerOutput<String>('cosmosdbAccountKey', isSecret: true);
+    cosmosdbAccountKey = registerOutput<String>(
+      'cosmosdbAccountKey',
+      isSecret: true,
+    );
     cosmosdbSqlDatabaseId = registerOutput<String>('cosmosdbSqlDatabaseId');
     documentId = registerOutput<String?>('documentId');
     this.name = registerOutput<String>('name');
@@ -567,15 +581,18 @@ class OutputCosmosdb extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['cosmosdbAccountKey'],
+        additionalSecretOutputs: const ['cosmosdbAccountKey'],
         isResourceReference: true,
       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     containerName = registerOutput<String>('containerName');
-    cosmosdbAccountKey = registerOutput<String>('cosmosdbAccountKey', isSecret: true);
+    cosmosdbAccountKey = registerOutput<String>(
+      'cosmosdbAccountKey',
+      isSecret: true,
+    );
     cosmosdbSqlDatabaseId = registerOutput<String>('cosmosdbSqlDatabaseId');
     documentId = registerOutput<String?>('documentId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     partitionKey = registerOutput<String?>('partitionKey');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }

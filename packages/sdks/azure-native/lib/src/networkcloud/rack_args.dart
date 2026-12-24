@@ -1,58 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location.dart';
 
 /// {@template pulumi_networkcloud_rack_args_doc}
 /// The set of arguments for Rack.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_rack_args_doc}
-class RackArgs {
+class const RackArgs({
   /// The value that will be used for machines in this rack to represent the availability zones that can be referenced by Hybrid AKS Clusters for node arrangement.
-  final pulumi.Input<String> availabilityZone;
+  required final pulumi.Input<String> availabilityZone,
+
   /// The extended location of the cluster associated with the resource.
-  final pulumi.Input<ExtendedLocation> extendedLocation;
+  required final pulumi.Input<ExtendedLocation> extendedLocation,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The free-form description of the rack location. (e.g. “DTN Datacenter, Floor 3, Isle 9, Rack 2B”)
-  final pulumi.Input<String> rackLocation;
+  required final pulumi.Input<String> rackLocation,
+
   /// The name of the rack.
-  final pulumi.Input<String?>? rackName;
+  final pulumi.Input<String?>? rackName,
+
   /// The unique identifier for the rack within Network Cloud cluster. An alternate unique alphanumeric value other than a serial number may be provided if desired.
-  final pulumi.Input<String> rackSerialNumber;
+  required final pulumi.Input<String> rackSerialNumber,
+
   /// The SKU for the rack.
-  final pulumi.Input<String> rackSkuId;
+  required final pulumi.Input<String> rackSkuId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [RackArgs].
-  /// [availabilityZone] The value that will be used for machines in this rack to represent the availability zones that can be referenced by Hybrid AKS Clusters for node arrangement.
-  /// [extendedLocation] The extended location of the cluster associated with the resource.
-  /// [location] The geo-location where the resource lives
-  /// [rackLocation] The free-form description of the rack location. (e.g. “DTN Datacenter, Floor 3, Isle 9, Rack 2B”)
-  /// [rackName] The name of the rack.
-  /// [rackSerialNumber] The unique identifier for the rack within Network Cloud cluster. An alternate unique alphanumeric value other than a serial number may be provided if desired.
-  /// [rackSkuId] The SKU for the rack.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const RackArgs({
-    required this.availabilityZone,
-    required this.extendedLocation,
-    this.location,
-    required this.rackLocation,
-    this.rackName,
-    required this.rackSerialNumber,
-    required this.rackSkuId,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': availabilityZone,
-      'extendedLocation': pulumi.Input.mapInputValue<ExtendedLocation, Map<String, dynamic>>(extendedLocation, (value) => value.toMap()),
+      'extendedLocation':
+          pulumi.Input.mapInputValue<ExtendedLocation, Map<String, dynamic>>(
+            extendedLocation,
+            (value) => value.toMap(),
+          ),
       'location': ?location,
       'rackLocation': rackLocation,
       'rackName': ?rackName,
@@ -63,17 +54,41 @@ class RackArgs {
     };
   }
 
-  factory RackArgs.fromMap(Map<String, dynamic> map) {
-    return RackArgs(
-      availabilityZone: pulumi.Input.fromValue(map['availabilityZone'] as String),
-      extendedLocation: pulumi.Input.fromValue(ExtendedLocation.fromMap((map['extendedLocation']! as Map).cast<String, dynamic>())),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rackLocation: pulumi.Input.fromValue(map['rackLocation'] as String),
-      rackName: (() { final guardedValue = map['rackName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rackSerialNumber: pulumi.Input.fromValue(map['rackSerialNumber'] as String),
-      rackSkuId: pulumi.Input.fromValue(map['rackSkuId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      extendedLocation: pulumi.decodeObjectInput(
+        map['extendedLocation'],
+        ExtendedLocation.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      rackLocation: pulumi.decodeInput(
+        map['rackLocation'],
+        pulumi.decodeString,
+      ),
+      rackName: pulumi.decodeOptionalInput(
+        map['rackName'],
+        pulumi.decodeString,
+      ),
+      rackSerialNumber: pulumi.decodeInput(
+        map['rackSerialNumber'],
+        pulumi.decodeString,
+      ),
+      rackSkuId: pulumi.decodeInput(map['rackSkuId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

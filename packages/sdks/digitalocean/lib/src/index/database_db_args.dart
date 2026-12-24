@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DatabaseDb.
 /// {@endtemplate}
 /// {@macro pulumi_index_database_db_database_db_args_doc}
-class DatabaseDbArgs {
+class const DatabaseDbArgs({
   /// The ID of the original source database cluster.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// The name for the database.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DatabaseDbArgs].
-  /// [clusterId] The ID of the original source database cluster.
-  /// [name] The name for the database.
-  const DatabaseDbArgs({
-    required this.clusterId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterId': clusterId,
-      'name': ?name,
-    };
+    return <String, dynamic>{'clusterId': clusterId, 'name': ?name};
   }
 
-  factory DatabaseDbArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseDbArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

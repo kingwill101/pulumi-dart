@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The redundancy Settings of a Vault
-class VaultPropertiesRedundancySettings {
+class const VaultPropertiesRedundancySettings({
   /// Flag to show if Cross Region Restore is enabled on the Vault or not
-  final pulumi.Input<dynamic>? crossRegionRestore;
+  final pulumi.Input<dynamic>? crossRegionRestore,
+
   /// The storage redundancy setting of a vault
-  final pulumi.Input<dynamic>? standardTierStorageRedundancy;
-
-  /// Creates a new [VaultPropertiesRedundancySettings].
-  /// [crossRegionRestore] Flag to show if Cross Region Restore is enabled on the Vault or not
-  /// [standardTierStorageRedundancy] The storage redundancy setting of a vault
-  const VaultPropertiesRedundancySettings({
-    this.crossRegionRestore,
-    this.standardTierStorageRedundancy,
-  });
-
+  final pulumi.Input<dynamic>? standardTierStorageRedundancy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossRegionRestore': ?crossRegionRestore,
@@ -24,10 +17,16 @@ class VaultPropertiesRedundancySettings {
     };
   }
 
-  factory VaultPropertiesRedundancySettings.fromMap(Map<String, dynamic> map) {
-    return VaultPropertiesRedundancySettings(
-      crossRegionRestore: (() { final guardedValue = map['crossRegionRestore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      standardTierStorageRedundancy: (() { final guardedValue = map['standardTierStorageRedundancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossRegionRestore: pulumi.decodeOptionalInput(
+        map['crossRegionRestore'],
+        (value) => value,
+      ),
+      standardTierStorageRedundancy: pulumi.decodeOptionalInput(
+        map['standardTierStorageRedundancy'],
+        (value) => value,
+      ),
     );
   }
 }

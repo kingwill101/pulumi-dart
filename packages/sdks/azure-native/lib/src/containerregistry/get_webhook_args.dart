@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebhook.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_webhook_args_doc}
-class GetWebhookArgs {
+class const GetWebhookArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the webhook.
-  final pulumi.Input<String> webhookName;
-
-  /// Creates a new [GetWebhookArgs].
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [webhookName] The name of the webhook.
-  const GetWebhookArgs({
-    required this.registryName,
-    required this.resourceGroupName,
-    required this.webhookName,
-  });
-
+  required final pulumi.Input<String> webhookName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': registryName,
@@ -32,11 +24,17 @@ class GetWebhookArgs {
     };
   }
 
-  factory GetWebhookArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebhookArgs(
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      webhookName: pulumi.Input.fromValue(map['webhookName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      webhookName: pulumi.decodeInput(map['webhookName'], pulumi.decodeString),
     );
   }
 }

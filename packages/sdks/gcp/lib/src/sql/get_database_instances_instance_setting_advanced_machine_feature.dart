@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstancesInstanceSettingAdvancedMachineFeature {
+class const GetDatabaseInstancesInstanceSettingAdvancedMachineFeature({
   /// The number of threads per physical core. Can be 1 or 2.
-  final pulumi.Input<int> threadsPerCore;
-
-  /// Creates a new [GetDatabaseInstancesInstanceSettingAdvancedMachineFeature].
-  /// [threadsPerCore] The number of threads per physical core. Can be 1 or 2.
-  const GetDatabaseInstancesInstanceSettingAdvancedMachineFeature({
-    required this.threadsPerCore,
-  });
-
+  required final pulumi.Input<int> threadsPerCore,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'threadsPerCore': threadsPerCore,
-    };
+    return <String, dynamic>{'threadsPerCore': threadsPerCore};
   }
 
-  factory GetDatabaseInstancesInstanceSettingAdvancedMachineFeature.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstancesInstanceSettingAdvancedMachineFeature(
-      threadsPerCore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['threadsPerCore'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      threadsPerCore: pulumi.decodeInput(
+        map['threadsPerCore'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

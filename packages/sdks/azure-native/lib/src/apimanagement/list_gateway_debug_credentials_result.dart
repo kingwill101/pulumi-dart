@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listGatewayDebugCredentials.
-class ListGatewayDebugCredentialsResult {
+class const ListGatewayDebugCredentialsResult({
   /// Gateway debug token.
-  final String? token;
-
-  /// Creates a new [ListGatewayDebugCredentialsResult].
-  /// [token] Gateway debug token.
-  const ListGatewayDebugCredentialsResult({
-    this.token,
-  });
-
+  final String? token,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'token': ?token,
-    };
+    return <String, dynamic>{'token': ?token};
   }
 
-  factory ListGatewayDebugCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return ListGatewayDebugCredentialsResult(
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
     );
   }
 }

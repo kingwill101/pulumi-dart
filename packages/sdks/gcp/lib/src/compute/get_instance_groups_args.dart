@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstanceGroups.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_instance_groups_get_instance_groups_args_doc}
-class GetInstanceGroupsArgs {
+class const GetInstanceGroupsArgs({
   /// A string filter as defined in the [REST API](https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/list#query-parameters).
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The zone of the instance groups. If
   /// it is not provided, the provider zone is used.
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetInstanceGroupsArgs].
-  /// [filter] A string filter as defined in the [REST API](https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/list#query-parameters).
-  /// [project] The ID of the project in which the resource belongs. If it
-  /// [zone] The zone of the instance groups. If
-  const GetInstanceGroupsArgs({
-    this.filter,
-    this.project,
-    this.zone,
-  });
-
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -34,11 +26,11 @@ class GetInstanceGroupsArgs {
     };
   }
 
-  factory GetInstanceGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceGroupsArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

@@ -3,38 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The ConfigurationValue with no secrets.
-class ConfigurationValueWithoutSecrets {
+class const ConfigurationValueWithoutSecrets({
   /// The configuration group schema resource reference.
-  final pulumi.Input<dynamic>? configurationGroupSchemaResourceReference;
+  final pulumi.Input<dynamic>? configurationGroupSchemaResourceReference,
+
   /// The secret type which indicates if secret or not.
   /// Expected value is 'Open'.
-  final pulumi.Input<String> configurationType;
+  required final pulumi.Input<String> configurationType,
+
   /// Name and value pairs that define the configuration value. It can be a well formed escaped JSON string.
-  final pulumi.Input<String?>? configurationValue;
-
-  /// Creates a new [ConfigurationValueWithoutSecrets].
-  /// [configurationGroupSchemaResourceReference] The configuration group schema resource reference.
-  /// [configurationType] The secret type which indicates if secret or not.
-  /// [configurationValue] Name and value pairs that define the configuration value. It can be a well formed escaped JSON string.
-  const ConfigurationValueWithoutSecrets({
-    this.configurationGroupSchemaResourceReference,
-    required this.configurationType,
-    this.configurationValue,
-  });
-
+  final pulumi.Input<String?>? configurationValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'configurationGroupSchemaResourceReference': ?configurationGroupSchemaResourceReference,
+      'configurationGroupSchemaResourceReference':
+          ?configurationGroupSchemaResourceReference,
       'configurationType': configurationType,
       'configurationValue': ?configurationValue,
     };
   }
 
-  factory ConfigurationValueWithoutSecrets.fromMap(Map<String, dynamic> map) {
-    return ConfigurationValueWithoutSecrets(
-      configurationGroupSchemaResourceReference: (() { final guardedValue = map['configurationGroupSchemaResourceReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      configurationType: pulumi.Input.fromValue(map['configurationType'] as String),
-      configurationValue: (() { final guardedValue = map['configurationValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationGroupSchemaResourceReference: pulumi.decodeOptionalInput(
+        map['configurationGroupSchemaResourceReference'],
+        (value) => value,
+      ),
+      configurationType: pulumi.decodeInput(
+        map['configurationType'],
+        pulumi.decodeString,
+      ),
+      configurationValue: pulumi.decodeOptionalInput(
+        map['configurationValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

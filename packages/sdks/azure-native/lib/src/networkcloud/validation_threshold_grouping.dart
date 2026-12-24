@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Selection of how the type evaluation is applied to the cluster calculation.
-enum ValidationThresholdGrouping implements pulumi.PulumiEnum<String> {
+enum ValidationThresholdGrouping(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePerCluster("PerCluster"),
   valuePerRack("PerRack");
 
-  const ValidationThresholdGrouping(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ValidationThresholdGrouping fromValue(String value) {
-    for (final item in ValidationThresholdGrouping.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ValidationThresholdGrouping value: $value');
-  }
+  static ValidationThresholdGrouping fromValue(String value) => switch (value) {
+    "PerCluster" => .valuePerCluster,
+    "PerRack" => .valuePerRack,
+    _ => throw ArgumentError(
+      'Unknown ValidationThresholdGrouping value: $value',
+    ),
+  };
 }

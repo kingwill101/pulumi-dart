@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Operator used to evaluate the condition. Please note that an operator with an inappropriate key/value operand will result in IllegalArgumentException, e.g. CONTAINS with boolean key/value pair.
-enum EnterpriseCrmEventbusProtoConditionOperator implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmEventbusProtoConditionOperator(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unset("UNSET"),
   equals("EQUALS"),
   contains("CONTAINS"),
@@ -12,16 +14,19 @@ enum EnterpriseCrmEventbusProtoConditionOperator implements pulumi.PulumiEnum<St
   isEmpty("IS_EMPTY"),
   isNotEmpty("IS_NOT_EMPTY");
 
-  const EnterpriseCrmEventbusProtoConditionOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmEventbusProtoConditionOperator fromValue(String value) {
-    for (final item in EnterpriseCrmEventbusProtoConditionOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmEventbusProtoConditionOperator value: $value');
-  }
+  static EnterpriseCrmEventbusProtoConditionOperator fromValue(String value) =>
+      switch (value) {
+        "UNSET" => .unset,
+        "EQUALS" => .equals,
+        "CONTAINS" => .contains,
+        "LESS_THAN" => .lessThan,
+        "GREATER_THAN" => .greaterThan,
+        "EXISTS" => .exists,
+        "DOES_NOT_EXIST" => .doesNotExist,
+        "IS_EMPTY" => .isEmpty,
+        "IS_NOT_EMPTY" => .isNotEmpty,
+        _ => throw ArgumentError(
+          'Unknown EnterpriseCrmEventbusProtoConditionOperator value: $value',
+        ),
+      };
 }

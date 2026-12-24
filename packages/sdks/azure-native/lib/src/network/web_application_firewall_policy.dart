@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_for_containers_reference_definition_response.dart';
 import 'application_gateway_response.dart';
 import 'managed_rules_definition_response.dart';
@@ -1967,33 +1968,52 @@ import 'web_application_firewall_policy_args.dart';
 /// ```
 class WebApplicationFirewallPolicy extends pulumi.CustomResource {
   /// A collection of references to application gateway for containers.
-  late final pulumi.Output<List<ApplicationGatewayForContainersReferenceDefinitionResponse>> applicationGatewayForContainers;
+  late final pulumi.Output<
+    List<ApplicationGatewayForContainersReferenceDefinitionResponse>
+  >
+  applicationGatewayForContainers;
+
   /// A collection of references to application gateways.
-  late final pulumi.Output<List<ApplicationGatewayResponse>> applicationGateways;
+  late final pulumi.Output<List<ApplicationGatewayResponse>>
+  applicationGateways;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The custom rules inside the policy.
-  late final pulumi.Output<List<WebApplicationFirewallCustomRuleResponse>?> customRules;
+  late final pulumi.Output<List<WebApplicationFirewallCustomRuleResponse>?>
+  customRules;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// A collection of references to application gateway http listeners.
   late final pulumi.Output<List<SubResourceResponse>> httpListeners;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Describes the managedRules structure.
   late final pulumi.Output<ManagedRulesDefinitionResponse> managedRules;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// A collection of references to application gateway path rules.
   late final pulumi.Output<List<SubResourceResponse>> pathBasedRules;
+
   /// The PolicySettings for policy.
   late final pulumi.Output<PolicySettingsResponse?> policySettings;
+
   /// The provisioning state of the web application firewall policy resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource status of the policy.
   late final pulumi.Output<String> resourceState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -2006,25 +2026,83 @@ class WebApplicationFirewallPolicy extends pulumi.CustomResource {
     WebApplicationFirewallPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:WebApplicationFirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationGatewayForContainers = registerOutput<List<ApplicationGatewayForContainersReferenceDefinitionResponse>>('applicationGatewayForContainers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayForContainersReferenceDefinitionResponse>(guardedValue, (value) => ApplicationGatewayForContainersReferenceDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    applicationGateways = registerOutput<List<ApplicationGatewayResponse>>('applicationGateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayResponse>(guardedValue, (value) => ApplicationGatewayResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:network:WebApplicationFirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationGatewayForContainers =
+        registerOutput<
+          List<ApplicationGatewayForContainersReferenceDefinitionResponse>
+        >(
+          'applicationGatewayForContainers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayForContainersReferenceDefinitionResponse
+                  .fromMap,
+            ),
+          ),
+        );
+    applicationGateways = registerOutput<List<ApplicationGatewayResponse>>(
+      'applicationGateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customRules = registerOutput<List<WebApplicationFirewallCustomRuleResponse>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebApplicationFirewallCustomRuleResponse>(guardedValue, (value) => WebApplicationFirewallCustomRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    customRules =
+        registerOutput<List<WebApplicationFirewallCustomRuleResponse>?>(
+          'customRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebApplicationFirewallCustomRuleResponse.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
-    httpListeners = registerOutput<List<SubResourceResponse>>('httpListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    httpListeners = registerOutput<List<SubResourceResponse>>(
+      'httpListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managedRules = registerOutput<ManagedRulesDefinitionResponse>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRulesDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<ManagedRulesDefinitionResponse>(
+      'managedRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedRulesDefinitionResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    pathBasedRules = registerOutput<List<SubResourceResponse>>('pathBasedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    policySettings = registerOutput<PolicySettingsResponse?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pathBasedRules = registerOutput<List<SubResourceResponse>>(
+      'pathBasedRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    policySettings = registerOutput<PolicySettingsResponse?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicySettingsResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -2037,20 +2115,78 @@ class WebApplicationFirewallPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationGatewayForContainers = registerOutput<List<ApplicationGatewayForContainersReferenceDefinitionResponse>>('applicationGatewayForContainers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayForContainersReferenceDefinitionResponse>(guardedValue, (value) => ApplicationGatewayForContainersReferenceDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    applicationGateways = registerOutput<List<ApplicationGatewayResponse>>('applicationGateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayResponse>(guardedValue, (value) => ApplicationGatewayResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationGatewayForContainers =
+        registerOutput<
+          List<ApplicationGatewayForContainersReferenceDefinitionResponse>
+        >(
+          'applicationGatewayForContainers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayForContainersReferenceDefinitionResponse
+                  .fromMap,
+            ),
+          ),
+        );
+    applicationGateways = registerOutput<List<ApplicationGatewayResponse>>(
+      'applicationGateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customRules = registerOutput<List<WebApplicationFirewallCustomRuleResponse>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebApplicationFirewallCustomRuleResponse>(guardedValue, (value) => WebApplicationFirewallCustomRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    customRules =
+        registerOutput<List<WebApplicationFirewallCustomRuleResponse>?>(
+          'customRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebApplicationFirewallCustomRuleResponse.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
-    httpListeners = registerOutput<List<SubResourceResponse>>('httpListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    httpListeners = registerOutput<List<SubResourceResponse>>(
+      'httpListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managedRules = registerOutput<ManagedRulesDefinitionResponse>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRulesDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    pathBasedRules = registerOutput<List<SubResourceResponse>>('pathBasedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    policySettings = registerOutput<PolicySettingsResponse?>('policySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRules = registerOutput<ManagedRulesDefinitionResponse>(
+      'managedRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedRulesDefinitionResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    pathBasedRules = registerOutput<List<SubResourceResponse>>(
+      'pathBasedRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    policySettings = registerOutput<PolicySettingsResponse?>(
+      'policySettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicySettingsResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

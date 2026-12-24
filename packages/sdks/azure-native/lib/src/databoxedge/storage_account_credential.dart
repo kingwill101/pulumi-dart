@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'asymmetric_encrypted_secret_response.dart';
 import 'storage_account_credential_args.dart';
 import 'system_data_response.dart';
@@ -220,26 +221,37 @@ import 'system_data_response.dart';
 class StorageAccountCredential extends pulumi.CustomResource {
   /// Encrypted storage key.
   late final pulumi.Output<AsymmetricEncryptedSecretResponse?> accountKey;
+
   /// Type of storage accessed on the storage account.
   late final pulumi.Output<String> accountType;
+
   /// Alias for the storage account.
   late final pulumi.Output<String> alias;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Blob end point for private clouds.
   late final pulumi.Output<String?> blobDomainName;
+
   /// Connection string for the storage account. Use this string if username and account key are not specified.
   late final pulumi.Output<String?> connectionString;
+
   /// The object name.
   late final pulumi.Output<String> name;
+
   /// Signifies whether SSL needs to be enabled or not.
   late final pulumi.Output<String> sslStatus;
+
   /// Id of the storage account.
   late final pulumi.Output<String?> storageAccountId;
+
   /// Metadata pertaining to creation and last modification of StorageAccountCredential
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The hierarchical type of the object.
   late final pulumi.Output<String> type;
+
   /// Username for the storage account.
   late final pulumi.Output<String?> userName;
 
@@ -252,12 +264,18 @@ class StorageAccountCredential extends pulumi.CustomResource {
     StorageAccountCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:databoxedge:StorageAccountCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accountKey = registerOutput<AsymmetricEncryptedSecretResponse?>('accountKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AsymmetricEncryptedSecretResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:databoxedge:StorageAccountCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accountKey = registerOutput<AsymmetricEncryptedSecretResponse?>(
+      'accountKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AsymmetricEncryptedSecretResponse.fromMap,
+      ),
+    );
     accountType = registerOutput<String>('accountType');
     alias = registerOutput<String>('alias');
     azureApiVersion = registerOutput<String>('azureApiVersion');
@@ -266,7 +284,11 @@ class StorageAccountCredential extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     sslStatus = registerOutput<String>('sslStatus');
     storageAccountId = registerOutput<String?>('storageAccountId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     userName = registerOutput<String?>('userName');
   }
@@ -280,16 +302,26 @@ class StorageAccountCredential extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accountKey = registerOutput<AsymmetricEncryptedSecretResponse?>('accountKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AsymmetricEncryptedSecretResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accountKey = registerOutput<AsymmetricEncryptedSecretResponse?>(
+      'accountKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AsymmetricEncryptedSecretResponse.fromMap,
+      ),
+    );
     accountType = registerOutput<String>('accountType');
     alias = registerOutput<String>('alias');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     blobDomainName = registerOutput<String?>('blobDomainName');
     connectionString = registerOutput<String?>('connectionString');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sslStatus = registerOutput<String>('sslStatus');
     storageAccountId = registerOutput<String?>('storageAccountId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     userName = registerOutput<String?>('userName');
   }

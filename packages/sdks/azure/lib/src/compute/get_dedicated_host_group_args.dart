@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDedicatedHostGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_dedicated_host_group_get_dedicated_host_group_args_doc}
-class GetDedicatedHostGroupArgs {
+class const GetDedicatedHostGroupArgs({
   /// Specifies the name of the Dedicated Host Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Dedicated Host Group is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDedicatedHostGroupArgs].
-  /// [name] Specifies the name of the Dedicated Host Group.
-  /// [resourceGroupName] Specifies the name of the resource group the Dedicated Host Group is located in.
-  const GetDedicatedHostGroupArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetDedicatedHostGroupArgs {
     };
   }
 
-  factory GetDedicatedHostGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedHostGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

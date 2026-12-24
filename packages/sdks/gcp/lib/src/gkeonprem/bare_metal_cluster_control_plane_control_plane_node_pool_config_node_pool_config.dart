@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bare_metal_cluster_control_plane_control_plane_node_pool_config_node_pool_config_node_config.dart';
 import 'bare_metal_cluster_control_plane_control_plane_node_pool_config_node_pool_config_taint.dart';
 
-class BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig {
+class const BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig({
   /// The map of Kubernetes labels (key/value pairs) to be applied to
   /// each node. These will added in addition to any default label(s)
   /// that Kubernetes may apply to the node. In case of conflict in
@@ -15,43 +16,90 @@ class BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig {
   /// - http://kubernetes.io/v1.1/docs/user-guide/labels.html
   /// An object containing a list of "key": value pairs.
   /// For example: { "name": "wrench", "mass": "1.3kg", "count": "3" }.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The list of machine addresses in the Bare Metal Node Pool.
   /// Structure is documented below.
-  final pulumi.Input<List<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig>?>? nodeConfigs;
+  final pulumi.Input<
+    List<
+      BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig
+    >?
+  >?
+  nodeConfigs,
+
   /// Specifies the nodes operating system (default: LINUX).
-  final pulumi.Input<String?>? operatingSystem;
+  final pulumi.Input<String?>? operatingSystem,
+
   /// The initial taints assigned to nodes of this node pool.
   /// Structure is documented below.
-  final pulumi.Input<List<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint>?>? taints;
-
-  /// Creates a new [BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig].
-  /// [labels] The map of Kubernetes labels (key/value pairs) to be applied to
-  /// [nodeConfigs] The list of machine addresses in the Bare Metal Node Pool.
-  /// [operatingSystem] Specifies the nodes operating system (default: LINUX).
-  /// [taints] The initial taints assigned to nodes of this node pool.
-  const BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig({
-    this.labels,
-    this.nodeConfigs,
-    this.operatingSystem,
-    this.taints,
-  });
-
+  final pulumi.Input<
+    List<
+      BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint
+    >?
+  >?
+  taints,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'labels': ?labels,
-      'nodeConfigs': ?pulumi.Input.mapOptionalInputValue<List<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig>, List<Map<String, dynamic>>>(nodeConfigs, (value) => pulumi.Input.encodeList<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'nodeConfigs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig
+            >,
+            List<Map<String, dynamic>>
+          >(
+            nodeConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'operatingSystem': ?operatingSystem,
-      'taints': ?pulumi.Input.mapOptionalInputValue<List<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint>, List<Map<String, dynamic>>>(taints, (value) => pulumi.Input.encodeList<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'taints':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint
+            >,
+            List<Map<String, dynamic>>
+          >(
+            taints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfig(
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      nodeConfigs: (() { final guardedValue = map['nodeConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig>(guardedValue, (value) => BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      operatingSystem: (() { final guardedValue = map['operatingSystem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taints: (() { final guardedValue = map['taints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint>(guardedValue, (value) => BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      nodeConfigs: pulumi.decodeOptionalInput(
+        map['nodeConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigNodeConfig
+              .fromMap,
+        ),
+      ),
+      operatingSystem: pulumi.decodeOptionalInput(
+        map['operatingSystem'],
+        pulumi.decodeString,
+      ),
+      taints: pulumi.decodeOptionalInput(
+        map['taints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BareMetalClusterControlPlaneControlPlaneNodePoolConfigNodePoolConfigTaint
+              .fromMap,
+        ),
+      ),
     );
   }
 }

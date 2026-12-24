@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessApplicationPolicyExcludeOidc {
+class const ZeroTrustAccessApplicationPolicyExcludeOidc({
   /// The name of the OIDC claim.
-  final pulumi.Input<String> claimName;
+  required final pulumi.Input<String> claimName,
+
   /// The OIDC claim value to look for.
-  final pulumi.Input<String> claimValue;
+  required final pulumi.Input<String> claimValue,
+
   /// The ID of your OIDC identity provider.
-  final pulumi.Input<String> identityProviderId;
-
-  /// Creates a new [ZeroTrustAccessApplicationPolicyExcludeOidc].
-  /// [claimName] The name of the OIDC claim.
-  /// [claimValue] The OIDC claim value to look for.
-  /// [identityProviderId] The ID of your OIDC identity provider.
-  const ZeroTrustAccessApplicationPolicyExcludeOidc({
-    required this.claimName,
-    required this.claimValue,
-    required this.identityProviderId,
-  });
-
+  required final pulumi.Input<String> identityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'claimName': claimName,
@@ -28,11 +20,14 @@ class ZeroTrustAccessApplicationPolicyExcludeOidc {
     };
   }
 
-  factory ZeroTrustAccessApplicationPolicyExcludeOidc.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessApplicationPolicyExcludeOidc(
-      claimName: pulumi.Input.fromValue(map['claimName'] as String),
-      claimValue: pulumi.Input.fromValue(map['claimValue'] as String),
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      claimName: pulumi.decodeInput(map['claimName'], pulumi.decodeString),
+      claimValue: pulumi.decodeInput(map['claimValue'], pulumi.decodeString),
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

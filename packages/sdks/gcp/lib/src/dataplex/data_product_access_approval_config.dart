@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataProductAccessApprovalConfig {
+class const DataProductAccessApprovalConfig({
   /// Specifies the email addresses of users who are potential approvers.
-  final pulumi.Input<List<String>?>? approverEmails;
-
-  /// Creates a new [DataProductAccessApprovalConfig].
-  /// [approverEmails] Specifies the email addresses of users who are potential approvers.
-  const DataProductAccessApprovalConfig({
-    this.approverEmails,
-  });
-
+  final pulumi.Input<List<String>?>? approverEmails,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'approverEmails': ?approverEmails,
-    };
+    return <String, dynamic>{'approverEmails': ?approverEmails};
   }
 
-  factory DataProductAccessApprovalConfig.fromMap(Map<String, dynamic> map) {
-    return DataProductAccessApprovalConfig(
-      approverEmails: (() { final guardedValue = map['approverEmails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approverEmails: pulumi.decodeOptionalInput(
+        map['approverEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

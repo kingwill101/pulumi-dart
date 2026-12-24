@@ -2,56 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppAuthSettingsV2CustomOidcV2 {
+class const GetLinuxWebAppAuthSettingsV2CustomOidcV2({
   /// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-  final pulumi.Input<String> authorisationEndpoint;
+  required final pulumi.Input<String> authorisationEndpoint,
+
   /// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-  final pulumi.Input<String> certificationUri;
+  required final pulumi.Input<String> certificationUri,
+
   /// The Client Credential Method used.
-  final pulumi.Input<String> clientCredentialMethod;
+  required final pulumi.Input<String> clientCredentialMethod,
+
   /// The OAuth 2.0 client ID used by the app for authentication.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  final pulumi.Input<String> clientSecretSettingName;
+  required final pulumi.Input<String> clientSecretSettingName,
+
   /// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-  final pulumi.Input<String> issuerEndpoint;
+  required final pulumi.Input<String> issuerEndpoint,
+
   /// The name of this Linux Web App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the claim that contains the users name.
-  final pulumi.Input<String> nameClaimType;
+  required final pulumi.Input<String> nameClaimType,
+
   /// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-  final pulumi.Input<String> openidConfigurationEndpoint;
+  required final pulumi.Input<String> openidConfigurationEndpoint,
+
   /// The list of the scopes that are requested while authenticating.
-  final pulumi.Input<List<String>> scopes;
+  required final pulumi.Input<List<String>> scopes,
+
   /// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-  final pulumi.Input<String> tokenEndpoint;
-
-  /// Creates a new [GetLinuxWebAppAuthSettingsV2CustomOidcV2].
-  /// [authorisationEndpoint] The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-  /// [certificationUri] The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-  /// [clientCredentialMethod] The Client Credential Method used.
-  /// [clientId] The OAuth 2.0 client ID used by the app for authentication.
-  /// [clientSecretSettingName] The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  /// [issuerEndpoint] The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-  /// [name] The name of this Linux Web App.
-  /// [nameClaimType] The name of the claim that contains the users name.
-  /// [openidConfigurationEndpoint] The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-  /// [scopes] The list of the scopes that are requested while authenticating.
-  /// [tokenEndpoint] The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-  const GetLinuxWebAppAuthSettingsV2CustomOidcV2({
-    required this.authorisationEndpoint,
-    required this.certificationUri,
-    required this.clientCredentialMethod,
-    required this.clientId,
-    required this.clientSecretSettingName,
-    required this.issuerEndpoint,
-    required this.name,
-    required this.nameClaimType,
-    required this.openidConfigurationEndpoint,
-    required this.scopes,
-    required this.tokenEndpoint,
-  });
-
+  required final pulumi.Input<String> tokenEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorisationEndpoint': authorisationEndpoint,
@@ -68,19 +52,46 @@ class GetLinuxWebAppAuthSettingsV2CustomOidcV2 {
     };
   }
 
-  factory GetLinuxWebAppAuthSettingsV2CustomOidcV2.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppAuthSettingsV2CustomOidcV2(
-      authorisationEndpoint: pulumi.Input.fromValue(map['authorisationEndpoint'] as String),
-      certificationUri: pulumi.Input.fromValue(map['certificationUri'] as String),
-      clientCredentialMethod: pulumi.Input.fromValue(map['clientCredentialMethod'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecretSettingName: pulumi.Input.fromValue(map['clientSecretSettingName'] as String),
-      issuerEndpoint: pulumi.Input.fromValue(map['issuerEndpoint'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nameClaimType: pulumi.Input.fromValue(map['nameClaimType'] as String),
-      openidConfigurationEndpoint: pulumi.Input.fromValue(map['openidConfigurationEndpoint'] as String),
-      scopes: pulumi.Input.fromValue((map['scopes'] as List).cast<String>()),
-      tokenEndpoint: pulumi.Input.fromValue(map['tokenEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorisationEndpoint: pulumi.decodeInput(
+        map['authorisationEndpoint'],
+        pulumi.decodeString,
+      ),
+      certificationUri: pulumi.decodeInput(
+        map['certificationUri'],
+        pulumi.decodeString,
+      ),
+      clientCredentialMethod: pulumi.decodeInput(
+        map['clientCredentialMethod'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecretSettingName: pulumi.decodeInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      issuerEndpoint: pulumi.decodeInput(
+        map['issuerEndpoint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nameClaimType: pulumi.decodeInput(
+        map['nameClaimType'],
+        pulumi.decodeString,
+      ),
+      openidConfigurationEndpoint: pulumi.decodeInput(
+        map['openidConfigurationEndpoint'],
+        pulumi.decodeString,
+      ),
+      scopes: pulumi.decodeInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tokenEndpoint: pulumi.decodeInput(
+        map['tokenEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

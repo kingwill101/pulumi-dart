@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebFunctionCode {
+class const WebFunctionCode({
   /// Runnable application files, including dependencies. FileArchive accepts a directory or an
   /// existing archive.
-  final pulumi.Input<dynamic> archive;
-
-  /// Creates a new [WebFunctionCode].
-  /// [archive] Runnable application files, including dependencies. FileArchive accepts a directory or an
-  const WebFunctionCode({
-    required this.archive,
-  });
-
+  required final pulumi.Input<dynamic> archive,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'archive': archive,
-    };
+    return <String, dynamic>{'archive': archive};
   }
 
-  factory WebFunctionCode.fromMap(Map<String, dynamic> map) {
-    return WebFunctionCode(
-      archive: pulumi.Input.fromValue(map['archive']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(archive: pulumi.decodeInput(map['archive'], (value) => value));
   }
 }

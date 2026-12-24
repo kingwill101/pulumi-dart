@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Type of the JMS Source. i.e. Queue or Topic
-enum JMSType implements pulumi.PulumiEnum<String> {
+enum JMSType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   queue("QUEUE"),
   topic("TOPIC");
 
-  const JMSType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JMSType fromValue(String value) {
-    for (final item in JMSType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JMSType value: $value');
-  }
+  static JMSType fromValue(String value) => switch (value) {
+    "TYPE_UNSPECIFIED" => .typeUnspecified,
+    "QUEUE" => .queue,
+    "TOPIC" => .topic,
+    _ => throw ArgumentError('Unknown JMSType value: $value'),
+  };
 }

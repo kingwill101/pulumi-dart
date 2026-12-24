@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SAS datastore credentials configuration.
-class SasDatastoreCredentialsResponse {
+class const SasDatastoreCredentialsResponse({
   /// Enum to determine the datastore credentials type.
   /// Expected value is 'Sas'.
-  final pulumi.Input<String> credentialsType;
-
-  /// Creates a new [SasDatastoreCredentialsResponse].
-  /// [credentialsType] Enum to determine the datastore credentials type.
-  const SasDatastoreCredentialsResponse({
-    required this.credentialsType,
-  });
-
+  required final pulumi.Input<String> credentialsType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentialsType': credentialsType,
-    };
+    return <String, dynamic>{'credentialsType': credentialsType};
   }
 
-  factory SasDatastoreCredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return SasDatastoreCredentialsResponse(
-      credentialsType: pulumi.Input.fromValue(map['credentialsType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsType: pulumi.decodeInput(
+        map['credentialsType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConditionalAccessPolicyGrantControls {
+class const ConditionalAccessPolicyGrantControls({
   /// ID of an Authentication Strength Policy to use in this policy. When using a hard-coded ID, the UUID value should be prefixed with: `/policies/authenticationStrengthPolicies/`.
-  final pulumi.Input<String?>? authenticationStrengthPolicyId;
+  final pulumi.Input<String?>? authenticationStrengthPolicyId,
+
   /// List of built-in controls required by the policy. Possible values are: `block`, `mfa`, `approvedApplication`, `compliantApplication`, `compliantDevice`, `domainJoinedDevice`, `passwordChange` or `unknownFutureValue`.
-  final pulumi.Input<List<String>?>? builtInControls;
+  final pulumi.Input<List<String>?>? builtInControls,
+
   /// List of custom controls IDs required by the policy.
-  final pulumi.Input<List<String>?>? customAuthenticationFactors;
+  final pulumi.Input<List<String>?>? customAuthenticationFactors,
+
   /// Defines the relationship of the grant controls. Possible values are: `AND`, `OR`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// List of terms of use IDs required by the policy.
   ///
   /// &gt; At least one of `authenticationStrengthPolicyId`, `builtInControls` or `termsOfUse` must be specified.
-  final pulumi.Input<List<String>?>? termsOfUses;
-
-  /// Creates a new [ConditionalAccessPolicyGrantControls].
-  /// [authenticationStrengthPolicyId] ID of an Authentication Strength Policy to use in this policy. When using a hard-coded ID, the UUID value should be prefixed with: `/policies/authenticationStrengthPolicies/`.
-  /// [builtInControls] List of built-in controls required by the policy. Possible values are: `block`, `mfa`, `approvedApplication`, `compliantApplication`, `compliantDevice`, `domainJoinedDevice`, `passwordChange` or `unknownFutureValue`.
-  /// [customAuthenticationFactors] List of custom controls IDs required by the policy.
-  /// [operator] Defines the relationship of the grant controls. Possible values are: `AND`, `OR`.
-  /// [termsOfUses] List of terms of use IDs required by the policy.
-  const ConditionalAccessPolicyGrantControls({
-    this.authenticationStrengthPolicyId,
-    this.builtInControls,
-    this.customAuthenticationFactors,
-    required this.operator,
-    this.termsOfUses,
-  });
-
+  final pulumi.Input<List<String>?>? termsOfUses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationStrengthPolicyId': ?authenticationStrengthPolicyId,
@@ -40,13 +30,25 @@ class ConditionalAccessPolicyGrantControls {
     };
   }
 
-  factory ConditionalAccessPolicyGrantControls.fromMap(Map<String, dynamic> map) {
-    return ConditionalAccessPolicyGrantControls(
-      authenticationStrengthPolicyId: (() { final guardedValue = map['authenticationStrengthPolicyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      builtInControls: (() { final guardedValue = map['builtInControls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      customAuthenticationFactors: (() { final guardedValue = map['customAuthenticationFactors']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      termsOfUses: (() { final guardedValue = map['termsOfUses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationStrengthPolicyId: pulumi.decodeOptionalInput(
+        map['authenticationStrengthPolicyId'],
+        pulumi.decodeString,
+      ),
+      builtInControls: pulumi.decodeOptionalInput(
+        map['builtInControls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      customAuthenticationFactors: pulumi.decodeOptionalInput(
+        map['customAuthenticationFactors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      termsOfUses: pulumi.decodeOptionalInput(
+        map['termsOfUses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A resource that reports the errors encountered while processing an import job.
-class ImportErrorResponseMigrationcenterV1alpha1 {
+class const ImportErrorResponseMigrationcenterV1alpha1({
   /// The error information.
-  final pulumi.Input<String> errorDetails;
+  required final pulumi.Input<String> errorDetails,
+
   /// The severity of the error.
-  final pulumi.Input<String> severity;
-
-  /// Creates a new [ImportErrorResponseMigrationcenterV1alpha1].
-  /// [errorDetails] The error information.
-  /// [severity] The severity of the error.
-  const ImportErrorResponseMigrationcenterV1alpha1({
-    required this.errorDetails,
-    required this.severity,
-  });
-
+  required final pulumi.Input<String> severity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorDetails': errorDetails,
@@ -24,10 +17,13 @@ class ImportErrorResponseMigrationcenterV1alpha1 {
     };
   }
 
-  factory ImportErrorResponseMigrationcenterV1alpha1.fromMap(Map<String, dynamic> map) {
-    return ImportErrorResponseMigrationcenterV1alpha1(
-      errorDetails: pulumi.Input.fromValue(map['errorDetails'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorDetails: pulumi.decodeInput(
+        map['errorDetails'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
     );
   }
 }

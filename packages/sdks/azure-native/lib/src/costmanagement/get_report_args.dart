@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReport.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_report_args_doc}
-class GetReportArgs {
+class const GetReportArgs({
   /// Report Name.
-  final pulumi.Input<String> reportName;
-
-  /// Creates a new [GetReportArgs].
-  /// [reportName] Report Name.
-  const GetReportArgs({
-    required this.reportName,
-  });
-
+  required final pulumi.Input<String> reportName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'reportName': reportName,
-    };
+    return <String, dynamic>{'reportName': reportName};
   }
 
-  factory GetReportArgs.fromMap(Map<String, dynamic> map) {
-    return GetReportArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
     );
   }
 }

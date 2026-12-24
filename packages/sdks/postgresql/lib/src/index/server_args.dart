@@ -6,46 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Server.
 /// {@endtemplate}
 /// {@macro pulumi_index_server_server_args_doc}
-class ServerArgs {
+class const ServerArgs({
   /// When true, will drop objects that depend on the server (such as user mappings), and in turn all objects that depend on those objects . (Default: false)
-  final pulumi.Input<bool?>? dropCascade;
+  final pulumi.Input<bool?>? dropCascade,
+
   /// The name of the foreign-data wrapper that manages the server.
   /// Changing this value
   /// will force the creation of a new resource as this value can only be set
   /// when the foreign server is created.
-  final pulumi.Input<String> fdwName;
+  required final pulumi.Input<String> fdwName,
+
   /// This clause specifies the options for the server. The options typically define the connection details of the server, but the actual names and values are dependent on the server's foreign-data wrapper.
-  final pulumi.Input<Map<String, String>?>? options;
+  final pulumi.Input<Map<String, String>?>? options,
+
   /// The name of the foreign server to be created.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// By default, the user who defines the server becomes its owner. Set this value to configure the new owner of the foreign server.
-  final pulumi.Input<String?>? serverOwner;
+  final pulumi.Input<String?>? serverOwner,
+
   /// Optional server type, potentially useful to foreign-data wrappers.
   /// Changing this value
   /// will force the creation of a new resource as this value can only be set
   /// when the foreign server is created.
-  final pulumi.Input<String?>? serverType;
+  final pulumi.Input<String?>? serverType,
+
   /// Optional server version, potentially useful to foreign-data wrappers.
-  final pulumi.Input<String?>? serverVersion;
-
-  /// Creates a new [ServerArgs].
-  /// [dropCascade] When true, will drop objects that depend on the server (such as user mappings), and in turn all objects that depend on those objects . (Default: false)
-  /// [fdwName] The name of the foreign-data wrapper that manages the server.
-  /// [options] This clause specifies the options for the server. The options typically define the connection details of the server, but the actual names and values are dependent on the server's foreign-data wrapper.
-  /// [serverName] The name of the foreign server to be created.
-  /// [serverOwner] By default, the user who defines the server becomes its owner. Set this value to configure the new owner of the foreign server.
-  /// [serverType] Optional server type, potentially useful to foreign-data wrappers.
-  /// [serverVersion] Optional server version, potentially useful to foreign-data wrappers.
-  const ServerArgs({
-    this.dropCascade,
-    required this.fdwName,
-    this.options,
-    required this.serverName,
-    this.serverOwner,
-    this.serverType,
-    this.serverVersion,
-  });
-
+  final pulumi.Input<String?>? serverVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dropCascade': ?dropCascade,
@@ -58,15 +46,30 @@ class ServerArgs {
     };
   }
 
-  factory ServerArgs.fromMap(Map<String, dynamic> map) {
-    return ServerArgs(
-      dropCascade: (() { final guardedValue = map['dropCascade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      fdwName: pulumi.Input.fromValue(map['fdwName'] as String),
-      options: (() { final guardedValue = map['options']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      serverOwner: (() { final guardedValue = map['serverOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverType: (() { final guardedValue = map['serverType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverVersion: (() { final guardedValue = map['serverVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dropCascade: pulumi.decodeOptionalInput(
+        map['dropCascade'],
+        pulumi.decodeBool,
+      ),
+      fdwName: pulumi.decodeInput(map['fdwName'], pulumi.decodeString),
+      options: pulumi.decodeOptionalInput(
+        map['options'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      serverOwner: pulumi.decodeOptionalInput(
+        map['serverOwner'],
+        pulumi.decodeString,
+      ),
+      serverType: pulumi.decodeOptionalInput(
+        map['serverType'],
+        pulumi.decodeString,
+      ),
+      serverVersion: pulumi.decodeOptionalInput(
+        map['serverVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

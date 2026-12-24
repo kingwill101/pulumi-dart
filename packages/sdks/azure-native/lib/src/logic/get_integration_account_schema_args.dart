@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntegrationAccountSchema.
 /// {@endtemplate}
 /// {@macro pulumi_logic_get_integration_account_schema_args_doc}
-class GetIntegrationAccountSchemaArgs {
+class const GetIntegrationAccountSchemaArgs({
   /// The integration account name.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The integration account schema name.
-  final pulumi.Input<String> schemaName;
-
-  /// Creates a new [GetIntegrationAccountSchemaArgs].
-  /// [integrationAccountName] The integration account name.
-  /// [resourceGroupName] The resource group name.
-  /// [schemaName] The integration account schema name.
-  const GetIntegrationAccountSchemaArgs({
-    required this.integrationAccountName,
-    required this.resourceGroupName,
-    required this.schemaName,
-  });
-
+  required final pulumi.Input<String> schemaName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationAccountName': integrationAccountName,
@@ -32,11 +24,17 @@ class GetIntegrationAccountSchemaArgs {
     };
   }
 
-  factory GetIntegrationAccountSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationAccountSchemaArgs(
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
     );
   }
 }

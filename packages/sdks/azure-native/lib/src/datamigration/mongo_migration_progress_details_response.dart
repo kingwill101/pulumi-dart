@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Detailed status of collection migration.
-class MongoMigrationProgressDetailsResponse {
+class const MongoMigrationProgressDetailsResponse({
   /// Migration duration
-  final pulumi.Input<int> durationInSeconds;
+  required final pulumi.Input<int> durationInSeconds,
+
   /// Migration Error
-  final pulumi.Input<String> migrationError;
+  required final pulumi.Input<String> migrationError,
+
   /// Migration Status
-  final pulumi.Input<String> migrationStatus;
+  required final pulumi.Input<String> migrationStatus,
+
   /// Processed Document Count
-  final pulumi.Input<double> processedDocumentCount;
+  required final pulumi.Input<double> processedDocumentCount,
+
   /// Source Document Count
-  final pulumi.Input<double> sourceDocumentCount;
-
-  /// Creates a new [MongoMigrationProgressDetailsResponse].
-  /// [durationInSeconds] Migration duration
-  /// [migrationError] Migration Error
-  /// [migrationStatus] Migration Status
-  /// [processedDocumentCount] Processed Document Count
-  /// [sourceDocumentCount] Source Document Count
-  const MongoMigrationProgressDetailsResponse({
-    required this.durationInSeconds,
-    required this.migrationError,
-    required this.migrationStatus,
-    required this.processedDocumentCount,
-    required this.sourceDocumentCount,
-  });
-
+  required final pulumi.Input<double> sourceDocumentCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'durationInSeconds': durationInSeconds,
@@ -39,13 +29,28 @@ class MongoMigrationProgressDetailsResponse {
     };
   }
 
-  factory MongoMigrationProgressDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return MongoMigrationProgressDetailsResponse(
-      durationInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['durationInSeconds'])),
-      migrationError: pulumi.Input.fromValue(map['migrationError'] as String),
-      migrationStatus: pulumi.Input.fromValue(map['migrationStatus'] as String),
-      processedDocumentCount: pulumi.Input.fromValue((map['processedDocumentCount'] as num).toDouble()),
-      sourceDocumentCount: pulumi.Input.fromValue((map['sourceDocumentCount'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      durationInSeconds: pulumi.decodeInput(
+        map['durationInSeconds'],
+        pulumi.decodeInt,
+      ),
+      migrationError: pulumi.decodeInput(
+        map['migrationError'],
+        pulumi.decodeString,
+      ),
+      migrationStatus: pulumi.decodeInput(
+        map['migrationStatus'],
+        pulumi.decodeString,
+      ),
+      processedDocumentCount: pulumi.decodeInput(
+        map['processedDocumentCount'],
+        pulumi.decodeNumber,
+      ),
+      sourceDocumentCount: pulumi.decodeInput(
+        map['sourceDocumentCount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

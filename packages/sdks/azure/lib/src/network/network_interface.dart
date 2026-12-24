@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_interface_args.dart';
 import 'network_interface_ip_configuration.dart';
 import 'network_interface_state.dart';
@@ -348,44 +349,62 @@ class NetworkInterface extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** To use Accelerated Networking in an Availability Set, the Availability Set must be deployed onto an Accelerated Networking enabled cluster.
   late final pulumi.Output<bool?> acceleratedNetworkingEnabled;
+
   /// If the Virtual Machine using this Network Interface is part of an Availability Set, then this list will have the union of all DNS servers from all Network Interfaces that are part of the Availability Set.
   late final pulumi.Output<List<String>> appliedDnsServers;
+
   /// Specifies the auxiliary mode used to enable network high-performance feature on Network Virtual Appliances (NVAs). This feature offers competitive performance in Connections Per Second (CPS) optimization, along with improvements to handling large amounts of simultaneous connections. Possible values are `AcceleratedConnections`, `Floating`, `MaxConnections` and `None`.
   ///
   /// &gt; **Note:** `auxiliaryMode` is in **Preview** and requires that the preview is enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
   late final pulumi.Output<String?> auxiliaryMode;
+
   /// Specifies the SKU used for the network high-performance feature on Network Virtual Appliances (NVAs). Possible values are `A8`, `A4`, `A1`, `A2` and `None`.
   ///
   /// &gt; **Note:** `auxiliarySku` is in **Preview** and requires that the preview is enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
   late final pulumi.Output<String?> auxiliarySku;
+
   /// A list of IP Addresses defining the DNS Servers which should be used for this Network Interface.
   ///
   /// &gt; **Note:** Configuring DNS Servers on the Network Interface will override the DNS Servers defined on the Virtual Network.
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// Specifies the Edge Zone within the Azure Region where this Network Interface should exist. Changing this forces a new Network Interface to be created.
   late final pulumi.Output<String?> edgeZone;
+
   /// The (relative) DNS Name used for internal communications between Virtual Machines in the same Virtual Network.
   late final pulumi.Output<String?> internalDnsNameLabel;
+
   /// Even if `internalDnsNameLabel` is not specified, a DNS entry is created for the primary NIC of the VM. This DNS name can be constructed by concatenating the VM name with the value of `internalDomainNameSuffix`.
   late final pulumi.Output<String> internalDomainNameSuffix;
+
   /// One or more `ipConfiguration` blocks as defined below.
-  late final pulumi.Output<List<NetworkInterfaceIpConfiguration>> ipConfigurations;
+  late final pulumi.Output<List<NetworkInterfaceIpConfiguration>>
+  ipConfigurations;
+
   /// Should IP Forwarding be enabled? Defaults to `false`.
   late final pulumi.Output<bool?> ipForwardingEnabled;
+
   /// The location where the Network Interface should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The Media Access Control (MAC) Address of the Network Interface.
   late final pulumi.Output<String> macAddress;
+
   /// The name of the Network Interface. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The first private IP address of the network interface.
   late final pulumi.Output<String> privateIpAddress;
+
   /// The private IP addresses of the network interface.
   late final pulumi.Output<List<String>> privateIpAddresses;
+
   /// The name of the Resource Group in which to create the Network Interface. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The ID of the Virtual Machine which this Network Interface is connected to.
   late final pulumi.Output<String> virtualMachineId;
 
@@ -398,28 +417,65 @@ class NetworkInterface extends pulumi.CustomResource {
     NetworkInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkInterface:NetworkInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    acceleratedNetworkingEnabled = registerOutput<bool?>('acceleratedNetworkingEnabled');
-    appliedDnsServers = registerOutput<List<String>>('appliedDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkInterface:NetworkInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    acceleratedNetworkingEnabled = registerOutput<bool?>(
+      'acceleratedNetworkingEnabled',
+    );
+    appliedDnsServers = registerOutput<List<String>>(
+      'appliedDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auxiliaryMode = registerOutput<String?>('auxiliaryMode');
     auxiliarySku = registerOutput<String?>('auxiliarySku');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     internalDnsNameLabel = registerOutput<String?>('internalDnsNameLabel');
-    internalDomainNameSuffix = registerOutput<String>('internalDomainNameSuffix');
-    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceIpConfiguration>(guardedValue, (value) => NetworkInterfaceIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    internalDomainNameSuffix = registerOutput<String>(
+      'internalDomainNameSuffix',
+    );
+    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInterfaceIpConfiguration.fromMap,
+        ),
+      ),
+    );
     ipForwardingEnabled = registerOutput<bool?>('ipForwardingEnabled');
     location = registerOutput<String>('location');
     macAddress = registerOutput<String>('macAddress');
     this.name = registerOutput<String>('name');
     privateIpAddress = registerOutput<String>('privateIpAddress');
-    privateIpAddresses = registerOutput<List<String>>('privateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateIpAddresses = registerOutput<List<String>>(
+      'privateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -442,28 +498,65 @@ class NetworkInterface extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkInterface:NetworkInterface',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acceleratedNetworkingEnabled = registerOutput<bool?>('acceleratedNetworkingEnabled');
-    appliedDnsServers = registerOutput<List<String>>('appliedDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkInterface:NetworkInterface',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acceleratedNetworkingEnabled = registerOutput<bool?>(
+      'acceleratedNetworkingEnabled',
+    );
+    appliedDnsServers = registerOutput<List<String>>(
+      'appliedDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auxiliaryMode = registerOutput<String?>('auxiliaryMode');
     auxiliarySku = registerOutput<String?>('auxiliarySku');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     internalDnsNameLabel = registerOutput<String?>('internalDnsNameLabel');
-    internalDomainNameSuffix = registerOutput<String>('internalDomainNameSuffix');
-    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceIpConfiguration>(guardedValue, (value) => NetworkInterfaceIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    internalDomainNameSuffix = registerOutput<String>(
+      'internalDomainNameSuffix',
+    );
+    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInterfaceIpConfiguration.fromMap,
+        ),
+      ),
+    );
     ipForwardingEnabled = registerOutput<bool?>('ipForwardingEnabled');
     location = registerOutput<String>('location');
     macAddress = registerOutput<String>('macAddress');
     this.name = registerOutput<String>('name');
     privateIpAddress = registerOutput<String>('privateIpAddress');
-    privateIpAddresses = registerOutput<List<String>>('privateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateIpAddresses = registerOutput<List<String>>(
+      'privateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -476,23 +569,60 @@ class NetworkInterface extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acceleratedNetworkingEnabled = registerOutput<bool?>('acceleratedNetworkingEnabled');
-    appliedDnsServers = registerOutput<List<String>>('appliedDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    acceleratedNetworkingEnabled = registerOutput<bool?>(
+      'acceleratedNetworkingEnabled',
+    );
+    appliedDnsServers = registerOutput<List<String>>(
+      'appliedDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auxiliaryMode = registerOutput<String?>('auxiliaryMode');
     auxiliarySku = registerOutput<String?>('auxiliarySku');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     internalDnsNameLabel = registerOutput<String?>('internalDnsNameLabel');
-    internalDomainNameSuffix = registerOutput<String>('internalDomainNameSuffix');
-    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceIpConfiguration>(guardedValue, (value) => NetworkInterfaceIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    internalDomainNameSuffix = registerOutput<String>(
+      'internalDomainNameSuffix',
+    );
+    ipConfigurations = registerOutput<List<NetworkInterfaceIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInterfaceIpConfiguration.fromMap,
+        ),
+      ),
+    );
     ipForwardingEnabled = registerOutput<bool?>('ipForwardingEnabled');
     location = registerOutput<String>('location');
     macAddress = registerOutput<String>('macAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateIpAddress = registerOutput<String>('privateIpAddress');
-    privateIpAddresses = registerOutput<List<String>>('privateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateIpAddresses = registerOutput<List<String>>(
+      'privateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 }

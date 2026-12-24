@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessRuleConfiguration {
+class const AccessRuleConfiguration({
   /// For `target: ip`: The configuration target. You must set the target to `ip` when specifying an IP address in the rule.
-  final pulumi.Input<String?>? target;
+  final pulumi.Input<String?>? target,
+
   /// For `target: ip`: The IP address to match. This address will be compared to the IP address of incoming requests.
   ///
   /// For `target: ip6`: The IPv6 address to match.
@@ -14,27 +15,16 @@ class AccessRuleConfiguration {
   /// For `target: asn`: The AS number to match.
   ///
   /// For `target: country`: The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to [IP Access rules: Parameters](https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country).
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [AccessRuleConfiguration].
-  /// [target] For `target: ip`: The configuration target. You must set the target to `ip` when specifying an IP address in the rule.
-  /// [value] For `target: ip`: The IP address to match. This address will be compared to the IP address of incoming requests.
-  const AccessRuleConfiguration({
-    this.target,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'target': ?target,
-      'value': ?value,
-    };
+    return <String, dynamic>{'target': ?target, 'value': ?value};
   }
 
-  factory AccessRuleConfiguration.fromMap(Map<String, dynamic> map) {
-    return AccessRuleConfiguration(
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

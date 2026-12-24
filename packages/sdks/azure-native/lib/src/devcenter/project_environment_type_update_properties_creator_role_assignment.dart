@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The role definition assigned to the environment creator on backing resources.
-class ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment {
+class const ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment({
   /// A map of roles to assign to the environment creator.
-  final pulumi.Input<List<String>?>? roles;
-
-  /// Creates a new [ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment].
-  /// [roles] A map of roles to assign to the environment creator.
-  const ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment({
-    this.roles,
-  });
-
+  final pulumi.Input<List<String>?>? roles,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'roles': ?roles,
-    };
+    return <String, dynamic>{'roles': ?roles};
   }
 
-  factory ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment.fromMap(Map<String, dynamic> map) {
-    return ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment(
-      roles: (() { final guardedValue = map['roles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roles: pulumi.decodeOptionalInput(
+        map['roles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

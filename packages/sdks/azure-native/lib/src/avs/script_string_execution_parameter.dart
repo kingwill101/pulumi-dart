@@ -3,38 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// a plain text value execution parameter
-class ScriptStringExecutionParameter {
+class const ScriptStringExecutionParameter({
   /// The parameter name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// script execution parameter type
   /// Expected value is 'Value'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The value for the passed parameter
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ScriptStringExecutionParameter].
-  /// [name] The parameter name
-  /// [type] script execution parameter type
-  /// [value] The value for the passed parameter
-  const ScriptStringExecutionParameter({
-    required this.name,
-    required this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'type': type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': name, 'type': type, 'value': ?value};
   }
 
-  factory ScriptStringExecutionParameter.fromMap(Map<String, dynamic> map) {
-    return ScriptStringExecutionParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

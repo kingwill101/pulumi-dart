@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkInterface.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_network_interface_args_doc}
-class GetNetworkInterfaceArgs {
+class const GetNetworkInterfaceArgs({
   /// Name of the network interface
-  final pulumi.Input<String> networkInterfaceName;
+  required final pulumi.Input<String> networkInterfaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkInterfaceArgs].
-  /// [networkInterfaceName] Name of the network interface
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkInterfaceArgs({
-    required this.networkInterfaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkInterfaceName': networkInterfaceName,
@@ -27,10 +20,16 @@ class GetNetworkInterfaceArgs {
     };
   }
 
-  factory GetNetworkInterfaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInterfaceArgs(
-      networkInterfaceName: pulumi.Input.fromValue(map['networkInterfaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkInterfaceName: pulumi.decodeInput(
+        map['networkInterfaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

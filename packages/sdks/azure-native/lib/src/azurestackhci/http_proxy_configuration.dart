@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HTTP Proxy configuration for the VM.
-class HttpProxyConfiguration {
+class const HttpProxyConfiguration({
   /// The HTTP proxy server endpoint to use.
-  final pulumi.Input<String?>? httpProxy;
+  final pulumi.Input<String?>? httpProxy,
+
   /// The HTTPS proxy server endpoint to use.
-  final pulumi.Input<String?>? httpsProxy;
+  final pulumi.Input<String?>? httpsProxy,
+
   /// The endpoints that should not go through proxy.
-  final pulumi.Input<List<String>?>? noProxy;
+  final pulumi.Input<List<String>?>? noProxy,
+
   /// Alternative CA cert to use for connecting to proxy servers.
-  final pulumi.Input<String?>? trustedCa;
-
-  /// Creates a new [HttpProxyConfiguration].
-  /// [httpProxy] The HTTP proxy server endpoint to use.
-  /// [httpsProxy] The HTTPS proxy server endpoint to use.
-  /// [noProxy] The endpoints that should not go through proxy.
-  /// [trustedCa] Alternative CA cert to use for connecting to proxy servers.
-  const HttpProxyConfiguration({
-    this.httpProxy,
-    this.httpsProxy,
-    this.noProxy,
-    this.trustedCa,
-  });
-
+  final pulumi.Input<String?>? trustedCa,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpProxy': ?httpProxy,
@@ -34,12 +25,24 @@ class HttpProxyConfiguration {
     };
   }
 
-  factory HttpProxyConfiguration.fromMap(Map<String, dynamic> map) {
-    return HttpProxyConfiguration(
-      httpProxy: (() { final guardedValue = map['httpProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpsProxy: (() { final guardedValue = map['httpsProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      noProxy: (() { final guardedValue = map['noProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      trustedCa: (() { final guardedValue = map['trustedCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpProxy: pulumi.decodeOptionalInput(
+        map['httpProxy'],
+        pulumi.decodeString,
+      ),
+      httpsProxy: pulumi.decodeOptionalInput(
+        map['httpsProxy'],
+        pulumi.decodeString,
+      ),
+      noProxy: pulumi.decodeOptionalInput(
+        map['noProxy'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      trustedCa: pulumi.decodeOptionalInput(
+        map['trustedCa'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

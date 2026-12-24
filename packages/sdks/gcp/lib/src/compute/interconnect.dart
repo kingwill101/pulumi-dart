@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'interconnect_application_aware_interconnect.dart';
 import 'interconnect_args.dart';
 import 'interconnect_circuit_info.dart';
@@ -203,29 +204,37 @@ import 'interconnect_state.dart';
 class Interconnect extends pulumi.CustomResource {
   /// Enable or disable the Application Aware Interconnect(AAI) feature on this interconnect.
   late final pulumi.Output<bool?> aaiEnabled;
+
   /// Administrative status of the interconnect. When this is set to true, the Interconnect is
   /// functional and can carry traffic. When set to false, no packets can be carried over the
   /// interconnect and no BGP routes are exchanged over it. By default, the status is set to true.
   late final pulumi.Output<bool?> adminEnabled;
+
   /// Configuration that enables Media Access Control security (MACsec) on the Cloud
   /// Interconnect connection between Google and your on-premises router.
   /// Structure is documented below.
-  late final pulumi.Output<InterconnectApplicationAwareInterconnect?> applicationAwareInterconnect;
+  late final pulumi.Output<InterconnectApplicationAwareInterconnect?>
+  applicationAwareInterconnect;
+
   /// [Output Only] List of features that are available on this Interconnect connection based on the provisioned hardware and configuration.
   /// Possible values include:
   /// - 'IF_MACSEC': Indicates the Interconnect connection is provisioned on MACsec capable hardware ports. If this feature is not present, the connection does not support MACsec, and any attempt to enable it will fail.
   /// - 'IF_L2_FORWARDING': Indicates the Interconnect connection can be used for Layer 2 (L2) traffic forwarding. If not present, the connection cannot be used with L2 forwarding attachments.
   /// - 'IF_CROSS_SITE_NETWORK': Indicates the Interconnect connection is provisioned for Cross-Site Networking.
   late final pulumi.Output<List<String>> availableFeatures;
+
   /// A list of CircuitInfo objects, that describe the individual circuits in this LAG.
   /// Structure is documented below.
   late final pulumi.Output<List<InterconnectCircuitInfo>> circuitInfos;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Customer name, to put in the Letter of Authorization as the party authorized to request a
   /// crossconnect. This field is required for Dedicated and Partner Interconnect, should not be specified
   /// for cross-cloud interconnect.
   late final pulumi.Output<String?> customerName;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -233,45 +242,57 @@ class Interconnect extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// URL of the InterconnectLocation object that represents where this connection is to be provisioned.
   /// Specifies the location inside Google's Networks.
   late final pulumi.Output<String> effectiveLocation;
+
   /// A list of outages expected for this Interconnect.
   /// Structure is documented below.
   late final pulumi.Output<List<InterconnectExpectedOutage>> expectedOutages;
+
   /// IP address configured on the Google side of the Interconnect link.
   /// This can be used only for ping tests.
   late final pulumi.Output<String> googleIpAddress;
+
   /// Google reference ID to be used when raising support tickets with Google or otherwise to debug
   /// backend connectivity issues.
   late final pulumi.Output<String> googleReferenceId;
+
   /// A list of the URLs of all InterconnectAttachments configured to use this Interconnect.
   late final pulumi.Output<List<String>> interconnectAttachments;
+
   /// URLs of InterconnectGroups that include this Interconnect.
   /// Order is arbitrary and items are unique.
   late final pulumi.Output<List<String>> interconnectGroups;
+
   /// Type of interconnect. Note that a value IT_PRIVATE has been deprecated in favor of DEDICATED.
   /// Can take one of the following values:
   /// - PARTNER: A partner-managed interconnection shared between customers though a partner.
   /// - DEDICATED: A dedicated physical interconnection with the customer.
   /// Possible values are: `DEDICATED`, `PARTNER`, `IT_PRIVATE`.
   late final pulumi.Output<String> interconnectType;
+
   /// A fingerprint for the labels being applied to this Interconnect, which is essentially a hash
   /// of the labels set used for optimistic locking. The fingerprint is initially generated by
   /// Compute Engine and changes after every request to modify or update labels.
   /// You must always provide an up-to-date fingerprint hash in order to update or change labels,
   /// otherwise the request will fail with error 412 conditionNotMet.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels for this resource. These can only be added or modified by the setLabels
   /// method. Each label key/value pair must comply with RFC1035. Label values may be empty.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Type of link requested. Note that this field indicates the speed of each of the links in the
   /// bundle, not the speed of the entire bundle. Can take one of the following values:
   /// - LINK_TYPE_ETHERNET_10G_LR: A 10G Ethernet with LR optics.
@@ -279,28 +300,34 @@ class Interconnect extends pulumi.CustomResource {
   /// - LINK_TYPE_ETHERNET_400G_LR4: A 400G Ethernet with LR4 optics
   /// Possible values are: `LINK_TYPE_ETHERNET_10G_LR`, `LINK_TYPE_ETHERNET_100G_LR`, `LINK_TYPE_ETHERNET_400G_LR4`.
   late final pulumi.Output<String> linkType;
+
   /// URL of the InterconnectLocation object that represents where this connection is requested to be provisioned.
   /// Specifies the location inside Google's Networks.
   late final pulumi.Output<String> location;
+
   /// Configuration that enables Media Access Control security (MACsec) on the Cloud
   /// Interconnect connection between Google and your on-premises router.
   /// Structure is documented below.
   late final pulumi.Output<InterconnectMacsec?> macsec;
+
   /// Enable or disable MACsec on this Interconnect connection.
   /// MACsec enablement fails if the MACsec object is not specified.
   late final pulumi.Output<bool?> macsecEnabled;
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be
   /// 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?` which means the first
   /// character must be a lowercase letter, and all following characters must be a dash,
   /// lowercase letter, or digit, except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Email address to contact the customer NOC for operations and maintenance notifications
   /// regarding this Interconnect. If specified, this will be used for notifications in addition to
   /// all other forms described, such as Cloud Monitoring logs alerting and Cloud Notifications.
   /// This field is required for users who sign up for Cloud Interconnect using workforce identity
   /// federation.
   late final pulumi.Output<String?> nocContactEmail;
+
   /// The current status of this Interconnect's functionality, which can take one of the following:
   /// - OS_ACTIVE: A valid Interconnect, which is turned up and is ready to use. Attachments may
   /// be provisioned on this Interconnect.
@@ -309,24 +336,31 @@ class Interconnect extends pulumi.CustomResource {
   /// - OS_UNDER_MAINTENANCE: An Interconnect that is undergoing internal maintenance. No
   /// attachments may be provisioned or updated on this Interconnect.
   late final pulumi.Output<String> operationalStatus;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<InterconnectParams?> params;
+
   /// IP address configured on the customer side of the Interconnect link.
   /// The customer should configure this IP address during turnup when prompted by Google NOC.
   /// This can be used only for ping tests.
   late final pulumi.Output<String> peerIpAddress;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Number of links actually provisioned in this interconnect.
   late final pulumi.Output<int> provisionedLinkCount;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Indicates that this is a Cross-Cloud Interconnect. This field specifies the location outside
   /// of Google's network that the interconnect is connected to.
   late final pulumi.Output<String?> remoteLocation;
+
   /// List of features to request for this Interconnect connection. This field is only applicable during Interconnect creation and cannot be modified later.
   /// Possible values include:
   /// - 'IF_MACSEC': Provisions the connection on hardware ports that support MACsec (Media Access Control Security). If not specified, the system may allocate non-MACsec capable ports if available.
@@ -335,10 +369,13 @@ class Interconnect extends pulumi.CustomResource {
   /// Note: 'MACSEC' is a legacy value for compatibility reasons. 'IF_MACSEC' should be used. Choosing 'MACSEC' can result in allocation of non-MACsec capable ports, if available.
   /// Each value may be one of: `MACSEC`, `CROSS_SITE_NETWORK`, `IF_MACSEC`, `IF_L2_FORWARDING`.
   late final pulumi.Output<List<String>?> requestedFeatures;
+
   /// Target number of physical links in the link bundle, as requested by the customer.
   late final pulumi.Output<int> requestedLinkCount;
+
   /// Reserved for future use.
   late final pulumi.Output<bool> satisfiesPzs;
+
   /// (Output)
   /// State of this notification. Note that the versions of this enum prefixed with "NS_" have
   /// been deprecated in favor of the unprefixed values. Can take one of the following values:
@@ -348,6 +385,7 @@ class Interconnect extends pulumi.CustomResource {
   /// outage was due to start.
   /// - COMPLETED: The outage associated with this notification is complete.
   late final pulumi.Output<String> state;
+
   /// A list of the URLs of all CrossSiteNetwork WireGroups configured to use this Interconnect. The Interconnect cannot be deleted if this list is non-empty.
   late final pulumi.Output<List<String>> wireGroups;
 
@@ -360,49 +398,128 @@ class Interconnect extends pulumi.CustomResource {
     InterconnectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/interconnect:Interconnect',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:compute/interconnect:Interconnect',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     aaiEnabled = registerOutput<bool?>('aaiEnabled');
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    applicationAwareInterconnect = registerOutput<InterconnectApplicationAwareInterconnect?>('applicationAwareInterconnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectApplicationAwareInterconnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableFeatures = registerOutput<List<String>>('availableFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>('circuitInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectCircuitInfo>(guardedValue, (value) => InterconnectCircuitInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationAwareInterconnect =
+        registerOutput<InterconnectApplicationAwareInterconnect?>(
+          'applicationAwareInterconnect',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InterconnectApplicationAwareInterconnect.fromMap,
+          ),
+        );
+    availableFeatures = registerOutput<List<String>>(
+      'availableFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>(
+      'circuitInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectCircuitInfo.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     customerName = registerOutput<String?>('customerName');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveLocation = registerOutput<String>('effectiveLocation');
-    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>('expectedOutages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectExpectedOutage>(guardedValue, (value) => InterconnectExpectedOutage.fromMap((value as Map).cast<String, dynamic>())); });
+    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>(
+      'expectedOutages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectExpectedOutage.fromMap),
+      ),
+    );
     googleIpAddress = registerOutput<String>('googleIpAddress');
     googleReferenceId = registerOutput<String>('googleReferenceId');
-    interconnectAttachments = registerOutput<List<String>>('interconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    interconnectGroups = registerOutput<List<String>>('interconnectGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    interconnectAttachments = registerOutput<List<String>>(
+      'interconnectAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    interconnectGroups = registerOutput<List<String>>(
+      'interconnectGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interconnectType = registerOutput<String>('interconnectType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     linkType = registerOutput<String>('linkType');
     location = registerOutput<String>('location');
-    macsec = registerOutput<InterconnectMacsec?>('macsec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectMacsec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    macsec = registerOutput<InterconnectMacsec?>(
+      'macsec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectMacsec.fromMap),
+    );
     macsecEnabled = registerOutput<bool?>('macsecEnabled');
     this.name = registerOutput<String>('name');
     nocContactEmail = registerOutput<String?>('nocContactEmail');
     operationalStatus = registerOutput<String>('operationalStatus');
-    params = registerOutput<InterconnectParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InterconnectParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectParams.fromMap),
+    );
     peerIpAddress = registerOutput<String>('peerIpAddress');
     project = registerOutput<String>('project');
     provisionedLinkCount = registerOutput<int>('provisionedLinkCount');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     remoteLocation = registerOutput<String?>('remoteLocation');
-    requestedFeatures = registerOutput<List<String>?>('requestedFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requestedFeatures = registerOutput<List<String>?>(
+      'requestedFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestedLinkCount = registerOutput<int>('requestedLinkCount');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     state = registerOutput<String>('state');
-    wireGroups = registerOutput<List<String>>('wireGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    wireGroups = registerOutput<List<String>>(
+      'wireGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Interconnect] resource's state with the given [name] and [id].
@@ -424,48 +541,127 @@ class Interconnect extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/interconnect:Interconnect',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/interconnect:Interconnect',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aaiEnabled = registerOutput<bool?>('aaiEnabled');
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    applicationAwareInterconnect = registerOutput<InterconnectApplicationAwareInterconnect?>('applicationAwareInterconnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectApplicationAwareInterconnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableFeatures = registerOutput<List<String>>('availableFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>('circuitInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectCircuitInfo>(guardedValue, (value) => InterconnectCircuitInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationAwareInterconnect =
+        registerOutput<InterconnectApplicationAwareInterconnect?>(
+          'applicationAwareInterconnect',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InterconnectApplicationAwareInterconnect.fromMap,
+          ),
+        );
+    availableFeatures = registerOutput<List<String>>(
+      'availableFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>(
+      'circuitInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectCircuitInfo.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     customerName = registerOutput<String?>('customerName');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveLocation = registerOutput<String>('effectiveLocation');
-    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>('expectedOutages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectExpectedOutage>(guardedValue, (value) => InterconnectExpectedOutage.fromMap((value as Map).cast<String, dynamic>())); });
+    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>(
+      'expectedOutages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectExpectedOutage.fromMap),
+      ),
+    );
     googleIpAddress = registerOutput<String>('googleIpAddress');
     googleReferenceId = registerOutput<String>('googleReferenceId');
-    interconnectAttachments = registerOutput<List<String>>('interconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    interconnectGroups = registerOutput<List<String>>('interconnectGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    interconnectAttachments = registerOutput<List<String>>(
+      'interconnectAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    interconnectGroups = registerOutput<List<String>>(
+      'interconnectGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interconnectType = registerOutput<String>('interconnectType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     linkType = registerOutput<String>('linkType');
     location = registerOutput<String>('location');
-    macsec = registerOutput<InterconnectMacsec?>('macsec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectMacsec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    macsec = registerOutput<InterconnectMacsec?>(
+      'macsec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectMacsec.fromMap),
+    );
     macsecEnabled = registerOutput<bool?>('macsecEnabled');
     this.name = registerOutput<String>('name');
     nocContactEmail = registerOutput<String?>('nocContactEmail');
     operationalStatus = registerOutput<String>('operationalStatus');
-    params = registerOutput<InterconnectParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InterconnectParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectParams.fromMap),
+    );
     peerIpAddress = registerOutput<String>('peerIpAddress');
     project = registerOutput<String>('project');
     provisionedLinkCount = registerOutput<int>('provisionedLinkCount');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     remoteLocation = registerOutput<String?>('remoteLocation');
-    requestedFeatures = registerOutput<List<String>?>('requestedFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requestedFeatures = registerOutput<List<String>?>(
+      'requestedFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestedLinkCount = registerOutput<int>('requestedLinkCount');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     this.state = registerOutput<String>('state');
-    wireGroups = registerOutput<List<String>>('wireGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    wireGroups = registerOutput<List<String>>(
+      'wireGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Interconnect] resource.
@@ -475,45 +671,124 @@ class Interconnect extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     aaiEnabled = registerOutput<bool?>('aaiEnabled');
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    applicationAwareInterconnect = registerOutput<InterconnectApplicationAwareInterconnect?>('applicationAwareInterconnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectApplicationAwareInterconnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableFeatures = registerOutput<List<String>>('availableFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>('circuitInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectCircuitInfo>(guardedValue, (value) => InterconnectCircuitInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationAwareInterconnect =
+        registerOutput<InterconnectApplicationAwareInterconnect?>(
+          'applicationAwareInterconnect',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InterconnectApplicationAwareInterconnect.fromMap,
+          ),
+        );
+    availableFeatures = registerOutput<List<String>>(
+      'availableFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    circuitInfos = registerOutput<List<InterconnectCircuitInfo>>(
+      'circuitInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectCircuitInfo.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     customerName = registerOutput<String?>('customerName');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveLocation = registerOutput<String>('effectiveLocation');
-    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>('expectedOutages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectExpectedOutage>(guardedValue, (value) => InterconnectExpectedOutage.fromMap((value as Map).cast<String, dynamic>())); });
+    expectedOutages = registerOutput<List<InterconnectExpectedOutage>>(
+      'expectedOutages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InterconnectExpectedOutage.fromMap),
+      ),
+    );
     googleIpAddress = registerOutput<String>('googleIpAddress');
     googleReferenceId = registerOutput<String>('googleReferenceId');
-    interconnectAttachments = registerOutput<List<String>>('interconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    interconnectGroups = registerOutput<List<String>>('interconnectGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    interconnectAttachments = registerOutput<List<String>>(
+      'interconnectAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    interconnectGroups = registerOutput<List<String>>(
+      'interconnectGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     interconnectType = registerOutput<String>('interconnectType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     linkType = registerOutput<String>('linkType');
     location = registerOutput<String>('location');
-    macsec = registerOutput<InterconnectMacsec?>('macsec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectMacsec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    macsec = registerOutput<InterconnectMacsec?>(
+      'macsec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectMacsec.fromMap),
+    );
     macsecEnabled = registerOutput<bool?>('macsecEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nocContactEmail = registerOutput<String?>('nocContactEmail');
     operationalStatus = registerOutput<String>('operationalStatus');
-    params = registerOutput<InterconnectParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InterconnectParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InterconnectParams.fromMap),
+    );
     peerIpAddress = registerOutput<String>('peerIpAddress');
     project = registerOutput<String>('project');
     provisionedLinkCount = registerOutput<int>('provisionedLinkCount');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     remoteLocation = registerOutput<String?>('remoteLocation');
-    requestedFeatures = registerOutput<List<String>?>('requestedFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requestedFeatures = registerOutput<List<String>?>(
+      'requestedFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestedLinkCount = registerOutput<int>('requestedLinkCount');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     state = registerOutput<String>('state');
-    wireGroups = registerOutput<List<String>>('wireGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    wireGroups = registerOutput<List<String>>(
+      'wireGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

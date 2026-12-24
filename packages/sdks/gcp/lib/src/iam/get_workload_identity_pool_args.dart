@@ -6,24 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadIdentityPool.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_workload_identity_pool_get_workload_identity_pool_args_doc}
-class GetWorkloadIdentityPoolArgs {
+class const GetWorkloadIdentityPoolArgs({
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The id of the pool which is the
   /// final component of the resource name.
   ///
   /// - - -
-  final pulumi.Input<String> workloadIdentityPoolId;
-
-  /// Creates a new [GetWorkloadIdentityPoolArgs].
-  /// [project] The project in which the resource belongs. If it
-  /// [workloadIdentityPoolId] The id of the pool which is the
-  const GetWorkloadIdentityPoolArgs({
-    this.project,
-    required this.workloadIdentityPoolId,
-  });
-
+  required final pulumi.Input<String> workloadIdentityPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -31,10 +24,13 @@ class GetWorkloadIdentityPoolArgs {
     };
   }
 
-  factory GetWorkloadIdentityPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadIdentityPoolId: pulumi.Input.fromValue(map['workloadIdentityPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workloadIdentityPoolId: pulumi.decodeInput(
+        map['workloadIdentityPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

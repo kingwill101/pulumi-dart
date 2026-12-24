@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This message only contains a field of integer array.
-class GoogleCloudIntegrationsV1alphaIntParameterArrayResponse {
+class const GoogleCloudIntegrationsV1alphaIntParameterArrayResponse({
   /// Integer array.
-  final pulumi.Input<List<String>> intValues;
-
-  /// Creates a new [GoogleCloudIntegrationsV1alphaIntParameterArrayResponse].
-  /// [intValues] Integer array.
-  const GoogleCloudIntegrationsV1alphaIntParameterArrayResponse({
-    required this.intValues,
-  });
-
+  required final pulumi.Input<List<String>> intValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'intValues': intValues,
-    };
+    return <String, dynamic>{'intValues': intValues};
   }
 
-  factory GoogleCloudIntegrationsV1alphaIntParameterArrayResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIntegrationsV1alphaIntParameterArrayResponse(
-      intValues: pulumi.Input.fromValue((map['intValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      intValues: pulumi.decodeInput(
+        map['intValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

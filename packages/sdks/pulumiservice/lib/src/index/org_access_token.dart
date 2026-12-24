@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'org_access_token_args.dart';
 
 /// Creates an organization access token in Pulumi Cloud. Organization tokens aren't tied to a user, so they suit CI/CD and other automation.
@@ -181,20 +182,26 @@ import 'org_access_token_args.dart';
 class OrgAccessToken extends pulumi.CustomResource {
   /// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
   late final pulumi.Output<bool> admin;
+
   /// A description of the token.
   late final pulumi.Output<String?> description;
+
   /// When the token expires, as an RFC 3339 date-time such as `2027-06-30T17:00:00Z`. Omit it for a token that never expires. Pulumi Cloud rejects an expiry that is in the past, more than two years away, or beyond the organization's maximum token lifetime.
   late final pulumi.Output<String?> expires;
+
   /// The name for the token, up to 40 characters. Organization and team tokens share one set of names per organization, and Pulumi Cloud never frees a deleted token's name, so the name must not have been used by any other token in the organization.
   ///
   /// If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). A replacement gets a new name. Removing `name` from an existing token keeps its current name until the next replacement.
   ///
   /// Every input on this resource triggers a replacement, so when `name` is set explicitly, changing any other input fails with `409 Conflict: token name already exists`. Omit `name`, or change it along with the other input.
   late final pulumi.Output<String> name;
+
   /// The organization's name.
   late final pulumi.Output<String> organizationName;
+
   /// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
   late final pulumi.Output<String?> roleId;
+
   /// The token's value.
   late final pulumi.Output<String> value;
 
@@ -207,12 +214,21 @@ class OrgAccessToken extends pulumi.CustomResource {
     OrgAccessTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:OrgAccessToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['admin', 'description', 'expires', 'name', 'organizationName', 'roleId']).merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'pulumiservice:index:OrgAccessToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: [
+             'admin',
+             'description',
+             'expires',
+             'name',
+             'organizationName',
+             'roleId',
+           ],
+         ).merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     admin = registerOutput<bool>('admin');
     description = registerOutput<String?>('description');
     expires = registerOutput<String?>('expires');
@@ -229,13 +245,13 @@ class OrgAccessToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     admin = registerOutput<bool>('admin');
     description = registerOutput<String?>('description');
     expires = registerOutput<String?>('expires');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
     roleId = registerOutput<String?>('roleId');
     value = registerOutput<String>('value', isSecret: true);

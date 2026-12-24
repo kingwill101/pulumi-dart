@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_prefix_list_args.dart';
 import 'managed_prefix_list_entry.dart';
 import 'managed_prefix_list_state.dart';
@@ -234,22 +235,31 @@ import 'managed_prefix_list_state.dart';
 class ManagedPrefixList extends pulumi.CustomResource {
   /// Address family (`IPv4` or `IPv6`) of this prefix list.
   late final pulumi.Output<String> addressFamily;
+
   /// ARN of the prefix list.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for prefix list entry. Detailed below. Different entries may have overlapping CIDR blocks, but a particular CIDR should not be duplicated.
   late final pulumi.Output<List<ManagedPrefixListEntry>> entries;
+
   /// Maximum number of entries that this prefix list can contain.
   late final pulumi.Output<int> maxEntries;
+
   /// Name of this resource. The name must not start with `com.amazonaws`.
   late final pulumi.Output<String> name;
+
   /// ID of the AWS account that owns this prefix list.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Latest version of this prefix list.
   late final pulumi.Output<int> version;
 
@@ -262,20 +272,39 @@ class ManagedPrefixList extends pulumi.CustomResource {
     ManagedPrefixListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/managedPrefixList:ManagedPrefixList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/managedPrefixList:ManagedPrefixList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     arn = registerOutput<String>('arn');
-    entries = registerOutput<List<ManagedPrefixListEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedPrefixListEntry>(guardedValue, (value) => ManagedPrefixListEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<ManagedPrefixListEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedPrefixListEntry.fromMap),
+      ),
+    );
     maxEntries = registerOutput<int>('maxEntries');
     this.name = registerOutput<String>('name');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -298,20 +327,39 @@ class ManagedPrefixList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/managedPrefixList:ManagedPrefixList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/managedPrefixList:ManagedPrefixList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     arn = registerOutput<String>('arn');
-    entries = registerOutput<List<ManagedPrefixListEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedPrefixListEntry>(guardedValue, (value) => ManagedPrefixListEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<ManagedPrefixListEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedPrefixListEntry.fromMap),
+      ),
+    );
     maxEntries = registerOutput<int>('maxEntries');
     this.name = registerOutput<String>('name');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -326,13 +374,32 @@ class ManagedPrefixList extends pulumi.CustomResource {
       ) {
     addressFamily = registerOutput<String>('addressFamily');
     arn = registerOutput<String>('arn');
-    entries = registerOutput<List<ManagedPrefixListEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedPrefixListEntry>(guardedValue, (value) => ManagedPrefixListEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<ManagedPrefixListEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedPrefixListEntry.fromMap),
+      ),
+    );
     maxEntries = registerOutput<int>('maxEntries');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

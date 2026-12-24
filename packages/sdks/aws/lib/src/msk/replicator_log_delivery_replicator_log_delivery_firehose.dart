@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReplicatorLogDeliveryReplicatorLogDeliveryFirehose {
+class const ReplicatorLogDeliveryReplicatorLogDeliveryFirehose({
   /// Name of the Firehose delivery stream. Required if `enabled` is `true`. If `enabled` is `false`, this value must not be set.
-  final pulumi.Input<String?>? deliveryStream;
+  final pulumi.Input<String?>? deliveryStream,
+
   /// Boolean whether to enable log delivery to Firehose.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ReplicatorLogDeliveryReplicatorLogDeliveryFirehose].
-  /// [deliveryStream] Name of the Firehose delivery stream. Required if `enabled` is `true`. If `enabled` is `false`, this value must not be set.
-  /// [enabled] Boolean whether to enable log delivery to Firehose.
-  const ReplicatorLogDeliveryReplicatorLogDeliveryFirehose({
-    this.deliveryStream,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryStream': ?deliveryStream,
@@ -23,10 +16,13 @@ class ReplicatorLogDeliveryReplicatorLogDeliveryFirehose {
     };
   }
 
-  factory ReplicatorLogDeliveryReplicatorLogDeliveryFirehose.fromMap(Map<String, dynamic> map) {
-    return ReplicatorLogDeliveryReplicatorLogDeliveryFirehose(
-      deliveryStream: (() { final guardedValue = map['deliveryStream']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStream: pulumi.decodeOptionalInput(
+        map['deliveryStream'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

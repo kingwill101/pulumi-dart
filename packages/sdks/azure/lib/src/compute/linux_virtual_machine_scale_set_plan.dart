@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinuxVirtualMachineScaleSetPlan {
+class const LinuxVirtualMachineScaleSetPlan({
   /// Specifies the name of the image from the marketplace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the product of the image from the marketplace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> product;
+  required final pulumi.Input<String> product,
+
   /// Specifies the publisher of the image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> publisher;
-
-  /// Creates a new [LinuxVirtualMachineScaleSetPlan].
-  /// [name] Specifies the name of the image from the marketplace. Changing this forces a new resource to be created.
-  /// [product] Specifies the product of the image from the marketplace. Changing this forces a new resource to be created.
-  /// [publisher] Specifies the publisher of the image. Changing this forces a new resource to be created.
-  const LinuxVirtualMachineScaleSetPlan({
-    required this.name,
-    required this.product,
-    required this.publisher,
-  });
-
+  required final pulumi.Input<String> publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,11 @@ class LinuxVirtualMachineScaleSetPlan {
     };
   }
 
-  factory LinuxVirtualMachineScaleSetPlan.fromMap(Map<String, dynamic> map) {
-    return LinuxVirtualMachineScaleSetPlan(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      product: pulumi.Input.fromValue(map['product'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      product: pulumi.decodeInput(map['product'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
     );
   }
 }

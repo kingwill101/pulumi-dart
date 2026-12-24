@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Target resources.
-class TargetState {
+class const TargetState({
   /// The Azure Region where the Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the Target Resource Id within which this Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
-  final pulumi.Input<String?>? targetResourceId;
+  final pulumi.Input<String?>? targetResourceId,
+
   /// The name of the Chaos Studio Target. This has the format of [publisher]-[targetType] e.g. `Microsoft-StorageAccount`. For supported values please see this Target Type column in [this table](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-providers). Changing this forces a new Chaos Studio Target to be created.
-  final pulumi.Input<String?>? targetType;
-
-  /// Creates a new [TargetState].
-  /// [location] The Azure Region where the Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
-  /// [targetResourceId] Specifies the Target Resource Id within which this Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
-  /// [targetType] The name of the Chaos Studio Target. This has the format of [publisher]-[targetType] e.g. `Microsoft-StorageAccount`. For supported values please see this Target Type column in [this table](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-providers). Changing this forces a new Chaos Studio Target to be created.
-  const TargetState({
-    this.location,
-    this.targetResourceId,
-    this.targetType,
-  });
-
+  final pulumi.Input<String?>? targetType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -29,11 +21,20 @@ class TargetState {
     };
   }
 
-  factory TargetState.fromMap(Map<String, dynamic> map) {
-    return TargetState(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetResourceId: (() { final guardedValue = map['targetResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetType: (() { final guardedValue = map['targetType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      targetResourceId: pulumi.decodeOptionalInput(
+        map['targetResourceId'],
+        pulumi.decodeString,
+      ),
+      targetType: pulumi.decodeOptionalInput(
+        map['targetType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fleetspace_account_args.dart';
 import 'fleetspace_account_properties_response_global_database_account_properties.dart';
 import 'system_data_response.dart';
@@ -192,14 +193,22 @@ import 'system_data_response.dart';
 class FleetspaceAccount extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Configuration for fleetspace Account in the fleetspace.
-  late final pulumi.Output<FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?> globalDatabaseAccountProperties;
+  late final pulumi.Output<
+    FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?
+  >
+  globalDatabaseAccountProperties;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// A provisioning state of the Fleetspace Account.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -212,16 +221,30 @@ class FleetspaceAccount extends pulumi.CustomResource {
     FleetspaceAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:FleetspaceAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cosmosdb:FleetspaceAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    globalDatabaseAccountProperties = registerOutput<FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?>('globalDatabaseAccountProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    globalDatabaseAccountProperties =
+        registerOutput<
+          FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?
+        >(
+          'globalDatabaseAccountProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties
+                .fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -235,10 +258,24 @@ class FleetspaceAccount extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    globalDatabaseAccountProperties = registerOutput<FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?>('globalDatabaseAccountProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    globalDatabaseAccountProperties =
+        registerOutput<
+          FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties?
+        >(
+          'globalDatabaseAccountProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties
+                .fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

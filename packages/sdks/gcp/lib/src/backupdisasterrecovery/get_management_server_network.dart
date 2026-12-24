@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagementServerNetwork {
+class const GetManagementServerNetwork({
   /// Network with format 'projects/{{project_id}}/global/networks/{{network_id}}'
-  final pulumi.Input<String> network;
+  required final pulumi.Input<String> network,
+
   /// Type of Network peeringMode Default value: "PRIVATE_SERVICE_ACCESS" Possible values: ["PRIVATE_SERVICE_ACCESS"]
-  final pulumi.Input<String> peeringMode;
-
-  /// Creates a new [GetManagementServerNetwork].
-  /// [network] Network with format 'projects/{{project_id}}/global/networks/{{network_id}}'
-  /// [peeringMode] Type of Network peeringMode Default value: "PRIVATE_SERVICE_ACCESS" Possible values: ["PRIVATE_SERVICE_ACCESS"]
-  const GetManagementServerNetwork({
-    required this.network,
-    required this.peeringMode,
-  });
-
+  required final pulumi.Input<String> peeringMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'network': network,
-      'peeringMode': peeringMode,
-    };
+    return <String, dynamic>{'network': network, 'peeringMode': peeringMode};
   }
 
-  factory GetManagementServerNetwork.fromMap(Map<String, dynamic> map) {
-    return GetManagementServerNetwork(
-      network: pulumi.Input.fromValue(map['network'] as String),
-      peeringMode: pulumi.Input.fromValue(map['peeringMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      peeringMode: pulumi.decodeInput(map['peeringMode'], pulumi.decodeString),
     );
   }
 }

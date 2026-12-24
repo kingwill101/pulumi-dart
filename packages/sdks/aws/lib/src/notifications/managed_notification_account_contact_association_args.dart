@@ -6,31 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedNotificationAccountContactAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_notifications_managed_notification_account_contact_association_managed_notification_account_contact_association_args_doc}
-class ManagedNotificationAccountContactAssociationArgs {
+class const ManagedNotificationAccountContactAssociationArgs({
   /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
-  final pulumi.Input<String> contactIdentifier;
+  required final pulumi.Input<String> contactIdentifier,
+
   /// ARN of the managed notification configuration to associate the account contact with.
-  final pulumi.Input<String> managedNotificationConfigurationArn;
-
-  /// Creates a new [ManagedNotificationAccountContactAssociationArgs].
-  /// [contactIdentifier] Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
-  /// [managedNotificationConfigurationArn] ARN of the managed notification configuration to associate the account contact with.
-  const ManagedNotificationAccountContactAssociationArgs({
-    required this.contactIdentifier,
-    required this.managedNotificationConfigurationArn,
-  });
-
+  required final pulumi.Input<String> managedNotificationConfigurationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactIdentifier': contactIdentifier,
-      'managedNotificationConfigurationArn': managedNotificationConfigurationArn,
+      'managedNotificationConfigurationArn':
+          managedNotificationConfigurationArn,
     };
   }
 
-  factory ManagedNotificationAccountContactAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedNotificationAccountContactAssociationArgs(
-      contactIdentifier: pulumi.Input.fromValue(map['contactIdentifier'] as String),
-      managedNotificationConfigurationArn: pulumi.Input.fromValue(map['managedNotificationConfigurationArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactIdentifier: pulumi.decodeInput(
+        map['contactIdentifier'],
+        pulumi.decodeString,
+      ),
+      managedNotificationConfigurationArn: pulumi.decodeInput(
+        map['managedNotificationConfigurationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

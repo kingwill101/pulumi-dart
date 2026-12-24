@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageVersionsImageVersion {
+class const GetImageVersionsImageVersion({
   /// The string identifier of the image version, in the form: "composer-x.y.z-airflow-a.b.c"
-  final pulumi.Input<String> imageVersionId;
+  required final pulumi.Input<String> imageVersionId,
+
   /// Supported python versions for this image version
-  final pulumi.Input<List<String>> supportedPythonVersions;
-
-  /// Creates a new [GetImageVersionsImageVersion].
-  /// [imageVersionId] The string identifier of the image version, in the form: "composer-x.y.z-airflow-a.b.c"
-  /// [supportedPythonVersions] Supported python versions for this image version
-  const GetImageVersionsImageVersion({
-    required this.imageVersionId,
-    required this.supportedPythonVersions,
-  });
-
+  required final pulumi.Input<List<String>> supportedPythonVersions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageVersionId': imageVersionId,
@@ -23,10 +16,16 @@ class GetImageVersionsImageVersion {
     };
   }
 
-  factory GetImageVersionsImageVersion.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionsImageVersion(
-      imageVersionId: pulumi.Input.fromValue(map['imageVersionId'] as String),
-      supportedPythonVersions: pulumi.Input.fromValue((map['supportedPythonVersions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageVersionId: pulumi.decodeInput(
+        map['imageVersionId'],
+        pulumi.decodeString,
+      ),
+      supportedPythonVersions: pulumi.decodeInput(
+        map['supportedPythonVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

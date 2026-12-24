@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Looker instance OAuth login settings.
-class OAuthConfig {
+class const OAuthConfig({
   /// Input only. Client ID from an external OAuth application. This is an input-only field, and thus will not be set in any responses.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Input only. Client secret from an external OAuth application. This is an input-only field, and thus will not be set in any responses.
-  final pulumi.Input<String?>? clientSecret;
-
-  /// Creates a new [OAuthConfig].
-  /// [clientId] Input only. Client ID from an external OAuth application. This is an input-only field, and thus will not be set in any responses.
-  /// [clientSecret] Input only. Client secret from an external OAuth application. This is an input-only field, and thus will not be set in any responses.
-  const OAuthConfig({
-    this.clientId,
-    this.clientSecret,
-  });
-
+  final pulumi.Input<String?>? clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -24,10 +17,16 @@ class OAuthConfig {
     };
   }
 
-  factory OAuthConfig.fromMap(Map<String, dynamic> map) {
-    return OAuthConfig(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

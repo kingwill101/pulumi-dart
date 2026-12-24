@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDocument.
 /// {@endtemplate}
 /// {@macro pulumi_discoveryengine_v1alpha_get_document_args_doc}
-class GetDocumentArgs {
-  final pulumi.Input<String> branchId;
-  final pulumi.Input<String> collectionId;
-  final pulumi.Input<String> dataStoreId;
-  final pulumi.Input<String> documentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDocumentArgs].
-  /// [branchId] Required.
-  /// [collectionId] Required.
-  /// [dataStoreId] Required.
-  /// [documentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDocumentArgs({
-    required this.branchId,
-    required this.collectionId,
-    required this.dataStoreId,
-    required this.documentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDocumentArgs({
+  required final pulumi.Input<String> branchId,
+  required final pulumi.Input<String> collectionId,
+  required final pulumi.Input<String> dataStoreId,
+  required final pulumi.Input<String> documentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branchId': branchId,
@@ -41,14 +25,17 @@ class GetDocumentArgs {
     };
   }
 
-  factory GetDocumentArgs.fromMap(Map<String, dynamic> map) {
-    return GetDocumentArgs(
-      branchId: pulumi.Input.fromValue(map['branchId'] as String),
-      collectionId: pulumi.Input.fromValue(map['collectionId'] as String),
-      dataStoreId: pulumi.Input.fromValue(map['dataStoreId'] as String),
-      documentId: pulumi.Input.fromValue(map['documentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branchId: pulumi.decodeInput(map['branchId'], pulumi.decodeString),
+      collectionId: pulumi.decodeInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      dataStoreId: pulumi.decodeInput(map['dataStoreId'], pulumi.decodeString),
+      documentId: pulumi.decodeInput(map['documentId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

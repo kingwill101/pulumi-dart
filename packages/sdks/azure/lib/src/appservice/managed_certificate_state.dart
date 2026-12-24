@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ManagedCertificate resources.
-class ManagedCertificateState {
+class const ManagedCertificateState({
   /// The Canonical Name of the Certificate.
-  final pulumi.Input<String?>? canonicalName;
+  final pulumi.Input<String?>? canonicalName,
+
   /// The ID of the App Service Custom Hostname Binding for the Certificate. Changing this forces a new App Service Managed Certificate to be created.
-  final pulumi.Input<String?>? customHostnameBindingId;
+  final pulumi.Input<String?>? customHostnameBindingId,
+
   /// The expiration date of the Certificate.
-  final pulumi.Input<String?>? expirationDate;
+  final pulumi.Input<String?>? expirationDate,
+
   /// The friendly name of the Certificate.
-  final pulumi.Input<String?>? friendlyName;
+  final pulumi.Input<String?>? friendlyName,
+
   /// The list of Host Names for the Certificate.
-  final pulumi.Input<List<String>?>? hostNames;
+  final pulumi.Input<List<String>?>? hostNames,
+
   /// The Start date for the Certificate.
-  final pulumi.Input<String?>? issueDate;
+  final pulumi.Input<String?>? issueDate,
+
   /// The issuer of the Certificate.
-  final pulumi.Input<String?>? issuer;
+  final pulumi.Input<String?>? issuer,
+
   /// The Subject Name for the Certificate.
-  final pulumi.Input<String?>? subjectName;
+  final pulumi.Input<String?>? subjectName,
+
   /// A mapping of tags which should be assigned to the App Service Managed Certificate.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The Certificate Thumbprint.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [ManagedCertificateState].
-  /// [canonicalName] The Canonical Name of the Certificate.
-  /// [customHostnameBindingId] The ID of the App Service Custom Hostname Binding for the Certificate. Changing this forces a new App Service Managed Certificate to be created.
-  /// [expirationDate] The expiration date of the Certificate.
-  /// [friendlyName] The friendly name of the Certificate.
-  /// [hostNames] The list of Host Names for the Certificate.
-  /// [issueDate] The Start date for the Certificate.
-  /// [issuer] The issuer of the Certificate.
-  /// [subjectName] The Subject Name for the Certificate.
-  /// [tags] A mapping of tags which should be assigned to the App Service Managed Certificate.
-  /// [thumbprint] The Certificate Thumbprint.
-  const ManagedCertificateState({
-    this.canonicalName,
-    this.customHostnameBindingId,
-    this.expirationDate,
-    this.friendlyName,
-    this.hostNames,
-    this.issueDate,
-    this.issuer,
-    this.subjectName,
-    this.tags,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'canonicalName': ?canonicalName,
@@ -64,18 +49,45 @@ class ManagedCertificateState {
     };
   }
 
-  factory ManagedCertificateState.fromMap(Map<String, dynamic> map) {
-    return ManagedCertificateState(
-      canonicalName: (() { final guardedValue = map['canonicalName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customHostnameBindingId: (() { final guardedValue = map['customHostnameBindingId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostNames: (() { final guardedValue = map['hostNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      issueDate: (() { final guardedValue = map['issueDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subjectName: (() { final guardedValue = map['subjectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canonicalName: pulumi.decodeOptionalInput(
+        map['canonicalName'],
+        pulumi.decodeString,
+      ),
+      customHostnameBindingId: pulumi.decodeOptionalInput(
+        map['customHostnameBindingId'],
+        pulumi.decodeString,
+      ),
+      expirationDate: pulumi.decodeOptionalInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeOptionalInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      hostNames: pulumi.decodeOptionalInput(
+        map['hostNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      issueDate: pulumi.decodeOptionalInput(
+        map['issueDate'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
+      subjectName: pulumi.decodeOptionalInput(
+        map['subjectName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesDataLabel {
+class const DashboardChartDashboardChartVisualizationSeriesDataLabel({
   /// Whether to show data label.
-  final pulumi.Input<bool?>? show;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesDataLabel].
-  /// [show] Whether to show data label.
-  const DashboardChartDashboardChartVisualizationSeriesDataLabel({
-    this.show,
-  });
-
+  final pulumi.Input<bool?>? show,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'show': ?show,
-    };
+    return <String, dynamic>{'show': ?show};
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesDataLabel.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesDataLabel(
-      show: (() { final guardedValue = map['show']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      show: pulumi.decodeOptionalInput(map['show'], pulumi.decodeBool),
     );
   }
 }

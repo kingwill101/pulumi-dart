@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipe_args.dart';
 import 'pipe_enrichment_parameters.dart';
 import 'pipe_log_configuration.dart';
@@ -1531,38 +1532,54 @@ import 'pipe_target_parameters.dart';
 class Pipe extends pulumi.CustomResource {
   /// ARN of this pipe.
   late final pulumi.Output<String> arn;
+
   /// Description of the pipe. At most 512 characters.
   late final pulumi.Output<String?> description;
+
   /// State the pipe should be in. One of: `RUNNING`, `STOPPED`.
   late final pulumi.Output<String?> desiredState;
+
   /// Enrichment resource of the pipe (typically an ARN). Read more about enrichment in the [User Guide](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html#pipes-enrichment).
   late final pulumi.Output<String?> enrichment;
+
   /// Parameters to configure enrichment for the pipe. See `enrichmentParameters` Block for details.
   late final pulumi.Output<PipeEnrichmentParameters?> enrichmentParameters;
+
   /// Identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt pipe data. The identifier can be the key ARN, KeyId, key alias, or key alias ARN. If not set, EventBridge uses an AWS owned key to encrypt pipe data.
   late final pulumi.Output<String?> kmsKeyIdentifier;
+
   /// Logging configuration settings for the pipe. See `logConfiguration` Block for details.
   late final pulumi.Output<PipeLogConfiguration?> logConfiguration;
+
   /// Name of the pipe. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the role that allows the pipe to send data to the target.
   late final pulumi.Output<String> roleArn;
+
   /// Source resource of the pipe. This field typically requires an ARN. However, when using a self-managed Kafka cluster, you should use a different format. Instead of an ARN, use 'smk://' followed by the bootstrap server's address.
   late final pulumi.Output<String> source;
+
   /// Parameters to configure a source for the pipe. See `sourceParameters` Block for details.
   late final pulumi.Output<PipeSourceParameters> sourceParameters;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Target resource of the pipe (typically an ARN).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> target;
+
   /// Parameters to configure a target for the pipe. See `targetParameters` Block for details.
   late final pulumi.Output<PipeTargetParameters?> targetParameters;
 
@@ -1570,33 +1587,58 @@ class Pipe extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Pipe]. {@macro pulumi_pipes_pipe_pipe_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Pipe(
-    String name, {
-    PipeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:pipes/pipe:Pipe',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Pipe(String name, {PipeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:pipes/pipe:Pipe',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     desiredState = registerOutput<String?>('desiredState');
     enrichment = registerOutput<String?>('enrichment');
-    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>('enrichmentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeEnrichmentParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>(
+      'enrichmentParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeEnrichmentParameters.fromMap),
+    );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfiguration = registerOutput<PipeLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfiguration = registerOutput<PipeLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeLogConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     source = registerOutput<String>('source');
-    sourceParameters = registerOutput<PipeSourceParameters>('sourceParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceParameters = registerOutput<PipeSourceParameters>(
+      'sourceParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeSourceParameters.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
-    targetParameters = registerOutput<PipeTargetParameters?>('targetParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeTargetParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetParameters = registerOutput<PipeTargetParameters?>(
+      'targetParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeTargetParameters.fromMap),
+    );
   }
 
   /// Gets an existing [Pipe] resource's state with the given [name] and [id].
@@ -1618,28 +1660,56 @@ class Pipe extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pipes/pipe:Pipe',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pipes/pipe:Pipe',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     desiredState = registerOutput<String?>('desiredState');
     enrichment = registerOutput<String?>('enrichment');
-    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>('enrichmentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeEnrichmentParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>(
+      'enrichmentParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeEnrichmentParameters.fromMap),
+    );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfiguration = registerOutput<PipeLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfiguration = registerOutput<PipeLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeLogConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     source = registerOutput<String>('source');
-    sourceParameters = registerOutput<PipeSourceParameters>('sourceParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceParameters = registerOutput<PipeSourceParameters>(
+      'sourceParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeSourceParameters.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
-    targetParameters = registerOutput<PipeTargetParameters?>('targetParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeTargetParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetParameters = registerOutput<PipeTargetParameters?>(
+      'targetParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeTargetParameters.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Pipe] resource.
@@ -1655,18 +1725,46 @@ class Pipe extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     desiredState = registerOutput<String?>('desiredState');
     enrichment = registerOutput<String?>('enrichment');
-    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>('enrichmentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeEnrichmentParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enrichmentParameters = registerOutput<PipeEnrichmentParameters?>(
+      'enrichmentParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeEnrichmentParameters.fromMap),
+    );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfiguration = registerOutput<PipeLogConfiguration?>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    logConfiguration = registerOutput<PipeLogConfiguration?>(
+      'logConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeLogConfiguration.fromMap),
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     source = registerOutput<String>('source');
-    sourceParameters = registerOutput<PipeSourceParameters>('sourceParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeSourceParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceParameters = registerOutput<PipeSourceParameters>(
+      'sourceParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeSourceParameters.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
-    targetParameters = registerOutput<PipeTargetParameters?>('targetParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipeTargetParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetParameters = registerOutput<PipeTargetParameters?>(
+      'targetParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipeTargetParameters.fromMap),
+    );
   }
 }

@@ -23,9 +23,9 @@ class ResourceType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '13.0.0').merge(options),
         ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InnerData>(guardedValue, (value) => InnerData.fromMap((value as Map).cast<String, dynamic>())); });
-    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, InnerData.fromMap)));
+    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -37,8 +37,8 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InnerData>(guardedValue, (value) => InnerData.fromMap((value as Map).cast<String, dynamic>())); });
-    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, InnerData.fromMap)));
+    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 }

@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig {
+class const AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig({
   /// (Output)
   /// Whether to escalate the session in EndSession. If session is escalated,
   /// metadata in EndSession will contain sessionEscalated = true.
-  final pulumi.Input<bool?>? escalateSession;
-
-  /// Creates a new [AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig].
-  /// [escalateSession] (Output)
-  const AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig({
-    this.escalateSession,
-  });
-
+  final pulumi.Input<bool?>? escalateSession,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'escalateSession': ?escalateSession,
-    };
+    return <String, dynamic>{'escalateSession': ?escalateSession};
   }
 
-  factory AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppErrorHandlingSettingEndSessionConfig(
-      escalateSession: (() { final guardedValue = map['escalateSession']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      escalateSession: pulumi.decodeOptionalInput(
+        map['escalateSession'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

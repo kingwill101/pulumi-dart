@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listNamespaceSharedAccessKeys.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_list_namespace_shared_access_keys_args_doc}
-class ListNamespaceSharedAccessKeysArgs {
+class const ListNamespaceSharedAccessKeysArgs({
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListNamespaceSharedAccessKeysArgs].
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const ListNamespaceSharedAccessKeysArgs({
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -27,10 +20,16 @@ class ListNamespaceSharedAccessKeysArgs {
     };
   }
 
-  factory ListNamespaceSharedAccessKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListNamespaceSharedAccessKeysArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

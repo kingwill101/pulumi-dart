@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRelease.
-class GetReleaseResult {
+class const GetReleaseResult({
   /// Time the release was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Format: `projects/{project_id}/releases/{release_id}`
-  final String? name;
+  final String? name,
+
   /// Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created.
-  final String? rulesetName;
+  final String? rulesetName,
+
   /// Time the release was updated.
-  final String? updateTime;
-
-  /// Creates a new [GetReleaseResult].
-  /// [createTime] Time the release was created.
-  /// [name] Format: `projects/{project_id}/releases/{release_id}`
-  /// [rulesetName] Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created.
-  /// [updateTime] Time the release was updated.
-  const GetReleaseResult({
-    this.createTime,
-    this.name,
-    this.rulesetName,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -33,12 +25,15 @@ class GetReleaseResult {
     };
   }
 
-  factory GetReleaseResult.fromMap(Map<String, dynamic> map) {
-    return GetReleaseResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rulesetName: (() { final guardedValue = map['rulesetName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      rulesetName: pulumi.decodeOptional(
+        map['rulesetName'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

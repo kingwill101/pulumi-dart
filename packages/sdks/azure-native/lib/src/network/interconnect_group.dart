@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'interconnect_group_args.dart';
 import 'subgroup_profile_response.dart';
 import 'subgroup_response.dart';
@@ -197,24 +198,34 @@ import 'subgroup_response.dart';
 class InterconnectGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the interconnect group resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the interconnect group resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// Scope of interconnect group resource.
   late final pulumi.Output<String?> scope;
+
   /// The subgroup profile of the interconnect group resource.
   late final pulumi.Output<SubgroupProfileResponse> subgroupProfile;
+
   /// A list of subgroups of the interconnect group.
   late final pulumi.Output<List<SubgroupResponse>> subgroups;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -227,11 +238,11 @@ class InterconnectGroup extends pulumi.CustomResource {
     InterconnectGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:InterconnectGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:InterconnectGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     location = registerOutput<String?>('location');
@@ -239,9 +250,25 @@ class InterconnectGroup extends pulumi.CustomResource {
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
     scope = registerOutput<String?>('scope');
-    subgroupProfile = registerOutput<SubgroupProfileResponse>('subgroupProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubgroupProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subgroups = registerOutput<List<SubgroupResponse>>('subgroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubgroupResponse>(guardedValue, (value) => SubgroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subgroupProfile = registerOutput<SubgroupProfileResponse>(
+      'subgroupProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubgroupProfileResponse.fromMap),
+    );
+    subgroups = registerOutput<List<SubgroupResponse>>(
+      'subgroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubgroupResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -257,13 +284,29 @@ class InterconnectGroup extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
     scope = registerOutput<String?>('scope');
-    subgroupProfile = registerOutput<SubgroupProfileResponse>('subgroupProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubgroupProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subgroups = registerOutput<List<SubgroupResponse>>('subgroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubgroupResponse>(guardedValue, (value) => SubgroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subgroupProfile = registerOutput<SubgroupProfileResponse>(
+      'subgroupProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubgroupProfileResponse.fromMap),
+    );
+    subgroups = registerOutput<List<SubgroupResponse>>(
+      'subgroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubgroupResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

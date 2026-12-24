@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterOutpostConfigEtcdPlacement {
+class const ClusterOutpostConfigEtcdPlacement({
   /// Placement group spread level for etcd instances. Valid values: `host`, `rack`.
-  final pulumi.Input<String?>? spreadLevel;
-
-  /// Creates a new [ClusterOutpostConfigEtcdPlacement].
-  /// [spreadLevel] Placement group spread level for etcd instances. Valid values: `host`, `rack`.
-  const ClusterOutpostConfigEtcdPlacement({
-    this.spreadLevel,
-  });
-
+  final pulumi.Input<String?>? spreadLevel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'spreadLevel': ?spreadLevel,
-    };
+    return <String, dynamic>{'spreadLevel': ?spreadLevel};
   }
 
-  factory ClusterOutpostConfigEtcdPlacement.fromMap(Map<String, dynamic> map) {
-    return ClusterOutpostConfigEtcdPlacement(
-      spreadLevel: (() { final guardedValue = map['spreadLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      spreadLevel: pulumi.decodeOptionalInput(
+        map['spreadLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,9 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StandardsSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_securityhub_standards_subscription_standards_subscription_args_doc}
-class StandardsSubscriptionArgs {
+class const StandardsSubscriptionArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARN of a standard - see below.
   ///
   /// Currently available standards (remember to replace `${var.partition}` and `${var.region}` as appropriate):
@@ -24,27 +25,19 @@ class StandardsSubscriptionArgs {
   /// | NIST SP 800-171 Rev. 2                   | `arn:${var.partition}:securityhub:${var.region}::standards/nist-800-171/v/2.0.0`                             |
   /// | PCI DSS  v3.2.1                          | `arn:${var.partition}:securityhub:${var.region}::standards/pci-dss/v/3.2.1`                                  |
   /// | PCI DSS  v4.0.1                          | `arn:${var.partition}:securityhub:${var.region}::standards/pci-dss/v/4.0.1`                                  |
-  final pulumi.Input<String> standardsArn;
-
-  /// Creates a new [StandardsSubscriptionArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [standardsArn] The ARN of a standard - see below.
-  const StandardsSubscriptionArgs({
-    this.region,
-    required this.standardsArn,
-  });
-
+  required final pulumi.Input<String> standardsArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'standardsArn': standardsArn,
-    };
+    return <String, dynamic>{'region': ?region, 'standardsArn': standardsArn};
   }
 
-  factory StandardsSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return StandardsSubscriptionArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      standardsArn: pulumi.Input.fromValue(map['standardsArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      standardsArn: pulumi.decodeInput(
+        map['standardsArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

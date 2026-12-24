@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_monitor_app_monitor_configuration.dart';
 import 'app_monitor_args.dart';
 import 'app_monitor_custom_events.dart';
@@ -128,27 +129,39 @@ import 'app_monitor_state.dart';
 /// ```
 class AppMonitor extends pulumi.CustomResource {
   /// configuration data for the app monitor. See appMonitorConfiguration below.
-  late final pulumi.Output<AppMonitorAppMonitorConfiguration> appMonitorConfiguration;
+  late final pulumi.Output<AppMonitorAppMonitorConfiguration>
+  appMonitorConfiguration;
+
   /// The unique ID of the app monitor. Useful for JS templates.
   late final pulumi.Output<String> appMonitorId;
+
   /// ARN specifying the app monitor.
   late final pulumi.Output<String> arn;
+
   /// Specifies whether this app monitor allows the web client to define and send custom events. If you omit this parameter, custom events are `DISABLED`. See customEvents below.
   late final pulumi.Output<AppMonitorCustomEvents> customEvents;
+
   /// Data collected by RUM is kept by RUM for 30 days and then deleted. This parameter specifies whether RUM sends a copy of this telemetry data to Amazon CloudWatch Logs in your account. This enables you to keep the telemetry data for more than 30 days, but it does incur Amazon CloudWatch Logs charges. Default value is `false`.
   late final pulumi.Output<bool?> cwLogEnabled;
+
   /// The name of the log group where the copies are stored.
   late final pulumi.Output<String> cwLogGroup;
+
   /// The top-level internet domain name for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
   late final pulumi.Output<String?> domain;
+
   /// A list of internet domain names for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
   late final pulumi.Output<List<String>?> domainLists;
+
   /// The name of the log stream.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -161,23 +174,51 @@ class AppMonitor extends pulumi.CustomResource {
     AppMonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rum/appMonitor:AppMonitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>('appMonitorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorAppMonitorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:rum/appMonitor:AppMonitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>(
+      'appMonitorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppMonitorAppMonitorConfiguration.fromMap,
+      ),
+    );
     appMonitorId = registerOutput<String>('appMonitorId');
     arn = registerOutput<String>('arn');
-    customEvents = registerOutput<AppMonitorCustomEvents>('customEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorCustomEvents.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customEvents = registerOutput<AppMonitorCustomEvents>(
+      'customEvents',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppMonitorCustomEvents.fromMap),
+    );
     cwLogEnabled = registerOutput<bool?>('cwLogEnabled');
     cwLogGroup = registerOutput<String>('cwLogGroup');
     domain = registerOutput<String?>('domain');
-    domainLists = registerOutput<List<String>?>('domainLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainLists = registerOutput<List<String>?>(
+      'domainLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AppMonitor] resource's state with the given [name] and [id].
@@ -199,23 +240,51 @@ class AppMonitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rum/appMonitor:AppMonitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>('appMonitorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorAppMonitorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:rum/appMonitor:AppMonitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>(
+      'appMonitorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppMonitorAppMonitorConfiguration.fromMap,
+      ),
+    );
     appMonitorId = registerOutput<String>('appMonitorId');
     arn = registerOutput<String>('arn');
-    customEvents = registerOutput<AppMonitorCustomEvents>('customEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorCustomEvents.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customEvents = registerOutput<AppMonitorCustomEvents>(
+      'customEvents',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppMonitorCustomEvents.fromMap),
+    );
     cwLogEnabled = registerOutput<bool?>('cwLogEnabled');
     cwLogGroup = registerOutput<String>('cwLogGroup');
     domain = registerOutput<String?>('domain');
-    domainLists = registerOutput<List<String>?>('domainLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainLists = registerOutput<List<String>?>(
+      'domainLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AppMonitor] resource.
@@ -227,17 +296,45 @@ class AppMonitor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>('appMonitorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorAppMonitorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appMonitorConfiguration = registerOutput<AppMonitorAppMonitorConfiguration>(
+      'appMonitorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppMonitorAppMonitorConfiguration.fromMap,
+      ),
+    );
     appMonitorId = registerOutput<String>('appMonitorId');
     arn = registerOutput<String>('arn');
-    customEvents = registerOutput<AppMonitorCustomEvents>('customEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppMonitorCustomEvents.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customEvents = registerOutput<AppMonitorCustomEvents>(
+      'customEvents',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppMonitorCustomEvents.fromMap),
+    );
     cwLogEnabled = registerOutput<bool?>('cwLogEnabled');
     cwLogGroup = registerOutput<String>('cwLogGroup');
     domain = registerOutput<String?>('domain');
-    domainLists = registerOutput<List<String>?>('domainLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    domainLists = registerOutput<List<String>?>(
+      'domainLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

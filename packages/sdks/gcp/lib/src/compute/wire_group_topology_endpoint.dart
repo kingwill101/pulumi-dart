@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WireGroupTopologyEndpoint {
+class const WireGroupTopologyEndpoint({
   /// (Output)
-  final pulumi.Input<String?>? city;
+  final pulumi.Input<String?>? city,
+
   /// (Output)
-  final pulumi.Input<String?>? label;
-
-  /// Creates a new [WireGroupTopologyEndpoint].
-  /// [city] (Output)
-  /// [label] (Output)
-  const WireGroupTopologyEndpoint({
-    this.city,
-    this.label,
-  });
-
+  final pulumi.Input<String?>? label,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'city': ?city,
-      'label': ?label,
-    };
+    return <String, dynamic>{'city': ?city, 'label': ?label};
   }
 
-  factory WireGroupTopologyEndpoint.fromMap(Map<String, dynamic> map) {
-    return WireGroupTopologyEndpoint(
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
     );
   }
 }

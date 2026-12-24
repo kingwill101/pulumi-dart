@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WebhookFilters implements pulumi.PulumiEnum<String> {
+enum WebhookFilters(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stackCreated("stack_created"),
   stackDeleted("stack_deleted"),
   updateSucceeded("update_succeeded"),
@@ -34,16 +35,39 @@ enum WebhookFilters implements pulumi.PulumiEnum<String> {
   environmentRotationSucceeded("environment_rotation_succeeded"),
   environmentRotationFailed("environment_rotation_failed");
 
-  const WebhookFilters(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebhookFilters fromValue(String value) {
-    for (final item in WebhookFilters.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebhookFilters value: $value');
-  }
+  static WebhookFilters fromValue(String value) => switch (value) {
+    "stack_created" => .stackCreated,
+    "stack_deleted" => .stackDeleted,
+    "update_succeeded" => .updateSucceeded,
+    "update_failed" => .updateFailed,
+    "preview_succeeded" => .previewSucceeded,
+    "preview_failed" => .previewFailed,
+    "destroy_succeeded" => .destroySucceeded,
+    "destroy_failed" => .destroyFailed,
+    "refresh_succeeded" => .refreshSucceeded,
+    "refresh_failed" => .refreshFailed,
+    "deployment_queued" => .deploymentQueued,
+    "deployment_started" => .deploymentStarted,
+    "deployment_succeeded" => .deploymentSucceeded,
+    "deployment_failed" => .deploymentFailed,
+    "drift_detected" => .driftDetected,
+    "drift_detection_succeeded" => .driftDetectionSucceeded,
+    "drift_detection_failed" => .driftDetectionFailed,
+    "drift_remediation_succeeded" => .driftRemediationSucceeded,
+    "drift_remediation_failed" => .driftRemediationFailed,
+    "environment_created" => .environmentCreated,
+    "environment_deleted" => .environmentDeleted,
+    "environment_revision_created" => .environmentRevisionCreated,
+    "environment_revision_retracted" => .environmentRevisionRetracted,
+    "environment_revision_tag_created" => .environmentRevisionTagCreated,
+    "environment_revision_tag_deleted" => .environmentRevisionTagDeleted,
+    "environment_revision_tag_updated" => .environmentRevisionTagUpdated,
+    "environment_tag_created" => .environmentTagCreated,
+    "environment_tag_deleted" => .environmentTagDeleted,
+    "environment_tag_updated" => .environmentTagUpdated,
+    "imported_environment_changed" => .importedEnvironmentChanged,
+    "environment_rotation_succeeded" => .environmentRotationSucceeded,
+    "environment_rotation_failed" => .environmentRotationFailed,
+    _ => throw ArgumentError('Unknown WebhookFilters value: $value'),
+  };
 }

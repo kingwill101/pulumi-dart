@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For schedules like: 'recur every month on the 15th' or 'recur every 3 months on the 20th'.
-class AbsoluteMonthlySchedule {
+class const AbsoluteMonthlySchedule({
   /// The date of the month.
-  final pulumi.Input<int> dayOfMonth;
+  required final pulumi.Input<int> dayOfMonth,
+
   /// Specifies the number of months between each set of occurrences.
-  final pulumi.Input<int> intervalMonths;
-
-  /// Creates a new [AbsoluteMonthlySchedule].
-  /// [dayOfMonth] The date of the month.
-  /// [intervalMonths] Specifies the number of months between each set of occurrences.
-  const AbsoluteMonthlySchedule({
-    required this.dayOfMonth,
-    required this.intervalMonths,
-  });
-
+  required final pulumi.Input<int> intervalMonths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfMonth': dayOfMonth,
@@ -24,10 +17,13 @@ class AbsoluteMonthlySchedule {
     };
   }
 
-  factory AbsoluteMonthlySchedule.fromMap(Map<String, dynamic> map) {
-    return AbsoluteMonthlySchedule(
-      dayOfMonth: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dayOfMonth'])),
-      intervalMonths: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['intervalMonths'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfMonth: pulumi.decodeInput(map['dayOfMonth'], pulumi.decodeInt),
+      intervalMonths: pulumi.decodeInput(
+        map['intervalMonths'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

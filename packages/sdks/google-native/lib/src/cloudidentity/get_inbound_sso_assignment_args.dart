@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInboundSsoAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_v1_get_inbound_sso_assignment_args_doc}
-class GetInboundSsoAssignmentArgs {
-  final pulumi.Input<String> inboundSsoAssignmentId;
-
-  /// Creates a new [GetInboundSsoAssignmentArgs].
-  /// [inboundSsoAssignmentId] Required.
-  const GetInboundSsoAssignmentArgs({
-    required this.inboundSsoAssignmentId,
-  });
-
+class const GetInboundSsoAssignmentArgs({
+  required final pulumi.Input<String> inboundSsoAssignmentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inboundSsoAssignmentId': inboundSsoAssignmentId,
-    };
+    return <String, dynamic>{'inboundSsoAssignmentId': inboundSsoAssignmentId};
   }
 
-  factory GetInboundSsoAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetInboundSsoAssignmentArgs(
-      inboundSsoAssignmentId: pulumi.Input.fromValue(map['inboundSsoAssignmentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inboundSsoAssignmentId: pulumi.decodeInput(
+        map['inboundSsoAssignmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

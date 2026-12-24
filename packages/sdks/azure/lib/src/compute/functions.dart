@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_availability_set_args.dart';
 import 'get_availability_set_result.dart';
 import 'get_bastion_host_args.dart';
@@ -193,11 +194,13 @@ pulumi.Output<GetAvailabilitySetResult> getAvailabilitySetOutput(
   GetAvailabilitySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getAvailabilitySet:getAvailabilitySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilitySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getAvailabilitySet:getAvailabilitySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilitySetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Bastion Host.
@@ -351,11 +354,13 @@ pulumi.Output<GetBastionHostResult> getBastionHostOutput(
   GetBastionHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getBastionHost:getBastionHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBastionHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getBastionHost:getBastionHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBastionHostResult.fromMap);
 }
 
 /// Gets information about an existing Confidential Ledger.
@@ -509,11 +514,13 @@ pulumi.Output<GetConfidentialLedgerResult> getConfidentialLedgerOutput(
   GetConfidentialLedgerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getConfidentialLedger:getConfidentialLedger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfidentialLedgerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getConfidentialLedger:getConfidentialLedger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfidentialLedgerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dedicated Host.
@@ -674,11 +681,13 @@ pulumi.Output<GetDedicatedHostResult> getDedicatedHostOutput(
   GetDedicatedHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getDedicatedHost:getDedicatedHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getDedicatedHost:getDedicatedHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHostResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dedicated Host Group.
@@ -832,11 +841,13 @@ pulumi.Output<GetDedicatedHostGroupResult> getDedicatedHostGroupOutput(
   GetDedicatedHostGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getDedicatedHostGroup:getDedicatedHostGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHostGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getDedicatedHostGroup:getDedicatedHostGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHostGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Disk Access.
@@ -990,11 +1001,13 @@ pulumi.Output<GetDiskAccessResult> getDiskAccessOutput(
   GetDiskAccessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getDiskAccess:getDiskAccess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskAccessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getDiskAccess:getDiskAccess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskAccessResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Disk Encryption Set.
@@ -1148,11 +1161,13 @@ pulumi.Output<GetDiskEncryptionSetResult> getDiskEncryptionSetOutput(
   GetDiskEncryptionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getDiskEncryptionSet:getDiskEncryptionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskEncryptionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getDiskEncryptionSet:getDiskEncryptionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskEncryptionSetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Image.
@@ -1306,11 +1321,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Use this data source to access information about existing Images within a Resource Group.
@@ -1443,11 +1460,13 @@ pulumi.Output<GetImagesResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed Disk.
@@ -1601,11 +1620,13 @@ pulumi.Output<GetManagedDiskResult> getManagedDiskOutput(
   GetManagedDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getManagedDisk:getManagedDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getManagedDisk:getManagedDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedDiskResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed Disk.
@@ -1752,11 +1773,13 @@ pulumi.Output<GetManagedDisksResult> getManagedDisksOutput(
   GetManagedDisksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getManagedDisks:getManagedDisks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedDisksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getManagedDisks:getManagedDisks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedDisksResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Orchestrated Virtual Machine Scale Set.
@@ -1893,7 +1916,8 @@ pulumi.Output<GetManagedDisksResult> getManagedDisksOutput(
 /// * `Microsoft.Compute` - 2025-04-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_orchestrated_virtual_machine_scale_set_get_orchestrated_virtual_machine_scale_set_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrchestratedVirtualMachineScaleSetResult> getOrchestratedVirtualMachineScaleSet(
+Future<GetOrchestratedVirtualMachineScaleSetResult>
+getOrchestratedVirtualMachineScaleSet(
   GetOrchestratedVirtualMachineScaleSetArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1906,15 +1930,18 @@ Future<GetOrchestratedVirtualMachineScaleSetResult> getOrchestratedVirtualMachin
   return GetOrchestratedVirtualMachineScaleSetResult.fromMap(result);
 }
 
-pulumi.Output<GetOrchestratedVirtualMachineScaleSetResult> getOrchestratedVirtualMachineScaleSetOutput(
+pulumi.Output<GetOrchestratedVirtualMachineScaleSetResult>
+getOrchestratedVirtualMachineScaleSetOutput(
   GetOrchestratedVirtualMachineScaleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getOrchestratedVirtualMachineScaleSet:getOrchestratedVirtualMachineScaleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrchestratedVirtualMachineScaleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getOrchestratedVirtualMachineScaleSet:getOrchestratedVirtualMachineScaleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrchestratedVirtualMachineScaleSetResult.fromMap);
 }
 
 /// Use this data source to access information about a Platform Image.
@@ -2082,11 +2109,13 @@ pulumi.Output<GetPlatformImageResult> getPlatformImageOutput(
   GetPlatformImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getPlatformImage:getPlatformImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlatformImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getPlatformImage:getPlatformImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlatformImageResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Shared Image within a Shared Image Gallery.
@@ -2233,11 +2262,13 @@ pulumi.Output<GetSharedImageResult> getSharedImageOutput(
   GetSharedImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSharedImage:getSharedImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSharedImage:getSharedImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedImageResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Shared Image Gallery.
@@ -2377,11 +2408,13 @@ pulumi.Output<GetSharedImageGalleryResult> getSharedImageGalleryOutput(
   GetSharedImageGalleryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSharedImageGallery:getSharedImageGallery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedImageGalleryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSharedImageGallery:getSharedImageGallery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedImageGalleryResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Version of a Shared Image within a Shared Image Gallery.
@@ -2535,11 +2568,13 @@ pulumi.Output<GetSharedImageVersionResult> getSharedImageVersionOutput(
   GetSharedImageVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSharedImageVersion:getSharedImageVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedImageVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSharedImageVersion:getSharedImageVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedImageVersionResult.fromMap);
 }
 
 /// Use this data source to access information about existing Versions of a Shared Image within a Shared Image Gallery.
@@ -2686,11 +2721,13 @@ pulumi.Output<GetSharedImageVersionsResult> getSharedImageVersionsOutput(
   GetSharedImageVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSharedImageVersions:getSharedImageVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedImageVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSharedImageVersions:getSharedImageVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedImageVersionsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Snapshot.
@@ -2830,11 +2867,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSnapshot:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSnapshot:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Use this data source to access information about an existing SSH Public Key.
@@ -2988,11 +3027,13 @@ pulumi.Output<GetSshPublicKeyResult> getSshPublicKeyOutput(
   GetSshPublicKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getSshPublicKey:getSshPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshPublicKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getSshPublicKey:getSshPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshPublicKeyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Machine.
@@ -3146,11 +3187,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getVirtualMachine:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getVirtualMachine:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Machine Scale Set.
@@ -3304,9 +3347,11 @@ pulumi.Output<GetVirtualMachineScaleSetResult> getVirtualMachineScaleSetOutput(
   GetVirtualMachineScaleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:compute/getVirtualMachineScaleSet:getVirtualMachineScaleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:compute/getVirtualMachineScaleSet:getVirtualMachineScaleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetResult.fromMap);
 }

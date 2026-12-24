@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes related incident information for the bookmark
-class IncidentInfo {
+class const IncidentInfo({
   /// Incident Id
-  final pulumi.Input<String?>? incidentId;
+  final pulumi.Input<String?>? incidentId,
+
   /// Relation Name
-  final pulumi.Input<String?>? relationName;
+  final pulumi.Input<String?>? relationName,
+
   /// The severity of the incident
-  final pulumi.Input<dynamic>? severity;
+  final pulumi.Input<dynamic>? severity,
+
   /// The title of the incident
-  final pulumi.Input<String?>? title;
-
-  /// Creates a new [IncidentInfo].
-  /// [incidentId] Incident Id
-  /// [relationName] Relation Name
-  /// [severity] The severity of the incident
-  /// [title] The title of the incident
-  const IncidentInfo({
-    this.incidentId,
-    this.relationName,
-    this.severity,
-    this.title,
-  });
-
+  final pulumi.Input<String?>? title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'incidentId': ?incidentId,
@@ -34,12 +25,18 @@ class IncidentInfo {
     };
   }
 
-  factory IncidentInfo.fromMap(Map<String, dynamic> map) {
-    return IncidentInfo(
-      incidentId: (() { final guardedValue = map['incidentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relationName: (() { final guardedValue = map['relationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      incidentId: pulumi.decodeOptionalInput(
+        map['incidentId'],
+        pulumi.decodeString,
+      ),
+      relationName: pulumi.decodeOptionalInput(
+        map['relationName'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeOptionalInput(map['severity'], (value) => value),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
     );
   }
 }

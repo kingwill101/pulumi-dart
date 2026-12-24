@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference {
+class const ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference({
   /// (Output)
   /// Commitment plan to consider when calculating costs for virtual machine
   /// insights and recommendations.
@@ -14,15 +14,18 @@ class ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEngine
   /// COMMITMENT_3_YEAR_MONTHLY_PAYMENTS
   /// COMMITMENT_1_YEAR_UPFRONT_PAYMENT
   /// COMMITMENT_3_YEAR_UPFRONT_PAYMENT
-  final pulumi.Input<String?>? commitmentPlan;
+  final pulumi.Input<String?>? commitmentPlan,
+
   /// (Output)
   /// CPU overcommit ratio.
   /// Acceptable values are between 1.0 and 8.0, with 0.1 increment.
-  final pulumi.Input<double?>? cpuOvercommitRatio;
+  final pulumi.Input<double?>? cpuOvercommitRatio,
+
   /// (Output)
   /// Memory overcommit ratio.
   /// Acceptable values are 1.0, 1.25, 1.5, 1.75 and 2.0.
-  final pulumi.Input<double?>? memoryOvercommitRatio;
+  final pulumi.Input<double?>? memoryOvercommitRatio,
+
   /// (Output)
   /// The Deduplication and Compression ratio is based on the logical (Used
   /// Before) space required to store data before applying deduplication and
@@ -32,35 +35,36 @@ class ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEngine
   /// Before space is 3 GB, but the physical Used After space is 1 GB, the
   /// deduplication and compression ratio is 3x. Acceptable values are
   /// between 1.0 and 4.0.
-  final pulumi.Input<double?>? storageDeduplicationCompressionRatio;
-
-  /// Creates a new [ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference].
-  /// [commitmentPlan] (Output)
-  /// [cpuOvercommitRatio] (Output)
-  /// [memoryOvercommitRatio] (Output)
-  /// [storageDeduplicationCompressionRatio] (Output)
-  const ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference({
-    this.commitmentPlan,
-    this.cpuOvercommitRatio,
-    this.memoryOvercommitRatio,
-    this.storageDeduplicationCompressionRatio,
-  });
-
+  final pulumi.Input<double?>? storageDeduplicationCompressionRatio,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitmentPlan': ?commitmentPlan,
       'cpuOvercommitRatio': ?cpuOvercommitRatio,
       'memoryOvercommitRatio': ?memoryOvercommitRatio,
-      'storageDeduplicationCompressionRatio': ?storageDeduplicationCompressionRatio,
+      'storageDeduplicationCompressionRatio':
+          ?storageDeduplicationCompressionRatio,
     };
   }
 
-  factory ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference.fromMap(Map<String, dynamic> map) {
-    return ReportSummaryGroupFindingPreferenceSetFindingMachinePreferenceVmwareEnginePreference(
-      commitmentPlan: (() { final guardedValue = map['commitmentPlan']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cpuOvercommitRatio: (() { final guardedValue = map['cpuOvercommitRatio']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      memoryOvercommitRatio: (() { final guardedValue = map['memoryOvercommitRatio']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      storageDeduplicationCompressionRatio: (() { final guardedValue = map['storageDeduplicationCompressionRatio']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitmentPlan: pulumi.decodeOptionalInput(
+        map['commitmentPlan'],
+        pulumi.decodeString,
+      ),
+      cpuOvercommitRatio: pulumi.decodeOptionalInput(
+        map['cpuOvercommitRatio'],
+        pulumi.decodeNumber,
+      ),
+      memoryOvercommitRatio: pulumi.decodeOptionalInput(
+        map['memoryOvercommitRatio'],
+        pulumi.decodeNumber,
+      ),
+      storageDeduplicationCompressionRatio: pulumi.decodeOptionalInput(
+        map['storageDeduplicationCompressionRatio'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

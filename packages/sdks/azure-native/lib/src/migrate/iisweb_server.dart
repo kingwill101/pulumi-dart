@@ -1,64 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'operating_system_details.dart';
 
 /// IISWeb server.
-class IISWebServer {
+class const IISWebServer({
   /// Gets or sets the display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Gets or sets list of ip addresses.
-  final pulumi.Input<List<String>?>? ipAddresses;
+  final pulumi.Input<List<String>?>? ipAddresses,
+
   /// Gets or sets the list of machines.
-  final pulumi.Input<List<String>?>? machines;
-  final pulumi.Input<OperatingSystemDetails?>? operatingSystemDetails;
+  final pulumi.Input<List<String>?>? machines,
+  final pulumi.Input<OperatingSystemDetails?>? operatingSystemDetails,
+
   /// Gets or sets the server root configuration location.
-  final pulumi.Input<String?>? rootConfigurationLocation;
+  final pulumi.Input<String?>? rootConfigurationLocation,
+
   /// Gets or sets the run as account id.
-  final pulumi.Input<String?>? runAsAccountId;
+  final pulumi.Input<String?>? runAsAccountId,
+
   /// Gets or sets the server FQDN.
-  final pulumi.Input<String?>? serverFqdn;
+  final pulumi.Input<String?>? serverFqdn,
+
   /// Gets or sets the web server id.
-  final pulumi.Input<String?>? serverId;
+  final pulumi.Input<String?>? serverId,
+
   /// Gets or sets the web server name.
-  final pulumi.Input<String?>? serverName;
+  final pulumi.Input<String?>? serverName,
+
   /// Gets or sets the server version.
-  final pulumi.Input<String?>? version;
+  final pulumi.Input<String?>? version,
+
   /// Gets or sets the list of web applications.
-  final pulumi.Input<List<String>?>? webApplications;
-
-  /// Creates a new [IISWebServer].
-  /// [displayName] Gets or sets the display name.
-  /// [ipAddresses] Gets or sets list of ip addresses.
-  /// [machines] Gets or sets the list of machines.
-  /// [operatingSystemDetails] Optional.
-  /// [rootConfigurationLocation] Gets or sets the server root configuration location.
-  /// [runAsAccountId] Gets or sets the run as account id.
-  /// [serverFqdn] Gets or sets the server FQDN.
-  /// [serverId] Gets or sets the web server id.
-  /// [serverName] Gets or sets the web server name.
-  /// [version] Gets or sets the server version.
-  /// [webApplications] Gets or sets the list of web applications.
-  const IISWebServer({
-    this.displayName,
-    this.ipAddresses,
-    this.machines,
-    this.operatingSystemDetails,
-    this.rootConfigurationLocation,
-    this.runAsAccountId,
-    this.serverFqdn,
-    this.serverId,
-    this.serverName,
-    this.version,
-    this.webApplications,
-  });
-
+  final pulumi.Input<List<String>?>? webApplications,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
       'ipAddresses': ?ipAddresses,
       'machines': ?machines,
-      'operatingSystemDetails': ?pulumi.Input.mapOptionalInputValue<OperatingSystemDetails, Map<String, dynamic>>(operatingSystemDetails, (value) => value.toMap()),
+      'operatingSystemDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            OperatingSystemDetails,
+            Map<String, dynamic>
+          >(operatingSystemDetails, (value) => value.toMap()),
       'rootConfigurationLocation': ?rootConfigurationLocation,
       'runAsAccountId': ?runAsAccountId,
       'serverFqdn': ?serverFqdn,
@@ -69,19 +57,49 @@ class IISWebServer {
     };
   }
 
-  factory IISWebServer.fromMap(Map<String, dynamic> map) {
-    return IISWebServer(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddresses: (() { final guardedValue = map['ipAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      machines: (() { final guardedValue = map['machines']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      operatingSystemDetails: (() { final guardedValue = map['operatingSystemDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(OperatingSystemDetails.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rootConfigurationLocation: (() { final guardedValue = map['rootConfigurationLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runAsAccountId: (() { final guardedValue = map['runAsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverFqdn: (() { final guardedValue = map['serverFqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: (() { final guardedValue = map['serverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webApplications: (() { final guardedValue = map['webApplications']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      ipAddresses: pulumi.decodeOptionalInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      machines: pulumi.decodeOptionalInput(
+        map['machines'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      operatingSystemDetails: pulumi.decodeOptionalObjectInput(
+        map['operatingSystemDetails'],
+        OperatingSystemDetails.fromMap,
+      ),
+      rootConfigurationLocation: pulumi.decodeOptionalInput(
+        map['rootConfigurationLocation'],
+        pulumi.decodeString,
+      ),
+      runAsAccountId: pulumi.decodeOptionalInput(
+        map['runAsAccountId'],
+        pulumi.decodeString,
+      ),
+      serverFqdn: pulumi.decodeOptionalInput(
+        map['serverFqdn'],
+        pulumi.decodeString,
+      ),
+      serverId: pulumi.decodeOptionalInput(
+        map['serverId'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
+      webApplications: pulumi.decodeOptionalInput(
+        map['webApplications'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

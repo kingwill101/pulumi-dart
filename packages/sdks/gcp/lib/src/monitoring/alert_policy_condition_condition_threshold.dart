@@ -1,12 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_policy_condition_condition_threshold_aggregation.dart';
 import 'alert_policy_condition_condition_threshold_denominator_aggregation.dart';
 import 'alert_policy_condition_condition_threshold_forecast_options.dart';
 import 'alert_policy_condition_condition_threshold_trigger.dart';
 
-class AlertPolicyConditionConditionThreshold {
+class const AlertPolicyConditionConditionThreshold({
   /// Specifies the alignment of data points in
   /// individual time series as well as how to
   /// combine the retrieved time series together
@@ -21,7 +22,9 @@ class AlertPolicyConditionConditionThreshold {
   /// ListTimeSeries method when debugging this
   /// field.
   /// Structure is documented below.
-  final pulumi.Input<List<AlertPolicyConditionConditionThresholdAggregation>?>? aggregations;
+  final pulumi.Input<List<AlertPolicyConditionConditionThresholdAggregation>?>?
+  aggregations,
+
   /// The comparison to apply between the time series
   /// (indicated by filter and aggregation) and the threshold
   /// (indicated by threshold_value). The comparison is
@@ -35,7 +38,8 @@ class AlertPolicyConditionConditionThreshold {
   /// by the API. See
   /// https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.alertPolicies#MetricThreshold.
   /// Possible values are: `COMPARISON_GT`, `COMPARISON_GE`, `COMPARISON_LT`, `COMPARISON_LE`, `COMPARISON_EQ`, `COMPARISON_NE`.
-  final pulumi.Input<String> comparison;
+  required final pulumi.Input<String> comparison,
+
   /// Specifies the alignment of data points in
   /// individual time series selected by
   /// denominatorFilter as well as how to combine
@@ -53,7 +57,11 @@ class AlertPolicyConditionConditionThreshold {
   /// is advisable to use the ListTimeSeries
   /// method when debugging this field.
   /// Structure is documented below.
-  final pulumi.Input<List<AlertPolicyConditionConditionThresholdDenominatorAggregation>?>? denominatorAggregations;
+  final pulumi.Input<
+    List<AlertPolicyConditionConditionThresholdDenominatorAggregation>?
+  >?
+  denominatorAggregations,
+
   /// A filter that identifies a time series that
   /// should be used as the denominator of a ratio
   /// that will be compared with the threshold. If
@@ -69,7 +77,8 @@ class AlertPolicyConditionConditionThreshold {
   /// resource labels, and metric labels. This
   /// field may not exceed 2048 Unicode characters
   /// in length.
-  final pulumi.Input<String?>? denominatorFilter;
+  final pulumi.Input<String?>? denominatorFilter,
+
   /// The amount of time that a time series must
   /// violate the threshold to be considered
   /// failing. Currently, only values that are a
@@ -85,12 +94,14 @@ class AlertPolicyConditionConditionThreshold {
   /// generate spurious alerts, but short enough
   /// that unhealthy states are detected and
   /// alerted on quickly.
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// A condition control that determines how
   /// metric-threshold conditions are evaluated when
   /// data stops arriving.
   /// Possible values are: `EVALUATION_MISSING_DATA_INACTIVE`, `EVALUATION_MISSING_DATA_ACTIVE`, `EVALUATION_MISSING_DATA_NO_OP`.
-  final pulumi.Input<String?>? evaluationMissingData;
+  final pulumi.Input<String?>? evaluationMissingData,
+
   /// A filter that identifies which time series
   /// should be compared with the threshold.The
   /// filter is similar to the one that is
@@ -103,7 +114,8 @@ class AlertPolicyConditionConditionThreshold {
   /// resource labels, and metric labels. This
   /// field may not exceed 2048 Unicode characters
   /// in length.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// When this field is present, the `MetricThreshold`
   /// condition forecasts whether the time series is
   /// predicted to violate the threshold within the
@@ -111,10 +123,13 @@ class AlertPolicyConditionConditionThreshold {
   /// `MetricThreshold` tests the current value of the
   /// timeseries against the threshold.
   /// Structure is documented below.
-  final pulumi.Input<AlertPolicyConditionConditionThresholdForecastOptions?>? forecastOptions;
+  final pulumi.Input<AlertPolicyConditionConditionThresholdForecastOptions?>?
+  forecastOptions,
+
   /// A value against which to compare the time
   /// series.
-  final pulumi.Input<double?>? thresholdValue;
+  final pulumi.Input<double?>? thresholdValue,
+
   /// The number/percent of time series for which
   /// the comparison must hold in order for the
   /// condition to trigger. If unspecified, then
@@ -124,59 +139,92 @@ class AlertPolicyConditionConditionThreshold {
   /// or by the ratio, if denominatorFilter and
   /// denominatorAggregations are specified.
   /// Structure is documented below.
-  final pulumi.Input<AlertPolicyConditionConditionThresholdTrigger?>? trigger;
-
-  /// Creates a new [AlertPolicyConditionConditionThreshold].
-  /// [aggregations] Specifies the alignment of data points in
-  /// [comparison] The comparison to apply between the time series
-  /// [denominatorAggregations] Specifies the alignment of data points in
-  /// [denominatorFilter] A filter that identifies a time series that
-  /// [duration] The amount of time that a time series must
-  /// [evaluationMissingData] A condition control that determines how
-  /// [filter] A filter that identifies which time series
-  /// [forecastOptions] When this field is present, the `MetricThreshold`
-  /// [thresholdValue] A value against which to compare the time
-  /// [trigger] The number/percent of time series for which
-  const AlertPolicyConditionConditionThreshold({
-    this.aggregations,
-    required this.comparison,
-    this.denominatorAggregations,
-    this.denominatorFilter,
-    required this.duration,
-    this.evaluationMissingData,
-    this.filter,
-    this.forecastOptions,
-    this.thresholdValue,
-    this.trigger,
-  });
-
+  final pulumi.Input<AlertPolicyConditionConditionThresholdTrigger?>? trigger,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'aggregations': ?pulumi.Input.mapOptionalInputValue<List<AlertPolicyConditionConditionThresholdAggregation>, List<Map<String, dynamic>>>(aggregations, (value) => pulumi.Input.encodeList<AlertPolicyConditionConditionThresholdAggregation, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'aggregations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AlertPolicyConditionConditionThresholdAggregation>,
+            List<Map<String, dynamic>>
+          >(
+            aggregations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AlertPolicyConditionConditionThresholdAggregation,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'comparison': comparison,
-      'denominatorAggregations': ?pulumi.Input.mapOptionalInputValue<List<AlertPolicyConditionConditionThresholdDenominatorAggregation>, List<Map<String, dynamic>>>(denominatorAggregations, (value) => pulumi.Input.encodeList<AlertPolicyConditionConditionThresholdDenominatorAggregation, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'denominatorAggregations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AlertPolicyConditionConditionThresholdDenominatorAggregation>,
+            List<Map<String, dynamic>>
+          >(
+            denominatorAggregations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AlertPolicyConditionConditionThresholdDenominatorAggregation,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'denominatorFilter': ?denominatorFilter,
       'duration': duration,
       'evaluationMissingData': ?evaluationMissingData,
       'filter': ?filter,
-      'forecastOptions': ?pulumi.Input.mapOptionalInputValue<AlertPolicyConditionConditionThresholdForecastOptions, Map<String, dynamic>>(forecastOptions, (value) => value.toMap()),
+      'forecastOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            AlertPolicyConditionConditionThresholdForecastOptions,
+            Map<String, dynamic>
+          >(forecastOptions, (value) => value.toMap()),
       'thresholdValue': ?thresholdValue,
-      'trigger': ?pulumi.Input.mapOptionalInputValue<AlertPolicyConditionConditionThresholdTrigger, Map<String, dynamic>>(trigger, (value) => value.toMap()),
+      'trigger':
+          ?pulumi.Input.mapOptionalInputValue<
+            AlertPolicyConditionConditionThresholdTrigger,
+            Map<String, dynamic>
+          >(trigger, (value) => value.toMap()),
     };
   }
 
-  factory AlertPolicyConditionConditionThreshold.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyConditionConditionThreshold(
-      aggregations: (() { final guardedValue = map['aggregations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AlertPolicyConditionConditionThresholdAggregation>(guardedValue, (value) => AlertPolicyConditionConditionThresholdAggregation.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      comparison: pulumi.Input.fromValue(map['comparison'] as String),
-      denominatorAggregations: (() { final guardedValue = map['denominatorAggregations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AlertPolicyConditionConditionThresholdDenominatorAggregation>(guardedValue, (value) => AlertPolicyConditionConditionThresholdDenominatorAggregation.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      denominatorFilter: (() { final guardedValue = map['denominatorFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      evaluationMissingData: (() { final guardedValue = map['evaluationMissingData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      forecastOptions: (() { final guardedValue = map['forecastOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AlertPolicyConditionConditionThresholdForecastOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      thresholdValue: (() { final guardedValue = map['thresholdValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      trigger: (() { final guardedValue = map['trigger']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AlertPolicyConditionConditionThresholdTrigger.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregations: pulumi.decodeOptionalInput(
+        map['aggregations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPolicyConditionConditionThresholdAggregation.fromMap,
+        ),
+      ),
+      comparison: pulumi.decodeInput(map['comparison'], pulumi.decodeString),
+      denominatorAggregations: pulumi.decodeOptionalInput(
+        map['denominatorAggregations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPolicyConditionConditionThresholdDenominatorAggregation.fromMap,
+        ),
+      ),
+      denominatorFilter: pulumi.decodeOptionalInput(
+        map['denominatorFilter'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      evaluationMissingData: pulumi.decodeOptionalInput(
+        map['evaluationMissingData'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      forecastOptions: pulumi.decodeOptionalObjectInput(
+        map['forecastOptions'],
+        AlertPolicyConditionConditionThresholdForecastOptions.fromMap,
+      ),
+      thresholdValue: pulumi.decodeOptionalInput(
+        map['thresholdValue'],
+        pulumi.decodeNumber,
+      ),
+      trigger: pulumi.decodeOptionalObjectInput(
+        map['trigger'],
+        AlertPolicyConditionConditionThresholdTrigger.fromMap,
+      ),
     );
   }
 }

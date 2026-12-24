@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_spec_args.dart';
 import 'encryption_spec_encryption_spec.dart';
 import 'encryption_spec_state.dart';
@@ -691,8 +692,10 @@ class EncryptionSpec extends pulumi.CustomResource {
   /// A nested object resource.
   /// Structure is documented below.
   late final pulumi.Output<EncryptionSpecEncryptionSpec> encryptionSpec;
+
   /// The location in which the encryptionSpec is to be initialized.
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -706,12 +709,18 @@ class EncryptionSpec extends pulumi.CustomResource {
     EncryptionSpecArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/encryptionSpec:EncryptionSpec',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionSpecEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/encryptionSpec:EncryptionSpec',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionSpecEncryptionSpec.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
   }
@@ -735,12 +744,18 @@ class EncryptionSpec extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/encryptionSpec:EncryptionSpec',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionSpecEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/encryptionSpec:EncryptionSpec',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionSpecEncryptionSpec.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
   }
@@ -754,7 +769,13 @@ class EncryptionSpec extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionSpecEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpec = registerOutput<EncryptionSpecEncryptionSpec>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionSpecEncryptionSpec.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
   }

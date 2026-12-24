@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CanaryTimeline {
+class const CanaryTimeline({
   /// Date and time the canary was created.
-  final pulumi.Input<String?>? created;
+  final pulumi.Input<String?>? created,
+
   /// Date and time the canary was most recently modified.
-  final pulumi.Input<String?>? lastModified;
+  final pulumi.Input<String?>? lastModified,
+
   /// Date and time that the canary's most recent run started.
-  final pulumi.Input<String?>? lastStarted;
+  final pulumi.Input<String?>? lastStarted,
+
   /// Date and time that the canary's most recent run ended.
-  final pulumi.Input<String?>? lastStopped;
-
-  /// Creates a new [CanaryTimeline].
-  /// [created] Date and time the canary was created.
-  /// [lastModified] Date and time the canary was most recently modified.
-  /// [lastStarted] Date and time that the canary's most recent run started.
-  /// [lastStopped] Date and time that the canary's most recent run ended.
-  const CanaryTimeline({
-    this.created,
-    this.lastModified,
-    this.lastStarted,
-    this.lastStopped,
-  });
-
+  final pulumi.Input<String?>? lastStopped,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': ?created,
@@ -33,12 +24,21 @@ class CanaryTimeline {
     };
   }
 
-  factory CanaryTimeline.fromMap(Map<String, dynamic> map) {
-    return CanaryTimeline(
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastStarted: (() { final guardedValue = map['lastStarted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastStopped: (() { final guardedValue = map['lastStopped']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeString),
+      lastModified: pulumi.decodeOptionalInput(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      lastStarted: pulumi.decodeOptionalInput(
+        map['lastStarted'],
+        pulumi.decodeString,
+      ),
+      lastStopped: pulumi.decodeOptionalInput(
+        map['lastStopped'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

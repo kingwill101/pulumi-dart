@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogAnalyticsConfigurationResponse {
-  final pulumi.Input<String?>? customerId;
-
-  /// Creates a new [LogAnalyticsConfigurationResponse].
-  /// [customerId] Optional.
-  const LogAnalyticsConfigurationResponse({
-    this.customerId,
-  });
-
+class const LogAnalyticsConfigurationResponse({
+  final pulumi.Input<String?>? customerId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customerId': ?customerId,
-    };
+    return <String, dynamic>{'customerId': ?customerId};
   }
 
-  factory LogAnalyticsConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsConfigurationResponse(
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

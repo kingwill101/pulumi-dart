@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routine_args.dart';
 import 'routine_argument.dart';
 import 'routine_external_runtime_options.dart';
@@ -2984,17 +2985,22 @@ class Routine extends pulumi.CustomResource {
   /// Input/output argument of a function or a stored procedure.
   /// Structure is documented below.
   late final pulumi.Output<List<RoutineArgument>?> arguments;
+
   /// The time when this routine was created, in milliseconds since the
   /// epoch.
   late final pulumi.Output<int> creationTime;
+
   /// If set to DATA_MASKING, the function is validated and made available as a masking function. For more information, see https://cloud.google.com/bigquery/docs/user-defined-functions#custom-mask
   /// Possible values are: `DATA_MASKING`.
   late final pulumi.Output<String?> dataGovernanceType;
+
   /// The ID of the dataset containing this routine
   late final pulumi.Output<String> datasetId;
+
   /// The body of the routine. For functions, this is the expression in the AS clause.
   /// If language=SQL, it is the substring inside (but excluding) the parentheses.
   late final pulumi.Output<String> definitionBody;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3002,40 +3008,52 @@ class Routine extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the routine if defined.
   late final pulumi.Output<String?> description;
+
   /// The determinism level of the JavaScript UDF if defined.
   /// Possible values are: `DETERMINISM_LEVEL_UNSPECIFIED`, `DETERMINISTIC`, `NOT_DETERMINISTIC`.
   late final pulumi.Output<String?> determinismLevel;
+
   /// (Optional, Beta)
   /// Options for the runtime of the external system.
   /// This field is only applicable for Python UDFs.
   /// Structure is documented below.
-  late final pulumi.Output<RoutineExternalRuntimeOptions?> externalRuntimeOptions;
+  late final pulumi.Output<RoutineExternalRuntimeOptions?>
+  externalRuntimeOptions;
+
   /// Optional. If language = "JAVASCRIPT", this field stores the path of the
   /// imported JAVASCRIPT libraries.
   late final pulumi.Output<List<String>?> importedLibraries;
+
   /// The language of the routine.
   /// Possible values are: `SQL`, `JAVASCRIPT`, `PYTHON`, `JAVA`, `SCALA`.
   late final pulumi.Output<String?> language;
+
   /// The time when this routine was modified, in milliseconds since the
   /// epoch.
   late final pulumi.Output<int> lastModifiedTime;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// (Optional, Beta)
   /// Options for a user-defined Python function.
   /// Structure is documented below.
   late final pulumi.Output<RoutinePythonOptions?> pythonOptions;
+
   /// Remote function specific options.
   /// Structure is documented below.
   late final pulumi.Output<RoutineRemoteFunctionOptions?> remoteFunctionOptions;
+
   /// Optional. Can be set only if routineType = "TABLE_VALUED_FUNCTION".
   /// If absent, the return table type is inferred from definitionBody at query time in each query
   /// that references this routine. If present, then the columns in the evaluated table result will
   /// be cast to match the column types specificed in return table type, at query time.
   late final pulumi.Output<String?> returnTableType;
+
   /// A JSON schema for the return type. Optional if language = "SQL"; required otherwise.
   /// If absent, the return type is inferred from definitionBody at query time in each query
   /// that references this routine. If present, then the evaluated result will be cast to
@@ -3046,14 +3064,18 @@ class Routine extends pulumi.CustomResource {
   /// cannot suppress the recurring diff this causes. As a workaround, we recommend using
   /// the schema as returned by the API.
   late final pulumi.Output<String?> returnType;
+
   /// The ID of the the routine. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters.
   late final pulumi.Output<String> routineId;
+
   /// The type of routine.
   /// Possible values are: `SCALAR_FUNCTION`, `PROCEDURE`, `TABLE_VALUED_FUNCTION`.
   late final pulumi.Output<String> routineType;
+
   /// Optional. The security mode of the routine, if defined. If not defined, the security mode is automatically determined from the routine's configuration.
   /// Possible values are: `DEFINER`, `INVOKER`.
   late final pulumi.Output<String?> securityMode;
+
   /// Optional. If language is one of "PYTHON", "JAVA", "SCALA", this field stores the options for spark stored procedure.
   /// Structure is documented below.
   late final pulumi.Output<RoutineSparkOptions?> sparkOptions;
@@ -3067,12 +3089,18 @@ class Routine extends pulumi.CustomResource {
     RoutineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/routine:Routine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    arguments = registerOutput<List<RoutineArgument>?>('arguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutineArgument>(guardedValue, (value) => RoutineArgument.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigquery/routine:Routine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    arguments = registerOutput<List<RoutineArgument>?>(
+      'arguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutineArgument.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     dataGovernanceType = registerOutput<String?>('dataGovernanceType');
     datasetId = registerOutput<String>('datasetId');
@@ -3080,19 +3108,45 @@ class Routine extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     determinismLevel = registerOutput<String?>('determinismLevel');
-    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>('externalRuntimeOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineExternalRuntimeOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    importedLibraries = registerOutput<List<String>?>('importedLibraries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>(
+      'externalRuntimeOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineExternalRuntimeOptions.fromMap,
+      ),
+    );
+    importedLibraries = registerOutput<List<String>?>(
+      'importedLibraries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     language = registerOutput<String?>('language');
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     project = registerOutput<String>('project');
-    pythonOptions = registerOutput<RoutinePythonOptions?>('pythonOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutinePythonOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>('remoteFunctionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineRemoteFunctionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pythonOptions = registerOutput<RoutinePythonOptions?>(
+      'pythonOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutinePythonOptions.fromMap),
+    );
+    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>(
+      'remoteFunctionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineRemoteFunctionOptions.fromMap,
+      ),
+    );
     returnTableType = registerOutput<String?>('returnTableType');
     returnType = registerOutput<String?>('returnType');
     routineId = registerOutput<String>('routineId');
     routineType = registerOutput<String>('routineType');
     securityMode = registerOutput<String?>('securityMode');
-    sparkOptions = registerOutput<RoutineSparkOptions?>('sparkOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineSparkOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkOptions = registerOutput<RoutineSparkOptions?>(
+      'sparkOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutineSparkOptions.fromMap),
+    );
   }
 
   /// Gets an existing [Routine] resource's state with the given [name] and [id].
@@ -3114,12 +3168,18 @@ class Routine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/routine:Routine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    arguments = registerOutput<List<RoutineArgument>?>('arguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutineArgument>(guardedValue, (value) => RoutineArgument.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigquery/routine:Routine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    arguments = registerOutput<List<RoutineArgument>?>(
+      'arguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutineArgument.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     dataGovernanceType = registerOutput<String?>('dataGovernanceType');
     datasetId = registerOutput<String>('datasetId');
@@ -3127,19 +3187,45 @@ class Routine extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     determinismLevel = registerOutput<String?>('determinismLevel');
-    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>('externalRuntimeOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineExternalRuntimeOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    importedLibraries = registerOutput<List<String>?>('importedLibraries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>(
+      'externalRuntimeOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineExternalRuntimeOptions.fromMap,
+      ),
+    );
+    importedLibraries = registerOutput<List<String>?>(
+      'importedLibraries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     language = registerOutput<String?>('language');
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     project = registerOutput<String>('project');
-    pythonOptions = registerOutput<RoutinePythonOptions?>('pythonOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutinePythonOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>('remoteFunctionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineRemoteFunctionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pythonOptions = registerOutput<RoutinePythonOptions?>(
+      'pythonOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutinePythonOptions.fromMap),
+    );
+    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>(
+      'remoteFunctionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineRemoteFunctionOptions.fromMap,
+      ),
+    );
     returnTableType = registerOutput<String?>('returnTableType');
     returnType = registerOutput<String?>('returnType');
     routineId = registerOutput<String>('routineId');
     routineType = registerOutput<String>('routineType');
     securityMode = registerOutput<String?>('securityMode');
-    sparkOptions = registerOutput<RoutineSparkOptions?>('sparkOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineSparkOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkOptions = registerOutput<RoutineSparkOptions?>(
+      'sparkOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutineSparkOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Routine] resource.
@@ -3151,7 +3237,13 @@ class Routine extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    arguments = registerOutput<List<RoutineArgument>?>('arguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutineArgument>(guardedValue, (value) => RoutineArgument.fromMap((value as Map).cast<String, dynamic>())); });
+    arguments = registerOutput<List<RoutineArgument>?>(
+      'arguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutineArgument.fromMap),
+      ),
+    );
     creationTime = registerOutput<int>('creationTime');
     dataGovernanceType = registerOutput<String?>('dataGovernanceType');
     datasetId = registerOutput<String>('datasetId');
@@ -3159,18 +3251,44 @@ class Routine extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     determinismLevel = registerOutput<String?>('determinismLevel');
-    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>('externalRuntimeOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineExternalRuntimeOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    importedLibraries = registerOutput<List<String>?>('importedLibraries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    externalRuntimeOptions = registerOutput<RoutineExternalRuntimeOptions?>(
+      'externalRuntimeOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineExternalRuntimeOptions.fromMap,
+      ),
+    );
+    importedLibraries = registerOutput<List<String>?>(
+      'importedLibraries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     language = registerOutput<String?>('language');
     lastModifiedTime = registerOutput<int>('lastModifiedTime');
     project = registerOutput<String>('project');
-    pythonOptions = registerOutput<RoutinePythonOptions?>('pythonOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutinePythonOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>('remoteFunctionOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineRemoteFunctionOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pythonOptions = registerOutput<RoutinePythonOptions?>(
+      'pythonOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutinePythonOptions.fromMap),
+    );
+    remoteFunctionOptions = registerOutput<RoutineRemoteFunctionOptions?>(
+      'remoteFunctionOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoutineRemoteFunctionOptions.fromMap,
+      ),
+    );
     returnTableType = registerOutput<String?>('returnTableType');
     returnType = registerOutput<String?>('returnType');
     routineId = registerOutput<String>('routineId');
     routineType = registerOutput<String>('routineType');
     securityMode = registerOutput<String?>('securityMode');
-    sparkOptions = registerOutput<RoutineSparkOptions?>('sparkOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutineSparkOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkOptions = registerOutput<RoutineSparkOptions?>(
+      'sparkOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RoutineSparkOptions.fromMap),
+    );
   }
 }

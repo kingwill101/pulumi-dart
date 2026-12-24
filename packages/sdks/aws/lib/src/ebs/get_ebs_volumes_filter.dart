@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEbsVolumesFilter {
+class const GetEbsVolumesFilter({
   /// Name of the field to filter by, as defined by
   /// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVolumes.html).
   /// For example, if matching against the `size` filter, use:
@@ -150,30 +150,23 @@ class GetEbsVolumesFilter {
   ///               - '10'
   ///               - '20'
   /// ```
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Set of values that are accepted for the given field.
   /// EBS Volume IDs will be selected if any one of the given values match.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetEbsVolumesFilter].
-  /// [name] Name of the field to filter by, as defined by
-  /// [values] Set of values that are accepted for the given field.
-  const GetEbsVolumesFilter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory GetEbsVolumesFilter.fromMap(Map<String, dynamic> map) {
-    return GetEbsVolumesFilter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

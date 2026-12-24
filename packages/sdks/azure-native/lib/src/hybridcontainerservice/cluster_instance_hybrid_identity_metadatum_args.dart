@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClusterInstanceHybridIdentityMetadatum.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcontainerservice_cluster_instance_hybrid_identity_metadatum_args_doc}
-class ClusterInstanceHybridIdentityMetadatumArgs {
+class const ClusterInstanceHybridIdentityMetadatumArgs({
   /// The fully qualified Azure Resource Manager identifier of the connected cluster resource.
-  final pulumi.Input<String> connectedClusterResourceUri;
+  required final pulumi.Input<String> connectedClusterResourceUri,
+
   /// Onboarding public key for provisioning the Managed identity for the connected cluster.
-  final pulumi.Input<String?>? publicKey;
+  final pulumi.Input<String?>? publicKey,
+
   /// Unique id of the parent provisioned cluster resource.
-  final pulumi.Input<String?>? resourceUid;
-
-  /// Creates a new [ClusterInstanceHybridIdentityMetadatumArgs].
-  /// [connectedClusterResourceUri] The fully qualified Azure Resource Manager identifier of the connected cluster resource.
-  /// [publicKey] Onboarding public key for provisioning the Managed identity for the connected cluster.
-  /// [resourceUid] Unique id of the parent provisioned cluster resource.
-  const ClusterInstanceHybridIdentityMetadatumArgs({
-    required this.connectedClusterResourceUri,
-    this.publicKey,
-    this.resourceUid,
-  });
-
+  final pulumi.Input<String?>? resourceUid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectedClusterResourceUri': connectedClusterResourceUri,
@@ -32,11 +24,20 @@ class ClusterInstanceHybridIdentityMetadatumArgs {
     };
   }
 
-  factory ClusterInstanceHybridIdentityMetadatumArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterInstanceHybridIdentityMetadatumArgs(
-      connectedClusterResourceUri: pulumi.Input.fromValue(map['connectedClusterResourceUri'] as String),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUid: (() { final guardedValue = map['resourceUid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectedClusterResourceUri: pulumi.decodeInput(
+        map['connectedClusterResourceUri'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
+      resourceUid: pulumi.decodeOptionalInput(
+        map['resourceUid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

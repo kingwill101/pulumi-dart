@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadIdentityPoolProviderOidc {
+class const WorkloadIdentityPoolProviderOidc({
   /// Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange
   /// requests are rejected if the token audience does not match one of the configured
   /// values. Each audience may be at most 256 characters. A maximum of 10 audiences may
@@ -14,7 +14,8 @@ class WorkloadIdentityPoolProviderOidc {
   /// //iam.googleapis.com/projects/<project-number>/locations/<location>/workloadIdentityPools/<pool-id>/providers/<provider-id>
   /// https://iam.googleapis.com/projects/<project-number>/locations/<location>/workloadIdentityPools/<pool-id>/providers/<provider-id>
   /// ```
-  final pulumi.Input<List<String>?>? allowedAudiences;
+  final pulumi.Input<List<String>?>? allowedAudiences,
+
   /// The URL to fetch the OIDC discovery document from, overriding the default URL
   /// derived from `issuerUri`. If not set, `discoveryUri` defaults to `issuerUri`
   /// with `/.well-known/openid-configuration` appended, as per the OpenID Connect
@@ -32,9 +33,11 @@ class WorkloadIdentityPoolProviderOidc {
   /// * The well-known path segment is appended under the issuer path (for
   /// example, `https://example.com/tenant1/.well-known/openid-configuration`
   /// for issuer `https://example.com/tenant1`).
-  final pulumi.Input<String?>? discoveryUri;
+  final pulumi.Input<String?>? discoveryUri,
+
   /// The OIDC issuer URL.
-  final pulumi.Input<String> issuerUri;
+  required final pulumi.Input<String> issuerUri,
+
   /// OIDC JWKs in JSON String format. For details on definition of a
   /// JWK, see https:tools.ietf.org/html/rfc7517. If not set, then we
   /// use the `jwksUri` from the discovery document fetched from the
@@ -58,20 +61,8 @@ class WorkloadIdentityPoolProviderOidc {
   /// ]
   /// }
   /// ```
-  final pulumi.Input<String?>? jwksJson;
-
-  /// Creates a new [WorkloadIdentityPoolProviderOidc].
-  /// [allowedAudiences] Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange
-  /// [discoveryUri] The URL to fetch the OIDC discovery document from, overriding the default URL
-  /// [issuerUri] The OIDC issuer URL.
-  /// [jwksJson] OIDC JWKs in JSON String format. For details on definition of a
-  const WorkloadIdentityPoolProviderOidc({
-    this.allowedAudiences,
-    this.discoveryUri,
-    required this.issuerUri,
-    this.jwksJson,
-  });
-
+  final pulumi.Input<String?>? jwksJson,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAudiences': ?allowedAudiences,
@@ -81,12 +72,21 @@ class WorkloadIdentityPoolProviderOidc {
     };
   }
 
-  factory WorkloadIdentityPoolProviderOidc.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityPoolProviderOidc(
-      allowedAudiences: (() { final guardedValue = map['allowedAudiences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      discoveryUri: (() { final guardedValue = map['discoveryUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuerUri: pulumi.Input.fromValue(map['issuerUri'] as String),
-      jwksJson: (() { final guardedValue = map['jwksJson']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAudiences: pulumi.decodeOptionalInput(
+        map['allowedAudiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      discoveryUri: pulumi.decodeOptionalInput(
+        map['discoveryUri'],
+        pulumi.decodeString,
+      ),
+      issuerUri: pulumi.decodeInput(map['issuerUri'], pulumi.decodeString),
+      jwksJson: pulumi.decodeOptionalInput(
+        map['jwksJson'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

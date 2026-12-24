@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The entity reference.
-class EntityReference {
+class const EntityReference({
   /// The name of this referenced entity.
-  final pulumi.Input<String?>? referenceName;
+  final pulumi.Input<String?>? referenceName,
+
   /// The type of this referenced entity.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [EntityReference].
-  /// [referenceName] The name of this referenced entity.
-  /// [type] The type of this referenced entity.
-  const EntityReference({
-    this.referenceName,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceName': ?referenceName,
-      'type': ?type,
-    };
+    return <String, dynamic>{'referenceName': ?referenceName, 'type': ?type};
   }
 
-  factory EntityReference.fromMap(Map<String, dynamic> map) {
-    return EntityReference(
-      referenceName: (() { final guardedValue = map['referenceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceName: pulumi.decodeOptionalInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

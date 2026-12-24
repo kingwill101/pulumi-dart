@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizedOrgsDesc.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_v1_get_authorized_orgs_desc_args_doc}
-class GetAuthorizedOrgsDescArgs {
-  final pulumi.Input<String> accessPolicyId;
-  final pulumi.Input<String> authorizedOrgsDescId;
-
-  /// Creates a new [GetAuthorizedOrgsDescArgs].
-  /// [accessPolicyId] Required.
-  /// [authorizedOrgsDescId] Required.
-  const GetAuthorizedOrgsDescArgs({
-    required this.accessPolicyId,
-    required this.authorizedOrgsDescId,
-  });
-
+class const GetAuthorizedOrgsDescArgs({
+  required final pulumi.Input<String> accessPolicyId,
+  required final pulumi.Input<String> authorizedOrgsDescId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyId': accessPolicyId,
@@ -25,10 +17,16 @@ class GetAuthorizedOrgsDescArgs {
     };
   }
 
-  factory GetAuthorizedOrgsDescArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizedOrgsDescArgs(
-      accessPolicyId: pulumi.Input.fromValue(map['accessPolicyId'] as String),
-      authorizedOrgsDescId: pulumi.Input.fromValue(map['authorizedOrgsDescId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyId: pulumi.decodeInput(
+        map['accessPolicyId'],
+        pulumi.decodeString,
+      ),
+      authorizedOrgsDescId: pulumi.decodeInput(
+        map['authorizedOrgsDescId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Database.
 /// {@endtemplate}
 /// {@macro pulumi_timestreamwrite_database_database_args_doc}
-class DatabaseArgs {
+class const DatabaseArgs({
   /// Name of the Timestream database. Minimum length of 3. Maximum length of 64.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// ARN (not Alias ARN) of the KMS key to be used to encrypt the data stored in the database. If the KMS key is not specified, the database will be encrypted with a Timestream managed KMS key located in your account. Refer to [AWS managed KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) for more info.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [DatabaseArgs].
-  /// [databaseName] Name of the Timestream database. Minimum length of 3. Maximum length of 64.
-  /// [kmsKeyId] ARN (not Alias ARN) of the KMS key to be used to encrypt the data stored in the database. If the KMS key is not specified, the database will be encrypted with a Timestream managed KMS key located in your account. Refer to [AWS managed KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) for more info.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const DatabaseArgs({
-    required this.databaseName,
-    this.kmsKeyId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -37,12 +28,21 @@ class DatabaseArgs {
     };
   }
 
-  factory DatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

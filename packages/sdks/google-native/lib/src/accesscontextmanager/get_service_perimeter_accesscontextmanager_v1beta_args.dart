@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServicePerimeter.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_v1beta_get_service_perimeter_accesscontextmanager_v1beta_args_doc}
-class GetServicePerimeterAccesscontextmanagerV1betaArgs {
-  final pulumi.Input<String> accessPolicyId;
-  final pulumi.Input<String> servicePerimeterId;
-
-  /// Creates a new [GetServicePerimeterAccesscontextmanagerV1betaArgs].
-  /// [accessPolicyId] Required.
-  /// [servicePerimeterId] Required.
-  const GetServicePerimeterAccesscontextmanagerV1betaArgs({
-    required this.accessPolicyId,
-    required this.servicePerimeterId,
-  });
-
+class const GetServicePerimeterAccesscontextmanagerV1betaArgs({
+  required final pulumi.Input<String> accessPolicyId,
+  required final pulumi.Input<String> servicePerimeterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyId': accessPolicyId,
@@ -25,10 +17,16 @@ class GetServicePerimeterAccesscontextmanagerV1betaArgs {
     };
   }
 
-  factory GetServicePerimeterAccesscontextmanagerV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetServicePerimeterAccesscontextmanagerV1betaArgs(
-      accessPolicyId: pulumi.Input.fromValue(map['accessPolicyId'] as String),
-      servicePerimeterId: pulumi.Input.fromValue(map['servicePerimeterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyId: pulumi.decodeInput(
+        map['accessPolicyId'],
+        pulumi.decodeString,
+      ),
+      servicePerimeterId: pulumi.decodeInput(
+        map['servicePerimeterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

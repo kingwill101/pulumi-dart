@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolToolFakeConfigCodeBlock {
+class const ToolToolFakeConfigCodeBlock({
   /// Python code which will be invoked in tool fake mode.
-  final pulumi.Input<String> pythonCode;
-
-  /// Creates a new [ToolToolFakeConfigCodeBlock].
-  /// [pythonCode] Python code which will be invoked in tool fake mode.
-  const ToolToolFakeConfigCodeBlock({
-    required this.pythonCode,
-  });
-
+  required final pulumi.Input<String> pythonCode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pythonCode': pythonCode,
-    };
+    return <String, dynamic>{'pythonCode': pythonCode};
   }
 
-  factory ToolToolFakeConfigCodeBlock.fromMap(Map<String, dynamic> map) {
-    return ToolToolFakeConfigCodeBlock(
-      pythonCode: pulumi.Input.fromValue(map['pythonCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pythonCode: pulumi.decodeInput(map['pythonCode'], pulumi.decodeString),
     );
   }
 }

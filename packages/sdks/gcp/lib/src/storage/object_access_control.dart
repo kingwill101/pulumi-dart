@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'object_access_control_args.dart';
 import 'object_access_control_project_team.dart';
 import 'object_access_control_state.dart';
@@ -257,6 +258,7 @@ import 'object_access_control_state.dart';
 class ObjectAccessControl extends pulumi.CustomResource {
   /// The name of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -264,10 +266,13 @@ class ObjectAccessControl extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The domain associated with the entity.
   late final pulumi.Output<String> domain;
+
   /// The email address associated with the entity.
   late final pulumi.Output<String> email;
+
   /// The entity holding the permission, in one of the following forms:
   /// * user-{{userId}}
   /// * user-{{email}} (such as "user-liz@example.com")
@@ -278,15 +283,20 @@ class ObjectAccessControl extends pulumi.CustomResource {
   /// * allUsers
   /// * allAuthenticatedUsers
   late final pulumi.Output<String> entity;
+
   /// The ID for the entity
   late final pulumi.Output<String> entityId;
+
   /// The content generation of the object, if applied to an object.
   late final pulumi.Output<int> generation;
+
   /// The name of the object to apply the access control to.
   late final pulumi.Output<String> object_;
+
   /// The project team associated with the entity
   /// Structure is documented below.
   late final pulumi.Output<List<ObjectAccessControlProjectTeam>> projectTeams;
+
   /// The access permission for the entity.
   /// Possible values are: `OWNER`, `READER`.
   late final pulumi.Output<String> role;
@@ -300,11 +310,11 @@ class ObjectAccessControl extends pulumi.CustomResource {
     ObjectAccessControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/objectAccessControl:ObjectAccessControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/objectAccessControl:ObjectAccessControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
@@ -313,7 +323,16 @@ class ObjectAccessControl extends pulumi.CustomResource {
     entityId = registerOutput<String>('entityId');
     generation = registerOutput<int>('generation');
     object_ = registerOutput<String>('object');
-    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>('projectTeams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectAccessControlProjectTeam>(guardedValue, (value) => ObjectAccessControlProjectTeam.fromMap((value as Map).cast<String, dynamic>())); });
+    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>(
+      'projectTeams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectAccessControlProjectTeam.fromMap,
+        ),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 
@@ -336,11 +355,11 @@ class ObjectAccessControl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/objectAccessControl:ObjectAccessControl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/objectAccessControl:ObjectAccessControl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
@@ -349,7 +368,16 @@ class ObjectAccessControl extends pulumi.CustomResource {
     entityId = registerOutput<String>('entityId');
     generation = registerOutput<int>('generation');
     object_ = registerOutput<String>('object');
-    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>('projectTeams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectAccessControlProjectTeam>(guardedValue, (value) => ObjectAccessControlProjectTeam.fromMap((value as Map).cast<String, dynamic>())); });
+    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>(
+      'projectTeams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectAccessControlProjectTeam.fromMap,
+        ),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 
@@ -370,7 +398,16 @@ class ObjectAccessControl extends pulumi.CustomResource {
     entityId = registerOutput<String>('entityId');
     generation = registerOutput<int>('generation');
     object_ = registerOutput<String>('object');
-    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>('projectTeams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectAccessControlProjectTeam>(guardedValue, (value) => ObjectAccessControlProjectTeam.fromMap((value as Map).cast<String, dynamic>())); });
+    projectTeams = registerOutput<List<ObjectAccessControlProjectTeam>>(
+      'projectTeams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectAccessControlProjectTeam.fromMap,
+        ),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 }

@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DataPoint {
   /// Stringified JSON that contains connector-specific configuration for the data point. For OPC UA, this could include configuration like, publishingInterval, samplingInterval, and queueSize.
   final pulumi.Input<String?>? dataPointConfiguration;
+
   /// The address of the source of the data in the asset (e.g. URL) so that a client can access the data source on the asset.
   final pulumi.Input<String> dataSource;
+
   /// The name of the data point.
   final pulumi.Input<String> name;
+
   /// An indication of how the data point should be mapped to OpenTelemetry.
   final pulumi.Input<dynamic>? observabilityMode;
 
@@ -18,7 +21,7 @@ class DataPoint {
   /// [dataSource] The address of the source of the data in the asset (e.g. URL) so that a client can access the data source on the asset.
   /// [name] The name of the data point.
   /// [observabilityMode] An indication of how the data point should be mapped to OpenTelemetry.
-  DataPoint({
+  new({
     this.dataPointConfiguration,
     required this.dataSource,
     required this.name,
@@ -34,12 +37,18 @@ class DataPoint {
     };
   }
 
-  factory DataPoint.fromMap(Map<String, dynamic> map) {
-    return DataPoint(
-      dataPointConfiguration: (() { final guardedValue = map['dataPointConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataSource: pulumi.Input.fromValue(map['dataSource'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      observabilityMode: (() { final guardedValue = map['observabilityMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPointConfiguration: pulumi.decodeOptionalInput(
+        map['dataPointConfiguration'],
+        pulumi.decodeString,
+      ),
+      dataSource: pulumi.decodeInput(map['dataSource'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      observabilityMode: pulumi.decodeOptionalInput(
+        map['observabilityMode'],
+        (value) => value,
+      ),
     );
   }
 }

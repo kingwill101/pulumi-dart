@@ -1,44 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTag.
-class GetTagResult {
+class const GetTagResult({
   /// A count of the database clusters that the tag is applied to.
-  final int? databasesCount;
+  final int? databasesCount,
+
   /// A count of the Droplets the tag is applied to.
-  final int? dropletsCount;
+  final int? dropletsCount,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// A count of the images that the tag is applied to.
-  final int? imagesCount;
-  final String? name;
+  final int? imagesCount,
+  final String? name,
+
   /// A count of the total number of resources that the tag is applied to.
-  final int? totalResourceCount;
+  final int? totalResourceCount,
+
   /// A count of the volume snapshots that the tag is applied to.
-  final int? volumeSnapshotsCount;
+  final int? volumeSnapshotsCount,
+
   /// A count of the volumes that the tag is applied to.
-  final int? volumesCount;
-
-  /// Creates a new [GetTagResult].
-  /// [databasesCount] A count of the database clusters that the tag is applied to.
-  /// [dropletsCount] A count of the Droplets the tag is applied to.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [imagesCount] A count of the images that the tag is applied to.
-  /// [name] Optional.
-  /// [totalResourceCount] A count of the total number of resources that the tag is applied to.
-  /// [volumeSnapshotsCount] A count of the volume snapshots that the tag is applied to.
-  /// [volumesCount] A count of the volumes that the tag is applied to.
-  const GetTagResult({
-    this.databasesCount,
-    this.dropletsCount,
-    this.id,
-    this.imagesCount,
-    this.name,
-    this.totalResourceCount,
-    this.volumeSnapshotsCount,
-    this.volumesCount,
-  });
-
+  final int? volumesCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databasesCount': ?databasesCount,
@@ -52,16 +39,31 @@ class GetTagResult {
     };
   }
 
-  factory GetTagResult.fromMap(Map<String, dynamic> map) {
-    return GetTagResult(
-      databasesCount: (() { final guardedValue = map['databasesCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      dropletsCount: (() { final guardedValue = map['dropletsCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imagesCount: (() { final guardedValue = map['imagesCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      totalResourceCount: (() { final guardedValue = map['totalResourceCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      volumeSnapshotsCount: (() { final guardedValue = map['volumeSnapshotsCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      volumesCount: (() { final guardedValue = map['volumesCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databasesCount: pulumi.decodeOptional(
+        map['databasesCount'],
+        pulumi.decodeInt,
+      ),
+      dropletsCount: pulumi.decodeOptional(
+        map['dropletsCount'],
+        pulumi.decodeInt,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      imagesCount: pulumi.decodeOptional(map['imagesCount'], pulumi.decodeInt),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      totalResourceCount: pulumi.decodeOptional(
+        map['totalResourceCount'],
+        pulumi.decodeInt,
+      ),
+      volumeSnapshotsCount: pulumi.decodeOptional(
+        map['volumeSnapshotsCount'],
+        pulumi.decodeInt,
+      ),
+      volumesCount: pulumi.decodeOptional(
+        map['volumesCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database role definition that is assigned to a user.
-class DatabaseRole {
+class const DatabaseRole({
   /// Database scope that the role is assigned to.
-  final pulumi.Input<String> db;
+  required final pulumi.Input<String> db,
+
   /// The role that is assigned to the user on the database scope.
-  final pulumi.Input<dynamic> role;
-
-  /// Creates a new [DatabaseRole].
-  /// [db] Database scope that the role is assigned to.
-  /// [role] The role that is assigned to the user on the database scope.
-  const DatabaseRole({
-    required this.db,
-    required this.role,
-  });
-
+  required final pulumi.Input<dynamic> role,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'db': db,
-      'role': role,
-    };
+    return <String, dynamic>{'db': db, 'role': role};
   }
 
-  factory DatabaseRole.fromMap(Map<String, dynamic> map) {
-    return DatabaseRole(
-      db: pulumi.Input.fromValue(map['db'] as String),
-      role: pulumi.Input.fromValue(map['role']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      db: pulumi.decodeInput(map['db'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], (value) => value),
     );
   }
 }

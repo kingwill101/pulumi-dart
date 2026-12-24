@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../index/registry.dart';
 
 /// {@template pulumi_providers_provider_args_doc}
@@ -15,22 +16,33 @@ class ProviderArgs {
   /// Creates a new [ProviderArgs].
   /// [host] The build daemon's address.
   /// [registries] Optional.
-  ProviderArgs({
-    pulumi.Input<String?>? host,
-    this.registries,
-  }) : host = host ?? pulumi.Input.fromValue('');
+  new({pulumi.Input<String?>? host, this.registries})
+    : host = host ?? pulumi.Input.fromValue('');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,
-      'registries': ?pulumi.Input.mapOptionalInputValue<List<Registry>, List<Map<String, dynamic>>>(registries, (value) => pulumi.Input.encodeList<Registry, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'registries':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Registry>,
+            List<Map<String, dynamic>>
+          >(
+            registries,
+            (value) => pulumi.Input.encodeList<Registry, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory ProviderArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderArgs(
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registries: (() { final guardedValue = map['registries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Registry>(guardedValue, (value) => Registry.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      registries: pulumi.decodeOptionalInput(
+        map['registries'],
+        (value) => pulumi.decodeObjectList(value, Registry.fromMap),
+      ),
     );
   }
 }

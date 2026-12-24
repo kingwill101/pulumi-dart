@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiagnosticService.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperationsmq_get_diagnostic_service_args_doc}
-class GetDiagnosticServiceArgs {
+class const GetDiagnosticServiceArgs({
   /// Name of MQ diagnostic resource
-  final pulumi.Input<String> diagnosticServiceName;
+  required final pulumi.Input<String> diagnosticServiceName,
+
   /// Name of MQ resource
-  final pulumi.Input<String> mqName;
+  required final pulumi.Input<String> mqName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiagnosticServiceArgs].
-  /// [diagnosticServiceName] Name of MQ diagnostic resource
-  /// [mqName] Name of MQ resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiagnosticServiceArgs({
-    required this.diagnosticServiceName,
-    required this.mqName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diagnosticServiceName': diagnosticServiceName,
@@ -32,11 +24,17 @@ class GetDiagnosticServiceArgs {
     };
   }
 
-  factory GetDiagnosticServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiagnosticServiceArgs(
-      diagnosticServiceName: pulumi.Input.fromValue(map['diagnosticServiceName'] as String),
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticServiceName: pulumi.decodeInput(
+        map['diagnosticServiceName'],
+        pulumi.decodeString,
+      ),
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

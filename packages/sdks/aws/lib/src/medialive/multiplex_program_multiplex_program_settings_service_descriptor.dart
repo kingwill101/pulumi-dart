@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultiplexProgramMultiplexProgramSettingsServiceDescriptor {
+class const MultiplexProgramMultiplexProgramSettingsServiceDescriptor({
   /// Unique provider name.
-  final pulumi.Input<String> providerName;
+  required final pulumi.Input<String> providerName,
+
   /// Unique service name.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [MultiplexProgramMultiplexProgramSettingsServiceDescriptor].
-  /// [providerName] Unique provider name.
-  /// [serviceName] Unique service name.
-  const MultiplexProgramMultiplexProgramSettingsServiceDescriptor({
-    required this.providerName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'providerName': providerName,
@@ -23,10 +16,13 @@ class MultiplexProgramMultiplexProgramSettingsServiceDescriptor {
     };
   }
 
-  factory MultiplexProgramMultiplexProgramSettingsServiceDescriptor.fromMap(Map<String, dynamic> map) {
-    return MultiplexProgramMultiplexProgramSettingsServiceDescriptor(
-      providerName: pulumi.Input.fromValue(map['providerName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerName: pulumi.decodeInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate {
+class const VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate({
   /// Specifies the name of the certificate resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the public data of the certificate.
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate].
-  /// [name] Specifies the name of the certificate resource.
-  /// [thumbprint] Specifies the public data of the certificate.
-  const VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate({
-    required this.name,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'thumbprint': thumbprint,
-    };
+    return <String, dynamic>{'name': name, 'thumbprint': thumbprint};
   }
 
-  factory VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkGatewayVpnClientConfigurationRevokedCertificate(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

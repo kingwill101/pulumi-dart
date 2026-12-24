@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful {
-  final pulumi.Input<String> behavior;
-
-  /// Creates a new [PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful].
-  /// [behavior] Required.
-  const PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful({
-    required this.behavior,
-  });
-
+class const PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful({
+  required final pulumi.Input<String> behavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'behavior': behavior,
-    };
+    return <String, dynamic>{'behavior': behavior};
   }
 
-  factory PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepLambdaEventSourceMappingConfigUngraceful(
-      behavior: pulumi.Input.fromValue(map['behavior'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      behavior: pulumi.decodeInput(map['behavior'], pulumi.decodeString),
     );
   }
 }

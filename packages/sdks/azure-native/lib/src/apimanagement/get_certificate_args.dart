@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_certificate_args_doc}
-class GetCertificateArgs {
+class const GetCertificateArgs({
   /// Identifier of the certificate entity. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> certificateId;
+  required final pulumi.Input<String> certificateId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetCertificateArgs].
-  /// [certificateId] Identifier of the certificate entity. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetCertificateArgs({
-    required this.certificateId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateId': certificateId,
@@ -32,11 +24,17 @@ class GetCertificateArgs {
     };
   }
 
-  factory GetCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateArgs(
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

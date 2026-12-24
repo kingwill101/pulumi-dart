@@ -1,28 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_response.dart';
 
 /// Result data returned by listCapacityPoolVolumeReplications.
-class ListCapacityPoolVolumeReplicationsResult {
+class const ListCapacityPoolVolumeReplicationsResult({
   /// A list of replications
-  final List<ReplicationResponse>? value;
-
-  /// Creates a new [ListCapacityPoolVolumeReplicationsResult].
-  /// [value] A list of replications
-  const ListCapacityPoolVolumeReplicationsResult({
-    this.value,
-  });
-
+  final List<ReplicationResponse>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'value': ?(() { final guardedValue = value; if (guardedValue == null) return null; return pulumi.Input.encodeList<ReplicationResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'value': ?switch (value) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ReplicationResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory ListCapacityPoolVolumeReplicationsResult.fromMap(Map<String, dynamic> map) {
-    return ListCapacityPoolVolumeReplicationsResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationResponse>(guardedValue, (value) => ReplicationResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeObjectList(value, ReplicationResponse.fromMap),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_plan_args.dart';
 import 'service_plan_state.dart';
 
@@ -198,24 +199,34 @@ class ServicePlan extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Requires an Isolated SKU for `azure.appservice.EnvironmentV3`, supported values include `I1v2`, `I1mv2`, `I2v2`, `I2mv2`, `I3v2`, `I3mv2`, `I4v2`, `I4mv2`, `I5v2`, `I5mv2`, and `I6v2`.
   late final pulumi.Output<String?> appServiceEnvironmentId;
+
   /// A string representing the Kind of Service Plan.
   late final pulumi.Output<String> kind;
+
   /// The Azure Region where the Service Plan should exist. Changing this forces a new Service Plan to be created.
   late final pulumi.Output<String> location;
+
   /// The maximum number of workers to use in an Elastic SKU Plan or Premium Plan that have `premiumPlanAutoScaleEnabled` set to `true`. Cannot be set unless using an Elastic or Premium SKU.
   late final pulumi.Output<int> maximumElasticWorkerCount;
+
   /// The name which should be used for this Service Plan. Changing this forces a new Service Plan to be created.
   late final pulumi.Output<String> name;
+
   /// The O/S type for the App Services to be hosted in this plan. Possible values include `Windows`, `Linux`, and `WindowsContainer`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> osType;
+
   /// Should Per Site Scaling be enabled. Defaults to `false`.
   late final pulumi.Output<bool?> perSiteScalingEnabled;
+
   /// Should automatic scaling be enabled for the Premium SKU Plan. Defaults to `false`. Cannot be set unless using a Premium SKU.
   late final pulumi.Output<bool?> premiumPlanAutoScaleEnabled;
+
   /// Whether this is a reserved Service Plan Type. `true` if `osType` is `Linux`, otherwise `false`.
   late final pulumi.Output<bool> reserved;
+
   /// The name of the Resource Group where the Service Plan should exist. Changing this forces a new Service Plan to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU for the plan. Possible values include `B1`, `B2`, `B3`, `D1`, `F1`, `I1`, `I2`, `I3`, `I1v2`, `I1mv2`, `I2v2`, `I2mv2`, `I3v2`, `I3mv2`, `I4v2`, `I4mv2`, `I5v2`, `I5mv2`, `I6v2`, `P1v2`, `P2v2`, `P3v2`, `P0v3`, `P1v3`, `P2v3`, `P3v3`, `P1mv3`, `P2mv3`, `P3mv3`, `P4mv3`, `P5mv3`, `P0v4`, `P1v4`, `P2v4`, `P3v4`, `P1mv4`, `P2mv4`, `P3mv4`, `P4mv4`, `P5mv4`, `S1`, `S2`, `S3`, `SHARED`, `EP1`, `EP2`, `EP3`, `FC1`, `WS1`, `WS2`, `WS3`, and `Y1`.
   ///
   /// &gt; **Note:** Isolated SKUs (`I1`, `I2`, `I3`, `I1v2`, `I1mv2`, `I2v2`, `I2mv2`, `I3v2`, `I3mv2`) can only be used with App Service Environments
@@ -224,10 +235,13 @@ class ServicePlan extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Hosting Azure Functions on Linux using the Consumption plan will be retired after September 30, 2028. It is recommended to use the Flex Consumption plan for Linux Function Apps. See [here](https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan) for more information.
   late final pulumi.Output<String> skuName;
+
   /// A mapping of tags which should be assigned to the AppService.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The number of Workers (instances) to be allocated.
   late final pulumi.Output<int> workerCount;
+
   /// Should the Service Plan balance across Availability Zones in the region.
   ///
   /// &gt; **Note:** If this setting is set to `true` and the `workerCount` value is specified, it should be set to a multiple of the number of availability zones in the region. Please see the Azure documentation for the number of Availability Zones in your region.
@@ -244,23 +258,35 @@ class ServicePlan extends pulumi.CustomResource {
     ServicePlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/servicePlan:ServicePlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    appServiceEnvironmentId = registerOutput<String?>('appServiceEnvironmentId');
+         'azure:appservice/servicePlan:ServicePlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    appServiceEnvironmentId = registerOutput<String?>(
+      'appServiceEnvironmentId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    maximumElasticWorkerCount = registerOutput<int>('maximumElasticWorkerCount');
+    maximumElasticWorkerCount = registerOutput<int>(
+      'maximumElasticWorkerCount',
+    );
     this.name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     perSiteScalingEnabled = registerOutput<bool?>('perSiteScalingEnabled');
-    premiumPlanAutoScaleEnabled = registerOutput<bool?>('premiumPlanAutoScaleEnabled');
+    premiumPlanAutoScaleEnabled = registerOutput<bool?>(
+      'premiumPlanAutoScaleEnabled',
+    );
     reserved = registerOutput<bool>('reserved');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workerCount = registerOutput<int>('workerCount');
     zoneBalancingEnabled = registerOutput<bool?>('zoneBalancingEnabled');
   }
@@ -284,23 +310,35 @@ class ServicePlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/servicePlan:ServicePlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appServiceEnvironmentId = registerOutput<String?>('appServiceEnvironmentId');
+         'azure:appservice/servicePlan:ServicePlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appServiceEnvironmentId = registerOutput<String?>(
+      'appServiceEnvironmentId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    maximumElasticWorkerCount = registerOutput<int>('maximumElasticWorkerCount');
+    maximumElasticWorkerCount = registerOutput<int>(
+      'maximumElasticWorkerCount',
+    );
     this.name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     perSiteScalingEnabled = registerOutput<bool?>('perSiteScalingEnabled');
-    premiumPlanAutoScaleEnabled = registerOutput<bool?>('premiumPlanAutoScaleEnabled');
+    premiumPlanAutoScaleEnabled = registerOutput<bool?>(
+      'premiumPlanAutoScaleEnabled',
+    );
     reserved = registerOutput<bool>('reserved');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workerCount = registerOutput<int>('workerCount');
     zoneBalancingEnabled = registerOutput<bool?>('zoneBalancingEnabled');
   }
@@ -314,18 +352,30 @@ class ServicePlan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appServiceEnvironmentId = registerOutput<String?>('appServiceEnvironmentId');
+    appServiceEnvironmentId = registerOutput<String?>(
+      'appServiceEnvironmentId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    maximumElasticWorkerCount = registerOutput<int>('maximumElasticWorkerCount');
-    this.name = registerOutput<String>('name');
+    maximumElasticWorkerCount = registerOutput<int>(
+      'maximumElasticWorkerCount',
+    );
+    name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     perSiteScalingEnabled = registerOutput<bool?>('perSiteScalingEnabled');
-    premiumPlanAutoScaleEnabled = registerOutput<bool?>('premiumPlanAutoScaleEnabled');
+    premiumPlanAutoScaleEnabled = registerOutput<bool?>(
+      'premiumPlanAutoScaleEnabled',
+    );
     reserved = registerOutput<bool>('reserved');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workerCount = registerOutput<int>('workerCount');
     zoneBalancingEnabled = registerOutput<bool?>('zoneBalancingEnabled');
   }

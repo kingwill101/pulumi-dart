@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccessPointPosixUser {
+class const GetAccessPointPosixUser({
   /// Group ID
-  final pulumi.Input<int> gid;
+  required final pulumi.Input<int> gid,
+
   /// Secondary group IDs
-  final pulumi.Input<List<int>> secondaryGids;
+  required final pulumi.Input<List<int>> secondaryGids,
+
   /// User ID
-  final pulumi.Input<int> uid;
-
-  /// Creates a new [GetAccessPointPosixUser].
-  /// [gid] Group ID
-  /// [secondaryGids] Secondary group IDs
-  /// [uid] User ID
-  const GetAccessPointPosixUser({
-    required this.gid,
-    required this.secondaryGids,
-    required this.uid,
-  });
-
+  required final pulumi.Input<int> uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gid': gid,
@@ -28,11 +20,14 @@ class GetAccessPointPosixUser {
     };
   }
 
-  factory GetAccessPointPosixUser.fromMap(Map<String, dynamic> map) {
-    return GetAccessPointPosixUser(
-      gid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['gid'])),
-      secondaryGids: pulumi.Input.fromValue((map['secondaryGids'] as List).cast<int>()),
-      uid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['uid'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gid: pulumi.decodeInput(map['gid'], pulumi.decodeInt),
+      secondaryGids: pulumi.decodeInput(
+        map['secondaryGids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      uid: pulumi.decodeInput(map['uid'], pulumi.decodeInt),
     );
   }
 }

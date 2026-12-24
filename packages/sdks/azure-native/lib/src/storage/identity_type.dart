@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity type.
-enum IdentityType implements pulumi.PulumiEnum<String> {
+enum IdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned"),
   valueSystemAssignedUserAssigned("SystemAssigned,UserAssigned");
 
-  const IdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityType fromValue(String value) {
-    for (final item in IdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityType value: $value');
-  }
+  static IdentityType fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "SystemAssigned" => .valueSystemAssigned,
+    "UserAssigned" => .valueUserAssigned,
+    "SystemAssigned,UserAssigned" => .valueSystemAssignedUserAssigned,
+    _ => throw ArgumentError('Unknown IdentityType value: $value'),
+  };
 }

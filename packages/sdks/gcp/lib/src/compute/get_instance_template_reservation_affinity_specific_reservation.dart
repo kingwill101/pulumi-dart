@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceTemplateReservationAffinitySpecificReservation {
+class const GetInstanceTemplateReservationAffinitySpecificReservation({
   /// The key for the node affinity label.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Corresponds to the label values of a reservation resource.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetInstanceTemplateReservationAffinitySpecificReservation].
-  /// [key] The key for the node affinity label.
-  /// [values] Corresponds to the label values of a reservation resource.
-  const GetInstanceTemplateReservationAffinitySpecificReservation({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory GetInstanceTemplateReservationAffinitySpecificReservation.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTemplateReservationAffinitySpecificReservation(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

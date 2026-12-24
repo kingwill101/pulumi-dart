@@ -3,31 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ManagedNotificationAccountContactAssociation resources.
-class ManagedNotificationAccountContactAssociationState {
+class const ManagedNotificationAccountContactAssociationState({
   /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
-  final pulumi.Input<String?>? contactIdentifier;
+  final pulumi.Input<String?>? contactIdentifier,
+
   /// ARN of the managed notification configuration to associate the account contact with.
-  final pulumi.Input<String?>? managedNotificationConfigurationArn;
-
-  /// Creates a new [ManagedNotificationAccountContactAssociationState].
-  /// [contactIdentifier] Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
-  /// [managedNotificationConfigurationArn] ARN of the managed notification configuration to associate the account contact with.
-  const ManagedNotificationAccountContactAssociationState({
-    this.contactIdentifier,
-    this.managedNotificationConfigurationArn,
-  });
-
+  final pulumi.Input<String?>? managedNotificationConfigurationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactIdentifier': ?contactIdentifier,
-      'managedNotificationConfigurationArn': ?managedNotificationConfigurationArn,
+      'managedNotificationConfigurationArn':
+          ?managedNotificationConfigurationArn,
     };
   }
 
-  factory ManagedNotificationAccountContactAssociationState.fromMap(Map<String, dynamic> map) {
-    return ManagedNotificationAccountContactAssociationState(
-      contactIdentifier: (() { final guardedValue = map['contactIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedNotificationConfigurationArn: (() { final guardedValue = map['managedNotificationConfigurationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactIdentifier: pulumi.decodeOptionalInput(
+        map['contactIdentifier'],
+        pulumi.decodeString,
+      ),
+      managedNotificationConfigurationArn: pulumi.decodeOptionalInput(
+        map['managedNotificationConfigurationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_key_args.dart';
 import 'get_key_result.dart';
 import 'get_organization_role_args.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetKeyResult> getKeyOutput(
   GetKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyResult.fromMap);
 }
 
 /// Gets the definition of a Role.
@@ -71,11 +74,13 @@ pulumi.Output<GetOrganizationRoleResult> getOrganizationRoleOutput(
   GetOrganizationRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getOrganizationRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getOrganizationRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationRoleResult.fromMap);
 }
 
 /// Gets an individual WorkloadIdentityPoolProvider.
@@ -98,11 +103,13 @@ pulumi.Output<GetProviderResult> getProviderOutput(
   GetProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderResult.fromMap);
 }
 
 /// Gets the definition of a Role.
@@ -125,11 +132,13 @@ pulumi.Output<GetRoleResult> getRoleOutput(
   GetRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleResult.fromMap);
 }
 
 /// Gets a ServiceAccount.
@@ -152,11 +161,13 @@ pulumi.Output<GetServiceAccountResult> getServiceAccountOutput(
   GetServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAccountResult.fromMap);
 }
 
 /// Gets the IAM policy that is attached to a ServiceAccount. This IAM policy specifies which principals have access to the service account. This method does not tell you whether the service account has been granted any roles on other resources. To check whether a service account has role grants on a resource, use the `getIamPolicy` method for that resource. For example, to view the role grants for a project, call the Resource Manager API's [`projects.getIamPolicy`](https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy) method.
@@ -175,15 +186,18 @@ Future<GetServiceAccountIamPolicyResult> getServiceAccountIamPolicy(
   return GetServiceAccountIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceAccountIamPolicyResult> getServiceAccountIamPolicyOutput(
+pulumi.Output<GetServiceAccountIamPolicyResult>
+getServiceAccountIamPolicyOutput(
   GetServiceAccountIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getServiceAccountIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAccountIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getServiceAccountIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAccountIamPolicyResult.fromMap);
 }
 
 /// Gets an individual WorkforcePool.
@@ -206,11 +220,13 @@ pulumi.Output<GetWorkforcePoolResult> getWorkforcePoolOutput(
   GetWorkforcePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkforcePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkforcePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkforcePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkforcePoolResult.fromMap);
 }
 
 /// Gets IAM policies on a WorkforcePool.
@@ -233,11 +249,13 @@ pulumi.Output<GetWorkforcePoolIamPolicyResult> getWorkforcePoolIamPolicyOutput(
   GetWorkforcePoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkforcePoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkforcePoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkforcePoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkforcePoolIamPolicyResult.fromMap);
 }
 
 /// Gets a WorkforcePoolProviderKey.
@@ -260,11 +278,13 @@ pulumi.Output<GetWorkforcePoolKeyResult> getWorkforcePoolKeyOutput(
   GetWorkforcePoolKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkforcePoolKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkforcePoolKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkforcePoolKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkforcePoolKeyResult.fromMap);
 }
 
 /// Gets an individual WorkforcePoolProvider.
@@ -287,11 +307,13 @@ pulumi.Output<GetWorkforcePoolProviderResult> getWorkforcePoolProviderOutput(
   GetWorkforcePoolProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkforcePoolProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkforcePoolProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkforcePoolProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkforcePoolProviderResult.fromMap);
 }
 
 /// Gets an individual WorkloadIdentityPool.
@@ -314,11 +336,13 @@ pulumi.Output<GetWorkloadIdentityPoolResult> getWorkloadIdentityPoolOutput(
   GetWorkloadIdentityPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkloadIdentityPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkloadIdentityPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolResult.fromMap);
 }
 
 /// Gets an individual WorkloadIdentityPoolProviderKey.
@@ -337,13 +361,16 @@ Future<GetWorkloadIdentityPoolKeyResult> getWorkloadIdentityPoolKey(
   return GetWorkloadIdentityPoolKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadIdentityPoolKeyResult> getWorkloadIdentityPoolKeyOutput(
+pulumi.Output<GetWorkloadIdentityPoolKeyResult>
+getWorkloadIdentityPoolKeyOutput(
   GetWorkloadIdentityPoolKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iam/v1:getWorkloadIdentityPoolKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadIdentityPoolKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iam/v1:getWorkloadIdentityPoolKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadIdentityPoolKeyResult.fromMap);
 }

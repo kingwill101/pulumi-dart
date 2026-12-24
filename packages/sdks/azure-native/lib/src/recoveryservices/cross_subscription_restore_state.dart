@@ -1,20 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CrossSubscriptionRestoreState implements pulumi.PulumiEnum<String> {
+enum CrossSubscriptionRestoreState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled"),
   valuePermanentlyDisabled("PermanentlyDisabled");
 
-  const CrossSubscriptionRestoreState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CrossSubscriptionRestoreState fromValue(String value) {
-    for (final item in CrossSubscriptionRestoreState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CrossSubscriptionRestoreState value: $value');
-  }
+  static CrossSubscriptionRestoreState fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        "PermanentlyDisabled" => .valuePermanentlyDisabled,
+        _ => throw ArgumentError(
+          'Unknown CrossSubscriptionRestoreState value: $value',
+        ),
+      };
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectDeploymentConfigsProductionQueueProducers {
+class const GetPagesProjectDeploymentConfigsProductionQueueProducers({
   /// Name of the Queue.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetPagesProjectDeploymentConfigsProductionQueueProducers].
-  /// [name] Name of the Queue.
-  const GetPagesProjectDeploymentConfigsProductionQueueProducers({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetPagesProjectDeploymentConfigsProductionQueueProducers.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectDeploymentConfigsProductionQueueProducers(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a managed rule group override setting.
-class ManagedRuleOverride {
+class const ManagedRuleOverride({
   /// Describes the override action to be applied when rule matches.
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  final pulumi.Input<dynamic>? enabledState;
+  final pulumi.Input<dynamic>? enabledState,
+
   /// Identifier for the managed rule.
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [ManagedRuleOverride].
-  /// [action] Describes the override action to be applied when rule matches.
-  /// [enabledState] Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  /// [ruleId] Identifier for the managed rule.
-  const ManagedRuleOverride({
-    this.action,
-    this.enabledState,
-    required this.ruleId,
-  });
-
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -29,11 +21,14 @@ class ManagedRuleOverride {
     };
   }
 
-  factory ManagedRuleOverride.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleOverride(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enabledState: (() { final guardedValue = map['enabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      enabledState: pulumi.decodeOptionalInput(
+        map['enabledState'],
+        (value) => value,
+      ),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
     );
   }
 }

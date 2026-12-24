@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LbHttpsRedirectionPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_lightsail_lb_https_redirection_policy_lb_https_redirection_policy_args_doc}
-class LbHttpsRedirectionPolicyArgs {
+class const LbHttpsRedirectionPolicyArgs({
   /// Whether to enable HTTP to HTTPS redirection. `true` to activate HTTP to HTTPS redirection or `false` to deactivate HTTP to HTTPS redirection.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Name of the load balancer to which you want to enable HTTP to HTTPS redirection.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> lbName;
+  required final pulumi.Input<String> lbName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [LbHttpsRedirectionPolicyArgs].
-  /// [enabled] Whether to enable HTTP to HTTPS redirection. `true` to activate HTTP to HTTPS redirection or `false` to deactivate HTTP to HTTPS redirection.
-  /// [lbName] Name of the load balancer to which you want to enable HTTP to HTTPS redirection.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const LbHttpsRedirectionPolicyArgs({
-    required this.enabled,
-    required this.lbName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -34,11 +26,11 @@ class LbHttpsRedirectionPolicyArgs {
     };
   }
 
-  factory LbHttpsRedirectionPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return LbHttpsRedirectionPolicyArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      lbName: pulumi.Input.fromValue(map['lbName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      lbName: pulumi.decodeInput(map['lbName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -3,60 +3,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of ServerSiteResource.
-class SiteHealthSummaryResponse {
+class const SiteHealthSummaryResponse({
   /// Gets or sets the count of affected objects.
-  final pulumi.Input<double?>? affectedObjectsCount;
+  final pulumi.Input<double?>? affectedObjectsCount,
+
   /// Gets the affected resource type.
-  final pulumi.Input<String> affectedResourceType;
+  required final pulumi.Input<String> affectedResourceType,
+
   /// Gets or sets the affected resources.
-  final pulumi.Input<List<String>?>? affectedResources;
+  final pulumi.Input<List<String>?>? affectedResources,
+
   /// Gets the appliance name.
-  final pulumi.Input<String> applianceName;
+  required final pulumi.Input<String> applianceName,
+
   /// Gets the error code.
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// Gets the error Id.
-  final pulumi.Input<double> errorId;
+  required final pulumi.Input<double> errorId,
+
   /// Gets the error message.
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// Gets or sets sources of the exception.
-  final pulumi.Input<List<String>?>? fabricLayoutUpdateSources;
+  final pulumi.Input<List<String>?>? fabricLayoutUpdateSources,
+
   /// Gets or sets the hit count of the error.
-  final pulumi.Input<double?>? hitCount;
+  final pulumi.Input<double?>? hitCount,
+
   /// Gets the remediation guidance.
-  final pulumi.Input<String> remediationGuidance;
+  required final pulumi.Input<String> remediationGuidance,
+
   /// Gets the severity of error.
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// Gets the summary message.
-  final pulumi.Input<String> summaryMessage;
-
-  /// Creates a new [SiteHealthSummaryResponse].
-  /// [affectedObjectsCount] Gets or sets the count of affected objects.
-  /// [affectedResourceType] Gets the affected resource type.
-  /// [affectedResources] Gets or sets the affected resources.
-  /// [applianceName] Gets the appliance name.
-  /// [errorCode] Gets the error code.
-  /// [errorId] Gets the error Id.
-  /// [errorMessage] Gets the error message.
-  /// [fabricLayoutUpdateSources] Gets or sets sources of the exception.
-  /// [hitCount] Gets or sets the hit count of the error.
-  /// [remediationGuidance] Gets the remediation guidance.
-  /// [severity] Gets the severity of error.
-  /// [summaryMessage] Gets the summary message.
-  const SiteHealthSummaryResponse({
-    this.affectedObjectsCount,
-    required this.affectedResourceType,
-    this.affectedResources,
-    required this.applianceName,
-    required this.errorCode,
-    required this.errorId,
-    required this.errorMessage,
-    this.fabricLayoutUpdateSources,
-    this.hitCount,
-    required this.remediationGuidance,
-    required this.severity,
-    required this.summaryMessage,
-  });
-
+  required final pulumi.Input<String> summaryMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affectedObjectsCount': ?affectedObjectsCount,
@@ -74,20 +57,47 @@ class SiteHealthSummaryResponse {
     };
   }
 
-  factory SiteHealthSummaryResponse.fromMap(Map<String, dynamic> map) {
-    return SiteHealthSummaryResponse(
-      affectedObjectsCount: (() { final guardedValue = map['affectedObjectsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      affectedResourceType: pulumi.Input.fromValue(map['affectedResourceType'] as String),
-      affectedResources: (() { final guardedValue = map['affectedResources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      applianceName: pulumi.Input.fromValue(map['applianceName'] as String),
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      errorId: pulumi.Input.fromValue((map['errorId'] as num).toDouble()),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      fabricLayoutUpdateSources: (() { final guardedValue = map['fabricLayoutUpdateSources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      hitCount: (() { final guardedValue = map['hitCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      remediationGuidance: pulumi.Input.fromValue(map['remediationGuidance'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      summaryMessage: pulumi.Input.fromValue(map['summaryMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affectedObjectsCount: pulumi.decodeOptionalInput(
+        map['affectedObjectsCount'],
+        pulumi.decodeNumber,
+      ),
+      affectedResourceType: pulumi.decodeInput(
+        map['affectedResourceType'],
+        pulumi.decodeString,
+      ),
+      affectedResources: pulumi.decodeOptionalInput(
+        map['affectedResources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      applianceName: pulumi.decodeInput(
+        map['applianceName'],
+        pulumi.decodeString,
+      ),
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      errorId: pulumi.decodeInput(map['errorId'], pulumi.decodeNumber),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      fabricLayoutUpdateSources: pulumi.decodeOptionalInput(
+        map['fabricLayoutUpdateSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hitCount: pulumi.decodeOptionalInput(
+        map['hitCount'],
+        pulumi.decodeNumber,
+      ),
+      remediationGuidance: pulumi.decodeInput(
+        map['remediationGuidance'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      summaryMessage: pulumi.decodeInput(
+        map['summaryMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

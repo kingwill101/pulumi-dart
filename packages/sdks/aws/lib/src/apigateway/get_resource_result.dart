@@ -1,34 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getResource.
-class GetResourceResult {
+class const GetResourceResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Set to the ID of the parent Resource.
-  final String? parentId;
-  final String? path;
+  final String? parentId,
+  final String? path,
+
   /// Set to the path relative to the parent Resource.
-  final String? pathPart;
-  final String? region;
-  final String? restApiId;
-
-  /// Creates a new [GetResourceResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [parentId] Set to the ID of the parent Resource.
-  /// [path] Optional.
-  /// [pathPart] Set to the path relative to the parent Resource.
-  /// [region] Optional.
-  /// [restApiId] Optional.
-  const GetResourceResult({
-    this.id,
-    this.parentId,
-    this.path,
-    this.pathPart,
-    this.region,
-    this.restApiId,
-  });
-
+  final String? pathPart,
+  final String? region,
+  final String? restApiId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -40,14 +27,14 @@ class GetResourceResult {
     };
   }
 
-  factory GetResourceResult.fromMap(Map<String, dynamic> map) {
-    return GetResourceResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parentId: (() { final guardedValue = map['parentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pathPart: (() { final guardedValue = map['pathPart']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      restApiId: (() { final guardedValue = map['restApiId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      parentId: pulumi.decodeOptional(map['parentId'], pulumi.decodeString),
+      path: pulumi.decodeOptional(map['path'], pulumi.decodeString),
+      pathPart: pulumi.decodeOptional(map['pathPart'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      restApiId: pulumi.decodeOptional(map['restApiId'], pulumi.decodeString),
     );
   }
 }

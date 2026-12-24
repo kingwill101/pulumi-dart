@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_apply_to.dart';
 import 'firewall_args.dart';
 import 'firewall_rule.dart';
@@ -304,10 +305,13 @@ import 'firewall_state.dart';
 class Firewall extends pulumi.CustomResource {
   /// Resources the firewall should be assigned to
   late final pulumi.Output<List<FirewallApplyTo>> applyTos;
+
   /// User-defined labels (key-value pairs) should be created with.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Firewall.
   late final pulumi.Output<String> name;
+
   /// Configuration of a Rule from this Firewall.
   late final pulumi.Output<List<FirewallRule>?> rules;
 
@@ -320,15 +324,33 @@ class Firewall extends pulumi.CustomResource {
     FirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
-    applyTos = registerOutput<List<FirewallApplyTo>>('applyTos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallApplyTo>(guardedValue, (value) => FirewallApplyTo.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'hcloud:index/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
+    applyTos = registerOutput<List<FirewallApplyTo>>(
+      'applyTos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallApplyTo.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FirewallRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallRule>(guardedValue, (value) => FirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Firewall] resource's state with the given [name] and [id].
@@ -350,15 +372,33 @@ class Firewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applyTos = registerOutput<List<FirewallApplyTo>>('applyTos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallApplyTo>(guardedValue, (value) => FirewallApplyTo.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'hcloud:index/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applyTos = registerOutput<List<FirewallApplyTo>>(
+      'applyTos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallApplyTo.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FirewallRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallRule>(guardedValue, (value) => FirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Firewall] resource.
@@ -370,9 +410,27 @@ class Firewall extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applyTos = registerOutput<List<FirewallApplyTo>>('applyTos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallApplyTo>(guardedValue, (value) => FirewallApplyTo.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FirewallRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallRule>(guardedValue, (value) => FirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    applyTos = registerOutput<List<FirewallApplyTo>>(
+      'applyTos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallApplyTo.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    rules = registerOutput<List<FirewallRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallRule.fromMap),
+      ),
+    );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBatchPredictionJob.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_batch_prediction_job_args_doc}
-class GetBatchPredictionJobArgs {
-  final pulumi.Input<String> batchPredictionJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBatchPredictionJobArgs].
-  /// [batchPredictionJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetBatchPredictionJobArgs({
-    required this.batchPredictionJobId,
-    required this.location,
-    this.project,
-  });
-
+class const GetBatchPredictionJobArgs({
+  required final pulumi.Input<String> batchPredictionJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'batchPredictionJobId': batchPredictionJobId,
@@ -29,11 +19,14 @@ class GetBatchPredictionJobArgs {
     };
   }
 
-  factory GetBatchPredictionJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetBatchPredictionJobArgs(
-      batchPredictionJobId: pulumi.Input.fromValue(map['batchPredictionJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      batchPredictionJobId: pulumi.decodeInput(
+        map['batchPredictionJobId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

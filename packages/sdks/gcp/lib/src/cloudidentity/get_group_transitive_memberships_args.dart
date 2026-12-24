@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroupTransitiveMemberships.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_get_group_transitive_memberships_get_group_transitive_memberships_args_doc}
-class GetGroupTransitiveMembershipsArgs {
+class const GetGroupTransitiveMembershipsArgs({
   /// The parent Group resource to search transitive memberships in. Must be of the form groups/{group_id}.
-  final pulumi.Input<String> group;
-
-  /// Creates a new [GetGroupTransitiveMembershipsArgs].
-  /// [group] The parent Group resource to search transitive memberships in. Must be of the form groups/{group_id}.
-  const GetGroupTransitiveMembershipsArgs({
-    required this.group,
-  });
-
+  required final pulumi.Input<String> group,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'group': group,
-    };
+    return <String, dynamic>{'group': group};
   }
 
-  factory GetGroupTransitiveMembershipsArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupTransitiveMembershipsArgs(
-      group: pulumi.Input.fromValue(map['group'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(group: pulumi.decodeInput(map['group'], pulumi.decodeString));
   }
 }

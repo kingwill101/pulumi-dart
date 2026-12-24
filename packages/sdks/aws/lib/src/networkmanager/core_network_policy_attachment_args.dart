@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CoreNetworkPolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_core_network_policy_attachment_core_network_policy_attachment_args_doc}
-class CoreNetworkPolicyAttachmentArgs {
+class const CoreNetworkPolicyAttachmentArgs({
   /// ID of the core network that a policy will be attached to and made `LIVE`.
-  final pulumi.Input<String> coreNetworkId;
+  required final pulumi.Input<String> coreNetworkId,
+
   /// Policy document for creating a core network. Note that updating this argument will result in the new policy document version being set as the `LATEST` and `LIVE` policy document. Refer to the [Core network policies documentation](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policy-change-sets.html) for more information.
-  final pulumi.Input<String> policyDocument;
-
-  /// Creates a new [CoreNetworkPolicyAttachmentArgs].
-  /// [coreNetworkId] ID of the core network that a policy will be attached to and made `LIVE`.
-  /// [policyDocument] Policy document for creating a core network. Note that updating this argument will result in the new policy document version being set as the `LATEST` and `LIVE` policy document. Refer to the [Core network policies documentation](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policy-change-sets.html) for more information.
-  const CoreNetworkPolicyAttachmentArgs({
-    required this.coreNetworkId,
-    required this.policyDocument,
-  });
-
+  required final pulumi.Input<String> policyDocument,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'coreNetworkId': coreNetworkId,
@@ -27,10 +20,16 @@ class CoreNetworkPolicyAttachmentArgs {
     };
   }
 
-  factory CoreNetworkPolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return CoreNetworkPolicyAttachmentArgs(
-      coreNetworkId: pulumi.Input.fromValue(map['coreNetworkId'] as String),
-      policyDocument: pulumi.Input.fromValue(map['policyDocument'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      coreNetworkId: pulumi.decodeInput(
+        map['coreNetworkId'],
+        pulumi.decodeString,
+      ),
+      policyDocument: pulumi.decodeInput(
+        map['policyDocument'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

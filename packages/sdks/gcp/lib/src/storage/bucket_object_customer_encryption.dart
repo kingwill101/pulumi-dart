@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketObjectCustomerEncryption {
+class const BucketObjectCustomerEncryption({
   /// Encryption algorithm. Default: AES256
-  final pulumi.Input<String?>? encryptionAlgorithm;
+  final pulumi.Input<String?>? encryptionAlgorithm,
+
   /// Base64 encoded Customer-Supplied Encryption Key.
-  final pulumi.Input<String> encryptionKey;
-
-  /// Creates a new [BucketObjectCustomerEncryption].
-  /// [encryptionAlgorithm] Encryption algorithm. Default: AES256
-  /// [encryptionKey] Base64 encoded Customer-Supplied Encryption Key.
-  const BucketObjectCustomerEncryption({
-    this.encryptionAlgorithm,
-    required this.encryptionKey,
-  });
-
+  required final pulumi.Input<String> encryptionKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionAlgorithm': ?encryptionAlgorithm,
@@ -23,10 +16,16 @@ class BucketObjectCustomerEncryption {
     };
   }
 
-  factory BucketObjectCustomerEncryption.fromMap(Map<String, dynamic> map) {
-    return BucketObjectCustomerEncryption(
-      encryptionAlgorithm: (() { final guardedValue = map['encryptionAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptionKey: pulumi.Input.fromValue(map['encryptionKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionAlgorithm: pulumi.decodeOptionalInput(
+        map['encryptionAlgorithm'],
+        pulumi.decodeString,
+      ),
+      encryptionKey: pulumi.decodeInput(
+        map['encryptionKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

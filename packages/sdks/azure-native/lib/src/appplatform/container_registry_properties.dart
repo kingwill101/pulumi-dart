@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_registry_basic_credentials.dart';
 
 /// Container registry resource payload.
-class ContainerRegistryProperties {
+class const ContainerRegistryProperties({
   /// The credentials of the container registry resource.
-  final pulumi.Input<ContainerRegistryBasicCredentials> credentials;
-
-  /// Creates a new [ContainerRegistryProperties].
-  /// [credentials] The credentials of the container registry resource.
-  const ContainerRegistryProperties({
-    required this.credentials,
-  });
-
+  required final pulumi.Input<ContainerRegistryBasicCredentials> credentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'credentials': pulumi.Input.mapInputValue<ContainerRegistryBasicCredentials, Map<String, dynamic>>(credentials, (value) => value.toMap()),
+      'credentials':
+          pulumi.Input.mapInputValue<
+            ContainerRegistryBasicCredentials,
+            Map<String, dynamic>
+          >(credentials, (value) => value.toMap()),
     };
   }
 
-  factory ContainerRegistryProperties.fromMap(Map<String, dynamic> map) {
-    return ContainerRegistryProperties(
-      credentials: pulumi.Input.fromValue(ContainerRegistryBasicCredentials.fromMap((map['credentials']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentials: pulumi.decodeObjectInput(
+        map['credentials'],
+        ContainerRegistryBasicCredentials.fromMap,
+      ),
     );
   }
 }

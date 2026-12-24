@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Private link service connection details.
-class PrivateLinkServiceConnectionResponse {
+class const PrivateLinkServiceConnectionResponse({
   /// List of group IDs.
-  final pulumi.Input<List<String>?>? groupIds;
+  final pulumi.Input<List<String>?>? groupIds,
+
   /// Private link service connection name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Request message.
-  final pulumi.Input<String?>? requestMessage;
-
-  /// Creates a new [PrivateLinkServiceConnectionResponse].
-  /// [groupIds] List of group IDs.
-  /// [name] Private link service connection name.
-  /// [requestMessage] Request message.
-  const PrivateLinkServiceConnectionResponse({
-    this.groupIds,
-    this.name,
-    this.requestMessage,
-  });
-
+  final pulumi.Input<String?>? requestMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupIds': ?groupIds,
@@ -29,11 +21,17 @@ class PrivateLinkServiceConnectionResponse {
     };
   }
 
-  factory PrivateLinkServiceConnectionResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionResponse(
-      groupIds: (() { final guardedValue = map['groupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestMessage: (() { final guardedValue = map['requestMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIds: pulumi.decodeOptionalInput(
+        map['groupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      requestMessage: pulumi.decodeOptionalInput(
+        map['requestMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

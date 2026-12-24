@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
+
 import 'package:pulumi_aws/ec2.dart' as pulumi_aws_ec2;
 
 /// # Services
@@ -4645,8 +4647,10 @@ class Service extends pulumi.ComponentResource {
   /// Do not combine automatic ingress with inline or exclusive ingress management. AWSX-created
   /// groups also have standalone IPv4 allow-all egress.
   late final pulumi.Output<List<pulumi_aws_ec2.SecurityGroup>?> securityGroups;
+
   /// ARN of the ECS service
   late final pulumi.Output<String?> serviceArn;
+
   /// Name of the ECS service within its cluster.
   late final pulumi.Output<String?> serviceName;
 
@@ -4659,13 +4663,22 @@ class Service extends pulumi.ComponentResource {
     ServiceArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecs:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
-    securityGroups = registerOutput<List<pulumi_aws_ec2.SecurityGroup>?>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.SecurityGroup>(); });
+         'awsx:ecs:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
+    securityGroups = registerOutput<List<pulumi_aws_ec2.SecurityGroup>?>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => value as pulumi_aws_ec2.SecurityGroup,
+        ),
+      ),
+    );
     serviceArn = registerOutput<String?>('serviceArn');
     serviceName = registerOutput<String?>('serviceName');
   }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpcPeeringConnectionCidrBlockSet {
+class const GetVpcPeeringConnectionCidrBlockSet({
   /// Primary CIDR block of the requester VPC of the specific VPC Peering Connection to retrieve.
-  final pulumi.Input<String> cidrBlock;
-
-  /// Creates a new [GetVpcPeeringConnectionCidrBlockSet].
-  /// [cidrBlock] Primary CIDR block of the requester VPC of the specific VPC Peering Connection to retrieve.
-  const GetVpcPeeringConnectionCidrBlockSet({
-    required this.cidrBlock,
-  });
-
+  required final pulumi.Input<String> cidrBlock,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidrBlock': cidrBlock,
-    };
+    return <String, dynamic>{'cidrBlock': cidrBlock};
   }
 
-  factory GetVpcPeeringConnectionCidrBlockSet.fromMap(Map<String, dynamic> map) {
-    return GetVpcPeeringConnectionCidrBlockSet(
-      cidrBlock: pulumi.Input.fromValue(map['cidrBlock'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlock: pulumi.decodeInput(map['cidrBlock'], pulumi.decodeString),
     );
   }
 }

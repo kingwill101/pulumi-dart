@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getManagedInstanceAzureADOnlyAuthentication.
-class GetManagedInstanceAzureADOnlyAuthenticationResult {
+class const GetManagedInstanceAzureADOnlyAuthenticationResult({
   /// Azure Active Directory only Authentication enabled.
-  final bool? azureADOnlyAuthentication;
+  final bool? azureADOnlyAuthentication,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetManagedInstanceAzureADOnlyAuthenticationResult].
-  /// [azureADOnlyAuthentication] Azure Active Directory only Authentication enabled.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [type] Resource type.
-  const GetManagedInstanceAzureADOnlyAuthenticationResult({
-    this.azureADOnlyAuthentication,
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureADOnlyAuthentication': ?azureADOnlyAuthentication,
@@ -38,13 +29,19 @@ class GetManagedInstanceAzureADOnlyAuthenticationResult {
     };
   }
 
-  factory GetManagedInstanceAzureADOnlyAuthenticationResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedInstanceAzureADOnlyAuthenticationResult(
-      azureADOnlyAuthentication: (() { final guardedValue = map['azureADOnlyAuthentication']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureADOnlyAuthentication: pulumi.decodeOptional(
+        map['azureADOnlyAuthentication'],
+        pulumi.decodeBool,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

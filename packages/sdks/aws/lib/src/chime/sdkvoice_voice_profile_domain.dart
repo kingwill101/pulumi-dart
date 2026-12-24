@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sdkvoice_voice_profile_domain_args.dart';
 import 'sdkvoice_voice_profile_domain_server_side_encryption_configuration.dart';
 import 'sdkvoice_voice_profile_domain_state.dart';
@@ -212,14 +213,21 @@ import 'sdkvoice_voice_profile_domain_state.dart';
 class SdkvoiceVoiceProfileDomain extends pulumi.CustomResource {
   /// ARN of the Voice Profile Domain.
   late final pulumi.Output<String> arn;
+
   /// Description of Voice Profile Domain.
   late final pulumi.Output<String?> description;
+
   /// Name of Voice Profile Domain.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration for server side encryption.
-  late final pulumi.Output<SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration> serverSideEncryptionConfiguration;
+  late final pulumi.Output<
+    SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration
+  >
+  serverSideEncryptionConfiguration;
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -232,18 +240,39 @@ class SdkvoiceVoiceProfileDomain extends pulumi.CustomResource {
     SdkvoiceVoiceProfileDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceVoiceProfileDomain:SdkvoiceVoiceProfileDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:chime/sdkvoiceVoiceProfileDomain:SdkvoiceVoiceProfileDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serverSideEncryptionConfiguration = registerOutput<SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryptionConfiguration =
+        registerOutput<
+          SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration
+        >(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SdkvoiceVoiceProfileDomain] resource's state with the given [name] and [id].
@@ -265,18 +294,39 @@ class SdkvoiceVoiceProfileDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceVoiceProfileDomain:SdkvoiceVoiceProfileDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:chime/sdkvoiceVoiceProfileDomain:SdkvoiceVoiceProfileDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serverSideEncryptionConfiguration = registerOutput<SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryptionConfiguration =
+        registerOutput<
+          SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration
+        >(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SdkvoiceVoiceProfileDomain] resource.
@@ -290,10 +340,31 @@ class SdkvoiceVoiceProfileDomain extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serverSideEncryptionConfiguration = registerOutput<SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryptionConfiguration =
+        registerOutput<
+          SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration
+        >(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

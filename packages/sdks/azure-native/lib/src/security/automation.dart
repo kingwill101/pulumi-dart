@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_args.dart';
 import 'automation_scope_response.dart';
 import 'automation_source_response.dart';
@@ -934,28 +935,40 @@ import 'system_data_response.dart';
 class Automation extends pulumi.CustomResource {
   /// A collection of the actions which are triggered if all the configured rules evaluations, within at least one rule set, are true.
   late final pulumi.Output<List<dynamic>?> actions;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The security automation description.
   late final pulumi.Output<String?> description;
+
   /// Entity tag is used for comparing two or more entities from the same requested resource.
   late final pulumi.Output<String?> etag;
+
   /// Indicates whether the security automation is enabled.
   late final pulumi.Output<bool?> isEnabled;
+
   /// Kind of the resource
   late final pulumi.Output<String?> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// A collection of scopes on which the security automations logic is applied. Supported scopes are the subscription itself or a resource group under that subscription. The automation will only apply on defined scopes.
   late final pulumi.Output<List<AutomationScopeResponse>?> scopes;
+
   /// A collection of the source event types which evaluate the security automation set of rules.
   late final pulumi.Output<List<AutomationSourceResponse>?> sources;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -968,12 +981,18 @@ class Automation extends pulumi.CustomResource {
     AutomationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:Automation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<dynamic>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+         'azure-native:security:Automation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<dynamic>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
@@ -981,10 +1000,34 @@ class Automation extends pulumi.CustomResource {
     kind = registerOutput<String?>('kind');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<AutomationScopeResponse>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationScopeResponse>(guardedValue, (value) => AutomationScopeResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    sources = registerOutput<List<AutomationSourceResponse>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationSourceResponse>(guardedValue, (value) => AutomationSourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scopes = registerOutput<List<AutomationScopeResponse>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomationScopeResponse.fromMap),
+      ),
+    );
+    sources = registerOutput<List<AutomationSourceResponse>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomationSourceResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -997,18 +1040,48 @@ class Automation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<dynamic>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    actions = registerOutput<List<dynamic>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
     isEnabled = registerOutput<bool?>('isEnabled');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<AutomationScopeResponse>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationScopeResponse>(guardedValue, (value) => AutomationScopeResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    sources = registerOutput<List<AutomationSourceResponse>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationSourceResponse>(guardedValue, (value) => AutomationSourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    scopes = registerOutput<List<AutomationScopeResponse>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomationScopeResponse.fromMap),
+      ),
+    );
+    sources = registerOutput<List<AutomationSourceResponse>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomationSourceResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

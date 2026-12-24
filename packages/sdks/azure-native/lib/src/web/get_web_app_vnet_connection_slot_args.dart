@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppVnetConnectionSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_vnet_connection_slot_args_doc}
-class GetWebAppVnetConnectionSlotArgs {
+class const GetWebAppVnetConnectionSlotArgs({
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. If a slot is not specified, the API will get the named virtual network for the production slot.
-  final pulumi.Input<String> slot;
+  required final pulumi.Input<String> slot,
+
   /// Name of the virtual network.
-  final pulumi.Input<String> vnetName;
-
-  /// Creates a new [GetWebAppVnetConnectionSlotArgs].
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. If a slot is not specified, the API will get the named virtual network for the production slot.
-  /// [vnetName] Name of the virtual network.
-  const GetWebAppVnetConnectionSlotArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.slot,
-    required this.vnetName,
-  });
-
+  required final pulumi.Input<String> vnetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,15 @@ class GetWebAppVnetConnectionSlotArgs {
     };
   }
 
-  factory GetWebAppVnetConnectionSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppVnetConnectionSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
-      vnetName: pulumi.Input.fromValue(map['vnetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
+      vnetName: pulumi.decodeInput(map['vnetName'], pulumi.decodeString),
     );
   }
 }

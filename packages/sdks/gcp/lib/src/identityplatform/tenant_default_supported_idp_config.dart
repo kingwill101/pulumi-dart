@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tenant_default_supported_idp_config_args.dart';
 import 'tenant_default_supported_idp_config_state.dart';
 
@@ -197,8 +198,10 @@ import 'tenant_default_supported_idp_config_state.dart';
 class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
   /// OAuth client ID
   late final pulumi.Output<String> clientId;
+
   /// OAuth client secret
   late final pulumi.Output<String> clientSecret;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -206,8 +209,10 @@ class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// If this IDP allows the user to sign in
   late final pulumi.Output<bool?> enabled;
+
   /// ID of the IDP. Possible values include:
   /// * `apple.com`
   /// * `facebook.com`
@@ -220,11 +225,14 @@ class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
   /// * `twitter.com`
   /// * `yahoo.com`
   late final pulumi.Output<String> idpId;
+
   /// The name of the default supported IDP config resource
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the tenant where this DefaultSupportedIdpConfig resource exists
   late final pulumi.Output<String> tenant;
 
@@ -237,11 +245,11 @@ class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
     TenantDefaultSupportedIdpConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:identityplatform/tenantDefaultSupportedIdpConfig:TenantDefaultSupportedIdpConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:identityplatform/tenantDefaultSupportedIdpConfig:TenantDefaultSupportedIdpConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     clientId = registerOutput<String>('clientId');
     clientSecret = registerOutput<String>('clientSecret');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -271,11 +279,11 @@ class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:identityplatform/tenantDefaultSupportedIdpConfig:TenantDefaultSupportedIdpConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:identityplatform/tenantDefaultSupportedIdpConfig:TenantDefaultSupportedIdpConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clientId = registerOutput<String>('clientId');
     clientSecret = registerOutput<String>('clientSecret');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -300,7 +308,7 @@ class TenantDefaultSupportedIdpConfig extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enabled = registerOutput<bool?>('enabled');
     idpId = registerOutput<String>('idpId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     tenant = registerOutput<String>('tenant');
   }

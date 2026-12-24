@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the Azure resource that was assessed
-class AzureResourceDetails {
+class const AzureResourceDetails({
   /// The platform where the assessed resource resides
   /// Expected value is 'Azure'.
-  final pulumi.Input<String> source;
-
-  /// Creates a new [AzureResourceDetails].
-  /// [source] The platform where the assessed resource resides
-  const AzureResourceDetails({
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'source': source,
-    };
+    return <String, dynamic>{'source': source};
   }
 
-  factory AzureResourceDetails.fromMap(Map<String, dynamic> map) {
-    return AzureResourceDetails(
-      source: pulumi.Input.fromValue(map['source'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(source: pulumi.decodeInput(map['source'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_metadata_in_subscription_args.dart';
 import 'security_assessment_metadata_partner_data_response.dart';
 import 'security_assessment_metadata_properties_response_response_publish_dates.dart';
@@ -234,34 +235,50 @@ import 'security_assessment_metadata_properties_response_response_publish_dates.
 class AssessmentMetadataInSubscription extends pulumi.CustomResource {
   /// BuiltIn if the assessment based on built-in Azure Policy definition, Custom if the assessment based on custom Azure Policy definition
   late final pulumi.Output<String> assessmentType;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
   late final pulumi.Output<List<String>?> categories;
+
   /// Human readable description of the assessment
   late final pulumi.Output<String?> description;
+
   /// User friendly display name of the assessment
   late final pulumi.Output<String> displayName;
+
   /// The implementation effort required to remediate this assessment
   late final pulumi.Output<String?> implementationEffort;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// Describes the partner that created the assessment
-  late final pulumi.Output<SecurityAssessmentMetadataPartnerDataResponse?> partnerData;
+  late final pulumi.Output<SecurityAssessmentMetadataPartnerDataResponse?>
+  partnerData;
   late final pulumi.Output<String?> plannedDeprecationDate;
+
   /// Azure resource ID of the policy definition that turns this assessment calculation on
   late final pulumi.Output<String> policyDefinitionId;
+
   /// True if this assessment is in preview release status
   late final pulumi.Output<bool?> preview;
-  late final pulumi.Output<SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?> publishDates;
+  late final pulumi.Output<
+    SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?
+  >
+  publishDates;
+
   /// Human readable description of what you should do to mitigate this security issue
   late final pulumi.Output<String?> remediationDescription;
+
   /// The severity level of the assessment
   late final pulumi.Output<String> severity;
   late final pulumi.Output<List<String>?> tactics;
   late final pulumi.Output<List<String>?> techniques;
   late final pulumi.Output<List<String>?> threats;
+
   /// Resource type
   late final pulumi.Output<String> type;
+
   /// The user impact of the assessment
   late final pulumi.Output<String?> userImpact;
 
@@ -274,28 +291,69 @@ class AssessmentMetadataInSubscription extends pulumi.CustomResource {
     AssessmentMetadataInSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:AssessmentMetadataInSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:AssessmentMetadataInSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assessmentType = registerOutput<String>('assessmentType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    categories = registerOutput<List<String>?>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    categories = registerOutput<List<String>?>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     implementationEffort = registerOutput<String?>('implementationEffort');
     this.name = registerOutput<String>('name');
-    partnerData = registerOutput<SecurityAssessmentMetadataPartnerDataResponse?>('partnerData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPartnerDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partnerData =
+        registerOutput<SecurityAssessmentMetadataPartnerDataResponse?>(
+          'partnerData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityAssessmentMetadataPartnerDataResponse.fromMap,
+          ),
+        );
     plannedDeprecationDate = registerOutput<String?>('plannedDeprecationDate');
     policyDefinitionId = registerOutput<String>('policyDefinitionId');
     preview = registerOutput<bool?>('preview');
-    publishDates = registerOutput<SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?>('publishDates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPropertiesResponseResponsePublishDates.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishDates =
+        registerOutput<
+          SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?
+        >(
+          'publishDates',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityAssessmentMetadataPropertiesResponseResponsePublishDates
+                .fromMap,
+          ),
+        );
     remediationDescription = registerOutput<String?>('remediationDescription');
     severity = registerOutput<String>('severity');
-    tactics = registerOutput<List<String>?>('tactics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    techniques = registerOutput<List<String>?>('techniques', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    threats = registerOutput<List<String>?>('threats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tactics = registerOutput<List<String>?>(
+      'tactics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    techniques = registerOutput<List<String>?>(
+      'techniques',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    threats = registerOutput<List<String>?>(
+      'threats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     userImpact = registerOutput<String?>('userImpact');
   }
@@ -311,21 +369,62 @@ class AssessmentMetadataInSubscription extends pulumi.CustomResource {
       ) {
     assessmentType = registerOutput<String>('assessmentType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    categories = registerOutput<List<String>?>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    categories = registerOutput<List<String>?>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     implementationEffort = registerOutput<String?>('implementationEffort');
-    this.name = registerOutput<String>('name');
-    partnerData = registerOutput<SecurityAssessmentMetadataPartnerDataResponse?>('partnerData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPartnerDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    partnerData =
+        registerOutput<SecurityAssessmentMetadataPartnerDataResponse?>(
+          'partnerData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityAssessmentMetadataPartnerDataResponse.fromMap,
+          ),
+        );
     plannedDeprecationDate = registerOutput<String?>('plannedDeprecationDate');
     policyDefinitionId = registerOutput<String>('policyDefinitionId');
     preview = registerOutput<bool?>('preview');
-    publishDates = registerOutput<SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?>('publishDates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPropertiesResponseResponsePublishDates.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishDates =
+        registerOutput<
+          SecurityAssessmentMetadataPropertiesResponseResponsePublishDates?
+        >(
+          'publishDates',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityAssessmentMetadataPropertiesResponseResponsePublishDates
+                .fromMap,
+          ),
+        );
     remediationDescription = registerOutput<String?>('remediationDescription');
     severity = registerOutput<String>('severity');
-    tactics = registerOutput<List<String>?>('tactics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    techniques = registerOutput<List<String>?>('techniques', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    threats = registerOutput<List<String>?>('threats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tactics = registerOutput<List<String>?>(
+      'tactics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    techniques = registerOutput<List<String>?>(
+      'techniques',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    threats = registerOutput<List<String>?>(
+      'threats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     userImpact = registerOutput<String?>('userImpact');
   }

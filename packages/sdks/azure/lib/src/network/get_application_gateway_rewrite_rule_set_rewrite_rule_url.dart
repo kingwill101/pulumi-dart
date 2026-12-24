@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayRewriteRuleSetRewriteRuleUrl {
+class const GetApplicationGatewayRewriteRuleSetRewriteRuleUrl({
   /// The components used to rewrite the URL.
-  final pulumi.Input<String> components;
+  required final pulumi.Input<String> components,
+
   /// The URL path to rewrite.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The query string to rewrite.
-  final pulumi.Input<String> queryString;
+  required final pulumi.Input<String> queryString,
+
   /// Whether the URL path map is reevaluated after this rewrite has been applied.
-  final pulumi.Input<bool> reroute;
-
-  /// Creates a new [GetApplicationGatewayRewriteRuleSetRewriteRuleUrl].
-  /// [components] The components used to rewrite the URL.
-  /// [path] The URL path to rewrite.
-  /// [queryString] The query string to rewrite.
-  /// [reroute] Whether the URL path map is reevaluated after this rewrite has been applied.
-  const GetApplicationGatewayRewriteRuleSetRewriteRuleUrl({
-    required this.components,
-    required this.path,
-    required this.queryString,
-    required this.reroute,
-  });
-
+  required final pulumi.Input<bool> reroute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'components': components,
@@ -33,12 +24,12 @@ class GetApplicationGatewayRewriteRuleSetRewriteRuleUrl {
     };
   }
 
-  factory GetApplicationGatewayRewriteRuleSetRewriteRuleUrl.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayRewriteRuleSetRewriteRuleUrl(
-      components: pulumi.Input.fromValue(map['components'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      queryString: pulumi.Input.fromValue(map['queryString'] as String),
-      reroute: pulumi.Input.fromValue(map['reroute'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      components: pulumi.decodeInput(map['components'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      queryString: pulumi.decodeInput(map['queryString'], pulumi.decodeString),
+      reroute: pulumi.decodeInput(map['reroute'], pulumi.decodeBool),
     );
   }
 }

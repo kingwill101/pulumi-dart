@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_availability_set_args.dart';
 import 'get_availability_set_result.dart';
 import 'get_capacity_reservation_args.dart';
@@ -92,11 +93,13 @@ pulumi.Output<GetAvailabilitySetResult> getAvailabilitySetOutput(
   GetAvailabilitySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getAvailabilitySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilitySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getAvailabilitySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilitySetResult.fromMap);
 }
 
 /// The operation that retrieves information about the capacity reservation.
@@ -123,11 +126,13 @@ pulumi.Output<GetCapacityReservationResult> getCapacityReservationOutput(
   GetCapacityReservationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getCapacityReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityReservationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getCapacityReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityReservationResult.fromMap);
 }
 
 /// The operation that retrieves information about a capacity reservation group.
@@ -150,15 +155,18 @@ Future<GetCapacityReservationGroupResult> getCapacityReservationGroup(
   return GetCapacityReservationGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetCapacityReservationGroupResult> getCapacityReservationGroupOutput(
+pulumi.Output<GetCapacityReservationGroupResult>
+getCapacityReservationGroupOutput(
   GetCapacityReservationGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getCapacityReservationGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityReservationGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getCapacityReservationGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityReservationGroupResult.fromMap);
 }
 
 /// Retrieves information about a dedicated host.
@@ -185,11 +193,13 @@ pulumi.Output<GetDedicatedHostResult> getDedicatedHostOutput(
   GetDedicatedHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDedicatedHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDedicatedHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHostResult.fromMap);
 }
 
 /// Retrieves information about a dedicated host group.
@@ -216,11 +226,13 @@ pulumi.Output<GetDedicatedHostGroupResult> getDedicatedHostGroupOutput(
   GetDedicatedHostGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDedicatedHostGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHostGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDedicatedHostGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHostGroupResult.fromMap);
 }
 
 /// Gets information about a disk.
@@ -247,11 +259,13 @@ pulumi.Output<GetDiskResult> getDiskOutput(
   GetDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskResult.fromMap);
 }
 
 /// Gets information about a disk access resource.
@@ -278,11 +292,13 @@ pulumi.Output<GetDiskAccessResult> getDiskAccessOutput(
   GetDiskAccessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDiskAccess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskAccessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDiskAccess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskAccessResult.fromMap);
 }
 
 /// Gets information about a private endpoint connection under a disk access resource.
@@ -292,7 +308,8 @@ pulumi.Output<GetDiskAccessResult> getDiskAccessOutput(
 /// Other available API versions: 2022-07-02, 2023-01-02, 2023-04-02, 2023-10-02, 2025-01-02, 2026-03-02. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_disk_access_aprivate_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDiskAccessAPrivateEndpointConnectionResult> getDiskAccessAPrivateEndpointConnection(
+Future<GetDiskAccessAPrivateEndpointConnectionResult>
+getDiskAccessAPrivateEndpointConnection(
   GetDiskAccessAPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -305,15 +322,18 @@ Future<GetDiskAccessAPrivateEndpointConnectionResult> getDiskAccessAPrivateEndpo
   return GetDiskAccessAPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetDiskAccessAPrivateEndpointConnectionResult> getDiskAccessAPrivateEndpointConnectionOutput(
+pulumi.Output<GetDiskAccessAPrivateEndpointConnectionResult>
+getDiskAccessAPrivateEndpointConnectionOutput(
   GetDiskAccessAPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDiskAccessAPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskAccessAPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDiskAccessAPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskAccessAPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about a disk encryption set.
@@ -340,11 +360,13 @@ pulumi.Output<GetDiskEncryptionSetResult> getDiskEncryptionSetOutput(
   GetDiskEncryptionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getDiskEncryptionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskEncryptionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getDiskEncryptionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskEncryptionSetResult.fromMap);
 }
 
 /// Retrieves information about a Shared Image Gallery.
@@ -371,11 +393,13 @@ pulumi.Output<GetGalleryResult> getGalleryOutput(
   GetGalleryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGallery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGallery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryResult.fromMap);
 }
 
 /// Retrieves information about a gallery Application Definition.
@@ -402,11 +426,13 @@ pulumi.Output<GetGalleryApplicationResult> getGalleryApplicationOutput(
   GetGalleryApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryApplicationResult.fromMap);
 }
 
 /// Retrieves information about a gallery Application Version.
@@ -429,15 +455,18 @@ Future<GetGalleryApplicationVersionResult> getGalleryApplicationVersion(
   return GetGalleryApplicationVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetGalleryApplicationVersionResult> getGalleryApplicationVersionOutput(
+pulumi.Output<GetGalleryApplicationVersionResult>
+getGalleryApplicationVersionOutput(
   GetGalleryApplicationVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryApplicationVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryApplicationVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryApplicationVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryApplicationVersionResult.fromMap);
 }
 
 /// Retrieves information about a gallery image definition.
@@ -464,11 +493,13 @@ pulumi.Output<GetGalleryImageResult> getGalleryImageOutput(
   GetGalleryImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryImageResult.fromMap);
 }
 
 /// Retrieves information about a gallery image version.
@@ -495,11 +526,13 @@ pulumi.Output<GetGalleryImageVersionResult> getGalleryImageVersionOutput(
   GetGalleryImageVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryImageVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryImageVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryImageVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryImageVersionResult.fromMap);
 }
 
 /// Retrieves information about a gallery inVMAccessControlProfile.
@@ -509,7 +542,8 @@ pulumi.Output<GetGalleryImageVersionResult> getGalleryImageVersionOutput(
 /// Other available API versions: 2025-03-03, 2025-12-03. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_gallery_in_vmaccess_control_profile_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGalleryInVMAccessControlProfileResult> getGalleryInVMAccessControlProfile(
+Future<GetGalleryInVMAccessControlProfileResult>
+getGalleryInVMAccessControlProfile(
   GetGalleryInVMAccessControlProfileArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -522,15 +556,18 @@ Future<GetGalleryInVMAccessControlProfileResult> getGalleryInVMAccessControlProf
   return GetGalleryInVMAccessControlProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetGalleryInVMAccessControlProfileResult> getGalleryInVMAccessControlProfileOutput(
+pulumi.Output<GetGalleryInVMAccessControlProfileResult>
+getGalleryInVMAccessControlProfileOutput(
   GetGalleryInVMAccessControlProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryInVMAccessControlProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryInVMAccessControlProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryInVMAccessControlProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryInVMAccessControlProfileResult.fromMap);
 }
 
 /// Retrieves information about a gallery inVMAccessControlProfile version.
@@ -540,7 +577,8 @@ pulumi.Output<GetGalleryInVMAccessControlProfileResult> getGalleryInVMAccessCont
 /// Other available API versions: 2025-03-03, 2025-12-03. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_gallery_in_vmaccess_control_profile_version_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGalleryInVMAccessControlProfileVersionResult> getGalleryInVMAccessControlProfileVersion(
+Future<GetGalleryInVMAccessControlProfileVersionResult>
+getGalleryInVMAccessControlProfileVersion(
   GetGalleryInVMAccessControlProfileVersionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -553,15 +591,18 @@ Future<GetGalleryInVMAccessControlProfileVersionResult> getGalleryInVMAccessCont
   return GetGalleryInVMAccessControlProfileVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetGalleryInVMAccessControlProfileVersionResult> getGalleryInVMAccessControlProfileVersionOutput(
+pulumi.Output<GetGalleryInVMAccessControlProfileVersionResult>
+getGalleryInVMAccessControlProfileVersionOutput(
   GetGalleryInVMAccessControlProfileVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryInVMAccessControlProfileVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryInVMAccessControlProfileVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryInVMAccessControlProfileVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryInVMAccessControlProfileVersionResult.fromMap);
 }
 
 /// Retrieves information about a gallery script definition.
@@ -588,11 +629,13 @@ pulumi.Output<GetGalleryScriptResult> getGalleryScriptOutput(
   GetGalleryScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryScriptResult.fromMap);
 }
 
 /// Custom ArmResourceRead operation template with CloudError as Error
@@ -619,11 +662,13 @@ pulumi.Output<GetGalleryScriptVersionResult> getGalleryScriptVersionOutput(
   GetGalleryScriptVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getGalleryScriptVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryScriptVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getGalleryScriptVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryScriptVersionResult.fromMap);
 }
 
 /// Gets an image.
@@ -650,11 +695,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Export logs that show Api requests made by this subscription in the given time window to show throttling activities.
@@ -664,7 +711,8 @@ pulumi.Output<GetImageResult> getImageOutput(
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_log_analytic_export_request_rate_by_interval_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLogAnalyticExportRequestRateByIntervalResult> getLogAnalyticExportRequestRateByInterval(
+Future<GetLogAnalyticExportRequestRateByIntervalResult>
+getLogAnalyticExportRequestRateByInterval(
   GetLogAnalyticExportRequestRateByIntervalArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -677,15 +725,18 @@ Future<GetLogAnalyticExportRequestRateByIntervalResult> getLogAnalyticExportRequ
   return GetLogAnalyticExportRequestRateByIntervalResult.fromMap(result);
 }
 
-pulumi.Output<GetLogAnalyticExportRequestRateByIntervalResult> getLogAnalyticExportRequestRateByIntervalOutput(
+pulumi.Output<GetLogAnalyticExportRequestRateByIntervalResult>
+getLogAnalyticExportRequestRateByIntervalOutput(
   GetLogAnalyticExportRequestRateByIntervalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getLogAnalyticExportRequestRateByInterval',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogAnalyticExportRequestRateByIntervalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getLogAnalyticExportRequestRateByInterval',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogAnalyticExportRequestRateByIntervalResult.fromMap);
 }
 
 /// Export logs that show total throttled Api requests for this subscription in the given time window.
@@ -695,7 +746,8 @@ pulumi.Output<GetLogAnalyticExportRequestRateByIntervalResult> getLogAnalyticExp
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_log_analytic_export_throttled_requests_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLogAnalyticExportThrottledRequestsResult> getLogAnalyticExportThrottledRequests(
+Future<GetLogAnalyticExportThrottledRequestsResult>
+getLogAnalyticExportThrottledRequests(
   GetLogAnalyticExportThrottledRequestsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -708,15 +760,18 @@ Future<GetLogAnalyticExportThrottledRequestsResult> getLogAnalyticExportThrottle
   return GetLogAnalyticExportThrottledRequestsResult.fromMap(result);
 }
 
-pulumi.Output<GetLogAnalyticExportThrottledRequestsResult> getLogAnalyticExportThrottledRequestsOutput(
+pulumi.Output<GetLogAnalyticExportThrottledRequestsResult>
+getLogAnalyticExportThrottledRequestsOutput(
   GetLogAnalyticExportThrottledRequestsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getLogAnalyticExportThrottledRequests',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogAnalyticExportThrottledRequestsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getLogAnalyticExportThrottledRequests',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogAnalyticExportThrottledRequestsResult.fromMap);
 }
 
 /// Retrieves information about a proximity placement group .
@@ -739,15 +794,18 @@ Future<GetProximityPlacementGroupResult> getProximityPlacementGroup(
   return GetProximityPlacementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetProximityPlacementGroupResult> getProximityPlacementGroupOutput(
+pulumi.Output<GetProximityPlacementGroupResult>
+getProximityPlacementGroupOutput(
   GetProximityPlacementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getProximityPlacementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProximityPlacementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getProximityPlacementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProximityPlacementGroupResult.fromMap);
 }
 
 /// The operation to get the restore point.
@@ -774,11 +832,13 @@ pulumi.Output<GetRestorePointResult> getRestorePointOutput(
   GetRestorePointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getRestorePoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getRestorePoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePointResult.fromMap);
 }
 
 /// The operation to get the restore point collection.
@@ -805,11 +865,13 @@ pulumi.Output<GetRestorePointCollectionResult> getRestorePointCollectionOutput(
   GetRestorePointCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getRestorePointCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePointCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getRestorePointCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePointCollectionResult.fromMap);
 }
 
 /// Gets information about a snapshot.
@@ -836,11 +898,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Retrieves information about an SSH public key.
@@ -867,11 +931,13 @@ pulumi.Output<GetSshPublicKeyResult> getSshPublicKeyOutput(
   GetSshPublicKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getSshPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshPublicKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getSshPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshPublicKeyResult.fromMap);
 }
 
 /// Retrieves information about the model view or the instance view of a virtual machine.
@@ -898,11 +964,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// The operation to get the extension.
@@ -925,15 +993,18 @@ Future<GetVirtualMachineExtensionResult> getVirtualMachineExtension(
   return GetVirtualMachineExtensionResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineExtensionResult> getVirtualMachineExtensionOutput(
+pulumi.Output<GetVirtualMachineExtensionResult>
+getVirtualMachineExtensionOutput(
   GetVirtualMachineExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineExtensionResult.fromMap);
 }
 
 /// The operation to get the run command.
@@ -943,7 +1014,8 @@ pulumi.Output<GetVirtualMachineExtensionResult> getVirtualMachineExtensionOutput
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_virtual_machine_run_command_by_virtual_machine_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineRunCommandByVirtualMachineResult> getVirtualMachineRunCommandByVirtualMachine(
+Future<GetVirtualMachineRunCommandByVirtualMachineResult>
+getVirtualMachineRunCommandByVirtualMachine(
   GetVirtualMachineRunCommandByVirtualMachineArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -956,15 +1028,18 @@ Future<GetVirtualMachineRunCommandByVirtualMachineResult> getVirtualMachineRunCo
   return GetVirtualMachineRunCommandByVirtualMachineResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineRunCommandByVirtualMachineResult> getVirtualMachineRunCommandByVirtualMachineOutput(
+pulumi.Output<GetVirtualMachineRunCommandByVirtualMachineResult>
+getVirtualMachineRunCommandByVirtualMachineOutput(
   GetVirtualMachineRunCommandByVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineRunCommandByVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineRunCommandByVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineRunCommandByVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineRunCommandByVirtualMachineResult.fromMap);
 }
 
 /// Display information about a virtual machine scale set.
@@ -991,11 +1066,13 @@ pulumi.Output<GetVirtualMachineScaleSetResult> getVirtualMachineScaleSetOutput(
   GetVirtualMachineScaleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineScaleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineScaleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetResult.fromMap);
 }
 
 /// The operation to get the extension.
@@ -1005,7 +1082,8 @@ pulumi.Output<GetVirtualMachineScaleSetResult> getVirtualMachineScaleSetOutput(
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_virtual_machine_scale_set_extension_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineScaleSetExtensionResult> getVirtualMachineScaleSetExtension(
+Future<GetVirtualMachineScaleSetExtensionResult>
+getVirtualMachineScaleSetExtension(
   GetVirtualMachineScaleSetExtensionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1018,15 +1096,18 @@ Future<GetVirtualMachineScaleSetExtensionResult> getVirtualMachineScaleSetExtens
   return GetVirtualMachineScaleSetExtensionResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineScaleSetExtensionResult> getVirtualMachineScaleSetExtensionOutput(
+pulumi.Output<GetVirtualMachineScaleSetExtensionResult>
+getVirtualMachineScaleSetExtensionOutput(
   GetVirtualMachineScaleSetExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineScaleSetExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineScaleSetExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetExtensionResult.fromMap);
 }
 
 /// Gets a virtual machine from a VM scale set.
@@ -1049,15 +1130,18 @@ Future<GetVirtualMachineScaleSetVMResult> getVirtualMachineScaleSetVM(
   return GetVirtualMachineScaleSetVMResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineScaleSetVMResult> getVirtualMachineScaleSetVMOutput(
+pulumi.Output<GetVirtualMachineScaleSetVMResult>
+getVirtualMachineScaleSetVMOutput(
   GetVirtualMachineScaleSetVMArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineScaleSetVM',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetVMResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineScaleSetVM',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetVMResult.fromMap);
 }
 
 /// The operation to get the VMSS VM extension.
@@ -1067,7 +1151,8 @@ pulumi.Output<GetVirtualMachineScaleSetVMResult> getVirtualMachineScaleSetVMOutp
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_virtual_machine_scale_set_vmextension_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineScaleSetVMExtensionResult> getVirtualMachineScaleSetVMExtension(
+Future<GetVirtualMachineScaleSetVMExtensionResult>
+getVirtualMachineScaleSetVMExtension(
   GetVirtualMachineScaleSetVMExtensionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1080,15 +1165,18 @@ Future<GetVirtualMachineScaleSetVMExtensionResult> getVirtualMachineScaleSetVMEx
   return GetVirtualMachineScaleSetVMExtensionResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineScaleSetVMExtensionResult> getVirtualMachineScaleSetVMExtensionOutput(
+pulumi.Output<GetVirtualMachineScaleSetVMExtensionResult>
+getVirtualMachineScaleSetVMExtensionOutput(
   GetVirtualMachineScaleSetVMExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineScaleSetVMExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetVMExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineScaleSetVMExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetVMExtensionResult.fromMap);
 }
 
 /// The operation to get the VMSS VM run command.
@@ -1098,7 +1186,8 @@ pulumi.Output<GetVirtualMachineScaleSetVMExtensionResult> getVirtualMachineScale
 /// Other available API versions: 2022-08-01, 2022-11-01, 2023-03-01, 2023-07-01, 2023-09-01, 2024-03-01, 2024-07-01, 2025-04-01, 2025-11-01, 2026-03-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native compute [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_get_virtual_machine_scale_set_vmrun_command_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineScaleSetVMRunCommandResult> getVirtualMachineScaleSetVMRunCommand(
+Future<GetVirtualMachineScaleSetVMRunCommandResult>
+getVirtualMachineScaleSetVMRunCommand(
   GetVirtualMachineScaleSetVMRunCommandArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1111,13 +1200,16 @@ Future<GetVirtualMachineScaleSetVMRunCommandResult> getVirtualMachineScaleSetVMR
   return GetVirtualMachineScaleSetVMRunCommandResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineScaleSetVMRunCommandResult> getVirtualMachineScaleSetVMRunCommandOutput(
+pulumi.Output<GetVirtualMachineScaleSetVMRunCommandResult>
+getVirtualMachineScaleSetVMRunCommandOutput(
   GetVirtualMachineScaleSetVMRunCommandArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:compute:getVirtualMachineScaleSetVMRunCommand',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScaleSetVMRunCommandResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:compute:getVirtualMachineScaleSetVMRunCommand',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScaleSetVMRunCommandResult.fromMap);
 }

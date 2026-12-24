@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMicrovm.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_microvm_get_microvm_args_doc}
-class GetMicrovmArgs {
+class const GetMicrovmArgs({
   /// The ID of the MicroVM.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the MicroVM.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetMicrovmArgs].
-  /// [id] The ID of the MicroVM.
-  /// [name] The name of the MicroVM.
-  const GetMicrovmArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetMicrovmArgs.fromMap(Map<String, dynamic> map) {
-    return GetMicrovmArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

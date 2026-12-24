@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_identity.dart';
 import 'account_managed_resource.dart';
@@ -206,36 +207,50 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// Atlas Kafka endpoint primary connection string.
   late final pulumi.Output<String> atlasKafkaEndpointPrimaryConnectionString;
+
   /// Atlas Kafka endpoint secondary connection string.
   late final pulumi.Output<String> atlasKafkaEndpointSecondaryConnectionString;
+
   /// Configured in AWS to allow use of the role arn used for scanning
   late final pulumi.Output<String> awsExternalId;
+
   /// Catalog endpoint.
   late final pulumi.Output<String> catalogEndpoint;
+
   /// Guardian endpoint.
   late final pulumi.Output<String> guardianEndpoint;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AccountIdentity> identity;
+
   /// The Azure Region where the Purview Account should exist. Changing this forces a new Purview Account to be created.
   late final pulumi.Output<String> location;
+
   /// Whether the Purview Account should create a managed Event Hub Namespace. Defaults to `true`.
   ///
   /// &gt; **Note:** `managedEventHubEnabled` must be `false` in order to use a Kafka Configuration with the Purview Account.
   late final pulumi.Output<bool?> managedEventHubEnabled;
+
   /// The name which should be used for the new Resource Group where Purview Account creates the managed resources. Changing this forces a new Purview Account to be created.
   ///
   /// &gt; **Note:** `managedResourceGroupName` must be a new Resource Group.
   late final pulumi.Output<String> managedResourceGroupName;
+
   /// A `managedResources` block as defined below.
   late final pulumi.Output<List<AccountManagedResource>> managedResources;
+
   /// The name which should be used for this Purview Account. Changing this forces a new Purview Account to be created.
   late final pulumi.Output<String> name;
+
   /// Should the Purview Account be visible to the public network? Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkEnabled;
+
   /// The name of the Resource Group where the Purview Account should exist. Changing this forces a new Purview Account to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Scan endpoint.
   late final pulumi.Output<String> scanEndpoint;
+
   /// A mapping of tags which should be assigned to the Purview Account.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -248,27 +263,55 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:purview/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['atlasKafkaEndpointPrimaryConnectionString', 'atlasKafkaEndpointSecondaryConnectionString'],
-        ) {
-    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>('atlasKafkaEndpointPrimaryConnectionString', isSecret: true);
-    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>('atlasKafkaEndpointSecondaryConnectionString', isSecret: true);
+         'azure:purview/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'atlasKafkaEndpointPrimaryConnectionString',
+           'atlasKafkaEndpointSecondaryConnectionString',
+         ],
+       ) {
+    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointPrimaryConnectionString',
+      isSecret: true,
+    );
+    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointSecondaryConnectionString',
+      isSecret: true,
+    );
     awsExternalId = registerOutput<String>('awsExternalId');
     catalogEndpoint = registerOutput<String>('catalogEndpoint');
     guardianEndpoint = registerOutput<String>('guardianEndpoint');
-    identity = registerOutput<AccountIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<AccountIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     managedEventHubEnabled = registerOutput<bool?>('managedEventHubEnabled');
-    managedResourceGroupName = registerOutput<String>('managedResourceGroupName');
-    managedResources = registerOutput<List<AccountManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountManagedResource>(guardedValue, (value) => AccountManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResourceGroupName = registerOutput<String>(
+      'managedResourceGroupName',
+    );
+    managedResources = registerOutput<List<AccountManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountManagedResource.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     publicNetworkEnabled = registerOutput<bool?>('publicNetworkEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scanEndpoint = registerOutput<String>('scanEndpoint');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -290,26 +333,51 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:purview/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>('atlasKafkaEndpointPrimaryConnectionString', isSecret: true);
-    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>('atlasKafkaEndpointSecondaryConnectionString', isSecret: true);
+         'azure:purview/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointPrimaryConnectionString',
+      isSecret: true,
+    );
+    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointSecondaryConnectionString',
+      isSecret: true,
+    );
     awsExternalId = registerOutput<String>('awsExternalId');
     catalogEndpoint = registerOutput<String>('catalogEndpoint');
     guardianEndpoint = registerOutput<String>('guardianEndpoint');
-    identity = registerOutput<AccountIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<AccountIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     managedEventHubEnabled = registerOutput<bool?>('managedEventHubEnabled');
-    managedResourceGroupName = registerOutput<String>('managedResourceGroupName');
-    managedResources = registerOutput<List<AccountManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountManagedResource>(guardedValue, (value) => AccountManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResourceGroupName = registerOutput<String>(
+      'managedResourceGroupName',
+    );
+    managedResources = registerOutput<List<AccountManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountManagedResource.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     publicNetworkEnabled = registerOutput<bool?>('publicNetworkEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scanEndpoint = registerOutput<String>('scanEndpoint');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -319,23 +387,51 @@ class Account extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['atlasKafkaEndpointPrimaryConnectionString', 'atlasKafkaEndpointSecondaryConnectionString'],
+        additionalSecretOutputs: const [
+          'atlasKafkaEndpointPrimaryConnectionString',
+          'atlasKafkaEndpointSecondaryConnectionString',
+        ],
         isResourceReference: true,
       ) {
-    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>('atlasKafkaEndpointPrimaryConnectionString', isSecret: true);
-    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>('atlasKafkaEndpointSecondaryConnectionString', isSecret: true);
+    atlasKafkaEndpointPrimaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointPrimaryConnectionString',
+      isSecret: true,
+    );
+    atlasKafkaEndpointSecondaryConnectionString = registerOutput<String>(
+      'atlasKafkaEndpointSecondaryConnectionString',
+      isSecret: true,
+    );
     awsExternalId = registerOutput<String>('awsExternalId');
     catalogEndpoint = registerOutput<String>('catalogEndpoint');
     guardianEndpoint = registerOutput<String>('guardianEndpoint');
-    identity = registerOutput<AccountIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<AccountIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     managedEventHubEnabled = registerOutput<bool?>('managedEventHubEnabled');
-    managedResourceGroupName = registerOutput<String>('managedResourceGroupName');
-    managedResources = registerOutput<List<AccountManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountManagedResource>(guardedValue, (value) => AccountManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    managedResourceGroupName = registerOutput<String>(
+      'managedResourceGroupName',
+    );
+    managedResources = registerOutput<List<AccountManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountManagedResource.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     publicNetworkEnabled = registerOutput<bool?>('publicNetworkEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scanEndpoint = registerOutput<String>('scanEndpoint');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

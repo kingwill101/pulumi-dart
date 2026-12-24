@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabaseSourceConfig {
+class const GetAutonomousDatabaseSourceConfig({
   /// This field specifies if the replication of automatic backups is enabled when creating a Data Guard.
-  final pulumi.Input<bool> automaticBackupsReplicationEnabled;
+  required final pulumi.Input<bool> automaticBackupsReplicationEnabled,
+
   /// The name of the primary Autonomous Database that is used to create a Peer Autonomous Database from a source.
-  final pulumi.Input<String> autonomousDatabase;
-
-  /// Creates a new [GetAutonomousDatabaseSourceConfig].
-  /// [automaticBackupsReplicationEnabled] This field specifies if the replication of automatic backups is enabled when creating a Data Guard.
-  /// [autonomousDatabase] The name of the primary Autonomous Database that is used to create a Peer Autonomous Database from a source.
-  const GetAutonomousDatabaseSourceConfig({
-    required this.automaticBackupsReplicationEnabled,
-    required this.autonomousDatabase,
-  });
-
+  required final pulumi.Input<String> autonomousDatabase,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automaticBackupsReplicationEnabled': automaticBackupsReplicationEnabled,
@@ -23,10 +16,16 @@ class GetAutonomousDatabaseSourceConfig {
     };
   }
 
-  factory GetAutonomousDatabaseSourceConfig.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabaseSourceConfig(
-      automaticBackupsReplicationEnabled: pulumi.Input.fromValue(map['automaticBackupsReplicationEnabled'] as bool),
-      autonomousDatabase: pulumi.Input.fromValue(map['autonomousDatabase'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automaticBackupsReplicationEnabled: pulumi.decodeInput(
+        map['automaticBackupsReplicationEnabled'],
+        pulumi.decodeBool,
+      ),
+      autonomousDatabase: pulumi.decodeInput(
+        map['autonomousDatabase'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

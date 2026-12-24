@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A stacktrace.
-class StackTrace {
+class const StackTrace({
   /// The stack trace message. Required
-  final pulumi.Input<String?>? exception;
-
-  /// Creates a new [StackTrace].
-  /// [exception] The stack trace message. Required
-  const StackTrace({
-    this.exception,
-  });
-
+  final pulumi.Input<String?>? exception,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exception': ?exception,
-    };
+    return <String, dynamic>{'exception': ?exception};
   }
 
-  factory StackTrace.fromMap(Map<String, dynamic> map) {
-    return StackTrace(
-      exception: (() { final guardedValue = map['exception']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exception: pulumi.decodeOptionalInput(
+        map['exception'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

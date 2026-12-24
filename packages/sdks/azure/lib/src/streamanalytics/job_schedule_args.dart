@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for JobSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_job_schedule_job_schedule_args_doc}
-class JobScheduleArgs {
+class const JobScheduleArgs({
   /// The starting mode of the Stream Analytics Job. Possible values are `JobStartTime`, `CustomTime` and `LastOutputEventTime`.
   ///
   /// &gt; **Note:** Setting `startMode` to `LastOutputEventTime` is only possible if the job had been previously started and produced output.
-  final pulumi.Input<String> startMode;
+  required final pulumi.Input<String> startMode,
+
   /// The time in ISO8601 format at which the Stream Analytics Job should be started e.g. `2022-04-01T00:00:00Z`. This property can only be specified if `startMode` is set to `CustomTime`
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// The ID of the Stream Analytics Job that should be scheduled or started. Changing this forces a new resource to be created.
-  final pulumi.Input<String> streamAnalyticsJobId;
-
-  /// Creates a new [JobScheduleArgs].
-  /// [startMode] The starting mode of the Stream Analytics Job. Possible values are `JobStartTime`, `CustomTime` and `LastOutputEventTime`.
-  /// [startTime] The time in ISO8601 format at which the Stream Analytics Job should be started e.g. `2022-04-01T00:00:00Z`. This property can only be specified if `startMode` is set to `CustomTime`
-  /// [streamAnalyticsJobId] The ID of the Stream Analytics Job that should be scheduled or started. Changing this forces a new resource to be created.
-  const JobScheduleArgs({
-    required this.startMode,
-    this.startTime,
-    required this.streamAnalyticsJobId,
-  });
-
+  required final pulumi.Input<String> streamAnalyticsJobId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'startMode': startMode,
@@ -34,11 +26,17 @@ class JobScheduleArgs {
     };
   }
 
-  factory JobScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return JobScheduleArgs(
-      startMode: pulumi.Input.fromValue(map['startMode'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streamAnalyticsJobId: pulumi.Input.fromValue(map['streamAnalyticsJobId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startMode: pulumi.decodeInput(map['startMode'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      streamAnalyticsJobId: pulumi.decodeInput(
+        map['streamAnalyticsJobId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

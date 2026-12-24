@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_database_get_database_args_doc}
-class GetDatabaseArgs {
+class const GetDatabaseArgs({
   /// The name of the Cloud SQL database instance in which the database belongs.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// The name of the database.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the instance belongs.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatabaseArgs].
-  /// [instance] The name of the Cloud SQL database instance in which the database belongs.
-  /// [name] The name of the database.
-  /// [project] The ID of the project in which the instance belongs.
-  const GetDatabaseArgs({
-    required this.instance,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instance': instance,
@@ -32,11 +24,11 @@ class GetDatabaseArgs {
     };
   }
 
-  factory GetDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseArgs(
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

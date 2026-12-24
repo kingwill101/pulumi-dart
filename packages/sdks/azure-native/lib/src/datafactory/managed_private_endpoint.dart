@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a managed private endpoint
-class ManagedPrivateEndpoint {
+class const ManagedPrivateEndpoint({
   /// Fully qualified domain names
-  final pulumi.Input<List<String>?>? fqdns;
+  final pulumi.Input<List<String>?>? fqdns,
+
   /// The groupId to which the managed private endpoint is created
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// The ARM resource ID of the resource to which the managed private endpoint is created
-  final pulumi.Input<String?>? privateLinkResourceId;
-
-  /// Creates a new [ManagedPrivateEndpoint].
-  /// [fqdns] Fully qualified domain names
-  /// [groupId] The groupId to which the managed private endpoint is created
-  /// [privateLinkResourceId] The ARM resource ID of the resource to which the managed private endpoint is created
-  const ManagedPrivateEndpoint({
-    this.fqdns,
-    this.groupId,
-    this.privateLinkResourceId,
-  });
-
+  final pulumi.Input<String?>? privateLinkResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdns': ?fqdns,
@@ -29,11 +21,17 @@ class ManagedPrivateEndpoint {
     };
   }
 
-  factory ManagedPrivateEndpoint.fromMap(Map<String, dynamic> map) {
-    return ManagedPrivateEndpoint(
-      fqdns: (() { final guardedValue = map['fqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkResourceId: (() { final guardedValue = map['privateLinkResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdns: pulumi.decodeOptionalInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      privateLinkResourceId: pulumi.decodeOptionalInput(
+        map['privateLinkResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings {
+class const ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings({
   /// Average bitrate in bits/second.
-  final pulumi.Input<double?>? bitrate;
+  final pulumi.Input<double?>? bitrate,
+
   /// Bitstream mode (bsmod) for the emitted AC-3 stream.
-  final pulumi.Input<String?>? bitstreamMode;
+  final pulumi.Input<String?>? bitstreamMode,
+
   /// Dolby Digital coding mode.
-  final pulumi.Input<String?>? codingMode;
+  final pulumi.Input<String?>? codingMode,
+
   /// Sets the dialnorm of the output.
-  final pulumi.Input<int?>? dialnorm;
+  final pulumi.Input<int?>? dialnorm,
+
   /// When set to `filmStandard`, adds dynamic range compression signaling to the output bitstream as defined in the Dolby Digital specification.
-  final pulumi.Input<String?>? drcProfile;
+  final pulumi.Input<String?>? drcProfile,
+
   /// When set to `enabled`, applies a 120Hz lowpass filter to the LFE channel prior to encoding.
-  final pulumi.Input<String?>? lfeFilter;
+  final pulumi.Input<String?>? lfeFilter,
+
   /// Metadata control.
-  final pulumi.Input<String?>? metadataControl;
-
-  /// Creates a new [ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings].
-  /// [bitrate] Average bitrate in bits/second.
-  /// [bitstreamMode] Bitstream mode (bsmod) for the emitted AC-3 stream.
-  /// [codingMode] Dolby Digital coding mode.
-  /// [dialnorm] Sets the dialnorm of the output.
-  /// [drcProfile] When set to `filmStandard`, adds dynamic range compression signaling to the output bitstream as defined in the Dolby Digital specification.
-  /// [lfeFilter] When set to `enabled`, applies a 120Hz lowpass filter to the LFE channel prior to encoding.
-  /// [metadataControl] Metadata control.
-  const ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings({
-    this.bitrate,
-    this.bitstreamMode,
-    this.codingMode,
-    this.dialnorm,
-    this.drcProfile,
-    this.lfeFilter,
-    this.metadataControl,
-  });
-
+  final pulumi.Input<String?>? metadataControl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitrate': ?bitrate,
@@ -48,15 +36,30 @@ class ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings {
     };
   }
 
-  factory ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsAudioDescriptionCodecSettingsAc3Settings(
-      bitrate: (() { final guardedValue = map['bitrate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      bitstreamMode: (() { final guardedValue = map['bitstreamMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      codingMode: (() { final guardedValue = map['codingMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dialnorm: (() { final guardedValue = map['dialnorm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      drcProfile: (() { final guardedValue = map['drcProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lfeFilter: (() { final guardedValue = map['lfeFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadataControl: (() { final guardedValue = map['metadataControl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitrate: pulumi.decodeOptionalInput(map['bitrate'], pulumi.decodeNumber),
+      bitstreamMode: pulumi.decodeOptionalInput(
+        map['bitstreamMode'],
+        pulumi.decodeString,
+      ),
+      codingMode: pulumi.decodeOptionalInput(
+        map['codingMode'],
+        pulumi.decodeString,
+      ),
+      dialnorm: pulumi.decodeOptionalInput(map['dialnorm'], pulumi.decodeInt),
+      drcProfile: pulumi.decodeOptionalInput(
+        map['drcProfile'],
+        pulumi.decodeString,
+      ),
+      lfeFilter: pulumi.decodeOptionalInput(
+        map['lfeFilter'],
+        pulumi.decodeString,
+      ),
+      metadataControl: pulumi.decodeOptionalInput(
+        map['metadataControl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

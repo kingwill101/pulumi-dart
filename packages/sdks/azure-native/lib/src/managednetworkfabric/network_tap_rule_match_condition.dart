@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_match_condition.dart';
 import 'port_condition.dart';
 import 'vlan_match_condition.dart';
@@ -9,12 +10,16 @@ import 'vlan_match_condition.dart';
 class NetworkTapRuleMatchCondition {
   /// Encapsulation Type that needs to be matched.
   final pulumi.Input<dynamic>? encapsulationType;
+
   /// IP condition that needs to be matched.
   final pulumi.Input<IpMatchCondition?>? ipCondition;
+
   /// Defines the port condition that needs to be matched.
   final pulumi.Input<PortCondition?>? portCondition;
+
   /// List of the protocols that need to be matched.
   final pulumi.Input<List<String>?>? protocolTypes;
+
   /// Vlan match condition that needs to be matched.
   final pulumi.Input<VlanMatchCondition?>? vlanMatchCondition;
 
@@ -24,7 +29,7 @@ class NetworkTapRuleMatchCondition {
   /// [portCondition] Defines the port condition that needs to be matched.
   /// [protocolTypes] List of the protocols that need to be matched.
   /// [vlanMatchCondition] Vlan match condition that needs to be matched.
-  NetworkTapRuleMatchCondition({
+  new({
     pulumi.Input<dynamic>? encapsulationType,
     this.ipCondition,
     this.portCondition,
@@ -35,20 +40,47 @@ class NetworkTapRuleMatchCondition {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encapsulationType': ?encapsulationType,
-      'ipCondition': ?pulumi.Input.mapOptionalInputValue<IpMatchCondition, Map<String, dynamic>>(ipCondition, (value) => value.toMap()),
-      'portCondition': ?pulumi.Input.mapOptionalInputValue<PortCondition, Map<String, dynamic>>(portCondition, (value) => value.toMap()),
+      'ipCondition':
+          ?pulumi.Input.mapOptionalInputValue<
+            IpMatchCondition,
+            Map<String, dynamic>
+          >(ipCondition, (value) => value.toMap()),
+      'portCondition':
+          ?pulumi.Input.mapOptionalInputValue<
+            PortCondition,
+            Map<String, dynamic>
+          >(portCondition, (value) => value.toMap()),
       'protocolTypes': ?protocolTypes,
-      'vlanMatchCondition': ?pulumi.Input.mapOptionalInputValue<VlanMatchCondition, Map<String, dynamic>>(vlanMatchCondition, (value) => value.toMap()),
+      'vlanMatchCondition':
+          ?pulumi.Input.mapOptionalInputValue<
+            VlanMatchCondition,
+            Map<String, dynamic>
+          >(vlanMatchCondition, (value) => value.toMap()),
     };
   }
 
-  factory NetworkTapRuleMatchCondition.fromMap(Map<String, dynamic> map) {
-    return NetworkTapRuleMatchCondition(
-      encapsulationType: (() { final guardedValue = map['encapsulationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipCondition: (() { final guardedValue = map['ipCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IpMatchCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      portCondition: (() { final guardedValue = map['portCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PortCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      protocolTypes: (() { final guardedValue = map['protocolTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vlanMatchCondition: (() { final guardedValue = map['vlanMatchCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VlanMatchCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encapsulationType: pulumi.decodeOptionalInput(
+        map['encapsulationType'],
+        (value) => value,
+      ),
+      ipCondition: pulumi.decodeOptionalObjectInput(
+        map['ipCondition'],
+        IpMatchCondition.fromMap,
+      ),
+      portCondition: pulumi.decodeOptionalObjectInput(
+        map['portCondition'],
+        PortCondition.fromMap,
+      ),
+      protocolTypes: pulumi.decodeOptionalInput(
+        map['protocolTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vlanMatchCondition: pulumi.decodeOptionalObjectInput(
+        map['vlanMatchCondition'],
+        VlanMatchCondition.fromMap,
+      ),
     );
   }
 }

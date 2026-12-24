@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MatchCondition represents a condition which must by fulfilled for a request to be sent to a webhook.
-class MatchCondition {
+class const MatchCondition({
   /// expression represents the expression which will be evaluated by CEL. Must evaluate to bool. CEL expressions have access to the contents of the AdmissionRequest and Authorizer, organized into CEL variables:
   ///
   /// 'object' - The object from the incoming request. The value is null for DELETE requests. 'oldObject' - The existing object. The value is null for CREATE requests. 'request' - Attributes of the admission request(/pkg/apis/admission/types.go#AdmissionRequest). 'authorizer' - A CEL Authorizer. May be used to perform authorization checks for the principal (user or service account) of the request.
@@ -13,31 +13,21 @@ class MatchCondition {
   /// Documentation on CEL: https://kubernetes.io/docs/reference/using-api/cel/
   ///
   /// Required.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// name is an identifier for this match condition, used for strategic merging of MatchConditions, as well as providing an identifier for logging purposes. A good name should be descriptive of the associated expression. Name must be a qualified name consisting of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]') with an optional DNS subdomain prefix and '/' (e.g. 'example.com/MyName')
   ///
   /// Required.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [MatchCondition].
-  /// [expression] expression represents the expression which will be evaluated by CEL. Must evaluate to bool. CEL expressions have access to the contents of the AdmissionRequest and Authorizer, organized into CEL variables:
-  /// [name] name is an identifier for this match condition, used for strategic merging of MatchConditions, as well as providing an identifier for logging purposes. A good name should be descriptive of the associated expression. Name must be a qualified name consisting of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]') with an optional DNS subdomain prefix and '/' (e.g. 'example.com/MyName')
-  const MatchCondition({
-    required this.expression,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'name': name,
-    };
+    return <String, dynamic>{'expression': expression, 'name': name};
   }
 
-  factory MatchCondition.fromMap(Map<String, dynamic> map) {
-    return MatchCondition(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

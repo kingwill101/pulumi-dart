@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum TaskCompatibility implements pulumi.PulumiEnum<String> {
+enum TaskCompatibility(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fARGATE("FARGATE"),
   mANAGEDINSTANCES("MANAGED_INSTANCES"),
   eC2("EC2");
 
-  const TaskCompatibility(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TaskCompatibility fromValue(String value) {
-    for (final item in TaskCompatibility.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TaskCompatibility value: $value');
-  }
+  static TaskCompatibility fromValue(String value) => switch (value) {
+    "FARGATE" => .fARGATE,
+    "MANAGED_INSTANCES" => .mANAGEDINSTANCES,
+    "EC2" => .eC2,
+    _ => throw ArgumentError('Unknown TaskCompatibility value: $value'),
+  };
 }

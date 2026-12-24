@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinuxWebAppStickySettings {
+class const LinuxWebAppStickySettings({
   /// A list of `appSetting` names that the Linux Web App will not swap between Slots when a swap operation is triggered.
-  final pulumi.Input<List<String>?>? appSettingNames;
+  final pulumi.Input<List<String>?>? appSettingNames,
+
   /// A list of `connectionString` names that the Linux Web App will not swap between Slots when a swap operation is triggered.
-  final pulumi.Input<List<String>?>? connectionStringNames;
-
-  /// Creates a new [LinuxWebAppStickySettings].
-  /// [appSettingNames] A list of `appSetting` names that the Linux Web App will not swap between Slots when a swap operation is triggered.
-  /// [connectionStringNames] A list of `connectionString` names that the Linux Web App will not swap between Slots when a swap operation is triggered.
-  const LinuxWebAppStickySettings({
-    this.appSettingNames,
-    this.connectionStringNames,
-  });
-
+  final pulumi.Input<List<String>?>? connectionStringNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appSettingNames': ?appSettingNames,
@@ -23,10 +16,16 @@ class LinuxWebAppStickySettings {
     };
   }
 
-  factory LinuxWebAppStickySettings.fromMap(Map<String, dynamic> map) {
-    return LinuxWebAppStickySettings(
-      appSettingNames: (() { final guardedValue = map['appSettingNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      connectionStringNames: (() { final guardedValue = map['connectionStringNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSettingNames: pulumi.decodeOptionalInput(
+        map['appSettingNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionStringNames: pulumi.decodeOptionalInput(
+        map['connectionStringNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

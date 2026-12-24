@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_proximity_validator_args.dart';
 import 'zero_trust_dlp_proximity_validator_referenced_by.dart';
 import 'zero_trust_dlp_proximity_validator_state.dart';
@@ -165,15 +166,19 @@ import 'zero_trust_dlp_proximity_validator_word.dart';
 class ZeroTrustDlpProximityValidator extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// A name for this validator, at most 50 characters.
   late final pulumi.Output<String> name;
+
   /// What currently uses a validator. Deleting a validator that is still in use returns `409`, so
   /// check this first.
   ///
   /// Read-only. A validator is attached or detached by updating the detection entry that uses it, not
   /// by writing this back.
-  late final pulumi.Output<ZeroTrustDlpProximityValidatorReferencedBy> referencedBy;
+  late final pulumi.Output<ZeroTrustDlpProximityValidatorReferencedBy>
+  referencedBy;
   late final pulumi.Output<String> updatedAt;
+
   /// The words that raise confidence when found near a match, at most 100 per validator. Matching
   /// ignores case, so the list may not contain the same word twice with different capitalisation.
   /// Words are stored as sent.
@@ -188,17 +193,32 @@ class ZeroTrustDlpProximityValidator extends pulumi.CustomResource {
     ZeroTrustDlpProximityValidatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpProximityValidator:ZeroTrustDlpProximityValidator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpProximityValidator:ZeroTrustDlpProximityValidator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
-    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>('referencedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpProximityValidatorReferencedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>(
+      'referencedBy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpProximityValidatorReferencedBy.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>('words', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpProximityValidatorWord>(guardedValue, (value) => ZeroTrustDlpProximityValidatorWord.fromMap((value as Map).cast<String, dynamic>())); });
+    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>(
+      'words',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpProximityValidatorWord.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustDlpProximityValidator] resource's state with the given [name] and [id].
@@ -220,17 +240,32 @@ class ZeroTrustDlpProximityValidator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpProximityValidator:ZeroTrustDlpProximityValidator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpProximityValidator:ZeroTrustDlpProximityValidator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
-    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>('referencedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpProximityValidatorReferencedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>(
+      'referencedBy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpProximityValidatorReferencedBy.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>('words', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpProximityValidatorWord>(guardedValue, (value) => ZeroTrustDlpProximityValidatorWord.fromMap((value as Map).cast<String, dynamic>())); });
+    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>(
+      'words',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpProximityValidatorWord.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDlpProximityValidator] resource.
@@ -244,9 +279,24 @@ class ZeroTrustDlpProximityValidator extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    this.name = registerOutput<String>('name');
-    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>('referencedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpProximityValidatorReferencedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    referencedBy = registerOutput<ZeroTrustDlpProximityValidatorReferencedBy>(
+      'referencedBy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpProximityValidatorReferencedBy.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>('words', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpProximityValidatorWord>(guardedValue, (value) => ZeroTrustDlpProximityValidatorWord.fromMap((value as Map).cast<String, dynamic>())); });
+    words = registerOutput<List<ZeroTrustDlpProximityValidatorWord>>(
+      'words',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpProximityValidatorWord.fromMap,
+        ),
+      ),
+    );
   }
 }

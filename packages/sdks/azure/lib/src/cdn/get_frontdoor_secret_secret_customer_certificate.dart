@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorSecretSecretCustomerCertificate {
+class const GetFrontdoorSecretSecretCustomerCertificate({
   /// The key vault certificate expiration date.
-  final pulumi.Input<String> expirationDate;
+  required final pulumi.Input<String> expirationDate,
+
   /// The key vault certificate ID.
-  final pulumi.Input<String> keyVaultCertificateId;
+  required final pulumi.Input<String> keyVaultCertificateId,
+
   /// One or more `subject alternative names` contained within the key vault certificate.
-  final pulumi.Input<List<String>> subjectAlternativeNames;
-
-  /// Creates a new [GetFrontdoorSecretSecretCustomerCertificate].
-  /// [expirationDate] The key vault certificate expiration date.
-  /// [keyVaultCertificateId] The key vault certificate ID.
-  /// [subjectAlternativeNames] One or more `subject alternative names` contained within the key vault certificate.
-  const GetFrontdoorSecretSecretCustomerCertificate({
-    required this.expirationDate,
-    required this.keyVaultCertificateId,
-    required this.subjectAlternativeNames,
-  });
-
+  required final pulumi.Input<List<String>> subjectAlternativeNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationDate': expirationDate,
@@ -28,11 +20,20 @@ class GetFrontdoorSecretSecretCustomerCertificate {
     };
   }
 
-  factory GetFrontdoorSecretSecretCustomerCertificate.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorSecretSecretCustomerCertificate(
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      keyVaultCertificateId: pulumi.Input.fromValue(map['keyVaultCertificateId'] as String),
-      subjectAlternativeNames: pulumi.Input.fromValue((map['subjectAlternativeNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      keyVaultCertificateId: pulumi.decodeInput(
+        map['keyVaultCertificateId'],
+        pulumi.decodeString,
+      ),
+      subjectAlternativeNames: pulumi.decodeInput(
+        map['subjectAlternativeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

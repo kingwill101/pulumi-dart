@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ShareExcludedRecipient {
+class const ShareExcludedRecipient({
   /// The account to exclude from the organization-targeted share.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [ShareExcludedRecipient].
-  /// [accountId] The account to exclude from the organization-targeted share.
-  const ShareExcludedRecipient({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory ShareExcludedRecipient.fromMap(Map<String, dynamic> map) {
-    return ShareExcludedRecipient(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

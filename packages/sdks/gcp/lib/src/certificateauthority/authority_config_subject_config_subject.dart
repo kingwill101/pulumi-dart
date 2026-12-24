@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorityConfigSubjectConfigSubject {
+class const AuthorityConfigSubjectConfigSubject({
   /// The common name of the distinguished name.
-  final pulumi.Input<String> commonName;
+  required final pulumi.Input<String> commonName,
+
   /// The country code of the subject.
-  final pulumi.Input<String?>? countryCode;
+  final pulumi.Input<String?>? countryCode,
+
   /// The locality or city of the subject.
-  final pulumi.Input<String?>? locality;
+  final pulumi.Input<String?>? locality,
+
   /// The organization of the subject.
-  final pulumi.Input<String?>? organization;
+  final pulumi.Input<String?>? organization,
+
   /// The organizational unit of the subject.
-  final pulumi.Input<String?>? organizationalUnit;
+  final pulumi.Input<String?>? organizationalUnit,
+
   /// The postal code of the subject.
-  final pulumi.Input<String?>? postalCode;
+  final pulumi.Input<String?>? postalCode,
+
   /// The province, territory, or regional state of the subject.
-  final pulumi.Input<String?>? province;
+  final pulumi.Input<String?>? province,
+
   /// The street address of the subject.
-  final pulumi.Input<String?>? streetAddress;
-
-  /// Creates a new [AuthorityConfigSubjectConfigSubject].
-  /// [commonName] The common name of the distinguished name.
-  /// [countryCode] The country code of the subject.
-  /// [locality] The locality or city of the subject.
-  /// [organization] The organization of the subject.
-  /// [organizationalUnit] The organizational unit of the subject.
-  /// [postalCode] The postal code of the subject.
-  /// [province] The province, territory, or regional state of the subject.
-  /// [streetAddress] The street address of the subject.
-  const AuthorityConfigSubjectConfigSubject({
-    required this.commonName,
-    this.countryCode,
-    this.locality,
-    this.organization,
-    this.organizationalUnit,
-    this.postalCode,
-    this.province,
-    this.streetAddress,
-  });
-
+  final pulumi.Input<String?>? streetAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commonName': commonName,
@@ -53,16 +40,37 @@ class AuthorityConfigSubjectConfigSubject {
     };
   }
 
-  factory AuthorityConfigSubjectConfigSubject.fromMap(Map<String, dynamic> map) {
-    return AuthorityConfigSubjectConfigSubject(
-      commonName: pulumi.Input.fromValue(map['commonName'] as String),
-      countryCode: (() { final guardedValue = map['countryCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      locality: (() { final guardedValue = map['locality']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organization: (() { final guardedValue = map['organization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnit: (() { final guardedValue = map['organizationalUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postalCode: (() { final guardedValue = map['postalCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      province: (() { final guardedValue = map['province']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress: (() { final guardedValue = map['streetAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeInput(map['commonName'], pulumi.decodeString),
+      countryCode: pulumi.decodeOptionalInput(
+        map['countryCode'],
+        pulumi.decodeString,
+      ),
+      locality: pulumi.decodeOptionalInput(
+        map['locality'],
+        pulumi.decodeString,
+      ),
+      organization: pulumi.decodeOptionalInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      organizationalUnit: pulumi.decodeOptionalInput(
+        map['organizationalUnit'],
+        pulumi.decodeString,
+      ),
+      postalCode: pulumi.decodeOptionalInput(
+        map['postalCode'],
+        pulumi.decodeString,
+      ),
+      province: pulumi.decodeOptionalInput(
+        map['province'],
+        pulumi.decodeString,
+      ),
+      streetAddress: pulumi.decodeOptionalInput(
+        map['streetAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

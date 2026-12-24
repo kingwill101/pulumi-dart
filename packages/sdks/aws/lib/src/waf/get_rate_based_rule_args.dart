@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRateBasedRule.
 /// {@endtemplate}
 /// {@macro pulumi_waf_get_rate_based_rule_get_rate_based_rule_args_doc}
-class GetRateBasedRuleArgs {
+class const GetRateBasedRuleArgs({
   /// Name of the WAF rate based rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetRateBasedRuleArgs].
-  /// [name] Name of the WAF rate based rule.
-  const GetRateBasedRuleArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetRateBasedRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetRateBasedRuleArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

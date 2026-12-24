@@ -1,59 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRegionSslCertificate.
-class GetRegionSslCertificateResult {
-  final String? certificate;
-  final int? certificateId;
-  final String? creationTimestamp;
-  final String? deletionPolicy;
-  final String? description;
-  final String? expireTime;
+class const GetRegionSslCertificateResult({
+  final String? certificate,
+  final int? certificateId,
+  final String? creationTimestamp,
+  final String? deletionPolicy,
+  final String? description,
+  final String? expireTime,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? namePrefix;
-  final String? privateKey;
-  final String? privateKeyWo;
-  final String? privateKeyWoVersion;
-  final String? project;
-  final String? region;
-  final String? selfLink;
-
-  /// Creates a new [GetRegionSslCertificateResult].
-  /// [certificate] Optional.
-  /// [certificateId] Optional.
-  /// [creationTimestamp] Optional.
-  /// [deletionPolicy] Optional.
-  /// [description] Optional.
-  /// [expireTime] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [namePrefix] Optional.
-  /// [privateKey] Optional.
-  /// [privateKeyWo] Optional.
-  /// [privateKeyWoVersion] Optional.
-  /// [project] Optional.
-  /// [region] Optional.
-  /// [selfLink] Optional.
-  const GetRegionSslCertificateResult({
-    this.certificate,
-    this.certificateId,
-    this.creationTimestamp,
-    this.deletionPolicy,
-    this.description,
-    this.expireTime,
-    this.id,
-    this.name,
-    this.namePrefix,
-    this.privateKey,
-    this.privateKeyWo,
-    this.privateKeyWoVersion,
-    this.project,
-    this.region,
-    this.selfLink,
-  });
-
+  final String? id,
+  final String? name,
+  final String? namePrefix,
+  final String? privateKey,
+  final String? privateKeyWo,
+  final String? privateKeyWoVersion,
+  final String? project,
+  final String? region,
+  final String? selfLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificate': ?certificate,
@@ -74,23 +42,44 @@ class GetRegionSslCertificateResult {
     };
   }
 
-  factory GetRegionSslCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetRegionSslCertificateResult(
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateId: (() { final guardedValue = map['certificateId']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      namePrefix: (() { final guardedValue = map['namePrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateKeyWo: (() { final guardedValue = map['privateKeyWo']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateKeyWoVersion: (() { final guardedValue = map['privateKeyWoVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificate: pulumi.decodeOptional(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      certificateId: pulumi.decodeOptional(
+        map['certificateId'],
+        pulumi.decodeInt,
+      ),
+      creationTimestamp: pulumi.decodeOptional(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expireTime: pulumi.decodeOptional(map['expireTime'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      namePrefix: pulumi.decodeOptional(map['namePrefix'], pulumi.decodeString),
+      privateKey: pulumi.decodeOptional(map['privateKey'], pulumi.decodeString),
+      privateKeyWo: pulumi.decodeOptional(
+        map['privateKeyWo'],
+        pulumi.decodeString,
+      ),
+      privateKeyWoVersion: pulumi.decodeOptional(
+        map['privateKeyWoVersion'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
     );
   }
 }

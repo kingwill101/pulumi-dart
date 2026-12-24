@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIotSecuritySolution.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_iot_security_solution_args_doc}
-class GetIotSecuritySolutionArgs {
+class const GetIotSecuritySolutionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the IoT Security solution.
-  final pulumi.Input<String> solutionName;
-
-  /// Creates a new [GetIotSecuritySolutionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionName] The name of the IoT Security solution.
-  const GetIotSecuritySolutionArgs({
-    required this.resourceGroupName,
-    required this.solutionName,
-  });
-
+  required final pulumi.Input<String> solutionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetIotSecuritySolutionArgs {
     };
   }
 
-  factory GetIotSecuritySolutionArgs.fromMap(Map<String, dynamic> map) {
-    return GetIotSecuritySolutionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

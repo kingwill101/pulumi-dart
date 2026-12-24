@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodePoolNetworkConfigAdditionalPodNetworkConfig {
+class const NodePoolNetworkConfigAdditionalPodNetworkConfig({
   /// The maximum number of pods per node which use this pod network.
-  final pulumi.Input<int?>? maxPodsPerNode;
+  final pulumi.Input<int?>? maxPodsPerNode,
+
   /// The name of the secondary range on the subnet which provides IP address for this pod range.
-  final pulumi.Input<String?>? secondaryPodRange;
+  final pulumi.Input<String?>? secondaryPodRange,
+
   /// Name of the subnetwork where the additional pod network belongs.
-  final pulumi.Input<String?>? subnetwork;
-
-  /// Creates a new [NodePoolNetworkConfigAdditionalPodNetworkConfig].
-  /// [maxPodsPerNode] The maximum number of pods per node which use this pod network.
-  /// [secondaryPodRange] The name of the secondary range on the subnet which provides IP address for this pod range.
-  /// [subnetwork] Name of the subnetwork where the additional pod network belongs.
-  const NodePoolNetworkConfigAdditionalPodNetworkConfig({
-    this.maxPodsPerNode,
-    this.secondaryPodRange,
-    this.subnetwork,
-  });
-
+  final pulumi.Input<String?>? subnetwork,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxPodsPerNode': ?maxPodsPerNode,
@@ -28,11 +20,20 @@ class NodePoolNetworkConfigAdditionalPodNetworkConfig {
     };
   }
 
-  factory NodePoolNetworkConfigAdditionalPodNetworkConfig.fromMap(Map<String, dynamic> map) {
-    return NodePoolNetworkConfigAdditionalPodNetworkConfig(
-      maxPodsPerNode: (() { final guardedValue = map['maxPodsPerNode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      secondaryPodRange: (() { final guardedValue = map['secondaryPodRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetwork: (() { final guardedValue = map['subnetwork']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPodsPerNode: pulumi.decodeOptionalInput(
+        map['maxPodsPerNode'],
+        pulumi.decodeInt,
+      ),
+      secondaryPodRange: pulumi.decodeOptionalInput(
+        map['secondaryPodRange'],
+        pulumi.decodeString,
+      ),
+      subnetwork: pulumi.decodeOptionalInput(
+        map['subnetwork'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

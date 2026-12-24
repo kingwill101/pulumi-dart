@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionBackendServiceSubsetting {
+class const GetRegionBackendServiceSubsetting({
   /// The algorithm used for subsetting. Possible values: ["CONSISTENT_HASH_SUBSETTING"]
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// The number of backends per backend group assigned to each proxy instance or each service mesh client.
   /// An input parameter to the CONSISTENT_HASH_SUBSETTING algorithm. Can only be set if policy is set to
   /// CONSISTENT_HASH_SUBSETTING. Can only be set if load balancing scheme is INTERNAL_MANAGED or INTERNAL_SELF_MANAGED.
@@ -12,27 +13,16 @@ class GetRegionBackendServiceSubsetting {
   /// If you do not provide this value, Cloud Load Balancing will calculate it dynamically to optimize the number
   /// of proxies/clients visible to each backend and vice versa.
   /// Must be greater than 0. If subsetSize is larger than the number of backends/endpoints, then subsetting is disabled.
-  final pulumi.Input<int> subsetSize;
-
-  /// Creates a new [GetRegionBackendServiceSubsetting].
-  /// [policy] The algorithm used for subsetting. Possible values: ["CONSISTENT_HASH_SUBSETTING"]
-  /// [subsetSize] The number of backends per backend group assigned to each proxy instance or each service mesh client.
-  const GetRegionBackendServiceSubsetting({
-    required this.policy,
-    required this.subsetSize,
-  });
-
+  required final pulumi.Input<int> subsetSize,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': policy,
-      'subsetSize': subsetSize,
-    };
+    return <String, dynamic>{'policy': policy, 'subsetSize': subsetSize};
   }
 
-  factory GetRegionBackendServiceSubsetting.fromMap(Map<String, dynamic> map) {
-    return GetRegionBackendServiceSubsetting(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      subsetSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['subsetSize'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      subsetSize: pulumi.decodeInput(map['subsetSize'], pulumi.decodeInt),
     );
   }
 }

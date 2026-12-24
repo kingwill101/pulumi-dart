@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDaprComponentSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_app_list_dapr_component_secrets_args_doc}
-class ListDaprComponentSecretsArgs {
+class const ListDaprComponentSecretsArgs({
   /// Name of the Dapr Component.
-  final pulumi.Input<String> componentName;
+  required final pulumi.Input<String> componentName,
+
   /// Name of the Managed Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListDaprComponentSecretsArgs].
-  /// [componentName] Name of the Dapr Component.
-  /// [environmentName] Name of the Managed Environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListDaprComponentSecretsArgs({
-    required this.componentName,
-    required this.environmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentName': componentName,
@@ -32,11 +24,20 @@ class ListDaprComponentSecretsArgs {
     };
   }
 
-  factory ListDaprComponentSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListDaprComponentSecretsArgs(
-      componentName: pulumi.Input.fromValue(map['componentName'] as String),
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentName: pulumi.decodeInput(
+        map['componentName'],
+        pulumi.decodeString,
+      ),
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

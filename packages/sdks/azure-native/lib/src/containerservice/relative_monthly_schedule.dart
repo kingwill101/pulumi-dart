@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For schedules like: 'recur every month on the first Monday' or 'recur every 3 months on last Friday'.
-class RelativeMonthlySchedule {
+class const RelativeMonthlySchedule({
   /// Specifies on which day of the week the maintenance occurs.
-  final pulumi.Input<dynamic> dayOfWeek;
+  required final pulumi.Input<dynamic> dayOfWeek,
+
   /// Specifies the number of months between each set of occurrences.
-  final pulumi.Input<int> intervalMonths;
+  required final pulumi.Input<int> intervalMonths,
+
   /// The week index. Specifies on which week of the month the dayOfWeek applies.
-  final pulumi.Input<dynamic> weekIndex;
-
-  /// Creates a new [RelativeMonthlySchedule].
-  /// [dayOfWeek] Specifies on which day of the week the maintenance occurs.
-  /// [intervalMonths] Specifies the number of months between each set of occurrences.
-  /// [weekIndex] The week index. Specifies on which week of the month the dayOfWeek applies.
-  const RelativeMonthlySchedule({
-    required this.dayOfWeek,
-    required this.intervalMonths,
-    required this.weekIndex,
-  });
-
+  required final pulumi.Input<dynamic> weekIndex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfWeek': dayOfWeek,
@@ -29,11 +21,14 @@ class RelativeMonthlySchedule {
     };
   }
 
-  factory RelativeMonthlySchedule.fromMap(Map<String, dynamic> map) {
-    return RelativeMonthlySchedule(
-      dayOfWeek: pulumi.Input.fromValue(map['dayOfWeek']),
-      intervalMonths: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['intervalMonths'])),
-      weekIndex: pulumi.Input.fromValue(map['weekIndex']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeInput(map['dayOfWeek'], (value) => value),
+      intervalMonths: pulumi.decodeInput(
+        map['intervalMonths'],
+        pulumi.decodeInt,
+      ),
+      weekIndex: pulumi.decodeInput(map['weekIndex'], (value) => value),
     );
   }
 }

@@ -2,42 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobTargetGroupJobTarget {
+class const JobTargetGroupJobTarget({
   /// The name of the MS SQL Database.
   ///
   /// &gt; **Note:** This cannot be set in combination with `elasticPoolName`.
-  final pulumi.Input<String?>? databaseName;
+  final pulumi.Input<String?>? databaseName,
+
   /// The name of the MS SQL Elastic Pool.
   ///
   /// &gt; **Note:** This cannot be set in combination with `databaseName`.
-  final pulumi.Input<String?>? elasticPoolName;
+  final pulumi.Input<String?>? elasticPoolName,
+
   /// The ID of the job credential to use during execution of jobs.
   ///
   /// &gt; **Note:** This is required when `membershipType` is `Include`, unless `databaseName` is set or the target resource is configured to use a managed identity for authentication.
-  final pulumi.Input<String?>? jobCredentialId;
+  final pulumi.Input<String?>? jobCredentialId,
+
   /// The membership type for this job target. Possible values are `Include` and `Exclude`. Defaults to `Include`.
-  final pulumi.Input<String?>? membershipType;
+  final pulumi.Input<String?>? membershipType,
+
   /// The name of the MS SQL Server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The job target type. This value is computed based on `serverName`, `databaseName`, and `elasticPoolName`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [JobTargetGroupJobTarget].
-  /// [databaseName] The name of the MS SQL Database.
-  /// [elasticPoolName] The name of the MS SQL Elastic Pool.
-  /// [jobCredentialId] The ID of the job credential to use during execution of jobs.
-  /// [membershipType] The membership type for this job target. Possible values are `Include` and `Exclude`. Defaults to `Include`.
-  /// [serverName] The name of the MS SQL Server.
-  /// [type] The job target type. This value is computed based on `serverName`, `databaseName`, and `elasticPoolName`.
-  const JobTargetGroupJobTarget({
-    this.databaseName,
-    this.elasticPoolName,
-    this.jobCredentialId,
-    this.membershipType,
-    required this.serverName,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': ?databaseName,
@@ -49,14 +38,26 @@ class JobTargetGroupJobTarget {
     };
   }
 
-  factory JobTargetGroupJobTarget.fromMap(Map<String, dynamic> map) {
-    return JobTargetGroupJobTarget(
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      elasticPoolName: (() { final guardedValue = map['elasticPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobCredentialId: (() { final guardedValue = map['jobCredentialId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      membershipType: (() { final guardedValue = map['membershipType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      elasticPoolName: pulumi.decodeOptionalInput(
+        map['elasticPoolName'],
+        pulumi.decodeString,
+      ),
+      jobCredentialId: pulumi.decodeOptionalInput(
+        map['jobCredentialId'],
+        pulumi.decodeString,
+      ),
+      membershipType: pulumi.decodeOptionalInput(
+        map['membershipType'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

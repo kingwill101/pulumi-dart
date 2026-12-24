@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GatewayHostnameBindingKeyVault {
+class const GatewayHostnameBindingKeyVault({
   /// The default hostname of the data-plane gateway.
-  final pulumi.Input<String?>? identityClientId;
+  final pulumi.Input<String?>? identityClientId,
+
   /// The current provisioning state of the API Management gateway hostname binding.
-  final pulumi.Input<String> secretId;
-
-  /// Creates a new [GatewayHostnameBindingKeyVault].
-  /// [identityClientId] The default hostname of the data-plane gateway.
-  /// [secretId] The current provisioning state of the API Management gateway hostname binding.
-  const GatewayHostnameBindingKeyVault({
-    this.identityClientId,
-    required this.secretId,
-  });
-
+  required final pulumi.Input<String> secretId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': ?identityClientId,
@@ -23,10 +16,13 @@ class GatewayHostnameBindingKeyVault {
     };
   }
 
-  factory GatewayHostnameBindingKeyVault.fromMap(Map<String, dynamic> map) {
-    return GatewayHostnameBindingKeyVault(
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretId: pulumi.Input.fromValue(map['secretId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      secretId: pulumi.decodeInput(map['secretId'], pulumi.decodeString),
     );
   }
 }

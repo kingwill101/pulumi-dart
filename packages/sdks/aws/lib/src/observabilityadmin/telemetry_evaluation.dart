@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'telemetry_evaluation_args.dart';
 import 'telemetry_evaluation_state.dart';
 import 'telemetry_evaluation_timeouts.dart';
@@ -348,12 +349,16 @@ import 'telemetry_evaluation_timeouts.dart';
 class TelemetryEvaluation extends pulumi.CustomResource {
   /// Whether to start telemetry evaluation in all AWS Regions where CloudWatch Observability Admin is available. The current region becomes the home region. Mutually exclusive with `regions`.
   late final pulumi.Output<bool?> allRegions;
+
   /// Reason for the failure status. Only populated if `status` is `FAILED_START` or `FAILED_STOP`.
   late final pulumi.Output<String> failureReason;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Regions to include in multi-region telemetry evaluation. The current region is always implicitly included. Mutually exclusive with `allRegions`.
   late final pulumi.Output<List<String>?> regions;
+
   /// Onboarding status of the telemetry config feature. Valid values: `NOT_STARTED`, `STARTING`, `FAILED_START`, `RUNNING`, `STOPPING`, `FAILED_STOP`, `STOPPED`.
   late final pulumi.Output<String> status;
   late final pulumi.Output<TelemetryEvaluationTimeouts?> timeouts;
@@ -367,17 +372,27 @@ class TelemetryEvaluation extends pulumi.CustomResource {
     TelemetryEvaluationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEvaluation:TelemetryEvaluation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:observabilityadmin/telemetryEvaluation:TelemetryEvaluation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allRegions = registerOutput<bool?>('allRegions');
     failureReason = registerOutput<String>('failureReason');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEvaluationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [TelemetryEvaluation] resource's state with the given [name] and [id].
@@ -399,17 +414,27 @@ class TelemetryEvaluation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEvaluation:TelemetryEvaluation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:observabilityadmin/telemetryEvaluation:TelemetryEvaluation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allRegions = registerOutput<bool?>('allRegions');
     failureReason = registerOutput<String>('failureReason');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEvaluationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [TelemetryEvaluation] resource.
@@ -424,8 +449,18 @@ class TelemetryEvaluation extends pulumi.CustomResource {
     allRegions = registerOutput<bool?>('allRegions');
     failureReason = registerOutput<String>('failureReason');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEvaluationTimeouts.fromMap),
+    );
   }
 }

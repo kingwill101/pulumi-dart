@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDevEnvironmentRepository {
-  final pulumi.Input<String> branchName;
-  final pulumi.Input<String> repositoryName;
-
-  /// Creates a new [GetDevEnvironmentRepository].
-  /// [branchName] Required.
-  /// [repositoryName] Required.
-  const GetDevEnvironmentRepository({
-    required this.branchName,
-    required this.repositoryName,
-  });
-
+class const GetDevEnvironmentRepository({
+  required final pulumi.Input<String> branchName,
+  required final pulumi.Input<String> repositoryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branchName': branchName,
@@ -21,10 +13,13 @@ class GetDevEnvironmentRepository {
     };
   }
 
-  factory GetDevEnvironmentRepository.fromMap(Map<String, dynamic> map) {
-    return GetDevEnvironmentRepository(
-      branchName: pulumi.Input.fromValue(map['branchName'] as String),
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branchName: pulumi.decodeInput(map['branchName'], pulumi.decodeString),
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

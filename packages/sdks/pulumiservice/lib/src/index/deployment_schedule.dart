@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_schedule_args.dart';
 import 'pulumi_operation.dart';
 
@@ -21,16 +22,22 @@ import 'pulumi_operation.dart';
 class DeploymentSchedule extends pulumi.CustomResource {
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// Project name.
   late final pulumi.Output<String> project;
+
   /// Which command to run.
   late final pulumi.Output<PulumiOperation> pulumiOperation;
+
   /// Cron expression for recurring scheduled runs. If you are supplying this, do not supply timestamp.
   late final pulumi.Output<String?> scheduleCron;
+
   /// Schedule ID of the created schedule, assigned by Pulumi Cloud.
   late final pulumi.Output<String> scheduleId;
+
   /// Stack name.
   late final pulumi.Output<String> stack;
+
   /// The time at which the schedule should run, in ISO 8601 format. Eg: 2020-01-01T00:00:00Z. If you are supplying this, do not supply scheduleCron.
   late final pulumi.Output<String?> timestamp;
 
@@ -43,14 +50,20 @@ class DeploymentSchedule extends pulumi.CustomResource {
     DeploymentScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:DeploymentSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organization', 'project', 'stack', 'timestamp']).merge(options),
-        ) {
+         'pulumiservice:index:DeploymentSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: ['organization', 'project', 'stack', 'timestamp'],
+         ).merge(options),
+       ) {
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    pulumiOperation = registerOutput<PulumiOperation>('pulumiOperation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PulumiOperation.fromValue(guardedValue as String); });
+    pulumiOperation = registerOutput<PulumiOperation>(
+      'pulumiOperation',
+      decoder: (raw) =>
+          pulumi.decodeEnumOptional(raw, PulumiOperation.fromValue),
+    );
     scheduleCron = registerOutput<String?>('scheduleCron');
     scheduleId = registerOutput<String>('scheduleId');
     stack = registerOutput<String>('stack');
@@ -68,7 +81,11 @@ class DeploymentSchedule extends pulumi.CustomResource {
       ) {
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    pulumiOperation = registerOutput<PulumiOperation>('pulumiOperation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PulumiOperation.fromValue(guardedValue as String); });
+    pulumiOperation = registerOutput<PulumiOperation>(
+      'pulumiOperation',
+      decoder: (raw) =>
+          pulumi.decodeEnumOptional(raw, PulumiOperation.fromValue),
+    );
     scheduleCron = registerOutput<String?>('scheduleCron');
     scheduleId = registerOutput<String>('scheduleId');
     stack = registerOutput<String>('stack');

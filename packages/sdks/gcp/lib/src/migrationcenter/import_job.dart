@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'import_job_args.dart';
 import 'import_job_execution_report.dart';
 import 'import_job_state.dart';
@@ -233,10 +234,13 @@ import 'import_job_validation_report.dart';
 class ImportJob extends pulumi.CustomResource {
   /// Reference to a source.
   late final pulumi.Output<String> assetSource;
+
   /// The timestamp when the import job was completed.
   late final pulumi.Output<String> completeTime;
+
   /// The timestamp when the import job was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -244,29 +248,39 @@ class ImportJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-friendly display name. Maximum length is 256 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// A resource that reports result of the import job execution.
   /// Structure is documented below.
   late final pulumi.Output<List<ImportJobExecutionReport>> executionReports;
+
   /// ID of the import job.
   late final pulumi.Output<String> importJobId;
+
   /// Labels as key value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The full name of the import job.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The state of the import job.
   /// Possible values:
   /// IMPORT_JOB_STATE_PENDING
@@ -277,8 +291,10 @@ class ImportJob extends pulumi.CustomResource {
   /// IMPORT_JOB_STATE_FAILED_VALIDATION
   /// IMPORT_JOB_STATE_READY
   late final pulumi.Output<String> state;
+
   /// The timestamp when the import job was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// A resource that aggregates errors across import job files.
   /// Structure is documented below.
   late final pulumi.Output<List<ImportJobValidationReport>> validationReports;
@@ -292,28 +308,62 @@ class ImportJob extends pulumi.CustomResource {
     ImportJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/importJob:ImportJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:migrationcenter/importJob:ImportJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     assetSource = registerOutput<String>('assetSource');
     completeTime = registerOutput<String>('completeTime');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionReports = registerOutput<List<ImportJobExecutionReport>>('executionReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobExecutionReport>(guardedValue, (value) => ImportJobExecutionReport.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionReports = registerOutput<List<ImportJobExecutionReport>>(
+      'executionReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobExecutionReport.fromMap),
+      ),
+    );
     importJobId = registerOutput<String>('importJobId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    validationReports = registerOutput<List<ImportJobValidationReport>>('validationReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobValidationReport>(guardedValue, (value) => ImportJobValidationReport.fromMap((value as Map).cast<String, dynamic>())); });
+    validationReports = registerOutput<List<ImportJobValidationReport>>(
+      'validationReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobValidationReport.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ImportJob] resource's state with the given [name] and [id].
@@ -335,27 +385,61 @@ class ImportJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/importJob:ImportJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/importJob:ImportJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assetSource = registerOutput<String>('assetSource');
     completeTime = registerOutput<String>('completeTime');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionReports = registerOutput<List<ImportJobExecutionReport>>('executionReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobExecutionReport>(guardedValue, (value) => ImportJobExecutionReport.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionReports = registerOutput<List<ImportJobExecutionReport>>(
+      'executionReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobExecutionReport.fromMap),
+      ),
+    );
     importJobId = registerOutput<String>('importJobId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    validationReports = registerOutput<List<ImportJobValidationReport>>('validationReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobValidationReport>(guardedValue, (value) => ImportJobValidationReport.fromMap((value as Map).cast<String, dynamic>())); });
+    validationReports = registerOutput<List<ImportJobValidationReport>>(
+      'validationReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobValidationReport.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ImportJob] resource.
@@ -365,7 +449,7 @@ class ImportJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     assetSource = registerOutput<String>('assetSource');
@@ -373,16 +457,50 @@ class ImportJob extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionReports = registerOutput<List<ImportJobExecutionReport>>('executionReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobExecutionReport>(guardedValue, (value) => ImportJobExecutionReport.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionReports = registerOutput<List<ImportJobExecutionReport>>(
+      'executionReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobExecutionReport.fromMap),
+      ),
+    );
     importJobId = registerOutput<String>('importJobId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    validationReports = registerOutput<List<ImportJobValidationReport>>('validationReports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportJobValidationReport>(guardedValue, (value) => ImportJobValidationReport.fromMap((value as Map).cast<String, dynamic>())); });
+    validationReports = registerOutput<List<ImportJobValidationReport>>(
+      'validationReports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ImportJobValidationReport.fromMap),
+      ),
+    );
   }
 }

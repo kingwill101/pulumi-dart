@@ -1,32 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_reference_response.dart';
 
-class DatasetAccessEntryResponse {
+class const DatasetAccessEntryResponse({
   /// [Required] The dataset this entry applies to.
-  final pulumi.Input<DatasetReferenceResponse> dataset;
-  final pulumi.Input<List<String>> targetTypes;
-
-  /// Creates a new [DatasetAccessEntryResponse].
-  /// [dataset] [Required] The dataset this entry applies to.
-  /// [targetTypes] Required.
-  const DatasetAccessEntryResponse({
-    required this.dataset,
-    required this.targetTypes,
-  });
-
+  required final pulumi.Input<DatasetReferenceResponse> dataset,
+  required final pulumi.Input<List<String>> targetTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataset': pulumi.Input.mapInputValue<DatasetReferenceResponse, Map<String, dynamic>>(dataset, (value) => value.toMap()),
+      'dataset':
+          pulumi.Input.mapInputValue<
+            DatasetReferenceResponse,
+            Map<String, dynamic>
+          >(dataset, (value) => value.toMap()),
       'targetTypes': targetTypes,
     };
   }
 
-  factory DatasetAccessEntryResponse.fromMap(Map<String, dynamic> map) {
-    return DatasetAccessEntryResponse(
-      dataset: pulumi.Input.fromValue(DatasetReferenceResponse.fromMap((map['dataset']! as Map).cast<String, dynamic>())),
-      targetTypes: pulumi.Input.fromValue((map['targetTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeObjectInput(
+        map['dataset'],
+        DatasetReferenceResponse.fromMap,
+      ),
+      targetTypes: pulumi.decodeInput(
+        map['targetTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

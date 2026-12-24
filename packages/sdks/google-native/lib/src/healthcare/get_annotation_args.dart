@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAnnotation.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_annotation_args_doc}
-class GetAnnotationArgs {
-  final pulumi.Input<String> annotationId;
-  final pulumi.Input<String> annotationStoreId;
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAnnotationArgs].
-  /// [annotationId] Required.
-  /// [annotationStoreId] Required.
-  /// [datasetId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAnnotationArgs({
-    required this.annotationId,
-    required this.annotationStoreId,
-    required this.datasetId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAnnotationArgs({
+  required final pulumi.Input<String> annotationId,
+  required final pulumi.Input<String> annotationStoreId,
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotationId': annotationId,
@@ -37,13 +23,19 @@ class GetAnnotationArgs {
     };
   }
 
-  factory GetAnnotationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAnnotationArgs(
-      annotationId: pulumi.Input.fromValue(map['annotationId'] as String),
-      annotationStoreId: pulumi.Input.fromValue(map['annotationStoreId'] as String),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotationId: pulumi.decodeInput(
+        map['annotationId'],
+        pulumi.decodeString,
+      ),
+      annotationStoreId: pulumi.decodeInput(
+        map['annotationStoreId'],
+        pulumi.decodeString,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

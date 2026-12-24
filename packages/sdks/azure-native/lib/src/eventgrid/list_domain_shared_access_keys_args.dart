@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDomainSharedAccessKeys.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_list_domain_shared_access_keys_args_doc}
-class ListDomainSharedAccessKeysArgs {
+class const ListDomainSharedAccessKeysArgs({
   /// Name of the domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListDomainSharedAccessKeysArgs].
-  /// [domainName] Name of the domain.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const ListDomainSharedAccessKeysArgs({
-    required this.domainName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -27,10 +20,13 @@ class ListDomainSharedAccessKeysArgs {
     };
   }
 
-  factory ListDomainSharedAccessKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListDomainSharedAccessKeysArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

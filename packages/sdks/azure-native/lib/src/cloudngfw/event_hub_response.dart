@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// EventHub configurations
-class EventHubResponse {
+class const EventHubResponse({
   /// Resource ID of EventHub
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// EventHub name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// EventHub namespace
-  final pulumi.Input<String?>? nameSpace;
+  final pulumi.Input<String?>? nameSpace,
+
   /// EventHub policy name
-  final pulumi.Input<String?>? policyName;
+  final pulumi.Input<String?>? policyName,
+
   /// Subscription Id
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [EventHubResponse].
-  /// [id] Resource ID of EventHub
-  /// [name] EventHub name
-  /// [nameSpace] EventHub namespace
-  /// [policyName] EventHub policy name
-  /// [subscriptionId] Subscription Id
-  const EventHubResponse({
-    this.id,
-    this.name,
-    this.nameSpace,
-    this.policyName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -39,13 +29,22 @@ class EventHubResponse {
     };
   }
 
-  factory EventHubResponse.fromMap(Map<String, dynamic> map) {
-    return EventHubResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nameSpace: (() { final guardedValue = map['nameSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nameSpace: pulumi.decodeOptionalInput(
+        map['nameSpace'],
+        pulumi.decodeString,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

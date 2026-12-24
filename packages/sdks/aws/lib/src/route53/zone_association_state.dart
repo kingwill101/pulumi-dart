@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ZoneAssociation resources.
-class ZoneAssociationState {
+class const ZoneAssociationState({
   /// The account ID of the account that created the hosted zone.
-  final pulumi.Input<String?>? owningAccount;
+  final pulumi.Input<String?>? owningAccount,
+
   /// The VPC to associate with the private hosted zone.
-  final pulumi.Input<String?>? vpcId;
+  final pulumi.Input<String?>? vpcId,
+
   /// The VPC's region. Defaults to the region of the AWS provider.
-  final pulumi.Input<String?>? vpcRegion;
+  final pulumi.Input<String?>? vpcRegion,
+
   /// The private hosted zone to associate.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [ZoneAssociationState].
-  /// [owningAccount] The account ID of the account that created the hosted zone.
-  /// [vpcId] The VPC to associate with the private hosted zone.
-  /// [vpcRegion] The VPC's region. Defaults to the region of the AWS provider.
-  /// [zoneId] The private hosted zone to associate.
-  const ZoneAssociationState({
-    this.owningAccount,
-    this.vpcId,
-    this.vpcRegion,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'owningAccount': ?owningAccount,
@@ -34,12 +25,18 @@ class ZoneAssociationState {
     };
   }
 
-  factory ZoneAssociationState.fromMap(Map<String, dynamic> map) {
-    return ZoneAssociationState(
-      owningAccount: (() { final guardedValue = map['owningAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcRegion: (() { final guardedValue = map['vpcRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      owningAccount: pulumi.decodeOptionalInput(
+        map['owningAccount'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
+      vpcRegion: pulumi.decodeOptionalInput(
+        map['vpcRegion'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Compute Engine machine series.
-class MachineSeriesResponse {
+class const MachineSeriesResponse({
   /// Code to identify a Compute Engine machine series. Consult https://cloud.google.com/compute/docs/machine-resource#machine_type_comparison for more details on the available series.
-  final pulumi.Input<String> code;
-
-  /// Creates a new [MachineSeriesResponse].
-  /// [code] Code to identify a Compute Engine machine series. Consult https://cloud.google.com/compute/docs/machine-resource#machine_type_comparison for more details on the available series.
-  const MachineSeriesResponse({
-    required this.code,
-  });
-
+  required final pulumi.Input<String> code,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-    };
+    return <String, dynamic>{'code': code};
   }
 
-  factory MachineSeriesResponse.fromMap(Map<String, dynamic> map) {
-    return MachineSeriesResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(code: pulumi.decodeInput(map['code'], pulumi.decodeString));
   }
 }

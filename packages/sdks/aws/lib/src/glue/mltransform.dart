@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mltransform_args.dart';
 import 'mltransform_input_record_table.dart';
 import 'mltransform_parameters.dart';
@@ -741,36 +742,52 @@ import 'mltransform_state.dart';
 class MLTransform extends pulumi.CustomResource {
   /// ARN of Glue ML Transform.
   late final pulumi.Output<String> arn;
+
   /// Description of the ML Transform.
   late final pulumi.Output<String?> description;
+
   /// Version of glue to use, for example "1.0". For information about available versions, see the [AWS Glue Release Notes](https://docs.aws.amazon.com/glue/latest/dg/release-notes.html).
   late final pulumi.Output<String> glueVersion;
+
   /// List of AWS Glue table definitions used by the transform. See `inputRecordTables`.
   late final pulumi.Output<List<MLTransformInputRecordTable>> inputRecordTables;
+
   /// Number of labels available for this transform.
   late final pulumi.Output<int> labelCount;
+
   /// Number of AWS Glue data processing units (DPUs) that are allocated to task runs for this transform. You can allocate from `2` to `100` DPUs; the default is `10`. `maxCapacity` is a mutually exclusive option with `numberOfWorkers` and `workerType`.
   late final pulumi.Output<double> maxCapacity;
+
   /// Maximum number of times to retry this ML Transform if it fails.
   late final pulumi.Output<int?> maxRetries;
+
   /// Name you assign to this ML Transform. It must be unique in your account.
   late final pulumi.Output<String> name;
+
   /// Number of workers of a defined `workerType` that are allocated when an ML Transform runs. Required with `workerType`.
   late final pulumi.Output<int?> numberOfWorkers;
+
   /// Algorithmic parameters that are specific to the transform type used. Conditionally dependent on the transform type. See `parameters`.
   late final pulumi.Output<MLTransformParameters> parameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role associated with this ML Transform.
   late final pulumi.Output<String> roleArn;
+
   /// Object that represents the schema that this transform accepts. See `schema`.
   late final pulumi.Output<List<MLTransformSchema>> schemas;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ML Transform timeout in minutes. The default is 2880 minutes (48 hours).
   late final pulumi.Output<int?> timeout;
+
   /// Type of predefined worker that is allocated when an ML Transform runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`. Required with `numberOfWorkers`.
   late final pulumi.Output<String?> workerType;
 
@@ -783,26 +800,55 @@ class MLTransform extends pulumi.CustomResource {
     MLTransformArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/mLTransform:MLTransform',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/mLTransform:MLTransform',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     glueVersion = registerOutput<String>('glueVersion');
-    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>('inputRecordTables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformInputRecordTable>(guardedValue, (value) => MLTransformInputRecordTable.fromMap((value as Map).cast<String, dynamic>())); });
+    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>(
+      'inputRecordTables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MLTransformInputRecordTable.fromMap),
+      ),
+    );
     labelCount = registerOutput<int>('labelCount');
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
     this.name = registerOutput<String>('name');
     numberOfWorkers = registerOutput<int?>('numberOfWorkers');
-    parameters = registerOutput<MLTransformParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MLTransformParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parameters = registerOutput<MLTransformParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MLTransformParameters.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    schemas = registerOutput<List<MLTransformSchema>>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformSchema>(guardedValue, (value) => MLTransformSchema.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schemas = registerOutput<List<MLTransformSchema>>(
+      'schemas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MLTransformSchema.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int?>('timeout');
     workerType = registerOutput<String?>('workerType');
   }
@@ -826,26 +872,55 @@ class MLTransform extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/mLTransform:MLTransform',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/mLTransform:MLTransform',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     glueVersion = registerOutput<String>('glueVersion');
-    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>('inputRecordTables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformInputRecordTable>(guardedValue, (value) => MLTransformInputRecordTable.fromMap((value as Map).cast<String, dynamic>())); });
+    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>(
+      'inputRecordTables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MLTransformInputRecordTable.fromMap),
+      ),
+    );
     labelCount = registerOutput<int>('labelCount');
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
     this.name = registerOutput<String>('name');
     numberOfWorkers = registerOutput<int?>('numberOfWorkers');
-    parameters = registerOutput<MLTransformParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MLTransformParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parameters = registerOutput<MLTransformParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MLTransformParameters.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    schemas = registerOutput<List<MLTransformSchema>>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformSchema>(guardedValue, (value) => MLTransformSchema.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schemas = registerOutput<List<MLTransformSchema>>(
+      'schemas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MLTransformSchema.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int?>('timeout');
     workerType = registerOutput<String?>('workerType');
   }
@@ -862,18 +937,47 @@ class MLTransform extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     glueVersion = registerOutput<String>('glueVersion');
-    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>('inputRecordTables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformInputRecordTable>(guardedValue, (value) => MLTransformInputRecordTable.fromMap((value as Map).cast<String, dynamic>())); });
+    inputRecordTables = registerOutput<List<MLTransformInputRecordTable>>(
+      'inputRecordTables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MLTransformInputRecordTable.fromMap),
+      ),
+    );
     labelCount = registerOutput<int>('labelCount');
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numberOfWorkers = registerOutput<int?>('numberOfWorkers');
-    parameters = registerOutput<MLTransformParameters>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MLTransformParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parameters = registerOutput<MLTransformParameters>(
+      'parameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MLTransformParameters.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    schemas = registerOutput<List<MLTransformSchema>>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MLTransformSchema>(guardedValue, (value) => MLTransformSchema.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schemas = registerOutput<List<MLTransformSchema>>(
+      'schemas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MLTransformSchema.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int?>('timeout');
     workerType = registerOutput<String?>('workerType');
   }

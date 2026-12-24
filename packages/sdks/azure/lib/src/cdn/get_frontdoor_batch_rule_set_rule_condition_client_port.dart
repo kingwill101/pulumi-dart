@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleConditionClientPort {
+class const GetFrontdoorBatchRuleSetRuleConditionClientPort({
   /// The operator for this condition.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The SSL protocol values associated with this condition.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleConditionClientPort].
-  /// [operator] The operator for this condition.
-  /// [values] The SSL protocol values associated with this condition.
-  const GetFrontdoorBatchRuleSetRuleConditionClientPort({
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'values': values,
-    };
+    return <String, dynamic>{'operator': operator, 'values': values};
   }
 
-  factory GetFrontdoorBatchRuleSetRuleConditionClientPort.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleConditionClientPort(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

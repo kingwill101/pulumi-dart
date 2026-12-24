@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_source_args.dart';
 import 'get_data_source_result.dart';
 import 'get_search_application_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetDataSourceResult> getDataSourceOutput(
   GetDataSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudsearch/v1:getDataSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudsearch/v1:getDataSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourceResult.fromMap);
 }
 
 /// Gets the specified search application. **Note:** This API requires an admin account to execute.
@@ -51,9 +54,11 @@ pulumi.Output<GetSearchApplicationResult> getSearchApplicationOutput(
   GetSearchApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudsearch/v1:getSearchApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSearchApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudsearch/v1:getSearchApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSearchApplicationResult.fromMap);
 }

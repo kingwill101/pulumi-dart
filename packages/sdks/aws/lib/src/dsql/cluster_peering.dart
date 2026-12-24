@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_peering_args.dart';
 import 'cluster_peering_state.dart';
 import 'cluster_peering_timeouts.dart';
@@ -282,11 +283,14 @@ import 'cluster_peering_timeouts.dart';
 class ClusterPeering extends pulumi.CustomResource {
   /// List of DSQL Cluster ARNs to be peered to this cluster.
   late final pulumi.Output<List<String>> clusters;
+
   /// DSQL Cluster Identifier.
   late final pulumi.Output<String> identifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<ClusterPeeringTimeouts?> timeouts;
+
   /// Witness region for a multi-region cluster.
   late final pulumi.Output<String> witnessRegion;
 
@@ -299,15 +303,25 @@ class ClusterPeering extends pulumi.CustomResource {
     ClusterPeeringArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dsql/clusterPeering:ClusterPeering',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    clusters = registerOutput<List<String>>('clusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:dsql/clusterPeering:ClusterPeering',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    clusters = registerOutput<List<String>>(
+      'clusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPeeringTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPeeringTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPeeringTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPeeringTimeouts.fromMap),
+    );
     witnessRegion = registerOutput<String>('witnessRegion');
   }
 
@@ -330,15 +344,25 @@ class ClusterPeering extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dsql/clusterPeering:ClusterPeering',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    clusters = registerOutput<List<String>>('clusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:dsql/clusterPeering:ClusterPeering',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    clusters = registerOutput<List<String>>(
+      'clusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPeeringTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPeeringTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPeeringTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPeeringTimeouts.fromMap),
+    );
     witnessRegion = registerOutput<String>('witnessRegion');
   }
 
@@ -351,10 +375,20 @@ class ClusterPeering extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    clusters = registerOutput<List<String>>('clusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    clusters = registerOutput<List<String>>(
+      'clusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPeeringTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPeeringTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPeeringTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPeeringTimeouts.fromMap),
+    );
     witnessRegion = registerOutput<String>('witnessRegion');
   }
 }

@@ -3,65 +3,47 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure File Storage read settings.
-class AzureFileStorageReadSettingsResponse {
+class const AzureFileStorageReadSettingsResponse({
   /// Indicates whether the source files need to be deleted after copy completion. Default is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? deleteFilesAfterCompletion;
+  final pulumi.Input<dynamic>? deleteFilesAfterCompletion,
+
   /// If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? disableMetricsCollection;
+  final pulumi.Input<dynamic>? disableMetricsCollection,
+
   /// Indicates whether to enable partition discovery. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? enablePartitionDiscovery;
+  final pulumi.Input<dynamic>? enablePartitionDiscovery,
+
   /// Point to a text file that lists each file (relative path to the path configured in the dataset) that you want to copy. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? fileListPath;
+  final pulumi.Input<dynamic>? fileListPath,
+
   /// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  final pulumi.Input<dynamic>? maxConcurrentConnections;
+  final pulumi.Input<dynamic>? maxConcurrentConnections,
+
   /// The end of file's modified datetime. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? modifiedDatetimeEnd;
+  final pulumi.Input<dynamic>? modifiedDatetimeEnd,
+
   /// The start of file's modified datetime. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? modifiedDatetimeStart;
+  final pulumi.Input<dynamic>? modifiedDatetimeStart,
+
   /// Specify the root path where partition discovery starts from. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionRootPath;
+  final pulumi.Input<dynamic>? partitionRootPath,
+
   /// The prefix filter for the Azure File name starting from root path. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? prefix;
+  final pulumi.Input<dynamic>? prefix,
+
   /// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? recursive;
+  final pulumi.Input<dynamic>? recursive,
+
   /// The read setting type.
   /// Expected value is 'AzureFileStorageReadSettings'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Azure File Storage wildcardFileName. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? wildcardFileName;
+  final pulumi.Input<dynamic>? wildcardFileName,
+
   /// Azure File Storage wildcardFolderPath. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? wildcardFolderPath;
-
-  /// Creates a new [AzureFileStorageReadSettingsResponse].
-  /// [deleteFilesAfterCompletion] Indicates whether the source files need to be deleted after copy completion. Default is false. Type: boolean (or Expression with resultType boolean).
-  /// [disableMetricsCollection] If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  /// [enablePartitionDiscovery] Indicates whether to enable partition discovery. Type: boolean (or Expression with resultType boolean).
-  /// [fileListPath] Point to a text file that lists each file (relative path to the path configured in the dataset) that you want to copy. Type: string (or Expression with resultType string).
-  /// [maxConcurrentConnections] The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  /// [modifiedDatetimeEnd] The end of file's modified datetime. Type: string (or Expression with resultType string).
-  /// [modifiedDatetimeStart] The start of file's modified datetime. Type: string (or Expression with resultType string).
-  /// [partitionRootPath] Specify the root path where partition discovery starts from. Type: string (or Expression with resultType string).
-  /// [prefix] The prefix filter for the Azure File name starting from root path. Type: string (or Expression with resultType string).
-  /// [recursive] If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
-  /// [type] The read setting type.
-  /// [wildcardFileName] Azure File Storage wildcardFileName. Type: string (or Expression with resultType string).
-  /// [wildcardFolderPath] Azure File Storage wildcardFolderPath. Type: string (or Expression with resultType string).
-  const AzureFileStorageReadSettingsResponse({
-    this.deleteFilesAfterCompletion,
-    this.disableMetricsCollection,
-    this.enablePartitionDiscovery,
-    this.fileListPath,
-    this.maxConcurrentConnections,
-    this.modifiedDatetimeEnd,
-    this.modifiedDatetimeStart,
-    this.partitionRootPath,
-    this.prefix,
-    this.recursive,
-    required this.type,
-    this.wildcardFileName,
-    this.wildcardFolderPath,
-  });
-
+  final pulumi.Input<dynamic>? wildcardFolderPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteFilesAfterCompletion': ?deleteFilesAfterCompletion,
@@ -80,21 +62,51 @@ class AzureFileStorageReadSettingsResponse {
     };
   }
 
-  factory AzureFileStorageReadSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AzureFileStorageReadSettingsResponse(
-      deleteFilesAfterCompletion: (() { final guardedValue = map['deleteFilesAfterCompletion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      disableMetricsCollection: (() { final guardedValue = map['disableMetricsCollection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enablePartitionDiscovery: (() { final guardedValue = map['enablePartitionDiscovery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      fileListPath: (() { final guardedValue = map['fileListPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxConcurrentConnections: (() { final guardedValue = map['maxConcurrentConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      modifiedDatetimeEnd: (() { final guardedValue = map['modifiedDatetimeEnd']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      modifiedDatetimeStart: (() { final guardedValue = map['modifiedDatetimeStart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionRootPath: (() { final guardedValue = map['partitionRootPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      recursive: (() { final guardedValue = map['recursive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      wildcardFileName: (() { final guardedValue = map['wildcardFileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      wildcardFolderPath: (() { final guardedValue = map['wildcardFolderPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteFilesAfterCompletion: pulumi.decodeOptionalInput(
+        map['deleteFilesAfterCompletion'],
+        (value) => value,
+      ),
+      disableMetricsCollection: pulumi.decodeOptionalInput(
+        map['disableMetricsCollection'],
+        (value) => value,
+      ),
+      enablePartitionDiscovery: pulumi.decodeOptionalInput(
+        map['enablePartitionDiscovery'],
+        (value) => value,
+      ),
+      fileListPath: pulumi.decodeOptionalInput(
+        map['fileListPath'],
+        (value) => value,
+      ),
+      maxConcurrentConnections: pulumi.decodeOptionalInput(
+        map['maxConcurrentConnections'],
+        (value) => value,
+      ),
+      modifiedDatetimeEnd: pulumi.decodeOptionalInput(
+        map['modifiedDatetimeEnd'],
+        (value) => value,
+      ),
+      modifiedDatetimeStart: pulumi.decodeOptionalInput(
+        map['modifiedDatetimeStart'],
+        (value) => value,
+      ),
+      partitionRootPath: pulumi.decodeOptionalInput(
+        map['partitionRootPath'],
+        (value) => value,
+      ),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], (value) => value),
+      recursive: pulumi.decodeOptionalInput(map['recursive'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      wildcardFileName: pulumi.decodeOptionalInput(
+        map['wildcardFileName'],
+        (value) => value,
+      ),
+      wildcardFolderPath: pulumi.decodeOptionalInput(
+        map['wildcardFolderPath'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnectorsRegistryEndpointRef properties.
-class AkriConnectorsRegistryEndpointRef {
+class const AkriConnectorsRegistryEndpointRef({
   /// The name of the registry endpoint.
-  final pulumi.Input<String> registryEndpointRef;
+  required final pulumi.Input<String> registryEndpointRef,
+
   /// AkriConnectorsRegistrySettings properties.
   /// Expected value is 'RegistryEndpointRef'.
-  final pulumi.Input<String> registrySettingsType;
-
-  /// Creates a new [AkriConnectorsRegistryEndpointRef].
-  /// [registryEndpointRef] The name of the registry endpoint.
-  /// [registrySettingsType] AkriConnectorsRegistrySettings properties.
-  const AkriConnectorsRegistryEndpointRef({
-    required this.registryEndpointRef,
-    required this.registrySettingsType,
-  });
-
+  required final pulumi.Input<String> registrySettingsType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryEndpointRef': registryEndpointRef,
@@ -25,10 +18,16 @@ class AkriConnectorsRegistryEndpointRef {
     };
   }
 
-  factory AkriConnectorsRegistryEndpointRef.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorsRegistryEndpointRef(
-      registryEndpointRef: pulumi.Input.fromValue(map['registryEndpointRef'] as String),
-      registrySettingsType: pulumi.Input.fromValue(map['registrySettingsType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryEndpointRef: pulumi.decodeInput(
+        map['registryEndpointRef'],
+        pulumi.decodeString,
+      ),
+      registrySettingsType: pulumi.decodeInput(
+        map['registrySettingsType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

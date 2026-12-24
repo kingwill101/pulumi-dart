@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bucket_access_control_args.dart';
 import 'get_bucket_access_control_result.dart';
 import 'get_bucket_args.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetBucketResult> getBucketOutput(
   GetBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketResult.fromMap);
 }
 
 /// Returns the ACL entry for the specified entity on the specified bucket.
@@ -69,11 +72,13 @@ pulumi.Output<GetBucketAccessControlResult> getBucketAccessControlOutput(
   GetBucketAccessControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getBucketAccessControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketAccessControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getBucketAccessControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketAccessControlResult.fromMap);
 }
 
 /// Returns an IAM policy for the specified bucket.
@@ -96,11 +101,13 @@ pulumi.Output<GetBucketIamPolicyResult> getBucketIamPolicyOutput(
   GetBucketIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getBucketIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getBucketIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketIamPolicyResult.fromMap);
 }
 
 /// Retrieves an object or its metadata.
@@ -123,11 +130,13 @@ pulumi.Output<GetBucketObjectResult> getBucketObjectOutput(
   GetBucketObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getBucketObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getBucketObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketObjectResult.fromMap);
 }
 
 /// Returns the default object ACL entry for the specified entity on the specified bucket.
@@ -146,15 +155,18 @@ Future<GetDefaultObjectAccessControlResult> getDefaultObjectAccessControl(
   return GetDefaultObjectAccessControlResult.fromMap(result);
 }
 
-pulumi.Output<GetDefaultObjectAccessControlResult> getDefaultObjectAccessControlOutput(
+pulumi.Output<GetDefaultObjectAccessControlResult>
+getDefaultObjectAccessControlOutput(
   GetDefaultObjectAccessControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getDefaultObjectAccessControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultObjectAccessControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getDefaultObjectAccessControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultObjectAccessControlResult.fromMap);
 }
 
 /// Retrieves an HMAC key's metadata
@@ -177,11 +189,13 @@ pulumi.Output<GetHmacKeyResult> getHmacKeyOutput(
   GetHmacKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getHmacKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHmacKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getHmacKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHmacKeyResult.fromMap);
 }
 
 /// Returns metadata of the specified managed folder.
@@ -204,11 +218,13 @@ pulumi.Output<GetManagedFolderResult> getManagedFolderOutput(
   GetManagedFolderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getManagedFolder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedFolderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getManagedFolder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedFolderResult.fromMap);
 }
 
 /// Returns an IAM policy for the specified managed folder.
@@ -231,11 +247,13 @@ pulumi.Output<GetManagedFolderIamPolicyResult> getManagedFolderIamPolicyOutput(
   GetManagedFolderIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getManagedFolderIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedFolderIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getManagedFolderIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedFolderIamPolicyResult.fromMap);
 }
 
 /// View a notification configuration.
@@ -258,11 +276,13 @@ pulumi.Output<GetNotificationResult> getNotificationOutput(
   GetNotificationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getNotification',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getNotification',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationResult.fromMap);
 }
 
 /// Returns the ACL entry for the specified entity on the specified object.
@@ -285,11 +305,13 @@ pulumi.Output<GetObjectAccessControlResult> getObjectAccessControlOutput(
   GetObjectAccessControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getObjectAccessControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetObjectAccessControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getObjectAccessControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetObjectAccessControlResult.fromMap);
 }
 
 /// Returns an IAM policy for the specified object.
@@ -312,9 +334,11 @@ pulumi.Output<GetObjectIamPolicyResult> getObjectIamPolicyOutput(
   GetObjectIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storage/v1:getObjectIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetObjectIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storage/v1:getObjectIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetObjectIamPolicyResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iam_member_args.dart';
 import 'instance_iam_member_condition.dart';
 import 'instance_iam_member_state.dart';
@@ -1818,11 +1819,14 @@ class InstanceIamMember extends pulumi.CustomResource {
   late final pulumi.Output<InstanceIamMemberCondition?> condition;
   late final pulumi.Output<String> etag;
   late final pulumi.Output<String> member;
+
   /// The ID of the instance or a fully qualified identifier for the instance.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the Data Fusion instance.
   late final pulumi.Output<String> region;
   late final pulumi.Output<String> role;
@@ -1836,12 +1840,16 @@ class InstanceIamMember extends pulumi.CustomResource {
     InstanceIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/instanceIamMember:InstanceIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securitycenter/instanceIamMember:InstanceIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     this.name = registerOutput<String>('name');
@@ -1869,12 +1877,16 @@ class InstanceIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/instanceIamMember:InstanceIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securitycenter/instanceIamMember:InstanceIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     this.name = registerOutput<String>('name');
@@ -1892,10 +1904,14 @@ class InstanceIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');

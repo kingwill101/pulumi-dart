@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Etcd configuration
-class EtcdInfoResponse {
+class const EtcdInfoResponse({
   /// Etcd type
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Etcd version
-  final pulumi.Input<String> version;
-
-  /// Creates a new [EtcdInfoResponse].
-  /// [type] Etcd type
-  /// [version] Etcd version
-  const EtcdInfoResponse({
-    required this.type,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'version': version,
-    };
+    return <String, dynamic>{'type': type, 'version': version};
   }
 
-  factory EtcdInfoResponse.fromMap(Map<String, dynamic> map) {
-    return EtcdInfoResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

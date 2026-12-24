@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of backup items associated with this container.
-enum BackupItemType implements pulumi.PulumiEnum<String> {
+enum BackupItemType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueVM("VM"),
   valueFileFolder("FileFolder"),
@@ -19,16 +20,23 @@ enum BackupItemType implements pulumi.PulumiEnum<String> {
   valueSAPAseDatabase("SAPAseDatabase"),
   valueSAPHanaDBInstance("SAPHanaDBInstance");
 
-  const BackupItemType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackupItemType fromValue(String value) {
-    for (final item in BackupItemType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackupItemType value: $value');
-  }
+  static BackupItemType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "VM" => .valueVM,
+    "FileFolder" => .valueFileFolder,
+    "AzureSqlDb" => .valueAzureSqlDb,
+    "SQLDB" => .valueSQLDB,
+    "Exchange" => .valueExchange,
+    "Sharepoint" => .valueSharepoint,
+    "VMwareVM" => .valueVMwareVM,
+    "SystemState" => .valueSystemState,
+    "Client" => .valueClient,
+    "GenericDataSource" => .valueGenericDataSource,
+    "SQLDataBase" => .valueSQLDataBase,
+    "AzureFileShare" => .valueAzureFileShare,
+    "SAPHanaDatabase" => .valueSAPHanaDatabase,
+    "SAPAseDatabase" => .valueSAPAseDatabase,
+    "SAPHanaDBInstance" => .valueSAPHanaDBInstance,
+    _ => throw ArgumentError('Unknown BackupItemType value: $value'),
+  };
 }

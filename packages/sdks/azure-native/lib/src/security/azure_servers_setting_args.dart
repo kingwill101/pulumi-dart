@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AzureServersSetting.
 /// {@endtemplate}
 /// {@macro pulumi_security_azure_servers_setting_args_doc}
-class AzureServersSettingArgs {
+class const AzureServersSettingArgs({
   /// The kind of the server vulnerability assessments setting
   /// Expected value is 'AzureServersSetting'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The selected vulnerability assessments provider on Azure servers in the defined scope.
-  final pulumi.Input<dynamic> selectedProvider;
+  required final pulumi.Input<dynamic> selectedProvider,
+
   /// The kind of the server vulnerability assessments setting
-  final pulumi.Input<String?>? settingKind;
-
-  /// Creates a new [AzureServersSettingArgs].
-  /// [kind] The kind of the server vulnerability assessments setting
-  /// [selectedProvider] The selected vulnerability assessments provider on Azure servers in the defined scope.
-  /// [settingKind] The kind of the server vulnerability assessments setting
-  const AzureServersSettingArgs({
-    required this.kind,
-    required this.selectedProvider,
-    this.settingKind,
-  });
-
+  final pulumi.Input<String?>? settingKind,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -33,11 +25,17 @@ class AzureServersSettingArgs {
     };
   }
 
-  factory AzureServersSettingArgs.fromMap(Map<String, dynamic> map) {
-    return AzureServersSettingArgs(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      selectedProvider: pulumi.Input.fromValue(map['selectedProvider']),
-      settingKind: (() { final guardedValue = map['settingKind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      selectedProvider: pulumi.decodeInput(
+        map['selectedProvider'],
+        (value) => value,
+      ),
+      settingKind: pulumi.decodeOptionalInput(
+        map['settingKind'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

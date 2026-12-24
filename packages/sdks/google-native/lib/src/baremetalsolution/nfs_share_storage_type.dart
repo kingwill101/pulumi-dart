@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The storage type of the underlying volume.
-enum NfsShareStorageType implements pulumi.PulumiEnum<String> {
+enum NfsShareStorageType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   storageTypeUnspecified("STORAGE_TYPE_UNSPECIFIED"),
   ssd("SSD"),
   hdd("HDD");
 
-  const NfsShareStorageType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NfsShareStorageType fromValue(String value) {
-    for (final item in NfsShareStorageType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NfsShareStorageType value: $value');
-  }
+  static NfsShareStorageType fromValue(String value) => switch (value) {
+    "STORAGE_TYPE_UNSPECIFIED" => .storageTypeUnspecified,
+    "SSD" => .ssd,
+    "HDD" => .hdd,
+    _ => throw ArgumentError('Unknown NfsShareStorageType value: $value'),
+  };
 }

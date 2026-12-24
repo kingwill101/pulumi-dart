@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDefaultSupportedIdpConfig.
 /// {@endtemplate}
 /// {@macro pulumi_identitytoolkit_v2_get_default_supported_idp_config_args_doc}
-class GetDefaultSupportedIdpConfigArgs {
-  final pulumi.Input<String> defaultSupportedIdpConfigId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetDefaultSupportedIdpConfigArgs].
-  /// [defaultSupportedIdpConfigId] Required.
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetDefaultSupportedIdpConfigArgs({
-    required this.defaultSupportedIdpConfigId,
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetDefaultSupportedIdpConfigArgs({
+  required final pulumi.Input<String> defaultSupportedIdpConfigId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultSupportedIdpConfigId': defaultSupportedIdpConfigId,
@@ -29,11 +19,14 @@ class GetDefaultSupportedIdpConfigArgs {
     };
   }
 
-  factory GetDefaultSupportedIdpConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetDefaultSupportedIdpConfigArgs(
-      defaultSupportedIdpConfigId: pulumi.Input.fromValue(map['defaultSupportedIdpConfigId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultSupportedIdpConfigId: pulumi.decodeInput(
+        map['defaultSupportedIdpConfigId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

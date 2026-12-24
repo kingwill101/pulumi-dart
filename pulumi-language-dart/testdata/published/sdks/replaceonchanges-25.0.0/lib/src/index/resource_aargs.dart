@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourceA.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_aargs_doc}
-class ResourceAArgs {
-  final pulumi.Input<bool?>? replaceProp;
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [ResourceAArgs].
-  /// [replaceProp] Optional.
-  /// [value] Required.
-  const ResourceAArgs({
-    this.replaceProp,
-    required this.value,
-  });
-
+class const ResourceAArgs({
+  final pulumi.Input<bool?>? replaceProp,
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'replaceProp': ?replaceProp,
@@ -25,10 +17,10 @@ class ResourceAArgs {
     };
   }
 
-  factory ResourceAArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceAArgs(
-      replaceProp: (() { final guardedValue = map['replaceProp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replaceProp: pulumi.decodeOptionalInput(map['replaceProp'], pulumi.decodeBool),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

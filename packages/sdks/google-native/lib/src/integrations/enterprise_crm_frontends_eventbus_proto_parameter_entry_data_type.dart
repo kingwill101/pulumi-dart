@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Explicitly getting the type of the parameter.
-enum EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   dataTypeUnspecified("DATA_TYPE_UNSPECIFIED"),
   stringValue("STRING_VALUE"),
   intValue("INT_VALUE"),
@@ -21,16 +23,29 @@ enum EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType implements pulumi
   nonSerializableObject("NON_SERIALIZABLE_OBJECT"),
   jsonValue("JSON_VALUE");
 
-  const EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType fromValue(String value) {
-    for (final item in EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType value: $value');
-  }
+  static EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType fromValue(
+    String value,
+  ) => switch (value) {
+    "DATA_TYPE_UNSPECIFIED" => .dataTypeUnspecified,
+    "STRING_VALUE" => .stringValue,
+    "INT_VALUE" => .intValue,
+    "DOUBLE_VALUE" => .doubleValue,
+    "BOOLEAN_VALUE" => .booleanValue,
+    "PROTO_VALUE" => .protoValue,
+    "SERIALIZED_OBJECT_VALUE" => .serializedObjectValue,
+    "STRING_ARRAY" => .stringArray,
+    "INT_ARRAY" => .intArray,
+    "DOUBLE_ARRAY" => .doubleArray,
+    "PROTO_ARRAY" => .protoArray,
+    "PROTO_ENUM" => .protoEnum,
+    "BOOLEAN_ARRAY" => .booleanArray,
+    "PROTO_ENUM_ARRAY" => .protoEnumArray,
+    "BYTES" => .bytes,
+    "BYTES_ARRAY" => .bytesArray,
+    "NON_SERIALIZABLE_OBJECT" => .nonSerializableObject,
+    "JSON_VALUE" => .jsonValue,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmFrontendsEventbusProtoParameterEntryDataType value: $value',
+    ),
+  };
 }

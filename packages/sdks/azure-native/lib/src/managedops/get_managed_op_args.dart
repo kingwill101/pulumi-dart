@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedOp.
 /// {@endtemplate}
 /// {@macro pulumi_managedops_get_managed_op_args_doc}
-class GetManagedOpArgs {
+class const GetManagedOpArgs({
   /// Name of the resource.
-  final pulumi.Input<String> managedOpsName;
-
-  /// Creates a new [GetManagedOpArgs].
-  /// [managedOpsName] Name of the resource.
-  const GetManagedOpArgs({
-    required this.managedOpsName,
-  });
-
+  required final pulumi.Input<String> managedOpsName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedOpsName': managedOpsName,
-    };
+    return <String, dynamic>{'managedOpsName': managedOpsName};
   }
 
-  factory GetManagedOpArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedOpArgs(
-      managedOpsName: pulumi.Input.fromValue(map['managedOpsName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedOpsName: pulumi.decodeInput(
+        map['managedOpsName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

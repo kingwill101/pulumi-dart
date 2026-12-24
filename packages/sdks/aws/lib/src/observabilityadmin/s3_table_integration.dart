@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 's3_table_integration_args.dart';
 import 's3_table_integration_encryption.dart';
 import 's3_table_integration_state.dart';
@@ -746,16 +747,22 @@ import 's3_table_integration_timeouts.dart';
 class S3TableIntegration extends pulumi.CustomResource {
   /// ARN of the S3 Table integration.
   late final pulumi.Output<String> arn;
+
   /// ARN of the S3 Table bucket where CloudWatch data is stored. AWS automatically creates a bucket named `_aws-cloudwatch_` if one does not already exist.
   late final pulumi.Output<String> destinationTableBucketArn;
+
   /// Encryption configuration block. Documented below.
   late final pulumi.Output<S3TableIntegrationEncryption> encryption;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role that grants the S3 Table integration permissions to access necessary resources.
   late final pulumi.Output<String> roleArn;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<S3TableIntegrationTimeouts?> timeouts;
@@ -769,19 +776,43 @@ class S3TableIntegration extends pulumi.CustomResource {
     S3TableIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/s3TableIntegration:S3TableIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:observabilityadmin/s3TableIntegration:S3TableIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationTableBucketArn = registerOutput<String>('destinationTableBucketArn');
-    encryption = registerOutput<S3TableIntegrationEncryption>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationTableBucketArn = registerOutput<String>(
+      'destinationTableBucketArn',
+    );
+    encryption = registerOutput<S3TableIntegrationEncryption>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3TableIntegrationEncryption.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<S3TableIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<S3TableIntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, S3TableIntegrationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [S3TableIntegration] resource's state with the given [name] and [id].
@@ -803,19 +834,43 @@ class S3TableIntegration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/s3TableIntegration:S3TableIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:observabilityadmin/s3TableIntegration:S3TableIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationTableBucketArn = registerOutput<String>('destinationTableBucketArn');
-    encryption = registerOutput<S3TableIntegrationEncryption>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationTableBucketArn = registerOutput<String>(
+      'destinationTableBucketArn',
+    );
+    encryption = registerOutput<S3TableIntegrationEncryption>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3TableIntegrationEncryption.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<S3TableIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<S3TableIntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, S3TableIntegrationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [S3TableIntegration] resource.
@@ -828,12 +883,36 @@ class S3TableIntegration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    destinationTableBucketArn = registerOutput<String>('destinationTableBucketArn');
-    encryption = registerOutput<S3TableIntegrationEncryption>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationTableBucketArn = registerOutput<String>(
+      'destinationTableBucketArn',
+    );
+    encryption = registerOutput<S3TableIntegrationEncryption>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3TableIntegrationEncryption.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<S3TableIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3TableIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<S3TableIntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, S3TableIntegrationTimeouts.fromMap),
+    );
   }
 }

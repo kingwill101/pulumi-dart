@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_profile_args.dart';
 import 'access_profile_state.dart';
 import 'access_profile_timeouts.dart';
@@ -267,18 +268,25 @@ import 'access_profile_timeouts.dart';
 class AccessProfile extends pulumi.CustomResource {
   /// ARN of the access profile.
   late final pulumi.Output<String> arn;
+
   /// Whether the calling principal can assume the access profile. Valid values: `ALLOWED`, `DENIED`.
   late final pulumi.Output<String> assumeStatus;
+
   /// Description of the access profile.
   late final pulumi.Output<String?> description;
+
   /// Name of the access profile.
   late final pulumi.Output<String> name;
+
   /// Unique identifier of the access profile.
   late final pulumi.Output<String> profileId;
+
   /// Who manages the access profile. Valid values: `CUSTOMER_MANAGED`, `SERVICE_MANAGED`.
   late final pulumi.Output<String> profileType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the space that contains the access profile.
   ///
   /// The following arguments are optional:
@@ -294,11 +302,11 @@ class AccessProfile extends pulumi.CustomResource {
     AccessProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/accessProfile:AccessProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatchomni/accessProfile:AccessProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     assumeStatus = registerOutput<String>('assumeStatus');
     description = registerOutput<String?>('description');
@@ -307,7 +315,11 @@ class AccessProfile extends pulumi.CustomResource {
     profileType = registerOutput<String>('profileType');
     region = registerOutput<String>('region');
     spaceId = registerOutput<String>('spaceId');
-    timeouts = registerOutput<AccessProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AccessProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessProfileTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AccessProfile] resource's state with the given [name] and [id].
@@ -329,11 +341,11 @@ class AccessProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/accessProfile:AccessProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatchomni/accessProfile:AccessProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     assumeStatus = registerOutput<String>('assumeStatus');
     description = registerOutput<String?>('description');
@@ -342,7 +354,11 @@ class AccessProfile extends pulumi.CustomResource {
     profileType = registerOutput<String>('profileType');
     region = registerOutput<String>('region');
     spaceId = registerOutput<String>('spaceId');
-    timeouts = registerOutput<AccessProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AccessProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessProfileTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AccessProfile] resource.
@@ -357,11 +373,15 @@ class AccessProfile extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     assumeStatus = registerOutput<String>('assumeStatus');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     profileId = registerOutput<String>('profileId');
     profileType = registerOutput<String>('profileType');
     region = registerOutput<String>('region');
     spaceId = registerOutput<String>('spaceId');
-    timeouts = registerOutput<AccessProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AccessProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessProfileTimeouts.fromMap),
+    );
   }
 }

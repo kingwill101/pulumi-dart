@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupPolicyBackupPolicy {
+class const BackupPolicyBackupPolicy({
   /// A status of the backup policy. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [BackupPolicyBackupPolicy].
-  /// [status] A status of the backup policy. Valid values: `ENABLED`, `DISABLED`.
-  const BackupPolicyBackupPolicy({
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': status,
-    };
+    return <String, dynamic>{'status': status};
   }
 
-  factory BackupPolicyBackupPolicy.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyBackupPolicy(
-      status: pulumi.Input.fromValue(map['status'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(status: pulumi.decodeInput(map['status'], pulumi.decodeString));
   }
 }

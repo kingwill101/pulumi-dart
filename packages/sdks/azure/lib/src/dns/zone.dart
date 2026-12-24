@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_args.dart';
 import 'zone_soa_record.dart';
 import 'zone_state.dart';
@@ -175,16 +176,22 @@ import 'zone_state.dart';
 class Zone extends pulumi.CustomResource {
   /// Maximum number of Records in the zone.
   late final pulumi.Output<int> maxNumberOfRecordSets;
+
   /// The name of the DNS Zone. Must be a valid domain name. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of values that make up the NS record for the zone.
   late final pulumi.Output<List<String>> nameServers;
+
   /// The number of records already in the zone.
   late final pulumi.Output<int> numberOfRecordSets;
+
   /// Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `soaRecord` block as defined below.
   late final pulumi.Output<ZoneSoaRecord> soaRecord;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -192,23 +199,35 @@ class Zone extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Zone]. {@macro pulumi_dns_zone_zone_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Zone(
-    String name, {
-    ZoneArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:dns/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Zone(String name, {ZoneArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:dns/zone:Zone',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     maxNumberOfRecordSets = registerOutput<int>('maxNumberOfRecordSets');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberOfRecordSets = registerOutput<int>('numberOfRecordSets');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    soaRecord = registerOutput<ZoneSoaRecord>('soaRecord', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSoaRecord.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    soaRecord = registerOutput<ZoneSoaRecord>(
+      'soaRecord',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneSoaRecord.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Zone] resource's state with the given [name] and [id].
@@ -230,18 +249,33 @@ class Zone extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dns/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:dns/zone:Zone',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     maxNumberOfRecordSets = registerOutput<int>('maxNumberOfRecordSets');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberOfRecordSets = registerOutput<int>('numberOfRecordSets');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    soaRecord = registerOutput<ZoneSoaRecord>('soaRecord', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSoaRecord.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    soaRecord = registerOutput<ZoneSoaRecord>(
+      'soaRecord',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneSoaRecord.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Zone] resource.
@@ -254,11 +288,26 @@ class Zone extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     maxNumberOfRecordSets = registerOutput<int>('maxNumberOfRecordSets');
-    this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberOfRecordSets = registerOutput<int>('numberOfRecordSets');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    soaRecord = registerOutput<ZoneSoaRecord>('soaRecord', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSoaRecord.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    soaRecord = registerOutput<ZoneSoaRecord>(
+      'soaRecord',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneSoaRecord.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

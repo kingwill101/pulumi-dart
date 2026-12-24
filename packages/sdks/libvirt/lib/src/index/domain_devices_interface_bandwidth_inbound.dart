@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceBandwidthInbound {
+class const DomainDevicesInterfaceBandwidthInbound({
   /// Sets the average outbound bandwidth limit for the interface, controlling the typical amount of outgoing traffic.
-  final pulumi.Input<double?>? average;
+  final pulumi.Input<double?>? average,
+
   /// Configures the maximum burst outbound bandwidth for the interface, allowing for temporary spikes in outgoing traffic.
-  final pulumi.Input<double?>? burst;
+  final pulumi.Input<double?>? burst,
+
   /// Establishes the minimum outbound bandwidth guarantee for the interface, ensuring a baseline level of outgoing traffic availability.
-  final pulumi.Input<double?>? floor;
+  final pulumi.Input<double?>? floor,
+
   /// Sets the peak outbound bandwidth limit for the interface, defining the absolute maximum capacity for outgoing traffic.
-  final pulumi.Input<double?>? peak;
-
-  /// Creates a new [DomainDevicesInterfaceBandwidthInbound].
-  /// [average] Sets the average outbound bandwidth limit for the interface, controlling the typical amount of outgoing traffic.
-  /// [burst] Configures the maximum burst outbound bandwidth for the interface, allowing for temporary spikes in outgoing traffic.
-  /// [floor] Establishes the minimum outbound bandwidth guarantee for the interface, ensuring a baseline level of outgoing traffic availability.
-  /// [peak] Sets the peak outbound bandwidth limit for the interface, defining the absolute maximum capacity for outgoing traffic.
-  const DomainDevicesInterfaceBandwidthInbound({
-    this.average,
-    this.burst,
-    this.floor,
-    this.peak,
-  });
-
+  final pulumi.Input<double?>? peak,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'average': ?average,
@@ -33,12 +24,12 @@ class DomainDevicesInterfaceBandwidthInbound {
     };
   }
 
-  factory DomainDevicesInterfaceBandwidthInbound.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceBandwidthInbound(
-      average: (() { final guardedValue = map['average']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      burst: (() { final guardedValue = map['burst']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      floor: (() { final guardedValue = map['floor']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      peak: (() { final guardedValue = map['peak']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      average: pulumi.decodeOptionalInput(map['average'], pulumi.decodeNumber),
+      burst: pulumi.decodeOptionalInput(map['burst'], pulumi.decodeNumber),
+      floor: pulumi.decodeOptionalInput(map['floor'], pulumi.decodeNumber),
+      peak: pulumi.decodeOptionalInput(map['peak'], pulumi.decodeNumber),
     );
   }
 }

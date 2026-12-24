@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trace_segment_destination_args.dart';
 import 'trace_segment_destination_state.dart';
 import 'trace_segment_destination_timeouts.dart';
@@ -128,6 +129,7 @@ import 'trace_segment_destination_timeouts.dart';
 class TraceSegmentDestination extends pulumi.CustomResource {
   /// Destination of trace segments. Valid values: `XRay`, `CloudWatchLogs`.
   late final pulumi.Output<String> destination;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<TraceSegmentDestinationTimeouts?> timeouts;
@@ -141,14 +143,20 @@ class TraceSegmentDestination extends pulumi.CustomResource {
     TraceSegmentDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/traceSegmentDestination:TraceSegmentDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:xray/traceSegmentDestination:TraceSegmentDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     destination = registerOutput<String>('destination');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TraceSegmentDestinationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TraceSegmentDestinationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [TraceSegmentDestination] resource's state with the given [name] and [id].
@@ -170,14 +178,20 @@ class TraceSegmentDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/traceSegmentDestination:TraceSegmentDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:xray/traceSegmentDestination:TraceSegmentDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     destination = registerOutput<String>('destination');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TraceSegmentDestinationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TraceSegmentDestinationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TraceSegmentDestination] resource.
@@ -191,6 +205,12 @@ class TraceSegmentDestination extends pulumi.CustomResource {
       ) {
     destination = registerOutput<String>('destination');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TraceSegmentDestinationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TraceSegmentDestinationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TraceSegmentDestinationTimeouts.fromMap,
+      ),
+    );
   }
 }

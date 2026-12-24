@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionPropertyResponse {
+class const ConnectionPropertyResponse({
   /// [Required] Name of the connection property to set.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// [Required] Value of the connection property.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ConnectionPropertyResponse].
-  /// [key] [Required] Name of the connection property to set.
-  /// [value] [Required] Value of the connection property.
-  const ConnectionPropertyResponse({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory ConnectionPropertyResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionPropertyResponse(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

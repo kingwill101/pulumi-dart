@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageVersionCpuConfiguration {
+class const GetImageVersionCpuConfiguration({
   /// CPU architecture.
-  final pulumi.Input<String> architecture;
-
-  /// Creates a new [GetImageVersionCpuConfiguration].
-  /// [architecture] CPU architecture.
-  const GetImageVersionCpuConfiguration({
-    required this.architecture,
-  });
-
+  required final pulumi.Input<String> architecture,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'architecture': architecture,
-    };
+    return <String, dynamic>{'architecture': architecture};
   }
 
-  factory GetImageVersionCpuConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionCpuConfiguration(
-      architecture: pulumi.Input.fromValue(map['architecture'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      architecture: pulumi.decodeInput(
+        map['architecture'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

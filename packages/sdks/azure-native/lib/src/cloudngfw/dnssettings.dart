@@ -1,40 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ipaddress.dart';
 
 /// DNS Proxy settings for Firewall
-class DNSSettings {
+class const DNSSettings({
   /// List of IPs associated with the Firewall
-  final pulumi.Input<List<IPAddress>?>? dnsServers;
+  final pulumi.Input<List<IPAddress>?>? dnsServers,
+
   /// Enable DNS proxy, disabled by default
-  final pulumi.Input<dynamic>? enableDnsProxy;
+  final pulumi.Input<dynamic>? enableDnsProxy,
+
   /// Enabled DNS proxy type, disabled by default
-  final pulumi.Input<dynamic>? enabledDnsType;
-
-  /// Creates a new [DNSSettings].
-  /// [dnsServers] List of IPs associated with the Firewall
-  /// [enableDnsProxy] Enable DNS proxy, disabled by default
-  /// [enabledDnsType] Enabled DNS proxy type, disabled by default
-  const DNSSettings({
-    this.dnsServers,
-    this.enableDnsProxy,
-    this.enabledDnsType,
-  });
-
+  final pulumi.Input<dynamic>? enabledDnsType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dnsServers': ?pulumi.Input.mapOptionalInputValue<List<IPAddress>, List<Map<String, dynamic>>>(dnsServers, (value) => pulumi.Input.encodeList<IPAddress, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dnsServers':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IPAddress>,
+            List<Map<String, dynamic>>
+          >(
+            dnsServers,
+            (value) => pulumi.Input.encodeList<IPAddress, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'enableDnsProxy': ?enableDnsProxy,
       'enabledDnsType': ?enabledDnsType,
     };
   }
 
-  factory DNSSettings.fromMap(Map<String, dynamic> map) {
-    return DNSSettings(
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IPAddress>(guardedValue, (value) => IPAddress.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      enableDnsProxy: (() { final guardedValue = map['enableDnsProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enabledDnsType: (() { final guardedValue = map['enabledDnsType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeObjectList(value, IPAddress.fromMap),
+      ),
+      enableDnsProxy: pulumi.decodeOptionalInput(
+        map['enableDnsProxy'],
+        (value) => value,
+      ),
+      enabledDnsType: pulumi.decodeOptionalInput(
+        map['enabledDnsType'],
+        (value) => value,
+      ),
     );
   }
 }

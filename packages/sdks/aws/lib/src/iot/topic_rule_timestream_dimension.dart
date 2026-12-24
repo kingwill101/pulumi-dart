@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleTimestreamDimension {
+class const TopicRuleTimestreamDimension({
   /// The metadata dimension name. This is the name of the column in the Amazon Timestream database table record.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value to write in this column of the database record.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [TopicRuleTimestreamDimension].
-  /// [name] The metadata dimension name. This is the name of the column in the Amazon Timestream database table record.
-  /// [value] The value to write in this column of the database record.
-  const TopicRuleTimestreamDimension({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory TopicRuleTimestreamDimension.fromMap(Map<String, dynamic> map) {
-    return TopicRuleTimestreamDimension(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

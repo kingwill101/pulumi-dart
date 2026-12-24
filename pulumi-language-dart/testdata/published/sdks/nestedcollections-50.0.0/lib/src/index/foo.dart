@@ -20,8 +20,8 @@ class Foo extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '50.0.0').merge(options),
         ) {
-    conditionSets = registerOutput<List<List<List<Bar>>>>('conditionSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<List<List<Bar>>>(guardedValue, (value) => pulumi.Input.decodeList<List<Bar>>(value, (value) => pulumi.Input.decodeList<Bar>(value, (value) => Bar.fromMap((value as Map).cast<String, dynamic>())))); });
-    privateEndpoint = registerOutput<Map<String, Map<String, Map<String, String>>>>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, Map<String, String>>>(guardedValue, (value) => pulumi.Input.decodeMapValues<Map<String, String>>(value, (value) => (value as Map).cast<String, String>())); });
+    conditionSets = registerOutput<List<List<List<Bar>>>>('conditionSets', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => pulumi.decodeList(value, (value) => pulumi.decodeObjectList(value, Bar.fromMap)))));
+    privateEndpoint = registerOutput<Map<String, Map<String, Map<String, String>>>>('privateEndpoint', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, pulumi.decodeString)))));
   }
 
   /// Creates a typed reference to an existing [Foo] resource.
@@ -33,7 +33,7 @@ class Foo extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    conditionSets = registerOutput<List<List<List<Bar>>>>('conditionSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<List<List<Bar>>>(guardedValue, (value) => pulumi.Input.decodeList<List<Bar>>(value, (value) => pulumi.Input.decodeList<Bar>(value, (value) => Bar.fromMap((value as Map).cast<String, dynamic>())))); });
-    privateEndpoint = registerOutput<Map<String, Map<String, Map<String, String>>>>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, Map<String, String>>>(guardedValue, (value) => pulumi.Input.decodeMapValues<Map<String, String>>(value, (value) => (value as Map).cast<String, String>())); });
+    conditionSets = registerOutput<List<List<List<Bar>>>>('conditionSets', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => pulumi.decodeList(value, (value) => pulumi.decodeObjectList(value, Bar.fromMap)))));
+    privateEndpoint = registerOutput<Map<String, Map<String, Map<String, String>>>>('privateEndpoint', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, pulumi.decodeString)))));
   }
 }

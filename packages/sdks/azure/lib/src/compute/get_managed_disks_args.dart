@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedDisks.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_managed_disks_get_managed_disks_args_doc}
-class GetManagedDisksArgs {
+class const GetManagedDisksArgs({
   /// Specifies the name of the Resource Group where this Managed Disk exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedDisksArgs].
-  /// [resourceGroupName] Specifies the name of the Resource Group where this Managed Disk exists.
-  const GetManagedDisksArgs({
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceGroupName': resourceGroupName,
-    };
+    return <String, dynamic>{'resourceGroupName': resourceGroupName};
   }
 
-  factory GetManagedDisksArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedDisksArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

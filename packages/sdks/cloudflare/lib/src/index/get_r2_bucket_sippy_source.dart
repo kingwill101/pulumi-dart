@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetR2BucketSippySource {
+class const GetR2BucketSippySource({
   /// Name of the bucket on the provider (AWS, GCS only).
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// S3-compatible URL (Generic S3-compatible providers only).
-  final pulumi.Input<String> bucketUrl;
+  required final pulumi.Input<String> bucketUrl,
+
   /// Name of the Azure Blob Storage container (Azure only).
-  final pulumi.Input<String> container;
+  required final pulumi.Input<String> container,
+
   /// Available values: "aws", "gcs", "s3", "azure".
-  final pulumi.Input<String> r2BucketSippyProvider;
+  required final pulumi.Input<String> r2BucketSippyProvider,
+
   /// Region where the bucket resides (AWS only).
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetR2BucketSippySource].
-  /// [bucket] Name of the bucket on the provider (AWS, GCS only).
-  /// [bucketUrl] S3-compatible URL (Generic S3-compatible providers only).
-  /// [container] Name of the Azure Blob Storage container (Azure only).
-  /// [r2BucketSippyProvider] Available values: "aws", "gcs", "s3", "azure".
-  /// [region] Region where the bucket resides (AWS only).
-  const GetR2BucketSippySource({
-    required this.bucket,
-    required this.bucketUrl,
-    required this.container,
-    required this.r2BucketSippyProvider,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -38,13 +28,16 @@ class GetR2BucketSippySource {
     };
   }
 
-  factory GetR2BucketSippySource.fromMap(Map<String, dynamic> map) {
-    return GetR2BucketSippySource(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      bucketUrl: pulumi.Input.fromValue(map['bucketUrl'] as String),
-      container: pulumi.Input.fromValue(map['container'] as String),
-      r2BucketSippyProvider: pulumi.Input.fromValue(map['r2BucketSippyProvider'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      bucketUrl: pulumi.decodeInput(map['bucketUrl'], pulumi.decodeString),
+      container: pulumi.decodeInput(map['container'], pulumi.decodeString),
+      r2BucketSippyProvider: pulumi.decodeInput(
+        map['r2BucketSippyProvider'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,75 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'teams_channel_configuration_timeouts.dart';
 
 /// {@template pulumi_chatbot_teams_channel_configuration_teams_channel_configuration_args_doc}
 /// The set of arguments for TeamsChannelConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_chatbot_teams_channel_configuration_teams_channel_configuration_args_doc}
-class TeamsChannelConfigurationArgs {
+class const TeamsChannelConfigurationArgs({
   /// ID of the Microsoft Teams channel.
-  final pulumi.Input<String> channelId;
+  required final pulumi.Input<String> channelId,
+
   /// Name of the Microsoft Teams channel.
-  final pulumi.Input<String?>? channelName;
+  final pulumi.Input<String?>? channelName,
+
   /// Name of the Microsoft Teams channel configuration.
-  final pulumi.Input<String> configurationName;
+  required final pulumi.Input<String> configurationName,
+
   /// List of IAM policy ARNs that are applied as channel guardrails. The AWS managed `AdministratorAccess` policy is applied by default if this is not set.
-  final pulumi.Input<List<String>?>? guardrailPolicyArns;
+  final pulumi.Input<List<String>?>? guardrailPolicyArns,
+
   /// ARN of the IAM role that defines the permissions for AWS Chatbot. This is a user-defined role that AWS Chatbot will assume. This is not the service-linked role.
-  final pulumi.Input<String> iamRoleArn;
+  required final pulumi.Input<String> iamRoleArn,
+
   /// Logging levels include `ERROR`, `INFO`, or `NONE`.
-  final pulumi.Input<String?>? loggingLevel;
+  final pulumi.Input<String?>? loggingLevel,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARNs of the SNS topics that deliver notifications to AWS Chatbot.
-  final pulumi.Input<List<String>?>? snsTopicArns;
+  final pulumi.Input<List<String>?>? snsTopicArns,
+
   /// Map of tags assigned to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// ID of the Microsoft Team authorized with AWS Chatbot. To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console.
-  final pulumi.Input<String> teamId;
+  required final pulumi.Input<String> teamId,
+
   /// Name of the Microsoft Teams team.
-  final pulumi.Input<String?>? teamName;
+  final pulumi.Input<String?>? teamName,
+
   /// ID of the Microsoft Teams tenant.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> tenantId;
-  final pulumi.Input<TeamsChannelConfigurationTimeouts?>? timeouts;
+  required final pulumi.Input<String> tenantId,
+  final pulumi.Input<TeamsChannelConfigurationTimeouts?>? timeouts,
+
   /// Enables use of a user role requirement in your chat configuration.
-  final pulumi.Input<bool?>? userAuthorizationRequired;
-
-  /// Creates a new [TeamsChannelConfigurationArgs].
-  /// [channelId] ID of the Microsoft Teams channel.
-  /// [channelName] Name of the Microsoft Teams channel.
-  /// [configurationName] Name of the Microsoft Teams channel configuration.
-  /// [guardrailPolicyArns] List of IAM policy ARNs that are applied as channel guardrails. The AWS managed `AdministratorAccess` policy is applied by default if this is not set.
-  /// [iamRoleArn] ARN of the IAM role that defines the permissions for AWS Chatbot. This is a user-defined role that AWS Chatbot will assume. This is not the service-linked role.
-  /// [loggingLevel] Logging levels include `ERROR`, `INFO`, or `NONE`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [snsTopicArns] ARNs of the SNS topics that deliver notifications to AWS Chatbot.
-  /// [tags] Map of tags assigned to the resource.
-  /// [teamId] ID of the Microsoft Team authorized with AWS Chatbot. To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console.
-  /// [teamName] Name of the Microsoft Teams team.
-  /// [tenantId] ID of the Microsoft Teams tenant.
-  /// [timeouts] Optional.
-  /// [userAuthorizationRequired] Enables use of a user role requirement in your chat configuration.
-  const TeamsChannelConfigurationArgs({
-    required this.channelId,
-    this.channelName,
-    required this.configurationName,
-    this.guardrailPolicyArns,
-    required this.iamRoleArn,
-    this.loggingLevel,
-    this.region,
-    this.snsTopicArns,
-    this.tags,
-    required this.teamId,
-    this.teamName,
-    required this.tenantId,
-    this.timeouts,
-    this.userAuthorizationRequired,
-  });
-
+  final pulumi.Input<bool?>? userAuthorizationRequired,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelId': channelId,
@@ -84,27 +65,58 @@ class TeamsChannelConfigurationArgs {
       'teamId': teamId,
       'teamName': ?teamName,
       'tenantId': tenantId,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<TeamsChannelConfigurationTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            TeamsChannelConfigurationTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'userAuthorizationRequired': ?userAuthorizationRequired,
     };
   }
 
-  factory TeamsChannelConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return TeamsChannelConfigurationArgs(
-      channelId: pulumi.Input.fromValue(map['channelId'] as String),
-      channelName: (() { final guardedValue = map['channelName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationName: pulumi.Input.fromValue(map['configurationName'] as String),
-      guardrailPolicyArns: (() { final guardedValue = map['guardrailPolicyArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      iamRoleArn: pulumi.Input.fromValue(map['iamRoleArn'] as String),
-      loggingLevel: (() { final guardedValue = map['loggingLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snsTopicArns: (() { final guardedValue = map['snsTopicArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      teamId: pulumi.Input.fromValue(map['teamId'] as String),
-      teamName: (() { final guardedValue = map['teamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsChannelConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      userAuthorizationRequired: (() { final guardedValue = map['userAuthorizationRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelId: pulumi.decodeInput(map['channelId'], pulumi.decodeString),
+      channelName: pulumi.decodeOptionalInput(
+        map['channelName'],
+        pulumi.decodeString,
+      ),
+      configurationName: pulumi.decodeInput(
+        map['configurationName'],
+        pulumi.decodeString,
+      ),
+      guardrailPolicyArns: pulumi.decodeOptionalInput(
+        map['guardrailPolicyArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      iamRoleArn: pulumi.decodeInput(map['iamRoleArn'], pulumi.decodeString),
+      loggingLevel: pulumi.decodeOptionalInput(
+        map['loggingLevel'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      snsTopicArns: pulumi.decodeOptionalInput(
+        map['snsTopicArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      teamId: pulumi.decodeInput(map['teamId'], pulumi.decodeString),
+      teamName: pulumi.decodeOptionalInput(
+        map['teamName'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        TeamsChannelConfigurationTimeouts.fromMap,
+      ),
+      userAuthorizationRequired: pulumi.decodeOptionalInput(
+        map['userAuthorizationRequired'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

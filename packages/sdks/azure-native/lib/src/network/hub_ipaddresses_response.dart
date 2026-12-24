@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_public_ipaddresses_response.dart';
 
 /// IP addresses associated with azure firewall.
-class HubIPAddressesResponse {
+class const HubIPAddressesResponse({
   /// Private IP Address associated with azure firewall.
-  final pulumi.Input<String?>? privateIPAddress;
+  final pulumi.Input<String?>? privateIPAddress,
+
   /// Public IP addresses associated with azure firewall.
-  final pulumi.Input<HubPublicIPAddressesResponse?>? publicIPs;
-
-  /// Creates a new [HubIPAddressesResponse].
-  /// [privateIPAddress] Private IP Address associated with azure firewall.
-  /// [publicIPs] Public IP addresses associated with azure firewall.
-  const HubIPAddressesResponse({
-    this.privateIPAddress,
-    this.publicIPs,
-  });
-
+  final pulumi.Input<HubPublicIPAddressesResponse?>? publicIPs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateIPAddress': ?privateIPAddress,
-      'publicIPs': ?pulumi.Input.mapOptionalInputValue<HubPublicIPAddressesResponse, Map<String, dynamic>>(publicIPs, (value) => value.toMap()),
+      'publicIPs':
+          ?pulumi.Input.mapOptionalInputValue<
+            HubPublicIPAddressesResponse,
+            Map<String, dynamic>
+          >(publicIPs, (value) => value.toMap()),
     };
   }
 
-  factory HubIPAddressesResponse.fromMap(Map<String, dynamic> map) {
-    return HubIPAddressesResponse(
-      privateIPAddress: (() { final guardedValue = map['privateIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicIPs: (() { final guardedValue = map['publicIPs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(HubPublicIPAddressesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateIPAddress: pulumi.decodeOptionalInput(
+        map['privateIPAddress'],
+        pulumi.decodeString,
+      ),
+      publicIPs: pulumi.decodeOptionalObjectInput(
+        map['publicIPs'],
+        HubPublicIPAddressesResponse.fromMap,
+      ),
     );
   }
 }

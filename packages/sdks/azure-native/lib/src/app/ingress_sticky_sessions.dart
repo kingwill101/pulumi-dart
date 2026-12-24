@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sticky Sessions for Single Revision Mode
-class IngressStickySessions {
+class const IngressStickySessions({
   /// Sticky Session Affinity
-  final pulumi.Input<dynamic>? affinity;
-
-  /// Creates a new [IngressStickySessions].
-  /// [affinity] Sticky Session Affinity
-  const IngressStickySessions({
-    this.affinity,
-  });
-
+  final pulumi.Input<dynamic>? affinity,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'affinity': ?affinity,
-    };
+    return <String, dynamic>{'affinity': ?affinity};
   }
 
-  factory IngressStickySessions.fromMap(Map<String, dynamic> map) {
-    return IngressStickySessions(
-      affinity: (() { final guardedValue = map['affinity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinity: pulumi.decodeOptionalInput(map['affinity'], (value) => value),
     );
   }
 }

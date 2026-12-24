@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class KafkaTopicMapBatching {
   /// The setting to enable or disable batching.
   final pulumi.Input<bool?>? enabled;
+
   /// The latency of message batching.
   final pulumi.Input<int?>? latencyMs;
+
   /// The maximum bytes to send in a batch.
   final pulumi.Input<double?>? maxBytes;
+
   /// The maximum messages to send in a batch.
   final pulumi.Input<double?>? maxMessages;
 
@@ -18,12 +21,15 @@ class KafkaTopicMapBatching {
   /// [latencyMs] The latency of message batching.
   /// [maxBytes] The maximum bytes to send in a batch.
   /// [maxMessages] The maximum messages to send in a batch.
-  KafkaTopicMapBatching({
+  new({
     pulumi.Input<bool?>? enabled,
     pulumi.Input<int?>? latencyMs,
     pulumi.Input<double?>? maxBytes,
     pulumi.Input<double?>? maxMessages,
-  }) : enabled = enabled ?? pulumi.Input.fromValue(false), latencyMs = latencyMs ?? pulumi.Input.fromValue(5), maxBytes = maxBytes ?? pulumi.Input.fromValue(1e+06), maxMessages = maxMessages ?? pulumi.Input.fromValue(100000);
+  }) : enabled = enabled ?? pulumi.Input.fromValue(false),
+       latencyMs = latencyMs ?? pulumi.Input.fromValue(5),
+       maxBytes = maxBytes ?? pulumi.Input.fromValue(1e+06),
+       maxMessages = maxMessages ?? pulumi.Input.fromValue(100000);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +40,18 @@ class KafkaTopicMapBatching {
     };
   }
 
-  factory KafkaTopicMapBatching.fromMap(Map<String, dynamic> map) {
-    return KafkaTopicMapBatching(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      latencyMs: (() { final guardedValue = map['latencyMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxBytes: (() { final guardedValue = map['maxBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxMessages: (() { final guardedValue = map['maxMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      latencyMs: pulumi.decodeOptionalInput(map['latencyMs'], pulumi.decodeInt),
+      maxBytes: pulumi.decodeOptionalInput(
+        map['maxBytes'],
+        pulumi.decodeNumber,
+      ),
+      maxMessages: pulumi.decodeOptionalInput(
+        map['maxMessages'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

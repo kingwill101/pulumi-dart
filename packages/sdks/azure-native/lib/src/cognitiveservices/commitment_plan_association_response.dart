@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The commitment plan association.
-class CommitmentPlanAssociationResponse {
+class const CommitmentPlanAssociationResponse({
   /// The Azure resource id of the commitment plan.
-  final pulumi.Input<String?>? commitmentPlanId;
+  final pulumi.Input<String?>? commitmentPlanId,
+
   /// The location of of the commitment plan.
-  final pulumi.Input<String?>? commitmentPlanLocation;
-
-  /// Creates a new [CommitmentPlanAssociationResponse].
-  /// [commitmentPlanId] The Azure resource id of the commitment plan.
-  /// [commitmentPlanLocation] The location of of the commitment plan.
-  const CommitmentPlanAssociationResponse({
-    this.commitmentPlanId,
-    this.commitmentPlanLocation,
-  });
-
+  final pulumi.Input<String?>? commitmentPlanLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitmentPlanId': ?commitmentPlanId,
@@ -24,10 +17,16 @@ class CommitmentPlanAssociationResponse {
     };
   }
 
-  factory CommitmentPlanAssociationResponse.fromMap(Map<String, dynamic> map) {
-    return CommitmentPlanAssociationResponse(
-      commitmentPlanId: (() { final guardedValue = map['commitmentPlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      commitmentPlanLocation: (() { final guardedValue = map['commitmentPlanLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitmentPlanId: pulumi.decodeOptionalInput(
+        map['commitmentPlanId'],
+        pulumi.decodeString,
+      ),
+      commitmentPlanLocation: pulumi.decodeOptionalInput(
+        map['commitmentPlanLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

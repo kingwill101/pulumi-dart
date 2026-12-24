@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VHD to attach as OS disk
-class VirtualMachinePropertiesResponseOsDisk {
+class const VirtualMachinePropertiesResponseOsDisk({
   /// Resource ID of the OS disk
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [VirtualMachinePropertiesResponseOsDisk].
-  /// [id] Resource ID of the OS disk
-  const VirtualMachinePropertiesResponseOsDisk({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory VirtualMachinePropertiesResponseOsDisk.fromMap(Map<String, dynamic> map) {
-    return VirtualMachinePropertiesResponseOsDisk(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

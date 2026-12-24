@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodePoolManagement {
+class const NodePoolManagement({
   /// Whether the nodes will be automatically repaired. Enabled by default.
-  final pulumi.Input<bool?>? autoRepair;
+  final pulumi.Input<bool?>? autoRepair,
+
   /// Whether the nodes will be automatically upgraded. Enabled by default.
-  final pulumi.Input<bool?>? autoUpgrade;
-
-  /// Creates a new [NodePoolManagement].
-  /// [autoRepair] Whether the nodes will be automatically repaired. Enabled by default.
-  /// [autoUpgrade] Whether the nodes will be automatically upgraded. Enabled by default.
-  const NodePoolManagement({
-    this.autoRepair,
-    this.autoUpgrade,
-  });
-
+  final pulumi.Input<bool?>? autoUpgrade,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRepair': ?autoRepair,
@@ -23,10 +16,16 @@ class NodePoolManagement {
     };
   }
 
-  factory NodePoolManagement.fromMap(Map<String, dynamic> map) {
-    return NodePoolManagement(
-      autoRepair: (() { final guardedValue = map['autoRepair']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      autoUpgrade: (() { final guardedValue = map['autoUpgrade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRepair: pulumi.decodeOptionalInput(
+        map['autoRepair'],
+        pulumi.decodeBool,
+      ),
+      autoUpgrade: pulumi.decodeOptionalInput(
+        map['autoUpgrade'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

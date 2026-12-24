@@ -1,22 +1,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of Performance Monitoring Unit requested on instance.
-enum AdvancedMachineFeaturesPerformanceMonitoringUnit implements pulumi.PulumiEnum<String> {
+enum AdvancedMachineFeaturesPerformanceMonitoringUnit(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   architectural("ARCHITECTURAL"),
   enhanced("ENHANCED"),
-  performanceMonitoringUnitUnspecified("PERFORMANCE_MONITORING_UNIT_UNSPECIFIED"),
+  performanceMonitoringUnitUnspecified(
+    "PERFORMANCE_MONITORING_UNIT_UNSPECIFIED",
+  ),
   standard("STANDARD");
 
-  const AdvancedMachineFeaturesPerformanceMonitoringUnit(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AdvancedMachineFeaturesPerformanceMonitoringUnit fromValue(String value) {
-    for (final item in AdvancedMachineFeaturesPerformanceMonitoringUnit.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AdvancedMachineFeaturesPerformanceMonitoringUnit value: $value');
-  }
+  static AdvancedMachineFeaturesPerformanceMonitoringUnit fromValue(
+    String value,
+  ) => switch (value) {
+    "ARCHITECTURAL" => .architectural,
+    "ENHANCED" => .enhanced,
+    "PERFORMANCE_MONITORING_UNIT_UNSPECIFIED" =>
+      .performanceMonitoringUnitUnspecified,
+    "STANDARD" => .standard,
+    _ => throw ArgumentError(
+      'Unknown AdvancedMachineFeaturesPerformanceMonitoringUnit value: $value',
+    ),
+  };
 }

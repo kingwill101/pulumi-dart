@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'task_set_args.dart';
 import 'task_set_capacity_provider_strategy.dart';
 import 'task_set_load_balancer.dart';
@@ -320,46 +321,67 @@ import 'task_set_state.dart';
 class TaskSet extends pulumi.CustomResource {
   /// ARN that identifies the task set.
   late final pulumi.Output<String> arn;
+
   /// Capacity provider strategy to use for the service. Can be one or more. Defined below.
-  late final pulumi.Output<List<TaskSetCapacityProviderStrategy>?> capacityProviderStrategies;
+  late final pulumi.Output<List<TaskSetCapacityProviderStrategy>?>
+  capacityProviderStrategies;
+
   /// Short name or ARN of the cluster that hosts the service to create the task set in.
   late final pulumi.Output<String> cluster;
+
   /// External ID associated with the task set.
   late final pulumi.Output<String> externalId;
+
   /// Whether to allow deleting the task set without waiting for scaling down to 0. You can force a task set to delete even if it's in the process of scaling a resource. Normally, the provider drains all the tasks before deleting the task set. This bypasses that behavior and potentially leaves resources dangling.
   late final pulumi.Output<bool?> forceDelete;
+
   /// Launch type on which to run your service. Valid values are `EC2`, `FARGATE`, and `EXTERNAL`. Defaults to `EC2`.
   late final pulumi.Output<String> launchType;
+
   /// Details on load balancers that are used with a task set. Detailed below.
   late final pulumi.Output<List<TaskSetLoadBalancer>?> loadBalancers;
+
   /// Network configuration for the service. Required for task definitions that use the `awsvpc` network mode to receive their own Elastic Network Interface, and not supported for other network modes. Detailed below.
   late final pulumi.Output<TaskSetNetworkConfiguration?> networkConfiguration;
+
   /// Platform version on which to run your service. Only applicable for `launchType` set to `FARGATE`. Defaults to `LATEST`. More information about Fargate platform versions can be found in the [AWS ECS User Guide](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html).
   late final pulumi.Output<String> platformVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Floating-point percentage of the desired number of tasks to place and keep running in the task set. Detailed below.
   late final pulumi.Output<TaskSetScale> scale;
+
   /// Short name or ARN of the ECS service.
   late final pulumi.Output<String> service;
+
   /// Service discovery registries for the service. The maximum number of `serviceRegistries` blocks is `1`. Detailed below.
   late final pulumi.Output<TaskSetServiceRegistries?> serviceRegistries;
+
   /// Stability status. This indicates whether the task set has reached a steady state.
   late final pulumi.Output<String> stabilityStatus;
+
   /// Status of the task set.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the file system. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level. If you have set `copyTagsToBackups` to true, and you specify one or more tags, no existing file system tags are copied from the file system to the backup.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Family and revision (`family:revision`) or full ARN of the task definition to run in your service.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> taskDefinition;
+
   /// ID of the task set.
   late final pulumi.Output<String> taskSetId;
+
   /// Whether the provider should wait until the task set has reached `STEADY_STATE`.
   late final pulumi.Output<bool?> waitUntilStable;
+
   /// Wait timeout for task set to reach `STEADY_STATE`. Valid time units include `ns`, `us` (or `µs`), `ms`, `s`, `m`, and `h`. Default `10m`.
   late final pulumi.Output<String?> waitUntilStableTimeout;
 
@@ -372,28 +394,67 @@ class TaskSet extends pulumi.CustomResource {
     TaskSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/taskSet:TaskSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/taskSet:TaskSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderStrategies = registerOutput<List<TaskSetCapacityProviderStrategy>?>('capacityProviderStrategies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetCapacityProviderStrategy>(guardedValue, (value) => TaskSetCapacityProviderStrategy.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderStrategies =
+        registerOutput<List<TaskSetCapacityProviderStrategy>?>(
+          'capacityProviderStrategies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TaskSetCapacityProviderStrategy.fromMap,
+            ),
+          ),
+        );
     cluster = registerOutput<String>('cluster');
     externalId = registerOutput<String>('externalId');
     forceDelete = registerOutput<bool?>('forceDelete');
     launchType = registerOutput<String>('launchType');
-    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetLoadBalancer>(guardedValue, (value) => TaskSetLoadBalancer.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TaskSetLoadBalancer.fromMap),
+      ),
+    );
+    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetNetworkConfiguration.fromMap),
+    );
     platformVersion = registerOutput<String>('platformVersion');
     region = registerOutput<String>('region');
-    scale = registerOutput<TaskSetScale>('scale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scale = registerOutput<TaskSetScale>(
+      'scale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TaskSetScale.fromMap),
+    );
     service = registerOutput<String>('service');
-    serviceRegistries = registerOutput<TaskSetServiceRegistries?>('serviceRegistries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetServiceRegistries.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceRegistries = registerOutput<TaskSetServiceRegistries?>(
+      'serviceRegistries',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetServiceRegistries.fromMap),
+    );
     stabilityStatus = registerOutput<String>('stabilityStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskDefinition = registerOutput<String>('taskDefinition');
     taskSetId = registerOutput<String>('taskSetId');
     waitUntilStable = registerOutput<bool?>('waitUntilStable');
@@ -419,28 +480,67 @@ class TaskSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/taskSet:TaskSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/taskSet:TaskSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderStrategies = registerOutput<List<TaskSetCapacityProviderStrategy>?>('capacityProviderStrategies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetCapacityProviderStrategy>(guardedValue, (value) => TaskSetCapacityProviderStrategy.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderStrategies =
+        registerOutput<List<TaskSetCapacityProviderStrategy>?>(
+          'capacityProviderStrategies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TaskSetCapacityProviderStrategy.fromMap,
+            ),
+          ),
+        );
     cluster = registerOutput<String>('cluster');
     externalId = registerOutput<String>('externalId');
     forceDelete = registerOutput<bool?>('forceDelete');
     launchType = registerOutput<String>('launchType');
-    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetLoadBalancer>(guardedValue, (value) => TaskSetLoadBalancer.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TaskSetLoadBalancer.fromMap),
+      ),
+    );
+    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetNetworkConfiguration.fromMap),
+    );
     platformVersion = registerOutput<String>('platformVersion');
     region = registerOutput<String>('region');
-    scale = registerOutput<TaskSetScale>('scale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scale = registerOutput<TaskSetScale>(
+      'scale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TaskSetScale.fromMap),
+    );
     service = registerOutput<String>('service');
-    serviceRegistries = registerOutput<TaskSetServiceRegistries?>('serviceRegistries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetServiceRegistries.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceRegistries = registerOutput<TaskSetServiceRegistries?>(
+      'serviceRegistries',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetServiceRegistries.fromMap),
+    );
     stabilityStatus = registerOutput<String>('stabilityStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskDefinition = registerOutput<String>('taskDefinition');
     taskSetId = registerOutput<String>('taskSetId');
     waitUntilStable = registerOutput<bool?>('waitUntilStable');
@@ -457,22 +557,61 @@ class TaskSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderStrategies = registerOutput<List<TaskSetCapacityProviderStrategy>?>('capacityProviderStrategies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetCapacityProviderStrategy>(guardedValue, (value) => TaskSetCapacityProviderStrategy.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderStrategies =
+        registerOutput<List<TaskSetCapacityProviderStrategy>?>(
+          'capacityProviderStrategies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TaskSetCapacityProviderStrategy.fromMap,
+            ),
+          ),
+        );
     cluster = registerOutput<String>('cluster');
     externalId = registerOutput<String>('externalId');
     forceDelete = registerOutput<bool?>('forceDelete');
     launchType = registerOutput<String>('launchType');
-    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TaskSetLoadBalancer>(guardedValue, (value) => TaskSetLoadBalancer.fromMap((value as Map).cast<String, dynamic>())); });
-    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancers = registerOutput<List<TaskSetLoadBalancer>?>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TaskSetLoadBalancer.fromMap),
+      ),
+    );
+    networkConfiguration = registerOutput<TaskSetNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetNetworkConfiguration.fromMap),
+    );
     platformVersion = registerOutput<String>('platformVersion');
     region = registerOutput<String>('region');
-    scale = registerOutput<TaskSetScale>('scale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scale = registerOutput<TaskSetScale>(
+      'scale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TaskSetScale.fromMap),
+    );
     service = registerOutput<String>('service');
-    serviceRegistries = registerOutput<TaskSetServiceRegistries?>('serviceRegistries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSetServiceRegistries.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceRegistries = registerOutput<TaskSetServiceRegistries?>(
+      'serviceRegistries',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TaskSetServiceRegistries.fromMap),
+    );
     stabilityStatus = registerOutput<String>('stabilityStatus');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskDefinition = registerOutput<String>('taskDefinition');
     taskSetId = registerOutput<String>('taskSetId');
     waitUntilStable = registerOutput<bool?>('waitUntilStable');

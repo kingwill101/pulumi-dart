@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_insights_access_scope_args.dart';
 import 'network_insights_access_scope_exclude_path.dart';
 import 'network_insights_access_scope_match_path.dart';
@@ -506,21 +507,28 @@ import 'network_insights_access_scope_state.dart';
 class NetworkInsightsAccessScope extends pulumi.CustomResource {
   /// ARN of the Network Insights Access Scope.
   late final pulumi.Output<String> arn;
+
   /// Set of access scope path statements to exclude.
   /// See `excludePaths` below for details.
-  late final pulumi.Output<List<NetworkInsightsAccessScopeExcludePath>?> excludePaths;
+  late final pulumi.Output<List<NetworkInsightsAccessScopeExcludePath>?>
+  excludePaths;
+
   /// Set of access scope path statements to match.
   /// At least one must be specified.
   /// See `matchPaths` below for details.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<List<NetworkInsightsAccessScopeMatchPath>?> matchPaths;
+  late final pulumi.Output<List<NetworkInsightsAccessScopeMatchPath>?>
+  matchPaths;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
   /// Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource.
   /// If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -533,17 +541,47 @@ class NetworkInsightsAccessScope extends pulumi.CustomResource {
     NetworkInsightsAccessScopeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInsightsAccessScope:NetworkInsightsAccessScope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/networkInsightsAccessScope:NetworkInsightsAccessScope',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>('excludePaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeExcludePath>(guardedValue, (value) => NetworkInsightsAccessScopeExcludePath.fromMap((value as Map).cast<String, dynamic>())); });
-    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>('matchPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeMatchPath>(guardedValue, (value) => NetworkInsightsAccessScopeMatchPath.fromMap((value as Map).cast<String, dynamic>())); });
+    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>(
+      'excludePaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeExcludePath.fromMap,
+        ),
+      ),
+    );
+    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>(
+      'matchPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeMatchPath.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkInsightsAccessScope] resource's state with the given [name] and [id].
@@ -565,17 +603,47 @@ class NetworkInsightsAccessScope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInsightsAccessScope:NetworkInsightsAccessScope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/networkInsightsAccessScope:NetworkInsightsAccessScope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>('excludePaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeExcludePath>(guardedValue, (value) => NetworkInsightsAccessScopeExcludePath.fromMap((value as Map).cast<String, dynamic>())); });
-    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>('matchPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeMatchPath>(guardedValue, (value) => NetworkInsightsAccessScopeMatchPath.fromMap((value as Map).cast<String, dynamic>())); });
+    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>(
+      'excludePaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeExcludePath.fromMap,
+        ),
+      ),
+    );
+    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>(
+      'matchPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeMatchPath.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkInsightsAccessScope] resource.
@@ -588,10 +656,40 @@ class NetworkInsightsAccessScope extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>('excludePaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeExcludePath>(guardedValue, (value) => NetworkInsightsAccessScopeExcludePath.fromMap((value as Map).cast<String, dynamic>())); });
-    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>('matchPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAccessScopeMatchPath>(guardedValue, (value) => NetworkInsightsAccessScopeMatchPath.fromMap((value as Map).cast<String, dynamic>())); });
+    excludePaths = registerOutput<List<NetworkInsightsAccessScopeExcludePath>?>(
+      'excludePaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeExcludePath.fromMap,
+        ),
+      ),
+    );
+    matchPaths = registerOutput<List<NetworkInsightsAccessScopeMatchPath>?>(
+      'matchPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAccessScopeMatchPath.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

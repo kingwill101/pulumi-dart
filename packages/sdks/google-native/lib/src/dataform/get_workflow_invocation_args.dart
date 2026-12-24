@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkflowInvocation.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_get_workflow_invocation_args_doc}
-class GetWorkflowInvocationArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
-  final pulumi.Input<String> workflowInvocationId;
-
-  /// Creates a new [GetWorkflowInvocationArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  /// [workflowInvocationId] Required.
-  const GetWorkflowInvocationArgs({
-    required this.location,
-    this.project,
-    required this.repositoryId,
-    required this.workflowInvocationId,
-  });
-
+class const GetWorkflowInvocationArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+  required final pulumi.Input<String> workflowInvocationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetWorkflowInvocationArgs {
     };
   }
 
-  factory GetWorkflowInvocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkflowInvocationArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      workflowInvocationId: pulumi.Input.fromValue(map['workflowInvocationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      workflowInvocationId: pulumi.decodeInput(
+        map['workflowInvocationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

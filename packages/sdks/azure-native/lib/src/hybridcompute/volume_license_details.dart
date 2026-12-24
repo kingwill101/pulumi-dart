@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeLicenseDetails {
+class const VolumeLicenseDetails({
   /// The invoice id for the volume license.
-  final pulumi.Input<String?>? invoiceId;
+  final pulumi.Input<String?>? invoiceId,
+
   /// Describes the program year the volume license is for.
-  final pulumi.Input<dynamic>? programYear;
-
-  /// Creates a new [VolumeLicenseDetails].
-  /// [invoiceId] The invoice id for the volume license.
-  /// [programYear] Describes the program year the volume license is for.
-  const VolumeLicenseDetails({
-    this.invoiceId,
-    this.programYear,
-  });
-
+  final pulumi.Input<dynamic>? programYear,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'invoiceId': ?invoiceId,
@@ -23,10 +16,16 @@ class VolumeLicenseDetails {
     };
   }
 
-  factory VolumeLicenseDetails.fromMap(Map<String, dynamic> map) {
-    return VolumeLicenseDetails(
-      invoiceId: (() { final guardedValue = map['invoiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      programYear: (() { final guardedValue = map['programYear']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invoiceId: pulumi.decodeOptionalInput(
+        map['invoiceId'],
+        pulumi.decodeString,
+      ),
+      programYear: pulumi.decodeOptionalInput(
+        map['programYear'],
+        (value) => value,
+      ),
     );
   }
 }

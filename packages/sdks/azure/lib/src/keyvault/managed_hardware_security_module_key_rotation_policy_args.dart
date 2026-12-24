@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedHardwareSecurityModuleKeyRotationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_managed_hardware_security_module_key_rotation_policy_managed_hardware_security_module_key_rotation_policy_args_doc}
-class ManagedHardwareSecurityModuleKeyRotationPolicyArgs {
+class const ManagedHardwareSecurityModuleKeyRotationPolicyArgs({
   /// Specify the expiration duration on a newly rotated key as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). The minimum duration is `P28D`.
-  final pulumi.Input<String> expireAfter;
+  required final pulumi.Input<String> expireAfter,
+
   /// The ID of the Managed HSM Key. Changing this forces a new Managed HSM Key rotation policy to be created.
-  final pulumi.Input<String> managedHsmKeyId;
+  required final pulumi.Input<String> managedHsmKeyId,
+
   /// Rotate automatically at a duration after key creation as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). Exactly one of `timeAfterCreation` or `timeBeforeExpiry` should be specified.
-  final pulumi.Input<String?>? timeAfterCreation;
+  final pulumi.Input<String?>? timeAfterCreation,
+
   /// Rotate automatically at a duration before key expiry as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). Exactly one of `timeAfterCreation` or `timeBeforeExpiry` should be specified.
-  final pulumi.Input<String?>? timeBeforeExpiry;
-
-  /// Creates a new [ManagedHardwareSecurityModuleKeyRotationPolicyArgs].
-  /// [expireAfter] Specify the expiration duration on a newly rotated key as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). The minimum duration is `P28D`.
-  /// [managedHsmKeyId] The ID of the Managed HSM Key. Changing this forces a new Managed HSM Key rotation policy to be created.
-  /// [timeAfterCreation] Rotate automatically at a duration after key creation as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). Exactly one of `timeAfterCreation` or `timeBeforeExpiry` should be specified.
-  /// [timeBeforeExpiry] Rotate automatically at a duration before key expiry as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). Exactly one of `timeAfterCreation` or `timeBeforeExpiry` should be specified.
-  const ManagedHardwareSecurityModuleKeyRotationPolicyArgs({
-    required this.expireAfter,
-    required this.managedHsmKeyId,
-    this.timeAfterCreation,
-    this.timeBeforeExpiry,
-  });
-
+  final pulumi.Input<String?>? timeBeforeExpiry,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expireAfter': expireAfter,
@@ -37,12 +28,21 @@ class ManagedHardwareSecurityModuleKeyRotationPolicyArgs {
     };
   }
 
-  factory ManagedHardwareSecurityModuleKeyRotationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedHardwareSecurityModuleKeyRotationPolicyArgs(
-      expireAfter: pulumi.Input.fromValue(map['expireAfter'] as String),
-      managedHsmKeyId: pulumi.Input.fromValue(map['managedHsmKeyId'] as String),
-      timeAfterCreation: (() { final guardedValue = map['timeAfterCreation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeBeforeExpiry: (() { final guardedValue = map['timeBeforeExpiry']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expireAfter: pulumi.decodeInput(map['expireAfter'], pulumi.decodeString),
+      managedHsmKeyId: pulumi.decodeInput(
+        map['managedHsmKeyId'],
+        pulumi.decodeString,
+      ),
+      timeAfterCreation: pulumi.decodeOptionalInput(
+        map['timeAfterCreation'],
+        pulumi.decodeString,
+      ),
+      timeBeforeExpiry: pulumi.decodeOptionalInput(
+        map['timeBeforeExpiry'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

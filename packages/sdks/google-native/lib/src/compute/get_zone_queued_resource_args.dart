@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZoneQueuedResource.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_zone_queued_resource_args_doc}
-class GetZoneQueuedResourceArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> queuedResource;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetZoneQueuedResourceArgs].
-  /// [project] Optional.
-  /// [queuedResource] Required.
-  /// [zone] Required.
-  const GetZoneQueuedResourceArgs({
-    this.project,
-    required this.queuedResource,
-    required this.zone,
-  });
-
+class const GetZoneQueuedResourceArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> queuedResource,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetZoneQueuedResourceArgs {
     };
   }
 
-  factory GetZoneQueuedResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetZoneQueuedResourceArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queuedResource: pulumi.Input.fromValue(map['queuedResource'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      queuedResource: pulumi.decodeInput(
+        map['queuedResource'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

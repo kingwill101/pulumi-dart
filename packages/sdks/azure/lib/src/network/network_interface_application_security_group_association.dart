@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_interface_application_security_group_association_args.dart';
 import 'network_interface_application_security_group_association_state.dart';
 
@@ -429,9 +430,11 @@ import 'network_interface_application_security_group_association_state.dart';
 /// ```
 ///
 /// &gt; **Note:** This ID is specific to this provider - and is of the format `{networkInterfaceId}|{applicationSecurityGroupId}`.
-class NetworkInterfaceApplicationSecurityGroupAssociation extends pulumi.CustomResource {
+class NetworkInterfaceApplicationSecurityGroupAssociation
+    extends pulumi.CustomResource {
   /// The ID of the Application Security Group which this Network Interface which should be connected to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationSecurityGroupId;
+
   /// The ID of the Network Interface. Changing this forces a new resource to be created.
   late final pulumi.Output<String> networkInterfaceId;
 
@@ -444,12 +447,14 @@ class NetworkInterfaceApplicationSecurityGroupAssociation extends pulumi.CustomR
     NetworkInterfaceApplicationSecurityGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkInterfaceApplicationSecurityGroupAssociation:NetworkInterfaceApplicationSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+         'azure:network/networkInterfaceApplicationSecurityGroupAssociation:NetworkInterfaceApplicationSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
   }
 
@@ -472,12 +477,14 @@ class NetworkInterfaceApplicationSecurityGroupAssociation extends pulumi.CustomR
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkInterfaceApplicationSecurityGroupAssociation:NetworkInterfaceApplicationSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+         'azure:network/networkInterfaceApplicationSecurityGroupAssociation:NetworkInterfaceApplicationSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
   }
 
@@ -490,7 +497,9 @@ class NetworkInterfaceApplicationSecurityGroupAssociation extends pulumi.CustomR
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationSecurityGroupId = registerOutput<String>('applicationSecurityGroupId');
+    applicationSecurityGroupId = registerOutput<String>(
+      'applicationSecurityGroupId',
+    );
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
   }
 }

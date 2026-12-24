@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_load_test_args.dart';
 import 'get_load_test_mapping_args.dart';
 import 'get_load_test_mapping_result.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetLoadTestResult> getLoadTestOutput(
   GetLoadTestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:loadtestservice:getLoadTest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadTestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:loadtestservice:getLoadTest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadTestResult.fromMap);
 }
 
 /// Get a LoadTestMappingResource
@@ -63,11 +66,13 @@ pulumi.Output<GetLoadTestMappingResult> getLoadTestMappingOutput(
   GetLoadTestMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:loadtestservice:getLoadTestMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadTestMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:loadtestservice:getLoadTestMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadTestMappingResult.fromMap);
 }
 
 /// Get a LoadTestProfileMappingResource
@@ -94,11 +99,13 @@ pulumi.Output<GetLoadTestProfileMappingResult> getLoadTestProfileMappingOutput(
   GetLoadTestProfileMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:loadtestservice:getLoadTestProfileMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadTestProfileMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:loadtestservice:getLoadTestProfileMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadTestProfileMappingResult.fromMap);
 }
 
 /// Get a PlaywrightWorkspace
@@ -125,9 +132,11 @@ pulumi.Output<GetPlaywrightWorkspaceResult> getPlaywrightWorkspaceOutput(
   GetPlaywrightWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:loadtestservice:getPlaywrightWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlaywrightWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:loadtestservice:getPlaywrightWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlaywrightWorkspaceResult.fromMap);
 }

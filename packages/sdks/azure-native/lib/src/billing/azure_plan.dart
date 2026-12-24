@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the Azure plan.
-class AzurePlan {
+class const AzurePlan({
   /// The ID that uniquely identifies a product.
-  final pulumi.Input<String?>? productId;
+  final pulumi.Input<String?>? productId,
+
   /// The sku description.
-  final pulumi.Input<String?>? skuDescription;
+  final pulumi.Input<String?>? skuDescription,
+
   /// The ID that uniquely identifies a sku.
-  final pulumi.Input<String?>? skuId;
-
-  /// Creates a new [AzurePlan].
-  /// [productId] The ID that uniquely identifies a product.
-  /// [skuDescription] The sku description.
-  /// [skuId] The ID that uniquely identifies a sku.
-  const AzurePlan({
-    this.productId,
-    this.skuDescription,
-    this.skuId,
-  });
-
+  final pulumi.Input<String?>? skuId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'productId': ?productId,
@@ -29,11 +21,17 @@ class AzurePlan {
     };
   }
 
-  factory AzurePlan.fromMap(Map<String, dynamic> map) {
-    return AzurePlan(
-      productId: (() { final guardedValue = map['productId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skuDescription: (() { final guardedValue = map['skuDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skuId: (() { final guardedValue = map['skuId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      productId: pulumi.decodeOptionalInput(
+        map['productId'],
+        pulumi.decodeString,
+      ),
+      skuDescription: pulumi.decodeOptionalInput(
+        map['skuDescription'],
+        pulumi.decodeString,
+      ),
+      skuId: pulumi.decodeOptionalInput(map['skuId'], pulumi.decodeString),
     );
   }
 }

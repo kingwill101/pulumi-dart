@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for UserPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iam_user_policy_user_policy_args_doc}
-class UserPolicyArgs {
+class const UserPolicyArgs({
   /// The name of the policy. If omitted, the provider will assign a random, unique name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-  final pulumi.Input<String?>? namePrefix;
+  final pulumi.Input<String?>? namePrefix,
+
   /// The policy document. This is a JSON formatted string.
-  final pulumi.Input<dynamic> policy;
+  required final pulumi.Input<dynamic> policy,
+
   /// IAM user to which to attach this policy.
-  final pulumi.Input<String> user;
-
-  /// Creates a new [UserPolicyArgs].
-  /// [name] The name of the policy. If omitted, the provider will assign a random, unique name.
-  /// [namePrefix] Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-  /// [policy] The policy document. This is a JSON formatted string.
-  /// [user] IAM user to which to attach this policy.
-  const UserPolicyArgs({
-    this.name,
-    this.namePrefix,
-    required this.policy,
-    required this.user,
-  });
-
+  required final pulumi.Input<String> user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -37,12 +28,15 @@ class UserPolicyArgs {
     };
   }
 
-  factory UserPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return UserPolicyArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namePrefix: (() { final guardedValue = map['namePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: pulumi.Input.fromValue(map['policy']),
-      user: pulumi.Input.fromValue(map['user'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namePrefix: pulumi.decodeOptionalInput(
+        map['namePrefix'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeInput(map['policy'], (value) => value),
+      user: pulumi.decodeInput(map['user'], pulumi.decodeString),
     );
   }
 }

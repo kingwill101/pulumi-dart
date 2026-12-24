@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_v2_args.dart';
 import 'feature_v2_state.dart';
 
@@ -184,8 +185,10 @@ import 'feature_v2_state.dart';
 class FeatureV2 extends pulumi.CustomResource {
   /// Name of the opt-in feature to enable. Valid values: `NETWORK_SCANNING`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> featureName;
+
   /// Current enablement status of the feature. Valid values: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> featureStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -198,11 +201,11 @@ class FeatureV2 extends pulumi.CustomResource {
     FeatureV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/featureV2:FeatureV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securityhub/featureV2:FeatureV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     featureName = registerOutput<String>('featureName');
     featureStatus = registerOutput<String>('featureStatus');
     region = registerOutput<String>('region');
@@ -227,11 +230,11 @@ class FeatureV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/featureV2:FeatureV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/featureV2:FeatureV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     featureName = registerOutput<String>('featureName');
     featureStatus = registerOutput<String>('featureStatus');
     region = registerOutput<String>('region');

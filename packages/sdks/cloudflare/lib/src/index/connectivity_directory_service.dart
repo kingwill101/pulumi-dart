@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connectivity_directory_service_args.dart';
 import 'connectivity_directory_service_host.dart';
 import 'connectivity_directory_service_state.dart';
@@ -233,6 +234,7 @@ import 'connectivity_directory_service_tls_settings.dart';
 class ConnectivityDirectoryService extends pulumi.CustomResource {
   /// Account identifier
   late final pulumi.Output<String> accountId;
+
   /// Available values: "postgresql", "mysql".
   late final pulumi.Output<String?> appProtocol;
   late final pulumi.Output<String> createdAt;
@@ -242,8 +244,11 @@ class ConnectivityDirectoryService extends pulumi.CustomResource {
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> serviceId;
   late final pulumi.Output<int?> tcpPort;
+
   /// TLS settings for a connectivity service.
-  late final pulumi.Output<ConnectivityDirectoryServiceTlsSettings?> tlsSettings;
+  late final pulumi.Output<ConnectivityDirectoryServiceTlsSettings?>
+  tlsSettings;
+
   /// Available values: "tcp", "http".
   late final pulumi.Output<String> type;
   late final pulumi.Output<String> updatedAt;
@@ -257,21 +262,33 @@ class ConnectivityDirectoryService extends pulumi.CustomResource {
     ConnectivityDirectoryServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/connectivityDirectoryService:ConnectivityDirectoryService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/connectivityDirectoryService:ConnectivityDirectoryService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     appProtocol = registerOutput<String?>('appProtocol');
     createdAt = registerOutput<String>('createdAt');
-    host = registerOutput<ConnectivityDirectoryServiceHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<ConnectivityDirectoryServiceHost>(
+      'host',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceHost.fromMap,
+      ),
+    );
     httpPort = registerOutput<int?>('httpPort');
     httpsPort = registerOutput<int?>('httpsPort');
     this.name = registerOutput<String>('name');
     serviceId = registerOutput<String>('serviceId');
     tcpPort = registerOutput<int?>('tcpPort');
-    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>('tlsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceTlsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>(
+      'tlsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceTlsSettings.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -295,21 +312,33 @@ class ConnectivityDirectoryService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/connectivityDirectoryService:ConnectivityDirectoryService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/connectivityDirectoryService:ConnectivityDirectoryService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     appProtocol = registerOutput<String?>('appProtocol');
     createdAt = registerOutput<String>('createdAt');
-    host = registerOutput<ConnectivityDirectoryServiceHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<ConnectivityDirectoryServiceHost>(
+      'host',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceHost.fromMap,
+      ),
+    );
     httpPort = registerOutput<int?>('httpPort');
     httpsPort = registerOutput<int?>('httpsPort');
     this.name = registerOutput<String>('name');
     serviceId = registerOutput<String>('serviceId');
     tcpPort = registerOutput<int?>('tcpPort');
-    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>('tlsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceTlsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>(
+      'tlsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceTlsSettings.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -326,13 +355,25 @@ class ConnectivityDirectoryService extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     appProtocol = registerOutput<String?>('appProtocol');
     createdAt = registerOutput<String>('createdAt');
-    host = registerOutput<ConnectivityDirectoryServiceHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<ConnectivityDirectoryServiceHost>(
+      'host',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceHost.fromMap,
+      ),
+    );
     httpPort = registerOutput<int?>('httpPort');
     httpsPort = registerOutput<int?>('httpsPort');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     serviceId = registerOutput<String>('serviceId');
     tcpPort = registerOutput<int?>('tcpPort');
-    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>('tlsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityDirectoryServiceTlsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsSettings = registerOutput<ConnectivityDirectoryServiceTlsSettings?>(
+      'tlsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectivityDirectoryServiceTlsSettings.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }

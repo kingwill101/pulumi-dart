@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// cgroup_mode specifies the cgroup mode to be used on the node.
-enum LinuxNodeConfigCgroupMode implements pulumi.PulumiEnum<String> {
+enum LinuxNodeConfigCgroupMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cgroupModeUnspecified("CGROUP_MODE_UNSPECIFIED"),
   cgroupModeV1("CGROUP_MODE_V1"),
   cgroupModeV2("CGROUP_MODE_V2");
 
-  const LinuxNodeConfigCgroupMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LinuxNodeConfigCgroupMode fromValue(String value) {
-    for (final item in LinuxNodeConfigCgroupMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LinuxNodeConfigCgroupMode value: $value');
-  }
+  static LinuxNodeConfigCgroupMode fromValue(String value) => switch (value) {
+    "CGROUP_MODE_UNSPECIFIED" => .cgroupModeUnspecified,
+    "CGROUP_MODE_V1" => .cgroupModeV1,
+    "CGROUP_MODE_V2" => .cgroupModeV2,
+    _ => throw ArgumentError('Unknown LinuxNodeConfigCgroupMode value: $value'),
+  };
 }

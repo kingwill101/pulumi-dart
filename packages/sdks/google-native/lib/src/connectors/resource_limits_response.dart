@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource limits defined for connection pods of a given connector type.
-class ResourceLimitsResponse {
+class const ResourceLimitsResponse({
   /// CPU limit.
-  final pulumi.Input<String> cpu;
+  required final pulumi.Input<String> cpu,
+
   /// Memory limit.
-  final pulumi.Input<String> memory;
-
-  /// Creates a new [ResourceLimitsResponse].
-  /// [cpu] CPU limit.
-  /// [memory] Memory limit.
-  const ResourceLimitsResponse({
-    required this.cpu,
-    required this.memory,
-  });
-
+  required final pulumi.Input<String> memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': cpu,
-      'memory': memory,
-    };
+    return <String, dynamic>{'cpu': cpu, 'memory': memory};
   }
 
-  factory ResourceLimitsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceLimitsResponse(
-      cpu: pulumi.Input.fromValue(map['cpu'] as String),
-      memory: pulumi.Input.fromValue(map['memory'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeString),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeString),
     );
   }
 }

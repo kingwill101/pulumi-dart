@@ -1,40 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_disk_encryption_key_vault_properties_response.dart';
 
 /// The object that contains details of encryption used on the workspace.
-class ManagedDiskEncryptionResponse {
+class const ManagedDiskEncryptionResponse({
   /// The encryption keySource (provider). Possible values (case-insensitive):  Microsoft.Keyvault. Not allowed in Serverless ComputeMode workspace.
-  final pulumi.Input<String> keySource;
+  required final pulumi.Input<String> keySource,
+
   /// Key Vault input properties for encryption.
-  final pulumi.Input<ManagedDiskEncryptionKeyVaultPropertiesResponse> keyVaultProperties;
+  required final pulumi.Input<ManagedDiskEncryptionKeyVaultPropertiesResponse>
+  keyVaultProperties,
+
   /// Indicate whether the latest key version should be automatically used for Managed Disk Encryption.
-  final pulumi.Input<bool?>? rotationToLatestKeyVersionEnabled;
-
-  /// Creates a new [ManagedDiskEncryptionResponse].
-  /// [keySource] The encryption keySource (provider). Possible values (case-insensitive):  Microsoft.Keyvault. Not allowed in Serverless ComputeMode workspace.
-  /// [keyVaultProperties] Key Vault input properties for encryption.
-  /// [rotationToLatestKeyVersionEnabled] Indicate whether the latest key version should be automatically used for Managed Disk Encryption.
-  const ManagedDiskEncryptionResponse({
-    required this.keySource,
-    required this.keyVaultProperties,
-    this.rotationToLatestKeyVersionEnabled,
-  });
-
+  final pulumi.Input<bool?>? rotationToLatestKeyVersionEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keySource': keySource,
-      'keyVaultProperties': pulumi.Input.mapInputValue<ManagedDiskEncryptionKeyVaultPropertiesResponse, Map<String, dynamic>>(keyVaultProperties, (value) => value.toMap()),
+      'keyVaultProperties':
+          pulumi.Input.mapInputValue<
+            ManagedDiskEncryptionKeyVaultPropertiesResponse,
+            Map<String, dynamic>
+          >(keyVaultProperties, (value) => value.toMap()),
       'rotationToLatestKeyVersionEnabled': ?rotationToLatestKeyVersionEnabled,
     };
   }
 
-  factory ManagedDiskEncryptionResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedDiskEncryptionResponse(
-      keySource: pulumi.Input.fromValue(map['keySource'] as String),
-      keyVaultProperties: pulumi.Input.fromValue(ManagedDiskEncryptionKeyVaultPropertiesResponse.fromMap((map['keyVaultProperties']! as Map).cast<String, dynamic>())),
-      rotationToLatestKeyVersionEnabled: (() { final guardedValue = map['rotationToLatestKeyVersionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keySource: pulumi.decodeInput(map['keySource'], pulumi.decodeString),
+      keyVaultProperties: pulumi.decodeObjectInput(
+        map['keyVaultProperties'],
+        ManagedDiskEncryptionKeyVaultPropertiesResponse.fromMap,
+      ),
+      rotationToLatestKeyVersionEnabled: pulumi.decodeOptionalInput(
+        map['rotationToLatestKeyVersionEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

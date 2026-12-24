@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_active_sessions_args.dart';
 import 'get_active_sessions_result.dart';
 import 'get_admin_rule_args.dart';
@@ -350,11 +351,13 @@ pulumi.Output<GetActiveSessionsResult> getActiveSessionsOutput(
   GetActiveSessionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getActiveSessions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActiveSessionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getActiveSessions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActiveSessionsResult.fromMap);
 }
 
 /// Gets a network manager security configuration admin rule.
@@ -381,11 +384,13 @@ pulumi.Output<GetAdminRuleResult> getAdminRuleOutput(
   GetAdminRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getAdminRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdminRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getAdminRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdminRuleResult.fromMap);
 }
 
 /// Gets a network manager security admin configuration rule collection.
@@ -412,11 +417,13 @@ pulumi.Output<GetAdminRuleCollectionResult> getAdminRuleCollectionOutput(
   GetAdminRuleCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getAdminRuleCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdminRuleCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getAdminRuleCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdminRuleCollectionResult.fromMap);
 }
 
 /// Gets the specified application gateway.
@@ -443,11 +450,13 @@ pulumi.Output<GetApplicationGatewayResult> getApplicationGatewayOutput(
   GetApplicationGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getApplicationGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getApplicationGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGatewayResult.fromMap);
 }
 
 /// Gets the backend health for given combination of backend pool and http setting of the specified application gateway in a resource group.
@@ -457,7 +466,8 @@ pulumi.Output<GetApplicationGatewayResult> getApplicationGatewayOutput(
 /// Other available API versions: 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_application_gateway_backend_health_on_demand_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApplicationGatewayBackendHealthOnDemandResult> getApplicationGatewayBackendHealthOnDemand(
+Future<GetApplicationGatewayBackendHealthOnDemandResult>
+getApplicationGatewayBackendHealthOnDemand(
   GetApplicationGatewayBackendHealthOnDemandArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -470,15 +480,18 @@ Future<GetApplicationGatewayBackendHealthOnDemandResult> getApplicationGatewayBa
   return GetApplicationGatewayBackendHealthOnDemandResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationGatewayBackendHealthOnDemandResult> getApplicationGatewayBackendHealthOnDemandOutput(
+pulumi.Output<GetApplicationGatewayBackendHealthOnDemandResult>
+getApplicationGatewayBackendHealthOnDemandOutput(
   GetApplicationGatewayBackendHealthOnDemandArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getApplicationGatewayBackendHealthOnDemand',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGatewayBackendHealthOnDemandResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getApplicationGatewayBackendHealthOnDemand',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGatewayBackendHealthOnDemandResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection on application gateway.
@@ -488,7 +501,8 @@ pulumi.Output<GetApplicationGatewayBackendHealthOnDemandResult> getApplicationGa
 /// Other available API versions: 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_application_gateway_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApplicationGatewayPrivateEndpointConnectionResult> getApplicationGatewayPrivateEndpointConnection(
+Future<GetApplicationGatewayPrivateEndpointConnectionResult>
+getApplicationGatewayPrivateEndpointConnection(
   GetApplicationGatewayPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -501,15 +515,18 @@ Future<GetApplicationGatewayPrivateEndpointConnectionResult> getApplicationGatew
   return GetApplicationGatewayPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationGatewayPrivateEndpointConnectionResult> getApplicationGatewayPrivateEndpointConnectionOutput(
+pulumi.Output<GetApplicationGatewayPrivateEndpointConnectionResult>
+getApplicationGatewayPrivateEndpointConnectionOutput(
   GetApplicationGatewayPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getApplicationGatewayPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGatewayPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getApplicationGatewayPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGatewayPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about the specified application security group.
@@ -532,15 +549,18 @@ Future<GetApplicationSecurityGroupResult> getApplicationSecurityGroup(
   return GetApplicationSecurityGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationSecurityGroupResult> getApplicationSecurityGroupOutput(
+pulumi.Output<GetApplicationSecurityGroupResult>
+getApplicationSecurityGroupOutput(
   GetApplicationSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getApplicationSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getApplicationSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationSecurityGroupResult.fromMap);
 }
 
 /// Gets the specified Azure Firewall.
@@ -567,11 +587,13 @@ pulumi.Output<GetAzureFirewallResult> getAzureFirewallOutput(
   GetAzureFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getAzureFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getAzureFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureFirewallResult.fromMap);
 }
 
 /// Gets the specified Bastion Host.
@@ -598,11 +620,13 @@ pulumi.Output<GetBastionHostResult> getBastionHostOutput(
   GetBastionHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getBastionHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBastionHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getBastionHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBastionHostResult.fromMap);
 }
 
 /// Return the Bastion Shareable Links for all the VMs specified in the request.
@@ -629,11 +653,13 @@ pulumi.Output<GetBastionShareableLinkResult> getBastionShareableLinkOutput(
   GetBastionShareableLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getBastionShareableLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBastionShareableLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getBastionShareableLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBastionShareableLinkResult.fromMap);
 }
 
 /// Gets the specified commit.
@@ -658,11 +684,13 @@ pulumi.Output<GetCommitResult> getCommitOutput(
   GetCommitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getCommit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getCommit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommitResult.fromMap);
 }
 
 /// Retrieves the details of a ConfigurationPolicyGroup.
@@ -685,15 +713,18 @@ Future<GetConfigurationPolicyGroupResult> getConfigurationPolicyGroup(
   return GetConfigurationPolicyGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationPolicyGroupResult> getConfigurationPolicyGroupOutput(
+pulumi.Output<GetConfigurationPolicyGroupResult>
+getConfigurationPolicyGroupOutput(
   GetConfigurationPolicyGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getConfigurationPolicyGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationPolicyGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getConfigurationPolicyGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationPolicyGroupResult.fromMap);
 }
 
 /// Gets a connection monitor by name.
@@ -720,11 +751,13 @@ pulumi.Output<GetConnectionMonitorResult> getConnectionMonitorOutput(
   GetConnectionMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getConnectionMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getConnectionMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionMonitorResult.fromMap);
 }
 
 /// Retrieves the details of a ConnectionPolicy.
@@ -749,11 +782,13 @@ pulumi.Output<GetConnectionPolicyResult> getConnectionPolicyOutput(
   GetConnectionPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getConnectionPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getConnectionPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionPolicyResult.fromMap);
 }
 
 /// Gets a Network Connectivity Configuration, specified by the resource group, network manager name, and connectivity Configuration name
@@ -776,15 +811,18 @@ Future<GetConnectivityConfigurationResult> getConnectivityConfiguration(
   return GetConnectivityConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectivityConfigurationResult> getConnectivityConfigurationOutput(
+pulumi.Output<GetConnectivityConfigurationResult>
+getConnectivityConfigurationOutput(
   GetConnectivityConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getConnectivityConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectivityConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getConnectivityConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectivityConfigurationResult.fromMap);
 }
 
 /// Gets the specified custom IP prefix in a specified resource group.
@@ -811,11 +849,13 @@ pulumi.Output<GetCustomIPPrefixResult> getCustomIPPrefixOutput(
   GetCustomIPPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getCustomIPPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomIPPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getCustomIPPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomIPPrefixResult.fromMap);
 }
 
 /// Gets information about the specified DDoS custom policy.
@@ -842,11 +882,13 @@ pulumi.Output<GetDdosCustomPolicyResult> getDdosCustomPolicyOutput(
   GetDdosCustomPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getDdosCustomPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDdosCustomPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getDdosCustomPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDdosCustomPolicyResult.fromMap);
 }
 
 /// Gets information about the specified DDoS protection plan.
@@ -873,11 +915,13 @@ pulumi.Output<GetDdosProtectionPlanResult> getDdosProtectionPlanOutput(
   GetDdosProtectionPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getDdosProtectionPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDdosProtectionPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getDdosProtectionPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDdosProtectionPlanResult.fromMap);
 }
 
 /// Gets a network manager security configuration admin rule.
@@ -902,11 +946,13 @@ pulumi.Output<GetDefaultAdminRuleResult> getDefaultAdminRuleOutput(
   GetDefaultAdminRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getDefaultAdminRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultAdminRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getDefaultAdminRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultAdminRuleResult.fromMap);
 }
 
 /// Gets a user rule.
@@ -931,11 +977,13 @@ pulumi.Output<GetDefaultUserRuleResult> getDefaultUserRuleOutput(
   GetDefaultUserRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getDefaultUserRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultUserRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getDefaultUserRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultUserRuleResult.fromMap);
 }
 
 /// Gets a DSCP Configuration.
@@ -962,11 +1010,13 @@ pulumi.Output<GetDscpConfigurationResult> getDscpConfigurationOutput(
   GetDscpConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getDscpConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDscpConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getDscpConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDscpConfigurationResult.fromMap);
 }
 
 /// Gets information about the specified express route circuit.
@@ -993,11 +1043,13 @@ pulumi.Output<GetExpressRouteCircuitResult> getExpressRouteCircuitOutput(
   GetExpressRouteCircuitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteCircuit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCircuitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteCircuit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCircuitResult.fromMap);
 }
 
 /// Gets the specified authorization from the specified express route circuit.
@@ -1007,7 +1059,8 @@ pulumi.Output<GetExpressRouteCircuitResult> getExpressRouteCircuitOutput(
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_express_route_circuit_authorization_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExpressRouteCircuitAuthorizationResult> getExpressRouteCircuitAuthorization(
+Future<GetExpressRouteCircuitAuthorizationResult>
+getExpressRouteCircuitAuthorization(
   GetExpressRouteCircuitAuthorizationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1020,15 +1073,18 @@ Future<GetExpressRouteCircuitAuthorizationResult> getExpressRouteCircuitAuthoriz
   return GetExpressRouteCircuitAuthorizationResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteCircuitAuthorizationResult> getExpressRouteCircuitAuthorizationOutput(
+pulumi.Output<GetExpressRouteCircuitAuthorizationResult>
+getExpressRouteCircuitAuthorizationOutput(
   GetExpressRouteCircuitAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteCircuitAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCircuitAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteCircuitAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCircuitAuthorizationResult.fromMap);
 }
 
 /// Gets the specified Express Route Circuit Connection from the specified express route circuit.
@@ -1051,15 +1107,18 @@ Future<GetExpressRouteCircuitConnectionResult> getExpressRouteCircuitConnection(
   return GetExpressRouteCircuitConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteCircuitConnectionResult> getExpressRouteCircuitConnectionOutput(
+pulumi.Output<GetExpressRouteCircuitConnectionResult>
+getExpressRouteCircuitConnectionOutput(
   GetExpressRouteCircuitConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteCircuitConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCircuitConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteCircuitConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCircuitConnectionResult.fromMap);
 }
 
 /// Gets the specified peering for the express route circuit.
@@ -1082,15 +1141,18 @@ Future<GetExpressRouteCircuitPeeringResult> getExpressRouteCircuitPeering(
   return GetExpressRouteCircuitPeeringResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteCircuitPeeringResult> getExpressRouteCircuitPeeringOutput(
+pulumi.Output<GetExpressRouteCircuitPeeringResult>
+getExpressRouteCircuitPeeringOutput(
   GetExpressRouteCircuitPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteCircuitPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCircuitPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteCircuitPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCircuitPeeringResult.fromMap);
 }
 
 /// Gets the specified ExpressRouteConnection.
@@ -1117,11 +1179,13 @@ pulumi.Output<GetExpressRouteConnectionResult> getExpressRouteConnectionOutput(
   GetExpressRouteConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteConnectionResult.fromMap);
 }
 
 /// Gets the specified peering for the ExpressRouteCrossConnection.
@@ -1131,7 +1195,8 @@ pulumi.Output<GetExpressRouteConnectionResult> getExpressRouteConnectionOutput(
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_express_route_cross_connection_peering_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExpressRouteCrossConnectionPeeringResult> getExpressRouteCrossConnectionPeering(
+Future<GetExpressRouteCrossConnectionPeeringResult>
+getExpressRouteCrossConnectionPeering(
   GetExpressRouteCrossConnectionPeeringArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1144,15 +1209,18 @@ Future<GetExpressRouteCrossConnectionPeeringResult> getExpressRouteCrossConnecti
   return GetExpressRouteCrossConnectionPeeringResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteCrossConnectionPeeringResult> getExpressRouteCrossConnectionPeeringOutput(
+pulumi.Output<GetExpressRouteCrossConnectionPeeringResult>
+getExpressRouteCrossConnectionPeeringOutput(
   GetExpressRouteCrossConnectionPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteCrossConnectionPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCrossConnectionPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteCrossConnectionPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCrossConnectionPeeringResult.fromMap);
 }
 
 /// Fetches the details of a ExpressRoute gateway in a resource group.
@@ -1179,11 +1247,13 @@ pulumi.Output<GetExpressRouteGatewayResult> getExpressRouteGatewayOutput(
   GetExpressRouteGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteGatewayResult.fromMap);
 }
 
 /// Retrieves the resiliency information for the ExpressRoute gateway.
@@ -1191,7 +1261,8 @@ pulumi.Output<GetExpressRouteGatewayResult> getExpressRouteGatewayOutput(
 /// Uses Azure REST API version 2025-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_express_route_gateway_resiliency_information_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExpressRouteGatewayResiliencyInformationResult> getExpressRouteGatewayResiliencyInformation(
+Future<GetExpressRouteGatewayResiliencyInformationResult>
+getExpressRouteGatewayResiliencyInformation(
   GetExpressRouteGatewayResiliencyInformationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1204,15 +1275,18 @@ Future<GetExpressRouteGatewayResiliencyInformationResult> getExpressRouteGateway
   return GetExpressRouteGatewayResiliencyInformationResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteGatewayResiliencyInformationResult> getExpressRouteGatewayResiliencyInformationOutput(
+pulumi.Output<GetExpressRouteGatewayResiliencyInformationResult>
+getExpressRouteGatewayResiliencyInformationOutput(
   GetExpressRouteGatewayResiliencyInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteGatewayResiliencyInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteGatewayResiliencyInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteGatewayResiliencyInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteGatewayResiliencyInformationResult.fromMap);
 }
 
 /// Retrieves the route sets information for the ExpressRoute gateway.
@@ -1220,7 +1294,8 @@ pulumi.Output<GetExpressRouteGatewayResiliencyInformationResult> getExpressRoute
 /// Uses Azure REST API version 2025-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_express_route_gateway_routes_information_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExpressRouteGatewayRoutesInformationResult> getExpressRouteGatewayRoutesInformation(
+Future<GetExpressRouteGatewayRoutesInformationResult>
+getExpressRouteGatewayRoutesInformation(
   GetExpressRouteGatewayRoutesInformationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1233,15 +1308,18 @@ Future<GetExpressRouteGatewayRoutesInformationResult> getExpressRouteGatewayRout
   return GetExpressRouteGatewayRoutesInformationResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRouteGatewayRoutesInformationResult> getExpressRouteGatewayRoutesInformationOutput(
+pulumi.Output<GetExpressRouteGatewayRoutesInformationResult>
+getExpressRouteGatewayRoutesInformationOutput(
   GetExpressRouteGatewayRoutesInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRouteGatewayRoutesInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteGatewayRoutesInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRouteGatewayRoutesInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteGatewayRoutesInformationResult.fromMap);
 }
 
 /// Retrieves the requested ExpressRoutePort resource.
@@ -1268,11 +1346,13 @@ pulumi.Output<GetExpressRoutePortResult> getExpressRoutePortOutput(
   GetExpressRoutePortArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRoutePort',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRoutePortResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRoutePort',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRoutePortResult.fromMap);
 }
 
 /// Gets the specified authorization from the specified express route port.
@@ -1295,15 +1375,18 @@ Future<GetExpressRoutePortAuthorizationResult> getExpressRoutePortAuthorization(
   return GetExpressRoutePortAuthorizationResult.fromMap(result);
 }
 
-pulumi.Output<GetExpressRoutePortAuthorizationResult> getExpressRoutePortAuthorizationOutput(
+pulumi.Output<GetExpressRoutePortAuthorizationResult>
+getExpressRoutePortAuthorizationOutput(
   GetExpressRoutePortAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getExpressRoutePortAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRoutePortAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getExpressRoutePortAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRoutePortAuthorizationResult.fromMap);
 }
 
 /// Gets the specified Firewall Policy.
@@ -1330,11 +1413,13 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
   GetFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyResult.fromMap);
 }
 
 /// Get a draft Firewall Policy.
@@ -1361,11 +1446,13 @@ pulumi.Output<GetFirewallPolicyDraftResult> getFirewallPolicyDraftOutput(
   GetFirewallPolicyDraftArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFirewallPolicyDraft',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyDraftResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFirewallPolicyDraft',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyDraftResult.fromMap);
 }
 
 /// Gets the specified FirewallPolicyRuleCollectionGroup.
@@ -1375,7 +1462,8 @@ pulumi.Output<GetFirewallPolicyDraftResult> getFirewallPolicyDraftOutput(
 /// Other available API versions: 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_firewall_policy_rule_collection_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFirewallPolicyRuleCollectionGroupResult> getFirewallPolicyRuleCollectionGroup(
+Future<GetFirewallPolicyRuleCollectionGroupResult>
+getFirewallPolicyRuleCollectionGroup(
   GetFirewallPolicyRuleCollectionGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1388,15 +1476,18 @@ Future<GetFirewallPolicyRuleCollectionGroupResult> getFirewallPolicyRuleCollecti
   return GetFirewallPolicyRuleCollectionGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyRuleCollectionGroupResult> getFirewallPolicyRuleCollectionGroupOutput(
+pulumi.Output<GetFirewallPolicyRuleCollectionGroupResult>
+getFirewallPolicyRuleCollectionGroupOutput(
   GetFirewallPolicyRuleCollectionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFirewallPolicyRuleCollectionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyRuleCollectionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFirewallPolicyRuleCollectionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyRuleCollectionGroupResult.fromMap);
 }
 
 /// Get Rule Collection Group Draft.
@@ -1406,7 +1497,8 @@ pulumi.Output<GetFirewallPolicyRuleCollectionGroupResult> getFirewallPolicyRuleC
 /// Other available API versions: 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_firewall_policy_rule_collection_group_draft_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFirewallPolicyRuleCollectionGroupDraftResult> getFirewallPolicyRuleCollectionGroupDraft(
+Future<GetFirewallPolicyRuleCollectionGroupDraftResult>
+getFirewallPolicyRuleCollectionGroupDraft(
   GetFirewallPolicyRuleCollectionGroupDraftArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1419,15 +1511,18 @@ Future<GetFirewallPolicyRuleCollectionGroupDraftResult> getFirewallPolicyRuleCol
   return GetFirewallPolicyRuleCollectionGroupDraftResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyRuleCollectionGroupDraftResult> getFirewallPolicyRuleCollectionGroupDraftOutput(
+pulumi.Output<GetFirewallPolicyRuleCollectionGroupDraftResult>
+getFirewallPolicyRuleCollectionGroupDraftOutput(
   GetFirewallPolicyRuleCollectionGroupDraftArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFirewallPolicyRuleCollectionGroupDraft',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyRuleCollectionGroupDraftResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFirewallPolicyRuleCollectionGroupDraft',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyRuleCollectionGroupDraftResult.fromMap);
 }
 
 /// Gets the specified FirewallPolicyRuleGroup.
@@ -1450,15 +1545,18 @@ Future<GetFirewallPolicyRuleGroupResult> getFirewallPolicyRuleGroup(
   return GetFirewallPolicyRuleGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyRuleGroupResult> getFirewallPolicyRuleGroupOutput(
+pulumi.Output<GetFirewallPolicyRuleGroupResult>
+getFirewallPolicyRuleGroupOutput(
   GetFirewallPolicyRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFirewallPolicyRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFirewallPolicyRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyRuleGroupResult.fromMap);
 }
 
 /// Gets a flow log resource by name.
@@ -1485,11 +1583,13 @@ pulumi.Output<GetFlowLogResult> getFlowLogOutput(
   GetFlowLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getFlowLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getFlowLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowLogResult.fromMap);
 }
 
 /// Retrieves the details of a RouteTable.
@@ -1516,11 +1616,13 @@ pulumi.Output<GetHubRouteTableResult> getHubRouteTableOutput(
   GetHubRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getHubRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHubRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getHubRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHubRouteTableResult.fromMap);
 }
 
 /// Retrieves the details of a HubVirtualNetworkConnection.
@@ -1543,15 +1645,18 @@ Future<GetHubVirtualNetworkConnectionResult> getHubVirtualNetworkConnection(
   return GetHubVirtualNetworkConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetHubVirtualNetworkConnectionResult> getHubVirtualNetworkConnectionOutput(
+pulumi.Output<GetHubVirtualNetworkConnectionResult>
+getHubVirtualNetworkConnectionOutput(
   GetHubVirtualNetworkConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getHubVirtualNetworkConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHubVirtualNetworkConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getHubVirtualNetworkConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHubVirtualNetworkConnectionResult.fromMap);
 }
 
 /// Gets the specified load balancer inbound NAT rule.
@@ -1578,11 +1683,13 @@ pulumi.Output<GetInboundNatRuleResult> getInboundNatRuleOutput(
   GetInboundNatRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getInboundNatRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInboundNatRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getInboundNatRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInboundNatRuleResult.fromMap);
 }
 
 /// Gets information about the specified interconnect group.
@@ -1607,11 +1714,13 @@ pulumi.Output<GetInterconnectGroupResult> getInterconnectGroupOutput(
   GetInterconnectGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getInterconnectGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getInterconnectGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectGroupResult.fromMap);
 }
 
 /// Gets the specified interface endpoint by resource group.
@@ -1638,11 +1747,13 @@ pulumi.Output<GetInterfaceEndpointResult> getInterfaceEndpointOutput(
   GetInterfaceEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getInterfaceEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterfaceEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getInterfaceEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterfaceEndpointResult.fromMap);
 }
 
 /// Gets the specified IpAllocation by resource group.
@@ -1669,11 +1780,13 @@ pulumi.Output<GetIpAllocationResult> getIpAllocationOutput(
   GetIpAllocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getIpAllocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpAllocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getIpAllocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpAllocationResult.fromMap);
 }
 
 /// Gets the specified ipGroups.
@@ -1700,11 +1813,13 @@ pulumi.Output<GetIpGroupResult> getIpGroupOutput(
   GetIpGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getIpGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getIpGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpGroupResult.fromMap);
 }
 
 /// Instance of Pool resource.
@@ -1731,11 +1846,13 @@ pulumi.Output<GetIpamPoolResult> getIpamPoolOutput(
   GetIpamPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getIpamPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpamPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getIpamPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpamPoolResult.fromMap);
 }
 
 /// IpamPool usage information.
@@ -1762,11 +1879,13 @@ pulumi.Output<GetIpamPoolUsageResult> getIpamPoolUsageOutput(
   GetIpamPoolUsageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getIpamPoolUsage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpamPoolUsageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getIpamPoolUsage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpamPoolUsageResult.fromMap);
 }
 
 /// Gets the specified load balancer.
@@ -1793,11 +1912,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// Gets load balancer backend address pool.
@@ -1807,7 +1928,8 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
 /// Other available API versions: 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_load_balancer_backend_address_pool_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLoadBalancerBackendAddressPoolResult> getLoadBalancerBackendAddressPool(
+Future<GetLoadBalancerBackendAddressPoolResult>
+getLoadBalancerBackendAddressPool(
   GetLoadBalancerBackendAddressPoolArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1820,15 +1942,18 @@ Future<GetLoadBalancerBackendAddressPoolResult> getLoadBalancerBackendAddressPoo
   return GetLoadBalancerBackendAddressPoolResult.fromMap(result);
 }
 
-pulumi.Output<GetLoadBalancerBackendAddressPoolResult> getLoadBalancerBackendAddressPoolOutput(
+pulumi.Output<GetLoadBalancerBackendAddressPoolResult>
+getLoadBalancerBackendAddressPoolOutput(
   GetLoadBalancerBackendAddressPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getLoadBalancerBackendAddressPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerBackendAddressPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getLoadBalancerBackendAddressPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerBackendAddressPoolResult.fromMap);
 }
 
 /// Gets the specified local network gateway in a resource group.
@@ -1855,11 +1980,13 @@ pulumi.Output<GetLocalNetworkGatewayResult> getLocalNetworkGatewayOutput(
   GetLocalNetworkGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getLocalNetworkGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalNetworkGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getLocalNetworkGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalNetworkGatewayResult.fromMap);
 }
 
 /// Get a specified connection created by this management group.
@@ -1869,7 +1996,8 @@ pulumi.Output<GetLocalNetworkGatewayResult> getLocalNetworkGatewayOutput(
 /// Other available API versions: 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_management_group_network_manager_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagementGroupNetworkManagerConnectionResult> getManagementGroupNetworkManagerConnection(
+Future<GetManagementGroupNetworkManagerConnectionResult>
+getManagementGroupNetworkManagerConnection(
   GetManagementGroupNetworkManagerConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1882,15 +2010,18 @@ Future<GetManagementGroupNetworkManagerConnectionResult> getManagementGroupNetwo
   return GetManagementGroupNetworkManagerConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementGroupNetworkManagerConnectionResult> getManagementGroupNetworkManagerConnectionOutput(
+pulumi.Output<GetManagementGroupNetworkManagerConnectionResult>
+getManagementGroupNetworkManagerConnectionOutput(
   GetManagementGroupNetworkManagerConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getManagementGroupNetworkManagerConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementGroupNetworkManagerConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getManagementGroupNetworkManagerConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementGroupNetworkManagerConnectionResult.fromMap);
 }
 
 /// Gets the specified nat gateway in a specified resource group.
@@ -1917,11 +2048,13 @@ pulumi.Output<GetNatGatewayResult> getNatGatewayOutput(
   GetNatGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNatGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNatGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatGatewayResult.fromMap);
 }
 
 /// Retrieves the details of a nat ruleGet.
@@ -1948,11 +2081,13 @@ pulumi.Output<GetNatRuleResult> getNatRuleOutput(
   GetNatRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNatRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNatRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatRuleResult.fromMap);
 }
 
 /// Gets the specified network group.
@@ -1979,11 +2114,13 @@ pulumi.Output<GetNetworkGroupResult> getNetworkGroupOutput(
   GetNetworkGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkGroupResult.fromMap);
 }
 
 /// Gets information about the specified network interface.
@@ -2010,11 +2147,13 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
   GetNetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceResult.fromMap);
 }
 
 /// Get the specified tap configuration on a network interface.
@@ -2024,7 +2163,8 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
 /// Other available API versions: 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_interface_tap_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkInterfaceTapConfigurationResult> getNetworkInterfaceTapConfiguration(
+Future<GetNetworkInterfaceTapConfigurationResult>
+getNetworkInterfaceTapConfiguration(
   GetNetworkInterfaceTapConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2037,15 +2177,18 @@ Future<GetNetworkInterfaceTapConfigurationResult> getNetworkInterfaceTapConfigur
   return GetNetworkInterfaceTapConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkInterfaceTapConfigurationResult> getNetworkInterfaceTapConfigurationOutput(
+pulumi.Output<GetNetworkInterfaceTapConfigurationResult>
+getNetworkInterfaceTapConfigurationOutput(
   GetNetworkInterfaceTapConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkInterfaceTapConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceTapConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkInterfaceTapConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceTapConfigurationResult.fromMap);
 }
 
 /// Gets the specified Network Manager.
@@ -2072,11 +2215,13 @@ pulumi.Output<GetNetworkManagerResult> getNetworkManagerOutput(
   GetNetworkManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerResult.fromMap);
 }
 
 /// Retrieves a network manager routing configuration.
@@ -2086,7 +2231,8 @@ pulumi.Output<GetNetworkManagerResult> getNetworkManagerOutput(
 /// Other available API versions: 2024-03-01, 2024-07-01, 2024-09-01-preview, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_manager_routing_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkManagerRoutingConfigurationResult> getNetworkManagerRoutingConfiguration(
+Future<GetNetworkManagerRoutingConfigurationResult>
+getNetworkManagerRoutingConfiguration(
   GetNetworkManagerRoutingConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2099,15 +2245,18 @@ Future<GetNetworkManagerRoutingConfigurationResult> getNetworkManagerRoutingConf
   return GetNetworkManagerRoutingConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkManagerRoutingConfigurationResult> getNetworkManagerRoutingConfigurationOutput(
+pulumi.Output<GetNetworkManagerRoutingConfigurationResult>
+getNetworkManagerRoutingConfigurationOutput(
   GetNetworkManagerRoutingConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkManagerRoutingConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerRoutingConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkManagerRoutingConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerRoutingConfigurationResult.fromMap);
 }
 
 /// Gets the specified network profile in a specified resource group.
@@ -2134,11 +2283,13 @@ pulumi.Output<GetNetworkProfileResult> getNetworkProfileOutput(
   GetNetworkProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkProfileResult.fromMap);
 }
 
 /// Gets the specified network security group.
@@ -2165,11 +2316,13 @@ pulumi.Output<GetNetworkSecurityGroupResult> getNetworkSecurityGroupOutput(
   GetNetworkSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityGroupResult.fromMap);
 }
 
 /// Gets the specified network security perimeter by the name.
@@ -2192,15 +2345,18 @@ Future<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeter(
   return GetNetworkSecurityPerimeterResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeterOutput(
+pulumi.Output<GetNetworkSecurityPerimeterResult>
+getNetworkSecurityPerimeterOutput(
   GetNetworkSecurityPerimeterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterResult.fromMap);
 }
 
 /// Gets the specified NSP access rule by name.
@@ -2210,7 +2366,8 @@ pulumi.Output<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeterOutp
 /// Other available API versions: 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_security_perimeter_access_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkSecurityPerimeterAccessRuleResult> getNetworkSecurityPerimeterAccessRule(
+Future<GetNetworkSecurityPerimeterAccessRuleResult>
+getNetworkSecurityPerimeterAccessRule(
   GetNetworkSecurityPerimeterAccessRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2223,15 +2380,18 @@ Future<GetNetworkSecurityPerimeterAccessRuleResult> getNetworkSecurityPerimeterA
   return GetNetworkSecurityPerimeterAccessRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterAccessRuleResult> getNetworkSecurityPerimeterAccessRuleOutput(
+pulumi.Output<GetNetworkSecurityPerimeterAccessRuleResult>
+getNetworkSecurityPerimeterAccessRuleOutput(
   GetNetworkSecurityPerimeterAccessRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeterAccessRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterAccessRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeterAccessRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterAccessRuleResult.fromMap);
 }
 
 /// Gets the specified NSP association by name.
@@ -2241,7 +2401,8 @@ pulumi.Output<GetNetworkSecurityPerimeterAccessRuleResult> getNetworkSecurityPer
 /// Other available API versions: 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_security_perimeter_association_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkSecurityPerimeterAssociationResult> getNetworkSecurityPerimeterAssociation(
+Future<GetNetworkSecurityPerimeterAssociationResult>
+getNetworkSecurityPerimeterAssociation(
   GetNetworkSecurityPerimeterAssociationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2254,15 +2415,18 @@ Future<GetNetworkSecurityPerimeterAssociationResult> getNetworkSecurityPerimeter
   return GetNetworkSecurityPerimeterAssociationResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterAssociationResult> getNetworkSecurityPerimeterAssociationOutput(
+pulumi.Output<GetNetworkSecurityPerimeterAssociationResult>
+getNetworkSecurityPerimeterAssociationOutput(
   GetNetworkSecurityPerimeterAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeterAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeterAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterAssociationResult.fromMap);
 }
 
 /// Gets the specified NSP link resource.
@@ -2285,15 +2449,18 @@ Future<GetNetworkSecurityPerimeterLinkResult> getNetworkSecurityPerimeterLink(
   return GetNetworkSecurityPerimeterLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterLinkResult> getNetworkSecurityPerimeterLinkOutput(
+pulumi.Output<GetNetworkSecurityPerimeterLinkResult>
+getNetworkSecurityPerimeterLinkOutput(
   GetNetworkSecurityPerimeterLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeterLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeterLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterLinkResult.fromMap);
 }
 
 /// Gets the NSP logging configuration.
@@ -2303,7 +2470,8 @@ pulumi.Output<GetNetworkSecurityPerimeterLinkResult> getNetworkSecurityPerimeter
 /// Other available API versions: 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_security_perimeter_logging_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkSecurityPerimeterLoggingConfigurationResult> getNetworkSecurityPerimeterLoggingConfiguration(
+Future<GetNetworkSecurityPerimeterLoggingConfigurationResult>
+getNetworkSecurityPerimeterLoggingConfiguration(
   GetNetworkSecurityPerimeterLoggingConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2316,15 +2484,18 @@ Future<GetNetworkSecurityPerimeterLoggingConfigurationResult> getNetworkSecurity
   return GetNetworkSecurityPerimeterLoggingConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterLoggingConfigurationResult> getNetworkSecurityPerimeterLoggingConfigurationOutput(
+pulumi.Output<GetNetworkSecurityPerimeterLoggingConfigurationResult>
+getNetworkSecurityPerimeterLoggingConfigurationOutput(
   GetNetworkSecurityPerimeterLoggingConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeterLoggingConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterLoggingConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeterLoggingConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterLoggingConfigurationResult.fromMap);
 }
 
 /// Gets the specified NSP profile.
@@ -2334,7 +2505,8 @@ pulumi.Output<GetNetworkSecurityPerimeterLoggingConfigurationResult> getNetworkS
 /// Other available API versions: 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_security_perimeter_profile_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProfile(
+Future<GetNetworkSecurityPerimeterProfileResult>
+getNetworkSecurityPerimeterProfile(
   GetNetworkSecurityPerimeterProfileArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2347,15 +2519,18 @@ Future<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProf
   return GetNetworkSecurityPerimeterProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProfileOutput(
+pulumi.Output<GetNetworkSecurityPerimeterProfileResult>
+getNetworkSecurityPerimeterProfileOutput(
   GetNetworkSecurityPerimeterProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkSecurityPerimeterProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkSecurityPerimeterProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterProfileResult.fromMap);
 }
 
 /// Gets the specified Network Virtual Appliance.
@@ -2378,15 +2553,18 @@ Future<GetNetworkVirtualApplianceResult> getNetworkVirtualAppliance(
   return GetNetworkVirtualApplianceResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkVirtualApplianceResult> getNetworkVirtualApplianceOutput(
+pulumi.Output<GetNetworkVirtualApplianceResult>
+getNetworkVirtualApplianceOutput(
   GetNetworkVirtualApplianceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkVirtualAppliance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkVirtualApplianceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkVirtualAppliance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkVirtualApplianceResult.fromMap);
 }
 
 /// Retrieves the boot diagnostic logs for a VM instance belonging to the specified Network Virtual Appliance.
@@ -2396,7 +2574,8 @@ pulumi.Output<GetNetworkVirtualApplianceResult> getNetworkVirtualApplianceOutput
 /// Other available API versions: 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_virtual_appliance_boot_diagnostic_logs_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkVirtualApplianceBootDiagnosticLogsResult> getNetworkVirtualApplianceBootDiagnosticLogs(
+Future<GetNetworkVirtualApplianceBootDiagnosticLogsResult>
+getNetworkVirtualApplianceBootDiagnosticLogs(
   GetNetworkVirtualApplianceBootDiagnosticLogsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2409,15 +2588,18 @@ Future<GetNetworkVirtualApplianceBootDiagnosticLogsResult> getNetworkVirtualAppl
   return GetNetworkVirtualApplianceBootDiagnosticLogsResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkVirtualApplianceBootDiagnosticLogsResult> getNetworkVirtualApplianceBootDiagnosticLogsOutput(
+pulumi.Output<GetNetworkVirtualApplianceBootDiagnosticLogsResult>
+getNetworkVirtualApplianceBootDiagnosticLogsOutput(
   GetNetworkVirtualApplianceBootDiagnosticLogsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkVirtualApplianceBootDiagnosticLogs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkVirtualApplianceBootDiagnosticLogsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkVirtualApplianceBootDiagnosticLogs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkVirtualApplianceBootDiagnosticLogsResult.fromMap);
 }
 
 /// Retrieves the details of specified NVA connection.
@@ -2427,7 +2609,8 @@ pulumi.Output<GetNetworkVirtualApplianceBootDiagnosticLogsResult> getNetworkVirt
 /// Other available API versions: 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_virtual_appliance_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkVirtualApplianceConnectionResult> getNetworkVirtualApplianceConnection(
+Future<GetNetworkVirtualApplianceConnectionResult>
+getNetworkVirtualApplianceConnection(
   GetNetworkVirtualApplianceConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2440,15 +2623,18 @@ Future<GetNetworkVirtualApplianceConnectionResult> getNetworkVirtualApplianceCon
   return GetNetworkVirtualApplianceConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkVirtualApplianceConnectionResult> getNetworkVirtualApplianceConnectionOutput(
+pulumi.Output<GetNetworkVirtualApplianceConnectionResult>
+getNetworkVirtualApplianceConnectionOutput(
   GetNetworkVirtualApplianceConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkVirtualApplianceConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkVirtualApplianceConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkVirtualApplianceConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkVirtualApplianceConnectionResult.fromMap);
 }
 
 /// Gets the specified network watcher by resource group.
@@ -2475,11 +2661,13 @@ pulumi.Output<GetNetworkWatcherResult> getNetworkWatcherOutput(
   GetNetworkWatcherArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNetworkWatcher',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkWatcherResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNetworkWatcher',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkWatcherResult.fromMap);
 }
 
 /// Gets the specified NSP access rule by name.
@@ -2506,11 +2694,13 @@ pulumi.Output<GetNspAccessRuleResult> getNspAccessRuleOutput(
   GetNspAccessRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNspAccessRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNspAccessRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNspAccessRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNspAccessRuleResult.fromMap);
 }
 
 /// Gets the specified NSP association by name.
@@ -2537,11 +2727,13 @@ pulumi.Output<GetNspAssociationResult> getNspAssociationOutput(
   GetNspAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNspAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNspAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNspAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNspAssociationResult.fromMap);
 }
 
 /// Gets the specified NSP link resource.
@@ -2568,11 +2760,13 @@ pulumi.Output<GetNspLinkResult> getNspLinkOutput(
   GetNspLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNspLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNspLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNspLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNspLinkResult.fromMap);
 }
 
 /// Gets the specified NSP profile.
@@ -2599,11 +2793,13 @@ pulumi.Output<GetNspProfileResult> getNspProfileOutput(
   GetNspProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getNspProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNspProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getNspProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNspProfileResult.fromMap);
 }
 
 /// Retrieves the details of a virtual wan p2s vpn gateway.
@@ -2630,11 +2826,13 @@ pulumi.Output<GetP2sVpnGatewayResult> getP2sVpnGatewayOutput(
   GetP2sVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getP2sVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetP2sVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getP2sVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetP2sVpnGatewayResult.fromMap);
 }
 
 /// Gets the connection health of P2S clients of the virtual wan P2SVpnGateway in the specified resource group.
@@ -2644,7 +2842,8 @@ pulumi.Output<GetP2sVpnGatewayResult> getP2sVpnGatewayOutput(
 /// Other available API versions: 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_p2s_vpn_gateway_p2s_vpn_connection_health_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetP2sVpnGatewayP2sVpnConnectionHealthResult> getP2sVpnGatewayP2sVpnConnectionHealth(
+Future<GetP2sVpnGatewayP2sVpnConnectionHealthResult>
+getP2sVpnGatewayP2sVpnConnectionHealth(
   GetP2sVpnGatewayP2sVpnConnectionHealthArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2657,15 +2856,18 @@ Future<GetP2sVpnGatewayP2sVpnConnectionHealthResult> getP2sVpnGatewayP2sVpnConne
   return GetP2sVpnGatewayP2sVpnConnectionHealthResult.fromMap(result);
 }
 
-pulumi.Output<GetP2sVpnGatewayP2sVpnConnectionHealthResult> getP2sVpnGatewayP2sVpnConnectionHealthOutput(
+pulumi.Output<GetP2sVpnGatewayP2sVpnConnectionHealthResult>
+getP2sVpnGatewayP2sVpnConnectionHealthOutput(
   GetP2sVpnGatewayP2sVpnConnectionHealthArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getP2sVpnGatewayP2sVpnConnectionHealth',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetP2sVpnGatewayP2sVpnConnectionHealthResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getP2sVpnGatewayP2sVpnConnectionHealth',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetP2sVpnGatewayP2sVpnConnectionHealthResult.fromMap);
 }
 
 /// Gets the sas url to get the connection health detail of P2S clients of the virtual wan P2SVpnGateway in the specified resource group.
@@ -2675,7 +2877,8 @@ pulumi.Output<GetP2sVpnGatewayP2sVpnConnectionHealthResult> getP2sVpnGatewayP2sV
 /// Other available API versions: 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_p2s_vpn_gateway_p2s_vpn_connection_health_detailed_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult> getP2sVpnGatewayP2sVpnConnectionHealthDetailed(
+Future<GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult>
+getP2sVpnGatewayP2sVpnConnectionHealthDetailed(
   GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2688,15 +2891,18 @@ Future<GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult> getP2sVpnGatewayP2s
   return GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult.fromMap(result);
 }
 
-pulumi.Output<GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult> getP2sVpnGatewayP2sVpnConnectionHealthDetailedOutput(
+pulumi.Output<GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult>
+getP2sVpnGatewayP2sVpnConnectionHealthDetailedOutput(
   GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getP2sVpnGatewayP2sVpnConnectionHealthDetailed',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getP2sVpnGatewayP2sVpnConnectionHealthDetailed',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetP2sVpnGatewayP2sVpnConnectionHealthDetailedResult.fromMap);
 }
 
 /// Retrieves the details of a P2SVpnServerConfiguration.
@@ -2719,15 +2925,18 @@ Future<GetP2sVpnServerConfigurationResult> getP2sVpnServerConfiguration(
   return GetP2sVpnServerConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetP2sVpnServerConfigurationResult> getP2sVpnServerConfigurationOutput(
+pulumi.Output<GetP2sVpnServerConfigurationResult>
+getP2sVpnServerConfigurationOutput(
   GetP2sVpnServerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getP2sVpnServerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetP2sVpnServerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getP2sVpnServerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetP2sVpnServerConfigurationResult.fromMap);
 }
 
 /// Gets a packet capture session by name.
@@ -2754,11 +2963,13 @@ pulumi.Output<GetPacketCaptureResult> getPacketCaptureOutput(
   GetPacketCaptureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPacketCapture',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPacketCaptureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPacketCapture',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPacketCaptureResult.fromMap);
 }
 
 /// Gets the private dns zone group resource by specified private dns zone group name.
@@ -2785,11 +2996,13 @@ pulumi.Output<GetPrivateDnsZoneGroupResult> getPrivateDnsZoneGroupOutput(
   GetPrivateDnsZoneGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPrivateDnsZoneGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateDnsZoneGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPrivateDnsZoneGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateDnsZoneGroupResult.fromMap);
 }
 
 /// Gets the specified private endpoint by resource group.
@@ -2816,11 +3029,13 @@ pulumi.Output<GetPrivateEndpointResult> getPrivateEndpointOutput(
   GetPrivateEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPrivateEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPrivateEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointResult.fromMap);
 }
 
 /// Gets the specified private link service by resource group.
@@ -2847,11 +3062,13 @@ pulumi.Output<GetPrivateLinkServiceResult> getPrivateLinkServiceOutput(
   GetPrivateLinkServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPrivateLinkService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPrivateLinkService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkServiceResult.fromMap);
 }
 
 /// Get the specific private end point connection by specific private link service in the resource group.
@@ -2861,7 +3078,8 @@ pulumi.Output<GetPrivateLinkServiceResult> getPrivateLinkServiceOutput(
 /// Other available API versions: 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_private_link_service_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateLinkServicePrivateEndpointConnectionResult> getPrivateLinkServicePrivateEndpointConnection(
+Future<GetPrivateLinkServicePrivateEndpointConnectionResult>
+getPrivateLinkServicePrivateEndpointConnection(
   GetPrivateLinkServicePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2874,15 +3092,18 @@ Future<GetPrivateLinkServicePrivateEndpointConnectionResult> getPrivateLinkServi
   return GetPrivateLinkServicePrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateLinkServicePrivateEndpointConnectionResult> getPrivateLinkServicePrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateLinkServicePrivateEndpointConnectionResult>
+getPrivateLinkServicePrivateEndpointConnectionOutput(
   GetPrivateLinkServicePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPrivateLinkServicePrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkServicePrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPrivateLinkServicePrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkServicePrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the specified public IP address in a specified resource group.
@@ -2909,11 +3130,13 @@ pulumi.Output<GetPublicIPAddressResult> getPublicIPAddressOutput(
   GetPublicIPAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPublicIPAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIPAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPublicIPAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIPAddressResult.fromMap);
 }
 
 /// Gets the specified public IP prefix in a specified resource group.
@@ -2940,11 +3163,13 @@ pulumi.Output<GetPublicIPPrefixResult> getPublicIPPrefixOutput(
   GetPublicIPPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getPublicIPPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIPPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getPublicIPPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIPPrefixResult.fromMap);
 }
 
 /// Configuration information or intent on which to do the analysis on.
@@ -2967,15 +3192,18 @@ Future<GetReachabilityAnalysisIntentResult> getReachabilityAnalysisIntent(
   return GetReachabilityAnalysisIntentResult.fromMap(result);
 }
 
-pulumi.Output<GetReachabilityAnalysisIntentResult> getReachabilityAnalysisIntentOutput(
+pulumi.Output<GetReachabilityAnalysisIntentResult>
+getReachabilityAnalysisIntentOutput(
   GetReachabilityAnalysisIntentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getReachabilityAnalysisIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReachabilityAnalysisIntentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getReachabilityAnalysisIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReachabilityAnalysisIntentResult.fromMap);
 }
 
 /// Configuration information for analysis run.
@@ -2998,15 +3226,18 @@ Future<GetReachabilityAnalysisRunResult> getReachabilityAnalysisRun(
   return GetReachabilityAnalysisRunResult.fromMap(result);
 }
 
-pulumi.Output<GetReachabilityAnalysisRunResult> getReachabilityAnalysisRunOutput(
+pulumi.Output<GetReachabilityAnalysisRunResult>
+getReachabilityAnalysisRunOutput(
   GetReachabilityAnalysisRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getReachabilityAnalysisRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReachabilityAnalysisRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getReachabilityAnalysisRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReachabilityAnalysisRunResult.fromMap);
 }
 
 /// Gets the specified route from a route table.
@@ -3033,11 +3264,13 @@ pulumi.Output<GetRouteResult> getRouteOutput(
   GetRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteResult.fromMap);
 }
 
 /// Gets the specified route filter.
@@ -3064,11 +3297,13 @@ pulumi.Output<GetRouteFilterResult> getRouteFilterOutput(
   GetRouteFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRouteFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRouteFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteFilterResult.fromMap);
 }
 
 /// Gets the specified rule from a route filter.
@@ -3095,11 +3330,13 @@ pulumi.Output<GetRouteFilterRuleResult> getRouteFilterRuleOutput(
   GetRouteFilterRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRouteFilterRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteFilterRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRouteFilterRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteFilterRuleResult.fromMap);
 }
 
 /// Retrieves the details of a RouteMap.
@@ -3126,11 +3363,13 @@ pulumi.Output<GetRouteMapResult> getRouteMapOutput(
   GetRouteMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRouteMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRouteMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteMapResult.fromMap);
 }
 
 /// Gets the specified route table.
@@ -3157,11 +3396,13 @@ pulumi.Output<GetRouteTableResult> getRouteTableOutput(
   GetRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableResult.fromMap);
 }
 
 /// Retrieves a network manager routing configuration.
@@ -3186,11 +3427,13 @@ pulumi.Output<GetRoutingConfigurationResult> getRoutingConfigurationOutput(
   GetRoutingConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRoutingConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutingConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRoutingConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutingConfigurationResult.fromMap);
 }
 
 /// Retrieves the details of a RoutingIntent.
@@ -3217,11 +3460,13 @@ pulumi.Output<GetRoutingIntentResult> getRoutingIntentOutput(
   GetRoutingIntentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRoutingIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutingIntentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRoutingIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutingIntentResult.fromMap);
 }
 
 /// Gets a network manager routing configuration routing rule.
@@ -3248,11 +3493,13 @@ pulumi.Output<GetRoutingRuleResult> getRoutingRuleOutput(
   GetRoutingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRoutingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRoutingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutingRuleResult.fromMap);
 }
 
 /// Gets a network manager routing configuration rule collection.
@@ -3279,11 +3526,13 @@ pulumi.Output<GetRoutingRuleCollectionResult> getRoutingRuleCollectionOutput(
   GetRoutingRuleCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getRoutingRuleCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutingRuleCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getRoutingRuleCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutingRuleCollectionResult.fromMap);
 }
 
 /// Get specified scope connection created by this Network Manager.
@@ -3310,11 +3559,13 @@ pulumi.Output<GetScopeConnectionResult> getScopeConnectionOutput(
   GetScopeConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getScopeConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getScopeConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeConnectionResult.fromMap);
 }
 
 /// Retrieves a network manager security admin configuration.
@@ -3337,15 +3588,18 @@ Future<GetSecurityAdminConfigurationResult> getSecurityAdminConfiguration(
   return GetSecurityAdminConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityAdminConfigurationResult> getSecurityAdminConfigurationOutput(
+pulumi.Output<GetSecurityAdminConfigurationResult>
+getSecurityAdminConfigurationOutput(
   GetSecurityAdminConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityAdminConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityAdminConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityAdminConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityAdminConfigurationResult.fromMap);
 }
 
 /// Gets the specified Security Partner Provider.
@@ -3368,15 +3622,18 @@ Future<GetSecurityPartnerProviderResult> getSecurityPartnerProvider(
   return GetSecurityPartnerProviderResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityPartnerProviderResult> getSecurityPartnerProviderOutput(
+pulumi.Output<GetSecurityPartnerProviderResult>
+getSecurityPartnerProviderOutput(
   GetSecurityPartnerProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityPartnerProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPartnerProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityPartnerProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPartnerProviderResult.fromMap);
 }
 
 /// Get the specified network security rule.
@@ -3403,11 +3660,13 @@ pulumi.Output<GetSecurityRuleResult> getSecurityRuleOutput(
   GetSecurityRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityRuleResult.fromMap);
 }
 
 /// Retrieves a network manager security user configuration.
@@ -3430,15 +3689,18 @@ Future<GetSecurityUserConfigurationResult> getSecurityUserConfiguration(
   return GetSecurityUserConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityUserConfigurationResult> getSecurityUserConfigurationOutput(
+pulumi.Output<GetSecurityUserConfigurationResult>
+getSecurityUserConfigurationOutput(
   GetSecurityUserConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityUserConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityUserConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityUserConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityUserConfigurationResult.fromMap);
 }
 
 /// Gets a security user rule.
@@ -3465,11 +3727,13 @@ pulumi.Output<GetSecurityUserRuleResult> getSecurityUserRuleOutput(
   GetSecurityUserRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityUserRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityUserRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityUserRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityUserRuleResult.fromMap);
 }
 
 /// Gets a network manager security user configuration rule collection.
@@ -3492,15 +3756,18 @@ Future<GetSecurityUserRuleCollectionResult> getSecurityUserRuleCollection(
   return GetSecurityUserRuleCollectionResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityUserRuleCollectionResult> getSecurityUserRuleCollectionOutput(
+pulumi.Output<GetSecurityUserRuleCollectionResult>
+getSecurityUserRuleCollectionOutput(
   GetSecurityUserRuleCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSecurityUserRuleCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityUserRuleCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSecurityUserRuleCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityUserRuleCollectionResult.fromMap);
 }
 
 /// Gets the specified service Endpoint Policies in a specified resource group.
@@ -3527,11 +3794,13 @@ pulumi.Output<GetServiceEndpointPolicyResult> getServiceEndpointPolicyOutput(
   GetServiceEndpointPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getServiceEndpointPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceEndpointPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getServiceEndpointPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceEndpointPolicyResult.fromMap);
 }
 
 /// Get the specified service endpoint policy definitions from service endpoint policy.
@@ -3541,7 +3810,8 @@ pulumi.Output<GetServiceEndpointPolicyResult> getServiceEndpointPolicyOutput(
 /// Other available API versions: 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_service_endpoint_policy_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServiceEndpointPolicyDefinitionResult> getServiceEndpointPolicyDefinition(
+Future<GetServiceEndpointPolicyDefinitionResult>
+getServiceEndpointPolicyDefinition(
   GetServiceEndpointPolicyDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3554,15 +3824,18 @@ Future<GetServiceEndpointPolicyDefinitionResult> getServiceEndpointPolicyDefinit
   return GetServiceEndpointPolicyDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceEndpointPolicyDefinitionResult> getServiceEndpointPolicyDefinitionOutput(
+pulumi.Output<GetServiceEndpointPolicyDefinitionResult>
+getServiceEndpointPolicyDefinitionOutput(
   GetServiceEndpointPolicyDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getServiceEndpointPolicyDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceEndpointPolicyDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getServiceEndpointPolicyDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceEndpointPolicyDefinitionResult.fromMap);
 }
 
 /// Gets the specified service gateway.
@@ -3589,11 +3862,13 @@ pulumi.Output<GetServiceGatewayResult> getServiceGatewayOutput(
   GetServiceGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getServiceGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getServiceGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceGatewayResult.fromMap);
 }
 
 /// Instance of StaticCidr resource.
@@ -3620,11 +3895,13 @@ pulumi.Output<GetStaticCidrResult> getStaticCidrOutput(
   GetStaticCidrArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getStaticCidr',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStaticCidrResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getStaticCidr',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStaticCidrResult.fromMap);
 }
 
 /// Gets the specified static member.
@@ -3651,11 +3928,13 @@ pulumi.Output<GetStaticMemberResult> getStaticMemberOutput(
   GetStaticMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getStaticMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStaticMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getStaticMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStaticMemberResult.fromMap);
 }
 
 /// Gets the specified subnet by virtual network and resource group.
@@ -3682,11 +3961,13 @@ pulumi.Output<GetSubnetResult> getSubnetOutput(
   GetSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetResult.fromMap);
 }
 
 /// Get a specified connection created by this subscription.
@@ -3696,7 +3977,8 @@ pulumi.Output<GetSubnetResult> getSubnetOutput(
 /// Other available API versions: 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_subscription_network_manager_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSubscriptionNetworkManagerConnectionResult> getSubscriptionNetworkManagerConnection(
+Future<GetSubscriptionNetworkManagerConnectionResult>
+getSubscriptionNetworkManagerConnection(
   GetSubscriptionNetworkManagerConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3709,15 +3991,18 @@ Future<GetSubscriptionNetworkManagerConnectionResult> getSubscriptionNetworkMana
   return GetSubscriptionNetworkManagerConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetSubscriptionNetworkManagerConnectionResult> getSubscriptionNetworkManagerConnectionOutput(
+pulumi.Output<GetSubscriptionNetworkManagerConnectionResult>
+getSubscriptionNetworkManagerConnectionOutput(
   GetSubscriptionNetworkManagerConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getSubscriptionNetworkManagerConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionNetworkManagerConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getSubscriptionNetworkManagerConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionNetworkManagerConnectionResult.fromMap);
 }
 
 /// Gets a user rule.
@@ -3744,11 +4029,13 @@ pulumi.Output<GetUserRuleResult> getUserRuleOutput(
   GetUserRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getUserRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getUserRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserRuleResult.fromMap);
 }
 
 /// Gets a network manager security user configuration rule collection.
@@ -3775,11 +4062,13 @@ pulumi.Output<GetUserRuleCollectionResult> getUserRuleCollectionOutput(
   GetUserRuleCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getUserRuleCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserRuleCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getUserRuleCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserRuleCollectionResult.fromMap);
 }
 
 /// Instance of Verifier Workspace.
@@ -3806,11 +4095,13 @@ pulumi.Output<GetVerifierWorkspaceResult> getVerifierWorkspaceOutput(
   GetVerifierWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVerifierWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVerifierWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVerifierWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVerifierWorkspaceResult.fromMap);
 }
 
 /// Gets the specified Virtual Appliance Site.
@@ -3837,11 +4128,13 @@ pulumi.Output<GetVirtualApplianceSiteResult> getVirtualApplianceSiteOutput(
   GetVirtualApplianceSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualApplianceSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualApplianceSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualApplianceSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualApplianceSiteResult.fromMap);
 }
 
 /// Retrieves the details of a VirtualHub.
@@ -3868,11 +4161,13 @@ pulumi.Output<GetVirtualHubResult> getVirtualHubOutput(
   GetVirtualHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubResult.fromMap);
 }
 
 /// Retrieves the details of a Virtual Hub Bgp Connection.
@@ -3895,15 +4190,18 @@ Future<GetVirtualHubBgpConnectionResult> getVirtualHubBgpConnection(
   return GetVirtualHubBgpConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualHubBgpConnectionResult> getVirtualHubBgpConnectionOutput(
+pulumi.Output<GetVirtualHubBgpConnectionResult>
+getVirtualHubBgpConnectionOutput(
   GetVirtualHubBgpConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualHubBgpConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubBgpConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualHubBgpConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubBgpConnectionResult.fromMap);
 }
 
 /// Retrieves the details of a Virtual Hub Ip configuration.
@@ -3926,15 +4224,18 @@ Future<GetVirtualHubIpConfigurationResult> getVirtualHubIpConfiguration(
   return GetVirtualHubIpConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualHubIpConfigurationResult> getVirtualHubIpConfigurationOutput(
+pulumi.Output<GetVirtualHubIpConfigurationResult>
+getVirtualHubIpConfigurationOutput(
   GetVirtualHubIpConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualHubIpConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubIpConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualHubIpConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubIpConfigurationResult.fromMap);
 }
 
 /// Retrieves the details of a VirtualHubRouteTableV2.
@@ -3961,11 +4262,13 @@ pulumi.Output<GetVirtualHubRouteTableV2Result> getVirtualHubRouteTableV2Output(
   GetVirtualHubRouteTableV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualHubRouteTableV2',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubRouteTableV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualHubRouteTableV2',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubRouteTableV2Result.fromMap);
 }
 
 /// Gets the specified virtual network by resource group.
@@ -3992,11 +4295,13 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }
 
 /// Gets information about the specified virtual network appliance.
@@ -4019,15 +4324,18 @@ Future<GetVirtualNetworkApplianceResult> getVirtualNetworkAppliance(
   return GetVirtualNetworkApplianceResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkApplianceResult> getVirtualNetworkApplianceOutput(
+pulumi.Output<GetVirtualNetworkApplianceResult>
+getVirtualNetworkApplianceOutput(
   GetVirtualNetworkApplianceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkAppliance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkApplianceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkAppliance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkApplianceResult.fromMap);
 }
 
 /// Gets the specified virtual network gateway by resource group.
@@ -4054,11 +4362,13 @@ pulumi.Output<GetVirtualNetworkGatewayResult> getVirtualNetworkGatewayOutput(
   GetVirtualNetworkGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayResult.fromMap);
 }
 
 /// This operation retrieves a list of routes the virtual network gateway is advertising to the specified peer.
@@ -4068,7 +4378,8 @@ pulumi.Output<GetVirtualNetworkGatewayResult> getVirtualNetworkGatewayOutput(
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_advertised_routes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayAdvertisedRoutesResult> getVirtualNetworkGatewayAdvertisedRoutes(
+Future<GetVirtualNetworkGatewayAdvertisedRoutesResult>
+getVirtualNetworkGatewayAdvertisedRoutes(
   GetVirtualNetworkGatewayAdvertisedRoutesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4081,15 +4392,18 @@ Future<GetVirtualNetworkGatewayAdvertisedRoutesResult> getVirtualNetworkGatewayA
   return GetVirtualNetworkGatewayAdvertisedRoutesResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayAdvertisedRoutesResult> getVirtualNetworkGatewayAdvertisedRoutesOutput(
+pulumi.Output<GetVirtualNetworkGatewayAdvertisedRoutesResult>
+getVirtualNetworkGatewayAdvertisedRoutesOutput(
   GetVirtualNetworkGatewayAdvertisedRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayAdvertisedRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayAdvertisedRoutesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayAdvertisedRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayAdvertisedRoutesResult.fromMap);
 }
 
 /// The GetBgpPeerStatus operation retrieves the status of all BGP peers.
@@ -4099,7 +4413,8 @@ pulumi.Output<GetVirtualNetworkGatewayAdvertisedRoutesResult> getVirtualNetworkG
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_bgp_peer_status_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayBgpPeerStatusResult> getVirtualNetworkGatewayBgpPeerStatus(
+Future<GetVirtualNetworkGatewayBgpPeerStatusResult>
+getVirtualNetworkGatewayBgpPeerStatus(
   GetVirtualNetworkGatewayBgpPeerStatusArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4112,15 +4427,18 @@ Future<GetVirtualNetworkGatewayBgpPeerStatusResult> getVirtualNetworkGatewayBgpP
   return GetVirtualNetworkGatewayBgpPeerStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayBgpPeerStatusResult> getVirtualNetworkGatewayBgpPeerStatusOutput(
+pulumi.Output<GetVirtualNetworkGatewayBgpPeerStatusResult>
+getVirtualNetworkGatewayBgpPeerStatusOutput(
   GetVirtualNetworkGatewayBgpPeerStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayBgpPeerStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayBgpPeerStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayBgpPeerStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayBgpPeerStatusResult.fromMap);
 }
 
 /// Gets the specified virtual network gateway connection by resource group.
@@ -4130,7 +4448,8 @@ pulumi.Output<GetVirtualNetworkGatewayBgpPeerStatusResult> getVirtualNetworkGate
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayConnectionResult> getVirtualNetworkGatewayConnection(
+Future<GetVirtualNetworkGatewayConnectionResult>
+getVirtualNetworkGatewayConnection(
   GetVirtualNetworkGatewayConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4143,15 +4462,18 @@ Future<GetVirtualNetworkGatewayConnectionResult> getVirtualNetworkGatewayConnect
   return GetVirtualNetworkGatewayConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayConnectionResult> getVirtualNetworkGatewayConnectionOutput(
+pulumi.Output<GetVirtualNetworkGatewayConnectionResult>
+getVirtualNetworkGatewayConnectionOutput(
   GetVirtualNetworkGatewayConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayConnectionResult.fromMap);
 }
 
 /// Lists IKE Security Associations for the virtual network gateway connection in the specified resource group.
@@ -4161,7 +4483,8 @@ pulumi.Output<GetVirtualNetworkGatewayConnectionResult> getVirtualNetworkGateway
 /// Other available API versions: 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_connection_ike_sas_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayConnectionIkeSasResult> getVirtualNetworkGatewayConnectionIkeSas(
+Future<GetVirtualNetworkGatewayConnectionIkeSasResult>
+getVirtualNetworkGatewayConnectionIkeSas(
   GetVirtualNetworkGatewayConnectionIkeSasArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4174,15 +4497,18 @@ Future<GetVirtualNetworkGatewayConnectionIkeSasResult> getVirtualNetworkGatewayC
   return GetVirtualNetworkGatewayConnectionIkeSasResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayConnectionIkeSasResult> getVirtualNetworkGatewayConnectionIkeSasOutput(
+pulumi.Output<GetVirtualNetworkGatewayConnectionIkeSasResult>
+getVirtualNetworkGatewayConnectionIkeSasOutput(
   GetVirtualNetworkGatewayConnectionIkeSasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayConnectionIkeSas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayConnectionIkeSasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayConnectionIkeSas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayConnectionIkeSasResult.fromMap);
 }
 
 /// This operation retrieves a list of routes the virtual network gateway has learned, including routes learned from BGP peers.
@@ -4192,7 +4518,8 @@ pulumi.Output<GetVirtualNetworkGatewayConnectionIkeSasResult> getVirtualNetworkG
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_learned_routes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayLearnedRoutesResult> getVirtualNetworkGatewayLearnedRoutes(
+Future<GetVirtualNetworkGatewayLearnedRoutesResult>
+getVirtualNetworkGatewayLearnedRoutes(
   GetVirtualNetworkGatewayLearnedRoutesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4205,15 +4532,18 @@ Future<GetVirtualNetworkGatewayLearnedRoutesResult> getVirtualNetworkGatewayLear
   return GetVirtualNetworkGatewayLearnedRoutesResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayLearnedRoutesResult> getVirtualNetworkGatewayLearnedRoutesOutput(
+pulumi.Output<GetVirtualNetworkGatewayLearnedRoutesResult>
+getVirtualNetworkGatewayLearnedRoutesOutput(
   GetVirtualNetworkGatewayLearnedRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayLearnedRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayLearnedRoutesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayLearnedRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayLearnedRoutesResult.fromMap);
 }
 
 /// Retrieves the details of a nat rule.
@@ -4236,15 +4566,18 @@ Future<GetVirtualNetworkGatewayNatRuleResult> getVirtualNetworkGatewayNatRule(
   return GetVirtualNetworkGatewayNatRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayNatRuleResult> getVirtualNetworkGatewayNatRuleOutput(
+pulumi.Output<GetVirtualNetworkGatewayNatRuleResult>
+getVirtualNetworkGatewayNatRuleOutput(
   GetVirtualNetworkGatewayNatRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayNatRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayNatRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayNatRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayNatRuleResult.fromMap);
 }
 
 /// This operation retrieves the resiliency information for an Express Route Gateway, including the gateway's current resiliency score and recommendations to further improve the score
@@ -4254,7 +4587,8 @@ pulumi.Output<GetVirtualNetworkGatewayNatRuleResult> getVirtualNetworkGatewayNat
 /// Other available API versions: 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_resiliency_information_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayResiliencyInformationResult> getVirtualNetworkGatewayResiliencyInformation(
+Future<GetVirtualNetworkGatewayResiliencyInformationResult>
+getVirtualNetworkGatewayResiliencyInformation(
   GetVirtualNetworkGatewayResiliencyInformationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4267,15 +4601,18 @@ Future<GetVirtualNetworkGatewayResiliencyInformationResult> getVirtualNetworkGat
   return GetVirtualNetworkGatewayResiliencyInformationResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayResiliencyInformationResult> getVirtualNetworkGatewayResiliencyInformationOutput(
+pulumi.Output<GetVirtualNetworkGatewayResiliencyInformationResult>
+getVirtualNetworkGatewayResiliencyInformationOutput(
   GetVirtualNetworkGatewayResiliencyInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayResiliencyInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayResiliencyInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayResiliencyInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayResiliencyInformationResult.fromMap);
 }
 
 /// This operation retrieves the route set information for an Express Route Gateway based on their resiliency
@@ -4285,7 +4622,8 @@ pulumi.Output<GetVirtualNetworkGatewayResiliencyInformationResult> getVirtualNet
 /// Other available API versions: 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_routes_information_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayRoutesInformationResult> getVirtualNetworkGatewayRoutesInformation(
+Future<GetVirtualNetworkGatewayRoutesInformationResult>
+getVirtualNetworkGatewayRoutesInformation(
   GetVirtualNetworkGatewayRoutesInformationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4298,15 +4636,18 @@ Future<GetVirtualNetworkGatewayRoutesInformationResult> getVirtualNetworkGateway
   return GetVirtualNetworkGatewayRoutesInformationResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayRoutesInformationResult> getVirtualNetworkGatewayRoutesInformationOutput(
+pulumi.Output<GetVirtualNetworkGatewayRoutesInformationResult>
+getVirtualNetworkGatewayRoutesInformationOutput(
   GetVirtualNetworkGatewayRoutesInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayRoutesInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayRoutesInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayRoutesInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayRoutesInformationResult.fromMap);
 }
 
 /// Gets pre-generated VPN profile for P2S client of the virtual network gateway in the specified resource group. The profile needs to be generated first using generateVpnProfile.
@@ -4316,7 +4657,8 @@ pulumi.Output<GetVirtualNetworkGatewayRoutesInformationResult> getVirtualNetwork
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_vpn_profile_package_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayVpnProfilePackageUrlResult> getVirtualNetworkGatewayVpnProfilePackageUrl(
+Future<GetVirtualNetworkGatewayVpnProfilePackageUrlResult>
+getVirtualNetworkGatewayVpnProfilePackageUrl(
   GetVirtualNetworkGatewayVpnProfilePackageUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4329,15 +4671,18 @@ Future<GetVirtualNetworkGatewayVpnProfilePackageUrlResult> getVirtualNetworkGate
   return GetVirtualNetworkGatewayVpnProfilePackageUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayVpnProfilePackageUrlResult> getVirtualNetworkGatewayVpnProfilePackageUrlOutput(
+pulumi.Output<GetVirtualNetworkGatewayVpnProfilePackageUrlResult>
+getVirtualNetworkGatewayVpnProfilePackageUrlOutput(
   GetVirtualNetworkGatewayVpnProfilePackageUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayVpnProfilePackageUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayVpnProfilePackageUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayVpnProfilePackageUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayVpnProfilePackageUrlResult.fromMap);
 }
 
 /// Get VPN client connection health detail per P2S client connection of the virtual network gateway in the specified resource group.
@@ -4347,7 +4692,8 @@ pulumi.Output<GetVirtualNetworkGatewayVpnProfilePackageUrlResult> getVirtualNetw
 /// Other available API versions: 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_vpnclient_connection_health_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayVpnclientConnectionHealthResult> getVirtualNetworkGatewayVpnclientConnectionHealth(
+Future<GetVirtualNetworkGatewayVpnclientConnectionHealthResult>
+getVirtualNetworkGatewayVpnclientConnectionHealth(
   GetVirtualNetworkGatewayVpnclientConnectionHealthArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4357,18 +4703,23 @@ Future<GetVirtualNetworkGatewayVpnclientConnectionHealthResult> getVirtualNetwor
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetVirtualNetworkGatewayVpnclientConnectionHealthResult.fromMap(result);
+  return GetVirtualNetworkGatewayVpnclientConnectionHealthResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetVirtualNetworkGatewayVpnclientConnectionHealthResult> getVirtualNetworkGatewayVpnclientConnectionHealthOutput(
+pulumi.Output<GetVirtualNetworkGatewayVpnclientConnectionHealthResult>
+getVirtualNetworkGatewayVpnclientConnectionHealthOutput(
   GetVirtualNetworkGatewayVpnclientConnectionHealthArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayVpnclientConnectionHealth',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayVpnclientConnectionHealthResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayVpnclientConnectionHealth',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayVpnclientConnectionHealthResult.fromMap);
 }
 
 /// The Get VpnclientIpsecParameters operation retrieves information about the vpnclient ipsec policy for P2S client of virtual network gateway in the specified resource group through Network resource provider.
@@ -4378,7 +4729,8 @@ pulumi.Output<GetVirtualNetworkGatewayVpnclientConnectionHealthResult> getVirtua
 /// Other available API versions: 2018-06-01, 2018-07-01, 2018-08-01, 2018-10-01, 2018-11-01, 2018-12-01, 2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-11-01, 2019-12-01, 2020-03-01, 2020-04-01, 2020-05-01, 2020-06-01, 2020-07-01, 2020-08-01, 2020-11-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_virtual_network_gateway_vpnclient_ipsec_parameters_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualNetworkGatewayVpnclientIpsecParametersResult> getVirtualNetworkGatewayVpnclientIpsecParameters(
+Future<GetVirtualNetworkGatewayVpnclientIpsecParametersResult>
+getVirtualNetworkGatewayVpnclientIpsecParameters(
   GetVirtualNetworkGatewayVpnclientIpsecParametersArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4391,15 +4743,18 @@ Future<GetVirtualNetworkGatewayVpnclientIpsecParametersResult> getVirtualNetwork
   return GetVirtualNetworkGatewayVpnclientIpsecParametersResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualNetworkGatewayVpnclientIpsecParametersResult> getVirtualNetworkGatewayVpnclientIpsecParametersOutput(
+pulumi.Output<GetVirtualNetworkGatewayVpnclientIpsecParametersResult>
+getVirtualNetworkGatewayVpnclientIpsecParametersOutput(
   GetVirtualNetworkGatewayVpnclientIpsecParametersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkGatewayVpnclientIpsecParameters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayVpnclientIpsecParametersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkGatewayVpnclientIpsecParameters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayVpnclientIpsecParametersResult.fromMap);
 }
 
 /// Gets the specified virtual network peering.
@@ -4426,11 +4781,13 @@ pulumi.Output<GetVirtualNetworkPeeringResult> getVirtualNetworkPeeringOutput(
   GetVirtualNetworkPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkPeeringResult.fromMap);
 }
 
 /// Gets information about the specified virtual network tap.
@@ -4457,11 +4814,13 @@ pulumi.Output<GetVirtualNetworkTapResult> getVirtualNetworkTapOutput(
   GetVirtualNetworkTapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualNetworkTap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkTapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualNetworkTap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkTapResult.fromMap);
 }
 
 /// Gets the specified Virtual Router.
@@ -4488,11 +4847,13 @@ pulumi.Output<GetVirtualRouterResult> getVirtualRouterOutput(
   GetVirtualRouterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualRouter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualRouterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualRouter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualRouterResult.fromMap);
 }
 
 /// Gets the specified Virtual Router Peering.
@@ -4519,11 +4880,13 @@ pulumi.Output<GetVirtualRouterPeeringResult> getVirtualRouterPeeringOutput(
   GetVirtualRouterPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualRouterPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualRouterPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualRouterPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualRouterPeeringResult.fromMap);
 }
 
 /// Retrieves the details of a VirtualWAN.
@@ -4550,11 +4913,13 @@ pulumi.Output<GetVirtualWanResult> getVirtualWanOutput(
   GetVirtualWanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVirtualWan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualWanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVirtualWan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualWanResult.fromMap);
 }
 
 /// Retrieves the details of a vpn connection.
@@ -4581,11 +4946,13 @@ pulumi.Output<GetVpnConnectionResult> getVpnConnectionOutput(
   GetVpnConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVpnConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVpnConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnConnectionResult.fromMap);
 }
 
 /// Retrieves the details of a virtual wan vpn gateway.
@@ -4612,11 +4979,13 @@ pulumi.Output<GetVpnGatewayResult> getVpnGatewayOutput(
   GetVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayResult.fromMap);
 }
 
 /// Lists IKE Security Associations for Vpn Site Link Connection in the specified resource group.
@@ -4639,15 +5008,18 @@ Future<GetVpnLinkConnectionIkeSasResult> getVpnLinkConnectionIkeSas(
   return GetVpnLinkConnectionIkeSasResult.fromMap(result);
 }
 
-pulumi.Output<GetVpnLinkConnectionIkeSasResult> getVpnLinkConnectionIkeSasOutput(
+pulumi.Output<GetVpnLinkConnectionIkeSasResult>
+getVpnLinkConnectionIkeSasOutput(
   GetVpnLinkConnectionIkeSasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVpnLinkConnectionIkeSas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnLinkConnectionIkeSasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVpnLinkConnectionIkeSas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnLinkConnectionIkeSasResult.fromMap);
 }
 
 /// Retrieves the details of a VpnServerConfiguration.
@@ -4674,11 +5046,13 @@ pulumi.Output<GetVpnServerConfigurationResult> getVpnServerConfigurationOutput(
   GetVpnServerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVpnServerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnServerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVpnServerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnServerConfigurationResult.fromMap);
 }
 
 /// Retrieves the details of a VPN site.
@@ -4705,11 +5079,13 @@ pulumi.Output<GetVpnSiteResult> getVpnSiteOutput(
   GetVpnSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getVpnSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getVpnSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnSiteResult.fromMap);
 }
 
 /// Retrieve protection policy with specified name within a resource group.
@@ -4732,15 +5108,18 @@ Future<GetWebApplicationFirewallPolicyResult> getWebApplicationFirewallPolicy(
   return GetWebApplicationFirewallPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebApplicationFirewallPolicyResult> getWebApplicationFirewallPolicyOutput(
+pulumi.Output<GetWebApplicationFirewallPolicyResult>
+getWebApplicationFirewallPolicyOutput(
   GetWebApplicationFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:getWebApplicationFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebApplicationFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:getWebApplicationFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebApplicationFirewallPolicyResult.fromMap);
 }
 
 /// Lists active connectivity configurations in a network manager.
@@ -4748,7 +5127,8 @@ pulumi.Output<GetWebApplicationFirewallPolicyResult> getWebApplicationFirewallPo
 /// Uses Azure REST API version 2021-02-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_active_connectivity_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListActiveConnectivityConfigurationResult> listActiveConnectivityConfiguration(
+Future<ListActiveConnectivityConfigurationResult>
+listActiveConnectivityConfiguration(
   ListActiveConnectivityConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4761,15 +5141,18 @@ Future<ListActiveConnectivityConfigurationResult> listActiveConnectivityConfigur
   return ListActiveConnectivityConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveConnectivityConfigurationResult> listActiveConnectivityConfigurationOutput(
+pulumi.Output<ListActiveConnectivityConfigurationResult>
+listActiveConnectivityConfigurationOutput(
   ListActiveConnectivityConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveConnectivityConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveConnectivityConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveConnectivityConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveConnectivityConfigurationResult.fromMap);
 }
 
 /// Lists active connectivity configurations in a network manager.
@@ -4779,7 +5162,8 @@ pulumi.Output<ListActiveConnectivityConfigurationResult> listActiveConnectivityC
 /// Other available API versions: 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_active_connectivity_configurations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListActiveConnectivityConfigurationsResult> listActiveConnectivityConfigurations(
+Future<ListActiveConnectivityConfigurationsResult>
+listActiveConnectivityConfigurations(
   ListActiveConnectivityConfigurationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4792,15 +5176,18 @@ Future<ListActiveConnectivityConfigurationsResult> listActiveConnectivityConfigu
   return ListActiveConnectivityConfigurationsResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveConnectivityConfigurationsResult> listActiveConnectivityConfigurationsOutput(
+pulumi.Output<ListActiveConnectivityConfigurationsResult>
+listActiveConnectivityConfigurationsOutput(
   ListActiveConnectivityConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveConnectivityConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveConnectivityConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveConnectivityConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveConnectivityConfigurationsResult.fromMap);
 }
 
 /// Lists active security admin rules in a network manager.
@@ -4821,15 +5208,18 @@ Future<ListActiveSecurityAdminRuleResult> listActiveSecurityAdminRule(
   return ListActiveSecurityAdminRuleResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveSecurityAdminRuleResult> listActiveSecurityAdminRuleOutput(
+pulumi.Output<ListActiveSecurityAdminRuleResult>
+listActiveSecurityAdminRuleOutput(
   ListActiveSecurityAdminRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveSecurityAdminRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveSecurityAdminRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveSecurityAdminRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveSecurityAdminRuleResult.fromMap);
 }
 
 /// Lists active security admin rules in a network manager.
@@ -4852,15 +5242,18 @@ Future<ListActiveSecurityAdminRulesResult> listActiveSecurityAdminRules(
   return ListActiveSecurityAdminRulesResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveSecurityAdminRulesResult> listActiveSecurityAdminRulesOutput(
+pulumi.Output<ListActiveSecurityAdminRulesResult>
+listActiveSecurityAdminRulesOutput(
   ListActiveSecurityAdminRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveSecurityAdminRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveSecurityAdminRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveSecurityAdminRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveSecurityAdminRulesResult.fromMap);
 }
 
 /// Lists Active Security User Rules in a network manager.
@@ -4881,15 +5274,18 @@ Future<ListActiveSecurityUserRuleResult> listActiveSecurityUserRule(
   return ListActiveSecurityUserRuleResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveSecurityUserRuleResult> listActiveSecurityUserRuleOutput(
+pulumi.Output<ListActiveSecurityUserRuleResult>
+listActiveSecurityUserRuleOutput(
   ListActiveSecurityUserRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveSecurityUserRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveSecurityUserRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveSecurityUserRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveSecurityUserRuleResult.fromMap);
 }
 
 /// Lists Active Security User Rules in a network manager.
@@ -4912,15 +5308,18 @@ Future<ListActiveSecurityUserRulesResult> listActiveSecurityUserRules(
   return ListActiveSecurityUserRulesResult.fromMap(result);
 }
 
-pulumi.Output<ListActiveSecurityUserRulesResult> listActiveSecurityUserRulesOutput(
+pulumi.Output<ListActiveSecurityUserRulesResult>
+listActiveSecurityUserRulesOutput(
   ListActiveSecurityUserRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listActiveSecurityUserRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListActiveSecurityUserRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listActiveSecurityUserRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListActiveSecurityUserRulesResult.fromMap);
 }
 
 /// List all effective connectivity configurations applied on a virtual network.
@@ -4928,7 +5327,8 @@ pulumi.Output<ListActiveSecurityUserRulesResult> listActiveSecurityUserRulesOutp
 /// Uses Azure REST API version 2021-02-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_effective_connectivity_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListEffectiveConnectivityConfigurationResult> listEffectiveConnectivityConfiguration(
+Future<ListEffectiveConnectivityConfigurationResult>
+listEffectiveConnectivityConfiguration(
   ListEffectiveConnectivityConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4941,15 +5341,18 @@ Future<ListEffectiveConnectivityConfigurationResult> listEffectiveConnectivityCo
   return ListEffectiveConnectivityConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<ListEffectiveConnectivityConfigurationResult> listEffectiveConnectivityConfigurationOutput(
+pulumi.Output<ListEffectiveConnectivityConfigurationResult>
+listEffectiveConnectivityConfigurationOutput(
   ListEffectiveConnectivityConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listEffectiveConnectivityConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEffectiveConnectivityConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listEffectiveConnectivityConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEffectiveConnectivityConfigurationResult.fromMap);
 }
 
 /// Lists all effective virtual networks by specified network group.
@@ -4957,7 +5360,8 @@ pulumi.Output<ListEffectiveConnectivityConfigurationResult> listEffectiveConnect
 /// Uses Azure REST API version 2021-02-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_effective_virtual_network_by_network_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListEffectiveVirtualNetworkByNetworkGroupResult> listEffectiveVirtualNetworkByNetworkGroup(
+Future<ListEffectiveVirtualNetworkByNetworkGroupResult>
+listEffectiveVirtualNetworkByNetworkGroup(
   ListEffectiveVirtualNetworkByNetworkGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4970,15 +5374,18 @@ Future<ListEffectiveVirtualNetworkByNetworkGroupResult> listEffectiveVirtualNetw
   return ListEffectiveVirtualNetworkByNetworkGroupResult.fromMap(result);
 }
 
-pulumi.Output<ListEffectiveVirtualNetworkByNetworkGroupResult> listEffectiveVirtualNetworkByNetworkGroupOutput(
+pulumi.Output<ListEffectiveVirtualNetworkByNetworkGroupResult>
+listEffectiveVirtualNetworkByNetworkGroupOutput(
   ListEffectiveVirtualNetworkByNetworkGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listEffectiveVirtualNetworkByNetworkGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEffectiveVirtualNetworkByNetworkGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listEffectiveVirtualNetworkByNetworkGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEffectiveVirtualNetworkByNetworkGroupResult.fromMap);
 }
 
 /// List effective virtual networks in a network manager.
@@ -4988,7 +5395,8 @@ pulumi.Output<ListEffectiveVirtualNetworkByNetworkGroupResult> listEffectiveVirt
 /// Other available API versions: 2021-02-01-preview, 2022-02-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_effective_virtual_network_by_network_manager_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListEffectiveVirtualNetworkByNetworkManagerResult> listEffectiveVirtualNetworkByNetworkManager(
+Future<ListEffectiveVirtualNetworkByNetworkManagerResult>
+listEffectiveVirtualNetworkByNetworkManager(
   ListEffectiveVirtualNetworkByNetworkManagerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5001,15 +5409,18 @@ Future<ListEffectiveVirtualNetworkByNetworkManagerResult> listEffectiveVirtualNe
   return ListEffectiveVirtualNetworkByNetworkManagerResult.fromMap(result);
 }
 
-pulumi.Output<ListEffectiveVirtualNetworkByNetworkManagerResult> listEffectiveVirtualNetworkByNetworkManagerOutput(
+pulumi.Output<ListEffectiveVirtualNetworkByNetworkManagerResult>
+listEffectiveVirtualNetworkByNetworkManagerOutput(
   ListEffectiveVirtualNetworkByNetworkManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listEffectiveVirtualNetworkByNetworkManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEffectiveVirtualNetworkByNetworkManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listEffectiveVirtualNetworkByNetworkManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEffectiveVirtualNetworkByNetworkManagerResult.fromMap);
 }
 
 /// Retrieves the current status of IDPS signatures for the relevant policy. Maximal amount of returned signatures is 1000.
@@ -5032,15 +5443,18 @@ Future<ListFirewallPolicyIdpsSignatureResult> listFirewallPolicyIdpsSignature(
   return ListFirewallPolicyIdpsSignatureResult.fromMap(result);
 }
 
-pulumi.Output<ListFirewallPolicyIdpsSignatureResult> listFirewallPolicyIdpsSignatureOutput(
+pulumi.Output<ListFirewallPolicyIdpsSignatureResult>
+listFirewallPolicyIdpsSignatureOutput(
   ListFirewallPolicyIdpsSignatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listFirewallPolicyIdpsSignature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListFirewallPolicyIdpsSignatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listFirewallPolicyIdpsSignature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListFirewallPolicyIdpsSignatureResult.fromMap);
 }
 
 /// Retrieves the current filter values for the signatures overrides
@@ -5050,7 +5464,8 @@ pulumi.Output<ListFirewallPolicyIdpsSignatureResult> listFirewallPolicyIdpsSigna
 /// Other available API versions: 2021-05-01, 2021-08-01, 2022-01-01, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_firewall_policy_idps_signatures_filter_value_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListFirewallPolicyIdpsSignaturesFilterValueResult> listFirewallPolicyIdpsSignaturesFilterValue(
+Future<ListFirewallPolicyIdpsSignaturesFilterValueResult>
+listFirewallPolicyIdpsSignaturesFilterValue(
   ListFirewallPolicyIdpsSignaturesFilterValueArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5063,15 +5478,18 @@ Future<ListFirewallPolicyIdpsSignaturesFilterValueResult> listFirewallPolicyIdps
   return ListFirewallPolicyIdpsSignaturesFilterValueResult.fromMap(result);
 }
 
-pulumi.Output<ListFirewallPolicyIdpsSignaturesFilterValueResult> listFirewallPolicyIdpsSignaturesFilterValueOutput(
+pulumi.Output<ListFirewallPolicyIdpsSignaturesFilterValueResult>
+listFirewallPolicyIdpsSignaturesFilterValueOutput(
   ListFirewallPolicyIdpsSignaturesFilterValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listFirewallPolicyIdpsSignaturesFilterValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListFirewallPolicyIdpsSignaturesFilterValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listFirewallPolicyIdpsSignaturesFilterValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListFirewallPolicyIdpsSignaturesFilterValueResult.fromMap);
 }
 
 /// List of PoolAssociation
@@ -5094,15 +5512,18 @@ Future<ListIpamPoolAssociatedResourcesResult> listIpamPoolAssociatedResources(
   return ListIpamPoolAssociatedResourcesResult.fromMap(result);
 }
 
-pulumi.Output<ListIpamPoolAssociatedResourcesResult> listIpamPoolAssociatedResourcesOutput(
+pulumi.Output<ListIpamPoolAssociatedResourcesResult>
+listIpamPoolAssociatedResourcesOutput(
   ListIpamPoolAssociatedResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listIpamPoolAssociatedResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIpamPoolAssociatedResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listIpamPoolAssociatedResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIpamPoolAssociatedResourcesResult.fromMap);
 }
 
 /// Lists all effective virtual networks by specified network group.
@@ -5112,7 +5533,8 @@ pulumi.Output<ListIpamPoolAssociatedResourcesResult> listIpamPoolAssociatedResou
 /// Other available API versions: 2022-02-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_list_effective_virtual_network_by_network_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListListEffectiveVirtualNetworkByNetworkGroupResult> listListEffectiveVirtualNetworkByNetworkGroup(
+Future<ListListEffectiveVirtualNetworkByNetworkGroupResult>
+listListEffectiveVirtualNetworkByNetworkGroup(
   ListListEffectiveVirtualNetworkByNetworkGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5125,15 +5547,18 @@ Future<ListListEffectiveVirtualNetworkByNetworkGroupResult> listListEffectiveVir
   return ListListEffectiveVirtualNetworkByNetworkGroupResult.fromMap(result);
 }
 
-pulumi.Output<ListListEffectiveVirtualNetworkByNetworkGroupResult> listListEffectiveVirtualNetworkByNetworkGroupOutput(
+pulumi.Output<ListListEffectiveVirtualNetworkByNetworkGroupResult>
+listListEffectiveVirtualNetworkByNetworkGroupOutput(
   ListListEffectiveVirtualNetworkByNetworkGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listListEffectiveVirtualNetworkByNetworkGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListEffectiveVirtualNetworkByNetworkGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listListEffectiveVirtualNetworkByNetworkGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListEffectiveVirtualNetworkByNetworkGroupResult.fromMap);
 }
 
 /// Post to List of Network Manager Deployment Status.
@@ -5143,7 +5568,8 @@ pulumi.Output<ListListEffectiveVirtualNetworkByNetworkGroupResult> listListEffec
 /// Other available API versions: 2021-02-01-preview, 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-01-01-preview, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_network_manager_deployment_status_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNetworkManagerDeploymentStatusResult> listNetworkManagerDeploymentStatus(
+Future<ListNetworkManagerDeploymentStatusResult>
+listNetworkManagerDeploymentStatus(
   ListNetworkManagerDeploymentStatusArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5156,15 +5582,18 @@ Future<ListNetworkManagerDeploymentStatusResult> listNetworkManagerDeploymentSta
   return ListNetworkManagerDeploymentStatusResult.fromMap(result);
 }
 
-pulumi.Output<ListNetworkManagerDeploymentStatusResult> listNetworkManagerDeploymentStatusOutput(
+pulumi.Output<ListNetworkManagerDeploymentStatusResult>
+listNetworkManagerDeploymentStatusOutput(
   ListNetworkManagerDeploymentStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listNetworkManagerDeploymentStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNetworkManagerDeploymentStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listNetworkManagerDeploymentStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNetworkManagerDeploymentStatusResult.fromMap);
 }
 
 /// List all effective connectivity configurations applied on a virtual network.
@@ -5174,7 +5603,8 @@ pulumi.Output<ListNetworkManagerDeploymentStatusResult> listNetworkManagerDeploy
 /// Other available API versions: 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_network_manager_effective_connectivity_configurations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNetworkManagerEffectiveConnectivityConfigurationsResult> listNetworkManagerEffectiveConnectivityConfigurations(
+Future<ListNetworkManagerEffectiveConnectivityConfigurationsResult>
+listNetworkManagerEffectiveConnectivityConfigurations(
   ListNetworkManagerEffectiveConnectivityConfigurationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5184,18 +5614,25 @@ Future<ListNetworkManagerEffectiveConnectivityConfigurationsResult> listNetworkM
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListNetworkManagerEffectiveConnectivityConfigurationsResult.fromMap(result);
+  return ListNetworkManagerEffectiveConnectivityConfigurationsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListNetworkManagerEffectiveConnectivityConfigurationsResult> listNetworkManagerEffectiveConnectivityConfigurationsOutput(
+pulumi.Output<ListNetworkManagerEffectiveConnectivityConfigurationsResult>
+listNetworkManagerEffectiveConnectivityConfigurationsOutput(
   ListNetworkManagerEffectiveConnectivityConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listNetworkManagerEffectiveConnectivityConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNetworkManagerEffectiveConnectivityConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listNetworkManagerEffectiveConnectivityConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        ListNetworkManagerEffectiveConnectivityConfigurationsResult.fromMap,
+      );
 }
 
 /// List all effective security admin rules applied on a virtual network.
@@ -5203,7 +5640,8 @@ pulumi.Output<ListNetworkManagerEffectiveConnectivityConfigurationsResult> listN
 /// Uses Azure REST API version 2021-02-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_network_manager_effective_security_admin_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNetworkManagerEffectiveSecurityAdminRuleResult> listNetworkManagerEffectiveSecurityAdminRule(
+Future<ListNetworkManagerEffectiveSecurityAdminRuleResult>
+listNetworkManagerEffectiveSecurityAdminRule(
   ListNetworkManagerEffectiveSecurityAdminRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5216,15 +5654,18 @@ Future<ListNetworkManagerEffectiveSecurityAdminRuleResult> listNetworkManagerEff
   return ListNetworkManagerEffectiveSecurityAdminRuleResult.fromMap(result);
 }
 
-pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRuleResult> listNetworkManagerEffectiveSecurityAdminRuleOutput(
+pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRuleResult>
+listNetworkManagerEffectiveSecurityAdminRuleOutput(
   ListNetworkManagerEffectiveSecurityAdminRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listNetworkManagerEffectiveSecurityAdminRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNetworkManagerEffectiveSecurityAdminRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listNetworkManagerEffectiveSecurityAdminRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNetworkManagerEffectiveSecurityAdminRuleResult.fromMap);
 }
 
 /// List all effective security admin rules applied on a virtual network.
@@ -5234,7 +5675,8 @@ pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRuleResult> listNetworkMan
 /// Other available API versions: 2022-01-01, 2022-02-01-preview, 2022-04-01-preview, 2022-05-01, 2022-07-01, 2022-09-01, 2022-11-01, 2023-02-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-09-01, 2023-11-01, 2024-01-01, 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_network_manager_effective_security_admin_rules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNetworkManagerEffectiveSecurityAdminRulesResult> listNetworkManagerEffectiveSecurityAdminRules(
+Future<ListNetworkManagerEffectiveSecurityAdminRulesResult>
+listNetworkManagerEffectiveSecurityAdminRules(
   ListNetworkManagerEffectiveSecurityAdminRulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5247,15 +5689,18 @@ Future<ListNetworkManagerEffectiveSecurityAdminRulesResult> listNetworkManagerEf
   return ListNetworkManagerEffectiveSecurityAdminRulesResult.fromMap(result);
 }
 
-pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRulesResult> listNetworkManagerEffectiveSecurityAdminRulesOutput(
+pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRulesResult>
+listNetworkManagerEffectiveSecurityAdminRulesOutput(
   ListNetworkManagerEffectiveSecurityAdminRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listNetworkManagerEffectiveSecurityAdminRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNetworkManagerEffectiveSecurityAdminRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listNetworkManagerEffectiveSecurityAdminRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNetworkManagerEffectiveSecurityAdminRulesResult.fromMap);
 }
 
 /// List all Radius servers with respective radius secrets from virtual network gateway VpnClientConfiguration.
@@ -5265,7 +5710,8 @@ pulumi.Output<ListNetworkManagerEffectiveSecurityAdminRulesResult> listNetworkMa
 /// Other available API versions: 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_virtual_network_gateway_radius_secrets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListVirtualNetworkGatewayRadiusSecretsResult> listVirtualNetworkGatewayRadiusSecrets(
+Future<ListVirtualNetworkGatewayRadiusSecretsResult>
+listVirtualNetworkGatewayRadiusSecrets(
   ListVirtualNetworkGatewayRadiusSecretsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5278,15 +5724,18 @@ Future<ListVirtualNetworkGatewayRadiusSecretsResult> listVirtualNetworkGatewayRa
   return ListVirtualNetworkGatewayRadiusSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListVirtualNetworkGatewayRadiusSecretsResult> listVirtualNetworkGatewayRadiusSecretsOutput(
+pulumi.Output<ListVirtualNetworkGatewayRadiusSecretsResult>
+listVirtualNetworkGatewayRadiusSecretsOutput(
   ListVirtualNetworkGatewayRadiusSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listVirtualNetworkGatewayRadiusSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVirtualNetworkGatewayRadiusSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listVirtualNetworkGatewayRadiusSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVirtualNetworkGatewayRadiusSecretsResult.fromMap);
 }
 
 /// Gets the value of the shared key of VpnLink connection specified.
@@ -5296,7 +5745,8 @@ pulumi.Output<ListVirtualNetworkGatewayRadiusSecretsResult> listVirtualNetworkGa
 /// Other available API versions: 2024-03-01, 2024-07-01, 2024-10-01, 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_vpn_link_connection_default_shared_key_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListVpnLinkConnectionDefaultSharedKeyResult> listVpnLinkConnectionDefaultSharedKey(
+Future<ListVpnLinkConnectionDefaultSharedKeyResult>
+listVpnLinkConnectionDefaultSharedKey(
   ListVpnLinkConnectionDefaultSharedKeyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5309,15 +5759,18 @@ Future<ListVpnLinkConnectionDefaultSharedKeyResult> listVpnLinkConnectionDefault
   return ListVpnLinkConnectionDefaultSharedKeyResult.fromMap(result);
 }
 
-pulumi.Output<ListVpnLinkConnectionDefaultSharedKeyResult> listVpnLinkConnectionDefaultSharedKeyOutput(
+pulumi.Output<ListVpnLinkConnectionDefaultSharedKeyResult>
+listVpnLinkConnectionDefaultSharedKeyOutput(
   ListVpnLinkConnectionDefaultSharedKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listVpnLinkConnectionDefaultSharedKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVpnLinkConnectionDefaultSharedKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listVpnLinkConnectionDefaultSharedKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVpnLinkConnectionDefaultSharedKeyResult.fromMap);
 }
 
 /// List all Radius servers with respective radius secrets from VpnServerConfiguration.
@@ -5327,7 +5780,8 @@ pulumi.Output<ListVpnLinkConnectionDefaultSharedKeyResult> listVpnLinkConnection
 /// Other available API versions: 2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native network [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_list_vpn_server_configuration_radius_secrets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListVpnServerConfigurationRadiusSecretsResult> listVpnServerConfigurationRadiusSecrets(
+Future<ListVpnServerConfigurationRadiusSecretsResult>
+listVpnServerConfigurationRadiusSecrets(
   ListVpnServerConfigurationRadiusSecretsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5340,13 +5794,16 @@ Future<ListVpnServerConfigurationRadiusSecretsResult> listVpnServerConfiguration
   return ListVpnServerConfigurationRadiusSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListVpnServerConfigurationRadiusSecretsResult> listVpnServerConfigurationRadiusSecretsOutput(
+pulumi.Output<ListVpnServerConfigurationRadiusSecretsResult>
+listVpnServerConfigurationRadiusSecretsOutput(
   ListVpnServerConfigurationRadiusSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:network:listVpnServerConfigurationRadiusSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVpnServerConfigurationRadiusSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:network:listVpnServerConfigurationRadiusSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVpnServerConfigurationRadiusSecretsResult.fromMap);
 }

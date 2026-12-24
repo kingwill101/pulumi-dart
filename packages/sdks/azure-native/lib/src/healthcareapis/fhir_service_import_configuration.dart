@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Import operation configuration information
-class FhirServiceImportConfiguration {
+class const FhirServiceImportConfiguration({
   /// If the import operation is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// If the FHIR service is in InitialImportMode.
-  final pulumi.Input<bool?>? initialImportMode;
+  final pulumi.Input<bool?>? initialImportMode,
+
   /// The name of the default integration storage account.
-  final pulumi.Input<String?>? integrationDataStore;
-
-  /// Creates a new [FhirServiceImportConfiguration].
-  /// [enabled] If the import operation is enabled.
-  /// [initialImportMode] If the FHIR service is in InitialImportMode.
-  /// [integrationDataStore] The name of the default integration storage account.
-  const FhirServiceImportConfiguration({
-    this.enabled,
-    this.initialImportMode,
-    this.integrationDataStore,
-  });
-
+  final pulumi.Input<String?>? integrationDataStore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,17 @@ class FhirServiceImportConfiguration {
     };
   }
 
-  factory FhirServiceImportConfiguration.fromMap(Map<String, dynamic> map) {
-    return FhirServiceImportConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      initialImportMode: (() { final guardedValue = map['initialImportMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      integrationDataStore: (() { final guardedValue = map['integrationDataStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      initialImportMode: pulumi.decodeOptionalInput(
+        map['initialImportMode'],
+        pulumi.decodeBool,
+      ),
+      integrationDataStore: pulumi.decodeOptionalInput(
+        map['integrationDataStore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

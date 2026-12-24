@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPrincipalPolicySimulationResultMatchedStatement {
+class const GetPrincipalPolicySimulationResultMatchedStatement({
   /// Identifier of one of the policies used as input to the simulation.
-  final pulumi.Input<String> sourcePolicyId;
+  required final pulumi.Input<String> sourcePolicyId,
+
   /// The type of the policy identified in source_policy_id.
-  final pulumi.Input<String> sourcePolicyType;
-
-  /// Creates a new [GetPrincipalPolicySimulationResultMatchedStatement].
-  /// [sourcePolicyId] Identifier of one of the policies used as input to the simulation.
-  /// [sourcePolicyType] The type of the policy identified in source_policy_id.
-  const GetPrincipalPolicySimulationResultMatchedStatement({
-    required this.sourcePolicyId,
-    required this.sourcePolicyType,
-  });
-
+  required final pulumi.Input<String> sourcePolicyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourcePolicyId': sourcePolicyId,
@@ -23,10 +16,16 @@ class GetPrincipalPolicySimulationResultMatchedStatement {
     };
   }
 
-  factory GetPrincipalPolicySimulationResultMatchedStatement.fromMap(Map<String, dynamic> map) {
-    return GetPrincipalPolicySimulationResultMatchedStatement(
-      sourcePolicyId: pulumi.Input.fromValue(map['sourcePolicyId'] as String),
-      sourcePolicyType: pulumi.Input.fromValue(map['sourcePolicyType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourcePolicyId: pulumi.decodeInput(
+        map['sourcePolicyId'],
+        pulumi.decodeString,
+      ),
+      sourcePolicyType: pulumi.decodeInput(
+        map['sourcePolicyType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

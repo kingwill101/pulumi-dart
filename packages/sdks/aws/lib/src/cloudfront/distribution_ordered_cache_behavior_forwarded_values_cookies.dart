@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionOrderedCacheBehaviorForwardedValuesCookies {
+class const DistributionOrderedCacheBehaviorForwardedValuesCookies({
   /// Whether you want CloudFront to forward cookies to the origin that is associated with this cache behavior. You can specify `all`, `none` or `whitelist`. If `whitelist`, you must include the subsequent `whitelistedNames`.
-  final pulumi.Input<String> forward;
+  required final pulumi.Input<String> forward,
+
   /// If you have specified `whitelist` to `forward`, the whitelisted cookies that you want CloudFront to forward to your origin.
-  final pulumi.Input<List<String>?>? whitelistedNames;
-
-  /// Creates a new [DistributionOrderedCacheBehaviorForwardedValuesCookies].
-  /// [forward] Whether you want CloudFront to forward cookies to the origin that is associated with this cache behavior. You can specify `all`, `none` or `whitelist`. If `whitelist`, you must include the subsequent `whitelistedNames`.
-  /// [whitelistedNames] If you have specified `whitelist` to `forward`, the whitelisted cookies that you want CloudFront to forward to your origin.
-  const DistributionOrderedCacheBehaviorForwardedValuesCookies({
-    required this.forward,
-    this.whitelistedNames,
-  });
-
+  final pulumi.Input<List<String>?>? whitelistedNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forward': forward,
@@ -23,10 +16,13 @@ class DistributionOrderedCacheBehaviorForwardedValuesCookies {
     };
   }
 
-  factory DistributionOrderedCacheBehaviorForwardedValuesCookies.fromMap(Map<String, dynamic> map) {
-    return DistributionOrderedCacheBehaviorForwardedValuesCookies(
-      forward: pulumi.Input.fromValue(map['forward'] as String),
-      whitelistedNames: (() { final guardedValue = map['whitelistedNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forward: pulumi.decodeInput(map['forward'], pulumi.decodeString),
+      whitelistedNames: pulumi.decodeOptionalInput(
+        map['whitelistedNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

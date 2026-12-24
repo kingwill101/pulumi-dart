@@ -1,46 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getAction.
-class GetActionResult {
+class const GetActionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// ETag of the action.
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}.
-  final String? logicAppResourceId;
+  final String? logicAppResourceId,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The name of the logic app's workflow.
-  final String? workflowId;
-
-  /// Creates a new [GetActionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] ETag of the action.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [logicAppResourceId] Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}.
-  /// [name] The name of the resource
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [workflowId] The name of the logic app's workflow.
-  const GetActionResult({
-    this.azureApiVersion,
-    this.etag,
-    this.id,
-    this.logicAppResourceId,
-    this.name,
-    this.systemData,
-    this.type,
-    this.workflowId,
-  });
-
+  final String? workflowId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -54,16 +43,25 @@ class GetActionResult {
     };
   }
 
-  factory GetActionResult.fromMap(Map<String, dynamic> map) {
-    return GetActionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      logicAppResourceId: (() { final guardedValue = map['logicAppResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workflowId: (() { final guardedValue = map['workflowId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      logicAppResourceId: pulumi.decodeOptional(
+        map['logicAppResourceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      workflowId: pulumi.decodeOptional(map['workflowId'], pulumi.decodeString),
     );
   }
 }

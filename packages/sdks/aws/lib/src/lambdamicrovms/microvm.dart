@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'microvm_args.dart';
 import 'microvm_idle_policy.dart';
 import 'microvm_logging.dart';
@@ -355,32 +356,45 @@ import 'microvm_timeouts.dart';
 class Microvm extends pulumi.CustomResource {
   /// List of egress network connector ARNs for outbound connectivity. Changing this value creates a new resource.
   late final pulumi.Output<List<String>> egressNetworkConnectors;
+
   /// HTTPS endpoint URL for communicating with the MicroVM.
   late final pulumi.Output<String> endpoint;
+
   /// ARN of the IAM role assumed by the MicroVM during execution. Changing this value creates a new resource.
   late final pulumi.Output<String?> executionRoleArn;
+
   /// Configuration controlling automatic suspend and resume behavior. See below. Changing this value creates a new resource.
   late final pulumi.Output<MicrovmIdlePolicy?> idlePolicy;
+
   /// ARN of the MicroVM image to run. Changing this value creates a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> imageArn;
+
   /// Version of the MicroVM image to run. Defaults to the latest active version. Changing this value creates a new resource.
   late final pulumi.Output<String> imageVersion;
+
   /// List of ingress network connector ARNs for inbound connectivity. Changing this value creates a new resource.
   late final pulumi.Output<List<String>> ingressNetworkConnectors;
+
   /// Logging configuration for the MicroVM. See below. Changing this value creates a new resource.
   late final pulumi.Output<MicrovmLogging?> logging;
+
   /// Maximum duration in seconds that the MicroVM can exist before the platform terminates it. Valid range: `1`–`28800` (8 hours). Changing this value creates a new resource.
   late final pulumi.Output<int> maximumDurationInSeconds;
+
   /// Unique identifier of the MicroVM.
   late final pulumi.Output<String> microvmId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// String payload (maximum 16 KB) delivered to the `/run` lifecycle hook when the MicroVM starts. Changing this value creates a new resource.
   late final pulumi.Output<String?> runHookPayload;
+
   /// Timestamp when the MicroVM first started, in RFC 3339 format.
   late final pulumi.Output<String> startedAt;
+
   /// Current lifecycle state of the MicroVM (e.g., `RUNNING`).
   late final pulumi.Output<String> state;
   late final pulumi.Output<MicrovmTimeouts?> timeouts;
@@ -394,26 +408,50 @@ class Microvm extends pulumi.CustomResource {
     MicrovmArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdamicrovms/microvm:Microvm',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambdamicrovms/microvm:Microvm',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
-    idlePolicy = registerOutput<MicrovmIdlePolicy?>('idlePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmIdlePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idlePolicy = registerOutput<MicrovmIdlePolicy?>(
+      'idlePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmIdlePolicy.fromMap),
+    );
     imageArn = registerOutput<String>('imageArn');
     imageVersion = registerOutput<String>('imageVersion');
-    ingressNetworkConnectors = registerOutput<List<String>>('ingressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logging = registerOutput<MicrovmLogging?>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressNetworkConnectors = registerOutput<List<String>>(
+      'ingressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logging = registerOutput<MicrovmLogging?>(
+      'logging',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmLogging.fromMap),
+    );
     maximumDurationInSeconds = registerOutput<int>('maximumDurationInSeconds');
     microvmId = registerOutput<String>('microvmId');
     region = registerOutput<String>('region');
     runHookPayload = registerOutput<String?>('runHookPayload');
     startedAt = registerOutput<String>('startedAt');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<MicrovmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MicrovmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Microvm] resource's state with the given [name] and [id].
@@ -435,26 +473,50 @@ class Microvm extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdamicrovms/microvm:Microvm',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambdamicrovms/microvm:Microvm',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
-    idlePolicy = registerOutput<MicrovmIdlePolicy?>('idlePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmIdlePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idlePolicy = registerOutput<MicrovmIdlePolicy?>(
+      'idlePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmIdlePolicy.fromMap),
+    );
     imageArn = registerOutput<String>('imageArn');
     imageVersion = registerOutput<String>('imageVersion');
-    ingressNetworkConnectors = registerOutput<List<String>>('ingressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logging = registerOutput<MicrovmLogging?>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressNetworkConnectors = registerOutput<List<String>>(
+      'ingressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logging = registerOutput<MicrovmLogging?>(
+      'logging',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmLogging.fromMap),
+    );
     maximumDurationInSeconds = registerOutput<int>('maximumDurationInSeconds');
     microvmId = registerOutput<String>('microvmId');
     region = registerOutput<String>('region');
     runHookPayload = registerOutput<String?>('runHookPayload');
     startedAt = registerOutput<String>('startedAt');
     this.state = registerOutput<String>('state');
-    timeouts = registerOutput<MicrovmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MicrovmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Microvm] resource.
@@ -466,20 +528,44 @@ class Microvm extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
-    idlePolicy = registerOutput<MicrovmIdlePolicy?>('idlePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmIdlePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idlePolicy = registerOutput<MicrovmIdlePolicy?>(
+      'idlePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmIdlePolicy.fromMap),
+    );
     imageArn = registerOutput<String>('imageArn');
     imageVersion = registerOutput<String>('imageVersion');
-    ingressNetworkConnectors = registerOutput<List<String>>('ingressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logging = registerOutput<MicrovmLogging?>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressNetworkConnectors = registerOutput<List<String>>(
+      'ingressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logging = registerOutput<MicrovmLogging?>(
+      'logging',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmLogging.fromMap),
+    );
     maximumDurationInSeconds = registerOutput<int>('maximumDurationInSeconds');
     microvmId = registerOutput<String>('microvmId');
     region = registerOutput<String>('region');
     runHookPayload = registerOutput<String?>('runHookPayload');
     startedAt = registerOutput<String>('startedAt');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<MicrovmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MicrovmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmTimeouts.fromMap),
+    );
   }
 }

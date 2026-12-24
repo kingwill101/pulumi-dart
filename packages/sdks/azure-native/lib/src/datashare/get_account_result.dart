@@ -1,63 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getAccount.
-class GetAccountResult {
+class const GetAccountResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Time at which the account was created.
-  final String? createdAt;
+  final String? createdAt,
+
   /// The resource id of the azure resource
-  final String? id;
+  final String? id,
+
   /// Identity Info on the Account
-  final IdentityResponse? identity;
+  final IdentityResponse? identity,
+
   /// Location of the azure resource.
-  final String? location;
+  final String? location,
+
   /// Name of the azure resource
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the Account
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// System Data of the Azure resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Tags on the azure resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Type of the azure resource
-  final String? type;
+  final String? type,
+
   /// Email of the user who created the resource
-  final String? userEmail;
+  final String? userEmail,
+
   /// Name of the user who created the resource
-  final String? userName;
-
-  /// Creates a new [GetAccountResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [createdAt] Time at which the account was created.
-  /// [id] The resource id of the azure resource
-  /// [identity] Identity Info on the Account
-  /// [location] Location of the azure resource.
-  /// [name] Name of the azure resource
-  /// [provisioningState] Provisioning state of the Account
-  /// [systemData] System Data of the Azure resource.
-  /// [tags] Tags on the azure resource.
-  /// [type] Type of the azure resource
-  /// [userEmail] Email of the user who created the resource
-  /// [userName] Name of the user who created the resource
-  const GetAccountResult({
-    this.azureApiVersion,
-    this.createdAt,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.userEmail,
-    this.userName,
-  });
-
+  final String? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -75,20 +60,35 @@ class GetAccountResult {
     };
   }
 
-  factory GetAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userEmail: (() { final guardedValue = map['userEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      userEmail: pulumi.decodeOptional(map['userEmail'], pulumi.decodeString),
+      userName: pulumi.decodeOptional(map['userName'], pulumi.decodeString),
     );
   }
 }

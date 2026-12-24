@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartition.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_partition_args_doc}
-class GetPartitionArgs {
-  final pulumi.Input<String> entityId;
-  final pulumi.Input<String> lakeId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> partitionId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetPartitionArgs].
-  /// [entityId] Required.
-  /// [lakeId] Required.
-  /// [location] Required.
-  /// [partitionId] Required.
-  /// [project] Optional.
-  /// [zone] Required.
-  const GetPartitionArgs({
-    required this.entityId,
-    required this.lakeId,
-    required this.location,
-    required this.partitionId,
-    this.project,
-    required this.zone,
-  });
-
+class const GetPartitionArgs({
+  required final pulumi.Input<String> entityId,
+  required final pulumi.Input<String> lakeId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> partitionId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityId': entityId,
@@ -41,14 +25,14 @@ class GetPartitionArgs {
     };
   }
 
-  factory GetPartitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartitionArgs(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      lakeId: pulumi.Input.fromValue(map['lakeId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      partitionId: pulumi.Input.fromValue(map['partitionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      lakeId: pulumi.decodeInput(map['lakeId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      partitionId: pulumi.decodeInput(map['partitionId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

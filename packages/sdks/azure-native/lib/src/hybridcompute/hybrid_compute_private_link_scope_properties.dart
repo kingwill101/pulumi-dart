@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties that define a Azure Arc PrivateLinkScope resource.
-class HybridComputePrivateLinkScopeProperties {
+class const HybridComputePrivateLinkScopeProperties({
   /// Indicates whether machines associated with the private link scope can also use public Azure Arc service endpoints.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [HybridComputePrivateLinkScopeProperties].
-  /// [publicNetworkAccess] Indicates whether machines associated with the private link scope can also use public Azure Arc service endpoints.
-  const HybridComputePrivateLinkScopeProperties({
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicNetworkAccess': ?publicNetworkAccess,
-    };
+    return <String, dynamic>{'publicNetworkAccess': ?publicNetworkAccess};
   }
 
-  factory HybridComputePrivateLinkScopeProperties.fromMap(Map<String, dynamic> map) {
-    return HybridComputePrivateLinkScopeProperties(
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

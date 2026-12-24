@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_table_open_table_format_input.dart';
 import 'catalog_table_partition_index.dart';
 import 'catalog_table_partition_key.dart';
@@ -12,123 +13,180 @@ import 'catalog_table_view_definition.dart';
 /// The set of arguments for CatalogTable.
 /// {@endtemplate}
 /// {@macro pulumi_glue_catalog_table_catalog_table_args_doc}
-class CatalogTableArgs {
+class const CatalogTableArgs({
   /// ID of the Glue Catalog and database to create the table in. If omitted, this defaults to the AWS Account ID plus the database name.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Name of the metadata database where the table metadata resides. For Hive compatibility, this must be all lowercase.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Description of the table.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the table. For Hive compatibility, this must be entirely lowercase.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Configuration block for open table formats. See `openTableFormatInput` below.
-  final pulumi.Input<CatalogTableOpenTableFormatInput?>? openTableFormatInput;
+  final pulumi.Input<CatalogTableOpenTableFormatInput?>? openTableFormatInput,
+
   /// Owner of the table.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// Properties associated with this table, as a map of key-value pairs.
-  final pulumi.Input<Map<String, String>?>? parameters;
+  final pulumi.Input<Map<String, String>?>? parameters,
+
   /// Configuration block for a maximum of 3 partition indexes. See `partitionIndex` below.
-  final pulumi.Input<List<CatalogTablePartitionIndex>?>? partitionIndices;
+  final pulumi.Input<List<CatalogTablePartitionIndex>?>? partitionIndices,
+
   /// Configuration block of columns by which the table is partitioned. Only primitive types are supported as partition keys. See `partitionKeys` below.
-  final pulumi.Input<List<CatalogTablePartitionKey>?>? partitionKeys;
+  final pulumi.Input<List<CatalogTablePartitionKey>?>? partitionKeys,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Retention time for this table.
-  final pulumi.Input<int?>? retention;
+  final pulumi.Input<int?>? retention,
+
   /// Configuration block for information about the physical storage of this table. For more information, refer to the [Glue Developer Guide](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-StorageDescriptor). See `storageDescriptor` below.
-  final pulumi.Input<CatalogTableStorageDescriptor?>? storageDescriptor;
+  final pulumi.Input<CatalogTableStorageDescriptor?>? storageDescriptor,
+
   /// Type of this table (EXTERNAL_TABLE, VIRTUAL_VIEW, etc.). While optional, some Athena DDL queries such as `ALTER TABLE` and `SHOW CREATE TABLE` will fail if this argument is empty.
-  final pulumi.Input<String?>? tableType;
+  final pulumi.Input<String?>? tableType,
+
   /// Configuration block of a target table for resource linking. See `targetTable` below.
-  final pulumi.Input<CatalogTableTargetTable?>? targetTable;
+  final pulumi.Input<CatalogTableTargetTable?>? targetTable,
+
   /// Structure that contains all the information that defines the view, including the dialect or dialects for the view, and the query. See `viewDefinition` below.
-  final pulumi.Input<CatalogTableViewDefinition?>? viewDefinition;
+  final pulumi.Input<CatalogTableViewDefinition?>? viewDefinition,
+
   /// If the table is a view, the expanded text of the view; otherwise null.
-  final pulumi.Input<String?>? viewExpandedText;
+  final pulumi.Input<String?>? viewExpandedText,
+
   /// If the table is a view, the original text of the view; otherwise null.
-  final pulumi.Input<String?>? viewOriginalText;
-
-  /// Creates a new [CatalogTableArgs].
-  /// [catalogId] ID of the Glue Catalog and database to create the table in. If omitted, this defaults to the AWS Account ID plus the database name.
-  /// [databaseName] Name of the metadata database where the table metadata resides. For Hive compatibility, this must be all lowercase.
-  /// [description] Description of the table.
-  /// [name] Name of the table. For Hive compatibility, this must be entirely lowercase.
-  /// [openTableFormatInput] Configuration block for open table formats. See `openTableFormatInput` below.
-  /// [owner] Owner of the table.
-  /// [parameters] Properties associated with this table, as a map of key-value pairs.
-  /// [partitionIndices] Configuration block for a maximum of 3 partition indexes. See `partitionIndex` below.
-  /// [partitionKeys] Configuration block of columns by which the table is partitioned. Only primitive types are supported as partition keys. See `partitionKeys` below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [retention] Retention time for this table.
-  /// [storageDescriptor] Configuration block for information about the physical storage of this table. For more information, refer to the [Glue Developer Guide](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-StorageDescriptor). See `storageDescriptor` below.
-  /// [tableType] Type of this table (EXTERNAL_TABLE, VIRTUAL_VIEW, etc.). While optional, some Athena DDL queries such as `ALTER TABLE` and `SHOW CREATE TABLE` will fail if this argument is empty.
-  /// [targetTable] Configuration block of a target table for resource linking. See `targetTable` below.
-  /// [viewDefinition] Structure that contains all the information that defines the view, including the dialect or dialects for the view, and the query. See `viewDefinition` below.
-  /// [viewExpandedText] If the table is a view, the expanded text of the view; otherwise null.
-  /// [viewOriginalText] If the table is a view, the original text of the view; otherwise null.
-  const CatalogTableArgs({
-    this.catalogId,
-    required this.databaseName,
-    this.description,
-    this.name,
-    this.openTableFormatInput,
-    this.owner,
-    this.parameters,
-    this.partitionIndices,
-    this.partitionKeys,
-    this.region,
-    this.retention,
-    this.storageDescriptor,
-    this.tableType,
-    this.targetTable,
-    this.viewDefinition,
-    this.viewExpandedText,
-    this.viewOriginalText,
-  });
-
+  final pulumi.Input<String?>? viewOriginalText,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
       'databaseName': databaseName,
       'description': ?description,
       'name': ?name,
-      'openTableFormatInput': ?pulumi.Input.mapOptionalInputValue<CatalogTableOpenTableFormatInput, Map<String, dynamic>>(openTableFormatInput, (value) => value.toMap()),
+      'openTableFormatInput':
+          ?pulumi.Input.mapOptionalInputValue<
+            CatalogTableOpenTableFormatInput,
+            Map<String, dynamic>
+          >(openTableFormatInput, (value) => value.toMap()),
       'owner': ?owner,
       'parameters': ?parameters,
-      'partitionIndices': ?pulumi.Input.mapOptionalInputValue<List<CatalogTablePartitionIndex>, List<Map<String, dynamic>>>(partitionIndices, (value) => pulumi.Input.encodeList<CatalogTablePartitionIndex, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'partitionKeys': ?pulumi.Input.mapOptionalInputValue<List<CatalogTablePartitionKey>, List<Map<String, dynamic>>>(partitionKeys, (value) => pulumi.Input.encodeList<CatalogTablePartitionKey, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'partitionIndices':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CatalogTablePartitionIndex>,
+            List<Map<String, dynamic>>
+          >(
+            partitionIndices,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CatalogTablePartitionIndex,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'partitionKeys':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CatalogTablePartitionKey>,
+            List<Map<String, dynamic>>
+          >(
+            partitionKeys,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CatalogTablePartitionKey,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'retention': ?retention,
-      'storageDescriptor': ?pulumi.Input.mapOptionalInputValue<CatalogTableStorageDescriptor, Map<String, dynamic>>(storageDescriptor, (value) => value.toMap()),
+      'storageDescriptor':
+          ?pulumi.Input.mapOptionalInputValue<
+            CatalogTableStorageDescriptor,
+            Map<String, dynamic>
+          >(storageDescriptor, (value) => value.toMap()),
       'tableType': ?tableType,
-      'targetTable': ?pulumi.Input.mapOptionalInputValue<CatalogTableTargetTable, Map<String, dynamic>>(targetTable, (value) => value.toMap()),
-      'viewDefinition': ?pulumi.Input.mapOptionalInputValue<CatalogTableViewDefinition, Map<String, dynamic>>(viewDefinition, (value) => value.toMap()),
+      'targetTable':
+          ?pulumi.Input.mapOptionalInputValue<
+            CatalogTableTargetTable,
+            Map<String, dynamic>
+          >(targetTable, (value) => value.toMap()),
+      'viewDefinition':
+          ?pulumi.Input.mapOptionalInputValue<
+            CatalogTableViewDefinition,
+            Map<String, dynamic>
+          >(viewDefinition, (value) => value.toMap()),
       'viewExpandedText': ?viewExpandedText,
       'viewOriginalText': ?viewOriginalText,
     };
   }
 
-  factory CatalogTableArgs.fromMap(Map<String, dynamic> map) {
-    return CatalogTableArgs(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openTableFormatInput: (() { final guardedValue = map['openTableFormatInput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CatalogTableOpenTableFormatInput.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      partitionIndices: (() { final guardedValue = map['partitionIndices']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CatalogTablePartitionIndex>(guardedValue, (value) => CatalogTablePartitionIndex.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      partitionKeys: (() { final guardedValue = map['partitionKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CatalogTablePartitionKey>(guardedValue, (value) => CatalogTablePartitionKey.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retention: (() { final guardedValue = map['retention']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      storageDescriptor: (() { final guardedValue = map['storageDescriptor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CatalogTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tableType: (() { final guardedValue = map['tableType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetTable: (() { final guardedValue = map['targetTable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CatalogTableTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      viewDefinition: (() { final guardedValue = map['viewDefinition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CatalogTableViewDefinition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      viewExpandedText: (() { final guardedValue = map['viewExpandedText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      viewOriginalText: (() { final guardedValue = map['viewOriginalText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      openTableFormatInput: pulumi.decodeOptionalObjectInput(
+        map['openTableFormatInput'],
+        CatalogTableOpenTableFormatInput.fromMap,
+      ),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      partitionIndices: pulumi.decodeOptionalInput(
+        map['partitionIndices'],
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionIndex.fromMap),
+      ),
+      partitionKeys: pulumi.decodeOptionalInput(
+        map['partitionKeys'],
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionKey.fromMap),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      retention: pulumi.decodeOptionalInput(map['retention'], pulumi.decodeInt),
+      storageDescriptor: pulumi.decodeOptionalObjectInput(
+        map['storageDescriptor'],
+        CatalogTableStorageDescriptor.fromMap,
+      ),
+      tableType: pulumi.decodeOptionalInput(
+        map['tableType'],
+        pulumi.decodeString,
+      ),
+      targetTable: pulumi.decodeOptionalObjectInput(
+        map['targetTable'],
+        CatalogTableTargetTable.fromMap,
+      ),
+      viewDefinition: pulumi.decodeOptionalObjectInput(
+        map['viewDefinition'],
+        CatalogTableViewDefinition.fromMap,
+      ),
+      viewExpandedText: pulumi.decodeOptionalInput(
+        map['viewExpandedText'],
+        pulumi.decodeString,
+      ),
+      viewOriginalText: pulumi.decodeOptionalInput(
+        map['viewOriginalText'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

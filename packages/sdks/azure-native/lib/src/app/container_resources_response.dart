@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container App container resource requirements.
-class ContainerResourcesResponse {
+class const ContainerResourcesResponse({
   /// Required CPU in cores, e.g. 0.5
-  final pulumi.Input<double?>? cpu;
+  final pulumi.Input<double?>? cpu,
+
   /// Ephemeral Storage, e.g. "1Gi"
-  final pulumi.Input<String> ephemeralStorage;
+  required final pulumi.Input<String> ephemeralStorage,
+
   /// Required GPU in cores for GPU based app, e.g. 1.0
-  final pulumi.Input<double?>? gpu;
+  final pulumi.Input<double?>? gpu,
+
   /// Required memory, e.g. "250Mb"
-  final pulumi.Input<String?>? memory;
-
-  /// Creates a new [ContainerResourcesResponse].
-  /// [cpu] Required CPU in cores, e.g. 0.5
-  /// [ephemeralStorage] Ephemeral Storage, e.g. "1Gi"
-  /// [gpu] Required GPU in cores for GPU based app, e.g. 1.0
-  /// [memory] Required memory, e.g. "250Mb"
-  const ContainerResourcesResponse({
-    this.cpu,
-    required this.ephemeralStorage,
-    this.gpu,
-    this.memory,
-  });
-
+  final pulumi.Input<String?>? memory,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpu': ?cpu,
@@ -34,12 +25,15 @@ class ContainerResourcesResponse {
     };
   }
 
-  factory ContainerResourcesResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerResourcesResponse(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      ephemeralStorage: pulumi.Input.fromValue(map['ephemeralStorage'] as String),
-      gpu: (() { final guardedValue = map['gpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      memory: (() { final guardedValue = map['memory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeNumber),
+      ephemeralStorage: pulumi.decodeInput(
+        map['ephemeralStorage'],
+        pulumi.decodeString,
+      ),
+      gpu: pulumi.decodeOptionalInput(map['gpu'], pulumi.decodeNumber),
+      memory: pulumi.decodeOptionalInput(map['memory'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'otel_enrichment_args.dart';
 import 'otel_enrichment_exclude_filter.dart';
 import 'otel_enrichment_include_filter.dart';
@@ -435,8 +436,10 @@ import 'otel_enrichment_timeouts.dart';
 class OtelEnrichment extends pulumi.CustomResource {
   /// Namespaces and metric names to leave unenriched. See below.
   late final pulumi.Output<List<OtelEnrichmentExcludeFilter>?> excludeFilters;
+
   /// Namespaces and metric names to enrich. See below.
   late final pulumi.Output<List<OtelEnrichmentIncludeFilter>?> includeFilters;
+
   /// AWS region where this resource is managed.
   late final pulumi.Output<String> region;
   late final pulumi.Output<OtelEnrichmentTimeouts?> timeouts;
@@ -450,15 +453,33 @@ class OtelEnrichment extends pulumi.CustomResource {
     OtelEnrichmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/otelEnrichment:OtelEnrichment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentExcludeFilter>(guardedValue, (value) => OtelEnrichmentExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentIncludeFilter>(guardedValue, (value) => OtelEnrichmentIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cloudwatch/otelEnrichment:OtelEnrichment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentExcludeFilter.fromMap),
+      ),
+    );
+    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentIncludeFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<OtelEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OtelEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<OtelEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OtelEnrichmentTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [OtelEnrichment] resource's state with the given [name] and [id].
@@ -480,15 +501,33 @@ class OtelEnrichment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/otelEnrichment:OtelEnrichment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentExcludeFilter>(guardedValue, (value) => OtelEnrichmentExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentIncludeFilter>(guardedValue, (value) => OtelEnrichmentIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cloudwatch/otelEnrichment:OtelEnrichment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentExcludeFilter.fromMap),
+      ),
+    );
+    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentIncludeFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<OtelEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OtelEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<OtelEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OtelEnrichmentTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [OtelEnrichment] resource.
@@ -500,9 +539,27 @@ class OtelEnrichment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentExcludeFilter>(guardedValue, (value) => OtelEnrichmentExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OtelEnrichmentIncludeFilter>(guardedValue, (value) => OtelEnrichmentIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    excludeFilters = registerOutput<List<OtelEnrichmentExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentExcludeFilter.fromMap),
+      ),
+    );
+    includeFilters = registerOutput<List<OtelEnrichmentIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, OtelEnrichmentIncludeFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<OtelEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OtelEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<OtelEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OtelEnrichmentTimeouts.fromMap),
+    );
   }
 }

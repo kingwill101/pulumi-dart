@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// details of validation failure
-class HciValidationFailureDetailResponse {
+class const HciValidationFailureDetailResponse({
   /// Exception details while installing extension.
-  final pulumi.Input<String> exception;
-
-  /// Creates a new [HciValidationFailureDetailResponse].
-  /// [exception] Exception details while installing extension.
-  const HciValidationFailureDetailResponse({
-    required this.exception,
-  });
-
+  required final pulumi.Input<String> exception,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exception': exception,
-    };
+    return <String, dynamic>{'exception': exception};
   }
 
-  factory HciValidationFailureDetailResponse.fromMap(Map<String, dynamic> map) {
-    return HciValidationFailureDetailResponse(
-      exception: pulumi.Input.fromValue(map['exception'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exception: pulumi.decodeInput(map['exception'], pulumi.decodeString),
     );
   }
 }

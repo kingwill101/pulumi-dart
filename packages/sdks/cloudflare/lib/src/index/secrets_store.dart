@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secrets_store_args.dart';
 import 'secrets_store_state.dart';
 
@@ -128,14 +129,18 @@ import 'secrets_store_state.dart';
 /// ```
 class SecretsStore extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// When the secret was created.
   late final pulumi.Output<String> created;
+
   /// When true, cascade-deletes all secrets in the store before deleting the store itself.
   /// Required when deleting a non-empty store. Without this parameter, attempting to
   /// delete a non-empty store returns 409.
   late final pulumi.Output<bool> force;
+
   /// When the secret was modified.
   late final pulumi.Output<String> modified;
+
   /// The name of the store.
   late final pulumi.Output<String> name;
 
@@ -148,11 +153,11 @@ class SecretsStore extends pulumi.CustomResource {
     SecretsStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/secretsStore:SecretsStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/secretsStore:SecretsStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     force = registerOutput<bool>('force');
@@ -179,11 +184,11 @@ class SecretsStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/secretsStore:SecretsStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/secretsStore:SecretsStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     force = registerOutput<bool>('force');
@@ -204,6 +209,6 @@ class SecretsStore extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     force = registerOutput<bool>('force');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

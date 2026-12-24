@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDlpSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_dlp_settings_get_zero_trust_dlp_settings_args_doc}
-class GetZeroTrustDlpSettingsArgs {
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetZeroTrustDlpSettingsArgs].
-  /// [accountId] Required.
-  const GetZeroTrustDlpSettingsArgs({
-    required this.accountId,
-  });
-
+class const GetZeroTrustDlpSettingsArgs({
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetZeroTrustDlpSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpSettingsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

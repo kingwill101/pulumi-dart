@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'management_organization_event_threat_detection_custom_module_args.dart';
 import 'management_organization_event_threat_detection_custom_module_state.dart';
 
@@ -258,10 +259,12 @@ import 'management_organization_event_threat_detection_custom_module_state.dart'
 /// $ pulumi import gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule default organizations/{{organization}}/locations/{{location}}/eventThreatDetectionCustomModules/{{name}}
 /// $ pulumi import gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule default {{organization}}/{{location}}/{{name}}
 /// ```
-class ManagementOrganizationEventThreatDetectionCustomModule extends pulumi.CustomResource {
+class ManagementOrganizationEventThreatDetectionCustomModule
+    extends pulumi.CustomResource {
   /// Config for the module. For the resident module, its config value is defined at this level.
   /// For the inherited module, its config value is inherited from the ancestor module.
   late final pulumi.Output<String?> config;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -269,22 +272,30 @@ class ManagementOrganizationEventThreatDetectionCustomModule extends pulumi.Cust
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human readable name to be displayed for the module.
   late final pulumi.Output<String?> displayName;
+
   /// The state of enablement for the module at the given level of the hierarchy.
   /// Possible values are: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String?> enablementState;
+
   /// The editor that last updated the custom module
   late final pulumi.Output<String> lastEditor;
+
   /// Location ID of the parent organization. Only global is supported at the moment.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the Event Threat Detection custom module.
   /// Its format is "organizations/{organization}/locations/{location}/eventThreatDetectionCustomModules/{eventThreatDetectionCustomModule}".
   late final pulumi.Output<String> name;
+
   /// Numerical ID of the parent organization.
   late final pulumi.Output<String> organization;
+
   /// Immutable. Type for the module. e.g. CONFIGURABLE_BAD_IP.
   late final pulumi.Output<String?> type;
+
   /// The time at which the custom module was last updated.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and
   /// up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
@@ -299,11 +310,11 @@ class ManagementOrganizationEventThreatDetectionCustomModule extends pulumi.Cust
     ManagementOrganizationEventThreatDetectionCustomModuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     config = registerOutput<String?>('config');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -335,11 +346,11 @@ class ManagementOrganizationEventThreatDetectionCustomModule extends pulumi.Cust
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/managementOrganizationEventThreatDetectionCustomModule:ManagementOrganizationEventThreatDetectionCustomModule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     config = registerOutput<String?>('config');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -367,7 +378,7 @@ class ManagementOrganizationEventThreatDetectionCustomModule extends pulumi.Cust
     enablementState = registerOutput<String?>('enablementState');
     lastEditor = registerOutput<String>('lastEditor');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');

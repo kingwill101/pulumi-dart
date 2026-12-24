@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_peering_args.dart';
 import 'virtual_network_peering_state.dart';
 
@@ -374,30 +375,40 @@ import 'virtual_network_peering_state.dart';
 class VirtualNetworkPeering extends pulumi.CustomResource {
   /// A list of address blocks reserved for this virtual network in CIDR notation.
   late final pulumi.Output<List<String>> addressSpacePrefixes;
+
   /// Can the forwarded traffic from the VMs in the local virtual network be forwarded to the remote virtual network? Defaults to `false`.
   late final pulumi.Output<bool?> allowForwardedTraffic;
+
   /// Can the gateway links be used in the remote virtual network to link to the Databricks virtual network? Defaults to `false`.
   late final pulumi.Output<bool?> allowGatewayTransit;
+
   /// Can the VMs in the local virtual network space access the VMs in the remote virtual network space? Defaults to `true`.
   late final pulumi.Output<bool?> allowVirtualNetworkAccess;
+
   /// Specifies the name of the Databricks Virtual Network Peering resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of address blocks reserved for the remote virtual network in CIDR notation. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>> remoteAddressSpacePrefixes;
+
   /// The ID of the remote virtual network. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The remote virtual network should be in the same region as the databricks workspace. Please see the [product documentation](https://learn.microsoft.com/azure/databricks/administration-guide/cloud-configurations/azure/vnet-peering) for more information.
   late final pulumi.Output<String> remoteVirtualNetworkId;
+
   /// The name of the Resource Group in which the Databricks Virtual Network Peering should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Can remote gateways be used on the Databricks virtual network? Defaults to `false`.
   ///
   /// &gt; **Note:** If the `useRemoteGateways` is set to `true`, and `allowGatewayTransit` on the remote peering is also `true`, the virtual network will use the gateways of the remote virtual network for transit. Only one peering can have this flag set to `true`. `useRemoteGateways` cannot be set if the virtual network already has a gateway.
   late final pulumi.Output<bool?> useRemoteGateways;
+
   /// The ID of the internal Virtual Network used by the DataBricks Workspace.
   ///
   /// &gt; **Note:** The `virtualNetworkId` field is the value you must supply to the `azure.network.VirtualNetworkPeering` resources `remoteVirtualNetworkId` field to successfully peer the Databricks Virtual Network with the remote virtual network.
   late final pulumi.Output<String> virtualNetworkId;
+
   /// The ID of the Databricks Workspace that this Databricks Virtual Network Peering is bound. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -410,17 +421,31 @@ class VirtualNetworkPeering extends pulumi.CustomResource {
     VirtualNetworkPeeringArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:databricks/virtualNetworkPeering:VirtualNetworkPeering',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressSpacePrefixes = registerOutput<List<String>>('addressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:databricks/virtualNetworkPeering:VirtualNetworkPeering',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressSpacePrefixes = registerOutput<List<String>>(
+      'addressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     allowForwardedTraffic = registerOutput<bool?>('allowForwardedTraffic');
     allowGatewayTransit = registerOutput<bool?>('allowGatewayTransit');
-    allowVirtualNetworkAccess = registerOutput<bool?>('allowVirtualNetworkAccess');
+    allowVirtualNetworkAccess = registerOutput<bool?>(
+      'allowVirtualNetworkAccess',
+    );
     this.name = registerOutput<String>('name');
-    remoteAddressSpacePrefixes = registerOutput<List<String>>('remoteAddressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    remoteAddressSpacePrefixes = registerOutput<List<String>>(
+      'remoteAddressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     remoteVirtualNetworkId = registerOutput<String>('remoteVirtualNetworkId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     useRemoteGateways = registerOutput<bool?>('useRemoteGateways');
@@ -447,17 +472,31 @@ class VirtualNetworkPeering extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:databricks/virtualNetworkPeering:VirtualNetworkPeering',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressSpacePrefixes = registerOutput<List<String>>('addressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:databricks/virtualNetworkPeering:VirtualNetworkPeering',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressSpacePrefixes = registerOutput<List<String>>(
+      'addressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     allowForwardedTraffic = registerOutput<bool?>('allowForwardedTraffic');
     allowGatewayTransit = registerOutput<bool?>('allowGatewayTransit');
-    allowVirtualNetworkAccess = registerOutput<bool?>('allowVirtualNetworkAccess');
+    allowVirtualNetworkAccess = registerOutput<bool?>(
+      'allowVirtualNetworkAccess',
+    );
     this.name = registerOutput<String>('name');
-    remoteAddressSpacePrefixes = registerOutput<List<String>>('remoteAddressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    remoteAddressSpacePrefixes = registerOutput<List<String>>(
+      'remoteAddressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     remoteVirtualNetworkId = registerOutput<String>('remoteVirtualNetworkId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     useRemoteGateways = registerOutput<bool?>('useRemoteGateways');
@@ -474,12 +513,26 @@ class VirtualNetworkPeering extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressSpacePrefixes = registerOutput<List<String>>('addressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressSpacePrefixes = registerOutput<List<String>>(
+      'addressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     allowForwardedTraffic = registerOutput<bool?>('allowForwardedTraffic');
     allowGatewayTransit = registerOutput<bool?>('allowGatewayTransit');
-    allowVirtualNetworkAccess = registerOutput<bool?>('allowVirtualNetworkAccess');
-    this.name = registerOutput<String>('name');
-    remoteAddressSpacePrefixes = registerOutput<List<String>>('remoteAddressSpacePrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowVirtualNetworkAccess = registerOutput<bool?>(
+      'allowVirtualNetworkAccess',
+    );
+    name = registerOutput<String>('name');
+    remoteAddressSpacePrefixes = registerOutput<List<String>>(
+      'remoteAddressSpacePrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     remoteVirtualNetworkId = registerOutput<String>('remoteVirtualNetworkId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     useRemoteGateways = registerOutput<bool?>('useRemoteGateways');

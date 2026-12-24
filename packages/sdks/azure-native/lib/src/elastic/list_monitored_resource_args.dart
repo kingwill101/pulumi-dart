@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listMonitoredResource.
 /// {@endtemplate}
 /// {@macro pulumi_elastic_list_monitored_resource_args_doc}
-class ListMonitoredResourceArgs {
+class const ListMonitoredResourceArgs({
   /// Monitor resource name
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListMonitoredResourceArgs].
-  /// [monitorName] Monitor resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListMonitoredResourceArgs({
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monitorName': monitorName,
@@ -27,10 +20,13 @@ class ListMonitoredResourceArgs {
     };
   }
 
-  factory ListMonitoredResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ListMonitoredResourceArgs(
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

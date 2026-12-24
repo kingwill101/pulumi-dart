@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ActionGatewayMcpServerDiscoveredTool {
+class const ActionGatewayMcpServerDiscoveredTool({
   /// The description shown on the server's catalog card, at most 1024 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether the tool is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The tool's name on the server.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Why the tool is quarantined.
-  final pulumi.Input<String?>? quarantineReason;
+  final pulumi.Input<String?>? quarantineReason,
+
   /// Whether the tool is quarantined.
-  final pulumi.Input<bool?>? quarantined;
+  final pulumi.Input<bool?>? quarantined,
+
   /// The tool's catalog slug, used in `enabledTools`.
-  final pulumi.Input<String?>? toolSlug;
-
-  /// Creates a new [ActionGatewayMcpServerDiscoveredTool].
-  /// [description] The description shown on the server's catalog card, at most 1024 characters.
-  /// [enabled] Whether the tool is enabled.
-  /// [name] The tool's name on the server.
-  /// [quarantineReason] Why the tool is quarantined.
-  /// [quarantined] Whether the tool is quarantined.
-  /// [toolSlug] The tool's catalog slug, used in `enabledTools`.
-  const ActionGatewayMcpServerDiscoveredTool({
-    this.description,
-    this.enabled,
-    this.name,
-    this.quarantineReason,
-    this.quarantined,
-    this.toolSlug,
-  });
-
+  final pulumi.Input<String?>? toolSlug,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -43,14 +32,26 @@ class ActionGatewayMcpServerDiscoveredTool {
     };
   }
 
-  factory ActionGatewayMcpServerDiscoveredTool.fromMap(Map<String, dynamic> map) {
-    return ActionGatewayMcpServerDiscoveredTool(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quarantineReason: (() { final guardedValue = map['quarantineReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quarantined: (() { final guardedValue = map['quarantined']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      toolSlug: (() { final guardedValue = map['toolSlug']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      quarantineReason: pulumi.decodeOptionalInput(
+        map['quarantineReason'],
+        pulumi.decodeString,
+      ),
+      quarantined: pulumi.decodeOptionalInput(
+        map['quarantined'],
+        pulumi.decodeBool,
+      ),
+      toolSlug: pulumi.decodeOptionalInput(
+        map['toolSlug'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

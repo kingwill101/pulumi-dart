@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TBD. Relevant only for rules of the kind LogAlert.
-class RuleResolveConfigurationResponse {
+class const RuleResolveConfigurationResponse({
   /// The flag that indicates whether or not to auto resolve a fired alert.
-  final pulumi.Input<bool?>? autoResolved;
+  final pulumi.Input<bool?>? autoResolved,
+
   /// The duration a rule must evaluate as healthy before the fired alert is automatically resolved represented in ISO 8601 duration format.
-  final pulumi.Input<String?>? timeToResolve;
-
-  /// Creates a new [RuleResolveConfigurationResponse].
-  /// [autoResolved] The flag that indicates whether or not to auto resolve a fired alert.
-  /// [timeToResolve] The duration a rule must evaluate as healthy before the fired alert is automatically resolved represented in ISO 8601 duration format.
-  const RuleResolveConfigurationResponse({
-    this.autoResolved,
-    this.timeToResolve,
-  });
-
+  final pulumi.Input<String?>? timeToResolve,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoResolved': ?autoResolved,
@@ -24,10 +17,16 @@ class RuleResolveConfigurationResponse {
     };
   }
 
-  factory RuleResolveConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return RuleResolveConfigurationResponse(
-      autoResolved: (() { final guardedValue = map['autoResolved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      timeToResolve: (() { final guardedValue = map['timeToResolve']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoResolved: pulumi.decodeOptionalInput(
+        map['autoResolved'],
+        pulumi.decodeBool,
+      ),
+      timeToResolve: pulumi.decodeOptionalInput(
+        map['timeToResolve'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

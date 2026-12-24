@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Define user session group by clause variables.
-class GroupByVariableResponse {
+class const GroupByVariableResponse({
   /// User Session clause variable.
-  final pulumi.Input<String> variableName;
-
-  /// Creates a new [GroupByVariableResponse].
-  /// [variableName] User Session clause variable.
-  const GroupByVariableResponse({
-    required this.variableName,
-  });
-
+  required final pulumi.Input<String> variableName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'variableName': variableName,
-    };
+    return <String, dynamic>{'variableName': variableName};
   }
 
-  factory GroupByVariableResponse.fromMap(Map<String, dynamic> map) {
-    return GroupByVariableResponse(
-      variableName: pulumi.Input.fromValue(map['variableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      variableName: pulumi.decodeInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'safety_lever_state_args.dart';
 import 'safety_lever_state_fis_state.dart';
 import 'safety_lever_state_state.dart';
@@ -153,8 +154,10 @@ import 'safety_lever_state_timeouts.dart';
 class SafetyLeverState extends pulumi.CustomResource {
   /// ARN of the safety lever.
   late final pulumi.Output<String> arn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the safety lever. See below.
   ///
   /// The following arguments are optional:
@@ -170,15 +173,23 @@ class SafetyLeverState extends pulumi.CustomResource {
     SafetyLeverStateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fis/safetyLeverState:SafetyLeverState',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:fis/safetyLeverState:SafetyLeverState',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
-    state = registerOutput<SafetyLeverStateState?>('state', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<SafetyLeverStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    state = registerOutput<SafetyLeverStateState?>(
+      'state',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateState.fromMap),
+    );
+    timeouts = registerOutput<SafetyLeverStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [SafetyLeverState] resource's state with the given [name] and [id].
@@ -200,15 +211,23 @@ class SafetyLeverState extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fis/safetyLeverState:SafetyLeverState',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fis/safetyLeverState:SafetyLeverState',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
-    this.state = registerOutput<SafetyLeverStateState?>('state', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<SafetyLeverStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.state = registerOutput<SafetyLeverStateState?>(
+      'state',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateState.fromMap),
+    );
+    timeouts = registerOutput<SafetyLeverStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SafetyLeverState] resource.
@@ -222,7 +241,15 @@ class SafetyLeverState extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
-    state = registerOutput<SafetyLeverStateState?>('state', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<SafetyLeverStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SafetyLeverStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    state = registerOutput<SafetyLeverStateState?>(
+      'state',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateState.fromMap),
+    );
+    timeouts = registerOutput<SafetyLeverStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SafetyLeverStateTimeouts.fromMap),
+    );
   }
 }

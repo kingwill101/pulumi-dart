@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional settings for the VM app that contains the target package and config file name when it is deployed to target VM or VM scale set.
-class UserArtifactSettingsResponse {
+class const UserArtifactSettingsResponse({
   /// Optional. The name to assign the downloaded config file on the VM. This is limited to 4096 characters. If not specified, the config file will be named the Gallery Application name appended with "_config".
-  final pulumi.Input<String?>? configFileName;
+  final pulumi.Input<String?>? configFileName,
+
   /// Optional. The name to assign the downloaded package file on the VM. This is limited to 4096 characters. If not specified, the package file will be named the same as the Gallery Application name.
-  final pulumi.Input<String?>? packageFileName;
+  final pulumi.Input<String?>? packageFileName,
+
   /// Optional. The action to be taken with regards to install/update/remove of the gallery application in the event of a reboot.
-  final pulumi.Input<String?>? scriptBehaviorAfterReboot;
-
-  /// Creates a new [UserArtifactSettingsResponse].
-  /// [configFileName] Optional. The name to assign the downloaded config file on the VM. This is limited to 4096 characters. If not specified, the config file will be named the Gallery Application name appended with "_config".
-  /// [packageFileName] Optional. The name to assign the downloaded package file on the VM. This is limited to 4096 characters. If not specified, the package file will be named the same as the Gallery Application name.
-  /// [scriptBehaviorAfterReboot] Optional. The action to be taken with regards to install/update/remove of the gallery application in the event of a reboot.
-  const UserArtifactSettingsResponse({
-    this.configFileName,
-    this.packageFileName,
-    this.scriptBehaviorAfterReboot,
-  });
-
+  final pulumi.Input<String?>? scriptBehaviorAfterReboot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configFileName': ?configFileName,
@@ -29,11 +21,20 @@ class UserArtifactSettingsResponse {
     };
   }
 
-  factory UserArtifactSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return UserArtifactSettingsResponse(
-      configFileName: (() { final guardedValue = map['configFileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      packageFileName: (() { final guardedValue = map['packageFileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptBehaviorAfterReboot: (() { final guardedValue = map['scriptBehaviorAfterReboot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configFileName: pulumi.decodeOptionalInput(
+        map['configFileName'],
+        pulumi.decodeString,
+      ),
+      packageFileName: pulumi.decodeOptionalInput(
+        map['packageFileName'],
+        pulumi.decodeString,
+      ),
+      scriptBehaviorAfterReboot: pulumi.decodeOptionalInput(
+        map['scriptBehaviorAfterReboot'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

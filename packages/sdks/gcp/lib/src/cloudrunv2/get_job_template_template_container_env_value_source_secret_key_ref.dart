@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef {
+class const GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef({
   /// The name of the secret in Cloud Secret Manager. Format: {secretName} if the secret is in the same project. projects/{project}/secrets/{secretName} if the secret is in a different project.
-  final pulumi.Input<String> secret;
+  required final pulumi.Input<String> secret,
+
   /// The Cloud Secret Manager secret version. Can be 'latest' for the latest value or an integer for a specific version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef].
-  /// [secret] The name of the secret in Cloud Secret Manager. Format: {secretName} if the secret is in the same project. projects/{project}/secrets/{secretName} if the secret is in a different project.
-  /// [version] The Cloud Secret Manager secret version. Can be 'latest' for the latest value or an integer for a specific version.
-  const GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef({
-    required this.secret,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secret': secret,
-      'version': version,
-    };
+    return <String, dynamic>{'secret': secret, 'version': version};
   }
 
-  factory GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef.fromMap(Map<String, dynamic> map) {
-    return GetJobTemplateTemplateContainerEnvValueSourceSecretKeyRef(
-      secret: pulumi.Input.fromValue(map['secret'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secret: pulumi.decodeInput(map['secret'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

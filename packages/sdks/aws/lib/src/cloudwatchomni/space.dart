@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'space_args.dart';
 import 'space_encryption_configuration.dart';
 import 'space_state.dart';
@@ -861,24 +862,34 @@ import 'space_state.dart';
 class Space extends pulumi.CustomResource {
   /// ARN of the IAM role used by AgentCore online evaluation. Changing this forces a new resource.
   late final pulumi.Output<String?> agentCoreEvaluationRoleArn;
+
   /// ARN of the IAM role CloudWatch Omni assumes to access data. Must be in the same account as the space. Changing this forces a new resource.
   late final pulumi.Output<String> dataAccessRoleArn;
+
   /// ARN of the domain the space belongs to.
   late final pulumi.Output<String> domainArn;
+
   /// ID of the CloudWatch Omni domain the space belongs to. Changing this forces a new resource.
   late final pulumi.Output<String> domainId;
+
   /// Encryption of the space's data at rest. Omit for AWS owned encryption. See below.
-  late final pulumi.Output<SpaceEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<SpaceEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Name of the space. Must be 3-64 characters of lowercase letters, numbers and hyphens, must begin and end with a letter or number, and cannot contain consecutive hyphens.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the space.
   late final pulumi.Output<String> spaceArn;
+
   /// Unique ID of the space.
   late final pulumi.Output<String> spaceId;
+
   /// Status of the space.
   late final pulumi.Output<String> status;
 
@@ -886,21 +897,26 @@ class Space extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Space]. {@macro pulumi_cloudwatchomni_space_space_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Space(
-    String name, {
-    SpaceArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cloudwatchomni/space:Space',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    agentCoreEvaluationRoleArn = registerOutput<String?>('agentCoreEvaluationRoleArn');
+  Space(String name, {SpaceArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cloudwatchomni/space:Space',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    agentCoreEvaluationRoleArn = registerOutput<String?>(
+      'agentCoreEvaluationRoleArn',
+    );
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
     domainArn = registerOutput<String>('domainArn');
     domainId = registerOutput<String>('domainId');
-    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpaceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpaceEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     spaceArn = registerOutput<String>('spaceArn');
@@ -927,16 +943,24 @@ class Space extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/space:Space',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentCoreEvaluationRoleArn = registerOutput<String?>('agentCoreEvaluationRoleArn');
+         'aws:cloudwatchomni/space:Space',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentCoreEvaluationRoleArn = registerOutput<String?>(
+      'agentCoreEvaluationRoleArn',
+    );
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
     domainArn = registerOutput<String>('domainArn');
     domainId = registerOutput<String>('domainId');
-    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpaceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpaceEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     spaceArn = registerOutput<String>('spaceArn');
@@ -953,12 +977,20 @@ class Space extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentCoreEvaluationRoleArn = registerOutput<String?>('agentCoreEvaluationRoleArn');
+    agentCoreEvaluationRoleArn = registerOutput<String?>(
+      'agentCoreEvaluationRoleArn',
+    );
     dataAccessRoleArn = registerOutput<String>('dataAccessRoleArn');
     domainArn = registerOutput<String>('domainArn');
     domainId = registerOutput<String>('domainId');
-    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpaceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptionConfiguration = registerOutput<SpaceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpaceEncryptionConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     spaceArn = registerOutput<String>('spaceArn');
     spaceId = registerOutput<String>('spaceId');

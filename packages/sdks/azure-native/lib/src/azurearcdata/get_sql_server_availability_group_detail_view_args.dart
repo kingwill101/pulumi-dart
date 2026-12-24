@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlServerAvailabilityGroupDetailView.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_sql_server_availability_group_detail_view_args_doc}
-class GetSqlServerAvailabilityGroupDetailViewArgs {
+class const GetSqlServerAvailabilityGroupDetailViewArgs({
   /// Name of SQL Availability Group
-  final pulumi.Input<String> availabilityGroupName;
+  required final pulumi.Input<String> availabilityGroupName,
+
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of SQL Server Instance
-  final pulumi.Input<String> sqlServerInstanceName;
-
-  /// Creates a new [GetSqlServerAvailabilityGroupDetailViewArgs].
-  /// [availabilityGroupName] Name of SQL Availability Group
-  /// [resourceGroupName] The name of the Azure resource group
-  /// [sqlServerInstanceName] Name of SQL Server Instance
-  const GetSqlServerAvailabilityGroupDetailViewArgs({
-    required this.availabilityGroupName,
-    required this.resourceGroupName,
-    required this.sqlServerInstanceName,
-  });
-
+  required final pulumi.Input<String> sqlServerInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityGroupName': availabilityGroupName,
@@ -32,11 +24,20 @@ class GetSqlServerAvailabilityGroupDetailViewArgs {
     };
   }
 
-  factory GetSqlServerAvailabilityGroupDetailViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlServerAvailabilityGroupDetailViewArgs(
-      availabilityGroupName: pulumi.Input.fromValue(map['availabilityGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerInstanceName: pulumi.Input.fromValue(map['sqlServerInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityGroupName: pulumi.decodeInput(
+        map['availabilityGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerInstanceName: pulumi.decodeInput(
+        map['sqlServerInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

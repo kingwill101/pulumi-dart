@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_reservation_args.dart';
 import 'capacity_reservation_state.dart';
 
@@ -141,36 +142,52 @@ import 'capacity_reservation_state.dart';
 class CapacityReservation extends pulumi.CustomResource {
   /// The ARN of the Capacity Reservation.
   late final pulumi.Output<String> arn;
+
   /// The Availability Zone in which to create the Capacity Reservation.
   late final pulumi.Output<String> availabilityZone;
+
   /// Indicates whether the Capacity Reservation supports EBS-optimized instances.
   late final pulumi.Output<bool?> ebsOptimized;
+
   /// The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity is released and you can no longer launch instances into it. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
   late final pulumi.Output<String?> endDate;
+
   /// Indicates the way in which the Capacity Reservation ends. Specify either `unlimited` or `limited`.
   late final pulumi.Output<String?> endDateType;
+
   /// Indicates whether the Capacity Reservation supports instances with temporary, block-level storage.
   late final pulumi.Output<bool?> ephemeralStorage;
+
   /// The number of instances for which to reserve capacity.
   late final pulumi.Output<int> instanceCount;
+
   /// Indicates the type of instance launches that the Capacity Reservation accepts. Specify either `open` or `targeted`.
   late final pulumi.Output<String?> instanceMatchCriteria;
+
   /// The type of operating system for which to reserve capacity. Valid options are `Linux/UNIX`, `Red Hat Enterprise Linux`, `SUSE Linux`, `Windows`, `Windows with SQL Server`, `Windows with SQL Server Enterprise`, `Windows with SQL Server Standard` or `Windows with SQL Server Web`.
   late final pulumi.Output<String> instancePlatform;
+
   /// The instance type for which to reserve capacity.
   late final pulumi.Output<String> instanceType;
+
   /// ARN of the Outpost on which to create the Capacity Reservation.
   late final pulumi.Output<String?> outpostArn;
+
   /// The ID of the AWS account that owns the Capacity Reservation.
   late final pulumi.Output<String> ownerId;
+
   /// ARN of the cluster placement group in which to create the Capacity Reservation.
   late final pulumi.Output<String?> placementGroupArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Indicates the tenancy of the Capacity Reservation. Specify either `default` or `dedicated`.
   late final pulumi.Output<String?> tenancy;
 
@@ -183,11 +200,11 @@ class CapacityReservation extends pulumi.CustomResource {
     CapacityReservationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityReservation:CapacityReservation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/capacityReservation:CapacityReservation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     ebsOptimized = registerOutput<bool?>('ebsOptimized');
@@ -202,8 +219,20 @@ class CapacityReservation extends pulumi.CustomResource {
     ownerId = registerOutput<String>('ownerId');
     placementGroupArn = registerOutput<String?>('placementGroupArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String?>('tenancy');
   }
 
@@ -226,11 +255,11 @@ class CapacityReservation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityReservation:CapacityReservation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/capacityReservation:CapacityReservation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     ebsOptimized = registerOutput<bool?>('ebsOptimized');
@@ -245,8 +274,20 @@ class CapacityReservation extends pulumi.CustomResource {
     ownerId = registerOutput<String>('ownerId');
     placementGroupArn = registerOutput<String?>('placementGroupArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String?>('tenancy');
   }
 
@@ -273,8 +314,20 @@ class CapacityReservation extends pulumi.CustomResource {
     ownerId = registerOutput<String>('ownerId');
     placementGroupArn = registerOutput<String?>('placementGroupArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String?>('tenancy');
   }
 }

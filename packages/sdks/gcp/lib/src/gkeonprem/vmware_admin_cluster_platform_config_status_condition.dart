@@ -2,38 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterPlatformConfigStatusCondition {
+class const VmwareAdminClusterPlatformConfigStatusCondition({
   /// (Output)
   /// Last time the condition transit from one status to another.
-  final pulumi.Input<String?>? lastTransitionTime;
+  final pulumi.Input<String?>? lastTransitionTime,
+
   /// (Output)
   /// Human-readable message indicating details about last transition.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// (Output)
   /// Machine-readable message indicating details about last transition.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// (Output)
   /// The lifecycle state of the condition.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// (Output)
   /// Type of the condition.
   /// (e.g., ClusterRunning, NodePoolRunning or ServerSidePreflightReady)
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [VmwareAdminClusterPlatformConfigStatusCondition].
-  /// [lastTransitionTime] (Output)
-  /// [message] (Output)
-  /// [reason] (Output)
-  /// [state] (Output)
-  /// [type] (Output)
-  const VmwareAdminClusterPlatformConfigStatusCondition({
-    this.lastTransitionTime,
-    this.message,
-    this.reason,
-    this.state,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastTransitionTime': ?lastTransitionTime,
@@ -44,13 +34,16 @@ class VmwareAdminClusterPlatformConfigStatusCondition {
     };
   }
 
-  factory VmwareAdminClusterPlatformConfigStatusCondition.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterPlatformConfigStatusCondition(
-      lastTransitionTime: (() { final guardedValue = map['lastTransitionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastTransitionTime: pulumi.decodeOptionalInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

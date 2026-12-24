@@ -9,12 +9,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class StaticSiteCustomDomainArgs {
   /// The custom domain name.
   final pulumi.Input<String?>? domainName;
+
   /// Kind of resource.
   final pulumi.Input<String?>? kind;
+
   /// Name of the static site.
   final pulumi.Input<String> name;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Validation method for adding a custom domain
   final pulumi.Input<String?>? validationMethod;
 
@@ -24,13 +28,14 @@ class StaticSiteCustomDomainArgs {
   /// [name] Name of the static site.
   /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [validationMethod] Validation method for adding a custom domain
-  StaticSiteCustomDomainArgs({
+  new({
     this.domainName,
     this.kind,
     required this.name,
     required this.resourceGroupName,
     pulumi.Input<String?>? validationMethod,
-  }) : validationMethod = validationMethod ?? pulumi.Input.fromValue('cname-delegation');
+  }) : validationMethod =
+           validationMethod ?? pulumi.Input.fromValue('cname-delegation');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -42,13 +47,22 @@ class StaticSiteCustomDomainArgs {
     };
   }
 
-  factory StaticSiteCustomDomainArgs.fromMap(Map<String, dynamic> map) {
-    return StaticSiteCustomDomainArgs(
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      validationMethod: (() { final guardedValue = map['validationMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      validationMethod: pulumi.decodeOptionalInput(
+        map['validationMethod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

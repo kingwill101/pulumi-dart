@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message Count Details.
-class MessageCountDetailsResponse {
+class const MessageCountDetailsResponse({
   /// Number of active messages in the queue, topic, or subscription.
-  final pulumi.Input<double> activeMessageCount;
+  required final pulumi.Input<double> activeMessageCount,
+
   /// Number of messages that are dead lettered.
-  final pulumi.Input<double> deadLetterMessageCount;
+  required final pulumi.Input<double> deadLetterMessageCount,
+
   /// Number of scheduled messages.
-  final pulumi.Input<double> scheduledMessageCount;
+  required final pulumi.Input<double> scheduledMessageCount,
+
   /// Number of messages transferred into dead letters.
-  final pulumi.Input<double> transferDeadLetterMessageCount;
+  required final pulumi.Input<double> transferDeadLetterMessageCount,
+
   /// Number of messages transferred to another queue, topic, or subscription.
-  final pulumi.Input<double> transferMessageCount;
-
-  /// Creates a new [MessageCountDetailsResponse].
-  /// [activeMessageCount] Number of active messages in the queue, topic, or subscription.
-  /// [deadLetterMessageCount] Number of messages that are dead lettered.
-  /// [scheduledMessageCount] Number of scheduled messages.
-  /// [transferDeadLetterMessageCount] Number of messages transferred into dead letters.
-  /// [transferMessageCount] Number of messages transferred to another queue, topic, or subscription.
-  const MessageCountDetailsResponse({
-    required this.activeMessageCount,
-    required this.deadLetterMessageCount,
-    required this.scheduledMessageCount,
-    required this.transferDeadLetterMessageCount,
-    required this.transferMessageCount,
-  });
-
+  required final pulumi.Input<double> transferMessageCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activeMessageCount': activeMessageCount,
@@ -39,13 +29,28 @@ class MessageCountDetailsResponse {
     };
   }
 
-  factory MessageCountDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return MessageCountDetailsResponse(
-      activeMessageCount: pulumi.Input.fromValue((map['activeMessageCount'] as num).toDouble()),
-      deadLetterMessageCount: pulumi.Input.fromValue((map['deadLetterMessageCount'] as num).toDouble()),
-      scheduledMessageCount: pulumi.Input.fromValue((map['scheduledMessageCount'] as num).toDouble()),
-      transferDeadLetterMessageCount: pulumi.Input.fromValue((map['transferDeadLetterMessageCount'] as num).toDouble()),
-      transferMessageCount: pulumi.Input.fromValue((map['transferMessageCount'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeMessageCount: pulumi.decodeInput(
+        map['activeMessageCount'],
+        pulumi.decodeNumber,
+      ),
+      deadLetterMessageCount: pulumi.decodeInput(
+        map['deadLetterMessageCount'],
+        pulumi.decodeNumber,
+      ),
+      scheduledMessageCount: pulumi.decodeInput(
+        map['scheduledMessageCount'],
+        pulumi.decodeNumber,
+      ),
+      transferDeadLetterMessageCount: pulumi.decodeInput(
+        map['transferDeadLetterMessageCount'],
+        pulumi.decodeNumber,
+      ),
+      transferMessageCount: pulumi.decodeInput(
+        map['transferMessageCount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

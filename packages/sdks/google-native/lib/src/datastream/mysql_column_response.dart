@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MySQL Column.
-class MysqlColumnResponse {
+class const MysqlColumnResponse({
   /// Column collation.
-  final pulumi.Input<String> collation;
+  required final pulumi.Input<String> collation,
+
   /// Column name.
-  final pulumi.Input<String> column;
+  required final pulumi.Input<String> column,
+
   /// The MySQL data type. Full data types list can be found here: https://dev.mysql.com/doc/refman/8.0/en/data-types.html
-  final pulumi.Input<String> dataType;
+  required final pulumi.Input<String> dataType,
+
   /// Column length.
-  final pulumi.Input<int> length;
+  required final pulumi.Input<int> length,
+
   /// Whether or not the column can accept a null value.
-  final pulumi.Input<bool> nullable;
+  required final pulumi.Input<bool> nullable,
+
   /// The ordinal position of the column in the table.
-  final pulumi.Input<int> ordinalPosition;
+  required final pulumi.Input<int> ordinalPosition,
+
   /// Column precision.
-  final pulumi.Input<int> precision;
+  required final pulumi.Input<int> precision,
+
   /// Whether or not the column represents a primary key.
-  final pulumi.Input<bool> primaryKey;
+  required final pulumi.Input<bool> primaryKey,
+
   /// Column scale.
-  final pulumi.Input<int> scale;
-
-  /// Creates a new [MysqlColumnResponse].
-  /// [collation] Column collation.
-  /// [column] Column name.
-  /// [dataType] The MySQL data type. Full data types list can be found here: https://dev.mysql.com/doc/refman/8.0/en/data-types.html
-  /// [length] Column length.
-  /// [nullable] Whether or not the column can accept a null value.
-  /// [ordinalPosition] The ordinal position of the column in the table.
-  /// [precision] Column precision.
-  /// [primaryKey] Whether or not the column represents a primary key.
-  /// [scale] Column scale.
-  const MysqlColumnResponse({
-    required this.collation,
-    required this.column,
-    required this.dataType,
-    required this.length,
-    required this.nullable,
-    required this.ordinalPosition,
-    required this.precision,
-    required this.primaryKey,
-    required this.scale,
-  });
-
+  required final pulumi.Input<int> scale,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collation': collation,
@@ -59,17 +45,20 @@ class MysqlColumnResponse {
     };
   }
 
-  factory MysqlColumnResponse.fromMap(Map<String, dynamic> map) {
-    return MysqlColumnResponse(
-      collation: pulumi.Input.fromValue(map['collation'] as String),
-      column: pulumi.Input.fromValue(map['column'] as String),
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      length: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['length'])),
-      nullable: pulumi.Input.fromValue(map['nullable'] as bool),
-      ordinalPosition: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ordinalPosition'])),
-      precision: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['precision'])),
-      primaryKey: pulumi.Input.fromValue(map['primaryKey'] as bool),
-      scale: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['scale'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collation: pulumi.decodeInput(map['collation'], pulumi.decodeString),
+      column: pulumi.decodeInput(map['column'], pulumi.decodeString),
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      length: pulumi.decodeInput(map['length'], pulumi.decodeInt),
+      nullable: pulumi.decodeInput(map['nullable'], pulumi.decodeBool),
+      ordinalPosition: pulumi.decodeInput(
+        map['ordinalPosition'],
+        pulumi.decodeInt,
+      ),
+      precision: pulumi.decodeInput(map['precision'], pulumi.decodeInt),
+      primaryKey: pulumi.decodeInput(map['primaryKey'], pulumi.decodeBool),
+      scale: pulumi.decodeInput(map['scale'], pulumi.decodeInt),
     );
   }
 }

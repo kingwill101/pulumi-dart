@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClassifierJsonClassifier {
+class const ClassifierJsonClassifier({
   /// `JsonPath` string defining the JSON data for the classifier to classify. AWS Glue supports a subset of `JsonPath`, as described in [Writing JsonPath Custom Classifiers](https://docs.aws.amazon.com/glue/latest/dg/custom-classifier.html#custom-classifier-json).
-  final pulumi.Input<String> jsonPath;
-
-  /// Creates a new [ClassifierJsonClassifier].
-  /// [jsonPath] `JsonPath` string defining the JSON data for the classifier to classify. AWS Glue supports a subset of `JsonPath`, as described in [Writing JsonPath Custom Classifiers](https://docs.aws.amazon.com/glue/latest/dg/custom-classifier.html#custom-classifier-json).
-  const ClassifierJsonClassifier({
-    required this.jsonPath,
-  });
-
+  required final pulumi.Input<String> jsonPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'jsonPath': jsonPath,
-    };
+    return <String, dynamic>{'jsonPath': jsonPath};
   }
 
-  factory ClassifierJsonClassifier.fromMap(Map<String, dynamic> map) {
-    return ClassifierJsonClassifier(
-      jsonPath: pulumi.Input.fromValue(map['jsonPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jsonPath: pulumi.decodeInput(map['jsonPath'], pulumi.decodeString),
     );
   }
 }

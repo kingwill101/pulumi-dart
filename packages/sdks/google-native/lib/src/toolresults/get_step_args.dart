@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStep.
 /// {@endtemplate}
 /// {@macro pulumi_toolresults_v1beta3_get_step_args_doc}
-class GetStepArgs {
-  final pulumi.Input<String> executionId;
-  final pulumi.Input<String> historyId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> stepId;
-
-  /// Creates a new [GetStepArgs].
-  /// [executionId] Required.
-  /// [historyId] Required.
-  /// [project] Optional.
-  /// [stepId] Required.
-  const GetStepArgs({
-    required this.executionId,
-    required this.historyId,
-    this.project,
-    required this.stepId,
-  });
-
+class const GetStepArgs({
+  required final pulumi.Input<String> executionId,
+  required final pulumi.Input<String> historyId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> stepId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executionId': executionId,
@@ -33,12 +21,12 @@ class GetStepArgs {
     };
   }
 
-  factory GetStepArgs.fromMap(Map<String, dynamic> map) {
-    return GetStepArgs(
-      executionId: pulumi.Input.fromValue(map['executionId'] as String),
-      historyId: pulumi.Input.fromValue(map['historyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stepId: pulumi.Input.fromValue(map['stepId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executionId: pulumi.decodeInput(map['executionId'], pulumi.decodeString),
+      historyId: pulumi.decodeInput(map['historyId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      stepId: pulumi.decodeInput(map['stepId'], pulumi.decodeString),
     );
   }
 }

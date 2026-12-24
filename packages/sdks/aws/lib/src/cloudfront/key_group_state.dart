@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering KeyGroup resources.
-class KeyGroupState {
+class const KeyGroupState({
   /// A comment to describe the key group..
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// The identifier for this version of the key group.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// A list of the identifiers of the public keys in the key group.
-  final pulumi.Input<List<String>?>? items;
+  final pulumi.Input<List<String>?>? items,
+
   /// A name to identify the key group.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [KeyGroupState].
-  /// [comment] A comment to describe the key group..
-  /// [etag] The identifier for this version of the key group.
-  /// [items] A list of the identifiers of the public keys in the key group.
-  /// [name] A name to identify the key group.
-  const KeyGroupState({
-    this.comment,
-    this.etag,
-    this.items,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
@@ -34,12 +25,15 @@ class KeyGroupState {
     };
   }
 
-  factory KeyGroupState.fromMap(Map<String, dynamic> map) {
-    return KeyGroupState(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      items: (() { final guardedValue = map['items']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      items: pulumi.decodeOptionalInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

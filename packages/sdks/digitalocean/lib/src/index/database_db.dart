@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_db_args.dart';
 import 'database_db_state.dart';
 
@@ -196,6 +197,7 @@ import 'database_db_state.dart';
 class DatabaseDb extends pulumi.CustomResource {
   /// The ID of the original source database cluster.
   late final pulumi.Output<String> clusterId;
+
   /// The name for the database.
   late final pulumi.Output<String> name;
 
@@ -208,11 +210,11 @@ class DatabaseDb extends pulumi.CustomResource {
     DatabaseDbArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseDb:DatabaseDb',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/databaseDb:DatabaseDb',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
     this.name = registerOutput<String>('name');
   }
@@ -236,11 +238,11 @@ class DatabaseDb extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseDb:DatabaseDb',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseDb:DatabaseDb',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
     this.name = registerOutput<String>('name');
   }
@@ -255,6 +257,6 @@ class DatabaseDb extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

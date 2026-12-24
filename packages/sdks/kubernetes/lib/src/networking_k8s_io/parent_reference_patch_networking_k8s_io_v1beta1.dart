@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ParentReference describes a reference to a parent object.
-class ParentReferencePatchNetworkingK8sIoV1beta1 {
+class const ParentReferencePatchNetworkingK8sIoV1beta1({
   /// Group is the group of the object being referenced.
-  final pulumi.Input<String?>? group;
+  final pulumi.Input<String?>? group,
+
   /// Name is the name of the object being referenced.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Namespace is the namespace of the object being referenced.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// Resource is the resource of the object being referenced.
-  final pulumi.Input<String?>? resource;
-
-  /// Creates a new [ParentReferencePatchNetworkingK8sIoV1beta1].
-  /// [group] Group is the group of the object being referenced.
-  /// [name] Name is the name of the object being referenced.
-  /// [namespace] Namespace is the namespace of the object being referenced.
-  /// [resource] Resource is the resource of the object being referenced.
-  const ParentReferencePatchNetworkingK8sIoV1beta1({
-    this.group,
-    this.name,
-    this.namespace,
-    this.resource,
-  });
-
+  final pulumi.Input<String?>? resource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'group': ?group,
@@ -34,12 +25,18 @@ class ParentReferencePatchNetworkingK8sIoV1beta1 {
     };
   }
 
-  factory ParentReferencePatchNetworkingK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return ParentReferencePatchNetworkingK8sIoV1beta1(
-      group: (() { final guardedValue = map['group']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeOptionalInput(map['group'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

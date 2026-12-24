@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Conditions under which this chain is invoked for a request.
-class ExtensionChainMatchCondition {
+class const ExtensionChainMatchCondition({
   /// A Common Expression Language (CEL) expression that is used to match requests for which the extension chain is executed.
-  final pulumi.Input<String> celExpression;
-
-  /// Creates a new [ExtensionChainMatchCondition].
-  /// [celExpression] A Common Expression Language (CEL) expression that is used to match requests for which the extension chain is executed.
-  const ExtensionChainMatchCondition({
-    required this.celExpression,
-  });
-
+  required final pulumi.Input<String> celExpression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'celExpression': celExpression,
-    };
+    return <String, dynamic>{'celExpression': celExpression};
   }
 
-  factory ExtensionChainMatchCondition.fromMap(Map<String, dynamic> map) {
-    return ExtensionChainMatchCondition(
-      celExpression: pulumi.Input.fromValue(map['celExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      celExpression: pulumi.decodeInput(
+        map['celExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

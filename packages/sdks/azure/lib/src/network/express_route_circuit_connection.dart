@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_connection_args.dart';
 import 'express_route_circuit_connection_state.dart';
 
@@ -668,16 +669,21 @@ import 'express_route_circuit_connection_state.dart';
 class ExpressRouteCircuitConnection extends pulumi.CustomResource {
   /// The IPv4 address space from which to allocate customer address for global reach. Changing this forces a new Express Route Circuit Connection to be created.
   late final pulumi.Output<String> addressPrefixIpv4;
+
   /// The IPv6 address space from which to allocate customer addresses for global reach.
   ///
   /// &gt; **Note:** `addressPrefixIpv6` cannot be set when ExpressRoute Circuit Connection with ExpressRoute Circuit based on ExpressRoute Port.
   late final pulumi.Output<String?> addressPrefixIpv6;
+
   /// The authorization key which is associated with the Express Route Circuit Connection.
   late final pulumi.Output<String?> authorizationKey;
+
   /// The name which should be used for this Express Route Circuit Connection. Changing this forces a new Express Route Circuit Connection to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the peered Express Route Circuit Private Peering. Changing this forces a new Express Route Circuit Connection to be created.
   late final pulumi.Output<String> peerPeeringId;
+
   /// The ID of the Express Route Circuit Private Peering that this Express Route Circuit Connection connects with. Changing this forces a new Express Route Circuit Connection to be created.
   late final pulumi.Output<String> peeringId;
 
@@ -690,15 +696,18 @@ class ExpressRouteCircuitConnection extends pulumi.CustomResource {
     ExpressRouteCircuitConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuitConnection:ExpressRouteCircuitConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['authorizationKey'],
-        ) {
+         'azure:network/expressRouteCircuitConnection:ExpressRouteCircuitConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['authorizationKey'],
+       ) {
     addressPrefixIpv4 = registerOutput<String>('addressPrefixIpv4');
     addressPrefixIpv6 = registerOutput<String?>('addressPrefixIpv6');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
     peerPeeringId = registerOutput<String>('peerPeeringId');
     peeringId = registerOutput<String>('peeringId');
@@ -723,14 +732,17 @@ class ExpressRouteCircuitConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuitConnection:ExpressRouteCircuitConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/expressRouteCircuitConnection:ExpressRouteCircuitConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressPrefixIpv4 = registerOutput<String>('addressPrefixIpv4');
     addressPrefixIpv6 = registerOutput<String?>('addressPrefixIpv6');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
     peerPeeringId = registerOutput<String>('peerPeeringId');
     peeringId = registerOutput<String>('peeringId');
@@ -743,13 +755,16 @@ class ExpressRouteCircuitConnection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['authorizationKey'],
+        additionalSecretOutputs: const ['authorizationKey'],
         isResourceReference: true,
       ) {
     addressPrefixIpv4 = registerOutput<String>('addressPrefixIpv4');
     addressPrefixIpv6 = registerOutput<String?>('addressPrefixIpv6');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
-    this.name = registerOutput<String>('name');
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
+    name = registerOutput<String>('name');
     peerPeeringId = registerOutput<String>('peerPeeringId');
     peeringId = registerOutput<String>('peeringId');
   }

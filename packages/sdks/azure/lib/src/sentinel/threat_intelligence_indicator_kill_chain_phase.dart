@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThreatIntelligenceIndicatorKillChainPhase {
+class const ThreatIntelligenceIndicatorKillChainPhase({
   /// The name which should be used for the Lockheed Martin cyber kill chain phase.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ThreatIntelligenceIndicatorKillChainPhase].
-  /// [name] The name which should be used for the Lockheed Martin cyber kill chain phase.
-  const ThreatIntelligenceIndicatorKillChainPhase({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory ThreatIntelligenceIndicatorKillChainPhase.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelligenceIndicatorKillChainPhase(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

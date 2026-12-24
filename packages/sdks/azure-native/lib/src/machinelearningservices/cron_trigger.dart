@@ -7,14 +7,18 @@ class CronTrigger {
   /// Recommented format would be "2022-06-01T00:00:01"
   /// If not present, the schedule will run indefinitely
   final pulumi.Input<String?>? endTime;
+
   /// [Required] Specifies cron expression of schedule.
   /// The expression should follow NCronTab format.
   final pulumi.Input<String> expression;
+
   /// Specifies start time of schedule in ISO 8601 format, but without a UTC offset.
   final pulumi.Input<String?>? startTime;
+
   /// Specifies time zone in which the schedule runs.
   /// TimeZone should follow Windows time zone format. Refer: https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones?view=windows-11
   final pulumi.Input<String?>? timeZone;
+
   /// Expected value is 'Cron'.
   final pulumi.Input<String> triggerType;
 
@@ -24,7 +28,7 @@ class CronTrigger {
   /// [startTime] Specifies start time of schedule in ISO 8601 format, but without a UTC offset.
   /// [timeZone] Specifies time zone in which the schedule runs.
   /// [triggerType] Expected value is 'Cron'.
-  CronTrigger({
+  new({
     this.endTime,
     required this.expression,
     this.startTime,
@@ -42,13 +46,19 @@ class CronTrigger {
     };
   }
 
-  factory CronTrigger.fromMap(Map<String, dynamic> map) {
-    return CronTrigger(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerType: pulumi.Input.fromValue(map['triggerType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
+      triggerType: pulumi.decodeInput(map['triggerType'], pulumi.decodeString),
     );
   }
 }

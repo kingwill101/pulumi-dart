@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileUserSettingsSharingSettings {
+class const UserProfileUserSettingsSharingSettings({
   /// Whether to include the notebook cell output when sharing the notebook. The default is `Disabled`. Valid values are `Allowed` and `Disabled`.
-  final pulumi.Input<String?>? notebookOutputOption;
+  final pulumi.Input<String?>? notebookOutputOption,
+
   /// When `notebookOutputOption` is Allowed, the KMS encryption key ID used to encrypt the notebook cell output in the Amazon S3 bucket.
-  final pulumi.Input<String?>? s3KmsKeyId;
+  final pulumi.Input<String?>? s3KmsKeyId,
+
   /// When `notebookOutputOption` is Allowed, the Amazon S3 bucket used to save the notebook cell output.
-  final pulumi.Input<String?>? s3OutputPath;
-
-  /// Creates a new [UserProfileUserSettingsSharingSettings].
-  /// [notebookOutputOption] Whether to include the notebook cell output when sharing the notebook. The default is `Disabled`. Valid values are `Allowed` and `Disabled`.
-  /// [s3KmsKeyId] When `notebookOutputOption` is Allowed, the KMS encryption key ID used to encrypt the notebook cell output in the Amazon S3 bucket.
-  /// [s3OutputPath] When `notebookOutputOption` is Allowed, the Amazon S3 bucket used to save the notebook cell output.
-  const UserProfileUserSettingsSharingSettings({
-    this.notebookOutputOption,
-    this.s3KmsKeyId,
-    this.s3OutputPath,
-  });
-
+  final pulumi.Input<String?>? s3OutputPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notebookOutputOption': ?notebookOutputOption,
@@ -28,11 +20,20 @@ class UserProfileUserSettingsSharingSettings {
     };
   }
 
-  factory UserProfileUserSettingsSharingSettings.fromMap(Map<String, dynamic> map) {
-    return UserProfileUserSettingsSharingSettings(
-      notebookOutputOption: (() { final guardedValue = map['notebookOutputOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3KmsKeyId: (() { final guardedValue = map['s3KmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3OutputPath: (() { final guardedValue = map['s3OutputPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notebookOutputOption: pulumi.decodeOptionalInput(
+        map['notebookOutputOption'],
+        pulumi.decodeString,
+      ),
+      s3KmsKeyId: pulumi.decodeOptionalInput(
+        map['s3KmsKeyId'],
+        pulumi.decodeString,
+      ),
+      s3OutputPath: pulumi.decodeOptionalInput(
+        map['s3OutputPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

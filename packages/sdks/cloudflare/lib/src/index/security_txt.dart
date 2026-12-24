@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_txt_args.dart';
 import 'security_txt_state.dart';
 
@@ -259,22 +260,31 @@ import 'security_txt_state.dart';
 class SecurityTxt extends pulumi.CustomResource {
   /// Link(s) to a page where security researchers are recognised for their reports.
   late final pulumi.Output<List<String>?> acknowledgments;
+
   /// Canonical URI where the security.txt file is located.
   late final pulumi.Output<List<String>?> canonicals;
+
   /// Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
   late final pulumi.Output<List<String>> contacts;
+
   /// Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
   late final pulumi.Output<bool> enabled;
+
   /// URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field.
   late final pulumi.Output<List<String>?> encryptions;
+
   /// RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
   late final pulumi.Output<String> expires;
+
   /// Link(s) to any security-related job positions.
   late final pulumi.Output<List<String>?> hirings;
+
   /// Link(s) to where a vulnerability disclosure policy is located.
   late final pulumi.Output<List<String>?> policies;
+
   /// Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
   late final pulumi.Output<String> preferredLanguages;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -287,19 +297,55 @@ class SecurityTxt extends pulumi.CustomResource {
     SecurityTxtArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/securityTxt:SecurityTxt',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    acknowledgments = registerOutput<List<String>?>('acknowledgments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    canonicals = registerOutput<List<String>?>('canonicals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    contacts = registerOutput<List<String>>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/securityTxt:SecurityTxt',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    acknowledgments = registerOutput<List<String>?>(
+      'acknowledgments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    canonicals = registerOutput<List<String>?>(
+      'canonicals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    contacts = registerOutput<List<String>>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    encryptions = registerOutput<List<String>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptions = registerOutput<List<String>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     expires = registerOutput<String>('expires');
-    hirings = registerOutput<List<String>?>('hirings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policies = registerOutput<List<String>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hirings = registerOutput<List<String>?>(
+      'hirings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policies = registerOutput<List<String>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     preferredLanguages = registerOutput<String>('preferredLanguages');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -323,19 +369,55 @@ class SecurityTxt extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/securityTxt:SecurityTxt',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acknowledgments = registerOutput<List<String>?>('acknowledgments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    canonicals = registerOutput<List<String>?>('canonicals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    contacts = registerOutput<List<String>>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/securityTxt:SecurityTxt',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acknowledgments = registerOutput<List<String>?>(
+      'acknowledgments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    canonicals = registerOutput<List<String>?>(
+      'canonicals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    contacts = registerOutput<List<String>>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    encryptions = registerOutput<List<String>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptions = registerOutput<List<String>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     expires = registerOutput<String>('expires');
-    hirings = registerOutput<List<String>?>('hirings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policies = registerOutput<List<String>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hirings = registerOutput<List<String>?>(
+      'hirings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policies = registerOutput<List<String>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     preferredLanguages = registerOutput<String>('preferredLanguages');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -349,14 +431,50 @@ class SecurityTxt extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acknowledgments = registerOutput<List<String>?>('acknowledgments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    canonicals = registerOutput<List<String>?>('canonicals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    contacts = registerOutput<List<String>>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    acknowledgments = registerOutput<List<String>?>(
+      'acknowledgments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    canonicals = registerOutput<List<String>?>(
+      'canonicals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    contacts = registerOutput<List<String>>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    encryptions = registerOutput<List<String>?>('encryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptions = registerOutput<List<String>?>(
+      'encryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     expires = registerOutput<String>('expires');
-    hirings = registerOutput<List<String>?>('hirings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    policies = registerOutput<List<String>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hirings = registerOutput<List<String>?>(
+      'hirings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    policies = registerOutput<List<String>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     preferredLanguages = registerOutput<String>('preferredLanguages');
     zoneId = registerOutput<String>('zoneId');
   }

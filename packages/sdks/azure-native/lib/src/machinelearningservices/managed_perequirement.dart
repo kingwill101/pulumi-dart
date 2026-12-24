@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ManagedPERequirement implements pulumi.PulumiEnum<String> {
+enum ManagedPERequirement(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   required("Required"),
   notRequired("NotRequired"),
   notApplicable("NotApplicable");
 
-  const ManagedPERequirement(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedPERequirement fromValue(String value) {
-    for (final item in ManagedPERequirement.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedPERequirement value: $value');
-  }
+  static ManagedPERequirement fromValue(String value) => switch (value) {
+    "Required" => .required,
+    "NotRequired" => .notRequired,
+    "NotApplicable" => .notApplicable,
+    _ => throw ArgumentError('Unknown ManagedPERequirement value: $value'),
+  };
 }

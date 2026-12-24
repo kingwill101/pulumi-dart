@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainClockTimerCatchUp {
+class const DomainClockTimerCatchUp({
   /// Specifies the limit for how much time the guest clock can catch up in one adjustment.
-  final pulumi.Input<double?>? limit;
+  final pulumi.Input<double?>? limit,
+
   /// Sets the rate at which the clock can be adjusted to catch up lost time.
-  final pulumi.Input<double?>? slew;
+  final pulumi.Input<double?>? slew,
+
   /// Defines the time difference threshold at which catch-up adjustments are triggered.
-  final pulumi.Input<double?>? threshold;
-
-  /// Creates a new [DomainClockTimerCatchUp].
-  /// [limit] Specifies the limit for how much time the guest clock can catch up in one adjustment.
-  /// [slew] Sets the rate at which the clock can be adjusted to catch up lost time.
-  /// [threshold] Defines the time difference threshold at which catch-up adjustments are triggered.
-  const DomainClockTimerCatchUp({
-    this.limit,
-    this.slew,
-    this.threshold,
-  });
-
+  final pulumi.Input<double?>? threshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'limit': ?limit,
@@ -28,11 +20,14 @@ class DomainClockTimerCatchUp {
     };
   }
 
-  factory DomainClockTimerCatchUp.fromMap(Map<String, dynamic> map) {
-    return DomainClockTimerCatchUp(
-      limit: (() { final guardedValue = map['limit']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      slew: (() { final guardedValue = map['slew']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      threshold: (() { final guardedValue = map['threshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limit: pulumi.decodeOptionalInput(map['limit'], pulumi.decodeNumber),
+      slew: pulumi.decodeOptionalInput(map['slew'], pulumi.decodeNumber),
+      threshold: pulumi.decodeOptionalInput(
+        map['threshold'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

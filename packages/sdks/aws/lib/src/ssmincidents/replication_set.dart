@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_set_args.dart';
 import 'replication_set_region.dart';
 import 'replication_set_state.dart';
@@ -611,19 +612,26 @@ import 'replication_set_state.dart';
 class ReplicationSet extends pulumi.CustomResource {
   /// The ARN of the replication set.
   late final pulumi.Output<String> arn;
+
   /// The ARN of the user who created the replication set.
   late final pulumi.Output<String> createdBy;
+
   /// If `true`, the last region in a replication set cannot be deleted.
   late final pulumi.Output<bool> deletionProtected;
+
   /// A timestamp showing when the replication set was last modified.
   late final pulumi.Output<String> lastModifiedBy;
+
   /// The replication set's Regions. Use `regions` instead.
   late final pulumi.Output<List<ReplicationSetRegion>> region;
+
   /// The replication set's Regions.
   late final pulumi.Output<List<ReplicationSetRegion>> regions;
+
   /// The current status of the Region.
   /// * Valid Values: `ACTIVE` | `CREATING` | `UPDATING` | `DELETING` | `FAILED`
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// For information about the maximum allowed number of Regions and tag value constraints, see [CreateReplicationSet in the *AWS Systems Manager Incident Manager API Reference*](https://docs.aws.amazon.com/incident-manager/latest/APIReference/API_CreateReplicationSet.html).
@@ -638,6 +646,7 @@ class ReplicationSet extends pulumi.CustomResource {
   ///
   /// &gt; **NOTE:** If possible, create all the customer managed keys you need (using the deploy command) before you create the replication set, or create the keys and replication set in the same deploy command. Otherwise, to delete a replication set, you must run one deploy command to delete the replication set and another to delete the AWS KMS keys used by the replication set. Deleting the AWS KMS keys before deleting the replication set results in an error. In that case, you must manually reenable the deleted key using the AWS Management Console before you can delete the replication set.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -650,20 +659,44 @@ class ReplicationSet extends pulumi.CustomResource {
     ReplicationSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssmincidents/replicationSet:ReplicationSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssmincidents/replicationSet:ReplicationSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdBy = registerOutput<String>('createdBy');
     deletionProtected = registerOutput<bool>('deletionProtected');
     lastModifiedBy = registerOutput<String>('lastModifiedBy');
-    region = registerOutput<List<ReplicationSetRegion>>('region', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    regions = registerOutput<List<ReplicationSetRegion>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    region = registerOutput<List<ReplicationSetRegion>>(
+      'region',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
+    regions = registerOutput<List<ReplicationSetRegion>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ReplicationSet] resource's state with the given [name] and [id].
@@ -685,20 +718,44 @@ class ReplicationSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssmincidents/replicationSet:ReplicationSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssmincidents/replicationSet:ReplicationSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdBy = registerOutput<String>('createdBy');
     deletionProtected = registerOutput<bool>('deletionProtected');
     lastModifiedBy = registerOutput<String>('lastModifiedBy');
-    region = registerOutput<List<ReplicationSetRegion>>('region', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    regions = registerOutput<List<ReplicationSetRegion>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    region = registerOutput<List<ReplicationSetRegion>>(
+      'region',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
+    regions = registerOutput<List<ReplicationSetRegion>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ReplicationSet] resource.
@@ -714,10 +771,34 @@ class ReplicationSet extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     deletionProtected = registerOutput<bool>('deletionProtected');
     lastModifiedBy = registerOutput<String>('lastModifiedBy');
-    region = registerOutput<List<ReplicationSetRegion>>('region', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    regions = registerOutput<List<ReplicationSetRegion>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    region = registerOutput<List<ReplicationSetRegion>>(
+      'region',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
+    regions = registerOutput<List<ReplicationSetRegion>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

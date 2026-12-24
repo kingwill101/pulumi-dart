@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolume.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_volume_args_doc}
-class GetVolumeArgs {
+class const GetVolumeArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the volume.
-  final pulumi.Input<String> volumeName;
-
-  /// Creates a new [GetVolumeArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [volumeName] The name of the volume.
-  const GetVolumeArgs({
-    required this.resourceGroupName,
-    required this.volumeName,
-  });
-
+  required final pulumi.Input<String> volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetVolumeArgs {
     };
   }
 
-  factory GetVolumeArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      volumeName: pulumi.Input.fromValue(map['volumeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeInput(map['volumeName'], pulumi.decodeString),
     );
   }
 }

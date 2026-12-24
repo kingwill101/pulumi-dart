@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'streaming_config.dart';
 
 /// {@template pulumi_securitycenter_v1_folder_notification_config_args_doc}
 /// The set of arguments for FolderNotificationConfig.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_folder_notification_config_args_doc}
-class FolderNotificationConfigArgs {
+class const FolderNotificationConfigArgs({
   /// Required. Unique identifier provided by the client within the parent scope. It must be between 1 and 128 characters and contain alphanumeric characters, underscores, or hyphens only.
-  final pulumi.Input<String> configId;
+  required final pulumi.Input<String> configId,
+
   /// The description of the notification config (max of 1024 characters).
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> folderId;
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> folderId,
+
   /// The relative resource name of this notification config. See: https://cloud.google.com/apis/design/resource_names#relative_resource_name Example: "organizations/{organization_id}/notificationConfigs/notify_public_bucket", "folders/{folder_id}/notificationConfigs/notify_public_bucket", or "projects/{project_id}/notificationConfigs/notify_public_bucket".
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Pub/Sub topic to send notifications to. Its format is "projects/[project_id]/topics/[topic]".
-  final pulumi.Input<String?>? pubsubTopic;
+  final pulumi.Input<String?>? pubsubTopic,
+
   /// The config for triggering streaming-based notifications.
-  final pulumi.Input<StreamingConfig?>? streamingConfig;
-
-  /// Creates a new [FolderNotificationConfigArgs].
-  /// [configId] Required. Unique identifier provided by the client within the parent scope. It must be between 1 and 128 characters and contain alphanumeric characters, underscores, or hyphens only.
-  /// [description] The description of the notification config (max of 1024 characters).
-  /// [folderId] Required.
-  /// [name] The relative resource name of this notification config. See: https://cloud.google.com/apis/design/resource_names#relative_resource_name Example: "organizations/{organization_id}/notificationConfigs/notify_public_bucket", "folders/{folder_id}/notificationConfigs/notify_public_bucket", or "projects/{project_id}/notificationConfigs/notify_public_bucket".
-  /// [pubsubTopic] The Pub/Sub topic to send notifications to. Its format is "projects/[project_id]/topics/[topic]".
-  /// [streamingConfig] The config for triggering streaming-based notifications.
-  const FolderNotificationConfigArgs({
-    required this.configId,
-    this.description,
-    required this.folderId,
-    this.name,
-    this.pubsubTopic,
-    this.streamingConfig,
-  });
-
+  final pulumi.Input<StreamingConfig?>? streamingConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configId': configId,
@@ -43,18 +32,31 @@ class FolderNotificationConfigArgs {
       'folderId': folderId,
       'name': ?name,
       'pubsubTopic': ?pubsubTopic,
-      'streamingConfig': ?pulumi.Input.mapOptionalInputValue<StreamingConfig, Map<String, dynamic>>(streamingConfig, (value) => value.toMap()),
+      'streamingConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            StreamingConfig,
+            Map<String, dynamic>
+          >(streamingConfig, (value) => value.toMap()),
     };
   }
 
-  factory FolderNotificationConfigArgs.fromMap(Map<String, dynamic> map) {
-    return FolderNotificationConfigArgs(
-      configId: pulumi.Input.fromValue(map['configId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folderId: pulumi.Input.fromValue(map['folderId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pubsubTopic: (() { final guardedValue = map['pubsubTopic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streamingConfig: (() { final guardedValue = map['streamingConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configId: pulumi.decodeInput(map['configId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      folderId: pulumi.decodeInput(map['folderId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      pubsubTopic: pulumi.decodeOptionalInput(
+        map['pubsubTopic'],
+        pulumi.decodeString,
+      ),
+      streamingConfig: pulumi.decodeOptionalObjectInput(
+        map['streamingConfig'],
+        StreamingConfig.fromMap,
+      ),
     );
   }
 }

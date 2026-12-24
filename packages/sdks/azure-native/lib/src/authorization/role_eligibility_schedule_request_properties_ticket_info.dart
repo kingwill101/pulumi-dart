@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ticket Info of the role eligibility
-class RoleEligibilityScheduleRequestPropertiesTicketInfo {
+class const RoleEligibilityScheduleRequestPropertiesTicketInfo({
   /// Ticket number for the role eligibility
-  final pulumi.Input<String?>? ticketNumber;
+  final pulumi.Input<String?>? ticketNumber,
+
   /// Ticket system name for the role eligibility
-  final pulumi.Input<String?>? ticketSystem;
-
-  /// Creates a new [RoleEligibilityScheduleRequestPropertiesTicketInfo].
-  /// [ticketNumber] Ticket number for the role eligibility
-  /// [ticketSystem] Ticket system name for the role eligibility
-  const RoleEligibilityScheduleRequestPropertiesTicketInfo({
-    this.ticketNumber,
-    this.ticketSystem,
-  });
-
+  final pulumi.Input<String?>? ticketSystem,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ticketNumber': ?ticketNumber,
@@ -24,10 +17,16 @@ class RoleEligibilityScheduleRequestPropertiesTicketInfo {
     };
   }
 
-  factory RoleEligibilityScheduleRequestPropertiesTicketInfo.fromMap(Map<String, dynamic> map) {
-    return RoleEligibilityScheduleRequestPropertiesTicketInfo(
-      ticketNumber: (() { final guardedValue = map['ticketNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ticketSystem: (() { final guardedValue = map['ticketSystem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ticketNumber: pulumi.decodeOptionalInput(
+        map['ticketNumber'],
+        pulumi.decodeString,
+      ),
+      ticketSystem: pulumi.decodeOptionalInput(
+        map['ticketSystem'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

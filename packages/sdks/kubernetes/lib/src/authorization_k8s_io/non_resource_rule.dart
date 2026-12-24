@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NonResourceRule holds information that describes a rule for the non-resource
-class NonResourceRule {
+class const NonResourceRule({
   /// nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path.  "*" means all.
-  final pulumi.Input<List<String>?>? nonResourceURLs;
+  final pulumi.Input<List<String>?>? nonResourceURLs,
+
   /// verbs is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
-  final pulumi.Input<List<String>> verbs;
-
-  /// Creates a new [NonResourceRule].
-  /// [nonResourceURLs] nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path.  "*" means all.
-  /// [verbs] verbs is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
-  const NonResourceRule({
-    this.nonResourceURLs,
-    required this.verbs,
-  });
-
+  required final pulumi.Input<List<String>> verbs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nonResourceURLs': ?nonResourceURLs,
@@ -24,10 +17,16 @@ class NonResourceRule {
     };
   }
 
-  factory NonResourceRule.fromMap(Map<String, dynamic> map) {
-    return NonResourceRule(
-      nonResourceURLs: (() { final guardedValue = map['nonResourceURLs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      verbs: pulumi.Input.fromValue((map['verbs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nonResourceURLs: pulumi.decodeOptionalInput(
+        map['nonResourceURLs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      verbs: pulumi.decodeInput(
+        map['verbs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'error_response.dart';
 import 'my_sqlserver_args.dart';
 import 'system_data_response.dart';
@@ -220,36 +221,52 @@ import 'system_data_response.dart';
 class MySQLServer extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// mysql server edition.
   late final pulumi.Output<String?> edition;
+
   /// The list of errors.
   late final pulumi.Output<List<ErrorResponse>?> errors;
+
   /// The Server IP/host name.
   late final pulumi.Output<List<String>?> hostIp;
+
   /// The Server IP/host name.
   late final pulumi.Output<String> hostName;
+
   /// Resource labels.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// discovery Machine Id
   late final pulumi.Output<String?> machineId;
+
   /// The mysql server version.
   late final pulumi.Output<String?> mysqlVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The number of database.
   late final pulumi.Output<double?> numberOfDatabase;
+
   /// MySQL Server port number
   late final pulumi.Output<String> portNumber;
+
   /// Gets or sets the provisioning state.
   late final pulumi.Output<String?> provisioningState;
+
   /// Time when mysql version support end.
   late final pulumi.Output<String?> supportEndIn;
+
   /// mysql version support status.
   late final pulumi.Output<String?> supportStatus;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -262,17 +279,35 @@ class MySQLServer extends pulumi.CustomResource {
     MySQLServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:mysqldiscovery:MySQLServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:mysqldiscovery:MySQLServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     edition = registerOutput<String?>('edition');
-    errors = registerOutput<List<ErrorResponse>?>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ErrorResponse>(guardedValue, (value) => ErrorResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    hostIp = registerOutput<List<String>?>('hostIp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<ErrorResponse>?>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ErrorResponse.fromMap),
+      ),
+    );
+    hostIp = registerOutput<List<String>?>(
+      'hostIp',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hostName = registerOutput<String>('hostName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     machineId = registerOutput<String?>('machineId');
     mysqlVersion = registerOutput<String?>('mysqlVersion');
     this.name = registerOutput<String>('name');
@@ -281,8 +316,18 @@ class MySQLServer extends pulumi.CustomResource {
     provisioningState = registerOutput<String?>('provisioningState');
     supportEndIn = registerOutput<String?>('supportEndIn');
     supportStatus = registerOutput<String?>('supportStatus');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -297,20 +342,48 @@ class MySQLServer extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     edition = registerOutput<String?>('edition');
-    errors = registerOutput<List<ErrorResponse>?>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ErrorResponse>(guardedValue, (value) => ErrorResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    hostIp = registerOutput<List<String>?>('hostIp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<ErrorResponse>?>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ErrorResponse.fromMap),
+      ),
+    );
+    hostIp = registerOutput<List<String>?>(
+      'hostIp',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hostName = registerOutput<String>('hostName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     machineId = registerOutput<String?>('machineId');
     mysqlVersion = registerOutput<String?>('mysqlVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numberOfDatabase = registerOutput<double?>('numberOfDatabase');
     portNumber = registerOutput<String>('portNumber');
     provisioningState = registerOutput<String?>('provisioningState');
     supportEndIn = registerOutput<String?>('supportEndIn');
     supportStatus = registerOutput<String?>('supportStatus');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

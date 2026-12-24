@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The search algorithm specified for the Study.
-enum GoogleCloudAiplatformV1StudySpecAlgorithm implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAiplatformV1StudySpecAlgorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   algorithmUnspecified("ALGORITHM_UNSPECIFIED"),
   gridSearch("GRID_SEARCH"),
   randomSearch("RANDOM_SEARCH");
 
-  const GoogleCloudAiplatformV1StudySpecAlgorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAiplatformV1StudySpecAlgorithm fromValue(String value) {
-    for (final item in GoogleCloudAiplatformV1StudySpecAlgorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAiplatformV1StudySpecAlgorithm value: $value');
-  }
+  static GoogleCloudAiplatformV1StudySpecAlgorithm fromValue(String value) =>
+      switch (value) {
+        "ALGORITHM_UNSPECIFIED" => .algorithmUnspecified,
+        "GRID_SEARCH" => .gridSearch,
+        "RANDOM_SEARCH" => .randomSearch,
+        _ => throw ArgumentError(
+          'Unknown GoogleCloudAiplatformV1StudySpecAlgorithm value: $value',
+        ),
+      };
 }

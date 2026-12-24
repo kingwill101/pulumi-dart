@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_environment_args.dart';
 import 'cx_environment_state.dart';
 import 'cx_environment_version_config.dart';
@@ -367,17 +368,23 @@ class CxEnvironment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human-readable description of the environment. The maximum length is 500 characters. If exceeded, the request is rejected.
   late final pulumi.Output<String?> description;
+
   /// The human-readable name of the environment (unique in an agent). Limit of 64 characters.
   late final pulumi.Output<String> displayName;
+
   /// The name of the environment.
   late final pulumi.Output<String> name;
+
   /// The Agent to create an Environment for.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;.
   late final pulumi.Output<String?> parent;
+
   /// Update time of this environment. A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
+
   /// A list of configurations for flow versions. You should include version configs for all flows that are reachable from [Start Flow][Agent.start_flow] in the agent. Otherwise, an error will be returned.
   /// Structure is documented below.
   late final pulumi.Output<List<CxEnvironmentVersionConfig>> versionConfigs;
@@ -391,18 +398,25 @@ class CxEnvironment extends pulumi.CustomResource {
     CxEnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxEnvironment:CxEnvironment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/cxEnvironment:CxEnvironment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
     updateTime = registerOutput<String>('updateTime');
-    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxEnvironmentVersionConfig>(guardedValue, (value) => CxEnvironmentVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>(
+      'versionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxEnvironmentVersionConfig.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [CxEnvironment] resource's state with the given [name] and [id].
@@ -424,18 +438,25 @@ class CxEnvironment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxEnvironment:CxEnvironment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/cxEnvironment:CxEnvironment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
     updateTime = registerOutput<String>('updateTime');
-    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxEnvironmentVersionConfig>(guardedValue, (value) => CxEnvironmentVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>(
+      'versionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxEnvironmentVersionConfig.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CxEnvironment] resource.
@@ -450,9 +471,16 @@ class CxEnvironment extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
     updateTime = registerOutput<String>('updateTime');
-    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxEnvironmentVersionConfig>(guardedValue, (value) => CxEnvironmentVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs = registerOutput<List<CxEnvironmentVersionConfig>>(
+      'versionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxEnvironmentVersionConfig.fromMap),
+      ),
+    );
   }
 }

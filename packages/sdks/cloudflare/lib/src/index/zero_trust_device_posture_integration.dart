@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_posture_integration_args.dart';
 import 'zero_trust_device_posture_integration_config.dart';
 import 'zero_trust_device_posture_integration_state.dart';
@@ -185,12 +186,16 @@ import 'zero_trust_device_posture_integration_state.dart';
 /// ```
 class ZeroTrustDevicePostureIntegration extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The configuration object containing third-party integration information.
   late final pulumi.Output<ZeroTrustDevicePostureIntegrationConfig> config;
+
   /// The interval between each posture check with the third-party API. Use `m` for minutes (e.g. `5m`) and `h` for hours (e.g. `12h`).
   late final pulumi.Output<String> interval;
+
   /// The name of the device posture integration.
   late final pulumi.Output<String> name;
+
   /// The type of device posture integration.
   /// Available values: "workspace*one", "crowdstrike*s2s", "uptycs", "intune", "kolide", "tanium*s2s", "sentinelone*s2s", "customS2s".
   late final pulumi.Output<String> type;
@@ -204,13 +209,19 @@ class ZeroTrustDevicePostureIntegration extends pulumi.CustomResource {
     ZeroTrustDevicePostureIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDevicePostureIntegration:ZeroTrustDevicePostureIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDevicePostureIntegration:ZeroTrustDevicePostureIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDevicePostureIntegrationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDevicePostureIntegrationConfig.fromMap,
+      ),
+    );
     interval = registerOutput<String>('interval');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -235,13 +246,19 @@ class ZeroTrustDevicePostureIntegration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDevicePostureIntegration:ZeroTrustDevicePostureIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDevicePostureIntegration:ZeroTrustDevicePostureIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDevicePostureIntegrationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDevicePostureIntegrationConfig.fromMap,
+      ),
+    );
     interval = registerOutput<String>('interval');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -257,9 +274,15 @@ class ZeroTrustDevicePostureIntegration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDevicePostureIntegrationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustDevicePostureIntegrationConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDevicePostureIntegrationConfig.fromMap,
+      ),
+    );
     interval = registerOutput<String>('interval');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

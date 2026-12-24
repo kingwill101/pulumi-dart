@@ -1,31 +1,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'partner_attachment_args.dart';
 import 'partner_attachment_bgp.dart';
 import 'partner_attachment_state.dart';
 
 class PartnerAttachment extends pulumi.CustomResource {
   late final pulumi.Output<PartnerAttachmentBgp> bgp;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
   late final pulumi.Output<String?> bgpAuthKeyWo;
+
   /// The children uuids of Partner Attachment
   late final pulumi.Output<List<String>> childrens;
+
   /// The connection bandwidth in Mbps
   late final pulumi.Output<int> connectionBandwidthInMbps;
+
   /// The date and time when the Partner Attachment was created
   late final pulumi.Output<String> createdAt;
+
   /// The NaaS provider
   late final pulumi.Output<String> naasProvider;
+
   /// The name of the Partner Attachment
   late final pulumi.Output<String> name;
+
   /// The UUID of the Parent Partner Attachment
   late final pulumi.Output<String?> parentUuid;
+
   /// The redundancy zone for the NaaS
   late final pulumi.Output<String> redundancyZone;
+
   /// The region where the Partner Attachment will be created
   late final pulumi.Output<String> region;
+
   /// The state of the Partner Attachment
   late final pulumi.Output<String> state;
+
   /// The list of VPC IDs to attach the Partner Attachment to
   late final pulumi.Output<List<String>> vpcIds;
 
@@ -38,16 +50,28 @@ class PartnerAttachment extends pulumi.CustomResource {
     PartnerAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/partnerAttachment:PartnerAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['bgpAuthKeyWo'],
-        ) {
-    bgp = registerOutput<PartnerAttachmentBgp>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PartnerAttachmentBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/partnerAttachment:PartnerAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['bgpAuthKeyWo'],
+       ) {
+    bgp = registerOutput<PartnerAttachmentBgp>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PartnerAttachmentBgp.fromMap),
+    );
     bgpAuthKeyWo = registerOutput<String?>('bgpAuthKeyWo', isSecret: true);
-    childrens = registerOutput<List<String>>('childrens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionBandwidthInMbps = registerOutput<int>('connectionBandwidthInMbps');
+    childrens = registerOutput<List<String>>(
+      'childrens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionBandwidthInMbps = registerOutput<int>(
+      'connectionBandwidthInMbps',
+    );
     createdAt = registerOutput<String>('createdAt');
     naasProvider = registerOutput<String>('naasProvider');
     this.name = registerOutput<String>('name');
@@ -55,7 +79,13 @@ class PartnerAttachment extends pulumi.CustomResource {
     redundancyZone = registerOutput<String>('redundancyZone');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    vpcIds = registerOutput<List<String>>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [PartnerAttachment] resource's state with the given [name] and [id].
@@ -77,15 +107,27 @@ class PartnerAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/partnerAttachment:PartnerAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bgp = registerOutput<PartnerAttachmentBgp>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PartnerAttachmentBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/partnerAttachment:PartnerAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bgp = registerOutput<PartnerAttachmentBgp>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PartnerAttachmentBgp.fromMap),
+    );
     bgpAuthKeyWo = registerOutput<String?>('bgpAuthKeyWo', isSecret: true);
-    childrens = registerOutput<List<String>>('childrens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionBandwidthInMbps = registerOutput<int>('connectionBandwidthInMbps');
+    childrens = registerOutput<List<String>>(
+      'childrens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionBandwidthInMbps = registerOutput<int>(
+      'connectionBandwidthInMbps',
+    );
     createdAt = registerOutput<String>('createdAt');
     naasProvider = registerOutput<String>('naasProvider');
     this.name = registerOutput<String>('name');
@@ -93,7 +135,13 @@ class PartnerAttachment extends pulumi.CustomResource {
     redundancyZone = registerOutput<String>('redundancyZone');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    vpcIds = registerOutput<List<String>>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PartnerAttachment] resource.
@@ -103,20 +151,38 @@ class PartnerAttachment extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['bgpAuthKeyWo'],
+        additionalSecretOutputs: const ['bgpAuthKeyWo'],
         isResourceReference: true,
       ) {
-    bgp = registerOutput<PartnerAttachmentBgp>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PartnerAttachmentBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgp = registerOutput<PartnerAttachmentBgp>(
+      'bgp',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PartnerAttachmentBgp.fromMap),
+    );
     bgpAuthKeyWo = registerOutput<String?>('bgpAuthKeyWo', isSecret: true);
-    childrens = registerOutput<List<String>>('childrens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionBandwidthInMbps = registerOutput<int>('connectionBandwidthInMbps');
+    childrens = registerOutput<List<String>>(
+      'childrens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionBandwidthInMbps = registerOutput<int>(
+      'connectionBandwidthInMbps',
+    );
     createdAt = registerOutput<String>('createdAt');
     naasProvider = registerOutput<String>('naasProvider');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentUuid = registerOutput<String?>('parentUuid');
     redundancyZone = registerOutput<String>('redundancyZone');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    vpcIds = registerOutput<List<String>>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

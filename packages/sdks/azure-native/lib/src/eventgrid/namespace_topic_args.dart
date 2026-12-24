@@ -10,14 +10,19 @@ class NamespaceTopicArgs {
   /// Event retention for the namespace topic expressed in days. The property default value is 1 day.
   /// Min event retention duration value is 1 day and max event retention duration value is 1 day.
   final pulumi.Input<int?>? eventRetentionInDays;
+
   /// This determines the format that is expected for incoming events published to the topic.
   final pulumi.Input<dynamic>? inputSchema;
+
   /// Name of the namespace.
   final pulumi.Input<String> namespaceName;
+
   /// Publisher type of the namespace topic.
   final pulumi.Input<dynamic>? publisherType;
+
   /// The name of the resource group within the user's subscription.
   final pulumi.Input<String> resourceGroupName;
+
   /// Name of the namespace topic.
   final pulumi.Input<String?>? topicName;
 
@@ -28,14 +33,15 @@ class NamespaceTopicArgs {
   /// [publisherType] Publisher type of the namespace topic.
   /// [resourceGroupName] The name of the resource group within the user's subscription.
   /// [topicName] Name of the namespace topic.
-  NamespaceTopicArgs({
+  new({
     this.eventRetentionInDays,
     pulumi.Input<dynamic>? inputSchema,
     required this.namespaceName,
     this.publisherType,
     required this.resourceGroupName,
     this.topicName,
-  }) : inputSchema = inputSchema ?? pulumi.Input.fromValue('CloudEventSchemaV1_0');
+  }) : inputSchema =
+           inputSchema ?? pulumi.Input.fromValue('CloudEventSchemaV1_0');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -48,14 +54,32 @@ class NamespaceTopicArgs {
     };
   }
 
-  factory NamespaceTopicArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceTopicArgs(
-      eventRetentionInDays: (() { final guardedValue = map['eventRetentionInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      inputSchema: (() { final guardedValue = map['inputSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      publisherType: (() { final guardedValue = map['publisherType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicName: (() { final guardedValue = map['topicName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventRetentionInDays: pulumi.decodeOptionalInput(
+        map['eventRetentionInDays'],
+        pulumi.decodeInt,
+      ),
+      inputSchema: pulumi.decodeOptionalInput(
+        map['inputSchema'],
+        (value) => value,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      publisherType: pulumi.decodeOptionalInput(
+        map['publisherType'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicName: pulumi.decodeOptionalInput(
+        map['topicName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

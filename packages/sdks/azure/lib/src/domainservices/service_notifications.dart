@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceNotifications {
+class const ServiceNotifications({
   /// A list of additional email addresses to notify when there are alerts in the managed domain.
-  final pulumi.Input<List<String>?>? additionalRecipients;
+  final pulumi.Input<List<String>?>? additionalRecipients,
+
   /// Whether to notify members of the _AAD DC Administrators_ group when there are alerts in the managed domain.
-  final pulumi.Input<bool?>? notifyDcAdmins;
+  final pulumi.Input<bool?>? notifyDcAdmins,
+
   /// Whether to notify all Global Administrators when there are alerts in the managed domain.
-  final pulumi.Input<bool?>? notifyGlobalAdmins;
-
-  /// Creates a new [ServiceNotifications].
-  /// [additionalRecipients] A list of additional email addresses to notify when there are alerts in the managed domain.
-  /// [notifyDcAdmins] Whether to notify members of the _AAD DC Administrators_ group when there are alerts in the managed domain.
-  /// [notifyGlobalAdmins] Whether to notify all Global Administrators when there are alerts in the managed domain.
-  const ServiceNotifications({
-    this.additionalRecipients,
-    this.notifyDcAdmins,
-    this.notifyGlobalAdmins,
-  });
-
+  final pulumi.Input<bool?>? notifyGlobalAdmins,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalRecipients': ?additionalRecipients,
@@ -28,11 +20,20 @@ class ServiceNotifications {
     };
   }
 
-  factory ServiceNotifications.fromMap(Map<String, dynamic> map) {
-    return ServiceNotifications(
-      additionalRecipients: (() { final guardedValue = map['additionalRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notifyDcAdmins: (() { final guardedValue = map['notifyDcAdmins']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notifyGlobalAdmins: (() { final guardedValue = map['notifyGlobalAdmins']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalRecipients: pulumi.decodeOptionalInput(
+        map['additionalRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notifyDcAdmins: pulumi.decodeOptionalInput(
+        map['notifyDcAdmins'],
+        pulumi.decodeBool,
+      ),
+      notifyGlobalAdmins: pulumi.decodeOptionalInput(
+        map['notifyGlobalAdmins'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

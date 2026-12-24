@@ -1,42 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_agent_versions_agent_version_summary_guardrail_configuration.dart';
 
-class GetAgentAgentVersionsAgentVersionSummary {
+class const GetAgentAgentVersionsAgentVersionSummary({
   /// Name of agent to which the version belongs.
-  final pulumi.Input<String> agentName;
+  required final pulumi.Input<String> agentName,
+
   /// Status of the agent to which the version belongs.
-  final pulumi.Input<String> agentStatus;
+  required final pulumi.Input<String> agentStatus,
+
   /// Version of the agent.
-  final pulumi.Input<String> agentVersion;
+  required final pulumi.Input<String> agentVersion,
+
   /// Time at which the version was created.
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Description of the version of the agent.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Details about the guardrail associated with the agent. See `guardrailConfiguration` Block.
-  final pulumi.Input<List<GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration>?>? guardrailConfigurations;
+  final pulumi.Input<
+    List<GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration>?
+  >?
+  guardrailConfigurations,
+
   /// Time at which the version was last updated.
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetAgentAgentVersionsAgentVersionSummary].
-  /// [agentName] Name of agent to which the version belongs.
-  /// [agentStatus] Status of the agent to which the version belongs.
-  /// [agentVersion] Version of the agent.
-  /// [createdAt] Time at which the version was created.
-  /// [description] Description of the version of the agent.
-  /// [guardrailConfigurations] Details about the guardrail associated with the agent. See `guardrailConfiguration` Block.
-  /// [updatedAt] Time at which the version was last updated.
-  const GetAgentAgentVersionsAgentVersionSummary({
-    required this.agentName,
-    required this.agentStatus,
-    required this.agentVersion,
-    required this.createdAt,
-    required this.description,
-    this.guardrailConfigurations,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentName': agentName,
@@ -44,20 +36,43 @@ class GetAgentAgentVersionsAgentVersionSummary {
       'agentVersion': agentVersion,
       'createdAt': createdAt,
       'description': description,
-      'guardrailConfigurations': ?pulumi.Input.mapOptionalInputValue<List<GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration>, List<Map<String, dynamic>>>(guardrailConfigurations, (value) => pulumi.Input.encodeList<GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'guardrailConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration
+            >,
+            List<Map<String, dynamic>>
+          >(
+            guardrailConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'updatedAt': updatedAt,
     };
   }
 
-  factory GetAgentAgentVersionsAgentVersionSummary.fromMap(Map<String, dynamic> map) {
-    return GetAgentAgentVersionsAgentVersionSummary(
-      agentName: pulumi.Input.fromValue(map['agentName'] as String),
-      agentStatus: pulumi.Input.fromValue(map['agentStatus'] as String),
-      agentVersion: pulumi.Input.fromValue(map['agentVersion'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      guardrailConfigurations: (() { final guardedValue = map['guardrailConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration>(guardedValue, (value) => GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentName: pulumi.decodeInput(map['agentName'], pulumi.decodeString),
+      agentStatus: pulumi.decodeInput(map['agentStatus'], pulumi.decodeString),
+      agentVersion: pulumi.decodeInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      guardrailConfigurations: pulumi.decodeOptionalInput(
+        map['guardrailConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAgentAgentVersionsAgentVersionSummaryGuardrailConfiguration
+              .fromMap,
+        ),
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

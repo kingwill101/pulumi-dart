@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure security offering type.
-enum AzureSecurityOfferingType implements pulumi.PulumiEnum<String> {
+enum AzureSecurityOfferingType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nO("NO"),
   mDC("MDC");
 
-  const AzureSecurityOfferingType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureSecurityOfferingType fromValue(String value) {
-    for (final item in AzureSecurityOfferingType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureSecurityOfferingType value: $value');
-  }
+  static AzureSecurityOfferingType fromValue(String value) => switch (value) {
+    "NO" => .nO,
+    "MDC" => .mDC,
+    _ => throw ArgumentError('Unknown AzureSecurityOfferingType value: $value'),
+  };
 }

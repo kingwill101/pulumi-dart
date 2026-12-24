@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_iam_policy_args.dart';
 import 'get_instance_iam_policy_result.dart';
 import 'get_repository_iam_policy_args.dart';
@@ -141,11 +142,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:securesourcemanager/getInstanceIamPolicy:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:securesourcemanager/getInstanceIamPolicy:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for repository
@@ -285,9 +288,11 @@ pulumi.Output<GetRepositoryIamPolicyResult> getRepositoryIamPolicyOutput(
   GetRepositoryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:securesourcemanager/getRepositoryIamPolicy:getRepositoryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:securesourcemanager/getRepositoryIamPolicy:getRepositoryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryIamPolicyResult.fromMap);
 }

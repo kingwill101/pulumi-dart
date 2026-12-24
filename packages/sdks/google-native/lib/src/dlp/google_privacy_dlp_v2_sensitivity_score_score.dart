@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The sensitivity score applied to the resource.
-enum GooglePrivacyDlpV2SensitivityScoreScore implements pulumi.PulumiEnum<String> {
+enum GooglePrivacyDlpV2SensitivityScoreScore(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sensitivityScoreUnspecified("SENSITIVITY_SCORE_UNSPECIFIED"),
   sensitivityLow("SENSITIVITY_LOW"),
   sensitivityModerate("SENSITIVITY_MODERATE"),
   sensitivityHigh("SENSITIVITY_HIGH");
 
-  const GooglePrivacyDlpV2SensitivityScoreScore(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GooglePrivacyDlpV2SensitivityScoreScore fromValue(String value) {
-    for (final item in GooglePrivacyDlpV2SensitivityScoreScore.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GooglePrivacyDlpV2SensitivityScoreScore value: $value');
-  }
+  static GooglePrivacyDlpV2SensitivityScoreScore fromValue(String value) =>
+      switch (value) {
+        "SENSITIVITY_SCORE_UNSPECIFIED" => .sensitivityScoreUnspecified,
+        "SENSITIVITY_LOW" => .sensitivityLow,
+        "SENSITIVITY_MODERATE" => .sensitivityModerate,
+        "SENSITIVITY_HIGH" => .sensitivityHigh,
+        _ => throw ArgumentError(
+          'Unknown GooglePrivacyDlpV2SensitivityScoreScore value: $value',
+        ),
+      };
 }

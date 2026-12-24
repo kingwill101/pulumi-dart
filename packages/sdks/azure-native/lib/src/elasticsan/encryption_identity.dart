@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption identity for the volume group.
-class EncryptionIdentity {
+class const EncryptionIdentity({
   /// Resource identifier of the UserAssigned identity to be associated with server-side encryption on the volume group.
-  final pulumi.Input<String?>? encryptionUserAssignedIdentity;
-
-  /// Creates a new [EncryptionIdentity].
-  /// [encryptionUserAssignedIdentity] Resource identifier of the UserAssigned identity to be associated with server-side encryption on the volume group.
-  const EncryptionIdentity({
-    this.encryptionUserAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? encryptionUserAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionUserAssignedIdentity': ?encryptionUserAssignedIdentity,
     };
   }
 
-  factory EncryptionIdentity.fromMap(Map<String, dynamic> map) {
-    return EncryptionIdentity(
-      encryptionUserAssignedIdentity: (() { final guardedValue = map['encryptionUserAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionUserAssignedIdentity: pulumi.decodeOptionalInput(
+        map['encryptionUserAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

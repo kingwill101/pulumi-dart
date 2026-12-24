@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of host for Azure Arc SQL Server
-enum HostType implements pulumi.PulumiEnum<String> {
+enum HostType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureVirtualMachine("Azure Virtual Machine"),
   valueAzureVMWareVirtualMachine("Azure VMWare Virtual Machine"),
   valueAzureKubernetesService("Azure Kubernetes Service"),
@@ -16,16 +17,20 @@ enum HostType implements pulumi.PulumiEnum<String> {
   valueGCPVirtualMachine("GCP Virtual Machine"),
   valueOther("Other");
 
-  const HostType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HostType fromValue(String value) {
-    for (final item in HostType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HostType value: $value');
-  }
+  static HostType fromValue(String value) => switch (value) {
+    "Azure Virtual Machine" => .valueAzureVirtualMachine,
+    "Azure VMWare Virtual Machine" => .valueAzureVMWareVirtualMachine,
+    "Azure Kubernetes Service" => .valueAzureKubernetesService,
+    "AWS VMWare Virtual Machine" => .valueAWSVMWareVirtualMachine,
+    "AWS Kubernetes Service" => .valueAWSKubernetesService,
+    "GCP VMWare Virtual Machine" => .valueGCPVMWareVirtualMachine,
+    "GCP Kubernetes Service" => .valueGCPKubernetesService,
+    "Container" => .valueContainer,
+    "Virtual Machine" => .valueVirtualMachine,
+    "Physical Server" => .valuePhysicalServer,
+    "AWS Virtual Machine" => .valueAWSVirtualMachine,
+    "GCP Virtual Machine" => .valueGCPVirtualMachine,
+    "Other" => .valueOther,
+    _ => throw ArgumentError('Unknown HostType value: $value'),
+  };
 }

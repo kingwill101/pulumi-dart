@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkforceSourceIpConfig {
+class const WorkforceSourceIpConfig({
   /// A list of up to 10 CIDR values.
-  final pulumi.Input<List<String>> cidrs;
-
-  /// Creates a new [WorkforceSourceIpConfig].
-  /// [cidrs] A list of up to 10 CIDR values.
-  const WorkforceSourceIpConfig({
-    required this.cidrs,
-  });
-
+  required final pulumi.Input<List<String>> cidrs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidrs': cidrs,
-    };
+    return <String, dynamic>{'cidrs': cidrs};
   }
 
-  factory WorkforceSourceIpConfig.fromMap(Map<String, dynamic> map) {
-    return WorkforceSourceIpConfig(
-      cidrs: pulumi.Input.fromValue((map['cidrs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrs: pulumi.decodeInput(
+        map['cidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

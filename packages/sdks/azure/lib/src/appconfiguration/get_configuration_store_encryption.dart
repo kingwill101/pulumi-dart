@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationStoreEncryption {
-  final pulumi.Input<String> identityClientId;
-  final pulumi.Input<String> keyVaultKeyIdentifier;
-
-  /// Creates a new [GetConfigurationStoreEncryption].
-  /// [identityClientId] Required.
-  /// [keyVaultKeyIdentifier] Required.
-  const GetConfigurationStoreEncryption({
-    required this.identityClientId,
-    required this.keyVaultKeyIdentifier,
-  });
-
+class const GetConfigurationStoreEncryption({
+  required final pulumi.Input<String> identityClientId,
+  required final pulumi.Input<String> keyVaultKeyIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': identityClientId,
@@ -21,10 +13,16 @@ class GetConfigurationStoreEncryption {
     };
   }
 
-  factory GetConfigurationStoreEncryption.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationStoreEncryption(
-      identityClientId: pulumi.Input.fromValue(map['identityClientId'] as String),
-      keyVaultKeyIdentifier: pulumi.Input.fromValue(map['keyVaultKeyIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      keyVaultKeyIdentifier: pulumi.decodeInput(
+        map['keyVaultKeyIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

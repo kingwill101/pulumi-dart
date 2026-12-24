@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_elastic_san_args.dart';
 import 'get_elastic_san_result.dart';
 import 'get_private_endpoint_connection_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetElasticSanResult> getElasticSanOutput(
   GetElasticSanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elasticsan:getElasticSan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticSanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elasticsan:getElasticSan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticSanResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the Elastic San
@@ -61,15 +64,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elasticsan:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elasticsan:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get an Volume.
@@ -96,11 +102,13 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elasticsan:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elasticsan:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }
 
 /// Get an VolumeGroups.
@@ -127,11 +135,13 @@ pulumi.Output<GetVolumeGroupResult> getVolumeGroupOutput(
   GetVolumeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elasticsan:getVolumeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elasticsan:getVolumeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeGroupResult.fromMap);
 }
 
 /// Get a Volume Snapshot.
@@ -158,9 +168,11 @@ pulumi.Output<GetVolumeSnapshotResult> getVolumeSnapshotOutput(
   GetVolumeSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:elasticsan:getVolumeSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:elasticsan:getVolumeSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeSnapshotResult.fromMap);
 }

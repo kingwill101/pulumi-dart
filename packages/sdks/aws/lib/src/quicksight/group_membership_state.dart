@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GroupMembership resources.
-class GroupMembershipState {
+class const GroupMembershipState({
   /// ARN of the group membership.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// Name of the group in which the member will be added.
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// Name of the member to add to the group.
-  final pulumi.Input<String?>? memberName;
+  final pulumi.Input<String?>? memberName,
+
   /// Namespace that you want the user to be a part of. Defaults to `default`.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GroupMembershipState].
-  /// [arn] ARN of the group membership.
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [groupName] Name of the group in which the member will be added.
-  /// [memberName] Name of the member to add to the group.
-  /// [namespace] Namespace that you want the user to be a part of. Defaults to `default`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GroupMembershipState({
-    this.arn,
-    this.awsAccountId,
-    this.groupName,
-    this.memberName,
-    this.namespace,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -44,14 +33,26 @@ class GroupMembershipState {
     };
   }
 
-  factory GroupMembershipState.fromMap(Map<String, dynamic> map) {
-    return GroupMembershipState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberName: (() { final guardedValue = map['memberName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      memberName: pulumi.decodeOptionalInput(
+        map['memberName'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_pool_args.dart';
 import 'vpc_ipam_pool_source_resource.dart';
 import 'vpc_ipam_pool_state.dart';
@@ -900,46 +901,67 @@ import 'vpc_ipam_pool_state.dart';
 class VpcIpamPool extends pulumi.CustomResource {
   /// IP protocol assigned to this pool. You must choose either IPv4 or IPv6 protocol for a pool.
   late final pulumi.Output<String> addressFamily;
+
   /// Default netmask length for allocations added to this pool. If, for example, the CIDR assigned to this pool is 10.0.0.0/8 and you enter 16 here, new allocations will default to 10.0.0.0/16 (unless you provide a different netmask value when you create the new allocation).
   late final pulumi.Output<int?> allocationDefaultNetmaskLength;
+
   /// Maximum netmask length that will be required for CIDR allocations in this pool.
   late final pulumi.Output<int?> allocationMaxNetmaskLength;
+
   /// Minimum netmask length that will be required for CIDR allocations in this pool.
   late final pulumi.Output<int?> allocationMinNetmaskLength;
+
   /// Tags that are required for resources that use CIDRs from this IPAM pool. Resources that do not have these tags will not be allowed to allocate space from the pool. If the resources have their tags changed after they have allocated space or if the allocation tagging requirements are changed on the pool, the resource may be marked as noncompliant.
   late final pulumi.Output<Map<String, String>?> allocationResourceTags;
+
   /// ARN of IPAM
   late final pulumi.Output<String> arn;
+
   /// Whether to automatically import any VPCs you have in your scope that fall within the CIDR range in the pool.
   late final pulumi.Output<bool?> autoImport;
+
   /// Limits which AWS service the pool can be used in. Only useable on public scopes. Valid Values: `ec2`.
   late final pulumi.Output<String?> awsService;
+
   /// Whether to quickly delete an IPAM pool and all resources within that pool, including provisioned CIDRs, allocations, and other pools.
   late final pulumi.Output<bool?> cascade;
+
   /// Description for the IPAM pool.
   late final pulumi.Output<String?> description;
+
   /// ID of the scope in which you would like to create the IPAM pool.
   late final pulumi.Output<String> ipamScopeId;
+
   /// Type of the scope the pool belongs to.
   late final pulumi.Output<String> ipamScopeType;
+
   /// Locale in which you would like to create the IPAM pool. Locale is the Region where you want to make an IPAM pool available for allocations. You can only create pools with locales that match the operating Regions of the IPAM. You can only create VPCs from a pool whose locale matches the VPC's Region. Possible values: Any AWS region, such as `us-east-1`.
   late final pulumi.Output<String?> locale;
+
   /// Depth of pools in your IPAM pool.
   late final pulumi.Output<int> poolDepth;
+
   /// IP address source for pools in the public scope. Only used for provisioning IP address CIDRs to pools in the public scope. Valid values are `byoip` or `amazon`. Default is `byoip`.
   late final pulumi.Output<String?> publicIpSource;
+
   /// Whether IPv6 pool space is publicly advertisable over the internet. This argument is required if `addressFamily = "ipv6"` and `publicIpSource = "byoip"`, default is `false`. This option is not available for IPv4 pool space or if `publicIpSource = "amazon"`. Setting this argument to `true` when it is not available may result in erroneous differences being reported.
   late final pulumi.Output<bool?> publiclyAdvertisable;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the source IPAM pool. Use this argument to create a child pool within an existing pool.
   late final pulumi.Output<String?> sourceIpamPoolId;
+
   /// Resource to use to use to configure a resource planning IPAM Pool. If configured, the `locale` of the parent pool must match the region that the VPC resides in.
   late final pulumi.Output<VpcIpamPoolSourceResource?> sourceResource;
+
   /// State of the IPAM pool.
   late final pulumi.Output<String> state;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -952,16 +974,28 @@ class VpcIpamPool extends pulumi.CustomResource {
     VpcIpamPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamPool:VpcIpamPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpamPool:VpcIpamPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
-    allocationDefaultNetmaskLength = registerOutput<int?>('allocationDefaultNetmaskLength');
-    allocationMaxNetmaskLength = registerOutput<int?>('allocationMaxNetmaskLength');
-    allocationMinNetmaskLength = registerOutput<int?>('allocationMinNetmaskLength');
-    allocationResourceTags = registerOutput<Map<String, String>?>('allocationResourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    allocationDefaultNetmaskLength = registerOutput<int?>(
+      'allocationDefaultNetmaskLength',
+    );
+    allocationMaxNetmaskLength = registerOutput<int?>(
+      'allocationMaxNetmaskLength',
+    );
+    allocationMinNetmaskLength = registerOutput<int?>(
+      'allocationMinNetmaskLength',
+    );
+    allocationResourceTags = registerOutput<Map<String, String>?>(
+      'allocationResourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     autoImport = registerOutput<bool?>('autoImport');
     awsService = registerOutput<String?>('awsService');
@@ -975,10 +1009,26 @@ class VpcIpamPool extends pulumi.CustomResource {
     publiclyAdvertisable = registerOutput<bool?>('publiclyAdvertisable');
     region = registerOutput<String>('region');
     sourceIpamPoolId = registerOutput<String?>('sourceIpamPoolId');
-    sourceResource = registerOutput<VpcIpamPoolSourceResource?>('sourceResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIpamPoolSourceResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceResource = registerOutput<VpcIpamPoolSourceResource?>(
+      'sourceResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcIpamPoolSourceResource.fromMap),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VpcIpamPool] resource's state with the given [name] and [id].
@@ -1000,16 +1050,28 @@ class VpcIpamPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamPool:VpcIpamPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpamPool:VpcIpamPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
-    allocationDefaultNetmaskLength = registerOutput<int?>('allocationDefaultNetmaskLength');
-    allocationMaxNetmaskLength = registerOutput<int?>('allocationMaxNetmaskLength');
-    allocationMinNetmaskLength = registerOutput<int?>('allocationMinNetmaskLength');
-    allocationResourceTags = registerOutput<Map<String, String>?>('allocationResourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    allocationDefaultNetmaskLength = registerOutput<int?>(
+      'allocationDefaultNetmaskLength',
+    );
+    allocationMaxNetmaskLength = registerOutput<int?>(
+      'allocationMaxNetmaskLength',
+    );
+    allocationMinNetmaskLength = registerOutput<int?>(
+      'allocationMinNetmaskLength',
+    );
+    allocationResourceTags = registerOutput<Map<String, String>?>(
+      'allocationResourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     autoImport = registerOutput<bool?>('autoImport');
     awsService = registerOutput<String?>('awsService');
@@ -1023,10 +1085,26 @@ class VpcIpamPool extends pulumi.CustomResource {
     publiclyAdvertisable = registerOutput<bool?>('publiclyAdvertisable');
     region = registerOutput<String>('region');
     sourceIpamPoolId = registerOutput<String?>('sourceIpamPoolId');
-    sourceResource = registerOutput<VpcIpamPoolSourceResource?>('sourceResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIpamPoolSourceResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceResource = registerOutput<VpcIpamPoolSourceResource?>(
+      'sourceResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcIpamPoolSourceResource.fromMap),
+    );
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcIpamPool] resource.
@@ -1039,10 +1117,22 @@ class VpcIpamPool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     addressFamily = registerOutput<String>('addressFamily');
-    allocationDefaultNetmaskLength = registerOutput<int?>('allocationDefaultNetmaskLength');
-    allocationMaxNetmaskLength = registerOutput<int?>('allocationMaxNetmaskLength');
-    allocationMinNetmaskLength = registerOutput<int?>('allocationMinNetmaskLength');
-    allocationResourceTags = registerOutput<Map<String, String>?>('allocationResourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    allocationDefaultNetmaskLength = registerOutput<int?>(
+      'allocationDefaultNetmaskLength',
+    );
+    allocationMaxNetmaskLength = registerOutput<int?>(
+      'allocationMaxNetmaskLength',
+    );
+    allocationMinNetmaskLength = registerOutput<int?>(
+      'allocationMinNetmaskLength',
+    );
+    allocationResourceTags = registerOutput<Map<String, String>?>(
+      'allocationResourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     autoImport = registerOutput<bool?>('autoImport');
     awsService = registerOutput<String?>('awsService');
@@ -1056,9 +1146,25 @@ class VpcIpamPool extends pulumi.CustomResource {
     publiclyAdvertisable = registerOutput<bool?>('publiclyAdvertisable');
     region = registerOutput<String>('region');
     sourceIpamPoolId = registerOutput<String?>('sourceIpamPoolId');
-    sourceResource = registerOutput<VpcIpamPoolSourceResource?>('sourceResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIpamPoolSourceResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceResource = registerOutput<VpcIpamPoolSourceResource?>(
+      'sourceResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcIpamPoolSourceResource.fromMap),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

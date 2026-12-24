@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_iotcentral_get_private_endpoint_connection_args_doc}
-class GetPrivateEndpointConnectionArgs {
+class const GetPrivateEndpointConnectionArgs({
   /// The private endpoint connection name.
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The name of the resource group that contains the IoT Central application.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The ARM resource name of the IoT Central application.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetPrivateEndpointConnectionArgs].
-  /// [privateEndpointConnectionName] The private endpoint connection name.
-  /// [resourceGroupName] The name of the resource group that contains the IoT Central application.
-  /// [resourceName] The ARM resource name of the IoT Central application.
-  const GetPrivateEndpointConnectionArgs({
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateEndpointConnectionName': privateEndpointConnectionName,
@@ -32,11 +24,20 @@ class GetPrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetPrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointConnectionArgs(
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

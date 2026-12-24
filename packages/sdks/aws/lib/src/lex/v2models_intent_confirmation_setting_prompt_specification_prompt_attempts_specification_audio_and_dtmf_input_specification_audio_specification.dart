@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification {
+class const V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification({
   /// Time for which a bot waits after the customer stops speaking to assume the utterance is finished.
-  final pulumi.Input<int> endTimeoutMs;
+  required final pulumi.Input<int> endTimeoutMs,
+
   /// Time for how long Amazon Lex waits before speech input is truncated and the speech is returned to application.
-  final pulumi.Input<int> maxLengthMs;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification].
-  /// [endTimeoutMs] Time for which a bot waits after the customer stops speaking to assume the utterance is finished.
-  /// [maxLengthMs] Time for how long Amazon Lex waits before speech input is truncated and the speech is returned to application.
-  const V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification({
-    required this.endTimeoutMs,
-    required this.maxLengthMs,
-  });
-
+  required final pulumi.Input<int> maxLengthMs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTimeoutMs': endTimeoutMs,
@@ -23,10 +16,10 @@ class V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecific
     };
   }
 
-  factory V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification(
-      endTimeoutMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endTimeoutMs'])),
-      maxLengthMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxLengthMs'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTimeoutMs: pulumi.decodeInput(map['endTimeoutMs'], pulumi.decodeInt),
+      maxLengthMs: pulumi.decodeInput(map['maxLengthMs'], pulumi.decodeInt),
     );
   }
 }

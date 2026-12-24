@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow {
+class const AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow({
   /// Absolute amount by which the observed value may exceed the expected value before being reported as an anomaly. Conflicts with `ratio`.
-  final pulumi.Input<double?>? amount;
+  final pulumi.Input<double?>? amount,
+
   /// Ratio by which the observed value may exceed the expected value before being reported as an anomaly. Must be at least `0`. Conflicts with `amount`.
-  final pulumi.Input<double?>? ratio;
-
-  /// Creates a new [AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow].
-  /// [amount] Absolute amount by which the observed value may exceed the expected value before being reported as an anomaly. Conflicts with `ratio`.
-  /// [ratio] Ratio by which the observed value may exceed the expected value before being reported as an anomaly. Must be at least `0`. Conflicts with `amount`.
-  const AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow({
-    this.amount,
-    this.ratio,
-  });
-
+  final pulumi.Input<double?>? ratio,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'amount': ?amount,
-      'ratio': ?ratio,
-    };
+    return <String, dynamic>{'amount': ?amount, 'ratio': ?ratio};
   }
 
-  factory AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow.fromMap(Map<String, dynamic> map) {
-    return AnomalyDetectorConfigurationRandomCutForestIgnoreNearExpectedFromBelow(
-      amount: (() { final guardedValue = map['amount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      ratio: (() { final guardedValue = map['ratio']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeOptionalInput(map['amount'], pulumi.decodeNumber),
+      ratio: pulumi.decodeOptionalInput(map['ratio'], pulumi.decodeNumber),
     );
   }
 }

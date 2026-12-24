@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerPoolTemplateVolumeGcs {
+class const WorkerPoolTemplateVolumeGcs({
   /// GCS Bucket name
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// A list of flags to pass to the gcsfuse command for configuring this volume.
   /// Flags should be passed without leading dashes.
-  final pulumi.Input<List<String>?>? mountOptions;
+  final pulumi.Input<List<String>?>? mountOptions,
+
   /// If true, mount the GCS bucket as read-only
-  final pulumi.Input<bool?>? readOnly;
-
-  /// Creates a new [WorkerPoolTemplateVolumeGcs].
-  /// [bucket] GCS Bucket name
-  /// [mountOptions] A list of flags to pass to the gcsfuse command for configuring this volume.
-  /// [readOnly] If true, mount the GCS bucket as read-only
-  const WorkerPoolTemplateVolumeGcs({
-    required this.bucket,
-    this.mountOptions,
-    this.readOnly,
-  });
-
+  final pulumi.Input<bool?>? readOnly,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -29,11 +21,14 @@ class WorkerPoolTemplateVolumeGcs {
     };
   }
 
-  factory WorkerPoolTemplateVolumeGcs.fromMap(Map<String, dynamic> map) {
-    return WorkerPoolTemplateVolumeGcs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      mountOptions: (() { final guardedValue = map['mountOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      readOnly: (() { final guardedValue = map['readOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      mountOptions: pulumi.decodeOptionalInput(
+        map['mountOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      readOnly: pulumi.decodeOptionalInput(map['readOnly'], pulumi.decodeBool),
     );
   }
 }

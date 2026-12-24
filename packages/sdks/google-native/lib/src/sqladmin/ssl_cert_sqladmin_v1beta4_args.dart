@@ -6,22 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SslCert.
 /// {@endtemplate}
 /// {@macro pulumi_sqladmin_v1beta4_ssl_cert_sqladmin_v1beta4_args_doc}
-class SslCertSqladminV1beta4Args {
+class const SslCertSqladminV1beta4Args({
   /// User supplied name. Must be a distinct name from the other certificates for this instance.
-  final pulumi.Input<String?>? commonName;
-  final pulumi.Input<String> instance;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [SslCertSqladminV1beta4Args].
-  /// [commonName] User supplied name. Must be a distinct name from the other certificates for this instance.
-  /// [instance] Required.
-  /// [project] Optional.
-  const SslCertSqladminV1beta4Args({
-    this.commonName,
-    required this.instance,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? commonName,
+  required final pulumi.Input<String> instance,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commonName': ?commonName,
@@ -30,11 +20,14 @@ class SslCertSqladminV1beta4Args {
     };
   }
 
-  factory SslCertSqladminV1beta4Args.fromMap(Map<String, dynamic> map) {
-    return SslCertSqladminV1beta4Args(
-      commonName: (() { final guardedValue = map['commonName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeOptionalInput(
+        map['commonName'],
+        pulumi.decodeString,
+      ),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

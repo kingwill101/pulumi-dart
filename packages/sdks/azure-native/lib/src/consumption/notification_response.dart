@@ -6,18 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class NotificationResponse {
   /// Email addresses to send the budget notification to when the threshold is exceeded. Must have at least one contact email or contact group specified at the Subscription or Resource Group scopes. All other scopes must have at least one contact email specified.
   final pulumi.Input<List<String>> contactEmails;
+
   /// Action groups to send the budget notification to when the threshold is exceeded. Must be provided as a fully qualified Azure resource id. Only supported at Subscription or Resource Group scopes.
   final pulumi.Input<List<String>?>? contactGroups;
+
   /// Contact roles to send the budget notification to when the threshold is exceeded.
   final pulumi.Input<List<String>?>? contactRoles;
+
   /// The notification is enabled or not.
   final pulumi.Input<bool> enabled;
+
   /// Language in which the recipient will receive the notification
   final pulumi.Input<String?>? locale;
+
   /// The comparison operator.
   final pulumi.Input<String> operator;
+
   /// Threshold value associated with a notification. Notification is sent when the cost exceeded the threshold. It is always percent and has to be between 0 and 1000.
   final pulumi.Input<double> threshold;
+
   /// The type of threshold
   final pulumi.Input<String?>? thresholdType;
 
@@ -30,7 +37,7 @@ class NotificationResponse {
   /// [operator] The comparison operator.
   /// [threshold] Threshold value associated with a notification. Notification is sent when the cost exceeded the threshold. It is always percent and has to be between 0 and 1000.
   /// [thresholdType] The type of threshold
-  NotificationResponse({
+  new({
     required this.contactEmails,
     this.contactGroups,
     this.contactRoles,
@@ -54,16 +61,28 @@ class NotificationResponse {
     };
   }
 
-  factory NotificationResponse.fromMap(Map<String, dynamic> map) {
-    return NotificationResponse(
-      contactEmails: pulumi.Input.fromValue((map['contactEmails'] as List).cast<String>()),
-      contactGroups: (() { final guardedValue = map['contactGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      contactRoles: (() { final guardedValue = map['contactRoles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      locale: (() { final guardedValue = map['locale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      threshold: pulumi.Input.fromValue((map['threshold'] as num).toDouble()),
-      thresholdType: (() { final guardedValue = map['thresholdType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactEmails: pulumi.decodeInput(
+        map['contactEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactGroups: pulumi.decodeOptionalInput(
+        map['contactGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactRoles: pulumi.decodeOptionalInput(
+        map['contactRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      locale: pulumi.decodeOptionalInput(map['locale'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeNumber),
+      thresholdType: pulumi.decodeOptionalInput(
+        map['thresholdType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

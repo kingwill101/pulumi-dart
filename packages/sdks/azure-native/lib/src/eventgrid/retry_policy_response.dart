@@ -6,16 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class RetryPolicyResponse {
   /// Time To Live (in minutes) for events.
   final pulumi.Input<int?>? eventTimeToLiveInMinutes;
+
   /// Maximum number of delivery retry attempts for events.
   final pulumi.Input<int?>? maxDeliveryAttempts;
 
   /// Creates a new [RetryPolicyResponse].
   /// [eventTimeToLiveInMinutes] Time To Live (in minutes) for events.
   /// [maxDeliveryAttempts] Maximum number of delivery retry attempts for events.
-  RetryPolicyResponse({
+  new({
     pulumi.Input<int?>? eventTimeToLiveInMinutes,
     pulumi.Input<int?>? maxDeliveryAttempts,
-  }) : eventTimeToLiveInMinutes = eventTimeToLiveInMinutes ?? pulumi.Input.fromValue(1440), maxDeliveryAttempts = maxDeliveryAttempts ?? pulumi.Input.fromValue(30);
+  }) : eventTimeToLiveInMinutes =
+           eventTimeToLiveInMinutes ?? pulumi.Input.fromValue(1440),
+       maxDeliveryAttempts = maxDeliveryAttempts ?? pulumi.Input.fromValue(30);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +27,16 @@ class RetryPolicyResponse {
     };
   }
 
-  factory RetryPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return RetryPolicyResponse(
-      eventTimeToLiveInMinutes: (() { final guardedValue = map['eventTimeToLiveInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxDeliveryAttempts: (() { final guardedValue = map['maxDeliveryAttempts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventTimeToLiveInMinutes: pulumi.decodeOptionalInput(
+        map['eventTimeToLiveInMinutes'],
+        pulumi.decodeInt,
+      ),
+      maxDeliveryAttempts: pulumi.decodeOptionalInput(
+        map['maxDeliveryAttempts'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

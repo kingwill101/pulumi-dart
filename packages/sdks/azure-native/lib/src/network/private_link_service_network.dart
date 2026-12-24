@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'frontend_ipconfiguration_response.dart';
 import 'network_interface_response.dart';
@@ -372,40 +373,62 @@ import 'private_link_service_properties_response_visibility.dart';
 class PrivateLinkServiceNetwork extends pulumi.CustomResource {
   /// The alias of the private link service.
   late final pulumi.Output<String> alias;
+
   /// The auto-approval list of the private link service.
-  late final pulumi.Output<PrivateLinkServicePropertiesResponseAutoApproval?> autoApproval;
+  late final pulumi.Output<PrivateLinkServicePropertiesResponseAutoApproval?>
+  autoApproval;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The destination IP address of the private link service.
   late final pulumi.Output<String?> destinationIPAddress;
+
   /// Whether the private link service is enabled for proxy protocol or not.
   late final pulumi.Output<bool?> enableProxyProtocol;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the load balancer.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// The list of Fqdn.
   late final pulumi.Output<List<String>?> fqdns;
+
   /// An array of private link service IP configurations.
-  late final pulumi.Output<List<PrivateLinkServiceIpConfigurationResponse>?> ipConfigurations;
+  late final pulumi.Output<List<PrivateLinkServiceIpConfigurationResponse>?>
+  ipConfigurations;
+
   /// An array of references to the load balancer IP configurations.
-  late final pulumi.Output<List<FrontendIPConfigurationResponse>?> loadBalancerFrontendIpConfigurations;
+  late final pulumi.Output<List<FrontendIPConfigurationResponse>?>
+  loadBalancerFrontendIpConfigurations;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// An array of references to the network interfaces created for this private link service.
   late final pulumi.Output<List<NetworkInterfaceResponse>> networkInterfaces;
+
   /// An array of list about connections to the private endpoint.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// The provisioning state of the private link service resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The visibility list of the private link service.
-  late final pulumi.Output<PrivateLinkServicePropertiesResponseVisibility?> visibility;
+  late final pulumi.Output<PrivateLinkServicePropertiesResponseVisibility?>
+  visibility;
 
   /// Creates a new [PrivateLinkServiceNetwork].
   /// [name] The Pulumi resource name.
@@ -416,29 +439,96 @@ class PrivateLinkServiceNetwork extends pulumi.CustomResource {
     PrivateLinkServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:PrivateLinkService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:PrivateLinkService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String>('alias');
-    autoApproval = registerOutput<PrivateLinkServicePropertiesResponseAutoApproval?>('autoApproval', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServicePropertiesResponseAutoApproval.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoApproval =
+        registerOutput<PrivateLinkServicePropertiesResponseAutoApproval?>(
+          'autoApproval',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServicePropertiesResponseAutoApproval.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     destinationIPAddress = registerOutput<String?>('destinationIPAddress');
     enableProxyProtocol = registerOutput<bool?>('enableProxyProtocol');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipConfigurations = registerOutput<List<PrivateLinkServiceIpConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateLinkServiceIpConfigurationResponse>(guardedValue, (value) => PrivateLinkServiceIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancerFrontendIpConfigurations = registerOutput<List<FrontendIPConfigurationResponse>?>('loadBalancerFrontendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendIPConfigurationResponse>(guardedValue, (value) => FrontendIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipConfigurations =
+        registerOutput<List<PrivateLinkServiceIpConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateLinkServiceIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    loadBalancerFrontendIpConfigurations =
+        registerOutput<List<FrontendIPConfigurationResponse>?>(
+          'loadBalancerFrontendIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontendIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceResponse>(guardedValue, (value) => NetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkInterfaceResponse.fromMap),
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    visibility = registerOutput<PrivateLinkServicePropertiesResponseVisibility?>('visibility', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServicePropertiesResponseVisibility.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    visibility =
+        registerOutput<PrivateLinkServicePropertiesResponseVisibility?>(
+          'visibility',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServicePropertiesResponseVisibility.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [PrivateLinkServiceNetwork] resource.
@@ -451,22 +541,89 @@ class PrivateLinkServiceNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     alias = registerOutput<String>('alias');
-    autoApproval = registerOutput<PrivateLinkServicePropertiesResponseAutoApproval?>('autoApproval', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServicePropertiesResponseAutoApproval.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoApproval =
+        registerOutput<PrivateLinkServicePropertiesResponseAutoApproval?>(
+          'autoApproval',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServicePropertiesResponseAutoApproval.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     destinationIPAddress = registerOutput<String?>('destinationIPAddress');
     enableProxyProtocol = registerOutput<bool?>('enableProxyProtocol');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipConfigurations = registerOutput<List<PrivateLinkServiceIpConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateLinkServiceIpConfigurationResponse>(guardedValue, (value) => PrivateLinkServiceIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancerFrontendIpConfigurations = registerOutput<List<FrontendIPConfigurationResponse>?>('loadBalancerFrontendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendIPConfigurationResponse>(guardedValue, (value) => FrontendIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipConfigurations =
+        registerOutput<List<PrivateLinkServiceIpConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateLinkServiceIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    loadBalancerFrontendIpConfigurations =
+        registerOutput<List<FrontendIPConfigurationResponse>?>(
+          'loadBalancerFrontendIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontendIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceResponse>(guardedValue, (value) => NetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkInterfaceResponse.fromMap),
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    visibility = registerOutput<PrivateLinkServicePropertiesResponseVisibility?>('visibility', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServicePropertiesResponseVisibility.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    visibility =
+        registerOutput<PrivateLinkServicePropertiesResponseVisibility?>(
+          'visibility',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServicePropertiesResponseVisibility.fromMap,
+          ),
+        );
   }
 }

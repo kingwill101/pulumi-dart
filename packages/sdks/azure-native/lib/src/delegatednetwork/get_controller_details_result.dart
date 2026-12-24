@@ -1,30 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getControllerDetails.
 class GetControllerDetailsResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// dnc application id should be used by customer to authenticate with dnc gateway.
   final String? dncAppId;
+
   /// dnc endpoint url that customers can use to connect to
   final String? dncEndpoint;
+
   /// tenant id of dnc application id
   final String? dncTenantId;
+
   /// An identifier that represents the resource.
   final String? id;
+
   /// Location of the resource.
   final String? location;
+
   /// The name of the resource.
   final String? name;
+
   /// The current state of dnc controller resource.
   final String? provisioningState;
+
   /// The purpose of the dnc controller resource.
   final String? purpose;
+
   /// Resource guid.
   final String? resourceGuid;
+
   /// The resource tags.
   final Map<String, String>? tags;
+
   /// The type of resource.
   final String? type;
 
@@ -41,7 +53,7 @@ class GetControllerDetailsResult {
   /// [resourceGuid] Resource guid.
   /// [tags] The resource tags.
   /// [type] The type of resource.
-  GetControllerDetailsResult({
+  new({
     this.azureApiVersion,
     this.dncAppId,
     this.dncEndpoint,
@@ -73,20 +85,38 @@ class GetControllerDetailsResult {
     };
   }
 
-  factory GetControllerDetailsResult.fromMap(Map<String, dynamic> map) {
-    return GetControllerDetailsResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dncAppId: (() { final guardedValue = map['dncAppId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dncEndpoint: (() { final guardedValue = map['dncEndpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dncTenantId: (() { final guardedValue = map['dncTenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      purpose: (() { final guardedValue = map['purpose']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGuid: (() { final guardedValue = map['resourceGuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      dncAppId: pulumi.decodeOptional(map['dncAppId'], pulumi.decodeString),
+      dncEndpoint: pulumi.decodeOptional(
+        map['dncEndpoint'],
+        pulumi.decodeString,
+      ),
+      dncTenantId: pulumi.decodeOptional(
+        map['dncTenantId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      purpose: pulumi.decodeOptional(map['purpose'], pulumi.decodeString),
+      resourceGuid: pulumi.decodeOptional(
+        map['resourceGuid'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

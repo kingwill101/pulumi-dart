@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Workload Identity Federation metadata.
-class WorkloadIdentityFederationResponse {
+class const WorkloadIdentityFederationResponse({
   /// App id of Workload Identity Federation.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Id of Workload Identity Federation.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Issuer of Workload Identity Federation.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// Subject of Workload Identity Federation.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// Tenant id of Workload Identity Federation.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [WorkloadIdentityFederationResponse].
-  /// [appId] App id of Workload Identity Federation.
-  /// [id] Id of Workload Identity Federation.
-  /// [issuer] Issuer of Workload Identity Federation.
-  /// [subject] Subject of Workload Identity Federation.
-  /// [tenantId] Tenant id of Workload Identity Federation.
-  const WorkloadIdentityFederationResponse({
-    required this.appId,
-    required this.id,
-    required this.issuer,
-    required this.subject,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -39,13 +29,13 @@ class WorkloadIdentityFederationResponse {
     };
   }
 
-  factory WorkloadIdentityFederationResponse.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityFederationResponse(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

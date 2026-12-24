@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scheduled_query_rules_alert_v2_action.dart';
 import 'scheduled_query_rules_alert_v2_criteria.dart';
 import 'scheduled_query_rules_alert_v2_identity.dart';
@@ -9,110 +10,105 @@ import 'scheduled_query_rules_alert_v2_identity.dart';
 /// The set of arguments for ScheduledQueryRulesAlertV2.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_scheduled_query_rules_alert_v2_scheduled_query_rules_alert_v2_args_doc}
-class ScheduledQueryRulesAlertV2Args {
+class const ScheduledQueryRulesAlertV2Args({
   /// An `action` block as defined below.
-  final pulumi.Input<ScheduledQueryRulesAlertV2Action?>? action;
+  final pulumi.Input<ScheduledQueryRulesAlertV2Action?>? action,
+
   /// Specifies the flag that indicates whether the alert should be automatically resolved or not. Value should be `true` or `false`. The default is `false`.
-  final pulumi.Input<bool?>? autoMitigationEnabled;
+  final pulumi.Input<bool?>? autoMitigationEnabled,
+
   /// A `criteria` block as defined below.
-  final pulumi.Input<List<ScheduledQueryRulesAlertV2Criteria>> criterias;
+  required final pulumi.Input<List<ScheduledQueryRulesAlertV2Criteria>>
+  criterias,
+
   /// Specifies the description of the scheduled query rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the display name of the alert rule.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Specifies the flag which indicates whether this scheduled query rule is enabled. Value should be `true` or `false`. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// How often the scheduled query rule is evaluated, represented in ISO 8601 duration format. Possible values are `PT1M`, `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D`.
   ///
   /// &gt; **Note:** `evaluationFrequency` cannot be greater than the query look back which is `windowDuration`*`numberOfEvaluationPeriods`.
   ///
   /// &gt; **Note:** `evaluationFrequency` cannot be greater than the `muteActionsAfterAlertDuration`.
-  final pulumi.Input<String> evaluationFrequency;
+  required final pulumi.Input<String> evaluationFrequency,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<ScheduledQueryRulesAlertV2Identity?>? identity;
+  final pulumi.Input<ScheduledQueryRulesAlertV2Identity?>? identity,
+
   /// Specifies the Azure Region where the Monitor Scheduled Query Rule should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Mute actions for the chosen period of time in ISO 8601 duration format after the alert is fired. Possible values are `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D` and `P2D`.
   ///
   /// &gt; **Note:** `autoMitigationEnabled` and `muteActionsAfterAlertDuration` are mutually exclusive and cannot both be set.
-  final pulumi.Input<String?>? muteActionsAfterAlertDuration;
+  final pulumi.Input<String?>? muteActionsAfterAlertDuration,
+
   /// Specifies the name which should be used for this Monitor Scheduled Query Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Set this if the alert evaluation period is different from the query time range. If not specified, the value is `windowDuration`*`numberOfEvaluationPeriods`. Possible values are `PT5M`, `PT10M`, `PT15M`, `PT20M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D` and `P2D`.
   ///
   /// &gt; **Note:** `queryTimeRangeOverride` cannot be less than the query look back which is `windowDuration`*`numberOfEvaluationPeriods`.
-  final pulumi.Input<String?>? queryTimeRangeOverride;
+  final pulumi.Input<String?>? queryTimeRangeOverride,
+
   /// Specifies the name of the Resource Group where the Monitor Scheduled Query Rule should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the list of resource IDs that this scheduled query rule is scoped to. Changing this forces a new resource to be created. Currently, the API supports exactly 1 resource ID in the scopes list.
-  final pulumi.Input<String> scopes;
+  required final pulumi.Input<String> scopes,
+
   /// Severity of the alert. Should be an integer between 0 and 4. Value of 0 is severest.
-  final pulumi.Input<int> severity;
+  required final pulumi.Input<int> severity,
+
   /// Specifies the flag which indicates whether the provided query should be validated or not. The default is false.
-  final pulumi.Input<bool?>? skipQueryValidation;
+  final pulumi.Input<bool?>? skipQueryValidation,
+
   /// A mapping of tags which should be assigned to the Monitor Scheduled Query Rule.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// List of resource type of the target resource(s) on which the alert is created/updated. For example if the scope is a resource group and targetResourceTypes is `Microsoft.Compute/virtualMachines`, then a different alert will be fired for each virtual machine in the resource group which meet the alert criteria.
-  final pulumi.Input<List<String>?>? targetResourceTypes;
+  final pulumi.Input<List<String>?>? targetResourceTypes,
+
   /// Specifies the period of time in ISO 8601 duration format on which the Scheduled Query Rule will be executed (bin size). If `evaluationFrequency` is `PT1M`, possible values are `PT1M`, `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, and `PT6H`. Otherwise, possible values are `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D`, and `P2D`.
-  final pulumi.Input<String> windowDuration;
+  required final pulumi.Input<String> windowDuration,
+
   /// Specifies the flag which indicates whether this scheduled query rule check if storage is configured. Value should be `true` or `false`. The default is `false`.
-  final pulumi.Input<bool?>? workspaceAlertsStorageEnabled;
-
-  /// Creates a new [ScheduledQueryRulesAlertV2Args].
-  /// [action] An `action` block as defined below.
-  /// [autoMitigationEnabled] Specifies the flag that indicates whether the alert should be automatically resolved or not. Value should be `true` or `false`. The default is `false`.
-  /// [criterias] A `criteria` block as defined below.
-  /// [description] Specifies the description of the scheduled query rule.
-  /// [displayName] Specifies the display name of the alert rule.
-  /// [enabled] Specifies the flag which indicates whether this scheduled query rule is enabled. Value should be `true` or `false`. Defaults to `true`.
-  /// [evaluationFrequency] How often the scheduled query rule is evaluated, represented in ISO 8601 duration format. Possible values are `PT1M`, `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D`.
-  /// [identity] An `identity` block as defined below.
-  /// [location] Specifies the Azure Region where the Monitor Scheduled Query Rule should exist. Changing this forces a new resource to be created.
-  /// [muteActionsAfterAlertDuration] Mute actions for the chosen period of time in ISO 8601 duration format after the alert is fired. Possible values are `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D` and `P2D`.
-  /// [name] Specifies the name which should be used for this Monitor Scheduled Query Rule. Changing this forces a new resource to be created.
-  /// [queryTimeRangeOverride] Set this if the alert evaluation period is different from the query time range. If not specified, the value is `windowDuration`*`numberOfEvaluationPeriods`. Possible values are `PT5M`, `PT10M`, `PT15M`, `PT20M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D` and `P2D`.
-  /// [resourceGroupName] Specifies the name of the Resource Group where the Monitor Scheduled Query Rule should exist. Changing this forces a new resource to be created.
-  /// [scopes] Specifies the list of resource IDs that this scheduled query rule is scoped to. Changing this forces a new resource to be created. Currently, the API supports exactly 1 resource ID in the scopes list.
-  /// [severity] Severity of the alert. Should be an integer between 0 and 4. Value of 0 is severest.
-  /// [skipQueryValidation] Specifies the flag which indicates whether the provided query should be validated or not. The default is false.
-  /// [tags] A mapping of tags which should be assigned to the Monitor Scheduled Query Rule.
-  /// [targetResourceTypes] List of resource type of the target resource(s) on which the alert is created/updated. For example if the scope is a resource group and targetResourceTypes is `Microsoft.Compute/virtualMachines`, then a different alert will be fired for each virtual machine in the resource group which meet the alert criteria.
-  /// [windowDuration] Specifies the period of time in ISO 8601 duration format on which the Scheduled Query Rule will be executed (bin size). If `evaluationFrequency` is `PT1M`, possible values are `PT1M`, `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, and `PT6H`. Otherwise, possible values are `PT5M`, `PT10M`, `PT15M`, `PT30M`, `PT45M`, `PT1H`, `PT2H`, `PT3H`, `PT4H`, `PT5H`, `PT6H`, `P1D`, and `P2D`.
-  /// [workspaceAlertsStorageEnabled] Specifies the flag which indicates whether this scheduled query rule check if storage is configured. Value should be `true` or `false`. The default is `false`.
-  const ScheduledQueryRulesAlertV2Args({
-    this.action,
-    this.autoMitigationEnabled,
-    required this.criterias,
-    this.description,
-    this.displayName,
-    this.enabled,
-    required this.evaluationFrequency,
-    this.identity,
-    this.location,
-    this.muteActionsAfterAlertDuration,
-    this.name,
-    this.queryTimeRangeOverride,
-    required this.resourceGroupName,
-    required this.scopes,
-    required this.severity,
-    this.skipQueryValidation,
-    this.tags,
-    this.targetResourceTypes,
-    required this.windowDuration,
-    this.workspaceAlertsStorageEnabled,
-  });
-
+  final pulumi.Input<bool?>? workspaceAlertsStorageEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'action': ?pulumi.Input.mapOptionalInputValue<ScheduledQueryRulesAlertV2Action, Map<String, dynamic>>(action, (value) => value.toMap()),
+      'action':
+          ?pulumi.Input.mapOptionalInputValue<
+            ScheduledQueryRulesAlertV2Action,
+            Map<String, dynamic>
+          >(action, (value) => value.toMap()),
       'autoMitigationEnabled': ?autoMitigationEnabled,
-      'criterias': pulumi.Input.mapInputValue<List<ScheduledQueryRulesAlertV2Criteria>, List<Map<String, dynamic>>>(criterias, (value) => pulumi.Input.encodeList<ScheduledQueryRulesAlertV2Criteria, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'criterias':
+          pulumi.Input.mapInputValue<
+            List<ScheduledQueryRulesAlertV2Criteria>,
+            List<Map<String, dynamic>>
+          >(
+            criterias,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ScheduledQueryRulesAlertV2Criteria,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': ?description,
       'displayName': ?displayName,
       'enabled': ?enabled,
       'evaluationFrequency': evaluationFrequency,
-      'identity': ?pulumi.Input.mapOptionalInputValue<ScheduledQueryRulesAlertV2Identity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            ScheduledQueryRulesAlertV2Identity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'location': ?location,
       'muteActionsAfterAlertDuration': ?muteActionsAfterAlertDuration,
       'name': ?name,
@@ -128,28 +124,79 @@ class ScheduledQueryRulesAlertV2Args {
     };
   }
 
-  factory ScheduledQueryRulesAlertV2Args.fromMap(Map<String, dynamic> map) {
-    return ScheduledQueryRulesAlertV2Args(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ScheduledQueryRulesAlertV2Action.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      autoMitigationEnabled: (() { final guardedValue = map['autoMitigationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      criterias: pulumi.Input.fromValue(pulumi.Input.decodeList<ScheduledQueryRulesAlertV2Criteria>(map['criterias']!, (value) => ScheduledQueryRulesAlertV2Criteria.fromMap((value as Map).cast<String, dynamic>()))),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      evaluationFrequency: pulumi.Input.fromValue(map['evaluationFrequency'] as String),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ScheduledQueryRulesAlertV2Identity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      muteActionsAfterAlertDuration: (() { final guardedValue = map['muteActionsAfterAlertDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryTimeRangeOverride: (() { final guardedValue = map['queryTimeRangeOverride']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scopes: pulumi.Input.fromValue(map['scopes'] as String),
-      severity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['severity'])),
-      skipQueryValidation: (() { final guardedValue = map['skipQueryValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetResourceTypes: (() { final guardedValue = map['targetResourceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      windowDuration: pulumi.Input.fromValue(map['windowDuration'] as String),
-      workspaceAlertsStorageEnabled: (() { final guardedValue = map['workspaceAlertsStorageEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalObjectInput(
+        map['action'],
+        ScheduledQueryRulesAlertV2Action.fromMap,
+      ),
+      autoMitigationEnabled: pulumi.decodeOptionalInput(
+        map['autoMitigationEnabled'],
+        pulumi.decodeBool,
+      ),
+      criterias: pulumi.decodeInput(
+        map['criterias'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryRulesAlertV2Criteria.fromMap,
+        ),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      evaluationFrequency: pulumi.decodeInput(
+        map['evaluationFrequency'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        ScheduledQueryRulesAlertV2Identity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      muteActionsAfterAlertDuration: pulumi.decodeOptionalInput(
+        map['muteActionsAfterAlertDuration'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      queryTimeRangeOverride: pulumi.decodeOptionalInput(
+        map['queryTimeRangeOverride'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scopes: pulumi.decodeInput(map['scopes'], pulumi.decodeString),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeInt),
+      skipQueryValidation: pulumi.decodeOptionalInput(
+        map['skipQueryValidation'],
+        pulumi.decodeBool,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetResourceTypes: pulumi.decodeOptionalInput(
+        map['targetResourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      windowDuration: pulumi.decodeInput(
+        map['windowDuration'],
+        pulumi.decodeString,
+      ),
+      workspaceAlertsStorageEnabled: pulumi.decodeOptionalInput(
+        map['workspaceAlertsStorageEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

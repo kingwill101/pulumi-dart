@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current state of the environment.
-enum EnvironmentState implements pulumi.PulumiEnum<String> {
+enum EnvironmentState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   creating("CREATING"),
   running("RUNNING"),
@@ -9,16 +10,13 @@ enum EnvironmentState implements pulumi.PulumiEnum<String> {
   deleting("DELETING"),
   error("ERROR");
 
-  const EnvironmentState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentState fromValue(String value) {
-    for (final item in EnvironmentState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentState value: $value');
-  }
+  static EnvironmentState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "CREATING" => .creating,
+    "RUNNING" => .running,
+    "UPDATING" => .updating,
+    "DELETING" => .deleting,
+    "ERROR" => .error,
+    _ => throw ArgumentError('Unknown EnvironmentState value: $value'),
+  };
 }

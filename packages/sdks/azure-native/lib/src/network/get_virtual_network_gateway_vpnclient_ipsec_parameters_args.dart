@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGatewayVpnclientIpsecParameters.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_vpnclient_ipsec_parameters_args_doc}
-class GetVirtualNetworkGatewayVpnclientIpsecParametersArgs {
+class const GetVirtualNetworkGatewayVpnclientIpsecParametersArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The virtual network gateway name.
-  final pulumi.Input<String> virtualNetworkGatewayName;
-
-  /// Creates a new [GetVirtualNetworkGatewayVpnclientIpsecParametersArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualNetworkGatewayName] The virtual network gateway name.
-  const GetVirtualNetworkGatewayVpnclientIpsecParametersArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualNetworkGatewayVpnclientIpsecParametersArgs {
     };
   }
 
-  factory GetVirtualNetworkGatewayVpnclientIpsecParametersArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayVpnclientIpsecParametersArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayName: pulumi.Input.fromValue(map['virtualNetworkGatewayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayName: pulumi.decodeInput(
+        map['virtualNetworkGatewayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

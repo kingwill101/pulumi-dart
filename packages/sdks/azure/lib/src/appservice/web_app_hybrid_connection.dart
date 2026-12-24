@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_hybrid_connection_args.dart';
 import 'web_app_hybrid_connection_state.dart';
 
@@ -417,22 +418,31 @@ import 'web_app_hybrid_connection_state.dart';
 class WebAppHybridConnection extends pulumi.CustomResource {
   /// The hostname of the endpoint.
   late final pulumi.Output<String> hostname;
+
   /// The name of the Relay Namespace.
   late final pulumi.Output<String> namespaceName;
+
   /// The port to use for the endpoint.
   late final pulumi.Output<int> port;
+
   /// The ID of the Relay Hybrid Connection to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> relayId;
+
   /// The name of the Relay in use.
   late final pulumi.Output<String> relayName;
+
   /// The name of the Relay key with `Send` permission to use. Defaults to `RootManageSharedAccessKey`
   late final pulumi.Output<String?> sendKeyName;
+
   /// The Primary Access Key for the `sendKeyName`
   late final pulumi.Output<String> sendKeyValue;
+
   /// The Service Bus Namespace.
   late final pulumi.Output<String> serviceBusNamespace;
+
   /// The suffix for the endpoint.
   late final pulumi.Output<String> serviceBusSuffix;
+
   /// The ID of the Web App for this Hybrid Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> webAppId;
 
@@ -445,12 +455,12 @@ class WebAppHybridConnection extends pulumi.CustomResource {
     WebAppHybridConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/webAppHybridConnection:WebAppHybridConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['sendKeyValue'],
-        ) {
+         'azure:appservice/webAppHybridConnection:WebAppHybridConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['sendKeyValue'],
+       ) {
     hostname = registerOutput<String>('hostname');
     namespaceName = registerOutput<String>('namespaceName');
     port = registerOutput<int>('port');
@@ -482,11 +492,11 @@ class WebAppHybridConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/webAppHybridConnection:WebAppHybridConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/webAppHybridConnection:WebAppHybridConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     hostname = registerOutput<String>('hostname');
     namespaceName = registerOutput<String>('namespaceName');
     port = registerOutput<int>('port');
@@ -506,7 +516,7 @@ class WebAppHybridConnection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sendKeyValue'],
+        additionalSecretOutputs: const ['sendKeyValue'],
         isResourceReference: true,
       ) {
     hostname = registerOutput<String>('hostname');

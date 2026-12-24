@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InventoryItem.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_inventory_item_args_doc}
-class InventoryItemArgs {
+class const InventoryItemArgs({
   /// Name of the inventoryItem.
-  final pulumi.Input<String?>? inventoryItemName;
+  final pulumi.Input<String?>? inventoryItemName,
+
   /// They inventory type.
-  final pulumi.Input<dynamic> inventoryType;
+  required final pulumi.Input<dynamic> inventoryType,
+
   /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Gets or sets the tracked resource id corresponding to the inventory resource.
-  final pulumi.Input<String?>? managedResourceId;
+  final pulumi.Input<String?>? managedResourceId,
+
   /// Gets or sets the vCenter Managed Object name for the inventory item.
-  final pulumi.Input<String?>? moName;
+  final pulumi.Input<String?>? moName,
+
   /// Gets or sets the MoRef (Managed Object Reference) ID for the inventory item.
-  final pulumi.Input<String?>? moRefId;
+  final pulumi.Input<String?>? moRefId,
+
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the vCenter.
-  final pulumi.Input<String> vcenterName;
-
-  /// Creates a new [InventoryItemArgs].
-  /// [inventoryItemName] Name of the inventoryItem.
-  /// [inventoryType] They inventory type.
-  /// [kind] Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  /// [managedResourceId] Gets or sets the tracked resource id corresponding to the inventory resource.
-  /// [moName] Gets or sets the vCenter Managed Object name for the inventory item.
-  /// [moRefId] Gets or sets the MoRef (Managed Object Reference) ID for the inventory item.
-  /// [resourceGroupName] The Resource Group Name.
-  /// [vcenterName] Name of the vCenter.
-  const InventoryItemArgs({
-    this.inventoryItemName,
-    required this.inventoryType,
-    this.kind,
-    this.managedResourceId,
-    this.moName,
-    this.moRefId,
-    required this.resourceGroupName,
-    required this.vcenterName,
-  });
-
+  required final pulumi.Input<String> vcenterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inventoryItemName': ?inventoryItemName,
@@ -57,16 +44,25 @@ class InventoryItemArgs {
     };
   }
 
-  factory InventoryItemArgs.fromMap(Map<String, dynamic> map) {
-    return InventoryItemArgs(
-      inventoryItemName: (() { final guardedValue = map['inventoryItemName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inventoryType: pulumi.Input.fromValue(map['inventoryType']),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedResourceId: (() { final guardedValue = map['managedResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      moName: (() { final guardedValue = map['moName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      moRefId: (() { final guardedValue = map['moRefId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vcenterName: pulumi.Input.fromValue(map['vcenterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inventoryItemName: pulumi.decodeOptionalInput(
+        map['inventoryItemName'],
+        pulumi.decodeString,
+      ),
+      inventoryType: pulumi.decodeInput(map['inventoryType'], (value) => value),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      managedResourceId: pulumi.decodeOptionalInput(
+        map['managedResourceId'],
+        pulumi.decodeString,
+      ),
+      moName: pulumi.decodeOptionalInput(map['moName'], pulumi.decodeString),
+      moRefId: pulumi.decodeOptionalInput(map['moRefId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vcenterName: pulumi.decodeInput(map['vcenterName'], pulumi.decodeString),
     );
   }
 }

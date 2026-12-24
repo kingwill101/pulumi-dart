@@ -1,22 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNodeDevices.
-class GetNodeDevicesResult {
-  final String? capability;
-  final List<String>? devices;
-  final String? id;
-
-  /// Creates a new [GetNodeDevicesResult].
-  /// [capability] Optional.
-  /// [devices] Optional.
-  /// [id] Optional.
-  const GetNodeDevicesResult({
-    this.capability,
-    this.devices,
-    this.id,
-  });
-
+class const GetNodeDevicesResult({
+  final String? capability,
+  final List<String>? devices,
+  final String? id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capability': ?capability,
@@ -25,11 +16,14 @@ class GetNodeDevicesResult {
     };
   }
 
-  factory GetNodeDevicesResult.fromMap(Map<String, dynamic> map) {
-    return GetNodeDevicesResult(
-      capability: (() { final guardedValue = map['capability']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      devices: (() { final guardedValue = map['devices']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capability: pulumi.decodeOptional(map['capability'], pulumi.decodeString),
+      devices: pulumi.decodeOptional(
+        map['devices'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
     );
   }
 }

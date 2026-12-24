@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network access control rules for the endpoints.
-class DataCollectionEndpointNetworkAcls {
+class const DataCollectionEndpointNetworkAcls({
   /// The configuration to set whether network access from public internet to the endpoints are allowed.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [DataCollectionEndpointNetworkAcls].
-  /// [publicNetworkAccess] The configuration to set whether network access from public internet to the endpoints are allowed.
-  const DataCollectionEndpointNetworkAcls({
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicNetworkAccess': ?publicNetworkAccess,
-    };
+    return <String, dynamic>{'publicNetworkAccess': ?publicNetworkAccess};
   }
 
-  factory DataCollectionEndpointNetworkAcls.fromMap(Map<String, dynamic> map) {
-    return DataCollectionEndpointNetworkAcls(
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

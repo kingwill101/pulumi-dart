@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Entra Authentication configuration.
-class EntraAuthenticationResponse {
+class const EntraAuthenticationResponse({
   /// The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the system assigned Managed Identity.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The method used for Entra authentication
-  final pulumi.Input<String?>? identityType;
-
-  /// Creates a new [EntraAuthenticationResponse].
-  /// [clientId] The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the system assigned Managed Identity.
-  /// [identityType] The method used for Entra authentication
-  const EntraAuthenticationResponse({
-    this.clientId,
-    this.identityType,
-  });
-
+  final pulumi.Input<String?>? identityType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -24,10 +17,16 @@ class EntraAuthenticationResponse {
     };
   }
 
-  factory EntraAuthenticationResponse.fromMap(Map<String, dynamic> map) {
-    return EntraAuthenticationResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityType: (() { final guardedValue = map['identityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      identityType: pulumi.decodeOptionalInput(
+        map['identityType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

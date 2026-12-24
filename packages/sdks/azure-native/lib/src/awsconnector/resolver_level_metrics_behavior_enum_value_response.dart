@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ResolverLevelMetricsBehaviorEnumValue
-class ResolverLevelMetricsBehaviorEnumValueResponse {
+class const ResolverLevelMetricsBehaviorEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ResolverLevelMetricsBehaviorEnumValueResponse].
-  /// [value] Property value
-  const ResolverLevelMetricsBehaviorEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ResolverLevelMetricsBehaviorEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return ResolverLevelMetricsBehaviorEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

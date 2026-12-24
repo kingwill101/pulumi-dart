@@ -6,22 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InstanceAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_instance_attachment_args_doc}
-class InstanceAttachmentArgs {
+class const InstanceAttachmentArgs({
   /// ID of the attached environment.
-  final pulumi.Input<String?>? environment;
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [InstanceAttachmentArgs].
-  /// [environment] ID of the attached environment.
-  /// [instanceId] Required.
-  /// [organizationId] Required.
-  const InstanceAttachmentArgs({
-    this.environment,
-    required this.instanceId,
-    required this.organizationId,
-  });
-
+  final pulumi.Input<String?>? environment,
+  required final pulumi.Input<String> instanceId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environment': ?environment,
@@ -30,11 +20,17 @@ class InstanceAttachmentArgs {
     };
   }
 
-  factory InstanceAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return InstanceAttachmentArgs(
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environment: pulumi.decodeOptionalInput(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,38 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'protected_item_model_properties_response.dart';
 import 'protected_item_model_response_system_data.dart';
 
 /// Result data returned by getProtectedItem.
-class GetProtectedItemResult {
+class const GetProtectedItemResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gets or sets the Id of the resource.
-  final String? id;
+  final String? id,
+
   /// Gets or sets the name of the resource.
-  final String? name;
+  final String? name,
+
   /// Protected item model properties.
-  final ProtectedItemModelPropertiesResponse? properties;
-  final ProtectedItemModelResponseSystemData? systemData;
+  final ProtectedItemModelPropertiesResponse? properties,
+  final ProtectedItemModelResponseSystemData? systemData,
+
   /// Gets or sets the type of the resource.
-  final String? type;
-
-  /// Creates a new [GetProtectedItemResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Gets or sets the Id of the resource.
-  /// [name] Gets or sets the name of the resource.
-  /// [properties] Protected item model properties.
-  /// [systemData] Optional.
-  /// [type] Gets or sets the type of the resource.
-  const GetProtectedItemResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -44,14 +34,23 @@ class GetProtectedItemResult {
     };
   }
 
-  factory GetProtectedItemResult.fromMap(Map<String, dynamic> map) {
-    return GetProtectedItemResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return ProtectedItemModelPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return ProtectedItemModelResponseSystemData.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        ProtectedItemModelPropertiesResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        ProtectedItemModelResponseSystemData.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

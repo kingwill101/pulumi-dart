@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_state.dart';
 
@@ -127,14 +128,19 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// Date and time, in UTC and extended RFC 3339 format, when the Amazon Macie account was created.
   late final pulumi.Output<String> createdAt;
+
   /// How often to publish updates to policy findings for the account. This includes publishing updates to AWS Security Hub and Amazon EventBridge (formerly called Amazon CloudWatch Events). Valid values are `FIFTEEN_MINUTES`, `ONE_HOUR` or `SIX_HOURS`.
   late final pulumi.Output<String> findingPublishingFrequency;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the service-linked role that allows Macie to monitor and analyze data in AWS resources for the account.
   late final pulumi.Output<String> serviceRole;
+
   /// Status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to `ENABLED`. Valid values are `ENABLED` or `PAUSED`.
   late final pulumi.Output<String> status;
+
   /// Date and time, in UTC and extended RFC 3339 format, of the most recent change to the status of the Macie account.
   late final pulumi.Output<String> updatedAt;
 
@@ -147,13 +153,15 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:macie2/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:macie2/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');
@@ -179,13 +187,15 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:macie2/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:macie2/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');
@@ -202,7 +212,9 @@ class Account extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
     status = registerOutput<String>('status');

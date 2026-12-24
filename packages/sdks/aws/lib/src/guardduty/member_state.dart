@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Member resources.
-class MemberState {
+class const MemberState({
   /// AWS account ID for member account.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Detector ID of the GuardDuty account where you want to create member accounts.
-  final pulumi.Input<String?>? detectorId;
+  final pulumi.Input<String?>? detectorId,
+
   /// Boolean whether an email notification is sent to the accounts. Defaults to `false`.
-  final pulumi.Input<bool?>? disableEmailNotification;
+  final pulumi.Input<bool?>? disableEmailNotification,
+
   /// Email address for member account.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// Message for invitation.
-  final pulumi.Input<String?>? invitationMessage;
+  final pulumi.Input<String?>? invitationMessage,
+
   /// Boolean whether to invite the account to GuardDuty as a member. Defaults to `false`. To detect if an invitation needs to be (re-)sent, the this provider state value is `true` based on a `relationshipStatus` of `Disabled`, `Enabled`, `Invited`, or `EmailVerificationInProgress`.
-  final pulumi.Input<bool?>? invite;
+  final pulumi.Input<bool?>? invite,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Status of the relationship between the member account and its primary account. More information can be found in [Amazon GuardDuty API Reference](https://docs.aws.amazon.com/guardduty/latest/ug/get-members.html).
-  final pulumi.Input<String?>? relationshipStatus;
-
-  /// Creates a new [MemberState].
-  /// [accountId] AWS account ID for member account.
-  /// [detectorId] Detector ID of the GuardDuty account where you want to create member accounts.
-  /// [disableEmailNotification] Boolean whether an email notification is sent to the accounts. Defaults to `false`.
-  /// [email] Email address for member account.
-  /// [invitationMessage] Message for invitation.
-  /// [invite] Boolean whether to invite the account to GuardDuty as a member. Defaults to `false`. To detect if an invitation needs to be (re-)sent, the this provider state value is `true` based on a `relationshipStatus` of `Disabled`, `Enabled`, `Invited`, or `EmailVerificationInProgress`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [relationshipStatus] Status of the relationship between the member account and its primary account. More information can be found in [Amazon GuardDuty API Reference](https://docs.aws.amazon.com/guardduty/latest/ug/get-members.html).
-  const MemberState({
-    this.accountId,
-    this.detectorId,
-    this.disableEmailNotification,
-    this.email,
-    this.invitationMessage,
-    this.invite,
-    this.region,
-    this.relationshipStatus,
-  });
-
+  final pulumi.Input<String?>? relationshipStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -54,16 +41,31 @@ class MemberState {
     };
   }
 
-  factory MemberState.fromMap(Map<String, dynamic> map) {
-    return MemberState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      detectorId: (() { final guardedValue = map['detectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disableEmailNotification: (() { final guardedValue = map['disableEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invitationMessage: (() { final guardedValue = map['invitationMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invite: (() { final guardedValue = map['invite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relationshipStatus: (() { final guardedValue = map['relationshipStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      detectorId: pulumi.decodeOptionalInput(
+        map['detectorId'],
+        pulumi.decodeString,
+      ),
+      disableEmailNotification: pulumi.decodeOptionalInput(
+        map['disableEmailNotification'],
+        pulumi.decodeBool,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      invitationMessage: pulumi.decodeOptionalInput(
+        map['invitationMessage'],
+        pulumi.decodeString,
+      ),
+      invite: pulumi.decodeOptionalInput(map['invite'], pulumi.decodeBool),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      relationshipStatus: pulumi.decodeOptionalInput(
+        map['relationshipStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

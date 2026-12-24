@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for an authentication provider, including support for [JSON Web Token (JWT)](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32).
-class GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse {
+class const GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse({
   /// A list of allowed JWT issuers. Each entry must be a valid Google service account, in the following format: `service-account-name@project-id.iam.gserviceaccount.com`
-  final pulumi.Input<List<String>> allowedIssuers;
+  required final pulumi.Input<List<String>> allowedIssuers,
+
   /// The list of JWT [audiences](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32#section-4.1.3). that are allowed to access. A JWT containing any of these audiences will be accepted.
-  final pulumi.Input<List<String>> audiences;
-
-  /// Creates a new [GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse].
-  /// [allowedIssuers] A list of allowed JWT issuers. Each entry must be a valid Google service account, in the following format: `service-account-name@project-id.iam.gserviceaccount.com`
-  /// [audiences] The list of JWT [audiences](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32#section-4.1.3). that are allowed to access. A JWT containing any of these audiences will be accepted.
-  const GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse({
-    required this.allowedIssuers,
-    required this.audiences,
-  });
-
+  required final pulumi.Input<List<String>> audiences,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedIssuers': allowedIssuers,
@@ -24,10 +17,16 @@ class GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1DeployedIndexAuthConfigAuthProviderResponse(
-      allowedIssuers: pulumi.Input.fromValue((map['allowedIssuers'] as List).cast<String>()),
-      audiences: pulumi.Input.fromValue((map['audiences'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedIssuers: pulumi.decodeInput(
+        map['allowedIssuers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      audiences: pulumi.decodeInput(
+        map['audiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

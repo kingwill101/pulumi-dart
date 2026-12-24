@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionPerInstanceConfigPreservedStateInternalIpIpAddress {
+class const RegionPerInstanceConfigPreservedStateInternalIpIpAddress({
   /// The URL of the reservation for this IP address.
-  final pulumi.Input<String?>? address;
-
-  /// Creates a new [RegionPerInstanceConfigPreservedStateInternalIpIpAddress].
-  /// [address] The URL of the reservation for this IP address.
-  const RegionPerInstanceConfigPreservedStateInternalIpIpAddress({
-    this.address,
-  });
-
+  final pulumi.Input<String?>? address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-    };
+    return <String, dynamic>{'address': ?address};
   }
 
-  factory RegionPerInstanceConfigPreservedStateInternalIpIpAddress.fromMap(Map<String, dynamic> map) {
-    return RegionPerInstanceConfigPreservedStateInternalIpIpAddress(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
     );
   }
 }

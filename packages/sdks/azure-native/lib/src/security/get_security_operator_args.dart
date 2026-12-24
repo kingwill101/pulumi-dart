@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityOperator.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_security_operator_args_doc}
-class GetSecurityOperatorArgs {
+class const GetSecurityOperatorArgs({
   /// Name of the pricing configuration.
-  final pulumi.Input<String> pricingName;
+  required final pulumi.Input<String> pricingName,
+
   /// Name of the security operator.
-  final pulumi.Input<String> securityOperatorName;
-
-  /// Creates a new [GetSecurityOperatorArgs].
-  /// [pricingName] Name of the pricing configuration.
-  /// [securityOperatorName] Name of the security operator.
-  const GetSecurityOperatorArgs({
-    required this.pricingName,
-    required this.securityOperatorName,
-  });
-
+  required final pulumi.Input<String> securityOperatorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pricingName': pricingName,
@@ -27,10 +20,13 @@ class GetSecurityOperatorArgs {
     };
   }
 
-  factory GetSecurityOperatorArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityOperatorArgs(
-      pricingName: pulumi.Input.fromValue(map['pricingName'] as String),
-      securityOperatorName: pulumi.Input.fromValue(map['securityOperatorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pricingName: pulumi.decodeInput(map['pricingName'], pulumi.decodeString),
+      securityOperatorName: pulumi.decodeInput(
+        map['securityOperatorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

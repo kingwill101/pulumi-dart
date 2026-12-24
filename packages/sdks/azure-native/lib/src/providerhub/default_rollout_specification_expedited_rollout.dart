@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The expedited rollout definition.
-class DefaultRolloutSpecificationExpeditedRollout {
+class const DefaultRolloutSpecificationExpeditedRollout({
   /// Indicates whether expedited rollout is enabled/disabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [DefaultRolloutSpecificationExpeditedRollout].
-  /// [enabled] Indicates whether expedited rollout is enabled/disabled
-  const DefaultRolloutSpecificationExpeditedRollout({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory DefaultRolloutSpecificationExpeditedRollout.fromMap(Map<String, dynamic> map) {
-    return DefaultRolloutSpecificationExpeditedRollout(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

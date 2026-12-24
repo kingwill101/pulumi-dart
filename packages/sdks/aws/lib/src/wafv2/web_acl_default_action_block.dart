@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_default_action_block_custom_response.dart';
 
-class WebAclDefaultActionBlock {
+class const WebAclDefaultActionBlock({
   /// Custom response for the web request. See `customResponse` below for details.
-  final pulumi.Input<WebAclDefaultActionBlockCustomResponse?>? customResponse;
-
-  /// Creates a new [WebAclDefaultActionBlock].
-  /// [customResponse] Custom response for the web request. See `customResponse` below for details.
-  const WebAclDefaultActionBlock({
-    this.customResponse,
-  });
-
+  final pulumi.Input<WebAclDefaultActionBlockCustomResponse?>? customResponse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customResponse': ?pulumi.Input.mapOptionalInputValue<WebAclDefaultActionBlockCustomResponse, Map<String, dynamic>>(customResponse, (value) => value.toMap()),
+      'customResponse':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclDefaultActionBlockCustomResponse,
+            Map<String, dynamic>
+          >(customResponse, (value) => value.toMap()),
     };
   }
 
-  factory WebAclDefaultActionBlock.fromMap(Map<String, dynamic> map) {
-    return WebAclDefaultActionBlock(
-      customResponse: (() { final guardedValue = map['customResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclDefaultActionBlockCustomResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customResponse: pulumi.decodeOptionalObjectInput(
+        map['customResponse'],
+        WebAclDefaultActionBlockCustomResponse.fromMap,
+      ),
     );
   }
 }

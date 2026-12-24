@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties specific to the dashboard definition.
-class DashboardDefinitionProperties {
+class const DashboardDefinitionProperties({
   /// The dashboard definition data in JSON format.
-  final pulumi.Input<String?>? serializedData;
-
-  /// Creates a new [DashboardDefinitionProperties].
-  /// [serializedData] The dashboard definition data in JSON format.
-  const DashboardDefinitionProperties({
-    this.serializedData,
-  });
-
+  final pulumi.Input<String?>? serializedData,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serializedData': ?serializedData,
-    };
+    return <String, dynamic>{'serializedData': ?serializedData};
   }
 
-  factory DashboardDefinitionProperties.fromMap(Map<String, dynamic> map) {
-    return DashboardDefinitionProperties(
-      serializedData: (() { final guardedValue = map['serializedData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serializedData: pulumi.decodeOptionalInput(
+        map['serializedData'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

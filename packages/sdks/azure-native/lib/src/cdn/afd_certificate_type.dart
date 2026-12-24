@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the source of the SSL certificate.
-enum AfdCertificateType implements pulumi.PulumiEnum<String> {
+enum AfdCertificateType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   customerCertificate("CustomerCertificate"),
   managedCertificate("ManagedCertificate"),
   azureFirstPartyManagedCertificate("AzureFirstPartyManagedCertificate");
 
-  const AfdCertificateType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AfdCertificateType fromValue(String value) {
-    for (final item in AfdCertificateType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AfdCertificateType value: $value');
-  }
+  static AfdCertificateType fromValue(String value) => switch (value) {
+    "CustomerCertificate" => .customerCertificate,
+    "ManagedCertificate" => .managedCertificate,
+    "AzureFirstPartyManagedCertificate" => .azureFirstPartyManagedCertificate,
+    _ => throw ArgumentError('Unknown AfdCertificateType value: $value'),
+  };
 }

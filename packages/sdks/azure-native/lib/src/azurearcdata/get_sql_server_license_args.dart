@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlServerLicense.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_sql_server_license_args_doc}
-class GetSqlServerLicenseArgs {
+class const GetSqlServerLicenseArgs({
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of SQL Server License
-  final pulumi.Input<String> sqlServerLicenseName;
-
-  /// Creates a new [GetSqlServerLicenseArgs].
-  /// [resourceGroupName] The name of the Azure resource group
-  /// [sqlServerLicenseName] Name of SQL Server License
-  const GetSqlServerLicenseArgs({
-    required this.resourceGroupName,
-    required this.sqlServerLicenseName,
-  });
-
+  required final pulumi.Input<String> sqlServerLicenseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSqlServerLicenseArgs {
     };
   }
 
-  factory GetSqlServerLicenseArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlServerLicenseArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerLicenseName: pulumi.Input.fromValue(map['sqlServerLicenseName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerLicenseName: pulumi.decodeInput(
+        map['sqlServerLicenseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

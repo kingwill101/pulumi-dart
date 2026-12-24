@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkManagerStaticMember.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_manager_static_member_network_manager_static_member_args_doc}
-class NetworkManagerStaticMemberArgs {
+class const NetworkManagerStaticMemberArgs({
   /// Specifies the name which should be used for this Network Manager Static Member. Changing this forces a new Network Manager Static Member to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the Network Manager Group. Changing this forces a new Network Manager Static Member to be created.
-  final pulumi.Input<String> networkGroupId;
+  required final pulumi.Input<String> networkGroupId,
+
   /// Specifies the Resource ID of the Virtual Network or Subnet used as the Static Member. Changing this forces a new Network Manager Static Member to be created.
   ///
   /// &gt; **Note:** Subnet is supported only if the Network Manager has added `Routing` to `scopeAccesses` and the Network Group has set `Subnet` as the `memberType` value.
-  final pulumi.Input<String> targetVirtualNetworkId;
-
-  /// Creates a new [NetworkManagerStaticMemberArgs].
-  /// [name] Specifies the name which should be used for this Network Manager Static Member. Changing this forces a new Network Manager Static Member to be created.
-  /// [networkGroupId] Specifies the ID of the Network Manager Group. Changing this forces a new Network Manager Static Member to be created.
-  /// [targetVirtualNetworkId] Specifies the Resource ID of the Virtual Network or Subnet used as the Static Member. Changing this forces a new Network Manager Static Member to be created.
-  const NetworkManagerStaticMemberArgs({
-    this.name,
-    required this.networkGroupId,
-    required this.targetVirtualNetworkId,
-  });
-
+  required final pulumi.Input<String> targetVirtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -34,11 +26,17 @@ class NetworkManagerStaticMemberArgs {
     };
   }
 
-  factory NetworkManagerStaticMemberArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkManagerStaticMemberArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkGroupId: pulumi.Input.fromValue(map['networkGroupId'] as String),
-      targetVirtualNetworkId: pulumi.Input.fromValue(map['targetVirtualNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkGroupId: pulumi.decodeInput(
+        map['networkGroupId'],
+        pulumi.decodeString,
+      ),
+      targetVirtualNetworkId: pulumi.decodeInput(
+        map['targetVirtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

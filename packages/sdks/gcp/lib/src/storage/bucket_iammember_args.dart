@@ -1,18 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_iammember_condition.dart';
 
 /// {@template pulumi_storage_bucket_iammember_bucket_iammember_args_doc}
 /// The set of arguments for BucketIAMMember.
 /// {@endtemplate}
 /// {@macro pulumi_storage_bucket_iammember_bucket_iammember_args_doc}
-class BucketIAMMemberArgs {
+class const BucketIAMMemberArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<BucketIAMMemberCondition?>? condition;
+  final pulumi.Input<BucketIAMMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -24,39 +27,35 @@ class BucketIAMMemberArgs {
   /// * **projectOwner:projectid**: Owners of the given project. For example, "projectOwner:my-example-project"
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The role that should be applied. Only one
   /// `gcp.storage.BucketIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [BucketIAMMemberArgs].
-  /// [bucket] Used to find the parent resource to bind the IAM policy to
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  const BucketIAMMemberArgs({
-    required this.bucket,
-    this.condition,
-    required this.member,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
-      'condition': ?pulumi.Input.mapOptionalInputValue<BucketIAMMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            BucketIAMMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'role': role,
     };
   }
 
-  factory BucketIAMMemberArgs.fromMap(Map<String, dynamic> map) {
-    return BucketIAMMemberArgs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BucketIAMMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        BucketIAMMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

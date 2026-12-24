@@ -6,18 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class JobStepOutput {
   /// The resource ID of the credential to use to connect to the output destination.
   final pulumi.Input<String?>? credential;
+
   /// The output destination database.
   final pulumi.Input<String> databaseName;
+
   /// The output destination resource group.
   final pulumi.Input<String?>? resourceGroupName;
+
   /// The output destination schema.
   final pulumi.Input<String?>? schemaName;
+
   /// The output destination server name.
   final pulumi.Input<String> serverName;
+
   /// The output destination subscription id.
   final pulumi.Input<String?>? subscriptionId;
+
   /// The output destination table.
   final pulumi.Input<String> tableName;
+
   /// The output destination type.
   final pulumi.Input<dynamic>? type;
 
@@ -30,7 +37,7 @@ class JobStepOutput {
   /// [subscriptionId] The output destination subscription id.
   /// [tableName] The output destination table.
   /// [type] The output destination type.
-  JobStepOutput({
+  new({
     this.credential,
     required this.databaseName,
     this.resourceGroupName,
@@ -39,7 +46,8 @@ class JobStepOutput {
     this.subscriptionId,
     required this.tableName,
     pulumi.Input<dynamic>? type,
-  }) : schemaName = schemaName ?? pulumi.Input.fromValue('dbo'), type = type ?? pulumi.Input.fromValue('SqlDatabase');
+  }) : schemaName = schemaName ?? pulumi.Input.fromValue('dbo'),
+       type = type ?? pulumi.Input.fromValue('SqlDatabase');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -54,16 +62,31 @@ class JobStepOutput {
     };
   }
 
-  factory JobStepOutput.fromMap(Map<String, dynamic> map) {
-    return JobStepOutput(
-      credential: (() { final guardedValue = map['credential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaName: (() { final guardedValue = map['schemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credential: pulumi.decodeOptionalInput(
+        map['credential'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeOptionalInput(
+        map['schemaName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

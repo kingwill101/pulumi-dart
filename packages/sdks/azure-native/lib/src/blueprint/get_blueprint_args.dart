@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBlueprint.
 /// {@endtemplate}
 /// {@macro pulumi_blueprint_get_blueprint_args_doc}
-class GetBlueprintArgs {
+class const GetBlueprintArgs({
   /// Name of the blueprint definition.
-  final pulumi.Input<String> blueprintName;
+  required final pulumi.Input<String> blueprintName,
+
   /// The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  final pulumi.Input<String> resourceScope;
-
-  /// Creates a new [GetBlueprintArgs].
-  /// [blueprintName] Name of the blueprint definition.
-  /// [resourceScope] The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  const GetBlueprintArgs({
-    required this.blueprintName,
-    required this.resourceScope,
-  });
-
+  required final pulumi.Input<String> resourceScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blueprintName': blueprintName,
@@ -27,10 +20,16 @@ class GetBlueprintArgs {
     };
   }
 
-  factory GetBlueprintArgs.fromMap(Map<String, dynamic> map) {
-    return GetBlueprintArgs(
-      blueprintName: pulumi.Input.fromValue(map['blueprintName'] as String),
-      resourceScope: pulumi.Input.fromValue(map['resourceScope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blueprintName: pulumi.decodeInput(
+        map['blueprintName'],
+        pulumi.decodeString,
+      ),
+      resourceScope: pulumi.decodeInput(
+        map['resourceScope'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

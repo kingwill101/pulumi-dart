@@ -1,41 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTopic.
-class GetTopicResult {
+class const GetTopicResult({
   /// The Endpoint associated with the EventGrid Topic.
-  final String? endpoint;
+  final String? endpoint,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
-  final String? name;
+  final String? id,
+  final String? location,
+  final String? name,
+
   /// The Primary Shared Access Key associated with the EventGrid Topic.
-  final String? primaryAccessKey;
-  final String? resourceGroupName;
+  final String? primaryAccessKey,
+  final String? resourceGroupName,
+
   /// The Secondary Shared Access Key associated with the EventGrid Topic.
-  final String? secondaryAccessKey;
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetTopicResult].
-  /// [endpoint] The Endpoint associated with the EventGrid Topic.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [primaryAccessKey] The Primary Shared Access Key associated with the EventGrid Topic.
-  /// [resourceGroupName] Optional.
-  /// [secondaryAccessKey] The Secondary Shared Access Key associated with the EventGrid Topic.
-  /// [tags] Optional.
-  const GetTopicResult({
-    this.endpoint,
-    this.id,
-    this.location,
-    this.name,
-    this.primaryAccessKey,
-    this.resourceGroupName,
-    this.secondaryAccessKey,
-    this.tags,
-  });
-
+  final String? secondaryAccessKey,
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': ?endpoint,
@@ -49,16 +33,28 @@ class GetTopicResult {
     };
   }
 
-  factory GetTopicResult.fromMap(Map<String, dynamic> map) {
-    return GetTopicResult(
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryAccessKey: (() { final guardedValue = map['primaryAccessKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryAccessKey: (() { final guardedValue = map['secondaryAccessKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      primaryAccessKey: pulumi.decodeOptional(
+        map['primaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secondaryAccessKey: pulumi.decodeOptional(
+        map['secondaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

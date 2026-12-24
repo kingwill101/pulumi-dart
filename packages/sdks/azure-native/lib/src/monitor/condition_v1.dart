@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a filtering condition.
-class ConditionV1 {
+class const ConditionV1({
   /// Dimension name used in filtering.
-  final pulumi.Input<String?>? dimensionName;
+  final pulumi.Input<String?>? dimensionName,
+
   /// Operator used in the filtering condition.
-  final pulumi.Input<dynamic> operator;
+  required final pulumi.Input<dynamic> operator,
+
   /// Defines the sampling type.
-  final pulumi.Input<dynamic>? samplingType;
+  final pulumi.Input<dynamic>? samplingType,
+
   /// Scalar function applied for filtering.
-  final pulumi.Input<dynamic>? scalarFunction;
+  final pulumi.Input<dynamic>? scalarFunction,
+
   /// Value used in filtering. For most operators (eq, ne, lt, lte, gt, gte, startswith, notstartswith, contains, notcontains) this is a single value (for example "GetContosoUsers"). For the `in` and `notin` operators, multiple values must be joined by the delimiter `^^` (for example "east^^west^^north").
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ConditionV1].
-  /// [dimensionName] Dimension name used in filtering.
-  /// [operator] Operator used in the filtering condition.
-  /// [samplingType] Defines the sampling type.
-  /// [scalarFunction] Scalar function applied for filtering.
-  /// [value] Value used in filtering. For most operators (eq, ne, lt, lte, gt, gte, startswith, notstartswith, contains, notcontains) this is a single value (for example "GetContosoUsers"). For the `in` and `notin` operators, multiple values must be joined by the delimiter `^^` (for example "east^^west^^north").
-  const ConditionV1({
-    this.dimensionName,
-    required this.operator,
-    this.samplingType,
-    this.scalarFunction,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dimensionName': ?dimensionName,
@@ -39,13 +29,22 @@ class ConditionV1 {
     };
   }
 
-  factory ConditionV1.fromMap(Map<String, dynamic> map) {
-    return ConditionV1(
-      dimensionName: (() { final guardedValue = map['dimensionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator']),
-      samplingType: (() { final guardedValue = map['samplingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      scalarFunction: (() { final guardedValue = map['scalarFunction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensionName: pulumi.decodeOptionalInput(
+        map['dimensionName'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeInput(map['operator'], (value) => value),
+      samplingType: pulumi.decodeOptionalInput(
+        map['samplingType'],
+        (value) => value,
+      ),
+      scalarFunction: pulumi.decodeOptionalInput(
+        map['scalarFunction'],
+        (value) => value,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

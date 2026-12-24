@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of relationship between the source and target SPDX elements
-enum RelationshipNoteType implements pulumi.PulumiEnum<String> {
+enum RelationshipNoteType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   relationshipTypeUnspecified("RELATIONSHIP_TYPE_UNSPECIFIED"),
   describes("DESCRIBES"),
   describedBy("DESCRIBED_BY"),
@@ -47,16 +48,51 @@ enum RelationshipNoteType implements pulumi.PulumiEnum<String> {
   hasPrerequisite("HAS_PREREQUISITE"),
   other("OTHER");
 
-  const RelationshipNoteType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RelationshipNoteType fromValue(String value) {
-    for (final item in RelationshipNoteType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RelationshipNoteType value: $value');
-  }
+  static RelationshipNoteType fromValue(String value) => switch (value) {
+    "RELATIONSHIP_TYPE_UNSPECIFIED" => .relationshipTypeUnspecified,
+    "DESCRIBES" => .describes,
+    "DESCRIBED_BY" => .describedBy,
+    "CONTAINS" => .contains,
+    "CONTAINED_BY" => .containedBy,
+    "DEPENDS_ON" => .dependsOn,
+    "DEPENDENCY_OF" => .dependencyOf,
+    "DEPENDENCY_MANIFEST_OF" => .dependencyManifestOf,
+    "BUILD_DEPENDENCY_OF" => .buildDependencyOf,
+    "DEV_DEPENDENCY_OF" => .devDependencyOf,
+    "OPTIONAL_DEPENDENCY_OF" => .optionalDependencyOf,
+    "PROVIDED_DEPENDENCY_OF" => .providedDependencyOf,
+    "TEST_DEPENDENCY_OF" => .testDependencyOf,
+    "RUNTIME_DEPENDENCY_OF" => .runtimeDependencyOf,
+    "EXAMPLE_OF" => .exampleOf,
+    "GENERATES" => .generates,
+    "GENERATED_FROM" => .generatedFrom,
+    "ANCESTOR_OF" => .ancestorOf,
+    "DESCENDANT_OF" => .descendantOf,
+    "VARIANT_OF" => .variantOf,
+    "DISTRIBUTION_ARTIFACT" => .distributionArtifact,
+    "PATCH_FOR" => .patchFor,
+    "PATCH_APPLIED" => .patchApplied,
+    "COPY_OF" => .copyOf,
+    "FILE_ADDED" => .fileAdded,
+    "FILE_DELETED" => .fileDeleted,
+    "FILE_MODIFIED" => .fileModified,
+    "EXPANDED_FROM_ARCHIVE" => .expandedFromArchive,
+    "DYNAMIC_LINK" => .dynamicLink,
+    "STATIC_LINK" => .staticLink,
+    "DATA_FILE_OF" => .dataFileOf,
+    "TEST_CASE_OF" => .testCaseOf,
+    "BUILD_TOOL_OF" => .buildToolOf,
+    "DEV_TOOL_OF" => .devToolOf,
+    "TEST_OF" => .testOf,
+    "TEST_TOOL_OF" => .testToolOf,
+    "DOCUMENTATION_OF" => .documentationOf,
+    "OPTIONAL_COMPONENT_OF" => .optionalComponentOf,
+    "METAFILE_OF" => .metafileOf,
+    "PACKAGE_OF" => .packageOf,
+    "AMENDS" => .amends,
+    "PREREQUISITE_FOR" => .prerequisiteFor,
+    "HAS_PREREQUISITE" => .hasPrerequisite,
+    "OTHER" => .other,
+    _ => throw ArgumentError('Unknown RelationshipNoteType value: $value'),
+  };
 }

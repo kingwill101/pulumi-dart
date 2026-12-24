@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a single physical circuit between the Customer and Google. CircuitInfo objects are created by Google, so all fields are output only.
-class InterconnectCircuitInfoResponseComputeV1 {
+class const InterconnectCircuitInfoResponseComputeV1({
   /// Customer-side demarc ID for this circuit.
-  final pulumi.Input<String> customerDemarcId;
+  required final pulumi.Input<String> customerDemarcId,
+
   /// Google-assigned unique ID for this circuit. Assigned at circuit turn-up.
-  final pulumi.Input<String> googleCircuitId;
+  required final pulumi.Input<String> googleCircuitId,
+
   /// Google-side demarc ID for this circuit. Assigned at circuit turn-up and provided by Google to the customer in the LOA.
-  final pulumi.Input<String> googleDemarcId;
-
-  /// Creates a new [InterconnectCircuitInfoResponseComputeV1].
-  /// [customerDemarcId] Customer-side demarc ID for this circuit.
-  /// [googleCircuitId] Google-assigned unique ID for this circuit. Assigned at circuit turn-up.
-  /// [googleDemarcId] Google-side demarc ID for this circuit. Assigned at circuit turn-up and provided by Google to the customer in the LOA.
-  const InterconnectCircuitInfoResponseComputeV1({
-    required this.customerDemarcId,
-    required this.googleCircuitId,
-    required this.googleDemarcId,
-  });
-
+  required final pulumi.Input<String> googleDemarcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerDemarcId': customerDemarcId,
@@ -29,11 +21,20 @@ class InterconnectCircuitInfoResponseComputeV1 {
     };
   }
 
-  factory InterconnectCircuitInfoResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return InterconnectCircuitInfoResponseComputeV1(
-      customerDemarcId: pulumi.Input.fromValue(map['customerDemarcId'] as String),
-      googleCircuitId: pulumi.Input.fromValue(map['googleCircuitId'] as String),
-      googleDemarcId: pulumi.Input.fromValue(map['googleDemarcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerDemarcId: pulumi.decodeInput(
+        map['customerDemarcId'],
+        pulumi.decodeString,
+      ),
+      googleCircuitId: pulumi.decodeInput(
+        map['googleCircuitId'],
+        pulumi.decodeString,
+      ),
+      googleDemarcId: pulumi.decodeInput(
+        map['googleDemarcId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

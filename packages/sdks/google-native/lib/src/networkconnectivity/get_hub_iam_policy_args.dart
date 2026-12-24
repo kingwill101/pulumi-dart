@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHubIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkconnectivity_v1_get_hub_iam_policy_args_doc}
-class GetHubIamPolicyArgs {
-  final pulumi.Input<String> hubId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHubIamPolicyArgs].
-  /// [hubId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetHubIamPolicyArgs({
-    required this.hubId,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetHubIamPolicyArgs({
+  required final pulumi.Input<String> hubId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubId': hubId,
@@ -29,11 +19,14 @@ class GetHubIamPolicyArgs {
     };
   }
 
-  factory GetHubIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetHubIamPolicyArgs(
-      hubId: pulumi.Input.fromValue(map['hubId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubId: pulumi.decodeInput(map['hubId'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

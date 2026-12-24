@@ -6,23 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActionRequest.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_action_request_args_doc}
-class GetActionRequestArgs {
-  final pulumi.Input<String> actionRequestName;
+class const GetActionRequestArgs({
+  required final pulumi.Input<String> actionRequestName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [GetActionRequestArgs].
-  /// [actionRequestName] Required.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const GetActionRequestArgs({
-    required this.actionRequestName,
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionRequestName': actionRequestName,
@@ -31,11 +23,20 @@ class GetActionRequestArgs {
     };
   }
 
-  factory GetActionRequestArgs.fromMap(Map<String, dynamic> map) {
-    return GetActionRequestArgs(
-      actionRequestName: pulumi.Input.fromValue(map['actionRequestName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionRequestName: pulumi.decodeInput(
+        map['actionRequestName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

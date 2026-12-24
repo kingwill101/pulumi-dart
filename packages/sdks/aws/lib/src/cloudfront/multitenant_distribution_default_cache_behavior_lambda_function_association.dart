@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation {
+class const MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation({
   /// Specific event to trigger this function. Valid values: `viewer-request`, `origin-request`, `viewer-response`, `origin-response`.
-  final pulumi.Input<String> eventType;
+  required final pulumi.Input<String> eventType,
+
   /// When set to true, the request body is exposed to the Lambda function. Default: `false`.
-  final pulumi.Input<bool?>? includeBody;
+  final pulumi.Input<bool?>? includeBody,
+
   /// ARN of the Lambda function.
-  final pulumi.Input<String> lambdaFunctionArn;
-
-  /// Creates a new [MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation].
-  /// [eventType] Specific event to trigger this function. Valid values: `viewer-request`, `origin-request`, `viewer-response`, `origin-response`.
-  /// [includeBody] When set to true, the request body is exposed to the Lambda function. Default: `false`.
-  /// [lambdaFunctionArn] ARN of the Lambda function.
-  const MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation({
-    required this.eventType,
-    this.includeBody,
-    required this.lambdaFunctionArn,
-  });
-
+  required final pulumi.Input<String> lambdaFunctionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventType': eventType,
@@ -28,11 +20,17 @@ class MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation {
     };
   }
 
-  factory MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation.fromMap(Map<String, dynamic> map) {
-    return MultitenantDistributionDefaultCacheBehaviorLambdaFunctionAssociation(
-      eventType: pulumi.Input.fromValue(map['eventType'] as String),
-      includeBody: (() { final guardedValue = map['includeBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lambdaFunctionArn: pulumi.Input.fromValue(map['lambdaFunctionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventType: pulumi.decodeInput(map['eventType'], pulumi.decodeString),
+      includeBody: pulumi.decodeOptionalInput(
+        map['includeBody'],
+        pulumi.decodeBool,
+      ),
+      lambdaFunctionArn: pulumi.decodeInput(
+        map['lambdaFunctionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

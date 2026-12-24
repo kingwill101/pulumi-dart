@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schema in Avro JSON format.
-class GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema {
+class const GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema({
   /// JSON source of the Avro schema.
-  final pulumi.Input<String?>? text;
-
-  /// Creates a new [GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema].
-  /// [text] JSON source of the Avro schema.
-  const GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema({
-    this.text,
-  });
-
+  final pulumi.Input<String?>? text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': ?text,
-    };
+    return <String, dynamic>{'text': ?text};
   }
 
-  factory GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema(
-      text: (() { final guardedValue = map['text']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeOptionalInput(map['text'], pulumi.decodeString),
     );
   }
 }

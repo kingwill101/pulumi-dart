@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDraftPackagePath.
-class GetDraftPackagePathResult {
+class const GetDraftPackagePathResult({
   /// The base URL of the storage account.
-  final String? baseUrl;
+  final String? baseUrl,
+
   /// The relative path of the folder hosting package files.
-  final String? draftPackagePath;
+  final String? draftPackagePath,
+
   /// Expiry date of the SAS token.
-  final String? expirationTime;
+  final String? expirationTime,
+
   /// A SAS token for the storage account to access workspace.
-  final String? sasToken;
+  final String? sasToken,
+
   /// The relative path for a temporary folder for package creation work.
-  final String? workingPath;
-
-  /// Creates a new [GetDraftPackagePathResult].
-  /// [baseUrl] The base URL of the storage account.
-  /// [draftPackagePath] The relative path of the folder hosting package files.
-  /// [expirationTime] Expiry date of the SAS token.
-  /// [sasToken] A SAS token for the storage account to access workspace.
-  /// [workingPath] The relative path for a temporary folder for package creation work.
-  const GetDraftPackagePathResult({
-    this.baseUrl,
-    this.draftPackagePath,
-    this.expirationTime,
-    this.sasToken,
-    this.workingPath,
-  });
-
+  final String? workingPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baseUrl': ?baseUrl,
@@ -38,13 +29,22 @@ class GetDraftPackagePathResult {
     };
   }
 
-  factory GetDraftPackagePathResult.fromMap(Map<String, dynamic> map) {
-    return GetDraftPackagePathResult(
-      baseUrl: (() { final guardedValue = map['baseUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      draftPackagePath: (() { final guardedValue = map['draftPackagePath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expirationTime: (() { final guardedValue = map['expirationTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sasToken: (() { final guardedValue = map['sasToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workingPath: (() { final guardedValue = map['workingPath']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baseUrl: pulumi.decodeOptional(map['baseUrl'], pulumi.decodeString),
+      draftPackagePath: pulumi.decodeOptional(
+        map['draftPackagePath'],
+        pulumi.decodeString,
+      ),
+      expirationTime: pulumi.decodeOptional(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      sasToken: pulumi.decodeOptional(map['sasToken'], pulumi.decodeString),
+      workingPath: pulumi.decodeOptional(
+        map['workingPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

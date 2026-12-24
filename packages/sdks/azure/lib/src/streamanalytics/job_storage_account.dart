@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_storage_account_args.dart';
 import 'job_storage_account_state.dart';
 
@@ -420,6 +421,7 @@ class JobStorageAccount extends pulumi.CustomResource {
   late final pulumi.Output<String> authenticationMode;
   late final pulumi.Output<String?> storageAccountKey;
   late final pulumi.Output<String> storageAccountName;
+
   /// The ID of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobId;
 
@@ -432,14 +434,17 @@ class JobStorageAccount extends pulumi.CustomResource {
     JobStorageAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/jobStorageAccount:JobStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['storageAccountKey'],
-        ) {
+         'azure:streamanalytics/jobStorageAccount:JobStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['storageAccountKey'],
+       ) {
     authenticationMode = registerOutput<String>('authenticationMode');
-    storageAccountKey = registerOutput<String?>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String?>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }
@@ -463,13 +468,16 @@ class JobStorageAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/jobStorageAccount:JobStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/jobStorageAccount:JobStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authenticationMode = registerOutput<String>('authenticationMode');
-    storageAccountKey = registerOutput<String?>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String?>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }
@@ -481,11 +489,14 @@ class JobStorageAccount extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['storageAccountKey'],
+        additionalSecretOutputs: const ['storageAccountKey'],
         isResourceReference: true,
       ) {
     authenticationMode = registerOutput<String>('authenticationMode');
-    storageAccountKey = registerOutput<String?>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String?>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }

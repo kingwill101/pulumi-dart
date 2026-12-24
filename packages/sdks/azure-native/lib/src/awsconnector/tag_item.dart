@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of TagItem
-class TagItem {
+class const TagItem({
   /// Property key
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TagItem].
-  /// [key] Property key
-  /// [value] Property value
-  const TagItem({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory TagItem.fromMap(Map<String, dynamic> map) {
-    return TagItem(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

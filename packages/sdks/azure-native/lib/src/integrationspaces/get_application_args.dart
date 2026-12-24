@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplication.
 /// {@endtemplate}
 /// {@macro pulumi_integrationspaces_get_application_args_doc}
-class GetApplicationArgs {
+class const GetApplicationArgs({
   /// The name of the Application
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the space
-  final pulumi.Input<String> spaceName;
-
-  /// Creates a new [GetApplicationArgs].
-  /// [applicationName] The name of the Application
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spaceName] The name of the space
-  const GetApplicationArgs({
-    required this.applicationName,
-    required this.resourceGroupName,
-    required this.spaceName,
-  });
-
+  required final pulumi.Input<String> spaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -32,11 +24,17 @@ class GetApplicationArgs {
     };
   }
 
-  factory GetApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationArgs(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spaceName: pulumi.Input.fromValue(map['spaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spaceName: pulumi.decodeInput(map['spaceName'], pulumi.decodeString),
     );
   }
 }

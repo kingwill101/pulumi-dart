@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_rrset_args.dart';
 import 'zone_rrset_record.dart';
 import 'zone_rrset_state.dart';
@@ -37,16 +38,22 @@ import 'zone_rrset_state.dart';
 class ZoneRrset extends pulumi.CustomResource {
   /// Whether change protection is enabled.
   late final pulumi.Output<bool> changeProtection;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Zone RRSet.
   late final pulumi.Output<String> name;
+
   /// Records of the Zone RRSet.
   late final pulumi.Output<List<ZoneRrsetRecord>> records;
+
   /// Time To Live (TTL) of the Zone RRSet.
   late final pulumi.Output<int?> ttl;
+
   /// Type of the Zone RRSet.
   late final pulumi.Output<String> type;
+
   /// ID or Name of the parent Zone.
   late final pulumi.Output<String> zone;
 
@@ -59,15 +66,27 @@ class ZoneRrset extends pulumi.CustomResource {
     ZoneRrsetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/zoneRrset:ZoneRrset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/zoneRrset:ZoneRrset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     changeProtection = registerOutput<bool>('changeProtection');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<ZoneRrsetRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneRrsetRecord>(guardedValue, (value) => ZoneRrsetRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    records = registerOutput<List<ZoneRrsetRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneRrsetRecord.fromMap),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
     zone = registerOutput<String>('zone');
@@ -92,15 +111,27 @@ class ZoneRrset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/zoneRrset:ZoneRrset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/zoneRrset:ZoneRrset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     changeProtection = registerOutput<bool>('changeProtection');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<ZoneRrsetRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneRrsetRecord>(guardedValue, (value) => ZoneRrsetRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    records = registerOutput<List<ZoneRrsetRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneRrsetRecord.fromMap),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
     zone = registerOutput<String>('zone');
@@ -116,9 +147,21 @@ class ZoneRrset extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     changeProtection = registerOutput<bool>('changeProtection');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    records = registerOutput<List<ZoneRrsetRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneRrsetRecord>(guardedValue, (value) => ZoneRrsetRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    records = registerOutput<List<ZoneRrsetRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneRrsetRecord.fromMap),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
     zone = registerOutput<String>('zone');

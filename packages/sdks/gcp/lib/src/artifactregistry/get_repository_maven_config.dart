@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoryMavenConfig {
+class const GetRepositoryMavenConfig({
   /// The repository with this flag will allow publishing the same
   /// snapshot versions.
-  final pulumi.Input<bool> allowSnapshotOverwrites;
+  required final pulumi.Input<bool> allowSnapshotOverwrites,
+
   /// Version policy defines the versions that the registry will accept. Default value: "VERSION_POLICY_UNSPECIFIED" Possible values: ["VERSION_POLICY_UNSPECIFIED", "RELEASE", "SNAPSHOT"]
-  final pulumi.Input<String> versionPolicy;
-
-  /// Creates a new [GetRepositoryMavenConfig].
-  /// [allowSnapshotOverwrites] The repository with this flag will allow publishing the same
-  /// [versionPolicy] Version policy defines the versions that the registry will accept. Default value: "VERSION_POLICY_UNSPECIFIED" Possible values: ["VERSION_POLICY_UNSPECIFIED", "RELEASE", "SNAPSHOT"]
-  const GetRepositoryMavenConfig({
-    required this.allowSnapshotOverwrites,
-    required this.versionPolicy,
-  });
-
+  required final pulumi.Input<String> versionPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowSnapshotOverwrites': allowSnapshotOverwrites,
@@ -24,10 +17,16 @@ class GetRepositoryMavenConfig {
     };
   }
 
-  factory GetRepositoryMavenConfig.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryMavenConfig(
-      allowSnapshotOverwrites: pulumi.Input.fromValue(map['allowSnapshotOverwrites'] as bool),
-      versionPolicy: pulumi.Input.fromValue(map['versionPolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowSnapshotOverwrites: pulumi.decodeInput(
+        map['allowSnapshotOverwrites'],
+        pulumi.decodeBool,
+      ),
+      versionPolicy: pulumi.decodeInput(
+        map['versionPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

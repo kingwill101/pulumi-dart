@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFleetTier.
 /// {@endtemplate}
 /// {@macro pulumi_databasefleetmanager_get_fleet_tier_args_doc}
-class GetFleetTierArgs {
+class const GetFleetTierArgs({
   /// Name of the database fleet.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the tier.
-  final pulumi.Input<String> tierName;
-
-  /// Creates a new [GetFleetTierArgs].
-  /// [fleetName] Name of the database fleet.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tierName] Name of the tier.
-  const GetFleetTierArgs({
-    required this.fleetName,
-    required this.resourceGroupName,
-    required this.tierName,
-  });
-
+  required final pulumi.Input<String> tierName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetName': fleetName,
@@ -32,11 +24,14 @@ class GetFleetTierArgs {
     };
   }
 
-  factory GetFleetTierArgs.fromMap(Map<String, dynamic> map) {
-    return GetFleetTierArgs(
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tierName: pulumi.Input.fromValue(map['tierName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tierName: pulumi.decodeInput(map['tierName'], pulumi.decodeString),
     );
   }
 }

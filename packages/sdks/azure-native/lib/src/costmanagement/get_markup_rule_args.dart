@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMarkupRule.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_markup_rule_args_doc}
-class GetMarkupRuleArgs {
+class const GetMarkupRuleArgs({
   /// BillingAccount ID
-  final pulumi.Input<String> billingAccountId;
+  required final pulumi.Input<String> billingAccountId,
+
   /// BillingProfile ID
-  final pulumi.Input<String> billingProfileId;
+  required final pulumi.Input<String> billingProfileId,
+
   /// Markup rule name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetMarkupRuleArgs].
-  /// [billingAccountId] BillingAccount ID
-  /// [billingProfileId] BillingProfile ID
-  /// [name] Markup rule name.
-  const GetMarkupRuleArgs({
-    required this.billingAccountId,
-    required this.billingProfileId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -32,11 +24,17 @@ class GetMarkupRuleArgs {
     };
   }
 
-  factory GetMarkupRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetMarkupRuleArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      billingProfileId: pulumi.Input.fromValue(map['billingProfileId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      billingProfileId: pulumi.decodeInput(
+        map['billingProfileId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

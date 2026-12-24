@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueue.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_queue_get_queue_args_doc}
-class GetQueueArgs {
+class const GetQueueArgs({
   /// A Resource identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// A Resource identifier.
-  final pulumi.Input<String> queueId;
-
-  /// Creates a new [GetQueueArgs].
-  /// [accountId] A Resource identifier.
-  /// [queueId] A Resource identifier.
-  const GetQueueArgs({
-    this.accountId,
-    required this.queueId,
-  });
-
+  required final pulumi.Input<String> queueId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'queueId': queueId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'queueId': queueId};
   }
 
-  factory GetQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueId: pulumi.Input.fromValue(map['queueId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      queueId: pulumi.decodeInput(map['queueId'], pulumi.decodeString),
     );
   }
 }

@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The file type of flow log.
-enum FlowLogFormatType implements pulumi.PulumiEnum<String> {
+enum FlowLogFormatType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueJSON("JSON");
 
-  const FlowLogFormatType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FlowLogFormatType fromValue(String value) {
-    for (final item in FlowLogFormatType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FlowLogFormatType value: $value');
-  }
+  static FlowLogFormatType fromValue(String value) => switch (value) {
+    "JSON" => .valueJSON,
+    _ => throw ArgumentError('Unknown FlowLogFormatType value: $value'),
+  };
 }

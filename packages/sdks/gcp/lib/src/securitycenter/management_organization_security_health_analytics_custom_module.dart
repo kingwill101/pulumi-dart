@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'management_organization_security_health_analytics_custom_module_args.dart';
 import 'management_organization_security_health_analytics_custom_module_custom_config.dart';
 import 'management_organization_security_health_analytics_custom_module_state.dart';
@@ -567,14 +568,20 @@ import 'management_organization_security_health_analytics_custom_module_state.da
 /// $ pulumi import gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule default organizations/{{organization}}/locations/{{location}}/securityHealthAnalyticsCustomModules/{{name}}
 /// $ pulumi import gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule default {{organization}}/{{location}}/{{name}}
 /// ```
-class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.CustomResource {
+class ManagementOrganizationSecurityHealthAnalyticsCustomModule
+    extends pulumi.CustomResource {
   /// If empty, indicates that the custom module was created in the organization, folder,
   /// or project in which you are viewing the custom module. Otherwise, ancestorModule
   /// specifies the organization or folder from which the custom module is inherited.
   late final pulumi.Output<String> ancestorModule;
+
   /// The user specified custom configuration for the module.
   /// Structure is documented below.
-  late final pulumi.Output<ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?> customConfig;
+  late final pulumi.Output<
+    ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?
+  >
+  customConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -582,24 +589,31 @@ class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.C
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the Security Health Analytics custom module. This
   /// display name becomes the finding category for all findings that are
   /// returned by this custom module. The display name must be between 1 and
   /// 128 characters, start with a lowercase letter, and contain alphanumeric
   /// characters or underscores only.
   late final pulumi.Output<String?> displayName;
+
   /// The enablement state of the custom module.
   /// Possible values are: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String?> enablementState;
+
   /// The editor that last updated the custom module.
   late final pulumi.Output<String> lastEditor;
+
   /// Location ID of the parent organization. If not provided, 'global' will be used as the default location.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the custom module. Its format is "organizations/{organization}/locations/{location}/securityHealthAnalyticsCustomModules/{securityHealthAnalyticsCustomModule}".
   /// The id {securityHealthAnalyticsCustomModule} is server-generated and is not user settable. It will be a numeric id containing 1-20 digits.
   late final pulumi.Output<String> name;
+
   /// Numerical ID of the parent organization.
   late final pulumi.Output<String> organization;
+
   /// The time at which the custom module was last updated.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and
   /// up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
@@ -614,13 +628,23 @@ class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.C
     ManagementOrganizationSecurityHealthAnalyticsCustomModuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     ancestorModule = registerOutput<String>('ancestorModule');
-    customConfig = registerOutput<ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?>('customConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customConfig =
+        registerOutput<
+          ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?
+        >(
+          'customConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig
+                .fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     enablementState = registerOutput<String?>('enablementState');
@@ -650,13 +674,23 @@ class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.C
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     ancestorModule = registerOutput<String>('ancestorModule');
-    customConfig = registerOutput<ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?>('customConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customConfig =
+        registerOutput<
+          ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?
+        >(
+          'customConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig
+                .fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     enablementState = registerOutput<String?>('enablementState');
@@ -668,8 +702,9 @@ class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.C
   }
 
   /// Creates a typed reference to an existing [ManagementOrganizationSecurityHealthAnalyticsCustomModule] resource.
-  ManagementOrganizationSecurityHealthAnalyticsCustomModule.reference(String urn)
-    : super(
+  ManagementOrganizationSecurityHealthAnalyticsCustomModule.reference(
+    String urn,
+  ) : super(
         'gcp:securitycenter/managementOrganizationSecurityHealthAnalyticsCustomModule:ManagementOrganizationSecurityHealthAnalyticsCustomModule',
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
@@ -677,13 +712,23 @@ class ManagementOrganizationSecurityHealthAnalyticsCustomModule extends pulumi.C
         isResourceReference: true,
       ) {
     ancestorModule = registerOutput<String>('ancestorModule');
-    customConfig = registerOutput<ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?>('customConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customConfig =
+        registerOutput<
+          ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig?
+        >(
+          'customConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagementOrganizationSecurityHealthAnalyticsCustomModuleCustomConfig
+                .fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     enablementState = registerOutput<String?>('enablementState');
     lastEditor = registerOutput<String>('lastEditor');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SmartDetectorAlertRuleActionGroup {
+class const SmartDetectorAlertRuleActionGroup({
   /// Specifies a custom email subject if Email Receiver is specified in Monitor Action Group resource.
-  final pulumi.Input<String?>? emailSubject;
+  final pulumi.Input<String?>? emailSubject,
+
   /// Specifies the action group ids.
-  final pulumi.Input<List<String>> ids;
+  required final pulumi.Input<List<String>> ids,
+
   /// A JSON String which Specifies the custom webhook payload if Webhook Receiver is specified in Monitor Action Group resource.
-  final pulumi.Input<String?>? webhookPayload;
-
-  /// Creates a new [SmartDetectorAlertRuleActionGroup].
-  /// [emailSubject] Specifies a custom email subject if Email Receiver is specified in Monitor Action Group resource.
-  /// [ids] Specifies the action group ids.
-  /// [webhookPayload] A JSON String which Specifies the custom webhook payload if Webhook Receiver is specified in Monitor Action Group resource.
-  const SmartDetectorAlertRuleActionGroup({
-    this.emailSubject,
-    required this.ids,
-    this.webhookPayload,
-  });
-
+  final pulumi.Input<String?>? webhookPayload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emailSubject': ?emailSubject,
@@ -28,11 +20,20 @@ class SmartDetectorAlertRuleActionGroup {
     };
   }
 
-  factory SmartDetectorAlertRuleActionGroup.fromMap(Map<String, dynamic> map) {
-    return SmartDetectorAlertRuleActionGroup(
-      emailSubject: (() { final guardedValue = map['emailSubject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ids: pulumi.Input.fromValue((map['ids'] as List).cast<String>()),
-      webhookPayload: (() { final guardedValue = map['webhookPayload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailSubject: pulumi.decodeOptionalInput(
+        map['emailSubject'],
+        pulumi.decodeString,
+      ),
+      ids: pulumi.decodeInput(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      webhookPayload: pulumi.decodeOptionalInput(
+        map['webhookPayload'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

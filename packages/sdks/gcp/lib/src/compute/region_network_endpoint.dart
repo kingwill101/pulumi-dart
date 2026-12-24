@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_network_endpoint_args.dart';
 import 'region_network_endpoint_state.dart';
 
@@ -943,6 +944,7 @@ import 'region_network_endpoint_state.dart';
 class RegionNetworkEndpoint extends pulumi.CustomResource {
   /// Client destination port for the `GCE_VM_IP_PORTMAP` NEG.
   late final pulumi.Output<int?> clientDestinationPort;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -950,24 +952,32 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Fully qualified domain name of network endpoint.
   /// This can only be specified when networkEndpointType of the NEG is INTERNET_FQDN_PORT.
   late final pulumi.Output<String?> fqdn;
+
   /// The name for a specific VM instance that the IP address belongs to.
   /// This is required for network endpoints of type GCE_VM_IP_PORTMAP.
   late final pulumi.Output<String?> instance;
+
   /// IPv4 address external endpoint.
   /// This can only be specified when networkEndpointType of the NEG is INTERNET_IP_PORT.
   late final pulumi.Output<String?> ipAddress;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> networkEndpointId;
+
   /// Port number of network endpoint.
   late final pulumi.Output<int> port;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where the containing network endpoint group is located.
   late final pulumi.Output<String> region;
+
   /// The network endpoint group this endpoint is part of.
   late final pulumi.Output<String> regionNetworkEndpointGroup;
 
@@ -980,11 +990,11 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
     RegionNetworkEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkEndpoint:RegionNetworkEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionNetworkEndpoint:RegionNetworkEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     clientDestinationPort = registerOutput<int?>('clientDestinationPort');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fqdn = registerOutput<String?>('fqdn');
@@ -994,7 +1004,9 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    regionNetworkEndpointGroup = registerOutput<String>('regionNetworkEndpointGroup');
+    regionNetworkEndpointGroup = registerOutput<String>(
+      'regionNetworkEndpointGroup',
+    );
   }
 
   /// Gets an existing [RegionNetworkEndpoint] resource's state with the given [name] and [id].
@@ -1016,11 +1028,11 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkEndpoint:RegionNetworkEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionNetworkEndpoint:RegionNetworkEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clientDestinationPort = registerOutput<int?>('clientDestinationPort');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fqdn = registerOutput<String?>('fqdn');
@@ -1030,7 +1042,9 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    regionNetworkEndpointGroup = registerOutput<String>('regionNetworkEndpointGroup');
+    regionNetworkEndpointGroup = registerOutput<String>(
+      'regionNetworkEndpointGroup',
+    );
   }
 
   /// Creates a typed reference to an existing [RegionNetworkEndpoint] resource.
@@ -1051,6 +1065,8 @@ class RegionNetworkEndpoint extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    regionNetworkEndpointGroup = registerOutput<String>('regionNetworkEndpointGroup');
+    regionNetworkEndpointGroup = registerOutput<String>(
+      'regionNetworkEndpointGroup',
+    );
   }
 }

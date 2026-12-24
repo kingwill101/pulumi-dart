@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrder.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_order_args_doc}
-class GetOrderArgs {
+class const GetOrderArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOrderArgs].
-  /// [deviceName] The device name.
-  /// [resourceGroupName] The resource group name.
-  const GetOrderArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -27,10 +20,13 @@ class GetOrderArgs {
     };
   }
 
-  factory GetOrderArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrderArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

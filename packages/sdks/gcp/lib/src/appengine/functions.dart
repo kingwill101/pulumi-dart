@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_default_service_account_args.dart';
 import 'get_default_service_account_result.dart';
 
@@ -128,9 +129,11 @@ pulumi.Output<GetDefaultServiceAccountResult> getDefaultServiceAccountOutput(
   GetDefaultServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:appengine/getDefaultServiceAccount:getDefaultServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:appengine/getDefaultServiceAccount:getDefaultServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultServiceAccountResult.fromMap);
 }

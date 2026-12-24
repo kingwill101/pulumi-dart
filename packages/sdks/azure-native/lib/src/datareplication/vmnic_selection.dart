@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the selection type of the NIC.
-enum VMNicSelection implements pulumi.PulumiEnum<String> {
+enum VMNicSelection(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSelected("NotSelected"),
   valueSelectedByUser("SelectedByUser"),
   valueSelectedByDefault("SelectedByDefault"),
   valueSelectedByUserOverride("SelectedByUserOverride");
 
-  const VMNicSelection(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VMNicSelection fromValue(String value) {
-    for (final item in VMNicSelection.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VMNicSelection value: $value');
-  }
+  static VMNicSelection fromValue(String value) => switch (value) {
+    "NotSelected" => .valueNotSelected,
+    "SelectedByUser" => .valueSelectedByUser,
+    "SelectedByDefault" => .valueSelectedByDefault,
+    "SelectedByUserOverride" => .valueSelectedByUserOverride,
+    _ => throw ArgumentError('Unknown VMNicSelection value: $value'),
+  };
 }

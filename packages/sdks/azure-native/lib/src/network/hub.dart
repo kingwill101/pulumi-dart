@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hub Item.
-class Hub {
+class const Hub({
   /// Resource Id.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Resource Type.
-  final pulumi.Input<String?>? resourceType;
-
-  /// Creates a new [Hub].
-  /// [resourceId] Resource Id.
-  /// [resourceType] Resource Type.
-  const Hub({
-    this.resourceId,
-    this.resourceType,
-  });
-
+  final pulumi.Input<String?>? resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceId': ?resourceId,
@@ -24,10 +17,16 @@ class Hub {
     };
   }
 
-  factory Hub.fromMap(Map<String, dynamic> map) {
-    return Hub(
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

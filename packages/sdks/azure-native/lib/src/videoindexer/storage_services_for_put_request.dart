@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The storage services details
-class StorageServicesForPutRequest {
+class const StorageServicesForPutRequest({
   /// The storage services resource id
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// The user assigned identity to be used to grant permissions
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [StorageServicesForPutRequest].
-  /// [resourceId] The storage services resource id
-  /// [userAssignedIdentity] The user assigned identity to be used to grant permissions
-  const StorageServicesForPutRequest({
-    this.resourceId,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceId': ?resourceId,
@@ -24,10 +17,16 @@ class StorageServicesForPutRequest {
     };
   }
 
-  factory StorageServicesForPutRequest.fromMap(Map<String, dynamic> map) {
-    return StorageServicesForPutRequest(
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

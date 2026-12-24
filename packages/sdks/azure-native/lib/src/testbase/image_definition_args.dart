@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ImageDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_image_definition_args_doc}
-class ImageDefinitionArgs {
+class const ImageDefinitionArgs({
   /// Custom image architecture.
-  final pulumi.Input<dynamic> architecture;
+  required final pulumi.Input<dynamic> architecture,
+
   /// The resource name of the test base image definition.
-  final pulumi.Input<String?>? imageDefinitionName;
+  final pulumi.Input<String?>? imageDefinitionName,
+
   /// Custom image OS state.
-  final pulumi.Input<dynamic> osState;
+  required final pulumi.Input<dynamic> osState,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Custom image security type.
-  final pulumi.Input<dynamic> securityType;
+  required final pulumi.Input<dynamic> securityType,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [ImageDefinitionArgs].
-  /// [architecture] Custom image architecture.
-  /// [imageDefinitionName] The resource name of the test base image definition.
-  /// [osState] Custom image OS state.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityType] Custom image security type.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const ImageDefinitionArgs({
-    required this.architecture,
-    this.imageDefinitionName,
-    required this.osState,
-    required this.resourceGroupName,
-    required this.securityType,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'architecture': architecture,
@@ -47,14 +36,23 @@ class ImageDefinitionArgs {
     };
   }
 
-  factory ImageDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return ImageDefinitionArgs(
-      architecture: pulumi.Input.fromValue(map['architecture']),
-      imageDefinitionName: (() { final guardedValue = map['imageDefinitionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osState: pulumi.Input.fromValue(map['osState']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityType: pulumi.Input.fromValue(map['securityType']),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      architecture: pulumi.decodeInput(map['architecture'], (value) => value),
+      imageDefinitionName: pulumi.decodeOptionalInput(
+        map['imageDefinitionName'],
+        pulumi.decodeString,
+      ),
+      osState: pulumi.decodeInput(map['osState'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityType: pulumi.decodeInput(map['securityType'], (value) => value),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

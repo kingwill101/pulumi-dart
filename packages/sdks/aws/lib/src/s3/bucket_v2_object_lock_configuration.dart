@@ -1,33 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_v2_object_lock_configuration_rule.dart';
 
-class BucketV2ObjectLockConfiguration {
+class const BucketV2ObjectLockConfiguration({
   /// Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `objectLockEnabled` instead.
-  final pulumi.Input<String?>? objectLockEnabled;
+  final pulumi.Input<String?>? objectLockEnabled,
+
   /// Object Lock rule in place for this bucket. See `object_lock_configuration.rule` Block below for details.
-  final pulumi.Input<List<BucketV2ObjectLockConfigurationRule>?>? rules;
-
-  /// Creates a new [BucketV2ObjectLockConfiguration].
-  /// [objectLockEnabled] Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `objectLockEnabled` instead.
-  /// [rules] Object Lock rule in place for this bucket. See `object_lock_configuration.rule` Block below for details.
-  const BucketV2ObjectLockConfiguration({
-    this.objectLockEnabled,
-    this.rules,
-  });
-
+  final pulumi.Input<List<BucketV2ObjectLockConfigurationRule>?>? rules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'objectLockEnabled': ?objectLockEnabled,
-      'rules': ?pulumi.Input.mapOptionalInputValue<List<BucketV2ObjectLockConfigurationRule>, List<Map<String, dynamic>>>(rules, (value) => pulumi.Input.encodeList<BucketV2ObjectLockConfigurationRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'rules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BucketV2ObjectLockConfigurationRule>,
+            List<Map<String, dynamic>>
+          >(
+            rules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BucketV2ObjectLockConfigurationRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory BucketV2ObjectLockConfiguration.fromMap(Map<String, dynamic> map) {
-    return BucketV2ObjectLockConfiguration(
-      objectLockEnabled: (() { final guardedValue = map['objectLockEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BucketV2ObjectLockConfigurationRule>(guardedValue, (value) => BucketV2ObjectLockConfigurationRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectLockEnabled: pulumi.decodeOptionalInput(
+        map['objectLockEnabled'],
+        pulumi.decodeString,
+      ),
+      rules: pulumi.decodeOptionalInput(
+        map['rules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketV2ObjectLockConfigurationRule.fromMap,
+        ),
+      ),
     );
   }
 }

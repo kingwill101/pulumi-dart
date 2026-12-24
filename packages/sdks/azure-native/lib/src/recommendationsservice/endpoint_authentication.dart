@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service endpoints authentication details.
-class EndpointAuthentication {
+class const EndpointAuthentication({
   /// AAD tenant ID.
-  final pulumi.Input<String?>? aadTenantID;
+  final pulumi.Input<String?>? aadTenantID,
+
   /// AAD principal ID.
-  final pulumi.Input<String?>? principalID;
+  final pulumi.Input<String?>? principalID,
+
   /// AAD principal type.
-  final pulumi.Input<dynamic>? principalType;
-
-  /// Creates a new [EndpointAuthentication].
-  /// [aadTenantID] AAD tenant ID.
-  /// [principalID] AAD principal ID.
-  /// [principalType] AAD principal type.
-  const EndpointAuthentication({
-    this.aadTenantID,
-    this.principalID,
-    this.principalType,
-  });
-
+  final pulumi.Input<dynamic>? principalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadTenantID': ?aadTenantID,
@@ -29,11 +21,20 @@ class EndpointAuthentication {
     };
   }
 
-  factory EndpointAuthentication.fromMap(Map<String, dynamic> map) {
-    return EndpointAuthentication(
-      aadTenantID: (() { final guardedValue = map['aadTenantID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalID: (() { final guardedValue = map['principalID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalType: (() { final guardedValue = map['principalType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadTenantID: pulumi.decodeOptionalInput(
+        map['aadTenantID'],
+        pulumi.decodeString,
+      ),
+      principalID: pulumi.decodeOptionalInput(
+        map['principalID'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeOptionalInput(
+        map['principalType'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains endpoint information through which to interact with a blockchain node.
-class EndpointInfoResponse {
+class const EndpointInfoResponse({
   /// The assigned URL for the node JSON-RPC API endpoint.
-  final pulumi.Input<String> jsonRpcApiEndpoint;
+  required final pulumi.Input<String> jsonRpcApiEndpoint,
+
   /// The assigned URL for the node WebSockets API endpoint.
-  final pulumi.Input<String> websocketsApiEndpoint;
-
-  /// Creates a new [EndpointInfoResponse].
-  /// [jsonRpcApiEndpoint] The assigned URL for the node JSON-RPC API endpoint.
-  /// [websocketsApiEndpoint] The assigned URL for the node WebSockets API endpoint.
-  const EndpointInfoResponse({
-    required this.jsonRpcApiEndpoint,
-    required this.websocketsApiEndpoint,
-  });
-
+  required final pulumi.Input<String> websocketsApiEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jsonRpcApiEndpoint': jsonRpcApiEndpoint,
@@ -24,10 +17,16 @@ class EndpointInfoResponse {
     };
   }
 
-  factory EndpointInfoResponse.fromMap(Map<String, dynamic> map) {
-    return EndpointInfoResponse(
-      jsonRpcApiEndpoint: pulumi.Input.fromValue(map['jsonRpcApiEndpoint'] as String),
-      websocketsApiEndpoint: pulumi.Input.fromValue(map['websocketsApiEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jsonRpcApiEndpoint: pulumi.decodeInput(
+        map['jsonRpcApiEndpoint'],
+        pulumi.decodeString,
+      ),
+      websocketsApiEndpoint: pulumi.decodeInput(
+        map['websocketsApiEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

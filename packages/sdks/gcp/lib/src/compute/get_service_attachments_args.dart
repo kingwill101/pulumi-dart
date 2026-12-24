@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceAttachments.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_service_attachments_get_service_attachments_args_doc}
-class GetServiceAttachmentsArgs {
+class const GetServiceAttachmentsArgs({
   /// A filter expression that filters service attachments listed in the
   /// response. See the
   /// [API `filter` parameter documentation](https://cloud.google.com/compute/docs/reference/rest/v1/serviceAttachments/list#query-parameters)
   /// for details.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the resource belongs.
   /// If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetServiceAttachmentsArgs].
-  /// [filter] A filter expression that filters service attachments listed in the
-  /// [project] The project in which the resource belongs.
-  /// [region] The region in which the resource belongs.
-  const GetServiceAttachmentsArgs({
-    this.filter,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -37,11 +29,11 @@ class GetServiceAttachmentsArgs {
     };
   }
 
-  factory GetServiceAttachmentsArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceAttachmentsArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

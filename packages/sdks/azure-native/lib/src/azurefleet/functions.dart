@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_fleet_args.dart';
 import 'get_fleet_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetFleetResult> getFleetOutput(
   GetFleetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurefleet:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurefleet:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetResult.fromMap);
 }

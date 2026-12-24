@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful {
-  final pulumi.Input<String> ungraceful;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful].
-  /// [ungraceful] Required.
-  const PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful({
-    required this.ungraceful,
-  });
-
+class const PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful({
+  required final pulumi.Input<String> ungraceful,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ungraceful': ungraceful,
-    };
+    return <String, dynamic>{'ungraceful': ungraceful};
   }
 
-  factory PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepRdsSwitchoverReadReplicaConfigUngraceful(
-      ungraceful: pulumi.Input.fromValue(map['ungraceful'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ungraceful: pulumi.decodeInput(map['ungraceful'], pulumi.decodeString),
     );
   }
 }

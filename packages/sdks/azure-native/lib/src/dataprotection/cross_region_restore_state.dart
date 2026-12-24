@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CrossRegionRestore state
-enum CrossRegionRestoreState implements pulumi.PulumiEnum<String> {
+enum CrossRegionRestoreState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDisabled("Disabled"),
   valueEnabled("Enabled");
 
-  const CrossRegionRestoreState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CrossRegionRestoreState fromValue(String value) {
-    for (final item in CrossRegionRestoreState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CrossRegionRestoreState value: $value');
-  }
+  static CrossRegionRestoreState fromValue(String value) => switch (value) {
+    "Disabled" => .valueDisabled,
+    "Enabled" => .valueEnabled,
+    _ => throw ArgumentError('Unknown CrossRegionRestoreState value: $value'),
+  };
 }

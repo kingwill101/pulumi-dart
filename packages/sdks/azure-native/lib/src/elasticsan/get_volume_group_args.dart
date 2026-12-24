@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolumeGroup.
 /// {@endtemplate}
 /// {@macro pulumi_elasticsan_get_volume_group_args_doc}
-class GetVolumeGroupArgs {
+class const GetVolumeGroupArgs({
   /// The name of the ElasticSan.
-  final pulumi.Input<String> elasticSanName;
+  required final pulumi.Input<String> elasticSanName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VolumeGroup.
-  final pulumi.Input<String> volumeGroupName;
-
-  /// Creates a new [GetVolumeGroupArgs].
-  /// [elasticSanName] The name of the ElasticSan.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [volumeGroupName] The name of the VolumeGroup.
-  const GetVolumeGroupArgs({
-    required this.elasticSanName,
-    required this.resourceGroupName,
-    required this.volumeGroupName,
-  });
-
+  required final pulumi.Input<String> volumeGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticSanName': elasticSanName,
@@ -32,11 +24,20 @@ class GetVolumeGroupArgs {
     };
   }
 
-  factory GetVolumeGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeGroupArgs(
-      elasticSanName: pulumi.Input.fromValue(map['elasticSanName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      volumeGroupName: pulumi.Input.fromValue(map['volumeGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticSanName: pulumi.decodeInput(
+        map['elasticSanName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      volumeGroupName: pulumi.decodeInput(
+        map['volumeGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

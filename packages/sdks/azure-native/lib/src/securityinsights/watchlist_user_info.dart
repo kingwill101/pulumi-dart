@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User information that made some action
-class WatchlistUserInfo {
+class const WatchlistUserInfo({
   /// The object id of the user.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [WatchlistUserInfo].
-  /// [objectId] The object id of the user.
-  const WatchlistUserInfo({
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectId': ?objectId,
-    };
+    return <String, dynamic>{'objectId': ?objectId};
   }
 
-  factory WatchlistUserInfo.fromMap(Map<String, dynamic> map) {
-    return WatchlistUserInfo(
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

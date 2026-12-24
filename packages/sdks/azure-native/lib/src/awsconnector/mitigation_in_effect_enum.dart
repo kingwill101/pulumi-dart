@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum MitigationInEffectEnum implements pulumi.PulumiEnum<String> {
+enum MitigationInEffectEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   no("no"),
   yes("yes");
 
-  const MitigationInEffectEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MitigationInEffectEnum fromValue(String value) {
-    for (final item in MitigationInEffectEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MitigationInEffectEnum value: $value');
-  }
+  static MitigationInEffectEnum fromValue(String value) => switch (value) {
+    "no" => .no,
+    "yes" => .yes,
+    _ => throw ArgumentError('Unknown MitigationInEffectEnum value: $value'),
+  };
 }

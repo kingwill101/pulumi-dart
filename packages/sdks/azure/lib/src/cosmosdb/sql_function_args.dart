@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SqlFunction.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_sql_function_sql_function_args_doc}
-class SqlFunctionArgs {
+class const SqlFunctionArgs({
   /// Body of the User Defined Function.
-  final pulumi.Input<String> body;
+  required final pulumi.Input<String> body,
+
   /// The id of the Cosmos DB SQL Container to create the SQL User Defined Function within. Changing this forces a new SQL User Defined Function to be created.
-  final pulumi.Input<String> containerId;
+  required final pulumi.Input<String> containerId,
+
   /// The name which should be used for this SQL User Defined Function. Changing this forces a new SQL User Defined Function to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SqlFunctionArgs].
-  /// [body] Body of the User Defined Function.
-  /// [containerId] The id of the Cosmos DB SQL Container to create the SQL User Defined Function within. Changing this forces a new SQL User Defined Function to be created.
-  /// [name] The name which should be used for this SQL User Defined Function. Changing this forces a new SQL User Defined Function to be created.
-  const SqlFunctionArgs({
-    required this.body,
-    required this.containerId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': body,
@@ -32,11 +24,11 @@ class SqlFunctionArgs {
     };
   }
 
-  factory SqlFunctionArgs.fromMap(Map<String, dynamic> map) {
-    return SqlFunctionArgs(
-      body: pulumi.Input.fromValue(map['body'] as String),
-      containerId: pulumi.Input.fromValue(map['containerId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeInput(map['body'], pulumi.decodeString),
+      containerId: pulumi.decodeInput(map['containerId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

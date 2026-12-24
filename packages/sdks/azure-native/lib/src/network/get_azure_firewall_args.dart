@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureFirewall.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_azure_firewall_args_doc}
-class GetAzureFirewallArgs {
+class const GetAzureFirewallArgs({
   /// The name of the Azure Firewall.
-  final pulumi.Input<String> azureFirewallName;
+  required final pulumi.Input<String> azureFirewallName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAzureFirewallArgs].
-  /// [azureFirewallName] The name of the Azure Firewall.
-  /// [resourceGroupName] The name of the resource group.
-  const GetAzureFirewallArgs({
-    required this.azureFirewallName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureFirewallName': azureFirewallName,
@@ -27,10 +20,16 @@ class GetAzureFirewallArgs {
     };
   }
 
-  factory GetAzureFirewallArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureFirewallArgs(
-      azureFirewallName: pulumi.Input.fromValue(map['azureFirewallName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureFirewallName: pulumi.decodeInput(
+        map['azureFirewallName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUser.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_user_get_user_args_doc}
-class GetUserArgs {
+class const GetUserArgs({
   /// The Name of the API Management Service in which this User exists.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// The Name of the Resource Group in which the API Management Service exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The Identifier for the User.
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [GetUserArgs].
-  /// [apiManagementName] The Name of the API Management Service in which this User exists.
-  /// [resourceGroupName] The Name of the Resource Group in which the API Management Service exists.
-  /// [userId] The Identifier for the User.
-  const GetUserArgs({
-    required this.apiManagementName,
-    required this.resourceGroupName,
-    required this.userId,
-  });
-
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': apiManagementName,
@@ -32,11 +24,17 @@ class GetUserArgs {
     };
   }
 
-  factory GetUserArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserArgs(
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

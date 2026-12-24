@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alert_policy_args.dart';
 import 'get_alert_policy_result.dart';
 import 'get_dashboard_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetDashboardResult> getDashboardOutput(
   GetDashboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v1:getDashboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDashboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v1:getDashboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDashboardResult.fromMap);
 }
 
 /// Gets a single alerting policy.
@@ -65,11 +68,13 @@ pulumi.Output<GetAlertPolicyResult> getAlertPolicyOutput(
   GetAlertPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getAlertPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getAlertPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertPolicyResult.fromMap);
 }
 
 /// Gets a single group.
@@ -92,11 +97,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Gets a single metric descriptor.
@@ -119,11 +126,13 @@ pulumi.Output<GetMetricDescriptorResult> getMetricDescriptorOutput(
   GetMetricDescriptorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getMetricDescriptor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetricDescriptorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getMetricDescriptor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetricDescriptorResult.fromMap);
 }
 
 /// Gets a single notification channel. The channel includes the relevant configuration details with which the channel was created. However, the response may truncate or omit passwords, API keys, or other private key matter and thus the response may not be 100% identical to the information that was supplied in the call to the create method.
@@ -146,11 +155,13 @@ pulumi.Output<GetNotificationChannelResult> getNotificationChannelOutput(
   GetNotificationChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getNotificationChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getNotificationChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationChannelResult.fromMap);
 }
 
 /// Get the named Service.
@@ -173,11 +184,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Get a ServiceLevelObjective by name.
@@ -200,11 +213,13 @@ pulumi.Output<GetServiceLevelObjectiveResult> getServiceLevelObjectiveOutput(
   GetServiceLevelObjectiveArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getServiceLevelObjective',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceLevelObjectiveResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getServiceLevelObjective',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceLevelObjectiveResult.fromMap);
 }
 
 /// Retrieves a Snooze by name.
@@ -227,11 +242,13 @@ pulumi.Output<GetSnoozeResult> getSnoozeOutput(
   GetSnoozeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getSnooze',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnoozeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getSnooze',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnoozeResult.fromMap);
 }
 
 /// Gets a single Uptime check configuration.
@@ -254,9 +271,11 @@ pulumi.Output<GetUptimeCheckConfigResult> getUptimeCheckConfigOutput(
   GetUptimeCheckConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:monitoring/v3:getUptimeCheckConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUptimeCheckConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:monitoring/v3:getUptimeCheckConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUptimeCheckConfigResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_horizon_db_cluster_args.dart';
 import 'get_horizon_db_cluster_result.dart';
 import 'get_horizon_db_firewall_rule_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetHorizonDbClusterResult> getHorizonDbClusterOutput(
   GetHorizonDbClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:horizondb:getHorizonDbCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHorizonDbClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:horizondb:getHorizonDbCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHorizonDbClusterResult.fromMap);
 }
 
 /// Gets information about a HorizonDB firewall rule.
@@ -59,11 +62,13 @@ pulumi.Output<GetHorizonDbFirewallRuleResult> getHorizonDbFirewallRuleOutput(
   GetHorizonDbFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:horizondb:getHorizonDbFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHorizonDbFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:horizondb:getHorizonDbFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHorizonDbFirewallRuleResult.fromMap);
 }
 
 /// Gets information about a HorizonDB parameter group.
@@ -84,15 +89,18 @@ Future<GetHorizonDbParameterGroupResult> getHorizonDbParameterGroup(
   return GetHorizonDbParameterGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetHorizonDbParameterGroupResult> getHorizonDbParameterGroupOutput(
+pulumi.Output<GetHorizonDbParameterGroupResult>
+getHorizonDbParameterGroupOutput(
   GetHorizonDbParameterGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:horizondb:getHorizonDbParameterGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHorizonDbParameterGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:horizondb:getHorizonDbParameterGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHorizonDbParameterGroupResult.fromMap);
 }
 
 /// Gets information about a HorizonDB replica.
@@ -117,9 +125,11 @@ pulumi.Output<GetHorizonDbReplicaResult> getHorizonDbReplicaOutput(
   GetHorizonDbReplicaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:horizondb:getHorizonDbReplica',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHorizonDbReplicaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:horizondb:getHorizonDbReplica',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHorizonDbReplicaResult.fromMap);
 }

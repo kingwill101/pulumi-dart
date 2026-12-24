@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether the measurement is an integer, a floating-point number, etc. Some combinations of `metric_kind` and `value_type` might not be supported.
-enum MetricDescriptorValueType implements pulumi.PulumiEnum<String> {
+enum MetricDescriptorValueType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTypeUnspecified("VALUE_TYPE_UNSPECIFIED"),
   bool_("BOOL"),
   int64("INT64"),
@@ -10,16 +11,14 @@ enum MetricDescriptorValueType implements pulumi.PulumiEnum<String> {
   distribution("DISTRIBUTION"),
   money("MONEY");
 
-  const MetricDescriptorValueType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MetricDescriptorValueType fromValue(String value) {
-    for (final item in MetricDescriptorValueType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MetricDescriptorValueType value: $value');
-  }
+  static MetricDescriptorValueType fromValue(String value) => switch (value) {
+    "VALUE_TYPE_UNSPECIFIED" => .valueTypeUnspecified,
+    "BOOL" => .bool_,
+    "INT64" => .int64,
+    "DOUBLE" => .double_,
+    "STRING" => .string_,
+    "DISTRIBUTION" => .distribution,
+    "MONEY" => .money,
+    _ => throw ArgumentError('Unknown MetricDescriptorValueType value: $value'),
+  };
 }

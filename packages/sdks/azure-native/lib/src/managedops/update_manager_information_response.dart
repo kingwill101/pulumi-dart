@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Update Manager service information.
-class UpdateManagerInformationResponse {
+class const UpdateManagerInformationResponse({
   /// Indicates whether the service is enabled.
-  final pulumi.Input<String> enablementStatus;
-
-  /// Creates a new [UpdateManagerInformationResponse].
-  /// [enablementStatus] Indicates whether the service is enabled.
-  const UpdateManagerInformationResponse({
-    required this.enablementStatus,
-  });
-
+  required final pulumi.Input<String> enablementStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enablementStatus': enablementStatus,
-    };
+    return <String, dynamic>{'enablementStatus': enablementStatus};
   }
 
-  factory UpdateManagerInformationResponse.fromMap(Map<String, dynamic> map) {
-    return UpdateManagerInformationResponse(
-      enablementStatus: pulumi.Input.fromValue(map['enablementStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enablementStatus: pulumi.decodeInput(
+        map['enablementStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

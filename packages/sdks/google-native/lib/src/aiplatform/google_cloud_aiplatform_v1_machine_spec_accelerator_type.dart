@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The type of accelerator(s) that may be attached to the machine as per accelerator_count.
-enum GoogleCloudAiplatformV1MachineSpecAcceleratorType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAiplatformV1MachineSpecAcceleratorType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   acceleratorTypeUnspecified("ACCELERATOR_TYPE_UNSPECIFIED"),
   nvidiaTeslaK80("NVIDIA_TESLA_K80"),
   nvidiaTeslaP100("NVIDIA_TESLA_P100"),
@@ -15,16 +17,23 @@ enum GoogleCloudAiplatformV1MachineSpecAcceleratorType implements pulumi.PulumiE
   tpuV3("TPU_V3"),
   tpuV4Pod("TPU_V4_POD");
 
-  const GoogleCloudAiplatformV1MachineSpecAcceleratorType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAiplatformV1MachineSpecAcceleratorType fromValue(String value) {
-    for (final item in GoogleCloudAiplatformV1MachineSpecAcceleratorType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAiplatformV1MachineSpecAcceleratorType value: $value');
-  }
+  static GoogleCloudAiplatformV1MachineSpecAcceleratorType fromValue(
+    String value,
+  ) => switch (value) {
+    "ACCELERATOR_TYPE_UNSPECIFIED" => .acceleratorTypeUnspecified,
+    "NVIDIA_TESLA_K80" => .nvidiaTeslaK80,
+    "NVIDIA_TESLA_P100" => .nvidiaTeslaP100,
+    "NVIDIA_TESLA_V100" => .nvidiaTeslaV100,
+    "NVIDIA_TESLA_P4" => .nvidiaTeslaP4,
+    "NVIDIA_TESLA_T4" => .nvidiaTeslaT4,
+    "NVIDIA_TESLA_A100" => .nvidiaTeslaA100,
+    "NVIDIA_A100_80GB" => .nvidiaA10080gb,
+    "NVIDIA_L4" => .nvidiaL4,
+    "TPU_V2" => .tpuV2,
+    "TPU_V3" => .tpuV3,
+    "TPU_V4_POD" => .tpuV4Pod,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudAiplatformV1MachineSpecAcceleratorType value: $value',
+    ),
+  };
 }

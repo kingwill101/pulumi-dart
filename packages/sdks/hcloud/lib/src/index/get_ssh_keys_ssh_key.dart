@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSshKeysSshKey {
+class const GetSshKeysSshKey({
   /// Fingerprint of the SSH Key.
-  final pulumi.Input<String> fingerprint;
+  required final pulumi.Input<String> fingerprint,
+
   /// ID of the SSH Key.
-  final pulumi.Input<int> id;
+  required final pulumi.Input<int> id,
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// Name of the SSH Key.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Public key of the SSH Key pair.
-  final pulumi.Input<String> publicKey;
-
-  /// Creates a new [GetSshKeysSshKey].
-  /// [fingerprint] Fingerprint of the SSH Key.
-  /// [id] ID of the SSH Key.
-  /// [labels] User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  /// [name] Name of the SSH Key.
-  /// [publicKey] Public key of the SSH Key pair.
-  const GetSshKeysSshKey({
-    required this.fingerprint,
-    required this.id,
-    required this.labels,
-    required this.name,
-    required this.publicKey,
-  });
-
+  required final pulumi.Input<String> publicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fingerprint': fingerprint,
@@ -38,13 +28,16 @@ class GetSshKeysSshKey {
     };
   }
 
-  factory GetSshKeysSshKey.fromMap(Map<String, dynamic> map) {
-    return GetSshKeysSshKey(
-      fingerprint: pulumi.Input.fromValue(map['fingerprint'] as String),
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      publicKey: pulumi.Input.fromValue(map['publicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fingerprint: pulumi.decodeInput(map['fingerprint'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      publicKey: pulumi.decodeInput(map['publicKey'], pulumi.decodeString),
     );
   }
 }

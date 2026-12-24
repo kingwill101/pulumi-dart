@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Custom Domain of a Container App
-class CustomDomainResponse {
+class const CustomDomainResponse({
   /// Custom Domain binding type.
-  final pulumi.Input<String?>? bindingType;
+  final pulumi.Input<String?>? bindingType,
+
   /// Resource Id of the Certificate to be bound to this hostname. Must exist in the Managed Environment.
-  final pulumi.Input<String?>? certificateId;
+  final pulumi.Input<String?>? certificateId,
+
   /// Hostname.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [CustomDomainResponse].
-  /// [bindingType] Custom Domain binding type.
-  /// [certificateId] Resource Id of the Certificate to be bound to this hostname. Must exist in the Managed Environment.
-  /// [name] Hostname.
-  const CustomDomainResponse({
-    this.bindingType,
-    this.certificateId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bindingType': ?bindingType,
@@ -29,11 +21,17 @@ class CustomDomainResponse {
     };
   }
 
-  factory CustomDomainResponse.fromMap(Map<String, dynamic> map) {
-    return CustomDomainResponse(
-      bindingType: (() { final guardedValue = map['bindingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateId: (() { final guardedValue = map['certificateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bindingType: pulumi.decodeOptionalInput(
+        map['bindingType'],
+        pulumi.decodeString,
+      ),
+      certificateId: pulumi.decodeOptionalInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

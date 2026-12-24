@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getBrand.
-class GetBrandResult {
+class const GetBrandResult({
   /// Application name displayed on OAuth consent screen.
-  final String? applicationTitle;
+  final String? applicationTitle,
+
   /// Identifier of the brand. NOTE: GCP project number achieves the same brand identification purpose as only one brand per project can be created.
-  final String? name;
+  final String? name,
+
   /// Whether the brand is only intended for usage inside the G Suite organization only.
-  final bool? orgInternalOnly;
+  final bool? orgInternalOnly,
+
   /// Support email displayed on the OAuth consent screen.
-  final String? supportEmail;
-
-  /// Creates a new [GetBrandResult].
-  /// [applicationTitle] Application name displayed on OAuth consent screen.
-  /// [name] Identifier of the brand. NOTE: GCP project number achieves the same brand identification purpose as only one brand per project can be created.
-  /// [orgInternalOnly] Whether the brand is only intended for usage inside the G Suite organization only.
-  /// [supportEmail] Support email displayed on the OAuth consent screen.
-  const GetBrandResult({
-    this.applicationTitle,
-    this.name,
-    this.orgInternalOnly,
-    this.supportEmail,
-  });
-
+  final String? supportEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationTitle': ?applicationTitle,
@@ -33,12 +25,21 @@ class GetBrandResult {
     };
   }
 
-  factory GetBrandResult.fromMap(Map<String, dynamic> map) {
-    return GetBrandResult(
-      applicationTitle: (() { final guardedValue = map['applicationTitle']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      orgInternalOnly: (() { final guardedValue = map['orgInternalOnly']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      supportEmail: (() { final guardedValue = map['supportEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationTitle: pulumi.decodeOptional(
+        map['applicationTitle'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      orgInternalOnly: pulumi.decodeOptional(
+        map['orgInternalOnly'],
+        pulumi.decodeBool,
+      ),
+      supportEmail: pulumi.decodeOptional(
+        map['supportEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

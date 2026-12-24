@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionProfileSalesforceProfileOauth2ClientCredentials {
+class const ConnectionProfileSalesforceProfileOauth2ClientCredentials({
   /// Client ID to use for authentication.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Client secret to use for authentication.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// A reference to a Secret Manager resource name storing the client secret.
-  final pulumi.Input<String?>? secretManagerStoredClientSecret;
-
-  /// Creates a new [ConnectionProfileSalesforceProfileOauth2ClientCredentials].
-  /// [clientId] Client ID to use for authentication.
-  /// [clientSecret] Client secret to use for authentication.
-  /// [secretManagerStoredClientSecret] A reference to a Secret Manager resource name storing the client secret.
-  const ConnectionProfileSalesforceProfileOauth2ClientCredentials({
-    this.clientId,
-    this.clientSecret,
-    this.secretManagerStoredClientSecret,
-  });
-
+  final pulumi.Input<String?>? secretManagerStoredClientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -28,11 +20,20 @@ class ConnectionProfileSalesforceProfileOauth2ClientCredentials {
     };
   }
 
-  factory ConnectionProfileSalesforceProfileOauth2ClientCredentials.fromMap(Map<String, dynamic> map) {
-    return ConnectionProfileSalesforceProfileOauth2ClientCredentials(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretManagerStoredClientSecret: (() { final guardedValue = map['secretManagerStoredClientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      secretManagerStoredClientSecret: pulumi.decodeOptionalInput(
+        map['secretManagerStoredClientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

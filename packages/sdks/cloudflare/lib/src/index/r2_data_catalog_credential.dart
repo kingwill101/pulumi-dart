@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class R2DataCatalogCredential {
+class const R2DataCatalogCredential({
   /// Provides the Cloudflare API token for accessing R2.
-  final pulumi.Input<String> token;
-
-  /// Creates a new [R2DataCatalogCredential].
-  /// [token] Provides the Cloudflare API token for accessing R2.
-  const R2DataCatalogCredential({
-    required this.token,
-  });
-
+  required final pulumi.Input<String> token,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'token': token,
-    };
+    return <String, dynamic>{'token': token};
   }
 
-  factory R2DataCatalogCredential.fromMap(Map<String, dynamic> map) {
-    return R2DataCatalogCredential(
-      token: pulumi.Input.fromValue(map['token'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(token: pulumi.decodeInput(map['token'], pulumi.decodeString));
   }
 }

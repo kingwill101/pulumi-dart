@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'defender_for_storage_setting_properties_response.dart';
 
 /// Result data returned by getDefenderForStorage.
-class GetDefenderForStorageResult {
+class const GetDefenderForStorageResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource Id
-  final String? id;
+  final String? id,
+
   /// Resource name
-  final String? name;
+  final String? name,
+
   /// Defender for Storage resource properties.
-  final DefenderForStorageSettingPropertiesResponse? properties;
+  final DefenderForStorageSettingPropertiesResponse? properties,
+
   /// Resource type
-  final String? type;
-
-  /// Creates a new [GetDefenderForStorageResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource Id
-  /// [name] Resource name
-  /// [properties] Defender for Storage resource properties.
-  /// [type] Resource type
-  const GetDefenderForStorageResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -39,13 +31,19 @@ class GetDefenderForStorageResult {
     };
   }
 
-  factory GetDefenderForStorageResult.fromMap(Map<String, dynamic> map) {
-    return GetDefenderForStorageResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return DefenderForStorageSettingPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        DefenderForStorageSettingPropertiesResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

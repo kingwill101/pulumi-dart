@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering CacheAccessPolicyAssignment resources.
-class CacheAccessPolicyAssignmentState {
+class const CacheAccessPolicyAssignmentState({
   /// The name of the Access Policy to be assigned. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? accessPolicyName;
+  final pulumi.Input<String?>? accessPolicyName,
+
   /// The name of the Redis Cache Access Policy Assignment. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The principal ID to be assigned the Access Policy. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// The alias of the principal ID. User-friendly name for object ID. Also represents username for token based authentication. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? objectIdAlias;
+  final pulumi.Input<String?>? objectIdAlias,
+
   /// The ID of the Redis Cache. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? redisCacheId;
-
-  /// Creates a new [CacheAccessPolicyAssignmentState].
-  /// [accessPolicyName] The name of the Access Policy to be assigned. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [name] The name of the Redis Cache Access Policy Assignment. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [objectId] The principal ID to be assigned the Access Policy. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [objectIdAlias] The alias of the principal ID. User-friendly name for object ID. Also represents username for token based authentication. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [redisCacheId] The ID of the Redis Cache. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  const CacheAccessPolicyAssignmentState({
-    this.accessPolicyName,
-    this.name,
-    this.objectId,
-    this.objectIdAlias,
-    this.redisCacheId,
-  });
-
+  final pulumi.Input<String?>? redisCacheId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyName': ?accessPolicyName,
@@ -39,13 +29,25 @@ class CacheAccessPolicyAssignmentState {
     };
   }
 
-  factory CacheAccessPolicyAssignmentState.fromMap(Map<String, dynamic> map) {
-    return CacheAccessPolicyAssignmentState(
-      accessPolicyName: (() { final guardedValue = map['accessPolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectIdAlias: (() { final guardedValue = map['objectIdAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redisCacheId: (() { final guardedValue = map['redisCacheId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyName: pulumi.decodeOptionalInput(
+        map['accessPolicyName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      objectIdAlias: pulumi.decodeOptionalInput(
+        map['objectIdAlias'],
+        pulumi.decodeString,
+      ),
+      redisCacheId: pulumi.decodeOptionalInput(
+        map['redisCacheId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

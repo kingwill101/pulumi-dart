@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKey.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_get_key_args_doc}
-class GetKeyArgs {
+class const GetKeyArgs({
   /// The name of the workspace key
-  final pulumi.Input<String> keyName;
+  required final pulumi.Input<String> keyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetKeyArgs].
-  /// [keyName] The name of the workspace key
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetKeyArgs({
-    required this.keyName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': keyName,
@@ -32,11 +24,17 @@ class GetKeyArgs {
     };
   }
 
-  factory GetKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetKeyArgs(
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAgentSpacesConnector.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_agent_spaces_connector_args_doc}
-class GetAgentSpacesConnectorArgs {
+class const GetAgentSpacesConnectorArgs({
   /// The name of the AgentSpace
-  final pulumi.Input<String> agentSpaceName;
+  required final pulumi.Input<String> agentSpaceName,
+
   /// The name of the AgentSpaceConnector
-  final pulumi.Input<String> connectorName;
+  required final pulumi.Input<String> connectorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAgentSpacesConnectorArgs].
-  /// [agentSpaceName] The name of the AgentSpace
-  /// [connectorName] The name of the AgentSpaceConnector
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAgentSpacesConnectorArgs({
-    required this.agentSpaceName,
-    required this.connectorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentSpaceName': agentSpaceName,
@@ -32,11 +24,20 @@ class GetAgentSpacesConnectorArgs {
     };
   }
 
-  factory GetAgentSpacesConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetAgentSpacesConnectorArgs(
-      agentSpaceName: pulumi.Input.fromValue(map['agentSpaceName'] as String),
-      connectorName: pulumi.Input.fromValue(map['connectorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentSpaceName: pulumi.decodeInput(
+        map['agentSpaceName'],
+        pulumi.decodeString,
+      ),
+      connectorName: pulumi.decodeInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

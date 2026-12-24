@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The role of the contact.
-enum Role implements pulumi.PulumiEnum<String> {
+enum Role(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNoc("Noc"),
   valuePolicy("Policy"),
   valueTechnical("Technical"),
@@ -9,16 +10,13 @@ enum Role implements pulumi.PulumiEnum<String> {
   valueEscalation("Escalation"),
   valueOther("Other");
 
-  const Role(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Role fromValue(String value) {
-    for (final item in Role.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Role value: $value');
-  }
+  static Role fromValue(String value) => switch (value) {
+    "Noc" => .valueNoc,
+    "Policy" => .valuePolicy,
+    "Technical" => .valueTechnical,
+    "Service" => .valueService,
+    "Escalation" => .valueEscalation,
+    "Other" => .valueOther,
+    _ => throw ArgumentError('Unknown Role value: $value'),
+  };
 }

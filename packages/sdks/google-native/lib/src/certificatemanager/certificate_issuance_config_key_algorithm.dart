@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The key algorithm to use when generating the private key.
-enum CertificateIssuanceConfigKeyAlgorithm implements pulumi.PulumiEnum<String> {
+enum CertificateIssuanceConfigKeyAlgorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   keyAlgorithmUnspecified("KEY_ALGORITHM_UNSPECIFIED"),
   rsa2048("RSA_2048"),
   ecdsaP256("ECDSA_P256");
 
-  const CertificateIssuanceConfigKeyAlgorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CertificateIssuanceConfigKeyAlgorithm fromValue(String value) {
-    for (final item in CertificateIssuanceConfigKeyAlgorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CertificateIssuanceConfigKeyAlgorithm value: $value');
-  }
+  static CertificateIssuanceConfigKeyAlgorithm fromValue(String value) =>
+      switch (value) {
+        "KEY_ALGORITHM_UNSPECIFIED" => .keyAlgorithmUnspecified,
+        "RSA_2048" => .rsa2048,
+        "ECDSA_P256" => .ecdsaP256,
+        _ => throw ArgumentError(
+          'Unknown CertificateIssuanceConfigKeyAlgorithm value: $value',
+        ),
+      };
 }

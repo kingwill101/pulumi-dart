@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateConnectionVpcPeeringConfig {
+class const PrivateConnectionVpcPeeringConfig({
   /// A free subnet for peering. (CIDR of /29)
-  final pulumi.Input<String> subnet;
+  required final pulumi.Input<String> subnet,
+
   /// Fully qualified name of the VPC that Datastream will peer to.
   /// Format: projects/{project}/global/{networks}/{name}
-  final pulumi.Input<String> vpc;
-
-  /// Creates a new [PrivateConnectionVpcPeeringConfig].
-  /// [subnet] A free subnet for peering. (CIDR of /29)
-  /// [vpc] Fully qualified name of the VPC that Datastream will peer to.
-  const PrivateConnectionVpcPeeringConfig({
-    required this.subnet,
-    required this.vpc,
-  });
-
+  required final pulumi.Input<String> vpc,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subnet': subnet,
-      'vpc': vpc,
-    };
+    return <String, dynamic>{'subnet': subnet, 'vpc': vpc};
   }
 
-  factory PrivateConnectionVpcPeeringConfig.fromMap(Map<String, dynamic> map) {
-    return PrivateConnectionVpcPeeringConfig(
-      subnet: pulumi.Input.fromValue(map['subnet'] as String),
-      vpc: pulumi.Input.fromValue(map['vpc'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subnet: pulumi.decodeInput(map['subnet'], pulumi.decodeString),
+      vpc: pulumi.decodeInput(map['vpc'], pulumi.decodeString),
     );
   }
 }

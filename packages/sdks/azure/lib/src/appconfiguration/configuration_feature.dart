@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_feature_args.dart';
 import 'configuration_feature_custom_filter.dart';
 import 'configuration_feature_state.dart';
@@ -312,29 +313,43 @@ import 'configuration_feature_timewindow_filter.dart';
 class ConfigurationFeature extends pulumi.CustomResource {
   /// Specifies the id of the App Configuration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> configurationStoreId;
+
   /// A `customFilter` block as defined below.
-  late final pulumi.Output<List<ConfigurationFeatureCustomFilter>?> customFilters;
+  late final pulumi.Output<List<ConfigurationFeatureCustomFilter>?>
+  customFilters;
+
   /// The description of the App Configuration Feature.
   late final pulumi.Output<String?> description;
+
   /// The status of the App Configuration Feature. By default, this is set to false.
   late final pulumi.Output<bool?> enabled;
   late final pulumi.Output<String> etag;
+
   /// The key of the App Configuration Feature. The value for `name` will be used if this is unspecified. Changing this forces a new resource to be created.
   late final pulumi.Output<String> key;
+
   /// The label of the App Configuration Feature. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> label;
+
   /// Should this App Configuration Feature be Locked to prevent changes?
   late final pulumi.Output<bool?> locked;
+
   /// The name of the App Configuration Feature. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A number representing the value of the percentage required to enable this feature.
   late final pulumi.Output<double?> percentageFilterValue;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `targetingFilter` block as defined below.
-  late final pulumi.Output<List<ConfigurationFeatureTargetingFilter>?> targetingFilters;
+  late final pulumi.Output<List<ConfigurationFeatureTargetingFilter>?>
+  targetingFilters;
+
   /// A `timewindowFilter` block as defined below.
-  late final pulumi.Output<List<ConfigurationFeatureTimewindowFilter>?> timewindowFilters;
+  late final pulumi.Output<List<ConfigurationFeatureTimewindowFilter>?>
+  timewindowFilters;
 
   /// Creates a new [ConfigurationFeature].
   /// [name] The Pulumi resource name.
@@ -345,13 +360,22 @@ class ConfigurationFeature extends pulumi.CustomResource {
     ConfigurationFeatureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/configurationFeature:ConfigurationFeature',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appconfiguration/configurationFeature:ConfigurationFeature',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     configurationStoreId = registerOutput<String>('configurationStoreId');
-    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>('customFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureCustomFilter>(guardedValue, (value) => ConfigurationFeatureCustomFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>(
+      'customFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationFeatureCustomFilter.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
@@ -360,9 +384,35 @@ class ConfigurationFeature extends pulumi.CustomResource {
     locked = registerOutput<bool?>('locked');
     this.name = registerOutput<String>('name');
     percentageFilterValue = registerOutput<double?>('percentageFilterValue');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetingFilters = registerOutput<List<ConfigurationFeatureTargetingFilter>?>('targetingFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTargetingFilter>(guardedValue, (value) => ConfigurationFeatureTargetingFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    timewindowFilters = registerOutput<List<ConfigurationFeatureTimewindowFilter>?>('timewindowFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTimewindowFilter>(guardedValue, (value) => ConfigurationFeatureTimewindowFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetingFilters =
+        registerOutput<List<ConfigurationFeatureTargetingFilter>?>(
+          'targetingFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTargetingFilter.fromMap,
+            ),
+          ),
+        );
+    timewindowFilters =
+        registerOutput<List<ConfigurationFeatureTimewindowFilter>?>(
+          'timewindowFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTimewindowFilter.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ConfigurationFeature] resource's state with the given [name] and [id].
@@ -384,13 +434,22 @@ class ConfigurationFeature extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/configurationFeature:ConfigurationFeature',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appconfiguration/configurationFeature:ConfigurationFeature',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configurationStoreId = registerOutput<String>('configurationStoreId');
-    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>('customFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureCustomFilter>(guardedValue, (value) => ConfigurationFeatureCustomFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>(
+      'customFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationFeatureCustomFilter.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
@@ -399,9 +458,35 @@ class ConfigurationFeature extends pulumi.CustomResource {
     locked = registerOutput<bool?>('locked');
     this.name = registerOutput<String>('name');
     percentageFilterValue = registerOutput<double?>('percentageFilterValue');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetingFilters = registerOutput<List<ConfigurationFeatureTargetingFilter>?>('targetingFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTargetingFilter>(guardedValue, (value) => ConfigurationFeatureTargetingFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    timewindowFilters = registerOutput<List<ConfigurationFeatureTimewindowFilter>?>('timewindowFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTimewindowFilter>(guardedValue, (value) => ConfigurationFeatureTimewindowFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetingFilters =
+        registerOutput<List<ConfigurationFeatureTargetingFilter>?>(
+          'targetingFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTargetingFilter.fromMap,
+            ),
+          ),
+        );
+    timewindowFilters =
+        registerOutput<List<ConfigurationFeatureTimewindowFilter>?>(
+          'timewindowFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTimewindowFilter.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ConfigurationFeature] resource.
@@ -414,17 +499,52 @@ class ConfigurationFeature extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     configurationStoreId = registerOutput<String>('configurationStoreId');
-    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>('customFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureCustomFilter>(guardedValue, (value) => ConfigurationFeatureCustomFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    customFilters = registerOutput<List<ConfigurationFeatureCustomFilter>?>(
+      'customFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationFeatureCustomFilter.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     etag = registerOutput<String>('etag');
     key = registerOutput<String>('key');
     label = registerOutput<String?>('label');
     locked = registerOutput<bool?>('locked');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     percentageFilterValue = registerOutput<double?>('percentageFilterValue');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetingFilters = registerOutput<List<ConfigurationFeatureTargetingFilter>?>('targetingFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTargetingFilter>(guardedValue, (value) => ConfigurationFeatureTargetingFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    timewindowFilters = registerOutput<List<ConfigurationFeatureTimewindowFilter>?>('timewindowFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationFeatureTimewindowFilter>(guardedValue, (value) => ConfigurationFeatureTimewindowFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetingFilters =
+        registerOutput<List<ConfigurationFeatureTargetingFilter>?>(
+          'targetingFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTargetingFilter.fromMap,
+            ),
+          ),
+        );
+    timewindowFilters =
+        registerOutput<List<ConfigurationFeatureTimewindowFilter>?>(
+          'timewindowFilters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationFeatureTimewindowFilter.fromMap,
+            ),
+          ),
+        );
   }
 }

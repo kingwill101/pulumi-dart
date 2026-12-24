@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bare_metal_node_pool_config.dart';
 
 /// Specifies the control plane node pool configuration.
-class BareMetalControlPlaneNodePoolConfig {
+class const BareMetalControlPlaneNodePoolConfig({
   /// The generic configuration for a node pool running the control plane.
-  final pulumi.Input<BareMetalNodePoolConfig> nodePoolConfig;
-
-  /// Creates a new [BareMetalControlPlaneNodePoolConfig].
-  /// [nodePoolConfig] The generic configuration for a node pool running the control plane.
-  const BareMetalControlPlaneNodePoolConfig({
-    required this.nodePoolConfig,
-  });
-
+  required final pulumi.Input<BareMetalNodePoolConfig> nodePoolConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'nodePoolConfig': pulumi.Input.mapInputValue<BareMetalNodePoolConfig, Map<String, dynamic>>(nodePoolConfig, (value) => value.toMap()),
+      'nodePoolConfig':
+          pulumi.Input.mapInputValue<
+            BareMetalNodePoolConfig,
+            Map<String, dynamic>
+          >(nodePoolConfig, (value) => value.toMap()),
     };
   }
 
-  factory BareMetalControlPlaneNodePoolConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalControlPlaneNodePoolConfig(
-      nodePoolConfig: pulumi.Input.fromValue(BareMetalNodePoolConfig.fromMap((map['nodePoolConfig']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodePoolConfig: pulumi.decodeObjectInput(
+        map['nodePoolConfig'],
+        BareMetalNodePoolConfig.fromMap,
+      ),
     );
   }
 }

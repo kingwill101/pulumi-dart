@@ -1,51 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getConnection.
-class GetConnectionResult {
+class const GetConnectionResult({
   /// ARN of the connection.
-  final String? arn;
+  final String? arn,
+
   /// ID of the second device in the connection.
-  final String? connectedDeviceId;
+  final String? connectedDeviceId,
+
   /// ID of the link for the second device.
-  final String? connectedLinkId;
-  final String? connectionId;
+  final String? connectedLinkId,
+  final String? connectionId,
+
   /// Description of the connection.
-  final String? description;
+  final String? description,
+
   /// ID of the first device in the connection.
-  final String? deviceId;
-  final String? globalNetworkId;
+  final String? deviceId,
+  final String? globalNetworkId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// ID of the link for the first device.
-  final String? linkId;
+  final String? linkId,
+
   /// Key-value tags for the connection.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetConnectionResult].
-  /// [arn] ARN of the connection.
-  /// [connectedDeviceId] ID of the second device in the connection.
-  /// [connectedLinkId] ID of the link for the second device.
-  /// [connectionId] Optional.
-  /// [description] Description of the connection.
-  /// [deviceId] ID of the first device in the connection.
-  /// [globalNetworkId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [linkId] ID of the link for the first device.
-  /// [tags] Key-value tags for the connection.
-  const GetConnectionResult({
-    this.arn,
-    this.connectedDeviceId,
-    this.connectedLinkId,
-    this.connectionId,
-    this.description,
-    this.deviceId,
-    this.globalNetworkId,
-    this.id,
-    this.linkId,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -61,18 +45,36 @@ class GetConnectionResult {
     };
   }
 
-  factory GetConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetConnectionResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectedDeviceId: (() { final guardedValue = map['connectedDeviceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectedLinkId: (() { final guardedValue = map['connectedLinkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionId: (() { final guardedValue = map['connectionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deviceId: (() { final guardedValue = map['deviceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      globalNetworkId: (() { final guardedValue = map['globalNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      linkId: (() { final guardedValue = map['linkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      connectedDeviceId: pulumi.decodeOptional(
+        map['connectedDeviceId'],
+        pulumi.decodeString,
+      ),
+      connectedLinkId: pulumi.decodeOptional(
+        map['connectedLinkId'],
+        pulumi.decodeString,
+      ),
+      connectionId: pulumi.decodeOptional(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      deviceId: pulumi.decodeOptional(map['deviceId'], pulumi.decodeString),
+      globalNetworkId: pulumi.decodeOptional(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      linkId: pulumi.decodeOptional(map['linkId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

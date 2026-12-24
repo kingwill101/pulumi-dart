@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_revision_args.dart';
 import 'function_revision_build_config.dart';
 import 'function_revision_service_config.dart';
@@ -271,18 +272,25 @@ import 'function_revision_timeouts.dart';
 class FunctionRevision extends pulumi.CustomResource {
   /// ARN of the revision.
   late final pulumi.Output<String> arn;
+
   /// Build configuration for the revision. See `buildConfig` Block below.
   late final pulumi.Output<FunctionRevisionBuildConfig> buildConfig;
+
   /// Description of the revision.
   late final pulumi.Output<String?> description;
+
   /// Web function name.
   late final pulumi.Output<String> functionName;
+
   /// ARN of the KMS key used to encrypt the revision's code and environment variables.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the revision.
   late final pulumi.Output<String> revisionId;
+
   /// Service configuration for the revision. See `serviceConfig` Block below.
   ///
   /// The following arguments are optional:
@@ -298,20 +306,34 @@ class FunctionRevision extends pulumi.CustomResource {
     FunctionRevisionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdaweb/functionRevision:FunctionRevision',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lambdaweb/functionRevision:FunctionRevision',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    buildConfig = registerOutput<FunctionRevisionBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<FunctionRevisionBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionBuildConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     functionName = registerOutput<String>('functionName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    serviceConfig = registerOutput<FunctionRevisionServiceConfig>('serviceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionRevisionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceConfig = registerOutput<FunctionRevisionServiceConfig>(
+      'serviceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionRevisionServiceConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionRevisionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [FunctionRevision] resource's state with the given [name] and [id].
@@ -333,20 +355,34 @@ class FunctionRevision extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdaweb/functionRevision:FunctionRevision',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lambdaweb/functionRevision:FunctionRevision',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    buildConfig = registerOutput<FunctionRevisionBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<FunctionRevisionBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionBuildConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     functionName = registerOutput<String>('functionName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    serviceConfig = registerOutput<FunctionRevisionServiceConfig>('serviceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionRevisionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceConfig = registerOutput<FunctionRevisionServiceConfig>(
+      'serviceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionRevisionServiceConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionRevisionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [FunctionRevision] resource.
@@ -359,13 +395,27 @@ class FunctionRevision extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    buildConfig = registerOutput<FunctionRevisionBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<FunctionRevisionBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionBuildConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     functionName = registerOutput<String>('functionName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    serviceConfig = registerOutput<FunctionRevisionServiceConfig>('serviceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionRevisionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionRevisionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceConfig = registerOutput<FunctionRevisionServiceConfig>(
+      'serviceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionRevisionServiceConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionRevisionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionRevisionTimeouts.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_v2_policy_args.dart';
 import 'get_v2_policy_result.dart';
 import 'get_v2_service_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetV2PolicyResult> getV2PolicyOutput(
   GetV2PolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resiliencehub/getV2Policy:getV2Policy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2PolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resiliencehub/getV2Policy:getV2Policy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2PolicyResult.fromMap);
 }
 
 /// Data source for reading an AWS Resilience Hub V2 Service.
@@ -261,11 +264,13 @@ pulumi.Output<GetV2ServiceResult> getV2ServiceOutput(
   GetV2ServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resiliencehub/getV2Service:getV2Service',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2ServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resiliencehub/getV2Service:getV2Service',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2ServiceResult.fromMap);
 }
 
 /// Data source for reading an AWS Resilience Hub V2 System.
@@ -392,9 +397,11 @@ pulumi.Output<GetV2SystemResult> getV2SystemOutput(
   GetV2SystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resiliencehub/getV2System:getV2System',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2SystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resiliencehub/getV2System:getV2System',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2SystemResult.fromMap);
 }

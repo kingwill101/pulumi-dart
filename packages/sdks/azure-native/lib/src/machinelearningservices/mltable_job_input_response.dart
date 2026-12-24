@@ -5,11 +5,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MLTableJobInputResponse {
   /// Description for the input.
   final pulumi.Input<String?>? description;
+
   /// Enum to determine the Job Input Type.
   /// Expected value is 'mltable'.
   final pulumi.Input<String> jobInputType;
+
   /// Enum to determine the input data delivery mode.
   final pulumi.Input<String?>? mode;
+
   /// [Required] Input Asset URI.
   final pulumi.Input<String> uri;
 
@@ -18,7 +21,7 @@ class MLTableJobInputResponse {
   /// [jobInputType] Enum to determine the Job Input Type.
   /// [mode] Enum to determine the input data delivery mode.
   /// [uri] [Required] Input Asset URI.
-  MLTableJobInputResponse({
+  new({
     this.description,
     required this.jobInputType,
     pulumi.Input<String?>? mode,
@@ -34,12 +37,18 @@ class MLTableJobInputResponse {
     };
   }
 
-  factory MLTableJobInputResponse.fromMap(Map<String, dynamic> map) {
-    return MLTableJobInputResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobInputType: pulumi.Input.fromValue(map['jobInputType'] as String),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobInputType: pulumi.decodeInput(
+        map['jobInputType'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AttachedClusterProxyConfigKubernetesSecret {
+class const AttachedClusterProxyConfigKubernetesSecret({
   /// Name of the kubernetes secret containing the proxy config.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Namespace of the kubernetes secret containing the proxy config.
-  final pulumi.Input<String> namespace;
-
-  /// Creates a new [AttachedClusterProxyConfigKubernetesSecret].
-  /// [name] Name of the kubernetes secret containing the proxy config.
-  /// [namespace] Namespace of the kubernetes secret containing the proxy config.
-  const AttachedClusterProxyConfigKubernetesSecret({
-    required this.name,
-    required this.namespace,
-  });
-
+  required final pulumi.Input<String> namespace,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'namespace': namespace,
-    };
+    return <String, dynamic>{'name': name, 'namespace': namespace};
   }
 
-  factory AttachedClusterProxyConfigKubernetesSecret.fromMap(Map<String, dynamic> map) {
-    return AttachedClusterProxyConfigKubernetesSecret(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
     );
   }
 }

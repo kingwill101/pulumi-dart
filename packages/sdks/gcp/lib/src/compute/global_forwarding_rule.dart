@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'global_forwarding_rule_args.dart';
 import 'global_forwarding_rule_metadata_filter.dart';
 import 'global_forwarding_rule_service_directory_registrations.dart';
@@ -3462,12 +3463,15 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// (Optional, Beta)
   /// This is used in PSC consumer ForwardingRule to control whether the PSC endpoint can be accessed from another region.
   late final pulumi.Output<bool?> allowPscGlobalAccess;
+
   /// Identifies the backend service to which the forwarding rule sends traffic.
   /// Required for Global External Passthrough Network Load Balancing;
   /// must be omitted for all other load balancer types.
   late final pulumi.Output<String?> backendService;
+
   /// [Output Only] The URL for the corresponding base Forwarding Rule. By base Forwarding Rule, we mean the Forwarding Rule that has the same IP address, protocol, and port settings with the current Forwarding Rule, but without sourceIPRanges specified. Always empty if the current Forwarding Rule does not have sourceIPRanges specified.
   late final pulumi.Output<String> baseForwardingRule;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3475,11 +3479,14 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Specifies the canary migration state for the backend buckets attached to this forwarding rule.
   /// Possible values are PREPARE, TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC.
   /// To begin the migration from EXTERNAL to EXTERNAL_MANAGED, the state must be changed to
@@ -3493,14 +3500,18 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// back to EXTERNAL or PREPARE can be used to migrate all traffic back to EXTERNAL.
   /// Possible values are: `PREPARE`, `TEST_BY_PERCENTAGE`, `TEST_ALL_TRAFFIC`.
   late final pulumi.Output<String?> externalManagedBackendBucketMigrationState;
+
   /// Determines the fraction of requests to backend buckets that should be processed by the Global
   /// external Application Load Balancer.
   /// The value of this field must be in the range [0, 100].
   /// This value can only be set if the loadBalancingScheme in the forwarding rule is set to
   /// EXTERNAL (when using the Classic ALB) and the migration state is TEST_BY_PERCENTAGE.
-  late final pulumi.Output<double?> externalManagedBackendBucketMigrationTestingPercentage;
+  late final pulumi.Output<double?>
+  externalManagedBackendBucketMigrationTestingPercentage;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> forwardingRuleId;
+
   /// IP address for which this forwarding rule accepts traffic. When a client
   /// sends traffic to this IP address, the forwarding rule directs the traffic
   /// to the referenced `target`.
@@ -3533,10 +3544,12 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// When reading an `IPAddress`, the API always returns the IP
   /// address number.
   late final pulumi.Output<String> ipAddress;
+
   /// IP addresses for which this forwarding rule accepts traffic, ordered by
   /// Availability Group 0 followed by Availability Group 1. Specify literal
   /// IP addresses (for example, `google_compute_global_address.example.address`).
   late final pulumi.Output<List<String>> ipAddresses;
+
   /// The IP protocol to which this rule applies.
   /// For protocol forwarding, valid
   /// options are `TCP`, `UDP`, `ESP`,
@@ -3547,23 +3560,28 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// features](https://cloud.google.com/load-balancing/docs/features#protocols_from_the_load_balancer_to_the_backends).
   /// Possible values are: `TCP`, `UDP`, `ESP`, `AH`, `SCTP`, `ICMP`.
   late final pulumi.Output<String> ipProtocol;
+
   /// The IP Version that will be used by this global forwarding rule.
   /// Possible values are: `IPV4`, `IPV6`.
   late final pulumi.Output<String?> ipVersion;
+
   /// The fingerprint used for optimistic locking of this resource.  Used
   /// internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this forwarding rule.  A list of key-&gt;value pairs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Specifies the forwarding rule type.
   /// For more information about forwarding rules, refer to
   /// [Forwarding rule concepts](https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts).
   /// Default value is `EXTERNAL_MANAGED`.
   /// Possible values are: `EXTERNAL`, `EXTERNAL_MANAGED`, `INTERNAL_MANAGED`, `INTERNAL_SELF_MANAGED`, `EXTERNAL_PASSTHROUGH`.
   late final pulumi.Output<String?> loadBalancingScheme;
+
   /// Opaque filter criteria used by Loadbalancer to restrict routing
   /// configuration to a limited set xDS compliant clients. In their xDS
   /// requests to Loadbalancer, xDS clients present node metadata. If a
@@ -3579,7 +3597,9 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// metadataFilters only applies to Loadbalancers that have their
   /// loadBalancingScheme set to INTERNAL_SELF_MANAGED.
   /// Structure is documented below.
-  late final pulumi.Output<List<GlobalForwardingRuleMetadataFilter>?> metadataFilters;
+  late final pulumi.Output<List<GlobalForwardingRuleMetadataFilter>?>
+  metadataFilters;
+
   /// Name of the resource; provided by the client when the resource is created.
   /// The name must be 1-63 characters long, and comply with
   /// [RFC1035](https://www.ietf.org/rfc/rfc1035.txt).
@@ -3592,6 +3612,7 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// APIs, the forwarding rule name must be a 1-20 characters string with
   /// lowercase letters and numbers and must start with a letter.
   late final pulumi.Output<String> name;
+
   /// This field is not used for external load balancing.
   /// For Internal TCP/UDP Load Balancing, this field identifies the network that
   /// the load balanced IP should belong to for this Forwarding Rule.
@@ -3601,6 +3622,7 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// For Private Service Connect forwarding rules that forward traffic to Google
   /// APIs, a network must be provided.
   late final pulumi.Output<String> network;
+
   /// This signifies the networking tier used for configuring
   /// this load balancer and can only take the following values:
   /// `PREMIUM`, `STANDARD`.
@@ -3612,8 +3634,10 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// networkTier of the Address.
   /// Possible values are: `PREMIUM`, `STANDARD`.
   late final pulumi.Output<String> networkTier;
+
   /// This is used in PSC consumer ForwardingRule to control whether it should try to auto-generate a DNS zone or not. Non-PSC forwarding rules do not use this field.
   late final pulumi.Output<bool?> noAutomateDnsZone;
+
   /// The `portRange` field has the following limitations:
   /// * It requires that the forwarding rule `IPProtocol` be TCP, UDP, or SCTP,
   /// and
@@ -3632,24 +3656,33 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// cannot have overlapping `portRange`s.
   /// @pattern: \d+(?:-\d+)?
   late final pulumi.Output<String?> portRange;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The PSC connection id of the PSC Forwarding Rule.
   late final pulumi.Output<String> pscConnectionId;
+
   /// The PSC connection status of the PSC Forwarding Rule. Possible values: `STATUS_UNSPECIFIED`, `PENDING`, `ACCEPTED`, `REJECTED`, `CLOSED`
   late final pulumi.Output<String> pscConnectionStatus;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Service Directory resources to register this forwarding rule with.
   /// Currently, only supports a single Service Directory resource.
   /// Structure is documented below.
-  late final pulumi.Output<GlobalForwardingRuleServiceDirectoryRegistrations> serviceDirectoryRegistrations;
+  late final pulumi.Output<GlobalForwardingRuleServiceDirectoryRegistrations>
+  serviceDirectoryRegistrations;
+
   /// If not empty, this Forwarding Rule will only forward the traffic when the source IP address matches one of the IP addresses or CIDR ranges set here. Note that a Forwarding Rule can only have up to 64 source IP ranges, and this field can only be used with a regional Forwarding Rule whose scheme is EXTERNAL. Each sourceIpRange entry should be either an IP address (for example, 1.2.3.4) or a CIDR range (for example, 1.2.3.0/24).
   late final pulumi.Output<List<String>?> sourceIpRanges;
+
   /// This field identifies the subnetwork that the load balanced IP should
   /// belong to for this Forwarding Rule, used in internal load balancing and
   /// network load balancing with IPv6.
@@ -3657,6 +3690,7 @@ class GlobalForwardingRule extends pulumi.CustomResource {
   /// However, a subnetwork must be specified if the network is in custom subnet
   /// mode or when creating external forwarding rule with IPv6.
   late final pulumi.Output<String> subnetwork;
+
   /// The URL of the target resource to receive the matched traffic.  For
   /// regional forwarding rules, this target must be in the same region as the
   /// forwarding rule. For global forwarding rules, this target must be a global
@@ -3678,29 +3712,62 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     GlobalForwardingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/globalForwardingRule:GlobalForwardingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:compute/globalForwardingRule:GlobalForwardingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     allowPscGlobalAccess = registerOutput<bool?>('allowPscGlobalAccess');
     backendService = registerOutput<String?>('backendService');
     baseForwardingRule = registerOutput<String>('baseForwardingRule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalManagedBackendBucketMigrationState = registerOutput<String?>('externalManagedBackendBucketMigrationState');
-    externalManagedBackendBucketMigrationTestingPercentage = registerOutput<double?>('externalManagedBackendBucketMigrationTestingPercentage');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalManagedBackendBucketMigrationState = registerOutput<String?>(
+      'externalManagedBackendBucketMigrationState',
+    );
+    externalManagedBackendBucketMigrationTestingPercentage =
+        registerOutput<double?>(
+          'externalManagedBackendBucketMigrationTestingPercentage',
+        );
     forwardingRuleId = registerOutput<int>('forwardingRuleId');
     ipAddress = registerOutput<String>('ipAddress');
-    ipAddresses = registerOutput<List<String>>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipAddresses = registerOutput<List<String>>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
     ipVersion = registerOutput<String?>('ipVersion');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancingScheme = registerOutput<String?>('loadBalancingScheme');
-    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>('metadataFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GlobalForwardingRuleMetadataFilter>(guardedValue, (value) => GlobalForwardingRuleMetadataFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>(
+      'metadataFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GlobalForwardingRuleMetadataFilter.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkTier = registerOutput<String>('networkTier');
@@ -3709,10 +3776,30 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     pscConnectionId = registerOutput<String>('pscConnectionId');
     pscConnectionStatus = registerOutput<String>('pscConnectionStatus');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceDirectoryRegistrations = registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>('serviceDirectoryRegistrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GlobalForwardingRuleServiceDirectoryRegistrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceIpRanges = registerOutput<List<String>?>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    serviceDirectoryRegistrations =
+        registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>(
+          'serviceDirectoryRegistrations',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GlobalForwardingRuleServiceDirectoryRegistrations.fromMap,
+          ),
+        );
+    sourceIpRanges = registerOutput<List<String>?>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetwork = registerOutput<String>('subnetwork');
     target = registerOutput<String?>('target');
   }
@@ -3736,28 +3823,61 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/globalForwardingRule:GlobalForwardingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/globalForwardingRule:GlobalForwardingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowPscGlobalAccess = registerOutput<bool?>('allowPscGlobalAccess');
     backendService = registerOutput<String?>('backendService');
     baseForwardingRule = registerOutput<String>('baseForwardingRule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalManagedBackendBucketMigrationState = registerOutput<String?>('externalManagedBackendBucketMigrationState');
-    externalManagedBackendBucketMigrationTestingPercentage = registerOutput<double?>('externalManagedBackendBucketMigrationTestingPercentage');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalManagedBackendBucketMigrationState = registerOutput<String?>(
+      'externalManagedBackendBucketMigrationState',
+    );
+    externalManagedBackendBucketMigrationTestingPercentage =
+        registerOutput<double?>(
+          'externalManagedBackendBucketMigrationTestingPercentage',
+        );
     forwardingRuleId = registerOutput<int>('forwardingRuleId');
     ipAddress = registerOutput<String>('ipAddress');
-    ipAddresses = registerOutput<List<String>>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipAddresses = registerOutput<List<String>>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
     ipVersion = registerOutput<String?>('ipVersion');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancingScheme = registerOutput<String?>('loadBalancingScheme');
-    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>('metadataFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GlobalForwardingRuleMetadataFilter>(guardedValue, (value) => GlobalForwardingRuleMetadataFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>(
+      'metadataFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GlobalForwardingRuleMetadataFilter.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkTier = registerOutput<String>('networkTier');
@@ -3766,10 +3886,30 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     pscConnectionId = registerOutput<String>('pscConnectionId');
     pscConnectionStatus = registerOutput<String>('pscConnectionStatus');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceDirectoryRegistrations = registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>('serviceDirectoryRegistrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GlobalForwardingRuleServiceDirectoryRegistrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceIpRanges = registerOutput<List<String>?>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    serviceDirectoryRegistrations =
+        registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>(
+          'serviceDirectoryRegistrations',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GlobalForwardingRuleServiceDirectoryRegistrations.fromMap,
+          ),
+        );
+    sourceIpRanges = registerOutput<List<String>?>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetwork = registerOutput<String>('subnetwork');
     target = registerOutput<String?>('target');
   }
@@ -3781,7 +3921,7 @@ class GlobalForwardingRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     allowPscGlobalAccess = registerOutput<bool?>('allowPscGlobalAccess');
@@ -3789,19 +3929,52 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     baseForwardingRule = registerOutput<String>('baseForwardingRule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalManagedBackendBucketMigrationState = registerOutput<String?>('externalManagedBackendBucketMigrationState');
-    externalManagedBackendBucketMigrationTestingPercentage = registerOutput<double?>('externalManagedBackendBucketMigrationTestingPercentage');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalManagedBackendBucketMigrationState = registerOutput<String?>(
+      'externalManagedBackendBucketMigrationState',
+    );
+    externalManagedBackendBucketMigrationTestingPercentage =
+        registerOutput<double?>(
+          'externalManagedBackendBucketMigrationTestingPercentage',
+        );
     forwardingRuleId = registerOutput<int>('forwardingRuleId');
     ipAddress = registerOutput<String>('ipAddress');
-    ipAddresses = registerOutput<List<String>>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipAddresses = registerOutput<List<String>>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
     ipVersion = registerOutput<String?>('ipVersion');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     loadBalancingScheme = registerOutput<String?>('loadBalancingScheme');
-    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>('metadataFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GlobalForwardingRuleMetadataFilter>(guardedValue, (value) => GlobalForwardingRuleMetadataFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    metadataFilters = registerOutput<List<GlobalForwardingRuleMetadataFilter>?>(
+      'metadataFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GlobalForwardingRuleMetadataFilter.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkTier = registerOutput<String>('networkTier');
     noAutomateDnsZone = registerOutput<bool?>('noAutomateDnsZone');
@@ -3809,10 +3982,30 @@ class GlobalForwardingRule extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     pscConnectionId = registerOutput<String>('pscConnectionId');
     pscConnectionStatus = registerOutput<String>('pscConnectionStatus');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceDirectoryRegistrations = registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>('serviceDirectoryRegistrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GlobalForwardingRuleServiceDirectoryRegistrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceIpRanges = registerOutput<List<String>?>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    serviceDirectoryRegistrations =
+        registerOutput<GlobalForwardingRuleServiceDirectoryRegistrations>(
+          'serviceDirectoryRegistrations',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GlobalForwardingRuleServiceDirectoryRegistrations.fromMap,
+          ),
+        );
+    sourceIpRanges = registerOutput<List<String>?>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetwork = registerOutput<String>('subnetwork');
     target = registerOutput<String?>('target');
   }

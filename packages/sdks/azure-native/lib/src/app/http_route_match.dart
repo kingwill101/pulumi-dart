@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Criteria to match on
-class HttpRouteMatch {
+class const HttpRouteMatch({
   /// path case sensitive, default is true
-  final pulumi.Input<bool?>? caseSensitive;
+  final pulumi.Input<bool?>? caseSensitive,
+
   /// match on exact path
-  final pulumi.Input<String?>? path;
-  /// match on all prefix's. Not exact
-  final pulumi.Input<String?>? pathSeparatedPrefix;
-  /// match on all prefix's. Not exact
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? path,
 
-  /// Creates a new [HttpRouteMatch].
-  /// [caseSensitive] path case sensitive, default is true
-  /// [path] match on exact path
-  /// [pathSeparatedPrefix] match on all prefix's. Not exact
-  /// [prefix] match on all prefix's. Not exact
-  const HttpRouteMatch({
-    this.caseSensitive,
-    this.path,
-    this.pathSeparatedPrefix,
-    this.prefix,
-  });
+  /// match on all prefix's. Not exact
+  final pulumi.Input<String?>? pathSeparatedPrefix,
 
+  /// match on all prefix's. Not exact
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caseSensitive': ?caseSensitive,
@@ -34,12 +25,18 @@ class HttpRouteMatch {
     };
   }
 
-  factory HttpRouteMatch.fromMap(Map<String, dynamic> map) {
-    return HttpRouteMatch(
-      caseSensitive: (() { final guardedValue = map['caseSensitive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathSeparatedPrefix: (() { final guardedValue = map['pathSeparatedPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caseSensitive: pulumi.decodeOptionalInput(
+        map['caseSensitive'],
+        pulumi.decodeBool,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      pathSeparatedPrefix: pulumi.decodeOptionalInput(
+        map['pathSeparatedPrefix'],
+        pulumi.decodeString,
+      ),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'usage_export_bucket_args.dart';
 import 'usage_export_bucket_state.dart';
 
@@ -145,6 +146,7 @@ class UsageExportBucket extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> bucketName;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -152,8 +154,10 @@ class UsageExportBucket extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A prefix for the reports, for instance, the project name.
   late final pulumi.Output<String?> prefix;
+
   /// The project to set the export bucket on. If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
 
@@ -166,11 +170,11 @@ class UsageExportBucket extends pulumi.CustomResource {
     UsageExportBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/usageExportBucket:UsageExportBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:projects/usageExportBucket:UsageExportBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     prefix = registerOutput<String?>('prefix');
@@ -196,11 +200,11 @@ class UsageExportBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/usageExportBucket:UsageExportBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:projects/usageExportBucket:UsageExportBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     prefix = registerOutput<String?>('prefix');

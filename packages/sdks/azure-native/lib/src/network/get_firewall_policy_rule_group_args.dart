@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallPolicyRuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_firewall_policy_rule_group_args_doc}
-class GetFirewallPolicyRuleGroupArgs {
+class const GetFirewallPolicyRuleGroupArgs({
   /// The name of the Firewall Policy.
-  final pulumi.Input<String> firewallPolicyName;
+  required final pulumi.Input<String> firewallPolicyName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the FirewallPolicyRuleGroup.
-  final pulumi.Input<String> ruleGroupName;
-
-  /// Creates a new [GetFirewallPolicyRuleGroupArgs].
-  /// [firewallPolicyName] The name of the Firewall Policy.
-  /// [resourceGroupName] The name of the resource group.
-  /// [ruleGroupName] The name of the FirewallPolicyRuleGroup.
-  const GetFirewallPolicyRuleGroupArgs({
-    required this.firewallPolicyName,
-    required this.resourceGroupName,
-    required this.ruleGroupName,
-  });
-
+  required final pulumi.Input<String> ruleGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicyName': firewallPolicyName,
@@ -32,11 +24,20 @@ class GetFirewallPolicyRuleGroupArgs {
     };
   }
 
-  factory GetFirewallPolicyRuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyRuleGroupArgs(
-      firewallPolicyName: pulumi.Input.fromValue(map['firewallPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleGroupName: pulumi.Input.fromValue(map['ruleGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallPolicyName: pulumi.decodeInput(
+        map['firewallPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleGroupName: pulumi.decodeInput(
+        map['ruleGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

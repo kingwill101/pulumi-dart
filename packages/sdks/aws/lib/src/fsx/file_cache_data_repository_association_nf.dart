@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FileCacheDataRepositoryAssociationNf {
+class const FileCacheDataRepositoryAssociationNf({
   /// Up to 2 IP addresses of DNS servers used to resolve the NFS file system domain name.
-  final pulumi.Input<List<String>?>? dnsIps;
+  final pulumi.Input<List<String>?>? dnsIps,
+
   /// Version of the NFS protocol of the NFS data repository. The only supported value is `NFS3`.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [FileCacheDataRepositoryAssociationNf].
-  /// [dnsIps] Up to 2 IP addresses of DNS servers used to resolve the NFS file system domain name.
-  /// [version] Version of the NFS protocol of the NFS data repository. The only supported value is `NFS3`.
-  const FileCacheDataRepositoryAssociationNf({
-    this.dnsIps,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dnsIps': ?dnsIps,
-      'version': version,
-    };
+    return <String, dynamic>{'dnsIps': ?dnsIps, 'version': version};
   }
 
-  factory FileCacheDataRepositoryAssociationNf.fromMap(Map<String, dynamic> map) {
-    return FileCacheDataRepositoryAssociationNf(
-      dnsIps: (() { final guardedValue = map['dnsIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsIps: pulumi.decodeOptionalInput(
+        map['dnsIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

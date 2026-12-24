@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The manifest checkin status.
-class CustomRolloutStatusManifestCheckinStatusResponse {
+class const CustomRolloutStatusManifestCheckinStatusResponse({
   /// The commit id.
-  final pulumi.Input<String?>? commitId;
+  final pulumi.Input<String?>? commitId,
+
   /// Whether the manifest is checked in.
-  final pulumi.Input<bool> isCheckedIn;
+  required final pulumi.Input<bool> isCheckedIn,
+
   /// The pull request.
-  final pulumi.Input<String?>? pullRequest;
+  final pulumi.Input<String?>? pullRequest,
+
   /// The status message.
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [CustomRolloutStatusManifestCheckinStatusResponse].
-  /// [commitId] The commit id.
-  /// [isCheckedIn] Whether the manifest is checked in.
-  /// [pullRequest] The pull request.
-  /// [statusMessage] The status message.
-  const CustomRolloutStatusManifestCheckinStatusResponse({
-    this.commitId,
-    required this.isCheckedIn,
-    this.pullRequest,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitId': ?commitId,
@@ -34,12 +25,21 @@ class CustomRolloutStatusManifestCheckinStatusResponse {
     };
   }
 
-  factory CustomRolloutStatusManifestCheckinStatusResponse.fromMap(Map<String, dynamic> map) {
-    return CustomRolloutStatusManifestCheckinStatusResponse(
-      commitId: (() { final guardedValue = map['commitId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isCheckedIn: pulumi.Input.fromValue(map['isCheckedIn'] as bool),
-      pullRequest: (() { final guardedValue = map['pullRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitId: pulumi.decodeOptionalInput(
+        map['commitId'],
+        pulumi.decodeString,
+      ),
+      isCheckedIn: pulumi.decodeInput(map['isCheckedIn'], pulumi.decodeBool),
+      pullRequest: pulumi.decodeOptionalInput(
+        map['pullRequest'],
+        pulumi.decodeString,
+      ),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

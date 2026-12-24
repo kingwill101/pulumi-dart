@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpringCloudGatewayCors {
+class const SpringCloudGatewayCors({
   /// Allowed headers in cross-site requests. The special value `*` allows actual requests to send any header.
-  final pulumi.Input<List<String>?>? allowedHeaders;
+  final pulumi.Input<List<String>?>? allowedHeaders,
+
   /// Allowed HTTP methods on cross-site requests. The special value `*` allows all methods. If not set, `GET` and `HEAD` are allowed by default. Possible values are `DELETE`, `GET`, `HEAD`, `MERGE`, `POST`, `OPTIONS` and `PUT`.
-  final pulumi.Input<List<String>?>? allowedMethods;
+  final pulumi.Input<List<String>?>? allowedMethods,
+
   /// Allowed origin patterns to make cross-site requests.
-  final pulumi.Input<List<String>?>? allowedOriginPatterns;
+  final pulumi.Input<List<String>?>? allowedOriginPatterns,
+
   /// Allowed origins to make cross-site requests. The special value `*` allows all domains.
-  final pulumi.Input<List<String>?>? allowedOrigins;
+  final pulumi.Input<List<String>?>? allowedOrigins,
+
   /// is user credentials are supported on cross-site requests?
-  final pulumi.Input<bool?>? credentialsAllowed;
+  final pulumi.Input<bool?>? credentialsAllowed,
+
   /// HTTP response headers to expose for cross-site requests.
-  final pulumi.Input<List<String>?>? exposedHeaders;
+  final pulumi.Input<List<String>?>? exposedHeaders,
+
   /// How long, in seconds, the response from a pre-flight request can be cached by clients.
-  final pulumi.Input<int?>? maxAgeSeconds;
-
-  /// Creates a new [SpringCloudGatewayCors].
-  /// [allowedHeaders] Allowed headers in cross-site requests. The special value `*` allows actual requests to send any header.
-  /// [allowedMethods] Allowed HTTP methods on cross-site requests. The special value `*` allows all methods. If not set, `GET` and `HEAD` are allowed by default. Possible values are `DELETE`, `GET`, `HEAD`, `MERGE`, `POST`, `OPTIONS` and `PUT`.
-  /// [allowedOriginPatterns] Allowed origin patterns to make cross-site requests.
-  /// [allowedOrigins] Allowed origins to make cross-site requests. The special value `*` allows all domains.
-  /// [credentialsAllowed] is user credentials are supported on cross-site requests?
-  /// [exposedHeaders] HTTP response headers to expose for cross-site requests.
-  /// [maxAgeSeconds] How long, in seconds, the response from a pre-flight request can be cached by clients.
-  const SpringCloudGatewayCors({
-    this.allowedHeaders,
-    this.allowedMethods,
-    this.allowedOriginPatterns,
-    this.allowedOrigins,
-    this.credentialsAllowed,
-    this.exposedHeaders,
-    this.maxAgeSeconds,
-  });
-
+  final pulumi.Input<int?>? maxAgeSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedHeaders': ?allowedHeaders,
@@ -48,15 +36,36 @@ class SpringCloudGatewayCors {
     };
   }
 
-  factory SpringCloudGatewayCors.fromMap(Map<String, dynamic> map) {
-    return SpringCloudGatewayCors(
-      allowedHeaders: (() { final guardedValue = map['allowedHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedMethods: (() { final guardedValue = map['allowedMethods']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedOriginPatterns: (() { final guardedValue = map['allowedOriginPatterns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedOrigins: (() { final guardedValue = map['allowedOrigins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      credentialsAllowed: (() { final guardedValue = map['credentialsAllowed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      exposedHeaders: (() { final guardedValue = map['exposedHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxAgeSeconds: (() { final guardedValue = map['maxAgeSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedHeaders: pulumi.decodeOptionalInput(
+        map['allowedHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedMethods: pulumi.decodeOptionalInput(
+        map['allowedMethods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedOriginPatterns: pulumi.decodeOptionalInput(
+        map['allowedOriginPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedOrigins: pulumi.decodeOptionalInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      credentialsAllowed: pulumi.decodeOptionalInput(
+        map['credentialsAllowed'],
+        pulumi.decodeBool,
+      ),
+      exposedHeaders: pulumi.decodeOptionalInput(
+        map['exposedHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxAgeSeconds: pulumi.decodeOptionalInput(
+        map['maxAgeSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

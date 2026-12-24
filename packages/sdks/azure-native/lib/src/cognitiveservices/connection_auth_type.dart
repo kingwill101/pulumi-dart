@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication type of the connection target
-enum ConnectionAuthType implements pulumi.PulumiEnum<String> {
+enum ConnectionAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePAT("PAT"),
   valueManagedIdentity("ManagedIdentity"),
   valueUsernamePassword("UsernamePassword"),
@@ -15,16 +16,19 @@ enum ConnectionAuthType implements pulumi.PulumiEnum<String> {
   valueOAuth2("OAuth2"),
   valueAAD("AAD");
 
-  const ConnectionAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectionAuthType fromValue(String value) {
-    for (final item in ConnectionAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectionAuthType value: $value');
-  }
+  static ConnectionAuthType fromValue(String value) => switch (value) {
+    "PAT" => .valuePAT,
+    "ManagedIdentity" => .valueManagedIdentity,
+    "UsernamePassword" => .valueUsernamePassword,
+    "None" => .valueNone,
+    "SAS" => .valueSAS,
+    "AccountKey" => .valueAccountKey,
+    "ServicePrincipal" => .valueServicePrincipal,
+    "AccessKey" => .valueAccessKey,
+    "ApiKey" => .valueApiKey,
+    "CustomKeys" => .valueCustomKeys,
+    "OAuth2" => .valueOAuth2,
+    "AAD" => .valueAAD,
+    _ => throw ArgumentError('Unknown ConnectionAuthType value: $value'),
+  };
 }

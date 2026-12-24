@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertRuleAnomalyBuiltInMultiSelectObservation {
+class const AlertRuleAnomalyBuiltInMultiSelectObservation({
   /// The description of the threshold observation.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Name of the built-in Anomaly Alert Rule.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A list of supported values of the single select observation.
-  final pulumi.Input<List<String>?>? supportedValues;
+  final pulumi.Input<List<String>?>? supportedValues,
+
   /// A list of values of the single select observation.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [AlertRuleAnomalyBuiltInMultiSelectObservation].
-  /// [description] The description of the threshold observation.
-  /// [name] The Name of the built-in Anomaly Alert Rule.
-  /// [supportedValues] A list of supported values of the single select observation.
-  /// [values] A list of values of the single select observation.
-  const AlertRuleAnomalyBuiltInMultiSelectObservation({
-    this.description,
-    this.name,
-    this.supportedValues,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,21 @@ class AlertRuleAnomalyBuiltInMultiSelectObservation {
     };
   }
 
-  factory AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap(Map<String, dynamic> map) {
-    return AlertRuleAnomalyBuiltInMultiSelectObservation(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      supportedValues: (() { final guardedValue = map['supportedValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      supportedValues: pulumi.decodeOptionalInput(
+        map['supportedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

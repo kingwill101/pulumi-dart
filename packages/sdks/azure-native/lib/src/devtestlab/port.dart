@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a network port.
-class Port {
+class const Port({
   /// Backend port of the target virtual machine.
-  final pulumi.Input<int?>? backendPort;
+  final pulumi.Input<int?>? backendPort,
+
   /// Protocol type of the port.
-  final pulumi.Input<dynamic>? transportProtocol;
-
-  /// Creates a new [Port].
-  /// [backendPort] Backend port of the target virtual machine.
-  /// [transportProtocol] Protocol type of the port.
-  const Port({
-    this.backendPort,
-    this.transportProtocol,
-  });
-
+  final pulumi.Input<dynamic>? transportProtocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendPort': ?backendPort,
@@ -24,10 +17,16 @@ class Port {
     };
   }
 
-  factory Port.fromMap(Map<String, dynamic> map) {
-    return Port(
-      backendPort: (() { final guardedValue = map['backendPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      transportProtocol: (() { final guardedValue = map['transportProtocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendPort: pulumi.decodeOptionalInput(
+        map['backendPort'],
+        pulumi.decodeInt,
+      ),
+      transportProtocol: pulumi.decodeOptionalInput(
+        map['transportProtocol'],
+        (value) => value,
+      ),
     );
   }
 }

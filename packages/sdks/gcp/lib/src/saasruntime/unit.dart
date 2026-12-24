@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'unit_args.dart';
 import 'unit_condition.dart';
 import 'unit_dependency.dart';
@@ -281,18 +282,22 @@ class Unit extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Reference to the App Hub Application this Unit belongs to, in the format
   /// `projects/{project}/locations/{location}/applications/{application}`.
   /// All resources deployed in this Unit are associated with the specified
   /// Application. If empty, the service sets it during any UnitOperation
   /// when the UnitKind has `app_params.group` and App Hub is enabled.
   late final pulumi.Output<String> application;
+
   /// A set of conditions which indicate the various conditions this resource can
   /// have.
   /// Structure is documented below.
   late final pulumi.Output<List<UnitCondition>> conditions;
+
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -300,33 +305,42 @@ class Unit extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Set of dependencies for this unit. Maximum 10.
   /// Structure is documented below.
   late final pulumi.Output<List<UnitDependency>> dependencies;
+
   /// List of Units that depend on this unit. Unit can only be deprovisioned if
   /// this list is empty. Maximum 1000.
   /// Structure is documented below.
   late final pulumi.Output<List<UnitDependent>> dependents;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Indicates the current input variables deployed by the unit
   /// Structure is documented below.
   late final pulumi.Output<List<UnitInputVariable>> inputVariables;
+
   /// The labels on the resource, which can be used for categorization.
   /// similar to Kubernetes resource labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Captures requested directives for performing future maintenance on the
   /// unit. This includes a request for the unit to skip maintenance for a period
   /// of time and remain pinned to its current release as well as controls for
   /// postponing maintenance scheduled in future.
   /// Structure is documented below.
   late final pulumi.Output<UnitMaintenance?> maintenance;
+
   /// Indicates whether the Unit life cycle is controlled
   /// by the user or by the system.
   /// Immutable once created.
@@ -334,30 +348,39 @@ class Unit extends pulumi.CustomResource {
   /// MANAGEMENT_MODE_USER
   /// MANAGEMENT_MODE_SYSTEM
   late final pulumi.Output<String?> managementMode;
+
   /// Identifier. The resource name (full URI of the resource) following the standard naming
   /// scheme:
   /// "projects/{project}/locations/{location}/units/{unit}"
   late final pulumi.Output<String> name;
+
   /// List of concurrent UnitOperations that are operating on this Unit.
   late final pulumi.Output<List<String>> ongoingOperations;
+
   /// Set of key/value pairs corresponding to output variables from execution of
   /// actuation templates. The variables are declared in actuation configs (e.g
   /// in helm chart or terraform) and the values are fetched and returned by the
   /// actuation engine upon completion of execution.
   /// Structure is documented below.
   late final pulumi.Output<List<UnitOutputVariable>> outputVariables;
+
   /// List of pending (wait to be executed) UnitOperations for this unit.
   late final pulumi.Output<List<String>> pendingOperations;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The current Release object for this Unit.
   late final pulumi.Output<String> release;
+
   /// List of scheduled UnitOperations for this unit.
   late final pulumi.Output<List<String>> scheduledOperations;
+
   /// Current lifecycle state of the resource (e.g. if it's being
   /// created or ready to use).
   /// Possible values:
@@ -368,28 +391,35 @@ class Unit extends pulumi.CustomResource {
   /// UNIT_STATE_READY
   /// UNIT_STATE_ERROR
   late final pulumi.Output<String> state;
+
   /// If set, indicates the time when the system will start removing the unit.
   late final pulumi.Output<String> systemCleanupAt;
+
   /// Indicates the system managed state of the unit.
   /// Possible values:
   /// SYSTEM_MANAGED_STATE_ACTIVE
   /// SYSTEM_MANAGED_STATE_INACTIVE
   /// SYSTEM_MANAGED_STATE_DECOMMISSIONED
   late final pulumi.Output<String> systemManagedState;
+
   /// Reference to the Saas Tenant resource this unit belongs to. This for
   /// example informs the maintenance policies to use for scheduling future
   /// updates on a unit. (optional and immutable once created)
   late final pulumi.Output<String?> tenant;
+
   /// The unique identifier of the resource. UID is unique in the time
   /// and space for this resource within the scope of the service. It is
   /// typically generated by the server on successful creation of a resource
   /// and must not be changed. UID is used to uniquely identify resources
   /// with resource name reuses. This should be a UUID4.
   late final pulumi.Output<String> uid;
+
   /// The ID value for the new unit.
   late final pulumi.Output<String> unitId;
+
   /// Reference to the UnitKind this Unit belongs to. Immutable once set.
   late final pulumi.Output<String?> unitKind;
+
   /// The timestamp when the resource was last updated. Any
   /// change to the resource made by users must refresh this value.
   /// Changes to a resource made by the service should refresh this value.
@@ -399,39 +429,120 @@ class Unit extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Unit]. {@macro pulumi_saasruntime_unit_unit_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Unit(
-    String name, {
-    UnitArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:saasruntime/unit:Unit',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+  Unit(String name, {UnitArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:saasruntime/unit:Unit',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     application = registerOutput<String>('application');
-    conditions = registerOutput<List<UnitCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitCondition>(guardedValue, (value) => UnitCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<UnitCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencies = registerOutput<List<UnitDependency>>('dependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependency>(guardedValue, (value) => UnitDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    dependents = registerOutput<List<UnitDependent>>('dependents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependent>(guardedValue, (value) => UnitDependent.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inputVariables = registerOutput<List<UnitInputVariable>>('inputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitInputVariable>(guardedValue, (value) => UnitInputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    dependencies = registerOutput<List<UnitDependency>>(
+      'dependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependency.fromMap),
+      ),
+    );
+    dependents = registerOutput<List<UnitDependent>>(
+      'dependents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependent.fromMap),
+      ),
+    );
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inputVariables = registerOutput<List<UnitInputVariable>>(
+      'inputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitInputVariable.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenance = registerOutput<UnitMaintenance?>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UnitMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenance = registerOutput<UnitMaintenance?>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UnitMaintenance.fromMap),
+    );
     managementMode = registerOutput<String?>('managementMode');
     this.name = registerOutput<String>('name');
-    ongoingOperations = registerOutput<List<String>>('ongoingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    outputVariables = registerOutput<List<UnitOutputVariable>>('outputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitOutputVariable>(guardedValue, (value) => UnitOutputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingOperations = registerOutput<List<String>>('pendingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ongoingOperations = registerOutput<List<String>>(
+      'ongoingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    outputVariables = registerOutput<List<UnitOutputVariable>>(
+      'outputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitOutputVariable.fromMap),
+      ),
+    );
+    pendingOperations = registerOutput<List<String>>(
+      'pendingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     release = registerOutput<String>('release');
-    scheduledOperations = registerOutput<List<String>>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scheduledOperations = registerOutput<List<String>>(
+      'scheduledOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     systemCleanupAt = registerOutput<String>('systemCleanupAt');
     systemManagedState = registerOutput<String>('systemManagedState');
@@ -461,33 +572,117 @@ class Unit extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:saasruntime/unit:Unit',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:saasruntime/unit:Unit',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     application = registerOutput<String>('application');
-    conditions = registerOutput<List<UnitCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitCondition>(guardedValue, (value) => UnitCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<UnitCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencies = registerOutput<List<UnitDependency>>('dependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependency>(guardedValue, (value) => UnitDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    dependents = registerOutput<List<UnitDependent>>('dependents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependent>(guardedValue, (value) => UnitDependent.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inputVariables = registerOutput<List<UnitInputVariable>>('inputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitInputVariable>(guardedValue, (value) => UnitInputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    dependencies = registerOutput<List<UnitDependency>>(
+      'dependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependency.fromMap),
+      ),
+    );
+    dependents = registerOutput<List<UnitDependent>>(
+      'dependents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependent.fromMap),
+      ),
+    );
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inputVariables = registerOutput<List<UnitInputVariable>>(
+      'inputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitInputVariable.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenance = registerOutput<UnitMaintenance?>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UnitMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenance = registerOutput<UnitMaintenance?>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UnitMaintenance.fromMap),
+    );
     managementMode = registerOutput<String?>('managementMode');
     this.name = registerOutput<String>('name');
-    ongoingOperations = registerOutput<List<String>>('ongoingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    outputVariables = registerOutput<List<UnitOutputVariable>>('outputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitOutputVariable>(guardedValue, (value) => UnitOutputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingOperations = registerOutput<List<String>>('pendingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ongoingOperations = registerOutput<List<String>>(
+      'ongoingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    outputVariables = registerOutput<List<UnitOutputVariable>>(
+      'outputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitOutputVariable.fromMap),
+      ),
+    );
+    pendingOperations = registerOutput<List<String>>(
+      'pendingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     release = registerOutput<String>('release');
-    scheduledOperations = registerOutput<List<String>>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scheduledOperations = registerOutput<List<String>>(
+      'scheduledOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.state = registerOutput<String>('state');
     systemCleanupAt = registerOutput<String>('systemCleanupAt');
     systemManagedState = registerOutput<String>('systemManagedState');
@@ -505,31 +700,115 @@ class Unit extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     application = registerOutput<String>('application');
-    conditions = registerOutput<List<UnitCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitCondition>(guardedValue, (value) => UnitCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<UnitCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencies = registerOutput<List<UnitDependency>>('dependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependency>(guardedValue, (value) => UnitDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    dependents = registerOutput<List<UnitDependent>>('dependents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitDependent>(guardedValue, (value) => UnitDependent.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    inputVariables = registerOutput<List<UnitInputVariable>>('inputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitInputVariable>(guardedValue, (value) => UnitInputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    dependencies = registerOutput<List<UnitDependency>>(
+      'dependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependency.fromMap),
+      ),
+    );
+    dependents = registerOutput<List<UnitDependent>>(
+      'dependents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitDependent.fromMap),
+      ),
+    );
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    inputVariables = registerOutput<List<UnitInputVariable>>(
+      'inputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitInputVariable.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenance = registerOutput<UnitMaintenance?>('maintenance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UnitMaintenance.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenance = registerOutput<UnitMaintenance?>(
+      'maintenance',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UnitMaintenance.fromMap),
+    );
     managementMode = registerOutput<String?>('managementMode');
-    this.name = registerOutput<String>('name');
-    ongoingOperations = registerOutput<List<String>>('ongoingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    outputVariables = registerOutput<List<UnitOutputVariable>>('outputVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UnitOutputVariable>(guardedValue, (value) => UnitOutputVariable.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingOperations = registerOutput<List<String>>('pendingOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    ongoingOperations = registerOutput<List<String>>(
+      'ongoingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    outputVariables = registerOutput<List<UnitOutputVariable>>(
+      'outputVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UnitOutputVariable.fromMap),
+      ),
+    );
+    pendingOperations = registerOutput<List<String>>(
+      'pendingOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     release = registerOutput<String>('release');
-    scheduledOperations = registerOutput<List<String>>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scheduledOperations = registerOutput<List<String>>(
+      'scheduledOperations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     systemCleanupAt = registerOutput<String>('systemCleanupAt');
     systemManagedState = registerOutput<String>('systemManagedState');

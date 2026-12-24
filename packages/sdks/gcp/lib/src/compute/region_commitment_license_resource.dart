@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionCommitmentLicenseResource {
+class const RegionCommitmentLicenseResource({
   /// The number of licenses purchased.
-  final pulumi.Input<String?>? amount;
+  final pulumi.Input<String?>? amount,
+
   /// Specifies the core range of the instance for which this license applies.
-  final pulumi.Input<String?>? coresPerLicense;
+  final pulumi.Input<String?>? coresPerLicense,
+
   /// Any applicable license URI.
-  final pulumi.Input<String> license;
-
-  /// Creates a new [RegionCommitmentLicenseResource].
-  /// [amount] The number of licenses purchased.
-  /// [coresPerLicense] Specifies the core range of the instance for which this license applies.
-  /// [license] Any applicable license URI.
-  const RegionCommitmentLicenseResource({
-    this.amount,
-    this.coresPerLicense,
-    required this.license,
-  });
-
+  required final pulumi.Input<String> license,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amount': ?amount,
@@ -28,11 +20,14 @@ class RegionCommitmentLicenseResource {
     };
   }
 
-  factory RegionCommitmentLicenseResource.fromMap(Map<String, dynamic> map) {
-    return RegionCommitmentLicenseResource(
-      amount: (() { final guardedValue = map['amount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coresPerLicense: (() { final guardedValue = map['coresPerLicense']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      license: pulumi.Input.fromValue(map['license'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeOptionalInput(map['amount'], pulumi.decodeString),
+      coresPerLicense: pulumi.decodeOptionalInput(
+        map['coresPerLicense'],
+        pulumi.decodeString,
+      ),
+      license: pulumi.decodeInput(map['license'], pulumi.decodeString),
     );
   }
 }

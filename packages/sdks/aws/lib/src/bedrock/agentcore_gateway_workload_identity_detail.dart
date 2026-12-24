@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayWorkloadIdentityDetail {
+class const AgentcoreGatewayWorkloadIdentityDetail({
   /// ARN of the workload identity.
-  final pulumi.Input<String> workloadIdentityArn;
-
-  /// Creates a new [AgentcoreGatewayWorkloadIdentityDetail].
-  /// [workloadIdentityArn] ARN of the workload identity.
-  const AgentcoreGatewayWorkloadIdentityDetail({
-    required this.workloadIdentityArn,
-  });
-
+  required final pulumi.Input<String> workloadIdentityArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workloadIdentityArn': workloadIdentityArn,
-    };
+    return <String, dynamic>{'workloadIdentityArn': workloadIdentityArn};
   }
 
-  factory AgentcoreGatewayWorkloadIdentityDetail.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayWorkloadIdentityDetail(
-      workloadIdentityArn: pulumi.Input.fromValue(map['workloadIdentityArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workloadIdentityArn: pulumi.decodeInput(
+        map['workloadIdentityArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

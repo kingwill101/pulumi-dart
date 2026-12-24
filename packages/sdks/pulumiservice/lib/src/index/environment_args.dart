@@ -9,10 +9,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class EnvironmentArgs {
   /// Environment name.
   final pulumi.Input<String> name;
+
   /// Organization name.
   final pulumi.Input<String> organization;
+
   /// Project name.
   final pulumi.Input<String?>? project;
+
   /// Environment's yaml file.
   final pulumi.Input<dynamic> yaml;
 
@@ -21,7 +24,7 @@ class EnvironmentArgs {
   /// [organization] Organization name.
   /// [project] Project name.
   /// [yaml] Environment's yaml file.
-  EnvironmentArgs({
+  new({
     required this.name,
     required this.organization,
     pulumi.Input<String?>? project,
@@ -37,12 +40,15 @@ class EnvironmentArgs {
     };
   }
 
-  factory EnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return EnvironmentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      yaml: pulumi.Input.fromValue(map['yaml']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      yaml: pulumi.decodeInput(map['yaml'], (value) => value),
     );
   }
 }

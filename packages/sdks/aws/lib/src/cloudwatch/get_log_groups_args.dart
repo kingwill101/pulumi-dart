@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLogGroups.
 /// {@endtemplate}
 /// {@macro pulumi_cloudwatch_get_log_groups_get_log_groups_args_doc}
-class GetLogGroupsArgs {
+class const GetLogGroupsArgs({
   /// Group prefix of the CloudWatch log groups to list
-  final pulumi.Input<String?>? logGroupNamePrefix;
+  final pulumi.Input<String?>? logGroupNamePrefix,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetLogGroupsArgs].
-  /// [logGroupNamePrefix] Group prefix of the CloudWatch log groups to list
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetLogGroupsArgs({
-    this.logGroupNamePrefix,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logGroupNamePrefix': ?logGroupNamePrefix,
@@ -27,10 +20,13 @@ class GetLogGroupsArgs {
     };
   }
 
-  factory GetLogGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetLogGroupsArgs(
-      logGroupNamePrefix: (() { final guardedValue = map['logGroupNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupNamePrefix: pulumi.decodeOptionalInput(
+        map['logGroupNamePrefix'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

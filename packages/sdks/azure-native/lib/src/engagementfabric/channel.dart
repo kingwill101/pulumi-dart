@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_args.dart';
 
 /// The EngagementFabric channel
@@ -211,14 +212,19 @@ import 'channel_args.dart';
 class Channel extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The functions to be enabled for the channel
   late final pulumi.Output<List<String>?> channelFunctions;
+
   /// The channel type
   late final pulumi.Output<String> channelType;
+
   /// The channel credentials
   late final pulumi.Output<Map<String, String>?> credentials;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The fully qualified type of the resource
   late final pulumi.Output<String> type;
 
@@ -231,15 +237,27 @@ class Channel extends pulumi.CustomResource {
     ChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:engagementfabric:Channel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:engagementfabric:Channel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    channelFunctions = registerOutput<List<String>?>('channelFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    channelFunctions = registerOutput<List<String>?>(
+      'channelFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     channelType = registerOutput<String>('channelType');
-    credentials = registerOutput<Map<String, String>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    credentials = registerOutput<Map<String, String>?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -254,10 +272,22 @@ class Channel extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    channelFunctions = registerOutput<List<String>?>('channelFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    channelFunctions = registerOutput<List<String>?>(
+      'channelFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     channelType = registerOutput<String>('channelType');
-    credentials = registerOutput<Map<String, String>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    credentials = registerOutput<Map<String, String>?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

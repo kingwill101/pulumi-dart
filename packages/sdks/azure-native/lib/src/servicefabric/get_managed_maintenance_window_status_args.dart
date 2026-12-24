@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedMaintenanceWindowStatus.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_managed_maintenance_window_status_args_doc}
-class GetManagedMaintenanceWindowStatusArgs {
+class const GetManagedMaintenanceWindowStatusArgs({
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedMaintenanceWindowStatusArgs].
-  /// [clusterName] The name of the cluster resource.
-  /// [resourceGroupName] The name of the resource group.
-  const GetManagedMaintenanceWindowStatusArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetManagedMaintenanceWindowStatusArgs {
     };
   }
 
-  factory GetManagedMaintenanceWindowStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedMaintenanceWindowStatusArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

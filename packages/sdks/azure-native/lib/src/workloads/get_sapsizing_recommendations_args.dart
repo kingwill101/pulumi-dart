@@ -6,52 +6,37 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSAPSizingRecommendations.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sapsizing_recommendations_args_doc}
-class GetSAPSizingRecommendationsArgs {
+class const GetSAPSizingRecommendationsArgs({
   /// The geo-location where the resource is to be created.
-  final pulumi.Input<String> appLocation;
+  required final pulumi.Input<String> appLocation,
+
   /// The database type.
-  final pulumi.Input<dynamic> databaseType;
+  required final pulumi.Input<dynamic> databaseType,
+
   /// The database memory configuration.
-  final pulumi.Input<double> dbMemory;
+  required final pulumi.Input<double> dbMemory,
+
   /// The DB scale method.
-  final pulumi.Input<dynamic>? dbScaleMethod;
+  final pulumi.Input<dynamic>? dbScaleMethod,
+
   /// The deployment type. Eg: SingleServer/ThreeTier
-  final pulumi.Input<dynamic> deploymentType;
+  required final pulumi.Input<dynamic> deploymentType,
+
   /// Defines the environment type - Production/Non Production.
-  final pulumi.Input<dynamic> environment;
+  required final pulumi.Input<dynamic> environment,
+
   /// The high availability type.
-  final pulumi.Input<dynamic>? highAvailabilityType;
+  final pulumi.Input<dynamic>? highAvailabilityType,
+
   /// The name of Azure region.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Defines the SAP Product type.
-  final pulumi.Input<dynamic> sapProduct;
+  required final pulumi.Input<dynamic> sapProduct,
+
   /// The SAP Application Performance Standard measurement.
-  final pulumi.Input<double> saps;
-
-  /// Creates a new [GetSAPSizingRecommendationsArgs].
-  /// [appLocation] The geo-location where the resource is to be created.
-  /// [databaseType] The database type.
-  /// [dbMemory] The database memory configuration.
-  /// [dbScaleMethod] The DB scale method.
-  /// [deploymentType] The deployment type. Eg: SingleServer/ThreeTier
-  /// [environment] Defines the environment type - Production/Non Production.
-  /// [highAvailabilityType] The high availability type.
-  /// [location] The name of Azure region.
-  /// [sapProduct] Defines the SAP Product type.
-  /// [saps] The SAP Application Performance Standard measurement.
-  const GetSAPSizingRecommendationsArgs({
-    required this.appLocation,
-    required this.databaseType,
-    required this.dbMemory,
-    this.dbScaleMethod,
-    required this.deploymentType,
-    required this.environment,
-    this.highAvailabilityType,
-    required this.location,
-    required this.sapProduct,
-    required this.saps,
-  });
-
+  required final pulumi.Input<double> saps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appLocation': appLocation,
@@ -67,18 +52,27 @@ class GetSAPSizingRecommendationsArgs {
     };
   }
 
-  factory GetSAPSizingRecommendationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSAPSizingRecommendationsArgs(
-      appLocation: pulumi.Input.fromValue(map['appLocation'] as String),
-      databaseType: pulumi.Input.fromValue(map['databaseType']),
-      dbMemory: pulumi.Input.fromValue((map['dbMemory'] as num).toDouble()),
-      dbScaleMethod: (() { final guardedValue = map['dbScaleMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      deploymentType: pulumi.Input.fromValue(map['deploymentType']),
-      environment: pulumi.Input.fromValue(map['environment']),
-      highAvailabilityType: (() { final guardedValue = map['highAvailabilityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      sapProduct: pulumi.Input.fromValue(map['sapProduct']),
-      saps: pulumi.Input.fromValue((map['saps'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appLocation: pulumi.decodeInput(map['appLocation'], pulumi.decodeString),
+      databaseType: pulumi.decodeInput(map['databaseType'], (value) => value),
+      dbMemory: pulumi.decodeInput(map['dbMemory'], pulumi.decodeNumber),
+      dbScaleMethod: pulumi.decodeOptionalInput(
+        map['dbScaleMethod'],
+        (value) => value,
+      ),
+      deploymentType: pulumi.decodeInput(
+        map['deploymentType'],
+        (value) => value,
+      ),
+      environment: pulumi.decodeInput(map['environment'], (value) => value),
+      highAvailabilityType: pulumi.decodeOptionalInput(
+        map['highAvailabilityType'],
+        (value) => value,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      sapProduct: pulumi.decodeInput(map['sapProduct'], (value) => value),
+      saps: pulumi.decodeInput(map['saps'], pulumi.decodeNumber),
     );
   }
 }

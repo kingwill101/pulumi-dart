@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_phone_number_args.dart';
 import 'smsvoicev2_phone_number_state.dart';
 import 'smsvoicev2_phone_number_timeouts.dart';
@@ -148,45 +149,64 @@ import 'smsvoicev2_phone_number_timeouts.dart';
 class Smsvoicev2PhoneNumber extends pulumi.CustomResource {
   /// ARN of the phone number.
   late final pulumi.Output<String> arn;
+
   /// Whether deletion protection is enabled. When `true`, the phone number cannot be deleted.
   late final pulumi.Output<bool> deletionProtectionEnabled;
+
   /// Whether to disassociate the phone number from any pool it is associated with before destroying it.
   late final pulumi.Output<bool?> forceDisassociate;
+
   /// Two-character code, in ISO 3166-1 alpha-2 format, for the country or region.
   late final pulumi.Output<String> isoCountryCode;
+
   /// Type of message. Valid values are `TRANSACTIONAL` for messages that are critical or time-sensitive and `PROMOTIONAL` for messages that aren’t critical or time-sensitive.
   late final pulumi.Output<String> messageType;
+
   /// Monthly price, in US dollars, to lease the phone number.
   late final pulumi.Output<String> monthlyLeasingPrice;
+
   /// Whether the origination identity can be used for text messages, voice calls or both. Valid values are `SMS` and `VOICE`.
   late final pulumi.Output<List<String>> numberCapabilities;
+
   /// Type of phone number to request. Possible values are `LONG_CODE`, `TOLL_FREE`, `TEN_DLC`, or `SIMULATOR`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> numberType;
+
   /// Name of the opt-out list to associate with the phone number. If omitted, AWS assigns the `Default` opt-out list.
   late final pulumi.Output<String> optOutListName;
+
   /// New phone number that was requested.
   late final pulumi.Output<String> phoneNumber;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Use this field to attach your phone number for an external registration process.
   late final pulumi.Output<String?> registrationId;
+
   /// When set to `false` an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, AWS End User Messaging SMS and Voice automatically replies with a customizable message and adds the end recipient to the opt-out list. When set to true you’re responsible for responding to HELP and STOP requests. You’re also responsible for tracking and honoring opt-out request.
   late final pulumi.Output<bool> selfManagedOptOutsEnabled;
+
   /// Status of the phone number. Possible values are `PENDING`, `ACTIVE`, `ASSOCIATING`, `DISASSOCIATING`, and `DELETED`.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<Smsvoicev2PhoneNumberTimeouts?> timeouts;
+
   /// Configuration for two-way SMS. Specify an ARN to receive incoming SMS messages, or `connect.[region].amazonaws.com` (with `[region]` replaced by the AWS Region of the Amazon Connect instance) to set Amazon Connect as the inbound destination.
   late final pulumi.Output<String> twoWayChannelArn;
+
   /// Whether two-way messaging is enabled. When `true`, you can receive incoming text messages from your end recipients. If omitted, AWS sets this to `false`.
   late final pulumi.Output<bool> twoWayChannelEnabled;
+
   /// IAM Role ARN for a service to assume, to be able to post inbound SMS messages.
   late final pulumi.Output<String> twoWayChannelRole;
+
   /// Whether to wait for the phone number to reach `ACTIVE` status before considering the resource created or updated. Defaults to `true`. Set to `false` for number types gated on carrier or registration approval (for example, `TEN_DLC`, `TOLL_FREE`, or any number submitted with `registrationId`), which can remain `PENDING` for days or weeks. When `false`, `pulumi up` returns once AWS accepts the phone number request; track activation with the `status` attribute.
   late final pulumi.Output<bool> waitForActive;
 
@@ -199,28 +219,56 @@ class Smsvoicev2PhoneNumber extends pulumi.CustomResource {
     Smsvoicev2PhoneNumberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2PhoneNumber:Smsvoicev2PhoneNumber',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2PhoneNumber:Smsvoicev2PhoneNumber',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     forceDisassociate = registerOutput<bool?>('forceDisassociate');
     isoCountryCode = registerOutput<String>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
-    numberCapabilities = registerOutput<List<String>>('numberCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    numberCapabilities = registerOutput<List<String>>(
+      'numberCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberType = registerOutput<String>('numberType');
     optOutListName = registerOutput<String>('optOutListName');
     phoneNumber = registerOutput<String>('phoneNumber');
     region = registerOutput<String>('region');
     registrationId = registerOutput<String?>('registrationId');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PhoneNumberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2PhoneNumberTimeouts.fromMap,
+      ),
+    );
     twoWayChannelArn = registerOutput<String>('twoWayChannelArn');
     twoWayChannelEnabled = registerOutput<bool>('twoWayChannelEnabled');
     twoWayChannelRole = registerOutput<String>('twoWayChannelRole');
@@ -246,28 +294,56 @@ class Smsvoicev2PhoneNumber extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2PhoneNumber:Smsvoicev2PhoneNumber',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2PhoneNumber:Smsvoicev2PhoneNumber',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     forceDisassociate = registerOutput<bool?>('forceDisassociate');
     isoCountryCode = registerOutput<String>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
-    numberCapabilities = registerOutput<List<String>>('numberCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    numberCapabilities = registerOutput<List<String>>(
+      'numberCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberType = registerOutput<String>('numberType');
     optOutListName = registerOutput<String>('optOutListName');
     phoneNumber = registerOutput<String>('phoneNumber');
     region = registerOutput<String>('region');
     registrationId = registerOutput<String?>('registrationId');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PhoneNumberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2PhoneNumberTimeouts.fromMap,
+      ),
+    );
     twoWayChannelArn = registerOutput<String>('twoWayChannelArn');
     twoWayChannelEnabled = registerOutput<bool>('twoWayChannelEnabled');
     twoWayChannelRole = registerOutput<String>('twoWayChannelRole');
@@ -284,22 +360,50 @@ class Smsvoicev2PhoneNumber extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     forceDisassociate = registerOutput<bool?>('forceDisassociate');
     isoCountryCode = registerOutput<String>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
-    numberCapabilities = registerOutput<List<String>>('numberCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    numberCapabilities = registerOutput<List<String>>(
+      'numberCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     numberType = registerOutput<String>('numberType');
     optOutListName = registerOutput<String>('optOutListName');
     phoneNumber = registerOutput<String>('phoneNumber');
     region = registerOutput<String>('region');
     registrationId = registerOutput<String?>('registrationId');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PhoneNumberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PhoneNumberTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2PhoneNumberTimeouts.fromMap,
+      ),
+    );
     twoWayChannelArn = registerOutput<String>('twoWayChannelArn');
     twoWayChannelEnabled = registerOutput<bool>('twoWayChannelEnabled');
     twoWayChannelRole = registerOutput<String>('twoWayChannelRole');

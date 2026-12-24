@@ -31,6 +31,7 @@ type Resource struct {
 func ResourceClass(resource Resource) dartir.ResourceClass {
 	outputs := make([]dartir.ResourceOutput, len(resource.Schema.OutputProperties))
 	assignments := make([]dartir.Assignment, len(resource.Schema.OutputProperties))
+	referenceAssignments := make([]dartir.Assignment, len(resource.Schema.OutputProperties))
 	secretOutputs := make([]string, 0)
 	replaceOnChanges := make([]string, len(resource.Schema.ReplaceOnChanges))
 	for index, path := range resource.Schema.ReplaceOnChanges {
@@ -43,10 +44,8 @@ func ResourceClass(resource Resource) dartir.ResourceClass {
 			Docs: property.Comment,
 			Type: ResourceOutputValueType(property),
 		}
-		assignments[index] = dartir.Assignment{
-			Target:     RegisterOutputAssignmentTarget(property.FieldName, constructorNames...),
-			Expression: ResourceRegisterOutputExpression(property),
-		}
+		assignments[index] = dartir.Assignment{Target: RegisterOutputAssignmentTarget(property.FieldName, constructorNames...), Expression: ResourceRegisterOutputExpression(property)}
+		referenceAssignments[index] = dartir.Assignment{Target: RegisterOutputAssignmentTarget(property.FieldName, "urn"), Expression: assignments[index].Expression}
 		if property.Secret {
 			secretOutputs = append(secretOutputs, darttext.StringLiteral(property.Name))
 		}
@@ -68,6 +67,7 @@ func ResourceClass(resource Resource) dartir.ResourceClass {
 		ReplaceOnChangesLiterals:        replaceOnChanges,
 		Outputs:                         outputs,
 		ConstructorAssignments:          assignments,
+		ReferenceAssignments:            referenceAssignments,
 		Members:                         resourceMembers(resource),
 	}
 }

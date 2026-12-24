@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_space_response.dart';
 import 'dhcp_options_response.dart';
 import 'extended_location_response.dart';
@@ -1988,48 +1989,71 @@ import 'virtual_network_peering_virtual_network_response.dart';
 class VirtualNetworkNetwork extends pulumi.CustomResource {
   /// The AddressSpace that contains an array of IP address ranges that can be used by subnets.
   late final pulumi.Output<AddressSpaceResponse?> addressSpace;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Bgp Communities sent over ExpressRoute with each route corresponding to a prefix in this VNET.
-  late final pulumi.Output<VirtualNetworkBgpCommunitiesResponse?> bgpCommunities;
+  late final pulumi.Output<VirtualNetworkBgpCommunitiesResponse?>
+  bgpCommunities;
+
   /// The DDoS protection plan associated with the virtual network.
   late final pulumi.Output<SubResourceResponse?> ddosProtectionPlan;
+
   /// The dhcpOptions that contains an array of DNS servers available to VMs deployed in the virtual network.
   late final pulumi.Output<DhcpOptionsResponse?> dhcpOptions;
+
   /// Indicates if DDoS protection is enabled for all the protected resources in the virtual network. It requires a DDoS protection plan associated with the resource.
   late final pulumi.Output<bool?> enableDdosProtection;
+
   /// Indicates if VM protection is enabled for all the subnets in the virtual network.
   late final pulumi.Output<bool?> enableVmProtection;
+
   /// Indicates if encryption is enabled on virtual network and if VM without encryption is allowed in encrypted VNet.
   late final pulumi.Output<VirtualNetworkEncryptionResponse?> encryption;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the virtual network.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// A collection of references to flow log resources.
   late final pulumi.Output<List<FlowLogResponse>> flowLogs;
+
   /// The FlowTimeout value (in minutes) for the Virtual Network
   late final pulumi.Output<int?> flowTimeoutInMinutes;
+
   /// Array of IpAllocation which reference this VNET.
   late final pulumi.Output<List<SubResourceResponse>?> ipAllocations;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Private Endpoint VNet Policies.
   late final pulumi.Output<String?> privateEndpointVNetPolicies;
+
   /// The provisioning state of the virtual network resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resourceGuid property of the Virtual Network resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// A list of subnets in a Virtual Network.
   late final pulumi.Output<List<SubnetResponse>?> subnets;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// A list of peerings in a Virtual Network.
-  late final pulumi.Output<List<VirtualNetworkPeeringVirtualNetworkResponse>?> virtualNetworkPeerings;
+  late final pulumi.Output<List<VirtualNetworkPeeringVirtualNetworkResponse>?>
+  virtualNetworkPeerings;
 
   /// Creates a new [VirtualNetworkNetwork].
   /// [name] The Pulumi resource name.
@@ -2040,33 +2064,97 @@ class VirtualNetworkNetwork extends pulumi.CustomResource {
     VirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressSpace = registerOutput<AddressSpaceResponse?>('addressSpace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddressSpaceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:network:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressSpace = registerOutput<AddressSpaceResponse?>(
+      'addressSpace',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AddressSpaceResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    bgpCommunities = registerOutput<VirtualNetworkBgpCommunitiesResponse?>('bgpCommunities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkBgpCommunitiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ddosProtectionPlan = registerOutput<SubResourceResponse?>('ddosProtectionPlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dhcpOptions = registerOutput<DhcpOptionsResponse?>('dhcpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DhcpOptionsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgpCommunities = registerOutput<VirtualNetworkBgpCommunitiesResponse?>(
+      'bgpCommunities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkBgpCommunitiesResponse.fromMap,
+      ),
+    );
+    ddosProtectionPlan = registerOutput<SubResourceResponse?>(
+      'ddosProtectionPlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    dhcpOptions = registerOutput<DhcpOptionsResponse?>(
+      'dhcpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DhcpOptionsResponse.fromMap),
+    );
     enableDdosProtection = registerOutput<bool?>('enableDdosProtection');
     enableVmProtection = registerOutput<bool?>('enableVmProtection');
-    encryption = registerOutput<VirtualNetworkEncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkEncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<VirtualNetworkEncryptionResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkEncryptionResponse.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    flowLogs = registerOutput<List<FlowLogResponse>>('flowLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogResponse>(guardedValue, (value) => FlowLogResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    flowLogs = registerOutput<List<FlowLogResponse>>(
+      'flowLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowLogResponse.fromMap),
+      ),
+    );
     flowTimeoutInMinutes = registerOutput<int?>('flowTimeoutInMinutes');
-    ipAllocations = registerOutput<List<SubResourceResponse>?>('ipAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAllocations = registerOutput<List<SubResourceResponse>?>(
+      'ipAllocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointVNetPolicies = registerOutput<String?>('privateEndpointVNetPolicies');
+    privateEndpointVNetPolicies = registerOutput<String?>(
+      'privateEndpointVNetPolicies',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnets = registerOutput<List<SubnetResponse>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnets = registerOutput<List<SubnetResponse>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualNetworkPeerings = registerOutput<List<VirtualNetworkPeeringVirtualNetworkResponse>?>('virtualNetworkPeerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkPeeringVirtualNetworkResponse>(guardedValue, (value) => VirtualNetworkPeeringVirtualNetworkResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualNetworkPeerings =
+        registerOutput<List<VirtualNetworkPeeringVirtualNetworkResponse>?>(
+          'virtualNetworkPeerings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkPeeringVirtualNetworkResponse.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [VirtualNetworkNetwork] resource.
@@ -2078,27 +2166,91 @@ class VirtualNetworkNetwork extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressSpace = registerOutput<AddressSpaceResponse?>('addressSpace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddressSpaceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    addressSpace = registerOutput<AddressSpaceResponse?>(
+      'addressSpace',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AddressSpaceResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    bgpCommunities = registerOutput<VirtualNetworkBgpCommunitiesResponse?>('bgpCommunities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkBgpCommunitiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ddosProtectionPlan = registerOutput<SubResourceResponse?>('ddosProtectionPlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dhcpOptions = registerOutput<DhcpOptionsResponse?>('dhcpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DhcpOptionsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgpCommunities = registerOutput<VirtualNetworkBgpCommunitiesResponse?>(
+      'bgpCommunities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkBgpCommunitiesResponse.fromMap,
+      ),
+    );
+    ddosProtectionPlan = registerOutput<SubResourceResponse?>(
+      'ddosProtectionPlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    dhcpOptions = registerOutput<DhcpOptionsResponse?>(
+      'dhcpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DhcpOptionsResponse.fromMap),
+    );
     enableDdosProtection = registerOutput<bool?>('enableDdosProtection');
     enableVmProtection = registerOutput<bool?>('enableVmProtection');
-    encryption = registerOutput<VirtualNetworkEncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkEncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<VirtualNetworkEncryptionResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkEncryptionResponse.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    flowLogs = registerOutput<List<FlowLogResponse>>('flowLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogResponse>(guardedValue, (value) => FlowLogResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    flowLogs = registerOutput<List<FlowLogResponse>>(
+      'flowLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowLogResponse.fromMap),
+      ),
+    );
     flowTimeoutInMinutes = registerOutput<int?>('flowTimeoutInMinutes');
-    ipAllocations = registerOutput<List<SubResourceResponse>?>('ipAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAllocations = registerOutput<List<SubResourceResponse>?>(
+      'ipAllocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointVNetPolicies = registerOutput<String?>('privateEndpointVNetPolicies');
+    name = registerOutput<String>('name');
+    privateEndpointVNetPolicies = registerOutput<String?>(
+      'privateEndpointVNetPolicies',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnets = registerOutput<List<SubnetResponse>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnets = registerOutput<List<SubnetResponse>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualNetworkPeerings = registerOutput<List<VirtualNetworkPeeringVirtualNetworkResponse>?>('virtualNetworkPeerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkPeeringVirtualNetworkResponse>(guardedValue, (value) => VirtualNetworkPeeringVirtualNetworkResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualNetworkPeerings =
+        registerOutput<List<VirtualNetworkPeeringVirtualNetworkResponse>?>(
+          'virtualNetworkPeerings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkPeeringVirtualNetworkResponse.fromMap,
+            ),
+          ),
+        );
   }
 }

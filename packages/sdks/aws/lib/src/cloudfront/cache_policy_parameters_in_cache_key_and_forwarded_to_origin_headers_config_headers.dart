@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders {
+class const CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders({
   /// List of item names, such as cookies, headers, or query strings.
-  final pulumi.Input<List<String>?>? items;
-
-  /// Creates a new [CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders].
-  /// [items] List of item names, such as cookies, headers, or query strings.
-  const CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders({
-    this.items,
-  });
-
+  final pulumi.Input<List<String>?>? items,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'items': ?items,
-    };
+    return <String, dynamic>{'items': ?items};
   }
 
-  factory CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders.fromMap(Map<String, dynamic> map) {
-    return CachePolicyParametersInCacheKeyAndForwardedToOriginHeadersConfigHeaders(
-      items: (() { final guardedValue = map['items']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      items: pulumi.decodeOptionalInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

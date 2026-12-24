@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'product_args.dart';
 import 'product_state.dart';
 
@@ -278,26 +279,35 @@ import 'product_state.dart';
 class Product extends pulumi.CustomResource {
   /// The name of the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// Do subscribers need to be approved prior to being able to use the Product?
   ///
   /// &gt; **Note:** `approvalRequired` can only be set when `subscriptionRequired` is set to `true`.
   late final pulumi.Output<bool?> approvalRequired;
+
   /// A description of this Product, which may include HTML formatting tags.
   late final pulumi.Output<String?> description;
+
   /// The Display Name for this API Management Product.
   late final pulumi.Output<String> displayName;
+
   /// The Identifier for this Product, which must be unique within the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> productId;
+
   /// Is this Product Published?
   late final pulumi.Output<bool> published;
+
   /// The name of the Resource Group in which the API Management Service should be exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Is a Subscription required to access API's included in this Product? Defaults to `true`.
   late final pulumi.Output<bool?> subscriptionRequired;
+
   /// The number of subscriptions a user can have to this Product at the same time.
   ///
   /// &gt; **Note:** `subscriptionsLimit` can only be set when `subscriptionRequired` is set to `true`.
   late final pulumi.Output<int?> subscriptionsLimit;
+
   /// The Terms and Conditions for this Product, which must be accepted by Developers before they can begin the Subscription process.
   late final pulumi.Output<String?> terms;
 
@@ -310,11 +320,11 @@ class Product extends pulumi.CustomResource {
     ProductArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/product:Product',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/product:Product',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     approvalRequired = registerOutput<bool?>('approvalRequired');
     description = registerOutput<String?>('description');
@@ -346,11 +356,11 @@ class Product extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/product:Product',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/product:Product',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     approvalRequired = registerOutput<bool?>('approvalRequired');
     description = registerOutput<String?>('description');

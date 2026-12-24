@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort {
+class const RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort({
   /// Lower limit of the port range. This must be less than or equal to the `toPort`.
-  final pulumi.Input<int> fromPort;
+  required final pulumi.Input<int> fromPort,
+
   /// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
-  final pulumi.Input<int?>? toPort;
-
-  /// Creates a new [RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort].
-  /// [fromPort] Lower limit of the port range. This must be less than or equal to the `toPort`.
-  /// [toPort] Upper limit of the port range. This must be greater than or equal to the `fromPort`.
-  const RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort({
-    required this.fromPort,
-    this.toPort,
-  });
-
+  final pulumi.Input<int?>? toPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fromPort': fromPort,
-      'toPort': ?toPort,
-    };
+    return <String, dynamic>{'fromPort': fromPort, 'toPort': ?toPort};
   }
 
-  factory RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort(
-      fromPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fromPort'])),
-      toPort: (() { final guardedValue = map['toPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fromPort: pulumi.decodeInput(map['fromPort'], pulumi.decodeInt),
+      toPort: pulumi.decodeOptionalInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

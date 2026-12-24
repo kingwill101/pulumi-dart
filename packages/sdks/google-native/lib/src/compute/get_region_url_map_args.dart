@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionUrlMap.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_region_url_map_args_doc}
-class GetRegionUrlMapArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> urlMap;
-
-  /// Creates a new [GetRegionUrlMapArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [urlMap] Required.
-  const GetRegionUrlMapArgs({
-    this.project,
-    required this.region,
-    required this.urlMap,
-  });
-
+class const GetRegionUrlMapArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> urlMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetRegionUrlMapArgs {
     };
   }
 
-  factory GetRegionUrlMapArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionUrlMapArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      urlMap: pulumi.Input.fromValue(map['urlMap'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      urlMap: pulumi.decodeInput(map['urlMap'], pulumi.decodeString),
     );
   }
 }

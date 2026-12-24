@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorizationActionMappingResponse {
+class const AuthorizationActionMappingResponse({
   /// The desired action name.
-  final pulumi.Input<String?>? desired;
+  final pulumi.Input<String?>? desired,
+
   /// The original action name.
-  final pulumi.Input<String?>? original;
-
-  /// Creates a new [AuthorizationActionMappingResponse].
-  /// [desired] The desired action name.
-  /// [original] The original action name.
-  const AuthorizationActionMappingResponse({
-    this.desired,
-    this.original,
-  });
-
+  final pulumi.Input<String?>? original,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'desired': ?desired,
-      'original': ?original,
-    };
+    return <String, dynamic>{'desired': ?desired, 'original': ?original};
   }
 
-  factory AuthorizationActionMappingResponse.fromMap(Map<String, dynamic> map) {
-    return AuthorizationActionMappingResponse(
-      desired: (() { final guardedValue = map['desired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      original: (() { final guardedValue = map['original']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      desired: pulumi.decodeOptionalInput(map['desired'], pulumi.decodeString),
+      original: pulumi.decodeOptionalInput(
+        map['original'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

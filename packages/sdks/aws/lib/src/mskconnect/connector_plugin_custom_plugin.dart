@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorPluginCustomPlugin {
+class const ConnectorPluginCustomPlugin({
   /// ARN of the custom plugin.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Revision of the custom plugin.
-  final pulumi.Input<int> revision;
-
-  /// Creates a new [ConnectorPluginCustomPlugin].
-  /// [arn] ARN of the custom plugin.
-  /// [revision] Revision of the custom plugin.
-  const ConnectorPluginCustomPlugin({
-    required this.arn,
-    required this.revision,
-  });
-
+  required final pulumi.Input<int> revision,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'revision': revision,
-    };
+    return <String, dynamic>{'arn': arn, 'revision': revision};
   }
 
-  factory ConnectorPluginCustomPlugin.fromMap(Map<String, dynamic> map) {
-    return ConnectorPluginCustomPlugin(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      revision: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['revision'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      revision: pulumi.decodeInput(map['revision'], pulumi.decodeInt),
     );
   }
 }

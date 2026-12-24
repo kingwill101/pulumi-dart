@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service Fabric managed cluster Sku definition
-class SkuResponse {
+class const SkuResponse({
   /// Sku Name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [SkuResponse].
-  /// [name] Sku Name.
-  const SkuResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory SkuResponse.fromMap(Map<String, dynamic> map) {
-    return SkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

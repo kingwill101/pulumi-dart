@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScopeAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_managednetwork_get_scope_assignment_args_doc}
-class GetScopeAssignmentArgs {
+class const GetScopeAssignmentArgs({
   /// The base resource of the scope assignment.
-  final pulumi.Input<String> scope;
+  required final pulumi.Input<String> scope,
+
   /// The name of the scope assignment to get.
-  final pulumi.Input<String> scopeAssignmentName;
-
-  /// Creates a new [GetScopeAssignmentArgs].
-  /// [scope] The base resource of the scope assignment.
-  /// [scopeAssignmentName] The name of the scope assignment to get.
-  const GetScopeAssignmentArgs({
-    required this.scope,
-    required this.scopeAssignmentName,
-  });
-
+  required final pulumi.Input<String> scopeAssignmentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scope': scope,
@@ -27,10 +20,13 @@ class GetScopeAssignmentArgs {
     };
   }
 
-  factory GetScopeAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetScopeAssignmentArgs(
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-      scopeAssignmentName: pulumi.Input.fromValue(map['scopeAssignmentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
+      scopeAssignmentName: pulumi.decodeInput(
+        map['scopeAssignmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

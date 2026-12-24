@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscribedRuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_wafregional_get_subscribed_rule_group_get_subscribed_rule_group_args_doc}
-class GetSubscribedRuleGroupArgs {
+class const GetSubscribedRuleGroupArgs({
   /// Name of the WAF rule group.
-  final pulumi.Input<String?>? metricName;
+  final pulumi.Input<String?>? metricName,
+
   /// Name of the WAF rule group.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetSubscribedRuleGroupArgs].
-  /// [metricName] Name of the WAF rule group.
-  /// [name] Name of the WAF rule group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetSubscribedRuleGroupArgs({
-    this.metricName,
-    this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metricName': ?metricName,
@@ -32,11 +24,14 @@ class GetSubscribedRuleGroupArgs {
     };
   }
 
-  factory GetSubscribedRuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscribedRuleGroupArgs(
-      metricName: (() { final guardedValue = map['metricName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricName: pulumi.decodeOptionalInput(
+        map['metricName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInternetGatewayRule.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_internet_gateway_rule_args_doc}
-class GetInternetGatewayRuleArgs {
+class const GetInternetGatewayRuleArgs({
   /// Name of the Internet Gateway rule.
-  final pulumi.Input<String> internetGatewayRuleName;
+  required final pulumi.Input<String> internetGatewayRuleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInternetGatewayRuleArgs].
-  /// [internetGatewayRuleName] Name of the Internet Gateway rule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetInternetGatewayRuleArgs({
-    required this.internetGatewayRuleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'internetGatewayRuleName': internetGatewayRuleName,
@@ -27,10 +20,16 @@ class GetInternetGatewayRuleArgs {
     };
   }
 
-  factory GetInternetGatewayRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetInternetGatewayRuleArgs(
-      internetGatewayRuleName: pulumi.Input.fromValue(map['internetGatewayRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      internetGatewayRuleName: pulumi.decodeInput(
+        map['internetGatewayRuleName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetControlFolderIntelligenceConfigTrialConfig {
+class const GetControlFolderIntelligenceConfigTrialConfig({
   /// The time at which the trial expires.
-  final pulumi.Input<String> expireTime;
-
-  /// Creates a new [GetControlFolderIntelligenceConfigTrialConfig].
-  /// [expireTime] The time at which the trial expires.
-  const GetControlFolderIntelligenceConfigTrialConfig({
-    required this.expireTime,
-  });
-
+  required final pulumi.Input<String> expireTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expireTime': expireTime,
-    };
+    return <String, dynamic>{'expireTime': expireTime};
   }
 
-  factory GetControlFolderIntelligenceConfigTrialConfig.fromMap(Map<String, dynamic> map) {
-    return GetControlFolderIntelligenceConfigTrialConfig(
-      expireTime: pulumi.Input.fromValue(map['expireTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expireTime: pulumi.decodeInput(map['expireTime'], pulumi.decodeString),
     );
   }
 }

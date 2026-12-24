@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flexible_server_args.dart';
 import 'flexible_server_customer_managed_key.dart';
 import 'flexible_server_high_availability.dart';
@@ -538,14 +539,18 @@ import 'flexible_server_storage.dart';
 class FlexibleServer extends pulumi.CustomResource {
   /// The Administrator login for the MySQL Flexible Server. Required when `createMode` is `Default`. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String> administratorLogin;
+
   /// The Password associated with the `administratorLogin` for the MySQL Flexible Server.
   late final pulumi.Output<String?> administratorPassword;
+
   /// An integer value used to trigger an update for `administratorPasswordWo`. This property should be incremented when updating `administratorPasswordWo`.
   ///
   /// &gt; **Note:** Either `administratorPassword` or `administratorPasswordWo` is required when `createMode` is `Default`.
   late final pulumi.Output<int?> administratorPasswordWoVersion;
+
   /// The backup retention days for the MySQL Flexible Server. Possible values are between `1` and `35` days. Defaults to `7`.
   late final pulumi.Output<int?> backupRetentionDays;
+
   /// The creation mode which can be used to restore or replicate existing servers. Possible values are `Default`, `PointInTimeRestore`, `GeoRestore`, and `Replica`. Changing this forces a new MySQL Flexible Server to be created.
   ///
   /// &gt; **Note:** Creating a `GeoRestore` server requires the source server with `geoRedundantBackupEnabled` enabled.
@@ -554,59 +559,81 @@ class FlexibleServer extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When importing a MySQL Flexible Server, `createMode` is not returned by the api so you will see a diff if `createMode` is specified in your config. To prevent recreation, use the `ignoreChanges` lifecycle meta-argument.
   late final pulumi.Output<String?> createMode;
+
   /// A `customerManagedKey` block as defined below.
   ///
   /// &gt; **Note:** `identity` is required when `customerManagedKey` is specified.
-  late final pulumi.Output<FlexibleServerCustomerManagedKey?> customerManagedKey;
+  late final pulumi.Output<FlexibleServerCustomerManagedKey?>
+  customerManagedKey;
+
   /// The ID of the virtual network subnet to create the MySQL Flexible Server. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String?> delegatedSubnetId;
+
   /// The fully qualified domain name of the MySQL Flexible Server.
   late final pulumi.Output<String> fqdn;
+
   /// Should geo redundant backup enabled? Defaults to `false`. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<bool?> geoRedundantBackupEnabled;
+
   /// A `highAvailability` block as defined below.
   late final pulumi.Output<FlexibleServerHighAvailability?> highAvailability;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<FlexibleServerIdentity?> identity;
+
   /// The Azure Region where the MySQL Flexible Server should exist. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String> location;
+
   /// A `maintenanceWindow` block as defined below.
   late final pulumi.Output<FlexibleServerMaintenanceWindow?> maintenanceWindow;
+
   /// The name which should be used for this MySQL Flexible Server. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String> name;
+
   /// The point in time to restore from `creationSourceServerId` when `createMode` is `PointInTimeRestore`. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String?> pointInTimeRestoreTimeInUtc;
+
   /// The ID of the private DNS zone to create the MySQL Flexible Server. Changing this forces a new MySQL Flexible Server to be created.
   ///
   /// &gt; **Note:** The `privateDnsZoneId` is required when setting a `delegatedSubnetId`. The `azure.privatedns.Zone` should end with suffix `.mysql.database.azure.com`.
   late final pulumi.Output<String?> privateDnsZoneId;
+
   /// Whether approved public traffic is allowed through the firewall to this server. Possible values are `Enabled` and `Disabled`.
   ///
   /// &gt; **Note:** `publicNetworkAccess` is automatically set to `Disabled` if the server is created with VNet Integration (i.e. values are provided for `delegatedSubnetId` and `privateDnsZoneId`").
   late final pulumi.Output<String> publicNetworkAccess;
   late final pulumi.Output<bool> publicNetworkAccessEnabled;
+
   /// The maximum number of replicas that a primary MySQL Flexible Server can have.
   late final pulumi.Output<int> replicaCapacity;
+
   /// The replication role. Possible value is `None`.
   ///
   /// &gt; **Note:** The `replicationRole` cannot be set while creating and only can be updated from `Replica` to `None`.
   late final pulumi.Output<String> replicationRole;
+
   /// The name of the Resource Group where the MySQL Flexible Server should exist. Changing this forces a new MySQL Flexible Server to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU Name for the MySQL Flexible Server.
   ///
   /// &gt; **Note:** `skuName` should start with SKU tier `B (Burstable)`, `GP (General Purpose)`, `MO (Memory Optimized)` like `B_Standard_B1ms`.
   late final pulumi.Output<String> skuName;
+
   /// The resource ID of the source MySQL Flexible Server to be restored. Required when `createMode` is `PointInTimeRestore`, `GeoRestore`, and `Replica`. Changing this forces a new MySQL Flexible Server to be created.
   ///
   /// &gt; **Note:** The replica server is always created in the same resource group and subscription as the source server.
   late final pulumi.Output<String?> sourceServerId;
+
   /// A `storage` block as defined below.
   late final pulumi.Output<FlexibleServerStorage> storage;
+
   /// A mapping of tags which should be assigned to the MySQL Flexible Server.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The version of the MySQL Flexible Server to use. Possible values are `5.7`, `8.0.21` and `8.4`.
   late final pulumi.Output<String> version;
+
   /// Specifies the Availability Zone in which this MySQL Flexible Server should be located. Possible values are `1`, `2` and `3`.
   ///
   /// &gt; **Note:** Azure will automatically assign an Availability Zone if one is not specified. If the MySQL Flexible Server fails-over to the Standby Availability Zone, the `zone` will be updated to reflect the current Primary Availability Zone. You can use Terraform's `ignoreChanges` functionality to ignore changes to the `zone` and `high_availability[0].standby_availability_zone` fields should you wish for Terraform to not migrate the MySQL Flexible Server back to it's primary Availability Zone after a fail-over.
@@ -623,37 +650,80 @@ class FlexibleServer extends pulumi.CustomResource {
     FlexibleServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mysql/flexibleServer:FlexibleServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['administratorPassword'],
-        ) {
+         'azure:mysql/flexibleServer:FlexibleServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['administratorPassword'],
+       ) {
     administratorLogin = registerOutput<String>('administratorLogin');
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
-    administratorPasswordWoVersion = registerOutput<int?>('administratorPasswordWoVersion');
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
+    administratorPasswordWoVersion = registerOutput<int?>(
+      'administratorPasswordWoVersion',
+    );
     backupRetentionDays = registerOutput<int?>('backupRetentionDays');
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerCustomerManagedKey.fromMap,
+      ),
+    );
     delegatedSubnetId = registerOutput<String?>('delegatedSubnetId');
     fqdn = registerOutput<String>('fqdn');
-    geoRedundantBackupEnabled = registerOutput<bool?>('geoRedundantBackupEnabled');
-    highAvailability = registerOutput<FlexibleServerHighAvailability?>('highAvailability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerHighAvailability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FlexibleServerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoRedundantBackupEnabled = registerOutput<bool?>(
+      'geoRedundantBackupEnabled',
+    );
+    highAvailability = registerOutput<FlexibleServerHighAvailability?>(
+      'highAvailability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerHighAvailability.fromMap,
+      ),
+    );
+    identity = registerOutput<FlexibleServerIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>(
+      'maintenanceWindow',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerMaintenanceWindow.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    pointInTimeRestoreTimeInUtc = registerOutput<String?>('pointInTimeRestoreTimeInUtc');
+    pointInTimeRestoreTimeInUtc = registerOutput<String?>(
+      'pointInTimeRestoreTimeInUtc',
+    );
     privateDnsZoneId = registerOutput<String?>('privateDnsZoneId');
     publicNetworkAccess = registerOutput<String>('publicNetworkAccess');
-    publicNetworkAccessEnabled = registerOutput<bool>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool>(
+      'publicNetworkAccessEnabled',
+    );
     replicaCapacity = registerOutput<int>('replicaCapacity');
     replicationRole = registerOutput<String>('replicationRole');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     sourceServerId = registerOutput<String?>('sourceServerId');
-    storage = registerOutput<FlexibleServerStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storage = registerOutput<FlexibleServerStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerStorage.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     zone = registerOutput<String>('zone');
   }
@@ -677,36 +747,79 @@ class FlexibleServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mysql/flexibleServer:FlexibleServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mysql/flexibleServer:FlexibleServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     administratorLogin = registerOutput<String>('administratorLogin');
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
-    administratorPasswordWoVersion = registerOutput<int?>('administratorPasswordWoVersion');
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
+    administratorPasswordWoVersion = registerOutput<int?>(
+      'administratorPasswordWoVersion',
+    );
     backupRetentionDays = registerOutput<int?>('backupRetentionDays');
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerCustomerManagedKey.fromMap,
+      ),
+    );
     delegatedSubnetId = registerOutput<String?>('delegatedSubnetId');
     fqdn = registerOutput<String>('fqdn');
-    geoRedundantBackupEnabled = registerOutput<bool?>('geoRedundantBackupEnabled');
-    highAvailability = registerOutput<FlexibleServerHighAvailability?>('highAvailability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerHighAvailability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FlexibleServerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoRedundantBackupEnabled = registerOutput<bool?>(
+      'geoRedundantBackupEnabled',
+    );
+    highAvailability = registerOutput<FlexibleServerHighAvailability?>(
+      'highAvailability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerHighAvailability.fromMap,
+      ),
+    );
+    identity = registerOutput<FlexibleServerIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>(
+      'maintenanceWindow',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerMaintenanceWindow.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    pointInTimeRestoreTimeInUtc = registerOutput<String?>('pointInTimeRestoreTimeInUtc');
+    pointInTimeRestoreTimeInUtc = registerOutput<String?>(
+      'pointInTimeRestoreTimeInUtc',
+    );
     privateDnsZoneId = registerOutput<String?>('privateDnsZoneId');
     publicNetworkAccess = registerOutput<String>('publicNetworkAccess');
-    publicNetworkAccessEnabled = registerOutput<bool>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool>(
+      'publicNetworkAccessEnabled',
+    );
     replicaCapacity = registerOutput<int>('replicaCapacity');
     replicationRole = registerOutput<String>('replicationRole');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     sourceServerId = registerOutput<String?>('sourceServerId');
-    storage = registerOutput<FlexibleServerStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storage = registerOutput<FlexibleServerStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerStorage.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     zone = registerOutput<String>('zone');
   }
@@ -718,34 +831,77 @@ class FlexibleServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['administratorPassword'],
+        additionalSecretOutputs: const ['administratorPassword'],
         isResourceReference: true,
       ) {
     administratorLogin = registerOutput<String>('administratorLogin');
-    administratorPassword = registerOutput<String?>('administratorPassword', isSecret: true);
-    administratorPasswordWoVersion = registerOutput<int?>('administratorPasswordWoVersion');
+    administratorPassword = registerOutput<String?>(
+      'administratorPassword',
+      isSecret: true,
+    );
+    administratorPasswordWoVersion = registerOutput<int?>(
+      'administratorPasswordWoVersion',
+    );
     backupRetentionDays = registerOutput<int?>('backupRetentionDays');
     createMode = registerOutput<String?>('createMode');
-    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>('customerManagedKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerManagedKey = registerOutput<FlexibleServerCustomerManagedKey?>(
+      'customerManagedKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerCustomerManagedKey.fromMap,
+      ),
+    );
     delegatedSubnetId = registerOutput<String?>('delegatedSubnetId');
     fqdn = registerOutput<String>('fqdn');
-    geoRedundantBackupEnabled = registerOutput<bool?>('geoRedundantBackupEnabled');
-    highAvailability = registerOutput<FlexibleServerHighAvailability?>('highAvailability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerHighAvailability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FlexibleServerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoRedundantBackupEnabled = registerOutput<bool?>(
+      'geoRedundantBackupEnabled',
+    );
+    highAvailability = registerOutput<FlexibleServerHighAvailability?>(
+      'highAvailability',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerHighAvailability.fromMap,
+      ),
+    );
+    identity = registerOutput<FlexibleServerIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    pointInTimeRestoreTimeInUtc = registerOutput<String?>('pointInTimeRestoreTimeInUtc');
+    maintenanceWindow = registerOutput<FlexibleServerMaintenanceWindow?>(
+      'maintenanceWindow',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleServerMaintenanceWindow.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    pointInTimeRestoreTimeInUtc = registerOutput<String?>(
+      'pointInTimeRestoreTimeInUtc',
+    );
     privateDnsZoneId = registerOutput<String?>('privateDnsZoneId');
     publicNetworkAccess = registerOutput<String>('publicNetworkAccess');
-    publicNetworkAccessEnabled = registerOutput<bool>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool>(
+      'publicNetworkAccessEnabled',
+    );
     replicaCapacity = registerOutput<int>('replicaCapacity');
     replicationRole = registerOutput<String>('replicationRole');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     sourceServerId = registerOutput<String?>('sourceServerId');
-    storage = registerOutput<FlexibleServerStorage>('storage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleServerStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storage = registerOutput<FlexibleServerStorage>(
+      'storage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleServerStorage.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     zone = registerOutput<String>('zone');
   }

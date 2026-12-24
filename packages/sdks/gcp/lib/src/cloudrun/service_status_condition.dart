@@ -2,32 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceStatusCondition {
+class const ServiceStatusCondition({
   /// (Output)
   /// Human readable message indicating details about the current status.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// (Output)
   /// One-word CamelCase reason for the condition's current status.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// (Output)
   /// Status of the condition, one of True, False, Unknown.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// (Output)
   /// Type of domain mapping condition.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ServiceStatusCondition].
-  /// [message] (Output)
-  /// [reason] (Output)
-  /// [status] (Output)
-  /// [type] (Output)
-  const ServiceStatusCondition({
-    this.message,
-    this.reason,
-    this.status,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'message': ?message,
@@ -37,12 +28,12 @@ class ServiceStatusCondition {
     };
   }
 
-  factory ServiceStatusCondition.fromMap(Map<String, dynamic> map) {
-    return ServiceStatusCondition(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

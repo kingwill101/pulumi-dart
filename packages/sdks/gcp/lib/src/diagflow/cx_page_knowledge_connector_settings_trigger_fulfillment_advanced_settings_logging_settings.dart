@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings {
+class const CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings({
   /// Enables consent-based end-user input redaction, if true, a pre-defined session parameter **$session.params.conversation-redaction** will be used to determine if the utterance should be redacted.
-  final pulumi.Input<bool?>? enableConsentBasedRedaction;
+  final pulumi.Input<bool?>? enableConsentBasedRedaction,
+
   /// Enables DF Interaction logging.
-  final pulumi.Input<bool?>? enableInteractionLogging;
+  final pulumi.Input<bool?>? enableInteractionLogging,
+
   /// Enables Google Cloud Logging.
-  final pulumi.Input<bool?>? enableStackdriverLogging;
-
-  /// Creates a new [CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings].
-  /// [enableConsentBasedRedaction] Enables consent-based end-user input redaction, if true, a pre-defined session parameter **$session.params.conversation-redaction** will be used to determine if the utterance should be redacted.
-  /// [enableInteractionLogging] Enables DF Interaction logging.
-  /// [enableStackdriverLogging] Enables Google Cloud Logging.
-  const CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings({
-    this.enableConsentBasedRedaction,
-    this.enableInteractionLogging,
-    this.enableStackdriverLogging,
-  });
-
+  final pulumi.Input<bool?>? enableStackdriverLogging,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableConsentBasedRedaction': ?enableConsentBasedRedaction,
@@ -28,11 +20,20 @@ class CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingS
     };
   }
 
-  factory CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings.fromMap(Map<String, dynamic> map) {
-    return CxPageKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsLoggingSettings(
-      enableConsentBasedRedaction: (() { final guardedValue = map['enableConsentBasedRedaction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableInteractionLogging: (() { final guardedValue = map['enableInteractionLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableStackdriverLogging: (() { final guardedValue = map['enableStackdriverLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableConsentBasedRedaction: pulumi.decodeOptionalInput(
+        map['enableConsentBasedRedaction'],
+        pulumi.decodeBool,
+      ),
+      enableInteractionLogging: pulumi.decodeOptionalInput(
+        map['enableInteractionLogging'],
+        pulumi.decodeBool,
+      ),
+      enableStackdriverLogging: pulumi.decodeOptionalInput(
+        map['enableStackdriverLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

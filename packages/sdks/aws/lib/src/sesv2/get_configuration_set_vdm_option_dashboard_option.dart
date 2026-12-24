@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationSetVdmOptionDashboardOption {
+class const GetConfigurationSetVdmOptionDashboardOption({
   /// Status of your VDM engagement metrics collection.
-  final pulumi.Input<String> engagementMetrics;
-
-  /// Creates a new [GetConfigurationSetVdmOptionDashboardOption].
-  /// [engagementMetrics] Status of your VDM engagement metrics collection.
-  const GetConfigurationSetVdmOptionDashboardOption({
-    required this.engagementMetrics,
-  });
-
+  required final pulumi.Input<String> engagementMetrics,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'engagementMetrics': engagementMetrics,
-    };
+    return <String, dynamic>{'engagementMetrics': engagementMetrics};
   }
 
-  factory GetConfigurationSetVdmOptionDashboardOption.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationSetVdmOptionDashboardOption(
-      engagementMetrics: pulumi.Input.fromValue(map['engagementMetrics'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      engagementMetrics: pulumi.decodeInput(
+        map['engagementMetrics'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationReference.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_configuration_reference_args_doc}
-class GetConfigurationReferenceArgs {
+class const GetConfigurationReferenceArgs({
   /// The name of the ConfigurationReference
-  final pulumi.Input<String> configurationReferenceName;
+  required final pulumi.Input<String> configurationReferenceName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetConfigurationReferenceArgs].
-  /// [configurationReferenceName] The name of the ConfigurationReference
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetConfigurationReferenceArgs({
-    required this.configurationReferenceName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationReferenceName': configurationReferenceName,
@@ -27,10 +20,13 @@ class GetConfigurationReferenceArgs {
     };
   }
 
-  factory GetConfigurationReferenceArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationReferenceArgs(
-      configurationReferenceName: pulumi.Input.fromValue(map['configurationReferenceName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationReferenceName: pulumi.decodeInput(
+        map['configurationReferenceName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

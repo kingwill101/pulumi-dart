@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property fileFormat
-enum FileFormat implements pulumi.PulumiEnum<String> {
+enum FileFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   parquet("parquet"),
   plainText("plain-text");
 
-  const FileFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FileFormat fromValue(String value) {
-    for (final item in FileFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FileFormat value: $value');
-  }
+  static FileFormat fromValue(String value) => switch (value) {
+    "parquet" => .parquet,
+    "plain-text" => .plainText,
+    _ => throw ArgumentError('Unknown FileFormat value: $value'),
+  };
 }

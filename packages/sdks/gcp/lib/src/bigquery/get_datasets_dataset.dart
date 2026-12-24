@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatasetsDataset {
+class const GetDatasetsDataset({
   /// The id of the dataset.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// The friendly name of the dataset.
-  final pulumi.Input<String> friendlyName;
+  required final pulumi.Input<String> friendlyName,
+
   /// User-provided dataset labels, in key/value pairs.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// The geographic location of the dataset.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetDatasetsDataset].
-  /// [datasetId] The id of the dataset.
-  /// [friendlyName] The friendly name of the dataset.
-  /// [labels] User-provided dataset labels, in key/value pairs.
-  /// [location] The geographic location of the dataset.
-  const GetDatasetsDataset({
-    required this.datasetId,
-    required this.friendlyName,
-    required this.labels,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +24,18 @@ class GetDatasetsDataset {
     };
   }
 
-  factory GetDatasetsDataset.fromMap(Map<String, dynamic> map) {
-    return GetDatasetsDataset(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      friendlyName: pulumi.Input.fromValue(map['friendlyName'] as String),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      friendlyName: pulumi.decodeInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

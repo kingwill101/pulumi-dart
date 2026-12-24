@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a Diagnostic resource.
-class DiagnosticPropertiesResponse {
+class const DiagnosticPropertiesResponse({
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [DiagnosticPropertiesResponse].
-  /// [provisioningState] The status of the last operation.
-  const DiagnosticPropertiesResponse({
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'provisioningState': provisioningState,
-    };
+    return <String, dynamic>{'provisioningState': provisioningState};
   }
 
-  factory DiagnosticPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DiagnosticPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

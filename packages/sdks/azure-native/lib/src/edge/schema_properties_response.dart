@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schema Properties
-class SchemaPropertiesResponse {
+class const SchemaPropertiesResponse({
   /// Current Version of schema
-  final pulumi.Input<String> currentVersion;
+  required final pulumi.Input<String> currentVersion,
+
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [SchemaPropertiesResponse].
-  /// [currentVersion] Current Version of schema
-  /// [provisioningState] Provisioning state of resource
-  const SchemaPropertiesResponse({
-    required this.currentVersion,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentVersion': currentVersion,
@@ -24,10 +17,16 @@ class SchemaPropertiesResponse {
     };
   }
 
-  factory SchemaPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SchemaPropertiesResponse(
-      currentVersion: pulumi.Input.fromValue(map['currentVersion'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentVersion: pulumi.decodeInput(
+        map['currentVersion'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

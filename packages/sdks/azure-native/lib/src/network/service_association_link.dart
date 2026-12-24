@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServiceAssociationLink resource.
-class ServiceAssociationLink {
+class const ServiceAssociationLink({
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Link to the external resource.
-  final pulumi.Input<String?>? link;
+  final pulumi.Input<String?>? link,
+
   /// Resource type of the linked resource.
-  final pulumi.Input<String?>? linkedResourceType;
+  final pulumi.Input<String?>? linkedResourceType,
+
   /// Name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ServiceAssociationLink].
-  /// [id] Resource ID.
-  /// [link] Link to the external resource.
-  /// [linkedResourceType] Resource type of the linked resource.
-  /// [name] Name of the resource that is unique within a resource group. This name can be used to access the resource.
-  const ServiceAssociationLink({
-    this.id,
-    this.link,
-    this.linkedResourceType,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -34,12 +25,15 @@ class ServiceAssociationLink {
     };
   }
 
-  factory ServiceAssociationLink.fromMap(Map<String, dynamic> map) {
-    return ServiceAssociationLink(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      link: (() { final guardedValue = map['link']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkedResourceType: (() { final guardedValue = map['linkedResourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      link: pulumi.decodeOptionalInput(map['link'], pulumi.decodeString),
+      linkedResourceType: pulumi.decodeOptionalInput(
+        map['linkedResourceType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

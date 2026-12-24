@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow {
+class const DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow({
   /// Name of the lookback window column.
-  final pulumi.Input<String> columnName;
+  required final pulumi.Input<String> columnName,
+
   /// Lookback window column size.
-  final pulumi.Input<int> size;
+  required final pulumi.Input<int> size,
+
   /// Size unit that is used for the lookback window column. Valid values for this structure are `HOUR`, `DAY`, and `WEEK`.
-  final pulumi.Input<String> sizeUnit;
-
-  /// Creates a new [DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow].
-  /// [columnName] Name of the lookback window column.
-  /// [size] Lookback window column size.
-  /// [sizeUnit] Size unit that is used for the lookback window column. Valid values for this structure are `HOUR`, `DAY`, and `WEEK`.
-  const DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow({
-    required this.columnName,
-    required this.size,
-    required this.sizeUnit,
-  });
-
+  required final pulumi.Input<String> sizeUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnName': columnName,
@@ -28,11 +20,11 @@ class DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWind
     };
   }
 
-  factory DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow.fromMap(Map<String, dynamic> map) {
-    return DataSetRefreshPropertiesRefreshConfigurationIncrementalRefreshLookbackWindow(
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      size: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['size'])),
-      sizeUnit: pulumi.Input.fromValue(map['sizeUnit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeInt),
+      sizeUnit: pulumi.decodeInput(map['sizeUnit'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTaskRun.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_task_run_args_doc}
-class GetTaskRunArgs {
+class const GetTaskRunArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the task run.
-  final pulumi.Input<String> taskRunName;
-
-  /// Creates a new [GetTaskRunArgs].
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  /// [taskRunName] The name of the task run.
-  const GetTaskRunArgs({
-    required this.registryName,
-    required this.resourceGroupName,
-    required this.taskRunName,
-  });
-
+  required final pulumi.Input<String> taskRunName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': registryName,
@@ -32,11 +24,17 @@ class GetTaskRunArgs {
     };
   }
 
-  factory GetTaskRunArgs.fromMap(Map<String, dynamic> map) {
-    return GetTaskRunArgs(
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      taskRunName: pulumi.Input.fromValue(map['taskRunName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      taskRunName: pulumi.decodeInput(map['taskRunName'], pulumi.decodeString),
     );
   }
 }

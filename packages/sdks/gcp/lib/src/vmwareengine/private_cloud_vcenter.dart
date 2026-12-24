@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateCloudVcenter {
+class const PrivateCloudVcenter({
   /// Fully qualified domain name of the appliance.
-  final pulumi.Input<String?>? fqdn;
+  final pulumi.Input<String?>? fqdn,
+
   /// Internal IP address of the appliance.
-  final pulumi.Input<String?>? internalIp;
+  final pulumi.Input<String?>? internalIp,
+
   /// State of the appliance.
   /// Possible values are: `ACTIVE`, `CREATING`.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Version of the appliance.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [PrivateCloudVcenter].
-  /// [fqdn] Fully qualified domain name of the appliance.
-  /// [internalIp] Internal IP address of the appliance.
-  /// [state] State of the appliance.
-  /// [version] Version of the appliance.
-  const PrivateCloudVcenter({
-    this.fqdn,
-    this.internalIp,
-    this.state,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdn': ?fqdn,
@@ -34,12 +25,15 @@ class PrivateCloudVcenter {
     };
   }
 
-  factory PrivateCloudVcenter.fromMap(Map<String, dynamic> map) {
-    return PrivateCloudVcenter(
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      internalIp: (() { final guardedValue = map['internalIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeOptionalInput(map['fqdn'], pulumi.decodeString),
+      internalIp: pulumi.decodeOptionalInput(
+        map['internalIp'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

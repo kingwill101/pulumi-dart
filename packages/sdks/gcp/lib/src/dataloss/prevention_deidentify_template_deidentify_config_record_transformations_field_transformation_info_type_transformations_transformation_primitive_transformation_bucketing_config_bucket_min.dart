@@ -1,67 +1,93 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_deidentify_template_deidentify_config_record_transformations_field_transformation_info_type_transformations_transformation_primitive_transformation_bucketing_config_bucket_min_date_value.dart';
 import 'prevention_deidentify_template_deidentify_config_record_transformations_field_transformation_info_type_transformations_transformation_primitive_transformation_bucketing_config_bucket_min_time_value.dart';
 
-class PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin {
+class const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin({
   /// Represents a whole or partial calendar date.
   /// Structure is documented below.
-  final pulumi.Input<PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue?>? dateValue;
+  final pulumi.Input<
+    PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue?
+  >?
+  dateValue,
+
   /// Represents a day of the week.
   /// Possible values are: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
-  final pulumi.Input<String?>? dayOfWeekValue;
+  final pulumi.Input<String?>? dayOfWeekValue,
+
   /// A float value.
-  final pulumi.Input<double?>? floatValue;
+  final pulumi.Input<double?>? floatValue,
+
   /// An integer value (int64 format)
-  final pulumi.Input<String?>? integerValue;
+  final pulumi.Input<String?>? integerValue,
+
   /// A string value.
-  final pulumi.Input<String?>? stringValue;
+  final pulumi.Input<String?>? stringValue,
+
   /// Represents a time of day.
   /// Structure is documented below.
-  final pulumi.Input<PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue?>? timeValue;
+  final pulumi.Input<
+    PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue?
+  >?
+  timeValue,
+
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  final pulumi.Input<String?>? timestampValue;
-
-  /// Creates a new [PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin].
-  /// [dateValue] Represents a whole or partial calendar date.
-  /// [dayOfWeekValue] Represents a day of the week.
-  /// [floatValue] A float value.
-  /// [integerValue] An integer value (int64 format)
-  /// [stringValue] A string value.
-  /// [timeValue] Represents a time of day.
-  /// [timestampValue] A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin({
-    this.dateValue,
-    this.dayOfWeekValue,
-    this.floatValue,
-    this.integerValue,
-    this.stringValue,
-    this.timeValue,
-    this.timestampValue,
-  });
-
+  final pulumi.Input<String?>? timestampValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dateValue': ?pulumi.Input.mapOptionalInputValue<PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue, Map<String, dynamic>>(dateValue, (value) => value.toMap()),
+      'dateValue':
+          ?pulumi.Input.mapOptionalInputValue<
+            PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue,
+            Map<String, dynamic>
+          >(dateValue, (value) => value.toMap()),
       'dayOfWeekValue': ?dayOfWeekValue,
       'floatValue': ?floatValue,
       'integerValue': ?integerValue,
       'stringValue': ?stringValue,
-      'timeValue': ?pulumi.Input.mapOptionalInputValue<PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue, Map<String, dynamic>>(timeValue, (value) => value.toMap()),
+      'timeValue':
+          ?pulumi.Input.mapOptionalInputValue<
+            PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue,
+            Map<String, dynamic>
+          >(timeValue, (value) => value.toMap()),
       'timestampValue': ?timestampValue,
     };
   }
 
-  factory PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin.fromMap(Map<String, dynamic> map) {
-    return PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMin(
-      dateValue: (() { final guardedValue = map['dateValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      dayOfWeekValue: (() { final guardedValue = map['dayOfWeekValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      floatValue: (() { final guardedValue = map['floatValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      integerValue: (() { final guardedValue = map['integerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stringValue: (() { final guardedValue = map['stringValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeValue: (() { final guardedValue = map['timeValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      timestampValue: (() { final guardedValue = map['timestampValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dateValue: pulumi.decodeOptionalObjectInput(
+        map['dateValue'],
+        PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinDateValue
+            .fromMap,
+      ),
+      dayOfWeekValue: pulumi.decodeOptionalInput(
+        map['dayOfWeekValue'],
+        pulumi.decodeString,
+      ),
+      floatValue: pulumi.decodeOptionalInput(
+        map['floatValue'],
+        pulumi.decodeNumber,
+      ),
+      integerValue: pulumi.decodeOptionalInput(
+        map['integerValue'],
+        pulumi.decodeString,
+      ),
+      stringValue: pulumi.decodeOptionalInput(
+        map['stringValue'],
+        pulumi.decodeString,
+      ),
+      timeValue: pulumi.decodeOptionalObjectInput(
+        map['timeValue'],
+        PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationBucketingConfigBucketMinTimeValue
+            .fromMap,
+      ),
+      timestampValue: pulumi.decodeOptionalInput(
+        map['timestampValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

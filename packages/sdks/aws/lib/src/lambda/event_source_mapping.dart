@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_source_mapping_amazon_managed_kafka_event_source_config.dart';
 import 'event_source_mapping_args.dart';
 import 'event_source_mapping_destination_config.dart';
@@ -1783,79 +1784,124 @@ import 'event_source_mapping_state.dart';
 /// ```
 class EventSourceMapping extends pulumi.CustomResource {
   /// Additional configuration block for Amazon Managed Kafka sources. Incompatible with `selfManagedEventSource` and `selfManagedKafkaEventSourceConfig`. See below.
-  late final pulumi.Output<EventSourceMappingAmazonManagedKafkaEventSourceConfig> amazonManagedKafkaEventSourceConfig;
+  late final pulumi.Output<
+    EventSourceMappingAmazonManagedKafkaEventSourceConfig
+  >
+  amazonManagedKafkaEventSourceConfig;
+
   /// Event source mapping ARN.
   late final pulumi.Output<String> arn;
+
   /// Largest number of records that Lambda will retrieve from your event source at the time of invocation. Defaults to `100` for DynamoDB, Kinesis, MQ and MSK, `10` for SQS.
   late final pulumi.Output<int?> batchSize;
+
   /// Whether to split the batch in two and retry if the function returns an error. Only available for stream sources (DynamoDB and Kinesis). Defaults to `false`.
   late final pulumi.Output<bool?> bisectBatchOnFunctionError;
+
   /// Amazon SQS queue, Amazon SNS topic or Amazon S3 bucket (only available for Kafka sources) destination for failed records. Only available for stream sources (DynamoDB and Kinesis) and Kafka sources (Amazon MSK and Self-managed Apache Kafka). See below.
-  late final pulumi.Output<EventSourceMappingDestinationConfig?> destinationConfig;
+  late final pulumi.Output<EventSourceMappingDestinationConfig?>
+  destinationConfig;
+
   /// Configuration settings for a DocumentDB event source. See below.
-  late final pulumi.Output<EventSourceMappingDocumentDbEventSourceConfig?> documentDbEventSourceConfig;
+  late final pulumi.Output<EventSourceMappingDocumentDbEventSourceConfig?>
+  documentDbEventSourceConfig;
+
   /// Whether the mapping is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Event source ARN - required for Kinesis stream, DynamoDB stream, SQS queue, MQ broker, MSK cluster or DocumentDB change stream. Incompatible with Self Managed Kafka source.
   late final pulumi.Output<String?> eventSourceArn;
+
   /// Criteria to use for [event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html) Kinesis stream, DynamoDB stream, SQS queue event sources. See below.
   late final pulumi.Output<EventSourceMappingFilterCriteria?> filterCriteria;
+
   /// ARN of the Lambda function the event source mapping is sending events to. (Note: this is a computed value that differs from `functionName` above.)
   late final pulumi.Output<String> functionArn;
+
   /// Name or ARN of the Lambda function that will be subscribing to events.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> functionName;
+
   /// List of current response type enums applied to the event source mapping for [AWS Lambda checkpointing](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-batchfailurereporting). Only available for SQS and stream sources (DynamoDB and Kinesis). Valid values: `ReportBatchItemFailures`.
   late final pulumi.Output<List<String>?> functionResponseTypes;
+
   /// ARN of the KMS customer managed key that Lambda uses to encrypt your function's filter criteria.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Date this resource was last modified.
   late final pulumi.Output<String> lastModified;
+
   /// Result of the last AWS Lambda invocation of your Lambda function.
   late final pulumi.Output<String> lastProcessingResult;
+
   /// Maximum amount of time to gather records before invoking the function, in seconds (between 0 and 300). Records will continue to buffer until either `maximumBatchingWindowInSeconds` expires or `batchSize` has been met. For streaming event sources, defaults to as soon as records are available in the stream. Only available for stream sources (DynamoDB and Kinesis) and SQS standard queues.
   late final pulumi.Output<int?> maximumBatchingWindowInSeconds;
+
   /// Maximum age of a record that Lambda sends to a function for processing. Only available for stream sources (DynamoDB and Kinesis). Must be either -1 (forever, and the default value) or between 60 and 604800 (inclusive).
   late final pulumi.Output<int> maximumRecordAgeInSeconds;
+
   /// Maximum number of times to retry when the function returns an error. Only available for stream sources (DynamoDB and Kinesis). Minimum and default of -1 (forever), maximum of 10000.
   late final pulumi.Output<int> maximumRetryAttempts;
+
   /// CloudWatch metrics configuration of the event source. Only available for stream sources (DynamoDB and Kinesis) and SQS queues. See below.
   late final pulumi.Output<EventSourceMappingMetricsConfig?> metricsConfig;
+
   /// Number of batches to process from each shard concurrently. Only available for stream sources (DynamoDB and Kinesis). Minimum and default of 1, maximum of 10.
   late final pulumi.Output<int> parallelizationFactor;
+
   /// Event poller configuration for the event source. Only valid for Amazon MSK or self-managed Apache Kafka sources. See below.
-  late final pulumi.Output<EventSourceMappingProvisionedPollerConfig?> provisionedPollerConfig;
+  late final pulumi.Output<EventSourceMappingProvisionedPollerConfig?>
+  provisionedPollerConfig;
+
   /// Name of the Amazon MQ broker destination queue to consume. Only available for MQ sources. The list must contain exactly one queue name.
   late final pulumi.Output<String?> queues;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Scaling configuration of the event source. Only available for SQS queues. See below.
   late final pulumi.Output<EventSourceMappingScalingConfig?> scalingConfig;
+
   /// For Self Managed Kafka sources, the location of the self managed cluster. If set, configuration must also include `sourceAccessConfiguration`. See below.
-  late final pulumi.Output<EventSourceMappingSelfManagedEventSource?> selfManagedEventSource;
+  late final pulumi.Output<EventSourceMappingSelfManagedEventSource?>
+  selfManagedEventSource;
+
   /// Additional configuration block for Self Managed Kafka sources. Incompatible with `eventSourceArn` and `amazonManagedKafkaEventSourceConfig`. See below.
-  late final pulumi.Output<EventSourceMappingSelfManagedKafkaEventSourceConfig> selfManagedKafkaEventSourceConfig;
+  late final pulumi.Output<EventSourceMappingSelfManagedKafkaEventSourceConfig>
+  selfManagedKafkaEventSourceConfig;
+
   /// For Self Managed Kafka sources, the access configuration for the source. If set, configuration must also include `selfManagedEventSource`. See below.
-  late final pulumi.Output<List<EventSourceMappingSourceAccessConfiguration>?> sourceAccessConfigurations;
+  late final pulumi.Output<List<EventSourceMappingSourceAccessConfiguration>?>
+  sourceAccessConfigurations;
+
   /// Position in the stream where AWS Lambda should start reading. Must be one of `AT_TIMESTAMP` (Kinesis only), `LATEST` or `TRIM_HORIZON` if getting events from Kinesis, DynamoDB, MSK or Self Managed Apache Kafka. Must not be provided if getting events from SQS. More information about these positions can be found in the [AWS DynamoDB Streams API Reference](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetShardIterator.html) and [AWS Kinesis API Reference](https://docs.aws.amazon.com/kinesis/latest/APIReference/API_GetShardIterator.html#Kinesis-GetShardIterator-request-ShardIteratorType).
   late final pulumi.Output<String?> startingPosition;
+
   /// Timestamp in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) of the data record which to start reading when using `startingPosition` set to `AT_TIMESTAMP`. If a record with this exact timestamp does not exist, the next later record is chosen. If the timestamp is older than the current trim horizon, the oldest available record is chosen.
   late final pulumi.Output<String?> startingPositionTimestamp;
+
   /// State of the event source mapping.
   late final pulumi.Output<String> state;
+
   /// Reason the event source mapping is in its current state.
   late final pulumi.Output<String> stateTransitionReason;
+
   /// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Name of the Kafka topics. Only available for MSK sources. A single topic name must be specified.
   late final pulumi.Output<List<String>?> topics;
+
   /// Duration in seconds of a processing window for [AWS Lambda streaming analytics](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-windows). The range is between 1 second up to 900 seconds. Only available for stream sources (DynamoDB and Kinesis).
   late final pulumi.Output<int?> tumblingWindowInSeconds;
+
   /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
   late final pulumi.Output<bool?> useResourceTimeoutForPropagation;
+
   /// UUID of the created event source mapping.
   late final pulumi.Output<String> uuid;
 
@@ -1868,47 +1914,150 @@ class EventSourceMapping extends pulumi.CustomResource {
     EventSourceMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/eventSourceMapping:EventSourceMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    amazonManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>('amazonManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:lambda/eventSourceMapping:EventSourceMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    amazonManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>(
+          'amazonManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
     batchSize = registerOutput<int?>('batchSize');
-    bisectBatchOnFunctionError = registerOutput<bool?>('bisectBatchOnFunctionError');
-    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    documentDbEventSourceConfig = registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>('documentDbEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDocumentDbEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bisectBatchOnFunctionError = registerOutput<bool?>(
+      'bisectBatchOnFunctionError',
+    );
+    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>(
+      'destinationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingDestinationConfig.fromMap,
+      ),
+    );
+    documentDbEventSourceConfig =
+        registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>(
+          'documentDbEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingDocumentDbEventSourceConfig.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     eventSourceArn = registerOutput<String?>('eventSourceArn');
-    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>('filterCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingFilterCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>(
+      'filterCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingFilterCriteria.fromMap,
+      ),
+    );
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionResponseTypes = registerOutput<List<String>?>('functionResponseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionResponseTypes = registerOutput<List<String>?>(
+      'functionResponseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
     lastProcessingResult = registerOutput<String>('lastProcessingResult');
-    maximumBatchingWindowInSeconds = registerOutput<int?>('maximumBatchingWindowInSeconds');
-    maximumRecordAgeInSeconds = registerOutput<int>('maximumRecordAgeInSeconds');
+    maximumBatchingWindowInSeconds = registerOutput<int?>(
+      'maximumBatchingWindowInSeconds',
+    );
+    maximumRecordAgeInSeconds = registerOutput<int>(
+      'maximumRecordAgeInSeconds',
+    );
     maximumRetryAttempts = registerOutput<int>('maximumRetryAttempts');
-    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>('metricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>(
+      'metricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingMetricsConfig.fromMap,
+      ),
+    );
     parallelizationFactor = registerOutput<int>('parallelizationFactor');
-    provisionedPollerConfig = registerOutput<EventSourceMappingProvisionedPollerConfig?>('provisionedPollerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingProvisionedPollerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisionedPollerConfig =
+        registerOutput<EventSourceMappingProvisionedPollerConfig?>(
+          'provisionedPollerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingProvisionedPollerConfig.fromMap,
+          ),
+        );
     queues = registerOutput<String?>('queues');
     region = registerOutput<String>('region');
-    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedEventSource = registerOutput<EventSourceMappingSelfManagedEventSource?>('selfManagedEventSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedEventSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>('selfManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceAccessConfigurations = registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>('sourceAccessConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourceMappingSourceAccessConfiguration>(guardedValue, (value) => EventSourceMappingSourceAccessConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingScalingConfig.fromMap,
+      ),
+    );
+    selfManagedEventSource =
+        registerOutput<EventSourceMappingSelfManagedEventSource?>(
+          'selfManagedEventSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedEventSource.fromMap,
+          ),
+        );
+    selfManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>(
+          'selfManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
+    sourceAccessConfigurations =
+        registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>(
+          'sourceAccessConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventSourceMappingSourceAccessConfiguration.fromMap,
+            ),
+          ),
+        );
     startingPosition = registerOutput<String?>('startingPosition');
-    startingPositionTimestamp = registerOutput<String?>('startingPositionTimestamp');
+    startingPositionTimestamp = registerOutput<String?>(
+      'startingPositionTimestamp',
+    );
     state = registerOutput<String>('state');
     stateTransitionReason = registerOutput<String>('stateTransitionReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<String>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<String>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tumblingWindowInSeconds = registerOutput<int?>('tumblingWindowInSeconds');
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     uuid = registerOutput<String>('uuid');
   }
 
@@ -1931,47 +2080,150 @@ class EventSourceMapping extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/eventSourceMapping:EventSourceMapping',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    amazonManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>('amazonManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:lambda/eventSourceMapping:EventSourceMapping',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    amazonManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>(
+          'amazonManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
     batchSize = registerOutput<int?>('batchSize');
-    bisectBatchOnFunctionError = registerOutput<bool?>('bisectBatchOnFunctionError');
-    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    documentDbEventSourceConfig = registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>('documentDbEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDocumentDbEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bisectBatchOnFunctionError = registerOutput<bool?>(
+      'bisectBatchOnFunctionError',
+    );
+    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>(
+      'destinationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingDestinationConfig.fromMap,
+      ),
+    );
+    documentDbEventSourceConfig =
+        registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>(
+          'documentDbEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingDocumentDbEventSourceConfig.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     eventSourceArn = registerOutput<String?>('eventSourceArn');
-    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>('filterCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingFilterCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>(
+      'filterCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingFilterCriteria.fromMap,
+      ),
+    );
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionResponseTypes = registerOutput<List<String>?>('functionResponseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionResponseTypes = registerOutput<List<String>?>(
+      'functionResponseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
     lastProcessingResult = registerOutput<String>('lastProcessingResult');
-    maximumBatchingWindowInSeconds = registerOutput<int?>('maximumBatchingWindowInSeconds');
-    maximumRecordAgeInSeconds = registerOutput<int>('maximumRecordAgeInSeconds');
+    maximumBatchingWindowInSeconds = registerOutput<int?>(
+      'maximumBatchingWindowInSeconds',
+    );
+    maximumRecordAgeInSeconds = registerOutput<int>(
+      'maximumRecordAgeInSeconds',
+    );
     maximumRetryAttempts = registerOutput<int>('maximumRetryAttempts');
-    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>('metricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>(
+      'metricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingMetricsConfig.fromMap,
+      ),
+    );
     parallelizationFactor = registerOutput<int>('parallelizationFactor');
-    provisionedPollerConfig = registerOutput<EventSourceMappingProvisionedPollerConfig?>('provisionedPollerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingProvisionedPollerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisionedPollerConfig =
+        registerOutput<EventSourceMappingProvisionedPollerConfig?>(
+          'provisionedPollerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingProvisionedPollerConfig.fromMap,
+          ),
+        );
     queues = registerOutput<String?>('queues');
     region = registerOutput<String>('region');
-    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedEventSource = registerOutput<EventSourceMappingSelfManagedEventSource?>('selfManagedEventSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedEventSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>('selfManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceAccessConfigurations = registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>('sourceAccessConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourceMappingSourceAccessConfiguration>(guardedValue, (value) => EventSourceMappingSourceAccessConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingScalingConfig.fromMap,
+      ),
+    );
+    selfManagedEventSource =
+        registerOutput<EventSourceMappingSelfManagedEventSource?>(
+          'selfManagedEventSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedEventSource.fromMap,
+          ),
+        );
+    selfManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>(
+          'selfManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
+    sourceAccessConfigurations =
+        registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>(
+          'sourceAccessConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventSourceMappingSourceAccessConfiguration.fromMap,
+            ),
+          ),
+        );
     startingPosition = registerOutput<String?>('startingPosition');
-    startingPositionTimestamp = registerOutput<String?>('startingPositionTimestamp');
+    startingPositionTimestamp = registerOutput<String?>(
+      'startingPositionTimestamp',
+    );
     this.state = registerOutput<String>('state');
     stateTransitionReason = registerOutput<String>('stateTransitionReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<String>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<String>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tumblingWindowInSeconds = registerOutput<int?>('tumblingWindowInSeconds');
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     uuid = registerOutput<String>('uuid');
   }
 
@@ -1984,42 +2236,145 @@ class EventSourceMapping extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    amazonManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>('amazonManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    amazonManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingAmazonManagedKafkaEventSourceConfig>(
+          'amazonManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingAmazonManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
     batchSize = registerOutput<int?>('batchSize');
-    bisectBatchOnFunctionError = registerOutput<bool?>('bisectBatchOnFunctionError');
-    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    documentDbEventSourceConfig = registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>('documentDbEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingDocumentDbEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bisectBatchOnFunctionError = registerOutput<bool?>(
+      'bisectBatchOnFunctionError',
+    );
+    destinationConfig = registerOutput<EventSourceMappingDestinationConfig?>(
+      'destinationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingDestinationConfig.fromMap,
+      ),
+    );
+    documentDbEventSourceConfig =
+        registerOutput<EventSourceMappingDocumentDbEventSourceConfig?>(
+          'documentDbEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingDocumentDbEventSourceConfig.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     eventSourceArn = registerOutput<String?>('eventSourceArn');
-    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>('filterCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingFilterCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filterCriteria = registerOutput<EventSourceMappingFilterCriteria?>(
+      'filterCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingFilterCriteria.fromMap,
+      ),
+    );
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionResponseTypes = registerOutput<List<String>?>('functionResponseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionResponseTypes = registerOutput<List<String>?>(
+      'functionResponseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
     lastProcessingResult = registerOutput<String>('lastProcessingResult');
-    maximumBatchingWindowInSeconds = registerOutput<int?>('maximumBatchingWindowInSeconds');
-    maximumRecordAgeInSeconds = registerOutput<int>('maximumRecordAgeInSeconds');
+    maximumBatchingWindowInSeconds = registerOutput<int?>(
+      'maximumBatchingWindowInSeconds',
+    );
+    maximumRecordAgeInSeconds = registerOutput<int>(
+      'maximumRecordAgeInSeconds',
+    );
     maximumRetryAttempts = registerOutput<int>('maximumRetryAttempts');
-    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>('metricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricsConfig = registerOutput<EventSourceMappingMetricsConfig?>(
+      'metricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingMetricsConfig.fromMap,
+      ),
+    );
     parallelizationFactor = registerOutput<int>('parallelizationFactor');
-    provisionedPollerConfig = registerOutput<EventSourceMappingProvisionedPollerConfig?>('provisionedPollerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingProvisionedPollerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisionedPollerConfig =
+        registerOutput<EventSourceMappingProvisionedPollerConfig?>(
+          'provisionedPollerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingProvisionedPollerConfig.fromMap,
+          ),
+        );
     queues = registerOutput<String?>('queues');
     region = registerOutput<String>('region');
-    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedEventSource = registerOutput<EventSourceMappingSelfManagedEventSource?>('selfManagedEventSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedEventSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selfManagedKafkaEventSourceConfig = registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>('selfManagedKafkaEventSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceAccessConfigurations = registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>('sourceAccessConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourceMappingSourceAccessConfiguration>(guardedValue, (value) => EventSourceMappingSourceAccessConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingConfig = registerOutput<EventSourceMappingScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSourceMappingScalingConfig.fromMap,
+      ),
+    );
+    selfManagedEventSource =
+        registerOutput<EventSourceMappingSelfManagedEventSource?>(
+          'selfManagedEventSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedEventSource.fromMap,
+          ),
+        );
+    selfManagedKafkaEventSourceConfig =
+        registerOutput<EventSourceMappingSelfManagedKafkaEventSourceConfig>(
+          'selfManagedKafkaEventSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventSourceMappingSelfManagedKafkaEventSourceConfig.fromMap,
+          ),
+        );
+    sourceAccessConfigurations =
+        registerOutput<List<EventSourceMappingSourceAccessConfiguration>?>(
+          'sourceAccessConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventSourceMappingSourceAccessConfiguration.fromMap,
+            ),
+          ),
+        );
     startingPosition = registerOutput<String?>('startingPosition');
-    startingPositionTimestamp = registerOutput<String?>('startingPositionTimestamp');
+    startingPositionTimestamp = registerOutput<String?>(
+      'startingPositionTimestamp',
+    );
     state = registerOutput<String>('state');
     stateTransitionReason = registerOutput<String>('stateTransitionReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<String>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<String>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tumblingWindowInSeconds = registerOutput<int?>('tumblingWindowInSeconds');
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     uuid = registerOutput<String>('uuid');
   }
 }

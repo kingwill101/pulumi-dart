@@ -1,76 +1,121 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cloud_exadata_infrastructure_maintenance_window_days_of_week.dart';
 import 'get_cloud_exadata_infrastructure_maintenance_window_month.dart';
 
-class GetCloudExadataInfrastructureMaintenanceWindow {
+class const GetCloudExadataInfrastructureMaintenanceWindow({
   /// Custom action timeout in minutes for the maintenance window.
-  final pulumi.Input<int> customActionTimeoutInMins;
+  required final pulumi.Input<int> customActionTimeoutInMins,
+
   /// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
-  final pulumi.Input<List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>> daysOfWeeks;
+  required final pulumi.Input<
+    List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>
+  >
+  daysOfWeeks,
+
   /// Hours of the day when maintenance can be performed.
-  final pulumi.Input<List<int>> hoursOfDays;
+  required final pulumi.Input<List<int>> hoursOfDays,
+
   /// Whether custom action timeout is enabled for the maintenance window.
-  final pulumi.Input<bool> isCustomActionTimeoutEnabled;
+  required final pulumi.Input<bool> isCustomActionTimeoutEnabled,
+
   /// Lead time in weeks before the maintenance window.
-  final pulumi.Input<int> leadTimeInWeeks;
+  required final pulumi.Input<int> leadTimeInWeeks,
+
   /// Months when maintenance can be performed. See `months` Block below.
-  final pulumi.Input<List<GetCloudExadataInfrastructureMaintenanceWindowMonth>> months;
+  required final pulumi.Input<
+    List<GetCloudExadataInfrastructureMaintenanceWindowMonth>
+  >
+  months,
+
   /// Patching mode for the maintenance window.
-  final pulumi.Input<String> patchingMode;
+  required final pulumi.Input<String> patchingMode,
+
   /// Preference for the maintenance window scheduling.
-  final pulumi.Input<String> preference;
+  required final pulumi.Input<String> preference,
+
   /// Weeks of the month when maintenance can be performed.
-  final pulumi.Input<List<int>> weeksOfMonths;
-
-  /// Creates a new [GetCloudExadataInfrastructureMaintenanceWindow].
-  /// [customActionTimeoutInMins] Custom action timeout in minutes for the maintenance window.
-  /// [daysOfWeeks] Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
-  /// [hoursOfDays] Hours of the day when maintenance can be performed.
-  /// [isCustomActionTimeoutEnabled] Whether custom action timeout is enabled for the maintenance window.
-  /// [leadTimeInWeeks] Lead time in weeks before the maintenance window.
-  /// [months] Months when maintenance can be performed. See `months` Block below.
-  /// [patchingMode] Patching mode for the maintenance window.
-  /// [preference] Preference for the maintenance window scheduling.
-  /// [weeksOfMonths] Weeks of the month when maintenance can be performed.
-  const GetCloudExadataInfrastructureMaintenanceWindow({
-    required this.customActionTimeoutInMins,
-    required this.daysOfWeeks,
-    required this.hoursOfDays,
-    required this.isCustomActionTimeoutEnabled,
-    required this.leadTimeInWeeks,
-    required this.months,
-    required this.patchingMode,
-    required this.preference,
-    required this.weeksOfMonths,
-  });
-
+  required final pulumi.Input<List<int>> weeksOfMonths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customActionTimeoutInMins': customActionTimeoutInMins,
-      'daysOfWeeks': pulumi.Input.mapInputValue<List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>, List<Map<String, dynamic>>>(daysOfWeeks, (value) => pulumi.Input.encodeList<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'daysOfWeeks':
+          pulumi.Input.mapInputValue<
+            List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>,
+            List<Map<String, dynamic>>
+          >(
+            daysOfWeeks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'hoursOfDays': hoursOfDays,
       'isCustomActionTimeoutEnabled': isCustomActionTimeoutEnabled,
       'leadTimeInWeeks': leadTimeInWeeks,
-      'months': pulumi.Input.mapInputValue<List<GetCloudExadataInfrastructureMaintenanceWindowMonth>, List<Map<String, dynamic>>>(months, (value) => pulumi.Input.encodeList<GetCloudExadataInfrastructureMaintenanceWindowMonth, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'months':
+          pulumi.Input.mapInputValue<
+            List<GetCloudExadataInfrastructureMaintenanceWindowMonth>,
+            List<Map<String, dynamic>>
+          >(
+            months,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCloudExadataInfrastructureMaintenanceWindowMonth,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'patchingMode': patchingMode,
       'preference': preference,
       'weeksOfMonths': weeksOfMonths,
     };
   }
 
-  factory GetCloudExadataInfrastructureMaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructureMaintenanceWindow(
-      customActionTimeoutInMins: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['customActionTimeoutInMins'])),
-      daysOfWeeks: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>(map['daysOfWeeks']!, (value) => GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek.fromMap((value as Map).cast<String, dynamic>()))),
-      hoursOfDays: pulumi.Input.fromValue((map['hoursOfDays'] as List).cast<int>()),
-      isCustomActionTimeoutEnabled: pulumi.Input.fromValue(map['isCustomActionTimeoutEnabled'] as bool),
-      leadTimeInWeeks: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['leadTimeInWeeks'])),
-      months: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCloudExadataInfrastructureMaintenanceWindowMonth>(map['months']!, (value) => GetCloudExadataInfrastructureMaintenanceWindowMonth.fromMap((value as Map).cast<String, dynamic>()))),
-      patchingMode: pulumi.Input.fromValue(map['patchingMode'] as String),
-      preference: pulumi.Input.fromValue(map['preference'] as String),
-      weeksOfMonths: pulumi.Input.fromValue((map['weeksOfMonths'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customActionTimeoutInMins: pulumi.decodeInput(
+        map['customActionTimeoutInMins'],
+        pulumi.decodeInt,
+      ),
+      daysOfWeeks: pulumi.decodeInput(
+        map['daysOfWeeks'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek.fromMap,
+        ),
+      ),
+      hoursOfDays: pulumi.decodeInput(
+        map['hoursOfDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      isCustomActionTimeoutEnabled: pulumi.decodeInput(
+        map['isCustomActionTimeoutEnabled'],
+        pulumi.decodeBool,
+      ),
+      leadTimeInWeeks: pulumi.decodeInput(
+        map['leadTimeInWeeks'],
+        pulumi.decodeInt,
+      ),
+      months: pulumi.decodeInput(
+        map['months'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCloudExadataInfrastructureMaintenanceWindowMonth.fromMap,
+        ),
+      ),
+      patchingMode: pulumi.decodeInput(
+        map['patchingMode'],
+        pulumi.decodeString,
+      ),
+      preference: pulumi.decodeInput(map['preference'], pulumi.decodeString),
+      weeksOfMonths: pulumi.decodeInput(
+        map['weeksOfMonths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

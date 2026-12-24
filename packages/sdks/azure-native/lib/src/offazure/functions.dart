@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hyper_vsite_args.dart';
 import 'get_hyper_vsite_result.dart';
 import 'get_hyperv_cluster_controller_cluster_args.dart';
@@ -60,11 +61,13 @@ pulumi.Output<GetHyperVSiteResult> getHyperVSiteOutput(
   GetHyperVSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getHyperVSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperVSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getHyperVSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperVSiteResult.fromMap);
 }
 
 /// Method to get a Hyper-V cluster.
@@ -74,7 +77,8 @@ pulumi.Output<GetHyperVSiteResult> getHyperVSiteOutput(
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_get_hyperv_cluster_controller_cluster_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetHypervClusterControllerClusterResult> getHypervClusterControllerCluster(
+Future<GetHypervClusterControllerClusterResult>
+getHypervClusterControllerCluster(
   GetHypervClusterControllerClusterArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -87,15 +91,18 @@ Future<GetHypervClusterControllerClusterResult> getHypervClusterControllerCluste
   return GetHypervClusterControllerClusterResult.fromMap(result);
 }
 
-pulumi.Output<GetHypervClusterControllerClusterResult> getHypervClusterControllerClusterOutput(
+pulumi.Output<GetHypervClusterControllerClusterResult>
+getHypervClusterControllerClusterOutput(
   GetHypervClusterControllerClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getHypervClusterControllerCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHypervClusterControllerClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getHypervClusterControllerCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHypervClusterControllerClusterResult.fromMap);
 }
 
 /// Get a HypervHost
@@ -122,11 +129,13 @@ pulumi.Output<GetHypervHostControllerResult> getHypervHostControllerOutput(
   GetHypervHostControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getHypervHostController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHypervHostControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getHypervHostController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHypervHostControllerResult.fromMap);
 }
 
 /// Get a HypervSite
@@ -153,11 +162,13 @@ pulumi.Output<GetHypervSitesControllerResult> getHypervSitesControllerOutput(
   GetHypervSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getHypervSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHypervSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getHypervSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHypervSitesControllerResult.fromMap);
 }
 
 /// Get a ImportSite
@@ -184,11 +195,13 @@ pulumi.Output<GetImportSitesControllerResult> getImportSitesControllerOutput(
   GetImportSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getImportSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getImportSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportSitesControllerResult.fromMap);
 }
 
 /// Get a MasterSite
@@ -215,11 +228,13 @@ pulumi.Output<GetMasterSitesControllerResult> getMasterSitesControllerOutput(
   GetMasterSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getMasterSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMasterSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getMasterSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMasterSitesControllerResult.fromMap);
 }
 
 /// REST model used to encapsulate the user visible state of a PrivateEndpoint.
@@ -240,15 +255,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the private link resource.
@@ -258,7 +276,8 @@ pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOu
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_get_private_endpoint_connection_controller_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateEndpointConnectionControllerResult> getPrivateEndpointConnectionController(
+Future<GetPrivateEndpointConnectionControllerResult>
+getPrivateEndpointConnectionController(
   GetPrivateEndpointConnectionControllerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -271,15 +290,18 @@ Future<GetPrivateEndpointConnectionControllerResult> getPrivateEndpointConnectio
   return GetPrivateEndpointConnectionControllerResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionControllerResult> getPrivateEndpointConnectionControllerOutput(
+pulumi.Output<GetPrivateEndpointConnectionControllerResult>
+getPrivateEndpointConnectionControllerOutput(
   GetPrivateEndpointConnectionControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getPrivateEndpointConnectionController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getPrivateEndpointConnectionController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionControllerResult.fromMap);
 }
 
 /// Get a ServerSiteResource
@@ -306,11 +328,13 @@ pulumi.Output<GetServerSitesControllerResult> getServerSitesControllerOutput(
   GetServerSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getServerSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getServerSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerSitesControllerResult.fromMap);
 }
 
 /// Site REST Resource.
@@ -335,11 +359,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Get a VmwareSite
@@ -366,11 +392,13 @@ pulumi.Output<GetSitesControllerResult> getSitesControllerOutput(
   GetSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSitesControllerResult.fromMap);
 }
 
 /// Get a SqlDiscoverySiteDataSource
@@ -380,7 +408,8 @@ pulumi.Output<GetSitesControllerResult> getSitesControllerOutput(
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_get_sql_discovery_site_data_source_controller_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSqlDiscoverySiteDataSourceControllerResult> getSqlDiscoverySiteDataSourceController(
+Future<GetSqlDiscoverySiteDataSourceControllerResult>
+getSqlDiscoverySiteDataSourceController(
   GetSqlDiscoverySiteDataSourceControllerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -393,15 +422,18 @@ Future<GetSqlDiscoverySiteDataSourceControllerResult> getSqlDiscoverySiteDataSou
   return GetSqlDiscoverySiteDataSourceControllerResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlDiscoverySiteDataSourceControllerResult> getSqlDiscoverySiteDataSourceControllerOutput(
+pulumi.Output<GetSqlDiscoverySiteDataSourceControllerResult>
+getSqlDiscoverySiteDataSourceControllerOutput(
   GetSqlDiscoverySiteDataSourceControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getSqlDiscoverySiteDataSourceController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDiscoverySiteDataSourceControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getSqlDiscoverySiteDataSourceController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDiscoverySiteDataSourceControllerResult.fromMap);
 }
 
 /// Method to get a site.
@@ -428,11 +460,13 @@ pulumi.Output<GetSqlSitesControllerResult> getSqlSitesControllerOutput(
   GetSqlSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getSqlSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getSqlSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlSitesControllerResult.fromMap);
 }
 
 /// Get a Vcenter
@@ -459,11 +493,13 @@ pulumi.Output<GetVcenterControllerResult> getVcenterControllerOutput(
   GetVcenterControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getVcenterController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVcenterControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getVcenterController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVcenterControllerResult.fromMap);
 }
 
 /// Method to get a Web app data source in site.
@@ -473,7 +509,8 @@ pulumi.Output<GetVcenterControllerResult> getVcenterControllerOutput(
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_get_web_app_discovery_site_data_sources_controller_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebAppDiscoverySiteDataSourcesControllerResult> getWebAppDiscoverySiteDataSourcesController(
+Future<GetWebAppDiscoverySiteDataSourcesControllerResult>
+getWebAppDiscoverySiteDataSourcesController(
   GetWebAppDiscoverySiteDataSourcesControllerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -486,15 +523,18 @@ Future<GetWebAppDiscoverySiteDataSourcesControllerResult> getWebAppDiscoverySite
   return GetWebAppDiscoverySiteDataSourcesControllerResult.fromMap(result);
 }
 
-pulumi.Output<GetWebAppDiscoverySiteDataSourcesControllerResult> getWebAppDiscoverySiteDataSourcesControllerOutput(
+pulumi.Output<GetWebAppDiscoverySiteDataSourcesControllerResult>
+getWebAppDiscoverySiteDataSourcesControllerOutput(
   GetWebAppDiscoverySiteDataSourcesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getWebAppDiscoverySiteDataSourcesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppDiscoverySiteDataSourcesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getWebAppDiscoverySiteDataSourcesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppDiscoverySiteDataSourcesControllerResult.fromMap);
 }
 
 /// Method to get a site.
@@ -521,11 +561,13 @@ pulumi.Output<GetWebAppSitesControllerResult> getWebAppSitesControllerOutput(
   GetWebAppSitesControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:getWebAppSitesController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppSitesControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:getWebAppSitesController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppSitesControllerResult.fromMap);
 }
 
 /// Method to get site health summary.
@@ -535,7 +577,8 @@ pulumi.Output<GetWebAppSitesControllerResult> getWebAppSitesControllerOutput(
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_list_hyperv_sites_controller_health_summary_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListHypervSitesControllerHealthSummaryResult> listHypervSitesControllerHealthSummary(
+Future<ListHypervSitesControllerHealthSummaryResult>
+listHypervSitesControllerHealthSummary(
   ListHypervSitesControllerHealthSummaryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -548,15 +591,18 @@ Future<ListHypervSitesControllerHealthSummaryResult> listHypervSitesControllerHe
   return ListHypervSitesControllerHealthSummaryResult.fromMap(result);
 }
 
-pulumi.Output<ListHypervSitesControllerHealthSummaryResult> listHypervSitesControllerHealthSummaryOutput(
+pulumi.Output<ListHypervSitesControllerHealthSummaryResult>
+listHypervSitesControllerHealthSummaryOutput(
   ListHypervSitesControllerHealthSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:listHypervSitesControllerHealthSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListHypervSitesControllerHealthSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:listHypervSitesControllerHealthSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListHypervSitesControllerHealthSummaryResult.fromMap);
 }
 
 /// Method to get site health summary.
@@ -566,7 +612,8 @@ pulumi.Output<ListHypervSitesControllerHealthSummaryResult> listHypervSitesContr
 /// Other available API versions: 2023-06-06, 2024-05-01-preview, 2024-07-01-preview, 2024-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native offazure [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_offazure_list_server_sites_controller_health_summary_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListServerSitesControllerHealthSummaryResult> listServerSitesControllerHealthSummary(
+Future<ListServerSitesControllerHealthSummaryResult>
+listServerSitesControllerHealthSummary(
   ListServerSitesControllerHealthSummaryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -579,15 +626,18 @@ Future<ListServerSitesControllerHealthSummaryResult> listServerSitesControllerHe
   return ListServerSitesControllerHealthSummaryResult.fromMap(result);
 }
 
-pulumi.Output<ListServerSitesControllerHealthSummaryResult> listServerSitesControllerHealthSummaryOutput(
+pulumi.Output<ListServerSitesControllerHealthSummaryResult>
+listServerSitesControllerHealthSummaryOutput(
   ListServerSitesControllerHealthSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:listServerSitesControllerHealthSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListServerSitesControllerHealthSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:listServerSitesControllerHealthSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListServerSitesControllerHealthSummaryResult.fromMap);
 }
 
 /// Method to get site health summary.
@@ -610,13 +660,16 @@ Future<ListSitesControllerHealthSummaryResult> listSitesControllerHealthSummary(
   return ListSitesControllerHealthSummaryResult.fromMap(result);
 }
 
-pulumi.Output<ListSitesControllerHealthSummaryResult> listSitesControllerHealthSummaryOutput(
+pulumi.Output<ListSitesControllerHealthSummaryResult>
+listSitesControllerHealthSummaryOutput(
   ListSitesControllerHealthSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:offazure:listSitesControllerHealthSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSitesControllerHealthSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:offazure:listSitesControllerHealthSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSitesControllerHealthSummaryResult.fromMap);
 }

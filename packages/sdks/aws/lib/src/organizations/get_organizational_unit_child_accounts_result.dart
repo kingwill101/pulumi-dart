@@ -1,39 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_organizational_unit_child_accounts_account.dart';
 
 /// Result data returned by getOrganizationalUnitChildAccounts.
-class GetOrganizationalUnitChildAccountsResult {
+class const GetOrganizationalUnitChildAccountsResult({
   /// List of child accounts, which have the following attributes:
-  final List<GetOrganizationalUnitChildAccountsAccount>? accounts;
+  final List<GetOrganizationalUnitChildAccountsAccount>? accounts,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? parentId;
-
-  /// Creates a new [GetOrganizationalUnitChildAccountsResult].
-  /// [accounts] List of child accounts, which have the following attributes:
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [parentId] Optional.
-  const GetOrganizationalUnitChildAccountsResult({
-    this.accounts,
-    this.id,
-    this.parentId,
-  });
-
+  final String? id,
+  final String? parentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accounts': ?(() { final guardedValue = accounts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOrganizationalUnitChildAccountsAccount, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'accounts': ?switch (accounts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOrganizationalUnitChildAccountsAccount,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'parentId': ?parentId,
     };
   }
 
-  factory GetOrganizationalUnitChildAccountsResult.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationalUnitChildAccountsResult(
-      accounts: (() { final guardedValue = map['accounts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOrganizationalUnitChildAccountsAccount>(guardedValue, (value) => GetOrganizationalUnitChildAccountsAccount.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parentId: (() { final guardedValue = map['parentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accounts: pulumi.decodeOptional(
+        map['accounts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOrganizationalUnitChildAccountsAccount.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      parentId: pulumi.decodeOptional(map['parentId'], pulumi.decodeString),
     );
   }
 }

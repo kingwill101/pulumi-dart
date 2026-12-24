@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connector Info Base properties
-class ConnectorInfoBase {
+class const ConnectorInfoBase({
   /// Connector Class
-  final pulumi.Input<dynamic>? connectorClass;
+  final pulumi.Input<dynamic>? connectorClass,
+
   /// Connector Id
-  final pulumi.Input<String?>? connectorId;
+  final pulumi.Input<String?>? connectorId,
+
   /// Connector Name
-  final pulumi.Input<String?>? connectorName;
+  final pulumi.Input<String?>? connectorName,
+
   /// Connector Status
-  final pulumi.Input<dynamic>? connectorState;
+  final pulumi.Input<dynamic>? connectorState,
+
   /// Connector Type
-  final pulumi.Input<dynamic>? connectorType;
-
-  /// Creates a new [ConnectorInfoBase].
-  /// [connectorClass] Connector Class
-  /// [connectorId] Connector Id
-  /// [connectorName] Connector Name
-  /// [connectorState] Connector Status
-  /// [connectorType] Connector Type
-  const ConnectorInfoBase({
-    this.connectorClass,
-    this.connectorId,
-    this.connectorName,
-    this.connectorState,
-    this.connectorType,
-  });
-
+  final pulumi.Input<dynamic>? connectorType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorClass': ?connectorClass,
@@ -39,13 +29,28 @@ class ConnectorInfoBase {
     };
   }
 
-  factory ConnectorInfoBase.fromMap(Map<String, dynamic> map) {
-    return ConnectorInfoBase(
-      connectorClass: (() { final guardedValue = map['connectorClass']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectorId: (() { final guardedValue = map['connectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectorName: (() { final guardedValue = map['connectorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectorState: (() { final guardedValue = map['connectorState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectorType: (() { final guardedValue = map['connectorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorClass: pulumi.decodeOptionalInput(
+        map['connectorClass'],
+        (value) => value,
+      ),
+      connectorId: pulumi.decodeOptionalInput(
+        map['connectorId'],
+        pulumi.decodeString,
+      ),
+      connectorName: pulumi.decodeOptionalInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      connectorState: pulumi.decodeOptionalInput(
+        map['connectorState'],
+        (value) => value,
+      ),
+      connectorType: pulumi.decodeOptionalInput(
+        map['connectorType'],
+        (value) => value,
+      ),
     );
   }
 }

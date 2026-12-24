@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCollector.
 /// {@endtemplate}
 /// {@macro pulumi_rapidmigrationassessment_v1_get_collector_args_doc}
-class GetCollectorArgs {
-  final pulumi.Input<String> collectorId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCollectorArgs].
-  /// [collectorId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCollectorArgs({
-    required this.collectorId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCollectorArgs({
+  required final pulumi.Input<String> collectorId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectorId': collectorId,
@@ -29,11 +19,11 @@ class GetCollectorArgs {
     };
   }
 
-  factory GetCollectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetCollectorArgs(
-      collectorId: pulumi.Input.fromValue(map['collectorId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectorId: pulumi.decodeInput(map['collectorId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

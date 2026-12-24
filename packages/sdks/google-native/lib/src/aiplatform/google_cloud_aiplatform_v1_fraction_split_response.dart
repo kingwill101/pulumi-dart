@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Assigns the input data to training, validation, and test sets as per the given fractions. Any of `training_fraction`, `validation_fraction` and `test_fraction` may optionally be provided, they must sum to up to 1. If the provided ones sum to less than 1, the remainder is assigned to sets as decided by Vertex AI. If none of the fractions are set, by default roughly 80% of data is used for training, 10% for validation, and 10% for test.
-class GoogleCloudAiplatformV1FractionSplitResponse {
+class const GoogleCloudAiplatformV1FractionSplitResponse({
   /// The fraction of the input data that is to be used to evaluate the Model.
-  final pulumi.Input<double> testFraction;
+  required final pulumi.Input<double> testFraction,
+
   /// The fraction of the input data that is to be used to train the Model.
-  final pulumi.Input<double> trainingFraction;
+  required final pulumi.Input<double> trainingFraction,
+
   /// The fraction of the input data that is to be used to validate the Model.
-  final pulumi.Input<double> validationFraction;
-
-  /// Creates a new [GoogleCloudAiplatformV1FractionSplitResponse].
-  /// [testFraction] The fraction of the input data that is to be used to evaluate the Model.
-  /// [trainingFraction] The fraction of the input data that is to be used to train the Model.
-  /// [validationFraction] The fraction of the input data that is to be used to validate the Model.
-  const GoogleCloudAiplatformV1FractionSplitResponse({
-    required this.testFraction,
-    required this.trainingFraction,
-    required this.validationFraction,
-  });
-
+  required final pulumi.Input<double> validationFraction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'testFraction': testFraction,
@@ -29,11 +21,20 @@ class GoogleCloudAiplatformV1FractionSplitResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1FractionSplitResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1FractionSplitResponse(
-      testFraction: pulumi.Input.fromValue((map['testFraction'] as num).toDouble()),
-      trainingFraction: pulumi.Input.fromValue((map['trainingFraction'] as num).toDouble()),
-      validationFraction: pulumi.Input.fromValue((map['validationFraction'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      testFraction: pulumi.decodeInput(
+        map['testFraction'],
+        pulumi.decodeNumber,
+      ),
+      trainingFraction: pulumi.decodeInput(
+        map['trainingFraction'],
+        pulumi.decodeNumber,
+      ),
+      validationFraction: pulumi.decodeInput(
+        map['validationFraction'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

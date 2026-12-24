@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOriginAccessIdentities.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_get_origin_access_identities_get_origin_access_identities_args_doc}
-class GetOriginAccessIdentitiesArgs {
+class const GetOriginAccessIdentitiesArgs({
   /// Filter origin access identities by comment.
-  final pulumi.Input<List<String>?>? comments;
-
-  /// Creates a new [GetOriginAccessIdentitiesArgs].
-  /// [comments] Filter origin access identities by comment.
-  const GetOriginAccessIdentitiesArgs({
-    this.comments,
-  });
-
+  final pulumi.Input<List<String>?>? comments,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comments': ?comments,
-    };
+    return <String, dynamic>{'comments': ?comments};
   }
 
-  factory GetOriginAccessIdentitiesArgs.fromMap(Map<String, dynamic> map) {
-    return GetOriginAccessIdentitiesArgs(
-      comments: (() { final guardedValue = map['comments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comments: pulumi.decodeOptionalInput(
+        map['comments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'classifier_args.dart';
 import 'classifier_csv_classifier.dart';
 import 'classifier_grok_classifier.dart';
@@ -600,14 +601,19 @@ import 'classifier_xml_classifier.dart';
 class Classifier extends pulumi.CustomResource {
   /// Classifier for CSV content. Defined below.
   late final pulumi.Output<ClassifierCsvClassifier?> csvClassifier;
+
   /// Classifier that uses grok patterns. Defined below.
   late final pulumi.Output<ClassifierGrokClassifier?> grokClassifier;
+
   /// Classifier for JSON content. Defined below.
   late final pulumi.Output<ClassifierJsonClassifier?> jsonClassifier;
+
   /// Name of the classifier.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Classifier for XML content. Defined below.
   late final pulumi.Output<ClassifierXmlClassifier?> xmlClassifier;
 
@@ -620,17 +626,33 @@ class Classifier extends pulumi.CustomResource {
     ClassifierArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/classifier:Classifier',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    csvClassifier = registerOutput<ClassifierCsvClassifier?>('csvClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierCsvClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grokClassifier = registerOutput<ClassifierGrokClassifier?>('grokClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierGrokClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jsonClassifier = registerOutput<ClassifierJsonClassifier?>('jsonClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierJsonClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:glue/classifier:Classifier',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    csvClassifier = registerOutput<ClassifierCsvClassifier?>(
+      'csvClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierCsvClassifier.fromMap),
+    );
+    grokClassifier = registerOutput<ClassifierGrokClassifier?>(
+      'grokClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierGrokClassifier.fromMap),
+    );
+    jsonClassifier = registerOutput<ClassifierJsonClassifier?>(
+      'jsonClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierJsonClassifier.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xmlClassifier = registerOutput<ClassifierXmlClassifier?>('xmlClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierXmlClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xmlClassifier = registerOutput<ClassifierXmlClassifier?>(
+      'xmlClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierXmlClassifier.fromMap),
+    );
   }
 
   /// Gets an existing [Classifier] resource's state with the given [name] and [id].
@@ -652,17 +674,33 @@ class Classifier extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/classifier:Classifier',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    csvClassifier = registerOutput<ClassifierCsvClassifier?>('csvClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierCsvClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grokClassifier = registerOutput<ClassifierGrokClassifier?>('grokClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierGrokClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jsonClassifier = registerOutput<ClassifierJsonClassifier?>('jsonClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierJsonClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:glue/classifier:Classifier',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    csvClassifier = registerOutput<ClassifierCsvClassifier?>(
+      'csvClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierCsvClassifier.fromMap),
+    );
+    grokClassifier = registerOutput<ClassifierGrokClassifier?>(
+      'grokClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierGrokClassifier.fromMap),
+    );
+    jsonClassifier = registerOutput<ClassifierJsonClassifier?>(
+      'jsonClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierJsonClassifier.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xmlClassifier = registerOutput<ClassifierXmlClassifier?>('xmlClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierXmlClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xmlClassifier = registerOutput<ClassifierXmlClassifier?>(
+      'xmlClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierXmlClassifier.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Classifier] resource.
@@ -674,11 +712,27 @@ class Classifier extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    csvClassifier = registerOutput<ClassifierCsvClassifier?>('csvClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierCsvClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grokClassifier = registerOutput<ClassifierGrokClassifier?>('grokClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierGrokClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jsonClassifier = registerOutput<ClassifierJsonClassifier?>('jsonClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierJsonClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    csvClassifier = registerOutput<ClassifierCsvClassifier?>(
+      'csvClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierCsvClassifier.fromMap),
+    );
+    grokClassifier = registerOutput<ClassifierGrokClassifier?>(
+      'grokClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierGrokClassifier.fromMap),
+    );
+    jsonClassifier = registerOutput<ClassifierJsonClassifier?>(
+      'jsonClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierJsonClassifier.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xmlClassifier = registerOutput<ClassifierXmlClassifier?>('xmlClassifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClassifierXmlClassifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xmlClassifier = registerOutput<ClassifierXmlClassifier?>(
+      'xmlClassifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClassifierXmlClassifier.fromMap),
+    );
   }
 }

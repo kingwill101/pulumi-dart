@@ -1,47 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_prefix_lists_filter.dart';
 
 /// {@template pulumi_ec2_get_managed_prefix_lists_get_managed_prefix_lists_args_doc}
 /// Arguments for getManagedPrefixLists.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_get_managed_prefix_lists_get_managed_prefix_lists_args_doc}
-class GetManagedPrefixListsArgs {
+class const GetManagedPrefixListsArgs({
   /// Custom filter block as described below.
-  final pulumi.Input<List<GetManagedPrefixListsFilter>?>? filters;
+  final pulumi.Input<List<GetManagedPrefixListsFilter>?>? filters,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags, each pair of which must exactly match
   /// a pair on the desired .
   ///
   /// More complex filters can be expressed using one or more `filter` sub-blocks,
   /// which take the following arguments:
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetManagedPrefixListsArgs].
-  /// [filters] Custom filter block as described below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags, each pair of which must exactly match
-  const GetManagedPrefixListsArgs({
-    this.filters,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<GetManagedPrefixListsFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<GetManagedPrefixListsFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GetManagedPrefixListsFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetManagedPrefixListsFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'tags': ?tags,
     };
   }
 
-  factory GetManagedPrefixListsArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedPrefixListsArgs(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetManagedPrefixListsFilter>(guardedValue, (value) => GetManagedPrefixListsFilter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetManagedPrefixListsFilter.fromMap),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

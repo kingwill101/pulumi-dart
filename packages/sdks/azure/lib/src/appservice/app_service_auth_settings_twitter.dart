@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppServiceAuthSettingsTwitter {
+class const AppServiceAuthSettingsTwitter({
   /// The consumer key of the Twitter app used for login
-  final pulumi.Input<String> consumerKey;
+  required final pulumi.Input<String> consumerKey,
+
   /// The consumer secret of the Twitter app used for login.
-  final pulumi.Input<String> consumerSecret;
-
-  /// Creates a new [AppServiceAuthSettingsTwitter].
-  /// [consumerKey] The consumer key of the Twitter app used for login
-  /// [consumerSecret] The consumer secret of the Twitter app used for login.
-  const AppServiceAuthSettingsTwitter({
-    required this.consumerKey,
-    required this.consumerSecret,
-  });
-
+  required final pulumi.Input<String> consumerSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerKey': consumerKey,
@@ -23,10 +16,13 @@ class AppServiceAuthSettingsTwitter {
     };
   }
 
-  factory AppServiceAuthSettingsTwitter.fromMap(Map<String, dynamic> map) {
-    return AppServiceAuthSettingsTwitter(
-      consumerKey: pulumi.Input.fromValue(map['consumerKey'] as String),
-      consumerSecret: pulumi.Input.fromValue(map['consumerSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerKey: pulumi.decodeInput(map['consumerKey'], pulumi.decodeString),
+      consumerSecret: pulumi.decodeInput(
+        map['consumerSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

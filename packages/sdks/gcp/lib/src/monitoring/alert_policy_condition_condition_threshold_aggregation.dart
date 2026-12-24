@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertPolicyConditionConditionThresholdAggregation {
+class const AlertPolicyConditionConditionThresholdAggregation({
   /// The alignment period for per-time
   /// series alignment. If present,
   /// alignmentPeriod must be at least
@@ -17,7 +17,8 @@ class AlertPolicyConditionConditionThresholdAggregation {
   /// does not equal ALIGN_NONE, then
   /// this field must be defined;
   /// otherwise an error is returned.
-  final pulumi.Input<String?>? alignmentPeriod;
+  final pulumi.Input<String?>? alignmentPeriod,
+
   /// The approach to be used to combine
   /// time series. Not all reducer
   /// functions may be applied to all
@@ -36,7 +37,8 @@ class AlertPolicyConditionConditionThresholdAggregation {
   /// specified; otherwise, an error is
   /// returned.
   /// Possible values are: `REDUCE_NONE`, `REDUCE_MEAN`, `REDUCE_MIN`, `REDUCE_MAX`, `REDUCE_SUM`, `REDUCE_STDDEV`, `REDUCE_COUNT`, `REDUCE_COUNT_TRUE`, `REDUCE_COUNT_FALSE`, `REDUCE_FRACTION_TRUE`, `REDUCE_PERCENTILE_99`, `REDUCE_PERCENTILE_95`, `REDUCE_PERCENTILE_50`, `REDUCE_PERCENTILE_05`.
-  final pulumi.Input<String?>? crossSeriesReducer;
+  final pulumi.Input<String?>? crossSeriesReducer,
+
   /// The set of fields to preserve when
   /// crossSeriesReducer is specified.
   /// The groupByFields determine how
@@ -62,7 +64,8 @@ class AlertPolicyConditionConditionThresholdAggregation {
   /// time series. If crossSeriesReducer
   /// is not defined, this field is
   /// ignored.
-  final pulumi.Input<List<String>?>? groupByFields;
+  final pulumi.Input<List<String>?>? groupByFields,
+
   /// The approach to be used to align
   /// individual time series. Not all
   /// alignment functions may be applied
@@ -81,20 +84,8 @@ class AlertPolicyConditionConditionThresholdAggregation {
   /// specified; otherwise, an error is
   /// returned.
   /// Possible values are: `ALIGN_NONE`, `ALIGN_DELTA`, `ALIGN_RATE`, `ALIGN_INTERPOLATE`, `ALIGN_NEXT_OLDER`, `ALIGN_MIN`, `ALIGN_MAX`, `ALIGN_MEAN`, `ALIGN_COUNT`, `ALIGN_SUM`, `ALIGN_STDDEV`, `ALIGN_COUNT_TRUE`, `ALIGN_COUNT_FALSE`, `ALIGN_FRACTION_TRUE`, `ALIGN_PERCENTILE_99`, `ALIGN_PERCENTILE_95`, `ALIGN_PERCENTILE_50`, `ALIGN_PERCENTILE_05`, `ALIGN_PERCENT_CHANGE`.
-  final pulumi.Input<String?>? perSeriesAligner;
-
-  /// Creates a new [AlertPolicyConditionConditionThresholdAggregation].
-  /// [alignmentPeriod] The alignment period for per-time
-  /// [crossSeriesReducer] The approach to be used to combine
-  /// [groupByFields] The set of fields to preserve when
-  /// [perSeriesAligner] The approach to be used to align
-  const AlertPolicyConditionConditionThresholdAggregation({
-    this.alignmentPeriod,
-    this.crossSeriesReducer,
-    this.groupByFields,
-    this.perSeriesAligner,
-  });
-
+  final pulumi.Input<String?>? perSeriesAligner,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alignmentPeriod': ?alignmentPeriod,
@@ -104,12 +95,24 @@ class AlertPolicyConditionConditionThresholdAggregation {
     };
   }
 
-  factory AlertPolicyConditionConditionThresholdAggregation.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyConditionConditionThresholdAggregation(
-      alignmentPeriod: (() { final guardedValue = map['alignmentPeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      crossSeriesReducer: (() { final guardedValue = map['crossSeriesReducer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupByFields: (() { final guardedValue = map['groupByFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      perSeriesAligner: (() { final guardedValue = map['perSeriesAligner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alignmentPeriod: pulumi.decodeOptionalInput(
+        map['alignmentPeriod'],
+        pulumi.decodeString,
+      ),
+      crossSeriesReducer: pulumi.decodeOptionalInput(
+        map['crossSeriesReducer'],
+        pulumi.decodeString,
+      ),
+      groupByFields: pulumi.decodeOptionalInput(
+        map['groupByFields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      perSeriesAligner: pulumi.decodeOptionalInput(
+        map['perSeriesAligner'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

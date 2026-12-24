@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceDescriptorResponse {
-  final pulumi.Input<Map<String, String>> annotations;
-  final pulumi.Input<String> content;
-  final pulumi.Input<Map<String, String>> digest;
-  final pulumi.Input<String> downloadLocation;
-  final pulumi.Input<String> mediaType;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [ResourceDescriptorResponse].
-  /// [annotations] Required.
-  /// [content] Required.
-  /// [digest] Required.
-  /// [downloadLocation] Required.
-  /// [mediaType] Required.
-  /// [name] Required.
-  /// [uri] Required.
-  const ResourceDescriptorResponse({
-    required this.annotations,
-    required this.content,
-    required this.digest,
-    required this.downloadLocation,
-    required this.mediaType,
-    required this.name,
-    required this.uri,
-  });
-
+class const ResourceDescriptorResponse({
+  required final pulumi.Input<Map<String, String>> annotations,
+  required final pulumi.Input<String> content,
+  required final pulumi.Input<Map<String, String>> digest,
+  required final pulumi.Input<String> downloadLocation,
+  required final pulumi.Input<String> mediaType,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': annotations,
@@ -41,15 +23,24 @@ class ResourceDescriptorResponse {
     };
   }
 
-  factory ResourceDescriptorResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceDescriptorResponse(
-      annotations: pulumi.Input.fromValue((map['annotations'] as Map).cast<String, String>()),
-      content: pulumi.Input.fromValue(map['content'] as String),
-      digest: pulumi.Input.fromValue((map['digest'] as Map).cast<String, String>()),
-      downloadLocation: pulumi.Input.fromValue(map['downloadLocation'] as String),
-      mediaType: pulumi.Input.fromValue(map['mediaType'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeInput(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      digest: pulumi.decodeInput(
+        map['digest'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      downloadLocation: pulumi.decodeInput(
+        map['downloadLocation'],
+        pulumi.decodeString,
+      ),
+      mediaType: pulumi.decodeInput(map['mediaType'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

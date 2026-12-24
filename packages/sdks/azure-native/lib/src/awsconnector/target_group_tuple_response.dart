@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of TargetGroupTuple
-class TargetGroupTupleResponse {
+class const TargetGroupTupleResponse({
   /// The Amazon Resource Name (ARN) of the target group.
-  final pulumi.Input<String?>? targetGroupArn;
+  final pulumi.Input<String?>? targetGroupArn,
+
   /// The weight. The range is 0 to 999.
-  final pulumi.Input<int?>? weight;
-
-  /// Creates a new [TargetGroupTupleResponse].
-  /// [targetGroupArn] The Amazon Resource Name (ARN) of the target group.
-  /// [weight] The weight. The range is 0 to 999.
-  const TargetGroupTupleResponse({
-    this.targetGroupArn,
-    this.weight,
-  });
-
+  final pulumi.Input<int?>? weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetGroupArn': ?targetGroupArn,
@@ -24,10 +17,13 @@ class TargetGroupTupleResponse {
     };
   }
 
-  factory TargetGroupTupleResponse.fromMap(Map<String, dynamic> map) {
-    return TargetGroupTupleResponse(
-      targetGroupArn: (() { final guardedValue = map['targetGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      weight: (() { final guardedValue = map['weight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetGroupArn: pulumi.decodeOptionalInput(
+        map['targetGroupArn'],
+        pulumi.decodeString,
+      ),
+      weight: pulumi.decodeOptionalInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

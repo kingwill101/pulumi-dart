@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bulk_action_args.dart';
 import 'get_bulk_action_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetBulkActionResult> getBulkActionOutput(
   GetBulkActionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:computebulkactions:getBulkAction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBulkActionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:computebulkactions:getBulkAction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBulkActionResult.fromMap);
 }

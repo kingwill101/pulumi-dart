@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Cell.
 /// {@endtemplate}
 /// {@macro pulumi_route53_recovery_readiness_cell_cell_args_doc}
-class CellArgs {
+class const CellArgs({
   /// Unique name describing the cell.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> cellName;
+  required final pulumi.Input<String> cellName,
+
   /// List of cell arns to add as nested fault domains within this cell.
-  final pulumi.Input<List<String>?>? cells;
+  final pulumi.Input<List<String>?>? cells,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [CellArgs].
-  /// [cellName] Unique name describing the cell.
-  /// [cells] List of cell arns to add as nested fault domains within this cell.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  const CellArgs({
-    required this.cellName,
-    this.cells,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cellName': cellName,
@@ -34,11 +26,17 @@ class CellArgs {
     };
   }
 
-  factory CellArgs.fromMap(Map<String, dynamic> map) {
-    return CellArgs(
-      cellName: pulumi.Input.fromValue(map['cellName'] as String),
-      cells: (() { final guardedValue = map['cells']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cellName: pulumi.decodeInput(map['cellName'], pulumi.decodeString),
+      cells: pulumi.decodeOptionalInput(
+        map['cells'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

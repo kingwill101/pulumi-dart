@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kubernetes open source beta apis enabled on the cluster.
-class K8sBetaAPIConfigResponseContainerV1beta1 {
+class const K8sBetaAPIConfigResponseContainerV1beta1({
   /// api name, e.g. storage.k8s.io/v1beta1/csistoragecapacities.
-  final pulumi.Input<List<String>> enabledApis;
-
-  /// Creates a new [K8sBetaAPIConfigResponseContainerV1beta1].
-  /// [enabledApis] api name, e.g. storage.k8s.io/v1beta1/csistoragecapacities.
-  const K8sBetaAPIConfigResponseContainerV1beta1({
-    required this.enabledApis,
-  });
-
+  required final pulumi.Input<List<String>> enabledApis,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledApis': enabledApis,
-    };
+    return <String, dynamic>{'enabledApis': enabledApis};
   }
 
-  factory K8sBetaAPIConfigResponseContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return K8sBetaAPIConfigResponseContainerV1beta1(
-      enabledApis: pulumi.Input.fromValue((map['enabledApis'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledApis: pulumi.decodeInput(
+        map['enabledApis'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

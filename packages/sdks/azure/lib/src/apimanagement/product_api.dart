@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'product_api_args.dart';
 import 'product_api_state.dart';
 
@@ -278,10 +279,13 @@ import 'product_api_state.dart';
 class ProductApi extends pulumi.CustomResource {
   /// The name of the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The Name of the API Management API within the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiName;
+
   /// The ID of the API Management Product within the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> productId;
+
   /// The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -294,11 +298,11 @@ class ProductApi extends pulumi.CustomResource {
     ProductApiArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/productApi:ProductApi',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/productApi:ProductApi',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     apiName = registerOutput<String>('apiName');
     productId = registerOutput<String>('productId');
@@ -324,11 +328,11 @@ class ProductApi extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/productApi:ProductApi',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/productApi:ProductApi',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     apiName = registerOutput<String>('apiName');
     productId = registerOutput<String>('productId');

@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQuicksightUser.
 /// {@endtemplate}
 /// {@macro pulumi_quicksight_get_quicksight_user_get_quicksight_user_args_doc}
-class GetQuicksightUserArgs {
+class const GetQuicksightUserArgs({
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// QuickSight namespace. Defaults to `default`.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the user that you want to match.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [GetQuicksightUserArgs].
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [namespace] QuickSight namespace. Defaults to `default`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [userName] Name of the user that you want to match.
-  const GetQuicksightUserArgs({
-    this.awsAccountId,
-    this.namespace,
-    this.region,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsAccountId': ?awsAccountId,
@@ -39,12 +30,18 @@ class GetQuicksightUserArgs {
     };
   }
 
-  factory GetQuicksightUserArgs.fromMap(Map<String, dynamic> map) {
-    return GetQuicksightUserArgs(
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

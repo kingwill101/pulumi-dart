@@ -3,42 +3,30 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HTTPGetAction describes an action based on HTTP Get requests.
-class HTTPGetAction {
+class const HTTPGetAction({
   /// Path to access on the HTTP server.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Scheme to use for connecting to the host. Defaults to HTTP.
   ///
   /// Possible enum values:
   /// - `"HTTP"` means that the scheme used will be http://
   /// - `"HTTPS"` means that the scheme used will be https://
-  final pulumi.Input<dynamic>? scheme;
+  final pulumi.Input<dynamic>? scheme,
+
   /// The type of the action to take to perform the health check.
   /// Expected value is 'HTTPGetAction'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [HTTPGetAction].
-  /// [path] Path to access on the HTTP server.
-  /// [scheme] Scheme to use for connecting to the host. Defaults to HTTP.
-  /// [type] The type of the action to take to perform the health check.
-  const HTTPGetAction({
-    this.path,
-    this.scheme,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': ?path,
-      'scheme': ?scheme,
-      'type': type,
-    };
+    return <String, dynamic>{'path': ?path, 'scheme': ?scheme, 'type': type};
   }
 
-  factory HTTPGetAction.fromMap(Map<String, dynamic> map) {
-    return HTTPGetAction(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheme: (() { final guardedValue = map['scheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      scheme: pulumi.decodeOptionalInput(map['scheme'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

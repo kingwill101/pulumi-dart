@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_deployment_args_doc}
-class GetDeploymentArgs {
+class const GetDeploymentArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the deployment associated with the Cognitive Services Account
-  final pulumi.Input<String> deploymentName;
+  required final pulumi.Input<String> deploymentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeploymentArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [deploymentName] The name of the deployment associated with the Cognitive Services Account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDeploymentArgs({
-    required this.accountName,
-    required this.deploymentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetDeploymentArgs {
     };
   }
 
-  factory GetDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

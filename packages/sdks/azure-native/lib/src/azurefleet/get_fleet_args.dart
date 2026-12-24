@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFleet.
 /// {@endtemplate}
 /// {@macro pulumi_azurefleet_get_fleet_args_doc}
-class GetFleetArgs {
+class const GetFleetArgs({
   /// The name of the Compute Fleet
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFleetArgs].
-  /// [fleetName] The name of the Compute Fleet
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFleetArgs({
-    required this.fleetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetName': fleetName,
@@ -27,10 +20,13 @@ class GetFleetArgs {
     };
   }
 
-  factory GetFleetArgs.fromMap(Map<String, dynamic> map) {
-    return GetFleetArgs(
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

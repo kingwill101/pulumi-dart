@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ingestion policy properties.
-class IngestionSourcesPropertiesFormat {
+class const IngestionSourcesPropertiesFormat({
   /// Resource ID.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Ingestion source type.
-  final pulumi.Input<dynamic>? sourceType;
-
-  /// Creates a new [IngestionSourcesPropertiesFormat].
-  /// [resourceId] Resource ID.
-  /// [sourceType] Ingestion source type.
-  const IngestionSourcesPropertiesFormat({
-    this.resourceId,
-    this.sourceType,
-  });
-
+  final pulumi.Input<dynamic>? sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceId': ?resourceId,
@@ -24,10 +17,16 @@ class IngestionSourcesPropertiesFormat {
     };
   }
 
-  factory IngestionSourcesPropertiesFormat.fromMap(Map<String, dynamic> map) {
-    return IngestionSourcesPropertiesFormat(
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceType: (() { final guardedValue = map['sourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      sourceType: pulumi.decodeOptionalInput(
+        map['sourceType'],
+        (value) => value,
+      ),
     );
   }
 }

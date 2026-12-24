@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration for a storage destination.
-class StorageDestinationConfigurationResponse {
+class const StorageDestinationConfigurationResponse({
   /// The storage destination path.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [StorageDestinationConfigurationResponse].
-  /// [path] The storage destination path.
-  const StorageDestinationConfigurationResponse({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory StorageDestinationConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return StorageDestinationConfigurationResponse(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

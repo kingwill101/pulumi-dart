@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduleTargetDeadLetterConfig {
+class const ScheduleTargetDeadLetterConfig({
   /// ARN of the SQS queue specified as the destination for the dead-letter queue.
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [ScheduleTargetDeadLetterConfig].
-  /// [arn] ARN of the SQS queue specified as the destination for the dead-letter queue.
-  const ScheduleTargetDeadLetterConfig({
-    required this.arn,
-  });
-
+  required final pulumi.Input<String> arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-    };
+    return <String, dynamic>{'arn': arn};
   }
 
-  factory ScheduleTargetDeadLetterConfig.fromMap(Map<String, dynamic> map) {
-    return ScheduleTargetDeadLetterConfig(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(arn: pulumi.decodeInput(map['arn'], pulumi.decodeString));
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Info for certificate to be exported for TDE enabled databases.
-class SelectedCertificateInputResponse {
+class const SelectedCertificateInputResponse({
   /// Name of certificate to be exported.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// Password to use for encrypting the exported certificate.
-  final pulumi.Input<String> password;
-
-  /// Creates a new [SelectedCertificateInputResponse].
-  /// [certificateName] Name of certificate to be exported.
-  /// [password] Password to use for encrypting the exported certificate.
-  const SelectedCertificateInputResponse({
-    required this.certificateName,
-    required this.password,
-  });
-
+  required final pulumi.Input<String> password,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -24,10 +17,13 @@ class SelectedCertificateInputResponse {
     };
   }
 
-  factory SelectedCertificateInputResponse.fromMap(Map<String, dynamic> map) {
-    return SelectedCertificateInputResponse(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
     );
   }
 }

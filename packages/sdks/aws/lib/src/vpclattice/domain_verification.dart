@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_verification_args.dart';
 import 'domain_verification_state.dart';
 
@@ -330,24 +331,33 @@ import 'domain_verification_state.dart';
 class DomainVerification extends pulumi.CustomResource {
   /// ARN of the domain verification.
   late final pulumi.Output<String> arn;
+
   /// Date and time that the domain verification was created, in ISO-8601 format.
   late final pulumi.Output<String> createdAt;
+
   /// Domain name to verify ownership for.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> domainName;
+
   /// Date and time that the domain was last successfully verified, in ISO-8601 format.
   late final pulumi.Output<String> lastVerifiedTime;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current status of the domain verification process. Valid values: `VERIFIED`, `PENDING`, `VERIFICATION_TIMED_OUT`.
   late final pulumi.Output<String> status;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Name of the TXT record that must be created for domain verification.
   late final pulumi.Output<String> txtRecordName;
+
   /// Value that must be added to the TXT record for domain verification.
   late final pulumi.Output<String> txtRecordValue;
 
@@ -360,19 +370,31 @@ class DomainVerification extends pulumi.CustomResource {
     DomainVerificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/domainVerification:DomainVerification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpclattice/domainVerification:DomainVerification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     domainName = registerOutput<String>('domainName');
     lastVerifiedTime = registerOutput<String>('lastVerifiedTime');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     txtRecordName = registerOutput<String>('txtRecordName');
     txtRecordValue = registerOutput<String>('txtRecordValue');
   }
@@ -396,19 +418,31 @@ class DomainVerification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/domainVerification:DomainVerification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpclattice/domainVerification:DomainVerification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     domainName = registerOutput<String>('domainName');
     lastVerifiedTime = registerOutput<String>('lastVerifiedTime');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     txtRecordName = registerOutput<String>('txtRecordName');
     txtRecordValue = registerOutput<String>('txtRecordValue');
   }
@@ -428,8 +462,20 @@ class DomainVerification extends pulumi.CustomResource {
     lastVerifiedTime = registerOutput<String>('lastVerifiedTime');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     txtRecordName = registerOutput<String>('txtRecordName');
     txtRecordValue = registerOutput<String>('txtRecordValue');
   }

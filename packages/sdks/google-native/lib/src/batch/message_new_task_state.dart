@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The new task state.
-enum MessageNewTaskState implements pulumi.PulumiEnum<String> {
+enum MessageNewTaskState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   pending("PENDING"),
   assigned("ASSIGNED"),
@@ -10,16 +11,14 @@ enum MessageNewTaskState implements pulumi.PulumiEnum<String> {
   succeeded("SUCCEEDED"),
   unexecuted("UNEXECUTED");
 
-  const MessageNewTaskState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MessageNewTaskState fromValue(String value) {
-    for (final item in MessageNewTaskState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MessageNewTaskState value: $value');
-  }
+  static MessageNewTaskState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "PENDING" => .pending,
+    "ASSIGNED" => .assigned,
+    "RUNNING" => .running,
+    "FAILED" => .failed,
+    "SUCCEEDED" => .succeeded,
+    "UNEXECUTED" => .unexecuted,
+    _ => throw ArgumentError('Unknown MessageNewTaskState value: $value'),
+  };
 }

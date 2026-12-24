@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A system service running on a compute.
-class SystemServiceResponse {
+class const SystemServiceResponse({
   /// Public IP address
-  final pulumi.Input<String> publicIpAddress;
+  required final pulumi.Input<String> publicIpAddress,
+
   /// The type of this system service.
-  final pulumi.Input<String> systemServiceType;
+  required final pulumi.Input<String> systemServiceType,
+
   /// The version for this type.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SystemServiceResponse].
-  /// [publicIpAddress] Public IP address
-  /// [systemServiceType] The type of this system service.
-  /// [version] The version for this type.
-  const SystemServiceResponse({
-    required this.publicIpAddress,
-    required this.systemServiceType,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publicIpAddress': publicIpAddress,
@@ -29,11 +21,17 @@ class SystemServiceResponse {
     };
   }
 
-  factory SystemServiceResponse.fromMap(Map<String, dynamic> map) {
-    return SystemServiceResponse(
-      publicIpAddress: pulumi.Input.fromValue(map['publicIpAddress'] as String),
-      systemServiceType: pulumi.Input.fromValue(map['systemServiceType'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicIpAddress: pulumi.decodeInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
+      systemServiceType: pulumi.decodeInput(
+        map['systemServiceType'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

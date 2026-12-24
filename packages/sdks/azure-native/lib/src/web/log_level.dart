@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log level.
-enum LogLevel implements pulumi.PulumiEnum<String> {
+enum LogLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueOff("Off"),
   valueVerbose("Verbose"),
   valueInformation("Information"),
   valueWarning("Warning"),
   valueError("Error");
 
-  const LogLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LogLevel fromValue(String value) {
-    for (final item in LogLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LogLevel value: $value');
-  }
+  static LogLevel fromValue(String value) => switch (value) {
+    "Off" => .valueOff,
+    "Verbose" => .valueVerbose,
+    "Information" => .valueInformation,
+    "Warning" => .valueWarning,
+    "Error" => .valueError,
+    _ => throw ArgumentError('Unknown LogLevel value: $value'),
+  };
 }

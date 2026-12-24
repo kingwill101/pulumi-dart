@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A value indicating the type authentication to use for automation Account.
-enum AutomationAccountAuthenticationType implements pulumi.PulumiEnum<String> {
+enum AutomationAccountAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueRunAsAccount("RunAsAccount"),
   valueSystemAssignedIdentity("SystemAssignedIdentity");
 
-  const AutomationAccountAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutomationAccountAuthenticationType fromValue(String value) {
-    for (final item in AutomationAccountAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutomationAccountAuthenticationType value: $value');
-  }
+  static AutomationAccountAuthenticationType fromValue(String value) =>
+      switch (value) {
+        "RunAsAccount" => .valueRunAsAccount,
+        "SystemAssignedIdentity" => .valueSystemAssignedIdentity,
+        _ => throw ArgumentError(
+          'Unknown AutomationAccountAuthenticationType value: $value',
+        ),
+      };
 }

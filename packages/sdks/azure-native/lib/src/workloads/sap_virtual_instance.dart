@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_rgconfiguration_response.dart';
 import 'sap_virtual_instance_args.dart';
 import 'sapvirtual_instance_error_response.dart';
@@ -23227,36 +23228,53 @@ import 'system_data_response.dart';
 class SapVirtualInstance extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Defines if the SAP system is being created using Azure Center for SAP solutions (ACSS) or if an existing SAP system is being registered with ACSS
   late final pulumi.Output<dynamic> configuration;
+
   /// Defines the environment type - Production/Non Production.
   late final pulumi.Output<String> environment;
+
   /// Indicates any errors on the Virtual Instance for SAP solutions resource.
   late final pulumi.Output<SAPVirtualInstanceErrorResponse> errors;
+
   /// Defines the health of SAP Instances.
   late final pulumi.Output<String> health;
+
   /// The managed service identities assigned to this resource.
   late final pulumi.Output<SAPVirtualInstanceIdentityResponse?> identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Managed resource group configuration
-  late final pulumi.Output<ManagedRGConfigurationResponse?> managedResourceGroupConfiguration;
+  late final pulumi.Output<ManagedRGConfigurationResponse?>
+  managedResourceGroupConfiguration;
+
   /// Specifies the network access configuration for the resources that will be deployed in the Managed Resource Group. The options to choose from are Public and Private. If 'Private' is chosen, the Storage Account service tag should be enabled on the subnets in which the SAP VMs exist. This is required for establishing connectivity between VM extensions and the managed resource group storage account. This setting is currently applicable only to Storage Account. Learn more here https://go.microsoft.com/fwlink/?linkid=2247228
   late final pulumi.Output<String?> managedResourcesNetworkAccessType;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Defines the provisioning states.
   late final pulumi.Output<String> provisioningState;
+
   /// Defines the SAP Product type.
   late final pulumi.Output<String> sapProduct;
+
   /// Defines the Virtual Instance for SAP state.
   late final pulumi.Output<String> state;
+
   /// Defines the SAP Instance status.
   late final pulumi.Output<String> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -23269,27 +23287,58 @@ class SapVirtualInstance extends pulumi.CustomResource {
     SapVirtualInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:workloads:SapVirtualInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:workloads:SapVirtualInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     configuration = registerOutput<dynamic>('configuration');
     environment = registerOutput<String>('environment');
-    errors = registerOutput<SAPVirtualInstanceErrorResponse>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPVirtualInstanceErrorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errors = registerOutput<SAPVirtualInstanceErrorResponse>(
+      'errors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPVirtualInstanceErrorResponse.fromMap,
+      ),
+    );
     health = registerOutput<String>('health');
-    identity = registerOutput<SAPVirtualInstanceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPVirtualInstanceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SAPVirtualInstanceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPVirtualInstanceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    managedResourceGroupConfiguration = registerOutput<ManagedRGConfigurationResponse?>('managedResourceGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRGConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourcesNetworkAccessType = registerOutput<String?>('managedResourcesNetworkAccessType');
+    managedResourceGroupConfiguration =
+        registerOutput<ManagedRGConfigurationResponse?>(
+          'managedResourceGroupConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedRGConfigurationResponse.fromMap,
+          ),
+        );
+    managedResourcesNetworkAccessType = registerOutput<String?>(
+      'managedResourcesNetworkAccessType',
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     sapProduct = registerOutput<String>('sapProduct');
     state = registerOutput<String>('state');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -23305,19 +23354,50 @@ class SapVirtualInstance extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     configuration = registerOutput<dynamic>('configuration');
     environment = registerOutput<String>('environment');
-    errors = registerOutput<SAPVirtualInstanceErrorResponse>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPVirtualInstanceErrorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errors = registerOutput<SAPVirtualInstanceErrorResponse>(
+      'errors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPVirtualInstanceErrorResponse.fromMap,
+      ),
+    );
     health = registerOutput<String>('health');
-    identity = registerOutput<SAPVirtualInstanceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPVirtualInstanceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SAPVirtualInstanceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPVirtualInstanceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    managedResourceGroupConfiguration = registerOutput<ManagedRGConfigurationResponse?>('managedResourceGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedRGConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourcesNetworkAccessType = registerOutput<String?>('managedResourcesNetworkAccessType');
-    this.name = registerOutput<String>('name');
+    managedResourceGroupConfiguration =
+        registerOutput<ManagedRGConfigurationResponse?>(
+          'managedResourceGroupConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedRGConfigurationResponse.fromMap,
+          ),
+        );
+    managedResourcesNetworkAccessType = registerOutput<String?>(
+      'managedResourcesNetworkAccessType',
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     sapProduct = registerOutput<String>('sapProduct');
     state = registerOutput<String>('state');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

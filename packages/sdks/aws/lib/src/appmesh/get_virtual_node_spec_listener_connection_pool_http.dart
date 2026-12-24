@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecListenerConnectionPoolHttp {
+class const GetVirtualNodeSpecListenerConnectionPoolHttp({
   /// Maximum number of outbound TCP connections Envoy can establish concurrently with all hosts in upstream cluster.
-  final pulumi.Input<int> maxConnections;
+  required final pulumi.Input<int> maxConnections,
+
   /// Number of overflowing requests after `maxConnections` Envoy will queue to upstream cluster.
-  final pulumi.Input<int> maxPendingRequests;
-
-  /// Creates a new [GetVirtualNodeSpecListenerConnectionPoolHttp].
-  /// [maxConnections] Maximum number of outbound TCP connections Envoy can establish concurrently with all hosts in upstream cluster.
-  /// [maxPendingRequests] Number of overflowing requests after `maxConnections` Envoy will queue to upstream cluster.
-  const GetVirtualNodeSpecListenerConnectionPoolHttp({
-    required this.maxConnections,
-    required this.maxPendingRequests,
-  });
-
+  required final pulumi.Input<int> maxPendingRequests,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxConnections': maxConnections,
@@ -23,10 +16,16 @@ class GetVirtualNodeSpecListenerConnectionPoolHttp {
     };
   }
 
-  factory GetVirtualNodeSpecListenerConnectionPoolHttp.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecListenerConnectionPoolHttp(
-      maxConnections: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxConnections'])),
-      maxPendingRequests: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPendingRequests'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxConnections: pulumi.decodeInput(
+        map['maxConnections'],
+        pulumi.decodeInt,
+      ),
+      maxPendingRequests: pulumi.decodeInput(
+        map['maxPendingRequests'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

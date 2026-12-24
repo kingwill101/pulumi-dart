@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Volume relocation properties
-class VolumeRelocationProperties {
+class const VolumeRelocationProperties({
   /// Has relocation been requested for this volume
-  final pulumi.Input<bool?>? relocationRequested;
-
-  /// Creates a new [VolumeRelocationProperties].
-  /// [relocationRequested] Has relocation been requested for this volume
-  const VolumeRelocationProperties({
-    this.relocationRequested,
-  });
-
+  final pulumi.Input<bool?>? relocationRequested,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'relocationRequested': ?relocationRequested,
-    };
+    return <String, dynamic>{'relocationRequested': ?relocationRequested};
   }
 
-  factory VolumeRelocationProperties.fromMap(Map<String, dynamic> map) {
-    return VolumeRelocationProperties(
-      relocationRequested: (() { final guardedValue = map['relocationRequested']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      relocationRequested: pulumi.decodeOptionalInput(
+        map['relocationRequested'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

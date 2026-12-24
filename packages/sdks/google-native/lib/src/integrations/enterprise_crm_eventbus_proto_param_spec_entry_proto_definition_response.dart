@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse {
+class const EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse({
   /// The fully-qualified proto name. This message, for example, would be "enterprise.crm.eventbus.proto.ParamSpecEntry.ProtoDefinition".
-  final pulumi.Input<String> fullName;
+  required final pulumi.Input<String> fullName,
+
   /// Path to the proto file that contains the message type's definition.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse].
-  /// [fullName] The fully-qualified proto name. This message, for example, would be "enterprise.crm.eventbus.proto.ParamSpecEntry.ProtoDefinition".
-  /// [path] Path to the proto file that contains the message type's definition.
-  const EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse({
-    required this.fullName,
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fullName': fullName,
-      'path': path,
-    };
+    return <String, dynamic>{'fullName': fullName, 'path': path};
   }
 
-  factory EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinitionResponse(
-      fullName: pulumi.Input.fromValue(map['fullName'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fullName: pulumi.decodeInput(map['fullName'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
     );
   }
 }

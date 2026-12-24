@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeveloperApp.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_developer_app_args_doc}
-class GetDeveloperAppArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> developerId;
-  final pulumi.Input<String?>? entity;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String?>? query;
-
-  /// Creates a new [GetDeveloperAppArgs].
-  /// [appId] Required.
-  /// [developerId] Required.
-  /// [entity] Optional.
-  /// [organizationId] Required.
-  /// [query] Optional.
-  const GetDeveloperAppArgs({
-    required this.appId,
-    required this.developerId,
-    this.entity,
-    required this.organizationId,
-    this.query,
-  });
-
+class const GetDeveloperAppArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> developerId,
+  final pulumi.Input<String?>? entity,
+  required final pulumi.Input<String> organizationId,
+  final pulumi.Input<String?>? query,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -37,13 +23,16 @@ class GetDeveloperAppArgs {
     };
   }
 
-  factory GetDeveloperAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeveloperAppArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      developerId: pulumi.Input.fromValue(map['developerId'] as String),
-      entity: (() { final guardedValue = map['entity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      query: (() { final guardedValue = map['query']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      developerId: pulumi.decodeInput(map['developerId'], pulumi.decodeString),
+      entity: pulumi.decodeOptionalInput(map['entity'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      query: pulumi.decodeOptionalInput(map['query'], pulumi.decodeString),
     );
   }
 }

@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNelSetting.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_nel_setting_get_nel_setting_args_doc}
-class GetNelSettingArgs {
+class const GetNelSettingArgs({
   /// Identifier of the zone.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetNelSettingArgs].
-  /// [zoneId] Identifier of the zone.
-  const GetNelSettingArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetNelSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetNelSettingArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

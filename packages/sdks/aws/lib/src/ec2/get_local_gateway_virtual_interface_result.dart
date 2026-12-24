@@ -1,70 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_local_gateway_virtual_interface_filter.dart';
 
 /// Result data returned by getLocalGatewayVirtualInterface.
-class GetLocalGatewayVirtualInterfaceResult {
-  final List<GetLocalGatewayVirtualInterfaceFilter>? filters;
-  final String? id;
+class const GetLocalGatewayVirtualInterfaceResult({
+  final List<GetLocalGatewayVirtualInterfaceFilter>? filters,
+  final String? id,
+
   /// Local address.
-  final String? localAddress;
+  final String? localAddress,
+
   /// Border Gateway Protocol (BGP) Autonomous System Number (ASN) of the EC2 Local Gateway.
-  final int? localBgpAsn;
+  final int? localBgpAsn,
+
   /// Identifier of the EC2 Local Gateway.
-  final String? localGatewayId;
+  final String? localGatewayId,
+
   /// Identifier of the EC2 Local Gateway Virtual Interface Group.
-  final String? localGatewayVirtualInterfaceGroupId;
-  final List<String>? localGatewayVirtualInterfaceIds;
+  final String? localGatewayVirtualInterfaceGroupId,
+  final List<String>? localGatewayVirtualInterfaceIds,
+
   /// Identifier of the Outpost LAG.
-  final String? outpostLagId;
+  final String? outpostLagId,
+
   /// Peer address.
-  final String? peerAddress;
+  final String? peerAddress,
+
   /// Border Gateway Protocol (BGP) Autonomous System Number (ASN) of the peer.
-  final int? peerBgpAsn;
-  final String? region;
-  final Map<String, String>? tags;
+  final int? peerBgpAsn,
+  final String? region,
+  final Map<String, String>? tags,
+
   /// Virtual Local Area Network.
-  final int? vlan;
-
-  /// Creates a new [GetLocalGatewayVirtualInterfaceResult].
-  /// [filters] Optional.
-  /// [id] Optional.
-  /// [localAddress] Local address.
-  /// [localBgpAsn] Border Gateway Protocol (BGP) Autonomous System Number (ASN) of the EC2 Local Gateway.
-  /// [localGatewayId] Identifier of the EC2 Local Gateway.
-  /// [localGatewayVirtualInterfaceGroupId] Identifier of the EC2 Local Gateway Virtual Interface Group.
-  /// [localGatewayVirtualInterfaceIds] Optional.
-  /// [outpostLagId] Identifier of the Outpost LAG.
-  /// [peerAddress] Peer address.
-  /// [peerBgpAsn] Border Gateway Protocol (BGP) Autonomous System Number (ASN) of the peer.
-  /// [region] Optional.
-  /// [tags] Optional.
-  /// [vlan] Virtual Local Area Network.
-  const GetLocalGatewayVirtualInterfaceResult({
-    this.filters,
-    this.id,
-    this.localAddress,
-    this.localBgpAsn,
-    this.localGatewayId,
-    this.localGatewayVirtualInterfaceGroupId,
-    this.localGatewayVirtualInterfaceIds,
-    this.outpostLagId,
-    this.peerAddress,
-    this.peerBgpAsn,
-    this.region,
-    this.tags,
-    this.vlan,
-  });
-
+  final int? vlan,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetLocalGatewayVirtualInterfaceFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetLocalGatewayVirtualInterfaceFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'localAddress': ?localAddress,
       'localBgpAsn': ?localBgpAsn,
       'localGatewayId': ?localGatewayId,
-      'localGatewayVirtualInterfaceGroupId': ?localGatewayVirtualInterfaceGroupId,
+      'localGatewayVirtualInterfaceGroupId':
+          ?localGatewayVirtualInterfaceGroupId,
       'localGatewayVirtualInterfaceIds': ?localGatewayVirtualInterfaceIds,
       'outpostLagId': ?outpostLagId,
       'peerAddress': ?peerAddress,
@@ -75,21 +62,48 @@ class GetLocalGatewayVirtualInterfaceResult {
     };
   }
 
-  factory GetLocalGatewayVirtualInterfaceResult.fromMap(Map<String, dynamic> map) {
-    return GetLocalGatewayVirtualInterfaceResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetLocalGatewayVirtualInterfaceFilter>(guardedValue, (value) => GetLocalGatewayVirtualInterfaceFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localAddress: (() { final guardedValue = map['localAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localBgpAsn: (() { final guardedValue = map['localBgpAsn']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      localGatewayId: (() { final guardedValue = map['localGatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localGatewayVirtualInterfaceGroupId: (() { final guardedValue = map['localGatewayVirtualInterfaceGroupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localGatewayVirtualInterfaceIds: (() { final guardedValue = map['localGatewayVirtualInterfaceIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      outpostLagId: (() { final guardedValue = map['outpostLagId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peerAddress: (() { final guardedValue = map['peerAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peerBgpAsn: (() { final guardedValue = map['peerBgpAsn']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      vlan: (() { final guardedValue = map['vlan']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLocalGatewayVirtualInterfaceFilter.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      localAddress: pulumi.decodeOptional(
+        map['localAddress'],
+        pulumi.decodeString,
+      ),
+      localBgpAsn: pulumi.decodeOptional(map['localBgpAsn'], pulumi.decodeInt),
+      localGatewayId: pulumi.decodeOptional(
+        map['localGatewayId'],
+        pulumi.decodeString,
+      ),
+      localGatewayVirtualInterfaceGroupId: pulumi.decodeOptional(
+        map['localGatewayVirtualInterfaceGroupId'],
+        pulumi.decodeString,
+      ),
+      localGatewayVirtualInterfaceIds: pulumi.decodeOptional(
+        map['localGatewayVirtualInterfaceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      outpostLagId: pulumi.decodeOptional(
+        map['outpostLagId'],
+        pulumi.decodeString,
+      ),
+      peerAddress: pulumi.decodeOptional(
+        map['peerAddress'],
+        pulumi.decodeString,
+      ),
+      peerBgpAsn: pulumi.decodeOptional(map['peerBgpAsn'], pulumi.decodeInt),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vlan: pulumi.decodeOptional(map['vlan'], pulumi.decodeInt),
     );
   }
 }

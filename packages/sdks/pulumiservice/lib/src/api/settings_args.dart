@@ -6,56 +6,40 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Settings.
 /// {@endtemplate}
 /// {@macro pulumi_api_deployments_settings_args_doc}
-class SettingsArgs {
+class const SettingsArgs({
   /// The identifier of the agent pool to use for deployments.
-  final pulumi.Input<String?>? agentPoolID;
+  final pulumi.Input<String?>? agentPoolID,
+
   /// Cache options for the deployment.
-  final pulumi.Input<dynamic>? cacheOptions;
+  final pulumi.Input<dynamic>? cacheOptions,
+
   /// The executor context defining the execution environment.
-  final pulumi.Input<dynamic>? executorContext;
+  final pulumi.Input<dynamic>? executorContext,
+
   /// GitHub-specific deployment settings
-  final pulumi.Input<dynamic>? gitHub;
+  final pulumi.Input<dynamic>? gitHub,
+
   /// The operation context defining pre-run and post-run commands and environment variables.
-  final pulumi.Input<dynamic>? operationContext;
+  final pulumi.Input<dynamic>? operationContext,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
+  required final pulumi.Input<String> orgName,
+
   /// The project name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The source context defining where the source code is located.
-  final pulumi.Input<dynamic>? sourceContext;
+  final pulumi.Input<dynamic>? sourceContext,
+
   /// The stack name
-  final pulumi.Input<String> stackName;
+  required final pulumi.Input<String> stackName,
+
   /// A tag to identify the deployment settings configuration.
-  final pulumi.Input<String?>? tag;
+  final pulumi.Input<String?>? tag,
+
   /// VCS provider settings
-  final pulumi.Input<dynamic>? vcs;
-
-  /// Creates a new [SettingsArgs].
-  /// [agentPoolID] The identifier of the agent pool to use for deployments.
-  /// [cacheOptions] Cache options for the deployment.
-  /// [executorContext] The executor context defining the execution environment.
-  /// [gitHub] GitHub-specific deployment settings
-  /// [operationContext] The operation context defining pre-run and post-run commands and environment variables.
-  /// [orgName] The organization name
-  /// [projectName] The project name
-  /// [sourceContext] The source context defining where the source code is located.
-  /// [stackName] The stack name
-  /// [tag] A tag to identify the deployment settings configuration.
-  /// [vcs] VCS provider settings
-  const SettingsArgs({
-    this.agentPoolID,
-    this.cacheOptions,
-    this.executorContext,
-    this.gitHub,
-    this.operationContext,
-    required this.orgName,
-    required this.projectName,
-    this.sourceContext,
-    required this.stackName,
-    this.tag,
-    this.vcs,
-  });
-
+  final pulumi.Input<dynamic>? vcs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentPoolID': ?agentPoolID,
@@ -72,19 +56,34 @@ class SettingsArgs {
     };
   }
 
-  factory SettingsArgs.fromMap(Map<String, dynamic> map) {
-    return SettingsArgs(
-      agentPoolID: (() { final guardedValue = map['agentPoolID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheOptions: (() { final guardedValue = map['cacheOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      executorContext: (() { final guardedValue = map['executorContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      gitHub: (() { final guardedValue = map['gitHub']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      operationContext: (() { final guardedValue = map['operationContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      sourceContext: (() { final guardedValue = map['sourceContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      stackName: pulumi.Input.fromValue(map['stackName'] as String),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vcs: (() { final guardedValue = map['vcs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentPoolID: pulumi.decodeOptionalInput(
+        map['agentPoolID'],
+        pulumi.decodeString,
+      ),
+      cacheOptions: pulumi.decodeOptionalInput(
+        map['cacheOptions'],
+        (value) => value,
+      ),
+      executorContext: pulumi.decodeOptionalInput(
+        map['executorContext'],
+        (value) => value,
+      ),
+      gitHub: pulumi.decodeOptionalInput(map['gitHub'], (value) => value),
+      operationContext: pulumi.decodeOptionalInput(
+        map['operationContext'],
+        (value) => value,
+      ),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      sourceContext: pulumi.decodeOptionalInput(
+        map['sourceContext'],
+        (value) => value,
+      ),
+      stackName: pulumi.decodeInput(map['stackName'], pulumi.decodeString),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
+      vcs: pulumi.decodeOptionalInput(map['vcs'], (value) => value),
     );
   }
 }

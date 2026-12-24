@@ -2,38 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalNodePoolNodePoolConfigTaint {
+class const BareMetalNodePoolNodePoolConfigTaint({
   /// Specifies the nodes operating system (default: LINUX).
   /// Possible values are: `EFFECT_UNSPECIFIED`, `PREFER_NO_SCHEDULE`, `NO_EXECUTE`.
-  final pulumi.Input<String?>? effect;
+  final pulumi.Input<String?>? effect,
+
   /// Key associated with the effect.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Value associated with the effect.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [BareMetalNodePoolNodePoolConfigTaint].
-  /// [effect] Specifies the nodes operating system (default: LINUX).
-  /// [key] Key associated with the effect.
-  /// [value] Value associated with the effect.
-  const BareMetalNodePoolNodePoolConfigTaint({
-    this.effect,
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'effect': ?effect,
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'effect': ?effect, 'key': ?key, 'value': ?value};
   }
 
-  factory BareMetalNodePoolNodePoolConfigTaint.fromMap(Map<String, dynamic> map) {
-    return BareMetalNodePoolNodePoolConfigTaint(
-      effect: (() { final guardedValue = map['effect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effect: pulumi.decodeOptionalInput(map['effect'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

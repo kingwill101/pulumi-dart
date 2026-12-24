@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions {
+class const FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions({
   /// Method for setting up document ID. Valid values: `FIREHOSE_DEFAULT`, `NO_DOCUMENT_ID`.
-  final pulumi.Input<String> defaultDocumentIdFormat;
-
-  /// Creates a new [FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions].
-  /// [defaultDocumentIdFormat] Method for setting up document ID. Valid values: `FIREHOSE_DEFAULT`, `NO_DOCUMENT_ID`.
-  const FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions({
-    required this.defaultDocumentIdFormat,
-  });
-
+  required final pulumi.Input<String> defaultDocumentIdFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultDocumentIdFormat': defaultDocumentIdFormat,
     };
   }
 
-  factory FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamOpensearchConfigurationDocumentIdOptions(
-      defaultDocumentIdFormat: pulumi.Input.fromValue(map['defaultDocumentIdFormat'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultDocumentIdFormat: pulumi.decodeInput(
+        map['defaultDocumentIdFormat'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

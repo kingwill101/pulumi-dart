@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class NotificationPropertiesResponse {
   /// Where the notification should be sent. For email, it should follow email format.
   final pulumi.Input<String> destination;
+
   /// Tells if the notification is enabled or not.
   final pulumi.Input<bool?>? disabled;
+
   /// The language the notification should be sent on.
   final pulumi.Input<String> language;
+
   /// Type of notification to be sent.
   final pulumi.Input<String> type;
 
@@ -18,7 +21,7 @@ class NotificationPropertiesResponse {
   /// [disabled] Tells if the notification is enabled or not.
   /// [language] The language the notification should be sent on.
   /// [type] Type of notification to be sent.
-  NotificationPropertiesResponse({
+  new({
     required this.destination,
     pulumi.Input<bool?>? disabled,
     required this.language,
@@ -34,12 +37,12 @@ class NotificationPropertiesResponse {
     };
   }
 
-  factory NotificationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return NotificationPropertiesResponse(
-      destination: pulumi.Input.fromValue(map['destination'] as String),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      language: pulumi.Input.fromValue(map['language'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeInput(map['destination'], pulumi.decodeString),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      language: pulumi.decodeInput(map['language'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

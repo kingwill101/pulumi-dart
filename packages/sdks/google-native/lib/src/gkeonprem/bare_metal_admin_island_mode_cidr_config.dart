@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BareMetalAdminIslandModeCidrConfig specifies the cluster CIDR configuration while running in island mode.
-class BareMetalAdminIslandModeCidrConfig {
+class const BareMetalAdminIslandModeCidrConfig({
   /// All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation.
-  final pulumi.Input<List<String>> podAddressCidrBlocks;
+  required final pulumi.Input<List<String>> podAddressCidrBlocks,
+
   /// All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation.
-  final pulumi.Input<List<String>> serviceAddressCidrBlocks;
-
-  /// Creates a new [BareMetalAdminIslandModeCidrConfig].
-  /// [podAddressCidrBlocks] All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation.
-  /// [serviceAddressCidrBlocks] All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation.
-  const BareMetalAdminIslandModeCidrConfig({
-    required this.podAddressCidrBlocks,
-    required this.serviceAddressCidrBlocks,
-  });
-
+  required final pulumi.Input<List<String>> serviceAddressCidrBlocks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'podAddressCidrBlocks': podAddressCidrBlocks,
@@ -24,10 +17,16 @@ class BareMetalAdminIslandModeCidrConfig {
     };
   }
 
-  factory BareMetalAdminIslandModeCidrConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminIslandModeCidrConfig(
-      podAddressCidrBlocks: pulumi.Input.fromValue((map['podAddressCidrBlocks'] as List).cast<String>()),
-      serviceAddressCidrBlocks: pulumi.Input.fromValue((map['serviceAddressCidrBlocks'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      podAddressCidrBlocks: pulumi.decodeInput(
+        map['podAddressCidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceAddressCidrBlocks: pulumi.decodeInput(
+        map['serviceAddressCidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

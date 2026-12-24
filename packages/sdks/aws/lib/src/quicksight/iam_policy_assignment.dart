@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iam_policy_assignment_args.dart';
 import 'iam_policy_assignment_identities.dart';
 import 'iam_policy_assignment_state.dart';
@@ -165,20 +166,27 @@ import 'iam_policy_assignment_state.dart';
 class IamPolicyAssignment extends pulumi.CustomResource {
   /// Assignment ID.
   late final pulumi.Output<String> assignmentId;
+
   /// Name of the assignment.
   late final pulumi.Output<String> assignmentName;
+
   /// Status of the assignment. Valid values are `ENABLED`, `DISABLED`, and `DRAFT`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> assignmentStatus;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Amazon QuickSight users, groups, or both to assign the policy to. See `identities` block.
   late final pulumi.Output<IamPolicyAssignmentIdentities?> identities;
+
   /// Namespace that contains the assignment. Defaults to `default`.
   late final pulumi.Output<String> namespace;
+
   /// ARN of the IAM policy to apply to the Amazon QuickSight users and groups specified in this assignment.
   late final pulumi.Output<String?> policyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -191,16 +199,22 @@ class IamPolicyAssignment extends pulumi.CustomResource {
     IamPolicyAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/iamPolicyAssignment:IamPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/iamPolicyAssignment:IamPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     assignmentId = registerOutput<String>('assignmentId');
     assignmentName = registerOutput<String>('assignmentName');
     assignmentStatus = registerOutput<String>('assignmentStatus');
     awsAccountId = registerOutput<String>('awsAccountId');
-    identities = registerOutput<IamPolicyAssignmentIdentities?>('identities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamPolicyAssignmentIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identities = registerOutput<IamPolicyAssignmentIdentities?>(
+      'identities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IamPolicyAssignmentIdentities.fromMap,
+      ),
+    );
     namespace = registerOutput<String>('namespace');
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
@@ -225,16 +239,22 @@ class IamPolicyAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/iamPolicyAssignment:IamPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/iamPolicyAssignment:IamPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assignmentId = registerOutput<String>('assignmentId');
     assignmentName = registerOutput<String>('assignmentName');
     assignmentStatus = registerOutput<String>('assignmentStatus');
     awsAccountId = registerOutput<String>('awsAccountId');
-    identities = registerOutput<IamPolicyAssignmentIdentities?>('identities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamPolicyAssignmentIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identities = registerOutput<IamPolicyAssignmentIdentities?>(
+      'identities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IamPolicyAssignmentIdentities.fromMap,
+      ),
+    );
     namespace = registerOutput<String>('namespace');
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
@@ -253,7 +273,13 @@ class IamPolicyAssignment extends pulumi.CustomResource {
     assignmentName = registerOutput<String>('assignmentName');
     assignmentStatus = registerOutput<String>('assignmentStatus');
     awsAccountId = registerOutput<String>('awsAccountId');
-    identities = registerOutput<IamPolicyAssignmentIdentities?>('identities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IamPolicyAssignmentIdentities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identities = registerOutput<IamPolicyAssignmentIdentities?>(
+      'identities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IamPolicyAssignmentIdentities.fromMap,
+      ),
+    );
     namespace = registerOutput<String>('namespace');
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');

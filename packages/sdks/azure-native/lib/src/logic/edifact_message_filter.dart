@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Edifact message filter for odata query.
-class EdifactMessageFilter {
+class const EdifactMessageFilter({
   /// The message filter type.
-  final pulumi.Input<dynamic> messageFilterType;
-
-  /// Creates a new [EdifactMessageFilter].
-  /// [messageFilterType] The message filter type.
-  const EdifactMessageFilter({
-    required this.messageFilterType,
-  });
-
+  required final pulumi.Input<dynamic> messageFilterType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'messageFilterType': messageFilterType,
-    };
+    return <String, dynamic>{'messageFilterType': messageFilterType};
   }
 
-  factory EdifactMessageFilter.fromMap(Map<String, dynamic> map) {
-    return EdifactMessageFilter(
-      messageFilterType: pulumi.Input.fromValue(map['messageFilterType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      messageFilterType: pulumi.decodeInput(
+        map['messageFilterType'],
+        (value) => value,
+      ),
     );
   }
 }

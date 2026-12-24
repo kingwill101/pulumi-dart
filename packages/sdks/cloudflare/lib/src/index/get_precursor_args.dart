@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrecursor.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_precursor_get_precursor_args_doc}
-class GetPrecursorArgs {
+class const GetPrecursorArgs({
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetPrecursorArgs].
-  /// [zoneId] Identifier.
-  const GetPrecursorArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetPrecursorArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrecursorArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

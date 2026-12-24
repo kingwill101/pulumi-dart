@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A backup's position in a quantity-based retention queue, of backups with the same source cluster and type, with length, retention, specified by the backup's retention policy. Once the position is greater than the retention, the backup is eligible to be garbage collected. Example: 5 backups from the same source cluster and type with a quantity-based retention of 3 and denoted by backup_id (position, retention). Safe: backup_5 (1, 3), backup_4, (2, 3), backup_3 (3, 3). Awaiting garbage collection: backup_2 (4, 3), backup_1 (5, 3)
-class QuantityBasedExpiryResponseAlloydbV1beta {
+class const QuantityBasedExpiryResponseAlloydbV1beta({
   /// The backup's position among its backups with the same source cluster and type, by descending chronological order create time(i.e. newest first).
-  final pulumi.Input<int> retentionCount;
+  required final pulumi.Input<int> retentionCount,
+
   /// The length of the quantity-based queue, specified by the backup's retention policy.
-  final pulumi.Input<int> totalRetentionCount;
-
-  /// Creates a new [QuantityBasedExpiryResponseAlloydbV1beta].
-  /// [retentionCount] The backup's position among its backups with the same source cluster and type, by descending chronological order create time(i.e. newest first).
-  /// [totalRetentionCount] The length of the quantity-based queue, specified by the backup's retention policy.
-  const QuantityBasedExpiryResponseAlloydbV1beta({
-    required this.retentionCount,
-    required this.totalRetentionCount,
-  });
-
+  required final pulumi.Input<int> totalRetentionCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'retentionCount': retentionCount,
@@ -24,10 +17,16 @@ class QuantityBasedExpiryResponseAlloydbV1beta {
     };
   }
 
-  factory QuantityBasedExpiryResponseAlloydbV1beta.fromMap(Map<String, dynamic> map) {
-    return QuantityBasedExpiryResponseAlloydbV1beta(
-      retentionCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionCount'])),
-      totalRetentionCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalRetentionCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retentionCount: pulumi.decodeInput(
+        map['retentionCount'],
+        pulumi.decodeInt,
+      ),
+      totalRetentionCount: pulumi.decodeInput(
+        map['totalRetentionCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

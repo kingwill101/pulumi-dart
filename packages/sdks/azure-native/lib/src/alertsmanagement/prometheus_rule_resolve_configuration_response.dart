@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Prometheus alert rule configuration.
-class PrometheusRuleResolveConfigurationResponse {
+class const PrometheusRuleResolveConfigurationResponse({
   /// Enable alert auto-resolution.
-  final pulumi.Input<bool?>? autoResolved;
+  final pulumi.Input<bool?>? autoResolved,
+
   /// Alert auto-resolution timeout.
-  final pulumi.Input<String?>? timeToResolve;
-
-  /// Creates a new [PrometheusRuleResolveConfigurationResponse].
-  /// [autoResolved] Enable alert auto-resolution.
-  /// [timeToResolve] Alert auto-resolution timeout.
-  const PrometheusRuleResolveConfigurationResponse({
-    this.autoResolved,
-    this.timeToResolve,
-  });
-
+  final pulumi.Input<String?>? timeToResolve,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoResolved': ?autoResolved,
@@ -24,10 +17,16 @@ class PrometheusRuleResolveConfigurationResponse {
     };
   }
 
-  factory PrometheusRuleResolveConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return PrometheusRuleResolveConfigurationResponse(
-      autoResolved: (() { final guardedValue = map['autoResolved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      timeToResolve: (() { final guardedValue = map['timeToResolve']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoResolved: pulumi.decodeOptionalInput(
+        map['autoResolved'],
+        pulumi.decodeBool,
+      ),
+      timeToResolve: pulumi.decodeOptionalInput(
+        map['timeToResolve'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

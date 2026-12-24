@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Service.
 /// {@endtemplate}
 /// {@macro pulumi_windowsiot_service_args_doc}
-class ServiceArgs {
+class const ServiceArgs({
   /// Windows IoT Device Service OEM AAD domain
-  final pulumi.Input<String?>? adminDomainName;
+  final pulumi.Input<String?>? adminDomainName,
+
   /// Windows IoT Device Service ODM AAD domain
-  final pulumi.Input<String?>? billingDomainName;
+  final pulumi.Input<String?>? billingDomainName,
+
   /// The name of the Windows IoT Device Service.
-  final pulumi.Input<String?>? deviceName;
+  final pulumi.Input<String?>? deviceName,
+
   /// The Azure Region where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Windows IoT Device Service notes.
-  final pulumi.Input<String?>? notes;
+  final pulumi.Input<String?>? notes,
+
   /// Windows IoT Device Service device allocation,
-  final pulumi.Input<double?>? quantity;
+  final pulumi.Input<double?>? quantity,
+
   /// The name of the resource group that contains the Windows IoT Device Service.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ServiceArgs].
-  /// [adminDomainName] Windows IoT Device Service OEM AAD domain
-  /// [billingDomainName] Windows IoT Device Service ODM AAD domain
-  /// [deviceName] The name of the Windows IoT Device Service.
-  /// [location] The Azure Region where the resource lives
-  /// [notes] Windows IoT Device Service notes.
-  /// [quantity] Windows IoT Device Service device allocation,
-  /// [resourceGroupName] The name of the resource group that contains the Windows IoT Device Service.
-  /// [tags] Resource tags.
-  const ServiceArgs({
-    this.adminDomainName,
-    this.billingDomainName,
-    this.deviceName,
-    this.location,
-    this.notes,
-    this.quantity,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminDomainName': ?adminDomainName,
@@ -57,16 +44,37 @@ class ServiceArgs {
     };
   }
 
-  factory ServiceArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceArgs(
-      adminDomainName: (() { final guardedValue = map['adminDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      billingDomainName: (() { final guardedValue = map['billingDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceName: (() { final guardedValue = map['deviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notes: (() { final guardedValue = map['notes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quantity: (() { final guardedValue = map['quantity']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminDomainName: pulumi.decodeOptionalInput(
+        map['adminDomainName'],
+        pulumi.decodeString,
+      ),
+      billingDomainName: pulumi.decodeOptionalInput(
+        map['billingDomainName'],
+        pulumi.decodeString,
+      ),
+      deviceName: pulumi.decodeOptionalInput(
+        map['deviceName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      notes: pulumi.decodeOptionalInput(map['notes'], pulumi.decodeString),
+      quantity: pulumi.decodeOptionalInput(
+        map['quantity'],
+        pulumi.decodeNumber,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

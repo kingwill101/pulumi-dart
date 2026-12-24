@@ -3,35 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GradientaiAgentRoute resources.
-class GradientaiAgentRouteState {
+class const GradientaiAgentRouteState({
   /// The UUID of the child agent.
-  final pulumi.Input<String?>? childAgentUuid;
+  final pulumi.Input<String?>? childAgentUuid,
+
   /// if-case condition for the route.
-  final pulumi.Input<String?>? ifCase;
+  final pulumi.Input<String?>? ifCase,
+
   /// The UUID of the parent agent.
-  final pulumi.Input<String?>? parentAgentUuid;
-  final pulumi.Input<bool?>? rollback;
+  final pulumi.Input<String?>? parentAgentUuid,
+  final pulumi.Input<bool?>? rollback,
+
   /// A name for the route.
-  final pulumi.Input<String?>? routeName;
+  final pulumi.Input<String?>? routeName,
+
   /// The UUID of the linkage
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [GradientaiAgentRouteState].
-  /// [childAgentUuid] The UUID of the child agent.
-  /// [ifCase] if-case condition for the route.
-  /// [parentAgentUuid] The UUID of the parent agent.
-  /// [rollback] Optional.
-  /// [routeName] A name for the route.
-  /// [uuid] The UUID of the linkage
-  const GradientaiAgentRouteState({
-    this.childAgentUuid,
-    this.ifCase,
-    this.parentAgentUuid,
-    this.rollback,
-    this.routeName,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childAgentUuid': ?childAgentUuid,
@@ -43,14 +31,23 @@ class GradientaiAgentRouteState {
     };
   }
 
-  factory GradientaiAgentRouteState.fromMap(Map<String, dynamic> map) {
-    return GradientaiAgentRouteState(
-      childAgentUuid: (() { final guardedValue = map['childAgentUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ifCase: (() { final guardedValue = map['ifCase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parentAgentUuid: (() { final guardedValue = map['parentAgentUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rollback: (() { final guardedValue = map['rollback']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      routeName: (() { final guardedValue = map['routeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childAgentUuid: pulumi.decodeOptionalInput(
+        map['childAgentUuid'],
+        pulumi.decodeString,
+      ),
+      ifCase: pulumi.decodeOptionalInput(map['ifCase'], pulumi.decodeString),
+      parentAgentUuid: pulumi.decodeOptionalInput(
+        map['parentAgentUuid'],
+        pulumi.decodeString,
+      ),
+      rollback: pulumi.decodeOptionalInput(map['rollback'], pulumi.decodeBool),
+      routeName: pulumi.decodeOptionalInput(
+        map['routeName'],
+        pulumi.decodeString,
+      ),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

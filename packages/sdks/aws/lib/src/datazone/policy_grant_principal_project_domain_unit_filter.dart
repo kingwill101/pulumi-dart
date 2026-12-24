@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyGrantPrincipalProjectDomainUnitFilter {
+class const PolicyGrantPrincipalProjectDomainUnitFilter({
   /// Identifier of the domain unit for filtering.
-  final pulumi.Input<String> domainUnit;
+  required final pulumi.Input<String> domainUnit,
+
   /// Whether to include child domain units in the filter.
-  final pulumi.Input<bool?>? includeChildDomainUnits;
-
-  /// Creates a new [PolicyGrantPrincipalProjectDomainUnitFilter].
-  /// [domainUnit] Identifier of the domain unit for filtering.
-  /// [includeChildDomainUnits] Whether to include child domain units in the filter.
-  const PolicyGrantPrincipalProjectDomainUnitFilter({
-    required this.domainUnit,
-    this.includeChildDomainUnits,
-  });
-
+  final pulumi.Input<bool?>? includeChildDomainUnits,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainUnit': domainUnit,
@@ -23,10 +16,13 @@ class PolicyGrantPrincipalProjectDomainUnitFilter {
     };
   }
 
-  factory PolicyGrantPrincipalProjectDomainUnitFilter.fromMap(Map<String, dynamic> map) {
-    return PolicyGrantPrincipalProjectDomainUnitFilter(
-      domainUnit: pulumi.Input.fromValue(map['domainUnit'] as String),
-      includeChildDomainUnits: (() { final guardedValue = map['includeChildDomainUnits']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainUnit: pulumi.decodeInput(map['domainUnit'], pulumi.decodeString),
+      includeChildDomainUnits: pulumi.decodeOptionalInput(
+        map['includeChildDomainUnits'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

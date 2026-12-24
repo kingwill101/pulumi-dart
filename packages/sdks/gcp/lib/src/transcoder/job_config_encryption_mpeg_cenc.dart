@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobConfigEncryptionMpegCenc {
+class const JobConfigEncryptionMpegCenc({
   /// Specify the encryption scheme.
-  final pulumi.Input<String> scheme;
-
-  /// Creates a new [JobConfigEncryptionMpegCenc].
-  /// [scheme] Specify the encryption scheme.
-  const JobConfigEncryptionMpegCenc({
-    required this.scheme,
-  });
-
+  required final pulumi.Input<String> scheme,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scheme': scheme,
-    };
+    return <String, dynamic>{'scheme': scheme};
   }
 
-  factory JobConfigEncryptionMpegCenc.fromMap(Map<String, dynamic> map) {
-    return JobConfigEncryptionMpegCenc(
-      scheme: pulumi.Input.fromValue(map['scheme'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(scheme: pulumi.decodeInput(map['scheme'], pulumi.decodeString));
   }
 }

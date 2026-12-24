@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_provider_facebook_args.dart';
 import 'identity_provider_facebook_state.dart';
 
@@ -257,10 +258,13 @@ import 'identity_provider_facebook_state.dart';
 class IdentityProviderFacebook extends pulumi.CustomResource {
   /// The Name of the API Management Service where this Facebook Identity Provider should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// App ID for Facebook.
   late final pulumi.Output<String> appId;
+
   /// App Secret for Facebook.
   late final pulumi.Output<String> appSecret;
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -273,12 +277,12 @@ class IdentityProviderFacebook extends pulumi.CustomResource {
     IdentityProviderFacebookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderFacebook:IdentityProviderFacebook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['appSecret'],
-        ) {
+         'azure:apimanagement/identityProviderFacebook:IdentityProviderFacebook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['appSecret'],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     appId = registerOutput<String>('appId');
     appSecret = registerOutput<String>('appSecret', isSecret: true);
@@ -304,11 +308,11 @@ class IdentityProviderFacebook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderFacebook:IdentityProviderFacebook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/identityProviderFacebook:IdentityProviderFacebook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     appId = registerOutput<String>('appId');
     appSecret = registerOutput<String>('appSecret', isSecret: true);
@@ -322,7 +326,7 @@ class IdentityProviderFacebook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['appSecret'],
+        additionalSecretOutputs: const ['appSecret'],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCapacityReservationGroup.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_capacity_reservation_group_args_doc}
-class GetCapacityReservationGroupArgs {
+class const GetCapacityReservationGroupArgs({
   /// Group ID
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCapacityReservationGroupArgs].
-  /// [groupId] Group ID
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCapacityReservationGroupArgs({
-    required this.groupId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -27,10 +20,13 @@ class GetCapacityReservationGroupArgs {
     };
   }
 
-  factory GetCapacityReservationGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetCapacityReservationGroupArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

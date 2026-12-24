@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_autoscaling_setting_autoscaling_policy.dart';
 
-class GetClusterAutoscalingSetting {
+class const GetClusterAutoscalingSetting({
   /// The map with autoscaling policies applied to the cluster.
   /// The key is the identifier of the policy.
   /// It must meet the following requirements:
@@ -15,47 +16,67 @@ class GetClusterAutoscalingSetting {
   ///
   /// Currently the map must contain only one element
   /// that describes the autoscaling policy for compute nodes.
-  final pulumi.Input<List<GetClusterAutoscalingSettingAutoscalingPolicy>> autoscalingPolicies;
+  required final pulumi.Input<
+    List<GetClusterAutoscalingSettingAutoscalingPolicy>
+  >
+  autoscalingPolicies,
+
   /// The minimum duration between consecutive autoscale operations.
   /// It starts once addition or removal of nodes is fully completed.
   /// Minimum cool down period is 30m.
   /// Cool down period must be in whole minutes (for example, 30m, 31m, 50m).
   /// Mandatory for successful addition of autoscaling settings in cluster.
-  final pulumi.Input<String> coolDownPeriod;
+  required final pulumi.Input<String> coolDownPeriod,
+
   /// Maximum number of nodes of any type in a cluster.
   /// Mandatory for successful addition of autoscaling settings in cluster.
-  final pulumi.Input<int> maxClusterNodeCount;
+  required final pulumi.Input<int> maxClusterNodeCount,
+
   /// Minimum number of nodes of any type in a cluster.
   /// Mandatory for successful addition of autoscaling settings in cluster.
-  final pulumi.Input<int> minClusterNodeCount;
-
-  /// Creates a new [GetClusterAutoscalingSetting].
-  /// [autoscalingPolicies] The map with autoscaling policies applied to the cluster.
-  /// [coolDownPeriod] The minimum duration between consecutive autoscale operations.
-  /// [maxClusterNodeCount] Maximum number of nodes of any type in a cluster.
-  /// [minClusterNodeCount] Minimum number of nodes of any type in a cluster.
-  const GetClusterAutoscalingSetting({
-    required this.autoscalingPolicies,
-    required this.coolDownPeriod,
-    required this.maxClusterNodeCount,
-    required this.minClusterNodeCount,
-  });
-
+  required final pulumi.Input<int> minClusterNodeCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'autoscalingPolicies': pulumi.Input.mapInputValue<List<GetClusterAutoscalingSettingAutoscalingPolicy>, List<Map<String, dynamic>>>(autoscalingPolicies, (value) => pulumi.Input.encodeList<GetClusterAutoscalingSettingAutoscalingPolicy, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'autoscalingPolicies':
+          pulumi.Input.mapInputValue<
+            List<GetClusterAutoscalingSettingAutoscalingPolicy>,
+            List<Map<String, dynamic>>
+          >(
+            autoscalingPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetClusterAutoscalingSettingAutoscalingPolicy,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'coolDownPeriod': coolDownPeriod,
       'maxClusterNodeCount': maxClusterNodeCount,
       'minClusterNodeCount': minClusterNodeCount,
     };
   }
 
-  factory GetClusterAutoscalingSetting.fromMap(Map<String, dynamic> map) {
-    return GetClusterAutoscalingSetting(
-      autoscalingPolicies: pulumi.Input.fromValue(pulumi.Input.decodeList<GetClusterAutoscalingSettingAutoscalingPolicy>(map['autoscalingPolicies']!, (value) => GetClusterAutoscalingSettingAutoscalingPolicy.fromMap((value as Map).cast<String, dynamic>()))),
-      coolDownPeriod: pulumi.Input.fromValue(map['coolDownPeriod'] as String),
-      maxClusterNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxClusterNodeCount'])),
-      minClusterNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minClusterNodeCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscalingPolicies: pulumi.decodeInput(
+        map['autoscalingPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetClusterAutoscalingSettingAutoscalingPolicy.fromMap,
+        ),
+      ),
+      coolDownPeriod: pulumi.decodeInput(
+        map['coolDownPeriod'],
+        pulumi.decodeString,
+      ),
+      maxClusterNodeCount: pulumi.decodeInput(
+        map['maxClusterNodeCount'],
+        pulumi.decodeInt,
+      ),
+      minClusterNodeCount: pulumi.decodeInput(
+        map['minClusterNodeCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

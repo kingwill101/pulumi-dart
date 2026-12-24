@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_quota_args.dart';
 import 'service_quota_state.dart';
 import 'service_quota_usage_metric.dart';
@@ -139,24 +140,33 @@ import 'service_quota_usage_metric.dart';
 class ServiceQuota extends pulumi.CustomResource {
   /// Whether the service quota can be increased.
   late final pulumi.Output<bool> adjustable;
+
   /// ARN of the service quota.
   late final pulumi.Output<String> arn;
+
   /// Default value of the service quota.
   late final pulumi.Output<double> defaultValue;
+
   /// Code of the service quota to track. For example: `L-F678F1CE`. Available values can be found with the [AWS CLI service-quotas list-service-quotas command](https://docs.aws.amazon.com/cli/latest/reference/service-quotas/list-service-quotas.html).
   late final pulumi.Output<String> quotaCode;
+
   /// Name of the quota.
   late final pulumi.Output<String> quotaName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<String> requestId;
   late final pulumi.Output<String> requestStatus;
+
   /// Code of the service to track. For example: `vpc`. Available values can be found with the [AWS CLI service-quotas list-services command](https://docs.aws.amazon.com/cli/latest/reference/service-quotas/list-services.html).
   late final pulumi.Output<String> serviceCode;
+
   /// Name of the service.
   late final pulumi.Output<String> serviceName;
+
   /// Information about the measurement.
   late final pulumi.Output<List<ServiceQuotaUsageMetric>> usageMetrics;
+
   /// Float specifying the desired value for the service quota. If the desired value is higher than the current value, a quota increase request is submitted. When a known request is submitted and pending, the value reflects the desired value of the pending request.
   late final pulumi.Output<double> value;
 
@@ -169,11 +179,11 @@ class ServiceQuota extends pulumi.CustomResource {
     ServiceQuotaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicequotas/serviceQuota:ServiceQuota',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:servicequotas/serviceQuota:ServiceQuota',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     adjustable = registerOutput<bool>('adjustable');
     arn = registerOutput<String>('arn');
     defaultValue = registerOutput<double>('defaultValue');
@@ -184,7 +194,14 @@ class ServiceQuota extends pulumi.CustomResource {
     requestStatus = registerOutput<String>('requestStatus');
     serviceCode = registerOutput<String>('serviceCode');
     serviceName = registerOutput<String>('serviceName');
-    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>('usageMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQuotaUsageMetric>(guardedValue, (value) => ServiceQuotaUsageMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>(
+      'usageMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceQuotaUsageMetric.fromMap),
+      ),
+    );
     value = registerOutput<double>('value');
   }
 
@@ -207,11 +224,11 @@ class ServiceQuota extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicequotas/serviceQuota:ServiceQuota',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:servicequotas/serviceQuota:ServiceQuota',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adjustable = registerOutput<bool>('adjustable');
     arn = registerOutput<String>('arn');
     defaultValue = registerOutput<double>('defaultValue');
@@ -222,7 +239,14 @@ class ServiceQuota extends pulumi.CustomResource {
     requestStatus = registerOutput<String>('requestStatus');
     serviceCode = registerOutput<String>('serviceCode');
     serviceName = registerOutput<String>('serviceName');
-    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>('usageMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQuotaUsageMetric>(guardedValue, (value) => ServiceQuotaUsageMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>(
+      'usageMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceQuotaUsageMetric.fromMap),
+      ),
+    );
     value = registerOutput<double>('value');
   }
 
@@ -245,7 +269,14 @@ class ServiceQuota extends pulumi.CustomResource {
     requestStatus = registerOutput<String>('requestStatus');
     serviceCode = registerOutput<String>('serviceCode');
     serviceName = registerOutput<String>('serviceName');
-    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>('usageMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQuotaUsageMetric>(guardedValue, (value) => ServiceQuotaUsageMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    usageMetrics = registerOutput<List<ServiceQuotaUsageMetric>>(
+      'usageMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceQuotaUsageMetric.fromMap),
+      ),
+    );
     value = registerOutput<double>('value');
   }
 }

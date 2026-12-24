@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendServiceLocalityLbPolicyPolicy {
+class const BackendServiceLocalityLbPolicyPolicy({
   /// The name of a locality load balancer policy to be used. The value
   /// should be one of the predefined ones as supported by localityLbPolicy,
   /// although at the moment only ROUND_ROBIN is supported.
@@ -30,23 +30,13 @@ class BackendServiceLocalityLbPolicyPolicy {
   /// build times and host selection times. For more information about
   /// Maglev, refer to https://ai.google/research/pubs/pub44824
   /// Possible values are: `ROUND_ROBIN`, `LEAST_REQUEST`, `RING_HASH`, `RANDOM`, `ORIGINAL_DESTINATION`, `MAGLEV`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [BackendServiceLocalityLbPolicyPolicy].
-  /// [name] The name of a locality load balancer policy to be used. The value
-  const BackendServiceLocalityLbPolicyPolicy({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory BackendServiceLocalityLbPolicyPolicy.fromMap(Map<String, dynamic> map) {
-    return BackendServiceLocalityLbPolicyPolicy(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

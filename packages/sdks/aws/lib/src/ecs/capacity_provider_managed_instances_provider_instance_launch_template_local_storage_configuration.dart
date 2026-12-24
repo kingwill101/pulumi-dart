@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration {
+class const CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration({
   /// Whether to use the local storage of the instance for Amazon ECS Managed Instances.
-  final pulumi.Input<bool?>? useLocalStorage;
-
-  /// Creates a new [CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration].
-  /// [useLocalStorage] Whether to use the local storage of the instance for Amazon ECS Managed Instances.
-  const CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration({
-    this.useLocalStorage,
-  });
-
+  final pulumi.Input<bool?>? useLocalStorage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'useLocalStorage': ?useLocalStorage,
-    };
+    return <String, dynamic>{'useLocalStorage': ?useLocalStorage};
   }
 
-  factory CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration.fromMap(Map<String, dynamic> map) {
-    return CapacityProviderManagedInstancesProviderInstanceLaunchTemplateLocalStorageConfiguration(
-      useLocalStorage: (() { final guardedValue = map['useLocalStorage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      useLocalStorage: pulumi.decodeOptionalInput(
+        map['useLocalStorage'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

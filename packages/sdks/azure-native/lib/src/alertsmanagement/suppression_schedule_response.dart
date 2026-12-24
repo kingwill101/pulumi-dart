@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schedule for a given suppression configuration.
-class SuppressionScheduleResponse {
+class const SuppressionScheduleResponse({
   /// End date for suppression
-  final pulumi.Input<String?>? endDate;
+  final pulumi.Input<String?>? endDate,
+
   /// End date for suppression
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Specifies the values for recurrence pattern
-  final pulumi.Input<List<int>?>? recurrenceValues;
+  final pulumi.Input<List<int>?>? recurrenceValues,
+
   /// Start date for suppression
-  final pulumi.Input<String?>? startDate;
+  final pulumi.Input<String?>? startDate,
+
   /// Start time for suppression
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [SuppressionScheduleResponse].
-  /// [endDate] End date for suppression
-  /// [endTime] End date for suppression
-  /// [recurrenceValues] Specifies the values for recurrence pattern
-  /// [startDate] Start date for suppression
-  /// [startTime] Start time for suppression
-  const SuppressionScheduleResponse({
-    this.endDate,
-    this.endTime,
-    this.recurrenceValues,
-    this.startDate,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endDate': ?endDate,
@@ -39,13 +29,22 @@ class SuppressionScheduleResponse {
     };
   }
 
-  factory SuppressionScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return SuppressionScheduleResponse(
-      endDate: (() { final guardedValue = map['endDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recurrenceValues: (() { final guardedValue = map['recurrenceValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      startDate: (() { final guardedValue = map['startDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endDate: pulumi.decodeOptionalInput(map['endDate'], pulumi.decodeString),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      recurrenceValues: pulumi.decodeOptionalInput(
+        map['recurrenceValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      startDate: pulumi.decodeOptionalInput(
+        map['startDate'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolume.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_volume_get_volume_args_doc}
-class GetVolumeArgs {
+class const GetVolumeArgs({
   /// Text describing a block storage volume.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of block storage volume.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The region the block storage volume is provisioned in.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetVolumeArgs].
-  /// [description] Text describing a block storage volume.
-  /// [name] The name of block storage volume.
-  /// [region] The region the block storage volume is provisioned in.
-  const GetVolumeArgs({
-    this.description,
-    required this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -32,11 +24,14 @@ class GetVolumeArgs {
     };
   }
 
-  factory GetVolumeArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

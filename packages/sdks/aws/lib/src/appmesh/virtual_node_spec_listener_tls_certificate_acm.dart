@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNodeSpecListenerTlsCertificateAcm {
+class const VirtualNodeSpecListenerTlsCertificateAcm({
   /// ARN for the certificate.
-  final pulumi.Input<String> certificateArn;
-
-  /// Creates a new [VirtualNodeSpecListenerTlsCertificateAcm].
-  /// [certificateArn] ARN for the certificate.
-  const VirtualNodeSpecListenerTlsCertificateAcm({
-    required this.certificateArn,
-  });
-
+  required final pulumi.Input<String> certificateArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateArn': certificateArn,
-    };
+    return <String, dynamic>{'certificateArn': certificateArn};
   }
 
-  factory VirtualNodeSpecListenerTlsCertificateAcm.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecListenerTlsCertificateAcm(
-      certificateArn: pulumi.Input.fromValue(map['certificateArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMoveCollection.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_move_collection_args_doc}
-class GetMoveCollectionArgs {
+class const GetMoveCollectionArgs({
   /// The Move Collection Name.
-  final pulumi.Input<String> moveCollectionName;
+  required final pulumi.Input<String> moveCollectionName,
+
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMoveCollectionArgs].
-  /// [moveCollectionName] The Move Collection Name.
-  /// [resourceGroupName] The Resource Group Name.
-  const GetMoveCollectionArgs({
-    required this.moveCollectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'moveCollectionName': moveCollectionName,
@@ -27,10 +20,16 @@ class GetMoveCollectionArgs {
     };
   }
 
-  factory GetMoveCollectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetMoveCollectionArgs(
-      moveCollectionName: pulumi.Input.fromValue(map['moveCollectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      moveCollectionName: pulumi.decodeInput(
+        map['moveCollectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

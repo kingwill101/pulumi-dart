@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Stats of the synchronization.
-class SyncStatsResponse {
+class const SyncStatsResponse({
   /// Count of catalog items added during synchronization.
-  final pulumi.Input<int> added;
+  required final pulumi.Input<int> added,
+
   /// Count of catalog items removed during synchronization.
-  final pulumi.Input<int> removed;
+  required final pulumi.Input<int> removed,
+
   /// Indicates catalog item types that were synced.
-  final pulumi.Input<List<String>?>? syncedCatalogItemTypes;
+  final pulumi.Input<List<String>?>? syncedCatalogItemTypes,
+
   /// Count of synchronization errors that occured during synchronization.
-  final pulumi.Input<int> synchronizationErrors;
+  required final pulumi.Input<int> synchronizationErrors,
+
   /// Count of catalog items that were unchanged during synchronization.
-  final pulumi.Input<int> unchanged;
+  required final pulumi.Input<int> unchanged,
+
   /// Count of catalog items updated during synchronization.
-  final pulumi.Input<int> updated;
+  required final pulumi.Input<int> updated,
+
   /// Count of catalog items that had validation errors during synchronization.
-  final pulumi.Input<int> validationErrors;
-
-  /// Creates a new [SyncStatsResponse].
-  /// [added] Count of catalog items added during synchronization.
-  /// [removed] Count of catalog items removed during synchronization.
-  /// [syncedCatalogItemTypes] Indicates catalog item types that were synced.
-  /// [synchronizationErrors] Count of synchronization errors that occured during synchronization.
-  /// [unchanged] Count of catalog items that were unchanged during synchronization.
-  /// [updated] Count of catalog items updated during synchronization.
-  /// [validationErrors] Count of catalog items that had validation errors during synchronization.
-  const SyncStatsResponse({
-    required this.added,
-    required this.removed,
-    this.syncedCatalogItemTypes,
-    required this.synchronizationErrors,
-    required this.unchanged,
-    required this.updated,
-    required this.validationErrors,
-  });
-
+  required final pulumi.Input<int> validationErrors,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'added': added,
@@ -49,15 +37,24 @@ class SyncStatsResponse {
     };
   }
 
-  factory SyncStatsResponse.fromMap(Map<String, dynamic> map) {
-    return SyncStatsResponse(
-      added: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['added'])),
-      removed: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['removed'])),
-      syncedCatalogItemTypes: (() { final guardedValue = map['syncedCatalogItemTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      synchronizationErrors: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['synchronizationErrors'])),
-      unchanged: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['unchanged'])),
-      updated: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['updated'])),
-      validationErrors: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['validationErrors'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      added: pulumi.decodeInput(map['added'], pulumi.decodeInt),
+      removed: pulumi.decodeInput(map['removed'], pulumi.decodeInt),
+      syncedCatalogItemTypes: pulumi.decodeOptionalInput(
+        map['syncedCatalogItemTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      synchronizationErrors: pulumi.decodeInput(
+        map['synchronizationErrors'],
+        pulumi.decodeInt,
+      ),
+      unchanged: pulumi.decodeInput(map['unchanged'], pulumi.decodeInt),
+      updated: pulumi.decodeInput(map['updated'], pulumi.decodeInt),
+      validationErrors: pulumi.decodeInput(
+        map['validationErrors'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

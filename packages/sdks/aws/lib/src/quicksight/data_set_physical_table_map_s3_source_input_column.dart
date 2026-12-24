@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetPhysicalTableMapS3SourceInputColumn {
+class const DataSetPhysicalTableMapS3SourceInputColumn({
   /// Name of this column in the underlying data source.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Data type of the column.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DataSetPhysicalTableMapS3SourceInputColumn].
-  /// [name] Name of this column in the underlying data source.
-  /// [type] Data type of the column.
-  const DataSetPhysicalTableMapS3SourceInputColumn({
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'type': type,
-    };
+    return <String, dynamic>{'name': name, 'type': type};
   }
 
-  factory DataSetPhysicalTableMapS3SourceInputColumn.fromMap(Map<String, dynamic> map) {
-    return DataSetPhysicalTableMapS3SourceInputColumn(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

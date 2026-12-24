@@ -1,61 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku.dart';
 
 /// {@template pulumi_dbformariadb_server_args_doc}
 /// The set of arguments for Server.
 /// {@endtemplate}
 /// {@macro pulumi_dbformariadb_server_args_doc}
-class ServerArgs {
+class const ServerArgs({
   /// The location the resource resides in.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Properties of the server.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String?>? serverName;
+  final pulumi.Input<String?>? serverName,
+
   /// The SKU (pricing tier) of the server.
-  final pulumi.Input<Sku?>? sku;
+  final pulumi.Input<Sku?>? sku,
+
   /// Application-specific metadata in the form of key-value pairs.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ServerArgs].
-  /// [location] The location the resource resides in.
-  /// [properties] Properties of the server.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [sku] The SKU (pricing tier) of the server.
-  /// [tags] Application-specific metadata in the form of key-value pairs.
-  const ServerArgs({
-    this.location,
-    required this.properties,
-    required this.resourceGroupName,
-    this.serverName,
-    this.sku,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
       'properties': properties,
       'resourceGroupName': resourceGroupName,
       'serverName': ?serverName,
-      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'tags': ?tags,
     };
   }
 
-  factory ServerArgs.fromMap(Map<String, dynamic> map) {
-    return ServerArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Sku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalObjectInput(map['sku'], Sku.fromMap),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

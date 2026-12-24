@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description about a deployment.
-class DeploymentResponse {
+class const DeploymentResponse({
   /// Deployment identifier.
-  final pulumi.Input<String?>? deploymentId;
+  final pulumi.Input<String?>? deploymentId,
+
   /// Url to access repository action logs.
-  final pulumi.Input<String?>? deploymentLogsUrl;
+  final pulumi.Input<String?>? deploymentLogsUrl,
+
   /// The outcome of the deployment.
-  final pulumi.Input<String?>? deploymentResult;
+  final pulumi.Input<String?>? deploymentResult,
+
   /// Current status of the deployment.
-  final pulumi.Input<String?>? deploymentState;
+  final pulumi.Input<String?>? deploymentState,
+
   /// The time when the deployment finished.
-  final pulumi.Input<String?>? deploymentTime;
-
-  /// Creates a new [DeploymentResponse].
-  /// [deploymentId] Deployment identifier.
-  /// [deploymentLogsUrl] Url to access repository action logs.
-  /// [deploymentResult] The outcome of the deployment.
-  /// [deploymentState] Current status of the deployment.
-  /// [deploymentTime] The time when the deployment finished.
-  const DeploymentResponse({
-    this.deploymentId,
-    this.deploymentLogsUrl,
-    this.deploymentResult,
-    this.deploymentState,
-    this.deploymentTime,
-  });
-
+  final pulumi.Input<String?>? deploymentTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentId': ?deploymentId,
@@ -39,13 +29,28 @@ class DeploymentResponse {
     };
   }
 
-  factory DeploymentResponse.fromMap(Map<String, dynamic> map) {
-    return DeploymentResponse(
-      deploymentId: (() { final guardedValue = map['deploymentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentLogsUrl: (() { final guardedValue = map['deploymentLogsUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentResult: (() { final guardedValue = map['deploymentResult']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentState: (() { final guardedValue = map['deploymentState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentTime: (() { final guardedValue = map['deploymentTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentId: pulumi.decodeOptionalInput(
+        map['deploymentId'],
+        pulumi.decodeString,
+      ),
+      deploymentLogsUrl: pulumi.decodeOptionalInput(
+        map['deploymentLogsUrl'],
+        pulumi.decodeString,
+      ),
+      deploymentResult: pulumi.decodeOptionalInput(
+        map['deploymentResult'],
+        pulumi.decodeString,
+      ),
+      deploymentState: pulumi.decodeOptionalInput(
+        map['deploymentState'],
+        pulumi.decodeString,
+      ),
+      deploymentTime: pulumi.decodeOptionalInput(
+        map['deploymentTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

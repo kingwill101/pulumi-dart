@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HostnameTlsSetting.
 /// {@endtemplate}
 /// {@macro pulumi_index_hostname_tls_setting_hostname_tls_setting_args_doc}
-class HostnameTlsSettingArgs {
+class const HostnameTlsSettingArgs({
   /// The hostname for which the tls settings are set.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// The TLS Setting name.
   /// The value type depends on the setting:
-  final pulumi.Input<String> settingId;
+  required final pulumi.Input<String> settingId,
+
   /// The TLS setting value.
   /// The type depends on the `settingId` used in the request path:
-  final pulumi.Input<dynamic> value;
+  required final pulumi.Input<dynamic> value,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [HostnameTlsSettingArgs].
-  /// [hostname] The hostname for which the tls settings are set.
-  /// [settingId] The TLS Setting name.
-  /// [value] The TLS setting value.
-  /// [zoneId] Identifier.
-  const HostnameTlsSettingArgs({
-    required this.hostname,
-    required this.settingId,
-    required this.value,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostname': hostname,
@@ -39,12 +30,12 @@ class HostnameTlsSettingArgs {
     };
   }
 
-  factory HostnameTlsSettingArgs.fromMap(Map<String, dynamic> map) {
-    return HostnameTlsSettingArgs(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      settingId: pulumi.Input.fromValue(map['settingId'] as String),
-      value: pulumi.Input.fromValue(map['value']),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      settingId: pulumi.decodeInput(map['settingId'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], (value) => value),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointScheduleAction {
+class const EndpointScheduleAction({
   /// Expected value is 'InvokeBatchEndpoint'.
-  final pulumi.Input<String> actionType;
+  required final pulumi.Input<String> actionType,
+
   /// [Required] Defines Schedule action definition details.
   /// &lt;see href="TBD" /&gt;
-  final pulumi.Input<dynamic> endpointInvocationDefinition;
-
-  /// Creates a new [EndpointScheduleAction].
-  /// [actionType] Expected value is 'InvokeBatchEndpoint'.
-  /// [endpointInvocationDefinition] [Required] Defines Schedule action definition details.
-  const EndpointScheduleAction({
-    required this.actionType,
-    required this.endpointInvocationDefinition,
-  });
-
+  required final pulumi.Input<dynamic> endpointInvocationDefinition,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': actionType,
@@ -24,10 +17,13 @@ class EndpointScheduleAction {
     };
   }
 
-  factory EndpointScheduleAction.fromMap(Map<String, dynamic> map) {
-    return EndpointScheduleAction(
-      actionType: pulumi.Input.fromValue(map['actionType'] as String),
-      endpointInvocationDefinition: pulumi.Input.fromValue(map['endpointInvocationDefinition']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeInput(map['actionType'], pulumi.decodeString),
+      endpointInvocationDefinition: pulumi.decodeInput(
+        map['endpointInvocationDefinition'],
+        (value) => value,
+      ),
     );
   }
 }

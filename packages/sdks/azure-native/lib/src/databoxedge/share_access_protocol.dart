@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Access protocol to be used by the share.
-enum ShareAccessProtocol implements pulumi.PulumiEnum<String> {
+enum ShareAccessProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSMB("SMB"),
   valueNFS("NFS");
 
-  const ShareAccessProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ShareAccessProtocol fromValue(String value) {
-    for (final item in ShareAccessProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ShareAccessProtocol value: $value');
-  }
+  static ShareAccessProtocol fromValue(String value) => switch (value) {
+    "SMB" => .valueSMB,
+    "NFS" => .valueNFS,
+    _ => throw ArgumentError('Unknown ShareAccessProtocol value: $value'),
+  };
 }

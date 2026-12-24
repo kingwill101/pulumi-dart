@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alias_args.dart';
 import 'get_alias_result.dart';
 import 'get_cipher_text_args.dart';
@@ -138,11 +139,13 @@ pulumi.Output<GetAliasResult> getAliasOutput(
   GetAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getAlias:getAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getAlias:getAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAliasResult.fromMap);
 }
 
 /// The KMS ciphertext data source allows you to encrypt plaintext into ciphertext
@@ -343,11 +346,13 @@ pulumi.Output<GetCipherTextResult> getCipherTextOutput(
   GetCipherTextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getCipherText:getCipherText',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCipherTextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getCipherText:getCipherText',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCipherTextResult.fromMap);
 }
 
 /// Use this data source to get the metadata KMS custom key store.
@@ -474,11 +479,13 @@ pulumi.Output<GetCustomKeyStoreResult> getCustomKeyStoreOutput(
   GetCustomKeyStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getCustomKeyStore:getCustomKeyStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomKeyStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getCustomKeyStore:getCustomKeyStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomKeyStoreResult.fromMap);
 }
 
 /// Use this data source to get detailed information about
@@ -687,11 +694,13 @@ pulumi.Output<GetKeyResult> getKeyOutput(
   GetKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getKey:getKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getKey:getKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyResult.fromMap);
 }
 
 /// Use this data source to get the public key about the specified KMS Key with flexible key ID input. This can be useful to reference key alias without having to hard code the ARN as input.
@@ -897,11 +906,13 @@ pulumi.Output<GetPublicKeyResult> getPublicKeyOutput(
   GetPublicKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getPublicKey:getPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getPublicKey:getPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicKeyResult.fromMap);
 }
 
 /// &gt; **WARNING:** This data source's functionality was removed in version 2.0.0 of the AWS Provider. You can migrate existing configurations to the `aws.kms.getSecrets` data source following instructions available in the Version 2 Upgrade Guide. This data source will be removed in a future version.
@@ -924,11 +935,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getSecret:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getSecret:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Decrypt multiple secrets from data encrypted with the AWS KMS service.
@@ -968,9 +981,11 @@ pulumi.Output<GetSecretsResult> getSecretsOutput(
   GetSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kms/getSecrets:getSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kms/getSecrets:getSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsResult.fromMap);
 }

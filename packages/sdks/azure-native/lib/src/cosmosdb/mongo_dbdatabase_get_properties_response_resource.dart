@@ -1,57 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_restore_parameters_response.dart';
 
-class MongoDBDatabaseGetPropertiesResponseResource {
+class const MongoDBDatabaseGetPropertiesResponseResource({
   /// Enum to indicate the mode of resource creation.
-  final pulumi.Input<String?>? createMode;
+  final pulumi.Input<String?>? createMode,
+
   /// A system generated property representing the resource etag required for optimistic concurrency control.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Name of the Cosmos DB MongoDB database
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Parameters to indicate the information about the restore
-  final pulumi.Input<ResourceRestoreParametersResponse?>? restoreParameters;
+  final pulumi.Input<ResourceRestoreParametersResponse?>? restoreParameters,
+
   /// A system generated property. A unique identifier.
-  final pulumi.Input<String> rid;
+  required final pulumi.Input<String> rid,
+
   /// A system generated property that denotes the last updated timestamp of the resource.
-  final pulumi.Input<double> ts;
-
-  /// Creates a new [MongoDBDatabaseGetPropertiesResponseResource].
-  /// [createMode] Enum to indicate the mode of resource creation.
-  /// [etag] A system generated property representing the resource etag required for optimistic concurrency control.
-  /// [id] Name of the Cosmos DB MongoDB database
-  /// [restoreParameters] Parameters to indicate the information about the restore
-  /// [rid] A system generated property. A unique identifier.
-  /// [ts] A system generated property that denotes the last updated timestamp of the resource.
-  const MongoDBDatabaseGetPropertiesResponseResource({
-    this.createMode,
-    required this.etag,
-    required this.id,
-    this.restoreParameters,
-    required this.rid,
-    required this.ts,
-  });
-
+  required final pulumi.Input<double> ts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createMode': ?createMode,
       'etag': etag,
       'id': id,
-      'restoreParameters': ?pulumi.Input.mapOptionalInputValue<ResourceRestoreParametersResponse, Map<String, dynamic>>(restoreParameters, (value) => value.toMap()),
+      'restoreParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResourceRestoreParametersResponse,
+            Map<String, dynamic>
+          >(restoreParameters, (value) => value.toMap()),
       'rid': rid,
       'ts': ts,
     };
   }
 
-  factory MongoDBDatabaseGetPropertiesResponseResource.fromMap(Map<String, dynamic> map) {
-    return MongoDBDatabaseGetPropertiesResponseResource(
-      createMode: (() { final guardedValue = map['createMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      restoreParameters: (() { final guardedValue = map['restoreParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResourceRestoreParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rid: pulumi.Input.fromValue(map['rid'] as String),
-      ts: pulumi.Input.fromValue((map['ts'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createMode: pulumi.decodeOptionalInput(
+        map['createMode'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      restoreParameters: pulumi.decodeOptionalObjectInput(
+        map['restoreParameters'],
+        ResourceRestoreParametersResponse.fromMap,
+      ),
+      rid: pulumi.decodeInput(map['rid'], pulumi.decodeString),
+      ts: pulumi.decodeInput(map['ts'], pulumi.decodeNumber),
     );
   }
 }

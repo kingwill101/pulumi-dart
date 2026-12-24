@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAlertsSuppressionRule.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_alerts_suppression_rule_args_doc}
-class GetAlertsSuppressionRuleArgs {
+class const GetAlertsSuppressionRuleArgs({
   /// The unique name of the suppression alert rule
-  final pulumi.Input<String> alertsSuppressionRuleName;
-
-  /// Creates a new [GetAlertsSuppressionRuleArgs].
-  /// [alertsSuppressionRuleName] The unique name of the suppression alert rule
-  const GetAlertsSuppressionRuleArgs({
-    required this.alertsSuppressionRuleName,
-  });
-
+  required final pulumi.Input<String> alertsSuppressionRuleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertsSuppressionRuleName': alertsSuppressionRuleName,
     };
   }
 
-  factory GetAlertsSuppressionRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetAlertsSuppressionRuleArgs(
-      alertsSuppressionRuleName: pulumi.Input.fromValue(map['alertsSuppressionRuleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertsSuppressionRuleName: pulumi.decodeInput(
+        map['alertsSuppressionRuleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

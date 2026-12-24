@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SelfCheck {
   /// The self check interval.
   final pulumi.Input<int?>? intervalSeconds;
+
   /// The toggle to enable/disable self check.
   final pulumi.Input<dynamic>? mode;
+
   /// The timeout for self check.
   final pulumi.Input<int?>? timeoutSeconds;
 
@@ -15,11 +17,13 @@ class SelfCheck {
   /// [intervalSeconds] The self check interval.
   /// [mode] The toggle to enable/disable self check.
   /// [timeoutSeconds] The timeout for self check.
-  SelfCheck({
+  new({
     pulumi.Input<int?>? intervalSeconds,
     pulumi.Input<dynamic>? mode,
     pulumi.Input<int?>? timeoutSeconds,
-  }) : intervalSeconds = intervalSeconds ?? pulumi.Input.fromValue(30), mode = mode ?? pulumi.Input.fromValue('Enabled'), timeoutSeconds = timeoutSeconds ?? pulumi.Input.fromValue(15);
+  }) : intervalSeconds = intervalSeconds ?? pulumi.Input.fromValue(30),
+       mode = mode ?? pulumi.Input.fromValue('Enabled'),
+       timeoutSeconds = timeoutSeconds ?? pulumi.Input.fromValue(15);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +33,17 @@ class SelfCheck {
     };
   }
 
-  factory SelfCheck.fromMap(Map<String, dynamic> map) {
-    return SelfCheck(
-      intervalSeconds: (() { final guardedValue = map['intervalSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      timeoutSeconds: (() { final guardedValue = map['timeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      intervalSeconds: pulumi.decodeOptionalInput(
+        map['intervalSeconds'],
+        pulumi.decodeInt,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
+      timeoutSeconds: pulumi.decodeOptionalInput(
+        map['timeoutSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autokey_config_args.dart';
 import 'autokey_config_state.dart';
 
@@ -757,14 +758,18 @@ class AutokeyConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The etag of the AutokeyConfig for optimistic concurrency control.
   late final pulumi.Output<String> etag;
+
   /// The folder for which to retrieve config.
   late final pulumi.Output<String> folder;
+
   /// The target key project for a given folder where KMS Autokey will provision a
   /// CryptoKey for any new KeyHandle the Developer creates. Should have the form
   /// `projects/&lt;project_id_or_number&gt;`.
   late final pulumi.Output<String?> keyProject;
+
   /// How Autokey determines which project to use when provisioning CMEK keys.
   /// Possible values are: `DEDICATED_KEY_PROJECT`, `RESOURCE_PROJECT`, `DISABLED`.
   late final pulumi.Output<String?> keyProjectResolutionMode;
@@ -778,16 +783,18 @@ class AutokeyConfig extends pulumi.CustomResource {
     AutokeyConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/autokeyConfig:AutokeyConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:kms/autokeyConfig:AutokeyConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     keyProject = registerOutput<String?>('keyProject');
-    keyProjectResolutionMode = registerOutput<String?>('keyProjectResolutionMode');
+    keyProjectResolutionMode = registerOutput<String?>(
+      'keyProjectResolutionMode',
+    );
   }
 
   /// Gets an existing [AutokeyConfig] resource's state with the given [name] and [id].
@@ -809,16 +816,18 @@ class AutokeyConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/autokeyConfig:AutokeyConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:kms/autokeyConfig:AutokeyConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     keyProject = registerOutput<String?>('keyProject');
-    keyProjectResolutionMode = registerOutput<String?>('keyProjectResolutionMode');
+    keyProjectResolutionMode = registerOutput<String?>(
+      'keyProjectResolutionMode',
+    );
   }
 
   /// Creates a typed reference to an existing [AutokeyConfig] resource.
@@ -834,6 +843,8 @@ class AutokeyConfig extends pulumi.CustomResource {
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     keyProject = registerOutput<String?>('keyProject');
-    keyProjectResolutionMode = registerOutput<String?>('keyProjectResolutionMode');
+    keyProjectResolutionMode = registerOutput<String?>(
+      'keyProjectResolutionMode',
+    );
   }
 }

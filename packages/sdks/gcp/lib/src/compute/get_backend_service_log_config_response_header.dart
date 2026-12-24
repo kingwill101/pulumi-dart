@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBackendServiceLogConfigResponseHeader {
+class const GetBackendServiceLogConfigResponseHeader({
   /// The header name to match on for logging.
-  final pulumi.Input<String> headerName;
-
-  /// Creates a new [GetBackendServiceLogConfigResponseHeader].
-  /// [headerName] The header name to match on for logging.
-  const GetBackendServiceLogConfigResponseHeader({
-    required this.headerName,
-  });
-
+  required final pulumi.Input<String> headerName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'headerName': headerName,
-    };
+    return <String, dynamic>{'headerName': headerName};
   }
 
-  factory GetBackendServiceLogConfigResponseHeader.fromMap(Map<String, dynamic> map) {
-    return GetBackendServiceLogConfigResponseHeader(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
     );
   }
 }

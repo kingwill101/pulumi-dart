@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodePool.
 /// {@endtemplate}
 /// {@macro pulumi_container_v1_get_node_pool_args_doc}
-class GetNodePoolArgs {
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> nodePoolId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? projectId;
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetNodePoolArgs].
-  /// [clusterId] Required.
-  /// [location] Required.
-  /// [nodePoolId] Required.
-  /// [project] Optional.
-  /// [projectId] Optional.
-  /// [zone] Optional.
-  const GetNodePoolArgs({
-    required this.clusterId,
-    required this.location,
-    required this.nodePoolId,
-    this.project,
-    this.projectId,
-    this.zone,
-  });
-
+class const GetNodePoolArgs({
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> nodePoolId,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? projectId,
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -41,14 +25,17 @@ class GetNodePoolArgs {
     };
   }
 
-  factory GetNodePoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetNodePoolArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      nodePoolId: pulumi.Input.fromValue(map['nodePoolId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      nodePoolId: pulumi.decodeInput(map['nodePoolId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Bgp Communities sent over ExpressRoute with each route corresponding to a prefix in this VNET.
-class VirtualNetworkBgpCommunitiesResponse {
+class const VirtualNetworkBgpCommunitiesResponse({
   /// The BGP community associated with the region of the virtual network.
-  final pulumi.Input<String> regionalCommunity;
+  required final pulumi.Input<String> regionalCommunity,
+
   /// The BGP community associated with the virtual network.
-  final pulumi.Input<String> virtualNetworkCommunity;
-
-  /// Creates a new [VirtualNetworkBgpCommunitiesResponse].
-  /// [regionalCommunity] The BGP community associated with the region of the virtual network.
-  /// [virtualNetworkCommunity] The BGP community associated with the virtual network.
-  const VirtualNetworkBgpCommunitiesResponse({
-    required this.regionalCommunity,
-    required this.virtualNetworkCommunity,
-  });
-
+  required final pulumi.Input<String> virtualNetworkCommunity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'regionalCommunity': regionalCommunity,
@@ -24,10 +17,16 @@ class VirtualNetworkBgpCommunitiesResponse {
     };
   }
 
-  factory VirtualNetworkBgpCommunitiesResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkBgpCommunitiesResponse(
-      regionalCommunity: pulumi.Input.fromValue(map['regionalCommunity'] as String),
-      virtualNetworkCommunity: pulumi.Input.fromValue(map['virtualNetworkCommunity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regionalCommunity: pulumi.decodeInput(
+        map['regionalCommunity'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkCommunity: pulumi.decodeInput(
+        map['virtualNetworkCommunity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

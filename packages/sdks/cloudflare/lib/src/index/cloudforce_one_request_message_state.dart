@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering CloudforceOneRequestMessage resources.
-class CloudforceOneRequestMessageState {
+class const CloudforceOneRequestMessageState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Author of message.
-  final pulumi.Input<String?>? author;
+  final pulumi.Input<String?>? author,
+
   /// Content of message.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// Defines the message creation time.
-  final pulumi.Input<String?>? created;
+  final pulumi.Input<String?>? created,
+
   /// Whether the message is a follow-on request.
-  final pulumi.Input<bool?>? isFollowOnRequest;
+  final pulumi.Input<bool?>? isFollowOnRequest,
+
   /// UUID.
-  final pulumi.Input<String?>? requestId;
+  final pulumi.Input<String?>? requestId,
+
   /// Defines the message last updated time.
-  final pulumi.Input<String?>? updated;
-
-  /// Creates a new [CloudforceOneRequestMessageState].
-  /// [accountId] Identifier.
-  /// [author] Author of message.
-  /// [content] Content of message.
-  /// [created] Defines the message creation time.
-  /// [isFollowOnRequest] Whether the message is a follow-on request.
-  /// [requestId] UUID.
-  /// [updated] Defines the message last updated time.
-  const CloudforceOneRequestMessageState({
-    this.accountId,
-    this.author,
-    this.content,
-    this.created,
-    this.isFollowOnRequest,
-    this.requestId,
-    this.updated,
-  });
-
+  final pulumi.Input<String?>? updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -49,15 +37,24 @@ class CloudforceOneRequestMessageState {
     };
   }
 
-  factory CloudforceOneRequestMessageState.fromMap(Map<String, dynamic> map) {
-    return CloudforceOneRequestMessageState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      author: (() { final guardedValue = map['author']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isFollowOnRequest: (() { final guardedValue = map['isFollowOnRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      author: pulumi.decodeOptionalInput(map['author'], pulumi.decodeString),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeString),
+      isFollowOnRequest: pulumi.decodeOptionalInput(
+        map['isFollowOnRequest'],
+        pulumi.decodeBool,
+      ),
+      requestId: pulumi.decodeOptionalInput(
+        map['requestId'],
+        pulumi.decodeString,
+      ),
+      updated: pulumi.decodeOptionalInput(map['updated'], pulumi.decodeString),
     );
   }
 }

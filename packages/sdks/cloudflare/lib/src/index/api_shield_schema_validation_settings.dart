@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_schema_validation_settings_args.dart';
 import 'api_shield_schema_validation_settings_state.dart';
 
@@ -141,6 +142,7 @@ import 'api_shield_schema_validation_settings_state.dart';
 class ApiShieldSchemaValidationSettings extends pulumi.CustomResource {
   /// The default mitigation action used when there is no mitigation action defined on the operation
   late final pulumi.Output<String> validationDefaultMitigationAction;
+
   /// When set, this overrides both zone level and operation level mitigation actions.
   ///
   /// - `none` will skip running schema validation entirely for the request
@@ -149,6 +151,7 @@ class ApiShieldSchemaValidationSettings extends pulumi.CustomResource {
   /// To clear any override, use the special value `disableOverride` or `null`
   /// Available values: "none", "disableOverride".
   late final pulumi.Output<String?> validationOverrideMitigationAction;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -161,13 +164,17 @@ class ApiShieldSchemaValidationSettings extends pulumi.CustomResource {
     ApiShieldSchemaValidationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldSchemaValidationSettings:ApiShieldSchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+         'cloudflare:index/apiShieldSchemaValidationSettings:ApiShieldSchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -190,13 +197,17 @@ class ApiShieldSchemaValidationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldSchemaValidationSettings:ApiShieldSchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+         'cloudflare:index/apiShieldSchemaValidationSettings:ApiShieldSchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -209,8 +220,12 @@ class ApiShieldSchemaValidationSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

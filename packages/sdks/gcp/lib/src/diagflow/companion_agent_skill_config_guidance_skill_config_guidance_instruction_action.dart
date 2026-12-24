@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction {
+class const CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction({
   /// Description of action item.
-  final pulumi.Input<String> description;
-
-  /// Creates a new [CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction].
-  /// [description] Description of action item.
-  const CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction({
-    required this.description,
-  });
-
+  required final pulumi.Input<String> description,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-    };
+    return <String, dynamic>{'description': description};
   }
 
-  factory CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction.fromMap(Map<String, dynamic> map) {
-    return CompanionAgentSkillConfigGuidanceSkillConfigGuidanceInstructionAction(
-      description: pulumi.Input.fromValue(map['description'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
     );
   }
 }

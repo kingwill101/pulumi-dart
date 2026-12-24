@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CredentialOperation.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_credential_operation_args_doc}
-class CredentialOperationArgs {
+class const CredentialOperationArgs({
   /// Credential name
-  final pulumi.Input<String?>? credentialName;
+  final pulumi.Input<String?>? credentialName,
+
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// Properties of credentials.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [CredentialOperationArgs].
-  /// [credentialName] Credential name
-  /// [factoryName] The factory name.
-  /// [properties] Properties of credentials.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const CredentialOperationArgs({
-    this.credentialName,
-    required this.factoryName,
-    required this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialName': ?credentialName,
@@ -37,12 +28,18 @@ class CredentialOperationArgs {
     };
   }
 
-  factory CredentialOperationArgs.fromMap(Map<String, dynamic> map) {
-    return CredentialOperationArgs(
-      credentialName: (() { final guardedValue = map['credentialName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialName: pulumi.decodeOptionalInput(
+        map['credentialName'],
+        pulumi.decodeString,
+      ),
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

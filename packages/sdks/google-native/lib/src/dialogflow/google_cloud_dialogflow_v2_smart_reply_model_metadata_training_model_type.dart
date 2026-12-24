@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Type of the smart reply model. If not provided, model_type is used.
-enum GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   modelTypeUnspecified("MODEL_TYPE_UNSPECIFIED"),
   smartReplyDualEncoderModel("SMART_REPLY_DUAL_ENCODER_MODEL"),
   smartReplyBertModel("SMART_REPLY_BERT_MODEL");
 
-  const GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType fromValue(String value) {
-    for (final item in GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType value: $value');
-  }
+  static GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType
+  fromValue(String value) => switch (value) {
+    "MODEL_TYPE_UNSPECIFIED" => .modelTypeUnspecified,
+    "SMART_REPLY_DUAL_ENCODER_MODEL" => .smartReplyDualEncoderModel,
+    "SMART_REPLY_BERT_MODEL" => .smartReplyBertModel,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelType value: $value',
+    ),
+  };
 }

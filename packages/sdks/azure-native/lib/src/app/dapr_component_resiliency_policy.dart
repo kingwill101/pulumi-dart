@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dapr_component_resiliency_policy_args.dart';
 import 'dapr_component_resiliency_policy_configuration_response.dart';
 import 'system_data_response.dart';
@@ -941,14 +942,21 @@ import 'system_data_response.dart';
 class DaprComponentResiliencyPolicy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The optional inbound component resiliency policy configuration
-  late final pulumi.Output<DaprComponentResiliencyPolicyConfigurationResponse?> inboundPolicy;
+  late final pulumi.Output<DaprComponentResiliencyPolicyConfigurationResponse?>
+  inboundPolicy;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The optional outbound component resiliency policy configuration
-  late final pulumi.Output<DaprComponentResiliencyPolicyConfigurationResponse?> outboundPolicy;
+  late final pulumi.Output<DaprComponentResiliencyPolicyConfigurationResponse?>
+  outboundPolicy;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -961,16 +969,34 @@ class DaprComponentResiliencyPolicy extends pulumi.CustomResource {
     DaprComponentResiliencyPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:app:DaprComponentResiliencyPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:app:DaprComponentResiliencyPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    inboundPolicy = registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>('inboundPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaprComponentResiliencyPolicyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inboundPolicy =
+        registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>(
+          'inboundPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DaprComponentResiliencyPolicyConfigurationResponse.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    outboundPolicy = registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>('outboundPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaprComponentResiliencyPolicyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outboundPolicy =
+        registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>(
+          'outboundPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DaprComponentResiliencyPolicyConfigurationResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -984,10 +1010,28 @@ class DaprComponentResiliencyPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    inboundPolicy = registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>('inboundPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaprComponentResiliencyPolicyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    outboundPolicy = registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>('outboundPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaprComponentResiliencyPolicyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inboundPolicy =
+        registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>(
+          'inboundPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DaprComponentResiliencyPolicyConfigurationResponse.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    outboundPolicy =
+        registerOutput<DaprComponentResiliencyPolicyConfigurationResponse?>(
+          'outboundPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DaprComponentResiliencyPolicyConfigurationResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

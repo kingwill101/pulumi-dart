@@ -2,23 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperdriveConfigCaching {
-  final pulumi.Input<bool?>? disabled;
+class const HyperdriveConfigCaching({
+  final pulumi.Input<bool?>? disabled,
+
   /// Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified.
-  final pulumi.Input<int?>? maxAge;
+  final pulumi.Input<int?>? maxAge,
+
   /// Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
-  final pulumi.Input<int?>? staleWhileRevalidate;
-
-  /// Creates a new [HyperdriveConfigCaching].
-  /// [disabled] Optional.
-  /// [maxAge] Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified.
-  /// [staleWhileRevalidate] Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
-  const HyperdriveConfigCaching({
-    this.disabled,
-    this.maxAge,
-    this.staleWhileRevalidate,
-  });
-
+  final pulumi.Input<int?>? staleWhileRevalidate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disabled': ?disabled,
@@ -27,11 +19,14 @@ class HyperdriveConfigCaching {
     };
   }
 
-  factory HyperdriveConfigCaching.fromMap(Map<String, dynamic> map) {
-    return HyperdriveConfigCaching(
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxAge: (() { final guardedValue = map['maxAge']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      staleWhileRevalidate: (() { final guardedValue = map['staleWhileRevalidate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      maxAge: pulumi.decodeOptionalInput(map['maxAge'], pulumi.decodeInt),
+      staleWhileRevalidate: pulumi.decodeOptionalInput(
+        map['staleWhileRevalidate'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

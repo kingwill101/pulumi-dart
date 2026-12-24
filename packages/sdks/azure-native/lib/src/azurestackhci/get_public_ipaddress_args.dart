@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublicIPAddress.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_public_ipaddress_args_doc}
-class GetPublicIPAddressArgs {
+class const GetPublicIPAddressArgs({
   /// Name of the public IP
-  final pulumi.Input<String> publicIPAddressName;
+  required final pulumi.Input<String> publicIPAddressName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPublicIPAddressArgs].
-  /// [publicIPAddressName] Name of the public IP
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPublicIPAddressArgs({
-    required this.publicIPAddressName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publicIPAddressName': publicIPAddressName,
@@ -27,10 +20,16 @@ class GetPublicIPAddressArgs {
     };
   }
 
-  factory GetPublicIPAddressArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublicIPAddressArgs(
-      publicIPAddressName: pulumi.Input.fromValue(map['publicIPAddressName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicIPAddressName: pulumi.decodeInput(
+        map['publicIPAddressName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

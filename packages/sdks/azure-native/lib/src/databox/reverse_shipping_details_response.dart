@@ -1,42 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contact_info_response.dart';
 import 'shipping_address_response.dart';
 
 /// Reverse Shipping Address and contact details for a job.
-class ReverseShippingDetailsResponse {
+class const ReverseShippingDetailsResponse({
   /// Contact Info.
-  final pulumi.Input<ContactInfoResponse?>? contactDetails;
+  final pulumi.Input<ContactInfoResponse?>? contactDetails,
+
   /// A flag to indicate whether Reverse Shipping details are updated or not after device has been prepared.
   /// Read only field
-  final pulumi.Input<bool> isUpdated;
+  required final pulumi.Input<bool> isUpdated,
+
   /// Shipping address where customer wishes to receive the device.
-  final pulumi.Input<ShippingAddressResponse?>? shippingAddress;
-
-  /// Creates a new [ReverseShippingDetailsResponse].
-  /// [contactDetails] Contact Info.
-  /// [isUpdated] A flag to indicate whether Reverse Shipping details are updated or not after device has been prepared.
-  /// [shippingAddress] Shipping address where customer wishes to receive the device.
-  const ReverseShippingDetailsResponse({
-    this.contactDetails,
-    required this.isUpdated,
-    this.shippingAddress,
-  });
-
+  final pulumi.Input<ShippingAddressResponse?>? shippingAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'contactDetails': ?pulumi.Input.mapOptionalInputValue<ContactInfoResponse, Map<String, dynamic>>(contactDetails, (value) => value.toMap()),
+      'contactDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            ContactInfoResponse,
+            Map<String, dynamic>
+          >(contactDetails, (value) => value.toMap()),
       'isUpdated': isUpdated,
-      'shippingAddress': ?pulumi.Input.mapOptionalInputValue<ShippingAddressResponse, Map<String, dynamic>>(shippingAddress, (value) => value.toMap()),
+      'shippingAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            ShippingAddressResponse,
+            Map<String, dynamic>
+          >(shippingAddress, (value) => value.toMap()),
     };
   }
 
-  factory ReverseShippingDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ReverseShippingDetailsResponse(
-      contactDetails: (() { final guardedValue = map['contactDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ContactInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      isUpdated: pulumi.Input.fromValue(map['isUpdated'] as bool),
-      shippingAddress: (() { final guardedValue = map['shippingAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ShippingAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactDetails: pulumi.decodeOptionalObjectInput(
+        map['contactDetails'],
+        ContactInfoResponse.fromMap,
+      ),
+      isUpdated: pulumi.decodeInput(map['isUpdated'], pulumi.decodeBool),
+      shippingAddress: pulumi.decodeOptionalObjectInput(
+        map['shippingAddress'],
+        ShippingAddressResponse.fromMap,
+      ),
     );
   }
 }

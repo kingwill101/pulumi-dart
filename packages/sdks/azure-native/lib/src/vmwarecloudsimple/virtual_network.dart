@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Virtual network model
-class VirtualNetwork {
+class const VirtualNetwork({
   /// virtual network id (privateCloudId:vsphereId)
-  final pulumi.Input<String> id;
-
-  /// Creates a new [VirtualNetwork].
-  /// [id] virtual network id (privateCloudId:vsphereId)
-  const VirtualNetwork({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory VirtualNetwork.fromMap(Map<String, dynamic> map) {
-    return VirtualNetwork(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

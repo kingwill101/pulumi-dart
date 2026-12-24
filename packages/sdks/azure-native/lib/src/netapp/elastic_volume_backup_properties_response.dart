@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Elastic Volume Backup Properties
-class ElasticVolumeBackupPropertiesResponse {
+class const ElasticVolumeBackupPropertiesResponse({
   /// ResourceId used to identify Elastic Backup Policy
-  final pulumi.Input<String?>? elasticBackupPolicyResourceId;
+  final pulumi.Input<String?>? elasticBackupPolicyResourceId,
+
   /// ResourceId used to identify Elastic Backup Vault
-  final pulumi.Input<String?>? elasticBackupVaultResourceId;
+  final pulumi.Input<String?>? elasticBackupVaultResourceId,
+
   /// The property to decide policy is enforced or not on the volume
-  final pulumi.Input<String?>? policyEnforcement;
-
-  /// Creates a new [ElasticVolumeBackupPropertiesResponse].
-  /// [elasticBackupPolicyResourceId] ResourceId used to identify Elastic Backup Policy
-  /// [elasticBackupVaultResourceId] ResourceId used to identify Elastic Backup Vault
-  /// [policyEnforcement] The property to decide policy is enforced or not on the volume
-  const ElasticVolumeBackupPropertiesResponse({
-    this.elasticBackupPolicyResourceId,
-    this.elasticBackupVaultResourceId,
-    this.policyEnforcement,
-  });
-
+  final pulumi.Input<String?>? policyEnforcement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticBackupPolicyResourceId': ?elasticBackupPolicyResourceId,
@@ -29,11 +21,20 @@ class ElasticVolumeBackupPropertiesResponse {
     };
   }
 
-  factory ElasticVolumeBackupPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticVolumeBackupPropertiesResponse(
-      elasticBackupPolicyResourceId: (() { final guardedValue = map['elasticBackupPolicyResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      elasticBackupVaultResourceId: (() { final guardedValue = map['elasticBackupVaultResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyEnforcement: (() { final guardedValue = map['policyEnforcement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticBackupPolicyResourceId: pulumi.decodeOptionalInput(
+        map['elasticBackupPolicyResourceId'],
+        pulumi.decodeString,
+      ),
+      elasticBackupVaultResourceId: pulumi.decodeOptionalInput(
+        map['elasticBackupVaultResourceId'],
+        pulumi.decodeString,
+      ),
+      policyEnforcement: pulumi.decodeOptionalInput(
+        map['policyEnforcement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

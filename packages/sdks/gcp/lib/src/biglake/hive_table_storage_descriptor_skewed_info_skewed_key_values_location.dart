@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation {
+class const HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation({
   /// (Required)
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// (Required)
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation].
-  /// [location] (Required)
-  /// [values] (Required)
-  const HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation({
-    required this.location,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'values': values,
-    };
+    return <String, dynamic>{'location': location, 'values': values};
   }
 
-  factory HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation.fromMap(Map<String, dynamic> map) {
-    return HiveTableStorageDescriptorSkewedInfoSkewedKeyValuesLocation(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

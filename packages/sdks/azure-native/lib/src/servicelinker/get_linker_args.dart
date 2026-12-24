@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLinker.
 /// {@endtemplate}
 /// {@macro pulumi_servicelinker_get_linker_args_doc}
-class GetLinkerArgs {
+class const GetLinkerArgs({
   /// The name Linker resource.
-  final pulumi.Input<String> linkerName;
+  required final pulumi.Input<String> linkerName,
+
   /// The fully qualified Azure Resource manager identifier of the resource to be connected.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetLinkerArgs].
-  /// [linkerName] The name Linker resource.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource to be connected.
-  const GetLinkerArgs({
-    required this.linkerName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkerName': linkerName,
@@ -27,10 +20,10 @@ class GetLinkerArgs {
     };
   }
 
-  factory GetLinkerArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinkerArgs(
-      linkerName: pulumi.Input.fromValue(map['linkerName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkerName: pulumi.decodeInput(map['linkerName'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

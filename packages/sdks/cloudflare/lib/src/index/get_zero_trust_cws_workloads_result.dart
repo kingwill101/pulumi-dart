@@ -2,38 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCwsWorkloadsResult {
-  final pulumi.Input<String> createdAt;
+class const GetZeroTrustCwsWorkloadsResult({
+  required final pulumi.Input<String> createdAt,
+
   /// Optional free-form description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Filter expression selecting the requests this workload matches. Maximum 4096 UTF-8 bytes.
-  final pulumi.Input<String> filter;
+  required final pulumi.Input<String> filter,
+
   /// Server-assigned UUID
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Human-readable handle; unique per account.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Tags attached to this workload
-  final pulumi.Input<Map<String, String>> tags;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetZeroTrustCwsWorkloadsResult].
-  /// [createdAt] Required.
-  /// [description] Optional free-form description.
-  /// [filter] Filter expression selecting the requests this workload matches. Maximum 4096 UTF-8 bytes.
-  /// [id] Server-assigned UUID
-  /// [name] Human-readable handle; unique per account.
-  /// [tags] Tags attached to this workload
-  /// [updatedAt] Required.
-  const GetZeroTrustCwsWorkloadsResult({
-    required this.createdAt,
-    required this.description,
-    required this.filter,
-    required this.id,
-    required this.name,
-    required this.tags,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<Map<String, String>> tags,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -46,15 +33,18 @@ class GetZeroTrustCwsWorkloadsResult {
     };
   }
 
-  factory GetZeroTrustCwsWorkloadsResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsWorkloadsResult(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      filter: pulumi.decodeInput(map['filter'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

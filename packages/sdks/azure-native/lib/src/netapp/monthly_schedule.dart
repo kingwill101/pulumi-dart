@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Monthly Schedule properties
-class MonthlySchedule {
+class const MonthlySchedule({
   /// Indicates which days of the month snapshot should be taken. A comma delimited string.
-  final pulumi.Input<String?>? daysOfMonth;
+  final pulumi.Input<String?>? daysOfMonth,
+
   /// Indicates which hour in UTC timezone a snapshot should be taken
-  final pulumi.Input<int?>? hour;
+  final pulumi.Input<int?>? hour,
+
   /// Indicates which minute snapshot should be taken
-  final pulumi.Input<int?>? minute;
+  final pulumi.Input<int?>? minute,
+
   /// Monthly snapshot count to keep
-  final pulumi.Input<int?>? snapshotsToKeep;
+  final pulumi.Input<int?>? snapshotsToKeep,
+
   /// Resource size in bytes, current storage usage for the volume in bytes
-  final pulumi.Input<double?>? usedBytes;
-
-  /// Creates a new [MonthlySchedule].
-  /// [daysOfMonth] Indicates which days of the month snapshot should be taken. A comma delimited string.
-  /// [hour] Indicates which hour in UTC timezone a snapshot should be taken
-  /// [minute] Indicates which minute snapshot should be taken
-  /// [snapshotsToKeep] Monthly snapshot count to keep
-  /// [usedBytes] Resource size in bytes, current storage usage for the volume in bytes
-  const MonthlySchedule({
-    this.daysOfMonth,
-    this.hour,
-    this.minute,
-    this.snapshotsToKeep,
-    this.usedBytes,
-  });
-
+  final pulumi.Input<double?>? usedBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfMonth': ?daysOfMonth,
@@ -39,13 +29,22 @@ class MonthlySchedule {
     };
   }
 
-  factory MonthlySchedule.fromMap(Map<String, dynamic> map) {
-    return MonthlySchedule(
-      daysOfMonth: (() { final guardedValue = map['daysOfMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hour: (() { final guardedValue = map['hour']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minute: (() { final guardedValue = map['minute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotsToKeep: (() { final guardedValue = map['snapshotsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      usedBytes: (() { final guardedValue = map['usedBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfMonth: pulumi.decodeOptionalInput(
+        map['daysOfMonth'],
+        pulumi.decodeString,
+      ),
+      hour: pulumi.decodeOptionalInput(map['hour'], pulumi.decodeInt),
+      minute: pulumi.decodeOptionalInput(map['minute'], pulumi.decodeInt),
+      snapshotsToKeep: pulumi.decodeOptionalInput(
+        map['snapshotsToKeep'],
+        pulumi.decodeInt,
+      ),
+      usedBytes: pulumi.decodeOptionalInput(
+        map['usedBytes'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

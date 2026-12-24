@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the partition scheme of a singleton-partitioned, or non-partitioned service.
-class SingletonPartitionScheme {
+class const SingletonPartitionScheme({
   /// Enumerates the ways that a service can be partitioned.
   /// Expected value is 'Singleton'.
-  final pulumi.Input<String> partitionScheme;
-
-  /// Creates a new [SingletonPartitionScheme].
-  /// [partitionScheme] Enumerates the ways that a service can be partitioned.
-  const SingletonPartitionScheme({
-    required this.partitionScheme,
-  });
-
+  required final pulumi.Input<String> partitionScheme,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partitionScheme': partitionScheme,
-    };
+    return <String, dynamic>{'partitionScheme': partitionScheme};
   }
 
-  factory SingletonPartitionScheme.fromMap(Map<String, dynamic> map) {
-    return SingletonPartitionScheme(
-      partitionScheme: pulumi.Input.fromValue(map['partitionScheme'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionScheme: pulumi.decodeInput(
+        map['partitionScheme'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,40 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayDynamicRoutingElementProperties {
-  final pulumi.Input<String?>? aiGatewayDynamicRoutingProvider;
-  final pulumi.Input<String?>? conditions;
-  final pulumi.Input<String?>? key;
-  final pulumi.Input<double?>? limit;
+class const AiGatewayDynamicRoutingElementProperties({
+  final pulumi.Input<String?>? aiGatewayDynamicRoutingProvider,
+  final pulumi.Input<String?>? conditions,
+  final pulumi.Input<String?>? key,
+  final pulumi.Input<double?>? limit,
+
   /// Available values: "count", "cost".
-  final pulumi.Input<String?>? limitType;
-  final pulumi.Input<String?>? model;
-  final pulumi.Input<double?>? retries;
-  final pulumi.Input<double?>? timeout;
-  final pulumi.Input<double?>? window;
-
-  /// Creates a new [AiGatewayDynamicRoutingElementProperties].
-  /// [aiGatewayDynamicRoutingProvider] Optional.
-  /// [conditions] Optional.
-  /// [key] Optional.
-  /// [limit] Optional.
-  /// [limitType] Available values: "count", "cost".
-  /// [model] Optional.
-  /// [retries] Optional.
-  /// [timeout] Optional.
-  /// [window] Optional.
-  const AiGatewayDynamicRoutingElementProperties({
-    this.aiGatewayDynamicRoutingProvider,
-    this.conditions,
-    this.key,
-    this.limit,
-    this.limitType,
-    this.model,
-    this.retries,
-    this.timeout,
-    this.window,
-  });
-
+  final pulumi.Input<String?>? limitType,
+  final pulumi.Input<String?>? model,
+  final pulumi.Input<double?>? retries,
+  final pulumi.Input<double?>? timeout,
+  final pulumi.Input<double?>? window,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aiGatewayDynamicRoutingProvider': ?aiGatewayDynamicRoutingProvider,
@@ -50,17 +29,26 @@ class AiGatewayDynamicRoutingElementProperties {
     };
   }
 
-  factory AiGatewayDynamicRoutingElementProperties.fromMap(Map<String, dynamic> map) {
-    return AiGatewayDynamicRoutingElementProperties(
-      aiGatewayDynamicRoutingProvider: (() { final guardedValue = map['aiGatewayDynamicRoutingProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      conditions: (() { final guardedValue = map['conditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      limit: (() { final guardedValue = map['limit']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      limitType: (() { final guardedValue = map['limitType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      model: (() { final guardedValue = map['model']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retries: (() { final guardedValue = map['retries']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      window: (() { final guardedValue = map['window']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aiGatewayDynamicRoutingProvider: pulumi.decodeOptionalInput(
+        map['aiGatewayDynamicRoutingProvider'],
+        pulumi.decodeString,
+      ),
+      conditions: pulumi.decodeOptionalInput(
+        map['conditions'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      limit: pulumi.decodeOptionalInput(map['limit'], pulumi.decodeNumber),
+      limitType: pulumi.decodeOptionalInput(
+        map['limitType'],
+        pulumi.decodeString,
+      ),
+      model: pulumi.decodeOptionalInput(map['model'], pulumi.decodeString),
+      retries: pulumi.decodeOptionalInput(map['retries'], pulumi.decodeNumber),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeNumber),
+      window: pulumi.decodeOptionalInput(map['window'], pulumi.decodeNumber),
     );
   }
 }

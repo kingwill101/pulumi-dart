@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentTransferRuleDisablePlannerTransferExpressionCondition {
+class const AgentTransferRuleDisablePlannerTransferExpressionCondition({
   /// The string representation of cloud.api.Expression condition.
-  final pulumi.Input<String> expression;
-
-  /// Creates a new [AgentTransferRuleDisablePlannerTransferExpressionCondition].
-  /// [expression] The string representation of cloud.api.Expression condition.
-  const AgentTransferRuleDisablePlannerTransferExpressionCondition({
-    required this.expression,
-  });
-
+  required final pulumi.Input<String> expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-    };
+    return <String, dynamic>{'expression': expression};
   }
 
-  factory AgentTransferRuleDisablePlannerTransferExpressionCondition.fromMap(Map<String, dynamic> map) {
-    return AgentTransferRuleDisablePlannerTransferExpressionCondition(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
     );
   }
 }

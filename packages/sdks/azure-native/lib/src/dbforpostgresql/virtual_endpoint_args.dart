@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VirtualEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_virtual_endpoint_args_doc}
-class VirtualEndpointArgs {
+class const VirtualEndpointArgs({
   /// Type of endpoint for the virtual endpoints.
-  final pulumi.Input<dynamic>? endpointType;
+  final pulumi.Input<dynamic>? endpointType,
+
   /// List of servers that one of the virtual endpoints can refer to.
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// Base name of the virtual endpoints.
-  final pulumi.Input<String?>? virtualEndpointName;
-
-  /// Creates a new [VirtualEndpointArgs].
-  /// [endpointType] Type of endpoint for the virtual endpoints.
-  /// [members] List of servers that one of the virtual endpoints can refer to.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [virtualEndpointName] Base name of the virtual endpoints.
-  const VirtualEndpointArgs({
-    this.endpointType,
-    this.members,
-    required this.resourceGroupName,
-    required this.serverName,
-    this.virtualEndpointName,
-  });
-
+  final pulumi.Input<String?>? virtualEndpointName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointType': ?endpointType,
@@ -42,13 +32,25 @@ class VirtualEndpointArgs {
     };
   }
 
-  factory VirtualEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return VirtualEndpointArgs(
-      endpointType: (() { final guardedValue = map['endpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      virtualEndpointName: (() { final guardedValue = map['virtualEndpointName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointType: pulumi.decodeOptionalInput(
+        map['endpointType'],
+        (value) => value,
+      ),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      virtualEndpointName: pulumi.decodeOptionalInput(
+        map['virtualEndpointName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

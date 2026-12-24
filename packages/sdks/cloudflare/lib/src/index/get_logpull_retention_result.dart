@@ -1,38 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLogpullRetention.
-class GetLogpullRetentionResult {
+class const GetLogpullRetentionResult({
   /// The log retention flag for Logpull API.
-  final bool? flag;
-  /// Identifier.
-  final String? id;
-  /// Identifier.
-  final String? zoneId;
+  final bool? flag,
 
-  /// Creates a new [GetLogpullRetentionResult].
-  /// [flag] The log retention flag for Logpull API.
-  /// [id] Identifier.
-  /// [zoneId] Identifier.
-  const GetLogpullRetentionResult({
-    this.flag,
-    this.id,
-    this.zoneId,
-  });
+  /// Identifier.
+  final String? id,
 
+  /// Identifier.
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'flag': ?flag,
-      'id': ?id,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'flag': ?flag, 'id': ?id, 'zoneId': ?zoneId};
   }
 
-  factory GetLogpullRetentionResult.fromMap(Map<String, dynamic> map) {
-    return GetLogpullRetentionResult(
-      flag: (() { final guardedValue = map['flag']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flag: pulumi.decodeOptional(map['flag'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

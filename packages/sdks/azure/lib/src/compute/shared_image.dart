@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_image_args.dart';
 import 'shared_image_identifier.dart';
 import 'shared_image_purchase_plan.dart';
@@ -316,62 +317,89 @@ import 'shared_image_state.dart';
 class SharedImage extends pulumi.CustomResource {
   /// Specifies if the Shared Image supports Accelerated Network. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> acceleratedNetworkSupportEnabled;
+
   /// CPU architecture supported by an OS. Possible values are `x64` and `Arm64`. Defaults to `x64`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> architecture;
+
   /// Specifies if Confidential Virtual Machines enabled. It will enable all the features of trusted, with higher confidentiality features for isolate machines or encrypted data. Available for Gen2 machines. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Only one of `trustedLaunchSupported`, `trustedLaunchEnabled`, `confidentialVmSupported` and `confidentialVmEnabled` can be specified.
   late final pulumi.Output<bool?> confidentialVmEnabled;
+
   /// Specifies if supports creation of both Confidential virtual machines and Gen2 virtual machines with standard security from a compatible Gen2 OS disk VHD or Gen2 Managed image. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> confidentialVmSupported;
+
   /// A description of this Shared Image.
   late final pulumi.Output<String?> description;
+
   /// Specifies if the Shared Image supports NVMe disks. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> diskControllerTypeNvmeEnabled;
+
   /// One or more Disk Types not allowed for the Image. Possible values include `Standard_LRS` and `Premium_LRS`.
   late final pulumi.Output<List<String>?> diskTypesNotAlloweds;
+
   /// The end of life date in RFC3339 format of the Image.
   late final pulumi.Output<String?> endOfLifeDate;
+
   /// The End User Licence Agreement for the Shared Image. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> eula;
+
   /// Specifies the name of the Shared Image Gallery in which this Shared Image should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> galleryName;
+
   /// Specifies if the Shared Image supports hibernation. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> hibernationEnabled;
+
   /// The generation of HyperV that the Virtual Machine used to create the Shared Image is based on. Possible values are `V1` and `V2`. Defaults to `V1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> hyperVGeneration;
+
   /// An `identifier` block as defined below.
   late final pulumi.Output<SharedImageIdentifier> identifier;
+
   /// Specifies the supported Azure location where the Shared Image Gallery exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Maximum memory in GB recommended for the Image.
   late final pulumi.Output<int?> maxRecommendedMemoryInGb;
+
   /// Maximum count of vCPUs recommended for the Image.
   late final pulumi.Output<int?> maxRecommendedVcpuCount;
+
   /// Minimum memory in GB recommended for the Image.
   late final pulumi.Output<int?> minRecommendedMemoryInGb;
+
   /// Minimum count of vCPUs recommended for the Image.
   late final pulumi.Output<int?> minRecommendedVcpuCount;
+
   /// Specifies the name of the Shared Image. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The type of Operating System present in this Shared Image. Possible values are `Linux` and `Windows`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> osType;
+
   /// The URI containing the Privacy Statement associated with this Shared Image. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> privacyStatementUri;
+
   /// A `purchasePlan` block as defined below.
   late final pulumi.Output<SharedImagePurchasePlan?> purchasePlan;
+
   /// The URI containing the Release Notes associated with this Shared Image.
   late final pulumi.Output<String?> releaseNoteUri;
+
   /// The name of the resource group in which the Shared Image Gallery exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies that the Operating System used inside this Image has not been Generalized (for example, `sysprep` on Windows has not been run). Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** It's recommended to Generalize images where possible - Specialized Images reuse the same UUID internally within each Virtual Machine, which can have unintended side-effects.
   late final pulumi.Output<bool?> specialized;
+
   /// A mapping of tags to assign to the Shared Image.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies if Trusted Launch has to be enabled for the Virtual Machine created from the Shared Image. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> trustedLaunchEnabled;
+
   /// Specifies if supports creation of both Trusted Launch virtual machines and Gen2 virtual machines with standard security created from the Shared Image. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> trustedLaunchSupported;
 
@@ -384,24 +412,38 @@ class SharedImage extends pulumi.CustomResource {
     SharedImageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/sharedImage:SharedImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    acceleratedNetworkSupportEnabled = registerOutput<bool?>('acceleratedNetworkSupportEnabled');
+         'azure:compute/sharedImage:SharedImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    acceleratedNetworkSupportEnabled = registerOutput<bool?>(
+      'acceleratedNetworkSupportEnabled',
+    );
     architecture = registerOutput<String?>('architecture');
     confidentialVmEnabled = registerOutput<bool?>('confidentialVmEnabled');
     confidentialVmSupported = registerOutput<bool?>('confidentialVmSupported');
     description = registerOutput<String?>('description');
-    diskControllerTypeNvmeEnabled = registerOutput<bool?>('diskControllerTypeNvmeEnabled');
-    diskTypesNotAlloweds = registerOutput<List<String>?>('diskTypesNotAlloweds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    diskControllerTypeNvmeEnabled = registerOutput<bool?>(
+      'diskControllerTypeNvmeEnabled',
+    );
+    diskTypesNotAlloweds = registerOutput<List<String>?>(
+      'diskTypesNotAlloweds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     eula = registerOutput<String?>('eula');
     galleryName = registerOutput<String>('galleryName');
     hibernationEnabled = registerOutput<bool?>('hibernationEnabled');
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
-    identifier = registerOutput<SharedImageIdentifier>('identifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImageIdentifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identifier = registerOutput<SharedImageIdentifier>(
+      'identifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImageIdentifier.fromMap),
+    );
     location = registerOutput<String>('location');
     maxRecommendedMemoryInGb = registerOutput<int?>('maxRecommendedMemoryInGb');
     maxRecommendedVcpuCount = registerOutput<int?>('maxRecommendedVcpuCount');
@@ -410,11 +452,21 @@ class SharedImage extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     privacyStatementUri = registerOutput<String?>('privacyStatementUri');
-    purchasePlan = registerOutput<SharedImagePurchasePlan?>('purchasePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImagePurchasePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    purchasePlan = registerOutput<SharedImagePurchasePlan?>(
+      'purchasePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImagePurchasePlan.fromMap),
+    );
     releaseNoteUri = registerOutput<String?>('releaseNoteUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     specialized = registerOutput<bool?>('specialized');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustedLaunchEnabled = registerOutput<bool?>('trustedLaunchEnabled');
     trustedLaunchSupported = registerOutput<bool?>('trustedLaunchSupported');
   }
@@ -438,24 +490,38 @@ class SharedImage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/sharedImage:SharedImage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acceleratedNetworkSupportEnabled = registerOutput<bool?>('acceleratedNetworkSupportEnabled');
+         'azure:compute/sharedImage:SharedImage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acceleratedNetworkSupportEnabled = registerOutput<bool?>(
+      'acceleratedNetworkSupportEnabled',
+    );
     architecture = registerOutput<String?>('architecture');
     confidentialVmEnabled = registerOutput<bool?>('confidentialVmEnabled');
     confidentialVmSupported = registerOutput<bool?>('confidentialVmSupported');
     description = registerOutput<String?>('description');
-    diskControllerTypeNvmeEnabled = registerOutput<bool?>('diskControllerTypeNvmeEnabled');
-    diskTypesNotAlloweds = registerOutput<List<String>?>('diskTypesNotAlloweds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    diskControllerTypeNvmeEnabled = registerOutput<bool?>(
+      'diskControllerTypeNvmeEnabled',
+    );
+    diskTypesNotAlloweds = registerOutput<List<String>?>(
+      'diskTypesNotAlloweds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     eula = registerOutput<String?>('eula');
     galleryName = registerOutput<String>('galleryName');
     hibernationEnabled = registerOutput<bool?>('hibernationEnabled');
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
-    identifier = registerOutput<SharedImageIdentifier>('identifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImageIdentifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identifier = registerOutput<SharedImageIdentifier>(
+      'identifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImageIdentifier.fromMap),
+    );
     location = registerOutput<String>('location');
     maxRecommendedMemoryInGb = registerOutput<int?>('maxRecommendedMemoryInGb');
     maxRecommendedVcpuCount = registerOutput<int?>('maxRecommendedVcpuCount');
@@ -464,11 +530,21 @@ class SharedImage extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     privacyStatementUri = registerOutput<String?>('privacyStatementUri');
-    purchasePlan = registerOutput<SharedImagePurchasePlan?>('purchasePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImagePurchasePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    purchasePlan = registerOutput<SharedImagePurchasePlan?>(
+      'purchasePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImagePurchasePlan.fromMap),
+    );
     releaseNoteUri = registerOutput<String?>('releaseNoteUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     specialized = registerOutput<bool?>('specialized');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustedLaunchEnabled = registerOutput<bool?>('trustedLaunchEnabled');
     trustedLaunchSupported = registerOutput<bool?>('trustedLaunchSupported');
   }
@@ -482,32 +558,56 @@ class SharedImage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acceleratedNetworkSupportEnabled = registerOutput<bool?>('acceleratedNetworkSupportEnabled');
+    acceleratedNetworkSupportEnabled = registerOutput<bool?>(
+      'acceleratedNetworkSupportEnabled',
+    );
     architecture = registerOutput<String?>('architecture');
     confidentialVmEnabled = registerOutput<bool?>('confidentialVmEnabled');
     confidentialVmSupported = registerOutput<bool?>('confidentialVmSupported');
     description = registerOutput<String?>('description');
-    diskControllerTypeNvmeEnabled = registerOutput<bool?>('diskControllerTypeNvmeEnabled');
-    diskTypesNotAlloweds = registerOutput<List<String>?>('diskTypesNotAlloweds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    diskControllerTypeNvmeEnabled = registerOutput<bool?>(
+      'diskControllerTypeNvmeEnabled',
+    );
+    diskTypesNotAlloweds = registerOutput<List<String>?>(
+      'diskTypesNotAlloweds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     eula = registerOutput<String?>('eula');
     galleryName = registerOutput<String>('galleryName');
     hibernationEnabled = registerOutput<bool?>('hibernationEnabled');
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
-    identifier = registerOutput<SharedImageIdentifier>('identifier', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImageIdentifier.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identifier = registerOutput<SharedImageIdentifier>(
+      'identifier',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImageIdentifier.fromMap),
+    );
     location = registerOutput<String>('location');
     maxRecommendedMemoryInGb = registerOutput<int?>('maxRecommendedMemoryInGb');
     maxRecommendedVcpuCount = registerOutput<int?>('maxRecommendedVcpuCount');
     minRecommendedMemoryInGb = registerOutput<int?>('minRecommendedMemoryInGb');
     minRecommendedVcpuCount = registerOutput<int?>('minRecommendedVcpuCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     privacyStatementUri = registerOutput<String?>('privacyStatementUri');
-    purchasePlan = registerOutput<SharedImagePurchasePlan?>('purchasePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SharedImagePurchasePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    purchasePlan = registerOutput<SharedImagePurchasePlan?>(
+      'purchasePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SharedImagePurchasePlan.fromMap),
+    );
     releaseNoteUri = registerOutput<String?>('releaseNoteUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     specialized = registerOutput<bool?>('specialized');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustedLaunchEnabled = registerOutput<bool?>('trustedLaunchEnabled');
     trustedLaunchSupported = registerOutput<bool?>('trustedLaunchSupported');
   }

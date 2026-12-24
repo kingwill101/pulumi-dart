@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iam_policy_args.dart';
 import 'instance_iam_policy_state.dart';
 
@@ -18,11 +19,11 @@ class InstanceIamPolicy extends pulumi.CustomResource {
     InstanceIamPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instanceIamPolicy:InstanceIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securesourcemanager/instanceIamPolicy:InstanceIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     location = registerOutput<String>('location');
@@ -49,11 +50,11 @@ class InstanceIamPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instanceIamPolicy:InstanceIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securesourcemanager/instanceIamPolicy:InstanceIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     location = registerOutput<String>('location');

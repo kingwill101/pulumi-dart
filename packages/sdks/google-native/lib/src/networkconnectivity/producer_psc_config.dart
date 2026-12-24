@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The PSC configurations on producer side.
-class ProducerPscConfig {
+class const ProducerPscConfig({
   /// The resource path of a service attachment. Example: projects/{projectNumOrId}/regions/{region}/serviceAttachments/{resourceId}.
-  final pulumi.Input<String?>? serviceAttachmentUri;
-
-  /// Creates a new [ProducerPscConfig].
-  /// [serviceAttachmentUri] The resource path of a service attachment. Example: projects/{projectNumOrId}/regions/{region}/serviceAttachments/{resourceId}.
-  const ProducerPscConfig({
-    this.serviceAttachmentUri,
-  });
-
+  final pulumi.Input<String?>? serviceAttachmentUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceAttachmentUri': ?serviceAttachmentUri,
-    };
+    return <String, dynamic>{'serviceAttachmentUri': ?serviceAttachmentUri};
   }
 
-  factory ProducerPscConfig.fromMap(Map<String, dynamic> map) {
-    return ProducerPscConfig(
-      serviceAttachmentUri: (() { final guardedValue = map['serviceAttachmentUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAttachmentUri: pulumi.decodeOptionalInput(
+        map['serviceAttachmentUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

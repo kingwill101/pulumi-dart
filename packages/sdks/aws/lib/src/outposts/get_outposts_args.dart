@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOutposts.
 /// {@endtemplate}
 /// {@macro pulumi_outposts_get_outposts_get_outposts_args_doc}
-class GetOutpostsArgs {
+class const GetOutpostsArgs({
   /// Availability Zone name.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// Availability Zone identifier.
-  final pulumi.Input<String?>? availabilityZoneId;
+  final pulumi.Input<String?>? availabilityZoneId,
+
   /// AWS Account identifier of the Outpost owner.
-  final pulumi.Input<String?>? ownerId;
+  final pulumi.Input<String?>? ownerId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Site identifier.
-  final pulumi.Input<String?>? siteId;
-
-  /// Creates a new [GetOutpostsArgs].
-  /// [availabilityZone] Availability Zone name.
-  /// [availabilityZoneId] Availability Zone identifier.
-  /// [ownerId] AWS Account identifier of the Outpost owner.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [siteId] Site identifier.
-  const GetOutpostsArgs({
-    this.availabilityZone,
-    this.availabilityZoneId,
-    this.ownerId,
-    this.region,
-    this.siteId,
-  });
-
+  final pulumi.Input<String?>? siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
@@ -42,13 +32,19 @@ class GetOutpostsArgs {
     };
   }
 
-  factory GetOutpostsArgs.fromMap(Map<String, dynamic> map) {
-    return GetOutpostsArgs(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      availabilityZoneId: (() { final guardedValue = map['availabilityZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteId: (() { final guardedValue = map['siteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      availabilityZoneId: pulumi.decodeOptionalInput(
+        map['availabilityZoneId'],
+        pulumi.decodeString,
+      ),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      siteId: pulumi.decodeOptionalInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

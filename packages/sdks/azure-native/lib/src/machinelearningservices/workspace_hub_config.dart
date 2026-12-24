@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkspaceHub's configuration object.
-class WorkspaceHubConfig {
-  final pulumi.Input<List<String>?>? additionalWorkspaceStorageAccounts;
-  final pulumi.Input<String?>? defaultWorkspaceResourceGroup;
-
-  /// Creates a new [WorkspaceHubConfig].
-  /// [additionalWorkspaceStorageAccounts] Optional.
-  /// [defaultWorkspaceResourceGroup] Optional.
-  const WorkspaceHubConfig({
-    this.additionalWorkspaceStorageAccounts,
-    this.defaultWorkspaceResourceGroup,
-  });
-
+class const WorkspaceHubConfig({
+  final pulumi.Input<List<String>?>? additionalWorkspaceStorageAccounts,
+  final pulumi.Input<String?>? defaultWorkspaceResourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalWorkspaceStorageAccounts': ?additionalWorkspaceStorageAccounts,
@@ -22,10 +14,16 @@ class WorkspaceHubConfig {
     };
   }
 
-  factory WorkspaceHubConfig.fromMap(Map<String, dynamic> map) {
-    return WorkspaceHubConfig(
-      additionalWorkspaceStorageAccounts: (() { final guardedValue = map['additionalWorkspaceStorageAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      defaultWorkspaceResourceGroup: (() { final guardedValue = map['defaultWorkspaceResourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalWorkspaceStorageAccounts: pulumi.decodeOptionalInput(
+        map['additionalWorkspaceStorageAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      defaultWorkspaceResourceGroup: pulumi.decodeOptionalInput(
+        map['defaultWorkspaceResourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

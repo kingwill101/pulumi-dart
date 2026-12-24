@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_package_reference_response.dart';
 import 'auto_scale_run_response.dart';
 import 'batch_pool_identity_response.dart';
@@ -4305,76 +4306,114 @@ import 'user_account_response.dart';
 class Pool extends pulumi.CustomResource {
   /// Whether the pool is resizing.
   late final pulumi.Output<String> allocationState;
+
   /// The time at which the pool entered its current allocation state.
   late final pulumi.Output<String> allocationStateTransitionTime;
+
   /// The list of application licenses must be a subset of available Batch service application licenses. If a license is requested which is not supported, pool creation will fail.
   late final pulumi.Output<List<String>?> applicationLicenses;
+
   /// Changes to application package references affect all new compute nodes joining the pool, but do not affect compute nodes that are already in the pool until they are rebooted or reimaged. There is a maximum of 10 application package references on any given pool.
-  late final pulumi.Output<List<ApplicationPackageReferenceResponse>?> applicationPackages;
+  late final pulumi.Output<List<ApplicationPackageReferenceResponse>?>
+  applicationPackages;
+
   /// This property is set only if the pool automatically scales, i.e. autoScaleSettings are used.
   late final pulumi.Output<AutoScaleRunResponse> autoScaleRun;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// For Windows compute nodes, the Batch service installs the certificates to the specified certificate store and location. For Linux compute nodes, the certificates are stored in a directory inside the task working directory and an environment variable AZ_BATCH_CERTIFICATES_DIR is supplied to the task to query for this location. For certificates with visibility of 'remoteUser', a 'certs' directory is created in the user's home directory (e.g., /home/{user-name}/certs) and certificates are placed in that directory.
   ///
   /// Warning: This property is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
   late final pulumi.Output<List<CertificateReferenceResponse>?> certificates;
+
   /// The creation time of the pool.
   late final pulumi.Output<String> creationTime;
+
   /// The number of dedicated compute nodes currently in the pool.
   late final pulumi.Output<int> currentDedicatedNodes;
+
   /// The number of Spot/low-priority compute nodes currently in the pool.
   late final pulumi.Output<int> currentLowPriorityNodes;
+
   /// Determines how a pool communicates with the Batch service.
   late final pulumi.Output<String> currentNodeCommunicationMode;
+
   /// Deployment configuration properties.
-  late final pulumi.Output<DeploymentConfigurationResponse?> deploymentConfiguration;
+  late final pulumi.Output<DeploymentConfigurationResponse?>
+  deploymentConfiguration;
+
   /// The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024.
   late final pulumi.Output<String?> displayName;
+
   /// The ETag of the resource, used for concurrency statements.
   late final pulumi.Output<String> etag;
+
   /// The type of identity used for the Batch Pool.
   late final pulumi.Output<BatchPoolIdentityResponse?> identity;
+
   /// This imposes restrictions on which nodes can be assigned to the pool. Enabling this value can reduce the chance of the requested number of nodes to be allocated in the pool. If not specified, this value defaults to 'Disabled'.
   late final pulumi.Output<String?> interNodeCommunication;
+
   /// This is the last time at which the pool level data, such as the targetDedicatedNodes or autoScaleSettings, changed. It does not factor in node-level changes such as a compute node changing state.
   late final pulumi.Output<String> lastModified;
+
   /// The Batch service does not assign any meaning to metadata; it is solely for the use of user code.
   late final pulumi.Output<List<MetadataItemResponse>?> metadata;
+
   /// This supports Azure Files, NFS, CIFS/SMB, and Blobfuse.
-  late final pulumi.Output<List<MountConfigurationResponse>?> mountConfiguration;
+  late final pulumi.Output<List<MountConfigurationResponse>?>
+  mountConfiguration;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The network configuration for a pool.
   late final pulumi.Output<NetworkConfigurationResponse?> networkConfiguration;
+
   /// The current state of the pool.
   late final pulumi.Output<String> provisioningState;
+
   /// The time at which the pool entered its current state.
   late final pulumi.Output<String> provisioningStateTransitionTime;
+
   /// Describes either the current operation (if the pool AllocationState is Resizing) or the previously completed operation (if the AllocationState is Steady).
   late final pulumi.Output<ResizeOperationStatusResponse> resizeOperationStatus;
+
   /// The user-defined tags to be associated with the Azure Batch Pool. When specified, these tags are propagated to the backing Azure resources associated with the pool. This property can only be specified when the Batch account was created with the poolAllocationMode property set to 'UserSubscription'.
   late final pulumi.Output<Map<String, String>?> resourceTags;
+
   /// Defines the desired size of the pool. This can either be 'fixedScale' where the requested targetDedicatedNodes is specified, or 'autoScale' which defines a formula which is periodically reevaluated. If this property is not specified, the pool will have a fixed scale with 0 targetDedicatedNodes.
   late final pulumi.Output<ScaleSettingsResponse?> scaleSettings;
+
   /// In an PATCH (update) operation, this property can be set to an empty object to remove the start task from the pool.
   late final pulumi.Output<StartTaskResponse?> startTask;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The tags of the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// If omitted, the default value is Default.
   late final pulumi.Output<String?> targetNodeCommunicationMode;
+
   /// If not specified, the default is spread.
   late final pulumi.Output<TaskSchedulingPolicyResponse?> taskSchedulingPolicy;
+
   /// The default value is 1. The maximum value is the smaller of 4 times the number of cores of the vmSize of the pool or 256.
   late final pulumi.Output<int?> taskSlotsPerNode;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Describes an upgrade policy - automatic, manual, or rolling.
   late final pulumi.Output<UpgradePolicyResponse?> upgradePolicy;
+
   /// The list of user accounts to be created on each node in the pool.
   late final pulumi.Output<List<UserAccountResponse>?> userAccounts;
+
   /// For information about available VM sizes, see Sizes for Virtual Machines in Azure (https://learn.microsoft.com/azure/virtual-machines/sizes/overview). Batch supports all Azure VM sizes except STANDARD_A0 and those with premium storage (STANDARD_GS, STANDARD_DS, and STANDARD_DSV2 series).
   late final pulumi.Output<String?> vmSize;
 
@@ -4382,51 +4421,160 @@ class Pool extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Pool]. {@macro pulumi_batch_pool_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Pool(
-    String name, {
-    PoolArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:batch:Pool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Pool(String name, {PoolArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:batch:Pool',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     allocationState = registerOutput<String>('allocationState');
-    allocationStateTransitionTime = registerOutput<String>('allocationStateTransitionTime');
-    applicationLicenses = registerOutput<List<String>?>('applicationLicenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    applicationPackages = registerOutput<List<ApplicationPackageReferenceResponse>?>('applicationPackages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationPackageReferenceResponse>(guardedValue, (value) => ApplicationPackageReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoScaleRun = registerOutput<AutoScaleRunResponse>('autoScaleRun', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoScaleRunResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allocationStateTransitionTime = registerOutput<String>(
+      'allocationStateTransitionTime',
+    );
+    applicationLicenses = registerOutput<List<String>?>(
+      'applicationLicenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    applicationPackages =
+        registerOutput<List<ApplicationPackageReferenceResponse>?>(
+          'applicationPackages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationPackageReferenceResponse.fromMap,
+            ),
+          ),
+        );
+    autoScaleRun = registerOutput<AutoScaleRunResponse>(
+      'autoScaleRun',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutoScaleRunResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    certificates = registerOutput<List<CertificateReferenceResponse>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateReferenceResponse>(guardedValue, (value) => CertificateReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<CertificateReferenceResponse>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificateReferenceResponse.fromMap,
+        ),
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     currentDedicatedNodes = registerOutput<int>('currentDedicatedNodes');
     currentLowPriorityNodes = registerOutput<int>('currentLowPriorityNodes');
-    currentNodeCommunicationMode = registerOutput<String>('currentNodeCommunicationMode');
-    deploymentConfiguration = registerOutput<DeploymentConfigurationResponse?>('deploymentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentNodeCommunicationMode = registerOutput<String>(
+      'currentNodeCommunicationMode',
+    );
+    deploymentConfiguration = registerOutput<DeploymentConfigurationResponse?>(
+      'deploymentConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentConfigurationResponse.fromMap,
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<BatchPoolIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchPoolIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<BatchPoolIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchPoolIdentityResponse.fromMap),
+    );
     interNodeCommunication = registerOutput<String?>('interNodeCommunication');
     lastModified = registerOutput<String>('lastModified');
-    metadata = registerOutput<List<MetadataItemResponse>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetadataItemResponse>(guardedValue, (value) => MetadataItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    mountConfiguration = registerOutput<List<MountConfigurationResponse>?>('mountConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MountConfigurationResponse>(guardedValue, (value) => MountConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<List<MetadataItemResponse>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MetadataItemResponse.fromMap),
+      ),
+    );
+    mountConfiguration = registerOutput<List<MountConfigurationResponse>?>(
+      'mountConfiguration',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MountConfigurationResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<NetworkConfigurationResponse?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<NetworkConfigurationResponse?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkConfigurationResponse.fromMap,
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    provisioningStateTransitionTime = registerOutput<String>('provisioningStateTransitionTime');
-    resizeOperationStatus = registerOutput<ResizeOperationStatusResponse>('resizeOperationStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResizeOperationStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    scaleSettings = registerOutput<ScaleSettingsResponse?>('scaleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    startTask = registerOutput<StartTaskResponse?>('startTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StartTaskResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetNodeCommunicationMode = registerOutput<String?>('targetNodeCommunicationMode');
-    taskSchedulingPolicy = registerOutput<TaskSchedulingPolicyResponse?>('taskSchedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSchedulingPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisioningStateTransitionTime = registerOutput<String>(
+      'provisioningStateTransitionTime',
+    );
+    resizeOperationStatus = registerOutput<ResizeOperationStatusResponse>(
+      'resizeOperationStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResizeOperationStatusResponse.fromMap,
+      ),
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    scaleSettings = registerOutput<ScaleSettingsResponse?>(
+      'scaleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScaleSettingsResponse.fromMap),
+    );
+    startTask = registerOutput<StartTaskResponse?>(
+      'startTask',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StartTaskResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetNodeCommunicationMode = registerOutput<String?>(
+      'targetNodeCommunicationMode',
+    );
+    taskSchedulingPolicy = registerOutput<TaskSchedulingPolicyResponse?>(
+      'taskSchedulingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TaskSchedulingPolicyResponse.fromMap,
+      ),
+    );
     taskSlotsPerNode = registerOutput<int?>('taskSlotsPerNode');
     type = registerOutput<String>('type');
-    upgradePolicy = registerOutput<UpgradePolicyResponse?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UpgradePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    userAccounts = registerOutput<List<UserAccountResponse>?>('userAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserAccountResponse>(guardedValue, (value) => UserAccountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    upgradePolicy = registerOutput<UpgradePolicyResponse?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UpgradePolicyResponse.fromMap),
+    );
+    userAccounts = registerOutput<List<UserAccountResponse>?>(
+      'userAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserAccountResponse.fromMap),
+      ),
+    );
     vmSize = registerOutput<String?>('vmSize');
   }
 
@@ -4440,40 +4588,152 @@ class Pool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     allocationState = registerOutput<String>('allocationState');
-    allocationStateTransitionTime = registerOutput<String>('allocationStateTransitionTime');
-    applicationLicenses = registerOutput<List<String>?>('applicationLicenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    applicationPackages = registerOutput<List<ApplicationPackageReferenceResponse>?>('applicationPackages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationPackageReferenceResponse>(guardedValue, (value) => ApplicationPackageReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoScaleRun = registerOutput<AutoScaleRunResponse>('autoScaleRun', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoScaleRunResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allocationStateTransitionTime = registerOutput<String>(
+      'allocationStateTransitionTime',
+    );
+    applicationLicenses = registerOutput<List<String>?>(
+      'applicationLicenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    applicationPackages =
+        registerOutput<List<ApplicationPackageReferenceResponse>?>(
+          'applicationPackages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationPackageReferenceResponse.fromMap,
+            ),
+          ),
+        );
+    autoScaleRun = registerOutput<AutoScaleRunResponse>(
+      'autoScaleRun',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutoScaleRunResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    certificates = registerOutput<List<CertificateReferenceResponse>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateReferenceResponse>(guardedValue, (value) => CertificateReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<CertificateReferenceResponse>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificateReferenceResponse.fromMap,
+        ),
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     currentDedicatedNodes = registerOutput<int>('currentDedicatedNodes');
     currentLowPriorityNodes = registerOutput<int>('currentLowPriorityNodes');
-    currentNodeCommunicationMode = registerOutput<String>('currentNodeCommunicationMode');
-    deploymentConfiguration = registerOutput<DeploymentConfigurationResponse?>('deploymentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentNodeCommunicationMode = registerOutput<String>(
+      'currentNodeCommunicationMode',
+    );
+    deploymentConfiguration = registerOutput<DeploymentConfigurationResponse?>(
+      'deploymentConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentConfigurationResponse.fromMap,
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<BatchPoolIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchPoolIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<BatchPoolIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchPoolIdentityResponse.fromMap),
+    );
     interNodeCommunication = registerOutput<String?>('interNodeCommunication');
     lastModified = registerOutput<String>('lastModified');
-    metadata = registerOutput<List<MetadataItemResponse>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetadataItemResponse>(guardedValue, (value) => MetadataItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    mountConfiguration = registerOutput<List<MountConfigurationResponse>?>('mountConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MountConfigurationResponse>(guardedValue, (value) => MountConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<NetworkConfigurationResponse?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<List<MetadataItemResponse>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MetadataItemResponse.fromMap),
+      ),
+    );
+    mountConfiguration = registerOutput<List<MountConfigurationResponse>?>(
+      'mountConfiguration',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MountConfigurationResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<NetworkConfigurationResponse?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkConfigurationResponse.fromMap,
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    provisioningStateTransitionTime = registerOutput<String>('provisioningStateTransitionTime');
-    resizeOperationStatus = registerOutput<ResizeOperationStatusResponse>('resizeOperationStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResizeOperationStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    scaleSettings = registerOutput<ScaleSettingsResponse?>('scaleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    startTask = registerOutput<StartTaskResponse?>('startTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StartTaskResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetNodeCommunicationMode = registerOutput<String?>('targetNodeCommunicationMode');
-    taskSchedulingPolicy = registerOutput<TaskSchedulingPolicyResponse?>('taskSchedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TaskSchedulingPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisioningStateTransitionTime = registerOutput<String>(
+      'provisioningStateTransitionTime',
+    );
+    resizeOperationStatus = registerOutput<ResizeOperationStatusResponse>(
+      'resizeOperationStatus',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResizeOperationStatusResponse.fromMap,
+      ),
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    scaleSettings = registerOutput<ScaleSettingsResponse?>(
+      'scaleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScaleSettingsResponse.fromMap),
+    );
+    startTask = registerOutput<StartTaskResponse?>(
+      'startTask',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StartTaskResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetNodeCommunicationMode = registerOutput<String?>(
+      'targetNodeCommunicationMode',
+    );
+    taskSchedulingPolicy = registerOutput<TaskSchedulingPolicyResponse?>(
+      'taskSchedulingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TaskSchedulingPolicyResponse.fromMap,
+      ),
+    );
     taskSlotsPerNode = registerOutput<int?>('taskSlotsPerNode');
     type = registerOutput<String>('type');
-    upgradePolicy = registerOutput<UpgradePolicyResponse?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UpgradePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    userAccounts = registerOutput<List<UserAccountResponse>?>('userAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserAccountResponse>(guardedValue, (value) => UserAccountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    upgradePolicy = registerOutput<UpgradePolicyResponse?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UpgradePolicyResponse.fromMap),
+    );
+    userAccounts = registerOutput<List<UserAccountResponse>?>(
+      'userAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserAccountResponse.fromMap),
+      ),
+    );
     vmSize = registerOutput<String?>('vmSize');
   }
 }

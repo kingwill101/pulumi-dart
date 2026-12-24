@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of managed identity, specifically including type and resource ID.
-class ManagedIdentityPropertiesResponse {
+class const ManagedIdentityPropertiesResponse({
   /// The type of managed identity.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The resource id of the managed identity.
-  final pulumi.Input<String?>? userAssignedIdentityResourceId;
-
-  /// Creates a new [ManagedIdentityPropertiesResponse].
-  /// [type] The type of managed identity.
-  /// [userAssignedIdentityResourceId] The resource id of the managed identity.
-  const ManagedIdentityPropertiesResponse({
-    required this.type,
-    this.userAssignedIdentityResourceId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': type,
@@ -24,10 +17,13 @@ class ManagedIdentityPropertiesResponse {
     };
   }
 
-  factory ManagedIdentityPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityPropertiesResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userAssignedIdentityResourceId: (() { final guardedValue = map['userAssignedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userAssignedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

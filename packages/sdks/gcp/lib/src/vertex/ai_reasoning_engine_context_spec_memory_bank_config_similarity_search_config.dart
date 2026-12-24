@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig {
+class const AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig({
   /// Required. The Gemini model used to generate embeddings to lookup similar examples.
-  final pulumi.Input<String> embeddingModel;
-
-  /// Creates a new [AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig].
-  /// [embeddingModel] Required. The Gemini model used to generate embeddings to lookup similar examples.
-  const AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig({
-    required this.embeddingModel,
-  });
-
+  required final pulumi.Input<String> embeddingModel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'embeddingModel': embeddingModel,
-    };
+    return <String, dynamic>{'embeddingModel': embeddingModel};
   }
 
-  factory AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineContextSpecMemoryBankConfigSimilaritySearchConfig(
-      embeddingModel: pulumi.Input.fromValue(map['embeddingModel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      embeddingModel: pulumi.decodeInput(
+        map['embeddingModel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

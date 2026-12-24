@@ -1,47 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_cws_rego_module_filter.dart';
 
 /// Result data returned by getZeroTrustCwsRegoModule.
-class GetZeroTrustCwsRegoModuleResult {
+class const GetZeroTrustCwsRegoModuleResult({
   /// Cloudflare account ID (32-character hexadecimal string)
-  final String? accountId;
-  final String? createdAt;
-  final GetZeroTrustCwsRegoModuleFilter? filter;
+  final String? accountId,
+  final String? createdAt,
+  final GetZeroTrustCwsRegoModuleFilter? filter,
+
   /// ID of the Rego module to retrieve
-  final String? id;
+  final String? id,
+
   /// Human-readable name; unique per account
-  final String? name;
+  final String? name,
+
   /// Dotted path derived from rego_source. Begins with lib. and is unique per account.
-  final String? packagePath;
+  final String? packagePath,
+
   /// ID of the Rego module to retrieve
-  final String? regoModuleId;
+  final String? regoModuleId,
+
   /// Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes.
-  final String? regoSource;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustCwsRegoModuleResult].
-  /// [accountId] Cloudflare account ID (32-character hexadecimal string)
-  /// [createdAt] Optional.
-  /// [filter] Optional.
-  /// [id] ID of the Rego module to retrieve
-  /// [name] Human-readable name; unique per account
-  /// [packagePath] Dotted path derived from rego_source. Begins with lib. and is unique per account.
-  /// [regoModuleId] ID of the Rego module to retrieve
-  /// [regoSource] Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes.
-  /// [updatedAt] Optional.
-  const GetZeroTrustCwsRegoModuleResult({
-    this.accountId,
-    this.createdAt,
-    this.filter,
-    this.id,
-    this.name,
-    this.packagePath,
-    this.regoModuleId,
-    this.regoSource,
-    this.updatedAt,
-  });
-
+  final String? regoSource,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -56,17 +41,26 @@ class GetZeroTrustCwsRegoModuleResult {
     };
   }
 
-  factory GetZeroTrustCwsRegoModuleResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsRegoModuleResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustCwsRegoModuleFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      packagePath: (() { final guardedValue = map['packagePath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regoModuleId: (() { final guardedValue = map['regoModuleId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regoSource: (() { final guardedValue = map['regoSource']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustCwsRegoModuleFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      packagePath: pulumi.decodeOptional(
+        map['packagePath'],
+        pulumi.decodeString,
+      ),
+      regoModuleId: pulumi.decodeOptional(
+        map['regoModuleId'],
+        pulumi.decodeString,
+      ),
+      regoSource: pulumi.decodeOptional(map['regoSource'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

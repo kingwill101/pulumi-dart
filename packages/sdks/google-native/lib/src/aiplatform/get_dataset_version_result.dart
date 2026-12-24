@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatasetVersion.
-class GetDatasetVersionResult {
+class const GetDatasetVersionResult({
   /// Name of the associated BigQuery dataset.
-  final String? bigQueryDatasetName;
+  final String? bigQueryDatasetName,
+
   /// Timestamp when this DatasetVersion was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  final String? etag;
+  final String? etag,
+
   /// The resource name of the DatasetVersion.
-  final String? name;
+  final String? name,
+
   /// Timestamp when this DatasetVersion was last updated.
-  final String? updateTime;
-
-  /// Creates a new [GetDatasetVersionResult].
-  /// [bigQueryDatasetName] Name of the associated BigQuery dataset.
-  /// [createTime] Timestamp when this DatasetVersion was created.
-  /// [etag] Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  /// [name] The resource name of the DatasetVersion.
-  /// [updateTime] Timestamp when this DatasetVersion was last updated.
-  const GetDatasetVersionResult({
-    this.bigQueryDatasetName,
-    this.createTime,
-    this.etag,
-    this.name,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bigQueryDatasetName': ?bigQueryDatasetName,
@@ -38,13 +29,16 @@ class GetDatasetVersionResult {
     };
   }
 
-  factory GetDatasetVersionResult.fromMap(Map<String, dynamic> map) {
-    return GetDatasetVersionResult(
-      bigQueryDatasetName: (() { final guardedValue = map['bigQueryDatasetName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bigQueryDatasetName: pulumi.decodeOptional(
+        map['bigQueryDatasetName'],
+        pulumi.decodeString,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

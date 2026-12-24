@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetThemePermission {
+class const GetThemePermission({
   /// List of IAM actions to grant or revoke permissions on.
-  final pulumi.Input<List<String>> actions;
+  required final pulumi.Input<List<String>> actions,
+
   /// ARN of the principal. See the [ResourcePermission documentation](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ResourcePermission.html) for the applicable ARN values.
-  final pulumi.Input<String> principal;
-
-  /// Creates a new [GetThemePermission].
-  /// [actions] List of IAM actions to grant or revoke permissions on.
-  /// [principal] ARN of the principal. See the [ResourcePermission documentation](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ResourcePermission.html) for the applicable ARN values.
-  const GetThemePermission({
-    required this.actions,
-    required this.principal,
-  });
-
+  required final pulumi.Input<String> principal,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actions': actions,
-      'principal': principal,
-    };
+    return <String, dynamic>{'actions': actions, 'principal': principal};
   }
 
-  factory GetThemePermission.fromMap(Map<String, dynamic> map) {
-    return GetThemePermission(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
-      principal: pulumi.Input.fromValue(map['principal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principal: pulumi.decodeInput(map['principal'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of backup policy type
-enum PolicyType implements pulumi.PulumiEnum<String> {
+enum PolicyType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueFull("Full"),
   valueDifferential("Differential"),
@@ -11,16 +12,15 @@ enum PolicyType implements pulumi.PulumiEnum<String> {
   valueSnapshotFull("SnapshotFull"),
   valueSnapshotCopyOnlyFull("SnapshotCopyOnlyFull");
 
-  const PolicyType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyType fromValue(String value) {
-    for (final item in PolicyType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyType value: $value');
-  }
+  static PolicyType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "Full" => .valueFull,
+    "Differential" => .valueDifferential,
+    "Log" => .valueLog,
+    "CopyOnlyFull" => .valueCopyOnlyFull,
+    "Incremental" => .valueIncremental,
+    "SnapshotFull" => .valueSnapshotFull,
+    "SnapshotCopyOnlyFull" => .valueSnapshotCopyOnlyFull,
+    _ => throw ArgumentError('Unknown PolicyType value: $value'),
+  };
 }

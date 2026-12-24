@@ -6,37 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Link.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_link_args_doc}
-class LinkArgs {
+class const LinkArgs({
   /// The information of a BigQuery Dataset. When a link is created, a BigQuery dataset is created along with it, in the same project as the LogBucket it's linked to. This dataset will also have BigQuery Views corresponding to the LogViews in the bucket.
-  final pulumi.Input<Map<String, dynamic>?>? bigqueryDataset;
-  final pulumi.Input<String> bucketId;
+  final pulumi.Input<Map<String, dynamic>?>? bigqueryDataset,
+  required final pulumi.Input<String> bucketId,
+
   /// Describes this link.The maximum length of the description is 8000 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Required. The ID to use for the link. The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it.
-  final pulumi.Input<String> linkId;
-  final pulumi.Input<String?>? location;
+  required final pulumi.Input<String> linkId,
+  final pulumi.Input<String?>? location,
+
   /// The resource name of the link. The name can have up to 100 characters. A valid link id (at the end of the link name) must only have alphanumeric characters and underscores within it. "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" For example:`projects/my-project/locations/global/buckets/my-bucket/links/my_link
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [LinkArgs].
-  /// [bigqueryDataset] The information of a BigQuery Dataset. When a link is created, a BigQuery dataset is created along with it, in the same project as the LogBucket it's linked to. This dataset will also have BigQuery Views corresponding to the LogViews in the bucket.
-  /// [bucketId] Required.
-  /// [description] Describes this link.The maximum length of the description is 8000 characters.
-  /// [linkId] Required. The ID to use for the link. The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it.
-  /// [location] Optional.
-  /// [name] The resource name of the link. The name can have up to 100 characters. A valid link id (at the end of the link name) must only have alphanumeric characters and underscores within it. "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]" For example:`projects/my-project/locations/global/buckets/my-bucket/links/my_link
-  /// [project] Optional.
-  const LinkArgs({
-    this.bigqueryDataset,
-    required this.bucketId,
-    this.description,
-    required this.linkId,
-    this.location,
-    this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bigqueryDataset': ?bigqueryDataset,
@@ -49,15 +34,24 @@ class LinkArgs {
     };
   }
 
-  factory LinkArgs.fromMap(Map<String, dynamic> map) {
-    return LinkArgs(
-      bigqueryDataset: (() { final guardedValue = map['bigqueryDataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkId: pulumi.Input.fromValue(map['linkId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bigqueryDataset: pulumi.decodeOptionalInput(
+        map['bigqueryDataset'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      linkId: pulumi.decodeInput(map['linkId'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

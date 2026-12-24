@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the Environment Variable. Possible values are: local - For local variable
-enum EnvironmentVariableType implements pulumi.PulumiEnum<String> {
+enum EnvironmentVariableType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   local("local");
 
-  const EnvironmentVariableType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentVariableType fromValue(String value) {
-    for (final item in EnvironmentVariableType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentVariableType value: $value');
-  }
+  static EnvironmentVariableType fromValue(String value) => switch (value) {
+    "local" => .local,
+    _ => throw ArgumentError('Unknown EnvironmentVariableType value: $value'),
+  };
 }

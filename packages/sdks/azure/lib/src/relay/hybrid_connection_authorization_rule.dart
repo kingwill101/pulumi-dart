@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hybrid_connection_authorization_rule_args.dart';
 import 'hybrid_connection_authorization_rule_state.dart';
 
@@ -344,24 +345,34 @@ import 'hybrid_connection_authorization_rule_state.dart';
 class HybridConnectionAuthorizationRule extends pulumi.CustomResource {
   /// Name of the Azure Relay Hybrid Connection for which this Azure Relay Hybrid Connection Authorization Rule will be created. Changing this forces a new Azure Relay Hybrid Connection Authorization Rule to be created.
   late final pulumi.Output<String> hybridConnectionName;
+
   /// Grants listen access to this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Grants manage access to this Authorization Rule. When this property is `true` - both `listen` and `send` must be set to `true` too. Defaults to `false`.
   late final pulumi.Output<bool?> manage;
+
   /// The name which should be used for this Azure Relay Hybrid Connection Authorization Rule. Changing this forces a new Azure Relay Hybrid Connection Authorization Rule to be created.
   late final pulumi.Output<String> name;
+
   /// Name of the Azure Relay Namespace for which this Azure Relay Hybrid Connection Authorization Rule will be created. Changing this forces a new Azure Relay Hybrid Connection Authorization Rule to be created.
   late final pulumi.Output<String> namespaceName;
+
   /// The Primary Connection String for the Azure Relay Hybrid Connection Authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The Primary Key for the Azure Relay Hybrid Connection Authorization Rule.
   late final pulumi.Output<String> primaryKey;
+
   /// The name of the Resource Group where the Azure Relay Hybrid Connection Authorization Rule should exist. Changing this forces a new Azure Relay Hybrid Connection Authorization Rule to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Secondary Connection String for the Azure Relay Hybrid Connection Authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The Secondary Key for the Azure Relay Hybrid Connection Authorization Rule.
   late final pulumi.Output<String> secondaryKey;
+
   /// Grants send access to this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> send;
 
@@ -374,21 +385,32 @@ class HybridConnectionAuthorizationRule extends pulumi.CustomResource {
     HybridConnectionAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:relay/hybridConnectionAuthorizationRule:HybridConnectionAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryKey', 'secondaryConnectionString', 'secondaryKey'],
-        ) {
+         'azure:relay/hybridConnectionAuthorizationRule:HybridConnectionAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryKey',
+         ],
+       ) {
     hybridConnectionName = registerOutput<String>('hybridConnectionName');
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -412,20 +434,26 @@ class HybridConnectionAuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:relay/hybridConnectionAuthorizationRule:HybridConnectionAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:relay/hybridConnectionAuthorizationRule:HybridConnectionAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     hybridConnectionName = registerOutput<String>('hybridConnectionName');
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -437,18 +465,29 @@ class HybridConnectionAuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryKey', 'secondaryConnectionString', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     hybridConnectionName = registerOutput<String>('hybridConnectionName');
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }

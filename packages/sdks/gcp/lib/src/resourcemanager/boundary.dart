@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'boundary_args.dart';
 import 'boundary_resource_filter.dart';
 import 'boundary_state.dart';
@@ -581,8 +582,10 @@ class Boundary extends pulumi.CustomResource {
   /// Must be 6 to 30 lowercase ASCII letters, digits, or hyphens, must start
   /// with a letter, and may not end with a hyphen.
   late final pulumi.Output<String> boundaryId;
+
   /// The creation time of the Boundary.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -590,37 +593,45 @@ class Boundary extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable display name of the Boundary. When present it must be
   /// between 4 and 30 characters. Allowed characters are lowercase and
   /// uppercase letters, numbers, hyphen, single-quote, double-quote, space,
   /// and exclamation point.
   late final pulumi.Output<String?> displayName;
+
   /// A checksum computed by the server based on the value of other fields. May
   /// be sent on update requests to ensure the client has an up-to-date value
   /// before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The Management Project associated with this Boundary, in the form
   /// `projects/{project_number}`. This is populated by the service when the
   /// Boundary is associated with a CapabilityConfig; it cannot be set directly
   /// on the Boundary. To choose a management project, set it on the
   /// `gcp.resourcemanager.CapabilityConfig` resource instead.
   late final pulumi.Output<String> managementProject;
+
   /// The unique resource name of the Boundary, in the form
   /// `organizations/{organization_id}/boundaries/{boundary_id}` or
   /// `folders/{folder_id}/boundaries/{boundary_id}`.
   late final pulumi.Output<String> name;
+
   /// The parent resource under which the Boundary is created. Must be of the
   /// form `organizations/{organization_id}` or `folders/{folder_id}`.
   late final pulumi.Output<String> parent;
+
   /// The filter defining the criteria for descendant projects to be included
   /// in the Boundary.
   /// `tagValue` is the only part of the filter that can be changed after
   /// creation, and it cannot be cleared.
   /// Structure is documented below.
   late final pulumi.Output<BoundaryResourceFilter?> resourceFilter;
+
   /// The lifecycle state of the Boundary. Possible values are `CREATING` and
   /// `ACTIVE`.
   late final pulumi.Output<String> state;
+
   /// The most recent time this Boundary was modified.
   late final pulumi.Output<String> updateTime;
 
@@ -633,11 +644,11 @@ class Boundary extends pulumi.CustomResource {
     BoundaryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/boundary:Boundary',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:resourcemanager/boundary:Boundary',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     boundaryId = registerOutput<String>('boundaryId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -646,7 +657,11 @@ class Boundary extends pulumi.CustomResource {
     managementProject = registerOutput<String>('managementProject');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    resourceFilter = registerOutput<BoundaryResourceFilter?>('resourceFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BoundaryResourceFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceFilter = registerOutput<BoundaryResourceFilter?>(
+      'resourceFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BoundaryResourceFilter.fromMap),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -670,11 +685,11 @@ class Boundary extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/boundary:Boundary',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:resourcemanager/boundary:Boundary',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     boundaryId = registerOutput<String>('boundaryId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -683,7 +698,11 @@ class Boundary extends pulumi.CustomResource {
     managementProject = registerOutput<String>('managementProject');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    resourceFilter = registerOutput<BoundaryResourceFilter?>('resourceFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BoundaryResourceFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceFilter = registerOutput<BoundaryResourceFilter?>(
+      'resourceFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BoundaryResourceFilter.fromMap),
+    );
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -703,9 +722,13 @@ class Boundary extends pulumi.CustomResource {
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
     managementProject = registerOutput<String>('managementProject');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    resourceFilter = registerOutput<BoundaryResourceFilter?>('resourceFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BoundaryResourceFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceFilter = registerOutput<BoundaryResourceFilter?>(
+      'resourceFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BoundaryResourceFilter.fromMap),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }

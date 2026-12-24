@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAddonsConfigDnsCacheConfig {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterAddonsConfigDnsCacheConfig].
-  /// [enabled] Required.
-  const ClusterAddonsConfigDnsCacheConfig({
-    required this.enabled,
-  });
-
+class const ClusterAddonsConfigDnsCacheConfig({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterAddonsConfigDnsCacheConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterAddonsConfigDnsCacheConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

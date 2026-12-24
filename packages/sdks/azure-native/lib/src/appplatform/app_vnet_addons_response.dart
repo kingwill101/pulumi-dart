@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AppVNetAddonsResponse {
   /// Indicates whether the App in vnet injection instance exposes endpoint which could be accessed from internet.
   final pulumi.Input<bool?>? publicEndpoint;
+
   /// URL of the App in vnet injection instance which could be accessed from internet
   final pulumi.Input<String> publicEndpointUrl;
 
   /// Creates a new [AppVNetAddonsResponse].
   /// [publicEndpoint] Indicates whether the App in vnet injection instance exposes endpoint which could be accessed from internet.
   /// [publicEndpointUrl] URL of the App in vnet injection instance which could be accessed from internet
-  AppVNetAddonsResponse({
-    pulumi.Input<bool?>? publicEndpoint,
-    required this.publicEndpointUrl,
-  }) : publicEndpoint = publicEndpoint ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? publicEndpoint, required this.publicEndpointUrl})
+    : publicEndpoint = publicEndpoint ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,16 @@ class AppVNetAddonsResponse {
     };
   }
 
-  factory AppVNetAddonsResponse.fromMap(Map<String, dynamic> map) {
-    return AppVNetAddonsResponse(
-      publicEndpoint: (() { final guardedValue = map['publicEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      publicEndpointUrl: pulumi.Input.fromValue(map['publicEndpointUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicEndpoint: pulumi.decodeOptionalInput(
+        map['publicEndpoint'],
+        pulumi.decodeBool,
+      ),
+      publicEndpointUrl: pulumi.decodeInput(
+        map['publicEndpointUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProjectCatalogImageDefinitionErrorDetails.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_project_catalog_image_definition_error_details_args_doc}
-class GetProjectCatalogImageDefinitionErrorDetailsArgs {
+class const GetProjectCatalogImageDefinitionErrorDetailsArgs({
   /// The name of the Catalog.
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// The name of the Image Definition.
-  final pulumi.Input<String> imageDefinitionName;
+  required final pulumi.Input<String> imageDefinitionName,
+
   /// The name of the project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProjectCatalogImageDefinitionErrorDetailsArgs].
-  /// [catalogName] The name of the Catalog.
-  /// [imageDefinitionName] The name of the Image Definition.
-  /// [projectName] The name of the project.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetProjectCatalogImageDefinitionErrorDetailsArgs({
-    required this.catalogName,
-    required this.imageDefinitionName,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -37,12 +28,18 @@ class GetProjectCatalogImageDefinitionErrorDetailsArgs {
     };
   }
 
-  factory GetProjectCatalogImageDefinitionErrorDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectCatalogImageDefinitionErrorDetailsArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      imageDefinitionName: pulumi.Input.fromValue(map['imageDefinitionName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      imageDefinitionName: pulumi.decodeInput(
+        map['imageDefinitionName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

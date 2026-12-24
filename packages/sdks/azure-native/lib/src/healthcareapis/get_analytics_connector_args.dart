@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAnalyticsConnector.
 /// {@endtemplate}
 /// {@macro pulumi_healthcareapis_get_analytics_connector_args_doc}
-class GetAnalyticsConnectorArgs {
+class const GetAnalyticsConnectorArgs({
   /// The name of Analytics Connector resource.
-  final pulumi.Input<String> analyticsConnectorName;
+  required final pulumi.Input<String> analyticsConnectorName,
+
   /// The name of the resource group that contains the service instance.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of workspace resource.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetAnalyticsConnectorArgs].
-  /// [analyticsConnectorName] The name of Analytics Connector resource.
-  /// [resourceGroupName] The name of the resource group that contains the service instance.
-  /// [workspaceName] The name of workspace resource.
-  const GetAnalyticsConnectorArgs({
-    required this.analyticsConnectorName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'analyticsConnectorName': analyticsConnectorName,
@@ -32,11 +24,20 @@ class GetAnalyticsConnectorArgs {
     };
   }
 
-  factory GetAnalyticsConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetAnalyticsConnectorArgs(
-      analyticsConnectorName: pulumi.Input.fromValue(map['analyticsConnectorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      analyticsConnectorName: pulumi.decodeInput(
+        map['analyticsConnectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

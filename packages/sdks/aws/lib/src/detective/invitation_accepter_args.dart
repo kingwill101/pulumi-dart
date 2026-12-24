@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InvitationAccepter.
 /// {@endtemplate}
 /// {@macro pulumi_detective_invitation_accepter_invitation_accepter_args_doc}
-class InvitationAccepterArgs {
+class const InvitationAccepterArgs({
   /// ARN of the behavior graph that the member account is accepting the invitation for.
-  final pulumi.Input<String> graphArn;
+  required final pulumi.Input<String> graphArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [InvitationAccepterArgs].
-  /// [graphArn] ARN of the behavior graph that the member account is accepting the invitation for.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const InvitationAccepterArgs({
-    required this.graphArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'graphArn': graphArn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'graphArn': graphArn, 'region': ?region};
   }
 
-  factory InvitationAccepterArgs.fromMap(Map<String, dynamic> map) {
-    return InvitationAccepterArgs(
-      graphArn: pulumi.Input.fromValue(map['graphArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      graphArn: pulumi.decodeInput(map['graphArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

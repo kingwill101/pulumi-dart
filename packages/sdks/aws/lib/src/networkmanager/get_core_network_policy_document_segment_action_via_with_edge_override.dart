@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
+class const GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride({
   /// List of lists of strings. The list of edges associated with the network function group.
-  final pulumi.Input<List<List<String>>?>? edgeSets;
-  /// Preferred edge to use.
-  final pulumi.Input<String?>? useEdge;
-  /// Preferred edge to use.
-  final pulumi.Input<String?>? useEdgeLocation;
+  final pulumi.Input<List<List<String>>?>? edgeSets,
 
-  /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride].
-  /// [edgeSets] List of lists of strings. The list of edges associated with the network function group.
-  /// [useEdge] Preferred edge to use.
-  /// [useEdgeLocation] Preferred edge to use.
-  const GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride({
-    this.edgeSets,
-    this.useEdge,
-    this.useEdgeLocation,
-  });
+  /// Preferred edge to use.
+  final pulumi.Input<String?>? useEdge,
 
+  /// Preferred edge to use.
+  final pulumi.Input<String?>? useEdgeLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeSets': ?edgeSets,
@@ -28,11 +20,20 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
     };
   }
 
-  factory GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride(
-      edgeSets: (() { final guardedValue = map['edgeSets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<List<String>>(guardedValue, (value) => (value as List).cast<String>())); })(),
-      useEdge: (() { final guardedValue = map['useEdge']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useEdgeLocation: (() { final guardedValue = map['useEdgeLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeSets: pulumi.decodeOptionalInput(
+        map['edgeSets'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+      useEdge: pulumi.decodeOptionalInput(map['useEdge'], pulumi.decodeString),
+      useEdgeLocation: pulumi.decodeOptionalInput(
+        map['useEdgeLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

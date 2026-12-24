@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SSL certificate information.
-class CertificateInformation {
+class const CertificateInformation({
   /// Expiration date of the certificate. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
-  final pulumi.Input<String> expiry;
+  required final pulumi.Input<String> expiry,
+
   /// Subject of the certificate.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// Thumbprint of the certificate.
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [CertificateInformation].
-  /// [expiry] Expiration date of the certificate. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
-  /// [subject] Subject of the certificate.
-  /// [thumbprint] Thumbprint of the certificate.
-  const CertificateInformation({
-    required this.expiry,
-    required this.subject,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expiry': expiry,
@@ -29,11 +21,11 @@ class CertificateInformation {
     };
   }
 
-  factory CertificateInformation.fromMap(Map<String, dynamic> map) {
-    return CertificateInformation(
-      expiry: pulumi.Input.fromValue(map['expiry'] as String),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expiry: pulumi.decodeInput(map['expiry'], pulumi.decodeString),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesDatabricksWorkspace {
+class const FeaturesDatabricksWorkspace({
   /// When enabled, the managed resource group that contains the Unity Catalog data will be forcibly deleted when the workspace is destroyed, regardless of contents.
-  final pulumi.Input<bool?>? forceDelete;
-
-  /// Creates a new [FeaturesDatabricksWorkspace].
-  /// [forceDelete] When enabled, the managed resource group that contains the Unity Catalog data will be forcibly deleted when the workspace is destroyed, regardless of contents.
-  const FeaturesDatabricksWorkspace({
-    this.forceDelete,
-  });
-
+  final pulumi.Input<bool?>? forceDelete,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'forceDelete': ?forceDelete,
-    };
+    return <String, dynamic>{'forceDelete': ?forceDelete};
   }
 
-  factory FeaturesDatabricksWorkspace.fromMap(Map<String, dynamic> map) {
-    return FeaturesDatabricksWorkspace(
-      forceDelete: (() { final guardedValue = map['forceDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forceDelete: pulumi.decodeOptionalInput(
+        map['forceDelete'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

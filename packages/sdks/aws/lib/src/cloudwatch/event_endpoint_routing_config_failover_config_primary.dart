@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventEndpointRoutingConfigFailoverConfigPrimary {
+class const EventEndpointRoutingConfigFailoverConfigPrimary({
   /// The ARN of the health check used by the endpoint to determine whether failover is triggered.
-  final pulumi.Input<String?>? healthCheck;
-
-  /// Creates a new [EventEndpointRoutingConfigFailoverConfigPrimary].
-  /// [healthCheck] The ARN of the health check used by the endpoint to determine whether failover is triggered.
-  const EventEndpointRoutingConfigFailoverConfigPrimary({
-    this.healthCheck,
-  });
-
+  final pulumi.Input<String?>? healthCheck,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'healthCheck': ?healthCheck,
-    };
+    return <String, dynamic>{'healthCheck': ?healthCheck};
   }
 
-  factory EventEndpointRoutingConfigFailoverConfigPrimary.fromMap(Map<String, dynamic> map) {
-    return EventEndpointRoutingConfigFailoverConfigPrimary(
-      healthCheck: (() { final guardedValue = map['healthCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthCheck: pulumi.decodeOptionalInput(
+        map['healthCheck'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

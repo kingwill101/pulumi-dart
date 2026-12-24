@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProgressPropertiesResponse {
+class const ProgressPropertiesResponse({
   /// The percentage complete of the copy operation.
-  final pulumi.Input<String?>? percentage;
-
-  /// Creates a new [ProgressPropertiesResponse].
-  /// [percentage] The percentage complete of the copy operation.
-  const ProgressPropertiesResponse({
-    this.percentage,
-  });
-
+  final pulumi.Input<String?>? percentage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'percentage': ?percentage,
-    };
+    return <String, dynamic>{'percentage': ?percentage};
   }
 
-  factory ProgressPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ProgressPropertiesResponse(
-      percentage: (() { final guardedValue = map['percentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      percentage: pulumi.decodeOptionalInput(
+        map['percentage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

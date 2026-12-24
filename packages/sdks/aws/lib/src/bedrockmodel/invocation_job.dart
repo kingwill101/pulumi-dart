@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invocation_job_args.dart';
 import 'invocation_job_input_data_config.dart';
 import 'invocation_job_output_data_config.dart';
@@ -225,43 +226,61 @@ import 'invocation_job_vpc_config.dart';
 class InvocationJob extends pulumi.CustomResource {
   /// Time at which the batch inference job ended.
   late final pulumi.Output<String> endTime;
+
   /// Number of records that failed to process in the batch inference job.
   late final pulumi.Output<int> errorRecordCount;
+
   /// Location of the input data for the batch inference job. See `inputDataConfig` Block below.
   late final pulumi.Output<InvocationJobInputDataConfig> inputDataConfig;
+
   /// ARN of the batch inference job.
   late final pulumi.Output<String> jobArn;
+
   /// Time at which the batch inference job times or timed out.
   late final pulumi.Output<String> jobExpirationTime;
+
   /// Name for the batch inference job.
   late final pulumi.Output<String> jobName;
+
   /// Identifier of the foundation model, or inference profile, to use for the batch inference job.
   late final pulumi.Output<String> modelId;
+
   /// Invocation endpoint used for the batch inference job.
   late final pulumi.Output<String> modelInvocationType;
+
   /// Location where the results of the batch inference job are stored. See `outputDataConfig` Block below.
   late final pulumi.Output<InvocationJobOutputDataConfig> outputDataConfig;
+
   /// Number of records that have been processed in the batch inference job.
   late final pulumi.Output<int> processedRecordCount;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM service role that Amazon Bedrock can assume to carry out and manage the batch inference job. See [Create a service role for batch inference](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-iam-sr.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// Whether to leave the batch inference job in its current state when destroying the resource, instead of stopping it.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Status of the batch inference job.
   late final pulumi.Output<String> status;
+
   /// Time at which the batch inference job was submitted.
   late final pulumi.Output<String> submitTime;
+
   /// Number of records that were successfully processed in the batch inference job.
   late final pulumi.Output<int> successRecordCount;
+
   /// Number of hours after which to force the batch inference job to time out.
   late final pulumi.Output<int> timeoutDurationInHours;
   late final pulumi.Output<InvocationJobTimeouts?> timeouts;
+
   /// Total number of records in the batch inference job.
   late final pulumi.Output<int> totalRecordCount;
+
   /// VPC configuration for the data used by the batch inference job. See `vpcConfig` Block below.
   late final pulumi.Output<InvocationJobVpcConfig?> vpcConfig;
 
@@ -274,20 +293,32 @@ class InvocationJob extends pulumi.CustomResource {
     InvocationJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockmodel/invocationJob:InvocationJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrockmodel/invocationJob:InvocationJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     endTime = registerOutput<String>('endTime');
     errorRecordCount = registerOutput<int>('errorRecordCount');
-    inputDataConfig = registerOutput<InvocationJobInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<InvocationJobInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobInputDataConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobExpirationTime = registerOutput<String>('jobExpirationTime');
     jobName = registerOutput<String>('jobName');
     modelId = registerOutput<String>('modelId');
     modelInvocationType = registerOutput<String>('modelInvocationType');
-    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobOutputDataConfig.fromMap,
+      ),
+    );
     processedRecordCount = registerOutput<int>('processedRecordCount');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
@@ -296,9 +327,17 @@ class InvocationJob extends pulumi.CustomResource {
     submitTime = registerOutput<String>('submitTime');
     successRecordCount = registerOutput<int>('successRecordCount');
     timeoutDurationInHours = registerOutput<int>('timeoutDurationInHours');
-    timeouts = registerOutput<InvocationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvocationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobTimeouts.fromMap),
+    );
     totalRecordCount = registerOutput<int>('totalRecordCount');
-    vpcConfig = registerOutput<InvocationJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<InvocationJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [InvocationJob] resource's state with the given [name] and [id].
@@ -320,20 +359,32 @@ class InvocationJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockmodel/invocationJob:InvocationJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrockmodel/invocationJob:InvocationJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endTime = registerOutput<String>('endTime');
     errorRecordCount = registerOutput<int>('errorRecordCount');
-    inputDataConfig = registerOutput<InvocationJobInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<InvocationJobInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobInputDataConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobExpirationTime = registerOutput<String>('jobExpirationTime');
     jobName = registerOutput<String>('jobName');
     modelId = registerOutput<String>('modelId');
     modelInvocationType = registerOutput<String>('modelInvocationType');
-    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobOutputDataConfig.fromMap,
+      ),
+    );
     processedRecordCount = registerOutput<int>('processedRecordCount');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
@@ -342,9 +393,17 @@ class InvocationJob extends pulumi.CustomResource {
     submitTime = registerOutput<String>('submitTime');
     successRecordCount = registerOutput<int>('successRecordCount');
     timeoutDurationInHours = registerOutput<int>('timeoutDurationInHours');
-    timeouts = registerOutput<InvocationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvocationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobTimeouts.fromMap),
+    );
     totalRecordCount = registerOutput<int>('totalRecordCount');
-    vpcConfig = registerOutput<InvocationJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<InvocationJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [InvocationJob] resource.
@@ -358,13 +417,25 @@ class InvocationJob extends pulumi.CustomResource {
       ) {
     endTime = registerOutput<String>('endTime');
     errorRecordCount = registerOutput<int>('errorRecordCount');
-    inputDataConfig = registerOutput<InvocationJobInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<InvocationJobInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobInputDataConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobExpirationTime = registerOutput<String>('jobExpirationTime');
     jobName = registerOutput<String>('jobName');
     modelId = registerOutput<String>('modelId');
     modelInvocationType = registerOutput<String>('modelInvocationType');
-    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<InvocationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InvocationJobOutputDataConfig.fromMap,
+      ),
+    );
     processedRecordCount = registerOutput<int>('processedRecordCount');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
@@ -373,8 +444,16 @@ class InvocationJob extends pulumi.CustomResource {
     submitTime = registerOutput<String>('submitTime');
     successRecordCount = registerOutput<int>('successRecordCount');
     timeoutDurationInHours = registerOutput<int>('timeoutDurationInHours');
-    timeouts = registerOutput<InvocationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvocationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobTimeouts.fromMap),
+    );
     totalRecordCount = registerOutput<int>('totalRecordCount');
-    vpcConfig = registerOutput<InvocationJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvocationJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<InvocationJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvocationJobVpcConfig.fromMap),
+    );
   }
 }

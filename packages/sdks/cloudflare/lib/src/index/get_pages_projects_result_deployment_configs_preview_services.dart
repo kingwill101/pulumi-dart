@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsPreviewServices {
+class const GetPagesProjectsResultDeploymentConfigsPreviewServices({
   /// The entrypoint to bind to.
-  final pulumi.Input<String> entrypoint;
+  required final pulumi.Input<String> entrypoint,
+
   /// The Service environment.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// The Service name.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsPreviewServices].
-  /// [entrypoint] The entrypoint to bind to.
-  /// [environment] The Service environment.
-  /// [service] The Service name.
-  const GetPagesProjectsResultDeploymentConfigsPreviewServices({
-    required this.entrypoint,
-    required this.environment,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entrypoint': entrypoint,
@@ -28,11 +20,11 @@ class GetPagesProjectsResultDeploymentConfigsPreviewServices {
     };
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsPreviewServices.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsPreviewServices(
-      entrypoint: pulumi.Input.fromValue(map['entrypoint'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entrypoint: pulumi.decodeInput(map['entrypoint'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

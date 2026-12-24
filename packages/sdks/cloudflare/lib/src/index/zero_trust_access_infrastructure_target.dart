@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_infrastructure_target_args.dart';
 import 'zero_trust_access_infrastructure_target_ip.dart';
 import 'zero_trust_access_infrastructure_target_state.dart';
@@ -222,17 +223,22 @@ import 'zero_trust_access_infrastructure_target_state.dart';
 class ZeroTrustAccessInfrastructureTarget extends pulumi.CustomResource {
   /// Account identifier
   late final pulumi.Output<String> accountId;
+
   /// Date and time at which the target was created
   late final pulumi.Output<String> createdAt;
+
   /// A non-unique field that refers to a target. Case insensitive, maximum
   /// length of 255 characters, supports the use of special characters dash
   /// and period, does not support spaces, and must start and end with an
   /// alphanumeric character.
   late final pulumi.Output<String> hostname;
+
   /// The IPv4/IPv6 address that identifies where to reach a target
   late final pulumi.Output<ZeroTrustAccessInfrastructureTargetIp> ip;
+
   /// Date and time at which the target was modified
   late final pulumi.Output<String> modifiedAt;
+
   /// Optional tags to associate with the target. Keys and values are
   /// user-defined strings.
   late final pulumi.Output<Map<String, String>> tags;
@@ -246,17 +252,29 @@ class ZeroTrustAccessInfrastructureTarget extends pulumi.CustomResource {
     ZeroTrustAccessInfrastructureTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessInfrastructureTarget:ZeroTrustAccessInfrastructureTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessInfrastructureTarget:ZeroTrustAccessInfrastructureTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     hostname = registerOutput<String>('hostname');
-    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>('ip', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessInfrastructureTargetIp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>(
+      'ip',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessInfrastructureTargetIp.fromMap,
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustAccessInfrastructureTarget] resource's state with the given [name] and [id].
@@ -278,17 +296,29 @@ class ZeroTrustAccessInfrastructureTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessInfrastructureTarget:ZeroTrustAccessInfrastructureTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessInfrastructureTarget:ZeroTrustAccessInfrastructureTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     hostname = registerOutput<String>('hostname');
-    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>('ip', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessInfrastructureTargetIp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>(
+      'ip',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessInfrastructureTargetIp.fromMap,
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustAccessInfrastructureTarget] resource.
@@ -303,8 +333,20 @@ class ZeroTrustAccessInfrastructureTarget extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     hostname = registerOutput<String>('hostname');
-    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>('ip', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessInfrastructureTargetIp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ip = registerOutput<ZeroTrustAccessInfrastructureTargetIp>(
+      'ip',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessInfrastructureTargetIp.fromMap,
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

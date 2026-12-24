@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_args.dart';
 import 'schema_state.dart';
 
@@ -250,6 +251,7 @@ import 'schema_state.dart';
 class Schema extends pulumi.CustomResource {
   /// The unique id of the data store.
   late final pulumi.Output<String> dataStoreId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -257,6 +259,7 @@ class Schema extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The JSON representation of the schema.
   /// Changes are applied in place and must be backward compatible: existing fields
   /// can't be removed or have their type changed. Updating the schema triggers
@@ -265,17 +268,21 @@ class Schema extends pulumi.CustomResource {
   /// [Update a schema for structured data](https://cloud.google.com/generative-ai-app-builder/docs/update-schemas)
   /// for details.
   late final pulumi.Output<String?> jsonSchema;
+
   /// The geographic location where the data store should reside. The value can
   /// only be one of "global", "us" and "eu".
   late final pulumi.Output<String> location;
+
   /// The unique full resource name of the schema. Values are of the format
   /// `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/schemas/{schema_id}`.
   /// This field must be a UTF-8 encoded string with a length limit of 1024
   /// characters.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The unique id of the schema.
   late final pulumi.Output<String> schemaId;
 
@@ -283,16 +290,13 @@ class Schema extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Schema]. {@macro pulumi_discoveryengine_schema_schema_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Schema(
-    String name, {
-    SchemaArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:discoveryengine/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Schema(String name, {SchemaArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:discoveryengine/schema:Schema',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     dataStoreId = registerOutput<String>('dataStoreId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jsonSchema = registerOutput<String?>('jsonSchema');
@@ -321,11 +325,11 @@ class Schema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:discoveryengine/schema:Schema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataStoreId = registerOutput<String>('dataStoreId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jsonSchema = registerOutput<String?>('jsonSchema');
@@ -348,7 +352,7 @@ class Schema extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jsonSchema = registerOutput<String?>('jsonSchema');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     schemaId = registerOutput<String>('schemaId');
   }

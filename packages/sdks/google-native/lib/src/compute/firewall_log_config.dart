@@ -1,34 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_log_config_metadata.dart';
 
 /// The available logging options for a firewall rule.
-class FirewallLogConfig {
+class const FirewallLogConfig({
   /// This field denotes whether to enable logging for a particular firewall rule.
-  final pulumi.Input<bool?>? enable;
+  final pulumi.Input<bool?>? enable,
+
   /// This field can only be specified for a particular firewall rule if logging is enabled for that rule. This field denotes whether to include or exclude metadata for firewall logs.
-  final pulumi.Input<FirewallLogConfigMetadata?>? metadata;
-
-  /// Creates a new [FirewallLogConfig].
-  /// [enable] This field denotes whether to enable logging for a particular firewall rule.
-  /// [metadata] This field can only be specified for a particular firewall rule if logging is enabled for that rule. This field denotes whether to include or exclude metadata for firewall logs.
-  const FirewallLogConfig({
-    this.enable,
-    this.metadata,
-  });
-
+  final pulumi.Input<FirewallLogConfigMetadata?>? metadata,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enable': ?enable,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<FirewallLogConfigMetadata, String>(metadata, (value) => value.wireValue),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<
+            FirewallLogConfigMetadata,
+            String
+          >(metadata, (value) => value.wireValue),
     };
   }
 
-  factory FirewallLogConfig.fromMap(Map<String, dynamic> map) {
-    return FirewallLogConfig(
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FirewallLogConfigMetadata.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
+      metadata: pulumi.decodeEnumOptionalInput(
+        map['metadata'],
+        FirewallLogConfigMetadata.fromValue,
+      ),
     );
   }
 }

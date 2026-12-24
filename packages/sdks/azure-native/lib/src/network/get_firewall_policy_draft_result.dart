@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_settings_response.dart';
 import 'explicit_proxy_response.dart';
 import 'firewall_policy_insights_response.dart';
@@ -10,72 +12,52 @@ import 'firewall_policy_threat_intel_whitelist_response.dart';
 import 'sub_resource_response.dart';
 
 /// Result data returned by getFirewallPolicyDraft.
-class GetFirewallPolicyDraftResult {
+class const GetFirewallPolicyDraftResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The parent firewall policy from which rules are inherited.
-  final SubResourceResponse? basePolicy;
+  final SubResourceResponse? basePolicy,
+
   /// DNS Proxy Settings definition.
-  final DnsSettingsResponse? dnsSettings;
+  final DnsSettingsResponse? dnsSettings,
+
   /// Explicit Proxy Settings definition.
-  final ExplicitProxyResponse? explicitProxy;
+  final ExplicitProxyResponse? explicitProxy,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Insights on Firewall Policy.
-  final FirewallPolicyInsightsResponse? insights;
+  final FirewallPolicyInsightsResponse? insights,
+
   /// The configuration for Intrusion detection.
-  final FirewallPolicyIntrusionDetectionResponse? intrusionDetection;
+  final FirewallPolicyIntrusionDetectionResponse? intrusionDetection,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The private IP addresses/IP ranges to which traffic will not be SNAT.
-  final FirewallPolicySNATResponse? snat;
+  final FirewallPolicySNATResponse? snat,
+
   /// SQL Settings definition.
-  final FirewallPolicySQLResponse? sql;
+  final FirewallPolicySQLResponse? sql,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The operation mode for Threat Intelligence.
-  final String? threatIntelMode;
+  final String? threatIntelMode,
+
   /// ThreatIntel Whitelist for Firewall Policy.
-  final FirewallPolicyThreatIntelWhitelistResponse? threatIntelWhitelist;
+  final FirewallPolicyThreatIntelWhitelistResponse? threatIntelWhitelist,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetFirewallPolicyDraftResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [basePolicy] The parent firewall policy from which rules are inherited.
-  /// [dnsSettings] DNS Proxy Settings definition.
-  /// [explicitProxy] Explicit Proxy Settings definition.
-  /// [id] Resource ID.
-  /// [insights] Insights on Firewall Policy.
-  /// [intrusionDetection] The configuration for Intrusion detection.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [snat] The private IP addresses/IP ranges to which traffic will not be SNAT.
-  /// [sql] SQL Settings definition.
-  /// [tags] Resource tags.
-  /// [threatIntelMode] The operation mode for Threat Intelligence.
-  /// [threatIntelWhitelist] ThreatIntel Whitelist for Firewall Policy.
-  /// [type] Resource type.
-  const GetFirewallPolicyDraftResult({
-    this.azureApiVersion,
-    this.basePolicy,
-    this.dnsSettings,
-    this.explicitProxy,
-    this.id,
-    this.insights,
-    this.intrusionDetection,
-    this.location,
-    this.name,
-    this.snat,
-    this.sql,
-    this.tags,
-    this.threatIntelMode,
-    this.threatIntelWhitelist,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -96,23 +78,56 @@ class GetFirewallPolicyDraftResult {
     };
   }
 
-  factory GetFirewallPolicyDraftResult.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyDraftResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      basePolicy: (() { final guardedValue = map['basePolicy']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      dnsSettings: (() { final guardedValue = map['dnsSettings']; if (guardedValue == null) return null; return DnsSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      explicitProxy: (() { final guardedValue = map['explicitProxy']; if (guardedValue == null) return null; return ExplicitProxyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      insights: (() { final guardedValue = map['insights']; if (guardedValue == null) return null; return FirewallPolicyInsightsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      intrusionDetection: (() { final guardedValue = map['intrusionDetection']; if (guardedValue == null) return null; return FirewallPolicyIntrusionDetectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      snat: (() { final guardedValue = map['snat']; if (guardedValue == null) return null; return FirewallPolicySNATResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sql: (() { final guardedValue = map['sql']; if (guardedValue == null) return null; return FirewallPolicySQLResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      threatIntelMode: (() { final guardedValue = map['threatIntelMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      threatIntelWhitelist: (() { final guardedValue = map['threatIntelWhitelist']; if (guardedValue == null) return null; return FirewallPolicyThreatIntelWhitelistResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      basePolicy: pulumi.decodeNullableObject(
+        map['basePolicy'],
+        SubResourceResponse.fromMap,
+      ),
+      dnsSettings: pulumi.decodeNullableObject(
+        map['dnsSettings'],
+        DnsSettingsResponse.fromMap,
+      ),
+      explicitProxy: pulumi.decodeNullableObject(
+        map['explicitProxy'],
+        ExplicitProxyResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      insights: pulumi.decodeNullableObject(
+        map['insights'],
+        FirewallPolicyInsightsResponse.fromMap,
+      ),
+      intrusionDetection: pulumi.decodeNullableObject(
+        map['intrusionDetection'],
+        FirewallPolicyIntrusionDetectionResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      snat: pulumi.decodeNullableObject(
+        map['snat'],
+        FirewallPolicySNATResponse.fromMap,
+      ),
+      sql: pulumi.decodeNullableObject(
+        map['sql'],
+        FirewallPolicySQLResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      threatIntelMode: pulumi.decodeOptional(
+        map['threatIntelMode'],
+        pulumi.decodeString,
+      ),
+      threatIntelWhitelist: pulumi.decodeNullableObject(
+        map['threatIntelWhitelist'],
+        FirewallPolicyThreatIntelWhitelistResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSshKeysFilter {
-  final pulumi.Input<bool?>? all;
+class const GetSshKeysFilter({
+  final pulumi.Input<bool?>? all,
+
   /// Filter the SSH Keys by this key. This may be one of `name`, `publicKey`, or `fingerprint`.
-  final pulumi.Input<String> key;
-  final pulumi.Input<String?>? matchBy;
+  required final pulumi.Input<String> key,
+  final pulumi.Input<String?>? matchBy,
+
   /// A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetSshKeysFilter].
-  /// [all] Optional.
-  /// [key] Filter the SSH Keys by this key. This may be one of `name`, `publicKey`, or `fingerprint`.
-  /// [matchBy] Optional.
-  /// [values] A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
-  const GetSshKeysFilter({
-    this.all,
-    required this.key,
-    this.matchBy,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'all': ?all,
@@ -31,12 +21,15 @@ class GetSshKeysFilter {
     };
   }
 
-  factory GetSshKeysFilter.fromMap(Map<String, dynamic> map) {
-    return GetSshKeysFilter(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      matchBy: (() { final guardedValue = map['matchBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(map['all'], pulumi.decodeBool),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      matchBy: pulumi.decodeOptionalInput(map['matchBy'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile {
+class const GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile({
   /// Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on.
-  final pulumi.Input<String> certificateChain;
+  required final pulumi.Input<String> certificateChain,
+
   /// Private key for a certificate stored on the file system of the virtual node that the proxy is running on.
-  final pulumi.Input<String> privateKey;
-
-  /// Creates a new [GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile].
-  /// [certificateChain] Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on.
-  /// [privateKey] Private key for a certificate stored on the file system of the virtual node that the proxy is running on.
-  const GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile({
-    required this.certificateChain,
-    required this.privateKey,
-  });
-
+  required final pulumi.Input<String> privateKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateChain': certificateChain,
@@ -23,10 +16,13 @@ class GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile {
     };
   }
 
-  factory GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateFile(
-      certificateChain: pulumi.Input.fromValue(map['certificateChain'] as String),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateChain: pulumi.decodeInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_state.dart';
 import 'account_throttle_setting.dart';
@@ -423,12 +424,16 @@ import 'account_throttle_setting.dart';
 class Account extends pulumi.CustomResource {
   /// Version of the API keys used for the account.
   late final pulumi.Output<String> apiKeyVersion;
+
   /// ARN of an IAM role for CloudWatch (to allow logging & monitoring). See more [in AWS Docs](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-stage-settings.html#how-to-stage-settings-console). Logging & monitoring can be enabled/disabled and otherwise tuned on the API Gateway Stage level.
   late final pulumi.Output<String> cloudwatchRoleArn;
+
   /// List of features supported for the account.
   late final pulumi.Output<List<String>> features;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Account-Level throttle settings. See `throttleSettings` Block below.
   late final pulumi.Output<List<AccountThrottleSetting>> throttleSettings;
 
@@ -441,16 +446,29 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigateway/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     apiKeyVersion = registerOutput<String>('apiKeyVersion');
     cloudwatchRoleArn = registerOutput<String>('cloudwatchRoleArn');
-    features = registerOutput<List<String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    features = registerOutput<List<String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    throttleSettings = registerOutput<List<AccountThrottleSetting>>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountThrottleSetting>(guardedValue, (value) => AccountThrottleSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    throttleSettings = registerOutput<List<AccountThrottleSetting>>(
+      'throttleSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountThrottleSetting.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -472,16 +490,29 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKeyVersion = registerOutput<String>('apiKeyVersion');
     cloudwatchRoleArn = registerOutput<String>('cloudwatchRoleArn');
-    features = registerOutput<List<String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    features = registerOutput<List<String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    throttleSettings = registerOutput<List<AccountThrottleSetting>>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountThrottleSetting>(guardedValue, (value) => AccountThrottleSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    throttleSettings = registerOutput<List<AccountThrottleSetting>>(
+      'throttleSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountThrottleSetting.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -495,8 +526,21 @@ class Account extends pulumi.CustomResource {
       ) {
     apiKeyVersion = registerOutput<String>('apiKeyVersion');
     cloudwatchRoleArn = registerOutput<String>('cloudwatchRoleArn');
-    features = registerOutput<List<String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    features = registerOutput<List<String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    throttleSettings = registerOutput<List<AccountThrottleSetting>>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountThrottleSetting>(guardedValue, (value) => AccountThrottleSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    throttleSettings = registerOutput<List<AccountThrottleSetting>>(
+      'throttleSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountThrottleSetting.fromMap),
+      ),
+    );
   }
 }

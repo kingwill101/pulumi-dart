@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_log_source_args.dart';
 import 'custom_log_source_attribute.dart';
 import 'custom_log_source_configuration.dart';
@@ -231,18 +232,24 @@ import 'custom_log_source_state.dart';
 class CustomLogSource extends pulumi.CustomResource {
   /// The attributes of a third-party custom source.
   late final pulumi.Output<List<CustomLogSourceAttribute>> attributes;
+
   /// The configuration for the third-party custom source.
   late final pulumi.Output<CustomLogSourceConfiguration> configuration;
+
   /// The Open Cybersecurity Schema Framework (OCSF) event classes which describes the type of data that the custom source will send to Security Lake.
   late final pulumi.Output<List<String>?> eventClasses;
+
   /// The details of the log provider for a third-party custom source.
   late final pulumi.Output<List<CustomLogSourceProviderDetail>> providerDetails;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specify the name for a third-party custom source.
   /// This must be a Regionally unique value.
   /// Has a maximum length of 20.
   late final pulumi.Output<String> sourceName;
+
   /// Specify the source version for the third-party custom source, to limit log collection to a specific version of custom data source.
   late final pulumi.Output<String> sourceVersion;
 
@@ -255,15 +262,43 @@ class CustomLogSource extends pulumi.CustomResource {
     CustomLogSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securitylake/customLogSource:CustomLogSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    attributes = registerOutput<List<CustomLogSourceAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceAttribute>(guardedValue, (value) => CustomLogSourceAttribute.fromMap((value as Map).cast<String, dynamic>())); });
-    configuration = registerOutput<CustomLogSourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomLogSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eventClasses = registerOutput<List<String>?>('eventClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceProviderDetail>(guardedValue, (value) => CustomLogSourceProviderDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:securitylake/customLogSource:CustomLogSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    attributes = registerOutput<List<CustomLogSourceAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomLogSourceAttribute.fromMap),
+      ),
+    );
+    configuration = registerOutput<CustomLogSourceConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomLogSourceConfiguration.fromMap,
+      ),
+    );
+    eventClasses = registerOutput<List<String>?>(
+      'eventClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomLogSourceProviderDetail.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     sourceName = registerOutput<String>('sourceName');
     sourceVersion = registerOutput<String>('sourceVersion');
@@ -288,15 +323,43 @@ class CustomLogSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securitylake/customLogSource:CustomLogSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributes = registerOutput<List<CustomLogSourceAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceAttribute>(guardedValue, (value) => CustomLogSourceAttribute.fromMap((value as Map).cast<String, dynamic>())); });
-    configuration = registerOutput<CustomLogSourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomLogSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eventClasses = registerOutput<List<String>?>('eventClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceProviderDetail>(guardedValue, (value) => CustomLogSourceProviderDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:securitylake/customLogSource:CustomLogSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attributes = registerOutput<List<CustomLogSourceAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomLogSourceAttribute.fromMap),
+      ),
+    );
+    configuration = registerOutput<CustomLogSourceConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomLogSourceConfiguration.fromMap,
+      ),
+    );
+    eventClasses = registerOutput<List<String>?>(
+      'eventClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomLogSourceProviderDetail.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     sourceName = registerOutput<String>('sourceName');
     sourceVersion = registerOutput<String>('sourceVersion');
@@ -311,10 +374,38 @@ class CustomLogSource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributes = registerOutput<List<CustomLogSourceAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceAttribute>(guardedValue, (value) => CustomLogSourceAttribute.fromMap((value as Map).cast<String, dynamic>())); });
-    configuration = registerOutput<CustomLogSourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomLogSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eventClasses = registerOutput<List<String>?>('eventClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomLogSourceProviderDetail>(guardedValue, (value) => CustomLogSourceProviderDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<CustomLogSourceAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomLogSourceAttribute.fromMap),
+      ),
+    );
+    configuration = registerOutput<CustomLogSourceConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomLogSourceConfiguration.fromMap,
+      ),
+    );
+    eventClasses = registerOutput<List<String>?>(
+      'eventClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<List<CustomLogSourceProviderDetail>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomLogSourceProviderDetail.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     sourceName = registerOutput<String>('sourceName');
     sourceVersion = registerOutput<String>('sourceVersion');

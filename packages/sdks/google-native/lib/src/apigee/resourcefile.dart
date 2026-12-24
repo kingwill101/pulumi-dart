@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resourcefile_args.dart';
 
 /// Creates a resource file. Specify the `Content-Type` as `application/octet-stream` or `multipart/form-data`. For more information about resource files, see [Resource files](https://cloud.google.com/apigee/docs/api-platform/develop/resource-files).
@@ -6,14 +7,18 @@ import 'resourcefile_args.dart';
 class Resourcefile extends pulumi.CustomResource {
   /// The HTTP Content-Type header value specifying the content type of the body.
   late final pulumi.Output<String> contentType;
+
   /// The HTTP request/response body as raw binary.
   late final pulumi.Output<String> data;
   late final pulumi.Output<String> environmentId;
+
   /// Application specific response metadata. Must be set in the first response for streaming APIs.
   late final pulumi.Output<List<Map<String, String>>> extensions;
+
   /// Required. Name of the resource file. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255}
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> organizationId;
+
   /// Required. Resource file type. {{ resource_file_type }}
   late final pulumi.Output<String> type;
 
@@ -26,15 +31,32 @@ class Resourcefile extends pulumi.CustomResource {
     ResourcefileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:apigee/v1:Resourcefile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['environmentId', 'name', 'organizationId', 'type']).merge(options),
-        ) {
+         'google-native:apigee/v1:Resourcefile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: [
+             'environmentId',
+             'name',
+             'organizationId',
+             'type',
+           ],
+         ).merge(options),
+       ) {
     contentType = registerOutput<String>('contentType');
     data = registerOutput<String>('data');
     environmentId = registerOutput<String>('environmentId');
-    extensions = registerOutput<List<Map<String, String>>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    extensions = registerOutput<List<Map<String, String>>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     type = registerOutput<String>('type');
@@ -52,8 +74,17 @@ class Resourcefile extends pulumi.CustomResource {
     contentType = registerOutput<String>('contentType');
     data = registerOutput<String>('data');
     environmentId = registerOutput<String>('environmentId');
-    extensions = registerOutput<List<Map<String, String>>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    this.name = registerOutput<String>('name');
+    extensions = registerOutput<List<Map<String, String>>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     type = registerOutput<String>('type');
   }

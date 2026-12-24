@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetV2ServicePermissionModelCrossAccountRole {
+class const GetV2ServicePermissionModelCrossAccountRole({
   /// ARN of the IAM Role for the profile.
-  final pulumi.Input<String> crossAccountRoleArn;
+  required final pulumi.Input<String> crossAccountRoleArn,
+
   /// External ID used for assuming the cross-account role.
-  final pulumi.Input<String> externalId;
-
-  /// Creates a new [GetV2ServicePermissionModelCrossAccountRole].
-  /// [crossAccountRoleArn] ARN of the IAM Role for the profile.
-  /// [externalId] External ID used for assuming the cross-account role.
-  const GetV2ServicePermissionModelCrossAccountRole({
-    required this.crossAccountRoleArn,
-    required this.externalId,
-  });
-
+  required final pulumi.Input<String> externalId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossAccountRoleArn': crossAccountRoleArn,
@@ -23,10 +16,13 @@ class GetV2ServicePermissionModelCrossAccountRole {
     };
   }
 
-  factory GetV2ServicePermissionModelCrossAccountRole.fromMap(Map<String, dynamic> map) {
-    return GetV2ServicePermissionModelCrossAccountRole(
-      crossAccountRoleArn: pulumi.Input.fromValue(map['crossAccountRoleArn'] as String),
-      externalId: pulumi.Input.fromValue(map['externalId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossAccountRoleArn: pulumi.decodeInput(
+        map['crossAccountRoleArn'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeInput(map['externalId'], pulumi.decodeString),
     );
   }
 }

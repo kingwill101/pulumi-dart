@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoggingConfigurationDestinationConfigurationCloudwatchLogs {
+class const LoggingConfigurationDestinationConfigurationCloudwatchLogs({
   /// Name of the Amazon CloudWatch Logs destination where chat activity will be logged.
-  final pulumi.Input<String> logGroupName;
-
-  /// Creates a new [LoggingConfigurationDestinationConfigurationCloudwatchLogs].
-  /// [logGroupName] Name of the Amazon CloudWatch Logs destination where chat activity will be logged.
-  const LoggingConfigurationDestinationConfigurationCloudwatchLogs({
-    required this.logGroupName,
-  });
-
+  required final pulumi.Input<String> logGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroupName': logGroupName,
-    };
+    return <String, dynamic>{'logGroupName': logGroupName};
   }
 
-  factory LoggingConfigurationDestinationConfigurationCloudwatchLogs.fromMap(Map<String, dynamic> map) {
-    return LoggingConfigurationDestinationConfigurationCloudwatchLogs(
-      logGroupName: pulumi.Input.fromValue(map['logGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupName: pulumi.decodeInput(
+        map['logGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

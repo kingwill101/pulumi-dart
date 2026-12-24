@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_rule_action_incident.dart';
 import 'automation_rule_action_incident_task.dart';
 import 'automation_rule_action_playbook.dart';
@@ -310,29 +311,41 @@ import 'automation_rule_state.dart';
 /// ```
 class AutomationRule extends pulumi.CustomResource {
   /// One or more `actionIncidentTask` blocks as defined below.
-  late final pulumi.Output<List<AutomationRuleActionIncidentTask>?> actionIncidentTasks;
+  late final pulumi.Output<List<AutomationRuleActionIncidentTask>?>
+  actionIncidentTasks;
+
   /// One or more `actionIncident` blocks as defined below.
   late final pulumi.Output<List<AutomationRuleActionIncident>?> actionIncidents;
+
   /// One or more `actionPlaybook` blocks as defined below.
   ///
   /// &gt; **Note:** Either one `actionIncident` block or `actionPlaybook` block has to be specified.
   late final pulumi.Output<List<AutomationRuleActionPlaybook>?> actionPlaybooks;
+
   /// A JSON array of one or more condition JSON objects as is defined [here](https://learn.microsoft.com/en-us/rest/api/securityinsights/preview/automation-rules/create-or-update?tabs=HTTP#automationruletriggeringlogic).
   late final pulumi.Output<String?> conditionJson;
+
   /// The display name which should be used for this Sentinel Automation Rule.
   late final pulumi.Output<String> displayName;
+
   /// Whether this Sentinel Automation Rule is enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The time in RFC3339 format of kind `UTC` that determines when this Automation Rule should expire and be disabled.
   late final pulumi.Output<String?> expiration;
+
   /// The ID of the Log Analytics Workspace where this Sentinel applies to. Changing this forces a new Sentinel Automation Rule to be created.
   late final pulumi.Output<String> logAnalyticsWorkspaceId;
+
   /// The UUID which should be used for this Sentinel Automation Rule. Changing this forces a new Sentinel Automation Rule to be created.
   late final pulumi.Output<String> name;
+
   /// The order of this Sentinel Automation Rule. Possible values varies between `1` and `1000`.
   late final pulumi.Output<int> order;
+
   /// Specifies what triggers this automation rule. Possible values are `Alerts` and `Incidents`. Defaults to `Incidents`.
   late final pulumi.Output<String?> triggersOn;
+
   /// Specifies when will this automation rule be triggered. Possible values are `Created` and `Updated`. Defaults to `Created`.
   late final pulumi.Output<String?> triggersWhen;
 
@@ -345,14 +358,42 @@ class AutomationRule extends pulumi.CustomResource {
     AutomationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/automationRule:AutomationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    actionIncidentTasks = registerOutput<List<AutomationRuleActionIncidentTask>?>('actionIncidentTasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncidentTask>(guardedValue, (value) => AutomationRuleActionIncidentTask.fromMap((value as Map).cast<String, dynamic>())); });
-    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>('actionIncidents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncident>(guardedValue, (value) => AutomationRuleActionIncident.fromMap((value as Map).cast<String, dynamic>())); });
-    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>('actionPlaybooks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionPlaybook>(guardedValue, (value) => AutomationRuleActionPlaybook.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:sentinel/automationRule:AutomationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    actionIncidentTasks =
+        registerOutput<List<AutomationRuleActionIncidentTask>?>(
+          'actionIncidentTasks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutomationRuleActionIncidentTask.fromMap,
+            ),
+          ),
+        );
+    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>(
+      'actionIncidents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionIncident.fromMap,
+        ),
+      ),
+    );
+    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>(
+      'actionPlaybooks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionPlaybook.fromMap,
+        ),
+      ),
+    );
     conditionJson = registerOutput<String?>('conditionJson');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
@@ -383,14 +424,42 @@ class AutomationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/automationRule:AutomationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actionIncidentTasks = registerOutput<List<AutomationRuleActionIncidentTask>?>('actionIncidentTasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncidentTask>(guardedValue, (value) => AutomationRuleActionIncidentTask.fromMap((value as Map).cast<String, dynamic>())); });
-    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>('actionIncidents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncident>(guardedValue, (value) => AutomationRuleActionIncident.fromMap((value as Map).cast<String, dynamic>())); });
-    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>('actionPlaybooks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionPlaybook>(guardedValue, (value) => AutomationRuleActionPlaybook.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:sentinel/automationRule:AutomationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actionIncidentTasks =
+        registerOutput<List<AutomationRuleActionIncidentTask>?>(
+          'actionIncidentTasks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutomationRuleActionIncidentTask.fromMap,
+            ),
+          ),
+        );
+    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>(
+      'actionIncidents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionIncident.fromMap,
+        ),
+      ),
+    );
+    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>(
+      'actionPlaybooks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionPlaybook.fromMap,
+        ),
+      ),
+    );
     conditionJson = registerOutput<String?>('conditionJson');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
@@ -411,15 +480,43 @@ class AutomationRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actionIncidentTasks = registerOutput<List<AutomationRuleActionIncidentTask>?>('actionIncidentTasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncidentTask>(guardedValue, (value) => AutomationRuleActionIncidentTask.fromMap((value as Map).cast<String, dynamic>())); });
-    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>('actionIncidents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionIncident>(guardedValue, (value) => AutomationRuleActionIncident.fromMap((value as Map).cast<String, dynamic>())); });
-    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>('actionPlaybooks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomationRuleActionPlaybook>(guardedValue, (value) => AutomationRuleActionPlaybook.fromMap((value as Map).cast<String, dynamic>())); });
+    actionIncidentTasks =
+        registerOutput<List<AutomationRuleActionIncidentTask>?>(
+          'actionIncidentTasks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutomationRuleActionIncidentTask.fromMap,
+            ),
+          ),
+        );
+    actionIncidents = registerOutput<List<AutomationRuleActionIncident>?>(
+      'actionIncidents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionIncident.fromMap,
+        ),
+      ),
+    );
+    actionPlaybooks = registerOutput<List<AutomationRuleActionPlaybook>?>(
+      'actionPlaybooks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutomationRuleActionPlaybook.fromMap,
+        ),
+      ),
+    );
     conditionJson = registerOutput<String?>('conditionJson');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
     expiration = registerOutput<String?>('expiration');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     order = registerOutput<int>('order');
     triggersOn = registerOutput<String?>('triggersOn');
     triggersWhen = registerOutput<String?>('triggersWhen');

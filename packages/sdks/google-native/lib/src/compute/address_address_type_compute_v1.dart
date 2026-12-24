@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of address to reserve, either INTERNAL or EXTERNAL. If unspecified, defaults to EXTERNAL.
-enum AddressAddressTypeComputeV1 implements pulumi.PulumiEnum<String> {
+enum AddressAddressTypeComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   external("EXTERNAL"),
   internal("INTERNAL"),
   unspecifiedType("UNSPECIFIED_TYPE");
 
-  const AddressAddressTypeComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AddressAddressTypeComputeV1 fromValue(String value) {
-    for (final item in AddressAddressTypeComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AddressAddressTypeComputeV1 value: $value');
-  }
+  static AddressAddressTypeComputeV1 fromValue(String value) => switch (value) {
+    "EXTERNAL" => .external,
+    "INTERNAL" => .internal,
+    "UNSPECIFIED_TYPE" => .unspecifiedType,
+    _ => throw ArgumentError(
+      'Unknown AddressAddressTypeComputeV1 value: $value',
+    ),
+  };
 }

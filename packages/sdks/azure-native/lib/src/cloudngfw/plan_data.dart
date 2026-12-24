@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Billing plan information.
-class PlanData {
+class const PlanData({
   /// different billing cycles like MONTHLY/WEEKLY
-  final pulumi.Input<dynamic> billingCycle;
+  required final pulumi.Input<dynamic> billingCycle,
+
   /// plan id as published by Liftr.PAN
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// different usage type like PAYG/COMMITTED
-  final pulumi.Input<dynamic>? usageType;
-
-  /// Creates a new [PlanData].
-  /// [billingCycle] different billing cycles like MONTHLY/WEEKLY
-  /// [planId] plan id as published by Liftr.PAN
-  /// [usageType] different usage type like PAYG/COMMITTED
-  const PlanData({
-    required this.billingCycle,
-    required this.planId,
-    this.usageType,
-  });
-
+  final pulumi.Input<dynamic>? usageType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingCycle': billingCycle,
@@ -29,11 +21,11 @@ class PlanData {
     };
   }
 
-  factory PlanData.fromMap(Map<String, dynamic> map) {
-    return PlanData(
-      billingCycle: pulumi.Input.fromValue(map['billingCycle']),
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      usageType: (() { final guardedValue = map['usageType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingCycle: pulumi.decodeInput(map['billingCycle'], (value) => value),
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      usageType: pulumi.decodeOptionalInput(map['usageType'], (value) => value),
     );
   }
 }

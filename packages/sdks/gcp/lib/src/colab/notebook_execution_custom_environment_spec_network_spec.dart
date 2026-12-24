@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NotebookExecutionCustomEnvironmentSpecNetworkSpec {
+class const NotebookExecutionCustomEnvironmentSpecNetworkSpec({
   /// Enable public internet access for the runtime.
-  final pulumi.Input<bool?>? enableInternetAccess;
+  final pulumi.Input<bool?>? enableInternetAccess,
+
   /// The name of the VPC that this runtime is in.
-  final pulumi.Input<String?>? network;
+  final pulumi.Input<String?>? network,
+
   /// The name of the subnetwork that this runtime is in.
-  final pulumi.Input<String?>? subnetwork;
-
-  /// Creates a new [NotebookExecutionCustomEnvironmentSpecNetworkSpec].
-  /// [enableInternetAccess] Enable public internet access for the runtime.
-  /// [network] The name of the VPC that this runtime is in.
-  /// [subnetwork] The name of the subnetwork that this runtime is in.
-  const NotebookExecutionCustomEnvironmentSpecNetworkSpec({
-    this.enableInternetAccess,
-    this.network,
-    this.subnetwork,
-  });
-
+  final pulumi.Input<String?>? subnetwork,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableInternetAccess': ?enableInternetAccess,
@@ -28,11 +20,17 @@ class NotebookExecutionCustomEnvironmentSpecNetworkSpec {
     };
   }
 
-  factory NotebookExecutionCustomEnvironmentSpecNetworkSpec.fromMap(Map<String, dynamic> map) {
-    return NotebookExecutionCustomEnvironmentSpecNetworkSpec(
-      enableInternetAccess: (() { final guardedValue = map['enableInternetAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetwork: (() { final guardedValue = map['subnetwork']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableInternetAccess: pulumi.decodeOptionalInput(
+        map['enableInternetAccess'],
+        pulumi.decodeBool,
+      ),
+      network: pulumi.decodeOptionalInput(map['network'], pulumi.decodeString),
+      subnetwork: pulumi.decodeOptionalInput(
+        map['subnetwork'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

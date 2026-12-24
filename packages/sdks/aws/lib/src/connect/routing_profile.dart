@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routing_profile_args.dart';
 import 'routing_profile_media_concurrency.dart';
 import 'routing_profile_queue_config.dart';
@@ -320,25 +321,36 @@ import 'routing_profile_state.dart';
 class RoutingProfile extends pulumi.CustomResource {
   /// ARN of the Routing Profile.
   late final pulumi.Output<String> arn;
+
   /// Specifies the default outbound queue for the Routing Profile.
   late final pulumi.Output<String> defaultOutboundQueueId;
+
   /// Specifies the description of the Routing Profile.
   late final pulumi.Output<String> description;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// One or more `mediaConcurrencies` blocks that specify the channels that agents can handle in the Contact Control Panel (CCP) for this Routing Profile. The `mediaConcurrencies` block is documented below.
-  late final pulumi.Output<List<RoutingProfileMediaConcurrency>> mediaConcurrencies;
+  late final pulumi.Output<List<RoutingProfileMediaConcurrency>>
+  mediaConcurrencies;
+
   /// Specifies the name of the Routing Profile.
   late final pulumi.Output<String> name;
+
   /// One or more `queueConfigs` blocks that specify the inbound queues associated with the routing profile. If no queue is added, the agent only can make outbound calls. The `queueConfigs` block is documented below.
   late final pulumi.Output<List<RoutingProfileQueueConfig>?> queueConfigs;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Identifier for the Routing Profile.
   late final pulumi.Output<String> routingProfileId;
+
   /// Tags to apply to the Routing Profile. If configured with a provider
   /// `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -351,22 +363,50 @@ class RoutingProfile extends pulumi.CustomResource {
     RoutingProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/routingProfile:RoutingProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/routingProfile:RoutingProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     defaultOutboundQueueId = registerOutput<String>('defaultOutboundQueueId');
     description = registerOutput<String>('description');
     instanceId = registerOutput<String>('instanceId');
-    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>('mediaConcurrencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileMediaConcurrency>(guardedValue, (value) => RoutingProfileMediaConcurrency.fromMap((value as Map).cast<String, dynamic>())); });
+    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>(
+      'mediaConcurrencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RoutingProfileMediaConcurrency.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>('queueConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileQueueConfig>(guardedValue, (value) => RoutingProfileQueueConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>(
+      'queueConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingProfileQueueConfig.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     routingProfileId = registerOutput<String>('routingProfileId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RoutingProfile] resource's state with the given [name] and [id].
@@ -388,22 +428,50 @@ class RoutingProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/routingProfile:RoutingProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/routingProfile:RoutingProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     defaultOutboundQueueId = registerOutput<String>('defaultOutboundQueueId');
     description = registerOutput<String>('description');
     instanceId = registerOutput<String>('instanceId');
-    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>('mediaConcurrencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileMediaConcurrency>(guardedValue, (value) => RoutingProfileMediaConcurrency.fromMap((value as Map).cast<String, dynamic>())); });
+    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>(
+      'mediaConcurrencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RoutingProfileMediaConcurrency.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>('queueConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileQueueConfig>(guardedValue, (value) => RoutingProfileQueueConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>(
+      'queueConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingProfileQueueConfig.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     routingProfileId = registerOutput<String>('routingProfileId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RoutingProfile] resource.
@@ -419,12 +487,40 @@ class RoutingProfile extends pulumi.CustomResource {
     defaultOutboundQueueId = registerOutput<String>('defaultOutboundQueueId');
     description = registerOutput<String>('description');
     instanceId = registerOutput<String>('instanceId');
-    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>('mediaConcurrencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileMediaConcurrency>(guardedValue, (value) => RoutingProfileMediaConcurrency.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>('queueConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingProfileQueueConfig>(guardedValue, (value) => RoutingProfileQueueConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    mediaConcurrencies = registerOutput<List<RoutingProfileMediaConcurrency>>(
+      'mediaConcurrencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RoutingProfileMediaConcurrency.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    queueConfigs = registerOutput<List<RoutingProfileQueueConfig>?>(
+      'queueConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingProfileQueueConfig.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     routingProfileId = registerOutput<String>('routingProfileId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

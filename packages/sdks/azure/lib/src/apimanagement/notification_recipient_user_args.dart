@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NotificationRecipientUser.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_notification_recipient_user_notification_recipient_user_args_doc}
-class NotificationRecipientUserArgs {
+class const NotificationRecipientUserArgs({
   /// The ID of the API Management Service from which to create this Notification Recipient User. Changing this forces a new API Management Notification Recipient User to be created.
-  final pulumi.Input<String> apiManagementId;
+  required final pulumi.Input<String> apiManagementId,
+
   /// The Notification Name to be received. Changing this forces a new API Management Notification Recipient User to be created. Possible values are `AccountClosedPublisher`, `BCC`, `NewApplicationNotificationMessage`, `NewIssuePublisherNotificationMessage`, `PurchasePublisherNotificationMessage`, `QuotaLimitApproachingPublisherNotificationMessage`, and `RequestPublisherNotificationMessage`.
-  final pulumi.Input<String> notificationType;
+  required final pulumi.Input<String> notificationType,
+
   /// The recipient user ID. Changing this forces a new API Management Notification Recipient User to be created.
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [NotificationRecipientUserArgs].
-  /// [apiManagementId] The ID of the API Management Service from which to create this Notification Recipient User. Changing this forces a new API Management Notification Recipient User to be created.
-  /// [notificationType] The Notification Name to be received. Changing this forces a new API Management Notification Recipient User to be created. Possible values are `AccountClosedPublisher`, `BCC`, `NewApplicationNotificationMessage`, `NewIssuePublisherNotificationMessage`, `PurchasePublisherNotificationMessage`, `QuotaLimitApproachingPublisherNotificationMessage`, and `RequestPublisherNotificationMessage`.
-  /// [userId] The recipient user ID. Changing this forces a new API Management Notification Recipient User to be created.
-  const NotificationRecipientUserArgs({
-    required this.apiManagementId,
-    required this.notificationType,
-    required this.userId,
-  });
-
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementId': apiManagementId,
@@ -32,11 +24,17 @@ class NotificationRecipientUserArgs {
     };
   }
 
-  factory NotificationRecipientUserArgs.fromMap(Map<String, dynamic> map) {
-    return NotificationRecipientUserArgs(
-      apiManagementId: pulumi.Input.fromValue(map['apiManagementId'] as String),
-      notificationType: pulumi.Input.fromValue(map['notificationType'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementId: pulumi.decodeInput(
+        map['apiManagementId'],
+        pulumi.decodeString,
+      ),
+      notificationType: pulumi.decodeInput(
+        map['notificationType'],
+        pulumi.decodeString,
+      ),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

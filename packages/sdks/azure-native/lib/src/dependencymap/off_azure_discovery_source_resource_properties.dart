@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OffAzure discovery source resource properties
-class OffAzureDiscoverySourceResourceProperties {
+class const OffAzureDiscoverySourceResourceProperties({
   /// Source ArmId of Discovery Source resource
-  final pulumi.Input<String> sourceId;
+  required final pulumi.Input<String> sourceId,
+
   /// Source type of the discoverySource
   /// Expected value is 'OffAzure'.
-  final pulumi.Input<String> sourceType;
-
-  /// Creates a new [OffAzureDiscoverySourceResourceProperties].
-  /// [sourceId] Source ArmId of Discovery Source resource
-  /// [sourceType] Source type of the discoverySource
-  const OffAzureDiscoverySourceResourceProperties({
-    required this.sourceId,
-    required this.sourceType,
-  });
-
+  required final pulumi.Input<String> sourceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceId': sourceId,
-      'sourceType': sourceType,
-    };
+    return <String, dynamic>{'sourceId': sourceId, 'sourceType': sourceType};
   }
 
-  factory OffAzureDiscoverySourceResourceProperties.fromMap(Map<String, dynamic> map) {
-    return OffAzureDiscoverySourceResourceProperties(
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
     );
   }
 }

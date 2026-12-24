@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Suppression.
 /// {@endtemplate}
 /// {@macro pulumi_advisor_suppression_args_doc}
-class SuppressionArgs {
+class const SuppressionArgs({
   /// The name of the suppression.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The recommendation ID.
-  final pulumi.Input<String> recommendationId;
+  required final pulumi.Input<String> recommendationId,
+
   /// The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The GUID of the suppression.
-  final pulumi.Input<String?>? suppressionId;
+  final pulumi.Input<String?>? suppressionId,
+
   /// The duration for which the suppression is valid.
-  final pulumi.Input<String?>? ttl;
-
-  /// Creates a new [SuppressionArgs].
-  /// [name] The name of the suppression.
-  /// [recommendationId] The recommendation ID.
-  /// [resourceUri] The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.
-  /// [suppressionId] The GUID of the suppression.
-  /// [ttl] The duration for which the suppression is valid.
-  const SuppressionArgs({
-    this.name,
-    required this.recommendationId,
-    required this.resourceUri,
-    this.suppressionId,
-    this.ttl,
-  });
-
+  final pulumi.Input<String?>? ttl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -42,13 +32,19 @@ class SuppressionArgs {
     };
   }
 
-  factory SuppressionArgs.fromMap(Map<String, dynamic> map) {
-    return SuppressionArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recommendationId: pulumi.Input.fromValue(map['recommendationId'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      suppressionId: (() { final guardedValue = map['suppressionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      recommendationId: pulumi.decodeInput(
+        map['recommendationId'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      suppressionId: pulumi.decodeOptionalInput(
+        map['suppressionId'],
+        pulumi.decodeString,
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeString),
     );
   }
 }

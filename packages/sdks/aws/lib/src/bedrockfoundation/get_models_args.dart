@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getModels.
 /// {@endtemplate}
 /// {@macro pulumi_bedrockfoundation_get_models_get_models_args_doc}
-class GetModelsArgs {
+class const GetModelsArgs({
   /// Customization type to filter on. Valid values are `FINE_TUNING`, `CONTINUED_PRE_TRAINING`, and `DISTILLATION`.
-  final pulumi.Input<String?>? byCustomizationType;
+  final pulumi.Input<String?>? byCustomizationType,
+
   /// Inference type to filter on. Valid values are `ON_DEMAND` and `PROVISIONED`.
-  final pulumi.Input<String?>? byInferenceType;
+  final pulumi.Input<String?>? byInferenceType,
+
   /// Output modality to filter on. Valid values are `TEXT`, `IMAGE`, and `EMBEDDING`.
-  final pulumi.Input<String?>? byOutputModality;
+  final pulumi.Input<String?>? byOutputModality,
+
   /// Model provider to filter on.
-  final pulumi.Input<String?>? byProvider;
+  final pulumi.Input<String?>? byProvider,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetModelsArgs].
-  /// [byCustomizationType] Customization type to filter on. Valid values are `FINE_TUNING`, `CONTINUED_PRE_TRAINING`, and `DISTILLATION`.
-  /// [byInferenceType] Inference type to filter on. Valid values are `ON_DEMAND` and `PROVISIONED`.
-  /// [byOutputModality] Output modality to filter on. Valid values are `TEXT`, `IMAGE`, and `EMBEDDING`.
-  /// [byProvider] Model provider to filter on.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetModelsArgs({
-    this.byCustomizationType,
-    this.byInferenceType,
-    this.byOutputModality,
-    this.byProvider,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'byCustomizationType': ?byCustomizationType,
@@ -42,13 +32,25 @@ class GetModelsArgs {
     };
   }
 
-  factory GetModelsArgs.fromMap(Map<String, dynamic> map) {
-    return GetModelsArgs(
-      byCustomizationType: (() { final guardedValue = map['byCustomizationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      byInferenceType: (() { final guardedValue = map['byInferenceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      byOutputModality: (() { final guardedValue = map['byOutputModality']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      byProvider: (() { final guardedValue = map['byProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      byCustomizationType: pulumi.decodeOptionalInput(
+        map['byCustomizationType'],
+        pulumi.decodeString,
+      ),
+      byInferenceType: pulumi.decodeOptionalInput(
+        map['byInferenceType'],
+        pulumi.decodeString,
+      ),
+      byOutputModality: pulumi.decodeOptionalInput(
+        map['byOutputModality'],
+        pulumi.decodeString,
+      ),
+      byProvider: pulumi.decodeOptionalInput(
+        map['byProvider'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

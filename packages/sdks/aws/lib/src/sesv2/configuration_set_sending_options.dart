@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationSetSendingOptions {
+class const ConfigurationSetSendingOptions({
   /// If `true`, email sending is enabled for the configuration set. If `false`, email sending is disabled for the configuration set.
-  final pulumi.Input<bool?>? sendingEnabled;
-
-  /// Creates a new [ConfigurationSetSendingOptions].
-  /// [sendingEnabled] If `true`, email sending is enabled for the configuration set. If `false`, email sending is disabled for the configuration set.
-  const ConfigurationSetSendingOptions({
-    this.sendingEnabled,
-  });
-
+  final pulumi.Input<bool?>? sendingEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sendingEnabled': ?sendingEnabled,
-    };
+    return <String, dynamic>{'sendingEnabled': ?sendingEnabled};
   }
 
-  factory ConfigurationSetSendingOptions.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetSendingOptions(
-      sendingEnabled: (() { final guardedValue = map['sendingEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sendingEnabled: pulumi.decodeOptionalInput(
+        map['sendingEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

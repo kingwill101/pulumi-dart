@@ -1,25 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCustomDomainVerificationId.
-class GetCustomDomainVerificationIdResult {
-  final String? value;
-
-  /// Creates a new [GetCustomDomainVerificationIdResult].
-  /// [value] Optional.
-  const GetCustomDomainVerificationIdResult({
-    this.value,
-  });
-
+class const GetCustomDomainVerificationIdResult({final String? value}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory GetCustomDomainVerificationIdResult.fromMap(Map<String, dynamic> map) {
-    return GetCustomDomainVerificationIdResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

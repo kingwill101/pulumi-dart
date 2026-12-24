@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_rds_get_certificate_get_certificate_args_doc}
-class GetCertificateArgs {
+class const GetCertificateArgs({
   /// When enabled, returns the default certificate for new RDS instances.
-  final pulumi.Input<bool?>? defaultForNewLaunches;
+  final pulumi.Input<bool?>? defaultForNewLaunches,
+
   /// Certificate identifier. For example, `rds-ca-2019`.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// When enabled, returns the certificate with the latest `ValidTill`.
-  final pulumi.Input<bool?>? latestValidTill;
+  final pulumi.Input<bool?>? latestValidTill,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetCertificateArgs].
-  /// [defaultForNewLaunches] When enabled, returns the default certificate for new RDS instances.
-  /// [id] Certificate identifier. For example, `rds-ca-2019`.
-  /// [latestValidTill] When enabled, returns the certificate with the latest `ValidTill`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetCertificateArgs({
-    this.defaultForNewLaunches,
-    this.id,
-    this.latestValidTill,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultForNewLaunches': ?defaultForNewLaunches,
@@ -37,12 +28,18 @@ class GetCertificateArgs {
     };
   }
 
-  factory GetCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateArgs(
-      defaultForNewLaunches: (() { final guardedValue = map['defaultForNewLaunches']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      latestValidTill: (() { final guardedValue = map['latestValidTill']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultForNewLaunches: pulumi.decodeOptionalInput(
+        map['defaultForNewLaunches'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      latestValidTill: pulumi.decodeOptionalInput(
+        map['latestValidTill'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

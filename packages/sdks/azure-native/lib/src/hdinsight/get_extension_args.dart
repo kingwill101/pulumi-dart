@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExtension.
 /// {@endtemplate}
 /// {@macro pulumi_hdinsight_get_extension_args_doc}
-class GetExtensionArgs {
+class const GetExtensionArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the cluster extension.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExtensionArgs].
-  /// [clusterName] The name of the cluster.
-  /// [extensionName] The name of the cluster extension.
-  /// [resourceGroupName] The name of the resource group.
-  const GetExtensionArgs({
-    required this.clusterName,
-    required this.extensionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,17 @@ class GetExtensionArgs {
     };
   }
 
-  factory GetExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetExtensionArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

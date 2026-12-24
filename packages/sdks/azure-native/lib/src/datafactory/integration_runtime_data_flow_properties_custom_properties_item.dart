@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem {
+class const IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem({
   /// Name of custom property.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Value of custom property.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem].
-  /// [name] Name of custom property.
-  /// [value] Value of custom property.
-  const IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetFieldFolder {
+class const DataSetFieldFolder({
   /// Array of column names to add to the folder. A column can only be in one folder.
-  final pulumi.Input<List<String>?>? columns;
+  final pulumi.Input<List<String>?>? columns,
+
   /// Field folder description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Key of the field folder map.
-  final pulumi.Input<String> fieldFoldersId;
-
-  /// Creates a new [DataSetFieldFolder].
-  /// [columns] Array of column names to add to the folder. A column can only be in one folder.
-  /// [description] Field folder description.
-  /// [fieldFoldersId] Key of the field folder map.
-  const DataSetFieldFolder({
-    this.columns,
-    this.description,
-    required this.fieldFoldersId,
-  });
-
+  required final pulumi.Input<String> fieldFoldersId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': ?columns,
@@ -28,11 +20,20 @@ class DataSetFieldFolder {
     };
   }
 
-  factory DataSetFieldFolder.fromMap(Map<String, dynamic> map) {
-    return DataSetFieldFolder(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fieldFoldersId: pulumi.Input.fromValue(map['fieldFoldersId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      fieldFoldersId: pulumi.decodeInput(
+        map['fieldFoldersId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

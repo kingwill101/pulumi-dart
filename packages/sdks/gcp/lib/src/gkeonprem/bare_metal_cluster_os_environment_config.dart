@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterOsEnvironmentConfig {
+class const BareMetalClusterOsEnvironmentConfig({
   /// Whether the package repo should not be included when initializing
   /// bare metal machines.
-  final pulumi.Input<bool> packageRepoExcluded;
-
-  /// Creates a new [BareMetalClusterOsEnvironmentConfig].
-  /// [packageRepoExcluded] Whether the package repo should not be included when initializing
-  const BareMetalClusterOsEnvironmentConfig({
-    required this.packageRepoExcluded,
-  });
-
+  required final pulumi.Input<bool> packageRepoExcluded,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'packageRepoExcluded': packageRepoExcluded,
-    };
+    return <String, dynamic>{'packageRepoExcluded': packageRepoExcluded};
   }
 
-  factory BareMetalClusterOsEnvironmentConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterOsEnvironmentConfig(
-      packageRepoExcluded: pulumi.Input.fromValue(map['packageRepoExcluded'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      packageRepoExcluded: pulumi.decodeInput(
+        map['packageRepoExcluded'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

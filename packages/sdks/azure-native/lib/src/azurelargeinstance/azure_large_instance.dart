@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_large_instance_args.dart';
 import 'hardware_profile_response.dart';
 import 'network_profile_response.dart';
@@ -348,32 +349,46 @@ import 'system_data_response.dart';
 class AzureLargeInstance extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Specifies the Azure Large Instance unique ID.
   late final pulumi.Output<String?> azureLargeInstanceId;
+
   /// Specifies the hardware settings for the Azure Large Instance.
   late final pulumi.Output<HardwareProfileResponse?> hardwareProfile;
+
   /// Hardware revision of an Azure Large Instance
   late final pulumi.Output<String?> hwRevision;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Specifies the network settings for the Azure Large Instance.
   late final pulumi.Output<NetworkProfileResponse?> networkProfile;
+
   /// Specifies the operating system settings for the Azure Large Instance.
   late final pulumi.Output<OsProfileResponse?> osProfile;
+
   /// Resource power state
   late final pulumi.Output<String?> powerState;
+
   /// State of provisioning of the AzureLargeInstance
   late final pulumi.Output<String> provisioningState;
+
   /// Resource proximity placement group
   late final pulumi.Output<String?> proximityPlacementGroup;
+
   /// Specifies the storage settings for the Azure Large Instance disks.
   late final pulumi.Output<StorageProfileResponse?> storageProfile;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -386,25 +401,53 @@ class AzureLargeInstance extends pulumi.CustomResource {
     AzureLargeInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:azurelargeinstance:AzureLargeInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:azurelargeinstance:AzureLargeInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     azureLargeInstanceId = registerOutput<String?>('azureLargeInstanceId');
-    hardwareProfile = registerOutput<HardwareProfileResponse?>('hardwareProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HardwareProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hardwareProfile = registerOutput<HardwareProfileResponse?>(
+      'hardwareProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HardwareProfileResponse.fromMap),
+    );
     hwRevision = registerOutput<String?>('hwRevision');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OsProfileResponse?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OsProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
+    osProfile = registerOutput<OsProfileResponse?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OsProfileResponse.fromMap),
+    );
     powerState = registerOutput<String?>('powerState');
     provisioningState = registerOutput<String>('provisioningState');
-    proximityPlacementGroup = registerOutput<String?>('proximityPlacementGroup');
-    storageProfile = registerOutput<StorageProfileResponse?>('storageProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    proximityPlacementGroup = registerOutput<String?>(
+      'proximityPlacementGroup',
+    );
+    storageProfile = registerOutput<StorageProfileResponse?>(
+      'storageProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageProfileResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -419,18 +462,46 @@ class AzureLargeInstance extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     azureLargeInstanceId = registerOutput<String?>('azureLargeInstanceId');
-    hardwareProfile = registerOutput<HardwareProfileResponse?>('hardwareProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HardwareProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hardwareProfile = registerOutput<HardwareProfileResponse?>(
+      'hardwareProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HardwareProfileResponse.fromMap),
+    );
     hwRevision = registerOutput<String?>('hwRevision');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OsProfileResponse?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OsProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
+    osProfile = registerOutput<OsProfileResponse?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OsProfileResponse.fromMap),
+    );
     powerState = registerOutput<String?>('powerState');
     provisioningState = registerOutput<String>('provisioningState');
-    proximityPlacementGroup = registerOutput<String?>('proximityPlacementGroup');
-    storageProfile = registerOutput<StorageProfileResponse?>('storageProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    proximityPlacementGroup = registerOutput<String?>(
+      'proximityPlacementGroup',
+    );
+    storageProfile = registerOutput<StorageProfileResponse?>(
+      'storageProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageProfileResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

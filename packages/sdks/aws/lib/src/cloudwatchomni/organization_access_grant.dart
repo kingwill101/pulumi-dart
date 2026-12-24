@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_access_grant_args.dart';
 import 'organization_access_grant_principal.dart';
 import 'organization_access_grant_state.dart';
@@ -205,24 +206,33 @@ import 'organization_access_grant_state.dart';
 class OrganizationAccessGrant extends pulumi.CustomResource {
   /// ARN of the organization access grant.
   late final pulumi.Output<String> arn;
+
   /// ID of the CloudWatch Omni organization domain the grant applies to. Changing this forces a new resource.
   late final pulumi.Output<String> domainId;
+
   /// Unique ID of the organization access grant.
   late final pulumi.Output<String> grantId;
+
   /// Who manages the organization access grant.
   late final pulumi.Output<String> grantType;
+
   /// Name of the access grant. Must be 1-64 characters and contain only letters, numbers, underscores (`_`) and hyphens (`-`). Changing this forces a new resource.
   late final pulumi.Output<String> name;
+
   /// Permission to grant. Valid value is `ADMIN`. Changing this forces a new resource.
   late final pulumi.Output<String> permission;
+
   /// Principal receiving the grant. See below. Changing this forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<OrganizationAccessGrantPrincipal> principal;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -235,21 +245,39 @@ class OrganizationAccessGrant extends pulumi.CustomResource {
     OrganizationAccessGrantArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     domainId = registerOutput<String>('domainId');
     grantId = registerOutput<String>('grantId');
     grantType = registerOutput<String>('grantType');
     this.name = registerOutput<String>('name');
     permission = registerOutput<String>('permission');
-    principal = registerOutput<OrganizationAccessGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationAccessGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<OrganizationAccessGrantPrincipal>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationAccessGrantPrincipal.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [OrganizationAccessGrant] resource's state with the given [name] and [id].
@@ -271,21 +299,39 @@ class OrganizationAccessGrant extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     domainId = registerOutput<String>('domainId');
     grantId = registerOutput<String>('grantId');
     grantType = registerOutput<String>('grantType');
     this.name = registerOutput<String>('name');
     permission = registerOutput<String>('permission');
-    principal = registerOutput<OrganizationAccessGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationAccessGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<OrganizationAccessGrantPrincipal>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationAccessGrantPrincipal.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OrganizationAccessGrant] resource.
@@ -301,11 +347,29 @@ class OrganizationAccessGrant extends pulumi.CustomResource {
     domainId = registerOutput<String>('domainId');
     grantId = registerOutput<String>('grantId');
     grantType = registerOutput<String>('grantType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     permission = registerOutput<String>('permission');
-    principal = registerOutput<OrganizationAccessGrantPrincipal>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationAccessGrantPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<OrganizationAccessGrantPrincipal>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationAccessGrantPrincipal.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

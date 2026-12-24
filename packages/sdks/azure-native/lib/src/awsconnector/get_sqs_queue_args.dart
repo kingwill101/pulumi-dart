@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqsQueue.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_sqs_queue_args_doc}
-class GetSqsQueueArgs {
+class const GetSqsQueueArgs({
   /// Name of SqsQueue
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSqsQueueArgs].
-  /// [name] Name of SqsQueue
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetSqsQueueArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetSqsQueueArgs {
     };
   }
 
-  factory GetSqsQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqsQueueArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

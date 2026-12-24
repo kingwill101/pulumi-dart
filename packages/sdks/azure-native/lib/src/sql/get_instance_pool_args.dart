@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstancePool.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_instance_pool_args_doc}
-class GetInstancePoolArgs {
+class const GetInstancePoolArgs({
   /// The name of the instance pool to be retrieved.
-  final pulumi.Input<String> instancePoolName;
+  required final pulumi.Input<String> instancePoolName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInstancePoolArgs].
-  /// [instancePoolName] The name of the instance pool to be retrieved.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetInstancePoolArgs({
-    required this.instancePoolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instancePoolName': instancePoolName,
@@ -27,10 +20,16 @@ class GetInstancePoolArgs {
     };
   }
 
-  factory GetInstancePoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstancePoolArgs(
-      instancePoolName: pulumi.Input.fromValue(map['instancePoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instancePoolName: pulumi.decodeInput(
+        map['instancePoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

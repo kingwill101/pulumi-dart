@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for a Link's property mapping.
-class TypePropertiesMappingResponse {
+class const TypePropertiesMappingResponse({
   /// Link type.
-  final pulumi.Input<String?>? linkType;
+  final pulumi.Input<String?>? linkType,
+
   /// Property name on the source Entity Type.
-  final pulumi.Input<String> sourcePropertyName;
+  required final pulumi.Input<String> sourcePropertyName,
+
   /// Property name on the target Entity Type.
-  final pulumi.Input<String> targetPropertyName;
-
-  /// Creates a new [TypePropertiesMappingResponse].
-  /// [linkType] Link type.
-  /// [sourcePropertyName] Property name on the source Entity Type.
-  /// [targetPropertyName] Property name on the target Entity Type.
-  const TypePropertiesMappingResponse({
-    this.linkType,
-    required this.sourcePropertyName,
-    required this.targetPropertyName,
-  });
-
+  required final pulumi.Input<String> targetPropertyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkType': ?linkType,
@@ -29,11 +21,20 @@ class TypePropertiesMappingResponse {
     };
   }
 
-  factory TypePropertiesMappingResponse.fromMap(Map<String, dynamic> map) {
-    return TypePropertiesMappingResponse(
-      linkType: (() { final guardedValue = map['linkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourcePropertyName: pulumi.Input.fromValue(map['sourcePropertyName'] as String),
-      targetPropertyName: pulumi.Input.fromValue(map['targetPropertyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkType: pulumi.decodeOptionalInput(
+        map['linkType'],
+        pulumi.decodeString,
+      ),
+      sourcePropertyName: pulumi.decodeInput(
+        map['sourcePropertyName'],
+        pulumi.decodeString,
+      ),
+      targetPropertyName: pulumi.decodeInput(
+        map['targetPropertyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationKey.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_get_configuration_key_get_configuration_key_args_doc}
-class GetConfigurationKeyArgs {
+class const GetConfigurationKeyArgs({
   /// Specifies the id of the App Configuration.
-  final pulumi.Input<String> configurationStoreId;
+  required final pulumi.Input<String> configurationStoreId,
+
   /// The name of the App Configuration Key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The label of the App Configuration Key.
-  final pulumi.Input<String?>? label;
-
-  /// Creates a new [GetConfigurationKeyArgs].
-  /// [configurationStoreId] Specifies the id of the App Configuration.
-  /// [key] The name of the App Configuration Key.
-  /// [label] The label of the App Configuration Key.
-  const GetConfigurationKeyArgs({
-    required this.configurationStoreId,
-    required this.key,
-    this.label,
-  });
-
+  final pulumi.Input<String?>? label,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationStoreId': configurationStoreId,
@@ -32,11 +24,14 @@ class GetConfigurationKeyArgs {
     };
   }
 
-  factory GetConfigurationKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationKeyArgs(
-      configurationStoreId: pulumi.Input.fromValue(map['configurationStoreId'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationStoreId: pulumi.decodeInput(
+        map['configurationStoreId'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
     );
   }
 }

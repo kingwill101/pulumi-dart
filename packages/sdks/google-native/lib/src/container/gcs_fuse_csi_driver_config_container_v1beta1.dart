@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the Cloud Storage Fuse CSI driver.
-class GcsFuseCsiDriverConfigContainerV1beta1 {
+class const GcsFuseCsiDriverConfigContainerV1beta1({
   /// Whether the Cloud Storage Fuse CSI driver is enabled for this cluster.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [GcsFuseCsiDriverConfigContainerV1beta1].
-  /// [enabled] Whether the Cloud Storage Fuse CSI driver is enabled for this cluster.
-  const GcsFuseCsiDriverConfigContainerV1beta1({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory GcsFuseCsiDriverConfigContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return GcsFuseCsiDriverConfigContainerV1beta1(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

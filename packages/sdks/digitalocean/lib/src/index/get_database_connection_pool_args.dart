@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseConnectionPool.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_database_connection_pool_get_database_connection_pool_args_doc}
-class GetDatabaseConnectionPoolArgs {
+class const GetDatabaseConnectionPoolArgs({
   /// The ID of the original source database cluster.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// The name for the database connection pool.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDatabaseConnectionPoolArgs].
-  /// [clusterId] The ID of the original source database cluster.
-  /// [name] The name for the database connection pool.
-  const GetDatabaseConnectionPoolArgs({
-    required this.clusterId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterId': clusterId,
-      'name': name,
-    };
+    return <String, dynamic>{'clusterId': clusterId, 'name': name};
   }
 
-  factory GetDatabaseConnectionPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseConnectionPoolArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

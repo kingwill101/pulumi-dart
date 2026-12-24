@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Ueba.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_ueba_args_doc}
-class UebaArgs {
+class const UebaArgs({
   /// The relevant data sources that enriched by ueba
-  final pulumi.Input<List<dynamic>?>? dataSources;
+  final pulumi.Input<List<dynamic>?>? dataSources,
+
   /// The kind of the setting
   /// Expected value is 'Ueba'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba
-  final pulumi.Input<String?>? settingsName;
+  final pulumi.Input<String?>? settingsName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [UebaArgs].
-  /// [dataSources] The relevant data sources that enriched by ueba
-  /// [kind] The kind of the setting
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [settingsName] The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba
-  /// [workspaceName] The name of the workspace.
-  const UebaArgs({
-    this.dataSources,
-    required this.kind,
-    required this.resourceGroupName,
-    this.settingsName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSources': ?dataSources,
@@ -43,13 +33,25 @@ class UebaArgs {
     };
   }
 
-  factory UebaArgs.fromMap(Map<String, dynamic> map) {
-    return UebaArgs(
-      dataSources: (() { final guardedValue = map['dataSources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      settingsName: (() { final guardedValue = map['settingsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSources: pulumi.decodeOptionalInput(
+        map['dataSources'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      settingsName: pulumi.decodeOptionalInput(
+        map['settingsName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

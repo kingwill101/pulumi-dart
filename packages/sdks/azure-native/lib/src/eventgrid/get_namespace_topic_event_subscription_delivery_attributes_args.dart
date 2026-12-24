@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamespaceTopicEventSubscriptionDeliveryAttributes.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_namespace_topic_event_subscription_delivery_attributes_args_doc}
-class GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs {
+class const GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs({
   /// Name of the event subscription.
-  final pulumi.Input<String> eventSubscriptionName;
+  required final pulumi.Input<String> eventSubscriptionName,
+
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the namespace topic.
-  final pulumi.Input<String> topicName;
-
-  /// Creates a new [GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs].
-  /// [eventSubscriptionName] Name of the event subscription.
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  /// [topicName] Name of the namespace topic.
-  const GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs({
-    required this.eventSubscriptionName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.topicName,
-  });
-
+  required final pulumi.Input<String> topicName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventSubscriptionName': eventSubscriptionName,
@@ -37,12 +28,21 @@ class GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs {
     };
   }
 
-  factory GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs(
-      eventSubscriptionName: pulumi.Input.fromValue(map['eventSubscriptionName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicName: pulumi.Input.fromValue(map['topicName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventSubscriptionName: pulumi.decodeInput(
+        map['eventSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicName: pulumi.decodeInput(map['topicName'], pulumi.decodeString),
     );
   }
 }

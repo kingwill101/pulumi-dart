@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_communication_service_args.dart';
 import 'get_communication_service_result.dart';
 import 'get_domain_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetCommunicationServiceResult> getCommunicationServiceOutput(
   GetCommunicationServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getCommunicationService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommunicationServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getCommunicationService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommunicationServiceResult.fromMap);
 }
 
 /// Get the Domains resource and its properties.
@@ -71,11 +74,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Get the EmailService and its properties.
@@ -102,11 +107,13 @@ pulumi.Output<GetEmailServiceResult> getEmailServiceOutput(
   GetEmailServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getEmailService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getEmailService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailServiceResult.fromMap);
 }
 
 /// Get a valid sender username for a domains resource.
@@ -133,11 +140,13 @@ pulumi.Output<GetSenderUsernameResult> getSenderUsernameOutput(
   GetSenderUsernameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getSenderUsername',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSenderUsernameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getSenderUsername',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSenderUsernameResult.fromMap);
 }
 
 /// Get a SmtpUsernameResource.
@@ -164,11 +173,13 @@ pulumi.Output<GetSmtpUsernameResult> getSmtpUsernameOutput(
   GetSmtpUsernameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getSmtpUsername',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSmtpUsernameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getSmtpUsername',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSmtpUsernameResult.fromMap);
 }
 
 /// Get a SuppressionList resource.
@@ -195,11 +206,13 @@ pulumi.Output<GetSuppressionListResult> getSuppressionListOutput(
   GetSuppressionListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getSuppressionList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSuppressionListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getSuppressionList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSuppressionListResult.fromMap);
 }
 
 /// Get a SuppressionListAddress.
@@ -226,11 +239,13 @@ pulumi.Output<GetSuppressionListAddressResult> getSuppressionListAddressOutput(
   GetSuppressionListAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:getSuppressionListAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSuppressionListAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:getSuppressionListAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSuppressionListAddressResult.fromMap);
 }
 
 /// Get the access keys of the CommunicationService resource.
@@ -253,13 +268,16 @@ Future<ListCommunicationServiceKeysResult> listCommunicationServiceKeys(
   return ListCommunicationServiceKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListCommunicationServiceKeysResult> listCommunicationServiceKeysOutput(
+pulumi.Output<ListCommunicationServiceKeysResult>
+listCommunicationServiceKeysOutput(
   ListCommunicationServiceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:communication:listCommunicationServiceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCommunicationServiceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:communication:listCommunicationServiceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCommunicationServiceKeysResult.fromMap);
 }

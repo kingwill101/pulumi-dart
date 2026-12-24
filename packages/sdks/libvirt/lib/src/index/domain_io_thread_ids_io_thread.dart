@@ -1,45 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_io_thread_ids_io_thread_poll.dart';
 
-class DomainIoThreadIDsIoThread {
+class const DomainIoThreadIDsIoThread({
   /// Sets the identifier for a specific I/O thread in the domain.
-  final pulumi.Input<double> id;
+  required final pulumi.Input<double> id,
+
   /// Configures whether polling is enabled for a specific I/O thread.
-  final pulumi.Input<DomainIoThreadIDsIoThreadPoll?>? poll;
+  final pulumi.Input<DomainIoThreadIDsIoThreadPoll?>? poll,
+
   /// Configures the maximum number of I/O threads for the domain.
-  final pulumi.Input<double?>? poolMax;
+  final pulumi.Input<double?>? poolMax,
+
   /// Configures the minimum number of I/O threads for the domain.
-  final pulumi.Input<double?>? poolMin;
-
-  /// Creates a new [DomainIoThreadIDsIoThread].
-  /// [id] Sets the identifier for a specific I/O thread in the domain.
-  /// [poll] Configures whether polling is enabled for a specific I/O thread.
-  /// [poolMax] Configures the maximum number of I/O threads for the domain.
-  /// [poolMin] Configures the minimum number of I/O threads for the domain.
-  const DomainIoThreadIDsIoThread({
-    required this.id,
-    this.poll,
-    this.poolMax,
-    this.poolMin,
-  });
-
+  final pulumi.Input<double?>? poolMin,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
-      'poll': ?pulumi.Input.mapOptionalInputValue<DomainIoThreadIDsIoThreadPoll, Map<String, dynamic>>(poll, (value) => value.toMap()),
+      'poll':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainIoThreadIDsIoThreadPoll,
+            Map<String, dynamic>
+          >(poll, (value) => value.toMap()),
       'poolMax': ?poolMax,
       'poolMin': ?poolMin,
     };
   }
 
-  factory DomainIoThreadIDsIoThread.fromMap(Map<String, dynamic> map) {
-    return DomainIoThreadIDsIoThread(
-      id: pulumi.Input.fromValue((map['id'] as num).toDouble()),
-      poll: (() { final guardedValue = map['poll']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainIoThreadIDsIoThreadPoll.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      poolMax: (() { final guardedValue = map['poolMax']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      poolMin: (() { final guardedValue = map['poolMin']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeNumber),
+      poll: pulumi.decodeOptionalObjectInput(
+        map['poll'],
+        DomainIoThreadIDsIoThreadPoll.fromMap,
+      ),
+      poolMax: pulumi.decodeOptionalInput(map['poolMax'], pulumi.decodeNumber),
+      poolMin: pulumi.decodeOptionalInput(map['poolMin'], pulumi.decodeNumber),
     );
   }
 }

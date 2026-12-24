@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAcl.
 /// {@endtemplate}
 /// {@macro pulumi_waf_get_web_acl_get_web_acl_args_doc}
-class GetWebAclArgs {
+class const GetWebAclArgs({
   /// Name of the WAF Web ACL.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetWebAclArgs].
-  /// [name] Name of the WAF Web ACL.
-  const GetWebAclArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetWebAclArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAclArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

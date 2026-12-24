@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AccessRights implements pulumi.PulumiEnum<String> {
+enum AccessRights(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   manage("Manage"),
   send("Send"),
   listen("Listen");
 
-  const AccessRights(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AccessRights fromValue(String value) {
-    for (final item in AccessRights.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AccessRights value: $value');
-  }
+  static AccessRights fromValue(String value) => switch (value) {
+    "Manage" => .manage,
+    "Send" => .send,
+    "Listen" => .listen,
+    _ => throw ArgumentError('Unknown AccessRights value: $value'),
+  };
 }

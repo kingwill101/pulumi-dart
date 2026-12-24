@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterUpgradePolicy {
+class const BareMetalClusterUpgradePolicy({
   /// Specifies which upgrade policy to use.
   /// Possible values are: `SERIAL`, `CONCURRENT`.
-  final pulumi.Input<String?>? policy;
-
-  /// Creates a new [BareMetalClusterUpgradePolicy].
-  /// [policy] Specifies which upgrade policy to use.
-  const BareMetalClusterUpgradePolicy({
-    this.policy,
-  });
-
+  final pulumi.Input<String?>? policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': ?policy,
-    };
+    return <String, dynamic>{'policy': ?policy};
   }
 
-  factory BareMetalClusterUpgradePolicy.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterUpgradePolicy(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
     );
   }
 }

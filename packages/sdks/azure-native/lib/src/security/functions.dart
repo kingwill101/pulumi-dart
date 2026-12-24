@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_advanced_threat_protection_args.dart';
 import 'get_advanced_threat_protection_result.dart';
 import 'get_alerts_suppression_rule_args.dart';
@@ -96,11 +97,13 @@ pulumi.Output<GetAPICollectionResult> getAPICollectionOutput(
   GetAPICollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAPICollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAPICollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAPICollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAPICollectionResult.fromMap);
 }
 
 /// Gets an Azure API Management API if it has been onboarded to Microsoft Defender for APIs. If an Azure API Management API is onboarded to Microsoft Defender for APIs, the system will monitor the operations within the Azure API Management API for intrusive behaviors and provide alerts for attacks that have been detected.
@@ -108,7 +111,8 @@ pulumi.Output<GetAPICollectionResult> getAPICollectionOutput(
 /// Uses Azure REST API version 2023-11-15.
 /// [args] Arguments passed to this invoke. {@macro pulumi_security_get_apicollection_by_azure_api_management_service_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAPICollectionByAzureApiManagementServiceResult> getAPICollectionByAzureApiManagementService(
+Future<GetAPICollectionByAzureApiManagementServiceResult>
+getAPICollectionByAzureApiManagementService(
   GetAPICollectionByAzureApiManagementServiceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -121,15 +125,18 @@ Future<GetAPICollectionByAzureApiManagementServiceResult> getAPICollectionByAzur
   return GetAPICollectionByAzureApiManagementServiceResult.fromMap(result);
 }
 
-pulumi.Output<GetAPICollectionByAzureApiManagementServiceResult> getAPICollectionByAzureApiManagementServiceOutput(
+pulumi.Output<GetAPICollectionByAzureApiManagementServiceResult>
+getAPICollectionByAzureApiManagementServiceOutput(
   GetAPICollectionByAzureApiManagementServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAPICollectionByAzureApiManagementService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAPICollectionByAzureApiManagementServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAPICollectionByAzureApiManagementService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAPICollectionByAzureApiManagementServiceResult.fromMap);
 }
 
 /// Gets the Advanced Threat Protection settings for the specified resource.
@@ -152,15 +159,18 @@ Future<GetAdvancedThreatProtectionResult> getAdvancedThreatProtection(
   return GetAdvancedThreatProtectionResult.fromMap(result);
 }
 
-pulumi.Output<GetAdvancedThreatProtectionResult> getAdvancedThreatProtectionOutput(
+pulumi.Output<GetAdvancedThreatProtectionResult>
+getAdvancedThreatProtectionOutput(
   GetAdvancedThreatProtectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAdvancedThreatProtection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdvancedThreatProtectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAdvancedThreatProtection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdvancedThreatProtectionResult.fromMap);
 }
 
 /// Get dismiss rule, with name: {alertsSuppressionRuleName}, for the given subscription
@@ -185,11 +195,13 @@ pulumi.Output<GetAlertsSuppressionRuleResult> getAlertsSuppressionRuleOutput(
   GetAlertsSuppressionRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAlertsSuppressionRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertsSuppressionRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAlertsSuppressionRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertsSuppressionRuleResult.fromMap);
 }
 
 /// Get a specific application for the requested scope by applicationId
@@ -214,11 +226,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Get a security assessment on your scanned resource
@@ -245,11 +259,13 @@ pulumi.Output<GetAssessmentResult> getAssessmentOutput(
   GetAssessmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAssessment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAssessment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentResult.fromMap);
 }
 
 /// Get metadata information on an assessment type in a specific subscription
@@ -259,7 +275,8 @@ pulumi.Output<GetAssessmentResult> getAssessmentOutput(
 /// Other available API versions: 2020-01-01, 2025-05-04. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native security [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_security_get_assessment_metadata_in_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAssessmentMetadataInSubscriptionResult> getAssessmentMetadataInSubscription(
+Future<GetAssessmentMetadataInSubscriptionResult>
+getAssessmentMetadataInSubscription(
   GetAssessmentMetadataInSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -272,15 +289,18 @@ Future<GetAssessmentMetadataInSubscriptionResult> getAssessmentMetadataInSubscri
   return GetAssessmentMetadataInSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetAssessmentMetadataInSubscriptionResult> getAssessmentMetadataInSubscriptionOutput(
+pulumi.Output<GetAssessmentMetadataInSubscriptionResult>
+getAssessmentMetadataInSubscriptionOutput(
   GetAssessmentMetadataInSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAssessmentMetadataInSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentMetadataInSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAssessmentMetadataInSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentMetadataInSubscriptionResult.fromMap);
 }
 
 /// Get metadata information on an assessment type in a specific subscription
@@ -288,7 +308,8 @@ pulumi.Output<GetAssessmentMetadataInSubscriptionResult> getAssessmentMetadataIn
 /// Uses Azure REST API version 2019-01-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_security_get_assessments_metadata_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAssessmentsMetadataSubscriptionResult> getAssessmentsMetadataSubscription(
+Future<GetAssessmentsMetadataSubscriptionResult>
+getAssessmentsMetadataSubscription(
   GetAssessmentsMetadataSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -301,15 +322,18 @@ Future<GetAssessmentsMetadataSubscriptionResult> getAssessmentsMetadataSubscript
   return GetAssessmentsMetadataSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetAssessmentsMetadataSubscriptionResult> getAssessmentsMetadataSubscriptionOutput(
+pulumi.Output<GetAssessmentsMetadataSubscriptionResult>
+getAssessmentsMetadataSubscriptionOutput(
   GetAssessmentsMetadataSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAssessmentsMetadataSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentsMetadataSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAssessmentsMetadataSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentsMetadataSubscriptionResult.fromMap);
 }
 
 /// Get a specific standard assignment for the requested scope by resourceId
@@ -334,11 +358,13 @@ pulumi.Output<GetAssignmentResult> getAssignmentOutput(
   GetAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssignmentResult.fromMap);
 }
 
 /// Retrieves information about the model of a security automation.
@@ -365,11 +391,13 @@ pulumi.Output<GetAutomationResult> getAutomationOutput(
   GetAutomationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAutomation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutomationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAutomation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutomationResult.fromMap);
 }
 
 /// Get a server vulnerability assessments setting of the requested kind, that is set on the subscription
@@ -394,11 +422,13 @@ pulumi.Output<GetAzureServersSettingResult> getAzureServersSettingOutput(
   GetAzureServersSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getAzureServersSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureServersSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getAzureServersSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureServersSettingResult.fromMap);
 }
 
 /// Get a specific custom recommendation for the requested scope by customRecommendationName
@@ -423,11 +453,13 @@ pulumi.Output<GetCustomRecommendationResult> getCustomRecommendationOutput(
   GetCustomRecommendationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getCustomRecommendation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomRecommendationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getCustomRecommendation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomRecommendationResult.fromMap);
 }
 
 /// Gets a data scanner resource for the specified scope.
@@ -452,11 +484,13 @@ pulumi.Output<GetDataScannerResult> getDataScannerOutput(
   GetDataScannerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getDataScanner',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataScannerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getDataScanner',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataScannerResult.fromMap);
 }
 
 /// Gets the Defender for Storage settings for the specified storage account.
@@ -483,11 +517,13 @@ pulumi.Output<GetDefenderForStorageResult> getDefenderForStorageOutput(
   GetDefenderForStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getDefenderForStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefenderForStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getDefenderForStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefenderForStorageResult.fromMap);
 }
 
 /// DevOps Configuration resource.
@@ -514,11 +550,13 @@ pulumi.Output<GetDevOpsConfigurationResult> getDevOpsConfigurationOutput(
   GetDevOpsConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getDevOpsConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevOpsConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getDevOpsConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevOpsConfigurationResult.fromMap);
 }
 
 /// Use this method to get the device security group for the specified IoT Hub resource.
@@ -545,11 +583,13 @@ pulumi.Output<GetDeviceSecurityGroupResult> getDeviceSecurityGroupOutput(
   GetDeviceSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getDeviceSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getDeviceSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceSecurityGroupResult.fromMap);
 }
 
 /// Get a specific governanceAssignment for the requested scope by AssignmentKey
@@ -574,11 +614,13 @@ pulumi.Output<GetGovernanceAssignmentResult> getGovernanceAssignmentOutput(
   GetGovernanceAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getGovernanceAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGovernanceAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getGovernanceAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGovernanceAssignmentResult.fromMap);
 }
 
 /// Get a specific governance rule for the requested scope by ruleId
@@ -603,11 +645,13 @@ pulumi.Output<GetGovernanceRuleResult> getGovernanceRuleOutput(
   GetGovernanceRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getGovernanceRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGovernanceRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getGovernanceRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGovernanceRuleResult.fromMap);
 }
 
 /// User this method to get details of a specific IoT Security solution based on solution name
@@ -634,11 +678,13 @@ pulumi.Output<GetIotSecuritySolutionResult> getIotSecuritySolutionOutput(
   GetIotSecuritySolutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getIotSecuritySolution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIotSecuritySolutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getIotSecuritySolution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIotSecuritySolutionResult.fromMap);
 }
 
 /// Policies for protecting resources using Just-in-Time access control for the subscription, location
@@ -663,11 +709,13 @@ pulumi.Output<GetJitNetworkAccessPolicyResult> getJitNetworkAccessPolicyOutput(
   GetJitNetworkAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getJitNetworkAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJitNetworkAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getJitNetworkAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJitNetworkAccessPolicyResult.fromMap);
 }
 
 /// Get the Defender plans pricing configurations of the selected scope (valid scopes are resource id or a subscription id). At the resource level, supported resource types are 'VirtualMachines, VMSS and ARC Machines'.
@@ -694,11 +742,13 @@ pulumi.Output<GetPricingResult> getPricingOutput(
   GetPricingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getPricing',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPricingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getPricing',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPricingResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the private link. Returns the connection details, status, and configuration for a specific private endpoint.
@@ -721,15 +771,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get a private link resource. Returns the configuration and status of private endpoint connectivity for Microsoft Defender for Cloud services in the specified region.
@@ -756,11 +809,13 @@ pulumi.Output<GetPrivateLinkResult> getPrivateLinkOutput(
   GetPrivateLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getPrivateLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getPrivateLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkResult.fromMap);
 }
 
 /// Retrieves details of a specific security connector
@@ -787,11 +842,13 @@ pulumi.Output<GetSecurityConnectorResult> getSecurityConnectorOutput(
   GetSecurityConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSecurityConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSecurityConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityConnectorResult.fromMap);
 }
 
 /// Get a specific application for the requested scope by applicationId
@@ -812,15 +869,18 @@ Future<GetSecurityConnectorApplicationResult> getSecurityConnectorApplication(
   return GetSecurityConnectorApplicationResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityConnectorApplicationResult> getSecurityConnectorApplicationOutput(
+pulumi.Output<GetSecurityConnectorApplicationResult>
+getSecurityConnectorApplicationOutput(
   GetSecurityConnectorApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSecurityConnectorApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityConnectorApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSecurityConnectorApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityConnectorApplicationResult.fromMap);
 }
 
 /// Get Default Security contact configurations for the subscription
@@ -847,11 +907,13 @@ pulumi.Output<GetSecurityContactResult> getSecurityContactOutput(
   GetSecurityContactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSecurityContact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityContactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSecurityContact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityContactResult.fromMap);
 }
 
 /// Get a specific security operator for the requested scope.
@@ -876,11 +938,13 @@ pulumi.Output<GetSecurityOperatorResult> getSecurityOperatorOutput(
   GetSecurityOperatorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSecurityOperator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityOperatorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSecurityOperator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityOperatorResult.fromMap);
 }
 
 /// Get a specific security standard for the requested scope by standardId
@@ -905,11 +969,13 @@ pulumi.Output<GetSecurityStandardResult> getSecurityStandardOutput(
   GetSecurityStandardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSecurityStandard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityStandardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSecurityStandard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityStandardResult.fromMap);
 }
 
 /// Gets a server vulnerability assessment onboarding statuses on a given resource.
@@ -930,15 +996,18 @@ Future<GetServerVulnerabilityAssessmentResult> getServerVulnerabilityAssessment(
   return GetServerVulnerabilityAssessmentResult.fromMap(result);
 }
 
-pulumi.Output<GetServerVulnerabilityAssessmentResult> getServerVulnerabilityAssessmentOutput(
+pulumi.Output<GetServerVulnerabilityAssessmentResult>
+getServerVulnerabilityAssessmentOutput(
   GetServerVulnerabilityAssessmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getServerVulnerabilityAssessment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerVulnerabilityAssessmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getServerVulnerabilityAssessment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerVulnerabilityAssessmentResult.fromMap);
 }
 
 /// Rule results.
@@ -948,7 +1017,8 @@ pulumi.Output<GetServerVulnerabilityAssessmentResult> getServerVulnerabilityAsse
 /// Other available API versions: 2020-07-01-preview, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native security [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_security_get_sql_vulnerability_assessment_baseline_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSqlVulnerabilityAssessmentBaselineRuleResult> getSqlVulnerabilityAssessmentBaselineRule(
+Future<GetSqlVulnerabilityAssessmentBaselineRuleResult>
+getSqlVulnerabilityAssessmentBaselineRule(
   GetSqlVulnerabilityAssessmentBaselineRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -961,15 +1031,18 @@ Future<GetSqlVulnerabilityAssessmentBaselineRuleResult> getSqlVulnerabilityAsses
   return GetSqlVulnerabilityAssessmentBaselineRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlVulnerabilityAssessmentBaselineRuleResult> getSqlVulnerabilityAssessmentBaselineRuleOutput(
+pulumi.Output<GetSqlVulnerabilityAssessmentBaselineRuleResult>
+getSqlVulnerabilityAssessmentBaselineRuleOutput(
   GetSqlVulnerabilityAssessmentBaselineRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getSqlVulnerabilityAssessmentBaselineRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlVulnerabilityAssessmentBaselineRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getSqlVulnerabilityAssessmentBaselineRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlVulnerabilityAssessmentBaselineRuleResult.fromMap);
 }
 
 /// Get a specific security standard for the requested scope
@@ -994,11 +1067,13 @@ pulumi.Output<GetStandardResult> getStandardOutput(
   GetStandardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getStandard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getStandard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandardResult.fromMap);
 }
 
 /// This operation retrieves a single standard assignment, given its name and the scope it was created at.
@@ -1023,11 +1098,13 @@ pulumi.Output<GetStandardAssignmentResult> getStandardAssignmentOutput(
   GetStandardAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getStandardAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandardAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getStandardAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandardAssignmentResult.fromMap);
 }
 
 /// Settings about where we should store your security data and logs. If the result is empty, it means that no custom-workspace configuration was set
@@ -1052,11 +1129,13 @@ pulumi.Output<GetWorkspaceSettingResult> getWorkspaceSettingOutput(
   GetWorkspaceSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:getWorkspaceSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:getWorkspaceSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceSettingResult.fromMap);
 }
 
 /// List of RP resources which supports pagination.
@@ -1079,15 +1158,18 @@ Future<ListAzureDevOpsOrgAvailableResult> listAzureDevOpsOrgAvailable(
   return ListAzureDevOpsOrgAvailableResult.fromMap(result);
 }
 
-pulumi.Output<ListAzureDevOpsOrgAvailableResult> listAzureDevOpsOrgAvailableOutput(
+pulumi.Output<ListAzureDevOpsOrgAvailableResult>
+listAzureDevOpsOrgAvailableOutput(
   ListAzureDevOpsOrgAvailableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:listAzureDevOpsOrgAvailable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAzureDevOpsOrgAvailableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:listAzureDevOpsOrgAvailable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAzureDevOpsOrgAvailableResult.fromMap);
 }
 
 /// List of RP resources which supports pagination.
@@ -1114,11 +1196,13 @@ pulumi.Output<ListGitHubOwnerAvailableResult> listGitHubOwnerAvailableOutput(
   ListGitHubOwnerAvailableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:listGitHubOwnerAvailable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGitHubOwnerAvailableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:listGitHubOwnerAvailable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGitHubOwnerAvailableResult.fromMap);
 }
 
 /// List of RP resources which supports pagination.
@@ -1145,11 +1229,13 @@ pulumi.Output<ListGitLabGroupAvailableResult> listGitLabGroupAvailableOutput(
   ListGitLabGroupAvailableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:listGitLabGroupAvailable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGitLabGroupAvailableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:listGitLabGroupAvailable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGitLabGroupAvailableResult.fromMap);
 }
 
 /// List of RP resources which supports pagination.
@@ -1176,9 +1262,11 @@ pulumi.Output<ListGitLabSubgroupResult> listGitLabSubgroupOutput(
   ListGitLabSubgroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:security:listGitLabSubgroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGitLabSubgroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:security:listGitLabSubgroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGitLabSubgroupResult.fromMap);
 }

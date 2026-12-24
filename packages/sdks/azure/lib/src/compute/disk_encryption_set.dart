@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'disk_encryption_set_args.dart';
 import 'disk_encryption_set_identity.dart';
 import 'disk_encryption_set_state.dart';
@@ -1414,12 +1415,16 @@ class DiskEncryptionSet extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** It may take between 10 to 20 minutes for the service to update the Key Vault Key URL once the keys have been rotated.
   late final pulumi.Output<bool?> autoKeyRotationEnabled;
+
   /// The type of key used to encrypt the data of the disk. Possible values are `EncryptionAtRestWithCustomerKey`, `EncryptionAtRestWithPlatformAndCustomerKeys` and `ConfidentialVmEncryptedWithCustomerKey`. Defaults to `EncryptionAtRestWithCustomerKey`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> encryptionType;
+
   /// Multi-tenant application client id to access key vault in a different tenant.
   late final pulumi.Output<String?> federatedClientId;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<DiskEncryptionSetIdentity> identity;
+
   /// Specifies the URL to a Key Vault Key (either from a Key Vault Key, or the Key URL for the Key Vault Secret). Exactly one of `managedHsmKeyId`, `keyVaultKeyId` must be specified.
   ///
   /// &gt; **Note:** Access to the KeyVault must be granted for this Disk Encryption Set, if you want to further use this Disk Encryption Set in a Managed Disk or Virtual Machine, or Virtual Machine Scale Set. For instructions, please refer to the doc of [Server side encryption of Azure managed disks](https://docs.microsoft.com/azure/virtual-machines/linux/disk-encryption).
@@ -1427,16 +1432,22 @@ class DiskEncryptionSet extends pulumi.CustomResource {
   /// &gt; **Note:** A KeyVault or Managed HSM using enableRbacAuthorization requires to use `azure.authorization.Assignment` to assign the role `Key Vault Crypto Service Encryption User` to this Disk Encryption Set.
   /// In this case, `azure.keyvault.AccessPolicy` is not needed.
   late final pulumi.Output<String> keyVaultKeyId;
+
   /// The URL for the Key Vault Key or Key Vault Secret that is currently being used by the service.
   late final pulumi.Output<String> keyVaultKeyUrl;
+
   /// Specifies the Azure Region where the Disk Encryption Set exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Key ID of a key in a managed HSM. Exactly one of `managedHsmKeyId`, `keyVaultKeyId` must be specified.
   late final pulumi.Output<String> managedHsmKeyId;
+
   /// The name of the Disk Encryption Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group where the Disk Encryption Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Disk Encryption Set.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -1449,22 +1460,32 @@ class DiskEncryptionSet extends pulumi.CustomResource {
     DiskEncryptionSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/diskEncryptionSet:DiskEncryptionSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:compute/diskEncryptionSet:DiskEncryptionSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     autoKeyRotationEnabled = registerOutput<bool?>('autoKeyRotationEnabled');
     encryptionType = registerOutput<String?>('encryptionType');
     federatedClientId = registerOutput<String?>('federatedClientId');
-    identity = registerOutput<DiskEncryptionSetIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskEncryptionSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DiskEncryptionSetIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskEncryptionSetIdentity.fromMap),
+    );
     keyVaultKeyId = registerOutput<String>('keyVaultKeyId');
     keyVaultKeyUrl = registerOutput<String>('keyVaultKeyUrl');
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String>('managedHsmKeyId');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DiskEncryptionSet] resource's state with the given [name] and [id].
@@ -1486,22 +1507,32 @@ class DiskEncryptionSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/diskEncryptionSet:DiskEncryptionSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:compute/diskEncryptionSet:DiskEncryptionSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoKeyRotationEnabled = registerOutput<bool?>('autoKeyRotationEnabled');
     encryptionType = registerOutput<String?>('encryptionType');
     federatedClientId = registerOutput<String?>('federatedClientId');
-    identity = registerOutput<DiskEncryptionSetIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskEncryptionSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DiskEncryptionSetIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskEncryptionSetIdentity.fromMap),
+    );
     keyVaultKeyId = registerOutput<String>('keyVaultKeyId');
     keyVaultKeyUrl = registerOutput<String>('keyVaultKeyUrl');
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String>('managedHsmKeyId');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DiskEncryptionSet] resource.
@@ -1516,13 +1547,23 @@ class DiskEncryptionSet extends pulumi.CustomResource {
     autoKeyRotationEnabled = registerOutput<bool?>('autoKeyRotationEnabled');
     encryptionType = registerOutput<String?>('encryptionType');
     federatedClientId = registerOutput<String?>('federatedClientId');
-    identity = registerOutput<DiskEncryptionSetIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskEncryptionSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DiskEncryptionSetIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DiskEncryptionSetIdentity.fromMap),
+    );
     keyVaultKeyId = registerOutput<String>('keyVaultKeyId');
     keyVaultKeyUrl = registerOutput<String>('keyVaultKeyUrl');
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String>('managedHsmKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

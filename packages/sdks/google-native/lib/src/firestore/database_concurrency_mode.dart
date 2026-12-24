@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The concurrency control mode to use for this database.
-enum DatabaseConcurrencyMode implements pulumi.PulumiEnum<String> {
+enum DatabaseConcurrencyMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   concurrencyModeUnspecified("CONCURRENCY_MODE_UNSPECIFIED"),
   optimistic("OPTIMISTIC"),
   pessimistic("PESSIMISTIC"),
   optimisticWithEntityGroups("OPTIMISTIC_WITH_ENTITY_GROUPS");
 
-  const DatabaseConcurrencyMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseConcurrencyMode fromValue(String value) {
-    for (final item in DatabaseConcurrencyMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseConcurrencyMode value: $value');
-  }
+  static DatabaseConcurrencyMode fromValue(String value) => switch (value) {
+    "CONCURRENCY_MODE_UNSPECIFIED" => .concurrencyModeUnspecified,
+    "OPTIMISTIC" => .optimistic,
+    "PESSIMISTIC" => .pessimistic,
+    "OPTIMISTIC_WITH_ENTITY_GROUPS" => .optimisticWithEntityGroups,
+    _ => throw ArgumentError('Unknown DatabaseConcurrencyMode value: $value'),
+  };
 }

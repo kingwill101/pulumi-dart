@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GovernedServiceItem Properties
-class GovernedServiceItemResponse {
+class const GovernedServiceItemResponse({
   /// Initiative enforcement (Enabled or Disabled).
-  final pulumi.Input<String?>? enforcement;
+  final pulumi.Input<String?>? enforcement,
+
   /// Initiatives associated with this service.
-  final pulumi.Input<List<String>> initiatives;
+  required final pulumi.Input<List<String>> initiatives,
+
   /// Governance option for this service (Allow, Deny, ExceptionOnly, or NotApplicable).
-  final pulumi.Input<String?>? option;
+  final pulumi.Input<String?>? option,
+
   /// Enforcement mode for policy. AuditOnly, Enforce, or None.
-  final pulumi.Input<String?>? policyAction;
+  final pulumi.Input<String?>? policyAction,
+
   /// Service ID
-  final pulumi.Input<String> serviceId;
+  required final pulumi.Input<String> serviceId,
+
   /// Service name.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GovernedServiceItemResponse].
-  /// [enforcement] Initiative enforcement (Enabled or Disabled).
-  /// [initiatives] Initiatives associated with this service.
-  /// [option] Governance option for this service (Allow, Deny, ExceptionOnly, or NotApplicable).
-  /// [policyAction] Enforcement mode for policy. AuditOnly, Enforce, or None.
-  /// [serviceId] Service ID
-  /// [serviceName] Service name.
-  const GovernedServiceItemResponse({
-    this.enforcement,
-    required this.initiatives,
-    this.option,
-    this.policyAction,
-    required this.serviceId,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enforcement': ?enforcement,
@@ -44,14 +33,23 @@ class GovernedServiceItemResponse {
     };
   }
 
-  factory GovernedServiceItemResponse.fromMap(Map<String, dynamic> map) {
-    return GovernedServiceItemResponse(
-      enforcement: (() { final guardedValue = map['enforcement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      initiatives: pulumi.Input.fromValue((map['initiatives'] as List).cast<String>()),
-      option: (() { final guardedValue = map['option']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyAction: (() { final guardedValue = map['policyAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: pulumi.Input.fromValue(map['serviceId'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforcement: pulumi.decodeOptionalInput(
+        map['enforcement'],
+        pulumi.decodeString,
+      ),
+      initiatives: pulumi.decodeInput(
+        map['initiatives'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      option: pulumi.decodeOptionalInput(map['option'], pulumi.decodeString),
+      policyAction: pulumi.decodeOptionalInput(
+        map['policyAction'],
+        pulumi.decodeString,
+      ),
+      serviceId: pulumi.decodeInput(map['serviceId'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

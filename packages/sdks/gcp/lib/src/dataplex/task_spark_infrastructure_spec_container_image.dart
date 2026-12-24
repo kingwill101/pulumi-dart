@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskSparkInfrastructureSpecContainerImage {
+class const TaskSparkInfrastructureSpecContainerImage({
   /// Container image to use.
-  final pulumi.Input<String?>? image;
+  final pulumi.Input<String?>? image,
+
   /// A list of Java JARS to add to the classpath. Valid input includes Cloud Storage URIs to Jar binaries. For example, gs://bucket-name/my/path/to/file.jar
-  final pulumi.Input<List<String>?>? javaJars;
+  final pulumi.Input<List<String>?>? javaJars,
+
   /// Override to common configuration of open source components installed on the Dataproc cluster. The properties to set on daemon config files. Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. For more information, see Cluster properties.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// A list of python packages to be installed. Valid formats include Cloud Storage URI to a PIP installable library. For example, gs://bucket-name/my/path/to/lib.tar.gz
-  final pulumi.Input<List<String>?>? pythonPackages;
-
-  /// Creates a new [TaskSparkInfrastructureSpecContainerImage].
-  /// [image] Container image to use.
-  /// [javaJars] A list of Java JARS to add to the classpath. Valid input includes Cloud Storage URIs to Jar binaries. For example, gs://bucket-name/my/path/to/file.jar
-  /// [properties] Override to common configuration of open source components installed on the Dataproc cluster. The properties to set on daemon config files. Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. For more information, see Cluster properties.
-  /// [pythonPackages] A list of python packages to be installed. Valid formats include Cloud Storage URI to a PIP installable library. For example, gs://bucket-name/my/path/to/lib.tar.gz
-  const TaskSparkInfrastructureSpecContainerImage({
-    this.image,
-    this.javaJars,
-    this.properties,
-    this.pythonPackages,
-  });
-
+  final pulumi.Input<List<String>?>? pythonPackages,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'image': ?image,
@@ -33,12 +24,21 @@ class TaskSparkInfrastructureSpecContainerImage {
     };
   }
 
-  factory TaskSparkInfrastructureSpecContainerImage.fromMap(Map<String, dynamic> map) {
-    return TaskSparkInfrastructureSpecContainerImage(
-      image: (() { final guardedValue = map['image']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      javaJars: (() { final guardedValue = map['javaJars']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      pythonPackages: (() { final guardedValue = map['pythonPackages']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      image: pulumi.decodeOptionalInput(map['image'], pulumi.decodeString),
+      javaJars: pulumi.decodeOptionalInput(
+        map['javaJars'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      pythonPackages: pulumi.decodeOptionalInput(
+        map['pythonPackages'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentAtTenantScope.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_at_tenant_scope_args_doc}
-class GetDeploymentAtTenantScopeArgs {
+class const GetDeploymentAtTenantScopeArgs({
   /// The name of the deployment.
-  final pulumi.Input<String> deploymentName;
-
-  /// Creates a new [GetDeploymentAtTenantScopeArgs].
-  /// [deploymentName] The name of the deployment.
-  const GetDeploymentAtTenantScopeArgs({
-    required this.deploymentName,
-  });
-
+  required final pulumi.Input<String> deploymentName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentName': deploymentName,
-    };
+    return <String, dynamic>{'deploymentName': deploymentName};
   }
 
-  factory GetDeploymentAtTenantScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentAtTenantScopeArgs(
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

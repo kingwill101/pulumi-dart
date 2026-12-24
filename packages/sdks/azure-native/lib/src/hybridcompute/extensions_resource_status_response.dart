@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Instance view status.
-class ExtensionsResourceStatusResponse {
+class const ExtensionsResourceStatusResponse({
   /// The status code.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// The short localizable label for the status.
-  final pulumi.Input<String?>? displayStatus;
+  final pulumi.Input<String?>? displayStatus,
+
   /// The level code.
-  final pulumi.Input<String?>? level;
+  final pulumi.Input<String?>? level,
+
   /// The detailed status message, including for alerts and error messages.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// The time of the status.
-  final pulumi.Input<String?>? time;
-
-  /// Creates a new [ExtensionsResourceStatusResponse].
-  /// [code] The status code.
-  /// [displayStatus] The short localizable label for the status.
-  /// [level] The level code.
-  /// [message] The detailed status message, including for alerts and error messages.
-  /// [time] The time of the status.
-  const ExtensionsResourceStatusResponse({
-    this.code,
-    this.displayStatus,
-    this.level,
-    this.message,
-    this.time,
-  });
-
+  final pulumi.Input<String?>? time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -39,13 +29,16 @@ class ExtensionsResourceStatusResponse {
     };
   }
 
-  factory ExtensionsResourceStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ExtensionsResourceStatusResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayStatus: (() { final guardedValue = map['displayStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      time: (() { final guardedValue = map['time']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      displayStatus: pulumi.decodeOptionalInput(
+        map['displayStatus'],
+        pulumi.decodeString,
+      ),
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      time: pulumi.decodeOptionalInput(map['time'], pulumi.decodeString),
     );
   }
 }

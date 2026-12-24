@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hosted_zone_id_args.dart';
 import 'get_hosted_zone_id_result.dart';
 import 'get_lbs_args.dart';
@@ -216,11 +217,13 @@ pulumi.Output<GetHostedZoneIdResult> getHostedZoneIdOutput(
   GetHostedZoneIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getHostedZoneId:getHostedZoneId',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostedZoneIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getHostedZoneId:getHostedZoneId',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostedZoneIdResult.fromMap);
 }
 
 /// Use this data source to get a list of Load Balancer ARNs matching the specified criteria. Useful for passing to other
@@ -360,11 +363,13 @@ pulumi.Output<GetLbsResult> getLbsOutput(
   GetLbsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getLbs:getLbs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLbsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getLbs:getLbs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLbsResult.fromMap);
 }
 
 /// &gt; **Note:** `aws.alb.Listener` is known as `aws.lb.Listener`. The functionality is identical.
@@ -582,11 +587,13 @@ pulumi.Output<GetListenerResult> getListenerOutput(
   GetListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getListener:getListener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getListener:getListener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListenerResult.fromMap);
 }
 
 /// Provides information about an AWS Elastic Load Balancing Listener Rule.
@@ -869,11 +876,13 @@ pulumi.Output<GetListenerRuleResult> getListenerRuleOutput(
   GetListenerRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getListenerRule:getListenerRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListenerRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getListenerRule:getListenerRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListenerRuleResult.fromMap);
 }
 
 /// &gt; **Note:** `aws.alb.LoadBalancer` is known as `aws.lb.LoadBalancer`. The functionality is identical.
@@ -1053,11 +1062,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getLoadBalancer:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getLoadBalancer:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// &gt; **Note:** `aws.alb.TargetGroup` is known as `aws.lb.TargetGroup`. The functionality is identical.
@@ -1237,11 +1248,13 @@ pulumi.Output<GetTargetGroupResult> getTargetGroupOutput(
   GetTargetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getTargetGroup:getTargetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getTargetGroup:getTargetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetGroupResult.fromMap);
 }
 
 /// Provides information about a Load Balancer Trust Store.
@@ -1419,9 +1432,11 @@ pulumi.Output<GetTrustStoreResult> getTrustStoreOutput(
   GetTrustStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lb/getTrustStore:getTrustStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrustStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lb/getTrustStore:getTrustStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrustStoreResult.fromMap);
 }

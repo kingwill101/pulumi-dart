@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UptimeCheck resources.
-class UptimeCheckState {
+class const UptimeCheckState({
   /// A boolean value indicating whether the check is enabled/disabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// A human-friendly display name for the check.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// An array containing the selected regions to perform healthchecks from: "usEast", "usWest", "euWest", "seAsia"
-  final pulumi.Input<List<String>?>? regions;
+  final pulumi.Input<List<String>?>? regions,
+
   /// The endpoint to perform healthchecks on.
-  final pulumi.Input<String?>? target;
+  final pulumi.Input<String?>? target,
+
   /// The type of health check to perform: 'ping' 'http' 'https'.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [UptimeCheckState].
-  /// [enabled] A boolean value indicating whether the check is enabled/disabled.
-  /// [name] A human-friendly display name for the check.
-  /// [regions] An array containing the selected regions to perform healthchecks from: "usEast", "usWest", "euWest", "seAsia"
-  /// [target] The endpoint to perform healthchecks on.
-  /// [type] The type of health check to perform: 'ping' 'http' 'https'.
-  const UptimeCheckState({
-    this.enabled,
-    this.name,
-    this.regions,
-    this.target,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -39,13 +29,16 @@ class UptimeCheckState {
     };
   }
 
-  factory UptimeCheckState.fromMap(Map<String, dynamic> map) {
-    return UptimeCheckState(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

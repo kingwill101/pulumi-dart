@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_site_args.dart';
 import 'static_site_identity.dart';
 import 'static_site_state.dart';
@@ -180,22 +181,31 @@ import 'static_site_state.dart';
 class StaticSite extends pulumi.CustomResource {
   /// The API key of this Static Web App, which is used for later interacting with this Static Web App from other clients, e.g. GitHub Action.
   late final pulumi.Output<String> apiKey;
+
   /// A key-value pair of App Settings.
   late final pulumi.Output<Map<String, String>?> appSettings;
+
   /// The default host name of the Static Web App.
   late final pulumi.Output<String> defaultHostName;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<StaticSiteIdentity?> identity;
+
   /// The Azure Region where the Static Web App should exist. Changing this forces a new Static Web App to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Static Web App. Changing this forces a new Static Web App to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Static Web App should exist. Changing this forces a new Static Web App to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies the SKU size of the Static Web App. Possible values are `Free` or `Standard`. Defaults to `Free`.
   late final pulumi.Output<String?> skuSize;
+
   /// Specifies the SKU tier of the Static Web App. Possible values are `Free` or `Standard`. Defaults to `Free`.
   late final pulumi.Output<String?> skuTier;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -208,22 +218,38 @@ class StaticSite extends pulumi.CustomResource {
     StaticSiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticSite:StaticSite',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['apiKey'],
-        ) {
+         'azure:appservice/staticSite:StaticSite',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['apiKey'],
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultHostName = registerOutput<String>('defaultHostName');
-    identity = registerOutput<StaticSiteIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticSiteIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<StaticSiteIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticSiteIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuSize = registerOutput<String?>('skuSize');
     skuTier = registerOutput<String?>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [StaticSite] resource's state with the given [name] and [id].
@@ -245,21 +271,37 @@ class StaticSite extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticSite:StaticSite',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/staticSite:StaticSite',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultHostName = registerOutput<String>('defaultHostName');
-    identity = registerOutput<StaticSiteIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticSiteIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<StaticSiteIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticSiteIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuSize = registerOutput<String?>('skuSize');
     skuTier = registerOutput<String?>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [StaticSite] resource.
@@ -269,18 +311,34 @@ class StaticSite extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey'],
+        additionalSecretOutputs: const ['apiKey'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultHostName = registerOutput<String>('defaultHostName');
-    identity = registerOutput<StaticSiteIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticSiteIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<StaticSiteIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticSiteIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuSize = registerOutput<String?>('skuSize');
     skuTier = registerOutput<String?>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

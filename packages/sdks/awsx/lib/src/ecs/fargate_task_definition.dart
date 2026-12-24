@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fargate_task_definition_args.dart';
+
 import 'package:pulumi_aws/cloudwatch.dart' as pulumi_aws_cloudwatch;
 import 'package:pulumi_aws/ecs.dart' as pulumi_aws_ecs;
 import 'package:pulumi_aws/iam.dart' as pulumi_aws_iam;
@@ -10,12 +12,17 @@ import 'package:pulumi_aws/iam.dart' as pulumi_aws_iam;
 class FargateTaskDefinition extends pulumi.ComponentResource {
   /// Auto-created IAM task execution role that the Amazon ECS container agent and the Docker daemon can assume.
   late final pulumi.Output<pulumi_aws_iam.Role?> executionRole;
+
   /// Computed load balancers from target groups specified of container port mappings.
-  late final pulumi.Output<List<pulumi_aws_ecs.ServiceLoadBalancer>?> loadBalancers;
+  late final pulumi.Output<List<pulumi_aws_ecs.ServiceLoadBalancer>?>
+  loadBalancers;
+
   /// Auto-created Log Group resource for use by containers.
   late final pulumi.Output<pulumi_aws_cloudwatch.LogGroup?> logGroup;
+
   /// Underlying ECS Task Definition resource
   late final pulumi.Output<pulumi_aws_ecs.TaskDefinition?> taskDefinition;
+
   /// Auto-created IAM role that allows your Amazon ECS container task to make calls to other AWS services.
   late final pulumi.Output<pulumi_aws_iam.Role?> taskRole;
 
@@ -28,16 +35,27 @@ class FargateTaskDefinition extends pulumi.ComponentResource {
     FargateTaskDefinitionArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecs:FargateTaskDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:ecs:FargateTaskDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     executionRole = registerOutput<pulumi_aws_iam.Role?>('executionRole');
-    loadBalancers = registerOutput<List<pulumi_aws_ecs.ServiceLoadBalancer>?>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<pulumi_aws_ecs.ServiceLoadBalancer>(guardedValue, (value) => pulumi_aws_ecs.ServiceLoadBalancer.fromMap((value as Map).cast<String, dynamic>())); });
+    loadBalancers = registerOutput<List<pulumi_aws_ecs.ServiceLoadBalancer>?>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          pulumi_aws_ecs.ServiceLoadBalancer.fromMap,
+        ),
+      ),
+    );
     logGroup = registerOutput<pulumi_aws_cloudwatch.LogGroup?>('logGroup');
-    taskDefinition = registerOutput<pulumi_aws_ecs.TaskDefinition?>('taskDefinition');
+    taskDefinition = registerOutput<pulumi_aws_ecs.TaskDefinition?>(
+      'taskDefinition',
+    );
     taskRole = registerOutput<pulumi_aws_iam.Role?>('taskRole');
   }
 }

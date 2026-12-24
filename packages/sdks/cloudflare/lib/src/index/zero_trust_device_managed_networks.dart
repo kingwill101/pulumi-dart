@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_managed_networks_args.dart';
 import 'zero_trust_device_managed_networks_config.dart';
 import 'zero_trust_device_managed_networks_state.dart';
@@ -164,12 +165,16 @@ import 'zero_trust_device_managed_networks_state.dart';
 /// ```
 class ZeroTrustDeviceManagedNetworks extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The configuration object containing information for the WARP client to detect the managed network.
   late final pulumi.Output<ZeroTrustDeviceManagedNetworksConfig> config;
+
   /// The name of the device managed network. This name must be unique.
   late final pulumi.Output<String> name;
+
   /// API UUID.
   late final pulumi.Output<String> networkId;
+
   /// The type of device managed network.
   /// Available values: "tls".
   late final pulumi.Output<String> type;
@@ -183,13 +188,19 @@ class ZeroTrustDeviceManagedNetworks extends pulumi.CustomResource {
     ZeroTrustDeviceManagedNetworksArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceManagedNetworks:ZeroTrustDeviceManagedNetworks',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceManagedNetworks:ZeroTrustDeviceManagedNetworks',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceManagedNetworksConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
@@ -214,13 +225,19 @@ class ZeroTrustDeviceManagedNetworks extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceManagedNetworks:ZeroTrustDeviceManagedNetworks',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceManagedNetworks:ZeroTrustDeviceManagedNetworks',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceManagedNetworksConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
@@ -236,8 +253,14 @@ class ZeroTrustDeviceManagedNetworks extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    config = registerOutput<ZeroTrustDeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceManagedNetworksConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
   }

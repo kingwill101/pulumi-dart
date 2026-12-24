@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCwsRegoModuleFilter {
+class const GetZeroTrustCwsRegoModuleFilter({
   /// Sort direction (default: asc)
   /// Available values: "asc", "desc".
-  final pulumi.Input<String> direction;
+  required final pulumi.Input<String> direction,
+
   /// Filter by Rego module name (case-insensitive substring match)
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Field to order results by (default: created*at)
   /// Available values: "name", "created*at", "updatedAt".
-  final pulumi.Input<String> order;
+  required final pulumi.Input<String> order,
+
   /// Filter by package path (case-sensitive literal substring match)
-  final pulumi.Input<String?>? packagePath;
-
-  /// Creates a new [GetZeroTrustCwsRegoModuleFilter].
-  /// [direction] Sort direction (default: asc)
-  /// [name] Filter by Rego module name (case-insensitive substring match)
-  /// [order] Field to order results by (default: created*at)
-  /// [packagePath] Filter by package path (case-sensitive literal substring match)
-  const GetZeroTrustCwsRegoModuleFilter({
-    required this.direction,
-    this.name,
-    required this.order,
-    this.packagePath,
-  });
-
+  final pulumi.Input<String?>? packagePath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'direction': direction,
@@ -35,12 +26,15 @@ class GetZeroTrustCwsRegoModuleFilter {
     };
   }
 
-  factory GetZeroTrustCwsRegoModuleFilter.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsRegoModuleFilter(
-      direction: pulumi.Input.fromValue(map['direction'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      order: pulumi.Input.fromValue(map['order'] as String),
-      packagePath: (() { final guardedValue = map['packagePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeInput(map['direction'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      order: pulumi.decodeInput(map['order'], pulumi.decodeString),
+      packagePath: pulumi.decodeOptionalInput(
+        map['packagePath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

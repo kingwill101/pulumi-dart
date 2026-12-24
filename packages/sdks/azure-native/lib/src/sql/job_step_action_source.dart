@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The source of the action to execute.
-enum JobStepActionSource implements pulumi.PulumiEnum<String> {
+enum JobStepActionSource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInline("Inline");
 
-  const JobStepActionSource(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobStepActionSource fromValue(String value) {
-    for (final item in JobStepActionSource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobStepActionSource value: $value');
-  }
+  static JobStepActionSource fromValue(String value) => switch (value) {
+    "Inline" => .valueInline,
+    _ => throw ArgumentError('Unknown JobStepActionSource value: $value'),
+  };
 }

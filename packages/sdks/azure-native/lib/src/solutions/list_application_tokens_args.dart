@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listApplicationTokens.
 /// {@endtemplate}
 /// {@macro pulumi_solutions_list_application_tokens_args_doc}
-class ListApplicationTokensArgs {
+class const ListApplicationTokensArgs({
   /// The name of the managed application.
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The authorization audience.
-  final pulumi.Input<String?>? authorizationAudience;
+  final pulumi.Input<String?>? authorizationAudience,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The user assigned identities.
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [ListApplicationTokensArgs].
-  /// [applicationName] The name of the managed application.
-  /// [authorizationAudience] The authorization audience.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [userAssignedIdentities] The user assigned identities.
-  const ListApplicationTokensArgs({
-    required this.applicationName,
-    this.authorizationAudience,
-    required this.resourceGroupName,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -37,12 +28,24 @@ class ListApplicationTokensArgs {
     };
   }
 
-  factory ListApplicationTokensArgs.fromMap(Map<String, dynamic> map) {
-    return ListApplicationTokensArgs(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      authorizationAudience: (() { final guardedValue = map['authorizationAudience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      authorizationAudience: pulumi.decodeOptionalInput(
+        map['authorizationAudience'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

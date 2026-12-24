@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_ipam_pool_args.dart';
 import 'network_manager_ipam_pool_state.dart';
 
@@ -322,18 +323,25 @@ import 'network_manager_ipam_pool_state.dart';
 class NetworkManagerIpamPool extends pulumi.CustomResource {
   /// Specifies a list of IPv4 or IPv6 IP address prefixes. Changing this forces a new Network Manager IPAM Pool to be created.
   late final pulumi.Output<List<String>> addressPrefixes;
+
   /// The description of the Network Manager IPAM Pool.
   late final pulumi.Output<String?> description;
+
   /// The display name for the Network Manager IPAM Pool.
   late final pulumi.Output<String?> displayName;
+
   /// The Azure Region where the Network Manager IPAM Pool should exist. Changing this forces a new Network Manager IPAM Pool to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Network Manager IPAM Pool. Changing this forces a new Network Manager IPAM Pool to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the parent Network Manager. Changing this forces a new Network Manager IPAM Pool to be created.
   late final pulumi.Output<String> networkManagerId;
+
   /// The name of the parent IPAM Pool. Changing this forces a new Network Manager IPAM Pool to be created.
   late final pulumi.Output<String?> parentPoolName;
+
   /// A mapping of tags which should be assigned to the Network Manager IPAM Pool.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -346,19 +354,31 @@ class NetworkManagerIpamPool extends pulumi.CustomResource {
     NetworkManagerIpamPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerIpamPool:NetworkManagerIpamPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressPrefixes = registerOutput<List<String>>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerIpamPool:NetworkManagerIpamPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressPrefixes = registerOutput<List<String>>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
     parentPoolName = registerOutput<String?>('parentPoolName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkManagerIpamPool] resource's state with the given [name] and [id].
@@ -380,19 +400,31 @@ class NetworkManagerIpamPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerIpamPool:NetworkManagerIpamPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressPrefixes = registerOutput<List<String>>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerIpamPool:NetworkManagerIpamPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressPrefixes = registerOutput<List<String>>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
     parentPoolName = registerOutput<String?>('parentPoolName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerIpamPool] resource.
@@ -404,13 +436,25 @@ class NetworkManagerIpamPool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressPrefixes = registerOutput<List<String>>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressPrefixes = registerOutput<List<String>>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
     parentPoolName = registerOutput<String?>('parentPoolName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

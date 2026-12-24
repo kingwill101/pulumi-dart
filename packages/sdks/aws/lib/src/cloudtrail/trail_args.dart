@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trail_advanced_event_selector.dart';
 import 'trail_event_selector.dart';
 import 'trail_insight_selector.dart';
@@ -9,96 +10,106 @@ import 'trail_insight_selector.dart';
 /// The set of arguments for Trail.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtrail_trail_trail_args_doc}
-class TrailArgs {
+class const TrailArgs({
   /// Specifies an advanced event selector for enabling data event logging. Fields documented below. Conflicts with `eventSelector`.
-  final pulumi.Input<List<TrailAdvancedEventSelector>?>? advancedEventSelectors;
+  final pulumi.Input<List<TrailAdvancedEventSelector>?>? advancedEventSelectors,
+
   /// Log group name using an ARN that represents the log group to which CloudTrail logs will be delivered. Note that CloudTrail requires the Log Stream wildcard.
-  final pulumi.Input<String?>? cloudWatchLogsGroupArn;
+  final pulumi.Input<String?>? cloudWatchLogsGroupArn,
+
   /// Role for the CloudWatch Logs endpoint to assume to write to a user’s log group.
-  final pulumi.Input<String?>? cloudWatchLogsRoleArn;
+  final pulumi.Input<String?>? cloudWatchLogsRoleArn,
+
   /// Whether log file integrity validation is enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? enableLogFileValidation;
+  final pulumi.Input<bool?>? enableLogFileValidation,
+
   /// Enables logging for the trail. When set to `true`, logging is started by calling the [`StartLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StartLogging.html) API. When set to `false`, logging is stopped by calling the [`StopLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html) API. Defaults to `true`.
-  final pulumi.Input<bool?>? enableLogging;
+  final pulumi.Input<bool?>? enableLogging,
+
   /// Specifies an event selector for enabling data event logging. Fields documented below. Please note the [CloudTrail limits](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/WhatIsCloudTrail-Limits.html) when configuring these. Conflicts with `advancedEventSelector`.
-  final pulumi.Input<List<TrailEventSelector>?>? eventSelectors;
+  final pulumi.Input<List<TrailEventSelector>?>? eventSelectors,
+
   /// Whether the trail is publishing events from global services such as IAM to the log files. Defaults to `true`.
-  final pulumi.Input<bool?>? includeGlobalServiceEvents;
+  final pulumi.Input<bool?>? includeGlobalServiceEvents,
+
   /// Configuration block for identifying unusual operational activity. See details below.
-  final pulumi.Input<List<TrailInsightSelector>?>? insightSelectors;
+  final pulumi.Input<List<TrailInsightSelector>?>? insightSelectors,
+
   /// Whether the trail is created in the current region or in all regions. Defaults to `false`.
-  final pulumi.Input<bool?>? isMultiRegionTrail;
+  final pulumi.Input<bool?>? isMultiRegionTrail,
+
   /// Whether the trail is an AWS Organizations trail. Organization trails log events for the master account and all member accounts. Can only be created in the organization master account. Defaults to `false`.
-  final pulumi.Input<bool?>? isOrganizationTrail;
+  final pulumi.Input<bool?>? isOrganizationTrail,
+
   /// KMS key ARN to use to encrypt the logs delivered by CloudTrail.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Name of the trail.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Whether CloudTrail logs events it generates when delivering log files to the trail's destinations, such as Amazon S3 and CloudWatch Logs. Set to `false` to suppress these events. See [Recursive logging](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-recursive-logging.html) for details. If not specified, defaults to `true`.
-  final pulumi.Input<bool?>? recursiveLogging;
+  final pulumi.Input<bool?>? recursiveLogging,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the S3 bucket designated for publishing log files.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> s3BucketName;
+  required final pulumi.Input<String> s3BucketName,
+
   /// S3 key prefix that follows the name of the bucket you have designated for log file delivery.
-  final pulumi.Input<String?>? s3KeyPrefix;
+  final pulumi.Input<String?>? s3KeyPrefix,
+
   /// Name of the Amazon SNS topic defined for notification of log file delivery. Specify the SNS topic ARN if it resides in another region.
-  final pulumi.Input<String?>? snsTopicName;
+  final pulumi.Input<String?>? snsTopicName,
+
   /// Map of tags to assign to the trail. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [TrailArgs].
-  /// [advancedEventSelectors] Specifies an advanced event selector for enabling data event logging. Fields documented below. Conflicts with `eventSelector`.
-  /// [cloudWatchLogsGroupArn] Log group name using an ARN that represents the log group to which CloudTrail logs will be delivered. Note that CloudTrail requires the Log Stream wildcard.
-  /// [cloudWatchLogsRoleArn] Role for the CloudWatch Logs endpoint to assume to write to a user’s log group.
-  /// [enableLogFileValidation] Whether log file integrity validation is enabled. Defaults to `false`.
-  /// [enableLogging] Enables logging for the trail. When set to `true`, logging is started by calling the [`StartLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StartLogging.html) API. When set to `false`, logging is stopped by calling the [`StopLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html) API. Defaults to `true`.
-  /// [eventSelectors] Specifies an event selector for enabling data event logging. Fields documented below. Please note the [CloudTrail limits](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/WhatIsCloudTrail-Limits.html) when configuring these. Conflicts with `advancedEventSelector`.
-  /// [includeGlobalServiceEvents] Whether the trail is publishing events from global services such as IAM to the log files. Defaults to `true`.
-  /// [insightSelectors] Configuration block for identifying unusual operational activity. See details below.
-  /// [isMultiRegionTrail] Whether the trail is created in the current region or in all regions. Defaults to `false`.
-  /// [isOrganizationTrail] Whether the trail is an AWS Organizations trail. Organization trails log events for the master account and all member accounts. Can only be created in the organization master account. Defaults to `false`.
-  /// [kmsKeyId] KMS key ARN to use to encrypt the logs delivered by CloudTrail.
-  /// [name] Name of the trail.
-  /// [recursiveLogging] Whether CloudTrail logs events it generates when delivering log files to the trail's destinations, such as Amazon S3 and CloudWatch Logs. Set to `false` to suppress these events. See [Recursive logging](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-recursive-logging.html) for details. If not specified, defaults to `true`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [s3BucketName] Name of the S3 bucket designated for publishing log files.
-  /// [s3KeyPrefix] S3 key prefix that follows the name of the bucket you have designated for log file delivery.
-  /// [snsTopicName] Name of the Amazon SNS topic defined for notification of log file delivery. Specify the SNS topic ARN if it resides in another region.
-  /// [tags] Map of tags to assign to the trail. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const TrailArgs({
-    this.advancedEventSelectors,
-    this.cloudWatchLogsGroupArn,
-    this.cloudWatchLogsRoleArn,
-    this.enableLogFileValidation,
-    this.enableLogging,
-    this.eventSelectors,
-    this.includeGlobalServiceEvents,
-    this.insightSelectors,
-    this.isMultiRegionTrail,
-    this.isOrganizationTrail,
-    this.kmsKeyId,
-    this.name,
-    this.recursiveLogging,
-    this.region,
-    required this.s3BucketName,
-    this.s3KeyPrefix,
-    this.snsTopicName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedEventSelectors': ?pulumi.Input.mapOptionalInputValue<List<TrailAdvancedEventSelector>, List<Map<String, dynamic>>>(advancedEventSelectors, (value) => pulumi.Input.encodeList<TrailAdvancedEventSelector, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'advancedEventSelectors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TrailAdvancedEventSelector>,
+            List<Map<String, dynamic>>
+          >(
+            advancedEventSelectors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TrailAdvancedEventSelector,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'cloudWatchLogsGroupArn': ?cloudWatchLogsGroupArn,
       'cloudWatchLogsRoleArn': ?cloudWatchLogsRoleArn,
       'enableLogFileValidation': ?enableLogFileValidation,
       'enableLogging': ?enableLogging,
-      'eventSelectors': ?pulumi.Input.mapOptionalInputValue<List<TrailEventSelector>, List<Map<String, dynamic>>>(eventSelectors, (value) => pulumi.Input.encodeList<TrailEventSelector, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'eventSelectors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TrailEventSelector>,
+            List<Map<String, dynamic>>
+          >(
+            eventSelectors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TrailEventSelector,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'includeGlobalServiceEvents': ?includeGlobalServiceEvents,
-      'insightSelectors': ?pulumi.Input.mapOptionalInputValue<List<TrailInsightSelector>, List<Map<String, dynamic>>>(insightSelectors, (value) => pulumi.Input.encodeList<TrailInsightSelector, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'insightSelectors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TrailInsightSelector>,
+            List<Map<String, dynamic>>
+          >(
+            insightSelectors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TrailInsightSelector,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'isMultiRegionTrail': ?isMultiRegionTrail,
       'isOrganizationTrail': ?isOrganizationTrail,
       'kmsKeyId': ?kmsKeyId,
@@ -112,26 +123,75 @@ class TrailArgs {
     };
   }
 
-  factory TrailArgs.fromMap(Map<String, dynamic> map) {
-    return TrailArgs(
-      advancedEventSelectors: (() { final guardedValue = map['advancedEventSelectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TrailAdvancedEventSelector>(guardedValue, (value) => TrailAdvancedEventSelector.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      cloudWatchLogsGroupArn: (() { final guardedValue = map['cloudWatchLogsGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudWatchLogsRoleArn: (() { final guardedValue = map['cloudWatchLogsRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableLogFileValidation: (() { final guardedValue = map['enableLogFileValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableLogging: (() { final guardedValue = map['enableLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      eventSelectors: (() { final guardedValue = map['eventSelectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TrailEventSelector>(guardedValue, (value) => TrailEventSelector.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      includeGlobalServiceEvents: (() { final guardedValue = map['includeGlobalServiceEvents']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      insightSelectors: (() { final guardedValue = map['insightSelectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TrailInsightSelector>(guardedValue, (value) => TrailInsightSelector.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      isMultiRegionTrail: (() { final guardedValue = map['isMultiRegionTrail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isOrganizationTrail: (() { final guardedValue = map['isOrganizationTrail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recursiveLogging: (() { final guardedValue = map['recursiveLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3BucketName: pulumi.Input.fromValue(map['s3BucketName'] as String),
-      s3KeyPrefix: (() { final guardedValue = map['s3KeyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snsTopicName: (() { final guardedValue = map['snsTopicName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedEventSelectors: pulumi.decodeOptionalInput(
+        map['advancedEventSelectors'],
+        (value) =>
+            pulumi.decodeObjectList(value, TrailAdvancedEventSelector.fromMap),
+      ),
+      cloudWatchLogsGroupArn: pulumi.decodeOptionalInput(
+        map['cloudWatchLogsGroupArn'],
+        pulumi.decodeString,
+      ),
+      cloudWatchLogsRoleArn: pulumi.decodeOptionalInput(
+        map['cloudWatchLogsRoleArn'],
+        pulumi.decodeString,
+      ),
+      enableLogFileValidation: pulumi.decodeOptionalInput(
+        map['enableLogFileValidation'],
+        pulumi.decodeBool,
+      ),
+      enableLogging: pulumi.decodeOptionalInput(
+        map['enableLogging'],
+        pulumi.decodeBool,
+      ),
+      eventSelectors: pulumi.decodeOptionalInput(
+        map['eventSelectors'],
+        (value) => pulumi.decodeObjectList(value, TrailEventSelector.fromMap),
+      ),
+      includeGlobalServiceEvents: pulumi.decodeOptionalInput(
+        map['includeGlobalServiceEvents'],
+        pulumi.decodeBool,
+      ),
+      insightSelectors: pulumi.decodeOptionalInput(
+        map['insightSelectors'],
+        (value) => pulumi.decodeObjectList(value, TrailInsightSelector.fromMap),
+      ),
+      isMultiRegionTrail: pulumi.decodeOptionalInput(
+        map['isMultiRegionTrail'],
+        pulumi.decodeBool,
+      ),
+      isOrganizationTrail: pulumi.decodeOptionalInput(
+        map['isOrganizationTrail'],
+        pulumi.decodeBool,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      recursiveLogging: pulumi.decodeOptionalInput(
+        map['recursiveLogging'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      s3BucketName: pulumi.decodeInput(
+        map['s3BucketName'],
+        pulumi.decodeString,
+      ),
+      s3KeyPrefix: pulumi.decodeOptionalInput(
+        map['s3KeyPrefix'],
+        pulumi.decodeString,
+      ),
+      snsTopicName: pulumi.decodeOptionalInput(
+        map['snsTopicName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

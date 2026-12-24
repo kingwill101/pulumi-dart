@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HubBrowserCredential {
+class const HubBrowserCredential({
   /// The subject name of web push.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// The Voluntary Application Server Identification (VAPID) private key.
-  final pulumi.Input<String> vapidPrivateKey;
+  required final pulumi.Input<String> vapidPrivateKey,
+
   /// The Voluntary Application Server Identification (VAPID) public key.
-  final pulumi.Input<String> vapidPublicKey;
-
-  /// Creates a new [HubBrowserCredential].
-  /// [subject] The subject name of web push.
-  /// [vapidPrivateKey] The Voluntary Application Server Identification (VAPID) private key.
-  /// [vapidPublicKey] The Voluntary Application Server Identification (VAPID) public key.
-  const HubBrowserCredential({
-    required this.subject,
-    required this.vapidPrivateKey,
-    required this.vapidPublicKey,
-  });
-
+  required final pulumi.Input<String> vapidPublicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'subject': subject,
@@ -28,11 +20,17 @@ class HubBrowserCredential {
     };
   }
 
-  factory HubBrowserCredential.fromMap(Map<String, dynamic> map) {
-    return HubBrowserCredential(
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      vapidPrivateKey: pulumi.Input.fromValue(map['vapidPrivateKey'] as String),
-      vapidPublicKey: pulumi.Input.fromValue(map['vapidPublicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      vapidPrivateKey: pulumi.decodeInput(
+        map['vapidPrivateKey'],
+        pulumi.decodeString,
+      ),
+      vapidPublicKey: pulumi.decodeInput(
+        map['vapidPublicKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

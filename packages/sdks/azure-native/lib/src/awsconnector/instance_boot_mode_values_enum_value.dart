@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of InstanceBootModeValuesEnumValue
-class InstanceBootModeValuesEnumValue {
+class const InstanceBootModeValuesEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [InstanceBootModeValuesEnumValue].
-  /// [value] Property value
-  const InstanceBootModeValuesEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory InstanceBootModeValuesEnumValue.fromMap(Map<String, dynamic> map) {
-    return InstanceBootModeValuesEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

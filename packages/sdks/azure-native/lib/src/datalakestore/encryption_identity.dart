@@ -1,28 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_identity_type.dart';
 
 /// The encryption identity properties.
-class EncryptionIdentity {
+class const EncryptionIdentity({
   /// The type of encryption being used. Currently the only supported type is 'SystemAssigned'.
-  final pulumi.Input<EncryptionIdentityType> type;
-
-  /// Creates a new [EncryptionIdentity].
-  /// [type] The type of encryption being used. Currently the only supported type is 'SystemAssigned'.
-  const EncryptionIdentity({
-    required this.type,
-  });
-
+  required final pulumi.Input<EncryptionIdentityType> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': pulumi.Input.mapInputValue<EncryptionIdentityType, String>(type, (value) => value.wireValue),
+      'type': pulumi.Input.mapInputValue<EncryptionIdentityType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory EncryptionIdentity.fromMap(Map<String, dynamic> map) {
-    return EncryptionIdentity(
-      type: pulumi.Input.fromValue(EncryptionIdentityType.fromValue(map['type']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumInput(
+        map['type'],
+        EncryptionIdentityType.fromValue,
+      ),
     );
   }
 }

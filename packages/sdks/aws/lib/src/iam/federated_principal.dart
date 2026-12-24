@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Federated principal for identity providers.
-class FederatedPrincipal {
+class const FederatedPrincipal({
   /// The federated principal identifier.
-  final pulumi.Input<dynamic> federated;
-
-  /// Creates a new [FederatedPrincipal].
-  /// [federated] The federated principal identifier.
-  const FederatedPrincipal({
-    required this.federated,
-  });
-
+  required final pulumi.Input<dynamic> federated,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'Federated': federated,
-    };
+    return <String, dynamic>{'Federated': federated};
   }
 
-  factory FederatedPrincipal.fromMap(Map<String, dynamic> map) {
-    return FederatedPrincipal(
-      federated: pulumi.Input.fromValue(map['Federated']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      federated: pulumi.decodeInput(map['Federated'], (value) => value),
     );
   }
 }

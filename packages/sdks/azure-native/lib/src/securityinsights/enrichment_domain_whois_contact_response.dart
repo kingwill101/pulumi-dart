@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An individual contact associated with this domain
-class EnrichmentDomainWhoisContactResponse {
+class const EnrichmentDomainWhoisContactResponse({
   /// The city for this contact
-  final pulumi.Input<String?>? city;
+  final pulumi.Input<String?>? city,
+
   /// The country for this contact
-  final pulumi.Input<String?>? country;
+  final pulumi.Input<String?>? country,
+
   /// The email address for this contact
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The fax number for this contact
-  final pulumi.Input<String?>? fax;
+  final pulumi.Input<String?>? fax,
+
   /// The name of this contact
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The organization for this contact
-  final pulumi.Input<String?>? org;
+  final pulumi.Input<String?>? org,
+
   /// The phone number for this contact
-  final pulumi.Input<String?>? phone;
+  final pulumi.Input<String?>? phone,
+
   /// The postal code for this contact
-  final pulumi.Input<String?>? postal;
+  final pulumi.Input<String?>? postal,
+
   /// The state for this contact
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// A list describing the street address for this contact
-  final pulumi.Input<List<String>?>? street;
-
-  /// Creates a new [EnrichmentDomainWhoisContactResponse].
-  /// [city] The city for this contact
-  /// [country] The country for this contact
-  /// [email] The email address for this contact
-  /// [fax] The fax number for this contact
-  /// [name] The name of this contact
-  /// [org] The organization for this contact
-  /// [phone] The phone number for this contact
-  /// [postal] The postal code for this contact
-  /// [state] The state for this contact
-  /// [street] A list describing the street address for this contact
-  const EnrichmentDomainWhoisContactResponse({
-    this.city,
-    this.country,
-    this.email,
-    this.fax,
-    this.name,
-    this.org,
-    this.phone,
-    this.postal,
-    this.state,
-    this.street,
-  });
-
+  final pulumi.Input<List<String>?>? street,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'city': ?city,
@@ -64,18 +49,21 @@ class EnrichmentDomainWhoisContactResponse {
     };
   }
 
-  factory EnrichmentDomainWhoisContactResponse.fromMap(Map<String, dynamic> map) {
-    return EnrichmentDomainWhoisContactResponse(
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      country: (() { final guardedValue = map['country']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fax: (() { final guardedValue = map['fax']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      org: (() { final guardedValue = map['org']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phone: (() { final guardedValue = map['phone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postal: (() { final guardedValue = map['postal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      street: (() { final guardedValue = map['street']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      country: pulumi.decodeOptionalInput(map['country'], pulumi.decodeString),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      fax: pulumi.decodeOptionalInput(map['fax'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      org: pulumi.decodeOptionalInput(map['org'], pulumi.decodeString),
+      phone: pulumi.decodeOptionalInput(map['phone'], pulumi.decodeString),
+      postal: pulumi.decodeOptionalInput(map['postal'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      street: pulumi.decodeOptionalInput(
+        map['street'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

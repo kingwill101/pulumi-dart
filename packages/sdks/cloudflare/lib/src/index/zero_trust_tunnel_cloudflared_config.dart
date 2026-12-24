@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_tunnel_cloudflared_config_args.dart';
 import 'zero_trust_tunnel_cloudflared_config_config.dart';
 import 'zero_trust_tunnel_cloudflared_config_state.dart';
@@ -503,14 +504,18 @@ import 'zero_trust_tunnel_cloudflared_config_state.dart';
 class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The tunnel configuration and ingress rules.
   late final pulumi.Output<ZeroTrustTunnelCloudflaredConfigConfig?> config;
   late final pulumi.Output<String> createdAt;
+
   /// Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.
   /// Available values: "local", "cloudflare".
   late final pulumi.Output<String> source;
+
   /// UUID of the tunnel.
   late final pulumi.Output<String> tunnelId;
+
   /// The version of the Tunnel Configuration.
   late final pulumi.Output<int> version;
 
@@ -523,13 +528,19 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
     ZeroTrustTunnelCloudflaredConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelCloudflaredConfig:ZeroTrustTunnelCloudflaredConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustTunnelCloudflaredConfig:ZeroTrustTunnelCloudflaredConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelCloudflaredConfigConfig.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -555,13 +566,19 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelCloudflaredConfig:ZeroTrustTunnelCloudflaredConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustTunnelCloudflaredConfig:ZeroTrustTunnelCloudflaredConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelCloudflaredConfigConfig.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -578,7 +595,13 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelCloudflaredConfigConfig.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');

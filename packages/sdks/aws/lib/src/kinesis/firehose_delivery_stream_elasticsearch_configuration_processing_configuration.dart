@@ -1,33 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firehose_delivery_stream_elasticsearch_configuration_processing_configuration_processor.dart';
 
-class FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration {
+class const FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration({
   /// Enables or disables data processing.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Data processors as multiple blocks. See `processors` block below for details.
-  final pulumi.Input<List<FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor>?>? processors;
-
-  /// Creates a new [FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration].
-  /// [enabled] Enables or disables data processing.
-  /// [processors] Data processors as multiple blocks. See `processors` block below for details.
-  const FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration({
-    this.enabled,
-    this.processors,
-  });
-
+  final pulumi.Input<
+    List<
+      FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor
+    >?
+  >?
+  processors,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
-      'processors': ?pulumi.Input.mapOptionalInputValue<List<FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor>, List<Map<String, dynamic>>>(processors, (value) => pulumi.Input.encodeList<FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'processors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor
+            >,
+            List<Map<String, dynamic>>
+          >(
+            processors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      processors: (() { final guardedValue = map['processors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor>(guardedValue, (value) => FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      processors: pulumi.decodeOptionalInput(
+        map['processors'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirehoseDeliveryStreamElasticsearchConfigurationProcessingConfigurationProcessor
+              .fromMap,
+        ),
+      ),
     );
   }
 }

@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewall.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_firewall_compute_beta_args_doc}
-class GetFirewallComputeBetaArgs {
-  final pulumi.Input<String> firewall;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFirewallComputeBetaArgs].
-  /// [firewall] Required.
-  /// [project] Optional.
-  const GetFirewallComputeBetaArgs({
-    required this.firewall,
-    this.project,
-  });
-
+class const GetFirewallComputeBetaArgs({
+  required final pulumi.Input<String> firewall,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'firewall': firewall,
-      'project': ?project,
-    };
+    return <String, dynamic>{'firewall': firewall, 'project': ?project};
   }
 
-  factory GetFirewallComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallComputeBetaArgs(
-      firewall: pulumi.Input.fromValue(map['firewall'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewall: pulumi.decodeInput(map['firewall'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

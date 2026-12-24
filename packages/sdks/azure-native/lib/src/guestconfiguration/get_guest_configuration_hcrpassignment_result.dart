@@ -1,43 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guest_configuration_assignment_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getGuestConfigurationHCRPAssignment.
-class GetGuestConfigurationHCRPAssignmentResult {
+class const GetGuestConfigurationHCRPAssignmentResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// ARM resource id of the guest configuration assignment.
-  final String? id;
+  final String? id,
+
   /// Region where the VM is located.
-  final String? location;
+  final String? location,
+
   /// The guest configuration assignment name.
-  final String? name;
+  final String? name,
+
   /// Properties of the Guest configuration assignment.
-  final GuestConfigurationAssignmentPropertiesResponse? properties;
+  final GuestConfigurationAssignmentPropertiesResponse? properties,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource.
-  final String? type;
-
-  /// Creates a new [GetGuestConfigurationHCRPAssignmentResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] ARM resource id of the guest configuration assignment.
-  /// [location] Region where the VM is located.
-  /// [name] The guest configuration assignment name.
-  /// [properties] Properties of the Guest configuration assignment.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource.
-  const GetGuestConfigurationHCRPAssignmentResult({
-    this.azureApiVersion,
-    this.id,
-    this.location,
-    this.name,
-    this.properties,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -50,15 +40,24 @@ class GetGuestConfigurationHCRPAssignmentResult {
     };
   }
 
-  factory GetGuestConfigurationHCRPAssignmentResult.fromMap(Map<String, dynamic> map) {
-    return GetGuestConfigurationHCRPAssignmentResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return GuestConfigurationAssignmentPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        GuestConfigurationAssignmentPropertiesResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

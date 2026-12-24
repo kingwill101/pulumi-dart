@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials {
+class const AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials({
   /// AWS region for the credentials.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Service name for the credentials.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials].
-  /// [region] AWS region for the credentials.
-  /// [service] Service name for the credentials.
-  const AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials({
-    this.region,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'service': service,
-    };
+    return <String, dynamic>{'region': ?region, 'service': service};
   }
 
-  factory AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hci_cluster_args.dart';
 import 'get_hci_cluster_result.dart';
 import 'get_hci_storage_path_args.dart';
@@ -173,11 +174,13 @@ pulumi.Output<GetHciClusterResult> getHciClusterOutput(
   GetHciClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:stack/getHciCluster:getHciCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHciClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:stack/getHciCluster:getHciCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHciClusterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Stack HCI Storage Path.
@@ -331,9 +334,11 @@ pulumi.Output<GetHciStoragePathResult> getHciStoragePathOutput(
   GetHciStoragePathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:stack/getHciStoragePath:getHciStoragePath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHciStoragePathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:stack/getHciStoragePath:getHciStoragePath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHciStoragePathResult.fromMap);
 }

@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSubscription.
-class GetSubscriptionResult {
+class const GetSubscriptionResult({
   /// The subscription display name.
-  final String? displayName;
+  final String? displayName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The subscription location placement ID.
-  final String? locationPlacementId;
+  final String? locationPlacementId,
+
   /// The subscription quota ID.
-  final String? quotaId;
+  final String? quotaId,
+
   /// The subscription spending limit.
-  final String? spendingLimit;
+  final String? spendingLimit,
+
   /// The subscription state. Possible values are Enabled, Warned, PastDue, Disabled, and Deleted.
-  final String? state;
+  final String? state,
+
   /// The subscription GUID.
-  final String? subscriptionId;
+  final String? subscriptionId,
+
   /// A mapping of tags assigned to the Subscription.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The subscription tenant ID.
-  final String? tenantId;
-
-  /// Creates a new [GetSubscriptionResult].
-  /// [displayName] The subscription display name.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [locationPlacementId] The subscription location placement ID.
-  /// [quotaId] The subscription quota ID.
-  /// [spendingLimit] The subscription spending limit.
-  /// [state] The subscription state. Possible values are Enabled, Warned, PastDue, Disabled, and Deleted.
-  /// [subscriptionId] The subscription GUID.
-  /// [tags] A mapping of tags assigned to the Subscription.
-  /// [tenantId] The subscription tenant ID.
-  const GetSubscriptionResult({
-    this.displayName,
-    this.id,
-    this.locationPlacementId,
-    this.quotaId,
-    this.spendingLimit,
-    this.state,
-    this.subscriptionId,
-    this.tags,
-    this.tenantId,
-  });
-
+  final String? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -58,17 +45,32 @@ class GetSubscriptionResult {
     };
   }
 
-  factory GetSubscriptionResult.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionResult(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locationPlacementId: (() { final guardedValue = map['locationPlacementId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      quotaId: (() { final guardedValue = map['quotaId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      spendingLimit: (() { final guardedValue = map['spendingLimit']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      locationPlacementId: pulumi.decodeOptional(
+        map['locationPlacementId'],
+        pulumi.decodeString,
+      ),
+      quotaId: pulumi.decodeOptional(map['quotaId'], pulumi.decodeString),
+      spendingLimit: pulumi.decodeOptional(
+        map['spendingLimit'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeOptional(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_default_bucket_args.dart';
 import 'storage_default_bucket_bucket.dart';
 import 'storage_default_bucket_state.dart';
@@ -150,6 +151,7 @@ class StorageDefaultBucket extends pulumi.CustomResource {
   /// The resource name of the underlying Google Cloud Storage bucket.
   /// Structure is documented below.
   late final pulumi.Output<List<StorageDefaultBucketBucket>> buckets;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -157,12 +159,15 @@ class StorageDefaultBucket extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the location where the default Google Cloud Storage bucket will be created.
   late final pulumi.Output<String> location;
+
   /// (Output)
   /// The resource name of the bucket in the format
   /// projects/PROJECT_IDENTIFIER/buckets/BUCKET_ID
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -176,12 +181,19 @@ class StorageDefaultBucket extends pulumi.CustomResource {
     StorageDefaultBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/storageDefaultBucket:StorageDefaultBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    buckets = registerOutput<List<StorageDefaultBucketBucket>>('buckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageDefaultBucketBucket>(guardedValue, (value) => StorageDefaultBucketBucket.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:firebase/storageDefaultBucket:StorageDefaultBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    buckets = registerOutput<List<StorageDefaultBucketBucket>>(
+      'buckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StorageDefaultBucketBucket.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -207,12 +219,19 @@ class StorageDefaultBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/storageDefaultBucket:StorageDefaultBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    buckets = registerOutput<List<StorageDefaultBucketBucket>>('buckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageDefaultBucketBucket>(guardedValue, (value) => StorageDefaultBucketBucket.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:firebase/storageDefaultBucket:StorageDefaultBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    buckets = registerOutput<List<StorageDefaultBucketBucket>>(
+      'buckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StorageDefaultBucketBucket.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -228,10 +247,17 @@ class StorageDefaultBucket extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    buckets = registerOutput<List<StorageDefaultBucketBucket>>('buckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageDefaultBucketBucket>(guardedValue, (value) => StorageDefaultBucketBucket.fromMap((value as Map).cast<String, dynamic>())); });
+    buckets = registerOutput<List<StorageDefaultBucketBucket>>(
+      'buckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StorageDefaultBucketBucket.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSubscriptionCloudStorageConfigTextConfig {
+class const GetSubscriptionCloudStorageConfigTextConfig({
   /// Output only. Placeholder to allow the empty textConfig block.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetSubscriptionCloudStorageConfigTextConfig].
-  /// [state] Output only. Placeholder to allow the empty textConfig block.
-  const GetSubscriptionCloudStorageConfigTextConfig({
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory GetSubscriptionCloudStorageConfigTextConfig.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionCloudStorageConfigTextConfig(
-      state: pulumi.Input.fromValue(map['state'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], pulumi.decodeString));
   }
 }

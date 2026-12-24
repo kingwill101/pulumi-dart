@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for the resource. This property is READ-ONLY.
-class DataCollectionEndpointResponseMetadata {
+class const DataCollectionEndpointResponseMetadata({
   /// Azure offering managing this resource on-behalf-of customer.
-  final pulumi.Input<String> provisionedBy;
+  required final pulumi.Input<String> provisionedBy,
+
   /// Resource Id of azure offering managing this resource on-behalf-of customer.
-  final pulumi.Input<String> provisionedByResourceId;
-
-  /// Creates a new [DataCollectionEndpointResponseMetadata].
-  /// [provisionedBy] Azure offering managing this resource on-behalf-of customer.
-  /// [provisionedByResourceId] Resource Id of azure offering managing this resource on-behalf-of customer.
-  const DataCollectionEndpointResponseMetadata({
-    required this.provisionedBy,
-    required this.provisionedByResourceId,
-  });
-
+  required final pulumi.Input<String> provisionedByResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisionedBy': provisionedBy,
@@ -24,10 +17,16 @@ class DataCollectionEndpointResponseMetadata {
     };
   }
 
-  factory DataCollectionEndpointResponseMetadata.fromMap(Map<String, dynamic> map) {
-    return DataCollectionEndpointResponseMetadata(
-      provisionedBy: pulumi.Input.fromValue(map['provisionedBy'] as String),
-      provisionedByResourceId: pulumi.Input.fromValue(map['provisionedByResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisionedBy: pulumi.decodeInput(
+        map['provisionedBy'],
+        pulumi.decodeString,
+      ),
+      provisionedByResourceId: pulumi.decodeInput(
+        map['provisionedByResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

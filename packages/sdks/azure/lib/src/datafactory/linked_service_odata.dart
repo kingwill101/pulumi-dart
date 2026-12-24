@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_odata_args.dart';
 import 'linked_service_odata_basic_authentication.dart';
 import 'linked_service_odata_state.dart';
@@ -298,20 +299,29 @@ import 'linked_service_odata_state.dart';
 class LinkedServiceOdata extends pulumi.CustomResource {
   /// A map of additional properties to associate with the Data Factory Linked Service OData.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Linked Service OData.
   late final pulumi.Output<List<String>?> annotations;
+
   /// A `basicAuthentication` block as defined below.
-  late final pulumi.Output<LinkedServiceOdataBasicAuthentication?> basicAuthentication;
+  late final pulumi.Output<LinkedServiceOdataBasicAuthentication?>
+  basicAuthentication;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service OData.
   late final pulumi.Output<String?> description;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service OData.
   late final pulumi.Output<String?> integrationRuntimeName;
+
   /// Specifies the name of the Data Factory Linked Service OData. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Linked Service OData.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The URL of the OData service endpoint.
   late final pulumi.Output<String> url;
 
@@ -324,19 +334,44 @@ class LinkedServiceOdata extends pulumi.CustomResource {
     LinkedServiceOdataArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceOdata:LinkedServiceOdata',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    basicAuthentication = registerOutput<LinkedServiceOdataBasicAuthentication?>('basicAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceOdataBasicAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/linkedServiceOdata:LinkedServiceOdata',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    basicAuthentication =
+        registerOutput<LinkedServiceOdataBasicAuthentication?>(
+          'basicAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceOdataBasicAuthentication.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
   }
 
@@ -359,19 +394,44 @@ class LinkedServiceOdata extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceOdata:LinkedServiceOdata',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    basicAuthentication = registerOutput<LinkedServiceOdataBasicAuthentication?>('basicAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceOdataBasicAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/linkedServiceOdata:LinkedServiceOdata',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    basicAuthentication =
+        registerOutput<LinkedServiceOdataBasicAuthentication?>(
+          'basicAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceOdataBasicAuthentication.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
   }
 
@@ -384,14 +444,39 @@ class LinkedServiceOdata extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    basicAuthentication = registerOutput<LinkedServiceOdataBasicAuthentication?>('basicAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceOdataBasicAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    basicAuthentication =
+        registerOutput<LinkedServiceOdataBasicAuthentication?>(
+          'basicAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceOdataBasicAuthentication.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_experience_args.dart';
 import 'get_experience_result.dart';
 import 'get_faq_args.dart';
@@ -139,11 +140,13 @@ pulumi.Output<GetExperienceResult> getExperienceOutput(
   GetExperienceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kendra/getExperience:getExperience',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperienceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kendra/getExperience:getExperience',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperienceResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Kendra Faq.
@@ -275,11 +278,13 @@ pulumi.Output<GetFaqResult> getFaqOutput(
   GetFaqArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kendra/getFaq:getFaq',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFaqResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kendra/getFaq:getFaq',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFaqResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Kendra Index.
@@ -404,11 +409,13 @@ pulumi.Output<GetIndexResult> getIndexOutput(
   GetIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kendra/getIndex:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kendra/getIndex:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Kendra block list used for query suggestions for an index.
@@ -536,15 +543,18 @@ Future<GetQuerySuggestionsBlockListResult> getQuerySuggestionsBlockList(
   return GetQuerySuggestionsBlockListResult.fromMap(result);
 }
 
-pulumi.Output<GetQuerySuggestionsBlockListResult> getQuerySuggestionsBlockListOutput(
+pulumi.Output<GetQuerySuggestionsBlockListResult>
+getQuerySuggestionsBlockListOutput(
   GetQuerySuggestionsBlockListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kendra/getQuerySuggestionsBlockList:getQuerySuggestionsBlockList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQuerySuggestionsBlockListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kendra/getQuerySuggestionsBlockList:getQuerySuggestionsBlockList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQuerySuggestionsBlockListResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Kendra Thesaurus.
@@ -676,9 +686,11 @@ pulumi.Output<GetThesaurusResult> getThesaurusOutput(
   GetThesaurusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kendra/getThesaurus:getThesaurus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetThesaurusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kendra/getThesaurus:getThesaurus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetThesaurusResult.fromMap);
 }

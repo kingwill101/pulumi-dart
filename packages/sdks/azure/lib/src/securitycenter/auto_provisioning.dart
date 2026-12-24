@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_provisioning_args.dart';
 import 'auto_provisioning_state.dart';
 
@@ -131,11 +132,11 @@ class AutoProvisioning extends pulumi.CustomResource {
     AutoProvisioningArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/autoProvisioning:AutoProvisioning',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:securitycenter/autoProvisioning:AutoProvisioning',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     autoProvision = registerOutput<String>('autoProvision');
   }
 
@@ -158,11 +159,11 @@ class AutoProvisioning extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/autoProvisioning:AutoProvisioning',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:securitycenter/autoProvisioning:AutoProvisioning',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoProvision = registerOutput<String>('autoProvision');
   }
 

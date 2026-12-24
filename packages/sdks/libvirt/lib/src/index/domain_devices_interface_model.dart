@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceModel {
+class const DomainDevicesInterfaceModel({
   /// Sets the specific type of the network interface model.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DomainDevicesInterfaceModel].
-  /// [type] Sets the specific type of the network interface model.
-  const DomainDevicesInterfaceModel({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory DomainDevicesInterfaceModel.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceModel(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

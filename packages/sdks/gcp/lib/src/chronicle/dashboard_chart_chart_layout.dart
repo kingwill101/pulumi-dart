@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartChartLayout {
+class const DashboardChartChartLayout({
   /// (Required)
-  final pulumi.Input<int> spanX;
+  required final pulumi.Input<int> spanX,
+
   /// (Required)
-  final pulumi.Input<int> spanY;
-  /// (Optional)
-  final pulumi.Input<int?>? startX;
-  /// (Optional)
-  final pulumi.Input<int?>? startY;
+  required final pulumi.Input<int> spanY,
 
-  /// Creates a new [DashboardChartChartLayout].
-  /// [spanX] (Required)
-  /// [spanY] (Required)
-  /// [startX] (Optional)
-  /// [startY] (Optional)
-  const DashboardChartChartLayout({
-    required this.spanX,
-    required this.spanY,
-    this.startX,
-    this.startY,
-  });
+  /// (Optional)
+  final pulumi.Input<int?>? startX,
 
+  /// (Optional)
+  final pulumi.Input<int?>? startY,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'spanX': spanX,
@@ -33,12 +24,12 @@ class DashboardChartChartLayout {
     };
   }
 
-  factory DashboardChartChartLayout.fromMap(Map<String, dynamic> map) {
-    return DashboardChartChartLayout(
-      spanX: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['spanX'])),
-      spanY: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['spanY'])),
-      startX: (() { final guardedValue = map['startX']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startY: (() { final guardedValue = map['startY']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      spanX: pulumi.decodeInput(map['spanX'], pulumi.decodeInt),
+      spanY: pulumi.decodeInput(map['spanY'], pulumi.decodeInt),
+      startX: pulumi.decodeOptionalInput(map['startX'], pulumi.decodeInt),
+      startY: pulumi.decodeOptionalInput(map['startY'], pulumi.decodeInt),
     );
   }
 }

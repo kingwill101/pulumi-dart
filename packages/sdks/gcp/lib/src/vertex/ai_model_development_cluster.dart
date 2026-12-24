@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_model_development_cluster_args.dart';
 import 'ai_model_development_cluster_cluster_event.dart';
 import 'ai_model_development_cluster_cluster_status.dart';
@@ -2890,13 +2891,18 @@ import 'ai_model_development_cluster_state.dart';
 class AiModelDevelopmentCluster extends pulumi.CustomResource {
   /// The events of the cluster. Displays the 100 most recent events.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiModelDevelopmentClusterClusterEvent>> clusterEvents;
+  late final pulumi.Output<List<AiModelDevelopmentClusterClusterEvent>>
+  clusterEvents;
+
   /// The status information of the cluster.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiModelDevelopmentClusterClusterStatus>> clusterStatuses;
+  late final pulumi.Output<List<AiModelDevelopmentClusterClusterStatus>>
+  clusterStatuses;
+
   /// (Output)
   /// Time when the TrainingService was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2904,12 +2910,15 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the ModelDevelopmentCluster.
   /// The name can be up to 128 characters long and can consist of any UTF-8
   /// characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The labels with user-defined metadata to organize PersistentResource.
   /// Label keys and values can be no longer than 64 characters
   /// (Unicode codepoints), can only contain lowercase letters, numeric
@@ -2918,6 +2927,7 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Configuration for backing up the Managed Lustre instances attached to a
   /// cluster to a Cloud Storage bucket.
   /// By default every instance attached to any node pool is backed up; set
@@ -2925,46 +2935,60 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
   /// prefix under the bucket, so several instances, and several clusters, can
   /// share a destination.
   /// Structure is documented below.
-  late final pulumi.Output<AiModelDevelopmentClusterLustreExportConfig?> lustreExportConfig;
+  late final pulumi.Output<AiModelDevelopmentClusterLustreExportConfig?>
+  lustreExportConfig;
+
   /// The ID to use for the cluster, which is the final component
   /// of the ModelDevelopmentCluster's resource name.
   /// This value should be 1-10 characters, and valid characters
   /// are `/^a-z?$/`. When using `slurmSpec`,
   /// hyphens are not allowed (`/^[a-z][a-z0-9]{0,9}$/`).
   late final pulumi.Output<String> modelDevelopmentClusterId;
+
   /// (Output)
   /// Identifier. Resource name of the TrainingService. Format:
   /// `projects/{project}/locations/{location}/modelDevelopmentClusters/{cluster}/trainingServices/{training_service}`
   late final pulumi.Output<String> name;
+
   /// Network spec of the cluster.
   /// Structure is documented below.
   late final pulumi.Output<AiModelDevelopmentClusterNetwork> network;
+
   /// The spec of the pools of different resources. Node pools can be added,
   /// removed, or reordered in place; changing some fields on an existing node
   /// pool may require replacing the node pool (validated server-side by the
   /// API).
   /// Structure is documented below.
   late final pulumi.Output<List<AiModelDevelopmentClusterNodePool>> nodePools;
+
   /// The spec of the orchestrator. Only one orchestrator may be specified.
   /// Structure is documented below.
-  late final pulumi.Output<AiModelDevelopmentClusterOrchestratorSpec> orchestratorSpec;
+  late final pulumi.Output<AiModelDevelopmentClusterOrchestratorSpec>
+  orchestratorSpec;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the ModelDevelopmentCluster. eg us-central1
   late final pulumi.Output<String?> region;
+
   /// The runtime spec of the cluster.
   /// Structure is documented below.
   late final pulumi.Output<AiModelDevelopmentClusterRuntimeSpec> runtimeSpec;
+
   /// The runtime backfilled records of the cluster.
   /// Structure is documented below.
   late final pulumi.Output<List<AiModelDevelopmentClusterRuntime>> runtimes;
+
   /// Time when the ModelDevelopmentCluster for the first time entered the
   /// `RUNNING` state.
   late final pulumi.Output<String> startTime;
+
   /// Whether the service also refreshes service-managed fields (startup and
   /// prolog/epilog scripts, default node images) on update. `USER_ONLY` applies
   /// only your changes; adding a node pool requires `USER_AND_SERVICE`.
@@ -2973,6 +2997,7 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
   /// Defaults to `USER_AND_SERVICE`. Possible values are `USER_ONLY` and
   /// `USER_AND_SERVICE`.
   late final pulumi.Output<String?> updateMode;
+
   /// (Output)
   /// Time when the TrainingService was most recently updated.
   late final pulumi.Output<String> updateTime;
@@ -2986,30 +3011,115 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
     AiModelDevelopmentClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiModelDevelopmentCluster:AiModelDevelopmentCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>('clusterEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterEvent>(guardedValue, (value) => AiModelDevelopmentClusterClusterEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    clusterStatuses = registerOutput<List<AiModelDevelopmentClusterClusterStatus>>('clusterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterStatus>(guardedValue, (value) => AiModelDevelopmentClusterClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:vertex/aiModelDevelopmentCluster:AiModelDevelopmentCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>(
+      'clusterEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterClusterEvent.fromMap,
+        ),
+      ),
+    );
+    clusterStatuses =
+        registerOutput<List<AiModelDevelopmentClusterClusterStatus>>(
+          'clusterStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiModelDevelopmentClusterClusterStatus.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    lustreExportConfig = registerOutput<AiModelDevelopmentClusterLustreExportConfig?>('lustreExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterLustreExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelDevelopmentClusterId = registerOutput<String>('modelDevelopmentClusterId');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    lustreExportConfig =
+        registerOutput<AiModelDevelopmentClusterLustreExportConfig?>(
+          'lustreExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterLustreExportConfig.fromMap,
+          ),
+        );
+    modelDevelopmentClusterId = registerOutput<String>(
+      'modelDevelopmentClusterId',
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<AiModelDevelopmentClusterNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterNodePool>(guardedValue, (value) => AiModelDevelopmentClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestratorSpec = registerOutput<AiModelDevelopmentClusterOrchestratorSpec>('orchestratorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterOrchestratorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<AiModelDevelopmentClusterNetwork>(
+      'network',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterNetwork.fromMap,
+      ),
+    );
+    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterNodePool.fromMap,
+        ),
+      ),
+    );
+    orchestratorSpec =
+        registerOutput<AiModelDevelopmentClusterOrchestratorSpec>(
+          'orchestratorSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterOrchestratorSpec.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>('runtimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>('runtimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterRuntime>(guardedValue, (value) => AiModelDevelopmentClusterRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>(
+      'runtimeSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterRuntimeSpec.fromMap,
+      ),
+    );
+    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>(
+      'runtimes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterRuntime.fromMap,
+        ),
+      ),
+    );
     startTime = registerOutput<String>('startTime');
     updateMode = registerOutput<String?>('updateMode');
     updateTime = registerOutput<String>('updateTime');
@@ -3034,29 +3144,114 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiModelDevelopmentCluster:AiModelDevelopmentCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>('clusterEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterEvent>(guardedValue, (value) => AiModelDevelopmentClusterClusterEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    clusterStatuses = registerOutput<List<AiModelDevelopmentClusterClusterStatus>>('clusterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterStatus>(guardedValue, (value) => AiModelDevelopmentClusterClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:vertex/aiModelDevelopmentCluster:AiModelDevelopmentCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>(
+      'clusterEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterClusterEvent.fromMap,
+        ),
+      ),
+    );
+    clusterStatuses =
+        registerOutput<List<AiModelDevelopmentClusterClusterStatus>>(
+          'clusterStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiModelDevelopmentClusterClusterStatus.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    lustreExportConfig = registerOutput<AiModelDevelopmentClusterLustreExportConfig?>('lustreExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterLustreExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelDevelopmentClusterId = registerOutput<String>('modelDevelopmentClusterId');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    lustreExportConfig =
+        registerOutput<AiModelDevelopmentClusterLustreExportConfig?>(
+          'lustreExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterLustreExportConfig.fromMap,
+          ),
+        );
+    modelDevelopmentClusterId = registerOutput<String>(
+      'modelDevelopmentClusterId',
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<AiModelDevelopmentClusterNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterNodePool>(guardedValue, (value) => AiModelDevelopmentClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestratorSpec = registerOutput<AiModelDevelopmentClusterOrchestratorSpec>('orchestratorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterOrchestratorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<AiModelDevelopmentClusterNetwork>(
+      'network',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterNetwork.fromMap,
+      ),
+    );
+    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterNodePool.fromMap,
+        ),
+      ),
+    );
+    orchestratorSpec =
+        registerOutput<AiModelDevelopmentClusterOrchestratorSpec>(
+          'orchestratorSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterOrchestratorSpec.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>('runtimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>('runtimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterRuntime>(guardedValue, (value) => AiModelDevelopmentClusterRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>(
+      'runtimeSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterRuntimeSpec.fromMap,
+      ),
+    );
+    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>(
+      'runtimes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterRuntime.fromMap,
+        ),
+      ),
+    );
     startTime = registerOutput<String>('startTime');
     updateMode = registerOutput<String?>('updateMode');
     updateTime = registerOutput<String>('updateTime');
@@ -3069,27 +3264,112 @@ class AiModelDevelopmentCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>('clusterEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterEvent>(guardedValue, (value) => AiModelDevelopmentClusterClusterEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    clusterStatuses = registerOutput<List<AiModelDevelopmentClusterClusterStatus>>('clusterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterClusterStatus>(guardedValue, (value) => AiModelDevelopmentClusterClusterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterEvents = registerOutput<List<AiModelDevelopmentClusterClusterEvent>>(
+      'clusterEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterClusterEvent.fromMap,
+        ),
+      ),
+    );
+    clusterStatuses =
+        registerOutput<List<AiModelDevelopmentClusterClusterStatus>>(
+          'clusterStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiModelDevelopmentClusterClusterStatus.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    lustreExportConfig = registerOutput<AiModelDevelopmentClusterLustreExportConfig?>('lustreExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterLustreExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelDevelopmentClusterId = registerOutput<String>('modelDevelopmentClusterId');
-    this.name = registerOutput<String>('name');
-    network = registerOutput<AiModelDevelopmentClusterNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterNodePool>(guardedValue, (value) => AiModelDevelopmentClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestratorSpec = registerOutput<AiModelDevelopmentClusterOrchestratorSpec>('orchestratorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterOrchestratorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    lustreExportConfig =
+        registerOutput<AiModelDevelopmentClusterLustreExportConfig?>(
+          'lustreExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterLustreExportConfig.fromMap,
+          ),
+        );
+    modelDevelopmentClusterId = registerOutput<String>(
+      'modelDevelopmentClusterId',
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<AiModelDevelopmentClusterNetwork>(
+      'network',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterNetwork.fromMap,
+      ),
+    );
+    nodePools = registerOutput<List<AiModelDevelopmentClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterNodePool.fromMap,
+        ),
+      ),
+    );
+    orchestratorSpec =
+        registerOutput<AiModelDevelopmentClusterOrchestratorSpec>(
+          'orchestratorSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiModelDevelopmentClusterOrchestratorSpec.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>('runtimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiModelDevelopmentClusterRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>('runtimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiModelDevelopmentClusterRuntime>(guardedValue, (value) => AiModelDevelopmentClusterRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeSpec = registerOutput<AiModelDevelopmentClusterRuntimeSpec>(
+      'runtimeSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiModelDevelopmentClusterRuntimeSpec.fromMap,
+      ),
+    );
+    runtimes = registerOutput<List<AiModelDevelopmentClusterRuntime>>(
+      'runtimes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterRuntime.fromMap,
+        ),
+      ),
+    );
     startTime = registerOutput<String>('startTime');
     updateMode = registerOutput<String?>('updateMode');
     updateTime = registerOutput<String>('updateTime');

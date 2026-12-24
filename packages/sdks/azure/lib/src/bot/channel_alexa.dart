@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_alexa_args.dart';
 import 'channel_alexa_state.dart';
 
@@ -264,10 +265,13 @@ import 'channel_alexa_state.dart';
 class ChannelAlexa extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource group where the Alexa Channel should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Alexa skill ID for the Alexa Channel.
   late final pulumi.Output<String> skillId;
 
@@ -280,11 +284,11 @@ class ChannelAlexa extends pulumi.CustomResource {
     ChannelAlexaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelAlexa:ChannelAlexa',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:bot/channelAlexa:ChannelAlexa',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     botName = registerOutput<String>('botName');
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
@@ -310,11 +314,11 @@ class ChannelAlexa extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelAlexa:ChannelAlexa',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelAlexa:ChannelAlexa',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');

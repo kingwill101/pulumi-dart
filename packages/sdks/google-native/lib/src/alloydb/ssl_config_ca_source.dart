@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Certificate Authority (CA) source. Only CA_SOURCE_MANAGED is supported currently, and is the default value.
-enum SslConfigCaSource implements pulumi.PulumiEnum<String> {
+enum SslConfigCaSource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   caSourceUnspecified("CA_SOURCE_UNSPECIFIED"),
   caSourceManaged("CA_SOURCE_MANAGED");
 
-  const SslConfigCaSource(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SslConfigCaSource fromValue(String value) {
-    for (final item in SslConfigCaSource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SslConfigCaSource value: $value');
-  }
+  static SslConfigCaSource fromValue(String value) => switch (value) {
+    "CA_SOURCE_UNSPECIFIED" => .caSourceUnspecified,
+    "CA_SOURCE_MANAGED" => .caSourceManaged,
+    _ => throw ArgumentError('Unknown SslConfigCaSource value: $value'),
+  };
 }

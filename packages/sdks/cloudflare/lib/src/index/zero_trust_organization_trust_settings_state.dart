@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ZeroTrustOrganizationTrustSettings resources.
-class ZeroTrustOrganizationTrustSettingsState {
+class const ZeroTrustOrganizationTrustSettingsState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Whether all accounts in the organization are trusted to use this account's cross-account Access resources.
-  final pulumi.Input<bool?>? grantTrustToAllAccountsInOrg;
+  final pulumi.Input<bool?>? grantTrustToAllAccountsInOrg,
+
   /// Explicit account IDs trusted to use this account's cross-account Access resources. At most 100 unique valid account IDs are accepted. Omitted from responses when empty.
-  final pulumi.Input<List<String>?>? trustingAccounts;
-
-  /// Creates a new [ZeroTrustOrganizationTrustSettingsState].
-  /// [accountId] Identifier.
-  /// [grantTrustToAllAccountsInOrg] Whether all accounts in the organization are trusted to use this account's cross-account Access resources.
-  /// [trustingAccounts] Explicit account IDs trusted to use this account's cross-account Access resources. At most 100 unique valid account IDs are accepted. Omitted from responses when empty.
-  const ZeroTrustOrganizationTrustSettingsState({
-    this.accountId,
-    this.grantTrustToAllAccountsInOrg,
-    this.trustingAccounts,
-  });
-
+  final pulumi.Input<List<String>?>? trustingAccounts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -29,11 +21,20 @@ class ZeroTrustOrganizationTrustSettingsState {
     };
   }
 
-  factory ZeroTrustOrganizationTrustSettingsState.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustOrganizationTrustSettingsState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantTrustToAllAccountsInOrg: (() { final guardedValue = map['grantTrustToAllAccountsInOrg']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      trustingAccounts: (() { final guardedValue = map['trustingAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      grantTrustToAllAccountsInOrg: pulumi.decodeOptionalInput(
+        map['grantTrustToAllAccountsInOrg'],
+        pulumi.decodeBool,
+      ),
+      trustingAccounts: pulumi.decodeOptionalInput(
+        map['trustingAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

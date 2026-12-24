@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigAgentSandboxConfig {
+class const GetClusterAddonsConfigAgentSandboxConfig({
   /// Whether the Agent Sandbox feature is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterAddonsConfigAgentSandboxConfig].
-  /// [enabled] Whether the Agent Sandbox feature is enabled.
-  const GetClusterAddonsConfigAgentSandboxConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterAddonsConfigAgentSandboxConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigAgentSandboxConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

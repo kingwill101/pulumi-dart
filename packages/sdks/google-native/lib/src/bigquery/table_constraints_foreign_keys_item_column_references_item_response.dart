@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableConstraintsForeignKeysItemColumnReferencesItemResponse {
-  final pulumi.Input<String> referencedColumn;
-  final pulumi.Input<String> referencingColumn;
-
-  /// Creates a new [TableConstraintsForeignKeysItemColumnReferencesItemResponse].
-  /// [referencedColumn] Required.
-  /// [referencingColumn] Required.
-  const TableConstraintsForeignKeysItemColumnReferencesItemResponse({
-    required this.referencedColumn,
-    required this.referencingColumn,
-  });
-
+class const TableConstraintsForeignKeysItemColumnReferencesItemResponse({
+  required final pulumi.Input<String> referencedColumn,
+  required final pulumi.Input<String> referencingColumn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'referencedColumn': referencedColumn,
@@ -21,10 +13,16 @@ class TableConstraintsForeignKeysItemColumnReferencesItemResponse {
     };
   }
 
-  factory TableConstraintsForeignKeysItemColumnReferencesItemResponse.fromMap(Map<String, dynamic> map) {
-    return TableConstraintsForeignKeysItemColumnReferencesItemResponse(
-      referencedColumn: pulumi.Input.fromValue(map['referencedColumn'] as String),
-      referencingColumn: pulumi.Input.fromValue(map['referencingColumn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referencedColumn: pulumi.decodeInput(
+        map['referencedColumn'],
+        pulumi.decodeString,
+      ),
+      referencingColumn: pulumi.decodeInput(
+        map['referencingColumn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

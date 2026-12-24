@@ -1,49 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_network_acls_filter.dart';
 
 /// {@template pulumi_ec2_get_network_acls_get_network_acls_args_doc}
 /// Arguments for getNetworkAcls.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_get_network_acls_get_network_acls_args_doc}
-class GetNetworkAclsArgs {
+class const GetNetworkAclsArgs({
   /// Custom filter block as described below.
-  final pulumi.Input<List<GetNetworkAclsFilter>?>? filters;
+  final pulumi.Input<List<GetNetworkAclsFilter>?>? filters,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// VPC ID that you want to filter from.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [GetNetworkAclsArgs].
-  /// [filters] Custom filter block as described below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
-  /// [vpcId] VPC ID that you want to filter from.
-  const GetNetworkAclsArgs({
-    this.filters,
-    this.region,
-    this.tags,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<GetNetworkAclsFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<GetNetworkAclsFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GetNetworkAclsFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetNetworkAclsFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'tags': ?tags,
       'vpcId': ?vpcId,
     };
   }
 
-  factory GetNetworkAclsArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkAclsArgs(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetNetworkAclsFilter>(guardedValue, (value) => GetNetworkAclsFilter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, GetNetworkAclsFilter.fromMap),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

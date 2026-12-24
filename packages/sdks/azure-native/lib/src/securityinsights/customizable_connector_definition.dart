@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'customizable_connections_config_response.dart';
 import 'customizable_connector_definition_args.dart';
 import 'customizable_connector_ui_config_response.dart';
@@ -607,23 +608,34 @@ import 'system_data_response.dart';
 class CustomizableConnectorDefinition extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The UiConfig for 'Customizable' connector definition kind.
-  late final pulumi.Output<CustomizableConnectionsConfigResponse?> connectionsConfig;
+  late final pulumi.Output<CustomizableConnectionsConfigResponse?>
+  connectionsConfig;
+
   /// The UiConfig for 'Customizable' connector definition kind.
-  late final pulumi.Output<CustomizableConnectorUiConfigResponse> connectorUiConfig;
+  late final pulumi.Output<CustomizableConnectorUiConfigResponse>
+  connectorUiConfig;
+
   /// Gets or sets the connector definition created date in UTC format.
   late final pulumi.Output<String?> createdTimeUtc;
+
   /// Etag of the azure resource
   late final pulumi.Output<String?> etag;
+
   /// The kind of the data connector definitions
   /// Expected value is 'Customizable'.
   late final pulumi.Output<String> kind;
+
   /// Gets or sets the connector definition last modified date in UTC format.
   late final pulumi.Output<String?> lastModifiedUtc;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -636,20 +648,36 @@ class CustomizableConnectorDefinition extends pulumi.CustomResource {
     CustomizableConnectorDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:securityinsights:CustomizableConnectorDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:securityinsights:CustomizableConnectorDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    connectionsConfig = registerOutput<CustomizableConnectionsConfigResponse?>('connectionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomizableConnectionsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorUiConfig = registerOutput<CustomizableConnectorUiConfigResponse>('connectorUiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomizableConnectorUiConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionsConfig = registerOutput<CustomizableConnectionsConfigResponse?>(
+      'connectionsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomizableConnectionsConfigResponse.fromMap,
+      ),
+    );
+    connectorUiConfig = registerOutput<CustomizableConnectorUiConfigResponse>(
+      'connectorUiConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomizableConnectorUiConfigResponse.fromMap,
+      ),
+    );
     createdTimeUtc = registerOutput<String?>('createdTimeUtc');
     etag = registerOutput<String?>('etag');
     kind = registerOutput<String>('kind');
     lastModifiedUtc = registerOutput<String?>('lastModifiedUtc');
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -663,14 +691,30 @@ class CustomizableConnectorDefinition extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    connectionsConfig = registerOutput<CustomizableConnectionsConfigResponse?>('connectionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomizableConnectionsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorUiConfig = registerOutput<CustomizableConnectorUiConfigResponse>('connectorUiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomizableConnectorUiConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionsConfig = registerOutput<CustomizableConnectionsConfigResponse?>(
+      'connectionsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomizableConnectionsConfigResponse.fromMap,
+      ),
+    );
+    connectorUiConfig = registerOutput<CustomizableConnectorUiConfigResponse>(
+      'connectorUiConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomizableConnectorUiConfigResponse.fromMap,
+      ),
+    );
     createdTimeUtc = registerOutput<String?>('createdTimeUtc');
     etag = registerOutput<String?>('etag');
     kind = registerOutput<String>('kind');
     lastModifiedUtc = registerOutput<String?>('lastModifiedUtc');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

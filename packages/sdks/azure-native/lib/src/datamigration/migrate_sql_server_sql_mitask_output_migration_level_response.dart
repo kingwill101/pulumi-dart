@@ -1,97 +1,113 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'orphaned_user_info_response.dart';
 import 'reportable_exception_response.dart';
 import 'start_migration_scenario_server_role_result_response.dart';
 
-class MigrateSqlServerSqlMITaskOutputMigrationLevelResponse {
+class const MigrateSqlServerSqlMITaskOutputMigrationLevelResponse({
   /// Selected agent jobs as a map from name to id
-  final pulumi.Input<Map<String, String>> agentJobs;
+  required final pulumi.Input<Map<String, String>> agentJobs,
+
   /// Selected databases as a map from database name to database id
-  final pulumi.Input<Map<String, String>> databases;
+  required final pulumi.Input<Map<String, String>> databases,
+
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Migration exceptions and warnings.
-  final pulumi.Input<List<ReportableExceptionResponse>> exceptionsAndWarnings;
+  required final pulumi.Input<List<ReportableExceptionResponse>>
+  exceptionsAndWarnings,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Selected logins as a map from name to id
-  final pulumi.Input<Map<String, String>> logins;
+  required final pulumi.Input<Map<String, String>> logins,
+
   /// Migration progress message
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// List of orphaned users.
-  final pulumi.Input<List<OrphanedUserInfoResponse>> orphanedUsersInfo;
+  required final pulumi.Input<List<OrphanedUserInfoResponse>> orphanedUsersInfo,
+
   /// Result type
   /// Expected value is 'MigrationLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Map of server role migration results.
-  final pulumi.Input<Map<String, StartMigrationScenarioServerRoleResultResponse>> serverRoleResults;
+  required final pulumi.Input<
+    Map<String, StartMigrationScenarioServerRoleResultResponse>
+  >
+  serverRoleResults,
+
   /// Source server brand version
-  final pulumi.Input<String> sourceServerBrandVersion;
+  required final pulumi.Input<String> sourceServerBrandVersion,
+
   /// Source server version
-  final pulumi.Input<String> sourceServerVersion;
+  required final pulumi.Input<String> sourceServerVersion,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Current state of migration
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Current status of migration
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Target server brand version
-  final pulumi.Input<String> targetServerBrandVersion;
+  required final pulumi.Input<String> targetServerBrandVersion,
+
   /// Target server version
-  final pulumi.Input<String> targetServerVersion;
-
-  /// Creates a new [MigrateSqlServerSqlMITaskOutputMigrationLevelResponse].
-  /// [agentJobs] Selected agent jobs as a map from name to id
-  /// [databases] Selected databases as a map from database name to database id
-  /// [endedOn] Migration end time
-  /// [exceptionsAndWarnings] Migration exceptions and warnings.
-  /// [id] Result identifier
-  /// [logins] Selected logins as a map from name to id
-  /// [message] Migration progress message
-  /// [orphanedUsersInfo] List of orphaned users.
-  /// [resultType] Result type
-  /// [serverRoleResults] Map of server role migration results.
-  /// [sourceServerBrandVersion] Source server brand version
-  /// [sourceServerVersion] Source server version
-  /// [startedOn] Migration start time
-  /// [state] Current state of migration
-  /// [status] Current status of migration
-  /// [targetServerBrandVersion] Target server brand version
-  /// [targetServerVersion] Target server version
-  const MigrateSqlServerSqlMITaskOutputMigrationLevelResponse({
-    required this.agentJobs,
-    required this.databases,
-    required this.endedOn,
-    required this.exceptionsAndWarnings,
-    required this.id,
-    required this.logins,
-    required this.message,
-    required this.orphanedUsersInfo,
-    required this.resultType,
-    required this.serverRoleResults,
-    required this.sourceServerBrandVersion,
-    required this.sourceServerVersion,
-    required this.startedOn,
-    required this.state,
-    required this.status,
-    required this.targetServerBrandVersion,
-    required this.targetServerVersion,
-  });
-
+  required final pulumi.Input<String> targetServerVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentJobs': agentJobs,
       'databases': databases,
       'endedOn': endedOn,
-      'exceptionsAndWarnings': pulumi.Input.mapInputValue<List<ReportableExceptionResponse>, List<Map<String, dynamic>>>(exceptionsAndWarnings, (value) => pulumi.Input.encodeList<ReportableExceptionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exceptionsAndWarnings':
+          pulumi.Input.mapInputValue<
+            List<ReportableExceptionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            exceptionsAndWarnings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReportableExceptionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'id': id,
       'logins': logins,
       'message': message,
-      'orphanedUsersInfo': pulumi.Input.mapInputValue<List<OrphanedUserInfoResponse>, List<Map<String, dynamic>>>(orphanedUsersInfo, (value) => pulumi.Input.encodeList<OrphanedUserInfoResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'orphanedUsersInfo':
+          pulumi.Input.mapInputValue<
+            List<OrphanedUserInfoResponse>,
+            List<Map<String, dynamic>>
+          >(
+            orphanedUsersInfo,
+            (value) =>
+                pulumi.Input.encodeList<
+                  OrphanedUserInfoResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'resultType': resultType,
-      'serverRoleResults': pulumi.Input.mapInputValue<Map<String, StartMigrationScenarioServerRoleResultResponse>, Map<String, Map<String, dynamic>>>(serverRoleResults, (value) => pulumi.Input.encodeMapValues<StartMigrationScenarioServerRoleResultResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'serverRoleResults':
+          pulumi.Input.mapInputValue<
+            Map<String, StartMigrationScenarioServerRoleResultResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            serverRoleResults,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  StartMigrationScenarioServerRoleResultResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'sourceServerBrandVersion': sourceServerBrandVersion,
       'sourceServerVersion': sourceServerVersion,
       'startedOn': startedOn,
@@ -102,25 +118,60 @@ class MigrateSqlServerSqlMITaskOutputMigrationLevelResponse {
     };
   }
 
-  factory MigrateSqlServerSqlMITaskOutputMigrationLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateSqlServerSqlMITaskOutputMigrationLevelResponse(
-      agentJobs: pulumi.Input.fromValue((map['agentJobs'] as Map).cast<String, String>()),
-      databases: pulumi.Input.fromValue((map['databases'] as Map).cast<String, String>()),
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      exceptionsAndWarnings: pulumi.Input.fromValue(pulumi.Input.decodeList<ReportableExceptionResponse>(map['exceptionsAndWarnings']!, (value) => ReportableExceptionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      logins: pulumi.Input.fromValue((map['logins'] as Map).cast<String, String>()),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      orphanedUsersInfo: pulumi.Input.fromValue(pulumi.Input.decodeList<OrphanedUserInfoResponse>(map['orphanedUsersInfo']!, (value) => OrphanedUserInfoResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      serverRoleResults: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<StartMigrationScenarioServerRoleResultResponse>(map['serverRoleResults']!, (value) => StartMigrationScenarioServerRoleResultResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      sourceServerBrandVersion: pulumi.Input.fromValue(map['sourceServerBrandVersion'] as String),
-      sourceServerVersion: pulumi.Input.fromValue(map['sourceServerVersion'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      targetServerBrandVersion: pulumi.Input.fromValue(map['targetServerBrandVersion'] as String),
-      targetServerVersion: pulumi.Input.fromValue(map['targetServerVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentJobs: pulumi.decodeInput(
+        map['agentJobs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      databases: pulumi.decodeInput(
+        map['databases'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      exceptionsAndWarnings: pulumi.decodeInput(
+        map['exceptionsAndWarnings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ReportableExceptionResponse.fromMap),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      logins: pulumi.decodeInput(
+        map['logins'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      orphanedUsersInfo: pulumi.decodeInput(
+        map['orphanedUsersInfo'],
+        (value) =>
+            pulumi.decodeObjectList(value, OrphanedUserInfoResponse.fromMap),
+      ),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      serverRoleResults: pulumi.decodeInput(
+        map['serverRoleResults'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          StartMigrationScenarioServerRoleResultResponse.fromMap,
+        ),
+      ),
+      sourceServerBrandVersion: pulumi.decodeInput(
+        map['sourceServerBrandVersion'],
+        pulumi.decodeString,
+      ),
+      sourceServerVersion: pulumi.decodeInput(
+        map['sourceServerVersion'],
+        pulumi.decodeString,
+      ),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      targetServerBrandVersion: pulumi.decodeInput(
+        map['targetServerBrandVersion'],
+        pulumi.decodeString,
+      ),
+      targetServerVersion: pulumi.decodeInput(
+        map['targetServerVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

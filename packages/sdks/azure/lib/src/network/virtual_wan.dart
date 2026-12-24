@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_wan_args.dart';
 import 'virtual_wan_state.dart';
 
@@ -182,18 +183,25 @@ import 'virtual_wan_state.dart';
 class VirtualWan extends pulumi.CustomResource {
   /// Boolean flag to specify whether branch to branch traffic is allowed. Defaults to `true`.
   late final pulumi.Output<bool?> allowBranchToBranchTraffic;
+
   /// Boolean flag to specify whether VPN encryption is disabled. Defaults to `false`.
   late final pulumi.Output<bool?> disableVpnEncryption;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Virtual WAN. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the Office365 local breakout category. Possible values include: `Optimize`, `OptimizeAndAllow`, `All`, `None`. Defaults to `None`.
   late final pulumi.Output<String?> office365LocalBreakoutCategory;
+
   /// The name of the resource group in which to create the Virtual WAN. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Virtual WAN.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Virtual WAN type. Possible Values include: `Basic` and `Standard`. Defaults to `Standard`.
   late final pulumi.Output<String?> type;
 
@@ -206,18 +214,28 @@ class VirtualWan extends pulumi.CustomResource {
     VirtualWanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualWan:VirtualWan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    allowBranchToBranchTraffic = registerOutput<bool?>('allowBranchToBranchTraffic');
+         'azure:network/virtualWan:VirtualWan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    allowBranchToBranchTraffic = registerOutput<bool?>(
+      'allowBranchToBranchTraffic',
+    );
     disableVpnEncryption = registerOutput<bool?>('disableVpnEncryption');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    office365LocalBreakoutCategory = registerOutput<String?>('office365LocalBreakoutCategory');
+    office365LocalBreakoutCategory = registerOutput<String?>(
+      'office365LocalBreakoutCategory',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -240,18 +258,28 @@ class VirtualWan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualWan:VirtualWan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowBranchToBranchTraffic = registerOutput<bool?>('allowBranchToBranchTraffic');
+         'azure:network/virtualWan:VirtualWan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowBranchToBranchTraffic = registerOutput<bool?>(
+      'allowBranchToBranchTraffic',
+    );
     disableVpnEncryption = registerOutput<bool?>('disableVpnEncryption');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    office365LocalBreakoutCategory = registerOutput<String?>('office365LocalBreakoutCategory');
+    office365LocalBreakoutCategory = registerOutput<String?>(
+      'office365LocalBreakoutCategory',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -264,13 +292,23 @@ class VirtualWan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowBranchToBranchTraffic = registerOutput<bool?>('allowBranchToBranchTraffic');
+    allowBranchToBranchTraffic = registerOutput<bool?>(
+      'allowBranchToBranchTraffic',
+    );
     disableVpnEncryption = registerOutput<bool?>('disableVpnEncryption');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    office365LocalBreakoutCategory = registerOutput<String?>('office365LocalBreakoutCategory');
+    name = registerOutput<String>('name');
+    office365LocalBreakoutCategory = registerOutput<String?>(
+      'office365LocalBreakoutCategory',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 }

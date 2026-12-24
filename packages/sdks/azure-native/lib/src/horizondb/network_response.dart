@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network properties.
-class NetworkResponse {
+class const NetworkResponse({
   /// The flag indicating whether public ip is requested.
-  final pulumi.Input<String> publicNetworkAccess;
-
-  /// Creates a new [NetworkResponse].
-  /// [publicNetworkAccess] The flag indicating whether public ip is requested.
-  const NetworkResponse({
-    required this.publicNetworkAccess,
-  });
-
+  required final pulumi.Input<String> publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicNetworkAccess': publicNetworkAccess,
-    };
+    return <String, dynamic>{'publicNetworkAccess': publicNetworkAccess};
   }
 
-  factory NetworkResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkResponse(
-      publicNetworkAccess: pulumi.Input.fromValue(map['publicNetworkAccess'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicNetworkAccess: pulumi.decodeInput(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

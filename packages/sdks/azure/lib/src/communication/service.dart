@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_state.dart';
 
@@ -182,20 +183,28 @@ import 'service_state.dart';
 class Service extends pulumi.CustomResource {
   /// The location where the Communication service stores its data at rest. Possible values are `Africa`, `Asia Pacific`, `Australia`, `Brazil`, `Canada`, `Europe`, `France`, `Germany`, `India`, `Japan`, `Korea`, `Norway`, `Switzerland`, `UAE`, `UK`, `usgov` and `United States`. Changing this forces a new Communication Service to be created.
   late final pulumi.Output<String?> dataLocation;
+
   /// The hostname of the Communication Service
   late final pulumi.Output<String> hostname;
+
   /// The name of the Communication Service resource. Changing this forces a new Communication Service to be created.
   late final pulumi.Output<String> name;
+
   /// The primary connection string of the Communication Service.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The primary key of the Communication Service.
   late final pulumi.Output<String> primaryKey;
+
   /// The name of the Resource Group where the Communication Service should exist. Changing this forces a new Communication Service to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The secondary connection string of the Communication Service.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The secondary key of the Communication Service.
   late final pulumi.Output<String> secondaryKey;
+
   /// A mapping of tags which should be assigned to the Communication Service.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -208,21 +217,38 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:communication/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryKey', 'secondaryConnectionString', 'secondaryKey'],
-        ) {
+         'azure:communication/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryKey',
+         ],
+       ) {
     dataLocation = registerOutput<String?>('dataLocation');
     hostname = registerOutput<String>('hostname');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -244,20 +270,32 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:communication/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:communication/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataLocation = registerOutput<String?>('dataLocation');
     hostname = registerOutput<String>('hostname');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -267,17 +305,34 @@ class Service extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryKey', 'secondaryConnectionString', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     dataLocation = registerOutput<String?>('dataLocation');
     hostname = registerOutput<String>('hostname');
-    this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    name = registerOutput<String>('name');
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

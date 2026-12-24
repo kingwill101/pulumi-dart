@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_health_aggregation_policy_args.dart';
 import 'region_health_aggregation_policy_state.dart';
 
@@ -179,6 +180,7 @@ import 'region_health_aggregation_policy_state.dart';
 class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -186,9 +188,11 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you
   /// create the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of this resource. A hash of the contents stored in this object.
   /// This field is used in optimistic locking. This field will be ignored when
   /// inserting a `HealthAggregationPolicy`. An up-to-date fingerprint
@@ -197,6 +201,7 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// the latest fingerprint, make a `get()` request to retrieve the
   /// RegionHealthAggregationPolicy.
   late final pulumi.Output<String> fingerprint;
+
   /// Can only be set if the `policyType` field is
   /// `BACKEND_SERVICE_POLICY`. Specifies the threshold (as a
   /// percentage) of healthy endpoints required in order to consider the
@@ -209,6 +214,7 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// endpoints within a Network Endpoint Group or instances within an Instance
   /// Group.
   late final pulumi.Output<int?> healthyPercentThreshold;
+
   /// Can only be set if the `policyType` field is
   /// `BACKEND_SERVICE_POLICY`. Specifies the minimum number of
   /// healthy endpoints required in order to consider the aggregated health
@@ -221,6 +227,7 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// network endpoints within a Network Endpoint Group or instances within an
   /// Instance Group.
   late final pulumi.Output<int?> minHealthyThreshold;
+
   /// Name of the resource. Provided by the client when the resource is created.
   /// The name must be 1-63 characters long, and comply with RFC1035.
   /// Specifically, the name must be 1-63 characters long and match the regular
@@ -229,6 +236,7 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// be a dash, lowercase letter, or digit, except the last character, which
   /// cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Specifies the type of the healthAggregationPolicy. The only allowed value
   /// for global resources is `DNS_PUBLIC_IP_POLICY`. The only allowed
   /// value for regional resources is `BACKEND_SERVICE_POLICY`. Must
@@ -237,11 +245,14 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
   /// Default value is `BACKEND_SERVICE_POLICY`.
   /// Possible values are: `DNS_PUBLIC_IP_POLICY`, `BACKEND_SERVICE_POLICY`.
   late final pulumi.Output<String?> policyType;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// URL of the region where the health aggregation policy resides.
   late final pulumi.Output<String> region;
+
   /// Server-defined URL with id for the resource.
   late final pulumi.Output<String> selfLinkWithId;
 
@@ -254,11 +265,11 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
     RegionHealthAggregationPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionHealthAggregationPolicy:RegionHealthAggregationPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionHealthAggregationPolicy:RegionHealthAggregationPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -291,11 +302,11 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionHealthAggregationPolicy:RegionHealthAggregationPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionHealthAggregationPolicy:RegionHealthAggregationPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -324,7 +335,7 @@ class RegionHealthAggregationPolicy extends pulumi.CustomResource {
     fingerprint = registerOutput<String>('fingerprint');
     healthyPercentThreshold = registerOutput<int?>('healthyPercentThreshold');
     minHealthyThreshold = registerOutput<int?>('minHealthyThreshold');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyType = registerOutput<String?>('policyType');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');

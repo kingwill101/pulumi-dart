@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository {
+class const RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository({
   /// Specific uri to the registry, e.g. `"https://pypi.io"`
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository].
-  /// [uri] Specific uri to the registry, e.g. `"https://pypi.io"`
-  const RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository.fromMap(Map<String, dynamic> map) {
-    return RepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

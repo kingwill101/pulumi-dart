@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Assignment metadata
-class MetadataAssignment {
+class const MetadataAssignment({
   /// Deprecated assignment
-  final pulumi.Input<bool?>? deprecated;
+  final pulumi.Input<bool?>? deprecated,
+
   /// The entities this metadata schema component gets applied to.
-  final pulumi.Input<dynamic>? entity;
+  final pulumi.Input<dynamic>? entity,
+
   /// Required assignment
-  final pulumi.Input<bool?>? required;
-
-  /// Creates a new [MetadataAssignment].
-  /// [deprecated] Deprecated assignment
-  /// [entity] The entities this metadata schema component gets applied to.
-  /// [required] Required assignment
-  const MetadataAssignment({
-    this.deprecated,
-    this.entity,
-    this.required,
-  });
-
+  final pulumi.Input<bool?>? required,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deprecated': ?deprecated,
@@ -29,11 +21,14 @@ class MetadataAssignment {
     };
   }
 
-  factory MetadataAssignment.fromMap(Map<String, dynamic> map) {
-    return MetadataAssignment(
-      deprecated: (() { final guardedValue = map['deprecated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      entity: (() { final guardedValue = map['entity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deprecated: pulumi.decodeOptionalInput(
+        map['deprecated'],
+        pulumi.decodeBool,
+      ),
+      entity: pulumi.decodeOptionalInput(map['entity'], (value) => value),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
     );
   }
 }

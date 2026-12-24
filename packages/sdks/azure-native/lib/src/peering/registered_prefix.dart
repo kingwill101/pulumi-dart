@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registered_prefix_args.dart';
 
 /// The customer's prefix that is registered by the peering service provider.
@@ -161,18 +162,25 @@ import 'registered_prefix_args.dart';
 class RegisteredPrefix extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The error message associated with the validation state, if any.
   late final pulumi.Output<String> errorMessage;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// The peering service prefix key that is to be shared with the customer.
   late final pulumi.Output<String> peeringServicePrefixKey;
+
   /// The customer's prefix from which traffic originates.
   late final pulumi.Output<String?> prefix;
+
   /// The prefix validation state.
   late final pulumi.Output<String> prefixValidationState;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The type of the resource.
   late final pulumi.Output<String> type;
 
@@ -185,11 +193,11 @@ class RegisteredPrefix extends pulumi.CustomResource {
     RegisteredPrefixArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:peering:RegisteredPrefix',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:peering:RegisteredPrefix',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     errorMessage = registerOutput<String>('errorMessage');
     this.name = registerOutput<String>('name');
@@ -211,7 +219,7 @@ class RegisteredPrefix extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     errorMessage = registerOutput<String>('errorMessage');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     peeringServicePrefixKey = registerOutput<String>('peeringServicePrefixKey');
     prefix = registerOutput<String?>('prefix');
     prefixValidationState = registerOutput<String>('prefixValidationState');

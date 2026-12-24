@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_predefined_profile_args.dart';
 import 'zero_trust_dlp_predefined_profile_entry.dart';
 import 'zero_trust_dlp_predefined_profile_state.dart';
@@ -232,9 +233,11 @@ class ZeroTrustDlpPredefinedProfile extends pulumi.CustomResource {
   late final pulumi.Output<String> confidenceThreshold;
   late final pulumi.Output<List<String>?> enabledEntries;
   late final pulumi.Output<List<ZeroTrustDlpPredefinedProfileEntry>> entries;
+
   /// The name of the predefined profile.
   late final pulumi.Output<String> name;
   late final pulumi.Output<bool> ocrEnabled;
+
   /// Whether this profile can be accessed by anyone.
   late final pulumi.Output<bool> openAccess;
   late final pulumi.Output<String> profileId;
@@ -248,17 +251,32 @@ class ZeroTrustDlpPredefinedProfile extends pulumi.CustomResource {
     ZeroTrustDlpPredefinedProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpPredefinedProfile:ZeroTrustDlpPredefinedProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpPredefinedProfile:ZeroTrustDlpPredefinedProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    enabledEntries = registerOutput<List<String>?>('enabledEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpPredefinedProfileEntry>(guardedValue, (value) => ZeroTrustDlpPredefinedProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    enabledEntries = registerOutput<List<String>?>(
+      'enabledEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpPredefinedProfileEntry.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
@@ -284,17 +302,32 @@ class ZeroTrustDlpPredefinedProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpPredefinedProfile:ZeroTrustDlpPredefinedProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpPredefinedProfile:ZeroTrustDlpPredefinedProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    enabledEntries = registerOutput<List<String>?>('enabledEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpPredefinedProfileEntry>(guardedValue, (value) => ZeroTrustDlpPredefinedProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    enabledEntries = registerOutput<List<String>?>(
+      'enabledEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpPredefinedProfileEntry.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
@@ -314,9 +347,24 @@ class ZeroTrustDlpPredefinedProfile extends pulumi.CustomResource {
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    enabledEntries = registerOutput<List<String>?>('enabledEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpPredefinedProfileEntry>(guardedValue, (value) => ZeroTrustDlpPredefinedProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    enabledEntries = registerOutput<List<String>?>(
+      'enabledEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    entries = registerOutput<List<ZeroTrustDlpPredefinedProfileEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpPredefinedProfileEntry.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
     profileId = registerOutput<String>('profileId');

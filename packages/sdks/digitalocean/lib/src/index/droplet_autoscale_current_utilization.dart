@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DropletAutoscaleCurrentUtilization {
+class const DropletAutoscaleCurrentUtilization({
   /// Average CPU utilization
-  final pulumi.Input<double?>? cpu;
+  final pulumi.Input<double?>? cpu,
+
   /// Average Memory utilization
-  final pulumi.Input<double?>? memory;
-
-  /// Creates a new [DropletAutoscaleCurrentUtilization].
-  /// [cpu] Average CPU utilization
-  /// [memory] Average Memory utilization
-  const DropletAutoscaleCurrentUtilization({
-    this.cpu,
-    this.memory,
-  });
-
+  final pulumi.Input<double?>? memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': ?cpu,
-      'memory': ?memory,
-    };
+    return <String, dynamic>{'cpu': ?cpu, 'memory': ?memory};
   }
 
-  factory DropletAutoscaleCurrentUtilization.fromMap(Map<String, dynamic> map) {
-    return DropletAutoscaleCurrentUtilization(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      memory: (() { final guardedValue = map['memory']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeNumber),
+      memory: pulumi.decodeOptionalInput(map['memory'], pulumi.decodeNumber),
     );
   }
 }

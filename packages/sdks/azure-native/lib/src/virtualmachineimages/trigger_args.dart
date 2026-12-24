@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Trigger.
 /// {@endtemplate}
 /// {@macro pulumi_virtualmachineimages_trigger_args_doc}
-class TriggerArgs {
+class const TriggerArgs({
   /// The name of the image Template
-  final pulumi.Input<String> imageTemplateName;
+  required final pulumi.Input<String> imageTemplateName,
+
   /// The kind of trigger.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the trigger
-  final pulumi.Input<String?>? triggerName;
-
-  /// Creates a new [TriggerArgs].
-  /// [imageTemplateName] The name of the image Template
-  /// [kind] The kind of trigger.
-  /// [resourceGroupName] The name of the resource group.
-  /// [triggerName] The name of the trigger
-  const TriggerArgs({
-    required this.imageTemplateName,
-    required this.kind,
-    required this.resourceGroupName,
-    this.triggerName,
-  });
-
+  final pulumi.Input<String?>? triggerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageTemplateName': imageTemplateName,
@@ -37,12 +28,21 @@ class TriggerArgs {
     };
   }
 
-  factory TriggerArgs.fromMap(Map<String, dynamic> map) {
-    return TriggerArgs(
-      imageTemplateName: pulumi.Input.fromValue(map['imageTemplateName'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      triggerName: (() { final guardedValue = map['triggerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageTemplateName: pulumi.decodeInput(
+        map['imageTemplateName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeOptionalInput(
+        map['triggerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

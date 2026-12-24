@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_gateway_connection_args.dart';
 import 'action_gateway_connection_authorization.dart';
 import 'action_gateway_connection_state.dart';
@@ -473,31 +474,45 @@ import 'action_gateway_connection_vpc.dart';
 /// to match the imported values before you apply.
 class ActionGatewayConnection extends pulumi.CustomResource {
   /// The authorization the account holder still has to complete. Set only while the connection is pending.
-  late final pulumi.Output<List<ActionGatewayConnectionAuthorization>> authorizations;
+  late final pulumi.Output<List<ActionGatewayConnectionAuthorization>>
+  authorizations;
+
   /// A map of values for the provider's connection parameters, such as `siteUrl` for Jira.
   late final pulumi.Output<Map<String, String>?> connectionParameters;
+
   /// When the connection was created.
   late final pulumi.Output<String> createdAt;
+
   /// The ID of a `digitalocean.ActionGatewayProviderCredential`, such as your own OAuth application or an API key, to connect through. When omitted, DigitalOcean's shared OAuth application is used.
   late final pulumi.Output<String?> credentialId;
+
   /// The kind of credential the connection uses: `digitaloceanOauth`, `privateOauth`, or `teamApiKey`.
   late final pulumi.Output<String> credentialKind;
+
   /// When the account holder completed authorization.
   late final pulumi.Output<String> grantedAt;
+
   /// The DigitalOcean user ID of the user who created the connection.
   late final pulumi.Output<String> owningUserId;
+
   /// The OAuth scopes to request. When omitted or empty, every scope the provider offers is requested. Ignored for API-key credentials.
   late final pulumi.Output<List<String>> scopes;
+
   /// The status of the authorization.
   late final pulumi.Output<String> status;
+
   /// The slug of the tool provider, such as `github` or `jira`. The `digitalocean.getActionGatewayProviders` data source lists the available providers.
   late final pulumi.Output<String> toolProvider;
+
   /// The human-readable name of the tool provider.
   late final pulumi.Output<String> toolProviderDisplayName;
+
   /// When the connection was last modified.
   late final pulumi.Output<String> updatedAt;
+
   /// The actor ID the connection acts for: 1 to 64 characters from `[A-Za-z0-9._-]`. Use the actor ID of the sessions that need this account.
   late final pulumi.Output<String> userId;
+
   /// Routes the connection's calls through a VPC. VPC networking must be enabled for your team.
   late final pulumi.Output<ActionGatewayConnectionVpc?> vpc;
 
@@ -510,25 +525,50 @@ class ActionGatewayConnection extends pulumi.CustomResource {
     ActionGatewayConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayConnection:ActionGatewayConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayConnectionAuthorization>(guardedValue, (value) => ActionGatewayConnectionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
-    connectionParameters = registerOutput<Map<String, String>?>('connectionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'digitalocean:index/actionGatewayConnection:ActionGatewayConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActionGatewayConnectionAuthorization.fromMap,
+        ),
+      ),
+    );
+    connectionParameters = registerOutput<Map<String, String>?>(
+      'connectionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     credentialId = registerOutput<String?>('credentialId');
     credentialKind = registerOutput<String>('credentialKind');
     grantedAt = registerOutput<String>('grantedAt');
     owningUserId = registerOutput<String>('owningUserId');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     toolProvider = registerOutput<String>('toolProvider');
     toolProviderDisplayName = registerOutput<String>('toolProviderDisplayName');
     updatedAt = registerOutput<String>('updatedAt');
     userId = registerOutput<String>('userId');
-    vpc = registerOutput<ActionGatewayConnectionVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayConnectionVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpc = registerOutput<ActionGatewayConnectionVpc?>(
+      'vpc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActionGatewayConnectionVpc.fromMap),
+    );
   }
 
   /// Gets an existing [ActionGatewayConnection] resource's state with the given [name] and [id].
@@ -550,25 +590,50 @@ class ActionGatewayConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayConnection:ActionGatewayConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayConnectionAuthorization>(guardedValue, (value) => ActionGatewayConnectionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
-    connectionParameters = registerOutput<Map<String, String>?>('connectionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'digitalocean:index/actionGatewayConnection:ActionGatewayConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActionGatewayConnectionAuthorization.fromMap,
+        ),
+      ),
+    );
+    connectionParameters = registerOutput<Map<String, String>?>(
+      'connectionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     credentialId = registerOutput<String?>('credentialId');
     credentialKind = registerOutput<String>('credentialKind');
     grantedAt = registerOutput<String>('grantedAt');
     owningUserId = registerOutput<String>('owningUserId');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     toolProvider = registerOutput<String>('toolProvider');
     toolProviderDisplayName = registerOutput<String>('toolProviderDisplayName');
     updatedAt = registerOutput<String>('updatedAt');
     userId = registerOutput<String>('userId');
-    vpc = registerOutput<ActionGatewayConnectionVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayConnectionVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpc = registerOutput<ActionGatewayConnectionVpc?>(
+      'vpc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActionGatewayConnectionVpc.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ActionGatewayConnection] resource.
@@ -580,19 +645,44 @@ class ActionGatewayConnection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGatewayConnectionAuthorization>(guardedValue, (value) => ActionGatewayConnectionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
-    connectionParameters = registerOutput<Map<String, String>?>('connectionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    authorizations = registerOutput<List<ActionGatewayConnectionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActionGatewayConnectionAuthorization.fromMap,
+        ),
+      ),
+    );
+    connectionParameters = registerOutput<Map<String, String>?>(
+      'connectionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     credentialId = registerOutput<String?>('credentialId');
     credentialKind = registerOutput<String>('credentialKind');
     grantedAt = registerOutput<String>('grantedAt');
     owningUserId = registerOutput<String>('owningUserId');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     toolProvider = registerOutput<String>('toolProvider');
     toolProviderDisplayName = registerOutput<String>('toolProviderDisplayName');
     updatedAt = registerOutput<String>('updatedAt');
     userId = registerOutput<String>('userId');
-    vpc = registerOutput<ActionGatewayConnectionVpc?>('vpc', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActionGatewayConnectionVpc.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpc = registerOutput<ActionGatewayConnectionVpc?>(
+      'vpc',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActionGatewayConnectionVpc.fromMap),
+    );
   }
 }

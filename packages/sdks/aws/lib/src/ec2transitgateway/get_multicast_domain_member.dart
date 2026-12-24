@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMulticastDomainMember {
+class const GetMulticastDomainMember({
   /// The IP address assigned to the transit gateway multicast group.
-  final pulumi.Input<String> groupIpAddress;
+  required final pulumi.Input<String> groupIpAddress,
+
   /// The group members' network interface ID.
-  final pulumi.Input<String> networkInterfaceId;
-
-  /// Creates a new [GetMulticastDomainMember].
-  /// [groupIpAddress] The IP address assigned to the transit gateway multicast group.
-  /// [networkInterfaceId] The group members' network interface ID.
-  const GetMulticastDomainMember({
-    required this.groupIpAddress,
-    required this.networkInterfaceId,
-  });
-
+  required final pulumi.Input<String> networkInterfaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupIpAddress': groupIpAddress,
@@ -23,10 +16,16 @@ class GetMulticastDomainMember {
     };
   }
 
-  factory GetMulticastDomainMember.fromMap(Map<String, dynamic> map) {
-    return GetMulticastDomainMember(
-      groupIpAddress: pulumi.Input.fromValue(map['groupIpAddress'] as String),
-      networkInterfaceId: pulumi.Input.fromValue(map['networkInterfaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIpAddress: pulumi.decodeInput(
+        map['groupIpAddress'],
+        pulumi.decodeString,
+      ),
+      networkInterfaceId: pulumi.decodeInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

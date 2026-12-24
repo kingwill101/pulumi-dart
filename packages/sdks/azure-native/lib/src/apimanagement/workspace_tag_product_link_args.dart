@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspaceTagProductLink.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_workspace_tag_product_link_args_doc}
-class WorkspaceTagProductLinkArgs {
+class const WorkspaceTagProductLinkArgs({
   /// Full resource Id of a product.
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// Tag-product link identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? productLinkId;
+  final pulumi.Input<String?>? productLinkId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Tag identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> tagId;
+  required final pulumi.Input<String> tagId,
+
   /// Workspace identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [WorkspaceTagProductLinkArgs].
-  /// [productId] Full resource Id of a product.
-  /// [productLinkId] Tag-product link identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [tagId] Tag identifier. Must be unique in the current API Management service instance.
-  /// [workspaceId] Workspace identifier. Must be unique in the current API Management service instance.
-  const WorkspaceTagProductLinkArgs({
-    required this.productId,
-    this.productLinkId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.tagId,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'productId': productId,
@@ -47,14 +36,20 @@ class WorkspaceTagProductLinkArgs {
     };
   }
 
-  factory WorkspaceTagProductLinkArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceTagProductLinkArgs(
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      productLinkId: (() { final guardedValue = map['productLinkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      tagId: pulumi.Input.fromValue(map['tagId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      productLinkId: pulumi.decodeOptionalInput(
+        map['productLinkId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      tagId: pulumi.decodeInput(map['tagId'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

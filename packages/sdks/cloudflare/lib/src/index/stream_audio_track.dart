@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_audio_track_args.dart';
 import 'stream_audio_track_audio.dart';
 import 'stream_audio_track_state.dart';
@@ -151,19 +152,26 @@ import 'stream_audio_track_state.dart';
 class StreamAudioTrack extends pulumi.CustomResource {
   /// The account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The unique identifier for an additional audio track.
   late final pulumi.Output<String?> audioIdentifier;
+
   /// Array of audio tracks for the video.
   late final pulumi.Output<List<StreamAudioTrackAudio>> audios;
+
   /// Denotes whether the audio track will be played by default in a player.
   late final pulumi.Output<bool> default_;
+
   /// A Cloudflare-generated unique identifier for a media item.
   late final pulumi.Output<String> identifier;
+
   /// A string to uniquely identify the track amongst other audio track labels for the specified video.
   late final pulumi.Output<String?> label;
+
   /// Specifies the processing status of the video.
   /// Available values: "queued", "ready", "error".
   late final pulumi.Output<String> status;
+
   /// A Cloudflare-generated unique identifier for a media item.
   late final pulumi.Output<String> uid;
 
@@ -176,14 +184,21 @@ class StreamAudioTrack extends pulumi.CustomResource {
     StreamAudioTrackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamAudioTrack:StreamAudioTrack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/streamAudioTrack:StreamAudioTrack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     audioIdentifier = registerOutput<String?>('audioIdentifier');
-    audios = registerOutput<List<StreamAudioTrackAudio>>('audios', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamAudioTrackAudio>(guardedValue, (value) => StreamAudioTrackAudio.fromMap((value as Map).cast<String, dynamic>())); });
+    audios = registerOutput<List<StreamAudioTrackAudio>>(
+      'audios',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StreamAudioTrackAudio.fromMap),
+      ),
+    );
     default_ = registerOutput<bool>('default');
     identifier = registerOutput<String>('identifier');
     label = registerOutput<String?>('label');
@@ -210,14 +225,21 @@ class StreamAudioTrack extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamAudioTrack:StreamAudioTrack',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamAudioTrack:StreamAudioTrack',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     audioIdentifier = registerOutput<String?>('audioIdentifier');
-    audios = registerOutput<List<StreamAudioTrackAudio>>('audios', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamAudioTrackAudio>(guardedValue, (value) => StreamAudioTrackAudio.fromMap((value as Map).cast<String, dynamic>())); });
+    audios = registerOutput<List<StreamAudioTrackAudio>>(
+      'audios',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StreamAudioTrackAudio.fromMap),
+      ),
+    );
     default_ = registerOutput<bool>('default');
     identifier = registerOutput<String>('identifier');
     label = registerOutput<String?>('label');
@@ -236,7 +258,14 @@ class StreamAudioTrack extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     audioIdentifier = registerOutput<String?>('audioIdentifier');
-    audios = registerOutput<List<StreamAudioTrackAudio>>('audios', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamAudioTrackAudio>(guardedValue, (value) => StreamAudioTrackAudio.fromMap((value as Map).cast<String, dynamic>())); });
+    audios = registerOutput<List<StreamAudioTrackAudio>>(
+      'audios',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StreamAudioTrackAudio.fromMap),
+      ),
+    );
     default_ = registerOutput<bool>('default');
     identifier = registerOutput<String>('identifier');
     label = registerOutput<String?>('label');

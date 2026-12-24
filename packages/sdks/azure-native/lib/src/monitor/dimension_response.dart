@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Dimension splitting and filtering definition
-class DimensionResponse {
+class const DimensionResponse({
   /// Name of the dimension
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Operator for dimension values
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// List of dimension values
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [DimensionResponse].
-  /// [name] Name of the dimension
-  /// [operator] Operator for dimension values
-  /// [values] List of dimension values
-  const DimensionResponse({
-    required this.name,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class DimensionResponse {
     };
   }
 
-  factory DimensionResponse.fromMap(Map<String, dynamic> map) {
-    return DimensionResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

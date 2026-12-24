@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAccountKey.
-class GetAccountKeyResult {
+class const GetAccountKeyResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? keyAlgorithm;
-  final String? name;
+  final String? id,
+  final String? keyAlgorithm,
+  final String? name,
+
   /// The public key, base64 encoded
-  final String? publicKey;
-  final String? publicKeyType;
-
-  /// Creates a new [GetAccountKeyResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [keyAlgorithm] Optional.
-  /// [name] Optional.
-  /// [publicKey] The public key, base64 encoded
-  /// [publicKeyType] Optional.
-  const GetAccountKeyResult({
-    this.id,
-    this.keyAlgorithm,
-    this.name,
-    this.publicKey,
-    this.publicKeyType,
-  });
-
+  final String? publicKey,
+  final String? publicKeyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -35,13 +23,19 @@ class GetAccountKeyResult {
     };
   }
 
-  factory GetAccountKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountKeyResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyAlgorithm: (() { final guardedValue = map['keyAlgorithm']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicKeyType: (() { final guardedValue = map['publicKeyType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      keyAlgorithm: pulumi.decodeOptional(
+        map['keyAlgorithm'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicKey: pulumi.decodeOptional(map['publicKey'], pulumi.decodeString),
+      publicKeyType: pulumi.decodeOptional(
+        map['publicKeyType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

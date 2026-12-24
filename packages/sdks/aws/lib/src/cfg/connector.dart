@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_connector_configuration.dart';
 import 'connector_state.dart';
@@ -170,16 +171,22 @@ import 'connector_state.dart';
 class Connector extends pulumi.CustomResource {
   /// ARN of the connector.
   late final pulumi.Output<String> arn;
+
   /// Provider-specific configuration for connecting to the third-party cloud service provider. See `connectorConfiguration` Block below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<ConnectorConnectorConfiguration> connectorConfiguration;
+  late final pulumi.Output<ConnectorConnectorConfiguration>
+  connectorConfiguration;
+
   /// Name of the connector.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -192,17 +199,35 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cfg/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorConnectorConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Connector] resource's state with the given [name] and [id].
@@ -224,17 +249,35 @@ class Connector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cfg/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorConnectorConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Connector] resource.
@@ -247,10 +290,28 @@ class Connector extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    connectorConfiguration = registerOutput<ConnectorConnectorConfiguration>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorConnectorConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

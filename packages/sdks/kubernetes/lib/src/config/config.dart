@@ -71,7 +71,8 @@ class KubernetesConfig {
     return (raw).toBool();
   }
 
-  bool get enableConfigMapMutableIsSecret => _isSecret('enableConfigMapMutable');
+  bool get enableConfigMapMutableIsSecret =>
+      _isSecret('enableConfigMapMutable');
 
   /// If present and set to true, enable patch force on all Server-Side Apply operations, overriding any field conflicts.
   /// See https://github.com/pulumi/pulumi-kubernetes/issues/2280 for additional details.
@@ -184,7 +185,8 @@ class KubernetesConfig {
     return (raw).toBool();
   }
 
-  bool get suppressDeprecationWarningsIsSecret => _isSecret('suppressDeprecationWarnings');
+  bool get suppressDeprecationWarningsIsSecret =>
+      _isSecret('suppressDeprecationWarnings');
 
   /// If present and set to true, suppress unsupported Helm hook warnings from the CLI.
   ///
@@ -196,7 +198,8 @@ class KubernetesConfig {
     return (raw).toBool();
   }
 
-  bool get suppressHelmHookWarningsIsSecret => _isSecret('suppressHelmHookWarnings');
+  bool get suppressHelmHookWarningsIsSecret =>
+      _isSecret('suppressHelmHookWarnings');
 
   /// If present and set to true, allow Pulumi to create resources that already exist in the cluster by updating them instead of returning an error.
   /// By default, Pulumi will error if a resource already exists in the cluster to prevent accidental data loss. When a Pulumi resource is renamed without using aliases, the engine plans a create followed by a delete targeting the same cluster object. With server-side apply, the create silently updates the existing object, and the subsequent delete removes it — resulting in unexpected resource deletion.
@@ -211,7 +214,6 @@ class KubernetesConfig {
   }
 
   bool get upsertExistingObjectsIsSecret => _isSecret('upsertExistingObjects');
-
 }
 
 const config = KubernetesConfig();

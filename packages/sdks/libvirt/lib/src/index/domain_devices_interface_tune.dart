@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceTune {
+class const DomainDevicesInterfaceTune({
   /// Specifies the size of the sound buffer for the network interface.
-  final pulumi.Input<double> sndBuf;
-
-  /// Creates a new [DomainDevicesInterfaceTune].
-  /// [sndBuf] Specifies the size of the sound buffer for the network interface.
-  const DomainDevicesInterfaceTune({
-    required this.sndBuf,
-  });
-
+  required final pulumi.Input<double> sndBuf,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sndBuf': sndBuf,
-    };
+    return <String, dynamic>{'sndBuf': sndBuf};
   }
 
-  factory DomainDevicesInterfaceTune.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceTune(
-      sndBuf: pulumi.Input.fromValue((map['sndBuf'] as num).toDouble()),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(sndBuf: pulumi.decodeInput(map['sndBuf'], pulumi.decodeNumber));
   }
 }

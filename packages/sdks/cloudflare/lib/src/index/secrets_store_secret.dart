@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secrets_store_secret_args.dart';
 import 'secrets_store_secret_state.dart';
 
@@ -156,20 +157,28 @@ import 'secrets_store_secret_state.dart';
 class SecretsStoreSecret extends pulumi.CustomResource {
   /// Account Identifier
   late final pulumi.Output<String> accountId;
+
   /// Freeform text describing the secret
   late final pulumi.Output<String?> comment;
+
   /// When the secret was created.
   late final pulumi.Output<String> created;
+
   /// When the secret was modified.
   late final pulumi.Output<String> modified;
+
   /// The name of the secret
   late final pulumi.Output<String> name;
+
   /// The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret. Explicit scopes must be listed in alphabetical order.
   late final pulumi.Output<List<String>?> scopes;
+
   /// Available values: "pending", "active", "deleted".
   late final pulumi.Output<String> status;
+
   /// Store Identifier
   late final pulumi.Output<String> storeId;
+
   /// The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - no API response will provide this value, it is only used to create/modify secrets.
   late final pulumi.Output<String> value;
 
@@ -182,18 +191,24 @@ class SecretsStoreSecret extends pulumi.CustomResource {
     SecretsStoreSecretArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/secretsStoreSecret:SecretsStoreSecret',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'cloudflare:index/secretsStoreSecret:SecretsStoreSecret',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String?>('comment');
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     storeId = registerOutput<String>('storeId');
     value = registerOutput<String>('value', isSecret: true);
@@ -218,17 +233,23 @@ class SecretsStoreSecret extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/secretsStoreSecret:SecretsStoreSecret',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/secretsStoreSecret:SecretsStoreSecret',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String?>('comment');
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     storeId = registerOutput<String>('storeId');
     value = registerOutput<String>('value', isSecret: true);
@@ -241,15 +262,21 @@ class SecretsStoreSecret extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String?>('comment');
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     storeId = registerOutput<String>('storeId');
     value = registerOutput<String>('value', isSecret: true);

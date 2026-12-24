@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolutionVersion.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_solution_version_args_doc}
-class GetSolutionVersionArgs {
+class const GetSolutionVersionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the solution
-  final pulumi.Input<String> solutionName;
+  required final pulumi.Input<String> solutionName,
+
   /// Name of the solution version
-  final pulumi.Input<String> solutionVersionName;
+  required final pulumi.Input<String> solutionVersionName,
+
   /// Name of the target
-  final pulumi.Input<String> targetName;
-
-  /// Creates a new [GetSolutionVersionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionName] Name of the solution
-  /// [solutionVersionName] Name of the solution version
-  /// [targetName] Name of the target
-  const GetSolutionVersionArgs({
-    required this.resourceGroupName,
-    required this.solutionName,
-    required this.solutionVersionName,
-    required this.targetName,
-  });
-
+  required final pulumi.Input<String> targetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -37,12 +28,21 @@ class GetSolutionVersionArgs {
     };
   }
 
-  factory GetSolutionVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionVersionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
-      solutionVersionName: pulumi.Input.fromValue(map['solutionVersionName'] as String),
-      targetName: pulumi.Input.fromValue(map['targetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
+      solutionVersionName: pulumi.decodeInput(
+        map['solutionVersionName'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeInput(map['targetName'], pulumi.decodeString),
     );
   }
 }

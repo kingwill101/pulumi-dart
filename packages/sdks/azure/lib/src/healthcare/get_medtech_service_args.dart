@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMedtechService.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_get_medtech_service_get_medtech_service_args_doc}
-class GetMedtechServiceArgs {
+class const GetMedtechServiceArgs({
   /// The name of the Healthcare Med Tech Service.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The id of the Healthcare Workspace in which the Healthcare Med Tech Service exists.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetMedtechServiceArgs].
-  /// [name] The name of the Healthcare Med Tech Service.
-  /// [workspaceId] The id of the Healthcare Workspace in which the Healthcare Med Tech Service exists.
-  const GetMedtechServiceArgs({
-    required this.name,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'workspaceId': workspaceId,
-    };
+    return <String, dynamic>{'name': name, 'workspaceId': workspaceId};
   }
 
-  factory GetMedtechServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetMedtechServiceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

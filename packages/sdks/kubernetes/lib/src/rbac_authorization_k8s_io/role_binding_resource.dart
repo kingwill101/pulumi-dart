@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'role_binding_rbac_authorization_k8s_io_v1alpha1_args.dart';
 import 'role_ref_rbac_authorization_k8s_io_v1alpha1.dart';
@@ -8,14 +9,19 @@ import 'subject_rbac_authorization_k8s_io_v1alpha1.dart';
 class RoleBindingResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object's metadata.
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// RoleRef can reference a Role in the current namespace or a ClusterRole in the global namespace. If the RoleRef cannot be resolved, the Authorizer must return an error.
   late final pulumi.Output<RoleRefRbacAuthorizationK8sIoV1alpha1> roleRef;
+
   /// Subjects holds references to the objects the role applies to.
-  late final pulumi.Output<List<SubjectRbacAuthorizationK8sIoV1alpha1>> subjects;
+  late final pulumi.Output<List<SubjectRbacAuthorizationK8sIoV1alpha1>>
+  subjects;
 
   /// Creates a new [RoleBindingResource].
   /// [name] The Pulumi resource name.
@@ -26,16 +32,34 @@ class RoleBindingResource extends pulumi.CustomResource {
     RoleBindingRbacAuthorizationK8sIoV1alpha1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:rbac.authorization.k8s.io/v1alpha1:RoleBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:rbac.authorization.k8s.io/v1alpha1:RoleBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roleRef = registerOutput<RoleRefRbacAuthorizationK8sIoV1alpha1>('roleRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleRefRbacAuthorizationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjects = registerOutput<List<SubjectRbacAuthorizationK8sIoV1alpha1>>('subjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubjectRbacAuthorizationK8sIoV1alpha1>(guardedValue, (value) => SubjectRbacAuthorizationK8sIoV1alpha1.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    roleRef = registerOutput<RoleRefRbacAuthorizationK8sIoV1alpha1>(
+      'roleRef',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleRefRbacAuthorizationK8sIoV1alpha1.fromMap,
+      ),
+    );
+    subjects = registerOutput<List<SubjectRbacAuthorizationK8sIoV1alpha1>>(
+      'subjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubjectRbacAuthorizationK8sIoV1alpha1.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RoleBindingResource] resource.
@@ -49,8 +73,26 @@ class RoleBindingResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roleRef = registerOutput<RoleRefRbacAuthorizationK8sIoV1alpha1>('roleRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleRefRbacAuthorizationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjects = registerOutput<List<SubjectRbacAuthorizationK8sIoV1alpha1>>('subjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubjectRbacAuthorizationK8sIoV1alpha1>(guardedValue, (value) => SubjectRbacAuthorizationK8sIoV1alpha1.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    roleRef = registerOutput<RoleRefRbacAuthorizationK8sIoV1alpha1>(
+      'roleRef',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleRefRbacAuthorizationK8sIoV1alpha1.fromMap,
+      ),
+    );
+    subjects = registerOutput<List<SubjectRbacAuthorizationK8sIoV1alpha1>>(
+      'subjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubjectRbacAuthorizationK8sIoV1alpha1.fromMap,
+        ),
+      ),
+    );
   }
 }

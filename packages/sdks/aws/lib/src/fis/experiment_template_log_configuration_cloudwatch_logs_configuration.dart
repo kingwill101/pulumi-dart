@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration {
+class const ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration({
   /// ARN of the destination Amazon CloudWatch Logs log group. The ARN must end with `:*`
-  final pulumi.Input<String> logGroupArn;
-
-  /// Creates a new [ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration].
-  /// [logGroupArn] ARN of the destination Amazon CloudWatch Logs log group. The ARN must end with `:*`
-  const ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration({
-    required this.logGroupArn,
-  });
-
+  required final pulumi.Input<String> logGroupArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroupArn': logGroupArn,
-    };
+    return <String, dynamic>{'logGroupArn': logGroupArn};
   }
 
-  factory ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration.fromMap(Map<String, dynamic> map) {
-    return ExperimentTemplateLogConfigurationCloudwatchLogsConfiguration(
-      logGroupArn: pulumi.Input.fromValue(map['logGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupArn: pulumi.decodeInput(map['logGroupArn'], pulumi.decodeString),
     );
   }
 }

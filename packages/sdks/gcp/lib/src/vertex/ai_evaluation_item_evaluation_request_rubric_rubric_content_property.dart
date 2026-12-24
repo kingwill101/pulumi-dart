@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiEvaluationItemEvaluationRequestRubricRubricContentProperty {
+class const AiEvaluationItemEvaluationRequestRubricRubricContentProperty({
   /// Description of the property being evaluated.
-  final pulumi.Input<String?>? description;
-
-  /// Creates a new [AiEvaluationItemEvaluationRequestRubricRubricContentProperty].
-  /// [description] Description of the property being evaluated.
-  const AiEvaluationItemEvaluationRequestRubricRubricContentProperty({
-    this.description,
-  });
-
+  final pulumi.Input<String?>? description,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-    };
+    return <String, dynamic>{'description': ?description};
   }
 
-  factory AiEvaluationItemEvaluationRequestRubricRubricContentProperty.fromMap(Map<String, dynamic> map) {
-    return AiEvaluationItemEvaluationRequestRubricRubricContentProperty(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

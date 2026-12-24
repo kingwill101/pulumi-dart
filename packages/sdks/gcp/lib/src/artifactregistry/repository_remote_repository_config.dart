@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_remote_repository_config_apt_repository.dart';
 import 'repository_remote_repository_config_common_repository.dart';
 import 'repository_remote_repository_config_docker_repository.dart';
@@ -10,94 +11,151 @@ import 'repository_remote_repository_config_python_repository.dart';
 import 'repository_remote_repository_config_upstream_credentials.dart';
 import 'repository_remote_repository_config_yum_repository.dart';
 
-class RepositoryRemoteRepositoryConfig {
+class const RepositoryRemoteRepositoryConfig({
   /// Specific settings for an Apt remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigAptRepository?>? aptRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigAptRepository?>?
+  aptRepository,
+
   /// Specific settings for an Artifact Registory remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigCommonRepository?>? commonRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigCommonRepository?>?
+  commonRepository,
+
   /// The description of the remote source.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// If true, the remote repository upstream and upstream credentials will
   /// not be validated.
-  final pulumi.Input<bool?>? disableUpstreamValidation;
+  final pulumi.Input<bool?>? disableUpstreamValidation,
+
   /// Specific settings for a Docker remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigDockerRepository?>? dockerRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigDockerRepository?>?
+  dockerRepository,
+
   /// Specific settings for a Maven remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigMavenRepository?>? mavenRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigMavenRepository?>?
+  mavenRepository,
+
   /// The repository will act as a non-caching proxy (connector mode).
-  final pulumi.Input<Map<String, dynamic>?>? noCache;
+  final pulumi.Input<Map<String, dynamic>?>? noCache,
+
   /// Specific settings for an Npm remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigNpmRepository?>? npmRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigNpmRepository?>?
+  npmRepository,
+
   /// Specific settings for a Python remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigPythonRepository?>? pythonRepository;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigPythonRepository?>?
+  pythonRepository,
+
   /// The credentials used to access the remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigUpstreamCredentials?>? upstreamCredentials;
+  final pulumi.Input<RepositoryRemoteRepositoryConfigUpstreamCredentials?>?
+  upstreamCredentials,
+
   /// Specific settings for an Yum remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigYumRepository?>? yumRepository;
-
-  /// Creates a new [RepositoryRemoteRepositoryConfig].
-  /// [aptRepository] Specific settings for an Apt remote repository.
-  /// [commonRepository] Specific settings for an Artifact Registory remote repository.
-  /// [description] The description of the remote source.
-  /// [disableUpstreamValidation] If true, the remote repository upstream and upstream credentials will
-  /// [dockerRepository] Specific settings for a Docker remote repository.
-  /// [mavenRepository] Specific settings for a Maven remote repository.
-  /// [noCache] The repository will act as a non-caching proxy (connector mode).
-  /// [npmRepository] Specific settings for an Npm remote repository.
-  /// [pythonRepository] Specific settings for a Python remote repository.
-  /// [upstreamCredentials] The credentials used to access the remote repository.
-  /// [yumRepository] Specific settings for an Yum remote repository.
-  const RepositoryRemoteRepositoryConfig({
-    this.aptRepository,
-    this.commonRepository,
-    this.description,
-    this.disableUpstreamValidation,
-    this.dockerRepository,
-    this.mavenRepository,
-    this.noCache,
-    this.npmRepository,
-    this.pythonRepository,
-    this.upstreamCredentials,
-    this.yumRepository,
-  });
-
+  final pulumi.Input<RepositoryRemoteRepositoryConfigYumRepository?>?
+  yumRepository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'aptRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigAptRepository, Map<String, dynamic>>(aptRepository, (value) => value.toMap()),
-      'commonRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigCommonRepository, Map<String, dynamic>>(commonRepository, (value) => value.toMap()),
+      'aptRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigAptRepository,
+            Map<String, dynamic>
+          >(aptRepository, (value) => value.toMap()),
+      'commonRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigCommonRepository,
+            Map<String, dynamic>
+          >(commonRepository, (value) => value.toMap()),
       'description': ?description,
       'disableUpstreamValidation': ?disableUpstreamValidation,
-      'dockerRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigDockerRepository, Map<String, dynamic>>(dockerRepository, (value) => value.toMap()),
-      'mavenRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigMavenRepository, Map<String, dynamic>>(mavenRepository, (value) => value.toMap()),
+      'dockerRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigDockerRepository,
+            Map<String, dynamic>
+          >(dockerRepository, (value) => value.toMap()),
+      'mavenRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigMavenRepository,
+            Map<String, dynamic>
+          >(mavenRepository, (value) => value.toMap()),
       'noCache': ?noCache,
-      'npmRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigNpmRepository, Map<String, dynamic>>(npmRepository, (value) => value.toMap()),
-      'pythonRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigPythonRepository, Map<String, dynamic>>(pythonRepository, (value) => value.toMap()),
-      'upstreamCredentials': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigUpstreamCredentials, Map<String, dynamic>>(upstreamCredentials, (value) => value.toMap()),
-      'yumRepository': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigYumRepository, Map<String, dynamic>>(yumRepository, (value) => value.toMap()),
+      'npmRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigNpmRepository,
+            Map<String, dynamic>
+          >(npmRepository, (value) => value.toMap()),
+      'pythonRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigPythonRepository,
+            Map<String, dynamic>
+          >(pythonRepository, (value) => value.toMap()),
+      'upstreamCredentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigUpstreamCredentials,
+            Map<String, dynamic>
+          >(upstreamCredentials, (value) => value.toMap()),
+      'yumRepository':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigYumRepository,
+            Map<String, dynamic>
+          >(yumRepository, (value) => value.toMap()),
     };
   }
 
-  factory RepositoryRemoteRepositoryConfig.fromMap(Map<String, dynamic> map) {
-    return RepositoryRemoteRepositoryConfig(
-      aptRepository: (() { final guardedValue = map['aptRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigAptRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      commonRepository: (() { final guardedValue = map['commonRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigCommonRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disableUpstreamValidation: (() { final guardedValue = map['disableUpstreamValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dockerRepository: (() { final guardedValue = map['dockerRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigDockerRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mavenRepository: (() { final guardedValue = map['mavenRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigMavenRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      noCache: (() { final guardedValue = map['noCache']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      npmRepository: (() { final guardedValue = map['npmRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigNpmRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pythonRepository: (() { final guardedValue = map['pythonRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigPythonRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      upstreamCredentials: (() { final guardedValue = map['upstreamCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigUpstreamCredentials.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      yumRepository: (() { final guardedValue = map['yumRepository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigYumRepository.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aptRepository: pulumi.decodeOptionalObjectInput(
+        map['aptRepository'],
+        RepositoryRemoteRepositoryConfigAptRepository.fromMap,
+      ),
+      commonRepository: pulumi.decodeOptionalObjectInput(
+        map['commonRepository'],
+        RepositoryRemoteRepositoryConfigCommonRepository.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disableUpstreamValidation: pulumi.decodeOptionalInput(
+        map['disableUpstreamValidation'],
+        pulumi.decodeBool,
+      ),
+      dockerRepository: pulumi.decodeOptionalObjectInput(
+        map['dockerRepository'],
+        RepositoryRemoteRepositoryConfigDockerRepository.fromMap,
+      ),
+      mavenRepository: pulumi.decodeOptionalObjectInput(
+        map['mavenRepository'],
+        RepositoryRemoteRepositoryConfigMavenRepository.fromMap,
+      ),
+      noCache: pulumi.decodeOptionalInput(
+        map['noCache'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      npmRepository: pulumi.decodeOptionalObjectInput(
+        map['npmRepository'],
+        RepositoryRemoteRepositoryConfigNpmRepository.fromMap,
+      ),
+      pythonRepository: pulumi.decodeOptionalObjectInput(
+        map['pythonRepository'],
+        RepositoryRemoteRepositoryConfigPythonRepository.fromMap,
+      ),
+      upstreamCredentials: pulumi.decodeOptionalObjectInput(
+        map['upstreamCredentials'],
+        RepositoryRemoteRepositoryConfigUpstreamCredentials.fromMap,
+      ),
+      yumRepository: pulumi.decodeOptionalObjectInput(
+        map['yumRepository'],
+        RepositoryRemoteRepositoryConfigYumRepository.fromMap,
+      ),
     );
   }
 }

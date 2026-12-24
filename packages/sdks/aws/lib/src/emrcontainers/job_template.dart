@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_template_args.dart';
 import 'job_template_job_template_data.dart';
 import 'job_template_state.dart';
@@ -189,16 +190,22 @@ import 'job_template_state.dart';
 class JobTemplate extends pulumi.CustomResource {
   /// ARN of the job template.
   late final pulumi.Output<String> arn;
+
   /// The job template data which holds values of StartJobRun API request.
   late final pulumi.Output<JobTemplateJobTemplateData> jobTemplateData;
+
   /// The KMS key ARN used to encrypt the job template.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// The specified name of the job template.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -211,18 +218,34 @@ class JobTemplate extends pulumi.CustomResource {
     JobTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emrcontainers/jobTemplate:JobTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emrcontainers/jobTemplate:JobTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    jobTemplateData = registerOutput<JobTemplateJobTemplateData>('jobTemplateData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplateJobTemplateData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    jobTemplateData = registerOutput<JobTemplateJobTemplateData>(
+      'jobTemplateData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobTemplateJobTemplateData.fromMap),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [JobTemplate] resource's state with the given [name] and [id].
@@ -244,18 +267,34 @@ class JobTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emrcontainers/jobTemplate:JobTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emrcontainers/jobTemplate:JobTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    jobTemplateData = registerOutput<JobTemplateJobTemplateData>('jobTemplateData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplateJobTemplateData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    jobTemplateData = registerOutput<JobTemplateJobTemplateData>(
+      'jobTemplateData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobTemplateJobTemplateData.fromMap),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [JobTemplate] resource.
@@ -268,11 +307,27 @@ class JobTemplate extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    jobTemplateData = registerOutput<JobTemplateJobTemplateData>('jobTemplateData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplateJobTemplateData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    jobTemplateData = registerOutput<JobTemplateJobTemplateData>(
+      'jobTemplateData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobTemplateJobTemplateData.fromMap),
+    );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

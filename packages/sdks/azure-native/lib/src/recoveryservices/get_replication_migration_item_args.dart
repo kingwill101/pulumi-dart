@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationMigrationItem.
 /// {@endtemplate}
 /// {@macro pulumi_recoveryservices_get_replication_migration_item_args_doc}
-class GetReplicationMigrationItemArgs {
+class const GetReplicationMigrationItemArgs({
   /// Fabric unique name.
-  final pulumi.Input<String> fabricName;
+  required final pulumi.Input<String> fabricName,
+
   /// Migration item name.
-  final pulumi.Input<String> migrationItemName;
+  required final pulumi.Input<String> migrationItemName,
+
   /// Protection container name.
-  final pulumi.Input<String> protectionContainerName;
+  required final pulumi.Input<String> protectionContainerName,
+
   /// The name of the resource group where the recovery services vault is present.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the recovery services vault.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetReplicationMigrationItemArgs].
-  /// [fabricName] Fabric unique name.
-  /// [migrationItemName] Migration item name.
-  /// [protectionContainerName] Protection container name.
-  /// [resourceGroupName] The name of the resource group where the recovery services vault is present.
-  /// [resourceName] The name of the recovery services vault.
-  const GetReplicationMigrationItemArgs({
-    required this.fabricName,
-    required this.migrationItemName,
-    required this.protectionContainerName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricName': fabricName,
@@ -42,13 +32,25 @@ class GetReplicationMigrationItemArgs {
     };
   }
 
-  factory GetReplicationMigrationItemArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationMigrationItemArgs(
-      fabricName: pulumi.Input.fromValue(map['fabricName'] as String),
-      migrationItemName: pulumi.Input.fromValue(map['migrationItemName'] as String),
-      protectionContainerName: pulumi.Input.fromValue(map['protectionContainerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricName: pulumi.decodeInput(map['fabricName'], pulumi.decodeString),
+      migrationItemName: pulumi.decodeInput(
+        map['migrationItemName'],
+        pulumi.decodeString,
+      ),
+      protectionContainerName: pulumi.decodeInput(
+        map['protectionContainerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMxRecordRecord {
+class const GetMxRecordRecord({
   /// The mail server responsible for the domain covered by the MX record.
-  final pulumi.Input<String> exchange;
+  required final pulumi.Input<String> exchange,
+
   /// String representing the "preference” value of the MX records. Records with lower preference value take priority.
-  final pulumi.Input<String> preference;
-
-  /// Creates a new [GetMxRecordRecord].
-  /// [exchange] The mail server responsible for the domain covered by the MX record.
-  /// [preference] String representing the "preference” value of the MX records. Records with lower preference value take priority.
-  const GetMxRecordRecord({
-    required this.exchange,
-    required this.preference,
-  });
-
+  required final pulumi.Input<String> preference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exchange': exchange,
-      'preference': preference,
-    };
+    return <String, dynamic>{'exchange': exchange, 'preference': preference};
   }
 
-  factory GetMxRecordRecord.fromMap(Map<String, dynamic> map) {
-    return GetMxRecordRecord(
-      exchange: pulumi.Input.fromValue(map['exchange'] as String),
-      preference: pulumi.Input.fromValue(map['preference'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exchange: pulumi.decodeInput(map['exchange'], pulumi.decodeString),
+      preference: pulumi.decodeInput(map['preference'], pulumi.decodeString),
     );
   }
 }

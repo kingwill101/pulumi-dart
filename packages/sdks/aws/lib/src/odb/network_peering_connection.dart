@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_peering_connection_args.dart';
 import 'network_peering_connection_state.dart';
 import 'network_peering_connection_timeouts.dart';
@@ -158,34 +159,48 @@ import 'network_peering_connection_timeouts.dart';
 class NetworkPeeringConnection extends pulumi.CustomResource {
   /// ARN of the ODB network peering connection.
   late final pulumi.Output<String> arn;
+
   /// Created time of the ODB network peering connection.
   late final pulumi.Output<String> createdAt;
+
   /// Display name of the ODB network peering connection. Changing this will force Terraform to create a new resource.
   late final pulumi.Output<String> displayName;
+
   /// ARN of the ODB network that initiates the peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   late final pulumi.Output<String> odbNetworkArn;
+
   /// Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
   late final pulumi.Output<String> odbNetworkId;
+
   /// Type of the ODB peering connection.
   late final pulumi.Output<String> odbPeeringConnectionType;
+
   /// ARN of the peer network peering connection.
   late final pulumi.Output<String> peerNetworkArn;
+
   /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   late final pulumi.Output<List<String>> peerNetworkCidrs;
+
   /// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> peerNetworkId;
+
   /// Progress of the ODB network peering connection.
   late final pulumi.Output<double> percentProgress;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the ODB network peering connection.
   late final pulumi.Output<String> status;
+
   /// Reason for the current status of the ODB peering connection.
   late final pulumi.Output<String> statusReason;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including inherited tags.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<NetworkPeeringConnectionTimeouts?> timeouts;
@@ -199,27 +214,53 @@ class NetworkPeeringConnection extends pulumi.CustomResource {
     NetworkPeeringConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/networkPeeringConnection:NetworkPeeringConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:odb/networkPeeringConnection:NetworkPeeringConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     displayName = registerOutput<String>('displayName');
     odbNetworkArn = registerOutput<String>('odbNetworkArn');
     odbNetworkId = registerOutput<String>('odbNetworkId');
-    odbPeeringConnectionType = registerOutput<String>('odbPeeringConnectionType');
+    odbPeeringConnectionType = registerOutput<String>(
+      'odbPeeringConnectionType',
+    );
     peerNetworkArn = registerOutput<String>('peerNetworkArn');
-    peerNetworkCidrs = registerOutput<List<String>>('peerNetworkCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    peerNetworkCidrs = registerOutput<List<String>>(
+      'peerNetworkCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerNetworkId = registerOutput<String>('peerNetworkId');
     percentProgress = registerOutput<double>('percentProgress');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkPeeringConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkPeeringConnectionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [NetworkPeeringConnection] resource's state with the given [name] and [id].
@@ -241,27 +282,53 @@ class NetworkPeeringConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/networkPeeringConnection:NetworkPeeringConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:odb/networkPeeringConnection:NetworkPeeringConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     displayName = registerOutput<String>('displayName');
     odbNetworkArn = registerOutput<String>('odbNetworkArn');
     odbNetworkId = registerOutput<String>('odbNetworkId');
-    odbPeeringConnectionType = registerOutput<String>('odbPeeringConnectionType');
+    odbPeeringConnectionType = registerOutput<String>(
+      'odbPeeringConnectionType',
+    );
     peerNetworkArn = registerOutput<String>('peerNetworkArn');
-    peerNetworkCidrs = registerOutput<List<String>>('peerNetworkCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    peerNetworkCidrs = registerOutput<List<String>>(
+      'peerNetworkCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerNetworkId = registerOutput<String>('peerNetworkId');
     percentProgress = registerOutput<double>('percentProgress');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkPeeringConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkPeeringConnectionTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkPeeringConnection] resource.
@@ -278,16 +345,42 @@ class NetworkPeeringConnection extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     odbNetworkArn = registerOutput<String>('odbNetworkArn');
     odbNetworkId = registerOutput<String>('odbNetworkId');
-    odbPeeringConnectionType = registerOutput<String>('odbPeeringConnectionType');
+    odbPeeringConnectionType = registerOutput<String>(
+      'odbPeeringConnectionType',
+    );
     peerNetworkArn = registerOutput<String>('peerNetworkArn');
-    peerNetworkCidrs = registerOutput<List<String>>('peerNetworkCidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    peerNetworkCidrs = registerOutput<List<String>>(
+      'peerNetworkCidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerNetworkId = registerOutput<String>('peerNetworkId');
     percentProgress = registerOutput<double>('percentProgress');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkPeeringConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<NetworkPeeringConnectionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkPeeringConnectionTimeouts.fromMap,
+      ),
+    );
   }
 }

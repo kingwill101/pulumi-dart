@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHealthModel.
 /// {@endtemplate}
 /// {@macro pulumi_cloudhealth_get_health_model_args_doc}
-class GetHealthModelArgs {
+class const GetHealthModelArgs({
   /// Name of health model resource
-  final pulumi.Input<String> healthModelName;
+  required final pulumi.Input<String> healthModelName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHealthModelArgs].
-  /// [healthModelName] Name of health model resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetHealthModelArgs({
-    required this.healthModelName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthModelName': healthModelName,
@@ -27,10 +20,16 @@ class GetHealthModelArgs {
     };
   }
 
-  factory GetHealthModelArgs.fromMap(Map<String, dynamic> map) {
-    return GetHealthModelArgs(
-      healthModelName: pulumi.Input.fromValue(map['healthModelName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthModelName: pulumi.decodeInput(
+        map['healthModelName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

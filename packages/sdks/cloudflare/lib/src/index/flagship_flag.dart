@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flagship_flag_args.dart';
 import 'flagship_flag_rule.dart';
 import 'flagship_flag_state.dart';
@@ -307,25 +308,34 @@ import 'flagship_flag_state.dart';
 class FlagshipFlag extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the Flagship app.
   late final pulumi.Output<String> accountId;
+
   /// Flagship app ID returned when the app was created.
   late final pulumi.Output<String> appId;
+
   /// Variation served when no rule matches or the flag is disabled. Must be a key in `variations`.
   late final pulumi.Output<String> defaultVariation;
+
   /// Optional operator-facing description. It does not affect flag evaluation.
   late final pulumi.Output<String?> description;
+
   /// When false, the flag bypasses all rules and always serves `defaultVariation`.
   late final pulumi.Output<bool> enabled;
+
   /// Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
   late final pulumi.Output<String> key;
+
   /// Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
   late final pulumi.Output<dynamic> metadata;
+
   /// Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `defaultVariation`.
   late final pulumi.Output<List<FlagshipFlagRule>> rules;
+
   /// Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
   /// Available values: "boolean", "string", "number", "json".
   late final pulumi.Output<String> type;
   late final pulumi.Output<String> updatedAt;
   late final pulumi.Output<String> updatedBy;
+
   /// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
   late final pulumi.Output<dynamic> variations;
 
@@ -338,11 +348,11 @@ class FlagshipFlag extends pulumi.CustomResource {
     FlagshipFlagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/flagshipFlag:FlagshipFlag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/flagshipFlag:FlagshipFlag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     appId = registerOutput<String>('appId');
     defaultVariation = registerOutput<String>('defaultVariation');
@@ -350,7 +360,13 @@ class FlagshipFlag extends pulumi.CustomResource {
     enabled = registerOutput<bool>('enabled');
     key = registerOutput<String>('key');
     metadata = registerOutput<dynamic>('metadata');
-    rules = registerOutput<List<FlagshipFlagRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlagshipFlagRule>(guardedValue, (value) => FlagshipFlagRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FlagshipFlagRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlagshipFlagRule.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     updatedBy = registerOutput<String>('updatedBy');
@@ -376,11 +392,11 @@ class FlagshipFlag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/flagshipFlag:FlagshipFlag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/flagshipFlag:FlagshipFlag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     appId = registerOutput<String>('appId');
     defaultVariation = registerOutput<String>('defaultVariation');
@@ -388,7 +404,13 @@ class FlagshipFlag extends pulumi.CustomResource {
     enabled = registerOutput<bool>('enabled');
     key = registerOutput<String>('key');
     metadata = registerOutput<dynamic>('metadata');
-    rules = registerOutput<List<FlagshipFlagRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlagshipFlagRule>(guardedValue, (value) => FlagshipFlagRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FlagshipFlagRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlagshipFlagRule.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     updatedBy = registerOutput<String>('updatedBy');
@@ -411,7 +433,13 @@ class FlagshipFlag extends pulumi.CustomResource {
     enabled = registerOutput<bool>('enabled');
     key = registerOutput<String>('key');
     metadata = registerOutput<dynamic>('metadata');
-    rules = registerOutput<List<FlagshipFlagRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlagshipFlagRule>(guardedValue, (value) => FlagshipFlagRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FlagshipFlagRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlagshipFlagRule.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     updatedBy = registerOutput<String>('updatedBy');

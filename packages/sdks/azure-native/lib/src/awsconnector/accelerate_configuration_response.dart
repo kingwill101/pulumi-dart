@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of AccelerateConfiguration
-class AccelerateConfigurationResponse {
+class const AccelerateConfigurationResponse({
   /// Specifies the transfer acceleration status of the bucket.
-  final pulumi.Input<String?>? accelerationStatus;
-
-  /// Creates a new [AccelerateConfigurationResponse].
-  /// [accelerationStatus] Specifies the transfer acceleration status of the bucket.
-  const AccelerateConfigurationResponse({
-    this.accelerationStatus,
-  });
-
+  final pulumi.Input<String?>? accelerationStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accelerationStatus': ?accelerationStatus,
-    };
+    return <String, dynamic>{'accelerationStatus': ?accelerationStatus};
   }
 
-  factory AccelerateConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return AccelerateConfigurationResponse(
-      accelerationStatus: (() { final guardedValue = map['accelerationStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accelerationStatus: pulumi.decodeOptionalInput(
+        map['accelerationStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

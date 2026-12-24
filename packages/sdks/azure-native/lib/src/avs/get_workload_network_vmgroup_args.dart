@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadNetworkVMGroup.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_workload_network_vmgroup_args_doc}
-class GetWorkloadNetworkVMGroupArgs {
+class const GetWorkloadNetworkVMGroupArgs({
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// ID of the VM group.
-  final pulumi.Input<String> vmGroupId;
-
-  /// Creates a new [GetWorkloadNetworkVMGroupArgs].
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vmGroupId] ID of the VM group.
-  const GetWorkloadNetworkVMGroupArgs({
-    required this.privateCloudName,
-    required this.resourceGroupName,
-    required this.vmGroupId,
-  });
-
+  required final pulumi.Input<String> vmGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateCloudName': privateCloudName,
@@ -32,11 +24,17 @@ class GetWorkloadNetworkVMGroupArgs {
     };
   }
 
-  factory GetWorkloadNetworkVMGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkVMGroupArgs(
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmGroupId: pulumi.Input.fromValue(map['vmGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmGroupId: pulumi.decodeInput(map['vmGroupId'], pulumi.decodeString),
     );
   }
 }

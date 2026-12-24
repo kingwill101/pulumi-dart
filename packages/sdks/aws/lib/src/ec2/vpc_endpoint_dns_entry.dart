@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcEndpointDnsEntry {
+class const VpcEndpointDnsEntry({
   /// DNS name.
-  final pulumi.Input<String?>? dnsName;
+  final pulumi.Input<String?>? dnsName,
+
   /// ID of the private hosted zone.
-  final pulumi.Input<String?>? hostedZoneId;
-
-  /// Creates a new [VpcEndpointDnsEntry].
-  /// [dnsName] DNS name.
-  /// [hostedZoneId] ID of the private hosted zone.
-  const VpcEndpointDnsEntry({
-    this.dnsName,
-    this.hostedZoneId,
-  });
-
+  final pulumi.Input<String?>? hostedZoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsName': ?dnsName,
@@ -23,10 +16,13 @@ class VpcEndpointDnsEntry {
     };
   }
 
-  factory VpcEndpointDnsEntry.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointDnsEntry(
-      dnsName: (() { final guardedValue = map['dnsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostedZoneId: (() { final guardedValue = map['hostedZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsName: pulumi.decodeOptionalInput(map['dnsName'], pulumi.decodeString),
+      hostedZoneId: pulumi.decodeOptionalInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ReadEndpoint
-class ReadEndpoint {
+class const ReadEndpoint({
   /// The reader endpoint for the DB cluster.
-  final pulumi.Input<String?>? address;
-
-  /// Creates a new [ReadEndpoint].
-  /// [address] The reader endpoint for the DB cluster.
-  const ReadEndpoint({
-    this.address,
-  });
-
+  final pulumi.Input<String?>? address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-    };
+    return <String, dynamic>{'address': ?address};
   }
 
-  factory ReadEndpoint.fromMap(Map<String, dynamic> map) {
-    return ReadEndpoint(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
     );
   }
 }

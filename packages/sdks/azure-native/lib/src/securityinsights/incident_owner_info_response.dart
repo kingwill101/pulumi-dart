@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information on the user an incident is assigned to
-class IncidentOwnerInfoResponse {
+class const IncidentOwnerInfoResponse({
   /// The name of the user the incident is assigned to.
-  final pulumi.Input<String?>? assignedTo;
+  final pulumi.Input<String?>? assignedTo,
+
   /// The email of the user the incident is assigned to.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The object id of the user the incident is assigned to.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// The type of the owner the incident is assigned to.
-  final pulumi.Input<String?>? ownerType;
+  final pulumi.Input<String?>? ownerType,
+
   /// The user principal name of the user the incident is assigned to.
-  final pulumi.Input<String?>? userPrincipalName;
-
-  /// Creates a new [IncidentOwnerInfoResponse].
-  /// [assignedTo] The name of the user the incident is assigned to.
-  /// [email] The email of the user the incident is assigned to.
-  /// [objectId] The object id of the user the incident is assigned to.
-  /// [ownerType] The type of the owner the incident is assigned to.
-  /// [userPrincipalName] The user principal name of the user the incident is assigned to.
-  const IncidentOwnerInfoResponse({
-    this.assignedTo,
-    this.email,
-    this.objectId,
-    this.ownerType,
-    this.userPrincipalName,
-  });
-
+  final pulumi.Input<String?>? userPrincipalName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignedTo': ?assignedTo,
@@ -39,13 +29,25 @@ class IncidentOwnerInfoResponse {
     };
   }
 
-  factory IncidentOwnerInfoResponse.fromMap(Map<String, dynamic> map) {
-    return IncidentOwnerInfoResponse(
-      assignedTo: (() { final guardedValue = map['assignedTo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerType: (() { final guardedValue = map['ownerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userPrincipalName: (() { final guardedValue = map['userPrincipalName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignedTo: pulumi.decodeOptionalInput(
+        map['assignedTo'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      ownerType: pulumi.decodeOptionalInput(
+        map['ownerType'],
+        pulumi.decodeString,
+      ),
+      userPrincipalName: pulumi.decodeOptionalInput(
+        map['userPrincipalName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

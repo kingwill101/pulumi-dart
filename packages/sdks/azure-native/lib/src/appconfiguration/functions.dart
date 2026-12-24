@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_configuration_store_args.dart';
 import 'get_configuration_store_result.dart';
 import 'get_key_value_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetConfigurationStoreResult> getConfigurationStoreOutput(
   GetConfigurationStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appconfiguration:getConfigurationStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appconfiguration:getConfigurationStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationStoreResult.fromMap);
 }
 
 /// Gets the properties of the specified key-value. NOTE: This operation is intended for use in ARM Template deployments. For all other scenarios involving App Configuration key-values the data plane API should be used instead.
@@ -65,11 +68,13 @@ pulumi.Output<GetKeyValueResult> getKeyValueOutput(
   GetKeyValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appconfiguration:getKeyValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appconfiguration:getKeyValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyValueResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the configuration store.
@@ -92,15 +97,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appconfiguration:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appconfiguration:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the properties of the specified replica.
@@ -127,11 +135,13 @@ pulumi.Output<GetReplicaResult> getReplicaOutput(
   GetReplicaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appconfiguration:getReplica',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appconfiguration:getReplica',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicaResult.fromMap);
 }
 
 /// Lists the access key for the specified configuration store.
@@ -154,13 +164,16 @@ Future<ListConfigurationStoreKeysResult> listConfigurationStoreKeys(
   return ListConfigurationStoreKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListConfigurationStoreKeysResult> listConfigurationStoreKeysOutput(
+pulumi.Output<ListConfigurationStoreKeysResult>
+listConfigurationStoreKeysOutput(
   ListConfigurationStoreKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appconfiguration:listConfigurationStoreKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListConfigurationStoreKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appconfiguration:listConfigurationStoreKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListConfigurationStoreKeysResult.fromMap);
 }

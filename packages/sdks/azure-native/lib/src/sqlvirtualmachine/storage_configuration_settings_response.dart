@@ -1,59 +1,79 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sqlstorage_settings_response.dart';
 import 'sqltemp_db_settings_response.dart';
 
 /// Storage Configurations for SQL Data, Log and TempDb.
-class StorageConfigurationSettingsResponse {
+class const StorageConfigurationSettingsResponse({
   /// Disk configuration to apply to SQL Server.
-  final pulumi.Input<String?>? diskConfigurationType;
+  final pulumi.Input<String?>? diskConfigurationType,
+
   /// SQL Server Data Storage Settings.
-  final pulumi.Input<SQLStorageSettingsResponse?>? sqlDataSettings;
+  final pulumi.Input<SQLStorageSettingsResponse?>? sqlDataSettings,
+
   /// SQL Server Log Storage Settings.
-  final pulumi.Input<SQLStorageSettingsResponse?>? sqlLogSettings;
+  final pulumi.Input<SQLStorageSettingsResponse?>? sqlLogSettings,
+
   /// SQL Server SystemDb Storage on DataPool if true.
-  final pulumi.Input<bool?>? sqlSystemDbOnDataDisk;
+  final pulumi.Input<bool?>? sqlSystemDbOnDataDisk,
+
   /// SQL Server TempDb Storage Settings.
-  final pulumi.Input<SQLTempDbSettingsResponse?>? sqlTempDbSettings;
+  final pulumi.Input<SQLTempDbSettingsResponse?>? sqlTempDbSettings,
+
   /// Storage workload type.
-  final pulumi.Input<String?>? storageWorkloadType;
-
-  /// Creates a new [StorageConfigurationSettingsResponse].
-  /// [diskConfigurationType] Disk configuration to apply to SQL Server.
-  /// [sqlDataSettings] SQL Server Data Storage Settings.
-  /// [sqlLogSettings] SQL Server Log Storage Settings.
-  /// [sqlSystemDbOnDataDisk] SQL Server SystemDb Storage on DataPool if true.
-  /// [sqlTempDbSettings] SQL Server TempDb Storage Settings.
-  /// [storageWorkloadType] Storage workload type.
-  const StorageConfigurationSettingsResponse({
-    this.diskConfigurationType,
-    this.sqlDataSettings,
-    this.sqlLogSettings,
-    this.sqlSystemDbOnDataDisk,
-    this.sqlTempDbSettings,
-    this.storageWorkloadType,
-  });
-
+  final pulumi.Input<String?>? storageWorkloadType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskConfigurationType': ?diskConfigurationType,
-      'sqlDataSettings': ?pulumi.Input.mapOptionalInputValue<SQLStorageSettingsResponse, Map<String, dynamic>>(sqlDataSettings, (value) => value.toMap()),
-      'sqlLogSettings': ?pulumi.Input.mapOptionalInputValue<SQLStorageSettingsResponse, Map<String, dynamic>>(sqlLogSettings, (value) => value.toMap()),
+      'sqlDataSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SQLStorageSettingsResponse,
+            Map<String, dynamic>
+          >(sqlDataSettings, (value) => value.toMap()),
+      'sqlLogSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SQLStorageSettingsResponse,
+            Map<String, dynamic>
+          >(sqlLogSettings, (value) => value.toMap()),
       'sqlSystemDbOnDataDisk': ?sqlSystemDbOnDataDisk,
-      'sqlTempDbSettings': ?pulumi.Input.mapOptionalInputValue<SQLTempDbSettingsResponse, Map<String, dynamic>>(sqlTempDbSettings, (value) => value.toMap()),
+      'sqlTempDbSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SQLTempDbSettingsResponse,
+            Map<String, dynamic>
+          >(sqlTempDbSettings, (value) => value.toMap()),
       'storageWorkloadType': ?storageWorkloadType,
     };
   }
 
-  factory StorageConfigurationSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return StorageConfigurationSettingsResponse(
-      diskConfigurationType: (() { final guardedValue = map['diskConfigurationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlDataSettings: (() { final guardedValue = map['sqlDataSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SQLStorageSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sqlLogSettings: (() { final guardedValue = map['sqlLogSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SQLStorageSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sqlSystemDbOnDataDisk: (() { final guardedValue = map['sqlSystemDbOnDataDisk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sqlTempDbSettings: (() { final guardedValue = map['sqlTempDbSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SQLTempDbSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      storageWorkloadType: (() { final guardedValue = map['storageWorkloadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskConfigurationType: pulumi.decodeOptionalInput(
+        map['diskConfigurationType'],
+        pulumi.decodeString,
+      ),
+      sqlDataSettings: pulumi.decodeOptionalObjectInput(
+        map['sqlDataSettings'],
+        SQLStorageSettingsResponse.fromMap,
+      ),
+      sqlLogSettings: pulumi.decodeOptionalObjectInput(
+        map['sqlLogSettings'],
+        SQLStorageSettingsResponse.fromMap,
+      ),
+      sqlSystemDbOnDataDisk: pulumi.decodeOptionalInput(
+        map['sqlSystemDbOnDataDisk'],
+        pulumi.decodeBool,
+      ),
+      sqlTempDbSettings: pulumi.decodeOptionalObjectInput(
+        map['sqlTempDbSettings'],
+        SQLTempDbSettingsResponse.fromMap,
+      ),
+      storageWorkloadType: pulumi.decodeOptionalInput(
+        map['storageWorkloadType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

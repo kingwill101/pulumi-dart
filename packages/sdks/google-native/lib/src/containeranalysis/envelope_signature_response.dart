@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvelopeSignatureResponse {
-  final pulumi.Input<String> keyid;
-  final pulumi.Input<String> sig;
-
-  /// Creates a new [EnvelopeSignatureResponse].
-  /// [keyid] Required.
-  /// [sig] Required.
-  const EnvelopeSignatureResponse({
-    required this.keyid,
-    required this.sig,
-  });
-
+class const EnvelopeSignatureResponse({
+  required final pulumi.Input<String> keyid,
+  required final pulumi.Input<String> sig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyid': keyid,
-      'sig': sig,
-    };
+    return <String, dynamic>{'keyid': keyid, 'sig': sig};
   }
 
-  factory EnvelopeSignatureResponse.fromMap(Map<String, dynamic> map) {
-    return EnvelopeSignatureResponse(
-      keyid: pulumi.Input.fromValue(map['keyid'] as String),
-      sig: pulumi.Input.fromValue(map['sig'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyid: pulumi.decodeInput(map['keyid'], pulumi.decodeString),
+      sig: pulumi.decodeInput(map['sig'], pulumi.decodeString),
     );
   }
 }

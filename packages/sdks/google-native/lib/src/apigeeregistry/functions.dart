@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_args.dart';
 import 'get_api_artifact_iam_policy_args.dart';
 import 'get_api_artifact_iam_policy_result.dart';
@@ -58,11 +59,13 @@ pulumi.Output<GetApiResult> getApiOutput(
   GetApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -85,11 +88,13 @@ pulumi.Output<GetApiArtifactIamPolicyResult> getApiArtifactIamPolicyOutput(
   GetApiArtifactIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiArtifactIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiArtifactIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiArtifactIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiArtifactIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -112,11 +117,13 @@ pulumi.Output<GetApiDeploymentIamPolicyResult> getApiDeploymentIamPolicyOutput(
   GetApiDeploymentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiDeploymentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiDeploymentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiDeploymentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiDeploymentIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -139,11 +146,13 @@ pulumi.Output<GetApiIamPolicyResult> getApiIamPolicyOutput(
   GetApiIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -162,15 +171,18 @@ Future<GetApiVersionArtifactIamPolicyResult> getApiVersionArtifactIamPolicy(
   return GetApiVersionArtifactIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetApiVersionArtifactIamPolicyResult> getApiVersionArtifactIamPolicyOutput(
+pulumi.Output<GetApiVersionArtifactIamPolicyResult>
+getApiVersionArtifactIamPolicyOutput(
   GetApiVersionArtifactIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiVersionArtifactIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionArtifactIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiVersionArtifactIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionArtifactIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -193,17 +205,20 @@ pulumi.Output<GetApiVersionIamPolicyResult> getApiVersionIamPolicyOutput(
   GetApiVersionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiVersionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiVersionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_apigeeregistry_v1_get_api_version_spec_artifact_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApiVersionSpecArtifactIamPolicyResult> getApiVersionSpecArtifactIamPolicy(
+Future<GetApiVersionSpecArtifactIamPolicyResult>
+getApiVersionSpecArtifactIamPolicy(
   GetApiVersionSpecArtifactIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -216,15 +231,18 @@ Future<GetApiVersionSpecArtifactIamPolicyResult> getApiVersionSpecArtifactIamPol
   return GetApiVersionSpecArtifactIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetApiVersionSpecArtifactIamPolicyResult> getApiVersionSpecArtifactIamPolicyOutput(
+pulumi.Output<GetApiVersionSpecArtifactIamPolicyResult>
+getApiVersionSpecArtifactIamPolicyOutput(
   GetApiVersionSpecArtifactIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiVersionSpecArtifactIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionSpecArtifactIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiVersionSpecArtifactIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionSpecArtifactIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -243,15 +261,18 @@ Future<GetApiVersionSpecIamPolicyResult> getApiVersionSpecIamPolicy(
   return GetApiVersionSpecIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetApiVersionSpecIamPolicyResult> getApiVersionSpecIamPolicyOutput(
+pulumi.Output<GetApiVersionSpecIamPolicyResult>
+getApiVersionSpecIamPolicyOutput(
   GetApiVersionSpecIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getApiVersionSpecIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionSpecIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getApiVersionSpecIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionSpecIamPolicyResult.fromMap);
 }
 
 /// Returns a specified artifact.
@@ -274,11 +295,13 @@ pulumi.Output<GetArtifactResult> getArtifactOutput(
   GetArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -301,11 +324,13 @@ pulumi.Output<GetArtifactIamPolicyResult> getArtifactIamPolicyOutput(
   GetArtifactIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getArtifactIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getArtifactIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactIamPolicyResult.fromMap);
 }
 
 /// Returns a specified deployment.
@@ -328,11 +353,13 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }
 
 /// Returns a specified artifact.
@@ -355,11 +382,13 @@ pulumi.Output<GetDeploymentArtifactResult> getDeploymentArtifactOutput(
   GetDeploymentArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getDeploymentArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getDeploymentArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentArtifactResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -382,11 +411,13 @@ pulumi.Output<GetDocumentIamPolicyResult> getDocumentIamPolicyOutput(
   GetDocumentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getDocumentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getDocumentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -409,11 +440,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -436,11 +469,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -463,11 +498,13 @@ pulumi.Output<GetRuntimeIamPolicyResult> getRuntimeIamPolicyOutput(
   GetRuntimeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getRuntimeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getRuntimeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeIamPolicyResult.fromMap);
 }
 
 /// Returns a specified spec.
@@ -490,11 +527,13 @@ pulumi.Output<GetSpecResult> getSpecOutput(
   GetSpecArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getSpec',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpecResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getSpec',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpecResult.fromMap);
 }
 
 /// Returns a specified version.
@@ -517,11 +556,13 @@ pulumi.Output<GetVersionResult> getVersionOutput(
   GetVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionResult.fromMap);
 }
 
 /// Returns a specified artifact.
@@ -544,9 +585,11 @@ pulumi.Output<GetVersionArtifactResult> getVersionArtifactOutput(
   GetVersionArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:apigeeregistry/v1:getVersionArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:apigeeregistry/v1:getVersionArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionArtifactResult.fromMap);
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'category.dart';
 import 'destination_addr.dart';
 import 'source_addr.dart';
@@ -13,42 +14,61 @@ import 'tag_info.dart';
 class LocalRuleArgs {
   /// rule action
   final pulumi.Input<dynamic>? actionType;
+
   /// array of rule applications
   final pulumi.Input<List<String>?>? applications;
+
   /// rule comment
   final pulumi.Input<String?>? auditComment;
+
   /// rule category
   final pulumi.Input<Category?>? category;
+
   /// enable or disable decryption
   final pulumi.Input<dynamic>? decryptionRuleType;
+
   /// rule description
   final pulumi.Input<String?>? description;
+
   /// destination address
   final pulumi.Input<DestinationAddr?>? destination;
+
   /// enable or disable logging
   final pulumi.Input<dynamic>? enableLogging;
+
   /// inbound Inspection Certificate
   final pulumi.Input<String?>? inboundInspectionCertificate;
+
   /// LocalRulestack resource name
   final pulumi.Input<String> localRulestackName;
+
   /// cidr should not be 'any'
   final pulumi.Input<dynamic>? negateDestination;
+
   /// cidr should not be 'any'
   final pulumi.Input<dynamic>? negateSource;
+
   /// Local Rule priority
   final pulumi.Input<String?>? priority;
+
   /// any, application-default, TCP:number, UDP:number
   final pulumi.Input<String?>? protocol;
+
   /// prot port list
   final pulumi.Input<List<String>?>? protocolPortList;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// rule name
   final pulumi.Input<String> ruleName;
+
   /// state of this rule
   final pulumi.Input<dynamic>? ruleState;
+
   /// source address
   final pulumi.Input<SourceAddr?>? source;
+
   /// tag for rule
   final pulumi.Input<List<TagInfo>?>? tags;
 
@@ -73,7 +93,7 @@ class LocalRuleArgs {
   /// [ruleState] state of this rule
   /// [source] source address
   /// [tags] tag for rule
-  LocalRuleArgs({
+  new({
     this.actionType,
     this.applications,
     this.auditComment,
@@ -101,10 +121,18 @@ class LocalRuleArgs {
       'actionType': ?actionType,
       'applications': ?applications,
       'auditComment': ?auditComment,
-      'category': ?pulumi.Input.mapOptionalInputValue<Category, Map<String, dynamic>>(category, (value) => value.toMap()),
+      'category':
+          ?pulumi.Input.mapOptionalInputValue<Category, Map<String, dynamic>>(
+            category,
+            (value) => value.toMap(),
+          ),
       'decryptionRuleType': ?decryptionRuleType,
       'description': ?description,
-      'destination': ?pulumi.Input.mapOptionalInputValue<DestinationAddr, Map<String, dynamic>>(destination, (value) => value.toMap()),
+      'destination':
+          ?pulumi.Input.mapOptionalInputValue<
+            DestinationAddr,
+            Map<String, dynamic>
+          >(destination, (value) => value.toMap()),
       'enableLogging': ?enableLogging,
       'inboundInspectionCertificate': ?inboundInspectionCertificate,
       'localRulestackName': localRulestackName,
@@ -116,33 +144,101 @@ class LocalRuleArgs {
       'resourceGroupName': resourceGroupName,
       'ruleName': ruleName,
       'ruleState': ?ruleState,
-      'source': ?pulumi.Input.mapOptionalInputValue<SourceAddr, Map<String, dynamic>>(source, (value) => value.toMap()),
-      'tags': ?pulumi.Input.mapOptionalInputValue<List<TagInfo>, List<Map<String, dynamic>>>(tags, (value) => pulumi.Input.encodeList<TagInfo, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'source':
+          ?pulumi.Input.mapOptionalInputValue<SourceAddr, Map<String, dynamic>>(
+            source,
+            (value) => value.toMap(),
+          ),
+      'tags':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TagInfo>,
+            List<Map<String, dynamic>>
+          >(
+            tags,
+            (value) => pulumi.Input.encodeList<TagInfo, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory LocalRuleArgs.fromMap(Map<String, dynamic> map) {
-    return LocalRuleArgs(
-      actionType: (() { final guardedValue = map['actionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      applications: (() { final guardedValue = map['applications']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      auditComment: (() { final guardedValue = map['auditComment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Category.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      decryptionRuleType: (() { final guardedValue = map['decryptionRuleType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DestinationAddr.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      enableLogging: (() { final guardedValue = map['enableLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      inboundInspectionCertificate: (() { final guardedValue = map['inboundInspectionCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      localRulestackName: pulumi.Input.fromValue(map['localRulestackName'] as String),
-      negateDestination: (() { final guardedValue = map['negateDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      negateSource: (() { final guardedValue = map['negateSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocolPortList: (() { final guardedValue = map['protocolPortList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
-      ruleState: (() { final guardedValue = map['ruleState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SourceAddr.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TagInfo>(guardedValue, (value) => TagInfo.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeOptionalInput(
+        map['actionType'],
+        (value) => value,
+      ),
+      applications: pulumi.decodeOptionalInput(
+        map['applications'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      auditComment: pulumi.decodeOptionalInput(
+        map['auditComment'],
+        pulumi.decodeString,
+      ),
+      category: pulumi.decodeOptionalObjectInput(
+        map['category'],
+        Category.fromMap,
+      ),
+      decryptionRuleType: pulumi.decodeOptionalInput(
+        map['decryptionRuleType'],
+        (value) => value,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destination: pulumi.decodeOptionalObjectInput(
+        map['destination'],
+        DestinationAddr.fromMap,
+      ),
+      enableLogging: pulumi.decodeOptionalInput(
+        map['enableLogging'],
+        (value) => value,
+      ),
+      inboundInspectionCertificate: pulumi.decodeOptionalInput(
+        map['inboundInspectionCertificate'],
+        pulumi.decodeString,
+      ),
+      localRulestackName: pulumi.decodeInput(
+        map['localRulestackName'],
+        pulumi.decodeString,
+      ),
+      negateDestination: pulumi.decodeOptionalInput(
+        map['negateDestination'],
+        (value) => value,
+      ),
+      negateSource: pulumi.decodeOptionalInput(
+        map['negateSource'],
+        (value) => value,
+      ),
+      priority: pulumi.decodeOptionalInput(
+        map['priority'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
+      protocolPortList: pulumi.decodeOptionalInput(
+        map['protocolPortList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
+      ruleState: pulumi.decodeOptionalInput(map['ruleState'], (value) => value),
+      source: pulumi.decodeOptionalObjectInput(
+        map['source'],
+        SourceAddr.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeObjectList(value, TagInfo.fromMap),
+      ),
     );
   }
 }

@@ -2,29 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPipelineSinkFilter {
+class const GetPipelineSinkFilter({
   /// Sort direction.
   /// Available values: "asc", "desc".
-  final pulumi.Input<String> direction;
+  required final pulumi.Input<String> direction,
+
   /// Filters sinks by name (case-insensitive substring).
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Sorts sinks by this field. Defaults to `createdAt`.
   /// Available values: "name", "createdAt".
-  final pulumi.Input<String?>? orderBy;
-  final pulumi.Input<String?>? pipelineId;
-
-  /// Creates a new [GetPipelineSinkFilter].
-  /// [direction] Sort direction.
-  /// [name] Filters sinks by name (case-insensitive substring).
-  /// [orderBy] Sorts sinks by this field. Defaults to `createdAt`.
-  /// [pipelineId] Optional.
-  const GetPipelineSinkFilter({
-    required this.direction,
-    this.name,
-    this.orderBy,
-    this.pipelineId,
-  });
-
+  final pulumi.Input<String?>? orderBy,
+  final pulumi.Input<String?>? pipelineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'direction': direction,
@@ -34,12 +24,15 @@ class GetPipelineSinkFilter {
     };
   }
 
-  factory GetPipelineSinkFilter.fromMap(Map<String, dynamic> map) {
-    return GetPipelineSinkFilter(
-      direction: pulumi.Input.fromValue(map['direction'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      orderBy: (() { final guardedValue = map['orderBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pipelineId: (() { final guardedValue = map['pipelineId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeInput(map['direction'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      orderBy: pulumi.decodeOptionalInput(map['orderBy'], pulumi.decodeString),
+      pipelineId: pulumi.decodeOptionalInput(
+        map['pipelineId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_gateway_route_args.dart';
 import 'get_gateway_route_result.dart';
 import 'get_mesh_args.dart';
@@ -150,11 +151,13 @@ pulumi.Output<GetGatewayRouteResult> getGatewayRouteOutput(
   GetGatewayRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getGatewayRoute:getGatewayRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getGatewayRoute:getGatewayRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayRouteResult.fromMap);
 }
 
 /// The App Mesh Mesh data source allows details of an App Mesh Mesh to be retrieved by its name and optionally the mesh_owner.
@@ -407,11 +410,13 @@ pulumi.Output<GetMeshResult> getMeshOutput(
   GetMeshArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getMesh:getMesh',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMeshResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getMesh:getMesh',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMeshResult.fromMap);
 }
 
 /// The App Mesh Route data source allows details of an App Mesh Route to be retrieved by its name, mesh_name, virtual_router_name, and optionally the mesh_owner.
@@ -550,11 +555,13 @@ pulumi.Output<GetRouteResult> getRouteOutput(
   GetRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getRoute:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getRoute:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteResult.fromMap);
 }
 
 /// Data source for managing an AWS App Mesh Virtual Gateway.
@@ -823,11 +830,13 @@ pulumi.Output<GetVirtualGatewayResult> getVirtualGatewayOutput(
   GetVirtualGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getVirtualGateway:getVirtualGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getVirtualGateway:getVirtualGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualGatewayResult.fromMap);
 }
 
 /// Data source for managing an AWS App Mesh Virtual Node.
@@ -959,11 +968,13 @@ pulumi.Output<GetVirtualNodeResult> getVirtualNodeOutput(
   GetVirtualNodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getVirtualNode:getVirtualNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getVirtualNode:getVirtualNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNodeResult.fromMap);
 }
 
 /// The App Mesh Virtual Router data source allows details of an App Mesh Virtual Service to be retrieved by its name and mesh_name.
@@ -1095,11 +1106,13 @@ pulumi.Output<GetVirtualRouterResult> getVirtualRouterOutput(
   GetVirtualRouterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getVirtualRouter:getVirtualRouter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualRouterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getVirtualRouter:getVirtualRouter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualRouterResult.fromMap);
 }
 
 /// The App Mesh Virtual Service data source allows details of an App Mesh Virtual Service to be retrieved by its name, mesh_name, and optionally the mesh_owner.
@@ -1366,9 +1379,11 @@ pulumi.Output<GetVirtualServiceResult> getVirtualServiceOutput(
   GetVirtualServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appmesh/getVirtualService:getVirtualService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appmesh/getVirtualService:getVirtualService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualServiceResult.fromMap);
 }

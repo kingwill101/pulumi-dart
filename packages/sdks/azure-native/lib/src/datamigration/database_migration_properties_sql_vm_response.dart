@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_configuration_response.dart';
 import 'error_info_response.dart';
 import 'migration_status_details_response.dart';
@@ -8,121 +9,159 @@ import 'offline_configuration_response.dart';
 import 'sql_connection_information_response.dart';
 
 /// Database Migration Resource properties for SQL Virtual Machine.
-class DatabaseMigrationPropertiesSqlVmResponse {
+class const DatabaseMigrationPropertiesSqlVmResponse({
   /// Backup configuration info.
-  final pulumi.Input<BackupConfigurationResponse?>? backupConfiguration;
+  final pulumi.Input<BackupConfigurationResponse?>? backupConfiguration,
+
   /// Database migration end time.
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Expected value is 'SqlVm'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Error details in case of migration failure.
-  final pulumi.Input<ErrorInfoResponse> migrationFailureError;
+  required final pulumi.Input<ErrorInfoResponse> migrationFailureError,
+
   /// ID for current migration operation.
-  final pulumi.Input<String?>? migrationOperationId;
+  final pulumi.Input<String?>? migrationOperationId,
+
   /// Resource Id of the Migration Service.
-  final pulumi.Input<String?>? migrationService;
+  final pulumi.Input<String?>? migrationService,
+
   /// Migration status.
-  final pulumi.Input<String> migrationStatus;
+  required final pulumi.Input<String> migrationStatus,
+
   /// Detailed migration status. Not included by default.
-  final pulumi.Input<MigrationStatusDetailsResponse> migrationStatusDetails;
+  required final pulumi.Input<MigrationStatusDetailsResponse>
+  migrationStatusDetails,
+
   /// Offline configuration.
-  final pulumi.Input<OfflineConfigurationResponse?>? offlineConfiguration;
+  final pulumi.Input<OfflineConfigurationResponse?>? offlineConfiguration,
+
   /// Error message for migration provisioning failure, if any.
-  final pulumi.Input<String?>? provisioningError;
+  final pulumi.Input<String?>? provisioningError,
+
   /// Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Resource Id of the target resource.
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// Name of the source database.
-  final pulumi.Input<String?>? sourceDatabaseName;
+  final pulumi.Input<String?>? sourceDatabaseName,
+
   /// Name of the source sql server.
-  final pulumi.Input<String> sourceServerName;
+  required final pulumi.Input<String> sourceServerName,
+
   /// Source SQL Server connection details.
-  final pulumi.Input<SqlConnectionInformationResponse?>? sourceSqlConnection;
+  final pulumi.Input<SqlConnectionInformationResponse?>? sourceSqlConnection,
+
   /// Database migration start time.
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Database collation to be used for the target database.
-  final pulumi.Input<String?>? targetDatabaseCollation;
-
-  /// Creates a new [DatabaseMigrationPropertiesSqlVmResponse].
-  /// [backupConfiguration] Backup configuration info.
-  /// [endedOn] Database migration end time.
-  /// [kind] Expected value is 'SqlVm'.
-  /// [migrationFailureError] Error details in case of migration failure.
-  /// [migrationOperationId] ID for current migration operation.
-  /// [migrationService] Resource Id of the Migration Service.
-  /// [migrationStatus] Migration status.
-  /// [migrationStatusDetails] Detailed migration status. Not included by default.
-  /// [offlineConfiguration] Offline configuration.
-  /// [provisioningError] Error message for migration provisioning failure, if any.
-  /// [provisioningState] Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started.
-  /// [scope] Resource Id of the target resource.
-  /// [sourceDatabaseName] Name of the source database.
-  /// [sourceServerName] Name of the source sql server.
-  /// [sourceSqlConnection] Source SQL Server connection details.
-  /// [startedOn] Database migration start time.
-  /// [targetDatabaseCollation] Database collation to be used for the target database.
-  const DatabaseMigrationPropertiesSqlVmResponse({
-    this.backupConfiguration,
-    required this.endedOn,
-    required this.kind,
-    required this.migrationFailureError,
-    this.migrationOperationId,
-    this.migrationService,
-    required this.migrationStatus,
-    required this.migrationStatusDetails,
-    this.offlineConfiguration,
-    this.provisioningError,
-    required this.provisioningState,
-    this.scope,
-    this.sourceDatabaseName,
-    required this.sourceServerName,
-    this.sourceSqlConnection,
-    required this.startedOn,
-    this.targetDatabaseCollation,
-  });
-
+  final pulumi.Input<String?>? targetDatabaseCollation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'backupConfiguration': ?pulumi.Input.mapOptionalInputValue<BackupConfigurationResponse, Map<String, dynamic>>(backupConfiguration, (value) => value.toMap()),
+      'backupConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            BackupConfigurationResponse,
+            Map<String, dynamic>
+          >(backupConfiguration, (value) => value.toMap()),
       'endedOn': endedOn,
       'kind': kind,
-      'migrationFailureError': pulumi.Input.mapInputValue<ErrorInfoResponse, Map<String, dynamic>>(migrationFailureError, (value) => value.toMap()),
+      'migrationFailureError':
+          pulumi.Input.mapInputValue<ErrorInfoResponse, Map<String, dynamic>>(
+            migrationFailureError,
+            (value) => value.toMap(),
+          ),
       'migrationOperationId': ?migrationOperationId,
       'migrationService': ?migrationService,
       'migrationStatus': migrationStatus,
-      'migrationStatusDetails': pulumi.Input.mapInputValue<MigrationStatusDetailsResponse, Map<String, dynamic>>(migrationStatusDetails, (value) => value.toMap()),
-      'offlineConfiguration': ?pulumi.Input.mapOptionalInputValue<OfflineConfigurationResponse, Map<String, dynamic>>(offlineConfiguration, (value) => value.toMap()),
+      'migrationStatusDetails':
+          pulumi.Input.mapInputValue<
+            MigrationStatusDetailsResponse,
+            Map<String, dynamic>
+          >(migrationStatusDetails, (value) => value.toMap()),
+      'offlineConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            OfflineConfigurationResponse,
+            Map<String, dynamic>
+          >(offlineConfiguration, (value) => value.toMap()),
       'provisioningError': ?provisioningError,
       'provisioningState': provisioningState,
       'scope': ?scope,
       'sourceDatabaseName': ?sourceDatabaseName,
       'sourceServerName': sourceServerName,
-      'sourceSqlConnection': ?pulumi.Input.mapOptionalInputValue<SqlConnectionInformationResponse, Map<String, dynamic>>(sourceSqlConnection, (value) => value.toMap()),
+      'sourceSqlConnection':
+          ?pulumi.Input.mapOptionalInputValue<
+            SqlConnectionInformationResponse,
+            Map<String, dynamic>
+          >(sourceSqlConnection, (value) => value.toMap()),
       'startedOn': startedOn,
       'targetDatabaseCollation': ?targetDatabaseCollation,
     };
   }
 
-  factory DatabaseMigrationPropertiesSqlVmResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseMigrationPropertiesSqlVmResponse(
-      backupConfiguration: (() { final guardedValue = map['backupConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BackupConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      migrationFailureError: pulumi.Input.fromValue(ErrorInfoResponse.fromMap((map['migrationFailureError']! as Map).cast<String, dynamic>())),
-      migrationOperationId: (() { final guardedValue = map['migrationOperationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      migrationService: (() { final guardedValue = map['migrationService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      migrationStatus: pulumi.Input.fromValue(map['migrationStatus'] as String),
-      migrationStatusDetails: pulumi.Input.fromValue(MigrationStatusDetailsResponse.fromMap((map['migrationStatusDetails']! as Map).cast<String, dynamic>())),
-      offlineConfiguration: (() { final guardedValue = map['offlineConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(OfflineConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningError: (() { final guardedValue = map['provisioningError']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceDatabaseName: (() { final guardedValue = map['sourceDatabaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceServerName: pulumi.Input.fromValue(map['sourceServerName'] as String),
-      sourceSqlConnection: (() { final guardedValue = map['sourceSqlConnection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SqlConnectionInformationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      targetDatabaseCollation: (() { final guardedValue = map['targetDatabaseCollation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupConfiguration: pulumi.decodeOptionalObjectInput(
+        map['backupConfiguration'],
+        BackupConfigurationResponse.fromMap,
+      ),
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      migrationFailureError: pulumi.decodeObjectInput(
+        map['migrationFailureError'],
+        ErrorInfoResponse.fromMap,
+      ),
+      migrationOperationId: pulumi.decodeOptionalInput(
+        map['migrationOperationId'],
+        pulumi.decodeString,
+      ),
+      migrationService: pulumi.decodeOptionalInput(
+        map['migrationService'],
+        pulumi.decodeString,
+      ),
+      migrationStatus: pulumi.decodeInput(
+        map['migrationStatus'],
+        pulumi.decodeString,
+      ),
+      migrationStatusDetails: pulumi.decodeObjectInput(
+        map['migrationStatusDetails'],
+        MigrationStatusDetailsResponse.fromMap,
+      ),
+      offlineConfiguration: pulumi.decodeOptionalObjectInput(
+        map['offlineConfiguration'],
+        OfflineConfigurationResponse.fromMap,
+      ),
+      provisioningError: pulumi.decodeOptionalInput(
+        map['provisioningError'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      sourceDatabaseName: pulumi.decodeOptionalInput(
+        map['sourceDatabaseName'],
+        pulumi.decodeString,
+      ),
+      sourceServerName: pulumi.decodeInput(
+        map['sourceServerName'],
+        pulumi.decodeString,
+      ),
+      sourceSqlConnection: pulumi.decodeOptionalObjectInput(
+        map['sourceSqlConnection'],
+        SqlConnectionInformationResponse.fromMap,
+      ),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      targetDatabaseCollation: pulumi.decodeOptionalInput(
+        map['targetDatabaseCollation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

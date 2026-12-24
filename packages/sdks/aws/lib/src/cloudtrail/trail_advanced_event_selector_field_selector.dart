@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrailAdvancedEventSelectorFieldSelector {
+class const TrailAdvancedEventSelectorFieldSelector({
   /// A list of values that includes events that match the last few characters of the event record field specified as the value of `field`.
-  final pulumi.Input<List<String>?>? endsWiths;
+  final pulumi.Input<List<String>?>? endsWiths,
+
   /// A list of values that includes events that match the exact value of the event record field specified as the value of `field`. This is the only valid operator that you can use with the `readOnly`, `eventCategory`, and `resources.type` fields.
-  final pulumi.Input<List<String>?>? equals;
+  final pulumi.Input<List<String>?>? equals,
+
   /// Field in an event record on which to filter events to be logged. You can specify only the following values: `readOnly`, `eventSource`, `eventName`, `eventCategory`, `resources.type`, `resources.ARN`.
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// A list of values that excludes events that match the last few characters of the event record field specified as the value of `field`.
-  final pulumi.Input<List<String>?>? notEndsWiths;
+  final pulumi.Input<List<String>?>? notEndsWiths,
+
   /// A list of values that excludes events that match the exact value of the event record field specified as the value of `field`.
-  final pulumi.Input<List<String>?>? notEquals;
+  final pulumi.Input<List<String>?>? notEquals,
+
   /// A list of values that excludes events that match the first few characters of the event record field specified as the value of `field`.
-  final pulumi.Input<List<String>?>? notStartsWiths;
+  final pulumi.Input<List<String>?>? notStartsWiths,
+
   /// A list of values that includes events that match the first few characters of the event record field specified as the value of `field`.
-  final pulumi.Input<List<String>?>? startsWiths;
-
-  /// Creates a new [TrailAdvancedEventSelectorFieldSelector].
-  /// [endsWiths] A list of values that includes events that match the last few characters of the event record field specified as the value of `field`.
-  /// [equals] A list of values that includes events that match the exact value of the event record field specified as the value of `field`. This is the only valid operator that you can use with the `readOnly`, `eventCategory`, and `resources.type` fields.
-  /// [field] Field in an event record on which to filter events to be logged. You can specify only the following values: `readOnly`, `eventSource`, `eventName`, `eventCategory`, `resources.type`, `resources.ARN`.
-  /// [notEndsWiths] A list of values that excludes events that match the last few characters of the event record field specified as the value of `field`.
-  /// [notEquals] A list of values that excludes events that match the exact value of the event record field specified as the value of `field`.
-  /// [notStartsWiths] A list of values that excludes events that match the first few characters of the event record field specified as the value of `field`.
-  /// [startsWiths] A list of values that includes events that match the first few characters of the event record field specified as the value of `field`.
-  const TrailAdvancedEventSelectorFieldSelector({
-    this.endsWiths,
-    this.equals,
-    required this.field,
-    this.notEndsWiths,
-    this.notEquals,
-    this.notStartsWiths,
-    this.startsWiths,
-  });
-
+  final pulumi.Input<List<String>?>? startsWiths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endsWiths': ?endsWiths,
@@ -48,15 +36,33 @@ class TrailAdvancedEventSelectorFieldSelector {
     };
   }
 
-  factory TrailAdvancedEventSelectorFieldSelector.fromMap(Map<String, dynamic> map) {
-    return TrailAdvancedEventSelectorFieldSelector(
-      endsWiths: (() { final guardedValue = map['endsWiths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      equals: (() { final guardedValue = map['equals']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      field: pulumi.Input.fromValue(map['field'] as String),
-      notEndsWiths: (() { final guardedValue = map['notEndsWiths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notEquals: (() { final guardedValue = map['notEquals']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notStartsWiths: (() { final guardedValue = map['notStartsWiths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      startsWiths: (() { final guardedValue = map['startsWiths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endsWiths: pulumi.decodeOptionalInput(
+        map['endsWiths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      equals: pulumi.decodeOptionalInput(
+        map['equals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      notEndsWiths: pulumi.decodeOptionalInput(
+        map['notEndsWiths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notEquals: pulumi.decodeOptionalInput(
+        map['notEquals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notStartsWiths: pulumi.decodeOptionalInput(
+        map['notStartsWiths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      startsWiths: pulumi.decodeOptionalInput(
+        map['startsWiths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InputDestination {
+class const InputDestination({
   /// Unique name for the location the RTMP stream is being pushed to.
-  final pulumi.Input<String> streamName;
-
-  /// Creates a new [InputDestination].
-  /// [streamName] Unique name for the location the RTMP stream is being pushed to.
-  const InputDestination({
-    required this.streamName,
-  });
-
+  required final pulumi.Input<String> streamName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'streamName': streamName,
-    };
+    return <String, dynamic>{'streamName': streamName};
   }
 
-  factory InputDestination.fromMap(Map<String, dynamic> map) {
-    return InputDestination(
-      streamName: pulumi.Input.fromValue(map['streamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      streamName: pulumi.decodeInput(map['streamName'], pulumi.decodeString),
     );
   }
 }

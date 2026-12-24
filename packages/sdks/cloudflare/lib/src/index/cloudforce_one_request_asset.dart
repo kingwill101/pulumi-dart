@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloudforce_one_request_asset_args.dart';
 import 'cloudforce_one_request_asset_state.dart';
 
@@ -143,20 +144,28 @@ import 'cloudforce_one_request_asset_state.dart';
 class CloudforceOneRequestAsset extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Defines the asset creation time.
   late final pulumi.Output<String> created;
+
   /// Asset description.
   late final pulumi.Output<String> description;
+
   /// Asset file type.
   late final pulumi.Output<String> fileType;
+
   /// Asset name.
   late final pulumi.Output<String> name;
+
   /// Page number of results.
   late final pulumi.Output<int> page;
+
   /// Number of results per page.
   late final pulumi.Output<int> perPage;
+
   /// UUID.
   late final pulumi.Output<String> requestId;
+
   /// Asset file to upload.
   late final pulumi.Output<String?> source;
 
@@ -169,11 +178,11 @@ class CloudforceOneRequestAsset extends pulumi.CustomResource {
     CloudforceOneRequestAssetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequestAsset:CloudforceOneRequestAsset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/cloudforceOneRequestAsset:CloudforceOneRequestAsset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     description = registerOutput<String>('description');
@@ -204,11 +213,11 @@ class CloudforceOneRequestAsset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequestAsset:CloudforceOneRequestAsset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/cloudforceOneRequestAsset:CloudforceOneRequestAsset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     description = registerOutput<String>('description');
@@ -233,7 +242,7 @@ class CloudforceOneRequestAsset extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     description = registerOutput<String>('description');
     fileType = registerOutput<String>('fileType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     page = registerOutput<int>('page');
     perPage = registerOutput<int>('perPage');
     requestId = registerOutput<String>('requestId');

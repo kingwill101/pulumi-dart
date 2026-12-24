@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbNodes.
 /// {@endtemplate}
 /// {@macro pulumi_oracledatabase_get_db_nodes_get_db_nodes_args_doc}
-class GetDbNodesArgs {
+class const GetDbNodesArgs({
   /// The ID of the VM Cluster.
-  final pulumi.Input<String> cloudVmCluster;
+  required final pulumi.Input<String> cloudVmCluster,
+
   /// The location of the resource.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDbNodesArgs].
-  /// [cloudVmCluster] The ID of the VM Cluster.
-  /// [location] The location of the resource.
-  /// [project] The project in which the resource belongs. If it
-  const GetDbNodesArgs({
-    required this.cloudVmCluster,
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudVmCluster': cloudVmCluster,
@@ -33,11 +25,14 @@ class GetDbNodesArgs {
     };
   }
 
-  factory GetDbNodesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbNodesArgs(
-      cloudVmCluster: pulumi.Input.fromValue(map['cloudVmCluster'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudVmCluster: pulumi.decodeInput(
+        map['cloudVmCluster'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

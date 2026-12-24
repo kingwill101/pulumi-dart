@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InventoryDestinationBucketEncryptionSseKms {
+class const InventoryDestinationBucketEncryptionSseKms({
   /// ARN of the KMS customer master key (CMK) used to encrypt the inventory file.
-  final pulumi.Input<String> keyId;
-
-  /// Creates a new [InventoryDestinationBucketEncryptionSseKms].
-  /// [keyId] ARN of the KMS customer master key (CMK) used to encrypt the inventory file.
-  const InventoryDestinationBucketEncryptionSseKms({
-    required this.keyId,
-  });
-
+  required final pulumi.Input<String> keyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyId': keyId,
-    };
+    return <String, dynamic>{'keyId': keyId};
   }
 
-  factory InventoryDestinationBucketEncryptionSseKms.fromMap(Map<String, dynamic> map) {
-    return InventoryDestinationBucketEncryptionSseKms(
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString));
   }
 }

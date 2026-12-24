@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional information on Azure IaaS VM specific backup item.
-class AzureIaaSVMProtectedItemExtendedInfoResponse {
+class const AzureIaaSVMProtectedItemExtendedInfoResponse({
   /// The latest backup copy available for this backup item in archive tier
-  final pulumi.Input<String?>? newestRecoveryPointInArchive;
+  final pulumi.Input<String?>? newestRecoveryPointInArchive,
+
   /// The oldest backup copy available for this backup item across all tiers.
-  final pulumi.Input<String?>? oldestRecoveryPoint;
+  final pulumi.Input<String?>? oldestRecoveryPoint,
+
   /// The oldest backup copy available for this backup item in archive tier
-  final pulumi.Input<String?>? oldestRecoveryPointInArchive;
+  final pulumi.Input<String?>? oldestRecoveryPointInArchive,
+
   /// The oldest backup copy available for this backup item in vault tier
-  final pulumi.Input<String?>? oldestRecoveryPointInVault;
+  final pulumi.Input<String?>? oldestRecoveryPointInVault,
+
   /// Specifies if backup policy associated with the backup item is inconsistent.
-  final pulumi.Input<bool?>? policyInconsistent;
+  final pulumi.Input<bool?>? policyInconsistent,
+
   /// Number of backup copies available for this backup item.
-  final pulumi.Input<int?>? recoveryPointCount;
-
-  /// Creates a new [AzureIaaSVMProtectedItemExtendedInfoResponse].
-  /// [newestRecoveryPointInArchive] The latest backup copy available for this backup item in archive tier
-  /// [oldestRecoveryPoint] The oldest backup copy available for this backup item across all tiers.
-  /// [oldestRecoveryPointInArchive] The oldest backup copy available for this backup item in archive tier
-  /// [oldestRecoveryPointInVault] The oldest backup copy available for this backup item in vault tier
-  /// [policyInconsistent] Specifies if backup policy associated with the backup item is inconsistent.
-  /// [recoveryPointCount] Number of backup copies available for this backup item.
-  const AzureIaaSVMProtectedItemExtendedInfoResponse({
-    this.newestRecoveryPointInArchive,
-    this.oldestRecoveryPoint,
-    this.oldestRecoveryPointInArchive,
-    this.oldestRecoveryPointInVault,
-    this.policyInconsistent,
-    this.recoveryPointCount,
-  });
-
+  final pulumi.Input<int?>? recoveryPointCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'newestRecoveryPointInArchive': ?newestRecoveryPointInArchive,
@@ -44,14 +33,32 @@ class AzureIaaSVMProtectedItemExtendedInfoResponse {
     };
   }
 
-  factory AzureIaaSVMProtectedItemExtendedInfoResponse.fromMap(Map<String, dynamic> map) {
-    return AzureIaaSVMProtectedItemExtendedInfoResponse(
-      newestRecoveryPointInArchive: (() { final guardedValue = map['newestRecoveryPointInArchive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPoint: (() { final guardedValue = map['oldestRecoveryPoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPointInArchive: (() { final guardedValue = map['oldestRecoveryPointInArchive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oldestRecoveryPointInVault: (() { final guardedValue = map['oldestRecoveryPointInVault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyInconsistent: (() { final guardedValue = map['policyInconsistent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      recoveryPointCount: (() { final guardedValue = map['recoveryPointCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      newestRecoveryPointInArchive: pulumi.decodeOptionalInput(
+        map['newestRecoveryPointInArchive'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPoint: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPoint'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPointInArchive: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPointInArchive'],
+        pulumi.decodeString,
+      ),
+      oldestRecoveryPointInVault: pulumi.decodeOptionalInput(
+        map['oldestRecoveryPointInVault'],
+        pulumi.decodeString,
+      ),
+      policyInconsistent: pulumi.decodeOptionalInput(
+        map['policyInconsistent'],
+        pulumi.decodeBool,
+      ),
+      recoveryPointCount: pulumi.decodeOptionalInput(
+        map['recoveryPointCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

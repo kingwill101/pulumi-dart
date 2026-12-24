@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment {
+class const GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment({
   /// API Key value
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Name of the API Key
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Status of the Deployment
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Updated At timestamp for the Agent
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// Url of the Deployment
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// API Key value
-  final pulumi.Input<String?>? uuid;
+  final pulumi.Input<String?>? uuid,
+
   /// Visibility of the Deployment
-  final pulumi.Input<String?>? visibility;
-
-  /// Creates a new [GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment].
-  /// [createdAt] API Key value
-  /// [name] Name of the API Key
-  /// [status] Status of the Deployment
-  /// [updatedAt] Updated At timestamp for the Agent
-  /// [url] Url of the Deployment
-  /// [uuid] API Key value
-  /// [visibility] Visibility of the Deployment
-  const GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment({
-    required this.createdAt,
-    this.name,
-    this.status,
-    required this.updatedAt,
-    this.url,
-    this.uuid,
-    this.visibility,
-  });
-
+  final pulumi.Input<String?>? visibility,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -48,15 +36,18 @@ class GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment {
     };
   }
 
-  factory GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformAgentsByOpenaiApiKeyAgentChildAgentDeployment(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visibility: (() { final guardedValue = map['visibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
+      visibility: pulumi.decodeOptionalInput(
+        map['visibility'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

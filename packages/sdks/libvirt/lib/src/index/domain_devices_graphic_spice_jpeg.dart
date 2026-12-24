@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesGraphicSpiceJpeg {
+class const DomainDevicesGraphicSpiceJpeg({
   /// Sets the JPEG compression quality for images sent via the Spice protocol.
-  final pulumi.Input<String> compression;
-
-  /// Creates a new [DomainDevicesGraphicSpiceJpeg].
-  /// [compression] Sets the JPEG compression quality for images sent via the Spice protocol.
-  const DomainDevicesGraphicSpiceJpeg({
-    required this.compression,
-  });
-
+  required final pulumi.Input<String> compression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'compression': compression,
-    };
+    return <String, dynamic>{'compression': compression};
   }
 
-  factory DomainDevicesGraphicSpiceJpeg.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesGraphicSpiceJpeg(
-      compression: pulumi.Input.fromValue(map['compression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compression: pulumi.decodeInput(map['compression'], pulumi.decodeString),
     );
   }
 }

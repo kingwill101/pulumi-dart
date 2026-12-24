@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleRatelimit {
+class const GetRulesetRuleRatelimit({
   /// Characteristics of the request on which the rate limit counter will be incremented.
-  final pulumi.Input<List<String>> characteristics;
+  required final pulumi.Input<List<String>> characteristics,
+
   /// An expression that defines when the rate limit counter should be incremented. It defaults to the same as the rule's expression.
-  final pulumi.Input<String> countingExpression;
+  required final pulumi.Input<String> countingExpression,
+
   /// Period of time in seconds after which the action will be disabled following its first execution.
-  final pulumi.Input<int> mitigationTimeout;
+  required final pulumi.Input<int> mitigationTimeout,
+
   /// Period in seconds over which the counter is being incremented.
-  final pulumi.Input<int> period;
+  required final pulumi.Input<int> period,
+
   /// The threshold of requests per period after which the action will be executed for the first time.
-  final pulumi.Input<int> requestsPerPeriod;
+  required final pulumi.Input<int> requestsPerPeriod,
+
   /// Whether counting is only performed when an origin is reached.
-  final pulumi.Input<bool> requestsToOrigin;
+  required final pulumi.Input<bool> requestsToOrigin,
+
   /// The score threshold per period for which the action will be executed the first time.
-  final pulumi.Input<int> scorePerPeriod;
+  required final pulumi.Input<int> scorePerPeriod,
+
   /// A response header name provided by the origin, which contains the score to increment rate limit counter with.
-  final pulumi.Input<String> scoreResponseHeaderName;
-
-  /// Creates a new [GetRulesetRuleRatelimit].
-  /// [characteristics] Characteristics of the request on which the rate limit counter will be incremented.
-  /// [countingExpression] An expression that defines when the rate limit counter should be incremented. It defaults to the same as the rule's expression.
-  /// [mitigationTimeout] Period of time in seconds after which the action will be disabled following its first execution.
-  /// [period] Period in seconds over which the counter is being incremented.
-  /// [requestsPerPeriod] The threshold of requests per period after which the action will be executed for the first time.
-  /// [requestsToOrigin] Whether counting is only performed when an origin is reached.
-  /// [scorePerPeriod] The score threshold per period for which the action will be executed the first time.
-  /// [scoreResponseHeaderName] A response header name provided by the origin, which contains the score to increment rate limit counter with.
-  const GetRulesetRuleRatelimit({
-    required this.characteristics,
-    required this.countingExpression,
-    required this.mitigationTimeout,
-    required this.period,
-    required this.requestsPerPeriod,
-    required this.requestsToOrigin,
-    required this.scorePerPeriod,
-    required this.scoreResponseHeaderName,
-  });
-
+  required final pulumi.Input<String> scoreResponseHeaderName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'characteristics': characteristics,
@@ -53,16 +40,37 @@ class GetRulesetRuleRatelimit {
     };
   }
 
-  factory GetRulesetRuleRatelimit.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleRatelimit(
-      characteristics: pulumi.Input.fromValue((map['characteristics'] as List).cast<String>()),
-      countingExpression: pulumi.Input.fromValue(map['countingExpression'] as String),
-      mitigationTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['mitigationTimeout'])),
-      period: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['period'])),
-      requestsPerPeriod: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['requestsPerPeriod'])),
-      requestsToOrigin: pulumi.Input.fromValue(map['requestsToOrigin'] as bool),
-      scorePerPeriod: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['scorePerPeriod'])),
-      scoreResponseHeaderName: pulumi.Input.fromValue(map['scoreResponseHeaderName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      characteristics: pulumi.decodeInput(
+        map['characteristics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      countingExpression: pulumi.decodeInput(
+        map['countingExpression'],
+        pulumi.decodeString,
+      ),
+      mitigationTimeout: pulumi.decodeInput(
+        map['mitigationTimeout'],
+        pulumi.decodeInt,
+      ),
+      period: pulumi.decodeInput(map['period'], pulumi.decodeInt),
+      requestsPerPeriod: pulumi.decodeInput(
+        map['requestsPerPeriod'],
+        pulumi.decodeInt,
+      ),
+      requestsToOrigin: pulumi.decodeInput(
+        map['requestsToOrigin'],
+        pulumi.decodeBool,
+      ),
+      scorePerPeriod: pulumi.decodeInput(
+        map['scorePerPeriod'],
+        pulumi.decodeInt,
+      ),
+      scoreResponseHeaderName: pulumi.decodeInput(
+        map['scoreResponseHeaderName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

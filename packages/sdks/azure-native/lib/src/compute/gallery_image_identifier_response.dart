@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is the gallery image definition identifier.
-class GalleryImageIdentifierResponse {
+class const GalleryImageIdentifierResponse({
   /// The name of the gallery image definition offer.
-  final pulumi.Input<String> offer;
+  required final pulumi.Input<String> offer,
+
   /// The name of the gallery image definition publisher.
-  final pulumi.Input<String> publisher;
+  required final pulumi.Input<String> publisher,
+
   /// The name of the gallery image definition SKU.
-  final pulumi.Input<String> sku;
-
-  /// Creates a new [GalleryImageIdentifierResponse].
-  /// [offer] The name of the gallery image definition offer.
-  /// [publisher] The name of the gallery image definition publisher.
-  /// [sku] The name of the gallery image definition SKU.
-  const GalleryImageIdentifierResponse({
-    required this.offer,
-    required this.publisher,
-    required this.sku,
-  });
-
+  required final pulumi.Input<String> sku,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offer': offer,
@@ -29,11 +21,11 @@ class GalleryImageIdentifierResponse {
     };
   }
 
-  factory GalleryImageIdentifierResponse.fromMap(Map<String, dynamic> map) {
-    return GalleryImageIdentifierResponse(
-      offer: pulumi.Input.fromValue(map['offer'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
-      sku: pulumi.Input.fromValue(map['sku'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offer: pulumi.decodeInput(map['offer'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
+      sku: pulumi.decodeInput(map['sku'], pulumi.decodeString),
     );
   }
 }

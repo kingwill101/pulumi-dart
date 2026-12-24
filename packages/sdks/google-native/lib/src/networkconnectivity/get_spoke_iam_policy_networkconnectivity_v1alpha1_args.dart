@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpokeIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkconnectivity_v1alpha1_get_spoke_iam_policy_networkconnectivity_v1alpha1_args_doc}
-class GetSpokeIamPolicyNetworkconnectivityV1alpha1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> spokeId;
-
-  /// Creates a new [GetSpokeIamPolicyNetworkconnectivityV1alpha1Args].
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [spokeId] Required.
-  const GetSpokeIamPolicyNetworkconnectivityV1alpha1Args({
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.spokeId,
-  });
-
+class const GetSpokeIamPolicyNetworkconnectivityV1alpha1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> spokeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetSpokeIamPolicyNetworkconnectivityV1alpha1Args {
     };
   }
 
-  factory GetSpokeIamPolicyNetworkconnectivityV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetSpokeIamPolicyNetworkconnectivityV1alpha1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spokeId: pulumi.Input.fromValue(map['spokeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      spokeId: pulumi.decodeInput(map['spokeId'], pulumi.decodeString),
     );
   }
 }

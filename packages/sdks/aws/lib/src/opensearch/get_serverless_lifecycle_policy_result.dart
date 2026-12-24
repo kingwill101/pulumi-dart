@@ -1,45 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServerlessLifecyclePolicy.
-class GetServerlessLifecyclePolicyResult {
+class const GetServerlessLifecyclePolicyResult({
   /// Date the lifecycle policy was created.
-  final String? createdDate;
+  final String? createdDate,
+
   /// Description of the policy. Typically used to store information about the permissions defined in the policy.
-  final String? description;
-  final String? id;
+  final String? description,
+  final String? id,
+
   /// Date the lifecycle policy was last modified.
-  final String? lastModifiedDate;
-  final String? name;
+  final String? lastModifiedDate,
+  final String? name,
+
   /// JSON policy document to use as the content for the new policy.
-  final String? policy;
+  final String? policy,
+
   /// Version of the policy.
-  final String? policyVersion;
-  final String? region;
-  final String? type;
-
-  /// Creates a new [GetServerlessLifecyclePolicyResult].
-  /// [createdDate] Date the lifecycle policy was created.
-  /// [description] Description of the policy. Typically used to store information about the permissions defined in the policy.
-  /// [id] Optional.
-  /// [lastModifiedDate] Date the lifecycle policy was last modified.
-  /// [name] Optional.
-  /// [policy] JSON policy document to use as the content for the new policy.
-  /// [policyVersion] Version of the policy.
-  /// [region] Optional.
-  /// [type] Optional.
-  const GetServerlessLifecyclePolicyResult({
-    this.createdDate,
-    this.description,
-    this.id,
-    this.lastModifiedDate,
-    this.name,
-    this.policy,
-    this.policyVersion,
-    this.region,
-    this.type,
-  });
-
+  final String? policyVersion,
+  final String? region,
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdDate': ?createdDate,
@@ -54,17 +37,29 @@ class GetServerlessLifecyclePolicyResult {
     };
   }
 
-  factory GetServerlessLifecyclePolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetServerlessLifecyclePolicyResult(
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModifiedDate: (() { final guardedValue = map['lastModifiedDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyVersion: (() { final guardedValue = map['policyVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastModifiedDate: pulumi.decodeOptional(
+        map['lastModifiedDate'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      policy: pulumi.decodeOptional(map['policy'], pulumi.decodeString),
+      policyVersion: pulumi.decodeOptional(
+        map['policyVersion'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

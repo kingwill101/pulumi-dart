@@ -1,48 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'srvrecord_record.dart';
 
 /// Input properties used for looking up and filtering SRVRecord resources.
-class SRVRecordState {
+class const SRVRecordState({
   /// The FQDN of the DNS SRV Record.
-  final pulumi.Input<String?>? fqdn;
+  final pulumi.Input<String?>? fqdn,
+
   /// The name of the DNS SRV Record. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// One or more `record` blocks as defined below.
-  final pulumi.Input<List<SRVRecordRecord>?>? records;
+  final pulumi.Input<List<SRVRecordRecord>?>? records,
+
   /// Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The Time To Live (TTL) of the DNS record in seconds.
-  final pulumi.Input<int?>? ttl;
+  final pulumi.Input<int?>? ttl,
+
   /// Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? zoneName;
-
-  /// Creates a new [SRVRecordState].
-  /// [fqdn] The FQDN of the DNS SRV Record.
-  /// [name] The name of the DNS SRV Record. Changing this forces a new resource to be created.
-  /// [records] One or more `record` blocks as defined below.
-  /// [resourceGroupName] Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [ttl] The Time To Live (TTL) of the DNS record in seconds.
-  /// [zoneName] Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
-  const SRVRecordState({
-    this.fqdn,
-    this.name,
-    this.records,
-    this.resourceGroupName,
-    this.tags,
-    this.ttl,
-    this.zoneName,
-  });
-
+  final pulumi.Input<String?>? zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdn': ?fqdn,
       'name': ?name,
-      'records': ?pulumi.Input.mapOptionalInputValue<List<SRVRecordRecord>, List<Map<String, dynamic>>>(records, (value) => pulumi.Input.encodeList<SRVRecordRecord, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'records':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SRVRecordRecord>,
+            List<Map<String, dynamic>>
+          >(
+            records,
+            (value) =>
+                pulumi.Input.encodeList<SRVRecordRecord, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'resourceGroupName': ?resourceGroupName,
       'tags': ?tags,
       'ttl': ?ttl,
@@ -50,15 +50,27 @@ class SRVRecordState {
     };
   }
 
-  factory SRVRecordState.fromMap(Map<String, dynamic> map) {
-    return SRVRecordState(
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      records: (() { final guardedValue = map['records']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SRVRecordRecord>(guardedValue, (value) => SRVRecordRecord.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeOptionalInput(map['fqdn'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      records: pulumi.decodeOptionalInput(
+        map['records'],
+        (value) => pulumi.decodeObjectList(value, SRVRecordRecord.fromMap),
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeInt),
+      zoneName: pulumi.decodeOptionalInput(
+        map['zoneName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesMemorydevTargetLabel {
+class const DomainDevicesMemorydevTargetLabel({
   /// Defines the size of the memory device label.
-  final pulumi.Input<double?>? size;
+  final pulumi.Input<double?>? size,
+
   /// Specifies the unit of measurement for the size of the memory device label.
-  final pulumi.Input<String?>? sizeUnit;
-
-  /// Creates a new [DomainDevicesMemorydevTargetLabel].
-  /// [size] Defines the size of the memory device label.
-  /// [sizeUnit] Specifies the unit of measurement for the size of the memory device label.
-  const DomainDevicesMemorydevTargetLabel({
-    this.size,
-    this.sizeUnit,
-  });
-
+  final pulumi.Input<String?>? sizeUnit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'size': ?size,
-      'sizeUnit': ?sizeUnit,
-    };
+    return <String, dynamic>{'size': ?size, 'sizeUnit': ?sizeUnit};
   }
 
-  factory DomainDevicesMemorydevTargetLabel.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesMemorydevTargetLabel(
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      sizeUnit: (() { final guardedValue = map['sizeUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeNumber),
+      sizeUnit: pulumi.decodeOptionalInput(
+        map['sizeUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

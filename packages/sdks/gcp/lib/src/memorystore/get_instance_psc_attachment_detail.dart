@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstancePscAttachmentDetail {
+class const GetInstancePscAttachmentDetail({
   /// Service attachment URI which your self-created PscConnection should use as target.
-  final pulumi.Input<String> connectionType;
+  required final pulumi.Input<String> connectionType,
+
   /// Service attachment URI which your self-created PscConnection should use as target.
-  final pulumi.Input<String> serviceAttachment;
-
-  /// Creates a new [GetInstancePscAttachmentDetail].
-  /// [connectionType] Service attachment URI which your self-created PscConnection should use as target.
-  /// [serviceAttachment] Service attachment URI which your self-created PscConnection should use as target.
-  const GetInstancePscAttachmentDetail({
-    required this.connectionType,
-    required this.serviceAttachment,
-  });
-
+  required final pulumi.Input<String> serviceAttachment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionType': connectionType,
@@ -23,10 +16,16 @@ class GetInstancePscAttachmentDetail {
     };
   }
 
-  factory GetInstancePscAttachmentDetail.fromMap(Map<String, dynamic> map) {
-    return GetInstancePscAttachmentDetail(
-      connectionType: pulumi.Input.fromValue(map['connectionType'] as String),
-      serviceAttachment: pulumi.Input.fromValue(map['serviceAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionType: pulumi.decodeInput(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      serviceAttachment: pulumi.decodeInput(
+        map['serviceAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

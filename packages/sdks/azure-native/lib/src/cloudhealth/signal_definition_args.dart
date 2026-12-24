@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SignalDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_cloudhealth_signal_definition_args_doc}
-class SignalDefinitionArgs {
+class const SignalDefinitionArgs({
   /// Name of health model resource
-  final pulumi.Input<String> healthModelName;
+  required final pulumi.Input<String> healthModelName,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the signal definition. Must be unique within a health model.
-  final pulumi.Input<String?>? signalDefinitionName;
-
-  /// Creates a new [SignalDefinitionArgs].
-  /// [healthModelName] Name of health model resource
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [signalDefinitionName] Name of the signal definition. Must be unique within a health model.
-  const SignalDefinitionArgs({
-    required this.healthModelName,
-    this.properties,
-    required this.resourceGroupName,
-    this.signalDefinitionName,
-  });
-
+  final pulumi.Input<String?>? signalDefinitionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthModelName': healthModelName,
@@ -37,12 +28,24 @@ class SignalDefinitionArgs {
     };
   }
 
-  factory SignalDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return SignalDefinitionArgs(
-      healthModelName: pulumi.Input.fromValue(map['healthModelName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      signalDefinitionName: (() { final guardedValue = map['signalDefinitionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthModelName: pulumi.decodeInput(
+        map['healthModelName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      signalDefinitionName: pulumi.decodeOptionalInput(
+        map['signalDefinitionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

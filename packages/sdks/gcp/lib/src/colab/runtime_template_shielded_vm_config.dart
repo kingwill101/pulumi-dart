@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuntimeTemplateShieldedVmConfig {
+class const RuntimeTemplateShieldedVmConfig({
   /// Enables secure boot for the runtime.
-  final pulumi.Input<bool?>? enableSecureBoot;
-
-  /// Creates a new [RuntimeTemplateShieldedVmConfig].
-  /// [enableSecureBoot] Enables secure boot for the runtime.
-  const RuntimeTemplateShieldedVmConfig({
-    this.enableSecureBoot,
-  });
-
+  final pulumi.Input<bool?>? enableSecureBoot,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableSecureBoot': ?enableSecureBoot,
-    };
+    return <String, dynamic>{'enableSecureBoot': ?enableSecureBoot};
   }
 
-  factory RuntimeTemplateShieldedVmConfig.fromMap(Map<String, dynamic> map) {
-    return RuntimeTemplateShieldedVmConfig(
-      enableSecureBoot: (() { final guardedValue = map['enableSecureBoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableSecureBoot: pulumi.decodeOptionalInput(
+        map['enableSecureBoot'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

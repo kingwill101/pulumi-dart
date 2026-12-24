@@ -2,56 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob {
+class const GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob({
   /// Number of completed datasources in the last indexing job
-  final pulumi.Input<int?>? completedDatasources;
+  final pulumi.Input<int?>? completedDatasources,
+
   /// Created At timestamp for the last indexing job
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Datasource UUIDs for the last indexing job
-  final pulumi.Input<List<String>?>? dataSourceUuids;
+  final pulumi.Input<List<String>?>? dataSourceUuids,
+
   /// Timestamp when the last indexing job finished
-  final pulumi.Input<String> finishedAt;
+  required final pulumi.Input<String> finishedAt,
+
   /// UUID  of the Knowledge Base for the last indexing job
-  final pulumi.Input<String> knowledgeBaseUuid;
+  required final pulumi.Input<String> knowledgeBaseUuid,
+
   /// Phase of the last indexing job
-  final pulumi.Input<String?>? phase;
+  final pulumi.Input<String?>? phase,
+
   /// Timestamp when the last indexing job started
-  final pulumi.Input<String> startedAt;
+  required final pulumi.Input<String> startedAt,
+
   /// Number of tokens processed in the last indexing job
-  final pulumi.Input<int?>? tokens;
+  final pulumi.Input<int?>? tokens,
+
   /// Total number of datasources in the last indexing job
-  final pulumi.Input<int?>? totalDatasources;
+  final pulumi.Input<int?>? totalDatasources,
+
   /// Timestamp when the last indexing job updated
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// UUID  of the last indexing job
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob].
-  /// [completedDatasources] Number of completed datasources in the last indexing job
-  /// [createdAt] Created At timestamp for the last indexing job
-  /// [dataSourceUuids] Datasource UUIDs for the last indexing job
-  /// [finishedAt] Timestamp when the last indexing job finished
-  /// [knowledgeBaseUuid] UUID  of the Knowledge Base for the last indexing job
-  /// [phase] Phase of the last indexing job
-  /// [startedAt] Timestamp when the last indexing job started
-  /// [tokens] Number of tokens processed in the last indexing job
-  /// [totalDatasources] Total number of datasources in the last indexing job
-  /// [updatedAt] Timestamp when the last indexing job updated
-  /// [uuid] UUID  of the last indexing job
-  const GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob({
-    this.completedDatasources,
-    required this.createdAt,
-    this.dataSourceUuids,
-    required this.finishedAt,
-    required this.knowledgeBaseUuid,
-    this.phase,
-    required this.startedAt,
-    this.tokens,
-    this.totalDatasources,
-    required this.updatedAt,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completedDatasources': ?completedDatasources,
@@ -68,19 +52,31 @@ class GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob {
     };
   }
 
-  factory GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentsAgentTemplateKnowledgeBaseLastIndexingJob(
-      completedDatasources: (() { final guardedValue = map['completedDatasources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      dataSourceUuids: (() { final guardedValue = map['dataSourceUuids']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      finishedAt: pulumi.Input.fromValue(map['finishedAt'] as String),
-      knowledgeBaseUuid: pulumi.Input.fromValue(map['knowledgeBaseUuid'] as String),
-      phase: (() { final guardedValue = map['phase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startedAt: pulumi.Input.fromValue(map['startedAt'] as String),
-      tokens: (() { final guardedValue = map['tokens']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      totalDatasources: (() { final guardedValue = map['totalDatasources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completedDatasources: pulumi.decodeOptionalInput(
+        map['completedDatasources'],
+        pulumi.decodeInt,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      dataSourceUuids: pulumi.decodeOptionalInput(
+        map['dataSourceUuids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      finishedAt: pulumi.decodeInput(map['finishedAt'], pulumi.decodeString),
+      knowledgeBaseUuid: pulumi.decodeInput(
+        map['knowledgeBaseUuid'],
+        pulumi.decodeString,
+      ),
+      phase: pulumi.decodeOptionalInput(map['phase'], pulumi.decodeString),
+      startedAt: pulumi.decodeInput(map['startedAt'], pulumi.decodeString),
+      tokens: pulumi.decodeOptionalInput(map['tokens'], pulumi.decodeInt),
+      totalDatasources: pulumi.decodeOptionalInput(
+        map['totalDatasources'],
+        pulumi.decodeInt,
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

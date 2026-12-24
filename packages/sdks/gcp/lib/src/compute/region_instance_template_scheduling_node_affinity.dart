@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionInstanceTemplateSchedulingNodeAffinity {
+class const RegionInstanceTemplateSchedulingNodeAffinity({
   /// The key for the node affinity label.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The operator. Can be `IN` for node-affinities
   /// or `NOT_IN` for anti-affinities.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The values for the node affinity label.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [RegionInstanceTemplateSchedulingNodeAffinity].
-  /// [key] The key for the node affinity label.
-  /// [operator] The operator. Can be `IN` for node-affinities
-  /// [values] The values for the node affinity label.
-  const RegionInstanceTemplateSchedulingNodeAffinity({
-    required this.key,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -29,11 +21,14 @@ class RegionInstanceTemplateSchedulingNodeAffinity {
     };
   }
 
-  factory RegionInstanceTemplateSchedulingNodeAffinity.fromMap(Map<String, dynamic> map) {
-    return RegionInstanceTemplateSchedulingNodeAffinity(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CompositeAlarmActionsSuppressor {
+class const CompositeAlarmActionsSuppressor({
   /// Can be an AlarmName or an ARN from an existing alarm.
-  final pulumi.Input<String> alarm;
+  required final pulumi.Input<String> alarm,
+
   /// The maximum time in seconds that the composite alarm waits after suppressor alarm goes out of the `ALARM` state. After this time, the composite alarm performs its actions.
-  final pulumi.Input<int> extensionPeriod;
+  required final pulumi.Input<int> extensionPeriod,
+
   /// The maximum time in seconds that the composite alarm waits for the suppressor alarm to go into the `ALARM` state. After this time, the composite alarm performs its actions.
-  final pulumi.Input<int> waitPeriod;
-
-  /// Creates a new [CompositeAlarmActionsSuppressor].
-  /// [alarm] Can be an AlarmName or an ARN from an existing alarm.
-  /// [extensionPeriod] The maximum time in seconds that the composite alarm waits after suppressor alarm goes out of the `ALARM` state. After this time, the composite alarm performs its actions.
-  /// [waitPeriod] The maximum time in seconds that the composite alarm waits for the suppressor alarm to go into the `ALARM` state. After this time, the composite alarm performs its actions.
-  const CompositeAlarmActionsSuppressor({
-    required this.alarm,
-    required this.extensionPeriod,
-    required this.waitPeriod,
-  });
-
+  required final pulumi.Input<int> waitPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alarm': alarm,
@@ -28,11 +20,14 @@ class CompositeAlarmActionsSuppressor {
     };
   }
 
-  factory CompositeAlarmActionsSuppressor.fromMap(Map<String, dynamic> map) {
-    return CompositeAlarmActionsSuppressor(
-      alarm: pulumi.Input.fromValue(map['alarm'] as String),
-      extensionPeriod: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['extensionPeriod'])),
-      waitPeriod: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['waitPeriod'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarm: pulumi.decodeInput(map['alarm'], pulumi.decodeString),
+      extensionPeriod: pulumi.decodeInput(
+        map['extensionPeriod'],
+        pulumi.decodeInt,
+      ),
+      waitPeriod: pulumi.decodeInput(map['waitPeriod'], pulumi.decodeInt),
     );
   }
 }

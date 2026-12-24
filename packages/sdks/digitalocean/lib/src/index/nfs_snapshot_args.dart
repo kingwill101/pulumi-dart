@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NfsSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_index_nfs_snapshot_nfs_snapshot_args_doc}
-class NfsSnapshotArgs {
+class const NfsSnapshotArgs({
   /// A name for the NFS snapshot. Must be lowercase and composed only of numbers, letters, and "-", up to a limit of 64 characters.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The region where the NFS snapshot will be created.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// The ID of the NFS share to snapshot.
-  final pulumi.Input<String> shareId;
-
-  /// Creates a new [NfsSnapshotArgs].
-  /// [name] A name for the NFS snapshot. Must be lowercase and composed only of numbers, letters, and "-", up to a limit of 64 characters.
-  /// [region] The region where the NFS snapshot will be created.
-  /// [shareId] The ID of the NFS share to snapshot.
-  const NfsSnapshotArgs({
-    this.name,
-    required this.region,
-    required this.shareId,
-  });
-
+  required final pulumi.Input<String> shareId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -32,11 +24,11 @@ class NfsSnapshotArgs {
     };
   }
 
-  factory NfsSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return NfsSnapshotArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      shareId: pulumi.Input.fromValue(map['shareId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      shareId: pulumi.decodeInput(map['shareId'], pulumi.decodeString),
     );
   }
 }

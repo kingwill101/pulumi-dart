@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTrafficPolicyDocumentRuleItem {
-  final pulumi.Input<String?>? endpointReference;
-  final pulumi.Input<String?>? healthCheck;
-
-  /// Creates a new [GetTrafficPolicyDocumentRuleItem].
-  /// [endpointReference] Optional.
-  /// [healthCheck] Optional.
-  const GetTrafficPolicyDocumentRuleItem({
-    this.endpointReference,
-    this.healthCheck,
-  });
-
+class const GetTrafficPolicyDocumentRuleItem({
+  final pulumi.Input<String?>? endpointReference,
+  final pulumi.Input<String?>? healthCheck,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointReference': ?endpointReference,
@@ -21,10 +13,16 @@ class GetTrafficPolicyDocumentRuleItem {
     };
   }
 
-  factory GetTrafficPolicyDocumentRuleItem.fromMap(Map<String, dynamic> map) {
-    return GetTrafficPolicyDocumentRuleItem(
-      endpointReference: (() { final guardedValue = map['endpointReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      healthCheck: (() { final guardedValue = map['healthCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointReference: pulumi.decodeOptionalInput(
+        map['endpointReference'],
+        pulumi.decodeString,
+      ),
+      healthCheck: pulumi.decodeOptionalInput(
+        map['healthCheck'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

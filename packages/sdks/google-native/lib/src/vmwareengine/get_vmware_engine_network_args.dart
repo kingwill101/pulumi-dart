@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVmwareEngineNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_v1_get_vmware_engine_network_args_doc}
-class GetVmwareEngineNetworkArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> vmwareEngineNetworkId;
-
-  /// Creates a new [GetVmwareEngineNetworkArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [vmwareEngineNetworkId] Required.
-  const GetVmwareEngineNetworkArgs({
-    required this.location,
-    this.project,
-    required this.vmwareEngineNetworkId,
-  });
-
+class const GetVmwareEngineNetworkArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> vmwareEngineNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetVmwareEngineNetworkArgs {
     };
   }
 
-  factory GetVmwareEngineNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetVmwareEngineNetworkArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vmwareEngineNetworkId: pulumi.Input.fromValue(map['vmwareEngineNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      vmwareEngineNetworkId: pulumi.decodeInput(
+        map['vmwareEngineNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

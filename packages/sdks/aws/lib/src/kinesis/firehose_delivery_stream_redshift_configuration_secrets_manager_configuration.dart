@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration {
+class const FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration({
   /// Enables or disables the Secrets Manager configuration.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// ARN of the role the stream assumes.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// ARN of the Secrets Manager secret. This value is required if `enabled` is true.
-  final pulumi.Input<String?>? secretArn;
-
-  /// Creates a new [FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration].
-  /// [enabled] Enables or disables the Secrets Manager configuration.
-  /// [roleArn] ARN of the role the stream assumes.
-  /// [secretArn] ARN of the Secrets Manager secret. This value is required if `enabled` is true.
-  const FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration({
-    this.enabled,
-    this.roleArn,
-    this.secretArn,
-  });
-
+  final pulumi.Input<String?>? secretArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -28,11 +20,14 @@ class FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration {
     };
   }
 
-  factory FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamRedshiftConfigurationSecretsManagerConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretArn: (() { final guardedValue = map['secretArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      secretArn: pulumi.decodeOptionalInput(
+        map['secretArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

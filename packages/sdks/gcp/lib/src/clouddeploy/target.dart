@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_anthos_cluster.dart';
 import 'target_args.dart';
 import 'target_associated_entity.dart';
@@ -822,14 +823,19 @@ class Target extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Information specifying an Anthos Cluster.
   late final pulumi.Output<TargetAnthosCluster?> anthosCluster;
+
   /// Optional. Map of entity IDs to their associated entities. Associated entities allows specifying places other than the deployment target for specific features. For example, the Gateway API canary can be configured to deploy the HTTPRoute to a different cluster(s) than the deployment cluster using associated entities. An entity ID must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^a-z?$`.
   late final pulumi.Output<List<TargetAssociatedEntity>?> associatedEntities;
+
   /// Output only. Time at which the `Target` was created.
   late final pulumi.Output<String> createTime;
+
   /// Optional. Information specifying a Custom Target.
   late final pulumi.Output<TargetCustomTarget?> customTarget;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -837,47 +843,65 @@ class Target extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. The deploy parameters to use for this target.
   late final pulumi.Output<Map<String, String>?> deployParameters;
+
   /// Optional. Description of the `Target`. Max length is 255 characters.
   late final pulumi.Output<String?> description;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// Configurations for all execution that relates to this `Target`. Each `ExecutionEnvironmentUsage` value may only be used in a single configuration; using the same value multiple times is an error. When one or more configurations are specified, they must include the `RENDER` and `DEPLOY` `ExecutionEnvironmentUsage` values. When no configurations are specified, execution will use the default specified in `DefaultPool`.
   late final pulumi.Output<List<TargetExecutionConfig>> executionConfigs;
+
   /// Information specifying a GKE Cluster.
   late final pulumi.Output<TargetGke?> gke;
+
   /// Optional. Labels are attributes that can be set and used by both the user and by Google Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be &lt;= 128 bytes.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// Information specifying a multiTarget.
   late final pulumi.Output<TargetMultiTarget?> multiTarget;
+
   /// Name of the `Target`. Format is `a-z?`.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Optional. Whether or not the `Target` requires approval.
   late final pulumi.Output<bool?> requireApproval;
+
   /// Information specifying a Cloud Run deployment target.
   late final pulumi.Output<TargetRun?> run;
+
   /// Output only. Resource id of the `Target`.
   late final pulumi.Output<String> targetId;
+
   /// Output only. Unique identifier of the `Target`.
   late final pulumi.Output<String> uid;
+
   /// Output only. Most recent time at which the `Target` was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -885,38 +909,105 @@ class Target extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Target]. {@macro pulumi_clouddeploy_target_target_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Target(
-    String name, {
-    TargetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:clouddeploy/target:Target',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    anthosCluster = registerOutput<TargetAnthosCluster?>('anthosCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetAnthosCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>('associatedEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetAssociatedEntity>(guardedValue, (value) => TargetAssociatedEntity.fromMap((value as Map).cast<String, dynamic>())); });
+  Target(String name, {TargetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:clouddeploy/target:Target',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    anthosCluster = registerOutput<TargetAnthosCluster?>(
+      'anthosCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetAnthosCluster.fromMap),
+    );
+    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>(
+      'associatedEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetAssociatedEntity.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customTarget = registerOutput<TargetCustomTarget?>('customTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetCustomTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customTarget = registerOutput<TargetCustomTarget?>(
+      'customTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetCustomTarget.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployParameters = registerOutput<Map<String, String>?>('deployParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deployParameters = registerOutput<Map<String, String>?>(
+      'deployParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    executionConfigs = registerOutput<List<TargetExecutionConfig>>('executionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetExecutionConfig>(guardedValue, (value) => TargetExecutionConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    gke = registerOutput<TargetGke?>('gke', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGke.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    executionConfigs = registerOutput<List<TargetExecutionConfig>>(
+      'executionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetExecutionConfig.fromMap),
+      ),
+    );
+    gke = registerOutput<TargetGke?>(
+      'gke',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetGke.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    multiTarget = registerOutput<TargetMultiTarget?>('multiTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetMultiTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiTarget = registerOutput<TargetMultiTarget?>(
+      'multiTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetMultiTarget.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireApproval = registerOutput<bool?>('requireApproval');
-    run = registerOutput<TargetRun?>('run', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    run = registerOutput<TargetRun?>(
+      'run',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetRun.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -941,32 +1032,102 @@ class Target extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:clouddeploy/target:Target',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    anthosCluster = registerOutput<TargetAnthosCluster?>('anthosCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetAnthosCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>('associatedEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetAssociatedEntity>(guardedValue, (value) => TargetAssociatedEntity.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:clouddeploy/target:Target',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    anthosCluster = registerOutput<TargetAnthosCluster?>(
+      'anthosCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetAnthosCluster.fromMap),
+    );
+    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>(
+      'associatedEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetAssociatedEntity.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customTarget = registerOutput<TargetCustomTarget?>('customTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetCustomTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customTarget = registerOutput<TargetCustomTarget?>(
+      'customTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetCustomTarget.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployParameters = registerOutput<Map<String, String>?>('deployParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deployParameters = registerOutput<Map<String, String>?>(
+      'deployParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    executionConfigs = registerOutput<List<TargetExecutionConfig>>('executionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetExecutionConfig>(guardedValue, (value) => TargetExecutionConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    gke = registerOutput<TargetGke?>('gke', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGke.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    executionConfigs = registerOutput<List<TargetExecutionConfig>>(
+      'executionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetExecutionConfig.fromMap),
+      ),
+    );
+    gke = registerOutput<TargetGke?>(
+      'gke',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetGke.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    multiTarget = registerOutput<TargetMultiTarget?>('multiTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetMultiTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiTarget = registerOutput<TargetMultiTarget?>(
+      'multiTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetMultiTarget.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireApproval = registerOutput<bool?>('requireApproval');
-    run = registerOutput<TargetRun?>('run', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    run = registerOutput<TargetRun?>(
+      'run',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetRun.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -979,30 +1140,100 @@ class Target extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    anthosCluster = registerOutput<TargetAnthosCluster?>('anthosCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetAnthosCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>('associatedEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetAssociatedEntity>(guardedValue, (value) => TargetAssociatedEntity.fromMap((value as Map).cast<String, dynamic>())); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    anthosCluster = registerOutput<TargetAnthosCluster?>(
+      'anthosCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetAnthosCluster.fromMap),
+    );
+    associatedEntities = registerOutput<List<TargetAssociatedEntity>?>(
+      'associatedEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetAssociatedEntity.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customTarget = registerOutput<TargetCustomTarget?>('customTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetCustomTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customTarget = registerOutput<TargetCustomTarget?>(
+      'customTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetCustomTarget.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployParameters = registerOutput<Map<String, String>?>('deployParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deployParameters = registerOutput<Map<String, String>?>(
+      'deployParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    executionConfigs = registerOutput<List<TargetExecutionConfig>>('executionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetExecutionConfig>(guardedValue, (value) => TargetExecutionConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    gke = registerOutput<TargetGke?>('gke', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGke.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    executionConfigs = registerOutput<List<TargetExecutionConfig>>(
+      'executionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetExecutionConfig.fromMap),
+      ),
+    );
+    gke = registerOutput<TargetGke?>(
+      'gke',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetGke.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    multiTarget = registerOutput<TargetMultiTarget?>('multiTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetMultiTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    multiTarget = registerOutput<TargetMultiTarget?>(
+      'multiTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetMultiTarget.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireApproval = registerOutput<bool?>('requireApproval');
-    run = registerOutput<TargetRun?>('run', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    run = registerOutput<TargetRun?>(
+      'run',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TargetRun.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

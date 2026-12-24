@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoute53HostedZone.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_route53_hosted_zone_args_doc}
-class GetRoute53HostedZoneArgs {
+class const GetRoute53HostedZoneArgs({
   /// Name of Route53HostedZone
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRoute53HostedZoneArgs].
-  /// [name] Name of Route53HostedZone
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRoute53HostedZoneArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetRoute53HostedZoneArgs {
     };
   }
 
-  factory GetRoute53HostedZoneArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoute53HostedZoneArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

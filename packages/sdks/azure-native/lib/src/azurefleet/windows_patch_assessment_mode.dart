@@ -5,20 +5,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// control the timing of patch assessments on a virtual machine.&lt;br /&gt;&lt;br /&gt;
 /// **AutomaticByPlatform** - The platform will trigger periodic patch assessments.
 /// The property provisionVMAgent must be true.
-enum WindowsPatchAssessmentMode implements pulumi.PulumiEnum<String> {
+enum WindowsPatchAssessmentMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   imageDefault("ImageDefault"),
   automaticByPlatform("AutomaticByPlatform");
 
-  const WindowsPatchAssessmentMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WindowsPatchAssessmentMode fromValue(String value) {
-    for (final item in WindowsPatchAssessmentMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WindowsPatchAssessmentMode value: $value');
-  }
+  static WindowsPatchAssessmentMode fromValue(String value) => switch (value) {
+    "ImageDefault" => .imageDefault,
+    "AutomaticByPlatform" => .automaticByPlatform,
+    _ => throw ArgumentError(
+      'Unknown WindowsPatchAssessmentMode value: $value',
+    ),
+  };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplicationGateway.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_application_gateway_args_doc}
-class GetApplicationGatewayArgs {
+class const GetApplicationGatewayArgs({
   /// The name of the application gateway.
-  final pulumi.Input<String> applicationGatewayName;
+  required final pulumi.Input<String> applicationGatewayName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApplicationGatewayArgs].
-  /// [applicationGatewayName] The name of the application gateway.
-  /// [resourceGroupName] The name of the resource group.
-  const GetApplicationGatewayArgs({
-    required this.applicationGatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationGatewayName': applicationGatewayName,
@@ -27,10 +20,16 @@ class GetApplicationGatewayArgs {
     };
   }
 
-  factory GetApplicationGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayArgs(
-      applicationGatewayName: pulumi.Input.fromValue(map['applicationGatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationGatewayName: pulumi.decodeInput(
+        map['applicationGatewayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

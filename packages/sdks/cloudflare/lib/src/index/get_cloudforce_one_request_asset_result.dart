@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCloudforceOneRequestAsset.
-class GetCloudforceOneRequestAssetResult {
+class const GetCloudforceOneRequestAssetResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// UUID.
-  final String? assetId;
+  final String? assetId,
+
   /// Defines the asset creation time.
-  final String? created;
+  final String? created,
+
   /// Asset description.
-  final String? description;
+  final String? description,
+
   /// Asset file type.
-  final String? fileType;
+  final String? fileType,
+
   /// UUID.
-  final String? id;
+  final String? id,
+
   /// Asset name.
-  final String? name;
+  final String? name,
+
   /// UUID.
-  final String? requestId;
-
-  /// Creates a new [GetCloudforceOneRequestAssetResult].
-  /// [accountId] Identifier.
-  /// [assetId] UUID.
-  /// [created] Defines the asset creation time.
-  /// [description] Asset description.
-  /// [fileType] Asset file type.
-  /// [id] UUID.
-  /// [name] Asset name.
-  /// [requestId] UUID.
-  const GetCloudforceOneRequestAssetResult({
-    this.accountId,
-    this.assetId,
-    this.created,
-    this.description,
-    this.fileType,
-    this.id,
-    this.name,
-    this.requestId,
-  });
-
+  final String? requestId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -53,16 +41,19 @@ class GetCloudforceOneRequestAssetResult {
     };
   }
 
-  factory GetCloudforceOneRequestAssetResult.fromMap(Map<String, dynamic> map) {
-    return GetCloudforceOneRequestAssetResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      assetId: (() { final guardedValue = map['assetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fileType: (() { final guardedValue = map['fileType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      assetId: pulumi.decodeOptional(map['assetId'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      fileType: pulumi.decodeOptional(map['fileType'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      requestId: pulumi.decodeOptional(map['requestId'], pulumi.decodeString),
     );
   }
 }

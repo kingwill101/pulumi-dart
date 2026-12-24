@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_pages_args.dart';
 import 'custom_pages_state.dart';
 
@@ -148,17 +149,21 @@ class CustomPages extends pulumi.CustomResource {
   late final pulumi.Output<String?> accountId;
   late final pulumi.Output<String> createdOn;
   late final pulumi.Output<String> description;
+
   /// Custom page type.
   /// Available values: "1000*errors", "500*errors", "basic*challenge", "country*challenge", "ip*block", "managed*challenge", "ratelimit*block", "under*attack", "waf*block", "waf*challenge".
   late final pulumi.Output<String> identifier;
   late final pulumi.Output<String> modifiedOn;
   late final pulumi.Output<String> previewTarget;
   late final pulumi.Output<List<String>> requiredTokens;
+
   /// The custom page state.
   /// Available values: "default", "customized".
   late final pulumi.Output<String> state;
+
   /// The URL associated with the custom page.
   late final pulumi.Output<String> url;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -171,18 +176,24 @@ class CustomPages extends pulumi.CustomResource {
     CustomPagesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customPages:CustomPages',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/customPages:CustomPages',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     identifier = registerOutput<String>('identifier');
     modifiedOn = registerOutput<String>('modifiedOn');
     previewTarget = registerOutput<String>('previewTarget');
-    requiredTokens = registerOutput<List<String>>('requiredTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requiredTokens = registerOutput<List<String>>(
+      'requiredTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     url = registerOutput<String>('url');
     zoneId = registerOutput<String?>('zoneId');
@@ -207,18 +218,24 @@ class CustomPages extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customPages:CustomPages',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customPages:CustomPages',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     identifier = registerOutput<String>('identifier');
     modifiedOn = registerOutput<String>('modifiedOn');
     previewTarget = registerOutput<String>('previewTarget');
-    requiredTokens = registerOutput<List<String>>('requiredTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requiredTokens = registerOutput<List<String>>(
+      'requiredTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.state = registerOutput<String>('state');
     url = registerOutput<String>('url');
     zoneId = registerOutput<String?>('zoneId');
@@ -239,7 +256,13 @@ class CustomPages extends pulumi.CustomResource {
     identifier = registerOutput<String>('identifier');
     modifiedOn = registerOutput<String>('modifiedOn');
     previewTarget = registerOutput<String>('previewTarget');
-    requiredTokens = registerOutput<List<String>>('requiredTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    requiredTokens = registerOutput<List<String>>(
+      'requiredTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     url = registerOutput<String>('url');
     zoneId = registerOutput<String?>('zoneId');

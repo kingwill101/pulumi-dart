@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceLoggingConfiguration {
+class const WorkspaceLoggingConfiguration({
   /// ARN of the CloudWatch log group to which the vended log data will be published. This log group must exist. The ARN must end with `:*`
-  final pulumi.Input<String> logGroupArn;
-
-  /// Creates a new [WorkspaceLoggingConfiguration].
-  /// [logGroupArn] ARN of the CloudWatch log group to which the vended log data will be published. This log group must exist. The ARN must end with `:*`
-  const WorkspaceLoggingConfiguration({
-    required this.logGroupArn,
-  });
-
+  required final pulumi.Input<String> logGroupArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroupArn': logGroupArn,
-    };
+    return <String, dynamic>{'logGroupArn': logGroupArn};
   }
 
-  factory WorkspaceLoggingConfiguration.fromMap(Map<String, dynamic> map) {
-    return WorkspaceLoggingConfiguration(
-      logGroupArn: pulumi.Input.fromValue(map['logGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupArn: pulumi.decodeInput(map['logGroupArn'], pulumi.decodeString),
     );
   }
 }

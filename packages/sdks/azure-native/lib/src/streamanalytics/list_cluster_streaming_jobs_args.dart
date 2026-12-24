@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listClusterStreamingJobs.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_list_cluster_streaming_jobs_args_doc}
-class ListClusterStreamingJobsArgs {
+class const ListClusterStreamingJobsArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListClusterStreamingJobsArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListClusterStreamingJobsArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class ListClusterStreamingJobsArgs {
     };
   }
 
-  factory ListClusterStreamingJobsArgs.fromMap(Map<String, dynamic> map) {
-    return ListClusterStreamingJobsArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

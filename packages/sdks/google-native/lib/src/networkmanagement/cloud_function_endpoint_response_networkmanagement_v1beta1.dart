@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Wrapper for Cloud Function attributes.
-class CloudFunctionEndpointResponseNetworkmanagementV1beta1 {
+class const CloudFunctionEndpointResponseNetworkmanagementV1beta1({
   /// A [Cloud Function](https://cloud.google.com/functions) name.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [CloudFunctionEndpointResponseNetworkmanagementV1beta1].
-  /// [uri] A [Cloud Function](https://cloud.google.com/functions) name.
-  const CloudFunctionEndpointResponseNetworkmanagementV1beta1({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory CloudFunctionEndpointResponseNetworkmanagementV1beta1.fromMap(Map<String, dynamic> map) {
-    return CloudFunctionEndpointResponseNetworkmanagementV1beta1(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

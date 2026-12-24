@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// whether to send notification under any event.
-enum SendAllEvents implements pulumi.PulumiEnum<String> {
+enum SendAllEvents(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   true_("true"),
   false_("false");
 
-  const SendAllEvents(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SendAllEvents fromValue(String value) {
-    for (final item in SendAllEvents.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SendAllEvents value: $value');
-  }
+  static SendAllEvents fromValue(String value) => switch (value) {
+    "true" => .true_,
+    "false" => .false_,
+    _ => throw ArgumentError('Unknown SendAllEvents value: $value'),
+  };
 }

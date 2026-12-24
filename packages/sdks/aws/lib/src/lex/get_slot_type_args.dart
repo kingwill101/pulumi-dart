@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSlotType.
 /// {@endtemplate}
 /// {@macro pulumi_lex_get_slot_type_get_slot_type_args_doc}
-class GetSlotTypeArgs {
+class const GetSlotTypeArgs({
   /// Name of the slot type. The name is case sensitive.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Version of the slot type.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GetSlotTypeArgs].
-  /// [name] Name of the slot type. The name is case sensitive.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [version] Version of the slot type.
-  const GetSlotTypeArgs({
-    required this.name,
-    this.region,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,11 @@ class GetSlotTypeArgs {
     };
   }
 
-  factory GetSlotTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetSlotTypeArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

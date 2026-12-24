@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolDiskEncryption {
+class const GetPoolDiskEncryption({
   /// On Linux pool, only `TemporaryDisk` is supported; on Windows pool, `OsDisk` and `TemporaryDisk` must be specified.
-  final pulumi.Input<String> diskEncryptionTarget;
-
-  /// Creates a new [GetPoolDiskEncryption].
-  /// [diskEncryptionTarget] On Linux pool, only `TemporaryDisk` is supported; on Windows pool, `OsDisk` and `TemporaryDisk` must be specified.
-  const GetPoolDiskEncryption({
-    required this.diskEncryptionTarget,
-  });
-
+  required final pulumi.Input<String> diskEncryptionTarget,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'diskEncryptionTarget': diskEncryptionTarget,
-    };
+    return <String, dynamic>{'diskEncryptionTarget': diskEncryptionTarget};
   }
 
-  factory GetPoolDiskEncryption.fromMap(Map<String, dynamic> map) {
-    return GetPoolDiskEncryption(
-      diskEncryptionTarget: pulumi.Input.fromValue(map['diskEncryptionTarget'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionTarget: pulumi.decodeInput(
+        map['diskEncryptionTarget'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

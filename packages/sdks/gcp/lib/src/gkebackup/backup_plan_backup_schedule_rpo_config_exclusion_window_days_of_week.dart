@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek {
+class const BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek({
   /// A list of days of week.
   /// Each value may be one of: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
-  final pulumi.Input<List<String>?>? daysOfWeeks;
-
-  /// Creates a new [BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek].
-  /// [daysOfWeeks] A list of days of week.
-  const BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek({
-    this.daysOfWeeks,
-  });
-
+  final pulumi.Input<List<String>?>? daysOfWeeks,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'daysOfWeeks': ?daysOfWeeks,
-    };
+    return <String, dynamic>{'daysOfWeeks': ?daysOfWeeks};
   }
 
-  factory BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek.fromMap(Map<String, dynamic> map) {
-    return BackupPlanBackupScheduleRpoConfigExclusionWindowDaysOfWeek(
-      daysOfWeeks: (() { final guardedValue = map['daysOfWeeks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfWeeks: pulumi.decodeOptionalInput(
+        map['daysOfWeeks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanDataQualitySpecRuleDebugQuery {
+class const DatascanDataQualitySpecRuleDebugQuery({
   /// Specifies the description of the debug query.
   /// The maximum length is 1,024 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the SQL statement to be executed.
-  final pulumi.Input<String> sqlStatement;
-
-  /// Creates a new [DatascanDataQualitySpecRuleDebugQuery].
-  /// [description] Specifies the description of the debug query.
-  /// [sqlStatement] Specifies the SQL statement to be executed.
-  const DatascanDataQualitySpecRuleDebugQuery({
-    this.description,
-    required this.sqlStatement,
-  });
-
+  required final pulumi.Input<String> sqlStatement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -24,10 +17,16 @@ class DatascanDataQualitySpecRuleDebugQuery {
     };
   }
 
-  factory DatascanDataQualitySpecRuleDebugQuery.fromMap(Map<String, dynamic> map) {
-    return DatascanDataQualitySpecRuleDebugQuery(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlStatement: pulumi.Input.fromValue(map['sqlStatement'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      sqlStatement: pulumi.decodeInput(
+        map['sqlStatement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

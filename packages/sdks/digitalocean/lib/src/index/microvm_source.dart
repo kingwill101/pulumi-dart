@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MicrovmSource {
+class const MicrovmSource({
   /// The ID of a checkpoint to restore.
-  final pulumi.Input<String?>? checkpointId;
+  final pulumi.Input<String?>? checkpointId,
+
   /// The OCI reference of the workload container image, such as `docker.io/library/nginx:latest`.
-  final pulumi.Input<String?>? ociRef;
-
-  /// Creates a new [MicrovmSource].
-  /// [checkpointId] The ID of a checkpoint to restore.
-  /// [ociRef] The OCI reference of the workload container image, such as `docker.io/library/nginx:latest`.
-  const MicrovmSource({
-    this.checkpointId,
-    this.ociRef,
-  });
-
+  final pulumi.Input<String?>? ociRef,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'checkpointId': ?checkpointId,
-      'ociRef': ?ociRef,
-    };
+    return <String, dynamic>{'checkpointId': ?checkpointId, 'ociRef': ?ociRef};
   }
 
-  factory MicrovmSource.fromMap(Map<String, dynamic> map) {
-    return MicrovmSource(
-      checkpointId: (() { final guardedValue = map['checkpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ociRef: (() { final guardedValue = map['ociRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkpointId: pulumi.decodeOptionalInput(
+        map['checkpointId'],
+        pulumi.decodeString,
+      ),
+      ociRef: pulumi.decodeOptionalInput(map['ociRef'], pulumi.decodeString),
     );
   }
 }

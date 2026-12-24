@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlexibleAppVersionAutomaticScalingRequestUtilization {
+class const FlexibleAppVersionAutomaticScalingRequestUtilization({
   /// Target number of concurrent requests.
-  final pulumi.Input<double?>? targetConcurrentRequests;
+  final pulumi.Input<double?>? targetConcurrentRequests,
+
   /// Target requests per second.
-  final pulumi.Input<String?>? targetRequestCountPerSecond;
-
-  /// Creates a new [FlexibleAppVersionAutomaticScalingRequestUtilization].
-  /// [targetConcurrentRequests] Target number of concurrent requests.
-  /// [targetRequestCountPerSecond] Target requests per second.
-  const FlexibleAppVersionAutomaticScalingRequestUtilization({
-    this.targetConcurrentRequests,
-    this.targetRequestCountPerSecond,
-  });
-
+  final pulumi.Input<String?>? targetRequestCountPerSecond,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetConcurrentRequests': ?targetConcurrentRequests,
@@ -23,10 +16,16 @@ class FlexibleAppVersionAutomaticScalingRequestUtilization {
     };
   }
 
-  factory FlexibleAppVersionAutomaticScalingRequestUtilization.fromMap(Map<String, dynamic> map) {
-    return FlexibleAppVersionAutomaticScalingRequestUtilization(
-      targetConcurrentRequests: (() { final guardedValue = map['targetConcurrentRequests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      targetRequestCountPerSecond: (() { final guardedValue = map['targetRequestCountPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetConcurrentRequests: pulumi.decodeOptionalInput(
+        map['targetConcurrentRequests'],
+        pulumi.decodeNumber,
+      ),
+      targetRequestCountPerSecond: pulumi.decodeOptionalInput(
+        map['targetRequestCountPerSecond'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

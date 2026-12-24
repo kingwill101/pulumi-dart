@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride {
+class const HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride({
   /// Specifies the IoV enable status for Virtual Switch. Changing this forces a new Stack HCI Deployment Setting to be created.
-  final pulumi.Input<String?>? enableIov;
+  final pulumi.Input<String?>? enableIov,
+
   /// Specifies the load balancing algorithm for Virtual Switch. Changing this forces a new Stack HCI Deployment Setting to be created.
-  final pulumi.Input<String?>? loadBalancingAlgorithm;
-
-  /// Creates a new [HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride].
-  /// [enableIov] Specifies the IoV enable status for Virtual Switch. Changing this forces a new Stack HCI Deployment Setting to be created.
-  /// [loadBalancingAlgorithm] Specifies the load balancing algorithm for Virtual Switch. Changing this forces a new Stack HCI Deployment Setting to be created.
-  const HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride({
-    this.enableIov,
-    this.loadBalancingAlgorithm,
-  });
-
+  final pulumi.Input<String?>? loadBalancingAlgorithm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIov': ?enableIov,
@@ -23,10 +16,16 @@ class HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOv
     };
   }
 
-  factory HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride.fromMap(Map<String, dynamic> map) {
-    return HciDeploymentSettingScaleUnitHostNetworkIntentVirtualSwitchConfigurationOverride(
-      enableIov: (() { final guardedValue = map['enableIov']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancingAlgorithm: (() { final guardedValue = map['loadBalancingAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIov: pulumi.decodeOptionalInput(
+        map['enableIov'],
+        pulumi.decodeString,
+      ),
+      loadBalancingAlgorithm: pulumi.decodeOptionalInput(
+        map['loadBalancingAlgorithm'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

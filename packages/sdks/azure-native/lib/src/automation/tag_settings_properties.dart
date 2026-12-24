@@ -1,34 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_operators.dart';
 
 /// Tag filter information for the VM.
-class TagSettingsProperties {
+class const TagSettingsProperties({
   /// Filter VMs by Any or All specified tags.
-  final pulumi.Input<TagOperators?>? filterOperator;
+  final pulumi.Input<TagOperators?>? filterOperator,
+
   /// Dictionary of tags with its list of values.
-  final pulumi.Input<Map<String, List<String>>?>? tags;
-
-  /// Creates a new [TagSettingsProperties].
-  /// [filterOperator] Filter VMs by Any or All specified tags.
-  /// [tags] Dictionary of tags with its list of values.
-  const TagSettingsProperties({
-    this.filterOperator,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, List<String>>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filterOperator': ?pulumi.Input.mapOptionalInputValue<TagOperators, String>(filterOperator, (value) => value.wireValue),
+      'filterOperator':
+          ?pulumi.Input.mapOptionalInputValue<TagOperators, String>(
+            filterOperator,
+            (value) => value.wireValue,
+          ),
       'tags': ?tags,
     };
   }
 
-  factory TagSettingsProperties.fromMap(Map<String, dynamic> map) {
-    return TagSettingsProperties(
-      filterOperator: (() { final guardedValue = map['filterOperator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TagOperators.fromValue(guardedValue as String)); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterOperator: pulumi.decodeEnumOptionalInput(
+        map['filterOperator'],
+        TagOperators.fromValue,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

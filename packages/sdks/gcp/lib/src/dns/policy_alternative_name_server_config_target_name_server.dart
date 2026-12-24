@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyAlternativeNameServerConfigTargetNameServer {
+class const PolicyAlternativeNameServerConfigTargetNameServer({
   /// Forwarding path for this TargetNameServer. If unset or `default` Cloud DNS will make forwarding
   /// decision based on address ranges, i.e. RFC1918 addresses go to the VPC, Non-RFC1918 addresses go
   /// to the Internet. When set to `private`, Cloud DNS will always send queries through VPC for this target
   /// Possible values are: `default`, `private`.
-  final pulumi.Input<String?>? forwardingPath;
+  final pulumi.Input<String?>? forwardingPath,
+
   /// IPv4 address to forward to.
-  final pulumi.Input<String> ipv4Address;
-
-  /// Creates a new [PolicyAlternativeNameServerConfigTargetNameServer].
-  /// [forwardingPath] Forwarding path for this TargetNameServer. If unset or `default` Cloud DNS will make forwarding
-  /// [ipv4Address] IPv4 address to forward to.
-  const PolicyAlternativeNameServerConfigTargetNameServer({
-    this.forwardingPath,
-    required this.ipv4Address,
-  });
-
+  required final pulumi.Input<String> ipv4Address,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forwardingPath': ?forwardingPath,
@@ -26,10 +19,13 @@ class PolicyAlternativeNameServerConfigTargetNameServer {
     };
   }
 
-  factory PolicyAlternativeNameServerConfigTargetNameServer.fromMap(Map<String, dynamic> map) {
-    return PolicyAlternativeNameServerConfigTargetNameServer(
-      forwardingPath: (() { final guardedValue = map['forwardingPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv4Address: pulumi.Input.fromValue(map['ipv4Address'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forwardingPath: pulumi.decodeOptionalInput(
+        map['forwardingPath'],
+        pulumi.decodeString,
+      ),
+      ipv4Address: pulumi.decodeInput(map['ipv4Address'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'microvm_args.dart';
 import 'microvm_auto_pause.dart';
 import 'microvm_egress_policy.dart';
@@ -884,46 +885,67 @@ import 'microvm_url.dart';
 class Microvm extends pulumi.CustomResource {
   /// Auto-pause configuration. When omitted, the product default (enabled) applies.
   late final pulumi.Output<MicrovmAutoPause> autoPause;
+
   /// Whether the MicroVM resumes automatically on incoming HTTP traffic. When omitted, the product default (enabled) applies.
   late final pulumi.Output<bool> autoResume;
+
   /// The date and time the MicroVM was created.
   late final pulumi.Output<String> createdAt;
+
   /// The observed lifecycle state of the MicroVM, such as `running` or `paused`.
   late final pulumi.Output<String> currentState;
+
   /// The uniform resource name (URN) for the MicroVM.
   late final pulumi.Output<String> digitaloceanUrn;
+
   /// An outbound allow list. When omitted, egress is unrestricted; a MicroVM restored from a checkpoint inherits its origin's policy. Only valid with public networking, and a change forces a new MicroVM.
   late final pulumi.Output<MicrovmEgressPolicy> egressPolicy;
+
   /// A map of environment variables to pass to the workload.
   late final pulumi.Output<Map<String, String>?> environment;
+
   /// A description of the failure when `currentState` is `failed`.
   late final pulumi.Output<String> failureReason;
+
   /// The port the workload serves HTTP on.
   late final pulumi.Output<int?> httpPort;
+
   /// The HTTP protocol the workload serves: `http` or `http2`.
   late final pulumi.Output<String> httpProtocol;
+
   /// Whether the MicroVM is created with a default public ingress URL. Defaults to `true`. Set to `false` to create the MicroVM without a default URL; additional URLs can be added later with the `digitalocean.MicrovmIngress` resource. This is a create-time option, so a change forces a new MicroVM.
   late final pulumi.Output<bool?> ingressEnabled;
+
   /// The name of the MicroVM. A change renames the MicroVM in place.
   late final pulumi.Output<String> name;
+
   /// The networking mode: `public` or `vpc`.
   late final pulumi.Output<String> networking;
+
   /// A list of guest ports to open for ingress. Defaults to `httpPort` only.
   late final pulumi.Output<List<int>> ports;
+
   /// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
   late final pulumi.Output<bool> privileged;
+
   /// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
   late final pulumi.Output<String> region;
+
   /// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
   late final pulumi.Output<MicrovmSize> size;
+
   /// What the MicroVM runs. Exactly one of the following must be set:
   late final pulumi.Output<MicrovmSource> source;
+
   /// The desired lifecycle state: `running` or `paused`. Defaults to `running`. When `autoPause` is enabled, a MicroVM that the platform has paused is not resumed to match `running`.
   late final pulumi.Output<String?> state;
+
   /// A list of tag names to apply to the MicroVM. A change replaces the tag set in place.
   late final pulumi.Output<List<String>?> tags;
+
   /// A list of ingress URLs for the MicroVM:
   late final pulumi.Output<List<MicrovmUrl>> urls;
+
   /// The ID of the VPC to place the MicroVM in. Only valid when `networking` is `vpc`.
   late final pulumi.Output<String> vpcUuid;
 
@@ -936,32 +958,70 @@ class Microvm extends pulumi.CustomResource {
     MicrovmArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/microvm:Microvm',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    autoPause = registerOutput<MicrovmAutoPause>('autoPause', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmAutoPause.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/microvm:Microvm',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    autoPause = registerOutput<MicrovmAutoPause>(
+      'autoPause',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmAutoPause.fromMap),
+    );
     autoResume = registerOutput<bool>('autoResume');
     createdAt = registerOutput<String>('createdAt');
     currentState = registerOutput<String>('currentState');
     digitaloceanUrn = registerOutput<String>('digitaloceanUrn');
-    egressPolicy = registerOutput<MicrovmEgressPolicy>('egressPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmEgressPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressPolicy = registerOutput<MicrovmEgressPolicy>(
+      'egressPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmEgressPolicy.fromMap),
+    );
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
     httpPort = registerOutput<int?>('httpPort');
     httpProtocol = registerOutput<String>('httpProtocol');
     ingressEnabled = registerOutput<bool?>('ingressEnabled');
     this.name = registerOutput<String>('name');
     networking = registerOutput<String>('networking');
-    ports = registerOutput<List<int>>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    ports = registerOutput<List<int>>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     privileged = registerOutput<bool>('privileged');
     region = registerOutput<String>('region');
-    size = registerOutput<MicrovmSize>('size', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSize.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<MicrovmSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    size = registerOutput<MicrovmSize>(
+      'size',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSize.fromMap),
+    );
+    source = registerOutput<MicrovmSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSource.fromMap),
+    );
     state = registerOutput<String?>('state');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    urls = registerOutput<List<MicrovmUrl>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmUrl>(guardedValue, (value) => MicrovmUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    urls = registerOutput<List<MicrovmUrl>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MicrovmUrl.fromMap),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 
@@ -984,32 +1044,70 @@ class Microvm extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/microvm:Microvm',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoPause = registerOutput<MicrovmAutoPause>('autoPause', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmAutoPause.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/microvm:Microvm',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoPause = registerOutput<MicrovmAutoPause>(
+      'autoPause',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmAutoPause.fromMap),
+    );
     autoResume = registerOutput<bool>('autoResume');
     createdAt = registerOutput<String>('createdAt');
     currentState = registerOutput<String>('currentState');
     digitaloceanUrn = registerOutput<String>('digitaloceanUrn');
-    egressPolicy = registerOutput<MicrovmEgressPolicy>('egressPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmEgressPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressPolicy = registerOutput<MicrovmEgressPolicy>(
+      'egressPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmEgressPolicy.fromMap),
+    );
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
     httpPort = registerOutput<int?>('httpPort');
     httpProtocol = registerOutput<String>('httpProtocol');
     ingressEnabled = registerOutput<bool?>('ingressEnabled');
     this.name = registerOutput<String>('name');
     networking = registerOutput<String>('networking');
-    ports = registerOutput<List<int>>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    ports = registerOutput<List<int>>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     privileged = registerOutput<bool>('privileged');
     region = registerOutput<String>('region');
-    size = registerOutput<MicrovmSize>('size', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSize.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<MicrovmSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    size = registerOutput<MicrovmSize>(
+      'size',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSize.fromMap),
+    );
+    source = registerOutput<MicrovmSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSource.fromMap),
+    );
     this.state = registerOutput<String?>('state');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    urls = registerOutput<List<MicrovmUrl>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmUrl>(guardedValue, (value) => MicrovmUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    urls = registerOutput<List<MicrovmUrl>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MicrovmUrl.fromMap),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 
@@ -1022,27 +1120,65 @@ class Microvm extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoPause = registerOutput<MicrovmAutoPause>('autoPause', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmAutoPause.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoPause = registerOutput<MicrovmAutoPause>(
+      'autoPause',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmAutoPause.fromMap),
+    );
     autoResume = registerOutput<bool>('autoResume');
     createdAt = registerOutput<String>('createdAt');
     currentState = registerOutput<String>('currentState');
     digitaloceanUrn = registerOutput<String>('digitaloceanUrn');
-    egressPolicy = registerOutput<MicrovmEgressPolicy>('egressPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmEgressPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressPolicy = registerOutput<MicrovmEgressPolicy>(
+      'egressPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmEgressPolicy.fromMap),
+    );
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
     httpPort = registerOutput<int?>('httpPort');
     httpProtocol = registerOutput<String>('httpProtocol');
     ingressEnabled = registerOutput<bool?>('ingressEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networking = registerOutput<String>('networking');
-    ports = registerOutput<List<int>>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    ports = registerOutput<List<int>>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     privileged = registerOutput<bool>('privileged');
     region = registerOutput<String>('region');
-    size = registerOutput<MicrovmSize>('size', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSize.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<MicrovmSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    size = registerOutput<MicrovmSize>(
+      'size',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSize.fromMap),
+    );
+    source = registerOutput<MicrovmSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MicrovmSource.fromMap),
+    );
     state = registerOutput<String?>('state');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    urls = registerOutput<List<MicrovmUrl>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmUrl>(guardedValue, (value) => MicrovmUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    urls = registerOutput<List<MicrovmUrl>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MicrovmUrl.fromMap),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 }

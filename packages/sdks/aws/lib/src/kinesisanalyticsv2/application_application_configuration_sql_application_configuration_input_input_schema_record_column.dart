@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn {
+class const ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn({
   /// Reference to the data element in the streaming input or the reference data source.
-  final pulumi.Input<String?>? mapping;
+  final pulumi.Input<String?>? mapping,
+
   /// Name of the column that is created in the in-application input stream or reference table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Type of column created in the in-application input stream or reference table.
-  final pulumi.Input<String> sqlType;
-
-  /// Creates a new [ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn].
-  /// [mapping] Reference to the data element in the streaming input or the reference data source.
-  /// [name] Name of the column that is created in the in-application input stream or reference table.
-  /// [sqlType] Type of column created in the in-application input stream or reference table.
-  const ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn({
-    this.mapping,
-    required this.name,
-    required this.sqlType,
-  });
-
+  required final pulumi.Input<String> sqlType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mapping': ?mapping,
@@ -28,11 +20,11 @@ class ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSc
     };
   }
 
-  factory ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputSchemaRecordColumn(
-      mapping: (() { final guardedValue = map['mapping']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sqlType: pulumi.Input.fromValue(map['sqlType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mapping: pulumi.decodeOptionalInput(map['mapping'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sqlType: pulumi.decodeInput(map['sqlType'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_deidentify_template_args.dart';
 import 'prevention_deidentify_template_deidentify_config.dart';
 import 'prevention_deidentify_template_state.dart';
@@ -1102,9 +1103,12 @@ import 'prevention_deidentify_template_state.dart';
 class PreventionDeidentifyTemplate extends pulumi.CustomResource {
   /// The creation timestamp of an deidentifyTemplate. Set by the server.
   late final pulumi.Output<String> createTime;
+
   /// Configuration of the deidentify template
   /// Structure is documented below.
-  late final pulumi.Output<PreventionDeidentifyTemplateDeidentifyConfig> deidentifyConfig;
+  late final pulumi.Output<PreventionDeidentifyTemplateDeidentifyConfig>
+  deidentifyConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1112,22 +1116,28 @@ class PreventionDeidentifyTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the template.
   late final pulumi.Output<String?> description;
+
   /// User set display name of the template.
   late final pulumi.Output<String?> displayName;
+
   /// The resource name of the template. Set by the server.
   late final pulumi.Output<String> name;
+
   /// The parent of the template in any of the following formats:
   /// * `projects/{{project}}`
   /// * `projects/{{project}}/locations/{{location}}`
   /// * `organizations/{{organization_id}}`
   /// * `organizations/{{organization_id}}/locations/{{location}}`
   late final pulumi.Output<String> parent;
+
   /// The template id can contain uppercase and lowercase letters, numbers, and hyphens;
   /// that is, it must match the regular expression: [a-zA-Z\d-_]+. The maximum length is
   /// 100 characters. Can be empty to allow the system to generate one.
   late final pulumi.Output<String> templateId;
+
   /// The last update timestamp of an deidentifyTemplate. Set by the server.
   late final pulumi.Output<String> updateTime;
 
@@ -1140,13 +1150,20 @@ class PreventionDeidentifyTemplate extends pulumi.CustomResource {
     PreventionDeidentifyTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionDeidentifyTemplate:PreventionDeidentifyTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dataloss/preventionDeidentifyTemplate:PreventionDeidentifyTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    deidentifyConfig = registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>('deidentifyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDeidentifyTemplateDeidentifyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deidentifyConfig =
+        registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>(
+          'deidentifyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDeidentifyTemplateDeidentifyConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -1175,13 +1192,20 @@ class PreventionDeidentifyTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionDeidentifyTemplate:PreventionDeidentifyTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataloss/preventionDeidentifyTemplate:PreventionDeidentifyTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    deidentifyConfig = registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>('deidentifyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDeidentifyTemplateDeidentifyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deidentifyConfig =
+        registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>(
+          'deidentifyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDeidentifyTemplateDeidentifyConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -1201,11 +1225,18 @@ class PreventionDeidentifyTemplate extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    deidentifyConfig = registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>('deidentifyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDeidentifyTemplateDeidentifyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deidentifyConfig =
+        registerOutput<PreventionDeidentifyTemplateDeidentifyConfig>(
+          'deidentifyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDeidentifyTemplateDeidentifyConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     templateId = registerOutput<String>('templateId');
     updateTime = registerOutput<String>('updateTime');

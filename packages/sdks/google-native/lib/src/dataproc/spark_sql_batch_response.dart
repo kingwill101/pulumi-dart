@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A configuration for running Apache Spark SQL (https://spark.apache.org/sql/) queries as a batch workload.
-class SparkSqlBatchResponse {
+class const SparkSqlBatchResponse({
   /// Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH.
-  final pulumi.Input<List<String>> jarFileUris;
+  required final pulumi.Input<List<String>> jarFileUris,
+
   /// The HCFS URI of the script that contains Spark SQL queries to execute.
-  final pulumi.Input<String> queryFileUri;
+  required final pulumi.Input<String> queryFileUri,
+
   /// Optional. Mapping of query variable names to values (equivalent to the Spark SQL command: SET name="value";).
-  final pulumi.Input<Map<String, String>> queryVariables;
-
-  /// Creates a new [SparkSqlBatchResponse].
-  /// [jarFileUris] Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH.
-  /// [queryFileUri] The HCFS URI of the script that contains Spark SQL queries to execute.
-  /// [queryVariables] Optional. Mapping of query variable names to values (equivalent to the Spark SQL command: SET name="value";).
-  const SparkSqlBatchResponse({
-    required this.jarFileUris,
-    required this.queryFileUri,
-    required this.queryVariables,
-  });
-
+  required final pulumi.Input<Map<String, String>> queryVariables,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jarFileUris': jarFileUris,
@@ -29,11 +21,20 @@ class SparkSqlBatchResponse {
     };
   }
 
-  factory SparkSqlBatchResponse.fromMap(Map<String, dynamic> map) {
-    return SparkSqlBatchResponse(
-      jarFileUris: pulumi.Input.fromValue((map['jarFileUris'] as List).cast<String>()),
-      queryFileUri: pulumi.Input.fromValue(map['queryFileUri'] as String),
-      queryVariables: pulumi.Input.fromValue((map['queryVariables'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jarFileUris: pulumi.decodeInput(
+        map['jarFileUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      queryFileUri: pulumi.decodeInput(
+        map['queryFileUri'],
+        pulumi.decodeString,
+      ),
+      queryVariables: pulumi.decodeInput(
+        map['queryVariables'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

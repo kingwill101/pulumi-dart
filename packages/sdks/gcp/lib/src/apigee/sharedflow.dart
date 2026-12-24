@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sharedflow_args.dart';
 import 'sharedflow_meta_data.dart';
 import 'sharedflow_state.dart';
@@ -32,6 +33,7 @@ import 'sharedflow_state.dart';
 class Sharedflow extends pulumi.CustomResource {
   /// Path to the config zip bundle.
   late final pulumi.Output<String> configBundle;
+
   /// (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -41,19 +43,26 @@ class Sharedflow extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> deletionPolicy;
+
   /// (Optional) Detect changes to local config bundle file or changes made outside of Terraform. MD5 hash of the data, encoded using base64. Hash is automatically computed without need for user input.
   late final pulumi.Output<String?> detectMd5hash;
+
   /// The id of the most recently created revision for this shared flow.
   late final pulumi.Output<String> latestRevisionId;
+
   /// (Computed) Base 64 MD5 hash of the uploaded data. It is speculative as remote does not return hash of the bundle. Remote changes are detected using returned lastModified timestamp.
   late final pulumi.Output<String> md5hash;
+
   /// Metadata describing the shared flow.
   /// Structure is documented below.
   late final pulumi.Output<List<SharedflowMetaData>> metaDatas;
+
   /// The ID of the shared flow.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization name associated with the Apigee instance.
   late final pulumi.Output<String> orgId;
+
   /// A list of revisions of this shared flow.
   late final pulumi.Output<List<String>> revisions;
 
@@ -66,20 +75,32 @@ class Sharedflow extends pulumi.CustomResource {
     SharedflowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/sharedflow:Sharedflow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/sharedflow:Sharedflow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     configBundle = registerOutput<String>('configBundle');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     detectMd5hash = registerOutput<String?>('detectMd5hash');
     latestRevisionId = registerOutput<String>('latestRevisionId');
     md5hash = registerOutput<String>('md5hash');
-    metaDatas = registerOutput<List<SharedflowMetaData>>('metaDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedflowMetaData>(guardedValue, (value) => SharedflowMetaData.fromMap((value as Map).cast<String, dynamic>())); });
+    metaDatas = registerOutput<List<SharedflowMetaData>>(
+      'metaDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SharedflowMetaData.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    revisions = registerOutput<List<String>>('revisions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    revisions = registerOutput<List<String>>(
+      'revisions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Sharedflow] resource's state with the given [name] and [id].
@@ -101,20 +122,32 @@ class Sharedflow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/sharedflow:Sharedflow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/sharedflow:Sharedflow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configBundle = registerOutput<String>('configBundle');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     detectMd5hash = registerOutput<String?>('detectMd5hash');
     latestRevisionId = registerOutput<String>('latestRevisionId');
     md5hash = registerOutput<String>('md5hash');
-    metaDatas = registerOutput<List<SharedflowMetaData>>('metaDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedflowMetaData>(guardedValue, (value) => SharedflowMetaData.fromMap((value as Map).cast<String, dynamic>())); });
+    metaDatas = registerOutput<List<SharedflowMetaData>>(
+      'metaDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SharedflowMetaData.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    revisions = registerOutput<List<String>>('revisions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    revisions = registerOutput<List<String>>(
+      'revisions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Sharedflow] resource.
@@ -131,9 +164,21 @@ class Sharedflow extends pulumi.CustomResource {
     detectMd5hash = registerOutput<String?>('detectMd5hash');
     latestRevisionId = registerOutput<String>('latestRevisionId');
     md5hash = registerOutput<String>('md5hash');
-    metaDatas = registerOutput<List<SharedflowMetaData>>('metaDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedflowMetaData>(guardedValue, (value) => SharedflowMetaData.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    metaDatas = registerOutput<List<SharedflowMetaData>>(
+      'metaDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SharedflowMetaData.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    revisions = registerOutput<List<String>>('revisions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    revisions = registerOutput<List<String>>(
+      'revisions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

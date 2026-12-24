@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AML file system container storage interface information
-class AmlFilesystemContainerStorageInterfaceResponse {
+class const AmlFilesystemContainerStorageInterfaceResponse({
   /// Recommended AKS Persistent Volume for the CSI driver, in Base64 encoded YAML
-  final pulumi.Input<String> persistentVolume;
+  required final pulumi.Input<String> persistentVolume,
+
   /// Recommended AKS Persistent Volume Claim for the CSI driver, in Base64 encoded YAML
-  final pulumi.Input<String> persistentVolumeClaim;
+  required final pulumi.Input<String> persistentVolumeClaim,
+
   /// Recommended AKS Storage Class for the CSI driver, in Base64 encoded YAML
-  final pulumi.Input<String> storageClass;
-
-  /// Creates a new [AmlFilesystemContainerStorageInterfaceResponse].
-  /// [persistentVolume] Recommended AKS Persistent Volume for the CSI driver, in Base64 encoded YAML
-  /// [persistentVolumeClaim] Recommended AKS Persistent Volume Claim for the CSI driver, in Base64 encoded YAML
-  /// [storageClass] Recommended AKS Storage Class for the CSI driver, in Base64 encoded YAML
-  const AmlFilesystemContainerStorageInterfaceResponse({
-    required this.persistentVolume,
-    required this.persistentVolumeClaim,
-    required this.storageClass,
-  });
-
+  required final pulumi.Input<String> storageClass,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'persistentVolume': persistentVolume,
@@ -29,11 +21,20 @@ class AmlFilesystemContainerStorageInterfaceResponse {
     };
   }
 
-  factory AmlFilesystemContainerStorageInterfaceResponse.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemContainerStorageInterfaceResponse(
-      persistentVolume: pulumi.Input.fromValue(map['persistentVolume'] as String),
-      persistentVolumeClaim: pulumi.Input.fromValue(map['persistentVolumeClaim'] as String),
-      storageClass: pulumi.Input.fromValue(map['storageClass'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      persistentVolume: pulumi.decodeInput(
+        map['persistentVolume'],
+        pulumi.decodeString,
+      ),
+      persistentVolumeClaim: pulumi.decodeInput(
+        map['persistentVolumeClaim'],
+        pulumi.decodeString,
+      ),
+      storageClass: pulumi.decodeInput(
+        map['storageClass'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

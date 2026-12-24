@@ -1,81 +1,78 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Jira Service linked service.
-class JiraLinkedService {
+class const JiraLinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The IP address or host name of the Jira service. (e.g. jira.example.com)
-  final pulumi.Input<dynamic> host;
+  required final pulumi.Input<dynamic> host,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// The password corresponding to the user name that you provided in the username field.
-  final pulumi.Input<dynamic>? password;
+  final pulumi.Input<dynamic>? password,
+
   /// The TCP port that the Jira server uses to listen for client connections. The default value is 443 if connecting through HTTPS, or 8080 if connecting through HTTP.
-  final pulumi.Input<dynamic>? port;
+  final pulumi.Input<dynamic>? port,
+
   /// Type of linked service.
   /// Expected value is 'Jira'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
-  final pulumi.Input<dynamic>? useEncryptedEndpoints;
+  final pulumi.Input<dynamic>? useEncryptedEndpoints,
+
   /// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
-  final pulumi.Input<dynamic>? useHostVerification;
+  final pulumi.Input<dynamic>? useHostVerification,
+
   /// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
-  final pulumi.Input<dynamic>? usePeerVerification;
+  final pulumi.Input<dynamic>? usePeerVerification,
+
   /// The user name that you use to access Jira Service.
-  final pulumi.Input<dynamic> username;
+  required final pulumi.Input<dynamic> username,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [JiraLinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [host] The IP address or host name of the Jira service. (e.g. jira.example.com)
-  /// [parameters] Parameters for linked service.
-  /// [password] The password corresponding to the user name that you provided in the username field.
-  /// [port] The TCP port that the Jira server uses to listen for client connections. The default value is 443 if connecting through HTTPS, or 8080 if connecting through HTTP.
-  /// [type] Type of linked service.
-  /// [useEncryptedEndpoints] Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
-  /// [useHostVerification] Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
-  /// [usePeerVerification] Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
-  /// [username] The user name that you use to access Jira Service.
-  /// [version] Version of the linked service.
-  const JiraLinkedService({
-    this.annotations,
-    this.connectVia,
-    this.description,
-    this.encryptedCredential,
-    required this.host,
-    this.parameters,
-    this.password,
-    this.port,
-    required this.type,
-    this.useEncryptedEndpoints,
-    this.useHostVerification,
-    this.usePeerVerification,
-    required this.username,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
       'host': host,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': ?password,
       'port': ?port,
       'type': type,
@@ -87,22 +84,47 @@ class JiraLinkedService {
     };
   }
 
-  factory JiraLinkedService.fromMap(Map<String, dynamic> map) {
-    return JiraLinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      host: pulumi.Input.fromValue(map['host']),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      useEncryptedEndpoints: (() { final guardedValue = map['useEncryptedEndpoints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      useHostVerification: (() { final guardedValue = map['useHostVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      usePeerVerification: (() { final guardedValue = map['usePeerVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      username: pulumi.Input.fromValue(map['username']),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeInput(map['host'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      password: pulumi.decodeOptionalInput(map['password'], (value) => value),
+      port: pulumi.decodeOptionalInput(map['port'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      useEncryptedEndpoints: pulumi.decodeOptionalInput(
+        map['useEncryptedEndpoints'],
+        (value) => value,
+      ),
+      useHostVerification: pulumi.decodeOptionalInput(
+        map['useHostVerification'],
+        (value) => value,
+      ),
+      usePeerVerification: pulumi.decodeOptionalInput(
+        map['usePeerVerification'],
+        (value) => value,
+      ),
+      username: pulumi.decodeInput(map['username'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

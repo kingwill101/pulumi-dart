@@ -1,15 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'consumers_iam_member_condition.dart';
 
 /// Input properties used for looking up and filtering ConsumersIamMember resources.
-class ConsumersIamMemberState {
-  final pulumi.Input<ConsumersIamMemberCondition?>? condition;
+class const ConsumersIamMemberState({
+  final pulumi.Input<ConsumersIamMemberCondition?>? condition,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String?>? consumerProject;
+  final pulumi.Input<String?>? consumerProject,
+
   /// (Computed) The etag of the IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -22,33 +26,23 @@ class ConsumersIamMemberState {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String?>? member;
+  final pulumi.Input<String?>? member,
+
   /// The role that should be applied. Only one
   /// `gcp.endpoints.ConsumersIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// The name of the service. Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String?>? serviceName;
-
-  /// Creates a new [ConsumersIamMemberState].
-  /// [condition] Optional.
-  /// [consumerProject] Used to find the parent resource to bind the IAM policy to
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  /// [serviceName] The name of the service. Used to find the parent resource to bind the IAM policy to
-  const ConsumersIamMemberState({
-    this.condition,
-    this.consumerProject,
-    this.etag,
-    this.member,
-    this.role,
-    this.serviceName,
-  });
-
+  final pulumi.Input<String?>? serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<ConsumersIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConsumersIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'consumerProject': ?consumerProject,
       'etag': ?etag,
       'member': ?member,
@@ -57,14 +51,23 @@ class ConsumersIamMemberState {
     };
   }
 
-  factory ConsumersIamMemberState.fromMap(Map<String, dynamic> map) {
-    return ConsumersIamMemberState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConsumersIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      consumerProject: (() { final guardedValue = map['consumerProject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        ConsumersIamMemberCondition.fromMap,
+      ),
+      consumerProject: pulumi.decodeOptionalInput(
+        map['consumerProject'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

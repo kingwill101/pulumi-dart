@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupIncludeEmail {
+class const ZeroTrustAccessGroupIncludeEmail({
   /// The email of the user.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [ZeroTrustAccessGroupIncludeEmail].
-  /// [email] The email of the user.
-  const ZeroTrustAccessGroupIncludeEmail({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory ZeroTrustAccessGroupIncludeEmail.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupIncludeEmail(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

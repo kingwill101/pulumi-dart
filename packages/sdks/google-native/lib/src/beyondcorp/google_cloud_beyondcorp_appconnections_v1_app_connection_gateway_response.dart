@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gateway represents a user facing component that serves as an entrance to enable connectivity.
-class GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse {
+class const GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse({
   /// AppGateway name in following format: `projects/{project_id}/locations/{location_id}/appgateways/{gateway_id}`
-  final pulumi.Input<String> appGateway;
+  required final pulumi.Input<String> appGateway,
+
   /// Ingress port reserved on the gateways for this AppConnection, if not specified or zero, the default port is 19443.
-  final pulumi.Input<int> ingressPort;
+  required final pulumi.Input<int> ingressPort,
+
   /// L7 private service connection for this resource.
-  final pulumi.Input<String> l7psc;
+  required final pulumi.Input<String> l7psc,
+
   /// The type of hosting used by the gateway.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Server-defined URI for this resource.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse].
-  /// [appGateway] AppGateway name in following format: `projects/{project_id}/locations/{location_id}/appgateways/{gateway_id}`
-  /// [ingressPort] Ingress port reserved on the gateways for this AppConnection, if not specified or zero, the default port is 19443.
-  /// [l7psc] L7 private service connection for this resource.
-  /// [type] The type of hosting used by the gateway.
-  /// [uri] Server-defined URI for this resource.
-  const GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse({
-    required this.appGateway,
-    required this.ingressPort,
-    required this.l7psc,
-    required this.type,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appGateway': appGateway,
@@ -39,13 +29,13 @@ class GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse {
     };
   }
 
-  factory GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayResponse(
-      appGateway: pulumi.Input.fromValue(map['appGateway'] as String),
-      ingressPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ingressPort'])),
-      l7psc: pulumi.Input.fromValue(map['l7psc'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appGateway: pulumi.decodeInput(map['appGateway'], pulumi.decodeString),
+      ingressPort: pulumi.decodeInput(map['ingressPort'], pulumi.decodeInt),
+      l7psc: pulumi.decodeInput(map['l7psc'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

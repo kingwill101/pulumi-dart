@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Api error base.
-class ApiErrorBaseResponse {
+class const ApiErrorBaseResponse({
   /// The error code.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// The error message.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// The target of the particular error.
-  final pulumi.Input<String?>? target;
-
-  /// Creates a new [ApiErrorBaseResponse].
-  /// [code] The error code.
-  /// [message] The error message.
-  /// [target] The target of the particular error.
-  const ApiErrorBaseResponse({
-    this.code,
-    this.message,
-    this.target,
-  });
-
+  final pulumi.Input<String?>? target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -29,11 +21,11 @@ class ApiErrorBaseResponse {
     };
   }
 
-  factory ApiErrorBaseResponse.fromMap(Map<String, dynamic> map) {
-    return ApiErrorBaseResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
     );
   }
 }

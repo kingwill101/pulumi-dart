@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_setting_default_args.dart';
 import 'account_setting_default_state.dart';
 
@@ -246,10 +247,13 @@ import 'account_setting_default_state.dart';
 class AccountSettingDefault extends pulumi.CustomResource {
   /// Name of the account setting to set.
   late final pulumi.Output<String> name;
+
   /// ARN that identifies the account setting.
   late final pulumi.Output<String> principalArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the setting.
   late final pulumi.Output<String> value;
 
@@ -262,11 +266,11 @@ class AccountSettingDefault extends pulumi.CustomResource {
     AccountSettingDefaultArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/accountSettingDefault:AccountSettingDefault',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/accountSettingDefault:AccountSettingDefault',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     principalArn = registerOutput<String>('principalArn');
     region = registerOutput<String>('region');
@@ -292,11 +296,11 @@ class AccountSettingDefault extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/accountSettingDefault:AccountSettingDefault',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/accountSettingDefault:AccountSettingDefault',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     principalArn = registerOutput<String>('principalArn');
     region = registerOutput<String>('region');
@@ -312,7 +316,7 @@ class AccountSettingDefault extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principalArn = registerOutput<String>('principalArn');
     region = registerOutput<String>('region');
     value = registerOutput<String>('value');

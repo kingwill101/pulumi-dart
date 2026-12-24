@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomerEvent.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_customer_event_args_doc}
-class GetCustomerEventArgs {
+class const GetCustomerEventArgs({
   /// The resource name of the Test Base Customer event.
-  final pulumi.Input<String> customerEventName;
+  required final pulumi.Input<String> customerEventName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [GetCustomerEventArgs].
-  /// [customerEventName] The resource name of the Test Base Customer event.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const GetCustomerEventArgs({
-    required this.customerEventName,
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerEventName': customerEventName,
@@ -32,11 +24,20 @@ class GetCustomerEventArgs {
     };
   }
 
-  factory GetCustomerEventArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomerEventArgs(
-      customerEventName: pulumi.Input.fromValue(map['customerEventName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerEventName: pulumi.decodeInput(
+        map['customerEventName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

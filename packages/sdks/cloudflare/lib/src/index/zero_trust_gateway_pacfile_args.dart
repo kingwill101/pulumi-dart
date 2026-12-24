@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustGatewayPacfile.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_gateway_pacfile_zero_trust_gateway_pacfile_args_doc}
-class ZeroTrustGatewayPacfileArgs {
+class const ZeroTrustGatewayPacfileArgs({
   /// Specify the Cloudflare account identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Actual contents of the PAC file
-  final pulumi.Input<String> contents;
+  required final pulumi.Input<String> contents,
+
   /// Detailed description of the PAC file.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the PAC file.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// URL-friendly version of the PAC file name. If not provided, it will be auto-generated
-  final pulumi.Input<String?>? slug;
-
-  /// Creates a new [ZeroTrustGatewayPacfileArgs].
-  /// [accountId] Specify the Cloudflare account identifier.
-  /// [contents] Actual contents of the PAC file
-  /// [description] Detailed description of the PAC file.
-  /// [name] Name of the PAC file.
-  /// [slug] URL-friendly version of the PAC file name. If not provided, it will be auto-generated
-  const ZeroTrustGatewayPacfileArgs({
-    required this.accountId,
-    required this.contents,
-    this.description,
-    required this.name,
-    this.slug,
-  });
-
+  final pulumi.Input<String?>? slug,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -42,13 +32,16 @@ class ZeroTrustGatewayPacfileArgs {
     };
   }
 
-  factory ZeroTrustGatewayPacfileArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPacfileArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      contents: pulumi.Input.fromValue(map['contents'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      slug: (() { final guardedValue = map['slug']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      contents: pulumi.decodeInput(map['contents'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      slug: pulumi.decodeOptionalInput(map['slug'], pulumi.decodeString),
     );
   }
 }

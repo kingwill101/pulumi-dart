@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum DataAccessOptionsLogMode implements pulumi.PulumiEnum<String> {
+enum DataAccessOptionsLogMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   logModeUnspecified("LOG_MODE_UNSPECIFIED"),
   logFailClosed("LOG_FAIL_CLOSED");
 
-  const DataAccessOptionsLogMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataAccessOptionsLogMode fromValue(String value) {
-    for (final item in DataAccessOptionsLogMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataAccessOptionsLogMode value: $value');
-  }
+  static DataAccessOptionsLogMode fromValue(String value) => switch (value) {
+    "LOG_MODE_UNSPECIFIED" => .logModeUnspecified,
+    "LOG_FAIL_CLOSED" => .logFailClosed,
+    _ => throw ArgumentError('Unknown DataAccessOptionsLogMode value: $value'),
+  };
 }

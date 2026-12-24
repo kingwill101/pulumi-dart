@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The config for Featurestore Monitoring threshold.
-class GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse {
+class const GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse({
   /// Specify a threshold value that can trigger the alert. 1. For categorical feature, the distribution distance is calculated by L-inifinity norm. 2. For numerical feature, the distribution distance is calculated by Jensen–Shannon divergence. Each feature must have a non-zero threshold if they need to be monitored. Otherwise no alert will be triggered for that feature.
-  final pulumi.Input<double> value;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse].
-  /// [value] Specify a threshold value that can trigger the alert. 1. For categorical feature, the distribution distance is calculated by L-inifinity norm. 2. For numerical feature, the distribution distance is calculated by Jensen–Shannon divergence. Each feature must have a non-zero threshold if they need to be monitored. Otherwise no alert will be triggered for that feature.
-  const GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse({
-    required this.value,
-  });
-
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1FeaturestoreMonitoringConfigThresholdConfigResponse(
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeNumber));
   }
 }

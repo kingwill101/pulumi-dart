@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessApprovalSettingsEnrolledService {
+class const AccessApprovalSettingsEnrolledService({
   /// The product for which Access Approval will be enrolled. Allowed values are listed (case-sensitive):
   /// * all
   /// * App Engine
@@ -26,20 +26,13 @@ class AccessApprovalSettingsEnrolledService {
   /// * iam.googleapis.com
   /// * pubsub.googleapis.com
   /// * storage.googleapis.com
-  final pulumi.Input<String> cloudProduct;
+  required final pulumi.Input<String> cloudProduct,
+
   /// The enrollment level of the service.
   /// Default value is `BLOCK_ALL`.
   /// Possible values are: `BLOCK_ALL`.
-  final pulumi.Input<String?>? enrollmentLevel;
-
-  /// Creates a new [AccessApprovalSettingsEnrolledService].
-  /// [cloudProduct] The product for which Access Approval will be enrolled. Allowed values are listed (case-sensitive):
-  /// [enrollmentLevel] The enrollment level of the service.
-  const AccessApprovalSettingsEnrolledService({
-    required this.cloudProduct,
-    this.enrollmentLevel,
-  });
-
+  final pulumi.Input<String?>? enrollmentLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudProduct': cloudProduct,
@@ -47,10 +40,16 @@ class AccessApprovalSettingsEnrolledService {
     };
   }
 
-  factory AccessApprovalSettingsEnrolledService.fromMap(Map<String, dynamic> map) {
-    return AccessApprovalSettingsEnrolledService(
-      cloudProduct: pulumi.Input.fromValue(map['cloudProduct'] as String),
-      enrollmentLevel: (() { final guardedValue = map['enrollmentLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudProduct: pulumi.decodeInput(
+        map['cloudProduct'],
+        pulumi.decodeString,
+      ),
+      enrollmentLevel: pulumi.decodeOptionalInput(
+        map['enrollmentLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

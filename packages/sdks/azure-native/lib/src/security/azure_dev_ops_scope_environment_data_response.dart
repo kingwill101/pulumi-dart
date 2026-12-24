@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The AzureDevOps scope connector's environment data
-class AzureDevOpsScopeEnvironmentDataResponse {
+class const AzureDevOpsScopeEnvironmentDataResponse({
   /// The type of the environment data.
   /// Expected value is 'AzureDevOpsScope'.
-  final pulumi.Input<String> environmentType;
-
-  /// Creates a new [AzureDevOpsScopeEnvironmentDataResponse].
-  /// [environmentType] The type of the environment data.
-  const AzureDevOpsScopeEnvironmentDataResponse({
-    required this.environmentType,
-  });
-
+  required final pulumi.Input<String> environmentType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'environmentType': environmentType,
-    };
+    return <String, dynamic>{'environmentType': environmentType};
   }
 
-  factory AzureDevOpsScopeEnvironmentDataResponse.fromMap(Map<String, dynamic> map) {
-    return AzureDevOpsScopeEnvironmentDataResponse(
-      environmentType: pulumi.Input.fromValue(map['environmentType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentType: pulumi.decodeInput(
+        map['environmentType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

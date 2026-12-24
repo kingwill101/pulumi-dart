@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSinkConfigCredentials {
+class const PipelineSinkConfigCredentials({
   /// Cloudflare Account ID for the bucket
-  final pulumi.Input<String> accessKeyId;
+  required final pulumi.Input<String> accessKeyId,
+
   /// Cloudflare Account ID for the bucket
-  final pulumi.Input<String> secretAccessKey;
-
-  /// Creates a new [PipelineSinkConfigCredentials].
-  /// [accessKeyId] Cloudflare Account ID for the bucket
-  /// [secretAccessKey] Cloudflare Account ID for the bucket
-  const PipelineSinkConfigCredentials({
-    required this.accessKeyId,
-    required this.secretAccessKey,
-  });
-
+  required final pulumi.Input<String> secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': accessKeyId,
@@ -23,10 +16,13 @@ class PipelineSinkConfigCredentials {
     };
   }
 
-  factory PipelineSinkConfigCredentials.fromMap(Map<String, dynamic> map) {
-    return PipelineSinkConfigCredentials(
-      accessKeyId: pulumi.Input.fromValue(map['accessKeyId'] as String),
-      secretAccessKey: pulumi.Input.fromValue(map['secretAccessKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeInput(map['accessKeyId'], pulumi.decodeString),
+      secretAccessKey: pulumi.decodeInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

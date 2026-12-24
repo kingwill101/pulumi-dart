@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AttachedNetworkByDevCenter.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_attached_network_by_dev_center_args_doc}
-class AttachedNetworkByDevCenterArgs {
+class const AttachedNetworkByDevCenterArgs({
   /// The name of the attached NetworkConnection.
-  final pulumi.Input<String?>? attachedNetworkConnectionName;
+  final pulumi.Input<String?>? attachedNetworkConnectionName,
+
   /// The name of the devcenter.
-  final pulumi.Input<String> devCenterName;
+  required final pulumi.Input<String> devCenterName,
+
   /// The resource ID of the NetworkConnection you want to attach.
-  final pulumi.Input<String> networkConnectionId;
+  required final pulumi.Input<String> networkConnectionId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [AttachedNetworkByDevCenterArgs].
-  /// [attachedNetworkConnectionName] The name of the attached NetworkConnection.
-  /// [devCenterName] The name of the devcenter.
-  /// [networkConnectionId] The resource ID of the NetworkConnection you want to attach.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const AttachedNetworkByDevCenterArgs({
-    this.attachedNetworkConnectionName,
-    required this.devCenterName,
-    required this.networkConnectionId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachedNetworkConnectionName': ?attachedNetworkConnectionName,
@@ -37,12 +28,24 @@ class AttachedNetworkByDevCenterArgs {
     };
   }
 
-  factory AttachedNetworkByDevCenterArgs.fromMap(Map<String, dynamic> map) {
-    return AttachedNetworkByDevCenterArgs(
-      attachedNetworkConnectionName: (() { final guardedValue = map['attachedNetworkConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      devCenterName: pulumi.Input.fromValue(map['devCenterName'] as String),
-      networkConnectionId: pulumi.Input.fromValue(map['networkConnectionId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachedNetworkConnectionName: pulumi.decodeOptionalInput(
+        map['attachedNetworkConnectionName'],
+        pulumi.decodeString,
+      ),
+      devCenterName: pulumi.decodeInput(
+        map['devCenterName'],
+        pulumi.decodeString,
+      ),
+      networkConnectionId: pulumi.decodeInput(
+        map['networkConnectionId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

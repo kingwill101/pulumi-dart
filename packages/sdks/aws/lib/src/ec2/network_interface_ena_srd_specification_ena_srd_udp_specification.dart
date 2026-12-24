@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
+class const NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification({
   /// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
-  final pulumi.Input<bool?>? enaSrdUdpEnabled;
-
-  /// Creates a new [NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification].
-  /// [enaSrdUdpEnabled] Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
-  const NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification({
-    this.enaSrdUdpEnabled,
-  });
-
+  final pulumi.Input<bool?>? enaSrdUdpEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enaSrdUdpEnabled': ?enaSrdUdpEnabled,
-    };
+    return <String, dynamic>{'enaSrdUdpEnabled': ?enaSrdUdpEnabled};
   }
 
-  factory NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification(
-      enaSrdUdpEnabled: (() { final guardedValue = map['enaSrdUdpEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enaSrdUdpEnabled: pulumi.decodeOptionalInput(
+        map['enaSrdUdpEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

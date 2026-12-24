@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the version.
-class GoogleCloudDialogflowCxV3EnvironmentVersionConfig {
+class const GoogleCloudDialogflowCxV3EnvironmentVersionConfig({
   /// Format: projects//locations//agents//flows//versions/.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3EnvironmentVersionConfig].
-  /// [version] Format: projects//locations//agents//flows//versions/.
-  const GoogleCloudDialogflowCxV3EnvironmentVersionConfig({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory GoogleCloudDialogflowCxV3EnvironmentVersionConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3EnvironmentVersionConfig(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

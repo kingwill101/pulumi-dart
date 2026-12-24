@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventTargetAppsyncTarget {
+class const EventTargetAppsyncTarget({
   /// Contains the GraphQL mutation to be parsed and executed.
-  final pulumi.Input<String?>? graphqlOperation;
-
-  /// Creates a new [EventTargetAppsyncTarget].
-  /// [graphqlOperation] Contains the GraphQL mutation to be parsed and executed.
-  const EventTargetAppsyncTarget({
-    this.graphqlOperation,
-  });
-
+  final pulumi.Input<String?>? graphqlOperation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'graphqlOperation': ?graphqlOperation,
-    };
+    return <String, dynamic>{'graphqlOperation': ?graphqlOperation};
   }
 
-  factory EventTargetAppsyncTarget.fromMap(Map<String, dynamic> map) {
-    return EventTargetAppsyncTarget(
-      graphqlOperation: (() { final guardedValue = map['graphqlOperation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      graphqlOperation: pulumi.decodeOptionalInput(
+        map['graphqlOperation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

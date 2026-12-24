@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationScope {
+class const GetApplicationScope({
   /// Required. Scope Type.
   /// Possible values:
   /// REGIONAL
   /// GLOBAL Possible values: ["REGIONAL", "GLOBAL"]
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetApplicationScope].
-  /// [type] Required. Scope Type.
-  const GetApplicationScope({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetApplicationScope.fromMap(Map<String, dynamic> map) {
-    return GetApplicationScope(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

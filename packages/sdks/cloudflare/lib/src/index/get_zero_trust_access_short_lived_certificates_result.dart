@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessShortLivedCertificatesResult {
+class const GetZeroTrustAccessShortLivedCertificatesResult({
   /// The Application Audience (AUD) tag. Identifies the application associated with the CA.
-  final pulumi.Input<String> aud;
+  required final pulumi.Input<String> aud,
+
   /// The ID of the CA.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The public key to add to your SSH server configuration.
-  final pulumi.Input<String> publicKey;
-
-  /// Creates a new [GetZeroTrustAccessShortLivedCertificatesResult].
-  /// [aud] The Application Audience (AUD) tag. Identifies the application associated with the CA.
-  /// [id] The ID of the CA.
-  /// [publicKey] The public key to add to your SSH server configuration.
-  const GetZeroTrustAccessShortLivedCertificatesResult({
-    required this.aud,
-    required this.id,
-    required this.publicKey,
-  });
-
+  required final pulumi.Input<String> publicKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'aud': aud,
-      'id': id,
-      'publicKey': publicKey,
-    };
+    return <String, dynamic>{'aud': aud, 'id': id, 'publicKey': publicKey};
   }
 
-  factory GetZeroTrustAccessShortLivedCertificatesResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessShortLivedCertificatesResult(
-      aud: pulumi.Input.fromValue(map['aud'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      publicKey: pulumi.Input.fromValue(map['publicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aud: pulumi.decodeInput(map['aud'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      publicKey: pulumi.decodeInput(map['publicKey'], pulumi.decodeString),
     );
   }
 }

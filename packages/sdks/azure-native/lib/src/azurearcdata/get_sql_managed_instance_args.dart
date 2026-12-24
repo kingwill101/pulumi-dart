@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlManagedInstance.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_sql_managed_instance_args_doc}
-class GetSqlManagedInstanceArgs {
+class const GetSqlManagedInstanceArgs({
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of SQL Managed Instance
-  final pulumi.Input<String> sqlManagedInstanceName;
-
-  /// Creates a new [GetSqlManagedInstanceArgs].
-  /// [resourceGroupName] The name of the Azure resource group
-  /// [sqlManagedInstanceName] Name of SQL Managed Instance
-  const GetSqlManagedInstanceArgs({
-    required this.resourceGroupName,
-    required this.sqlManagedInstanceName,
-  });
-
+  required final pulumi.Input<String> sqlManagedInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSqlManagedInstanceArgs {
     };
   }
 
-  factory GetSqlManagedInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlManagedInstanceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlManagedInstanceName: pulumi.Input.fromValue(map['sqlManagedInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlManagedInstanceName: pulumi.decodeInput(
+        map['sqlManagedInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

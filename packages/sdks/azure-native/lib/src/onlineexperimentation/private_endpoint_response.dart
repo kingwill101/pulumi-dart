@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The private endpoint resource.
-class PrivateEndpointResponse {
+class const PrivateEndpointResponse({
   /// The ARM identifier for private endpoint.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [PrivateEndpointResponse].
-  /// [id] The ARM identifier for private endpoint.
-  const PrivateEndpointResponse({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory PrivateEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

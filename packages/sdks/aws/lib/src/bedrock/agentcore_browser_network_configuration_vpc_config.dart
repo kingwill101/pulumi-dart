@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreBrowserNetworkConfigurationVpcConfig {
+class const AgentcoreBrowserNetworkConfigurationVpcConfig({
   /// Set of security group IDs for the VPC configuration.
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// Set of subnet IDs for the VPC configuration.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [AgentcoreBrowserNetworkConfigurationVpcConfig].
-  /// [securityGroups] Set of security group IDs for the VPC configuration.
-  /// [subnets] Set of subnet IDs for the VPC configuration.
-  const AgentcoreBrowserNetworkConfigurationVpcConfig({
-    required this.securityGroups,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroups': securityGroups,
@@ -23,10 +16,16 @@ class AgentcoreBrowserNetworkConfigurationVpcConfig {
     };
   }
 
-  factory AgentcoreBrowserNetworkConfigurationVpcConfig.fromMap(Map<String, dynamic> map) {
-    return AgentcoreBrowserNetworkConfigurationVpcConfig(
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

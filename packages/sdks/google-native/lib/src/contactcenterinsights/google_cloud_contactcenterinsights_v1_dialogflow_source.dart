@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Dialogflow source of conversation data.
-class GoogleCloudContactcenterinsightsV1DialogflowSource {
+class const GoogleCloudContactcenterinsightsV1DialogflowSource({
   /// Cloud Storage URI that points to a file that contains the conversation audio.
-  final pulumi.Input<String?>? audioUri;
-
-  /// Creates a new [GoogleCloudContactcenterinsightsV1DialogflowSource].
-  /// [audioUri] Cloud Storage URI that points to a file that contains the conversation audio.
-  const GoogleCloudContactcenterinsightsV1DialogflowSource({
-    this.audioUri,
-  });
-
+  final pulumi.Input<String?>? audioUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'audioUri': ?audioUri,
-    };
+    return <String, dynamic>{'audioUri': ?audioUri};
   }
 
-  factory GoogleCloudContactcenterinsightsV1DialogflowSource.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContactcenterinsightsV1DialogflowSource(
-      audioUri: (() { final guardedValue = map['audioUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audioUri: pulumi.decodeOptionalInput(
+        map['audioUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

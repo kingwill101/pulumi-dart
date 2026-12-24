@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CacheAccessPolicyAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_redis_cache_access_policy_assignment_cache_access_policy_assignment_args_doc}
-class CacheAccessPolicyAssignmentArgs {
+class const CacheAccessPolicyAssignmentArgs({
   /// The name of the Access Policy to be assigned. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String> accessPolicyName;
+  required final pulumi.Input<String> accessPolicyName,
+
   /// The name of the Redis Cache Access Policy Assignment. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The principal ID to be assigned the Access Policy. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The alias of the principal ID. User-friendly name for object ID. Also represents username for token based authentication. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String> objectIdAlias;
+  required final pulumi.Input<String> objectIdAlias,
+
   /// The ID of the Redis Cache. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  final pulumi.Input<String> redisCacheId;
-
-  /// Creates a new [CacheAccessPolicyAssignmentArgs].
-  /// [accessPolicyName] The name of the Access Policy to be assigned. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [name] The name of the Redis Cache Access Policy Assignment. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [objectId] The principal ID to be assigned the Access Policy. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [objectIdAlias] The alias of the principal ID. User-friendly name for object ID. Also represents username for token based authentication. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  /// [redisCacheId] The ID of the Redis Cache. Changing this forces a new Redis Cache Access Policy Assignment to be created.
-  const CacheAccessPolicyAssignmentArgs({
-    required this.accessPolicyName,
-    this.name,
-    required this.objectId,
-    required this.objectIdAlias,
-    required this.redisCacheId,
-  });
-
+  required final pulumi.Input<String> redisCacheId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyName': accessPolicyName,
@@ -42,13 +32,22 @@ class CacheAccessPolicyAssignmentArgs {
     };
   }
 
-  factory CacheAccessPolicyAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return CacheAccessPolicyAssignmentArgs(
-      accessPolicyName: pulumi.Input.fromValue(map['accessPolicyName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      objectIdAlias: pulumi.Input.fromValue(map['objectIdAlias'] as String),
-      redisCacheId: pulumi.Input.fromValue(map['redisCacheId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyName: pulumi.decodeInput(
+        map['accessPolicyName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      objectIdAlias: pulumi.decodeInput(
+        map['objectIdAlias'],
+        pulumi.decodeString,
+      ),
+      redisCacheId: pulumi.decodeInput(
+        map['redisCacheId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

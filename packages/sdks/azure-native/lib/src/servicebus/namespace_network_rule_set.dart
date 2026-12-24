@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_network_rule_set_args.dart';
 import 'nwrule_set_ip_rules_response.dart';
 import 'nwrule_set_virtual_network_rules_response.dart';
@@ -440,24 +441,34 @@ import 'system_data_response.dart';
 class NamespaceNetworkRuleSet extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Default Action for Network Rule Set
   late final pulumi.Output<String?> defaultAction;
+
   /// List of IpRules
   late final pulumi.Output<List<NWRuleSetIpRulesResponse>?> ipRules;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// This determines if traffic is allowed over public network. By default it is enabled.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Value that indicates whether Trusted Service Access is Enabled or not.
   late final pulumi.Output<bool?> trustedServiceAccessEnabled;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// List VirtualNetwork Rules
-  late final pulumi.Output<List<NWRuleSetVirtualNetworkRulesResponse>?> virtualNetworkRules;
+  late final pulumi.Output<List<NWRuleSetVirtualNetworkRulesResponse>?>
+  virtualNetworkRules;
 
   /// Creates a new [NamespaceNetworkRuleSet].
   /// [name] The Pulumi resource name.
@@ -468,21 +479,44 @@ class NamespaceNetworkRuleSet extends pulumi.CustomResource {
     NamespaceNetworkRuleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicebus:NamespaceNetworkRuleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicebus:NamespaceNetworkRuleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultAction = registerOutput<String?>('defaultAction');
-    ipRules = registerOutput<List<NWRuleSetIpRulesResponse>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetIpRulesResponse>(guardedValue, (value) => NWRuleSetIpRulesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<NWRuleSetIpRulesResponse>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NWRuleSetIpRulesResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trustedServiceAccessEnabled = registerOutput<bool?>('trustedServiceAccessEnabled');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    trustedServiceAccessEnabled = registerOutput<bool?>(
+      'trustedServiceAccessEnabled',
+    );
     type = registerOutput<String>('type');
-    virtualNetworkRules = registerOutput<List<NWRuleSetVirtualNetworkRulesResponse>?>('virtualNetworkRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetVirtualNetworkRulesResponse>(guardedValue, (value) => NWRuleSetVirtualNetworkRulesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualNetworkRules =
+        registerOutput<List<NWRuleSetVirtualNetworkRulesResponse>?>(
+          'virtualNetworkRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NWRuleSetVirtualNetworkRulesResponse.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [NamespaceNetworkRuleSet] resource.
@@ -496,13 +530,36 @@ class NamespaceNetworkRuleSet extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultAction = registerOutput<String?>('defaultAction');
-    ipRules = registerOutput<List<NWRuleSetIpRulesResponse>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetIpRulesResponse>(guardedValue, (value) => NWRuleSetIpRulesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<NWRuleSetIpRulesResponse>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NWRuleSetIpRulesResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trustedServiceAccessEnabled = registerOutput<bool?>('trustedServiceAccessEnabled');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    trustedServiceAccessEnabled = registerOutput<bool?>(
+      'trustedServiceAccessEnabled',
+    );
     type = registerOutput<String>('type');
-    virtualNetworkRules = registerOutput<List<NWRuleSetVirtualNetworkRulesResponse>?>('virtualNetworkRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetVirtualNetworkRulesResponse>(guardedValue, (value) => NWRuleSetVirtualNetworkRulesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualNetworkRules =
+        registerOutput<List<NWRuleSetVirtualNetworkRulesResponse>?>(
+          'virtualNetworkRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NWRuleSetVirtualNetworkRulesResponse.fromMap,
+            ),
+          ),
+        );
   }
 }

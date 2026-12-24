@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpnConnectionRoute.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpn_connection_route_vpn_connection_route_args_doc}
-class VpnConnectionRouteArgs {
+class const VpnConnectionRouteArgs({
   /// CIDR block associated with the local subnet of the customer network.
-  final pulumi.Input<String> destinationCidrBlock;
+  required final pulumi.Input<String> destinationCidrBlock,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPN connection.
-  final pulumi.Input<String> vpnConnectionId;
-
-  /// Creates a new [VpnConnectionRouteArgs].
-  /// [destinationCidrBlock] CIDR block associated with the local subnet of the customer network.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpnConnectionId] ID of the VPN connection.
-  const VpnConnectionRouteArgs({
-    required this.destinationCidrBlock,
-    this.region,
-    required this.vpnConnectionId,
-  });
-
+  required final pulumi.Input<String> vpnConnectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationCidrBlock': destinationCidrBlock,
@@ -32,11 +24,17 @@ class VpnConnectionRouteArgs {
     };
   }
 
-  factory VpnConnectionRouteArgs.fromMap(Map<String, dynamic> map) {
-    return VpnConnectionRouteArgs(
-      destinationCidrBlock: pulumi.Input.fromValue(map['destinationCidrBlock'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpnConnectionId: pulumi.Input.fromValue(map['vpnConnectionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationCidrBlock: pulumi.decodeInput(
+        map['destinationCidrBlock'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpnConnectionId: pulumi.decodeInput(
+        map['vpnConnectionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

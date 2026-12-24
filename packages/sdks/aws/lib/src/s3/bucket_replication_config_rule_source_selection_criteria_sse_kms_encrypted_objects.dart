@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects {
+class const BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects({
   /// Whether the existing objects should be replicated. Either `"Enabled"` or `"Disabled"`.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects].
-  /// [status] Whether the existing objects should be replicated. Either `"Enabled"` or `"Disabled"`.
-  const BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects({
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': status,
-    };
+    return <String, dynamic>{'status': status};
   }
 
-  factory BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects.fromMap(Map<String, dynamic> map) {
-    return BucketReplicationConfigRuleSourceSelectionCriteriaSseKmsEncryptedObjects(
-      status: pulumi.Input.fromValue(map['status'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(status: pulumi.decodeInput(map['status'], pulumi.decodeString));
   }
 }

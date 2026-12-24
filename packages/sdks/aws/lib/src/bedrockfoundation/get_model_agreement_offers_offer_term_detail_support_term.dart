@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetModelAgreementOffersOfferTermDetailSupportTerm {
+class const GetModelAgreementOffersOfferTermDetailSupportTerm({
   /// Refund policy description.
-  final pulumi.Input<String> refundPolicyDescription;
-
-  /// Creates a new [GetModelAgreementOffersOfferTermDetailSupportTerm].
-  /// [refundPolicyDescription] Refund policy description.
-  const GetModelAgreementOffersOfferTermDetailSupportTerm({
-    required this.refundPolicyDescription,
-  });
-
+  required final pulumi.Input<String> refundPolicyDescription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'refundPolicyDescription': refundPolicyDescription,
     };
   }
 
-  factory GetModelAgreementOffersOfferTermDetailSupportTerm.fromMap(Map<String, dynamic> map) {
-    return GetModelAgreementOffersOfferTermDetailSupportTerm(
-      refundPolicyDescription: pulumi.Input.fromValue(map['refundPolicyDescription'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      refundPolicyDescription: pulumi.decodeInput(
+        map['refundPolicyDescription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

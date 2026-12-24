@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_nat_gateway_egress.dart';
 import 'vpc_nat_gateway_vpc.dart';
 
@@ -8,57 +9,53 @@ import 'vpc_nat_gateway_vpc.dart';
 /// The set of arguments for VpcNatGateway.
 /// {@endtemplate}
 /// {@macro pulumi_index_vpc_nat_gateway_vpc_nat_gateway_args_doc}
-class VpcNatGatewayArgs {
+class const VpcNatGatewayArgs({
   /// Embeds the list of public egresses assigned to the VPC NAT Gateway: resolves as list of
   /// `publicGateways` embedding the reserved `ipv4` addresses.
-  final pulumi.Input<List<VpcNatGatewayEgress>?>? egresses;
+  final pulumi.Input<List<VpcNatGatewayEgress>?>? egresses,
+
   /// The egress timeout value for ICMP connections of the VPC NAT Gateway.
-  final pulumi.Input<int?>? icmpTimeoutSeconds;
+  final pulumi.Input<int?>? icmpTimeoutSeconds,
+
   /// The name of the VPC NAT Gateway.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// ID of the project to which the VPC NAT Gateway will be assigned.
-  final pulumi.Input<String?>? projectId;
+  final pulumi.Input<String?>? projectId,
+
   /// The region for the VPC NAT Gateway.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// The size of the VPC NAT Gateway.
-  final pulumi.Input<int> size;
+  required final pulumi.Input<int> size,
+
   /// The egress timeout value for TCP connections of the VPC NAT Gateway.
-  final pulumi.Input<int?>? tcpTimeoutSeconds;
+  final pulumi.Input<int?>? tcpTimeoutSeconds,
+
   /// The type of the VPC NAT Gateway.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The egress timeout value for UDP connections of the VPC NAT Gateway.
-  final pulumi.Input<int?>? udpTimeoutSeconds;
+  final pulumi.Input<int?>? udpTimeoutSeconds,
+
   /// The ingress VPC configuration of the VPC NAT Gateway, the supported arguments are
   /// documented below.
-  final pulumi.Input<List<VpcNatGatewayVpc>> vpcs;
-
-  /// Creates a new [VpcNatGatewayArgs].
-  /// [egresses] Embeds the list of public egresses assigned to the VPC NAT Gateway: resolves as list of
-  /// [icmpTimeoutSeconds] The egress timeout value for ICMP connections of the VPC NAT Gateway.
-  /// [name] The name of the VPC NAT Gateway.
-  /// [projectId] ID of the project to which the VPC NAT Gateway will be assigned.
-  /// [region] The region for the VPC NAT Gateway.
-  /// [size] The size of the VPC NAT Gateway.
-  /// [tcpTimeoutSeconds] The egress timeout value for TCP connections of the VPC NAT Gateway.
-  /// [type] The type of the VPC NAT Gateway.
-  /// [udpTimeoutSeconds] The egress timeout value for UDP connections of the VPC NAT Gateway.
-  /// [vpcs] The ingress VPC configuration of the VPC NAT Gateway, the supported arguments are
-  const VpcNatGatewayArgs({
-    this.egresses,
-    this.icmpTimeoutSeconds,
-    this.name,
-    this.projectId,
-    required this.region,
-    required this.size,
-    this.tcpTimeoutSeconds,
-    required this.type,
-    this.udpTimeoutSeconds,
-    required this.vpcs,
-  });
-
+  required final pulumi.Input<List<VpcNatGatewayVpc>> vpcs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'egresses': ?pulumi.Input.mapOptionalInputValue<List<VpcNatGatewayEgress>, List<Map<String, dynamic>>>(egresses, (value) => pulumi.Input.encodeList<VpcNatGatewayEgress, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'egresses':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VpcNatGatewayEgress>,
+            List<Map<String, dynamic>>
+          >(
+            egresses,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VpcNatGatewayEgress,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'icmpTimeoutSeconds': ?icmpTimeoutSeconds,
       'name': ?name,
       'projectId': ?projectId,
@@ -67,22 +64,51 @@ class VpcNatGatewayArgs {
       'tcpTimeoutSeconds': ?tcpTimeoutSeconds,
       'type': type,
       'udpTimeoutSeconds': ?udpTimeoutSeconds,
-      'vpcs': pulumi.Input.mapInputValue<List<VpcNatGatewayVpc>, List<Map<String, dynamic>>>(vpcs, (value) => pulumi.Input.encodeList<VpcNatGatewayVpc, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'vpcs':
+          pulumi.Input.mapInputValue<
+            List<VpcNatGatewayVpc>,
+            List<Map<String, dynamic>>
+          >(
+            vpcs,
+            (value) =>
+                pulumi.Input.encodeList<VpcNatGatewayVpc, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory VpcNatGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return VpcNatGatewayArgs(
-      egresses: (() { final guardedValue = map['egresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VpcNatGatewayEgress>(guardedValue, (value) => VpcNatGatewayEgress.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      icmpTimeoutSeconds: (() { final guardedValue = map['icmpTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      size: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['size'])),
-      tcpTimeoutSeconds: (() { final guardedValue = map['tcpTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      udpTimeoutSeconds: (() { final guardedValue = map['udpTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      vpcs: pulumi.Input.fromValue(pulumi.Input.decodeList<VpcNatGatewayVpc>(map['vpcs']!, (value) => VpcNatGatewayVpc.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egresses: pulumi.decodeOptionalInput(
+        map['egresses'],
+        (value) => pulumi.decodeObjectList(value, VpcNatGatewayEgress.fromMap),
+      ),
+      icmpTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['icmpTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeInt),
+      tcpTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['tcpTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      udpTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['udpTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      vpcs: pulumi.decodeInput(
+        map['vpcs'],
+        (value) => pulumi.decodeObjectList(value, VpcNatGatewayVpc.fromMap),
+      ),
     );
   }
 }

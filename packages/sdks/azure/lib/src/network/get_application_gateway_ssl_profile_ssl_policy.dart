@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewaySslProfileSslPolicy {
+class const GetApplicationGatewaySslProfileSslPolicy({
   /// A List of accepted cipher suites.
-  final pulumi.Input<List<String>> cipherSuites;
+  required final pulumi.Input<List<String>> cipherSuites,
+
   /// A list of SSL Protocols which are disabled on this Application Gateway.
-  final pulumi.Input<List<String>> disabledProtocols;
+  required final pulumi.Input<List<String>> disabledProtocols,
+
   /// The minimum TLS version.
-  final pulumi.Input<String> minProtocolVersion;
+  required final pulumi.Input<String> minProtocolVersion,
+
   /// The Name of the Policy.
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// The Type of the Policy.
-  final pulumi.Input<String> policyType;
-
-  /// Creates a new [GetApplicationGatewaySslProfileSslPolicy].
-  /// [cipherSuites] A List of accepted cipher suites.
-  /// [disabledProtocols] A list of SSL Protocols which are disabled on this Application Gateway.
-  /// [minProtocolVersion] The minimum TLS version.
-  /// [policyName] The Name of the Policy.
-  /// [policyType] The Type of the Policy.
-  const GetApplicationGatewaySslProfileSslPolicy({
-    required this.cipherSuites,
-    required this.disabledProtocols,
-    required this.minProtocolVersion,
-    required this.policyName,
-    required this.policyType,
-  });
-
+  required final pulumi.Input<String> policyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cipherSuites': cipherSuites,
@@ -38,13 +28,22 @@ class GetApplicationGatewaySslProfileSslPolicy {
     };
   }
 
-  factory GetApplicationGatewaySslProfileSslPolicy.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewaySslProfileSslPolicy(
-      cipherSuites: pulumi.Input.fromValue((map['cipherSuites'] as List).cast<String>()),
-      disabledProtocols: pulumi.Input.fromValue((map['disabledProtocols'] as List).cast<String>()),
-      minProtocolVersion: pulumi.Input.fromValue(map['minProtocolVersion'] as String),
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      policyType: pulumi.Input.fromValue(map['policyType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cipherSuites: pulumi.decodeInput(
+        map['cipherSuites'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      disabledProtocols: pulumi.decodeInput(
+        map['disabledProtocols'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      minProtocolVersion: pulumi.decodeInput(
+        map['minProtocolVersion'],
+        pulumi.decodeString,
+      ),
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      policyType: pulumi.decodeInput(map['policyType'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Desired outbound IP resources for Azure Spring Apps resource.
-class NetworkProfileResponseOutboundIPs {
+class const NetworkProfileResponseOutboundIPs({
   /// A list of public IP addresses.
-  final pulumi.Input<List<String>> publicIPs;
-
-  /// Creates a new [NetworkProfileResponseOutboundIPs].
-  /// [publicIPs] A list of public IP addresses.
-  const NetworkProfileResponseOutboundIPs({
-    required this.publicIPs,
-  });
-
+  required final pulumi.Input<List<String>> publicIPs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicIPs': publicIPs,
-    };
+    return <String, dynamic>{'publicIPs': publicIPs};
   }
 
-  factory NetworkProfileResponseOutboundIPs.fromMap(Map<String, dynamic> map) {
-    return NetworkProfileResponseOutboundIPs(
-      publicIPs: pulumi.Input.fromValue((map['publicIPs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicIPs: pulumi.decodeInput(
+        map['publicIPs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

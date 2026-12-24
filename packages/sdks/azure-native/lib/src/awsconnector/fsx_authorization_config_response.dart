@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of FSxAuthorizationConfig
-class FSxAuthorizationConfigResponse {
+class const FSxAuthorizationConfigResponse({
   /// Property credentialsParameter
-  final pulumi.Input<String?>? credentialsParameter;
+  final pulumi.Input<String?>? credentialsParameter,
+
   /// Property domain
-  final pulumi.Input<String?>? domain;
-
-  /// Creates a new [FSxAuthorizationConfigResponse].
-  /// [credentialsParameter] Property credentialsParameter
-  /// [domain] Property domain
-  const FSxAuthorizationConfigResponse({
-    this.credentialsParameter,
-    this.domain,
-  });
-
+  final pulumi.Input<String?>? domain,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialsParameter': ?credentialsParameter,
@@ -24,10 +17,13 @@ class FSxAuthorizationConfigResponse {
     };
   }
 
-  factory FSxAuthorizationConfigResponse.fromMap(Map<String, dynamic> map) {
-    return FSxAuthorizationConfigResponse(
-      credentialsParameter: (() { final guardedValue = map['credentialsParameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsParameter: pulumi.decodeOptionalInput(
+        map['credentialsParameter'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
     );
   }
 }

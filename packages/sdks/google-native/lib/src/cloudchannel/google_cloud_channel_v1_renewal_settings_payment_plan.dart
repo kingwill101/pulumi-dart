@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes how a reseller will be billed.
-enum GoogleCloudChannelV1RenewalSettingsPaymentPlan implements pulumi.PulumiEnum<String> {
+enum GoogleCloudChannelV1RenewalSettingsPaymentPlan(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   paymentPlanUnspecified("PAYMENT_PLAN_UNSPECIFIED"),
   commitment("COMMITMENT"),
   flexible("FLEXIBLE"),
@@ -9,16 +11,17 @@ enum GoogleCloudChannelV1RenewalSettingsPaymentPlan implements pulumi.PulumiEnum
   trial("TRIAL"),
   offline("OFFLINE");
 
-  const GoogleCloudChannelV1RenewalSettingsPaymentPlan(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudChannelV1RenewalSettingsPaymentPlan fromValue(String value) {
-    for (final item in GoogleCloudChannelV1RenewalSettingsPaymentPlan.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudChannelV1RenewalSettingsPaymentPlan value: $value');
-  }
+  static GoogleCloudChannelV1RenewalSettingsPaymentPlan fromValue(
+    String value,
+  ) => switch (value) {
+    "PAYMENT_PLAN_UNSPECIFIED" => .paymentPlanUnspecified,
+    "COMMITMENT" => .commitment,
+    "FLEXIBLE" => .flexible,
+    "FREE" => .free,
+    "TRIAL" => .trial,
+    "OFFLINE" => .offline,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudChannelV1RenewalSettingsPaymentPlan value: $value',
+    ),
+  };
 }

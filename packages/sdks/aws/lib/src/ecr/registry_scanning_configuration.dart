@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_scanning_configuration_args.dart';
 import 'registry_scanning_configuration_rule.dart';
 import 'registry_scanning_configuration_state.dart';
@@ -409,10 +410,13 @@ import 'registry_scanning_configuration_state.dart';
 class RegistryScanningConfiguration extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The registry ID the scanning configuration applies to.
   late final pulumi.Output<String> registryId;
+
   /// One or multiple blocks specifying scanning rules to determine which repository filters are used and at what frequency scanning will occur. See below for schema.
   late final pulumi.Output<List<RegistryScanningConfigurationRule>?> rules;
+
   /// the scanning type to set for the registry. Can be either `ENHANCED` or `BASIC`.
   late final pulumi.Output<String> scanType;
 
@@ -425,14 +429,23 @@ class RegistryScanningConfiguration extends pulumi.CustomResource {
     RegistryScanningConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecr/registryScanningConfiguration:RegistryScanningConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecr/registryScanningConfiguration:RegistryScanningConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     registryId = registerOutput<String>('registryId');
-    rules = registerOutput<List<RegistryScanningConfigurationRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryScanningConfigurationRule>(guardedValue, (value) => RegistryScanningConfigurationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegistryScanningConfigurationRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegistryScanningConfigurationRule.fromMap,
+        ),
+      ),
+    );
     scanType = registerOutput<String>('scanType');
   }
 
@@ -455,14 +468,23 @@ class RegistryScanningConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecr/registryScanningConfiguration:RegistryScanningConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecr/registryScanningConfiguration:RegistryScanningConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     registryId = registerOutput<String>('registryId');
-    rules = registerOutput<List<RegistryScanningConfigurationRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryScanningConfigurationRule>(guardedValue, (value) => RegistryScanningConfigurationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegistryScanningConfigurationRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegistryScanningConfigurationRule.fromMap,
+        ),
+      ),
+    );
     scanType = registerOutput<String>('scanType');
   }
 
@@ -477,7 +499,16 @@ class RegistryScanningConfiguration extends pulumi.CustomResource {
       ) {
     region = registerOutput<String>('region');
     registryId = registerOutput<String>('registryId');
-    rules = registerOutput<List<RegistryScanningConfigurationRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryScanningConfigurationRule>(guardedValue, (value) => RegistryScanningConfigurationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegistryScanningConfigurationRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegistryScanningConfigurationRule.fromMap,
+        ),
+      ),
+    );
     scanType = registerOutput<String>('scanType');
   }
 }

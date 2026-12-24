@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_cluster_args.dart';
 import 'managed_cluster_authentication.dart';
 import 'managed_cluster_custom_fabric_setting.dart';
@@ -311,38 +312,56 @@ import 'managed_cluster_state.dart';
 class ManagedCluster extends pulumi.CustomResource {
   /// Controls how connections to the cluster are authenticated. A `authentication` block as defined below.
   late final pulumi.Output<ManagedClusterAuthentication?> authentication;
+
   /// If true, backup service is enabled.
   late final pulumi.Output<bool?> backupServiceEnabled;
+
   /// Port to use when connecting to the cluster.
   late final pulumi.Output<int> clientConnectionPort;
+
   /// One or more `customFabricSetting` blocks as defined below.
-  late final pulumi.Output<List<ManagedClusterCustomFabricSetting>?> customFabricSettings;
+  late final pulumi.Output<List<ManagedClusterCustomFabricSetting>?>
+  customFabricSettings;
+
   /// Hostname for the cluster. If unset the cluster's name will be used..
   late final pulumi.Output<String> dnsName;
+
   /// If true, DNS service is enabled.
   late final pulumi.Output<bool?> dnsServiceEnabled;
+
   /// Port that should be used by the Service Fabric Explorer to visualize applications and cluster status.
   late final pulumi.Output<int> httpGatewayPort;
+
   /// One or more `lbRule` blocks as defined below.
   late final pulumi.Output<List<ManagedClusterLbRule>> lbRules;
+
   /// The Azure Region where the Resource Group should exist. Changing this forces a new Resource Group to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Resource Group. Changing this forces a new Resource Group to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `nodeType` blocks as defined below.
   late final pulumi.Output<List<ManagedClusterNodeType>?> nodeTypes;
+
   /// Administrator password for the VMs that will be created as part of this cluster.
   late final pulumi.Output<String?> password;
+
   /// The name of the Resource Group where the Resource Group should exist. Changing this forces a new Resource Group to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// SKU for this cluster. Changing this forces a new resource to be created. Default is `Basic`, allowed values are either `Basic` or `Standard`.
   late final pulumi.Output<String?> sku;
+
   /// The resource ID of the Subnet. Changing this forces a new Resource Group to be created.
   late final pulumi.Output<String?> subnetId;
+
   /// A mapping of tags which should be assigned to the Resource Group.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Upgrade wave for the fabric runtime. Default is `Wave0`, allowed value must be one of `Wave0`, `Wave1`, or `Wave2`.
   late final pulumi.Output<String?> upgradeWave;
+
   /// Administrator password for the VMs that will be created as part of this cluster.
   late final pulumi.Output<String?> username;
 
@@ -355,28 +374,63 @@ class ManagedCluster extends pulumi.CustomResource {
     ManagedClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicefabric/managedCluster:ManagedCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
-    authentication = registerOutput<ManagedClusterAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedClusterAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:servicefabric/managedCluster:ManagedCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
+    authentication = registerOutput<ManagedClusterAuthentication?>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedClusterAuthentication.fromMap,
+      ),
+    );
     backupServiceEnabled = registerOutput<bool?>('backupServiceEnabled');
     clientConnectionPort = registerOutput<int>('clientConnectionPort');
-    customFabricSettings = registerOutput<List<ManagedClusterCustomFabricSetting>?>('customFabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterCustomFabricSetting>(guardedValue, (value) => ManagedClusterCustomFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    customFabricSettings =
+        registerOutput<List<ManagedClusterCustomFabricSetting>?>(
+          'customFabricSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedClusterCustomFabricSetting.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     dnsServiceEnabled = registerOutput<bool?>('dnsServiceEnabled');
     httpGatewayPort = registerOutput<int>('httpGatewayPort');
-    lbRules = registerOutput<List<ManagedClusterLbRule>>('lbRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterLbRule>(guardedValue, (value) => ManagedClusterLbRule.fromMap((value as Map).cast<String, dynamic>())); });
+    lbRules = registerOutput<List<ManagedClusterLbRule>>(
+      'lbRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagedClusterLbRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterNodeType>(guardedValue, (value) => ManagedClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedClusterNodeType.fromMap),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeWave = registerOutput<String?>('upgradeWave');
     username = registerOutput<String?>('username');
   }
@@ -400,27 +454,62 @@ class ManagedCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicefabric/managedCluster:ManagedCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authentication = registerOutput<ManagedClusterAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedClusterAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:servicefabric/managedCluster:ManagedCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authentication = registerOutput<ManagedClusterAuthentication?>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedClusterAuthentication.fromMap,
+      ),
+    );
     backupServiceEnabled = registerOutput<bool?>('backupServiceEnabled');
     clientConnectionPort = registerOutput<int>('clientConnectionPort');
-    customFabricSettings = registerOutput<List<ManagedClusterCustomFabricSetting>?>('customFabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterCustomFabricSetting>(guardedValue, (value) => ManagedClusterCustomFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    customFabricSettings =
+        registerOutput<List<ManagedClusterCustomFabricSetting>?>(
+          'customFabricSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedClusterCustomFabricSetting.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     dnsServiceEnabled = registerOutput<bool?>('dnsServiceEnabled');
     httpGatewayPort = registerOutput<int>('httpGatewayPort');
-    lbRules = registerOutput<List<ManagedClusterLbRule>>('lbRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterLbRule>(guardedValue, (value) => ManagedClusterLbRule.fromMap((value as Map).cast<String, dynamic>())); });
+    lbRules = registerOutput<List<ManagedClusterLbRule>>(
+      'lbRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagedClusterLbRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterNodeType>(guardedValue, (value) => ManagedClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedClusterNodeType.fromMap),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeWave = registerOutput<String?>('upgradeWave');
     username = registerOutput<String?>('username');
   }
@@ -432,25 +521,60 @@ class ManagedCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
-    authentication = registerOutput<ManagedClusterAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedClusterAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authentication = registerOutput<ManagedClusterAuthentication?>(
+      'authentication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedClusterAuthentication.fromMap,
+      ),
+    );
     backupServiceEnabled = registerOutput<bool?>('backupServiceEnabled');
     clientConnectionPort = registerOutput<int>('clientConnectionPort');
-    customFabricSettings = registerOutput<List<ManagedClusterCustomFabricSetting>?>('customFabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterCustomFabricSetting>(guardedValue, (value) => ManagedClusterCustomFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    customFabricSettings =
+        registerOutput<List<ManagedClusterCustomFabricSetting>?>(
+          'customFabricSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedClusterCustomFabricSetting.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     dnsServiceEnabled = registerOutput<bool?>('dnsServiceEnabled');
     httpGatewayPort = registerOutput<int>('httpGatewayPort');
-    lbRules = registerOutput<List<ManagedClusterLbRule>>('lbRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterLbRule>(guardedValue, (value) => ManagedClusterLbRule.fromMap((value as Map).cast<String, dynamic>())); });
+    lbRules = registerOutput<List<ManagedClusterLbRule>>(
+      'lbRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagedClusterLbRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedClusterNodeType>(guardedValue, (value) => ManagedClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nodeTypes = registerOutput<List<ManagedClusterNodeType>?>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedClusterNodeType.fromMap),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeWave = registerOutput<String?>('upgradeWave');
     username = registerOutput<String?>('username');
   }

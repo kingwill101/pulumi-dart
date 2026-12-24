@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'content_type_args.dart';
 
 /// Content type contract details.
@@ -483,14 +484,19 @@ import 'content_type_args.dart';
 class ContentType extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Content type description.
   late final pulumi.Output<String?> description;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Content type schema.
   late final pulumi.Output<dynamic> schema;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Content type version.
   late final pulumi.Output<String?> version;
 
@@ -503,11 +509,11 @@ class ContentType extends pulumi.CustomResource {
     ContentTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:ContentType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:ContentType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -527,7 +533,7 @@ class ContentType extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     schema = registerOutput<dynamic>('schema');
     type = registerOutput<String>('type');
     version = registerOutput<String?>('version');

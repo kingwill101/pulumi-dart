@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reservation_args.dart';
 import 'reservation_autoscale.dart';
 import 'reservation_replication_status.dart';
@@ -220,8 +221,10 @@ class Reservation extends pulumi.CustomResource {
   /// The configuration parameters for the auto scaling feature.
   /// Structure is documented below.
   late final pulumi.Output<ReservationAutoscale?> autoscale;
+
   /// Maximum number of queries that are allowed to run concurrently in this reservation. This is a soft limit due to asynchronous nature of the system and various optimizations for small queries. Default value is 0 which means that concurrency will be automatically set based on the reservation size.
   late final pulumi.Output<int?> concurrency;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -229,23 +232,29 @@ class Reservation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The edition type. Valid values are STANDARD, ENTERPRISE, ENTERPRISE_PLUS
   late final pulumi.Output<String> edition;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// If false, any query using this reservation will use idle slots from other reservations within
   /// the same admin project. If true, a query using this reservation will execute with the slot
   /// capacity specified above at most.
   late final pulumi.Output<bool?> ignoreIdleSlots;
+
   /// The labels associated with this reservation. You can use these to
   /// organize and group your reservations.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The geographic location where the transfer config should reside.
   /// Examples: US, EU, asia-northeast1. The default value is US.
   late final pulumi.Output<String?> location;
+
   /// (Optional, Beta)
   /// The overall max slots for the reservation, covering slotCapacity (baseline), idle slots
   /// (if ignoreIdleSlots is false) and scaled slots. If present, the reservation won't use
@@ -280,21 +289,27 @@ class Reservation extends pulumi.CustomResource {
   /// maxSlots to 0 and set scalingMode to SCALING_MODE_UNSPECIFIED to disable the maxSlots
   /// feature.
   late final pulumi.Output<int?> maxSlots;
+
   /// The name of the reservation. This field must only contain alphanumeric characters or dash.
   late final pulumi.Output<String> name;
+
   /// The location where the reservation was originally created. This is set only during the
   /// failover reservation's creation. All billing charges for the failover reservation will be
   /// applied to this location.
   late final pulumi.Output<String> originalPrimaryLocation;
+
   /// The current location of the reservation's primary replica. This field is only set for
   /// reservations using the managed disaster recovery feature.
   late final pulumi.Output<String> primaryLocation;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The Disaster Recovery(DR) replication status of the reservation. This is only available for
   /// the primary replicas of DR/failover reservations and provides information about the both the
   /// staleness of the secondary and the last error encountered while trying to replicate changes
@@ -302,9 +317,12 @@ class Reservation extends pulumi.CustomResource {
   /// either not a DR reservation or the reservation is a DR secondary or that any replication
   /// operations on the reservation have succeeded.
   /// Structure is documented below.
-  late final pulumi.Output<List<ReservationReplicationStatus>> replicationStatuses;
+  late final pulumi.Output<List<ReservationReplicationStatus>>
+  replicationStatuses;
+
   /// The reservation group that this reservation belongs to.
   late final pulumi.Output<String?> reservationGroup;
+
   /// (Optional, Beta)
   /// The scaling mode for the reservation. If the field is present but maxSlots is not present,
   /// requests will be rejected with error code google.rpc.Code.INVALID_ARGUMENT.
@@ -340,16 +358,19 @@ class Reservation extends pulumi.CustomResource {
   /// Otherwise the request will be rejected with error code google.rpc.Code.INVALID_ARGUMENT.
   /// Possible values are: `SCALING_MODE_UNSPECIFIED`, `AUTOSCALE_ONLY`, `IDLE_SLOTS_ONLY`, `ALL_SLOTS`.
   late final pulumi.Output<String?> scalingMode;
+
   /// The scheduling policy to use for jobs and queries running under this
   /// reservation. The scheduling policy controls how the reservation's resources
   /// are distributed.
   /// Structure is documented below.
   late final pulumi.Output<ReservationSchedulingPolicy?> schedulingPolicy;
+
   /// The current location of the reservation's secondary replica. This field is only set for
   /// reservations using the managed disaster recovery feature. Users can set this in create
   /// reservation calls to create a failover reservation or in update reservation calls to convert
   /// a non-failover reservation to a failover reservation(or vice versa).
   late final pulumi.Output<String?> secondaryLocation;
+
   /// Minimum slots available to this reservation. A slot is a unit of computational power in BigQuery, and serves as the
   /// unit of parallelism. Queries using this reservation might use more slots during runtime if ignoreIdleSlots is set to false.
   late final pulumi.Output<int> slotCapacity;
@@ -363,30 +384,67 @@ class Reservation extends pulumi.CustomResource {
     ReservationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/reservation:Reservation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    autoscale = registerOutput<ReservationAutoscale?>('autoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquery/reservation:Reservation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    autoscale = registerOutput<ReservationAutoscale?>(
+      'autoscale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationAutoscale.fromMap),
+    );
     concurrency = registerOutput<int?>('concurrency');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String>('edition');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ignoreIdleSlots = registerOutput<bool?>('ignoreIdleSlots');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     maxSlots = registerOutput<int?>('maxSlots');
     this.name = registerOutput<String>('name');
     originalPrimaryLocation = registerOutput<String>('originalPrimaryLocation');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>('replicationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservationReplicationStatus>(guardedValue, (value) => ReservationReplicationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>(
+      'replicationStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservationReplicationStatus.fromMap,
+        ),
+      ),
+    );
     reservationGroup = registerOutput<String?>('reservationGroup');
     scalingMode = registerOutput<String?>('scalingMode');
-    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationSchedulingPolicy.fromMap),
+    );
     secondaryLocation = registerOutput<String?>('secondaryLocation');
     slotCapacity = registerOutput<int>('slotCapacity');
   }
@@ -410,29 +468,66 @@ class Reservation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/reservation:Reservation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoscale = registerOutput<ReservationAutoscale?>('autoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquery/reservation:Reservation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoscale = registerOutput<ReservationAutoscale?>(
+      'autoscale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationAutoscale.fromMap),
+    );
     concurrency = registerOutput<int?>('concurrency');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String>('edition');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ignoreIdleSlots = registerOutput<bool?>('ignoreIdleSlots');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     maxSlots = registerOutput<int?>('maxSlots');
     this.name = registerOutput<String>('name');
     originalPrimaryLocation = registerOutput<String>('originalPrimaryLocation');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>('replicationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservationReplicationStatus>(guardedValue, (value) => ReservationReplicationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>(
+      'replicationStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservationReplicationStatus.fromMap,
+        ),
+      ),
+    );
     reservationGroup = registerOutput<String?>('reservationGroup');
     scalingMode = registerOutput<String?>('scalingMode');
-    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationSchedulingPolicy.fromMap),
+    );
     secondaryLocation = registerOutput<String?>('secondaryLocation');
     slotCapacity = registerOutput<int>('slotCapacity');
   }
@@ -444,27 +539,64 @@ class Reservation extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    autoscale = registerOutput<ReservationAutoscale?>('autoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscale = registerOutput<ReservationAutoscale?>(
+      'autoscale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationAutoscale.fromMap),
+    );
     concurrency = registerOutput<int?>('concurrency');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String>('edition');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ignoreIdleSlots = registerOutput<bool?>('ignoreIdleSlots');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     maxSlots = registerOutput<int?>('maxSlots');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     originalPrimaryLocation = registerOutput<String>('originalPrimaryLocation');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>('replicationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservationReplicationStatus>(guardedValue, (value) => ReservationReplicationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    replicationStatuses = registerOutput<List<ReservationReplicationStatus>>(
+      'replicationStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservationReplicationStatus.fromMap,
+        ),
+      ),
+    );
     reservationGroup = registerOutput<String?>('reservationGroup');
     scalingMode = registerOutput<String?>('scalingMode');
-    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservationSchedulingPolicy.fromMap),
+    );
     secondaryLocation = registerOutput<String?>('secondaryLocation');
     slotCapacity = registerOutput<int>('slotCapacity');
   }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironmentCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_containerapp_get_environment_certificate_get_environment_certificate_args_doc}
-class GetEnvironmentCertificateArgs {
+class const GetEnvironmentCertificateArgs({
   /// The ID of the Container App Environment to configure this Certificate on. Changing this forces a new resource to be created.
-  final pulumi.Input<String> containerAppEnvironmentId;
+  required final pulumi.Input<String> containerAppEnvironmentId,
+
   /// The name of the Container Apps Certificate. Changing this forces a new resource to be created.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetEnvironmentCertificateArgs].
-  /// [containerAppEnvironmentId] The ID of the Container App Environment to configure this Certificate on. Changing this forces a new resource to be created.
-  /// [name] The name of the Container Apps Certificate. Changing this forces a new resource to be created.
-  const GetEnvironmentCertificateArgs({
-    required this.containerAppEnvironmentId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerAppEnvironmentId': containerAppEnvironmentId,
@@ -27,10 +20,13 @@ class GetEnvironmentCertificateArgs {
     };
   }
 
-  factory GetEnvironmentCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentCertificateArgs(
-      containerAppEnvironmentId: pulumi.Input.fromValue(map['containerAppEnvironmentId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerAppEnvironmentId: pulumi.decodeInput(
+        map['containerAppEnvironmentId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DevEnvironmentIdes {
+class const DevEnvironmentIdes({
   /// The name of the IDE. Valid values include Cloud9, IntelliJ, PyCharm, GoLand, and VSCode.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A link to the IDE runtime image. This parameter is not required if the name is VSCode. Values of the runtime can be for example public.ecr.aws/jetbrains/py,public.ecr.aws/jetbrains/go
-  final pulumi.Input<String?>? runtime;
-
-  /// Creates a new [DevEnvironmentIdes].
-  /// [name] The name of the IDE. Valid values include Cloud9, IntelliJ, PyCharm, GoLand, and VSCode.
-  /// [runtime] A link to the IDE runtime image. This parameter is not required if the name is VSCode. Values of the runtime can be for example public.ecr.aws/jetbrains/py,public.ecr.aws/jetbrains/go
-  const DevEnvironmentIdes({
-    this.name,
-    this.runtime,
-  });
-
+  final pulumi.Input<String?>? runtime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'runtime': ?runtime,
-    };
+    return <String, dynamic>{'name': ?name, 'runtime': ?runtime};
   }
 
-  factory DevEnvironmentIdes.fromMap(Map<String, dynamic> map) {
-    return DevEnvironmentIdes(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runtime: (() { final guardedValue = map['runtime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      runtime: pulumi.decodeOptionalInput(map['runtime'], pulumi.decodeString),
     );
   }
 }

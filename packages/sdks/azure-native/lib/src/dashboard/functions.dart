@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dashboard_args.dart';
 import 'get_dashboard_definition_args.dart';
 import 'get_dashboard_definition_result.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetDashboardResult> getDashboardOutput(
   GetDashboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getDashboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDashboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getDashboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDashboardResult.fromMap);
 }
 
 /// Get the properties of a specific dashboard definition.
@@ -65,11 +68,13 @@ pulumi.Output<GetDashboardDefinitionResult> getDashboardDefinitionOutput(
   GetDashboardDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getDashboardDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDashboardDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getDashboardDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDashboardDefinitionResult.fromMap);
 }
 
 /// The grafana resource type.
@@ -96,11 +101,13 @@ pulumi.Output<GetGrafanaResult> getGrafanaOutput(
   GetGrafanaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getGrafana',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGrafanaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getGrafana',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGrafanaResult.fromMap);
 }
 
 /// The integration fabric resource type.
@@ -127,11 +134,13 @@ pulumi.Output<GetIntegrationFabricResult> getIntegrationFabricOutput(
   GetIntegrationFabricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getIntegrationFabric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationFabricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getIntegrationFabric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationFabricResult.fromMap);
 }
 
 /// The managed private endpoint resource type.
@@ -158,11 +167,13 @@ pulumi.Output<GetManagedPrivateEndpointResult> getManagedPrivateEndpointOutput(
   GetManagedPrivateEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getManagedPrivateEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedPrivateEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getManagedPrivateEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedPrivateEndpointResult.fromMap);
 }
 
 /// The Private Endpoint Connection resource.
@@ -185,13 +196,16 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dashboard:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dashboard:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }

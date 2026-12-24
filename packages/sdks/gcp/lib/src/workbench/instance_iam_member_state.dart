@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iam_member_condition.dart';
 
 /// Input properties used for looking up and filtering InstanceIamMember resources.
-class InstanceIamMemberState {
-  final pulumi.Input<InstanceIamMemberCondition?>? condition;
-  final pulumi.Input<String?>? etag;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? member;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [InstanceIamMemberState].
-  /// [condition] Optional.
-  /// [etag] Optional.
-  /// [location] Optional.
-  /// [member] Optional.
-  /// [name] Optional.
-  /// [project] Optional.
-  /// [role] Optional.
-  const InstanceIamMemberState({
-    this.condition,
-    this.etag,
-    this.location,
-    this.member,
-    this.name,
-    this.project,
-    this.role,
-  });
-
+class const InstanceIamMemberState({
+  final pulumi.Input<InstanceIamMemberCondition?>? condition,
+  final pulumi.Input<String?>? etag,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? member,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<InstanceIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            InstanceIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'location': ?location,
       'member': ?member,
@@ -43,15 +30,21 @@ class InstanceIamMemberState {
     };
   }
 
-  factory InstanceIamMemberState.fromMap(Map<String, dynamic> map) {
-    return InstanceIamMemberState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        InstanceIamMemberCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

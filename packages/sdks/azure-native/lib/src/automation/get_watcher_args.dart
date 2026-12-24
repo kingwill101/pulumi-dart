@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWatcher.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_watcher_args_doc}
-class GetWatcherArgs {
+class const GetWatcherArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The watcher name.
-  final pulumi.Input<String> watcherName;
-
-  /// Creates a new [GetWatcherArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [watcherName] The watcher name.
-  const GetWatcherArgs({
-    required this.automationAccountName,
-    required this.resourceGroupName,
-    required this.watcherName,
-  });
-
+  required final pulumi.Input<String> watcherName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,17 @@ class GetWatcherArgs {
     };
   }
 
-  factory GetWatcherArgs.fromMap(Map<String, dynamic> map) {
-    return GetWatcherArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      watcherName: pulumi.Input.fromValue(map['watcherName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      watcherName: pulumi.decodeInput(map['watcherName'], pulumi.decodeString),
     );
   }
 }

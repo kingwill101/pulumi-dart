@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the user-supplied redundancy type of this external VPN gateway.
-enum ExternalVpnGatewayRedundancyTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum ExternalVpnGatewayRedundancyTypeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   fourIpsRedundancy("FOUR_IPS_REDUNDANCY"),
   singleIpInternallyRedundant("SINGLE_IP_INTERNALLY_REDUNDANT"),
   twoIpsRedundancy("TWO_IPS_REDUNDANCY");
 
-  const ExternalVpnGatewayRedundancyTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ExternalVpnGatewayRedundancyTypeComputeBeta fromValue(String value) {
-    for (final item in ExternalVpnGatewayRedundancyTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ExternalVpnGatewayRedundancyTypeComputeBeta value: $value');
-  }
+  static ExternalVpnGatewayRedundancyTypeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "FOUR_IPS_REDUNDANCY" => .fourIpsRedundancy,
+        "SINGLE_IP_INTERNALLY_REDUNDANT" => .singleIpInternallyRedundant,
+        "TWO_IPS_REDUNDANCY" => .twoIpsRedundancy,
+        _ => throw ArgumentError(
+          'Unknown ExternalVpnGatewayRedundancyTypeComputeBeta value: $value',
+        ),
+      };
 }

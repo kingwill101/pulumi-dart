@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRatePlan.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_rate_plan_args_doc}
-class GetRatePlanArgs {
-  final pulumi.Input<String> apiproductId;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> rateplanId;
-
-  /// Creates a new [GetRatePlanArgs].
-  /// [apiproductId] Required.
-  /// [organizationId] Required.
-  /// [rateplanId] Required.
-  const GetRatePlanArgs({
-    required this.apiproductId,
-    required this.organizationId,
-    required this.rateplanId,
-  });
-
+class const GetRatePlanArgs({
+  required final pulumi.Input<String> apiproductId,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> rateplanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiproductId': apiproductId,
@@ -29,11 +19,17 @@ class GetRatePlanArgs {
     };
   }
 
-  factory GetRatePlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetRatePlanArgs(
-      apiproductId: pulumi.Input.fromValue(map['apiproductId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      rateplanId: pulumi.Input.fromValue(map['rateplanId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiproductId: pulumi.decodeInput(
+        map['apiproductId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      rateplanId: pulumi.decodeInput(map['rateplanId'], pulumi.decodeString),
     );
   }
 }

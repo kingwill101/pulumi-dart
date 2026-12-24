@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Active message associated with project
-class StatusMessageResponse {
+class const StatusMessageResponse({
   /// Service-defined message code.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Time in UTC at which the message was created.
-  final pulumi.Input<String> createdDateTime;
+  required final pulumi.Input<String> createdDateTime,
+
   /// Severity level of message.
-  final pulumi.Input<String> level;
+  required final pulumi.Input<String> level,
+
   /// A human-readable representation of the message code.
-  final pulumi.Input<String> message;
-
-  /// Creates a new [StatusMessageResponse].
-  /// [code] Service-defined message code.
-  /// [createdDateTime] Time in UTC at which the message was created.
-  /// [level] Severity level of message.
-  /// [message] A human-readable representation of the message code.
-  const StatusMessageResponse({
-    required this.code,
-    required this.createdDateTime,
-    required this.level,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -34,12 +25,15 @@ class StatusMessageResponse {
     };
   }
 
-  factory StatusMessageResponse.fromMap(Map<String, dynamic> map) {
-    return StatusMessageResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      createdDateTime: pulumi.Input.fromValue(map['createdDateTime'] as String),
-      level: pulumi.Input.fromValue(map['level'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      createdDateTime: pulumi.decodeInput(
+        map['createdDateTime'],
+        pulumi.decodeString,
+      ),
+      level: pulumi.decodeInput(map['level'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSlotAuthSettingsV2MicrosoftV2 {
+class const WindowsWebAppSlotAuthSettingsV2MicrosoftV2({
   /// Specifies a list of Allowed Audiences that will be requested as part of Microsoft Sign-In authentication.
-  final pulumi.Input<List<String>?>? allowedAudiences;
+  final pulumi.Input<List<String>?>? allowedAudiences,
+
   /// The OAuth 2.0 client ID that was created for the app used for authentication.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
   ///
   /// &gt; **Note:** A setting with this name must exist in `appSettings` to function correctly.
-  final pulumi.Input<String> clientSecretSettingName;
+  required final pulumi.Input<String> clientSecretSettingName,
+
   /// The list of Login scopes that should be requested as part of Microsoft Account authentication.
-  final pulumi.Input<List<String>?>? loginScopes;
-
-  /// Creates a new [WindowsWebAppSlotAuthSettingsV2MicrosoftV2].
-  /// [allowedAudiences] Specifies a list of Allowed Audiences that will be requested as part of Microsoft Sign-In authentication.
-  /// [clientId] The OAuth 2.0 client ID that was created for the app used for authentication.
-  /// [clientSecretSettingName] The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-  /// [loginScopes] The list of Login scopes that should be requested as part of Microsoft Account authentication.
-  const WindowsWebAppSlotAuthSettingsV2MicrosoftV2({
-    this.allowedAudiences,
-    required this.clientId,
-    required this.clientSecretSettingName,
-    this.loginScopes,
-  });
-
+  final pulumi.Input<List<String>?>? loginScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAudiences': ?allowedAudiences,
@@ -35,12 +26,21 @@ class WindowsWebAppSlotAuthSettingsV2MicrosoftV2 {
     };
   }
 
-  factory WindowsWebAppSlotAuthSettingsV2MicrosoftV2.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSlotAuthSettingsV2MicrosoftV2(
-      allowedAudiences: (() { final guardedValue = map['allowedAudiences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecretSettingName: pulumi.Input.fromValue(map['clientSecretSettingName'] as String),
-      loginScopes: (() { final guardedValue = map['loginScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAudiences: pulumi.decodeOptionalInput(
+        map['allowedAudiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecretSettingName: pulumi.decodeInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      loginScopes: pulumi.decodeOptionalInput(
+        map['loginScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

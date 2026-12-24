@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_service_environment_args.dart';
 import 'integration_service_environment_properties_response.dart';
 import 'integration_service_environment_sku_response.dart';
@@ -390,18 +391,26 @@ import 'managed_service_identity_response.dart';
 class IntegrationServiceEnvironment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Managed service identity properties.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The resource location.
   late final pulumi.Output<String?> location;
+
   /// Gets the resource name.
   late final pulumi.Output<String> name;
+
   /// The integration service environment properties.
-  late final pulumi.Output<IntegrationServiceEnvironmentPropertiesResponse> properties;
+  late final pulumi.Output<IntegrationServiceEnvironmentPropertiesResponse>
+  properties;
+
   /// The sku.
   late final pulumi.Output<IntegrationServiceEnvironmentSkuResponse?> sku;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Gets the resource type.
   late final pulumi.Output<String> type;
 
@@ -414,18 +423,43 @@ class IntegrationServiceEnvironment extends pulumi.CustomResource {
     IntegrationServiceEnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:logic:IntegrationServiceEnvironment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:logic:IntegrationServiceEnvironment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<IntegrationServiceEnvironmentPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationServiceEnvironmentPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<IntegrationServiceEnvironmentSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationServiceEnvironmentSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties =
+        registerOutput<IntegrationServiceEnvironmentPropertiesResponse>(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationServiceEnvironmentPropertiesResponse.fromMap,
+          ),
+        );
+    sku = registerOutput<IntegrationServiceEnvironmentSkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationServiceEnvironmentSkuResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -439,12 +473,37 @@ class IntegrationServiceEnvironment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<IntegrationServiceEnvironmentPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationServiceEnvironmentPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<IntegrationServiceEnvironmentSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationServiceEnvironmentSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    properties =
+        registerOutput<IntegrationServiceEnvironmentPropertiesResponse>(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationServiceEnvironmentPropertiesResponse.fromMap,
+          ),
+        );
+    sku = registerOutput<IntegrationServiceEnvironmentSkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationServiceEnvironmentSkuResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

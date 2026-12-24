@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTimeSeries.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_time_series_args_doc}
-class GetTimeSeriesArgs {
-  final pulumi.Input<String> experimentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> runId;
-  final pulumi.Input<String> tensorboardId;
-  final pulumi.Input<String> timeSeriesId;
-
-  /// Creates a new [GetTimeSeriesArgs].
-  /// [experimentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [runId] Required.
-  /// [tensorboardId] Required.
-  /// [timeSeriesId] Required.
-  const GetTimeSeriesArgs({
-    required this.experimentId,
-    required this.location,
-    this.project,
-    required this.runId,
-    required this.tensorboardId,
-    required this.timeSeriesId,
-  });
-
+class const GetTimeSeriesArgs({
+  required final pulumi.Input<String> experimentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> runId,
+  required final pulumi.Input<String> tensorboardId,
+  required final pulumi.Input<String> timeSeriesId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'experimentId': experimentId,
@@ -41,14 +25,23 @@ class GetTimeSeriesArgs {
     };
   }
 
-  factory GetTimeSeriesArgs.fromMap(Map<String, dynamic> map) {
-    return GetTimeSeriesArgs(
-      experimentId: pulumi.Input.fromValue(map['experimentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runId: pulumi.Input.fromValue(map['runId'] as String),
-      tensorboardId: pulumi.Input.fromValue(map['tensorboardId'] as String),
-      timeSeriesId: pulumi.Input.fromValue(map['timeSeriesId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      experimentId: pulumi.decodeInput(
+        map['experimentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      runId: pulumi.decodeInput(map['runId'], pulumi.decodeString),
+      tensorboardId: pulumi.decodeInput(
+        map['tensorboardId'],
+        pulumi.decodeString,
+      ),
+      timeSeriesId: pulumi.decodeInput(
+        map['timeSeriesId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

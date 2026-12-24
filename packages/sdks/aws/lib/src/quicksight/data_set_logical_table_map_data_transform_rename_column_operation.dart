@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetLogicalTableMapDataTransformRenameColumnOperation {
+class const DataSetLogicalTableMapDataTransformRenameColumnOperation({
   /// Column to be renamed.
-  final pulumi.Input<String> columnName;
+  required final pulumi.Input<String> columnName,
+
   /// New name for the column.
-  final pulumi.Input<String> newColumnName;
-
-  /// Creates a new [DataSetLogicalTableMapDataTransformRenameColumnOperation].
-  /// [columnName] Column to be renamed.
-  /// [newColumnName] New name for the column.
-  const DataSetLogicalTableMapDataTransformRenameColumnOperation({
-    required this.columnName,
-    required this.newColumnName,
-  });
-
+  required final pulumi.Input<String> newColumnName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnName': columnName,
@@ -23,10 +16,13 @@ class DataSetLogicalTableMapDataTransformRenameColumnOperation {
     };
   }
 
-  factory DataSetLogicalTableMapDataTransformRenameColumnOperation.fromMap(Map<String, dynamic> map) {
-    return DataSetLogicalTableMapDataTransformRenameColumnOperation(
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      newColumnName: pulumi.Input.fromValue(map['newColumnName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      newColumnName: pulumi.decodeInput(
+        map['newColumnName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bulk_per_instance_config_args.dart';
 import 'bulk_per_instance_config_instance.dart';
 import 'bulk_per_instance_config_state.dart';
@@ -440,14 +441,18 @@ class BulkPerInstanceConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The instance group manager this instance config is part of.
   late final pulumi.Output<String> instanceGroupManager;
+
   /// The list of per-instance configs.
   /// Structure is documented below.
   late final pulumi.Output<List<BulkPerInstanceConfigInstance>?> instances;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Zone where the containing instance group manager is located
   late final pulumi.Output<String> zone;
 
@@ -460,14 +465,23 @@ class BulkPerInstanceConfig extends pulumi.CustomResource {
     BulkPerInstanceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/bulkPerInstanceConfig:BulkPerInstanceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/bulkPerInstanceConfig:BulkPerInstanceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
-    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BulkPerInstanceConfigInstance>(guardedValue, (value) => BulkPerInstanceConfigInstance.fromMap((value as Map).cast<String, dynamic>())); });
+    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BulkPerInstanceConfigInstance.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -491,14 +505,23 @@ class BulkPerInstanceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/bulkPerInstanceConfig:BulkPerInstanceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/bulkPerInstanceConfig:BulkPerInstanceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
-    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BulkPerInstanceConfigInstance>(guardedValue, (value) => BulkPerInstanceConfigInstance.fromMap((value as Map).cast<String, dynamic>())); });
+    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BulkPerInstanceConfigInstance.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -514,7 +537,16 @@ class BulkPerInstanceConfig extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
-    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BulkPerInstanceConfigInstance>(guardedValue, (value) => BulkPerInstanceConfigInstance.fromMap((value as Map).cast<String, dynamic>())); });
+    instances = registerOutput<List<BulkPerInstanceConfigInstance>?>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BulkPerInstanceConfigInstance.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }

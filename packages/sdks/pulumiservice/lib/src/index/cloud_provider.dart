@@ -1,22 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CloudProvider implements pulumi.PulumiEnum<String> {
+enum CloudProvider(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aws("aws"),
   azureNative("azure-native"),
   gcp("gcp"),
   kubernetes("kubernetes"),
   oci("oci");
 
-  const CloudProvider(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CloudProvider fromValue(String value) {
-    for (final item in CloudProvider.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CloudProvider value: $value');
-  }
+  static CloudProvider fromValue(String value) => switch (value) {
+    "aws" => .aws,
+    "azure-native" => .azureNative,
+    "gcp" => .gcp,
+    "kubernetes" => .kubernetes,
+    "oci" => .oci,
+    _ => throw ArgumentError('Unknown CloudProvider value: $value'),
+  };
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IpGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_ip_group_args_doc}
-class IpGroupArgs {
+class const IpGroupArgs({
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// IpAddresses/IpAddressPrefixes in the IpGroups resource.
-  final pulumi.Input<List<String>?>? ipAddresses;
+  final pulumi.Input<List<String>?>? ipAddresses,
+
   /// The name of the ipGroups.
-  final pulumi.Input<String?>? ipGroupsName;
+  final pulumi.Input<String?>? ipGroupsName,
+
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [IpGroupArgs].
-  /// [id] Resource ID.
-  /// [ipAddresses] IpAddresses/IpAddressPrefixes in the IpGroups resource.
-  /// [ipGroupsName] The name of the ipGroups.
-  /// [location] Resource location.
-  /// [resourceGroupName] The name of the resource group.
-  /// [tags] Resource tags.
-  const IpGroupArgs({
-    this.id,
-    this.ipAddresses,
-    this.ipGroupsName,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -47,14 +36,29 @@ class IpGroupArgs {
     };
   }
 
-  factory IpGroupArgs.fromMap(Map<String, dynamic> map) {
-    return IpGroupArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddresses: (() { final guardedValue = map['ipAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipGroupsName: (() { final guardedValue = map['ipGroupsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      ipAddresses: pulumi.decodeOptionalInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipGroupsName: pulumi.decodeOptionalInput(
+        map['ipGroupsName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

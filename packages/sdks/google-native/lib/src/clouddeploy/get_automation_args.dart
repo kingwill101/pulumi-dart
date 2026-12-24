@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutomation.
 /// {@endtemplate}
 /// {@macro pulumi_clouddeploy_v1_get_automation_args_doc}
-class GetAutomationArgs {
-  final pulumi.Input<String> automationId;
-  final pulumi.Input<String> deliveryPipelineId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAutomationArgs].
-  /// [automationId] Required.
-  /// [deliveryPipelineId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAutomationArgs({
-    required this.automationId,
-    required this.deliveryPipelineId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAutomationArgs({
+  required final pulumi.Input<String> automationId,
+  required final pulumi.Input<String> deliveryPipelineId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationId': automationId,
@@ -33,12 +21,18 @@ class GetAutomationArgs {
     };
   }
 
-  factory GetAutomationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutomationArgs(
-      automationId: pulumi.Input.fromValue(map['automationId'] as String),
-      deliveryPipelineId: pulumi.Input.fromValue(map['deliveryPipelineId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationId: pulumi.decodeInput(
+        map['automationId'],
+        pulumi.decodeString,
+      ),
+      deliveryPipelineId: pulumi.decodeInput(
+        map['deliveryPipelineId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

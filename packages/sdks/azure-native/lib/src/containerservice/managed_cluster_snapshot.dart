@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'creation_data_response.dart';
 import 'managed_cluster_properties_for_snapshot_response.dart';
 import 'managed_cluster_snapshot_args.dart';
@@ -207,20 +208,29 @@ import 'system_data_response.dart';
 class ManagedClusterSnapshot extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// CreationData to be used to specify the source resource ID to create this snapshot.
   late final pulumi.Output<CreationDataResponse?> creationData;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// What the properties will be showed when getting managed cluster snapshot. Those properties are read-only.
-  late final pulumi.Output<ManagedClusterPropertiesForSnapshotResponse> managedClusterPropertiesReadOnly;
+  late final pulumi.Output<ManagedClusterPropertiesForSnapshotResponse>
+  managedClusterPropertiesReadOnly;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of a snapshot. The default is NodePool.
   late final pulumi.Output<String?> snapshotType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -233,19 +243,40 @@ class ManagedClusterSnapshot extends pulumi.CustomResource {
     ManagedClusterSnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:containerservice:ManagedClusterSnapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:containerservice:ManagedClusterSnapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    creationData = registerOutput<CreationDataResponse?>('creationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreationDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    creationData = registerOutput<CreationDataResponse?>(
+      'creationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreationDataResponse.fromMap),
+    );
     location = registerOutput<String>('location');
-    managedClusterPropertiesReadOnly = registerOutput<ManagedClusterPropertiesForSnapshotResponse>('managedClusterPropertiesReadOnly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedClusterPropertiesForSnapshotResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedClusterPropertiesReadOnly =
+        registerOutput<ManagedClusterPropertiesForSnapshotResponse>(
+          'managedClusterPropertiesReadOnly',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedClusterPropertiesForSnapshotResponse.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     snapshotType = registerOutput<String?>('snapshotType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -259,13 +290,34 @@ class ManagedClusterSnapshot extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    creationData = registerOutput<CreationDataResponse?>('creationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreationDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    creationData = registerOutput<CreationDataResponse?>(
+      'creationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreationDataResponse.fromMap),
+    );
     location = registerOutput<String>('location');
-    managedClusterPropertiesReadOnly = registerOutput<ManagedClusterPropertiesForSnapshotResponse>('managedClusterPropertiesReadOnly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedClusterPropertiesForSnapshotResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    managedClusterPropertiesReadOnly =
+        registerOutput<ManagedClusterPropertiesForSnapshotResponse>(
+          'managedClusterPropertiesReadOnly',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedClusterPropertiesForSnapshotResponse.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     snapshotType = registerOutput<String?>('snapshotType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

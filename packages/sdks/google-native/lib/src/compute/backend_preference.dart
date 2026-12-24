@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This field indicates whether this backend should be fully utilized before sending traffic to backends with default preference. The possible values are: - PREFERRED: Backends with this preference level will be filled up to their capacity limits first, based on RTT. - DEFAULT: If preferred backends don't have enough capacity, backends in this layer would be used and traffic would be assigned based on the load balancing algorithm you use. This is the default
-enum BackendPreference implements pulumi.PulumiEnum<String> {
+enum BackendPreference(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("DEFAULT"),
   preferenceUnspecified("PREFERENCE_UNSPECIFIED"),
   preferred("PREFERRED");
 
-  const BackendPreference(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendPreference fromValue(String value) {
-    for (final item in BackendPreference.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendPreference value: $value');
-  }
+  static BackendPreference fromValue(String value) => switch (value) {
+    "DEFAULT" => .default_,
+    "PREFERENCE_UNSPECIFIED" => .preferenceUnspecified,
+    "PREFERRED" => .preferred,
+    _ => throw ArgumentError('Unknown BackendPreference value: $value'),
+  };
 }

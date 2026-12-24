@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_product_access_approval_config.dart';
 import 'data_product_access_group.dart';
 import 'data_product_args.dart';
@@ -628,16 +629,22 @@ import 'data_product_state.dart';
 class DataProduct extends pulumi.CustomResource {
   /// Configuration for access approval for the data product.
   /// Structure is documented below.
-  late final pulumi.Output<DataProductAccessApprovalConfig?> accessApprovalConfig;
+  late final pulumi.Output<DataProductAccessApprovalConfig?>
+  accessApprovalConfig;
+
   /// Custom user defined access groups at the data product level.
   /// Structure is documented below.
   late final pulumi.Output<List<DataProductAccessGroup>?> accessGroups;
+
   /// Number of associated data assets.
   late final pulumi.Output<int> assetCount;
+
   /// Creation timestamp.
   late final pulumi.Output<String> createTime;
+
   /// The ID of the data product.
   late final pulumi.Output<String> dataProductId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -645,38 +652,51 @@ class DataProduct extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the data product.
   late final pulumi.Output<String?> description;
+
   /// User-friendly display name.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Checksum for concurrency control.
   late final pulumi.Output<String> etag;
+
   /// Base64 encoded image representing the data product. Max Size: 3.0MiB
   /// Expected image dimensions are 512x512 pixels, however the API only
   /// performs validation on size of the encoded data.
   /// Note: For byte fields, the content of the fields are base64-encoded (which
   /// increases the size of the data by 33-36%) when using JSON on the wire.
   late final pulumi.Output<String?> icon;
+
   /// User-defined labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location for the data product.
   late final pulumi.Output<String> location;
+
   /// The relative resource name of the data product.
   late final pulumi.Output<String> name;
+
   /// Emails of the owners.
   late final pulumi.Output<List<String>> ownerEmails;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// System generated unique ID.
   late final pulumi.Output<String> uid;
+
   /// Last update timestamp.
   late final pulumi.Output<String> updateTime;
 
@@ -689,29 +709,68 @@ class DataProduct extends pulumi.CustomResource {
     DataProductArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/dataProduct:DataProduct',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>('accessApprovalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProductAccessApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    accessGroups = registerOutput<List<DataProductAccessGroup>?>('accessGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataProductAccessGroup>(guardedValue, (value) => DataProductAccessGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataplex/dataProduct:DataProduct',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>(
+      'accessApprovalConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataProductAccessApprovalConfig.fromMap,
+      ),
+    );
+    accessGroups = registerOutput<List<DataProductAccessGroup>?>(
+      'accessGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataProductAccessGroup.fromMap),
+      ),
+    );
     assetCount = registerOutput<int>('assetCount');
     createTime = registerOutput<String>('createTime');
     dataProductId = registerOutput<String>('dataProductId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     icon = registerOutput<String?>('icon');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    ownerEmails = registerOutput<List<String>>('ownerEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ownerEmails = registerOutput<List<String>>(
+      'ownerEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -735,28 +794,67 @@ class DataProduct extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/dataProduct:DataProduct',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>('accessApprovalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProductAccessApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    accessGroups = registerOutput<List<DataProductAccessGroup>?>('accessGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataProductAccessGroup>(guardedValue, (value) => DataProductAccessGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataplex/dataProduct:DataProduct',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>(
+      'accessApprovalConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataProductAccessApprovalConfig.fromMap,
+      ),
+    );
+    accessGroups = registerOutput<List<DataProductAccessGroup>?>(
+      'accessGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataProductAccessGroup.fromMap),
+      ),
+    );
     assetCount = registerOutput<int>('assetCount');
     createTime = registerOutput<String>('createTime');
     dataProductId = registerOutput<String>('dataProductId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     icon = registerOutput<String?>('icon');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    ownerEmails = registerOutput<List<String>>('ownerEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ownerEmails = registerOutput<List<String>>(
+      'ownerEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -768,26 +866,65 @@ class DataProduct extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>('accessApprovalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProductAccessApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    accessGroups = registerOutput<List<DataProductAccessGroup>?>('accessGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataProductAccessGroup>(guardedValue, (value) => DataProductAccessGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    accessApprovalConfig = registerOutput<DataProductAccessApprovalConfig?>(
+      'accessApprovalConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataProductAccessApprovalConfig.fromMap,
+      ),
+    );
+    accessGroups = registerOutput<List<DataProductAccessGroup>?>(
+      'accessGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataProductAccessGroup.fromMap),
+      ),
+    );
     assetCount = registerOutput<int>('assetCount');
     createTime = registerOutput<String>('createTime');
     dataProductId = registerOutput<String>('dataProductId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     icon = registerOutput<String?>('icon');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    ownerEmails = registerOutput<List<String>>('ownerEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    ownerEmails = registerOutput<List<String>>(
+      'ownerEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

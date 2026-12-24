@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnectorsSecret properties.
-class AkriConnectorsSecret {
+class const AkriConnectorsSecret({
   /// The application-defined alias for the secret.
-  final pulumi.Input<String> secretAlias;
+  required final pulumi.Input<String> secretAlias,
+
   /// The key in the secret to be mounted.
-  final pulumi.Input<String> secretKey;
+  required final pulumi.Input<String> secretKey,
+
   /// The name of the secret to be mounted.
-  final pulumi.Input<String> secretRef;
-
-  /// Creates a new [AkriConnectorsSecret].
-  /// [secretAlias] The application-defined alias for the secret.
-  /// [secretKey] The key in the secret to be mounted.
-  /// [secretRef] The name of the secret to be mounted.
-  const AkriConnectorsSecret({
-    required this.secretAlias,
-    required this.secretKey,
-    required this.secretRef,
-  });
-
+  required final pulumi.Input<String> secretRef,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretAlias': secretAlias,
@@ -29,11 +21,11 @@ class AkriConnectorsSecret {
     };
   }
 
-  factory AkriConnectorsSecret.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorsSecret(
-      secretAlias: pulumi.Input.fromValue(map['secretAlias'] as String),
-      secretKey: pulumi.Input.fromValue(map['secretKey'] as String),
-      secretRef: pulumi.Input.fromValue(map['secretRef'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretAlias: pulumi.decodeInput(map['secretAlias'], pulumi.decodeString),
+      secretKey: pulumi.decodeInput(map['secretKey'], pulumi.decodeString),
+      secretRef: pulumi.decodeInput(map['secretRef'], pulumi.decodeString),
     );
   }
 }

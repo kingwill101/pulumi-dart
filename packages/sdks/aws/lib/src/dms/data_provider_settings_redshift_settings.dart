@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataProviderSettingsRedshiftSettings {
+class const DataProviderSettingsRedshiftSettings({
   /// Database name on the Amazon Redshift data provider.
-  final pulumi.Input<String?>? databaseName;
+  final pulumi.Input<String?>? databaseName,
+
   /// Port of the Amazon Redshift server. Valid values are between `1` and `65535`.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// ARN of the IAM role used to access the S3 bucket containing the user-defined schema.
-  final pulumi.Input<String?>? s3AccessRoleArn;
+  final pulumi.Input<String?>? s3AccessRoleArn,
+
   /// S3 path containing the user-defined schema.
-  final pulumi.Input<String?>? s3Path;
+  final pulumi.Input<String?>? s3Path,
+
   /// Hostname of the Amazon Redshift server.
-  final pulumi.Input<String?>? serverName;
-
-  /// Creates a new [DataProviderSettingsRedshiftSettings].
-  /// [databaseName] Database name on the Amazon Redshift data provider.
-  /// [port] Port of the Amazon Redshift server. Valid values are between `1` and `65535`.
-  /// [s3AccessRoleArn] ARN of the IAM role used to access the S3 bucket containing the user-defined schema.
-  /// [s3Path] S3 path containing the user-defined schema.
-  /// [serverName] Hostname of the Amazon Redshift server.
-  const DataProviderSettingsRedshiftSettings({
-    this.databaseName,
-    this.port,
-    this.s3AccessRoleArn,
-    this.s3Path,
-    this.serverName,
-  });
-
+  final pulumi.Input<String?>? serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': ?databaseName,
@@ -38,13 +28,22 @@ class DataProviderSettingsRedshiftSettings {
     };
   }
 
-  factory DataProviderSettingsRedshiftSettings.fromMap(Map<String, dynamic> map) {
-    return DataProviderSettingsRedshiftSettings(
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      s3AccessRoleArn: (() { final guardedValue = map['s3AccessRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3Path: (() { final guardedValue = map['s3Path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      s3AccessRoleArn: pulumi.decodeOptionalInput(
+        map['s3AccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      s3Path: pulumi.decodeOptionalInput(map['s3Path'], pulumi.decodeString),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

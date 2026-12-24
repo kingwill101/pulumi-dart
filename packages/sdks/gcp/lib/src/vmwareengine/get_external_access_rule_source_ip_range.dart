@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetExternalAccessRuleSourceIpRange {
+class const GetExternalAccessRuleSourceIpRange({
   /// A single IP address.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// An IP address range in the CIDR format.
-  final pulumi.Input<String> ipAddressRange;
-
-  /// Creates a new [GetExternalAccessRuleSourceIpRange].
-  /// [ipAddress] A single IP address.
-  /// [ipAddressRange] An IP address range in the CIDR format.
-  const GetExternalAccessRuleSourceIpRange({
-    required this.ipAddress,
-    required this.ipAddressRange,
-  });
-
+  required final pulumi.Input<String> ipAddressRange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddress': ipAddress,
@@ -23,10 +16,13 @@ class GetExternalAccessRuleSourceIpRange {
     };
   }
 
-  factory GetExternalAccessRuleSourceIpRange.fromMap(Map<String, dynamic> map) {
-    return GetExternalAccessRuleSourceIpRange(
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      ipAddressRange: pulumi.Input.fromValue(map['ipAddressRange'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      ipAddressRange: pulumi.decodeInput(
+        map['ipAddressRange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

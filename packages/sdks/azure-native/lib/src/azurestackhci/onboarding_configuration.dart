@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Onboarding configuration.
-class OnboardingConfiguration {
+class const OnboardingConfiguration({
   /// Azure Arc virtual machine ID.
-  final pulumi.Input<String?>? arcVirtualMachineId;
+  final pulumi.Input<String?>? arcVirtualMachineId,
+
   /// Location of the resource.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Resource ID.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Tenant ID of the resource.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// Type of the onboarding resource to support polymorphic resource.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [OnboardingConfiguration].
-  /// [arcVirtualMachineId] Azure Arc virtual machine ID.
-  /// [location] Location of the resource.
-  /// [resourceId] Resource ID.
-  /// [tenantId] Tenant ID of the resource.
-  /// [type] Type of the onboarding resource to support polymorphic resource.
-  const OnboardingConfiguration({
-    this.arcVirtualMachineId,
-    this.location,
-    this.resourceId,
-    this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arcVirtualMachineId': ?arcVirtualMachineId,
@@ -39,13 +29,25 @@ class OnboardingConfiguration {
     };
   }
 
-  factory OnboardingConfiguration.fromMap(Map<String, dynamic> map) {
-    return OnboardingConfiguration(
-      arcVirtualMachineId: (() { final guardedValue = map['arcVirtualMachineId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arcVirtualMachineId: pulumi.decodeOptionalInput(
+        map['arcVirtualMachineId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

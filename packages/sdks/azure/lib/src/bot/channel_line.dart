@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_line_args.dart';
 import 'channel_line_line_channel.dart';
 import 'channel_line_state.dart';
@@ -292,10 +293,13 @@ import 'channel_line_state.dart';
 class ChannelLine extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// One or more `lineChannel` blocks as defined below.
   late final pulumi.Output<List<ChannelLineLineChannel>> lineChannels;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource group where the Line Channel should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -308,13 +312,20 @@ class ChannelLine extends pulumi.CustomResource {
     ChannelLineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelLine:ChannelLine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:bot/channelLine:ChannelLine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     botName = registerOutput<String>('botName');
-    lineChannels = registerOutput<List<ChannelLineLineChannel>>('lineChannels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelLineLineChannel>(guardedValue, (value) => ChannelLineLineChannel.fromMap((value as Map).cast<String, dynamic>())); });
+    lineChannels = registerOutput<List<ChannelLineLineChannel>>(
+      'lineChannels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelLineLineChannel.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -338,13 +349,20 @@ class ChannelLine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelLine:ChannelLine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelLine:ChannelLine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
-    lineChannels = registerOutput<List<ChannelLineLineChannel>>('lineChannels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelLineLineChannel>(guardedValue, (value) => ChannelLineLineChannel.fromMap((value as Map).cast<String, dynamic>())); });
+    lineChannels = registerOutput<List<ChannelLineLineChannel>>(
+      'lineChannels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelLineLineChannel.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -359,7 +377,14 @@ class ChannelLine extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     botName = registerOutput<String>('botName');
-    lineChannels = registerOutput<List<ChannelLineLineChannel>>('lineChannels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelLineLineChannel>(guardedValue, (value) => ChannelLineLineChannel.fromMap((value as Map).cast<String, dynamic>())); });
+    lineChannels = registerOutput<List<ChannelLineLineChannel>>(
+      'lineChannels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelLineLineChannel.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }

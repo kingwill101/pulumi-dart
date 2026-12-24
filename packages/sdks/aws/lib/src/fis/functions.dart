@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_experiment_templates_args.dart';
 import 'get_experiment_templates_result.dart';
 
@@ -354,9 +355,11 @@ pulumi.Output<GetExperimentTemplatesResult> getExperimentTemplatesOutput(
   GetExperimentTemplatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fis/getExperimentTemplates:getExperimentTemplates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentTemplatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fis/getExperimentTemplates:getExperimentTemplates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentTemplatesResult.fromMap);
 }

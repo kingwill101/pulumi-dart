@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource for selecting resource type.
-class GoogleCloudSecuritycenterV1ResourceSelector {
+class const GoogleCloudSecuritycenterV1ResourceSelector({
   /// The resource types to run the detector on.
-  final pulumi.Input<List<String>?>? resourceTypes;
-
-  /// Creates a new [GoogleCloudSecuritycenterV1ResourceSelector].
-  /// [resourceTypes] The resource types to run the detector on.
-  const GoogleCloudSecuritycenterV1ResourceSelector({
-    this.resourceTypes,
-  });
-
+  final pulumi.Input<List<String>?>? resourceTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceTypes': ?resourceTypes,
-    };
+    return <String, dynamic>{'resourceTypes': ?resourceTypes};
   }
 
-  factory GoogleCloudSecuritycenterV1ResourceSelector.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudSecuritycenterV1ResourceSelector(
-      resourceTypes: (() { final guardedValue = map['resourceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceTypes: pulumi.decodeOptionalInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

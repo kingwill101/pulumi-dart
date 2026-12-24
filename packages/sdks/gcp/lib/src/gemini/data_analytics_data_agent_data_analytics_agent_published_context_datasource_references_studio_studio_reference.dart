@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference {
+class const DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference({
   /// Required. The ID of the datasource.
-  final pulumi.Input<String> datasourceId;
-
-  /// Creates a new [DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference].
-  /// [datasourceId] Required. The ID of the datasource.
-  const DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference({
-    required this.datasourceId,
-  });
-
+  required final pulumi.Input<String> datasourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasourceId': datasourceId,
-    };
+    return <String, dynamic>{'datasourceId': datasourceId};
   }
 
-  factory DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference.fromMap(Map<String, dynamic> map) {
-    return DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextDatasourceReferencesStudioStudioReference(
-      datasourceId: pulumi.Input.fromValue(map['datasourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasourceId: pulumi.decodeInput(
+        map['datasourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

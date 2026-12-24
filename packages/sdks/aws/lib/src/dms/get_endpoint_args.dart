@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_dms_get_endpoint_get_endpoint_args_doc}
-class GetEndpointArgs {
+class const GetEndpointArgs({
   /// Database endpoint identifier. Identifiers must contain from 1 to 255 alphanumeric characters or hyphens, begin with a letter, contain only ASCII letters, digits, and hyphens, not end with a hyphen, and not contain two consecutive hyphens.
-  final pulumi.Input<String> endpointId;
+  required final pulumi.Input<String> endpointId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetEndpointArgs].
-  /// [endpointId] Database endpoint identifier. Identifiers must contain from 1 to 255 alphanumeric characters or hyphens, begin with a letter, contain only ASCII letters, digits, and hyphens, not end with a hyphen, and not contain two consecutive hyphens.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Optional.
-  const GetEndpointArgs({
-    required this.endpointId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<String?>? region,
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointId': endpointId,
@@ -31,11 +22,14 @@ class GetEndpointArgs {
     };
   }
 
-  factory GetEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointArgs(
-      endpointId: pulumi.Input.fromValue(map['endpointId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointId: pulumi.decodeInput(map['endpointId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

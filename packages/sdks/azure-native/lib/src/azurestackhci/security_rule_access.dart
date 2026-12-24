@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The network traffic is allowed or denied.
-enum SecurityRuleAccess implements pulumi.PulumiEnum<String> {
+enum SecurityRuleAccess(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   allow("Allow"),
   deny("Deny");
 
-  const SecurityRuleAccess(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SecurityRuleAccess fromValue(String value) {
-    for (final item in SecurityRuleAccess.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SecurityRuleAccess value: $value');
-  }
+  static SecurityRuleAccess fromValue(String value) => switch (value) {
+    "Allow" => .allow,
+    "Deny" => .deny,
+    _ => throw ArgumentError('Unknown SecurityRuleAccess value: $value'),
+  };
 }

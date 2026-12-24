@@ -1,39 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitoring_threshold.dart';
 
-class NumericalDataDriftMetricThreshold {
+class const NumericalDataDriftMetricThreshold({
   /// Expected value is 'Numerical'.
-  final pulumi.Input<String> dataType;
+  required final pulumi.Input<String> dataType,
+
   /// [Required] The numerical data drift metric to calculate.
-  final pulumi.Input<dynamic> metric;
+  required final pulumi.Input<dynamic> metric,
+
   /// The threshold value. If null, a default value will be set depending on the selected metric.
-  final pulumi.Input<MonitoringThreshold?>? threshold;
-
-  /// Creates a new [NumericalDataDriftMetricThreshold].
-  /// [dataType] Expected value is 'Numerical'.
-  /// [metric] [Required] The numerical data drift metric to calculate.
-  /// [threshold] The threshold value. If null, a default value will be set depending on the selected metric.
-  const NumericalDataDriftMetricThreshold({
-    required this.dataType,
-    required this.metric,
-    this.threshold,
-  });
-
+  final pulumi.Input<MonitoringThreshold?>? threshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataType': dataType,
       'metric': metric,
-      'threshold': ?pulumi.Input.mapOptionalInputValue<MonitoringThreshold, Map<String, dynamic>>(threshold, (value) => value.toMap()),
+      'threshold':
+          ?pulumi.Input.mapOptionalInputValue<
+            MonitoringThreshold,
+            Map<String, dynamic>
+          >(threshold, (value) => value.toMap()),
     };
   }
 
-  factory NumericalDataDriftMetricThreshold.fromMap(Map<String, dynamic> map) {
-    return NumericalDataDriftMetricThreshold(
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      metric: pulumi.Input.fromValue(map['metric']),
-      threshold: (() { final guardedValue = map['threshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MonitoringThreshold.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      metric: pulumi.decodeInput(map['metric'], (value) => value),
+      threshold: pulumi.decodeOptionalObjectInput(
+        map['threshold'],
+        MonitoringThreshold.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_profile_args.dart';
 import 'instance_profile_state.dart';
 
@@ -126,20 +127,28 @@ import 'instance_profile_state.dart';
 class InstanceProfile extends pulumi.CustomResource {
   /// ARN of this instance profile.
   late final pulumi.Output<String> arn;
+
   /// The description of the instance profile.
   late final pulumi.Output<String?> description;
+
   /// An array of strings that specifies the list of app packages that should not be cleaned up from the device after a test run.
   late final pulumi.Output<List<String>?> excludeAppPackagesFromCleanups;
+
   /// The name for the instance profile.
   late final pulumi.Output<String> name;
+
   /// When set to `true`, Device Farm removes app packages after a test run. The default value is `false` for private devices.
   late final pulumi.Output<bool?> packageCleanup;
+
   /// When set to `true`, Device Farm reboots the instance after a test run. The default value is `true`.
   late final pulumi.Output<bool?> rebootAfterUse;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -152,20 +161,38 @@ class InstanceProfile extends pulumi.CustomResource {
     InstanceProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devicefarm/instanceProfile:InstanceProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:devicefarm/instanceProfile:InstanceProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludeAppPackagesFromCleanups = registerOutput<List<String>?>('excludeAppPackagesFromCleanups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludeAppPackagesFromCleanups = registerOutput<List<String>?>(
+      'excludeAppPackagesFromCleanups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     packageCleanup = registerOutput<bool?>('packageCleanup');
     rebootAfterUse = registerOutput<bool?>('rebootAfterUse');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [InstanceProfile] resource's state with the given [name] and [id].
@@ -187,20 +214,38 @@ class InstanceProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devicefarm/instanceProfile:InstanceProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:devicefarm/instanceProfile:InstanceProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludeAppPackagesFromCleanups = registerOutput<List<String>?>('excludeAppPackagesFromCleanups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludeAppPackagesFromCleanups = registerOutput<List<String>?>(
+      'excludeAppPackagesFromCleanups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     packageCleanup = registerOutput<bool?>('packageCleanup');
     rebootAfterUse = registerOutput<bool?>('rebootAfterUse');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InstanceProfile] resource.
@@ -214,12 +259,30 @@ class InstanceProfile extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludeAppPackagesFromCleanups = registerOutput<List<String>?>('excludeAppPackagesFromCleanups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    excludeAppPackagesFromCleanups = registerOutput<List<String>?>(
+      'excludeAppPackagesFromCleanups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     packageCleanup = registerOutput<bool?>('packageCleanup');
     rebootAfterUse = registerOutput<bool?>('rebootAfterUse');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

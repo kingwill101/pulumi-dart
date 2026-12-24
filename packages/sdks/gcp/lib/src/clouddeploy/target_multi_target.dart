@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TargetMultiTarget {
+class const TargetMultiTarget({
   /// Required. The targetIds of this multiTarget.
-  final pulumi.Input<List<String>> targetIds;
-
-  /// Creates a new [TargetMultiTarget].
-  /// [targetIds] Required. The targetIds of this multiTarget.
-  const TargetMultiTarget({
-    required this.targetIds,
-  });
-
+  required final pulumi.Input<List<String>> targetIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetIds': targetIds,
-    };
+    return <String, dynamic>{'targetIds': targetIds};
   }
 
-  factory TargetMultiTarget.fromMap(Map<String, dynamic> map) {
-    return TargetMultiTarget(
-      targetIds: pulumi.Input.fromValue((map['targetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetIds: pulumi.decodeInput(
+        map['targetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecFunctionGitlab {
+class const AppSpecFunctionGitlab({
   /// The name of the branch to use.
-  final pulumi.Input<String?>? branch;
+  final pulumi.Input<String?>? branch,
+
   /// Whether to automatically deploy new commits made to the repo.
-  final pulumi.Input<bool?>? deployOnPush;
+  final pulumi.Input<bool?>? deployOnPush,
+
   /// The name of the repo in the format `owner/repo`.
-  final pulumi.Input<String?>? repo;
-
-  /// Creates a new [AppSpecFunctionGitlab].
-  /// [branch] The name of the branch to use.
-  /// [deployOnPush] Whether to automatically deploy new commits made to the repo.
-  /// [repo] The name of the repo in the format `owner/repo`.
-  const AppSpecFunctionGitlab({
-    this.branch,
-    this.deployOnPush,
-    this.repo,
-  });
-
+  final pulumi.Input<String?>? repo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branch': ?branch,
@@ -28,11 +20,14 @@ class AppSpecFunctionGitlab {
     };
   }
 
-  factory AppSpecFunctionGitlab.fromMap(Map<String, dynamic> map) {
-    return AppSpecFunctionGitlab(
-      branch: (() { final guardedValue = map['branch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deployOnPush: (() { final guardedValue = map['deployOnPush']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      repo: (() { final guardedValue = map['repo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeOptionalInput(map['branch'], pulumi.decodeString),
+      deployOnPush: pulumi.decodeOptionalInput(
+        map['deployOnPush'],
+        pulumi.decodeBool,
+      ),
+      repo: pulumi.decodeOptionalInput(map['repo'], pulumi.decodeString),
     );
   }
 }

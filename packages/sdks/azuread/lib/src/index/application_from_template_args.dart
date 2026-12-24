@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationFromTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_from_template_application_from_template_args_doc}
-class ApplicationFromTemplateArgs {
+class const ApplicationFromTemplateArgs({
   /// The display name for the application.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Unique ID for a templated application in the Azure AD App Gallery, from which to create the application. Changing this forces a new resource to be created.
-  final pulumi.Input<String> templateId;
-
-  /// Creates a new [ApplicationFromTemplateArgs].
-  /// [displayName] The display name for the application.
-  /// [templateId] Unique ID for a templated application in the Azure AD App Gallery, from which to create the application. Changing this forces a new resource to be created.
-  const ApplicationFromTemplateArgs({
-    required this.displayName,
-    required this.templateId,
-  });
-
+  required final pulumi.Input<String> templateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -27,10 +20,10 @@ class ApplicationFromTemplateArgs {
     };
   }
 
-  factory ApplicationFromTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationFromTemplateArgs(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      templateId: pulumi.Input.fromValue(map['templateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      templateId: pulumi.decodeInput(map['templateId'], pulumi.decodeString),
     );
   }
 }

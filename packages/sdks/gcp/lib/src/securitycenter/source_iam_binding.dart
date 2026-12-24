@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_iam_binding_args.dart';
 import 'source_iam_binding_condition.dart';
 import 'source_iam_binding_state.dart';
@@ -158,6 +159,7 @@ class SourceIamBinding extends pulumi.CustomResource {
   late final pulumi.Output<SourceIamBindingCondition?> condition;
   late final pulumi.Output<String> etag;
   late final pulumi.Output<List<String>> members;
+
   /// The organization whose Cloud Security Command Center the Source
   /// lives in.
   late final pulumi.Output<String> organization;
@@ -173,14 +175,24 @@ class SourceIamBinding extends pulumi.CustomResource {
     SourceIamBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/sourceIamBinding:SourceIamBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<SourceIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SourceIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securitycenter/sourceIamBinding:SourceIamBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<SourceIamBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SourceIamBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organization = registerOutput<String>('organization');
     role = registerOutput<String>('role');
     source = registerOutput<String>('source');
@@ -205,14 +217,24 @@ class SourceIamBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/sourceIamBinding:SourceIamBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<SourceIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SourceIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securitycenter/sourceIamBinding:SourceIamBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<SourceIamBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SourceIamBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organization = registerOutput<String>('organization');
     role = registerOutput<String>('role');
     source = registerOutput<String>('source');
@@ -227,9 +249,19 @@ class SourceIamBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<SourceIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SourceIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<SourceIamBindingCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SourceIamBindingCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organization = registerOutput<String>('organization');
     role = registerOutput<String>('role');
     source = registerOutput<String>('source');

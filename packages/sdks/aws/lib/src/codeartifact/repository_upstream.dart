@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryUpstream {
+class const RepositoryUpstream({
   /// The name of an upstream repository.
-  final pulumi.Input<String> repositoryName;
-
-  /// Creates a new [RepositoryUpstream].
-  /// [repositoryName] The name of an upstream repository.
-  const RepositoryUpstream({
-    required this.repositoryName,
-  });
-
+  required final pulumi.Input<String> repositoryName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'repositoryName': repositoryName,
-    };
+    return <String, dynamic>{'repositoryName': repositoryName};
   }
 
-  factory RepositoryUpstream.fromMap(Map<String, dynamic> map) {
-    return RepositoryUpstream(
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

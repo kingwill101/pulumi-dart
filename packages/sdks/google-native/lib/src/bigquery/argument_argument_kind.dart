@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Defaults to FIXED_TYPE.
-enum ArgumentArgumentKind implements pulumi.PulumiEnum<String> {
+enum ArgumentArgumentKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   argumentKindUnspecified("ARGUMENT_KIND_UNSPECIFIED"),
   fixedType("FIXED_TYPE"),
   anyType("ANY_TYPE");
 
-  const ArgumentArgumentKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ArgumentArgumentKind fromValue(String value) {
-    for (final item in ArgumentArgumentKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ArgumentArgumentKind value: $value');
-  }
+  static ArgumentArgumentKind fromValue(String value) => switch (value) {
+    "ARGUMENT_KIND_UNSPECIFIED" => .argumentKindUnspecified,
+    "FIXED_TYPE" => .fixedType,
+    "ANY_TYPE" => .anyType,
+    _ => throw ArgumentError('Unknown ArgumentArgumentKind value: $value'),
+  };
 }

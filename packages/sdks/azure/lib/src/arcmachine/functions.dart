@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_args.dart';
 import 'get_result.dart';
 
@@ -136,10 +137,7 @@ import 'get_result.dart';
 /// * `Microsoft.HybridCompute` - 2022-11-10
 /// [args] Arguments passed to this invoke. {@macro pulumi_arcmachine_get_get_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResult> get(
-  GetArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetResult> get(GetArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure:arcmachine/get:get',
@@ -153,9 +151,11 @@ pulumi.Output<GetResult> getOutput(
   GetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:arcmachine/get:get',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:arcmachine/get:get',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResult.fromMap);
 }

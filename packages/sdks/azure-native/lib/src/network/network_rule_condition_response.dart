@@ -3,49 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule condition of type network.
-class NetworkRuleConditionResponse {
+class const NetworkRuleConditionResponse({
   /// Description of the rule condition.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// List of destination IP addresses or Service Tags.
-  final pulumi.Input<List<String>?>? destinationAddresses;
+  final pulumi.Input<List<String>?>? destinationAddresses,
+
   /// List of destination IpGroups for this rule.
-  final pulumi.Input<List<String>?>? destinationIpGroups;
+  final pulumi.Input<List<String>?>? destinationIpGroups,
+
   /// List of destination ports.
-  final pulumi.Input<List<String>?>? destinationPorts;
+  final pulumi.Input<List<String>?>? destinationPorts,
+
   /// Array of FirewallPolicyRuleConditionNetworkProtocols.
-  final pulumi.Input<List<String>?>? ipProtocols;
+  final pulumi.Input<List<String>?>? ipProtocols,
+
   /// Name of the rule condition.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Rule Condition Type.
   /// Expected value is 'NetworkRuleCondition'.
-  final pulumi.Input<String> ruleConditionType;
+  required final pulumi.Input<String> ruleConditionType,
+
   /// List of source IP addresses for this rule.
-  final pulumi.Input<List<String>?>? sourceAddresses;
+  final pulumi.Input<List<String>?>? sourceAddresses,
+
   /// List of source IpGroups for this rule.
-  final pulumi.Input<List<String>?>? sourceIpGroups;
-
-  /// Creates a new [NetworkRuleConditionResponse].
-  /// [description] Description of the rule condition.
-  /// [destinationAddresses] List of destination IP addresses or Service Tags.
-  /// [destinationIpGroups] List of destination IpGroups for this rule.
-  /// [destinationPorts] List of destination ports.
-  /// [ipProtocols] Array of FirewallPolicyRuleConditionNetworkProtocols.
-  /// [name] Name of the rule condition.
-  /// [ruleConditionType] Rule Condition Type.
-  /// [sourceAddresses] List of source IP addresses for this rule.
-  /// [sourceIpGroups] List of source IpGroups for this rule.
-  const NetworkRuleConditionResponse({
-    this.description,
-    this.destinationAddresses,
-    this.destinationIpGroups,
-    this.destinationPorts,
-    this.ipProtocols,
-    this.name,
-    required this.ruleConditionType,
-    this.sourceAddresses,
-    this.sourceIpGroups,
-  });
-
+  final pulumi.Input<List<String>?>? sourceIpGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -60,17 +46,41 @@ class NetworkRuleConditionResponse {
     };
   }
 
-  factory NetworkRuleConditionResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkRuleConditionResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAddresses: (() { final guardedValue = map['destinationAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationIpGroups: (() { final guardedValue = map['destinationIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationPorts: (() { final guardedValue = map['destinationPorts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipProtocols: (() { final guardedValue = map['ipProtocols']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleConditionType: pulumi.Input.fromValue(map['ruleConditionType'] as String),
-      sourceAddresses: (() { final guardedValue = map['sourceAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceIpGroups: (() { final guardedValue = map['sourceIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationAddresses: pulumi.decodeOptionalInput(
+        map['destinationAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationIpGroups: pulumi.decodeOptionalInput(
+        map['destinationIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationPorts: pulumi.decodeOptionalInput(
+        map['destinationPorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipProtocols: pulumi.decodeOptionalInput(
+        map['ipProtocols'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ruleConditionType: pulumi.decodeInput(
+        map['ruleConditionType'],
+        pulumi.decodeString,
+      ),
+      sourceAddresses: pulumi.decodeOptionalInput(
+        map['sourceAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceIpGroups: pulumi.decodeOptionalInput(
+        map['sourceIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

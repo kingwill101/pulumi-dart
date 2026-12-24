@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Agent Errors if any during agent or system component upgrade.
-class AgentErrorResponse {
+class const AgentErrorResponse({
   /// Agent component where error message occured.
-  final pulumi.Input<String> component;
+  required final pulumi.Input<String> component,
+
   /// Agent error message.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Severity of the error message.
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// The timestamp of error occured (UTC).
-  final pulumi.Input<String> time;
-
-  /// Creates a new [AgentErrorResponse].
-  /// [component] Agent component where error message occured.
-  /// [message] Agent error message.
-  /// [severity] Severity of the error message.
-  /// [time] The timestamp of error occured (UTC).
-  const AgentErrorResponse({
-    required this.component,
-    required this.message,
-    required this.severity,
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'component': component,
@@ -34,12 +25,12 @@ class AgentErrorResponse {
     };
   }
 
-  factory AgentErrorResponse.fromMap(Map<String, dynamic> map) {
-    return AgentErrorResponse(
-      component: pulumi.Input.fromValue(map['component'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      time: pulumi.Input.fromValue(map['time'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      component: pulumi.decodeInput(map['component'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      time: pulumi.decodeInput(map['time'], pulumi.decodeString),
     );
   }
 }

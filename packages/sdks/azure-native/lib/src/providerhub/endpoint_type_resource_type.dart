@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The endpoint type.
-enum EndpointTypeResourceType implements pulumi.PulumiEnum<String> {
+enum EndpointTypeResourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   canary("Canary"),
   production("Production"),
   testInProduction("TestInProduction");
 
-  const EndpointTypeResourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointTypeResourceType fromValue(String value) {
-    for (final item in EndpointTypeResourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointTypeResourceType value: $value');
-  }
+  static EndpointTypeResourceType fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "Canary" => .canary,
+    "Production" => .production,
+    "TestInProduction" => .testInProduction,
+    _ => throw ArgumentError('Unknown EndpointTypeResourceType value: $value'),
+  };
 }

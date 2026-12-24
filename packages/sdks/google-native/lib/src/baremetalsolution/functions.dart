@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_nfs_share_args.dart';
 import 'get_nfs_share_result.dart';
 import 'get_provisioning_config_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetNfsShareResult> getNfsShareOutput(
   GetNfsShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:baremetalsolution/v2:getNfsShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNfsShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:baremetalsolution/v2:getNfsShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNfsShareResult.fromMap);
 }
 
 /// Get ProvisioningConfig by name.
@@ -53,11 +56,13 @@ pulumi.Output<GetProvisioningConfigResult> getProvisioningConfigOutput(
   GetProvisioningConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:baremetalsolution/v2:getProvisioningConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProvisioningConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:baremetalsolution/v2:getProvisioningConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProvisioningConfigResult.fromMap);
 }
 
 /// Returns the specified snapshot resource. Returns INVALID_ARGUMENT if called for a non-boot volume.
@@ -80,9 +85,11 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:baremetalsolution/v2:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:baremetalsolution/v2:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }

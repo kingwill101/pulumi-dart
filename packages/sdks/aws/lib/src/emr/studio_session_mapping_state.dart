@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering StudioSessionMapping resources.
-class StudioSessionMappingState {
+class const StudioSessionMappingState({
   /// The globally unique identifier (GUID) of the user or group from the Amazon Web Services SSO Identity Store.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// The name of the user or group from the Amazon Web Services SSO Identity Store.
-  final pulumi.Input<String?>? identityName;
+  final pulumi.Input<String?>? identityName,
+
   /// Specifies whether the identity to map to the Amazon EMR Studio is a `USER` or a `GROUP`.
-  final pulumi.Input<String?>? identityType;
+  final pulumi.Input<String?>? identityType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN for the session policy that will be applied to the user or group. You should specify the ARN for the session policy that you want to apply, not the ARN of your user role.
-  final pulumi.Input<String?>? sessionPolicyArn;
+  final pulumi.Input<String?>? sessionPolicyArn,
+
   /// The ID of the Amazon EMR Studio to which the user or group will be mapped.
-  final pulumi.Input<String?>? studioId;
-
-  /// Creates a new [StudioSessionMappingState].
-  /// [identityId] The globally unique identifier (GUID) of the user or group from the Amazon Web Services SSO Identity Store.
-  /// [identityName] The name of the user or group from the Amazon Web Services SSO Identity Store.
-  /// [identityType] Specifies whether the identity to map to the Amazon EMR Studio is a `USER` or a `GROUP`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sessionPolicyArn] ARN for the session policy that will be applied to the user or group. You should specify the ARN for the session policy that you want to apply, not the ARN of your user role.
-  /// [studioId] The ID of the Amazon EMR Studio to which the user or group will be mapped.
-  const StudioSessionMappingState({
-    this.identityId,
-    this.identityName,
-    this.identityType,
-    this.region,
-    this.sessionPolicyArn,
-    this.studioId,
-  });
-
+  final pulumi.Input<String?>? studioId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityId': ?identityId,
@@ -44,14 +33,29 @@ class StudioSessionMappingState {
     };
   }
 
-  factory StudioSessionMappingState.fromMap(Map<String, dynamic> map) {
-    return StudioSessionMappingState(
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityName: (() { final guardedValue = map['identityName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityType: (() { final guardedValue = map['identityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionPolicyArn: (() { final guardedValue = map['sessionPolicyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      studioId: (() { final guardedValue = map['studioId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      identityName: pulumi.decodeOptionalInput(
+        map['identityName'],
+        pulumi.decodeString,
+      ),
+      identityType: pulumi.decodeOptionalInput(
+        map['identityType'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sessionPolicyArn: pulumi.decodeOptionalInput(
+        map['sessionPolicyArn'],
+        pulumi.decodeString,
+      ),
+      studioId: pulumi.decodeOptionalInput(
+        map['studioId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

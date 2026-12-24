@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppDomainOwnershipIdentifierSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_domain_ownership_identifier_slot_args_doc}
-class GetWebAppDomainOwnershipIdentifierSlotArgs {
+class const GetWebAppDomainOwnershipIdentifierSlotArgs({
   /// Name of domain ownership identifier.
-  final pulumi.Input<String> domainOwnershipIdentifierName;
+  required final pulumi.Input<String> domainOwnershipIdentifierName,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [GetWebAppDomainOwnershipIdentifierSlotArgs].
-  /// [domainOwnershipIdentifierName] Name of domain ownership identifier.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.
-  const GetWebAppDomainOwnershipIdentifierSlotArgs({
-    required this.domainOwnershipIdentifierName,
-    required this.name,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainOwnershipIdentifierName': domainOwnershipIdentifierName,
@@ -37,12 +28,18 @@ class GetWebAppDomainOwnershipIdentifierSlotArgs {
     };
   }
 
-  factory GetWebAppDomainOwnershipIdentifierSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppDomainOwnershipIdentifierSlotArgs(
-      domainOwnershipIdentifierName: pulumi.Input.fromValue(map['domainOwnershipIdentifierName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainOwnershipIdentifierName: pulumi.decodeInput(
+        map['domainOwnershipIdentifierName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

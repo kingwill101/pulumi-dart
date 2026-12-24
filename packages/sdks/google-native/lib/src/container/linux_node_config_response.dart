@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters that can be configured on Linux nodes.
-class LinuxNodeConfigResponse {
+class const LinuxNodeConfigResponse({
   /// cgroup_mode specifies the cgroup mode to be used on the node.
-  final pulumi.Input<String> cgroupMode;
+  required final pulumi.Input<String> cgroupMode,
+
   /// The Linux kernel parameters to be applied to the nodes and all pods running on the nodes. The following parameters are supported. net.core.busy_poll net.core.busy_read net.core.netdev_max_backlog net.core.rmem_max net.core.wmem_default net.core.wmem_max net.core.optmem_max net.core.somaxconn net.ipv4.tcp_rmem net.ipv4.tcp_wmem net.ipv4.tcp_tw_reuse
-  final pulumi.Input<Map<String, String>> sysctls;
-
-  /// Creates a new [LinuxNodeConfigResponse].
-  /// [cgroupMode] cgroup_mode specifies the cgroup mode to be used on the node.
-  /// [sysctls] The Linux kernel parameters to be applied to the nodes and all pods running on the nodes. The following parameters are supported. net.core.busy_poll net.core.busy_read net.core.netdev_max_backlog net.core.rmem_max net.core.wmem_default net.core.wmem_max net.core.optmem_max net.core.somaxconn net.ipv4.tcp_rmem net.ipv4.tcp_wmem net.ipv4.tcp_tw_reuse
-  const LinuxNodeConfigResponse({
-    required this.cgroupMode,
-    required this.sysctls,
-  });
-
+  required final pulumi.Input<Map<String, String>> sysctls,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cgroupMode': cgroupMode,
-      'sysctls': sysctls,
-    };
+    return <String, dynamic>{'cgroupMode': cgroupMode, 'sysctls': sysctls};
   }
 
-  factory LinuxNodeConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LinuxNodeConfigResponse(
-      cgroupMode: pulumi.Input.fromValue(map['cgroupMode'] as String),
-      sysctls: pulumi.Input.fromValue((map['sysctls'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cgroupMode: pulumi.decodeInput(map['cgroupMode'], pulumi.decodeString),
+      sysctls: pulumi.decodeInput(
+        map['sysctls'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

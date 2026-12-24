@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Text settings
-class LogFileSettingsText {
+class const LogFileSettingsText({
   /// One of the supported timestamp formats
-  final pulumi.Input<dynamic> recordStartTimestampFormat;
-
-  /// Creates a new [LogFileSettingsText].
-  /// [recordStartTimestampFormat] One of the supported timestamp formats
-  const LogFileSettingsText({
-    required this.recordStartTimestampFormat,
-  });
-
+  required final pulumi.Input<dynamic> recordStartTimestampFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recordStartTimestampFormat': recordStartTimestampFormat,
     };
   }
 
-  factory LogFileSettingsText.fromMap(Map<String, dynamic> map) {
-    return LogFileSettingsText(
-      recordStartTimestampFormat: pulumi.Input.fromValue(map['recordStartTimestampFormat']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recordStartTimestampFormat: pulumi.decodeInput(
+        map['recordStartTimestampFormat'],
+        (value) => value,
+      ),
     );
   }
 }

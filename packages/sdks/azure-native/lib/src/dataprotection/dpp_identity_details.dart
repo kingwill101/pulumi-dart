@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity details
-class DppIdentityDetails {
+class const DppIdentityDetails({
   /// The identityType which can be either SystemAssigned, UserAssigned, 'SystemAssigned,UserAssigned' or None
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Gets or sets the user assigned identities.
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [DppIdentityDetails].
-  /// [type] The identityType which can be either SystemAssigned, UserAssigned, 'SystemAssigned,UserAssigned' or None
-  /// [userAssignedIdentities] Gets or sets the user assigned identities.
-  const DppIdentityDetails({
-    this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
@@ -24,10 +17,13 @@ class DppIdentityDetails {
     };
   }
 
-  factory DppIdentityDetails.fromMap(Map<String, dynamic> map) {
-    return DppIdentityDetails(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -11,6 +11,7 @@ class ClusterHealthPolicyResponse {
   /// This is calculated by dividing the number of unhealthy applications over the total number of application instances in the cluster, excluding applications of application types that are included in the ApplicationTypeHealthPolicyMap.
   /// The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
   final pulumi.Input<int> maxPercentUnhealthyApplications;
+
   /// The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to allow 10% of nodes to be unhealthy, this value would be 10.
   ///
   /// The percentage represents the maximum tolerated percentage of nodes that can be unhealthy before the cluster is considered in error.
@@ -24,10 +25,13 @@ class ClusterHealthPolicyResponse {
   /// Creates a new [ClusterHealthPolicyResponse].
   /// [maxPercentUnhealthyApplications] The maximum allowed percentage of unhealthy applications before reporting an error. For example, to allow 10% of applications to be unhealthy, this value would be 10.
   /// [maxPercentUnhealthyNodes] The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to allow 10% of nodes to be unhealthy, this value would be 10.
-  ClusterHealthPolicyResponse({
+  new({
     pulumi.Input<int>? maxPercentUnhealthyApplications,
     pulumi.Input<int>? maxPercentUnhealthyNodes,
-  }) : maxPercentUnhealthyApplications = maxPercentUnhealthyApplications ?? pulumi.Input.fromValue(0), maxPercentUnhealthyNodes = maxPercentUnhealthyNodes ?? pulumi.Input.fromValue(0);
+  }) : maxPercentUnhealthyApplications =
+           maxPercentUnhealthyApplications ?? pulumi.Input.fromValue(0),
+       maxPercentUnhealthyNodes =
+           maxPercentUnhealthyNodes ?? pulumi.Input.fromValue(0);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -36,10 +40,16 @@ class ClusterHealthPolicyResponse {
     };
   }
 
-  factory ClusterHealthPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterHealthPolicyResponse(
-      maxPercentUnhealthyApplications: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPercentUnhealthyApplications'])),
-      maxPercentUnhealthyNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPercentUnhealthyNodes'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPercentUnhealthyApplications: pulumi.decodeInput(
+        map['maxPercentUnhealthyApplications'],
+        pulumi.decodeInt,
+      ),
+      maxPercentUnhealthyNodes: pulumi.decodeInput(
+        map['maxPercentUnhealthyNodes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

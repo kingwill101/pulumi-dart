@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_apigee_v1_profile_config.dart';
 import 'google_cloud_apigee_v1_security_profile_scoring_config.dart';
 
@@ -8,43 +9,30 @@ import 'google_cloud_apigee_v1_security_profile_scoring_config.dart';
 /// The set of arguments for SecurityProfile.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_security_profile_args_doc}
-class SecurityProfileArgs {
+class const SecurityProfileArgs({
   /// Description of the security profile.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Display name of the security profile.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// List of environments attached to security profile.
-  final pulumi.Input<List<Map<String, dynamic>>?>? environments;
+  final pulumi.Input<List<Map<String, dynamic>>?>? environments,
+
   /// Immutable. Name of the security profile resource. Format: organizations/{org}/securityProfiles/{profile}
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+
   /// Customized profile configuration that computes the security score.
-  final pulumi.Input<GoogleCloudApigeeV1ProfileConfig> profileConfig;
+  required final pulumi.Input<GoogleCloudApigeeV1ProfileConfig> profileConfig,
+
   /// List of profile scoring configs in this revision.
-  final pulumi.Input<List<GoogleCloudApigeeV1SecurityProfileScoringConfig>?>? scoringConfigs;
+  final pulumi.Input<List<GoogleCloudApigeeV1SecurityProfileScoringConfig>?>?
+  scoringConfigs,
+
   /// Required. The ID to use for the SecurityProfile, which will become the final component of the action's resource name. This value should be 1-63 characters and validated by "(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)".
-  final pulumi.Input<String> securityProfileId;
-
-  /// Creates a new [SecurityProfileArgs].
-  /// [description] Description of the security profile.
-  /// [displayName] Display name of the security profile.
-  /// [environments] List of environments attached to security profile.
-  /// [name] Immutable. Name of the security profile resource. Format: organizations/{org}/securityProfiles/{profile}
-  /// [organizationId] Required.
-  /// [profileConfig] Customized profile configuration that computes the security score.
-  /// [scoringConfigs] List of profile scoring configs in this revision.
-  /// [securityProfileId] Required. The ID to use for the SecurityProfile, which will become the final component of the action's resource name. This value should be 1-63 characters and validated by "(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)".
-  const SecurityProfileArgs({
-    this.description,
-    this.displayName,
-    this.environments,
-    this.name,
-    required this.organizationId,
-    required this.profileConfig,
-    this.scoringConfigs,
-    required this.securityProfileId,
-  });
-
+  required final pulumi.Input<String> securityProfileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -52,22 +40,64 @@ class SecurityProfileArgs {
       'environments': ?environments,
       'name': ?name,
       'organizationId': organizationId,
-      'profileConfig': pulumi.Input.mapInputValue<GoogleCloudApigeeV1ProfileConfig, Map<String, dynamic>>(profileConfig, (value) => value.toMap()),
-      'scoringConfigs': ?pulumi.Input.mapOptionalInputValue<List<GoogleCloudApigeeV1SecurityProfileScoringConfig>, List<Map<String, dynamic>>>(scoringConfigs, (value) => pulumi.Input.encodeList<GoogleCloudApigeeV1SecurityProfileScoringConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'profileConfig':
+          pulumi.Input.mapInputValue<
+            GoogleCloudApigeeV1ProfileConfig,
+            Map<String, dynamic>
+          >(profileConfig, (value) => value.toMap()),
+      'scoringConfigs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GoogleCloudApigeeV1SecurityProfileScoringConfig>,
+            List<Map<String, dynamic>>
+          >(
+            scoringConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GoogleCloudApigeeV1SecurityProfileScoringConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'securityProfileId': securityProfileId,
     };
   }
 
-  factory SecurityProfileArgs.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environments: (() { final guardedValue = map['environments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<Map<String, dynamic>>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      profileConfig: pulumi.Input.fromValue(GoogleCloudApigeeV1ProfileConfig.fromMap((map['profileConfig']! as Map).cast<String, dynamic>())),
-      scoringConfigs: (() { final guardedValue = map['scoringConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GoogleCloudApigeeV1SecurityProfileScoringConfig>(guardedValue, (value) => GoogleCloudApigeeV1SecurityProfileScoringConfig.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      securityProfileId: pulumi.Input.fromValue(map['securityProfileId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      environments: pulumi.decodeOptionalInput(
+        map['environments'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      profileConfig: pulumi.decodeObjectInput(
+        map['profileConfig'],
+        GoogleCloudApigeeV1ProfileConfig.fromMap,
+      ),
+      scoringConfigs: pulumi.decodeOptionalInput(
+        map['scoringConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudApigeeV1SecurityProfileScoringConfig.fromMap,
+        ),
+      ),
+      securityProfileId: pulumi.decodeInput(
+        map['securityProfileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

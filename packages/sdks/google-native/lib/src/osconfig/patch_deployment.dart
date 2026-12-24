@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'one_time_schedule_response.dart';
 import 'patch_config_response.dart';
 import 'patch_deployment_args.dart';
@@ -10,29 +11,41 @@ import 'recurring_schedule_response.dart';
 class PatchDeployment extends pulumi.CustomResource {
   /// Time the patch deployment was created. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format.
   late final pulumi.Output<String> createTime;
+
   /// Optional. Description of the patch deployment. Length of the description is limited to 1024 characters.
   late final pulumi.Output<String> description;
+
   /// Optional. Duration of the patch. After the duration ends, the patch times out.
   late final pulumi.Output<String> duration;
+
   /// VM instances to patch.
   late final pulumi.Output<PatchInstanceFilterResponse> instanceFilter;
+
   /// The last time a patch job was started by this deployment. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format.
   late final pulumi.Output<String> lastExecuteTime;
+
   /// Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment.
   late final pulumi.Output<String> name;
+
   /// Schedule a one-time execution.
   late final pulumi.Output<OneTimeScheduleResponse> oneTimeSchedule;
+
   /// Optional. Patch configuration that is applied.
   late final pulumi.Output<PatchConfigResponse> patchConfig;
+
   /// Required. A name for the patch deployment in the project. When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project.
   late final pulumi.Output<String> patchDeploymentId;
   late final pulumi.Output<String> project;
+
   /// Schedule recurring executions.
   late final pulumi.Output<RecurringScheduleResponse> recurringSchedule;
+
   /// Optional. Rollout strategy of the patch job.
   late final pulumi.Output<PatchRolloutResponse> rollout;
+
   /// Current state of the patch deployment.
   late final pulumi.Output<String> state;
+
   /// Time the patch deployment was last updated. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format.
   late final pulumi.Output<String> updateTime;
 
@@ -45,23 +58,46 @@ class PatchDeployment extends pulumi.CustomResource {
     PatchDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:osconfig/v1:PatchDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['patchDeploymentId', 'project']).merge(options),
-        ) {
+         'google-native:osconfig/v1:PatchDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['patchDeploymentId', 'project'],
+         ).merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
     duration = registerOutput<String>('duration');
-    instanceFilter = registerOutput<PatchInstanceFilterResponse>('instanceFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchInstanceFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceFilter = registerOutput<PatchInstanceFilterResponse>(
+      'instanceFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchInstanceFilterResponse.fromMap),
+    );
     lastExecuteTime = registerOutput<String>('lastExecuteTime');
     this.name = registerOutput<String>('name');
-    oneTimeSchedule = registerOutput<OneTimeScheduleResponse>('oneTimeSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OneTimeScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    patchConfig = registerOutput<PatchConfigResponse>('patchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    oneTimeSchedule = registerOutput<OneTimeScheduleResponse>(
+      'oneTimeSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OneTimeScheduleResponse.fromMap),
+    );
+    patchConfig = registerOutput<PatchConfigResponse>(
+      'patchConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchConfigResponse.fromMap),
+    );
     patchDeploymentId = registerOutput<String>('patchDeploymentId');
     project = registerOutput<String>('project');
-    recurringSchedule = registerOutput<RecurringScheduleResponse>('recurringSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecurringScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rollout = registerOutput<PatchRolloutResponse>('rollout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchRolloutResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recurringSchedule = registerOutput<RecurringScheduleResponse>(
+      'recurringSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecurringScheduleResponse.fromMap),
+    );
+    rollout = registerOutput<PatchRolloutResponse>(
+      'rollout',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchRolloutResponse.fromMap),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -78,15 +114,35 @@ class PatchDeployment extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
     duration = registerOutput<String>('duration');
-    instanceFilter = registerOutput<PatchInstanceFilterResponse>('instanceFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchInstanceFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceFilter = registerOutput<PatchInstanceFilterResponse>(
+      'instanceFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchInstanceFilterResponse.fromMap),
+    );
     lastExecuteTime = registerOutput<String>('lastExecuteTime');
-    this.name = registerOutput<String>('name');
-    oneTimeSchedule = registerOutput<OneTimeScheduleResponse>('oneTimeSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OneTimeScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    patchConfig = registerOutput<PatchConfigResponse>('patchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    oneTimeSchedule = registerOutput<OneTimeScheduleResponse>(
+      'oneTimeSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OneTimeScheduleResponse.fromMap),
+    );
+    patchConfig = registerOutput<PatchConfigResponse>(
+      'patchConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchConfigResponse.fromMap),
+    );
     patchDeploymentId = registerOutput<String>('patchDeploymentId');
     project = registerOutput<String>('project');
-    recurringSchedule = registerOutput<RecurringScheduleResponse>('recurringSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecurringScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rollout = registerOutput<PatchRolloutResponse>('rollout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PatchRolloutResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recurringSchedule = registerOutput<RecurringScheduleResponse>(
+      'recurringSchedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecurringScheduleResponse.fromMap),
+    );
+    rollout = registerOutput<PatchRolloutResponse>(
+      'rollout',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PatchRolloutResponse.fromMap),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }

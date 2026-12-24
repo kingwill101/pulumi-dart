@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReleaseConfig.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_get_release_config_args_doc}
-class GetReleaseConfigArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> releaseConfigId;
-  final pulumi.Input<String> repositoryId;
-
-  /// Creates a new [GetReleaseConfigArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [releaseConfigId] Required.
-  /// [repositoryId] Required.
-  const GetReleaseConfigArgs({
-    required this.location,
-    this.project,
-    required this.releaseConfigId,
-    required this.repositoryId,
-  });
-
+class const GetReleaseConfigArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> releaseConfigId,
+  required final pulumi.Input<String> repositoryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetReleaseConfigArgs {
     };
   }
 
-  factory GetReleaseConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetReleaseConfigArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      releaseConfigId: pulumi.Input.fromValue(map['releaseConfigId'] as String),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      releaseConfigId: pulumi.decodeInput(
+        map['releaseConfigId'],
+        pulumi.decodeString,
+      ),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

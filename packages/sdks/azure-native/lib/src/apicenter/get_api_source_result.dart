@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_api_management_source_response.dart';
 import 'link_state_response.dart';
 import 'system_data_response.dart';
@@ -8,22 +10,31 @@ import 'system_data_response.dart';
 class GetApiSourceResult {
   /// API source configuration for Azure API Management.
   final AzureApiManagementSourceResponse? azureApiManagementSource;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// Indicates if the specification should be imported along with metadata.
   final String? importSpecification;
+
   /// The state of the API source link
   final LinkStateResponse? linkState;
+
   /// The name of the resource
   final String? name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The target environment resource ID.
   final String? targetEnvironmentId;
+
   /// The target lifecycle stage.
   final String? targetLifecycleStage;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -38,7 +49,7 @@ class GetApiSourceResult {
   /// [targetEnvironmentId] The target environment resource ID.
   /// [targetLifecycleStage] The target lifecycle stage.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetApiSourceResult({
+  new({
     this.azureApiManagementSource,
     this.azureApiVersion,
     this.id,
@@ -66,18 +77,39 @@ class GetApiSourceResult {
     };
   }
 
-  factory GetApiSourceResult.fromMap(Map<String, dynamic> map) {
-    return GetApiSourceResult(
-      azureApiManagementSource: (() { final guardedValue = map['azureApiManagementSource']; if (guardedValue == null) return null; return AzureApiManagementSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      importSpecification: (() { final guardedValue = map['importSpecification']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      linkState: (() { final guardedValue = map['linkState']; if (guardedValue == null) return null; return LinkStateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      targetEnvironmentId: (() { final guardedValue = map['targetEnvironmentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetLifecycleStage: (() { final guardedValue = map['targetLifecycleStage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiManagementSource: pulumi.decodeNullableObject(
+        map['azureApiManagementSource'],
+        AzureApiManagementSourceResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      importSpecification: pulumi.decodeOptional(
+        map['importSpecification'],
+        pulumi.decodeString,
+      ),
+      linkState: pulumi.decodeNullableObject(
+        map['linkState'],
+        LinkStateResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      targetEnvironmentId: pulumi.decodeOptional(
+        map['targetEnvironmentId'],
+        pulumi.decodeString,
+      ),
+      targetLifecycleStage: pulumi.decodeOptional(
+        map['targetLifecycleStage'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

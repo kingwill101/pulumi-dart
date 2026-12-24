@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum KnownSyslogDataSourceFacilityNames implements pulumi.PulumiEnum<String> {
+enum KnownSyslogDataSourceFacilityNames(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAlert("alert"),
   valueAudit("audit"),
   valueAuth("auth"),
@@ -29,16 +30,37 @@ enum KnownSyslogDataSourceFacilityNames implements pulumi.PulumiEnum<String> {
   valueLocal7("local7"),
   value("*");
 
-  const KnownSyslogDataSourceFacilityNames(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KnownSyslogDataSourceFacilityNames fromValue(String value) {
-    for (final item in KnownSyslogDataSourceFacilityNames.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KnownSyslogDataSourceFacilityNames value: $value');
-  }
+  static KnownSyslogDataSourceFacilityNames fromValue(String value) =>
+      switch (value) {
+        "alert" => .valueAlert,
+        "audit" => .valueAudit,
+        "auth" => .valueAuth,
+        "authpriv" => .valueAuthpriv,
+        "clock" => .valueClock,
+        "cron" => .valueCron,
+        "daemon" => .valueDaemon,
+        "ftp" => .valueFtp,
+        "kern" => .valueKern,
+        "lpr" => .valueLpr,
+        "mail" => .valueMail,
+        "mark" => .valueMark,
+        "news" => .valueNews,
+        "nopri" => .valueNopri,
+        "ntp" => .valueNtp,
+        "syslog" => .valueSyslog,
+        "user" => .valueUser,
+        "uucp" => .valueUucp,
+        "local0" => .valueLocal0,
+        "local1" => .valueLocal1,
+        "local2" => .valueLocal2,
+        "local3" => .valueLocal3,
+        "local4" => .valueLocal4,
+        "local5" => .valueLocal5,
+        "local6" => .valueLocal6,
+        "local7" => .valueLocal7,
+        "*" => .value,
+        _ => throw ArgumentError(
+          'Unknown KnownSyslogDataSourceFacilityNames value: $value',
+        ),
+      };
 }

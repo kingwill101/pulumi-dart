@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the current execution state of an SLI.
-class ExecutionStateResponse {
+class const ExecutionStateResponse({
   /// A descriptive message related to the execution state.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// The execution state value.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [ExecutionStateResponse].
-  /// [message] A descriptive message related to the execution state.
-  /// [state] The execution state value.
-  const ExecutionStateResponse({
-    this.message,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'state': state,
-    };
+    return <String, dynamic>{'message': ?message, 'state': state};
   }
 
-  factory ExecutionStateResponse.fromMap(Map<String, dynamic> map) {
-    return ExecutionStateResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

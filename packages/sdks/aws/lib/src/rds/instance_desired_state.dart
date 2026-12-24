@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_desired_state_args.dart';
 import 'instance_desired_state_state.dart';
 import 'instance_desired_state_timeouts.dart';
@@ -132,8 +133,10 @@ import 'instance_desired_state_timeouts.dart';
 class InstanceDesiredState extends pulumi.CustomResource {
   /// DB Instance Identifier
   late final pulumi.Output<String> identifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configured state of the DB Instance. Valid values are `available` and `stopped`.
   late final pulumi.Output<String> state;
   late final pulumi.Output<InstanceDesiredStateTimeouts?> timeouts;
@@ -147,15 +150,21 @@ class InstanceDesiredState extends pulumi.CustomResource {
     InstanceDesiredStateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/instanceDesiredState:InstanceDesiredState',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/instanceDesiredState:InstanceDesiredState',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<InstanceDesiredStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDesiredStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InstanceDesiredStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceDesiredStateTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [InstanceDesiredState] resource's state with the given [name] and [id].
@@ -177,15 +186,21 @@ class InstanceDesiredState extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/instanceDesiredState:InstanceDesiredState',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/instanceDesiredState:InstanceDesiredState',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    timeouts = registerOutput<InstanceDesiredStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDesiredStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InstanceDesiredStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceDesiredStateTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InstanceDesiredState] resource.
@@ -200,6 +215,12 @@ class InstanceDesiredState extends pulumi.CustomResource {
     identifier = registerOutput<String>('identifier');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<InstanceDesiredStateTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDesiredStateTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InstanceDesiredStateTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceDesiredStateTimeouts.fromMap,
+      ),
+    );
   }
 }

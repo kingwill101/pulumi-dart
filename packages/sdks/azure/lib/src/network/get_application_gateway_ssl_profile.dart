@@ -1,56 +1,72 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_gateway_ssl_profile_ssl_policy.dart';
 
-class GetApplicationGatewaySslProfile {
+class const GetApplicationGatewaySslProfile({
   /// The ID of the Rewrite Rule Set
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of this Application Gateway.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// a `sslPolicy` block as defined below.
-  final pulumi.Input<List<GetApplicationGatewaySslProfileSslPolicy>> sslPolicies;
+  required final pulumi.Input<List<GetApplicationGatewaySslProfileSslPolicy>>
+  sslPolicies,
+
   /// The name of the Trusted Client Certificate that will be used to authenticate requests from clients.
-  final pulumi.Input<List<String>> trustedClientCertificateNames;
-  final pulumi.Input<bool> verifyClientCertificateIssuerDn;
+  required final pulumi.Input<List<String>> trustedClientCertificateNames,
+  required final pulumi.Input<bool> verifyClientCertificateIssuerDn,
+
   /// The method used to check client certificate revocation status.
-  final pulumi.Input<String> verifyClientCertificateRevocation;
-
-  /// Creates a new [GetApplicationGatewaySslProfile].
-  /// [id] The ID of the Rewrite Rule Set
-  /// [name] The name of this Application Gateway.
-  /// [sslPolicies] a `sslPolicy` block as defined below.
-  /// [trustedClientCertificateNames] The name of the Trusted Client Certificate that will be used to authenticate requests from clients.
-  /// [verifyClientCertificateIssuerDn] Required.
-  /// [verifyClientCertificateRevocation] The method used to check client certificate revocation status.
-  const GetApplicationGatewaySslProfile({
-    required this.id,
-    required this.name,
-    required this.sslPolicies,
-    required this.trustedClientCertificateNames,
-    required this.verifyClientCertificateIssuerDn,
-    required this.verifyClientCertificateRevocation,
-  });
-
+  required final pulumi.Input<String> verifyClientCertificateRevocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
       'name': name,
-      'sslPolicies': pulumi.Input.mapInputValue<List<GetApplicationGatewaySslProfileSslPolicy>, List<Map<String, dynamic>>>(sslPolicies, (value) => pulumi.Input.encodeList<GetApplicationGatewaySslProfileSslPolicy, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sslPolicies':
+          pulumi.Input.mapInputValue<
+            List<GetApplicationGatewaySslProfileSslPolicy>,
+            List<Map<String, dynamic>>
+          >(
+            sslPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetApplicationGatewaySslProfileSslPolicy,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'trustedClientCertificateNames': trustedClientCertificateNames,
       'verifyClientCertificateIssuerDn': verifyClientCertificateIssuerDn,
       'verifyClientCertificateRevocation': verifyClientCertificateRevocation,
     };
   }
 
-  factory GetApplicationGatewaySslProfile.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewaySslProfile(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sslPolicies: pulumi.Input.fromValue(pulumi.Input.decodeList<GetApplicationGatewaySslProfileSslPolicy>(map['sslPolicies']!, (value) => GetApplicationGatewaySslProfileSslPolicy.fromMap((value as Map).cast<String, dynamic>()))),
-      trustedClientCertificateNames: pulumi.Input.fromValue((map['trustedClientCertificateNames'] as List).cast<String>()),
-      verifyClientCertificateIssuerDn: pulumi.Input.fromValue(map['verifyClientCertificateIssuerDn'] as bool),
-      verifyClientCertificateRevocation: pulumi.Input.fromValue(map['verifyClientCertificateRevocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sslPolicies: pulumi.decodeInput(
+        map['sslPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetApplicationGatewaySslProfileSslPolicy.fromMap,
+        ),
+      ),
+      trustedClientCertificateNames: pulumi.decodeInput(
+        map['trustedClientCertificateNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      verifyClientCertificateIssuerDn: pulumi.decodeInput(
+        map['verifyClientCertificateIssuerDn'],
+        pulumi.decodeBool,
+      ),
+      verifyClientCertificateRevocation: pulumi.decodeInput(
+        map['verifyClientCertificateRevocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

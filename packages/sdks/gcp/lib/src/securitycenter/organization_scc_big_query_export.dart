@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_scc_big_query_export_args.dart';
 import 'organization_scc_big_query_export_state.dart';
 
@@ -266,16 +267,20 @@ import 'organization_scc_big_query_export_state.dart';
 class OrganizationSccBigQueryExport extends pulumi.CustomResource {
   /// This must be unique within the organization.
   late final pulumi.Output<String> bigQueryExportId;
+
   /// The time at which the BigQuery export was created. This field is set by the server and will be ignored if provided on export on creation.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// The dataset to write findings' updates to.
   /// Its format is "projects/[projectId]/datasets/[bigqueryDatasetId]".
   /// BigQuery Dataset unique ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_).
   late final pulumi.Output<String?> dataset;
+
   /// Indicates whether the notifications will be sent for deleted findings.
   late final pulumi.Output<bool?> deletionNotificationsEnabled;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -283,8 +288,10 @@ class OrganizationSccBigQueryExport extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the notification config (max of 1024 characters).
   late final pulumi.Output<String?> description;
+
   /// Expression that defines the filter to apply across create/update
   /// events of findings. The
   /// expression is a list of zero or more restrictions combined via
@@ -305,18 +312,23 @@ class OrganizationSccBigQueryExport extends pulumi.CustomResource {
   /// [Filtering notifications](https://cloud.google.com/security-command-center/docs/how-to-api-filter-notifications)
   /// for information on how to write a filter.
   late final pulumi.Output<String?> filter;
+
   /// Email address of the user who last edited the BigQuery export.
   /// This field is set by the server and will be ignored if provided on export creation or update.
   late final pulumi.Output<String> mostRecentEditor;
+
   /// The resource name of this export, in the format
   /// `organizations/{{organization}}/bigQueryExports/{{big_query_export_id}}`.
   /// This field is provided in responses, and is ignored when provided in create requests.
   late final pulumi.Output<String> name;
+
   /// The organization whose Cloud Security Command Center the Big Query Export
   /// Config lives in.
   late final pulumi.Output<String> organization;
+
   /// The service account that needs permission to create table and upload data to the BigQuery dataset.
   late final pulumi.Output<String> principal;
+
   /// The most recent time at which the BigQuery export was updated. This field is set by the server and will be ignored if provided on export creation or update.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
@@ -331,15 +343,17 @@ class OrganizationSccBigQueryExport extends pulumi.CustomResource {
     OrganizationSccBigQueryExportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/organizationSccBigQueryExport:OrganizationSccBigQueryExport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/organizationSccBigQueryExport:OrganizationSccBigQueryExport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bigQueryExportId = registerOutput<String>('bigQueryExportId');
     createTime = registerOutput<String>('createTime');
     dataset = registerOutput<String?>('dataset');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     filter = registerOutput<String?>('filter');
@@ -369,15 +383,17 @@ class OrganizationSccBigQueryExport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/organizationSccBigQueryExport:OrganizationSccBigQueryExport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/organizationSccBigQueryExport:OrganizationSccBigQueryExport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bigQueryExportId = registerOutput<String>('bigQueryExportId');
     createTime = registerOutput<String>('createTime');
     dataset = registerOutput<String?>('dataset');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     filter = registerOutput<String?>('filter');
@@ -400,12 +416,14 @@ class OrganizationSccBigQueryExport extends pulumi.CustomResource {
     bigQueryExportId = registerOutput<String>('bigQueryExportId');
     createTime = registerOutput<String>('createTime');
     dataset = registerOutput<String?>('dataset');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     filter = registerOutput<String?>('filter');
     mostRecentEditor = registerOutput<String>('mostRecentEditor');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     principal = registerOutput<String>('principal');
     updateTime = registerOutput<String>('updateTime');

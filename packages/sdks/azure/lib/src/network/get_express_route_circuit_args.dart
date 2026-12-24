@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExpressRouteCircuit.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_express_route_circuit_get_express_route_circuit_args_doc}
-class GetExpressRouteCircuitArgs {
+class const GetExpressRouteCircuitArgs({
   /// The name of the ExpressRoute circuit.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where the ExpressRoute circuit exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExpressRouteCircuitArgs].
-  /// [name] The name of the ExpressRoute circuit.
-  /// [resourceGroupName] The Name of the Resource Group where the ExpressRoute circuit exists.
-  const GetExpressRouteCircuitArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetExpressRouteCircuitArgs {
     };
   }
 
-  factory GetExpressRouteCircuitArgs.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteCircuitArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

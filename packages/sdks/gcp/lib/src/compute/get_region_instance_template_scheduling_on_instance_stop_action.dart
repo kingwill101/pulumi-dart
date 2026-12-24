@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionInstanceTemplateSchedulingOnInstanceStopAction {
+class const GetRegionInstanceTemplateSchedulingOnInstanceStopAction({
   /// If true, the contents of any attached Local SSD disks will be discarded.
-  final pulumi.Input<bool> discardLocalSsd;
-
-  /// Creates a new [GetRegionInstanceTemplateSchedulingOnInstanceStopAction].
-  /// [discardLocalSsd] If true, the contents of any attached Local SSD disks will be discarded.
-  const GetRegionInstanceTemplateSchedulingOnInstanceStopAction({
-    required this.discardLocalSsd,
-  });
-
+  required final pulumi.Input<bool> discardLocalSsd,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'discardLocalSsd': discardLocalSsd,
-    };
+    return <String, dynamic>{'discardLocalSsd': discardLocalSsd};
   }
 
-  factory GetRegionInstanceTemplateSchedulingOnInstanceStopAction.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceTemplateSchedulingOnInstanceStopAction(
-      discardLocalSsd: pulumi.Input.fromValue(map['discardLocalSsd'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discardLocalSsd: pulumi.decodeInput(
+        map['discardLocalSsd'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

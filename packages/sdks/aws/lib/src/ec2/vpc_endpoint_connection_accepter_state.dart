@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcEndpointConnectionAccepter resources.
-class VpcEndpointConnectionAccepterState {
+class const VpcEndpointConnectionAccepterState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// AWS VPC Endpoint ID.
-  final pulumi.Input<String?>? vpcEndpointId;
+  final pulumi.Input<String?>? vpcEndpointId,
+
   /// AWS VPC Endpoint Service ID.
-  final pulumi.Input<String?>? vpcEndpointServiceId;
+  final pulumi.Input<String?>? vpcEndpointServiceId,
+
   /// State of the VPC Endpoint.
-  final pulumi.Input<String?>? vpcEndpointState;
-
-  /// Creates a new [VpcEndpointConnectionAccepterState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcEndpointId] AWS VPC Endpoint ID.
-  /// [vpcEndpointServiceId] AWS VPC Endpoint Service ID.
-  /// [vpcEndpointState] State of the VPC Endpoint.
-  const VpcEndpointConnectionAccepterState({
-    this.region,
-    this.vpcEndpointId,
-    this.vpcEndpointServiceId,
-    this.vpcEndpointState,
-  });
-
+  final pulumi.Input<String?>? vpcEndpointState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -34,12 +25,21 @@ class VpcEndpointConnectionAccepterState {
     };
   }
 
-  factory VpcEndpointConnectionAccepterState.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointConnectionAccepterState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointId: (() { final guardedValue = map['vpcEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointServiceId: (() { final guardedValue = map['vpcEndpointServiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointState: (() { final guardedValue = map['vpcEndpointState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcEndpointId: pulumi.decodeOptionalInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
+      vpcEndpointServiceId: pulumi.decodeOptionalInput(
+        map['vpcEndpointServiceId'],
+        pulumi.decodeString,
+      ),
+      vpcEndpointState: pulumi.decodeOptionalInput(
+        map['vpcEndpointState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

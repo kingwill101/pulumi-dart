@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'approval_args.dart';
 import 'approver_response.dart';
 import 'request_metadata_response.dart';
@@ -286,26 +287,37 @@ import 'system_data_response.dart';
 class Approval extends pulumi.CustomResource {
   /// List of approvers for the approval request
   late final pulumi.Output<List<ApproverResponse>?> approvers;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Approval request creation time
   late final pulumi.Output<String?> createdAt;
+
   /// Parameter for optimizing query results
   late final pulumi.Output<String?> grandparentResourceId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Parameter for optimizing query results
   late final pulumi.Output<String?> parentResourceId;
+
   /// Provisioning State.
   late final pulumi.Output<String> provisioningState;
+
   /// Request metadata for the approval request.
   late final pulumi.Output<RequestMetadataResponse> requestMetadata;
+
   /// Approval request state change time, time at which approval request state changed from pending to approved or rejected.
   late final pulumi.Output<String?> stateChangedAt;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Ticket ID for the approval request
   late final pulumi.Output<String?> ticketId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -318,21 +330,35 @@ class Approval extends pulumi.CustomResource {
     ApprovalArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:mission:Approval',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    approvers = registerOutput<List<ApproverResponse>?>('approvers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApproverResponse>(guardedValue, (value) => ApproverResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:mission:Approval',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    approvers = registerOutput<List<ApproverResponse>?>(
+      'approvers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApproverResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAt = registerOutput<String?>('createdAt');
     grandparentResourceId = registerOutput<String?>('grandparentResourceId');
     this.name = registerOutput<String>('name');
     parentResourceId = registerOutput<String?>('parentResourceId');
     provisioningState = registerOutput<String>('provisioningState');
-    requestMetadata = registerOutput<RequestMetadataResponse>('requestMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RequestMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestMetadata = registerOutput<RequestMetadataResponse>(
+      'requestMetadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RequestMetadataResponse.fromMap),
+    );
     stateChangedAt = registerOutput<String?>('stateChangedAt');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     ticketId = registerOutput<String?>('ticketId');
     type = registerOutput<String>('type');
   }
@@ -346,16 +372,30 @@ class Approval extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    approvers = registerOutput<List<ApproverResponse>?>('approvers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApproverResponse>(guardedValue, (value) => ApproverResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    approvers = registerOutput<List<ApproverResponse>?>(
+      'approvers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApproverResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAt = registerOutput<String?>('createdAt');
     grandparentResourceId = registerOutput<String?>('grandparentResourceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentResourceId = registerOutput<String?>('parentResourceId');
     provisioningState = registerOutput<String>('provisioningState');
-    requestMetadata = registerOutput<RequestMetadataResponse>('requestMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RequestMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestMetadata = registerOutput<RequestMetadataResponse>(
+      'requestMetadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RequestMetadataResponse.fromMap),
+    );
     stateChangedAt = registerOutput<String?>('stateChangedAt');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     ticketId = registerOutput<String?>('ticketId');
     type = registerOutput<String>('type');
   }

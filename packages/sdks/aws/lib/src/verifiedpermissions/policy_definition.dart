@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_definition_static.dart';
 import 'policy_definition_template_linked.dart';
 
-class PolicyDefinition {
+class const PolicyDefinition({
   /// Static policy statement. See Static below.
-  final pulumi.Input<PolicyDefinitionStatic?>? static;
+  final pulumi.Input<PolicyDefinitionStatic?>? static,
+
   /// Template linked policy. See Template Linked below.
-  final pulumi.Input<PolicyDefinitionTemplateLinked?>? templateLinked;
-
-  /// Creates a new [PolicyDefinition].
-  /// [static] Static policy statement. See Static below.
-  /// [templateLinked] Template linked policy. See Template Linked below.
-  const PolicyDefinition({
-    this.static,
-    this.templateLinked,
-  });
-
+  final pulumi.Input<PolicyDefinitionTemplateLinked?>? templateLinked,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'static': ?pulumi.Input.mapOptionalInputValue<PolicyDefinitionStatic, Map<String, dynamic>>(static, (value) => value.toMap()),
-      'templateLinked': ?pulumi.Input.mapOptionalInputValue<PolicyDefinitionTemplateLinked, Map<String, dynamic>>(templateLinked, (value) => value.toMap()),
+      'static':
+          ?pulumi.Input.mapOptionalInputValue<
+            PolicyDefinitionStatic,
+            Map<String, dynamic>
+          >(static, (value) => value.toMap()),
+      'templateLinked':
+          ?pulumi.Input.mapOptionalInputValue<
+            PolicyDefinitionTemplateLinked,
+            Map<String, dynamic>
+          >(templateLinked, (value) => value.toMap()),
     };
   }
 
-  factory PolicyDefinition.fromMap(Map<String, dynamic> map) {
-    return PolicyDefinition(
-      static: (() { final guardedValue = map['static']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PolicyDefinitionStatic.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      templateLinked: (() { final guardedValue = map['templateLinked']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PolicyDefinitionTemplateLinked.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      static: pulumi.decodeOptionalObjectInput(
+        map['static'],
+        PolicyDefinitionStatic.fromMap,
+      ),
+      templateLinked: pulumi.decodeOptionalObjectInput(
+        map['templateLinked'],
+        PolicyDefinitionTemplateLinked.fromMap,
+      ),
     );
   }
 }

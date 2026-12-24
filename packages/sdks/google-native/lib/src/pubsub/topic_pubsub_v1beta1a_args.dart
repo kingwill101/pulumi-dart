@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Topic.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_v1beta1a_topic_pubsub_v1beta1a_args_doc}
-class TopicPubsubV1beta1aArgs {
+class const TopicPubsubV1beta1aArgs({
   /// Name of the topic.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [TopicPubsubV1beta1aArgs].
-  /// [name] Name of the topic.
-  const TopicPubsubV1beta1aArgs({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory TopicPubsubV1beta1aArgs.fromMap(Map<String, dynamic> map) {
-    return TopicPubsubV1beta1aArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

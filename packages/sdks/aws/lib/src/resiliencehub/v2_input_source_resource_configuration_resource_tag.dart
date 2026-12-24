@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2InputSourceResourceConfigurationResourceTag {
+class const V2InputSourceResourceConfigurationResourceTag({
   /// Tag key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// List of tag values.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [V2InputSourceResourceConfigurationResourceTag].
-  /// [key] Tag key.
-  /// [values] List of tag values.
-  const V2InputSourceResourceConfigurationResourceTag({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory V2InputSourceResourceConfigurationResourceTag.fromMap(Map<String, dynamic> map) {
-    return V2InputSourceResourceConfigurationResourceTag(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

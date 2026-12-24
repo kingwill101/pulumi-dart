@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Activation state of the partner topic.
-enum PartnerTopicActivationState implements pulumi.PulumiEnum<String> {
+enum PartnerTopicActivationState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNeverActivated("NeverActivated"),
   valueActivated("Activated"),
   valueDeactivated("Deactivated");
 
-  const PartnerTopicActivationState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PartnerTopicActivationState fromValue(String value) {
-    for (final item in PartnerTopicActivationState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PartnerTopicActivationState value: $value');
-  }
+  static PartnerTopicActivationState fromValue(String value) => switch (value) {
+    "NeverActivated" => .valueNeverActivated,
+    "Activated" => .valueActivated,
+    "Deactivated" => .valueDeactivated,
+    _ => throw ArgumentError(
+      'Unknown PartnerTopicActivationState value: $value',
+    ),
+  };
 }

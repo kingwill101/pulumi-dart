@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'settings_args.dart';
 import 'settings_state.dart';
 
@@ -259,15 +260,20 @@ class Settings extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Disable Cloud Logging for the Migration Center API.
   /// Users are billed for the logs.
   late final pulumi.Output<bool?> disableCloudLogging;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// The preference set used by default for a project.
   late final pulumi.Output<String?> preferenceSet;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -281,11 +287,11 @@ class Settings extends pulumi.CustomResource {
     SettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/settings:Settings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:migrationcenter/settings:Settings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableCloudLogging = registerOutput<bool?>('disableCloudLogging');
     location = registerOutput<String>('location');
@@ -313,11 +319,11 @@ class Settings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/settings:Settings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/settings:Settings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableCloudLogging = registerOutput<bool?>('disableCloudLogging');
     location = registerOutput<String>('location');
@@ -338,7 +344,7 @@ class Settings extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableCloudLogging = registerOutput<bool?>('disableCloudLogging');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     preferenceSet = registerOutput<String?>('preferenceSet');
     project = registerOutput<String>('project');
   }

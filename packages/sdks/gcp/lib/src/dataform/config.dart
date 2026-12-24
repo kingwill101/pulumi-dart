@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_args.dart';
 import 'config_state.dart';
 
@@ -439,9 +440,11 @@ import 'config_state.dart';
 class Config extends pulumi.CustomResource {
   /// Optional. A reference to the customer-managed encryption key (CMEK) that will be used by default to encrypt user data.
   late final pulumi.Output<String?> defaultKmsKeyName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the region
   late final pulumi.Output<String> region;
 
@@ -449,16 +452,13 @@ class Config extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Config]. {@macro pulumi_dataform_config_config_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Config(
-    String name, {
-    ConfigArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:dataform/config:Config',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Config(String name, {ConfigArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:dataform/config:Config',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     defaultKmsKeyName = registerOutput<String?>('defaultKmsKeyName');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -483,11 +483,11 @@ class Config extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/config:Config',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataform/config:Config',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     defaultKmsKeyName = registerOutput<String?>('defaultKmsKeyName');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');

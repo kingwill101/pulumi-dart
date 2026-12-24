@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'partner_configuration_args.dart';
 import 'partner_configuration_partner_authorization.dart';
 import 'partner_configuration_state.dart';
@@ -236,10 +237,14 @@ import 'partner_configuration_state.dart';
 class PartnerConfiguration extends pulumi.CustomResource {
   /// Time used to validate the authorization expiration time for each authorized partner. Defaults to `7`.
   late final pulumi.Output<int?> defaultMaximumExpirationTimeInDays;
+
   /// One or more `partnerAuthorization` blocks as defined below.
-  late final pulumi.Output<List<PartnerConfigurationPartnerAuthorization>?> partnerAuthorizations;
+  late final pulumi.Output<List<PartnerConfigurationPartnerAuthorization>?>
+  partnerAuthorizations;
+
   /// The name of the Resource Group where the Event Grid Partner Configuration should exist. Changing this forces a new Event Grid Partner Configuration to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Event Grid Partner Configuration.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -252,15 +257,33 @@ class PartnerConfiguration extends pulumi.CustomResource {
     PartnerConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/partnerConfiguration:PartnerConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    defaultMaximumExpirationTimeInDays = registerOutput<int?>('defaultMaximumExpirationTimeInDays');
-    partnerAuthorizations = registerOutput<List<PartnerConfigurationPartnerAuthorization>?>('partnerAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerConfigurationPartnerAuthorization>(guardedValue, (value) => PartnerConfigurationPartnerAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:eventgrid/partnerConfiguration:PartnerConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    defaultMaximumExpirationTimeInDays = registerOutput<int?>(
+      'defaultMaximumExpirationTimeInDays',
+    );
+    partnerAuthorizations =
+        registerOutput<List<PartnerConfigurationPartnerAuthorization>?>(
+          'partnerAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PartnerConfigurationPartnerAuthorization.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [PartnerConfiguration] resource's state with the given [name] and [id].
@@ -282,15 +305,33 @@ class PartnerConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/partnerConfiguration:PartnerConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    defaultMaximumExpirationTimeInDays = registerOutput<int?>('defaultMaximumExpirationTimeInDays');
-    partnerAuthorizations = registerOutput<List<PartnerConfigurationPartnerAuthorization>?>('partnerAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerConfigurationPartnerAuthorization>(guardedValue, (value) => PartnerConfigurationPartnerAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:eventgrid/partnerConfiguration:PartnerConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    defaultMaximumExpirationTimeInDays = registerOutput<int?>(
+      'defaultMaximumExpirationTimeInDays',
+    );
+    partnerAuthorizations =
+        registerOutput<List<PartnerConfigurationPartnerAuthorization>?>(
+          'partnerAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PartnerConfigurationPartnerAuthorization.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PartnerConfiguration] resource.
@@ -302,9 +343,27 @@ class PartnerConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    defaultMaximumExpirationTimeInDays = registerOutput<int?>('defaultMaximumExpirationTimeInDays');
-    partnerAuthorizations = registerOutput<List<PartnerConfigurationPartnerAuthorization>?>('partnerAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerConfigurationPartnerAuthorization>(guardedValue, (value) => PartnerConfigurationPartnerAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    defaultMaximumExpirationTimeInDays = registerOutput<int?>(
+      'defaultMaximumExpirationTimeInDays',
+    );
+    partnerAuthorizations =
+        registerOutput<List<PartnerConfigurationPartnerAuthorization>?>(
+          'partnerAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PartnerConfigurationPartnerAuthorization.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

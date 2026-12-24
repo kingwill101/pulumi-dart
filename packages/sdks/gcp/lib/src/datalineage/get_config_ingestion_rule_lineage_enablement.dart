@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigIngestionRuleLineageEnablement {
+class const GetConfigIngestionRuleLineageEnablement({
   /// Whether ingestion of lineage should be enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetConfigIngestionRuleLineageEnablement].
-  /// [enabled] Whether ingestion of lineage should be enabled.
-  const GetConfigIngestionRuleLineageEnablement({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetConfigIngestionRuleLineageEnablement.fromMap(Map<String, dynamic> map) {
-    return GetConfigIngestionRuleLineageEnablement(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

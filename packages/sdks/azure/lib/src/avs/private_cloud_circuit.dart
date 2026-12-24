@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateCloudCircuit {
+class const PrivateCloudCircuit({
   /// The ID of the ExpressRoute Circuit.
-  final pulumi.Input<String?>? expressRouteId;
+  final pulumi.Input<String?>? expressRouteId,
+
   /// The ID of the ExpressRoute Circuit private peering.
-  final pulumi.Input<String?>? expressRoutePrivatePeeringId;
+  final pulumi.Input<String?>? expressRoutePrivatePeeringId,
+
   /// The CIDR of the primary subnet.
-  final pulumi.Input<String?>? primarySubnetCidr;
+  final pulumi.Input<String?>? primarySubnetCidr,
+
   /// The CIDR of the secondary subnet.
-  final pulumi.Input<String?>? secondarySubnetCidr;
-
-  /// Creates a new [PrivateCloudCircuit].
-  /// [expressRouteId] The ID of the ExpressRoute Circuit.
-  /// [expressRoutePrivatePeeringId] The ID of the ExpressRoute Circuit private peering.
-  /// [primarySubnetCidr] The CIDR of the primary subnet.
-  /// [secondarySubnetCidr] The CIDR of the secondary subnet.
-  const PrivateCloudCircuit({
-    this.expressRouteId,
-    this.expressRoutePrivatePeeringId,
-    this.primarySubnetCidr,
-    this.secondarySubnetCidr,
-  });
-
+  final pulumi.Input<String?>? secondarySubnetCidr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRouteId': ?expressRouteId,
@@ -33,12 +24,24 @@ class PrivateCloudCircuit {
     };
   }
 
-  factory PrivateCloudCircuit.fromMap(Map<String, dynamic> map) {
-    return PrivateCloudCircuit(
-      expressRouteId: (() { final guardedValue = map['expressRouteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expressRoutePrivatePeeringId: (() { final guardedValue = map['expressRoutePrivatePeeringId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primarySubnetCidr: (() { final guardedValue = map['primarySubnetCidr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondarySubnetCidr: (() { final guardedValue = map['secondarySubnetCidr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRouteId: pulumi.decodeOptionalInput(
+        map['expressRouteId'],
+        pulumi.decodeString,
+      ),
+      expressRoutePrivatePeeringId: pulumi.decodeOptionalInput(
+        map['expressRoutePrivatePeeringId'],
+        pulumi.decodeString,
+      ),
+      primarySubnetCidr: pulumi.decodeOptionalInput(
+        map['primarySubnetCidr'],
+        pulumi.decodeString,
+      ),
+      secondarySubnetCidr: pulumi.decodeOptionalInput(
+        map['secondarySubnetCidr'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

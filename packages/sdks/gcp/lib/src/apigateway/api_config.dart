@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_config_args.dart';
 import 'api_config_gateway_config.dart';
 import 'api_config_grpc_service.dart';
@@ -39,11 +40,14 @@ import 'api_config_state.dart';
 class ApiConfig extends pulumi.CustomResource {
   /// The API to attach the config to.
   late final pulumi.Output<String> api;
+
   /// Identifier to assign to the API Config. Must be unique within scope of the parent resource(api).
   late final pulumi.Output<String> apiConfigId;
+
   /// Creates a unique name beginning with the
   /// specified prefix. If this and apiConfigId are unspecified, a random value is chosen for the name.
   late final pulumi.Output<String> apiConfigIdPrefix;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -51,37 +55,49 @@ class ApiConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-visible name for the API.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Immutable. Gateway specific configuration.
   /// If not specified, backend authentication will be set to use OIDC authentication using the default compute service account
   /// Structure is documented below.
   late final pulumi.Output<ApiConfigGatewayConfig?> gatewayConfig;
+
   /// gRPC service definition files. If specified, openapiDocuments must not be included.
   /// Structure is documented below.
   late final pulumi.Output<List<ApiConfigGrpcService>?> grpcServices;
+
   /// Resource labels to represent user-provided metadata.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Optional. Service Configuration files. At least one must be included when using gRPC service definitions. See https://cloud.google.com/endpoints/docs/grpc/grpc-service-config#service_configuration_overview for the expected file contents.
   /// If multiple files are specified, the files are merged with the following rules: * All singular scalar fields are merged using "last one wins" semantics in the order of the files uploaded. * Repeated fields are concatenated. * Singular embedded messages are merged using these rules for nested fields.
   /// Structure is documented below.
-  late final pulumi.Output<List<ApiConfigManagedServiceConfig>?> managedServiceConfigs;
+  late final pulumi.Output<List<ApiConfigManagedServiceConfig>?>
+  managedServiceConfigs;
+
   /// The resource name of the API Config.
   late final pulumi.Output<String> name;
+
   /// OpenAPI specification documents. If specified, grpcServices and managedServiceConfigs must not be included.
   /// Structure is documented below.
   late final pulumi.Output<List<ApiConfigOpenapiDocument>?> openapiDocuments;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The ID of the associated Service Config (https://cloud.google.com/service-infrastructure/docs/glossary#config).
   late final pulumi.Output<String> serviceConfigId;
 
@@ -94,26 +110,73 @@ class ApiConfig extends pulumi.CustomResource {
     ApiConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigateway/apiConfig:ApiConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:apigateway/apiConfig:ApiConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     api = registerOutput<String>('api');
     apiConfigId = registerOutput<String>('apiConfigId');
     apiConfigIdPrefix = registerOutput<String>('apiConfigIdPrefix');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>('gatewayConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigGatewayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grpcServices = registerOutput<List<ApiConfigGrpcService>?>('grpcServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigGrpcService>(guardedValue, (value) => ApiConfigGrpcService.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    managedServiceConfigs = registerOutput<List<ApiConfigManagedServiceConfig>?>('managedServiceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigManagedServiceConfig>(guardedValue, (value) => ApiConfigManagedServiceConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>(
+      'gatewayConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiConfigGatewayConfig.fromMap),
+    );
+    grpcServices = registerOutput<List<ApiConfigGrpcService>?>(
+      'grpcServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiConfigGrpcService.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    managedServiceConfigs =
+        registerOutput<List<ApiConfigManagedServiceConfig>?>(
+          'managedServiceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApiConfigManagedServiceConfig.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>('openapiDocuments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigOpenapiDocument>(guardedValue, (value) => ApiConfigOpenapiDocument.fromMap((value as Map).cast<String, dynamic>())); });
+    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>(
+      'openapiDocuments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApiConfigOpenapiDocument.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceConfigId = registerOutput<String>('serviceConfigId');
   }
 
@@ -136,25 +199,72 @@ class ApiConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigateway/apiConfig:ApiConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigateway/apiConfig:ApiConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     api = registerOutput<String>('api');
     apiConfigId = registerOutput<String>('apiConfigId');
     apiConfigIdPrefix = registerOutput<String>('apiConfigIdPrefix');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>('gatewayConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigGatewayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grpcServices = registerOutput<List<ApiConfigGrpcService>?>('grpcServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigGrpcService>(guardedValue, (value) => ApiConfigGrpcService.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    managedServiceConfigs = registerOutput<List<ApiConfigManagedServiceConfig>?>('managedServiceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigManagedServiceConfig>(guardedValue, (value) => ApiConfigManagedServiceConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>(
+      'gatewayConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiConfigGatewayConfig.fromMap),
+    );
+    grpcServices = registerOutput<List<ApiConfigGrpcService>?>(
+      'grpcServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiConfigGrpcService.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    managedServiceConfigs =
+        registerOutput<List<ApiConfigManagedServiceConfig>?>(
+          'managedServiceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApiConfigManagedServiceConfig.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>('openapiDocuments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigOpenapiDocument>(guardedValue, (value) => ApiConfigOpenapiDocument.fromMap((value as Map).cast<String, dynamic>())); });
+    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>(
+      'openapiDocuments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApiConfigOpenapiDocument.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceConfigId = registerOutput<String>('serviceConfigId');
   }
 
@@ -165,7 +275,7 @@ class ApiConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     api = registerOutput<String>('api');
@@ -173,15 +283,62 @@ class ApiConfig extends pulumi.CustomResource {
     apiConfigIdPrefix = registerOutput<String>('apiConfigIdPrefix');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>('gatewayConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigGatewayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    grpcServices = registerOutput<List<ApiConfigGrpcService>?>('grpcServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigGrpcService>(guardedValue, (value) => ApiConfigGrpcService.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    managedServiceConfigs = registerOutput<List<ApiConfigManagedServiceConfig>?>('managedServiceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigManagedServiceConfig>(guardedValue, (value) => ApiConfigManagedServiceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>('openapiDocuments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiConfigOpenapiDocument>(guardedValue, (value) => ApiConfigOpenapiDocument.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gatewayConfig = registerOutput<ApiConfigGatewayConfig?>(
+      'gatewayConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiConfigGatewayConfig.fromMap),
+    );
+    grpcServices = registerOutput<List<ApiConfigGrpcService>?>(
+      'grpcServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiConfigGrpcService.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    managedServiceConfigs =
+        registerOutput<List<ApiConfigManagedServiceConfig>?>(
+          'managedServiceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApiConfigManagedServiceConfig.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
+    openapiDocuments = registerOutput<List<ApiConfigOpenapiDocument>?>(
+      'openapiDocuments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApiConfigOpenapiDocument.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceConfigId = registerOutput<String>('serviceConfigId');
   }
 }

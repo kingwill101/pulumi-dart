@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The network tier to use when automatically reserving NAT IP addresses. Must be one of: PREMIUM, STANDARD. If not specified, then the current project-level default tier is used.
-enum RouterNatAutoNetworkTierComputeV1 implements pulumi.PulumiEnum<String> {
+enum RouterNatAutoNetworkTierComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fixedStandard("FIXED_STANDARD"),
   premium("PREMIUM"),
   standard("STANDARD"),
   standardOverridesFixedStandard("STANDARD_OVERRIDES_FIXED_STANDARD");
 
-  const RouterNatAutoNetworkTierComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RouterNatAutoNetworkTierComputeV1 fromValue(String value) {
-    for (final item in RouterNatAutoNetworkTierComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RouterNatAutoNetworkTierComputeV1 value: $value');
-  }
+  static RouterNatAutoNetworkTierComputeV1 fromValue(String value) =>
+      switch (value) {
+        "FIXED_STANDARD" => .fixedStandard,
+        "PREMIUM" => .premium,
+        "STANDARD" => .standard,
+        "STANDARD_OVERRIDES_FIXED_STANDARD" => .standardOverridesFixedStandard,
+        _ => throw ArgumentError(
+          'Unknown RouterNatAutoNetworkTierComputeV1 value: $value',
+        ),
+      };
 }

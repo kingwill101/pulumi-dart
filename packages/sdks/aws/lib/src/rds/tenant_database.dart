@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tenant_database_args.dart';
 import 'tenant_database_master_user_secret.dart';
 import 'tenant_database_state.dart';
@@ -424,41 +425,59 @@ import 'tenant_database_timeouts.dart';
 class TenantDatabase extends pulumi.CustomResource {
   /// ARN of the tenant database.
   late final pulumi.Output<String> arn;
+
   /// Character set of the tenant database. Defaults to `AL32UTF8`.
   late final pulumi.Output<String> characterSetName;
+
   /// Identifier of the DB instance that contains the tenant database.
   late final pulumi.Output<String> dbInstanceIdentifier;
+
   /// Name of the DB snapshot created when the tenant database is deleted. Required unless `skipFinalSnapshot` is `true`.
   late final pulumi.Output<String?> finalSnapshotIdentifier;
+
   /// Whether to manage the master user password with AWS Secrets Manager. When `true`, conflicts with `masterUserPassword` and `masterUserPasswordWo`. Turning it off requires one of them.
   late final pulumi.Output<bool?> manageMasterUserPassword;
+
   /// Password for the master user. Stored in the Terraform state. Conflicts with `masterUserPasswordWo`.
   late final pulumi.Output<String?> masterUserPassword;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Password for the master user. Not stored in the Terraform state. Requires `masterUserPasswordWoVersion`.
   late final pulumi.Output<String?> masterUserPasswordWo;
+
   /// Version of `masterUserPasswordWo`. Change it to update the password.
   late final pulumi.Output<int?> masterUserPasswordWoVersion;
+
   /// ARN, ID, or alias of the AWS KMS key used to encrypt the Secrets Manager secret when `manageMasterUserPassword` is `true`. Can't be changed while `manageMasterUserPassword` is `true`; turn it off, apply, then turn it back on with the new key. After import, omit it or use the secret's key ARN. Defaults to the `aws/secretsmanager` key.
   late final pulumi.Output<String?> masterUserSecretKmsKeyId;
+
   /// Secrets Manager secret for the master user password when `manageMasterUserPassword` is `true`. See `masterUserSecret` Block below.
-  late final pulumi.Output<List<TenantDatabaseMasterUserSecret>> masterUserSecrets;
+  late final pulumi.Output<List<TenantDatabaseMasterUserSecret>>
+  masterUserSecrets;
+
   /// Name of the master user for the tenant database.
   late final pulumi.Output<String> masterUsername;
+
   /// National character set of the tenant database. Defaults to `AL16UTF16`.
   late final pulumi.Output<String> ncharCharacterSetName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to skip the final DB snapshot when the tenant database is deleted. Defaults to `false`.
   late final pulumi.Output<bool> skipFinalSnapshot;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// &gt; **Note:** One of `manageMasterUserPassword`, `masterUserPassword`, or `masterUserPasswordWo` is required by RDS when creating a tenant database.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Region-unique, immutable identifier of the tenant database.
   late final pulumi.Output<String> tenantDatabaseResourceId;
+
   /// Name of the tenant database. Changing it renames the tenant database.
   ///
   /// The following arguments are optional:
@@ -474,31 +493,75 @@ class TenantDatabase extends pulumi.CustomResource {
     TenantDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/tenantDatabase:TenantDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['masterUserPassword', 'masterUserPasswordWo'],
-        ) {
+         'aws:rds/tenantDatabase:TenantDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const [
+           'masterUserPassword',
+           'masterUserPasswordWo',
+         ],
+       ) {
     arn = registerOutput<String>('arn');
     characterSetName = registerOutput<String>('characterSetName');
     dbInstanceIdentifier = registerOutput<String>('dbInstanceIdentifier');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
-    masterUserPassword = registerOutput<String?>('masterUserPassword', isSecret: true);
-    masterUserPasswordWo = registerOutput<String?>('masterUserPasswordWo', isSecret: true);
-    masterUserPasswordWoVersion = registerOutput<int?>('masterUserPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String?>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TenantDatabaseMasterUserSecret>(guardedValue, (value) => TenantDatabaseMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
+    masterUserPassword = registerOutput<String?>(
+      'masterUserPassword',
+      isSecret: true,
+    );
+    masterUserPasswordWo = registerOutput<String?>(
+      'masterUserPasswordWo',
+      isSecret: true,
+    );
+    masterUserPasswordWoVersion = registerOutput<int?>(
+      'masterUserPasswordWoVersion',
+    );
+    masterUserSecretKmsKeyId = registerOutput<String?>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TenantDatabaseMasterUserSecret.fromMap,
+        ),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool>('skipFinalSnapshot');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenantDatabaseResourceId = registerOutput<String>('tenantDatabaseResourceId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenantDatabaseResourceId = registerOutput<String>(
+      'tenantDatabaseResourceId',
+    );
     tenantDbName = registerOutput<String>('tenantDbName');
-    timeouts = registerOutput<TenantDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TenantDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TenantDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TenantDatabaseTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [TenantDatabase] resource's state with the given [name] and [id].
@@ -520,30 +583,71 @@ class TenantDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/tenantDatabase:TenantDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/tenantDatabase:TenantDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     characterSetName = registerOutput<String>('characterSetName');
     dbInstanceIdentifier = registerOutput<String>('dbInstanceIdentifier');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
-    masterUserPassword = registerOutput<String?>('masterUserPassword', isSecret: true);
-    masterUserPasswordWo = registerOutput<String?>('masterUserPasswordWo', isSecret: true);
-    masterUserPasswordWoVersion = registerOutput<int?>('masterUserPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String?>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TenantDatabaseMasterUserSecret>(guardedValue, (value) => TenantDatabaseMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
+    masterUserPassword = registerOutput<String?>(
+      'masterUserPassword',
+      isSecret: true,
+    );
+    masterUserPasswordWo = registerOutput<String?>(
+      'masterUserPasswordWo',
+      isSecret: true,
+    );
+    masterUserPasswordWoVersion = registerOutput<int?>(
+      'masterUserPasswordWoVersion',
+    );
+    masterUserSecretKmsKeyId = registerOutput<String?>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TenantDatabaseMasterUserSecret.fromMap,
+        ),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool>('skipFinalSnapshot');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenantDatabaseResourceId = registerOutput<String>('tenantDatabaseResourceId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenantDatabaseResourceId = registerOutput<String>(
+      'tenantDatabaseResourceId',
+    );
     tenantDbName = registerOutput<String>('tenantDbName');
-    timeouts = registerOutput<TenantDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TenantDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TenantDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TenantDatabaseTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [TenantDatabase] resource.
@@ -553,27 +657,71 @@ class TenantDatabase extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['masterUserPassword', 'masterUserPasswordWo'],
+        additionalSecretOutputs: const [
+          'masterUserPassword',
+          'masterUserPasswordWo',
+        ],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
     characterSetName = registerOutput<String>('characterSetName');
     dbInstanceIdentifier = registerOutput<String>('dbInstanceIdentifier');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
-    masterUserPassword = registerOutput<String?>('masterUserPassword', isSecret: true);
-    masterUserPasswordWo = registerOutput<String?>('masterUserPasswordWo', isSecret: true);
-    masterUserPasswordWoVersion = registerOutput<int?>('masterUserPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String?>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TenantDatabaseMasterUserSecret>(guardedValue, (value) => TenantDatabaseMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
+    masterUserPassword = registerOutput<String?>(
+      'masterUserPassword',
+      isSecret: true,
+    );
+    masterUserPasswordWo = registerOutput<String?>(
+      'masterUserPasswordWo',
+      isSecret: true,
+    );
+    masterUserPasswordWoVersion = registerOutput<int?>(
+      'masterUserPasswordWoVersion',
+    );
+    masterUserSecretKmsKeyId = registerOutput<String?>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<TenantDatabaseMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TenantDatabaseMasterUserSecret.fromMap,
+        ),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool>('skipFinalSnapshot');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenantDatabaseResourceId = registerOutput<String>('tenantDatabaseResourceId');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenantDatabaseResourceId = registerOutput<String>(
+      'tenantDatabaseResourceId',
+    );
     tenantDbName = registerOutput<String>('tenantDbName');
-    timeouts = registerOutput<TenantDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TenantDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TenantDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TenantDatabaseTimeouts.fromMap),
+    );
   }
 }

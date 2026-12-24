@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerlessCollectionVectorOption {
+class const ServerlessCollectionVectorOption({
   /// Status of serverless vector acceleration for the collection. One of `ENABLED`, `DISABLED`, or `ALLOWED`.
-  final pulumi.Input<String> serverlessVectorAcceleration;
-
-  /// Creates a new [ServerlessCollectionVectorOption].
-  /// [serverlessVectorAcceleration] Status of serverless vector acceleration for the collection. One of `ENABLED`, `DISABLED`, or `ALLOWED`.
-  const ServerlessCollectionVectorOption({
-    required this.serverlessVectorAcceleration,
-  });
-
+  required final pulumi.Input<String> serverlessVectorAcceleration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serverlessVectorAcceleration': serverlessVectorAcceleration,
     };
   }
 
-  factory ServerlessCollectionVectorOption.fromMap(Map<String, dynamic> map) {
-    return ServerlessCollectionVectorOption(
-      serverlessVectorAcceleration: pulumi.Input.fromValue(map['serverlessVectorAcceleration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverlessVectorAcceleration: pulumi.decodeInput(
+        map['serverlessVectorAcceleration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

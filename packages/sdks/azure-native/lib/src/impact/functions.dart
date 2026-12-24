@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connector_args.dart';
 import 'get_connector_result.dart';
 import 'get_insight_args.dart';
@@ -31,11 +32,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:impact:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:impact:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Get Insight resources by workloadImpactName and insightName
@@ -62,11 +65,13 @@ pulumi.Output<GetInsightResult> getInsightOutput(
   GetInsightArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:impact:getInsight',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInsightResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:impact:getInsight',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInsightResult.fromMap);
 }
 
 /// Only for select HPC customers at this time, who can use this POST endpoint to trigger an action, where the UserRP/AzImpactRP service creates and returns a user-delegate SAS token for the storage account/container unique to the customer (identified by subscription ID).
@@ -75,8 +80,7 @@ pulumi.Output<GetInsightResult> getInsightOutput(
 ///
 /// Other available API versions: 2025-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native impact [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetUploadServiceUploadTokenResult> getUploadServiceUploadToken(
-  {
+Future<GetUploadServiceUploadTokenResult> getUploadServiceUploadToken({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -88,15 +92,15 @@ Future<GetUploadServiceUploadTokenResult> getUploadServiceUploadToken(
   return GetUploadServiceUploadTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetUploadServiceUploadTokenResult> getUploadServiceUploadTokenOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:impact:getUploadServiceUploadToken',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetUploadServiceUploadTokenResult.fromMap);
+pulumi.Output<GetUploadServiceUploadTokenResult>
+getUploadServiceUploadTokenOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:impact:getUploadServiceUploadToken',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetUploadServiceUploadTokenResult.fromMap);
 }
 
 /// Get a WorkloadImpact
@@ -123,9 +127,11 @@ pulumi.Output<GetWorkloadImpactResult> getWorkloadImpactOutput(
   GetWorkloadImpactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:impact:getWorkloadImpact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadImpactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:impact:getWorkloadImpact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadImpactResult.fromMap);
 }

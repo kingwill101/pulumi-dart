@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineAvailabilityGroupListenerReplica {
+class const VirtualMachineAvailabilityGroupListenerReplica({
   /// The replica commit mode for the availability group. Possible values are `Synchronous_Commit` and `Asynchronous_Commit`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> commit;
+  required final pulumi.Input<String> commit,
+
   /// The replica failover mode for the availability group. Possible values are `Manual` and `Automatic`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> failoverMode;
+  required final pulumi.Input<String> failoverMode,
+
   /// The replica readable secondary mode for the availability group. Possible values are `No`, `Read_Only` and `All`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> readableSecondary;
+  required final pulumi.Input<String> readableSecondary,
+
   /// The replica role for the availability group. Possible values are `Primary` and `Secondary`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The ID of the SQL Virtual Machine. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sqlVirtualMachineId;
-
-  /// Creates a new [VirtualMachineAvailabilityGroupListenerReplica].
-  /// [commit] The replica commit mode for the availability group. Possible values are `Synchronous_Commit` and `Asynchronous_Commit`. Changing this forces a new resource to be created.
-  /// [failoverMode] The replica failover mode for the availability group. Possible values are `Manual` and `Automatic`. Changing this forces a new resource to be created.
-  /// [readableSecondary] The replica readable secondary mode for the availability group. Possible values are `No`, `Read_Only` and `All`. Changing this forces a new resource to be created.
-  /// [role] The replica role for the availability group. Possible values are `Primary` and `Secondary`. Changing this forces a new resource to be created.
-  /// [sqlVirtualMachineId] The ID of the SQL Virtual Machine. Changing this forces a new resource to be created.
-  const VirtualMachineAvailabilityGroupListenerReplica({
-    required this.commit,
-    required this.failoverMode,
-    required this.readableSecondary,
-    required this.role,
-    required this.sqlVirtualMachineId,
-  });
-
+  required final pulumi.Input<String> sqlVirtualMachineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commit': commit,
@@ -38,13 +28,22 @@ class VirtualMachineAvailabilityGroupListenerReplica {
     };
   }
 
-  factory VirtualMachineAvailabilityGroupListenerReplica.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineAvailabilityGroupListenerReplica(
-      commit: pulumi.Input.fromValue(map['commit'] as String),
-      failoverMode: pulumi.Input.fromValue(map['failoverMode'] as String),
-      readableSecondary: pulumi.Input.fromValue(map['readableSecondary'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      sqlVirtualMachineId: pulumi.Input.fromValue(map['sqlVirtualMachineId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commit: pulumi.decodeInput(map['commit'], pulumi.decodeString),
+      failoverMode: pulumi.decodeInput(
+        map['failoverMode'],
+        pulumi.decodeString,
+      ),
+      readableSecondary: pulumi.decodeInput(
+        map['readableSecondary'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      sqlVirtualMachineId: pulumi.decodeInput(
+        map['sqlVirtualMachineId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

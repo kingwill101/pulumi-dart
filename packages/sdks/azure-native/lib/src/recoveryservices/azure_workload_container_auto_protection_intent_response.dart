@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure workload specific protection intent item.
-class AzureWorkloadContainerAutoProtectionIntentResponse {
+class const AzureWorkloadContainerAutoProtectionIntentResponse({
   /// Type of backup management for the backed up item.
-  final pulumi.Input<String?>? backupManagementType;
+  final pulumi.Input<String?>? backupManagementType,
+
   /// ID of the item which is getting protected, In case of Azure Vm , it is ProtectedItemId
-  final pulumi.Input<String?>? itemId;
+  final pulumi.Input<String?>? itemId,
+
   /// ID of the backup policy with which this item is backed up.
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// backup protectionIntent type.
   /// Expected value is 'AzureWorkloadContainerAutoProtectionIntent'.
-  final pulumi.Input<String> protectionIntentItemType;
+  required final pulumi.Input<String> protectionIntentItemType,
+
   /// Backup state of this backup item.
-  final pulumi.Input<String?>? protectionState;
+  final pulumi.Input<String?>? protectionState,
+
   /// ARM ID of the resource to be backed up.
-  final pulumi.Input<String?>? sourceResourceId;
-
-  /// Creates a new [AzureWorkloadContainerAutoProtectionIntentResponse].
-  /// [backupManagementType] Type of backup management for the backed up item.
-  /// [itemId] ID of the item which is getting protected, In case of Azure Vm , it is ProtectedItemId
-  /// [policyId] ID of the backup policy with which this item is backed up.
-  /// [protectionIntentItemType] backup protectionIntent type.
-  /// [protectionState] Backup state of this backup item.
-  /// [sourceResourceId] ARM ID of the resource to be backed up.
-  const AzureWorkloadContainerAutoProtectionIntentResponse({
-    this.backupManagementType,
-    this.itemId,
-    this.policyId,
-    required this.protectionIntentItemType,
-    this.protectionState,
-    this.sourceResourceId,
-  });
-
+  final pulumi.Input<String?>? sourceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': ?backupManagementType,
@@ -45,14 +34,29 @@ class AzureWorkloadContainerAutoProtectionIntentResponse {
     };
   }
 
-  factory AzureWorkloadContainerAutoProtectionIntentResponse.fromMap(Map<String, dynamic> map) {
-    return AzureWorkloadContainerAutoProtectionIntentResponse(
-      backupManagementType: (() { final guardedValue = map['backupManagementType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      itemId: (() { final guardedValue = map['itemId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectionIntentItemType: pulumi.Input.fromValue(map['protectionIntentItemType'] as String),
-      protectionState: (() { final guardedValue = map['protectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupManagementType: pulumi.decodeOptionalInput(
+        map['backupManagementType'],
+        pulumi.decodeString,
+      ),
+      itemId: pulumi.decodeOptionalInput(map['itemId'], pulumi.decodeString),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      protectionIntentItemType: pulumi.decodeInput(
+        map['protectionIntentItemType'],
+        pulumi.decodeString,
+      ),
+      protectionState: pulumi.decodeOptionalInput(
+        map['protectionState'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

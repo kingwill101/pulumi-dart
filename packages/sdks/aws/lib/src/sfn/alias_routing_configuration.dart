@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AliasRoutingConfiguration {
+class const AliasRoutingConfiguration({
   /// ARN of the state machine version.
-  final pulumi.Input<String> stateMachineVersionArn;
+  required final pulumi.Input<String> stateMachineVersionArn,
+
   /// Percentage of traffic routed to the state machine version.
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [AliasRoutingConfiguration].
-  /// [stateMachineVersionArn] ARN of the state machine version.
-  /// [weight] Percentage of traffic routed to the state machine version.
-  const AliasRoutingConfiguration({
-    required this.stateMachineVersionArn,
-    required this.weight,
-  });
-
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'stateMachineVersionArn': stateMachineVersionArn,
@@ -23,10 +16,13 @@ class AliasRoutingConfiguration {
     };
   }
 
-  factory AliasRoutingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AliasRoutingConfiguration(
-      stateMachineVersionArn: pulumi.Input.fromValue(map['stateMachineVersionArn'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stateMachineVersionArn: pulumi.decodeInput(
+        map['stateMachineVersionArn'],
+        pulumi.decodeString,
+      ),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'savings_plan_args.dart';
 import 'savings_plan_state.dart';
 import 'savings_plan_timeouts.dart';
@@ -297,47 +298,68 @@ class SavingsPlan extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> commitment;
+
   /// The currency of the Savings Plan (e.g., `USD`).
   late final pulumi.Output<String> currency;
+
   /// The description.
   late final pulumi.Output<String> description;
+
   /// The EC2 instance family for the Savings Plan (only applicable to EC2 Instance Savings Plans).
   late final pulumi.Output<String> ec2InstanceFamily;
+
   /// The end time of the Savings Plan in RFC3339 format.
   late final pulumi.Output<String> end;
+
   /// The ID of the offering.
   late final pulumi.Output<String> offeringId;
+
   /// The payment option for the Savings Plan (e.g., `All Upfront`, `Partial Upfront`, `No Upfront`).
   late final pulumi.Output<String> paymentOption;
+
   /// The product types.
   late final pulumi.Output<List<String>> productTypes;
+
   /// The time at which to purchase the Savings Plan, in UTC format (`YYYY-MM-DDTHH:MM:SSZ`). If not specified, the plan is purchased immediately. Plans with a future purchase time are placed in `queued` state and can be deleted before they become active.
   late final pulumi.Output<String> purchaseTime;
+
   /// The recurring payment amount.
   late final pulumi.Output<String> recurringPaymentAmount;
+
   /// The AWS Region.
   late final pulumi.Output<String> region;
+
   /// The recurring payment amount.
   late final pulumi.Output<String> returnableUntil;
+
   /// The ARN of the Savings Plan.
   late final pulumi.Output<String> savingsPlanArn;
+
   /// The ID of the Savings Plan.
   late final pulumi.Output<String> savingsPlanId;
+
   /// The unique ID of a Savings Plan offering. You can find available offerings using the `aws savingsplans describe-savings-plans-offerings` CLI command.
   late final pulumi.Output<String> savingsPlanOfferingId;
+
   /// The type of Savings Plan (e.g., `Compute`, `EC2Instance`).
   late final pulumi.Output<String> savingsPlanType;
+
   /// The start time of the Savings Plan in RFC3339 format.
   late final pulumi.Output<String> start;
+
   /// The current state of the Savings Plan (e.g., `active`, `queued`, `retired`).
   late final pulumi.Output<String> state;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The duration of the term, in seconds.
   late final pulumi.Output<int> termDurationInSeconds;
   late final pulumi.Output<SavingsPlanTimeouts?> timeouts;
+
   /// The up-front payment amount. Required for offerings with an `All Upfront` or `Partial Upfront` payment option. Must be omitted for `No Upfront` offerings.
   late final pulumi.Output<String> upfrontPaymentAmount;
 
@@ -350,11 +372,11 @@ class SavingsPlan extends pulumi.CustomResource {
     SavingsPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:savingsplans/savingsPlan:SavingsPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:savingsplans/savingsPlan:SavingsPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     commitment = registerOutput<String>('commitment');
     currency = registerOutput<String>('currency');
     description = registerOutput<String>('description');
@@ -362,7 +384,13 @@ class SavingsPlan extends pulumi.CustomResource {
     end = registerOutput<String>('end');
     offeringId = registerOutput<String>('offeringId');
     paymentOption = registerOutput<String>('paymentOption');
-    productTypes = registerOutput<List<String>>('productTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    productTypes = registerOutput<List<String>>(
+      'productTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     purchaseTime = registerOutput<String>('purchaseTime');
     recurringPaymentAmount = registerOutput<String>('recurringPaymentAmount');
     region = registerOutput<String>('region');
@@ -373,10 +401,26 @@ class SavingsPlan extends pulumi.CustomResource {
     savingsPlanType = registerOutput<String>('savingsPlanType');
     start = registerOutput<String>('start');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     termDurationInSeconds = registerOutput<int>('termDurationInSeconds');
-    timeouts = registerOutput<SavingsPlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavingsPlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SavingsPlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavingsPlanTimeouts.fromMap),
+    );
     upfrontPaymentAmount = registerOutput<String>('upfrontPaymentAmount');
   }
 
@@ -399,11 +443,11 @@ class SavingsPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:savingsplans/savingsPlan:SavingsPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:savingsplans/savingsPlan:SavingsPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     commitment = registerOutput<String>('commitment');
     currency = registerOutput<String>('currency');
     description = registerOutput<String>('description');
@@ -411,7 +455,13 @@ class SavingsPlan extends pulumi.CustomResource {
     end = registerOutput<String>('end');
     offeringId = registerOutput<String>('offeringId');
     paymentOption = registerOutput<String>('paymentOption');
-    productTypes = registerOutput<List<String>>('productTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    productTypes = registerOutput<List<String>>(
+      'productTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     purchaseTime = registerOutput<String>('purchaseTime');
     recurringPaymentAmount = registerOutput<String>('recurringPaymentAmount');
     region = registerOutput<String>('region');
@@ -422,10 +472,26 @@ class SavingsPlan extends pulumi.CustomResource {
     savingsPlanType = registerOutput<String>('savingsPlanType');
     start = registerOutput<String>('start');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     termDurationInSeconds = registerOutput<int>('termDurationInSeconds');
-    timeouts = registerOutput<SavingsPlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavingsPlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SavingsPlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavingsPlanTimeouts.fromMap),
+    );
     upfrontPaymentAmount = registerOutput<String>('upfrontPaymentAmount');
   }
 
@@ -445,7 +511,13 @@ class SavingsPlan extends pulumi.CustomResource {
     end = registerOutput<String>('end');
     offeringId = registerOutput<String>('offeringId');
     paymentOption = registerOutput<String>('paymentOption');
-    productTypes = registerOutput<List<String>>('productTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    productTypes = registerOutput<List<String>>(
+      'productTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     purchaseTime = registerOutput<String>('purchaseTime');
     recurringPaymentAmount = registerOutput<String>('recurringPaymentAmount');
     region = registerOutput<String>('region');
@@ -456,10 +528,26 @@ class SavingsPlan extends pulumi.CustomResource {
     savingsPlanType = registerOutput<String>('savingsPlanType');
     start = registerOutput<String>('start');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     termDurationInSeconds = registerOutput<int>('termDurationInSeconds');
-    timeouts = registerOutput<SavingsPlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavingsPlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SavingsPlanTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavingsPlanTimeouts.fromMap),
+    );
     upfrontPaymentAmount = registerOutput<String>('upfrontPaymentAmount');
   }
 }

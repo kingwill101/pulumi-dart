@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServicePlacementConstraint {
+class const GetServicePlacementConstraint({
   /// Cluster query language expression
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// Constraint type
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetServicePlacementConstraint].
-  /// [expression] Cluster query language expression
-  /// [type] Constraint type
-  const GetServicePlacementConstraint({
-    required this.expression,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'type': type,
-    };
+    return <String, dynamic>{'expression': expression, 'type': type};
   }
 
-  factory GetServicePlacementConstraint.fromMap(Map<String, dynamic> map) {
-    return GetServicePlacementConstraint(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

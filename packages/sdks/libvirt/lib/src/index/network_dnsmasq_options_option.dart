@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkDnsmasqOptionsOption {
+class const NetworkDnsmasqOptionsOption({
   /// Sets the value associated with the TXT record.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [NetworkDnsmasqOptionsOption].
-  /// [value] Sets the value associated with the TXT record.
-  const NetworkDnsmasqOptionsOption({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory NetworkDnsmasqOptionsOption.fromMap(Map<String, dynamic> map) {
-    return NetworkDnsmasqOptionsOption(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

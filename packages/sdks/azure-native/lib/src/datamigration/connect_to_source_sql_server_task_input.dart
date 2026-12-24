@@ -1,24 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_connection_info.dart';
 
 /// Input for the task that validates connection to SQL Server and also validates source server requirements
 class ConnectToSourceSqlServerTaskInput {
   /// Permission group for validations
   final pulumi.Input<dynamic>? checkPermissionsGroup;
+
   /// Flag for whether to collect agent jobs from source server.
   final pulumi.Input<bool?>? collectAgentJobs;
+
   /// Flag for whether to collect databases from source server.
   final pulumi.Input<bool?>? collectDatabases;
+
   /// Flag for whether to collect logins from source server.
   final pulumi.Input<bool?>? collectLogins;
+
   /// Flag for whether to collect TDE Certificate names from source server.
   final pulumi.Input<bool?>? collectTdeCertificateInfo;
+
   /// encrypted key for secure fields
   final pulumi.Input<String?>? encryptedKeyForSecureFields;
+
   /// Connection information for Source SQL Server
   final pulumi.Input<SqlConnectionInfo> sourceConnectionInfo;
+
   /// Flag for whether to validate SSIS catalog is reachable on the source server.
   final pulumi.Input<bool?>? validateSsisCatalogOnly;
 
@@ -31,7 +39,7 @@ class ConnectToSourceSqlServerTaskInput {
   /// [encryptedKeyForSecureFields] encrypted key for secure fields
   /// [sourceConnectionInfo] Connection information for Source SQL Server
   /// [validateSsisCatalogOnly] Flag for whether to validate SSIS catalog is reachable on the source server.
-  ConnectToSourceSqlServerTaskInput({
+  new({
     this.checkPermissionsGroup,
     pulumi.Input<bool?>? collectAgentJobs,
     pulumi.Input<bool?>? collectDatabases,
@@ -40,7 +48,13 @@ class ConnectToSourceSqlServerTaskInput {
     this.encryptedKeyForSecureFields,
     required this.sourceConnectionInfo,
     pulumi.Input<bool?>? validateSsisCatalogOnly,
-  }) : collectAgentJobs = collectAgentJobs ?? pulumi.Input.fromValue(false), collectDatabases = collectDatabases ?? pulumi.Input.fromValue(true), collectLogins = collectLogins ?? pulumi.Input.fromValue(false), collectTdeCertificateInfo = collectTdeCertificateInfo ?? pulumi.Input.fromValue(false), validateSsisCatalogOnly = validateSsisCatalogOnly ?? pulumi.Input.fromValue(false);
+  }) : collectAgentJobs = collectAgentJobs ?? pulumi.Input.fromValue(false),
+       collectDatabases = collectDatabases ?? pulumi.Input.fromValue(true),
+       collectLogins = collectLogins ?? pulumi.Input.fromValue(false),
+       collectTdeCertificateInfo =
+           collectTdeCertificateInfo ?? pulumi.Input.fromValue(false),
+       validateSsisCatalogOnly =
+           validateSsisCatalogOnly ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -50,21 +64,49 @@ class ConnectToSourceSqlServerTaskInput {
       'collectLogins': ?collectLogins,
       'collectTdeCertificateInfo': ?collectTdeCertificateInfo,
       'encryptedKeyForSecureFields': ?encryptedKeyForSecureFields,
-      'sourceConnectionInfo': pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(sourceConnectionInfo, (value) => value.toMap()),
+      'sourceConnectionInfo':
+          pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(
+            sourceConnectionInfo,
+            (value) => value.toMap(),
+          ),
       'validateSsisCatalogOnly': ?validateSsisCatalogOnly,
     };
   }
 
-  factory ConnectToSourceSqlServerTaskInput.fromMap(Map<String, dynamic> map) {
-    return ConnectToSourceSqlServerTaskInput(
-      checkPermissionsGroup: (() { final guardedValue = map['checkPermissionsGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      collectAgentJobs: (() { final guardedValue = map['collectAgentJobs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      collectDatabases: (() { final guardedValue = map['collectDatabases']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      collectLogins: (() { final guardedValue = map['collectLogins']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      collectTdeCertificateInfo: (() { final guardedValue = map['collectTdeCertificateInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      encryptedKeyForSecureFields: (() { final guardedValue = map['encryptedKeyForSecureFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceConnectionInfo: pulumi.Input.fromValue(SqlConnectionInfo.fromMap((map['sourceConnectionInfo']! as Map).cast<String, dynamic>())),
-      validateSsisCatalogOnly: (() { final guardedValue = map['validateSsisCatalogOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkPermissionsGroup: pulumi.decodeOptionalInput(
+        map['checkPermissionsGroup'],
+        (value) => value,
+      ),
+      collectAgentJobs: pulumi.decodeOptionalInput(
+        map['collectAgentJobs'],
+        pulumi.decodeBool,
+      ),
+      collectDatabases: pulumi.decodeOptionalInput(
+        map['collectDatabases'],
+        pulumi.decodeBool,
+      ),
+      collectLogins: pulumi.decodeOptionalInput(
+        map['collectLogins'],
+        pulumi.decodeBool,
+      ),
+      collectTdeCertificateInfo: pulumi.decodeOptionalInput(
+        map['collectTdeCertificateInfo'],
+        pulumi.decodeBool,
+      ),
+      encryptedKeyForSecureFields: pulumi.decodeOptionalInput(
+        map['encryptedKeyForSecureFields'],
+        pulumi.decodeString,
+      ),
+      sourceConnectionInfo: pulumi.decodeObjectInput(
+        map['sourceConnectionInfo'],
+        SqlConnectionInfo.fromMap,
+      ),
+      validateSsisCatalogOnly: pulumi.decodeOptionalInput(
+        map['validateSsisCatalogOnly'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

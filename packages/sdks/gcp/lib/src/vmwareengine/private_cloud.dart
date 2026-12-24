@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_cloud_args.dart';
 import 'private_cloud_hcx.dart';
 import 'private_cloud_management_cluster.dart';
@@ -748,12 +749,15 @@ class PrivateCloud extends pulumi.CustomResource {
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Time when the resource was scheduled for deletion.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> deleteTime;
+
   /// The number of hours to delay this request. You can set this value to an hour between 0 to 8, where setting it to 0 starts the deletion request immediately. If no value is set, a default value is set at the API Level.
   late final pulumi.Output<int?> deletionDelayHours;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -761,45 +765,60 @@ class PrivateCloud extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-provided description for this private cloud.
   late final pulumi.Output<String?> description;
+
   /// Time when the resource will be irreversibly deleted.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> expireTime;
+
   /// Details about a HCX Cloud Manager appliance.
   /// Structure is documented below.
   late final pulumi.Output<List<PrivateCloudHcx>> hcxes;
+
   /// The location where the PrivateCloud should reside.
   late final pulumi.Output<String> location;
+
   /// The management cluster for this private cloud. This used for creating and managing the default cluster.
   /// Structure is documented below.
   late final pulumi.Output<PrivateCloudManagementCluster> managementCluster;
+
   /// The ID of the PrivateCloud.
   late final pulumi.Output<String> name;
+
   /// Network configuration in the consumer project with which the peering has to be done.
   /// Structure is documented below.
   late final pulumi.Output<PrivateCloudNetworkConfig> networkConfig;
+
   /// Details about a NSX Manager appliance.
   /// Structure is documented below.
   late final pulumi.Output<List<PrivateCloudNsx>> nsxes;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// While set true, deletionDelayHours value will be sent in the request even for zero value of the field. This field is only useful for setting 0 value to the deletionDelayHours field. It can be used both alone and together with deletion_delay_hours.
   late final pulumi.Output<bool?> sendDeletionDelayHoursIfZero;
+
   /// State of the appliance.
   /// Possible values are: `ACTIVE`, `CREATING`.
   late final pulumi.Output<String> state;
+
   /// Initial type of the private cloud.
   /// Possible values are: `STANDARD`, `TIME_LIMITED`, `STRETCHED`.
   late final pulumi.Output<String?> type;
+
   /// System-generated unique identifier for the resource.
   late final pulumi.Output<String> uid;
+
   /// Last update time of this resource.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
+
   /// Details about a vCenter Server management appliance.
   /// Structure is documented below.
   late final pulumi.Output<List<PrivateCloudVcenter>> vcenters;
@@ -813,30 +832,60 @@ class PrivateCloud extends pulumi.CustomResource {
     PrivateCloudArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/privateCloud:PrivateCloud',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vmwareengine/privateCloud:PrivateCloud',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionDelayHours = registerOutput<int?>('deletionDelayHours');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    hcxes = registerOutput<List<PrivateCloudHcx>>('hcxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudHcx>(guardedValue, (value) => PrivateCloudHcx.fromMap((value as Map).cast<String, dynamic>())); });
+    hcxes = registerOutput<List<PrivateCloudHcx>>(
+      'hcxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudHcx.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementCluster = registerOutput<PrivateCloudManagementCluster>('managementCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudManagementCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementCluster = registerOutput<PrivateCloudManagementCluster>(
+      'managementCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateCloudManagementCluster.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<PrivateCloudNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nsxes = registerOutput<List<PrivateCloudNsx>>('nsxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudNsx>(guardedValue, (value) => PrivateCloudNsx.fromMap((value as Map).cast<String, dynamic>())); });
+    networkConfig = registerOutput<PrivateCloudNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateCloudNetworkConfig.fromMap),
+    );
+    nsxes = registerOutput<List<PrivateCloudNsx>>(
+      'nsxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudNsx.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    sendDeletionDelayHoursIfZero = registerOutput<bool?>('sendDeletionDelayHoursIfZero');
+    sendDeletionDelayHoursIfZero = registerOutput<bool?>(
+      'sendDeletionDelayHoursIfZero',
+    );
     state = registerOutput<String>('state');
     type = registerOutput<String?>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    vcenters = registerOutput<List<PrivateCloudVcenter>>('vcenters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudVcenter>(guardedValue, (value) => PrivateCloudVcenter.fromMap((value as Map).cast<String, dynamic>())); });
+    vcenters = registerOutput<List<PrivateCloudVcenter>>(
+      'vcenters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudVcenter.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [PrivateCloud] resource's state with the given [name] and [id].
@@ -858,30 +907,60 @@ class PrivateCloud extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/privateCloud:PrivateCloud',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vmwareengine/privateCloud:PrivateCloud',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionDelayHours = registerOutput<int?>('deletionDelayHours');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    hcxes = registerOutput<List<PrivateCloudHcx>>('hcxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudHcx>(guardedValue, (value) => PrivateCloudHcx.fromMap((value as Map).cast<String, dynamic>())); });
+    hcxes = registerOutput<List<PrivateCloudHcx>>(
+      'hcxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudHcx.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementCluster = registerOutput<PrivateCloudManagementCluster>('managementCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudManagementCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementCluster = registerOutput<PrivateCloudManagementCluster>(
+      'managementCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateCloudManagementCluster.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<PrivateCloudNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nsxes = registerOutput<List<PrivateCloudNsx>>('nsxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudNsx>(guardedValue, (value) => PrivateCloudNsx.fromMap((value as Map).cast<String, dynamic>())); });
+    networkConfig = registerOutput<PrivateCloudNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateCloudNetworkConfig.fromMap),
+    );
+    nsxes = registerOutput<List<PrivateCloudNsx>>(
+      'nsxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudNsx.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    sendDeletionDelayHoursIfZero = registerOutput<bool?>('sendDeletionDelayHoursIfZero');
+    sendDeletionDelayHoursIfZero = registerOutput<bool?>(
+      'sendDeletionDelayHoursIfZero',
+    );
     this.state = registerOutput<String>('state');
     type = registerOutput<String?>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    vcenters = registerOutput<List<PrivateCloudVcenter>>('vcenters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudVcenter>(guardedValue, (value) => PrivateCloudVcenter.fromMap((value as Map).cast<String, dynamic>())); });
+    vcenters = registerOutput<List<PrivateCloudVcenter>>(
+      'vcenters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudVcenter.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PrivateCloud] resource.
@@ -899,18 +978,48 @@ class PrivateCloud extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    hcxes = registerOutput<List<PrivateCloudHcx>>('hcxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudHcx>(guardedValue, (value) => PrivateCloudHcx.fromMap((value as Map).cast<String, dynamic>())); });
+    hcxes = registerOutput<List<PrivateCloudHcx>>(
+      'hcxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudHcx.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementCluster = registerOutput<PrivateCloudManagementCluster>('managementCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudManagementCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<PrivateCloudNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateCloudNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nsxes = registerOutput<List<PrivateCloudNsx>>('nsxes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudNsx>(guardedValue, (value) => PrivateCloudNsx.fromMap((value as Map).cast<String, dynamic>())); });
+    managementCluster = registerOutput<PrivateCloudManagementCluster>(
+      'managementCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateCloudManagementCluster.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkConfig = registerOutput<PrivateCloudNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateCloudNetworkConfig.fromMap),
+    );
+    nsxes = registerOutput<List<PrivateCloudNsx>>(
+      'nsxes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudNsx.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    sendDeletionDelayHoursIfZero = registerOutput<bool?>('sendDeletionDelayHoursIfZero');
+    sendDeletionDelayHoursIfZero = registerOutput<bool?>(
+      'sendDeletionDelayHoursIfZero',
+    );
     state = registerOutput<String>('state');
     type = registerOutput<String?>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    vcenters = registerOutput<List<PrivateCloudVcenter>>('vcenters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateCloudVcenter>(guardedValue, (value) => PrivateCloudVcenter.fromMap((value as Map).cast<String, dynamic>())); });
+    vcenters = registerOutput<List<PrivateCloudVcenter>>(
+      'vcenters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrivateCloudVcenter.fromMap),
+      ),
+    );
   }
 }

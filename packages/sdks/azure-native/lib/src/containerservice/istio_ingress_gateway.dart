@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Istio ingress gateway configuration. For now, we support up to one external ingress gateway named `aks-istio-ingressgateway-external` and one internal ingress gateway named `aks-istio-ingressgateway-internal`.
-class IstioIngressGateway {
+class const IstioIngressGateway({
   /// Whether to enable the ingress gateway.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Mode of an ingress gateway.
-  final pulumi.Input<dynamic> mode;
-
-  /// Creates a new [IstioIngressGateway].
-  /// [enabled] Whether to enable the ingress gateway.
-  /// [mode] Mode of an ingress gateway.
-  const IstioIngressGateway({
-    required this.enabled,
-    required this.mode,
-  });
-
+  required final pulumi.Input<dynamic> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'mode': mode,
-    };
+    return <String, dynamic>{'enabled': enabled, 'mode': mode};
   }
 
-  factory IstioIngressGateway.fromMap(Map<String, dynamic> map) {
-    return IstioIngressGateway(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      mode: pulumi.Input.fromValue(map['mode']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      mode: pulumi.decodeInput(map['mode'], (value) => value),
     );
   }
 }

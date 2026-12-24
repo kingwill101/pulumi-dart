@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerlessSecurityConfigIamIdentityCenterOption {
+class const GetServerlessSecurityConfigIamIdentityCenterOption({
   /// Group attribute for this SAML integration.
-  final pulumi.Input<String> groupAttribute;
+  required final pulumi.Input<String> groupAttribute,
+
   /// ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
-  final pulumi.Input<String> instanceArn;
+  required final pulumi.Input<String> instanceArn,
+
   /// User attribute for this SAML integration.
-  final pulumi.Input<String> userAttribute;
-
-  /// Creates a new [GetServerlessSecurityConfigIamIdentityCenterOption].
-  /// [groupAttribute] Group attribute for this SAML integration.
-  /// [instanceArn] ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
-  /// [userAttribute] User attribute for this SAML integration.
-  const GetServerlessSecurityConfigIamIdentityCenterOption({
-    required this.groupAttribute,
-    required this.instanceArn,
-    required this.userAttribute,
-  });
-
+  required final pulumi.Input<String> userAttribute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupAttribute': groupAttribute,
@@ -28,11 +20,17 @@ class GetServerlessSecurityConfigIamIdentityCenterOption {
     };
   }
 
-  factory GetServerlessSecurityConfigIamIdentityCenterOption.fromMap(Map<String, dynamic> map) {
-    return GetServerlessSecurityConfigIamIdentityCenterOption(
-      groupAttribute: pulumi.Input.fromValue(map['groupAttribute'] as String),
-      instanceArn: pulumi.Input.fromValue(map['instanceArn'] as String),
-      userAttribute: pulumi.Input.fromValue(map['userAttribute'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupAttribute: pulumi.decodeInput(
+        map['groupAttribute'],
+        pulumi.decodeString,
+      ),
+      instanceArn: pulumi.decodeInput(map['instanceArn'], pulumi.decodeString),
+      userAttribute: pulumi.decodeInput(
+        map['userAttribute'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

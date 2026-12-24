@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details on the Estimated External Storage for AVS Assessment.
-class AvsEstimatedExternalStorageResponse {
+class const AvsEstimatedExternalStorageResponse({
   /// Total monthly cost for type of storage.
-  final pulumi.Input<double?>? monthlyPrice;
+  final pulumi.Input<double?>? monthlyPrice,
+
   /// Recommended External Storage.
-  final pulumi.Input<String?>? storageType;
+  final pulumi.Input<String?>? storageType,
+
   /// Predicted storage utilization.
-  final pulumi.Input<double?>? storageUtilization;
+  final pulumi.Input<double?>? storageUtilization,
+
   /// Predicted total Storage used in GB.
-  final pulumi.Input<double?>? totalStorageInGB;
-
-  /// Creates a new [AvsEstimatedExternalStorageResponse].
-  /// [monthlyPrice] Total monthly cost for type of storage.
-  /// [storageType] Recommended External Storage.
-  /// [storageUtilization] Predicted storage utilization.
-  /// [totalStorageInGB] Predicted total Storage used in GB.
-  const AvsEstimatedExternalStorageResponse({
-    this.monthlyPrice,
-    this.storageType,
-    this.storageUtilization,
-    this.totalStorageInGB,
-  });
-
+  final pulumi.Input<double?>? totalStorageInGB,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monthlyPrice': ?monthlyPrice,
@@ -34,12 +25,24 @@ class AvsEstimatedExternalStorageResponse {
     };
   }
 
-  factory AvsEstimatedExternalStorageResponse.fromMap(Map<String, dynamic> map) {
-    return AvsEstimatedExternalStorageResponse(
-      monthlyPrice: (() { final guardedValue = map['monthlyPrice']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      storageType: (() { final guardedValue = map['storageType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageUtilization: (() { final guardedValue = map['storageUtilization']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      totalStorageInGB: (() { final guardedValue = map['totalStorageInGB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monthlyPrice: pulumi.decodeOptionalInput(
+        map['monthlyPrice'],
+        pulumi.decodeNumber,
+      ),
+      storageType: pulumi.decodeOptionalInput(
+        map['storageType'],
+        pulumi.decodeString,
+      ),
+      storageUtilization: pulumi.decodeOptionalInput(
+        map['storageUtilization'],
+        pulumi.decodeNumber,
+      ),
+      totalStorageInGB: pulumi.decodeOptionalInput(
+        map['totalStorageInGB'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

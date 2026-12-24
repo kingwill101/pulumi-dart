@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHistory.
 /// {@endtemplate}
 /// {@macro pulumi_toolresults_v1beta3_get_history_args_doc}
-class GetHistoryArgs {
-  final pulumi.Input<String> historyId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHistoryArgs].
-  /// [historyId] Required.
-  /// [project] Optional.
-  const GetHistoryArgs({
-    required this.historyId,
-    this.project,
-  });
-
+class const GetHistoryArgs({
+  required final pulumi.Input<String> historyId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'historyId': historyId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'historyId': historyId, 'project': ?project};
   }
 
-  factory GetHistoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetHistoryArgs(
-      historyId: pulumi.Input.fromValue(map['historyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      historyId: pulumi.decodeInput(map['historyId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

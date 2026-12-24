@@ -2,30 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDistributionTenantCustomizationWebAcl {
-  final pulumi.Input<String> action;
+class const GetDistributionTenantCustomizationWebAcl({
+  required final pulumi.Input<String> action,
+
   /// ARN for the distribution tenant.
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [GetDistributionTenantCustomizationWebAcl].
-  /// [action] Required.
-  /// [arn] ARN for the distribution tenant.
-  const GetDistributionTenantCustomizationWebAcl({
-    required this.action,
-    required this.arn,
-  });
-
+  required final pulumi.Input<String> arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'arn': arn,
-    };
+    return <String, dynamic>{'action': action, 'arn': arn};
   }
 
-  factory GetDistributionTenantCustomizationWebAcl.fromMap(Map<String, dynamic> map) {
-    return GetDistributionTenantCustomizationWebAcl(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      arn: pulumi.Input.fromValue(map['arn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
     );
   }
 }

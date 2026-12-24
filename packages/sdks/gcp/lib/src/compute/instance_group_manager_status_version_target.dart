@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerStatusVersionTarget {
+class const InstanceGroupManagerStatusVersionTarget({
   /// A bit indicating whether version target has been reached in this managed instance group, i.e. all instances are in their target version. Instances' target version are specified by version field on Instance Group Manager.
-  final pulumi.Input<bool?>? isReached;
-
-  /// Creates a new [InstanceGroupManagerStatusVersionTarget].
-  /// [isReached] A bit indicating whether version target has been reached in this managed instance group, i.e. all instances are in their target version. Instances' target version are specified by version field on Instance Group Manager.
-  const InstanceGroupManagerStatusVersionTarget({
-    this.isReached,
-  });
-
+  final pulumi.Input<bool?>? isReached,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isReached': ?isReached,
-    };
+    return <String, dynamic>{'isReached': ?isReached};
   }
 
-  factory InstanceGroupManagerStatusVersionTarget.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerStatusVersionTarget(
-      isReached: (() { final guardedValue = map['isReached']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isReached: pulumi.decodeOptionalInput(
+        map['isReached'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

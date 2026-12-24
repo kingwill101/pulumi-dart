@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_run_args.dart';
 import 'pipeline_run_request_response.dart';
 import 'pipeline_run_response_response.dart';
@@ -430,18 +431,25 @@ import 'system_data_response.dart';
 class PipelineRun extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// How the pipeline run should be forced to recreate even if the pipeline run configuration has not changed.
   late final pulumi.Output<String?> forceUpdateTag;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of a pipeline run.
   late final pulumi.Output<String> provisioningState;
+
   /// The request parameters for a pipeline run.
   late final pulumi.Output<PipelineRunRequestResponse?> request;
+
   /// The response of a pipeline run.
   late final pulumi.Output<PipelineRunResponseResponse> response;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource.
   late final pulumi.Output<String> type;
 
@@ -454,18 +462,30 @@ class PipelineRun extends pulumi.CustomResource {
     PipelineRunArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:containerregistry:PipelineRun',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:containerregistry:PipelineRun',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    request = registerOutput<PipelineRunRequestResponse?>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineRunRequestResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    response = registerOutput<PipelineRunResponseResponse>('response', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineRunResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    request = registerOutput<PipelineRunRequestResponse?>(
+      'request',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineRunRequestResponse.fromMap),
+    );
+    response = registerOutput<PipelineRunResponseResponse>(
+      'response',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineRunResponseResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -480,11 +500,23 @@ class PipelineRun extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    request = registerOutput<PipelineRunRequestResponse?>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineRunRequestResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    response = registerOutput<PipelineRunResponseResponse>('response', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineRunResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    request = registerOutput<PipelineRunRequestResponse?>(
+      'request',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineRunRequestResponse.fromMap),
+    );
+    response = registerOutput<PipelineRunResponseResponse>(
+      'response',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineRunResponseResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

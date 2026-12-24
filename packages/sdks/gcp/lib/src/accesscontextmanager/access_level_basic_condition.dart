@@ -1,15 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_level_basic_condition_device_policy.dart';
 import 'access_level_basic_condition_vpc_network_source.dart';
 
-class AccessLevelBasicCondition {
+class const AccessLevelBasicCondition({
   /// Device specific restrictions, all restrictions must hold for
   /// the Condition to be true. If not specified, all devices are
   /// allowed.
   /// Structure is documented below.
-  final pulumi.Input<AccessLevelBasicConditionDevicePolicy?>? devicePolicy;
+  final pulumi.Input<AccessLevelBasicConditionDevicePolicy?>? devicePolicy,
+
   /// A list of CIDR block IP subnetwork specification. May be IPv4
   /// or IPv6.
   /// Note that for a CIDR IP address block, the specified IP address
@@ -20,7 +22,8 @@ class AccessLevelBasicCondition {
   /// is not. The originating IP of a request must be in one of the
   /// listed subnets in order for this Condition to be true.
   /// If empty, all IP addresses are allowed.
-  final pulumi.Input<List<String>?>? ipSubnetworks;
+  final pulumi.Input<List<String>?>? ipSubnetworks,
+
   /// An allowed list of members (users, service accounts).
   /// Using groups is not supported yet.
   /// The signed-in user originating the request must be a part of one
@@ -28,64 +31,87 @@ class AccessLevelBasicCondition {
   /// from any user (logged in/not logged in, not present in any
   /// groups, etc.).
   /// Formats: `user:{emailid}`, `serviceAccount:{emailid}`
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// Whether to negate the Condition. If true, the Condition becomes
   /// a NAND over its non-empty fields, each field must be false for
   /// the Condition overall to be satisfied. Defaults to false.
-  final pulumi.Input<bool?>? negate;
+  final pulumi.Input<bool?>? negate,
+
   /// The request must originate from one of the provided
   /// countries/regions.
   /// Format: A valid ISO 3166-1 alpha-2 code.
-  final pulumi.Input<List<String>?>? regions;
+  final pulumi.Input<List<String>?>? regions,
+
   /// A list of other access levels defined in the same Policy,
   /// referenced by resource name. Referencing an AccessLevel which
   /// does not exist is an error. All access levels listed must be
   /// granted for the Condition to be true.
   /// Format: accessPolicies/{policy_id}/accessLevels/{short_name}
-  final pulumi.Input<List<String>?>? requiredAccessLevels;
+  final pulumi.Input<List<String>?>? requiredAccessLevels,
+
   /// The request must originate from one of the provided VPC networks in Google Cloud. Cannot specify this field together with `ipSubnetworks`.
   /// Structure is documented below.
-  final pulumi.Input<List<AccessLevelBasicConditionVpcNetworkSource>?>? vpcNetworkSources;
-
-  /// Creates a new [AccessLevelBasicCondition].
-  /// [devicePolicy] Device specific restrictions, all restrictions must hold for
-  /// [ipSubnetworks] A list of CIDR block IP subnetwork specification. May be IPv4
-  /// [members] An allowed list of members (users, service accounts).
-  /// [negate] Whether to negate the Condition. If true, the Condition becomes
-  /// [regions] The request must originate from one of the provided
-  /// [requiredAccessLevels] A list of other access levels defined in the same Policy,
-  /// [vpcNetworkSources] The request must originate from one of the provided VPC networks in Google Cloud. Cannot specify this field together with `ipSubnetworks`.
-  const AccessLevelBasicCondition({
-    this.devicePolicy,
-    this.ipSubnetworks,
-    this.members,
-    this.negate,
-    this.regions,
-    this.requiredAccessLevels,
-    this.vpcNetworkSources,
-  });
-
+  final pulumi.Input<List<AccessLevelBasicConditionVpcNetworkSource>?>?
+  vpcNetworkSources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'devicePolicy': ?pulumi.Input.mapOptionalInputValue<AccessLevelBasicConditionDevicePolicy, Map<String, dynamic>>(devicePolicy, (value) => value.toMap()),
+      'devicePolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccessLevelBasicConditionDevicePolicy,
+            Map<String, dynamic>
+          >(devicePolicy, (value) => value.toMap()),
       'ipSubnetworks': ?ipSubnetworks,
       'members': ?members,
       'negate': ?negate,
       'regions': ?regions,
       'requiredAccessLevels': ?requiredAccessLevels,
-      'vpcNetworkSources': ?pulumi.Input.mapOptionalInputValue<List<AccessLevelBasicConditionVpcNetworkSource>, List<Map<String, dynamic>>>(vpcNetworkSources, (value) => pulumi.Input.encodeList<AccessLevelBasicConditionVpcNetworkSource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'vpcNetworkSources':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AccessLevelBasicConditionVpcNetworkSource>,
+            List<Map<String, dynamic>>
+          >(
+            vpcNetworkSources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AccessLevelBasicConditionVpcNetworkSource,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory AccessLevelBasicCondition.fromMap(Map<String, dynamic> map) {
-    return AccessLevelBasicCondition(
-      devicePolicy: (() { final guardedValue = map['devicePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccessLevelBasicConditionDevicePolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ipSubnetworks: (() { final guardedValue = map['ipSubnetworks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      negate: (() { final guardedValue = map['negate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      requiredAccessLevels: (() { final guardedValue = map['requiredAccessLevels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vpcNetworkSources: (() { final guardedValue = map['vpcNetworkSources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AccessLevelBasicConditionVpcNetworkSource>(guardedValue, (value) => AccessLevelBasicConditionVpcNetworkSource.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devicePolicy: pulumi.decodeOptionalObjectInput(
+        map['devicePolicy'],
+        AccessLevelBasicConditionDevicePolicy.fromMap,
+      ),
+      ipSubnetworks: pulumi.decodeOptionalInput(
+        map['ipSubnetworks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      negate: pulumi.decodeOptionalInput(map['negate'], pulumi.decodeBool),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      requiredAccessLevels: pulumi.decodeOptionalInput(
+        map['requiredAccessLevels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcNetworkSources: pulumi.decodeOptionalInput(
+        map['vpcNetworkSources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessLevelBasicConditionVpcNetworkSource.fromMap,
+        ),
+      ),
     );
   }
 }

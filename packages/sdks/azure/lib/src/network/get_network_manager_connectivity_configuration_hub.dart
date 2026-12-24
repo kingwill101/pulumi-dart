@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkManagerConnectivityConfigurationHub {
+class const GetNetworkManagerConnectivityConfigurationHub({
   /// The resource ID used as hub in Hub and Spoke topology.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// The resource type used as hub in Hub and Spoke topology.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [GetNetworkManagerConnectivityConfigurationHub].
-  /// [resourceId] The resource ID used as hub in Hub and Spoke topology.
-  /// [resourceType] The resource type used as hub in Hub and Spoke topology.
-  const GetNetworkManagerConnectivityConfigurationHub({
-    required this.resourceId,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceId': resourceId,
@@ -23,10 +16,13 @@ class GetNetworkManagerConnectivityConfigurationHub {
     };
   }
 
-  factory GetNetworkManagerConnectivityConfigurationHub.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerConnectivityConfigurationHub(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

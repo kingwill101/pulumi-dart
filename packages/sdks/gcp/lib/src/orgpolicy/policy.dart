@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 import 'policy_dry_run_spec.dart';
 import 'policy_spec.dart';
@@ -1502,15 +1503,20 @@ class Policy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Dry-run policy. Audit-only policy, can be used to monitor how the policy would have impacted the existing and future resources if it's enforced.
   /// Structure is documented below.
   late final pulumi.Output<PolicyDryRunSpec?> dryRunSpec;
+
   /// Optional. An opaque tag indicating the current state of the policy, used for concurrency control. This 'etag' is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// Immutable. The resource name of the Policy. Must be one of the following forms, where constraintName is the name of the constraint which this Policy configures: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_id}/policies/{constraint_name}` * `organizations/{organization_id}/policies/{constraint_name}` For example, "projects/123/policies/compute.disableSerialPortAccess". Note: `projects/{project_id}/policies/{constraint_name}` is also an acceptable name for API requests, but responses will return the name using the equivalent project number.
   late final pulumi.Output<String> name;
+
   /// The parent of the resource.
   late final pulumi.Output<String> parent;
+
   /// Basic information about the Organization Policy.
   /// Structure is documented below.
   late final pulumi.Output<PolicySpec?> spec;
@@ -1519,22 +1525,26 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_orgpolicy_policy_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:orgpolicy/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:orgpolicy/policy:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dryRunSpec = registerOutput<PolicyDryRunSpec?>('dryRunSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDryRunSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dryRunSpec = registerOutput<PolicyDryRunSpec?>(
+      'dryRunSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDryRunSpec.fromMap),
+    );
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    spec = registerOutput<PolicySpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<PolicySpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySpec.fromMap),
+    );
   }
 
   /// Gets an existing [Policy] resource's state with the given [name] and [id].
@@ -1556,17 +1566,24 @@ class Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:orgpolicy/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:orgpolicy/policy:Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dryRunSpec = registerOutput<PolicyDryRunSpec?>('dryRunSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDryRunSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dryRunSpec = registerOutput<PolicyDryRunSpec?>(
+      'dryRunSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDryRunSpec.fromMap),
+    );
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    spec = registerOutput<PolicySpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<PolicySpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySpec.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Policy] resource.
@@ -1579,10 +1596,17 @@ class Policy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dryRunSpec = registerOutput<PolicyDryRunSpec?>('dryRunSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDryRunSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dryRunSpec = registerOutput<PolicyDryRunSpec?>(
+      'dryRunSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDryRunSpec.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    spec = registerOutput<PolicySpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<PolicySpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySpec.fromMap),
+    );
   }
 }

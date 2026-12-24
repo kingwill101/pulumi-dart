@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeliveryPipelineSerialPipelineStageDeployParameter {
+class const DeliveryPipelineSerialPipelineStageDeployParameter({
   /// Optional. Deploy parameters are applied to targets with match labels. If unspecified, deploy parameters are applied to all targets (including child targets of a multi-target).
-  final pulumi.Input<Map<String, String>?>? matchTargetLabels;
+  final pulumi.Input<Map<String, String>?>? matchTargetLabels,
+
   /// Required. Values are deploy parameters in key-value pairs.
-  final pulumi.Input<Map<String, String>> values;
-
-  /// Creates a new [DeliveryPipelineSerialPipelineStageDeployParameter].
-  /// [matchTargetLabels] Optional. Deploy parameters are applied to targets with match labels. If unspecified, deploy parameters are applied to all targets (including child targets of a multi-target).
-  /// [values] Required. Values are deploy parameters in key-value pairs.
-  const DeliveryPipelineSerialPipelineStageDeployParameter({
-    this.matchTargetLabels,
-    required this.values,
-  });
-
+  required final pulumi.Input<Map<String, String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchTargetLabels': ?matchTargetLabels,
@@ -23,10 +16,16 @@ class DeliveryPipelineSerialPipelineStageDeployParameter {
     };
   }
 
-  factory DeliveryPipelineSerialPipelineStageDeployParameter.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineSerialPipelineStageDeployParameter(
-      matchTargetLabels: (() { final guardedValue = map['matchTargetLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      values: pulumi.Input.fromValue((map['values'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchTargetLabels: pulumi.decodeOptionalInput(
+        map['matchTargetLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

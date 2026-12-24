@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ResourceSpec
-class ResourceSpec {
+class const ResourceSpec({
   /// The instance type that the image version runs on.
-  final pulumi.Input<dynamic>? instanceType;
+  final pulumi.Input<dynamic>? instanceType,
+
   /// The ARN of the SageMaker image that the image version belongs to.
-  final pulumi.Input<String?>? sageMakerImageArn;
+  final pulumi.Input<String?>? sageMakerImageArn,
+
   /// The ARN of the image version created on the instance.
-  final pulumi.Input<String?>? sageMakerImageVersionArn;
-
-  /// Creates a new [ResourceSpec].
-  /// [instanceType] The instance type that the image version runs on.
-  /// [sageMakerImageArn] The ARN of the SageMaker image that the image version belongs to.
-  /// [sageMakerImageVersionArn] The ARN of the image version created on the instance.
-  const ResourceSpec({
-    this.instanceType,
-    this.sageMakerImageArn,
-    this.sageMakerImageVersionArn,
-  });
-
+  final pulumi.Input<String?>? sageMakerImageVersionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': ?instanceType,
@@ -29,11 +21,20 @@ class ResourceSpec {
     };
   }
 
-  factory ResourceSpec.fromMap(Map<String, dynamic> map) {
-    return ResourceSpec(
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sageMakerImageArn: (() { final guardedValue = map['sageMakerImageArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sageMakerImageVersionArn: (() { final guardedValue = map['sageMakerImageVersionArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        (value) => value,
+      ),
+      sageMakerImageArn: pulumi.decodeOptionalInput(
+        map['sageMakerImageArn'],
+        pulumi.decodeString,
+      ),
+      sageMakerImageVersionArn: pulumi.decodeOptionalInput(
+        map['sageMakerImageVersionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

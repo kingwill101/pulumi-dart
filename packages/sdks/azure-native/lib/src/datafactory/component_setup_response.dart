@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The custom setup of installing 3rd party components.
-class ComponentSetupResponse {
+class const ComponentSetupResponse({
   /// The name of the 3rd party component.
-  final pulumi.Input<String> componentName;
+  required final pulumi.Input<String> componentName,
+
   /// The license key to activate the component.
-  final pulumi.Input<dynamic>? licenseKey;
+  final pulumi.Input<dynamic>? licenseKey,
+
   /// The type of custom setup.
   /// Expected value is 'ComponentSetup'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ComponentSetupResponse].
-  /// [componentName] The name of the 3rd party component.
-  /// [licenseKey] The license key to activate the component.
-  /// [type] The type of custom setup.
-  const ComponentSetupResponse({
-    required this.componentName,
-    this.licenseKey,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentName': componentName,
@@ -30,11 +22,17 @@ class ComponentSetupResponse {
     };
   }
 
-  factory ComponentSetupResponse.fromMap(Map<String, dynamic> map) {
-    return ComponentSetupResponse(
-      componentName: pulumi.Input.fromValue(map['componentName'] as String),
-      licenseKey: (() { final guardedValue = map['licenseKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentName: pulumi.decodeInput(
+        map['componentName'],
+        pulumi.decodeString,
+      ),
+      licenseKey: pulumi.decodeOptionalInput(
+        map['licenseKey'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

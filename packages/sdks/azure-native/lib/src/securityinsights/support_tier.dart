@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of support for content item
-enum SupportTier implements pulumi.PulumiEnum<String> {
+enum SupportTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMicrosoft("Microsoft"),
   valuePartner("Partner"),
   valueCommunity("Community");
 
-  const SupportTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SupportTier fromValue(String value) {
-    for (final item in SupportTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SupportTier value: $value');
-  }
+  static SupportTier fromValue(String value) => switch (value) {
+    "Microsoft" => .valueMicrosoft,
+    "Partner" => .valuePartner,
+    "Community" => .valueCommunity,
+    _ => throw ArgumentError('Unknown SupportTier value: $value'),
+  };
 }

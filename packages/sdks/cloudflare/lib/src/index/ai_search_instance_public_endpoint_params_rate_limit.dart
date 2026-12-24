@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiSearchInstancePublicEndpointParamsRateLimit {
-  final pulumi.Input<int?>? periodMs;
-  final pulumi.Input<int?>? requests;
+class const AiSearchInstancePublicEndpointParamsRateLimit({
+  final pulumi.Input<int?>? periodMs,
+  final pulumi.Input<int?>? requests,
+
   /// Available values: "fixed", "sliding".
-  final pulumi.Input<String?>? technique;
-
-  /// Creates a new [AiSearchInstancePublicEndpointParamsRateLimit].
-  /// [periodMs] Optional.
-  /// [requests] Optional.
-  /// [technique] Available values: "fixed", "sliding".
-  const AiSearchInstancePublicEndpointParamsRateLimit({
-    this.periodMs,
-    this.requests,
-    this.technique,
-  });
-
+  final pulumi.Input<String?>? technique,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'periodMs': ?periodMs,
@@ -26,11 +17,14 @@ class AiSearchInstancePublicEndpointParamsRateLimit {
     };
   }
 
-  factory AiSearchInstancePublicEndpointParamsRateLimit.fromMap(Map<String, dynamic> map) {
-    return AiSearchInstancePublicEndpointParamsRateLimit(
-      periodMs: (() { final guardedValue = map['periodMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      requests: (() { final guardedValue = map['requests']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      technique: (() { final guardedValue = map['technique']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      periodMs: pulumi.decodeOptionalInput(map['periodMs'], pulumi.decodeInt),
+      requests: pulumi.decodeOptionalInput(map['requests'], pulumi.decodeInt),
+      technique: pulumi.decodeOptionalInput(
+        map['technique'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

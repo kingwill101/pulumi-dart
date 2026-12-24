@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getADCCatalog.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_get_adccatalog_args_doc}
-class GetADCCatalogArgs {
+class const GetADCCatalogArgs({
   /// The name of the data catalog in the specified subscription and resource group.
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// The name of the resource group within the user's subscription. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetADCCatalogArgs].
-  /// [catalogName] The name of the data catalog in the specified subscription and resource group.
-  /// [resourceGroupName] The name of the resource group within the user's subscription. The name is case insensitive.
-  const GetADCCatalogArgs({
-    required this.catalogName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -27,10 +20,13 @@ class GetADCCatalogArgs {
     };
   }
 
-  factory GetADCCatalogArgs.fromMap(Map<String, dynamic> map) {
-    return GetADCCatalogArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

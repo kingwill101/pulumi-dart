@@ -1,34 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_disk_encryption_settings_disk_encryption_key.dart';
 import 'managed_disk_encryption_settings_key_encryption_key.dart';
 
-class ManagedDiskEncryptionSettings {
+class const ManagedDiskEncryptionSettings({
   /// A `diskEncryptionKey` block as defined above.
-  final pulumi.Input<ManagedDiskEncryptionSettingsDiskEncryptionKey> diskEncryptionKey;
+  required final pulumi.Input<ManagedDiskEncryptionSettingsDiskEncryptionKey>
+  diskEncryptionKey,
+
   /// A `keyEncryptionKey` block as defined below.
-  final pulumi.Input<ManagedDiskEncryptionSettingsKeyEncryptionKey?>? keyEncryptionKey;
-
-  /// Creates a new [ManagedDiskEncryptionSettings].
-  /// [diskEncryptionKey] A `diskEncryptionKey` block as defined above.
-  /// [keyEncryptionKey] A `keyEncryptionKey` block as defined below.
-  const ManagedDiskEncryptionSettings({
-    required this.diskEncryptionKey,
-    this.keyEncryptionKey,
-  });
-
+  final pulumi.Input<ManagedDiskEncryptionSettingsKeyEncryptionKey?>?
+  keyEncryptionKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'diskEncryptionKey': pulumi.Input.mapInputValue<ManagedDiskEncryptionSettingsDiskEncryptionKey, Map<String, dynamic>>(diskEncryptionKey, (value) => value.toMap()),
-      'keyEncryptionKey': ?pulumi.Input.mapOptionalInputValue<ManagedDiskEncryptionSettingsKeyEncryptionKey, Map<String, dynamic>>(keyEncryptionKey, (value) => value.toMap()),
+      'diskEncryptionKey':
+          pulumi.Input.mapInputValue<
+            ManagedDiskEncryptionSettingsDiskEncryptionKey,
+            Map<String, dynamic>
+          >(diskEncryptionKey, (value) => value.toMap()),
+      'keyEncryptionKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            ManagedDiskEncryptionSettingsKeyEncryptionKey,
+            Map<String, dynamic>
+          >(keyEncryptionKey, (value) => value.toMap()),
     };
   }
 
-  factory ManagedDiskEncryptionSettings.fromMap(Map<String, dynamic> map) {
-    return ManagedDiskEncryptionSettings(
-      diskEncryptionKey: pulumi.Input.fromValue(ManagedDiskEncryptionSettingsDiskEncryptionKey.fromMap((map['diskEncryptionKey']! as Map).cast<String, dynamic>())),
-      keyEncryptionKey: (() { final guardedValue = map['keyEncryptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ManagedDiskEncryptionSettingsKeyEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionKey: pulumi.decodeObjectInput(
+        map['diskEncryptionKey'],
+        ManagedDiskEncryptionSettingsDiskEncryptionKey.fromMap,
+      ),
+      keyEncryptionKey: pulumi.decodeOptionalObjectInput(
+        map['keyEncryptionKey'],
+        ManagedDiskEncryptionSettingsKeyEncryptionKey.fromMap,
+      ),
     );
   }
 }

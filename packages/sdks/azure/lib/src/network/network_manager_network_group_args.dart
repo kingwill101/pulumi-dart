@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkManagerNetworkGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_manager_network_group_network_manager_network_group_args_doc}
-class NetworkManagerNetworkGroupArgs {
+class const NetworkManagerNetworkGroupArgs({
   /// A description of the Network Manager Network Group.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The member type for the network group. Possible values are `Subnet` and `VirtualNetwork`. Defaults to `VirtualNetwork`.
   ///
   /// &gt; **Note:** `memberType` can be set to `Subnet` only if the parent Network Manager has `Routing` included in its `scopeAccesses`.
-  final pulumi.Input<String?>? memberType;
+  final pulumi.Input<String?>? memberType,
+
   /// Specifies the name which should be used for this Network Manager Network Group. Changing this forces a new Network Manager Network Group to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the Network Manager. Changing this forces a new Network Manager Network Group to be created.
-  final pulumi.Input<String> networkManagerId;
-
-  /// Creates a new [NetworkManagerNetworkGroupArgs].
-  /// [description] A description of the Network Manager Network Group.
-  /// [memberType] The member type for the network group. Possible values are `Subnet` and `VirtualNetwork`. Defaults to `VirtualNetwork`.
-  /// [name] Specifies the name which should be used for this Network Manager Network Group. Changing this forces a new Network Manager Network Group to be created.
-  /// [networkManagerId] Specifies the ID of the Network Manager. Changing this forces a new Network Manager Network Group to be created.
-  const NetworkManagerNetworkGroupArgs({
-    this.description,
-    this.memberType,
-    this.name,
-    required this.networkManagerId,
-  });
-
+  required final pulumi.Input<String> networkManagerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,12 +30,21 @@ class NetworkManagerNetworkGroupArgs {
     };
   }
 
-  factory NetworkManagerNetworkGroupArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkManagerNetworkGroupArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberType: (() { final guardedValue = map['memberType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkManagerId: pulumi.Input.fromValue(map['networkManagerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      memberType: pulumi.decodeOptionalInput(
+        map['memberType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeInput(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

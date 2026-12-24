@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_args.dart';
 import 'environment_high_availability_config.dart';
 import 'environment_state.dart';
@@ -757,40 +758,58 @@ import 'environment_timeouts.dart';
 class Environment extends pulumi.CustomResource {
   /// Whether to apply configuration changes during the preferred maintenance window instead of immediately.
   late final pulumi.Output<bool?> applyChangesDuringMaintenanceWindow;
+
   /// ARN of the Environment.
   late final pulumi.Output<String> arn;
+
   /// Description of the runtime environment.
   late final pulumi.Output<String?> description;
+
   /// Engine type must be `microfocus` or `bluage`.
   late final pulumi.Output<String> engineType;
+
   /// Specific version of the engine for the Environment.
   late final pulumi.Output<String> engineVersion;
+
   /// ID of the Environment.
   late final pulumi.Output<String> environmentId;
+
   /// Force update the environment even if applications are running.
   late final pulumi.Output<bool?> forceUpdate;
-  late final pulumi.Output<EnvironmentHighAvailabilityConfig?> highAvailabilityConfig;
+  late final pulumi.Output<EnvironmentHighAvailabilityConfig?>
+  highAvailabilityConfig;
+
   /// M2 Instance Type.
   late final pulumi.Output<String> instanceType;
+
   /// ARN of the KMS key to use for the Environment.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// ARN of the load balancer created by the Environment.
   late final pulumi.Output<String> loadBalancerArn;
+
   /// Name of the runtime environment. Must be unique within the account.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format `ddd:hh24:mi-ddd:hh24:mi` and must be less than 24 hours. If not provided a random value will be used.
   late final pulumi.Output<String> preferredMaintenanceWindow;
+
   /// Allow applications deployed to this environment to be publicly accessible.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of security group IDs.
   late final pulumi.Output<List<String>> securityGroupIds;
-  late final pulumi.Output<EnvironmentStorageConfiguration?> storageConfiguration;
+  late final pulumi.Output<EnvironmentStorageConfiguration?>
+  storageConfiguration;
+
   /// List of subnet IDs to deploy environment to.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Key-value tags for the place index. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -805,32 +824,76 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:m2/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    applyChangesDuringMaintenanceWindow = registerOutput<bool?>('applyChangesDuringMaintenanceWindow');
+         'aws:m2/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    applyChangesDuringMaintenanceWindow = registerOutput<bool?>(
+      'applyChangesDuringMaintenanceWindow',
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     engineType = registerOutput<String>('engineType');
     engineVersion = registerOutput<String>('engineVersion');
     environmentId = registerOutput<String>('environmentId');
     forceUpdate = registerOutput<bool?>('forceUpdate');
-    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>('highAvailabilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentHighAvailabilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>(
+      'highAvailabilityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentHighAvailabilityConfig.fromMap,
+      ),
+    );
     instanceType = registerOutput<String>('instanceType');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     loadBalancerArn = registerOutput<String>('loadBalancerArn');
     this.name = registerOutput<String>('name');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentStorageConfiguration.fromMap,
+      ),
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Environment] resource's state with the given [name] and [id].
@@ -852,32 +915,76 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:m2/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applyChangesDuringMaintenanceWindow = registerOutput<bool?>('applyChangesDuringMaintenanceWindow');
+         'aws:m2/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applyChangesDuringMaintenanceWindow = registerOutput<bool?>(
+      'applyChangesDuringMaintenanceWindow',
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     engineType = registerOutput<String>('engineType');
     engineVersion = registerOutput<String>('engineVersion');
     environmentId = registerOutput<String>('environmentId');
     forceUpdate = registerOutput<bool?>('forceUpdate');
-    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>('highAvailabilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentHighAvailabilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>(
+      'highAvailabilityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentHighAvailabilityConfig.fromMap,
+      ),
+    );
     instanceType = registerOutput<String>('instanceType');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     loadBalancerArn = registerOutput<String>('loadBalancerArn');
     this.name = registerOutput<String>('name');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentStorageConfiguration.fromMap,
+      ),
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Environment] resource.
@@ -889,26 +996,70 @@ class Environment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applyChangesDuringMaintenanceWindow = registerOutput<bool?>('applyChangesDuringMaintenanceWindow');
+    applyChangesDuringMaintenanceWindow = registerOutput<bool?>(
+      'applyChangesDuringMaintenanceWindow',
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     engineType = registerOutput<String>('engineType');
     engineVersion = registerOutput<String>('engineVersion');
     environmentId = registerOutput<String>('environmentId');
     forceUpdate = registerOutput<bool?>('forceUpdate');
-    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>('highAvailabilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentHighAvailabilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highAvailabilityConfig = registerOutput<EnvironmentHighAvailabilityConfig?>(
+      'highAvailabilityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentHighAvailabilityConfig.fromMap,
+      ),
+    );
     instanceType = registerOutput<String>('instanceType');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     loadBalancerArn = registerOutput<String>('loadBalancerArn');
-    this.name = registerOutput<String>('name');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    name = registerOutput<String>('name');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageConfiguration = registerOutput<EnvironmentStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentStorageConfiguration.fromMap,
+      ),
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
   }
 }

@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomerGatewayAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_customer_gateway_association_customer_gateway_association_args_doc}
-class CustomerGatewayAssociationArgs {
+class const CustomerGatewayAssociationArgs({
   /// ARN of the customer gateway.
-  final pulumi.Input<String> customerGatewayArn;
+  required final pulumi.Input<String> customerGatewayArn,
+
   /// ID of the device.
-  final pulumi.Input<String> deviceId;
+  required final pulumi.Input<String> deviceId,
+
   /// ID of the global network.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// ID of the link.
-  final pulumi.Input<String?>? linkId;
-
-  /// Creates a new [CustomerGatewayAssociationArgs].
-  /// [customerGatewayArn] ARN of the customer gateway.
-  /// [deviceId] ID of the device.
-  /// [globalNetworkId] ID of the global network.
-  /// [linkId] ID of the link.
-  const CustomerGatewayAssociationArgs({
-    required this.customerGatewayArn,
-    required this.deviceId,
-    required this.globalNetworkId,
-    this.linkId,
-  });
-
+  final pulumi.Input<String?>? linkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerGatewayArn': customerGatewayArn,
@@ -39,12 +30,18 @@ class CustomerGatewayAssociationArgs {
     };
   }
 
-  factory CustomerGatewayAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return CustomerGatewayAssociationArgs(
-      customerGatewayArn: pulumi.Input.fromValue(map['customerGatewayArn'] as String),
-      deviceId: pulumi.Input.fromValue(map['deviceId'] as String),
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      linkId: (() { final guardedValue = map['linkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerGatewayArn: pulumi.decodeInput(
+        map['customerGatewayArn'],
+        pulumi.decodeString,
+      ),
+      deviceId: pulumi.decodeInput(map['deviceId'], pulumi.decodeString),
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      linkId: pulumi.decodeOptionalInput(map['linkId'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecServiceCorsAllowOrigins {
+class const AppSpecServiceCorsAllowOrigins({
   /// Exact string match.
-  final pulumi.Input<String?>? exact;
+  final pulumi.Input<String?>? exact,
+
   /// Prefix-based match.
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? prefix,
+
   /// RE2 style regex-based match.
-  final pulumi.Input<String?>? regex;
-
-  /// Creates a new [AppSpecServiceCorsAllowOrigins].
-  /// [exact] Exact string match.
-  /// [prefix] Prefix-based match.
-  /// [regex] RE2 style regex-based match.
-  const AppSpecServiceCorsAllowOrigins({
-    this.exact,
-    this.prefix,
-    this.regex,
-  });
-
+  final pulumi.Input<String?>? regex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exact': ?exact,
@@ -28,11 +20,11 @@ class AppSpecServiceCorsAllowOrigins {
     };
   }
 
-  factory AppSpecServiceCorsAllowOrigins.fromMap(Map<String, dynamic> map) {
-    return AppSpecServiceCorsAllowOrigins(
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regex: (() { final guardedValue = map['regex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
+      regex: pulumi.decodeOptionalInput(map['regex'], pulumi.decodeString),
     );
   }
 }

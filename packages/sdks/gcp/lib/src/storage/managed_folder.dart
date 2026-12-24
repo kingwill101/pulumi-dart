@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_folder_args.dart';
 import 'managed_folder_rapid_cache_config.dart';
 import 'managed_folder_state.dart';
@@ -209,8 +210,10 @@ import 'managed_folder_state.dart';
 class ManagedFolder extends pulumi.CustomResource {
   /// The name of the bucket that contains the managed folder.
   late final pulumi.Output<String> bucket;
+
   /// The timestamp at which this managed folder was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -218,21 +221,27 @@ class ManagedFolder extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Allows the deletion of a managed folder even if contains
   /// objects. If a non-empty managed folder is deleted, any objects
   /// within the folder will remain in a simulated folder with the
   /// same name.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// The metadata generation of the managed folder.
   late final pulumi.Output<String> metageneration;
+
   /// The name of the managed folder expressed as a path. Must include
   /// trailing '/'. For example, `example_dir/example_dir2/`.
   late final pulumi.Output<String> name;
+
   /// Configuration options for the rapid cache of a managed folder.
   /// Structure is documented below.
   late final pulumi.Output<ManagedFolderRapidCacheConfig?> rapidCacheConfig;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The timestamp at which this managed folder was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -245,18 +254,24 @@ class ManagedFolder extends pulumi.CustomResource {
     ManagedFolderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/managedFolder:ManagedFolder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/managedFolder:ManagedFolder',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     metageneration = registerOutput<String>('metageneration');
     this.name = registerOutput<String>('name');
-    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>('rapidCacheConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderRapidCacheConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>(
+      'rapidCacheConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderRapidCacheConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -280,18 +295,24 @@ class ManagedFolder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/managedFolder:ManagedFolder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/managedFolder:ManagedFolder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     metageneration = registerOutput<String>('metageneration');
     this.name = registerOutput<String>('name');
-    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>('rapidCacheConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderRapidCacheConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>(
+      'rapidCacheConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderRapidCacheConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -310,8 +331,14 @@ class ManagedFolder extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     metageneration = registerOutput<String>('metageneration');
-    this.name = registerOutput<String>('name');
-    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>('rapidCacheConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderRapidCacheConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    rapidCacheConfig = registerOutput<ManagedFolderRapidCacheConfig?>(
+      'rapidCacheConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderRapidCacheConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     updateTime = registerOutput<String>('updateTime');
   }

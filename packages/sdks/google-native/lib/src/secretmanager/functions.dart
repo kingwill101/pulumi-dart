@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_secret_args.dart';
 import 'get_secret_iam_policy_args.dart';
 import 'get_secret_iam_policy_result.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:secretmanager/v1:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:secretmanager/v1:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Gets the access control policy for a secret. Returns empty policy if the secret exists and does not have a policy set.
@@ -55,11 +58,13 @@ pulumi.Output<GetSecretIamPolicyResult> getSecretIamPolicyOutput(
   GetSecretIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:secretmanager/v1:getSecretIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:secretmanager/v1:getSecretIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretIamPolicyResult.fromMap);
 }
 
 /// Gets metadata for a given Secret.
@@ -78,21 +83,25 @@ Future<GetSecretSecretmanagerV1beta1Result> getSecretSecretmanagerV1beta1(
   return GetSecretSecretmanagerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSecretSecretmanagerV1beta1Result> getSecretSecretmanagerV1beta1Output(
+pulumi.Output<GetSecretSecretmanagerV1beta1Result>
+getSecretSecretmanagerV1beta1Output(
   GetSecretSecretmanagerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:secretmanager/v1beta1:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretSecretmanagerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:secretmanager/v1beta1:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretSecretmanagerV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a secret. Returns empty policy if the secret exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_secretmanager_v1beta1_get_secret_iam_policy_secretmanager_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSecretIamPolicySecretmanagerV1beta1Result> getSecretIamPolicySecretmanagerV1beta1(
+Future<GetSecretIamPolicySecretmanagerV1beta1Result>
+getSecretIamPolicySecretmanagerV1beta1(
   GetSecretIamPolicySecretmanagerV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -105,13 +114,16 @@ Future<GetSecretIamPolicySecretmanagerV1beta1Result> getSecretIamPolicySecretman
   return GetSecretIamPolicySecretmanagerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSecretIamPolicySecretmanagerV1beta1Result> getSecretIamPolicySecretmanagerV1beta1Output(
+pulumi.Output<GetSecretIamPolicySecretmanagerV1beta1Result>
+getSecretIamPolicySecretmanagerV1beta1Output(
   GetSecretIamPolicySecretmanagerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:secretmanager/v1beta1:getSecretIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretIamPolicySecretmanagerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:secretmanager/v1beta1:getSecretIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretIamPolicySecretmanagerV1beta1Result.fromMap);
 }

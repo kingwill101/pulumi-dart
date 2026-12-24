@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendServiceFabricClusterServerX509Name {
+class const BackendServiceFabricClusterServerX509Name({
   /// The thumbprint for the issuer of the certificate.
-  final pulumi.Input<String> issuerCertificateThumbprint;
+  required final pulumi.Input<String> issuerCertificateThumbprint,
+
   /// The common name of the certificate.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [BackendServiceFabricClusterServerX509Name].
-  /// [issuerCertificateThumbprint] The thumbprint for the issuer of the certificate.
-  /// [name] The common name of the certificate.
-  const BackendServiceFabricClusterServerX509Name({
-    required this.issuerCertificateThumbprint,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'issuerCertificateThumbprint': issuerCertificateThumbprint,
@@ -23,10 +16,13 @@ class BackendServiceFabricClusterServerX509Name {
     };
   }
 
-  factory BackendServiceFabricClusterServerX509Name.fromMap(Map<String, dynamic> map) {
-    return BackendServiceFabricClusterServerX509Name(
-      issuerCertificateThumbprint: pulumi.Input.fromValue(map['issuerCertificateThumbprint'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuerCertificateThumbprint: pulumi.decodeInput(
+        map['issuerCertificateThumbprint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

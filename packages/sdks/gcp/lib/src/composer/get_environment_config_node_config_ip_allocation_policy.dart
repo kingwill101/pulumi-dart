@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEnvironmentConfigNodeConfigIpAllocationPolicy {
+class const GetEnvironmentConfigNodeConfigIpAllocationPolicy({
   /// The IP address range used to allocate IP addresses to pods in the cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. /14) to have GKE choose a range with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use. Specify either clusterSecondaryRangeName or clusterIpv4CidrBlock but not both.
-  final pulumi.Input<String> clusterIpv4CidrBlock;
+  required final pulumi.Input<String> clusterIpv4CidrBlock,
+
   /// The name of the cluster's secondary range used to allocate IP addresses to pods. Specify either clusterSecondaryRangeName or clusterIpv4CidrBlock but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true.
-  final pulumi.Input<String> clusterSecondaryRangeName;
+  required final pulumi.Input<String> clusterSecondaryRangeName,
+
   /// The IP address range used to allocate IP addresses in this cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. /14) to have GKE choose a range with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use. Specify either servicesSecondaryRangeName or servicesIpv4CidrBlock but not both.
-  final pulumi.Input<String> servicesIpv4CidrBlock;
+  required final pulumi.Input<String> servicesIpv4CidrBlock,
+
   /// The name of the services' secondary range used to allocate IP addresses to the cluster. Specify either servicesSecondaryRangeName or servicesIpv4CidrBlock but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true.
-  final pulumi.Input<String> servicesSecondaryRangeName;
+  required final pulumi.Input<String> servicesSecondaryRangeName,
+
   /// Whether or not to enable Alias IPs in the GKE cluster. If true, a VPC-native cluster is created. Defaults to true if the ipAllocationPolicy block is present in config. This field is only supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. Environments in newer versions always use VPC-native GKE clusters.
-  final pulumi.Input<bool> useIpAliases;
-
-  /// Creates a new [GetEnvironmentConfigNodeConfigIpAllocationPolicy].
-  /// [clusterIpv4CidrBlock] The IP address range used to allocate IP addresses to pods in the cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. /14) to have GKE choose a range with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use. Specify either clusterSecondaryRangeName or clusterIpv4CidrBlock but not both.
-  /// [clusterSecondaryRangeName] The name of the cluster's secondary range used to allocate IP addresses to pods. Specify either clusterSecondaryRangeName or clusterIpv4CidrBlock but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true.
-  /// [servicesIpv4CidrBlock] The IP address range used to allocate IP addresses in this cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. /14) to have GKE choose a range with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use. Specify either servicesSecondaryRangeName or servicesIpv4CidrBlock but not both.
-  /// [servicesSecondaryRangeName] The name of the services' secondary range used to allocate IP addresses to the cluster. Specify either servicesSecondaryRangeName or servicesIpv4CidrBlock but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when useIpAliases is true.
-  /// [useIpAliases] Whether or not to enable Alias IPs in the GKE cluster. If true, a VPC-native cluster is created. Defaults to true if the ipAllocationPolicy block is present in config. This field is only supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. Environments in newer versions always use VPC-native GKE clusters.
-  const GetEnvironmentConfigNodeConfigIpAllocationPolicy({
-    required this.clusterIpv4CidrBlock,
-    required this.clusterSecondaryRangeName,
-    required this.servicesIpv4CidrBlock,
-    required this.servicesSecondaryRangeName,
-    required this.useIpAliases,
-  });
-
+  required final pulumi.Input<bool> useIpAliases,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterIpv4CidrBlock': clusterIpv4CidrBlock,
@@ -38,13 +28,25 @@ class GetEnvironmentConfigNodeConfigIpAllocationPolicy {
     };
   }
 
-  factory GetEnvironmentConfigNodeConfigIpAllocationPolicy.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentConfigNodeConfigIpAllocationPolicy(
-      clusterIpv4CidrBlock: pulumi.Input.fromValue(map['clusterIpv4CidrBlock'] as String),
-      clusterSecondaryRangeName: pulumi.Input.fromValue(map['clusterSecondaryRangeName'] as String),
-      servicesIpv4CidrBlock: pulumi.Input.fromValue(map['servicesIpv4CidrBlock'] as String),
-      servicesSecondaryRangeName: pulumi.Input.fromValue(map['servicesSecondaryRangeName'] as String),
-      useIpAliases: pulumi.Input.fromValue(map['useIpAliases'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterIpv4CidrBlock: pulumi.decodeInput(
+        map['clusterIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      clusterSecondaryRangeName: pulumi.decodeInput(
+        map['clusterSecondaryRangeName'],
+        pulumi.decodeString,
+      ),
+      servicesIpv4CidrBlock: pulumi.decodeInput(
+        map['servicesIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      servicesSecondaryRangeName: pulumi.decodeInput(
+        map['servicesSecondaryRangeName'],
+        pulumi.decodeString,
+      ),
+      useIpAliases: pulumi.decodeInput(map['useIpAliases'], pulumi.decodeBool),
     );
   }
 }

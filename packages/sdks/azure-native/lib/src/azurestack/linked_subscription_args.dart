@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LinkedSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_linked_subscription_args_doc}
-class LinkedSubscriptionArgs {
+class const LinkedSubscriptionArgs({
   /// The identifier associated with the device subscription.
-  final pulumi.Input<String> linkedSubscriptionId;
+  required final pulumi.Input<String> linkedSubscriptionId,
+
   /// Name of the Linked Subscription resource.
-  final pulumi.Input<String?>? linkedSubscriptionName;
+  final pulumi.Input<String?>? linkedSubscriptionName,
+
   /// Location of the resource.
-  final pulumi.Input<dynamic>? location;
+  final pulumi.Input<dynamic>? location,
+
   /// The identifier associated with the device registration.
-  final pulumi.Input<String> registrationResourceId;
+  required final pulumi.Input<String> registrationResourceId,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [LinkedSubscriptionArgs].
-  /// [linkedSubscriptionId] The identifier associated with the device subscription.
-  /// [linkedSubscriptionName] Name of the Linked Subscription resource.
-  /// [location] Location of the resource.
-  /// [registrationResourceId] The identifier associated with the device registration.
-  /// [resourceGroup] Name of the resource group.
-  const LinkedSubscriptionArgs({
-    required this.linkedSubscriptionId,
-    this.linkedSubscriptionName,
-    this.location,
-    required this.registrationResourceId,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedSubscriptionId': linkedSubscriptionId,
@@ -42,13 +32,25 @@ class LinkedSubscriptionArgs {
     };
   }
 
-  factory LinkedSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return LinkedSubscriptionArgs(
-      linkedSubscriptionId: pulumi.Input.fromValue(map['linkedSubscriptionId'] as String),
-      linkedSubscriptionName: (() { final guardedValue = map['linkedSubscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      registrationResourceId: pulumi.Input.fromValue(map['registrationResourceId'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedSubscriptionId: pulumi.decodeInput(
+        map['linkedSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      linkedSubscriptionName: pulumi.decodeOptionalInput(
+        map['linkedSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(map['location'], (value) => value),
+      registrationResourceId: pulumi.decodeInput(
+        map['registrationResourceId'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

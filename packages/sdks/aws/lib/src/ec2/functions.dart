@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ami_args.dart';
 import 'get_ami_ids_args.dart';
 import 'get_ami_ids_result.dart';
@@ -403,11 +404,13 @@ pulumi.Output<GetAmiResult> getAmiOutput(
   GetAmiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getAmi:getAmi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAmiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getAmi:getAmi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAmiResult.fromMap);
 }
 
 /// Use this data source to get a list of AMI IDs matching the specified criteria.
@@ -578,11 +581,13 @@ pulumi.Output<GetAmiIdsResult> getAmiIdsOutput(
   GetAmiIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getAmiIds:getAmiIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAmiIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getAmiIds:getAmiIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAmiIdsResult.fromMap);
 }
 
 /// Information about a single EC2 Capacity Block Offering.
@@ -735,11 +740,13 @@ pulumi.Output<GetCapacityBlockOfferingResult> getCapacityBlockOfferingOutput(
   GetCapacityBlockOfferingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getCapacityBlockOffering:getCapacityBlockOffering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityBlockOfferingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getCapacityBlockOffering:getCapacityBlockOffering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityBlockOfferingResult.fromMap);
 }
 
 /// Information about an existing EC2 Capacity Block reservation.
@@ -1176,15 +1183,18 @@ Future<GetCapacityBlockReservationResult> getCapacityBlockReservation(
   return GetCapacityBlockReservationResult.fromMap(result);
 }
 
-pulumi.Output<GetCapacityBlockReservationResult> getCapacityBlockReservationOutput(
+pulumi.Output<GetCapacityBlockReservationResult>
+getCapacityBlockReservationOutput(
   GetCapacityBlockReservationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getCapacityBlockReservation:getCapacityBlockReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityBlockReservationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getCapacityBlockReservation:getCapacityBlockReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityBlockReservationResult.fromMap);
 }
 
 /// Provides details about a specific EC2 Customer-Owned IP Pool.
@@ -1334,11 +1344,13 @@ pulumi.Output<GetCoipPoolResult> getCoipPoolOutput(
   GetCoipPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getCoipPool:getCoipPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCoipPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getCoipPool:getCoipPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCoipPoolResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Customer-Owned IP Pools, such as their identifiers.
@@ -1473,11 +1485,13 @@ pulumi.Output<GetCoipPoolsResult> getCoipPoolsOutput(
   GetCoipPoolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getCoipPools:getCoipPools',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCoipPoolsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getCoipPools:getCoipPools',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCoipPoolsResult.fromMap);
 }
 
 /// Get an existing AWS Customer Gateway.
@@ -1729,11 +1743,13 @@ pulumi.Output<GetCustomerGatewayResult> getCustomerGatewayOutput(
   GetCustomerGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getCustomerGateway:getCustomerGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomerGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getCustomerGateway:getCustomerGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomerGatewayResult.fromMap);
 }
 
 /// Use this data source to get information about an EC2 Dedicated Host.
@@ -2033,11 +2049,13 @@ pulumi.Output<GetDedicatedHostResult> getDedicatedHostOutput(
   GetDedicatedHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getDedicatedHost:getDedicatedHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getDedicatedHost:getDedicatedHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHostResult.fromMap);
 }
 
 /// Provides a list of Elastic IPs in a region.
@@ -2203,11 +2221,13 @@ pulumi.Output<GetEipsResult> getEipsOutput(
   GetEipsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getEips:getEips',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEipsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getEips:getEips',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEipsResult.fromMap);
 }
 
 /// `aws.ec2.Eip` provides details about a specific Elastic IP.
@@ -2688,11 +2708,13 @@ pulumi.Output<GetElasticIpResult> getElasticIpOutput(
   GetElasticIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getElasticIp:getElasticIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getElasticIp:getElasticIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticIpResult.fromMap);
 }
 
 /// Provides a list of EC2 Dedicated Host IDs matching the provided filters. More information about Dedicated Hosts can be found in the [EC2 User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html).
@@ -3035,11 +3057,13 @@ pulumi.Output<GetHostsResult> getHostsOutput(
   GetHostsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getHosts:getHosts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getHosts:getHosts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostsResult.fromMap);
 }
 
 /// Use this data source to get the ID of an Amazon EC2 Instance for use in other resources.
@@ -3242,11 +3266,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstance:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstance:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Get characteristics for a single EC2 Instance Type.
@@ -3371,11 +3397,13 @@ pulumi.Output<GetInstanceTypeResult> getInstanceTypeOutput(
   GetInstanceTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstanceType:getInstanceType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstanceType:getInstanceType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTypeResult.fromMap);
 }
 
 /// Information about single EC2 Instance Type Offering.
@@ -3568,11 +3596,13 @@ pulumi.Output<GetInstanceTypeOfferingResult> getInstanceTypeOfferingOutput(
   GetInstanceTypeOfferingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstanceTypeOffering:getInstanceTypeOffering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTypeOfferingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstanceTypeOffering:getInstanceTypeOffering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTypeOfferingResult.fromMap);
 }
 
 /// Information about EC2 Instance Type Offerings.
@@ -3786,11 +3816,13 @@ pulumi.Output<GetInstanceTypeOfferingsResult> getInstanceTypeOfferingsOutput(
   GetInstanceTypeOfferingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstanceTypeOfferings:getInstanceTypeOfferings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTypeOfferingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstanceTypeOfferings:getInstanceTypeOfferings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTypeOfferingsResult.fromMap);
 }
 
 /// Information about EC2 Instance Types.
@@ -4063,11 +4095,13 @@ pulumi.Output<GetInstanceTypesResult> getInstanceTypesOutput(
   GetInstanceTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstanceTypes:getInstanceTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstanceTypes:getInstanceTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTypesResult.fromMap);
 }
 
 /// Use this data source to get IDs or IPs of Amazon EC2 instances to be referenced elsewhere,
@@ -4326,11 +4360,13 @@ pulumi.Output<GetInstancesResult> getInstancesOutput(
   GetInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInstances:getInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstancesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInstances:getInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstancesResult.fromMap);
 }
 
 /// `aws.ec2.InternetGateway` provides details about a specific Internet Gateway.
@@ -4507,11 +4543,13 @@ pulumi.Output<GetInternetGatewayResult> getInternetGatewayOutput(
   GetInternetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getInternetGateway:getInternetGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInternetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getInternetGateway:getInternetGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInternetGatewayResult.fromMap);
 }
 
 /// Previews a CIDR from an IPAM address pool. Only works for private IPv4.
@@ -4707,11 +4745,13 @@ pulumi.Output<GetIpamPreviewNextCidrResult> getIpamPreviewNextCidrOutput(
   GetIpamPreviewNextCidrArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getIpamPreviewNextCidr:getIpamPreviewNextCidr',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpamPreviewNextCidrResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getIpamPreviewNextCidr:getIpamPreviewNextCidr',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpamPreviewNextCidrResult.fromMap);
 }
 
 /// Use this data source to get information about a specific EC2 Key Pair.
@@ -4917,11 +4957,13 @@ pulumi.Output<GetKeyPairResult> getKeyPairOutput(
   GetKeyPairArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getKeyPair:getKeyPair',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyPairResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getKeyPair:getKeyPair',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyPairResult.fromMap);
 }
 
 /// Provides information about a Launch Configuration.
@@ -5046,11 +5088,13 @@ pulumi.Output<GetLaunchConfigurationResult> getLaunchConfigurationOutput(
   GetLaunchConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLaunchConfiguration:getLaunchConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLaunchConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLaunchConfiguration:getLaunchConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLaunchConfigurationResult.fromMap);
 }
 
 /// Provides information about a Launch Template.
@@ -5311,11 +5355,13 @@ pulumi.Output<GetLaunchTemplateResult> getLaunchTemplateOutput(
   GetLaunchTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLaunchTemplate:getLaunchTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLaunchTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLaunchTemplate:getLaunchTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLaunchTemplateResult.fromMap);
 }
 
 /// Provides details about an EC2 Local Gateway.
@@ -5461,11 +5507,13 @@ pulumi.Output<GetLocalGatewayResult> getLocalGatewayOutput(
   GetLocalGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGateway:getLocalGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGateway:getLocalGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayResult.fromMap);
 }
 
 /// Provides details about an EC2 Local Gateway Route Table.
@@ -5614,11 +5662,13 @@ pulumi.Output<GetLocalGatewayRouteTableResult> getLocalGatewayRouteTableOutput(
   GetLocalGatewayRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGatewayRouteTable:getLocalGatewayRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGatewayRouteTable:getLocalGatewayRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayRouteTableResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Local Gateway Route Tables, such as their identifiers.
@@ -5749,15 +5799,18 @@ Future<GetLocalGatewayRouteTablesResult> getLocalGatewayRouteTables(
   return GetLocalGatewayRouteTablesResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalGatewayRouteTablesResult> getLocalGatewayRouteTablesOutput(
+pulumi.Output<GetLocalGatewayRouteTablesResult>
+getLocalGatewayRouteTablesOutput(
   GetLocalGatewayRouteTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGatewayRouteTables:getLocalGatewayRouteTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayRouteTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGatewayRouteTables:getLocalGatewayRouteTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayRouteTablesResult.fromMap);
 }
 
 /// Provides details about an EC2 Local Gateway Virtual Interface. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/outposts-networking-components.html#routing).
@@ -5833,15 +5886,18 @@ Future<GetLocalGatewayVirtualInterfaceResult> getLocalGatewayVirtualInterface(
   return GetLocalGatewayVirtualInterfaceResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalGatewayVirtualInterfaceResult> getLocalGatewayVirtualInterfaceOutput(
+pulumi.Output<GetLocalGatewayVirtualInterfaceResult>
+getLocalGatewayVirtualInterfaceOutput(
   GetLocalGatewayVirtualInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGatewayVirtualInterface:getLocalGatewayVirtualInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayVirtualInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGatewayVirtualInterface:getLocalGatewayVirtualInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayVirtualInterfaceResult.fromMap);
 }
 
 /// Provides details about an EC2 Local Gateway Virtual Interface Group. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/outposts-networking-components.html#routing).
@@ -5949,7 +6005,8 @@ pulumi.Output<GetLocalGatewayVirtualInterfaceResult> getLocalGatewayVirtualInter
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_ec2_get_local_gateway_virtual_interface_group_get_local_gateway_virtual_interface_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLocalGatewayVirtualInterfaceGroupResult> getLocalGatewayVirtualInterfaceGroup(
+Future<GetLocalGatewayVirtualInterfaceGroupResult>
+getLocalGatewayVirtualInterfaceGroup(
   GetLocalGatewayVirtualInterfaceGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5962,15 +6019,18 @@ Future<GetLocalGatewayVirtualInterfaceGroupResult> getLocalGatewayVirtualInterfa
   return GetLocalGatewayVirtualInterfaceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalGatewayVirtualInterfaceGroupResult> getLocalGatewayVirtualInterfaceGroupOutput(
+pulumi.Output<GetLocalGatewayVirtualInterfaceGroupResult>
+getLocalGatewayVirtualInterfaceGroupOutput(
   GetLocalGatewayVirtualInterfaceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGatewayVirtualInterfaceGroup:getLocalGatewayVirtualInterfaceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayVirtualInterfaceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGatewayVirtualInterfaceGroup:getLocalGatewayVirtualInterfaceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayVirtualInterfaceGroupResult.fromMap);
 }
 
 /// Provides details about multiple EC2 Local Gateway Virtual Interface Groups, such as identifiers. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/outposts-networking-components.html#routing).
@@ -6068,7 +6128,8 @@ pulumi.Output<GetLocalGatewayVirtualInterfaceGroupResult> getLocalGatewayVirtual
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_ec2_get_local_gateway_virtual_interface_groups_get_local_gateway_virtual_interface_groups_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLocalGatewayVirtualInterfaceGroupsResult> getLocalGatewayVirtualInterfaceGroups(
+Future<GetLocalGatewayVirtualInterfaceGroupsResult>
+getLocalGatewayVirtualInterfaceGroups(
   GetLocalGatewayVirtualInterfaceGroupsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6081,15 +6142,18 @@ Future<GetLocalGatewayVirtualInterfaceGroupsResult> getLocalGatewayVirtualInterf
   return GetLocalGatewayVirtualInterfaceGroupsResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalGatewayVirtualInterfaceGroupsResult> getLocalGatewayVirtualInterfaceGroupsOutput(
+pulumi.Output<GetLocalGatewayVirtualInterfaceGroupsResult>
+getLocalGatewayVirtualInterfaceGroupsOutput(
   GetLocalGatewayVirtualInterfaceGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGatewayVirtualInterfaceGroups:getLocalGatewayVirtualInterfaceGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewayVirtualInterfaceGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGatewayVirtualInterfaceGroups:getLocalGatewayVirtualInterfaceGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewayVirtualInterfaceGroupsResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Local Gateways, such as their identifiers.
@@ -6246,11 +6310,13 @@ pulumi.Output<GetLocalGatewaysResult> getLocalGatewaysOutput(
   GetLocalGatewaysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getLocalGateways:getLocalGateways',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalGatewaysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getLocalGateways:getLocalGateways',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalGatewaysResult.fromMap);
 }
 
 /// `aws.ec2.ManagedPrefixList` provides details about a specific AWS prefix list or
@@ -6536,11 +6602,13 @@ pulumi.Output<GetManagedPrefixListResult> getManagedPrefixListOutput(
   GetManagedPrefixListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getManagedPrefixList:getManagedPrefixList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedPrefixListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getManagedPrefixList:getManagedPrefixList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedPrefixListResult.fromMap);
 }
 
 /// This resource can be useful for getting back a list of managed prefix list IDs to be referenced elsewhere.
@@ -6632,11 +6700,13 @@ pulumi.Output<GetManagedPrefixListsResult> getManagedPrefixListsOutput(
   GetManagedPrefixListsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getManagedPrefixLists:getManagedPrefixLists',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedPrefixListsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getManagedPrefixLists:getManagedPrefixLists',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedPrefixListsResult.fromMap);
 }
 
 /// Provides details about a specific VPC NAT Gateway.
@@ -6887,11 +6957,13 @@ pulumi.Output<GetNatGatewayResult> getNatGatewayOutput(
   GetNatGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNatGateway:getNatGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNatGateway:getNatGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatGatewayResult.fromMap);
 }
 
 /// This resource can be useful for getting back a list of NAT gateway IDs to be referenced elsewhere.
@@ -6997,11 +7069,13 @@ pulumi.Output<GetNatGatewaysResult> getNatGatewaysOutput(
   GetNatGatewaysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNatGateways:getNatGateways',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatGatewaysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNatGateways:getNatGateways',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatGatewaysResult.fromMap);
 }
 
 /// ## Example Usage
@@ -7411,11 +7485,13 @@ pulumi.Output<GetNetworkAclsResult> getNetworkAclsOutput(
   GetNetworkAclsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNetworkAcls:getNetworkAcls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAclsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNetworkAcls:getNetworkAcls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAclsResult.fromMap);
 }
 
 /// `aws.ec2.NetworkInsightsAnalysis` provides details about a specific Network Insights Analysis.
@@ -7536,15 +7612,18 @@ Future<GetNetworkInsightsAnalysisResult> getNetworkInsightsAnalysis(
   return GetNetworkInsightsAnalysisResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkInsightsAnalysisResult> getNetworkInsightsAnalysisOutput(
+pulumi.Output<GetNetworkInsightsAnalysisResult>
+getNetworkInsightsAnalysisOutput(
   GetNetworkInsightsAnalysisArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNetworkInsightsAnalysis:getNetworkInsightsAnalysis',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInsightsAnalysisResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNetworkInsightsAnalysis:getNetworkInsightsAnalysis',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInsightsAnalysisResult.fromMap);
 }
 
 /// `aws.ec2.NetworkInsightsPath` provides details about a specific Network Insights Path.
@@ -7669,11 +7748,13 @@ pulumi.Output<GetNetworkInsightsPathResult> getNetworkInsightsPathOutput(
   GetNetworkInsightsPathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNetworkInsightsPath:getNetworkInsightsPath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInsightsPathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNetworkInsightsPath:getNetworkInsightsPath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInsightsPathResult.fromMap);
 }
 
 /// Use this data source to get information about a Network Interface.
@@ -7798,11 +7879,13 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
   GetNetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNetworkInterface:getNetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNetworkInterface:getNetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceResult.fromMap);
 }
 
 /// ## Example Usage
@@ -8219,11 +8302,13 @@ pulumi.Output<GetNetworkInterfacesResult> getNetworkInterfacesOutput(
   GetNetworkInterfacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getNetworkInterfaces:getNetworkInterfaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfacesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getNetworkInterfaces:getNetworkInterfaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfacesResult.fromMap);
 }
 
 /// `aws.ec2.getPrefixList` provides details about a specific AWS prefix list (PL)
@@ -8644,11 +8729,13 @@ pulumi.Output<GetPrefixListResult> getPrefixListOutput(
   GetPrefixListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getPrefixList:getPrefixList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrefixListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getPrefixList:getPrefixList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrefixListResult.fromMap);
 }
 
 /// Provides details about a specific AWS EC2 Public IPv4 Pool.
@@ -8775,11 +8862,13 @@ pulumi.Output<GetPublicIpv4PoolResult> getPublicIpv4PoolOutput(
   GetPublicIpv4PoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getPublicIpv4Pool:getPublicIpv4Pool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIpv4PoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getPublicIpv4Pool:getPublicIpv4Pool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIpv4PoolResult.fromMap);
 }
 
 /// Data source for getting information about AWS EC2 Public IPv4 Pools.
@@ -9040,11 +9129,13 @@ pulumi.Output<GetPublicIpv4PoolsResult> getPublicIpv4PoolsOutput(
   GetPublicIpv4PoolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getPublicIpv4Pools:getPublicIpv4Pools',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIpv4PoolsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getPublicIpv4Pools:getPublicIpv4Pools',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIpv4PoolsResult.fromMap);
 }
 
 /// `aws.ec2.Route` provides details about a specific Route.
@@ -9255,11 +9346,13 @@ pulumi.Output<GetRouteResult> getRouteOutput(
   GetRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getRoute:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getRoute:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteResult.fromMap);
 }
 
 /// `aws.ec2.RouteTable` provides details about a specific Route Table.
@@ -9454,11 +9547,13 @@ pulumi.Output<GetRouteTableResult> getRouteTableOutput(
   GetRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getRouteTable:getRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getRouteTable:getRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableResult.fromMap);
 }
 
 /// This resource can be useful for getting back a list of route table IDs to be referenced elsewhere.
@@ -9694,11 +9789,13 @@ pulumi.Output<GetRouteTablesResult> getRouteTablesOutput(
   GetRouteTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getRouteTables:getRouteTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getRouteTables:getRouteTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTablesResult.fromMap);
 }
 
 /// `aws.ec2.SecurityGroup` provides details about a specific Security Group.
@@ -9889,11 +9986,13 @@ pulumi.Output<GetSecurityGroupResult> getSecurityGroupOutput(
   GetSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSecurityGroup:getSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSecurityGroup:getSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGroupResult.fromMap);
 }
 
 /// Use this data source to get IDs and VPC membership of Security Groups that are created outside this provider.
@@ -10211,11 +10310,13 @@ pulumi.Output<GetSecurityGroupsResult> getSecurityGroupsOutput(
   GetSecurityGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSecurityGroups:getSecurityGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSecurityGroups:getSecurityGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGroupsResult.fromMap);
 }
 
 /// Provides a way to check whether serial console access is enabled for your AWS account in the current AWS region.
@@ -10330,11 +10431,13 @@ pulumi.Output<GetSerialConsoleAccessResult> getSerialConsoleAccessOutput(
   GetSerialConsoleAccessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSerialConsoleAccess:getSerialConsoleAccess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSerialConsoleAccessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSerialConsoleAccess:getSerialConsoleAccess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSerialConsoleAccessResult.fromMap);
 }
 
 /// Provides details about an EC2 Service Link Virtual Interface. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/how-outposts-works.html#how-service-link).
@@ -10455,15 +10558,18 @@ Future<GetServiceLinkVirtualInterfaceResult> getServiceLinkVirtualInterface(
   return GetServiceLinkVirtualInterfaceResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceLinkVirtualInterfaceResult> getServiceLinkVirtualInterfaceOutput(
+pulumi.Output<GetServiceLinkVirtualInterfaceResult>
+getServiceLinkVirtualInterfaceOutput(
   GetServiceLinkVirtualInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getServiceLinkVirtualInterface:getServiceLinkVirtualInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceLinkVirtualInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getServiceLinkVirtualInterface:getServiceLinkVirtualInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceLinkVirtualInterfaceResult.fromMap);
 }
 
 /// Provides a list of EC2 Service Link Virtual Interface IDs matching the provided filters. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/how-outposts-works.html#how-service-link).
@@ -10617,15 +10723,18 @@ Future<GetServiceLinkVirtualInterfacesResult> getServiceLinkVirtualInterfaces(
   return GetServiceLinkVirtualInterfacesResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceLinkVirtualInterfacesResult> getServiceLinkVirtualInterfacesOutput(
+pulumi.Output<GetServiceLinkVirtualInterfacesResult>
+getServiceLinkVirtualInterfacesOutput(
   GetServiceLinkVirtualInterfacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getServiceLinkVirtualInterfaces:getServiceLinkVirtualInterfaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceLinkVirtualInterfacesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getServiceLinkVirtualInterfaces:getServiceLinkVirtualInterfaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceLinkVirtualInterfacesResult.fromMap);
 }
 
 /// &gt; There is only a single spot data feed subscription per account.
@@ -10738,15 +10847,18 @@ Future<GetSpotDatafeedSubscriptionResult> getSpotDatafeedSubscription(
   return GetSpotDatafeedSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetSpotDatafeedSubscriptionResult> getSpotDatafeedSubscriptionOutput(
+pulumi.Output<GetSpotDatafeedSubscriptionResult>
+getSpotDatafeedSubscriptionOutput(
   GetSpotDatafeedSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSpotDatafeedSubscription:getSpotDatafeedSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpotDatafeedSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSpotDatafeedSubscription:getSpotDatafeedSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpotDatafeedSubscriptionResult.fromMap);
 }
 
 /// Information about most recent Spot Price for a given EC2 instance.
@@ -10918,11 +11030,13 @@ pulumi.Output<GetSpotPriceResult> getSpotPriceOutput(
   GetSpotPriceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSpotPrice:getSpotPrice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpotPriceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSpotPrice:getSpotPrice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpotPriceResult.fromMap);
 }
 
 /// `aws.ec2.Subnet` provides details about a specific VPC subnet.
@@ -11296,11 +11410,13 @@ pulumi.Output<GetSubnetResult> getSubnetOutput(
   GetSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSubnet:getSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSubnet:getSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetResult.fromMap);
 }
 
 /// This resource can be useful for getting back a set of subnet IDs.
@@ -11578,11 +11694,13 @@ pulumi.Output<GetSubnetsResult> getSubnetsOutput(
   GetSubnetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getSubnets:getSubnets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getSubnets:getSubnets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetsResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Transit Gateway Route Tables, such as their identifiers.
@@ -11713,15 +11831,18 @@ Future<GetTransitGatewayRouteTablesResult> getTransitGatewayRouteTables(
   return GetTransitGatewayRouteTablesResult.fromMap(result);
 }
 
-pulumi.Output<GetTransitGatewayRouteTablesResult> getTransitGatewayRouteTablesOutput(
+pulumi.Output<GetTransitGatewayRouteTablesResult>
+getTransitGatewayRouteTablesOutput(
   GetTransitGatewayRouteTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getTransitGatewayRouteTables:getTransitGatewayRouteTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransitGatewayRouteTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getTransitGatewayRouteTables:getTransitGatewayRouteTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransitGatewayRouteTablesResult.fromMap);
 }
 
 /// `aws.ec2.Vpc` provides details about a specific VPC.
@@ -11959,11 +12080,13 @@ pulumi.Output<GetVpcResult> getVpcOutput(
   GetVpcArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpc:getVpc',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpc:getVpc',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcResult.fromMap);
 }
 
 /// Retrieve information about an EC2 DHCP Options configuration.
@@ -12264,11 +12387,13 @@ pulumi.Output<GetVpcDhcpOptionsResult> getVpcDhcpOptionsOutput(
   GetVpcDhcpOptionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcDhcpOptions:getVpcDhcpOptions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcDhcpOptionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcDhcpOptions:getVpcDhcpOptions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcDhcpOptionsResult.fromMap);
 }
 
 /// The VPC Endpoint data source provides details about
@@ -12450,11 +12575,13 @@ pulumi.Output<GetVpcEndpointResult> getVpcEndpointOutput(
   GetVpcEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcEndpoint:getVpcEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcEndpoint:getVpcEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcEndpointResult.fromMap);
 }
 
 /// The VPC Endpoint Service data source details about a specific service that
@@ -12919,11 +13046,13 @@ pulumi.Output<GetVpcEndpointServiceResult> getVpcEndpointServiceOutput(
   GetVpcEndpointServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcEndpointService:getVpcEndpointService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcEndpointServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcEndpointService:getVpcEndpointService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcEndpointServiceResult.fromMap);
 }
 
 /// Data source for managing a VPC IPAM.
@@ -13050,11 +13179,13 @@ pulumi.Output<GetVpcIpamResult> getVpcIpamOutput(
   GetVpcIpamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcIpam:getVpcIpam',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcIpamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcIpam:getVpcIpam',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcIpamResult.fromMap);
 }
 
 /// `aws.ec2.VpcIpamPool` provides details about an IPAM pool.
@@ -13300,11 +13431,13 @@ pulumi.Output<GetVpcIpamPoolResult> getVpcIpamPoolOutput(
   GetVpcIpamPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcIpamPool:getVpcIpamPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcIpamPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcIpamPool:getVpcIpamPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcIpamPoolResult.fromMap);
 }
 
 /// `aws.ec2.getVpcIpamPoolCidrs` provides details about an IPAM pool.
@@ -13660,11 +13793,13 @@ pulumi.Output<GetVpcIpamPoolCidrsResult> getVpcIpamPoolCidrsOutput(
   GetVpcIpamPoolCidrsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcIpamPoolCidrs:getVpcIpamPoolCidrs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcIpamPoolCidrsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcIpamPoolCidrs:getVpcIpamPoolCidrs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcIpamPoolCidrsResult.fromMap);
 }
 
 /// `aws.ec2.getVpcIpamPools` provides details about IPAM pools.
@@ -13864,11 +13999,13 @@ pulumi.Output<GetVpcIpamPoolsResult> getVpcIpamPoolsOutput(
   GetVpcIpamPoolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcIpamPools:getVpcIpamPools',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcIpamPoolsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcIpamPools:getVpcIpamPools',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcIpamPoolsResult.fromMap);
 }
 
 /// Data source for managing VPC IPAMs.
@@ -14273,11 +14410,13 @@ pulumi.Output<GetVpcIpamsResult> getVpcIpamsOutput(
   GetVpcIpamsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcIpams:getVpcIpams',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcIpamsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcIpams:getVpcIpams',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcIpamsResult.fromMap);
 }
 
 /// The VPC Peering Connection data source provides details about
@@ -14510,11 +14649,13 @@ pulumi.Output<GetVpcPeeringConnectionResult> getVpcPeeringConnectionOutput(
   GetVpcPeeringConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcPeeringConnection:getVpcPeeringConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcPeeringConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcPeeringConnection:getVpcPeeringConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcPeeringConnectionResult.fromMap);
 }
 
 /// Use this data source to get IDs of Amazon VPC peering connections
@@ -14626,11 +14767,13 @@ pulumi.Output<GetVpcPeeringConnectionsResult> getVpcPeeringConnectionsOutput(
   GetVpcPeeringConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcPeeringConnections:getVpcPeeringConnections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcPeeringConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcPeeringConnections:getVpcPeeringConnections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcPeeringConnectionsResult.fromMap);
 }
 
 /// This resource can be useful for getting back a list of VPC IDs for a region.
@@ -14862,11 +15005,13 @@ pulumi.Output<GetVpcsResult> getVpcsOutput(
   GetVpcsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpcs:getVpcs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpcs:getVpcs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcsResult.fromMap);
 }
 
 /// Fetches details of a Site-to-Site VPN connection. A Site-to-Site VPN connection is an IP security (IPsec) VPN connection between a VPC and an on-premises network.
@@ -15157,11 +15302,13 @@ pulumi.Output<GetVpnConnectionResult> getVpnConnectionOutput(
   GetVpnConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpnConnection:getVpnConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpnConnection:getVpnConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnConnectionResult.fromMap);
 }
 
 /// The VPN Gateway data source provides details about
@@ -15336,9 +15483,11 @@ pulumi.Output<GetVpnGatewayResult> getVpnGatewayOutput(
   GetVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2/getVpnGateway:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2/getVpnGateway:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayResult.fromMap);
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionConnectionConfigurationData {
+class const AgentFlowDefinitionConnectionConfigurationData({
   /// Name of the output in the source node that the connection begins from.
-  final pulumi.Input<String> sourceOutput;
+  required final pulumi.Input<String> sourceOutput,
+
   /// Name of the input in the target node that the connection ends at.
-  final pulumi.Input<String> targetInput;
-
-  /// Creates a new [AgentFlowDefinitionConnectionConfigurationData].
-  /// [sourceOutput] Name of the output in the source node that the connection begins from.
-  /// [targetInput] Name of the input in the target node that the connection ends at.
-  const AgentFlowDefinitionConnectionConfigurationData({
-    required this.sourceOutput,
-    required this.targetInput,
-  });
-
+  required final pulumi.Input<String> targetInput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceOutput': sourceOutput,
@@ -23,10 +16,13 @@ class AgentFlowDefinitionConnectionConfigurationData {
     };
   }
 
-  factory AgentFlowDefinitionConnectionConfigurationData.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionConnectionConfigurationData(
-      sourceOutput: pulumi.Input.fromValue(map['sourceOutput'] as String),
-      targetInput: pulumi.Input.fromValue(map['targetInput'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceOutput: pulumi.decodeInput(
+        map['sourceOutput'],
+        pulumi.decodeString,
+      ),
+      targetInput: pulumi.decodeInput(map['targetInput'], pulumi.decodeString),
     );
   }
 }

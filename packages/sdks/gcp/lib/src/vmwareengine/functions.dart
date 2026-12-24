@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_announcements_args.dart';
 import 'get_announcements_result.dart';
 import 'get_cluster_args.dart';
@@ -148,11 +149,13 @@ pulumi.Output<GetAnnouncementsResult> getAnnouncementsOutput(
   GetAnnouncementsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getAnnouncements:getAnnouncements',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnnouncementsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getAnnouncements:getAnnouncements',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnnouncementsResult.fromMap);
 }
 
 /// Use this data source to get details about a cluster resource.
@@ -287,11 +290,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get information about a Cloud VMware Engine Datastore.
@@ -425,11 +430,13 @@ pulumi.Output<GetDatastoreResult> getDatastoreOutput(
   GetDatastoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getDatastore:getDatastore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatastoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getDatastore:getDatastore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatastoreResult.fromMap);
 }
 
 /// Use this data source to get details about a external access rule resource.
@@ -564,11 +571,13 @@ pulumi.Output<GetExternalAccessRuleResult> getExternalAccessRuleOutput(
   GetExternalAccessRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getExternalAccessRule:getExternalAccessRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalAccessRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getExternalAccessRule:getExternalAccessRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalAccessRuleResult.fromMap);
 }
 
 /// Use this data source to get details about a external address resource.
@@ -703,11 +712,13 @@ pulumi.Output<GetExternalAddressResult> getExternalAddressOutput(
   GetExternalAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getExternalAddress:getExternalAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getExternalAddress:getExternalAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalAddressResult.fromMap);
 }
 
 /// Use this data source to get details about a VMwareEngine network resource.
@@ -842,11 +853,13 @@ pulumi.Output<GetNetworkResult> getNetworkOutput(
   GetNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getNetwork:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getNetwork:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkResult.fromMap);
 }
 
 /// Use this data source to get details about a network peering resource.
@@ -974,11 +987,13 @@ pulumi.Output<GetNetworkPeeringResult> getNetworkPeeringOutput(
   GetNetworkPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getNetworkPeering:getNetworkPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getNetworkPeering:getNetworkPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkPeeringResult.fromMap);
 }
 
 /// Use this data source to get details about a network policy resource.
@@ -1113,11 +1128,13 @@ pulumi.Output<GetNetworkPolicyResult> getNetworkPolicyOutput(
   GetNetworkPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getNetworkPolicy:getNetworkPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getNetworkPolicy:getNetworkPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkPolicyResult.fromMap);
 }
 
 /// Use this data source to get NSX credentials for a Private Cloud.
@@ -1245,11 +1262,13 @@ pulumi.Output<GetNsxCredentialsResult> getNsxCredentialsOutput(
   GetNsxCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getNsxCredentials:getNsxCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNsxCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getNsxCredentials:getNsxCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNsxCredentialsResult.fromMap);
 }
 
 /// Use this data source to get details about a private cloud resource.
@@ -1384,11 +1403,13 @@ pulumi.Output<GetPrivateCloudResult> getPrivateCloudOutput(
   GetPrivateCloudArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getPrivateCloud:getPrivateCloud',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateCloudResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getPrivateCloud:getPrivateCloud',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateCloudResult.fromMap);
 }
 
 /// Use this data source to get details about a subnet. Management subnets support only read operations and should be configured through this data source. User defined subnets can be configured using the resource as well as the datasource.
@@ -1523,11 +1544,13 @@ pulumi.Output<GetSubnetResult> getSubnetOutput(
   GetSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getSubnet:getSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getSubnet:getSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetResult.fromMap);
 }
 
 /// Use this data source to list upgrades for a Private Cloud.
@@ -1652,11 +1675,13 @@ pulumi.Output<GetUpgradesResult> getUpgradesOutput(
   GetUpgradesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getUpgrades:getUpgrades',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUpgradesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getUpgrades:getUpgrades',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUpgradesResult.fromMap);
 }
 
 /// Use this data source to get Vcenter credentials for a Private Cloud.
@@ -1784,9 +1809,11 @@ pulumi.Output<GetVcenterCredentialsResult> getVcenterCredentialsOutput(
   GetVcenterCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vmwareengine/getVcenterCredentials:getVcenterCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVcenterCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vmwareengine/getVcenterCredentials:getVcenterCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVcenterCredentialsResult.fromMap);
 }

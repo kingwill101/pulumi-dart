@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_variable_column_response.dart';
 import 'system_data_response.dart';
 import 'variable_args.dart';
@@ -169,12 +170,16 @@ import 'variable_args.dart';
 class Variable extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Variable column definitions.
   late final pulumi.Output<List<PolicyVariableColumnResponse>> columns;
+
   /// The name of the variable.
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource (Microsoft.Authorization/variables).
   late final pulumi.Output<String> type;
 
@@ -187,15 +192,28 @@ class Variable extends pulumi.CustomResource {
     VariableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:Variable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:Variable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    columns = registerOutput<List<PolicyVariableColumnResponse>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyVariableColumnResponse>(guardedValue, (value) => PolicyVariableColumnResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<PolicyVariableColumnResponse>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyVariableColumnResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -209,9 +227,22 @@ class Variable extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    columns = registerOutput<List<PolicyVariableColumnResponse>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyVariableColumnResponse>(guardedValue, (value) => PolicyVariableColumnResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    columns = registerOutput<List<PolicyVariableColumnResponse>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyVariableColumnResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

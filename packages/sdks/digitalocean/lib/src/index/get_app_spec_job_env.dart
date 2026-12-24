@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppSpecJobEnv {
+class const GetAppSpecJobEnv({
   /// The name of the environment variable.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// The type of the environment variable, `GENERAL` or `SECRET`.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The threshold for the type of the warning.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GetAppSpecJobEnv].
-  /// [key] The name of the environment variable.
-  /// [scope] The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
-  /// [type] The type of the environment variable, `GENERAL` or `SECRET`.
-  /// [value] The threshold for the type of the warning.
-  const GetAppSpecJobEnv({
-    this.key,
-    this.scope,
-    required this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -33,12 +24,12 @@ class GetAppSpecJobEnv {
     };
   }
 
-  factory GetAppSpecJobEnv.fromMap(Map<String, dynamic> map) {
-    return GetAppSpecJobEnv(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

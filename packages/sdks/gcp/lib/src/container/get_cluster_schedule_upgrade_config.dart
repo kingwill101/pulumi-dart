@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterScheduleUpgradeConfig {
+class const GetClusterScheduleUpgradeConfig({
   /// Whether scheduled upgrades are enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterScheduleUpgradeConfig].
-  /// [enabled] Whether scheduled upgrades are enabled.
-  const GetClusterScheduleUpgradeConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterScheduleUpgradeConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterScheduleUpgradeConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

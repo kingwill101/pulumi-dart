@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerInstanceFlexibilityPolicy {
+class const InstanceGroupManagerInstanceFlexibilityPolicy({
   /// Named instance selections configuring properties that the group will use when creating new VMs.
-  final pulumi.Input<Map<String, String>?>? instanceSelectionLists;
+  final pulumi.Input<Map<String, String>?>? instanceSelectionLists,
+
   /// Named instance selections configuring properties that the group will use when creating new VMs.
-  final pulumi.Input<Map<String, String>?>? instanceSelections;
-
-  /// Creates a new [InstanceGroupManagerInstanceFlexibilityPolicy].
-  /// [instanceSelectionLists] Named instance selections configuring properties that the group will use when creating new VMs.
-  /// [instanceSelections] Named instance selections configuring properties that the group will use when creating new VMs.
-  const InstanceGroupManagerInstanceFlexibilityPolicy({
-    this.instanceSelectionLists,
-    this.instanceSelections,
-  });
-
+  final pulumi.Input<Map<String, String>?>? instanceSelections,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceSelectionLists': ?instanceSelectionLists,
@@ -23,10 +16,16 @@ class InstanceGroupManagerInstanceFlexibilityPolicy {
     };
   }
 
-  factory InstanceGroupManagerInstanceFlexibilityPolicy.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerInstanceFlexibilityPolicy(
-      instanceSelectionLists: (() { final guardedValue = map['instanceSelectionLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      instanceSelections: (() { final guardedValue = map['instanceSelections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceSelectionLists: pulumi.decodeOptionalInput(
+        map['instanceSelectionLists'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      instanceSelections: pulumi.decodeOptionalInput(
+        map['instanceSelections'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

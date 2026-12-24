@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNetworkPerformanceConfig {
+class const GetClusterNetworkPerformanceConfig({
   /// Specifies the total network bandwidth tier for NodePools in the cluster.
-  final pulumi.Input<String> totalEgressBandwidthTier;
-
-  /// Creates a new [GetClusterNetworkPerformanceConfig].
-  /// [totalEgressBandwidthTier] Specifies the total network bandwidth tier for NodePools in the cluster.
-  const GetClusterNetworkPerformanceConfig({
-    required this.totalEgressBandwidthTier,
-  });
-
+  required final pulumi.Input<String> totalEgressBandwidthTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'totalEgressBandwidthTier': totalEgressBandwidthTier,
     };
   }
 
-  factory GetClusterNetworkPerformanceConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNetworkPerformanceConfig(
-      totalEgressBandwidthTier: pulumi.Input.fromValue(map['totalEgressBandwidthTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      totalEgressBandwidthTier: pulumi.decodeInput(
+        map['totalEgressBandwidthTier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

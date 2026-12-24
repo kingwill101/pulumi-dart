@@ -1,16 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attestor_iam_member_condition.dart';
 
 /// {@template pulumi_binaryauthorization_attestor_iam_member_attestor_iam_member_args_doc}
 /// The set of arguments for AttestorIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_binaryauthorization_attestor_iam_member_attestor_iam_member_args_doc}
-class AttestorIamMemberArgs {
+class const AttestorIamMemberArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> attestor;
-  final pulumi.Input<AttestorIamMemberCondition?>? condition;
+  required final pulumi.Input<String> attestor,
+  final pulumi.Input<AttestorIamMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -23,46 +25,41 @@ class AttestorIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.binaryauthorization.AttestorIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [AttestorIamMemberArgs].
-  /// [attestor] Used to find the parent resource to bind the IAM policy to
-  /// [condition] Optional.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const AttestorIamMemberArgs({
-    required this.attestor,
-    this.condition,
-    required this.member,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attestor': attestor,
-      'condition': ?pulumi.Input.mapOptionalInputValue<AttestorIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            AttestorIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'project': ?project,
       'role': role,
     };
   }
 
-  factory AttestorIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return AttestorIamMemberArgs(
-      attestor: pulumi.Input.fromValue(map['attestor'] as String),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AttestorIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestor: pulumi.decodeInput(map['attestor'], pulumi.decodeString),
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        AttestorIamMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

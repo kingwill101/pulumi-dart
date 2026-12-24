@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_attachment_args.dart';
 import 'volume_attachment_state.dart';
 
@@ -257,16 +258,22 @@ import 'volume_attachment_state.dart';
 class VolumeAttachment extends pulumi.CustomResource {
   /// Device name to expose to the instance (for example, `/dev/sdh` or `xvdh`). See [Device Naming on Linux Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/device_naming.html#available-ec2-device-names) and [Device Naming on Windows Instances](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/device_naming.html#available-ec2-device-names) for more information.
   late final pulumi.Output<String> deviceName;
+
   /// Whether to force the volume to detach. Useful if previous attempts failed, but use this option only as a last resort, as this can result in **data loss**. See [Detaching an Amazon EBS Volume from an Instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-detaching-volume.html) for more information.
   late final pulumi.Output<bool?> forceDetach;
+
   /// ID of the Instance to attach to.
   late final pulumi.Output<String> instanceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to skip detaching the volume from the instance to which it is attached at destroy time, and instead just remove the attachment from this provider state. This is useful when destroying an instance which has volumes created by some other means attached.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Whether to ensure that the target instance is stopped before trying to detach the volume. Stops the instance, if it is not already stopped.
   late final pulumi.Output<bool?> stopInstanceBeforeDetaching;
+
   /// ID of the Volume to be attached.
   late final pulumi.Output<String> volumeId;
 
@@ -279,17 +286,19 @@ class VolumeAttachment extends pulumi.CustomResource {
     VolumeAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/volumeAttachment:VolumeAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/volumeAttachment:VolumeAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     deviceName = registerOutput<String>('deviceName');
     forceDetach = registerOutput<bool?>('forceDetach');
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    stopInstanceBeforeDetaching = registerOutput<bool?>('stopInstanceBeforeDetaching');
+    stopInstanceBeforeDetaching = registerOutput<bool?>(
+      'stopInstanceBeforeDetaching',
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 
@@ -312,17 +321,19 @@ class VolumeAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/volumeAttachment:VolumeAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/volumeAttachment:VolumeAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deviceName = registerOutput<String>('deviceName');
     forceDetach = registerOutput<bool?>('forceDetach');
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    stopInstanceBeforeDetaching = registerOutput<bool?>('stopInstanceBeforeDetaching');
+    stopInstanceBeforeDetaching = registerOutput<bool?>(
+      'stopInstanceBeforeDetaching',
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 
@@ -340,7 +351,9 @@ class VolumeAttachment extends pulumi.CustomResource {
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    stopInstanceBeforeDetaching = registerOutput<bool?>('stopInstanceBeforeDetaching');
+    stopInstanceBeforeDetaching = registerOutput<bool?>(
+      'stopInstanceBeforeDetaching',
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 }

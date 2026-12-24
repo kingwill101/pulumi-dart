@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch {
+class const VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch({
   /// Values sent must match the specified values exactly.
-  final pulumi.Input<List<String>> exacts;
-
-  /// Creates a new [VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch].
-  /// [exacts] Values sent must match the specified values exactly.
-  const VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch({
-    required this.exacts,
-  });
-
+  required final pulumi.Input<List<String>> exacts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exacts': exacts,
-    };
+    return <String, dynamic>{'exacts': exacts};
   }
 
-  factory VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecBackendDefaultsClientPolicyTlsValidationSubjectAlternativeNamesMatch(
-      exacts: pulumi.Input.fromValue((map['exacts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exacts: pulumi.decodeInput(
+        map['exacts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

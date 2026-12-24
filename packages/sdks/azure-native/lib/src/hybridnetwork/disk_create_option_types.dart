@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how the virtual machine should be created.
-enum DiskCreateOptionTypes implements pulumi.PulumiEnum<String> {
+enum DiskCreateOptionTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueEmpty("Empty");
 
-  const DiskCreateOptionTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskCreateOptionTypes fromValue(String value) {
-    for (final item in DiskCreateOptionTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskCreateOptionTypes value: $value');
-  }
+  static DiskCreateOptionTypes fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "Empty" => .valueEmpty,
+    _ => throw ArgumentError('Unknown DiskCreateOptionTypes value: $value'),
+  };
 }

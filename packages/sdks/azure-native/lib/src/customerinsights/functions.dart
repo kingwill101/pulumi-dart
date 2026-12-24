@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connector_args.dart';
 import 'get_connector_mapping_args.dart';
 import 'get_connector_mapping_result.dart';
@@ -52,11 +53,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Gets a connector mapping in the connector.
@@ -81,11 +84,13 @@ pulumi.Output<GetConnectorMappingResult> getConnectorMappingOutput(
   GetConnectorMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getConnectorMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getConnectorMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorMappingResult.fromMap);
 }
 
 /// Gets information about the specified hub.
@@ -110,11 +115,13 @@ pulumi.Output<GetHubResult> getHubOutput(
   GetHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHubResult.fromMap);
 }
 
 /// Gets data image upload URL.
@@ -139,11 +146,13 @@ pulumi.Output<GetImageUploadUrlForDataResult> getImageUploadUrlForDataOutput(
   GetImageUploadUrlForDataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getImageUploadUrlForData',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageUploadUrlForDataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getImageUploadUrlForData',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageUploadUrlForDataResult.fromMap);
 }
 
 /// Gets entity type (profile or interaction) image upload URL.
@@ -164,15 +173,18 @@ Future<GetImageUploadUrlForEntityTypeResult> getImageUploadUrlForEntityType(
   return GetImageUploadUrlForEntityTypeResult.fromMap(result);
 }
 
-pulumi.Output<GetImageUploadUrlForEntityTypeResult> getImageUploadUrlForEntityTypeOutput(
+pulumi.Output<GetImageUploadUrlForEntityTypeResult>
+getImageUploadUrlForEntityTypeOutput(
   GetImageUploadUrlForEntityTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getImageUploadUrlForEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageUploadUrlForEntityTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getImageUploadUrlForEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageUploadUrlForEntityTypeResult.fromMap);
 }
 
 /// Gets a KPI in the hub.
@@ -197,11 +209,13 @@ pulumi.Output<GetKpiResult> getKpiOutput(
   GetKpiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getKpi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKpiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getKpi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKpiResult.fromMap);
 }
 
 /// Gets a link in the hub.
@@ -226,11 +240,13 @@ pulumi.Output<GetLinkResult> getLinkOutput(
   GetLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkResult.fromMap);
 }
 
 /// Gets a Prediction in the hub.
@@ -255,11 +271,13 @@ pulumi.Output<GetPredictionResult> getPredictionOutput(
   GetPredictionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getPrediction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPredictionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getPrediction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPredictionResult.fromMap);
 }
 
 /// Gets model status of the prediction.
@@ -284,11 +302,13 @@ pulumi.Output<GetPredictionModelStatusResult> getPredictionModelStatusOutput(
   GetPredictionModelStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getPredictionModelStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPredictionModelStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getPredictionModelStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPredictionModelStatusResult.fromMap);
 }
 
 /// Gets training results.
@@ -309,15 +329,18 @@ Future<GetPredictionTrainingResultsResult> getPredictionTrainingResults(
   return GetPredictionTrainingResultsResult.fromMap(result);
 }
 
-pulumi.Output<GetPredictionTrainingResultsResult> getPredictionTrainingResultsOutput(
+pulumi.Output<GetPredictionTrainingResultsResult>
+getPredictionTrainingResultsOutput(
   GetPredictionTrainingResultsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getPredictionTrainingResults',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPredictionTrainingResultsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getPredictionTrainingResults',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPredictionTrainingResultsResult.fromMap);
 }
 
 /// Gets information about the specified profile.
@@ -342,11 +365,13 @@ pulumi.Output<GetProfileResult> getProfileOutput(
   GetProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfileResult.fromMap);
 }
 
 /// Gets information about the specified relationship.
@@ -371,11 +396,13 @@ pulumi.Output<GetRelationshipResult> getRelationshipOutput(
   GetRelationshipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getRelationship',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRelationshipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getRelationship',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRelationshipResult.fromMap);
 }
 
 /// Gets information about the specified relationship Link.
@@ -400,11 +427,13 @@ pulumi.Output<GetRelationshipLinkResult> getRelationshipLinkOutput(
   GetRelationshipLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getRelationshipLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRelationshipLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getRelationshipLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRelationshipLinkResult.fromMap);
 }
 
 /// Gets the role assignment in the hub.
@@ -429,11 +458,13 @@ pulumi.Output<GetRoleAssignmentResult> getRoleAssignmentOutput(
   GetRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleAssignmentResult.fromMap);
 }
 
 /// Gets a view in the hub.
@@ -458,9 +489,11 @@ pulumi.Output<GetViewResult> getViewOutput(
   GetViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:customerinsights:getView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:customerinsights:getView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetViewResult.fromMap);
 }

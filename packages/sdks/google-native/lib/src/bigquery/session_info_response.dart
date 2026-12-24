@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SessionInfoResponse {
+class const SessionInfoResponse({
   /// // [Preview] Id of the session.
-  final pulumi.Input<String> sessionId;
-
-  /// Creates a new [SessionInfoResponse].
-  /// [sessionId] // [Preview] Id of the session.
-  const SessionInfoResponse({
-    required this.sessionId,
-  });
-
+  required final pulumi.Input<String> sessionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sessionId': sessionId,
-    };
+    return <String, dynamic>{'sessionId': sessionId};
   }
 
-  factory SessionInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SessionInfoResponse(
-      sessionId: pulumi.Input.fromValue(map['sessionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sessionId: pulumi.decodeInput(map['sessionId'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Purchase plan configuration for platform image.
-class PlatformImagePurchasePlanResponse {
+class const PlatformImagePurchasePlanResponse({
   /// Name of the purchase plan.
-  final pulumi.Input<String> planName;
+  required final pulumi.Input<String> planName,
+
   /// Product of the purchase plan.
-  final pulumi.Input<String> planProduct;
+  required final pulumi.Input<String> planProduct,
+
   /// Publisher of the purchase plan.
-  final pulumi.Input<String> planPublisher;
-
-  /// Creates a new [PlatformImagePurchasePlanResponse].
-  /// [planName] Name of the purchase plan.
-  /// [planProduct] Product of the purchase plan.
-  /// [planPublisher] Publisher of the purchase plan.
-  const PlatformImagePurchasePlanResponse({
-    required this.planName,
-    required this.planProduct,
-    required this.planPublisher,
-  });
-
+  required final pulumi.Input<String> planPublisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'planName': planName,
@@ -29,11 +21,14 @@ class PlatformImagePurchasePlanResponse {
     };
   }
 
-  factory PlatformImagePurchasePlanResponse.fromMap(Map<String, dynamic> map) {
-    return PlatformImagePurchasePlanResponse(
-      planName: pulumi.Input.fromValue(map['planName'] as String),
-      planProduct: pulumi.Input.fromValue(map['planProduct'] as String),
-      planPublisher: pulumi.Input.fromValue(map['planPublisher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      planName: pulumi.decodeInput(map['planName'], pulumi.decodeString),
+      planProduct: pulumi.decodeInput(map['planProduct'], pulumi.decodeString),
+      planPublisher: pulumi.decodeInput(
+        map['planPublisher'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

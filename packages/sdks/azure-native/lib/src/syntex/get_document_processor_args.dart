@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDocumentProcessor.
 /// {@endtemplate}
 /// {@macro pulumi_syntex_get_document_processor_args_doc}
-class GetDocumentProcessorArgs {
+class const GetDocumentProcessorArgs({
   /// The name of document processor resource.
-  final pulumi.Input<String> processorName;
+  required final pulumi.Input<String> processorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDocumentProcessorArgs].
-  /// [processorName] The name of document processor resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDocumentProcessorArgs({
-    required this.processorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'processorName': processorName,
@@ -27,10 +20,16 @@ class GetDocumentProcessorArgs {
     };
   }
 
-  factory GetDocumentProcessorArgs.fromMap(Map<String, dynamic> map) {
-    return GetDocumentProcessorArgs(
-      processorName: pulumi.Input.fromValue(map['processorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      processorName: pulumi.decodeInput(
+        map['processorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRemediationAtResourceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_policyinsights_get_remediation_at_resource_group_args_doc}
-class GetRemediationAtResourceGroupArgs {
+class const GetRemediationAtResourceGroupArgs({
   /// The name of the remediation.
-  final pulumi.Input<String> remediationName;
+  required final pulumi.Input<String> remediationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRemediationAtResourceGroupArgs].
-  /// [remediationName] The name of the remediation.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRemediationAtResourceGroupArgs({
-    required this.remediationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'remediationName': remediationName,
@@ -27,10 +20,16 @@ class GetRemediationAtResourceGroupArgs {
     };
   }
 
-  factory GetRemediationAtResourceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetRemediationAtResourceGroupArgs(
-      remediationName: pulumi.Input.fromValue(map['remediationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remediationName: pulumi.decodeInput(
+        map['remediationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

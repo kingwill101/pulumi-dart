@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_notebooks_v1_get_schedule_args_doc}
-class GetScheduleArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> scheduleId;
-
-  /// Creates a new [GetScheduleArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [scheduleId] Required.
-  const GetScheduleArgs({
-    required this.location,
-    this.project,
-    required this.scheduleId,
-  });
-
+class const GetScheduleArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> scheduleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetScheduleArgs {
     };
   }
 
-  factory GetScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduleArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduleId: pulumi.Input.fromValue(map['scheduleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      scheduleId: pulumi.decodeInput(map['scheduleId'], pulumi.decodeString),
     );
   }
 }

@@ -1,29 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOutpostInstanceType.
-class GetOutpostInstanceTypeResult {
-  final String? arn;
+class const GetOutpostInstanceTypeResult({
+  final String? arn,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? instanceType;
-  final List<String>? preferredInstanceTypes;
-  final String? region;
-
-  /// Creates a new [GetOutpostInstanceTypeResult].
-  /// [arn] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceType] Optional.
-  /// [preferredInstanceTypes] Optional.
-  /// [region] Optional.
-  const GetOutpostInstanceTypeResult({
-    this.arn,
-    this.id,
-    this.instanceType,
-    this.preferredInstanceTypes,
-    this.region,
-  });
-
+  final String? id,
+  final String? instanceType,
+  final List<String>? preferredInstanceTypes,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -34,13 +22,19 @@ class GetOutpostInstanceTypeResult {
     };
   }
 
-  factory GetOutpostInstanceTypeResult.fromMap(Map<String, dynamic> map) {
-    return GetOutpostInstanceTypeResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      preferredInstanceTypes: (() { final guardedValue = map['preferredInstanceTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceType: pulumi.decodeOptional(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      preferredInstanceTypes: pulumi.decodeOptional(
+        map['preferredInstanceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

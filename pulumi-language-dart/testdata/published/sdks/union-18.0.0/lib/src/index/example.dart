@@ -21,8 +21,8 @@ class Example extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '18.0.0').merge(options),
         ) {
-    mapMapUnionProperty = registerOutput<Map<String, Map<String, dynamic>>?>('mapMapUnionProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, dynamic>>(guardedValue, (value) => (value as Map).cast<String, dynamic>()); });
-    stringEnumUnionListProperty = registerOutput<List<dynamic>?>('stringEnumUnionListProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    mapMapUnionProperty = registerOutput<Map<String, Map<String, dynamic>>?>('mapMapUnionProperty', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, (value) => value))));
+    stringEnumUnionListProperty = registerOutput<List<dynamic>?>('stringEnumUnionListProperty', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
     stringOrIntegerProperty = registerOutput<dynamic>('stringOrIntegerProperty');
     typedEnumProperty = registerOutput<dynamic>('typedEnumProperty');
   }
@@ -36,8 +36,8 @@ class Example extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    mapMapUnionProperty = registerOutput<Map<String, Map<String, dynamic>>?>('mapMapUnionProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<Map<String, dynamic>>(guardedValue, (value) => (value as Map).cast<String, dynamic>()); });
-    stringEnumUnionListProperty = registerOutput<List<dynamic>?>('stringEnumUnionListProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    mapMapUnionProperty = registerOutput<Map<String, Map<String, dynamic>>?>('mapMapUnionProperty', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeMap(value, (value) => value))));
+    stringEnumUnionListProperty = registerOutput<List<dynamic>?>('stringEnumUnionListProperty', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
     stringOrIntegerProperty = registerOutput<dynamic>('stringOrIntegerProperty');
     typedEnumProperty = registerOutput<dynamic>('typedEnumProperty');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'calls_turn_app_args.dart';
 import 'calls_turn_app_state.dart';
 
@@ -132,16 +133,22 @@ import 'calls_turn_app_state.dart';
 class CallsTurnApp extends pulumi.CustomResource {
   /// The account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The date and time the item was created.
   late final pulumi.Output<String> created;
+
   /// Bearer token
   late final pulumi.Output<String> key;
+
   /// A Cloudflare-generated unique identifier for a item.
   late final pulumi.Output<String> keyId;
+
   /// The date and time the item was last modified.
   late final pulumi.Output<String> modified;
+
   /// A short description of a TURN key, not shown to end users.
   late final pulumi.Output<String> name;
+
   /// A Cloudflare-generated unique identifier for a item.
   late final pulumi.Output<String> uid;
 
@@ -154,12 +161,12 @@ class CallsTurnApp extends pulumi.CustomResource {
     CallsTurnAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/callsTurnApp:CallsTurnApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['key'],
-        ) {
+         'cloudflare:index/callsTurnApp:CallsTurnApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['key'],
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     key = registerOutput<String>('key', isSecret: true);
@@ -188,11 +195,11 @@ class CallsTurnApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/callsTurnApp:CallsTurnApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/callsTurnApp:CallsTurnApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     key = registerOutput<String>('key', isSecret: true);
@@ -209,7 +216,7 @@ class CallsTurnApp extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['key'],
+        additionalSecretOutputs: const ['key'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
@@ -217,7 +224,7 @@ class CallsTurnApp extends pulumi.CustomResource {
     key = registerOutput<String>('key', isSecret: true);
     keyId = registerOutput<String>('keyId');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     uid = registerOutput<String>('uid');
   }
 }

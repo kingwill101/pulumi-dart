@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Values can be SystemAssigned or UserAssigned
-enum CmkIdentityType implements pulumi.PulumiEnum<String> {
+enum CmkIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned");
 
-  const CmkIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CmkIdentityType fromValue(String value) {
-    for (final item in CmkIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CmkIdentityType value: $value');
-  }
+  static CmkIdentityType fromValue(String value) => switch (value) {
+    "SystemAssigned" => .valueSystemAssigned,
+    "UserAssigned" => .valueUserAssigned,
+    _ => throw ArgumentError('Unknown CmkIdentityType value: $value'),
+  };
 }

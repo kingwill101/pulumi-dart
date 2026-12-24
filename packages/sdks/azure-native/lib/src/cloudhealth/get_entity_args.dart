@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEntity.
 /// {@endtemplate}
 /// {@macro pulumi_cloudhealth_get_entity_args_doc}
-class GetEntityArgs {
+class const GetEntityArgs({
   /// Name of the entity. Must be unique within a health model.
-  final pulumi.Input<String> entityName;
+  required final pulumi.Input<String> entityName,
+
   /// Name of health model resource
-  final pulumi.Input<String> healthModelName;
+  required final pulumi.Input<String> healthModelName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEntityArgs].
-  /// [entityName] Name of the entity. Must be unique within a health model.
-  /// [healthModelName] Name of health model resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEntityArgs({
-    required this.entityName,
-    required this.healthModelName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityName': entityName,
@@ -32,11 +24,17 @@ class GetEntityArgs {
     };
   }
 
-  factory GetEntityArgs.fromMap(Map<String, dynamic> map) {
-    return GetEntityArgs(
-      entityName: pulumi.Input.fromValue(map['entityName'] as String),
-      healthModelName: pulumi.Input.fromValue(map['healthModelName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityName: pulumi.decodeInput(map['entityName'], pulumi.decodeString),
+      healthModelName: pulumi.decodeInput(
+        map['healthModelName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

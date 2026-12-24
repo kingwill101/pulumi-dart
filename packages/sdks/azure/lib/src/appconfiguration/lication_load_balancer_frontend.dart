@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lication_load_balancer_frontend_args.dart';
 import 'lication_load_balancer_frontend_state.dart';
 
@@ -181,10 +182,13 @@ import 'lication_load_balancer_frontend_state.dart';
 class LicationLoadBalancerFrontend extends pulumi.CustomResource {
   /// The ID of the Application Gateway for Containers. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationLoadBalancerId;
+
   /// The Fully Qualified Domain Name of the DNS record associated to an Application Gateway for Containers Frontend.
   late final pulumi.Output<String> fullyQualifiedDomainName;
+
   /// The name which should be used for this Application Gateway for Containers Frontend. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags which should be assigned to the Application Gateway for Containers Frontend.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -197,15 +201,25 @@ class LicationLoadBalancerFrontend extends pulumi.CustomResource {
     LicationLoadBalancerFrontendArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/licationLoadBalancerFrontend:LicationLoadBalancerFrontend',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
+         'azure:appconfiguration/licationLoadBalancerFrontend:LicationLoadBalancerFrontend',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LicationLoadBalancerFrontend] resource's state with the given [name] and [id].
@@ -227,15 +241,25 @@ class LicationLoadBalancerFrontend extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/licationLoadBalancerFrontend:LicationLoadBalancerFrontend',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
+         'azure:appconfiguration/licationLoadBalancerFrontend:LicationLoadBalancerFrontend',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LicationLoadBalancerFrontend] resource.
@@ -247,9 +271,19 @@ class LicationLoadBalancerFrontend extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

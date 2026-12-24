@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_bootstrap_interface_args.dart';
 import 'system_data_response.dart';
 
@@ -174,34 +175,49 @@ import 'system_data_response.dart';
 class NetworkBootstrapInterface extends pulumi.CustomResource {
   /// Additional description of the interface.
   late final pulumi.Output<String?> additionalDescription;
+
   /// Administrative state of the resource.
   late final pulumi.Output<String> administrativeState;
+
   /// Switch configuration description.
   late final pulumi.Output<String?> annotation;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Configuration state of the resource.
   late final pulumi.Output<String> configurationState;
+
   /// Connected to information of the device.
   late final pulumi.Output<String> connectedTo;
+
   /// Description of the interface.
   late final pulumi.Output<String> description;
+
   /// Type of the interface.
   late final pulumi.Output<String> interfaceType;
+
   /// IPv4Address of the interface.
   late final pulumi.Output<String> ipv4Address;
+
   /// IPv6Address of the interface.
   late final pulumi.Output<String> ipv6Address;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Physical identifier of the device.
   late final pulumi.Output<String> physicalIdentifier;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber.
   late final pulumi.Output<String?> serialNumber;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -214,11 +230,11 @@ class NetworkBootstrapInterface extends pulumi.CustomResource {
     NetworkBootstrapInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:managednetworkfabric:NetworkBootstrapInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:managednetworkfabric:NetworkBootstrapInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     additionalDescription = registerOutput<String?>('additionalDescription');
     administrativeState = registerOutput<String>('administrativeState');
     annotation = registerOutput<String?>('annotation');
@@ -233,7 +249,11 @@ class NetworkBootstrapInterface extends pulumi.CustomResource {
     physicalIdentifier = registerOutput<String>('physicalIdentifier');
     provisioningState = registerOutput<String>('provisioningState');
     serialNumber = registerOutput<String?>('serialNumber');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -256,11 +276,15 @@ class NetworkBootstrapInterface extends pulumi.CustomResource {
     interfaceType = registerOutput<String>('interfaceType');
     ipv4Address = registerOutput<String>('ipv4Address');
     ipv6Address = registerOutput<String>('ipv6Address');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     physicalIdentifier = registerOutput<String>('physicalIdentifier');
     provisioningState = registerOutput<String>('provisioningState');
     serialNumber = registerOutput<String?>('serialNumber');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The TLS certificate properties of the connected registry login server.
-class TlsCertificatePropertiesResponse {
+class const TlsCertificatePropertiesResponse({
   /// Indicates the location of the certificates.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The type of certificate location.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TlsCertificatePropertiesResponse].
-  /// [location] Indicates the location of the certificates.
-  /// [type] The type of certificate location.
-  const TlsCertificatePropertiesResponse({
-    required this.location,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'type': type,
-    };
+    return <String, dynamic>{'location': location, 'type': type};
   }
 
-  factory TlsCertificatePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return TlsCertificatePropertiesResponse(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

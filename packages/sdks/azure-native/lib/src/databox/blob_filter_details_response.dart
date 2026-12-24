@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Filter details to transfer Azure Blobs
-class BlobFilterDetailsResponse {
+class const BlobFilterDetailsResponse({
   /// List of full path of the blobs to be transferred.
-  final pulumi.Input<List<String>?>? blobPathList;
+  final pulumi.Input<List<String>?>? blobPathList,
+
   /// Prefix list of the Azure blobs to be transferred.
-  final pulumi.Input<List<String>?>? blobPrefixList;
+  final pulumi.Input<List<String>?>? blobPrefixList,
+
   /// List of blob containers to be transferred.
-  final pulumi.Input<List<String>?>? containerList;
-
-  /// Creates a new [BlobFilterDetailsResponse].
-  /// [blobPathList] List of full path of the blobs to be transferred.
-  /// [blobPrefixList] Prefix list of the Azure blobs to be transferred.
-  /// [containerList] List of blob containers to be transferred.
-  const BlobFilterDetailsResponse({
-    this.blobPathList,
-    this.blobPrefixList,
-    this.containerList,
-  });
-
+  final pulumi.Input<List<String>?>? containerList,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blobPathList': ?blobPathList,
@@ -29,11 +21,20 @@ class BlobFilterDetailsResponse {
     };
   }
 
-  factory BlobFilterDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return BlobFilterDetailsResponse(
-      blobPathList: (() { final guardedValue = map['blobPathList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      blobPrefixList: (() { final guardedValue = map['blobPrefixList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      containerList: (() { final guardedValue = map['containerList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobPathList: pulumi.decodeOptionalInput(
+        map['blobPathList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      blobPrefixList: pulumi.decodeOptionalInput(
+        map['blobPrefixList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      containerList: pulumi.decodeOptionalInput(
+        map['containerList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

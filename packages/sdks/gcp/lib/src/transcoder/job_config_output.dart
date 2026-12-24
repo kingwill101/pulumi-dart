@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobConfigOutput {
+class const JobConfigOutput({
   /// URI for the output file(s). For example, gs://my-bucket/outputs/.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [JobConfigOutput].
-  /// [uri] URI for the output file(s). For example, gs://my-bucket/outputs/.
-  const JobConfigOutput({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory JobConfigOutput.fromMap(Map<String, dynamic> map) {
-    return JobConfigOutput(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

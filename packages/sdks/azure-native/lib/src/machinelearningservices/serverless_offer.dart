@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerlessOffer {
+class const ServerlessOffer({
   /// [Required] The name of the Serverless Offer
-  final pulumi.Input<String> offerName;
+  required final pulumi.Input<String> offerName,
+
   /// [Required] Publisher name of the Serverless Offer
-  final pulumi.Input<String> publisher;
-
-  /// Creates a new [ServerlessOffer].
-  /// [offerName] [Required] The name of the Serverless Offer
-  /// [publisher] [Required] Publisher name of the Serverless Offer
-  const ServerlessOffer({
-    required this.offerName,
-    required this.publisher,
-  });
-
+  required final pulumi.Input<String> publisher,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'offerName': offerName,
-      'publisher': publisher,
-    };
+    return <String, dynamic>{'offerName': offerName, 'publisher': publisher};
   }
 
-  factory ServerlessOffer.fromMap(Map<String, dynamic> map) {
-    return ServerlessOffer(
-      offerName: pulumi.Input.fromValue(map['offerName'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offerName: pulumi.decodeInput(map['offerName'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
     );
   }
 }

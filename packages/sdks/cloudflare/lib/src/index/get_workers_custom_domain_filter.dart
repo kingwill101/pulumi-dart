@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkersCustomDomainFilter {
+class const GetWorkersCustomDomainFilter({
   /// Whether the configured hostname is routable for the domain.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Worker environment associated with the domain.
-  final pulumi.Input<String?>? environment;
+  final pulumi.Input<String?>? environment,
+
   /// Hostname of the domain.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// Whether previews are routable for the domain.
-  final pulumi.Input<bool?>? previewsEnabled;
+  final pulumi.Input<bool?>? previewsEnabled,
+
   /// Name of the Worker associated with the domain.
-  final pulumi.Input<String?>? service;
+  final pulumi.Input<String?>? service,
+
   /// ID of the zone containing the domain hostname.
-  final pulumi.Input<String?>? zoneId;
+  final pulumi.Input<String?>? zoneId,
+
   /// Name of the zone containing the domain hostname.
-  final pulumi.Input<String?>? zoneName;
-
-  /// Creates a new [GetWorkersCustomDomainFilter].
-  /// [enabled] Whether the configured hostname is routable for the domain.
-  /// [environment] Worker environment associated with the domain.
-  /// [hostname] Hostname of the domain.
-  /// [previewsEnabled] Whether previews are routable for the domain.
-  /// [service] Name of the Worker associated with the domain.
-  /// [zoneId] ID of the zone containing the domain hostname.
-  /// [zoneName] Name of the zone containing the domain hostname.
-  const GetWorkersCustomDomainFilter({
-    this.enabled,
-    this.environment,
-    this.hostname,
-    this.previewsEnabled,
-    this.service,
-    this.zoneId,
-    this.zoneName,
-  });
-
+  final pulumi.Input<String?>? zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -48,15 +36,27 @@ class GetWorkersCustomDomainFilter {
     };
   }
 
-  factory GetWorkersCustomDomainFilter.fromMap(Map<String, dynamic> map) {
-    return GetWorkersCustomDomainFilter(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      previewsEnabled: (() { final guardedValue = map['previewsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      environment: pulumi.decodeOptionalInput(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      previewsEnabled: pulumi.decodeOptionalInput(
+        map['previewsEnabled'],
+        pulumi.decodeBool,
+      ),
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
+      zoneName: pulumi.decodeOptionalInput(
+        map['zoneName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

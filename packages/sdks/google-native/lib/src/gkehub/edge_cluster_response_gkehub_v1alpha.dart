@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// EdgeCluster contains information specific to Google Edge Clusters.
-class EdgeClusterResponseGkehubV1alpha {
+class const EdgeClusterResponseGkehubV1alpha({
   /// Immutable. Self-link of the Google Cloud resource for the Edge Cluster. For example: //edgecontainer.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster
-  final pulumi.Input<String> resourceLink;
-
-  /// Creates a new [EdgeClusterResponseGkehubV1alpha].
-  /// [resourceLink] Immutable. Self-link of the Google Cloud resource for the Edge Cluster. For example: //edgecontainer.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster
-  const EdgeClusterResponseGkehubV1alpha({
-    required this.resourceLink,
-  });
-
+  required final pulumi.Input<String> resourceLink,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceLink': resourceLink,
-    };
+    return <String, dynamic>{'resourceLink': resourceLink};
   }
 
-  factory EdgeClusterResponseGkehubV1alpha.fromMap(Map<String, dynamic> map) {
-    return EdgeClusterResponseGkehubV1alpha(
-      resourceLink: pulumi.Input.fromValue(map['resourceLink'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceLink: pulumi.decodeInput(
+        map['resourceLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

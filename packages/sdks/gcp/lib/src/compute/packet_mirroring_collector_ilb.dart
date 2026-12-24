@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PacketMirroringCollectorIlb {
+class const PacketMirroringCollectorIlb({
   /// The URL of the forwarding rule.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [PacketMirroringCollectorIlb].
-  /// [url] The URL of the forwarding rule.
-  const PacketMirroringCollectorIlb({
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': url,
-    };
+    return <String, dynamic>{'url': url};
   }
 
-  factory PacketMirroringCollectorIlb.fromMap(Map<String, dynamic> map) {
-    return PacketMirroringCollectorIlb(
-      url: pulumi.Input.fromValue(map['url'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(url: pulumi.decodeInput(map['url'], pulumi.decodeString));
   }
 }

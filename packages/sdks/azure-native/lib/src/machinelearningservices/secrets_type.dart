@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Credential type used to authentication with storage.
-enum SecretsType implements pulumi.PulumiEnum<String> {
+enum SecretsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   accountKey("AccountKey"),
   certificate("Certificate"),
   sas("Sas"),
   servicePrincipal("ServicePrincipal");
 
-  const SecretsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SecretsType fromValue(String value) {
-    for (final item in SecretsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SecretsType value: $value');
-  }
+  static SecretsType fromValue(String value) => switch (value) {
+    "AccountKey" => .accountKey,
+    "Certificate" => .certificate,
+    "Sas" => .sas,
+    "ServicePrincipal" => .servicePrincipal,
+    _ => throw ArgumentError('Unknown SecretsType value: $value'),
+  };
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplateCreditSpecification {
-  final pulumi.Input<String> cpuCredits;
-
-  /// Creates a new [GetLaunchTemplateCreditSpecification].
-  /// [cpuCredits] Required.
-  const GetLaunchTemplateCreditSpecification({
-    required this.cpuCredits,
-  });
-
+class const GetLaunchTemplateCreditSpecification({
+  required final pulumi.Input<String> cpuCredits,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpuCredits': cpuCredits,
-    };
+    return <String, dynamic>{'cpuCredits': cpuCredits};
   }
 
-  factory GetLaunchTemplateCreditSpecification.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateCreditSpecification(
-      cpuCredits: pulumi.Input.fromValue(map['cpuCredits'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuCredits: pulumi.decodeInput(map['cpuCredits'], pulumi.decodeString),
     );
   }
 }

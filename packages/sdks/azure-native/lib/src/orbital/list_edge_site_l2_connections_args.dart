@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listEdgeSiteL2Connections.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_list_edge_site_l2_connections_args_doc}
-class ListEdgeSiteL2ConnectionsArgs {
+class const ListEdgeSiteL2ConnectionsArgs({
   /// Edge site name.
-  final pulumi.Input<String> edgeSiteName;
+  required final pulumi.Input<String> edgeSiteName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListEdgeSiteL2ConnectionsArgs].
-  /// [edgeSiteName] Edge site name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListEdgeSiteL2ConnectionsArgs({
-    required this.edgeSiteName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeSiteName': edgeSiteName,
@@ -27,10 +20,16 @@ class ListEdgeSiteL2ConnectionsArgs {
     };
   }
 
-  factory ListEdgeSiteL2ConnectionsArgs.fromMap(Map<String, dynamic> map) {
-    return ListEdgeSiteL2ConnectionsArgs(
-      edgeSiteName: pulumi.Input.fromValue(map['edgeSiteName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeSiteName: pulumi.decodeInput(
+        map['edgeSiteName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_community_training_args.dart';
 import 'get_community_training_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetCommunityTrainingResult> getCommunityTrainingOutput(
   GetCommunityTrainingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:community:getCommunityTraining',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommunityTrainingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:community:getCommunityTraining',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommunityTrainingResult.fromMap);
 }

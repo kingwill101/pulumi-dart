@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_commitment_args.dart';
 import 'region_commitment_license_resource.dart';
 import 'region_commitment_params.dart';
@@ -441,58 +442,76 @@ class RegionCommitment extends pulumi.CustomResource {
   /// If the field is set to true, the commitment will be automatically renewed for either
   /// one or three years according to the terms of the existing commitment.
   late final pulumi.Output<bool> autoRenew;
+
   /// The category of the commitment. Category MACHINE specifies commitments composed of
   /// machine resources such as VCPU or MEMORY, listed in resources. Category LICENSE
   /// specifies commitments composed of software licenses, listed in licenseResources.
   /// Note that only MACHINE commitments should have a Type specified.
   /// Possible values are: `LICENSE`, `MACHINE`.
   late final pulumi.Output<String> category;
+
   /// Unique identifier for the resource.
   late final pulumi.Output<int> commitmentId;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Commitment end time in RFC3339 text format.
   late final pulumi.Output<String> endTimestamp;
+
   /// Specifies the already existing reservations to attach to the Commitment. This field will suppress
   /// diffs that change the value from empty to non-empty. To force changing this field from empty to non-empty,
   /// change another field at the same time.
   late final pulumi.Output<String?> existingReservations;
+
   /// The license specification required as part of a license commitment.
   /// Structure is documented below.
   late final pulumi.Output<RegionCommitmentLicenseResource?> licenseResource;
+
   /// Name of the resource. The name must be 1-63 characters long and match
   /// the regular expression `a-z?` which means the
   /// first character must be a lowercase letter, and all following
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<RegionCommitmentParams?> params;
+
   /// The plan for this commitment, which determines duration and discount rate.
   /// The currently supported plans are TWELVE_MONTH (1 year), and THIRTY_SIX_MONTH (3 years).
   /// Possible values are: `TWELVE_MONTH`, `THIRTY_SIX_MONTH`.
   late final pulumi.Output<String> plan;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// URL of the region where this commitment may be used.
   late final pulumi.Output<String> region;
+
   /// A list of commitment amounts for particular resources.
   /// Note that VCPU and MEMORY resource commitments must occur together.
   /// Structure is documented below.
   late final pulumi.Output<List<RegionCommitmentResource>?> resources;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Commitment start time in RFC3339 text format.
   late final pulumi.Output<String> startTimestamp;
+
   /// Status of the commitment with regards to eventual expiration
   /// (each commitment has an end date defined).
   late final pulumi.Output<String> status;
+
   /// A human-readable explanation of the status.
   late final pulumi.Output<String> statusMessage;
+
   /// The type of commitment, which affects the discount rate and the eligible resources.
   /// The type could be one of the following value: `MEMORY_OPTIMIZED`, `ACCELERATOR_OPTIMIZED`,
   /// `GENERAL_PURPOSE`, `GENERAL_PURPOSE_N2`, `GENERAL_PURPOSE_N2D`, `GENERAL_PURPOSE_E2`,
@@ -509,11 +528,11 @@ class RegionCommitment extends pulumi.CustomResource {
     RegionCommitmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionCommitment:RegionCommitment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionCommitment:RegionCommitment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     autoRenew = registerOutput<bool>('autoRenew');
     category = registerOutput<String>('category');
     commitmentId = registerOutput<int>('commitmentId');
@@ -521,13 +540,30 @@ class RegionCommitment extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     endTimestamp = registerOutput<String>('endTimestamp');
     existingReservations = registerOutput<String?>('existingReservations');
-    licenseResource = registerOutput<RegionCommitmentLicenseResource?>('licenseResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentLicenseResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    licenseResource = registerOutput<RegionCommitmentLicenseResource?>(
+      'licenseResource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionCommitmentLicenseResource.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<RegionCommitmentParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RegionCommitmentParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionCommitmentParams.fromMap),
+    );
     plan = registerOutput<String>('plan');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<RegionCommitmentResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionCommitmentResource>(guardedValue, (value) => RegionCommitmentResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<RegionCommitmentResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionCommitmentResource.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     startTimestamp = registerOutput<String>('startTimestamp');
     status = registerOutput<String>('status');
@@ -554,11 +590,11 @@ class RegionCommitment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionCommitment:RegionCommitment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionCommitment:RegionCommitment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoRenew = registerOutput<bool>('autoRenew');
     category = registerOutput<String>('category');
     commitmentId = registerOutput<int>('commitmentId');
@@ -566,13 +602,30 @@ class RegionCommitment extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     endTimestamp = registerOutput<String>('endTimestamp');
     existingReservations = registerOutput<String?>('existingReservations');
-    licenseResource = registerOutput<RegionCommitmentLicenseResource?>('licenseResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentLicenseResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    licenseResource = registerOutput<RegionCommitmentLicenseResource?>(
+      'licenseResource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionCommitmentLicenseResource.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<RegionCommitmentParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RegionCommitmentParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionCommitmentParams.fromMap),
+    );
     plan = registerOutput<String>('plan');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<RegionCommitmentResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionCommitmentResource>(guardedValue, (value) => RegionCommitmentResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<RegionCommitmentResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionCommitmentResource.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     startTimestamp = registerOutput<String>('startTimestamp');
     status = registerOutput<String>('status');
@@ -596,13 +649,30 @@ class RegionCommitment extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     endTimestamp = registerOutput<String>('endTimestamp');
     existingReservations = registerOutput<String?>('existingReservations');
-    licenseResource = registerOutput<RegionCommitmentLicenseResource?>('licenseResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentLicenseResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    params = registerOutput<RegionCommitmentParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionCommitmentParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    licenseResource = registerOutput<RegionCommitmentLicenseResource?>(
+      'licenseResource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionCommitmentLicenseResource.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    params = registerOutput<RegionCommitmentParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionCommitmentParams.fromMap),
+    );
     plan = registerOutput<String>('plan');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<RegionCommitmentResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionCommitmentResource>(guardedValue, (value) => RegionCommitmentResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<RegionCommitmentResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionCommitmentResource.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     startTimestamp = registerOutput<String>('startTimestamp');
     status = registerOutput<String>('status');

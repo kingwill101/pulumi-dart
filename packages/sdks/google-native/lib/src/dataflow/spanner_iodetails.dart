@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for a Spanner connector used by the job.
-class SpannerIODetails {
+class const SpannerIODetails({
   /// DatabaseId accessed in the connection.
-  final pulumi.Input<String?>? databaseId;
+  final pulumi.Input<String?>? databaseId,
+
   /// InstanceId accessed in the connection.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// ProjectId accessed in the connection.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [SpannerIODetails].
-  /// [databaseId] DatabaseId accessed in the connection.
-  /// [instanceId] InstanceId accessed in the connection.
-  /// [project] ProjectId accessed in the connection.
-  const SpannerIODetails({
-    this.databaseId,
-    this.instanceId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseId': ?databaseId,
@@ -29,11 +21,17 @@ class SpannerIODetails {
     };
   }
 
-  factory SpannerIODetails.fromMap(Map<String, dynamic> map) {
-    return SpannerIODetails(
-      databaseId: (() { final guardedValue = map['databaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseId: pulumi.decodeOptionalInput(
+        map['databaseId'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

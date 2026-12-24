@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_configuration_set_args.dart';
 import 'get_configuration_set_result.dart';
 import 'get_dedicated_ip_pool_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetConfigurationSetResult> getConfigurationSetOutput(
   GetConfigurationSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sesv2/getConfigurationSet:getConfigurationSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sesv2/getConfigurationSet:getConfigurationSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationSetResult.fromMap);
 }
 
 /// Data source for managing an AWS SESv2 (Simple Email V2) Dedicated IP Pool.
@@ -263,11 +266,13 @@ pulumi.Output<GetDedicatedIpPoolResult> getDedicatedIpPoolOutput(
   GetDedicatedIpPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sesv2/getDedicatedIpPool:getDedicatedIpPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedIpPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sesv2/getDedicatedIpPool:getDedicatedIpPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedIpPoolResult.fromMap);
 }
 
 /// Data source for managing an AWS SESv2 (Simple Email V2) Email Identity.
@@ -394,11 +399,13 @@ pulumi.Output<GetEmailIdentityResult> getEmailIdentityOutput(
   GetEmailIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sesv2/getEmailIdentity:getEmailIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sesv2/getEmailIdentity:getEmailIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailIdentityResult.fromMap);
 }
 
 /// Data source for managing an AWS SESv2 (Simple Email V2) Email Identity Mail From Attributes.
@@ -536,7 +543,8 @@ pulumi.Output<GetEmailIdentityResult> getEmailIdentityOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_sesv2_get_email_identity_mail_from_attributes_get_email_identity_mail_from_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEmailIdentityMailFromAttributesResult> getEmailIdentityMailFromAttributes(
+Future<GetEmailIdentityMailFromAttributesResult>
+getEmailIdentityMailFromAttributes(
   GetEmailIdentityMailFromAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -549,13 +557,16 @@ Future<GetEmailIdentityMailFromAttributesResult> getEmailIdentityMailFromAttribu
   return GetEmailIdentityMailFromAttributesResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailIdentityMailFromAttributesResult> getEmailIdentityMailFromAttributesOutput(
+pulumi.Output<GetEmailIdentityMailFromAttributesResult>
+getEmailIdentityMailFromAttributesOutput(
   GetEmailIdentityMailFromAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sesv2/getEmailIdentityMailFromAttributes:getEmailIdentityMailFromAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailIdentityMailFromAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sesv2/getEmailIdentityMailFromAttributes:getEmailIdentityMailFromAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailIdentityMailFromAttributesResult.fromMap);
 }

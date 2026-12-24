@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_hostname_args.dart';
 import 'custom_hostname_ownership_verification.dart';
 import 'custom_hostname_ownership_verification_http.dart';
@@ -642,25 +643,37 @@ import 'custom_hostname_state.dart';
 class CustomHostname extends pulumi.CustomResource {
   /// This is the time the hostname was created.
   late final pulumi.Output<String> createdAt;
+
   /// Unique key/value metadata for this hostname. These are per-hostname (customer) settings.
   late final pulumi.Output<Map<String, String>?> customMetadata;
+
   /// a valid hostname that’s been added to your DNS zone as an A, AAAA, or CNAME record.
   late final pulumi.Output<String?> customOriginServer;
+
   /// A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request*host*header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server.
   late final pulumi.Output<String?> customOriginSni;
+
   /// The custom hostname that will point to your hostname via CNAME.
   late final pulumi.Output<String> hostname;
+
   /// This is a record which can be placed to activate a hostname.
-  late final pulumi.Output<CustomHostnameOwnershipVerification> ownershipVerification;
+  late final pulumi.Output<CustomHostnameOwnershipVerification>
+  ownershipVerification;
+
   /// This presents the token to be served by the given http url to activate a hostname.
-  late final pulumi.Output<CustomHostnameOwnershipVerificationHttp> ownershipVerificationHttp;
+  late final pulumi.Output<CustomHostnameOwnershipVerificationHttp>
+  ownershipVerificationHttp;
+
   /// SSL properties used when creating the custom hostname.
   late final pulumi.Output<CustomHostnameSsl?> ssl;
+
   /// Status of the hostname's activation.
   /// Available values: "active", "pending", "active*redeploying", "moved", "pending*deletion", "deleted", "pending*blocked", "pending*migration", "pending*provisioned", "test*pending", "test*active", "test*active*apex", "test*blocked", "testFailed", "provisioned", "blocked".
   late final pulumi.Output<String> status;
+
   /// These are errors that were encountered while trying to activate a hostname.
   late final pulumi.Output<List<String>> verificationErrors;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -673,21 +686,50 @@ class CustomHostname extends pulumi.CustomResource {
     CustomHostnameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customHostname:CustomHostname',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/customHostname:CustomHostname',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    customMetadata = registerOutput<Map<String, String>?>('customMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    customMetadata = registerOutput<Map<String, String>?>(
+      'customMetadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     customOriginServer = registerOutput<String?>('customOriginServer');
     customOriginSni = registerOutput<String?>('customOriginSni');
     hostname = registerOutput<String>('hostname');
-    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>('ownershipVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipVerificationHttp = registerOutput<CustomHostnameOwnershipVerificationHttp>('ownershipVerificationHttp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerificationHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ssl = registerOutput<CustomHostnameSsl?>('ssl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameSsl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>(
+      'ownershipVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomHostnameOwnershipVerification.fromMap,
+      ),
+    );
+    ownershipVerificationHttp =
+        registerOutput<CustomHostnameOwnershipVerificationHttp>(
+          'ownershipVerificationHttp',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomHostnameOwnershipVerificationHttp.fromMap,
+          ),
+        );
+    ssl = registerOutput<CustomHostnameSsl?>(
+      'ssl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomHostnameSsl.fromMap),
+    );
     status = registerOutput<String>('status');
-    verificationErrors = registerOutput<List<String>>('verificationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    verificationErrors = registerOutput<List<String>>(
+      'verificationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -710,21 +752,50 @@ class CustomHostname extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customHostname:CustomHostname',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customHostname:CustomHostname',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    customMetadata = registerOutput<Map<String, String>?>('customMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    customMetadata = registerOutput<Map<String, String>?>(
+      'customMetadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     customOriginServer = registerOutput<String?>('customOriginServer');
     customOriginSni = registerOutput<String?>('customOriginSni');
     hostname = registerOutput<String>('hostname');
-    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>('ownershipVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipVerificationHttp = registerOutput<CustomHostnameOwnershipVerificationHttp>('ownershipVerificationHttp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerificationHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ssl = registerOutput<CustomHostnameSsl?>('ssl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameSsl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>(
+      'ownershipVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomHostnameOwnershipVerification.fromMap,
+      ),
+    );
+    ownershipVerificationHttp =
+        registerOutput<CustomHostnameOwnershipVerificationHttp>(
+          'ownershipVerificationHttp',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomHostnameOwnershipVerificationHttp.fromMap,
+          ),
+        );
+    ssl = registerOutput<CustomHostnameSsl?>(
+      'ssl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomHostnameSsl.fromMap),
+    );
     status = registerOutput<String>('status');
-    verificationErrors = registerOutput<List<String>>('verificationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    verificationErrors = registerOutput<List<String>>(
+      'verificationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -738,15 +809,44 @@ class CustomHostname extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    customMetadata = registerOutput<Map<String, String>?>('customMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    customMetadata = registerOutput<Map<String, String>?>(
+      'customMetadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     customOriginServer = registerOutput<String?>('customOriginServer');
     customOriginSni = registerOutput<String?>('customOriginSni');
     hostname = registerOutput<String>('hostname');
-    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>('ownershipVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipVerificationHttp = registerOutput<CustomHostnameOwnershipVerificationHttp>('ownershipVerificationHttp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameOwnershipVerificationHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ssl = registerOutput<CustomHostnameSsl?>('ssl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomHostnameSsl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ownershipVerification = registerOutput<CustomHostnameOwnershipVerification>(
+      'ownershipVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomHostnameOwnershipVerification.fromMap,
+      ),
+    );
+    ownershipVerificationHttp =
+        registerOutput<CustomHostnameOwnershipVerificationHttp>(
+          'ownershipVerificationHttp',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomHostnameOwnershipVerificationHttp.fromMap,
+          ),
+        );
+    ssl = registerOutput<CustomHostnameSsl?>(
+      'ssl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomHostnameSsl.fromMap),
+    );
     status = registerOutput<String>('status');
-    verificationErrors = registerOutput<List<String>>('verificationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    verificationErrors = registerOutput<List<String>>(
+      'verificationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

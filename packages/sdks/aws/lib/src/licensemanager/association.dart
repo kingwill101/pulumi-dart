@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'association_args.dart';
 import 'association_state.dart';
 
@@ -295,8 +296,10 @@ import 'association_state.dart';
 class Association extends pulumi.CustomResource {
   /// ARN of the license configuration.
   late final pulumi.Output<String> licenseConfigurationArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the resource associated with the license configuration.
   late final pulumi.Output<String> resourceArn;
 
@@ -309,11 +312,11 @@ class Association extends pulumi.CustomResource {
     AssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:licensemanager/association:Association',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:licensemanager/association:Association',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     licenseConfigurationArn = registerOutput<String>('licenseConfigurationArn');
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
@@ -338,11 +341,11 @@ class Association extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:licensemanager/association:Association',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:licensemanager/association:Association',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     licenseConfigurationArn = registerOutput<String>('licenseConfigurationArn');
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');

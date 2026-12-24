@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskSourceReadahead {
+class const DomainDevicesDiskSourceReadahead({
   /// Configures the size of data that should be prefetched when reading from the network block device.
-  final pulumi.Input<String> size;
-
-  /// Creates a new [DomainDevicesDiskSourceReadahead].
-  /// [size] Configures the size of data that should be prefetched when reading from the network block device.
-  const DomainDevicesDiskSourceReadahead({
-    required this.size,
-  });
-
+  required final pulumi.Input<String> size,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'size': size,
-    };
+    return <String, dynamic>{'size': size};
   }
 
-  factory DomainDevicesDiskSourceReadahead.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskSourceReadahead(
-      size: pulumi.Input.fromValue(map['size'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(size: pulumi.decodeInput(map['size'], pulumi.decodeString));
   }
 }

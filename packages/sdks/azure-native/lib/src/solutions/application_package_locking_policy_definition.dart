@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed application locking policy.
-class ApplicationPackageLockingPolicyDefinition {
+class const ApplicationPackageLockingPolicyDefinition({
   /// The deny assignment excluded actions.
-  final pulumi.Input<List<String>?>? allowedActions;
+  final pulumi.Input<List<String>?>? allowedActions,
+
   /// The deny assignment excluded data actions.
-  final pulumi.Input<List<String>?>? allowedDataActions;
-
-  /// Creates a new [ApplicationPackageLockingPolicyDefinition].
-  /// [allowedActions] The deny assignment excluded actions.
-  /// [allowedDataActions] The deny assignment excluded data actions.
-  const ApplicationPackageLockingPolicyDefinition({
-    this.allowedActions,
-    this.allowedDataActions,
-  });
-
+  final pulumi.Input<List<String>?>? allowedDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedActions': ?allowedActions,
@@ -24,10 +17,16 @@ class ApplicationPackageLockingPolicyDefinition {
     };
   }
 
-  factory ApplicationPackageLockingPolicyDefinition.fromMap(Map<String, dynamic> map) {
-    return ApplicationPackageLockingPolicyDefinition(
-      allowedActions: (() { final guardedValue = map['allowedActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedDataActions: (() { final guardedValue = map['allowedDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedActions: pulumi.decodeOptionalInput(
+        map['allowedActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedDataActions: pulumi.decodeOptionalInput(
+        map['allowedDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OpenApiValidation {
+class const OpenApiValidation({
   /// Indicates whether a non compliance response is allowed for a LIST call
-  final pulumi.Input<bool?>? allowNoncompliantCollectionResponse;
-
-  /// Creates a new [OpenApiValidation].
-  /// [allowNoncompliantCollectionResponse] Indicates whether a non compliance response is allowed for a LIST call
-  const OpenApiValidation({
-    this.allowNoncompliantCollectionResponse,
-  });
-
+  final pulumi.Input<bool?>? allowNoncompliantCollectionResponse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'allowNoncompliantCollectionResponse': ?allowNoncompliantCollectionResponse,
+      'allowNoncompliantCollectionResponse':
+          ?allowNoncompliantCollectionResponse,
     };
   }
 
-  factory OpenApiValidation.fromMap(Map<String, dynamic> map) {
-    return OpenApiValidation(
-      allowNoncompliantCollectionResponse: (() { final guardedValue = map['allowNoncompliantCollectionResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowNoncompliantCollectionResponse: pulumi.decodeOptionalInput(
+        map['allowNoncompliantCollectionResponse'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

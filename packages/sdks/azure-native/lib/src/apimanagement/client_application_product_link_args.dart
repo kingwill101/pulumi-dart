@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClientApplicationProductLink.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_client_application_product_link_args_doc}
-class ClientApplicationProductLinkArgs {
+class const ClientApplicationProductLinkArgs({
   /// Client Application identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> clientApplicationId;
+  required final pulumi.Input<String> clientApplicationId,
+
   /// Client Application Product Link identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? clientApplicationProductLinkId;
+  final pulumi.Input<String?>? clientApplicationProductLinkId,
+
   /// The unique resource identifier of the Product.
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ClientApplicationProductLinkArgs].
-  /// [clientApplicationId] Client Application identifier. Must be unique in the current API Management service instance.
-  /// [clientApplicationProductLinkId] Client Application Product Link identifier. Must be unique in the current API Management service instance.
-  /// [productId] The unique resource identifier of the Product.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const ClientApplicationProductLinkArgs({
-    required this.clientApplicationId,
-    this.clientApplicationProductLinkId,
-    required this.productId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientApplicationId': clientApplicationId,
@@ -42,13 +32,22 @@ class ClientApplicationProductLinkArgs {
     };
   }
 
-  factory ClientApplicationProductLinkArgs.fromMap(Map<String, dynamic> map) {
-    return ClientApplicationProductLinkArgs(
-      clientApplicationId: pulumi.Input.fromValue(map['clientApplicationId'] as String),
-      clientApplicationProductLinkId: (() { final guardedValue = map['clientApplicationProductLinkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientApplicationId: pulumi.decodeInput(
+        map['clientApplicationId'],
+        pulumi.decodeString,
+      ),
+      clientApplicationProductLinkId: pulumi.decodeOptionalInput(
+        map['clientApplicationProductLinkId'],
+        pulumi.decodeString,
+      ),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

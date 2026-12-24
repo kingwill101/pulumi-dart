@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication type.
-enum AuthType implements pulumi.PulumiEnum<String> {
+enum AuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssignedIdentity("systemAssignedIdentity"),
   valueUserAssignedIdentity("userAssignedIdentity"),
   valueServicePrincipalSecret("servicePrincipalSecret"),
@@ -11,16 +12,15 @@ enum AuthType implements pulumi.PulumiEnum<String> {
   valueUserAccount("userAccount"),
   valueEasyAuthMicrosoftEntraID("easyAuthMicrosoftEntraID");
 
-  const AuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthType fromValue(String value) {
-    for (final item in AuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthType value: $value');
-  }
+  static AuthType fromValue(String value) => switch (value) {
+    "systemAssignedIdentity" => .valueSystemAssignedIdentity,
+    "userAssignedIdentity" => .valueUserAssignedIdentity,
+    "servicePrincipalSecret" => .valueServicePrincipalSecret,
+    "servicePrincipalCertificate" => .valueServicePrincipalCertificate,
+    "secret" => .valueSecret,
+    "accessKey" => .valueAccessKey,
+    "userAccount" => .valueUserAccount,
+    "easyAuthMicrosoftEntraID" => .valueEasyAuthMicrosoftEntraID,
+    _ => throw ArgumentError('Unknown AuthType value: $value'),
+  };
 }

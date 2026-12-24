@@ -12,43 +12,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// - If Step is not set, the requested amount is used as-is if it falls within the range Min to Max (if set).
 /// - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
 /// and the device cannot be allocated.
-class CapacityRequestPolicyRange {
+class const CapacityRequestPolicyRange({
   /// Max defines the upper limit for capacity that can be requested.
   ///
   /// Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
-  final pulumi.Input<String?>? max;
+  final pulumi.Input<String?>? max,
+
   /// Min specifies the minimum capacity allowed for a consumption request.
   ///
   /// Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
-  final pulumi.Input<String> min;
+  required final pulumi.Input<String> min,
+
   /// Step defines the step size between valid capacity amounts within the range.
   ///
   /// Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
-  final pulumi.Input<String?>? step;
-
-  /// Creates a new [CapacityRequestPolicyRange].
-  /// [max] Max defines the upper limit for capacity that can be requested.
-  /// [min] Min specifies the minimum capacity allowed for a consumption request.
-  /// [step] Step defines the step size between valid capacity amounts within the range.
-  const CapacityRequestPolicyRange({
-    this.max,
-    required this.min,
-    this.step,
-  });
-
+  final pulumi.Input<String?>? step,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'max': ?max,
-      'min': min,
-      'step': ?step,
-    };
+    return <String, dynamic>{'max': ?max, 'min': min, 'step': ?step};
   }
 
-  factory CapacityRequestPolicyRange.fromMap(Map<String, dynamic> map) {
-    return CapacityRequestPolicyRange(
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      min: pulumi.Input.fromValue(map['min'] as String),
-      step: (() { final guardedValue = map['step']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeString),
+      min: pulumi.decodeInput(map['min'], pulumi.decodeString),
+      step: pulumi.decodeOptionalInput(map['step'], pulumi.decodeString),
     );
   }
 }

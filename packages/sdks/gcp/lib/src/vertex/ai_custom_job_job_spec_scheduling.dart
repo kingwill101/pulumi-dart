@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiCustomJobJobSpecScheduling {
+class const AiCustomJobJobSpecScheduling({
   /// Indicates if the job should retry for internal errors after the job starts running.
-  final pulumi.Input<bool?>? disableRetries;
+  final pulumi.Input<bool?>? disableRetries,
+
   /// The maximum duration that a job will wait for the requested resources to be provisioned if the scheduling strategy is set to FLEX_START.
-  final pulumi.Input<String?>? maxWaitDuration;
+  final pulumi.Input<String?>? maxWaitDuration,
+
   /// Restarts the entire CustomJob if a worker gets restarted.
-  final pulumi.Input<bool?>? restartJobOnWorkerRestart;
+  final pulumi.Input<bool?>? restartJobOnWorkerRestart,
+
   /// This determines which type of scheduling strategy to use. Possible values: ["STANDARD", "SPOT", "FLEX_START"]
-  final pulumi.Input<String?>? strategy;
+  final pulumi.Input<String?>? strategy,
+
   /// The maximum job running time. The default is 7 days. A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
-  final pulumi.Input<String?>? timeout;
-
-  /// Creates a new [AiCustomJobJobSpecScheduling].
-  /// [disableRetries] Indicates if the job should retry for internal errors after the job starts running.
-  /// [maxWaitDuration] The maximum duration that a job will wait for the requested resources to be provisioned if the scheduling strategy is set to FLEX_START.
-  /// [restartJobOnWorkerRestart] Restarts the entire CustomJob if a worker gets restarted.
-  /// [strategy] This determines which type of scheduling strategy to use. Possible values: ["STANDARD", "SPOT", "FLEX_START"]
-  /// [timeout] The maximum job running time. The default is 7 days. A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
-  const AiCustomJobJobSpecScheduling({
-    this.disableRetries,
-    this.maxWaitDuration,
-    this.restartJobOnWorkerRestart,
-    this.strategy,
-    this.timeout,
-  });
-
+  final pulumi.Input<String?>? timeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableRetries': ?disableRetries,
@@ -38,13 +28,25 @@ class AiCustomJobJobSpecScheduling {
     };
   }
 
-  factory AiCustomJobJobSpecScheduling.fromMap(Map<String, dynamic> map) {
-    return AiCustomJobJobSpecScheduling(
-      disableRetries: (() { final guardedValue = map['disableRetries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxWaitDuration: (() { final guardedValue = map['maxWaitDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restartJobOnWorkerRestart: (() { final guardedValue = map['restartJobOnWorkerRestart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      strategy: (() { final guardedValue = map['strategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableRetries: pulumi.decodeOptionalInput(
+        map['disableRetries'],
+        pulumi.decodeBool,
+      ),
+      maxWaitDuration: pulumi.decodeOptionalInput(
+        map['maxWaitDuration'],
+        pulumi.decodeString,
+      ),
+      restartJobOnWorkerRestart: pulumi.decodeOptionalInput(
+        map['restartJobOnWorkerRestart'],
+        pulumi.decodeBool,
+      ),
+      strategy: pulumi.decodeOptionalInput(
+        map['strategy'],
+        pulumi.decodeString,
+      ),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_manager_profile_args.dart';
 import 'traffic_manager_profile_dns_config.dart';
 import 'traffic_manager_profile_monitor_config.dart';
@@ -347,22 +348,30 @@ import 'traffic_manager_profile_state.dart';
 class TrafficManagerProfile extends pulumi.CustomResource {
   /// This block specifies the DNS configuration of the Profile. One `dnsConfig` block as defined below.
   late final pulumi.Output<TrafficManagerProfileDnsConfig> dnsConfig;
+
   /// The FQDN of the created Profile.
   late final pulumi.Output<String> fqdn;
+
   /// The amount of endpoints to return for DNS queries to this Profile. Possible values range from `1` to `8`.
   ///
   /// &gt; **Note:** `maxReturn` must be set when the `trafficRoutingMethod` is `MultiValue`.
   late final pulumi.Output<int?> maxReturn;
+
   /// This block specifies the Endpoint monitoring configuration for the Profile. One `monitorConfig` block as defined below.
   late final pulumi.Output<TrafficManagerProfileMonitorConfig> monitorConfig;
+
   /// The name of the Traffic Manager profile. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The status of the profile, can be set to either `Enabled` or `Disabled`. Defaults to `Enabled`.
   late final pulumi.Output<String?> profileStatus;
+
   /// The name of the resource group in which to create the Traffic Manager profile. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the algorithm used to route traffic. Possible values are `Geographic`, `Weighted`, `Performance`, `Priority`, `Subnet` and `MultiValue`.
   /// * `Geographic` - Traffic is routed based on Geographic regions specified in the Endpoint.
   /// * `MultiValue` - All healthy Endpoints are returned.  MultiValue routing method works only if all the endpoints of type `External` and are specified as IPv4 or IPv6 addresses.
@@ -371,6 +380,7 @@ class TrafficManagerProfile extends pulumi.CustomResource {
   /// * `Subnet` - Traffic is routed based on a mapping of sets of end-user IP address ranges to a specific Endpoint within a Traffic Manager profile.
   /// * `Weighted` - Traffic is spread across Endpoints proportional to their `weight` value.
   late final pulumi.Output<String> trafficRoutingMethod;
+
   /// Indicates whether Traffic View is enabled for the Traffic Manager profile.
   late final pulumi.Output<bool?> trafficViewEnabled;
 
@@ -383,19 +393,37 @@ class TrafficManagerProfile extends pulumi.CustomResource {
     TrafficManagerProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerProfile:TrafficManagerProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:network/trafficManagerProfile:TrafficManagerProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>(
+      'dnsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileDnsConfig.fromMap,
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
     maxReturn = registerOutput<int?>('maxReturn');
-    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>('monitorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileMonitorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>(
+      'monitorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileMonitorConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     profileStatus = registerOutput<String?>('profileStatus');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficRoutingMethod = registerOutput<String>('trafficRoutingMethod');
     trafficViewEnabled = registerOutput<bool?>('trafficViewEnabled');
   }
@@ -419,19 +447,37 @@ class TrafficManagerProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerProfile:TrafficManagerProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:network/trafficManagerProfile:TrafficManagerProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>(
+      'dnsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileDnsConfig.fromMap,
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
     maxReturn = registerOutput<int?>('maxReturn');
-    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>('monitorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileMonitorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>(
+      'monitorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileMonitorConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     profileStatus = registerOutput<String?>('profileStatus');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficRoutingMethod = registerOutput<String>('trafficRoutingMethod');
     trafficViewEnabled = registerOutput<bool?>('trafficViewEnabled');
   }
@@ -445,14 +491,32 @@ class TrafficManagerProfile extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dnsConfig = registerOutput<TrafficManagerProfileDnsConfig>(
+      'dnsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileDnsConfig.fromMap,
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
     maxReturn = registerOutput<int?>('maxReturn');
-    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>('monitorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrafficManagerProfileMonitorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    monitorConfig = registerOutput<TrafficManagerProfileMonitorConfig>(
+      'monitorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrafficManagerProfileMonitorConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     profileStatus = registerOutput<String?>('profileStatus');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficRoutingMethod = registerOutput<String>('trafficRoutingMethod');
     trafficViewEnabled = registerOutput<bool?>('trafficViewEnabled');
   }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupScheduleSpecCronSpec {
+class const BackupScheduleSpecCronSpec({
   /// Textual representation of the crontab. User can customize the
   /// backup frequency and the backup version time using the cron
   /// expression. The version time must be in UTC timzeone.
@@ -14,23 +14,15 @@ class BackupScheduleSpecCronSpec {
   /// 0 2 * * *    : once a day at 2 past midnight in UTC.
   /// 0 2 * * 0    : once a week every Sunday at 2 past midnight in UTC.
   /// 0 2 8 * *    : once a month on 8th day at 2 past midnight in UTC.
-  final pulumi.Input<String?>? text;
-
-  /// Creates a new [BackupScheduleSpecCronSpec].
-  /// [text] Textual representation of the crontab. User can customize the
-  const BackupScheduleSpecCronSpec({
-    this.text,
-  });
-
+  final pulumi.Input<String?>? text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': ?text,
-    };
+    return <String, dynamic>{'text': ?text};
   }
 
-  factory BackupScheduleSpecCronSpec.fromMap(Map<String, dynamic> map) {
-    return BackupScheduleSpecCronSpec(
-      text: (() { final guardedValue = map['text']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeOptionalInput(map['text'], pulumi.decodeString),
     );
   }
 }

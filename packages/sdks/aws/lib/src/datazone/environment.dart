@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_args.dart';
 import 'environment_last_deployment.dart';
 import 'environment_provisioned_resource.dart';
@@ -260,36 +261,51 @@ import 'environment_user_parameter.dart';
 class Environment extends pulumi.CustomResource {
   /// The ID of the Amazon Web Services account where the environment exists
   late final pulumi.Output<String> accountIdentifier;
+
   /// The Amazon Web Services region where the environment exists.
   late final pulumi.Output<String> accountRegion;
+
   /// The blueprint with which the environment is created.
   late final pulumi.Output<String> blueprintIdentifier;
+
   /// The time the environment was created.
   late final pulumi.Output<String> createdAt;
+
   /// The user who created the environment.
   late final pulumi.Output<String> createdBy;
+
   /// The description of the environment.
   late final pulumi.Output<String?> description;
+
   /// The ID of the domain where the environment exists.
   late final pulumi.Output<String> domainIdentifier;
+
   /// The business glossary terms that can be used in this environment.
   late final pulumi.Output<List<String>?> glossaryTerms;
+
   /// The details of the last deployment of the environment.
   late final pulumi.Output<List<EnvironmentLastDeployment>> lastDeployments;
+
   /// The name of the environment.
   late final pulumi.Output<String> name;
+
   /// The ID of the profile with which the environment is created.
   late final pulumi.Output<String> profileIdentifier;
+
   /// The ID of the project where the environment exists.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> projectIdentifier;
+
   /// The provider of the environment.
   late final pulumi.Output<String> providerEnvironment;
-  late final pulumi.Output<List<EnvironmentProvisionedResource>> provisionedResources;
+  late final pulumi.Output<List<EnvironmentProvisionedResource>>
+  provisionedResources;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<EnvironmentTimeouts?> timeouts;
+
   /// The user parameters that are used in the environment.
   /// See User Parameters for more information.
   /// Changing these values recreates the resource.
@@ -304,11 +320,11 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datazone/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountIdentifier = registerOutput<String>('accountIdentifier');
     accountRegion = registerOutput<String>('accountRegion');
     blueprintIdentifier = registerOutput<String>('blueprintIdentifier');
@@ -316,16 +332,49 @@ class Environment extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    glossaryTerms = registerOutput<List<String>?>('glossaryTerms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>('lastDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastDeployment>(guardedValue, (value) => EnvironmentLastDeployment.fromMap((value as Map).cast<String, dynamic>())); });
+    glossaryTerms = registerOutput<List<String>?>(
+      'glossaryTerms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>(
+      'lastDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastDeployment.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     profileIdentifier = registerOutput<String>('profileIdentifier');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     providerEnvironment = registerOutput<String>('providerEnvironment');
-    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>('provisionedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProvisionedResource>(guardedValue, (value) => EnvironmentProvisionedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>(
+      'provisionedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProvisionedResource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    userParameters = registerOutput<List<EnvironmentUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentUserParameter>(guardedValue, (value) => EnvironmentUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
+    userParameters = registerOutput<List<EnvironmentUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentUserParameter.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Environment] resource's state with the given [name] and [id].
@@ -347,11 +396,11 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountIdentifier = registerOutput<String>('accountIdentifier');
     accountRegion = registerOutput<String>('accountRegion');
     blueprintIdentifier = registerOutput<String>('blueprintIdentifier');
@@ -359,16 +408,49 @@ class Environment extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    glossaryTerms = registerOutput<List<String>?>('glossaryTerms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>('lastDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastDeployment>(guardedValue, (value) => EnvironmentLastDeployment.fromMap((value as Map).cast<String, dynamic>())); });
+    glossaryTerms = registerOutput<List<String>?>(
+      'glossaryTerms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>(
+      'lastDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastDeployment.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     profileIdentifier = registerOutput<String>('profileIdentifier');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     providerEnvironment = registerOutput<String>('providerEnvironment');
-    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>('provisionedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProvisionedResource>(guardedValue, (value) => EnvironmentProvisionedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>(
+      'provisionedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProvisionedResource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    userParameters = registerOutput<List<EnvironmentUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentUserParameter>(guardedValue, (value) => EnvironmentUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
+    userParameters = registerOutput<List<EnvironmentUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentUserParameter.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Environment] resource.
@@ -387,15 +469,48 @@ class Environment extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    glossaryTerms = registerOutput<List<String>?>('glossaryTerms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>('lastDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastDeployment>(guardedValue, (value) => EnvironmentLastDeployment.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    glossaryTerms = registerOutput<List<String>?>(
+      'glossaryTerms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    lastDeployments = registerOutput<List<EnvironmentLastDeployment>>(
+      'lastDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastDeployment.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     profileIdentifier = registerOutput<String>('profileIdentifier');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     providerEnvironment = registerOutput<String>('providerEnvironment');
-    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>('provisionedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProvisionedResource>(guardedValue, (value) => EnvironmentProvisionedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    provisionedResources = registerOutput<List<EnvironmentProvisionedResource>>(
+      'provisionedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProvisionedResource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<EnvironmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    userParameters = registerOutput<List<EnvironmentUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentUserParameter>(guardedValue, (value) => EnvironmentUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<EnvironmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentTimeouts.fromMap),
+    );
+    userParameters = registerOutput<List<EnvironmentUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentUserParameter.fromMap),
+      ),
+    );
   }
 }

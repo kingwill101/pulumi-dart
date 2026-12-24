@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_hub_route_table_args.dart';
 import 'virtual_hub_route_table_route.dart';
 import 'virtual_hub_route_table_state.dart';
@@ -612,10 +613,13 @@ import 'virtual_hub_route_table_state.dart';
 class VirtualHubRouteTable extends pulumi.CustomResource {
   /// List of labels associated with this route table.
   late final pulumi.Output<List<String>?> labels;
+
   /// The name which should be used for Virtual Hub Route Table. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `route` blocks as defined below.
   late final pulumi.Output<List<VirtualHubRouteTableRoute>> routes;
+
   /// The ID of the Virtual Hub within which this route table should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualHubId;
 
@@ -628,14 +632,27 @@ class VirtualHubRouteTable extends pulumi.CustomResource {
     VirtualHubRouteTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualHubRouteTable:VirtualHubRouteTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualHubRouteTable:VirtualHubRouteTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    routes = registerOutput<List<VirtualHubRouteTableRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualHubRouteTableRoute>(guardedValue, (value) => VirtualHubRouteTableRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<VirtualHubRouteTableRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualHubRouteTableRoute.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -658,14 +675,27 @@ class VirtualHubRouteTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualHubRouteTable:VirtualHubRouteTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualHubRouteTable:VirtualHubRouteTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    routes = registerOutput<List<VirtualHubRouteTableRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualHubRouteTableRoute>(guardedValue, (value) => VirtualHubRouteTableRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<VirtualHubRouteTableRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualHubRouteTableRoute.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -678,9 +708,22 @@ class VirtualHubRouteTable extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    routes = registerOutput<List<VirtualHubRouteTableRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualHubRouteTableRoute>(guardedValue, (value) => VirtualHubRouteTableRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    routes = registerOutput<List<VirtualHubRouteTableRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualHubRouteTableRoute.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 }

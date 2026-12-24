@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourceSyncRule.
 /// {@endtemplate}
 /// {@macro pulumi_extendedlocation_get_resource_sync_rule_args_doc}
-class GetResourceSyncRuleArgs {
+class const GetResourceSyncRuleArgs({
   /// Resource Sync Rule name.
-  final pulumi.Input<String> childResourceName;
+  required final pulumi.Input<String> childResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Custom Locations name.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetResourceSyncRuleArgs].
-  /// [childResourceName] Resource Sync Rule name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] Custom Locations name.
-  const GetResourceSyncRuleArgs({
-    required this.childResourceName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childResourceName': childResourceName,
@@ -32,11 +24,20 @@ class GetResourceSyncRuleArgs {
     };
   }
 
-  factory GetResourceSyncRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceSyncRuleArgs(
-      childResourceName: pulumi.Input.fromValue(map['childResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childResourceName: pulumi.decodeInput(
+        map['childResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

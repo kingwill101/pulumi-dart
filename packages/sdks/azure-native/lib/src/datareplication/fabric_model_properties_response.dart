@@ -1,58 +1,75 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'health_error_model_response.dart';
 
 /// Fabric model properties.
-class FabricModelPropertiesResponse {
+class const FabricModelPropertiesResponse({
   /// Fabric model custom properties.
-  final pulumi.Input<dynamic> customProperties;
+  required final pulumi.Input<dynamic> customProperties,
+
   /// Gets or sets the fabric health.
-  final pulumi.Input<String> health;
+  required final pulumi.Input<String> health,
+
   /// Gets or sets the list of health errors.
-  final pulumi.Input<List<HealthErrorModelResponse>> healthErrors;
+  required final pulumi.Input<List<HealthErrorModelResponse>> healthErrors,
+
   /// Gets or sets the provisioning state of the fabric.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Gets or sets the service endpoint.
-  final pulumi.Input<String> serviceEndpoint;
+  required final pulumi.Input<String> serviceEndpoint,
+
   /// Gets or sets the service resource Id.
-  final pulumi.Input<String> serviceResourceId;
-
-  /// Creates a new [FabricModelPropertiesResponse].
-  /// [customProperties] Fabric model custom properties.
-  /// [health] Gets or sets the fabric health.
-  /// [healthErrors] Gets or sets the list of health errors.
-  /// [provisioningState] Gets or sets the provisioning state of the fabric.
-  /// [serviceEndpoint] Gets or sets the service endpoint.
-  /// [serviceResourceId] Gets or sets the service resource Id.
-  const FabricModelPropertiesResponse({
-    required this.customProperties,
-    required this.health,
-    required this.healthErrors,
-    required this.provisioningState,
-    required this.serviceEndpoint,
-    required this.serviceResourceId,
-  });
-
+  required final pulumi.Input<String> serviceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': customProperties,
       'health': health,
-      'healthErrors': pulumi.Input.mapInputValue<List<HealthErrorModelResponse>, List<Map<String, dynamic>>>(healthErrors, (value) => pulumi.Input.encodeList<HealthErrorModelResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'healthErrors':
+          pulumi.Input.mapInputValue<
+            List<HealthErrorModelResponse>,
+            List<Map<String, dynamic>>
+          >(
+            healthErrors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  HealthErrorModelResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'provisioningState': provisioningState,
       'serviceEndpoint': serviceEndpoint,
       'serviceResourceId': serviceResourceId,
     };
   }
 
-  factory FabricModelPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return FabricModelPropertiesResponse(
-      customProperties: pulumi.Input.fromValue(map['customProperties']),
-      health: pulumi.Input.fromValue(map['health'] as String),
-      healthErrors: pulumi.Input.fromValue(pulumi.Input.decodeList<HealthErrorModelResponse>(map['healthErrors']!, (value) => HealthErrorModelResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      serviceEndpoint: pulumi.Input.fromValue(map['serviceEndpoint'] as String),
-      serviceResourceId: pulumi.Input.fromValue(map['serviceResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customProperties: pulumi.decodeInput(
+        map['customProperties'],
+        (value) => value,
+      ),
+      health: pulumi.decodeInput(map['health'], pulumi.decodeString),
+      healthErrors: pulumi.decodeInput(
+        map['healthErrors'],
+        (value) =>
+            pulumi.decodeObjectList(value, HealthErrorModelResponse.fromMap),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      serviceEndpoint: pulumi.decodeInput(
+        map['serviceEndpoint'],
+        pulumi.decodeString,
+      ),
+      serviceResourceId: pulumi.decodeInput(
+        map['serviceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

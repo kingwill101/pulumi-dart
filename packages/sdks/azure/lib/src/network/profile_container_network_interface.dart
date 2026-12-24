@@ -1,33 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'profile_container_network_interface_ip_configuration.dart';
 
-class ProfileContainerNetworkInterface {
+class const ProfileContainerNetworkInterface({
   /// One or more `ipConfiguration` blocks as documented below.
-  final pulumi.Input<List<ProfileContainerNetworkInterfaceIpConfiguration>> ipConfigurations;
+  required final pulumi.Input<
+    List<ProfileContainerNetworkInterfaceIpConfiguration>
+  >
+  ipConfigurations,
+
   /// Specifies the name of the IP Configuration.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ProfileContainerNetworkInterface].
-  /// [ipConfigurations] One or more `ipConfiguration` blocks as documented below.
-  /// [name] Specifies the name of the IP Configuration.
-  const ProfileContainerNetworkInterface({
-    required this.ipConfigurations,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'ipConfigurations': pulumi.Input.mapInputValue<List<ProfileContainerNetworkInterfaceIpConfiguration>, List<Map<String, dynamic>>>(ipConfigurations, (value) => pulumi.Input.encodeList<ProfileContainerNetworkInterfaceIpConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipConfigurations':
+          pulumi.Input.mapInputValue<
+            List<ProfileContainerNetworkInterfaceIpConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            ipConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ProfileContainerNetworkInterfaceIpConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': name,
     };
   }
 
-  factory ProfileContainerNetworkInterface.fromMap(Map<String, dynamic> map) {
-    return ProfileContainerNetworkInterface(
-      ipConfigurations: pulumi.Input.fromValue(pulumi.Input.decodeList<ProfileContainerNetworkInterfaceIpConfiguration>(map['ipConfigurations']!, (value) => ProfileContainerNetworkInterfaceIpConfiguration.fromMap((value as Map).cast<String, dynamic>()))),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipConfigurations: pulumi.decodeInput(
+        map['ipConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ProfileContainerNetworkInterfaceIpConfiguration.fromMap,
+        ),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

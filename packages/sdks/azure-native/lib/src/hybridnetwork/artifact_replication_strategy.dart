@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The replication strategy.
-enum ArtifactReplicationStrategy implements pulumi.PulumiEnum<String> {
+enum ArtifactReplicationStrategy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueSingleReplication("SingleReplication");
 
-  const ArtifactReplicationStrategy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ArtifactReplicationStrategy fromValue(String value) {
-    for (final item in ArtifactReplicationStrategy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ArtifactReplicationStrategy value: $value');
-  }
+  static ArtifactReplicationStrategy fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "SingleReplication" => .valueSingleReplication,
+    _ => throw ArgumentError(
+      'Unknown ArtifactReplicationStrategy value: $value',
+    ),
+  };
 }

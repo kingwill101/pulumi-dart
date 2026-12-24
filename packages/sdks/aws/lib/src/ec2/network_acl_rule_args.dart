@@ -6,29 +6,40 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkAclRule.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_network_acl_rule_network_acl_rule_args_doc}
-class NetworkAclRuleArgs {
+class const NetworkAclRuleArgs({
   /// Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
-  final pulumi.Input<String?>? cidrBlock;
+  final pulumi.Input<String?>? cidrBlock,
+
   /// Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
-  final pulumi.Input<bool?>? egress;
+  final pulumi.Input<bool?>? egress,
+
   /// From port to match.
-  final pulumi.Input<int?>? fromPort;
+  final pulumi.Input<int?>? fromPort,
+
   /// ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
-  final pulumi.Input<int?>? icmpCode;
+  final pulumi.Input<int?>? icmpCode,
+
   /// ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
-  final pulumi.Input<int?>? icmpType;
+  final pulumi.Input<int?>? icmpType,
+
   /// IPv6 CIDR block to allow or deny.
-  final pulumi.Input<String?>? ipv6CidrBlock;
+  final pulumi.Input<String?>? ipv6CidrBlock,
+
   /// ID of the network ACL.
-  final pulumi.Input<String> networkAclId;
+  required final pulumi.Input<String> networkAclId,
+
   /// Protocol. A value of -1 means all protocols.
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
-  final pulumi.Input<String> ruleAction;
+  required final pulumi.Input<String> ruleAction,
+
   /// Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
-  final pulumi.Input<int> ruleNumber;
+  required final pulumi.Input<int> ruleNumber,
+
   /// To port to match.
   ///
   /// &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
@@ -36,36 +47,8 @@ class NetworkAclRuleArgs {
   /// &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
   ///
   /// &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-  final pulumi.Input<int?>? toPort;
-
-  /// Creates a new [NetworkAclRuleArgs].
-  /// [cidrBlock] Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
-  /// [egress] Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
-  /// [fromPort] From port to match.
-  /// [icmpCode] ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
-  /// [icmpType] ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
-  /// [ipv6CidrBlock] IPv6 CIDR block to allow or deny.
-  /// [networkAclId] ID of the network ACL.
-  /// [protocol] Protocol. A value of -1 means all protocols.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [ruleAction] Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
-  /// [ruleNumber] Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
-  /// [toPort] To port to match.
-  const NetworkAclRuleArgs({
-    this.cidrBlock,
-    this.egress,
-    this.fromPort,
-    this.icmpCode,
-    this.icmpType,
-    this.ipv6CidrBlock,
-    required this.networkAclId,
-    required this.protocol,
-    this.region,
-    required this.ruleAction,
-    required this.ruleNumber,
-    this.toPort,
-  });
-
+  final pulumi.Input<int?>? toPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlock': ?cidrBlock,
@@ -83,20 +66,29 @@ class NetworkAclRuleArgs {
     };
   }
 
-  factory NetworkAclRuleArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkAclRuleArgs(
-      cidrBlock: (() { final guardedValue = map['cidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      egress: (() { final guardedValue = map['egress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      fromPort: (() { final guardedValue = map['fromPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      icmpCode: (() { final guardedValue = map['icmpCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      icmpType: (() { final guardedValue = map['icmpType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ipv6CidrBlock: (() { final guardedValue = map['ipv6CidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkAclId: pulumi.Input.fromValue(map['networkAclId'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleAction: pulumi.Input.fromValue(map['ruleAction'] as String),
-      ruleNumber: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ruleNumber'])),
-      toPort: (() { final guardedValue = map['toPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlock: pulumi.decodeOptionalInput(
+        map['cidrBlock'],
+        pulumi.decodeString,
+      ),
+      egress: pulumi.decodeOptionalInput(map['egress'], pulumi.decodeBool),
+      fromPort: pulumi.decodeOptionalInput(map['fromPort'], pulumi.decodeInt),
+      icmpCode: pulumi.decodeOptionalInput(map['icmpCode'], pulumi.decodeInt),
+      icmpType: pulumi.decodeOptionalInput(map['icmpType'], pulumi.decodeInt),
+      ipv6CidrBlock: pulumi.decodeOptionalInput(
+        map['ipv6CidrBlock'],
+        pulumi.decodeString,
+      ),
+      networkAclId: pulumi.decodeInput(
+        map['networkAclId'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      ruleAction: pulumi.decodeInput(map['ruleAction'], pulumi.decodeString),
+      ruleNumber: pulumi.decodeInput(map['ruleNumber'], pulumi.decodeInt),
+      toPort: pulumi.decodeOptionalInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

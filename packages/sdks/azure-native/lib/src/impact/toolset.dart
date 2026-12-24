@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tool used to interact with Azure. SDK, AzPortal, etc.., Other
-enum Toolset implements pulumi.PulumiEnum<String> {
+enum Toolset(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   terraform("Terraform"),
   puppet("Puppet"),
   chef("Chef"),
@@ -12,16 +13,16 @@ enum Toolset implements pulumi.PulumiEnum<String> {
   shell("Shell"),
   other("Other");
 
-  const Toolset(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Toolset fromValue(String value) {
-    for (final item in Toolset.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Toolset value: $value');
-  }
+  static Toolset fromValue(String value) => switch (value) {
+    "Terraform" => .terraform,
+    "Puppet" => .puppet,
+    "Chef" => .chef,
+    "SDK" => .sDK,
+    "Ansible" => .ansible,
+    "ARM" => .aRM,
+    "Portal" => .portal,
+    "Shell" => .shell,
+    "Other" => .other,
+    _ => throw ArgumentError('Unknown Toolset value: $value'),
+  };
 }

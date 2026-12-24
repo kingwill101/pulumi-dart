@@ -1,136 +1,171 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_predefined_entry_confidence.dart';
 import 'zero_trust_dlp_predefined_entry_pattern.dart';
 import 'zero_trust_dlp_predefined_entry_profile.dart';
 import 'zero_trust_dlp_predefined_entry_variant.dart';
 
 /// Input properties used for looking up and filtering ZeroTrustDlpPredefinedEntry resources.
-class ZeroTrustDlpPredefinedEntryState {
-  final pulumi.Input<String?>? accountId;
+class const ZeroTrustDlpPredefinedEntryState({
+  final pulumi.Input<String?>? accountId,
+
   /// For `type: exactData`: Only applies to custom word lists.
   /// Determines if the words should be matched in a case-sensitive manner
   /// Cannot be set to false if secret is true
-  final pulumi.Input<bool?>? caseSensitive;
-  final pulumi.Input<ZeroTrustDlpPredefinedEntryConfidence?>? confidence;
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<bool?>? caseSensitive,
+  final pulumi.Input<ZeroTrustDlpPredefinedEntryConfidence?>? confidence,
+  final pulumi.Input<String?>? createdAt,
+
   /// For `type: predefined`: Whether this entry is deprecated for new use. This is computed from the static catalog and
   /// emitted only when true.
-  final pulumi.Input<bool?>? deprecated;
+  final pulumi.Input<bool?>? deprecated,
+
   /// For `type: customPromptTopic`: The optional description of the custom prompt topic entry.
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<bool?>? enabled;
-  final pulumi.Input<String?>? entryId;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<ZeroTrustDlpPredefinedEntryPattern?>? pattern;
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<bool?>? enabled,
+  final pulumi.Input<String?>? entryId,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<ZeroTrustDlpPredefinedEntryPattern?>? pattern,
+
   /// This field is not used as the owning profile.
   /// For predefined entries it is already set to a predefined profile.
-  final pulumi.Input<String?>? profileId;
-  final pulumi.Input<List<ZeroTrustDlpPredefinedEntryProfile>?>? profiles;
-  final pulumi.Input<bool?>? secret;
+  final pulumi.Input<String?>? profileId,
+  final pulumi.Input<List<ZeroTrustDlpPredefinedEntryProfile>?>? profiles,
+  final pulumi.Input<bool?>? secret,
+
   /// Available values: "custom", "customPromptTopic", "predefined", "integration", "exactData", "documentFingerprint", "wordList".
-  final pulumi.Input<String?>? type;
-  final pulumi.Input<String?>? updatedAt;
+  final pulumi.Input<String?>? type,
+  final pulumi.Input<String?>? updatedAt,
+
   /// Available values: "empty", "uploading", "pending", "processing", "failed", "complete".
-  final pulumi.Input<String?>? uploadStatus;
+  final pulumi.Input<String?>? uploadStatus,
+
   /// For `type: custom`: Validators this entry references, by id, at most 10. An empty list means the entry
   /// references none.
   ///
   /// Returned by the entry endpoints. Not returned on entries embedded in other responses, such
   /// as profiles.
-  final pulumi.Input<List<String>?>? validatorIds;
+  final pulumi.Input<List<String>?>? validatorIds,
+
   /// For `type: predefined`: A Predefined AI prompt classification topic entry.
-  final pulumi.Input<ZeroTrustDlpPredefinedEntryVariant?>? variant;
-  final pulumi.Input<List<String>?>? wordLists;
-
-  /// Creates a new [ZeroTrustDlpPredefinedEntryState].
-  /// [accountId] Optional.
-  /// [caseSensitive] For `type: exactData`: Only applies to custom word lists.
-  /// [confidence] Optional.
-  /// [createdAt] Optional.
-  /// [deprecated] For `type: predefined`: Whether this entry is deprecated for new use. This is computed from the static catalog and
-  /// [description] For `type: customPromptTopic`: The optional description of the custom prompt topic entry.
-  /// [enabled] Optional.
-  /// [entryId] Optional.
-  /// [name] Optional.
-  /// [pattern] Optional.
-  /// [profileId] This field is not used as the owning profile.
-  /// [profiles] Optional.
-  /// [secret] Optional.
-  /// [type] Available values: "custom", "customPromptTopic", "predefined", "integration", "exactData", "documentFingerprint", "wordList".
-  /// [updatedAt] Optional.
-  /// [uploadStatus] Available values: "empty", "uploading", "pending", "processing", "failed", "complete".
-  /// [validatorIds] For `type: custom`: Validators this entry references, by id, at most 10. An empty list means the entry
-  /// [variant] For `type: predefined`: A Predefined AI prompt classification topic entry.
-  /// [wordLists] Optional.
-  const ZeroTrustDlpPredefinedEntryState({
-    this.accountId,
-    this.caseSensitive,
-    this.confidence,
-    this.createdAt,
-    this.deprecated,
-    this.description,
-    this.enabled,
-    this.entryId,
-    this.name,
-    this.pattern,
-    this.profileId,
-    this.profiles,
-    this.secret,
-    this.type,
-    this.updatedAt,
-    this.uploadStatus,
-    this.validatorIds,
-    this.variant,
-    this.wordLists,
-  });
-
+  final pulumi.Input<ZeroTrustDlpPredefinedEntryVariant?>? variant,
+  final pulumi.Input<List<String>?>? wordLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
       'caseSensitive': ?caseSensitive,
-      'confidence': ?pulumi.Input.mapOptionalInputValue<ZeroTrustDlpPredefinedEntryConfidence, Map<String, dynamic>>(confidence, (value) => value.toMap()),
+      'confidence':
+          ?pulumi.Input.mapOptionalInputValue<
+            ZeroTrustDlpPredefinedEntryConfidence,
+            Map<String, dynamic>
+          >(confidence, (value) => value.toMap()),
       'createdAt': ?createdAt,
       'deprecated': ?deprecated,
       'description': ?description,
       'enabled': ?enabled,
       'entryId': ?entryId,
       'name': ?name,
-      'pattern': ?pulumi.Input.mapOptionalInputValue<ZeroTrustDlpPredefinedEntryPattern, Map<String, dynamic>>(pattern, (value) => value.toMap()),
+      'pattern':
+          ?pulumi.Input.mapOptionalInputValue<
+            ZeroTrustDlpPredefinedEntryPattern,
+            Map<String, dynamic>
+          >(pattern, (value) => value.toMap()),
       'profileId': ?profileId,
-      'profiles': ?pulumi.Input.mapOptionalInputValue<List<ZeroTrustDlpPredefinedEntryProfile>, List<Map<String, dynamic>>>(profiles, (value) => pulumi.Input.encodeList<ZeroTrustDlpPredefinedEntryProfile, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'profiles':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ZeroTrustDlpPredefinedEntryProfile>,
+            List<Map<String, dynamic>>
+          >(
+            profiles,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ZeroTrustDlpPredefinedEntryProfile,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'secret': ?secret,
       'type': ?type,
       'updatedAt': ?updatedAt,
       'uploadStatus': ?uploadStatus,
       'validatorIds': ?validatorIds,
-      'variant': ?pulumi.Input.mapOptionalInputValue<ZeroTrustDlpPredefinedEntryVariant, Map<String, dynamic>>(variant, (value) => value.toMap()),
+      'variant':
+          ?pulumi.Input.mapOptionalInputValue<
+            ZeroTrustDlpPredefinedEntryVariant,
+            Map<String, dynamic>
+          >(variant, (value) => value.toMap()),
       'wordLists': ?wordLists,
     };
   }
 
-  factory ZeroTrustDlpPredefinedEntryState.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpPredefinedEntryState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      caseSensitive: (() { final guardedValue = map['caseSensitive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      confidence: (() { final guardedValue = map['confidence']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustDlpPredefinedEntryConfidence.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deprecated: (() { final guardedValue = map['deprecated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      entryId: (() { final guardedValue = map['entryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustDlpPredefinedEntryPattern.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      profileId: (() { final guardedValue = map['profileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profiles: (() { final guardedValue = map['profiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ZeroTrustDlpPredefinedEntryProfile>(guardedValue, (value) => ZeroTrustDlpPredefinedEntryProfile.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      secret: (() { final guardedValue = map['secret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uploadStatus: (() { final guardedValue = map['uploadStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validatorIds: (() { final guardedValue = map['validatorIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      variant: (() { final guardedValue = map['variant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustDlpPredefinedEntryVariant.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      wordLists: (() { final guardedValue = map['wordLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      caseSensitive: pulumi.decodeOptionalInput(
+        map['caseSensitive'],
+        pulumi.decodeBool,
+      ),
+      confidence: pulumi.decodeOptionalObjectInput(
+        map['confidence'],
+        ZeroTrustDlpPredefinedEntryConfidence.fromMap,
+      ),
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      deprecated: pulumi.decodeOptionalInput(
+        map['deprecated'],
+        pulumi.decodeBool,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      entryId: pulumi.decodeOptionalInput(map['entryId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      pattern: pulumi.decodeOptionalObjectInput(
+        map['pattern'],
+        ZeroTrustDlpPredefinedEntryPattern.fromMap,
+      ),
+      profileId: pulumi.decodeOptionalInput(
+        map['profileId'],
+        pulumi.decodeString,
+      ),
+      profiles: pulumi.decodeOptionalInput(
+        map['profiles'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpPredefinedEntryProfile.fromMap,
+        ),
+      ),
+      secret: pulumi.decodeOptionalInput(map['secret'], pulumi.decodeBool),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptionalInput(
+        map['updatedAt'],
+        pulumi.decodeString,
+      ),
+      uploadStatus: pulumi.decodeOptionalInput(
+        map['uploadStatus'],
+        pulumi.decodeString,
+      ),
+      validatorIds: pulumi.decodeOptionalInput(
+        map['validatorIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      variant: pulumi.decodeOptionalObjectInput(
+        map['variant'],
+        ZeroTrustDlpPredefinedEntryVariant.fromMap,
+      ),
+      wordLists: pulumi.decodeOptionalInput(
+        map['wordLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

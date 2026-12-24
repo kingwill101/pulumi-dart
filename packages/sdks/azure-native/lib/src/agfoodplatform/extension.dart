@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_properties_response.dart';
 import 'extension_args.dart';
 import 'system_data_response.dart';
@@ -153,25 +154,36 @@ import 'system_data_response.dart';
 /// ```
 class Extension extends pulumi.CustomResource {
   /// Additional Api Properties.
-  late final pulumi.Output<Map<String, ApiPropertiesResponse>> additionalApiProperties;
+  late final pulumi.Output<Map<String, ApiPropertiesResponse>>
+  additionalApiProperties;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The ETag value to implement optimistic concurrency.
   late final pulumi.Output<String> eTag;
+
   /// Extension api docs link.
   late final pulumi.Output<String> extensionApiDocsLink;
+
   /// Extension auth link.
   late final pulumi.Output<String> extensionAuthLink;
+
   /// Extension category. e.g. weather/sensor/satellite.
   late final pulumi.Output<String> extensionCategory;
+
   /// Extension Id.
   late final pulumi.Output<String> extensionId;
+
   /// Installed extension version.
   late final pulumi.Output<String> installedExtensionVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -184,21 +196,35 @@ class Extension extends pulumi.CustomResource {
     ExtensionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:agfoodplatform:Extension',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalApiProperties = registerOutput<Map<String, ApiPropertiesResponse>>('additionalApiProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ApiPropertiesResponse>(guardedValue, (value) => ApiPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:agfoodplatform:Extension',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalApiProperties =
+        registerOutput<Map<String, ApiPropertiesResponse>>(
+          'additionalApiProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) =>
+                pulumi.decodeObjectMap(value, ApiPropertiesResponse.fromMap),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String>('eTag');
     extensionApiDocsLink = registerOutput<String>('extensionApiDocsLink');
     extensionAuthLink = registerOutput<String>('extensionAuthLink');
     extensionCategory = registerOutput<String>('extensionCategory');
     extensionId = registerOutput<String>('extensionId');
-    installedExtensionVersion = registerOutput<String>('installedExtensionVersion');
+    installedExtensionVersion = registerOutput<String>(
+      'installedExtensionVersion',
+    );
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -211,16 +237,30 @@ class Extension extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalApiProperties = registerOutput<Map<String, ApiPropertiesResponse>>('additionalApiProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ApiPropertiesResponse>(guardedValue, (value) => ApiPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalApiProperties =
+        registerOutput<Map<String, ApiPropertiesResponse>>(
+          'additionalApiProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) =>
+                pulumi.decodeObjectMap(value, ApiPropertiesResponse.fromMap),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String>('eTag');
     extensionApiDocsLink = registerOutput<String>('extensionApiDocsLink');
     extensionAuthLink = registerOutput<String>('extensionAuthLink');
     extensionCategory = registerOutput<String>('extensionCategory');
     extensionId = registerOutput<String>('extensionId');
-    installedExtensionVersion = registerOutput<String>('installedExtensionVersion');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    installedExtensionVersion = registerOutput<String>(
+      'installedExtensionVersion',
+    );
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

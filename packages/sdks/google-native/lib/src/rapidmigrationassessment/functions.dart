@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_annotation_args.dart';
 import 'get_annotation_result.dart';
 import 'get_collector_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetAnnotationResult> getAnnotationOutput(
   GetAnnotationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:rapidmigrationassessment/v1:getAnnotation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnnotationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:rapidmigrationassessment/v1:getAnnotation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnnotationResult.fromMap);
 }
 
 /// Gets details of a single Collector.
@@ -51,9 +54,11 @@ pulumi.Output<GetCollectorResult> getCollectorOutput(
   GetCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:rapidmigrationassessment/v1:getCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:rapidmigrationassessment/v1:getCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCollectorResult.fromMap);
 }

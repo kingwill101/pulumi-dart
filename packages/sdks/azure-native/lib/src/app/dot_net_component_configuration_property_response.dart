@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration properties for a .NET Component
-class DotNetComponentConfigurationPropertyResponse {
+class const DotNetComponentConfigurationPropertyResponse({
   /// The name of the property
-  final pulumi.Input<String?>? propertyName;
+  final pulumi.Input<String?>? propertyName,
+
   /// The value of the property
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [DotNetComponentConfigurationPropertyResponse].
-  /// [propertyName] The name of the property
-  /// [value] The value of the property
-  const DotNetComponentConfigurationPropertyResponse({
-    this.propertyName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'propertyName': ?propertyName,
-      'value': ?value,
-    };
+    return <String, dynamic>{'propertyName': ?propertyName, 'value': ?value};
   }
 
-  factory DotNetComponentConfigurationPropertyResponse.fromMap(Map<String, dynamic> map) {
-    return DotNetComponentConfigurationPropertyResponse(
-      propertyName: (() { final guardedValue = map['propertyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      propertyName: pulumi.decodeOptionalInput(
+        map['propertyName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

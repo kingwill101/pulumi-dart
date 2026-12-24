@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccount.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_account_get_account_args_doc}
-class GetAccountArgs {
+class const GetAccountArgs({
   /// Specifies the name of the CosmosDB Account.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group in which the CosmosDB Account resides.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAccountArgs].
-  /// [name] Specifies the name of the CosmosDB Account.
-  /// [resourceGroupName] Specifies the name of the resource group in which the CosmosDB Account resides.
-  const GetAccountArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetAccountArgs {
     };
   }
 
-  factory GetAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

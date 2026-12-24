@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_manager_args.dart';
 import 'capacity_manager_state.dart';
 
@@ -440,8 +441,10 @@ import 'capacity_manager_state.dart';
 class CapacityManager extends pulumi.CustomResource {
   /// Whether to enable EC2 Capacity Manager for the account in the configured Region.
   late final pulumi.Output<bool> enabled;
+
   /// Whether to enable cross-account data aggregation for AWS Organizations. Requires `enabled` to be `true`. Can only be enabled from the Organizations management account or a delegated administrator account. If not specified, AWS defaults this to `false` when Capacity Manager is enabled. Removing this argument does not disable Organizations access; set it to `false` explicitly.
   late final pulumi.Output<bool> organizationsAccess;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -454,11 +457,11 @@ class CapacityManager extends pulumi.CustomResource {
     CapacityManagerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityManager:CapacityManager',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/capacityManager:CapacityManager',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     organizationsAccess = registerOutput<bool>('organizationsAccess');
     region = registerOutput<String>('region');
@@ -483,11 +486,11 @@ class CapacityManager extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityManager:CapacityManager',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/capacityManager:CapacityManager',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     organizationsAccess = registerOutput<bool>('organizationsAccess');
     region = registerOutput<String>('region');

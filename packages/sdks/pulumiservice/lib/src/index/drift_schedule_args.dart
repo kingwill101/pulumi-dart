@@ -9,12 +9,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DriftScheduleArgs {
   /// Whether any drift detected should be remediated after a drift run.
   final pulumi.Input<bool?>? autoRemediate;
+
   /// Organization name.
   final pulumi.Input<String> organization;
+
   /// Project name.
   final pulumi.Input<String> project;
+
   /// Cron expression for when to run drift detection.
   final pulumi.Input<String> scheduleCron;
+
   /// Stack name.
   final pulumi.Input<String> stack;
 
@@ -24,7 +28,7 @@ class DriftScheduleArgs {
   /// [project] Project name.
   /// [scheduleCron] Cron expression for when to run drift detection.
   /// [stack] Stack name.
-  DriftScheduleArgs({
+  new({
     pulumi.Input<bool?>? autoRemediate,
     required this.organization,
     required this.project,
@@ -42,13 +46,22 @@ class DriftScheduleArgs {
     };
   }
 
-  factory DriftScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return DriftScheduleArgs(
-      autoRemediate: (() { final guardedValue = map['autoRemediate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      scheduleCron: pulumi.Input.fromValue(map['scheduleCron'] as String),
-      stack: pulumi.Input.fromValue(map['stack'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRemediate: pulumi.decodeOptionalInput(
+        map['autoRemediate'],
+        pulumi.decodeBool,
+      ),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      scheduleCron: pulumi.decodeInput(
+        map['scheduleCron'],
+        pulumi.decodeString,
+      ),
+      stack: pulumi.decodeInput(map['stack'], pulumi.decodeString),
     );
   }
 }

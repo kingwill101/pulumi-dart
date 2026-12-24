@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_stream_key_args.dart';
 import 'get_stream_key_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetStreamKeyResult> getStreamKeyOutput(
   GetStreamKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ivs/getStreamKey:getStreamKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ivs/getStreamKey:getStreamKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamKeyResult.fromMap);
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL VM Troubleshoot UnhealthyReplica scenario information.
-class UnhealthyReplicaInfoResponse {
+class const UnhealthyReplicaInfoResponse({
   /// The name of the availability group
-  final pulumi.Input<String?>? availabilityGroupName;
-
-  /// Creates a new [UnhealthyReplicaInfoResponse].
-  /// [availabilityGroupName] The name of the availability group
-  const UnhealthyReplicaInfoResponse({
-    this.availabilityGroupName,
-  });
-
+  final pulumi.Input<String?>? availabilityGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'availabilityGroupName': ?availabilityGroupName,
-    };
+    return <String, dynamic>{'availabilityGroupName': ?availabilityGroupName};
   }
 
-  factory UnhealthyReplicaInfoResponse.fromMap(Map<String, dynamic> map) {
-    return UnhealthyReplicaInfoResponse(
-      availabilityGroupName: (() { final guardedValue = map['availabilityGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityGroupName: pulumi.decodeOptionalInput(
+        map['availabilityGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

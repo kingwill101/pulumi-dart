@@ -3,28 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FQDN Outbound Rule for the managed network of a cognitive services account.
-class FqdnOutboundRule {
+class const FqdnOutboundRule({
   /// Category of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<dynamic>? category;
-  final pulumi.Input<String?>? destination;
+  final pulumi.Input<dynamic>? category,
+  final pulumi.Input<String?>? destination,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<dynamic>? status;
+  final pulumi.Input<dynamic>? status,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
   /// Expected value is 'FQDN'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FqdnOutboundRule].
-  /// [category] Category of a managed network Outbound Rule of a cognitive services account.
-  /// [destination] Optional.
-  /// [status] Type of a managed network Outbound Rule of a cognitive services account.
-  /// [type] Type of a managed network Outbound Rule of a cognitive services account.
-  const FqdnOutboundRule({
-    this.category,
-    this.destination,
-    this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': ?category,
@@ -34,12 +24,15 @@ class FqdnOutboundRule {
     };
   }
 
-  factory FqdnOutboundRule.fromMap(Map<String, dynamic> map) {
-    return FqdnOutboundRule(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(map['category'], (value) => value),
+      destination: pulumi.decodeOptionalInput(
+        map['destination'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IntegrationRuntime.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_integration_runtime_args_doc}
-class IntegrationRuntimeArgs {
+class const IntegrationRuntimeArgs({
   /// Integration runtime name
-  final pulumi.Input<String?>? integrationRuntimeName;
+  final pulumi.Input<String?>? integrationRuntimeName,
+
   /// Integration runtime properties.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [IntegrationRuntimeArgs].
-  /// [integrationRuntimeName] Integration runtime name
-  /// [properties] Integration runtime properties.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const IntegrationRuntimeArgs({
-    this.integrationRuntimeName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationRuntimeName': ?integrationRuntimeName,
@@ -37,12 +28,21 @@ class IntegrationRuntimeArgs {
     };
   }
 
-  factory IntegrationRuntimeArgs.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeArgs(
-      integrationRuntimeName: (() { final guardedValue = map['integrationRuntimeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationRuntimeName: pulumi.decodeOptionalInput(
+        map['integrationRuntimeName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

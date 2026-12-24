@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMongoDBResourceMongoDBCollection.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_mongo_dbresource_mongo_dbcollection_args_doc}
-class GetMongoDBResourceMongoDBCollectionArgs {
+class const GetMongoDBResourceMongoDBCollectionArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB collection name.
-  final pulumi.Input<String> collectionName;
+  required final pulumi.Input<String> collectionName,
+
   /// Cosmos DB database name.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMongoDBResourceMongoDBCollectionArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [collectionName] Cosmos DB collection name.
-  /// [databaseName] Cosmos DB database name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMongoDBResourceMongoDBCollectionArgs({
-    required this.accountName,
-    required this.collectionName,
-    required this.databaseName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,21 @@ class GetMongoDBResourceMongoDBCollectionArgs {
     };
   }
 
-  factory GetMongoDBResourceMongoDBCollectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetMongoDBResourceMongoDBCollectionArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      collectionName: pulumi.Input.fromValue(map['collectionName'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      collectionName: pulumi.decodeInput(
+        map['collectionName'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

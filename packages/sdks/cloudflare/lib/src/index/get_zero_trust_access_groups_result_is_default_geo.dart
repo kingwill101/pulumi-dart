@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessGroupsResultIsDefaultGeo {
+class const GetZeroTrustAccessGroupsResultIsDefaultGeo({
   /// The country code that should be matched.
-  final pulumi.Input<String> countryCode;
-
-  /// Creates a new [GetZeroTrustAccessGroupsResultIsDefaultGeo].
-  /// [countryCode] The country code that should be matched.
-  const GetZeroTrustAccessGroupsResultIsDefaultGeo({
-    required this.countryCode,
-  });
-
+  required final pulumi.Input<String> countryCode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'countryCode': countryCode,
-    };
+    return <String, dynamic>{'countryCode': countryCode};
   }
 
-  factory GetZeroTrustAccessGroupsResultIsDefaultGeo.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessGroupsResultIsDefaultGeo(
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
     );
   }
 }

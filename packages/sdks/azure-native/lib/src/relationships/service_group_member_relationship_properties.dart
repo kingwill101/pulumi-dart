@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServiceGroupMember relationship properties.
-class ServiceGroupMemberRelationshipProperties {
+class const ServiceGroupMemberRelationshipProperties({
   /// The relationship target resource id.
-  final pulumi.Input<String> targetId;
+  required final pulumi.Input<String> targetId,
+
   /// The relationship target tenant id.
-  final pulumi.Input<String?>? targetTenant;
-
-  /// Creates a new [ServiceGroupMemberRelationshipProperties].
-  /// [targetId] The relationship target resource id.
-  /// [targetTenant] The relationship target tenant id.
-  const ServiceGroupMemberRelationshipProperties({
-    required this.targetId,
-    this.targetTenant,
-  });
-
+  final pulumi.Input<String?>? targetTenant,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetId': targetId,
@@ -24,10 +17,13 @@ class ServiceGroupMemberRelationshipProperties {
     };
   }
 
-  factory ServiceGroupMemberRelationshipProperties.fromMap(Map<String, dynamic> map) {
-    return ServiceGroupMemberRelationshipProperties(
-      targetId: pulumi.Input.fromValue(map['targetId'] as String),
-      targetTenant: (() { final guardedValue = map['targetTenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
+      targetTenant: pulumi.decodeOptionalInput(
+        map['targetTenant'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

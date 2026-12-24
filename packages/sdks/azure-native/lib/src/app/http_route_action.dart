@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Action to perform once matching of routes is done
-class HttpRouteAction {
+class const HttpRouteAction({
   /// Rewrite prefix, default is no rewrites
-  final pulumi.Input<String?>? prefixRewrite;
-
-  /// Creates a new [HttpRouteAction].
-  /// [prefixRewrite] Rewrite prefix, default is no rewrites
-  const HttpRouteAction({
-    this.prefixRewrite,
-  });
-
+  final pulumi.Input<String?>? prefixRewrite,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prefixRewrite': ?prefixRewrite,
-    };
+    return <String, dynamic>{'prefixRewrite': ?prefixRewrite};
   }
 
-  factory HttpRouteAction.fromMap(Map<String, dynamic> map) {
-    return HttpRouteAction(
-      prefixRewrite: (() { final guardedValue = map['prefixRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefixRewrite: pulumi.decodeOptionalInput(
+        map['prefixRewrite'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

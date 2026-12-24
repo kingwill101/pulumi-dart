@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogTransformerTransformerConfigSubstituteStringEntry {
+class const LogTransformerTransformerConfigSubstituteStringEntry({
   /// Specifies the regular expression string to be replaced.
-  final pulumi.Input<String> from;
+  required final pulumi.Input<String> from,
+
   /// Specifies the key to modify.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Specifies the string to be substituted for each match of `from`.
-  final pulumi.Input<String> to;
-
-  /// Creates a new [LogTransformerTransformerConfigSubstituteStringEntry].
-  /// [from] Specifies the regular expression string to be replaced.
-  /// [source] Specifies the key to modify.
-  /// [to] Specifies the string to be substituted for each match of `from`.
-  const LogTransformerTransformerConfigSubstituteStringEntry({
-    required this.from,
-    required this.source,
-    required this.to,
-  });
-
+  required final pulumi.Input<String> to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'source': source,
-      'to': to,
-    };
+    return <String, dynamic>{'from': from, 'source': source, 'to': to};
   }
 
-  factory LogTransformerTransformerConfigSubstituteStringEntry.fromMap(Map<String, dynamic> map) {
-    return LogTransformerTransformerConfigSubstituteStringEntry(
-      from: pulumi.Input.fromValue(map['from'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      to: pulumi.Input.fromValue(map['to'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      to: pulumi.decodeInput(map['to'], pulumi.decodeString),
     );
   }
 }

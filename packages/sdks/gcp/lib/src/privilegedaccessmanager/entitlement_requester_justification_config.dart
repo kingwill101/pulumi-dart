@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EntitlementRequesterJustificationConfig {
+class const EntitlementRequesterJustificationConfig({
   /// The justification is not mandatory but can be provided in any of the supported formats.
-  final pulumi.Input<Map<String, dynamic>?>? notMandatory;
+  final pulumi.Input<Map<String, dynamic>?>? notMandatory,
+
   /// The requester has to provide a justification in the form of free flowing text.
-  final pulumi.Input<Map<String, dynamic>?>? unstructured;
-
-  /// Creates a new [EntitlementRequesterJustificationConfig].
-  /// [notMandatory] The justification is not mandatory but can be provided in any of the supported formats.
-  /// [unstructured] The requester has to provide a justification in the form of free flowing text.
-  const EntitlementRequesterJustificationConfig({
-    this.notMandatory,
-    this.unstructured,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? unstructured,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notMandatory': ?notMandatory,
@@ -23,10 +16,16 @@ class EntitlementRequesterJustificationConfig {
     };
   }
 
-  factory EntitlementRequesterJustificationConfig.fromMap(Map<String, dynamic> map) {
-    return EntitlementRequesterJustificationConfig(
-      notMandatory: (() { final guardedValue = map['notMandatory']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      unstructured: (() { final guardedValue = map['unstructured']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notMandatory: pulumi.decodeOptionalInput(
+        map['notMandatory'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      unstructured: pulumi.decodeOptionalInput(
+        map['unstructured'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

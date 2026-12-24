@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorCapacityProvisionedCapacity {
+class const ConnectorCapacityProvisionedCapacity({
   /// Number of microcontroller units (MCUs) allocated to each connector worker. Valid values: `1`, `2`, `4`, `8`. The default value is `1`.
-  final pulumi.Input<int?>? mcuCount;
+  final pulumi.Input<int?>? mcuCount,
+
   /// Number of workers that are allocated to the connector.
-  final pulumi.Input<int> workerCount;
-
-  /// Creates a new [ConnectorCapacityProvisionedCapacity].
-  /// [mcuCount] Number of microcontroller units (MCUs) allocated to each connector worker. Valid values: `1`, `2`, `4`, `8`. The default value is `1`.
-  /// [workerCount] Number of workers that are allocated to the connector.
-  const ConnectorCapacityProvisionedCapacity({
-    this.mcuCount,
-    required this.workerCount,
-  });
-
+  required final pulumi.Input<int> workerCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mcuCount': ?mcuCount,
-      'workerCount': workerCount,
-    };
+    return <String, dynamic>{'mcuCount': ?mcuCount, 'workerCount': workerCount};
   }
 
-  factory ConnectorCapacityProvisionedCapacity.fromMap(Map<String, dynamic> map) {
-    return ConnectorCapacityProvisionedCapacity(
-      mcuCount: (() { final guardedValue = map['mcuCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      workerCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['workerCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mcuCount: pulumi.decodeOptionalInput(map['mcuCount'], pulumi.decodeInt),
+      workerCount: pulumi.decodeInput(map['workerCount'], pulumi.decodeInt),
     );
   }
 }

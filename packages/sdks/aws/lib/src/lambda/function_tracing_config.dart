@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FunctionTracingConfig {
+class const FunctionTracingConfig({
   /// X-Ray tracing mode. Valid values: `Active`, `PassThrough`.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [FunctionTracingConfig].
-  /// [mode] X-Ray tracing mode. Valid values: `Active`, `PassThrough`.
-  const FunctionTracingConfig({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory FunctionTracingConfig.fromMap(Map<String, dynamic> map) {
-    return FunctionTracingConfig(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

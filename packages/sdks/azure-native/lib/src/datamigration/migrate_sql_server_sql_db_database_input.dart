@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database specific information for SQL to Azure SQL DB migration task inputs
-class MigrateSqlServerSqlDbDatabaseInput {
+class const MigrateSqlServerSqlDbDatabaseInput({
   /// id of the database
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Whether to set database read only before migration
-  final pulumi.Input<bool?>? makeSourceDbReadOnly;
+  final pulumi.Input<bool?>? makeSourceDbReadOnly,
+
   /// Name of the database
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Settings selected for DB schema migration.
-  final pulumi.Input<dynamic>? schemaSetting;
+  final pulumi.Input<dynamic>? schemaSetting,
+
   /// Mapping of source to target tables
-  final pulumi.Input<Map<String, String>?>? tableMap;
+  final pulumi.Input<Map<String, String>?>? tableMap,
+
   /// Name of target database. Note: Target database will be truncated before starting migration.
-  final pulumi.Input<String?>? targetDatabaseName;
-
-  /// Creates a new [MigrateSqlServerSqlDbDatabaseInput].
-  /// [id] id of the database
-  /// [makeSourceDbReadOnly] Whether to set database read only before migration
-  /// [name] Name of the database
-  /// [schemaSetting] Settings selected for DB schema migration.
-  /// [tableMap] Mapping of source to target tables
-  /// [targetDatabaseName] Name of target database. Note: Target database will be truncated before starting migration.
-  const MigrateSqlServerSqlDbDatabaseInput({
-    this.id,
-    this.makeSourceDbReadOnly,
-    this.name,
-    this.schemaSetting,
-    this.tableMap,
-    this.targetDatabaseName,
-  });
-
+  final pulumi.Input<String?>? targetDatabaseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -44,14 +33,26 @@ class MigrateSqlServerSqlDbDatabaseInput {
     };
   }
 
-  factory MigrateSqlServerSqlDbDatabaseInput.fromMap(Map<String, dynamic> map) {
-    return MigrateSqlServerSqlDbDatabaseInput(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      makeSourceDbReadOnly: (() { final guardedValue = map['makeSourceDbReadOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaSetting: (() { final guardedValue = map['schemaSetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tableMap: (() { final guardedValue = map['tableMap']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetDatabaseName: (() { final guardedValue = map['targetDatabaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      makeSourceDbReadOnly: pulumi.decodeOptionalInput(
+        map['makeSourceDbReadOnly'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      schemaSetting: pulumi.decodeOptionalInput(
+        map['schemaSetting'],
+        (value) => value,
+      ),
+      tableMap: pulumi.decodeOptionalInput(
+        map['tableMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetDatabaseName: pulumi.decodeOptionalInput(
+        map['targetDatabaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

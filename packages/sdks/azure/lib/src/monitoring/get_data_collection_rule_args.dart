@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataCollectionRule.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_data_collection_rule_get_data_collection_rule_args_doc}
-class GetDataCollectionRuleArgs {
+class const GetDataCollectionRuleArgs({
   /// Specifies the name of the Data Collection Rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Data Collection Rule is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataCollectionRuleArgs].
-  /// [name] Specifies the name of the Data Collection Rule.
-  /// [resourceGroupName] Specifies the name of the resource group the Data Collection Rule is located in.
-  const GetDataCollectionRuleArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetDataCollectionRuleArgs {
     };
   }
 
-  factory GetDataCollectionRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

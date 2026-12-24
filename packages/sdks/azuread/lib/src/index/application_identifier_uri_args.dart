@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationIdentifierUri.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_identifier_uri_application_identifier_uri_args_doc}
-class ApplicationIdentifierUriArgs {
+class const ApplicationIdentifierUriArgs({
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// The user-defined URI that uniquely identifies an application within its Azure AD tenant, or within a verified custom domain if the application is multi-tenant. Changing this forces a new resource to be created.
-  final pulumi.Input<String> identifierUri;
-
-  /// Creates a new [ApplicationIdentifierUriArgs].
-  /// [applicationId] The resource ID of the application registration. Changing this forces a new resource to be created.
-  /// [identifierUri] The user-defined URI that uniquely identifies an application within its Azure AD tenant, or within a verified custom domain if the application is multi-tenant. Changing this forces a new resource to be created.
-  const ApplicationIdentifierUriArgs({
-    required this.applicationId,
-    required this.identifierUri,
-  });
-
+  required final pulumi.Input<String> identifierUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -27,10 +20,16 @@ class ApplicationIdentifierUriArgs {
     };
   }
 
-  factory ApplicationIdentifierUriArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationIdentifierUriArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      identifierUri: pulumi.Input.fromValue(map['identifierUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      identifierUri: pulumi.decodeInput(
+        map['identifierUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

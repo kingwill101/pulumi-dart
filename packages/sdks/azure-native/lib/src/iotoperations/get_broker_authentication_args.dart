@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBrokerAuthentication.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperations_get_broker_authentication_args_doc}
-class GetBrokerAuthenticationArgs {
+class const GetBrokerAuthenticationArgs({
   /// Name of Instance broker authentication resource
-  final pulumi.Input<String> authenticationName;
+  required final pulumi.Input<String> authenticationName,
+
   /// Name of broker.
-  final pulumi.Input<String> brokerName;
+  required final pulumi.Input<String> brokerName,
+
   /// Name of instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBrokerAuthenticationArgs].
-  /// [authenticationName] Name of Instance broker authentication resource
-  /// [brokerName] Name of broker.
-  /// [instanceName] Name of instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBrokerAuthenticationArgs({
-    required this.authenticationName,
-    required this.brokerName,
-    required this.instanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationName': authenticationName,
@@ -37,12 +28,21 @@ class GetBrokerAuthenticationArgs {
     };
   }
 
-  factory GetBrokerAuthenticationArgs.fromMap(Map<String, dynamic> map) {
-    return GetBrokerAuthenticationArgs(
-      authenticationName: pulumi.Input.fromValue(map['authenticationName'] as String),
-      brokerName: pulumi.Input.fromValue(map['brokerName'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationName: pulumi.decodeInput(
+        map['authenticationName'],
+        pulumi.decodeString,
+      ),
+      brokerName: pulumi.decodeInput(map['brokerName'], pulumi.decodeString),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

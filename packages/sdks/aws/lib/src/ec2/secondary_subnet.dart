@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secondary_subnet_args.dart';
 import 'secondary_subnet_ipv4_cidr_block_association.dart';
 import 'secondary_subnet_state.dart';
@@ -500,28 +501,41 @@ import 'secondary_subnet_timeouts.dart';
 class SecondarySubnet extends pulumi.CustomResource {
   /// ARN of the secondary subnet.
   late final pulumi.Output<String> arn;
+
   /// Availability Zone for the secondary subnet. Cannot be specified with `availabilityZoneId`.
   late final pulumi.Output<String> availabilityZone;
+
   /// ID of the Availability Zone for the secondary subnet. This option is preferred over `availabilityZone` as it provides a consistent identifier across AWS accounts. Cannot be specified with `availabilityZone`.
   late final pulumi.Output<String> availabilityZoneId;
+
   /// IPv4 CIDR block for the secondary subnet. The CIDR block size must be between `/12` and `/28`.
   late final pulumi.Output<String> ipv4CidrBlock;
+
   /// A list of IPv4 CIDR block associations for the secondary network.
-  late final pulumi.Output<List<SecondarySubnetIpv4CidrBlockAssociation>> ipv4CidrBlockAssociations;
+  late final pulumi.Output<List<SecondarySubnetIpv4CidrBlockAssociation>>
+  ipv4CidrBlockAssociations;
+
   /// ID of the AWS account that owns the secondary subnet.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the secondary network in which to create the secondary subnet.
   late final pulumi.Output<String> secondaryNetworkId;
+
   /// Type of the secondary network (e.g., `rdma`).
   late final pulumi.Output<String> secondaryNetworkType;
+
   /// ID of the secondary subnet.
   late final pulumi.Output<String> secondarySubnetId;
+
   /// State of the IPv4 CIDR block association.
   late final pulumi.Output<String> state;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<SecondarySubnetTimeouts?> timeouts;
@@ -535,25 +549,51 @@ class SecondarySubnet extends pulumi.CustomResource {
     SecondarySubnetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/secondarySubnet:SecondarySubnet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/secondarySubnet:SecondarySubnet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     ipv4CidrBlock = registerOutput<String>('ipv4CidrBlock');
-    ipv4CidrBlockAssociations = registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>('ipv4CidrBlockAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecondarySubnetIpv4CidrBlockAssociation>(guardedValue, (value) => SecondarySubnetIpv4CidrBlockAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    ipv4CidrBlockAssociations =
+        registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>(
+          'ipv4CidrBlockAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecondarySubnetIpv4CidrBlockAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     secondaryNetworkId = registerOutput<String>('secondaryNetworkId');
     secondaryNetworkType = registerOutput<String>('secondaryNetworkType');
     secondarySubnetId = registerOutput<String>('secondarySubnetId');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SecondarySubnetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecondarySubnetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SecondarySubnetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecondarySubnetTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [SecondarySubnet] resource's state with the given [name] and [id].
@@ -575,25 +615,51 @@ class SecondarySubnet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/secondarySubnet:SecondarySubnet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/secondarySubnet:SecondarySubnet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     ipv4CidrBlock = registerOutput<String>('ipv4CidrBlock');
-    ipv4CidrBlockAssociations = registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>('ipv4CidrBlockAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecondarySubnetIpv4CidrBlockAssociation>(guardedValue, (value) => SecondarySubnetIpv4CidrBlockAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    ipv4CidrBlockAssociations =
+        registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>(
+          'ipv4CidrBlockAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecondarySubnetIpv4CidrBlockAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     secondaryNetworkId = registerOutput<String>('secondaryNetworkId');
     secondaryNetworkType = registerOutput<String>('secondaryNetworkType');
     secondarySubnetId = registerOutput<String>('secondarySubnetId');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SecondarySubnetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecondarySubnetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SecondarySubnetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecondarySubnetTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SecondarySubnet] resource.
@@ -609,15 +675,41 @@ class SecondarySubnet extends pulumi.CustomResource {
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     ipv4CidrBlock = registerOutput<String>('ipv4CidrBlock');
-    ipv4CidrBlockAssociations = registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>('ipv4CidrBlockAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecondarySubnetIpv4CidrBlockAssociation>(guardedValue, (value) => SecondarySubnetIpv4CidrBlockAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    ipv4CidrBlockAssociations =
+        registerOutput<List<SecondarySubnetIpv4CidrBlockAssociation>>(
+          'ipv4CidrBlockAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecondarySubnetIpv4CidrBlockAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     secondaryNetworkId = registerOutput<String>('secondaryNetworkId');
     secondaryNetworkType = registerOutput<String>('secondaryNetworkType');
     secondarySubnetId = registerOutput<String>('secondarySubnetId');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SecondarySubnetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecondarySubnetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SecondarySubnetTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecondarySubnetTimeouts.fromMap),
+    );
   }
 }

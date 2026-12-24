@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizationServer.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_authorization_server_args_doc}
-class GetAuthorizationServerArgs {
+class const GetAuthorizationServerArgs({
   /// Identifier of the authorization server.
-  final pulumi.Input<String> authsid;
+  required final pulumi.Input<String> authsid,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetAuthorizationServerArgs].
-  /// [authsid] Identifier of the authorization server.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetAuthorizationServerArgs({
-    required this.authsid,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authsid': authsid,
@@ -32,11 +24,14 @@ class GetAuthorizationServerArgs {
     };
   }
 
-  factory GetAuthorizationServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizationServerArgs(
-      authsid: pulumi.Input.fromValue(map['authsid'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authsid: pulumi.decodeInput(map['authsid'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

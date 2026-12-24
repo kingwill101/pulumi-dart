@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_worker_filter.dart';
 import 'get_worker_observability.dart';
 import 'get_worker_previews_base_config.dart';
@@ -9,75 +10,53 @@ import 'get_worker_subdomain.dart';
 import 'get_worker_tail_consumer.dart';
 
 /// Result data returned by getWorker.
-class GetWorkerResult {
+class const GetWorkerResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// When the Worker was created.
-  final String? createdOn;
+  final String? createdOn,
+
   /// When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
-  final String? deployedOn;
-  final GetWorkerFilter? filter;
+  final String? deployedOn,
+  final GetWorkerFilter? filter,
+
   /// Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
-  final String? id;
+  final String? id,
+
   /// Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
-  final String? immutableId;
+  final String? immutableId,
+
   /// Whether logpush is enabled for the Worker.
-  final bool? logpush;
+  final bool? logpush,
+
   /// Name of the Worker.
-  final String? name;
+  final String? name,
+
   /// Observability settings for the Worker.
-  final GetWorkerObservability? observability;
+  final GetWorkerObservability? observability,
+
   /// Template configuration used when creating new Previews for this Worker.
-  final GetWorkerPreviewsBaseConfig? previewsBaseConfig;
+  final GetWorkerPreviewsBaseConfig? previewsBaseConfig,
+
   /// Other resources that reference the Worker and depend on it existing.
-  final GetWorkerReferences? references;
+  final GetWorkerReferences? references,
+
   /// Subdomain settings for the Worker.
-  final GetWorkerSubdomain? subdomain;
+  final GetWorkerSubdomain? subdomain,
+
   /// Tags associated with the Worker.
-  final List<String>? tags;
+  final List<String>? tags,
+
   /// Other Workers that should consume logs from the Worker.
-  final List<GetWorkerTailConsumer>? tailConsumers;
+  final List<GetWorkerTailConsumer>? tailConsumers,
+
   /// When the Worker was most recently updated.
-  final String? updatedOn;
+  final String? updatedOn,
+
   /// Identifier for the Worker, which can be ID or name.
-  final String? workerId;
-
-  /// Creates a new [GetWorkerResult].
-  /// [accountId] Identifier.
-  /// [createdOn] When the Worker was created.
-  /// [deployedOn] When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
-  /// [filter] Optional.
-  /// [id] Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
-  /// [immutableId] Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
-  /// [logpush] Whether logpush is enabled for the Worker.
-  /// [name] Name of the Worker.
-  /// [observability] Observability settings for the Worker.
-  /// [previewsBaseConfig] Template configuration used when creating new Previews for this Worker.
-  /// [references] Other resources that reference the Worker and depend on it existing.
-  /// [subdomain] Subdomain settings for the Worker.
-  /// [tags] Tags associated with the Worker.
-  /// [tailConsumers] Other Workers that should consume logs from the Worker.
-  /// [updatedOn] When the Worker was most recently updated.
-  /// [workerId] Identifier for the Worker, which can be ID or name.
-  const GetWorkerResult({
-    this.accountId,
-    this.createdOn,
-    this.deployedOn,
-    this.filter,
-    this.id,
-    this.immutableId,
-    this.logpush,
-    this.name,
-    this.observability,
-    this.previewsBaseConfig,
-    this.references,
-    this.subdomain,
-    this.tags,
-    this.tailConsumers,
-    this.updatedOn,
-    this.workerId,
-  });
-
+  final String? workerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -93,30 +72,62 @@ class GetWorkerResult {
       'references': ?references?.toMap(),
       'subdomain': ?subdomain?.toMap(),
       'tags': ?tags,
-      'tailConsumers': ?(() { final guardedValue = tailConsumers; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetWorkerTailConsumer, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'tailConsumers': ?switch (tailConsumers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetWorkerTailConsumer, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'updatedOn': ?updatedOn,
       'workerId': ?workerId,
     };
   }
 
-  factory GetWorkerResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkerResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deployedOn: (() { final guardedValue = map['deployedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetWorkerFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      immutableId: (() { final guardedValue = map['immutableId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      logpush: (() { final guardedValue = map['logpush']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      observability: (() { final guardedValue = map['observability']; if (guardedValue == null) return null; return GetWorkerObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      previewsBaseConfig: (() { final guardedValue = map['previewsBaseConfig']; if (guardedValue == null) return null; return GetWorkerPreviewsBaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      references: (() { final guardedValue = map['references']; if (guardedValue == null) return null; return GetWorkerReferences.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      subdomain: (() { final guardedValue = map['subdomain']; if (guardedValue == null) return null; return GetWorkerSubdomain.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tailConsumers: (() { final guardedValue = map['tailConsumers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetWorkerTailConsumer>(guardedValue, (value) => GetWorkerTailConsumer.fromMap((value as Map).cast<String, dynamic>())); })(),
-      updatedOn: (() { final guardedValue = map['updatedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workerId: (() { final guardedValue = map['workerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      deployedOn: pulumi.decodeOptional(map['deployedOn'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetWorkerFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      immutableId: pulumi.decodeOptional(
+        map['immutableId'],
+        pulumi.decodeString,
+      ),
+      logpush: pulumi.decodeOptional(map['logpush'], pulumi.decodeBool),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      observability: pulumi.decodeNullableObject(
+        map['observability'],
+        GetWorkerObservability.fromMap,
+      ),
+      previewsBaseConfig: pulumi.decodeNullableObject(
+        map['previewsBaseConfig'],
+        GetWorkerPreviewsBaseConfig.fromMap,
+      ),
+      references: pulumi.decodeNullableObject(
+        map['references'],
+        GetWorkerReferences.fromMap,
+      ),
+      subdomain: pulumi.decodeNullableObject(
+        map['subdomain'],
+        GetWorkerSubdomain.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tailConsumers: pulumi.decodeOptional(
+        map['tailConsumers'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetWorkerTailConsumer.fromMap),
+      ),
+      updatedOn: pulumi.decodeOptional(map['updatedOn'], pulumi.decodeString),
+      workerId: pulumi.decodeOptional(map['workerId'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineModelToUploadContainerSpecGrpcPort {
+class const AiTrainingPipelineModelToUploadContainerSpecGrpcPort({
   /// The number of the port on the container.
-  final pulumi.Input<int> containerPort;
-
-  /// Creates a new [AiTrainingPipelineModelToUploadContainerSpecGrpcPort].
-  /// [containerPort] The number of the port on the container.
-  const AiTrainingPipelineModelToUploadContainerSpecGrpcPort({
-    required this.containerPort,
-  });
-
+  required final pulumi.Input<int> containerPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'containerPort': containerPort,
-    };
+    return <String, dynamic>{'containerPort': containerPort};
   }
 
-  factory AiTrainingPipelineModelToUploadContainerSpecGrpcPort.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineModelToUploadContainerSpecGrpcPort(
-      containerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPort: pulumi.decodeInput(map['containerPort'], pulumi.decodeInt),
     );
   }
 }

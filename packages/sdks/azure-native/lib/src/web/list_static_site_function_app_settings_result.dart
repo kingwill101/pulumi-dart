@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listStaticSiteFunctionAppSettings.
-class ListStaticSiteFunctionAppSettingsResult {
+class const ListStaticSiteFunctionAppSettingsResult({
   /// Resource Id.
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// Resource Name.
-  final String? name;
+  final String? name,
+
   /// Settings.
-  final Map<String, String>? properties;
+  final Map<String, String>? properties,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [ListStaticSiteFunctionAppSettingsResult].
-  /// [id] Resource Id.
-  /// [kind] Kind of resource.
-  /// [name] Resource Name.
-  /// [properties] Settings.
-  /// [type] Resource type.
-  const ListStaticSiteFunctionAppSettingsResult({
-    this.id,
-    this.kind,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -38,13 +29,16 @@ class ListStaticSiteFunctionAppSettingsResult {
     };
   }
 
-  factory ListStaticSiteFunctionAppSettingsResult.fromMap(Map<String, dynamic> map) {
-    return ListStaticSiteFunctionAppSettingsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptional(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

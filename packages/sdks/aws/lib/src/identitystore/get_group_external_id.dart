@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGroupExternalId {
+class const GetGroupExternalId({
   /// The identifier issued to this resource by an external identity provider.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The issuer for an external identifier.
-  final pulumi.Input<String> issuer;
-
-  /// Creates a new [GetGroupExternalId].
-  /// [id] The identifier issued to this resource by an external identity provider.
-  /// [issuer] The issuer for an external identifier.
-  const GetGroupExternalId({
-    required this.id,
-    required this.issuer,
-  });
-
+  required final pulumi.Input<String> issuer,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'issuer': issuer,
-    };
+    return <String, dynamic>{'id': id, 'issuer': issuer};
   }
 
-  factory GetGroupExternalId.fromMap(Map<String, dynamic> map) {
-    return GetGroupExternalId(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
     );
   }
 }

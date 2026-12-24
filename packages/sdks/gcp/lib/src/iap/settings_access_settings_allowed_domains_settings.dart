@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SettingsAccessSettingsAllowedDomainsSettings {
+class const SettingsAccessSettingsAllowedDomainsSettings({
   /// List of trusted domains.
-  final pulumi.Input<List<String>?>? domains;
+  final pulumi.Input<List<String>?>? domains,
+
   /// Configuration for customers to opt in for the feature.
-  final pulumi.Input<bool?>? enable;
-
-  /// Creates a new [SettingsAccessSettingsAllowedDomainsSettings].
-  /// [domains] List of trusted domains.
-  /// [enable] Configuration for customers to opt in for the feature.
-  const SettingsAccessSettingsAllowedDomainsSettings({
-    this.domains,
-    this.enable,
-  });
-
+  final pulumi.Input<bool?>? enable,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domains': ?domains,
-      'enable': ?enable,
-    };
+    return <String, dynamic>{'domains': ?domains, 'enable': ?enable};
   }
 
-  factory SettingsAccessSettingsAllowedDomainsSettings.fromMap(Map<String, dynamic> map) {
-    return SettingsAccessSettingsAllowedDomainsSettings(
-      domains: (() { final guardedValue = map['domains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domains: pulumi.decodeOptionalInput(
+        map['domains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
     );
   }
 }

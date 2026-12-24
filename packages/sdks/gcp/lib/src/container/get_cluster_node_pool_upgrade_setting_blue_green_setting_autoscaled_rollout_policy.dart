@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy {
+class const GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy({
   /// Time in seconds to wait after cordoning the blue pool before draining the nodes.
-  final pulumi.Input<String> waitForDrainDuration;
-
-  /// Creates a new [GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy].
-  /// [waitForDrainDuration] Time in seconds to wait after cordoning the blue pool before draining the nodes.
-  const GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy({
-    required this.waitForDrainDuration,
-  });
-
+  required final pulumi.Input<String> waitForDrainDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'waitForDrainDuration': waitForDrainDuration,
-    };
+    return <String, dynamic>{'waitForDrainDuration': waitForDrainDuration};
   }
 
-  factory GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolUpgradeSettingBlueGreenSettingAutoscaledRolloutPolicy(
-      waitForDrainDuration: pulumi.Input.fromValue(map['waitForDrainDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      waitForDrainDuration: pulumi.decodeInput(
+        map['waitForDrainDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,43 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bgp_session.dart';
 
 /// The properties that define a direct connection.
-class DirectConnection {
+class const DirectConnection({
   /// The bandwidth of the connection.
-  final pulumi.Input<int?>? bandwidthInMbps;
+  final pulumi.Input<int?>? bandwidthInMbps,
+
   /// The BGP session associated with the connection.
-  final pulumi.Input<BgpSession?>? bgpSession;
+  final pulumi.Input<BgpSession?>? bgpSession,
+
   /// The unique identifier (GUID) for the connection.
-  final pulumi.Input<String?>? connectionIdentifier;
+  final pulumi.Input<String?>? connectionIdentifier,
+
   /// The PeeringDB.com ID of the facility at which the connection has to be set up.
-  final pulumi.Input<int?>? peeringDBFacilityId;
+  final pulumi.Input<int?>? peeringDBFacilityId,
+
   /// The field indicating if Microsoft provides session ip addresses.
-  final pulumi.Input<dynamic>? sessionAddressProvider;
+  final pulumi.Input<dynamic>? sessionAddressProvider,
+
   /// The flag that indicates whether or not the connection is used for peering service.
-  final pulumi.Input<bool?>? useForPeeringService;
-
-  /// Creates a new [DirectConnection].
-  /// [bandwidthInMbps] The bandwidth of the connection.
-  /// [bgpSession] The BGP session associated with the connection.
-  /// [connectionIdentifier] The unique identifier (GUID) for the connection.
-  /// [peeringDBFacilityId] The PeeringDB.com ID of the facility at which the connection has to be set up.
-  /// [sessionAddressProvider] The field indicating if Microsoft provides session ip addresses.
-  /// [useForPeeringService] The flag that indicates whether or not the connection is used for peering service.
-  const DirectConnection({
-    this.bandwidthInMbps,
-    this.bgpSession,
-    this.connectionIdentifier,
-    this.peeringDBFacilityId,
-    this.sessionAddressProvider,
-    this.useForPeeringService,
-  });
-
+  final pulumi.Input<bool?>? useForPeeringService,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bandwidthInMbps': ?bandwidthInMbps,
-      'bgpSession': ?pulumi.Input.mapOptionalInputValue<BgpSession, Map<String, dynamic>>(bgpSession, (value) => value.toMap()),
+      'bgpSession':
+          ?pulumi.Input.mapOptionalInputValue<BgpSession, Map<String, dynamic>>(
+            bgpSession,
+            (value) => value.toMap(),
+          ),
       'connectionIdentifier': ?connectionIdentifier,
       'peeringDBFacilityId': ?peeringDBFacilityId,
       'sessionAddressProvider': ?sessionAddressProvider,
@@ -45,14 +39,32 @@ class DirectConnection {
     };
   }
 
-  factory DirectConnection.fromMap(Map<String, dynamic> map) {
-    return DirectConnection(
-      bandwidthInMbps: (() { final guardedValue = map['bandwidthInMbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      bgpSession: (() { final guardedValue = map['bgpSession']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BgpSession.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      connectionIdentifier: (() { final guardedValue = map['connectionIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peeringDBFacilityId: (() { final guardedValue = map['peeringDBFacilityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sessionAddressProvider: (() { final guardedValue = map['sessionAddressProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      useForPeeringService: (() { final guardedValue = map['useForPeeringService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bandwidthInMbps: pulumi.decodeOptionalInput(
+        map['bandwidthInMbps'],
+        pulumi.decodeInt,
+      ),
+      bgpSession: pulumi.decodeOptionalObjectInput(
+        map['bgpSession'],
+        BgpSession.fromMap,
+      ),
+      connectionIdentifier: pulumi.decodeOptionalInput(
+        map['connectionIdentifier'],
+        pulumi.decodeString,
+      ),
+      peeringDBFacilityId: pulumi.decodeOptionalInput(
+        map['peeringDBFacilityId'],
+        pulumi.decodeInt,
+      ),
+      sessionAddressProvider: pulumi.decodeOptionalInput(
+        map['sessionAddressProvider'],
+        (value) => value,
+      ),
+      useForPeeringService: pulumi.decodeOptionalInput(
+        map['useForPeeringService'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

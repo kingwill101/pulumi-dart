@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAzureDataTransferFlowProfiles.
 /// {@endtemplate}
 /// {@macro pulumi_azuredatatransfer_list_azure_data_transfer_flow_profiles_args_doc}
-class ListAzureDataTransferFlowProfilesArgs {
+class const ListAzureDataTransferFlowProfilesArgs({
   /// The name of the pipeline for which to retrieve associated FlowProfiles.
-  final pulumi.Input<String?>? pipeline;
-
-  /// Creates a new [ListAzureDataTransferFlowProfilesArgs].
-  /// [pipeline] The name of the pipeline for which to retrieve associated FlowProfiles.
-  const ListAzureDataTransferFlowProfilesArgs({
-    this.pipeline,
-  });
-
+  final pulumi.Input<String?>? pipeline,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pipeline': ?pipeline,
-    };
+    return <String, dynamic>{'pipeline': ?pipeline};
   }
 
-  factory ListAzureDataTransferFlowProfilesArgs.fromMap(Map<String, dynamic> map) {
-    return ListAzureDataTransferFlowProfilesArgs(
-      pipeline: (() { final guardedValue = map['pipeline']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipeline: pulumi.decodeOptionalInput(
+        map['pipeline'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

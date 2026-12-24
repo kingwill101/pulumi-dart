@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aiservices_customer_managed_key.dart';
 import 'aiservices_identity.dart';
 import 'aiservices_network_acls.dart';
@@ -10,107 +11,147 @@ import 'aiservices_storage.dart';
 /// The set of arguments for AIServices.
 /// {@endtemplate}
 /// {@macro pulumi_cognitive_a_iservices_aiservices_args_doc}
-class AIServicesArgs {
+class const AIServicesArgs({
   /// The subdomain name used for token-based authentication. This property is required when `networkAcls` is specified. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If you do not specify a `customSubdomainName` then you will not be able to attach a Private Endpoint to the resource.
-  final pulumi.Input<String?>? customSubdomainName;
+  final pulumi.Input<String?>? customSubdomainName,
+
   /// A `customerManagedKey` block as documented below.
-  final pulumi.Input<AIServicesCustomerManagedKey?>? customerManagedKey;
+  final pulumi.Input<AIServicesCustomerManagedKey?>? customerManagedKey,
+
   /// List of FQDNs allowed for the AI Services Account.
-  final pulumi.Input<List<String>?>? fqdns;
+  final pulumi.Input<List<String>?>? fqdns,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<AIServicesIdentity?>? identity;
+  final pulumi.Input<AIServicesIdentity?>? identity,
+
   /// Whether local authentication is enabled for the AI Services Account. Defaults to `true`.
-  final pulumi.Input<bool?>? localAuthenticationEnabled;
+  final pulumi.Input<bool?>? localAuthenticationEnabled,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the name of the AI Services Account. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `networkAcls` block as defined below. When this property is specified, `customSubdomainName` is also required to be set.
-  final pulumi.Input<AIServicesNetworkAcls?>? networkAcls;
+  final pulumi.Input<AIServicesNetworkAcls?>? networkAcls,
+
   /// Whether outbound network access is restricted for the AI Services Account. Defaults to `false`.
-  final pulumi.Input<bool?>? outboundNetworkAccessRestricted;
+  final pulumi.Input<bool?>? outboundNetworkAccessRestricted,
+
   /// Whether public network access is allowed for the AI Services Account. Possible values are `Enabled` and `Disabled`. Defaults to `Enabled`.
-  final pulumi.Input<String?>? publicNetworkAccess;
+  final pulumi.Input<String?>? publicNetworkAccess,
+
   /// The name of the resource group in which the AI Services Account is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the SKU Name for this AI Services Account. Possible values are `F0`, `F1`, `S0`, `S`, `S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `P0`, `P1`, `P2`, `E0` and `DC0`.
   ///
   /// &gt; **Note:** SKU `DC0` is the commitment tier for AI Services Account containers running in disconnected environments. You must obtain approval from Microsoft by submitting the [request form](https://aka.ms/csdisconnectedcontainers) first, before you can use this SKU. More information on [Purchase a commitment plan to use containers in disconnected environments](https://learn.microsoft.com/en-us/azure/cognitive-services/containers/disconnected-containers?tabs=stt#purchase-a-commitment-plan-to-use-containers-in-disconnected-environments).
-  final pulumi.Input<String> skuName;
+  required final pulumi.Input<String> skuName,
+
   /// A `storage` block as defined below.
-  final pulumi.Input<List<AIServicesStorage>?>? storages;
+  final pulumi.Input<List<AIServicesStorage>?>? storages,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [AIServicesArgs].
-  /// [customSubdomainName] The subdomain name used for token-based authentication. This property is required when `networkAcls` is specified. Changing this forces a new resource to be created.
-  /// [customerManagedKey] A `customerManagedKey` block as documented below.
-  /// [fqdns] List of FQDNs allowed for the AI Services Account.
-  /// [identity] An `identity` block as defined below.
-  /// [localAuthenticationEnabled] Whether local authentication is enabled for the AI Services Account. Defaults to `true`.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the AI Services Account. Changing this forces a new resource to be created.
-  /// [networkAcls] A `networkAcls` block as defined below. When this property is specified, `customSubdomainName` is also required to be set.
-  /// [outboundNetworkAccessRestricted] Whether outbound network access is restricted for the AI Services Account. Defaults to `false`.
-  /// [publicNetworkAccess] Whether public network access is allowed for the AI Services Account. Possible values are `Enabled` and `Disabled`. Defaults to `Enabled`.
-  /// [resourceGroupName] The name of the resource group in which the AI Services Account is created. Changing this forces a new resource to be created.
-  /// [skuName] Specifies the SKU Name for this AI Services Account. Possible values are `F0`, `F1`, `S0`, `S`, `S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `P0`, `P1`, `P2`, `E0` and `DC0`.
-  /// [storages] A `storage` block as defined below.
-  /// [tags] A mapping of tags to assign to the resource.
-  const AIServicesArgs({
-    this.customSubdomainName,
-    this.customerManagedKey,
-    this.fqdns,
-    this.identity,
-    this.localAuthenticationEnabled,
-    this.location,
-    this.name,
-    this.networkAcls,
-    this.outboundNetworkAccessRestricted,
-    this.publicNetworkAccess,
-    required this.resourceGroupName,
-    required this.skuName,
-    this.storages,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customSubdomainName': ?customSubdomainName,
-      'customerManagedKey': ?pulumi.Input.mapOptionalInputValue<AIServicesCustomerManagedKey, Map<String, dynamic>>(customerManagedKey, (value) => value.toMap()),
+      'customerManagedKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            AIServicesCustomerManagedKey,
+            Map<String, dynamic>
+          >(customerManagedKey, (value) => value.toMap()),
       'fqdns': ?fqdns,
-      'identity': ?pulumi.Input.mapOptionalInputValue<AIServicesIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            AIServicesIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'localAuthenticationEnabled': ?localAuthenticationEnabled,
       'location': ?location,
       'name': ?name,
-      'networkAcls': ?pulumi.Input.mapOptionalInputValue<AIServicesNetworkAcls, Map<String, dynamic>>(networkAcls, (value) => value.toMap()),
+      'networkAcls':
+          ?pulumi.Input.mapOptionalInputValue<
+            AIServicesNetworkAcls,
+            Map<String, dynamic>
+          >(networkAcls, (value) => value.toMap()),
       'outboundNetworkAccessRestricted': ?outboundNetworkAccessRestricted,
       'publicNetworkAccess': ?publicNetworkAccess,
       'resourceGroupName': resourceGroupName,
       'skuName': skuName,
-      'storages': ?pulumi.Input.mapOptionalInputValue<List<AIServicesStorage>, List<Map<String, dynamic>>>(storages, (value) => pulumi.Input.encodeList<AIServicesStorage, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'storages':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AIServicesStorage>,
+            List<Map<String, dynamic>>
+          >(
+            storages,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AIServicesStorage,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
     };
   }
 
-  factory AIServicesArgs.fromMap(Map<String, dynamic> map) {
-    return AIServicesArgs(
-      customSubdomainName: (() { final guardedValue = map['customSubdomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customerManagedKey: (() { final guardedValue = map['customerManagedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AIServicesCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fqdns: (() { final guardedValue = map['fqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AIServicesIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      localAuthenticationEnabled: (() { final guardedValue = map['localAuthenticationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkAcls: (() { final guardedValue = map['networkAcls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AIServicesNetworkAcls.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      outboundNetworkAccessRestricted: (() { final guardedValue = map['outboundNetworkAccessRestricted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skuName: pulumi.Input.fromValue(map['skuName'] as String),
-      storages: (() { final guardedValue = map['storages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AIServicesStorage>(guardedValue, (value) => AIServicesStorage.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customSubdomainName: pulumi.decodeOptionalInput(
+        map['customSubdomainName'],
+        pulumi.decodeString,
+      ),
+      customerManagedKey: pulumi.decodeOptionalObjectInput(
+        map['customerManagedKey'],
+        AIServicesCustomerManagedKey.fromMap,
+      ),
+      fqdns: pulumi.decodeOptionalInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        AIServicesIdentity.fromMap,
+      ),
+      localAuthenticationEnabled: pulumi.decodeOptionalInput(
+        map['localAuthenticationEnabled'],
+        pulumi.decodeBool,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkAcls: pulumi.decodeOptionalObjectInput(
+        map['networkAcls'],
+        AIServicesNetworkAcls.fromMap,
+      ),
+      outboundNetworkAccessRestricted: pulumi.decodeOptionalInput(
+        map['outboundNetworkAccessRestricted'],
+        pulumi.decodeBool,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skuName: pulumi.decodeInput(map['skuName'], pulumi.decodeString),
+      storages: pulumi.decodeOptionalInput(
+        map['storages'],
+        (value) => pulumi.decodeObjectList(value, AIServicesStorage.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

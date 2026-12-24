@@ -1,47 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNetworkManagerIpamPool.
-class GetNetworkManagerIpamPoolResult {
+class const GetNetworkManagerIpamPoolResult({
   /// A list of IPv4 or IPv6 IP address prefixes assigned to the Network Manager IPAM Pool.
-  final List<String>? addressPrefixes;
+  final List<String>? addressPrefixes,
+
   /// The description of the Network Manager IPAM Pool.
-  final String? description;
+  final String? description,
+
   /// The display name of the Network Manager IPAM Pool.
-  final String? displayName;
+  final String? displayName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the Network Manager IPAM Pool exists.
-  final String? location;
-  final String? name;
-  final String? networkManagerId;
+  final String? location,
+  final String? name,
+  final String? networkManagerId,
+
   /// The name of the parent IPAM Pool.
-  final String? parentPoolName;
+  final String? parentPoolName,
+
   /// A mapping of tags assigned to the Network Manager IPAM Pool.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetNetworkManagerIpamPoolResult].
-  /// [addressPrefixes] A list of IPv4 or IPv6 IP address prefixes assigned to the Network Manager IPAM Pool.
-  /// [description] The description of the Network Manager IPAM Pool.
-  /// [displayName] The display name of the Network Manager IPAM Pool.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the Network Manager IPAM Pool exists.
-  /// [name] Optional.
-  /// [networkManagerId] Optional.
-  /// [parentPoolName] The name of the parent IPAM Pool.
-  /// [tags] A mapping of tags assigned to the Network Manager IPAM Pool.
-  const GetNetworkManagerIpamPoolResult({
-    this.addressPrefixes,
-    this.description,
-    this.displayName,
-    this.id,
-    this.location,
-    this.name,
-    this.networkManagerId,
-    this.parentPoolName,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': ?addressPrefixes,
@@ -56,17 +41,35 @@ class GetNetworkManagerIpamPoolResult {
     };
   }
 
-  factory GetNetworkManagerIpamPoolResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerIpamPoolResult(
-      addressPrefixes: (() { final guardedValue = map['addressPrefixes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkManagerId: (() { final guardedValue = map['networkManagerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parentPoolName: (() { final guardedValue = map['parentPoolName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeOptional(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeOptional(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
+      parentPoolName: pulumi.decodeOptional(
+        map['parentPoolName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

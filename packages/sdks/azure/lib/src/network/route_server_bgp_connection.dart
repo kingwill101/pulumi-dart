@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_server_bgp_connection_args.dart';
 import 'route_server_bgp_connection_state.dart';
 
@@ -464,10 +465,13 @@ import 'route_server_bgp_connection_state.dart';
 class RouteServerBgpConnection extends pulumi.CustomResource {
   /// The name which should be used for this Route Server Bgp Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The peer autonomous system number for the Route Server Bgp Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<int> peerAsn;
+
   /// The peer ip address for the Route Server Bgp Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> peerIp;
+
   /// The ID of the Route Server within which this Bgp connection should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> routeServerId;
 
@@ -480,11 +484,11 @@ class RouteServerBgpConnection extends pulumi.CustomResource {
     RouteServerBgpConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeServerBgpConnection:RouteServerBgpConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/routeServerBgpConnection:RouteServerBgpConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIp = registerOutput<String>('peerIp');
@@ -510,11 +514,11 @@ class RouteServerBgpConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeServerBgpConnection:RouteServerBgpConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/routeServerBgpConnection:RouteServerBgpConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIp = registerOutput<String>('peerIp');
@@ -530,7 +534,7 @@ class RouteServerBgpConnection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     peerAsn = registerOutput<int>('peerAsn');
     peerIp = registerOutput<String>('peerIp');
     routeServerId = registerOutput<String>('routeServerId');

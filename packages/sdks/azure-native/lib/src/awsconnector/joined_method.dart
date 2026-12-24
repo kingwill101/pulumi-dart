@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The method by which the account joined the organization.
-enum JoinedMethod implements pulumi.PulumiEnum<String> {
+enum JoinedMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cREATED("CREATED"),
   iNVITED("INVITED");
 
-  const JoinedMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JoinedMethod fromValue(String value) {
-    for (final item in JoinedMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JoinedMethod value: $value');
-  }
+  static JoinedMethod fromValue(String value) => switch (value) {
+    "CREATED" => .cREATED,
+    "INVITED" => .iNVITED,
+    _ => throw ArgumentError('Unknown JoinedMethod value: $value'),
+  };
 }

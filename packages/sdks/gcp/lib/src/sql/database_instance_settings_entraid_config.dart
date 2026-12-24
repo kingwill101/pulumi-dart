@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseInstanceSettingsEntraidConfig {
+class const DatabaseInstanceSettingsEntraidConfig({
   /// The application ID for the Entra ID configuration. This must be paired with a tenantId to be valid.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The tenant ID for the Entra ID configuration. This must be paired with an applicationId to be valid.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [DatabaseInstanceSettingsEntraidConfig].
-  /// [applicationId] The application ID for the Entra ID configuration. This must be paired with a tenantId to be valid.
-  /// [tenantId] The tenant ID for the Entra ID configuration. This must be paired with an applicationId to be valid.
-  const DatabaseInstanceSettingsEntraidConfig({
-    this.applicationId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -23,10 +16,16 @@ class DatabaseInstanceSettingsEntraidConfig {
     };
   }
 
-  factory DatabaseInstanceSettingsEntraidConfig.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstanceSettingsEntraidConfig(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleLambda {
+class const TopicRuleLambda({
   /// The ARN of the Lambda function.
-  final pulumi.Input<String> functionArn;
-
-  /// Creates a new [TopicRuleLambda].
-  /// [functionArn] The ARN of the Lambda function.
-  const TopicRuleLambda({
-    required this.functionArn,
-  });
-
+  required final pulumi.Input<String> functionArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'functionArn': functionArn,
-    };
+    return <String, dynamic>{'functionArn': functionArn};
   }
 
-  factory TopicRuleLambda.fromMap(Map<String, dynamic> map) {
-    return TopicRuleLambda(
-      functionArn: pulumi.Input.fromValue(map['functionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionArn: pulumi.decodeInput(map['functionArn'], pulumi.decodeString),
     );
   }
 }

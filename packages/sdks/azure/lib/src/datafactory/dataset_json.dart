@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_json_args.dart';
 import 'dataset_json_azure_blob_storage_location.dart';
 import 'dataset_json_http_server_location.dart';
@@ -324,28 +325,40 @@ class DatasetJson extends pulumi.CustomResource {
   ///
   /// The following supported arguments are specific to JSON Dataset:
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Dataset.
   late final pulumi.Output<List<String>?> annotations;
+
   /// A `azureBlobStorageLocation` block as defined below.
   ///
   /// The following supported arguments are specific to Delimited Text Dataset:
-  late final pulumi.Output<DatasetJsonAzureBlobStorageLocation?> azureBlobStorageLocation;
+  late final pulumi.Output<DatasetJsonAzureBlobStorageLocation?>
+  azureBlobStorageLocation;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Dataset.
   late final pulumi.Output<String?> description;
+
   /// The encoding format for the file.
   late final pulumi.Output<String?> encoding;
+
   /// The folder that this Dataset is in. If not specified, the Dataset will appear at the root level.
   late final pulumi.Output<String?> folder;
+
   /// A `httpServerLocation` block as defined below.
   late final pulumi.Output<DatasetJsonHttpServerLocation?> httpServerLocation;
+
   /// The Data Factory Linked Service name in which to associate the Dataset with.
   late final pulumi.Output<String> linkedServiceName;
+
   /// Specifies the name of the Data Factory Dataset. Changing this forces a new resource to be created. Must be globally unique. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Dataset.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// A `schemaColumn` block as defined below.
   late final pulumi.Output<List<DatasetJsonSchemaColumn>?> schemaColumns;
 
@@ -358,23 +371,61 @@ class DatasetJson extends pulumi.CustomResource {
     DatasetJsonArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetJson:DatasetJson',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobStorageLocation = registerOutput<DatasetJsonAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/datasetJson:DatasetJson',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobStorageLocation =
+        registerOutput<DatasetJsonAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetJsonAzureBlobStorageLocation.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     encoding = registerOutput<String?>('encoding');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>(
+      'httpServerLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetJsonHttpServerLocation.fromMap,
+      ),
+    );
     linkedServiceName = registerOutput<String>('linkedServiceName');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetJsonSchemaColumn>(guardedValue, (value) => DatasetJsonSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatasetJsonSchemaColumn.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [DatasetJson] resource's state with the given [name] and [id].
@@ -396,23 +447,61 @@ class DatasetJson extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetJson:DatasetJson',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobStorageLocation = registerOutput<DatasetJsonAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/datasetJson:DatasetJson',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobStorageLocation =
+        registerOutput<DatasetJsonAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetJsonAzureBlobStorageLocation.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     encoding = registerOutput<String?>('encoding');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>(
+      'httpServerLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetJsonHttpServerLocation.fromMap,
+      ),
+    );
     linkedServiceName = registerOutput<String>('linkedServiceName');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetJsonSchemaColumn>(guardedValue, (value) => DatasetJsonSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatasetJsonSchemaColumn.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DatasetJson] resource.
@@ -424,17 +513,55 @@ class DatasetJson extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureBlobStorageLocation = registerOutput<DatasetJsonAzureBlobStorageLocation?>('azureBlobStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonAzureBlobStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureBlobStorageLocation =
+        registerOutput<DatasetJsonAzureBlobStorageLocation?>(
+          'azureBlobStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DatasetJsonAzureBlobStorageLocation.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     encoding = registerOutput<String?>('encoding');
     folder = registerOutput<String?>('folder');
-    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>('httpServerLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetJsonHttpServerLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpServerLocation = registerOutput<DatasetJsonHttpServerLocation?>(
+      'httpServerLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetJsonHttpServerLocation.fromMap,
+      ),
+    );
     linkedServiceName = registerOutput<String>('linkedServiceName');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetJsonSchemaColumn>(guardedValue, (value) => DatasetJsonSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schemaColumns = registerOutput<List<DatasetJsonSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatasetJsonSchemaColumn.fromMap),
+      ),
+    );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OS disk image.
-class OsDiskImageResponse {
+class const OsDiskImageResponse({
   /// OS operating system type.
-  final pulumi.Input<String> operatingSystem;
+  required final pulumi.Input<String> operatingSystem,
+
   /// SAS key for source blob.
-  final pulumi.Input<String> sourceBlobSasUri;
-
-  /// Creates a new [OsDiskImageResponse].
-  /// [operatingSystem] OS operating system type.
-  /// [sourceBlobSasUri] SAS key for source blob.
-  const OsDiskImageResponse({
-    required this.operatingSystem,
-    required this.sourceBlobSasUri,
-  });
-
+  required final pulumi.Input<String> sourceBlobSasUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operatingSystem': operatingSystem,
@@ -24,10 +17,16 @@ class OsDiskImageResponse {
     };
   }
 
-  factory OsDiskImageResponse.fromMap(Map<String, dynamic> map) {
-    return OsDiskImageResponse(
-      operatingSystem: pulumi.Input.fromValue(map['operatingSystem'] as String),
-      sourceBlobSasUri: pulumi.Input.fromValue(map['sourceBlobSasUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operatingSystem: pulumi.decodeInput(
+        map['operatingSystem'],
+        pulumi.decodeString,
+      ),
+      sourceBlobSasUri: pulumi.decodeInput(
+        map['sourceBlobSasUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,59 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reportable_exception_response.dart';
 
-class MigrateSsisTaskOutputProjectLevelResponse {
+class const MigrateSsisTaskOutputProjectLevelResponse({
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Migration exceptions and warnings
-  final pulumi.Input<List<ReportableExceptionResponse>> exceptionsAndWarnings;
+  required final pulumi.Input<List<ReportableExceptionResponse>>
+  exceptionsAndWarnings,
+
   /// Name of the folder
-  final pulumi.Input<String> folderName;
+  required final pulumi.Input<String> folderName,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Migration progress message
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Name of the project
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Result type
   /// Expected value is 'SsisProjectLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Stage of SSIS migration.
-  final pulumi.Input<String> stage;
+  required final pulumi.Input<String> stage,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Current state of migration
-  final pulumi.Input<String> state;
-
-  /// Creates a new [MigrateSsisTaskOutputProjectLevelResponse].
-  /// [endedOn] Migration end time
-  /// [exceptionsAndWarnings] Migration exceptions and warnings
-  /// [folderName] Name of the folder
-  /// [id] Result identifier
-  /// [message] Migration progress message
-  /// [projectName] Name of the project
-  /// [resultType] Result type
-  /// [stage] Stage of SSIS migration.
-  /// [startedOn] Migration start time
-  /// [state] Current state of migration
-  const MigrateSsisTaskOutputProjectLevelResponse({
-    required this.endedOn,
-    required this.exceptionsAndWarnings,
-    required this.folderName,
-    required this.id,
-    required this.message,
-    required this.projectName,
-    required this.resultType,
-    required this.stage,
-    required this.startedOn,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endedOn': endedOn,
-      'exceptionsAndWarnings': pulumi.Input.mapInputValue<List<ReportableExceptionResponse>, List<Map<String, dynamic>>>(exceptionsAndWarnings, (value) => pulumi.Input.encodeList<ReportableExceptionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exceptionsAndWarnings':
+          pulumi.Input.mapInputValue<
+            List<ReportableExceptionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            exceptionsAndWarnings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReportableExceptionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'folderName': folderName,
       'id': id,
       'message': message,
@@ -65,18 +63,22 @@ class MigrateSsisTaskOutputProjectLevelResponse {
     };
   }
 
-  factory MigrateSsisTaskOutputProjectLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateSsisTaskOutputProjectLevelResponse(
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      exceptionsAndWarnings: pulumi.Input.fromValue(pulumi.Input.decodeList<ReportableExceptionResponse>(map['exceptionsAndWarnings']!, (value) => ReportableExceptionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      folderName: pulumi.Input.fromValue(map['folderName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      exceptionsAndWarnings: pulumi.decodeInput(
+        map['exceptionsAndWarnings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ReportableExceptionResponse.fromMap),
+      ),
+      folderName: pulumi.decodeInput(map['folderName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

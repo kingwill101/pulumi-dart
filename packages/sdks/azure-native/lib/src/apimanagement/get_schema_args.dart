@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchema.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_schema_args_doc}
-class GetSchemaArgs {
+class const GetSchemaArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema id identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> schemaId;
+  required final pulumi.Input<String> schemaId,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetSchemaArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [schemaId] Schema id identifier. Must be unique in the current API Management service instance.
-  /// [serviceName] The name of the API Management service.
-  const GetSchemaArgs({
-    required this.resourceGroupName,
-    required this.schemaId,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetSchemaArgs {
     };
   }
 
-  factory GetSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

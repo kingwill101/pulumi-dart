@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Example.
 /// {@endtemplate}
 /// {@macro pulumi_index_example_args_doc}
-class ExampleArgs {
-  final pulumi.Input<List<dynamic>?>? arrayOfUnionOf;
-  final pulumi.Input<dynamic>? unionOf;
-
-  /// Creates a new [ExampleArgs].
-  /// [arrayOfUnionOf] Optional.
-  /// [unionOf] Optional.
-  const ExampleArgs({
-    this.arrayOfUnionOf,
-    this.unionOf,
-  });
-
+class const ExampleArgs({
+  final pulumi.Input<List<dynamic>?>? arrayOfUnionOf,
+  final pulumi.Input<dynamic>? unionOf,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arrayOfUnionOf': ?arrayOfUnionOf,
@@ -25,10 +17,10 @@ class ExampleArgs {
     };
   }
 
-  factory ExampleArgs.fromMap(Map<String, dynamic> map) {
-    return ExampleArgs(
-      arrayOfUnionOf: (() { final guardedValue = map['arrayOfUnionOf']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      unionOf: (() { final guardedValue = map['unionOf']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arrayOfUnionOf: pulumi.decodeOptionalInput(map['arrayOfUnionOf'], (value) => pulumi.decodeList(value, (value) => value)),
+      unionOf: pulumi.decodeOptionalInput(map['unionOf'], (value) => value),
     );
   }
 }

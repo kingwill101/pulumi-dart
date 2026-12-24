@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource details
-class SourceOrTargetResponse {
+class const SourceOrTargetResponse({
   /// Azure resource id, example /subscription/{subscription}/resourceGroup/{rg}/Microsoft.compute/virtualMachine/{vmName}
-  final pulumi.Input<String?>? azureResourceId;
-
-  /// Creates a new [SourceOrTargetResponse].
-  /// [azureResourceId] Azure resource id, example /subscription/{subscription}/resourceGroup/{rg}/Microsoft.compute/virtualMachine/{vmName}
-  const SourceOrTargetResponse({
-    this.azureResourceId,
-  });
-
+  final pulumi.Input<String?>? azureResourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'azureResourceId': ?azureResourceId,
-    };
+    return <String, dynamic>{'azureResourceId': ?azureResourceId};
   }
 
-  factory SourceOrTargetResponse.fromMap(Map<String, dynamic> map) {
-    return SourceOrTargetResponse(
-      azureResourceId: (() { final guardedValue = map['azureResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureResourceId: pulumi.decodeOptionalInput(
+        map['azureResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

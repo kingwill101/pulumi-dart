@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerStatefulExternalIp {
+class const InstanceGroupManagerStatefulExternalIp({
   /// , A value that prescribes what should happen to the external ip when the VM instance is deleted. The available options are `NEVER` and `ON_PERMANENT_INSTANCE_DELETION`. `NEVER` - detach the ip when the VM is deleted, but do not delete the ip. `ON_PERMANENT_INSTANCE_DELETION` will delete the external ip when the VM is permanently deleted from the instance group.
-  final pulumi.Input<String?>? deleteRule;
+  final pulumi.Input<String?>? deleteRule,
+
   /// , The network interface name of the external Ip. Possible value: `nic0`
-  final pulumi.Input<String?>? interfaceName;
-
-  /// Creates a new [InstanceGroupManagerStatefulExternalIp].
-  /// [deleteRule] , A value that prescribes what should happen to the external ip when the VM instance is deleted. The available options are `NEVER` and `ON_PERMANENT_INSTANCE_DELETION`. `NEVER` - detach the ip when the VM is deleted, but do not delete the ip. `ON_PERMANENT_INSTANCE_DELETION` will delete the external ip when the VM is permanently deleted from the instance group.
-  /// [interfaceName] , The network interface name of the external Ip. Possible value: `nic0`
-  const InstanceGroupManagerStatefulExternalIp({
-    this.deleteRule,
-    this.interfaceName,
-  });
-
+  final pulumi.Input<String?>? interfaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteRule': ?deleteRule,
@@ -23,10 +16,16 @@ class InstanceGroupManagerStatefulExternalIp {
     };
   }
 
-  factory InstanceGroupManagerStatefulExternalIp.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerStatefulExternalIp(
-      deleteRule: (() { final guardedValue = map['deleteRule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interfaceName: (() { final guardedValue = map['interfaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteRule: pulumi.decodeOptionalInput(
+        map['deleteRule'],
+        pulumi.decodeString,
+      ),
+      interfaceName: pulumi.decodeOptionalInput(
+        map['interfaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

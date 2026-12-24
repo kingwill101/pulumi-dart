@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// All data that is specifically relevant to only network endpoint groups of type PRIVATE_SERVICE_CONNECT.
-class NetworkEndpointGroupPscDataResponseComputeBeta {
+class const NetworkEndpointGroupPscDataResponseComputeBeta({
   /// Address allocated from given subnetwork for PSC. This IP address acts as a VIP for a PSC NEG, allowing it to act as an endpoint in L7 PSC-XLB.
-  final pulumi.Input<String> consumerPscAddress;
+  required final pulumi.Input<String> consumerPscAddress,
+
   /// The PSC connection id of the PSC Network Endpoint Group Consumer.
-  final pulumi.Input<String> pscConnectionId;
+  required final pulumi.Input<String> pscConnectionId,
+
   /// The connection status of the PSC Forwarding Rule.
-  final pulumi.Input<String> pscConnectionStatus;
-
-  /// Creates a new [NetworkEndpointGroupPscDataResponseComputeBeta].
-  /// [consumerPscAddress] Address allocated from given subnetwork for PSC. This IP address acts as a VIP for a PSC NEG, allowing it to act as an endpoint in L7 PSC-XLB.
-  /// [pscConnectionId] The PSC connection id of the PSC Network Endpoint Group Consumer.
-  /// [pscConnectionStatus] The connection status of the PSC Forwarding Rule.
-  const NetworkEndpointGroupPscDataResponseComputeBeta({
-    required this.consumerPscAddress,
-    required this.pscConnectionId,
-    required this.pscConnectionStatus,
-  });
-
+  required final pulumi.Input<String> pscConnectionStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerPscAddress': consumerPscAddress,
@@ -29,11 +21,20 @@ class NetworkEndpointGroupPscDataResponseComputeBeta {
     };
   }
 
-  factory NetworkEndpointGroupPscDataResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return NetworkEndpointGroupPscDataResponseComputeBeta(
-      consumerPscAddress: pulumi.Input.fromValue(map['consumerPscAddress'] as String),
-      pscConnectionId: pulumi.Input.fromValue(map['pscConnectionId'] as String),
-      pscConnectionStatus: pulumi.Input.fromValue(map['pscConnectionStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerPscAddress: pulumi.decodeInput(
+        map['consumerPscAddress'],
+        pulumi.decodeString,
+      ),
+      pscConnectionId: pulumi.decodeInput(
+        map['pscConnectionId'],
+        pulumi.decodeString,
+      ),
+      pscConnectionStatus: pulumi.decodeInput(
+        map['pscConnectionStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,72 +2,52 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayGuardrailsResponse {
+class const AiGatewayGuardrailsResponse({
   /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? p1;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s1;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s10;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s11;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s12;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s13;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s14;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s2;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s3;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s4;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s5;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s6;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s7;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s8;
-  /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String?>? s9;
+  final pulumi.Input<String?>? p1,
 
-  /// Creates a new [AiGatewayGuardrailsResponse].
-  /// [p1] Available values: "FLAG", "BLOCK".
-  /// [s1] Available values: "FLAG", "BLOCK".
-  /// [s10] Available values: "FLAG", "BLOCK".
-  /// [s11] Available values: "FLAG", "BLOCK".
-  /// [s12] Available values: "FLAG", "BLOCK".
-  /// [s13] Available values: "FLAG", "BLOCK".
-  /// [s14] Available values: "FLAG", "BLOCK".
-  /// [s2] Available values: "FLAG", "BLOCK".
-  /// [s3] Available values: "FLAG", "BLOCK".
-  /// [s4] Available values: "FLAG", "BLOCK".
-  /// [s5] Available values: "FLAG", "BLOCK".
-  /// [s6] Available values: "FLAG", "BLOCK".
-  /// [s7] Available values: "FLAG", "BLOCK".
-  /// [s8] Available values: "FLAG", "BLOCK".
-  /// [s9] Available values: "FLAG", "BLOCK".
-  const AiGatewayGuardrailsResponse({
-    this.p1,
-    this.s1,
-    this.s10,
-    this.s11,
-    this.s12,
-    this.s13,
-    this.s14,
-    this.s2,
-    this.s3,
-    this.s4,
-    this.s5,
-    this.s6,
-    this.s7,
-    this.s8,
-    this.s9,
-  });
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s1,
 
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s10,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s11,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s12,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s13,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s14,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s2,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s3,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s4,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s5,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s6,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s7,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s8,
+
+  /// Available values: "FLAG", "BLOCK".
+  final pulumi.Input<String?>? s9,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'p1': ?p1,
@@ -88,23 +68,23 @@ class AiGatewayGuardrailsResponse {
     };
   }
 
-  factory AiGatewayGuardrailsResponse.fromMap(Map<String, dynamic> map) {
-    return AiGatewayGuardrailsResponse(
-      p1: (() { final guardedValue = map['p1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s1: (() { final guardedValue = map['s1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s10: (() { final guardedValue = map['s10']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s11: (() { final guardedValue = map['s11']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s12: (() { final guardedValue = map['s12']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s13: (() { final guardedValue = map['s13']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s14: (() { final guardedValue = map['s14']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s2: (() { final guardedValue = map['s2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3: (() { final guardedValue = map['s3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s4: (() { final guardedValue = map['s4']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s5: (() { final guardedValue = map['s5']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s6: (() { final guardedValue = map['s6']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s7: (() { final guardedValue = map['s7']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s8: (() { final guardedValue = map['s8']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s9: (() { final guardedValue = map['s9']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      p1: pulumi.decodeOptionalInput(map['p1'], pulumi.decodeString),
+      s1: pulumi.decodeOptionalInput(map['s1'], pulumi.decodeString),
+      s10: pulumi.decodeOptionalInput(map['s10'], pulumi.decodeString),
+      s11: pulumi.decodeOptionalInput(map['s11'], pulumi.decodeString),
+      s12: pulumi.decodeOptionalInput(map['s12'], pulumi.decodeString),
+      s13: pulumi.decodeOptionalInput(map['s13'], pulumi.decodeString),
+      s14: pulumi.decodeOptionalInput(map['s14'], pulumi.decodeString),
+      s2: pulumi.decodeOptionalInput(map['s2'], pulumi.decodeString),
+      s3: pulumi.decodeOptionalInput(map['s3'], pulumi.decodeString),
+      s4: pulumi.decodeOptionalInput(map['s4'], pulumi.decodeString),
+      s5: pulumi.decodeOptionalInput(map['s5'], pulumi.decodeString),
+      s6: pulumi.decodeOptionalInput(map['s6'], pulumi.decodeString),
+      s7: pulumi.decodeOptionalInput(map['s7'], pulumi.decodeString),
+      s8: pulumi.decodeOptionalInput(map['s8'], pulumi.decodeString),
+      s9: pulumi.decodeOptionalInput(map['s9'], pulumi.decodeString),
     );
   }
 }

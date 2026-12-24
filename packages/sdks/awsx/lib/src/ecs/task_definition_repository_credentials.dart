@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionRepositoryCredentials {
-  final pulumi.Input<String?>? credentialsParameter;
-
-  /// Creates a new [TaskDefinitionRepositoryCredentials].
-  /// [credentialsParameter] Optional.
-  const TaskDefinitionRepositoryCredentials({
-    this.credentialsParameter,
-  });
-
+class const TaskDefinitionRepositoryCredentials({
+  final pulumi.Input<String?>? credentialsParameter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentialsParameter': ?credentialsParameter,
-    };
+    return <String, dynamic>{'credentialsParameter': ?credentialsParameter};
   }
 
-  factory TaskDefinitionRepositoryCredentials.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionRepositoryCredentials(
-      credentialsParameter: (() { final guardedValue = map['credentialsParameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsParameter: pulumi.decodeOptionalInput(
+        map['credentialsParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

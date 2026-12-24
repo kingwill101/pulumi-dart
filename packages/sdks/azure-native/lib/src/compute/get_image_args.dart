@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImage.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_image_args_doc}
-class GetImageArgs {
+class const GetImageArgs({
   /// The expand expression to apply on the operation.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the image.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetImageArgs].
-  /// [expand] The expand expression to apply on the operation.
-  /// [imageName] The name of the image.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetImageArgs({
-    this.expand,
-    required this.imageName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,14 @@ class GetImageArgs {
     };
   }
 
-  factory GetImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

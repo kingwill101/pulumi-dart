@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_configuration_key_args.dart';
 import 'get_configuration_key_result.dart';
 import 'get_configuration_keys_args.dart';
@@ -158,11 +159,13 @@ pulumi.Output<GetConfigurationKeyResult> getConfigurationKeyOutput(
   GetConfigurationKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appconfiguration/getConfigurationKey:getConfigurationKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appconfiguration/getConfigurationKey:getConfigurationKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationKeyResult.fromMap);
 }
 
 /// Use this data source to access information about existing Azure App Configuration Keys.
@@ -303,11 +306,13 @@ pulumi.Output<GetConfigurationKeysResult> getConfigurationKeysOutput(
   GetConfigurationKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appconfiguration/getConfigurationKeys:getConfigurationKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appconfiguration/getConfigurationKeys:getConfigurationKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationKeysResult.fromMap);
 }
 
 /// Use this data source to access information about an existing App Configuration.
@@ -461,9 +466,11 @@ pulumi.Output<GetConfigurationStoreResult> getConfigurationStoreOutput(
   GetConfigurationStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appconfiguration/getConfigurationStore:getConfigurationStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appconfiguration/getConfigurationStore:getConfigurationStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationStoreResult.fromMap);
 }

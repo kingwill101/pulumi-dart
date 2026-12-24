@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPatchBaselineSource {
+class const GetPatchBaselineSource({
   /// Value of the yum repo configuration.
-  final pulumi.Input<String> configuration;
+  required final pulumi.Input<String> configuration,
+
   /// Name specified to identify the patch source.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specific operating system versions a patch repository applies to.
-  final pulumi.Input<List<String>> products;
-
-  /// Creates a new [GetPatchBaselineSource].
-  /// [configuration] Value of the yum repo configuration.
-  /// [name] Name specified to identify the patch source.
-  /// [products] Specific operating system versions a patch repository applies to.
-  const GetPatchBaselineSource({
-    required this.configuration,
-    required this.name,
-    required this.products,
-  });
-
+  required final pulumi.Input<List<String>> products,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configuration': configuration,
@@ -28,11 +20,17 @@ class GetPatchBaselineSource {
     };
   }
 
-  factory GetPatchBaselineSource.fromMap(Map<String, dynamic> map) {
-    return GetPatchBaselineSource(
-      configuration: pulumi.Input.fromValue(map['configuration'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      products: pulumi.Input.fromValue((map['products'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configuration: pulumi.decodeInput(
+        map['configuration'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      products: pulumi.decodeInput(
+        map['products'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

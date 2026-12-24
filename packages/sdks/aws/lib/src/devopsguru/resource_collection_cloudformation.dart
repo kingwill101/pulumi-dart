@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceCollectionCloudformation {
+class const ResourceCollectionCloudformation({
   /// Array of the names of the AWS CloudFormation stacks. If `type` is `AWS_SERVICE` (all account resources) this array should be a single item containing a wildcard (`"*"`).
-  final pulumi.Input<List<String>> stackNames;
-
-  /// Creates a new [ResourceCollectionCloudformation].
-  /// [stackNames] Array of the names of the AWS CloudFormation stacks. If `type` is `AWS_SERVICE` (all account resources) this array should be a single item containing a wildcard (`"*"`).
-  const ResourceCollectionCloudformation({
-    required this.stackNames,
-  });
-
+  required final pulumi.Input<List<String>> stackNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'stackNames': stackNames,
-    };
+    return <String, dynamic>{'stackNames': stackNames};
   }
 
-  factory ResourceCollectionCloudformation.fromMap(Map<String, dynamic> map) {
-    return ResourceCollectionCloudformation(
-      stackNames: pulumi.Input.fromValue((map['stackNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stackNames: pulumi.decodeInput(
+        map['stackNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// JWT claims used for the jwt-bearer authorization grant.
-class JwtClaims {
+class const JwtClaims({
   /// Value for the "aud" claim.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Value for the "iss" claim.
-  final pulumi.Input<String?>? issuer;
+  final pulumi.Input<String?>? issuer,
+
   /// Value for the "sub" claim.
-  final pulumi.Input<String?>? subject;
-
-  /// Creates a new [JwtClaims].
-  /// [audience] Value for the "aud" claim.
-  /// [issuer] Value for the "iss" claim.
-  /// [subject] Value for the "sub" claim.
-  const JwtClaims({
-    this.audience,
-    this.issuer,
-    this.subject,
-  });
-
+  final pulumi.Input<String?>? subject,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': ?audience,
@@ -29,11 +21,14 @@ class JwtClaims {
     };
   }
 
-  factory JwtClaims.fromMap(Map<String, dynamic> map) {
-    return JwtClaims(
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subject: (() { final guardedValue = map['subject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
+      subject: pulumi.decodeOptionalInput(map['subject'], pulumi.decodeString),
     );
   }
 }

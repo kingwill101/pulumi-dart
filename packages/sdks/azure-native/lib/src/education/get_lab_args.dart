@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLab.
 /// {@endtemplate}
 /// {@macro pulumi_education_get_lab_args_doc}
-class GetLabArgs {
+class const GetLabArgs({
   /// The name of the billing account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The name of the billing profile.
-  final pulumi.Input<String> billingProfileName;
+  required final pulumi.Input<String> billingProfileName,
+
   /// May be used to include budget information.
-  final pulumi.Input<bool?>? includeBudget;
+  final pulumi.Input<bool?>? includeBudget,
+
   /// The name of the invoice section.
-  final pulumi.Input<String> invoiceSectionName;
-
-  /// Creates a new [GetLabArgs].
-  /// [billingAccountName] The name of the billing account.
-  /// [billingProfileName] The name of the billing profile.
-  /// [includeBudget] May be used to include budget information.
-  /// [invoiceSectionName] The name of the invoice section.
-  const GetLabArgs({
-    required this.billingAccountName,
-    required this.billingProfileName,
-    this.includeBudget,
-    required this.invoiceSectionName,
-  });
-
+  required final pulumi.Input<String> invoiceSectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -37,12 +28,24 @@ class GetLabArgs {
     };
   }
 
-  factory GetLabArgs.fromMap(Map<String, dynamic> map) {
-    return GetLabArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingProfileName: pulumi.Input.fromValue(map['billingProfileName'] as String),
-      includeBudget: (() { final guardedValue = map['includeBudget']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      invoiceSectionName: pulumi.Input.fromValue(map['invoiceSectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingProfileName: pulumi.decodeInput(
+        map['billingProfileName'],
+        pulumi.decodeString,
+      ),
+      includeBudget: pulumi.decodeOptionalInput(
+        map['includeBudget'],
+        pulumi.decodeBool,
+      ),
+      invoiceSectionName: pulumi.decodeInput(
+        map['invoiceSectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

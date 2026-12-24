@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'method_response_args.dart';
 import 'method_response_state.dart';
 
@@ -860,16 +861,22 @@ import 'method_response_state.dart';
 class MethodResponse extends pulumi.CustomResource {
   /// HTTP verb of the method resource (`GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `ANY`).
   late final pulumi.Output<String> httpMethod;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Resource identifier for the method resource.
   late final pulumi.Output<String> resourceId;
+
   /// Map specifying the model resources used for the response's content type. Response models are represented as a key/value map, with a content type as the key and a Model name as the value.
   late final pulumi.Output<Map<String, String>?> responseModels;
+
   /// Map specifying required or optional response parameters that API Gateway can send back to the caller. A key defines a method response header name and the associated value is a boolean flag indicating whether the method response parameter is required. The method response header names must match the pattern of `method.response.header.{name}`, where `name` is a valid and unique header name. The response parameter names defined here are available in the integration response to be mapped from an integration response header expressed in `integration.response.header.{name}`, a static value enclosed within a pair of single quotes (e.g., '`application/json'`), or a JSON expression from the back-end response payload in the form of `integration.response.body.{JSON-expression}`, where `JSON-expression` is a valid JSON expression without the `$` prefix.)
   late final pulumi.Output<Map<String, bool>?> responseParameters;
+
   /// String identifier of the associated REST API.
   late final pulumi.Output<String> restApi;
+
   /// Method response's status code.
   late final pulumi.Output<String> statusCode;
 
@@ -882,16 +889,28 @@ class MethodResponse extends pulumi.CustomResource {
     MethodResponseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/methodResponse:MethodResponse',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigateway/methodResponse:MethodResponse',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     httpMethod = registerOutput<String>('httpMethod');
     region = registerOutput<String>('region');
     resourceId = registerOutput<String>('resourceId');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    responseParameters = registerOutput<Map<String, bool>?>('responseParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    responseParameters = registerOutput<Map<String, bool>?>(
+      'responseParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     restApi = registerOutput<String>('restApi');
     statusCode = registerOutput<String>('statusCode');
   }
@@ -915,16 +934,28 @@ class MethodResponse extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/methodResponse:MethodResponse',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/methodResponse:MethodResponse',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     httpMethod = registerOutput<String>('httpMethod');
     region = registerOutput<String>('region');
     resourceId = registerOutput<String>('resourceId');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    responseParameters = registerOutput<Map<String, bool>?>('responseParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    responseParameters = registerOutput<Map<String, bool>?>(
+      'responseParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     restApi = registerOutput<String>('restApi');
     statusCode = registerOutput<String>('statusCode');
   }
@@ -941,8 +972,20 @@ class MethodResponse extends pulumi.CustomResource {
     httpMethod = registerOutput<String>('httpMethod');
     region = registerOutput<String>('region');
     resourceId = registerOutput<String>('resourceId');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    responseParameters = registerOutput<Map<String, bool>?>('responseParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    responseParameters = registerOutput<Map<String, bool>?>(
+      'responseParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     restApi = registerOutput<String>('restApi');
     statusCode = registerOutput<String>('statusCode');
   }

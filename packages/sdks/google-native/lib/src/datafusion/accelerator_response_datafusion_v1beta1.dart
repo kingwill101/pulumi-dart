@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identifies Data Fusion accelerators for an instance.
-class AcceleratorResponseDatafusionV1beta1 {
+class const AcceleratorResponseDatafusionV1beta1({
   /// The type of an accelator for a CDF instance.
-  final pulumi.Input<String> acceleratorType;
+  required final pulumi.Input<String> acceleratorType,
+
   /// The state of the accelerator.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [AcceleratorResponseDatafusionV1beta1].
-  /// [acceleratorType] The type of an accelator for a CDF instance.
-  /// [state] The state of the accelerator.
-  const AcceleratorResponseDatafusionV1beta1({
-    required this.acceleratorType,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorType': acceleratorType,
@@ -24,10 +17,13 @@ class AcceleratorResponseDatafusionV1beta1 {
     };
   }
 
-  factory AcceleratorResponseDatafusionV1beta1.fromMap(Map<String, dynamic> map) {
-    return AcceleratorResponseDatafusionV1beta1(
-      acceleratorType: pulumi.Input.fromValue(map['acceleratorType'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorType: pulumi.decodeInput(
+        map['acceleratorType'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

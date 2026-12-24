@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentStorageConfig {
+class const EnvironmentStorageConfig({
   /// Optional. Name of an existing Cloud Storage bucket to be used by the environment.
-  final pulumi.Input<String> bucket;
-
-  /// Creates a new [EnvironmentStorageConfig].
-  /// [bucket] Optional. Name of an existing Cloud Storage bucket to be used by the environment.
-  const EnvironmentStorageConfig({
-    required this.bucket,
-  });
-
+  required final pulumi.Input<String> bucket,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': bucket,
-    };
+    return <String, dynamic>{'bucket': bucket};
   }
 
-  factory EnvironmentStorageConfig.fromMap(Map<String, dynamic> map) {
-    return EnvironmentStorageConfig(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString));
   }
 }

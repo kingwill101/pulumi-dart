@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SkuCapability {
+class const SkuCapability({
   /// The name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [SkuCapability].
-  /// [name] The name.
-  /// [value] The value.
-  const SkuCapability({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory SkuCapability.fromMap(Map<String, dynamic> map) {
-    return SkuCapability(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

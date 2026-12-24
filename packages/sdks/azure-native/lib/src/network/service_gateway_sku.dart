@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of a service gateway.
-class ServiceGatewaySku {
+class const ServiceGatewaySku({
   /// Name of a service gateway SKU.
-  final pulumi.Input<dynamic>? name;
+  final pulumi.Input<dynamic>? name,
+
   /// Tier of a service gateway SKU.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [ServiceGatewaySku].
-  /// [name] Name of a service gateway SKU.
-  /// [tier] Tier of a service gateway SKU.
-  const ServiceGatewaySku({
-    this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': ?name, 'tier': ?tier};
   }
 
-  factory ServiceGatewaySku.fromMap(Map<String, dynamic> map) {
-    return ServiceGatewaySku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

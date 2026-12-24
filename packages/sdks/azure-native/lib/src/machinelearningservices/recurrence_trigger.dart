@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'recurrence_schedule.dart';
 
 class RecurrenceTrigger {
@@ -8,17 +9,23 @@ class RecurrenceTrigger {
   /// Recommented format would be "2022-06-01T00:00:01"
   /// If not present, the schedule will run indefinitely
   final pulumi.Input<String?>? endTime;
+
   /// [Required] The frequency to trigger schedule.
   final pulumi.Input<dynamic> frequency;
+
   /// [Required] Specifies schedule interval in conjunction with frequency
   final pulumi.Input<int> interval;
+
   /// The recurrence schedule.
   final pulumi.Input<RecurrenceSchedule?>? schedule;
+
   /// Specifies start time of schedule in ISO 8601 format, but without a UTC offset.
   final pulumi.Input<String?>? startTime;
+
   /// Specifies time zone in which the schedule runs.
   /// TimeZone should follow Windows time zone format. Refer: https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones?view=windows-11
   final pulumi.Input<String?>? timeZone;
+
   /// Expected value is 'Recurrence'.
   final pulumi.Input<String> triggerType;
 
@@ -30,7 +37,7 @@ class RecurrenceTrigger {
   /// [startTime] Specifies start time of schedule in ISO 8601 format, but without a UTC offset.
   /// [timeZone] Specifies time zone in which the schedule runs.
   /// [triggerType] Expected value is 'Recurrence'.
-  RecurrenceTrigger({
+  new({
     this.endTime,
     required this.frequency,
     required this.interval,
@@ -45,22 +52,35 @@ class RecurrenceTrigger {
       'endTime': ?endTime,
       'frequency': frequency,
       'interval': interval,
-      'schedule': ?pulumi.Input.mapOptionalInputValue<RecurrenceSchedule, Map<String, dynamic>>(schedule, (value) => value.toMap()),
+      'schedule':
+          ?pulumi.Input.mapOptionalInputValue<
+            RecurrenceSchedule,
+            Map<String, dynamic>
+          >(schedule, (value) => value.toMap()),
       'startTime': ?startTime,
       'timeZone': ?timeZone,
       'triggerType': triggerType,
     };
   }
 
-  factory RecurrenceTrigger.fromMap(Map<String, dynamic> map) {
-    return RecurrenceTrigger(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frequency: pulumi.Input.fromValue(map['frequency']),
-      interval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['interval'])),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RecurrenceSchedule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerType: pulumi.Input.fromValue(map['triggerType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      frequency: pulumi.decodeInput(map['frequency'], (value) => value),
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeInt),
+      schedule: pulumi.decodeOptionalObjectInput(
+        map['schedule'],
+        RecurrenceSchedule.fromMap,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
+      triggerType: pulumi.decodeInput(map['triggerType'], pulumi.decodeString),
     );
   }
 }

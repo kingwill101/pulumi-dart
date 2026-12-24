@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainCpuNumaInterconnectsLatency {
+class const DomainCpuNumaInterconnectsLatency({
   /// Sets latency configurations specifically related to cache interconnections in the NUMA setup.
-  final pulumi.Input<double?>? cache;
+  final pulumi.Input<double?>? cache,
+
   /// Configures the latency attributes for the initiator in NUMA interconnections.
-  final pulumi.Input<double> initiator;
+  required final pulumi.Input<double> initiator,
+
   /// Defines the latency settings for the target in interconnects between NUMA cells.
-  final pulumi.Input<double> target;
+  required final pulumi.Input<double> target,
+
   /// Indicates the type of latency being configured for NUMA interconnections.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Sets the actual latency value for NUMA interconnecting communication, defined by the type.
-  final pulumi.Input<double> value;
-
-  /// Creates a new [DomainCpuNumaInterconnectsLatency].
-  /// [cache] Sets latency configurations specifically related to cache interconnections in the NUMA setup.
-  /// [initiator] Configures the latency attributes for the initiator in NUMA interconnections.
-  /// [target] Defines the latency settings for the target in interconnects between NUMA cells.
-  /// [type] Indicates the type of latency being configured for NUMA interconnections.
-  /// [value] Sets the actual latency value for NUMA interconnecting communication, defined by the type.
-  const DomainCpuNumaInterconnectsLatency({
-    this.cache,
-    required this.initiator,
-    required this.target,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cache': ?cache,
@@ -38,13 +28,13 @@ class DomainCpuNumaInterconnectsLatency {
     };
   }
 
-  factory DomainCpuNumaInterconnectsLatency.fromMap(Map<String, dynamic> map) {
-    return DomainCpuNumaInterconnectsLatency(
-      cache: (() { final guardedValue = map['cache']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      initiator: pulumi.Input.fromValue((map['initiator'] as num).toDouble()),
-      target: pulumi.Input.fromValue((map['target'] as num).toDouble()),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cache: pulumi.decodeOptionalInput(map['cache'], pulumi.decodeNumber),
+      initiator: pulumi.decodeInput(map['initiator'], pulumi.decodeNumber),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeNumber),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Requests are randomly selected.
-class GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig {
+class const GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig({
   /// Sample rate (0, 1]
-  final pulumi.Input<double?>? sampleRate;
-
-  /// Creates a new [GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig].
-  /// [sampleRate] Sample rate (0, 1]
-  const GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig({
-    this.sampleRate,
-  });
-
+  final pulumi.Input<double?>? sampleRate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sampleRate': ?sampleRate,
-    };
+    return <String, dynamic>{'sampleRate': ?sampleRate};
   }
 
-  factory GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1SamplingStrategyRandomSampleConfig(
-      sampleRate: (() { final guardedValue = map['sampleRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sampleRate: pulumi.decodeOptionalInput(
+        map['sampleRate'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDomainSettingsDockerSettings {
+class const DomainDomainSettingsDockerSettings({
   /// Indicates whether the domain can access Docker. Valid values are `ENABLED` and `DISABLED`.
-  final pulumi.Input<String?>? enableDockerAccess;
+  final pulumi.Input<String?>? enableDockerAccess,
+
   /// The list of Amazon Web Services accounts that are trusted when the domain is created in VPC-only mode.
-  final pulumi.Input<List<String>?>? vpcOnlyTrustedAccounts;
-
-  /// Creates a new [DomainDomainSettingsDockerSettings].
-  /// [enableDockerAccess] Indicates whether the domain can access Docker. Valid values are `ENABLED` and `DISABLED`.
-  /// [vpcOnlyTrustedAccounts] The list of Amazon Web Services accounts that are trusted when the domain is created in VPC-only mode.
-  const DomainDomainSettingsDockerSettings({
-    this.enableDockerAccess,
-    this.vpcOnlyTrustedAccounts,
-  });
-
+  final pulumi.Input<List<String>?>? vpcOnlyTrustedAccounts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableDockerAccess': ?enableDockerAccess,
@@ -23,10 +16,16 @@ class DomainDomainSettingsDockerSettings {
     };
   }
 
-  factory DomainDomainSettingsDockerSettings.fromMap(Map<String, dynamic> map) {
-    return DomainDomainSettingsDockerSettings(
-      enableDockerAccess: (() { final guardedValue = map['enableDockerAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcOnlyTrustedAccounts: (() { final guardedValue = map['vpcOnlyTrustedAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableDockerAccess: pulumi.decodeOptionalInput(
+        map['enableDockerAccess'],
+        pulumi.decodeString,
+      ),
+      vpcOnlyTrustedAccounts: pulumi.decodeOptionalInput(
+        map['vpcOnlyTrustedAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

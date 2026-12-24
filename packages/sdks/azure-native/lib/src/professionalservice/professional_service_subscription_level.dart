@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'professional_service_resource_response_properties.dart';
 import 'professional_service_subscription_level_args.dart';
 
@@ -400,12 +401,17 @@ import 'professional_service_subscription_level_args.dart';
 class ProfessionalServiceSubscriptionLevel extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// professionalService properties
-  late final pulumi.Output<ProfessionalServiceResourceResponseProperties> properties;
+  late final pulumi.Output<ProfessionalServiceResourceResponseProperties>
+  properties;
+
   /// the resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -418,15 +424,27 @@ class ProfessionalServiceSubscriptionLevel extends pulumi.CustomResource {
     ProfessionalServiceSubscriptionLevelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:professionalservice:ProfessionalServiceSubscriptionLevel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:professionalservice:ProfessionalServiceSubscriptionLevel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ProfessionalServiceResourceResponseProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProfessionalServiceResourceResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<ProfessionalServiceResourceResponseProperties>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProfessionalServiceResourceResponseProperties.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -440,9 +458,21 @@ class ProfessionalServiceSubscriptionLevel extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ProfessionalServiceResourceResponseProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProfessionalServiceResourceResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<ProfessionalServiceResourceResponseProperties>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProfessionalServiceResourceResponseProperties.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -6,37 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeyValue.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_key_value_args_doc}
-class KeyValueArgs {
+class const KeyValueArgs({
   /// The name of the configuration store.
-  final pulumi.Input<String> configStoreName;
+  required final pulumi.Input<String> configStoreName,
+
   /// The content type of the key-value's value.
   /// Providing a proper content-type can enable transformations of values when they are retrieved by applications.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// Identifier of key and label combination. Key and label are joined by $ character. Label is optional.
-  final pulumi.Input<String?>? keyValueName;
+  final pulumi.Input<String?>? keyValueName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A dictionary of tags that can help identify what a key-value may be applicable for.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The value of the key-value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [KeyValueArgs].
-  /// [configStoreName] The name of the configuration store.
-  /// [contentType] The content type of the key-value's value.
-  /// [keyValueName] Identifier of key and label combination. Key and label are joined by $ character. Label is optional.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  /// [tags] A dictionary of tags that can help identify what a key-value may be applicable for.
-  /// [value] The value of the key-value.
-  const KeyValueArgs({
-    required this.configStoreName,
-    this.contentType,
-    this.keyValueName,
-    required this.resourceGroupName,
-    this.tags,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configStoreName': configStoreName,
@@ -48,14 +37,29 @@ class KeyValueArgs {
     };
   }
 
-  factory KeyValueArgs.fromMap(Map<String, dynamic> map) {
-    return KeyValueArgs(
-      configStoreName: pulumi.Input.fromValue(map['configStoreName'] as String),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyValueName: (() { final guardedValue = map['keyValueName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configStoreName: pulumi.decodeInput(
+        map['configStoreName'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      keyValueName: pulumi.decodeOptionalInput(
+        map['keyValueName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

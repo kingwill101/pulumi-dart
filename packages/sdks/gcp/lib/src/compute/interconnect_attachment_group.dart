@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'interconnect_attachment_group_args.dart';
 import 'interconnect_attachment_group_attachment.dart';
 import 'interconnect_attachment_group_configured.dart';
@@ -171,14 +172,19 @@ class InterconnectAttachmentGroup extends pulumi.CustomResource {
   /// Note that there are add-members and remove-members methods in gcloud.
   /// The size of this map is limited by an "Attachments per group" quota.
   /// Structure is documented below.
-  late final pulumi.Output<List<InterconnectAttachmentGroupAttachment>?> attachments;
+  late final pulumi.Output<List<InterconnectAttachmentGroupAttachment>?>
+  attachments;
+
   /// The redundancy this group is configured to support. The way a
   /// user queries what SLA their Attachment gets is by looking at this field of
   /// the Attachment's AttachmentGroup.
   /// Structure is documented below.
-  late final pulumi.Output<List<InterconnectAttachmentGroupConfigured>> configureds;
+  late final pulumi.Output<List<InterconnectAttachmentGroupConfigured>>
+  configureds;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -186,26 +192,33 @@ class InterconnectAttachmentGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// The user's intent for this group. This is the only required field besides
   /// the name that must be specified on group creation.
   /// Structure is documented below.
   late final pulumi.Output<InterconnectAttachmentGroupIntent> intent;
+
   /// The URL of an InterconnectGroup that groups these Attachments'
   /// Interconnects. Customers do not need to set this unless directed by
   /// Google Support.
   late final pulumi.Output<String?> interconnectGroup;
+
   /// An analysis of the logical layout of Attachments in this
   /// group. Every Attachment in the group is shown once in this structure.
   /// Structure is documented below.
-  late final pulumi.Output<List<InterconnectAttachmentGroupLogicalStructure>> logicalStructures;
+  late final pulumi.Output<List<InterconnectAttachmentGroupLogicalStructure>>
+  logicalStructures;
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be
   /// 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?` which means the first
   /// character must be a lowercase letter, and all following characters must be a dash,
   /// lowercase letter, or digit, except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -219,19 +232,53 @@ class InterconnectAttachmentGroup extends pulumi.CustomResource {
     InterconnectAttachmentGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/interconnectAttachmentGroup:InterconnectAttachmentGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>('attachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupAttachment>(guardedValue, (value) => InterconnectAttachmentGroupAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>('configureds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupConfigured>(guardedValue, (value) => InterconnectAttachmentGroupConfigured.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/interconnectAttachmentGroup:InterconnectAttachmentGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>(
+      'attachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupAttachment.fromMap,
+        ),
+      ),
+    );
+    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>(
+      'configureds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupConfigured.fromMap,
+        ),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    intent = registerOutput<InterconnectAttachmentGroupIntent>('intent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectAttachmentGroupIntent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    intent = registerOutput<InterconnectAttachmentGroupIntent>(
+      'intent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InterconnectAttachmentGroupIntent.fromMap,
+      ),
+    );
     interconnectGroup = registerOutput<String?>('interconnectGroup');
-    logicalStructures = registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>('logicalStructures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupLogicalStructure>(guardedValue, (value) => InterconnectAttachmentGroupLogicalStructure.fromMap((value as Map).cast<String, dynamic>())); });
+    logicalStructures =
+        registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>(
+          'logicalStructures',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InterconnectAttachmentGroupLogicalStructure.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
@@ -255,19 +302,53 @@ class InterconnectAttachmentGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/interconnectAttachmentGroup:InterconnectAttachmentGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>('attachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupAttachment>(guardedValue, (value) => InterconnectAttachmentGroupAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>('configureds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupConfigured>(guardedValue, (value) => InterconnectAttachmentGroupConfigured.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/interconnectAttachmentGroup:InterconnectAttachmentGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>(
+      'attachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupAttachment.fromMap,
+        ),
+      ),
+    );
+    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>(
+      'configureds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupConfigured.fromMap,
+        ),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    intent = registerOutput<InterconnectAttachmentGroupIntent>('intent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectAttachmentGroupIntent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    intent = registerOutput<InterconnectAttachmentGroupIntent>(
+      'intent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InterconnectAttachmentGroupIntent.fromMap,
+      ),
+    );
     interconnectGroup = registerOutput<String?>('interconnectGroup');
-    logicalStructures = registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>('logicalStructures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupLogicalStructure>(guardedValue, (value) => InterconnectAttachmentGroupLogicalStructure.fromMap((value as Map).cast<String, dynamic>())); });
+    logicalStructures =
+        registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>(
+          'logicalStructures',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InterconnectAttachmentGroupLogicalStructure.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
@@ -281,15 +362,49 @@ class InterconnectAttachmentGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>('attachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupAttachment>(guardedValue, (value) => InterconnectAttachmentGroupAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>('configureds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupConfigured>(guardedValue, (value) => InterconnectAttachmentGroupConfigured.fromMap((value as Map).cast<String, dynamic>())); });
+    attachments = registerOutput<List<InterconnectAttachmentGroupAttachment>?>(
+      'attachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupAttachment.fromMap,
+        ),
+      ),
+    );
+    configureds = registerOutput<List<InterconnectAttachmentGroupConfigured>>(
+      'configureds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InterconnectAttachmentGroupConfigured.fromMap,
+        ),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    intent = registerOutput<InterconnectAttachmentGroupIntent>('intent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InterconnectAttachmentGroupIntent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    intent = registerOutput<InterconnectAttachmentGroupIntent>(
+      'intent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InterconnectAttachmentGroupIntent.fromMap,
+      ),
+    );
     interconnectGroup = registerOutput<String?>('interconnectGroup');
-    logicalStructures = registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>('logicalStructures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InterconnectAttachmentGroupLogicalStructure>(guardedValue, (value) => InterconnectAttachmentGroupLogicalStructure.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    logicalStructures =
+        registerOutput<List<InterconnectAttachmentGroupLogicalStructure>>(
+          'logicalStructures',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InterconnectAttachmentGroupLogicalStructure.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

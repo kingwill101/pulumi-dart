@@ -1,53 +1,89 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_credential_details_response.dart';
 import 'appliance_network_configuration_response.dart';
 
 /// The secrets related to a DataBox.
-class DataBoxSecretResponse {
+class const DataBoxSecretResponse({
   /// Per account level access credentials.
-  final pulumi.Input<List<AccountCredentialDetailsResponse>> accountCredentialDetails;
+  required final pulumi.Input<List<AccountCredentialDetailsResponse>>
+  accountCredentialDetails,
+
   /// Password for out of the box experience on device.
-  final pulumi.Input<String> devicePassword;
+  required final pulumi.Input<String> devicePassword,
+
   /// Serial number of the assigned device.
-  final pulumi.Input<String> deviceSerialNumber;
+  required final pulumi.Input<String> deviceSerialNumber,
+
   /// The base 64 encoded public key to authenticate with the device
-  final pulumi.Input<String> encodedValidationCertPubKey;
+  required final pulumi.Input<String> encodedValidationCertPubKey,
+
   /// Network configuration of the appliance.
-  final pulumi.Input<List<ApplianceNetworkConfigurationResponse>> networkConfigurations;
-
-  /// Creates a new [DataBoxSecretResponse].
-  /// [accountCredentialDetails] Per account level access credentials.
-  /// [devicePassword] Password for out of the box experience on device.
-  /// [deviceSerialNumber] Serial number of the assigned device.
-  /// [encodedValidationCertPubKey] The base 64 encoded public key to authenticate with the device
-  /// [networkConfigurations] Network configuration of the appliance.
-  const DataBoxSecretResponse({
-    required this.accountCredentialDetails,
-    required this.devicePassword,
-    required this.deviceSerialNumber,
-    required this.encodedValidationCertPubKey,
-    required this.networkConfigurations,
-  });
-
+  required final pulumi.Input<List<ApplianceNetworkConfigurationResponse>>
+  networkConfigurations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accountCredentialDetails': pulumi.Input.mapInputValue<List<AccountCredentialDetailsResponse>, List<Map<String, dynamic>>>(accountCredentialDetails, (value) => pulumi.Input.encodeList<AccountCredentialDetailsResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'accountCredentialDetails':
+          pulumi.Input.mapInputValue<
+            List<AccountCredentialDetailsResponse>,
+            List<Map<String, dynamic>>
+          >(
+            accountCredentialDetails,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AccountCredentialDetailsResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'devicePassword': devicePassword,
       'deviceSerialNumber': deviceSerialNumber,
       'encodedValidationCertPubKey': encodedValidationCertPubKey,
-      'networkConfigurations': pulumi.Input.mapInputValue<List<ApplianceNetworkConfigurationResponse>, List<Map<String, dynamic>>>(networkConfigurations, (value) => pulumi.Input.encodeList<ApplianceNetworkConfigurationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'networkConfigurations':
+          pulumi.Input.mapInputValue<
+            List<ApplianceNetworkConfigurationResponse>,
+            List<Map<String, dynamic>>
+          >(
+            networkConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplianceNetworkConfigurationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DataBoxSecretResponse.fromMap(Map<String, dynamic> map) {
-    return DataBoxSecretResponse(
-      accountCredentialDetails: pulumi.Input.fromValue(pulumi.Input.decodeList<AccountCredentialDetailsResponse>(map['accountCredentialDetails']!, (value) => AccountCredentialDetailsResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      devicePassword: pulumi.Input.fromValue(map['devicePassword'] as String),
-      deviceSerialNumber: pulumi.Input.fromValue(map['deviceSerialNumber'] as String),
-      encodedValidationCertPubKey: pulumi.Input.fromValue(map['encodedValidationCertPubKey'] as String),
-      networkConfigurations: pulumi.Input.fromValue(pulumi.Input.decodeList<ApplianceNetworkConfigurationResponse>(map['networkConfigurations']!, (value) => ApplianceNetworkConfigurationResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountCredentialDetails: pulumi.decodeInput(
+        map['accountCredentialDetails'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountCredentialDetailsResponse.fromMap,
+        ),
+      ),
+      devicePassword: pulumi.decodeInput(
+        map['devicePassword'],
+        pulumi.decodeString,
+      ),
+      deviceSerialNumber: pulumi.decodeInput(
+        map['deviceSerialNumber'],
+        pulumi.decodeString,
+      ),
+      encodedValidationCertPubKey: pulumi.decodeInput(
+        map['encodedValidationCertPubKey'],
+        pulumi.decodeString,
+      ),
+      networkConfigurations: pulumi.decodeInput(
+        map['networkConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplianceNetworkConfigurationResponse.fromMap,
+        ),
+      ),
     );
   }
 }

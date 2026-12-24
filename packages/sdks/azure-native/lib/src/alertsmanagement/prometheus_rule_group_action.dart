@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An alert action. Only relevant for alerts.
-class PrometheusRuleGroupAction {
+class const PrometheusRuleGroupAction({
   /// The resource id of the action group to use.
-  final pulumi.Input<String?>? actionGroupId;
+  final pulumi.Input<String?>? actionGroupId,
+
   /// The properties of an action group object.
-  final pulumi.Input<Map<String, String>?>? actionProperties;
-
-  /// Creates a new [PrometheusRuleGroupAction].
-  /// [actionGroupId] The resource id of the action group to use.
-  /// [actionProperties] The properties of an action group object.
-  const PrometheusRuleGroupAction({
-    this.actionGroupId,
-    this.actionProperties,
-  });
-
+  final pulumi.Input<Map<String, String>?>? actionProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionGroupId': ?actionGroupId,
@@ -24,10 +17,16 @@ class PrometheusRuleGroupAction {
     };
   }
 
-  factory PrometheusRuleGroupAction.fromMap(Map<String, dynamic> map) {
-    return PrometheusRuleGroupAction(
-      actionGroupId: (() { final guardedValue = map['actionGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      actionProperties: (() { final guardedValue = map['actionProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroupId: pulumi.decodeOptionalInput(
+        map['actionGroupId'],
+        pulumi.decodeString,
+      ),
+      actionProperties: pulumi.decodeOptionalInput(
+        map['actionProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

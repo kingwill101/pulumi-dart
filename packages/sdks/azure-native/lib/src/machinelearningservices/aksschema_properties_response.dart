@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aks_networking_configuration_response.dart';
 import 'ssl_configuration_response.dart';
 import 'system_service_response.dart';
@@ -9,20 +10,29 @@ import 'system_service_response.dart';
 class AKSSchemaPropertiesResponse {
   /// Number of agents
   final pulumi.Input<int?>? agentCount;
+
   /// Agent virtual machine size
   final pulumi.Input<String?>? agentVmSize;
+
   /// AKS networking configuration for vnet
-  final pulumi.Input<AksNetworkingConfigurationResponse?>? aksNetworkingConfiguration;
+  final pulumi.Input<AksNetworkingConfigurationResponse?>?
+  aksNetworkingConfiguration;
+
   /// Cluster full qualified domain name
   final pulumi.Input<String?>? clusterFqdn;
+
   /// Intended usage of the cluster
   final pulumi.Input<String?>? clusterPurpose;
+
   /// Load Balancer Subnet
   final pulumi.Input<String?>? loadBalancerSubnet;
+
   /// Load Balancer Type
   final pulumi.Input<String?>? loadBalancerType;
+
   /// SSL configuration
   final pulumi.Input<SslConfigurationResponse?>? sslConfiguration;
+
   /// System services
   final pulumi.Input<List<SystemServiceResponse>> systemServices;
 
@@ -36,7 +46,7 @@ class AKSSchemaPropertiesResponse {
   /// [loadBalancerType] Load Balancer Type
   /// [sslConfiguration] SSL configuration
   /// [systemServices] System services
-  AKSSchemaPropertiesResponse({
+  new({
     this.agentCount,
     this.agentVmSize,
     this.aksNetworkingConfiguration,
@@ -46,33 +56,82 @@ class AKSSchemaPropertiesResponse {
     pulumi.Input<String?>? loadBalancerType,
     this.sslConfiguration,
     required this.systemServices,
-  }) : clusterPurpose = clusterPurpose ?? pulumi.Input.fromValue('FastProd'), loadBalancerType = loadBalancerType ?? pulumi.Input.fromValue('PublicIp');
+  }) : clusterPurpose = clusterPurpose ?? pulumi.Input.fromValue('FastProd'),
+       loadBalancerType =
+           loadBalancerType ?? pulumi.Input.fromValue('PublicIp');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentCount': ?agentCount,
       'agentVmSize': ?agentVmSize,
-      'aksNetworkingConfiguration': ?pulumi.Input.mapOptionalInputValue<AksNetworkingConfigurationResponse, Map<String, dynamic>>(aksNetworkingConfiguration, (value) => value.toMap()),
+      'aksNetworkingConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            AksNetworkingConfigurationResponse,
+            Map<String, dynamic>
+          >(aksNetworkingConfiguration, (value) => value.toMap()),
       'clusterFqdn': ?clusterFqdn,
       'clusterPurpose': ?clusterPurpose,
       'loadBalancerSubnet': ?loadBalancerSubnet,
       'loadBalancerType': ?loadBalancerType,
-      'sslConfiguration': ?pulumi.Input.mapOptionalInputValue<SslConfigurationResponse, Map<String, dynamic>>(sslConfiguration, (value) => value.toMap()),
-      'systemServices': pulumi.Input.mapInputValue<List<SystemServiceResponse>, List<Map<String, dynamic>>>(systemServices, (value) => pulumi.Input.encodeList<SystemServiceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sslConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            SslConfigurationResponse,
+            Map<String, dynamic>
+          >(sslConfiguration, (value) => value.toMap()),
+      'systemServices':
+          pulumi.Input.mapInputValue<
+            List<SystemServiceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            systemServices,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SystemServiceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory AKSSchemaPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AKSSchemaPropertiesResponse(
-      agentCount: (() { final guardedValue = map['agentCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      agentVmSize: (() { final guardedValue = map['agentVmSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aksNetworkingConfiguration: (() { final guardedValue = map['aksNetworkingConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AksNetworkingConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clusterFqdn: (() { final guardedValue = map['clusterFqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterPurpose: (() { final guardedValue = map['clusterPurpose']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerSubnet: (() { final guardedValue = map['loadBalancerSubnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerType: (() { final guardedValue = map['loadBalancerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sslConfiguration: (() { final guardedValue = map['sslConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SslConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      systemServices: pulumi.Input.fromValue(pulumi.Input.decodeList<SystemServiceResponse>(map['systemServices']!, (value) => SystemServiceResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentCount: pulumi.decodeOptionalInput(
+        map['agentCount'],
+        pulumi.decodeInt,
+      ),
+      agentVmSize: pulumi.decodeOptionalInput(
+        map['agentVmSize'],
+        pulumi.decodeString,
+      ),
+      aksNetworkingConfiguration: pulumi.decodeOptionalObjectInput(
+        map['aksNetworkingConfiguration'],
+        AksNetworkingConfigurationResponse.fromMap,
+      ),
+      clusterFqdn: pulumi.decodeOptionalInput(
+        map['clusterFqdn'],
+        pulumi.decodeString,
+      ),
+      clusterPurpose: pulumi.decodeOptionalInput(
+        map['clusterPurpose'],
+        pulumi.decodeString,
+      ),
+      loadBalancerSubnet: pulumi.decodeOptionalInput(
+        map['loadBalancerSubnet'],
+        pulumi.decodeString,
+      ),
+      loadBalancerType: pulumi.decodeOptionalInput(
+        map['loadBalancerType'],
+        pulumi.decodeString,
+      ),
+      sslConfiguration: pulumi.decodeOptionalObjectInput(
+        map['sslConfiguration'],
+        SslConfigurationResponse.fromMap,
+      ),
+      systemServices: pulumi.decodeInput(
+        map['systemServices'],
+        (value) =>
+            pulumi.decodeObjectList(value, SystemServiceResponse.fromMap),
+      ),
     );
   }
 }

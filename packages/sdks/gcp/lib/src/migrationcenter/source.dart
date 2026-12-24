@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_args.dart';
 import 'source_state.dart';
 
@@ -177,6 +178,7 @@ import 'source_state.dart';
 class Source extends pulumi.CustomResource {
   /// The timestamp when the source was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -184,38 +186,50 @@ class Source extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Free-text description.
   late final pulumi.Output<String?> description;
+
   /// User-friendly display name.
   late final pulumi.Output<String?> displayName;
+
   /// The number of frames that were reported by the source and contained errors.
   late final pulumi.Output<int> errorFrameCount;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// If `true`, the source is managed by other service(s).
   late final pulumi.Output<bool?> managed;
+
   /// The full name of the source.
   late final pulumi.Output<String> name;
+
   /// Number of frames that are still being processed.
   late final pulumi.Output<int> pendingFrameCount;
+
   /// The information confidence of the source.
   /// The higher the value, the higher the confidence.
   late final pulumi.Output<int?> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User specified ID for the source. It will become the last component of the
   /// source name. The ID must be unique within the project, must conform with
   /// RFC-1034, is restricted to lower-cased letters, and has a maximum
   /// length of 63 characters. The ID must match the
   /// regular expression: `a-z?`.
   late final pulumi.Output<String> sourceId;
+
   /// The state of the source.
   /// Possible values:
   /// ACTIVE
   /// DELETING
   /// INVALID
   late final pulumi.Output<String> state;
+
   /// Data source type.
   /// Possible values:
   /// SOURCE_TYPE_UNKNOWN
@@ -225,6 +239,7 @@ class Source extends pulumi.CustomResource {
   /// SOURCE_TYPE_CUSTOM
   /// SOURCE_TYPE_DISCOVERY_CLIENT
   late final pulumi.Output<String?> type;
+
   /// The timestamp when the source was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -232,16 +247,13 @@ class Source extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Source]. {@macro pulumi_migrationcenter_source_source_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Source(
-    String name, {
-    SourceArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:migrationcenter/source:Source',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Source(String name, {SourceArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:migrationcenter/source:Source',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -278,11 +290,11 @@ class Source extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/source:Source',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/source:Source',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -316,7 +328,7 @@ class Source extends pulumi.CustomResource {
     errorFrameCount = registerOutput<int>('errorFrameCount');
     location = registerOutput<String>('location');
     managed = registerOutput<bool?>('managed');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pendingFrameCount = registerOutput<int>('pendingFrameCount');
     priority = registerOutput<int?>('priority');
     project = registerOutput<String>('project');

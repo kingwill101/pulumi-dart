@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule based backup policy
-class BackupPolicy {
+class const BackupPolicy({
   /// Type of datasource for the backup management
-  final pulumi.Input<List<String>> datasourceTypes;
+  required final pulumi.Input<List<String>> datasourceTypes,
+
   /// Expected value is 'BackupPolicy'.
-  final pulumi.Input<String> objectType;
+  required final pulumi.Input<String> objectType,
+
   /// Policy rule dictionary that contains rules for each backuptype i.e Full/Incremental/Logs etc
-  final pulumi.Input<List<dynamic>> policyRules;
-
-  /// Creates a new [BackupPolicy].
-  /// [datasourceTypes] Type of datasource for the backup management
-  /// [objectType] Expected value is 'BackupPolicy'.
-  /// [policyRules] Policy rule dictionary that contains rules for each backuptype i.e Full/Incremental/Logs etc
-  const BackupPolicy({
-    required this.datasourceTypes,
-    required this.objectType,
-    required this.policyRules,
-  });
-
+  required final pulumi.Input<List<dynamic>> policyRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasourceTypes': datasourceTypes,
@@ -29,11 +21,17 @@ class BackupPolicy {
     };
   }
 
-  factory BackupPolicy.fromMap(Map<String, dynamic> map) {
-    return BackupPolicy(
-      datasourceTypes: pulumi.Input.fromValue((map['datasourceTypes'] as List).cast<String>()),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
-      policyRules: pulumi.Input.fromValue((map['policyRules'] as List).cast<dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasourceTypes: pulumi.decodeInput(
+        map['datasourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
+      policyRules: pulumi.decodeInput(
+        map['policyRules'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

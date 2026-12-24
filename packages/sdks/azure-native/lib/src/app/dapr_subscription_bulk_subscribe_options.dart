@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DaprSubscriptionBulkSubscribeOptions {
   /// Enable bulk subscription
   final pulumi.Input<bool?>? enabled;
+
   /// Maximum duration in milliseconds to wait before a bulk message is sent to the app.
   final pulumi.Input<int?>? maxAwaitDurationMs;
+
   /// Maximum number of messages to deliver in a bulk message.
   final pulumi.Input<int?>? maxMessagesCount;
 
@@ -15,7 +17,7 @@ class DaprSubscriptionBulkSubscribeOptions {
   /// [enabled] Enable bulk subscription
   /// [maxAwaitDurationMs] Maximum duration in milliseconds to wait before a bulk message is sent to the app.
   /// [maxMessagesCount] Maximum number of messages to deliver in a bulk message.
-  DaprSubscriptionBulkSubscribeOptions({
+  new({
     pulumi.Input<bool?>? enabled,
     this.maxAwaitDurationMs,
     this.maxMessagesCount,
@@ -29,11 +31,17 @@ class DaprSubscriptionBulkSubscribeOptions {
     };
   }
 
-  factory DaprSubscriptionBulkSubscribeOptions.fromMap(Map<String, dynamic> map) {
-    return DaprSubscriptionBulkSubscribeOptions(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxAwaitDurationMs: (() { final guardedValue = map['maxAwaitDurationMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxMessagesCount: (() { final guardedValue = map['maxMessagesCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      maxAwaitDurationMs: pulumi.decodeOptionalInput(
+        map['maxAwaitDurationMs'],
+        pulumi.decodeInt,
+      ),
+      maxMessagesCount: pulumi.decodeOptionalInput(
+        map['maxMessagesCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

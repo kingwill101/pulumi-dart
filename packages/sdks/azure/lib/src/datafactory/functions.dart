@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_factory_args.dart';
 import 'get_factory_result.dart';
 import 'get_trigger_schedule_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetFactoryResult> getFactoryOutput(
   GetFactoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datafactory/getFactory:getFactory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFactoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datafactory/getFactory:getFactory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFactoryResult.fromMap);
 }
 
 /// Use this data source to access information about a trigger schedule in Azure Data Factory.
@@ -307,11 +310,13 @@ pulumi.Output<GetTriggerScheduleResult> getTriggerScheduleOutput(
   GetTriggerScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datafactory/getTriggerSchedule:getTriggerSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datafactory/getTriggerSchedule:getTriggerSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerScheduleResult.fromMap);
 }
 
 /// Use this data source to access information about all existing trigger schedules in Azure Data Factory.
@@ -450,9 +455,11 @@ pulumi.Output<GetTriggerSchedulesResult> getTriggerSchedulesOutput(
   GetTriggerSchedulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datafactory/getTriggerSchedules:getTriggerSchedules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerSchedulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datafactory/getTriggerSchedules:getTriggerSchedules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerSchedulesResult.fromMap);
 }

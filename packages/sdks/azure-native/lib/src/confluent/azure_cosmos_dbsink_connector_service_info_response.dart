@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication info when auth_type is AzureCosmosDBSinkConnector
-class AzureCosmosDBSinkConnectorServiceInfoResponse {
+class const AzureCosmosDBSinkConnectorServiceInfoResponse({
   /// The connector service type.
   /// Expected value is 'AzureCosmosDBSinkConnector'.
-  final pulumi.Input<String> connectorServiceType;
+  required final pulumi.Input<String> connectorServiceType,
+
   /// Azure Cosmos Database Connection Endpoint
-  final pulumi.Input<String?>? cosmosConnectionEndpoint;
+  final pulumi.Input<String?>? cosmosConnectionEndpoint,
+
   /// Azure Cosmos Database Containers Topic Mapping
-  final pulumi.Input<String?>? cosmosContainersTopicMapping;
+  final pulumi.Input<String?>? cosmosContainersTopicMapping,
+
   /// Azure Cosmos Database Name
-  final pulumi.Input<String?>? cosmosDatabaseName;
+  final pulumi.Input<String?>? cosmosDatabaseName,
+
   /// Azure Cosmos Database Id Strategy
-  final pulumi.Input<String?>? cosmosIdStrategy;
+  final pulumi.Input<String?>? cosmosIdStrategy,
+
   /// Azure Cosmos Database Master Key
-  final pulumi.Input<String?>? cosmosMasterKey;
-
-  /// Creates a new [AzureCosmosDBSinkConnectorServiceInfoResponse].
-  /// [connectorServiceType] The connector service type.
-  /// [cosmosConnectionEndpoint] Azure Cosmos Database Connection Endpoint
-  /// [cosmosContainersTopicMapping] Azure Cosmos Database Containers Topic Mapping
-  /// [cosmosDatabaseName] Azure Cosmos Database Name
-  /// [cosmosIdStrategy] Azure Cosmos Database Id Strategy
-  /// [cosmosMasterKey] Azure Cosmos Database Master Key
-  const AzureCosmosDBSinkConnectorServiceInfoResponse({
-    required this.connectorServiceType,
-    this.cosmosConnectionEndpoint,
-    this.cosmosContainersTopicMapping,
-    this.cosmosDatabaseName,
-    this.cosmosIdStrategy,
-    this.cosmosMasterKey,
-  });
-
+  final pulumi.Input<String?>? cosmosMasterKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorServiceType': connectorServiceType,
@@ -45,14 +34,32 @@ class AzureCosmosDBSinkConnectorServiceInfoResponse {
     };
   }
 
-  factory AzureCosmosDBSinkConnectorServiceInfoResponse.fromMap(Map<String, dynamic> map) {
-    return AzureCosmosDBSinkConnectorServiceInfoResponse(
-      connectorServiceType: pulumi.Input.fromValue(map['connectorServiceType'] as String),
-      cosmosConnectionEndpoint: (() { final guardedValue = map['cosmosConnectionEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cosmosContainersTopicMapping: (() { final guardedValue = map['cosmosContainersTopicMapping']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cosmosDatabaseName: (() { final guardedValue = map['cosmosDatabaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cosmosIdStrategy: (() { final guardedValue = map['cosmosIdStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cosmosMasterKey: (() { final guardedValue = map['cosmosMasterKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorServiceType: pulumi.decodeInput(
+        map['connectorServiceType'],
+        pulumi.decodeString,
+      ),
+      cosmosConnectionEndpoint: pulumi.decodeOptionalInput(
+        map['cosmosConnectionEndpoint'],
+        pulumi.decodeString,
+      ),
+      cosmosContainersTopicMapping: pulumi.decodeOptionalInput(
+        map['cosmosContainersTopicMapping'],
+        pulumi.decodeString,
+      ),
+      cosmosDatabaseName: pulumi.decodeOptionalInput(
+        map['cosmosDatabaseName'],
+        pulumi.decodeString,
+      ),
+      cosmosIdStrategy: pulumi.decodeOptionalInput(
+        map['cosmosIdStrategy'],
+        pulumi.decodeString,
+      ),
+      cosmosMasterKey: pulumi.decodeOptionalInput(
+        map['cosmosMasterKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

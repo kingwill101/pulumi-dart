@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The pointer location for this widget (also sometimes called a "tail")
-enum TextStylePointerLocation implements pulumi.PulumiEnum<String> {
+enum TextStylePointerLocation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pointerLocationUnspecified("POINTER_LOCATION_UNSPECIFIED"),
   plTop("PL_TOP"),
   plRight("PL_RIGHT"),
@@ -16,16 +17,20 @@ enum TextStylePointerLocation implements pulumi.PulumiEnum<String> {
   plLeftBottom("PL_LEFT_BOTTOM"),
   plLeftTop("PL_LEFT_TOP");
 
-  const TextStylePointerLocation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TextStylePointerLocation fromValue(String value) {
-    for (final item in TextStylePointerLocation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TextStylePointerLocation value: $value');
-  }
+  static TextStylePointerLocation fromValue(String value) => switch (value) {
+    "POINTER_LOCATION_UNSPECIFIED" => .pointerLocationUnspecified,
+    "PL_TOP" => .plTop,
+    "PL_RIGHT" => .plRight,
+    "PL_BOTTOM" => .plBottom,
+    "PL_LEFT" => .plLeft,
+    "PL_TOP_LEFT" => .plTopLeft,
+    "PL_TOP_RIGHT" => .plTopRight,
+    "PL_RIGHT_TOP" => .plRightTop,
+    "PL_RIGHT_BOTTOM" => .plRightBottom,
+    "PL_BOTTOM_RIGHT" => .plBottomRight,
+    "PL_BOTTOM_LEFT" => .plBottomLeft,
+    "PL_LEFT_BOTTOM" => .plLeftBottom,
+    "PL_LEFT_TOP" => .plLeftTop,
+    _ => throw ArgumentError('Unknown TextStylePointerLocation value: $value'),
+  };
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping {
+class const ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping({
   /// Type of the attribute to be read from the source column. Valid values are `BIGINT`, `BOOLEAN`, `DOUBLE`, `VARCHAR`, `TIMESTAMP`.
-  final pulumi.Input<String> measureValueType;
+  required final pulumi.Input<String> measureValueType,
+
   /// Source column from where the attribute value is to be read.
-  final pulumi.Input<String> sourceColumn;
+  required final pulumi.Input<String> sourceColumn,
+
   /// Custom name to be used for attribute name in derived table. If not provided, `sourceColumn` is used.
-  final pulumi.Input<String?>? targetMultiMeasureAttributeName;
-
-  /// Creates a new [ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping].
-  /// [measureValueType] Type of the attribute to be read from the source column. Valid values are `BIGINT`, `BOOLEAN`, `DOUBLE`, `VARCHAR`, `TIMESTAMP`.
-  /// [sourceColumn] Source column from where the attribute value is to be read.
-  /// [targetMultiMeasureAttributeName] Custom name to be used for attribute name in derived table. If not provided, `sourceColumn` is used.
-  const ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping({
-    required this.measureValueType,
-    required this.sourceColumn,
-    this.targetMultiMeasureAttributeName,
-  });
-
+  final pulumi.Input<String?>? targetMultiMeasureAttributeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'measureValueType': measureValueType,
@@ -28,11 +20,20 @@ class ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappin
     };
   }
 
-  factory ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping.fromMap(Map<String, dynamic> map) {
-    return ScheduledQueryTargetConfigurationTimestreamConfigurationMixedMeasureMappingMultiMeasureAttributeMapping(
-      measureValueType: pulumi.Input.fromValue(map['measureValueType'] as String),
-      sourceColumn: pulumi.Input.fromValue(map['sourceColumn'] as String),
-      targetMultiMeasureAttributeName: (() { final guardedValue = map['targetMultiMeasureAttributeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      measureValueType: pulumi.decodeInput(
+        map['measureValueType'],
+        pulumi.decodeString,
+      ),
+      sourceColumn: pulumi.decodeInput(
+        map['sourceColumn'],
+        pulumi.decodeString,
+      ),
+      targetMultiMeasureAttributeName: pulumi.decodeOptionalInput(
+        map['targetMultiMeasureAttributeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

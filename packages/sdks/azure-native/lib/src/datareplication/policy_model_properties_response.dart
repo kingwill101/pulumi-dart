@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Policy model properties.
-class PolicyModelPropertiesResponse {
+class const PolicyModelPropertiesResponse({
   /// Policy model custom properties.
-  final pulumi.Input<dynamic> customProperties;
+  required final pulumi.Input<dynamic> customProperties,
+
   /// Gets or sets the provisioning state of the policy.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [PolicyModelPropertiesResponse].
-  /// [customProperties] Policy model custom properties.
-  /// [provisioningState] Gets or sets the provisioning state of the policy.
-  const PolicyModelPropertiesResponse({
-    required this.customProperties,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': customProperties,
@@ -24,10 +17,16 @@ class PolicyModelPropertiesResponse {
     };
   }
 
-  factory PolicyModelPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return PolicyModelPropertiesResponse(
-      customProperties: pulumi.Input.fromValue(map['customProperties']),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customProperties: pulumi.decodeInput(
+        map['customProperties'],
+        (value) => value,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

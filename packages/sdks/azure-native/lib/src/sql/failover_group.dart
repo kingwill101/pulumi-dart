@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'failover_group_args.dart';
 import 'failover_group_read_only_endpoint_response.dart';
 import 'failover_group_read_write_endpoint_response.dart';
@@ -501,24 +502,36 @@ import 'partner_info_response.dart';
 class FailoverGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of databases in the failover group.
   late final pulumi.Output<List<String>?> databases;
+
   /// Resource location.
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// List of partner server information for the failover group.
   late final pulumi.Output<List<PartnerInfoResponse>> partnerServers;
+
   /// Read-only endpoint of the failover group instance.
-  late final pulumi.Output<FailoverGroupReadOnlyEndpointResponse?> readOnlyEndpoint;
+  late final pulumi.Output<FailoverGroupReadOnlyEndpointResponse?>
+  readOnlyEndpoint;
+
   /// Read-write endpoint of the failover group instance.
-  late final pulumi.Output<FailoverGroupReadWriteEndpointResponse> readWriteEndpoint;
+  late final pulumi.Output<FailoverGroupReadWriteEndpointResponse>
+  readWriteEndpoint;
+
   /// Local replication role of the failover group instance.
   late final pulumi.Output<String> replicationRole;
+
   /// Replication state of the failover group instance.
   late final pulumi.Output<String> replicationState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -531,21 +544,51 @@ class FailoverGroup extends pulumi.CustomResource {
     FailoverGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:FailoverGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:FailoverGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    databases = registerOutput<List<String>?>('databases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databases = registerOutput<List<String>?>(
+      'databases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    partnerServers = registerOutput<List<PartnerInfoResponse>>('partnerServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerInfoResponse>(guardedValue, (value) => PartnerInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    readOnlyEndpoint = registerOutput<FailoverGroupReadOnlyEndpointResponse?>('readOnlyEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FailoverGroupReadOnlyEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readWriteEndpoint = registerOutput<FailoverGroupReadWriteEndpointResponse>('readWriteEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FailoverGroupReadWriteEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partnerServers = registerOutput<List<PartnerInfoResponse>>(
+      'partnerServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PartnerInfoResponse.fromMap),
+      ),
+    );
+    readOnlyEndpoint = registerOutput<FailoverGroupReadOnlyEndpointResponse?>(
+      'readOnlyEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FailoverGroupReadOnlyEndpointResponse.fromMap,
+      ),
+    );
+    readWriteEndpoint = registerOutput<FailoverGroupReadWriteEndpointResponse>(
+      'readWriteEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FailoverGroupReadWriteEndpointResponse.fromMap,
+      ),
+    );
     replicationRole = registerOutput<String>('replicationRole');
     replicationState = registerOutput<String>('replicationState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -559,15 +602,45 @@ class FailoverGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    databases = registerOutput<List<String>?>('databases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databases = registerOutput<List<String>?>(
+      'databases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    partnerServers = registerOutput<List<PartnerInfoResponse>>('partnerServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerInfoResponse>(guardedValue, (value) => PartnerInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    readOnlyEndpoint = registerOutput<FailoverGroupReadOnlyEndpointResponse?>('readOnlyEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FailoverGroupReadOnlyEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readWriteEndpoint = registerOutput<FailoverGroupReadWriteEndpointResponse>('readWriteEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FailoverGroupReadWriteEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    partnerServers = registerOutput<List<PartnerInfoResponse>>(
+      'partnerServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PartnerInfoResponse.fromMap),
+      ),
+    );
+    readOnlyEndpoint = registerOutput<FailoverGroupReadOnlyEndpointResponse?>(
+      'readOnlyEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FailoverGroupReadOnlyEndpointResponse.fromMap,
+      ),
+    );
+    readWriteEndpoint = registerOutput<FailoverGroupReadWriteEndpointResponse>(
+      'readWriteEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FailoverGroupReadWriteEndpointResponse.fromMap,
+      ),
+    );
     replicationRole = registerOutput<String>('replicationRole');
     replicationState = registerOutput<String>('replicationState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

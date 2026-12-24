@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'queue_authorization_rule_args.dart';
 import 'queue_authorization_rule_state.dart';
 
@@ -316,26 +317,36 @@ import 'queue_authorization_rule_state.dart';
 class QueueAuthorizationRule extends pulumi.CustomResource {
   /// Does this Authorization Rule have Listen permissions to the ServiceBus Queue? Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Does this Authorization Rule have Manage permissions to the ServiceBus Queue? When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
   late final pulumi.Output<bool?> manage;
+
   /// Specifies the name of the Authorization Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Primary Connection String for the Authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The alias Primary Connection String for the ServiceBus Namespace, if the namespace is Geo DR paired.
   late final pulumi.Output<String> primaryConnectionStringAlias;
+
   /// The Primary Key for the Authorization Rule.
   late final pulumi.Output<String> primaryKey;
+
   /// Specifies the ID of the ServiceBus Queue. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one of the 3 permissions below needs to be set.
   late final pulumi.Output<String> queueId;
+
   /// The Secondary Connection String for the Authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The alias Secondary Connection String for the ServiceBus Namespace
   late final pulumi.Output<String> secondaryConnectionStringAlias;
+
   /// The Secondary Key for the Authorization Rule.
   late final pulumi.Output<String> secondaryKey;
+
   /// Does this Authorization Rule have Send permissions to the ServiceBus Queue? Defaults to `false`.
   late final pulumi.Output<bool?> send;
 
@@ -348,21 +359,40 @@ class QueueAuthorizationRule extends pulumi.CustomResource {
     QueueAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/queueAuthorizationRule:QueueAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
-        ) {
+         'azure:eventhub/queueAuthorizationRule:QueueAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryConnectionStringAlias',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryConnectionStringAlias',
+           'secondaryKey',
+         ],
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     queueId = registerOutput<String>('queueId');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -386,20 +416,32 @@ class QueueAuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/queueAuthorizationRule:QueueAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:eventhub/queueAuthorizationRule:QueueAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     queueId = registerOutput<String>('queueId');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -411,18 +453,37 @@ class QueueAuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryConnectionStringAlias',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryConnectionStringAlias',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    name = registerOutput<String>('name');
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     queueId = registerOutput<String>('queueId');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }

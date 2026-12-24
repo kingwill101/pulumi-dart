@@ -1,28 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_control_parameter_spec_validation_allowed_values_value.dart';
 
-class CloudControlParameterSpecValidationAllowedValues {
+class const CloudControlParameterSpecValidationAllowedValues({
   /// List of allowed values for the parameter.
   /// Structure is documented below.
-  final pulumi.Input<List<CloudControlParameterSpecValidationAllowedValuesValue>> values;
-
-  /// Creates a new [CloudControlParameterSpecValidationAllowedValues].
-  /// [values] List of allowed values for the parameter.
-  const CloudControlParameterSpecValidationAllowedValues({
-    required this.values,
-  });
-
+  required final pulumi.Input<
+    List<CloudControlParameterSpecValidationAllowedValuesValue>
+  >
+  values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'values': pulumi.Input.mapInputValue<List<CloudControlParameterSpecValidationAllowedValuesValue>, List<Map<String, dynamic>>>(values, (value) => pulumi.Input.encodeList<CloudControlParameterSpecValidationAllowedValuesValue, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'values':
+          pulumi.Input.mapInputValue<
+            List<CloudControlParameterSpecValidationAllowedValuesValue>,
+            List<Map<String, dynamic>>
+          >(
+            values,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CloudControlParameterSpecValidationAllowedValuesValue,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory CloudControlParameterSpecValidationAllowedValues.fromMap(Map<String, dynamic> map) {
-    return CloudControlParameterSpecValidationAllowedValues(
-      values: pulumi.Input.fromValue(pulumi.Input.decodeList<CloudControlParameterSpecValidationAllowedValuesValue>(map['values']!, (value) => CloudControlParameterSpecValidationAllowedValuesValue.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          CloudControlParameterSpecValidationAllowedValuesValue.fromMap,
+        ),
+      ),
     );
   }
 }

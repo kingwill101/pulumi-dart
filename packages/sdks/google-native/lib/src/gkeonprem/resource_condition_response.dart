@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ResourceCondition provides a standard mechanism for higher-level status reporting from controller.
-class ResourceConditionResponse {
+class const ResourceConditionResponse({
   /// Last time the condition transit from one status to another.
-  final pulumi.Input<String> lastTransitionTime;
+  required final pulumi.Input<String> lastTransitionTime,
+
   /// Human-readable message indicating details about last transition.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Machine-readable message indicating details about last transition.
-  final pulumi.Input<String> reason;
+  required final pulumi.Input<String> reason,
+
   /// state of the condition.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Type of the condition. (e.g., ClusterRunning, NodePoolRunning or ServerSidePreflightReady)
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ResourceConditionResponse].
-  /// [lastTransitionTime] Last time the condition transit from one status to another.
-  /// [message] Human-readable message indicating details about last transition.
-  /// [reason] Machine-readable message indicating details about last transition.
-  /// [state] state of the condition.
-  /// [type] Type of the condition. (e.g., ClusterRunning, NodePoolRunning or ServerSidePreflightReady)
-  const ResourceConditionResponse({
-    required this.lastTransitionTime,
-    required this.message,
-    required this.reason,
-    required this.state,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastTransitionTime': lastTransitionTime,
@@ -39,13 +29,16 @@ class ResourceConditionResponse {
     };
   }
 
-  factory ResourceConditionResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceConditionResponse(
-      lastTransitionTime: pulumi.Input.fromValue(map['lastTransitionTime'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastTransitionTime: pulumi.decodeInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

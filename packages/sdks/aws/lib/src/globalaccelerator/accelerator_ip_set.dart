@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AcceleratorIpSet {
+class const AcceleratorIpSet({
   /// IP addresses to use for BYOIP accelerators. If not specified, the service assigns IP addresses. Valid values: 1 or 2 IPv4 addresses.
-  final pulumi.Input<List<String>?>? ipAddresses;
+  final pulumi.Input<List<String>?>? ipAddresses,
+
   /// Type of IP addresses included in this IP set.
-  final pulumi.Input<String?>? ipFamily;
-
-  /// Creates a new [AcceleratorIpSet].
-  /// [ipAddresses] IP addresses to use for BYOIP accelerators. If not specified, the service assigns IP addresses. Valid values: 1 or 2 IPv4 addresses.
-  /// [ipFamily] Type of IP addresses included in this IP set.
-  const AcceleratorIpSet({
-    this.ipAddresses,
-    this.ipFamily,
-  });
-
+  final pulumi.Input<String?>? ipFamily,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddresses': ?ipAddresses,
@@ -23,10 +16,16 @@ class AcceleratorIpSet {
     };
   }
 
-  factory AcceleratorIpSet.fromMap(Map<String, dynamic> map) {
-    return AcceleratorIpSet(
-      ipAddresses: (() { final guardedValue = map['ipAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipFamily: (() { final guardedValue = map['ipFamily']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddresses: pulumi.decodeOptionalInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipFamily: pulumi.decodeOptionalInput(
+        map['ipFamily'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

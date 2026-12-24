@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_workload_args.dart';
 import 'zero_trust_cws_workload_state.dart';
 
@@ -158,12 +159,16 @@ class ZeroTrustCwsWorkload extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Optional free-form description.
   late final pulumi.Output<String?> description;
+
   /// Filter expression selecting the requests this workload matches. Maximum 4096 UTF-8 bytes.
   late final pulumi.Output<String> filter;
+
   /// Human-readable handle; unique per account.
   late final pulumi.Output<String> name;
+
   /// Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<String> updatedAt;
@@ -177,17 +182,23 @@ class ZeroTrustCwsWorkload extends pulumi.CustomResource {
     ZeroTrustCwsWorkloadArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsWorkload:ZeroTrustCwsWorkload',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsWorkload:ZeroTrustCwsWorkload',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     filter = registerOutput<String>('filter');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -210,17 +221,23 @@ class ZeroTrustCwsWorkload extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsWorkload:ZeroTrustCwsWorkload',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsWorkload:ZeroTrustCwsWorkload',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     filter = registerOutput<String>('filter');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -237,8 +254,14 @@ class ZeroTrustCwsWorkload extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     filter = registerOutput<String>('filter');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

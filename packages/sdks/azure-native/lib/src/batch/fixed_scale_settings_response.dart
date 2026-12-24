@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class FixedScaleSettingsResponse {
   /// The default value is 15 minutes. Timeout values use ISO 8601 format. For example, use PT10M for 10 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service rejects the request with an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request).
   final pulumi.Input<String?>? resizeTimeout;
+
   /// At least one of targetDedicatedNodes, targetLowPriorityNodes must be set.
   final pulumi.Input<int?>? targetDedicatedNodes;
+
   /// At least one of targetDedicatedNodes, targetLowPriorityNodes must be set.
   final pulumi.Input<int?>? targetLowPriorityNodes;
 
@@ -15,7 +17,7 @@ class FixedScaleSettingsResponse {
   /// [resizeTimeout] The default value is 15 minutes. Timeout values use ISO 8601 format. For example, use PT10M for 10 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service rejects the request with an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request).
   /// [targetDedicatedNodes] At least one of targetDedicatedNodes, targetLowPriorityNodes must be set.
   /// [targetLowPriorityNodes] At least one of targetDedicatedNodes, targetLowPriorityNodes must be set.
-  FixedScaleSettingsResponse({
+  new({
     pulumi.Input<String?>? resizeTimeout,
     this.targetDedicatedNodes,
     this.targetLowPriorityNodes,
@@ -29,11 +31,20 @@ class FixedScaleSettingsResponse {
     };
   }
 
-  factory FixedScaleSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return FixedScaleSettingsResponse(
-      resizeTimeout: (() { final guardedValue = map['resizeTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetDedicatedNodes: (() { final guardedValue = map['targetDedicatedNodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetLowPriorityNodes: (() { final guardedValue = map['targetLowPriorityNodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resizeTimeout: pulumi.decodeOptionalInput(
+        map['resizeTimeout'],
+        pulumi.decodeString,
+      ),
+      targetDedicatedNodes: pulumi.decodeOptionalInput(
+        map['targetDedicatedNodes'],
+        pulumi.decodeInt,
+      ),
+      targetLowPriorityNodes: pulumi.decodeOptionalInput(
+        map['targetLowPriorityNodes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

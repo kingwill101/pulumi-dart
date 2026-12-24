@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink {
+class const DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink({
   /// (Optional)
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// (Required)
-  final pulumi.Input<String> link;
-
-  /// Creates a new [DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink].
-  /// [description] (Optional)
-  /// [link] (Required)
-  const DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink({
-    this.description,
-    required this.link,
-  });
-
+  required final pulumi.Input<String> link,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'link': link,
-    };
+    return <String, dynamic>{'description': ?description, 'link': link};
   }
 
-  factory DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsExternalLink(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      link: pulumi.Input.fromValue(map['link'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      link: pulumi.decodeInput(map['link'], pulumi.decodeString),
     );
   }
 }

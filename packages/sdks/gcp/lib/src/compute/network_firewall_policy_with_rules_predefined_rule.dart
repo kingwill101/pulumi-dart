@@ -1,49 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_firewall_policy_with_rules_predefined_rule_match.dart';
 import 'network_firewall_policy_with_rules_predefined_rule_target_secure_tag.dart';
 
-class NetworkFirewallPolicyWithRulesPredefinedRule {
+class const NetworkFirewallPolicyWithRulesPredefinedRule({
   /// (Output)
   /// The Action to perform when the client connection triggers the rule. Can currently be either
   /// "allow", "deny", "applySecurityProfileGroup" or "gotoNext".
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// An optional description of this resource.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// (Output)
   /// The direction in which this rule applies. If unspecified an INGRESS rule is created.
-  final pulumi.Input<String?>? direction;
+  final pulumi.Input<String?>? direction,
+
   /// (Output)
   /// Denotes whether the firewall policy rule is disabled. When set to true,
   /// the firewall policy rule is not enforced and traffic behaves as if it did
   /// not exist. If this is unspecified, the firewall policy rule will be
   /// enabled.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// (Output)
   /// Denotes whether to enable logging for a particular rule.
   /// If logging is enabled, logs will be exported to the
   /// configured export destination in Stackdriver.
-  final pulumi.Input<bool?>? enableLogging;
+  final pulumi.Input<bool?>? enableLogging,
+
   /// (Output)
   /// A match condition that incoming traffic is evaluated against. If it evaluates to true, the corresponding 'action' is enforced.
   /// Structure is documented below.
-  final pulumi.Input<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatch>?>? matches;
+  final pulumi.Input<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatch>?>?
+  matches,
+
   /// (Output)
   /// An integer indicating the priority of a rule in the list. The priority must be a value
   /// between 0 and 2147483647. Rules are evaluated from highest to lowest priority where 0 is the
   /// highest priority and 2147483647 is the lowest priority.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// (Output)
   /// An optional name for the rule. This field is not a unique identifier
   /// and can be updated.
-  final pulumi.Input<String?>? ruleName;
+  final pulumi.Input<String?>? ruleName,
+
   /// (Output)
   /// A fully-qualified URL of a SecurityProfile resource instance.
   /// Example:
   /// https://networksecurity.googleapis.com/v1/projects/{project}/locations/{location}/securityProfileGroups/my-security-profile-group
   /// Must be specified if action is 'apply_security_profile_group'.
-  final pulumi.Input<String?>? securityProfileGroup;
+  final pulumi.Input<String?>? securityProfileGroup,
+
   /// (Output)
   /// A list of secure tags that controls which instances the firewall rule
   /// applies to. If &lt;code&gt;targetSecureTag&lt;/code&gt; are specified, then the
@@ -57,44 +68,21 @@ class NetworkFirewallPolicyWithRulesPredefinedRule {
   /// to all instances on the specified network.
   /// Maximum number of target label tags allowed is 256.
   /// Structure is documented below.
-  final pulumi.Input<List<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag>?>? targetSecureTags;
+  final pulumi.Input<
+    List<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag>?
+  >?
+  targetSecureTags,
+
   /// (Output)
   /// A list of service accounts indicating the sets of
   /// instances that are applied with this rule.
-  final pulumi.Input<List<String>?>? targetServiceAccounts;
+  final pulumi.Input<List<String>?>? targetServiceAccounts,
+
   /// (Output)
   /// Boolean flag indicating if the traffic should be TLS decrypted.
   /// It can be set only if action = 'apply_security_profile_group' and cannot be set for other actions.
-  final pulumi.Input<bool?>? tlsInspect;
-
-  /// Creates a new [NetworkFirewallPolicyWithRulesPredefinedRule].
-  /// [action] (Output)
-  /// [description] An optional description of this resource.
-  /// [direction] (Output)
-  /// [disabled] (Output)
-  /// [enableLogging] (Output)
-  /// [matches] (Output)
-  /// [priority] (Output)
-  /// [ruleName] (Output)
-  /// [securityProfileGroup] (Output)
-  /// [targetSecureTags] (Output)
-  /// [targetServiceAccounts] (Output)
-  /// [tlsInspect] (Output)
-  const NetworkFirewallPolicyWithRulesPredefinedRule({
-    this.action,
-    this.description,
-    this.direction,
-    this.disabled,
-    this.enableLogging,
-    this.matches,
-    this.priority,
-    this.ruleName,
-    this.securityProfileGroup,
-    this.targetSecureTags,
-    this.targetServiceAccounts,
-    this.tlsInspect,
-  });
-
+  final pulumi.Input<bool?>? tlsInspect,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -102,30 +90,85 @@ class NetworkFirewallPolicyWithRulesPredefinedRule {
       'direction': ?direction,
       'disabled': ?disabled,
       'enableLogging': ?enableLogging,
-      'matches': ?pulumi.Input.mapOptionalInputValue<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatch>, List<Map<String, dynamic>>>(matches, (value) => pulumi.Input.encodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatch, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'matches':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NetworkFirewallPolicyWithRulesPredefinedRuleMatch>,
+            List<Map<String, dynamic>>
+          >(
+            matches,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkFirewallPolicyWithRulesPredefinedRuleMatch,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'priority': ?priority,
       'ruleName': ?ruleName,
       'securityProfileGroup': ?securityProfileGroup,
-      'targetSecureTags': ?pulumi.Input.mapOptionalInputValue<List<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag>, List<Map<String, dynamic>>>(targetSecureTags, (value) => pulumi.Input.encodeList<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'targetSecureTags':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag>,
+            List<Map<String, dynamic>>
+          >(
+            targetSecureTags,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'targetServiceAccounts': ?targetServiceAccounts,
       'tlsInspect': ?tlsInspect,
     };
   }
 
-  factory NetworkFirewallPolicyWithRulesPredefinedRule.fromMap(Map<String, dynamic> map) {
-    return NetworkFirewallPolicyWithRulesPredefinedRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableLogging: (() { final guardedValue = map['enableLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      matches: (() { final guardedValue = map['matches']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatch>(guardedValue, (value) => NetworkFirewallPolicyWithRulesPredefinedRuleMatch.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityProfileGroup: (() { final guardedValue = map['securityProfileGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetSecureTags: (() { final guardedValue = map['targetSecureTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag>(guardedValue, (value) => NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      targetServiceAccounts: (() { final guardedValue = map['targetServiceAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tlsInspect: (() { final guardedValue = map['tlsInspect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      enableLogging: pulumi.decodeOptionalInput(
+        map['enableLogging'],
+        pulumi.decodeBool,
+      ),
+      matches: pulumi.decodeOptionalInput(
+        map['matches'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkFirewallPolicyWithRulesPredefinedRuleMatch.fromMap,
+        ),
+      ),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
+      securityProfileGroup: pulumi.decodeOptionalInput(
+        map['securityProfileGroup'],
+        pulumi.decodeString,
+      ),
+      targetSecureTags: pulumi.decodeOptionalInput(
+        map['targetSecureTags'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkFirewallPolicyWithRulesPredefinedRuleTargetSecureTag.fromMap,
+        ),
+      ),
+      targetServiceAccounts: pulumi.decodeOptionalInput(
+        map['targetServiceAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tlsInspect: pulumi.decodeOptionalInput(
+        map['tlsInspect'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

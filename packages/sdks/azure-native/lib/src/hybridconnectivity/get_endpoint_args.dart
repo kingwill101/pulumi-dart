@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_get_endpoint_args_doc}
-class GetEndpointArgs {
+class const GetEndpointArgs({
   /// The endpoint name.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetEndpointArgs].
-  /// [endpointName] The endpoint name.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetEndpointArgs({
-    required this.endpointName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': endpointName,
@@ -27,10 +20,13 @@ class GetEndpointArgs {
     };
   }
 
-  factory GetEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointArgs(
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

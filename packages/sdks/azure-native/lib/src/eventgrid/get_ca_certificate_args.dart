@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCaCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_ca_certificate_args_doc}
-class GetCaCertificateArgs {
+class const GetCaCertificateArgs({
   /// Name of the CA certificate.
-  final pulumi.Input<String> caCertificateName;
+  required final pulumi.Input<String> caCertificateName,
+
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCaCertificateArgs].
-  /// [caCertificateName] Name of the CA certificate.
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetCaCertificateArgs({
-    required this.caCertificateName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caCertificateName': caCertificateName,
@@ -32,11 +24,20 @@ class GetCaCertificateArgs {
     };
   }
 
-  factory GetCaCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetCaCertificateArgs(
-      caCertificateName: pulumi.Input.fromValue(map['caCertificateName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caCertificateName: pulumi.decodeInput(
+        map['caCertificateName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

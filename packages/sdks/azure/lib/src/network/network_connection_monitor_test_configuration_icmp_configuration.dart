@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkConnectionMonitorTestConfigurationIcmpConfiguration {
+class const NetworkConnectionMonitorTestConfigurationIcmpConfiguration({
   /// Should path evaluation with trace route be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? traceRouteEnabled;
-
-  /// Creates a new [NetworkConnectionMonitorTestConfigurationIcmpConfiguration].
-  /// [traceRouteEnabled] Should path evaluation with trace route be enabled? Defaults to `true`.
-  const NetworkConnectionMonitorTestConfigurationIcmpConfiguration({
-    this.traceRouteEnabled,
-  });
-
+  final pulumi.Input<bool?>? traceRouteEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'traceRouteEnabled': ?traceRouteEnabled,
-    };
+    return <String, dynamic>{'traceRouteEnabled': ?traceRouteEnabled};
   }
 
-  factory NetworkConnectionMonitorTestConfigurationIcmpConfiguration.fromMap(Map<String, dynamic> map) {
-    return NetworkConnectionMonitorTestConfigurationIcmpConfiguration(
-      traceRouteEnabled: (() { final guardedValue = map['traceRouteEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      traceRouteEnabled: pulumi.decodeOptionalInput(
+        map['traceRouteEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

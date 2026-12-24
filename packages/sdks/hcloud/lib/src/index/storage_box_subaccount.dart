@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_box_subaccount_access_settings.dart';
 import 'storage_box_subaccount_args.dart';
 import 'storage_box_subaccount_state.dart';
@@ -247,20 +248,28 @@ import 'storage_box_subaccount_state.dart';
 class StorageBoxSubaccount extends pulumi.CustomResource {
   /// Access settings for the Subaccount.
   late final pulumi.Output<StorageBoxSubaccountAccessSettings> accessSettings;
+
   /// A description of the Storage Box Subaccount.
   late final pulumi.Output<String> description;
+
   /// Home directory of the Storage Box Subaccount. The directory will be created if it doesn't exist yet. Must not include a leading slash (`/`).
   late final pulumi.Output<String> homeDirectory;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Storage Box Subaccount.
   late final pulumi.Output<String> name;
+
   /// Password of the Storage Box. For more details, see the [Storage Boxes password policy](https://docs.hetzner.cloud/reference/hetzner#storage-boxes-password-policy).
   late final pulumi.Output<String> password;
+
   /// FQDN of the Storage Box Subaccount.
   late final pulumi.Output<String> server;
+
   /// ID of the Storage Box.
   late final pulumi.Output<int> storageBoxId;
+
   /// Username of the Storage Box Subaccount.
   late final pulumi.Output<String> username;
 
@@ -273,16 +282,28 @@ class StorageBoxSubaccount extends pulumi.CustomResource {
     StorageBoxSubaccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/storageBoxSubaccount:StorageBoxSubaccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
-    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageBoxSubaccountAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/storageBoxSubaccount:StorageBoxSubaccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
+    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>(
+      'accessSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StorageBoxSubaccountAccessSettings.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     homeDirectory = registerOutput<String>('homeDirectory');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     server = registerOutput<String>('server');
@@ -309,15 +330,27 @@ class StorageBoxSubaccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/storageBoxSubaccount:StorageBoxSubaccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageBoxSubaccountAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/storageBoxSubaccount:StorageBoxSubaccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>(
+      'accessSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StorageBoxSubaccountAccessSettings.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     homeDirectory = registerOutput<String>('homeDirectory');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     server = registerOutput<String>('server');
@@ -332,14 +365,26 @@ class StorageBoxSubaccount extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
-    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageBoxSubaccountAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessSettings = registerOutput<StorageBoxSubaccountAccessSettings>(
+      'accessSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StorageBoxSubaccountAccessSettings.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     homeDirectory = registerOutput<String>('homeDirectory');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     server = registerOutput<String>('server');
     storageBoxId = registerOutput<int>('storageBoxId');

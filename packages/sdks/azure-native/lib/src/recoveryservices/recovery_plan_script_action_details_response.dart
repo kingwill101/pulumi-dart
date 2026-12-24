@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Recovery plan script action details.
-class RecoveryPlanScriptActionDetailsResponse {
+class const RecoveryPlanScriptActionDetailsResponse({
   /// The fabric location.
-  final pulumi.Input<String> fabricLocation;
+  required final pulumi.Input<String> fabricLocation,
+
   /// Gets the type of action details (see RecoveryPlanActionDetailsTypes enum for possible values).
   /// Expected value is 'ScriptActionDetails'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The script path.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The script timeout.
-  final pulumi.Input<String?>? timeout;
-
-  /// Creates a new [RecoveryPlanScriptActionDetailsResponse].
-  /// [fabricLocation] The fabric location.
-  /// [instanceType] Gets the type of action details (see RecoveryPlanActionDetailsTypes enum for possible values).
-  /// [path] The script path.
-  /// [timeout] The script timeout.
-  const RecoveryPlanScriptActionDetailsResponse({
-    required this.fabricLocation,
-    required this.instanceType,
-    required this.path,
-    this.timeout,
-  });
-
+  final pulumi.Input<String?>? timeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricLocation': fabricLocation,
@@ -35,12 +26,18 @@ class RecoveryPlanScriptActionDetailsResponse {
     };
   }
 
-  factory RecoveryPlanScriptActionDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return RecoveryPlanScriptActionDetailsResponse(
-      fabricLocation: pulumi.Input.fromValue(map['fabricLocation'] as String),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricLocation: pulumi.decodeInput(
+        map['fabricLocation'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeString),
     );
   }
 }

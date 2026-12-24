@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The fields mapping for Relationships.
-class RelationshipLinkFieldMappingResponse {
+class const RelationshipLinkFieldMappingResponse({
   /// The field name on the Interaction Type.
-  final pulumi.Input<String> interactionFieldName;
+  required final pulumi.Input<String> interactionFieldName,
+
   /// Link type.
-  final pulumi.Input<String?>? linkType;
+  final pulumi.Input<String?>? linkType,
+
   /// The field name on the Relationship metadata.
-  final pulumi.Input<String> relationshipFieldName;
-
-  /// Creates a new [RelationshipLinkFieldMappingResponse].
-  /// [interactionFieldName] The field name on the Interaction Type.
-  /// [linkType] Link type.
-  /// [relationshipFieldName] The field name on the Relationship metadata.
-  const RelationshipLinkFieldMappingResponse({
-    required this.interactionFieldName,
-    this.linkType,
-    required this.relationshipFieldName,
-  });
-
+  required final pulumi.Input<String> relationshipFieldName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interactionFieldName': interactionFieldName,
@@ -29,11 +21,20 @@ class RelationshipLinkFieldMappingResponse {
     };
   }
 
-  factory RelationshipLinkFieldMappingResponse.fromMap(Map<String, dynamic> map) {
-    return RelationshipLinkFieldMappingResponse(
-      interactionFieldName: pulumi.Input.fromValue(map['interactionFieldName'] as String),
-      linkType: (() { final guardedValue = map['linkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relationshipFieldName: pulumi.Input.fromValue(map['relationshipFieldName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interactionFieldName: pulumi.decodeInput(
+        map['interactionFieldName'],
+        pulumi.decodeString,
+      ),
+      linkType: pulumi.decodeOptionalInput(
+        map['linkType'],
+        pulumi.decodeString,
+      ),
+      relationshipFieldName: pulumi.decodeInput(
+        map['relationshipFieldName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

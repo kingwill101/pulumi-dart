@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PubsubConfig describes the configuration of a trigger that creates a build whenever a Pub/Sub message is published.
-class PubsubConfigResponse {
+class const PubsubConfigResponse({
   /// Service account that will make the push request.
-  final pulumi.Input<String> serviceAccountEmail;
+  required final pulumi.Input<String> serviceAccountEmail,
+
   /// Potential issues with the underlying Pub/Sub subscription configuration. Only populated on get requests.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Name of the subscription. Format is `projects/{project}/subscriptions/{subscription}`.
-  final pulumi.Input<String> subscription;
+  required final pulumi.Input<String> subscription,
+
   /// The name of the topic from which this subscription is receiving messages. Format is `projects/{project}/topics/{topic}`.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [PubsubConfigResponse].
-  /// [serviceAccountEmail] Service account that will make the push request.
-  /// [state] Potential issues with the underlying Pub/Sub subscription configuration. Only populated on get requests.
-  /// [subscription] Name of the subscription. Format is `projects/{project}/subscriptions/{subscription}`.
-  /// [topic] The name of the topic from which this subscription is receiving messages. Format is `projects/{project}/topics/{topic}`.
-  const PubsubConfigResponse({
-    required this.serviceAccountEmail,
-    required this.state,
-    required this.subscription,
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceAccountEmail': serviceAccountEmail,
@@ -34,12 +25,18 @@ class PubsubConfigResponse {
     };
   }
 
-  factory PubsubConfigResponse.fromMap(Map<String, dynamic> map) {
-    return PubsubConfigResponse(
-      serviceAccountEmail: pulumi.Input.fromValue(map['serviceAccountEmail'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      subscription: pulumi.Input.fromValue(map['subscription'] as String),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccountEmail: pulumi.decodeInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      subscription: pulumi.decodeInput(
+        map['subscription'],
+        pulumi.decodeString,
+      ),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sac_attachment_args.dart';
 import 'sac_attachment_state.dart';
 import 'sac_attachment_symantec_options.dart';
@@ -183,8 +184,10 @@ import 'sac_attachment_symantec_options.dart';
 class SacAttachment extends pulumi.CustomResource {
   /// Case-insensitive ISO-3166 alpha-2 country code used for localization. Only valid for Symantec attachments.
   late final pulumi.Output<String?> country;
+
   /// Timestamp when the realm was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -192,34 +195,46 @@ class SacAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional labels in key:value format. For more information about labels, see [Requirements for labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels#requirements).
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the SACAttachment resource. eg us-central1
   late final pulumi.Output<String> location;
+
   /// Identifier. Resource name
   late final pulumi.Output<String> name;
+
   /// NCC Gateway associated with the attachment. This can be input as an ID or a full resource name.
   late final pulumi.Output<String> nccGateway;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// SAC Realm which owns the attachment. This can be input as an ID or a full resource name.
   late final pulumi.Output<String> sacRealm;
+
   /// State of the attachment.
   late final pulumi.Output<String> state;
+
   /// Configuration required for Symantec attachments.
   /// Structure is documented below.
   late final pulumi.Output<SacAttachmentSymantecOptions?> symantecOptions;
+
   /// Case-sensitive tzinfo identifier used for localization. Only valid for Symantec attachments.
   late final pulumi.Output<String?> timeZone;
+
   /// Timestamp when the realm was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -232,25 +247,51 @@ class SacAttachment extends pulumi.CustomResource {
     SacAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/sacAttachment:SacAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networksecurity/sacAttachment:SacAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     country = registerOutput<String?>('country');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     nccGateway = registerOutput<String>('nccGateway');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sacRealm = registerOutput<String>('sacRealm');
     state = registerOutput<String>('state');
-    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>('symantecOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SacAttachmentSymantecOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>(
+      'symantecOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SacAttachmentSymantecOptions.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -274,24 +315,50 @@ class SacAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/sacAttachment:SacAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networksecurity/sacAttachment:SacAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     country = registerOutput<String?>('country');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     nccGateway = registerOutput<String>('nccGateway');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sacRealm = registerOutput<String>('sacRealm');
     this.state = registerOutput<String>('state');
-    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>('symantecOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SacAttachmentSymantecOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>(
+      'symantecOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SacAttachmentSymantecOptions.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -303,22 +370,48 @@ class SacAttachment extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     country = registerOutput<String?>('country');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nccGateway = registerOutput<String>('nccGateway');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sacRealm = registerOutput<String>('sacRealm');
     state = registerOutput<String>('state');
-    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>('symantecOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SacAttachmentSymantecOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    symantecOptions = registerOutput<SacAttachmentSymantecOptions?>(
+      'symantecOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SacAttachmentSymantecOptions.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
     updateTime = registerOutput<String>('updateTime');
   }

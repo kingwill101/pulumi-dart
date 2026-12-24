@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Smart compose specific configuration for evaluation job.
-class GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse {
+class const GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse({
   /// The allowlist document resource name. Format: `projects//knowledgeBases//documents/`. Only used for smart compose model.
-  final pulumi.Input<String> allowlistDocument;
+  required final pulumi.Input<String> allowlistDocument,
+
   /// The model to be evaluated can return multiple results with confidence score on each query. These results will be sorted by the descending order of the scores and we only keep the first max_result_count results as the final results to evaluate.
-  final pulumi.Input<int> maxResultCount;
-
-  /// Creates a new [GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse].
-  /// [allowlistDocument] The allowlist document resource name. Format: `projects//knowledgeBases//documents/`. Only used for smart compose model.
-  /// [maxResultCount] The model to be evaluated can return multiple results with confidence score on each query. These results will be sorted by the descending order of the scores and we only keep the first max_result_count results as the final results to evaluate.
-  const GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse({
-    required this.allowlistDocument,
-    required this.maxResultCount,
-  });
-
+  required final pulumi.Input<int> maxResultCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowlistDocument': allowlistDocument,
@@ -24,10 +17,16 @@ class GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse {
     };
   }
 
-  factory GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfigResponse(
-      allowlistDocument: pulumi.Input.fromValue(map['allowlistDocument'] as String),
-      maxResultCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxResultCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowlistDocument: pulumi.decodeInput(
+        map['allowlistDocument'],
+        pulumi.decodeString,
+      ),
+      maxResultCount: pulumi.decodeInput(
+        map['maxResultCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

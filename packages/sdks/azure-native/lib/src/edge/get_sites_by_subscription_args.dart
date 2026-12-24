@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSitesBySubscription.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_sites_by_subscription_args_doc}
-class GetSitesBySubscriptionArgs {
+class const GetSitesBySubscriptionArgs({
   /// The name of the Site
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetSitesBySubscriptionArgs].
-  /// [siteName] The name of the Site
-  const GetSitesBySubscriptionArgs({
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'siteName': siteName,
-    };
+    return <String, dynamic>{'siteName': siteName};
   }
 
-  factory GetSitesBySubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSitesBySubscriptionArgs(
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

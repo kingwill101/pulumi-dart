@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedNetworkSettingsRule.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_managed_network_settings_rule_args_doc}
-class GetManagedNetworkSettingsRuleArgs {
+class const GetManagedNetworkSettingsRuleArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the workspace managed network outbound rule
-  final pulumi.Input<String> ruleName;
+  required final pulumi.Input<String> ruleName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetManagedNetworkSettingsRuleArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleName] Name of the workspace managed network outbound rule
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const GetManagedNetworkSettingsRuleArgs({
-    required this.resourceGroupName,
-    required this.ruleName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetManagedNetworkSettingsRuleArgs {
     };
   }
 
-  factory GetManagedNetworkSettingsRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedNetworkSettingsRuleArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

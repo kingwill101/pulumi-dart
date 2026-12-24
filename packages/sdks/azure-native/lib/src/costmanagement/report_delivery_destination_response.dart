@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The destination information for the delivery of the report.
-class ReportDeliveryDestinationResponse {
+class const ReportDeliveryDestinationResponse({
   /// The name of the container where reports will be uploaded.
-  final pulumi.Input<String> container;
+  required final pulumi.Input<String> container,
+
   /// The resource id of the storage account where reports will be delivered.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// The name of the directory where reports will be uploaded.
-  final pulumi.Input<String?>? rootFolderPath;
-
-  /// Creates a new [ReportDeliveryDestinationResponse].
-  /// [container] The name of the container where reports will be uploaded.
-  /// [resourceId] The resource id of the storage account where reports will be delivered.
-  /// [rootFolderPath] The name of the directory where reports will be uploaded.
-  const ReportDeliveryDestinationResponse({
-    required this.container,
-    required this.resourceId,
-    this.rootFolderPath,
-  });
-
+  final pulumi.Input<String?>? rootFolderPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'container': container,
@@ -29,11 +21,14 @@ class ReportDeliveryDestinationResponse {
     };
   }
 
-  factory ReportDeliveryDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return ReportDeliveryDestinationResponse(
-      container: pulumi.Input.fromValue(map['container'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      rootFolderPath: (() { final guardedValue = map['rootFolderPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      container: pulumi.decodeInput(map['container'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      rootFolderPath: pulumi.decodeOptionalInput(
+        map['rootFolderPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

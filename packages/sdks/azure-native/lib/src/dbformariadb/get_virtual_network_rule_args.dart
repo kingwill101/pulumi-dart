@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkRule.
 /// {@endtemplate}
 /// {@macro pulumi_dbformariadb_get_virtual_network_rule_args_doc}
-class GetVirtualNetworkRuleArgs {
+class const GetVirtualNetworkRuleArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name of the virtual network rule.
-  final pulumi.Input<String> virtualNetworkRuleName;
-
-  /// Creates a new [GetVirtualNetworkRuleArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [virtualNetworkRuleName] The name of the virtual network rule.
-  const GetVirtualNetworkRuleArgs({
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.virtualNetworkRuleName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkRuleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetVirtualNetworkRuleArgs {
     };
   }
 
-  factory GetVirtualNetworkRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkRuleArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      virtualNetworkRuleName: pulumi.Input.fromValue(map['virtualNetworkRuleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      virtualNetworkRuleName: pulumi.decodeInput(
+        map['virtualNetworkRuleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

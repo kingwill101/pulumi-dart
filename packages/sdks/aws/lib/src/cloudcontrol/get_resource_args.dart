@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResource.
 /// {@endtemplate}
 /// {@macro pulumi_cloudcontrol_get_resource_get_resource_args_doc}
-class GetResourceArgs {
+class const GetResourceArgs({
   /// Identifier of the CloudFormation resource type. For example, `vpc-12345678`.
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the IAM Role to assume for operations.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// CloudFormation resource type name. For example, `AWS::EC2::VPC`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> typeName;
+  required final pulumi.Input<String> typeName,
+
   /// Identifier of the CloudFormation resource type version.
-  final pulumi.Input<String?>? typeVersionId;
-
-  /// Creates a new [GetResourceArgs].
-  /// [identifier] Identifier of the CloudFormation resource type. For example, `vpc-12345678`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of the IAM Role to assume for operations.
-  /// [typeName] CloudFormation resource type name. For example, `AWS::EC2::VPC`.
-  /// [typeVersionId] Identifier of the CloudFormation resource type version.
-  const GetResourceArgs({
-    required this.identifier,
-    this.region,
-    this.roleArn,
-    required this.typeName,
-    this.typeVersionId,
-  });
-
+  final pulumi.Input<String?>? typeVersionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identifier': identifier,
@@ -44,13 +34,16 @@ class GetResourceArgs {
     };
   }
 
-  factory GetResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceArgs(
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
-      typeVersionId: (() { final guardedValue = map['typeVersionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
+      typeVersionId: pulumi.decodeOptionalInput(
+        map['typeVersionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

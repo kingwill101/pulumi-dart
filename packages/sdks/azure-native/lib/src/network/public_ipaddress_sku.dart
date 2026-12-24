@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of a public IP address.
-class PublicIPAddressSku {
+class const PublicIPAddressSku({
   /// Name of a public IP address SKU.
-  final pulumi.Input<dynamic>? name;
+  final pulumi.Input<dynamic>? name,
+
   /// Tier of a public IP address SKU.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [PublicIPAddressSku].
-  /// [name] Name of a public IP address SKU.
-  /// [tier] Tier of a public IP address SKU.
-  const PublicIPAddressSku({
-    this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': ?name, 'tier': ?tier};
   }
 
-  factory PublicIPAddressSku.fromMap(Map<String, dynamic> map) {
-    return PublicIPAddressSku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

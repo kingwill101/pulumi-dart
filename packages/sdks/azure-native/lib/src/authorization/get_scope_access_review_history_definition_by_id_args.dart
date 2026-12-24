@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScopeAccessReviewHistoryDefinitionById.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_scope_access_review_history_definition_by_id_args_doc}
-class GetScopeAccessReviewHistoryDefinitionByIdArgs {
+class const GetScopeAccessReviewHistoryDefinitionByIdArgs({
   /// The id of the access review history definition.
-  final pulumi.Input<String> historyDefinitionId;
+  required final pulumi.Input<String> historyDefinitionId,
+
   /// The scope of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetScopeAccessReviewHistoryDefinitionByIdArgs].
-  /// [historyDefinitionId] The id of the access review history definition.
-  /// [scope] The scope of the resource.
-  const GetScopeAccessReviewHistoryDefinitionByIdArgs({
-    required this.historyDefinitionId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'historyDefinitionId': historyDefinitionId,
@@ -27,10 +20,13 @@ class GetScopeAccessReviewHistoryDefinitionByIdArgs {
     };
   }
 
-  factory GetScopeAccessReviewHistoryDefinitionByIdArgs.fromMap(Map<String, dynamic> map) {
-    return GetScopeAccessReviewHistoryDefinitionByIdArgs(
-      historyDefinitionId: pulumi.Input.fromValue(map['historyDefinitionId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      historyDefinitionId: pulumi.decodeInput(
+        map['historyDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

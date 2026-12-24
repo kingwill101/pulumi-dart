@@ -1,40 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reportable_exception_response.dart';
 
-class MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse {
+class const MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse({
   /// Migration error
-  final pulumi.Input<ReportableExceptionResponse> error;
+  required final pulumi.Input<ReportableExceptionResponse> error,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Result type
   /// Expected value is 'ErrorOutput'.
-  final pulumi.Input<String> resultType;
-
-  /// Creates a new [MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse].
-  /// [error] Migration error
-  /// [id] Result identifier
-  /// [resultType] Result type
-  const MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse({
-    required this.error,
-    required this.id,
-    required this.resultType,
-  });
-
+  required final pulumi.Input<String> resultType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'error': pulumi.Input.mapInputValue<ReportableExceptionResponse, Map<String, dynamic>>(error, (value) => value.toMap()),
+      'error':
+          pulumi.Input.mapInputValue<
+            ReportableExceptionResponse,
+            Map<String, dynamic>
+          >(error, (value) => value.toMap()),
       'id': id,
       'resultType': resultType,
     };
   }
 
-  factory MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateMySqlAzureDbForMySqlOfflineTaskOutputErrorResponse(
-      error: pulumi.Input.fromValue(ReportableExceptionResponse.fromMap((map['error']! as Map).cast<String, dynamic>())),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeObjectInput(
+        map['error'],
+        ReportableExceptionResponse.fromMap,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
     );
   }
 }

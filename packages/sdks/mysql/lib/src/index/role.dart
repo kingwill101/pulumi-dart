@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_args.dart';
 import 'role_state.dart';
 
@@ -116,16 +117,13 @@ class Role extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Role]. {@macro pulumi_index_role_role_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Role(
-    String name, {
-    RoleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'mysql:index/role:Role',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
-        ) {
+  Role(String name, {RoleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'mysql:index/role:Role',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
+      ) {
     this.name = registerOutput<String>('name');
   }
 
@@ -148,11 +146,11 @@ class Role extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'mysql:index/role:Role',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'mysql:index/role:Role',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
   }
 
@@ -165,6 +163,6 @@ class Role extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

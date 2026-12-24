@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentStacksWhatIfResultsAtResourceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_resource_group_args_doc}
-class GetDeploymentStacksWhatIfResultsAtResourceGroupArgs {
+class const GetDeploymentStacksWhatIfResultsAtResourceGroupArgs({
   /// Name of the deployment stack what-if result.
-  final pulumi.Input<String> deploymentStacksWhatIfResultName;
+  required final pulumi.Input<String> deploymentStacksWhatIfResultName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeploymentStacksWhatIfResultsAtResourceGroupArgs].
-  /// [deploymentStacksWhatIfResultName] Name of the deployment stack what-if result.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDeploymentStacksWhatIfResultsAtResourceGroupArgs({
-    required this.deploymentStacksWhatIfResultName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentStacksWhatIfResultName': deploymentStacksWhatIfResultName,
@@ -27,10 +20,16 @@ class GetDeploymentStacksWhatIfResultsAtResourceGroupArgs {
     };
   }
 
-  factory GetDeploymentStacksWhatIfResultsAtResourceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentStacksWhatIfResultsAtResourceGroupArgs(
-      deploymentStacksWhatIfResultName: pulumi.Input.fromValue(map['deploymentStacksWhatIfResultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentStacksWhatIfResultName: pulumi.decodeInput(
+        map['deploymentStacksWhatIfResultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

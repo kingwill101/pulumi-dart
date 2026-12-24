@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_plan_association_args.dart';
 import 'backup_plan_association_rules_config_info.dart';
 import 'backup_plan_association_state.dart';
@@ -1606,6 +1607,7 @@ class BackupPlanAssociation extends pulumi.CustomResource {
   /// (Beta)
   /// The resource name of the auto protection policy binding that manages this backup plan association, if any.
   late final pulumi.Output<String> autoProtectionPolicyBinding;
+
   /// The BP with which resource needs to be created
   /// Note:
   /// - A Backup Plan configured for 'compute.googleapis.com/Instance', can only protect instance type resources.
@@ -1614,12 +1616,16 @@ class BackupPlanAssociation extends pulumi.CustomResource {
   /// - A Backup Plan configured for 'sqladmin.googleapis.com/Instance' can only protect Cloud SQL instances.
   /// - A Backup Plan configured for 'netapp.googleapis.com/Volume' can only protect NetApp volumes.
   late final pulumi.Output<String> backupPlan;
+
   /// The id of backupplan association
   late final pulumi.Output<String> backupPlanAssociationId;
+
   /// The time when the instance was created
   late final pulumi.Output<String> createTime;
+
   /// Resource name of data source which will be used as storage location for backups taken
   late final pulumi.Output<String> dataSource;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1627,21 +1633,29 @@ class BackupPlanAssociation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location for the backupplan association
   late final pulumi.Output<String> location;
+
   /// The name of backup plan association resource created
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The resource for which BPA needs to be created
   late final pulumi.Output<String> resource;
+
   /// The resource type of workload on which backupplan is applied.
   /// Examples include, "compute.googleapis.com/Instance", "compute.googleapis.com/Disk", "compute.googleapis.com/RegionDisk", "file.googleapis.com/Instance", and "netapp.googleapis.com/Volume"
   late final pulumi.Output<String> resourceType;
+
   /// Message for rules config info
   /// Structure is documented below.
-  late final pulumi.Output<List<BackupPlanAssociationRulesConfigInfo>> rulesConfigInfos;
+  late final pulumi.Output<List<BackupPlanAssociationRulesConfigInfo>>
+  rulesConfigInfos;
+
   /// The time when the instance was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1654,12 +1668,14 @@ class BackupPlanAssociation extends pulumi.CustomResource {
     BackupPlanAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/backupPlanAssociation:BackupPlanAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    autoProtectionPolicyBinding = registerOutput<String>('autoProtectionPolicyBinding');
+         'gcp:backupdisasterrecovery/backupPlanAssociation:BackupPlanAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    autoProtectionPolicyBinding = registerOutput<String>(
+      'autoProtectionPolicyBinding',
+    );
     backupPlan = registerOutput<String>('backupPlan');
     backupPlanAssociationId = registerOutput<String>('backupPlanAssociationId');
     createTime = registerOutput<String>('createTime');
@@ -1670,7 +1686,17 @@ class BackupPlanAssociation extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     resource = registerOutput<String>('resource');
     resourceType = registerOutput<String>('resourceType');
-    rulesConfigInfos = registerOutput<List<BackupPlanAssociationRulesConfigInfo>>('rulesConfigInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPlanAssociationRulesConfigInfo>(guardedValue, (value) => BackupPlanAssociationRulesConfigInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    rulesConfigInfos =
+        registerOutput<List<BackupPlanAssociationRulesConfigInfo>>(
+          'rulesConfigInfos',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPlanAssociationRulesConfigInfo.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1693,12 +1719,14 @@ class BackupPlanAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:backupdisasterrecovery/backupPlanAssociation:BackupPlanAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoProtectionPolicyBinding = registerOutput<String>('autoProtectionPolicyBinding');
+         'gcp:backupdisasterrecovery/backupPlanAssociation:BackupPlanAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoProtectionPolicyBinding = registerOutput<String>(
+      'autoProtectionPolicyBinding',
+    );
     backupPlan = registerOutput<String>('backupPlan');
     backupPlanAssociationId = registerOutput<String>('backupPlanAssociationId');
     createTime = registerOutput<String>('createTime');
@@ -1709,7 +1737,17 @@ class BackupPlanAssociation extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     resource = registerOutput<String>('resource');
     resourceType = registerOutput<String>('resourceType');
-    rulesConfigInfos = registerOutput<List<BackupPlanAssociationRulesConfigInfo>>('rulesConfigInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPlanAssociationRulesConfigInfo>(guardedValue, (value) => BackupPlanAssociationRulesConfigInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    rulesConfigInfos =
+        registerOutput<List<BackupPlanAssociationRulesConfigInfo>>(
+          'rulesConfigInfos',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPlanAssociationRulesConfigInfo.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1722,18 +1760,30 @@ class BackupPlanAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoProtectionPolicyBinding = registerOutput<String>('autoProtectionPolicyBinding');
+    autoProtectionPolicyBinding = registerOutput<String>(
+      'autoProtectionPolicyBinding',
+    );
     backupPlan = registerOutput<String>('backupPlan');
     backupPlanAssociationId = registerOutput<String>('backupPlanAssociationId');
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     resource = registerOutput<String>('resource');
     resourceType = registerOutput<String>('resourceType');
-    rulesConfigInfos = registerOutput<List<BackupPlanAssociationRulesConfigInfo>>('rulesConfigInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPlanAssociationRulesConfigInfo>(guardedValue, (value) => BackupPlanAssociationRulesConfigInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    rulesConfigInfos =
+        registerOutput<List<BackupPlanAssociationRulesConfigInfo>>(
+          'rulesConfigInfos',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPlanAssociationRulesConfigInfo.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

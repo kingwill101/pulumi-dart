@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of an input or output of an execution stage.
-class StageSourceResponse {
+class const StageSourceResponse({
   /// Dataflow service generated name for this source.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// User name for the original user transform or collection with which this source is most closely associated.
-  final pulumi.Input<String> originalTransformOrCollection;
+  required final pulumi.Input<String> originalTransformOrCollection,
+
   /// Size of the source, if measurable.
-  final pulumi.Input<String> sizeBytes;
+  required final pulumi.Input<String> sizeBytes,
+
   /// Human-readable name for this source; may be user or system generated.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [StageSourceResponse].
-  /// [name] Dataflow service generated name for this source.
-  /// [originalTransformOrCollection] User name for the original user transform or collection with which this source is most closely associated.
-  /// [sizeBytes] Size of the source, if measurable.
-  /// [userName] Human-readable name for this source; may be user or system generated.
-  const StageSourceResponse({
-    required this.name,
-    required this.originalTransformOrCollection,
-    required this.sizeBytes,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,12 +25,15 @@ class StageSourceResponse {
     };
   }
 
-  factory StageSourceResponse.fromMap(Map<String, dynamic> map) {
-    return StageSourceResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      originalTransformOrCollection: pulumi.Input.fromValue(map['originalTransformOrCollection'] as String),
-      sizeBytes: pulumi.Input.fromValue(map['sizeBytes'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      originalTransformOrCollection: pulumi.decodeInput(
+        map['originalTransformOrCollection'],
+        pulumi.decodeString,
+      ),
+      sizeBytes: pulumi.decodeInput(map['sizeBytes'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

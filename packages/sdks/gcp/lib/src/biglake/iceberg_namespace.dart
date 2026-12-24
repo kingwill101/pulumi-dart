@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iceberg_namespace_args.dart';
 import 'iceberg_namespace_state.dart';
 
@@ -255,6 +256,7 @@ import 'iceberg_namespace_state.dart';
 class IcebergNamespace extends pulumi.CustomResource {
   /// The name of the IcebergCatalog.
   late final pulumi.Output<String> catalog;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -262,11 +264,14 @@ class IcebergNamespace extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The unique identifier of the namespace.
   late final pulumi.Output<String> namespaceId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User-defined properties for the namespace.
   late final pulumi.Output<Map<String, String>> properties;
 
@@ -279,16 +284,22 @@ class IcebergNamespace extends pulumi.CustomResource {
     IcebergNamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergNamespace:IcebergNamespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/icebergNamespace:IcebergNamespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     catalog = registerOutput<String>('catalog');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     namespaceId = registerOutput<String>('namespaceId');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [IcebergNamespace] resource's state with the given [name] and [id].
@@ -310,16 +321,22 @@ class IcebergNamespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergNamespace:IcebergNamespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/icebergNamespace:IcebergNamespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     catalog = registerOutput<String>('catalog');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     namespaceId = registerOutput<String>('namespaceId');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IcebergNamespace] resource.
@@ -335,6 +352,12 @@ class IcebergNamespace extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     namespaceId = registerOutput<String>('namespaceId');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

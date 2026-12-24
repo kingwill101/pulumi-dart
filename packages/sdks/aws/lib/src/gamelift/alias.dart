@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alias_args.dart';
 import 'alias_routing_strategy.dart';
 import 'alias_state.dart';
@@ -157,16 +158,22 @@ import 'alias_state.dart';
 class Alias extends pulumi.CustomResource {
   /// Alias ARN.
   late final pulumi.Output<String> arn;
+
   /// Description of the alias.
   late final pulumi.Output<String?> description;
+
   /// Name of the alias.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Fleet and/or routing type to use for the alias.
   late final pulumi.Output<AliasRoutingStrategy> routingStrategy;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -174,23 +181,36 @@ class Alias extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Alias]. {@macro pulumi_gamelift_alias_alias_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Alias(
-    String name, {
-    AliasArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:gamelift/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Alias(String name, {AliasArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:gamelift/alias:Alias',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingStrategy = registerOutput<AliasRoutingStrategy>('routingStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AliasRoutingStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingStrategy = registerOutput<AliasRoutingStrategy>(
+      'routingStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AliasRoutingStrategy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Alias] resource's state with the given [name] and [id].
@@ -212,18 +232,34 @@ class Alias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:gamelift/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:gamelift/alias:Alias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingStrategy = registerOutput<AliasRoutingStrategy>('routingStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AliasRoutingStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingStrategy = registerOutput<AliasRoutingStrategy>(
+      'routingStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AliasRoutingStrategy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Alias] resource.
@@ -237,10 +273,26 @@ class Alias extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingStrategy = registerOutput<AliasRoutingStrategy>('routingStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AliasRoutingStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingStrategy = registerOutput<AliasRoutingStrategy>(
+      'routingStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AliasRoutingStrategy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

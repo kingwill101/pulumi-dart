@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_rule_anomaly_built_in_args.dart';
 import 'alert_rule_anomaly_built_in_multi_select_observation.dart';
 import 'alert_rule_anomaly_built_in_prioritized_exclude_observation.dart';
@@ -322,40 +323,63 @@ import 'alert_rule_anomaly_built_in_threshold_observation.dart';
 class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
   /// The version of the Anomaly Security ML Analytics Settings.
   late final pulumi.Output<int> anomalySettingsVersion;
+
   /// The anomaly version of the Anomaly Alert Rule.
   late final pulumi.Output<String> anomalyVersion;
+
   /// The description of the threshold observation.
   late final pulumi.Output<String> description;
+
   /// The Display Name of the built-in Anomaly Alert Rule.
   ///
   /// &gt; **Note:** One of `name` or `displayName` block must be specified.
   late final pulumi.Output<String> displayName;
+
   /// Should the Built-in Anomaly Alert Rule be enabled?
   late final pulumi.Output<bool> enabled;
+
   /// The frequency the Anomaly Alert Rule will be run.
   late final pulumi.Output<String> frequency;
+
   /// The ID of the Log Analytics Workspace. Changing this forces a new Built-in Anomaly Alert Rule to be created.
   late final pulumi.Output<String> logAnalyticsWorkspaceId;
+
   /// mode of the Built-in Anomaly Alert Rule. Possible Values are `Production` and `Flighting`.
   late final pulumi.Output<String> mode;
+
   /// A list of `multiSelectObservation` blocks as defined below.
-  late final pulumi.Output<List<AlertRuleAnomalyBuiltInMultiSelectObservation>> multiSelectObservations;
+  late final pulumi.Output<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>
+  multiSelectObservations;
+
   /// The Name of the built-in Anomaly Alert Rule.
   late final pulumi.Output<String> name;
+
   /// A list of `prioritizedExcludeObservation` blocks as defined below.
-  late final pulumi.Output<List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>> prioritizedExcludeObservations;
+  late final pulumi.Output<
+    List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>
+  >
+  prioritizedExcludeObservations;
+
   /// A `requiredDataConnector` block as defined below.
-  late final pulumi.Output<List<AlertRuleAnomalyBuiltInRequiredDataConnector>> requiredDataConnectors;
+  late final pulumi.Output<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>
+  requiredDataConnectors;
+
   /// The ID of the anomaly settings definition Id.
   late final pulumi.Output<String> settingsDefinitionId;
+
   /// A list of `singleSelectObservation` blocks as defined below.
-  late final pulumi.Output<List<AlertRuleAnomalyBuiltInSingleSelectObservation>> singleSelectObservations;
+  late final pulumi.Output<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>
+  singleSelectObservations;
+
   /// A list of categories of attacks by which to classify the rule.
   late final pulumi.Output<List<String>> tactics;
+
   /// A list of techniques of attacks by which to classify the rule.
   late final pulumi.Output<List<String>> techniques;
+
   /// A list of `thresholdObservation` blocks as defined below.
-  late final pulumi.Output<List<AlertRuleAnomalyBuiltInThresholdObservation>> thresholdObservations;
+  late final pulumi.Output<List<AlertRuleAnomalyBuiltInThresholdObservation>>
+  thresholdObservations;
 
   /// Creates a new [AlertRuleAnomalyBuiltIn].
   /// [name] The Pulumi resource name.
@@ -366,11 +390,11 @@ class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
     AlertRuleAnomalyBuiltInArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/alertRuleAnomalyBuiltIn:AlertRuleAnomalyBuiltIn',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:sentinel/alertRuleAnomalyBuiltIn:AlertRuleAnomalyBuiltIn',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     anomalySettingsVersion = registerOutput<int>('anomalySettingsVersion');
     anomalyVersion = registerOutput<String>('anomalyVersion');
     description = registerOutput<String>('description');
@@ -379,15 +403,79 @@ class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
     frequency = registerOutput<String>('frequency');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     mode = registerOutput<String>('mode');
-    multiSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>('multiSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInMultiSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
+    multiSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>(
+          'multiSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    prioritizedExcludeObservations = registerOutput<List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>>('prioritizedExcludeObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    requiredDataConnectors = registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>('requiredDataConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInRequiredDataConnector>(guardedValue, (value) => AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap((value as Map).cast<String, dynamic>())); });
+    prioritizedExcludeObservations =
+        registerOutput<
+          List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>
+        >(
+          'prioritizedExcludeObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap,
+            ),
+          ),
+        );
+    requiredDataConnectors =
+        registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>(
+          'requiredDataConnectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap,
+            ),
+          ),
+        );
     settingsDefinitionId = registerOutput<String>('settingsDefinitionId');
-    singleSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>('singleSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInSingleSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    tactics = registerOutput<List<String>>('tactics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    techniques = registerOutput<List<String>>('techniques', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    thresholdObservations = registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>('thresholdObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInThresholdObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInThresholdObservation.fromMap((value as Map).cast<String, dynamic>())); });
+    singleSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>(
+          'singleSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap,
+            ),
+          ),
+        );
+    tactics = registerOutput<List<String>>(
+      'tactics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    techniques = registerOutput<List<String>>(
+      'techniques',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    thresholdObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>(
+          'thresholdObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInThresholdObservation.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [AlertRuleAnomalyBuiltIn] resource's state with the given [name] and [id].
@@ -409,11 +497,11 @@ class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/alertRuleAnomalyBuiltIn:AlertRuleAnomalyBuiltIn',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:sentinel/alertRuleAnomalyBuiltIn:AlertRuleAnomalyBuiltIn',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     anomalySettingsVersion = registerOutput<int>('anomalySettingsVersion');
     anomalyVersion = registerOutput<String>('anomalyVersion');
     description = registerOutput<String>('description');
@@ -422,15 +510,79 @@ class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
     frequency = registerOutput<String>('frequency');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     mode = registerOutput<String>('mode');
-    multiSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>('multiSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInMultiSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
+    multiSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>(
+          'multiSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    prioritizedExcludeObservations = registerOutput<List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>>('prioritizedExcludeObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    requiredDataConnectors = registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>('requiredDataConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInRequiredDataConnector>(guardedValue, (value) => AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap((value as Map).cast<String, dynamic>())); });
+    prioritizedExcludeObservations =
+        registerOutput<
+          List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>
+        >(
+          'prioritizedExcludeObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap,
+            ),
+          ),
+        );
+    requiredDataConnectors =
+        registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>(
+          'requiredDataConnectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap,
+            ),
+          ),
+        );
     settingsDefinitionId = registerOutput<String>('settingsDefinitionId');
-    singleSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>('singleSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInSingleSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    tactics = registerOutput<List<String>>('tactics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    techniques = registerOutput<List<String>>('techniques', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    thresholdObservations = registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>('thresholdObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInThresholdObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInThresholdObservation.fromMap((value as Map).cast<String, dynamic>())); });
+    singleSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>(
+          'singleSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap,
+            ),
+          ),
+        );
+    tactics = registerOutput<List<String>>(
+      'tactics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    techniques = registerOutput<List<String>>(
+      'techniques',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    thresholdObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>(
+          'thresholdObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInThresholdObservation.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AlertRuleAnomalyBuiltIn] resource.
@@ -450,14 +602,78 @@ class AlertRuleAnomalyBuiltIn extends pulumi.CustomResource {
     frequency = registerOutput<String>('frequency');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     mode = registerOutput<String>('mode');
-    multiSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>('multiSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInMultiSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    prioritizedExcludeObservations = registerOutput<List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>>('prioritizedExcludeObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    requiredDataConnectors = registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>('requiredDataConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInRequiredDataConnector>(guardedValue, (value) => AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap((value as Map).cast<String, dynamic>())); });
+    multiSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInMultiSelectObservation>>(
+          'multiSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInMultiSelectObservation.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
+    prioritizedExcludeObservations =
+        registerOutput<
+          List<AlertRuleAnomalyBuiltInPrioritizedExcludeObservation>
+        >(
+          'prioritizedExcludeObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInPrioritizedExcludeObservation.fromMap,
+            ),
+          ),
+        );
+    requiredDataConnectors =
+        registerOutput<List<AlertRuleAnomalyBuiltInRequiredDataConnector>>(
+          'requiredDataConnectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInRequiredDataConnector.fromMap,
+            ),
+          ),
+        );
     settingsDefinitionId = registerOutput<String>('settingsDefinitionId');
-    singleSelectObservations = registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>('singleSelectObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInSingleSelectObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap((value as Map).cast<String, dynamic>())); });
-    tactics = registerOutput<List<String>>('tactics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    techniques = registerOutput<List<String>>('techniques', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    thresholdObservations = registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>('thresholdObservations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleAnomalyBuiltInThresholdObservation>(guardedValue, (value) => AlertRuleAnomalyBuiltInThresholdObservation.fromMap((value as Map).cast<String, dynamic>())); });
+    singleSelectObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInSingleSelectObservation>>(
+          'singleSelectObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInSingleSelectObservation.fromMap,
+            ),
+          ),
+        );
+    tactics = registerOutput<List<String>>(
+      'tactics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    techniques = registerOutput<List<String>>(
+      'techniques',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    thresholdObservations =
+        registerOutput<List<AlertRuleAnomalyBuiltInThresholdObservation>>(
+          'thresholdObservations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AlertRuleAnomalyBuiltInThresholdObservation.fromMap,
+            ),
+          ),
+        );
   }
 }

@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogAnalyticsConfiguration {
-  final pulumi.Input<String?>? customerId;
-  final pulumi.Input<String?>? sharedKey;
-
-  /// Creates a new [LogAnalyticsConfiguration].
-  /// [customerId] Optional.
-  /// [sharedKey] Optional.
-  const LogAnalyticsConfiguration({
-    this.customerId,
-    this.sharedKey,
-  });
-
+class const LogAnalyticsConfiguration({
+  final pulumi.Input<String?>? customerId,
+  final pulumi.Input<String?>? sharedKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerId': ?customerId,
@@ -21,10 +13,16 @@ class LogAnalyticsConfiguration {
     };
   }
 
-  factory LogAnalyticsConfiguration.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsConfiguration(
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
+      sharedKey: pulumi.decodeOptionalInput(
+        map['sharedKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

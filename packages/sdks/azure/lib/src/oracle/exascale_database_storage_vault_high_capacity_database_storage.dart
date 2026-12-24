@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage {
+class const ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage({
   /// Available size in gigabytes.
-  final pulumi.Input<int?>? availableSizeInGb;
+  final pulumi.Input<int?>? availableSizeInGb,
+
   /// Total capacity in gigabytes. Changing this forces a new Exadata Database Storage Vault to be created.
-  final pulumi.Input<int> totalSizeInGb;
-
-  /// Creates a new [ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage].
-  /// [availableSizeInGb] Available size in gigabytes.
-  /// [totalSizeInGb] Total capacity in gigabytes. Changing this forces a new Exadata Database Storage Vault to be created.
-  const ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage({
-    this.availableSizeInGb,
-    required this.totalSizeInGb,
-  });
-
+  required final pulumi.Input<int> totalSizeInGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availableSizeInGb': ?availableSizeInGb,
@@ -23,10 +16,13 @@ class ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage {
     };
   }
 
-  factory ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap(Map<String, dynamic> map) {
-    return ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage(
-      availableSizeInGb: (() { final guardedValue = map['availableSizeInGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      totalSizeInGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalSizeInGb'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availableSizeInGb: pulumi.decodeOptionalInput(
+        map['availableSizeInGb'],
+        pulumi.decodeInt,
+      ),
+      totalSizeInGb: pulumi.decodeInput(map['totalSizeInGb'], pulumi.decodeInt),
     );
   }
 }

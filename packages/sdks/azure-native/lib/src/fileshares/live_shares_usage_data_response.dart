@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Usage data for live shares.
-class LiveSharesUsageDataResponse {
+class const LiveSharesUsageDataResponse({
   /// The number of active file shares.
-  final pulumi.Input<int> fileShareCount;
-
-  /// Creates a new [LiveSharesUsageDataResponse].
-  /// [fileShareCount] The number of active file shares.
-  const LiveSharesUsageDataResponse({
-    required this.fileShareCount,
-  });
-
+  required final pulumi.Input<int> fileShareCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fileShareCount': fileShareCount,
-    };
+    return <String, dynamic>{'fileShareCount': fileShareCount};
   }
 
-  factory LiveSharesUsageDataResponse.fromMap(Map<String, dynamic> map) {
-    return LiveSharesUsageDataResponse(
-      fileShareCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fileShareCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileShareCount: pulumi.decodeInput(
+        map['fileShareCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

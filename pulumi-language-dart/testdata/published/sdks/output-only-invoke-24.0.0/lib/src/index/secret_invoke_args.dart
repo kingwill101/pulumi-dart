@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for secretInvoke.
 /// {@endtemplate}
 /// {@macro pulumi_index_secret_invoke_args_doc}
-class SecretInvokeArgs {
-  final pulumi.Input<bool> secretResponse;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [SecretInvokeArgs].
-  /// [secretResponse] Required.
-  /// [value] Required.
-  const SecretInvokeArgs({
-    required this.secretResponse,
-    required this.value,
-  });
-
+class const SecretInvokeArgs({
+  required final pulumi.Input<bool> secretResponse,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretResponse': secretResponse,
@@ -25,10 +17,10 @@ class SecretInvokeArgs {
     };
   }
 
-  factory SecretInvokeArgs.fromMap(Map<String, dynamic> map) {
-    return SecretInvokeArgs(
-      secretResponse: pulumi.Input.fromValue(map['secretResponse'] as bool),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretResponse: pulumi.decodeInput(map['secretResponse'], pulumi.decodeBool),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

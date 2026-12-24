@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iam_member_args.dart';
 import 'instance_iam_member_condition.dart';
 import 'instance_iam_member_state.dart';
@@ -21,12 +22,16 @@ class InstanceIamMember extends pulumi.CustomResource {
     InstanceIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instanceIamMember:InstanceIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securesourcemanager/instanceIamMember:InstanceIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     location = registerOutput<String>('location');
@@ -54,12 +59,16 @@ class InstanceIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instanceIamMember:InstanceIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:securesourcemanager/instanceIamMember:InstanceIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     location = registerOutput<String>('location');
@@ -77,7 +86,11 @@ class InstanceIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<InstanceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<InstanceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     location = registerOutput<String>('location');

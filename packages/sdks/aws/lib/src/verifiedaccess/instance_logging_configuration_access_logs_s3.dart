@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceLoggingConfigurationAccessLogsS3 {
+class const InstanceLoggingConfigurationAccessLogsS3({
   /// Name of S3 bucket.
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// ID of the AWS account that owns the Amazon S3 bucket.
-  final pulumi.Input<String?>? bucketOwner;
+  final pulumi.Input<String?>? bucketOwner,
+
   /// Whether logging is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Bucket prefix.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [InstanceLoggingConfigurationAccessLogsS3].
-  /// [bucketName] Name of S3 bucket.
-  /// [bucketOwner] ID of the AWS account that owns the Amazon S3 bucket.
-  /// [enabled] Whether logging is enabled.
-  /// [prefix] Bucket prefix.
-  const InstanceLoggingConfigurationAccessLogsS3({
-    this.bucketName,
-    this.bucketOwner,
-    required this.enabled,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -33,12 +24,18 @@ class InstanceLoggingConfigurationAccessLogsS3 {
     };
   }
 
-  factory InstanceLoggingConfigurationAccessLogsS3.fromMap(Map<String, dynamic> map) {
-    return InstanceLoggingConfigurationAccessLogsS3(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bucketOwner: (() { final guardedValue = map['bucketOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      bucketOwner: pulumi.decodeOptionalInput(
+        map['bucketOwner'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

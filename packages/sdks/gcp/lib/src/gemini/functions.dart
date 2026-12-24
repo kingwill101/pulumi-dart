@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_analytics_data_agent_iam_policy_args.dart';
 import 'get_data_analytics_data_agent_iam_policy_result.dart';
 import 'get_repository_group_iam_policy_args.dart';
@@ -124,7 +125,8 @@ import 'get_repository_group_iam_policy_result.dart';
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_gemini_get_data_analytics_data_agent_iam_policy_get_data_analytics_data_agent_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDataAnalyticsDataAgentIamPolicyResult> getDataAnalyticsDataAgentIamPolicy(
+Future<GetDataAnalyticsDataAgentIamPolicyResult>
+getDataAnalyticsDataAgentIamPolicy(
   GetDataAnalyticsDataAgentIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -137,15 +139,18 @@ Future<GetDataAnalyticsDataAgentIamPolicyResult> getDataAnalyticsDataAgentIamPol
   return GetDataAnalyticsDataAgentIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetDataAnalyticsDataAgentIamPolicyResult> getDataAnalyticsDataAgentIamPolicyOutput(
+pulumi.Output<GetDataAnalyticsDataAgentIamPolicyResult>
+getDataAnalyticsDataAgentIamPolicyOutput(
   GetDataAnalyticsDataAgentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:gemini/getDataAnalyticsDataAgentIamPolicy:getDataAnalyticsDataAgentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataAnalyticsDataAgentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:gemini/getDataAnalyticsDataAgentIamPolicy:getDataAnalyticsDataAgentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataAnalyticsDataAgentIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for repositorygroup
@@ -288,13 +293,16 @@ Future<GetRepositoryGroupIamPolicyResult> getRepositoryGroupIamPolicy(
   return GetRepositoryGroupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRepositoryGroupIamPolicyResult> getRepositoryGroupIamPolicyOutput(
+pulumi.Output<GetRepositoryGroupIamPolicyResult>
+getRepositoryGroupIamPolicyOutput(
   GetRepositoryGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:gemini/getRepositoryGroupIamPolicy:getRepositoryGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:gemini/getRepositoryGroupIamPolicy:getRepositoryGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryGroupIamPolicyResult.fromMap);
 }

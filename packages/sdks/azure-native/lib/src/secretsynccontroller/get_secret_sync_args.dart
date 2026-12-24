@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecretSync.
 /// {@endtemplate}
 /// {@macro pulumi_secretsynccontroller_get_secret_sync_args_doc}
-class GetSecretSyncArgs {
+class const GetSecretSyncArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the SecretSync
-  final pulumi.Input<String> secretSyncName;
-
-  /// Creates a new [GetSecretSyncArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [secretSyncName] The name of the SecretSync
-  const GetSecretSyncArgs({
-    required this.resourceGroupName,
-    required this.secretSyncName,
-  });
-
+  required final pulumi.Input<String> secretSyncName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSecretSyncArgs {
     };
   }
 
-  factory GetSecretSyncArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecretSyncArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretSyncName: pulumi.Input.fromValue(map['secretSyncName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretSyncName: pulumi.decodeInput(
+        map['secretSyncName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

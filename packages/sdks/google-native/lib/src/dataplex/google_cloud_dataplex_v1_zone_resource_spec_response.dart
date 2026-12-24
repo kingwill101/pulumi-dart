@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for resources attached as assets within a zone.
-class GoogleCloudDataplexV1ZoneResourceSpecResponse {
+class const GoogleCloudDataplexV1ZoneResourceSpecResponse({
   /// Immutable. The location type of the resources that are allowed to be attached to the assets within this zone.
-  final pulumi.Input<String> locationType;
-
-  /// Creates a new [GoogleCloudDataplexV1ZoneResourceSpecResponse].
-  /// [locationType] Immutable. The location type of the resources that are allowed to be attached to the assets within this zone.
-  const GoogleCloudDataplexV1ZoneResourceSpecResponse({
-    required this.locationType,
-  });
-
+  required final pulumi.Input<String> locationType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locationType': locationType,
-    };
+    return <String, dynamic>{'locationType': locationType};
   }
 
-  factory GoogleCloudDataplexV1ZoneResourceSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1ZoneResourceSpecResponse(
-      locationType: pulumi.Input.fromValue(map['locationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationType: pulumi.decodeInput(
+        map['locationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

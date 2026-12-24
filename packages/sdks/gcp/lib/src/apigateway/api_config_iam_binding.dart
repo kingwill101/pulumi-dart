@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_config_iam_binding_args.dart';
 import 'api_config_iam_binding_condition.dart';
 import 'api_config_iam_binding_state.dart';
@@ -968,11 +969,14 @@ class ApiConfigIamBinding extends pulumi.CustomResource {
   /// The API to attach the config to.
   /// Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> api;
+
   /// Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> apiConfig;
   late final pulumi.Output<ApiConfigIamBindingCondition?> condition;
+
   /// (Computed) The etag of the IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -986,9 +990,11 @@ class ApiConfigIamBinding extends pulumi.CustomResource {
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
   late final pulumi.Output<List<String>> members;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The role that should be applied. Only one
   /// `gcp.apigateway.ApiConfigIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -1003,16 +1009,28 @@ class ApiConfigIamBinding extends pulumi.CustomResource {
     ApiConfigIamBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigateway/apiConfigIamBinding:ApiConfigIamBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigateway/apiConfigIamBinding:ApiConfigIamBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     api = registerOutput<String>('api');
     apiConfig = registerOutput<String>('apiConfig');
-    condition = registerOutput<ApiConfigIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ApiConfigIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiConfigIamBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
   }
@@ -1036,16 +1054,28 @@ class ApiConfigIamBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigateway/apiConfigIamBinding:ApiConfigIamBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigateway/apiConfigIamBinding:ApiConfigIamBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     api = registerOutput<String>('api');
     apiConfig = registerOutput<String>('apiConfig');
-    condition = registerOutput<ApiConfigIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ApiConfigIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiConfigIamBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
   }
@@ -1061,9 +1091,21 @@ class ApiConfigIamBinding extends pulumi.CustomResource {
       ) {
     api = registerOutput<String>('api');
     apiConfig = registerOutput<String>('apiConfig');
-    condition = registerOutput<ApiConfigIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiConfigIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ApiConfigIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiConfigIamBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
   }

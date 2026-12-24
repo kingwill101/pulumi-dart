@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_bool_variable_args.dart';
@@ -167,11 +168,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation Bool Variable.
@@ -324,11 +327,13 @@ pulumi.Output<GetBoolVariableResult> getBoolVariableOutput(
   GetBoolVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getBoolVariable:getBoolVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBoolVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getBoolVariable:getBoolVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBoolVariableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation Datetime Variable.
@@ -481,11 +486,13 @@ pulumi.Output<GetDateTimeVariableResult> getDateTimeVariableOutput(
   GetDateTimeVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getDateTimeVariable:getDateTimeVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDateTimeVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getDateTimeVariable:getDateTimeVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDateTimeVariableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation Int Variable.
@@ -638,11 +645,13 @@ pulumi.Output<GetIntVariableResult> getIntVariableOutput(
   GetIntVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getIntVariable:getIntVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getIntVariable:getIntVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntVariableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation Runbook.
@@ -803,11 +812,13 @@ pulumi.Output<GetRunbookResult> getRunbookOutput(
   GetRunbookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getRunbook:getRunbook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRunbookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getRunbook:getRunbook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRunbookResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation String Variable.
@@ -960,11 +971,13 @@ pulumi.Output<GetStringVariableResult> getStringVariableOutput(
   GetStringVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getStringVariable:getStringVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStringVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getStringVariable:getStringVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStringVariableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Automation Object Variable.
@@ -1140,11 +1153,13 @@ pulumi.Output<GetVariableObjectResult> getVariableObjectOutput(
   GetVariableObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getVariableObject:getVariableObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getVariableObject:getVariableObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableObjectResult.fromMap);
 }
 
 /// Use this data source to get all variables in an Automation Account.
@@ -1326,9 +1341,11 @@ pulumi.Output<GetVariablesResult> getVariablesOutput(
   GetVariablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:automation/getVariables:getVariables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:automation/getVariables:getVariables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariablesResult.fromMap);
 }

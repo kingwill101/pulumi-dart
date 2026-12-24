@@ -1,33 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firehose_delivery_stream_snowflake_configuration_processing_configuration_processor.dart';
 
-class FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration {
+class const FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration({
   /// Enables or disables data processing.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Data processors as multiple blocks. See `processors` block below for details.
-  final pulumi.Input<List<FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor>?>? processors;
-
-  /// Creates a new [FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration].
-  /// [enabled] Enables or disables data processing.
-  /// [processors] Data processors as multiple blocks. See `processors` block below for details.
-  const FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration({
-    this.enabled,
-    this.processors,
-  });
-
+  final pulumi.Input<
+    List<
+      FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor
+    >?
+  >?
+  processors,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
-      'processors': ?pulumi.Input.mapOptionalInputValue<List<FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor>, List<Map<String, dynamic>>>(processors, (value) => pulumi.Input.encodeList<FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'processors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor
+            >,
+            List<Map<String, dynamic>>
+          >(
+            processors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      processors: (() { final guardedValue = map['processors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor>(guardedValue, (value) => FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      processors: pulumi.decodeOptionalInput(
+        map['processors'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirehoseDeliveryStreamSnowflakeConfigurationProcessingConfigurationProcessor
+              .fromMap,
+        ),
+      ),
     );
   }
 }

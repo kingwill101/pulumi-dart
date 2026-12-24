@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPolicyRuleSettingsL4override {
+class const GetZeroTrustGatewayPolicyRuleSettingsL4override({
   /// Defines the IPv4 or IPv6 address.
-  final pulumi.Input<String> ip;
+  required final pulumi.Input<String> ip,
+
   /// Defines a port number to use for TCP/UDP overrides.
-  final pulumi.Input<int> port;
-
-  /// Creates a new [GetZeroTrustGatewayPolicyRuleSettingsL4override].
-  /// [ip] Defines the IPv4 or IPv6 address.
-  /// [port] Defines a port number to use for TCP/UDP overrides.
-  const GetZeroTrustGatewayPolicyRuleSettingsL4override({
-    required this.ip,
-    required this.port,
-  });
-
+  required final pulumi.Input<int> port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ip': ip,
-      'port': port,
-    };
+    return <String, dynamic>{'ip': ip, 'port': port};
   }
 
-  factory GetZeroTrustGatewayPolicyRuleSettingsL4override.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPolicyRuleSettingsL4override(
-      ip: pulumi.Input.fromValue(map['ip'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
     );
   }
 }

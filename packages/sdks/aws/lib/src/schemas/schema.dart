@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_args.dart';
 import 'schema_state.dart';
 
@@ -329,26 +330,37 @@ import 'schema_state.dart';
 class Schema extends pulumi.CustomResource {
   /// ARN of the discoverer.
   late final pulumi.Output<String> arn;
+
   /// The schema specification. Must be a valid Open API 3.0 spec.
   late final pulumi.Output<String> content;
+
   /// The description of the schema. Maximum of 256 characters.
   late final pulumi.Output<String?> description;
+
   /// The last modified date of the schema.
   late final pulumi.Output<String> lastModified;
+
   /// The name of the schema. Maximum of 385 characters consisting of lower case letters, upper case letters, ., -, _, @.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name of the registry in which this schema belongs.
   late final pulumi.Output<String> registryName;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The type of the schema. Valid values: `OpenApi3` or `JSONSchemaDraft4`.
   late final pulumi.Output<String> type;
+
   /// The version of the schema.
   late final pulumi.Output<String> version;
+
   /// The created date of the version of the schema.
   late final pulumi.Output<String> versionCreatedDate;
 
@@ -356,16 +368,13 @@ class Schema extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Schema]. {@macro pulumi_schemas_schema_schema_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Schema(
-    String name, {
-    SchemaArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:schemas/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Schema(String name, {SchemaArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:schemas/schema:Schema',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
@@ -373,8 +382,20 @@ class Schema extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryName = registerOutput<String>('registryName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
     versionCreatedDate = registerOutput<String>('versionCreatedDate');
@@ -399,11 +420,11 @@ class Schema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:schemas/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:schemas/schema:Schema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
@@ -411,8 +432,20 @@ class Schema extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryName = registerOutput<String>('registryName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
     versionCreatedDate = registerOutput<String>('versionCreatedDate');
@@ -431,11 +464,23 @@ class Schema extends pulumi.CustomResource {
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
     lastModified = registerOutput<String>('lastModified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryName = registerOutput<String>('registryName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
     versionCreatedDate = registerOutput<String>('versionCreatedDate');

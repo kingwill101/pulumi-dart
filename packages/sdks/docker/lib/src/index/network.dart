@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_args.dart';
 import 'network_ipam_config.dart';
 import 'network_label.dart';
@@ -243,26 +244,37 @@ import 'network_state.dart';
 class Network extends pulumi.CustomResource {
   /// Enable manual container attachment to the network.
   late final pulumi.Output<bool?> attachable;
+
   /// The driver of the Docker network. Possible values are `bridge`, `host`, `overlay`, `macvlan`. See [network docs](https://docs.docker.com/network/#network-drivers) for more details.
   late final pulumi.Output<String> driver;
+
   /// Create swarm routing-mesh network. Defaults to `false`.
   late final pulumi.Output<bool?> ingress;
+
   /// Whether the network is internal.
   late final pulumi.Output<bool> internal;
+
   /// The IPAM configuration options
   late final pulumi.Output<List<NetworkIpamConfig>> ipamConfigs;
+
   /// Driver used by the custom IP scheme of the network. Defaults to `default`
   late final pulumi.Output<String?> ipamDriver;
+
   /// Provide explicit options to the IPAM driver. Valid options vary with `ipamDriver` and refer to that driver's documentation for more details.
   late final pulumi.Output<Map<String, String>?> ipamOptions;
+
   /// Enable IPv6 networking. Defaults to `false`.
   late final pulumi.Output<bool?> ipv6;
+
   /// User-defined key/value metadata
   late final pulumi.Output<List<NetworkLabel>?> labels;
+
   /// The name of the Docker network.
   late final pulumi.Output<String> name;
+
   /// Only available with bridge networks. See [bridge options docs](https://docs.docker.com/engine/reference/commandline/network_create/#bridge-driver-options) for more details.
   late final pulumi.Output<Map<String, String>> options;
+
   /// Scope of the network. One of `swarm`, `global`, or `local`.
   late final pulumi.Output<String> scope;
 
@@ -275,22 +287,46 @@ class Network extends pulumi.CustomResource {
     NetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/network:Network',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
-        ) {
+         'docker:index/network:Network',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
+       ) {
     attachable = registerOutput<bool?>('attachable');
     driver = registerOutput<String>('driver');
     ingress = registerOutput<bool?>('ingress');
     internal = registerOutput<bool>('internal');
-    ipamConfigs = registerOutput<List<NetworkIpamConfig>>('ipamConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkIpamConfig>(guardedValue, (value) => NetworkIpamConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ipamConfigs = registerOutput<List<NetworkIpamConfig>>(
+      'ipamConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkIpamConfig.fromMap),
+      ),
+    );
     ipamDriver = registerOutput<String?>('ipamDriver');
-    ipamOptions = registerOutput<Map<String, String>?>('ipamOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipamOptions = registerOutput<Map<String, String>?>(
+      'ipamOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ipv6 = registerOutput<bool?>('ipv6');
-    labels = registerOutput<List<NetworkLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkLabel>(guardedValue, (value) => NetworkLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<NetworkLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkLabel.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    this.options = registerOutput<Map<String, String>>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    this.options = registerOutput<Map<String, String>>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -313,22 +349,46 @@ class Network extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/network:Network',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'docker:index/network:Network',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attachable = registerOutput<bool?>('attachable');
     driver = registerOutput<String>('driver');
     ingress = registerOutput<bool?>('ingress');
     internal = registerOutput<bool>('internal');
-    ipamConfigs = registerOutput<List<NetworkIpamConfig>>('ipamConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkIpamConfig>(guardedValue, (value) => NetworkIpamConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ipamConfigs = registerOutput<List<NetworkIpamConfig>>(
+      'ipamConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkIpamConfig.fromMap),
+      ),
+    );
     ipamDriver = registerOutput<String?>('ipamDriver');
-    ipamOptions = registerOutput<Map<String, String>?>('ipamOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipamOptions = registerOutput<Map<String, String>?>(
+      'ipamOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ipv6 = registerOutput<bool?>('ipv6');
-    labels = registerOutput<List<NetworkLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkLabel>(guardedValue, (value) => NetworkLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<NetworkLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkLabel.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    this.options = registerOutput<Map<String, String>>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    this.options = registerOutput<Map<String, String>>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -345,13 +405,37 @@ class Network extends pulumi.CustomResource {
     driver = registerOutput<String>('driver');
     ingress = registerOutput<bool?>('ingress');
     internal = registerOutput<bool>('internal');
-    ipamConfigs = registerOutput<List<NetworkIpamConfig>>('ipamConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkIpamConfig>(guardedValue, (value) => NetworkIpamConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ipamConfigs = registerOutput<List<NetworkIpamConfig>>(
+      'ipamConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkIpamConfig.fromMap),
+      ),
+    );
     ipamDriver = registerOutput<String?>('ipamDriver');
-    ipamOptions = registerOutput<Map<String, String>?>('ipamOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipamOptions = registerOutput<Map<String, String>?>(
+      'ipamOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ipv6 = registerOutput<bool?>('ipv6');
-    labels = registerOutput<List<NetworkLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkLabel>(guardedValue, (value) => NetworkLabel.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    this.options = registerOutput<Map<String, String>>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<List<NetworkLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NetworkLabel.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    options = registerOutput<Map<String, String>>(
+      'options',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     scope = registerOutput<String>('scope');
   }
 }

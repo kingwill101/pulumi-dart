@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MarketplaceDetails of PAN Firewall resource
-class MarketplaceDetails {
+class const MarketplaceDetails({
   /// Marketplace Subscription Status
-  final pulumi.Input<dynamic>? marketplaceSubscriptionStatus;
+  final pulumi.Input<dynamic>? marketplaceSubscriptionStatus,
+
   /// Offer Id
-  final pulumi.Input<String> offerId;
+  required final pulumi.Input<String> offerId,
+
   /// Publisher Id
-  final pulumi.Input<String> publisherId;
-
-  /// Creates a new [MarketplaceDetails].
-  /// [marketplaceSubscriptionStatus] Marketplace Subscription Status
-  /// [offerId] Offer Id
-  /// [publisherId] Publisher Id
-  const MarketplaceDetails({
-    this.marketplaceSubscriptionStatus,
-    required this.offerId,
-    required this.publisherId,
-  });
-
+  required final pulumi.Input<String> publisherId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketplaceSubscriptionStatus': ?marketplaceSubscriptionStatus,
@@ -29,11 +21,14 @@ class MarketplaceDetails {
     };
   }
 
-  factory MarketplaceDetails.fromMap(Map<String, dynamic> map) {
-    return MarketplaceDetails(
-      marketplaceSubscriptionStatus: (() { final guardedValue = map['marketplaceSubscriptionStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      offerId: pulumi.Input.fromValue(map['offerId'] as String),
-      publisherId: pulumi.Input.fromValue(map['publisherId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplaceSubscriptionStatus: pulumi.decodeOptionalInput(
+        map['marketplaceSubscriptionStatus'],
+        (value) => value,
+      ),
+      offerId: pulumi.decodeInput(map['offerId'], pulumi.decodeString),
+      publisherId: pulumi.decodeInput(map['publisherId'], pulumi.decodeString),
     );
   }
 }

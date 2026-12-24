@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission {
+class const GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission({
   /// Set of AWS Organization ARNs.
-  final pulumi.Input<List<String>> organizationArns;
+  required final pulumi.Input<List<String>> organizationArns,
+
   /// Set of AWS Organizational Unit ARNs.
-  final pulumi.Input<List<String>> organizationalUnitArns;
+  required final pulumi.Input<List<String>> organizationalUnitArns,
+
   /// Set of EC2 launch permission user groups.
-  final pulumi.Input<List<String>> userGroups;
+  required final pulumi.Input<List<String>> userGroups,
+
   /// Set of AWS Account identifiers.
-  final pulumi.Input<List<String>> userIds;
-
-  /// Creates a new [GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission].
-  /// [organizationArns] Set of AWS Organization ARNs.
-  /// [organizationalUnitArns] Set of AWS Organizational Unit ARNs.
-  /// [userGroups] Set of EC2 launch permission user groups.
-  /// [userIds] Set of AWS Account identifiers.
-  const GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission({
-    required this.organizationArns,
-    required this.organizationalUnitArns,
-    required this.userGroups,
-    required this.userIds,
-  });
-
+  required final pulumi.Input<List<String>> userIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationArns': organizationArns,
@@ -33,12 +24,24 @@ class GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunch
     };
   }
 
-  factory GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission.fromMap(Map<String, dynamic> map) {
-    return GetDistributionConfigurationDistributionAmiDistributionConfigurationLaunchPermission(
-      organizationArns: pulumi.Input.fromValue((map['organizationArns'] as List).cast<String>()),
-      organizationalUnitArns: pulumi.Input.fromValue((map['organizationalUnitArns'] as List).cast<String>()),
-      userGroups: pulumi.Input.fromValue((map['userGroups'] as List).cast<String>()),
-      userIds: pulumi.Input.fromValue((map['userIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationArns: pulumi.decodeInput(
+        map['organizationArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      organizationalUnitArns: pulumi.decodeInput(
+        map['organizationalUnitArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userGroups: pulumi.decodeInput(
+        map['userGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userIds: pulumi.decodeInput(
+        map['userIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

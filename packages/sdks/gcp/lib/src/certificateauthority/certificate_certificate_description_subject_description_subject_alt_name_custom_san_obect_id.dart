@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId {
+class const CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId({
   /// (Output)
   /// An ObjectId specifies an object identifier (OID). These provide context and describe types in ASN.1 messages.
-  final pulumi.Input<List<int>?>? objectIdPaths;
-
-  /// Creates a new [CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId].
-  /// [objectIdPaths] (Output)
-  const CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId({
-    this.objectIdPaths,
-  });
-
+  final pulumi.Input<List<int>?>? objectIdPaths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectIdPaths': ?objectIdPaths,
-    };
+    return <String, dynamic>{'objectIdPaths': ?objectIdPaths};
   }
 
-  factory CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId.fromMap(Map<String, dynamic> map) {
-    return CertificateCertificateDescriptionSubjectDescriptionSubjectAltNameCustomSanObectId(
-      objectIdPaths: (() { final guardedValue = map['objectIdPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectIdPaths: pulumi.decodeOptionalInput(
+        map['objectIdPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

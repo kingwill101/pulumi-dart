@@ -2,30 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallsFirewallRule {
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<List<String>?>? destinationIps;
-  final pulumi.Input<String> direction;
-  final pulumi.Input<String?>? port;
-  final pulumi.Input<String?>? protocol;
-  final pulumi.Input<List<String>?>? sourceIps;
-
-  /// Creates a new [GetFirewallsFirewallRule].
-  /// [description] Optional.
-  /// [destinationIps] Optional.
-  /// [direction] Required.
-  /// [port] Optional.
-  /// [protocol] Optional.
-  /// [sourceIps] Optional.
-  const GetFirewallsFirewallRule({
-    this.description,
-    this.destinationIps,
-    required this.direction,
-    this.port,
-    this.protocol,
-    this.sourceIps,
-  });
-
+class const GetFirewallsFirewallRule({
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<List<String>?>? destinationIps,
+  required final pulumi.Input<String> direction,
+  final pulumi.Input<String?>? port,
+  final pulumi.Input<String?>? protocol,
+  final pulumi.Input<List<String>?>? sourceIps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -37,14 +21,26 @@ class GetFirewallsFirewallRule {
     };
   }
 
-  factory GetFirewallsFirewallRule.fromMap(Map<String, dynamic> map) {
-    return GetFirewallsFirewallRule(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationIps: (() { final guardedValue = map['destinationIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      direction: pulumi.Input.fromValue(map['direction'] as String),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceIps: (() { final guardedValue = map['sourceIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationIps: pulumi.decodeOptionalInput(
+        map['destinationIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      direction: pulumi.decodeInput(map['direction'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
+      sourceIps: pulumi.decodeOptionalInput(
+        map['sourceIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,58 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getQueryPack.
-class GetQueryPackResult {
+class const GetQueryPackResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Current state of this QueryPack: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Succeeded, Deploying, Canceled, and Failed.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The unique ID of your application. This field cannot be changed.
-  final String? queryPackId;
+  final String? queryPackId,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Creation Date for the Log Analytics QueryPack, in ISO 8601 format.
-  final String? timeCreated;
+  final String? timeCreated,
+
   /// Last modified date of the Log Analytics QueryPack, in ISO 8601 format.
-  final String? timeModified;
+  final String? timeModified,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetQueryPackResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [provisioningState] Current state of this QueryPack: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Succeeded, Deploying, Canceled, and Failed.
-  /// [queryPackId] The unique ID of your application. This field cannot be changed.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [timeCreated] Creation Date for the Log Analytics QueryPack, in ISO 8601 format.
-  /// [timeModified] Last modified date of the Log Analytics QueryPack, in ISO 8601 format.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetQueryPackResult({
-    this.azureApiVersion,
-    this.id,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.queryPackId,
-    this.systemData,
-    this.tags,
-    this.timeCreated,
-    this.timeModified,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -69,19 +55,40 @@ class GetQueryPackResult {
     };
   }
 
-  factory GetQueryPackResult.fromMap(Map<String, dynamic> map) {
-    return GetQueryPackResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      queryPackId: (() { final guardedValue = map['queryPackId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      timeCreated: (() { final guardedValue = map['timeCreated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      timeModified: (() { final guardedValue = map['timeModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      queryPackId: pulumi.decodeOptional(
+        map['queryPackId'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeCreated: pulumi.decodeOptional(
+        map['timeCreated'],
+        pulumi.decodeString,
+      ),
+      timeModified: pulumi.decodeOptional(
+        map['timeModified'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the variables available to group the rate limit requests
-class GroupByVariable {
+class const GroupByVariable({
   /// Describes the supported variable for group by
-  final pulumi.Input<dynamic> variableName;
-
-  /// Creates a new [GroupByVariable].
-  /// [variableName] Describes the supported variable for group by
-  const GroupByVariable({
-    required this.variableName,
-  });
-
+  required final pulumi.Input<dynamic> variableName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'variableName': variableName,
-    };
+    return <String, dynamic>{'variableName': variableName};
   }
 
-  factory GroupByVariable.fromMap(Map<String, dynamic> map) {
-    return GroupByVariable(
-      variableName: pulumi.Input.fromValue(map['variableName']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      variableName: pulumi.decodeInput(map['variableName'], (value) => value),
     );
   }
 }

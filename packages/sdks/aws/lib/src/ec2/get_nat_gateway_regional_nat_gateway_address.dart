@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNatGatewayRegionalNatGatewayAddress {
+class const GetNatGatewayRegionalNatGatewayAddress({
   /// Allocation ID of the Elastic IP address.
-  final pulumi.Input<String> allocationId;
+  required final pulumi.Input<String> allocationId,
+
   /// Association ID of the Elastic IP address.
-  final pulumi.Input<String> associationId;
+  required final pulumi.Input<String> associationId,
+
   /// Availability Zone where this specific NAT gateway configuration is active.
-  final pulumi.Input<String> availabilityZone;
+  required final pulumi.Input<String> availabilityZone,
+
   /// Availability Zone ID where this specific NAT gateway configuration is active
-  final pulumi.Input<String> availabilityZoneId;
+  required final pulumi.Input<String> availabilityZoneId,
+
   /// ID of the network interface.
-  final pulumi.Input<String> networkInterfaceId;
+  required final pulumi.Input<String> networkInterfaceId,
+
   /// Public IP address.
-  final pulumi.Input<String> publicIp;
+  required final pulumi.Input<String> publicIp,
+
   /// Status of the NAT gateway address.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetNatGatewayRegionalNatGatewayAddress].
-  /// [allocationId] Allocation ID of the Elastic IP address.
-  /// [associationId] Association ID of the Elastic IP address.
-  /// [availabilityZone] Availability Zone where this specific NAT gateway configuration is active.
-  /// [availabilityZoneId] Availability Zone ID where this specific NAT gateway configuration is active
-  /// [networkInterfaceId] ID of the network interface.
-  /// [publicIp] Public IP address.
-  /// [status] Status of the NAT gateway address.
-  const GetNatGatewayRegionalNatGatewayAddress({
-    required this.allocationId,
-    required this.associationId,
-    required this.availabilityZone,
-    required this.availabilityZoneId,
-    required this.networkInterfaceId,
-    required this.publicIp,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationId': allocationId,
@@ -48,15 +36,30 @@ class GetNatGatewayRegionalNatGatewayAddress {
     };
   }
 
-  factory GetNatGatewayRegionalNatGatewayAddress.fromMap(Map<String, dynamic> map) {
-    return GetNatGatewayRegionalNatGatewayAddress(
-      allocationId: pulumi.Input.fromValue(map['allocationId'] as String),
-      associationId: pulumi.Input.fromValue(map['associationId'] as String),
-      availabilityZone: pulumi.Input.fromValue(map['availabilityZone'] as String),
-      availabilityZoneId: pulumi.Input.fromValue(map['availabilityZoneId'] as String),
-      networkInterfaceId: pulumi.Input.fromValue(map['networkInterfaceId'] as String),
-      publicIp: pulumi.Input.fromValue(map['publicIp'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationId: pulumi.decodeInput(
+        map['allocationId'],
+        pulumi.decodeString,
+      ),
+      associationId: pulumi.decodeInput(
+        map['associationId'],
+        pulumi.decodeString,
+      ),
+      availabilityZone: pulumi.decodeInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      availabilityZoneId: pulumi.decodeInput(
+        map['availabilityZoneId'],
+        pulumi.decodeString,
+      ),
+      networkInterfaceId: pulumi.decodeInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
+      publicIp: pulumi.decodeInput(map['publicIp'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

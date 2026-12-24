@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 
 /// Updates an authentication policy for an organization. Authentication policies define rules for how OIDC tokens are validated and what access they grant, including claim mappings, trust conditions, and role assignments. The policy definition cannot be empty.
@@ -16,12 +17,16 @@ import 'policy_args.dart';
 class Policy extends pulumi.CustomResource {
   /// The creation timestamp
   late final pulumi.Output<String?> created;
+
   /// The unique identifier
   late final pulumi.Output<String> issuerId;
+
   /// The last modification timestamp
   late final pulumi.Output<String?> modified;
+
   /// List of policies
   late final pulumi.Output<List<dynamic>> policies;
+
   /// The version number
   late final pulumi.Output<int> version;
 
@@ -29,20 +34,23 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_api_auth_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'pulumiservice:api/auth:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'pulumiservice:api/auth:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     created = registerOutput<String?>('created');
     issuerId = registerOutput<String>('issuerId');
     modified = registerOutput<String?>('modified');
-    policies = registerOutput<List<dynamic>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    policies = registerOutput<List<dynamic>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -58,7 +66,13 @@ class Policy extends pulumi.CustomResource {
     created = registerOutput<String?>('created');
     issuerId = registerOutput<String>('issuerId');
     modified = registerOutput<String?>('modified');
-    policies = registerOutput<List<dynamic>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    policies = registerOutput<List<dynamic>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

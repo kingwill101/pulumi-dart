@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAdministrativeUnit.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_administrative_unit_get_administrative_unit_args_doc}
-class GetAdministrativeUnitArgs {
+class const GetAdministrativeUnitArgs({
   /// Specifies the display name of the administrative unit.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Specifies the object ID of the administrative unit.
   ///
   /// &gt; One of `displayName` or `objectId` must be specified.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [GetAdministrativeUnitArgs].
-  /// [displayName] Specifies the display name of the administrative unit.
-  /// [objectId] Specifies the object ID of the administrative unit.
-  const GetAdministrativeUnitArgs({
-    this.displayName,
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,10 +22,16 @@ class GetAdministrativeUnitArgs {
     };
   }
 
-  factory GetAdministrativeUnitArgs.fromMap(Map<String, dynamic> map) {
-    return GetAdministrativeUnitArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

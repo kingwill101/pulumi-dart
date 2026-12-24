@@ -2,52 +2,38 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DefaultNetworkAclEgress {
+class const DefaultNetworkAclEgress({
   /// The action to take.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// The CIDR block to match. This must be a valid network mask.
-  final pulumi.Input<String?>? cidrBlock;
+  final pulumi.Input<String?>? cidrBlock,
+
   /// The from port to match.
-  final pulumi.Input<int> fromPort;
+  required final pulumi.Input<int> fromPort,
+
   /// The ICMP type code to be used. Default 0.
-  final pulumi.Input<int?>? icmpCode;
+  final pulumi.Input<int?>? icmpCode,
+
   /// The ICMP type to be used. Default 0.
-  final pulumi.Input<int?>? icmpType;
+  final pulumi.Input<int?>? icmpType,
+
   /// The IPv6 CIDR block.
   ///
   /// &gt; For more information on ICMP types and codes, see [Internet Control Message Protocol (ICMP) Parameters](https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml).
-  final pulumi.Input<String?>? ipv6CidrBlock;
+  final pulumi.Input<String?>? ipv6CidrBlock,
+
   /// The protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// The rule number. Used for ordering.
-  final pulumi.Input<int> ruleNo;
+  required final pulumi.Input<int> ruleNo,
+
   /// The to port to match.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<int> toPort;
-
-  /// Creates a new [DefaultNetworkAclEgress].
-  /// [action] The action to take.
-  /// [cidrBlock] The CIDR block to match. This must be a valid network mask.
-  /// [fromPort] The from port to match.
-  /// [icmpCode] The ICMP type code to be used. Default 0.
-  /// [icmpType] The ICMP type to be used. Default 0.
-  /// [ipv6CidrBlock] The IPv6 CIDR block.
-  /// [protocol] The protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
-  /// [ruleNo] The rule number. Used for ordering.
-  /// [toPort] The to port to match.
-  const DefaultNetworkAclEgress({
-    required this.action,
-    this.cidrBlock,
-    required this.fromPort,
-    this.icmpCode,
-    this.icmpType,
-    this.ipv6CidrBlock,
-    required this.protocol,
-    required this.ruleNo,
-    required this.toPort,
-  });
-
+  required final pulumi.Input<int> toPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -62,17 +48,23 @@ class DefaultNetworkAclEgress {
     };
   }
 
-  factory DefaultNetworkAclEgress.fromMap(Map<String, dynamic> map) {
-    return DefaultNetworkAclEgress(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      cidrBlock: (() { final guardedValue = map['cidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fromPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fromPort'])),
-      icmpCode: (() { final guardedValue = map['icmpCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      icmpType: (() { final guardedValue = map['icmpType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ipv6CidrBlock: (() { final guardedValue = map['ipv6CidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      ruleNo: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ruleNo'])),
-      toPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['toPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      cidrBlock: pulumi.decodeOptionalInput(
+        map['cidrBlock'],
+        pulumi.decodeString,
+      ),
+      fromPort: pulumi.decodeInput(map['fromPort'], pulumi.decodeInt),
+      icmpCode: pulumi.decodeOptionalInput(map['icmpCode'], pulumi.decodeInt),
+      icmpType: pulumi.decodeOptionalInput(map['icmpType'], pulumi.decodeInt),
+      ipv6CidrBlock: pulumi.decodeOptionalInput(
+        map['ipv6CidrBlock'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      ruleNo: pulumi.decodeInput(map['ruleNo'], pulumi.decodeInt),
+      toPort: pulumi.decodeInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

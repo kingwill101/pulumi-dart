@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AgentPlatformAgentKnowledgeBaseAttachment resources.
-class AgentPlatformAgentKnowledgeBaseAttachmentState {
+class const AgentPlatformAgentKnowledgeBaseAttachmentState({
   /// A unique identifier for an agent.
-  final pulumi.Input<String?>? agentUuid;
+  final pulumi.Input<String?>? agentUuid,
+
   /// A unique identifier for a knowledge base.
-  final pulumi.Input<String?>? knowledgeBaseUuid;
-
-  /// Creates a new [AgentPlatformAgentKnowledgeBaseAttachmentState].
-  /// [agentUuid] A unique identifier for an agent.
-  /// [knowledgeBaseUuid] A unique identifier for a knowledge base.
-  const AgentPlatformAgentKnowledgeBaseAttachmentState({
-    this.agentUuid,
-    this.knowledgeBaseUuid,
-  });
-
+  final pulumi.Input<String?>? knowledgeBaseUuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentUuid': ?agentUuid,
@@ -24,10 +17,16 @@ class AgentPlatformAgentKnowledgeBaseAttachmentState {
     };
   }
 
-  factory AgentPlatformAgentKnowledgeBaseAttachmentState.fromMap(Map<String, dynamic> map) {
-    return AgentPlatformAgentKnowledgeBaseAttachmentState(
-      agentUuid: (() { final guardedValue = map['agentUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      knowledgeBaseUuid: (() { final guardedValue = map['knowledgeBaseUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentUuid: pulumi.decodeOptionalInput(
+        map['agentUuid'],
+        pulumi.decodeString,
+      ),
+      knowledgeBaseUuid: pulumi.decodeOptionalInput(
+        map['knowledgeBaseUuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

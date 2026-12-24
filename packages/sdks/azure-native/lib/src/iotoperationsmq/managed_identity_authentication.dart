@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed identity authentication details.
-class ManagedIdentityAuthentication {
+class const ManagedIdentityAuthentication({
   /// Token audience.
-  final pulumi.Input<String> audience;
+  required final pulumi.Input<String> audience,
+
   /// Arc Extension name.
-  final pulumi.Input<String?>? extensionName;
-
-  /// Creates a new [ManagedIdentityAuthentication].
-  /// [audience] Token audience.
-  /// [extensionName] Arc Extension name.
-  const ManagedIdentityAuthentication({
-    required this.audience,
-    this.extensionName,
-  });
-
+  final pulumi.Input<String?>? extensionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': audience,
@@ -24,10 +17,13 @@ class ManagedIdentityAuthentication {
     };
   }
 
-  factory ManagedIdentityAuthentication.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityAuthentication(
-      audience: pulumi.Input.fromValue(map['audience'] as String),
-      extensionName: (() { final guardedValue = map['extensionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeInput(map['audience'], pulumi.decodeString),
+      extensionName: pulumi.decodeOptionalInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an object to declare an in-toto artifact rule
-class ArtifactRuleResponse {
-  final pulumi.Input<List<String>> artifactRule;
-
-  /// Creates a new [ArtifactRuleResponse].
-  /// [artifactRule] Required.
-  const ArtifactRuleResponse({
-    required this.artifactRule,
-  });
-
+class const ArtifactRuleResponse({
+  required final pulumi.Input<List<String>> artifactRule,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'artifactRule': artifactRule,
-    };
+    return <String, dynamic>{'artifactRule': artifactRule};
   }
 
-  factory ArtifactRuleResponse.fromMap(Map<String, dynamic> map) {
-    return ArtifactRuleResponse(
-      artifactRule: pulumi.Input.fromValue((map['artifactRule'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactRule: pulumi.decodeInput(
+        map['artifactRule'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_master_user_secret.dart';
 import 'cluster_restore_to_point_in_time.dart';
@@ -2401,158 +2402,235 @@ import 'cluster_state.dart';
 class Cluster extends pulumi.CustomResource {
   /// Amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster.
   late final pulumi.Output<int> allocatedStorage;
+
   /// Enable to allow major engine version upgrades when changing engine versions. Defaults to `false`.
   late final pulumi.Output<bool?> allowMajorVersionUpgrade;
+
   /// Whether any cluster modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
   late final pulumi.Output<bool> applyImmediately;
+
   /// ARN of cluster
   late final pulumi.Output<String> arn;
+
   /// Whether to apply minor engine upgrades automatically to the DB cluster during the maintenance window. Defaults to `true`.
   late final pulumi.Output<bool> autoMinorVersionUpgrade;
+
   /// List of EC2 Availability Zones for the DB cluster storage where DB cluster instances can be created. RDS automatically assigns 3 AZs if less than 3 AZs are configured, which will show as a difference requiring resource recreation next pulumi up. We recommend specifying 3 AZs or using the `lifecycle` configuration block `ignoreChanges` argument if necessary. A maximum of 3 AZs can be configured. **Note:** [Multi-AZ DB clusters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) require exactly 3 Availability Zones in the DB subnet group. Aurora DB clusters can operate with fewer AZs, but RDS will still automatically assign 3 AZs as described above. **Note:** Do not set `availabilityZones` to the output of a data source such as `aws.getAvailabilityZones`, as this may be subject to change (for example, when a new AZ is added to a Region). Changing `availabilityZones` forces a replacement, which will destroy and recreate the cluster. Always use an explicit, static list of AZs.
   late final pulumi.Output<List<String>> availabilityZones;
+
   /// Target backtrack window, in seconds. Only available for `aurora` and `aurora-mysql` engines currently. To disable backtracking, set this value to `0`. Defaults to `0`. Must be between `0` and `259200` (72 hours)
   late final pulumi.Output<int?> backtrackWindow;
+
   /// Days to retain backups for. Default `1`
   late final pulumi.Output<int> backupRetentionPeriod;
+
   /// CA certificate identifier to use for the DB cluster's server certificate.
   late final pulumi.Output<String> caCertificateIdentifier;
+
   /// Expiration date of the DB instance’s server certificate
   late final pulumi.Output<String> caCertificateValidTill;
+
   /// Cluster identifier. If omitted, this provider will assign a random, unique identifier.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// Creates a unique cluster identifier beginning with the specified prefix. Conflicts with `clusterIdentifier`.
   late final pulumi.Output<String> clusterIdentifierPrefix;
+
   /// List of RDS Instances that are a part of this cluster
   late final pulumi.Output<List<String>> clusterMembers;
+
   /// RDS Cluster Resource ID
   late final pulumi.Output<String> clusterResourceId;
+
   /// Scalability mode of the Aurora DB cluster. When set to `limitless`, the cluster operates as an Aurora Limitless Database. When set to `standard` (the default), the cluster uses normal DB instance creation. Valid values: `limitless`, `standard`.
   late final pulumi.Output<String> clusterScalabilityType;
+
   /// Copy all Cluster `tags` to snapshots. Default is `false`.
   late final pulumi.Output<bool?> copyTagsToSnapshot;
+
   /// Mode of Database Insights to enable for the DB cluster. Valid values: `standard`, `advanced`.
   late final pulumi.Output<String> databaseInsightsMode;
+
   /// Name for an automatically created database on cluster creation. There are different naming restrictions per database engine: [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints)
   late final pulumi.Output<String> databaseName;
+
   /// Compute and memory capacity of each DB instance in the Multi-AZ DB cluster, for example `db.m6g.xlarge`. Not all DB instance classes are available in all AWS Regions, or for all database engines. For the full list of DB instance classes and availability for your engine, see [DB instance class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html) in the Amazon RDS User Guide.
   late final pulumi.Output<String?> dbClusterInstanceClass;
+
   /// Cluster parameter group to associate with the cluster.
   late final pulumi.Output<String> dbClusterParameterGroupName;
+
   /// Instance parameter group to associate with all instances of the DB cluster. The `dbInstanceParameterGroupName` parameter is only valid in combination with the `allowMajorVersionUpgrade` parameter.
   late final pulumi.Output<String?> dbInstanceParameterGroupName;
+
   /// DB subnet group to associate with this DB cluster. **NOTE:** This must match the `dbSubnetGroupName` specified on every `aws.rds.ClusterInstance` in the cluster.
   late final pulumi.Output<String> dbSubnetGroupName;
+
   /// For use with RDS Custom.
   late final pulumi.Output<String> dbSystemId;
+
   /// Whether to remove automated backups immediately after the DB cluster is deleted. Default is `true`.
   late final pulumi.Output<bool?> deleteAutomatedBackups;
+
   /// If the DB cluster should have deletion protection enabled. The database can't be deleted when this value is set to `true`. The default is `false`.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// ID of the Directory Service Active Directory domain to create the cluster in.
   late final pulumi.Output<String?> domain;
+
   /// Name of the IAM role to be used when making API calls to the Directory Service.
   late final pulumi.Output<String?> domainIamRoleName;
+
   /// Whether cluster should forward writes to an associated global cluster. Applied to secondary clusters to enable them to forward writes to an `aws.rds.GlobalCluster`'s primary cluster. See the [User Guide for Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html) for more information.
   late final pulumi.Output<bool?> enableGlobalWriteForwarding;
+
   /// Enable HTTP endpoint (data API). Only valid for some combinations of `engineMode`, `engine` and `engineVersion` and only available in some regions. See the [Region and version availability](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html#data-api.regions) section of the documentation. This option also does not work with any of these options specified: `snapshotIdentifier`, `replicationSourceIdentifier`, `s3Import`.
   late final pulumi.Output<bool?> enableHttpEndpoint;
+
   /// Whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances. See the [User Guide for Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-mysql-write-forwarding.html) for more information. **NOTE:** Local write forwarding requires Aurora MySQL version 3.04 or higher.
   late final pulumi.Output<bool?> enableLocalWriteForwarding;
+
   /// Set of log types to export to CloudWatch. If omitted, no logs will be exported. The following log types are supported: `audit`, `error`, `general`, `iam-db-auth-error`, `instance`, `postgresql` (PostgreSQL), `slowquery`.
   late final pulumi.Output<List<String>?> enabledCloudwatchLogsExports;
+
   /// DNS address of the RDS instance
   late final pulumi.Output<String> endpoint;
+
   /// Name of the database engine to be used for this DB cluster. Valid Values: `aurora-mysql`, `aurora-postgresql`, `mysql`, `postgres`. (Note that `mysql` and `postgres` are Multi-AZ RDS clusters).
   late final pulumi.Output<String> engine;
+
   /// Life cycle type for this DB instance. This setting is valid for cluster types Aurora DB clusters and Multi-AZ DB clusters. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
   late final pulumi.Output<String> engineLifecycleSupport;
+
   /// Database engine mode. Valid values: `global` (only valid for Aurora MySQL 1.21 and earlier), `parallelquery`, `provisioned`, `serverless`. Defaults to: `provisioned`. Specify an empty value (`""`) for no engine mode. See the [RDS User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.html) for limitations when using `serverless`.
   late final pulumi.Output<String?> engineMode;
+
   /// Database engine version. Updating this argument results in an outage. See the [Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Updates.html) and [Aurora Postgres](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Updates.html) documentation for your configured engine to determine this value, or by running `aws rds describe-db-engine-versions`. For example with Aurora MySQL 2, a potential value for this argument is `5.7.mysql_aurora.2.03.2`. The value can contain a partial version where supported by the API. The actual engine version used is returned in the attribute `engineVersionActual`, see Attribute Reference below.
   late final pulumi.Output<String> engineVersion;
+
   /// Running version of the database.
   late final pulumi.Output<String> engineVersionActual;
+
   /// Name of your final DB snapshot when this DB cluster is deleted. If omitted, no final snapshot will be made.
   late final pulumi.Output<String?> finalSnapshotIdentifier;
+
   /// Global cluster identifier specified on `aws.rds.GlobalCluster`.
   late final pulumi.Output<String?> globalClusterIdentifier;
+
   /// Route53 Hosted Zone ID of the endpoint
   late final pulumi.Output<String> hostedZoneId;
+
   /// Whether mappings of AWS Identity and Access Management (IAM) accounts to database accounts is enabled. Please see [AWS Documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html) for availability and limitations.
   late final pulumi.Output<bool?> iamDatabaseAuthenticationEnabled;
+
   /// List of ARNs for the IAM roles to associate to the RDS Cluster.
   late final pulumi.Output<List<String>> iamRoles;
+
   /// Amount of Provisioned IOPS (input/output operations per second) to be initially allocated for each DB instance in the Multi-AZ DB cluster. For information about valid Iops values, see [Amazon RDS Provisioned IOPS storage to improve performance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS) in the Amazon RDS User Guide. (This setting is required to create a Multi-AZ DB cluster). Must be a multiple between .5 and 50 of the storage amount for the DB cluster.
   late final pulumi.Output<int?> iops;
+
   /// ARN for the KMS encryption key. When specifying `kmsKeyId`, `storageEncrypted` needs to be set to true.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Set to true to allow RDS to manage the master user password in Secrets Manager. Cannot be set if `masterPassword` is provided.
   late final pulumi.Output<bool?> manageMasterUserPassword;
+
   /// Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). Cannot be set if `manageMasterUserPassword` is set to `true`.
   late final pulumi.Output<String?> masterPassword;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Password for the master DB user. Note that this may show up in logs. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). Cannot be set if `manageMasterUserPassword` is set to `true`. If set, requires `masterPasswordWoVersion` to be set.
   late final pulumi.Output<String?> masterPasswordWo;
+
   /// Required when `masterPasswordWo` is set. Changing this value triggers an update to `masterPasswordWo`.
   late final pulumi.Output<int?> masterPasswordWoVersion;
+
   /// Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN. If not specified, the default KMS key for your Amazon Web Services account is used.
   late final pulumi.Output<String> masterUserSecretKmsKeyId;
+
   /// Block that specifies the master user secret. Only available when `manageMasterUserPassword` is set to true. Documented below.
   late final pulumi.Output<List<ClusterMasterUserSecret>> masterUserSecrets;
+
   /// Username for the master DB user. Required unless a `snapshotIdentifier` or `replicationSourceIdentifier` is provided or unless a `globalClusterIdentifier` is provided when the cluster is the "secondary" cluster of a global database. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
   late final pulumi.Output<String> masterUsername;
+
   /// Interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB cluster. To turn off collecting Enhanced Monitoring metrics, specify 0. The default is 0. Valid Values: 0, 1, 5, 10, 15, 30, 60.
   late final pulumi.Output<int> monitoringInterval;
+
   /// ARN for the IAM role that permits RDS to send enhanced monitoring metrics to CloudWatch Logs. You can find more information on the [AWS Documentation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html#USER_Monitoring.OS.IAMRole.html) what IAM permissions are needed to allow Enhanced Monitoring for RDS Clusters.
   late final pulumi.Output<String> monitoringRoleArn;
+
   /// Network type of the cluster. Valid values: `IPV4`, `DUAL`.
   late final pulumi.Output<String> networkType;
+
   /// Enables Performance Insights.
   late final pulumi.Output<bool?> performanceInsightsEnabled;
+
   /// KMS Key ID to encrypt Performance Insights data. If not specified, the default RDS KMS key will be used (`aws/rds`).
   late final pulumi.Output<String> performanceInsightsKmsKeyId;
+
   /// Amount of time to retain performance insights data for. Defaults to 7 days if Performance Insights are enabled. Valid values are `7`, `month * 31` (where month is a number of months from 1-23), and `731`. See [here](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.cost.html) for more information on retention periods.
   late final pulumi.Output<int> performanceInsightsRetentionPeriod;
+
   /// Port on which the DB accepts connections.
   late final pulumi.Output<int> port;
+
   /// Daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter.Time in UTC. Default: A 30-minute window selected at random from an 8-hour block of time per region, e.g. `04:00-09:00`.
   late final pulumi.Output<String> preferredBackupWindow;
+
   /// Weekly time range during which system maintenance can occur, in (UTC) e.g., `wed:04:00-wed:04:30`
   late final pulumi.Output<String> preferredMaintenanceWindow;
+
   /// Whether the DB cluster is publicly accessible. Valid only for Multi-AZ DB clusters. If not specified, defaults to `true` when `dbSubnetGroupName` is not set or is `default`, and `false` otherwise. If `true`, the VPC of the DB subnet group must have an internet gateway attached. Cannot be used with `s3Import`.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Read-only endpoint for the Aurora cluster, automatically load-balanced across replicas
   late final pulumi.Output<String> readerEndpoint;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of a source DB cluster or DB instance if this DB cluster is to be created as a Read Replica. **Note:** Removing this attribute after creation will promote the read replica to a standalone cluster. If DB Cluster is part of a Global Cluster, use the `ignoreChanges` resource option to prevent Pulumi from showing differences for this argument instead of configuring this value.
   late final pulumi.Output<String?> replicationSourceIdentifier;
+
   /// Nested attribute for [point in time restore](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html). More details below.
   late final pulumi.Output<ClusterRestoreToPointInTime?> restoreToPointInTime;
   late final pulumi.Output<ClusterS3Import?> s3Import;
+
   /// Nested attribute with scaling properties. Only valid when `engineMode` is set to `serverless`. More details below.
   late final pulumi.Output<ClusterScalingConfiguration?> scalingConfiguration;
+
   /// Nested attribute with scaling properties for ServerlessV2. Only valid when `engineMode` is set to `provisioned`. More details below.
-  late final pulumi.Output<ClusterServerlessv2ScalingConfiguration?> serverlessv2ScalingConfiguration;
+  late final pulumi.Output<ClusterServerlessv2ScalingConfiguration?>
+  serverlessv2ScalingConfiguration;
+
   /// Whether a final DB snapshot is created before the DB cluster is deleted. If true is specified, no DB snapshot is created. If false is specified, a DB snapshot is created before the DB cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
   late final pulumi.Output<bool?> skipFinalSnapshot;
+
   /// Whether to create this cluster from a snapshot. You can use either the name or ARN when specifying a DB cluster snapshot, or the ARN when specifying a DB snapshot. Conflicts with `globalClusterIdentifier`. Clusters cannot be restored from snapshot **and** joined to an existing global cluster in a single operation. See the [AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-getting-started.html#aurora-global-database.use-snapshot) or the Global Cluster Restored From Snapshot example for instructions on building a global cluster starting with a snapshot.
   late final pulumi.Output<String?> snapshotIdentifier;
+
   /// Source region for an encrypted replica DB cluster.
   late final pulumi.Output<String?> sourceRegion;
+
   /// Whether the DB cluster is encrypted. The default is `false` for `provisioned` `engineMode` and `true` for `serverless` `engineMode`. When restoring an unencrypted `snapshotIdentifier`, the `kmsKeyId` argument must be provided to encrypt the restored cluster. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<bool> storageEncrypted;
+
   /// (Forces new for Multi-AZ DB clusters) Specifies the storage type to be associated with the DB cluster. For Aurora DB clusters, `storageType` modifications can be done in-place. For Multi-AZ DB Clusters, the `iops` argument must also be set. Valid values are: `""`, `aurora-iopt1` (Aurora DB Clusters); `io1`, `io2`, `gp3` (Multi-AZ DB Clusters). Default: `""` (Aurora DB Clusters); `io1` (Multi-AZ DB Clusters).
   late final pulumi.Output<String> storageType;
+
   /// Map of tags to assign to the DB cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Order in which the clusters are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
   late final pulumi.Output<String> upgradeRolloutOrder;
+
   /// List of VPC security groups to associate with the Cluster
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
+
   /// Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this cluster during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `aws.rds.getEvents` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
   late final pulumi.Output<List<String>?> warningEventCategories;
 
@@ -2565,90 +2643,197 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['masterPassword', 'masterPasswordWo'],
-        ) {
+         'aws:rds/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['masterPassword', 'masterPasswordWo'],
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backtrackWindow = registerOutput<int?>('backtrackWindow');
     backupRetentionPeriod = registerOutput<int>('backupRetentionPeriod');
     caCertificateIdentifier = registerOutput<String>('caCertificateIdentifier');
     caCertificateValidTill = registerOutput<String>('caCertificateValidTill');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     clusterIdentifierPrefix = registerOutput<String>('clusterIdentifierPrefix');
-    clusterMembers = registerOutput<List<String>>('clusterMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    clusterMembers = registerOutput<List<String>>(
+      'clusterMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterResourceId = registerOutput<String>('clusterResourceId');
     clusterScalabilityType = registerOutput<String>('clusterScalabilityType');
     copyTagsToSnapshot = registerOutput<bool?>('copyTagsToSnapshot');
     databaseInsightsMode = registerOutput<String>('databaseInsightsMode');
     databaseName = registerOutput<String>('databaseName');
     dbClusterInstanceClass = registerOutput<String?>('dbClusterInstanceClass');
-    dbClusterParameterGroupName = registerOutput<String>('dbClusterParameterGroupName');
-    dbInstanceParameterGroupName = registerOutput<String?>('dbInstanceParameterGroupName');
+    dbClusterParameterGroupName = registerOutput<String>(
+      'dbClusterParameterGroupName',
+    );
+    dbInstanceParameterGroupName = registerOutput<String?>(
+      'dbInstanceParameterGroupName',
+    );
     dbSubnetGroupName = registerOutput<String>('dbSubnetGroupName');
     dbSystemId = registerOutput<String>('dbSystemId');
     deleteAutomatedBackups = registerOutput<bool?>('deleteAutomatedBackups');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     domain = registerOutput<String?>('domain');
     domainIamRoleName = registerOutput<String?>('domainIamRoleName');
-    enableGlobalWriteForwarding = registerOutput<bool?>('enableGlobalWriteForwarding');
+    enableGlobalWriteForwarding = registerOutput<bool?>(
+      'enableGlobalWriteForwarding',
+    );
     enableHttpEndpoint = registerOutput<bool?>('enableHttpEndpoint');
-    enableLocalWriteForwarding = registerOutput<bool?>('enableLocalWriteForwarding');
-    enabledCloudwatchLogsExports = registerOutput<List<String>?>('enabledCloudwatchLogsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enableLocalWriteForwarding = registerOutput<bool?>(
+      'enableLocalWriteForwarding',
+    );
+    enabledCloudwatchLogsExports = registerOutput<List<String>?>(
+      'enabledCloudwatchLogsExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     engine = registerOutput<String>('engine');
     engineLifecycleSupport = registerOutput<String>('engineLifecycleSupport');
     engineMode = registerOutput<String?>('engineMode');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalClusterIdentifier = registerOutput<String?>('globalClusterIdentifier');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalClusterIdentifier = registerOutput<String?>(
+      'globalClusterIdentifier',
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    iamDatabaseAuthenticationEnabled = registerOutput<bool?>('iamDatabaseAuthenticationEnabled');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamDatabaseAuthenticationEnabled = registerOutput<bool?>(
+      'iamDatabaseAuthenticationEnabled',
+    );
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     iops = registerOutput<int?>('iops');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
     masterPassword = registerOutput<String?>('masterPassword', isSecret: true);
-    masterPasswordWo = registerOutput<String?>('masterPasswordWo', isSecret: true);
+    masterPasswordWo = registerOutput<String?>(
+      'masterPasswordWo',
+      isSecret: true,
+    );
     masterPasswordWoVersion = registerOutput<int?>('masterPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMasterUserSecret>(guardedValue, (value) => ClusterMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    masterUserSecretKmsKeyId = registerOutput<String>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMasterUserSecret.fromMap),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     monitoringInterval = registerOutput<int>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     networkType = registerOutput<String>('networkType');
-    performanceInsightsEnabled = registerOutput<bool?>('performanceInsightsEnabled');
-    performanceInsightsKmsKeyId = registerOutput<String>('performanceInsightsKmsKeyId');
-    performanceInsightsRetentionPeriod = registerOutput<int>('performanceInsightsRetentionPeriod');
+    performanceInsightsEnabled = registerOutput<bool?>(
+      'performanceInsightsEnabled',
+    );
+    performanceInsightsKmsKeyId = registerOutput<String>(
+      'performanceInsightsKmsKeyId',
+    );
+    performanceInsightsRetentionPeriod = registerOutput<int>(
+      'performanceInsightsRetentionPeriod',
+    );
     port = registerOutput<int>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    replicationSourceIdentifier = registerOutput<String?>('replicationSourceIdentifier');
-    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3Import = registerOutput<ClusterS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>('scalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serverlessv2ScalingConfiguration = registerOutput<ClusterServerlessv2ScalingConfiguration?>('serverlessv2ScalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerlessv2ScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationSourceIdentifier = registerOutput<String?>(
+      'replicationSourceIdentifier',
+    );
+    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>(
+      'restoreToPointInTime',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreToPointInTime.fromMap),
+    );
+    s3Import = registerOutput<ClusterS3Import?>(
+      's3Import',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterS3Import.fromMap),
+    );
+    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>(
+      'scalingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterScalingConfiguration.fromMap),
+    );
+    serverlessv2ScalingConfiguration =
+        registerOutput<ClusterServerlessv2ScalingConfiguration?>(
+          'serverlessv2ScalingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterServerlessv2ScalingConfiguration.fromMap,
+          ),
+        );
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     snapshotIdentifier = registerOutput<String?>('snapshotIdentifier');
     sourceRegion = registerOutput<String?>('sourceRegion');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeRolloutOrder = registerOutput<String>('upgradeRolloutOrder');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warningEventCategories = registerOutput<List<String>?>('warningEventCategories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warningEventCategories = registerOutput<List<String>?>(
+      'warningEventCategories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -2670,89 +2855,196 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backtrackWindow = registerOutput<int?>('backtrackWindow');
     backupRetentionPeriod = registerOutput<int>('backupRetentionPeriod');
     caCertificateIdentifier = registerOutput<String>('caCertificateIdentifier');
     caCertificateValidTill = registerOutput<String>('caCertificateValidTill');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     clusterIdentifierPrefix = registerOutput<String>('clusterIdentifierPrefix');
-    clusterMembers = registerOutput<List<String>>('clusterMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    clusterMembers = registerOutput<List<String>>(
+      'clusterMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterResourceId = registerOutput<String>('clusterResourceId');
     clusterScalabilityType = registerOutput<String>('clusterScalabilityType');
     copyTagsToSnapshot = registerOutput<bool?>('copyTagsToSnapshot');
     databaseInsightsMode = registerOutput<String>('databaseInsightsMode');
     databaseName = registerOutput<String>('databaseName');
     dbClusterInstanceClass = registerOutput<String?>('dbClusterInstanceClass');
-    dbClusterParameterGroupName = registerOutput<String>('dbClusterParameterGroupName');
-    dbInstanceParameterGroupName = registerOutput<String?>('dbInstanceParameterGroupName');
+    dbClusterParameterGroupName = registerOutput<String>(
+      'dbClusterParameterGroupName',
+    );
+    dbInstanceParameterGroupName = registerOutput<String?>(
+      'dbInstanceParameterGroupName',
+    );
     dbSubnetGroupName = registerOutput<String>('dbSubnetGroupName');
     dbSystemId = registerOutput<String>('dbSystemId');
     deleteAutomatedBackups = registerOutput<bool?>('deleteAutomatedBackups');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     domain = registerOutput<String?>('domain');
     domainIamRoleName = registerOutput<String?>('domainIamRoleName');
-    enableGlobalWriteForwarding = registerOutput<bool?>('enableGlobalWriteForwarding');
+    enableGlobalWriteForwarding = registerOutput<bool?>(
+      'enableGlobalWriteForwarding',
+    );
     enableHttpEndpoint = registerOutput<bool?>('enableHttpEndpoint');
-    enableLocalWriteForwarding = registerOutput<bool?>('enableLocalWriteForwarding');
-    enabledCloudwatchLogsExports = registerOutput<List<String>?>('enabledCloudwatchLogsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enableLocalWriteForwarding = registerOutput<bool?>(
+      'enableLocalWriteForwarding',
+    );
+    enabledCloudwatchLogsExports = registerOutput<List<String>?>(
+      'enabledCloudwatchLogsExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     engine = registerOutput<String>('engine');
     engineLifecycleSupport = registerOutput<String>('engineLifecycleSupport');
     engineMode = registerOutput<String?>('engineMode');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalClusterIdentifier = registerOutput<String?>('globalClusterIdentifier');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalClusterIdentifier = registerOutput<String?>(
+      'globalClusterIdentifier',
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    iamDatabaseAuthenticationEnabled = registerOutput<bool?>('iamDatabaseAuthenticationEnabled');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamDatabaseAuthenticationEnabled = registerOutput<bool?>(
+      'iamDatabaseAuthenticationEnabled',
+    );
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     iops = registerOutput<int?>('iops');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
     masterPassword = registerOutput<String?>('masterPassword', isSecret: true);
-    masterPasswordWo = registerOutput<String?>('masterPasswordWo', isSecret: true);
+    masterPasswordWo = registerOutput<String?>(
+      'masterPasswordWo',
+      isSecret: true,
+    );
     masterPasswordWoVersion = registerOutput<int?>('masterPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMasterUserSecret>(guardedValue, (value) => ClusterMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    masterUserSecretKmsKeyId = registerOutput<String>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMasterUserSecret.fromMap),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     monitoringInterval = registerOutput<int>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     networkType = registerOutput<String>('networkType');
-    performanceInsightsEnabled = registerOutput<bool?>('performanceInsightsEnabled');
-    performanceInsightsKmsKeyId = registerOutput<String>('performanceInsightsKmsKeyId');
-    performanceInsightsRetentionPeriod = registerOutput<int>('performanceInsightsRetentionPeriod');
+    performanceInsightsEnabled = registerOutput<bool?>(
+      'performanceInsightsEnabled',
+    );
+    performanceInsightsKmsKeyId = registerOutput<String>(
+      'performanceInsightsKmsKeyId',
+    );
+    performanceInsightsRetentionPeriod = registerOutput<int>(
+      'performanceInsightsRetentionPeriod',
+    );
     port = registerOutput<int>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    replicationSourceIdentifier = registerOutput<String?>('replicationSourceIdentifier');
-    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3Import = registerOutput<ClusterS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>('scalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serverlessv2ScalingConfiguration = registerOutput<ClusterServerlessv2ScalingConfiguration?>('serverlessv2ScalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerlessv2ScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationSourceIdentifier = registerOutput<String?>(
+      'replicationSourceIdentifier',
+    );
+    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>(
+      'restoreToPointInTime',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreToPointInTime.fromMap),
+    );
+    s3Import = registerOutput<ClusterS3Import?>(
+      's3Import',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterS3Import.fromMap),
+    );
+    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>(
+      'scalingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterScalingConfiguration.fromMap),
+    );
+    serverlessv2ScalingConfiguration =
+        registerOutput<ClusterServerlessv2ScalingConfiguration?>(
+          'serverlessv2ScalingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterServerlessv2ScalingConfiguration.fromMap,
+          ),
+        );
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     snapshotIdentifier = registerOutput<String?>('snapshotIdentifier');
     sourceRegion = registerOutput<String?>('sourceRegion');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeRolloutOrder = registerOutput<String>('upgradeRolloutOrder');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warningEventCategories = registerOutput<List<String>?>('warningEventCategories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warningEventCategories = registerOutput<List<String>?>(
+      'warningEventCategories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -2762,86 +3054,193 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['masterPassword', 'masterPasswordWo'],
+        additionalSecretOutputs: const ['masterPassword', 'masterPasswordWo'],
         isResourceReference: true,
       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backtrackWindow = registerOutput<int?>('backtrackWindow');
     backupRetentionPeriod = registerOutput<int>('backupRetentionPeriod');
     caCertificateIdentifier = registerOutput<String>('caCertificateIdentifier');
     caCertificateValidTill = registerOutput<String>('caCertificateValidTill');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     clusterIdentifierPrefix = registerOutput<String>('clusterIdentifierPrefix');
-    clusterMembers = registerOutput<List<String>>('clusterMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    clusterMembers = registerOutput<List<String>>(
+      'clusterMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterResourceId = registerOutput<String>('clusterResourceId');
     clusterScalabilityType = registerOutput<String>('clusterScalabilityType');
     copyTagsToSnapshot = registerOutput<bool?>('copyTagsToSnapshot');
     databaseInsightsMode = registerOutput<String>('databaseInsightsMode');
     databaseName = registerOutput<String>('databaseName');
     dbClusterInstanceClass = registerOutput<String?>('dbClusterInstanceClass');
-    dbClusterParameterGroupName = registerOutput<String>('dbClusterParameterGroupName');
-    dbInstanceParameterGroupName = registerOutput<String?>('dbInstanceParameterGroupName');
+    dbClusterParameterGroupName = registerOutput<String>(
+      'dbClusterParameterGroupName',
+    );
+    dbInstanceParameterGroupName = registerOutput<String?>(
+      'dbInstanceParameterGroupName',
+    );
     dbSubnetGroupName = registerOutput<String>('dbSubnetGroupName');
     dbSystemId = registerOutput<String>('dbSystemId');
     deleteAutomatedBackups = registerOutput<bool?>('deleteAutomatedBackups');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     domain = registerOutput<String?>('domain');
     domainIamRoleName = registerOutput<String?>('domainIamRoleName');
-    enableGlobalWriteForwarding = registerOutput<bool?>('enableGlobalWriteForwarding');
+    enableGlobalWriteForwarding = registerOutput<bool?>(
+      'enableGlobalWriteForwarding',
+    );
     enableHttpEndpoint = registerOutput<bool?>('enableHttpEndpoint');
-    enableLocalWriteForwarding = registerOutput<bool?>('enableLocalWriteForwarding');
-    enabledCloudwatchLogsExports = registerOutput<List<String>?>('enabledCloudwatchLogsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enableLocalWriteForwarding = registerOutput<bool?>(
+      'enableLocalWriteForwarding',
+    );
+    enabledCloudwatchLogsExports = registerOutput<List<String>?>(
+      'enabledCloudwatchLogsExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     engine = registerOutput<String>('engine');
     engineLifecycleSupport = registerOutput<String>('engineLifecycleSupport');
     engineMode = registerOutput<String?>('engineMode');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalClusterIdentifier = registerOutput<String?>('globalClusterIdentifier');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalClusterIdentifier = registerOutput<String?>(
+      'globalClusterIdentifier',
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    iamDatabaseAuthenticationEnabled = registerOutput<bool?>('iamDatabaseAuthenticationEnabled');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamDatabaseAuthenticationEnabled = registerOutput<bool?>(
+      'iamDatabaseAuthenticationEnabled',
+    );
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     iops = registerOutput<int?>('iops');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    manageMasterUserPassword = registerOutput<bool?>('manageMasterUserPassword');
+    manageMasterUserPassword = registerOutput<bool?>(
+      'manageMasterUserPassword',
+    );
     masterPassword = registerOutput<String?>('masterPassword', isSecret: true);
-    masterPasswordWo = registerOutput<String?>('masterPasswordWo', isSecret: true);
+    masterPasswordWo = registerOutput<String?>(
+      'masterPasswordWo',
+      isSecret: true,
+    );
     masterPasswordWoVersion = registerOutput<int?>('masterPasswordWoVersion');
-    masterUserSecretKmsKeyId = registerOutput<String>('masterUserSecretKmsKeyId');
-    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>('masterUserSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMasterUserSecret>(guardedValue, (value) => ClusterMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    masterUserSecretKmsKeyId = registerOutput<String>(
+      'masterUserSecretKmsKeyId',
+    );
+    masterUserSecrets = registerOutput<List<ClusterMasterUserSecret>>(
+      'masterUserSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMasterUserSecret.fromMap),
+      ),
+    );
     masterUsername = registerOutput<String>('masterUsername');
     monitoringInterval = registerOutput<int>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     networkType = registerOutput<String>('networkType');
-    performanceInsightsEnabled = registerOutput<bool?>('performanceInsightsEnabled');
-    performanceInsightsKmsKeyId = registerOutput<String>('performanceInsightsKmsKeyId');
-    performanceInsightsRetentionPeriod = registerOutput<int>('performanceInsightsRetentionPeriod');
+    performanceInsightsEnabled = registerOutput<bool?>(
+      'performanceInsightsEnabled',
+    );
+    performanceInsightsKmsKeyId = registerOutput<String>(
+      'performanceInsightsKmsKeyId',
+    );
+    performanceInsightsRetentionPeriod = registerOutput<int>(
+      'performanceInsightsRetentionPeriod',
+    );
     port = registerOutput<int>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    replicationSourceIdentifier = registerOutput<String?>('replicationSourceIdentifier');
-    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3Import = registerOutput<ClusterS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>('scalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serverlessv2ScalingConfiguration = registerOutput<ClusterServerlessv2ScalingConfiguration?>('serverlessv2ScalingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerlessv2ScalingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationSourceIdentifier = registerOutput<String?>(
+      'replicationSourceIdentifier',
+    );
+    restoreToPointInTime = registerOutput<ClusterRestoreToPointInTime?>(
+      'restoreToPointInTime',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreToPointInTime.fromMap),
+    );
+    s3Import = registerOutput<ClusterS3Import?>(
+      's3Import',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterS3Import.fromMap),
+    );
+    scalingConfiguration = registerOutput<ClusterScalingConfiguration?>(
+      'scalingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterScalingConfiguration.fromMap),
+    );
+    serverlessv2ScalingConfiguration =
+        registerOutput<ClusterServerlessv2ScalingConfiguration?>(
+          'serverlessv2ScalingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterServerlessv2ScalingConfiguration.fromMap,
+          ),
+        );
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     snapshotIdentifier = registerOutput<String?>('snapshotIdentifier');
     sourceRegion = registerOutput<String?>('sourceRegion');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeRolloutOrder = registerOutput<String>('upgradeRolloutOrder');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warningEventCategories = registerOutput<List<String>?>('warningEventCategories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warningEventCategories = registerOutput<List<String>?>(
+      'warningEventCategories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

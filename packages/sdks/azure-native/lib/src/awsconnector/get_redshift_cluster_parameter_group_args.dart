@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRedshiftClusterParameterGroup.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_redshift_cluster_parameter_group_args_doc}
-class GetRedshiftClusterParameterGroupArgs {
+class const GetRedshiftClusterParameterGroupArgs({
   /// Name of RedshiftClusterParameterGroup
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRedshiftClusterParameterGroupArgs].
-  /// [name] Name of RedshiftClusterParameterGroup
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRedshiftClusterParameterGroupArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetRedshiftClusterParameterGroupArgs {
     };
   }
 
-  factory GetRedshiftClusterParameterGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetRedshiftClusterParameterGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

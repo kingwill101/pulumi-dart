@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInputSourcePassthrough {
+class const DomainDevicesInputSourcePassthrough({
   /// Specifies the event device used in passthrough mode for the input device.
-  final pulumi.Input<String> evDev;
-
-  /// Creates a new [DomainDevicesInputSourcePassthrough].
-  /// [evDev] Specifies the event device used in passthrough mode for the input device.
-  const DomainDevicesInputSourcePassthrough({
-    required this.evDev,
-  });
-
+  required final pulumi.Input<String> evDev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'evDev': evDev,
-    };
+    return <String, dynamic>{'evDev': evDev};
   }
 
-  factory DomainDevicesInputSourcePassthrough.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInputSourcePassthrough(
-      evDev: pulumi.Input.fromValue(map['evDev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(evDev: pulumi.decodeInput(map['evDev'], pulumi.decodeString));
   }
 }

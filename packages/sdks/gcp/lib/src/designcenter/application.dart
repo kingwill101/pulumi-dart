@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_app_parameter.dart';
 import 'application_args.dart';
 import 'application_attributes.dart';
@@ -220,27 +221,37 @@ class Application extends pulumi.CustomResource {
   /// fills these in from the application template.
   /// Structure is documented below.
   late final pulumi.Output<List<ApplicationAppParameter>> appParameters;
+
   /// AppHub application URI.
   late final pulumi.Output<String> apphubApplication;
+
   /// The ID of the application.
   late final pulumi.Output<String> applicationId;
+
   /// Attributes of the App Hub application.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationAttributes?> attributes;
+
   /// A list of component parameters to associate with the application. When
   /// unset, the API fills these in from the application template.
   /// Structure is documented below.
-  late final pulumi.Output<List<ApplicationComponentParameter>> componentParameters;
+  late final pulumi.Output<List<ApplicationComponentParameter>>
+  componentParameters;
+
   /// Parameters that are required for composite applications.
   /// Structure is documented below.
-  late final pulumi.Output<ApplicationCompositeApplicationParameters> compositeApplicationParameters;
+  late final pulumi.Output<ApplicationCompositeApplicationParameters>
+  compositeApplicationParameters;
+
   /// Connection configurations for the application. When the application is
   /// created or its source changes, the API sets these from the connections
   /// in the application template.
   /// Structure is documented below.
   late final pulumi.Output<List<ApplicationConnectionConfig>> connectionConfigs;
+
   /// Create time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -248,44 +259,61 @@ class Application extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Deployment metadata of the application.
   /// Structure is documented below.
-  late final pulumi.Output<List<ApplicationDeploymentMetadata>> deploymentMetadatas;
+  late final pulumi.Output<List<ApplicationDeploymentMetadata>>
+  deploymentMetadatas;
+
   /// Deployment project.
   late final pulumi.Output<String?> deploymentProject;
+
   /// Deployment region.
   late final pulumi.Output<String?> deploymentRegion;
+
   /// The deployment target of the application.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationDeploymentTarget?> deploymentTarget;
+
   /// Description of the application.
   late final pulumi.Output<String?> description;
+
   /// Display name.
   late final pulumi.Output<String?> displayName;
+
   /// The location of the space.
   late final pulumi.Output<String> location;
+
   /// Name of the application.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Project-specific configurations required to deploy the application,
   /// including IAM roles and APIs. When unset, the API fills in the roles and
   /// APIs that the deployment needs.
   /// Structure is documented below.
   late final pulumi.Output<List<ApplicationRolesApisConfig>> rolesApisConfigs;
+
   /// AppHub Scope for the application.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationScope> scope;
+
   /// Service account for deployment.
   late final pulumi.Output<String?> serviceAccount;
+
   /// DeploymentSource for the application.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationSource> source;
+
   /// The space for the application.
   late final pulumi.Output<String> space;
+
   /// State of the application.
   late final pulumi.Output<String> state;
+
   /// Update time.
   late final pulumi.Output<String> updateTime;
 
@@ -298,33 +326,95 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:designcenter/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    appParameters = registerOutput<List<ApplicationAppParameter>>('appParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppParameter>(guardedValue, (value) => ApplicationAppParameter.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:designcenter/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    appParameters = registerOutput<List<ApplicationAppParameter>>(
+      'appParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationAppParameter.fromMap),
+      ),
+    );
     apphubApplication = registerOutput<String>('apphubApplication');
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    componentParameters = registerOutput<List<ApplicationComponentParameter>>('componentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationComponentParameter>(guardedValue, (value) => ApplicationComponentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    compositeApplicationParameters = registerOutput<ApplicationCompositeApplicationParameters>('compositeApplicationParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationCompositeApplicationParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>('connectionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationConnectionConfig>(guardedValue, (value) => ApplicationConnectionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
+    componentParameters = registerOutput<List<ApplicationComponentParameter>>(
+      'componentParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationComponentParameter.fromMap,
+        ),
+      ),
+    );
+    compositeApplicationParameters =
+        registerOutput<ApplicationCompositeApplicationParameters>(
+          'compositeApplicationParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationCompositeApplicationParameters.fromMap,
+          ),
+        );
+    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>(
+      'connectionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationConnectionConfig.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>('deploymentMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDeploymentMetadata>(guardedValue, (value) => ApplicationDeploymentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>(
+      'deploymentMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationDeploymentMetadata.fromMap,
+        ),
+      ),
+    );
     deploymentProject = registerOutput<String?>('deploymentProject');
     deploymentRegion = registerOutput<String?>('deploymentRegion');
-    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>('deploymentTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationDeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>(
+      'deploymentTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationDeploymentTarget.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>('rolesApisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRolesApisConfig>(guardedValue, (value) => ApplicationRolesApisConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>(
+      'rolesApisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationRolesApisConfig.fromMap),
+      ),
+    );
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    source = registerOutput<ApplicationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ApplicationSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationSource.fromMap),
+    );
     space = registerOutput<String>('space');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -349,33 +439,95 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:designcenter/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appParameters = registerOutput<List<ApplicationAppParameter>>('appParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppParameter>(guardedValue, (value) => ApplicationAppParameter.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:designcenter/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appParameters = registerOutput<List<ApplicationAppParameter>>(
+      'appParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationAppParameter.fromMap),
+      ),
+    );
     apphubApplication = registerOutput<String>('apphubApplication');
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    componentParameters = registerOutput<List<ApplicationComponentParameter>>('componentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationComponentParameter>(guardedValue, (value) => ApplicationComponentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    compositeApplicationParameters = registerOutput<ApplicationCompositeApplicationParameters>('compositeApplicationParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationCompositeApplicationParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>('connectionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationConnectionConfig>(guardedValue, (value) => ApplicationConnectionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
+    componentParameters = registerOutput<List<ApplicationComponentParameter>>(
+      'componentParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationComponentParameter.fromMap,
+        ),
+      ),
+    );
+    compositeApplicationParameters =
+        registerOutput<ApplicationCompositeApplicationParameters>(
+          'compositeApplicationParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationCompositeApplicationParameters.fromMap,
+          ),
+        );
+    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>(
+      'connectionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationConnectionConfig.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>('deploymentMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDeploymentMetadata>(guardedValue, (value) => ApplicationDeploymentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>(
+      'deploymentMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationDeploymentMetadata.fromMap,
+        ),
+      ),
+    );
     deploymentProject = registerOutput<String?>('deploymentProject');
     deploymentRegion = registerOutput<String?>('deploymentRegion');
-    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>('deploymentTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationDeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>(
+      'deploymentTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationDeploymentTarget.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>('rolesApisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRolesApisConfig>(guardedValue, (value) => ApplicationRolesApisConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>(
+      'rolesApisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationRolesApisConfig.fromMap),
+      ),
+    );
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    source = registerOutput<ApplicationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ApplicationSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationSource.fromMap),
+    );
     space = registerOutput<String>('space');
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -390,28 +542,90 @@ class Application extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appParameters = registerOutput<List<ApplicationAppParameter>>('appParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppParameter>(guardedValue, (value) => ApplicationAppParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    appParameters = registerOutput<List<ApplicationAppParameter>>(
+      'appParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationAppParameter.fromMap),
+      ),
+    );
     apphubApplication = registerOutput<String>('apphubApplication');
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    componentParameters = registerOutput<List<ApplicationComponentParameter>>('componentParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationComponentParameter>(guardedValue, (value) => ApplicationComponentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    compositeApplicationParameters = registerOutput<ApplicationCompositeApplicationParameters>('compositeApplicationParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationCompositeApplicationParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>('connectionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationConnectionConfig>(guardedValue, (value) => ApplicationConnectionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
+    componentParameters = registerOutput<List<ApplicationComponentParameter>>(
+      'componentParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationComponentParameter.fromMap,
+        ),
+      ),
+    );
+    compositeApplicationParameters =
+        registerOutput<ApplicationCompositeApplicationParameters>(
+          'compositeApplicationParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationCompositeApplicationParameters.fromMap,
+          ),
+        );
+    connectionConfigs = registerOutput<List<ApplicationConnectionConfig>>(
+      'connectionConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationConnectionConfig.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>('deploymentMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDeploymentMetadata>(guardedValue, (value) => ApplicationDeploymentMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    deploymentMetadatas = registerOutput<List<ApplicationDeploymentMetadata>>(
+      'deploymentMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationDeploymentMetadata.fromMap,
+        ),
+      ),
+    );
     deploymentProject = registerOutput<String?>('deploymentProject');
     deploymentRegion = registerOutput<String?>('deploymentRegion');
-    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>('deploymentTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationDeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentTarget = registerOutput<ApplicationDeploymentTarget?>(
+      'deploymentTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationDeploymentTarget.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>('rolesApisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRolesApisConfig>(guardedValue, (value) => ApplicationRolesApisConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolesApisConfigs = registerOutput<List<ApplicationRolesApisConfig>>(
+      'rolesApisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationRolesApisConfig.fromMap),
+      ),
+    );
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    source = registerOutput<ApplicationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ApplicationSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationSource.fromMap),
+    );
     space = registerOutput<String>('space');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');

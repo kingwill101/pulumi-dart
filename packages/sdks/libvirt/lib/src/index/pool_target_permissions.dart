@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolTargetPermissions {
+class const PoolTargetPermissions({
   /// Sets the group ownership for the storage pool target permissions.
-  final pulumi.Input<String?>? group;
+  final pulumi.Input<String?>? group,
+
   /// Configures the label associated with the target permissions for the storage pool.
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// Defines the mode (file permissions) for the storage pool target.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Specifies the owner of the permissions for the storage pool target.
-  final pulumi.Input<String?>? owner;
-
-  /// Creates a new [PoolTargetPermissions].
-  /// [group] Sets the group ownership for the storage pool target permissions.
-  /// [label] Configures the label associated with the target permissions for the storage pool.
-  /// [mode] Defines the mode (file permissions) for the storage pool target.
-  /// [owner] Specifies the owner of the permissions for the storage pool target.
-  const PoolTargetPermissions({
-    this.group,
-    this.label,
-    this.mode,
-    this.owner,
-  });
-
+  final pulumi.Input<String?>? owner,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'group': ?group,
@@ -33,12 +24,12 @@ class PoolTargetPermissions {
     };
   }
 
-  factory PoolTargetPermissions.fromMap(Map<String, dynamic> map) {
-    return PoolTargetPermissions(
-      group: (() { final guardedValue = map['group']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeOptionalInput(map['group'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
     );
   }
 }

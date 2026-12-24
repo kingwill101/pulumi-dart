@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResolverSyncConfigLambdaConflictHandlerConfig {
+class const ResolverSyncConfigLambdaConflictHandlerConfig({
   /// ARN for the Lambda function to use as the Conflict Handler.
-  final pulumi.Input<String?>? lambdaConflictHandlerArn;
-
-  /// Creates a new [ResolverSyncConfigLambdaConflictHandlerConfig].
-  /// [lambdaConflictHandlerArn] ARN for the Lambda function to use as the Conflict Handler.
-  const ResolverSyncConfigLambdaConflictHandlerConfig({
-    this.lambdaConflictHandlerArn,
-  });
-
+  final pulumi.Input<String?>? lambdaConflictHandlerArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lambdaConflictHandlerArn': ?lambdaConflictHandlerArn,
     };
   }
 
-  factory ResolverSyncConfigLambdaConflictHandlerConfig.fromMap(Map<String, dynamic> map) {
-    return ResolverSyncConfigLambdaConflictHandlerConfig(
-      lambdaConflictHandlerArn: (() { final guardedValue = map['lambdaConflictHandlerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lambdaConflictHandlerArn: pulumi.decodeOptionalInput(
+        map['lambdaConflictHandlerArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

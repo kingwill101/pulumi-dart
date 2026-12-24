@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StorageLensConfigurationStorageLensConfigurationAwsOrg {
+class const StorageLensConfigurationStorageLensConfigurationAwsOrg({
   /// ARN of the Amazon Web Services organization.
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [StorageLensConfigurationStorageLensConfigurationAwsOrg].
-  /// [arn] ARN of the Amazon Web Services organization.
-  const StorageLensConfigurationStorageLensConfigurationAwsOrg({
-    required this.arn,
-  });
-
+  required final pulumi.Input<String> arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-    };
+    return <String, dynamic>{'arn': arn};
   }
 
-  factory StorageLensConfigurationStorageLensConfigurationAwsOrg.fromMap(Map<String, dynamic> map) {
-    return StorageLensConfigurationStorageLensConfigurationAwsOrg(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(arn: pulumi.decodeInput(map['arn'], pulumi.decodeString));
   }
 }

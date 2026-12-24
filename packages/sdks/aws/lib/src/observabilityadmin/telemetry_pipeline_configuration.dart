@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TelemetryPipelineConfiguration {
+class const TelemetryPipelineConfiguration({
   /// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
-  final pulumi.Input<String> body;
-
-  /// Creates a new [TelemetryPipelineConfiguration].
-  /// [body] Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
-  const TelemetryPipelineConfiguration({
-    required this.body,
-  });
-
+  required final pulumi.Input<String> body,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'body': body,
-    };
+    return <String, dynamic>{'body': body};
   }
 
-  factory TelemetryPipelineConfiguration.fromMap(Map<String, dynamic> map) {
-    return TelemetryPipelineConfiguration(
-      body: pulumi.Input.fromValue(map['body'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(body: pulumi.decodeInput(map['body'], pulumi.decodeString));
   }
 }

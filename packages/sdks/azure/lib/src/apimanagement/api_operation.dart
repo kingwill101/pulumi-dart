@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_operation_args.dart';
 import 'api_operation_request.dart';
 import 'api_operation_response.dart';
@@ -300,24 +301,35 @@ import 'api_operation_template_parameter.dart';
 class ApiOperation extends pulumi.CustomResource {
   /// The Name of the API Management Service where the API exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The name of the API within the API Management Service where this API Operation should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiName;
+
   /// A description for this API Operation, which may include HTML formatting tags.
   late final pulumi.Output<String?> description;
+
   /// The Display Name for this API Management Operation.
   late final pulumi.Output<String> displayName;
+
   /// The HTTP Method used for this API Management Operation, like `GET`, `DELETE`, `PUT` or `POST` - but not limited to these values.
   late final pulumi.Output<String> method;
+
   /// A unique identifier for this API Operation. Changing this forces a new resource to be created.
   late final pulumi.Output<String> operationId;
+
   /// A `request` block as defined below.
   late final pulumi.Output<ApiOperationRequest> request;
+
   /// The Name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `response` blocks as defined below.
   late final pulumi.Output<List<ApiOperationResponse>?> responses;
+
   /// One or more `templateParameter` blocks as defined below. Required if `urlTemplate` contains one or more parameters.
-  late final pulumi.Output<List<ApiOperationTemplateParameter>?> templateParameters;
+  late final pulumi.Output<List<ApiOperationTemplateParameter>?>
+  templateParameters;
+
   /// The relative URL Template identifying the target resource for this operation, which may include parameters.
   late final pulumi.Output<String> urlTemplate;
 
@@ -330,21 +342,40 @@ class ApiOperation extends pulumi.CustomResource {
     ApiOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiOperation:ApiOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/apiOperation:ApiOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     apiName = registerOutput<String>('apiName');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    request = registerOutput<ApiOperationRequest>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiOperationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    request = registerOutput<ApiOperationRequest>(
+      'request',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiOperationRequest.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    responses = registerOutput<List<ApiOperationResponse>?>('responses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationResponse>(guardedValue, (value) => ApiOperationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>('templateParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationTemplateParameter>(guardedValue, (value) => ApiOperationTemplateParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    responses = registerOutput<List<ApiOperationResponse>?>(
+      'responses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiOperationResponse.fromMap),
+      ),
+    );
+    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>(
+      'templateParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiOperationTemplateParameter.fromMap,
+        ),
+      ),
+    );
     urlTemplate = registerOutput<String>('urlTemplate');
   }
 
@@ -367,21 +398,40 @@ class ApiOperation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiOperation:ApiOperation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/apiOperation:ApiOperation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     apiName = registerOutput<String>('apiName');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    request = registerOutput<ApiOperationRequest>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiOperationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    request = registerOutput<ApiOperationRequest>(
+      'request',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiOperationRequest.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    responses = registerOutput<List<ApiOperationResponse>?>('responses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationResponse>(guardedValue, (value) => ApiOperationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>('templateParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationTemplateParameter>(guardedValue, (value) => ApiOperationTemplateParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    responses = registerOutput<List<ApiOperationResponse>?>(
+      'responses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiOperationResponse.fromMap),
+      ),
+    );
+    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>(
+      'templateParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiOperationTemplateParameter.fromMap,
+        ),
+      ),
+    );
     urlTemplate = registerOutput<String>('urlTemplate');
   }
 
@@ -400,10 +450,29 @@ class ApiOperation extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    request = registerOutput<ApiOperationRequest>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiOperationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    request = registerOutput<ApiOperationRequest>(
+      'request',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiOperationRequest.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    responses = registerOutput<List<ApiOperationResponse>?>('responses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationResponse>(guardedValue, (value) => ApiOperationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>('templateParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApiOperationTemplateParameter>(guardedValue, (value) => ApiOperationTemplateParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    responses = registerOutput<List<ApiOperationResponse>?>(
+      'responses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApiOperationResponse.fromMap),
+      ),
+    );
+    templateParameters = registerOutput<List<ApiOperationTemplateParameter>?>(
+      'templateParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApiOperationTemplateParameter.fromMap,
+        ),
+      ),
+    );
     urlTemplate = registerOutput<String>('urlTemplate');
   }
 }

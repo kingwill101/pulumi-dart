@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_access_scope_allowed_data_access_label.dart';
 import 'data_access_scope_args.dart';
 import 'data_access_scope_denied_data_access_label.dart';
@@ -1066,6 +1067,7 @@ class DataAccessScope extends pulumi.CustomResource {
   /// to see all data except data labeled with A and data labeled with B and data
   /// with labels A and B.
   late final pulumi.Output<bool?> allowAll;
+
   /// The allowed labels for the scope. There has to be at
   /// least one label allowed for the scope to be valid.
   /// The logical operator for evaluation of the allowed labels is OR.
@@ -1073,15 +1075,20 @@ class DataAccessScope extends pulumi.CustomResource {
   /// E.g.: A customer with scope with allowed labels A and B will be able
   /// to see data with labeled with A or B or (A and B).
   /// Structure is documented below.
-  late final pulumi.Output<List<DataAccessScopeAllowedDataAccessLabel>?> allowedDataAccessLabels;
+  late final pulumi.Output<List<DataAccessScopeAllowedDataAccessLabel>?>
+  allowedDataAccessLabels;
+
   /// Output only. The user who created the data access scope.
   late final pulumi.Output<String> author;
+
   /// Output only. The time at which the data access scope was created.
   late final pulumi.Output<String> createTime;
+
   /// Required. The user provided scope id which will become the last part of the name
   /// of the scope resource.
   /// Needs to be compliant with https://google.aip.dev/122
   late final pulumi.Output<String> dataAccessScopeId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1089,30 +1096,40 @@ class DataAccessScope extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. The denied labels for the scope.
   /// The logical operator for evaluation of the denied labels is AND.
   /// E.g.: A customer with scope with denied labels A and B won't be able
   /// to see data labeled with A and data labeled with B
   /// and data with labels A and B.
   /// Structure is documented below.
-  late final pulumi.Output<List<DataAccessScopeDeniedDataAccessLabel>?> deniedDataAccessLabels;
+  late final pulumi.Output<List<DataAccessScopeDeniedDataAccessLabel>?>
+  deniedDataAccessLabels;
+
   /// Optional. A description of the data access scope for a human reader.
   late final pulumi.Output<String?> description;
+
   /// Output only. The name to be used for display to customers of the data access scope.
   late final pulumi.Output<String> displayName;
+
   /// The unique identifier for the Chronicle instance, which is the same as the customer ID.
   late final pulumi.Output<String> instance;
+
   /// Output only. The user who last updated the data access scope.
   late final pulumi.Output<String> lastEditor;
+
   /// The location of the resource. This is the geographical region where the Chronicle instance resides, such as "us" or "europe-west2".
   late final pulumi.Output<String> location;
+
   /// The unique full name of the data access scope. This unique identifier is generated using values provided for the URL parameters.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/dataAccessScopes/{data_access_scope_id}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The time at which the data access scope was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1125,18 +1142,38 @@ class DataAccessScope extends pulumi.CustomResource {
     DataAccessScopeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataAccessScope:DataAccessScope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/dataAccessScope:DataAccessScope',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     allowAll = registerOutput<bool?>('allowAll');
-    allowedDataAccessLabels = registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>('allowedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeAllowedDataAccessLabel>(guardedValue, (value) => DataAccessScopeAllowedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedDataAccessLabels =
+        registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>(
+          'allowedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeAllowedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     author = registerOutput<String>('author');
     createTime = registerOutput<String>('createTime');
     dataAccessScopeId = registerOutput<String>('dataAccessScopeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deniedDataAccessLabels = registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>('deniedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeDeniedDataAccessLabel>(guardedValue, (value) => DataAccessScopeDeniedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    deniedDataAccessLabels =
+        registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>(
+          'deniedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeDeniedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     instance = registerOutput<String>('instance');
@@ -1166,18 +1203,38 @@ class DataAccessScope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataAccessScope:DataAccessScope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/dataAccessScope:DataAccessScope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowAll = registerOutput<bool?>('allowAll');
-    allowedDataAccessLabels = registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>('allowedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeAllowedDataAccessLabel>(guardedValue, (value) => DataAccessScopeAllowedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedDataAccessLabels =
+        registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>(
+          'allowedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeAllowedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     author = registerOutput<String>('author');
     createTime = registerOutput<String>('createTime');
     dataAccessScopeId = registerOutput<String>('dataAccessScopeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deniedDataAccessLabels = registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>('deniedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeDeniedDataAccessLabel>(guardedValue, (value) => DataAccessScopeDeniedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    deniedDataAccessLabels =
+        registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>(
+          'deniedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeDeniedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     instance = registerOutput<String>('instance');
@@ -1198,18 +1255,38 @@ class DataAccessScope extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     allowAll = registerOutput<bool?>('allowAll');
-    allowedDataAccessLabels = registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>('allowedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeAllowedDataAccessLabel>(guardedValue, (value) => DataAccessScopeAllowedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedDataAccessLabels =
+        registerOutput<List<DataAccessScopeAllowedDataAccessLabel>?>(
+          'allowedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeAllowedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     author = registerOutput<String>('author');
     createTime = registerOutput<String>('createTime');
     dataAccessScopeId = registerOutput<String>('dataAccessScopeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deniedDataAccessLabels = registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>('deniedDataAccessLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataAccessScopeDeniedDataAccessLabel>(guardedValue, (value) => DataAccessScopeDeniedDataAccessLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    deniedDataAccessLabels =
+        registerOutput<List<DataAccessScopeDeniedDataAccessLabel>?>(
+          'deniedDataAccessLabels',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataAccessScopeDeniedDataAccessLabel.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     instance = registerOutput<String>('instance');
     lastEditor = registerOutput<String>('lastEditor');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

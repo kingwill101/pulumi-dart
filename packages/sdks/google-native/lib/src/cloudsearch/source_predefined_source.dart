@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Predefined content source for Google Apps.
-enum SourcePredefinedSource implements pulumi.PulumiEnum<String> {
+enum SourcePredefinedSource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("NONE"),
   queryHistory("QUERY_HISTORY"),
   person("PERSON"),
@@ -12,16 +13,16 @@ enum SourcePredefinedSource implements pulumi.PulumiEnum<String> {
   googleCalendar("GOOGLE_CALENDAR"),
   googleKeep("GOOGLE_KEEP");
 
-  const SourcePredefinedSource(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SourcePredefinedSource fromValue(String value) {
-    for (final item in SourcePredefinedSource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SourcePredefinedSource value: $value');
-  }
+  static SourcePredefinedSource fromValue(String value) => switch (value) {
+    "NONE" => .none,
+    "QUERY_HISTORY" => .queryHistory,
+    "PERSON" => .person,
+    "GOOGLE_DRIVE" => .googleDrive,
+    "GOOGLE_GMAIL" => .googleGmail,
+    "GOOGLE_SITES" => .googleSites,
+    "GOOGLE_GROUPS" => .googleGroups,
+    "GOOGLE_CALENDAR" => .googleCalendar,
+    "GOOGLE_KEEP" => .googleKeep,
+    _ => throw ArgumentError('Unknown SourcePredefinedSource value: $value'),
+  };
 }

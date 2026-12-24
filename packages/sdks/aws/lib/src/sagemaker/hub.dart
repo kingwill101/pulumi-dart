@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_args.dart';
 import 'hub_s3_storage_config.dart';
 import 'hub_state.dart';
@@ -130,20 +131,28 @@ import 'hub_state.dart';
 class Hub extends pulumi.CustomResource {
   /// ARN assigned by AWS to this Hub.
   late final pulumi.Output<String> arn;
+
   /// A description of the hub.
   late final pulumi.Output<String> hubDescription;
+
   /// The display name of the hub.
   late final pulumi.Output<String?> hubDisplayName;
+
   /// The name of the hub.
   late final pulumi.Output<String> hubName;
+
   /// The searchable keywords for the hub.
   late final pulumi.Output<List<String>?> hubSearchKeywords;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The Amazon S3 storage configuration for the hub. See S3 Storage Config details below.
   late final pulumi.Output<HubS3StorageConfig?> s3StorageConfig;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -151,25 +160,44 @@ class Hub extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Hub]. {@macro pulumi_sagemaker_hub_hub_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Hub(
-    String name, {
-    HubArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sagemaker/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Hub(String name, {HubArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sagemaker/hub:Hub',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     hubDescription = registerOutput<String>('hubDescription');
     hubDisplayName = registerOutput<String?>('hubDisplayName');
     hubName = registerOutput<String>('hubName');
-    hubSearchKeywords = registerOutput<List<String>?>('hubSearchKeywords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hubSearchKeywords = registerOutput<List<String>?>(
+      'hubSearchKeywords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    s3StorageConfig = registerOutput<HubS3StorageConfig?>('s3StorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubS3StorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    s3StorageConfig = registerOutput<HubS3StorageConfig?>(
+      's3StorageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubS3StorageConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Hub] resource's state with the given [name] and [id].
@@ -191,20 +219,42 @@ class Hub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/hub:Hub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     hubDescription = registerOutput<String>('hubDescription');
     hubDisplayName = registerOutput<String?>('hubDisplayName');
     hubName = registerOutput<String>('hubName');
-    hubSearchKeywords = registerOutput<List<String>?>('hubSearchKeywords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hubSearchKeywords = registerOutput<List<String>?>(
+      'hubSearchKeywords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    s3StorageConfig = registerOutput<HubS3StorageConfig?>('s3StorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubS3StorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    s3StorageConfig = registerOutput<HubS3StorageConfig?>(
+      's3StorageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubS3StorageConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Hub] resource.
@@ -220,10 +270,32 @@ class Hub extends pulumi.CustomResource {
     hubDescription = registerOutput<String>('hubDescription');
     hubDisplayName = registerOutput<String?>('hubDisplayName');
     hubName = registerOutput<String>('hubName');
-    hubSearchKeywords = registerOutput<List<String>?>('hubSearchKeywords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hubSearchKeywords = registerOutput<List<String>?>(
+      'hubSearchKeywords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    s3StorageConfig = registerOutput<HubS3StorageConfig?>('s3StorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubS3StorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    s3StorageConfig = registerOutput<HubS3StorageConfig?>(
+      's3StorageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubS3StorageConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

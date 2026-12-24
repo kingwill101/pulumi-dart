@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The telemetry column for the SQL Server instance.
-class SqlServerInstanceTelemetryColumnResponse {
+class const SqlServerInstanceTelemetryColumnResponse({
   /// The name of the telemetry column.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The type of the telemetry column.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [SqlServerInstanceTelemetryColumnResponse].
-  /// [name] The name of the telemetry column.
-  /// [type] The type of the telemetry column.
-  const SqlServerInstanceTelemetryColumnResponse({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory SqlServerInstanceTelemetryColumnResponse.fromMap(Map<String, dynamic> map) {
-    return SqlServerInstanceTelemetryColumnResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

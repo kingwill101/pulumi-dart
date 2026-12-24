@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service principal metadata.
-class ServicePrincipalResponse {
+class const ServicePrincipalResponse({
   /// App id of service principal.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Expiration time of service principal credentials.
-  final pulumi.Input<String?>? credentialsExpireOn;
+  final pulumi.Input<String?>? credentialsExpireOn,
+
   /// Id of service principal.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Tenant id of service principal.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ServicePrincipalResponse].
-  /// [appId] App id of service principal.
-  /// [credentialsExpireOn] Expiration time of service principal credentials.
-  /// [id] Id of service principal.
-  /// [tenantId] Tenant id of service principal.
-  const ServicePrincipalResponse({
-    required this.appId,
-    this.credentialsExpireOn,
-    required this.id,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -34,12 +25,15 @@ class ServicePrincipalResponse {
     };
   }
 
-  factory ServicePrincipalResponse.fromMap(Map<String, dynamic> map) {
-    return ServicePrincipalResponse(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      credentialsExpireOn: (() { final guardedValue = map['credentialsExpireOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      credentialsExpireOn: pulumi.decodeOptionalInput(
+        map['credentialsExpireOn'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

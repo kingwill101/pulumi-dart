@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_availability_group_listener_args.dart';
 import 'virtual_machine_availability_group_listener_load_balancer_configuration.dart';
 import 'virtual_machine_availability_group_listener_multi_subnet_ip_configuration.dart';
@@ -256,18 +257,31 @@ import 'virtual_machine_availability_group_listener_state.dart';
 class VirtualMachineAvailabilityGroupListener extends pulumi.CustomResource {
   /// The name of the Availability Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> availabilityGroupName;
+
   /// A `loadBalancerConfiguration` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Either one of `loadBalancerConfiguration` or `multiSubnetIpConfiguration` must be specified.
-  late final pulumi.Output<VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?> loadBalancerConfiguration;
+  late final pulumi.Output<
+    VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?
+  >
+  loadBalancerConfiguration;
+
   /// One or more `multiSubnetIpConfiguration` blocks as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>?> multiSubnetIpConfigurations;
+  late final pulumi.Output<
+    List<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>?
+  >
+  multiSubnetIpConfigurations;
+
   /// The name which should be used for the Microsoft SQL Virtual Machine Availability Group Listener. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The port of the listener. Changing this forces a new resource to be created.
   late final pulumi.Output<int?> port;
+
   /// One or more `replica` blocks as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<VirtualMachineAvailabilityGroupListenerReplica>> replicas;
+  late final pulumi.Output<List<VirtualMachineAvailabilityGroupListenerReplica>>
+  replicas;
+
   /// The ID of the SQL Virtual Machine Group to create the listener. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sqlVirtualMachineGroupId;
 
@@ -280,18 +294,55 @@ class VirtualMachineAvailabilityGroupListener extends pulumi.CustomResource {
     VirtualMachineAvailabilityGroupListenerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/virtualMachineAvailabilityGroupListener:VirtualMachineAvailabilityGroupListener',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/virtualMachineAvailabilityGroupListener:VirtualMachineAvailabilityGroupListener',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     availabilityGroupName = registerOutput<String?>('availabilityGroupName');
-    loadBalancerConfiguration = registerOutput<VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?>('loadBalancerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiSubnetIpConfigurations = registerOutput<List<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>?>('multiSubnetIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    loadBalancerConfiguration =
+        registerOutput<
+          VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?
+        >(
+          'loadBalancerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration
+                .fromMap,
+          ),
+        );
+    multiSubnetIpConfigurations =
+        registerOutput<
+          List<
+            VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+          >?
+        >(
+          'multiSubnetIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+                  .fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    replicas = registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerReplica>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    sqlVirtualMachineGroupId = registerOutput<String>('sqlVirtualMachineGroupId');
+    replicas =
+        registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>(
+          'replicas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerReplica.fromMap,
+            ),
+          ),
+        );
+    sqlVirtualMachineGroupId = registerOutput<String>(
+      'sqlVirtualMachineGroupId',
+    );
   }
 
   /// Gets an existing [VirtualMachineAvailabilityGroupListener] resource's state with the given [name] and [id].
@@ -313,18 +364,55 @@ class VirtualMachineAvailabilityGroupListener extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/virtualMachineAvailabilityGroupListener:VirtualMachineAvailabilityGroupListener',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/virtualMachineAvailabilityGroupListener:VirtualMachineAvailabilityGroupListener',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     availabilityGroupName = registerOutput<String?>('availabilityGroupName');
-    loadBalancerConfiguration = registerOutput<VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?>('loadBalancerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiSubnetIpConfigurations = registerOutput<List<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>?>('multiSubnetIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    loadBalancerConfiguration =
+        registerOutput<
+          VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?
+        >(
+          'loadBalancerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration
+                .fromMap,
+          ),
+        );
+    multiSubnetIpConfigurations =
+        registerOutput<
+          List<
+            VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+          >?
+        >(
+          'multiSubnetIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+                  .fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    replicas = registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerReplica>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    sqlVirtualMachineGroupId = registerOutput<String>('sqlVirtualMachineGroupId');
+    replicas =
+        registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>(
+          'replicas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerReplica.fromMap,
+            ),
+          ),
+        );
+    sqlVirtualMachineGroupId = registerOutput<String>(
+      'sqlVirtualMachineGroupId',
+    );
   }
 
   /// Creates a typed reference to an existing [VirtualMachineAvailabilityGroupListener] resource.
@@ -337,11 +425,48 @@ class VirtualMachineAvailabilityGroupListener extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     availabilityGroupName = registerOutput<String?>('availabilityGroupName');
-    loadBalancerConfiguration = registerOutput<VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?>('loadBalancerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiSubnetIpConfigurations = registerOutput<List<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>?>('multiSubnetIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    loadBalancerConfiguration =
+        registerOutput<
+          VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration?
+        >(
+          'loadBalancerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration
+                .fromMap,
+          ),
+        );
+    multiSubnetIpConfigurations =
+        registerOutput<
+          List<
+            VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+          >?
+        >(
+          'multiSubnetIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration
+                  .fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    replicas = registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineAvailabilityGroupListenerReplica>(guardedValue, (value) => VirtualMachineAvailabilityGroupListenerReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    sqlVirtualMachineGroupId = registerOutput<String>('sqlVirtualMachineGroupId');
+    replicas =
+        registerOutput<List<VirtualMachineAvailabilityGroupListenerReplica>>(
+          'replicas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineAvailabilityGroupListenerReplica.fromMap,
+            ),
+          ),
+        );
+    sqlVirtualMachineGroupId = registerOutput<String>(
+      'sqlVirtualMachineGroupId',
+    );
   }
 }

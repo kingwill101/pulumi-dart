@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Capability.
 /// {@endtemplate}
 /// {@macro pulumi_chaosstudio_capability_capability_args_doc}
-class CapabilityArgs {
+class const CapabilityArgs({
   /// The capability that should be applied to the Chaos Studio Target. For supported values please see this Chaos Studio [Fault Library](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-library). Changing this forces a new Chaos Studio Capability to be created.
-  final pulumi.Input<String> capabilityType;
+  required final pulumi.Input<String> capabilityType,
+
   /// The Chaos Studio Target that the capability should be applied to. Changing this forces a new Chaos Studio Capability to be created.
-  final pulumi.Input<String> chaosStudioTargetId;
-
-  /// Creates a new [CapabilityArgs].
-  /// [capabilityType] The capability that should be applied to the Chaos Studio Target. For supported values please see this Chaos Studio [Fault Library](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-library). Changing this forces a new Chaos Studio Capability to be created.
-  /// [chaosStudioTargetId] The Chaos Studio Target that the capability should be applied to. Changing this forces a new Chaos Studio Capability to be created.
-  const CapabilityArgs({
-    required this.capabilityType,
-    required this.chaosStudioTargetId,
-  });
-
+  required final pulumi.Input<String> chaosStudioTargetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilityType': capabilityType,
@@ -27,10 +20,16 @@ class CapabilityArgs {
     };
   }
 
-  factory CapabilityArgs.fromMap(Map<String, dynamic> map) {
-    return CapabilityArgs(
-      capabilityType: pulumi.Input.fromValue(map['capabilityType'] as String),
-      chaosStudioTargetId: pulumi.Input.fromValue(map['chaosStudioTargetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilityType: pulumi.decodeInput(
+        map['capabilityType'],
+        pulumi.decodeString,
+      ),
+      chaosStudioTargetId: pulumi.decodeInput(
+        map['chaosStudioTargetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,83 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKey.
-class GetKeyResult {
+class const GetKeyResult({
   /// The EC Curve name of this Key Vault Key.
-  final String? curve;
+  final String? curve,
+
   /// The RSA public exponent of this Key Vault Key.
-  final String? e;
+  final String? e,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// A list of JSON web key operations assigned to this Key Vault Key
-  final List<String>? keyOpts;
+  final List<String>? keyOpts,
+
   /// Specifies the Size of this Key Vault Key.
-  final int? keySize;
+  final int? keySize,
+
   /// Specifies the Key Type of this Key Vault Key
-  final String? keyType;
-  final String? keyVaultId;
+  final String? keyType,
+  final String? keyVaultId,
+
   /// The RSA modulus of this Key Vault Key.
-  final String? n;
-  final String? name;
+  final String? n,
+  final String? name,
+
   /// The OpenSSH encoded public key of this Key Vault Key.
-  final String? publicKeyOpenssh;
+  final String? publicKeyOpenssh,
+
   /// The PEM encoded public key of this Key Vault Key.
-  final String? publicKeyPem;
+  final String? publicKeyPem,
+
   /// The (Versioned) ID for this Key Vault Key. This property points to a specific version of a Key Vault Key, as such using this won't auto-rotate values if used in other Azure Services.
-  final String? resourceId;
+  final String? resourceId,
+
   /// The Versionless ID of the Key Vault Key. This property allows other Azure Services (that support it) to auto-rotate their value when the Key Vault Key is updated.
-  final String? resourceVersionlessId;
+  final String? resourceVersionlessId,
+
   /// A mapping of tags assigned to this Key Vault Key.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The current version of the Key Vault Key.
-  final String? version;
+  final String? version,
+
   /// The Base ID of the Key Vault Key.
-  final String? versionlessId;
+  final String? versionlessId,
+
   /// The EC X component of this Key Vault Key.
-  final String? x;
+  final String? x,
+
   /// The EC Y component of this Key Vault Key.
-  final String? y;
-
-  /// Creates a new [GetKeyResult].
-  /// [curve] The EC Curve name of this Key Vault Key.
-  /// [e] The RSA public exponent of this Key Vault Key.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [keyOpts] A list of JSON web key operations assigned to this Key Vault Key
-  /// [keySize] Specifies the Size of this Key Vault Key.
-  /// [keyType] Specifies the Key Type of this Key Vault Key
-  /// [keyVaultId] Optional.
-  /// [n] The RSA modulus of this Key Vault Key.
-  /// [name] Optional.
-  /// [publicKeyOpenssh] The OpenSSH encoded public key of this Key Vault Key.
-  /// [publicKeyPem] The PEM encoded public key of this Key Vault Key.
-  /// [resourceId] The (Versioned) ID for this Key Vault Key. This property points to a specific version of a Key Vault Key, as such using this won't auto-rotate values if used in other Azure Services.
-  /// [resourceVersionlessId] The Versionless ID of the Key Vault Key. This property allows other Azure Services (that support it) to auto-rotate their value when the Key Vault Key is updated.
-  /// [tags] A mapping of tags assigned to this Key Vault Key.
-  /// [version] The current version of the Key Vault Key.
-  /// [versionlessId] The Base ID of the Key Vault Key.
-  /// [x] The EC X component of this Key Vault Key.
-  /// [y] The EC Y component of this Key Vault Key.
-  const GetKeyResult({
-    this.curve,
-    this.e,
-    this.id,
-    this.keyOpts,
-    this.keySize,
-    this.keyType,
-    this.keyVaultId,
-    this.n,
-    this.name,
-    this.publicKeyOpenssh,
-    this.publicKeyPem,
-    this.resourceId,
-    this.resourceVersionlessId,
-    this.tags,
-    this.version,
-    this.versionlessId,
-    this.x,
-    this.y,
-  });
-
+  final String? y,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'curve': ?curve,
@@ -101,26 +77,44 @@ class GetKeyResult {
     };
   }
 
-  factory GetKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetKeyResult(
-      curve: (() { final guardedValue = map['curve']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      e: (() { final guardedValue = map['e']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyOpts: (() { final guardedValue = map['keyOpts']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      keySize: (() { final guardedValue = map['keySize']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      keyType: (() { final guardedValue = map['keyType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      n: (() { final guardedValue = map['n']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicKeyOpenssh: (() { final guardedValue = map['publicKeyOpenssh']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicKeyPem: (() { final guardedValue = map['publicKeyPem']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceVersionlessId: (() { final guardedValue = map['resourceVersionlessId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      versionlessId: (() { final guardedValue = map['versionlessId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      x: (() { final guardedValue = map['x']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      y: (() { final guardedValue = map['y']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      curve: pulumi.decodeOptional(map['curve'], pulumi.decodeString),
+      e: pulumi.decodeOptional(map['e'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      keyOpts: pulumi.decodeOptional(
+        map['keyOpts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      keySize: pulumi.decodeOptional(map['keySize'], pulumi.decodeInt),
+      keyType: pulumi.decodeOptional(map['keyType'], pulumi.decodeString),
+      keyVaultId: pulumi.decodeOptional(map['keyVaultId'], pulumi.decodeString),
+      n: pulumi.decodeOptional(map['n'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicKeyOpenssh: pulumi.decodeOptional(
+        map['publicKeyOpenssh'],
+        pulumi.decodeString,
+      ),
+      publicKeyPem: pulumi.decodeOptional(
+        map['publicKeyPem'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      resourceVersionlessId: pulumi.decodeOptional(
+        map['resourceVersionlessId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
+      versionlessId: pulumi.decodeOptional(
+        map['versionlessId'],
+        pulumi.decodeString,
+      ),
+      x: pulumi.decodeOptional(map['x'], pulumi.decodeString),
+      y: pulumi.decodeOptional(map['y'], pulumi.decodeString),
     );
   }
 }

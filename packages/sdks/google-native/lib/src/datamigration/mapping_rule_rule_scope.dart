@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The rule scope
-enum MappingRuleRuleScope implements pulumi.PulumiEnum<String> {
+enum MappingRuleRuleScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   databaseEntityTypeUnspecified("DATABASE_ENTITY_TYPE_UNSPECIFIED"),
   databaseEntityTypeSchema("DATABASE_ENTITY_TYPE_SCHEMA"),
   databaseEntityTypeTable("DATABASE_ENTITY_TYPE_TABLE"),
@@ -19,16 +20,26 @@ enum MappingRuleRuleScope implements pulumi.PulumiEnum<String> {
   databaseEntityTypeMaterializedView("DATABASE_ENTITY_TYPE_MATERIALIZED_VIEW"),
   databaseEntityTypeDatabase("DATABASE_ENTITY_TYPE_DATABASE");
 
-  const MappingRuleRuleScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MappingRuleRuleScope fromValue(String value) {
-    for (final item in MappingRuleRuleScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MappingRuleRuleScope value: $value');
-  }
+  static MappingRuleRuleScope fromValue(String value) => switch (value) {
+    "DATABASE_ENTITY_TYPE_UNSPECIFIED" => .databaseEntityTypeUnspecified,
+    "DATABASE_ENTITY_TYPE_SCHEMA" => .databaseEntityTypeSchema,
+    "DATABASE_ENTITY_TYPE_TABLE" => .databaseEntityTypeTable,
+    "DATABASE_ENTITY_TYPE_COLUMN" => .databaseEntityTypeColumn,
+    "DATABASE_ENTITY_TYPE_CONSTRAINT" => .databaseEntityTypeConstraint,
+    "DATABASE_ENTITY_TYPE_INDEX" => .databaseEntityTypeIndex,
+    "DATABASE_ENTITY_TYPE_TRIGGER" => .databaseEntityTypeTrigger,
+    "DATABASE_ENTITY_TYPE_VIEW" => .databaseEntityTypeView,
+    "DATABASE_ENTITY_TYPE_SEQUENCE" => .databaseEntityTypeSequence,
+    "DATABASE_ENTITY_TYPE_STORED_PROCEDURE" =>
+      .databaseEntityTypeStoredProcedure,
+    "DATABASE_ENTITY_TYPE_FUNCTION" => .databaseEntityTypeFunction,
+    "DATABASE_ENTITY_TYPE_SYNONYM" => .databaseEntityTypeSynonym,
+    "DATABASE_ENTITY_TYPE_DATABASE_PACKAGE" =>
+      .databaseEntityTypeDatabasePackage,
+    "DATABASE_ENTITY_TYPE_UDT" => .databaseEntityTypeUdt,
+    "DATABASE_ENTITY_TYPE_MATERIALIZED_VIEW" =>
+      .databaseEntityTypeMaterializedView,
+    "DATABASE_ENTITY_TYPE_DATABASE" => .databaseEntityTypeDatabase,
+    _ => throw ArgumentError('Unknown MappingRuleRuleScope value: $value'),
+  };
 }

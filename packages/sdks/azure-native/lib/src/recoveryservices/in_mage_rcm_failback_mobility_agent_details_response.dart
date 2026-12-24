@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMageRcmFailback mobility agent details.
-class InMageRcmFailbackMobilityAgentDetailsResponse {
+class const InMageRcmFailbackMobilityAgentDetailsResponse({
   /// The agent version expiry date.
-  final pulumi.Input<String> agentVersionExpiryDate;
+  required final pulumi.Input<String> agentVersionExpiryDate,
+
   /// The driver version.
-  final pulumi.Input<String> driverVersion;
+  required final pulumi.Input<String> driverVersion,
+
   /// The driver version expiry date.
-  final pulumi.Input<String> driverVersionExpiryDate;
+  required final pulumi.Input<String> driverVersionExpiryDate,
+
   /// A value indicating whether agent is upgradeable or not.
-  final pulumi.Input<String> isUpgradeable;
+  required final pulumi.Input<String> isUpgradeable,
+
   /// The time of the last heartbeat received from the agent.
-  final pulumi.Input<String> lastHeartbeatUtc;
+  required final pulumi.Input<String> lastHeartbeatUtc,
+
   /// The latest upgradeable version available without reboot.
-  final pulumi.Input<String> latestUpgradableVersionWithoutReboot;
+  required final pulumi.Input<String> latestUpgradableVersionWithoutReboot,
+
   /// The latest agent version available.
-  final pulumi.Input<String> latestVersion;
+  required final pulumi.Input<String> latestVersion,
+
   /// The whether update is possible or not.
-  final pulumi.Input<List<String>> reasonsBlockingUpgrade;
+  required final pulumi.Input<List<String>> reasonsBlockingUpgrade,
+
   /// The agent version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [InMageRcmFailbackMobilityAgentDetailsResponse].
-  /// [agentVersionExpiryDate] The agent version expiry date.
-  /// [driverVersion] The driver version.
-  /// [driverVersionExpiryDate] The driver version expiry date.
-  /// [isUpgradeable] A value indicating whether agent is upgradeable or not.
-  /// [lastHeartbeatUtc] The time of the last heartbeat received from the agent.
-  /// [latestUpgradableVersionWithoutReboot] The latest upgradeable version available without reboot.
-  /// [latestVersion] The latest agent version available.
-  /// [reasonsBlockingUpgrade] The whether update is possible or not.
-  /// [version] The agent version.
-  const InMageRcmFailbackMobilityAgentDetailsResponse({
-    required this.agentVersionExpiryDate,
-    required this.driverVersion,
-    required this.driverVersionExpiryDate,
-    required this.isUpgradeable,
-    required this.lastHeartbeatUtc,
-    required this.latestUpgradableVersionWithoutReboot,
-    required this.latestVersion,
-    required this.reasonsBlockingUpgrade,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentVersionExpiryDate': agentVersionExpiryDate,
@@ -52,24 +38,49 @@ class InMageRcmFailbackMobilityAgentDetailsResponse {
       'driverVersionExpiryDate': driverVersionExpiryDate,
       'isUpgradeable': isUpgradeable,
       'lastHeartbeatUtc': lastHeartbeatUtc,
-      'latestUpgradableVersionWithoutReboot': latestUpgradableVersionWithoutReboot,
+      'latestUpgradableVersionWithoutReboot':
+          latestUpgradableVersionWithoutReboot,
       'latestVersion': latestVersion,
       'reasonsBlockingUpgrade': reasonsBlockingUpgrade,
       'version': version,
     };
   }
 
-  factory InMageRcmFailbackMobilityAgentDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageRcmFailbackMobilityAgentDetailsResponse(
-      agentVersionExpiryDate: pulumi.Input.fromValue(map['agentVersionExpiryDate'] as String),
-      driverVersion: pulumi.Input.fromValue(map['driverVersion'] as String),
-      driverVersionExpiryDate: pulumi.Input.fromValue(map['driverVersionExpiryDate'] as String),
-      isUpgradeable: pulumi.Input.fromValue(map['isUpgradeable'] as String),
-      lastHeartbeatUtc: pulumi.Input.fromValue(map['lastHeartbeatUtc'] as String),
-      latestUpgradableVersionWithoutReboot: pulumi.Input.fromValue(map['latestUpgradableVersionWithoutReboot'] as String),
-      latestVersion: pulumi.Input.fromValue(map['latestVersion'] as String),
-      reasonsBlockingUpgrade: pulumi.Input.fromValue((map['reasonsBlockingUpgrade'] as List).cast<String>()),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentVersionExpiryDate: pulumi.decodeInput(
+        map['agentVersionExpiryDate'],
+        pulumi.decodeString,
+      ),
+      driverVersion: pulumi.decodeInput(
+        map['driverVersion'],
+        pulumi.decodeString,
+      ),
+      driverVersionExpiryDate: pulumi.decodeInput(
+        map['driverVersionExpiryDate'],
+        pulumi.decodeString,
+      ),
+      isUpgradeable: pulumi.decodeInput(
+        map['isUpgradeable'],
+        pulumi.decodeString,
+      ),
+      lastHeartbeatUtc: pulumi.decodeInput(
+        map['lastHeartbeatUtc'],
+        pulumi.decodeString,
+      ),
+      latestUpgradableVersionWithoutReboot: pulumi.decodeInput(
+        map['latestUpgradableVersionWithoutReboot'],
+        pulumi.decodeString,
+      ),
+      latestVersion: pulumi.decodeInput(
+        map['latestVersion'],
+        pulumi.decodeString,
+      ),
+      reasonsBlockingUpgrade: pulumi.decodeInput(
+        map['reasonsBlockingUpgrade'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction {
+class const GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction({
   /// Set of routing policy names to associate when the conditions match.
-  final pulumi.Input<List<String>> associateRoutingPolicies;
-
-  /// Creates a new [GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction].
-  /// [associateRoutingPolicies] Set of routing policy names to associate when the conditions match.
-  const GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction({
-    required this.associateRoutingPolicies,
-  });
-
+  required final pulumi.Input<List<String>> associateRoutingPolicies,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associateRoutingPolicies': associateRoutingPolicies,
     };
   }
 
-  factory GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction(
-      associateRoutingPolicies: pulumi.Input.fromValue((map['associateRoutingPolicies'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associateRoutingPolicies: pulumi.decodeInput(
+        map['associateRoutingPolicies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

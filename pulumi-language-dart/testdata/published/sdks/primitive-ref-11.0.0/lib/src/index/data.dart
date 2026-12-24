@@ -2,30 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Data {
-  final pulumi.Input<List<bool>> boolArray;
-  final pulumi.Input<bool> boolean;
-  final pulumi.Input<double> float;
-  final pulumi.Input<int> integer;
-  final pulumi.Input<String> string_;
-  final pulumi.Input<Map<String, String>> stringMap;
-
-  /// Creates a new [Data].
-  /// [boolArray] Required.
-  /// [boolean] Required.
-  /// [float] Required.
-  /// [integer] Required.
-  /// [string_] Required.
-  /// [stringMap] Required.
-  const Data({
-    required this.boolArray,
-    required this.boolean,
-    required this.float,
-    required this.integer,
-    required this.string_,
-    required this.stringMap,
-  });
-
+class const Data({
+  required final pulumi.Input<List<bool>> boolArray,
+  required final pulumi.Input<bool> boolean,
+  required final pulumi.Input<double> float,
+  required final pulumi.Input<int> integer,
+  required final pulumi.Input<String> string_,
+  required final pulumi.Input<Map<String, String>> stringMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'boolArray': boolArray,
@@ -37,14 +21,14 @@ class Data {
     };
   }
 
-  factory Data.fromMap(Map<String, dynamic> map) {
-    return Data(
-      boolArray: pulumi.Input.fromValue((map['boolArray'] as List).cast<bool>()),
-      boolean: pulumi.Input.fromValue(map['boolean'] as bool),
-      float: pulumi.Input.fromValue((map['float'] as num).toDouble()),
-      integer: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['integer'])),
-      string_: pulumi.Input.fromValue(map['string'] as String),
-      stringMap: pulumi.Input.fromValue((map['stringMap'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boolArray: pulumi.decodeInput(map['boolArray'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      boolean: pulumi.decodeInput(map['boolean'], pulumi.decodeBool),
+      float: pulumi.decodeInput(map['float'], pulumi.decodeNumber),
+      integer: pulumi.decodeInput(map['integer'], pulumi.decodeInt),
+      string_: pulumi.decodeInput(map['string'], pulumi.decodeString),
+      stringMap: pulumi.decodeInput(map['stringMap'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
     );
   }
 }

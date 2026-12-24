@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The upgrade to apply to a ManagedCluster.
-class ManagedClusterUpgradeSpec {
+class const ManagedClusterUpgradeSpec({
   /// The Kubernetes version to upgrade the member clusters to.
-  final pulumi.Input<String?>? kubernetesVersion;
+  final pulumi.Input<String?>? kubernetesVersion,
+
   /// ManagedClusterUpgradeType is the type of upgrade to be applied.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [ManagedClusterUpgradeSpec].
-  /// [kubernetesVersion] The Kubernetes version to upgrade the member clusters to.
-  /// [type] ManagedClusterUpgradeType is the type of upgrade to be applied.
-  const ManagedClusterUpgradeSpec({
-    this.kubernetesVersion,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kubernetesVersion': ?kubernetesVersion,
@@ -24,10 +17,13 @@ class ManagedClusterUpgradeSpec {
     };
   }
 
-  factory ManagedClusterUpgradeSpec.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterUpgradeSpec(
-      kubernetesVersion: (() { final guardedValue = map['kubernetesVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubernetesVersion: pulumi.decodeOptionalInput(
+        map['kubernetesVersion'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

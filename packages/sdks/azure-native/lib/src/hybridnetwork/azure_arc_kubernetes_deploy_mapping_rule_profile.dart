@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'helm_mapping_rule_profile.dart';
 
 /// Azure arc kubernetes deploy mapping rule profile.
-class AzureArcKubernetesDeployMappingRuleProfile {
+class const AzureArcKubernetesDeployMappingRuleProfile({
   /// The application enablement.
-  final pulumi.Input<dynamic>? applicationEnablement;
+  final pulumi.Input<dynamic>? applicationEnablement,
+
   /// The helm mapping rule profile.
-  final pulumi.Input<HelmMappingRuleProfile?>? helmMappingRuleProfile;
-
-  /// Creates a new [AzureArcKubernetesDeployMappingRuleProfile].
-  /// [applicationEnablement] The application enablement.
-  /// [helmMappingRuleProfile] The helm mapping rule profile.
-  const AzureArcKubernetesDeployMappingRuleProfile({
-    this.applicationEnablement,
-    this.helmMappingRuleProfile,
-  });
-
+  final pulumi.Input<HelmMappingRuleProfile?>? helmMappingRuleProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationEnablement': ?applicationEnablement,
-      'helmMappingRuleProfile': ?pulumi.Input.mapOptionalInputValue<HelmMappingRuleProfile, Map<String, dynamic>>(helmMappingRuleProfile, (value) => value.toMap()),
+      'helmMappingRuleProfile':
+          ?pulumi.Input.mapOptionalInputValue<
+            HelmMappingRuleProfile,
+            Map<String, dynamic>
+          >(helmMappingRuleProfile, (value) => value.toMap()),
     };
   }
 
-  factory AzureArcKubernetesDeployMappingRuleProfile.fromMap(Map<String, dynamic> map) {
-    return AzureArcKubernetesDeployMappingRuleProfile(
-      applicationEnablement: (() { final guardedValue = map['applicationEnablement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      helmMappingRuleProfile: (() { final guardedValue = map['helmMappingRuleProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(HelmMappingRuleProfile.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationEnablement: pulumi.decodeOptionalInput(
+        map['applicationEnablement'],
+        (value) => value,
+      ),
+      helmMappingRuleProfile: pulumi.decodeOptionalObjectInput(
+        map['helmMappingRuleProfile'],
+        HelmMappingRuleProfile.fromMap,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The lab security profile.
-class SecurityProfileResponse {
+class const SecurityProfileResponse({
   /// Whether any user or only specified users can register to a lab.
-  final pulumi.Input<String?>? openAccess;
+  final pulumi.Input<String?>? openAccess,
+
   /// The registration code for the lab.
-  final pulumi.Input<String> registrationCode;
-
-  /// Creates a new [SecurityProfileResponse].
-  /// [openAccess] Whether any user or only specified users can register to a lab.
-  /// [registrationCode] The registration code for the lab.
-  const SecurityProfileResponse({
-    this.openAccess,
-    required this.registrationCode,
-  });
-
+  required final pulumi.Input<String> registrationCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'openAccess': ?openAccess,
@@ -24,10 +17,16 @@ class SecurityProfileResponse {
     };
   }
 
-  factory SecurityProfileResponse.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileResponse(
-      openAccess: (() { final guardedValue = map['openAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationCode: pulumi.Input.fromValue(map['registrationCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      openAccess: pulumi.decodeOptionalInput(
+        map['openAccess'],
+        pulumi.decodeString,
+      ),
+      registrationCode: pulumi.decodeInput(
+        map['registrationCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The blockchain type of the node.
-enum BlockchainNodeBlockchainType implements pulumi.PulumiEnum<String> {
+enum BlockchainNodeBlockchainType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   blockchainTypeUnspecified("BLOCKCHAIN_TYPE_UNSPECIFIED"),
   ethereum("ETHEREUM");
 
-  const BlockchainNodeBlockchainType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BlockchainNodeBlockchainType fromValue(String value) {
-    for (final item in BlockchainNodeBlockchainType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BlockchainNodeBlockchainType value: $value');
-  }
+  static BlockchainNodeBlockchainType fromValue(String value) =>
+      switch (value) {
+        "BLOCKCHAIN_TYPE_UNSPECIFIED" => .blockchainTypeUnspecified,
+        "ETHEREUM" => .ethereum,
+        _ => throw ArgumentError(
+          'Unknown BlockchainNodeBlockchainType value: $value',
+        ),
+      };
 }

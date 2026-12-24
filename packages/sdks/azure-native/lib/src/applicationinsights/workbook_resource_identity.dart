@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity used for BYOS
-class WorkbookResourceIdentity {
+class const WorkbookResourceIdentity({
   /// Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
-  final pulumi.Input<dynamic> type;
+  required final pulumi.Input<dynamic> type,
+
   /// The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests.
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [WorkbookResourceIdentity].
-  /// [type] Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
-  /// [userAssignedIdentities] The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests.
-  const WorkbookResourceIdentity({
-    required this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': type,
@@ -24,10 +17,13 @@ class WorkbookResourceIdentity {
     };
   }
 
-  factory WorkbookResourceIdentity.fromMap(Map<String, dynamic> map) {
-    return WorkbookResourceIdentity(
-      type: pulumi.Input.fromValue(map['type']),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], (value) => value),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

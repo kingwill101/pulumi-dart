@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementLockAtResourceGroupLevel.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_management_lock_at_resource_group_level_args_doc}
-class GetManagementLockAtResourceGroupLevelArgs {
+class const GetManagementLockAtResourceGroupLevelArgs({
   /// The name of the lock to get.
-  final pulumi.Input<String> lockName;
+  required final pulumi.Input<String> lockName,
+
   /// The name of the locked resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagementLockAtResourceGroupLevelArgs].
-  /// [lockName] The name of the lock to get.
-  /// [resourceGroupName] The name of the locked resource group.
-  const GetManagementLockAtResourceGroupLevelArgs({
-    required this.lockName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lockName': lockName,
@@ -27,10 +20,13 @@ class GetManagementLockAtResourceGroupLevelArgs {
     };
   }
 
-  factory GetManagementLockAtResourceGroupLevelArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementLockAtResourceGroupLevelArgs(
-      lockName: pulumi.Input.fromValue(map['lockName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lockName: pulumi.decodeInput(map['lockName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

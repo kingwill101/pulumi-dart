@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkConnectionMonitorTestGroup {
+class const NetworkConnectionMonitorTestGroup({
   /// A list of destination endpoint names.
-  final pulumi.Input<List<String>> destinationEndpoints;
+  required final pulumi.Input<List<String>> destinationEndpoints,
+
   /// Should the test group be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The name of the test group for the Network Connection Monitor.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A list of source endpoint names.
-  final pulumi.Input<List<String>> sourceEndpoints;
+  required final pulumi.Input<List<String>> sourceEndpoints,
+
   /// A list of test configuration names.
-  final pulumi.Input<List<String>> testConfigurationNames;
-
-  /// Creates a new [NetworkConnectionMonitorTestGroup].
-  /// [destinationEndpoints] A list of destination endpoint names.
-  /// [enabled] Should the test group be enabled? Defaults to `true`.
-  /// [name] The name of the test group for the Network Connection Monitor.
-  /// [sourceEndpoints] A list of source endpoint names.
-  /// [testConfigurationNames] A list of test configuration names.
-  const NetworkConnectionMonitorTestGroup({
-    required this.destinationEndpoints,
-    this.enabled,
-    required this.name,
-    required this.sourceEndpoints,
-    required this.testConfigurationNames,
-  });
-
+  required final pulumi.Input<List<String>> testConfigurationNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationEndpoints': destinationEndpoints,
@@ -38,13 +28,22 @@ class NetworkConnectionMonitorTestGroup {
     };
   }
 
-  factory NetworkConnectionMonitorTestGroup.fromMap(Map<String, dynamic> map) {
-    return NetworkConnectionMonitorTestGroup(
-      destinationEndpoints: pulumi.Input.fromValue((map['destinationEndpoints'] as List).cast<String>()),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sourceEndpoints: pulumi.Input.fromValue((map['sourceEndpoints'] as List).cast<String>()),
-      testConfigurationNames: pulumi.Input.fromValue((map['testConfigurationNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationEndpoints: pulumi.decodeInput(
+        map['destinationEndpoints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sourceEndpoints: pulumi.decodeInput(
+        map['sourceEndpoints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      testConfigurationNames: pulumi.decodeInput(
+        map['testConfigurationNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 import 'provider_terraform_config_result.dart';
 
@@ -9,14 +10,19 @@ import 'provider_terraform_config_result.dart';
 class ProviderProvider extends pulumi.ProviderResource {
   /// The API key for operations. Alternatively, can be configured using the `CLOUDFLARE_API_KEY` environment variable. API keys are [now considered legacy by Cloudflare](https://developers.cloudflare.com/fundamentals/api/get-started/keys/#limitations), API tokens should be used instead. Must provide only one of `apiKey`, `apiToken`, `apiUserServiceKey`.
   late final pulumi.Output<String?> apiKey;
+
   /// The API Token for operations. Alternatively, can be configured using the `CLOUDFLARE_API_TOKEN` environment variable. Must provide only one of `apiKey`, `apiToken`, `apiUserServiceKey`.
   late final pulumi.Output<String?> apiToken;
+
   /// A special Cloudflare API key good for a restricted set of endpoints. Alternatively, can be configured using the `CLOUDFLARE_API_USER_SERVICE_KEY` environment variable. Must provide only one of `apiKey`, `apiToken`, `apiUserServiceKey`.
   late final pulumi.Output<String?> apiUserServiceKey;
+
   /// Value to override the default HTTP client base URL. Alternatively, can be configured using the `baseUrl` environment variable.
   late final pulumi.Output<String?> baseUrl;
+
   /// A registered Cloudflare email address. Alternatively, can be configured using the `CLOUDFLARE_EMAIL` environment variable. Required when using `apiKey`. Conflicts with `apiToken`.
   late final pulumi.Output<String?> email;
+
   /// A value appended to the HTTP User Agent sent with every API call, used to identify the tool making the request. Defaults to `pulumi/&lt;version&gt;`. Set it to a value of your own to identify your traffic differently, or to the empty string to remove the Pulumi identifier entirely. Alternatively, can be configured using the `CLOUDFLARE_USER_AGENT_OPERATOR_SUFFIX` environment variable.
   late final pulumi.Output<String?> userAgentOperatorSuffix;
 
@@ -29,18 +35,27 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'apiToken', 'apiUserServiceKey'],
-        ) {
+         'cloudflare',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const [
+           'apiKey',
+           'apiToken',
+           'apiUserServiceKey',
+         ],
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     apiToken = registerOutput<String?>('apiToken', isSecret: true);
-    apiUserServiceKey = registerOutput<String?>('apiUserServiceKey', isSecret: true);
+    apiUserServiceKey = registerOutput<String?>(
+      'apiUserServiceKey',
+      isSecret: true,
+    );
     baseUrl = registerOutput<String?>('baseUrl');
     email = registerOutput<String?>('email');
-    userAgentOperatorSuffix = registerOutput<String?>('userAgentOperatorSuffix');
+    userAgentOperatorSuffix = registerOutput<String?>(
+      'userAgentOperatorSuffix',
+    );
   }
 
   /// This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.

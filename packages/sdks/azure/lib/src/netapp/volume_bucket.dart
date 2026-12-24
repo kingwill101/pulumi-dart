@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_bucket_args.dart';
 import 'volume_bucket_file_system_nfs_user.dart';
 import 'volume_bucket_key_vault.dart';
@@ -935,24 +936,34 @@ import 'volume_bucket_state.dart';
 class VolumeBucket extends pulumi.CustomResource {
   /// The CIFS username used by the bucket when accessing volume data over SMB. Exactly one of `fileSystemNfsUser` or `fileSystemCifsUsername` must be specified.
   late final pulumi.Output<String?> fileSystemCifsUsername;
+
   /// A `fileSystemNfsUser` block as defined below. Exactly one of `fileSystemNfsUser` or `fileSystemCifsUsername` must be specified.
   late final pulumi.Output<VolumeBucketFileSystemNfsUser?> fileSystemNfsUser;
+
   /// A `keyVault` block as defined below. Used to store the generated bucket credentials in Azure Key Vault.
   late final pulumi.Output<VolumeBucketKeyVault?> keyVault;
+
   /// The S3-compatible name of the bucket. Must be 3-63 characters long, DNS-compliant (lowercase letters, digits, hyphens or periods), must start and end with a letter or number and must not look like an IPv4 address. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The volume sub-path mounted inside the bucket. Defaults to `/`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> path;
+
   /// The bucket permission level. Possible values are `ReadOnly` and `ReadWrite`. Defaults to `ReadOnly`.
   late final pulumi.Output<String?> permissions;
+
   /// The Common Name (CN) of the bucket server certificate.
   late final pulumi.Output<String> serverCertificateCommonName;
+
   /// The expiry date of the bucket server certificate, in RFC3339 format.
   late final pulumi.Output<String> serverCertificateExpiryDate;
+
   /// The IP address that backs the bucket endpoint.
   late final pulumi.Output<String> serverIpAddress;
+
   /// The credentials status of the bucket. Possible values are `NoCredentialsSet`, `CredentialsExpired` and `Active`.
   late final pulumi.Output<String> status;
+
   /// The ARM ID of the parent NetApp Volume the bucket attaches to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> volumeId;
 
@@ -965,19 +976,33 @@ class VolumeBucket extends pulumi.CustomResource {
     VolumeBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeBucket:VolumeBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:netapp/volumeBucket:VolumeBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     fileSystemCifsUsername = registerOutput<String?>('fileSystemCifsUsername');
-    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>('fileSystemNfsUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketFileSystemNfsUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVault = registerOutput<VolumeBucketKeyVault?>('keyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>(
+      'fileSystemNfsUser',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VolumeBucketFileSystemNfsUser.fromMap,
+      ),
+    );
+    keyVault = registerOutput<VolumeBucketKeyVault?>(
+      'keyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeBucketKeyVault.fromMap),
+    );
     this.name = registerOutput<String>('name');
     path = registerOutput<String?>('path');
     permissions = registerOutput<String?>('permissions');
-    serverCertificateCommonName = registerOutput<String>('serverCertificateCommonName');
-    serverCertificateExpiryDate = registerOutput<String>('serverCertificateExpiryDate');
+    serverCertificateCommonName = registerOutput<String>(
+      'serverCertificateCommonName',
+    );
+    serverCertificateExpiryDate = registerOutput<String>(
+      'serverCertificateExpiryDate',
+    );
     serverIpAddress = registerOutput<String>('serverIpAddress');
     status = registerOutput<String>('status');
     volumeId = registerOutput<String>('volumeId');
@@ -1002,19 +1027,33 @@ class VolumeBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeBucket:VolumeBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:netapp/volumeBucket:VolumeBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fileSystemCifsUsername = registerOutput<String?>('fileSystemCifsUsername');
-    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>('fileSystemNfsUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketFileSystemNfsUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVault = registerOutput<VolumeBucketKeyVault?>('keyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>(
+      'fileSystemNfsUser',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VolumeBucketFileSystemNfsUser.fromMap,
+      ),
+    );
+    keyVault = registerOutput<VolumeBucketKeyVault?>(
+      'keyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeBucketKeyVault.fromMap),
+    );
     this.name = registerOutput<String>('name');
     path = registerOutput<String?>('path');
     permissions = registerOutput<String?>('permissions');
-    serverCertificateCommonName = registerOutput<String>('serverCertificateCommonName');
-    serverCertificateExpiryDate = registerOutput<String>('serverCertificateExpiryDate');
+    serverCertificateCommonName = registerOutput<String>(
+      'serverCertificateCommonName',
+    );
+    serverCertificateExpiryDate = registerOutput<String>(
+      'serverCertificateExpiryDate',
+    );
     serverIpAddress = registerOutput<String>('serverIpAddress');
     status = registerOutput<String>('status');
     volumeId = registerOutput<String>('volumeId');
@@ -1030,13 +1069,27 @@ class VolumeBucket extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fileSystemCifsUsername = registerOutput<String?>('fileSystemCifsUsername');
-    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>('fileSystemNfsUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketFileSystemNfsUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVault = registerOutput<VolumeBucketKeyVault?>('keyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeBucketKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    fileSystemNfsUser = registerOutput<VolumeBucketFileSystemNfsUser?>(
+      'fileSystemNfsUser',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VolumeBucketFileSystemNfsUser.fromMap,
+      ),
+    );
+    keyVault = registerOutput<VolumeBucketKeyVault?>(
+      'keyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeBucketKeyVault.fromMap),
+    );
+    name = registerOutput<String>('name');
     path = registerOutput<String?>('path');
     permissions = registerOutput<String?>('permissions');
-    serverCertificateCommonName = registerOutput<String>('serverCertificateCommonName');
-    serverCertificateExpiryDate = registerOutput<String>('serverCertificateExpiryDate');
+    serverCertificateCommonName = registerOutput<String>(
+      'serverCertificateCommonName',
+    );
+    serverCertificateExpiryDate = registerOutput<String>(
+      'serverCertificateExpiryDate',
+    );
     serverIpAddress = registerOutput<String>('serverIpAddress');
     status = registerOutput<String>('status');
     volumeId = registerOutput<String>('volumeId');

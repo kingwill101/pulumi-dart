@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterClusterAutoscalerConfiguration {
-  final pulumi.Input<List<String>?>? expanders;
-  final pulumi.Input<String?>? scaleDownUnneededTime;
-  final pulumi.Input<double?>? scaleDownUtilizationThreshold;
-
-  /// Creates a new [GetKubernetesClusterClusterAutoscalerConfiguration].
-  /// [expanders] Optional.
-  /// [scaleDownUnneededTime] Optional.
-  /// [scaleDownUtilizationThreshold] Optional.
-  const GetKubernetesClusterClusterAutoscalerConfiguration({
-    this.expanders,
-    this.scaleDownUnneededTime,
-    this.scaleDownUtilizationThreshold,
-  });
-
+class const GetKubernetesClusterClusterAutoscalerConfiguration({
+  final pulumi.Input<List<String>?>? expanders,
+  final pulumi.Input<String?>? scaleDownUnneededTime,
+  final pulumi.Input<double?>? scaleDownUtilizationThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expanders': ?expanders,
@@ -25,11 +15,20 @@ class GetKubernetesClusterClusterAutoscalerConfiguration {
     };
   }
 
-  factory GetKubernetesClusterClusterAutoscalerConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterClusterAutoscalerConfiguration(
-      expanders: (() { final guardedValue = map['expanders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      scaleDownUnneededTime: (() { final guardedValue = map['scaleDownUnneededTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scaleDownUtilizationThreshold: (() { final guardedValue = map['scaleDownUtilizationThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expanders: pulumi.decodeOptionalInput(
+        map['expanders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scaleDownUnneededTime: pulumi.decodeOptionalInput(
+        map['scaleDownUnneededTime'],
+        pulumi.decodeString,
+      ),
+      scaleDownUtilizationThreshold: pulumi.decodeOptionalInput(
+        map['scaleDownUtilizationThreshold'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

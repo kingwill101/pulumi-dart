@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Location of output file(s) in a Cloud Storage bucket.
-class OutputType {
+class const OutputType({
   /// URI for the output file(s). For example, `gs://my-bucket/outputs/`. If empty, the value is populated from Job.output_uri. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats).
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [OutputType].
-  /// [uri] URI for the output file(s). For example, `gs://my-bucket/outputs/`. If empty, the value is populated from Job.output_uri. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats).
-  const OutputType({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory OutputType.fromMap(Map<String, dynamic> map) {
-    return OutputType(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

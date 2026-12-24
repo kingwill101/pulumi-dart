@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nat_gateway_public_ip_prefix_association_args.dart';
 import 'nat_gateway_public_ip_prefix_association_state.dart';
 
@@ -575,6 +576,7 @@ import 'nat_gateway_public_ip_prefix_association_state.dart';
 class NatGatewayPublicIpPrefixAssociation extends pulumi.CustomResource {
   /// The ID of the NAT Gateway. Changing this forces a new resource to be created.
   late final pulumi.Output<String> natGatewayId;
+
   /// The ID of the Public IP Prefix which this NAT Gateway should be connected to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When `natGatewayId` references a NAT Gateway with SKU `Standard`, `publicIpPrefixId` must reference a Public IP Prefix with SKU `Standard`. When `natGatewayId` references a NAT Gateway with SKU `StandardV2`, `publicIpPrefixId` must reference a Public IP Prefix with SKU `StandardV2`.
@@ -591,11 +593,11 @@ class NatGatewayPublicIpPrefixAssociation extends pulumi.CustomResource {
     NatGatewayPublicIpPrefixAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/natGatewayPublicIpPrefixAssociation:NatGatewayPublicIpPrefixAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/natGatewayPublicIpPrefixAssociation:NatGatewayPublicIpPrefixAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     natGatewayId = registerOutput<String>('natGatewayId');
     publicIpPrefixId = registerOutput<String>('publicIpPrefixId');
   }
@@ -619,11 +621,11 @@ class NatGatewayPublicIpPrefixAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/natGatewayPublicIpPrefixAssociation:NatGatewayPublicIpPrefixAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/natGatewayPublicIpPrefixAssociation:NatGatewayPublicIpPrefixAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     natGatewayId = registerOutput<String>('natGatewayId');
     publicIpPrefixId = registerOutput<String>('publicIpPrefixId');
   }

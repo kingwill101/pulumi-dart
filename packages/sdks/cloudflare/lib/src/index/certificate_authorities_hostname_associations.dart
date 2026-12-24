@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_authorities_hostname_associations_args.dart';
 import 'certificate_authorities_hostname_associations_state.dart';
 
@@ -142,8 +143,10 @@ import 'certificate_authorities_hostname_associations_state.dart';
 class CertificateAuthoritiesHostnameAssociations extends pulumi.CustomResource {
   /// Unordered set of hostnames. Hostnames are stored as lowercase punycode.
   late final pulumi.Output<List<String>?> hostnames;
+
   /// The UUID for a certificate that was uploaded to the mTLS Certificate Management endpoint. If no mtls*certificate*id is given, the hostnames will be associated to your active Cloudflare Managed CA.
   late final pulumi.Output<String?> mtlsCertificateId;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -156,12 +159,18 @@ class CertificateAuthoritiesHostnameAssociations extends pulumi.CustomResource {
     CertificateAuthoritiesHostnameAssociationsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/certificateAuthoritiesHostnameAssociations:CertificateAuthoritiesHostnameAssociations',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/certificateAuthoritiesHostnameAssociations:CertificateAuthoritiesHostnameAssociations',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     mtlsCertificateId = registerOutput<String?>('mtlsCertificateId');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -185,12 +194,18 @@ class CertificateAuthoritiesHostnameAssociations extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/certificateAuthoritiesHostnameAssociations:CertificateAuthoritiesHostnameAssociations',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/certificateAuthoritiesHostnameAssociations:CertificateAuthoritiesHostnameAssociations',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     mtlsCertificateId = registerOutput<String?>('mtlsCertificateId');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -204,7 +219,13 @@ class CertificateAuthoritiesHostnameAssociations extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     mtlsCertificateId = registerOutput<String?>('mtlsCertificateId');
     zoneId = registerOutput<String>('zoneId');
   }

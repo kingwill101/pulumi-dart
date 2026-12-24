@@ -1,66 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_assignment_filter_properties.dart';
 
 /// {@template pulumi_maintenance_configuration_assignment_parent_args_doc}
 /// The set of arguments for ConfigurationAssignmentParent.
 /// {@endtemplate}
 /// {@macro pulumi_maintenance_configuration_assignment_parent_args_doc}
-class ConfigurationAssignmentParentArgs {
+class const ConfigurationAssignmentParentArgs({
   /// The name of the ConfigurationAssignment
-  final pulumi.Input<String?>? configurationAssignmentName;
+  final pulumi.Input<String?>? configurationAssignmentName,
+
   /// Properties of the configuration assignment
-  final pulumi.Input<ConfigurationAssignmentFilterProperties?>? filter;
+  final pulumi.Input<ConfigurationAssignmentFilterProperties?>? filter,
+
   /// Location of the resource
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The maintenance configuration Id
-  final pulumi.Input<String?>? maintenanceConfigurationId;
+  final pulumi.Input<String?>? maintenanceConfigurationId,
+
   /// Resource provider name
-  final pulumi.Input<String> providerName;
+  required final pulumi.Input<String> providerName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The unique resourceId
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Resource name
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// Resource parent name
-  final pulumi.Input<String> resourceParentName;
+  required final pulumi.Input<String> resourceParentName,
+
   /// Resource parent type
-  final pulumi.Input<String> resourceParentType;
+  required final pulumi.Input<String> resourceParentType,
+
   /// Resource type
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [ConfigurationAssignmentParentArgs].
-  /// [configurationAssignmentName] The name of the ConfigurationAssignment
-  /// [filter] Properties of the configuration assignment
-  /// [location] Location of the resource
-  /// [maintenanceConfigurationId] The maintenance configuration Id
-  /// [providerName] Resource provider name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceId] The unique resourceId
-  /// [resourceName] Resource name
-  /// [resourceParentName] Resource parent name
-  /// [resourceParentType] Resource parent type
-  /// [resourceType] Resource type
-  const ConfigurationAssignmentParentArgs({
-    this.configurationAssignmentName,
-    this.filter,
-    this.location,
-    this.maintenanceConfigurationId,
-    required this.providerName,
-    required this.resourceGroupName,
-    this.resourceId,
-    required this.resourceName,
-    required this.resourceParentName,
-    required this.resourceParentType,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationAssignmentName': ?configurationAssignmentName,
-      'filter': ?pulumi.Input.mapOptionalInputValue<ConfigurationAssignmentFilterProperties, Map<String, dynamic>>(filter, (value) => value.toMap()),
+      'filter':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationAssignmentFilterProperties,
+            Map<String, dynamic>
+          >(filter, (value) => value.toMap()),
       'location': ?location,
       'maintenanceConfigurationId': ?maintenanceConfigurationId,
       'providerName': providerName,
@@ -73,19 +62,52 @@ class ConfigurationAssignmentParentArgs {
     };
   }
 
-  factory ConfigurationAssignmentParentArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigurationAssignmentParentArgs(
-      configurationAssignmentName: (() { final guardedValue = map['configurationAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationAssignmentFilterProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maintenanceConfigurationId: (() { final guardedValue = map['maintenanceConfigurationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providerName: pulumi.Input.fromValue(map['providerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      resourceParentName: pulumi.Input.fromValue(map['resourceParentName'] as String),
-      resourceParentType: pulumi.Input.fromValue(map['resourceParentType'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationAssignmentName: pulumi.decodeOptionalInput(
+        map['configurationAssignmentName'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalObjectInput(
+        map['filter'],
+        ConfigurationAssignmentFilterProperties.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      maintenanceConfigurationId: pulumi.decodeOptionalInput(
+        map['maintenanceConfigurationId'],
+        pulumi.decodeString,
+      ),
+      providerName: pulumi.decodeInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      resourceParentName: pulumi.decodeInput(
+        map['resourceParentName'],
+        pulumi.decodeString,
+      ),
+      resourceParentType: pulumi.decodeInput(
+        map['resourceParentType'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

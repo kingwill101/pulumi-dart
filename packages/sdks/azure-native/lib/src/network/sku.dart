@@ -9,19 +9,16 @@ class Sku {
 
   /// Creates a new [Sku].
   /// [name] The name of the sku of this Bastion Host.
-  Sku({
-    pulumi.Input<dynamic>? name,
-  }) : name = name ?? pulumi.Input.fromValue('Standard');
+  new({pulumi.Input<dynamic>? name})
+    : name = name ?? pulumi.Input.fromValue('Standard');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
     );
   }
 }

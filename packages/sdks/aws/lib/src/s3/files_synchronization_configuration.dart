@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'files_synchronization_configuration_args.dart';
 import 'files_synchronization_configuration_expiration_data_rule.dart';
 import 'files_synchronization_configuration_import_data_rule.dart';
@@ -201,15 +202,25 @@ import 'files_synchronization_configuration_state.dart';
 /// ```
 class FilesSynchronizationConfiguration extends pulumi.CustomResource {
   /// Expiration data rule configuration. See `expirationDataRule` below.
-  late final pulumi.Output<List<FilesSynchronizationConfigurationExpirationDataRule>?> expirationDataRules;
+  late final pulumi.Output<
+    List<FilesSynchronizationConfigurationExpirationDataRule>?
+  >
+  expirationDataRules;
+
   /// File system ID. Changing this value forces replacement.
   late final pulumi.Output<String> fileSystemId;
+
   /// One or more import data rules. See `importDataRule` below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<List<FilesSynchronizationConfigurationImportDataRule>?> importDataRules;
+  late final pulumi.Output<
+    List<FilesSynchronizationConfigurationImportDataRule>?
+  >
+  importDataRules;
+
   /// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
   late final pulumi.Output<int> latestVersionNumber;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -222,14 +233,36 @@ class FilesSynchronizationConfiguration extends pulumi.CustomResource {
     FilesSynchronizationConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesSynchronizationConfiguration:FilesSynchronizationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    expirationDataRules = registerOutput<List<FilesSynchronizationConfigurationExpirationDataRule>?>('expirationDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationExpirationDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationExpirationDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:s3/filesSynchronizationConfiguration:FilesSynchronizationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    expirationDataRules =
+        registerOutput<
+          List<FilesSynchronizationConfigurationExpirationDataRule>?
+        >(
+          'expirationDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationExpirationDataRule.fromMap,
+            ),
+          ),
+        );
     fileSystemId = registerOutput<String>('fileSystemId');
-    importDataRules = registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>('importDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationImportDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationImportDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+    importDataRules =
+        registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>(
+          'importDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationImportDataRule.fromMap,
+            ),
+          ),
+        );
     latestVersionNumber = registerOutput<int>('latestVersionNumber');
     region = registerOutput<String>('region');
   }
@@ -253,14 +286,36 @@ class FilesSynchronizationConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesSynchronizationConfiguration:FilesSynchronizationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    expirationDataRules = registerOutput<List<FilesSynchronizationConfigurationExpirationDataRule>?>('expirationDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationExpirationDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationExpirationDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:s3/filesSynchronizationConfiguration:FilesSynchronizationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    expirationDataRules =
+        registerOutput<
+          List<FilesSynchronizationConfigurationExpirationDataRule>?
+        >(
+          'expirationDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationExpirationDataRule.fromMap,
+            ),
+          ),
+        );
     fileSystemId = registerOutput<String>('fileSystemId');
-    importDataRules = registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>('importDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationImportDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationImportDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+    importDataRules =
+        registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>(
+          'importDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationImportDataRule.fromMap,
+            ),
+          ),
+        );
     latestVersionNumber = registerOutput<int>('latestVersionNumber');
     region = registerOutput<String>('region');
   }
@@ -274,9 +329,31 @@ class FilesSynchronizationConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    expirationDataRules = registerOutput<List<FilesSynchronizationConfigurationExpirationDataRule>?>('expirationDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationExpirationDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationExpirationDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+    expirationDataRules =
+        registerOutput<
+          List<FilesSynchronizationConfigurationExpirationDataRule>?
+        >(
+          'expirationDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationExpirationDataRule.fromMap,
+            ),
+          ),
+        );
     fileSystemId = registerOutput<String>('fileSystemId');
-    importDataRules = registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>('importDataRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilesSynchronizationConfigurationImportDataRule>(guardedValue, (value) => FilesSynchronizationConfigurationImportDataRule.fromMap((value as Map).cast<String, dynamic>())); });
+    importDataRules =
+        registerOutput<List<FilesSynchronizationConfigurationImportDataRule>?>(
+          'importDataRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FilesSynchronizationConfigurationImportDataRule.fromMap,
+            ),
+          ),
+        );
     latestVersionNumber = registerOutput<int>('latestVersionNumber');
     region = registerOutput<String>('region');
   }

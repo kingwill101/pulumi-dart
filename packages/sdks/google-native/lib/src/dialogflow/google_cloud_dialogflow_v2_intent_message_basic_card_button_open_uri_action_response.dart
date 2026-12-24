@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Opens the given URI.
-class GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse {
+class const GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse({
   /// The HTTP or HTTPS scheme URI.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse].
-  /// [uri] The HTTP or HTTPS scheme URI.
-  const GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriActionResponse(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

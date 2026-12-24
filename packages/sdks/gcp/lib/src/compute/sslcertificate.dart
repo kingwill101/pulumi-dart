@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sslcertificate_args.dart';
 import 'sslcertificate_state.dart';
 
@@ -43,10 +44,13 @@ class SSLCertificate extends pulumi.CustomResource {
   /// The chain must include at least one intermediate cert.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> certificate;
+
   /// The unique identifier for the resource.
   late final pulumi.Output<int> certificateId;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -54,10 +58,13 @@ class SSLCertificate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Expire time of the certificate in RFC3339 text format.
   late final pulumi.Output<String> expireTime;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -67,6 +74,7 @@ class SSLCertificate extends pulumi.CustomResource {
   /// character, which cannot be a dash.
   /// These are in the same namespace as the managed SSL certificates.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the
   /// specified prefix. Conflicts with `name`. Max length is 54 characters.
   /// Prefixes with lengths longer than 37 characters will use a shortened
@@ -76,9 +84,11 @@ class SSLCertificate extends pulumi.CustomResource {
   /// Resulting name for a `namePrefix` 38 - 54 characters:
   /// `namePrefix` + 9 random lowercase alphanumeric characters
   late final pulumi.Output<String> namePrefix;
+
   /// The write-only private key in PEM format.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String?> privateKey;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// (Optional, Write-Only)
   /// The write-only private key in PEM format.
@@ -86,11 +96,14 @@ class SSLCertificate extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** One of `privateKey` or `privateKeyWo` can only be set.
   late final pulumi.Output<String?> privateKeyWo;
+
   /// Triggers update of `privateKeyWo` write-only. Increment this value when an update to `privateKeyWo` is needed. For more info see [updating write-only arguments](https://www.terraform.io/docs/providers/google/guides/using_write_only_arguments.html#updating-write-only-arguments)
   late final pulumi.Output<String?> privateKeyWoVersion;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
 
@@ -103,12 +116,16 @@ class SSLCertificate extends pulumi.CustomResource {
     SSLCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sSLCertificate:SSLCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['certificate', 'privateKey', 'privateKeyWo'],
-        ) {
+         'gcp:compute/sSLCertificate:SSLCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const [
+           'certificate',
+           'privateKey',
+           'privateKeyWo',
+         ],
+       ) {
     certificate = registerOutput<String>('certificate', isSecret: true);
     certificateId = registerOutput<int>('certificateId');
     creationTimestamp = registerOutput<String>('creationTimestamp');
@@ -143,11 +160,11 @@ class SSLCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sSLCertificate:SSLCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/sSLCertificate:SSLCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate', isSecret: true);
     certificateId = registerOutput<int>('certificateId');
     creationTimestamp = registerOutput<String>('creationTimestamp');
@@ -170,7 +187,11 @@ class SSLCertificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificate', 'privateKey', 'privateKeyWo'],
+        additionalSecretOutputs: const [
+          'certificate',
+          'privateKey',
+          'privateKeyWo',
+        ],
         isResourceReference: true,
       ) {
     certificate = registerOutput<String>('certificate', isSecret: true);
@@ -179,7 +200,7 @@ class SSLCertificate extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     privateKeyWo = registerOutput<String?>('privateKeyWo', isSecret: true);

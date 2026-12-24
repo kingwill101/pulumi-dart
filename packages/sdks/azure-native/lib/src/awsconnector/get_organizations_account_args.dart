@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationsAccount.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_organizations_account_args_doc}
-class GetOrganizationsAccountArgs {
+class const GetOrganizationsAccountArgs({
   /// Name of OrganizationsAccount
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOrganizationsAccountArgs].
-  /// [name] Name of OrganizationsAccount
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetOrganizationsAccountArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetOrganizationsAccountArgs {
     };
   }
 
-  factory GetOrganizationsAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationsAccountArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

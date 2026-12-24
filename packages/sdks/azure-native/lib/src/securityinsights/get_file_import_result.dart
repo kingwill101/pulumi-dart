@@ -1,96 +1,81 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_metadata_response.dart';
 import 'system_data_response.dart';
 import 'validation_error_response.dart';
 
 /// Result data returned by getFileImport.
-class GetFileImportResult {
+class const GetFileImportResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The content type of this file.
-  final String? contentType;
+  final String? contentType,
+
   /// The time the file was imported.
-  final String? createdTimeUTC;
+  final String? createdTimeUTC,
+
   /// Represents the error file (if the import was ingested with errors or failed the validation).
-  final FileMetadataResponse? errorFile;
+  final FileMetadataResponse? errorFile,
+
   /// An ordered list of some of the errors that were encountered during validation.
-  final List<ValidationErrorResponse>? errorsPreview;
+  final List<ValidationErrorResponse>? errorsPreview,
+
   /// The time the files associated with this import are deleted from the storage account.
-  final String? filesValidUntilTimeUTC;
+  final String? filesValidUntilTimeUTC,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Represents the imported file.
-  final FileMetadataResponse? importFile;
+  final FileMetadataResponse? importFile,
+
   /// The time the file import record is soft deleted from the database and history.
-  final String? importValidUntilTimeUTC;
+  final String? importValidUntilTimeUTC,
+
   /// The number of records that have been successfully ingested.
-  final int? ingestedRecordCount;
+  final int? ingestedRecordCount,
+
   /// Describes how to ingest the records in the file.
-  final String? ingestionMode;
+  final String? ingestionMode,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The source for the data in the file.
-  final String? source;
+  final String? source,
+
   /// The state of the file import.
-  final String? state;
+  final String? state,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The number of records in the file.
-  final int? totalRecordCount;
+  final int? totalRecordCount,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The number of records that have passed validation.
-  final int? validRecordCount;
-
-  /// Creates a new [GetFileImportResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [contentType] The content type of this file.
-  /// [createdTimeUTC] The time the file was imported.
-  /// [errorFile] Represents the error file (if the import was ingested with errors or failed the validation).
-  /// [errorsPreview] An ordered list of some of the errors that were encountered during validation.
-  /// [filesValidUntilTimeUTC] The time the files associated with this import are deleted from the storage account.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [importFile] Represents the imported file.
-  /// [importValidUntilTimeUTC] The time the file import record is soft deleted from the database and history.
-  /// [ingestedRecordCount] The number of records that have been successfully ingested.
-  /// [ingestionMode] Describes how to ingest the records in the file.
-  /// [name] The name of the resource
-  /// [source] The source for the data in the file.
-  /// [state] The state of the file import.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [totalRecordCount] The number of records in the file.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [validRecordCount] The number of records that have passed validation.
-  const GetFileImportResult({
-    this.azureApiVersion,
-    this.contentType,
-    this.createdTimeUTC,
-    this.errorFile,
-    this.errorsPreview,
-    this.filesValidUntilTimeUTC,
-    this.id,
-    this.importFile,
-    this.importValidUntilTimeUTC,
-    this.ingestedRecordCount,
-    this.ingestionMode,
-    this.name,
-    this.source,
-    this.state,
-    this.systemData,
-    this.totalRecordCount,
-    this.type,
-    this.validRecordCount,
-  });
-
+  final int? validRecordCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'contentType': ?contentType,
       'createdTimeUTC': ?createdTimeUTC,
       'errorFile': ?errorFile?.toMap(),
-      'errorsPreview': ?(() { final guardedValue = errorsPreview; if (guardedValue == null) return null; return pulumi.Input.encodeList<ValidationErrorResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'errorsPreview': ?switch (errorsPreview) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ValidationErrorResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'filesValidUntilTimeUTC': ?filesValidUntilTimeUTC,
       'id': ?id,
       'importFile': ?importFile?.toMap(),
@@ -107,26 +92,66 @@ class GetFileImportResult {
     };
   }
 
-  factory GetFileImportResult.fromMap(Map<String, dynamic> map) {
-    return GetFileImportResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTimeUTC: (() { final guardedValue = map['createdTimeUTC']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      errorFile: (() { final guardedValue = map['errorFile']; if (guardedValue == null) return null; return FileMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      errorsPreview: (() { final guardedValue = map['errorsPreview']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ValidationErrorResponse>(guardedValue, (value) => ValidationErrorResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      filesValidUntilTimeUTC: (() { final guardedValue = map['filesValidUntilTimeUTC']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      importFile: (() { final guardedValue = map['importFile']; if (guardedValue == null) return null; return FileMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      importValidUntilTimeUTC: (() { final guardedValue = map['importValidUntilTimeUTC']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ingestedRecordCount: (() { final guardedValue = map['ingestedRecordCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      ingestionMode: (() { final guardedValue = map['ingestionMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      totalRecordCount: (() { final guardedValue = map['totalRecordCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validRecordCount: (() { final guardedValue = map['validRecordCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      createdTimeUTC: pulumi.decodeOptional(
+        map['createdTimeUTC'],
+        pulumi.decodeString,
+      ),
+      errorFile: pulumi.decodeNullableObject(
+        map['errorFile'],
+        FileMetadataResponse.fromMap,
+      ),
+      errorsPreview: pulumi.decodeOptional(
+        map['errorsPreview'],
+        (value) =>
+            pulumi.decodeObjectList(value, ValidationErrorResponse.fromMap),
+      ),
+      filesValidUntilTimeUTC: pulumi.decodeOptional(
+        map['filesValidUntilTimeUTC'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      importFile: pulumi.decodeNullableObject(
+        map['importFile'],
+        FileMetadataResponse.fromMap,
+      ),
+      importValidUntilTimeUTC: pulumi.decodeOptional(
+        map['importValidUntilTimeUTC'],
+        pulumi.decodeString,
+      ),
+      ingestedRecordCount: pulumi.decodeOptional(
+        map['ingestedRecordCount'],
+        pulumi.decodeInt,
+      ),
+      ingestionMode: pulumi.decodeOptional(
+        map['ingestionMode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      totalRecordCount: pulumi.decodeOptional(
+        map['totalRecordCount'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      validRecordCount: pulumi.decodeOptional(
+        map['validRecordCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

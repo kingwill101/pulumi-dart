@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the registration for the Apple provider
-class AppleRegistrationResponse {
+class const AppleRegistrationResponse({
   /// The Client ID of the app used for login.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The app setting name that contains the client secret.
-  final pulumi.Input<String?>? clientSecretSettingName;
-
-  /// Creates a new [AppleRegistrationResponse].
-  /// [clientId] The Client ID of the app used for login.
-  /// [clientSecretSettingName] The app setting name that contains the client secret.
-  const AppleRegistrationResponse({
-    this.clientId,
-    this.clientSecretSettingName,
-  });
-
+  final pulumi.Input<String?>? clientSecretSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -24,10 +17,16 @@ class AppleRegistrationResponse {
     };
   }
 
-  factory AppleRegistrationResponse.fromMap(Map<String, dynamic> map) {
-    return AppleRegistrationResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecretSettingName: (() { final guardedValue = map['clientSecretSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecretSettingName: pulumi.decodeOptionalInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

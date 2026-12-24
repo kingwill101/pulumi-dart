@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database migration errors for online migration
-class SyncMigrationDatabaseErrorEventResponse {
+class const SyncMigrationDatabaseErrorEventResponse({
   /// Event text.
-  final pulumi.Input<String> eventText;
+  required final pulumi.Input<String> eventText,
+
   /// Event type.
-  final pulumi.Input<String> eventTypeString;
+  required final pulumi.Input<String> eventTypeString,
+
   /// String value of timestamp.
-  final pulumi.Input<String> timestampString;
-
-  /// Creates a new [SyncMigrationDatabaseErrorEventResponse].
-  /// [eventText] Event text.
-  /// [eventTypeString] Event type.
-  /// [timestampString] String value of timestamp.
-  const SyncMigrationDatabaseErrorEventResponse({
-    required this.eventText,
-    required this.eventTypeString,
-    required this.timestampString,
-  });
-
+  required final pulumi.Input<String> timestampString,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventText': eventText,
@@ -29,11 +21,17 @@ class SyncMigrationDatabaseErrorEventResponse {
     };
   }
 
-  factory SyncMigrationDatabaseErrorEventResponse.fromMap(Map<String, dynamic> map) {
-    return SyncMigrationDatabaseErrorEventResponse(
-      eventText: pulumi.Input.fromValue(map['eventText'] as String),
-      eventTypeString: pulumi.Input.fromValue(map['eventTypeString'] as String),
-      timestampString: pulumi.Input.fromValue(map['timestampString'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventText: pulumi.decodeInput(map['eventText'], pulumi.decodeString),
+      eventTypeString: pulumi.decodeInput(
+        map['eventTypeString'],
+        pulumi.decodeString,
+      ),
+      timestampString: pulumi.decodeInput(
+        map['timestampString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

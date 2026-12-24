@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFunction.
-class GetFunctionResult {
+class const GetFunctionResult({
   /// ARN of the function.
-  final String? arn;
-  final String? functionName;
+  final String? arn,
+  final String? functionName,
+
   /// ID of the newest revision of the function.
-  final String? latestRevisionId;
-  final String? region;
+  final String? latestRevisionId,
+  final String? region,
+
   /// Current state of the function.
-  final String? state;
+  final String? state,
+
   /// Reason for the current state.
-  final String? stateReason;
+  final String? stateReason,
+
   /// Map of tags assigned to the function.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetFunctionResult].
-  /// [arn] ARN of the function.
-  /// [functionName] Optional.
-  /// [latestRevisionId] ID of the newest revision of the function.
-  /// [region] Optional.
-  /// [state] Current state of the function.
-  /// [stateReason] Reason for the current state.
-  /// [tags] Map of tags assigned to the function.
-  const GetFunctionResult({
-    this.arn,
-    this.functionName,
-    this.latestRevisionId,
-    this.region,
-    this.state,
-    this.stateReason,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -46,15 +33,27 @@ class GetFunctionResult {
     };
   }
 
-  factory GetFunctionResult.fromMap(Map<String, dynamic> map) {
-    return GetFunctionResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      functionName: (() { final guardedValue = map['functionName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      latestRevisionId: (() { final guardedValue = map['latestRevisionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stateReason: (() { final guardedValue = map['stateReason']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      functionName: pulumi.decodeOptional(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      latestRevisionId: pulumi.decodeOptional(
+        map['latestRevisionId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stateReason: pulumi.decodeOptional(
+        map['stateReason'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

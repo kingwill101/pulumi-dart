@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_nfs_target_args.dart';
 import 'cache_nfs_target_namespace_junction.dart';
 import 'cache_nfs_target_state.dart';
@@ -916,18 +917,26 @@ import 'cache_nfs_target_state.dart';
 class CacheNfsTarget extends pulumi.CustomResource {
   /// The name HPC Cache, which the HPC Cache NFS Target will be added to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cacheName;
+
   /// The name of the HPC Cache NFS Target. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Can be specified multiple times to define multiple `namespaceJunction`. Each `namespaceJunction` block supports fields documented below.
-  late final pulumi.Output<List<CacheNfsTargetNamespaceJunction>> namespaceJunctions;
+  late final pulumi.Output<List<CacheNfsTargetNamespaceJunction>>
+  namespaceJunctions;
+
   /// The name of the Resource Group in which to create the HPC Cache NFS Target. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The IP address or fully qualified domain name (FQDN) of the HPC Cache NFS target. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetHostName;
+
   /// The type of usage of the HPC Cache NFS Target. Possible values are: `READ_HEAVY_INFREQ`, `READ_HEAVY_CHECK_180`, `READ_ONLY`, `READ_WRITE`, `WRITE_WORKLOAD_15`, `WRITE_AROUND`, `WRITE_WORKLOAD_CHECK_30`, `WRITE_WORKLOAD_CHECK_60` and `WRITE_WORKLOAD_CLOUDWS`.
   late final pulumi.Output<String> usageModel;
+
   /// The amount of time the cache waits before it checks the back-end storage for file updates. Possible values are between `1` and `31536000`.
   late final pulumi.Output<int?> verificationTimerInSeconds;
+
   /// The amount of time the cache waits after the last file change before it copies the changed file to back-end storage. Possible values are between `1` and `31536000`.
   late final pulumi.Output<int?> writeBackTimerInSeconds;
 
@@ -940,18 +949,29 @@ class CacheNfsTarget extends pulumi.CustomResource {
     CacheNfsTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hpc/cacheNfsTarget:CacheNfsTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:hpc/cacheNfsTarget:CacheNfsTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cacheName = registerOutput<String>('cacheName');
     this.name = registerOutput<String>('name');
-    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>('namespaceJunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CacheNfsTargetNamespaceJunction>(guardedValue, (value) => CacheNfsTargetNamespaceJunction.fromMap((value as Map).cast<String, dynamic>())); });
+    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>(
+      'namespaceJunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CacheNfsTargetNamespaceJunction.fromMap,
+        ),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     targetHostName = registerOutput<String>('targetHostName');
     usageModel = registerOutput<String>('usageModel');
-    verificationTimerInSeconds = registerOutput<int?>('verificationTimerInSeconds');
+    verificationTimerInSeconds = registerOutput<int?>(
+      'verificationTimerInSeconds',
+    );
     writeBackTimerInSeconds = registerOutput<int?>('writeBackTimerInSeconds');
   }
 
@@ -974,18 +994,29 @@ class CacheNfsTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hpc/cacheNfsTarget:CacheNfsTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hpc/cacheNfsTarget:CacheNfsTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cacheName = registerOutput<String>('cacheName');
     this.name = registerOutput<String>('name');
-    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>('namespaceJunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CacheNfsTargetNamespaceJunction>(guardedValue, (value) => CacheNfsTargetNamespaceJunction.fromMap((value as Map).cast<String, dynamic>())); });
+    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>(
+      'namespaceJunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CacheNfsTargetNamespaceJunction.fromMap,
+        ),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     targetHostName = registerOutput<String>('targetHostName');
     usageModel = registerOutput<String>('usageModel');
-    verificationTimerInSeconds = registerOutput<int?>('verificationTimerInSeconds');
+    verificationTimerInSeconds = registerOutput<int?>(
+      'verificationTimerInSeconds',
+    );
     writeBackTimerInSeconds = registerOutput<int?>('writeBackTimerInSeconds');
   }
 
@@ -999,12 +1030,23 @@ class CacheNfsTarget extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cacheName = registerOutput<String>('cacheName');
-    this.name = registerOutput<String>('name');
-    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>('namespaceJunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CacheNfsTargetNamespaceJunction>(guardedValue, (value) => CacheNfsTargetNamespaceJunction.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    namespaceJunctions = registerOutput<List<CacheNfsTargetNamespaceJunction>>(
+      'namespaceJunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CacheNfsTargetNamespaceJunction.fromMap,
+        ),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     targetHostName = registerOutput<String>('targetHostName');
     usageModel = registerOutput<String>('usageModel');
-    verificationTimerInSeconds = registerOutput<int?>('verificationTimerInSeconds');
+    verificationTimerInSeconds = registerOutput<int?>(
+      'verificationTimerInSeconds',
+    );
     writeBackTimerInSeconds = registerOutput<int?>('writeBackTimerInSeconds');
   }
 }

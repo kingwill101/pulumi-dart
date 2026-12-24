@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWorkflowAccessKeySecretKeys.
-class ListWorkflowAccessKeySecretKeysResult {
+class const ListWorkflowAccessKeySecretKeysResult({
   /// Gets the primary secret key.
-  final String? primarySecretKey;
+  final String? primarySecretKey,
+
   /// Gets the secondary secret key.
-  final String? secondarySecretKey;
-
-  /// Creates a new [ListWorkflowAccessKeySecretKeysResult].
-  /// [primarySecretKey] Gets the primary secret key.
-  /// [secondarySecretKey] Gets the secondary secret key.
-  const ListWorkflowAccessKeySecretKeysResult({
-    this.primarySecretKey,
-    this.secondarySecretKey,
-  });
-
+  final String? secondarySecretKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primarySecretKey': ?primarySecretKey,
@@ -23,10 +17,16 @@ class ListWorkflowAccessKeySecretKeysResult {
     };
   }
 
-  factory ListWorkflowAccessKeySecretKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListWorkflowAccessKeySecretKeysResult(
-      primarySecretKey: (() { final guardedValue = map['primarySecretKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondarySecretKey: (() { final guardedValue = map['secondarySecretKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primarySecretKey: pulumi.decodeOptional(
+        map['primarySecretKey'],
+        pulumi.decodeString,
+      ),
+      secondarySecretKey: pulumi.decodeOptional(
+        map['secondarySecretKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroupQuotaSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_quota_get_group_quota_subscription_args_doc}
-class GetGroupQuotaSubscriptionArgs {
+class const GetGroupQuotaSubscriptionArgs({
   /// The GroupQuota name. The name should be unique for the provided context tenantId/MgId.
-  final pulumi.Input<String> groupQuotaName;
+  required final pulumi.Input<String> groupQuotaName,
+
   /// Management Group Id.
-  final pulumi.Input<String> managementGroupId;
-
-  /// Creates a new [GetGroupQuotaSubscriptionArgs].
-  /// [groupQuotaName] The GroupQuota name. The name should be unique for the provided context tenantId/MgId.
-  /// [managementGroupId] Management Group Id.
-  const GetGroupQuotaSubscriptionArgs({
-    required this.groupQuotaName,
-    required this.managementGroupId,
-  });
-
+  required final pulumi.Input<String> managementGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupQuotaName': groupQuotaName,
@@ -27,10 +20,16 @@ class GetGroupQuotaSubscriptionArgs {
     };
   }
 
-  factory GetGroupQuotaSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupQuotaSubscriptionArgs(
-      groupQuotaName: pulumi.Input.fromValue(map['groupQuotaName'] as String),
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupQuotaName: pulumi.decodeInput(
+        map['groupQuotaName'],
+        pulumi.decodeString,
+      ),
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

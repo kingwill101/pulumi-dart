@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'case_tag_definition_args.dart';
 import 'case_tag_definition_state.dart';
 
@@ -189,11 +190,14 @@ import 'case_tag_definition_state.dart';
 class CaseTagDefinition extends pulumi.CustomResource {
   /// When checked, the tag will be assigned as the title of the case if it meets the conditions.
   late final pulumi.Output<bool> canBeCaseTitle;
+
   /// The unique identifier of the CaseTagDefinition.
   late final pulumi.Output<String> caseTagDefinitionId;
+
   /// The type of comparison to be used when comparing the value to the case.
   /// Possible values are: `EXACT`, `START_WITH`, `CONTAIN`, `ENDS_WITH`.
   late final pulumi.Output<String> comparisonType;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -201,28 +205,37 @@ class CaseTagDefinition extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// This is the name of the tag that will be applied to the case.
   late final pulumi.Output<String> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The criteria to match the case against.
   /// Possible values are: `BY_VENDOR`, `BY_PRODUCT`, `BY_RULE_GENERATOR`, `BY_ENTITY_PROPERTY_NAME`, `DATA_DRIVEN`, `SYSTEM`.
   late final pulumi.Output<String> matchCriteria;
+
   /// Identifier. The unique name(ID) of the CaseTagDefinition.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/caseTagDefinitions/{case_tag_definition_id}
   late final pulumi.Output<String> name;
+
   /// Note that Google Security Operations merges priority with other alerts and
   /// entities and events so that the priority here is not absolute.
   late final pulumi.Output<int> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Specific Entity property name to search in case.
   /// This is relevant only when a SearchIn of type BY_ENTITY_PROPERTY_NAME was chosen.
   late final pulumi.Output<String?> propertyName;
+
   /// Specific value to search in case - in addition to SearchIn property.
   late final pulumi.Output<String> value;
 
@@ -235,11 +248,11 @@ class CaseTagDefinition extends pulumi.CustomResource {
     CaseTagDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseTagDefinition:CaseTagDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/caseTagDefinition:CaseTagDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     canBeCaseTitle = registerOutput<bool>('canBeCaseTitle');
     caseTagDefinitionId = registerOutput<String>('caseTagDefinitionId');
     comparisonType = registerOutput<String>('comparisonType');
@@ -274,11 +287,11 @@ class CaseTagDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseTagDefinition:CaseTagDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/caseTagDefinition:CaseTagDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     canBeCaseTitle = registerOutput<bool>('canBeCaseTitle');
     caseTagDefinitionId = registerOutput<String>('caseTagDefinitionId');
     comparisonType = registerOutput<String>('comparisonType');
@@ -311,7 +324,7 @@ class CaseTagDefinition extends pulumi.CustomResource {
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     matchCriteria = registerOutput<String>('matchCriteria');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     propertyName = registerOutput<String?>('propertyName');

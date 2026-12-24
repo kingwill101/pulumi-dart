@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersResponseField {
+class const RulesetRuleActionParametersResponseField({
   /// The name of the response header.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Whether to log duplicate values of the same header.
-  final pulumi.Input<bool?>? preserveDuplicates;
-
-  /// Creates a new [RulesetRuleActionParametersResponseField].
-  /// [name] The name of the response header.
-  /// [preserveDuplicates] Whether to log duplicate values of the same header.
-  const RulesetRuleActionParametersResponseField({
-    required this.name,
-    this.preserveDuplicates,
-  });
-
+  final pulumi.Input<bool?>? preserveDuplicates,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -23,10 +16,13 @@ class RulesetRuleActionParametersResponseField {
     };
   }
 
-  factory RulesetRuleActionParametersResponseField.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersResponseField(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      preserveDuplicates: (() { final guardedValue = map['preserveDuplicates']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      preserveDuplicates: pulumi.decodeOptionalInput(
+        map['preserveDuplicates'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

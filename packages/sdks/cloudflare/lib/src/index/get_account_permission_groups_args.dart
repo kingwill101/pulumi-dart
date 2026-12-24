@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountPermissionGroups.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_account_permission_groups_get_account_permission_groups_args_doc}
-class GetAccountPermissionGroupsArgs {
+class const GetAccountPermissionGroupsArgs({
   /// Account identifier tag.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// ID of the permission group to be fetched.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Label of the permission group to be fetched.
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Name of the permission group to be fetched.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetAccountPermissionGroupsArgs].
-  /// [accountId] Account identifier tag.
-  /// [id] ID of the permission group to be fetched.
-  /// [label] Label of the permission group to be fetched.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [name] Name of the permission group to be fetched.
-  const GetAccountPermissionGroupsArgs({
-    this.accountId,
-    this.id,
-    this.label,
-    this.maxItems,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -42,13 +32,16 @@ class GetAccountPermissionGroupsArgs {
     };
   }
 
-  factory GetAccountPermissionGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountPermissionGroupsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

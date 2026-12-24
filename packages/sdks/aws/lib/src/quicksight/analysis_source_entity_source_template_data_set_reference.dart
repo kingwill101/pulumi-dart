@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalysisSourceEntitySourceTemplateDataSetReference {
+class const AnalysisSourceEntitySourceTemplateDataSetReference({
   /// Dataset ARN.
-  final pulumi.Input<String> dataSetArn;
+  required final pulumi.Input<String> dataSetArn,
+
   /// Dataset placeholder.
-  final pulumi.Input<String> dataSetPlaceholder;
-
-  /// Creates a new [AnalysisSourceEntitySourceTemplateDataSetReference].
-  /// [dataSetArn] Dataset ARN.
-  /// [dataSetPlaceholder] Dataset placeholder.
-  const AnalysisSourceEntitySourceTemplateDataSetReference({
-    required this.dataSetArn,
-    required this.dataSetPlaceholder,
-  });
-
+  required final pulumi.Input<String> dataSetPlaceholder,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSetArn': dataSetArn,
@@ -23,10 +16,13 @@ class AnalysisSourceEntitySourceTemplateDataSetReference {
     };
   }
 
-  factory AnalysisSourceEntitySourceTemplateDataSetReference.fromMap(Map<String, dynamic> map) {
-    return AnalysisSourceEntitySourceTemplateDataSetReference(
-      dataSetArn: pulumi.Input.fromValue(map['dataSetArn'] as String),
-      dataSetPlaceholder: pulumi.Input.fromValue(map['dataSetPlaceholder'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSetArn: pulumi.decodeInput(map['dataSetArn'], pulumi.decodeString),
+      dataSetPlaceholder: pulumi.decodeInput(
+        map['dataSetPlaceholder'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

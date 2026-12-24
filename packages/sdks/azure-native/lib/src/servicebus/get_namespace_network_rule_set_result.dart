@@ -1,90 +1,114 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nwrule_set_ip_rules_response.dart';
 import 'nwrule_set_virtual_network_rules_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getNamespaceNetworkRuleSet.
-class GetNamespaceNetworkRuleSetResult {
+class const GetNamespaceNetworkRuleSetResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Default Action for Network Rule Set
-  final String? defaultAction;
+  final String? defaultAction,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// List of IpRules
-  final List<NWRuleSetIpRulesResponse>? ipRules;
+  final List<NWRuleSetIpRulesResponse>? ipRules,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// This determines if traffic is allowed over public network. By default it is enabled.
-  final String? publicNetworkAccess;
+  final String? publicNetworkAccess,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Value that indicates whether Trusted Service Access is Enabled or not.
-  final bool? trustedServiceAccessEnabled;
+  final bool? trustedServiceAccessEnabled,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// List VirtualNetwork Rules
-  final List<NWRuleSetVirtualNetworkRulesResponse>? virtualNetworkRules;
-
-  /// Creates a new [GetNamespaceNetworkRuleSetResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [defaultAction] Default Action for Network Rule Set
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [ipRules] List of IpRules
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [publicNetworkAccess] This determines if traffic is allowed over public network. By default it is enabled.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [trustedServiceAccessEnabled] Value that indicates whether Trusted Service Access is Enabled or not.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [virtualNetworkRules] List VirtualNetwork Rules
-  const GetNamespaceNetworkRuleSetResult({
-    this.azureApiVersion,
-    this.defaultAction,
-    this.id,
-    this.ipRules,
-    this.location,
-    this.name,
-    this.publicNetworkAccess,
-    this.systemData,
-    this.trustedServiceAccessEnabled,
-    this.type,
-    this.virtualNetworkRules,
-  });
-
+  final List<NWRuleSetVirtualNetworkRulesResponse>? virtualNetworkRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'defaultAction': ?defaultAction,
       'id': ?id,
-      'ipRules': ?(() { final guardedValue = ipRules; if (guardedValue == null) return null; return pulumi.Input.encodeList<NWRuleSetIpRulesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ipRules': ?switch (ipRules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            NWRuleSetIpRulesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'location': ?location,
       'name': ?name,
       'publicNetworkAccess': ?publicNetworkAccess,
       'systemData': ?systemData?.toMap(),
       'trustedServiceAccessEnabled': ?trustedServiceAccessEnabled,
       'type': ?type,
-      'virtualNetworkRules': ?(() { final guardedValue = virtualNetworkRules; if (guardedValue == null) return null; return pulumi.Input.encodeList<NWRuleSetVirtualNetworkRulesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'virtualNetworkRules': ?switch (virtualNetworkRules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            NWRuleSetVirtualNetworkRulesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetNamespaceNetworkRuleSetResult.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceNetworkRuleSetResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultAction: (() { final guardedValue = map['defaultAction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipRules: (() { final guardedValue = map['ipRules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetIpRulesResponse>(guardedValue, (value) => NWRuleSetIpRulesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      trustedServiceAccessEnabled: (() { final guardedValue = map['trustedServiceAccessEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualNetworkRules: (() { final guardedValue = map['virtualNetworkRules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<NWRuleSetVirtualNetworkRulesResponse>(guardedValue, (value) => NWRuleSetVirtualNetworkRulesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      defaultAction: pulumi.decodeOptional(
+        map['defaultAction'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipRules: pulumi.decodeOptional(
+        map['ipRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, NWRuleSetIpRulesResponse.fromMap),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      trustedServiceAccessEnabled: pulumi.decodeOptional(
+        map['trustedServiceAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualNetworkRules: pulumi.decodeOptional(
+        map['virtualNetworkRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NWRuleSetVirtualNetworkRulesResponse.fromMap,
+        ),
+      ),
     );
   }
 }

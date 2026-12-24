@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainOsBootDevice {
+class const DomainOsBootDevice({
   /// Specifies the device type for booting the domain.
-  final pulumi.Input<String> dev;
-
-  /// Creates a new [DomainOsBootDevice].
-  /// [dev] Specifies the device type for booting the domain.
-  const DomainOsBootDevice({
-    required this.dev,
-  });
-
+  required final pulumi.Input<String> dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-    };
+    return <String, dynamic>{'dev': dev};
   }
 
-  factory DomainOsBootDevice.fromMap(Map<String, dynamic> map) {
-    return DomainOsBootDevice(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dev: pulumi.decodeInput(map['dev'], pulumi.decodeString));
   }
 }

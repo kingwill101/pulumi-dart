@@ -1,22 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnvironmentPermission implements pulumi.PulumiEnum<String> {
+enum EnvironmentPermission(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("none"),
   valueRead("read"),
   valueOpen("open"),
   valueWrite("write"),
   valueAdmin("admin");
 
-  const EnvironmentPermission(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentPermission fromValue(String value) {
-    for (final item in EnvironmentPermission.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentPermission value: $value');
-  }
+  static EnvironmentPermission fromValue(String value) => switch (value) {
+    "none" => .valueNone,
+    "read" => .valueRead,
+    "open" => .valueOpen,
+    "write" => .valueWrite,
+    "admin" => .valueAdmin,
+    _ => throw ArgumentError('Unknown EnvironmentPermission value: $value'),
+  };
 }

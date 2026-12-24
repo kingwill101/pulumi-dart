@@ -1,67 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_d1_database_filter.dart';
 import 'get_d1_database_read_replication.dart';
 
 /// Result data returned by getD1Database.
-class GetD1DatabaseResult {
+class const GetD1DatabaseResult({
   /// Account identifier tag.
-  final String? accountId;
+  final String? accountId,
+
   /// Specifies the timestamp the resource was created as an ISO8601 string.
-  final String? createdAt;
+  final String? createdAt,
+
   /// D1 database identifier (UUID).
-  final String? databaseId;
+  final String? databaseId,
+
   /// Comma-separated list of fields to include in the response. When omitted,
   /// all fields are returned.
-  final List<String>? fields;
+  final List<String>? fields,
+
   /// The D1 database's size, in bytes.
-  final double? fileSize;
-  final GetD1DatabaseFilter? filter;
+  final double? fileSize,
+  final GetD1DatabaseFilter? filter,
+
   /// D1 database identifier (UUID).
-  final String? id;
+  final String? id,
+
   /// Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
   /// Available values: "eu", "fedramp", "us".
-  final String? jurisdiction;
+  final String? jurisdiction,
+
   /// D1 database name.
-  final String? name;
+  final String? name,
+
   /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
-  final double? numTables;
+  final double? numTables,
+
   /// Configuration for D1 read replication.
-  final GetD1DatabaseReadReplication? readReplication;
+  final GetD1DatabaseReadReplication? readReplication,
+
   /// D1 database identifier (UUID).
-  final String? uuid;
-  final String? version;
-
-  /// Creates a new [GetD1DatabaseResult].
-  /// [accountId] Account identifier tag.
-  /// [createdAt] Specifies the timestamp the resource was created as an ISO8601 string.
-  /// [databaseId] D1 database identifier (UUID).
-  /// [fields] Comma-separated list of fields to include in the response. When omitted,
-  /// [fileSize] The D1 database's size, in bytes.
-  /// [filter] Optional.
-  /// [id] D1 database identifier (UUID).
-  /// [jurisdiction] Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
-  /// [name] D1 database name.
-  /// [numTables] The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
-  /// [readReplication] Configuration for D1 read replication.
-  /// [uuid] D1 database identifier (UUID).
-  /// [version] Optional.
-  const GetD1DatabaseResult({
-    this.accountId,
-    this.createdAt,
-    this.databaseId,
-    this.fields,
-    this.fileSize,
-    this.filter,
-    this.id,
-    this.jurisdiction,
-    this.name,
-    this.numTables,
-    this.readReplication,
-    this.uuid,
-    this.version,
-  });
-
+  final String? uuid,
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -80,21 +62,33 @@ class GetD1DatabaseResult {
     };
   }
 
-  factory GetD1DatabaseResult.fromMap(Map<String, dynamic> map) {
-    return GetD1DatabaseResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      databaseId: (() { final guardedValue = map['databaseId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fields: (() { final guardedValue = map['fields']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      fileSize: (() { final guardedValue = map['fileSize']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetD1DatabaseFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      jurisdiction: (() { final guardedValue = map['jurisdiction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      numTables: (() { final guardedValue = map['numTables']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      readReplication: (() { final guardedValue = map['readReplication']; if (guardedValue == null) return null; return GetD1DatabaseReadReplication.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      databaseId: pulumi.decodeOptional(map['databaseId'], pulumi.decodeString),
+      fields: pulumi.decodeOptional(
+        map['fields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      fileSize: pulumi.decodeOptional(map['fileSize'], pulumi.decodeNumber),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetD1DatabaseFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      jurisdiction: pulumi.decodeOptional(
+        map['jurisdiction'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      numTables: pulumi.decodeOptional(map['numTables'], pulumi.decodeNumber),
+      readReplication: pulumi.decodeNullableObject(
+        map['readReplication'],
+        GetD1DatabaseReadReplication.fromMap,
+      ),
+      uuid: pulumi.decodeOptional(map['uuid'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistrationActivationKey.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_get_registration_activation_key_args_doc}
-class GetRegistrationActivationKeyArgs {
+class const GetRegistrationActivationKeyArgs({
   /// Name of the Azure Stack registration.
-  final pulumi.Input<String> registrationName;
+  required final pulumi.Input<String> registrationName,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetRegistrationActivationKeyArgs].
-  /// [registrationName] Name of the Azure Stack registration.
-  /// [resourceGroup] Name of the resource group.
-  const GetRegistrationActivationKeyArgs({
-    required this.registrationName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registrationName': registrationName,
@@ -27,10 +20,16 @@ class GetRegistrationActivationKeyArgs {
     };
   }
 
-  factory GetRegistrationActivationKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistrationActivationKeyArgs(
-      registrationName: pulumi.Input.fromValue(map['registrationName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registrationName: pulumi.decodeInput(
+        map['registrationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

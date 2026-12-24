@@ -3,31 +3,32 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage settings.
-class StorageSettingsResponse {
+class const StorageSettingsResponse({
   /// Cost per gigabyte per month.
-  final pulumi.Input<double> costPerGbPerMonth;
+  required final pulumi.Input<double> costPerGbPerMonth,
+
   /// Maintenance cost percentage.
-  final pulumi.Input<double> maintainanceCostPercentageToAcquisitionCost;
-
-  /// Creates a new [StorageSettingsResponse].
-  /// [costPerGbPerMonth] Cost per gigabyte per month.
-  /// [maintainanceCostPercentageToAcquisitionCost] Maintenance cost percentage.
-  const StorageSettingsResponse({
-    required this.costPerGbPerMonth,
-    required this.maintainanceCostPercentageToAcquisitionCost,
-  });
-
+  required final pulumi.Input<double>
+  maintainanceCostPercentageToAcquisitionCost,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'costPerGbPerMonth': costPerGbPerMonth,
-      'maintainanceCostPercentageToAcquisitionCost': maintainanceCostPercentageToAcquisitionCost,
+      'maintainanceCostPercentageToAcquisitionCost':
+          maintainanceCostPercentageToAcquisitionCost,
     };
   }
 
-  factory StorageSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return StorageSettingsResponse(
-      costPerGbPerMonth: pulumi.Input.fromValue((map['costPerGbPerMonth'] as num).toDouble()),
-      maintainanceCostPercentageToAcquisitionCost: pulumi.Input.fromValue((map['maintainanceCostPercentageToAcquisitionCost'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      costPerGbPerMonth: pulumi.decodeInput(
+        map['costPerGbPerMonth'],
+        pulumi.decodeNumber,
+      ),
+      maintainanceCostPercentageToAcquisitionCost: pulumi.decodeInput(
+        map['maintainanceCostPercentageToAcquisitionCost'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

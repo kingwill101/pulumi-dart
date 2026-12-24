@@ -1,43 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'defender_for_storage_setting_properties.dart';
 
 /// {@template pulumi_security_defender_for_storage_args_doc}
 /// The set of arguments for DefenderForStorage.
 /// {@endtemplate}
 /// {@macro pulumi_security_defender_for_storage_args_doc}
-class DefenderForStorageArgs {
+class const DefenderForStorageArgs({
   /// Defender for Storage resource properties.
-  final pulumi.Input<DefenderForStorageSettingProperties?>? properties;
+  final pulumi.Input<DefenderForStorageSettingProperties?>? properties,
+
   /// The identifier of the resource.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// Defender for Storage setting name.
-  final pulumi.Input<String?>? settingName;
-
-  /// Creates a new [DefenderForStorageArgs].
-  /// [properties] Defender for Storage resource properties.
-  /// [resourceId] The identifier of the resource.
-  /// [settingName] Defender for Storage setting name.
-  const DefenderForStorageArgs({
-    this.properties,
-    required this.resourceId,
-    this.settingName,
-  });
-
+  final pulumi.Input<String?>? settingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'properties': ?pulumi.Input.mapOptionalInputValue<DefenderForStorageSettingProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            DefenderForStorageSettingProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceId': resourceId,
       'settingName': ?settingName,
     };
   }
 
-  factory DefenderForStorageArgs.fromMap(Map<String, dynamic> map) {
-    return DefenderForStorageArgs(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DefenderForStorageSettingProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      settingName: (() { final guardedValue = map['settingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        DefenderForStorageSettingProperties.fromMap,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      settingName: pulumi.decodeOptionalInput(
+        map['settingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

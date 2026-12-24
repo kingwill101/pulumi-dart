@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTlsRoute.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1_get_tls_route_args_doc}
-class GetTlsRouteArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tlsRouteId;
-
-  /// Creates a new [GetTlsRouteArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [tlsRouteId] Required.
-  const GetTlsRouteArgs({
-    required this.location,
-    this.project,
-    required this.tlsRouteId,
-  });
-
+class const GetTlsRouteArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tlsRouteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTlsRouteArgs {
     };
   }
 
-  factory GetTlsRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetTlsRouteArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tlsRouteId: pulumi.Input.fromValue(map['tlsRouteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tlsRouteId: pulumi.decodeInput(map['tlsRouteId'], pulumi.decodeString),
     );
   }
 }

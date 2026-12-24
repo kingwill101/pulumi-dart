@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AttachedClusterLoggingConfigComponentConfig {
+class const AttachedClusterLoggingConfigComponentConfig({
   /// The components to be enabled.
   /// Each value may be one of: `SYSTEM_COMPONENTS`, `WORKLOADS`.
-  final pulumi.Input<List<String>?>? enableComponents;
-
-  /// Creates a new [AttachedClusterLoggingConfigComponentConfig].
-  /// [enableComponents] The components to be enabled.
-  const AttachedClusterLoggingConfigComponentConfig({
-    this.enableComponents,
-  });
-
+  final pulumi.Input<List<String>?>? enableComponents,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableComponents': ?enableComponents,
-    };
+    return <String, dynamic>{'enableComponents': ?enableComponents};
   }
 
-  factory AttachedClusterLoggingConfigComponentConfig.fromMap(Map<String, dynamic> map) {
-    return AttachedClusterLoggingConfigComponentConfig(
-      enableComponents: (() { final guardedValue = map['enableComponents']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableComponents: pulumi.decodeOptionalInput(
+        map['enableComponents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

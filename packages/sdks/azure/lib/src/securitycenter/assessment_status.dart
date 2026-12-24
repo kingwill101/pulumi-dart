@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssessmentStatus {
+class const AssessmentStatus({
   /// Specifies the cause of the assessment status.
-  final pulumi.Input<String?>? cause;
+  final pulumi.Input<String?>? cause,
+
   /// Specifies the programmatic code of the assessment status. Possible values are `Healthy`, `Unhealthy` and `NotApplicable`.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Specifies the human readable description of the assessment status.
-  final pulumi.Input<String?>? description;
-
-  /// Creates a new [AssessmentStatus].
-  /// [cause] Specifies the cause of the assessment status.
-  /// [code] Specifies the programmatic code of the assessment status. Possible values are `Healthy`, `Unhealthy` and `NotApplicable`.
-  /// [description] Specifies the human readable description of the assessment status.
-  const AssessmentStatus({
-    this.cause,
-    required this.code,
-    this.description,
-  });
-
+  final pulumi.Input<String?>? description,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cause': ?cause,
@@ -28,11 +20,14 @@ class AssessmentStatus {
     };
   }
 
-  factory AssessmentStatus.fromMap(Map<String, dynamic> map) {
-    return AssessmentStatus(
-      cause: (() { final guardedValue = map['cause']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      code: pulumi.Input.fromValue(map['code'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cause: pulumi.decodeOptionalInput(map['cause'], pulumi.decodeString),
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

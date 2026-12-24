@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationPolicyRequireGroup {
+class const GetZeroTrustAccessApplicationPolicyRequireGroup({
   /// The ID of a previously created Access group.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetZeroTrustAccessApplicationPolicyRequireGroup].
-  /// [id] The ID of a previously created Access group.
-  const GetZeroTrustAccessApplicationPolicyRequireGroup({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetZeroTrustAccessApplicationPolicyRequireGroup.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationPolicyRequireGroup(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

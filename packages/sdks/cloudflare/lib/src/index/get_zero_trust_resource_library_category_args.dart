@@ -6,30 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustResourceLibraryCategory.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_resource_library_category_get_zero_trust_resource_library_category_args_doc}
-class GetZeroTrustResourceLibraryCategoryArgs {
-  final pulumi.Input<String> accountId;
+class const GetZeroTrustResourceLibraryCategoryArgs({
+  required final pulumi.Input<String> accountId,
+
   /// Numeric identifier for an application category.
-  final pulumi.Input<int> id;
-
-  /// Creates a new [GetZeroTrustResourceLibraryCategoryArgs].
-  /// [accountId] Required.
-  /// [id] Numeric identifier for an application category.
-  const GetZeroTrustResourceLibraryCategoryArgs({
-    required this.accountId,
-    required this.id,
-  });
-
+  required final pulumi.Input<int> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'id': id,
-    };
+    return <String, dynamic>{'accountId': accountId, 'id': id};
   }
 
-  factory GetZeroTrustResourceLibraryCategoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustResourceLibraryCategoryArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
     );
   }
 }

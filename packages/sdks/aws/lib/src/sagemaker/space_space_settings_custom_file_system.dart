@@ -1,27 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'space_space_settings_custom_file_system_efs_file_system.dart';
 
-class SpaceSpaceSettingsCustomFileSystem {
+class const SpaceSpaceSettingsCustomFileSystem({
   /// A custom file system in Amazon EFS. See `efsFileSystem` Block below.
-  final pulumi.Input<SpaceSpaceSettingsCustomFileSystemEfsFileSystem> efsFileSystem;
-
-  /// Creates a new [SpaceSpaceSettingsCustomFileSystem].
-  /// [efsFileSystem] A custom file system in Amazon EFS. See `efsFileSystem` Block below.
-  const SpaceSpaceSettingsCustomFileSystem({
-    required this.efsFileSystem,
-  });
-
+  required final pulumi.Input<SpaceSpaceSettingsCustomFileSystemEfsFileSystem>
+  efsFileSystem,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'efsFileSystem': pulumi.Input.mapInputValue<SpaceSpaceSettingsCustomFileSystemEfsFileSystem, Map<String, dynamic>>(efsFileSystem, (value) => value.toMap()),
+      'efsFileSystem':
+          pulumi.Input.mapInputValue<
+            SpaceSpaceSettingsCustomFileSystemEfsFileSystem,
+            Map<String, dynamic>
+          >(efsFileSystem, (value) => value.toMap()),
     };
   }
 
-  factory SpaceSpaceSettingsCustomFileSystem.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSettingsCustomFileSystem(
-      efsFileSystem: pulumi.Input.fromValue(SpaceSpaceSettingsCustomFileSystemEfsFileSystem.fromMap((map['efsFileSystem']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      efsFileSystem: pulumi.decodeObjectInput(
+        map['efsFileSystem'],
+        SpaceSpaceSettingsCustomFileSystemEfsFileSystem.fromMap,
+      ),
     );
   }
 }

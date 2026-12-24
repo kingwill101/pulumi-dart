@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKnowledgeBase.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v2beta1_get_knowledge_base_dialogflow_v2beta1_args_doc}
-class GetKnowledgeBaseDialogflowV2beta1Args {
-  final pulumi.Input<String> knowledgeBaseId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetKnowledgeBaseDialogflowV2beta1Args].
-  /// [knowledgeBaseId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetKnowledgeBaseDialogflowV2beta1Args({
-    required this.knowledgeBaseId,
-    required this.location,
-    this.project,
-  });
-
+class const GetKnowledgeBaseDialogflowV2beta1Args({
+  required final pulumi.Input<String> knowledgeBaseId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'knowledgeBaseId': knowledgeBaseId,
@@ -29,11 +19,14 @@ class GetKnowledgeBaseDialogflowV2beta1Args {
     };
   }
 
-  factory GetKnowledgeBaseDialogflowV2beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetKnowledgeBaseDialogflowV2beta1Args(
-      knowledgeBaseId: pulumi.Input.fromValue(map['knowledgeBaseId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      knowledgeBaseId: pulumi.decodeInput(
+        map['knowledgeBaseId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

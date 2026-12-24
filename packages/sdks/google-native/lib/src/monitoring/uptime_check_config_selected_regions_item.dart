@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum UptimeCheckConfigSelectedRegionsItem implements pulumi.PulumiEnum<String> {
+enum UptimeCheckConfigSelectedRegionsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   regionUnspecified("REGION_UNSPECIFIED"),
   usa("USA"),
   europe("EUROPE"),
@@ -10,16 +11,18 @@ enum UptimeCheckConfigSelectedRegionsItem implements pulumi.PulumiEnum<String> {
   usaIowa("USA_IOWA"),
   usaVirginia("USA_VIRGINIA");
 
-  const UptimeCheckConfigSelectedRegionsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UptimeCheckConfigSelectedRegionsItem fromValue(String value) {
-    for (final item in UptimeCheckConfigSelectedRegionsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UptimeCheckConfigSelectedRegionsItem value: $value');
-  }
+  static UptimeCheckConfigSelectedRegionsItem fromValue(String value) =>
+      switch (value) {
+        "REGION_UNSPECIFIED" => .regionUnspecified,
+        "USA" => .usa,
+        "EUROPE" => .europe,
+        "SOUTH_AMERICA" => .southAmerica,
+        "ASIA_PACIFIC" => .asiaPacific,
+        "USA_OREGON" => .usaOregon,
+        "USA_IOWA" => .usaIowa,
+        "USA_VIRGINIA" => .usaVirginia,
+        _ => throw ArgumentError(
+          'Unknown UptimeCheckConfigSelectedRegionsItem value: $value',
+        ),
+      };
 }

@@ -3,42 +3,30 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpnConcentrator resources.
-class VpnConcentratorState {
+class const VpnConcentratorState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ID of the transit gateway attachment created for the VPN concentrator.
-  final pulumi.Input<String?>? transitGatewayAttachmentId;
+  final pulumi.Input<String?>? transitGatewayAttachmentId,
+
   /// ID of the transit gateway to attach the VPN concentrator to.
-  final pulumi.Input<String?>? transitGatewayId;
+  final pulumi.Input<String?>? transitGatewayId,
+
   /// Type of VPN concentrator. Valid value: `ipsec.1`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// ID of the VPN Concentrator.
-  final pulumi.Input<String?>? vpnConcentratorId;
-
-  /// Creates a new [VpnConcentratorState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [transitGatewayAttachmentId] ID of the transit gateway attachment created for the VPN concentrator.
-  /// [transitGatewayId] ID of the transit gateway to attach the VPN concentrator to.
-  /// [type] Type of VPN concentrator. Valid value: `ipsec.1`.
-  /// [vpnConcentratorId] ID of the VPN Concentrator.
-  const VpnConcentratorState({
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.transitGatewayAttachmentId,
-    this.transitGatewayId,
-    this.type,
-    this.vpnConcentratorId,
-  });
-
+  final pulumi.Input<String?>? vpnConcentratorId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -51,15 +39,30 @@ class VpnConcentratorState {
     };
   }
 
-  factory VpnConcentratorState.fromMap(Map<String, dynamic> map) {
-    return VpnConcentratorState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      transitGatewayAttachmentId: (() { final guardedValue = map['transitGatewayAttachmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transitGatewayId: (() { final guardedValue = map['transitGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpnConcentratorId: (() { final guardedValue = map['vpnConcentratorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      transitGatewayAttachmentId: pulumi.decodeOptionalInput(
+        map['transitGatewayAttachmentId'],
+        pulumi.decodeString,
+      ),
+      transitGatewayId: pulumi.decodeOptionalInput(
+        map['transitGatewayId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      vpnConcentratorId: pulumi.decodeOptionalInput(
+        map['vpnConcentratorId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

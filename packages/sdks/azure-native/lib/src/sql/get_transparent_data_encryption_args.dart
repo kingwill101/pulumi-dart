@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTransparentDataEncryption.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_transparent_data_encryption_args_doc}
-class GetTransparentDataEncryptionArgs {
+class const GetTransparentDataEncryptionArgs({
   /// The name of the logical database for which the transparent data encryption is defined.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name of the transparent data encryption configuration.
-  final pulumi.Input<String> tdeName;
-
-  /// Creates a new [GetTransparentDataEncryptionArgs].
-  /// [databaseName] The name of the logical database for which the transparent data encryption is defined.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverName] The name of the server.
-  /// [tdeName] The name of the transparent data encryption configuration.
-  const GetTransparentDataEncryptionArgs({
-    required this.databaseName,
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.tdeName,
-  });
-
+  required final pulumi.Input<String> tdeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -37,12 +28,18 @@ class GetTransparentDataEncryptionArgs {
     };
   }
 
-  factory GetTransparentDataEncryptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetTransparentDataEncryptionArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      tdeName: pulumi.Input.fromValue(map['tdeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      tdeName: pulumi.decodeInput(map['tdeName'], pulumi.decodeString),
     );
   }
 }

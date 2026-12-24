@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or set the job state.
-enum JobState implements pulumi.PulumiEnum<String> {
+enum JobState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled"),
   valueFaulted("Faulted"),
   valueCompleted("Completed");
 
-  const JobState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobState fromValue(String value) {
-    for (final item in JobState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobState value: $value');
-  }
+  static JobState fromValue(String value) => switch (value) {
+    "Enabled" => .valueEnabled,
+    "Disabled" => .valueDisabled,
+    "Faulted" => .valueFaulted,
+    "Completed" => .valueCompleted,
+    _ => throw ArgumentError('Unknown JobState value: $value'),
+  };
 }

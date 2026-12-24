@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_contact_args.dart';
 import 'get_contact_result.dart';
 import 'get_folder_contact_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetContactResult> getContactOutput(
   GetContactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:essentialcontacts/v1:getContact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:essentialcontacts/v1:getContact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactResult.fromMap);
 }
 
 /// Gets a single contact.
@@ -53,11 +56,13 @@ pulumi.Output<GetFolderContactResult> getFolderContactOutput(
   GetFolderContactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:essentialcontacts/v1:getFolderContact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderContactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:essentialcontacts/v1:getFolderContact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderContactResult.fromMap);
 }
 
 /// Gets a single contact.
@@ -80,9 +85,11 @@ pulumi.Output<GetOrganizationContactResult> getOrganizationContactOutput(
   GetOrganizationContactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:essentialcontacts/v1:getOrganizationContact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationContactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:essentialcontacts/v1:getOrganizationContact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationContactResult.fromMap);
 }

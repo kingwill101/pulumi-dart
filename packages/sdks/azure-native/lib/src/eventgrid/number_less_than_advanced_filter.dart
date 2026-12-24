@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NumberLessThan Advanced Filter.
-class NumberLessThanAdvancedFilter {
+class const NumberLessThanAdvancedFilter({
   /// The field/property in the event based on which you want to filter.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
   /// Expected value is 'NumberLessThan'.
-  final pulumi.Input<String> operatorType;
+  required final pulumi.Input<String> operatorType,
+
   /// The filter value.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [NumberLessThanAdvancedFilter].
-  /// [key] The field/property in the event based on which you want to filter.
-  /// [operatorType] The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
-  /// [value] The filter value.
-  const NumberLessThanAdvancedFilter({
-    this.key,
-    required this.operatorType,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -30,11 +22,14 @@ class NumberLessThanAdvancedFilter {
     };
   }
 
-  factory NumberLessThanAdvancedFilter.fromMap(Map<String, dynamic> map) {
-    return NumberLessThanAdvancedFilter(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operatorType: pulumi.Input.fromValue(map['operatorType'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      operatorType: pulumi.decodeInput(
+        map['operatorType'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

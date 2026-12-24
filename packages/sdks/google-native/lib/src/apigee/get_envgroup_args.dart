@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvgroup.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_envgroup_args_doc}
-class GetEnvgroupArgs {
-  final pulumi.Input<String> envgroupId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetEnvgroupArgs].
-  /// [envgroupId] Required.
-  /// [organizationId] Required.
-  const GetEnvgroupArgs({
-    required this.envgroupId,
-    required this.organizationId,
-  });
-
+class const GetEnvgroupArgs({
+  required final pulumi.Input<String> envgroupId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'envgroupId': envgroupId,
@@ -25,10 +17,13 @@ class GetEnvgroupArgs {
     };
   }
 
-  factory GetEnvgroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvgroupArgs(
-      envgroupId: pulumi.Input.fromValue(map['envgroupId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      envgroupId: pulumi.decodeInput(map['envgroupId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage mapping properties.
-class StorageClassificationMappingPropertiesResponse {
+class const StorageClassificationMappingPropertiesResponse({
   /// Target storage object Id.
-  final pulumi.Input<String?>? targetStorageClassificationId;
-
-  /// Creates a new [StorageClassificationMappingPropertiesResponse].
-  /// [targetStorageClassificationId] Target storage object Id.
-  const StorageClassificationMappingPropertiesResponse({
-    this.targetStorageClassificationId,
-  });
-
+  final pulumi.Input<String?>? targetStorageClassificationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetStorageClassificationId': ?targetStorageClassificationId,
     };
   }
 
-  factory StorageClassificationMappingPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return StorageClassificationMappingPropertiesResponse(
-      targetStorageClassificationId: (() { final guardedValue = map['targetStorageClassificationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetStorageClassificationId: pulumi.decodeOptionalInput(
+        map['targetStorageClassificationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

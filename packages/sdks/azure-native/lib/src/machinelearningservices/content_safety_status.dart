@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the status of content safety.
-enum ContentSafetyStatus implements pulumi.PulumiEnum<String> {
+enum ContentSafetyStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const ContentSafetyStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContentSafetyStatus fromValue(String value) {
-    for (final item in ContentSafetyStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContentSafetyStatus value: $value');
-  }
+  static ContentSafetyStatus fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown ContentSafetyStatus value: $value'),
+  };
 }

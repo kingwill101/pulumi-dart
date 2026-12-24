@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlavorDataResponse {
+class const FlavorDataResponse({
   /// Model flavor-specific data.
-  final pulumi.Input<Map<String, String>?>? data;
-
-  /// Creates a new [FlavorDataResponse].
-  /// [data] Model flavor-specific data.
-  const FlavorDataResponse({
-    this.data,
-  });
-
+  final pulumi.Input<Map<String, String>?>? data,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': ?data,
-    };
+    return <String, dynamic>{'data': ?data};
   }
 
-  factory FlavorDataResponse.fromMap(Map<String, dynamic> map) {
-    return FlavorDataResponse(
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeOptionalInput(
+        map['data'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

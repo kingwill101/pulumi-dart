@@ -1,20 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRolePolicies.
-class GetRolePoliciesResult {
+class const GetRolePoliciesResult({
   /// Set of inline policy names associated with the role.
-  final List<String>? policyNames;
-  final String? roleName;
-
-  /// Creates a new [GetRolePoliciesResult].
-  /// [policyNames] Set of inline policy names associated with the role.
-  /// [roleName] Optional.
-  const GetRolePoliciesResult({
-    this.policyNames,
-    this.roleName,
-  });
-
+  final List<String>? policyNames,
+  final String? roleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyNames': ?policyNames,
@@ -22,10 +15,13 @@ class GetRolePoliciesResult {
     };
   }
 
-  factory GetRolePoliciesResult.fromMap(Map<String, dynamic> map) {
-    return GetRolePoliciesResult(
-      policyNames: (() { final guardedValue = map['policyNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      roleName: (() { final guardedValue = map['roleName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyNames: pulumi.decodeOptional(
+        map['policyNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      roleName: pulumi.decodeOptional(map['roleName'], pulumi.decodeString),
     );
   }
 }

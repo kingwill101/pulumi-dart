@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AttachedNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_attached_network_attached_network_args_doc}
-class AttachedNetworkArgs {
+class const AttachedNetworkArgs({
   /// The ID of the associated Dev Center. Changing this forces a new resource to be created.
-  final pulumi.Input<String> devCenterId;
+  required final pulumi.Input<String> devCenterId,
+
   /// Specifies the name of this Dev Center Attached Network. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Dev Center Network Connection you want to attach. Changing this forces a new resource to be created.
-  final pulumi.Input<String> networkConnectionId;
-
-  /// Creates a new [AttachedNetworkArgs].
-  /// [devCenterId] The ID of the associated Dev Center. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of this Dev Center Attached Network. Changing this forces a new resource to be created.
-  /// [networkConnectionId] The ID of the Dev Center Network Connection you want to attach. Changing this forces a new resource to be created.
-  const AttachedNetworkArgs({
-    required this.devCenterId,
-    this.name,
-    required this.networkConnectionId,
-  });
-
+  required final pulumi.Input<String> networkConnectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'devCenterId': devCenterId,
@@ -32,11 +24,14 @@ class AttachedNetworkArgs {
     };
   }
 
-  factory AttachedNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return AttachedNetworkArgs(
-      devCenterId: pulumi.Input.fromValue(map['devCenterId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkConnectionId: pulumi.Input.fromValue(map['networkConnectionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devCenterId: pulumi.decodeInput(map['devCenterId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkConnectionId: pulumi.decodeInput(
+        map['networkConnectionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

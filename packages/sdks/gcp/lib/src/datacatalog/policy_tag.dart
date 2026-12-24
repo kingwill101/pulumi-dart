@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_tag_args.dart';
 import 'policy_tag_state.dart';
 
@@ -501,6 +502,7 @@ import 'policy_tag_state.dart';
 class PolicyTag extends pulumi.CustomResource {
   /// Resource names of child policy tags of this policy tag.
   late final pulumi.Output<List<String>> childPolicyTags;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -508,22 +510,27 @@ class PolicyTag extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of this policy tag. It must: contain only unicode characters, tabs,
   /// newlines, carriage returns and page breaks; and be at most 2000 bytes long when
   /// encoded in UTF-8. If not set, defaults to an empty description.
   /// If not set, defaults to an empty description.
   late final pulumi.Output<String?> description;
+
   /// User defined name of this policy tag. It must: be unique within the parent
   /// taxonomy; contain only unicode letters, numbers, underscores, dashes and spaces;
   /// not start or end with spaces; and be at most 200 bytes long when encoded in UTF-8.
   late final pulumi.Output<String> displayName;
+
   /// Resource name of this policy tag, whose format is:
   /// "projects/{project}/locations/{region}/taxonomies/{taxonomy}/policyTags/{policytag}"
   late final pulumi.Output<String> name;
+
   /// Resource name of this policy tag's parent policy tag.
   /// If empty, it means this policy tag is a top level policy tag.
   /// If not set, defaults to an empty string.
   late final pulumi.Output<String?> parentPolicyTag;
+
   /// Taxonomy the policy tag is associated with
   late final pulumi.Output<String> taxonomy;
 
@@ -536,12 +543,18 @@ class PolicyTag extends pulumi.CustomResource {
     PolicyTagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/policyTag:PolicyTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    childPolicyTags = registerOutput<List<String>>('childPolicyTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:datacatalog/policyTag:PolicyTag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    childPolicyTags = registerOutput<List<String>>(
+      'childPolicyTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -569,12 +582,18 @@ class PolicyTag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/policyTag:PolicyTag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    childPolicyTags = registerOutput<List<String>>('childPolicyTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:datacatalog/policyTag:PolicyTag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    childPolicyTags = registerOutput<List<String>>(
+      'childPolicyTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -592,11 +611,17 @@ class PolicyTag extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    childPolicyTags = registerOutput<List<String>>('childPolicyTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    childPolicyTags = registerOutput<List<String>>(
+      'childPolicyTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentPolicyTag = registerOutput<String?>('parentPolicyTag');
     taxonomy = registerOutput<String>('taxonomy');
   }

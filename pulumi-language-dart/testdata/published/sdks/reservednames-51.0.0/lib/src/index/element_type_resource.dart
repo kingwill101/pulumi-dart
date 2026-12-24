@@ -19,7 +19,7 @@ class ElementTypeResource extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '51.0.0').merge(options),
         ) {
-    elementType = registerOutput<ElementType>('elementType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElementType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    elementType = registerOutput<ElementType>('elementType', decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap));
   }
 
   /// Creates a typed reference to an existing [ElementTypeResource] resource.
@@ -31,6 +31,6 @@ class ElementTypeResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    elementType = registerOutput<ElementType>('elementType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElementType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    elementType = registerOutput<ElementType>('elementType', decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap));
   }
 }

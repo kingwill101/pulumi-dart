@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the source resource that this restore point collection is created from.
-class RestorePointCollectionSourceProperties {
+class const RestorePointCollectionSourceProperties({
   /// Resource Id of the source resource used to create this restore point collection
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [RestorePointCollectionSourceProperties].
-  /// [id] Resource Id of the source resource used to create this restore point collection
-  const RestorePointCollectionSourceProperties({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory RestorePointCollectionSourceProperties.fromMap(Map<String, dynamic> map) {
-    return RestorePointCollectionSourceProperties(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

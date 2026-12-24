@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTransferConfig.
 /// {@endtemplate}
 /// {@macro pulumi_bigquerydatatransfer_v1_get_transfer_config_args_doc}
-class GetTransferConfigArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> transferConfigId;
-
-  /// Creates a new [GetTransferConfigArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [transferConfigId] Required.
-  const GetTransferConfigArgs({
-    required this.location,
-    this.project,
-    required this.transferConfigId,
-  });
-
+class const GetTransferConfigArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> transferConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetTransferConfigArgs {
     };
   }
 
-  factory GetTransferConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetTransferConfigArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transferConfigId: pulumi.Input.fromValue(map['transferConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      transferConfigId: pulumi.decodeInput(
+        map['transferConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

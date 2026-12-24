@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_optional_claims_access_token.dart';
 import 'application_optional_claims_args.dart';
 import 'application_optional_claims_id_token.dart';
@@ -297,15 +298,20 @@ import 'application_optional_claims_state.dart';
 /// ```
 class ApplicationOptionalClaimsResource extends pulumi.CustomResource {
   /// One or more `accessToken` blocks as documented below.
-  late final pulumi.Output<List<ApplicationOptionalClaimsAccessToken>?> accessTokens;
+  late final pulumi.Output<List<ApplicationOptionalClaimsAccessToken>?>
+  accessTokens;
+
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationId;
+
   /// One or more `idToken` blocks as documented below.
   late final pulumi.Output<List<ApplicationOptionalClaimsIdToken>?> idTokens;
+
   /// One or more `saml2Token` blocks as documented below.
   ///
   /// &gt; At least one of `accessToken`, `idToken` or `saml2Token` must be specified
-  late final pulumi.Output<List<ApplicationOptionalClaimsSaml2Token>?> saml2Tokens;
+  late final pulumi.Output<List<ApplicationOptionalClaimsSaml2Token>?>
+  saml2Tokens;
 
   /// Creates a new [ApplicationOptionalClaimsResource].
   /// [name] The Pulumi resource name.
@@ -316,15 +322,42 @@ class ApplicationOptionalClaimsResource extends pulumi.CustomResource {
     ApplicationOptionalClaimsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationOptionalClaims:ApplicationOptionalClaims',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>('accessTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsAccessToken>(guardedValue, (value) => ApplicationOptionalClaimsAccessToken.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/applicationOptionalClaims:ApplicationOptionalClaims',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>(
+      'accessTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsAccessToken.fromMap,
+        ),
+      ),
+    );
     applicationId = registerOutput<String>('applicationId');
-    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>('idTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsIdToken>(guardedValue, (value) => ApplicationOptionalClaimsIdToken.fromMap((value as Map).cast<String, dynamic>())); });
-    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>('saml2Tokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsSaml2Token>(guardedValue, (value) => ApplicationOptionalClaimsSaml2Token.fromMap((value as Map).cast<String, dynamic>())); });
+    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>(
+      'idTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsIdToken.fromMap,
+        ),
+      ),
+    );
+    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>(
+      'saml2Tokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsSaml2Token.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ApplicationOptionalClaimsResource] resource's state with the given [name] and [id].
@@ -346,15 +379,42 @@ class ApplicationOptionalClaimsResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationOptionalClaims:ApplicationOptionalClaims',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>('accessTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsAccessToken>(guardedValue, (value) => ApplicationOptionalClaimsAccessToken.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/applicationOptionalClaims:ApplicationOptionalClaims',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>(
+      'accessTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsAccessToken.fromMap,
+        ),
+      ),
+    );
     applicationId = registerOutput<String>('applicationId');
-    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>('idTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsIdToken>(guardedValue, (value) => ApplicationOptionalClaimsIdToken.fromMap((value as Map).cast<String, dynamic>())); });
-    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>('saml2Tokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsSaml2Token>(guardedValue, (value) => ApplicationOptionalClaimsSaml2Token.fromMap((value as Map).cast<String, dynamic>())); });
+    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>(
+      'idTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsIdToken.fromMap,
+        ),
+      ),
+    );
+    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>(
+      'saml2Tokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsSaml2Token.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApplicationOptionalClaimsResource] resource.
@@ -366,9 +426,36 @@ class ApplicationOptionalClaimsResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>('accessTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsAccessToken>(guardedValue, (value) => ApplicationOptionalClaimsAccessToken.fromMap((value as Map).cast<String, dynamic>())); });
+    accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>(
+      'accessTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsAccessToken.fromMap,
+        ),
+      ),
+    );
     applicationId = registerOutput<String>('applicationId');
-    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>('idTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsIdToken>(guardedValue, (value) => ApplicationOptionalClaimsIdToken.fromMap((value as Map).cast<String, dynamic>())); });
-    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>('saml2Tokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsSaml2Token>(guardedValue, (value) => ApplicationOptionalClaimsSaml2Token.fromMap((value as Map).cast<String, dynamic>())); });
+    idTokens = registerOutput<List<ApplicationOptionalClaimsIdToken>?>(
+      'idTokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsIdToken.fromMap,
+        ),
+      ),
+    );
+    saml2Tokens = registerOutput<List<ApplicationOptionalClaimsSaml2Token>?>(
+      'saml2Tokens',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationOptionalClaimsSaml2Token.fromMap,
+        ),
+      ),
+    );
   }
 }

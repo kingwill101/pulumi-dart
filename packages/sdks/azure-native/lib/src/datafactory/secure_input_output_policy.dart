@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Execution policy for an activity that supports secure input and output.
-class SecureInputOutputPolicy {
+class const SecureInputOutputPolicy({
   /// When set to true, Input from activity is considered as secure and will not be logged to monitoring.
-  final pulumi.Input<bool?>? secureInput;
+  final pulumi.Input<bool?>? secureInput,
+
   /// When set to true, Output from activity is considered as secure and will not be logged to monitoring.
-  final pulumi.Input<bool?>? secureOutput;
-
-  /// Creates a new [SecureInputOutputPolicy].
-  /// [secureInput] When set to true, Input from activity is considered as secure and will not be logged to monitoring.
-  /// [secureOutput] When set to true, Output from activity is considered as secure and will not be logged to monitoring.
-  const SecureInputOutputPolicy({
-    this.secureInput,
-    this.secureOutput,
-  });
-
+  final pulumi.Input<bool?>? secureOutput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secureInput': ?secureInput,
@@ -24,10 +17,16 @@ class SecureInputOutputPolicy {
     };
   }
 
-  factory SecureInputOutputPolicy.fromMap(Map<String, dynamic> map) {
-    return SecureInputOutputPolicy(
-      secureInput: (() { final guardedValue = map['secureInput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secureOutput: (() { final guardedValue = map['secureOutput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secureInput: pulumi.decodeOptionalInput(
+        map['secureInput'],
+        pulumi.decodeBool,
+      ),
+      secureOutput: pulumi.decodeOptionalInput(
+        map['secureOutput'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

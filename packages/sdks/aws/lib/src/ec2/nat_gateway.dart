@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nat_gateway_args.dart';
 import 'nat_gateway_availability_zone_address.dart';
 import 'nat_gateway_regional_nat_gateway_address.dart';
@@ -1089,44 +1090,66 @@ import 'nat_gateway_state.dart';
 class NatGateway extends pulumi.CustomResource {
   /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
   late final pulumi.Output<String?> allocationId;
+
   /// Association ID of the Elastic IP address.
   late final pulumi.Output<String> associationId;
+
   /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
   late final pulumi.Output<String> autoProvisionZones;
+
   /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
   late final pulumi.Output<String> autoScalingIps;
+
   /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
   late final pulumi.Output<String> availabilityMode;
+
   /// Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availabilityZoneAddress` below for details.
-  late final pulumi.Output<List<NatGatewayAvailabilityZoneAddress>?> availabilityZoneAddresses;
+  late final pulumi.Output<List<NatGatewayAvailabilityZoneAddress>?>
+  availabilityZoneAddresses;
+
   /// Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availabilityMode` is set to `regional`, this must be set to `public`. Defaults to `public`.
   late final pulumi.Output<String?> connectivityType;
+
   /// ID of the network interface.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
   late final pulumi.Output<String> privateIp;
+
   /// Public IP address.
   late final pulumi.Output<String> publicIp;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
-  late final pulumi.Output<List<NatGatewayRegionalNatGatewayAddress>> regionalNatGatewayAddresses;
+  late final pulumi.Output<List<NatGatewayRegionalNatGatewayAddress>>
+  regionalNatGatewayAddresses;
+
   /// (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
   late final pulumi.Output<String> regionalNatGatewayAutoMode;
+
   /// (regional NAT gateways only) ID of the automatically created route table.
   late final pulumi.Output<String> routeTableId;
+
   /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
   late final pulumi.Output<List<String>> secondaryAllocationIds;
+
   /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
   late final pulumi.Output<int> secondaryPrivateIpAddressCount;
+
   /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
   late final pulumi.Output<List<String>> secondaryPrivateIpAddresses;
+
   /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
   late final pulumi.Output<String?> subnetId;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// VPC ID where this NAT Gateway will be created. Required when `availabilityMode` is set to `regional`.
   late final pulumi.Output<String> vpcId;
 
@@ -1139,31 +1162,79 @@ class NatGateway extends pulumi.CustomResource {
     NatGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/natGateway:NatGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/natGateway:NatGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocationId = registerOutput<String?>('allocationId');
     associationId = registerOutput<String>('associationId');
     autoProvisionZones = registerOutput<String>('autoProvisionZones');
     autoScalingIps = registerOutput<String>('autoScalingIps');
     availabilityMode = registerOutput<String>('availabilityMode');
-    availabilityZoneAddresses = registerOutput<List<NatGatewayAvailabilityZoneAddress>?>('availabilityZoneAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayAvailabilityZoneAddress>(guardedValue, (value) => NatGatewayAvailabilityZoneAddress.fromMap((value as Map).cast<String, dynamic>())); });
+    availabilityZoneAddresses =
+        registerOutput<List<NatGatewayAvailabilityZoneAddress>?>(
+          'availabilityZoneAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayAvailabilityZoneAddress.fromMap,
+            ),
+          ),
+        );
     connectivityType = registerOutput<String?>('connectivityType');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     privateIp = registerOutput<String>('privateIp');
     publicIp = registerOutput<String>('publicIp');
     region = registerOutput<String>('region');
-    regionalNatGatewayAddresses = registerOutput<List<NatGatewayRegionalNatGatewayAddress>>('regionalNatGatewayAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayRegionalNatGatewayAddress>(guardedValue, (value) => NatGatewayRegionalNatGatewayAddress.fromMap((value as Map).cast<String, dynamic>())); });
-    regionalNatGatewayAutoMode = registerOutput<String>('regionalNatGatewayAutoMode');
+    regionalNatGatewayAddresses =
+        registerOutput<List<NatGatewayRegionalNatGatewayAddress>>(
+          'regionalNatGatewayAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayRegionalNatGatewayAddress.fromMap,
+            ),
+          ),
+        );
+    regionalNatGatewayAutoMode = registerOutput<String>(
+      'regionalNatGatewayAutoMode',
+    );
     routeTableId = registerOutput<String>('routeTableId');
-    secondaryAllocationIds = registerOutput<List<String>>('secondaryAllocationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secondaryPrivateIpAddressCount = registerOutput<int>('secondaryPrivateIpAddressCount');
-    secondaryPrivateIpAddresses = registerOutput<List<String>>('secondaryPrivateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryAllocationIds = registerOutput<List<String>>(
+      'secondaryAllocationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secondaryPrivateIpAddressCount = registerOutput<int>(
+      'secondaryPrivateIpAddressCount',
+    );
+    secondaryPrivateIpAddresses = registerOutput<List<String>>(
+      'secondaryPrivateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -1186,31 +1257,79 @@ class NatGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/natGateway:NatGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/natGateway:NatGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocationId = registerOutput<String?>('allocationId');
     associationId = registerOutput<String>('associationId');
     autoProvisionZones = registerOutput<String>('autoProvisionZones');
     autoScalingIps = registerOutput<String>('autoScalingIps');
     availabilityMode = registerOutput<String>('availabilityMode');
-    availabilityZoneAddresses = registerOutput<List<NatGatewayAvailabilityZoneAddress>?>('availabilityZoneAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayAvailabilityZoneAddress>(guardedValue, (value) => NatGatewayAvailabilityZoneAddress.fromMap((value as Map).cast<String, dynamic>())); });
+    availabilityZoneAddresses =
+        registerOutput<List<NatGatewayAvailabilityZoneAddress>?>(
+          'availabilityZoneAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayAvailabilityZoneAddress.fromMap,
+            ),
+          ),
+        );
     connectivityType = registerOutput<String?>('connectivityType');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     privateIp = registerOutput<String>('privateIp');
     publicIp = registerOutput<String>('publicIp');
     region = registerOutput<String>('region');
-    regionalNatGatewayAddresses = registerOutput<List<NatGatewayRegionalNatGatewayAddress>>('regionalNatGatewayAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayRegionalNatGatewayAddress>(guardedValue, (value) => NatGatewayRegionalNatGatewayAddress.fromMap((value as Map).cast<String, dynamic>())); });
-    regionalNatGatewayAutoMode = registerOutput<String>('regionalNatGatewayAutoMode');
+    regionalNatGatewayAddresses =
+        registerOutput<List<NatGatewayRegionalNatGatewayAddress>>(
+          'regionalNatGatewayAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayRegionalNatGatewayAddress.fromMap,
+            ),
+          ),
+        );
+    regionalNatGatewayAutoMode = registerOutput<String>(
+      'regionalNatGatewayAutoMode',
+    );
     routeTableId = registerOutput<String>('routeTableId');
-    secondaryAllocationIds = registerOutput<List<String>>('secondaryAllocationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secondaryPrivateIpAddressCount = registerOutput<int>('secondaryPrivateIpAddressCount');
-    secondaryPrivateIpAddresses = registerOutput<List<String>>('secondaryPrivateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryAllocationIds = registerOutput<List<String>>(
+      'secondaryAllocationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secondaryPrivateIpAddressCount = registerOutput<int>(
+      'secondaryPrivateIpAddressCount',
+    );
+    secondaryPrivateIpAddresses = registerOutput<List<String>>(
+      'secondaryPrivateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -1228,21 +1347,69 @@ class NatGateway extends pulumi.CustomResource {
     autoProvisionZones = registerOutput<String>('autoProvisionZones');
     autoScalingIps = registerOutput<String>('autoScalingIps');
     availabilityMode = registerOutput<String>('availabilityMode');
-    availabilityZoneAddresses = registerOutput<List<NatGatewayAvailabilityZoneAddress>?>('availabilityZoneAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayAvailabilityZoneAddress>(guardedValue, (value) => NatGatewayAvailabilityZoneAddress.fromMap((value as Map).cast<String, dynamic>())); });
+    availabilityZoneAddresses =
+        registerOutput<List<NatGatewayAvailabilityZoneAddress>?>(
+          'availabilityZoneAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayAvailabilityZoneAddress.fromMap,
+            ),
+          ),
+        );
     connectivityType = registerOutput<String?>('connectivityType');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     privateIp = registerOutput<String>('privateIp');
     publicIp = registerOutput<String>('publicIp');
     region = registerOutput<String>('region');
-    regionalNatGatewayAddresses = registerOutput<List<NatGatewayRegionalNatGatewayAddress>>('regionalNatGatewayAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NatGatewayRegionalNatGatewayAddress>(guardedValue, (value) => NatGatewayRegionalNatGatewayAddress.fromMap((value as Map).cast<String, dynamic>())); });
-    regionalNatGatewayAutoMode = registerOutput<String>('regionalNatGatewayAutoMode');
+    regionalNatGatewayAddresses =
+        registerOutput<List<NatGatewayRegionalNatGatewayAddress>>(
+          'regionalNatGatewayAddresses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NatGatewayRegionalNatGatewayAddress.fromMap,
+            ),
+          ),
+        );
+    regionalNatGatewayAutoMode = registerOutput<String>(
+      'regionalNatGatewayAutoMode',
+    );
     routeTableId = registerOutput<String>('routeTableId');
-    secondaryAllocationIds = registerOutput<List<String>>('secondaryAllocationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    secondaryPrivateIpAddressCount = registerOutput<int>('secondaryPrivateIpAddressCount');
-    secondaryPrivateIpAddresses = registerOutput<List<String>>('secondaryPrivateIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryAllocationIds = registerOutput<List<String>>(
+      'secondaryAllocationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    secondaryPrivateIpAddressCount = registerOutput<int>(
+      'secondaryPrivateIpAddressCount',
+    );
+    secondaryPrivateIpAddresses = registerOutput<List<String>>(
+      'secondaryPrivateIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

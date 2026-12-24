@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDisk.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_disk_args_doc}
-class GetDiskArgs {
+class const GetDiskArgs({
   /// The name of the managed disk that is being created. The name can't be changed after the disk is created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  final pulumi.Input<String> diskName;
+  required final pulumi.Input<String> diskName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiskArgs].
-  /// [diskName] The name of the managed disk that is being created. The name can't be changed after the disk is created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiskArgs({
-    required this.diskName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskName': diskName,
@@ -27,10 +20,13 @@ class GetDiskArgs {
     };
   }
 
-  factory GetDiskArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskArgs(
-      diskName: pulumi.Input.fromValue(map['diskName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskName: pulumi.decodeInput(map['diskName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

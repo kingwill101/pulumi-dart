@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pool_application_setting.dart';
 import 'pool_args.dart';
 import 'pool_capacity.dart';
@@ -692,38 +693,54 @@ import 'pool_timeouts.dart';
 class Pool extends pulumi.CustomResource {
   /// Application settings configuration for the WorkSpaces Pool. See `applicationSettings` Block below.
   late final pulumi.Output<List<PoolApplicationSetting>> applicationSettings;
+
   /// ID of the bundle for the WorkSpaces Pool.
   late final pulumi.Output<String> bundleId;
+
   /// Capacity configuration for the WorkSpaces Pool. See `capacity` below.
   late final pulumi.Output<PoolCapacity?> capacity;
+
   /// Capacity status of the WorkSpaces Pool. See `capacityStatus` Block below.
   late final pulumi.Output<List<PoolCapacityStatus>> capacityStatuses;
+
   /// Date and time the WorkSpaces Pool was created.
   late final pulumi.Output<String> createdAt;
+
   /// Description of the WorkSpaces Pool.
   late final pulumi.Output<String> description;
+
   /// ID of the directory for the WorkSpaces Pool.
   late final pulumi.Output<String> directoryId;
+
   /// ARN of the WorkSpaces Pool.
   late final pulumi.Output<String> poolArn;
+
   /// ID of the WorkSpaces Pool.
   late final pulumi.Output<String> poolId;
+
   /// Name of the WorkSpaces Pool. This cannot be changed after creation.
   late final pulumi.Output<String> poolName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Running mode of the WorkSpaces Pool. Valid values are `AUTO_STOP` and `ALWAYS_ON`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> runningMode;
+
   /// S3 bucket where application settings are stored when `applicationSettings` is enabled.
   late final pulumi.Output<String> s3BucketName;
+
   /// Current state of the WorkSpaces Pool.
   late final pulumi.Output<String> state;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Timeout settings configuration for the WorkSpaces Pool. See `timeoutSettings` Block below.
   late final pulumi.Output<List<PoolTimeoutSetting>> timeoutSettings;
   late final pulumi.Output<PoolTimeouts?> timeouts;
@@ -732,20 +749,33 @@ class Pool extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Pool]. {@macro pulumi_workspaces_pool_pool_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Pool(
-    String name, {
-    PoolArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:workspaces/pool:Pool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    applicationSettings = registerOutput<List<PoolApplicationSetting>>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolApplicationSetting>(guardedValue, (value) => PoolApplicationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+  Pool(String name, {PoolArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:workspaces/pool:Pool',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    applicationSettings = registerOutput<List<PoolApplicationSetting>>(
+      'applicationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolApplicationSetting.fromMap),
+      ),
+    );
     bundleId = registerOutput<String>('bundleId');
-    capacity = registerOutput<PoolCapacity?>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityStatuses = registerOutput<List<PoolCapacityStatus>>('capacityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCapacityStatus>(guardedValue, (value) => PoolCapacityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    capacity = registerOutput<PoolCapacity?>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolCapacity.fromMap),
+    );
+    capacityStatuses = registerOutput<List<PoolCapacityStatus>>(
+      'capacityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCapacityStatus.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     directoryId = registerOutput<String>('directoryId');
@@ -756,10 +786,31 @@ class Pool extends pulumi.CustomResource {
     runningMode = registerOutput<String>('runningMode');
     s3BucketName = registerOutput<String>('s3BucketName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>('timeoutSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTimeoutSetting>(guardedValue, (value) => PoolTimeoutSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>(
+      'timeoutSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolTimeoutSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Pool] resource's state with the given [name] and [id].
@@ -781,15 +832,31 @@ class Pool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspaces/pool:Pool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationSettings = registerOutput<List<PoolApplicationSetting>>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolApplicationSetting>(guardedValue, (value) => PoolApplicationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:workspaces/pool:Pool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationSettings = registerOutput<List<PoolApplicationSetting>>(
+      'applicationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolApplicationSetting.fromMap),
+      ),
+    );
     bundleId = registerOutput<String>('bundleId');
-    capacity = registerOutput<PoolCapacity?>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityStatuses = registerOutput<List<PoolCapacityStatus>>('capacityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCapacityStatus>(guardedValue, (value) => PoolCapacityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    capacity = registerOutput<PoolCapacity?>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolCapacity.fromMap),
+    );
+    capacityStatuses = registerOutput<List<PoolCapacityStatus>>(
+      'capacityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCapacityStatus.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     directoryId = registerOutput<String>('directoryId');
@@ -800,10 +867,31 @@ class Pool extends pulumi.CustomResource {
     runningMode = registerOutput<String>('runningMode');
     s3BucketName = registerOutput<String>('s3BucketName');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>('timeoutSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTimeoutSetting>(guardedValue, (value) => PoolTimeoutSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>(
+      'timeoutSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolTimeoutSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Pool] resource.
@@ -815,10 +903,26 @@ class Pool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationSettings = registerOutput<List<PoolApplicationSetting>>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolApplicationSetting>(guardedValue, (value) => PoolApplicationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationSettings = registerOutput<List<PoolApplicationSetting>>(
+      'applicationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolApplicationSetting.fromMap),
+      ),
+    );
     bundleId = registerOutput<String>('bundleId');
-    capacity = registerOutput<PoolCapacity?>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityStatuses = registerOutput<List<PoolCapacityStatus>>('capacityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCapacityStatus>(guardedValue, (value) => PoolCapacityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    capacity = registerOutput<PoolCapacity?>(
+      'capacity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolCapacity.fromMap),
+    );
+    capacityStatuses = registerOutput<List<PoolCapacityStatus>>(
+      'capacityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCapacityStatus.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     directoryId = registerOutput<String>('directoryId');
@@ -829,9 +933,30 @@ class Pool extends pulumi.CustomResource {
     runningMode = registerOutput<String>('runningMode');
     s3BucketName = registerOutput<String>('s3BucketName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>('timeoutSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTimeoutSetting>(guardedValue, (value) => PoolTimeoutSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeoutSettings = registerOutput<List<PoolTimeoutSetting>>(
+      'timeoutSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolTimeoutSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolTimeouts.fromMap),
+    );
   }
 }

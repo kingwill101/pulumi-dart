@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the configuration for transfer.
-enum TransferConfigurationType implements pulumi.PulumiEnum<String> {
+enum TransferConfigurationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTransferAll("TransferAll"),
   valueTransferUsingFilter("TransferUsingFilter");
 
-  const TransferConfigurationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransferConfigurationType fromValue(String value) {
-    for (final item in TransferConfigurationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransferConfigurationType value: $value');
-  }
+  static TransferConfigurationType fromValue(String value) => switch (value) {
+    "TransferAll" => .valueTransferAll,
+    "TransferUsingFilter" => .valueTransferUsingFilter,
+    _ => throw ArgumentError('Unknown TransferConfigurationType value: $value'),
+  };
 }

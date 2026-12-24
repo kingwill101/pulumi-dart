@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_args.dart';
 import 'vpc_state.dart';
 
@@ -315,16 +316,22 @@ import 'vpc_state.dart';
 class Vpc extends pulumi.CustomResource {
   /// The date and time of when the VPC was created.
   late final pulumi.Output<String> createdAt;
+
   /// A boolean indicating whether or not the VPC is the default one for the region.
   late final pulumi.Output<bool> default_;
+
   /// A free-form text field up to a limit of 255 characters to describe the VPC.
   late final pulumi.Output<String?> description;
+
   /// The range of IP addresses for the VPC in CIDR notation. Network ranges cannot overlap with other networks in the same account and must be in range of private addresses as defined in RFC1918. It may not be larger than `/16` or smaller than `/24`.
   late final pulumi.Output<String> ipRange;
+
   /// A name for the VPC. Must be unique and contain alphanumeric characters, dashes, and periods only.
   late final pulumi.Output<String> name;
+
   /// The DigitalOcean region slug for the VPC's location.
   late final pulumi.Output<String> region;
+
   /// The uniform resource name (URN) for the VPC.
   late final pulumi.Output<String> vpcUrn;
 
@@ -332,16 +339,13 @@ class Vpc extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Vpc]. {@macro pulumi_index_vpc_vpc_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Vpc(
-    String name, {
-    VpcArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'digitalocean:index/vpc:Vpc',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+  Vpc(String name, {VpcArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'digitalocean:index/vpc:Vpc',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+      ) {
     createdAt = registerOutput<String>('createdAt');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
@@ -370,11 +374,11 @@ class Vpc extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/vpc:Vpc',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/vpc:Vpc',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
@@ -397,7 +401,7 @@ class Vpc extends pulumi.CustomResource {
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     ipRange = registerOutput<String>('ipRange');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     vpcUrn = registerOutput<String>('vpcUrn');
   }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerlessCacheCacheUsageLimitsDataStorage {
+class const ServerlessCacheCacheUsageLimitsDataStorage({
   /// The upper limit for data storage the cache is set to use. Must be between 1 and 5,000.
-  final pulumi.Input<int?>? maximum;
+  final pulumi.Input<int?>? maximum,
+
   /// The lower limit for data storage the cache is set to use. Must be between 1 and 5,000.
-  final pulumi.Input<int?>? minimum;
+  final pulumi.Input<int?>? minimum,
+
   /// The unit that the storage is measured in, in GB.
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [ServerlessCacheCacheUsageLimitsDataStorage].
-  /// [maximum] The upper limit for data storage the cache is set to use. Must be between 1 and 5,000.
-  /// [minimum] The lower limit for data storage the cache is set to use. Must be between 1 and 5,000.
-  /// [unit] The unit that the storage is measured in, in GB.
-  const ServerlessCacheCacheUsageLimitsDataStorage({
-    this.maximum,
-    this.minimum,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maximum': ?maximum,
@@ -28,11 +20,11 @@ class ServerlessCacheCacheUsageLimitsDataStorage {
     };
   }
 
-  factory ServerlessCacheCacheUsageLimitsDataStorage.fromMap(Map<String, dynamic> map) {
-    return ServerlessCacheCacheUsageLimitsDataStorage(
-      maximum: (() { final guardedValue = map['maximum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minimum: (() { final guardedValue = map['minimum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximum: pulumi.decodeOptionalInput(map['maximum'], pulumi.decodeInt),
+      minimum: pulumi.decodeOptionalInput(map['minimum'], pulumi.decodeInt),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

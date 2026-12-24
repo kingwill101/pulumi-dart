@@ -3,35 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FQDN Outbound Rule for the managed network of a cognitive services account.
-class FqdnOutboundRuleResponse {
+class const FqdnOutboundRuleResponse({
   /// Category of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<String?>? category;
-  final pulumi.Input<String?>? destination;
+  final pulumi.Input<String?>? category,
+  final pulumi.Input<String?>? destination,
+
   /// Error information about an outbound rule of a cognitive services account if RuleStatus is failed.
-  final pulumi.Input<String> errorInformation;
-  final pulumi.Input<List<String>> parentRuleNames;
+  required final pulumi.Input<String> errorInformation,
+  required final pulumi.Input<List<String>> parentRuleNames,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
   /// Expected value is 'FQDN'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FqdnOutboundRuleResponse].
-  /// [category] Category of a managed network Outbound Rule of a cognitive services account.
-  /// [destination] Optional.
-  /// [errorInformation] Error information about an outbound rule of a cognitive services account if RuleStatus is failed.
-  /// [parentRuleNames] Required.
-  /// [status] Type of a managed network Outbound Rule of a cognitive services account.
-  /// [type] Type of a managed network Outbound Rule of a cognitive services account.
-  const FqdnOutboundRuleResponse({
-    this.category,
-    this.destination,
-    required this.errorInformation,
-    required this.parentRuleNames,
-    this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': ?category,
@@ -43,14 +30,26 @@ class FqdnOutboundRuleResponse {
     };
   }
 
-  factory FqdnOutboundRuleResponse.fromMap(Map<String, dynamic> map) {
-    return FqdnOutboundRuleResponse(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      errorInformation: pulumi.Input.fromValue(map['errorInformation'] as String),
-      parentRuleNames: pulumi.Input.fromValue((map['parentRuleNames'] as List).cast<String>()),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      destination: pulumi.decodeOptionalInput(
+        map['destination'],
+        pulumi.decodeString,
+      ),
+      errorInformation: pulumi.decodeInput(
+        map['errorInformation'],
+        pulumi.decodeString,
+      ),
+      parentRuleNames: pulumi.decodeInput(
+        map['parentRuleNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse {
+class const CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse({
   /// A collection of text responses.
-  final pulumi.Input<List<String>?>? texts;
-
-  /// Creates a new [CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse].
-  /// [texts] A collection of text responses.
-  const CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse({
-    this.texts,
-  });
-
+  final pulumi.Input<List<String>?>? texts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'texts': ?texts,
-    };
+    return <String, dynamic>{'texts': ?texts};
   }
 
-  factory CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse.fromMap(Map<String, dynamic> map) {
-    return CxTestCaseTestCaseConversationTurnVirtualAgentOutputTextResponse(
-      texts: (() { final guardedValue = map['texts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      texts: pulumi.decodeOptionalInput(
+        map['texts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

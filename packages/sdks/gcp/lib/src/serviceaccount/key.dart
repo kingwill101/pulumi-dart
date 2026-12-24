@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_args.dart';
 import 'key_state.dart';
 
@@ -641,26 +642,35 @@ class Key extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Arbitrary map of values that, when changed, will trigger a new key to be generated.
   late final pulumi.Output<Map<String, String>?> keepers;
+
   /// The algorithm used to generate the key. KEY_ALG_RSA_2048 is the default algorithm.
   /// Valid values are listed at
   /// [ServiceAccountPrivateKeyType](https://cloud.google.com/iam/reference/rest/v1/projects.serviceAccounts.keys#ServiceAccountKeyAlgorithm)
   /// (only used on create)
   late final pulumi.Output<String?> keyAlgorithm;
+
   /// The name used for this key pair
   late final pulumi.Output<String> name;
+
   /// The private key in JSON format, base64 encoded. This is what you normally get as a file when creating
   /// service account keys through the CLI or web console. This is only populated when creating a new key.
   late final pulumi.Output<String> privateKey;
+
   /// The output format of the private key. TYPE_GOOGLE_CREDENTIALS_FILE is the default output format.
   late final pulumi.Output<String?> privateKeyType;
+
   /// The public key, base64 encoded
   late final pulumi.Output<String> publicKey;
+
   /// Public key data to create a service account key for given service account. The expected format for this field is a base64 encoded X509_PEM and it conflicts with `publicKeyType` and `privateKeyType`.
   late final pulumi.Output<String?> publicKeyData;
+
   /// The output format of the public key requested. TYPE_X509_PEM_FILE is the default output format.
   late final pulumi.Output<String?> publicKeyType;
+
   /// The Service account id of the Key. This can be a string in the format
   /// `{ACCOUNT}` or `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}`. If the `{ACCOUNT}`-only syntax is used, either
   /// the **full** email address of the service account or its name can be specified as a value, in which case the project will
@@ -668,8 +678,10 @@ class Key extends pulumi.CustomResource {
   /// syntax is used, the `{ACCOUNT}` specified can be the full email address of the service account or the service account's
   /// unique id. Substituting `-` as a wildcard for the `{PROJECT_ID}` will infer the project from the account.
   late final pulumi.Output<String> serviceAccountId;
+
   /// The key can be used after this timestamp. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> validAfter;
+
   /// The key can be used before this timestamp.
   /// A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> validBefore;
@@ -678,19 +690,22 @@ class Key extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Key]. {@macro pulumi_serviceaccount_key_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Key(
-    String name, {
-    KeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:serviceaccount/key:Key',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+  Key(String name, {KeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:serviceaccount/key:Key',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['privateKey'],
+      ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyAlgorithm = registerOutput<String?>('keyAlgorithm');
     this.name = registerOutput<String>('name');
     privateKey = registerOutput<String>('privateKey', isSecret: true);
@@ -722,13 +737,19 @@ class Key extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:serviceaccount/key:Key',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:serviceaccount/key:Key',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyAlgorithm = registerOutput<String?>('keyAlgorithm');
     this.name = registerOutput<String>('name');
     privateKey = registerOutput<String>('privateKey', isSecret: true);
@@ -748,13 +769,19 @@ class Key extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyAlgorithm = registerOutput<String?>('keyAlgorithm');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateKey = registerOutput<String>('privateKey', isSecret: true);
     privateKeyType = registerOutput<String?>('privateKeyType');
     publicKey = registerOutput<String>('publicKey');

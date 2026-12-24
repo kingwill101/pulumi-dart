@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOpenShiftCluster.
 /// {@endtemplate}
 /// {@macro pulumi_redhatopenshift_get_open_shift_cluster_args_doc}
-class GetOpenShiftClusterArgs {
+class const GetOpenShiftClusterArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the OpenShift cluster resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetOpenShiftClusterArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the OpenShift cluster resource.
-  const GetOpenShiftClusterArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetOpenShiftClusterArgs {
     };
   }
 
-  factory GetOpenShiftClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetOpenShiftClusterArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

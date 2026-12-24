@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_config_args.dart';
 import 'project_config_platform_logs_config.dart';
 import 'project_config_state.dart';
@@ -179,12 +180,15 @@ import 'project_config_state.dart';
 class ProjectConfig extends pulumi.CustomResource {
   /// The name of the location this config is located in.
   late final pulumi.Output<String> location;
+
   /// The name of the project's config.
   /// Always of the form: projects/{project}/locations/{location}/projectConfig
   late final pulumi.Output<String> name;
+
   /// Configuration for platform logs.
   /// Structure is documented below.
   late final pulumi.Output<ProjectConfigPlatformLogsConfig?> platformLogsConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -198,14 +202,20 @@ class ProjectConfig extends pulumi.CustomResource {
     ProjectConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:artifactregistry/projectConfig:ProjectConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:artifactregistry/projectConfig:ProjectConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectConfigPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectConfigPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -228,14 +238,20 @@ class ProjectConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:artifactregistry/projectConfig:ProjectConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:artifactregistry/projectConfig:ProjectConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectConfigPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectConfigPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -249,8 +265,14 @@ class ProjectConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectConfigPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    platformLogsConfig = registerOutput<ProjectConfigPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectConfigPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 }

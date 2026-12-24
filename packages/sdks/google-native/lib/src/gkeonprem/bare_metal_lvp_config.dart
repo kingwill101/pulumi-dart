@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the configs for local persistent volumes (PVs).
-class BareMetalLvpConfig {
+class const BareMetalLvpConfig({
   /// The host machine path.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The StorageClass name that PVs will be created with.
-  final pulumi.Input<String> storageClass;
-
-  /// Creates a new [BareMetalLvpConfig].
-  /// [path] The host machine path.
-  /// [storageClass] The StorageClass name that PVs will be created with.
-  const BareMetalLvpConfig({
-    required this.path,
-    required this.storageClass,
-  });
-
+  required final pulumi.Input<String> storageClass,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'storageClass': storageClass,
-    };
+    return <String, dynamic>{'path': path, 'storageClass': storageClass};
   }
 
-  factory BareMetalLvpConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalLvpConfig(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      storageClass: pulumi.Input.fromValue(map['storageClass'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      storageClass: pulumi.decodeInput(
+        map['storageClass'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

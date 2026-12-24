@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificateOrder.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_get_certificate_order_get_certificate_order_args_doc}
-class GetCertificateOrderArgs {
+class const GetCertificateOrderArgs({
   /// The name of the App Service.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where the App Service exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCertificateOrderArgs].
-  /// [name] The name of the App Service.
-  /// [resourceGroupName] The Name of the Resource Group where the App Service exists.
-  const GetCertificateOrderArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetCertificateOrderArgs {
     };
   }
 
-  factory GetCertificateOrderArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateOrderArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

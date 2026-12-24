@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum EnvironmentType implements pulumi.PulumiEnum<String> {
+enum EnvironmentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aRMCONTAINER("ARM_CONTAINER"),
   aRMLAMBDACONTAINER("ARM_LAMBDA_CONTAINER"),
   lINUXCONTAINER("LINUX_CONTAINER"),
@@ -10,16 +11,14 @@ enum EnvironmentType implements pulumi.PulumiEnum<String> {
   wINDOWSCONTAINER("WINDOWS_CONTAINER"),
   wINDOWSSERVER2019CONTAINER("WINDOWS_SERVER_2019_CONTAINER");
 
-  const EnvironmentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentType fromValue(String value) {
-    for (final item in EnvironmentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentType value: $value');
-  }
+  static EnvironmentType fromValue(String value) => switch (value) {
+    "ARM_CONTAINER" => .aRMCONTAINER,
+    "ARM_LAMBDA_CONTAINER" => .aRMLAMBDACONTAINER,
+    "LINUX_CONTAINER" => .lINUXCONTAINER,
+    "LINUX_GPU_CONTAINER" => .lINUXGPUCONTAINER,
+    "LINUX_LAMBDA_CONTAINER" => .lINUXLAMBDACONTAINER,
+    "WINDOWS_CONTAINER" => .wINDOWSCONTAINER,
+    "WINDOWS_SERVER_2019_CONTAINER" => .wINDOWSSERVER2019CONTAINER,
+    _ => throw ArgumentError('Unknown EnvironmentType value: $value'),
+  };
 }

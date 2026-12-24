@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Type of this user.
-enum UserUserType implements pulumi.PulumiEnum<String> {
+enum UserUserType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   userTypeUnspecified("USER_TYPE_UNSPECIFIED"),
   alloydbBuiltIn("ALLOYDB_BUILT_IN"),
   alloydbIamUser("ALLOYDB_IAM_USER");
 
-  const UserUserType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UserUserType fromValue(String value) {
-    for (final item in UserUserType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UserUserType value: $value');
-  }
+  static UserUserType fromValue(String value) => switch (value) {
+    "USER_TYPE_UNSPECIFIED" => .userTypeUnspecified,
+    "ALLOYDB_BUILT_IN" => .alloydbBuiltIn,
+    "ALLOYDB_IAM_USER" => .alloydbIamUser,
+    _ => throw ArgumentError('Unknown UserUserType value: $value'),
+  };
 }

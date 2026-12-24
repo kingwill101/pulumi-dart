@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of NotebookInstanceStatusEnumValue
-class NotebookInstanceStatusEnumValueResponse {
+class const NotebookInstanceStatusEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [NotebookInstanceStatusEnumValueResponse].
-  /// [value] Property value
-  const NotebookInstanceStatusEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory NotebookInstanceStatusEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return NotebookInstanceStatusEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Historical state information.
-class SessionStateHistoryResponse {
+class const SessionStateHistoryResponse({
   /// The state of the session at this point in the session history.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Details about the state at this point in the session history.
-  final pulumi.Input<String> stateMessage;
+  required final pulumi.Input<String> stateMessage,
+
   /// The time when the session entered the historical state.
-  final pulumi.Input<String> stateStartTime;
-
-  /// Creates a new [SessionStateHistoryResponse].
-  /// [state] The state of the session at this point in the session history.
-  /// [stateMessage] Details about the state at this point in the session history.
-  /// [stateStartTime] The time when the session entered the historical state.
-  const SessionStateHistoryResponse({
-    required this.state,
-    required this.stateMessage,
-    required this.stateStartTime,
-  });
-
+  required final pulumi.Input<String> stateStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'state': state,
@@ -29,11 +21,17 @@ class SessionStateHistoryResponse {
     };
   }
 
-  factory SessionStateHistoryResponse.fromMap(Map<String, dynamic> map) {
-    return SessionStateHistoryResponse(
-      state: pulumi.Input.fromValue(map['state'] as String),
-      stateMessage: pulumi.Input.fromValue(map['stateMessage'] as String),
-      stateStartTime: pulumi.Input.fromValue(map['stateStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      stateMessage: pulumi.decodeInput(
+        map['stateMessage'],
+        pulumi.decodeString,
+      ),
+      stateStartTime: pulumi.decodeInput(
+        map['stateStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

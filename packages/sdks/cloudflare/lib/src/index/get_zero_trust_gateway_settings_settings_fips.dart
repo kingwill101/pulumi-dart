@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewaySettingsSettingsFips {
+class const GetZeroTrustGatewaySettingsSettingsFips({
   /// Enforce cipher suites and TLS versions compliant with FIPS 140-2.
-  final pulumi.Input<bool> tls;
-
-  /// Creates a new [GetZeroTrustGatewaySettingsSettingsFips].
-  /// [tls] Enforce cipher suites and TLS versions compliant with FIPS 140-2.
-  const GetZeroTrustGatewaySettingsSettingsFips({
-    required this.tls,
-  });
-
+  required final pulumi.Input<bool> tls,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tls': tls,
-    };
+    return <String, dynamic>{'tls': tls};
   }
 
-  factory GetZeroTrustGatewaySettingsSettingsFips.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewaySettingsSettingsFips(
-      tls: pulumi.Input.fromValue(map['tls'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(tls: pulumi.decodeInput(map['tls'], pulumi.decodeBool));
   }
 }

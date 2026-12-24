@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data cache configurations.
-class DataCacheConfig {
+class const DataCacheConfig({
   /// Whether data cache is enabled for the instance.
-  final pulumi.Input<bool?>? dataCacheEnabled;
-
-  /// Creates a new [DataCacheConfig].
-  /// [dataCacheEnabled] Whether data cache is enabled for the instance.
-  const DataCacheConfig({
-    this.dataCacheEnabled,
-  });
-
+  final pulumi.Input<bool?>? dataCacheEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataCacheEnabled': ?dataCacheEnabled,
-    };
+    return <String, dynamic>{'dataCacheEnabled': ?dataCacheEnabled};
   }
 
-  factory DataCacheConfig.fromMap(Map<String, dynamic> map) {
-    return DataCacheConfig(
-      dataCacheEnabled: (() { final guardedValue = map['dataCacheEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataCacheEnabled: pulumi.decodeOptionalInput(
+        map['dataCacheEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPerfSampleSeries.
 /// {@endtemplate}
 /// {@macro pulumi_toolresults_v1beta3_get_perf_sample_series_args_doc}
-class GetPerfSampleSeriesArgs {
-  final pulumi.Input<String> executionId;
-  final pulumi.Input<String> historyId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sampleSeriesId;
-  final pulumi.Input<String> stepId;
-
-  /// Creates a new [GetPerfSampleSeriesArgs].
-  /// [executionId] Required.
-  /// [historyId] Required.
-  /// [project] Optional.
-  /// [sampleSeriesId] Required.
-  /// [stepId] Required.
-  const GetPerfSampleSeriesArgs({
-    required this.executionId,
-    required this.historyId,
-    this.project,
-    required this.sampleSeriesId,
-    required this.stepId,
-  });
-
+class const GetPerfSampleSeriesArgs({
+  required final pulumi.Input<String> executionId,
+  required final pulumi.Input<String> historyId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sampleSeriesId,
+  required final pulumi.Input<String> stepId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executionId': executionId,
@@ -37,13 +23,16 @@ class GetPerfSampleSeriesArgs {
     };
   }
 
-  factory GetPerfSampleSeriesArgs.fromMap(Map<String, dynamic> map) {
-    return GetPerfSampleSeriesArgs(
-      executionId: pulumi.Input.fromValue(map['executionId'] as String),
-      historyId: pulumi.Input.fromValue(map['historyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sampleSeriesId: pulumi.Input.fromValue(map['sampleSeriesId'] as String),
-      stepId: pulumi.Input.fromValue(map['stepId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executionId: pulumi.decodeInput(map['executionId'], pulumi.decodeString),
+      historyId: pulumi.decodeInput(map['historyId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sampleSeriesId: pulumi.decodeInput(
+        map['sampleSeriesId'],
+        pulumi.decodeString,
+      ),
+      stepId: pulumi.decodeInput(map['stepId'], pulumi.decodeString),
     );
   }
 }

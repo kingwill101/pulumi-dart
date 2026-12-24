@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointRedshiftSetting {
-  final pulumi.Input<String> bucketFolder;
-  final pulumi.Input<String> bucketName;
-  final pulumi.Input<String> encryptionMode;
-  final pulumi.Input<String> serverSideEncryptionKmsKeyId;
-  final pulumi.Input<String> serviceAccessRoleArn;
-
-  /// Creates a new [GetEndpointRedshiftSetting].
-  /// [bucketFolder] Required.
-  /// [bucketName] Required.
-  /// [encryptionMode] Required.
-  /// [serverSideEncryptionKmsKeyId] Required.
-  /// [serviceAccessRoleArn] Required.
-  const GetEndpointRedshiftSetting({
-    required this.bucketFolder,
-    required this.bucketName,
-    required this.encryptionMode,
-    required this.serverSideEncryptionKmsKeyId,
-    required this.serviceAccessRoleArn,
-  });
-
+class const GetEndpointRedshiftSetting({
+  required final pulumi.Input<String> bucketFolder,
+  required final pulumi.Input<String> bucketName,
+  required final pulumi.Input<String> encryptionMode,
+  required final pulumi.Input<String> serverSideEncryptionKmsKeyId,
+  required final pulumi.Input<String> serviceAccessRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketFolder': bucketFolder,
@@ -33,13 +19,25 @@ class GetEndpointRedshiftSetting {
     };
   }
 
-  factory GetEndpointRedshiftSetting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointRedshiftSetting(
-      bucketFolder: pulumi.Input.fromValue(map['bucketFolder'] as String),
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      encryptionMode: pulumi.Input.fromValue(map['encryptionMode'] as String),
-      serverSideEncryptionKmsKeyId: pulumi.Input.fromValue(map['serverSideEncryptionKmsKeyId'] as String),
-      serviceAccessRoleArn: pulumi.Input.fromValue(map['serviceAccessRoleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketFolder: pulumi.decodeInput(
+        map['bucketFolder'],
+        pulumi.decodeString,
+      ),
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      encryptionMode: pulumi.decodeInput(
+        map['encryptionMode'],
+        pulumi.decodeString,
+      ),
+      serverSideEncryptionKmsKeyId: pulumi.decodeInput(
+        map['serverSideEncryptionKmsKeyId'],
+        pulumi.decodeString,
+      ),
+      serviceAccessRoleArn: pulumi.decodeInput(
+        map['serviceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

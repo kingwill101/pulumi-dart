@@ -1,47 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'git_hub_action_code_configuration.dart';
 import 'git_hub_action_container_configuration.dart';
 
 /// The GitHub action configuration.
-class GitHubActionConfiguration {
+class const GitHubActionConfiguration({
   /// GitHub Action code configuration.
-  final pulumi.Input<GitHubActionCodeConfiguration?>? codeConfiguration;
+  final pulumi.Input<GitHubActionCodeConfiguration?>? codeConfiguration,
+
   /// GitHub Action container configuration.
-  final pulumi.Input<GitHubActionContainerConfiguration?>? containerConfiguration;
+  final pulumi.Input<GitHubActionContainerConfiguration?>?
+  containerConfiguration,
+
   /// Workflow option to determine whether the workflow file should be generated and written to the repository.
-  final pulumi.Input<bool?>? generateWorkflowFile;
+  final pulumi.Input<bool?>? generateWorkflowFile,
+
   /// This will help determine the workflow configuration to select.
-  final pulumi.Input<bool?>? isLinux;
-
-  /// Creates a new [GitHubActionConfiguration].
-  /// [codeConfiguration] GitHub Action code configuration.
-  /// [containerConfiguration] GitHub Action container configuration.
-  /// [generateWorkflowFile] Workflow option to determine whether the workflow file should be generated and written to the repository.
-  /// [isLinux] This will help determine the workflow configuration to select.
-  const GitHubActionConfiguration({
-    this.codeConfiguration,
-    this.containerConfiguration,
-    this.generateWorkflowFile,
-    this.isLinux,
-  });
-
+  final pulumi.Input<bool?>? isLinux,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'codeConfiguration': ?pulumi.Input.mapOptionalInputValue<GitHubActionCodeConfiguration, Map<String, dynamic>>(codeConfiguration, (value) => value.toMap()),
-      'containerConfiguration': ?pulumi.Input.mapOptionalInputValue<GitHubActionContainerConfiguration, Map<String, dynamic>>(containerConfiguration, (value) => value.toMap()),
+      'codeConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitHubActionCodeConfiguration,
+            Map<String, dynamic>
+          >(codeConfiguration, (value) => value.toMap()),
+      'containerConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitHubActionContainerConfiguration,
+            Map<String, dynamic>
+          >(containerConfiguration, (value) => value.toMap()),
       'generateWorkflowFile': ?generateWorkflowFile,
       'isLinux': ?isLinux,
     };
   }
 
-  factory GitHubActionConfiguration.fromMap(Map<String, dynamic> map) {
-    return GitHubActionConfiguration(
-      codeConfiguration: (() { final guardedValue = map['codeConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitHubActionCodeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      containerConfiguration: (() { final guardedValue = map['containerConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitHubActionContainerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      generateWorkflowFile: (() { final guardedValue = map['generateWorkflowFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isLinux: (() { final guardedValue = map['isLinux']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeConfiguration: pulumi.decodeOptionalObjectInput(
+        map['codeConfiguration'],
+        GitHubActionCodeConfiguration.fromMap,
+      ),
+      containerConfiguration: pulumi.decodeOptionalObjectInput(
+        map['containerConfiguration'],
+        GitHubActionContainerConfiguration.fromMap,
+      ),
+      generateWorkflowFile: pulumi.decodeOptionalInput(
+        map['generateWorkflowFile'],
+        pulumi.decodeBool,
+      ),
+      isLinux: pulumi.decodeOptionalInput(map['isLinux'], pulumi.decodeBool),
     );
   }
 }

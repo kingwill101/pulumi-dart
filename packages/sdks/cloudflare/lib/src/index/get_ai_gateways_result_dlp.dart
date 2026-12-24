@@ -1,42 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ai_gateways_result_dlp_policy.dart';
 
-class GetAiGatewaysResultDlp {
+class const GetAiGatewaysResultDlp({
   /// Available values: "BLOCK", "FLAG".
-  final pulumi.Input<String> action;
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<List<GetAiGatewaysResultDlpPolicy>> policies;
-  final pulumi.Input<List<String>> profiles;
-
-  /// Creates a new [GetAiGatewaysResultDlp].
-  /// [action] Available values: "BLOCK", "FLAG".
-  /// [enabled] Required.
-  /// [policies] Required.
-  /// [profiles] Required.
-  const GetAiGatewaysResultDlp({
-    required this.action,
-    required this.enabled,
-    required this.policies,
-    required this.profiles,
-  });
-
+  required final pulumi.Input<String> action,
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<List<GetAiGatewaysResultDlpPolicy>> policies,
+  required final pulumi.Input<List<String>> profiles,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
       'enabled': enabled,
-      'policies': pulumi.Input.mapInputValue<List<GetAiGatewaysResultDlpPolicy>, List<Map<String, dynamic>>>(policies, (value) => pulumi.Input.encodeList<GetAiGatewaysResultDlpPolicy, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'policies':
+          pulumi.Input.mapInputValue<
+            List<GetAiGatewaysResultDlpPolicy>,
+            List<Map<String, dynamic>>
+          >(
+            policies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAiGatewaysResultDlpPolicy,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'profiles': profiles,
     };
   }
 
-  factory GetAiGatewaysResultDlp.fromMap(Map<String, dynamic> map) {
-    return GetAiGatewaysResultDlp(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      policies: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAiGatewaysResultDlpPolicy>(map['policies']!, (value) => GetAiGatewaysResultDlpPolicy.fromMap((value as Map).cast<String, dynamic>()))),
-      profiles: pulumi.Input.fromValue((map['profiles'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      policies: pulumi.decodeInput(
+        map['policies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAiGatewaysResultDlpPolicy.fromMap,
+        ),
+      ),
+      profiles: pulumi.decodeInput(
+        map['profiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

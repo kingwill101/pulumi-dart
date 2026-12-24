@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Certificate.
 /// {@endtemplate}
 /// {@macro pulumi_automation_certificate_args_doc}
-class CertificateArgs {
+class const CertificateArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// Gets or sets the base64 encoded value of the certificate.
-  final pulumi.Input<String> base64Value;
+  required final pulumi.Input<String> base64Value,
+
   /// The name of certificate.
-  final pulumi.Input<String?>? certificateName;
+  final pulumi.Input<String?>? certificateName,
+
   /// Gets or sets the description of the certificate.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets or sets the is exportable flag of the certificate.
-  final pulumi.Input<bool?>? isExportable;
+  final pulumi.Input<bool?>? isExportable,
+
   /// Gets or sets the name of the certificate.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Gets or sets the thumbprint of the certificate.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [CertificateArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [base64Value] Gets or sets the base64 encoded value of the certificate.
-  /// [certificateName] The name of certificate.
-  /// [description] Gets or sets the description of the certificate.
-  /// [isExportable] Gets or sets the is exportable flag of the certificate.
-  /// [name] Gets or sets the name of the certificate.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [thumbprint] Gets or sets the thumbprint of the certificate.
-  const CertificateArgs({
-    required this.automationAccountName,
-    required this.base64Value,
-    this.certificateName,
-    this.description,
-    this.isExportable,
-    required this.name,
-    required this.resourceGroupName,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -57,16 +44,34 @@ class CertificateArgs {
     };
   }
 
-  factory CertificateArgs.fromMap(Map<String, dynamic> map) {
-    return CertificateArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      base64Value: pulumi.Input.fromValue(map['base64Value'] as String),
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isExportable: (() { final guardedValue = map['isExportable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      base64Value: pulumi.decodeInput(map['base64Value'], pulumi.decodeString),
+      certificateName: pulumi.decodeOptionalInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isExportable: pulumi.decodeOptionalInput(
+        map['isExportable'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceAccessControlAttributesAttributeValue {
+class const InstanceAccessControlAttributesAttributeValue({
   /// The identity source to use when mapping a specified attribute to AWS SSO.
-  final pulumi.Input<List<String>> sources;
-
-  /// Creates a new [InstanceAccessControlAttributesAttributeValue].
-  /// [sources] The identity source to use when mapping a specified attribute to AWS SSO.
-  const InstanceAccessControlAttributesAttributeValue({
-    required this.sources,
-  });
-
+  required final pulumi.Input<List<String>> sources,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sources': sources,
-    };
+    return <String, dynamic>{'sources': sources};
   }
 
-  factory InstanceAccessControlAttributesAttributeValue.fromMap(Map<String, dynamic> map) {
-    return InstanceAccessControlAttributesAttributeValue(
-      sources: pulumi.Input.fromValue((map['sources'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sources: pulumi.decodeInput(
+        map['sources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

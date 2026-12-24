@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersSagemakerPipelineParametersPipelineParameter {
+class const PipeTargetParametersSagemakerPipelineParametersPipelineParameter({
   /// Name of parameter to start execution of a SageMaker AI Model Building Pipeline. Maximum length of 256.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Value of parameter to start execution of a SageMaker AI Model Building Pipeline. Maximum length of 1024.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [PipeTargetParametersSagemakerPipelineParametersPipelineParameter].
-  /// [name] Name of parameter to start execution of a SageMaker AI Model Building Pipeline. Maximum length of 256.
-  /// [value] Value of parameter to start execution of a SageMaker AI Model Building Pipeline. Maximum length of 1024.
-  const PipeTargetParametersSagemakerPipelineParametersPipelineParameter({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory PipeTargetParametersSagemakerPipelineParametersPipelineParameter.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersSagemakerPipelineParametersPipelineParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

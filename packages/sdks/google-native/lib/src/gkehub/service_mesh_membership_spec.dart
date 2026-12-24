@@ -1,35 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_mesh_membership_spec_control_plane.dart';
 import 'service_mesh_membership_spec_management.dart';
 
 /// **Service Mesh**: Spec for a single Membership for the servicemesh feature
-class ServiceMeshMembershipSpec {
+class const ServiceMeshMembershipSpec({
   /// Deprecated: use `management` instead Enables automatic control plane management.
-  final pulumi.Input<ServiceMeshMembershipSpecControlPlane?>? controlPlane;
+  final pulumi.Input<ServiceMeshMembershipSpecControlPlane?>? controlPlane,
+
   /// Enables automatic Service Mesh management.
-  final pulumi.Input<ServiceMeshMembershipSpecManagement?>? management;
-
-  /// Creates a new [ServiceMeshMembershipSpec].
-  /// [controlPlane] Deprecated: use `management` instead Enables automatic control plane management.
-  /// [management] Enables automatic Service Mesh management.
-  const ServiceMeshMembershipSpec({
-    this.controlPlane,
-    this.management,
-  });
-
+  final pulumi.Input<ServiceMeshMembershipSpecManagement?>? management,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'controlPlane': ?pulumi.Input.mapOptionalInputValue<ServiceMeshMembershipSpecControlPlane, String>(controlPlane, (value) => value.wireValue),
-      'management': ?pulumi.Input.mapOptionalInputValue<ServiceMeshMembershipSpecManagement, String>(management, (value) => value.wireValue),
+      'controlPlane':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceMeshMembershipSpecControlPlane,
+            String
+          >(controlPlane, (value) => value.wireValue),
+      'management':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceMeshMembershipSpecManagement,
+            String
+          >(management, (value) => value.wireValue),
     };
   }
 
-  factory ServiceMeshMembershipSpec.fromMap(Map<String, dynamic> map) {
-    return ServiceMeshMembershipSpec(
-      controlPlane: (() { final guardedValue = map['controlPlane']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceMeshMembershipSpecControlPlane.fromValue(guardedValue as String)); })(),
-      management: (() { final guardedValue = map['management']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceMeshMembershipSpecManagement.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      controlPlane: pulumi.decodeEnumOptionalInput(
+        map['controlPlane'],
+        ServiceMeshMembershipSpecControlPlane.fromValue,
+      ),
+      management: pulumi.decodeEnumOptionalInput(
+        map['management'],
+        ServiceMeshMembershipSpecManagement.fromValue,
+      ),
     );
   }
 }

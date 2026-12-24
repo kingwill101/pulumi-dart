@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'key_vault_contract_properties_response.dart';
 
@@ -331,16 +332,22 @@ import 'key_vault_contract_properties_response.dart';
 class Certificate extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Expiration date of the certificate. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
   late final pulumi.Output<String> expirationDate;
+
   /// KeyVault location details of the certificate.
   late final pulumi.Output<KeyVaultContractPropertiesResponse?> keyVault;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Subject attribute of the certificate.
   late final pulumi.Output<String> subject;
+
   /// Thumbprint of the certificate.
   late final pulumi.Output<String> thumbprint;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -353,14 +360,20 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     expirationDate = registerOutput<String>('expirationDate');
-    keyVault = registerOutput<KeyVaultContractPropertiesResponse?>('keyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultContractPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVault = registerOutput<KeyVaultContractPropertiesResponse?>(
+      'keyVault',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KeyVaultContractPropertiesResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     subject = registerOutput<String>('subject');
     thumbprint = registerOutput<String>('thumbprint');
@@ -378,8 +391,14 @@ class Certificate extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     expirationDate = registerOutput<String>('expirationDate');
-    keyVault = registerOutput<KeyVaultContractPropertiesResponse?>('keyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultContractPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    keyVault = registerOutput<KeyVaultContractPropertiesResponse?>(
+      'keyVault',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KeyVaultContractPropertiesResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     subject = registerOutput<String>('subject');
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');

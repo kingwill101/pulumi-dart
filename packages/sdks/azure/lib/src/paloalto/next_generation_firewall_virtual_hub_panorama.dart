@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'next_generation_firewall_virtual_hub_panorama_args.dart';
 import 'next_generation_firewall_virtual_hub_panorama_destination_nat.dart';
 import 'next_generation_firewall_virtual_hub_panorama_dns_settings.dart';
@@ -475,26 +476,45 @@ import 'next_generation_firewall_virtual_hub_panorama_state.dart';
 /// ```
 class NextGenerationFirewallVirtualHubPanorama extends pulumi.CustomResource {
   /// One or more `destinationNat` blocks as defined below.
-  late final pulumi.Output<List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?> destinationNats;
+  late final pulumi.Output<
+    List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?
+  >
+  destinationNats;
+
   /// A `dnsSettings` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualHubPanoramaDnsSettings?> dnsSettings;
+  late final pulumi.Output<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>
+  dnsSettings;
+
   /// The Azure Region where the Palo Alto Next Generation Firewall VHub Panorama should exist. Changing this forces a new Palo Alto Next Generation Firewall VHub Panorama to be created.
   late final pulumi.Output<String> location;
+
   /// The marketplace offer ID. Defaults to `panSwfwCloudNgfw`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> marketplaceOfferId;
+
   /// The name which should be used for this Palo Alto Next Generation Firewall VHub Panorama. Changing this forces a new Palo Alto Next Generation Firewall VHub Panorama to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkProfile` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualHubPanoramaNetworkProfile> networkProfile;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualHubPanoramaNetworkProfile
+  >
+  networkProfile;
+
   /// The Base64 Encoded configuration value for connecting to the Panorama Configuration server.
   late final pulumi.Output<String> panoramaBase64Config;
-  late final pulumi.Output<List<NextGenerationFirewallVirtualHubPanoramaPanorama>> panoramas;
+  late final pulumi.Output<
+    List<NextGenerationFirewallVirtualHubPanoramaPanorama>
+  >
+  panoramas;
+
   /// The billing plan ID as published by Liftr.PAN. Defaults to `panw-cloud-ngfw-payg`.
   ///
   /// &gt; **Note:** The former `planId` `panw-cloud-ngfw-payg` is defined as stop sell, but has been set as the default to not break any existing resources that were originally provisioned with it. Users need to explicitly set `planId` to `panw-cngfw-payg` when creating new resources.
   late final pulumi.Output<String?> planId;
+
   /// The name of the Resource Group where the Palo Alto Next Generation Firewall VHub Panorama should exist. Changing this forces a new Palo Alto Next Generation Firewall VHub Panorama to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Palo Alto Next Generation Firewall VHub Panorama.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -507,22 +527,64 @@ class NextGenerationFirewallVirtualHubPanorama extends pulumi.CustomResource {
     NextGenerationFirewallVirtualHubPanoramaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualHubPanorama:NextGenerationFirewallVirtualHubPanorama',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualHubPanorama:NextGenerationFirewallVirtualHubPanorama',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap,
+          ),
+        );
     panoramaBase64Config = registerOutput<String>('panoramaBase64Config');
-    panoramas = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>('panoramas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaPanorama>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap((value as Map).cast<String, dynamic>())); });
+    panoramas =
+        registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>(
+          'panoramas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap,
+            ),
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NextGenerationFirewallVirtualHubPanorama] resource's state with the given [name] and [id].
@@ -544,22 +606,64 @@ class NextGenerationFirewallVirtualHubPanorama extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualHubPanorama:NextGenerationFirewallVirtualHubPanorama',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualHubPanorama:NextGenerationFirewallVirtualHubPanorama',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap,
+          ),
+        );
     panoramaBase64Config = registerOutput<String>('panoramaBase64Config');
-    panoramas = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>('panoramas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaPanorama>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap((value as Map).cast<String, dynamic>())); });
+    panoramas =
+        registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>(
+          'panoramas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap,
+            ),
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NextGenerationFirewallVirtualHubPanorama] resource.
@@ -571,16 +675,58 @@ class NextGenerationFirewallVirtualHubPanorama extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubPanoramaDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaDestinationNat.fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaDnsSettings?>(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaDnsSettings.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile =
+        registerOutput<NextGenerationFirewallVirtualHubPanoramaNetworkProfile>(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubPanoramaNetworkProfile.fromMap,
+          ),
+        );
     panoramaBase64Config = registerOutput<String>('panoramaBase64Config');
-    panoramas = registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>('panoramas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubPanoramaPanorama>(guardedValue, (value) => NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap((value as Map).cast<String, dynamic>())); });
+    panoramas =
+        registerOutput<List<NextGenerationFirewallVirtualHubPanoramaPanorama>>(
+          'panoramas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubPanoramaPanorama.fromMap,
+            ),
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

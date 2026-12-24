@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InboundSamlConfigSpConfigSpCertificate {
+class const InboundSamlConfigSpConfigSpCertificate({
   /// The x509 certificate
-  final pulumi.Input<String?>? x509Certificate;
-
-  /// Creates a new [InboundSamlConfigSpConfigSpCertificate].
-  /// [x509Certificate] The x509 certificate
-  const InboundSamlConfigSpConfigSpCertificate({
-    this.x509Certificate,
-  });
-
+  final pulumi.Input<String?>? x509Certificate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'x509Certificate': ?x509Certificate,
-    };
+    return <String, dynamic>{'x509Certificate': ?x509Certificate};
   }
 
-  factory InboundSamlConfigSpConfigSpCertificate.fromMap(Map<String, dynamic> map) {
-    return InboundSamlConfigSpConfigSpCertificate(
-      x509Certificate: (() { final guardedValue = map['x509Certificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      x509Certificate: pulumi.decodeOptionalInput(
+        map['x509Certificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

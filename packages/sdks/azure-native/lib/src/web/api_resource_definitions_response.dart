@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// API Definitions
-class ApiResourceDefinitionsResponse {
+class const ApiResourceDefinitionsResponse({
   /// The modified swagger URL
-  final pulumi.Input<String?>? modifiedSwaggerUrl;
+  final pulumi.Input<String?>? modifiedSwaggerUrl,
+
   /// The original swagger URL
-  final pulumi.Input<String?>? originalSwaggerUrl;
-
-  /// Creates a new [ApiResourceDefinitionsResponse].
-  /// [modifiedSwaggerUrl] The modified swagger URL
-  /// [originalSwaggerUrl] The original swagger URL
-  const ApiResourceDefinitionsResponse({
-    this.modifiedSwaggerUrl,
-    this.originalSwaggerUrl,
-  });
-
+  final pulumi.Input<String?>? originalSwaggerUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modifiedSwaggerUrl': ?modifiedSwaggerUrl,
@@ -24,10 +17,16 @@ class ApiResourceDefinitionsResponse {
     };
   }
 
-  factory ApiResourceDefinitionsResponse.fromMap(Map<String, dynamic> map) {
-    return ApiResourceDefinitionsResponse(
-      modifiedSwaggerUrl: (() { final guardedValue = map['modifiedSwaggerUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      originalSwaggerUrl: (() { final guardedValue = map['originalSwaggerUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modifiedSwaggerUrl: pulumi.decodeOptionalInput(
+        map['modifiedSwaggerUrl'],
+        pulumi.decodeString,
+      ),
+      originalSwaggerUrl: pulumi.decodeOptionalInput(
+        map['originalSwaggerUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

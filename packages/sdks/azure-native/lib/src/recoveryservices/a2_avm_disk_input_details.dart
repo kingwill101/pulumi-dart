@@ -3,37 +3,36 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A2A disk input details.
-class A2AVmDiskInputDetails {
+class const A2AVmDiskInputDetails({
   /// The disk Uri.
-  final pulumi.Input<String> diskUri;
+  required final pulumi.Input<String> diskUri,
+
   /// The primary staging storage account Id.
-  final pulumi.Input<String> primaryStagingAzureStorageAccountId;
+  required final pulumi.Input<String> primaryStagingAzureStorageAccountId,
+
   /// The recovery VHD storage account Id.
-  final pulumi.Input<String> recoveryAzureStorageAccountId;
-
-  /// Creates a new [A2AVmDiskInputDetails].
-  /// [diskUri] The disk Uri.
-  /// [primaryStagingAzureStorageAccountId] The primary staging storage account Id.
-  /// [recoveryAzureStorageAccountId] The recovery VHD storage account Id.
-  const A2AVmDiskInputDetails({
-    required this.diskUri,
-    required this.primaryStagingAzureStorageAccountId,
-    required this.recoveryAzureStorageAccountId,
-  });
-
+  required final pulumi.Input<String> recoveryAzureStorageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskUri': diskUri,
-      'primaryStagingAzureStorageAccountId': primaryStagingAzureStorageAccountId,
+      'primaryStagingAzureStorageAccountId':
+          primaryStagingAzureStorageAccountId,
       'recoveryAzureStorageAccountId': recoveryAzureStorageAccountId,
     };
   }
 
-  factory A2AVmDiskInputDetails.fromMap(Map<String, dynamic> map) {
-    return A2AVmDiskInputDetails(
-      diskUri: pulumi.Input.fromValue(map['diskUri'] as String),
-      primaryStagingAzureStorageAccountId: pulumi.Input.fromValue(map['primaryStagingAzureStorageAccountId'] as String),
-      recoveryAzureStorageAccountId: pulumi.Input.fromValue(map['recoveryAzureStorageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskUri: pulumi.decodeInput(map['diskUri'], pulumi.decodeString),
+      primaryStagingAzureStorageAccountId: pulumi.decodeInput(
+        map['primaryStagingAzureStorageAccountId'],
+        pulumi.decodeString,
+      ),
+      recoveryAzureStorageAccountId: pulumi.decodeInput(
+        map['recoveryAzureStorageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

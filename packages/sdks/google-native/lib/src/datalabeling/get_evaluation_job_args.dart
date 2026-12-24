@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEvaluationJob.
 /// {@endtemplate}
 /// {@macro pulumi_datalabeling_v1beta1_get_evaluation_job_args_doc}
-class GetEvaluationJobArgs {
-  final pulumi.Input<String> evaluationJobId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEvaluationJobArgs].
-  /// [evaluationJobId] Required.
-  /// [project] Optional.
-  const GetEvaluationJobArgs({
-    required this.evaluationJobId,
-    this.project,
-  });
-
+class const GetEvaluationJobArgs({
+  required final pulumi.Input<String> evaluationJobId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'evaluationJobId': evaluationJobId,
@@ -25,10 +17,13 @@ class GetEvaluationJobArgs {
     };
   }
 
-  factory GetEvaluationJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetEvaluationJobArgs(
-      evaluationJobId: pulumi.Input.fromValue(map['evaluationJobId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      evaluationJobId: pulumi.decodeInput(
+        map['evaluationJobId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

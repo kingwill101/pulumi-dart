@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Config to block services with externalIPs field.
-class ServiceExternalIPsConfigResponse {
+class const ServiceExternalIPsConfigResponse({
   /// Whether Services with ExternalIPs field are allowed or not.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ServiceExternalIPsConfigResponse].
-  /// [enabled] Whether Services with ExternalIPs field are allowed or not.
-  const ServiceExternalIPsConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ServiceExternalIPsConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceExternalIPsConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate {
-  final pulumi.Input<String> attribute;
-
-  /// Creates a new [TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate].
-  /// [attribute] Required.
-  const TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate({
-    required this.attribute,
-  });
-
+class const TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate({
+  required final pulumi.Input<String> attribute,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attribute': attribute,
-    };
+    return <String, dynamic>{'attribute': attribute};
   }
 
-  factory TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate.fromMap(Map<String, dynamic> map) {
-    return TrafficPolicyPolicyStatementConditionIpv6ExpressionEvaluate(
-      attribute: pulumi.Input.fromValue(map['attribute'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attribute: pulumi.decodeInput(map['attribute'], pulumi.decodeString),
     );
   }
 }

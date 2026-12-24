@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogTransformerTransformerConfigMoveKeyEntry {
+class const LogTransformerTransformerConfigMoveKeyEntry({
   /// Specifies whether to overwrite the value if the destination key already exists. Defaults to `false`.
   /// * `renameTo` - (Required) Specifies the new name of the key.
-  final pulumi.Input<bool?>? overwriteIfExists;
+  final pulumi.Input<bool?>? overwriteIfExists,
+
   /// Specifies the key to modify.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Specifies the key to move to.
-  final pulumi.Input<String> target;
-
-  /// Creates a new [LogTransformerTransformerConfigMoveKeyEntry].
-  /// [overwriteIfExists] Specifies whether to overwrite the value if the destination key already exists. Defaults to `false`.
-  /// [source] Specifies the key to modify.
-  /// [target] Specifies the key to move to.
-  const LogTransformerTransformerConfigMoveKeyEntry({
-    this.overwriteIfExists,
-    required this.source,
-    required this.target,
-  });
-
+  required final pulumi.Input<String> target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'overwriteIfExists': ?overwriteIfExists,
@@ -29,11 +21,14 @@ class LogTransformerTransformerConfigMoveKeyEntry {
     };
   }
 
-  factory LogTransformerTransformerConfigMoveKeyEntry.fromMap(Map<String, dynamic> map) {
-    return LogTransformerTransformerConfigMoveKeyEntry(
-      overwriteIfExists: (() { final guardedValue = map['overwriteIfExists']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      target: pulumi.Input.fromValue(map['target'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      overwriteIfExists: pulumi.decodeOptionalInput(
+        map['overwriteIfExists'],
+        pulumi.decodeBool,
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
     );
   }
 }

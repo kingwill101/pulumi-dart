@@ -3,32 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a Site Recovery Manager (SRM) addon
-class AddonSrmProperties {
+class const AddonSrmProperties({
   /// Addon type
   /// Expected value is 'SRM'.
-  final pulumi.Input<String> addonType;
+  required final pulumi.Input<String> addonType,
+
   /// The Site Recovery Manager (SRM) license
-  final pulumi.Input<String?>? licenseKey;
-
-  /// Creates a new [AddonSrmProperties].
-  /// [addonType] Addon type
-  /// [licenseKey] The Site Recovery Manager (SRM) license
-  const AddonSrmProperties({
-    required this.addonType,
-    this.licenseKey,
-  });
-
+  final pulumi.Input<String?>? licenseKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addonType': addonType,
-      'licenseKey': ?licenseKey,
-    };
+    return <String, dynamic>{'addonType': addonType, 'licenseKey': ?licenseKey};
   }
 
-  factory AddonSrmProperties.fromMap(Map<String, dynamic> map) {
-    return AddonSrmProperties(
-      addonType: pulumi.Input.fromValue(map['addonType'] as String),
-      licenseKey: (() { final guardedValue = map['licenseKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonType: pulumi.decodeInput(map['addonType'], pulumi.decodeString),
+      licenseKey: pulumi.decodeOptionalInput(
+        map['licenseKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

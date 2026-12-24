@@ -1,34 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_set_vdm_options_dashboard_options.dart';
 import 'configuration_set_vdm_options_guardian_options.dart';
 
-class ConfigurationSetVdmOptions {
+class const ConfigurationSetVdmOptions({
   /// Additional settings for your VDM configuration as applicable to the Dashboard. See `dashboardOptions` Block for details.
-  final pulumi.Input<ConfigurationSetVdmOptionsDashboardOptions?>? dashboardOptions;
+  final pulumi.Input<ConfigurationSetVdmOptionsDashboardOptions?>?
+  dashboardOptions,
+
   /// Additional settings for your VDM configuration as applicable to the Guardian. See `guardianOptions` Block for details.
-  final pulumi.Input<ConfigurationSetVdmOptionsGuardianOptions?>? guardianOptions;
-
-  /// Creates a new [ConfigurationSetVdmOptions].
-  /// [dashboardOptions] Additional settings for your VDM configuration as applicable to the Dashboard. See `dashboardOptions` Block for details.
-  /// [guardianOptions] Additional settings for your VDM configuration as applicable to the Guardian. See `guardianOptions` Block for details.
-  const ConfigurationSetVdmOptions({
-    this.dashboardOptions,
-    this.guardianOptions,
-  });
-
+  final pulumi.Input<ConfigurationSetVdmOptionsGuardianOptions?>?
+  guardianOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dashboardOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetVdmOptionsDashboardOptions, Map<String, dynamic>>(dashboardOptions, (value) => value.toMap()),
-      'guardianOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetVdmOptionsGuardianOptions, Map<String, dynamic>>(guardianOptions, (value) => value.toMap()),
+      'dashboardOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetVdmOptionsDashboardOptions,
+            Map<String, dynamic>
+          >(dashboardOptions, (value) => value.toMap()),
+      'guardianOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetVdmOptionsGuardianOptions,
+            Map<String, dynamic>
+          >(guardianOptions, (value) => value.toMap()),
     };
   }
 
-  factory ConfigurationSetVdmOptions.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetVdmOptions(
-      dashboardOptions: (() { final guardedValue = map['dashboardOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetVdmOptionsDashboardOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      guardianOptions: (() { final guardedValue = map['guardianOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetVdmOptionsGuardianOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dashboardOptions: pulumi.decodeOptionalObjectInput(
+        map['dashboardOptions'],
+        ConfigurationSetVdmOptionsDashboardOptions.fromMap,
+      ),
+      guardianOptions: pulumi.decodeOptionalObjectInput(
+        map['guardianOptions'],
+        ConfigurationSetVdmOptionsGuardianOptions.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_gateway_rule_action.dart';
 import 'agentcore_gateway_rule_args.dart';
 import 'agentcore_gateway_rule_condition.dart';
@@ -797,22 +798,30 @@ import 'agentcore_gateway_rule_timeouts.dart';
 class AgentcoreGatewayRule extends pulumi.CustomResource {
   /// One or two `action` blocks defining what happens when the rule's conditions match. See Action below.
   late final pulumi.Output<List<AgentcoreGatewayRuleAction>?> actions;
+
   /// Up to two `condition` blocks that must all be satisfied for the rule's actions to apply. See Condition below.
   late final pulumi.Output<List<AgentcoreGatewayRuleCondition>?> conditions;
+
   /// Description of the rule. Between 1 and 256 characters.
   late final pulumi.Output<String> description;
+
   /// ARN of the gateway that owns the rule.
   late final pulumi.Output<String> gatewayArn;
+
   /// Identifier of the gateway to attach the rule to.
   late final pulumi.Output<String> gatewayIdentifier;
+
   /// Priority of the rule, between 1 and 1000000. Rules are evaluated in ascending order of priority.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Identifier of the rule.
   late final pulumi.Output<String> ruleId;
+
   /// Present when the rule is system-managed. See `system` Block below.
   late final pulumi.Output<List<AgentcoreGatewayRuleSystem>> systems;
   late final pulumi.Output<AgentcoreGatewayRuleTimeouts?> timeouts;
@@ -826,21 +835,50 @@ class AgentcoreGatewayRule extends pulumi.CustomResource {
     AgentcoreGatewayRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGatewayRule:AgentcoreGatewayRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleAction>(guardedValue, (value) => AgentcoreGatewayRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleCondition>(guardedValue, (value) => AgentcoreGatewayRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:bedrock/agentcoreGatewayRule:AgentcoreGatewayRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreGatewayRuleCondition.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String>('description');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>('systems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleSystem>(guardedValue, (value) => AgentcoreGatewayRuleSystem.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>(
+      'systems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleSystem.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayRuleTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreGatewayRule] resource's state with the given [name] and [id].
@@ -862,21 +900,50 @@ class AgentcoreGatewayRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGatewayRule:AgentcoreGatewayRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleAction>(guardedValue, (value) => AgentcoreGatewayRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleCondition>(guardedValue, (value) => AgentcoreGatewayRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:bedrock/agentcoreGatewayRule:AgentcoreGatewayRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreGatewayRuleCondition.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String>('description');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>('systems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleSystem>(guardedValue, (value) => AgentcoreGatewayRuleSystem.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>(
+      'systems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleSystem.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayRuleTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreGatewayRule] resource.
@@ -888,15 +955,44 @@ class AgentcoreGatewayRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleAction>(guardedValue, (value) => AgentcoreGatewayRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleCondition>(guardedValue, (value) => AgentcoreGatewayRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<AgentcoreGatewayRuleAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<AgentcoreGatewayRuleCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreGatewayRuleCondition.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String>('description');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>('systems', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayRuleSystem>(guardedValue, (value) => AgentcoreGatewayRuleSystem.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systems = registerOutput<List<AgentcoreGatewayRuleSystem>>(
+      'systems',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreGatewayRuleSystem.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayRuleTimeouts.fromMap,
+      ),
+    );
   }
 }

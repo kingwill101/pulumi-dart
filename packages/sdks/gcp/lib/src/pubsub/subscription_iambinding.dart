@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_iambinding_args.dart';
 import 'subscription_iambinding_condition.dart';
 import 'subscription_iambinding_state.dart';
@@ -867,8 +868,10 @@ import 'subscription_iambinding_state.dart';
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class SubscriptionIAMBinding extends pulumi.CustomResource {
   late final pulumi.Output<SubscriptionIAMBindingCondition?> condition;
+
   /// (Computed) The etag of the subscription's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -878,13 +881,16 @@ class SubscriptionIAMBinding extends pulumi.CustomResource {
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
   late final pulumi.Output<List<String>> members;
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The role that should be applied. Only one
   /// `gcp.pubsub.SubscriptionIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
   late final pulumi.Output<String> role;
+
   /// The subscription name or id to bind to attach IAM policy to.
   late final pulumi.Output<String> subscription;
 
@@ -897,14 +903,26 @@ class SubscriptionIAMBinding extends pulumi.CustomResource {
     SubscriptionIAMBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/subscriptionIAMBinding:SubscriptionIAMBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<SubscriptionIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:pubsub/subscriptionIAMBinding:SubscriptionIAMBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<SubscriptionIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionIAMBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
     subscription = registerOutput<String>('subscription');
@@ -929,14 +947,26 @@ class SubscriptionIAMBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/subscriptionIAMBinding:SubscriptionIAMBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<SubscriptionIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:pubsub/subscriptionIAMBinding:SubscriptionIAMBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<SubscriptionIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionIAMBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
     subscription = registerOutput<String>('subscription');
@@ -951,9 +981,21 @@ class SubscriptionIAMBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<SubscriptionIAMBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionIAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<SubscriptionIAMBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionIAMBindingCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
     subscription = registerOutput<String>('subscription');

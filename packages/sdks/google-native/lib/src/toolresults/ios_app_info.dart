@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// iOS app information
-class IosAppInfo {
+class const IosAppInfo({
   /// The name of the app. Required
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [IosAppInfo].
-  /// [name] The name of the app. Required
-  const IosAppInfo({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory IosAppInfo.fromMap(Map<String, dynamic> map) {
-    return IosAppInfo(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

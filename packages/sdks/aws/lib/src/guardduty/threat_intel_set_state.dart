@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ThreatIntelSet resources.
-class ThreatIntelSetState {
+class const ThreatIntelSetState({
   /// Whether to start using the uploaded ThreatIntelSet.
-  final pulumi.Input<bool?>? activate;
+  final pulumi.Input<bool?>? activate,
+
   /// ARN of the GuardDuty ThreatIntelSet.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Detector ID of the GuardDuty.
-  final pulumi.Input<String?>? detectorId;
+  final pulumi.Input<String?>? detectorId,
+
   /// Format of the file that contains the ThreatIntelSet. Valid values: `TXT` | `STIX` | `OTX_CSV` | `ALIEN_VAULT` | `PROOF_POINT` | `FIRE_EYE`
-  final pulumi.Input<String?>? format;
+  final pulumi.Input<String?>? format,
+
   /// URI of the file that contains the ThreatIntelSet.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Friendly name to identify the ThreatIntelSet.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ID of the GuardDuty ThreatIntelSet.
-  final pulumi.Input<String?>? threatIntelSetId;
-
-  /// Creates a new [ThreatIntelSetState].
-  /// [activate] Whether to start using the uploaded ThreatIntelSet.
-  /// [arn] ARN of the GuardDuty ThreatIntelSet.
-  /// [detectorId] Detector ID of the GuardDuty.
-  /// [format] Format of the file that contains the ThreatIntelSet. Valid values: `TXT` | `STIX` | `OTX_CSV` | `ALIEN_VAULT` | `PROOF_POINT` | `FIRE_EYE`
-  /// [location] URI of the file that contains the ThreatIntelSet.
-  /// [name] Friendly name to identify the ThreatIntelSet.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [threatIntelSetId] ID of the GuardDuty ThreatIntelSet.
-  const ThreatIntelSetState({
-    this.activate,
-    this.arn,
-    this.detectorId,
-    this.format,
-    this.location,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.threatIntelSetId,
-  });
-
+  final pulumi.Input<String?>? threatIntelSetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activate': ?activate,
@@ -64,18 +49,33 @@ class ThreatIntelSetState {
     };
   }
 
-  factory ThreatIntelSetState.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelSetState(
-      activate: (() { final guardedValue = map['activate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      detectorId: (() { final guardedValue = map['detectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      threatIntelSetId: (() { final guardedValue = map['threatIntelSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activate: pulumi.decodeOptionalInput(map['activate'], pulumi.decodeBool),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      detectorId: pulumi.decodeOptionalInput(
+        map['detectorId'],
+        pulumi.decodeString,
+      ),
+      format: pulumi.decodeOptionalInput(map['format'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      threatIntelSetId: pulumi.decodeOptionalInput(
+        map['threatIntelSetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings related to speech recognition.
-class GoogleCloudDialogflowCxV3beta1SpeechToTextSettings {
+class const GoogleCloudDialogflowCxV3beta1SpeechToTextSettings({
   /// Whether to use speech adaptation for speech recognition.
-  final pulumi.Input<bool?>? enableSpeechAdaptation;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3beta1SpeechToTextSettings].
-  /// [enableSpeechAdaptation] Whether to use speech adaptation for speech recognition.
-  const GoogleCloudDialogflowCxV3beta1SpeechToTextSettings({
-    this.enableSpeechAdaptation,
-  });
-
+  final pulumi.Input<bool?>? enableSpeechAdaptation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableSpeechAdaptation': ?enableSpeechAdaptation,
-    };
+    return <String, dynamic>{'enableSpeechAdaptation': ?enableSpeechAdaptation};
   }
 
-  factory GoogleCloudDialogflowCxV3beta1SpeechToTextSettings.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3beta1SpeechToTextSettings(
-      enableSpeechAdaptation: (() { final guardedValue = map['enableSpeechAdaptation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableSpeechAdaptation: pulumi.decodeOptionalInput(
+        map['enableSpeechAdaptation'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

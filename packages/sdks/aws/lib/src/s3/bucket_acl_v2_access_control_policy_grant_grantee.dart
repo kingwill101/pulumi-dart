@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketAclV2AccessControlPolicyGrantGrantee {
+class const BucketAclV2AccessControlPolicyGrantGrantee({
   /// Display name of the owner.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Email address of the grantee. See [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region) for supported AWS regions where this argument can be specified.
-  final pulumi.Input<String?>? emailAddress;
+  final pulumi.Input<String?>? emailAddress,
+
   /// Canonical user ID of the grantee.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Type of grantee. Valid values: `CanonicalUser`, `AmazonCustomerByEmail`, `Group`.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// URI of the grantee group.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [BucketAclV2AccessControlPolicyGrantGrantee].
-  /// [displayName] Display name of the owner.
-  /// [emailAddress] Email address of the grantee. See [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region) for supported AWS regions where this argument can be specified.
-  /// [id] Canonical user ID of the grantee.
-  /// [type] Type of grantee. Valid values: `CanonicalUser`, `AmazonCustomerByEmail`, `Group`.
-  /// [uri] URI of the grantee group.
-  const BucketAclV2AccessControlPolicyGrantGrantee({
-    this.displayName,
-    this.emailAddress,
-    this.id,
-    required this.type,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -38,13 +28,19 @@ class BucketAclV2AccessControlPolicyGrantGrantee {
     };
   }
 
-  factory BucketAclV2AccessControlPolicyGrantGrantee.fromMap(Map<String, dynamic> map) {
-    return BucketAclV2AccessControlPolicyGrantGrantee(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailAddress: (() { final guardedValue = map['emailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      emailAddress: pulumi.decodeOptionalInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

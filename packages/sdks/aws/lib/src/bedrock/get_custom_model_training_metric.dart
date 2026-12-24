@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomModelTrainingMetric {
+class const GetCustomModelTrainingMetric({
   /// Loss metric associated with the customization job.
-  final pulumi.Input<double> trainingLoss;
-
-  /// Creates a new [GetCustomModelTrainingMetric].
-  /// [trainingLoss] Loss metric associated with the customization job.
-  const GetCustomModelTrainingMetric({
-    required this.trainingLoss,
-  });
-
+  required final pulumi.Input<double> trainingLoss,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'trainingLoss': trainingLoss,
-    };
+    return <String, dynamic>{'trainingLoss': trainingLoss};
   }
 
-  factory GetCustomModelTrainingMetric.fromMap(Map<String, dynamic> map) {
-    return GetCustomModelTrainingMetric(
-      trainingLoss: pulumi.Input.fromValue((map['trainingLoss'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trainingLoss: pulumi.decodeInput(
+        map['trainingLoss'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

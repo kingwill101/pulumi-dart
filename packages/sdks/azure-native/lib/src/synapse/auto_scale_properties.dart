@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auto-scaling properties of a Big Data pool powered by Apache Spark
-class AutoScaleProperties {
+class const AutoScaleProperties({
   /// Whether automatic scaling is enabled for the Big Data pool.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The maximum number of nodes the Big Data pool can support.
-  final pulumi.Input<int?>? maxNodeCount;
+  final pulumi.Input<int?>? maxNodeCount,
+
   /// The minimum number of nodes the Big Data pool can support.
-  final pulumi.Input<int?>? minNodeCount;
-
-  /// Creates a new [AutoScaleProperties].
-  /// [enabled] Whether automatic scaling is enabled for the Big Data pool.
-  /// [maxNodeCount] The maximum number of nodes the Big Data pool can support.
-  /// [minNodeCount] The minimum number of nodes the Big Data pool can support.
-  const AutoScaleProperties({
-    this.enabled,
-    this.maxNodeCount,
-    this.minNodeCount,
-  });
-
+  final pulumi.Input<int?>? minNodeCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,17 @@ class AutoScaleProperties {
     };
   }
 
-  factory AutoScaleProperties.fromMap(Map<String, dynamic> map) {
-    return AutoScaleProperties(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxNodeCount: (() { final guardedValue = map['maxNodeCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minNodeCount: (() { final guardedValue = map['minNodeCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      maxNodeCount: pulumi.decodeOptionalInput(
+        map['maxNodeCount'],
+        pulumi.decodeInt,
+      ),
+      minNodeCount: pulumi.decodeOptionalInput(
+        map['minNodeCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_connection_monitor_args.dart';
 import 'network_connection_monitor_endpoint.dart';
 import 'network_connection_monitor_state.dart';
@@ -1066,20 +1067,29 @@ import 'network_connection_monitor_test_group.dart';
 class NetworkConnectionMonitor extends pulumi.CustomResource {
   /// A `endpoint` block as defined below.
   late final pulumi.Output<List<NetworkConnectionMonitorEndpoint>> endpoints;
+
   /// The Azure Region where the Network Connection Monitor should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Network Connection Monitor. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Network Watcher. Changing this forces a new resource to be created.
   late final pulumi.Output<String> networkWatcherId;
+
   /// The description of the Network Connection Monitor.
   late final pulumi.Output<String?> notes;
+
   /// A list of IDs of the Log Analytics Workspace which will accept the output from the Network Connection Monitor.
   late final pulumi.Output<List<String>?> outputWorkspaceResourceIds;
+
   /// A mapping of tags which should be assigned to the Network Connection Monitor.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `testConfiguration` block as defined below.
-  late final pulumi.Output<List<NetworkConnectionMonitorTestConfiguration>> testConfigurations;
+  late final pulumi.Output<List<NetworkConnectionMonitorTestConfiguration>>
+  testConfigurations;
+
   /// A `testGroup` block as defined below.
   late final pulumi.Output<List<NetworkConnectionMonitorTestGroup>> testGroups;
 
@@ -1092,20 +1102,60 @@ class NetworkConnectionMonitor extends pulumi.CustomResource {
     NetworkConnectionMonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkConnectionMonitor:NetworkConnectionMonitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorEndpoint>(guardedValue, (value) => NetworkConnectionMonitorEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/networkConnectionMonitor:NetworkConnectionMonitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorEndpoint.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
     notes = registerOutput<String?>('notes');
-    outputWorkspaceResourceIds = registerOutput<List<String>?>('outputWorkspaceResourceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testConfigurations = registerOutput<List<NetworkConnectionMonitorTestConfiguration>>('testConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestConfiguration>(guardedValue, (value) => NetworkConnectionMonitorTestConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>('testGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestGroup>(guardedValue, (value) => NetworkConnectionMonitorTestGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    outputWorkspaceResourceIds = registerOutput<List<String>?>(
+      'outputWorkspaceResourceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testConfigurations =
+        registerOutput<List<NetworkConnectionMonitorTestConfiguration>>(
+          'testConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkConnectionMonitorTestConfiguration.fromMap,
+            ),
+          ),
+        );
+    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>(
+      'testGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorTestGroup.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkConnectionMonitor] resource's state with the given [name] and [id].
@@ -1127,20 +1177,60 @@ class NetworkConnectionMonitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkConnectionMonitor:NetworkConnectionMonitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorEndpoint>(guardedValue, (value) => NetworkConnectionMonitorEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/networkConnectionMonitor:NetworkConnectionMonitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorEndpoint.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
     notes = registerOutput<String?>('notes');
-    outputWorkspaceResourceIds = registerOutput<List<String>?>('outputWorkspaceResourceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testConfigurations = registerOutput<List<NetworkConnectionMonitorTestConfiguration>>('testConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestConfiguration>(guardedValue, (value) => NetworkConnectionMonitorTestConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>('testGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestGroup>(guardedValue, (value) => NetworkConnectionMonitorTestGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    outputWorkspaceResourceIds = registerOutput<List<String>?>(
+      'outputWorkspaceResourceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testConfigurations =
+        registerOutput<List<NetworkConnectionMonitorTestConfiguration>>(
+          'testConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkConnectionMonitorTestConfiguration.fromMap,
+            ),
+          ),
+        );
+    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>(
+      'testGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorTestGroup.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkConnectionMonitor] resource.
@@ -1152,14 +1242,54 @@ class NetworkConnectionMonitor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorEndpoint>(guardedValue, (value) => NetworkConnectionMonitorEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<NetworkConnectionMonitorEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorEndpoint.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
     notes = registerOutput<String?>('notes');
-    outputWorkspaceResourceIds = registerOutput<List<String>?>('outputWorkspaceResourceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testConfigurations = registerOutput<List<NetworkConnectionMonitorTestConfiguration>>('testConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestConfiguration>(guardedValue, (value) => NetworkConnectionMonitorTestConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>('testGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkConnectionMonitorTestGroup>(guardedValue, (value) => NetworkConnectionMonitorTestGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    outputWorkspaceResourceIds = registerOutput<List<String>?>(
+      'outputWorkspaceResourceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testConfigurations =
+        registerOutput<List<NetworkConnectionMonitorTestConfiguration>>(
+          'testConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkConnectionMonitorTestConfiguration.fromMap,
+            ),
+          ),
+        );
+    testGroups = registerOutput<List<NetworkConnectionMonitorTestGroup>>(
+      'testGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkConnectionMonitorTestGroup.fromMap,
+        ),
+      ),
+    );
   }
 }

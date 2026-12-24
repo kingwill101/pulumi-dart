@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listComputeKeys.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_list_compute_keys_args_doc}
-class ListComputeKeysArgs {
+class const ListComputeKeysArgs({
   /// Name of the Azure Machine Learning compute.
-  final pulumi.Input<String> computeName;
+  required final pulumi.Input<String> computeName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ListComputeKeysArgs].
-  /// [computeName] Name of the Azure Machine Learning compute.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const ListComputeKeysArgs({
-    required this.computeName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeName': computeName,
@@ -32,11 +24,17 @@ class ListComputeKeysArgs {
     };
   }
 
-  factory ListComputeKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListComputeKeysArgs(
-      computeName: pulumi.Input.fromValue(map['computeName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeName: pulumi.decodeInput(map['computeName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

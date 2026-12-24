@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_profile_v2_args.dart';
 import 'security_profile_v2_profile_assessment_config.dart';
 import 'security_profile_v2_state.dart';
@@ -565,6 +566,7 @@ import 'security_profile_v2_state.dart';
 class SecurityProfileV2 extends pulumi.CustomResource {
   /// The timestamp at which this profile was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -572,19 +574,26 @@ class SecurityProfileV2 extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the security profile.
   late final pulumi.Output<String?> description;
+
   /// Name of the security profile v2 resource,
   /// in the format `organizations/{{org_name}}/securityProfilesV2/{{profile_id}}`.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee Security Profile V2,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// A map of the assessment name and the assessment config.
   /// Structure is documented below.
-  late final pulumi.Output<List<SecurityProfileV2ProfileAssessmentConfig>> profileAssessmentConfigs;
+  late final pulumi.Output<List<SecurityProfileV2ProfileAssessmentConfig>>
+  profileAssessmentConfigs;
+
   /// Resource ID of the security profile.
   late final pulumi.Output<String> profileId;
+
   /// The timestamp at which this profile was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -597,17 +606,27 @@ class SecurityProfileV2 extends pulumi.CustomResource {
     SecurityProfileV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/securityProfileV2:SecurityProfileV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/securityProfileV2:SecurityProfileV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    profileAssessmentConfigs = registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>('profileAssessmentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityProfileV2ProfileAssessmentConfig>(guardedValue, (value) => SecurityProfileV2ProfileAssessmentConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    profileAssessmentConfigs =
+        registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>(
+          'profileAssessmentConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityProfileV2ProfileAssessmentConfig.fromMap,
+            ),
+          ),
+        );
     profileId = registerOutput<String>('profileId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -631,17 +650,27 @@ class SecurityProfileV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/securityProfileV2:SecurityProfileV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/securityProfileV2:SecurityProfileV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    profileAssessmentConfigs = registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>('profileAssessmentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityProfileV2ProfileAssessmentConfig>(guardedValue, (value) => SecurityProfileV2ProfileAssessmentConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    profileAssessmentConfigs =
+        registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>(
+          'profileAssessmentConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityProfileV2ProfileAssessmentConfig.fromMap,
+            ),
+          ),
+        );
     profileId = registerOutput<String>('profileId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -658,9 +687,19 @@ class SecurityProfileV2 extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    profileAssessmentConfigs = registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>('profileAssessmentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityProfileV2ProfileAssessmentConfig>(guardedValue, (value) => SecurityProfileV2ProfileAssessmentConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    profileAssessmentConfigs =
+        registerOutput<List<SecurityProfileV2ProfileAssessmentConfig>>(
+          'profileAssessmentConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityProfileV2ProfileAssessmentConfig.fromMap,
+            ),
+          ),
+        );
     profileId = registerOutput<String>('profileId');
     updateTime = registerOutput<String>('updateTime');
   }

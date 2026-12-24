@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Aggregated statistics about an issue model.
-class GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse {
+class const GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse({
   /// Number of conversations the issue model has analyzed at this point in time.
-  final pulumi.Input<String> analyzedConversationsCount;
+  required final pulumi.Input<String> analyzedConversationsCount,
+
   /// Statistics on each issue. Key is the issue's resource name.
-  final pulumi.Input<Map<String, String>> issueStats;
+  required final pulumi.Input<Map<String, String>> issueStats,
+
   /// Number of analyzed conversations for which no issue was applicable at this point in time.
-  final pulumi.Input<String> unclassifiedConversationsCount;
-
-  /// Creates a new [GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse].
-  /// [analyzedConversationsCount] Number of conversations the issue model has analyzed at this point in time.
-  /// [issueStats] Statistics on each issue. Key is the issue's resource name.
-  /// [unclassifiedConversationsCount] Number of analyzed conversations for which no issue was applicable at this point in time.
-  const GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse({
-    required this.analyzedConversationsCount,
-    required this.issueStats,
-    required this.unclassifiedConversationsCount,
-  });
-
+  required final pulumi.Input<String> unclassifiedConversationsCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'analyzedConversationsCount': analyzedConversationsCount,
@@ -29,11 +21,20 @@ class GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse {
     };
   }
 
-  factory GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContactcenterinsightsV1IssueModelLabelStatsResponse(
-      analyzedConversationsCount: pulumi.Input.fromValue(map['analyzedConversationsCount'] as String),
-      issueStats: pulumi.Input.fromValue((map['issueStats'] as Map).cast<String, String>()),
-      unclassifiedConversationsCount: pulumi.Input.fromValue(map['unclassifiedConversationsCount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      analyzedConversationsCount: pulumi.decodeInput(
+        map['analyzedConversationsCount'],
+        pulumi.decodeString,
+      ),
+      issueStats: pulumi.decodeInput(
+        map['issueStats'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      unclassifiedConversationsCount: pulumi.decodeInput(
+        map['unclassifiedConversationsCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A list of Kubernetes Namespaces
-class NamespacesResponse {
+class const NamespacesResponse({
   /// Optional. A list of Kubernetes Namespaces
-  final pulumi.Input<List<String>> namespaces;
-
-  /// Creates a new [NamespacesResponse].
-  /// [namespaces] Optional. A list of Kubernetes Namespaces
-  const NamespacesResponse({
-    required this.namespaces,
-  });
-
+  required final pulumi.Input<List<String>> namespaces,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namespaces': namespaces,
-    };
+    return <String, dynamic>{'namespaces': namespaces};
   }
 
-  factory NamespacesResponse.fromMap(Map<String, dynamic> map) {
-    return NamespacesResponse(
-      namespaces: pulumi.Input.fromValue((map['namespaces'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaces: pulumi.decodeInput(
+        map['namespaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

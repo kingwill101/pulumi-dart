@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'workload_network_segment_args.dart';
 import 'workload_network_segment_port_vif_response.dart';
@@ -213,24 +214,34 @@ import 'workload_network_segment_subnet_response.dart';
 class WorkloadNetworkSegment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gateway which to connect segment to.
   late final pulumi.Output<String?> connectedGateway;
+
   /// Display name of the segment.
   late final pulumi.Output<String?> displayName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Port Vif which segment is associated with.
   late final pulumi.Output<List<WorkloadNetworkSegmentPortVifResponse>> portVif;
+
   /// The provisioning state
   late final pulumi.Output<String> provisioningState;
+
   /// NSX revision number.
   late final pulumi.Output<double?> revision;
+
   /// Segment status.
   late final pulumi.Output<String> status;
+
   /// Subnet which to connect segment to.
   late final pulumi.Output<WorkloadNetworkSegmentSubnetResponse?> subnet;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -243,21 +254,40 @@ class WorkloadNetworkSegment extends pulumi.CustomResource {
     WorkloadNetworkSegmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:avs:WorkloadNetworkSegment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:avs:WorkloadNetworkSegment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectedGateway = registerOutput<String?>('connectedGateway');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
-    portVif = registerOutput<List<WorkloadNetworkSegmentPortVifResponse>>('portVif', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadNetworkSegmentPortVifResponse>(guardedValue, (value) => WorkloadNetworkSegmentPortVifResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    portVif = registerOutput<List<WorkloadNetworkSegmentPortVifResponse>>(
+      'portVif',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkloadNetworkSegmentPortVifResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     revision = registerOutput<double?>('revision');
     status = registerOutput<String>('status');
-    subnet = registerOutput<WorkloadNetworkSegmentSubnetResponse?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadNetworkSegmentSubnetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnet = registerOutput<WorkloadNetworkSegmentSubnetResponse?>(
+      'subnet',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkloadNetworkSegmentSubnetResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -273,13 +303,32 @@ class WorkloadNetworkSegment extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectedGateway = registerOutput<String?>('connectedGateway');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
-    portVif = registerOutput<List<WorkloadNetworkSegmentPortVifResponse>>('portVif', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadNetworkSegmentPortVifResponse>(guardedValue, (value) => WorkloadNetworkSegmentPortVifResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    portVif = registerOutput<List<WorkloadNetworkSegmentPortVifResponse>>(
+      'portVif',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkloadNetworkSegmentPortVifResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     revision = registerOutput<double?>('revision');
     status = registerOutput<String>('status');
-    subnet = registerOutput<WorkloadNetworkSegmentSubnetResponse?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadNetworkSegmentSubnetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnet = registerOutput<WorkloadNetworkSegmentSubnetResponse?>(
+      'subnet',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkloadNetworkSegmentSubnetResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorProfileLogScrubbingRule {
+class const GetFrontdoorProfileLogScrubbingRule({
   /// The variable that is scrubbed from the logs.
-  final pulumi.Input<String> matchVariable;
-
-  /// Creates a new [GetFrontdoorProfileLogScrubbingRule].
-  /// [matchVariable] The variable that is scrubbed from the logs.
-  const GetFrontdoorProfileLogScrubbingRule({
-    required this.matchVariable,
-  });
-
+  required final pulumi.Input<String> matchVariable,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'matchVariable': matchVariable,
-    };
+    return <String, dynamic>{'matchVariable': matchVariable};
   }
 
-  factory GetFrontdoorProfileLogScrubbingRule.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorProfileLogScrubbingRule(
-      matchVariable: pulumi.Input.fromValue(map['matchVariable'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchVariable: pulumi.decodeInput(
+        map['matchVariable'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

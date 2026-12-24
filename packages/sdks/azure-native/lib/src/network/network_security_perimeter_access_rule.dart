@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_security_perimeter_access_rule_args.dart';
 import 'perimeter_based_access_rule_response.dart';
 import 'subscription_id_response.dart';
@@ -194,30 +195,44 @@ import 'subscription_id_response.dart';
 class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
   /// Inbound address prefixes (IPv4/IPv6)
   late final pulumi.Output<List<String>?> addressPrefixes;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Direction that specifies whether the access rules is inbound/outbound.
   late final pulumi.Output<String?> direction;
+
   /// Outbound rules email address format.
   late final pulumi.Output<List<String>?> emailAddresses;
+
   /// Outbound rules fully qualified domain name format.
   late final pulumi.Output<List<String>?> fullyQualifiedDomainNames;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Rule specified by the perimeter id.
-  late final pulumi.Output<List<PerimeterBasedAccessRuleResponse>> networkSecurityPerimeters;
+  late final pulumi.Output<List<PerimeterBasedAccessRuleResponse>>
+  networkSecurityPerimeters;
+
   /// Outbound rules phone number format.
   late final pulumi.Output<List<String>?> phoneNumbers;
+
   /// The provisioning state of the scope assignment resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Inbound rules service tag names.
   late final pulumi.Output<List<String>?> serviceTags;
+
   /// List of subscription ids
   late final pulumi.Output<List<SubscriptionIdResponse>?> subscriptions;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -230,24 +245,77 @@ class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
     NetworkSecurityPerimeterAccessRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkSecurityPerimeterAccessRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:network:NetworkSecurityPerimeterAccessRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     direction = registerOutput<String?>('direction');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    fullyQualifiedDomainNames = registerOutput<List<String>?>('fullyQualifiedDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    fullyQualifiedDomainNames = registerOutput<List<String>?>(
+      'fullyQualifiedDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    networkSecurityPerimeters = registerOutput<List<PerimeterBasedAccessRuleResponse>>('networkSecurityPerimeters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PerimeterBasedAccessRuleResponse>(guardedValue, (value) => PerimeterBasedAccessRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    phoneNumbers = registerOutput<List<String>?>('phoneNumbers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkSecurityPerimeters =
+        registerOutput<List<PerimeterBasedAccessRuleResponse>>(
+          'networkSecurityPerimeters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PerimeterBasedAccessRuleResponse.fromMap,
+            ),
+          ),
+        );
+    phoneNumbers = registerOutput<List<String>?>(
+      'phoneNumbers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    serviceTags = registerOutput<List<String>?>('serviceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subscriptions = registerOutput<List<SubscriptionIdResponse>?>('subscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionIdResponse>(guardedValue, (value) => SubscriptionIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceTags = registerOutput<List<String>?>(
+      'serviceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subscriptions = registerOutput<List<SubscriptionIdResponse>?>(
+      'subscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionIdResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -260,19 +328,72 @@ class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     direction = registerOutput<String?>('direction');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    fullyQualifiedDomainNames = registerOutput<List<String>?>('fullyQualifiedDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    fullyQualifiedDomainNames = registerOutput<List<String>?>(
+      'fullyQualifiedDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    networkSecurityPerimeters = registerOutput<List<PerimeterBasedAccessRuleResponse>>('networkSecurityPerimeters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PerimeterBasedAccessRuleResponse>(guardedValue, (value) => PerimeterBasedAccessRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    phoneNumbers = registerOutput<List<String>?>('phoneNumbers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    networkSecurityPerimeters =
+        registerOutput<List<PerimeterBasedAccessRuleResponse>>(
+          'networkSecurityPerimeters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PerimeterBasedAccessRuleResponse.fromMap,
+            ),
+          ),
+        );
+    phoneNumbers = registerOutput<List<String>?>(
+      'phoneNumbers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    serviceTags = registerOutput<List<String>?>('serviceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subscriptions = registerOutput<List<SubscriptionIdResponse>?>('subscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionIdResponse>(guardedValue, (value) => SubscriptionIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceTags = registerOutput<List<String>?>(
+      'serviceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subscriptions = registerOutput<List<SubscriptionIdResponse>?>(
+      'subscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionIdResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

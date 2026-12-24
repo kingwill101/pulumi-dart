@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the day. Must be one of monday, tuesday, wednesday, thursday, friday, saturday, sunday.
-enum JobScheduleDay implements pulumi.PulumiEnum<String> {
+enum JobScheduleDay(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMonday("Monday"),
   valueTuesday("Tuesday"),
   valueWednesday("Wednesday"),
@@ -10,16 +11,14 @@ enum JobScheduleDay implements pulumi.PulumiEnum<String> {
   valueSaturday("Saturday"),
   valueSunday("Sunday");
 
-  const JobScheduleDay(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobScheduleDay fromValue(String value) {
-    for (final item in JobScheduleDay.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobScheduleDay value: $value');
-  }
+  static JobScheduleDay fromValue(String value) => switch (value) {
+    "Monday" => .valueMonday,
+    "Tuesday" => .valueTuesday,
+    "Wednesday" => .valueWednesday,
+    "Thursday" => .valueThursday,
+    "Friday" => .valueFriday,
+    "Saturday" => .valueSaturday,
+    "Sunday" => .valueSunday,
+    _ => throw ArgumentError('Unknown JobScheduleDay value: $value'),
+  };
 }

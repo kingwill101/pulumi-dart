@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User assigned managed identity properties.
-class UserAssignedIdentityPropertiesResponse {
-  final pulumi.Input<String?>? clientId;
-  final pulumi.Input<String?>? principalId;
-
-  /// Creates a new [UserAssignedIdentityPropertiesResponse].
-  /// [clientId] Optional.
-  /// [principalId] Optional.
-  const UserAssignedIdentityPropertiesResponse({
-    this.clientId,
-    this.principalId,
-  });
-
+class const UserAssignedIdentityPropertiesResponse({
+  final pulumi.Input<String?>? clientId,
+  final pulumi.Input<String?>? principalId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -22,10 +14,16 @@ class UserAssignedIdentityPropertiesResponse {
     };
   }
 
-  factory UserAssignedIdentityPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return UserAssignedIdentityPropertiesResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

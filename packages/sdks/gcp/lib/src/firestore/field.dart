@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'field_args.dart';
 import 'field_index_config.dart';
 import 'field_state.dart';
@@ -2009,8 +2010,10 @@ import 'field_ttl_config.dart';
 class Field extends pulumi.CustomResource {
   /// The id of the collection group to configure.
   late final pulumi.Output<String> collection;
+
   /// The Firestore database id. Defaults to `"(default)"`.
   late final pulumi.Output<String?> database;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2018,22 +2021,28 @@ class Field extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The id of the field to configure.
   late final pulumi.Output<String> field;
+
   /// The single field index configuration for this field.
   /// Creating an index configuration for this field will override any inherited configuration with the
   /// indexes specified. Configuring the index configuration with an empty block disables all indexes on
   /// the field.
   /// Structure is documented below.
   late final pulumi.Output<FieldIndexConfig?> indexConfig;
+
   /// The name of this field. Format:
   /// `projects/{{project}}/databases/{{database}}/collectionGroups/{{collection}}/fields/{{field}}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Whether to skip waiting for the field operation to complete.
   late final pulumi.Output<bool?> skipWait;
+
   /// The TTL configuration for this Field. If set to an empty (i.e. `ttlConfig {}`) or non-empty block, a TTL policy is configured based on the field. If unset, a TTL policy is not configured (or will be disabled upon updating the resource).
   /// Structure is documented below.
   late final pulumi.Output<FieldTtlConfig?> ttlConfig;
@@ -2042,25 +2051,30 @@ class Field extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Field]. {@macro pulumi_firestore_field_field_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Field(
-    String name, {
-    FieldArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:firestore/field:Field',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Field(String name, {FieldArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:firestore/field:Field',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     collection = registerOutput<String>('collection');
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     field = registerOutput<String>('field');
-    indexConfig = registerOutput<FieldIndexConfig?>('indexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldIndexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    indexConfig = registerOutput<FieldIndexConfig?>(
+      'indexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldIndexConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     skipWait = registerOutput<bool?>('skipWait');
-    ttlConfig = registerOutput<FieldTtlConfig?>('ttlConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldTtlConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttlConfig = registerOutput<FieldTtlConfig?>(
+      'ttlConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldTtlConfig.fromMap),
+    );
   }
 
   /// Gets an existing [Field] resource's state with the given [name] and [id].
@@ -2082,20 +2096,28 @@ class Field extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/field:Field',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firestore/field:Field',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     collection = registerOutput<String>('collection');
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     field = registerOutput<String>('field');
-    indexConfig = registerOutput<FieldIndexConfig?>('indexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldIndexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    indexConfig = registerOutput<FieldIndexConfig?>(
+      'indexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldIndexConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     skipWait = registerOutput<bool?>('skipWait');
-    ttlConfig = registerOutput<FieldTtlConfig?>('ttlConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldTtlConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttlConfig = registerOutput<FieldTtlConfig?>(
+      'ttlConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldTtlConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Field] resource.
@@ -2111,10 +2133,18 @@ class Field extends pulumi.CustomResource {
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     field = registerOutput<String>('field');
-    indexConfig = registerOutput<FieldIndexConfig?>('indexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldIndexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    indexConfig = registerOutput<FieldIndexConfig?>(
+      'indexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldIndexConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     skipWait = registerOutput<bool?>('skipWait');
-    ttlConfig = registerOutput<FieldTtlConfig?>('ttlConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldTtlConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttlConfig = registerOutput<FieldTtlConfig?>(
+      'ttlConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FieldTtlConfig.fromMap),
+    );
   }
 }

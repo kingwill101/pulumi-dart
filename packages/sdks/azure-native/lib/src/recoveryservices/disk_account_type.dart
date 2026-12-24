@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The disk type.
-enum DiskAccountType implements pulumi.PulumiEnum<String> {
+enum DiskAccountType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandardLRS("Standard_LRS"),
   valuePremiumLRS("Premium_LRS"),
   valueStandardSSDLRS("StandardSSD_LRS"),
@@ -10,16 +11,14 @@ enum DiskAccountType implements pulumi.PulumiEnum<String> {
   valueStandardSSDZRS("StandardSSD_ZRS"),
   valuePremiumZRS("Premium_ZRS");
 
-  const DiskAccountType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskAccountType fromValue(String value) {
-    for (final item in DiskAccountType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskAccountType value: $value');
-  }
+  static DiskAccountType fromValue(String value) => switch (value) {
+    "Standard_LRS" => .valueStandardLRS,
+    "Premium_LRS" => .valuePremiumLRS,
+    "StandardSSD_LRS" => .valueStandardSSDLRS,
+    "PremiumV2_LRS" => .valuePremiumV2LRS,
+    "UltraSSD_LRS" => .valueUltraSSDLRS,
+    "StandardSSD_ZRS" => .valueStandardSSDZRS,
+    "Premium_ZRS" => .valuePremiumZRS,
+    _ => throw ArgumentError('Unknown DiskAccountType value: $value'),
+  };
 }

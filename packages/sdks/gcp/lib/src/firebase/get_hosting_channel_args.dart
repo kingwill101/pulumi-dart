@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostingChannel.
 /// {@endtemplate}
 /// {@macro pulumi_firebase_get_hosting_channel_get_hosting_channel_args_doc}
-class GetHostingChannelArgs {
+class const GetHostingChannelArgs({
   /// The ID of the channel. Use `channelId = "live"` for the default channel of a site.
-  final pulumi.Input<String> channelId;
+  required final pulumi.Input<String> channelId,
+
   /// The ID of the site this channel belongs to.
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetHostingChannelArgs].
-  /// [channelId] The ID of the channel. Use `channelId = "live"` for the default channel of a site.
-  /// [siteId] The ID of the site this channel belongs to.
-  const GetHostingChannelArgs({
-    required this.channelId,
-    required this.siteId,
-  });
-
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channelId': channelId,
-      'siteId': siteId,
-    };
+    return <String, dynamic>{'channelId': channelId, 'siteId': siteId};
   }
 
-  factory GetHostingChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostingChannelArgs(
-      channelId: pulumi.Input.fromValue(map['channelId'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelId: pulumi.decodeInput(map['channelId'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

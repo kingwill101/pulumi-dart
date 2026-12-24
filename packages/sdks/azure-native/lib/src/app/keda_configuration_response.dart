@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration properties Keda component
-class KedaConfigurationResponse {
+class const KedaConfigurationResponse({
   /// The version of Keda
-  final pulumi.Input<String> version;
-
-  /// Creates a new [KedaConfigurationResponse].
-  /// [version] The version of Keda
-  const KedaConfigurationResponse({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory KedaConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return KedaConfigurationResponse(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

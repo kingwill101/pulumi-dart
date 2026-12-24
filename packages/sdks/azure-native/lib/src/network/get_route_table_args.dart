@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouteTable.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_route_table_args_doc}
-class GetRouteTableArgs {
+class const GetRouteTableArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the route table.
-  final pulumi.Input<String> routeTableName;
-
-  /// Creates a new [GetRouteTableArgs].
-  /// [expand] Expands referenced resources.
-  /// [resourceGroupName] The name of the resource group.
-  /// [routeTableName] The name of the route table.
-  const GetRouteTableArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.routeTableName,
-  });
-
+  required final pulumi.Input<String> routeTableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetRouteTableArgs {
     };
   }
 
-  factory GetRouteTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteTableArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeTableName: pulumi.Input.fromValue(map['routeTableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeTableName: pulumi.decodeInput(
+        map['routeTableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

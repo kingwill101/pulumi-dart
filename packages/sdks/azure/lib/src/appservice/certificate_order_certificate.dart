@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateOrderCertificate {
+class const CertificateOrderCertificate({
   /// The name of the App Service Certificate.
-  final pulumi.Input<String?>? certificateName;
+  final pulumi.Input<String?>? certificateName,
+
   /// Key Vault resource Id.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// Key Vault secret name.
-  final pulumi.Input<String?>? keyVaultSecretName;
+  final pulumi.Input<String?>? keyVaultSecretName,
+
   /// Status of the Key Vault secret.
-  final pulumi.Input<String?>? provisioningState;
-
-  /// Creates a new [CertificateOrderCertificate].
-  /// [certificateName] The name of the App Service Certificate.
-  /// [keyVaultId] Key Vault resource Id.
-  /// [keyVaultSecretName] Key Vault secret name.
-  /// [provisioningState] Status of the Key Vault secret.
-  const CertificateOrderCertificate({
-    this.certificateName,
-    this.keyVaultId,
-    this.keyVaultSecretName,
-    this.provisioningState,
-  });
-
+  final pulumi.Input<String?>? provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': ?certificateName,
@@ -33,12 +24,24 @@ class CertificateOrderCertificate {
     };
   }
 
-  factory CertificateOrderCertificate.fromMap(Map<String, dynamic> map) {
-    return CertificateOrderCertificate(
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultSecretName: (() { final guardedValue = map['keyVaultSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeOptionalInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultSecretName: pulumi.decodeOptionalInput(
+        map['keyVaultSecretName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

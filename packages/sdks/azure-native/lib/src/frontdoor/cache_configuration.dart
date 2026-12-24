@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Caching settings for a caching-type route. To disable caching, do not provide a cacheConfiguration object.
-class CacheConfiguration {
+class const CacheConfiguration({
   /// The duration for which the content needs to be cached. Allowed format is in ISO 8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations). HTTP requires the value to be no more than a year
-  final pulumi.Input<String?>? cacheDuration;
+  final pulumi.Input<String?>? cacheDuration,
+
   /// Whether to use dynamic compression for cached content
-  final pulumi.Input<dynamic>? dynamicCompression;
+  final pulumi.Input<dynamic>? dynamicCompression,
+
   /// Treatment of URL query terms when forming the cache key.
-  final pulumi.Input<dynamic>? queryParameterStripDirective;
+  final pulumi.Input<dynamic>? queryParameterStripDirective,
+
   /// query parameters to include or exclude (comma separated).
-  final pulumi.Input<String?>? queryParameters;
-
-  /// Creates a new [CacheConfiguration].
-  /// [cacheDuration] The duration for which the content needs to be cached. Allowed format is in ISO 8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations). HTTP requires the value to be no more than a year
-  /// [dynamicCompression] Whether to use dynamic compression for cached content
-  /// [queryParameterStripDirective] Treatment of URL query terms when forming the cache key.
-  /// [queryParameters] query parameters to include or exclude (comma separated).
-  const CacheConfiguration({
-    this.cacheDuration,
-    this.dynamicCompression,
-    this.queryParameterStripDirective,
-    this.queryParameters,
-  });
-
+  final pulumi.Input<String?>? queryParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheDuration': ?cacheDuration,
@@ -34,12 +25,24 @@ class CacheConfiguration {
     };
   }
 
-  factory CacheConfiguration.fromMap(Map<String, dynamic> map) {
-    return CacheConfiguration(
-      cacheDuration: (() { final guardedValue = map['cacheDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dynamicCompression: (() { final guardedValue = map['dynamicCompression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      queryParameterStripDirective: (() { final guardedValue = map['queryParameterStripDirective']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      queryParameters: (() { final guardedValue = map['queryParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheDuration: pulumi.decodeOptionalInput(
+        map['cacheDuration'],
+        pulumi.decodeString,
+      ),
+      dynamicCompression: pulumi.decodeOptionalInput(
+        map['dynamicCompression'],
+        (value) => value,
+      ),
+      queryParameterStripDirective: pulumi.decodeOptionalInput(
+        map['queryParameterStripDirective'],
+        (value) => value,
+      ),
+      queryParameters: pulumi.decodeOptionalInput(
+        map['queryParameters'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

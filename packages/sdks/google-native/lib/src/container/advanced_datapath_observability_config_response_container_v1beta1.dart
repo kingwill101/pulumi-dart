@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AdvancedDatapathObservabilityConfig specifies configuration of observability features of advanced datapath.
-class AdvancedDatapathObservabilityConfigResponseContainerV1beta1 {
+class const AdvancedDatapathObservabilityConfigResponseContainerV1beta1({
   /// Expose flow metrics on nodes
-  final pulumi.Input<bool> enableMetrics;
+  required final pulumi.Input<bool> enableMetrics,
+
   /// Method used to make Relay available
-  final pulumi.Input<String> relayMode;
-
-  /// Creates a new [AdvancedDatapathObservabilityConfigResponseContainerV1beta1].
-  /// [enableMetrics] Expose flow metrics on nodes
-  /// [relayMode] Method used to make Relay available
-  const AdvancedDatapathObservabilityConfigResponseContainerV1beta1({
-    required this.enableMetrics,
-    required this.relayMode,
-  });
-
+  required final pulumi.Input<String> relayMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableMetrics': enableMetrics,
@@ -24,10 +17,13 @@ class AdvancedDatapathObservabilityConfigResponseContainerV1beta1 {
     };
   }
 
-  factory AdvancedDatapathObservabilityConfigResponseContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return AdvancedDatapathObservabilityConfigResponseContainerV1beta1(
-      enableMetrics: pulumi.Input.fromValue(map['enableMetrics'] as bool),
-      relayMode: pulumi.Input.fromValue(map['relayMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableMetrics: pulumi.decodeInput(
+        map['enableMetrics'],
+        pulumi.decodeBool,
+      ),
+      relayMode: pulumi.decodeInput(map['relayMode'], pulumi.decodeString),
     );
   }
 }

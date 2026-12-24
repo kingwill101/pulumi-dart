@@ -1,42 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_dataset_data_point.dart';
 
 /// Defines the dataset properties.
-class NamespaceDataset {
+class const NamespaceDataset({
   /// Array of data points that are part of the dataset. Each data point can have per-data point configuration.
-  final pulumi.Input<List<NamespaceDatasetDataPoint>?>? dataPoints;
+  final pulumi.Input<List<NamespaceDatasetDataPoint>?>? dataPoints,
+
   /// Reference to a data source for a given dataset.
-  final pulumi.Input<String?>? dataSource;
+  final pulumi.Input<String?>? dataSource,
+
   /// Stringified JSON that contains connector-specific JSON string that describes configuration for the specific dataset.
-  final pulumi.Input<String?>? datasetConfiguration;
+  final pulumi.Input<String?>? datasetConfiguration,
+
   /// Destinations for a dataset.
-  final pulumi.Input<List<dynamic>?>? destinations;
+  final pulumi.Input<List<dynamic>?>? destinations,
+
   /// Name of the dataset.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// URI or type definition ID.
-  final pulumi.Input<String?>? typeRef;
-
-  /// Creates a new [NamespaceDataset].
-  /// [dataPoints] Array of data points that are part of the dataset. Each data point can have per-data point configuration.
-  /// [dataSource] Reference to a data source for a given dataset.
-  /// [datasetConfiguration] Stringified JSON that contains connector-specific JSON string that describes configuration for the specific dataset.
-  /// [destinations] Destinations for a dataset.
-  /// [name] Name of the dataset.
-  /// [typeRef] URI or type definition ID.
-  const NamespaceDataset({
-    this.dataPoints,
-    this.dataSource,
-    this.datasetConfiguration,
-    this.destinations,
-    required this.name,
-    this.typeRef,
-  });
-
+  final pulumi.Input<String?>? typeRef,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataPoints': ?pulumi.Input.mapOptionalInputValue<List<NamespaceDatasetDataPoint>, List<Map<String, dynamic>>>(dataPoints, (value) => pulumi.Input.encodeList<NamespaceDatasetDataPoint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dataPoints':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NamespaceDatasetDataPoint>,
+            List<Map<String, dynamic>>
+          >(
+            dataPoints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NamespaceDatasetDataPoint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dataSource': ?dataSource,
       'datasetConfiguration': ?datasetConfiguration,
       'destinations': ?destinations,
@@ -45,14 +46,27 @@ class NamespaceDataset {
     };
   }
 
-  factory NamespaceDataset.fromMap(Map<String, dynamic> map) {
-    return NamespaceDataset(
-      dataPoints: (() { final guardedValue = map['dataPoints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NamespaceDatasetDataPoint>(guardedValue, (value) => NamespaceDatasetDataPoint.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasetConfiguration: (() { final guardedValue = map['datasetConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      typeRef: (() { final guardedValue = map['typeRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPoints: pulumi.decodeOptionalInput(
+        map['dataPoints'],
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceDatasetDataPoint.fromMap),
+      ),
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
+      datasetConfiguration: pulumi.decodeOptionalInput(
+        map['datasetConfiguration'],
+        pulumi.decodeString,
+      ),
+      destinations: pulumi.decodeOptionalInput(
+        map['destinations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      typeRef: pulumi.decodeOptionalInput(map['typeRef'], pulumi.decodeString),
     );
   }
 }

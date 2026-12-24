@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbBackups.
 /// {@endtemplate}
 /// {@macro pulumi_timestreaminfluxdb_get_db_backups_get_db_backups_args_doc}
-class GetDbBackupsArgs {
+class const GetDbBackupsArgs({
   /// ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
-  final pulumi.Input<String?>? dbResourceId;
+  final pulumi.Input<String?>? dbResourceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetDbBackupsArgs].
-  /// [dbResourceId] ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetDbBackupsArgs({
-    this.dbResourceId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dbResourceId': ?dbResourceId,
-      'region': ?region,
-    };
+    return <String, dynamic>{'dbResourceId': ?dbResourceId, 'region': ?region};
   }
 
-  factory GetDbBackupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbBackupsArgs(
-      dbResourceId: (() { final guardedValue = map['dbResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbResourceId: pulumi.decodeOptionalInput(
+        map['dbResourceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPolicyRequireUserRiskScore {
+class const GetZeroTrustAccessPolicyRequireUserRiskScore({
   /// A list of risk score levels to match. Values can be low, medium, high, or unscored.
-  final pulumi.Input<List<String>> userRiskScores;
-
-  /// Creates a new [GetZeroTrustAccessPolicyRequireUserRiskScore].
-  /// [userRiskScores] A list of risk score levels to match. Values can be low, medium, high, or unscored.
-  const GetZeroTrustAccessPolicyRequireUserRiskScore({
-    required this.userRiskScores,
-  });
-
+  required final pulumi.Input<List<String>> userRiskScores,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userRiskScores': userRiskScores,
-    };
+    return <String, dynamic>{'userRiskScores': userRiskScores};
   }
 
-  factory GetZeroTrustAccessPolicyRequireUserRiskScore.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPolicyRequireUserRiskScore(
-      userRiskScores: pulumi.Input.fromValue((map['userRiskScores'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userRiskScores: pulumi.decodeInput(
+        map['userRiskScores'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

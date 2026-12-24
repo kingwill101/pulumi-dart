@@ -7,18 +7,10 @@ import 'settings.dart';
 /// The set of arguments for Component.
 /// {@endtemplate}
 /// {@macro pulumi_index_component_args_doc}
-class ComponentArgs {
-  final pulumi.Input<String> name;
-  final pulumi.Input<Settings> settings;
-
-  /// Creates a new [ComponentArgs].
-  /// [name] Required.
-  /// [settings] Required.
-  const ComponentArgs({
-    required this.name,
-    required this.settings,
-  });
-
+class const ComponentArgs({
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<Settings> settings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -26,10 +18,10 @@ class ComponentArgs {
     };
   }
 
-  factory ComponentArgs.fromMap(Map<String, dynamic> map) {
-    return ComponentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      settings: pulumi.Input.fromValue(Settings.fromMap((map['settings']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      settings: pulumi.decodeObjectInput(map['settings'], Settings.fromMap),
     );
   }
 }

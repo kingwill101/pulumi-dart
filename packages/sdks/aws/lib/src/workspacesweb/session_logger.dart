@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'session_logger_args.dart';
 import 'session_logger_event_filter.dart';
 import 'session_logger_log_configuration.dart';
@@ -1212,24 +1213,33 @@ import 'session_logger_state.dart';
 class SessionLogger extends pulumi.CustomResource {
   /// Map of additional encryption context key-value pairs.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
+
   /// List of ARNs of the web portals associated with the session logger.
   late final pulumi.Output<List<String>> associatedPortalArns;
+
   /// ARN of the customer managed KMS key used to encrypt sensitive information.
   late final pulumi.Output<String?> customerManagedKey;
+
   /// Human-readable display name for the session logger resource. Forces replacement if changed.
   late final pulumi.Output<String?> displayName;
+
   /// Event filter that determines which events are logged. See `eventFilter` Block below.
   late final pulumi.Output<SessionLoggerEventFilter> eventFilter;
+
   /// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<SessionLoggerLogConfiguration> logConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the session logger.
   late final pulumi.Output<String> sessionLoggerArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1242,21 +1252,55 @@ class SessionLogger extends pulumi.CustomResource {
     SessionLoggerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/sessionLogger:SessionLogger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:workspacesweb/sessionLogger:SessionLogger',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     displayName = registerOutput<String?>('displayName');
-    eventFilter = registerOutput<SessionLoggerEventFilter>('eventFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerEventFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<SessionLoggerLogConfiguration>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventFilter = registerOutput<SessionLoggerEventFilter>(
+      'eventFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SessionLoggerEventFilter.fromMap),
+    );
+    logConfiguration = registerOutput<SessionLoggerLogConfiguration>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionLoggerLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SessionLogger] resource's state with the given [name] and [id].
@@ -1278,21 +1322,55 @@ class SessionLogger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/sessionLogger:SessionLogger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:workspacesweb/sessionLogger:SessionLogger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     displayName = registerOutput<String?>('displayName');
-    eventFilter = registerOutput<SessionLoggerEventFilter>('eventFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerEventFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<SessionLoggerLogConfiguration>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventFilter = registerOutput<SessionLoggerEventFilter>(
+      'eventFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SessionLoggerEventFilter.fromMap),
+    );
+    logConfiguration = registerOutput<SessionLoggerLogConfiguration>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionLoggerLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SessionLogger] resource.
@@ -1304,15 +1382,49 @@ class SessionLogger extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     displayName = registerOutput<String?>('displayName');
-    eventFilter = registerOutput<SessionLoggerEventFilter>('eventFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerEventFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfiguration = registerOutput<SessionLoggerLogConfiguration>('logConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionLoggerLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventFilter = registerOutput<SessionLoggerEventFilter>(
+      'eventFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SessionLoggerEventFilter.fromMap),
+    );
+    logConfiguration = registerOutput<SessionLoggerLogConfiguration>(
+      'logConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionLoggerLogConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

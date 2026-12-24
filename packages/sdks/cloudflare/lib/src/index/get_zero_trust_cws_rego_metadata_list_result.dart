@@ -2,33 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCwsRegoMetadataListResult {
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> data;
+class const GetZeroTrustCwsRegoMetadataListResult({
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> data,
+
   /// Server-assigned UUID
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Unique Rego import path in the form metadata.\n\n, with one alphanumeric or underscore segment. Reference it as data.\n\n.
-  final pulumi.Input<String> importPath;
+  required final pulumi.Input<String> importPath,
+
   /// Human-readable name; unique per account
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetZeroTrustCwsRegoMetadataListResult].
-  /// [createdAt] Required.
-  /// [data] Required.
-  /// [id] Server-assigned UUID
-  /// [importPath] Unique Rego import path in the form metadata.\n\n, with one alphanumeric or underscore segment. Reference it as data.\n\n.
-  /// [name] Human-readable name; unique per account
-  /// [updatedAt] Required.
-  const GetZeroTrustCwsRegoMetadataListResult({
-    required this.createdAt,
-    required this.data,
-    required this.id,
-    required this.importPath,
-    required this.name,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -40,14 +27,14 @@ class GetZeroTrustCwsRegoMetadataListResult {
     };
   }
 
-  factory GetZeroTrustCwsRegoMetadataListResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsRegoMetadataListResult(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      data: pulumi.Input.fromValue(map['data'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      importPath: pulumi.Input.fromValue(map['importPath'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      data: pulumi.decodeInput(map['data'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      importPath: pulumi.decodeInput(map['importPath'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

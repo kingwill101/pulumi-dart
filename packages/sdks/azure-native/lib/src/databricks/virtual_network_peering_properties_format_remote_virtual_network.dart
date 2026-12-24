@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The remote virtual network should be in the same region. See here to learn more (https://docs.microsoft.com/en-us/azure/databricks/administration-guide/cloud-configurations/azure/vnet-peering).
-class VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork {
+class const VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork({
   /// The Id of the remote virtual network.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork].
-  /// [id] The Id of the remote virtual network.
-  const VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

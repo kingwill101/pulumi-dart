@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLinuxFunctionApp.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_get_linux_function_app_get_linux_function_app_args_doc}
-class GetLinuxFunctionAppArgs {
+class const GetLinuxFunctionAppArgs({
   /// The name which should be used for this Linux Function App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Linux Function App should exist.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLinuxFunctionAppArgs].
-  /// [name] The name which should be used for this Linux Function App.
-  /// [resourceGroupName] The name of the Resource Group where the Linux Function App should exist.
-  const GetLinuxFunctionAppArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetLinuxFunctionAppArgs {
     };
   }
 
-  factory GetLinuxFunctionAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinuxFunctionAppArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

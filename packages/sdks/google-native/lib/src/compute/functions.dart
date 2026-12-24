@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_address_args.dart';
 import 'get_address_compute_beta_args.dart';
 import 'get_address_compute_beta_result.dart';
@@ -634,11 +635,13 @@ pulumi.Output<GetAddressResult> getAddressOutput(
   GetAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressResult.fromMap);
 }
 
 /// Returns the specified autoscaler resource.
@@ -661,11 +664,13 @@ pulumi.Output<GetAutoscalerResult> getAutoscalerOutput(
   GetAutoscalerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoscalerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoscalerResult.fromMap);
 }
 
 /// Returns the specified BackendBucket resource.
@@ -688,11 +693,13 @@ pulumi.Output<GetBackendBucketResult> getBackendBucketOutput(
   GetBackendBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getBackendBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getBackendBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -715,11 +722,13 @@ pulumi.Output<GetBackendBucketIamPolicyResult> getBackendBucketIamPolicyOutput(
   GetBackendBucketIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getBackendBucketIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getBackendBucketIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketIamPolicyResult.fromMap);
 }
 
 /// Returns the specified BackendService resource.
@@ -742,11 +751,13 @@ pulumi.Output<GetBackendServiceResult> getBackendServiceOutput(
   GetBackendServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -765,15 +776,18 @@ Future<GetBackendServiceIamPolicyResult> getBackendServiceIamPolicy(
   return GetBackendServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetBackendServiceIamPolicyResult> getBackendServiceIamPolicyOutput(
+pulumi.Output<GetBackendServiceIamPolicyResult>
+getBackendServiceIamPolicyOutput(
   GetBackendServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceIamPolicyResult.fromMap);
 }
 
 /// Returns the specified persistent disk.
@@ -796,11 +810,13 @@ pulumi.Output<GetDiskResult> getDiskOutput(
   GetDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -823,11 +839,13 @@ pulumi.Output<GetDiskIamPolicyResult> getDiskIamPolicyOutput(
   GetDiskIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskIamPolicyResult.fromMap);
 }
 
 /// Returns the specified externalVpnGateway. Get a list of available externalVpnGateways by making a list() request.
@@ -850,11 +868,13 @@ pulumi.Output<GetExternalVpnGatewayResult> getExternalVpnGatewayOutput(
   GetExternalVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getExternalVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getExternalVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalVpnGatewayResult.fromMap);
 }
 
 /// Returns the specified firewall.
@@ -877,11 +897,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// Returns the specified firewall policy.
@@ -904,11 +926,13 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
   GetFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -927,15 +951,18 @@ Future<GetFirewallPolicyIamPolicyResult> getFirewallPolicyIamPolicy(
   return GetFirewallPolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyIamPolicyResult> getFirewallPolicyIamPolicyOutput(
+pulumi.Output<GetFirewallPolicyIamPolicyResult>
+getFirewallPolicyIamPolicyOutput(
   GetFirewallPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyIamPolicyResult.fromMap);
 }
 
 /// Returns the specified ForwardingRule resource.
@@ -958,11 +985,13 @@ pulumi.Output<GetForwardingRuleResult> getForwardingRuleOutput(
   GetForwardingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetForwardingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetForwardingRuleResult.fromMap);
 }
 
 /// Retrieves information about the specified future reservation.
@@ -985,11 +1014,13 @@ pulumi.Output<GetFutureReservationResult> getFutureReservationOutput(
   GetFutureReservationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getFutureReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFutureReservationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getFutureReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFutureReservationResult.fromMap);
 }
 
 /// Returns the specified address resource.
@@ -1012,11 +1043,13 @@ pulumi.Output<GetGlobalAddressResult> getGlobalAddressOutput(
   GetGlobalAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getGlobalAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getGlobalAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalAddressResult.fromMap);
 }
 
 /// Returns the specified GlobalForwardingRule resource. Gets a list of available forwarding rules by making a list() request.
@@ -1039,11 +1072,13 @@ pulumi.Output<GetGlobalForwardingRuleResult> getGlobalForwardingRuleOutput(
   GetGlobalForwardingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getGlobalForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalForwardingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getGlobalForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalForwardingRuleResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
@@ -1062,15 +1097,18 @@ Future<GetGlobalNetworkEndpointGroupResult> getGlobalNetworkEndpointGroup(
   return GetGlobalNetworkEndpointGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalNetworkEndpointGroupResult> getGlobalNetworkEndpointGroupOutput(
+pulumi.Output<GetGlobalNetworkEndpointGroupResult>
+getGlobalNetworkEndpointGroupOutput(
   GetGlobalNetworkEndpointGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getGlobalNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalNetworkEndpointGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getGlobalNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalNetworkEndpointGroupResult.fromMap);
 }
 
 /// Returns the specified global PublicDelegatedPrefix resource.
@@ -1089,15 +1127,18 @@ Future<GetGlobalPublicDelegatedPrefixResult> getGlobalPublicDelegatedPrefix(
   return GetGlobalPublicDelegatedPrefixResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalPublicDelegatedPrefixResult> getGlobalPublicDelegatedPrefixOutput(
+pulumi.Output<GetGlobalPublicDelegatedPrefixResult>
+getGlobalPublicDelegatedPrefixOutput(
   GetGlobalPublicDelegatedPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getGlobalPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalPublicDelegatedPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getGlobalPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalPublicDelegatedPrefixResult.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -1120,11 +1161,13 @@ pulumi.Output<GetHealthCheckResult> getHealthCheckOutput(
   GetHealthCheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthCheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthCheckResult.fromMap);
 }
 
 /// Returns the specified HttpHealthCheck resource.
@@ -1147,11 +1190,13 @@ pulumi.Output<GetHttpHealthCheckResult> getHttpHealthCheckOutput(
   GetHttpHealthCheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getHttpHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpHealthCheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getHttpHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpHealthCheckResult.fromMap);
 }
 
 /// Returns the specified HttpsHealthCheck resource.
@@ -1174,11 +1219,13 @@ pulumi.Output<GetHttpsHealthCheckResult> getHttpsHealthCheckOutput(
   GetHttpsHealthCheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getHttpsHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpsHealthCheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getHttpsHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpsHealthCheckResult.fromMap);
 }
 
 /// Returns the specified image.
@@ -1201,11 +1248,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1228,11 +1277,13 @@ pulumi.Output<GetImageIamPolicyResult> getImageIamPolicyOutput(
   GetImageIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageIamPolicyResult.fromMap);
 }
 
 /// Returns the specified Instance resource.
@@ -1255,11 +1306,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Returns the specified zonal instance group. Get a list of available zonal instance groups by making a list() request. For managed instance groups, use the instanceGroupManagers or regionInstanceGroupManagers methods instead.
@@ -1282,11 +1335,13 @@ pulumi.Output<GetInstanceGroupResult> getInstanceGroupOutput(
   GetInstanceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupResult.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
@@ -1309,17 +1364,20 @@ pulumi.Output<GetInstanceGroupManagerResult> getInstanceGroupManagerOutput(
   GetInstanceGroupManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupManagerResult.fromMap);
 }
 
 /// Returns all of the details about the specified resize request.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_alpha_get_instance_group_manager_resize_request_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceGroupManagerResizeRequestResult> getInstanceGroupManagerResizeRequest(
+Future<GetInstanceGroupManagerResizeRequestResult>
+getInstanceGroupManagerResizeRequest(
   GetInstanceGroupManagerResizeRequestArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1332,15 +1390,18 @@ Future<GetInstanceGroupManagerResizeRequestResult> getInstanceGroupManagerResize
   return GetInstanceGroupManagerResizeRequestResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceGroupManagerResizeRequestResult> getInstanceGroupManagerResizeRequestOutput(
+pulumi.Output<GetInstanceGroupManagerResizeRequestResult>
+getInstanceGroupManagerResizeRequestOutput(
   GetInstanceGroupManagerResizeRequestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceGroupManagerResizeRequest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupManagerResizeRequestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceGroupManagerResizeRequest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupManagerResizeRequestResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1363,11 +1424,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Returns the specified instance template.
@@ -1390,11 +1453,13 @@ pulumi.Output<GetInstanceTemplateResult> getInstanceTemplateOutput(
   GetInstanceTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1413,15 +1478,18 @@ Future<GetInstanceTemplateIamPolicyResult> getInstanceTemplateIamPolicy(
   return GetInstanceTemplateIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceTemplateIamPolicyResult> getInstanceTemplateIamPolicyOutput(
+pulumi.Output<GetInstanceTemplateIamPolicyResult>
+getInstanceTemplateIamPolicyOutput(
   GetInstanceTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstanceTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstanceTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateIamPolicyResult.fromMap);
 }
 
 /// Returns the specified InstantSnapshot resource in the specified zone.
@@ -1444,11 +1512,13 @@ pulumi.Output<GetInstantSnapshotResult> getInstantSnapshotOutput(
   GetInstantSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstantSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstantSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstantSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstantSnapshotResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1467,15 +1537,18 @@ Future<GetInstantSnapshotIamPolicyResult> getInstantSnapshotIamPolicy(
   return GetInstantSnapshotIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetInstantSnapshotIamPolicyResult> getInstantSnapshotIamPolicyOutput(
+pulumi.Output<GetInstantSnapshotIamPolicyResult>
+getInstantSnapshotIamPolicyOutput(
   GetInstantSnapshotIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInstantSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstantSnapshotIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInstantSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstantSnapshotIamPolicyResult.fromMap);
 }
 
 /// Returns the specified Interconnect. Get a list of available Interconnects by making a list() request.
@@ -1498,11 +1571,13 @@ pulumi.Output<GetInterconnectResult> getInterconnectOutput(
   GetInterconnectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInterconnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInterconnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectResult.fromMap);
 }
 
 /// Returns the specified interconnect attachment.
@@ -1525,17 +1600,20 @@ pulumi.Output<GetInterconnectAttachmentResult> getInterconnectAttachmentOutput(
   GetInterconnectAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInterconnectAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInterconnectAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectAttachmentResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_alpha_get_interconnect_attachment_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInterconnectAttachmentIamPolicyResult> getInterconnectAttachmentIamPolicy(
+Future<GetInterconnectAttachmentIamPolicyResult>
+getInterconnectAttachmentIamPolicy(
   GetInterconnectAttachmentIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1548,15 +1626,18 @@ Future<GetInterconnectAttachmentIamPolicyResult> getInterconnectAttachmentIamPol
   return GetInterconnectAttachmentIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetInterconnectAttachmentIamPolicyResult> getInterconnectAttachmentIamPolicyOutput(
+pulumi.Output<GetInterconnectAttachmentIamPolicyResult>
+getInterconnectAttachmentIamPolicyOutput(
   GetInterconnectAttachmentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInterconnectAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectAttachmentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInterconnectAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectAttachmentIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1579,11 +1660,13 @@ pulumi.Output<GetInterconnectIamPolicyResult> getInterconnectIamPolicyOutput(
   GetInterconnectIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getInterconnectIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getInterconnectIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectIamPolicyResult.fromMap);
 }
 
 /// Returns the specified License resource. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -1606,11 +1689,13 @@ pulumi.Output<GetLicenseResult> getLicenseOutput(
   GetLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -1633,11 +1718,13 @@ pulumi.Output<GetLicenseCodeIamPolicyResult> getLicenseCodeIamPolicyOutput(
   GetLicenseCodeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getLicenseCodeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseCodeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getLicenseCodeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseCodeIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -1660,11 +1747,13 @@ pulumi.Output<GetLicenseIamPolicyResult> getLicenseIamPolicyOutput(
   GetLicenseIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getLicenseIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getLicenseIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseIamPolicyResult.fromMap);
 }
 
 /// Returns the specified machine image.
@@ -1687,11 +1776,13 @@ pulumi.Output<GetMachineImageResult> getMachineImageOutput(
   GetMachineImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getMachineImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getMachineImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1714,11 +1805,13 @@ pulumi.Output<GetMachineImageIamPolicyResult> getMachineImageIamPolicyOutput(
   GetMachineImageIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getMachineImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getMachineImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageIamPolicyResult.fromMap);
 }
 
 /// Returns the specified network.
@@ -1741,11 +1834,13 @@ pulumi.Output<GetNetworkResult> getNetworkOutput(
   GetNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkResult.fromMap);
 }
 
 /// Returns the specified NetworkAttachment resource in the given scope.
@@ -1768,11 +1863,13 @@ pulumi.Output<GetNetworkAttachmentResult> getNetworkAttachmentOutput(
   GetNetworkAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1791,15 +1888,18 @@ Future<GetNetworkAttachmentIamPolicyResult> getNetworkAttachmentIamPolicy(
   return GetNetworkAttachmentIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkAttachmentIamPolicyResult> getNetworkAttachmentIamPolicyOutput(
+pulumi.Output<GetNetworkAttachmentIamPolicyResult>
+getNetworkAttachmentIamPolicyOutput(
   GetNetworkAttachmentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentIamPolicyResult.fromMap);
 }
 
 /// Gets a specified NetworkEdgeSecurityService.
@@ -1818,15 +1918,18 @@ Future<GetNetworkEdgeSecurityServiceResult> getNetworkEdgeSecurityService(
   return GetNetworkEdgeSecurityServiceResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkEdgeSecurityServiceResult> getNetworkEdgeSecurityServiceOutput(
+pulumi.Output<GetNetworkEdgeSecurityServiceResult>
+getNetworkEdgeSecurityServiceOutput(
   GetNetworkEdgeSecurityServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkEdgeSecurityService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEdgeSecurityServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkEdgeSecurityService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEdgeSecurityServiceResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
@@ -1849,11 +1952,13 @@ pulumi.Output<GetNetworkEndpointGroupResult> getNetworkEndpointGroupOutput(
   GetNetworkEndpointGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEndpointGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEndpointGroupResult.fromMap);
 }
 
 /// Returns the specified network firewall policy.
@@ -1876,17 +1981,20 @@ pulumi.Output<GetNetworkFirewallPolicyResult> getNetworkFirewallPolicyOutput(
   GetNetworkFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_alpha_get_network_firewall_policy_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFirewallPolicyIamPolicyResult> getNetworkFirewallPolicyIamPolicy(
+Future<GetNetworkFirewallPolicyIamPolicyResult>
+getNetworkFirewallPolicyIamPolicy(
   GetNetworkFirewallPolicyIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1899,15 +2007,18 @@ Future<GetNetworkFirewallPolicyIamPolicyResult> getNetworkFirewallPolicyIamPolic
   return GetNetworkFirewallPolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallPolicyIamPolicyResult> getNetworkFirewallPolicyIamPolicyOutput(
+pulumi.Output<GetNetworkFirewallPolicyIamPolicyResult>
+getNetworkFirewallPolicyIamPolicyOutput(
   GetNetworkFirewallPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyIamPolicyResult.fromMap);
 }
 
 /// Returns the specified NodeGroup. Get a list of available NodeGroups by making a list() request. Note: the "nodes" field should not be used. Use nodeGroups.listNodes instead.
@@ -1930,11 +2041,13 @@ pulumi.Output<GetNodeGroupResult> getNodeGroupOutput(
   GetNodeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNodeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNodeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -1957,11 +2070,13 @@ pulumi.Output<GetNodeGroupIamPolicyResult> getNodeGroupIamPolicyOutput(
   GetNodeGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNodeGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNodeGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupIamPolicyResult.fromMap);
 }
 
 /// Returns the specified node template.
@@ -1984,11 +2099,13 @@ pulumi.Output<GetNodeTemplateResult> getNodeTemplateOutput(
   GetNodeTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNodeTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNodeTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2011,11 +2128,13 @@ pulumi.Output<GetNodeTemplateIamPolicyResult> getNodeTemplateIamPolicyOutput(
   GetNodeTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getNodeTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getNodeTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateIamPolicyResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -2034,15 +2153,18 @@ Future<GetOrganizationSecurityPolicyResult> getOrganizationSecurityPolicy(
   return GetOrganizationSecurityPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationSecurityPolicyResult> getOrganizationSecurityPolicyOutput(
+pulumi.Output<GetOrganizationSecurityPolicyResult>
+getOrganizationSecurityPolicyOutput(
   GetOrganizationSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getOrganizationSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getOrganizationSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSecurityPolicyResult.fromMap);
 }
 
 /// Returns the specified PacketMirroring resource.
@@ -2065,11 +2187,13 @@ pulumi.Output<GetPacketMirroringResult> getPacketMirroringOutput(
   GetPacketMirroringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getPacketMirroring',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPacketMirroringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getPacketMirroring',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPacketMirroringResult.fromMap);
 }
 
 /// Returns the specified PublicAdvertisedPrefix resource.
@@ -2092,11 +2216,13 @@ pulumi.Output<GetPublicAdvertisedPrefixResult> getPublicAdvertisedPrefixOutput(
   GetPublicAdvertisedPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getPublicAdvertisedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicAdvertisedPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getPublicAdvertisedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicAdvertisedPrefixResult.fromMap);
 }
 
 /// Returns the specified PublicDelegatedPrefix resource in the given region.
@@ -2119,11 +2245,13 @@ pulumi.Output<GetPublicDelegatedPrefixResult> getPublicDelegatedPrefixOutput(
   GetPublicDelegatedPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicDelegatedPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicDelegatedPrefixResult.fromMap);
 }
 
 /// Returns the specified autoscaler.
@@ -2146,11 +2274,13 @@ pulumi.Output<GetRegionAutoscalerResult> getRegionAutoscalerOutput(
   GetRegionAutoscalerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionAutoscalerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionAutoscalerResult.fromMap);
 }
 
 /// Returns the specified regional BackendService resource.
@@ -2173,11 +2303,13 @@ pulumi.Output<GetRegionBackendServiceResult> getRegionBackendServiceOutput(
   GetRegionBackendServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2196,15 +2328,18 @@ Future<GetRegionBackendServiceIamPolicyResult> getRegionBackendServiceIamPolicy(
   return GetRegionBackendServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionBackendServiceIamPolicyResult> getRegionBackendServiceIamPolicyOutput(
+pulumi.Output<GetRegionBackendServiceIamPolicyResult>
+getRegionBackendServiceIamPolicyOutput(
   GetRegionBackendServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceIamPolicyResult.fromMap);
 }
 
 /// Returns the specified commitment resource.
@@ -2227,11 +2362,13 @@ pulumi.Output<GetRegionCommitmentResult> getRegionCommitmentOutput(
   GetRegionCommitmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionCommitment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionCommitmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionCommitment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionCommitmentResult.fromMap);
 }
 
 /// Returns a specified regional persistent disk.
@@ -2254,11 +2391,13 @@ pulumi.Output<GetRegionDiskResult> getRegionDiskOutput(
   GetRegionDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2281,11 +2420,13 @@ pulumi.Output<GetRegionDiskIamPolicyResult> getRegionDiskIamPolicyOutput(
   GetRegionDiskIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskIamPolicyResult.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -2308,11 +2449,13 @@ pulumi.Output<GetRegionHealthCheckResult> getRegionHealthCheckOutput(
   GetRegionHealthCheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckResult.fromMap);
 }
 
 /// Returns the specified regional HealthCheckService resource.
@@ -2331,15 +2474,18 @@ Future<GetRegionHealthCheckServiceResult> getRegionHealthCheckService(
   return GetRegionHealthCheckServiceResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionHealthCheckServiceResult> getRegionHealthCheckServiceOutput(
+pulumi.Output<GetRegionHealthCheckServiceResult>
+getRegionHealthCheckServiceOutput(
   GetRegionHealthCheckServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionHealthCheckService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionHealthCheckService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckServiceResult.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
@@ -2358,15 +2504,18 @@ Future<GetRegionInstanceGroupManagerResult> getRegionInstanceGroupManager(
   return GetRegionInstanceGroupManagerResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstanceGroupManagerResult> getRegionInstanceGroupManagerOutput(
+pulumi.Output<GetRegionInstanceGroupManagerResult>
+getRegionInstanceGroupManagerOutput(
   GetRegionInstanceGroupManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceGroupManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceGroupManagerResult.fromMap);
 }
 
 /// Returns the specified instance template.
@@ -2389,11 +2538,13 @@ pulumi.Output<GetRegionInstanceTemplateResult> getRegionInstanceTemplateOutput(
   GetRegionInstanceTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceTemplateResult.fromMap);
 }
 
 /// Returns the specified InstantSnapshot resource in the specified region.
@@ -2416,17 +2567,20 @@ pulumi.Output<GetRegionInstantSnapshotResult> getRegionInstantSnapshotOutput(
   GetRegionInstantSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionInstantSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstantSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionInstantSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstantSnapshotResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_alpha_get_region_instant_snapshot_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstantSnapshotIamPolicyResult> getRegionInstantSnapshotIamPolicy(
+Future<GetRegionInstantSnapshotIamPolicyResult>
+getRegionInstantSnapshotIamPolicy(
   GetRegionInstantSnapshotIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2439,15 +2593,18 @@ Future<GetRegionInstantSnapshotIamPolicyResult> getRegionInstantSnapshotIamPolic
   return GetRegionInstantSnapshotIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstantSnapshotIamPolicyResult> getRegionInstantSnapshotIamPolicyOutput(
+pulumi.Output<GetRegionInstantSnapshotIamPolicyResult>
+getRegionInstantSnapshotIamPolicyOutput(
   GetRegionInstantSnapshotIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionInstantSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstantSnapshotIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionInstantSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstantSnapshotIamPolicyResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
@@ -2466,15 +2623,18 @@ Future<GetRegionNetworkEndpointGroupResult> getRegionNetworkEndpointGroup(
   return GetRegionNetworkEndpointGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkEndpointGroupResult> getRegionNetworkEndpointGroupOutput(
+pulumi.Output<GetRegionNetworkEndpointGroupResult>
+getRegionNetworkEndpointGroupOutput(
   GetRegionNetworkEndpointGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkEndpointGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkEndpointGroupResult.fromMap);
 }
 
 /// Returns the specified network firewall policy.
@@ -2493,21 +2653,25 @@ Future<GetRegionNetworkFirewallPolicyResult> getRegionNetworkFirewallPolicy(
   return GetRegionNetworkFirewallPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyResult> getRegionNetworkFirewallPolicyOutput(
+pulumi.Output<GetRegionNetworkFirewallPolicyResult>
+getRegionNetworkFirewallPolicyOutput(
   GetRegionNetworkFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_alpha_get_region_network_firewall_policy_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkFirewallPolicyIamPolicyResult> getRegionNetworkFirewallPolicyIamPolicy(
+Future<GetRegionNetworkFirewallPolicyIamPolicyResult>
+getRegionNetworkFirewallPolicyIamPolicy(
   GetRegionNetworkFirewallPolicyIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2520,15 +2684,18 @@ Future<GetRegionNetworkFirewallPolicyIamPolicyResult> getRegionNetworkFirewallPo
   return GetRegionNetworkFirewallPolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyResult> getRegionNetworkFirewallPolicyIamPolicyOutput(
+pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyResult>
+getRegionNetworkFirewallPolicyIamPolicyOutput(
   GetRegionNetworkFirewallPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyIamPolicyResult.fromMap);
 }
 
 /// Returns the specified NotificationEndpoint resource in the given region.
@@ -2547,15 +2714,18 @@ Future<GetRegionNotificationEndpointResult> getRegionNotificationEndpoint(
   return GetRegionNotificationEndpointResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNotificationEndpointResult> getRegionNotificationEndpointOutput(
+pulumi.Output<GetRegionNotificationEndpointResult>
+getRegionNotificationEndpointOutput(
   GetRegionNotificationEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionNotificationEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNotificationEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionNotificationEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNotificationEndpointResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -2578,11 +2748,13 @@ pulumi.Output<GetRegionSecurityPolicyResult> getRegionSecurityPolicyOutput(
   GetRegionSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSecurityPolicyResult.fromMap);
 }
 
 /// Returns the specified Snapshot resource.
@@ -2605,11 +2777,13 @@ pulumi.Output<GetRegionSnapshotResult> getRegionSnapshotOutput(
   GetRegionSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSnapshotResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2628,15 +2802,18 @@ Future<GetRegionSnapshotIamPolicyResult> getRegionSnapshotIamPolicy(
   return GetRegionSnapshotIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionSnapshotIamPolicyResult> getRegionSnapshotIamPolicyOutput(
+pulumi.Output<GetRegionSnapshotIamPolicyResult>
+getRegionSnapshotIamPolicyOutput(
   GetRegionSnapshotIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSnapshotIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSnapshotIamPolicyResult.fromMap);
 }
 
 /// Returns the specified SslCertificate resource in the specified region. Get a list of available SSL certificates by making a list() request.
@@ -2659,11 +2836,13 @@ pulumi.Output<GetRegionSslCertificateResult> getRegionSslCertificateOutput(
   GetRegionSslCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslCertificateResult.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -2686,11 +2865,13 @@ pulumi.Output<GetRegionSslPolicyResult> getRegionSslPolicyOutput(
   GetRegionSslPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslPolicyResult.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource in the specified region.
@@ -2713,11 +2894,13 @@ pulumi.Output<GetRegionTargetHttpProxyResult> getRegionTargetHttpProxyOutput(
   GetRegionTargetHttpProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpProxyResult.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource in the specified region.
@@ -2740,11 +2923,13 @@ pulumi.Output<GetRegionTargetHttpsProxyResult> getRegionTargetHttpsProxyOutput(
   GetRegionTargetHttpsProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpsProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpsProxyResult.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
@@ -2767,11 +2952,13 @@ pulumi.Output<GetRegionTargetTcpProxyResult> getRegionTargetTcpProxyOutput(
   GetRegionTargetTcpProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetTcpProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetTcpProxyResult.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -2794,11 +2981,13 @@ pulumi.Output<GetRegionUrlMapResult> getRegionUrlMapOutput(
   GetRegionUrlMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRegionUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionUrlMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRegionUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionUrlMapResult.fromMap);
 }
 
 /// Retrieves information about the specified reservation.
@@ -2821,11 +3010,13 @@ pulumi.Output<GetReservationResult> getReservationOutput(
   GetReservationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2848,11 +3039,13 @@ pulumi.Output<GetReservationIamPolicyResult> getReservationIamPolicyOutput(
   GetReservationIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getReservationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getReservationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationIamPolicyResult.fromMap);
 }
 
 /// Retrieves all information of the specified resource policy.
@@ -2875,11 +3068,13 @@ pulumi.Output<GetResourcePolicyResult> getResourcePolicyOutput(
   GetResourcePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -2898,15 +3093,18 @@ Future<GetResourcePolicyIamPolicyResult> getResourcePolicyIamPolicy(
   return GetResourcePolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetResourcePolicyIamPolicyResult> getResourcePolicyIamPolicyOutput(
+pulumi.Output<GetResourcePolicyIamPolicyResult>
+getResourcePolicyIamPolicyOutput(
   GetResourcePolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getResourcePolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getResourcePolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyIamPolicyResult.fromMap);
 }
 
 /// Returns the specified Route resource.
@@ -2929,11 +3127,13 @@ pulumi.Output<GetRouteResult> getRouteOutput(
   GetRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteResult.fromMap);
 }
 
 /// Returns the specified Router resource.
@@ -2956,11 +3156,13 @@ pulumi.Output<GetRouterResult> getRouterOutput(
   GetRouterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getRouter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getRouter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouterResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -2983,11 +3185,13 @@ pulumi.Output<GetSecurityPolicyResult> getSecurityPolicyOutput(
   GetSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPolicyResult.fromMap);
 }
 
 /// Returns the specified ServiceAttachment resource in the given scope.
@@ -3010,11 +3214,13 @@ pulumi.Output<GetServiceAttachmentResult> getServiceAttachmentOutput(
   GetServiceAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getServiceAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getServiceAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -3033,15 +3239,18 @@ Future<GetServiceAttachmentIamPolicyResult> getServiceAttachmentIamPolicy(
   return GetServiceAttachmentIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceAttachmentIamPolicyResult> getServiceAttachmentIamPolicyOutput(
+pulumi.Output<GetServiceAttachmentIamPolicyResult>
+getServiceAttachmentIamPolicyOutput(
   GetServiceAttachmentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getServiceAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getServiceAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentIamPolicyResult.fromMap);
 }
 
 /// Returns the specified Snapshot resource.
@@ -3064,11 +3273,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -3091,11 +3302,13 @@ pulumi.Output<GetSnapshotIamPolicyResult> getSnapshotIamPolicyOutput(
   GetSnapshotIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotIamPolicyResult.fromMap);
 }
 
 /// Returns the specified SslCertificate resource.
@@ -3118,11 +3331,13 @@ pulumi.Output<GetSslCertificateResult> getSslCertificateOutput(
   GetSslCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslCertificateResult.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -3145,11 +3360,13 @@ pulumi.Output<GetSslPolicyResult> getSslPolicyOutput(
   GetSslPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslPolicyResult.fromMap);
 }
 
 /// Returns a specified storage pool. Gets a list of available storage pools by making a list() request.
@@ -3172,11 +3389,13 @@ pulumi.Output<GetStoragePoolResult> getStoragePoolOutput(
   GetStoragePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getStoragePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStoragePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getStoragePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStoragePoolResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -3199,11 +3418,13 @@ pulumi.Output<GetStoragePoolIamPolicyResult> getStoragePoolIamPolicyOutput(
   GetStoragePoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getStoragePoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStoragePoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getStoragePoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStoragePoolIamPolicyResult.fromMap);
 }
 
 /// Returns the specified subnetwork.
@@ -3226,11 +3447,13 @@ pulumi.Output<GetSubnetworkResult> getSubnetworkOutput(
   GetSubnetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSubnetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSubnetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -3253,11 +3476,13 @@ pulumi.Output<GetSubnetworkIamPolicyResult> getSubnetworkIamPolicyOutput(
   GetSubnetworkIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getSubnetworkIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getSubnetworkIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkIamPolicyResult.fromMap);
 }
 
 /// Returns the specified TargetGrpcProxy resource in the given scope.
@@ -3280,11 +3505,13 @@ pulumi.Output<GetTargetGrpcProxyResult> getTargetGrpcProxyOutput(
   GetTargetGrpcProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetGrpcProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetGrpcProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetGrpcProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetGrpcProxyResult.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource.
@@ -3307,11 +3534,13 @@ pulumi.Output<GetTargetHttpProxyResult> getTargetHttpProxyOutput(
   GetTargetHttpProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpProxyResult.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource.
@@ -3334,11 +3563,13 @@ pulumi.Output<GetTargetHttpsProxyResult> getTargetHttpsProxyOutput(
   GetTargetHttpsProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpsProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpsProxyResult.fromMap);
 }
 
 /// Returns the specified TargetInstance resource.
@@ -3361,11 +3592,13 @@ pulumi.Output<GetTargetInstanceResult> getTargetInstanceOutput(
   GetTargetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetInstanceResult.fromMap);
 }
 
 /// Returns the specified target pool.
@@ -3388,11 +3621,13 @@ pulumi.Output<GetTargetPoolResult> getTargetPoolOutput(
   GetTargetPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetPoolResult.fromMap);
 }
 
 /// Returns the specified TargetSslProxy resource.
@@ -3415,11 +3650,13 @@ pulumi.Output<GetTargetSslProxyResult> getTargetSslProxyOutput(
   GetTargetSslProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetSslProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetSslProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetSslProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetSslProxyResult.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
@@ -3442,11 +3679,13 @@ pulumi.Output<GetTargetTcpProxyResult> getTargetTcpProxyOutput(
   GetTargetTcpProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetTcpProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetTcpProxyResult.fromMap);
 }
 
 /// Returns the specified target VPN gateway.
@@ -3469,11 +3708,13 @@ pulumi.Output<GetTargetVpnGatewayResult> getTargetVpnGatewayOutput(
   GetTargetVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getTargetVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getTargetVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetVpnGatewayResult.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -3496,11 +3737,13 @@ pulumi.Output<GetUrlMapResult> getUrlMapOutput(
   GetUrlMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUrlMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUrlMapResult.fromMap);
 }
 
 /// Returns the specified VPN gateway.
@@ -3523,11 +3766,13 @@ pulumi.Output<GetVpnGatewayResult> getVpnGatewayOutput(
   GetVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayResult.fromMap);
 }
 
 /// Returns the specified VpnTunnel resource.
@@ -3550,11 +3795,13 @@ pulumi.Output<GetVpnTunnelResult> getVpnTunnelOutput(
   GetVpnTunnelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getVpnTunnel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnTunnelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getVpnTunnel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnTunnelResult.fromMap);
 }
 
 /// Returns the specified QueuedResource resource.
@@ -3577,11 +3824,13 @@ pulumi.Output<GetZoneQueuedResourceResult> getZoneQueuedResourceOutput(
   GetZoneQueuedResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/alpha:getZoneQueuedResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneQueuedResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/alpha:getZoneQueuedResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneQueuedResourceResult.fromMap);
 }
 
 /// Returns the specified address resource.
@@ -3604,11 +3853,13 @@ pulumi.Output<GetAddressComputeBetaResult> getAddressComputeBetaOutput(
   GetAddressComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressComputeBetaResult.fromMap);
 }
 
 /// Returns the specified autoscaler resource.
@@ -3631,11 +3882,13 @@ pulumi.Output<GetAutoscalerComputeBetaResult> getAutoscalerComputeBetaOutput(
   GetAutoscalerComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoscalerComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoscalerComputeBetaResult.fromMap);
 }
 
 /// Returns the specified BackendBucket resource.
@@ -3654,21 +3907,25 @@ Future<GetBackendBucketComputeBetaResult> getBackendBucketComputeBeta(
   return GetBackendBucketComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetBackendBucketComputeBetaResult> getBackendBucketComputeBetaOutput(
+pulumi.Output<GetBackendBucketComputeBetaResult>
+getBackendBucketComputeBetaOutput(
   GetBackendBucketComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getBackendBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getBackendBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_backend_bucket_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBackendBucketIamPolicyComputeBetaResult> getBackendBucketIamPolicyComputeBeta(
+Future<GetBackendBucketIamPolicyComputeBetaResult>
+getBackendBucketIamPolicyComputeBeta(
   GetBackendBucketIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3681,15 +3938,18 @@ Future<GetBackendBucketIamPolicyComputeBetaResult> getBackendBucketIamPolicyComp
   return GetBackendBucketIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetBackendBucketIamPolicyComputeBetaResult> getBackendBucketIamPolicyComputeBetaOutput(
+pulumi.Output<GetBackendBucketIamPolicyComputeBetaResult>
+getBackendBucketIamPolicyComputeBetaOutput(
   GetBackendBucketIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getBackendBucketIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getBackendBucketIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified BackendService resource.
@@ -3708,21 +3968,25 @@ Future<GetBackendServiceComputeBetaResult> getBackendServiceComputeBeta(
   return GetBackendServiceComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetBackendServiceComputeBetaResult> getBackendServiceComputeBetaOutput(
+pulumi.Output<GetBackendServiceComputeBetaResult>
+getBackendServiceComputeBetaOutput(
   GetBackendServiceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_backend_service_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBackendServiceIamPolicyComputeBetaResult> getBackendServiceIamPolicyComputeBeta(
+Future<GetBackendServiceIamPolicyComputeBetaResult>
+getBackendServiceIamPolicyComputeBeta(
   GetBackendServiceIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3735,15 +3999,18 @@ Future<GetBackendServiceIamPolicyComputeBetaResult> getBackendServiceIamPolicyCo
   return GetBackendServiceIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetBackendServiceIamPolicyComputeBetaResult> getBackendServiceIamPolicyComputeBetaOutput(
+pulumi.Output<GetBackendServiceIamPolicyComputeBetaResult>
+getBackendServiceIamPolicyComputeBetaOutput(
   GetBackendServiceIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified persistent disk.
@@ -3766,11 +4033,13 @@ pulumi.Output<GetDiskComputeBetaResult> getDiskComputeBetaOutput(
   GetDiskComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -3789,15 +4058,18 @@ Future<GetDiskIamPolicyComputeBetaResult> getDiskIamPolicyComputeBeta(
   return GetDiskIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetDiskIamPolicyComputeBetaResult> getDiskIamPolicyComputeBetaOutput(
+pulumi.Output<GetDiskIamPolicyComputeBetaResult>
+getDiskIamPolicyComputeBetaOutput(
   GetDiskIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified externalVpnGateway. Get a list of available externalVpnGateways by making a list() request.
@@ -3816,15 +4088,18 @@ Future<GetExternalVpnGatewayComputeBetaResult> getExternalVpnGatewayComputeBeta(
   return GetExternalVpnGatewayComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetExternalVpnGatewayComputeBetaResult> getExternalVpnGatewayComputeBetaOutput(
+pulumi.Output<GetExternalVpnGatewayComputeBetaResult>
+getExternalVpnGatewayComputeBetaOutput(
   GetExternalVpnGatewayComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getExternalVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalVpnGatewayComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getExternalVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalVpnGatewayComputeBetaResult.fromMap);
 }
 
 /// Returns the specified firewall.
@@ -3847,11 +4122,13 @@ pulumi.Output<GetFirewallComputeBetaResult> getFirewallComputeBetaOutput(
   GetFirewallComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallComputeBetaResult.fromMap);
 }
 
 /// Returns the specified firewall policy.
@@ -3870,21 +4147,25 @@ Future<GetFirewallPolicyComputeBetaResult> getFirewallPolicyComputeBeta(
   return GetFirewallPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyComputeBetaResult> getFirewallPolicyComputeBetaOutput(
+pulumi.Output<GetFirewallPolicyComputeBetaResult>
+getFirewallPolicyComputeBetaOutput(
   GetFirewallPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_firewall_policy_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFirewallPolicyIamPolicyComputeBetaResult> getFirewallPolicyIamPolicyComputeBeta(
+Future<GetFirewallPolicyIamPolicyComputeBetaResult>
+getFirewallPolicyIamPolicyComputeBeta(
   GetFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3897,15 +4178,18 @@ Future<GetFirewallPolicyIamPolicyComputeBetaResult> getFirewallPolicyIamPolicyCo
   return GetFirewallPolicyIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyIamPolicyComputeBetaResult> getFirewallPolicyIamPolicyComputeBetaOutput(
+pulumi.Output<GetFirewallPolicyIamPolicyComputeBetaResult>
+getFirewallPolicyIamPolicyComputeBetaOutput(
   GetFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified ForwardingRule resource.
@@ -3924,15 +4208,18 @@ Future<GetForwardingRuleComputeBetaResult> getForwardingRuleComputeBeta(
   return GetForwardingRuleComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetForwardingRuleComputeBetaResult> getForwardingRuleComputeBetaOutput(
+pulumi.Output<GetForwardingRuleComputeBetaResult>
+getForwardingRuleComputeBetaOutput(
   GetForwardingRuleComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetForwardingRuleComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetForwardingRuleComputeBetaResult.fromMap);
 }
 
 /// Retrieves information about the specified future reservation.
@@ -3951,15 +4238,18 @@ Future<GetFutureReservationComputeBetaResult> getFutureReservationComputeBeta(
   return GetFutureReservationComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetFutureReservationComputeBetaResult> getFutureReservationComputeBetaOutput(
+pulumi.Output<GetFutureReservationComputeBetaResult>
+getFutureReservationComputeBetaOutput(
   GetFutureReservationComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getFutureReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFutureReservationComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getFutureReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFutureReservationComputeBetaResult.fromMap);
 }
 
 /// Returns the specified address resource.
@@ -3978,21 +4268,25 @@ Future<GetGlobalAddressComputeBetaResult> getGlobalAddressComputeBeta(
   return GetGlobalAddressComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalAddressComputeBetaResult> getGlobalAddressComputeBetaOutput(
+pulumi.Output<GetGlobalAddressComputeBetaResult>
+getGlobalAddressComputeBetaOutput(
   GetGlobalAddressComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getGlobalAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalAddressComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getGlobalAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalAddressComputeBetaResult.fromMap);
 }
 
 /// Returns the specified GlobalForwardingRule resource. Gets a list of available forwarding rules by making a list() request.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_global_forwarding_rule_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGlobalForwardingRuleComputeBetaResult> getGlobalForwardingRuleComputeBeta(
+Future<GetGlobalForwardingRuleComputeBetaResult>
+getGlobalForwardingRuleComputeBeta(
   GetGlobalForwardingRuleComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4005,21 +4299,25 @@ Future<GetGlobalForwardingRuleComputeBetaResult> getGlobalForwardingRuleComputeB
   return GetGlobalForwardingRuleComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalForwardingRuleComputeBetaResult> getGlobalForwardingRuleComputeBetaOutput(
+pulumi.Output<GetGlobalForwardingRuleComputeBetaResult>
+getGlobalForwardingRuleComputeBetaOutput(
   GetGlobalForwardingRuleComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getGlobalForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalForwardingRuleComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getGlobalForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalForwardingRuleComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_global_network_endpoint_group_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGlobalNetworkEndpointGroupComputeBetaResult> getGlobalNetworkEndpointGroupComputeBeta(
+Future<GetGlobalNetworkEndpointGroupComputeBetaResult>
+getGlobalNetworkEndpointGroupComputeBeta(
   GetGlobalNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4032,21 +4330,25 @@ Future<GetGlobalNetworkEndpointGroupComputeBetaResult> getGlobalNetworkEndpointG
   return GetGlobalNetworkEndpointGroupComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalNetworkEndpointGroupComputeBetaResult> getGlobalNetworkEndpointGroupComputeBetaOutput(
+pulumi.Output<GetGlobalNetworkEndpointGroupComputeBetaResult>
+getGlobalNetworkEndpointGroupComputeBetaOutput(
   GetGlobalNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getGlobalNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalNetworkEndpointGroupComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getGlobalNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalNetworkEndpointGroupComputeBetaResult.fromMap);
 }
 
 /// Returns the specified global PublicDelegatedPrefix resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_global_public_delegated_prefix_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGlobalPublicDelegatedPrefixComputeBetaResult> getGlobalPublicDelegatedPrefixComputeBeta(
+Future<GetGlobalPublicDelegatedPrefixComputeBetaResult>
+getGlobalPublicDelegatedPrefixComputeBeta(
   GetGlobalPublicDelegatedPrefixComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4059,15 +4361,18 @@ Future<GetGlobalPublicDelegatedPrefixComputeBetaResult> getGlobalPublicDelegated
   return GetGlobalPublicDelegatedPrefixComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalPublicDelegatedPrefixComputeBetaResult> getGlobalPublicDelegatedPrefixComputeBetaOutput(
+pulumi.Output<GetGlobalPublicDelegatedPrefixComputeBetaResult>
+getGlobalPublicDelegatedPrefixComputeBetaOutput(
   GetGlobalPublicDelegatedPrefixComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getGlobalPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalPublicDelegatedPrefixComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getGlobalPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalPublicDelegatedPrefixComputeBetaResult.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -4090,11 +4395,13 @@ pulumi.Output<GetHealthCheckComputeBetaResult> getHealthCheckComputeBetaOutput(
   GetHealthCheckComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthCheckComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthCheckComputeBetaResult.fromMap);
 }
 
 /// Returns the specified HttpHealthCheck resource.
@@ -4113,15 +4420,18 @@ Future<GetHttpHealthCheckComputeBetaResult> getHttpHealthCheckComputeBeta(
   return GetHttpHealthCheckComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetHttpHealthCheckComputeBetaResult> getHttpHealthCheckComputeBetaOutput(
+pulumi.Output<GetHttpHealthCheckComputeBetaResult>
+getHttpHealthCheckComputeBetaOutput(
   GetHttpHealthCheckComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getHttpHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpHealthCheckComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getHttpHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpHealthCheckComputeBetaResult.fromMap);
 }
 
 /// Returns the specified HttpsHealthCheck resource.
@@ -4140,15 +4450,18 @@ Future<GetHttpsHealthCheckComputeBetaResult> getHttpsHealthCheckComputeBeta(
   return GetHttpsHealthCheckComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetHttpsHealthCheckComputeBetaResult> getHttpsHealthCheckComputeBetaOutput(
+pulumi.Output<GetHttpsHealthCheckComputeBetaResult>
+getHttpsHealthCheckComputeBetaOutput(
   GetHttpsHealthCheckComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getHttpsHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpsHealthCheckComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getHttpsHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpsHealthCheckComputeBetaResult.fromMap);
 }
 
 /// Returns the specified image.
@@ -4171,11 +4484,13 @@ pulumi.Output<GetImageComputeBetaResult> getImageComputeBetaOutput(
   GetImageComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -4194,15 +4509,18 @@ Future<GetImageIamPolicyComputeBetaResult> getImageIamPolicyComputeBeta(
   return GetImageIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetImageIamPolicyComputeBetaResult> getImageIamPolicyComputeBetaOutput(
+pulumi.Output<GetImageIamPolicyComputeBetaResult>
+getImageIamPolicyComputeBetaOutput(
   GetImageIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified Instance resource.
@@ -4225,11 +4543,13 @@ pulumi.Output<GetInstanceComputeBetaResult> getInstanceComputeBetaOutput(
   GetInstanceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceComputeBetaResult.fromMap);
 }
 
 /// Returns the specified zonal instance group. Get a list of available zonal instance groups by making a list() request. For managed instance groups, use the instanceGroupManagers or regionInstanceGroupManagers methods instead.
@@ -4248,21 +4568,25 @@ Future<GetInstanceGroupComputeBetaResult> getInstanceGroupComputeBeta(
   return GetInstanceGroupComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceGroupComputeBetaResult> getInstanceGroupComputeBetaOutput(
+pulumi.Output<GetInstanceGroupComputeBetaResult>
+getInstanceGroupComputeBetaOutput(
   GetInstanceGroupComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupComputeBetaResult.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_instance_group_manager_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceGroupManagerComputeBetaResult> getInstanceGroupManagerComputeBeta(
+Future<GetInstanceGroupManagerComputeBetaResult>
+getInstanceGroupManagerComputeBeta(
   GetInstanceGroupManagerComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4275,21 +4599,25 @@ Future<GetInstanceGroupManagerComputeBetaResult> getInstanceGroupManagerComputeB
   return GetInstanceGroupManagerComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceGroupManagerComputeBetaResult> getInstanceGroupManagerComputeBetaOutput(
+pulumi.Output<GetInstanceGroupManagerComputeBetaResult>
+getInstanceGroupManagerComputeBetaOutput(
   GetInstanceGroupManagerComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupManagerComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupManagerComputeBetaResult.fromMap);
 }
 
 /// Returns all of the details about the specified resize request.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_instance_group_manager_resize_request_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceGroupManagerResizeRequestComputeBetaResult> getInstanceGroupManagerResizeRequestComputeBeta(
+Future<GetInstanceGroupManagerResizeRequestComputeBetaResult>
+getInstanceGroupManagerResizeRequestComputeBeta(
   GetInstanceGroupManagerResizeRequestComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4302,15 +4630,18 @@ Future<GetInstanceGroupManagerResizeRequestComputeBetaResult> getInstanceGroupMa
   return GetInstanceGroupManagerResizeRequestComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceGroupManagerResizeRequestComputeBetaResult> getInstanceGroupManagerResizeRequestComputeBetaOutput(
+pulumi.Output<GetInstanceGroupManagerResizeRequestComputeBetaResult>
+getInstanceGroupManagerResizeRequestComputeBetaOutput(
   GetInstanceGroupManagerResizeRequestComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceGroupManagerResizeRequest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupManagerResizeRequestComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceGroupManagerResizeRequest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupManagerResizeRequestComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -4329,15 +4660,18 @@ Future<GetInstanceIamPolicyComputeBetaResult> getInstanceIamPolicyComputeBeta(
   return GetInstanceIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceIamPolicyComputeBetaResult> getInstanceIamPolicyComputeBetaOutput(
+pulumi.Output<GetInstanceIamPolicyComputeBetaResult>
+getInstanceIamPolicyComputeBetaOutput(
   GetInstanceIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified instance template.
@@ -4356,21 +4690,25 @@ Future<GetInstanceTemplateComputeBetaResult> getInstanceTemplateComputeBeta(
   return GetInstanceTemplateComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceTemplateComputeBetaResult> getInstanceTemplateComputeBetaOutput(
+pulumi.Output<GetInstanceTemplateComputeBetaResult>
+getInstanceTemplateComputeBetaOutput(
   GetInstanceTemplateComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_instance_template_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceTemplateIamPolicyComputeBetaResult> getInstanceTemplateIamPolicyComputeBeta(
+Future<GetInstanceTemplateIamPolicyComputeBetaResult>
+getInstanceTemplateIamPolicyComputeBeta(
   GetInstanceTemplateIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4383,15 +4721,18 @@ Future<GetInstanceTemplateIamPolicyComputeBetaResult> getInstanceTemplateIamPoli
   return GetInstanceTemplateIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceTemplateIamPolicyComputeBetaResult> getInstanceTemplateIamPolicyComputeBetaOutput(
+pulumi.Output<GetInstanceTemplateIamPolicyComputeBetaResult>
+getInstanceTemplateIamPolicyComputeBetaOutput(
   GetInstanceTemplateIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstanceTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstanceTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified InstantSnapshot resource in the specified zone.
@@ -4410,21 +4751,25 @@ Future<GetInstantSnapshotComputeBetaResult> getInstantSnapshotComputeBeta(
   return GetInstantSnapshotComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstantSnapshotComputeBetaResult> getInstantSnapshotComputeBetaOutput(
+pulumi.Output<GetInstantSnapshotComputeBetaResult>
+getInstantSnapshotComputeBetaOutput(
   GetInstantSnapshotComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstantSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstantSnapshotComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstantSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstantSnapshotComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_instant_snapshot_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstantSnapshotIamPolicyComputeBetaResult> getInstantSnapshotIamPolicyComputeBeta(
+Future<GetInstantSnapshotIamPolicyComputeBetaResult>
+getInstantSnapshotIamPolicyComputeBeta(
   GetInstantSnapshotIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4437,15 +4782,18 @@ Future<GetInstantSnapshotIamPolicyComputeBetaResult> getInstantSnapshotIamPolicy
   return GetInstantSnapshotIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInstantSnapshotIamPolicyComputeBetaResult> getInstantSnapshotIamPolicyComputeBetaOutput(
+pulumi.Output<GetInstantSnapshotIamPolicyComputeBetaResult>
+getInstantSnapshotIamPolicyComputeBetaOutput(
   GetInstantSnapshotIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInstantSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstantSnapshotIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInstantSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstantSnapshotIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified Interconnect. Get a list of available Interconnects by making a list() request.
@@ -4464,21 +4812,25 @@ Future<GetInterconnectComputeBetaResult> getInterconnectComputeBeta(
   return GetInterconnectComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInterconnectComputeBetaResult> getInterconnectComputeBetaOutput(
+pulumi.Output<GetInterconnectComputeBetaResult>
+getInterconnectComputeBetaOutput(
   GetInterconnectComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInterconnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInterconnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectComputeBetaResult.fromMap);
 }
 
 /// Returns the specified interconnect attachment.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_interconnect_attachment_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInterconnectAttachmentComputeBetaResult> getInterconnectAttachmentComputeBeta(
+Future<GetInterconnectAttachmentComputeBetaResult>
+getInterconnectAttachmentComputeBeta(
   GetInterconnectAttachmentComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4491,15 +4843,18 @@ Future<GetInterconnectAttachmentComputeBetaResult> getInterconnectAttachmentComp
   return GetInterconnectAttachmentComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetInterconnectAttachmentComputeBetaResult> getInterconnectAttachmentComputeBetaOutput(
+pulumi.Output<GetInterconnectAttachmentComputeBetaResult>
+getInterconnectAttachmentComputeBetaOutput(
   GetInterconnectAttachmentComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getInterconnectAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectAttachmentComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getInterconnectAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectAttachmentComputeBetaResult.fromMap);
 }
 
 /// Returns the specified License resource. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -4522,11 +4877,13 @@ pulumi.Output<GetLicenseComputeBetaResult> getLicenseComputeBetaOutput(
   GetLicenseComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -4545,15 +4902,18 @@ Future<GetLicenseIamPolicyComputeBetaResult> getLicenseIamPolicyComputeBeta(
   return GetLicenseIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetLicenseIamPolicyComputeBetaResult> getLicenseIamPolicyComputeBetaOutput(
+pulumi.Output<GetLicenseIamPolicyComputeBetaResult>
+getLicenseIamPolicyComputeBetaOutput(
   GetLicenseIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getLicenseIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getLicenseIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified machine image.
@@ -4572,21 +4932,25 @@ Future<GetMachineImageComputeBetaResult> getMachineImageComputeBeta(
   return GetMachineImageComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetMachineImageComputeBetaResult> getMachineImageComputeBetaOutput(
+pulumi.Output<GetMachineImageComputeBetaResult>
+getMachineImageComputeBetaOutput(
   GetMachineImageComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getMachineImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getMachineImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_machine_image_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMachineImageIamPolicyComputeBetaResult> getMachineImageIamPolicyComputeBeta(
+Future<GetMachineImageIamPolicyComputeBetaResult>
+getMachineImageIamPolicyComputeBeta(
   GetMachineImageIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4599,15 +4963,18 @@ Future<GetMachineImageIamPolicyComputeBetaResult> getMachineImageIamPolicyComput
   return GetMachineImageIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetMachineImageIamPolicyComputeBetaResult> getMachineImageIamPolicyComputeBetaOutput(
+pulumi.Output<GetMachineImageIamPolicyComputeBetaResult>
+getMachineImageIamPolicyComputeBetaOutput(
   GetMachineImageIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getMachineImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getMachineImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network.
@@ -4630,11 +4997,13 @@ pulumi.Output<GetNetworkComputeBetaResult> getNetworkComputeBetaOutput(
   GetNetworkComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkComputeBetaResult.fromMap);
 }
 
 /// Returns the specified NetworkAttachment resource in the given scope.
@@ -4653,21 +5022,25 @@ Future<GetNetworkAttachmentComputeBetaResult> getNetworkAttachmentComputeBeta(
   return GetNetworkAttachmentComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkAttachmentComputeBetaResult> getNetworkAttachmentComputeBetaOutput(
+pulumi.Output<GetNetworkAttachmentComputeBetaResult>
+getNetworkAttachmentComputeBetaOutput(
   GetNetworkAttachmentComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_network_attachment_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkAttachmentIamPolicyComputeBetaResult> getNetworkAttachmentIamPolicyComputeBeta(
+Future<GetNetworkAttachmentIamPolicyComputeBetaResult>
+getNetworkAttachmentIamPolicyComputeBeta(
   GetNetworkAttachmentIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4680,21 +5053,25 @@ Future<GetNetworkAttachmentIamPolicyComputeBetaResult> getNetworkAttachmentIamPo
   return GetNetworkAttachmentIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkAttachmentIamPolicyComputeBetaResult> getNetworkAttachmentIamPolicyComputeBetaOutput(
+pulumi.Output<GetNetworkAttachmentIamPolicyComputeBetaResult>
+getNetworkAttachmentIamPolicyComputeBetaOutput(
   GetNetworkAttachmentIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Gets a specified NetworkEdgeSecurityService.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_network_edge_security_service_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkEdgeSecurityServiceComputeBetaResult> getNetworkEdgeSecurityServiceComputeBeta(
+Future<GetNetworkEdgeSecurityServiceComputeBetaResult>
+getNetworkEdgeSecurityServiceComputeBeta(
   GetNetworkEdgeSecurityServiceComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4707,21 +5084,25 @@ Future<GetNetworkEdgeSecurityServiceComputeBetaResult> getNetworkEdgeSecuritySer
   return GetNetworkEdgeSecurityServiceComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkEdgeSecurityServiceComputeBetaResult> getNetworkEdgeSecurityServiceComputeBetaOutput(
+pulumi.Output<GetNetworkEdgeSecurityServiceComputeBetaResult>
+getNetworkEdgeSecurityServiceComputeBetaOutput(
   GetNetworkEdgeSecurityServiceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkEdgeSecurityService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEdgeSecurityServiceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkEdgeSecurityService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEdgeSecurityServiceComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_network_endpoint_group_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkEndpointGroupComputeBetaResult> getNetworkEndpointGroupComputeBeta(
+Future<GetNetworkEndpointGroupComputeBetaResult>
+getNetworkEndpointGroupComputeBeta(
   GetNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4734,21 +5115,25 @@ Future<GetNetworkEndpointGroupComputeBetaResult> getNetworkEndpointGroupComputeB
   return GetNetworkEndpointGroupComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkEndpointGroupComputeBetaResult> getNetworkEndpointGroupComputeBetaOutput(
+pulumi.Output<GetNetworkEndpointGroupComputeBetaResult>
+getNetworkEndpointGroupComputeBetaOutput(
   GetNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEndpointGroupComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEndpointGroupComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network firewall policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_network_firewall_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFirewallPolicyComputeBetaResult> getNetworkFirewallPolicyComputeBeta(
+Future<GetNetworkFirewallPolicyComputeBetaResult>
+getNetworkFirewallPolicyComputeBeta(
   GetNetworkFirewallPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4761,21 +5146,25 @@ Future<GetNetworkFirewallPolicyComputeBetaResult> getNetworkFirewallPolicyComput
   return GetNetworkFirewallPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallPolicyComputeBetaResult> getNetworkFirewallPolicyComputeBetaOutput(
+pulumi.Output<GetNetworkFirewallPolicyComputeBetaResult>
+getNetworkFirewallPolicyComputeBetaOutput(
   GetNetworkFirewallPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_network_firewall_policy_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFirewallPolicyIamPolicyComputeBetaResult> getNetworkFirewallPolicyIamPolicyComputeBeta(
+Future<GetNetworkFirewallPolicyIamPolicyComputeBetaResult>
+getNetworkFirewallPolicyIamPolicyComputeBeta(
   GetNetworkFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4788,15 +5177,18 @@ Future<GetNetworkFirewallPolicyIamPolicyComputeBetaResult> getNetworkFirewallPol
   return GetNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallPolicyIamPolicyComputeBetaResult> getNetworkFirewallPolicyIamPolicyComputeBetaOutput(
+pulumi.Output<GetNetworkFirewallPolicyIamPolicyComputeBetaResult>
+getNetworkFirewallPolicyIamPolicyComputeBetaOutput(
   GetNetworkFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified NodeGroup. Get a list of available NodeGroups by making a list() request. Note: the "nodes" field should not be used. Use nodeGroups.listNodes instead.
@@ -4819,11 +5211,13 @@ pulumi.Output<GetNodeGroupComputeBetaResult> getNodeGroupComputeBetaOutput(
   GetNodeGroupComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNodeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNodeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -4842,15 +5236,18 @@ Future<GetNodeGroupIamPolicyComputeBetaResult> getNodeGroupIamPolicyComputeBeta(
   return GetNodeGroupIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNodeGroupIamPolicyComputeBetaResult> getNodeGroupIamPolicyComputeBetaOutput(
+pulumi.Output<GetNodeGroupIamPolicyComputeBetaResult>
+getNodeGroupIamPolicyComputeBetaOutput(
   GetNodeGroupIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNodeGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNodeGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified node template.
@@ -4869,21 +5266,25 @@ Future<GetNodeTemplateComputeBetaResult> getNodeTemplateComputeBeta(
   return GetNodeTemplateComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNodeTemplateComputeBetaResult> getNodeTemplateComputeBetaOutput(
+pulumi.Output<GetNodeTemplateComputeBetaResult>
+getNodeTemplateComputeBetaOutput(
   GetNodeTemplateComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNodeTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNodeTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_node_template_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNodeTemplateIamPolicyComputeBetaResult> getNodeTemplateIamPolicyComputeBeta(
+Future<GetNodeTemplateIamPolicyComputeBetaResult>
+getNodeTemplateIamPolicyComputeBeta(
   GetNodeTemplateIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4896,21 +5297,25 @@ Future<GetNodeTemplateIamPolicyComputeBetaResult> getNodeTemplateIamPolicyComput
   return GetNodeTemplateIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetNodeTemplateIamPolicyComputeBetaResult> getNodeTemplateIamPolicyComputeBetaOutput(
+pulumi.Output<GetNodeTemplateIamPolicyComputeBetaResult>
+getNodeTemplateIamPolicyComputeBetaOutput(
   GetNodeTemplateIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getNodeTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getNodeTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateIamPolicyComputeBetaResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_organization_security_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationSecurityPolicyComputeBetaResult> getOrganizationSecurityPolicyComputeBeta(
+Future<GetOrganizationSecurityPolicyComputeBetaResult>
+getOrganizationSecurityPolicyComputeBeta(
   GetOrganizationSecurityPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4923,15 +5328,18 @@ Future<GetOrganizationSecurityPolicyComputeBetaResult> getOrganizationSecurityPo
   return GetOrganizationSecurityPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationSecurityPolicyComputeBetaResult> getOrganizationSecurityPolicyComputeBetaOutput(
+pulumi.Output<GetOrganizationSecurityPolicyComputeBetaResult>
+getOrganizationSecurityPolicyComputeBetaOutput(
   GetOrganizationSecurityPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getOrganizationSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSecurityPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getOrganizationSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSecurityPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified PacketMirroring resource.
@@ -4950,21 +5358,25 @@ Future<GetPacketMirroringComputeBetaResult> getPacketMirroringComputeBeta(
   return GetPacketMirroringComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetPacketMirroringComputeBetaResult> getPacketMirroringComputeBetaOutput(
+pulumi.Output<GetPacketMirroringComputeBetaResult>
+getPacketMirroringComputeBetaOutput(
   GetPacketMirroringComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getPacketMirroring',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPacketMirroringComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getPacketMirroring',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPacketMirroringComputeBetaResult.fromMap);
 }
 
 /// Returns the specified PublicAdvertisedPrefix resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_public_advertised_prefix_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPublicAdvertisedPrefixComputeBetaResult> getPublicAdvertisedPrefixComputeBeta(
+Future<GetPublicAdvertisedPrefixComputeBetaResult>
+getPublicAdvertisedPrefixComputeBeta(
   GetPublicAdvertisedPrefixComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4977,21 +5389,25 @@ Future<GetPublicAdvertisedPrefixComputeBetaResult> getPublicAdvertisedPrefixComp
   return GetPublicAdvertisedPrefixComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetPublicAdvertisedPrefixComputeBetaResult> getPublicAdvertisedPrefixComputeBetaOutput(
+pulumi.Output<GetPublicAdvertisedPrefixComputeBetaResult>
+getPublicAdvertisedPrefixComputeBetaOutput(
   GetPublicAdvertisedPrefixComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getPublicAdvertisedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicAdvertisedPrefixComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getPublicAdvertisedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicAdvertisedPrefixComputeBetaResult.fromMap);
 }
 
 /// Returns the specified PublicDelegatedPrefix resource in the given region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_public_delegated_prefix_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPublicDelegatedPrefixComputeBetaResult> getPublicDelegatedPrefixComputeBeta(
+Future<GetPublicDelegatedPrefixComputeBetaResult>
+getPublicDelegatedPrefixComputeBeta(
   GetPublicDelegatedPrefixComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5004,15 +5420,18 @@ Future<GetPublicDelegatedPrefixComputeBetaResult> getPublicDelegatedPrefixComput
   return GetPublicDelegatedPrefixComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetPublicDelegatedPrefixComputeBetaResult> getPublicDelegatedPrefixComputeBetaOutput(
+pulumi.Output<GetPublicDelegatedPrefixComputeBetaResult>
+getPublicDelegatedPrefixComputeBetaOutput(
   GetPublicDelegatedPrefixComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicDelegatedPrefixComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicDelegatedPrefixComputeBetaResult.fromMap);
 }
 
 /// Returns the specified autoscaler.
@@ -5031,21 +5450,25 @@ Future<GetRegionAutoscalerComputeBetaResult> getRegionAutoscalerComputeBeta(
   return GetRegionAutoscalerComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionAutoscalerComputeBetaResult> getRegionAutoscalerComputeBetaOutput(
+pulumi.Output<GetRegionAutoscalerComputeBetaResult>
+getRegionAutoscalerComputeBetaOutput(
   GetRegionAutoscalerComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionAutoscalerComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionAutoscalerComputeBetaResult.fromMap);
 }
 
 /// Returns the specified regional BackendService resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_backend_service_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionBackendServiceComputeBetaResult> getRegionBackendServiceComputeBeta(
+Future<GetRegionBackendServiceComputeBetaResult>
+getRegionBackendServiceComputeBeta(
   GetRegionBackendServiceComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5058,21 +5481,25 @@ Future<GetRegionBackendServiceComputeBetaResult> getRegionBackendServiceComputeB
   return GetRegionBackendServiceComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionBackendServiceComputeBetaResult> getRegionBackendServiceComputeBetaOutput(
+pulumi.Output<GetRegionBackendServiceComputeBetaResult>
+getRegionBackendServiceComputeBetaOutput(
   GetRegionBackendServiceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_backend_service_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionBackendServiceIamPolicyComputeBetaResult> getRegionBackendServiceIamPolicyComputeBeta(
+Future<GetRegionBackendServiceIamPolicyComputeBetaResult>
+getRegionBackendServiceIamPolicyComputeBeta(
   GetRegionBackendServiceIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5085,15 +5512,18 @@ Future<GetRegionBackendServiceIamPolicyComputeBetaResult> getRegionBackendServic
   return GetRegionBackendServiceIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionBackendServiceIamPolicyComputeBetaResult> getRegionBackendServiceIamPolicyComputeBetaOutput(
+pulumi.Output<GetRegionBackendServiceIamPolicyComputeBetaResult>
+getRegionBackendServiceIamPolicyComputeBetaOutput(
   GetRegionBackendServiceIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified commitment resource.
@@ -5112,15 +5542,18 @@ Future<GetRegionCommitmentComputeBetaResult> getRegionCommitmentComputeBeta(
   return GetRegionCommitmentComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionCommitmentComputeBetaResult> getRegionCommitmentComputeBetaOutput(
+pulumi.Output<GetRegionCommitmentComputeBetaResult>
+getRegionCommitmentComputeBetaOutput(
   GetRegionCommitmentComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionCommitment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionCommitmentComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionCommitment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionCommitmentComputeBetaResult.fromMap);
 }
 
 /// Returns a specified regional persistent disk.
@@ -5143,17 +5576,20 @@ pulumi.Output<GetRegionDiskComputeBetaResult> getRegionDiskComputeBetaOutput(
   GetRegionDiskComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_disk_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionDiskIamPolicyComputeBetaResult> getRegionDiskIamPolicyComputeBeta(
+Future<GetRegionDiskIamPolicyComputeBetaResult>
+getRegionDiskIamPolicyComputeBeta(
   GetRegionDiskIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5166,15 +5602,18 @@ Future<GetRegionDiskIamPolicyComputeBetaResult> getRegionDiskIamPolicyComputeBet
   return GetRegionDiskIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionDiskIamPolicyComputeBetaResult> getRegionDiskIamPolicyComputeBetaOutput(
+pulumi.Output<GetRegionDiskIamPolicyComputeBetaResult>
+getRegionDiskIamPolicyComputeBetaOutput(
   GetRegionDiskIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -5193,21 +5632,25 @@ Future<GetRegionHealthCheckComputeBetaResult> getRegionHealthCheckComputeBeta(
   return GetRegionHealthCheckComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionHealthCheckComputeBetaResult> getRegionHealthCheckComputeBetaOutput(
+pulumi.Output<GetRegionHealthCheckComputeBetaResult>
+getRegionHealthCheckComputeBetaOutput(
   GetRegionHealthCheckComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckComputeBetaResult.fromMap);
 }
 
 /// Returns the specified regional HealthCheckService resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_health_check_service_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionHealthCheckServiceComputeBetaResult> getRegionHealthCheckServiceComputeBeta(
+Future<GetRegionHealthCheckServiceComputeBetaResult>
+getRegionHealthCheckServiceComputeBeta(
   GetRegionHealthCheckServiceComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5220,21 +5663,25 @@ Future<GetRegionHealthCheckServiceComputeBetaResult> getRegionHealthCheckService
   return GetRegionHealthCheckServiceComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionHealthCheckServiceComputeBetaResult> getRegionHealthCheckServiceComputeBetaOutput(
+pulumi.Output<GetRegionHealthCheckServiceComputeBetaResult>
+getRegionHealthCheckServiceComputeBetaOutput(
   GetRegionHealthCheckServiceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionHealthCheckService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckServiceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionHealthCheckService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckServiceComputeBetaResult.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_instance_group_manager_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstanceGroupManagerComputeBetaResult> getRegionInstanceGroupManagerComputeBeta(
+Future<GetRegionInstanceGroupManagerComputeBetaResult>
+getRegionInstanceGroupManagerComputeBeta(
   GetRegionInstanceGroupManagerComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5247,21 +5694,25 @@ Future<GetRegionInstanceGroupManagerComputeBetaResult> getRegionInstanceGroupMan
   return GetRegionInstanceGroupManagerComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstanceGroupManagerComputeBetaResult> getRegionInstanceGroupManagerComputeBetaOutput(
+pulumi.Output<GetRegionInstanceGroupManagerComputeBetaResult>
+getRegionInstanceGroupManagerComputeBetaOutput(
   GetRegionInstanceGroupManagerComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceGroupManagerComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceGroupManagerComputeBetaResult.fromMap);
 }
 
 /// Returns the specified instance template.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_instance_template_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstanceTemplateComputeBetaResult> getRegionInstanceTemplateComputeBeta(
+Future<GetRegionInstanceTemplateComputeBetaResult>
+getRegionInstanceTemplateComputeBeta(
   GetRegionInstanceTemplateComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5274,21 +5725,25 @@ Future<GetRegionInstanceTemplateComputeBetaResult> getRegionInstanceTemplateComp
   return GetRegionInstanceTemplateComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstanceTemplateComputeBetaResult> getRegionInstanceTemplateComputeBetaOutput(
+pulumi.Output<GetRegionInstanceTemplateComputeBetaResult>
+getRegionInstanceTemplateComputeBetaOutput(
   GetRegionInstanceTemplateComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceTemplateComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceTemplateComputeBetaResult.fromMap);
 }
 
 /// Returns the specified InstantSnapshot resource in the specified region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_instant_snapshot_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstantSnapshotComputeBetaResult> getRegionInstantSnapshotComputeBeta(
+Future<GetRegionInstantSnapshotComputeBetaResult>
+getRegionInstantSnapshotComputeBeta(
   GetRegionInstantSnapshotComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5301,21 +5756,25 @@ Future<GetRegionInstantSnapshotComputeBetaResult> getRegionInstantSnapshotComput
   return GetRegionInstantSnapshotComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstantSnapshotComputeBetaResult> getRegionInstantSnapshotComputeBetaOutput(
+pulumi.Output<GetRegionInstantSnapshotComputeBetaResult>
+getRegionInstantSnapshotComputeBetaOutput(
   GetRegionInstantSnapshotComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionInstantSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstantSnapshotComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionInstantSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstantSnapshotComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_instant_snapshot_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstantSnapshotIamPolicyComputeBetaResult> getRegionInstantSnapshotIamPolicyComputeBeta(
+Future<GetRegionInstantSnapshotIamPolicyComputeBetaResult>
+getRegionInstantSnapshotIamPolicyComputeBeta(
   GetRegionInstantSnapshotIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5328,21 +5787,25 @@ Future<GetRegionInstantSnapshotIamPolicyComputeBetaResult> getRegionInstantSnaps
   return GetRegionInstantSnapshotIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstantSnapshotIamPolicyComputeBetaResult> getRegionInstantSnapshotIamPolicyComputeBetaOutput(
+pulumi.Output<GetRegionInstantSnapshotIamPolicyComputeBetaResult>
+getRegionInstantSnapshotIamPolicyComputeBetaOutput(
   GetRegionInstantSnapshotIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionInstantSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstantSnapshotIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionInstantSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstantSnapshotIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network endpoint group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_network_endpoint_group_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkEndpointGroupComputeBetaResult> getRegionNetworkEndpointGroupComputeBeta(
+Future<GetRegionNetworkEndpointGroupComputeBetaResult>
+getRegionNetworkEndpointGroupComputeBeta(
   GetRegionNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5355,21 +5818,25 @@ Future<GetRegionNetworkEndpointGroupComputeBetaResult> getRegionNetworkEndpointG
   return GetRegionNetworkEndpointGroupComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkEndpointGroupComputeBetaResult> getRegionNetworkEndpointGroupComputeBetaOutput(
+pulumi.Output<GetRegionNetworkEndpointGroupComputeBetaResult>
+getRegionNetworkEndpointGroupComputeBetaOutput(
   GetRegionNetworkEndpointGroupComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkEndpointGroupComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkEndpointGroupComputeBetaResult.fromMap);
 }
 
 /// Returns the specified network firewall policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_network_firewall_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkFirewallPolicyComputeBetaResult> getRegionNetworkFirewallPolicyComputeBeta(
+Future<GetRegionNetworkFirewallPolicyComputeBetaResult>
+getRegionNetworkFirewallPolicyComputeBeta(
   GetRegionNetworkFirewallPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5382,21 +5849,25 @@ Future<GetRegionNetworkFirewallPolicyComputeBetaResult> getRegionNetworkFirewall
   return GetRegionNetworkFirewallPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyComputeBetaResult> getRegionNetworkFirewallPolicyComputeBetaOutput(
+pulumi.Output<GetRegionNetworkFirewallPolicyComputeBetaResult>
+getRegionNetworkFirewallPolicyComputeBetaOutput(
   GetRegionNetworkFirewallPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_network_firewall_policy_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult> getRegionNetworkFirewallPolicyIamPolicyComputeBeta(
+Future<GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult>
+getRegionNetworkFirewallPolicyIamPolicyComputeBeta(
   GetRegionNetworkFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5406,24 +5877,30 @@ Future<GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult> getRegionNetwor
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap(result);
+  return GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult> getRegionNetworkFirewallPolicyIamPolicyComputeBetaOutput(
+pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult>
+getRegionNetworkFirewallPolicyIamPolicyComputeBetaOutput(
   GetRegionNetworkFirewallPolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified NotificationEndpoint resource in the given region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_notification_endpoint_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNotificationEndpointComputeBetaResult> getRegionNotificationEndpointComputeBeta(
+Future<GetRegionNotificationEndpointComputeBetaResult>
+getRegionNotificationEndpointComputeBeta(
   GetRegionNotificationEndpointComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5436,21 +5913,25 @@ Future<GetRegionNotificationEndpointComputeBetaResult> getRegionNotificationEndp
   return GetRegionNotificationEndpointComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionNotificationEndpointComputeBetaResult> getRegionNotificationEndpointComputeBetaOutput(
+pulumi.Output<GetRegionNotificationEndpointComputeBetaResult>
+getRegionNotificationEndpointComputeBetaOutput(
   GetRegionNotificationEndpointComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionNotificationEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNotificationEndpointComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionNotificationEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNotificationEndpointComputeBetaResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_security_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionSecurityPolicyComputeBetaResult> getRegionSecurityPolicyComputeBeta(
+Future<GetRegionSecurityPolicyComputeBetaResult>
+getRegionSecurityPolicyComputeBeta(
   GetRegionSecurityPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5463,21 +5944,25 @@ Future<GetRegionSecurityPolicyComputeBetaResult> getRegionSecurityPolicyComputeB
   return GetRegionSecurityPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionSecurityPolicyComputeBetaResult> getRegionSecurityPolicyComputeBetaOutput(
+pulumi.Output<GetRegionSecurityPolicyComputeBetaResult>
+getRegionSecurityPolicyComputeBetaOutput(
   GetRegionSecurityPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSecurityPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSecurityPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified SslCertificate resource in the specified region. Get a list of available SSL certificates by making a list() request.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_ssl_certificate_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionSslCertificateComputeBetaResult> getRegionSslCertificateComputeBeta(
+Future<GetRegionSslCertificateComputeBetaResult>
+getRegionSslCertificateComputeBeta(
   GetRegionSslCertificateComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5490,15 +5975,18 @@ Future<GetRegionSslCertificateComputeBetaResult> getRegionSslCertificateComputeB
   return GetRegionSslCertificateComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionSslCertificateComputeBetaResult> getRegionSslCertificateComputeBetaOutput(
+pulumi.Output<GetRegionSslCertificateComputeBetaResult>
+getRegionSslCertificateComputeBetaOutput(
   GetRegionSslCertificateComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslCertificateComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslCertificateComputeBetaResult.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -5517,21 +6005,25 @@ Future<GetRegionSslPolicyComputeBetaResult> getRegionSslPolicyComputeBeta(
   return GetRegionSslPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionSslPolicyComputeBetaResult> getRegionSslPolicyComputeBetaOutput(
+pulumi.Output<GetRegionSslPolicyComputeBetaResult>
+getRegionSslPolicyComputeBetaOutput(
   GetRegionSslPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource in the specified region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_target_http_proxy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionTargetHttpProxyComputeBetaResult> getRegionTargetHttpProxyComputeBeta(
+Future<GetRegionTargetHttpProxyComputeBetaResult>
+getRegionTargetHttpProxyComputeBeta(
   GetRegionTargetHttpProxyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5544,21 +6036,25 @@ Future<GetRegionTargetHttpProxyComputeBetaResult> getRegionTargetHttpProxyComput
   return GetRegionTargetHttpProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetHttpProxyComputeBetaResult> getRegionTargetHttpProxyComputeBetaOutput(
+pulumi.Output<GetRegionTargetHttpProxyComputeBetaResult>
+getRegionTargetHttpProxyComputeBetaOutput(
   GetRegionTargetHttpProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource in the specified region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_target_https_proxy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionTargetHttpsProxyComputeBetaResult> getRegionTargetHttpsProxyComputeBeta(
+Future<GetRegionTargetHttpsProxyComputeBetaResult>
+getRegionTargetHttpsProxyComputeBeta(
   GetRegionTargetHttpsProxyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5571,21 +6067,25 @@ Future<GetRegionTargetHttpsProxyComputeBetaResult> getRegionTargetHttpsProxyComp
   return GetRegionTargetHttpsProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetHttpsProxyComputeBetaResult> getRegionTargetHttpsProxyComputeBetaOutput(
+pulumi.Output<GetRegionTargetHttpsProxyComputeBetaResult>
+getRegionTargetHttpsProxyComputeBetaOutput(
   GetRegionTargetHttpsProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpsProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpsProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_region_target_tcp_proxy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionTargetTcpProxyComputeBetaResult> getRegionTargetTcpProxyComputeBeta(
+Future<GetRegionTargetTcpProxyComputeBetaResult>
+getRegionTargetTcpProxyComputeBeta(
   GetRegionTargetTcpProxyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5598,15 +6098,18 @@ Future<GetRegionTargetTcpProxyComputeBetaResult> getRegionTargetTcpProxyComputeB
   return GetRegionTargetTcpProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetTcpProxyComputeBetaResult> getRegionTargetTcpProxyComputeBetaOutput(
+pulumi.Output<GetRegionTargetTcpProxyComputeBetaResult>
+getRegionTargetTcpProxyComputeBetaOutput(
   GetRegionTargetTcpProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetTcpProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetTcpProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -5625,15 +6128,18 @@ Future<GetRegionUrlMapComputeBetaResult> getRegionUrlMapComputeBeta(
   return GetRegionUrlMapComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetRegionUrlMapComputeBetaResult> getRegionUrlMapComputeBetaOutput(
+pulumi.Output<GetRegionUrlMapComputeBetaResult>
+getRegionUrlMapComputeBetaOutput(
   GetRegionUrlMapComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRegionUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionUrlMapComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRegionUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionUrlMapComputeBetaResult.fromMap);
 }
 
 /// Retrieves information about the specified reservation.
@@ -5656,17 +6162,20 @@ pulumi.Output<GetReservationComputeBetaResult> getReservationComputeBetaOutput(
   GetReservationComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_reservation_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetReservationIamPolicyComputeBetaResult> getReservationIamPolicyComputeBeta(
+Future<GetReservationIamPolicyComputeBetaResult>
+getReservationIamPolicyComputeBeta(
   GetReservationIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5679,15 +6188,18 @@ Future<GetReservationIamPolicyComputeBetaResult> getReservationIamPolicyComputeB
   return GetReservationIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetReservationIamPolicyComputeBetaResult> getReservationIamPolicyComputeBetaOutput(
+pulumi.Output<GetReservationIamPolicyComputeBetaResult>
+getReservationIamPolicyComputeBetaOutput(
   GetReservationIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getReservationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getReservationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Retrieves all information of the specified resource policy.
@@ -5706,21 +6218,25 @@ Future<GetResourcePolicyComputeBetaResult> getResourcePolicyComputeBeta(
   return GetResourcePolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetResourcePolicyComputeBetaResult> getResourcePolicyComputeBetaOutput(
+pulumi.Output<GetResourcePolicyComputeBetaResult>
+getResourcePolicyComputeBetaOutput(
   GetResourcePolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_resource_policy_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResourcePolicyIamPolicyComputeBetaResult> getResourcePolicyIamPolicyComputeBeta(
+Future<GetResourcePolicyIamPolicyComputeBetaResult>
+getResourcePolicyIamPolicyComputeBeta(
   GetResourcePolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5733,15 +6249,18 @@ Future<GetResourcePolicyIamPolicyComputeBetaResult> getResourcePolicyIamPolicyCo
   return GetResourcePolicyIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetResourcePolicyIamPolicyComputeBetaResult> getResourcePolicyIamPolicyComputeBetaOutput(
+pulumi.Output<GetResourcePolicyIamPolicyComputeBetaResult>
+getResourcePolicyIamPolicyComputeBetaOutput(
   GetResourcePolicyIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getResourcePolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getResourcePolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified Route resource.
@@ -5764,11 +6283,13 @@ pulumi.Output<GetRouteComputeBetaResult> getRouteComputeBetaOutput(
   GetRouteComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteComputeBetaResult.fromMap);
 }
 
 /// Returns the specified Router resource.
@@ -5791,11 +6312,13 @@ pulumi.Output<GetRouterComputeBetaResult> getRouterComputeBetaOutput(
   GetRouterComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getRouter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouterComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getRouter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouterComputeBetaResult.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -5814,15 +6337,18 @@ Future<GetSecurityPolicyComputeBetaResult> getSecurityPolicyComputeBeta(
   return GetSecurityPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityPolicyComputeBetaResult> getSecurityPolicyComputeBetaOutput(
+pulumi.Output<GetSecurityPolicyComputeBetaResult>
+getSecurityPolicyComputeBetaOutput(
   GetSecurityPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified ServiceAttachment resource in the given scope.
@@ -5841,21 +6367,25 @@ Future<GetServiceAttachmentComputeBetaResult> getServiceAttachmentComputeBeta(
   return GetServiceAttachmentComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceAttachmentComputeBetaResult> getServiceAttachmentComputeBetaOutput(
+pulumi.Output<GetServiceAttachmentComputeBetaResult>
+getServiceAttachmentComputeBetaOutput(
   GetServiceAttachmentComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getServiceAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getServiceAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_service_attachment_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServiceAttachmentIamPolicyComputeBetaResult> getServiceAttachmentIamPolicyComputeBeta(
+Future<GetServiceAttachmentIamPolicyComputeBetaResult>
+getServiceAttachmentIamPolicyComputeBeta(
   GetServiceAttachmentIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5868,15 +6398,18 @@ Future<GetServiceAttachmentIamPolicyComputeBetaResult> getServiceAttachmentIamPo
   return GetServiceAttachmentIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceAttachmentIamPolicyComputeBetaResult> getServiceAttachmentIamPolicyComputeBetaOutput(
+pulumi.Output<GetServiceAttachmentIamPolicyComputeBetaResult>
+getServiceAttachmentIamPolicyComputeBetaOutput(
   GetServiceAttachmentIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getServiceAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getServiceAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified Snapshot resource.
@@ -5899,11 +6432,13 @@ pulumi.Output<GetSnapshotComputeBetaResult> getSnapshotComputeBetaOutput(
   GetSnapshotComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -5922,15 +6457,18 @@ Future<GetSnapshotIamPolicyComputeBetaResult> getSnapshotIamPolicyComputeBeta(
   return GetSnapshotIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetSnapshotIamPolicyComputeBetaResult> getSnapshotIamPolicyComputeBetaOutput(
+pulumi.Output<GetSnapshotIamPolicyComputeBetaResult>
+getSnapshotIamPolicyComputeBetaOutput(
   GetSnapshotIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified SslCertificate resource.
@@ -5949,15 +6487,18 @@ Future<GetSslCertificateComputeBetaResult> getSslCertificateComputeBeta(
   return GetSslCertificateComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetSslCertificateComputeBetaResult> getSslCertificateComputeBetaOutput(
+pulumi.Output<GetSslCertificateComputeBetaResult>
+getSslCertificateComputeBetaOutput(
   GetSslCertificateComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslCertificateComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslCertificateComputeBetaResult.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -5980,11 +6521,13 @@ pulumi.Output<GetSslPolicyComputeBetaResult> getSslPolicyComputeBetaOutput(
   GetSslPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified subnetwork.
@@ -6007,17 +6550,20 @@ pulumi.Output<GetSubnetworkComputeBetaResult> getSubnetworkComputeBetaOutput(
   GetSubnetworkComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSubnetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSubnetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkComputeBetaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_beta_get_subnetwork_iam_policy_compute_beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSubnetworkIamPolicyComputeBetaResult> getSubnetworkIamPolicyComputeBeta(
+Future<GetSubnetworkIamPolicyComputeBetaResult>
+getSubnetworkIamPolicyComputeBeta(
   GetSubnetworkIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6030,15 +6576,18 @@ Future<GetSubnetworkIamPolicyComputeBetaResult> getSubnetworkIamPolicyComputeBet
   return GetSubnetworkIamPolicyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetSubnetworkIamPolicyComputeBetaResult> getSubnetworkIamPolicyComputeBetaOutput(
+pulumi.Output<GetSubnetworkIamPolicyComputeBetaResult>
+getSubnetworkIamPolicyComputeBetaOutput(
   GetSubnetworkIamPolicyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getSubnetworkIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkIamPolicyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getSubnetworkIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkIamPolicyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetGrpcProxy resource in the given scope.
@@ -6057,15 +6606,18 @@ Future<GetTargetGrpcProxyComputeBetaResult> getTargetGrpcProxyComputeBeta(
   return GetTargetGrpcProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetGrpcProxyComputeBetaResult> getTargetGrpcProxyComputeBetaOutput(
+pulumi.Output<GetTargetGrpcProxyComputeBetaResult>
+getTargetGrpcProxyComputeBetaOutput(
   GetTargetGrpcProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetGrpcProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetGrpcProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetGrpcProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetGrpcProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource.
@@ -6084,15 +6636,18 @@ Future<GetTargetHttpProxyComputeBetaResult> getTargetHttpProxyComputeBeta(
   return GetTargetHttpProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetHttpProxyComputeBetaResult> getTargetHttpProxyComputeBetaOutput(
+pulumi.Output<GetTargetHttpProxyComputeBetaResult>
+getTargetHttpProxyComputeBetaOutput(
   GetTargetHttpProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource.
@@ -6111,15 +6666,18 @@ Future<GetTargetHttpsProxyComputeBetaResult> getTargetHttpsProxyComputeBeta(
   return GetTargetHttpsProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetHttpsProxyComputeBetaResult> getTargetHttpsProxyComputeBetaOutput(
+pulumi.Output<GetTargetHttpsProxyComputeBetaResult>
+getTargetHttpsProxyComputeBetaOutput(
   GetTargetHttpsProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpsProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpsProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetInstance resource.
@@ -6138,15 +6696,18 @@ Future<GetTargetInstanceComputeBetaResult> getTargetInstanceComputeBeta(
   return GetTargetInstanceComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetInstanceComputeBetaResult> getTargetInstanceComputeBetaOutput(
+pulumi.Output<GetTargetInstanceComputeBetaResult>
+getTargetInstanceComputeBetaOutput(
   GetTargetInstanceComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetInstanceComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetInstanceComputeBetaResult.fromMap);
 }
 
 /// Returns the specified target pool.
@@ -6169,11 +6730,13 @@ pulumi.Output<GetTargetPoolComputeBetaResult> getTargetPoolComputeBetaOutput(
   GetTargetPoolComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetPoolComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetPoolComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetSslProxy resource.
@@ -6192,15 +6755,18 @@ Future<GetTargetSslProxyComputeBetaResult> getTargetSslProxyComputeBeta(
   return GetTargetSslProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetSslProxyComputeBetaResult> getTargetSslProxyComputeBetaOutput(
+pulumi.Output<GetTargetSslProxyComputeBetaResult>
+getTargetSslProxyComputeBetaOutput(
   GetTargetSslProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetSslProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetSslProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetSslProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetSslProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
@@ -6219,15 +6785,18 @@ Future<GetTargetTcpProxyComputeBetaResult> getTargetTcpProxyComputeBeta(
   return GetTargetTcpProxyComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetTcpProxyComputeBetaResult> getTargetTcpProxyComputeBetaOutput(
+pulumi.Output<GetTargetTcpProxyComputeBetaResult>
+getTargetTcpProxyComputeBetaOutput(
   GetTargetTcpProxyComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetTcpProxyComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetTcpProxyComputeBetaResult.fromMap);
 }
 
 /// Returns the specified target VPN gateway.
@@ -6246,15 +6815,18 @@ Future<GetTargetVpnGatewayComputeBetaResult> getTargetVpnGatewayComputeBeta(
   return GetTargetVpnGatewayComputeBetaResult.fromMap(result);
 }
 
-pulumi.Output<GetTargetVpnGatewayComputeBetaResult> getTargetVpnGatewayComputeBetaOutput(
+pulumi.Output<GetTargetVpnGatewayComputeBetaResult>
+getTargetVpnGatewayComputeBetaOutput(
   GetTargetVpnGatewayComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getTargetVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetVpnGatewayComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getTargetVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetVpnGatewayComputeBetaResult.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -6277,11 +6849,13 @@ pulumi.Output<GetUrlMapComputeBetaResult> getUrlMapComputeBetaOutput(
   GetUrlMapComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUrlMapComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUrlMapComputeBetaResult.fromMap);
 }
 
 /// Returns the specified VPN gateway.
@@ -6304,11 +6878,13 @@ pulumi.Output<GetVpnGatewayComputeBetaResult> getVpnGatewayComputeBetaOutput(
   GetVpnGatewayComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayComputeBetaResult.fromMap);
 }
 
 /// Returns the specified VpnTunnel resource.
@@ -6331,11 +6907,13 @@ pulumi.Output<GetVpnTunnelComputeBetaResult> getVpnTunnelComputeBetaOutput(
   GetVpnTunnelComputeBetaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/beta:getVpnTunnel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnTunnelComputeBetaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/beta:getVpnTunnel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnTunnelComputeBetaResult.fromMap);
 }
 
 /// Returns the specified address resource.
@@ -6358,11 +6936,13 @@ pulumi.Output<GetAddressComputeV1Result> getAddressComputeV1Output(
   GetAddressComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressComputeV1Result.fromMap);
 }
 
 /// Returns the specified autoscaler resource.
@@ -6385,11 +6965,13 @@ pulumi.Output<GetAutoscalerComputeV1Result> getAutoscalerComputeV1Output(
   GetAutoscalerComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoscalerComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoscalerComputeV1Result.fromMap);
 }
 
 /// Returns the specified BackendBucket resource.
@@ -6412,17 +6994,20 @@ pulumi.Output<GetBackendBucketComputeV1Result> getBackendBucketComputeV1Output(
   GetBackendBucketComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getBackendBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getBackendBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_backend_bucket_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBackendBucketIamPolicyComputeV1Result> getBackendBucketIamPolicyComputeV1(
+Future<GetBackendBucketIamPolicyComputeV1Result>
+getBackendBucketIamPolicyComputeV1(
   GetBackendBucketIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6435,15 +7020,18 @@ Future<GetBackendBucketIamPolicyComputeV1Result> getBackendBucketIamPolicyComput
   return GetBackendBucketIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetBackendBucketIamPolicyComputeV1Result> getBackendBucketIamPolicyComputeV1Output(
+pulumi.Output<GetBackendBucketIamPolicyComputeV1Result>
+getBackendBucketIamPolicyComputeV1Output(
   GetBackendBucketIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getBackendBucketIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendBucketIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getBackendBucketIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendBucketIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified BackendService resource.
@@ -6462,21 +7050,25 @@ Future<GetBackendServiceComputeV1Result> getBackendServiceComputeV1(
   return GetBackendServiceComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetBackendServiceComputeV1Result> getBackendServiceComputeV1Output(
+pulumi.Output<GetBackendServiceComputeV1Result>
+getBackendServiceComputeV1Output(
   GetBackendServiceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_backend_service_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBackendServiceIamPolicyComputeV1Result> getBackendServiceIamPolicyComputeV1(
+Future<GetBackendServiceIamPolicyComputeV1Result>
+getBackendServiceIamPolicyComputeV1(
   GetBackendServiceIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6489,15 +7081,18 @@ Future<GetBackendServiceIamPolicyComputeV1Result> getBackendServiceIamPolicyComp
   return GetBackendServiceIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetBackendServiceIamPolicyComputeV1Result> getBackendServiceIamPolicyComputeV1Output(
+pulumi.Output<GetBackendServiceIamPolicyComputeV1Result>
+getBackendServiceIamPolicyComputeV1Output(
   GetBackendServiceIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendServiceIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendServiceIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified persistent disk.
@@ -6520,11 +7115,13 @@ pulumi.Output<GetDiskComputeV1Result> getDiskComputeV1Output(
   GetDiskComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -6547,11 +7144,13 @@ pulumi.Output<GetDiskIamPolicyComputeV1Result> getDiskIamPolicyComputeV1Output(
   GetDiskIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified externalVpnGateway. Get a list of available externalVpnGateways by making a list() request.
@@ -6570,15 +7169,18 @@ Future<GetExternalVpnGatewayComputeV1Result> getExternalVpnGatewayComputeV1(
   return GetExternalVpnGatewayComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetExternalVpnGatewayComputeV1Result> getExternalVpnGatewayComputeV1Output(
+pulumi.Output<GetExternalVpnGatewayComputeV1Result>
+getExternalVpnGatewayComputeV1Output(
   GetExternalVpnGatewayComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getExternalVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExternalVpnGatewayComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getExternalVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExternalVpnGatewayComputeV1Result.fromMap);
 }
 
 /// Returns the specified firewall.
@@ -6601,11 +7203,13 @@ pulumi.Output<GetFirewallComputeV1Result> getFirewallComputeV1Output(
   GetFirewallComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallComputeV1Result.fromMap);
 }
 
 /// Returns the specified firewall policy.
@@ -6624,21 +7228,25 @@ Future<GetFirewallPolicyComputeV1Result> getFirewallPolicyComputeV1(
   return GetFirewallPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyComputeV1Result> getFirewallPolicyComputeV1Output(
+pulumi.Output<GetFirewallPolicyComputeV1Result>
+getFirewallPolicyComputeV1Output(
   GetFirewallPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_firewall_policy_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFirewallPolicyIamPolicyComputeV1Result> getFirewallPolicyIamPolicyComputeV1(
+Future<GetFirewallPolicyIamPolicyComputeV1Result>
+getFirewallPolicyIamPolicyComputeV1(
   GetFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6651,15 +7259,18 @@ Future<GetFirewallPolicyIamPolicyComputeV1Result> getFirewallPolicyIamPolicyComp
   return GetFirewallPolicyIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetFirewallPolicyIamPolicyComputeV1Result> getFirewallPolicyIamPolicyComputeV1Output(
+pulumi.Output<GetFirewallPolicyIamPolicyComputeV1Result>
+getFirewallPolicyIamPolicyComputeV1Output(
   GetFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified ForwardingRule resource.
@@ -6678,15 +7289,18 @@ Future<GetForwardingRuleComputeV1Result> getForwardingRuleComputeV1(
   return GetForwardingRuleComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetForwardingRuleComputeV1Result> getForwardingRuleComputeV1Output(
+pulumi.Output<GetForwardingRuleComputeV1Result>
+getForwardingRuleComputeV1Output(
   GetForwardingRuleComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetForwardingRuleComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetForwardingRuleComputeV1Result.fromMap);
 }
 
 /// Returns the specified address resource.
@@ -6709,11 +7323,13 @@ pulumi.Output<GetGlobalAddressComputeV1Result> getGlobalAddressComputeV1Output(
   GetGlobalAddressComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getGlobalAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalAddressComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getGlobalAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalAddressComputeV1Result.fromMap);
 }
 
 /// Returns the specified GlobalForwardingRule resource. Gets a list of available forwarding rules by making a list() request.
@@ -6732,21 +7348,25 @@ Future<GetGlobalForwardingRuleComputeV1Result> getGlobalForwardingRuleComputeV1(
   return GetGlobalForwardingRuleComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetGlobalForwardingRuleComputeV1Result> getGlobalForwardingRuleComputeV1Output(
+pulumi.Output<GetGlobalForwardingRuleComputeV1Result>
+getGlobalForwardingRuleComputeV1Output(
   GetGlobalForwardingRuleComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getGlobalForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalForwardingRuleComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getGlobalForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalForwardingRuleComputeV1Result.fromMap);
 }
 
 /// Returns the specified network endpoint group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_global_network_endpoint_group_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGlobalNetworkEndpointGroupComputeV1Result> getGlobalNetworkEndpointGroupComputeV1(
+Future<GetGlobalNetworkEndpointGroupComputeV1Result>
+getGlobalNetworkEndpointGroupComputeV1(
   GetGlobalNetworkEndpointGroupComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6759,21 +7379,25 @@ Future<GetGlobalNetworkEndpointGroupComputeV1Result> getGlobalNetworkEndpointGro
   return GetGlobalNetworkEndpointGroupComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetGlobalNetworkEndpointGroupComputeV1Result> getGlobalNetworkEndpointGroupComputeV1Output(
+pulumi.Output<GetGlobalNetworkEndpointGroupComputeV1Result>
+getGlobalNetworkEndpointGroupComputeV1Output(
   GetGlobalNetworkEndpointGroupComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getGlobalNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalNetworkEndpointGroupComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getGlobalNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalNetworkEndpointGroupComputeV1Result.fromMap);
 }
 
 /// Returns the specified global PublicDelegatedPrefix resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_global_public_delegated_prefix_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGlobalPublicDelegatedPrefixComputeV1Result> getGlobalPublicDelegatedPrefixComputeV1(
+Future<GetGlobalPublicDelegatedPrefixComputeV1Result>
+getGlobalPublicDelegatedPrefixComputeV1(
   GetGlobalPublicDelegatedPrefixComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6786,15 +7410,18 @@ Future<GetGlobalPublicDelegatedPrefixComputeV1Result> getGlobalPublicDelegatedPr
   return GetGlobalPublicDelegatedPrefixComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetGlobalPublicDelegatedPrefixComputeV1Result> getGlobalPublicDelegatedPrefixComputeV1Output(
+pulumi.Output<GetGlobalPublicDelegatedPrefixComputeV1Result>
+getGlobalPublicDelegatedPrefixComputeV1Output(
   GetGlobalPublicDelegatedPrefixComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getGlobalPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalPublicDelegatedPrefixComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getGlobalPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalPublicDelegatedPrefixComputeV1Result.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -6817,11 +7444,13 @@ pulumi.Output<GetHealthCheckComputeV1Result> getHealthCheckComputeV1Output(
   GetHealthCheckComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthCheckComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthCheckComputeV1Result.fromMap);
 }
 
 /// Returns the specified HttpHealthCheck resource.
@@ -6840,15 +7469,18 @@ Future<GetHttpHealthCheckComputeV1Result> getHttpHealthCheckComputeV1(
   return GetHttpHealthCheckComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetHttpHealthCheckComputeV1Result> getHttpHealthCheckComputeV1Output(
+pulumi.Output<GetHttpHealthCheckComputeV1Result>
+getHttpHealthCheckComputeV1Output(
   GetHttpHealthCheckComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getHttpHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpHealthCheckComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getHttpHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpHealthCheckComputeV1Result.fromMap);
 }
 
 /// Returns the specified HttpsHealthCheck resource.
@@ -6867,15 +7499,18 @@ Future<GetHttpsHealthCheckComputeV1Result> getHttpsHealthCheckComputeV1(
   return GetHttpsHealthCheckComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetHttpsHealthCheckComputeV1Result> getHttpsHealthCheckComputeV1Output(
+pulumi.Output<GetHttpsHealthCheckComputeV1Result>
+getHttpsHealthCheckComputeV1Output(
   GetHttpsHealthCheckComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getHttpsHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpsHealthCheckComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getHttpsHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpsHealthCheckComputeV1Result.fromMap);
 }
 
 /// Returns the specified image.
@@ -6898,11 +7533,13 @@ pulumi.Output<GetImageComputeV1Result> getImageComputeV1Output(
   GetImageComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -6921,15 +7558,18 @@ Future<GetImageIamPolicyComputeV1Result> getImageIamPolicyComputeV1(
   return GetImageIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetImageIamPolicyComputeV1Result> getImageIamPolicyComputeV1Output(
+pulumi.Output<GetImageIamPolicyComputeV1Result>
+getImageIamPolicyComputeV1Output(
   GetImageIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified Instance resource.
@@ -6952,11 +7592,13 @@ pulumi.Output<GetInstanceComputeV1Result> getInstanceComputeV1Output(
   GetInstanceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceComputeV1Result.fromMap);
 }
 
 /// Returns the specified zonal instance group. Get a list of available zonal instance groups by making a list() request. For managed instance groups, use the instanceGroupManagers or regionInstanceGroupManagers methods instead.
@@ -6979,11 +7621,13 @@ pulumi.Output<GetInstanceGroupComputeV1Result> getInstanceGroupComputeV1Output(
   GetInstanceGroupComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstanceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstanceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupComputeV1Result.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
@@ -7002,15 +7646,18 @@ Future<GetInstanceGroupManagerComputeV1Result> getInstanceGroupManagerComputeV1(
   return GetInstanceGroupManagerComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceGroupManagerComputeV1Result> getInstanceGroupManagerComputeV1Output(
+pulumi.Output<GetInstanceGroupManagerComputeV1Result>
+getInstanceGroupManagerComputeV1Output(
   GetInstanceGroupManagerComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceGroupManagerComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceGroupManagerComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -7029,15 +7676,18 @@ Future<GetInstanceIamPolicyComputeV1Result> getInstanceIamPolicyComputeV1(
   return GetInstanceIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceIamPolicyComputeV1Result> getInstanceIamPolicyComputeV1Output(
+pulumi.Output<GetInstanceIamPolicyComputeV1Result>
+getInstanceIamPolicyComputeV1Output(
   GetInstanceIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified instance template.
@@ -7056,21 +7706,25 @@ Future<GetInstanceTemplateComputeV1Result> getInstanceTemplateComputeV1(
   return GetInstanceTemplateComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceTemplateComputeV1Result> getInstanceTemplateComputeV1Output(
+pulumi.Output<GetInstanceTemplateComputeV1Result>
+getInstanceTemplateComputeV1Output(
   GetInstanceTemplateComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_instance_template_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceTemplateIamPolicyComputeV1Result> getInstanceTemplateIamPolicyComputeV1(
+Future<GetInstanceTemplateIamPolicyComputeV1Result>
+getInstanceTemplateIamPolicyComputeV1(
   GetInstanceTemplateIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7083,15 +7737,18 @@ Future<GetInstanceTemplateIamPolicyComputeV1Result> getInstanceTemplateIamPolicy
   return GetInstanceTemplateIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceTemplateIamPolicyComputeV1Result> getInstanceTemplateIamPolicyComputeV1Output(
+pulumi.Output<GetInstanceTemplateIamPolicyComputeV1Result>
+getInstanceTemplateIamPolicyComputeV1Output(
   GetInstanceTemplateIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInstanceTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTemplateIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInstanceTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTemplateIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified Interconnect. Get a list of available Interconnects by making a list() request.
@@ -7114,17 +7771,20 @@ pulumi.Output<GetInterconnectComputeV1Result> getInterconnectComputeV1Output(
   GetInterconnectComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInterconnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInterconnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectComputeV1Result.fromMap);
 }
 
 /// Returns the specified interconnect attachment.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_interconnect_attachment_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInterconnectAttachmentComputeV1Result> getInterconnectAttachmentComputeV1(
+Future<GetInterconnectAttachmentComputeV1Result>
+getInterconnectAttachmentComputeV1(
   GetInterconnectAttachmentComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7137,15 +7797,18 @@ Future<GetInterconnectAttachmentComputeV1Result> getInterconnectAttachmentComput
   return GetInterconnectAttachmentComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetInterconnectAttachmentComputeV1Result> getInterconnectAttachmentComputeV1Output(
+pulumi.Output<GetInterconnectAttachmentComputeV1Result>
+getInterconnectAttachmentComputeV1Output(
   GetInterconnectAttachmentComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getInterconnectAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInterconnectAttachmentComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getInterconnectAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInterconnectAttachmentComputeV1Result.fromMap);
 }
 
 /// Returns the specified License resource. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -7168,11 +7831,13 @@ pulumi.Output<GetLicenseComputeV1Result> getLicenseComputeV1Output(
   GetLicenseComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists. *Caution* This resource is intended for use only by third-party partners who are creating Cloud Marketplace images.
@@ -7191,15 +7856,18 @@ Future<GetLicenseIamPolicyComputeV1Result> getLicenseIamPolicyComputeV1(
   return GetLicenseIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetLicenseIamPolicyComputeV1Result> getLicenseIamPolicyComputeV1Output(
+pulumi.Output<GetLicenseIamPolicyComputeV1Result>
+getLicenseIamPolicyComputeV1Output(
   GetLicenseIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getLicenseIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getLicenseIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified machine image.
@@ -7222,17 +7890,20 @@ pulumi.Output<GetMachineImageComputeV1Result> getMachineImageComputeV1Output(
   GetMachineImageComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getMachineImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getMachineImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_machine_image_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMachineImageIamPolicyComputeV1Result> getMachineImageIamPolicyComputeV1(
+Future<GetMachineImageIamPolicyComputeV1Result>
+getMachineImageIamPolicyComputeV1(
   GetMachineImageIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7245,15 +7916,18 @@ Future<GetMachineImageIamPolicyComputeV1Result> getMachineImageIamPolicyComputeV
   return GetMachineImageIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetMachineImageIamPolicyComputeV1Result> getMachineImageIamPolicyComputeV1Output(
+pulumi.Output<GetMachineImageIamPolicyComputeV1Result>
+getMachineImageIamPolicyComputeV1Output(
   GetMachineImageIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getMachineImageIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineImageIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getMachineImageIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineImageIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified network.
@@ -7276,11 +7950,13 @@ pulumi.Output<GetNetworkComputeV1Result> getNetworkComputeV1Output(
   GetNetworkComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkComputeV1Result.fromMap);
 }
 
 /// Returns the specified NetworkAttachment resource in the given scope.
@@ -7299,21 +7975,25 @@ Future<GetNetworkAttachmentComputeV1Result> getNetworkAttachmentComputeV1(
   return GetNetworkAttachmentComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkAttachmentComputeV1Result> getNetworkAttachmentComputeV1Output(
+pulumi.Output<GetNetworkAttachmentComputeV1Result>
+getNetworkAttachmentComputeV1Output(
   GetNetworkAttachmentComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_network_attachment_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkAttachmentIamPolicyComputeV1Result> getNetworkAttachmentIamPolicyComputeV1(
+Future<GetNetworkAttachmentIamPolicyComputeV1Result>
+getNetworkAttachmentIamPolicyComputeV1(
   GetNetworkAttachmentIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7326,21 +8006,25 @@ Future<GetNetworkAttachmentIamPolicyComputeV1Result> getNetworkAttachmentIamPoli
   return GetNetworkAttachmentIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkAttachmentIamPolicyComputeV1Result> getNetworkAttachmentIamPolicyComputeV1Output(
+pulumi.Output<GetNetworkAttachmentIamPolicyComputeV1Result>
+getNetworkAttachmentIamPolicyComputeV1Output(
   GetNetworkAttachmentIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkAttachmentIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkAttachmentIamPolicyComputeV1Result.fromMap);
 }
 
 /// Gets a specified NetworkEdgeSecurityService.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_network_edge_security_service_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkEdgeSecurityServiceComputeV1Result> getNetworkEdgeSecurityServiceComputeV1(
+Future<GetNetworkEdgeSecurityServiceComputeV1Result>
+getNetworkEdgeSecurityServiceComputeV1(
   GetNetworkEdgeSecurityServiceComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7353,15 +8037,18 @@ Future<GetNetworkEdgeSecurityServiceComputeV1Result> getNetworkEdgeSecurityServi
   return GetNetworkEdgeSecurityServiceComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkEdgeSecurityServiceComputeV1Result> getNetworkEdgeSecurityServiceComputeV1Output(
+pulumi.Output<GetNetworkEdgeSecurityServiceComputeV1Result>
+getNetworkEdgeSecurityServiceComputeV1Output(
   GetNetworkEdgeSecurityServiceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkEdgeSecurityService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEdgeSecurityServiceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkEdgeSecurityService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEdgeSecurityServiceComputeV1Result.fromMap);
 }
 
 /// Returns the specified network endpoint group.
@@ -7380,21 +8067,25 @@ Future<GetNetworkEndpointGroupComputeV1Result> getNetworkEndpointGroupComputeV1(
   return GetNetworkEndpointGroupComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkEndpointGroupComputeV1Result> getNetworkEndpointGroupComputeV1Output(
+pulumi.Output<GetNetworkEndpointGroupComputeV1Result>
+getNetworkEndpointGroupComputeV1Output(
   GetNetworkEndpointGroupComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkEndpointGroupComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkEndpointGroupComputeV1Result.fromMap);
 }
 
 /// Returns the specified network firewall policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_network_firewall_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFirewallPolicyComputeV1Result> getNetworkFirewallPolicyComputeV1(
+Future<GetNetworkFirewallPolicyComputeV1Result>
+getNetworkFirewallPolicyComputeV1(
   GetNetworkFirewallPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7407,21 +8098,25 @@ Future<GetNetworkFirewallPolicyComputeV1Result> getNetworkFirewallPolicyComputeV
   return GetNetworkFirewallPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallPolicyComputeV1Result> getNetworkFirewallPolicyComputeV1Output(
+pulumi.Output<GetNetworkFirewallPolicyComputeV1Result>
+getNetworkFirewallPolicyComputeV1Output(
   GetNetworkFirewallPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_network_firewall_policy_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFirewallPolicyIamPolicyComputeV1Result> getNetworkFirewallPolicyIamPolicyComputeV1(
+Future<GetNetworkFirewallPolicyIamPolicyComputeV1Result>
+getNetworkFirewallPolicyIamPolicyComputeV1(
   GetNetworkFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7434,15 +8129,18 @@ Future<GetNetworkFirewallPolicyIamPolicyComputeV1Result> getNetworkFirewallPolic
   return GetNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallPolicyIamPolicyComputeV1Result> getNetworkFirewallPolicyIamPolicyComputeV1Output(
+pulumi.Output<GetNetworkFirewallPolicyIamPolicyComputeV1Result>
+getNetworkFirewallPolicyIamPolicyComputeV1Output(
   GetNetworkFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified NodeGroup. Get a list of available NodeGroups by making a list() request. Note: the "nodes" field should not be used. Use nodeGroups.listNodes instead.
@@ -7465,11 +8163,13 @@ pulumi.Output<GetNodeGroupComputeV1Result> getNodeGroupComputeV1Output(
   GetNodeGroupComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNodeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNodeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -7488,15 +8188,18 @@ Future<GetNodeGroupIamPolicyComputeV1Result> getNodeGroupIamPolicyComputeV1(
   return GetNodeGroupIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNodeGroupIamPolicyComputeV1Result> getNodeGroupIamPolicyComputeV1Output(
+pulumi.Output<GetNodeGroupIamPolicyComputeV1Result>
+getNodeGroupIamPolicyComputeV1Output(
   GetNodeGroupIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNodeGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeGroupIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNodeGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeGroupIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified node template.
@@ -7519,17 +8222,20 @@ pulumi.Output<GetNodeTemplateComputeV1Result> getNodeTemplateComputeV1Output(
   GetNodeTemplateComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNodeTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNodeTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_node_template_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNodeTemplateIamPolicyComputeV1Result> getNodeTemplateIamPolicyComputeV1(
+Future<GetNodeTemplateIamPolicyComputeV1Result>
+getNodeTemplateIamPolicyComputeV1(
   GetNodeTemplateIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7542,15 +8248,18 @@ Future<GetNodeTemplateIamPolicyComputeV1Result> getNodeTemplateIamPolicyComputeV
   return GetNodeTemplateIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetNodeTemplateIamPolicyComputeV1Result> getNodeTemplateIamPolicyComputeV1Output(
+pulumi.Output<GetNodeTemplateIamPolicyComputeV1Result>
+getNodeTemplateIamPolicyComputeV1Output(
   GetNodeTemplateIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getNodeTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTemplateIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getNodeTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTemplateIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified PacketMirroring resource.
@@ -7569,21 +8278,25 @@ Future<GetPacketMirroringComputeV1Result> getPacketMirroringComputeV1(
   return GetPacketMirroringComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetPacketMirroringComputeV1Result> getPacketMirroringComputeV1Output(
+pulumi.Output<GetPacketMirroringComputeV1Result>
+getPacketMirroringComputeV1Output(
   GetPacketMirroringComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getPacketMirroring',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPacketMirroringComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getPacketMirroring',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPacketMirroringComputeV1Result.fromMap);
 }
 
 /// Returns the specified PublicAdvertisedPrefix resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_public_advertised_prefix_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPublicAdvertisedPrefixComputeV1Result> getPublicAdvertisedPrefixComputeV1(
+Future<GetPublicAdvertisedPrefixComputeV1Result>
+getPublicAdvertisedPrefixComputeV1(
   GetPublicAdvertisedPrefixComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7596,21 +8309,25 @@ Future<GetPublicAdvertisedPrefixComputeV1Result> getPublicAdvertisedPrefixComput
   return GetPublicAdvertisedPrefixComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetPublicAdvertisedPrefixComputeV1Result> getPublicAdvertisedPrefixComputeV1Output(
+pulumi.Output<GetPublicAdvertisedPrefixComputeV1Result>
+getPublicAdvertisedPrefixComputeV1Output(
   GetPublicAdvertisedPrefixComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getPublicAdvertisedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicAdvertisedPrefixComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getPublicAdvertisedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicAdvertisedPrefixComputeV1Result.fromMap);
 }
 
 /// Returns the specified PublicDelegatedPrefix resource in the given region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_public_delegated_prefix_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPublicDelegatedPrefixComputeV1Result> getPublicDelegatedPrefixComputeV1(
+Future<GetPublicDelegatedPrefixComputeV1Result>
+getPublicDelegatedPrefixComputeV1(
   GetPublicDelegatedPrefixComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7623,15 +8340,18 @@ Future<GetPublicDelegatedPrefixComputeV1Result> getPublicDelegatedPrefixComputeV
   return GetPublicDelegatedPrefixComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetPublicDelegatedPrefixComputeV1Result> getPublicDelegatedPrefixComputeV1Output(
+pulumi.Output<GetPublicDelegatedPrefixComputeV1Result>
+getPublicDelegatedPrefixComputeV1Output(
   GetPublicDelegatedPrefixComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getPublicDelegatedPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicDelegatedPrefixComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getPublicDelegatedPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicDelegatedPrefixComputeV1Result.fromMap);
 }
 
 /// Returns the specified autoscaler.
@@ -7650,15 +8370,18 @@ Future<GetRegionAutoscalerComputeV1Result> getRegionAutoscalerComputeV1(
   return GetRegionAutoscalerComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionAutoscalerComputeV1Result> getRegionAutoscalerComputeV1Output(
+pulumi.Output<GetRegionAutoscalerComputeV1Result>
+getRegionAutoscalerComputeV1Output(
   GetRegionAutoscalerComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionAutoscaler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionAutoscalerComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionAutoscaler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionAutoscalerComputeV1Result.fromMap);
 }
 
 /// Returns the specified regional BackendService resource.
@@ -7677,21 +8400,25 @@ Future<GetRegionBackendServiceComputeV1Result> getRegionBackendServiceComputeV1(
   return GetRegionBackendServiceComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionBackendServiceComputeV1Result> getRegionBackendServiceComputeV1Output(
+pulumi.Output<GetRegionBackendServiceComputeV1Result>
+getRegionBackendServiceComputeV1Output(
   GetRegionBackendServiceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionBackendService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionBackendService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_backend_service_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionBackendServiceIamPolicyComputeV1Result> getRegionBackendServiceIamPolicyComputeV1(
+Future<GetRegionBackendServiceIamPolicyComputeV1Result>
+getRegionBackendServiceIamPolicyComputeV1(
   GetRegionBackendServiceIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7704,15 +8431,18 @@ Future<GetRegionBackendServiceIamPolicyComputeV1Result> getRegionBackendServiceI
   return GetRegionBackendServiceIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionBackendServiceIamPolicyComputeV1Result> getRegionBackendServiceIamPolicyComputeV1Output(
+pulumi.Output<GetRegionBackendServiceIamPolicyComputeV1Result>
+getRegionBackendServiceIamPolicyComputeV1Output(
   GetRegionBackendServiceIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionBackendServiceIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionBackendServiceIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified commitment resource.
@@ -7731,15 +8461,18 @@ Future<GetRegionCommitmentComputeV1Result> getRegionCommitmentComputeV1(
   return GetRegionCommitmentComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionCommitmentComputeV1Result> getRegionCommitmentComputeV1Output(
+pulumi.Output<GetRegionCommitmentComputeV1Result>
+getRegionCommitmentComputeV1Output(
   GetRegionCommitmentComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionCommitment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionCommitmentComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionCommitment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionCommitmentComputeV1Result.fromMap);
 }
 
 /// Returns a specified regional persistent disk.
@@ -7762,11 +8495,13 @@ pulumi.Output<GetRegionDiskComputeV1Result> getRegionDiskComputeV1Output(
   GetRegionDiskComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -7785,15 +8520,18 @@ Future<GetRegionDiskIamPolicyComputeV1Result> getRegionDiskIamPolicyComputeV1(
   return GetRegionDiskIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionDiskIamPolicyComputeV1Result> getRegionDiskIamPolicyComputeV1Output(
+pulumi.Output<GetRegionDiskIamPolicyComputeV1Result>
+getRegionDiskIamPolicyComputeV1Output(
   GetRegionDiskIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionDiskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionDiskIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionDiskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionDiskIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified HealthCheck resource.
@@ -7812,21 +8550,25 @@ Future<GetRegionHealthCheckComputeV1Result> getRegionHealthCheckComputeV1(
   return GetRegionHealthCheckComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionHealthCheckComputeV1Result> getRegionHealthCheckComputeV1Output(
+pulumi.Output<GetRegionHealthCheckComputeV1Result>
+getRegionHealthCheckComputeV1Output(
   GetRegionHealthCheckComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionHealthCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionHealthCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckComputeV1Result.fromMap);
 }
 
 /// Returns the specified regional HealthCheckService resource.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_health_check_service_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionHealthCheckServiceComputeV1Result> getRegionHealthCheckServiceComputeV1(
+Future<GetRegionHealthCheckServiceComputeV1Result>
+getRegionHealthCheckServiceComputeV1(
   GetRegionHealthCheckServiceComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7839,21 +8581,25 @@ Future<GetRegionHealthCheckServiceComputeV1Result> getRegionHealthCheckServiceCo
   return GetRegionHealthCheckServiceComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionHealthCheckServiceComputeV1Result> getRegionHealthCheckServiceComputeV1Output(
+pulumi.Output<GetRegionHealthCheckServiceComputeV1Result>
+getRegionHealthCheckServiceComputeV1Output(
   GetRegionHealthCheckServiceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionHealthCheckService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionHealthCheckServiceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionHealthCheckService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionHealthCheckServiceComputeV1Result.fromMap);
 }
 
 /// Returns all of the details about the specified managed instance group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_instance_group_manager_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstanceGroupManagerComputeV1Result> getRegionInstanceGroupManagerComputeV1(
+Future<GetRegionInstanceGroupManagerComputeV1Result>
+getRegionInstanceGroupManagerComputeV1(
   GetRegionInstanceGroupManagerComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7866,21 +8612,25 @@ Future<GetRegionInstanceGroupManagerComputeV1Result> getRegionInstanceGroupManag
   return GetRegionInstanceGroupManagerComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstanceGroupManagerComputeV1Result> getRegionInstanceGroupManagerComputeV1Output(
+pulumi.Output<GetRegionInstanceGroupManagerComputeV1Result>
+getRegionInstanceGroupManagerComputeV1Output(
   GetRegionInstanceGroupManagerComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionInstanceGroupManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceGroupManagerComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionInstanceGroupManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceGroupManagerComputeV1Result.fromMap);
 }
 
 /// Returns the specified instance template.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_instance_template_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionInstanceTemplateComputeV1Result> getRegionInstanceTemplateComputeV1(
+Future<GetRegionInstanceTemplateComputeV1Result>
+getRegionInstanceTemplateComputeV1(
   GetRegionInstanceTemplateComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7893,21 +8643,25 @@ Future<GetRegionInstanceTemplateComputeV1Result> getRegionInstanceTemplateComput
   return GetRegionInstanceTemplateComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionInstanceTemplateComputeV1Result> getRegionInstanceTemplateComputeV1Output(
+pulumi.Output<GetRegionInstanceTemplateComputeV1Result>
+getRegionInstanceTemplateComputeV1Output(
   GetRegionInstanceTemplateComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionInstanceTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionInstanceTemplateComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionInstanceTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionInstanceTemplateComputeV1Result.fromMap);
 }
 
 /// Returns the specified network endpoint group.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_network_endpoint_group_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkEndpointGroupComputeV1Result> getRegionNetworkEndpointGroupComputeV1(
+Future<GetRegionNetworkEndpointGroupComputeV1Result>
+getRegionNetworkEndpointGroupComputeV1(
   GetRegionNetworkEndpointGroupComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7920,21 +8674,25 @@ Future<GetRegionNetworkEndpointGroupComputeV1Result> getRegionNetworkEndpointGro
   return GetRegionNetworkEndpointGroupComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkEndpointGroupComputeV1Result> getRegionNetworkEndpointGroupComputeV1Output(
+pulumi.Output<GetRegionNetworkEndpointGroupComputeV1Result>
+getRegionNetworkEndpointGroupComputeV1Output(
   GetRegionNetworkEndpointGroupComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionNetworkEndpointGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkEndpointGroupComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionNetworkEndpointGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkEndpointGroupComputeV1Result.fromMap);
 }
 
 /// Returns the specified network firewall policy.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_network_firewall_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkFirewallPolicyComputeV1Result> getRegionNetworkFirewallPolicyComputeV1(
+Future<GetRegionNetworkFirewallPolicyComputeV1Result>
+getRegionNetworkFirewallPolicyComputeV1(
   GetRegionNetworkFirewallPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7947,21 +8705,25 @@ Future<GetRegionNetworkFirewallPolicyComputeV1Result> getRegionNetworkFirewallPo
   return GetRegionNetworkFirewallPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyComputeV1Result> getRegionNetworkFirewallPolicyComputeV1Output(
+pulumi.Output<GetRegionNetworkFirewallPolicyComputeV1Result>
+getRegionNetworkFirewallPolicyComputeV1Output(
   GetRegionNetworkFirewallPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionNetworkFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionNetworkFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_network_firewall_policy_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result> getRegionNetworkFirewallPolicyIamPolicyComputeV1(
+Future<GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result>
+getRegionNetworkFirewallPolicyIamPolicyComputeV1(
   GetRegionNetworkFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7974,21 +8736,25 @@ Future<GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result> getRegionNetworkF
   return GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result> getRegionNetworkFirewallPolicyIamPolicyComputeV1Output(
+pulumi.Output<GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result>
+getRegionNetworkFirewallPolicyIamPolicyComputeV1Output(
   GetRegionNetworkFirewallPolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionNetworkFirewallPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionNetworkFirewallPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNetworkFirewallPolicyIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified NotificationEndpoint resource in the given region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_notification_endpoint_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionNotificationEndpointComputeV1Result> getRegionNotificationEndpointComputeV1(
+Future<GetRegionNotificationEndpointComputeV1Result>
+getRegionNotificationEndpointComputeV1(
   GetRegionNotificationEndpointComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8001,15 +8767,18 @@ Future<GetRegionNotificationEndpointComputeV1Result> getRegionNotificationEndpoi
   return GetRegionNotificationEndpointComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionNotificationEndpointComputeV1Result> getRegionNotificationEndpointComputeV1Output(
+pulumi.Output<GetRegionNotificationEndpointComputeV1Result>
+getRegionNotificationEndpointComputeV1Output(
   GetRegionNotificationEndpointComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionNotificationEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionNotificationEndpointComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionNotificationEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionNotificationEndpointComputeV1Result.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -8028,15 +8797,18 @@ Future<GetRegionSecurityPolicyComputeV1Result> getRegionSecurityPolicyComputeV1(
   return GetRegionSecurityPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionSecurityPolicyComputeV1Result> getRegionSecurityPolicyComputeV1Output(
+pulumi.Output<GetRegionSecurityPolicyComputeV1Result>
+getRegionSecurityPolicyComputeV1Output(
   GetRegionSecurityPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSecurityPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSecurityPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified SslCertificate resource in the specified region. Get a list of available SSL certificates by making a list() request.
@@ -8055,15 +8827,18 @@ Future<GetRegionSslCertificateComputeV1Result> getRegionSslCertificateComputeV1(
   return GetRegionSslCertificateComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionSslCertificateComputeV1Result> getRegionSslCertificateComputeV1Output(
+pulumi.Output<GetRegionSslCertificateComputeV1Result>
+getRegionSslCertificateComputeV1Output(
   GetRegionSslCertificateComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslCertificateComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslCertificateComputeV1Result.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -8082,21 +8857,25 @@ Future<GetRegionSslPolicyComputeV1Result> getRegionSslPolicyComputeV1(
   return GetRegionSslPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionSslPolicyComputeV1Result> getRegionSslPolicyComputeV1Output(
+pulumi.Output<GetRegionSslPolicyComputeV1Result>
+getRegionSslPolicyComputeV1Output(
   GetRegionSslPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionSslPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionSslPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource in the specified region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_target_http_proxy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionTargetHttpProxyComputeV1Result> getRegionTargetHttpProxyComputeV1(
+Future<GetRegionTargetHttpProxyComputeV1Result>
+getRegionTargetHttpProxyComputeV1(
   GetRegionTargetHttpProxyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8109,21 +8888,25 @@ Future<GetRegionTargetHttpProxyComputeV1Result> getRegionTargetHttpProxyComputeV
   return GetRegionTargetHttpProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetHttpProxyComputeV1Result> getRegionTargetHttpProxyComputeV1Output(
+pulumi.Output<GetRegionTargetHttpProxyComputeV1Result>
+getRegionTargetHttpProxyComputeV1Output(
   GetRegionTargetHttpProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource in the specified region.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_region_target_https_proxy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRegionTargetHttpsProxyComputeV1Result> getRegionTargetHttpsProxyComputeV1(
+Future<GetRegionTargetHttpsProxyComputeV1Result>
+getRegionTargetHttpsProxyComputeV1(
   GetRegionTargetHttpsProxyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8136,15 +8919,18 @@ Future<GetRegionTargetHttpsProxyComputeV1Result> getRegionTargetHttpsProxyComput
   return GetRegionTargetHttpsProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetHttpsProxyComputeV1Result> getRegionTargetHttpsProxyComputeV1Output(
+pulumi.Output<GetRegionTargetHttpsProxyComputeV1Result>
+getRegionTargetHttpsProxyComputeV1Output(
   GetRegionTargetHttpsProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetHttpsProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetHttpsProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
@@ -8163,15 +8949,18 @@ Future<GetRegionTargetTcpProxyComputeV1Result> getRegionTargetTcpProxyComputeV1(
   return GetRegionTargetTcpProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetRegionTargetTcpProxyComputeV1Result> getRegionTargetTcpProxyComputeV1Output(
+pulumi.Output<GetRegionTargetTcpProxyComputeV1Result>
+getRegionTargetTcpProxyComputeV1Output(
   GetRegionTargetTcpProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionTargetTcpProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionTargetTcpProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -8194,11 +8983,13 @@ pulumi.Output<GetRegionUrlMapComputeV1Result> getRegionUrlMapComputeV1Output(
   GetRegionUrlMapComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRegionUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionUrlMapComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRegionUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionUrlMapComputeV1Result.fromMap);
 }
 
 /// Retrieves information about the specified reservation.
@@ -8221,11 +9012,13 @@ pulumi.Output<GetReservationComputeV1Result> getReservationComputeV1Output(
   GetReservationComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -8244,15 +9037,18 @@ Future<GetReservationIamPolicyComputeV1Result> getReservationIamPolicyComputeV1(
   return GetReservationIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetReservationIamPolicyComputeV1Result> getReservationIamPolicyComputeV1Output(
+pulumi.Output<GetReservationIamPolicyComputeV1Result>
+getReservationIamPolicyComputeV1Output(
   GetReservationIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getReservationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getReservationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationIamPolicyComputeV1Result.fromMap);
 }
 
 /// Retrieves all information of the specified resource policy.
@@ -8271,21 +9067,25 @@ Future<GetResourcePolicyComputeV1Result> getResourcePolicyComputeV1(
   return GetResourcePolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetResourcePolicyComputeV1Result> getResourcePolicyComputeV1Output(
+pulumi.Output<GetResourcePolicyComputeV1Result>
+getResourcePolicyComputeV1Output(
   GetResourcePolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_resource_policy_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResourcePolicyIamPolicyComputeV1Result> getResourcePolicyIamPolicyComputeV1(
+Future<GetResourcePolicyIamPolicyComputeV1Result>
+getResourcePolicyIamPolicyComputeV1(
   GetResourcePolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8298,15 +9098,18 @@ Future<GetResourcePolicyIamPolicyComputeV1Result> getResourcePolicyIamPolicyComp
   return GetResourcePolicyIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetResourcePolicyIamPolicyComputeV1Result> getResourcePolicyIamPolicyComputeV1Output(
+pulumi.Output<GetResourcePolicyIamPolicyComputeV1Result>
+getResourcePolicyIamPolicyComputeV1Output(
   GetResourcePolicyIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getResourcePolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getResourcePolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified Route resource.
@@ -8329,11 +9132,13 @@ pulumi.Output<GetRouteComputeV1Result> getRouteComputeV1Output(
   GetRouteComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteComputeV1Result.fromMap);
 }
 
 /// Returns the specified Router resource.
@@ -8356,11 +9161,13 @@ pulumi.Output<GetRouterComputeV1Result> getRouterComputeV1Output(
   GetRouterComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getRouter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouterComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getRouter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouterComputeV1Result.fromMap);
 }
 
 /// List all of the ordered rules present in a single specified policy.
@@ -8379,15 +9186,18 @@ Future<GetSecurityPolicyComputeV1Result> getSecurityPolicyComputeV1(
   return GetSecurityPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetSecurityPolicyComputeV1Result> getSecurityPolicyComputeV1Output(
+pulumi.Output<GetSecurityPolicyComputeV1Result>
+getSecurityPolicyComputeV1Output(
   GetSecurityPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified ServiceAttachment resource in the given scope.
@@ -8406,21 +9216,25 @@ Future<GetServiceAttachmentComputeV1Result> getServiceAttachmentComputeV1(
   return GetServiceAttachmentComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetServiceAttachmentComputeV1Result> getServiceAttachmentComputeV1Output(
+pulumi.Output<GetServiceAttachmentComputeV1Result>
+getServiceAttachmentComputeV1Output(
   GetServiceAttachmentComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getServiceAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getServiceAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 /// [args] Arguments passed to this invoke. {@macro pulumi_compute_v1_get_service_attachment_iam_policy_compute_v1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServiceAttachmentIamPolicyComputeV1Result> getServiceAttachmentIamPolicyComputeV1(
+Future<GetServiceAttachmentIamPolicyComputeV1Result>
+getServiceAttachmentIamPolicyComputeV1(
   GetServiceAttachmentIamPolicyComputeV1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8433,15 +9247,18 @@ Future<GetServiceAttachmentIamPolicyComputeV1Result> getServiceAttachmentIamPoli
   return GetServiceAttachmentIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetServiceAttachmentIamPolicyComputeV1Result> getServiceAttachmentIamPolicyComputeV1Output(
+pulumi.Output<GetServiceAttachmentIamPolicyComputeV1Result>
+getServiceAttachmentIamPolicyComputeV1Output(
   GetServiceAttachmentIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getServiceAttachmentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAttachmentIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getServiceAttachmentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAttachmentIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified Snapshot resource.
@@ -8464,11 +9281,13 @@ pulumi.Output<GetSnapshotComputeV1Result> getSnapshotComputeV1Output(
   GetSnapshotComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -8487,15 +9306,18 @@ Future<GetSnapshotIamPolicyComputeV1Result> getSnapshotIamPolicyComputeV1(
   return GetSnapshotIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetSnapshotIamPolicyComputeV1Result> getSnapshotIamPolicyComputeV1Output(
+pulumi.Output<GetSnapshotIamPolicyComputeV1Result>
+getSnapshotIamPolicyComputeV1Output(
   GetSnapshotIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSnapshotIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSnapshotIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified SslCertificate resource.
@@ -8514,15 +9336,18 @@ Future<GetSslCertificateComputeV1Result> getSslCertificateComputeV1(
   return GetSslCertificateComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetSslCertificateComputeV1Result> getSslCertificateComputeV1Output(
+pulumi.Output<GetSslCertificateComputeV1Result>
+getSslCertificateComputeV1Output(
   GetSslCertificateComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSslCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslCertificateComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSslCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslCertificateComputeV1Result.fromMap);
 }
 
 /// Lists all of the ordered rules present in a single specified policy.
@@ -8545,11 +9370,13 @@ pulumi.Output<GetSslPolicyComputeV1Result> getSslPolicyComputeV1Output(
   GetSslPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSslPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSslPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified subnetwork.
@@ -8572,11 +9399,13 @@ pulumi.Output<GetSubnetworkComputeV1Result> getSubnetworkComputeV1Output(
   GetSubnetworkComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSubnetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSubnetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkComputeV1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. May be empty if no such policy or resource exists.
@@ -8595,15 +9424,18 @@ Future<GetSubnetworkIamPolicyComputeV1Result> getSubnetworkIamPolicyComputeV1(
   return GetSubnetworkIamPolicyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetSubnetworkIamPolicyComputeV1Result> getSubnetworkIamPolicyComputeV1Output(
+pulumi.Output<GetSubnetworkIamPolicyComputeV1Result>
+getSubnetworkIamPolicyComputeV1Output(
   GetSubnetworkIamPolicyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getSubnetworkIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetworkIamPolicyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getSubnetworkIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetworkIamPolicyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetGrpcProxy resource in the given scope.
@@ -8622,15 +9454,18 @@ Future<GetTargetGrpcProxyComputeV1Result> getTargetGrpcProxyComputeV1(
   return GetTargetGrpcProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetGrpcProxyComputeV1Result> getTargetGrpcProxyComputeV1Output(
+pulumi.Output<GetTargetGrpcProxyComputeV1Result>
+getTargetGrpcProxyComputeV1Output(
   GetTargetGrpcProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetGrpcProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetGrpcProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetGrpcProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetGrpcProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetHttpProxy resource.
@@ -8649,15 +9484,18 @@ Future<GetTargetHttpProxyComputeV1Result> getTargetHttpProxyComputeV1(
   return GetTargetHttpProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetHttpProxyComputeV1Result> getTargetHttpProxyComputeV1Output(
+pulumi.Output<GetTargetHttpProxyComputeV1Result>
+getTargetHttpProxyComputeV1Output(
   GetTargetHttpProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetHttpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetHttpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetHttpsProxy resource.
@@ -8676,15 +9514,18 @@ Future<GetTargetHttpsProxyComputeV1Result> getTargetHttpsProxyComputeV1(
   return GetTargetHttpsProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetHttpsProxyComputeV1Result> getTargetHttpsProxyComputeV1Output(
+pulumi.Output<GetTargetHttpsProxyComputeV1Result>
+getTargetHttpsProxyComputeV1Output(
   GetTargetHttpsProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetHttpsProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetHttpsProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetHttpsProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetHttpsProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetInstance resource.
@@ -8703,15 +9544,18 @@ Future<GetTargetInstanceComputeV1Result> getTargetInstanceComputeV1(
   return GetTargetInstanceComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetInstanceComputeV1Result> getTargetInstanceComputeV1Output(
+pulumi.Output<GetTargetInstanceComputeV1Result>
+getTargetInstanceComputeV1Output(
   GetTargetInstanceComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetInstanceComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetInstanceComputeV1Result.fromMap);
 }
 
 /// Returns the specified target pool.
@@ -8734,11 +9578,13 @@ pulumi.Output<GetTargetPoolComputeV1Result> getTargetPoolComputeV1Output(
   GetTargetPoolComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetPoolComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetPoolComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetSslProxy resource.
@@ -8757,15 +9603,18 @@ Future<GetTargetSslProxyComputeV1Result> getTargetSslProxyComputeV1(
   return GetTargetSslProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetSslProxyComputeV1Result> getTargetSslProxyComputeV1Output(
+pulumi.Output<GetTargetSslProxyComputeV1Result>
+getTargetSslProxyComputeV1Output(
   GetTargetSslProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetSslProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetSslProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetSslProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetSslProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified TargetTcpProxy resource.
@@ -8784,15 +9633,18 @@ Future<GetTargetTcpProxyComputeV1Result> getTargetTcpProxyComputeV1(
   return GetTargetTcpProxyComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetTcpProxyComputeV1Result> getTargetTcpProxyComputeV1Output(
+pulumi.Output<GetTargetTcpProxyComputeV1Result>
+getTargetTcpProxyComputeV1Output(
   GetTargetTcpProxyComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetTcpProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetTcpProxyComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetTcpProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetTcpProxyComputeV1Result.fromMap);
 }
 
 /// Returns the specified target VPN gateway.
@@ -8811,15 +9663,18 @@ Future<GetTargetVpnGatewayComputeV1Result> getTargetVpnGatewayComputeV1(
   return GetTargetVpnGatewayComputeV1Result.fromMap(result);
 }
 
-pulumi.Output<GetTargetVpnGatewayComputeV1Result> getTargetVpnGatewayComputeV1Output(
+pulumi.Output<GetTargetVpnGatewayComputeV1Result>
+getTargetVpnGatewayComputeV1Output(
   GetTargetVpnGatewayComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getTargetVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetVpnGatewayComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getTargetVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetVpnGatewayComputeV1Result.fromMap);
 }
 
 /// Returns the specified UrlMap resource.
@@ -8842,11 +9697,13 @@ pulumi.Output<GetUrlMapComputeV1Result> getUrlMapComputeV1Output(
   GetUrlMapComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getUrlMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUrlMapComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getUrlMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUrlMapComputeV1Result.fromMap);
 }
 
 /// Returns the specified VPN gateway.
@@ -8869,11 +9726,13 @@ pulumi.Output<GetVpnGatewayComputeV1Result> getVpnGatewayComputeV1Output(
   GetVpnGatewayComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayComputeV1Result.fromMap);
 }
 
 /// Returns the specified VpnTunnel resource.
@@ -8896,9 +9755,11 @@ pulumi.Output<GetVpnTunnelComputeV1Result> getVpnTunnelComputeV1Output(
   GetVpnTunnelComputeV1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:compute/v1:getVpnTunnel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnTunnelComputeV1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:compute/v1:getVpnTunnel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnTunnelComputeV1Result.fromMap);
 }

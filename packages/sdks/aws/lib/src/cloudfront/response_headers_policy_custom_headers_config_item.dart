@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResponseHeadersPolicyCustomHeadersConfigItem {
-  final pulumi.Input<String> header;
-  final pulumi.Input<bool> override;
+class const ResponseHeadersPolicyCustomHeadersConfigItem({
+  required final pulumi.Input<String> header,
+  required final pulumi.Input<bool> override,
+
   /// The value for the HTTP response header.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ResponseHeadersPolicyCustomHeadersConfigItem].
-  /// [header] Required.
-  /// [override] Required.
-  /// [value] The value for the HTTP response header.
-  const ResponseHeadersPolicyCustomHeadersConfigItem({
-    required this.header,
-    required this.override,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'header': header,
@@ -26,11 +17,11 @@ class ResponseHeadersPolicyCustomHeadersConfigItem {
     };
   }
 
-  factory ResponseHeadersPolicyCustomHeadersConfigItem.fromMap(Map<String, dynamic> map) {
-    return ResponseHeadersPolicyCustomHeadersConfigItem(
-      header: pulumi.Input.fromValue(map['header'] as String),
-      override: pulumi.Input.fromValue(map['override'] as bool),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      header: pulumi.decodeInput(map['header'], pulumi.decodeString),
+      override: pulumi.decodeInput(map['override'], pulumi.decodeBool),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

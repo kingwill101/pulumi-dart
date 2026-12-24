@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFlowDestinationEndpointPorts.
-class GetFlowDestinationEndpointPortsResult {
+class const GetFlowDestinationEndpointPortsResult({
   /// The destination endpoint port for the flow stream
-  final List<double>? ports;
-
-  /// Creates a new [GetFlowDestinationEndpointPortsResult].
-  /// [ports] The destination endpoint port for the flow stream
-  const GetFlowDestinationEndpointPortsResult({
-    this.ports,
-  });
-
+  final List<double>? ports,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ports': ?ports,
-    };
+    return <String, dynamic>{'ports': ?ports};
   }
 
-  factory GetFlowDestinationEndpointPortsResult.fromMap(Map<String, dynamic> map) {
-    return GetFlowDestinationEndpointPortsResult(
-      ports: (() { final guardedValue = map['ports']; if (guardedValue == null) return null; return (guardedValue as List).cast<double>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ports: pulumi.decodeOptional(
+        map['ports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
     );
   }
 }

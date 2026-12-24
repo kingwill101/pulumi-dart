@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data synchronization option to use when processing the operation specified in the promoteMode property. This property is write only.
-enum ReadReplicaPromoteOption implements pulumi.PulumiEnum<String> {
+enum ReadReplicaPromoteOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   planned("Planned"),
   forced("Forced");
 
-  const ReadReplicaPromoteOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReadReplicaPromoteOption fromValue(String value) {
-    for (final item in ReadReplicaPromoteOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReadReplicaPromoteOption value: $value');
-  }
+  static ReadReplicaPromoteOption fromValue(String value) => switch (value) {
+    "Planned" => .planned,
+    "Forced" => .forced,
+    _ => throw ArgumentError('Unknown ReadReplicaPromoteOption value: $value'),
+  };
 }

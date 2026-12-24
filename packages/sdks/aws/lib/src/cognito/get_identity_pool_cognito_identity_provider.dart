@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIdentityPoolCognitoIdentityProvider {
-  final pulumi.Input<String> clientId;
-  final pulumi.Input<String> providerName;
-  final pulumi.Input<bool> serverSideTokenCheck;
-
-  /// Creates a new [GetIdentityPoolCognitoIdentityProvider].
-  /// [clientId] Required.
-  /// [providerName] Required.
-  /// [serverSideTokenCheck] Required.
-  const GetIdentityPoolCognitoIdentityProvider({
-    required this.clientId,
-    required this.providerName,
-    required this.serverSideTokenCheck,
-  });
-
+class const GetIdentityPoolCognitoIdentityProvider({
+  required final pulumi.Input<String> clientId,
+  required final pulumi.Input<String> providerName,
+  required final pulumi.Input<bool> serverSideTokenCheck,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -25,11 +15,17 @@ class GetIdentityPoolCognitoIdentityProvider {
     };
   }
 
-  factory GetIdentityPoolCognitoIdentityProvider.fromMap(Map<String, dynamic> map) {
-    return GetIdentityPoolCognitoIdentityProvider(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      providerName: pulumi.Input.fromValue(map['providerName'] as String),
-      serverSideTokenCheck: pulumi.Input.fromValue(map['serverSideTokenCheck'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      providerName: pulumi.decodeInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      serverSideTokenCheck: pulumi.decodeInput(
+        map['serverSideTokenCheck'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

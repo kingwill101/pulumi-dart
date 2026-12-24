@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auth setting for SSH auth.
-class AcceleratorSshSettingResponse {
+class const AcceleratorSshSettingResponse({
   /// The type of the auth setting.
   /// Expected value is 'SSH'.
-  final pulumi.Input<String> authType;
-
-  /// Creates a new [AcceleratorSshSettingResponse].
-  /// [authType] The type of the auth setting.
-  const AcceleratorSshSettingResponse({
-    required this.authType,
-  });
-
+  required final pulumi.Input<String> authType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authType': authType,
-    };
+    return <String, dynamic>{'authType': authType};
   }
 
-  factory AcceleratorSshSettingResponse.fromMap(Map<String, dynamic> map) {
-    return AcceleratorSshSettingResponse(
-      authType: pulumi.Input.fromValue(map['authType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
     );
   }
 }

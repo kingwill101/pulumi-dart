@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure VM Family
-enum AzureVmFamily implements pulumi.PulumiEnum<String> {
+enum AzureVmFamily(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   basicA0A4("Basic_A0_A4"),
   standardA0A7("Standard_A0_A7"),
@@ -55,16 +56,59 @@ enum AzureVmFamily implements pulumi.PulumiEnum<String> {
   ebsv5Series("Ebsv5_series"),
   ebdsv5Series("Ebdsv5_series");
 
-  const AzureVmFamily(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureVmFamily fromValue(String value) {
-    for (final item in AzureVmFamily.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureVmFamily value: $value');
-  }
+  static AzureVmFamily fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Basic_A0_A4" => .basicA0A4,
+    "Standard_A0_A7" => .standardA0A7,
+    "Standard_A8_A11" => .standardA8A11,
+    "Av2_series" => .av2Series,
+    "D_series" => .dSeries,
+    "Dv2_series" => .dv2Series,
+    "DS_series" => .dSSeries,
+    "DSv2_series" => .dSv2Series,
+    "F_series" => .fSeries,
+    "Fs_series" => .fsSeries,
+    "G_series" => .gSeries,
+    "GS_series" => .gSSeries,
+    "H_series" => .hSeries,
+    "Ls_series" => .lsSeries,
+    "Dsv3_series" => .dsv3Series,
+    "Dv3_series" => .dv3Series,
+    "Fsv2_series" => .fsv2Series,
+    "Ev3_series" => .ev3Series,
+    "Esv3_series" => .esv3Series,
+    "M_series" => .mSeries,
+    "DC_Series" => .dCSeries,
+    "Lsv2_series" => .lsv2Series,
+    "Ev4_series" => .ev4Series,
+    "Esv4_series" => .esv4Series,
+    "Edv4_series" => .edv4Series,
+    "Edsv4_series" => .edsv4Series,
+    "Dv4_series" => .dv4Series,
+    "Dsv4_series" => .dsv4Series,
+    "Ddv4_series" => .ddv4Series,
+    "Ddsv4_series" => .ddsv4Series,
+    "Easv4_series" => .easv4Series,
+    "Dasv4_series" => .dasv4Series,
+    "Mv2_series" => .mv2Series,
+    "Eav4_series" => .eav4Series,
+    "Dav4_series" => .dav4Series,
+    "Msv2_series" => .msv2Series,
+    "Mdsv2_series" => .mdsv2Series,
+    "Dv5_series" => .dv5Series,
+    "Dsv5_series" => .dsv5Series,
+    "Ddv5_series" => .ddv5Series,
+    "Ddsv5_series" => .ddsv5Series,
+    "Dasv5_series" => .dasv5Series,
+    "Dadsv5_series" => .dadsv5Series,
+    "Ev5_series" => .ev5Series,
+    "Esv5_series" => .esv5Series,
+    "Edv5_series" => .edv5Series,
+    "Edsv5_series" => .edsv5Series,
+    "Easv5_series" => .easv5Series,
+    "Eadsv5_series" => .eadsv5Series,
+    "Ebsv5_series" => .ebsv5Series,
+    "Ebdsv5_series" => .ebdsv5Series,
+    _ => throw ArgumentError('Unknown AzureVmFamily value: $value'),
+  };
 }

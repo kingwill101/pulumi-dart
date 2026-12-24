@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A restriction on the OS type and version of devices making requests.
-class OsConstraintResponse {
+class const OsConstraintResponse({
   /// The minimum allowed OS version. If not set, any version of this OS satisfies the constraint. Format: `"major.minor.patch"`. Examples: `"10.5.301"`, `"9.2.1"`.
-  final pulumi.Input<String> minimumVersion;
+  required final pulumi.Input<String> minimumVersion,
+
   /// The allowed OS type.
-  final pulumi.Input<String> osType;
+  required final pulumi.Input<String> osType,
+
   /// Only allows requests from devices with a verified Chrome OS. Verifications includes requirements that the device is enterprise-managed, conformant to domain policies, and the caller has permission to call the API targeted by the request.
-  final pulumi.Input<bool> requireVerifiedChromeOs;
-
-  /// Creates a new [OsConstraintResponse].
-  /// [minimumVersion] The minimum allowed OS version. If not set, any version of this OS satisfies the constraint. Format: `"major.minor.patch"`. Examples: `"10.5.301"`, `"9.2.1"`.
-  /// [osType] The allowed OS type.
-  /// [requireVerifiedChromeOs] Only allows requests from devices with a verified Chrome OS. Verifications includes requirements that the device is enterprise-managed, conformant to domain policies, and the caller has permission to call the API targeted by the request.
-  const OsConstraintResponse({
-    required this.minimumVersion,
-    required this.osType,
-    required this.requireVerifiedChromeOs,
-  });
-
+  required final pulumi.Input<bool> requireVerifiedChromeOs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'minimumVersion': minimumVersion,
@@ -29,11 +21,17 @@ class OsConstraintResponse {
     };
   }
 
-  factory OsConstraintResponse.fromMap(Map<String, dynamic> map) {
-    return OsConstraintResponse(
-      minimumVersion: pulumi.Input.fromValue(map['minimumVersion'] as String),
-      osType: pulumi.Input.fromValue(map['osType'] as String),
-      requireVerifiedChromeOs: pulumi.Input.fromValue(map['requireVerifiedChromeOs'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minimumVersion: pulumi.decodeInput(
+        map['minimumVersion'],
+        pulumi.decodeString,
+      ),
+      osType: pulumi.decodeInput(map['osType'], pulumi.decodeString),
+      requireVerifiedChromeOs: pulumi.decodeInput(
+        map['requireVerifiedChromeOs'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

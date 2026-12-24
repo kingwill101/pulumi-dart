@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LfTag.
 /// {@endtemplate}
 /// {@macro pulumi_lakeformation_lf_tag_lf_tag_args_doc}
-class LfTagArgs {
+class const LfTagArgs({
   /// ID of the Data Catalog to create the tag in. If omitted, this defaults to the AWS Account ID.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Key-name for the tag.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of possible values an attribute can take.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [LfTagArgs].
-  /// [catalogId] ID of the Data Catalog to create the tag in. If omitted, this defaults to the AWS Account ID.
-  /// [key] Key-name for the tag.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [values] List of possible values an attribute can take.
-  const LfTagArgs({
-    this.catalogId,
-    required this.key,
-    this.region,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -37,12 +28,18 @@ class LfTagArgs {
     };
   }
 
-  factory LfTagArgs.fromMap(Map<String, dynamic> map) {
-    return LfTagArgs(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

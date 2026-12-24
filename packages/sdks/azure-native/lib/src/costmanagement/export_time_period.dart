@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The date range for data in the export. This should only be specified with timeFrame set to 'Custom'. The maximum date range is 3 months.
-class ExportTimePeriod {
+class const ExportTimePeriod({
   /// The start date for export data.
-  final pulumi.Input<String> from;
+  required final pulumi.Input<String> from,
+
   /// The end date for export data.
-  final pulumi.Input<String> to;
-
-  /// Creates a new [ExportTimePeriod].
-  /// [from] The start date for export data.
-  /// [to] The end date for export data.
-  const ExportTimePeriod({
-    required this.from,
-    required this.to,
-  });
-
+  required final pulumi.Input<String> to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'to': to,
-    };
+    return <String, dynamic>{'from': from, 'to': to};
   }
 
-  factory ExportTimePeriod.fromMap(Map<String, dynamic> map) {
-    return ExportTimePeriod(
-      from: pulumi.Input.fromValue(map['from'] as String),
-      to: pulumi.Input.fromValue(map['to'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeString),
+      to: pulumi.decodeInput(map['to'], pulumi.decodeString),
     );
   }
 }

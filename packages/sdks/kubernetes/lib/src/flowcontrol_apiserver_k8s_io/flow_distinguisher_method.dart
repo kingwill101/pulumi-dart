@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FlowDistinguisherMethod specifies the method of a flow distinguisher.
-class FlowDistinguisherMethod {
+class const FlowDistinguisherMethod({
   /// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FlowDistinguisherMethod].
-  /// [type] `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
-  const FlowDistinguisherMethod({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory FlowDistinguisherMethod.fromMap(Map<String, dynamic> map) {
-    return FlowDistinguisherMethod(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

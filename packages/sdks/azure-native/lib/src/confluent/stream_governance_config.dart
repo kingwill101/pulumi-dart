@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Stream governance configuration
-class StreamGovernanceConfig {
+class const StreamGovernanceConfig({
   /// Stream governance configuration
-  final pulumi.Input<dynamic>? package;
-
-  /// Creates a new [StreamGovernanceConfig].
-  /// [package] Stream governance configuration
-  const StreamGovernanceConfig({
-    this.package,
-  });
-
+  final pulumi.Input<dynamic>? package,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'package': ?package,
-    };
+    return <String, dynamic>{'package': ?package};
   }
 
-  factory StreamGovernanceConfig.fromMap(Map<String, dynamic> map) {
-    return StreamGovernanceConfig(
-      package: (() { final guardedValue = map['package']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      package: pulumi.decodeOptionalInput(map['package'], (value) => value),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The detail of a user.
-class UserSetResponse {
+class const UserSetResponse({
   /// The description of the user.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The object id of the user.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The value indicating whether the user is a backup fallback approver
-  final pulumi.Input<bool?>? isBackup;
+  final pulumi.Input<bool?>? isBackup,
+
   /// The type of user.
-  final pulumi.Input<String?>? userType;
-
-  /// Creates a new [UserSetResponse].
-  /// [description] The description of the user.
-  /// [id] The object id of the user.
-  /// [isBackup] The value indicating whether the user is a backup fallback approver
-  /// [userType] The type of user.
-  const UserSetResponse({
-    this.description,
-    this.id,
-    this.isBackup,
-    this.userType,
-  });
-
+  final pulumi.Input<String?>? userType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -34,12 +25,18 @@ class UserSetResponse {
     };
   }
 
-  factory UserSetResponse.fromMap(Map<String, dynamic> map) {
-    return UserSetResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isBackup: (() { final guardedValue = map['isBackup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      userType: (() { final guardedValue = map['userType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      isBackup: pulumi.decodeOptionalInput(map['isBackup'], pulumi.decodeBool),
+      userType: pulumi.decodeOptionalInput(
+        map['userType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

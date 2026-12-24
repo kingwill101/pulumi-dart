@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationColumnDef {
+class const DashboardChartDashboardChartVisualizationColumnDef({
   /// (Optional)
-  final pulumi.Input<String?>? field;
+  final pulumi.Input<String?>? field,
+
   /// (Optional)
-  final pulumi.Input<String?>? header;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationColumnDef].
-  /// [field] (Optional)
-  /// [header] (Optional)
-  const DashboardChartDashboardChartVisualizationColumnDef({
-    this.field,
-    this.header,
-  });
-
+  final pulumi.Input<String?>? header,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-      'header': ?header,
-    };
+    return <String, dynamic>{'field': ?field, 'header': ?header};
   }
 
-  factory DashboardChartDashboardChartVisualizationColumnDef.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationColumnDef(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      header: (() { final guardedValue = map['header']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
+      header: pulumi.decodeOptionalInput(map['header'], pulumi.decodeString),
     );
   }
 }

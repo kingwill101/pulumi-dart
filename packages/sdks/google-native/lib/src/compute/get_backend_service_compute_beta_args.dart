@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackendService.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_backend_service_compute_beta_args_doc}
-class GetBackendServiceComputeBetaArgs {
-  final pulumi.Input<String> backendService;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBackendServiceComputeBetaArgs].
-  /// [backendService] Required.
-  /// [project] Optional.
-  const GetBackendServiceComputeBetaArgs({
-    required this.backendService,
-    this.project,
-  });
-
+class const GetBackendServiceComputeBetaArgs({
+  required final pulumi.Input<String> backendService,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendService': backendService,
@@ -25,10 +17,13 @@ class GetBackendServiceComputeBetaArgs {
     };
   }
 
-  factory GetBackendServiceComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackendServiceComputeBetaArgs(
-      backendService: pulumi.Input.fromValue(map['backendService'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendService: pulumi.decodeInput(
+        map['backendService'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

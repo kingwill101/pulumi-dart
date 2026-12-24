@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hive_database_args.dart';
 import 'hive_database_state.dart';
 
@@ -294,8 +295,10 @@ import 'hive_database_state.dart';
 class HiveDatabase extends pulumi.CustomResource {
   /// Hive catalog where the database to create is located.
   late final pulumi.Output<String> catalog;
+
   /// Output only. The creation time of the database.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -303,18 +306,24 @@ class HiveDatabase extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the database.
   late final pulumi.Output<String?> description;
+
   /// Cloud Storage location path where the database exists. If unspecified, the database will be stored in the catalog location.
   /// Format: gs://bucket/path/to/database
   late final pulumi.Output<String?> locationUri;
+
   /// Database to create.
   late final pulumi.Output<String> name;
+
   /// Additional parameters associated with the database.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The update time of the database.
   late final pulumi.Output<String> updateTime;
 
@@ -327,18 +336,24 @@ class HiveDatabase extends pulumi.CustomResource {
     HiveDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveDatabase:HiveDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/hiveDatabase:HiveDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     catalog = registerOutput<String>('catalog');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationUri = registerOutput<String?>('locationUri');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -362,18 +377,24 @@ class HiveDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveDatabase:HiveDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/hiveDatabase:HiveDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     catalog = registerOutput<String>('catalog');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationUri = registerOutput<String?>('locationUri');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -392,8 +413,14 @@ class HiveDatabase extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationUri = registerOutput<String?>('locationUri');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

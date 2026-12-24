@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Disk Type
-enum AzureDiskType implements pulumi.PulumiEnum<String> {
+enum AzureDiskType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   standard("Standard"),
   standardSSD("StandardSSD"),
@@ -10,16 +11,14 @@ enum AzureDiskType implements pulumi.PulumiEnum<String> {
   ultra("Ultra"),
   premiumV2("PremiumV2");
 
-  const AzureDiskType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureDiskType fromValue(String value) {
-    for (final item in AzureDiskType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureDiskType value: $value');
-  }
+  static AzureDiskType fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Standard" => .standard,
+    "StandardSSD" => .standardSSD,
+    "Premium" => .premium,
+    "StandardOrPremium" => .standardOrPremium,
+    "Ultra" => .ultra,
+    "PremiumV2" => .premiumV2,
+    _ => throw ArgumentError('Unknown AzureDiskType value: $value'),
+  };
 }

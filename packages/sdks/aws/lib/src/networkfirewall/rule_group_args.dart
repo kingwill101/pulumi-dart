@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_encryption_configuration.dart';
 import 'rule_group_rule_group.dart';
 
@@ -8,73 +9,80 @@ import 'rule_group_rule_group.dart';
 /// The set of arguments for RuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_networkfirewall_rule_group_rule_group_args_doc}
-class RuleGroupArgs {
+class const RuleGroupArgs({
   /// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
-  final pulumi.Input<int> capacity;
+  required final pulumi.Input<int> capacity,
+
   /// Friendly description of the rule group.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
-  final pulumi.Input<RuleGroupEncryptionConfiguration?>? encryptionConfiguration;
+  final pulumi.Input<RuleGroupEncryptionConfiguration?>?
+  encryptionConfiguration,
+
   /// Friendly name of the rule group.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
-  final pulumi.Input<RuleGroupRuleGroup?>? ruleGroup;
+  final pulumi.Input<RuleGroupRuleGroup?>? ruleGroup,
+
   /// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
-  final pulumi.Input<String?>? rules;
+  final pulumi.Input<String?>? rules,
+
   /// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [RuleGroupArgs].
-  /// [capacity] Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
-  /// [description] Friendly description of the rule group.
-  /// [encryptionConfiguration] KMS encryption configuration settings. See `encryptionConfiguration` below for details.
-  /// [name] Friendly name of the rule group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [ruleGroup] Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
-  /// [rules] Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
-  /// [tags] Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [type] Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
-  const RuleGroupArgs({
-    required this.capacity,
-    this.description,
-    this.encryptionConfiguration,
-    this.name,
-    this.region,
-    this.ruleGroup,
-    this.rules,
-    this.tags,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': capacity,
       'description': ?description,
-      'encryptionConfiguration': ?pulumi.Input.mapOptionalInputValue<RuleGroupEncryptionConfiguration, Map<String, dynamic>>(encryptionConfiguration, (value) => value.toMap()),
+      'encryptionConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupEncryptionConfiguration,
+            Map<String, dynamic>
+          >(encryptionConfiguration, (value) => value.toMap()),
       'name': ?name,
       'region': ?region,
-      'ruleGroup': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleGroup, Map<String, dynamic>>(ruleGroup, (value) => value.toMap()),
+      'ruleGroup':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleGroup,
+            Map<String, dynamic>
+          >(ruleGroup, (value) => value.toMap()),
       'rules': ?rules,
       'tags': ?tags,
       'type': type,
     };
   }
 
-  factory RuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return RuleGroupArgs(
-      capacity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacity'])),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptionConfiguration: (() { final guardedValue = map['encryptionConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleGroup: (() { final guardedValue = map['ruleGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeInput(map['capacity'], pulumi.decodeInt),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptionConfiguration: pulumi.decodeOptionalObjectInput(
+        map['encryptionConfiguration'],
+        RuleGroupEncryptionConfiguration.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      ruleGroup: pulumi.decodeOptionalObjectInput(
+        map['ruleGroup'],
+        RuleGroupRuleGroup.fromMap,
+      ),
+      rules: pulumi.decodeOptionalInput(map['rules'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

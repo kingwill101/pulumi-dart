@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linux_virtual_machine_args.dart';
 import 'linux_virtual_machine_gallery_image_reference.dart';
 import 'linux_virtual_machine_inbound_nat_rule.dart';
@@ -452,46 +453,66 @@ import 'linux_virtual_machine_state.dart';
 class LinuxVirtualMachine extends pulumi.CustomResource {
   /// Can this Virtual Machine be claimed by users? Defaults to `true`.
   late final pulumi.Output<bool?> allowClaim;
+
   /// Should the Virtual Machine be created without a Public IP Address? Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> disallowPublicIpAddress;
+
   /// The FQDN of the Virtual Machine.
   late final pulumi.Output<String> fqdn;
+
   /// A `galleryImageReference` block as defined below.
-  late final pulumi.Output<LinuxVirtualMachineGalleryImageReference> galleryImageReference;
+  late final pulumi.Output<LinuxVirtualMachineGalleryImageReference>
+  galleryImageReference;
+
   /// One or more `inboundNatRule` blocks as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If any `inboundNatRule` blocks are specified then `disallowPublicIpAddress` must be set to `true`.
-  late final pulumi.Output<List<LinuxVirtualMachineInboundNatRule>?> inboundNatRules;
+  late final pulumi.Output<List<LinuxVirtualMachineInboundNatRule>?>
+  inboundNatRules;
+
   /// Specifies the name of the Dev Test Lab in which the Virtual Machine should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> labName;
+
   /// The name of a Subnet within the Dev Test Virtual Network where this machine should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> labSubnetName;
+
   /// The ID of the Dev Test Virtual Network where this Virtual Machine should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> labVirtualNetworkId;
+
   /// Specifies the supported Azure location where the Dev Test Lab exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Dev Test Machine. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The validation requirements for the Name change based on the `osType` used in this Virtual Machine. For a Linux VM the name must be between 1-62 characters, and for a Windows VM the name must be between 1-15 characters. It must begin and end with a letter or number, and cannot be all numbers.
   late final pulumi.Output<String> name;
+
   /// Any notes about the Virtual Machine.
   late final pulumi.Output<String?> notes;
+
   /// The Password associated with the `username` used to login to this Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> password;
+
   /// The name of the resource group in which the Dev Test Lab resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Machine Size to use for this Virtual Machine, such as `Standard_D4_v5`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> size;
+
   /// The SSH Key associated with the `username` used to login to this Virtual Machine. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** One or either `password` or `sshKey` must be specified.
   late final pulumi.Output<String?> sshKey;
+
   /// The type of Storage to use on this Virtual Machine. Possible values are `Standard` and `Premium`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageType;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The unique immutable identifier of the Virtual Machine.
   late final pulumi.Output<String> uniqueIdentifier;
+
   /// The Username associated with the local administrator on this Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<String> username;
 
@@ -504,17 +525,33 @@ class LinuxVirtualMachine extends pulumi.CustomResource {
     LinuxVirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devtest/linuxVirtualMachine:LinuxVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:devtest/linuxVirtualMachine:LinuxVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     allowClaim = registerOutput<bool?>('allowClaim');
     disallowPublicIpAddress = registerOutput<bool?>('disallowPublicIpAddress');
     fqdn = registerOutput<String>('fqdn');
-    galleryImageReference = registerOutput<LinuxVirtualMachineGalleryImageReference>('galleryImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineGalleryImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineInboundNatRule>(guardedValue, (value) => LinuxVirtualMachineInboundNatRule.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryImageReference =
+        registerOutput<LinuxVirtualMachineGalleryImageReference>(
+          'galleryImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineGalleryImageReference.fromMap,
+          ),
+        );
+    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineInboundNatRule.fromMap,
+        ),
+      ),
+    );
     labName = registerOutput<String>('labName');
     labSubnetName = registerOutput<String>('labSubnetName');
     labVirtualNetworkId = registerOutput<String>('labVirtualNetworkId');
@@ -526,7 +563,13 @@ class LinuxVirtualMachine extends pulumi.CustomResource {
     size = registerOutput<String>('size');
     sshKey = registerOutput<String?>('sshKey');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
     username = registerOutput<String>('username');
   }
@@ -550,16 +593,32 @@ class LinuxVirtualMachine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devtest/linuxVirtualMachine:LinuxVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:devtest/linuxVirtualMachine:LinuxVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowClaim = registerOutput<bool?>('allowClaim');
     disallowPublicIpAddress = registerOutput<bool?>('disallowPublicIpAddress');
     fqdn = registerOutput<String>('fqdn');
-    galleryImageReference = registerOutput<LinuxVirtualMachineGalleryImageReference>('galleryImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineGalleryImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineInboundNatRule>(guardedValue, (value) => LinuxVirtualMachineInboundNatRule.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryImageReference =
+        registerOutput<LinuxVirtualMachineGalleryImageReference>(
+          'galleryImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineGalleryImageReference.fromMap,
+          ),
+        );
+    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineInboundNatRule.fromMap,
+        ),
+      ),
+    );
     labName = registerOutput<String>('labName');
     labSubnetName = registerOutput<String>('labSubnetName');
     labVirtualNetworkId = registerOutput<String>('labVirtualNetworkId');
@@ -571,7 +630,13 @@ class LinuxVirtualMachine extends pulumi.CustomResource {
     size = registerOutput<String>('size');
     sshKey = registerOutput<String?>('sshKey');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
     username = registerOutput<String>('username');
   }
@@ -583,26 +648,48 @@ class LinuxVirtualMachine extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     allowClaim = registerOutput<bool?>('allowClaim');
     disallowPublicIpAddress = registerOutput<bool?>('disallowPublicIpAddress');
     fqdn = registerOutput<String>('fqdn');
-    galleryImageReference = registerOutput<LinuxVirtualMachineGalleryImageReference>('galleryImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineGalleryImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineInboundNatRule>(guardedValue, (value) => LinuxVirtualMachineInboundNatRule.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryImageReference =
+        registerOutput<LinuxVirtualMachineGalleryImageReference>(
+          'galleryImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineGalleryImageReference.fromMap,
+          ),
+        );
+    inboundNatRules = registerOutput<List<LinuxVirtualMachineInboundNatRule>?>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineInboundNatRule.fromMap,
+        ),
+      ),
+    );
     labName = registerOutput<String>('labName');
     labSubnetName = registerOutput<String>('labSubnetName');
     labVirtualNetworkId = registerOutput<String>('labVirtualNetworkId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
     password = registerOutput<String?>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     size = registerOutput<String>('size');
     sshKey = registerOutput<String?>('sshKey');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
     username = registerOutput<String>('username');
   }

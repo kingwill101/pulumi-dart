@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'files_file_system_policy_args.dart';
 import 'files_file_system_policy_state.dart';
 
@@ -272,10 +273,12 @@ import 'files_file_system_policy_state.dart';
 class FilesFileSystemPolicy extends pulumi.CustomResource {
   /// File system ID. Changing this value forces replacement.
   late final pulumi.Output<String> fileSystemId;
+
   /// JSON policy document.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -288,11 +291,11 @@ class FilesFileSystemPolicy extends pulumi.CustomResource {
     FilesFileSystemPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesFileSystemPolicy:FilesFileSystemPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/filesFileSystemPolicy:FilesFileSystemPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     fileSystemId = registerOutput<String>('fileSystemId');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
@@ -317,11 +320,11 @@ class FilesFileSystemPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/filesFileSystemPolicy:FilesFileSystemPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/filesFileSystemPolicy:FilesFileSystemPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fileSystemId = registerOutput<String>('fileSystemId');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_action_action_threshold.dart';
 import 'budget_action_args.dart';
 import 'budget_action_definition.dart';
@@ -647,30 +648,43 @@ import 'budget_action_subscriber.dart';
 class BudgetAction extends pulumi.CustomResource {
   /// ID of the target account for the budget. Uses the current user's account ID by default if omitted.
   late final pulumi.Output<String> accountId;
+
   /// ID of the budget action.
   late final pulumi.Output<String> actionId;
+
   /// Trigger threshold of the action. See `actionThreshold` Block.
   late final pulumi.Output<BudgetActionActionThreshold> actionThreshold;
+
   /// Type of action. This defines the type of tasks that can be carried out by this action. This field also determines the format for definition. Valid values are `APPLY_IAM_POLICY`, `APPLY_SCP_POLICY`, and `RUN_SSM_DOCUMENTS`.
   late final pulumi.Output<String> actionType;
+
   /// Whether the action needs manual or automatic approval. Valid values are `AUTOMATIC` and `MANUAL`.
   late final pulumi.Output<String> approvalModel;
+
   /// ARN of the budget action.
   late final pulumi.Output<String> arn;
+
   /// Name of a budget.
   late final pulumi.Output<String> budgetName;
+
   /// Type-specific parameters. See `definition` Block.
   late final pulumi.Output<BudgetActionDefinition> definition;
+
   /// Role passed for action execution and reversion. Roles and actions must be in the same account.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Type of a notification. Valid values are `ACTUAL` or `FORECASTED`.
   late final pulumi.Output<String> notificationType;
+
   /// Status of the budget action.
   late final pulumi.Output<String> status;
+
   /// Set of subscribers. See `subscriber` Block.
   late final pulumi.Output<List<BudgetActionSubscriber>> subscribers;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -683,25 +697,52 @@ class BudgetAction extends pulumi.CustomResource {
     BudgetActionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:budgets/budgetAction:BudgetAction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:budgets/budgetAction:BudgetAction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     actionId = registerOutput<String>('actionId');
-    actionThreshold = registerOutput<BudgetActionActionThreshold>('actionThreshold', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionActionThreshold.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actionThreshold = registerOutput<BudgetActionActionThreshold>(
+      'actionThreshold',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionActionThreshold.fromMap),
+    );
     actionType = registerOutput<String>('actionType');
     approvalModel = registerOutput<String>('approvalModel');
     arn = registerOutput<String>('arn');
     budgetName = registerOutput<String>('budgetName');
-    definition = registerOutput<BudgetActionDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<BudgetActionDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionDefinition.fromMap),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     notificationType = registerOutput<String>('notificationType');
     status = registerOutput<String>('status');
-    subscribers = registerOutput<List<BudgetActionSubscriber>>('subscribers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetActionSubscriber>(guardedValue, (value) => BudgetActionSubscriber.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribers = registerOutput<List<BudgetActionSubscriber>>(
+      'subscribers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BudgetActionSubscriber.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [BudgetAction] resource's state with the given [name] and [id].
@@ -723,25 +764,52 @@ class BudgetAction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:budgets/budgetAction:BudgetAction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:budgets/budgetAction:BudgetAction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     actionId = registerOutput<String>('actionId');
-    actionThreshold = registerOutput<BudgetActionActionThreshold>('actionThreshold', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionActionThreshold.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actionThreshold = registerOutput<BudgetActionActionThreshold>(
+      'actionThreshold',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionActionThreshold.fromMap),
+    );
     actionType = registerOutput<String>('actionType');
     approvalModel = registerOutput<String>('approvalModel');
     arn = registerOutput<String>('arn');
     budgetName = registerOutput<String>('budgetName');
-    definition = registerOutput<BudgetActionDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<BudgetActionDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionDefinition.fromMap),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     notificationType = registerOutput<String>('notificationType');
     status = registerOutput<String>('status');
-    subscribers = registerOutput<List<BudgetActionSubscriber>>('subscribers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetActionSubscriber>(guardedValue, (value) => BudgetActionSubscriber.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribers = registerOutput<List<BudgetActionSubscriber>>(
+      'subscribers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BudgetActionSubscriber.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BudgetAction] resource.
@@ -755,17 +823,44 @@ class BudgetAction extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     actionId = registerOutput<String>('actionId');
-    actionThreshold = registerOutput<BudgetActionActionThreshold>('actionThreshold', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionActionThreshold.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actionThreshold = registerOutput<BudgetActionActionThreshold>(
+      'actionThreshold',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionActionThreshold.fromMap),
+    );
     actionType = registerOutput<String>('actionType');
     approvalModel = registerOutput<String>('approvalModel');
     arn = registerOutput<String>('arn');
     budgetName = registerOutput<String>('budgetName');
-    definition = registerOutput<BudgetActionDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetActionDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<BudgetActionDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetActionDefinition.fromMap),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     notificationType = registerOutput<String>('notificationType');
     status = registerOutput<String>('status');
-    subscribers = registerOutput<List<BudgetActionSubscriber>>('subscribers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetActionSubscriber>(guardedValue, (value) => BudgetActionSubscriber.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribers = registerOutput<List<BudgetActionSubscriber>>(
+      'subscribers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BudgetActionSubscriber.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

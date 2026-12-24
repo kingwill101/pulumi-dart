@@ -1,41 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_devices_audio_pipe_wire_output_settings.dart';
 
-class DomainDevicesAudioPipeWireOutput {
-  final pulumi.Input<double?>? bufferLength;
-  final pulumi.Input<String?>? fixedSettings;
+class const DomainDevicesAudioPipeWireOutput({
+  final pulumi.Input<double?>? bufferLength,
+  final pulumi.Input<String?>? fixedSettings,
+
   /// Sets the output latency for the PipeWire audio device.
-  final pulumi.Input<double?>? latency;
-  final pulumi.Input<String?>? mixingEngine;
+  final pulumi.Input<double?>? latency,
+  final pulumi.Input<String?>? mixingEngine,
+
   /// Sets the name for the PipeWire audio output.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<DomainDevicesAudioPipeWireOutputSettings?>? settings;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<DomainDevicesAudioPipeWireOutputSettings?>? settings,
+
   /// Sets the stream name for the PipeWire audio output.
-  final pulumi.Input<String?>? streamName;
-  final pulumi.Input<double?>? voices;
-
-  /// Creates a new [DomainDevicesAudioPipeWireOutput].
-  /// [bufferLength] Optional.
-  /// [fixedSettings] Optional.
-  /// [latency] Sets the output latency for the PipeWire audio device.
-  /// [mixingEngine] Optional.
-  /// [name] Sets the name for the PipeWire audio output.
-  /// [settings] Optional.
-  /// [streamName] Sets the stream name for the PipeWire audio output.
-  /// [voices] Optional.
-  const DomainDevicesAudioPipeWireOutput({
-    this.bufferLength,
-    this.fixedSettings,
-    this.latency,
-    this.mixingEngine,
-    this.name,
-    this.settings,
-    this.streamName,
-    this.voices,
-  });
-
+  final pulumi.Input<String?>? streamName,
+  final pulumi.Input<double?>? voices,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bufferLength': ?bufferLength,
@@ -43,22 +27,41 @@ class DomainDevicesAudioPipeWireOutput {
       'latency': ?latency,
       'mixingEngine': ?mixingEngine,
       'name': ?name,
-      'settings': ?pulumi.Input.mapOptionalInputValue<DomainDevicesAudioPipeWireOutputSettings, Map<String, dynamic>>(settings, (value) => value.toMap()),
+      'settings':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainDevicesAudioPipeWireOutputSettings,
+            Map<String, dynamic>
+          >(settings, (value) => value.toMap()),
       'streamName': ?streamName,
       'voices': ?voices,
     };
   }
 
-  factory DomainDevicesAudioPipeWireOutput.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesAudioPipeWireOutput(
-      bufferLength: (() { final guardedValue = map['bufferLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      fixedSettings: (() { final guardedValue = map['fixedSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      latency: (() { final guardedValue = map['latency']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      mixingEngine: (() { final guardedValue = map['mixingEngine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainDevicesAudioPipeWireOutputSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      streamName: (() { final guardedValue = map['streamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      voices: (() { final guardedValue = map['voices']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bufferLength: pulumi.decodeOptionalInput(
+        map['bufferLength'],
+        pulumi.decodeNumber,
+      ),
+      fixedSettings: pulumi.decodeOptionalInput(
+        map['fixedSettings'],
+        pulumi.decodeString,
+      ),
+      latency: pulumi.decodeOptionalInput(map['latency'], pulumi.decodeNumber),
+      mixingEngine: pulumi.decodeOptionalInput(
+        map['mixingEngine'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      settings: pulumi.decodeOptionalObjectInput(
+        map['settings'],
+        DomainDevicesAudioPipeWireOutputSettings.fromMap,
+      ),
+      streamName: pulumi.decodeOptionalInput(
+        map['streamName'],
+        pulumi.decodeString,
+      ),
+      voices: pulumi.decodeOptionalInput(map['voices'], pulumi.decodeNumber),
     );
   }
 }

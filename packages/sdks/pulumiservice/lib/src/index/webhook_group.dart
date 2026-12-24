@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WebhookGroup implements pulumi.PulumiEnum<String> {
+enum WebhookGroup(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stacks("stacks"),
   deployments("deployments"),
   environments("environments");
 
-  const WebhookGroup(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebhookGroup fromValue(String value) {
-    for (final item in WebhookGroup.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebhookGroup value: $value');
-  }
+  static WebhookGroup fromValue(String value) => switch (value) {
+    "stacks" => .stacks,
+    "deployments" => .deployments,
+    "environments" => .environments,
+    _ => throw ArgumentError('Unknown WebhookGroup value: $value'),
+  };
 }

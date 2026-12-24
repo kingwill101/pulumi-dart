@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_identity.dart';
 import 'service_query_key.dart';
@@ -554,50 +555,69 @@ class Service extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** The `allowedIps` are only applied if the `publicNetworkAccessEnabled` field has been set to `true`, else all traffic over the public interface will be rejected, even if the `allowedIps` field has been defined. When the `publicNetworkAccessEnabled` field has been set to `false` the private endpoint connections are the only allowed access point to the Search Service.
   late final pulumi.Output<List<String>?> allowedIps;
+
   /// Specifies the response that the Search Service should return for requests that fail authentication. Possible values include `http401WithBearerChallenge` or `http403`.
   ///
   /// &gt; **Note:** `authenticationFailureMode` can only be configured when using `localAuthenticationEnabled` is set to `true` - which when set together specifies that both API Keys and AzureAD Authentication should be supported.
   late final pulumi.Output<String?> authenticationFailureMode;
+
   /// Describes whether the search service is compliant or not with respect to having non-customer encrypted resources. If a service has more than one non-customer encrypted resource and `Enforcement` is `enabled` then the service will be marked as `NonCompliant`. If all the resources are customer encrypted, then the service will be marked as `Compliant`.
   late final pulumi.Output<String> customerManagedKeyEncryptionComplianceStatus;
+
   /// Specifies whether the Search Service should enforce that non-customer resources are encrypted. Defaults to `false`.
   late final pulumi.Output<bool?> customerManagedKeyEnforcementEnabled;
+
   /// The endpoint used to connect to this Search Service.
   late final pulumi.Output<String> endpoint;
+
   /// Specifies the Hosting Mode, which allows for High Density partitions (that allow for up to 1000 indexes) should be supported. Possible values are `HighDensity` or `Default`. Defaults to `Default`. Changing this forces a new Search Service to be created.
   ///
   /// &gt; **Note:** `hostingMode` can only be configured when `sku` is set to `standard3`.
   late final pulumi.Output<String?> hostingMode;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ServiceIdentity?> identity;
+
   /// Specifies whether the Search Service allows authenticating using API Keys? Defaults to `true`.
   late final pulumi.Output<bool?> localAuthenticationEnabled;
+
   /// The Azure Region where the Search Service should exist. Changing this forces a new Search Service to be created.
   late final pulumi.Output<String> location;
+
   /// The Name which should be used for this Search Service. Changing this forces a new Search Service to be created.
   late final pulumi.Output<String> name;
+
   /// Whether to allow trusted Azure services to access a network restricted Search Service? Possible values are `None` and `AzureServices`. Defaults to `None`.
   late final pulumi.Output<String?> networkRuleBypassOption;
+
   /// Specifies the number of partitions which should be created. This field cannot be set when using a `free` sku ([see the Microsoft documentation](https://learn.microsoft.com/azure/search/search-sku-tier)). Possible values include `1`, `2`, `3`, `4`, `6`, or `12`. Defaults to `1`.
   ///
   /// &gt; **Note:** when `hostingMode` is set to `highDensity` the maximum number of partitions allowed is `3`.
   late final pulumi.Output<int?> partitionCount;
+
   /// The Primary Key used for Search Service Administration.
   late final pulumi.Output<String> primaryKey;
+
   /// Specifies whether Public Network Access is allowed for this resource. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// A `queryKeys` block as defined below.
   late final pulumi.Output<List<ServiceQueryKey>> queryKeys;
+
   /// Specifies the number of Replica's which should be created for this Search Service. This field cannot be set when using a `free` sku ([see the Microsoft documentation](https://learn.microsoft.com/azure/search/search-sku-tier)).
   late final pulumi.Output<int?> replicaCount;
+
   /// The name of the Resource Group where the Search Service should exist. Changing this forces a new Search Service to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Secondary Key used for Search Service Administration.
   late final pulumi.Output<String> secondaryKey;
+
   /// Specifies the Semantic Search SKU which should be used for this Search Service. Possible values include `free` and `standard`.
   ///
   /// &gt; **Note:** The `semanticSearchSku` cannot be defined if your Search Services `sku` is set to `free`. The Semantic Search feature is only available in certain regions, please see the [product documentation](https://learn.microsoft.com/azure/search/semantic-search-overview#availability-and-pricing) for more information.
   late final pulumi.Output<String?> semanticSearchSku;
+
   /// The SKU which should be used for this Search Service. Possible values include `basic`, `free`, `standard`, `standard2`, `standard3`, `storageOptimizedL1` and `storageOptimizedL2`.
   ///
   /// &gt; **Note:** The `basic` and `free` SKUs provision the Search Service in a Shared Cluster - the `standard` SKUs use a Dedicated Cluster.
@@ -606,6 +626,7 @@ class Service extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** SKU upgrades between Basic and Standard (S1, S2, S3) tiers from a lower tier to a higher tier (e.g., Basic → S1, S1 → S2, S2 → S3) are supported without recreating the resource. And your region must support the higher tier. All other SKU changes (downgrades, changes from/to Free tier, or changes to/from Storage Optimized tiers) will force creation of a new Search Service.
   late final pulumi.Output<String> sku;
+
   /// Specifies a mapping of tags which should be assigned to this Search Service.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -618,33 +639,67 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:search/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
-        ) {
-    allowedIps = registerOutput<List<String>?>('allowedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationFailureMode = registerOutput<String?>('authenticationFailureMode');
-    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>('customerManagedKeyEncryptionComplianceStatus');
-    customerManagedKeyEnforcementEnabled = registerOutput<bool?>('customerManagedKeyEnforcementEnabled');
+         'azure:search/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
+       ) {
+    allowedIps = registerOutput<List<String>?>(
+      'allowedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationFailureMode = registerOutput<String?>(
+      'authenticationFailureMode',
+    );
+    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>(
+      'customerManagedKeyEncryptionComplianceStatus',
+    );
+    customerManagedKeyEnforcementEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnforcementEnabled',
+    );
     endpoint = registerOutput<String>('endpoint');
     hostingMode = registerOutput<String?>('hostingMode');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkRuleBypassOption = registerOutput<String?>('networkRuleBypassOption');
+    networkRuleBypassOption = registerOutput<String?>(
+      'networkRuleBypassOption',
+    );
     partitionCount = registerOutput<int?>('partitionCount');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    queryKeys = registerOutput<List<ServiceQueryKey>>('queryKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQueryKey>(guardedValue, (value) => ServiceQueryKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    queryKeys = registerOutput<List<ServiceQueryKey>>(
+      'queryKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceQueryKey.fromMap),
+      ),
+    );
     replicaCount = registerOutput<int?>('replicaCount');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     semanticSearchSku = registerOutput<String?>('semanticSearchSku');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -666,32 +721,66 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:search/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedIps = registerOutput<List<String>?>('allowedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationFailureMode = registerOutput<String?>('authenticationFailureMode');
-    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>('customerManagedKeyEncryptionComplianceStatus');
-    customerManagedKeyEnforcementEnabled = registerOutput<bool?>('customerManagedKeyEnforcementEnabled');
+         'azure:search/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedIps = registerOutput<List<String>?>(
+      'allowedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationFailureMode = registerOutput<String?>(
+      'authenticationFailureMode',
+    );
+    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>(
+      'customerManagedKeyEncryptionComplianceStatus',
+    );
+    customerManagedKeyEnforcementEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnforcementEnabled',
+    );
     endpoint = registerOutput<String>('endpoint');
     hostingMode = registerOutput<String?>('hostingMode');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkRuleBypassOption = registerOutput<String?>('networkRuleBypassOption');
+    networkRuleBypassOption = registerOutput<String?>(
+      'networkRuleBypassOption',
+    );
     partitionCount = registerOutput<int?>('partitionCount');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    queryKeys = registerOutput<List<ServiceQueryKey>>('queryKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQueryKey>(guardedValue, (value) => ServiceQueryKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    queryKeys = registerOutput<List<ServiceQueryKey>>(
+      'queryKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceQueryKey.fromMap),
+      ),
+    );
     replicaCount = registerOutput<int?>('replicaCount');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     semanticSearchSku = registerOutput<String?>('semanticSearchSku');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -701,29 +790,63 @@ class Service extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
+        additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
         isResourceReference: true,
       ) {
-    allowedIps = registerOutput<List<String>?>('allowedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationFailureMode = registerOutput<String?>('authenticationFailureMode');
-    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>('customerManagedKeyEncryptionComplianceStatus');
-    customerManagedKeyEnforcementEnabled = registerOutput<bool?>('customerManagedKeyEnforcementEnabled');
+    allowedIps = registerOutput<List<String>?>(
+      'allowedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationFailureMode = registerOutput<String?>(
+      'authenticationFailureMode',
+    );
+    customerManagedKeyEncryptionComplianceStatus = registerOutput<String>(
+      'customerManagedKeyEncryptionComplianceStatus',
+    );
+    customerManagedKeyEnforcementEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnforcementEnabled',
+    );
     endpoint = registerOutput<String>('endpoint');
     hostingMode = registerOutput<String?>('hostingMode');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkRuleBypassOption = registerOutput<String?>('networkRuleBypassOption');
+    name = registerOutput<String>('name');
+    networkRuleBypassOption = registerOutput<String?>(
+      'networkRuleBypassOption',
+    );
     partitionCount = registerOutput<int?>('partitionCount');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    queryKeys = registerOutput<List<ServiceQueryKey>>('queryKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceQueryKey>(guardedValue, (value) => ServiceQueryKey.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    queryKeys = registerOutput<List<ServiceQueryKey>>(
+      'queryKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceQueryKey.fromMap),
+      ),
+    );
     replicaCount = registerOutput<int?>('replicaCount');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     semanticSearchSku = registerOutput<String?>('semanticSearchSku');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

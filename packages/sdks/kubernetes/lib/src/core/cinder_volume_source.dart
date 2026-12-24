@@ -1,46 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_object_reference.dart';
 
 /// Represents a cinder volume resource in Openstack. A Cinder volume must exist before mounting to a container. The volume must also be in the same region as the kubelet. Cinder volumes support ownership management and SELinux relabeling.
-class CinderVolumeSource {
+class const CinderVolumeSource({
   /// fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  final pulumi.Input<String?>? fsType;
+  final pulumi.Input<String?>? fsType,
+
   /// readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  final pulumi.Input<bool?>? readOnly;
+  final pulumi.Input<bool?>? readOnly,
+
   /// secretRef is optional: points to a secret object containing parameters used to connect to OpenStack.
-  final pulumi.Input<LocalObjectReference?>? secretRef;
+  final pulumi.Input<LocalObjectReference?>? secretRef,
+
   /// volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  final pulumi.Input<String> volumeID;
-
-  /// Creates a new [CinderVolumeSource].
-  /// [fsType] fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  /// [readOnly] readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  /// [secretRef] secretRef is optional: points to a secret object containing parameters used to connect to OpenStack.
-  /// [volumeID] volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
-  const CinderVolumeSource({
-    this.fsType,
-    this.readOnly,
-    this.secretRef,
-    required this.volumeID,
-  });
-
+  required final pulumi.Input<String> volumeID,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fsType': ?fsType,
       'readOnly': ?readOnly,
-      'secretRef': ?pulumi.Input.mapOptionalInputValue<LocalObjectReference, Map<String, dynamic>>(secretRef, (value) => value.toMap()),
+      'secretRef':
+          ?pulumi.Input.mapOptionalInputValue<
+            LocalObjectReference,
+            Map<String, dynamic>
+          >(secretRef, (value) => value.toMap()),
       'volumeID': volumeID,
     };
   }
 
-  factory CinderVolumeSource.fromMap(Map<String, dynamic> map) {
-    return CinderVolumeSource(
-      fsType: (() { final guardedValue = map['fsType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readOnly: (() { final guardedValue = map['readOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secretRef: (() { final guardedValue = map['secretRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LocalObjectReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      volumeID: pulumi.Input.fromValue(map['volumeID'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fsType: pulumi.decodeOptionalInput(map['fsType'], pulumi.decodeString),
+      readOnly: pulumi.decodeOptionalInput(map['readOnly'], pulumi.decodeBool),
+      secretRef: pulumi.decodeOptionalObjectInput(
+        map['secretRef'],
+        LocalObjectReference.fromMap,
+      ),
+      volumeID: pulumi.decodeInput(map['volumeID'], pulumi.decodeString),
     );
   }
 }

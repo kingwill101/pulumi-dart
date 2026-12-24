@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_capability_args.dart';
 import 'get_capability_result.dart';
 import 'get_experiment_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetCapabilityResult> getCapabilityOutput(
   GetCapabilityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:chaos:getCapability',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapabilityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:chaos:getCapability',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapabilityResult.fromMap);
 }
 
 /// Get a Experiment resource.
@@ -65,11 +68,13 @@ pulumi.Output<GetExperimentResult> getExperimentOutput(
   GetExperimentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:chaos:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:chaos:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentResult.fromMap);
 }
 
 /// Execution details of an experiment resource.
@@ -92,15 +97,18 @@ Future<GetExperimentExecutionDetailsResult> getExperimentExecutionDetails(
   return GetExperimentExecutionDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetExperimentExecutionDetailsResult> getExperimentExecutionDetailsOutput(
+pulumi.Output<GetExperimentExecutionDetailsResult>
+getExperimentExecutionDetailsOutput(
   GetExperimentExecutionDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:chaos:getExperimentExecutionDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentExecutionDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:chaos:getExperimentExecutionDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentExecutionDetailsResult.fromMap);
 }
 
 /// Get a private access resource
@@ -127,11 +135,13 @@ pulumi.Output<GetPrivateAccessResult> getPrivateAccessOutput(
   GetPrivateAccessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:chaos:getPrivateAccess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateAccessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:chaos:getPrivateAccess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateAccessResult.fromMap);
 }
 
 /// Get a Target resource that extends a tracked regional resource.
@@ -158,9 +168,11 @@ pulumi.Output<GetTargetResult> getTargetOutput(
   GetTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:chaos:getTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:chaos:getTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetResult.fromMap);
 }

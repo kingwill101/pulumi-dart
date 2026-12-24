@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FlexibleServerActiveDirectoryAdministratory.
 /// {@endtemplate}
 /// {@macro pulumi_mysql_flexible_server_active_directory_administratory_flexible_server_active_directory_administratory_args_doc}
-class FlexibleServerActiveDirectoryAdministratoryArgs {
+class const FlexibleServerActiveDirectoryAdministratoryArgs({
   /// The resource ID of the identity used for AAD Authentication.
-  final pulumi.Input<String> identityId;
+  required final pulumi.Input<String> identityId,
+
   /// The login name of the principal to set as the server administrator
-  final pulumi.Input<String> login;
+  required final pulumi.Input<String> login,
+
   /// The ID of the principal to set as the server administrator. For a managed identity this should be the Client ID of the identity.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The resource ID of the MySQL Flexible Server. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverId;
+  required final pulumi.Input<String> serverId,
+
   /// The Azure Tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [FlexibleServerActiveDirectoryAdministratoryArgs].
-  /// [identityId] The resource ID of the identity used for AAD Authentication.
-  /// [login] The login name of the principal to set as the server administrator
-  /// [objectId] The ID of the principal to set as the server administrator. For a managed identity this should be the Client ID of the identity.
-  /// [serverId] The resource ID of the MySQL Flexible Server. Changing this forces a new resource to be created.
-  /// [tenantId] The Azure Tenant ID.
-  const FlexibleServerActiveDirectoryAdministratoryArgs({
-    required this.identityId,
-    required this.login,
-    required this.objectId,
-    required this.serverId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityId': identityId,
@@ -42,13 +32,13 @@ class FlexibleServerActiveDirectoryAdministratoryArgs {
     };
   }
 
-  factory FlexibleServerActiveDirectoryAdministratoryArgs.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerActiveDirectoryAdministratoryArgs(
-      identityId: pulumi.Input.fromValue(map['identityId'] as String),
-      login: pulumi.Input.fromValue(map['login'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityId: pulumi.decodeInput(map['identityId'], pulumi.decodeString),
+      login: pulumi.decodeInput(map['login'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

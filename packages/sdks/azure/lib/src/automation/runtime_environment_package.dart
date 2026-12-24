@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'runtime_environment_package_args.dart';
 import 'runtime_environment_package_state.dart';
 
@@ -297,26 +298,34 @@ import 'runtime_environment_package_state.dart';
 class RuntimeEnvironmentPackage extends pulumi.CustomResource {
   /// The ID of the Automation Runtime Environment in which to create this package. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationRuntimeEnvironmentId;
+
   /// The HTTPS URI of the package content. Changing this forces a new resource to be created.
   late final pulumi.Output<String> contentUri;
+
   /// The version of the package content. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `contentVersion` must be a version string with 2 to 4 segments (e.g. `1.0`, `1.0.0`, or `1.0.0.0`).
   late final pulumi.Output<String?> contentVersion;
+
   /// Whether this is a default package.
   late final pulumi.Output<bool> default_;
+
   /// The hash algorithm used to hash the content. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The argument `hashAlgorithm` is required when `hashValue` is specified.
   late final pulumi.Output<String?> hashAlgorithm;
+
   /// The hash value of the content. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The argument `hashValue` is required when `hashAlgorithm` is specified.
   late final pulumi.Output<String?> hashValue;
+
   /// The name of the package. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The size of the package in bytes.
   late final pulumi.Output<int> sizeInBytes;
+
   /// The version of the package as reported by the platform.
   late final pulumi.Output<String> version;
 
@@ -329,12 +338,14 @@ class RuntimeEnvironmentPackage extends pulumi.CustomResource {
     RuntimeEnvironmentPackageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runtimeEnvironmentPackage:RuntimeEnvironmentPackage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    automationRuntimeEnvironmentId = registerOutput<String>('automationRuntimeEnvironmentId');
+         'azure:automation/runtimeEnvironmentPackage:RuntimeEnvironmentPackage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    automationRuntimeEnvironmentId = registerOutput<String>(
+      'automationRuntimeEnvironmentId',
+    );
     contentUri = registerOutput<String>('contentUri');
     contentVersion = registerOutput<String?>('contentVersion');
     default_ = registerOutput<bool>('default');
@@ -364,12 +375,14 @@ class RuntimeEnvironmentPackage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runtimeEnvironmentPackage:RuntimeEnvironmentPackage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    automationRuntimeEnvironmentId = registerOutput<String>('automationRuntimeEnvironmentId');
+         'azure:automation/runtimeEnvironmentPackage:RuntimeEnvironmentPackage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    automationRuntimeEnvironmentId = registerOutput<String>(
+      'automationRuntimeEnvironmentId',
+    );
     contentUri = registerOutput<String>('contentUri');
     contentVersion = registerOutput<String?>('contentVersion');
     default_ = registerOutput<bool>('default');
@@ -389,13 +402,15 @@ class RuntimeEnvironmentPackage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    automationRuntimeEnvironmentId = registerOutput<String>('automationRuntimeEnvironmentId');
+    automationRuntimeEnvironmentId = registerOutput<String>(
+      'automationRuntimeEnvironmentId',
+    );
     contentUri = registerOutput<String>('contentUri');
     contentVersion = registerOutput<String?>('contentVersion');
     default_ = registerOutput<bool>('default');
     hashAlgorithm = registerOutput<String?>('hashAlgorithm');
     hashValue = registerOutput<String?>('hashValue');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sizeInBytes = registerOutput<int>('sizeInBytes');
     version = registerOutput<String>('version');
   }

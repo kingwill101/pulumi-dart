@@ -1,47 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_outbound_rule_destination_response.dart';
 
 /// Private Endpoint outbound rule for the managed network of a cognitive services account.
-class PrivateEndpointOutboundRuleResponse {
+class const PrivateEndpointOutboundRuleResponse({
   /// Category of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<String?>? category;
+  final pulumi.Input<String?>? category,
+
   /// Private Endpoint destination.
-  final pulumi.Input<PrivateEndpointOutboundRuleDestinationResponse?>? destination;
+  final pulumi.Input<PrivateEndpointOutboundRuleDestinationResponse?>?
+  destination,
+
   /// Error information about an outbound rule of a cognitive services account if RuleStatus is failed.
-  final pulumi.Input<String> errorInformation;
+  required final pulumi.Input<String> errorInformation,
+
   /// List of FQDNs associated with the private endpoint outbound rule.
-  final pulumi.Input<List<String>?>? fqdns;
-  final pulumi.Input<List<String>> parentRuleNames;
+  final pulumi.Input<List<String>?>? fqdns,
+  required final pulumi.Input<List<String>> parentRuleNames,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Type of a managed network Outbound Rule of a cognitive services account.
   /// Expected value is 'PrivateEndpoint'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PrivateEndpointOutboundRuleResponse].
-  /// [category] Category of a managed network Outbound Rule of a cognitive services account.
-  /// [destination] Private Endpoint destination.
-  /// [errorInformation] Error information about an outbound rule of a cognitive services account if RuleStatus is failed.
-  /// [fqdns] List of FQDNs associated with the private endpoint outbound rule.
-  /// [parentRuleNames] Required.
-  /// [status] Type of a managed network Outbound Rule of a cognitive services account.
-  /// [type] Type of a managed network Outbound Rule of a cognitive services account.
-  const PrivateEndpointOutboundRuleResponse({
-    this.category,
-    this.destination,
-    required this.errorInformation,
-    this.fqdns,
-    required this.parentRuleNames,
-    this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': ?category,
-      'destination': ?pulumi.Input.mapOptionalInputValue<PrivateEndpointOutboundRuleDestinationResponse, Map<String, dynamic>>(destination, (value) => value.toMap()),
+      'destination':
+          ?pulumi.Input.mapOptionalInputValue<
+            PrivateEndpointOutboundRuleDestinationResponse,
+            Map<String, dynamic>
+          >(destination, (value) => value.toMap()),
       'errorInformation': errorInformation,
       'fqdns': ?fqdns,
       'parentRuleNames': parentRuleNames,
@@ -50,15 +43,30 @@ class PrivateEndpointOutboundRuleResponse {
     };
   }
 
-  factory PrivateEndpointOutboundRuleResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointOutboundRuleResponse(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PrivateEndpointOutboundRuleDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      errorInformation: pulumi.Input.fromValue(map['errorInformation'] as String),
-      fqdns: (() { final guardedValue = map['fqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      parentRuleNames: pulumi.Input.fromValue((map['parentRuleNames'] as List).cast<String>()),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      destination: pulumi.decodeOptionalObjectInput(
+        map['destination'],
+        PrivateEndpointOutboundRuleDestinationResponse.fromMap,
+      ),
+      errorInformation: pulumi.decodeInput(
+        map['errorInformation'],
+        pulumi.decodeString,
+      ),
+      fqdns: pulumi.decodeOptionalInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      parentRuleNames: pulumi.decodeInput(
+        map['parentRuleNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

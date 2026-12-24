@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listTopLevelDomainAgreements.
 /// {@endtemplate}
 /// {@macro pulumi_domainregistration_list_top_level_domain_agreements_args_doc}
-class ListTopLevelDomainAgreementsArgs {
+class const ListTopLevelDomainAgreementsArgs({
   /// If &lt;code&gt;true&lt;/code&gt;, then the list of agreements will include agreements for domain transfer as well; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool?>? forTransfer;
+  final pulumi.Input<bool?>? forTransfer,
+
   /// If &lt;code&gt;true&lt;/code&gt;, then the list of agreements will include agreements for domain privacy as well; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool?>? includePrivacy;
+  final pulumi.Input<bool?>? includePrivacy,
+
   /// Name of the top-level domain.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ListTopLevelDomainAgreementsArgs].
-  /// [forTransfer] If &lt;code&gt;true&lt;/code&gt;, then the list of agreements will include agreements for domain transfer as well; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [includePrivacy] If &lt;code&gt;true&lt;/code&gt;, then the list of agreements will include agreements for domain privacy as well; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [name] Name of the top-level domain.
-  const ListTopLevelDomainAgreementsArgs({
-    this.forTransfer,
-    this.includePrivacy,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forTransfer': ?forTransfer,
@@ -32,11 +24,17 @@ class ListTopLevelDomainAgreementsArgs {
     };
   }
 
-  factory ListTopLevelDomainAgreementsArgs.fromMap(Map<String, dynamic> map) {
-    return ListTopLevelDomainAgreementsArgs(
-      forTransfer: (() { final guardedValue = map['forTransfer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      includePrivacy: (() { final guardedValue = map['includePrivacy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forTransfer: pulumi.decodeOptionalInput(
+        map['forTransfer'],
+        pulumi.decodeBool,
+      ),
+      includePrivacy: pulumi.decodeOptionalInput(
+        map['includePrivacy'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

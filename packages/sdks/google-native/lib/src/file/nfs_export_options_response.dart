@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NFS export options specifications.
-class NfsExportOptionsResponse {
+class const NfsExportOptionsResponse({
   /// Either READ_ONLY, for allowing only read requests on the exported directory, or READ_WRITE, for allowing both read and write requests. The default is READ_WRITE.
-  final pulumi.Input<String> accessMode;
+  required final pulumi.Input<String> accessMode,
+
   /// An integer representing the anonymous group id with a default value of 65534. Anon_gid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings.
-  final pulumi.Input<String> anonGid;
+  required final pulumi.Input<String> anonGid,
+
   /// An integer representing the anonymous user id with a default value of 65534. Anon_uid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings.
-  final pulumi.Input<String> anonUid;
+  required final pulumi.Input<String> anonUid,
+
   /// List of either an IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or CIDR ranges in the format `{octet1}.{octet2}.{octet3}.{octet4}/{mask size}` which may mount the file share. Overlapping IP ranges are not allowed, both within and across NfsExportOptions. An error will be returned. The limit is 64 IP ranges/addresses for each FileShareConfig among all NfsExportOptions.
-  final pulumi.Input<List<String>> ipRanges;
+  required final pulumi.Input<List<String>> ipRanges,
+
   /// Either NO_ROOT_SQUASH, for allowing root access on the exported directory, or ROOT_SQUASH, for not allowing root access. The default is NO_ROOT_SQUASH.
-  final pulumi.Input<String> squashMode;
-
-  /// Creates a new [NfsExportOptionsResponse].
-  /// [accessMode] Either READ_ONLY, for allowing only read requests on the exported directory, or READ_WRITE, for allowing both read and write requests. The default is READ_WRITE.
-  /// [anonGid] An integer representing the anonymous group id with a default value of 65534. Anon_gid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings.
-  /// [anonUid] An integer representing the anonymous user id with a default value of 65534. Anon_uid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings.
-  /// [ipRanges] List of either an IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or CIDR ranges in the format `{octet1}.{octet2}.{octet3}.{octet4}/{mask size}` which may mount the file share. Overlapping IP ranges are not allowed, both within and across NfsExportOptions. An error will be returned. The limit is 64 IP ranges/addresses for each FileShareConfig among all NfsExportOptions.
-  /// [squashMode] Either NO_ROOT_SQUASH, for allowing root access on the exported directory, or ROOT_SQUASH, for not allowing root access. The default is NO_ROOT_SQUASH.
-  const NfsExportOptionsResponse({
-    required this.accessMode,
-    required this.anonGid,
-    required this.anonUid,
-    required this.ipRanges,
-    required this.squashMode,
-  });
-
+  required final pulumi.Input<String> squashMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessMode': accessMode,
@@ -39,13 +29,16 @@ class NfsExportOptionsResponse {
     };
   }
 
-  factory NfsExportOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return NfsExportOptionsResponse(
-      accessMode: pulumi.Input.fromValue(map['accessMode'] as String),
-      anonGid: pulumi.Input.fromValue(map['anonGid'] as String),
-      anonUid: pulumi.Input.fromValue(map['anonUid'] as String),
-      ipRanges: pulumi.Input.fromValue((map['ipRanges'] as List).cast<String>()),
-      squashMode: pulumi.Input.fromValue(map['squashMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessMode: pulumi.decodeInput(map['accessMode'], pulumi.decodeString),
+      anonGid: pulumi.decodeInput(map['anonGid'], pulumi.decodeString),
+      anonUid: pulumi.decodeInput(map['anonUid'], pulumi.decodeString),
+      ipRanges: pulumi.decodeInput(
+        map['ipRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      squashMode: pulumi.decodeInput(map['squashMode'], pulumi.decodeString),
     );
   }
 }

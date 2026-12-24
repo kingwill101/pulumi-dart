@@ -9,19 +9,16 @@ class AkriConnectorsDiagnosticsLogsResponse {
 
   /// Creates a new [AkriConnectorsDiagnosticsLogsResponse].
   /// [level] The log level. Examples - 'debug', 'info', 'warn', 'error', 'trace'.
-  AkriConnectorsDiagnosticsLogsResponse({
-    pulumi.Input<String?>? level,
-  }) : level = level ?? pulumi.Input.fromValue('info');
+  new({pulumi.Input<String?>? level})
+    : level = level ?? pulumi.Input.fromValue('info');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'level': ?level,
-    };
+    return <String, dynamic>{'level': ?level};
   }
 
-  factory AkriConnectorsDiagnosticsLogsResponse.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorsDiagnosticsLogsResponse(
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
     );
   }
 }

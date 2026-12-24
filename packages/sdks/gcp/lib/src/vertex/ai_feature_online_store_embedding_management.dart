@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiFeatureOnlineStoreEmbeddingManagement {
+class const AiFeatureOnlineStoreEmbeddingManagement({
   /// Enable embedding management.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [AiFeatureOnlineStoreEmbeddingManagement].
-  /// [enabled] Enable embedding management.
-  const AiFeatureOnlineStoreEmbeddingManagement({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory AiFeatureOnlineStoreEmbeddingManagement.fromMap(Map<String, dynamic> map) {
-    return AiFeatureOnlineStoreEmbeddingManagement(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

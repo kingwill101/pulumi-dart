@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'limit_name_response.dart';
 import 'system_data_response.dart';
 
@@ -7,20 +9,28 @@ import 'system_data_response.dart';
 class GetSharedLimitResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The maximum permitted usage of the resource.
   final int? limit;
+
   /// The name of the resource
   final String? name;
+
   /// The provisioning state of the resource.
   final String? provisioningState;
+
   /// The limit name properties.
   final LimitNameResponse? resourceName;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// The quota units, such as Count.
   final String? unit;
 
@@ -34,7 +44,7 @@ class GetSharedLimitResult {
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [unit] The quota units, such as Count.
-  GetSharedLimitResult({
+  new({
     this.azureApiVersion,
     this.id,
     this.limit,
@@ -60,17 +70,29 @@ class GetSharedLimitResult {
     };
   }
 
-  factory GetSharedLimitResult.fromMap(Map<String, dynamic> map) {
-    return GetSharedLimitResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      limit: (() { final guardedValue = map['limit']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return LimitNameResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      limit: pulumi.decodeOptional(map['limit'], pulumi.decodeInt),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeNullableObject(
+        map['resourceName'],
+        LimitNameResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      unit: pulumi.decodeOptional(map['unit'], pulumi.decodeString),
     );
   }
 }

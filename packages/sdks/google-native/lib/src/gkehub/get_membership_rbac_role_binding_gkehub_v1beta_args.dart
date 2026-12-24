@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMembershipRbacRoleBinding.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1beta_get_membership_rbac_role_binding_gkehub_v1beta_args_doc}
-class GetMembershipRbacRoleBindingGkehubV1betaArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> membershipId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> rbacrolebindingId;
-
-  /// Creates a new [GetMembershipRbacRoleBindingGkehubV1betaArgs].
-  /// [location] Required.
-  /// [membershipId] Required.
-  /// [project] Optional.
-  /// [rbacrolebindingId] Required.
-  const GetMembershipRbacRoleBindingGkehubV1betaArgs({
-    required this.location,
-    required this.membershipId,
-    this.project,
-    required this.rbacrolebindingId,
-  });
-
+class const GetMembershipRbacRoleBindingGkehubV1betaArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> membershipId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> rbacrolebindingId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetMembershipRbacRoleBindingGkehubV1betaArgs {
     };
   }
 
-  factory GetMembershipRbacRoleBindingGkehubV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetMembershipRbacRoleBindingGkehubV1betaArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      membershipId: pulumi.Input.fromValue(map['membershipId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rbacrolebindingId: pulumi.Input.fromValue(map['rbacrolebindingId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      membershipId: pulumi.decodeInput(
+        map['membershipId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      rbacrolebindingId: pulumi.decodeInput(
+        map['rbacrolebindingId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

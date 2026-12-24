@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConversationProfileHumanAgentHandoffConfigLivePersonConfig {
+class const ConversationProfileHumanAgentHandoffConfigLivePersonConfig({
   /// Account number of the LivePerson account to connect.
-  final pulumi.Input<String> accountNumber;
-
-  /// Creates a new [ConversationProfileHumanAgentHandoffConfigLivePersonConfig].
-  /// [accountNumber] Account number of the LivePerson account to connect.
-  const ConversationProfileHumanAgentHandoffConfigLivePersonConfig({
-    required this.accountNumber,
-  });
-
+  required final pulumi.Input<String> accountNumber,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountNumber': accountNumber,
-    };
+    return <String, dynamic>{'accountNumber': accountNumber};
   }
 
-  factory ConversationProfileHumanAgentHandoffConfigLivePersonConfig.fromMap(Map<String, dynamic> map) {
-    return ConversationProfileHumanAgentHandoffConfigLivePersonConfig(
-      accountNumber: pulumi.Input.fromValue(map['accountNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountNumber: pulumi.decodeInput(
+        map['accountNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

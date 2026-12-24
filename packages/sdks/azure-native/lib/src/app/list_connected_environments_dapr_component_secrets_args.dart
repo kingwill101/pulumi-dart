@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listConnectedEnvironmentsDaprComponentSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_app_list_connected_environments_dapr_component_secrets_args_doc}
-class ListConnectedEnvironmentsDaprComponentSecretsArgs {
+class const ListConnectedEnvironmentsDaprComponentSecretsArgs({
   /// Name of the Dapr Component.
-  final pulumi.Input<String> componentName;
+  required final pulumi.Input<String> componentName,
+
   /// Name of the connected environment.
-  final pulumi.Input<String> connectedEnvironmentName;
+  required final pulumi.Input<String> connectedEnvironmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListConnectedEnvironmentsDaprComponentSecretsArgs].
-  /// [componentName] Name of the Dapr Component.
-  /// [connectedEnvironmentName] Name of the connected environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListConnectedEnvironmentsDaprComponentSecretsArgs({
-    required this.componentName,
-    required this.connectedEnvironmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentName': componentName,
@@ -32,11 +24,20 @@ class ListConnectedEnvironmentsDaprComponentSecretsArgs {
     };
   }
 
-  factory ListConnectedEnvironmentsDaprComponentSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListConnectedEnvironmentsDaprComponentSecretsArgs(
-      componentName: pulumi.Input.fromValue(map['componentName'] as String),
-      connectedEnvironmentName: pulumi.Input.fromValue(map['connectedEnvironmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentName: pulumi.decodeInput(
+        map['componentName'],
+        pulumi.decodeString,
+      ),
+      connectedEnvironmentName: pulumi.decodeInput(
+        map['connectedEnvironmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

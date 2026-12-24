@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details for ownership voucher.
-class OwnershipVoucherDetailsResponse {
+class const OwnershipVoucherDetailsResponse({
   /// Owner key type
-  final pulumi.Input<String> ownerKeyType;
+  required final pulumi.Input<String> ownerKeyType,
+
   /// Ownership voucher in base64 encoded format
-  final pulumi.Input<String> ownershipVoucher;
-
-  /// Creates a new [OwnershipVoucherDetailsResponse].
-  /// [ownerKeyType] Owner key type
-  /// [ownershipVoucher] Ownership voucher in base64 encoded format
-  const OwnershipVoucherDetailsResponse({
-    required this.ownerKeyType,
-    required this.ownershipVoucher,
-  });
-
+  required final pulumi.Input<String> ownershipVoucher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ownerKeyType': ownerKeyType,
@@ -24,10 +17,16 @@ class OwnershipVoucherDetailsResponse {
     };
   }
 
-  factory OwnershipVoucherDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return OwnershipVoucherDetailsResponse(
-      ownerKeyType: pulumi.Input.fromValue(map['ownerKeyType'] as String),
-      ownershipVoucher: pulumi.Input.fromValue(map['ownershipVoucher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ownerKeyType: pulumi.decodeInput(
+        map['ownerKeyType'],
+        pulumi.decodeString,
+      ),
+      ownershipVoucher: pulumi.decodeInput(
+        map['ownershipVoucher'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

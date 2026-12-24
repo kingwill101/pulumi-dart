@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage Container properties
-class StorageContainerProperties {
+class const StorageContainerProperties({
   /// Storage store properties
-  final pulumi.Input<dynamic> storageStore;
-
-  /// Creates a new [StorageContainerProperties].
-  /// [storageStore] Storage store properties
-  const StorageContainerProperties({
-    required this.storageStore,
-  });
-
+  required final pulumi.Input<dynamic> storageStore,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'storageStore': storageStore,
-    };
+    return <String, dynamic>{'storageStore': storageStore};
   }
 
-  factory StorageContainerProperties.fromMap(Map<String, dynamic> map) {
-    return StorageContainerProperties(
-      storageStore: pulumi.Input.fromValue(map['storageStore']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageStore: pulumi.decodeInput(map['storageStore'], (value) => value),
     );
   }
 }

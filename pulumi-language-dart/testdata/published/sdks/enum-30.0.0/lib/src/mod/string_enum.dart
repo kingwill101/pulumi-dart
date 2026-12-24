@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum StringEnum implements pulumi.PulumiEnum<String> {
+enum StringEnum(@override final String wireValue) implements pulumi.PulumiEnum<String> {
   stringOne("one"),
   stringTwo("two");
 
-  const StringEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StringEnum fromValue(String value) {
-    for (final item in StringEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StringEnum value: $value');
-  }
+  static StringEnum fromValue(String value) => switch (value) {
+    "one" => .stringOne,
+    "two" => .stringTwo,
+    _ => throw ArgumentError('Unknown StringEnum value: $value'),
+  };
 }

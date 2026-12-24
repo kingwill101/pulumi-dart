@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_table_args.dart';
 import 'catalog_table_open_table_format_input.dart';
 import 'catalog_table_partition_index.dart';
@@ -1236,40 +1237,58 @@ import 'catalog_table_view_definition.dart';
 class CatalogTable extends pulumi.CustomResource {
   /// ARN of the Glue Table.
   late final pulumi.Output<String> arn;
+
   /// ID of the Glue Catalog and database to create the table in. If omitted, this defaults to the AWS Account ID plus the database name.
   late final pulumi.Output<String> catalogId;
+
   /// Name of the metadata database where the table metadata resides. For Hive compatibility, this must be all lowercase.
   late final pulumi.Output<String> databaseName;
+
   /// Description of the table.
   late final pulumi.Output<String?> description;
+
   /// Name of the table. For Hive compatibility, this must be entirely lowercase.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Configuration block for open table formats. See `openTableFormatInput` below.
-  late final pulumi.Output<CatalogTableOpenTableFormatInput?> openTableFormatInput;
+  late final pulumi.Output<CatalogTableOpenTableFormatInput?>
+  openTableFormatInput;
+
   /// Owner of the table.
   late final pulumi.Output<String?> owner;
+
   /// Properties associated with this table, as a map of key-value pairs.
   late final pulumi.Output<Map<String, String>> parameters;
+
   /// Configuration block for a maximum of 3 partition indexes. See `partitionIndex` below.
   late final pulumi.Output<List<CatalogTablePartitionIndex>> partitionIndices;
+
   /// Configuration block of columns by which the table is partitioned. Only primitive types are supported as partition keys. See `partitionKeys` below.
   late final pulumi.Output<List<CatalogTablePartitionKey>?> partitionKeys;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Retention time for this table.
   late final pulumi.Output<int?> retention;
+
   /// Configuration block for information about the physical storage of this table. For more information, refer to the [Glue Developer Guide](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-StorageDescriptor). See `storageDescriptor` below.
   late final pulumi.Output<CatalogTableStorageDescriptor> storageDescriptor;
+
   /// Type of this table (EXTERNAL_TABLE, VIRTUAL_VIEW, etc.). While optional, some Athena DDL queries such as `ALTER TABLE` and `SHOW CREATE TABLE` will fail if this argument is empty.
   late final pulumi.Output<String> tableType;
+
   /// Configuration block of a target table for resource linking. See `targetTable` below.
   late final pulumi.Output<CatalogTableTargetTable?> targetTable;
+
   /// Structure that contains all the information that defines the view, including the dialect or dialects for the view, and the query. See `viewDefinition` below.
   late final pulumi.Output<CatalogTableViewDefinition> viewDefinition;
+
   /// If the table is a view, the expanded text of the view; otherwise null.
   late final pulumi.Output<String?> viewExpandedText;
+
   /// If the table is a view, the original text of the view; otherwise null.
   late final pulumi.Output<String?> viewOriginalText;
 
@@ -1282,27 +1301,67 @@ class CatalogTable extends pulumi.CustomResource {
     CatalogTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalogTable:CatalogTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/catalogTable:CatalogTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
     databaseName = registerOutput<String>('databaseName');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>('openTableFormatInput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableOpenTableFormatInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>(
+      'openTableFormatInput',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableOpenTableFormatInput.fromMap,
+      ),
+    );
     owner = registerOutput<String?>('owner');
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>('partitionIndices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionIndex>(guardedValue, (value) => CatalogTablePartitionIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionKey>(guardedValue, (value) => CatalogTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>(
+      'partitionIndices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionIndex.fromMap),
+      ),
+    );
+    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionKey.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     retention = registerOutput<int?>('retention');
-    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableStorageDescriptor.fromMap,
+      ),
+    );
     tableType = registerOutput<String>('tableType');
-    targetTable = registerOutput<CatalogTableTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    viewDefinition = registerOutput<CatalogTableViewDefinition>('viewDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableViewDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetTable = registerOutput<CatalogTableTargetTable?>(
+      'targetTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableTargetTable.fromMap),
+    );
+    viewDefinition = registerOutput<CatalogTableViewDefinition>(
+      'viewDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableViewDefinition.fromMap),
+    );
     viewExpandedText = registerOutput<String?>('viewExpandedText');
     viewOriginalText = registerOutput<String?>('viewOriginalText');
   }
@@ -1326,27 +1385,67 @@ class CatalogTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalogTable:CatalogTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/catalogTable:CatalogTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
     databaseName = registerOutput<String>('databaseName');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>('openTableFormatInput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableOpenTableFormatInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>(
+      'openTableFormatInput',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableOpenTableFormatInput.fromMap,
+      ),
+    );
     owner = registerOutput<String?>('owner');
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>('partitionIndices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionIndex>(guardedValue, (value) => CatalogTablePartitionIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionKey>(guardedValue, (value) => CatalogTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>(
+      'partitionIndices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionIndex.fromMap),
+      ),
+    );
+    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionKey.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     retention = registerOutput<int?>('retention');
-    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableStorageDescriptor.fromMap,
+      ),
+    );
     tableType = registerOutput<String>('tableType');
-    targetTable = registerOutput<CatalogTableTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    viewDefinition = registerOutput<CatalogTableViewDefinition>('viewDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableViewDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetTable = registerOutput<CatalogTableTargetTable?>(
+      'targetTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableTargetTable.fromMap),
+    );
+    viewDefinition = registerOutput<CatalogTableViewDefinition>(
+      'viewDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableViewDefinition.fromMap),
+    );
     viewExpandedText = registerOutput<String?>('viewExpandedText');
     viewOriginalText = registerOutput<String?>('viewOriginalText');
   }
@@ -1364,18 +1463,58 @@ class CatalogTable extends pulumi.CustomResource {
     catalogId = registerOutput<String>('catalogId');
     databaseName = registerOutput<String>('databaseName');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>('openTableFormatInput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableOpenTableFormatInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    openTableFormatInput = registerOutput<CatalogTableOpenTableFormatInput?>(
+      'openTableFormatInput',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableOpenTableFormatInput.fromMap,
+      ),
+    );
     owner = registerOutput<String?>('owner');
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>('partitionIndices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionIndex>(guardedValue, (value) => CatalogTablePartitionIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogTablePartitionKey>(guardedValue, (value) => CatalogTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionIndices = registerOutput<List<CatalogTablePartitionIndex>>(
+      'partitionIndices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionIndex.fromMap),
+      ),
+    );
+    partitionKeys = registerOutput<List<CatalogTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CatalogTablePartitionKey.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     retention = registerOutput<int?>('retention');
-    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<CatalogTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTableStorageDescriptor.fromMap,
+      ),
+    );
     tableType = registerOutput<String>('tableType');
-    targetTable = registerOutput<CatalogTableTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    viewDefinition = registerOutput<CatalogTableViewDefinition>('viewDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTableViewDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetTable = registerOutput<CatalogTableTargetTable?>(
+      'targetTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableTargetTable.fromMap),
+    );
+    viewDefinition = registerOutput<CatalogTableViewDefinition>(
+      'viewDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTableViewDefinition.fromMap),
+    );
     viewExpandedText = registerOutput<String?>('viewExpandedText');
     viewOriginalText = registerOutput<String?>('viewOriginalText');
   }

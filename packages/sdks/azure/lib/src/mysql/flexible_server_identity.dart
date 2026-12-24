@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlexibleServerIdentity {
+class const FlexibleServerIdentity({
   /// A list of User Assigned Managed Identity IDs to be assigned to this MySQL Flexible Server.
-  final pulumi.Input<List<String>> identityIds;
+  required final pulumi.Input<List<String>> identityIds,
+
   /// Specifies the type of Managed Service Identity that should be configured on this MySQL Flexible Server. The only possible value is `UserAssigned`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FlexibleServerIdentity].
-  /// [identityIds] A list of User Assigned Managed Identity IDs to be assigned to this MySQL Flexible Server.
-  /// [type] Specifies the type of Managed Service Identity that should be configured on this MySQL Flexible Server. The only possible value is `UserAssigned`.
-  const FlexibleServerIdentity({
-    required this.identityIds,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityIds': identityIds,
-      'type': type,
-    };
+    return <String, dynamic>{'identityIds': identityIds, 'type': type};
   }
 
-  factory FlexibleServerIdentity.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerIdentity(
-      identityIds: pulumi.Input.fromValue((map['identityIds'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

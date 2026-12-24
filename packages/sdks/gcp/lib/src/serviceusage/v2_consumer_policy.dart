@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_consumer_policy_args.dart';
 import 'v2_consumer_policy_enable_rule.dart';
 import 'v2_consumer_policy_state.dart';
@@ -29,6 +30,7 @@ import 'v2_consumer_policy_state.dart';
 class V2ConsumerPolicy extends pulumi.CustomResource {
   /// Default value is false. This field is deprecated and has no effect.
   late final pulumi.Output<bool?> checkUsageOnRemove;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -36,16 +38,21 @@ class V2ConsumerPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The consumer policy rule that defines enabled services. The structure is documented below.
   /// Structure is documented below.
   late final pulumi.Output<List<V2ConsumerPolicyEnableRule>> enableRules;
+
   /// Entity tag (ETag) used for optimistic concurrency control as a way to help prevent simultaneous updates from overwriting each other.
   /// Used internally during updates.
   late final pulumi.Output<String> etag;
+
   /// The name of the policy. Currently only the “default” policy name is supported.
   late final pulumi.Output<String> name;
+
   /// The name of the parent. It can be a project, folder or organization in the format of  projects/&lt;project_id or project_number&gt;, folders/&lt;folder_number&gt; or organizations/&lt;org_number&gt; .
   late final pulumi.Output<String> parent;
+
   /// Default value is true. If true, this flag enforces dependency management within the consumer policy. When adding a new service, it verifies that all its dependencies are already present/added in the policy. Conversely, when removing a service, it ensures that no other services within the policy depend on the service to be removed. If the validation fails, a comprehensive message will be presented, outlining the missing dependencies and providing instructions on how to address the issue.
   late final pulumi.Output<bool?> validateDependencies;
 
@@ -58,14 +65,21 @@ class V2ConsumerPolicy extends pulumi.CustomResource {
     V2ConsumerPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:serviceusage/v2ConsumerPolicy:V2ConsumerPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:serviceusage/v2ConsumerPolicy:V2ConsumerPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     checkUsageOnRemove = registerOutput<bool?>('checkUsageOnRemove');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>('enableRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ConsumerPolicyEnableRule>(guardedValue, (value) => V2ConsumerPolicyEnableRule.fromMap((value as Map).cast<String, dynamic>())); });
+    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>(
+      'enableRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ConsumerPolicyEnableRule.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -91,14 +105,21 @@ class V2ConsumerPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:serviceusage/v2ConsumerPolicy:V2ConsumerPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:serviceusage/v2ConsumerPolicy:V2ConsumerPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     checkUsageOnRemove = registerOutput<bool?>('checkUsageOnRemove');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>('enableRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ConsumerPolicyEnableRule>(guardedValue, (value) => V2ConsumerPolicyEnableRule.fromMap((value as Map).cast<String, dynamic>())); });
+    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>(
+      'enableRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ConsumerPolicyEnableRule.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -116,9 +137,16 @@ class V2ConsumerPolicy extends pulumi.CustomResource {
       ) {
     checkUsageOnRemove = registerOutput<bool?>('checkUsageOnRemove');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>('enableRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2ConsumerPolicyEnableRule>(guardedValue, (value) => V2ConsumerPolicyEnableRule.fromMap((value as Map).cast<String, dynamic>())); });
+    enableRules = registerOutput<List<V2ConsumerPolicyEnableRule>>(
+      'enableRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2ConsumerPolicyEnableRule.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     validateDependencies = registerOutput<bool?>('validateDependencies');
   }

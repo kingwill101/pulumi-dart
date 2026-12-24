@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectOverrideConfigurationModalityRouting {
+class const ProjectOverrideConfigurationModalityRouting({
   /// Modality to process JPEG files as.
-  final pulumi.Input<String?>? jpeg;
+  final pulumi.Input<String?>? jpeg,
+
   /// Modality to process MOV files as.
-  final pulumi.Input<String?>? mov;
+  final pulumi.Input<String?>? mov,
+
   /// Modality to process MP4 files as.
-  final pulumi.Input<String?>? mp4;
+  final pulumi.Input<String?>? mp4,
+
   /// Modality to process PNG files as.
-  final pulumi.Input<String?>? png;
-
-  /// Creates a new [ProjectOverrideConfigurationModalityRouting].
-  /// [jpeg] Modality to process JPEG files as.
-  /// [mov] Modality to process MOV files as.
-  /// [mp4] Modality to process MP4 files as.
-  /// [png] Modality to process PNG files as.
-  const ProjectOverrideConfigurationModalityRouting({
-    this.jpeg,
-    this.mov,
-    this.mp4,
-    this.png,
-  });
-
+  final pulumi.Input<String?>? png,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jpeg': ?jpeg,
@@ -33,12 +24,12 @@ class ProjectOverrideConfigurationModalityRouting {
     };
   }
 
-  factory ProjectOverrideConfigurationModalityRouting.fromMap(Map<String, dynamic> map) {
-    return ProjectOverrideConfigurationModalityRouting(
-      jpeg: (() { final guardedValue = map['jpeg']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mov: (() { final guardedValue = map['mov']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mp4: (() { final guardedValue = map['mp4']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      png: (() { final guardedValue = map['png']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jpeg: pulumi.decodeOptionalInput(map['jpeg'], pulumi.decodeString),
+      mov: pulumi.decodeOptionalInput(map['mov'], pulumi.decodeString),
+      mp4: pulumi.decodeOptionalInput(map['mp4'], pulumi.decodeString),
+      png: pulumi.decodeOptionalInput(map['png'], pulumi.decodeString),
     );
   }
 }

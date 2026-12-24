@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_billing_account_args.dart';
 import 'get_billing_account_iam_policy_args.dart';
 import 'get_billing_account_iam_policy_result.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetBillingAccountResult> getBillingAccountOutput(
   GetBillingAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbilling/v1:getBillingAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbilling/v1:getBillingAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountResult.fromMap);
 }
 
 /// Gets the access control policy for a billing account. The caller must have the `billing.accounts.getIamPolicy` permission on the account, which is often given to billing account [viewers](https://cloud.google.com/billing/docs/how-to/billing-access).
@@ -47,13 +50,16 @@ Future<GetBillingAccountIamPolicyResult> getBillingAccountIamPolicy(
   return GetBillingAccountIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetBillingAccountIamPolicyResult> getBillingAccountIamPolicyOutput(
+pulumi.Output<GetBillingAccountIamPolicyResult>
+getBillingAccountIamPolicyOutput(
   GetBillingAccountIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbilling/v1:getBillingAccountIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbilling/v1:getBillingAccountIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountIamPolicyResult.fromMap);
 }

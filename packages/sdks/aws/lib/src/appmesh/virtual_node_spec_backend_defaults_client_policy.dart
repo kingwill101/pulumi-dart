@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_node_spec_backend_defaults_client_policy_tls.dart';
 
-class VirtualNodeSpecBackendDefaultsClientPolicy {
+class const VirtualNodeSpecBackendDefaultsClientPolicy({
   /// TLS properties for the listener. See `spec.listener.tls` Block for details.
-  final pulumi.Input<VirtualNodeSpecBackendDefaultsClientPolicyTls?>? tls;
-
-  /// Creates a new [VirtualNodeSpecBackendDefaultsClientPolicy].
-  /// [tls] TLS properties for the listener. See `spec.listener.tls` Block for details.
-  const VirtualNodeSpecBackendDefaultsClientPolicy({
-    this.tls,
-  });
-
+  final pulumi.Input<VirtualNodeSpecBackendDefaultsClientPolicyTls?>? tls,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'tls': ?pulumi.Input.mapOptionalInputValue<VirtualNodeSpecBackendDefaultsClientPolicyTls, Map<String, dynamic>>(tls, (value) => value.toMap()),
+      'tls':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualNodeSpecBackendDefaultsClientPolicyTls,
+            Map<String, dynamic>
+          >(tls, (value) => value.toMap()),
     };
   }
 
-  factory VirtualNodeSpecBackendDefaultsClientPolicy.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecBackendDefaultsClientPolicy(
-      tls: (() { final guardedValue = map['tls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualNodeSpecBackendDefaultsClientPolicyTls.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tls: pulumi.decodeOptionalObjectInput(
+        map['tls'],
+        VirtualNodeSpecBackendDefaultsClientPolicyTls.fromMap,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationXAxis {
+class const DashboardChartDashboardChartVisualizationXAxis({
   /// Possible values are: `VALUE`, `CATEGORY`, `TIME`, `LOG`.
-  final pulumi.Input<String?>? axisType;
-  /// (Optional)
-  final pulumi.Input<String?>? displayName;
-  /// (Optional)
-  final pulumi.Input<int?>? max;
-  /// (Optional)
-  final pulumi.Input<int?>? min;
+  final pulumi.Input<String?>? axisType,
 
-  /// Creates a new [DashboardChartDashboardChartVisualizationXAxis].
-  /// [axisType] Possible values are: `VALUE`, `CATEGORY`, `TIME`, `LOG`.
-  /// [displayName] (Optional)
-  /// [max] (Optional)
-  /// [min] (Optional)
-  const DashboardChartDashboardChartVisualizationXAxis({
-    this.axisType,
-    this.displayName,
-    this.max,
-    this.min,
-  });
+  /// (Optional)
+  final pulumi.Input<String?>? displayName,
 
+  /// (Optional)
+  final pulumi.Input<int?>? max,
+
+  /// (Optional)
+  final pulumi.Input<int?>? min,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'axisType': ?axisType,
@@ -33,12 +24,18 @@ class DashboardChartDashboardChartVisualizationXAxis {
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationXAxis.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationXAxis(
-      axisType: (() { final guardedValue = map['axisType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      min: (() { final guardedValue = map['min']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      axisType: pulumi.decodeOptionalInput(
+        map['axisType'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeInt),
+      min: pulumi.decodeOptionalInput(map['min'], pulumi.decodeInt),
     );
   }
 }

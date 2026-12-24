@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataQualityRules.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_get_data_quality_rules_get_data_quality_rules_args_doc}
-class GetDataQualityRulesArgs {
+class const GetDataQualityRulesArgs({
   /// The ID of the data profile scan which the generation of quality rules will be basing on.
-  final pulumi.Input<String> dataScanId;
+  required final pulumi.Input<String> dataScanId,
+
   /// The location where the referenced data profile scan resides.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the datascan belongs.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataQualityRulesArgs].
-  /// [dataScanId] The ID of the data profile scan which the generation of quality rules will be basing on.
-  /// [location] The location where the referenced data profile scan resides.
-  /// [project] The ID of the project in which the datascan belongs.
-  const GetDataQualityRulesArgs({
-    required this.dataScanId,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataScanId': dataScanId,
@@ -32,11 +24,14 @@ class GetDataQualityRulesArgs {
     };
   }
 
-  factory GetDataQualityRulesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataQualityRulesArgs(
-      dataScanId: pulumi.Input.fromValue(map['dataScanId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataScanId: pulumi.decodeInput(map['dataScanId'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

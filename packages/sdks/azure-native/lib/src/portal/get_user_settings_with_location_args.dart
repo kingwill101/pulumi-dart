@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserSettingsWithLocation.
 /// {@endtemplate}
 /// {@macro pulumi_portal_get_user_settings_with_location_args_doc}
-class GetUserSettingsWithLocationArgs {
+class const GetUserSettingsWithLocationArgs({
   /// The provider location
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of the user settings
-  final pulumi.Input<String> userSettingsName;
-
-  /// Creates a new [GetUserSettingsWithLocationArgs].
-  /// [location] The provider location
-  /// [userSettingsName] The name of the user settings
-  const GetUserSettingsWithLocationArgs({
-    required this.location,
-    required this.userSettingsName,
-  });
-
+  required final pulumi.Input<String> userSettingsName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -27,10 +20,13 @@ class GetUserSettingsWithLocationArgs {
     };
   }
 
-  factory GetUserSettingsWithLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserSettingsWithLocationArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      userSettingsName: pulumi.Input.fromValue(map['userSettingsName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      userSettingsName: pulumi.decodeInput(
+        map['userSettingsName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

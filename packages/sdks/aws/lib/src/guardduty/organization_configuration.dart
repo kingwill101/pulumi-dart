@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_configuration_args.dart';
 import 'organization_configuration_datasources.dart';
 import 'organization_configuration_state.dart';
@@ -286,10 +287,13 @@ import 'organization_configuration_state.dart';
 class OrganizationConfiguration extends pulumi.CustomResource {
   /// Auto-enablement configuration of GuardDuty for the member accounts in the organization. Valid values are `ALL`, `NEW`, `NONE`.
   late final pulumi.Output<String> autoEnableOrganizationMembers;
+
   /// Configuration for the collected datasources. See `datasources` below. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.OrganizationConfigurationFeature` resources.
   late final pulumi.Output<OrganizationConfigurationDatasources> datasources;
+
   /// Detector ID of the GuardDuty account.
   late final pulumi.Output<String> detectorId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   ///
   /// &gt; **NOTE:** One of `autoEnable` or `autoEnableOrganizationMembers` must be specified.
@@ -304,13 +308,21 @@ class OrganizationConfiguration extends pulumi.CustomResource {
     OrganizationConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/organizationConfiguration:OrganizationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    autoEnableOrganizationMembers = registerOutput<String>('autoEnableOrganizationMembers');
-    datasources = registerOutput<OrganizationConfigurationDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationConfigurationDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:guardduty/organizationConfiguration:OrganizationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    autoEnableOrganizationMembers = registerOutput<String>(
+      'autoEnableOrganizationMembers',
+    );
+    datasources = registerOutput<OrganizationConfigurationDatasources>(
+      'datasources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationConfigurationDatasources.fromMap,
+      ),
+    );
     detectorId = registerOutput<String>('detectorId');
     region = registerOutput<String>('region');
   }
@@ -334,13 +346,21 @@ class OrganizationConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/organizationConfiguration:OrganizationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoEnableOrganizationMembers = registerOutput<String>('autoEnableOrganizationMembers');
-    datasources = registerOutput<OrganizationConfigurationDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationConfigurationDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:guardduty/organizationConfiguration:OrganizationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoEnableOrganizationMembers = registerOutput<String>(
+      'autoEnableOrganizationMembers',
+    );
+    datasources = registerOutput<OrganizationConfigurationDatasources>(
+      'datasources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationConfigurationDatasources.fromMap,
+      ),
+    );
     detectorId = registerOutput<String>('detectorId');
     region = registerOutput<String>('region');
   }
@@ -354,8 +374,16 @@ class OrganizationConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoEnableOrganizationMembers = registerOutput<String>('autoEnableOrganizationMembers');
-    datasources = registerOutput<OrganizationConfigurationDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationConfigurationDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoEnableOrganizationMembers = registerOutput<String>(
+      'autoEnableOrganizationMembers',
+    );
+    datasources = registerOutput<OrganizationConfigurationDatasources>(
+      'datasources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationConfigurationDatasources.fromMap,
+      ),
+    );
     detectorId = registerOutput<String>('detectorId');
     region = registerOutput<String>('region');
   }

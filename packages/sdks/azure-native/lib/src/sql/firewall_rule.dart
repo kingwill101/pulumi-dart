@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_rule_args.dart';
 
 /// A server firewall rule.
@@ -315,12 +316,16 @@ import 'firewall_rule_args.dart';
 class FirewallRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The end IP address of the firewall rule. Must be IPv4 format. Must be greater than or equal to startIpAddress. Use value '0.0.0.0' for all Azure-internal IP addresses.
   late final pulumi.Output<String?> endIpAddress;
+
   /// Resource name.
   late final pulumi.Output<String?> name;
+
   /// The start IP address of the firewall rule. Must be IPv4 format. Use value '0.0.0.0' for all Azure-internal IP addresses.
   late final pulumi.Output<String?> startIpAddress;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -333,11 +338,11 @@ class FirewallRule extends pulumi.CustomResource {
     FirewallRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     endIpAddress = registerOutput<String?>('endIpAddress');
     this.name = registerOutput<String?>('name');
@@ -356,7 +361,7 @@ class FirewallRule extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     endIpAddress = registerOutput<String?>('endIpAddress');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     startIpAddress = registerOutput<String?>('startIpAddress');
     type = registerOutput<String>('type');
   }

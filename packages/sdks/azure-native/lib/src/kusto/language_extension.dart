@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The language extension object.
-class LanguageExtension {
+class const LanguageExtension({
   /// The language extension custom image name.
-  final pulumi.Input<String?>? languageExtensionCustomImageName;
+  final pulumi.Input<String?>? languageExtensionCustomImageName,
+
   /// The language extension image name.
-  final pulumi.Input<dynamic>? languageExtensionImageName;
+  final pulumi.Input<dynamic>? languageExtensionImageName,
+
   /// The language extension name.
-  final pulumi.Input<dynamic>? languageExtensionName;
-
-  /// Creates a new [LanguageExtension].
-  /// [languageExtensionCustomImageName] The language extension custom image name.
-  /// [languageExtensionImageName] The language extension image name.
-  /// [languageExtensionName] The language extension name.
-  const LanguageExtension({
-    this.languageExtensionCustomImageName,
-    this.languageExtensionImageName,
-    this.languageExtensionName,
-  });
-
+  final pulumi.Input<dynamic>? languageExtensionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'languageExtensionCustomImageName': ?languageExtensionCustomImageName,
@@ -29,11 +21,20 @@ class LanguageExtension {
     };
   }
 
-  factory LanguageExtension.fromMap(Map<String, dynamic> map) {
-    return LanguageExtension(
-      languageExtensionCustomImageName: (() { final guardedValue = map['languageExtensionCustomImageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      languageExtensionImageName: (() { final guardedValue = map['languageExtensionImageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      languageExtensionName: (() { final guardedValue = map['languageExtensionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      languageExtensionCustomImageName: pulumi.decodeOptionalInput(
+        map['languageExtensionCustomImageName'],
+        pulumi.decodeString,
+      ),
+      languageExtensionImageName: pulumi.decodeOptionalInput(
+        map['languageExtensionImageName'],
+        (value) => value,
+      ),
+      languageExtensionName: pulumi.decodeOptionalInput(
+        map['languageExtensionName'],
+        (value) => value,
+      ),
     );
   }
 }

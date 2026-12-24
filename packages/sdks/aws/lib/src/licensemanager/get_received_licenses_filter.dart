@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReceivedLicensesFilter {
+class const GetReceivedLicensesFilter({
   /// Name of the field to filter by, as defined by
   /// [the underlying AWS API](https://docs.aws.amazon.com/license-manager/latest/APIReference/API_ListReceivedLicenses.html#API_ListReceivedLicenses_RequestSyntax).
   /// For example, if filtering using `ProductSKU`, use:
@@ -139,29 +139,22 @@ class GetReceivedLicensesFilter {
   ///             values:
   ///               - ""
   /// ```
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Set of values that are accepted for the given field.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetReceivedLicensesFilter].
-  /// [name] Name of the field to filter by, as defined by
-  /// [values] Set of values that are accepted for the given field.
-  const GetReceivedLicensesFilter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory GetReceivedLicensesFilter.fromMap(Map<String, dynamic> map) {
-    return GetReceivedLicensesFilter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

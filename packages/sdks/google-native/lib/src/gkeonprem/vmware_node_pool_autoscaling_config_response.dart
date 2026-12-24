@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NodePoolAutoscaling config for the NodePool to allow for the kubernetes to scale NodePool.
-class VmwareNodePoolAutoscalingConfigResponse {
+class const VmwareNodePoolAutoscalingConfigResponse({
   /// Maximum number of replicas in the NodePool.
-  final pulumi.Input<int> maxReplicas;
+  required final pulumi.Input<int> maxReplicas,
+
   /// Minimum number of replicas in the NodePool.
-  final pulumi.Input<int> minReplicas;
-
-  /// Creates a new [VmwareNodePoolAutoscalingConfigResponse].
-  /// [maxReplicas] Maximum number of replicas in the NodePool.
-  /// [minReplicas] Minimum number of replicas in the NodePool.
-  const VmwareNodePoolAutoscalingConfigResponse({
-    required this.maxReplicas,
-    required this.minReplicas,
-  });
-
+  required final pulumi.Input<int> minReplicas,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxReplicas': maxReplicas,
@@ -24,10 +17,10 @@ class VmwareNodePoolAutoscalingConfigResponse {
     };
   }
 
-  factory VmwareNodePoolAutoscalingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareNodePoolAutoscalingConfigResponse(
-      maxReplicas: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxReplicas'])),
-      minReplicas: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minReplicas'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxReplicas: pulumi.decodeInput(map['maxReplicas'], pulumi.decodeInt),
+      minReplicas: pulumi.decodeInput(map['minReplicas'], pulumi.decodeInt),
     );
   }
 }

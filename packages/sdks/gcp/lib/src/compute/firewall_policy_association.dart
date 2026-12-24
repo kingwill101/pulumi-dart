@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_association_args.dart';
 import 'firewall_policy_association_state.dart';
 
@@ -244,6 +245,7 @@ import 'firewall_policy_association_state.dart';
 class FirewallPolicyAssociation extends pulumi.CustomResource {
   /// The target that the firewall policy is attached to.
   late final pulumi.Output<String> attachmentTarget;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -251,14 +253,17 @@ class FirewallPolicyAssociation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The firewall policy of the resource.
   /// This field can be updated to refer to a different Firewall Policy, which will create a new association from that new
   /// firewall policy with the flag to override the existing attachmentTarget's policy association.
   /// **Note** Due to potential risks with this operation it is *highly* recommended to use the `createBeforeDestroy` life cycle option
   /// on your exisiting firewall policy so as to prevent a situation where your attachment target has no associated policy.
   late final pulumi.Output<String> firewallPolicy;
+
   /// The name for an association.
   late final pulumi.Output<String> name;
+
   /// The short name of the firewall policy of the association.
   late final pulumi.Output<String> shortName;
 
@@ -271,11 +276,11 @@ class FirewallPolicyAssociation extends pulumi.CustomResource {
     FirewallPolicyAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewallPolicyAssociation:FirewallPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/firewallPolicyAssociation:FirewallPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     attachmentTarget = registerOutput<String>('attachmentTarget');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     firewallPolicy = registerOutput<String>('firewallPolicy');
@@ -302,11 +307,11 @@ class FirewallPolicyAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewallPolicyAssociation:FirewallPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/firewallPolicyAssociation:FirewallPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attachmentTarget = registerOutput<String>('attachmentTarget');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     firewallPolicy = registerOutput<String>('firewallPolicy');
@@ -326,7 +331,7 @@ class FirewallPolicyAssociation extends pulumi.CustomResource {
     attachmentTarget = registerOutput<String>('attachmentTarget');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     firewallPolicy = registerOutput<String>('firewallPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     shortName = registerOutput<String>('shortName');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_assignments_args.dart';
 import 'get_application_assignments_result.dart';
@@ -138,11 +139,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Data source for managing AWS SSO Admin Application Assignments.
@@ -269,11 +272,13 @@ pulumi.Output<GetApplicationAssignmentsResult> getApplicationAssignmentsOutput(
   GetApplicationAssignmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getApplicationAssignments:getApplicationAssignments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationAssignmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getApplicationAssignments:getApplicationAssignments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationAssignmentsResult.fromMap);
 }
 
 /// Data source for managing AWS SSO Admin Application Providers.
@@ -390,11 +395,13 @@ pulumi.Output<GetApplicationProvidersResult> getApplicationProvidersOutput(
   GetApplicationProvidersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getApplicationProviders:getApplicationProviders',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationProvidersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getApplicationProviders:getApplicationProviders',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationProvidersResult.fromMap);
 }
 
 /// Use this data source to get ARNs and Identity Store IDs of Single Sign-On (SSO) Instances.
@@ -532,11 +539,13 @@ pulumi.Output<GetInstancesResult> getInstancesOutput(
   GetInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getInstances:getInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstancesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getInstances:getInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstancesResult.fromMap);
 }
 
 /// Use this data source to get a Single Sign-On (SSO) Permission Set.
@@ -700,11 +709,13 @@ pulumi.Output<GetPermissionSetResult> getPermissionSetOutput(
   GetPermissionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getPermissionSet:getPermissionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPermissionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getPermissionSet:getPermissionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPermissionSetResult.fromMap);
 }
 
 /// Data source returning the ARN of all AWS SSO Admin Permission Sets.
@@ -849,11 +860,13 @@ pulumi.Output<GetPermissionSetsResult> getPermissionSetsOutput(
   GetPermissionSetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getPermissionSets:getPermissionSets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPermissionSetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getPermissionSets:getPermissionSets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPermissionSetsResult.fromMap);
 }
 
 /// Data source for viewing AWS SSO Admin Principal Application Assignments.
@@ -977,7 +990,8 @@ pulumi.Output<GetPermissionSetsResult> getPermissionSetsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_ssoadmin_get_principal_application_assignments_get_principal_application_assignments_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrincipalApplicationAssignmentsResult> getPrincipalApplicationAssignments(
+Future<GetPrincipalApplicationAssignmentsResult>
+getPrincipalApplicationAssignments(
   GetPrincipalApplicationAssignmentsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -990,13 +1004,16 @@ Future<GetPrincipalApplicationAssignmentsResult> getPrincipalApplicationAssignme
   return GetPrincipalApplicationAssignmentsResult.fromMap(result);
 }
 
-pulumi.Output<GetPrincipalApplicationAssignmentsResult> getPrincipalApplicationAssignmentsOutput(
+pulumi.Output<GetPrincipalApplicationAssignmentsResult>
+getPrincipalApplicationAssignmentsOutput(
   GetPrincipalApplicationAssignmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssoadmin/getPrincipalApplicationAssignments:getPrincipalApplicationAssignments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrincipalApplicationAssignmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssoadmin/getPrincipalApplicationAssignments:getPrincipalApplicationAssignments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrincipalApplicationAssignmentsResult.fromMap);
 }

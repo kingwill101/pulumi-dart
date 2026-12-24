@@ -2,50 +2,36 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionRuleCorrelationFilter {
+class const SubscriptionRuleCorrelationFilter({
   /// Content type of the message.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// Identifier of the correlation.
-  final pulumi.Input<String?>? correlationId;
+  final pulumi.Input<String?>? correlationId,
+
   /// Application specific label.
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// Identifier of the message.
-  final pulumi.Input<String?>? messageId;
+  final pulumi.Input<String?>? messageId,
+
   /// A list of user defined properties to be included in the filter. Specified as a map of name/value pairs.
   ///
   /// &gt; **Note:** When creating a subscription rule of type `CorrelationFilter` at least one property must be set in the `correlationFilter` block.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Address of the queue to reply to.
-  final pulumi.Input<String?>? replyTo;
+  final pulumi.Input<String?>? replyTo,
+
   /// Session identifier to reply to.
-  final pulumi.Input<String?>? replyToSessionId;
+  final pulumi.Input<String?>? replyToSessionId,
+
   /// Session identifier.
-  final pulumi.Input<String?>? sessionId;
+  final pulumi.Input<String?>? sessionId,
+
   /// Address to send to.
-  final pulumi.Input<String?>? to;
-
-  /// Creates a new [SubscriptionRuleCorrelationFilter].
-  /// [contentType] Content type of the message.
-  /// [correlationId] Identifier of the correlation.
-  /// [label] Application specific label.
-  /// [messageId] Identifier of the message.
-  /// [properties] A list of user defined properties to be included in the filter. Specified as a map of name/value pairs.
-  /// [replyTo] Address of the queue to reply to.
-  /// [replyToSessionId] Session identifier to reply to.
-  /// [sessionId] Session identifier.
-  /// [to] Address to send to.
-  const SubscriptionRuleCorrelationFilter({
-    this.contentType,
-    this.correlationId,
-    this.label,
-    this.messageId,
-    this.properties,
-    this.replyTo,
-    this.replyToSessionId,
-    this.sessionId,
-    this.to,
-  });
-
+  final pulumi.Input<String?>? to,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': ?contentType,
@@ -60,17 +46,35 @@ class SubscriptionRuleCorrelationFilter {
     };
   }
 
-  factory SubscriptionRuleCorrelationFilter.fromMap(Map<String, dynamic> map) {
-    return SubscriptionRuleCorrelationFilter(
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      correlationId: (() { final guardedValue = map['correlationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      messageId: (() { final guardedValue = map['messageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      replyTo: (() { final guardedValue = map['replyTo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replyToSessionId: (() { final guardedValue = map['replyToSessionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionId: (() { final guardedValue = map['sessionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      to: (() { final guardedValue = map['to']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      correlationId: pulumi.decodeOptionalInput(
+        map['correlationId'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      messageId: pulumi.decodeOptionalInput(
+        map['messageId'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      replyTo: pulumi.decodeOptionalInput(map['replyTo'], pulumi.decodeString),
+      replyToSessionId: pulumi.decodeOptionalInput(
+        map['replyToSessionId'],
+        pulumi.decodeString,
+      ),
+      sessionId: pulumi.decodeOptionalInput(
+        map['sessionId'],
+        pulumi.decodeString,
+      ),
+      to: pulumi.decodeOptionalInput(map['to'], pulumi.decodeString),
     );
   }
 }

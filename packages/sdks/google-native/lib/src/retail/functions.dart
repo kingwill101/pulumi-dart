@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_control_args.dart';
 import 'get_control_result.dart';
 import 'get_control_retail_v2alpha_args.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetControlResult> getControlOutput(
   GetControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2:getControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2:getControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControlResult.fromMap);
 }
 
 /// Gets a model.
@@ -71,11 +74,13 @@ pulumi.Output<GetModelResult> getModelOutput(
   GetModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2:getModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2:getModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelResult.fromMap);
 }
 
 /// Gets a Product.
@@ -98,11 +103,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.
@@ -125,11 +132,13 @@ pulumi.Output<GetServingConfigResult> getServingConfigOutput(
   GetServingConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2:getServingConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServingConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2:getServingConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServingConfigResult.fromMap);
 }
 
 /// Gets a Control.
@@ -152,11 +161,13 @@ pulumi.Output<GetControlRetailV2alphaResult> getControlRetailV2alphaOutput(
   GetControlRetailV2alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2alpha:getControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControlRetailV2alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2alpha:getControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControlRetailV2alphaResult.fromMap);
 }
 
 /// Gets a model.
@@ -179,11 +190,13 @@ pulumi.Output<GetModelRetailV2alphaResult> getModelRetailV2alphaOutput(
   GetModelRetailV2alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2alpha:getModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelRetailV2alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2alpha:getModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelRetailV2alphaResult.fromMap);
 }
 
 /// Gets a Product.
@@ -206,11 +219,13 @@ pulumi.Output<GetProductRetailV2alphaResult> getProductRetailV2alphaOutput(
   GetProductRetailV2alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2alpha:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductRetailV2alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2alpha:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductRetailV2alphaResult.fromMap);
 }
 
 /// Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.
@@ -229,15 +244,18 @@ Future<GetServingConfigRetailV2alphaResult> getServingConfigRetailV2alpha(
   return GetServingConfigRetailV2alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetServingConfigRetailV2alphaResult> getServingConfigRetailV2alphaOutput(
+pulumi.Output<GetServingConfigRetailV2alphaResult>
+getServingConfigRetailV2alphaOutput(
   GetServingConfigRetailV2alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2alpha:getServingConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServingConfigRetailV2alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2alpha:getServingConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServingConfigRetailV2alphaResult.fromMap);
 }
 
 /// Gets a Control.
@@ -260,11 +278,13 @@ pulumi.Output<GetControlRetailV2betaResult> getControlRetailV2betaOutput(
   GetControlRetailV2betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2beta:getControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControlRetailV2betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2beta:getControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControlRetailV2betaResult.fromMap);
 }
 
 /// Gets a model.
@@ -287,11 +307,13 @@ pulumi.Output<GetModelRetailV2betaResult> getModelRetailV2betaOutput(
   GetModelRetailV2betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2beta:getModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelRetailV2betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2beta:getModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelRetailV2betaResult.fromMap);
 }
 
 /// Gets a Product.
@@ -314,11 +336,13 @@ pulumi.Output<GetProductRetailV2betaResult> getProductRetailV2betaOutput(
   GetProductRetailV2betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2beta:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductRetailV2betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2beta:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductRetailV2betaResult.fromMap);
 }
 
 /// Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.
@@ -337,13 +361,16 @@ Future<GetServingConfigRetailV2betaResult> getServingConfigRetailV2beta(
   return GetServingConfigRetailV2betaResult.fromMap(result);
 }
 
-pulumi.Output<GetServingConfigRetailV2betaResult> getServingConfigRetailV2betaOutput(
+pulumi.Output<GetServingConfigRetailV2betaResult>
+getServingConfigRetailV2betaOutput(
   GetServingConfigRetailV2betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:retail/v2beta:getServingConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServingConfigRetailV2betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:retail/v2beta:getServingConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServingConfigRetailV2betaResult.fromMap);
 }

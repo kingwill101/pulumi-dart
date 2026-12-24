@@ -1,151 +1,144 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_custom_parameters.dart';
 import 'workspace_enhanced_security_compliance.dart';
 import 'workspace_managed_disk_identity.dart';
 import 'workspace_storage_account_identity.dart';
 
 /// Input properties used for looking up and filtering Workspace resources.
-class WorkspaceState {
+class const WorkspaceState({
   /// Access Connector ID to use when default storage account firewall is enabled.
   ///
   /// &gt; **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
-  final pulumi.Input<String?>? accessConnectorId;
+  final pulumi.Input<String?>? accessConnectorId,
+
   /// A `customParameters` block as documented below.
-  final pulumi.Input<WorkspaceCustomParameters?>? customParameters;
+  final pulumi.Input<WorkspaceCustomParameters?>? customParameters,
+
   /// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
-  final pulumi.Input<bool?>? customerManagedKeyEnabled;
+  final pulumi.Input<bool?>? customerManagedKeyEnabled,
+
   /// Disallow public access to default storage account. Defaults to `false`.
-  final pulumi.Input<bool?>? defaultStorageFirewallEnabled;
+  final pulumi.Input<bool?>? defaultStorageFirewallEnabled,
+
   /// The ID of Managed Disk Encryption Set created by the Databricks Workspace.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
-  final pulumi.Input<WorkspaceEnhancedSecurityCompliance?>? enhancedSecurityCompliance;
+  final pulumi.Input<WorkspaceEnhancedSecurityCompliance?>?
+  enhancedSecurityCompliance,
+
   /// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? infrastructureEncryptionEnabled;
+  final pulumi.Input<bool?>? infrastructureEncryptionEnabled,
+
   /// Resource ID of the Outbound Load balancer Backend Address Pool for Secure Cluster Connectivity (No Public IP) workspace with managed virtual network. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? loadBalancerBackendAddressPoolId;
+  final pulumi.Input<String?>? loadBalancerBackendAddressPoolId,
+
   /// Specifies the supported Azure location where the resource has to be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
   ///
   /// &gt; **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
   ///
   /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-  final pulumi.Input<String?>? managedDiskCmkKeyVaultId;
+  final pulumi.Input<String?>? managedDiskCmkKeyVaultId,
+
   /// Customer managed encryption properties for the Databricks Workspace managed disks.
-  final pulumi.Input<String?>? managedDiskCmkKeyVaultKeyId;
+  final pulumi.Input<String?>? managedDiskCmkKeyVaultKeyId,
+
   /// Whether customer managed keys for disk encryption will automatically be rotated to the latest version.
-  final pulumi.Input<bool?>? managedDiskCmkRotationToLatestVersionEnabled;
+  final pulumi.Input<bool?>? managedDiskCmkRotationToLatestVersionEnabled,
+
   /// A `managedDiskIdentity` block as documented below.
-  final pulumi.Input<List<WorkspaceManagedDiskIdentity>?>? managedDiskIdentities;
+  final pulumi.Input<List<WorkspaceManagedDiskIdentity>?>?
+  managedDiskIdentities,
+
   /// The ID of the Managed Resource Group created by the Databricks Workspace.
-  final pulumi.Input<String?>? managedResourceGroupId;
+  final pulumi.Input<String?>? managedResourceGroupId,
+
   /// The name of the resource group where Azure should place the managed Databricks resources. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Make sure that this field is unique if you have multiple Databrick Workspaces deployed in your subscription and choose to not have the `managedResourceGroupName` auto generated by the Azure Resource Provider. Having multiple Databrick Workspaces deployed in the same subscription with the same `manageResourceGroupName` may result in some resources that cannot be deleted.
-  final pulumi.Input<String?>? managedResourceGroupName;
+  final pulumi.Input<String?>? managedResourceGroupName,
+
   /// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
   ///
   /// &gt; **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
   ///
   /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-  final pulumi.Input<String?>? managedServicesCmkKeyVaultId;
+  final pulumi.Input<String?>? managedServicesCmkKeyVaultId,
+
   /// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
-  final pulumi.Input<String?>? managedServicesCmkKeyVaultKeyId;
+  final pulumi.Input<String?>? managedServicesCmkKeyVaultKeyId,
+
   /// Specifies the name of the Databricks Workspace resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Does the data plane (clusters) to control plane communication happen over private link endpoint only or publicly? Possible values `AllRules`, `NoAzureDatabricksRules` or `NoAzureServiceRules`. Required when `publicNetworkAccessEnabled` is set to `false`.
-  final pulumi.Input<String?>? networkSecurityGroupRulesRequired;
+  final pulumi.Input<String?>? networkSecurityGroupRulesRequired,
+
   /// Allow public access for accessing workspace. Set value to `false` to access workspace only via private link endpoint. Possible values include `true` or `false`. Defaults to `true`.
-  final pulumi.Input<bool?>? publicNetworkAccessEnabled;
+  final pulumi.Input<bool?>? publicNetworkAccessEnabled,
+
   /// The name of the Resource Group in which the Databricks Workspace should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The `sku` to use for the Databricks Workspace. Possible values are `standard`, `premium`, or `trial`.
   ///
   /// &gt; **Note:** Downgrading to a `trial sku` from a `standard` or `premium sku` will force a new resource to be created.
-  final pulumi.Input<String?>? sku;
+  final pulumi.Input<String?>? sku,
+
   /// A `storageAccountIdentity` block as documented below.
-  final pulumi.Input<List<WorkspaceStorageAccountIdentity>?>? storageAccountIdentities;
+  final pulumi.Input<List<WorkspaceStorageAccountIdentity>?>?
+  storageAccountIdentities,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The unique identifier of the databricks workspace in Databricks control plane.
-  final pulumi.Input<String?>? workspaceId;
+  final pulumi.Input<String?>? workspaceId,
+
   /// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
-  final pulumi.Input<String?>? workspaceUrl;
-
-  /// Creates a new [WorkspaceState].
-  /// [accessConnectorId] Access Connector ID to use when default storage account firewall is enabled.
-  /// [customParameters] A `customParameters` block as documented below.
-  /// [customerManagedKeyEnabled] Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
-  /// [defaultStorageFirewallEnabled] Disallow public access to default storage account. Defaults to `false`.
-  /// [diskEncryptionSetId] The ID of Managed Disk Encryption Set created by the Databricks Workspace.
-  /// [enhancedSecurityCompliance] An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
-  /// [infrastructureEncryptionEnabled] Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
-  /// [loadBalancerBackendAddressPoolId] Resource ID of the Outbound Load balancer Backend Address Pool for Secure Cluster Connectivity (No Public IP) workspace with managed virtual network. Changing this forces a new resource to be created.
-  /// [location] Specifies the supported Azure location where the resource has to be created. Changing this forces a new resource to be created.
-  /// [managedDiskCmkKeyVaultId] Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
-  /// [managedDiskCmkKeyVaultKeyId] Customer managed encryption properties for the Databricks Workspace managed disks.
-  /// [managedDiskCmkRotationToLatestVersionEnabled] Whether customer managed keys for disk encryption will automatically be rotated to the latest version.
-  /// [managedDiskIdentities] A `managedDiskIdentity` block as documented below.
-  /// [managedResourceGroupId] The ID of the Managed Resource Group created by the Databricks Workspace.
-  /// [managedResourceGroupName] The name of the resource group where Azure should place the managed Databricks resources. Changing this forces a new resource to be created.
-  /// [managedServicesCmkKeyVaultId] Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
-  /// [managedServicesCmkKeyVaultKeyId] Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
-  /// [name] Specifies the name of the Databricks Workspace resource. Changing this forces a new resource to be created.
-  /// [networkSecurityGroupRulesRequired] Does the data plane (clusters) to control plane communication happen over private link endpoint only or publicly? Possible values `AllRules`, `NoAzureDatabricksRules` or `NoAzureServiceRules`. Required when `publicNetworkAccessEnabled` is set to `false`.
-  /// [publicNetworkAccessEnabled] Allow public access for accessing workspace. Set value to `false` to access workspace only via private link endpoint. Possible values include `true` or `false`. Defaults to `true`.
-  /// [resourceGroupName] The name of the Resource Group in which the Databricks Workspace should exist. Changing this forces a new resource to be created.
-  /// [sku] The `sku` to use for the Databricks Workspace. Possible values are `standard`, `premium`, or `trial`.
-  /// [storageAccountIdentities] A `storageAccountIdentity` block as documented below.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [workspaceId] The unique identifier of the databricks workspace in Databricks control plane.
-  /// [workspaceUrl] The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
-  const WorkspaceState({
-    this.accessConnectorId,
-    this.customParameters,
-    this.customerManagedKeyEnabled,
-    this.defaultStorageFirewallEnabled,
-    this.diskEncryptionSetId,
-    this.enhancedSecurityCompliance,
-    this.infrastructureEncryptionEnabled,
-    this.loadBalancerBackendAddressPoolId,
-    this.location,
-    this.managedDiskCmkKeyVaultId,
-    this.managedDiskCmkKeyVaultKeyId,
-    this.managedDiskCmkRotationToLatestVersionEnabled,
-    this.managedDiskIdentities,
-    this.managedResourceGroupId,
-    this.managedResourceGroupName,
-    this.managedServicesCmkKeyVaultId,
-    this.managedServicesCmkKeyVaultKeyId,
-    this.name,
-    this.networkSecurityGroupRulesRequired,
-    this.publicNetworkAccessEnabled,
-    this.resourceGroupName,
-    this.sku,
-    this.storageAccountIdentities,
-    this.tags,
-    this.workspaceId,
-    this.workspaceUrl,
-  });
-
+  final pulumi.Input<String?>? workspaceUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessConnectorId': ?accessConnectorId,
-      'customParameters': ?pulumi.Input.mapOptionalInputValue<WorkspaceCustomParameters, Map<String, dynamic>>(customParameters, (value) => value.toMap()),
+      'customParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkspaceCustomParameters,
+            Map<String, dynamic>
+          >(customParameters, (value) => value.toMap()),
       'customerManagedKeyEnabled': ?customerManagedKeyEnabled,
       'defaultStorageFirewallEnabled': ?defaultStorageFirewallEnabled,
       'diskEncryptionSetId': ?diskEncryptionSetId,
-      'enhancedSecurityCompliance': ?pulumi.Input.mapOptionalInputValue<WorkspaceEnhancedSecurityCompliance, Map<String, dynamic>>(enhancedSecurityCompliance, (value) => value.toMap()),
+      'enhancedSecurityCompliance':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkspaceEnhancedSecurityCompliance,
+            Map<String, dynamic>
+          >(enhancedSecurityCompliance, (value) => value.toMap()),
       'infrastructureEncryptionEnabled': ?infrastructureEncryptionEnabled,
       'loadBalancerBackendAddressPoolId': ?loadBalancerBackendAddressPoolId,
       'location': ?location,
       'managedDiskCmkKeyVaultId': ?managedDiskCmkKeyVaultId,
       'managedDiskCmkKeyVaultKeyId': ?managedDiskCmkKeyVaultKeyId,
-      'managedDiskCmkRotationToLatestVersionEnabled': ?managedDiskCmkRotationToLatestVersionEnabled,
-      'managedDiskIdentities': ?pulumi.Input.mapOptionalInputValue<List<WorkspaceManagedDiskIdentity>, List<Map<String, dynamic>>>(managedDiskIdentities, (value) => pulumi.Input.encodeList<WorkspaceManagedDiskIdentity, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'managedDiskCmkRotationToLatestVersionEnabled':
+          ?managedDiskCmkRotationToLatestVersionEnabled,
+      'managedDiskIdentities':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WorkspaceManagedDiskIdentity>,
+            List<Map<String, dynamic>>
+          >(
+            managedDiskIdentities,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WorkspaceManagedDiskIdentity,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'managedResourceGroupId': ?managedResourceGroupId,
       'managedResourceGroupName': ?managedResourceGroupName,
       'managedServicesCmkKeyVaultId': ?managedServicesCmkKeyVaultId,
@@ -155,41 +148,130 @@ class WorkspaceState {
       'publicNetworkAccessEnabled': ?publicNetworkAccessEnabled,
       'resourceGroupName': ?resourceGroupName,
       'sku': ?sku,
-      'storageAccountIdentities': ?pulumi.Input.mapOptionalInputValue<List<WorkspaceStorageAccountIdentity>, List<Map<String, dynamic>>>(storageAccountIdentities, (value) => pulumi.Input.encodeList<WorkspaceStorageAccountIdentity, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'storageAccountIdentities':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WorkspaceStorageAccountIdentity>,
+            List<Map<String, dynamic>>
+          >(
+            storageAccountIdentities,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WorkspaceStorageAccountIdentity,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
       'workspaceId': ?workspaceId,
       'workspaceUrl': ?workspaceUrl,
     };
   }
 
-  factory WorkspaceState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceState(
-      accessConnectorId: (() { final guardedValue = map['accessConnectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customParameters: (() { final guardedValue = map['customParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkspaceCustomParameters.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      customerManagedKeyEnabled: (() { final guardedValue = map['customerManagedKeyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      defaultStorageFirewallEnabled: (() { final guardedValue = map['defaultStorageFirewallEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enhancedSecurityCompliance: (() { final guardedValue = map['enhancedSecurityCompliance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkspaceEnhancedSecurityCompliance.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      infrastructureEncryptionEnabled: (() { final guardedValue = map['infrastructureEncryptionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      loadBalancerBackendAddressPoolId: (() { final guardedValue = map['loadBalancerBackendAddressPoolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedDiskCmkKeyVaultId: (() { final guardedValue = map['managedDiskCmkKeyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedDiskCmkKeyVaultKeyId: (() { final guardedValue = map['managedDiskCmkKeyVaultKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedDiskCmkRotationToLatestVersionEnabled: (() { final guardedValue = map['managedDiskCmkRotationToLatestVersionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      managedDiskIdentities: (() { final guardedValue = map['managedDiskIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WorkspaceManagedDiskIdentity>(guardedValue, (value) => WorkspaceManagedDiskIdentity.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      managedResourceGroupId: (() { final guardedValue = map['managedResourceGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedResourceGroupName: (() { final guardedValue = map['managedResourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedServicesCmkKeyVaultId: (() { final guardedValue = map['managedServicesCmkKeyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedServicesCmkKeyVaultKeyId: (() { final guardedValue = map['managedServicesCmkKeyVaultKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkSecurityGroupRulesRequired: (() { final guardedValue = map['networkSecurityGroupRulesRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccessEnabled: (() { final guardedValue = map['publicNetworkAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountIdentities: (() { final guardedValue = map['storageAccountIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WorkspaceStorageAccountIdentity>(guardedValue, (value) => WorkspaceStorageAccountIdentity.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceUrl: (() { final guardedValue = map['workspaceUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessConnectorId: pulumi.decodeOptionalInput(
+        map['accessConnectorId'],
+        pulumi.decodeString,
+      ),
+      customParameters: pulumi.decodeOptionalObjectInput(
+        map['customParameters'],
+        WorkspaceCustomParameters.fromMap,
+      ),
+      customerManagedKeyEnabled: pulumi.decodeOptionalInput(
+        map['customerManagedKeyEnabled'],
+        pulumi.decodeBool,
+      ),
+      defaultStorageFirewallEnabled: pulumi.decodeOptionalInput(
+        map['defaultStorageFirewallEnabled'],
+        pulumi.decodeBool,
+      ),
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      enhancedSecurityCompliance: pulumi.decodeOptionalObjectInput(
+        map['enhancedSecurityCompliance'],
+        WorkspaceEnhancedSecurityCompliance.fromMap,
+      ),
+      infrastructureEncryptionEnabled: pulumi.decodeOptionalInput(
+        map['infrastructureEncryptionEnabled'],
+        pulumi.decodeBool,
+      ),
+      loadBalancerBackendAddressPoolId: pulumi.decodeOptionalInput(
+        map['loadBalancerBackendAddressPoolId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      managedDiskCmkKeyVaultId: pulumi.decodeOptionalInput(
+        map['managedDiskCmkKeyVaultId'],
+        pulumi.decodeString,
+      ),
+      managedDiskCmkKeyVaultKeyId: pulumi.decodeOptionalInput(
+        map['managedDiskCmkKeyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      managedDiskCmkRotationToLatestVersionEnabled: pulumi.decodeOptionalInput(
+        map['managedDiskCmkRotationToLatestVersionEnabled'],
+        pulumi.decodeBool,
+      ),
+      managedDiskIdentities: pulumi.decodeOptionalInput(
+        map['managedDiskIdentities'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceManagedDiskIdentity.fromMap,
+        ),
+      ),
+      managedResourceGroupId: pulumi.decodeOptionalInput(
+        map['managedResourceGroupId'],
+        pulumi.decodeString,
+      ),
+      managedResourceGroupName: pulumi.decodeOptionalInput(
+        map['managedResourceGroupName'],
+        pulumi.decodeString,
+      ),
+      managedServicesCmkKeyVaultId: pulumi.decodeOptionalInput(
+        map['managedServicesCmkKeyVaultId'],
+        pulumi.decodeString,
+      ),
+      managedServicesCmkKeyVaultKeyId: pulumi.decodeOptionalInput(
+        map['managedServicesCmkKeyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkSecurityGroupRulesRequired: pulumi.decodeOptionalInput(
+        map['networkSecurityGroupRulesRequired'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccessEnabled: pulumi.decodeOptionalInput(
+        map['publicNetworkAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalInput(map['sku'], pulumi.decodeString),
+      storageAccountIdentities: pulumi.decodeOptionalInput(
+        map['storageAccountIdentities'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceStorageAccountIdentity.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
+      workspaceUrl: pulumi.decodeOptionalInput(
+        map['workspaceUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

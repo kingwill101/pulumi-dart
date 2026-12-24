@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetOutputColumn {
+class const DataSetOutputColumn({
   /// Description of the column.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Display name for the dataset.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Data type of the column.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [DataSetOutputColumn].
-  /// [description] Description of the column.
-  /// [name] Display name for the dataset.
-  /// [type] Data type of the column.
-  const DataSetOutputColumn({
-    this.description,
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -30,11 +22,14 @@ class DataSetOutputColumn {
     };
   }
 
-  factory DataSetOutputColumn.fromMap(Map<String, dynamic> map) {
-    return DataSetOutputColumn(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

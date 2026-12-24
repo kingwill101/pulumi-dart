@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum CookiesOperator implements pulumi.PulumiEnum<String> {
+enum CookiesOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   equal("Equal"),
   contains("Contains"),
@@ -13,16 +14,17 @@ enum CookiesOperator implements pulumi.PulumiEnum<String> {
   greaterThanOrEqual("GreaterThanOrEqual"),
   regEx("RegEx");
 
-  const CookiesOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CookiesOperator fromValue(String value) {
-    for (final item in CookiesOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CookiesOperator value: $value');
-  }
+  static CookiesOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    "LessThan" => .lessThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThan" => .greaterThan,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "RegEx" => .regEx,
+    _ => throw ArgumentError('Unknown CookiesOperator value: $value'),
+  };
 }

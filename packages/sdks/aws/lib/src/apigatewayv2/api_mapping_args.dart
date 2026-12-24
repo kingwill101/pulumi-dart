@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApiMapping.
 /// {@endtemplate}
 /// {@macro pulumi_apigatewayv2_api_mapping_api_mapping_args_doc}
-class ApiMappingArgs {
+class const ApiMappingArgs({
   /// API identifier.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// API mapping key. Refer to [REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html), [HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mappings.html) or [WebSocket API](https://docs.aws.amazon.com/apigateway/latest/developerguide/websocket-api-mappings.html).
-  final pulumi.Input<String?>? apiMappingKey;
+  final pulumi.Input<String?>? apiMappingKey,
+
   /// Domain name. Use the `aws.apigatewayv2.DomainName` resource to configure a domain name.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// API stage. Use the `aws.apigatewayv2.Stage` resource to configure an API stage.
-  final pulumi.Input<String> stage;
-
-  /// Creates a new [ApiMappingArgs].
-  /// [apiId] API identifier.
-  /// [apiMappingKey] API mapping key. Refer to [REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html), [HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mappings.html) or [WebSocket API](https://docs.aws.amazon.com/apigateway/latest/developerguide/websocket-api-mappings.html).
-  /// [domainName] Domain name. Use the `aws.apigatewayv2.DomainName` resource to configure a domain name.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [stage] API stage. Use the `aws.apigatewayv2.Stage` resource to configure an API stage.
-  const ApiMappingArgs({
-    required this.apiId,
-    this.apiMappingKey,
-    required this.domainName,
-    this.region,
-    required this.stage,
-  });
-
+  required final pulumi.Input<String> stage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -42,13 +32,16 @@ class ApiMappingArgs {
     };
   }
 
-  factory ApiMappingArgs.fromMap(Map<String, dynamic> map) {
-    return ApiMappingArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      apiMappingKey: (() { final guardedValue = map['apiMappingKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      apiMappingKey: pulumi.decodeOptionalInput(
+        map['apiMappingKey'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebhook.
 /// {@endtemplate}
 /// {@macro pulumi_appcomplianceautomation_get_webhook_args_doc}
-class GetWebhookArgs {
+class const GetWebhookArgs({
   /// Report Name.
-  final pulumi.Input<String> reportName;
+  required final pulumi.Input<String> reportName,
+
   /// Webhook Name.
-  final pulumi.Input<String> webhookName;
-
-  /// Creates a new [GetWebhookArgs].
-  /// [reportName] Report Name.
-  /// [webhookName] Webhook Name.
-  const GetWebhookArgs({
-    required this.reportName,
-    required this.webhookName,
-  });
-
+  required final pulumi.Input<String> webhookName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reportName': reportName,
@@ -27,10 +20,10 @@ class GetWebhookArgs {
     };
   }
 
-  factory GetWebhookArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebhookArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
-      webhookName: pulumi.Input.fromValue(map['webhookName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
+      webhookName: pulumi.decodeInput(map['webhookName'], pulumi.decodeString),
     );
   }
 }

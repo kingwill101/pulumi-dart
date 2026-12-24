@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro {
+class const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro({
   /// Secret Access Key portion of the credentials.
-  final pulumi.Input<String> apiSecretKey;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro].
-  /// [apiSecretKey] Secret Access Key portion of the credentials.
-  const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro({
-    required this.apiSecretKey,
-  });
-
+  required final pulumi.Input<String> apiSecretKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiSecretKey': apiSecretKey,
-    };
+    return <String, dynamic>{'apiSecretKey': apiSecretKey};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsTrendmicro(
-      apiSecretKey: pulumi.Input.fromValue(map['apiSecretKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiSecretKey: pulumi.decodeInput(
+        map['apiSecretKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

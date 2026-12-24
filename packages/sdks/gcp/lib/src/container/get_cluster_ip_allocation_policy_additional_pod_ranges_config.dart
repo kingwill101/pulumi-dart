@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterIpAllocationPolicyAdditionalPodRangesConfig {
+class const GetClusterIpAllocationPolicyAdditionalPodRangesConfig({
   /// Name for pod secondary ipv4 range which has the actual range defined ahead.
-  final pulumi.Input<List<String>> podRangeNames;
-
-  /// Creates a new [GetClusterIpAllocationPolicyAdditionalPodRangesConfig].
-  /// [podRangeNames] Name for pod secondary ipv4 range which has the actual range defined ahead.
-  const GetClusterIpAllocationPolicyAdditionalPodRangesConfig({
-    required this.podRangeNames,
-  });
-
+  required final pulumi.Input<List<String>> podRangeNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'podRangeNames': podRangeNames,
-    };
+    return <String, dynamic>{'podRangeNames': podRangeNames};
   }
 
-  factory GetClusterIpAllocationPolicyAdditionalPodRangesConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterIpAllocationPolicyAdditionalPodRangesConfig(
-      podRangeNames: pulumi.Input.fromValue((map['podRangeNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      podRangeNames: pulumi.decodeInput(
+        map['podRangeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

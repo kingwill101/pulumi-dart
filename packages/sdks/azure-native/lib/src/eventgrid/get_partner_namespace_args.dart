@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerNamespace.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_partner_namespace_args_doc}
-class GetPartnerNamespaceArgs {
+class const GetPartnerNamespaceArgs({
   /// Name of the partner namespace.
-  final pulumi.Input<String> partnerNamespaceName;
+  required final pulumi.Input<String> partnerNamespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPartnerNamespaceArgs].
-  /// [partnerNamespaceName] Name of the partner namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPartnerNamespaceArgs({
-    required this.partnerNamespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partnerNamespaceName': partnerNamespaceName,
@@ -27,10 +20,16 @@ class GetPartnerNamespaceArgs {
     };
   }
 
-  factory GetPartnerNamespaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerNamespaceArgs(
-      partnerNamespaceName: pulumi.Input.fromValue(map['partnerNamespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerNamespaceName: pulumi.decodeInput(
+        map['partnerNamespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

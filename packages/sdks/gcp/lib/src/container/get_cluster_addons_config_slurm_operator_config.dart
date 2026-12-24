@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigSlurmOperatorConfig {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterAddonsConfigSlurmOperatorConfig].
-  /// [enabled] Required.
-  const GetClusterAddonsConfigSlurmOperatorConfig({
-    required this.enabled,
-  });
-
+class const GetClusterAddonsConfigSlurmOperatorConfig({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterAddonsConfigSlurmOperatorConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigSlurmOperatorConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current connection profile state (e.g. DRAFT, READY, or FAILED).
-enum ConnectionProfileState implements pulumi.PulumiEnum<String> {
+enum ConnectionProfileState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   draft("DRAFT"),
   creating("CREATING"),
@@ -11,16 +12,15 @@ enum ConnectionProfileState implements pulumi.PulumiEnum<String> {
   deleted("DELETED"),
   failed("FAILED");
 
-  const ConnectionProfileState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectionProfileState fromValue(String value) {
-    for (final item in ConnectionProfileState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectionProfileState value: $value');
-  }
+  static ConnectionProfileState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "DRAFT" => .draft,
+    "CREATING" => .creating,
+    "READY" => .ready,
+    "UPDATING" => .updating,
+    "DELETING" => .deleting,
+    "DELETED" => .deleted,
+    "FAILED" => .failed,
+    _ => throw ArgumentError('Unknown ConnectionProfileState value: $value'),
+  };
 }

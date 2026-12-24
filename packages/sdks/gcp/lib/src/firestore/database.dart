@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_args.dart';
 import 'database_cmek_config.dart';
 import 'database_state.dart';
@@ -1817,26 +1818,32 @@ class Database extends pulumi.CustomResource {
   /// The App Engine integration mode to use for this database.
   /// Possible values are: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> appEngineIntegrationMode;
+
   /// The CMEK (Customer Managed Encryption Key) configuration for a Firestore
   /// database. If not present, the database is secured by the default Google
   /// encryption key.
   /// Structure is documented below.
   late final pulumi.Output<DatabaseCmekConfig?> cmekConfig;
+
   /// The concurrency control mode to use for this database.
   /// Possible values are: `OPTIMISTIC`, `PESSIMISTIC`, `OPTIMISTIC_WITH_ENTITY_GROUPS`.
   late final pulumi.Output<String> concurrencyMode;
+
   /// Output only. The timestamp at which this database was created.
   late final pulumi.Output<String> createTime;
+
   /// The database edition. When set to 'ENTERPRISE', then type must be set to
   /// 'FIRESTORE_NATIVE'.
   /// Possible values are: `STANDARD`, `ENTERPRISE`.
   late final pulumi.Output<String> databaseEdition;
+
   /// State of delete protection for the database.
   /// When delete protection is enabled, this database cannot be deleted.
   /// The default value is `DELETE_PROTECTION_STATE_UNSPECIFIED`, which is currently equivalent to `DELETE_PROTECTION_DISABLED`.
   /// **Note:** Additionally, to delete this database using `terraform destroy`, `deletionPolicy` must be set to `DELETE`.
   /// Possible values are: `DELETE_PROTECTION_STATE_UNSPECIFIED`, `DELETE_PROTECTION_ENABLED`, `DELETE_PROTECTION_DISABLED`.
   late final pulumi.Output<String> deleteProtectionState;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to ABANDON.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1844,30 +1851,37 @@ class Database extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Output only. The earliest timestamp at which older versions of the data can be read from the database. See versionRetentionPeriod above; this field is populated with now - versionRetentionPeriod.
   /// This value is continuously updated, and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> earliestVersionTime;
+
   /// Output only. This checksum is computed by the server based on the value of other fields,
   /// and may be sent on update and delete requests to ensure the client has an
   /// up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The Firestore API data access mode to use for this database. Can only be
   /// specified for 'ENTERPRISE' edition databases.
   /// Possible values are: `DATA_ACCESS_MODE_ENABLED`, `DATA_ACCESS_MODE_DISABLED`.
   late final pulumi.Output<String> firestoreDataAccessMode;
+
   /// Output only. The keyPrefix for this database.
   /// This keyPrefix is used, in combination with the project id ("~") to construct the application id
   /// that is returned from the Cloud Datastore APIs in Google App Engine first generation runtimes.
   /// This value may be empty in which case the appid to use for URL-encoded keys is the projectId (eg: foo instead of v~foo).
   late final pulumi.Output<String> keyPrefix;
+
   /// The location of the database. Available locations are listed at
   /// https://cloud.google.com/firestore/docs/locations.
   late final pulumi.Output<String> locationId;
+
   /// The MongoDB compatible API data access mode to use for this database. Can
   /// only be specified for 'ENTERPRISE' edition databases.
   /// Possible values are: `DATA_ACCESS_MODE_ENABLED`, `DATA_ACCESS_MODE_DISABLED`.
   late final pulumi.Output<String> mongodbCompatibleDataAccessMode;
+
   /// The ID to use for the database, which will become the final
   /// component of the database's resource name. This value should be 4-63
   /// characters. Valid characters are /[a-z][0-9]-/ with first character
@@ -1875,6 +1889,7 @@ class Database extends pulumi.CustomResource {
   /// UUID-like /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/.
   /// "(default)" database id is also valid.
   late final pulumi.Output<String> name;
+
   /// Whether to enable the PITR feature on this database.
   /// If `POINT_IN_TIME_RECOVERY_ENABLED` is selected, reads are supported on selected versions of the data from within the past 7 days.
   /// versionRetentionPeriod and earliestVersionTime can be used to determine the supported versions. These include reads against any timestamp within the past hour
@@ -1883,13 +1898,16 @@ class Database extends pulumi.CustomResource {
   /// Default value is `POINT_IN_TIME_RECOVERY_DISABLED`.
   /// Possible values are: `POINT_IN_TIME_RECOVERY_ENABLED`, `POINT_IN_TIME_RECOVERY_DISABLED`.
   late final pulumi.Output<String?> pointInTimeRecoveryEnablement;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Realtime Updates mode to use for this database. Can only be specified
   /// for 'ENTERPRISE' edition databases.
   /// Possible values are: `REALTIME_UPDATES_MODE_ENABLED`, `REALTIME_UPDATES_MODE_DISABLED`.
   late final pulumi.Output<String> realtimeUpdatesMode;
+
   /// Input only. A map of resource manager tags. Resource manager tag keys
   /// and values have the same definition as resource manager tags.
   /// Keys must be in the format tagKeys/{tag_key_id}, and values are in the format tagValues/456.
@@ -1897,15 +1915,19 @@ class Database extends pulumi.CustomResource {
   /// resource replacement when mutated. To apply tags to an existing resource, see
   /// the `gcp.tags.TagValue` resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the database.
   /// See https://cloud.google.com/datastore/docs/firestore-or-datastore
   /// for information about how to choose.
   /// Possible values are: `FIRESTORE_NATIVE`, `DATASTORE_MODE`.
   late final pulumi.Output<String> type;
+
   /// Output only. The system-generated UUID4 for this Database.
   late final pulumi.Output<String> uid;
+
   /// Output only. The timestamp at which this database was most recently updated.
   late final pulumi.Output<String> updateTime;
+
   /// Output only. The period during which past versions of data are retained in the database.
   /// Any read or query can specify a readTime within this window, and will read the state of the database at that time.
   /// If the PITR feature is enabled, the retention period is 7 days. Otherwise, the retention period is 1 hour.
@@ -1921,13 +1943,19 @@ class Database extends pulumi.CustomResource {
     DatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/database:Database',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    appEngineIntegrationMode = registerOutput<String>('appEngineIntegrationMode');
-    cmekConfig = registerOutput<DatabaseCmekConfig?>('cmekConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseCmekConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firestore/database:Database',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    appEngineIntegrationMode = registerOutput<String>(
+      'appEngineIntegrationMode',
+    );
+    cmekConfig = registerOutput<DatabaseCmekConfig?>(
+      'cmekConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseCmekConfig.fromMap),
+    );
     concurrencyMode = registerOutput<String>('concurrencyMode');
     createTime = registerOutput<String>('createTime');
     databaseEdition = registerOutput<String>('databaseEdition');
@@ -1938,12 +1966,22 @@ class Database extends pulumi.CustomResource {
     firestoreDataAccessMode = registerOutput<String>('firestoreDataAccessMode');
     keyPrefix = registerOutput<String>('keyPrefix');
     locationId = registerOutput<String>('locationId');
-    mongodbCompatibleDataAccessMode = registerOutput<String>('mongodbCompatibleDataAccessMode');
+    mongodbCompatibleDataAccessMode = registerOutput<String>(
+      'mongodbCompatibleDataAccessMode',
+    );
     this.name = registerOutput<String>('name');
-    pointInTimeRecoveryEnablement = registerOutput<String?>('pointInTimeRecoveryEnablement');
+    pointInTimeRecoveryEnablement = registerOutput<String?>(
+      'pointInTimeRecoveryEnablement',
+    );
     project = registerOutput<String>('project');
     realtimeUpdatesMode = registerOutput<String>('realtimeUpdatesMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -1969,13 +2007,19 @@ class Database extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/database:Database',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appEngineIntegrationMode = registerOutput<String>('appEngineIntegrationMode');
-    cmekConfig = registerOutput<DatabaseCmekConfig?>('cmekConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseCmekConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firestore/database:Database',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appEngineIntegrationMode = registerOutput<String>(
+      'appEngineIntegrationMode',
+    );
+    cmekConfig = registerOutput<DatabaseCmekConfig?>(
+      'cmekConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseCmekConfig.fromMap),
+    );
     concurrencyMode = registerOutput<String>('concurrencyMode');
     createTime = registerOutput<String>('createTime');
     databaseEdition = registerOutput<String>('databaseEdition');
@@ -1986,12 +2030,22 @@ class Database extends pulumi.CustomResource {
     firestoreDataAccessMode = registerOutput<String>('firestoreDataAccessMode');
     keyPrefix = registerOutput<String>('keyPrefix');
     locationId = registerOutput<String>('locationId');
-    mongodbCompatibleDataAccessMode = registerOutput<String>('mongodbCompatibleDataAccessMode');
+    mongodbCompatibleDataAccessMode = registerOutput<String>(
+      'mongodbCompatibleDataAccessMode',
+    );
     this.name = registerOutput<String>('name');
-    pointInTimeRecoveryEnablement = registerOutput<String?>('pointInTimeRecoveryEnablement');
+    pointInTimeRecoveryEnablement = registerOutput<String?>(
+      'pointInTimeRecoveryEnablement',
+    );
     project = registerOutput<String>('project');
     realtimeUpdatesMode = registerOutput<String>('realtimeUpdatesMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -2007,8 +2061,14 @@ class Database extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appEngineIntegrationMode = registerOutput<String>('appEngineIntegrationMode');
-    cmekConfig = registerOutput<DatabaseCmekConfig?>('cmekConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseCmekConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appEngineIntegrationMode = registerOutput<String>(
+      'appEngineIntegrationMode',
+    );
+    cmekConfig = registerOutput<DatabaseCmekConfig?>(
+      'cmekConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseCmekConfig.fromMap),
+    );
     concurrencyMode = registerOutput<String>('concurrencyMode');
     createTime = registerOutput<String>('createTime');
     databaseEdition = registerOutput<String>('databaseEdition');
@@ -2019,12 +2079,22 @@ class Database extends pulumi.CustomResource {
     firestoreDataAccessMode = registerOutput<String>('firestoreDataAccessMode');
     keyPrefix = registerOutput<String>('keyPrefix');
     locationId = registerOutput<String>('locationId');
-    mongodbCompatibleDataAccessMode = registerOutput<String>('mongodbCompatibleDataAccessMode');
-    this.name = registerOutput<String>('name');
-    pointInTimeRecoveryEnablement = registerOutput<String?>('pointInTimeRecoveryEnablement');
+    mongodbCompatibleDataAccessMode = registerOutput<String>(
+      'mongodbCompatibleDataAccessMode',
+    );
+    name = registerOutput<String>('name');
+    pointInTimeRecoveryEnablement = registerOutput<String?>(
+      'pointInTimeRecoveryEnablement',
+    );
     project = registerOutput<String>('project');
     realtimeUpdatesMode = registerOutput<String>('realtimeUpdatesMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

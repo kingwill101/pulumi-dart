@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scraper_args.dart';
 import 'scraper_destination.dart';
 import 'scraper_exporter.dart';
@@ -2171,26 +2172,36 @@ import 'scraper_timeouts.dart';
 class Scraper extends pulumi.CustomResource {
   /// Name to associate with the managed scraper. This is for your use, and does not need to be unique.
   late final pulumi.Output<String?> alias;
+
   /// ARN of the scraper.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for the managed scraper to send metrics to. See `destination` Block for details.
   late final pulumi.Output<ScraperDestination> destination;
+
   /// Configuration block for additional exporters. See `exporter` Block for details.
   late final pulumi.Output<ScraperExporter?> exporter;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role that provides permissions for the scraper to discover, collect, and produce metrics
   late final pulumi.Output<String> roleArn;
+
   /// Configuration block to enable writing to an Amazon Managed Service for Prometheus workspace in a different account. See `roleConfiguration` Block for details.
   late final pulumi.Output<ScraperRoleConfiguration?> roleConfiguration;
+
   /// Configuration file to use in the new scraper. For more information, see [Scraper configuration](https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-collector-how-to.html#AMP-collector-configuration).
   late final pulumi.Output<String> scrapeConfiguration;
+
   /// Configuration block to specify where the managed scraper will collect metrics from. See `source` Block for details.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<ScraperSource?> source;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ScraperTimeouts?> timeouts;
@@ -2204,23 +2215,54 @@ class Scraper extends pulumi.CustomResource {
     ScraperArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/scraper:Scraper',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:amp/scraper:Scraper',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     alias = registerOutput<String?>('alias');
     arn = registerOutput<String>('arn');
-    destination = registerOutput<ScraperDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exporter = registerOutput<ScraperExporter?>('exporter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperExporter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<ScraperDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperDestination.fromMap),
+    );
+    exporter = registerOutput<ScraperExporter?>(
+      'exporter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperExporter.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    roleConfiguration = registerOutput<ScraperRoleConfiguration?>('roleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperRoleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roleConfiguration = registerOutput<ScraperRoleConfiguration?>(
+      'roleConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperRoleConfiguration.fromMap),
+    );
     scrapeConfiguration = registerOutput<String>('scrapeConfiguration');
-    source = registerOutput<ScraperSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ScraperTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ScraperSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScraperSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ScraperTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Scraper] resource's state with the given [name] and [id].
@@ -2242,23 +2284,54 @@ class Scraper extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/scraper:Scraper',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:amp/scraper:Scraper',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String?>('alias');
     arn = registerOutput<String>('arn');
-    destination = registerOutput<ScraperDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exporter = registerOutput<ScraperExporter?>('exporter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperExporter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<ScraperDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperDestination.fromMap),
+    );
+    exporter = registerOutput<ScraperExporter?>(
+      'exporter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperExporter.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    roleConfiguration = registerOutput<ScraperRoleConfiguration?>('roleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperRoleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roleConfiguration = registerOutput<ScraperRoleConfiguration?>(
+      'roleConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperRoleConfiguration.fromMap),
+    );
     scrapeConfiguration = registerOutput<String>('scrapeConfiguration');
-    source = registerOutput<ScraperSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ScraperTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ScraperSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScraperSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ScraperTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Scraper] resource.
@@ -2272,15 +2345,46 @@ class Scraper extends pulumi.CustomResource {
       ) {
     alias = registerOutput<String?>('alias');
     arn = registerOutput<String>('arn');
-    destination = registerOutput<ScraperDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exporter = registerOutput<ScraperExporter?>('exporter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperExporter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<ScraperDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperDestination.fromMap),
+    );
+    exporter = registerOutput<ScraperExporter?>(
+      'exporter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperExporter.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    roleConfiguration = registerOutput<ScraperRoleConfiguration?>('roleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperRoleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roleConfiguration = registerOutput<ScraperRoleConfiguration?>(
+      'roleConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperRoleConfiguration.fromMap),
+    );
     scrapeConfiguration = registerOutput<String>('scrapeConfiguration');
-    source = registerOutput<ScraperSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ScraperTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ScraperSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ScraperSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ScraperTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScraperTimeouts.fromMap),
+    );
   }
 }

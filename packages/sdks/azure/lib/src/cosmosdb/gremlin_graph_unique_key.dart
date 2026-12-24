@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GremlinGraphUniqueKey {
+class const GremlinGraphUniqueKey({
   /// A list of paths to use for this unique key. Changing this forces a new resource to be created.
-  final pulumi.Input<List<String>> paths;
-
-  /// Creates a new [GremlinGraphUniqueKey].
-  /// [paths] A list of paths to use for this unique key. Changing this forces a new resource to be created.
-  const GremlinGraphUniqueKey({
-    required this.paths,
-  });
-
+  required final pulumi.Input<List<String>> paths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'paths': paths,
-    };
+    return <String, dynamic>{'paths': paths};
   }
 
-  factory GremlinGraphUniqueKey.fromMap(Map<String, dynamic> map) {
-    return GremlinGraphUniqueKey(
-      paths: pulumi.Input.fromValue((map['paths'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      paths: pulumi.decodeInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

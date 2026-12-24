@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeidentifyTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_dlp_v2_get_deidentify_template_args_doc}
-class GetDeidentifyTemplateArgs {
-  final pulumi.Input<String> deidentifyTemplateId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDeidentifyTemplateArgs].
-  /// [deidentifyTemplateId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDeidentifyTemplateArgs({
-    required this.deidentifyTemplateId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDeidentifyTemplateArgs({
+  required final pulumi.Input<String> deidentifyTemplateId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deidentifyTemplateId': deidentifyTemplateId,
@@ -29,11 +19,14 @@ class GetDeidentifyTemplateArgs {
     };
   }
 
-  factory GetDeidentifyTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeidentifyTemplateArgs(
-      deidentifyTemplateId: pulumi.Input.fromValue(map['deidentifyTemplateId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deidentifyTemplateId: pulumi.decodeInput(
+        map['deidentifyTemplateId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

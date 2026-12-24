@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSapVirtualInstance.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sap_virtual_instance_args_doc}
-class GetSapVirtualInstanceArgs {
+class const GetSapVirtualInstanceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Virtual Instances for SAP solutions resource
-  final pulumi.Input<String> sapVirtualInstanceName;
-
-  /// Creates a new [GetSapVirtualInstanceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sapVirtualInstanceName] The name of the Virtual Instances for SAP solutions resource
-  const GetSapVirtualInstanceArgs({
-    required this.resourceGroupName,
-    required this.sapVirtualInstanceName,
-  });
-
+  required final pulumi.Input<String> sapVirtualInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSapVirtualInstanceArgs {
     };
   }
 
-  factory GetSapVirtualInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSapVirtualInstanceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sapVirtualInstanceName: pulumi.Input.fromValue(map['sapVirtualInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sapVirtualInstanceName: pulumi.decodeInput(
+        map['sapVirtualInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

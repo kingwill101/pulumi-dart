@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_approval_args.dart';
 import 'get_approval_result.dart';
 import 'get_community_args.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetApprovalResult> getApprovalOutput(
   GetApprovalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getApproval',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApprovalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getApproval',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApprovalResult.fromMap);
 }
 
 /// Get a CommunityResource
@@ -73,11 +76,13 @@ pulumi.Output<GetCommunityResult> getCommunityOutput(
   GetCommunityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getCommunity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommunityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getCommunity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommunityResult.fromMap);
 }
 
 /// Get a CommunityEndpointResource
@@ -104,11 +109,13 @@ pulumi.Output<GetCommunityEndpointResult> getCommunityEndpointOutput(
   GetCommunityEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getCommunityEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommunityEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getCommunityEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommunityEndpointResult.fromMap);
 }
 
 /// Get a DedicatedHubResource
@@ -135,11 +142,13 @@ pulumi.Output<GetDedicatedHubResult> getDedicatedHubOutput(
   GetDedicatedHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getDedicatedHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getDedicatedHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedHubResult.fromMap);
 }
 
 /// Get a EnclaveConnectionResource
@@ -166,11 +175,13 @@ pulumi.Output<GetEnclaveConnectionResult> getEnclaveConnectionOutput(
   GetEnclaveConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getEnclaveConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnclaveConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getEnclaveConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnclaveConnectionResult.fromMap);
 }
 
 /// Get a EnclaveEndpointResource
@@ -197,11 +208,13 @@ pulumi.Output<GetEnclaveEndpointResult> getEnclaveEndpointOutput(
   GetEnclaveEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getEnclaveEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnclaveEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getEnclaveEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnclaveEndpointResult.fromMap);
 }
 
 /// Get a TransitHubResource
@@ -228,11 +241,13 @@ pulumi.Output<GetTransitHubResult> getTransitHubOutput(
   GetTransitHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getTransitHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransitHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getTransitHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransitHubResult.fromMap);
 }
 
 /// Get a EnclaveResource
@@ -259,11 +274,13 @@ pulumi.Output<GetVirtualEnclaveResult> getVirtualEnclaveOutput(
   GetVirtualEnclaveArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getVirtualEnclave',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualEnclaveResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getVirtualEnclave',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualEnclaveResult.fromMap);
 }
 
 /// Get a WorkloadResource
@@ -290,9 +307,11 @@ pulumi.Output<GetWorkloadResult> getWorkloadOutput(
   GetWorkloadArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mission:getWorkload',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mission:getWorkload',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadResult.fromMap);
 }

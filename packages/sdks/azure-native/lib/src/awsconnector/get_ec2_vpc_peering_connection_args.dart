@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEc2VpcPeeringConnection.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_ec2_vpc_peering_connection_args_doc}
-class GetEc2VpcPeeringConnectionArgs {
+class const GetEc2VpcPeeringConnectionArgs({
   /// Name of Ec2VPCPeeringConnection
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEc2VpcPeeringConnectionArgs].
-  /// [name] Name of Ec2VPCPeeringConnection
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEc2VpcPeeringConnectionArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetEc2VpcPeeringConnectionArgs {
     };
   }
 
-  factory GetEc2VpcPeeringConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEc2VpcPeeringConnectionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

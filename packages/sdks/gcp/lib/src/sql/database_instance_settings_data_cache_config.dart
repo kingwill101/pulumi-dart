@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseInstanceSettingsDataCacheConfig {
+class const DatabaseInstanceSettingsDataCacheConfig({
   /// Whether data cache is enabled for the instance. Defaults to `true` for MYSQL Enterprise Plus and PostgreSQL Enterprise Plus instances only. For SQL Server Enterprise Plus instances it defaults to `false`.
-  final pulumi.Input<bool?>? dataCacheEnabled;
-
-  /// Creates a new [DatabaseInstanceSettingsDataCacheConfig].
-  /// [dataCacheEnabled] Whether data cache is enabled for the instance. Defaults to `true` for MYSQL Enterprise Plus and PostgreSQL Enterprise Plus instances only. For SQL Server Enterprise Plus instances it defaults to `false`.
-  const DatabaseInstanceSettingsDataCacheConfig({
-    this.dataCacheEnabled,
-  });
-
+  final pulumi.Input<bool?>? dataCacheEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataCacheEnabled': ?dataCacheEnabled,
-    };
+    return <String, dynamic>{'dataCacheEnabled': ?dataCacheEnabled};
   }
 
-  factory DatabaseInstanceSettingsDataCacheConfig.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstanceSettingsDataCacheConfig(
-      dataCacheEnabled: (() { final guardedValue = map['dataCacheEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataCacheEnabled: pulumi.decodeOptionalInput(
+        map['dataCacheEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

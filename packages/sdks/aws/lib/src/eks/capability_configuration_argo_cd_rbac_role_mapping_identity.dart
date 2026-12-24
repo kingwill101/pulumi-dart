@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CapabilityConfigurationArgoCdRbacRoleMappingIdentity {
+class const CapabilityConfigurationArgoCdRbacRoleMappingIdentity({
   /// Identity ID.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Identity type. Valid values: `SSO_USER`, `SSO_GROUP`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [CapabilityConfigurationArgoCdRbacRoleMappingIdentity].
-  /// [id] Identity ID.
-  /// [type] Identity type. Valid values: `SSO_USER`, `SSO_GROUP`.
-  const CapabilityConfigurationArgoCdRbacRoleMappingIdentity({
-    required this.id,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'type': type,
-    };
+    return <String, dynamic>{'id': id, 'type': type};
   }
 
-  factory CapabilityConfigurationArgoCdRbacRoleMappingIdentity.fromMap(Map<String, dynamic> map) {
-    return CapabilityConfigurationArgoCdRbacRoleMappingIdentity(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

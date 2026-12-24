@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SAML SP (service provider) configuration.
-class SamlSpConfigResponseCloudidentityV1beta1 {
+class const SamlSpConfigResponseCloudidentityV1beta1({
   /// The SAML **Assertion Consumer Service (ACS) URL** to be used for the IDP-initiated login. Assumed to accept response messages via the `HTTP-POST` binding.
-  final pulumi.Input<String> assertionConsumerServiceUri;
+  required final pulumi.Input<String> assertionConsumerServiceUri,
+
   /// The SAML **Entity ID** for this service provider.
-  final pulumi.Input<String> entityId;
-
-  /// Creates a new [SamlSpConfigResponseCloudidentityV1beta1].
-  /// [assertionConsumerServiceUri] The SAML **Assertion Consumer Service (ACS) URL** to be used for the IDP-initiated login. Assumed to accept response messages via the `HTTP-POST` binding.
-  /// [entityId] The SAML **Entity ID** for this service provider.
-  const SamlSpConfigResponseCloudidentityV1beta1({
-    required this.assertionConsumerServiceUri,
-    required this.entityId,
-  });
-
+  required final pulumi.Input<String> entityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assertionConsumerServiceUri': assertionConsumerServiceUri,
@@ -24,10 +17,13 @@ class SamlSpConfigResponseCloudidentityV1beta1 {
     };
   }
 
-  factory SamlSpConfigResponseCloudidentityV1beta1.fromMap(Map<String, dynamic> map) {
-    return SamlSpConfigResponseCloudidentityV1beta1(
-      assertionConsumerServiceUri: pulumi.Input.fromValue(map['assertionConsumerServiceUri'] as String),
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assertionConsumerServiceUri: pulumi.decodeInput(
+        map['assertionConsumerServiceUri'],
+        pulumi.decodeString,
+      ),
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
     );
   }
 }

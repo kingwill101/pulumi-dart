@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_execution_args.dart';
 import 'get_execution_result.dart';
 import 'get_execution_workflowexecutions_v1beta_args.dart';
@@ -24,17 +25,20 @@ pulumi.Output<GetExecutionResult> getExecutionOutput(
   GetExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:workflowexecutions/v1:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:workflowexecutions/v1:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionResult.fromMap);
 }
 
 /// Returns an execution of the given name.
 /// [args] Arguments passed to this invoke. {@macro pulumi_workflowexecutions_v1beta_get_execution_workflowexecutions_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExecutionWorkflowexecutionsV1betaResult> getExecutionWorkflowexecutionsV1beta(
+Future<GetExecutionWorkflowexecutionsV1betaResult>
+getExecutionWorkflowexecutionsV1beta(
   GetExecutionWorkflowexecutionsV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -47,13 +51,16 @@ Future<GetExecutionWorkflowexecutionsV1betaResult> getExecutionWorkflowexecution
   return GetExecutionWorkflowexecutionsV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetExecutionWorkflowexecutionsV1betaResult> getExecutionWorkflowexecutionsV1betaOutput(
+pulumi.Output<GetExecutionWorkflowexecutionsV1betaResult>
+getExecutionWorkflowexecutionsV1betaOutput(
   GetExecutionWorkflowexecutionsV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:workflowexecutions/v1beta:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionWorkflowexecutionsV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:workflowexecutions/v1beta:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionWorkflowexecutionsV1betaResult.fromMap);
 }

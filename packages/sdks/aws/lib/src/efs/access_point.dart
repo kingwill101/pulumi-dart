@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_point_args.dart';
 import 'access_point_posix_user.dart';
 import 'access_point_root_directory.dart';
@@ -131,19 +132,26 @@ import 'access_point_state.dart';
 class AccessPoint extends pulumi.CustomResource {
   /// ARN of the access point.
   late final pulumi.Output<String> arn;
+
   /// ARN of the file system.
   late final pulumi.Output<String> fileSystemArn;
+
   /// ID of the file system for which the access point is intended.
   late final pulumi.Output<String> fileSystemId;
   late final pulumi.Output<String> ownerId;
+
   /// Operating system user and group applied to all file system requests made using the access point. Detailed below.
   late final pulumi.Output<AccessPointPosixUser?> posixUser;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Directory on the Amazon EFS file system that the access point provides access to. Detailed below.
   late final pulumi.Output<AccessPointRootDirectory> rootDirectory;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -156,20 +164,40 @@ class AccessPoint extends pulumi.CustomResource {
     AccessPointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:efs/accessPoint:AccessPoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:efs/accessPoint:AccessPoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     fileSystemArn = registerOutput<String>('fileSystemArn');
     fileSystemId = registerOutput<String>('fileSystemId');
     ownerId = registerOutput<String>('ownerId');
-    posixUser = registerOutput<AccessPointPosixUser?>('posixUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointPosixUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixUser = registerOutput<AccessPointPosixUser?>(
+      'posixUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointPosixUser.fromMap),
+    );
     region = registerOutput<String>('region');
-    rootDirectory = registerOutput<AccessPointRootDirectory>('rootDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointRootDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rootDirectory = registerOutput<AccessPointRootDirectory>(
+      'rootDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointRootDirectory.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccessPoint] resource's state with the given [name] and [id].
@@ -191,20 +219,40 @@ class AccessPoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:efs/accessPoint:AccessPoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:efs/accessPoint:AccessPoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     fileSystemArn = registerOutput<String>('fileSystemArn');
     fileSystemId = registerOutput<String>('fileSystemId');
     ownerId = registerOutput<String>('ownerId');
-    posixUser = registerOutput<AccessPointPosixUser?>('posixUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointPosixUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixUser = registerOutput<AccessPointPosixUser?>(
+      'posixUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointPosixUser.fromMap),
+    );
     region = registerOutput<String>('region');
-    rootDirectory = registerOutput<AccessPointRootDirectory>('rootDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointRootDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rootDirectory = registerOutput<AccessPointRootDirectory>(
+      'rootDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointRootDirectory.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccessPoint] resource.
@@ -220,10 +268,30 @@ class AccessPoint extends pulumi.CustomResource {
     fileSystemArn = registerOutput<String>('fileSystemArn');
     fileSystemId = registerOutput<String>('fileSystemId');
     ownerId = registerOutput<String>('ownerId');
-    posixUser = registerOutput<AccessPointPosixUser?>('posixUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointPosixUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixUser = registerOutput<AccessPointPosixUser?>(
+      'posixUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointPosixUser.fromMap),
+    );
     region = registerOutput<String>('region');
-    rootDirectory = registerOutput<AccessPointRootDirectory>('rootDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPointRootDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rootDirectory = registerOutput<AccessPointRootDirectory>(
+      'rootDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPointRootDirectory.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

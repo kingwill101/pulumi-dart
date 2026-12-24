@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'module_args.dart';
 import 'module_management_network_profile.dart';
 import 'module_network_profile.dart';
@@ -780,22 +781,31 @@ import 'module_state.dart';
 class Module extends pulumi.CustomResource {
   /// The Azure Region where the Dedicated Hardware Security Module should exist. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<String> location;
+
   /// A `managementNetworkProfile` block as defined below.
   ///
   /// &gt; **Note:** The `managementNetworkProfile` should not be specified when `skuName` is `SafeNet Luna Network HSM A790`.
-  late final pulumi.Output<ModuleManagementNetworkProfile?> managementNetworkProfile;
+  late final pulumi.Output<ModuleManagementNetworkProfile?>
+  managementNetworkProfile;
+
   /// The name which should be used for this Dedicated Hardware Security Module. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkProfile` block as defined below.
   late final pulumi.Output<ModuleNetworkProfile> networkProfile;
+
   /// The name of the Resource Group where the Dedicated Hardware Security Module should exist. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU name of the dedicated hardware security module. Possible values are `payShield10K_LMK1_CPS60`,`payShield10K_LMK1_CPS250`,`payShield10K_LMK1_CPS2500`,`payShield10K_LMK2_CPS60`,`payShield10K_LMK2_CPS250`,`payShield10K_LMK2_CPS2500` and `SafeNet Luna Network HSM A790`. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<String> skuName;
+
   /// The ID of the stamp. Possible values are `stamp1` or `stamp2`. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<String?> stampId;
+
   /// A mapping of tags which should be assigned to the Dedicated Hardware Security Module.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies a list of Availability Zones in which this Dedicated Hardware Security Module should be located. Changing this forces a new Dedicated Hardware Security Module to be created.
   late final pulumi.Output<List<String>?> zones;
 
@@ -803,25 +813,44 @@ class Module extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Module]. {@macro pulumi_hsm_module_module_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Module(
-    String name, {
-    ModuleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:hsm/module:Module',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Module(String name, {ModuleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:hsm/module:Module',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     location = registerOutput<String>('location');
-    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>('managementNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleManagementNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>(
+      'managementNetworkProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModuleManagementNetworkProfile.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<ModuleNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<ModuleNetworkProfile>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModuleNetworkProfile.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     stampId = registerOutput<String?>('stampId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Module] resource's state with the given [name] and [id].
@@ -843,20 +872,42 @@ class Module extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hsm/module:Module',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hsm/module:Module',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
-    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>('managementNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleManagementNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>(
+      'managementNetworkProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModuleManagementNetworkProfile.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<ModuleNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<ModuleNetworkProfile>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModuleNetworkProfile.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     stampId = registerOutput<String?>('stampId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Module] resource.
@@ -869,13 +920,35 @@ class Module extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>('managementNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleManagementNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<ModuleNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementNetworkProfile = registerOutput<ModuleManagementNetworkProfile?>(
+      'managementNetworkProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ModuleManagementNetworkProfile.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<ModuleNetworkProfile>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModuleNetworkProfile.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     stampId = registerOutput<String?>('stampId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

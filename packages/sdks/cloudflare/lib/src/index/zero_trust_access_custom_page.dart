@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_custom_page_args.dart';
 import 'zero_trust_access_custom_page_state.dart';
 import 'zero_trust_access_custom_page_warning.dart';
@@ -153,17 +154,23 @@ import 'zero_trust_access_custom_page_warning.dart';
 class ZeroTrustAccessCustomPage extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Contract version of the page's Liquid template. Present (&gt;= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim.
   late final pulumi.Output<int> contractVersion;
+
   /// Custom page HTML.
   late final pulumi.Output<String> customHtml;
+
   /// Custom page name.
   late final pulumi.Output<String> name;
+
   /// Custom page type.
   /// Available values: "identityDenied", "forbidden", "login", "interstitial".
   late final pulumi.Output<String> type;
+
   /// UUID.
   late final pulumi.Output<String> uid;
+
   /// Advisory validation findings returned when creating or updating a template. Omitted when empty.
   late final pulumi.Output<List<ZeroTrustAccessCustomPageWarning>> warnings;
 
@@ -176,18 +183,27 @@ class ZeroTrustAccessCustomPage extends pulumi.CustomResource {
     ZeroTrustAccessCustomPageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessCustomPage:ZeroTrustAccessCustomPage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessCustomPage:ZeroTrustAccessCustomPage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     contractVersion = registerOutput<int>('contractVersion');
     customHtml = registerOutput<String>('customHtml');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
-    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>('warnings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessCustomPageWarning>(guardedValue, (value) => ZeroTrustAccessCustomPageWarning.fromMap((value as Map).cast<String, dynamic>())); });
+    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>(
+      'warnings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessCustomPageWarning.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustAccessCustomPage] resource's state with the given [name] and [id].
@@ -209,18 +225,27 @@ class ZeroTrustAccessCustomPage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessCustomPage:ZeroTrustAccessCustomPage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessCustomPage:ZeroTrustAccessCustomPage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     contractVersion = registerOutput<int>('contractVersion');
     customHtml = registerOutput<String>('customHtml');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
-    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>('warnings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessCustomPageWarning>(guardedValue, (value) => ZeroTrustAccessCustomPageWarning.fromMap((value as Map).cast<String, dynamic>())); });
+    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>(
+      'warnings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessCustomPageWarning.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustAccessCustomPage] resource.
@@ -235,9 +260,18 @@ class ZeroTrustAccessCustomPage extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     contractVersion = registerOutput<int>('contractVersion');
     customHtml = registerOutput<String>('customHtml');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
-    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>('warnings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessCustomPageWarning>(guardedValue, (value) => ZeroTrustAccessCustomPageWarning.fromMap((value as Map).cast<String, dynamic>())); });
+    warnings = registerOutput<List<ZeroTrustAccessCustomPageWarning>>(
+      'warnings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessCustomPageWarning.fromMap,
+        ),
+      ),
+    );
   }
 }

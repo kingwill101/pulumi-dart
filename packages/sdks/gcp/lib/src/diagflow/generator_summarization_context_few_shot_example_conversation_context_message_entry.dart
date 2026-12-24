@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry {
+class const GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry({
   /// Optional. Create time of the message entry.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// Optional. The language of the text.
-  final pulumi.Input<String?>? languageCode;
+  final pulumi.Input<String?>? languageCode,
+
   /// Optional. Participant role of the message.
   /// Possible values are: `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// Optional. Transcript content of the message.
-  final pulumi.Input<String?>? text;
-
-  /// Creates a new [GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry].
-  /// [createTime] Optional. Create time of the message entry.
-  /// [languageCode] Optional. The language of the text.
-  /// [role] Optional. Participant role of the message.
-  /// [text] Optional. Transcript content of the message.
-  const GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry({
-    this.createTime,
-    this.languageCode,
-    this.role,
-    this.text,
-  });
-
+  final pulumi.Input<String?>? text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -34,12 +25,18 @@ class GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry
     };
   }
 
-  factory GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry.fromMap(Map<String, dynamic> map) {
-    return GeneratorSummarizationContextFewShotExampleConversationContextMessageEntry(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      text: (() { final guardedValue = map['text']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      text: pulumi.decodeOptionalInput(map['text'], pulumi.decodeString),
     );
   }
 }

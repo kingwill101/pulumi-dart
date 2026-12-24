@@ -2,30 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GlossaryTermTermRelations {
+class const GlossaryTermTermRelations({
   /// String array that classifies the term relations.
-  final pulumi.Input<List<String>?>? classifies;
-  final pulumi.Input<List<String>?>? isAs;
-
-  /// Creates a new [GlossaryTermTermRelations].
-  /// [classifies] String array that classifies the term relations.
-  /// [isAs] Optional.
-  const GlossaryTermTermRelations({
-    this.classifies,
-    this.isAs,
-  });
-
+  final pulumi.Input<List<String>?>? classifies,
+  final pulumi.Input<List<String>?>? isAs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'classifies': ?classifies,
-      'isAs': ?isAs,
-    };
+    return <String, dynamic>{'classifies': ?classifies, 'isAs': ?isAs};
   }
 
-  factory GlossaryTermTermRelations.fromMap(Map<String, dynamic> map) {
-    return GlossaryTermTermRelations(
-      classifies: (() { final guardedValue = map['classifies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      isAs: (() { final guardedValue = map['isAs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classifies: pulumi.decodeOptionalInput(
+        map['classifies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isAs: pulumi.decodeOptionalInput(
+        map['isAs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -25,7 +25,7 @@ func ConstructorParameterDocs(property schemair.Property) string {
 
 func NullGuardedExpression(sourceExpr, resultExpr string) string {
 	return fmt.Sprintf(
-		"(() { final guardedValue = %s; if (guardedValue == null) return null; return %s; })()",
+		"switch (%s) { null => null, final guardedValue => %s }",
 		sourceExpr,
 		resultExpr,
 	)

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'anomaly_detector_args.dart';
 import 'anomaly_detector_configuration.dart';
 import 'anomaly_detector_missing_data_action.dart';
@@ -507,25 +508,35 @@ import 'anomaly_detector_timeouts.dart';
 class AnomalyDetector extends pulumi.CustomResource {
   /// Name of the anomaly detector.
   late final pulumi.Output<String> alias;
+
   /// ARN of the Anomaly Detector.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for the anomaly detector algorithm. See `configuration` below.
   late final pulumi.Output<AnomalyDetectorConfiguration> configuration;
+
   /// RFC3339 timestamp of when the anomaly detector was created.
   late final pulumi.Output<String> createdAt;
+
   /// Interval in seconds at which the anomaly detector evaluates data.
   late final pulumi.Output<int> evaluationIntervalInSeconds;
+
   /// Map of label key-value pairs used to scope the anomaly detector to specific time series.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Configuration block for the action to take when data is missing. See `missingDataAction` below.
   late final pulumi.Output<AnomalyDetectorMissingDataAction> missingDataAction;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AnomalyDetectorTimeouts?> timeouts;
+
   /// ID of the AMP workspace in which to create the anomaly detector.
   ///
   /// The following arguments are optional:
@@ -540,22 +551,58 @@ class AnomalyDetector extends pulumi.CustomResource {
     AnomalyDetectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/anomalyDetector:AnomalyDetector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:amp/anomalyDetector:AnomalyDetector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<AnomalyDetectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<AnomalyDetectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorConfiguration.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    evaluationIntervalInSeconds = registerOutput<int>('evaluationIntervalInSeconds');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>('missingDataAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorMissingDataAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationIntervalInSeconds = registerOutput<int>(
+      'evaluationIntervalInSeconds',
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>(
+      'missingDataAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorMissingDataAction.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AnomalyDetectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AnomalyDetectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnomalyDetectorTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -578,22 +625,58 @@ class AnomalyDetector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/anomalyDetector:AnomalyDetector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:amp/anomalyDetector:AnomalyDetector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<AnomalyDetectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<AnomalyDetectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorConfiguration.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    evaluationIntervalInSeconds = registerOutput<int>('evaluationIntervalInSeconds');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>('missingDataAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorMissingDataAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationIntervalInSeconds = registerOutput<int>(
+      'evaluationIntervalInSeconds',
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>(
+      'missingDataAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorMissingDataAction.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AnomalyDetectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AnomalyDetectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnomalyDetectorTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -608,15 +691,51 @@ class AnomalyDetector extends pulumi.CustomResource {
       ) {
     alias = registerOutput<String>('alias');
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<AnomalyDetectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<AnomalyDetectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorConfiguration.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    evaluationIntervalInSeconds = registerOutput<int>('evaluationIntervalInSeconds');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>('missingDataAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorMissingDataAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationIntervalInSeconds = registerOutput<int>(
+      'evaluationIntervalInSeconds',
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    missingDataAction = registerOutput<AnomalyDetectorMissingDataAction>(
+      'missingDataAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AnomalyDetectorMissingDataAction.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AnomalyDetectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnomalyDetectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AnomalyDetectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnomalyDetectorTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

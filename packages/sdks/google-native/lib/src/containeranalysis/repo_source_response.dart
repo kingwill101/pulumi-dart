@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RepoSource describes the location of the source in a Google Cloud Source Repository.
-class RepoSourceResponse {
+class const RepoSourceResponse({
   /// Name of the branch to build.
-  final pulumi.Input<String> branchName;
+  required final pulumi.Input<String> branchName,
+
   /// Explicit commit SHA to build.
-  final pulumi.Input<String> commitSha;
+  required final pulumi.Input<String> commitSha,
+
   /// ID of the project that owns the repo.
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Name of the repo.
-  final pulumi.Input<String> repoName;
+  required final pulumi.Input<String> repoName,
+
   /// Name of the tag to build.
-  final pulumi.Input<String> tagName;
-
-  /// Creates a new [RepoSourceResponse].
-  /// [branchName] Name of the branch to build.
-  /// [commitSha] Explicit commit SHA to build.
-  /// [project] ID of the project that owns the repo.
-  /// [repoName] Name of the repo.
-  /// [tagName] Name of the tag to build.
-  const RepoSourceResponse({
-    required this.branchName,
-    required this.commitSha,
-    required this.project,
-    required this.repoName,
-    required this.tagName,
-  });
-
+  required final pulumi.Input<String> tagName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branchName': branchName,
@@ -39,13 +29,13 @@ class RepoSourceResponse {
     };
   }
 
-  factory RepoSourceResponse.fromMap(Map<String, dynamic> map) {
-    return RepoSourceResponse(
-      branchName: pulumi.Input.fromValue(map['branchName'] as String),
-      commitSha: pulumi.Input.fromValue(map['commitSha'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      repoName: pulumi.Input.fromValue(map['repoName'] as String),
-      tagName: pulumi.Input.fromValue(map['tagName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branchName: pulumi.decodeInput(map['branchName'], pulumi.decodeString),
+      commitSha: pulumi.decodeInput(map['commitSha'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      repoName: pulumi.decodeInput(map['repoName'], pulumi.decodeString),
+      tagName: pulumi.decodeInput(map['tagName'], pulumi.decodeString),
     );
   }
 }

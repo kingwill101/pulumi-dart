@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDedicatedInferenceSizesSizeSizeCategory {
+class const GetDedicatedInferenceSizesSizeSizeCategory({
   /// The fleet name associated with the size category.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The display name of the size category.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDedicatedInferenceSizesSizeSizeCategory].
-  /// [fleetName] The fleet name associated with the size category.
-  /// [name] The display name of the size category.
-  const GetDedicatedInferenceSizesSizeSizeCategory({
-    required this.fleetName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fleetName': fleetName,
-      'name': name,
-    };
+    return <String, dynamic>{'fleetName': fleetName, 'name': name};
   }
 
-  factory GetDedicatedInferenceSizesSizeSizeCategory.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedInferenceSizesSizeSizeCategory(
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallApplicationRuleCollectionRuleProtocol {
+class const FirewallApplicationRuleCollectionRuleProtocol({
   /// Specify a port for the connection.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Specifies the type of connection. Possible values are `Http`, `Https` and `Mssql`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FirewallApplicationRuleCollectionRuleProtocol].
-  /// [port] Specify a port for the connection.
-  /// [type] Specifies the type of connection. Possible values are `Http`, `Https` and `Mssql`.
-  const FirewallApplicationRuleCollectionRuleProtocol({
-    required this.port,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': port,
-      'type': type,
-    };
+    return <String, dynamic>{'port': port, 'type': type};
   }
 
-  factory FirewallApplicationRuleCollectionRuleProtocol.fromMap(Map<String, dynamic> map) {
-    return FirewallApplicationRuleCollectionRuleProtocol(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

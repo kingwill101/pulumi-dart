@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AwsClusterControlPlaneAwsServicesAuthentication {
+class const AwsClusterControlPlaneAwsServicesAuthentication({
   /// The Amazon Resource Name (ARN) of the role that the Anthos Multi-Cloud API will assume when managing AWS resources on your account.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// Optional. An identifier for the assumed role session. When unspecified, it defaults to `multicloud-service-agent`.
-  final pulumi.Input<String?>? roleSessionName;
-
-  /// Creates a new [AwsClusterControlPlaneAwsServicesAuthentication].
-  /// [roleArn] The Amazon Resource Name (ARN) of the role that the Anthos Multi-Cloud API will assume when managing AWS resources on your account.
-  /// [roleSessionName] Optional. An identifier for the assumed role session. When unspecified, it defaults to `multicloud-service-agent`.
-  const AwsClusterControlPlaneAwsServicesAuthentication({
-    required this.roleArn,
-    this.roleSessionName,
-  });
-
+  final pulumi.Input<String?>? roleSessionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleArn': roleArn,
@@ -23,10 +16,13 @@ class AwsClusterControlPlaneAwsServicesAuthentication {
     };
   }
 
-  factory AwsClusterControlPlaneAwsServicesAuthentication.fromMap(Map<String, dynamic> map) {
-    return AwsClusterControlPlaneAwsServicesAuthentication(
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      roleSessionName: (() { final guardedValue = map['roleSessionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      roleSessionName: pulumi.decodeOptionalInput(
+        map['roleSessionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

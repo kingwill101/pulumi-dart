@@ -1,37 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_job_definition_node_property_node_range_property_container_volume_efs_volume_configuration_authorization_config.dart';
 
-class GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration {
+class const GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration({
   /// Authorization configuration details for the Amazon EFS file system. See `authorizationConfig` below.
-  final pulumi.Input<List<GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig>> authorizationConfigs;
+  required final pulumi.Input<
+    List<
+      GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig
+    >
+  >
+  authorizationConfigs,
+
   /// Amazon EFS file system ID to use.
-  final pulumi.Input<String> fileSystemId;
+  required final pulumi.Input<String> fileSystemId,
+
   /// Directory within the Amazon EFS file system to mount as the root directory inside the host.
-  final pulumi.Input<String> rootDirectory;
+  required final pulumi.Input<String> rootDirectory,
+
   /// Whether to enable encryption for Amazon EFS data in transit between the Amazon ECS host and the Amazon EFS server.
-  final pulumi.Input<String> transitEncryption;
+  required final pulumi.Input<String> transitEncryption,
+
   /// Port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server.
-  final pulumi.Input<int> transitEncryptionPort;
-
-  /// Creates a new [GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration].
-  /// [authorizationConfigs] Authorization configuration details for the Amazon EFS file system. See `authorizationConfig` below.
-  /// [fileSystemId] Amazon EFS file system ID to use.
-  /// [rootDirectory] Directory within the Amazon EFS file system to mount as the root directory inside the host.
-  /// [transitEncryption] Whether to enable encryption for Amazon EFS data in transit between the Amazon ECS host and the Amazon EFS server.
-  /// [transitEncryptionPort] Port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server.
-  const GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration({
-    required this.authorizationConfigs,
-    required this.fileSystemId,
-    required this.rootDirectory,
-    required this.transitEncryption,
-    required this.transitEncryptionPort,
-  });
-
+  required final pulumi.Input<int> transitEncryptionPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authorizationConfigs': pulumi.Input.mapInputValue<List<GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig>, List<Map<String, dynamic>>>(authorizationConfigs, (value) => pulumi.Input.encodeList<GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'authorizationConfigs':
+          pulumi.Input.mapInputValue<
+            List<
+              GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig
+            >,
+            List<Map<String, dynamic>>
+          >(
+            authorizationConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'fileSystemId': fileSystemId,
       'rootDirectory': rootDirectory,
       'transitEncryption': transitEncryption,
@@ -39,13 +48,32 @@ class GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfi
     };
   }
 
-  factory GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfiguration(
-      authorizationConfigs: pulumi.Input.fromValue(pulumi.Input.decodeList<GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig>(map['authorizationConfigs']!, (value) => GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig.fromMap((value as Map).cast<String, dynamic>()))),
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
-      rootDirectory: pulumi.Input.fromValue(map['rootDirectory'] as String),
-      transitEncryption: pulumi.Input.fromValue(map['transitEncryption'] as String),
-      transitEncryptionPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['transitEncryptionPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationConfigs: pulumi.decodeInput(
+        map['authorizationConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeEfsVolumeConfigurationAuthorizationConfig
+              .fromMap,
+        ),
+      ),
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      rootDirectory: pulumi.decodeInput(
+        map['rootDirectory'],
+        pulumi.decodeString,
+      ),
+      transitEncryption: pulumi.decodeInput(
+        map['transitEncryption'],
+        pulumi.decodeString,
+      ),
+      transitEncryptionPort: pulumi.decodeInput(
+        map['transitEncryptionPort'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

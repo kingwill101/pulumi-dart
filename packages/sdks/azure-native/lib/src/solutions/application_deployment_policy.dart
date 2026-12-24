@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed application deployment policy.
-class ApplicationDeploymentPolicy {
+class const ApplicationDeploymentPolicy({
   /// The managed application deployment mode.
-  final pulumi.Input<dynamic> deploymentMode;
-
-  /// Creates a new [ApplicationDeploymentPolicy].
-  /// [deploymentMode] The managed application deployment mode.
-  const ApplicationDeploymentPolicy({
-    required this.deploymentMode,
-  });
-
+  required final pulumi.Input<dynamic> deploymentMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentMode': deploymentMode,
-    };
+    return <String, dynamic>{'deploymentMode': deploymentMode};
   }
 
-  factory ApplicationDeploymentPolicy.fromMap(Map<String, dynamic> map) {
-    return ApplicationDeploymentPolicy(
-      deploymentMode: pulumi.Input.fromValue(map['deploymentMode']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentMode: pulumi.decodeInput(
+        map['deploymentMode'],
+        (value) => value,
+      ),
     );
   }
 }

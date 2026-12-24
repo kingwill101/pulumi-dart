@@ -6,60 +6,43 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ExternalKey.
 /// {@endtemplate}
 /// {@macro pulumi_kms_external_key_external_key_args_doc}
-class ExternalKeyArgs {
+class const ExternalKeyArgs({
   /// Whether to disable the policy lockout check performed when creating or updating the key's policy. Setting this value to `true` increases the risk that the key becomes unmanageable. For more information, refer to the scenario in the [Default Key Policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default-allow-root-enable-iam) section in the KMS Developer Guide. Defaults to `false`.
-  final pulumi.Input<bool?>? bypassPolicyLockoutSafetyCheck;
+  final pulumi.Input<bool?>? bypassPolicyLockoutSafetyCheck,
+
   /// Duration in days after which the key is deleted after destruction of the resource. Must be between `7` and `30` days. Defaults to `30`.
-  final pulumi.Input<int?>? deletionWindowInDays;
+  final pulumi.Input<int?>? deletionWindowInDays,
+
   /// Description of the key.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether the key is enabled. Keys pending import can only be `false`. Imported keys default to `true` unless expired.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Base64 encoded 256-bit symmetric encryption key material to import. The CMK is permanently associated with this key material. The same key material can be reimported, but you cannot import different key material.
-  final pulumi.Input<String?>? keyMaterialBase64;
+  final pulumi.Input<String?>? keyMaterialBase64,
+
   /// Whether the key contains a symmetric key or an asymmetric key pair and the encryption algorithms or signing algorithms that the key supports. Valid values: `SYMMETRIC_DEFAULT`, `RSA_2048`, `RSA_3072`, `RSA_4096`, `HMAC_224`, `HMAC_256`, `HMAC_384`, `HMAC_512`, `ECC_NIST_P256`, `ECC_NIST_P384`, `ECC_NIST_P521`, `ECC_SECG_P256K1`, `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`, or `SM2` (China Regions only). Defaults to `SYMMETRIC_DEFAULT`. For help with choosing a key spec, see the [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose.html).
-  final pulumi.Input<String?>? keySpec;
+  final pulumi.Input<String?>? keySpec,
+
   /// Intended use of the key. Valid values: `ENCRYPT_DECRYPT`, `SIGN_VERIFY`, or `GENERATE_VERIFY_MAC`. Defaults to `ENCRYPT_DECRYPT`.
-  final pulumi.Input<String?>? keyUsage;
+  final pulumi.Input<String?>? keyUsage,
+
   /// Whether the KMS key is a multi-Region (`true`) or regional (`false`) key. Defaults to `false`.
-  final pulumi.Input<bool?>? multiRegion;
+  final pulumi.Input<bool?>? multiRegion,
+
   /// Key policy JSON document. If you do not provide a key policy, AWS KMS attaches a default key policy to the CMK.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of tags to assign to the key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Time at which the imported key material expires. When the key material expires, AWS KMS deletes the key material and the CMK becomes unusable. If not specified, key material does not expire. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
-  final pulumi.Input<String?>? validTo;
-
-  /// Creates a new [ExternalKeyArgs].
-  /// [bypassPolicyLockoutSafetyCheck] Whether to disable the policy lockout check performed when creating or updating the key's policy. Setting this value to `true` increases the risk that the key becomes unmanageable. For more information, refer to the scenario in the [Default Key Policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default-allow-root-enable-iam) section in the KMS Developer Guide. Defaults to `false`.
-  /// [deletionWindowInDays] Duration in days after which the key is deleted after destruction of the resource. Must be between `7` and `30` days. Defaults to `30`.
-  /// [description] Description of the key.
-  /// [enabled] Whether the key is enabled. Keys pending import can only be `false`. Imported keys default to `true` unless expired.
-  /// [keyMaterialBase64] Base64 encoded 256-bit symmetric encryption key material to import. The CMK is permanently associated with this key material. The same key material can be reimported, but you cannot import different key material.
-  /// [keySpec] Whether the key contains a symmetric key or an asymmetric key pair and the encryption algorithms or signing algorithms that the key supports. Valid values: `SYMMETRIC_DEFAULT`, `RSA_2048`, `RSA_3072`, `RSA_4096`, `HMAC_224`, `HMAC_256`, `HMAC_384`, `HMAC_512`, `ECC_NIST_P256`, `ECC_NIST_P384`, `ECC_NIST_P521`, `ECC_SECG_P256K1`, `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`, or `SM2` (China Regions only). Defaults to `SYMMETRIC_DEFAULT`. For help with choosing a key spec, see the [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose.html).
-  /// [keyUsage] Intended use of the key. Valid values: `ENCRYPT_DECRYPT`, `SIGN_VERIFY`, or `GENERATE_VERIFY_MAC`. Defaults to `ENCRYPT_DECRYPT`.
-  /// [multiRegion] Whether the KMS key is a multi-Region (`true`) or regional (`false`) key. Defaults to `false`.
-  /// [policy] Key policy JSON document. If you do not provide a key policy, AWS KMS attaches a default key policy to the CMK.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of tags to assign to the key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [validTo] Time at which the imported key material expires. When the key material expires, AWS KMS deletes the key material and the CMK becomes unusable. If not specified, key material does not expire. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
-  const ExternalKeyArgs({
-    this.bypassPolicyLockoutSafetyCheck,
-    this.deletionWindowInDays,
-    this.description,
-    this.enabled,
-    this.keyMaterialBase64,
-    this.keySpec,
-    this.keyUsage,
-    this.multiRegion,
-    this.policy,
-    this.region,
-    this.tags,
-    this.validTo,
-  });
-
+  final pulumi.Input<String?>? validTo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bypassPolicyLockoutSafetyCheck': ?bypassPolicyLockoutSafetyCheck,
@@ -77,20 +60,41 @@ class ExternalKeyArgs {
     };
   }
 
-  factory ExternalKeyArgs.fromMap(Map<String, dynamic> map) {
-    return ExternalKeyArgs(
-      bypassPolicyLockoutSafetyCheck: (() { final guardedValue = map['bypassPolicyLockoutSafetyCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deletionWindowInDays: (() { final guardedValue = map['deletionWindowInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyMaterialBase64: (() { final guardedValue = map['keyMaterialBase64']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keySpec: (() { final guardedValue = map['keySpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyUsage: (() { final guardedValue = map['keyUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      multiRegion: (() { final guardedValue = map['multiRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      validTo: (() { final guardedValue = map['validTo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bypassPolicyLockoutSafetyCheck: pulumi.decodeOptionalInput(
+        map['bypassPolicyLockoutSafetyCheck'],
+        pulumi.decodeBool,
+      ),
+      deletionWindowInDays: pulumi.decodeOptionalInput(
+        map['deletionWindowInDays'],
+        pulumi.decodeInt,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      keyMaterialBase64: pulumi.decodeOptionalInput(
+        map['keyMaterialBase64'],
+        pulumi.decodeString,
+      ),
+      keySpec: pulumi.decodeOptionalInput(map['keySpec'], pulumi.decodeString),
+      keyUsage: pulumi.decodeOptionalInput(
+        map['keyUsage'],
+        pulumi.decodeString,
+      ),
+      multiRegion: pulumi.decodeOptionalInput(
+        map['multiRegion'],
+        pulumi.decodeBool,
+      ),
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      validTo: pulumi.decodeOptionalInput(map['validTo'], pulumi.decodeString),
     );
   }
 }

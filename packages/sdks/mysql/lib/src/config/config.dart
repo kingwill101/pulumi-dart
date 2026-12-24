@@ -87,7 +87,6 @@ class MysqlConfig {
   }
 
   bool get usernameIsSecret => _isSecret('username');
-
 }
 
 const config = MysqlConfig();

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the ARM Resource ID for the linked endpoints
-class CdnEndpointResponse {
+class const CdnEndpointResponse({
   /// ARM Resource ID string.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [CdnEndpointResponse].
-  /// [id] ARM Resource ID string.
-  const CdnEndpointResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory CdnEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return CdnEndpointResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

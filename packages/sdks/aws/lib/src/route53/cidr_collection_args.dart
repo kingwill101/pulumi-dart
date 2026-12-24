@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CidrCollection.
 /// {@endtemplate}
 /// {@macro pulumi_route53_cidr_collection_cidr_collection_args_doc}
-class CidrCollectionArgs {
+class const CidrCollectionArgs({
   /// Unique name for the CIDR collection.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CidrCollectionArgs].
-  /// [name] Unique name for the CIDR collection.
-  const CidrCollectionArgs({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory CidrCollectionArgs.fromMap(Map<String, dynamic> map) {
-    return CidrCollectionArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

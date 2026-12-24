@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentToolset {
+class const AgentToolset({
   /// The tools IDs to filter the toolset.
-  final pulumi.Input<List<String>?>? toolIds;
+  final pulumi.Input<List<String>?>? toolIds,
+
   /// The resource name of the toolset.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}`
-  final pulumi.Input<String> toolset;
-
-  /// Creates a new [AgentToolset].
-  /// [toolIds] The tools IDs to filter the toolset.
-  /// [toolset] The resource name of the toolset.
-  const AgentToolset({
-    this.toolIds,
-    required this.toolset,
-  });
-
+  required final pulumi.Input<String> toolset,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'toolIds': ?toolIds,
-      'toolset': toolset,
-    };
+    return <String, dynamic>{'toolIds': ?toolIds, 'toolset': toolset};
   }
 
-  factory AgentToolset.fromMap(Map<String, dynamic> map) {
-    return AgentToolset(
-      toolIds: (() { final guardedValue = map['toolIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      toolset: pulumi.Input.fromValue(map['toolset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      toolIds: pulumi.decodeOptionalInput(
+        map['toolIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      toolset: pulumi.decodeInput(map['toolset'], pulumi.decodeString),
     );
   }
 }

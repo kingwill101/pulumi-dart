@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_automated_backup_config.dart';
 import 'cluster_cross_cluster_replication_config.dart';
@@ -4907,25 +4908,33 @@ import 'cluster_zone_distribution_config.dart';
 class Cluster extends pulumi.CustomResource {
   /// Optional. The name of the ACL policy to attach to the cluster.
   late final pulumi.Output<String?> aclPolicy;
+
   /// Optional. The authorization mode of the Redis cluster. If not provided, auth feature is disabled for the cluster.
   /// Default value is `AUTH_MODE_DISABLED`.
   /// Possible values are: `AUTH_MODE_UNSPECIFIED`, `AUTH_MODE_IAM_AUTH`, `AUTH_MODE_DISABLED`, `AUTH_MODE_TOKEN_AUTH`.
   late final pulumi.Output<String?> authorizationMode;
+
   /// The automated backup config for a instance.
   /// Structure is documented below.
   late final pulumi.Output<ClusterAutomatedBackupConfig?> automatedBackupConfig;
+
   /// This field is used to determine the available maintenance versions for the self service update.
   late final pulumi.Output<List<String>> availableMaintenanceVersions;
+
   /// The backup collection full resource name.
   /// Example: projects/{project}/locations/{location}/backupCollections/{collection}
   late final pulumi.Output<String> backupCollection;
+
   /// The timestamp associated with the cluster creation request. A timestamp in
   /// RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional
   /// digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Cross cluster replication config
   /// Structure is documented below.
-  late final pulumi.Output<ClusterCrossClusterReplicationConfig> crossClusterReplicationConfig;
+  late final pulumi.Output<ClusterCrossClusterReplicationConfig>
+  crossClusterReplicationConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -4933,109 +4942,146 @@ class Cluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Indicates if the cluster is deletion protected or not.
   /// If the value if set to true, any delete cluster operation will fail.
   /// Default value is true.
   late final pulumi.Output<bool?> deletionProtectionEnabled;
+
   /// Output only. Endpoints created on each given network,
   /// for Redis clients to connect to the cluster.
   /// Currently only one endpoint is supported.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterDiscoveryEndpoint>> discoveryEndpoints;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// This field represents the actual maintenance version of the cluster.
   late final pulumi.Output<String> effectiveMaintenanceVersion;
+
   /// Backups stored in Cloud Storage buckets. The Cloud Storage buckets need to be the same region as the clusters.
   /// Structure is documented below.
   late final pulumi.Output<ClusterGcsSource?> gcsSource;
+
   /// Optional. Whether the ACL policy is in sync with the cluster.
   late final pulumi.Output<bool> isAclPolicyInSync;
+
   /// The KMS key used to encrypt the at-rest data of the cluster.
   late final pulumi.Output<String?> kmsKey;
+
   /// Resource labels to represent user provided metadata.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Maintenance policy for a cluster
   /// Structure is documented below.
   late final pulumi.Output<ClusterMaintenancePolicy?> maintenancePolicy;
+
   /// Upcoming maintenance schedule.
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterMaintenanceSchedule>> maintenanceSchedules;
+  late final pulumi.Output<List<ClusterMaintenanceSchedule>>
+  maintenanceSchedules;
+
   /// This field can be used to trigger self service update to indicate the desired maintenance version. The input to this field can be determined by the availableMaintenanceVersions field.
   /// *Note*: This field can only be specified when updating an existing cluster to a newer version. Downgrades are currently not supported!
   late final pulumi.Output<String?> maintenanceVersion;
+
   /// Backups that generated and managed by memorystore.
   /// Structure is documented below.
   late final pulumi.Output<ClusterManagedBackupSource?> managedBackupSource;
+
   /// Cluster's Certificate Authority. This field will only be populated if Redis Cluster's transitEncryptionMode is TRANSIT_ENCRYPTION_MODE_SERVER_AUTHENTICATION
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterManagedServerCa>> managedServerCas;
+
   /// Unique name of the resource in this scope including project and location using the form:
   /// projects/{projectId}/locations/{locationId}/clusters/{clusterId}
   late final pulumi.Output<String> name;
+
   /// The nodeType for the Redis cluster.
   /// If not provided, REDIS_HIGHMEM_MEDIUM will be used as default
   /// Possible values are: `REDIS_SHARED_CORE_NANO`, `REDIS_HIGHMEM_MEDIUM`, `REDIS_HIGHCPU_MEDIUM`, `REDIS_STANDARD_LARGE`, `REDIS_HIGHMEM_XLARGE`, `REDIS_HIGHMEM_2XLARGE`, `REDIS_STANDARD_SMALL`.
   late final pulumi.Output<String> nodeType;
+
   /// Persistence config (RDB, AOF) for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterPersistenceConfig> persistenceConfig;
+
   /// Output only. Redis memory precise size in GB for the entire cluster.
   late final pulumi.Output<double> preciseSizeGb;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Required. Each PscConfig configures the consumer network where two
   /// network addresses will be designated to the cluster for client access.
   /// Currently, only one PscConfig is supported.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterPscConfig>?> pscConfigs;
+
   /// Output only. PSC connections for discovery of the cluster topology and accessing the cluster.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterPscConnection>> pscConnections;
+
   /// Service attachment details to configure Psc connections.
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterPscServiceAttachment>> pscServiceAttachments;
+  late final pulumi.Output<List<ClusterPscServiceAttachment>>
+  pscServiceAttachments;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Configure Redis Cluster behavior using a subset of native Redis configuration parameters.
   /// Please check Memorystore documentation for the list of supported parameters:
   /// https://cloud.google.com/memorystore/docs/cluster/supported-instance-configurations
   late final pulumi.Output<Map<String, String>?> redisConfigs;
+
   /// The name of the region of the Redis cluster.
   late final pulumi.Output<String> region;
+
   /// Optional. The number of replica nodes per shard.
   late final pulumi.Output<int?> replicaCount;
+
   /// The serverCaMode for the TLS enabled Redis cluster.
   /// If not provided, SERVER_CA_MODE_GOOGLE_MANAGED_PER_INSTANCE_CA will be used as default
   /// Possible values are: `SERVER_CA_MODE_GOOGLE_MANAGED_PER_INSTANCE_CA`, `SERVER_CA_MODE_GOOGLE_MANAGED_SHARED_CA`, `SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA`, `SERVER_CA_MODE_UNSPECIFIED`.
   late final pulumi.Output<String> serverCaMode;
+
   /// The resource name of the server CA pool for an instance with SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA
   /// as the server_ca_mode.
   /// Format: projects/{project}/locations/{region}/caPools/{caPoolId}
   late final pulumi.Output<String?> serverCaPool;
+
   /// Required. Number of shards for the Redis cluster.
   late final pulumi.Output<int> shardCount;
+
   /// Output only. Redis memory size in GB for the entire cluster.
   late final pulumi.Output<int> sizeGb;
+
   /// The current state of this cluster. Can be CREATING, READY, UPDATING, DELETING and SUSPENDED
   late final pulumi.Output<String> state;
+
   /// Output only. Additional information about the current state of the cluster.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterStateInfo>> stateInfos;
+
   /// Optional. The in-transit encryption for the Redis cluster.
   /// If not provided, encryption is disabled for the cluster.
   /// Default value is `TRANSIT_ENCRYPTION_MODE_DISABLED`.
   /// Possible values are: `TRANSIT_ENCRYPTION_MODE_UNSPECIFIED`, `TRANSIT_ENCRYPTION_MODE_DISABLED`, `TRANSIT_ENCRYPTION_MODE_SERVER_AUTHENTICATION`.
   late final pulumi.Output<String?> transitEncryptionMode;
+
   /// System assigned, unique identifier for the cluster.
   late final pulumi.Output<String> uid;
+
   /// Immutable. Zone distribution config for Memorystore Redis cluster.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterZoneDistributionConfig> zoneDistributionConfig;
+  late final pulumi.Output<ClusterZoneDistributionConfig>
+  zoneDistributionConfig;
 
   /// Creates a new [Cluster].
   /// [name] The Pulumi resource name.
@@ -5046,43 +5092,148 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:redis/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String?>('authorizationMode');
-    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossClusterReplicationConfig = registerOutput<ClusterCrossClusterReplicationConfig>('crossClusterReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCrossClusterReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossClusterReplicationConfig =
+        registerOutput<ClusterCrossClusterReplicationConfig>(
+          'crossClusterReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterCrossClusterReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDiscoveryEndpoint>(guardedValue, (value) => ClusterDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    gcsSource = registerOutput<ClusterGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    gcsSource = registerOutput<ClusterGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcsSource.fromMap),
+    );
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMaintenanceSchedule>(guardedValue, (value) => ClusterMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<ClusterManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<ClusterManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterManagedServerCa>(guardedValue, (value) => ClusterManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
+    managedBackupSource = registerOutput<ClusterManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<ClusterManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterManagedServerCa.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<ClusterPersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<ClusterPersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPersistenceConfig.fromMap),
+    );
     preciseSizeGb = registerOutput<double>('preciseSizeGb');
     project = registerOutput<String>('project');
-    pscConfigs = registerOutput<List<ClusterPscConfig>?>('pscConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConfig>(guardedValue, (value) => ClusterPscConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    pscConnections = registerOutput<List<ClusterPscConnection>>('pscConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConnection>(guardedValue, (value) => ClusterPscConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>('pscServiceAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscServiceAttachment>(guardedValue, (value) => ClusterPscServiceAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    redisConfigs = registerOutput<Map<String, String>?>('redisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pscConfigs = registerOutput<List<ClusterPscConfig>?>(
+      'pscConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConfig.fromMap),
+      ),
+    );
+    pscConnections = registerOutput<List<ClusterPscConnection>>(
+      'pscConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConnection.fromMap),
+      ),
+    );
+    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>(
+      'pscServiceAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPscServiceAttachment.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    redisConfigs = registerOutput<Map<String, String>?>(
+      'redisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     replicaCount = registerOutput<int?>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
@@ -5090,10 +5241,22 @@ class Cluster extends pulumi.CustomResource {
     shardCount = registerOutput<int>('shardCount');
     sizeGb = registerOutput<int>('sizeGb');
     state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<ClusterStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStateInfo>(guardedValue, (value) => ClusterStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<ClusterStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String?>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
-    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -5115,42 +5278,147 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:redis/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String?>('authorizationMode');
-    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossClusterReplicationConfig = registerOutput<ClusterCrossClusterReplicationConfig>('crossClusterReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCrossClusterReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossClusterReplicationConfig =
+        registerOutput<ClusterCrossClusterReplicationConfig>(
+          'crossClusterReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterCrossClusterReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDiscoveryEndpoint>(guardedValue, (value) => ClusterDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    gcsSource = registerOutput<ClusterGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    gcsSource = registerOutput<ClusterGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcsSource.fromMap),
+    );
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMaintenanceSchedule>(guardedValue, (value) => ClusterMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<ClusterManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<ClusterManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterManagedServerCa>(guardedValue, (value) => ClusterManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
+    managedBackupSource = registerOutput<ClusterManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<ClusterManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterManagedServerCa.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<ClusterPersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<ClusterPersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPersistenceConfig.fromMap),
+    );
     preciseSizeGb = registerOutput<double>('preciseSizeGb');
     project = registerOutput<String>('project');
-    pscConfigs = registerOutput<List<ClusterPscConfig>?>('pscConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConfig>(guardedValue, (value) => ClusterPscConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    pscConnections = registerOutput<List<ClusterPscConnection>>('pscConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConnection>(guardedValue, (value) => ClusterPscConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>('pscServiceAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscServiceAttachment>(guardedValue, (value) => ClusterPscServiceAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    redisConfigs = registerOutput<Map<String, String>?>('redisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pscConfigs = registerOutput<List<ClusterPscConfig>?>(
+      'pscConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConfig.fromMap),
+      ),
+    );
+    pscConnections = registerOutput<List<ClusterPscConnection>>(
+      'pscConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConnection.fromMap),
+      ),
+    );
+    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>(
+      'pscServiceAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPscServiceAttachment.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    redisConfigs = registerOutput<Map<String, String>?>(
+      'redisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     replicaCount = registerOutput<int?>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
@@ -5158,10 +5426,22 @@ class Cluster extends pulumi.CustomResource {
     shardCount = registerOutput<int>('shardCount');
     sizeGb = registerOutput<int>('sizeGb');
     this.state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<ClusterStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStateInfo>(guardedValue, (value) => ClusterStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<ClusterStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String?>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
-    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -5171,40 +5451,145 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     aclPolicy = registerOutput<String?>('aclPolicy');
     authorizationMode = registerOutput<String?>('authorizationMode');
-    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>('automatedBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    availableMaintenanceVersions = registerOutput<List<String>>('availableMaintenanceVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    automatedBackupConfig = registerOutput<ClusterAutomatedBackupConfig?>(
+      'automatedBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupConfig.fromMap,
+      ),
+    );
+    availableMaintenanceVersions = registerOutput<List<String>>(
+      'availableMaintenanceVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     backupCollection = registerOutput<String>('backupCollection');
     createTime = registerOutput<String>('createTime');
-    crossClusterReplicationConfig = registerOutput<ClusterCrossClusterReplicationConfig>('crossClusterReplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCrossClusterReplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    crossClusterReplicationConfig =
+        registerOutput<ClusterCrossClusterReplicationConfig>(
+          'crossClusterReplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterCrossClusterReplicationConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>('discoveryEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDiscoveryEndpoint>(guardedValue, (value) => ClusterDiscoveryEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    effectiveMaintenanceVersion = registerOutput<String>('effectiveMaintenanceVersion');
-    gcsSource = registerOutput<ClusterGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    discoveryEndpoints = registerOutput<List<ClusterDiscoveryEndpoint>>(
+      'discoveryEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDiscoveryEndpoint.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    effectiveMaintenanceVersion = registerOutput<String>(
+      'effectiveMaintenanceVersion',
+    );
+    gcsSource = registerOutput<ClusterGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcsSource.fromMap),
+    );
     isAclPolicyInSync = registerOutput<bool>('isAclPolicyInSync');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>('maintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMaintenanceSchedule>(guardedValue, (value) => ClusterMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    maintenanceSchedules = registerOutput<List<ClusterMaintenanceSchedule>>(
+      'maintenanceSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMaintenanceSchedule.fromMap),
+      ),
+    );
     maintenanceVersion = registerOutput<String?>('maintenanceVersion');
-    managedBackupSource = registerOutput<ClusterManagedBackupSource?>('managedBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedServerCas = registerOutput<List<ClusterManagedServerCa>>('managedServerCas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterManagedServerCa>(guardedValue, (value) => ClusterManagedServerCa.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    managedBackupSource = registerOutput<ClusterManagedBackupSource?>(
+      'managedBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterManagedBackupSource.fromMap),
+    );
+    managedServerCas = registerOutput<List<ClusterManagedServerCa>>(
+      'managedServerCas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterManagedServerCa.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     nodeType = registerOutput<String>('nodeType');
-    persistenceConfig = registerOutput<ClusterPersistenceConfig>('persistenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPersistenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    persistenceConfig = registerOutput<ClusterPersistenceConfig>(
+      'persistenceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPersistenceConfig.fromMap),
+    );
     preciseSizeGb = registerOutput<double>('preciseSizeGb');
     project = registerOutput<String>('project');
-    pscConfigs = registerOutput<List<ClusterPscConfig>?>('pscConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConfig>(guardedValue, (value) => ClusterPscConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    pscConnections = registerOutput<List<ClusterPscConnection>>('pscConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscConnection>(guardedValue, (value) => ClusterPscConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>('pscServiceAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPscServiceAttachment>(guardedValue, (value) => ClusterPscServiceAttachment.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    redisConfigs = registerOutput<Map<String, String>?>('redisConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pscConfigs = registerOutput<List<ClusterPscConfig>?>(
+      'pscConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConfig.fromMap),
+      ),
+    );
+    pscConnections = registerOutput<List<ClusterPscConnection>>(
+      'pscConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterPscConnection.fromMap),
+      ),
+    );
+    pscServiceAttachments = registerOutput<List<ClusterPscServiceAttachment>>(
+      'pscServiceAttachments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPscServiceAttachment.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    redisConfigs = registerOutput<Map<String, String>?>(
+      'redisConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     replicaCount = registerOutput<int?>('replicaCount');
     serverCaMode = registerOutput<String>('serverCaMode');
@@ -5212,9 +5597,21 @@ class Cluster extends pulumi.CustomResource {
     shardCount = registerOutput<int>('shardCount');
     sizeGb = registerOutput<int>('sizeGb');
     state = registerOutput<String>('state');
-    stateInfos = registerOutput<List<ClusterStateInfo>>('stateInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStateInfo>(guardedValue, (value) => ClusterStateInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    stateInfos = registerOutput<List<ClusterStateInfo>>(
+      'stateInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterStateInfo.fromMap),
+      ),
+    );
     transitEncryptionMode = registerOutput<String?>('transitEncryptionMode');
     uid = registerOutput<String>('uid');
-    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>('zoneDistributionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterZoneDistributionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDistributionConfig = registerOutput<ClusterZoneDistributionConfig>(
+      'zoneDistributionConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterZoneDistributionConfig.fromMap,
+      ),
+    );
   }
 }

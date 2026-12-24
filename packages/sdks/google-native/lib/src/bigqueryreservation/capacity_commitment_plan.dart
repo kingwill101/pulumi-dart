@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Capacity commitment commitment plan.
-enum CapacityCommitmentPlan implements pulumi.PulumiEnum<String> {
+enum CapacityCommitmentPlan(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   commitmentPlanUnspecified("COMMITMENT_PLAN_UNSPECIFIED"),
   flex("FLEX"),
   flexFlatRate("FLEX_FLAT_RATE"),
@@ -13,16 +14,17 @@ enum CapacityCommitmentPlan implements pulumi.PulumiEnum<String> {
   threeYear("THREE_YEAR"),
   none("NONE");
 
-  const CapacityCommitmentPlan(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CapacityCommitmentPlan fromValue(String value) {
-    for (final item in CapacityCommitmentPlan.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CapacityCommitmentPlan value: $value');
-  }
+  static CapacityCommitmentPlan fromValue(String value) => switch (value) {
+    "COMMITMENT_PLAN_UNSPECIFIED" => .commitmentPlanUnspecified,
+    "FLEX" => .flex,
+    "FLEX_FLAT_RATE" => .flexFlatRate,
+    "TRIAL" => .trial,
+    "MONTHLY" => .monthly,
+    "MONTHLY_FLAT_RATE" => .monthlyFlatRate,
+    "ANNUAL" => .annual,
+    "ANNUAL_FLAT_RATE" => .annualFlatRate,
+    "THREE_YEAR" => .threeYear,
+    "NONE" => .none,
+    _ => throw ArgumentError('Unknown CapacityCommitmentPlan value: $value'),
+  };
 }

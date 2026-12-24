@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork {
-  final pulumi.Input<String> expirationTime;
+class const GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork({
+  required final pulumi.Input<String> expirationTime,
+
   /// The name of the instance.
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork].
-  /// [expirationTime] Required.
-  /// [name] The name of the instance.
-  /// [value] Required.
-  const GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork({
-    required this.expirationTime,
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTime': expirationTime,
@@ -26,11 +17,14 @@ class GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork {
     };
   }
 
-  factory GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceSettingIpConfigurationAuthorizedNetwork(
-      expirationTime: pulumi.Input.fromValue(map['expirationTime'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTime: pulumi.decodeInput(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

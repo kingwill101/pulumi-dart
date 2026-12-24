@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDebugToken.
 /// {@endtemplate}
 /// {@macro pulumi_firebaseappcheck_v1_get_debug_token_args_doc}
-class GetDebugTokenArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> debugTokenId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDebugTokenArgs].
-  /// [appId] Required.
-  /// [debugTokenId] Required.
-  /// [project] Optional.
-  const GetDebugTokenArgs({
-    required this.appId,
-    required this.debugTokenId,
-    this.project,
-  });
-
+class const GetDebugTokenArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> debugTokenId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -29,11 +19,14 @@ class GetDebugTokenArgs {
     };
   }
 
-  factory GetDebugTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetDebugTokenArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      debugTokenId: pulumi.Input.fromValue(map['debugTokenId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      debugTokenId: pulumi.decodeInput(
+        map['debugTokenId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

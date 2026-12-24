@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig {
+class const ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig({
   /// Whether or not to enable GKE Auto-Monitoring. Supported values include: `ALL`, `NONE`.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig].
-  /// [scope] Whether or not to enable GKE Auto-Monitoring. Supported values include: `ALL`, `NONE`.
-  const ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig({
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scope': scope,
-    };
+    return <String, dynamic>{'scope': scope};
   }
 
-  factory ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterMonitoringConfigManagedPrometheusAutoMonitoringConfig(
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(scope: pulumi.decodeInput(map['scope'], pulumi.decodeString));
   }
 }

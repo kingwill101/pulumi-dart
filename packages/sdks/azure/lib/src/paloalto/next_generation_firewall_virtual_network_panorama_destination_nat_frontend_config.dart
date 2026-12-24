@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig {
+class const NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig({
   /// The port on which to receive traffic.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// The ID of the Public IP Address on which to receive traffic.
   ///
   /// &gt; **Note:** This must be an Azure Public IP address ID also specified in the `publicIpAddressIds` list.
-  final pulumi.Input<String> publicIpAddressId;
-
-  /// Creates a new [NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig].
-  /// [port] The port on which to receive traffic.
-  /// [publicIpAddressId] The ID of the Public IP Address on which to receive traffic.
-  const NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig({
-    required this.port,
-    required this.publicIpAddressId,
-  });
-
+  required final pulumi.Input<String> publicIpAddressId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': port,
@@ -25,10 +18,13 @@ class NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig {
     };
   }
 
-  factory NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig.fromMap(Map<String, dynamic> map) {
-    return NextGenerationFirewallVirtualNetworkPanoramaDestinationNatFrontendConfig(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      publicIpAddressId: pulumi.Input.fromValue(map['publicIpAddressId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      publicIpAddressId: pulumi.decodeInput(
+        map['publicIpAddressId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

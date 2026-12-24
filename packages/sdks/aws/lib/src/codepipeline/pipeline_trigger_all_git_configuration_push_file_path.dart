@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineTriggerAllGitConfigurationPushFilePath {
+class const PipelineTriggerAllGitConfigurationPushFilePath({
   /// A list of patterns of Git repository file paths that, when a commit is pushed, are to be excluded from starting the pipeline.
-  final pulumi.Input<List<String>?>? excludes;
+  final pulumi.Input<List<String>?>? excludes,
+
   /// A list of patterns of Git repository file paths that, when a commit is pushed, are to be included as criteria that starts the pipeline.
-  final pulumi.Input<List<String>?>? includes;
-
-  /// Creates a new [PipelineTriggerAllGitConfigurationPushFilePath].
-  /// [excludes] A list of patterns of Git repository file paths that, when a commit is pushed, are to be excluded from starting the pipeline.
-  /// [includes] A list of patterns of Git repository file paths that, when a commit is pushed, are to be included as criteria that starts the pipeline.
-  const PipelineTriggerAllGitConfigurationPushFilePath({
-    this.excludes,
-    this.includes,
-  });
-
+  final pulumi.Input<List<String>?>? includes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'excludes': ?excludes,
-      'includes': ?includes,
-    };
+    return <String, dynamic>{'excludes': ?excludes, 'includes': ?includes};
   }
 
-  factory PipelineTriggerAllGitConfigurationPushFilePath.fromMap(Map<String, dynamic> map) {
-    return PipelineTriggerAllGitConfigurationPushFilePath(
-      excludes: (() { final guardedValue = map['excludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includes: (() { final guardedValue = map['includes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludes: pulumi.decodeOptionalInput(
+        map['excludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includes: pulumi.decodeOptionalInput(
+        map['includes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnectedEnvironmentsCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_connected_environments_certificate_args_doc}
-class GetConnectedEnvironmentsCertificateArgs {
+class const GetConnectedEnvironmentsCertificateArgs({
   /// Name of the Certificate.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// Name of the Connected Environment.
-  final pulumi.Input<String> connectedEnvironmentName;
+  required final pulumi.Input<String> connectedEnvironmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConnectedEnvironmentsCertificateArgs].
-  /// [certificateName] Name of the Certificate.
-  /// [connectedEnvironmentName] Name of the Connected Environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConnectedEnvironmentsCertificateArgs({
-    required this.certificateName,
-    required this.connectedEnvironmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -32,11 +24,20 @@ class GetConnectedEnvironmentsCertificateArgs {
     };
   }
 
-  factory GetConnectedEnvironmentsCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectedEnvironmentsCertificateArgs(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      connectedEnvironmentName: pulumi.Input.fromValue(map['connectedEnvironmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      connectedEnvironmentName: pulumi.decodeInput(
+        map['connectedEnvironmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

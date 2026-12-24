@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Microsoft EntraID client application secrets
-class ClientApplicationSecretsContractResponseEntra {
+class const ClientApplicationSecretsContractResponseEntra({
   /// EntraID client application secret
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// EntraID client application secret expiration date.
-  final pulumi.Input<String> expiresAt;
-
-  /// Creates a new [ClientApplicationSecretsContractResponseEntra].
-  /// [clientSecret] EntraID client application secret
-  /// [expiresAt] EntraID client application secret expiration date.
-  const ClientApplicationSecretsContractResponseEntra({
-    this.clientSecret,
-    required this.expiresAt,
-  });
-
+  required final pulumi.Input<String> expiresAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientSecret': ?clientSecret,
@@ -24,10 +17,13 @@ class ClientApplicationSecretsContractResponseEntra {
     };
   }
 
-  factory ClientApplicationSecretsContractResponseEntra.fromMap(Map<String, dynamic> map) {
-    return ClientApplicationSecretsContractResponseEntra(
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiresAt: pulumi.Input.fromValue(map['expiresAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      expiresAt: pulumi.decodeInput(map['expiresAt'], pulumi.decodeString),
     );
   }
 }

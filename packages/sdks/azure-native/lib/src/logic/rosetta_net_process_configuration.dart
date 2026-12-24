@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rosetta_net_pip_activity_settings_response.dart';
 import 'rosetta_net_pip_role_settings_response.dart';
 import 'rosetta_net_process_configuration_args.dart';
@@ -487,33 +488,50 @@ import 'rosetta_net_process_configuration_args.dart';
 /// ```
 class RosettaNetProcessConfiguration extends pulumi.CustomResource {
   /// The RosettaNet process configuration activity settings.
-  late final pulumi.Output<RosettaNetPipActivitySettingsResponse> activitySettings;
+  late final pulumi.Output<RosettaNetPipActivitySettingsResponse>
+  activitySettings;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The changed time.
   late final pulumi.Output<String> changedTime;
+
   /// The created time.
   late final pulumi.Output<String> createdTime;
+
   /// The integration account RosettaNet ProcessConfiguration properties.
   late final pulumi.Output<String?> description;
+
   /// The RosettaNet initiator role settings.
-  late final pulumi.Output<RosettaNetPipRoleSettingsResponse> initiatorRoleSettings;
+  late final pulumi.Output<RosettaNetPipRoleSettingsResponse>
+  initiatorRoleSettings;
+
   /// The resource location.
   late final pulumi.Output<String?> location;
+
   /// The metadata.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// Gets the resource name.
   late final pulumi.Output<String> name;
+
   /// The integration account RosettaNet process code.
   late final pulumi.Output<String> processCode;
+
   /// The integration account RosettaNet process name.
   late final pulumi.Output<String> processName;
+
   /// The integration account RosettaNet process version.
   late final pulumi.Output<String> processVersion;
+
   /// The RosettaNet responder role settings.
-  late final pulumi.Output<RosettaNetPipRoleSettingsResponse> responderRoleSettings;
+  late final pulumi.Output<RosettaNetPipRoleSettingsResponse>
+  responderRoleSettings;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Gets the resource type.
   late final pulumi.Output<String> type;
 
@@ -526,25 +544,55 @@ class RosettaNetProcessConfiguration extends pulumi.CustomResource {
     RosettaNetProcessConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:logic:RosettaNetProcessConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activitySettings = registerOutput<RosettaNetPipActivitySettingsResponse>('activitySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipActivitySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:logic:RosettaNetProcessConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activitySettings = registerOutput<RosettaNetPipActivitySettingsResponse>(
+      'activitySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipActivitySettingsResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     changedTime = registerOutput<String>('changedTime');
     createdTime = registerOutput<String>('createdTime');
     description = registerOutput<String?>('description');
-    initiatorRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>('initiatorRoleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    initiatorRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>(
+      'initiatorRoleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     processCode = registerOutput<String>('processCode');
     processName = registerOutput<String>('processName');
     processVersion = registerOutput<String>('processVersion');
-    responderRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>('responderRoleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    responderRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>(
+      'responderRoleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -557,20 +605,50 @@ class RosettaNetProcessConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    activitySettings = registerOutput<RosettaNetPipActivitySettingsResponse>('activitySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipActivitySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activitySettings = registerOutput<RosettaNetPipActivitySettingsResponse>(
+      'activitySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipActivitySettingsResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     changedTime = registerOutput<String>('changedTime');
     createdTime = registerOutput<String>('createdTime');
     description = registerOutput<String?>('description');
-    initiatorRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>('initiatorRoleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    initiatorRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>(
+      'initiatorRoleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     processCode = registerOutput<String>('processCode');
     processName = registerOutput<String>('processName');
     processVersion = registerOutput<String>('processVersion');
-    responderRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>('responderRoleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    responderRoleSettings = registerOutput<RosettaNetPipRoleSettingsResponse>(
+      'responderRoleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

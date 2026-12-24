@@ -1,62 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_address_map_ip.dart';
 import 'get_address_map_membership.dart';
 
 /// Result data returned by getAddressMap.
-class GetAddressMapResult {
+class const GetAddressMapResult({
   /// Identifier of a Cloudflare account.
-  final String? accountId;
+  final String? accountId,
+
   /// Identifier of an Address Map.
-  final String? addressMapId;
+  final String? addressMapId,
+
   /// If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps.
-  final bool? canDelete;
+  final bool? canDelete,
+
   /// If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps.
-  final bool? canModifyIps;
-  final String? createdAt;
+  final bool? canModifyIps,
+  final String? createdAt,
+
   /// If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
-  final String? defaultSni;
+  final String? defaultSni,
+
   /// An optional description field which may be used to describe the types of IPs or zones on the map.
-  final String? description;
+  final String? description,
+
   /// Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Identifier of an Address Map.
-  final String? id;
+  final String? id,
+
   /// The set of IPs on the Address Map.
-  final List<GetAddressMapIp>? ips;
+  final List<GetAddressMapIp>? ips,
+
   /// Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
-  final List<GetAddressMapMembership>? memberships;
-  final String? modifiedAt;
-
-  /// Creates a new [GetAddressMapResult].
-  /// [accountId] Identifier of a Cloudflare account.
-  /// [addressMapId] Identifier of an Address Map.
-  /// [canDelete] If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps.
-  /// [canModifyIps] If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps.
-  /// [createdAt] Optional.
-  /// [defaultSni] If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
-  /// [description] An optional description field which may be used to describe the types of IPs or zones on the map.
-  /// [enabled] Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
-  /// [id] Identifier of an Address Map.
-  /// [ips] The set of IPs on the Address Map.
-  /// [memberships] Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
-  /// [modifiedAt] Optional.
-  const GetAddressMapResult({
-    this.accountId,
-    this.addressMapId,
-    this.canDelete,
-    this.canModifyIps,
-    this.createdAt,
-    this.defaultSni,
-    this.description,
-    this.enabled,
-    this.id,
-    this.ips,
-    this.memberships,
-    this.modifiedAt,
-  });
-
+  final List<GetAddressMapMembership>? memberships,
+  final String? modifiedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -68,26 +50,56 @@ class GetAddressMapResult {
       'description': ?description,
       'enabled': ?enabled,
       'id': ?id,
-      'ips': ?(() { final guardedValue = ips; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetAddressMapIp, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'memberships': ?(() { final guardedValue = memberships; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetAddressMapMembership, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ips': ?switch (ips) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetAddressMapIp, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'memberships': ?switch (memberships) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetAddressMapMembership,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'modifiedAt': ?modifiedAt,
     };
   }
 
-  factory GetAddressMapResult.fromMap(Map<String, dynamic> map) {
-    return GetAddressMapResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      addressMapId: (() { final guardedValue = map['addressMapId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      canDelete: (() { final guardedValue = map['canDelete']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      canModifyIps: (() { final guardedValue = map['canModifyIps']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultSni: (() { final guardedValue = map['defaultSni']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ips: (() { final guardedValue = map['ips']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetAddressMapIp>(guardedValue, (value) => GetAddressMapIp.fromMap((value as Map).cast<String, dynamic>())); })(),
-      memberships: (() { final guardedValue = map['memberships']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetAddressMapMembership>(guardedValue, (value) => GetAddressMapMembership.fromMap((value as Map).cast<String, dynamic>())); })(),
-      modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      addressMapId: pulumi.decodeOptional(
+        map['addressMapId'],
+        pulumi.decodeString,
+      ),
+      canDelete: pulumi.decodeOptional(map['canDelete'], pulumi.decodeBool),
+      canModifyIps: pulumi.decodeOptional(
+        map['canModifyIps'],
+        pulumi.decodeBool,
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      defaultSni: pulumi.decodeOptional(map['defaultSni'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ips: pulumi.decodeOptional(
+        map['ips'],
+        (value) => pulumi.decodeObjectList(value, GetAddressMapIp.fromMap),
+      ),
+      memberships: pulumi.decodeOptional(
+        map['memberships'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetAddressMapMembership.fromMap),
+      ),
+      modifiedAt: pulumi.decodeOptional(map['modifiedAt'], pulumi.decodeString),
     );
   }
 }

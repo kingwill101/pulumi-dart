@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_replica_args.dart';
 import 'table_replica_state.dart';
 
@@ -269,22 +270,30 @@ import 'table_replica_state.dart';
 class TableReplicaDynamodb extends pulumi.CustomResource {
   /// ARN of the table replica.
   late final pulumi.Output<String> arn;
+
   /// Whether deletion protection is enabled (true) or disabled (false) on the table replica.
   late final pulumi.Output<bool> deletionProtectionEnabled;
+
   /// ARN of the _main_ or global table which this resource will replicate.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> globalTableArn;
+
   /// ARN of the CMK that should be used for the AWS KMS encryption. This argument should only be used if the key is different from the default KMS-managed DynamoDB key, `alias/aws/dynamodb`. **Note:** This attribute will _not_ be populated with the ARN of _default_ keys.
   late final pulumi.Output<String> kmsKeyArn;
+
   /// Whether to enable Point In Time Recovery for the table replica. Default is `false`.
   late final pulumi.Output<bool?> pointInTimeRecovery;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Storage class of the table replica. Valid values are `STANDARD` and `STANDARD_INFREQUENT_ACCESS`. If not used, the table replica will use the same class as the global table.
   late final pulumi.Output<String?> tableClassOverride;
+
   /// Map of tags to populate on the created table. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -297,20 +306,34 @@ class TableReplicaDynamodb extends pulumi.CustomResource {
     TableReplicaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dynamodb/tableReplica:TableReplica',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dynamodb/tableReplica:TableReplica',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     globalTableArn = registerOutput<String>('globalTableArn');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     pointInTimeRecovery = registerOutput<bool?>('pointInTimeRecovery');
     region = registerOutput<String>('region');
     tableClassOverride = registerOutput<String?>('tableClassOverride');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [TableReplicaDynamodb] resource's state with the given [name] and [id].
@@ -332,20 +355,34 @@ class TableReplicaDynamodb extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dynamodb/tableReplica:TableReplica',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dynamodb/tableReplica:TableReplica',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     globalTableArn = registerOutput<String>('globalTableArn');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     pointInTimeRecovery = registerOutput<bool?>('pointInTimeRecovery');
     region = registerOutput<String>('region');
     tableClassOverride = registerOutput<String?>('tableClassOverride');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TableReplicaDynamodb] resource.
@@ -358,13 +395,27 @@ class TableReplicaDynamodb extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     globalTableArn = registerOutput<String>('globalTableArn');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     pointInTimeRecovery = registerOutput<bool?>('pointInTimeRecovery');
     region = registerOutput<String>('region');
     tableClassOverride = registerOutput<String?>('tableClassOverride');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

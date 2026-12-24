@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current state of a private endpoint connection
-class PrivateLinkServiceConnectionState {
+class const PrivateLinkServiceConnectionState({
   /// Actions required for a private endpoint connection
-  final pulumi.Input<String?>? actionsRequired;
+  final pulumi.Input<String?>? actionsRequired,
+
   /// The description for the current state of a private endpoint connection
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The status of a private endpoint connection
-  final pulumi.Input<dynamic> status;
-
-  /// Creates a new [PrivateLinkServiceConnectionState].
-  /// [actionsRequired] Actions required for a private endpoint connection
-  /// [description] The description for the current state of a private endpoint connection
-  /// [status] The status of a private endpoint connection
-  const PrivateLinkServiceConnectionState({
-    this.actionsRequired,
-    required this.description,
-    required this.status,
-  });
-
+  required final pulumi.Input<dynamic> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': ?actionsRequired,
@@ -29,11 +21,14 @@ class PrivateLinkServiceConnectionState {
     };
   }
 
-  factory PrivateLinkServiceConnectionState.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionState(
-      actionsRequired: (() { final guardedValue = map['actionsRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      status: pulumi.Input.fromValue(map['status']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeOptionalInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], (value) => value),
     );
   }
 }

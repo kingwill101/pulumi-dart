@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesGraphicEglHeadlessGl {
+class const DomainDevicesGraphicEglHeadlessGl({
   /// Specifies the render node for the headless EGL graphics OpenGL settings.
-  final pulumi.Input<String?>? renderNode;
-
-  /// Creates a new [DomainDevicesGraphicEglHeadlessGl].
-  /// [renderNode] Specifies the render node for the headless EGL graphics OpenGL settings.
-  const DomainDevicesGraphicEglHeadlessGl({
-    this.renderNode,
-  });
-
+  final pulumi.Input<String?>? renderNode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'renderNode': ?renderNode,
-    };
+    return <String, dynamic>{'renderNode': ?renderNode};
   }
 
-  factory DomainDevicesGraphicEglHeadlessGl.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesGraphicEglHeadlessGl(
-      renderNode: (() { final guardedValue = map['renderNode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      renderNode: pulumi.decodeOptionalInput(
+        map['renderNode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of Network Interface resource.
-enum NetworkInterfaceNicType implements pulumi.PulumiEnum<String> {
+enum NetworkInterfaceNicType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard"),
   valueElastic("Elastic");
 
-  const NetworkInterfaceNicType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkInterfaceNicType fromValue(String value) {
-    for (final item in NetworkInterfaceNicType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkInterfaceNicType value: $value');
-  }
+  static NetworkInterfaceNicType fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    "Elastic" => .valueElastic,
+    _ => throw ArgumentError('Unknown NetworkInterfaceNicType value: $value'),
+  };
 }

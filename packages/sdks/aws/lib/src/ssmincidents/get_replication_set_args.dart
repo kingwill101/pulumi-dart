@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationSet.
 /// {@endtemplate}
 /// {@macro pulumi_ssmincidents_get_replication_set_get_replication_set_args_doc}
-class GetReplicationSetArgs {
+class const GetReplicationSetArgs({
   /// All tags applied to the replication set.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetReplicationSetArgs].
-  /// [tags] All tags applied to the replication set.
-  const GetReplicationSetArgs({
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'tags': ?tags};
   }
 
-  factory GetReplicationSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationSetArgs(
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

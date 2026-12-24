@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewallpolicy_args.dart';
 import 'get_firewallpolicy_result.dart';
 import 'get_key_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetFirewallpolicyResult> getFirewallpolicyOutput(
   GetFirewallpolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:recaptchaenterprise/v1:getFirewallpolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallpolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:recaptchaenterprise/v1:getFirewallpolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallpolicyResult.fromMap);
 }
 
 /// Returns the specified key.
@@ -51,9 +54,11 @@ pulumi.Output<GetKeyResult> getKeyOutput(
   GetKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:recaptchaenterprise/v1:getKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:recaptchaenterprise/v1:getKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyResult.fromMap);
 }

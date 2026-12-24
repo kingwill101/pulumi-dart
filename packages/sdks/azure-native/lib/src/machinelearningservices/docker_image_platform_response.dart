@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DockerImagePlatformResponse {
+class const DockerImagePlatformResponse({
   /// The OS type the Environment.
-  final pulumi.Input<String?>? operatingSystemType;
-
-  /// Creates a new [DockerImagePlatformResponse].
-  /// [operatingSystemType] The OS type the Environment.
-  const DockerImagePlatformResponse({
-    this.operatingSystemType,
-  });
-
+  final pulumi.Input<String?>? operatingSystemType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operatingSystemType': ?operatingSystemType,
-    };
+    return <String, dynamic>{'operatingSystemType': ?operatingSystemType};
   }
 
-  factory DockerImagePlatformResponse.fromMap(Map<String, dynamic> map) {
-    return DockerImagePlatformResponse(
-      operatingSystemType: (() { final guardedValue = map['operatingSystemType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operatingSystemType: pulumi.decodeOptionalInput(
+        map['operatingSystemType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

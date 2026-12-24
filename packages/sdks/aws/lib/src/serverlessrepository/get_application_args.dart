@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplication.
 /// {@endtemplate}
 /// {@macro pulumi_serverlessrepository_get_application_get_application_args_doc}
-class GetApplicationArgs {
+class const GetApplicationArgs({
   /// ARN of the application.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Requested version of the application. By default, retrieves the latest version.
-  final pulumi.Input<String?>? semanticVersion;
-
-  /// Creates a new [GetApplicationArgs].
-  /// [applicationId] ARN of the application.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [semanticVersion] Requested version of the application. By default, retrieves the latest version.
-  const GetApplicationArgs({
-    required this.applicationId,
-    this.region,
-    this.semanticVersion,
-  });
-
+  final pulumi.Input<String?>? semanticVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -32,11 +24,17 @@ class GetApplicationArgs {
     };
   }
 
-  factory GetApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      semanticVersion: (() { final guardedValue = map['semanticVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      semanticVersion: pulumi.decodeOptionalInput(
+        map['semanticVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

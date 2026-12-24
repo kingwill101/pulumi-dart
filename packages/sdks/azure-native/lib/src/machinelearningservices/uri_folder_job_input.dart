@@ -5,11 +5,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class UriFolderJobInput {
   /// Description for the input.
   final pulumi.Input<String?>? description;
+
   /// Enum to determine the Job Input Type.
   /// Expected value is 'uri_folder'.
   final pulumi.Input<String> jobInputType;
+
   /// Enum to determine the input data delivery mode.
   final pulumi.Input<dynamic>? mode;
+
   /// [Required] Input Asset URI.
   final pulumi.Input<String> uri;
 
@@ -18,7 +21,7 @@ class UriFolderJobInput {
   /// [jobInputType] Enum to determine the Job Input Type.
   /// [mode] Enum to determine the input data delivery mode.
   /// [uri] [Required] Input Asset URI.
-  UriFolderJobInput({
+  new({
     this.description,
     required this.jobInputType,
     pulumi.Input<dynamic>? mode,
@@ -34,12 +37,18 @@ class UriFolderJobInput {
     };
   }
 
-  factory UriFolderJobInput.fromMap(Map<String, dynamic> map) {
-    return UriFolderJobInput(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobInputType: pulumi.Input.fromValue(map['jobInputType'] as String),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobInputType: pulumi.decodeInput(
+        map['jobInputType'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workstation_config_allowed_port.dart';
 import 'workstation_config_args.dart';
 import 'workstation_config_condition.dart';
@@ -6996,20 +6997,26 @@ class WorkstationConfig extends pulumi.CustomResource {
   /// A list of port ranges specifying single ports or ranges of ports that are externally accessible in the workstation. Allowed ports must be one of 22, 80, or within range 1024-65535. If not specified defaults to ports 22, 80, and ports 1024-65535.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkstationConfigAllowedPort>> allowedPorts;
+
   /// Client-specified annotations. This is distinct from labels.
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Status conditions describing the current resource state.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkstationConfigCondition>> conditions;
+
   /// Container that will be run for each workstation using this configuration when that workstation is started.
   /// Structure is documented below.
   late final pulumi.Output<WorkstationConfigContainer> container;
+
   /// Time when this resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether this resource is in degraded mode, in which case it may require user action to restore full functionality. Details can be found in the conditions field.
   late final pulumi.Output<bool> degraded;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -7017,72 +7024,99 @@ class WorkstationConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Disables support for plain TCP connections in the workstation. By default the service supports TCP connections via a websocket relay. Setting this option to true disables that relay, which prevents the usage of services that require plain tcp connections, such as ssh. When enabled, all communication must occur over https or wss.
   late final pulumi.Output<bool?> disableTcpConnections;
+
   /// Human-readable name for this resource.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Whether to enable Linux `auditd` logging on the workstation. When enabled, a service account must also be specified that has `logging.buckets.write` permission on the project. Operating system audit logging is distinct from Cloud Audit Logs.
   late final pulumi.Output<bool?> enableAuditAgent;
+
   /// Encrypts resources of this workstation configuration using a customer-managed encryption key.
   /// If specified, the boot disk of the Compute Engine instance and the persistent disk are encrypted using this encryption key. If this field is not set, the disks are encrypted using a generated key. Customer-managed encryption keys do not protect disk metadata.
   /// If the customer-managed encryption key is rotated, when the workstation instance is stopped, the system attempts to recreate the persistent disk with the new version of the key. Be sure to keep older versions of the key until the persistent disk is recreated. Otherwise, data on the persistent disk will be lost.
   /// If the encryption key is revoked, the workstation session will automatically be stopped within 7 hours.
   /// Structure is documented below.
   late final pulumi.Output<WorkstationConfigEncryptionKey?> encryptionKey;
+
   /// Ephemeral directories which won't persist across workstation sessions.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkstationConfigEphemeralDirectory>> ephemeralDirectories;
+  late final pulumi.Output<List<WorkstationConfigEphemeralDirectory>>
+  ephemeralDirectories;
+
   /// Checksum computed by the server.
   /// May be sent on update and delete requests to ensure that the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// Runtime host for a workstation.
   /// Structure is documented below.
   late final pulumi.Output<WorkstationConfigHost> host;
+
   /// (Optional, Beta)
   /// The action to take when the workstation has been idle for the duration specified in idle_timeout.
   /// Defaults to STOP.
   /// Default value is `STOP`.
   /// Possible values are: `STOP`, `SUSPEND`.
   late final pulumi.Output<String?> idleAction;
+
   /// How long to wait before automatically stopping an instance that hasn't recently received any user traffic. A value of 0 indicates that this instance should never time out from idleness. Defaults to 20 minutes.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
   late final pulumi.Output<String?> idleTimeout;
+
   /// Client-specified labels that are applied to the resource and that are also propagated to the underlying Compute Engine resources.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location where the workstation cluster config should reside.
   late final pulumi.Output<String> location;
+
   /// Maximum number of workstations under this configuration a user can have workstations.workstation.use permission on. Only enforced on CreateWorkstation API calls on the user issuing the API request.
   late final pulumi.Output<int> maxUsableWorkstations;
+
   /// Full name of this resource.
   late final pulumi.Output<String> name;
+
   /// Directories to persist across workstation sessions.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkstationConfigPersistentDirectory>> persistentDirectories;
+  late final pulumi.Output<List<WorkstationConfigPersistentDirectory>>
+  persistentDirectories;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Readiness checks to be performed on a workstation.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkstationConfigReadinessCheck>?> readinessChecks;
+  late final pulumi.Output<List<WorkstationConfigReadinessCheck>?>
+  readinessChecks;
+
   /// Specifies the zones used to replicate the VM and disk resources within the region. If set, exactly two zones within the workstation cluster's region must be specified—for example, `['us-central1-a', 'us-central1-f']`.
   /// If this field is empty, two default zones within the region are used. Immutable after the workstation configuration is created.
   late final pulumi.Output<List<String>> replicaZones;
+
   /// How long to wait before automatically stopping a workstation after it was started. A value of 0 indicates that workstations using this configuration should never time out from running duration. Must be greater than 0 and less than 24 hours if `encryptionKey` is set. Defaults to 12 hours.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
   late final pulumi.Output<String?> runningTimeout;
+
   /// The system-generated UID of the resource.
   late final pulumi.Output<String> uid;
+
   /// The ID of the parent workstation cluster.
   late final pulumi.Output<String> workstationClusterId;
+
   /// The ID to be assigned to the workstation cluster config.
   late final pulumi.Output<String> workstationConfigId;
 
@@ -7095,39 +7129,136 @@ class WorkstationConfig extends pulumi.CustomResource {
     WorkstationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:workstations/workstationConfig:WorkstationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>('allowedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigAllowedPort>(guardedValue, (value) => WorkstationConfigAllowedPort.fromMap((value as Map).cast<String, dynamic>())); });
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    conditions = registerOutput<List<WorkstationConfigCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigCondition>(guardedValue, (value) => WorkstationConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    container = registerOutput<WorkstationConfigContainer>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:workstations/workstationConfig:WorkstationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>(
+      'allowedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigAllowedPort.fromMap,
+        ),
+      ),
+    );
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    conditions = registerOutput<List<WorkstationConfigCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkstationConfigCondition.fromMap),
+      ),
+    );
+    container = registerOutput<WorkstationConfigContainer>(
+      'container',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigContainer.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     degraded = registerOutput<bool>('degraded');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableTcpConnections = registerOutput<bool?>('disableTcpConnections');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableAuditAgent = registerOutput<bool?>('enableAuditAgent');
-    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralDirectories = registerOutput<List<WorkstationConfigEphemeralDirectory>>('ephemeralDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigEphemeralDirectory>(guardedValue, (value) => WorkstationConfigEphemeralDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkstationConfigEncryptionKey.fromMap,
+      ),
+    );
+    ephemeralDirectories =
+        registerOutput<List<WorkstationConfigEphemeralDirectory>>(
+          'ephemeralDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigEphemeralDirectory.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
-    host = registerOutput<WorkstationConfigHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<WorkstationConfigHost>(
+      'host',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigHost.fromMap),
+    );
     idleAction = registerOutput<String?>('idleAction');
     idleTimeout = registerOutput<String?>('idleTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     maxUsableWorkstations = registerOutput<int>('maxUsableWorkstations');
     this.name = registerOutput<String>('name');
-    persistentDirectories = registerOutput<List<WorkstationConfigPersistentDirectory>>('persistentDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigPersistentDirectory>(guardedValue, (value) => WorkstationConfigPersistentDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    persistentDirectories =
+        registerOutput<List<WorkstationConfigPersistentDirectory>>(
+          'persistentDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigPersistentDirectory.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>('readinessChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigReadinessCheck>(guardedValue, (value) => WorkstationConfigReadinessCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    replicaZones = registerOutput<List<String>>('replicaZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>(
+      'readinessChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigReadinessCheck.fromMap,
+        ),
+      ),
+    );
+    replicaZones = registerOutput<List<String>>(
+      'replicaZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     runningTimeout = registerOutput<String?>('runningTimeout');
     uid = registerOutput<String>('uid');
     workstationClusterId = registerOutput<String>('workstationClusterId');
@@ -7153,38 +7284,135 @@ class WorkstationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:workstations/workstationConfig:WorkstationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>('allowedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigAllowedPort>(guardedValue, (value) => WorkstationConfigAllowedPort.fromMap((value as Map).cast<String, dynamic>())); });
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    conditions = registerOutput<List<WorkstationConfigCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigCondition>(guardedValue, (value) => WorkstationConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    container = registerOutput<WorkstationConfigContainer>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:workstations/workstationConfig:WorkstationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>(
+      'allowedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigAllowedPort.fromMap,
+        ),
+      ),
+    );
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    conditions = registerOutput<List<WorkstationConfigCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkstationConfigCondition.fromMap),
+      ),
+    );
+    container = registerOutput<WorkstationConfigContainer>(
+      'container',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigContainer.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     degraded = registerOutput<bool>('degraded');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableTcpConnections = registerOutput<bool?>('disableTcpConnections');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableAuditAgent = registerOutput<bool?>('enableAuditAgent');
-    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralDirectories = registerOutput<List<WorkstationConfigEphemeralDirectory>>('ephemeralDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigEphemeralDirectory>(guardedValue, (value) => WorkstationConfigEphemeralDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkstationConfigEncryptionKey.fromMap,
+      ),
+    );
+    ephemeralDirectories =
+        registerOutput<List<WorkstationConfigEphemeralDirectory>>(
+          'ephemeralDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigEphemeralDirectory.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
-    host = registerOutput<WorkstationConfigHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<WorkstationConfigHost>(
+      'host',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigHost.fromMap),
+    );
     idleAction = registerOutput<String?>('idleAction');
     idleTimeout = registerOutput<String?>('idleTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     maxUsableWorkstations = registerOutput<int>('maxUsableWorkstations');
     this.name = registerOutput<String>('name');
-    persistentDirectories = registerOutput<List<WorkstationConfigPersistentDirectory>>('persistentDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigPersistentDirectory>(guardedValue, (value) => WorkstationConfigPersistentDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    persistentDirectories =
+        registerOutput<List<WorkstationConfigPersistentDirectory>>(
+          'persistentDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigPersistentDirectory.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>('readinessChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigReadinessCheck>(guardedValue, (value) => WorkstationConfigReadinessCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    replicaZones = registerOutput<List<String>>('replicaZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>(
+      'readinessChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigReadinessCheck.fromMap,
+        ),
+      ),
+    );
+    replicaZones = registerOutput<List<String>>(
+      'replicaZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     runningTimeout = registerOutput<String?>('runningTimeout');
     uid = registerOutput<String>('uid');
     workstationClusterId = registerOutput<String>('workstationClusterId');
@@ -7198,36 +7426,133 @@ class WorkstationConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>('allowedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigAllowedPort>(guardedValue, (value) => WorkstationConfigAllowedPort.fromMap((value as Map).cast<String, dynamic>())); });
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    conditions = registerOutput<List<WorkstationConfigCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigCondition>(guardedValue, (value) => WorkstationConfigCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    container = registerOutput<WorkstationConfigContainer>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedPorts = registerOutput<List<WorkstationConfigAllowedPort>>(
+      'allowedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigAllowedPort.fromMap,
+        ),
+      ),
+    );
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    conditions = registerOutput<List<WorkstationConfigCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkstationConfigCondition.fromMap),
+      ),
+    );
+    container = registerOutput<WorkstationConfigContainer>(
+      'container',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigContainer.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     degraded = registerOutput<bool>('degraded');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableTcpConnections = registerOutput<bool?>('disableTcpConnections');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableAuditAgent = registerOutput<bool?>('enableAuditAgent');
-    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralDirectories = registerOutput<List<WorkstationConfigEphemeralDirectory>>('ephemeralDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigEphemeralDirectory>(guardedValue, (value) => WorkstationConfigEphemeralDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionKey = registerOutput<WorkstationConfigEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkstationConfigEncryptionKey.fromMap,
+      ),
+    );
+    ephemeralDirectories =
+        registerOutput<List<WorkstationConfigEphemeralDirectory>>(
+          'ephemeralDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigEphemeralDirectory.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
-    host = registerOutput<WorkstationConfigHost>('host', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkstationConfigHost.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    host = registerOutput<WorkstationConfigHost>(
+      'host',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkstationConfigHost.fromMap),
+    );
     idleAction = registerOutput<String?>('idleAction');
     idleTimeout = registerOutput<String?>('idleTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     maxUsableWorkstations = registerOutput<int>('maxUsableWorkstations');
-    this.name = registerOutput<String>('name');
-    persistentDirectories = registerOutput<List<WorkstationConfigPersistentDirectory>>('persistentDirectories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigPersistentDirectory>(guardedValue, (value) => WorkstationConfigPersistentDirectory.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    persistentDirectories =
+        registerOutput<List<WorkstationConfigPersistentDirectory>>(
+          'persistentDirectories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkstationConfigPersistentDirectory.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>('readinessChecks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkstationConfigReadinessCheck>(guardedValue, (value) => WorkstationConfigReadinessCheck.fromMap((value as Map).cast<String, dynamic>())); });
-    replicaZones = registerOutput<List<String>>('replicaZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    readinessChecks = registerOutput<List<WorkstationConfigReadinessCheck>?>(
+      'readinessChecks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkstationConfigReadinessCheck.fromMap,
+        ),
+      ),
+    );
+    replicaZones = registerOutput<List<String>>(
+      'replicaZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     runningTimeout = registerOutput<String?>('runningTimeout');
     uid = registerOutput<String>('uid');
     workstationClusterId = registerOutput<String>('workstationClusterId');

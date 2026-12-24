@@ -1,58 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sub_resource_response.dart';
 
 /// Result data returned by getSecurityPartnerProvider.
-class GetSecurityPartnerProviderResult {
+class const GetSecurityPartnerProviderResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The connection status with the Security Partner Provider.
-  final String? connectionStatus;
+  final String? connectionStatus,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The provisioning state of the Security Partner Provider resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The security provider name.
-  final String? securityProviderName;
+  final String? securityProviderName,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// The virtualHub to which the Security Partner Provider belongs.
-  final SubResourceResponse? virtualHub;
-
-  /// Creates a new [GetSecurityPartnerProviderResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connectionStatus] The connection status with the Security Partner Provider.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [provisioningState] The provisioning state of the Security Partner Provider resource.
-  /// [securityProviderName] The security provider name.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  /// [virtualHub] The virtualHub to which the Security Partner Provider belongs.
-  const GetSecurityPartnerProviderResult({
-    this.azureApiVersion,
-    this.connectionStatus,
-    this.etag,
-    this.id,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.securityProviderName,
-    this.tags,
-    this.type,
-    this.virtualHub,
-  });
-
+  final SubResourceResponse? virtualHub,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -69,19 +55,37 @@ class GetSecurityPartnerProviderResult {
     };
   }
 
-  factory GetSecurityPartnerProviderResult.fromMap(Map<String, dynamic> map) {
-    return GetSecurityPartnerProviderResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionStatus: (() { final guardedValue = map['connectionStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityProviderName: (() { final guardedValue = map['securityProviderName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualHub: (() { final guardedValue = map['virtualHub']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectionStatus: pulumi.decodeOptional(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      securityProviderName: pulumi.decodeOptional(
+        map['securityProviderName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualHub: pulumi.decodeNullableObject(
+        map['virtualHub'],
+        SubResourceResponse.fromMap,
+      ),
     );
   }
 }

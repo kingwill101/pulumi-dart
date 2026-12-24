@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The routing policy object used in a RoutingIntent resource.
-class RoutingPolicyResponse {
+class const RoutingPolicyResponse({
   /// List of all destinations which this routing policy is applicable to (for example: Internet, PrivateTraffic).
-  final pulumi.Input<List<String>> destinations;
+  required final pulumi.Input<List<String>> destinations,
+
   /// The unique name for the routing policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The next hop resource id on which this routing policy is applicable to.
-  final pulumi.Input<String> nextHop;
-
-  /// Creates a new [RoutingPolicyResponse].
-  /// [destinations] List of all destinations which this routing policy is applicable to (for example: Internet, PrivateTraffic).
-  /// [name] The unique name for the routing policy.
-  /// [nextHop] The next hop resource id on which this routing policy is applicable to.
-  const RoutingPolicyResponse({
-    required this.destinations,
-    required this.name,
-    required this.nextHop,
-  });
-
+  required final pulumi.Input<String> nextHop,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinations': destinations,
@@ -29,11 +21,14 @@ class RoutingPolicyResponse {
     };
   }
 
-  factory RoutingPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return RoutingPolicyResponse(
-      destinations: pulumi.Input.fromValue((map['destinations'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nextHop: pulumi.Input.fromValue(map['nextHop'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinations: pulumi.decodeInput(
+        map['destinations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nextHop: pulumi.decodeInput(map['nextHop'], pulumi.decodeString),
     );
   }
 }

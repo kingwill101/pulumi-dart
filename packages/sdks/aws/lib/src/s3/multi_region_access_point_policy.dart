@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_access_point_policy_args.dart';
 import 'multi_region_access_point_policy_details.dart';
 import 'multi_region_access_point_policy_state.dart';
@@ -438,12 +439,16 @@ import 'multi_region_access_point_policy_state.dart';
 class MultiRegionAccessPointPolicy extends pulumi.CustomResource {
   /// AWS account ID for the owner of the Multi-Region Access Point. Defaults to automatically determined account ID of the AWS provider.
   late final pulumi.Output<String> accountId;
+
   /// Configuration block containing details about the policy for the Multi-Region Access Point. See `details` Block below for more details
   late final pulumi.Output<MultiRegionAccessPointPolicyDetails> details;
+
   /// Last established policy for the Multi-Region Access Point.
   late final pulumi.Output<String> established;
+
   /// Proposed policy for the Multi-Region Access Point.
   late final pulumi.Output<String> proposed;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -456,13 +461,19 @@ class MultiRegionAccessPointPolicy extends pulumi.CustomResource {
     MultiRegionAccessPointPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPointPolicy:MultiRegionAccessPointPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/multiRegionAccessPointPolicy:MultiRegionAccessPointPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    details = registerOutput<MultiRegionAccessPointPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointPolicyDetails.fromMap,
+      ),
+    );
     established = registerOutput<String>('established');
     proposed = registerOutput<String>('proposed');
     region = registerOutput<String>('region');
@@ -487,13 +498,19 @@ class MultiRegionAccessPointPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPointPolicy:MultiRegionAccessPointPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/multiRegionAccessPointPolicy:MultiRegionAccessPointPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    details = registerOutput<MultiRegionAccessPointPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointPolicyDetails.fromMap,
+      ),
+    );
     established = registerOutput<String>('established');
     proposed = registerOutput<String>('proposed');
     region = registerOutput<String>('region');
@@ -509,7 +526,13 @@ class MultiRegionAccessPointPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    details = registerOutput<MultiRegionAccessPointPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionAccessPointPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionAccessPointPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MultiRegionAccessPointPolicyDetails.fromMap,
+      ),
+    );
     established = registerOutput<String>('established');
     proposed = registerOutput<String>('proposed');
     region = registerOutput<String>('region');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_destination_args.dart';
 import 'event_destination_cloudwatch_destination.dart';
 import 'event_destination_kinesis_destination.dart';
@@ -543,20 +544,30 @@ import 'event_destination_state.dart';
 class EventDestination extends pulumi.CustomResource {
   /// SES event destination ARN.
   late final pulumi.Output<String> arn;
+
   /// CloudWatch destination for the events
-  late final pulumi.Output<List<EventDestinationCloudwatchDestination>?> cloudwatchDestinations;
+  late final pulumi.Output<List<EventDestinationCloudwatchDestination>?>
+  cloudwatchDestinations;
+
   /// Name of the configuration set
   late final pulumi.Output<String> configurationSetName;
+
   /// If true, the event destination will be enabled
   late final pulumi.Output<bool?> enabled;
+
   /// Send the events to a kinesis firehose destination
-  late final pulumi.Output<EventDestinationKinesisDestination?> kinesisDestination;
+  late final pulumi.Output<EventDestinationKinesisDestination?>
+  kinesisDestination;
+
   /// List of matching types. May be any of `"send"`, `"reject"`, `"bounce"`, `"complaint"`, `"delivery"`, `"open"`, `"click"`, or `"renderingFailure"`.
   late final pulumi.Output<List<String>> matchingTypes;
+
   /// Name of the event destination
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Send the events to an SNS Topic destination
   ///
   /// &gt; **NOTE:** You can specify `"cloudwatchDestination"` or `"kinesisDestination"` but not both
@@ -571,20 +582,48 @@ class EventDestination extends pulumi.CustomResource {
     EventDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/eventDestination:EventDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ses/eventDestination:EventDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchDestinations = registerOutput<List<EventDestinationCloudwatchDestination>?>('cloudwatchDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventDestinationCloudwatchDestination>(guardedValue, (value) => EventDestinationCloudwatchDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchDestinations =
+        registerOutput<List<EventDestinationCloudwatchDestination>?>(
+          'cloudwatchDestinations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventDestinationCloudwatchDestination.fromMap,
+            ),
+          ),
+        );
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool?>('enabled');
-    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>('kinesisDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationKinesisDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingTypes = registerOutput<List<String>>('matchingTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>(
+      'kinesisDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationKinesisDestination.fromMap,
+      ),
+    );
+    matchingTypes = registerOutput<List<String>>(
+      'matchingTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [EventDestination] resource's state with the given [name] and [id].
@@ -606,20 +645,48 @@ class EventDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/eventDestination:EventDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ses/eventDestination:EventDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchDestinations = registerOutput<List<EventDestinationCloudwatchDestination>?>('cloudwatchDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventDestinationCloudwatchDestination>(guardedValue, (value) => EventDestinationCloudwatchDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchDestinations =
+        registerOutput<List<EventDestinationCloudwatchDestination>?>(
+          'cloudwatchDestinations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventDestinationCloudwatchDestination.fromMap,
+            ),
+          ),
+        );
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool?>('enabled');
-    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>('kinesisDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationKinesisDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingTypes = registerOutput<List<String>>('matchingTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>(
+      'kinesisDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationKinesisDestination.fromMap,
+      ),
+    );
+    matchingTypes = registerOutput<List<String>>(
+      'matchingTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EventDestination] resource.
@@ -632,13 +699,41 @@ class EventDestination extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchDestinations = registerOutput<List<EventDestinationCloudwatchDestination>?>('cloudwatchDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventDestinationCloudwatchDestination>(guardedValue, (value) => EventDestinationCloudwatchDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchDestinations =
+        registerOutput<List<EventDestinationCloudwatchDestination>?>(
+          'cloudwatchDestinations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EventDestinationCloudwatchDestination.fromMap,
+            ),
+          ),
+        );
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool?>('enabled');
-    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>('kinesisDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationKinesisDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingTypes = registerOutput<List<String>>('matchingTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    kinesisDestination = registerOutput<EventDestinationKinesisDestination?>(
+      'kinesisDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationKinesisDestination.fromMap,
+      ),
+    );
+    matchingTypes = registerOutput<List<String>>(
+      'matchingTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 }

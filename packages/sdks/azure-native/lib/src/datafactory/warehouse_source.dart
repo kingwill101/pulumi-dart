@@ -1,68 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_partition_settings.dart';
 
 /// A copy activity Microsoft Fabric Warehouse source.
-class WarehouseSource {
+class const WarehouseSource({
   /// Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects).
-  final pulumi.Input<dynamic>? additionalColumns;
+  final pulumi.Input<dynamic>? additionalColumns,
+
   /// If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? disableMetricsCollection;
+  final pulumi.Input<dynamic>? disableMetricsCollection,
+
   /// Specifies the transaction locking behavior for the Microsoft Fabric Warehouse source. Allowed values: ReadCommitted/ReadUncommitted/RepeatableRead/Serializable/Snapshot. The default value is ReadCommitted. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? isolationLevel;
+  final pulumi.Input<dynamic>? isolationLevel,
+
   /// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  final pulumi.Input<dynamic>? maxConcurrentConnections;
+  final pulumi.Input<dynamic>? maxConcurrentConnections,
+
   /// The partition mechanism that will be used for Sql read in parallel. Possible values include: "None", "PhysicalPartitionsOfTable", "DynamicRange".
-  final pulumi.Input<dynamic>? partitionOption;
+  final pulumi.Input<dynamic>? partitionOption,
+
   /// The settings that will be leveraged for Sql source partitioning.
-  final pulumi.Input<SqlPartitionSettings?>? partitionSettings;
+  final pulumi.Input<SqlPartitionSettings?>? partitionSettings,
+
   /// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  final pulumi.Input<dynamic>? queryTimeout;
+  final pulumi.Input<dynamic>? queryTimeout,
+
   /// Source retry count. Type: integer (or Expression with resultType integer).
-  final pulumi.Input<dynamic>? sourceRetryCount;
+  final pulumi.Input<dynamic>? sourceRetryCount,
+
   /// Source retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  final pulumi.Input<dynamic>? sourceRetryWait;
+  final pulumi.Input<dynamic>? sourceRetryWait,
+
   /// Microsoft Fabric Warehouse reader query. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? sqlReaderQuery;
+  final pulumi.Input<dynamic>? sqlReaderQuery,
+
   /// Name of the stored procedure for a Microsoft Fabric Warehouse source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? sqlReaderStoredProcedureName;
+  final pulumi.Input<dynamic>? sqlReaderStoredProcedureName,
+
   /// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}". Type: object (or Expression with resultType object), itemType: StoredProcedureParameter.
-  final pulumi.Input<dynamic>? storedProcedureParameters;
+  final pulumi.Input<dynamic>? storedProcedureParameters,
+
   /// Copy source type.
   /// Expected value is 'WarehouseSource'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [WarehouseSource].
-  /// [additionalColumns] Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects).
-  /// [disableMetricsCollection] If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  /// [isolationLevel] Specifies the transaction locking behavior for the Microsoft Fabric Warehouse source. Allowed values: ReadCommitted/ReadUncommitted/RepeatableRead/Serializable/Snapshot. The default value is ReadCommitted. Type: string (or Expression with resultType string).
-  /// [maxConcurrentConnections] The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  /// [partitionOption] The partition mechanism that will be used for Sql read in parallel. Possible values include: "None", "PhysicalPartitionsOfTable", "DynamicRange".
-  /// [partitionSettings] The settings that will be leveraged for Sql source partitioning.
-  /// [queryTimeout] Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  /// [sourceRetryCount] Source retry count. Type: integer (or Expression with resultType integer).
-  /// [sourceRetryWait] Source retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  /// [sqlReaderQuery] Microsoft Fabric Warehouse reader query. Type: string (or Expression with resultType string).
-  /// [sqlReaderStoredProcedureName] Name of the stored procedure for a Microsoft Fabric Warehouse source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
-  /// [storedProcedureParameters] Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}". Type: object (or Expression with resultType object), itemType: StoredProcedureParameter.
-  /// [type] Copy source type.
-  const WarehouseSource({
-    this.additionalColumns,
-    this.disableMetricsCollection,
-    this.isolationLevel,
-    this.maxConcurrentConnections,
-    this.partitionOption,
-    this.partitionSettings,
-    this.queryTimeout,
-    this.sourceRetryCount,
-    this.sourceRetryWait,
-    this.sqlReaderQuery,
-    this.sqlReaderStoredProcedureName,
-    this.storedProcedureParameters,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -70,7 +53,11 @@ class WarehouseSource {
       'isolationLevel': ?isolationLevel,
       'maxConcurrentConnections': ?maxConcurrentConnections,
       'partitionOption': ?partitionOption,
-      'partitionSettings': ?pulumi.Input.mapOptionalInputValue<SqlPartitionSettings, Map<String, dynamic>>(partitionSettings, (value) => value.toMap()),
+      'partitionSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SqlPartitionSettings,
+            Map<String, dynamic>
+          >(partitionSettings, (value) => value.toMap()),
       'queryTimeout': ?queryTimeout,
       'sourceRetryCount': ?sourceRetryCount,
       'sourceRetryWait': ?sourceRetryWait,
@@ -81,21 +68,57 @@ class WarehouseSource {
     };
   }
 
-  factory WarehouseSource.fromMap(Map<String, dynamic> map) {
-    return WarehouseSource(
-      additionalColumns: (() { final guardedValue = map['additionalColumns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      disableMetricsCollection: (() { final guardedValue = map['disableMetricsCollection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      isolationLevel: (() { final guardedValue = map['isolationLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxConcurrentConnections: (() { final guardedValue = map['maxConcurrentConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionOption: (() { final guardedValue = map['partitionOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionSettings: (() { final guardedValue = map['partitionSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SqlPartitionSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      queryTimeout: (() { final guardedValue = map['queryTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceRetryCount: (() { final guardedValue = map['sourceRetryCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceRetryWait: (() { final guardedValue = map['sourceRetryWait']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sqlReaderQuery: (() { final guardedValue = map['sqlReaderQuery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sqlReaderStoredProcedureName: (() { final guardedValue = map['sqlReaderStoredProcedureName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      storedProcedureParameters: (() { final guardedValue = map['storedProcedureParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalColumns: pulumi.decodeOptionalInput(
+        map['additionalColumns'],
+        (value) => value,
+      ),
+      disableMetricsCollection: pulumi.decodeOptionalInput(
+        map['disableMetricsCollection'],
+        (value) => value,
+      ),
+      isolationLevel: pulumi.decodeOptionalInput(
+        map['isolationLevel'],
+        (value) => value,
+      ),
+      maxConcurrentConnections: pulumi.decodeOptionalInput(
+        map['maxConcurrentConnections'],
+        (value) => value,
+      ),
+      partitionOption: pulumi.decodeOptionalInput(
+        map['partitionOption'],
+        (value) => value,
+      ),
+      partitionSettings: pulumi.decodeOptionalObjectInput(
+        map['partitionSettings'],
+        SqlPartitionSettings.fromMap,
+      ),
+      queryTimeout: pulumi.decodeOptionalInput(
+        map['queryTimeout'],
+        (value) => value,
+      ),
+      sourceRetryCount: pulumi.decodeOptionalInput(
+        map['sourceRetryCount'],
+        (value) => value,
+      ),
+      sourceRetryWait: pulumi.decodeOptionalInput(
+        map['sourceRetryWait'],
+        (value) => value,
+      ),
+      sqlReaderQuery: pulumi.decodeOptionalInput(
+        map['sqlReaderQuery'],
+        (value) => value,
+      ),
+      sqlReaderStoredProcedureName: pulumi.decodeOptionalInput(
+        map['sqlReaderStoredProcedureName'],
+        (value) => value,
+      ),
+      storedProcedureParameters: pulumi.decodeOptionalInput(
+        map['storedProcedureParameters'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

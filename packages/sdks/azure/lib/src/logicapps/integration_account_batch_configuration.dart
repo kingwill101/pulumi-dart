@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_account_batch_configuration_args.dart';
 import 'integration_account_batch_configuration_release_criteria.dart';
 import 'integration_account_batch_configuration_state.dart';
@@ -266,14 +267,20 @@ import 'integration_account_batch_configuration_state.dart';
 class IntegrationAccountBatchConfiguration extends pulumi.CustomResource {
   /// The batch group name of the Logic App Integration Batch Configuration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> batchGroupName;
+
   /// The name of the Logic App Integration Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> integrationAccountName;
+
   /// A JSON mapping of any Metadata for this Logic App Integration Account Batch Configuration.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name which should be used for this Logic App Integration Account Batch Configuration. Only Alphanumeric characters allowed. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `releaseCriteria` block as documented below, which is used to select the criteria to meet before processing each batch.
-  late final pulumi.Output<IntegrationAccountBatchConfigurationReleaseCriteria> releaseCriteria;
+  late final pulumi.Output<IntegrationAccountBatchConfigurationReleaseCriteria>
+  releaseCriteria;
+
   /// The name of the Resource Group where the Logic App Integration Account Batch Configuration should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -286,16 +293,29 @@ class IntegrationAccountBatchConfiguration extends pulumi.CustomResource {
     IntegrationAccountBatchConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/integrationAccountBatchConfiguration:IntegrationAccountBatchConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:logicapps/integrationAccountBatchConfiguration:IntegrationAccountBatchConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     batchGroupName = registerOutput<String>('batchGroupName');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    releaseCriteria = registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>('releaseCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationAccountBatchConfigurationReleaseCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    releaseCriteria =
+        registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>(
+          'releaseCriteria',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationAccountBatchConfigurationReleaseCriteria.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 
@@ -318,16 +338,29 @@ class IntegrationAccountBatchConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/integrationAccountBatchConfiguration:IntegrationAccountBatchConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:logicapps/integrationAccountBatchConfiguration:IntegrationAccountBatchConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     batchGroupName = registerOutput<String>('batchGroupName');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    releaseCriteria = registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>('releaseCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationAccountBatchConfigurationReleaseCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    releaseCriteria =
+        registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>(
+          'releaseCriteria',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationAccountBatchConfigurationReleaseCriteria.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 
@@ -342,9 +375,22 @@ class IntegrationAccountBatchConfiguration extends pulumi.CustomResource {
       ) {
     batchGroupName = registerOutput<String>('batchGroupName');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    releaseCriteria = registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>('releaseCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationAccountBatchConfigurationReleaseCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    releaseCriteria =
+        registerOutput<IntegrationAccountBatchConfigurationReleaseCriteria>(
+          'releaseCriteria',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationAccountBatchConfigurationReleaseCriteria.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

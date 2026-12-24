@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tier of the catalog. This cannot be changed after the catalog is created. If not provided, defaults to Basic.
-enum CatalogTier implements pulumi.PulumiEnum<String> {
+enum CatalogTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   basic("Basic");
 
-  const CatalogTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CatalogTier fromValue(String value) {
-    for (final item in CatalogTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CatalogTier value: $value');
-  }
+  static CatalogTier fromValue(String value) => switch (value) {
+    "Basic" => .basic,
+    _ => throw ArgumentError('Unknown CatalogTier value: $value'),
+  };
 }

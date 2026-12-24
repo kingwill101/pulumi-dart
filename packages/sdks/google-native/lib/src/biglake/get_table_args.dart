@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTable.
 /// {@endtemplate}
 /// {@macro pulumi_biglake_v1_get_table_args_doc}
-class GetTableArgs {
-  final pulumi.Input<String> catalogId;
-  final pulumi.Input<String> databaseId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tableId;
-
-  /// Creates a new [GetTableArgs].
-  /// [catalogId] Required.
-  /// [databaseId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [tableId] Required.
-  const GetTableArgs({
-    required this.catalogId,
-    required this.databaseId,
-    required this.location,
-    this.project,
-    required this.tableId,
-  });
-
+class const GetTableArgs({
+  required final pulumi.Input<String> catalogId,
+  required final pulumi.Input<String> databaseId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': catalogId,
@@ -37,13 +23,13 @@ class GetTableArgs {
     };
   }
 
-  factory GetTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableArgs(
-      catalogId: pulumi.Input.fromValue(map['catalogId'] as String),
-      databaseId: pulumi.Input.fromValue(map['databaseId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableId: pulumi.Input.fromValue(map['tableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeInput(map['catalogId'], pulumi.decodeString),
+      databaseId: pulumi.decodeInput(map['databaseId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

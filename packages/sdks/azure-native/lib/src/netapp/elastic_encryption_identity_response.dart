@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity used to authenticate with key vault.
-class ElasticEncryptionIdentityResponse {
+class const ElasticEncryptionIdentityResponse({
   /// The principal ID (object ID) of the identity used to authenticate with key vault. Read-only.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The ARM resource identifier of the user assigned identity used to authenticate with key vault. Applicable if identity.type has 'UserAssigned'. It should match key of identity.userAssignedIdentities.
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [ElasticEncryptionIdentityResponse].
-  /// [principalId] The principal ID (object ID) of the identity used to authenticate with key vault. Read-only.
-  /// [userAssignedIdentity] The ARM resource identifier of the user assigned identity used to authenticate with key vault. Applicable if identity.type has 'UserAssigned'. It should match key of identity.userAssignedIdentities.
-  const ElasticEncryptionIdentityResponse({
-    required this.principalId,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -24,10 +17,13 @@ class ElasticEncryptionIdentityResponse {
     };
   }
 
-  factory ElasticEncryptionIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticEncryptionIdentityResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

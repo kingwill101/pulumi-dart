@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_action_group_args.dart';
 import 'get_action_group_result.dart';
 import 'get_data_collection_endpoint_args.dart';
@@ -165,11 +166,13 @@ pulumi.Output<GetActionGroupResult> getActionGroupOutput(
   GetActionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getActionGroup:getActionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getActionGroup:getActionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Collection Endpoint.
@@ -323,11 +326,13 @@ pulumi.Output<GetDataCollectionEndpointResult> getDataCollectionEndpointOutput(
   GetDataCollectionEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getDataCollectionEndpoint:getDataCollectionEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataCollectionEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getDataCollectionEndpoint:getDataCollectionEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataCollectionEndpointResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Collection Rule.
@@ -481,11 +486,13 @@ pulumi.Output<GetDataCollectionRuleResult> getDataCollectionRuleOutput(
   GetDataCollectionRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getDataCollectionRule:getDataCollectionRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataCollectionRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getDataCollectionRule:getDataCollectionRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataCollectionRuleResult.fromMap);
 }
 
 /// Use this data source to access information about the Monitor Diagnostics Categories supported by an existing Resource.
@@ -655,11 +662,13 @@ pulumi.Output<GetDiagnosticCategoriesResult> getDiagnosticCategoriesOutput(
   GetDiagnosticCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getDiagnosticCategories:getDiagnosticCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiagnosticCategoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getDiagnosticCategories:getDiagnosticCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiagnosticCategoriesResult.fromMap);
 }
 
 /// Use this data source to access the properties of an AlertingAction scheduled query rule.
@@ -809,15 +818,18 @@ Future<GetScheduledQueryRulesAlertResult> getScheduledQueryRulesAlert(
   return GetScheduledQueryRulesAlertResult.fromMap(result);
 }
 
-pulumi.Output<GetScheduledQueryRulesAlertResult> getScheduledQueryRulesAlertOutput(
+pulumi.Output<GetScheduledQueryRulesAlertResult>
+getScheduledQueryRulesAlertOutput(
   GetScheduledQueryRulesAlertArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getScheduledQueryRulesAlert:getScheduledQueryRulesAlert',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledQueryRulesAlertResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getScheduledQueryRulesAlert:getScheduledQueryRulesAlert',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledQueryRulesAlertResult.fromMap);
 }
 
 /// Use this data source to access the properties of a LogToMetricAction scheduled query rule.
@@ -971,11 +983,13 @@ pulumi.Output<GetScheduledQueryRulesLogResult> getScheduledQueryRulesLogOutput(
   GetScheduledQueryRulesLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getScheduledQueryRulesLog:getScheduledQueryRulesLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledQueryRulesLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getScheduledQueryRulesLog:getScheduledQueryRulesLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledQueryRulesLogResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Workspace.
@@ -1129,9 +1143,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:monitoring/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:monitoring/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

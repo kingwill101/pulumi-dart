@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_suppression_attributes_args.dart';
 import 'account_suppression_attributes_state.dart';
 
@@ -123,6 +124,7 @@ import 'account_suppression_attributes_state.dart';
 class AccountSuppressionAttributes extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Reasons that email addresses are automatically added to the suppression list for your account. Valid values: `COMPLAINT`, `BOUNCE`.
   late final pulumi.Output<List<String>> suppressedReasons;
 
@@ -135,13 +137,19 @@ class AccountSuppressionAttributes extends pulumi.CustomResource {
     AccountSuppressionAttributesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/accountSuppressionAttributes:AccountSuppressionAttributes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/accountSuppressionAttributes:AccountSuppressionAttributes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
-    suppressedReasons = registerOutput<List<String>>('suppressedReasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    suppressedReasons = registerOutput<List<String>>(
+      'suppressedReasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountSuppressionAttributes] resource's state with the given [name] and [id].
@@ -163,13 +171,19 @@ class AccountSuppressionAttributes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/accountSuppressionAttributes:AccountSuppressionAttributes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/accountSuppressionAttributes:AccountSuppressionAttributes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
-    suppressedReasons = registerOutput<List<String>>('suppressedReasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    suppressedReasons = registerOutput<List<String>>(
+      'suppressedReasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountSuppressionAttributes] resource.
@@ -182,6 +196,12 @@ class AccountSuppressionAttributes extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     region = registerOutput<String>('region');
-    suppressedReasons = registerOutput<List<String>>('suppressedReasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    suppressedReasons = registerOutput<List<String>>(
+      'suppressedReasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

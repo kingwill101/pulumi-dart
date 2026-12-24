@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLinkHub.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_get_private_link_hub_args_doc}
-class GetPrivateLinkHubArgs {
+class const GetPrivateLinkHubArgs({
   /// Name of the privateLinkHub
-  final pulumi.Input<String> privateLinkHubName;
+  required final pulumi.Input<String> privateLinkHubName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateLinkHubArgs].
-  /// [privateLinkHubName] Name of the privateLinkHub
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPrivateLinkHubArgs({
-    required this.privateLinkHubName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateLinkHubName': privateLinkHubName,
@@ -27,10 +20,16 @@ class GetPrivateLinkHubArgs {
     };
   }
 
-  factory GetPrivateLinkHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkHubArgs(
-      privateLinkHubName: pulumi.Input.fromValue(map['privateLinkHubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateLinkHubName: pulumi.decodeInput(
+        map['privateLinkHubName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

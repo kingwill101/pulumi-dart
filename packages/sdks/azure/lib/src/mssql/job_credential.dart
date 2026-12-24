@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_credential_args.dart';
 import 'job_credential_state.dart';
 
@@ -358,12 +359,16 @@ import 'job_credential_state.dart';
 class JobCredential extends pulumi.CustomResource {
   /// The ID of the Elastic Job Agent. Changing this forces a new Elastic Job Credential to be created.
   late final pulumi.Output<String> jobAgentId;
+
   /// The name which should be used for this Elastic Job Credential. Changing this forces a new Elastic Job Credential to be created.
   late final pulumi.Output<String> name;
+
   /// The password to use for this Elastic Job credential.
   late final pulumi.Output<String?> password;
+
   /// An integer value used to trigger an update for `passwordWo`. This property should be incremented when updating `passwordWo`.
   late final pulumi.Output<int?> passwordWoVersion;
+
   /// The username to use for this Elastic Job credential.
   late final pulumi.Output<String> username;
 
@@ -376,12 +381,12 @@ class JobCredential extends pulumi.CustomResource {
     JobCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobCredential:JobCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:mssql/jobCredential:JobCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -408,11 +413,11 @@ class JobCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobCredential:JobCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/jobCredential:JobCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -427,11 +432,11 @@ class JobCredential extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     passwordWoVersion = registerOutput<int?>('passwordWoVersion');
     username = registerOutput<String>('username');

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInsightsDatasetConfigSourceFolder {
+class const GetInsightsDatasetConfigSourceFolder({
   /// The list of folder numbers to include in the DatasetConfig.
-  final pulumi.Input<List<String>> folderNumbers;
-
-  /// Creates a new [GetInsightsDatasetConfigSourceFolder].
-  /// [folderNumbers] The list of folder numbers to include in the DatasetConfig.
-  const GetInsightsDatasetConfigSourceFolder({
-    required this.folderNumbers,
-  });
-
+  required final pulumi.Input<List<String>> folderNumbers,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'folderNumbers': folderNumbers,
-    };
+    return <String, dynamic>{'folderNumbers': folderNumbers};
   }
 
-  factory GetInsightsDatasetConfigSourceFolder.fromMap(Map<String, dynamic> map) {
-    return GetInsightsDatasetConfigSourceFolder(
-      folderNumbers: pulumi.Input.fromValue((map['folderNumbers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      folderNumbers: pulumi.decodeInput(
+        map['folderNumbers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

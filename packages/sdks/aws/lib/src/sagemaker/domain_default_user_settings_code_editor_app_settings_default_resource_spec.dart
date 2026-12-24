@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec {
+class const DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec({
   /// The instance type that the image version runs on.. For valid values see [SageMaker AI Instance Types](https://docs.aws.amazon.com/sagemaker/latest/dg/notebooks-available-instance-types.html).
-  final pulumi.Input<String?>? instanceType;
+  final pulumi.Input<String?>? instanceType,
+
   /// ARN of the Lifecycle Configuration attached to the Resource.
-  final pulumi.Input<String?>? lifecycleConfigArn;
+  final pulumi.Input<String?>? lifecycleConfigArn,
+
   /// The ARN of the SageMaker AI image that the image version belongs to.
-  final pulumi.Input<String?>? sagemakerImageArn;
+  final pulumi.Input<String?>? sagemakerImageArn,
+
   /// The SageMaker AI Image Version Alias.
-  final pulumi.Input<String?>? sagemakerImageVersionAlias;
+  final pulumi.Input<String?>? sagemakerImageVersionAlias,
+
   /// The ARN of the image version created on the instance.
-  final pulumi.Input<String?>? sagemakerImageVersionArn;
-
-  /// Creates a new [DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec].
-  /// [instanceType] The instance type that the image version runs on.. For valid values see [SageMaker AI Instance Types](https://docs.aws.amazon.com/sagemaker/latest/dg/notebooks-available-instance-types.html).
-  /// [lifecycleConfigArn] ARN of the Lifecycle Configuration attached to the Resource.
-  /// [sagemakerImageArn] The ARN of the SageMaker AI image that the image version belongs to.
-  /// [sagemakerImageVersionAlias] The SageMaker AI Image Version Alias.
-  /// [sagemakerImageVersionArn] The ARN of the image version created on the instance.
-  const DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec({
-    this.instanceType,
-    this.lifecycleConfigArn,
-    this.sagemakerImageArn,
-    this.sagemakerImageVersionAlias,
-    this.sagemakerImageVersionArn,
-  });
-
+  final pulumi.Input<String?>? sagemakerImageVersionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': ?instanceType,
@@ -38,13 +28,28 @@ class DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec {
     };
   }
 
-  factory DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec.fromMap(Map<String, dynamic> map) {
-    return DomainDefaultUserSettingsCodeEditorAppSettingsDefaultResourceSpec(
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lifecycleConfigArn: (() { final guardedValue = map['lifecycleConfigArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageArn: (() { final guardedValue = map['sagemakerImageArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageVersionAlias: (() { final guardedValue = map['sagemakerImageVersionAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageVersionArn: (() { final guardedValue = map['sagemakerImageVersionArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      lifecycleConfigArn: pulumi.decodeOptionalInput(
+        map['lifecycleConfigArn'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageArn: pulumi.decodeOptionalInput(
+        map['sagemakerImageArn'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageVersionAlias: pulumi.decodeOptionalInput(
+        map['sagemakerImageVersionAlias'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageVersionArn: pulumi.decodeOptionalInput(
+        map['sagemakerImageVersionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

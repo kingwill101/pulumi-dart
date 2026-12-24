@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties related to Fabric
-class FabricProfile {
+class const FabricProfile({
   /// Azure Key Vault Uri
-  final pulumi.Input<String> keyUri;
+  required final pulumi.Input<String> keyUri,
+
   /// One Lake Path
-  final pulumi.Input<String> oneLakePath;
+  required final pulumi.Input<String> oneLakePath,
+
   /// URI of One Lake
-  final pulumi.Input<String> oneLakeUri;
-
-  /// Creates a new [FabricProfile].
-  /// [keyUri] Azure Key Vault Uri
-  /// [oneLakePath] One Lake Path
-  /// [oneLakeUri] URI of One Lake
-  const FabricProfile({
-    required this.keyUri,
-    required this.oneLakePath,
-    required this.oneLakeUri,
-  });
-
+  required final pulumi.Input<String> oneLakeUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyUri': keyUri,
@@ -29,11 +21,11 @@ class FabricProfile {
     };
   }
 
-  factory FabricProfile.fromMap(Map<String, dynamic> map) {
-    return FabricProfile(
-      keyUri: pulumi.Input.fromValue(map['keyUri'] as String),
-      oneLakePath: pulumi.Input.fromValue(map['oneLakePath'] as String),
-      oneLakeUri: pulumi.Input.fromValue(map['oneLakeUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyUri: pulumi.decodeInput(map['keyUri'], pulumi.decodeString),
+      oneLakePath: pulumi.decodeInput(map['oneLakePath'], pulumi.decodeString),
+      oneLakeUri: pulumi.decodeInput(map['oneLakeUri'], pulumi.decodeString),
     );
   }
 }

@@ -1,50 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGatewayHostNameConfiguration.
-class GetGatewayHostNameConfigurationResult {
-  final String? apiManagementId;
+class const GetGatewayHostNameConfigurationResult({
+  final String? apiManagementId,
+
   /// The ID of the certificate used for TLS connection establishment.
-  final String? certificateId;
-  final String? gatewayName;
+  final String? certificateId,
+  final String? gatewayName,
+
   /// The host name used for the API Management Gateway Host Name Configuration.
-  final String? hostName;
+  final String? hostName,
+
   /// Whether HTTP/2.0 is supported.
-  final bool? http2Enabled;
+  final bool? http2Enabled,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// Whether the API Management Gateway requests a client certificate.
-  final bool? requestClientCertificateEnabled;
+  final bool? requestClientCertificateEnabled,
+
   /// Whether TLS 1.0 is supported.
-  final bool? tls10Enabled;
+  final bool? tls10Enabled,
+
   /// Whether TLS 1.1 is supported.
-  final bool? tls11Enabled;
-
-  /// Creates a new [GetGatewayHostNameConfigurationResult].
-  /// [apiManagementId] Optional.
-  /// [certificateId] The ID of the certificate used for TLS connection establishment.
-  /// [gatewayName] Optional.
-  /// [hostName] The host name used for the API Management Gateway Host Name Configuration.
-  /// [http2Enabled] Whether HTTP/2.0 is supported.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [requestClientCertificateEnabled] Whether the API Management Gateway requests a client certificate.
-  /// [tls10Enabled] Whether TLS 1.0 is supported.
-  /// [tls11Enabled] Whether TLS 1.1 is supported.
-  const GetGatewayHostNameConfigurationResult({
-    this.apiManagementId,
-    this.certificateId,
-    this.gatewayName,
-    this.hostName,
-    this.http2Enabled,
-    this.id,
-    this.name,
-    this.requestClientCertificateEnabled,
-    this.tls10Enabled,
-    this.tls11Enabled,
-  });
-
+  final bool? tls11Enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementId': ?apiManagementId,
@@ -60,18 +44,39 @@ class GetGatewayHostNameConfigurationResult {
     };
   }
 
-  factory GetGatewayHostNameConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetGatewayHostNameConfigurationResult(
-      apiManagementId: (() { final guardedValue = map['apiManagementId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateId: (() { final guardedValue = map['certificateId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      gatewayName: (() { final guardedValue = map['gatewayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostName: (() { final guardedValue = map['hostName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      http2Enabled: (() { final guardedValue = map['http2Enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requestClientCertificateEnabled: (() { final guardedValue = map['requestClientCertificateEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      tls10Enabled: (() { final guardedValue = map['tls10Enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      tls11Enabled: (() { final guardedValue = map['tls11Enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementId: pulumi.decodeOptional(
+        map['apiManagementId'],
+        pulumi.decodeString,
+      ),
+      certificateId: pulumi.decodeOptional(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      gatewayName: pulumi.decodeOptional(
+        map['gatewayName'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeOptional(map['hostName'], pulumi.decodeString),
+      http2Enabled: pulumi.decodeOptional(
+        map['http2Enabled'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      requestClientCertificateEnabled: pulumi.decodeOptional(
+        map['requestClientCertificateEnabled'],
+        pulumi.decodeBool,
+      ),
+      tls10Enabled: pulumi.decodeOptional(
+        map['tls10Enabled'],
+        pulumi.decodeBool,
+      ),
+      tls11Enabled: pulumi.decodeOptional(
+        map['tls11Enabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

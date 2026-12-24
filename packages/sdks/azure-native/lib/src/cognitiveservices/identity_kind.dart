@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the kind of Entra identity described by this object.
-enum IdentityKind implements pulumi.PulumiEnum<String> {
+enum IdentityKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   agentBlueprint("AgentBlueprint"),
   agentInstance("AgentInstance"),
   agenticUser("AgenticUser"),
   managed("Managed"),
   none("None");
 
-  const IdentityKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityKind fromValue(String value) {
-    for (final item in IdentityKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityKind value: $value');
-  }
+  static IdentityKind fromValue(String value) => switch (value) {
+    "AgentBlueprint" => .agentBlueprint,
+    "AgentInstance" => .agentInstance,
+    "AgenticUser" => .agenticUser,
+    "Managed" => .managed,
+    "None" => .none,
+    _ => throw ArgumentError('Unknown IdentityKind value: $value'),
+  };
 }

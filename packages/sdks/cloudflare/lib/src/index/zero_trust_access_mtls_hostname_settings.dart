@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_mtls_hostname_settings_args.dart';
 import 'zero_trust_access_mtls_hostname_settings_setting.dart';
 import 'zero_trust_access_mtls_hostname_settings_state.dart';
@@ -166,13 +167,18 @@ import 'zero_trust_access_mtls_hostname_settings_state.dart';
 class ZeroTrustAccessMtlsHostnameSettings extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Request client certificates for this hostname in China. Can only be set to true if this zone is china network enabled.
   late final pulumi.Output<bool> chinaNetwork;
+
   /// Client Certificate Forwarding is a feature that takes the client cert provided by the eyeball to the edge, and forwards it to the origin as a HTTP header to allow logging on the origin.
   late final pulumi.Output<bool> clientCertificateForwarding;
+
   /// The hostname that these settings apply to.
   late final pulumi.Output<String> hostname;
-  late final pulumi.Output<List<ZeroTrustAccessMtlsHostnameSettingsSetting>> settings;
+  late final pulumi.Output<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>
+  settings;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -185,16 +191,27 @@ class ZeroTrustAccessMtlsHostnameSettings extends pulumi.CustomResource {
     ZeroTrustAccessMtlsHostnameSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessMtlsHostnameSettings:ZeroTrustAccessMtlsHostnameSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessMtlsHostnameSettings:ZeroTrustAccessMtlsHostnameSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessMtlsHostnameSettingsSetting>(guardedValue, (value) => ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -217,16 +234,27 @@ class ZeroTrustAccessMtlsHostnameSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessMtlsHostnameSettings:ZeroTrustAccessMtlsHostnameSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessMtlsHostnameSettings:ZeroTrustAccessMtlsHostnameSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessMtlsHostnameSettingsSetting>(guardedValue, (value) => ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -241,9 +269,20 @@ class ZeroTrustAccessMtlsHostnameSettings extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessMtlsHostnameSettingsSetting>(guardedValue, (value) => ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<ZeroTrustAccessMtlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessMtlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

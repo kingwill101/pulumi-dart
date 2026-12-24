@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DiskResourceStatusAsyncReplicationStatusResponseComputeBeta {
-  final pulumi.Input<String> state;
-
-  /// Creates a new [DiskResourceStatusAsyncReplicationStatusResponseComputeBeta].
-  /// [state] Required.
-  const DiskResourceStatusAsyncReplicationStatusResponseComputeBeta({
-    required this.state,
-  });
-
+class const DiskResourceStatusAsyncReplicationStatusResponseComputeBeta({
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory DiskResourceStatusAsyncReplicationStatusResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return DiskResourceStatusAsyncReplicationStatusResponseComputeBeta(
-      state: pulumi.Input.fromValue(map['state'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], pulumi.decodeString));
   }
 }

@@ -1,45 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_statement_rate_based_statement_scope_down_statement_xss_match_statement_field_to_match_json_body_match_pattern.dart';
 
-class WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody {
+class const WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody({
   /// How to handle requests with invalid JSON body. Valid values: `EVALUATE_AS_STRING`, `MATCH`, `NO_MATCH`.
-  final pulumi.Input<String?>? invalidFallbackBehavior;
+  final pulumi.Input<String?>? invalidFallbackBehavior,
+
   /// JSON content to inspect. See JSON Body Match Pattern below.
-  final pulumi.Input<WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern?>? matchPattern;
+  final pulumi.Input<
+    WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern?
+  >?
+  matchPattern,
+
   /// Parts of the JSON to inspect. Valid values: `ALL`, `KEY`, `VALUE`.
-  final pulumi.Input<String> matchScope;
+  required final pulumi.Input<String> matchScope,
+
   /// How to handle requests with a body larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`. Defaults to `CONTINUE`.
-  final pulumi.Input<String?>? oversizeHandling;
-
-  /// Creates a new [WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody].
-  /// [invalidFallbackBehavior] How to handle requests with invalid JSON body. Valid values: `EVALUATE_AS_STRING`, `MATCH`, `NO_MATCH`.
-  /// [matchPattern] JSON content to inspect. See JSON Body Match Pattern below.
-  /// [matchScope] Parts of the JSON to inspect. Valid values: `ALL`, `KEY`, `VALUE`.
-  /// [oversizeHandling] How to handle requests with a body larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`. Defaults to `CONTINUE`.
-  const WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody({
-    this.invalidFallbackBehavior,
-    this.matchPattern,
-    required this.matchScope,
-    this.oversizeHandling,
-  });
-
+  final pulumi.Input<String?>? oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'invalidFallbackBehavior': ?invalidFallbackBehavior,
-      'matchPattern': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern, Map<String, dynamic>>(matchPattern, (value) => value.toMap()),
+      'matchPattern':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern,
+            Map<String, dynamic>
+          >(matchPattern, (value) => value.toMap()),
       'matchScope': matchScope,
       'oversizeHandling': ?oversizeHandling,
     };
   }
 
-  factory WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBody(
-      invalidFallbackBehavior: (() { final guardedValue = map['invalidFallbackBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchPattern: (() { final guardedValue = map['matchPattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      matchScope: pulumi.Input.fromValue(map['matchScope'] as String),
-      oversizeHandling: (() { final guardedValue = map['oversizeHandling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invalidFallbackBehavior: pulumi.decodeOptionalInput(
+        map['invalidFallbackBehavior'],
+        pulumi.decodeString,
+      ),
+      matchPattern: pulumi.decodeOptionalObjectInput(
+        map['matchPattern'],
+        WebAclRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchJsonBodyMatchPattern
+            .fromMap,
+      ),
+      matchScope: pulumi.decodeInput(map['matchScope'], pulumi.decodeString),
+      oversizeHandling: pulumi.decodeOptionalInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

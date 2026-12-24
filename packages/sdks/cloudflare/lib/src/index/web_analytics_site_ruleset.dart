@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAnalyticsSiteRuleset {
+class const WebAnalyticsSiteRuleset({
   /// Whether the ruleset is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The Web Analytics ruleset identifier.
-  final pulumi.Input<String?>? id;
-  final pulumi.Input<String?>? zoneName;
+  final pulumi.Input<String?>? id,
+  final pulumi.Input<String?>? zoneName,
+
   /// The zone identifier.
-  final pulumi.Input<String?>? zoneTag;
-
-  /// Creates a new [WebAnalyticsSiteRuleset].
-  /// [enabled] Whether the ruleset is enabled.
-  /// [id] The Web Analytics ruleset identifier.
-  /// [zoneName] Optional.
-  /// [zoneTag] The zone identifier.
-  const WebAnalyticsSiteRuleset({
-    this.enabled,
-    this.id,
-    this.zoneName,
-    this.zoneTag,
-  });
-
+  final pulumi.Input<String?>? zoneTag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -32,12 +22,15 @@ class WebAnalyticsSiteRuleset {
     };
   }
 
-  factory WebAnalyticsSiteRuleset.fromMap(Map<String, dynamic> map) {
-    return WebAnalyticsSiteRuleset(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneTag: (() { final guardedValue = map['zoneTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      zoneName: pulumi.decodeOptionalInput(
+        map['zoneName'],
+        pulumi.decodeString,
+      ),
+      zoneTag: pulumi.decodeOptionalInput(map['zoneTag'], pulumi.decodeString),
     );
   }
 }

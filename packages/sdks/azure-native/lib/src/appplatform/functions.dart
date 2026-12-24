@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_portal_args.dart';
 import 'get_api_portal_custom_domain_args.dart';
 import 'get_api_portal_custom_domain_result.dart';
@@ -100,11 +101,13 @@ pulumi.Output<GetApiPortalResult> getApiPortalOutput(
   GetApiPortalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApiPortal',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiPortalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApiPortal',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiPortalResult.fromMap);
 }
 
 /// Get the API portal custom domain.
@@ -131,11 +134,13 @@ pulumi.Output<GetApiPortalCustomDomainResult> getApiPortalCustomDomainOutput(
   GetApiPortalCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApiPortalCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiPortalCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApiPortalCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiPortalCustomDomainResult.fromMap);
 }
 
 /// Get the APM by name.
@@ -162,11 +167,13 @@ pulumi.Output<GetApmResult> getApmOutput(
   GetApmArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApmResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApmResult.fromMap);
 }
 
 /// Get an App and its properties.
@@ -193,11 +200,13 @@ pulumi.Output<GetAppResult> getAppOutput(
   GetAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppResult.fromMap);
 }
 
 /// Get an resource upload URL for an App, which may be artifacts or source archive.
@@ -224,11 +233,13 @@ pulumi.Output<GetAppResourceUploadUrlResult> getAppResourceUploadUrlOutput(
   GetAppResourceUploadUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getAppResourceUploadUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppResourceUploadUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getAppResourceUploadUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppResourceUploadUrlResult.fromMap);
 }
 
 /// Get the application accelerator.
@@ -255,11 +266,13 @@ pulumi.Output<GetApplicationAcceleratorResult> getApplicationAcceleratorOutput(
   GetApplicationAcceleratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApplicationAccelerator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationAcceleratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApplicationAccelerator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationAcceleratorResult.fromMap);
 }
 
 /// Get the Application Live  and its properties.
@@ -286,11 +299,13 @@ pulumi.Output<GetApplicationLiveViewResult> getApplicationLiveViewOutput(
   GetApplicationLiveViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getApplicationLiveView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationLiveViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getApplicationLiveView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationLiveViewResult.fromMap);
 }
 
 /// Get a Binding and its properties.
@@ -317,11 +332,13 @@ pulumi.Output<GetBindingResult> getBindingOutput(
   GetBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBindingResult.fromMap);
 }
 
 /// Get build service agent pool.
@@ -348,11 +365,13 @@ pulumi.Output<GetBuildServiceAgentPoolResult> getBuildServiceAgentPoolOutput(
   GetBuildServiceAgentPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildServiceAgentPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildServiceAgentPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildServiceAgentPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildServiceAgentPoolResult.fromMap);
 }
 
 /// Get a KPack build.
@@ -379,11 +398,13 @@ pulumi.Output<GetBuildServiceBuildResult> getBuildServiceBuildOutput(
   GetBuildServiceBuildArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildServiceBuild',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildServiceBuildResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildServiceBuild',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildServiceBuildResult.fromMap);
 }
 
 /// Get a KPack build result log download URL.
@@ -406,15 +427,18 @@ Future<GetBuildServiceBuildResultLogResult> getBuildServiceBuildResultLog(
   return GetBuildServiceBuildResultLogResult.fromMap(result);
 }
 
-pulumi.Output<GetBuildServiceBuildResultLogResult> getBuildServiceBuildResultLogOutput(
+pulumi.Output<GetBuildServiceBuildResultLogResult>
+getBuildServiceBuildResultLogOutput(
   GetBuildServiceBuildResultLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildServiceBuildResultLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildServiceBuildResultLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildServiceBuildResultLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildServiceBuildResultLogResult.fromMap);
 }
 
 /// Get a KPack builder.
@@ -441,11 +465,13 @@ pulumi.Output<GetBuildServiceBuilderResult> getBuildServiceBuilderOutput(
   GetBuildServiceBuilderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildServiceBuilder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildServiceBuilderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildServiceBuilder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildServiceBuilderResult.fromMap);
 }
 
 /// Get an resource upload URL for build service, which may be artifacts or source archive.
@@ -468,15 +494,18 @@ Future<GetBuildServiceResourceUploadUrlResult> getBuildServiceResourceUploadUrl(
   return GetBuildServiceResourceUploadUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetBuildServiceResourceUploadUrlResult> getBuildServiceResourceUploadUrlOutput(
+pulumi.Output<GetBuildServiceResourceUploadUrlResult>
+getBuildServiceResourceUploadUrlOutput(
   GetBuildServiceResourceUploadUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildServiceResourceUploadUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildServiceResourceUploadUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildServiceResourceUploadUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildServiceResourceUploadUrlResult.fromMap);
 }
 
 /// Get a buildpack binding by name.
@@ -503,11 +532,13 @@ pulumi.Output<GetBuildpackBindingResult> getBuildpackBindingOutput(
   GetBuildpackBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getBuildpackBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildpackBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getBuildpackBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildpackBindingResult.fromMap);
 }
 
 /// Get the certificate resource.
@@ -534,11 +565,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Get the config server and its properties.
@@ -565,11 +598,13 @@ pulumi.Output<GetConfigServerResult> getConfigServerOutput(
   GetConfigServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getConfigServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getConfigServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigServerResult.fromMap);
 }
 
 /// Get the Application Configuration Service and its properties.
@@ -596,11 +631,13 @@ pulumi.Output<GetConfigurationServiceResult> getConfigurationServiceOutput(
   GetConfigurationServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getConfigurationService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getConfigurationService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationServiceResult.fromMap);
 }
 
 /// Get the container registries resource.
@@ -627,11 +664,13 @@ pulumi.Output<GetContainerRegistryResult> getContainerRegistryOutput(
   GetContainerRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getContainerRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getContainerRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerRegistryResult.fromMap);
 }
 
 /// Get the custom domain of one lifecycle application.
@@ -658,11 +697,13 @@ pulumi.Output<GetCustomDomainResult> getCustomDomainOutput(
   GetCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomDomainResult.fromMap);
 }
 
 /// Get the customized accelerator.
@@ -689,11 +730,13 @@ pulumi.Output<GetCustomizedAcceleratorResult> getCustomizedAcceleratorOutput(
   GetCustomizedAcceleratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getCustomizedAccelerator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomizedAcceleratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getCustomizedAccelerator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomizedAcceleratorResult.fromMap);
 }
 
 /// Get a Deployment and its properties.
@@ -720,11 +763,13 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }
 
 /// Get deployment log file URL
@@ -751,11 +796,13 @@ pulumi.Output<GetDeploymentLogFileUrlResult> getDeploymentLogFileUrlOutput(
   GetDeploymentLogFileUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getDeploymentLogFileUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentLogFileUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getDeploymentLogFileUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentLogFileUrlResult.fromMap);
 }
 
 /// Get remote debugging config.
@@ -765,7 +812,8 @@ pulumi.Output<GetDeploymentLogFileUrlResult> getDeploymentLogFileUrlOutput(
 /// Other available API versions: 2023-05-01-preview, 2023-07-01-preview, 2023-09-01-preview, 2023-11-01-preview, 2023-12-01, 2024-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native appplatform [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_appplatform_get_deployment_remote_debugging_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentRemoteDebuggingConfigResult> getDeploymentRemoteDebuggingConfig(
+Future<GetDeploymentRemoteDebuggingConfigResult>
+getDeploymentRemoteDebuggingConfig(
   GetDeploymentRemoteDebuggingConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -778,15 +826,18 @@ Future<GetDeploymentRemoteDebuggingConfigResult> getDeploymentRemoteDebuggingCon
   return GetDeploymentRemoteDebuggingConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentRemoteDebuggingConfigResult> getDeploymentRemoteDebuggingConfigOutput(
+pulumi.Output<GetDeploymentRemoteDebuggingConfigResult>
+getDeploymentRemoteDebuggingConfigOutput(
   GetDeploymentRemoteDebuggingConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getDeploymentRemoteDebuggingConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentRemoteDebuggingConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getDeploymentRemoteDebuggingConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentRemoteDebuggingConfigResult.fromMap);
 }
 
 /// Get the Application Live  and its properties.
@@ -813,11 +864,13 @@ pulumi.Output<GetDevToolPortalResult> getDevToolPortalOutput(
   GetDevToolPortalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getDevToolPortal',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevToolPortalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getDevToolPortal',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevToolPortalResult.fromMap);
 }
 
 /// Get the Spring Cloud Gateway and its properties.
@@ -844,11 +897,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Get the Spring Cloud Gateway custom domain.
@@ -875,11 +930,13 @@ pulumi.Output<GetGatewayCustomDomainResult> getGatewayCustomDomainOutput(
   GetGatewayCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getGatewayCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getGatewayCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayCustomDomainResult.fromMap);
 }
 
 /// Get the Spring Cloud Gateway route configs.
@@ -906,11 +963,13 @@ pulumi.Output<GetGatewayRouteConfigResult> getGatewayRouteConfigOutput(
   GetGatewayRouteConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getGatewayRouteConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayRouteConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getGatewayRouteConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayRouteConfigResult.fromMap);
 }
 
 /// Get a Job and its properties.
@@ -935,11 +994,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Get the Monitoring Setting and its properties.
@@ -966,11 +1027,13 @@ pulumi.Output<GetMonitoringSettingResult> getMonitoringSettingOutput(
   GetMonitoringSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getMonitoringSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitoringSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getMonitoringSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitoringSettingResult.fromMap);
 }
 
 /// Get a Service and its properties.
@@ -997,11 +1060,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Get the Service Registry and its properties.
@@ -1028,11 +1093,13 @@ pulumi.Output<GetServiceRegistryResult> getServiceRegistryOutput(
   GetServiceRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getServiceRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getServiceRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceRegistryResult.fromMap);
 }
 
 /// Get the storage resource.
@@ -1059,11 +1126,13 @@ pulumi.Output<GetStorageResult> getStorageOutput(
   GetStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:getStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:getStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageResult.fromMap);
 }
 
 /// List keys of APM sensitive properties.
@@ -1090,11 +1159,13 @@ pulumi.Output<ListApmSecretKeysResult> listApmSecretKeysOutput(
   ListApmSecretKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listApmSecretKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApmSecretKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listApmSecretKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApmSecretKeysResult.fromMap);
 }
 
 /// List deployments that are using the builder.
@@ -1104,7 +1175,8 @@ pulumi.Output<ListApmSecretKeysResult> listApmSecretKeysOutput(
 /// Other available API versions: 2023-05-01-preview, 2023-07-01-preview, 2023-09-01-preview, 2023-11-01-preview, 2023-12-01, 2024-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native appplatform [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_appplatform_list_build_service_builder_deployments_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListBuildServiceBuilderDeploymentsResult> listBuildServiceBuilderDeployments(
+Future<ListBuildServiceBuilderDeploymentsResult>
+listBuildServiceBuilderDeployments(
   ListBuildServiceBuilderDeploymentsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1117,15 +1189,18 @@ Future<ListBuildServiceBuilderDeploymentsResult> listBuildServiceBuilderDeployme
   return ListBuildServiceBuilderDeploymentsResult.fromMap(result);
 }
 
-pulumi.Output<ListBuildServiceBuilderDeploymentsResult> listBuildServiceBuilderDeploymentsOutput(
+pulumi.Output<ListBuildServiceBuilderDeploymentsResult>
+listBuildServiceBuilderDeploymentsOutput(
   ListBuildServiceBuilderDeploymentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listBuildServiceBuilderDeployments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListBuildServiceBuilderDeploymentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listBuildServiceBuilderDeployments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListBuildServiceBuilderDeploymentsResult.fromMap);
 }
 
 /// List sensitive environment variables of the Job.
@@ -1150,11 +1225,13 @@ pulumi.Output<ListJobEnvSecretsResult> listJobEnvSecretsOutput(
   ListJobEnvSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listJobEnvSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListJobEnvSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listJobEnvSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListJobEnvSecretsResult.fromMap);
 }
 
 /// List sensitive environment variables of Job execution.
@@ -1175,15 +1252,18 @@ Future<ListJobExecutionEnvSecretsResult> listJobExecutionEnvSecrets(
   return ListJobExecutionEnvSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListJobExecutionEnvSecretsResult> listJobExecutionEnvSecretsOutput(
+pulumi.Output<ListJobExecutionEnvSecretsResult>
+listJobExecutionEnvSecretsOutput(
   ListJobExecutionEnvSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listJobExecutionEnvSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListJobExecutionEnvSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listJobExecutionEnvSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListJobExecutionEnvSecretsResult.fromMap);
 }
 
 /// List globally enabled APMs for a Service.
@@ -1206,15 +1286,18 @@ Future<ListServiceGloballyEnabledApmsResult> listServiceGloballyEnabledApms(
   return ListServiceGloballyEnabledApmsResult.fromMap(result);
 }
 
-pulumi.Output<ListServiceGloballyEnabledApmsResult> listServiceGloballyEnabledApmsOutput(
+pulumi.Output<ListServiceGloballyEnabledApmsResult>
+listServiceGloballyEnabledApmsOutput(
   ListServiceGloballyEnabledApmsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listServiceGloballyEnabledApms',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListServiceGloballyEnabledApmsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listServiceGloballyEnabledApms',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListServiceGloballyEnabledApmsResult.fromMap);
 }
 
 /// List test keys for a Service.
@@ -1241,9 +1324,11 @@ pulumi.Output<ListServiceTestKeysResult> listServiceTestKeysOutput(
   ListServiceTestKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appplatform:listServiceTestKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListServiceTestKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appplatform:listServiceTestKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListServiceTestKeysResult.fromMap);
 }

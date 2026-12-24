@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightsDatasetConfigSourceProjects {
+class const InsightsDatasetConfigSourceProjects({
   /// The list of project numbers to include in the DatasetConfig.
-  final pulumi.Input<List<String>?>? projectNumbers;
-
-  /// Creates a new [InsightsDatasetConfigSourceProjects].
-  /// [projectNumbers] The list of project numbers to include in the DatasetConfig.
-  const InsightsDatasetConfigSourceProjects({
-    this.projectNumbers,
-  });
-
+  final pulumi.Input<List<String>?>? projectNumbers,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectNumbers': ?projectNumbers,
-    };
+    return <String, dynamic>{'projectNumbers': ?projectNumbers};
   }
 
-  factory InsightsDatasetConfigSourceProjects.fromMap(Map<String, dynamic> map) {
-    return InsightsDatasetConfigSourceProjects(
-      projectNumbers: (() { final guardedValue = map['projectNumbers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectNumbers: pulumi.decodeOptionalInput(
+        map['projectNumbers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

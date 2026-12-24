@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint {
+class const BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint({
   /// Available taint effects.
-  final pulumi.Input<String?>? effect;
-  /// (Optional)
-  final pulumi.Input<String?>? key;
-  /// (Optional)
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? effect,
 
-  /// Creates a new [BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint].
-  /// [effect] Available taint effects.
-  /// [key] (Optional)
-  /// [value] (Optional)
-  const BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint({
-    this.effect,
-    this.key,
-    this.value,
-  });
+  /// (Optional)
+  final pulumi.Input<String?>? key,
 
+  /// (Optional)
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'effect': ?effect,
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'effect': ?effect, 'key': ?key, 'value': ?value};
   }
 
-  factory BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminClusterLoadBalancerBgpLbConfigLoadBalancerNodePoolConfigNodePoolConfigTaint(
-      effect: (() { final guardedValue = map['effect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effect: pulumi.decodeOptionalInput(map['effect'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

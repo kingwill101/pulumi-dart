@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClassificationExportConfigurationS3Destination {
+class const ClassificationExportConfigurationS3Destination({
   /// Amazon S3 bucket name in which Amazon Macie exports the data classification results.
-  final pulumi.Input<String> bucketName;
+  required final pulumi.Input<String> bucketName,
+
   /// Object key for the bucket in which Amazon Macie exports the data classification results.
-  final pulumi.Input<String?>? keyPrefix;
+  final pulumi.Input<String?>? keyPrefix,
+
   /// ARN of the KMS key to be used to encrypt the data.
-  final pulumi.Input<String> kmsKeyArn;
-
-  /// Creates a new [ClassificationExportConfigurationS3Destination].
-  /// [bucketName] Amazon S3 bucket name in which Amazon Macie exports the data classification results.
-  /// [keyPrefix] Object key for the bucket in which Amazon Macie exports the data classification results.
-  /// [kmsKeyArn] ARN of the KMS key to be used to encrypt the data.
-  const ClassificationExportConfigurationS3Destination({
-    required this.bucketName,
-    this.keyPrefix,
-    required this.kmsKeyArn,
-  });
-
+  required final pulumi.Input<String> kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': bucketName,
@@ -28,11 +20,14 @@ class ClassificationExportConfigurationS3Destination {
     };
   }
 
-  factory ClassificationExportConfigurationS3Destination.fromMap(Map<String, dynamic> map) {
-    return ClassificationExportConfigurationS3Destination(
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      keyPrefix: (() { final guardedValue = map['keyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      keyPrefix: pulumi.decodeOptionalInput(
+        map['keyPrefix'],
+        pulumi.decodeString,
+      ),
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
     );
   }
 }

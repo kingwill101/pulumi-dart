@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Noise sigma for a single feature.
-class GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse {
+class const GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse({
   /// The name of the input feature for which noise sigma is provided. The features are defined in explanation metadata inputs.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// This represents the standard deviation of the Gaussian kernel that will be used to add noise to the feature prior to computing gradients. Similar to noise_sigma but represents the noise added to the current feature. Defaults to 0.1.
-  final pulumi.Input<double> sigma;
-
-  /// Creates a new [GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse].
-  /// [name] The name of the input feature for which noise sigma is provided. The features are defined in explanation metadata inputs.
-  /// [sigma] This represents the standard deviation of the Gaussian kernel that will be used to add noise to the feature prior to computing gradients. Similar to noise_sigma but represents the noise added to the current feature. Defaults to 0.1.
-  const GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse({
-    required this.name,
-    required this.sigma,
-  });
-
+  required final pulumi.Input<double> sigma,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'sigma': sigma,
-    };
+    return <String, dynamic>{'name': name, 'sigma': sigma};
   }
 
-  factory GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1FeatureNoiseSigmaNoiseSigmaForFeatureResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sigma: pulumi.Input.fromValue((map['sigma'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sigma: pulumi.decodeInput(map['sigma'], pulumi.decodeNumber),
     );
   }
 }

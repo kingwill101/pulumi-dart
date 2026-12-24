@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CELDeviceSelector contains a CEL expression for selecting a device.
-class CELDeviceSelectorResourceK8sIoV1alpha3 {
+class const CELDeviceSelectorResourceK8sIoV1alpha3({
   /// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
   ///
   /// The expression's input is an object named "device", which carries the following properties:
@@ -31,23 +31,15 @@ class CELDeviceSelectorResourceK8sIoV1alpha3 {
   /// For ease of use, the cel.bind() function is enabled, and can be used to simplify expressions that access multiple attributes with the same domain. For example:
   ///
   /// cel.bind(dra, device.attributes["dra.example.com"], dra.someBool && dra.anotherBool)
-  final pulumi.Input<String> expression;
-
-  /// Creates a new [CELDeviceSelectorResourceK8sIoV1alpha3].
-  /// [expression] Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
-  const CELDeviceSelectorResourceK8sIoV1alpha3({
-    required this.expression,
-  });
-
+  required final pulumi.Input<String> expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-    };
+    return <String, dynamic>{'expression': expression};
   }
 
-  factory CELDeviceSelectorResourceK8sIoV1alpha3.fromMap(Map<String, dynamic> map) {
-    return CELDeviceSelectorResourceK8sIoV1alpha3(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
     );
   }
 }

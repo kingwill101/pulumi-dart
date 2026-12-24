@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceDeploymentConfigurationAlarm {
+class const GetServiceDeploymentConfigurationAlarm({
   /// List of CloudWatch alarm names
-  final pulumi.Input<List<String>> alarmNames;
+  required final pulumi.Input<List<String>> alarmNames,
+
   /// Whether circuit breaker is enabled
-  final pulumi.Input<bool> enable;
+  required final pulumi.Input<bool> enable,
+
   /// Whether to rollback on failure
-  final pulumi.Input<bool> rollback;
-
-  /// Creates a new [GetServiceDeploymentConfigurationAlarm].
-  /// [alarmNames] List of CloudWatch alarm names
-  /// [enable] Whether circuit breaker is enabled
-  /// [rollback] Whether to rollback on failure
-  const GetServiceDeploymentConfigurationAlarm({
-    required this.alarmNames,
-    required this.enable,
-    required this.rollback,
-  });
-
+  required final pulumi.Input<bool> rollback,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alarmNames': alarmNames,
@@ -28,11 +20,14 @@ class GetServiceDeploymentConfigurationAlarm {
     };
   }
 
-  factory GetServiceDeploymentConfigurationAlarm.fromMap(Map<String, dynamic> map) {
-    return GetServiceDeploymentConfigurationAlarm(
-      alarmNames: pulumi.Input.fromValue((map['alarmNames'] as List).cast<String>()),
-      enable: pulumi.Input.fromValue(map['enable'] as bool),
-      rollback: pulumi.Input.fromValue(map['rollback'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmNames: pulumi.decodeInput(
+        map['alarmNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enable: pulumi.decodeInput(map['enable'], pulumi.decodeBool),
+      rollback: pulumi.decodeInput(map['rollback'], pulumi.decodeBool),
     );
   }
 }

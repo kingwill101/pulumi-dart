@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSingleServerServerSecurityAlertPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_get_single_server_server_security_alert_policy_args_doc}
-class GetSingleServerServerSecurityAlertPolicyArgs {
+class const GetSingleServerServerSecurityAlertPolicyArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the security alert policy.
-  final pulumi.Input<String> securityAlertPolicyName;
+  required final pulumi.Input<String> securityAlertPolicyName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetSingleServerServerSecurityAlertPolicyArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityAlertPolicyName] The name of the security alert policy.
-  /// [serverName] The name of the server.
-  const GetSingleServerServerSecurityAlertPolicyArgs({
-    required this.resourceGroupName,
-    required this.securityAlertPolicyName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetSingleServerServerSecurityAlertPolicyArgs {
     };
   }
 
-  factory GetSingleServerServerSecurityAlertPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSingleServerServerSecurityAlertPolicyArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityAlertPolicyName: pulumi.Input.fromValue(map['securityAlertPolicyName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityAlertPolicyName: pulumi.decodeInput(
+        map['securityAlertPolicyName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

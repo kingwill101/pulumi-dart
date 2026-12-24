@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Class to represent the component of the cost.
-class CostComponentResponse {
+class const CostComponentResponse({
   /// The textual description of the component.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets the name of the component.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value of the component.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [CostComponentResponse].
-  /// [description] The textual description of the component.
-  /// [name] Gets the name of the component.
-  /// [value] The value of the component.
-  const CostComponentResponse({
-    this.description,
-    required this.name,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,14 @@ class CostComponentResponse {
     };
   }
 
-  factory CostComponentResponse.fromMap(Map<String, dynamic> map) {
-    return CostComponentResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

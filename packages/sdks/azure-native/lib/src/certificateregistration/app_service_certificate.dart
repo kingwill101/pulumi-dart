@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Key Vault container for a certificate that is purchased through Azure.
-class AppServiceCertificate {
+class const AppServiceCertificate({
   /// Key Vault resource Id.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// Key Vault secret name.
-  final pulumi.Input<String?>? keyVaultSecretName;
-
-  /// Creates a new [AppServiceCertificate].
-  /// [keyVaultId] Key Vault resource Id.
-  /// [keyVaultSecretName] Key Vault secret name.
-  const AppServiceCertificate({
-    this.keyVaultId,
-    this.keyVaultSecretName,
-  });
-
+  final pulumi.Input<String?>? keyVaultSecretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultId': ?keyVaultId,
@@ -24,10 +17,16 @@ class AppServiceCertificate {
     };
   }
 
-  factory AppServiceCertificate.fromMap(Map<String, dynamic> map) {
-    return AppServiceCertificate(
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultSecretName: (() { final guardedValue = map['keyVaultSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultSecretName: pulumi.decodeOptionalInput(
+        map['keyVaultSecretName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

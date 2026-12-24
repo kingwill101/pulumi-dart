@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTopic.
 /// {@endtemplate}
 /// {@macro pulumi_msk_get_topic_get_topic_args_doc}
-class GetTopicArgs {
+class const GetTopicArgs({
   /// ARN of the MSK cluster.
-  final pulumi.Input<String> clusterArn;
+  required final pulumi.Input<String> clusterArn,
+
   /// Name of the MSK topic.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetTopicArgs].
-  /// [clusterArn] ARN of the MSK cluster.
-  /// [name] Name of the MSK topic.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetTopicArgs({
-    required this.clusterArn,
-    required this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterArn': clusterArn,
@@ -32,11 +24,11 @@ class GetTopicArgs {
     };
   }
 
-  factory GetTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetTopicArgs(
-      clusterArn: pulumi.Input.fromValue(map['clusterArn'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterArn: pulumi.decodeInput(map['clusterArn'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

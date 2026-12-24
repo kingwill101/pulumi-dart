@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_resource_access_args.dart';
 import 'bucket_resource_access_state.dart';
 
@@ -221,8 +222,10 @@ import 'bucket_resource_access_state.dart';
 class BucketResourceAccess extends pulumi.CustomResource {
   /// Name of the bucket to grant access to.
   late final pulumi.Output<String> bucketName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Name of the resource to grant bucket access.
   late final pulumi.Output<String> resourceName;
 
@@ -235,11 +238,11 @@ class BucketResourceAccess extends pulumi.CustomResource {
     BucketResourceAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/bucketResourceAccess:BucketResourceAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lightsail/bucketResourceAccess:BucketResourceAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     region = registerOutput<String>('region');
     resourceName = registerOutput<String>('resourceName');
@@ -264,11 +267,11 @@ class BucketResourceAccess extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/bucketResourceAccess:BucketResourceAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lightsail/bucketResourceAccess:BucketResourceAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     region = registerOutput<String>('region');
     resourceName = registerOutput<String>('resourceName');

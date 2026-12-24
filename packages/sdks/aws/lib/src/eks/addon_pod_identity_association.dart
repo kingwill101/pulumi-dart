@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AddonPodIdentityAssociation {
+class const AddonPodIdentityAssociation({
   /// ARN of the IAM role to associate with the service account. The EKS Pod Identity agent manages credentials to assume this role for applications in the containers in the pods that use this service account.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The name of the Kubernetes service account inside the cluster to associate the IAM credentials with.
-  final pulumi.Input<String> serviceAccount;
-
-  /// Creates a new [AddonPodIdentityAssociation].
-  /// [roleArn] ARN of the IAM role to associate with the service account. The EKS Pod Identity agent manages credentials to assume this role for applications in the containers in the pods that use this service account.
-  /// [serviceAccount] The name of the Kubernetes service account inside the cluster to associate the IAM credentials with.
-  const AddonPodIdentityAssociation({
-    required this.roleArn,
-    required this.serviceAccount,
-  });
-
+  required final pulumi.Input<String> serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleArn': roleArn,
@@ -23,10 +16,13 @@ class AddonPodIdentityAssociation {
     };
   }
 
-  factory AddonPodIdentityAssociation.fromMap(Map<String, dynamic> map) {
-    return AddonPodIdentityAssociation(
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      serviceAccount: pulumi.Input.fromValue(map['serviceAccount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      serviceAccount: pulumi.decodeInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Notification {
+class const Notification({
   /// The notification type.
-  final pulumi.Input<dynamic>? notificationType;
+  final pulumi.Input<dynamic>? notificationType,
+
   /// Whether notifications should be skipped.
-  final pulumi.Input<dynamic>? skipNotifications;
-
-  /// Creates a new [Notification].
-  /// [notificationType] The notification type.
-  /// [skipNotifications] Whether notifications should be skipped.
-  const Notification({
-    this.notificationType,
-    this.skipNotifications,
-  });
-
+  final pulumi.Input<dynamic>? skipNotifications,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notificationType': ?notificationType,
@@ -23,10 +16,16 @@ class Notification {
     };
   }
 
-  factory Notification.fromMap(Map<String, dynamic> map) {
-    return Notification(
-      notificationType: (() { final guardedValue = map['notificationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      skipNotifications: (() { final guardedValue = map['skipNotifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationType: pulumi.decodeOptionalInput(
+        map['notificationType'],
+        (value) => value,
+      ),
+      skipNotifications: pulumi.decodeOptionalInput(
+        map['skipNotifications'],
+        (value) => value,
+      ),
     );
   }
 }

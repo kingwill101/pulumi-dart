@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_iam_member_args.dart';
 import 'dataset_iam_member_condition.dart';
 import 'dataset_iam_member_state.dart';
@@ -692,13 +693,16 @@ import 'dataset_iam_member_state.dart';
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class DatasetIamMember extends pulumi.CustomResource {
   late final pulumi.Output<DatasetIamMemberCondition?> condition;
+
   /// The dataset ID, in the form
   /// `{project_id}/{location_name}/{dataset_name}` or
   /// `{location_name}/{dataset_name}`. In the second form, the provider's
   /// project setting will be used as a fallback.
   late final pulumi.Output<String> datasetId;
+
   /// (Computed) The etag of the dataset's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -708,6 +712,7 @@ class DatasetIamMember extends pulumi.CustomResource {
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
   late final pulumi.Output<String> member;
+
   /// The role that should be applied. Only one
   /// `gcp.healthcare.DatasetIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -722,12 +727,16 @@ class DatasetIamMember extends pulumi.CustomResource {
     DatasetIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/datasetIamMember:DatasetIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<DatasetIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:healthcare/datasetIamMember:DatasetIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<DatasetIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetIamMemberCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
@@ -753,12 +762,16 @@ class DatasetIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/datasetIamMember:DatasetIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<DatasetIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:healthcare/datasetIamMember:DatasetIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<DatasetIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetIamMemberCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
@@ -774,7 +787,11 @@ class DatasetIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<DatasetIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<DatasetIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetIamMemberCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');

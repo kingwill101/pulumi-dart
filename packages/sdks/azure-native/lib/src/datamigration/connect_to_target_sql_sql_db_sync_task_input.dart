@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_connection_info.dart';
 
 /// Input for the task that validates connection to Azure SQL DB and target server requirements
-class ConnectToTargetSqlSqlDbSyncTaskInput {
+class const ConnectToTargetSqlSqlDbSyncTaskInput({
   /// Connection information for source SQL Server
-  final pulumi.Input<SqlConnectionInfo> sourceConnectionInfo;
+  required final pulumi.Input<SqlConnectionInfo> sourceConnectionInfo,
+
   /// Connection information for target SQL DB
-  final pulumi.Input<SqlConnectionInfo> targetConnectionInfo;
-
-  /// Creates a new [ConnectToTargetSqlSqlDbSyncTaskInput].
-  /// [sourceConnectionInfo] Connection information for source SQL Server
-  /// [targetConnectionInfo] Connection information for target SQL DB
-  const ConnectToTargetSqlSqlDbSyncTaskInput({
-    required this.sourceConnectionInfo,
-    required this.targetConnectionInfo,
-  });
-
+  required final pulumi.Input<SqlConnectionInfo> targetConnectionInfo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'sourceConnectionInfo': pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(sourceConnectionInfo, (value) => value.toMap()),
-      'targetConnectionInfo': pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(targetConnectionInfo, (value) => value.toMap()),
+      'sourceConnectionInfo':
+          pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(
+            sourceConnectionInfo,
+            (value) => value.toMap(),
+          ),
+      'targetConnectionInfo':
+          pulumi.Input.mapInputValue<SqlConnectionInfo, Map<String, dynamic>>(
+            targetConnectionInfo,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory ConnectToTargetSqlSqlDbSyncTaskInput.fromMap(Map<String, dynamic> map) {
-    return ConnectToTargetSqlSqlDbSyncTaskInput(
-      sourceConnectionInfo: pulumi.Input.fromValue(SqlConnectionInfo.fromMap((map['sourceConnectionInfo']! as Map).cast<String, dynamic>())),
-      targetConnectionInfo: pulumi.Input.fromValue(SqlConnectionInfo.fromMap((map['targetConnectionInfo']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceConnectionInfo: pulumi.decodeObjectInput(
+        map['sourceConnectionInfo'],
+        SqlConnectionInfo.fromMap,
+      ),
+      targetConnectionInfo: pulumi.decodeObjectInput(
+        map['targetConnectionInfo'],
+        SqlConnectionInfo.fromMap,
+      ),
     );
   }
 }

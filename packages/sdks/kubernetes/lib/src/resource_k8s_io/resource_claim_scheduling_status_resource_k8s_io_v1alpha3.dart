@@ -3,33 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ResourceClaimSchedulingStatus contains information about one particular ResourceClaim with "WaitForFirstConsumer" allocation mode.
-class ResourceClaimSchedulingStatusResourceK8sIoV1alpha3 {
+class const ResourceClaimSchedulingStatusResourceK8sIoV1alpha3({
   /// Name matches the pod.spec.resourceClaims[*].Name field.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// UnsuitableNodes lists nodes that the ResourceClaim cannot be allocated for.
   ///
   /// The size of this field is limited to 128, the same as for PodSchedulingSpec.PotentialNodes. This may get increased in the future, but not reduced.
-  final pulumi.Input<List<String>?>? unsuitableNodes;
-
-  /// Creates a new [ResourceClaimSchedulingStatusResourceK8sIoV1alpha3].
-  /// [name] Name matches the pod.spec.resourceClaims[*].Name field.
-  /// [unsuitableNodes] UnsuitableNodes lists nodes that the ResourceClaim cannot be allocated for.
-  const ResourceClaimSchedulingStatusResourceK8sIoV1alpha3({
-    required this.name,
-    this.unsuitableNodes,
-  });
-
+  final pulumi.Input<List<String>?>? unsuitableNodes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'unsuitableNodes': ?unsuitableNodes,
-    };
+    return <String, dynamic>{'name': name, 'unsuitableNodes': ?unsuitableNodes};
   }
 
-  factory ResourceClaimSchedulingStatusResourceK8sIoV1alpha3.fromMap(Map<String, dynamic> map) {
-    return ResourceClaimSchedulingStatusResourceK8sIoV1alpha3(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      unsuitableNodes: (() { final guardedValue = map['unsuitableNodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      unsuitableNodes: pulumi.decodeOptionalInput(
+        map['unsuitableNodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

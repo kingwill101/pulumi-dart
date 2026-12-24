@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Labels that can be used to filter Apigee metrics.
-class GoogleCloudApigeeV1CanaryEvaluationMetricLabels {
+class const GoogleCloudApigeeV1CanaryEvaluationMetricLabels({
   /// The environment ID associated with the metrics.
-  final pulumi.Input<String?>? env;
+  final pulumi.Input<String?>? env,
+
   /// The instance ID associated with the metrics. In Apigee Hybrid, the value is configured during installation.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// The location associated with the metrics.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GoogleCloudApigeeV1CanaryEvaluationMetricLabels].
-  /// [env] The environment ID associated with the metrics.
-  /// [instanceId] The instance ID associated with the metrics. In Apigee Hybrid, the value is configured during installation.
-  /// [location] The location associated with the metrics.
-  const GoogleCloudApigeeV1CanaryEvaluationMetricLabels({
-    this.env,
-    required this.instanceId,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'env': ?env,
@@ -29,11 +21,11 @@ class GoogleCloudApigeeV1CanaryEvaluationMetricLabels {
     };
   }
 
-  factory GoogleCloudApigeeV1CanaryEvaluationMetricLabels.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1CanaryEvaluationMetricLabels(
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      env: pulumi.decodeOptionalInput(map['env'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

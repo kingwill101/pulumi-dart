@@ -2,35 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerServiceHttp {
+class const GetLoadBalancerServiceHttp({
   /// (list[int]) List of IDs from certificates which the Load Balancer has.
-  final pulumi.Input<List<String>> certificates;
+  required final pulumi.Input<List<String>> certificates,
+
   /// (int) Lifetime of the cookie for sticky session (in seconds).
-  final pulumi.Input<int> cookieLifetime;
+  required final pulumi.Input<int> cookieLifetime,
+
   /// (string) Name of the cookie for sticky session.
-  final pulumi.Input<String> cookieName;
+  required final pulumi.Input<String> cookieName,
+
   /// (string) Determine if all requests from port 80 should be redirected to port 443.
-  final pulumi.Input<bool> redirectHttp;
+  required final pulumi.Input<bool> redirectHttp,
+
   /// (string) Determine if sticky sessions are enabled or not.
-  final pulumi.Input<bool> stickySessions;
-  final pulumi.Input<int> timeoutIdle;
-
-  /// Creates a new [GetLoadBalancerServiceHttp].
-  /// [certificates] (list[int]) List of IDs from certificates which the Load Balancer has.
-  /// [cookieLifetime] (int) Lifetime of the cookie for sticky session (in seconds).
-  /// [cookieName] (string) Name of the cookie for sticky session.
-  /// [redirectHttp] (string) Determine if all requests from port 80 should be redirected to port 443.
-  /// [stickySessions] (string) Determine if sticky sessions are enabled or not.
-  /// [timeoutIdle] Required.
-  const GetLoadBalancerServiceHttp({
-    required this.certificates,
-    required this.cookieLifetime,
-    required this.cookieName,
-    required this.redirectHttp,
-    required this.stickySessions,
-    required this.timeoutIdle,
-  });
-
+  required final pulumi.Input<bool> stickySessions,
+  required final pulumi.Input<int> timeoutIdle,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificates': certificates,
@@ -42,14 +30,23 @@ class GetLoadBalancerServiceHttp {
     };
   }
 
-  factory GetLoadBalancerServiceHttp.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerServiceHttp(
-      certificates: pulumi.Input.fromValue((map['certificates'] as List).cast<String>()),
-      cookieLifetime: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cookieLifetime'])),
-      cookieName: pulumi.Input.fromValue(map['cookieName'] as String),
-      redirectHttp: pulumi.Input.fromValue(map['redirectHttp'] as bool),
-      stickySessions: pulumi.Input.fromValue(map['stickySessions'] as bool),
-      timeoutIdle: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['timeoutIdle'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificates: pulumi.decodeInput(
+        map['certificates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      cookieLifetime: pulumi.decodeInput(
+        map['cookieLifetime'],
+        pulumi.decodeInt,
+      ),
+      cookieName: pulumi.decodeInput(map['cookieName'], pulumi.decodeString),
+      redirectHttp: pulumi.decodeInput(map['redirectHttp'], pulumi.decodeBool),
+      stickySessions: pulumi.decodeInput(
+        map['stickySessions'],
+        pulumi.decodeBool,
+      ),
+      timeoutIdle: pulumi.decodeInput(map['timeoutIdle'], pulumi.decodeInt),
     );
   }
 }

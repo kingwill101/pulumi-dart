@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_trigger_args.dart';
 import 'get_trigger_result.dart';
 import 'get_virtual_machine_image_template_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetTriggerResult> getTriggerOutput(
   GetTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:virtualmachineimages:getTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:virtualmachineimages:getTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerResult.fromMap);
 }
 
 /// Get information about a virtual machine image template
@@ -55,13 +58,16 @@ Future<GetVirtualMachineImageTemplateResult> getVirtualMachineImageTemplate(
   return GetVirtualMachineImageTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineImageTemplateResult> getVirtualMachineImageTemplateOutput(
+pulumi.Output<GetVirtualMachineImageTemplateResult>
+getVirtualMachineImageTemplateOutput(
   GetVirtualMachineImageTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:virtualmachineimages:getVirtualMachineImageTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineImageTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:virtualmachineimages:getVirtualMachineImageTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineImageTemplateResult.fromMap);
 }

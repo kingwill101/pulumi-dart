@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'analytics_application_args.dart';
 import 'analytics_application_cloudwatch_logging_options.dart';
 import 'analytics_application_inputs.dart';
@@ -977,34 +978,51 @@ import 'analytics_application_state.dart';
 class AnalyticsApplication extends pulumi.CustomResource {
   /// ARN of the Kinesis Analytics Application.
   late final pulumi.Output<String> arn;
+
   /// CloudWatch log stream options to monitor application errors. See `cloudwatchLoggingOptions` Block below for details.
-  late final pulumi.Output<AnalyticsApplicationCloudwatchLoggingOptions?> cloudwatchLoggingOptions;
+  late final pulumi.Output<AnalyticsApplicationCloudwatchLoggingOptions?>
+  cloudwatchLoggingOptions;
+
   /// SQL Code to transform input data, and generate output.
   late final pulumi.Output<String?> code;
+
   /// Timestamp when the application version was created.
   late final pulumi.Output<String> createTimestamp;
+
   /// Description of the application.
   late final pulumi.Output<String?> description;
+
   /// Input configuration of the application. See `inputs` Block below for details.
   late final pulumi.Output<AnalyticsApplicationInputs?> inputs;
+
   /// Timestamp when the application was last updated.
   late final pulumi.Output<String> lastUpdateTimestamp;
+
   /// Name of the Kinesis Analytics Application.
   late final pulumi.Output<String> name;
+
   /// Output destination configuration of the application. See `outputs` Block below for details.
   late final pulumi.Output<List<AnalyticsApplicationOutput>?> outputs;
+
   /// S3 Reference Data Source for the application. See `referenceDataSources` Block below for details.
-  late final pulumi.Output<AnalyticsApplicationReferenceDataSources?> referenceDataSources;
+  late final pulumi.Output<AnalyticsApplicationReferenceDataSources?>
+  referenceDataSources;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to start or stop the Kinesis Analytics Application. To start an application, an input with a defined `startingPosition` must be configured. To modify an application's starting position, first stop the application by setting `startApplication = false`, then update `startingPosition` and set `startApplication = true`.
   late final pulumi.Output<bool?> startApplication;
+
   /// Status of the application.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Version of the application.
   late final pulumi.Output<int> version;
 
@@ -1017,26 +1035,63 @@ class AnalyticsApplication extends pulumi.CustomResource {
     AnalyticsApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/analyticsApplication:AnalyticsApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kinesis/analyticsApplication:AnalyticsApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchLoggingOptions = registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>('cloudwatchLoggingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationCloudwatchLoggingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudwatchLoggingOptions =
+        registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>(
+          'cloudwatchLoggingOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationCloudwatchLoggingOptions.fromMap,
+          ),
+        );
     code = registerOutput<String?>('code');
     createTimestamp = registerOutput<String>('createTimestamp');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<AnalyticsApplicationInputs?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationInputs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputs = registerOutput<AnalyticsApplicationInputs?>(
+      'inputs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsApplicationInputs.fromMap),
+    );
     lastUpdateTimestamp = registerOutput<String>('lastUpdateTimestamp');
     this.name = registerOutput<String>('name');
-    outputs = registerOutput<List<AnalyticsApplicationOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AnalyticsApplicationOutput>(guardedValue, (value) => AnalyticsApplicationOutput.fromMap((value as Map).cast<String, dynamic>())); });
-    referenceDataSources = registerOutput<AnalyticsApplicationReferenceDataSources?>('referenceDataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationReferenceDataSources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputs = registerOutput<List<AnalyticsApplicationOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AnalyticsApplicationOutput.fromMap),
+      ),
+    );
+    referenceDataSources =
+        registerOutput<AnalyticsApplicationReferenceDataSources?>(
+          'referenceDataSources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationReferenceDataSources.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     startApplication = registerOutput<bool?>('startApplication');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -1059,26 +1114,63 @@ class AnalyticsApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/analyticsApplication:AnalyticsApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kinesis/analyticsApplication:AnalyticsApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchLoggingOptions = registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>('cloudwatchLoggingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationCloudwatchLoggingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudwatchLoggingOptions =
+        registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>(
+          'cloudwatchLoggingOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationCloudwatchLoggingOptions.fromMap,
+          ),
+        );
     code = registerOutput<String?>('code');
     createTimestamp = registerOutput<String>('createTimestamp');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<AnalyticsApplicationInputs?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationInputs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputs = registerOutput<AnalyticsApplicationInputs?>(
+      'inputs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsApplicationInputs.fromMap),
+    );
     lastUpdateTimestamp = registerOutput<String>('lastUpdateTimestamp');
     this.name = registerOutput<String>('name');
-    outputs = registerOutput<List<AnalyticsApplicationOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AnalyticsApplicationOutput>(guardedValue, (value) => AnalyticsApplicationOutput.fromMap((value as Map).cast<String, dynamic>())); });
-    referenceDataSources = registerOutput<AnalyticsApplicationReferenceDataSources?>('referenceDataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationReferenceDataSources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputs = registerOutput<List<AnalyticsApplicationOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AnalyticsApplicationOutput.fromMap),
+      ),
+    );
+    referenceDataSources =
+        registerOutput<AnalyticsApplicationReferenceDataSources?>(
+          'referenceDataSources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationReferenceDataSources.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     startApplication = registerOutput<bool?>('startApplication');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -1092,20 +1184,57 @@ class AnalyticsApplication extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchLoggingOptions = registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>('cloudwatchLoggingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationCloudwatchLoggingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudwatchLoggingOptions =
+        registerOutput<AnalyticsApplicationCloudwatchLoggingOptions?>(
+          'cloudwatchLoggingOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationCloudwatchLoggingOptions.fromMap,
+          ),
+        );
     code = registerOutput<String?>('code');
     createTimestamp = registerOutput<String>('createTimestamp');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<AnalyticsApplicationInputs?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationInputs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputs = registerOutput<AnalyticsApplicationInputs?>(
+      'inputs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsApplicationInputs.fromMap),
+    );
     lastUpdateTimestamp = registerOutput<String>('lastUpdateTimestamp');
-    this.name = registerOutput<String>('name');
-    outputs = registerOutput<List<AnalyticsApplicationOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AnalyticsApplicationOutput>(guardedValue, (value) => AnalyticsApplicationOutput.fromMap((value as Map).cast<String, dynamic>())); });
-    referenceDataSources = registerOutput<AnalyticsApplicationReferenceDataSources?>('referenceDataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsApplicationReferenceDataSources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    outputs = registerOutput<List<AnalyticsApplicationOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AnalyticsApplicationOutput.fromMap),
+      ),
+    );
+    referenceDataSources =
+        registerOutput<AnalyticsApplicationReferenceDataSources?>(
+          'referenceDataSources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AnalyticsApplicationReferenceDataSources.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     startApplication = registerOutput<bool?>('startApplication');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Immutable. Compliance Regime associated with this workload.
-enum WorkloadComplianceRegime implements pulumi.PulumiEnum<String> {
+enum WorkloadComplianceRegime(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   complianceRegimeUnspecified("COMPLIANCE_REGIME_UNSPECIFIED"),
   il4("IL4"),
   cjis("CJIS"),
@@ -22,16 +23,26 @@ enum WorkloadComplianceRegime implements pulumi.PulumiEnum<String> {
   il2("IL2"),
   jpRegionsAndSupport("JP_REGIONS_AND_SUPPORT");
 
-  const WorkloadComplianceRegime(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkloadComplianceRegime fromValue(String value) {
-    for (final item in WorkloadComplianceRegime.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkloadComplianceRegime value: $value');
-  }
+  static WorkloadComplianceRegime fromValue(String value) => switch (value) {
+    "COMPLIANCE_REGIME_UNSPECIFIED" => .complianceRegimeUnspecified,
+    "IL4" => .il4,
+    "CJIS" => .cjis,
+    "FEDRAMP_HIGH" => .fedrampHigh,
+    "FEDRAMP_MODERATE" => .fedrampModerate,
+    "US_REGIONAL_ACCESS" => .usRegionalAccess,
+    "HIPAA" => .hipaa,
+    "HITRUST" => .hitrust,
+    "EU_REGIONS_AND_SUPPORT" => .euRegionsAndSupport,
+    "CA_REGIONS_AND_SUPPORT" => .caRegionsAndSupport,
+    "ITAR" => .itar,
+    "AU_REGIONS_AND_US_SUPPORT" => .auRegionsAndUsSupport,
+    "ASSURED_WORKLOADS_FOR_PARTNERS" => .assuredWorkloadsForPartners,
+    "ISR_REGIONS" => .isrRegions,
+    "ISR_REGIONS_AND_SUPPORT" => .isrRegionsAndSupport,
+    "CA_PROTECTED_B" => .caProtectedB,
+    "IL5" => .il5,
+    "IL2" => .il2,
+    "JP_REGIONS_AND_SUPPORT" => .jpRegionsAndSupport,
+    _ => throw ArgumentError('Unknown WorkloadComplianceRegime value: $value'),
+  };
 }

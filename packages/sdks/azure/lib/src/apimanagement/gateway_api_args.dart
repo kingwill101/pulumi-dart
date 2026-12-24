@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GatewayApi.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_gateway_api_gateway_api_args_doc}
-class GatewayApiArgs {
+class const GatewayApiArgs({
   /// The Identifier of the API Management API within the API Management Service. Changing this forces a new API Management Gateway API to be created.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// The Identifier for the API Management Gateway. Changing this forces a new API Management Gateway API to be created.
-  final pulumi.Input<String> gatewayId;
-
-  /// Creates a new [GatewayApiArgs].
-  /// [apiId] The Identifier of the API Management API within the API Management Service. Changing this forces a new API Management Gateway API to be created.
-  /// [gatewayId] The Identifier for the API Management Gateway. Changing this forces a new API Management Gateway API to be created.
-  const GatewayApiArgs({
-    required this.apiId,
-    required this.gatewayId,
-  });
-
+  required final pulumi.Input<String> gatewayId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiId': apiId,
-      'gatewayId': gatewayId,
-    };
+    return <String, dynamic>{'apiId': apiId, 'gatewayId': gatewayId};
   }
 
-  factory GatewayApiArgs.fromMap(Map<String, dynamic> map) {
-    return GatewayApiArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      gatewayId: pulumi.Input.fromValue(map['gatewayId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      gatewayId: pulumi.decodeInput(map['gatewayId'], pulumi.decodeString),
     );
   }
 }

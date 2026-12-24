@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDeviceDefaultProfileFallbackDomain {
+class const GetZeroTrustDeviceDefaultProfileFallbackDomain({
   /// A description of the fallback domain, displayed in the client UI.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// A list of IP addresses to handle domain resolution.
-  final pulumi.Input<List<String>> dnsServers;
+  required final pulumi.Input<List<String>> dnsServers,
+
   /// The domain suffix to match when resolving locally.
-  final pulumi.Input<String> suffix;
-
-  /// Creates a new [GetZeroTrustDeviceDefaultProfileFallbackDomain].
-  /// [description] A description of the fallback domain, displayed in the client UI.
-  /// [dnsServers] A list of IP addresses to handle domain resolution.
-  /// [suffix] The domain suffix to match when resolving locally.
-  const GetZeroTrustDeviceDefaultProfileFallbackDomain({
-    required this.description,
-    required this.dnsServers,
-    required this.suffix,
-  });
-
+  required final pulumi.Input<String> suffix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -28,11 +20,14 @@ class GetZeroTrustDeviceDefaultProfileFallbackDomain {
     };
   }
 
-  factory GetZeroTrustDeviceDefaultProfileFallbackDomain.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDeviceDefaultProfileFallbackDomain(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      dnsServers: pulumi.Input.fromValue((map['dnsServers'] as List).cast<String>()),
-      suffix: pulumi.Input.fromValue(map['suffix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      dnsServers: pulumi.decodeInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      suffix: pulumi.decodeInput(map['suffix'], pulumi.decodeString),
     );
   }
 }

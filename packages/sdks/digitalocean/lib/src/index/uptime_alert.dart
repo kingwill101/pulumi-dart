@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'uptime_alert_args.dart';
 import 'uptime_alert_notification.dart';
 import 'uptime_alert_state.dart';
@@ -17,16 +18,22 @@ import 'uptime_alert_state.dart';
 class UptimeAlert extends pulumi.CustomResource {
   /// A unique identifier for a check
   late final pulumi.Output<String> checkId;
+
   /// The comparison operator used against the alert's threshold. Must be one of `greaterThan` or `lessThan`.
   late final pulumi.Output<String?> comparison;
+
   /// A human-friendly display name.
   late final pulumi.Output<String> name;
+
   /// The notification settings for a trigger alert.
   late final pulumi.Output<List<UptimeAlertNotification>> notifications;
+
   /// Period of time the threshold must be exceeded to trigger the alert. Must be one of `2m`, `3m`, `5m`, `10m`, `15m`, `30m` or `1h`.
   late final pulumi.Output<String?> period;
+
   /// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert type.
   late final pulumi.Output<int?> threshold;
+
   /// The type of health check to perform. Must be one of `latency`, `down`, `downGlobal` or `sslExpiry`.
   late final pulumi.Output<String> type;
 
@@ -39,15 +46,22 @@ class UptimeAlert extends pulumi.CustomResource {
     UptimeAlertArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/uptimeAlert:UptimeAlert',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/uptimeAlert:UptimeAlert',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     checkId = registerOutput<String>('checkId');
     comparison = registerOutput<String?>('comparison');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<UptimeAlertNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UptimeAlertNotification>(guardedValue, (value) => UptimeAlertNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    notifications = registerOutput<List<UptimeAlertNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UptimeAlertNotification.fromMap),
+      ),
+    );
     period = registerOutput<String?>('period');
     threshold = registerOutput<int?>('threshold');
     type = registerOutput<String>('type');
@@ -72,15 +86,22 @@ class UptimeAlert extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/uptimeAlert:UptimeAlert',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/uptimeAlert:UptimeAlert',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     checkId = registerOutput<String>('checkId');
     comparison = registerOutput<String?>('comparison');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<UptimeAlertNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UptimeAlertNotification>(guardedValue, (value) => UptimeAlertNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    notifications = registerOutput<List<UptimeAlertNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UptimeAlertNotification.fromMap),
+      ),
+    );
     period = registerOutput<String?>('period');
     threshold = registerOutput<int?>('threshold');
     type = registerOutput<String>('type');
@@ -97,8 +118,15 @@ class UptimeAlert extends pulumi.CustomResource {
       ) {
     checkId = registerOutput<String>('checkId');
     comparison = registerOutput<String?>('comparison');
-    this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<UptimeAlertNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UptimeAlertNotification>(guardedValue, (value) => UptimeAlertNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    notifications = registerOutput<List<UptimeAlertNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UptimeAlertNotification.fromMap),
+      ),
+    );
     period = registerOutput<String?>('period');
     threshold = registerOutput<int?>('threshold');
     type = registerOutput<String>('type');

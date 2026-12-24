@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_keyword_args.dart';
 import 'smsvoicev2_keyword_state.dart';
 
@@ -632,14 +633,18 @@ import 'smsvoicev2_keyword_state.dart';
 class Smsvoicev2Keyword extends pulumi.CustomResource {
   /// Keyword to configure. Must be upper-case; AWS stores keywords in upper-case. 1-30 characters and cannot start or end with a space. Changing this forces a new resource.
   late final pulumi.Output<String> keyword;
+
   /// Action to perform when the keyword is received. Valid values: `AUTOMATIC_RESPONSE`, `OPT_OUT`, `OPT_IN`. Defaults to `AUTOMATIC_RESPONSE`. Must not be set for mandatory keywords, whose action is managed by AWS.
   late final pulumi.Output<String> keywordAction;
+
   /// Message to send when the keyword is received.
   late final pulumi.Output<String> keywordMessage;
+
   /// ARN of the origination identity (phone number or pool) to attach the keyword to. Changing this forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> originationIdentityArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -652,11 +657,11 @@ class Smsvoicev2Keyword extends pulumi.CustomResource {
     Smsvoicev2KeywordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     keyword = registerOutput<String>('keyword');
     keywordAction = registerOutput<String>('keywordAction');
     keywordMessage = registerOutput<String>('keywordMessage');
@@ -683,11 +688,11 @@ class Smsvoicev2Keyword extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     keyword = registerOutput<String>('keyword');
     keywordAction = registerOutput<String>('keywordAction');
     keywordMessage = registerOutput<String>('keywordMessage');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'keystores_aliases_key_cert_file_args.dart';
 import 'keystores_aliases_key_cert_file_certs_info.dart';
 import 'keystores_aliases_key_cert_file_state.dart';
@@ -29,25 +30,34 @@ import 'keystores_aliases_key_cert_file_timeouts.dart';
 class KeystoresAliasesKeyCertFile extends pulumi.CustomResource {
   /// Alias Name
   late final pulumi.Output<String> alias;
+
   /// Cert content
   ///
   ///
   /// - - -
   late final pulumi.Output<String> cert;
+
   /// Chain of certificates under this alias.
   /// Structure is documented below.
-  late final pulumi.Output<List<KeystoresAliasesKeyCertFileCertsInfo>> certsInfos;
+  late final pulumi.Output<List<KeystoresAliasesKeyCertFileCertsInfo>>
+  certsInfos;
+
   /// Environment associated with the alias
   late final pulumi.Output<String> environment;
+
   /// Private Key content, omit if uploading to truststore
   late final pulumi.Output<String?> key;
+
   /// Keystore Name
   late final pulumi.Output<String> keystore;
+
   /// Organization ID associated with the alias, without organization/ prefix
   late final pulumi.Output<String> orgId;
+
   /// Password for the Private Key if it's encrypted
   late final pulumi.Output<String?> password;
   late final pulumi.Output<KeystoresAliasesKeyCertFileTimeouts?> timeouts;
+
   /// Optional.Type of Alias
   late final pulumi.Output<String> type;
 
@@ -60,21 +70,36 @@ class KeystoresAliasesKeyCertFile extends pulumi.CustomResource {
     KeystoresAliasesKeyCertFileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/keystoresAliasesKeyCertFile:KeystoresAliasesKeyCertFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['key', 'password'],
-        ) {
+         'gcp:apigee/keystoresAliasesKeyCertFile:KeystoresAliasesKeyCertFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['key', 'password'],
+       ) {
     alias = registerOutput<String>('alias');
     cert = registerOutput<String>('cert');
-    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesKeyCertFileCertsInfo>(guardedValue, (value) => KeystoresAliasesKeyCertFileCertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesKeyCertFileCertsInfo.fromMap,
+        ),
+      ),
+    );
     environment = registerOutput<String>('environment');
     key = registerOutput<String?>('key', isSecret: true);
     keystore = registerOutput<String>('keystore');
     orgId = registerOutput<String>('orgId');
     password = registerOutput<String?>('password', isSecret: true);
-    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeystoresAliasesKeyCertFileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KeystoresAliasesKeyCertFileTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -97,20 +122,35 @@ class KeystoresAliasesKeyCertFile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/keystoresAliasesKeyCertFile:KeystoresAliasesKeyCertFile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/keystoresAliasesKeyCertFile:KeystoresAliasesKeyCertFile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String>('alias');
     cert = registerOutput<String>('cert');
-    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesKeyCertFileCertsInfo>(guardedValue, (value) => KeystoresAliasesKeyCertFileCertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesKeyCertFileCertsInfo.fromMap,
+        ),
+      ),
+    );
     environment = registerOutput<String>('environment');
     key = registerOutput<String?>('key', isSecret: true);
     keystore = registerOutput<String>('keystore');
     orgId = registerOutput<String>('orgId');
     password = registerOutput<String?>('password', isSecret: true);
-    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeystoresAliasesKeyCertFileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KeystoresAliasesKeyCertFileTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -121,18 +161,33 @@ class KeystoresAliasesKeyCertFile extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['key', 'password'],
+        additionalSecretOutputs: const ['key', 'password'],
         isResourceReference: true,
       ) {
     alias = registerOutput<String>('alias');
     cert = registerOutput<String>('cert');
-    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesKeyCertFileCertsInfo>(guardedValue, (value) => KeystoresAliasesKeyCertFileCertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesKeyCertFileCertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesKeyCertFileCertsInfo.fromMap,
+        ),
+      ),
+    );
     environment = registerOutput<String>('environment');
     key = registerOutput<String?>('key', isSecret: true);
     keystore = registerOutput<String>('keystore');
     orgId = registerOutput<String>('orgId');
     password = registerOutput<String?>('password', isSecret: true);
-    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeystoresAliasesKeyCertFileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<KeystoresAliasesKeyCertFileTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KeystoresAliasesKeyCertFileTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

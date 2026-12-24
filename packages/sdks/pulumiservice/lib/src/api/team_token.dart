@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'team_token_args.dart';
 
 /// Generates a new access token scoped to a specific team within an organization. Team tokens inherit the stack permissions assigned to the team, making them suitable for CI/CD pipelines that need access limited to a specific set of stacks.
@@ -9,6 +10,7 @@ import 'team_token_args.dart';
 class TeamToken extends pulumi.CustomResource {
   /// The unique identifier
   late final pulumi.Output<String> tokenId;
+
   /// The token value
   late final pulumi.Output<String> tokenValue;
 
@@ -21,12 +23,12 @@ class TeamToken extends pulumi.CustomResource {
     TeamTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/tokens:TeamToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-          additionalSecretOutputs: const ['tokenValue'],
-        ) {
+         'pulumiservice:api/tokens:TeamToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+         additionalSecretOutputs: const ['tokenValue'],
+       ) {
     tokenId = registerOutput<String>('tokenId');
     tokenValue = registerOutput<String>('tokenValue', isSecret: true);
   }
@@ -38,7 +40,7 @@ class TeamToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['tokenValue'],
+        additionalSecretOutputs: const ['tokenValue'],
         isResourceReference: true,
       ) {
     tokenId = registerOutput<String>('tokenId');

@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardParametersIntegerParameter {
+class const DashboardParametersIntegerParameter({
   /// Display name for the dashboard.
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<int>> values;
-
-  /// Creates a new [DashboardParametersIntegerParameter].
-  /// [name] Display name for the dashboard.
-  /// [values] Required.
-  const DashboardParametersIntegerParameter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<int>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory DashboardParametersIntegerParameter.fromMap(Map<String, dynamic> map) {
-    return DashboardParametersIntegerParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

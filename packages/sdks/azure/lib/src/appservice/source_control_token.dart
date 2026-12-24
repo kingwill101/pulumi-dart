@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_control_token_args.dart';
 import 'source_control_token_state.dart';
 
@@ -136,10 +137,12 @@ import 'source_control_token_state.dart';
 class SourceControlToken extends pulumi.CustomResource {
   /// The Access Token.
   late final pulumi.Output<String> token;
+
   /// The Access Token Secret.
   ///
   /// &gt; **Note:** The token used for deploying App Service needs the following permissions: `repo` and `workflow`.
   late final pulumi.Output<String?> tokenSecret;
+
   /// The Token type. Possible values include `Bitbucket`, `Dropbox`, `Github`, and `OneDrive`.
   late final pulumi.Output<String> type;
 
@@ -152,12 +155,12 @@ class SourceControlToken extends pulumi.CustomResource {
     SourceControlTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/sourceControlToken:SourceControlToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['token', 'tokenSecret'],
-        ) {
+         'azure:appservice/sourceControlToken:SourceControlToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['token', 'tokenSecret'],
+       ) {
     token = registerOutput<String>('token', isSecret: true);
     tokenSecret = registerOutput<String?>('tokenSecret', isSecret: true);
     type = registerOutput<String>('type');
@@ -182,11 +185,11 @@ class SourceControlToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/sourceControlToken:SourceControlToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/sourceControlToken:SourceControlToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     token = registerOutput<String>('token', isSecret: true);
     tokenSecret = registerOutput<String?>('tokenSecret', isSecret: true);
     type = registerOutput<String>('type');
@@ -199,7 +202,7 @@ class SourceControlToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token', 'tokenSecret'],
+        additionalSecretOutputs: const ['token', 'tokenSecret'],
         isResourceReference: true,
       ) {
     token = registerOutput<String>('token', isSecret: true);

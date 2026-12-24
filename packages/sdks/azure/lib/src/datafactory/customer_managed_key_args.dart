@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomerManagedKey.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_customer_managed_key_customer_managed_key_args_doc}
-class CustomerManagedKeyArgs {
+class const CustomerManagedKeyArgs({
   /// The ID the of the Customer Managed Key to associate with the Data Factory.
-  final pulumi.Input<String> customerManagedKeyId;
+  required final pulumi.Input<String> customerManagedKeyId,
+
   /// The ID of the Data Factory Resource the Customer Managed Key will be associated with. Changing this forces a new resource to be created.
-  final pulumi.Input<String> dataFactoryId;
+  required final pulumi.Input<String> dataFactoryId,
+
   /// The User Assigned Identity ID that will be used to access Key Vaults that contain the encryption keys.
-  final pulumi.Input<String?>? userAssignedIdentityId;
-
-  /// Creates a new [CustomerManagedKeyArgs].
-  /// [customerManagedKeyId] The ID the of the Customer Managed Key to associate with the Data Factory.
-  /// [dataFactoryId] The ID of the Data Factory Resource the Customer Managed Key will be associated with. Changing this forces a new resource to be created.
-  /// [userAssignedIdentityId] The User Assigned Identity ID that will be used to access Key Vaults that contain the encryption keys.
-  const CustomerManagedKeyArgs({
-    required this.customerManagedKeyId,
-    required this.dataFactoryId,
-    this.userAssignedIdentityId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerManagedKeyId': customerManagedKeyId,
@@ -32,11 +24,20 @@ class CustomerManagedKeyArgs {
     };
   }
 
-  factory CustomerManagedKeyArgs.fromMap(Map<String, dynamic> map) {
-    return CustomerManagedKeyArgs(
-      customerManagedKeyId: pulumi.Input.fromValue(map['customerManagedKeyId'] as String),
-      dataFactoryId: pulumi.Input.fromValue(map['dataFactoryId'] as String),
-      userAssignedIdentityId: (() { final guardedValue = map['userAssignedIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerManagedKeyId: pulumi.decodeInput(
+        map['customerManagedKeyId'],
+        pulumi.decodeString,
+      ),
+      dataFactoryId: pulumi.decodeInput(
+        map['dataFactoryId'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentityId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

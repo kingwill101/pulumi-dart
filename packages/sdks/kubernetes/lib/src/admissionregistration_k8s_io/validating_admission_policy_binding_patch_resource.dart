@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'validating_admission_policy_binding_patch_admissionregistration_k8s_io_v1alpha1_args.dart';
 import 'validating_admission_policy_binding_spec_patch_admissionregistration_k8s_io_v1alpha1.dart';
@@ -10,15 +11,22 @@ import 'validating_admission_policy_binding_spec_patch_admissionregistration_k8s
 /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
 /// ValidatingAdmissionPolicyBinding binds the ValidatingAdmissionPolicy with paramerized resources. ValidatingAdmissionPolicyBinding and parameter CRDs together define how cluster administrators configure policies for clusters.
-class ValidatingAdmissionPolicyBindingPatchResource extends pulumi.CustomResource {
+class ValidatingAdmissionPolicyBindingPatchResource
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Specification of the desired behavior of the ValidatingAdmissionPolicyBinding.
-  late final pulumi.Output<ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?> spec;
+  late final pulumi.Output<
+    ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?
+  >
+  spec;
 
   /// Creates a new [ValidatingAdmissionPolicyBindingPatchResource].
   /// [name] The Pulumi resource name.
@@ -26,18 +34,33 @@ class ValidatingAdmissionPolicyBindingPatchResource extends pulumi.CustomResourc
   /// [options] Resource options controlling this resource's behavior.
   ValidatingAdmissionPolicyBindingPatchResource(
     String name, {
-    ValidatingAdmissionPolicyBindingPatchAdmissionregistrationK8sIoV1alpha1Args? args,
+    ValidatingAdmissionPolicyBindingPatchAdmissionregistrationK8sIoV1alpha1Args?
+    args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:admissionregistration.k8s.io/v1alpha1:ValidatingAdmissionPolicyBindingPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:admissionregistration.k8s.io/v1alpha1:ValidatingAdmissionPolicyBindingPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec =
+        registerOutput<
+          ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?
+        >(
+          'spec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1
+                .fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ValidatingAdmissionPolicyBindingPatchResource] resource.
@@ -51,7 +74,21 @@ class ValidatingAdmissionPolicyBindingPatchResource extends pulumi.CustomResourc
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec =
+        registerOutput<
+          ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1?
+        >(
+          'spec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ValidatingAdmissionPolicyBindingSpecPatchAdmissionregistrationK8sIoV1alpha1
+                .fromMap,
+          ),
+        );
   }
 }

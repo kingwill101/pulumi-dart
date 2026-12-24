@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getExtendedLocations.
-class GetExtendedLocationsResult {
+class const GetExtendedLocationsResult({
   /// The available extended locations for the Azure Location.
-  final List<String>? extendedLocations;
+  final List<String>? extendedLocations,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
-
-  /// Creates a new [GetExtendedLocationsResult].
-  /// [extendedLocations] The available extended locations for the Azure Location.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  const GetExtendedLocationsResult({
-    this.extendedLocations,
-    this.id,
-    this.location,
-  });
-
+  final String? id,
+  final String? location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extendedLocations': ?extendedLocations,
@@ -27,11 +19,14 @@ class GetExtendedLocationsResult {
     };
   }
 
-  factory GetExtendedLocationsResult.fromMap(Map<String, dynamic> map) {
-    return GetExtendedLocationsResult(
-      extendedLocations: (() { final guardedValue = map['extendedLocations']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extendedLocations: pulumi.decodeOptional(
+        map['extendedLocations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
     );
   }
 }

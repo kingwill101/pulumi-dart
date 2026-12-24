@@ -1,87 +1,78 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'horizon_db_cluster_parameter_group_connection_properties_response.dart';
 import 'network_response.dart';
 
 /// Properties of a HorizonDB cluster.
-class HorizonDbClusterPropertiesResponse {
+class const HorizonDbClusterPropertiesResponse({
   /// The administrator login name.
-  final pulumi.Input<String> administratorLogin;
+  required final pulumi.Input<String> administratorLogin,
+
   /// The mode to create a new HorizonDB cluster.
-  final pulumi.Input<String?>? createMode;
+  final pulumi.Input<String?>? createMode,
+
   /// The fully qualified domain name of the cluster.
-  final pulumi.Input<String> fullyQualifiedDomainName;
+  required final pulumi.Input<String> fullyQualifiedDomainName,
+
   /// The network related info.
-  final pulumi.Input<NetworkResponse?>? network;
+  final pulumi.Input<NetworkResponse?>? network,
+
   /// Defines connection to a parameter group.
-  final pulumi.Input<HorizonDbClusterParameterGroupConnectionPropertiesResponse?>? parameterGroup;
+  final pulumi.Input<
+    HorizonDbClusterParameterGroupConnectionPropertiesResponse?
+  >?
+  parameterGroup,
+
   /// Restore point creation time specifying the time to restore from.
-  final pulumi.Input<String?>? pointInTimeUTC;
+  final pulumi.Input<String?>? pointInTimeUTC,
+
   /// The pool name for restore or replica operations.
-  final pulumi.Input<String?>? poolName;
+  final pulumi.Input<String?>? poolName,
+
   /// The processor type for the HorizonDB cluster.
-  final pulumi.Input<String?>? processorType;
+  final pulumi.Input<String?>? processorType,
+
   /// The provisioning state of the cluster.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The fully qualified domain name used for readonly endpoint for the cluster.
-  final pulumi.Input<String> readonlyEndpoint;
+  required final pulumi.Input<String> readonlyEndpoint,
+
   /// Number of replicas.
-  final pulumi.Input<int?>? replicaCount;
+  final pulumi.Input<int?>? replicaCount,
+
   /// The source cluster resource ID for restore or replica creation.
-  final pulumi.Input<String?>? sourceClusterResourceId;
+  final pulumi.Input<String?>? sourceClusterResourceId,
+
   /// Current state of the cluster.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Number of vCores.
-  final pulumi.Input<int?>? vCores;
+  final pulumi.Input<int?>? vCores,
+
   /// The version of the HorizonDB cluster.
-  final pulumi.Input<String?>? version;
+  final pulumi.Input<String?>? version,
+
   /// Defines how replicas are placed across availability zones.
-  final pulumi.Input<String?>? zonePlacementPolicy;
-
-  /// Creates a new [HorizonDbClusterPropertiesResponse].
-  /// [administratorLogin] The administrator login name.
-  /// [createMode] The mode to create a new HorizonDB cluster.
-  /// [fullyQualifiedDomainName] The fully qualified domain name of the cluster.
-  /// [network] The network related info.
-  /// [parameterGroup] Defines connection to a parameter group.
-  /// [pointInTimeUTC] Restore point creation time specifying the time to restore from.
-  /// [poolName] The pool name for restore or replica operations.
-  /// [processorType] The processor type for the HorizonDB cluster.
-  /// [provisioningState] The provisioning state of the cluster.
-  /// [readonlyEndpoint] The fully qualified domain name used for readonly endpoint for the cluster.
-  /// [replicaCount] Number of replicas.
-  /// [sourceClusterResourceId] The source cluster resource ID for restore or replica creation.
-  /// [state] Current state of the cluster.
-  /// [vCores] Number of vCores.
-  /// [version] The version of the HorizonDB cluster.
-  /// [zonePlacementPolicy] Defines how replicas are placed across availability zones.
-  const HorizonDbClusterPropertiesResponse({
-    required this.administratorLogin,
-    this.createMode,
-    required this.fullyQualifiedDomainName,
-    this.network,
-    this.parameterGroup,
-    this.pointInTimeUTC,
-    this.poolName,
-    this.processorType,
-    required this.provisioningState,
-    required this.readonlyEndpoint,
-    this.replicaCount,
-    this.sourceClusterResourceId,
-    required this.state,
-    this.vCores,
-    this.version,
-    this.zonePlacementPolicy,
-  });
-
+  final pulumi.Input<String?>? zonePlacementPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorLogin': administratorLogin,
       'createMode': ?createMode,
       'fullyQualifiedDomainName': fullyQualifiedDomainName,
-      'network': ?pulumi.Input.mapOptionalInputValue<NetworkResponse, Map<String, dynamic>>(network, (value) => value.toMap()),
-      'parameterGroup': ?pulumi.Input.mapOptionalInputValue<HorizonDbClusterParameterGroupConnectionPropertiesResponse, Map<String, dynamic>>(parameterGroup, (value) => value.toMap()),
+      'network':
+          ?pulumi.Input.mapOptionalInputValue<
+            NetworkResponse,
+            Map<String, dynamic>
+          >(network, (value) => value.toMap()),
+      'parameterGroup':
+          ?pulumi.Input.mapOptionalInputValue<
+            HorizonDbClusterParameterGroupConnectionPropertiesResponse,
+            Map<String, dynamic>
+          >(parameterGroup, (value) => value.toMap()),
       'pointInTimeUTC': ?pointInTimeUTC,
       'poolName': ?poolName,
       'processorType': ?processorType,
@@ -96,24 +87,63 @@ class HorizonDbClusterPropertiesResponse {
     };
   }
 
-  factory HorizonDbClusterPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return HorizonDbClusterPropertiesResponse(
-      administratorLogin: pulumi.Input.fromValue(map['administratorLogin'] as String),
-      createMode: (() { final guardedValue = map['createMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fullyQualifiedDomainName: pulumi.Input.fromValue(map['fullyQualifiedDomainName'] as String),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NetworkResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      parameterGroup: (() { final guardedValue = map['parameterGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(HorizonDbClusterParameterGroupConnectionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pointInTimeUTC: (() { final guardedValue = map['pointInTimeUTC']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      poolName: (() { final guardedValue = map['poolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      processorType: (() { final guardedValue = map['processorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      readonlyEndpoint: pulumi.Input.fromValue(map['readonlyEndpoint'] as String),
-      replicaCount: (() { final guardedValue = map['replicaCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sourceClusterResourceId: (() { final guardedValue = map['sourceClusterResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      vCores: (() { final guardedValue = map['vCores']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zonePlacementPolicy: (() { final guardedValue = map['zonePlacementPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorLogin: pulumi.decodeInput(
+        map['administratorLogin'],
+        pulumi.decodeString,
+      ),
+      createMode: pulumi.decodeOptionalInput(
+        map['createMode'],
+        pulumi.decodeString,
+      ),
+      fullyQualifiedDomainName: pulumi.decodeInput(
+        map['fullyQualifiedDomainName'],
+        pulumi.decodeString,
+      ),
+      network: pulumi.decodeOptionalObjectInput(
+        map['network'],
+        NetworkResponse.fromMap,
+      ),
+      parameterGroup: pulumi.decodeOptionalObjectInput(
+        map['parameterGroup'],
+        HorizonDbClusterParameterGroupConnectionPropertiesResponse.fromMap,
+      ),
+      pointInTimeUTC: pulumi.decodeOptionalInput(
+        map['pointInTimeUTC'],
+        pulumi.decodeString,
+      ),
+      poolName: pulumi.decodeOptionalInput(
+        map['poolName'],
+        pulumi.decodeString,
+      ),
+      processorType: pulumi.decodeOptionalInput(
+        map['processorType'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      readonlyEndpoint: pulumi.decodeInput(
+        map['readonlyEndpoint'],
+        pulumi.decodeString,
+      ),
+      replicaCount: pulumi.decodeOptionalInput(
+        map['replicaCount'],
+        pulumi.decodeInt,
+      ),
+      sourceClusterResourceId: pulumi.decodeOptionalInput(
+        map['sourceClusterResourceId'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      vCores: pulumi.decodeOptionalInput(map['vCores'], pulumi.decodeInt),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
+      zonePlacementPolicy: pulumi.decodeOptionalInput(
+        map['zonePlacementPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

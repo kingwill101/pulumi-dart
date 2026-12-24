@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDcvDelegation.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_dcv_delegation_get_dcv_delegation_args_doc}
-class GetDcvDelegationArgs {
+class const GetDcvDelegationArgs({
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetDcvDelegationArgs].
-  /// [zoneId] Identifier.
-  const GetDcvDelegationArgs({
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'zoneId': ?zoneId};
   }
 
-  factory GetDcvDelegationArgs.fromMap(Map<String, dynamic> map) {
-    return GetDcvDelegationArgs(
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

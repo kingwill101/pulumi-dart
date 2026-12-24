@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Which type of manipulation to apply to the header.
-enum HeaderActionType implements pulumi.PulumiEnum<String> {
+enum HeaderActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   append("Append"),
   delete("Delete"),
   overwrite("Overwrite");
 
-  const HeaderActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HeaderActionType fromValue(String value) {
-    for (final item in HeaderActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HeaderActionType value: $value');
-  }
+  static HeaderActionType fromValue(String value) => switch (value) {
+    "Append" => .append,
+    "Delete" => .delete,
+    "Overwrite" => .overwrite,
+    _ => throw ArgumentError('Unknown HeaderActionType value: $value'),
+  };
 }

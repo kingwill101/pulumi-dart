@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRecordsResourceRecordSetGeoproximityLocationCoordinates {
+class const GetRecordsResourceRecordSetGeoproximityLocationCoordinates({
   /// Latitude.
-  final pulumi.Input<String> latitude;
+  required final pulumi.Input<String> latitude,
+
   /// Longitude.
-  final pulumi.Input<String> longitude;
-
-  /// Creates a new [GetRecordsResourceRecordSetGeoproximityLocationCoordinates].
-  /// [latitude] Latitude.
-  /// [longitude] Longitude.
-  const GetRecordsResourceRecordSetGeoproximityLocationCoordinates({
-    required this.latitude,
-    required this.longitude,
-  });
-
+  required final pulumi.Input<String> longitude,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'latitude': latitude,
-      'longitude': longitude,
-    };
+    return <String, dynamic>{'latitude': latitude, 'longitude': longitude};
   }
 
-  factory GetRecordsResourceRecordSetGeoproximityLocationCoordinates.fromMap(Map<String, dynamic> map) {
-    return GetRecordsResourceRecordSetGeoproximityLocationCoordinates(
-      latitude: pulumi.Input.fromValue(map['latitude'] as String),
-      longitude: pulumi.Input.fromValue(map['longitude'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      latitude: pulumi.decodeInput(map['latitude'], pulumi.decodeString),
+      longitude: pulumi.decodeInput(map['longitude'], pulumi.decodeString),
     );
   }
 }

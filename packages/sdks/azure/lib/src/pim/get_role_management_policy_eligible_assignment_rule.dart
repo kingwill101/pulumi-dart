@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoleManagementPolicyEligibleAssignmentRule {
+class const GetRoleManagementPolicyEligibleAssignmentRule({
   /// (Boolean) Must an assignment have an expiry date.
-  final pulumi.Input<bool> expirationRequired;
+  required final pulumi.Input<bool> expirationRequired,
+
   /// (String) The maximum length of time an assignment can be valid, as an ISO8601 duration.
-  final pulumi.Input<String> expireAfter;
-
-  /// Creates a new [GetRoleManagementPolicyEligibleAssignmentRule].
-  /// [expirationRequired] (Boolean) Must an assignment have an expiry date.
-  /// [expireAfter] (String) The maximum length of time an assignment can be valid, as an ISO8601 duration.
-  const GetRoleManagementPolicyEligibleAssignmentRule({
-    required this.expirationRequired,
-    required this.expireAfter,
-  });
-
+  required final pulumi.Input<String> expireAfter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationRequired': expirationRequired,
@@ -23,10 +16,13 @@ class GetRoleManagementPolicyEligibleAssignmentRule {
     };
   }
 
-  factory GetRoleManagementPolicyEligibleAssignmentRule.fromMap(Map<String, dynamic> map) {
-    return GetRoleManagementPolicyEligibleAssignmentRule(
-      expirationRequired: pulumi.Input.fromValue(map['expirationRequired'] as bool),
-      expireAfter: pulumi.Input.fromValue(map['expireAfter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationRequired: pulumi.decodeInput(
+        map['expirationRequired'],
+        pulumi.decodeBool,
+      ),
+      expireAfter: pulumi.decodeInput(map['expireAfter'], pulumi.decodeString),
     );
   }
 }

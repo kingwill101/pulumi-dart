@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for Cloud TPU.
-class TpuConfig {
+class const TpuConfig({
   /// Whether Cloud TPU integration is enabled or not.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// IPv4 CIDR block reserved for Cloud TPU in the VPC.
-  final pulumi.Input<String?>? ipv4CidrBlock;
+  final pulumi.Input<String?>? ipv4CidrBlock,
+
   /// Whether to use service networking for Cloud TPU or not.
-  final pulumi.Input<bool?>? useServiceNetworking;
-
-  /// Creates a new [TpuConfig].
-  /// [enabled] Whether Cloud TPU integration is enabled or not.
-  /// [ipv4CidrBlock] IPv4 CIDR block reserved for Cloud TPU in the VPC.
-  /// [useServiceNetworking] Whether to use service networking for Cloud TPU or not.
-  const TpuConfig({
-    this.enabled,
-    this.ipv4CidrBlock,
-    this.useServiceNetworking,
-  });
-
+  final pulumi.Input<bool?>? useServiceNetworking,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,17 @@ class TpuConfig {
     };
   }
 
-  factory TpuConfig.fromMap(Map<String, dynamic> map) {
-    return TpuConfig(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ipv4CidrBlock: (() { final guardedValue = map['ipv4CidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useServiceNetworking: (() { final guardedValue = map['useServiceNetworking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      ipv4CidrBlock: pulumi.decodeOptionalInput(
+        map['ipv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      useServiceNetworking: pulumi.decodeOptionalInput(
+        map['useServiceNetworking'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

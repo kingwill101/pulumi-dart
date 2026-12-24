@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpointIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_endpoint_iam_policy_args_doc}
-class GetEndpointIamPolicyArgs {
-  final pulumi.Input<String> endpointId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEndpointIamPolicyArgs].
-  /// [endpointId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetEndpointIamPolicyArgs({
-    required this.endpointId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetEndpointIamPolicyArgs({
+  required final pulumi.Input<String> endpointId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointId': endpointId,
@@ -33,12 +21,15 @@ class GetEndpointIamPolicyArgs {
     };
   }
 
-  factory GetEndpointIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointIamPolicyArgs(
-      endpointId: pulumi.Input.fromValue(map['endpointId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointId: pulumi.decodeInput(map['endpointId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

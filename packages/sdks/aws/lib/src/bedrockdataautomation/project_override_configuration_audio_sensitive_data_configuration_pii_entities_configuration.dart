@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration {
+class const ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration({
   /// Set of PII entity types to detect, such as `ALL`, `NAME`, `EMAIL` or `US_SOCIAL_SECURITY_NUMBER`. See the [API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_data-automation_PIIEntitiesConfiguration.html) for all valid values.
-  final pulumi.Input<List<String>?>? piiEntityTypes;
+  final pulumi.Input<List<String>?>? piiEntityTypes,
+
   /// How to mask redacted data. Valid values: `PII`, `ENTITY_TYPE`.
-  final pulumi.Input<String?>? redactionMaskMode;
-
-  /// Creates a new [ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration].
-  /// [piiEntityTypes] Set of PII entity types to detect, such as `ALL`, `NAME`, `EMAIL` or `US_SOCIAL_SECURITY_NUMBER`. See the [API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_data-automation_PIIEntitiesConfiguration.html) for all valid values.
-  /// [redactionMaskMode] How to mask redacted data. Valid values: `PII`, `ENTITY_TYPE`.
-  const ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration({
-    this.piiEntityTypes,
-    this.redactionMaskMode,
-  });
-
+  final pulumi.Input<String?>? redactionMaskMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'piiEntityTypes': ?piiEntityTypes,
@@ -23,10 +16,16 @@ class ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConf
     };
   }
 
-  factory ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration.fromMap(Map<String, dynamic> map) {
-    return ProjectOverrideConfigurationAudioSensitiveDataConfigurationPiiEntitiesConfiguration(
-      piiEntityTypes: (() { final guardedValue = map['piiEntityTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      redactionMaskMode: (() { final guardedValue = map['redactionMaskMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      piiEntityTypes: pulumi.decodeOptionalInput(
+        map['piiEntityTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      redactionMaskMode: pulumi.decodeOptionalInput(
+        map['redactionMaskMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

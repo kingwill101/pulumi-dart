@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Static Site Linked Backend ARM resource.
-class StaticSiteLinkedBackendResponse {
+class const StaticSiteLinkedBackendResponse({
   /// The resource id of the backend linked to the static site
-  final pulumi.Input<String?>? backendResourceId;
+  final pulumi.Input<String?>? backendResourceId,
+
   /// The date and time on which the backend was linked to the static site.
-  final pulumi.Input<String> createdOn;
+  required final pulumi.Input<String> createdOn,
+
   /// The provisioning state of the linking process.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The region of the backend linked to the static site
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [StaticSiteLinkedBackendResponse].
-  /// [backendResourceId] The resource id of the backend linked to the static site
-  /// [createdOn] The date and time on which the backend was linked to the static site.
-  /// [provisioningState] The provisioning state of the linking process.
-  /// [region] The region of the backend linked to the static site
-  const StaticSiteLinkedBackendResponse({
-    this.backendResourceId,
-    required this.createdOn,
-    required this.provisioningState,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendResourceId': ?backendResourceId,
@@ -34,12 +25,18 @@ class StaticSiteLinkedBackendResponse {
     };
   }
 
-  factory StaticSiteLinkedBackendResponse.fromMap(Map<String, dynamic> map) {
-    return StaticSiteLinkedBackendResponse(
-      backendResourceId: (() { final guardedValue = map['backendResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendResourceId: pulumi.decodeOptionalInput(
+        map['backendResourceId'],
+        pulumi.decodeString,
+      ),
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,100 +1,90 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lake_asset_status.dart';
 import 'lake_metastore.dart';
 import 'lake_metastore_status.dart';
 
 /// Input properties used for looking up and filtering Lake resources.
-class LakeState {
+class const LakeState({
   /// Output only. Aggregated status of the underlying assets of the lake.
-  final pulumi.Input<List<LakeAssetStatus>?>? assetStatuses;
+  final pulumi.Input<List<LakeAssetStatus>?>? assetStatuses,
+
   /// Output only. The time when the lake was created.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Optional. Description of the lake.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Optional. User friendly display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
-  final pulumi.Input<Map<String, String>?>? effectiveLabels;
+  final pulumi.Input<Map<String, String>?>? effectiveLabels,
+
   /// Optional. User-defined labels for the lake.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The location for the resource
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Optional. Settings to manage lake and Dataproc Metastore service instance association.
-  final pulumi.Input<LakeMetastore?>? metastore;
+  final pulumi.Input<LakeMetastore?>? metastore,
+
   /// Output only. Metastore status of the lake.
-  final pulumi.Input<List<LakeMetastoreStatus>?>? metastoreStatuses;
+  final pulumi.Input<List<LakeMetastoreStatus>?>? metastoreStatuses,
+
   /// The name of the lake.
   ///
   ///
   ///
   /// - - -
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The project for the resource
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
-  final pulumi.Input<Map<String, String>?>? pulumiLabels;
+  final pulumi.Input<Map<String, String>?>? pulumiLabels,
+
   /// Output only. Service account associated with this lake. This service account must be authorized to access or operate on resources managed by the lake.
-  final pulumi.Input<String?>? serviceAccount;
+  final pulumi.Input<String?>? serviceAccount,
+
   /// Output only. Current state of the lake. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Output only. System generated globally unique ID for the lake. This ID will be different if the lake is deleted and re-created with the same name.
-  final pulumi.Input<String?>? uid;
+  final pulumi.Input<String?>? uid,
+
   /// Output only. The time when the lake was last updated.
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [LakeState].
-  /// [assetStatuses] Output only. Aggregated status of the underlying assets of the lake.
-  /// [createTime] Output only. The time when the lake was created.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
-  /// [description] Optional. Description of the lake.
-  /// [displayName] Optional. User friendly display name.
-  /// [effectiveLabels] All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
-  /// [labels] Optional. User-defined labels for the lake.
-  /// [location] The location for the resource
-  /// [metastore] Optional. Settings to manage lake and Dataproc Metastore service instance association.
-  /// [metastoreStatuses] Output only. Metastore status of the lake.
-  /// [name] The name of the lake.
-  /// [project] The project for the resource
-  /// [pulumiLabels] The combination of labels configured directly on the resource and default labels configured on the provider.
-  /// [serviceAccount] Output only. Service account associated with this lake. This service account must be authorized to access or operate on resources managed by the lake.
-  /// [state] Output only. Current state of the lake. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
-  /// [uid] Output only. System generated globally unique ID for the lake. This ID will be different if the lake is deleted and re-created with the same name.
-  /// [updateTime] Output only. The time when the lake was last updated.
-  const LakeState({
-    this.assetStatuses,
-    this.createTime,
-    this.deletionPolicy,
-    this.description,
-    this.displayName,
-    this.effectiveLabels,
-    this.labels,
-    this.location,
-    this.metastore,
-    this.metastoreStatuses,
-    this.name,
-    this.project,
-    this.pulumiLabels,
-    this.serviceAccount,
-    this.state,
-    this.uid,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'assetStatuses': ?pulumi.Input.mapOptionalInputValue<List<LakeAssetStatus>, List<Map<String, dynamic>>>(assetStatuses, (value) => pulumi.Input.encodeList<LakeAssetStatus, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'assetStatuses':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LakeAssetStatus>,
+            List<Map<String, dynamic>>
+          >(
+            assetStatuses,
+            (value) =>
+                pulumi.Input.encodeList<LakeAssetStatus, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'createTime': ?createTime,
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
@@ -102,8 +92,23 @@ class LakeState {
       'effectiveLabels': ?effectiveLabels,
       'labels': ?labels,
       'location': ?location,
-      'metastore': ?pulumi.Input.mapOptionalInputValue<LakeMetastore, Map<String, dynamic>>(metastore, (value) => value.toMap()),
-      'metastoreStatuses': ?pulumi.Input.mapOptionalInputValue<List<LakeMetastoreStatus>, List<Map<String, dynamic>>>(metastoreStatuses, (value) => pulumi.Input.encodeList<LakeMetastoreStatus, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'metastore':
+          ?pulumi.Input.mapOptionalInputValue<
+            LakeMetastore,
+            Map<String, dynamic>
+          >(metastore, (value) => value.toMap()),
+      'metastoreStatuses':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LakeMetastoreStatus>,
+            List<Map<String, dynamic>>
+          >(
+            metastoreStatuses,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LakeMetastoreStatus,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'project': ?project,
       'pulumiLabels': ?pulumiLabels,
@@ -114,25 +119,64 @@ class LakeState {
     };
   }
 
-  factory LakeState.fromMap(Map<String, dynamic> map) {
-    return LakeState(
-      assetStatuses: (() { final guardedValue = map['assetStatuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LakeAssetStatus>(guardedValue, (value) => LakeAssetStatus.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metastore: (() { final guardedValue = map['metastore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LakeMetastore.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      metastoreStatuses: (() { final guardedValue = map['metastoreStatuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LakeMetastoreStatus>(guardedValue, (value) => LakeMetastoreStatus.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assetStatuses: pulumi.decodeOptionalInput(
+        map['assetStatuses'],
+        (value) => pulumi.decodeObjectList(value, LakeAssetStatus.fromMap),
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      effectiveLabels: pulumi.decodeOptionalInput(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      metastore: pulumi.decodeOptionalObjectInput(
+        map['metastore'],
+        LakeMetastore.fromMap,
+      ),
+      metastoreStatuses: pulumi.decodeOptionalInput(
+        map['metastoreStatuses'],
+        (value) => pulumi.decodeObjectList(value, LakeMetastoreStatus.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      pulumiLabels: pulumi.decodeOptionalInput(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

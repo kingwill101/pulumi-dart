@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_job_args.dart';
 import 'get_job_result.dart';
 import 'list_job_credentials_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databox:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databox:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// This method gets the unencrypted secrets related to the job.
@@ -59,9 +62,11 @@ pulumi.Output<ListJobCredentialsResult> listJobCredentialsOutput(
   ListJobCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databox:listJobCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListJobCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databox:listJobCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListJobCredentialsResult.fromMap);
 }

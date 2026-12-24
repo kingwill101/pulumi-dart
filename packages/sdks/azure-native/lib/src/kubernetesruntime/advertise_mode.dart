@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Advertise Mode
-enum AdvertiseMode implements pulumi.PulumiEnum<String> {
+enum AdvertiseMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aRP("ARP"),
   bGP("BGP"),
   both("Both");
 
-  const AdvertiseMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AdvertiseMode fromValue(String value) {
-    for (final item in AdvertiseMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AdvertiseMode value: $value');
-  }
+  static AdvertiseMode fromValue(String value) => switch (value) {
+    "ARP" => .aRP,
+    "BGP" => .bGP,
+    "Both" => .both,
+    _ => throw ArgumentError('Unknown AdvertiseMode value: $value'),
+  };
 }

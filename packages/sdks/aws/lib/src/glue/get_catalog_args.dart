@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCatalog.
 /// {@endtemplate}
 /// {@macro pulumi_glue_get_catalog_get_catalog_args_doc}
-class GetCatalogArgs {
+class const GetCatalogArgs({
   /// Name of the catalog to look up.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetCatalogArgs].
-  /// [name] Name of the catalog to look up.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetCatalogArgs({
-    required this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'region': ?region,
-    };
+    return <String, dynamic>{'name': name, 'region': ?region};
   }
 
-  factory GetCatalogArgs.fromMap(Map<String, dynamic> map) {
-    return GetCatalogArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

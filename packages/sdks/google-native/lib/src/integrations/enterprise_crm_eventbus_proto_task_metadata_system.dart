@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmEventbusProtoTaskMetadataSystem implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmEventbusProtoTaskMetadataSystem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unspecifiedSystem("UNSPECIFIED_SYSTEM"),
   generic("GENERIC"),
   buganizer("BUGANIZER"),
@@ -13,16 +15,21 @@ enum EnterpriseCrmEventbusProtoTaskMetadataSystem implements pulumi.PulumiEnum<S
   spanner("SPANNER"),
   dataBridge("DATA_BRIDGE");
 
-  const EnterpriseCrmEventbusProtoTaskMetadataSystem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmEventbusProtoTaskMetadataSystem fromValue(String value) {
-    for (final item in EnterpriseCrmEventbusProtoTaskMetadataSystem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmEventbusProtoTaskMetadataSystem value: $value');
-  }
+  static EnterpriseCrmEventbusProtoTaskMetadataSystem fromValue(String value) =>
+      switch (value) {
+        "UNSPECIFIED_SYSTEM" => .unspecifiedSystem,
+        "GENERIC" => .generic,
+        "BUGANIZER" => .buganizer,
+        "SALESFORCE" => .salesforce,
+        "CLOUD_SQL" => .cloudSql,
+        "PLX" => .plx,
+        "SHEETS" => .sheets,
+        "GOOGLE_GROUPS" => .googleGroups,
+        "EMAIL" => .email,
+        "SPANNER" => .spanner,
+        "DATA_BRIDGE" => .dataBridge,
+        _ => throw ArgumentError(
+          'Unknown EnterpriseCrmEventbusProtoTaskMetadataSystem value: $value',
+        ),
+      };
 }

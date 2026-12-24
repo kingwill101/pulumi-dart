@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv {
-  final pulumi.Input<String> recordColumnDelimiter;
-  final pulumi.Input<String> recordRowDelimiter;
-
-  /// Creates a new [AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv].
-  /// [recordColumnDelimiter] Required.
-  /// [recordRowDelimiter] Required.
-  const AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv({
-    required this.recordColumnDelimiter,
-    required this.recordRowDelimiter,
-  });
-
+class const AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv({
+  required final pulumi.Input<String> recordColumnDelimiter,
+  required final pulumi.Input<String> recordRowDelimiter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recordColumnDelimiter': recordColumnDelimiter,
@@ -21,10 +13,16 @@ class AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParameter
     };
   }
 
-  factory AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv.fromMap(Map<String, dynamic> map) {
-    return AnalyticsApplicationReferenceDataSourcesSchemaRecordFormatMappingParametersCsv(
-      recordColumnDelimiter: pulumi.Input.fromValue(map['recordColumnDelimiter'] as String),
-      recordRowDelimiter: pulumi.Input.fromValue(map['recordRowDelimiter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recordColumnDelimiter: pulumi.decodeInput(
+        map['recordColumnDelimiter'],
+        pulumi.decodeString,
+      ),
+      recordRowDelimiter: pulumi.decodeInput(
+        map['recordRowDelimiter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

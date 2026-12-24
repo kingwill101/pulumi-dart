@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionTenantCustomizationsCertificate {
+class const DistributionTenantCustomizationsCertificate({
   /// ARN of the distribution tenant.
-  final pulumi.Input<String?>? arn;
-
-  /// Creates a new [DistributionTenantCustomizationsCertificate].
-  /// [arn] ARN of the distribution tenant.
-  const DistributionTenantCustomizationsCertificate({
-    this.arn,
-  });
-
+  final pulumi.Input<String?>? arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': ?arn,
-    };
+    return <String, dynamic>{'arn': ?arn};
   }
 
-  factory DistributionTenantCustomizationsCertificate.fromMap(Map<String, dynamic> map) {
-    return DistributionTenantCustomizationsCertificate(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
     );
   }
 }

@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccessPolicyAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_managedredis_access_policy_assignment_access_policy_assignment_args_doc}
-class AccessPolicyAssignmentArgs {
+class const AccessPolicyAssignmentArgs({
   /// The ID of the Managed Redis instance. Changing this forces a new Access Policy Assignment to be created.
-  final pulumi.Input<String> managedRedisId;
+  required final pulumi.Input<String> managedRedisId,
+
   /// The object ID of the Azure Active Directory user, group, service principal, or managed identity to assign the access policy to. Changing this forces a new Access Policy Assignment to be created.
   ///
   /// &gt; **Note:** Access Policy Assignments are created on the `default` database of the Managed Redis instance.
-  final pulumi.Input<String> objectId;
-
-  /// Creates a new [AccessPolicyAssignmentArgs].
-  /// [managedRedisId] The ID of the Managed Redis instance. Changing this forces a new Access Policy Assignment to be created.
-  /// [objectId] The object ID of the Azure Active Directory user, group, service principal, or managed identity to assign the access policy to. Changing this forces a new Access Policy Assignment to be created.
-  const AccessPolicyAssignmentArgs({
-    required this.managedRedisId,
-    required this.objectId,
-  });
-
+  required final pulumi.Input<String> objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedRedisId': managedRedisId,
@@ -29,10 +22,13 @@ class AccessPolicyAssignmentArgs {
     };
   }
 
-  factory AccessPolicyAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyAssignmentArgs(
-      managedRedisId: pulumi.Input.fromValue(map['managedRedisId'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedRedisId: pulumi.decodeInput(
+        map['managedRedisId'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
     );
   }
 }

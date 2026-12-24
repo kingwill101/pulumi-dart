@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationKeys.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_get_configuration_keys_get_configuration_keys_args_doc}
-class GetConfigurationKeysArgs {
+class const GetConfigurationKeysArgs({
   /// Specifies the id of the App Configuration.
-  final pulumi.Input<String> configurationStoreId;
+  required final pulumi.Input<String> configurationStoreId,
+
   /// The name of the App Configuration Keys to look up.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The label of the App Configuration Keys tp look up.
-  final pulumi.Input<String?>? label;
-
-  /// Creates a new [GetConfigurationKeysArgs].
-  /// [configurationStoreId] Specifies the id of the App Configuration.
-  /// [key] The name of the App Configuration Keys to look up.
-  /// [label] The label of the App Configuration Keys tp look up.
-  const GetConfigurationKeysArgs({
-    required this.configurationStoreId,
-    this.key,
-    this.label,
-  });
-
+  final pulumi.Input<String?>? label,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationStoreId': configurationStoreId,
@@ -32,11 +24,14 @@ class GetConfigurationKeysArgs {
     };
   }
 
-  factory GetConfigurationKeysArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationKeysArgs(
-      configurationStoreId: pulumi.Input.fromValue(map['configurationStoreId'] as String),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationStoreId: pulumi.decodeInput(
+        map['configurationStoreId'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
     );
   }
 }

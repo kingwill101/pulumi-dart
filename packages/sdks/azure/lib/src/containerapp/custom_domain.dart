@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_domain_args.dart';
 import 'custom_domain_state.dart';
 
@@ -917,14 +918,18 @@ class CustomDomain extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** If using an Azure Managed Certificate `containerAppEnvironmentCertificateId` and `certificateBindingType` should be added to `ignoreChanges` to prevent resource recreation due to these values being modified asynchronously outside of Terraform.
   late final pulumi.Output<String?> certificateBindingType;
+
   /// The ID of the Container App Environment Certificate to use. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Omit this value if you wish to use an Azure Managed certificate. You must create the relevant DNS verification steps before this process will be successful.
   late final pulumi.Output<String?> containerAppEnvironmentCertificateId;
+
   /// The ID of the Container App Environment Managed Certificate to use.
   late final pulumi.Output<String> containerAppEnvironmentManagedCertificateId;
+
   /// The ID of the Container App to which this Custom Domain should be bound. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppId;
+
   /// The fully qualified name of the Custom Domain. Must be the CN or a named SAN in the certificate specified by the `containerAppEnvironmentCertificateId`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The Custom Domain verification TXT record requires a prefix of `asuid.`, however, this must be trimmed from the `name` property here. See the [official docs](https://learn.microsoft.com/en-us/azure/container-apps/custom-domains-certificates) for more information.
@@ -939,14 +944,18 @@ class CustomDomain extends pulumi.CustomResource {
     CustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/customDomain:CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerapp/customDomain:CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     certificateBindingType = registerOutput<String?>('certificateBindingType');
-    containerAppEnvironmentCertificateId = registerOutput<String?>('containerAppEnvironmentCertificateId');
-    containerAppEnvironmentManagedCertificateId = registerOutput<String>('containerAppEnvironmentManagedCertificateId');
+    containerAppEnvironmentCertificateId = registerOutput<String?>(
+      'containerAppEnvironmentCertificateId',
+    );
+    containerAppEnvironmentManagedCertificateId = registerOutput<String>(
+      'containerAppEnvironmentManagedCertificateId',
+    );
     containerAppId = registerOutput<String>('containerAppId');
     this.name = registerOutput<String>('name');
   }
@@ -970,14 +979,18 @@ class CustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/customDomain:CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerapp/customDomain:CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateBindingType = registerOutput<String?>('certificateBindingType');
-    containerAppEnvironmentCertificateId = registerOutput<String?>('containerAppEnvironmentCertificateId');
-    containerAppEnvironmentManagedCertificateId = registerOutput<String>('containerAppEnvironmentManagedCertificateId');
+    containerAppEnvironmentCertificateId = registerOutput<String?>(
+      'containerAppEnvironmentCertificateId',
+    );
+    containerAppEnvironmentManagedCertificateId = registerOutput<String>(
+      'containerAppEnvironmentManagedCertificateId',
+    );
     containerAppId = registerOutput<String>('containerAppId');
     this.name = registerOutput<String>('name');
   }
@@ -992,9 +1005,13 @@ class CustomDomain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     certificateBindingType = registerOutput<String?>('certificateBindingType');
-    containerAppEnvironmentCertificateId = registerOutput<String?>('containerAppEnvironmentCertificateId');
-    containerAppEnvironmentManagedCertificateId = registerOutput<String>('containerAppEnvironmentManagedCertificateId');
+    containerAppEnvironmentCertificateId = registerOutput<String?>(
+      'containerAppEnvironmentCertificateId',
+    );
+    containerAppEnvironmentManagedCertificateId = registerOutput<String>(
+      'containerAppEnvironmentManagedCertificateId',
+    );
     containerAppId = registerOutput<String>('containerAppId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Virtualization software settings.
-class VirtualizationSoftwareSettingsResponse {
+class const VirtualizationSoftwareSettingsResponse({
   /// VMware cloud foundation license cost.
-  final pulumi.Input<double> vMwareCloudFoundationLicenseCost;
-
-  /// Creates a new [VirtualizationSoftwareSettingsResponse].
-  /// [vMwareCloudFoundationLicenseCost] VMware cloud foundation license cost.
-  const VirtualizationSoftwareSettingsResponse({
-    required this.vMwareCloudFoundationLicenseCost,
-  });
-
+  required final pulumi.Input<double> vMwareCloudFoundationLicenseCost,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'vMwareCloudFoundationLicenseCost': vMwareCloudFoundationLicenseCost,
     };
   }
 
-  factory VirtualizationSoftwareSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualizationSoftwareSettingsResponse(
-      vMwareCloudFoundationLicenseCost: pulumi.Input.fromValue((map['vMwareCloudFoundationLicenseCost'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vMwareCloudFoundationLicenseCost: pulumi.decodeInput(
+        map['vMwareCloudFoundationLicenseCost'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

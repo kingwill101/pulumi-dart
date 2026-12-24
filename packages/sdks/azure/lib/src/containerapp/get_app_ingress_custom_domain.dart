@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppIngressCustomDomain {
+class const GetAppIngressCustomDomain({
   /// The Binding type.
-  final pulumi.Input<String> certificateBindingType;
+  required final pulumi.Input<String> certificateBindingType,
+
   /// The ID of the Container App Environment Certificate.
-  final pulumi.Input<String> certificateId;
+  required final pulumi.Input<String> certificateId,
+
   /// The name of the Container App.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetAppIngressCustomDomain].
-  /// [certificateBindingType] The Binding type.
-  /// [certificateId] The ID of the Container App Environment Certificate.
-  /// [name] The name of the Container App.
-  const GetAppIngressCustomDomain({
-    required this.certificateBindingType,
-    required this.certificateId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateBindingType': certificateBindingType,
@@ -28,11 +20,17 @@ class GetAppIngressCustomDomain {
     };
   }
 
-  factory GetAppIngressCustomDomain.fromMap(Map<String, dynamic> map) {
-    return GetAppIngressCustomDomain(
-      certificateBindingType: pulumi.Input.fromValue(map['certificateBindingType'] as String),
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateBindingType: pulumi.decodeInput(
+        map['certificateBindingType'],
+        pulumi.decodeString,
+      ),
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

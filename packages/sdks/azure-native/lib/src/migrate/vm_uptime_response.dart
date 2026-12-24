@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmUptimeResponse {
+class const VmUptimeResponse({
   /// Number of days in a month for VM uptime.
-  final pulumi.Input<double?>? daysPerMonth;
+  final pulumi.Input<double?>? daysPerMonth,
+
   /// Number of hours per day for VM uptime.
-  final pulumi.Input<double?>? hoursPerDay;
-
-  /// Creates a new [VmUptimeResponse].
-  /// [daysPerMonth] Number of days in a month for VM uptime.
-  /// [hoursPerDay] Number of hours per day for VM uptime.
-  const VmUptimeResponse({
-    this.daysPerMonth,
-    this.hoursPerDay,
-  });
-
+  final pulumi.Input<double?>? hoursPerDay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysPerMonth': ?daysPerMonth,
@@ -23,10 +16,16 @@ class VmUptimeResponse {
     };
   }
 
-  factory VmUptimeResponse.fromMap(Map<String, dynamic> map) {
-    return VmUptimeResponse(
-      daysPerMonth: (() { final guardedValue = map['daysPerMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      hoursPerDay: (() { final guardedValue = map['hoursPerDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysPerMonth: pulumi.decodeOptionalInput(
+        map['daysPerMonth'],
+        pulumi.decodeNumber,
+      ),
+      hoursPerDay: pulumi.decodeOptionalInput(
+        map['hoursPerDay'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

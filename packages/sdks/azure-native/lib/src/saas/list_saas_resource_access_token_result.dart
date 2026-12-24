@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listSaasResourceAccessToken.
-class ListSaasResourceAccessTokenResult {
+class const ListSaasResourceAccessTokenResult({
   /// The Publisher Offer Base Uri
-  final String? publisherOfferBaseUri;
+  final String? publisherOfferBaseUri,
+
   /// The generated token
-  final String? token;
-
-  /// Creates a new [ListSaasResourceAccessTokenResult].
-  /// [publisherOfferBaseUri] The Publisher Offer Base Uri
-  /// [token] The generated token
-  const ListSaasResourceAccessTokenResult({
-    this.publisherOfferBaseUri,
-    this.token,
-  });
-
+  final String? token,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publisherOfferBaseUri': ?publisherOfferBaseUri,
@@ -23,10 +17,13 @@ class ListSaasResourceAccessTokenResult {
     };
   }
 
-  factory ListSaasResourceAccessTokenResult.fromMap(Map<String, dynamic> map) {
-    return ListSaasResourceAccessTokenResult(
-      publisherOfferBaseUri: (() { final guardedValue = map['publisherOfferBaseUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publisherOfferBaseUri: pulumi.decodeOptional(
+        map['publisherOfferBaseUri'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
     );
   }
 }

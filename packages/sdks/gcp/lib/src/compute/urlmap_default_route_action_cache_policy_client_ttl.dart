@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapDefaultRouteActionCachePolicyClientTtl {
+class const URLMapDefaultRouteActionCachePolicyClientTtl({
   /// Span of time that's a fraction of a second at nanosecond resolution.
-  final pulumi.Input<int?>? nanos;
+  final pulumi.Input<int?>? nanos,
+
   /// Span of time at a resolution of a second. Must be from 0 to 315,576,000,000 inclusive.
-  final pulumi.Input<String> seconds;
-
-  /// Creates a new [URLMapDefaultRouteActionCachePolicyClientTtl].
-  /// [nanos] Span of time that's a fraction of a second at nanosecond resolution.
-  /// [seconds] Span of time at a resolution of a second. Must be from 0 to 315,576,000,000 inclusive.
-  const URLMapDefaultRouteActionCachePolicyClientTtl({
-    this.nanos,
-    required this.seconds,
-  });
-
+  required final pulumi.Input<String> seconds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nanos': ?nanos,
-      'seconds': seconds,
-    };
+    return <String, dynamic>{'nanos': ?nanos, 'seconds': seconds};
   }
 
-  factory URLMapDefaultRouteActionCachePolicyClientTtl.fromMap(Map<String, dynamic> map) {
-    return URLMapDefaultRouteActionCachePolicyClientTtl(
-      nanos: (() { final guardedValue = map['nanos']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      seconds: pulumi.Input.fromValue(map['seconds'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nanos: pulumi.decodeOptionalInput(map['nanos'], pulumi.decodeInt),
+      seconds: pulumi.decodeInput(map['seconds'], pulumi.decodeString),
     );
   }
 }

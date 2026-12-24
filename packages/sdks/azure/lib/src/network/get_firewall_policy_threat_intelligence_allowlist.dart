@@ -2,29 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallPolicyThreatIntelligenceAllowlist {
-  final pulumi.Input<List<String>> fqdns;
-  final pulumi.Input<List<String>> ipAddresses;
-
-  /// Creates a new [GetFirewallPolicyThreatIntelligenceAllowlist].
-  /// [fqdns] Required.
-  /// [ipAddresses] Required.
-  const GetFirewallPolicyThreatIntelligenceAllowlist({
-    required this.fqdns,
-    required this.ipAddresses,
-  });
-
+class const GetFirewallPolicyThreatIntelligenceAllowlist({
+  required final pulumi.Input<List<String>> fqdns,
+  required final pulumi.Input<List<String>> ipAddresses,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fqdns': fqdns,
-      'ipAddresses': ipAddresses,
-    };
+    return <String, dynamic>{'fqdns': fqdns, 'ipAddresses': ipAddresses};
   }
 
-  factory GetFirewallPolicyThreatIntelligenceAllowlist.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyThreatIntelligenceAllowlist(
-      fqdns: pulumi.Input.fromValue((map['fqdns'] as List).cast<String>()),
-      ipAddresses: pulumi.Input.fromValue((map['ipAddresses'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdns: pulumi.decodeInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipAddresses: pulumi.decodeInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

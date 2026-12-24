@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering OrganizationConfiguration resources.
-class OrganizationConfigurationState {
+class const OrganizationConfigurationState({
   /// When this setting is enabled, all new accounts that are created in, or added to, the organization are added as a member accounts of the organization’s Detective delegated administrator and Detective is enabled in that AWS Region.
-  final pulumi.Input<bool?>? autoEnable;
+  final pulumi.Input<bool?>? autoEnable,
+
   /// ARN of the Detective behavior graph.
-  final pulumi.Input<String?>? graphArn;
+  final pulumi.Input<String?>? graphArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [OrganizationConfigurationState].
-  /// [autoEnable] When this setting is enabled, all new accounts that are created in, or added to, the organization are added as a member accounts of the organization’s Detective delegated administrator and Detective is enabled in that AWS Region.
-  /// [graphArn] ARN of the Detective behavior graph.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const OrganizationConfigurationState({
-    this.autoEnable,
-    this.graphArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoEnable': ?autoEnable,
@@ -29,11 +21,17 @@ class OrganizationConfigurationState {
     };
   }
 
-  factory OrganizationConfigurationState.fromMap(Map<String, dynamic> map) {
-    return OrganizationConfigurationState(
-      autoEnable: (() { final guardedValue = map['autoEnable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      graphArn: (() { final guardedValue = map['graphArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoEnable: pulumi.decodeOptionalInput(
+        map['autoEnable'],
+        pulumi.decodeBool,
+      ),
+      graphArn: pulumi.decodeOptionalInput(
+        map['graphArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

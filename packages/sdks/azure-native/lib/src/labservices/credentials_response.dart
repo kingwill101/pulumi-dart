@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credentials for a user on a lab VM.
-class CredentialsResponse {
+class const CredentialsResponse({
   /// The username to use when signing in to lab VMs.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [CredentialsResponse].
-  /// [username] The username to use when signing in to lab VMs.
-  const CredentialsResponse({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory CredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return CredentialsResponse(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

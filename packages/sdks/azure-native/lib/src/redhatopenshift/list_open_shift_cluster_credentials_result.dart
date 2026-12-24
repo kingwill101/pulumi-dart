@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listOpenShiftClusterCredentials.
-class ListOpenShiftClusterCredentialsResult {
+class const ListOpenShiftClusterCredentialsResult({
   /// The password for the kubeadmin user.
-  final String? kubeadminPassword;
+  final String? kubeadminPassword,
+
   /// The username for the kubeadmin user.
-  final String? kubeadminUsername;
-
-  /// Creates a new [ListOpenShiftClusterCredentialsResult].
-  /// [kubeadminPassword] The password for the kubeadmin user.
-  /// [kubeadminUsername] The username for the kubeadmin user.
-  const ListOpenShiftClusterCredentialsResult({
-    this.kubeadminPassword,
-    this.kubeadminUsername,
-  });
-
+  final String? kubeadminUsername,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kubeadminPassword': ?kubeadminPassword,
@@ -23,10 +17,16 @@ class ListOpenShiftClusterCredentialsResult {
     };
   }
 
-  factory ListOpenShiftClusterCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return ListOpenShiftClusterCredentialsResult(
-      kubeadminPassword: (() { final guardedValue = map['kubeadminPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kubeadminUsername: (() { final guardedValue = map['kubeadminUsername']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubeadminPassword: pulumi.decodeOptional(
+        map['kubeadminPassword'],
+        pulumi.decodeString,
+      ),
+      kubeadminUsername: pulumi.decodeOptional(
+        map['kubeadminUsername'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

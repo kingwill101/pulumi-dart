@@ -6,6 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class LabelingJobImageProperties {
   /// Annotation type of image labeling job.
   final pulumi.Input<dynamic>? annotationType;
+
   /// Media type of data asset.
   /// Expected value is 'Image'.
   final pulumi.Input<String> mediaType;
@@ -13,10 +14,9 @@ class LabelingJobImageProperties {
   /// Creates a new [LabelingJobImageProperties].
   /// [annotationType] Annotation type of image labeling job.
   /// [mediaType] Media type of data asset.
-  LabelingJobImageProperties({
-    pulumi.Input<dynamic>? annotationType,
-    required this.mediaType,
-  }) : annotationType = annotationType ?? pulumi.Input.fromValue('Classification');
+  new({pulumi.Input<dynamic>? annotationType, required this.mediaType})
+    : annotationType =
+          annotationType ?? pulumi.Input.fromValue('Classification');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -25,10 +25,13 @@ class LabelingJobImageProperties {
     };
   }
 
-  factory LabelingJobImageProperties.fromMap(Map<String, dynamic> map) {
-    return LabelingJobImageProperties(
-      annotationType: (() { final guardedValue = map['annotationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      mediaType: pulumi.Input.fromValue(map['mediaType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotationType: pulumi.decodeOptionalInput(
+        map['annotationType'],
+        (value) => value,
+      ),
+      mediaType: pulumi.decodeInput(map['mediaType'], pulumi.decodeString),
     );
   }
 }

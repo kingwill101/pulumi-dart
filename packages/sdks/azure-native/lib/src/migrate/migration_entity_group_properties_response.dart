@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Migration Entity Group Properties class.
-class MigrationEntityGroupPropertiesResponse {
+class const MigrationEntityGroupPropertiesResponse({
   /// Display Name of the Workload.
-  final pulumi.Input<String> applicationDisplayName;
+  required final pulumi.Input<String> applicationDisplayName,
+
   /// Application id
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Associated Assessment Id
-  final pulumi.Input<String?>? associatedAssessmentId;
+  final pulumi.Input<String?>? associatedAssessmentId,
+
   /// associated Wave Id
-  final pulumi.Input<List<String>?>? associatedWaveIds;
+  final pulumi.Input<List<String>?>? associatedWaveIds,
+
   /// Execution Start Date
-  final pulumi.Input<String> executionStartDate;
+  required final pulumi.Input<String> executionStartDate,
+
   /// Migration Entity Group Status
-  final pulumi.Input<String> executionStatus;
+  required final pulumi.Input<String> executionStatus,
+
   /// Migration path
-  final pulumi.Input<String?>? migrationPath;
+  final pulumi.Input<String?>? migrationPath,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [MigrationEntityGroupPropertiesResponse].
-  /// [applicationDisplayName] Display Name of the Workload.
-  /// [applicationId] Application id
-  /// [associatedAssessmentId] Associated Assessment Id
-  /// [associatedWaveIds] associated Wave Id
-  /// [executionStartDate] Execution Start Date
-  /// [executionStatus] Migration Entity Group Status
-  /// [migrationPath] Migration path
-  /// [provisioningState] The status of the last operation.
-  const MigrationEntityGroupPropertiesResponse({
-    required this.applicationDisplayName,
-    required this.applicationId,
-    this.associatedAssessmentId,
-    this.associatedWaveIds,
-    required this.executionStartDate,
-    required this.executionStatus,
-    this.migrationPath,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationDisplayName': applicationDisplayName,
@@ -54,16 +41,40 @@ class MigrationEntityGroupPropertiesResponse {
     };
   }
 
-  factory MigrationEntityGroupPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return MigrationEntityGroupPropertiesResponse(
-      applicationDisplayName: pulumi.Input.fromValue(map['applicationDisplayName'] as String),
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      associatedAssessmentId: (() { final guardedValue = map['associatedAssessmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      associatedWaveIds: (() { final guardedValue = map['associatedWaveIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      executionStartDate: pulumi.Input.fromValue(map['executionStartDate'] as String),
-      executionStatus: pulumi.Input.fromValue(map['executionStatus'] as String),
-      migrationPath: (() { final guardedValue = map['migrationPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationDisplayName: pulumi.decodeInput(
+        map['applicationDisplayName'],
+        pulumi.decodeString,
+      ),
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      associatedAssessmentId: pulumi.decodeOptionalInput(
+        map['associatedAssessmentId'],
+        pulumi.decodeString,
+      ),
+      associatedWaveIds: pulumi.decodeOptionalInput(
+        map['associatedWaveIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      executionStartDate: pulumi.decodeInput(
+        map['executionStartDate'],
+        pulumi.decodeString,
+      ),
+      executionStatus: pulumi.decodeInput(
+        map['executionStatus'],
+        pulumi.decodeString,
+      ),
+      migrationPath: pulumi.decodeOptionalInput(
+        map['migrationPath'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

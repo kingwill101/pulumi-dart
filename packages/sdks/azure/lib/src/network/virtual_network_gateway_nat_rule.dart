@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_gateway_nat_rule_args.dart';
 import 'virtual_network_gateway_nat_rule_external_mapping.dart';
 import 'virtual_network_gateway_nat_rule_internal_mapping.dart';
@@ -593,19 +594,28 @@ import 'virtual_network_gateway_nat_rule_state.dart';
 /// ```
 class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
   /// One or more `externalMapping` blocks as documented below.
-  late final pulumi.Output<List<VirtualNetworkGatewayNatRuleExternalMapping>> externalMappings;
+  late final pulumi.Output<List<VirtualNetworkGatewayNatRuleExternalMapping>>
+  externalMappings;
+
   /// One or more `internalMapping` blocks as documented below.
-  late final pulumi.Output<List<VirtualNetworkGatewayNatRuleInternalMapping>> internalMappings;
+  late final pulumi.Output<List<VirtualNetworkGatewayNatRuleInternalMapping>>
+  internalMappings;
+
   /// The ID of the IP Configuration this Virtual Network Gateway Nat Rule applies to.
   late final pulumi.Output<String?> ipConfigurationId;
+
   /// The source Nat direction of the Virtual Network Gateway Nat. Possible values are `EgressSnat` and `IngressSnat`. Defaults to `EgressSnat`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> mode;
+
   /// The name which should be used for this Virtual Network Gateway Nat Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Name of the Resource Group in which this Virtual Network Gateway Nat Rule should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The type of the Virtual Network Gateway Nat Rule. Possible values are `Dynamic` and `Static`. Defaults to `Static`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> type;
+
   /// The ID of the Virtual Network Gateway that this Virtual Network Gateway Nat Rule belongs to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualNetworkGatewayId;
 
@@ -618,13 +628,33 @@ class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
     VirtualNetworkGatewayNatRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetworkGatewayNatRule:VirtualNetworkGatewayNatRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    externalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>('externalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleExternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleExternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    internalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>('internalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleInternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleInternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/virtualNetworkGatewayNatRule:VirtualNetworkGatewayNatRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    externalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>(
+          'externalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleExternalMapping.fromMap,
+            ),
+          ),
+        );
+    internalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>(
+          'internalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleInternalMapping.fromMap,
+            ),
+          ),
+        );
     ipConfigurationId = registerOutput<String?>('ipConfigurationId');
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
@@ -652,13 +682,33 @@ class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetworkGatewayNatRule:VirtualNetworkGatewayNatRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    externalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>('externalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleExternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleExternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    internalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>('internalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleInternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleInternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/virtualNetworkGatewayNatRule:VirtualNetworkGatewayNatRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    externalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>(
+          'externalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleExternalMapping.fromMap,
+            ),
+          ),
+        );
+    internalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>(
+          'internalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleInternalMapping.fromMap,
+            ),
+          ),
+        );
     ipConfigurationId = registerOutput<String?>('ipConfigurationId');
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
@@ -676,11 +726,31 @@ class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    externalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>('externalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleExternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleExternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    internalMappings = registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>('internalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkGatewayNatRuleInternalMapping>(guardedValue, (value) => VirtualNetworkGatewayNatRuleInternalMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    externalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleExternalMapping>>(
+          'externalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleExternalMapping.fromMap,
+            ),
+          ),
+        );
+    internalMappings =
+        registerOutput<List<VirtualNetworkGatewayNatRuleInternalMapping>>(
+          'internalMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkGatewayNatRuleInternalMapping.fromMap,
+            ),
+          ),
+        );
     ipConfigurationId = registerOutput<String?>('ipConfigurationId');
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     type = registerOutput<String?>('type');
     virtualNetworkGatewayId = registerOutput<String>('virtualNetworkGatewayId');

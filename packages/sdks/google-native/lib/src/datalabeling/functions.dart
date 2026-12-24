@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_annotation_spec_set_args.dart';
 import 'get_annotation_spec_set_result.dart';
 import 'get_dataset_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetAnnotationSpecSetResult> getAnnotationSpecSetOutput(
   GetAnnotationSpecSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalabeling/v1beta1:getAnnotationSpecSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnnotationSpecSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalabeling/v1beta1:getAnnotationSpecSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnnotationSpecSetResult.fromMap);
 }
 
 /// Gets dataset by resource name.
@@ -57,11 +60,13 @@ pulumi.Output<GetDatasetResult> getDatasetOutput(
   GetDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalabeling/v1beta1:getDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalabeling/v1beta1:getDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetResult.fromMap);
 }
 
 /// Gets an evaluation job by resource name.
@@ -84,11 +89,13 @@ pulumi.Output<GetEvaluationJobResult> getEvaluationJobOutput(
   GetEvaluationJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalabeling/v1beta1:getEvaluationJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEvaluationJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalabeling/v1beta1:getEvaluationJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEvaluationJobResult.fromMap);
 }
 
 /// Get a FeedbackMessage object.
@@ -111,11 +118,13 @@ pulumi.Output<GetFeedbackMessageResult> getFeedbackMessageOutput(
   GetFeedbackMessageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalabeling/v1beta1:getFeedbackMessage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeedbackMessageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalabeling/v1beta1:getFeedbackMessage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeedbackMessageResult.fromMap);
 }
 
 /// Gets an instruction by resource name.
@@ -138,9 +147,11 @@ pulumi.Output<GetInstructionResult> getInstructionOutput(
   GetInstructionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalabeling/v1beta1:getInstruction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstructionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalabeling/v1beta1:getInstruction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstructionResult.fromMap);
 }

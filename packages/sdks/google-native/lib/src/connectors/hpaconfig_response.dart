@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Autoscaling config for connector deployment system metrics.
-class HPAConfigResponse {
+class const HPAConfigResponse({
   /// Percent CPU utilization where HPA triggers autoscaling.
-  final pulumi.Input<String> cpuUtilizationThreshold;
+  required final pulumi.Input<String> cpuUtilizationThreshold,
+
   /// Percent Memory utilization where HPA triggers autoscaling.
-  final pulumi.Input<String> memoryUtilizationThreshold;
-
-  /// Creates a new [HPAConfigResponse].
-  /// [cpuUtilizationThreshold] Percent CPU utilization where HPA triggers autoscaling.
-  /// [memoryUtilizationThreshold] Percent Memory utilization where HPA triggers autoscaling.
-  const HPAConfigResponse({
-    required this.cpuUtilizationThreshold,
-    required this.memoryUtilizationThreshold,
-  });
-
+  required final pulumi.Input<String> memoryUtilizationThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuUtilizationThreshold': cpuUtilizationThreshold,
@@ -24,10 +17,16 @@ class HPAConfigResponse {
     };
   }
 
-  factory HPAConfigResponse.fromMap(Map<String, dynamic> map) {
-    return HPAConfigResponse(
-      cpuUtilizationThreshold: pulumi.Input.fromValue(map['cpuUtilizationThreshold'] as String),
-      memoryUtilizationThreshold: pulumi.Input.fromValue(map['memoryUtilizationThreshold'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuUtilizationThreshold: pulumi.decodeInput(
+        map['cpuUtilizationThreshold'],
+        pulumi.decodeString,
+      ),
+      memoryUtilizationThreshold: pulumi.decodeInput(
+        map['memoryUtilizationThreshold'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

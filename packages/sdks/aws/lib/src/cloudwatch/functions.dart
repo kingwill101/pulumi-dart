@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_contributor_managed_insight_rules_args.dart';
 import 'get_contributor_managed_insight_rules_result.dart';
 import 'get_event_bus_args.dart';
@@ -123,7 +124,8 @@ import 'get_log_groups_result.dart';
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudwatch_get_contributor_managed_insight_rules_get_contributor_managed_insight_rules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetContributorManagedInsightRulesResult> getContributorManagedInsightRules(
+Future<GetContributorManagedInsightRulesResult>
+getContributorManagedInsightRules(
   GetContributorManagedInsightRulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -136,15 +138,18 @@ Future<GetContributorManagedInsightRulesResult> getContributorManagedInsightRule
   return GetContributorManagedInsightRulesResult.fromMap(result);
 }
 
-pulumi.Output<GetContributorManagedInsightRulesResult> getContributorManagedInsightRulesOutput(
+pulumi.Output<GetContributorManagedInsightRulesResult>
+getContributorManagedInsightRulesOutput(
   GetContributorManagedInsightRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getContributorManagedInsightRules:getContributorManagedInsightRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContributorManagedInsightRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getContributorManagedInsightRules:getContributorManagedInsightRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContributorManagedInsightRulesResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -271,11 +276,13 @@ pulumi.Output<GetEventBusResult> getEventBusOutput(
   GetEventBusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getEventBus:getEventBus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventBusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getEventBus:getEventBus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventBusResult.fromMap);
 }
 
 /// Data source for managing an AWS EventBridge Event Buses.
@@ -402,11 +409,13 @@ pulumi.Output<GetEventBusesResult> getEventBusesOutput(
   GetEventBusesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getEventBuses:getEventBuses',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventBusesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getEventBuses:getEventBuses',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventBusesResult.fromMap);
 }
 
 /// Use this data source to retrieve information about an EventBridge connection.
@@ -533,11 +542,13 @@ pulumi.Output<GetEventConnectionResult> getEventConnectionOutput(
   GetEventConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getEventConnection:getEventConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getEventConnection:getEventConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventConnectionResult.fromMap);
 }
 
 /// Use this data source to get information about an EventBridge Partner Event Source. This data source will only return one partner event source. An error will be returned if multiple sources match the same name prefix.
@@ -664,11 +675,13 @@ pulumi.Output<GetEventSourceResult> getEventSourceOutput(
   GetEventSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getEventSource:getEventSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getEventSource:getEventSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventSourceResult.fromMap);
 }
 
 /// Generates a CloudWatch Log Group Data Protection Policy document in JSON format for use with the `aws.cloudwatch.LogDataProtectionPolicy` resource.
@@ -1070,7 +1083,8 @@ pulumi.Output<GetEventSourceResult> getEventSourceOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudwatch_get_log_data_protection_policy_document_get_log_data_protection_policy_document_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLogDataProtectionPolicyDocumentResult> getLogDataProtectionPolicyDocument(
+Future<GetLogDataProtectionPolicyDocumentResult>
+getLogDataProtectionPolicyDocument(
   GetLogDataProtectionPolicyDocumentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1083,15 +1097,18 @@ Future<GetLogDataProtectionPolicyDocumentResult> getLogDataProtectionPolicyDocum
   return GetLogDataProtectionPolicyDocumentResult.fromMap(result);
 }
 
-pulumi.Output<GetLogDataProtectionPolicyDocumentResult> getLogDataProtectionPolicyDocumentOutput(
+pulumi.Output<GetLogDataProtectionPolicyDocumentResult>
+getLogDataProtectionPolicyDocumentOutput(
   GetLogDataProtectionPolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getLogDataProtectionPolicyDocument:getLogDataProtectionPolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogDataProtectionPolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getLogDataProtectionPolicyDocument:getLogDataProtectionPolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogDataProtectionPolicyDocumentResult.fromMap);
 }
 
 /// Use this data source to get information about an AWS CloudWatch Log Group
@@ -1216,11 +1233,13 @@ pulumi.Output<GetLogGroupResult> getLogGroupOutput(
   GetLogGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getLogGroup:getLogGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getLogGroup:getLogGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogGroupResult.fromMap);
 }
 
 /// Use this data source to get a list of AWS CloudWatch Log Groups
@@ -1345,9 +1364,11 @@ pulumi.Output<GetLogGroupsResult> getLogGroupsOutput(
   GetLogGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudwatch/getLogGroups:getLogGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudwatch/getLogGroups:getLogGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogGroupsResult.fromMap);
 }

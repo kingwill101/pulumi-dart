@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InferenceComponentSpecificationComputeResourceRequirements {
+class const InferenceComponentSpecificationComputeResourceRequirements({
   /// Maximum MB of memory to allocate to run a model. Minimum value of `128`.
-  final pulumi.Input<int?>? maxMemoryRequiredInMb;
+  final pulumi.Input<int?>? maxMemoryRequiredInMb,
+
   /// Minimum MB of memory to allocate to run a model. Minimum value of `128`.
-  final pulumi.Input<int> minMemoryRequiredInMb;
+  required final pulumi.Input<int> minMemoryRequiredInMb,
+
   /// Number of accelerators (GPUs or AWS Inferentia) to allocate. Minimum value of `1`.
-  final pulumi.Input<double?>? numberOfAcceleratorDevicesRequired;
+  final pulumi.Input<double?>? numberOfAcceleratorDevicesRequired,
+
   /// Number of CPU cores to allocate. Minimum value of `0.25`.
-  final pulumi.Input<double?>? numberOfCpuCoresRequired;
-
-  /// Creates a new [InferenceComponentSpecificationComputeResourceRequirements].
-  /// [maxMemoryRequiredInMb] Maximum MB of memory to allocate to run a model. Minimum value of `128`.
-  /// [minMemoryRequiredInMb] Minimum MB of memory to allocate to run a model. Minimum value of `128`.
-  /// [numberOfAcceleratorDevicesRequired] Number of accelerators (GPUs or AWS Inferentia) to allocate. Minimum value of `1`.
-  /// [numberOfCpuCoresRequired] Number of CPU cores to allocate. Minimum value of `0.25`.
-  const InferenceComponentSpecificationComputeResourceRequirements({
-    this.maxMemoryRequiredInMb,
-    required this.minMemoryRequiredInMb,
-    this.numberOfAcceleratorDevicesRequired,
-    this.numberOfCpuCoresRequired,
-  });
-
+  final pulumi.Input<double?>? numberOfCpuCoresRequired,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxMemoryRequiredInMb': ?maxMemoryRequiredInMb,
@@ -33,12 +24,24 @@ class InferenceComponentSpecificationComputeResourceRequirements {
     };
   }
 
-  factory InferenceComponentSpecificationComputeResourceRequirements.fromMap(Map<String, dynamic> map) {
-    return InferenceComponentSpecificationComputeResourceRequirements(
-      maxMemoryRequiredInMb: (() { final guardedValue = map['maxMemoryRequiredInMb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minMemoryRequiredInMb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minMemoryRequiredInMb'])),
-      numberOfAcceleratorDevicesRequired: (() { final guardedValue = map['numberOfAcceleratorDevicesRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      numberOfCpuCoresRequired: (() { final guardedValue = map['numberOfCpuCoresRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxMemoryRequiredInMb: pulumi.decodeOptionalInput(
+        map['maxMemoryRequiredInMb'],
+        pulumi.decodeInt,
+      ),
+      minMemoryRequiredInMb: pulumi.decodeInput(
+        map['minMemoryRequiredInMb'],
+        pulumi.decodeInt,
+      ),
+      numberOfAcceleratorDevicesRequired: pulumi.decodeOptionalInput(
+        map['numberOfAcceleratorDevicesRequired'],
+        pulumi.decodeNumber,
+      ),
+      numberOfCpuCoresRequired: pulumi.decodeOptionalInput(
+        map['numberOfCpuCoresRequired'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

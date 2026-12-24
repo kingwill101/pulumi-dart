@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Server
-class DeploymentServer {
+class const DeploymentServer({
   /// Base runtime URLs for this deployment.
-  final pulumi.Input<List<String>?>? runtimeUri;
-
-  /// Creates a new [DeploymentServer].
-  /// [runtimeUri] Base runtime URLs for this deployment.
-  const DeploymentServer({
-    this.runtimeUri,
-  });
-
+  final pulumi.Input<List<String>?>? runtimeUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'runtimeUri': ?runtimeUri,
-    };
+    return <String, dynamic>{'runtimeUri': ?runtimeUri};
   }
 
-  factory DeploymentServer.fromMap(Map<String, dynamic> map) {
-    return DeploymentServer(
-      runtimeUri: (() { final guardedValue = map['runtimeUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      runtimeUri: pulumi.decodeOptionalInput(
+        map['runtimeUri'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

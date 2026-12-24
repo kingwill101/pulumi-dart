@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AllowedFlexVolume represents a single Flexvolume that is allowed to be used. Deprecated: use AllowedFlexVolume from policy API Group instead.
-class AllowedFlexVolume {
+class const AllowedFlexVolume({
   /// driver is the name of the Flexvolume driver.
-  final pulumi.Input<String> driver;
-
-  /// Creates a new [AllowedFlexVolume].
-  /// [driver] driver is the name of the Flexvolume driver.
-  const AllowedFlexVolume({
-    required this.driver,
-  });
-
+  required final pulumi.Input<String> driver,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'driver': driver,
-    };
+    return <String, dynamic>{'driver': driver};
   }
 
-  factory AllowedFlexVolume.fromMap(Map<String, dynamic> map) {
-    return AllowedFlexVolume(
-      driver: pulumi.Input.fromValue(map['driver'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(driver: pulumi.decodeInput(map['driver'], pulumi.decodeString));
   }
 }

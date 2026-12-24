@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification {
+class const ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification({
   /// Dimensions of the metric.
-  final pulumi.Input<Map<String, String>?>? dimensions;
+  final pulumi.Input<Map<String, String>?>? dimensions,
+
   /// Name of the metric.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// Namespace of the metric.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// Statistic of the metric. Valid values: `Average`, `Maximum`, `Minimum`, `SampleCount`, `Sum`.
-  final pulumi.Input<String> statistic;
+  required final pulumi.Input<String> statistic,
+
   /// Unit of the metric.
-  final pulumi.Input<String?>? unit;
-
-  /// Creates a new [ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification].
-  /// [dimensions] Dimensions of the metric.
-  /// [metricName] Name of the metric.
-  /// [namespace] Namespace of the metric.
-  /// [statistic] Statistic of the metric. Valid values: `Average`, `Maximum`, `Minimum`, `SampleCount`, `Sum`.
-  /// [unit] Unit of the metric.
-  const ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification({
-    this.dimensions,
-    required this.metricName,
-    required this.namespace,
-    required this.statistic,
-    this.unit,
-  });
-
+  final pulumi.Input<String?>? unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dimensions': ?dimensions,
@@ -38,13 +28,16 @@ class ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingM
     };
   }
 
-  factory ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification.fromMap(Map<String, dynamic> map) {
-    return ScalingPlanScalingInstructionTargetTrackingConfigurationCustomizedScalingMetricSpecification(
-      dimensions: (() { final guardedValue = map['dimensions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      statistic: pulumi.Input.fromValue(map['statistic'] as String),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensions: pulumi.decodeOptionalInput(
+        map['dimensions'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      statistic: pulumi.decodeInput(map['statistic'], pulumi.decodeString),
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
     );
   }
 }

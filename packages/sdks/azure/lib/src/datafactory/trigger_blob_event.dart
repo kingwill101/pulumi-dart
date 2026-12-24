@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_blob_event_args.dart';
 import 'trigger_blob_event_pipeline.dart';
 import 'trigger_blob_event_state.dart';
@@ -481,28 +482,39 @@ import 'trigger_blob_event_state.dart';
 class TriggerBlobEvent extends pulumi.CustomResource {
   /// Specifies if the Data Factory Blob Event Trigger is activated. Defaults to `true`.
   late final pulumi.Output<bool?> activated;
+
   /// A map of additional properties to associate with the Data Factory Blob Event Trigger.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Blob Event Trigger.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The pattern that blob path starts with for trigger to fire.
   late final pulumi.Output<String?> blobPathBeginsWith;
+
   /// The pattern that blob path ends with for trigger to fire.
   ///
   /// &gt; **Note:** At least one of `blobPathBeginsWith` and `blobPathEndsWith` must be set.
   late final pulumi.Output<String?> blobPathEndsWith;
+
   /// The ID of Data Factory in which to associate the Trigger with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Blob Event Trigger.
   late final pulumi.Output<String?> description;
+
   /// List of events that will fire this trigger. Possible values are `Microsoft.Storage.BlobCreated` and `Microsoft.Storage.BlobDeleted`.
   late final pulumi.Output<List<String>> events;
+
   /// are blobs with zero bytes ignored?
   late final pulumi.Output<bool?> ignoreEmptyBlobs;
+
   /// Specifies the name of the Data Factory Blob Event Trigger. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `pipeline` blocks as defined below.
   late final pulumi.Output<List<TriggerBlobEventPipeline>> pipelines;
+
   /// The ID of Storage Account in which blob event will be listened. Changing this forces a new resource.
   late final pulumi.Output<String> storageAccountId;
 
@@ -515,22 +527,47 @@ class TriggerBlobEvent extends pulumi.CustomResource {
     TriggerBlobEventArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/triggerBlobEvent:TriggerBlobEvent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:datafactory/triggerBlobEvent:TriggerBlobEvent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     blobPathBeginsWith = registerOutput<String?>('blobPathBeginsWith');
     blobPathEndsWith = registerOutput<String?>('blobPathEndsWith');
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ignoreEmptyBlobs = registerOutput<bool?>('ignoreEmptyBlobs');
     this.name = registerOutput<String>('name');
-    pipelines = registerOutput<List<TriggerBlobEventPipeline>>('pipelines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerBlobEventPipeline>(guardedValue, (value) => TriggerBlobEventPipeline.fromMap((value as Map).cast<String, dynamic>())); });
+    pipelines = registerOutput<List<TriggerBlobEventPipeline>>(
+      'pipelines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TriggerBlobEventPipeline.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -553,22 +590,47 @@ class TriggerBlobEvent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/triggerBlobEvent:TriggerBlobEvent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:datafactory/triggerBlobEvent:TriggerBlobEvent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     blobPathBeginsWith = registerOutput<String?>('blobPathBeginsWith');
     blobPathEndsWith = registerOutput<String?>('blobPathEndsWith');
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ignoreEmptyBlobs = registerOutput<bool?>('ignoreEmptyBlobs');
     this.name = registerOutput<String>('name');
-    pipelines = registerOutput<List<TriggerBlobEventPipeline>>('pipelines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerBlobEventPipeline>(guardedValue, (value) => TriggerBlobEventPipeline.fromMap((value as Map).cast<String, dynamic>())); });
+    pipelines = registerOutput<List<TriggerBlobEventPipeline>>(
+      'pipelines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TriggerBlobEventPipeline.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -582,16 +644,41 @@ class TriggerBlobEvent extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     blobPathBeginsWith = registerOutput<String?>('blobPathBeginsWith');
     blobPathEndsWith = registerOutput<String?>('blobPathEndsWith');
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ignoreEmptyBlobs = registerOutput<bool?>('ignoreEmptyBlobs');
-    this.name = registerOutput<String>('name');
-    pipelines = registerOutput<List<TriggerBlobEventPipeline>>('pipelines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerBlobEventPipeline>(guardedValue, (value) => TriggerBlobEventPipeline.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    pipelines = registerOutput<List<TriggerBlobEventPipeline>>(
+      'pipelines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TriggerBlobEventPipeline.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 }

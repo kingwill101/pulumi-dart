@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppServiceAuthSettingsMicrosoft {
+class const AppServiceAuthSettingsMicrosoft({
   /// The OAuth 2.0 client ID that was created for the app used for authentication.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The OAuth 2.0 client secret that was created for the app used for authentication.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. &lt;https://msdn.microsoft.com/en-us/library/dn631845.aspx&gt;
-  final pulumi.Input<List<String>?>? oauthScopes;
-
-  /// Creates a new [AppServiceAuthSettingsMicrosoft].
-  /// [clientId] The OAuth 2.0 client ID that was created for the app used for authentication.
-  /// [clientSecret] The OAuth 2.0 client secret that was created for the app used for authentication.
-  /// [oauthScopes] The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. &lt;https://msdn.microsoft.com/en-us/library/dn631845.aspx&gt;
-  const AppServiceAuthSettingsMicrosoft({
-    required this.clientId,
-    required this.clientSecret,
-    this.oauthScopes,
-  });
-
+  final pulumi.Input<List<String>?>? oauthScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -28,11 +20,17 @@ class AppServiceAuthSettingsMicrosoft {
     };
   }
 
-  factory AppServiceAuthSettingsMicrosoft.fromMap(Map<String, dynamic> map) {
-    return AppServiceAuthSettingsMicrosoft(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      oauthScopes: (() { final guardedValue = map['oauthScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      oauthScopes: pulumi.decodeOptionalInput(
+        map['oauthScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

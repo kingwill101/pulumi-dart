@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreAgentRuntimeRequestHeaderConfiguration {
+class const AgentcoreAgentRuntimeRequestHeaderConfiguration({
   /// List of HTTP request headers that are allowed to be passed through to the runtime.
-  final pulumi.Input<List<String>?>? requestHeaderAllowlists;
-
-  /// Creates a new [AgentcoreAgentRuntimeRequestHeaderConfiguration].
-  /// [requestHeaderAllowlists] List of HTTP request headers that are allowed to be passed through to the runtime.
-  const AgentcoreAgentRuntimeRequestHeaderConfiguration({
-    this.requestHeaderAllowlists,
-  });
-
+  final pulumi.Input<List<String>?>? requestHeaderAllowlists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'requestHeaderAllowlists': ?requestHeaderAllowlists,
     };
   }
 
-  factory AgentcoreAgentRuntimeRequestHeaderConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreAgentRuntimeRequestHeaderConfiguration(
-      requestHeaderAllowlists: (() { final guardedValue = map['requestHeaderAllowlists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requestHeaderAllowlists: pulumi.decodeOptionalInput(
+        map['requestHeaderAllowlists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

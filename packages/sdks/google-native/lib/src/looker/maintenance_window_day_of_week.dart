@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Day of the week for this MaintenanceWindow (in UTC).
-enum MaintenanceWindowDayOfWeek implements pulumi.PulumiEnum<String> {
+enum MaintenanceWindowDayOfWeek(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -11,16 +12,17 @@ enum MaintenanceWindowDayOfWeek implements pulumi.PulumiEnum<String> {
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const MaintenanceWindowDayOfWeek(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MaintenanceWindowDayOfWeek fromValue(String value) {
-    for (final item in MaintenanceWindowDayOfWeek.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MaintenanceWindowDayOfWeek value: $value');
-  }
+  static MaintenanceWindowDayOfWeek fromValue(String value) => switch (value) {
+    "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+    "MONDAY" => .monday,
+    "TUESDAY" => .tuesday,
+    "WEDNESDAY" => .wednesday,
+    "THURSDAY" => .thursday,
+    "FRIDAY" => .friday,
+    "SATURDAY" => .saturday,
+    "SUNDAY" => .sunday,
+    _ => throw ArgumentError(
+      'Unknown MaintenanceWindowDayOfWeek value: $value',
+    ),
+  };
 }

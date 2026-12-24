@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'serverless_cluster_client_authentication.dart';
 import 'serverless_cluster_vpc_config.dart';
 
@@ -8,49 +9,68 @@ import 'serverless_cluster_vpc_config.dart';
 /// The set of arguments for ServerlessCluster.
 /// {@endtemplate}
 /// {@macro pulumi_msk_serverless_cluster_serverless_cluster_args_doc}
-class ServerlessClusterArgs {
+class const ServerlessClusterArgs({
   /// Client authentication information for the serverless cluster. See `clientAuthentication` Block below.
-  final pulumi.Input<ServerlessClusterClientAuthentication> clientAuthentication;
+  required final pulumi.Input<ServerlessClusterClientAuthentication>
+  clientAuthentication,
+
   /// Name of the serverless cluster.
-  final pulumi.Input<String?>? clusterName;
+  final pulumi.Input<String?>? clusterName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// VPC configuration information. See `vpcConfig` Block below.
-  final pulumi.Input<List<ServerlessClusterVpcConfig>> vpcConfigs;
-
-  /// Creates a new [ServerlessClusterArgs].
-  /// [clientAuthentication] Client authentication information for the serverless cluster. See `clientAuthentication` Block below.
-  /// [clusterName] Name of the serverless cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [vpcConfigs] VPC configuration information. See `vpcConfig` Block below.
-  const ServerlessClusterArgs({
-    required this.clientAuthentication,
-    this.clusterName,
-    this.region,
-    this.tags,
-    required this.vpcConfigs,
-  });
-
+  required final pulumi.Input<List<ServerlessClusterVpcConfig>> vpcConfigs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'clientAuthentication': pulumi.Input.mapInputValue<ServerlessClusterClientAuthentication, Map<String, dynamic>>(clientAuthentication, (value) => value.toMap()),
+      'clientAuthentication':
+          pulumi.Input.mapInputValue<
+            ServerlessClusterClientAuthentication,
+            Map<String, dynamic>
+          >(clientAuthentication, (value) => value.toMap()),
       'clusterName': ?clusterName,
       'region': ?region,
       'tags': ?tags,
-      'vpcConfigs': pulumi.Input.mapInputValue<List<ServerlessClusterVpcConfig>, List<Map<String, dynamic>>>(vpcConfigs, (value) => pulumi.Input.encodeList<ServerlessClusterVpcConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'vpcConfigs':
+          pulumi.Input.mapInputValue<
+            List<ServerlessClusterVpcConfig>,
+            List<Map<String, dynamic>>
+          >(
+            vpcConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ServerlessClusterVpcConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ServerlessClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ServerlessClusterArgs(
-      clientAuthentication: pulumi.Input.fromValue(ServerlessClusterClientAuthentication.fromMap((map['clientAuthentication']! as Map).cast<String, dynamic>())),
-      clusterName: (() { final guardedValue = map['clusterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcConfigs: pulumi.Input.fromValue(pulumi.Input.decodeList<ServerlessClusterVpcConfig>(map['vpcConfigs']!, (value) => ServerlessClusterVpcConfig.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientAuthentication: pulumi.decodeObjectInput(
+        map['clientAuthentication'],
+        ServerlessClusterClientAuthentication.fromMap,
+      ),
+      clusterName: pulumi.decodeOptionalInput(
+        map['clusterName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcConfigs: pulumi.decodeInput(
+        map['vpcConfigs'],
+        (value) =>
+            pulumi.decodeObjectList(value, ServerlessClusterVpcConfig.fromMap),
+      ),
     );
   }
 }

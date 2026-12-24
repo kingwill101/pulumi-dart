@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiSearchInstancePublicEndpointParamsSearchEndpoint {
+class const AiSearchInstancePublicEndpointParamsSearchEndpoint({
   /// Disable search endpoint for this public endpoint.
-  final pulumi.Input<bool?>? disabled;
-
-  /// Creates a new [AiSearchInstancePublicEndpointParamsSearchEndpoint].
-  /// [disabled] Disable search endpoint for this public endpoint.
-  const AiSearchInstancePublicEndpointParamsSearchEndpoint({
-    this.disabled,
-  });
-
+  final pulumi.Input<bool?>? disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': ?disabled,
-    };
+    return <String, dynamic>{'disabled': ?disabled};
   }
 
-  factory AiSearchInstancePublicEndpointParamsSearchEndpoint.fromMap(Map<String, dynamic> map) {
-    return AiSearchInstancePublicEndpointParamsSearchEndpoint(
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

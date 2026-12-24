@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource for a regional service location.
-class GraphAPIComputeRegionalServiceResourceResponse {
+class const GraphAPIComputeRegionalServiceResourceResponse({
   /// The regional endpoint for GraphAPICompute.
-  final pulumi.Input<String> graphApiComputeEndpoint;
+  required final pulumi.Input<String> graphApiComputeEndpoint,
+
   /// The location name.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The regional service name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Describes the status of a service.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GraphAPIComputeRegionalServiceResourceResponse].
-  /// [graphApiComputeEndpoint] The regional endpoint for GraphAPICompute.
-  /// [location] The location name.
-  /// [name] The regional service name.
-  /// [status] Describes the status of a service.
-  const GraphAPIComputeRegionalServiceResourceResponse({
-    required this.graphApiComputeEndpoint,
-    required this.location,
-    required this.name,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'graphApiComputeEndpoint': graphApiComputeEndpoint,
@@ -34,12 +25,15 @@ class GraphAPIComputeRegionalServiceResourceResponse {
     };
   }
 
-  factory GraphAPIComputeRegionalServiceResourceResponse.fromMap(Map<String, dynamic> map) {
-    return GraphAPIComputeRegionalServiceResourceResponse(
-      graphApiComputeEndpoint: pulumi.Input.fromValue(map['graphApiComputeEndpoint'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      graphApiComputeEndpoint: pulumi.decodeInput(
+        map['graphApiComputeEndpoint'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

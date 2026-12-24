@@ -1,70 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_monitor_app_monitor_configuration.dart';
 import 'app_monitor_custom_events.dart';
 
 /// Input properties used for looking up and filtering AppMonitor resources.
-class AppMonitorState {
+class const AppMonitorState({
   /// configuration data for the app monitor. See appMonitorConfiguration below.
-  final pulumi.Input<AppMonitorAppMonitorConfiguration?>? appMonitorConfiguration;
+  final pulumi.Input<AppMonitorAppMonitorConfiguration?>?
+  appMonitorConfiguration,
+
   /// The unique ID of the app monitor. Useful for JS templates.
-  final pulumi.Input<String?>? appMonitorId;
+  final pulumi.Input<String?>? appMonitorId,
+
   /// ARN specifying the app monitor.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Specifies whether this app monitor allows the web client to define and send custom events. If you omit this parameter, custom events are `DISABLED`. See customEvents below.
-  final pulumi.Input<AppMonitorCustomEvents?>? customEvents;
+  final pulumi.Input<AppMonitorCustomEvents?>? customEvents,
+
   /// Data collected by RUM is kept by RUM for 30 days and then deleted. This parameter specifies whether RUM sends a copy of this telemetry data to Amazon CloudWatch Logs in your account. This enables you to keep the telemetry data for more than 30 days, but it does incur Amazon CloudWatch Logs charges. Default value is `false`.
-  final pulumi.Input<bool?>? cwLogEnabled;
+  final pulumi.Input<bool?>? cwLogEnabled,
+
   /// The name of the log group where the copies are stored.
-  final pulumi.Input<String?>? cwLogGroup;
+  final pulumi.Input<String?>? cwLogGroup,
+
   /// The top-level internet domain name for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// A list of internet domain names for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
-  final pulumi.Input<List<String>?>? domainLists;
+  final pulumi.Input<List<String>?>? domainLists,
+
   /// The name of the log stream.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [AppMonitorState].
-  /// [appMonitorConfiguration] configuration data for the app monitor. See appMonitorConfiguration below.
-  /// [appMonitorId] The unique ID of the app monitor. Useful for JS templates.
-  /// [arn] ARN specifying the app monitor.
-  /// [customEvents] Specifies whether this app monitor allows the web client to define and send custom events. If you omit this parameter, custom events are `DISABLED`. See customEvents below.
-  /// [cwLogEnabled] Data collected by RUM is kept by RUM for 30 days and then deleted. This parameter specifies whether RUM sends a copy of this telemetry data to Amazon CloudWatch Logs in your account. This enables you to keep the telemetry data for more than 30 days, but it does incur Amazon CloudWatch Logs charges. Default value is `false`.
-  /// [cwLogGroup] The name of the log group where the copies are stored.
-  /// [domain] The top-level internet domain name for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
-  /// [domainLists] A list of internet domain names for which your application has administrative authority. Exactly one of `domain` or `domainList` must be specified.
-  /// [name] The name of the log stream.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const AppMonitorState({
-    this.appMonitorConfiguration,
-    this.appMonitorId,
-    this.arn,
-    this.customEvents,
-    this.cwLogEnabled,
-    this.cwLogGroup,
-    this.domain,
-    this.domainLists,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'appMonitorConfiguration': ?pulumi.Input.mapOptionalInputValue<AppMonitorAppMonitorConfiguration, Map<String, dynamic>>(appMonitorConfiguration, (value) => value.toMap()),
+      'appMonitorConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            AppMonitorAppMonitorConfiguration,
+            Map<String, dynamic>
+          >(appMonitorConfiguration, (value) => value.toMap()),
       'appMonitorId': ?appMonitorId,
       'arn': ?arn,
-      'customEvents': ?pulumi.Input.mapOptionalInputValue<AppMonitorCustomEvents, Map<String, dynamic>>(customEvents, (value) => value.toMap()),
+      'customEvents':
+          ?pulumi.Input.mapOptionalInputValue<
+            AppMonitorCustomEvents,
+            Map<String, dynamic>
+          >(customEvents, (value) => value.toMap()),
       'cwLogEnabled': ?cwLogEnabled,
       'cwLogGroup': ?cwLogGroup,
       'domain': ?domain,
@@ -76,20 +69,44 @@ class AppMonitorState {
     };
   }
 
-  factory AppMonitorState.fromMap(Map<String, dynamic> map) {
-    return AppMonitorState(
-      appMonitorConfiguration: (() { final guardedValue = map['appMonitorConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AppMonitorAppMonitorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      appMonitorId: (() { final guardedValue = map['appMonitorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customEvents: (() { final guardedValue = map['customEvents']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AppMonitorCustomEvents.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      cwLogEnabled: (() { final guardedValue = map['cwLogEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      cwLogGroup: (() { final guardedValue = map['cwLogGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainLists: (() { final guardedValue = map['domainLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appMonitorConfiguration: pulumi.decodeOptionalObjectInput(
+        map['appMonitorConfiguration'],
+        AppMonitorAppMonitorConfiguration.fromMap,
+      ),
+      appMonitorId: pulumi.decodeOptionalInput(
+        map['appMonitorId'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      customEvents: pulumi.decodeOptionalObjectInput(
+        map['customEvents'],
+        AppMonitorCustomEvents.fromMap,
+      ),
+      cwLogEnabled: pulumi.decodeOptionalInput(
+        map['cwLogEnabled'],
+        pulumi.decodeBool,
+      ),
+      cwLogGroup: pulumi.decodeOptionalInput(
+        map['cwLogGroup'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      domainLists: pulumi.decodeOptionalInput(
+        map['domainLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

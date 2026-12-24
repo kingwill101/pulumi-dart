@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether the test case passed in the agent environment.
-enum GoogleCloudDialogflowCxV3TestCaseResultTestResult implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDialogflowCxV3TestCaseResultTestResult(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   testResultUnspecified("TEST_RESULT_UNSPECIFIED"),
   passed("PASSED"),
   failed("FAILED");
 
-  const GoogleCloudDialogflowCxV3TestCaseResultTestResult(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDialogflowCxV3TestCaseResultTestResult fromValue(String value) {
-    for (final item in GoogleCloudDialogflowCxV3TestCaseResultTestResult.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDialogflowCxV3TestCaseResultTestResult value: $value');
-  }
+  static GoogleCloudDialogflowCxV3TestCaseResultTestResult fromValue(
+    String value,
+  ) => switch (value) {
+    "TEST_RESULT_UNSPECIFIED" => .testResultUnspecified,
+    "PASSED" => .passed,
+    "FAILED" => .failed,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDialogflowCxV3TestCaseResultTestResult value: $value',
+    ),
+  };
 }

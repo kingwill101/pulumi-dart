@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'availability_set_args.dart';
 import 'instance_view_status_response.dart';
 import 'scheduled_events_policy_response.dart';
@@ -321,30 +322,45 @@ import 'virtual_machine_scale_set_migration_info_response.dart';
 class AvailabilitySet extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Fault Domain count.
   late final pulumi.Output<int?> platformFaultDomainCount;
+
   /// Update Domain count.
   late final pulumi.Output<int?> platformUpdateDomainCount;
+
   /// Specifies information about the proximity placement group that the availability set should be assigned to. Minimum api-version: 2018-04-01.
   late final pulumi.Output<SubResourceResponse?> proximityPlacementGroup;
+
   /// Specifies Redeploy, Reboot and ScheduledEventsAdditionalPublishingTargets Scheduled Event related configurations for the availability set.
-  late final pulumi.Output<ScheduledEventsPolicyResponse?> scheduledEventsPolicy;
+  late final pulumi.Output<ScheduledEventsPolicyResponse?>
+  scheduledEventsPolicy;
+
   /// Sku of the availability set, only name is required to be set. See AvailabilitySetSkuTypes for possible set of values. Use 'Aligned' for virtual machines with managed disks and 'Classic' for virtual machines with unmanaged disks. Default value is 'Classic'.
   late final pulumi.Output<SkuResponse?> sku;
+
   /// The resource status information.
   late final pulumi.Output<List<InstanceViewStatusResponse>> statuses;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Describes the migration properties on the Availability Set.
-  late final pulumi.Output<VirtualMachineScaleSetMigrationInfoResponse> virtualMachineScaleSetMigrationInfo;
+  late final pulumi.Output<VirtualMachineScaleSetMigrationInfoResponse>
+  virtualMachineScaleSetMigrationInfo;
+
   /// A list of references to all virtual machines in the availability set.
   late final pulumi.Output<List<SubResourceResponse>?> virtualMachines;
 
@@ -357,25 +373,70 @@ class AvailabilitySet extends pulumi.CustomResource {
     AvailabilitySetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:compute:AvailabilitySet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:compute:AvailabilitySet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     platformFaultDomainCount = registerOutput<int?>('platformFaultDomainCount');
-    platformUpdateDomainCount = registerOutput<int?>('platformUpdateDomainCount');
-    proximityPlacementGroup = registerOutput<SubResourceResponse?>('proximityPlacementGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduledEventsPolicy = registerOutput<ScheduledEventsPolicyResponse?>('scheduledEventsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledEventsPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<InstanceViewStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceViewStatusResponse>(guardedValue, (value) => InstanceViewStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    platformUpdateDomainCount = registerOutput<int?>(
+      'platformUpdateDomainCount',
+    );
+    proximityPlacementGroup = registerOutput<SubResourceResponse?>(
+      'proximityPlacementGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    scheduledEventsPolicy = registerOutput<ScheduledEventsPolicyResponse?>(
+      'scheduledEventsPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledEventsPolicyResponse.fromMap,
+      ),
+    );
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    statuses = registerOutput<List<InstanceViewStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceViewStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualMachineScaleSetMigrationInfo = registerOutput<VirtualMachineScaleSetMigrationInfoResponse>('virtualMachineScaleSetMigrationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineScaleSetMigrationInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachines = registerOutput<List<SubResourceResponse>?>('virtualMachines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualMachineScaleSetMigrationInfo =
+        registerOutput<VirtualMachineScaleSetMigrationInfoResponse>(
+          'virtualMachineScaleSetMigrationInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineScaleSetMigrationInfoResponse.fromMap,
+          ),
+        );
+    virtualMachines = registerOutput<List<SubResourceResponse>?>(
+      'virtualMachines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AvailabilitySet] resource.
@@ -389,17 +450,62 @@ class AvailabilitySet extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     platformFaultDomainCount = registerOutput<int?>('platformFaultDomainCount');
-    platformUpdateDomainCount = registerOutput<int?>('platformUpdateDomainCount');
-    proximityPlacementGroup = registerOutput<SubResourceResponse?>('proximityPlacementGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduledEventsPolicy = registerOutput<ScheduledEventsPolicyResponse?>('scheduledEventsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledEventsPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<InstanceViewStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceViewStatusResponse>(guardedValue, (value) => InstanceViewStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    platformUpdateDomainCount = registerOutput<int?>(
+      'platformUpdateDomainCount',
+    );
+    proximityPlacementGroup = registerOutput<SubResourceResponse?>(
+      'proximityPlacementGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    scheduledEventsPolicy = registerOutput<ScheduledEventsPolicyResponse?>(
+      'scheduledEventsPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledEventsPolicyResponse.fromMap,
+      ),
+    );
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    statuses = registerOutput<List<InstanceViewStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceViewStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualMachineScaleSetMigrationInfo = registerOutput<VirtualMachineScaleSetMigrationInfoResponse>('virtualMachineScaleSetMigrationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineScaleSetMigrationInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachines = registerOutput<List<SubResourceResponse>?>('virtualMachines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualMachineScaleSetMigrationInfo =
+        registerOutput<VirtualMachineScaleSetMigrationInfoResponse>(
+          'virtualMachineScaleSetMigrationInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineScaleSetMigrationInfoResponse.fromMap,
+          ),
+        );
+    virtualMachines = registerOutput<List<SubResourceResponse>?>(
+      'virtualMachines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
   }
 }

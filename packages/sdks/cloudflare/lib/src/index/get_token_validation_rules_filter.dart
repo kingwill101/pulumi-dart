@@ -2,37 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTokenValidationRulesFilter {
+class const GetTokenValidationRulesFilter({
   /// Action to take on requests that match operations included in `selector` and fail `expression`.
   /// Available values: "log", "block".
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// Toggle rule on or off.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Select rules with this host in `include`.
-  final pulumi.Input<String?>? host;
+  final pulumi.Input<String?>? host,
+
   /// Select rules with this host in `include`.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// Select rules with these IDs.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Select rules using any of these token configurations.
-  final pulumi.Input<List<String>?>? tokenConfigurations;
-
-  /// Creates a new [GetTokenValidationRulesFilter].
-  /// [action] Action to take on requests that match operations included in `selector` and fail `expression`.
-  /// [enabled] Toggle rule on or off.
-  /// [host] Select rules with this host in `include`.
-  /// [hostname] Select rules with this host in `include`.
-  /// [id] Select rules with these IDs.
-  /// [tokenConfigurations] Select rules using any of these token configurations.
-  const GetTokenValidationRulesFilter({
-    this.action,
-    this.enabled,
-    this.host,
-    this.hostname,
-    this.id,
-    this.tokenConfigurations,
-  });
-
+  final pulumi.Input<List<String>?>? tokenConfigurations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -44,14 +33,20 @@ class GetTokenValidationRulesFilter {
     };
   }
 
-  factory GetTokenValidationRulesFilter.fromMap(Map<String, dynamic> map) {
-    return GetTokenValidationRulesFilter(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenConfigurations: (() { final guardedValue = map['tokenConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      tokenConfigurations: pulumi.decodeOptionalInput(
+        map['tokenConfigurations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

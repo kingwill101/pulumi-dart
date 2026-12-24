@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_topic_args.dart';
 import 'system_topic_identity.dart';
 import 'system_topic_state.dart';
@@ -278,20 +279,27 @@ import 'system_topic_state.dart';
 class SystemTopic extends pulumi.CustomResource {
   /// An `identity` block as defined below.
   late final pulumi.Output<SystemTopicIdentity?> identity;
+
   /// The Azure Region where the Event Grid System Topic should exist. Changing this forces a new Event Grid System Topic to be created.
   late final pulumi.Output<String> location;
   late final pulumi.Output<String> metricArmResourceId;
+
   /// The Metric Resource ID of the Event Grid System Topic.
   late final pulumi.Output<String> metricResourceId;
+
   /// The name which should be used for this Event Grid System Topic. Changing this forces a new Event Grid System Topic to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Event Grid System Topic should exist. Changing this forces a new Event Grid System Topic to be created.
   late final pulumi.Output<String> resourceGroupName;
   late final pulumi.Output<String> sourceArmResourceId;
+
   /// The ID of the Event Grid System Topic ARM Source. Changing this forces a new Event Grid System Topic to be created.
   late final pulumi.Output<String> sourceResourceId;
+
   /// A mapping of tags which should be assigned to the Event Grid System Topic.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The Topic Type of the Event Grid System Topic. The topic type is validated by Azure and there may be additional topic types beyond the following: `Microsoft.AppConfiguration.ConfigurationStores`, `Microsoft.Communication.CommunicationServices`, `Microsoft.ContainerRegistry.Registries`, `Microsoft.Devices.IoTHubs`, `Microsoft.EventGrid.Domains`, `Microsoft.EventGrid.Topics`, `Microsoft.Eventhub.Namespaces`, `Microsoft.KeyVault.vaults`, `Microsoft.MachineLearningServices.Workspaces`, `Microsoft.Maps.Accounts`, `Microsoft.Media.MediaServices`, `Microsoft.Resources.ResourceGroups`, `Microsoft.Resources.Subscriptions`, `Microsoft.ServiceBus.Namespaces`, `Microsoft.SignalRService.SignalR`, `Microsoft.Storage.StorageAccounts`, `Microsoft.Web.ServerFarms` and `Microsoft.Web.Sites`. Changing this forces a new Event Grid System Topic to be created.
   ///
   /// &gt; **Note:** Some `topicType`s (e.g. **Microsoft.Resources.Subscriptions**) requires location to be set to `Global` instead of a real location like `West US`.
@@ -308,12 +316,16 @@ class SystemTopic extends pulumi.CustomResource {
     SystemTopicArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/systemTopic:SystemTopic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    identity = registerOutput<SystemTopicIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:eventgrid/systemTopic:SystemTopic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    identity = registerOutput<SystemTopicIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemTopicIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     metricArmResourceId = registerOutput<String>('metricArmResourceId');
     metricResourceId = registerOutput<String>('metricResourceId');
@@ -321,7 +333,13 @@ class SystemTopic extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceArmResourceId = registerOutput<String>('sourceArmResourceId');
     sourceResourceId = registerOutput<String>('sourceResourceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topicType = registerOutput<String>('topicType');
   }
 
@@ -344,12 +362,16 @@ class SystemTopic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/systemTopic:SystemTopic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    identity = registerOutput<SystemTopicIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:eventgrid/systemTopic:SystemTopic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    identity = registerOutput<SystemTopicIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemTopicIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     metricArmResourceId = registerOutput<String>('metricArmResourceId');
     metricResourceId = registerOutput<String>('metricResourceId');
@@ -357,7 +379,13 @@ class SystemTopic extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceArmResourceId = registerOutput<String>('sourceArmResourceId');
     sourceResourceId = registerOutput<String>('sourceResourceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topicType = registerOutput<String>('topicType');
   }
 
@@ -370,15 +398,25 @@ class SystemTopic extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    identity = registerOutput<SystemTopicIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SystemTopicIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemTopicIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     metricArmResourceId = registerOutput<String>('metricArmResourceId');
     metricResourceId = registerOutput<String>('metricResourceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceArmResourceId = registerOutput<String>('sourceArmResourceId');
     sourceResourceId = registerOutput<String>('sourceResourceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topicType = registerOutput<String>('topicType');
   }
 }

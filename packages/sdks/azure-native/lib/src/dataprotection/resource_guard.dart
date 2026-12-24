@@ -2,25 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceGuard {
+class const ResourceGuard({
   /// List of critical operations which are not protected by this resourceGuard
-  final pulumi.Input<List<String>?>? vaultCriticalOperationExclusionList;
-
-  /// Creates a new [ResourceGuard].
-  /// [vaultCriticalOperationExclusionList] List of critical operations which are not protected by this resourceGuard
-  const ResourceGuard({
-    this.vaultCriticalOperationExclusionList,
-  });
-
+  final pulumi.Input<List<String>?>? vaultCriticalOperationExclusionList,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'vaultCriticalOperationExclusionList': ?vaultCriticalOperationExclusionList,
+      'vaultCriticalOperationExclusionList':
+          ?vaultCriticalOperationExclusionList,
     };
   }
 
-  factory ResourceGuard.fromMap(Map<String, dynamic> map) {
-    return ResourceGuard(
-      vaultCriticalOperationExclusionList: (() { final guardedValue = map['vaultCriticalOperationExclusionList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vaultCriticalOperationExclusionList: pulumi.decodeOptionalInput(
+        map['vaultCriticalOperationExclusionList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

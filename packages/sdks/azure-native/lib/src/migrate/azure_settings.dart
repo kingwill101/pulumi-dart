@@ -6,36 +6,53 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AzureSettings {
   /// Gets Avs labour cost percentage.
   final pulumi.Input<double?>? avsLaborCostPercentage;
+
   /// Migration Strategy.
   final pulumi.Input<dynamic>? businessCaseType;
+
   /// Gets comfort factor.
   final pulumi.Input<double?>? comfortFactor;
+
   /// Business case Currency.
   final pulumi.Input<dynamic> currency;
+
   /// Gets azure Discount percentage.
   final pulumi.Input<double?>? discountPercentage;
+
   /// Gets IaaS labour cost percentage.
   final pulumi.Input<double?>? iaasLaborCostPercentage;
+
   /// Gets infrastructure growth rate.
   final pulumi.Input<double?>? infrastructureGrowthRate;
+
   /// Gets network cost percentage.
   final pulumi.Input<double?>? networkCostPercentage;
+
   /// Gets PaaS labour cost percentage.
   final pulumi.Input<double?>? paasLaborCostPercentage;
+
   /// Gets migration completion percentage per year.
-  final pulumi.Input<Map<String, double>?>? perYearMigrationCompletionPercentage;
+  final pulumi.Input<Map<String, double>?>?
+  perYearMigrationCompletionPercentage;
+
   /// Gets end time to use for performance.
   final pulumi.Input<String?>? performanceDataEndTime;
+
   /// Gets start time to use for performance.
   final pulumi.Input<String?>? performanceDataStartTime;
+
   /// Gets utilization percentile for performance.
   final pulumi.Input<double?>? performanceUtilizationPercentile;
+
   /// Gets the business case savings option type.
   final pulumi.Input<dynamic>? savingsOption;
+
   /// Gets or sets azure location.
   final pulumi.Input<String> targetLocation;
+
   /// Gets wACC percentage.
   final pulumi.Input<double?>? wacc;
+
   /// Workload discovery source.
   final pulumi.Input<dynamic>? workloadDiscoverySource;
 
@@ -57,7 +74,7 @@ class AzureSettings {
   /// [targetLocation] Gets or sets azure location.
   /// [wacc] Gets wACC percentage.
   /// [workloadDiscoverySource] Workload discovery source.
-  AzureSettings({
+  new({
     pulumi.Input<double?>? avsLaborCostPercentage,
     pulumi.Input<dynamic>? businessCaseType,
     pulumi.Input<double?>? comfortFactor,
@@ -75,7 +92,25 @@ class AzureSettings {
     required this.targetLocation,
     this.wacc,
     pulumi.Input<dynamic>? workloadDiscoverySource,
-  }) : avsLaborCostPercentage = avsLaborCostPercentage ?? pulumi.Input.fromValue(75), businessCaseType = businessCaseType ?? pulumi.Input.fromValue('OptimizeForCost'), comfortFactor = comfortFactor ?? pulumi.Input.fromValue(1), currency = currency ?? pulumi.Input.fromValue('USD'), iaasLaborCostPercentage = iaasLaborCostPercentage ?? pulumi.Input.fromValue(75), infrastructureGrowthRate = infrastructureGrowthRate ?? pulumi.Input.fromValue(5), networkCostPercentage = networkCostPercentage ?? pulumi.Input.fromValue(5), paasLaborCostPercentage = paasLaborCostPercentage ?? pulumi.Input.fromValue(60), performanceUtilizationPercentile = performanceUtilizationPercentile ?? pulumi.Input.fromValue(95), savingsOption = savingsOption ?? pulumi.Input.fromValue('RI3Year'), workloadDiscoverySource = workloadDiscoverySource ?? pulumi.Input.fromValue('Appliance');
+  }) : avsLaborCostPercentage =
+           avsLaborCostPercentage ?? pulumi.Input.fromValue(75),
+       businessCaseType =
+           businessCaseType ?? pulumi.Input.fromValue('OptimizeForCost'),
+       comfortFactor = comfortFactor ?? pulumi.Input.fromValue(1),
+       currency = currency ?? pulumi.Input.fromValue('USD'),
+       iaasLaborCostPercentage =
+           iaasLaborCostPercentage ?? pulumi.Input.fromValue(75),
+       infrastructureGrowthRate =
+           infrastructureGrowthRate ?? pulumi.Input.fromValue(5),
+       networkCostPercentage =
+           networkCostPercentage ?? pulumi.Input.fromValue(5),
+       paasLaborCostPercentage =
+           paasLaborCostPercentage ?? pulumi.Input.fromValue(60),
+       performanceUtilizationPercentile =
+           performanceUtilizationPercentile ?? pulumi.Input.fromValue(95),
+       savingsOption = savingsOption ?? pulumi.Input.fromValue('RI3Year'),
+       workloadDiscoverySource =
+           workloadDiscoverySource ?? pulumi.Input.fromValue('Appliance');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -88,7 +123,8 @@ class AzureSettings {
       'infrastructureGrowthRate': ?infrastructureGrowthRate,
       'networkCostPercentage': ?networkCostPercentage,
       'paasLaborCostPercentage': ?paasLaborCostPercentage,
-      'perYearMigrationCompletionPercentage': ?perYearMigrationCompletionPercentage,
+      'perYearMigrationCompletionPercentage':
+          ?perYearMigrationCompletionPercentage,
       'performanceDataEndTime': ?performanceDataEndTime,
       'performanceDataStartTime': ?performanceDataStartTime,
       'performanceUtilizationPercentile': ?performanceUtilizationPercentile,
@@ -99,25 +135,70 @@ class AzureSettings {
     };
   }
 
-  factory AzureSettings.fromMap(Map<String, dynamic> map) {
-    return AzureSettings(
-      avsLaborCostPercentage: (() { final guardedValue = map['avsLaborCostPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      businessCaseType: (() { final guardedValue = map['businessCaseType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      comfortFactor: (() { final guardedValue = map['comfortFactor']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      currency: pulumi.Input.fromValue(map['currency']),
-      discountPercentage: (() { final guardedValue = map['discountPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      iaasLaborCostPercentage: (() { final guardedValue = map['iaasLaborCostPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      infrastructureGrowthRate: (() { final guardedValue = map['infrastructureGrowthRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      networkCostPercentage: (() { final guardedValue = map['networkCostPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      paasLaborCostPercentage: (() { final guardedValue = map['paasLaborCostPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      perYearMigrationCompletionPercentage: (() { final guardedValue = map['perYearMigrationCompletionPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      performanceDataEndTime: (() { final guardedValue = map['performanceDataEndTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      performanceDataStartTime: (() { final guardedValue = map['performanceDataStartTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      performanceUtilizationPercentile: (() { final guardedValue = map['performanceUtilizationPercentile']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      savingsOption: (() { final guardedValue = map['savingsOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetLocation: pulumi.Input.fromValue(map['targetLocation'] as String),
-      wacc: (() { final guardedValue = map['wacc']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      workloadDiscoverySource: (() { final guardedValue = map['workloadDiscoverySource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      avsLaborCostPercentage: pulumi.decodeOptionalInput(
+        map['avsLaborCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      businessCaseType: pulumi.decodeOptionalInput(
+        map['businessCaseType'],
+        (value) => value,
+      ),
+      comfortFactor: pulumi.decodeOptionalInput(
+        map['comfortFactor'],
+        pulumi.decodeNumber,
+      ),
+      currency: pulumi.decodeInput(map['currency'], (value) => value),
+      discountPercentage: pulumi.decodeOptionalInput(
+        map['discountPercentage'],
+        pulumi.decodeNumber,
+      ),
+      iaasLaborCostPercentage: pulumi.decodeOptionalInput(
+        map['iaasLaborCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      infrastructureGrowthRate: pulumi.decodeOptionalInput(
+        map['infrastructureGrowthRate'],
+        pulumi.decodeNumber,
+      ),
+      networkCostPercentage: pulumi.decodeOptionalInput(
+        map['networkCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      paasLaborCostPercentage: pulumi.decodeOptionalInput(
+        map['paasLaborCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      perYearMigrationCompletionPercentage: pulumi.decodeOptionalInput(
+        map['perYearMigrationCompletionPercentage'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      performanceDataEndTime: pulumi.decodeOptionalInput(
+        map['performanceDataEndTime'],
+        pulumi.decodeString,
+      ),
+      performanceDataStartTime: pulumi.decodeOptionalInput(
+        map['performanceDataStartTime'],
+        pulumi.decodeString,
+      ),
+      performanceUtilizationPercentile: pulumi.decodeOptionalInput(
+        map['performanceUtilizationPercentile'],
+        pulumi.decodeNumber,
+      ),
+      savingsOption: pulumi.decodeOptionalInput(
+        map['savingsOption'],
+        (value) => value,
+      ),
+      targetLocation: pulumi.decodeInput(
+        map['targetLocation'],
+        pulumi.decodeString,
+      ),
+      wacc: pulumi.decodeOptionalInput(map['wacc'], pulumi.decodeNumber),
+      workloadDiscoverySource: pulumi.decodeOptionalInput(
+        map['workloadDiscoverySource'],
+        (value) => value,
+      ),
     );
   }
 }

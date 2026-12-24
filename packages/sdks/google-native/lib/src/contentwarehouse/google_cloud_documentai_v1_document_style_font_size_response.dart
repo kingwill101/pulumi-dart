@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Font size with unit.
-class GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse {
+class const GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse({
   /// Font size for the text.
-  final pulumi.Input<double> size;
+  required final pulumi.Input<double> size,
+
   /// Unit for the font size. Follows CSS naming (such as `in`, `px`, and `pt`).
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse].
-  /// [size] Font size for the text.
-  /// [unit] Unit for the font size. Follows CSS naming (such as `in`, `px`, and `pt`).
-  const GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse({
-    required this.size,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'size': size,
-      'unit': unit,
-    };
+    return <String, dynamic>{'size': size, 'unit': unit};
   }
 
-  factory GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDocumentaiV1DocumentStyleFontSizeResponse(
-      size: pulumi.Input.fromValue((map['size'] as num).toDouble()),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      size: pulumi.decodeInput(map['size'], pulumi.decodeNumber),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

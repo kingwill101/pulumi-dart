@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreHarnessSkillAwsSkills {
+class const AgentcoreHarnessSkillAwsSkills({
   /// List of glob patterns to filter allowed skills (e.g., `["core-skills/*"]`).
-  final pulumi.Input<List<String>?>? paths;
-
-  /// Creates a new [AgentcoreHarnessSkillAwsSkills].
-  /// [paths] List of glob patterns to filter allowed skills (e.g., `["core-skills/*"]`).
-  const AgentcoreHarnessSkillAwsSkills({
-    this.paths,
-  });
-
+  final pulumi.Input<List<String>?>? paths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'paths': ?paths,
-    };
+    return <String, dynamic>{'paths': ?paths};
   }
 
-  factory AgentcoreHarnessSkillAwsSkills.fromMap(Map<String, dynamic> map) {
-    return AgentcoreHarnessSkillAwsSkills(
-      paths: (() { final guardedValue = map['paths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      paths: pulumi.decodeOptionalInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

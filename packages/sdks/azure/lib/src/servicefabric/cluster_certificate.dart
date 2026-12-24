@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterCertificate {
+class const ClusterCertificate({
   /// The Thumbprint of the Certificate.
-  final pulumi.Input<String> thumbprint;
+  required final pulumi.Input<String> thumbprint,
+
   /// The Secondary Thumbprint of the Certificate.
-  final pulumi.Input<String?>? thumbprintSecondary;
+  final pulumi.Input<String?>? thumbprintSecondary,
+
   /// The X509 Store where the Certificate Exists, such as `My`.
-  final pulumi.Input<String> x509StoreName;
-
-  /// Creates a new [ClusterCertificate].
-  /// [thumbprint] The Thumbprint of the Certificate.
-  /// [thumbprintSecondary] The Secondary Thumbprint of the Certificate.
-  /// [x509StoreName] The X509 Store where the Certificate Exists, such as `My`.
-  const ClusterCertificate({
-    required this.thumbprint,
-    this.thumbprintSecondary,
-    required this.x509StoreName,
-  });
-
+  required final pulumi.Input<String> x509StoreName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'thumbprint': thumbprint,
@@ -28,11 +20,17 @@ class ClusterCertificate {
     };
   }
 
-  factory ClusterCertificate.fromMap(Map<String, dynamic> map) {
-    return ClusterCertificate(
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      thumbprintSecondary: (() { final guardedValue = map['thumbprintSecondary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      x509StoreName: pulumi.Input.fromValue(map['x509StoreName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      thumbprintSecondary: pulumi.decodeOptionalInput(
+        map['thumbprintSecondary'],
+        pulumi.decodeString,
+      ),
+      x509StoreName: pulumi.decodeInput(
+        map['x509StoreName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

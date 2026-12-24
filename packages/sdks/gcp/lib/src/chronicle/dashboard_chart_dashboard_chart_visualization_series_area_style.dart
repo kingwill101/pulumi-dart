@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesAreaStyle {
+class const DashboardChartDashboardChartVisualizationSeriesAreaStyle({
   /// (Optional)
-  final pulumi.Input<String?>? color;
-  /// (Optional)
-  final pulumi.Input<int?>? opacity;
-  /// (Optional)
-  final pulumi.Input<String?>? origin;
-  /// (Optional)
-  final pulumi.Input<int?>? shadowBlur;
-  /// (Optional)
-  final pulumi.Input<String?>? shadowColor;
-  /// (Optional)
-  final pulumi.Input<int?>? shadowOffsetX;
-  /// (Optional)
-  final pulumi.Input<int?>? shadowOffsetY;
+  final pulumi.Input<String?>? color,
 
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesAreaStyle].
-  /// [color] (Optional)
-  /// [opacity] (Optional)
-  /// [origin] (Optional)
-  /// [shadowBlur] (Optional)
-  /// [shadowColor] (Optional)
-  /// [shadowOffsetX] (Optional)
-  /// [shadowOffsetY] (Optional)
-  const DashboardChartDashboardChartVisualizationSeriesAreaStyle({
-    this.color,
-    this.opacity,
-    this.origin,
-    this.shadowBlur,
-    this.shadowColor,
-    this.shadowOffsetX,
-    this.shadowOffsetY,
-  });
+  /// (Optional)
+  final pulumi.Input<int?>? opacity,
 
+  /// (Optional)
+  final pulumi.Input<String?>? origin,
+
+  /// (Optional)
+  final pulumi.Input<int?>? shadowBlur,
+
+  /// (Optional)
+  final pulumi.Input<String?>? shadowColor,
+
+  /// (Optional)
+  final pulumi.Input<int?>? shadowOffsetX,
+
+  /// (Optional)
+  final pulumi.Input<int?>? shadowOffsetY,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'color': ?color,
@@ -48,15 +36,27 @@ class DashboardChartDashboardChartVisualizationSeriesAreaStyle {
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesAreaStyle.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesAreaStyle(
-      color: (() { final guardedValue = map['color']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      opacity: (() { final guardedValue = map['opacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      origin: (() { final guardedValue = map['origin']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shadowBlur: (() { final guardedValue = map['shadowBlur']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      shadowColor: (() { final guardedValue = map['shadowColor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shadowOffsetX: (() { final guardedValue = map['shadowOffsetX']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      shadowOffsetY: (() { final guardedValue = map['shadowOffsetY']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      color: pulumi.decodeOptionalInput(map['color'], pulumi.decodeString),
+      opacity: pulumi.decodeOptionalInput(map['opacity'], pulumi.decodeInt),
+      origin: pulumi.decodeOptionalInput(map['origin'], pulumi.decodeString),
+      shadowBlur: pulumi.decodeOptionalInput(
+        map['shadowBlur'],
+        pulumi.decodeInt,
+      ),
+      shadowColor: pulumi.decodeOptionalInput(
+        map['shadowColor'],
+        pulumi.decodeString,
+      ),
+      shadowOffsetX: pulumi.decodeOptionalInput(
+        map['shadowOffsetX'],
+        pulumi.decodeInt,
+      ),
+      shadowOffsetY: pulumi.decodeOptionalInput(
+        map['shadowOffsetY'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

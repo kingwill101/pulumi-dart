@@ -1,43 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_source_references_data_source_reference.dart';
 
 /// Result data returned by getDataSourceReferences.
-class GetDataSourceReferencesResult {
-  final List<GetDataSourceReferencesDataSourceReference>? dataSourceReferences;
+class const GetDataSourceReferencesResult({
+  final List<GetDataSourceReferencesDataSourceReference>? dataSourceReferences,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
-  final String? project;
-
-  /// Creates a new [GetDataSourceReferencesResult].
-  /// [dataSourceReferences] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  /// [project] Optional.
-  const GetDataSourceReferencesResult({
-    this.dataSourceReferences,
-    this.id,
-    this.location,
-    this.project,
-  });
-
+  final String? id,
+  final String? location,
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataSourceReferences': ?(() { final guardedValue = dataSourceReferences; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetDataSourceReferencesDataSourceReference, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'dataSourceReferences': ?switch (dataSourceReferences) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetDataSourceReferencesDataSourceReference,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'location': ?location,
       'project': ?project,
     };
   }
 
-  factory GetDataSourceReferencesResult.fromMap(Map<String, dynamic> map) {
-    return GetDataSourceReferencesResult(
-      dataSourceReferences: (() { final guardedValue = map['dataSourceReferences']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetDataSourceReferencesDataSourceReference>(guardedValue, (value) => GetDataSourceReferencesDataSourceReference.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSourceReferences: pulumi.decodeOptional(
+        map['dataSourceReferences'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetDataSourceReferencesDataSourceReference.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

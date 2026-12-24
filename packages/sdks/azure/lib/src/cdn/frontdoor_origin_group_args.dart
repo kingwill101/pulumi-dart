@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_origin_group_health_probe.dart';
 import 'frontdoor_origin_group_load_balancing.dart';
 
@@ -8,57 +9,71 @@ import 'frontdoor_origin_group_load_balancing.dart';
 /// The set of arguments for FrontdoorOriginGroup.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_frontdoor_origin_group_frontdoor_origin_group_args_doc}
-class FrontdoorOriginGroupArgs {
+class const FrontdoorOriginGroupArgs({
   /// The ID of the Front Door Profile within which this Front Door Origin Group should exist. Changing this forces a new Front Door Origin Group to be created.
-  final pulumi.Input<String> cdnFrontdoorProfileId;
+  required final pulumi.Input<String> cdnFrontdoorProfileId,
+
   /// A `healthProbe` block as defined below.
-  final pulumi.Input<FrontdoorOriginGroupHealthProbe?>? healthProbe;
+  final pulumi.Input<FrontdoorOriginGroupHealthProbe?>? healthProbe,
+
   /// A `loadBalancing` block as defined below.
-  final pulumi.Input<FrontdoorOriginGroupLoadBalancing> loadBalancing;
+  required final pulumi.Input<FrontdoorOriginGroupLoadBalancing> loadBalancing,
+
   /// The name which should be used for this Front Door Origin Group. Changing this forces a new Front Door Origin Group to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the amount of time which should elapse before shifting traffic to another endpoint when a healthy endpoint becomes unhealthy or a new endpoint is added. Possible values are between `0` and `50` minutes (inclusive). Default is `10` minutes.
   ///
   /// &gt; **Note:** This property is currently not used, but will be in the near future.
-  final pulumi.Input<int?>? restoreTrafficTimeToHealedOrNewEndpointInMinutes;
+  final pulumi.Input<int?>? restoreTrafficTimeToHealedOrNewEndpointInMinutes,
+
   /// Specifies whether session affinity should be enabled on this host. Defaults to `true`.
-  final pulumi.Input<bool?>? sessionAffinityEnabled;
-
-  /// Creates a new [FrontdoorOriginGroupArgs].
-  /// [cdnFrontdoorProfileId] The ID of the Front Door Profile within which this Front Door Origin Group should exist. Changing this forces a new Front Door Origin Group to be created.
-  /// [healthProbe] A `healthProbe` block as defined below.
-  /// [loadBalancing] A `loadBalancing` block as defined below.
-  /// [name] The name which should be used for this Front Door Origin Group. Changing this forces a new Front Door Origin Group to be created.
-  /// [restoreTrafficTimeToHealedOrNewEndpointInMinutes] Specifies the amount of time which should elapse before shifting traffic to another endpoint when a healthy endpoint becomes unhealthy or a new endpoint is added. Possible values are between `0` and `50` minutes (inclusive). Default is `10` minutes.
-  /// [sessionAffinityEnabled] Specifies whether session affinity should be enabled on this host. Defaults to `true`.
-  const FrontdoorOriginGroupArgs({
-    required this.cdnFrontdoorProfileId,
-    this.healthProbe,
-    required this.loadBalancing,
-    this.name,
-    this.restoreTrafficTimeToHealedOrNewEndpointInMinutes,
-    this.sessionAffinityEnabled,
-  });
-
+  final pulumi.Input<bool?>? sessionAffinityEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cdnFrontdoorProfileId': cdnFrontdoorProfileId,
-      'healthProbe': ?pulumi.Input.mapOptionalInputValue<FrontdoorOriginGroupHealthProbe, Map<String, dynamic>>(healthProbe, (value) => value.toMap()),
-      'loadBalancing': pulumi.Input.mapInputValue<FrontdoorOriginGroupLoadBalancing, Map<String, dynamic>>(loadBalancing, (value) => value.toMap()),
+      'healthProbe':
+          ?pulumi.Input.mapOptionalInputValue<
+            FrontdoorOriginGroupHealthProbe,
+            Map<String, dynamic>
+          >(healthProbe, (value) => value.toMap()),
+      'loadBalancing':
+          pulumi.Input.mapInputValue<
+            FrontdoorOriginGroupLoadBalancing,
+            Map<String, dynamic>
+          >(loadBalancing, (value) => value.toMap()),
       'name': ?name,
-      'restoreTrafficTimeToHealedOrNewEndpointInMinutes': ?restoreTrafficTimeToHealedOrNewEndpointInMinutes,
+      'restoreTrafficTimeToHealedOrNewEndpointInMinutes':
+          ?restoreTrafficTimeToHealedOrNewEndpointInMinutes,
       'sessionAffinityEnabled': ?sessionAffinityEnabled,
     };
   }
 
-  factory FrontdoorOriginGroupArgs.fromMap(Map<String, dynamic> map) {
-    return FrontdoorOriginGroupArgs(
-      cdnFrontdoorProfileId: pulumi.Input.fromValue(map['cdnFrontdoorProfileId'] as String),
-      healthProbe: (() { final guardedValue = map['healthProbe']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FrontdoorOriginGroupHealthProbe.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      loadBalancing: pulumi.Input.fromValue(FrontdoorOriginGroupLoadBalancing.fromMap((map['loadBalancing']! as Map).cast<String, dynamic>())),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restoreTrafficTimeToHealedOrNewEndpointInMinutes: (() { final guardedValue = map['restoreTrafficTimeToHealedOrNewEndpointInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sessionAffinityEnabled: (() { final guardedValue = map['sessionAffinityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cdnFrontdoorProfileId: pulumi.decodeInput(
+        map['cdnFrontdoorProfileId'],
+        pulumi.decodeString,
+      ),
+      healthProbe: pulumi.decodeOptionalObjectInput(
+        map['healthProbe'],
+        FrontdoorOriginGroupHealthProbe.fromMap,
+      ),
+      loadBalancing: pulumi.decodeObjectInput(
+        map['loadBalancing'],
+        FrontdoorOriginGroupLoadBalancing.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      restoreTrafficTimeToHealedOrNewEndpointInMinutes: pulumi
+          .decodeOptionalInput(
+            map['restoreTrafficTimeToHealedOrNewEndpointInMinutes'],
+            pulumi.decodeInt,
+          ),
+      sessionAffinityEnabled: pulumi.decodeOptionalInput(
+        map['sessionAffinityEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

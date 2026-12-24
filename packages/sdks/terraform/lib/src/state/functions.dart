@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_rmreference_args.dart';
 import 'get_azure_rmreference_result.dart';
 import 'get_local_reference_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetAzureRMReferenceResult> getAzureRMReferenceOutput(
   GetAzureRMReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'terraform:state:getAzureRMReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureRMReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'terraform:state:getAzureRMReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureRMReferenceResult.fromMap);
 }
 
 /// Access state from the local filesystem.
@@ -55,11 +58,13 @@ pulumi.Output<GetLocalReferenceResult> getLocalReferenceOutput(
   GetLocalReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'terraform:state:getLocalReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'terraform:state:getLocalReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalReferenceResult.fromMap);
 }
 
 /// Access state from a remote backend.
@@ -82,11 +87,13 @@ pulumi.Output<GetRemoteReferenceResult> getRemoteReferenceOutput(
   GetRemoteReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'terraform:state:getRemoteReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemoteReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'terraform:state:getRemoteReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemoteReferenceResult.fromMap);
 }
 
 /// Access state from an AWS S3 bucket.
@@ -109,9 +116,11 @@ pulumi.Output<GetS3ReferenceResult> getS3ReferenceOutput(
   GetS3ReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'terraform:state:getS3Reference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3ReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'terraform:state:getS3Reference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3ReferenceResult.fromMap);
 }

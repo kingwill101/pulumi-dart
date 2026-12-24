@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_args.dart';
 import 'get_cluster_container_v1beta1_args.dart';
 import 'get_cluster_container_v1beta1_result.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetKubeconfigResult> getKubeconfigOutput(
   GetKubeconfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1:Cluster/getKubeconfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubeconfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1:Cluster/getKubeconfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubeconfigResult.fromMap);
 }
 
 /// Gets the details of a specific cluster.
@@ -69,11 +72,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Retrieves the requested node pool.
@@ -96,11 +101,13 @@ pulumi.Output<GetNodePoolResult> getNodePoolOutput(
   GetNodePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1:getNodePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1:getNodePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodePoolResult.fromMap);
 }
 
 /// Returns configuration info about the Google Kubernetes Engine service.
@@ -123,11 +130,13 @@ pulumi.Output<GetServerConfigResult> getServerConfigOutput(
   GetServerConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1:getServerConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1:getServerConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerConfigResult.fromMap);
 }
 
 /// Generate a kubeconfig for cluster authentication.
@@ -152,15 +161,18 @@ Future<GetKubeconfigContainerV1beta1Result> getKubeconfigContainerV1beta1(
   return GetKubeconfigContainerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetKubeconfigContainerV1beta1Result> getKubeconfigContainerV1beta1Output(
+pulumi.Output<GetKubeconfigContainerV1beta1Result>
+getKubeconfigContainerV1beta1Output(
   GetKubeconfigContainerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1beta1:Cluster/getKubeconfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubeconfigContainerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1beta1:Cluster/getKubeconfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubeconfigContainerV1beta1Result.fromMap);
 }
 
 /// Gets the details for a specific cluster.
@@ -179,15 +191,18 @@ Future<GetClusterContainerV1beta1Result> getClusterContainerV1beta1(
   return GetClusterContainerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetClusterContainerV1beta1Result> getClusterContainerV1beta1Output(
+pulumi.Output<GetClusterContainerV1beta1Result>
+getClusterContainerV1beta1Output(
   GetClusterContainerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1beta1:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterContainerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1beta1:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterContainerV1beta1Result.fromMap);
 }
 
 /// Retrieves the requested node pool.
@@ -206,15 +221,18 @@ Future<GetNodePoolContainerV1beta1Result> getNodePoolContainerV1beta1(
   return GetNodePoolContainerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetNodePoolContainerV1beta1Result> getNodePoolContainerV1beta1Output(
+pulumi.Output<GetNodePoolContainerV1beta1Result>
+getNodePoolContainerV1beta1Output(
   GetNodePoolContainerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1beta1:getNodePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodePoolContainerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1beta1:getNodePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodePoolContainerV1beta1Result.fromMap);
 }
 
 /// Returns configuration info about the Google Kubernetes Engine service.
@@ -233,13 +251,16 @@ Future<GetServerConfigContainerV1beta1Result> getServerConfigContainerV1beta1(
   return GetServerConfigContainerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetServerConfigContainerV1beta1Result> getServerConfigContainerV1beta1Output(
+pulumi.Output<GetServerConfigContainerV1beta1Result>
+getServerConfigContainerV1beta1Output(
   GetServerConfigContainerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:container/v1beta1:getServerConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerConfigContainerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:container/v1beta1:getServerConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerConfigContainerV1beta1Result.fromMap);
 }

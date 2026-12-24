@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_network_rules_args.dart';
 import 'account_network_rules_private_link_access_rule.dart';
 import 'account_network_rules_state.dart';
@@ -437,8 +438,10 @@ class AccountNetworkRulesStorage extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** User has to explicitly set `bypass` to empty slice (`[]`) to remove it.
   late final pulumi.Output<List<String>> bypasses;
+
   /// Specifies the default action of allow or deny when no other rules match. Valid options are `Deny` or `Allow`.
   late final pulumi.Output<String> defaultAction;
+
   /// List of public IP or IP ranges in CIDR Format. Only IPv4 addresses are allowed. Private IP address ranges (as defined in [RFC 1918](https://tools.ietf.org/html/rfc1918#section-3)) are not allowed.
   ///
   /// &gt; **Note:** Small address ranges using "/31" or "/32" prefix sizes are not supported. These ranges should be configured using individual IP address rules without prefix specified.
@@ -447,10 +450,14 @@ class AccountNetworkRulesStorage extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** User has to explicitly set `ipRules` to empty slice (`[]`) to remove it.
   late final pulumi.Output<List<String>?> ipRules;
+
   /// One or more `privateLinkAccess` block as defined below.
-  late final pulumi.Output<List<AccountNetworkRulesPrivateLinkAccessRule>?> privateLinkAccessRules;
+  late final pulumi.Output<List<AccountNetworkRulesPrivateLinkAccessRule>?>
+  privateLinkAccessRules;
+
   /// Specifies the ID of the storage account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
+
   /// A list of virtual network subnet ids to secure the storage account.
   ///
   /// &gt; **Note:** User has to explicitly set `virtualNetworkSubnetIds` to empty slice (`[]`) to remove it.
@@ -465,17 +472,45 @@ class AccountNetworkRulesStorage extends pulumi.CustomResource {
     AccountNetworkRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/accountNetworkRules:AccountNetworkRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    bypasses = registerOutput<List<String>>('bypasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:storage/accountNetworkRules:AccountNetworkRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    bypasses = registerOutput<List<String>>(
+      'bypasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultAction = registerOutput<String>('defaultAction');
-    ipRules = registerOutput<List<String>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateLinkAccessRules = registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>('privateLinkAccessRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountNetworkRulesPrivateLinkAccessRule>(guardedValue, (value) => AccountNetworkRulesPrivateLinkAccessRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<String>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateLinkAccessRules =
+        registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>(
+          'privateLinkAccessRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountNetworkRulesPrivateLinkAccessRule.fromMap,
+            ),
+          ),
+        );
     storageAccountId = registerOutput<String>('storageAccountId');
-    virtualNetworkSubnetIds = registerOutput<List<String>?>('virtualNetworkSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualNetworkSubnetIds = registerOutput<List<String>?>(
+      'virtualNetworkSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountNetworkRulesStorage] resource's state with the given [name] and [id].
@@ -497,17 +532,45 @@ class AccountNetworkRulesStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/accountNetworkRules:AccountNetworkRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bypasses = registerOutput<List<String>>('bypasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:storage/accountNetworkRules:AccountNetworkRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bypasses = registerOutput<List<String>>(
+      'bypasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultAction = registerOutput<String>('defaultAction');
-    ipRules = registerOutput<List<String>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateLinkAccessRules = registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>('privateLinkAccessRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountNetworkRulesPrivateLinkAccessRule>(guardedValue, (value) => AccountNetworkRulesPrivateLinkAccessRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<String>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateLinkAccessRules =
+        registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>(
+          'privateLinkAccessRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountNetworkRulesPrivateLinkAccessRule.fromMap,
+            ),
+          ),
+        );
     storageAccountId = registerOutput<String>('storageAccountId');
-    virtualNetworkSubnetIds = registerOutput<List<String>?>('virtualNetworkSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualNetworkSubnetIds = registerOutput<List<String>?>(
+      'virtualNetworkSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountNetworkRulesStorage] resource.
@@ -519,11 +582,39 @@ class AccountNetworkRulesStorage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bypasses = registerOutput<List<String>>('bypasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    bypasses = registerOutput<List<String>>(
+      'bypasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultAction = registerOutput<String>('defaultAction');
-    ipRules = registerOutput<List<String>?>('ipRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateLinkAccessRules = registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>('privateLinkAccessRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountNetworkRulesPrivateLinkAccessRule>(guardedValue, (value) => AccountNetworkRulesPrivateLinkAccessRule.fromMap((value as Map).cast<String, dynamic>())); });
+    ipRules = registerOutput<List<String>?>(
+      'ipRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateLinkAccessRules =
+        registerOutput<List<AccountNetworkRulesPrivateLinkAccessRule>?>(
+          'privateLinkAccessRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccountNetworkRulesPrivateLinkAccessRule.fromMap,
+            ),
+          ),
+        );
     storageAccountId = registerOutput<String>('storageAccountId');
-    virtualNetworkSubnetIds = registerOutput<List<String>?>('virtualNetworkSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualNetworkSubnetIds = registerOutput<List<String>?>(
+      'virtualNetworkSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

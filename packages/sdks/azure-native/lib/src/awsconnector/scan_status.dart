@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ScanStatus implements pulumi.PulumiEnum<String> {
+enum ScanStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aCTIVE("ACTIVE"),
   cOMPLETE("COMPLETE"),
   fAILED("FAILED"),
@@ -11,16 +12,15 @@ enum ScanStatus implements pulumi.PulumiEnum<String> {
   sCANELIGIBILITYEXPIRED("SCAN_ELIGIBILITY_EXPIRED"),
   uNSUPPORTEDIMAGE("UNSUPPORTED_IMAGE");
 
-  const ScanStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScanStatus fromValue(String value) {
-    for (final item in ScanStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScanStatus value: $value');
-  }
+  static ScanStatus fromValue(String value) => switch (value) {
+    "ACTIVE" => .aCTIVE,
+    "COMPLETE" => .cOMPLETE,
+    "FAILED" => .fAILED,
+    "FINDINGS_UNAVAILABLE" => .fINDINGSUNAVAILABLE,
+    "IN_PROGRESS" => .iNPROGRESS,
+    "PENDING" => .pENDING,
+    "SCAN_ELIGIBILITY_EXPIRED" => .sCANELIGIBILITYEXPIRED,
+    "UNSUPPORTED_IMAGE" => .uNSUPPORTEDIMAGE,
+    _ => throw ArgumentError('Unknown ScanStatus value: $value'),
+  };
 }

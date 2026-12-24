@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBrokerUser {
+class const GetBrokerUser({
   /// Whether to enable access to the ActiveMQ Web Console for the user.
-  final pulumi.Input<bool> consoleAccess;
+  required final pulumi.Input<bool> consoleAccess,
+
   /// List of groups to which the ActiveMQ user belongs.
-  final pulumi.Input<List<String>> groups;
+  required final pulumi.Input<List<String>> groups,
+
   /// Whether to set replication user.
-  final pulumi.Input<bool> replicationUser;
+  required final pulumi.Input<bool> replicationUser,
+
   /// Username of the user.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetBrokerUser].
-  /// [consoleAccess] Whether to enable access to the ActiveMQ Web Console for the user.
-  /// [groups] List of groups to which the ActiveMQ user belongs.
-  /// [replicationUser] Whether to set replication user.
-  /// [username] Username of the user.
-  const GetBrokerUser({
-    required this.consoleAccess,
-    required this.groups,
-    required this.replicationUser,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consoleAccess': consoleAccess,
@@ -33,12 +24,21 @@ class GetBrokerUser {
     };
   }
 
-  factory GetBrokerUser.fromMap(Map<String, dynamic> map) {
-    return GetBrokerUser(
-      consoleAccess: pulumi.Input.fromValue(map['consoleAccess'] as bool),
-      groups: pulumi.Input.fromValue((map['groups'] as List).cast<String>()),
-      replicationUser: pulumi.Input.fromValue(map['replicationUser'] as bool),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consoleAccess: pulumi.decodeInput(
+        map['consoleAccess'],
+        pulumi.decodeBool,
+      ),
+      groups: pulumi.decodeInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      replicationUser: pulumi.decodeInput(
+        map['replicationUser'],
+        pulumi.decodeBool,
+      ),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

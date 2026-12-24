@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cost_category_args.dart';
 import 'get_cost_category_result.dart';
 import 'get_tags_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetCostCategoryResult> getCostCategoryOutput(
   GetCostCategoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:costexplorer/getCostCategory:getCostCategory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCostCategoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:costexplorer/getCostCategory:getCostCategory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCostCategoryResult.fromMap);
 }
 
 /// Provides the available cost allocation tag keys and tag values for a specified period.
@@ -277,9 +280,11 @@ pulumi.Output<GetTagsResult> getTagsOutput(
   GetTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:costexplorer/getTags:getTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:costexplorer/getTags:getTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagsResult.fromMap);
 }

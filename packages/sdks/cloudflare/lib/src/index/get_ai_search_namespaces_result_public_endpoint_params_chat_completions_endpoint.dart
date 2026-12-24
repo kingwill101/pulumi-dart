@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint {
+class const GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint({
   /// Disable chat completions endpoint for this public endpoint.
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint].
-  /// [disabled] Disable chat completions endpoint for this public endpoint.
-  const GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchNamespacesResultPublicEndpointParamsChatCompletionsEndpoint(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

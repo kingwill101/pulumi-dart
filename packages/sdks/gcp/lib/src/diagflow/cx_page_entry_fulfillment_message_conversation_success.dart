@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxPageEntryFulfillmentMessageConversationSuccess {
+class const CxPageEntryFulfillmentMessageConversationSuccess({
   /// Custom metadata. Dialogflow doesn't impose any structure on this.
-  final pulumi.Input<String?>? metadata;
-
-  /// Creates a new [CxPageEntryFulfillmentMessageConversationSuccess].
-  /// [metadata] Custom metadata. Dialogflow doesn't impose any structure on this.
-  const CxPageEntryFulfillmentMessageConversationSuccess({
-    this.metadata,
-  });
-
+  final pulumi.Input<String?>? metadata,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'metadata': ?metadata,
-    };
+    return <String, dynamic>{'metadata': ?metadata};
   }
 
-  factory CxPageEntryFulfillmentMessageConversationSuccess.fromMap(Map<String, dynamic> map) {
-    return CxPageEntryFulfillmentMessageConversationSuccess(
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

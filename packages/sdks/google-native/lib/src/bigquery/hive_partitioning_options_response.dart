@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HivePartitioningOptionsResponse {
+class const HivePartitioningOptionsResponse({
   /// For permanent external tables, this field is populated with the hive partition keys in the order they were inferred. The types of the partition keys can be deduced by checking the table schema (which will include the partition keys). Not every API will populate this field in the output. For example, Tables.Get will populate it, but Tables.List will not contain this field.
-  final pulumi.Input<List<String>> fields;
+  required final pulumi.Input<List<String>> fields,
+
   /// [Optional] When set, what mode of hive partitioning to use when reading data. The following modes are supported. (1) AUTO: automatically infer partition key name(s) and type(s). (2) STRINGS: automatically infer partition key name(s). All types are interpreted as strings. (3) CUSTOM: partition key schema is encoded in the source URI prefix. Not all storage formats support hive partitioning. Requesting hive partitioning on an unsupported format will lead to an error. Currently supported types include: AVRO, CSV, JSON, ORC and Parquet.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// [Optional] If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. Note that this field should only be true when creating a permanent external table or querying a temporary external table. Hive-partitioned loads with requirePartitionFilter explicitly set to true will fail.
-  final pulumi.Input<bool> requirePartitionFilter;
+  required final pulumi.Input<bool> requirePartitionFilter,
+
   /// [Optional] When hive partition detection is requested, a common prefix for all source uris should be supplied. The prefix must end immediately before the partition key encoding begins. For example, consider files following this data layout. gs://bucket/path_to_table/dt=2019-01-01/country=BR/id=7/file.avro gs://bucket/path_to_table/dt=2018-12-31/country=CA/id=3/file.avro When hive partitioning is requested with either AUTO or STRINGS detection, the common prefix can be either of gs://bucket/path_to_table or gs://bucket/path_to_table/ (trailing slash does not matter).
-  final pulumi.Input<String> sourceUriPrefix;
-
-  /// Creates a new [HivePartitioningOptionsResponse].
-  /// [fields] For permanent external tables, this field is populated with the hive partition keys in the order they were inferred. The types of the partition keys can be deduced by checking the table schema (which will include the partition keys). Not every API will populate this field in the output. For example, Tables.Get will populate it, but Tables.List will not contain this field.
-  /// [mode] [Optional] When set, what mode of hive partitioning to use when reading data. The following modes are supported. (1) AUTO: automatically infer partition key name(s) and type(s). (2) STRINGS: automatically infer partition key name(s). All types are interpreted as strings. (3) CUSTOM: partition key schema is encoded in the source URI prefix. Not all storage formats support hive partitioning. Requesting hive partitioning on an unsupported format will lead to an error. Currently supported types include: AVRO, CSV, JSON, ORC and Parquet.
-  /// [requirePartitionFilter] [Optional] If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. Note that this field should only be true when creating a permanent external table or querying a temporary external table. Hive-partitioned loads with requirePartitionFilter explicitly set to true will fail.
-  /// [sourceUriPrefix] [Optional] When hive partition detection is requested, a common prefix for all source uris should be supplied. The prefix must end immediately before the partition key encoding begins. For example, consider files following this data layout. gs://bucket/path_to_table/dt=2019-01-01/country=BR/id=7/file.avro gs://bucket/path_to_table/dt=2018-12-31/country=CA/id=3/file.avro When hive partitioning is requested with either AUTO or STRINGS detection, the common prefix can be either of gs://bucket/path_to_table or gs://bucket/path_to_table/ (trailing slash does not matter).
-  const HivePartitioningOptionsResponse({
-    required this.fields,
-    required this.mode,
-    required this.requirePartitionFilter,
-    required this.sourceUriPrefix,
-  });
-
+  required final pulumi.Input<String> sourceUriPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fields': fields,
@@ -33,12 +24,21 @@ class HivePartitioningOptionsResponse {
     };
   }
 
-  factory HivePartitioningOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return HivePartitioningOptionsResponse(
-      fields: pulumi.Input.fromValue((map['fields'] as List).cast<String>()),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      requirePartitionFilter: pulumi.Input.fromValue(map['requirePartitionFilter'] as bool),
-      sourceUriPrefix: pulumi.Input.fromValue(map['sourceUriPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fields: pulumi.decodeInput(
+        map['fields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      requirePartitionFilter: pulumi.decodeInput(
+        map['requirePartitionFilter'],
+        pulumi.decodeBool,
+      ),
+      sourceUriPrefix: pulumi.decodeInput(
+        map['sourceUriPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

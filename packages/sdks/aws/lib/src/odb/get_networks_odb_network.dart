@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworksOdbNetwork {
+class const GetNetworksOdbNetwork({
   /// ARN of the odb network resource.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Display name for the network resource.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Unique identifier of the odb network resource.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Unique identifier of the OCI network anchor for the ODB network.
-  final pulumi.Input<String> ociNetworkAnchorId;
+  required final pulumi.Input<String> ociNetworkAnchorId,
+
   /// Unique identifier  Oracle Cloud ID (OCID) of the OCI VCN for the ODB network.
-  final pulumi.Input<String> ociVcnId;
+  required final pulumi.Input<String> ociVcnId,
+
   /// URL of the OCI VCN for the ODB network.
-  final pulumi.Input<String> ociVcnUrl;
-
-  /// Creates a new [GetNetworksOdbNetwork].
-  /// [arn] ARN of the odb network resource.
-  /// [displayName] Display name for the network resource.
-  /// [id] Unique identifier of the odb network resource.
-  /// [ociNetworkAnchorId] Unique identifier of the OCI network anchor for the ODB network.
-  /// [ociVcnId] Unique identifier  Oracle Cloud ID (OCID) of the OCI VCN for the ODB network.
-  /// [ociVcnUrl] URL of the OCI VCN for the ODB network.
-  const GetNetworksOdbNetwork({
-    required this.arn,
-    required this.displayName,
-    required this.id,
-    required this.ociNetworkAnchorId,
-    required this.ociVcnId,
-    required this.ociVcnUrl,
-  });
-
+  required final pulumi.Input<String> ociVcnUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -43,14 +32,17 @@ class GetNetworksOdbNetwork {
     };
   }
 
-  factory GetNetworksOdbNetwork.fromMap(Map<String, dynamic> map) {
-    return GetNetworksOdbNetwork(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      ociNetworkAnchorId: pulumi.Input.fromValue(map['ociNetworkAnchorId'] as String),
-      ociVcnId: pulumi.Input.fromValue(map['ociVcnId'] as String),
-      ociVcnUrl: pulumi.Input.fromValue(map['ociVcnUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      ociNetworkAnchorId: pulumi.decodeInput(
+        map['ociNetworkAnchorId'],
+        pulumi.decodeString,
+      ),
+      ociVcnId: pulumi.decodeInput(map['ociVcnId'], pulumi.decodeString),
+      ociVcnUrl: pulumi.decodeInput(map['ociVcnUrl'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountQueuePropertiesMinuteMetrics {
+class const AccountQueuePropertiesMinuteMetrics({
   /// Indicates whether metrics should generate summary statistics for called API operations.
-  final pulumi.Input<bool?>? includeApis;
+  final pulumi.Input<bool?>? includeApis,
+
   /// Specifies the number of days that logs will be retained.
-  final pulumi.Input<int?>? retentionPolicyDays;
+  final pulumi.Input<int?>? retentionPolicyDays,
+
   /// The version of storage analytics to configure.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [AccountQueuePropertiesMinuteMetrics].
-  /// [includeApis] Indicates whether metrics should generate summary statistics for called API operations.
-  /// [retentionPolicyDays] Specifies the number of days that logs will be retained.
-  /// [version] The version of storage analytics to configure.
-  const AccountQueuePropertiesMinuteMetrics({
-    this.includeApis,
-    this.retentionPolicyDays,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeApis': ?includeApis,
@@ -28,11 +20,17 @@ class AccountQueuePropertiesMinuteMetrics {
     };
   }
 
-  factory AccountQueuePropertiesMinuteMetrics.fromMap(Map<String, dynamic> map) {
-    return AccountQueuePropertiesMinuteMetrics(
-      includeApis: (() { final guardedValue = map['includeApis']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      retentionPolicyDays: (() { final guardedValue = map['retentionPolicyDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeApis: pulumi.decodeOptionalInput(
+        map['includeApis'],
+        pulumi.decodeBool,
+      ),
+      retentionPolicyDays: pulumi.decodeOptionalInput(
+        map['retentionPolicyDays'],
+        pulumi.decodeInt,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

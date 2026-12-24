@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExpressGatewayServiceNetworkConfiguration {
+class const ExpressGatewayServiceNetworkConfiguration({
   /// Security groups associated with the task. If not specified, the default security group for the VPC is used.
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// Subnets associated with the task. At least 2 subnets must be specified when using network configuration. If not specified, default subnets will be used.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [ExpressGatewayServiceNetworkConfiguration].
-  /// [securityGroups] Security groups associated with the task. If not specified, the default security group for the VPC is used.
-  /// [subnets] Subnets associated with the task. At least 2 subnets must be specified when using network configuration. If not specified, default subnets will be used.
-  const ExpressGatewayServiceNetworkConfiguration({
-    required this.securityGroups,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroups': securityGroups,
@@ -23,10 +16,16 @@ class ExpressGatewayServiceNetworkConfiguration {
     };
   }
 
-  factory ExpressGatewayServiceNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return ExpressGatewayServiceNetworkConfiguration(
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

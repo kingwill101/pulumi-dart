@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The URIs that are the public endpoints of the account.
-class AccountPropertiesEndpointsResponse {
+class const AccountPropertiesEndpointsResponse({
   /// Gets the catalog endpoint.
-  final pulumi.Input<String> catalog;
+  required final pulumi.Input<String> catalog,
+
   /// Gets the scan endpoint.
-  final pulumi.Input<String> scan;
-
-  /// Creates a new [AccountPropertiesEndpointsResponse].
-  /// [catalog] Gets the catalog endpoint.
-  /// [scan] Gets the scan endpoint.
-  const AccountPropertiesEndpointsResponse({
-    required this.catalog,
-    required this.scan,
-  });
-
+  required final pulumi.Input<String> scan,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'catalog': catalog,
-      'scan': scan,
-    };
+    return <String, dynamic>{'catalog': catalog, 'scan': scan};
   }
 
-  factory AccountPropertiesEndpointsResponse.fromMap(Map<String, dynamic> map) {
-    return AccountPropertiesEndpointsResponse(
-      catalog: pulumi.Input.fromValue(map['catalog'] as String),
-      scan: pulumi.Input.fromValue(map['scan'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalog: pulumi.decodeInput(map['catalog'], pulumi.decodeString),
+      scan: pulumi.decodeInput(map['scan'], pulumi.decodeString),
     );
   }
 }

@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_groups_information_response.dart';
 import 'detector_response.dart';
 import 'throttling_information_response.dart';
@@ -8,30 +10,43 @@ import 'throttling_information_response.dart';
 class GetSmartDetectorAlertRuleResult {
   /// The alert rule actions.
   final ActionGroupsInformationResponse? actionGroups;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The alert rule description.
   final String? description;
+
   /// The alert rule's detector.
   final DetectorResponse? detector;
+
   /// The alert rule frequency in ISO8601 format. The time granularity must be in minutes and minimum value is 1 minute, depending on the detector.
   final String? frequency;
+
   /// The resource ID.
   final String? id;
+
   /// The resource location.
   final String? location;
+
   /// The resource name.
   final String? name;
+
   /// The alert rule resources scope.
   final List<String>? scope;
+
   /// The alert rule severity.
   final String? severity;
+
   /// The alert rule state.
   final String? state;
+
   /// The resource tags.
   final Map<String, String>? tags;
+
   /// The alert rule throttling information.
   final ThrottlingInformationResponse? throttling;
+
   /// The resource type.
   final String? type;
 
@@ -50,7 +65,7 @@ class GetSmartDetectorAlertRuleResult {
   /// [tags] The resource tags.
   /// [throttling] The alert rule throttling information.
   /// [type] The resource type.
-  GetSmartDetectorAlertRuleResult({
+  new({
     this.actionGroups,
     this.azureApiVersion,
     this.description,
@@ -86,22 +101,43 @@ class GetSmartDetectorAlertRuleResult {
     };
   }
 
-  factory GetSmartDetectorAlertRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetSmartDetectorAlertRuleResult(
-      actionGroups: (() { final guardedValue = map['actionGroups']; if (guardedValue == null) return null; return ActionGroupsInformationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      detector: (() { final guardedValue = map['detector']; if (guardedValue == null) return null; return DetectorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      throttling: (() { final guardedValue = map['throttling']; if (guardedValue == null) return null; return ThrottlingInformationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroups: pulumi.decodeNullableObject(
+        map['actionGroups'],
+        ActionGroupsInformationResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      detector: pulumi.decodeNullableObject(
+        map['detector'],
+        DetectorResponse.fromMap,
+      ),
+      frequency: pulumi.decodeOptional(map['frequency'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      scope: pulumi.decodeOptional(
+        map['scope'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      severity: pulumi.decodeOptional(map['severity'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      throttling: pulumi.decodeNullableObject(
+        map['throttling'],
+        ThrottlingInformationResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Disk input details.
-class InMageAzureV2DiskInputDetails {
+class const InMageAzureV2DiskInputDetails({
   /// The DiskEncryptionSet ARM ID.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// The DiskId.
-  final pulumi.Input<String?>? diskId;
+  final pulumi.Input<String?>? diskId,
+
   /// The disk type.
-  final pulumi.Input<dynamic>? diskType;
+  final pulumi.Input<dynamic>? diskType,
+
   /// The LogStorageAccountId.
-  final pulumi.Input<String?>? logStorageAccountId;
-
-  /// Creates a new [InMageAzureV2DiskInputDetails].
-  /// [diskEncryptionSetId] The DiskEncryptionSet ARM ID.
-  /// [diskId] The DiskId.
-  /// [diskType] The disk type.
-  /// [logStorageAccountId] The LogStorageAccountId.
-  const InMageAzureV2DiskInputDetails({
-    this.diskEncryptionSetId,
-    this.diskId,
-    this.diskType,
-    this.logStorageAccountId,
-  });
-
+  final pulumi.Input<String?>? logStorageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskEncryptionSetId': ?diskEncryptionSetId,
@@ -34,12 +25,18 @@ class InMageAzureV2DiskInputDetails {
     };
   }
 
-  factory InMageAzureV2DiskInputDetails.fromMap(Map<String, dynamic> map) {
-    return InMageAzureV2DiskInputDetails(
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskId: (() { final guardedValue = map['diskId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskType: (() { final guardedValue = map['diskType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      logStorageAccountId: (() { final guardedValue = map['logStorageAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      diskId: pulumi.decodeOptionalInput(map['diskId'], pulumi.decodeString),
+      diskType: pulumi.decodeOptionalInput(map['diskType'], (value) => value),
+      logStorageAccountId: pulumi.decodeOptionalInput(
+        map['logStorageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

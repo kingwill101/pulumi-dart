@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_args.dart';
 import 'get_domain_result.dart';
 import 'get_serverless_access_policy_args.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getDomain:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getDomain:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless Access Policy.
@@ -278,11 +281,13 @@ pulumi.Output<GetServerlessAccessPolicyResult> getServerlessAccessPolicyOutput(
   GetServerlessAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessAccessPolicy:getServerlessAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessAccessPolicy:getServerlessAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessAccessPolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless Collection.
@@ -409,11 +414,13 @@ pulumi.Output<GetServerlessCollectionResult> getServerlessCollectionOutput(
   GetServerlessCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessCollection:getServerlessCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessCollection:getServerlessCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessCollectionResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless Collection Group.
@@ -536,15 +543,18 @@ Future<GetServerlessCollectionGroupResult> getServerlessCollectionGroup(
   return GetServerlessCollectionGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetServerlessCollectionGroupResult> getServerlessCollectionGroupOutput(
+pulumi.Output<GetServerlessCollectionGroupResult>
+getServerlessCollectionGroupOutput(
   GetServerlessCollectionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessCollectionGroup:getServerlessCollectionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessCollectionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessCollectionGroup:getServerlessCollectionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessCollectionGroupResult.fromMap);
 }
 
 /// Data source for listing AWS OpenSearch Serverless Collection Groups.
@@ -657,15 +667,18 @@ Future<GetServerlessCollectionGroupsResult> getServerlessCollectionGroups(
   return GetServerlessCollectionGroupsResult.fromMap(result);
 }
 
-pulumi.Output<GetServerlessCollectionGroupsResult> getServerlessCollectionGroupsOutput(
+pulumi.Output<GetServerlessCollectionGroupsResult>
+getServerlessCollectionGroupsOutput(
   GetServerlessCollectionGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessCollectionGroups:getServerlessCollectionGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessCollectionGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessCollectionGroups:getServerlessCollectionGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessCollectionGroupsResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless Lifecycle Policy.
@@ -795,15 +808,18 @@ Future<GetServerlessLifecyclePolicyResult> getServerlessLifecyclePolicy(
   return GetServerlessLifecyclePolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServerlessLifecyclePolicyResult> getServerlessLifecyclePolicyOutput(
+pulumi.Output<GetServerlessLifecyclePolicyResult>
+getServerlessLifecyclePolicyOutput(
   GetServerlessLifecyclePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessLifecyclePolicy:getServerlessLifecyclePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessLifecyclePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessLifecyclePolicy:getServerlessLifecyclePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessLifecyclePolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless Security Config.
@@ -926,15 +942,18 @@ Future<GetServerlessSecurityConfigResult> getServerlessSecurityConfig(
   return GetServerlessSecurityConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetServerlessSecurityConfigResult> getServerlessSecurityConfigOutput(
+pulumi.Output<GetServerlessSecurityConfigResult>
+getServerlessSecurityConfigOutput(
   GetServerlessSecurityConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessSecurityConfig:getServerlessSecurityConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessSecurityConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessSecurityConfig:getServerlessSecurityConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessSecurityConfigResult.fromMap);
 }
 
 /// Use this data source to get information about an AWS OpenSearch Serverless Security Policy.
@@ -1062,15 +1081,18 @@ Future<GetServerlessSecurityPolicyResult> getServerlessSecurityPolicy(
   return GetServerlessSecurityPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServerlessSecurityPolicyResult> getServerlessSecurityPolicyOutput(
+pulumi.Output<GetServerlessSecurityPolicyResult>
+getServerlessSecurityPolicyOutput(
   GetServerlessSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessSecurityPolicy:getServerlessSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessSecurityPolicy:getServerlessSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessSecurityPolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS OpenSearch Serverless VPC Endpoint.
@@ -1195,9 +1217,11 @@ pulumi.Output<GetServerlessVpcEndpointResult> getServerlessVpcEndpointOutput(
   GetServerlessVpcEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:opensearch/getServerlessVpcEndpoint:getServerlessVpcEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessVpcEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:opensearch/getServerlessVpcEndpoint:getServerlessVpcEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessVpcEndpointResult.fromMap);
 }

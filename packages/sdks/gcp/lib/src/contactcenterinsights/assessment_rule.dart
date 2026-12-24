@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_rule_args.dart';
 import 'assessment_rule_sample_rule.dart';
 import 'assessment_rule_schedule_info.dart';
@@ -39,14 +40,17 @@ class AssessmentRule extends pulumi.CustomResource {
   /// If true, apply this rule to conversations. Otherwise, this rule is
   /// inactive.
   late final pulumi.Output<bool?> active;
+
   /// A unique ID for the new AssessmentRule. This ID will become the final
   /// component of the AssessmentRule's resource name. If no ID is specified,
   /// a server-generated ID will be used.
   /// This value should be 4-64 characters and must match the regular
   /// expression `^[A-Za-z0-9]{4,64}$`.
   late final pulumi.Output<String?> assessmentRuleId;
+
   /// The time at which this assessment rule was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -54,23 +58,30 @@ class AssessmentRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Display Name of the assessment rule.
   late final pulumi.Output<String?> displayName;
+
   /// Location of the resource.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the assessment rule.
   /// Format:
   /// projects/{project}/locations/{location}/assessmentRules/{assessment_rule}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Message for sampling conversations.
   /// Structure is documented below.
   late final pulumi.Output<AssessmentRuleSampleRule?> sampleRule;
+
   /// Message for schedule info.
   /// Structure is documented below.
   late final pulumi.Output<AssessmentRuleScheduleInfo?> scheduleInfo;
+
   /// The most recent time at which this assessment rule was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -83,11 +94,11 @@ class AssessmentRule extends pulumi.CustomResource {
     AssessmentRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/assessmentRule:AssessmentRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:contactcenterinsights/assessmentRule:AssessmentRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     active = registerOutput<bool?>('active');
     assessmentRuleId = registerOutput<String?>('assessmentRuleId');
     createTime = registerOutput<String>('createTime');
@@ -96,8 +107,16 @@ class AssessmentRule extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    sampleRule = registerOutput<AssessmentRuleSampleRule?>('sampleRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleSampleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sampleRule = registerOutput<AssessmentRuleSampleRule?>(
+      'sampleRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleSampleRule.fromMap),
+    );
+    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>(
+      'scheduleInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleScheduleInfo.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -120,11 +139,11 @@ class AssessmentRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/assessmentRule:AssessmentRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:contactcenterinsights/assessmentRule:AssessmentRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
     assessmentRuleId = registerOutput<String?>('assessmentRuleId');
     createTime = registerOutput<String>('createTime');
@@ -133,8 +152,16 @@ class AssessmentRule extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    sampleRule = registerOutput<AssessmentRuleSampleRule?>('sampleRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleSampleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sampleRule = registerOutput<AssessmentRuleSampleRule?>(
+      'sampleRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleSampleRule.fromMap),
+    );
+    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>(
+      'scheduleInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleScheduleInfo.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -153,10 +180,18 @@ class AssessmentRule extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    sampleRule = registerOutput<AssessmentRuleSampleRule?>('sampleRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleSampleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentRuleScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sampleRule = registerOutput<AssessmentRuleSampleRule?>(
+      'sampleRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleSampleRule.fromMap),
+    );
+    scheduleInfo = registerOutput<AssessmentRuleScheduleInfo?>(
+      'scheduleInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentRuleScheduleInfo.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

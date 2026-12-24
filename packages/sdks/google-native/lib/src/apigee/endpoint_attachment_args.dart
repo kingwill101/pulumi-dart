@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EndpointAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_endpoint_attachment_args_doc}
-class EndpointAttachmentArgs {
+class const EndpointAttachmentArgs({
   /// ID to use for the endpoint attachment. ID must start with a lowercase letter followed by up to 31 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. The minimum length is 2.
-  final pulumi.Input<String?>? endpointAttachmentId;
+  final pulumi.Input<String?>? endpointAttachmentId,
+
   /// Location of the endpoint attachment.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}`
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+
   /// Format: projects/*/regions/*/serviceAttachments/*
-  final pulumi.Input<String?>? serviceAttachment;
-
-  /// Creates a new [EndpointAttachmentArgs].
-  /// [endpointAttachmentId] ID to use for the endpoint attachment. ID must start with a lowercase letter followed by up to 31 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. The minimum length is 2.
-  /// [location] Location of the endpoint attachment.
-  /// [name] Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}`
-  /// [organizationId] Required.
-  /// [serviceAttachment] Format: projects/*/regions/*/serviceAttachments/*
-  const EndpointAttachmentArgs({
-    this.endpointAttachmentId,
-    this.location,
-    this.name,
-    required this.organizationId,
-    this.serviceAttachment,
-  });
-
+  final pulumi.Input<String?>? serviceAttachment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointAttachmentId': ?endpointAttachmentId,
@@ -41,13 +30,25 @@ class EndpointAttachmentArgs {
     };
   }
 
-  factory EndpointAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointAttachmentArgs(
-      endpointAttachmentId: (() { final guardedValue = map['endpointAttachmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      serviceAttachment: (() { final guardedValue = map['serviceAttachment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointAttachmentId: pulumi.decodeOptionalInput(
+        map['endpointAttachmentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      serviceAttachment: pulumi.decodeOptionalInput(
+        map['serviceAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

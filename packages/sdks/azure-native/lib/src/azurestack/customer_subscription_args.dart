@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomerSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_customer_subscription_args_doc}
-class CustomerSubscriptionArgs {
+class const CustomerSubscriptionArgs({
   /// Name of the product.
-  final pulumi.Input<String?>? customerSubscriptionName;
+  final pulumi.Input<String?>? customerSubscriptionName,
+
   /// Name of the Azure Stack registration.
-  final pulumi.Input<String> registrationName;
+  required final pulumi.Input<String> registrationName,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
+  required final pulumi.Input<String> resourceGroup,
+
   /// Tenant Id.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [CustomerSubscriptionArgs].
-  /// [customerSubscriptionName] Name of the product.
-  /// [registrationName] Name of the Azure Stack registration.
-  /// [resourceGroup] Name of the resource group.
-  /// [tenantId] Tenant Id.
-  const CustomerSubscriptionArgs({
-    this.customerSubscriptionName,
-    required this.registrationName,
-    required this.resourceGroup,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerSubscriptionName': ?customerSubscriptionName,
@@ -37,12 +28,24 @@ class CustomerSubscriptionArgs {
     };
   }
 
-  factory CustomerSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return CustomerSubscriptionArgs(
-      customerSubscriptionName: (() { final guardedValue = map['customerSubscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationName: pulumi.Input.fromValue(map['registrationName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerSubscriptionName: pulumi.decodeOptionalInput(
+        map['customerSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      registrationName: pulumi.decodeInput(
+        map['registrationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

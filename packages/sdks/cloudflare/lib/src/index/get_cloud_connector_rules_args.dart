@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudConnectorRules.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_cloud_connector_rules_get_cloud_connector_rules_args_doc}
-class GetCloudConnectorRulesArgs {
+class const GetCloudConnectorRulesArgs({
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetCloudConnectorRulesArgs].
-  /// [zoneId] Identifier.
-  const GetCloudConnectorRulesArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetCloudConnectorRulesArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudConnectorRulesArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

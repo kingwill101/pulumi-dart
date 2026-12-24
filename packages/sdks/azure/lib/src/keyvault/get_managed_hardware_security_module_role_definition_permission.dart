@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedHardwareSecurityModuleRoleDefinitionPermission {
+class const GetManagedHardwareSecurityModuleRoleDefinitionPermission({
   /// A list of action permission granted.
-  final pulumi.Input<List<String>> actions;
+  required final pulumi.Input<List<String>> actions,
+
   /// A list of data action permission granted.
-  final pulumi.Input<List<String>> dataActions;
+  required final pulumi.Input<List<String>> dataActions,
+
   /// A list of action permission excluded (but not denied).
-  final pulumi.Input<List<String>> notActions;
+  required final pulumi.Input<List<String>> notActions,
+
   /// A list of data action permission granted.
-  final pulumi.Input<List<String>> notDataActions;
-
-  /// Creates a new [GetManagedHardwareSecurityModuleRoleDefinitionPermission].
-  /// [actions] A list of action permission granted.
-  /// [dataActions] A list of data action permission granted.
-  /// [notActions] A list of action permission excluded (but not denied).
-  /// [notDataActions] A list of data action permission granted.
-  const GetManagedHardwareSecurityModuleRoleDefinitionPermission({
-    required this.actions,
-    required this.dataActions,
-    required this.notActions,
-    required this.notDataActions,
-  });
-
+  required final pulumi.Input<List<String>> notDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -33,12 +24,24 @@ class GetManagedHardwareSecurityModuleRoleDefinitionPermission {
     };
   }
 
-  factory GetManagedHardwareSecurityModuleRoleDefinitionPermission.fromMap(Map<String, dynamic> map) {
-    return GetManagedHardwareSecurityModuleRoleDefinitionPermission(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
-      dataActions: pulumi.Input.fromValue((map['dataActions'] as List).cast<String>()),
-      notActions: pulumi.Input.fromValue((map['notActions'] as List).cast<String>()),
-      notDataActions: pulumi.Input.fromValue((map['notDataActions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dataActions: pulumi.decodeInput(
+        map['dataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notActions: pulumi.decodeInput(
+        map['notActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notDataActions: pulumi.decodeInput(
+        map['notDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

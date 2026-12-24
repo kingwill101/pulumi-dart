@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Alert configuration details
-class AlertConfigurationResponse {
+class const AlertConfigurationResponse({
   /// Optional list of action group resource IDs to be notified when the alert is triggered.
-  final pulumi.Input<List<String>?>? actionGroupIds;
+  final pulumi.Input<List<String>?>? actionGroupIds,
+
   /// The alert rule description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The severity of triggered alert.
-  final pulumi.Input<String> severity;
-
-  /// Creates a new [AlertConfigurationResponse].
-  /// [actionGroupIds] Optional list of action group resource IDs to be notified when the alert is triggered.
-  /// [description] The alert rule description.
-  /// [severity] The severity of triggered alert.
-  const AlertConfigurationResponse({
-    this.actionGroupIds,
-    this.description,
-    required this.severity,
-  });
-
+  required final pulumi.Input<String> severity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionGroupIds': ?actionGroupIds,
@@ -29,11 +21,17 @@ class AlertConfigurationResponse {
     };
   }
 
-  factory AlertConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return AlertConfigurationResponse(
-      actionGroupIds: (() { final guardedValue = map['actionGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroupIds: pulumi.decodeOptionalInput(
+        map['actionGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
     );
   }
 }

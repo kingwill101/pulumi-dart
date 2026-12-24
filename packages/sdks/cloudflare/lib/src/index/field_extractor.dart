@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'field_extractor_args.dart';
 import 'field_extractor_rule.dart';
 import 'field_extractor_state.dart';
@@ -193,6 +194,7 @@ import 'field_extractor_state.dart';
 class FieldExtractor extends pulumi.CustomResource {
   /// Cloudflare account ID.
   late final pulumi.Output<String> accountId;
+
   /// Extractor type.
   late final pulumi.Output<String> extractor;
   late final pulumi.Output<List<FieldExtractorRule>> rules;
@@ -206,14 +208,20 @@ class FieldExtractor extends pulumi.CustomResource {
     FieldExtractorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/fieldExtractor:FieldExtractor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/fieldExtractor:FieldExtractor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     extractor = registerOutput<String>('extractor');
-    rules = registerOutput<List<FieldExtractorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FieldExtractorRule>(guardedValue, (value) => FieldExtractorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FieldExtractorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FieldExtractorRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [FieldExtractor] resource's state with the given [name] and [id].
@@ -235,14 +243,20 @@ class FieldExtractor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/fieldExtractor:FieldExtractor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/fieldExtractor:FieldExtractor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     extractor = registerOutput<String>('extractor');
-    rules = registerOutput<List<FieldExtractorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FieldExtractorRule>(guardedValue, (value) => FieldExtractorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FieldExtractorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FieldExtractorRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FieldExtractor] resource.
@@ -256,6 +270,12 @@ class FieldExtractor extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     extractor = registerOutput<String>('extractor');
-    rules = registerOutput<List<FieldExtractorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FieldExtractorRule>(guardedValue, (value) => FieldExtractorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FieldExtractorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FieldExtractorRule.fromMap),
+      ),
+    );
   }
 }

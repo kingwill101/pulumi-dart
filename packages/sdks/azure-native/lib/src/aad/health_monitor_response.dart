@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Health Monitor Description
-class HealthMonitorResponse {
+class const HealthMonitorResponse({
   /// Health Monitor Details
-  final pulumi.Input<String> details;
+  required final pulumi.Input<String> details,
+
   /// Health Monitor Id
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Health Monitor Name
-  final pulumi.Input<String> name;
-
-  /// Creates a new [HealthMonitorResponse].
-  /// [details] Health Monitor Details
-  /// [id] Health Monitor Id
-  /// [name] Health Monitor Name
-  const HealthMonitorResponse({
-    required this.details,
-    required this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'details': details,
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'details': details, 'id': id, 'name': name};
   }
 
-  factory HealthMonitorResponse.fromMap(Map<String, dynamic> map) {
-    return HealthMonitorResponse(
-      details: pulumi.Input.fromValue(map['details'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeInput(map['details'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

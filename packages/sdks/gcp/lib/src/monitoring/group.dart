@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_state.dart';
 
@@ -313,23 +314,29 @@ class Group extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-assigned name for this group, used only for display
   /// purposes.
   late final pulumi.Output<String> displayName;
+
   /// The filter used to determine which monitored resources
   /// belong to this group.
   late final pulumi.Output<String> filter;
+
   /// If true, the members of this group are considered to be a
   /// cluster. The system can perform additional analysis on
   /// groups that are clusters.
   late final pulumi.Output<bool?> isCluster;
+
   /// A unique identifier for this group. The format is
   /// "projects/{project_id_or_number}/groups/{group_id}".
   late final pulumi.Output<String> name;
+
   /// The name of the group's parent, if it has one. The format is
   /// "projects/{project_id_or_number}/groups/{group_id}". For
   /// groups with no parent, parentName is the empty string, "".
   late final pulumi.Output<String?> parentName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -338,16 +345,13 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_monitoring_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:monitoring/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:monitoring/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     filter = registerOutput<String>('filter');
@@ -376,11 +380,11 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:monitoring/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     filter = registerOutput<String>('filter');
@@ -403,7 +407,7 @@ class Group extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     filter = registerOutput<String>('filter');
     isCluster = registerOutput<bool?>('isCluster');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentName = registerOutput<String?>('parentName');
     project = registerOutput<String>('project');
   }

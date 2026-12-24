@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schedule
-enum ReplicationSchedule implements pulumi.PulumiEnum<String> {
+enum ReplicationSchedule(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   value10minutely("_10minutely"),
   valueHourly("hourly"),
   valueDaily("daily");
 
-  const ReplicationSchedule(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReplicationSchedule fromValue(String value) {
-    for (final item in ReplicationSchedule.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReplicationSchedule value: $value');
-  }
+  static ReplicationSchedule fromValue(String value) => switch (value) {
+    "_10minutely" => .value10minutely,
+    "hourly" => .valueHourly,
+    "daily" => .valueDaily,
+    _ => throw ArgumentError('Unknown ReplicationSchedule value: $value'),
+  };
 }

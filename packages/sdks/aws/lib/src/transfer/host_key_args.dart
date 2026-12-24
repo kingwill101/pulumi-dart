@@ -6,37 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HostKey.
 /// {@endtemplate}
 /// {@macro pulumi_transfer_host_key_host_key_args_doc}
-class HostKeyArgs {
+class const HostKeyArgs({
   /// Text description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Private key portion of an SSH key pair.
-  final pulumi.Input<String?>? hostKeyBody;
+  final pulumi.Input<String?>? hostKeyBody,
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Write-only private key portion of an SSH key pair, guaranteed not to be written to plan or state artifacts. One of `hostKeyBody` or `hostKeyBodyWo` must be configured.
-  final pulumi.Input<String?>? hostKeyBodyWo;
+  final pulumi.Input<String?>? hostKeyBodyWo,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Server ID.
-  final pulumi.Input<String> serverId;
+  required final pulumi.Input<String> serverId,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [HostKeyArgs].
-  /// [description] Text description.
-  /// [hostKeyBody] Private key portion of an SSH key pair.
-  /// [hostKeyBodyWo] **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serverId] Server ID.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const HostKeyArgs({
-    this.description,
-    this.hostKeyBody,
-    this.hostKeyBodyWo,
-    this.region,
-    required this.serverId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -48,14 +37,26 @@ class HostKeyArgs {
     };
   }
 
-  factory HostKeyArgs.fromMap(Map<String, dynamic> map) {
-    return HostKeyArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostKeyBody: (() { final guardedValue = map['hostKeyBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostKeyBodyWo: (() { final guardedValue = map['hostKeyBodyWo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      hostKeyBody: pulumi.decodeOptionalInput(
+        map['hostKeyBody'],
+        pulumi.decodeString,
+      ),
+      hostKeyBodyWo: pulumi.decodeOptionalInput(
+        map['hostKeyBodyWo'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

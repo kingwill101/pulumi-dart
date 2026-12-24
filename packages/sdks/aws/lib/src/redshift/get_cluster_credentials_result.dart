@@ -1,46 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getClusterCredentials.
-class GetClusterCredentialsResult {
-  final bool? autoCreate;
-  final String? clusterIdentifier;
-  final List<String>? dbGroups;
-  final String? dbName;
+class const GetClusterCredentialsResult({
+  final bool? autoCreate,
+  final String? clusterIdentifier,
+  final List<String>? dbGroups,
+  final String? dbName,
+
   /// Temporary password that authorizes the user name returned by `dbUser` to log on to the database `dbName`.
-  final String? dbPassword;
-  final String? dbUser;
-  final int? durationSeconds;
+  final String? dbPassword,
+  final String? dbUser,
+  final int? durationSeconds,
+
   /// Date and time the password in `dbPassword` expires.
-  final String? expiration;
+  final String? expiration,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-
-  /// Creates a new [GetClusterCredentialsResult].
-  /// [autoCreate] Optional.
-  /// [clusterIdentifier] Optional.
-  /// [dbGroups] Optional.
-  /// [dbName] Optional.
-  /// [dbPassword] Temporary password that authorizes the user name returned by `dbUser` to log on to the database `dbName`.
-  /// [dbUser] Optional.
-  /// [durationSeconds] Optional.
-  /// [expiration] Date and time the password in `dbPassword` expires.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  const GetClusterCredentialsResult({
-    this.autoCreate,
-    this.clusterIdentifier,
-    this.dbGroups,
-    this.dbName,
-    this.dbPassword,
-    this.dbUser,
-    this.durationSeconds,
-    this.expiration,
-    this.id,
-    this.region,
-  });
-
+  final String? id,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoCreate': ?autoCreate,
@@ -56,18 +36,27 @@ class GetClusterCredentialsResult {
     };
   }
 
-  factory GetClusterCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return GetClusterCredentialsResult(
-      autoCreate: (() { final guardedValue = map['autoCreate']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      clusterIdentifier: (() { final guardedValue = map['clusterIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbGroups: (() { final guardedValue = map['dbGroups']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      dbName: (() { final guardedValue = map['dbName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbPassword: (() { final guardedValue = map['dbPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbUser: (() { final guardedValue = map['dbUser']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      durationSeconds: (() { final guardedValue = map['durationSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      expiration: (() { final guardedValue = map['expiration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoCreate: pulumi.decodeOptional(map['autoCreate'], pulumi.decodeBool),
+      clusterIdentifier: pulumi.decodeOptional(
+        map['clusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbGroups: pulumi.decodeOptional(
+        map['dbGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dbName: pulumi.decodeOptional(map['dbName'], pulumi.decodeString),
+      dbPassword: pulumi.decodeOptional(map['dbPassword'], pulumi.decodeString),
+      dbUser: pulumi.decodeOptional(map['dbUser'], pulumi.decodeString),
+      durationSeconds: pulumi.decodeOptional(
+        map['durationSeconds'],
+        pulumi.decodeInt,
+      ),
+      expiration: pulumi.decodeOptional(map['expiration'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

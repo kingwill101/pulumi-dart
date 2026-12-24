@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGlobalSchema.
-class GetGlobalSchemaResult {
+class const GetGlobalSchemaResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Free-form schema entity description.
-  final String? description;
+  final String? description,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The provisioning state
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Schema Type. Immutable.
-  final String? schemaType;
+  final String? schemaType,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Json-encoded string for non json-based schema.
-  final dynamic value;
-
-  /// Creates a new [GetGlobalSchemaResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [description] Free-form schema entity description.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [provisioningState] The provisioning state
-  /// [schemaType] Schema Type. Immutable.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [value] Json-encoded string for non json-based schema.
-  const GetGlobalSchemaResult({
-    this.azureApiVersion,
-    this.description,
-    this.id,
-    this.name,
-    this.provisioningState,
-    this.schemaType,
-    this.type,
-    this.value,
-  });
-
+  final dynamic value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -53,16 +41,25 @@ class GetGlobalSchemaResult {
     };
   }
 
-  factory GetGlobalSchemaResult.fromMap(Map<String, dynamic> map) {
-    return GetGlobalSchemaResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      schemaType: (() { final guardedValue = map['schemaType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeOptional(map['schemaType'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], (value) => value),
     );
   }
 }

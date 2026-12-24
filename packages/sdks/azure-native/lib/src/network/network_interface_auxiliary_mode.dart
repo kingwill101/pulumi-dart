@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auxiliary mode of Network Interface resource.
-enum NetworkInterfaceAuxiliaryMode implements pulumi.PulumiEnum<String> {
+enum NetworkInterfaceAuxiliaryMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueMaxConnections("MaxConnections"),
   valueFloating("Floating"),
   valueAcceleratedConnections("AcceleratedConnections");
 
-  const NetworkInterfaceAuxiliaryMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkInterfaceAuxiliaryMode fromValue(String value) {
-    for (final item in NetworkInterfaceAuxiliaryMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkInterfaceAuxiliaryMode value: $value');
-  }
+  static NetworkInterfaceAuxiliaryMode fromValue(String value) =>
+      switch (value) {
+        "None" => .valueNone,
+        "MaxConnections" => .valueMaxConnections,
+        "Floating" => .valueFloating,
+        "AcceleratedConnections" => .valueAcceleratedConnections,
+        _ => throw ArgumentError(
+          'Unknown NetworkInterfaceAuxiliaryMode value: $value',
+        ),
+      };
 }

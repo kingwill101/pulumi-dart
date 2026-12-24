@@ -1,39 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_statement_regex_match_statement_field_to_match_cookies_match_pattern.dart';
 
-class WebAclRuleStatementRegexMatchStatementFieldToMatchCookies {
+class const WebAclRuleStatementRegexMatchStatementFieldToMatchCookies({
   /// Cookies to inspect. See Cookies Match Pattern below.
-  final pulumi.Input<List<WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern>?>? matchPatterns;
+  final pulumi.Input<
+    List<WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern>?
+  >?
+  matchPatterns,
+
   /// Parts of the cookies to inspect. Valid values: `ALL`, `KEY`, `VALUE`.
-  final pulumi.Input<String> matchScope;
+  required final pulumi.Input<String> matchScope,
+
   /// How to handle requests with cookies larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`.
-  final pulumi.Input<String> oversizeHandling;
-
-  /// Creates a new [WebAclRuleStatementRegexMatchStatementFieldToMatchCookies].
-  /// [matchPatterns] Cookies to inspect. See Cookies Match Pattern below.
-  /// [matchScope] Parts of the cookies to inspect. Valid values: `ALL`, `KEY`, `VALUE`.
-  /// [oversizeHandling] How to handle requests with cookies larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`.
-  const WebAclRuleStatementRegexMatchStatementFieldToMatchCookies({
-    this.matchPatterns,
-    required this.matchScope,
-    required this.oversizeHandling,
-  });
-
+  required final pulumi.Input<String> oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'matchPatterns': ?pulumi.Input.mapOptionalInputValue<List<WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern>, List<Map<String, dynamic>>>(matchPatterns, (value) => pulumi.Input.encodeList<WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'matchPatterns':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern
+            >,
+            List<Map<String, dynamic>>
+          >(
+            matchPatterns,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'matchScope': matchScope,
       'oversizeHandling': oversizeHandling,
     };
   }
 
-  factory WebAclRuleStatementRegexMatchStatementFieldToMatchCookies.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementRegexMatchStatementFieldToMatchCookies(
-      matchPatterns: (() { final guardedValue = map['matchPatterns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern>(guardedValue, (value) => WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      matchScope: pulumi.Input.fromValue(map['matchScope'] as String),
-      oversizeHandling: pulumi.Input.fromValue(map['oversizeHandling'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchPatterns: pulumi.decodeOptionalInput(
+        map['matchPatterns'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebAclRuleStatementRegexMatchStatementFieldToMatchCookiesMatchPattern
+              .fromMap,
+        ),
+      ),
+      matchScope: pulumi.decodeInput(map['matchScope'], pulumi.decodeString),
+      oversizeHandling: pulumi.decodeInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

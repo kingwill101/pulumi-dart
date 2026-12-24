@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote {
+class const V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote({
   /// SHA256 checksum of the remote file.
-  final pulumi.Input<String?>? sha256Checksum;
+  final pulumi.Input<String?>? sha256Checksum,
+
   /// Required. URI from which to fetch the object. It should contain both the
   /// protocol and path following the format `{protocol}://{location}`.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote].
-  /// [sha256Checksum] SHA256 checksum of the remote file.
-  /// [uri] Required. URI from which to fetch the object. It should contain both the
-  const V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote({
-    this.sha256Checksum,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sha256Checksum': ?sha256Checksum,
-      'uri': uri,
-    };
+    return <String, dynamic>{'sha256Checksum': ?sha256Checksum, 'uri': uri};
   }
 
-  factory V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote.fromMap(Map<String, dynamic> map) {
-    return V2PolicyOrchestratorForOrganizationOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgRpmSourceRemote(
-      sha256Checksum: (() { final guardedValue = map['sha256Checksum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sha256Checksum: pulumi.decodeOptionalInput(
+        map['sha256Checksum'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

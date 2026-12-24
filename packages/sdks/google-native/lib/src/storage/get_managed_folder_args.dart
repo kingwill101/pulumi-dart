@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedFolder.
 /// {@endtemplate}
 /// {@macro pulumi_storage_v1_get_managed_folder_args_doc}
-class GetManagedFolderArgs {
-  final pulumi.Input<String> bucket;
-  final pulumi.Input<String?>? ifMetagenerationMatch;
-  final pulumi.Input<String?>? ifMetagenerationNotMatch;
-  final pulumi.Input<String> managedFolder;
-
-  /// Creates a new [GetManagedFolderArgs].
-  /// [bucket] Required.
-  /// [ifMetagenerationMatch] Optional.
-  /// [ifMetagenerationNotMatch] Optional.
-  /// [managedFolder] Required.
-  const GetManagedFolderArgs({
-    required this.bucket,
-    this.ifMetagenerationMatch,
-    this.ifMetagenerationNotMatch,
-    required this.managedFolder,
-  });
-
+class const GetManagedFolderArgs({
+  required final pulumi.Input<String> bucket,
+  final pulumi.Input<String?>? ifMetagenerationMatch,
+  final pulumi.Input<String?>? ifMetagenerationNotMatch,
+  required final pulumi.Input<String> managedFolder,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -33,12 +21,21 @@ class GetManagedFolderArgs {
     };
   }
 
-  factory GetManagedFolderArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedFolderArgs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      ifMetagenerationMatch: (() { final guardedValue = map['ifMetagenerationMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ifMetagenerationNotMatch: (() { final guardedValue = map['ifMetagenerationNotMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedFolder: pulumi.Input.fromValue(map['managedFolder'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      ifMetagenerationMatch: pulumi.decodeOptionalInput(
+        map['ifMetagenerationMatch'],
+        pulumi.decodeString,
+      ),
+      ifMetagenerationNotMatch: pulumi.decodeOptionalInput(
+        map['ifMetagenerationNotMatch'],
+        pulumi.decodeString,
+      ),
+      managedFolder: pulumi.decodeInput(
+        map['managedFolder'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

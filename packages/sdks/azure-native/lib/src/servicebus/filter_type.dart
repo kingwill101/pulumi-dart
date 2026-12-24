@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Filter type that is evaluated against a BrokeredMessage.
-enum FilterType implements pulumi.PulumiEnum<String> {
+enum FilterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSqlFilter("SqlFilter"),
   valueCorrelationFilter("CorrelationFilter");
 
-  const FilterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FilterType fromValue(String value) {
-    for (final item in FilterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FilterType value: $value');
-  }
+  static FilterType fromValue(String value) => switch (value) {
+    "SqlFilter" => .valueSqlFilter,
+    "CorrelationFilter" => .valueCorrelationFilter,
+    _ => throw ArgumentError('Unknown FilterType value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'disk_async_replication_args.dart';
 import 'disk_async_replication_secondary_disk.dart';
 import 'disk_async_replication_state.dart';
@@ -269,8 +270,10 @@ class DiskAsyncReplication extends pulumi.CustomResource {
   ///
   /// The `secondaryDisk` block includes:
   late final pulumi.Output<String> deletionPolicy;
+
   /// The primary disk (source of replication).
   late final pulumi.Output<String> primaryDisk;
+
   /// The secondary disk (target of replication). You can specify only one value. Structure is documented below.
   late final pulumi.Output<DiskAsyncReplicationSecondaryDisk> secondaryDisk;
 
@@ -283,14 +286,20 @@ class DiskAsyncReplication extends pulumi.CustomResource {
     DiskAsyncReplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/diskAsyncReplication:DiskAsyncReplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/diskAsyncReplication:DiskAsyncReplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     primaryDisk = registerOutput<String>('primaryDisk');
-    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>('secondaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncReplicationSecondaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>(
+      'secondaryDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskAsyncReplicationSecondaryDisk.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DiskAsyncReplication] resource's state with the given [name] and [id].
@@ -312,14 +321,20 @@ class DiskAsyncReplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/diskAsyncReplication:DiskAsyncReplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/diskAsyncReplication:DiskAsyncReplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     primaryDisk = registerOutput<String>('primaryDisk');
-    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>('secondaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncReplicationSecondaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>(
+      'secondaryDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskAsyncReplicationSecondaryDisk.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DiskAsyncReplication] resource.
@@ -333,6 +348,12 @@ class DiskAsyncReplication extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     primaryDisk = registerOutput<String>('primaryDisk');
-    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>('secondaryDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DiskAsyncReplicationSecondaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secondaryDisk = registerOutput<DiskAsyncReplicationSecondaryDisk>(
+      'secondaryDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DiskAsyncReplicationSecondaryDisk.fromMap,
+      ),
+    );
   }
 }

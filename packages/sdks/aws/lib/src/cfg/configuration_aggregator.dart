@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_aggregator_account_aggregation_source.dart';
 import 'configuration_aggregator_args.dart';
 import 'configuration_aggregator_organization_aggregation_source.dart';
@@ -514,19 +515,29 @@ import 'configuration_aggregator_state.dart';
 /// ```
 class ConfigurationAggregator extends pulumi.CustomResource {
   /// The account(s) to aggregate config data from as documented below.
-  late final pulumi.Output<ConfigurationAggregatorAccountAggregationSource?> accountAggregationSource;
+  late final pulumi.Output<ConfigurationAggregatorAccountAggregationSource?>
+  accountAggregationSource;
+
   /// The ARN of the aggregator
   late final pulumi.Output<String> arn;
+
   /// The name of the configuration aggregator.
   late final pulumi.Output<String> name;
+
   /// The organization to aggregate config data from as documented below.
-  late final pulumi.Output<ConfigurationAggregatorOrganizationAggregationSource?> organizationAggregationSource;
+  late final pulumi.Output<
+    ConfigurationAggregatorOrganizationAggregationSource?
+  >
+  organizationAggregationSource;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// Either `accountAggregationSource` or `organizationAggregationSource` must be specified.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -539,18 +550,44 @@ class ConfigurationAggregator extends pulumi.CustomResource {
     ConfigurationAggregatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/configurationAggregator:ConfigurationAggregator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    accountAggregationSource = registerOutput<ConfigurationAggregatorAccountAggregationSource?>('accountAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorAccountAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cfg/configurationAggregator:ConfigurationAggregator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    accountAggregationSource =
+        registerOutput<ConfigurationAggregatorAccountAggregationSource?>(
+          'accountAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorAccountAggregationSource.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    organizationAggregationSource = registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>('organizationAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorOrganizationAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    organizationAggregationSource =
+        registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>(
+          'organizationAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorOrganizationAggregationSource.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ConfigurationAggregator] resource's state with the given [name] and [id].
@@ -572,18 +609,44 @@ class ConfigurationAggregator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/configurationAggregator:ConfigurationAggregator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accountAggregationSource = registerOutput<ConfigurationAggregatorAccountAggregationSource?>('accountAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorAccountAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cfg/configurationAggregator:ConfigurationAggregator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accountAggregationSource =
+        registerOutput<ConfigurationAggregatorAccountAggregationSource?>(
+          'accountAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorAccountAggregationSource.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    organizationAggregationSource = registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>('organizationAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorOrganizationAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    organizationAggregationSource =
+        registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>(
+          'organizationAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorOrganizationAggregationSource.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ConfigurationAggregator] resource.
@@ -595,12 +658,38 @@ class ConfigurationAggregator extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accountAggregationSource = registerOutput<ConfigurationAggregatorAccountAggregationSource?>('accountAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorAccountAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accountAggregationSource =
+        registerOutput<ConfigurationAggregatorAccountAggregationSource?>(
+          'accountAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorAccountAggregationSource.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
-    organizationAggregationSource = registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>('organizationAggregationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAggregatorOrganizationAggregationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    organizationAggregationSource =
+        registerOutput<ConfigurationAggregatorOrganizationAggregationSource?>(
+          'organizationAggregationSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationAggregatorOrganizationAggregationSource.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

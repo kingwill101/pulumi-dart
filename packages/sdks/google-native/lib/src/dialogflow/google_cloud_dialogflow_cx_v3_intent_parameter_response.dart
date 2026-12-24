@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an intent parameter.
-class GoogleCloudDialogflowCxV3IntentParameterResponse {
+class const GoogleCloudDialogflowCxV3IntentParameterResponse({
   /// The entity type of the parameter. Format: `projects/-/locations/-/agents/-/entityTypes/` for system entity types (for example, `projects/-/locations/-/agents/-/entityTypes/sys.date`), or `projects//locations//agents//entityTypes/` for developer entity types.
-  final pulumi.Input<String> entityType;
+  required final pulumi.Input<String> entityType,
+
   /// Indicates whether the parameter represents a list of values.
-  final pulumi.Input<bool> isList;
+  required final pulumi.Input<bool> isList,
+
   /// Indicates whether the parameter content should be redacted in log. If redaction is enabled, the parameter content will be replaced by parameter name during logging. Note: the parameter content is subject to redaction if either parameter level redaction or entity type level redaction is enabled.
-  final pulumi.Input<bool> redact;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3IntentParameterResponse].
-  /// [entityType] The entity type of the parameter. Format: `projects/-/locations/-/agents/-/entityTypes/` for system entity types (for example, `projects/-/locations/-/agents/-/entityTypes/sys.date`), or `projects//locations//agents//entityTypes/` for developer entity types.
-  /// [isList] Indicates whether the parameter represents a list of values.
-  /// [redact] Indicates whether the parameter content should be redacted in log. If redaction is enabled, the parameter content will be replaced by parameter name during logging. Note: the parameter content is subject to redaction if either parameter level redaction or entity type level redaction is enabled.
-  const GoogleCloudDialogflowCxV3IntentParameterResponse({
-    required this.entityType,
-    required this.isList,
-    required this.redact,
-  });
-
+  required final pulumi.Input<bool> redact,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityType': entityType,
@@ -29,11 +21,11 @@ class GoogleCloudDialogflowCxV3IntentParameterResponse {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3IntentParameterResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3IntentParameterResponse(
-      entityType: pulumi.Input.fromValue(map['entityType'] as String),
-      isList: pulumi.Input.fromValue(map['isList'] as bool),
-      redact: pulumi.Input.fromValue(map['redact'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityType: pulumi.decodeInput(map['entityType'], pulumi.decodeString),
+      isList: pulumi.decodeInput(map['isList'], pulumi.decodeBool),
+      redact: pulumi.decodeInput(map['redact'], pulumi.decodeBool),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The algorithm used to generate the referenced DNSKEY.
-enum DsRecordAlgorithm implements pulumi.PulumiEnum<String> {
+enum DsRecordAlgorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   algorithmUnspecified("ALGORITHM_UNSPECIFIED"),
   rsamd5("RSAMD5"),
   dh("DH"),
@@ -21,16 +22,25 @@ enum DsRecordAlgorithm implements pulumi.PulumiEnum<String> {
   privatedns("PRIVATEDNS"),
   privateoid("PRIVATEOID");
 
-  const DsRecordAlgorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DsRecordAlgorithm fromValue(String value) {
-    for (final item in DsRecordAlgorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DsRecordAlgorithm value: $value');
-  }
+  static DsRecordAlgorithm fromValue(String value) => switch (value) {
+    "ALGORITHM_UNSPECIFIED" => .algorithmUnspecified,
+    "RSAMD5" => .rsamd5,
+    "DH" => .dh,
+    "DSA" => .dsa,
+    "ECC" => .ecc,
+    "RSASHA1" => .rsasha1,
+    "DSANSEC3SHA1" => .dsansec3sha1,
+    "RSASHA1NSEC3SHA1" => .rsasha1nsec3sha1,
+    "RSASHA256" => .rsasha256,
+    "RSASHA512" => .rsasha512,
+    "ECCGOST" => .eccgost,
+    "ECDSAP256SHA256" => .ecdsap256sha256,
+    "ECDSAP384SHA384" => .ecdsap384sha384,
+    "ED25519" => .ed25519,
+    "ED448" => .ed448,
+    "INDIRECT" => .indirect,
+    "PRIVATEDNS" => .privatedns,
+    "PRIVATEOID" => .privateoid,
+    _ => throw ArgumentError('Unknown DsRecordAlgorithm value: $value'),
+  };
 }

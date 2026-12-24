@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailWordPolicyConfigWordsConfig {
+class const GuardrailWordPolicyConfigWordsConfig({
   /// Action to take when harmful content is detected in the input. Valid values: `BLOCK`, `NONE`.
-  final pulumi.Input<String?>? inputAction;
+  final pulumi.Input<String?>? inputAction,
+
   /// Whether to enable guardrail evaluation on the input. When disabled, you aren't charged for the evaluation.
-  final pulumi.Input<bool?>? inputEnabled;
+  final pulumi.Input<bool?>? inputEnabled,
+
   /// Action to take when harmful content is detected in the output. Valid values: `BLOCK`, `NONE`.
-  final pulumi.Input<String?>? outputAction;
+  final pulumi.Input<String?>? outputAction,
+
   /// Whether to enable guardrail evaluation on the output. When disabled, you aren't charged for the evaluation.
-  final pulumi.Input<bool?>? outputEnabled;
+  final pulumi.Input<bool?>? outputEnabled,
+
   /// Custom word text.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [GuardrailWordPolicyConfigWordsConfig].
-  /// [inputAction] Action to take when harmful content is detected in the input. Valid values: `BLOCK`, `NONE`.
-  /// [inputEnabled] Whether to enable guardrail evaluation on the input. When disabled, you aren't charged for the evaluation.
-  /// [outputAction] Action to take when harmful content is detected in the output. Valid values: `BLOCK`, `NONE`.
-  /// [outputEnabled] Whether to enable guardrail evaluation on the output. When disabled, you aren't charged for the evaluation.
-  /// [text] Custom word text.
-  const GuardrailWordPolicyConfigWordsConfig({
-    this.inputAction,
-    this.inputEnabled,
-    this.outputAction,
-    this.outputEnabled,
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputAction': ?inputAction,
@@ -38,13 +28,25 @@ class GuardrailWordPolicyConfigWordsConfig {
     };
   }
 
-  factory GuardrailWordPolicyConfigWordsConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailWordPolicyConfigWordsConfig(
-      inputAction: (() { final guardedValue = map['inputAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputEnabled: (() { final guardedValue = map['inputEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      outputAction: (() { final guardedValue = map['outputAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outputEnabled: (() { final guardedValue = map['outputEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputAction: pulumi.decodeOptionalInput(
+        map['inputAction'],
+        pulumi.decodeString,
+      ),
+      inputEnabled: pulumi.decodeOptionalInput(
+        map['inputEnabled'],
+        pulumi.decodeBool,
+      ),
+      outputAction: pulumi.decodeOptionalInput(
+        map['outputAction'],
+        pulumi.decodeString,
+      ),
+      outputEnabled: pulumi.decodeOptionalInput(
+        map['outputEnabled'],
+        pulumi.decodeBool,
+      ),
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

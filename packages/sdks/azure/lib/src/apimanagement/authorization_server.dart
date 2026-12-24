@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorization_server_args.dart';
 import 'authorization_server_state.dart';
 import 'authorization_server_token_body_parameter.dart';
@@ -235,46 +236,65 @@ import 'authorization_server_token_body_parameter.dart';
 class AuthorizationServer extends pulumi.CustomResource {
   /// The name of the API Management Service in which this Authorization Server should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The OAUTH Authorization Endpoint.
   late final pulumi.Output<String> authorizationEndpoint;
+
   /// The HTTP Verbs supported by the Authorization Endpoint. Possible values are `DELETE`, `GET`, `HEAD`, `OPTIONS`, `PATCH`, `POST`, `PUT` and `TRACE`.
   ///
   /// &gt; **Note:** `GET` must always be present.
   late final pulumi.Output<List<String>> authorizationMethods;
+
   /// The mechanism by which Access Tokens are passed to the API. Possible values are `authorizationHeader` and `query`.
   late final pulumi.Output<List<String>?> bearerTokenSendingMethods;
+
   /// The Authentication Methods supported by the Token endpoint of this Authorization Server.. Possible values are `Basic` and `Body`.
   late final pulumi.Output<List<String>?> clientAuthenticationMethods;
+
   /// The Client/App ID registered with this Authorization Server.
   late final pulumi.Output<String> clientId;
+
   /// The URI of page where Client/App Registration is performed for this Authorization Server.
   late final pulumi.Output<String> clientRegistrationEndpoint;
+
   /// The Client/App Secret registered with this Authorization Server.
   late final pulumi.Output<String?> clientSecret;
+
   /// The Default Scope used when requesting an Access Token, specified as a string containing space-delimited values.
   late final pulumi.Output<String?> defaultScope;
+
   /// A description of the Authorization Server, which may contain HTML formatting tags.
   late final pulumi.Output<String?> description;
+
   /// The user-friendly name of this Authorization Server.
   late final pulumi.Output<String> displayName;
+
   /// Form of Authorization Grants required when requesting an Access Token. Possible values are `authorizationCode`, `clientCredentials`, `implicit` and `resourceOwnerPassword`.
   late final pulumi.Output<List<String>> grantTypes;
+
   /// The name of this Authorization Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The password associated with the Resource Owner.
   ///
   /// &gt; **Note:** This can only be specified when `grantType` includes `resourceOwnerPassword`.
   late final pulumi.Output<String?> resourceOwnerPassword;
+
   /// The username associated with the Resource Owner.
   ///
   /// &gt; **Note:** This can only be specified when `grantType` includes `resourceOwnerPassword`.
   late final pulumi.Output<String?> resourceOwnerUsername;
+
   /// Does this Authorization Server support State? If this is set to `true` the client may use the state parameter to raise protocol security.
   late final pulumi.Output<bool?> supportState;
+
   /// A `tokenBodyParameter` block as defined below.
-  late final pulumi.Output<List<AuthorizationServerTokenBodyParameter>?> tokenBodyParameters;
+  late final pulumi.Output<List<AuthorizationServerTokenBodyParameter>?>
+  tokenBodyParameters;
+
   /// The OAUTH Token Endpoint.
   late final pulumi.Output<String?> tokenEndpoint;
 
@@ -287,30 +307,72 @@ class AuthorizationServer extends pulumi.CustomResource {
     AuthorizationServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/authorizationServer:AuthorizationServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['clientSecret', 'resourceOwnerPassword'],
-        ) {
+         'azure:apimanagement/authorizationServer:AuthorizationServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'clientSecret',
+           'resourceOwnerPassword',
+         ],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     authorizationEndpoint = registerOutput<String>('authorizationEndpoint');
-    authorizationMethods = registerOutput<List<String>>('authorizationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bearerTokenSendingMethods = registerOutput<List<String>?>('bearerTokenSendingMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    clientAuthenticationMethods = registerOutput<List<String>?>('clientAuthenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationMethods = registerOutput<List<String>>(
+      'authorizationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bearerTokenSendingMethods = registerOutput<List<String>?>(
+      'bearerTokenSendingMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    clientAuthenticationMethods = registerOutput<List<String>?>(
+      'clientAuthenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
-    clientRegistrationEndpoint = registerOutput<String>('clientRegistrationEndpoint');
+    clientRegistrationEndpoint = registerOutput<String>(
+      'clientRegistrationEndpoint',
+    );
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
     defaultScope = registerOutput<String?>('defaultScope');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    resourceOwnerPassword = registerOutput<String?>('resourceOwnerPassword', isSecret: true);
+    resourceOwnerPassword = registerOutput<String?>(
+      'resourceOwnerPassword',
+      isSecret: true,
+    );
     resourceOwnerUsername = registerOutput<String?>('resourceOwnerUsername');
     supportState = registerOutput<bool?>('supportState');
-    tokenBodyParameters = registerOutput<List<AuthorizationServerTokenBodyParameter>?>('tokenBodyParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorizationServerTokenBodyParameter>(guardedValue, (value) => AuthorizationServerTokenBodyParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    tokenBodyParameters =
+        registerOutput<List<AuthorizationServerTokenBodyParameter>?>(
+          'tokenBodyParameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AuthorizationServerTokenBodyParameter.fromMap,
+            ),
+          ),
+        );
     tokenEndpoint = registerOutput<String?>('tokenEndpoint');
   }
 
@@ -333,29 +395,68 @@ class AuthorizationServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/authorizationServer:AuthorizationServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/authorizationServer:AuthorizationServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     authorizationEndpoint = registerOutput<String>('authorizationEndpoint');
-    authorizationMethods = registerOutput<List<String>>('authorizationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bearerTokenSendingMethods = registerOutput<List<String>?>('bearerTokenSendingMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    clientAuthenticationMethods = registerOutput<List<String>?>('clientAuthenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationMethods = registerOutput<List<String>>(
+      'authorizationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bearerTokenSendingMethods = registerOutput<List<String>?>(
+      'bearerTokenSendingMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    clientAuthenticationMethods = registerOutput<List<String>?>(
+      'clientAuthenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
-    clientRegistrationEndpoint = registerOutput<String>('clientRegistrationEndpoint');
+    clientRegistrationEndpoint = registerOutput<String>(
+      'clientRegistrationEndpoint',
+    );
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
     defaultScope = registerOutput<String?>('defaultScope');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    resourceOwnerPassword = registerOutput<String?>('resourceOwnerPassword', isSecret: true);
+    resourceOwnerPassword = registerOutput<String?>(
+      'resourceOwnerPassword',
+      isSecret: true,
+    );
     resourceOwnerUsername = registerOutput<String?>('resourceOwnerUsername');
     supportState = registerOutput<bool?>('supportState');
-    tokenBodyParameters = registerOutput<List<AuthorizationServerTokenBodyParameter>?>('tokenBodyParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorizationServerTokenBodyParameter>(guardedValue, (value) => AuthorizationServerTokenBodyParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    tokenBodyParameters =
+        registerOutput<List<AuthorizationServerTokenBodyParameter>?>(
+          'tokenBodyParameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AuthorizationServerTokenBodyParameter.fromMap,
+            ),
+          ),
+        );
     tokenEndpoint = registerOutput<String?>('tokenEndpoint');
   }
 
@@ -366,27 +467,69 @@ class AuthorizationServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientSecret', 'resourceOwnerPassword'],
+        additionalSecretOutputs: const [
+          'clientSecret',
+          'resourceOwnerPassword',
+        ],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     authorizationEndpoint = registerOutput<String>('authorizationEndpoint');
-    authorizationMethods = registerOutput<List<String>>('authorizationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    bearerTokenSendingMethods = registerOutput<List<String>?>('bearerTokenSendingMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    clientAuthenticationMethods = registerOutput<List<String>?>('clientAuthenticationMethods', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authorizationMethods = registerOutput<List<String>>(
+      'authorizationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    bearerTokenSendingMethods = registerOutput<List<String>?>(
+      'bearerTokenSendingMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    clientAuthenticationMethods = registerOutput<List<String>?>(
+      'clientAuthenticationMethods',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
-    clientRegistrationEndpoint = registerOutput<String>('clientRegistrationEndpoint');
+    clientRegistrationEndpoint = registerOutput<String>(
+      'clientRegistrationEndpoint',
+    );
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
     defaultScope = registerOutput<String?>('defaultScope');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    resourceOwnerPassword = registerOutput<String?>('resourceOwnerPassword', isSecret: true);
+    resourceOwnerPassword = registerOutput<String?>(
+      'resourceOwnerPassword',
+      isSecret: true,
+    );
     resourceOwnerUsername = registerOutput<String?>('resourceOwnerUsername');
     supportState = registerOutput<bool?>('supportState');
-    tokenBodyParameters = registerOutput<List<AuthorizationServerTokenBodyParameter>?>('tokenBodyParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthorizationServerTokenBodyParameter>(guardedValue, (value) => AuthorizationServerTokenBodyParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    tokenBodyParameters =
+        registerOutput<List<AuthorizationServerTokenBodyParameter>?>(
+          'tokenBodyParameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AuthorizationServerTokenBodyParameter.fromMap,
+            ),
+          ),
+        );
     tokenEndpoint = registerOutput<String?>('tokenEndpoint');
   }
 }

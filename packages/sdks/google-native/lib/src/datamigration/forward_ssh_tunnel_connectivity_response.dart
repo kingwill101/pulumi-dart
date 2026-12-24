@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Forward SSH Tunnel connectivity.
-class ForwardSshTunnelConnectivityResponse {
+class const ForwardSshTunnelConnectivityResponse({
   /// Hostname for the SSH tunnel.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Input only. SSH password.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Port for the SSH tunnel, default value is 22.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Input only. SSH private key.
-  final pulumi.Input<String> privateKey;
+  required final pulumi.Input<String> privateKey,
+
   /// Username for the SSH tunnel.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [ForwardSshTunnelConnectivityResponse].
-  /// [hostname] Hostname for the SSH tunnel.
-  /// [password] Input only. SSH password.
-  /// [port] Port for the SSH tunnel, default value is 22.
-  /// [privateKey] Input only. SSH private key.
-  /// [username] Username for the SSH tunnel.
-  const ForwardSshTunnelConnectivityResponse({
-    required this.hostname,
-    required this.password,
-    required this.port,
-    required this.privateKey,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostname': hostname,
@@ -39,13 +29,13 @@ class ForwardSshTunnelConnectivityResponse {
     };
   }
 
-  factory ForwardSshTunnelConnectivityResponse.fromMap(Map<String, dynamic> map) {
-    return ForwardSshTunnelConnectivityResponse(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

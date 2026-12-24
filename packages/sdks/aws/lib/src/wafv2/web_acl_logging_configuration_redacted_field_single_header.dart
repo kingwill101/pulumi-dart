@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclLoggingConfigurationRedactedFieldSingleHeader {
+class const WebAclLoggingConfigurationRedactedFieldSingleHeader({
   /// Name of the query header to redact. This setting must be provided in lowercase characters.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WebAclLoggingConfigurationRedactedFieldSingleHeader].
-  /// [name] Name of the query header to redact. This setting must be provided in lowercase characters.
-  const WebAclLoggingConfigurationRedactedFieldSingleHeader({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory WebAclLoggingConfigurationRedactedFieldSingleHeader.fromMap(Map<String, dynamic> map) {
-    return WebAclLoggingConfigurationRedactedFieldSingleHeader(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

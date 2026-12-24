@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_prometheus_rule_group_args.dart';
 import 'alert_prometheus_rule_group_rule.dart';
 import 'alert_prometheus_rule_group_state.dart';
@@ -678,22 +679,31 @@ import 'alert_prometheus_rule_group_state.dart';
 class AlertPrometheusRuleGroup extends pulumi.CustomResource {
   /// Specifies the name of the Managed Kubernetes Cluster.
   late final pulumi.Output<String?> clusterName;
+
   /// The description of the Alert Management Prometheus Rule Group.
   late final pulumi.Output<String?> description;
+
   /// Specifies the interval in which to run the Alert Management Prometheus Rule Group represented in ISO 8601 duration format. Possible values are between `PT1M` and `PT15M`.
   late final pulumi.Output<String?> interval;
+
   /// Specifies the Azure Region where the Alert Management Prometheus Rule Group should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Alert Management Prometheus Rule Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group where the Alert Management Prometheus Rule Group should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Is this Alert Management Prometheus Rule Group enabled? Possible values are `true` and `false`.
   late final pulumi.Output<bool?> ruleGroupEnabled;
+
   /// One or more `rule` blocks as defined below.
   late final pulumi.Output<List<AlertPrometheusRuleGroupRule>> rules;
+
   /// Specifies the resource ID of the Azure Monitor Workspace.
   late final pulumi.Output<List<String>> scopes;
+
   /// A mapping of tags to assign to the Alert Management Prometheus Rule Group.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -706,11 +716,11 @@ class AlertPrometheusRuleGroup extends pulumi.CustomResource {
     AlertPrometheusRuleGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/alertPrometheusRuleGroup:AlertPrometheusRuleGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:monitoring/alertPrometheusRuleGroup:AlertPrometheusRuleGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clusterName = registerOutput<String?>('clusterName');
     description = registerOutput<String?>('description');
     interval = registerOutput<String?>('interval');
@@ -718,9 +728,30 @@ class AlertPrometheusRuleGroup extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     ruleGroupEnabled = registerOutput<bool?>('ruleGroupEnabled');
-    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertPrometheusRuleGroupRule>(guardedValue, (value) => AlertPrometheusRuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPrometheusRuleGroupRule.fromMap,
+        ),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AlertPrometheusRuleGroup] resource's state with the given [name] and [id].
@@ -742,11 +773,11 @@ class AlertPrometheusRuleGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/alertPrometheusRuleGroup:AlertPrometheusRuleGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:monitoring/alertPrometheusRuleGroup:AlertPrometheusRuleGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterName = registerOutput<String?>('clusterName');
     description = registerOutput<String?>('description');
     interval = registerOutput<String?>('interval');
@@ -754,9 +785,30 @@ class AlertPrometheusRuleGroup extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     ruleGroupEnabled = registerOutput<bool?>('ruleGroupEnabled');
-    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertPrometheusRuleGroupRule>(guardedValue, (value) => AlertPrometheusRuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPrometheusRuleGroupRule.fromMap,
+        ),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AlertPrometheusRuleGroup] resource.
@@ -772,11 +824,32 @@ class AlertPrometheusRuleGroup extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     interval = registerOutput<String?>('interval');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     ruleGroupEnabled = registerOutput<bool?>('ruleGroupEnabled');
-    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertPrometheusRuleGroupRule>(guardedValue, (value) => AlertPrometheusRuleGroupRule.fromMap((value as Map).cast<String, dynamic>())); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<AlertPrometheusRuleGroupRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AlertPrometheusRuleGroupRule.fromMap,
+        ),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

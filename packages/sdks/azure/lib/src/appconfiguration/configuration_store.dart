@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_store_args.dart';
 import 'configuration_store_encryption.dart';
 import 'configuration_store_identity.dart';
@@ -1059,50 +1060,72 @@ import 'configuration_store_state.dart';
 class ConfigurationStore extends pulumi.CustomResource {
   /// The data plane proxy authentication mode. Possible values are `Local` and `Pass-through`. Defaults to `Local`.
   late final pulumi.Output<String?> dataPlaneProxyAuthenticationMode;
+
   /// Whether data plane proxy private link delegation is enabled. Defaults to `false`.
   ///
   /// &gt; **Note:** `dataPlaneProxyPrivateLinkDelegationEnabled` cannot be set to `true` when `dataPlaneProxyAuthenticationMode` is set to `Local`.
   late final pulumi.Output<bool?> dataPlaneProxyPrivateLinkDelegationEnabled;
+
   /// An `encryption` block as defined below.
   late final pulumi.Output<ConfigurationStoreEncryption?> encryption;
+
   /// The URL of the App Configuration Replica.
   late final pulumi.Output<String> endpoint;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ConfigurationStoreIdentity?> identity;
+
   /// Whether local authentication methods is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> localAuthEnabled;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the App Configuration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `primaryReadKey` block as defined below containing the primary read access key.
-  late final pulumi.Output<List<ConfigurationStorePrimaryReadKey>> primaryReadKeys;
+  late final pulumi.Output<List<ConfigurationStorePrimaryReadKey>>
+  primaryReadKeys;
+
   /// A `primaryWriteKey` block as defined below containing the primary write access key.
-  late final pulumi.Output<List<ConfigurationStorePrimaryWriteKey>> primaryWriteKeys;
+  late final pulumi.Output<List<ConfigurationStorePrimaryWriteKey>>
+  primaryWriteKeys;
+
   /// The Public Network Access setting of the App Configuration. Possible values are `Enabled` and `Disabled`.
   ///
   /// &gt; **Note:** If `publicNetworkAccess` is not specified, the App Configuration will be created as  `Automatic`. However, once a different value is defined, can not be set again as automatic.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Whether Purge Protection is enabled. This field only works for `standard` sku. Defaults to `false`.
   ///
   /// &gt; **Note:** Once Purge Protection has been enabled it's not possible to disable it. Deleting the App Configuration with Purge Protection enabled will schedule the App Configuration to be deleted (which will happen by Azure in the configured number of days).
   late final pulumi.Output<bool?> purgeProtectionEnabled;
+
   /// One or more `replica` blocks as defined below.
   late final pulumi.Output<List<ConfigurationStoreReplica>?> replicas;
+
   /// The name of the resource group in which to create the App Configuration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `secondaryReadKey` block as defined below containing the secondary read access key.
-  late final pulumi.Output<List<ConfigurationStoreSecondaryReadKey>> secondaryReadKeys;
+  late final pulumi.Output<List<ConfigurationStoreSecondaryReadKey>>
+  secondaryReadKeys;
+
   /// A `secondaryWriteKey` block as defined below containing the secondary write access key.
-  late final pulumi.Output<List<ConfigurationStoreSecondaryWriteKey>> secondaryWriteKeys;
+  late final pulumi.Output<List<ConfigurationStoreSecondaryWriteKey>>
+  secondaryWriteKeys;
+
   /// The SKU name of the App Configuration. Possible values are `free`, `developer`, `standard` and `premium`. Defaults to `free`.
   ///
   /// &gt; **Note:** Azure does not support downgrading `sku` to a lower tier, except from `premium` to `standard`. Downgrading will force a new resource to be created.
   late final pulumi.Output<String?> sku;
+
   /// The number of days that items should be retained for once soft-deleted. This field only works for `standard` sku. This value can be between `1` and `7` days. Defaults to `7`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If Purge Protection is enabled, this field can only be configured one time and cannot be updated.
   late final pulumi.Output<int?> softDeleteRetentionDays;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -1115,30 +1138,95 @@ class ConfigurationStore extends pulumi.CustomResource {
     ConfigurationStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/configurationStore:ConfigurationStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    dataPlaneProxyAuthenticationMode = registerOutput<String?>('dataPlaneProxyAuthenticationMode');
-    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>('dataPlaneProxyPrivateLinkDelegationEnabled');
-    encryption = registerOutput<ConfigurationStoreEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appconfiguration/configurationStore:ConfigurationStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    dataPlaneProxyAuthenticationMode = registerOutput<String?>(
+      'dataPlaneProxyAuthenticationMode',
+    );
+    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>(
+      'dataPlaneProxyPrivateLinkDelegationEnabled',
+    );
+    encryption = registerOutput<ConfigurationStoreEncryption?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationStoreEncryption.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<ConfigurationStoreIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ConfigurationStoreIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationStoreIdentity.fromMap),
+    );
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>('primaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryReadKey>(guardedValue, (value) => ConfigurationStorePrimaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>('primaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryWriteKey>(guardedValue, (value) => ConfigurationStorePrimaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>(
+      'primaryReadKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryReadKey.fromMap,
+        ),
+      ),
+    );
+    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>(
+      'primaryWriteKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryWriteKey.fromMap,
+        ),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     purgeProtectionEnabled = registerOutput<bool?>('purgeProtectionEnabled');
-    replicas = registerOutput<List<ConfigurationStoreReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreReplica>(guardedValue, (value) => ConfigurationStoreReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<ConfigurationStoreReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationStoreReplica.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryReadKeys = registerOutput<List<ConfigurationStoreSecondaryReadKey>>('secondaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryReadKey>(guardedValue, (value) => ConfigurationStoreSecondaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    secondaryWriteKeys = registerOutput<List<ConfigurationStoreSecondaryWriteKey>>('secondaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryWriteKey>(guardedValue, (value) => ConfigurationStoreSecondaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryReadKeys =
+        registerOutput<List<ConfigurationStoreSecondaryReadKey>>(
+          'secondaryReadKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryReadKey.fromMap,
+            ),
+          ),
+        );
+    secondaryWriteKeys =
+        registerOutput<List<ConfigurationStoreSecondaryWriteKey>>(
+          'secondaryWriteKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryWriteKey.fromMap,
+            ),
+          ),
+        );
     sku = registerOutput<String?>('sku');
     softDeleteRetentionDays = registerOutput<int?>('softDeleteRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ConfigurationStore] resource's state with the given [name] and [id].
@@ -1160,30 +1248,95 @@ class ConfigurationStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/configurationStore:ConfigurationStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataPlaneProxyAuthenticationMode = registerOutput<String?>('dataPlaneProxyAuthenticationMode');
-    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>('dataPlaneProxyPrivateLinkDelegationEnabled');
-    encryption = registerOutput<ConfigurationStoreEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appconfiguration/configurationStore:ConfigurationStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataPlaneProxyAuthenticationMode = registerOutput<String?>(
+      'dataPlaneProxyAuthenticationMode',
+    );
+    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>(
+      'dataPlaneProxyPrivateLinkDelegationEnabled',
+    );
+    encryption = registerOutput<ConfigurationStoreEncryption?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationStoreEncryption.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<ConfigurationStoreIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ConfigurationStoreIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationStoreIdentity.fromMap),
+    );
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>('primaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryReadKey>(guardedValue, (value) => ConfigurationStorePrimaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>('primaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryWriteKey>(guardedValue, (value) => ConfigurationStorePrimaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>(
+      'primaryReadKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryReadKey.fromMap,
+        ),
+      ),
+    );
+    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>(
+      'primaryWriteKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryWriteKey.fromMap,
+        ),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     purgeProtectionEnabled = registerOutput<bool?>('purgeProtectionEnabled');
-    replicas = registerOutput<List<ConfigurationStoreReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreReplica>(guardedValue, (value) => ConfigurationStoreReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<ConfigurationStoreReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationStoreReplica.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryReadKeys = registerOutput<List<ConfigurationStoreSecondaryReadKey>>('secondaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryReadKey>(guardedValue, (value) => ConfigurationStoreSecondaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    secondaryWriteKeys = registerOutput<List<ConfigurationStoreSecondaryWriteKey>>('secondaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryWriteKey>(guardedValue, (value) => ConfigurationStoreSecondaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryReadKeys =
+        registerOutput<List<ConfigurationStoreSecondaryReadKey>>(
+          'secondaryReadKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryReadKey.fromMap,
+            ),
+          ),
+        );
+    secondaryWriteKeys =
+        registerOutput<List<ConfigurationStoreSecondaryWriteKey>>(
+          'secondaryWriteKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryWriteKey.fromMap,
+            ),
+          ),
+        );
     sku = registerOutput<String?>('sku');
     softDeleteRetentionDays = registerOutput<int?>('softDeleteRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ConfigurationStore] resource.
@@ -1195,24 +1348,89 @@ class ConfigurationStore extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dataPlaneProxyAuthenticationMode = registerOutput<String?>('dataPlaneProxyAuthenticationMode');
-    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>('dataPlaneProxyPrivateLinkDelegationEnabled');
-    encryption = registerOutput<ConfigurationStoreEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataPlaneProxyAuthenticationMode = registerOutput<String?>(
+      'dataPlaneProxyAuthenticationMode',
+    );
+    dataPlaneProxyPrivateLinkDelegationEnabled = registerOutput<bool?>(
+      'dataPlaneProxyPrivateLinkDelegationEnabled',
+    );
+    encryption = registerOutput<ConfigurationStoreEncryption?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationStoreEncryption.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<ConfigurationStoreIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationStoreIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ConfigurationStoreIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationStoreIdentity.fromMap),
+    );
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>('primaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryReadKey>(guardedValue, (value) => ConfigurationStorePrimaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>('primaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStorePrimaryWriteKey>(guardedValue, (value) => ConfigurationStorePrimaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    primaryReadKeys = registerOutput<List<ConfigurationStorePrimaryReadKey>>(
+      'primaryReadKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryReadKey.fromMap,
+        ),
+      ),
+    );
+    primaryWriteKeys = registerOutput<List<ConfigurationStorePrimaryWriteKey>>(
+      'primaryWriteKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationStorePrimaryWriteKey.fromMap,
+        ),
+      ),
+    );
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     purgeProtectionEnabled = registerOutput<bool?>('purgeProtectionEnabled');
-    replicas = registerOutput<List<ConfigurationStoreReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreReplica>(guardedValue, (value) => ConfigurationStoreReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<ConfigurationStoreReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationStoreReplica.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryReadKeys = registerOutput<List<ConfigurationStoreSecondaryReadKey>>('secondaryReadKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryReadKey>(guardedValue, (value) => ConfigurationStoreSecondaryReadKey.fromMap((value as Map).cast<String, dynamic>())); });
-    secondaryWriteKeys = registerOutput<List<ConfigurationStoreSecondaryWriteKey>>('secondaryWriteKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationStoreSecondaryWriteKey>(guardedValue, (value) => ConfigurationStoreSecondaryWriteKey.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryReadKeys =
+        registerOutput<List<ConfigurationStoreSecondaryReadKey>>(
+          'secondaryReadKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryReadKey.fromMap,
+            ),
+          ),
+        );
+    secondaryWriteKeys =
+        registerOutput<List<ConfigurationStoreSecondaryWriteKey>>(
+          'secondaryWriteKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConfigurationStoreSecondaryWriteKey.fromMap,
+            ),
+          ),
+        );
     sku = registerOutput<String?>('sku');
     softDeleteRetentionDays = registerOutput<int?>('softDeleteRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleVisibilityConfig {
+class const WebAclRuleVisibilityConfig({
   /// Whether to enable CloudWatch metrics.
-  final pulumi.Input<bool> cloudwatchMetricsEnabled;
+  required final pulumi.Input<bool> cloudwatchMetricsEnabled,
+
   /// Name of the CloudWatch metric.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// Whether to store sampled requests.
-  final pulumi.Input<bool> sampledRequestsEnabled;
-
-  /// Creates a new [WebAclRuleVisibilityConfig].
-  /// [cloudwatchMetricsEnabled] Whether to enable CloudWatch metrics.
-  /// [metricName] Name of the CloudWatch metric.
-  /// [sampledRequestsEnabled] Whether to store sampled requests.
-  const WebAclRuleVisibilityConfig({
-    required this.cloudwatchMetricsEnabled,
-    required this.metricName,
-    required this.sampledRequestsEnabled,
-  });
-
+  required final pulumi.Input<bool> sampledRequestsEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchMetricsEnabled': cloudwatchMetricsEnabled,
@@ -28,11 +20,17 @@ class WebAclRuleVisibilityConfig {
     };
   }
 
-  factory WebAclRuleVisibilityConfig.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleVisibilityConfig(
-      cloudwatchMetricsEnabled: pulumi.Input.fromValue(map['cloudwatchMetricsEnabled'] as bool),
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      sampledRequestsEnabled: pulumi.Input.fromValue(map['sampledRequestsEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchMetricsEnabled: pulumi.decodeInput(
+        map['cloudwatchMetricsEnabled'],
+        pulumi.decodeBool,
+      ),
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      sampledRequestsEnabled: pulumi.decodeInput(
+        map['sampledRequestsEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

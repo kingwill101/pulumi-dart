@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouteTableRoute {
+class const GetRouteTableRoute({
   /// The destination CIDR to which the route applies.
-  final pulumi.Input<String> addressPrefix;
+  required final pulumi.Input<String> addressPrefix,
+
   /// The name of the Route Table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Contains the IP address packets should be forwarded to.
-  final pulumi.Input<String> nextHopInIpAddress;
+  required final pulumi.Input<String> nextHopInIpAddress,
+
   /// The type of Azure hop the packet should be sent to.
-  final pulumi.Input<String> nextHopType;
-
-  /// Creates a new [GetRouteTableRoute].
-  /// [addressPrefix] The destination CIDR to which the route applies.
-  /// [name] The name of the Route Table.
-  /// [nextHopInIpAddress] Contains the IP address packets should be forwarded to.
-  /// [nextHopType] The type of Azure hop the packet should be sent to.
-  const GetRouteTableRoute({
-    required this.addressPrefix,
-    required this.name,
-    required this.nextHopInIpAddress,
-    required this.nextHopType,
-  });
-
+  required final pulumi.Input<String> nextHopType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': addressPrefix,
@@ -33,12 +24,18 @@ class GetRouteTableRoute {
     };
   }
 
-  factory GetRouteTableRoute.fromMap(Map<String, dynamic> map) {
-    return GetRouteTableRoute(
-      addressPrefix: pulumi.Input.fromValue(map['addressPrefix'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nextHopInIpAddress: pulumi.Input.fromValue(map['nextHopInIpAddress'] as String),
-      nextHopType: pulumi.Input.fromValue(map['nextHopType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nextHopInIpAddress: pulumi.decodeInput(
+        map['nextHopInIpAddress'],
+        pulumi.decodeString,
+      ),
+      nextHopType: pulumi.decodeInput(map['nextHopType'], pulumi.decodeString),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'approval_settings_response.dart';
 import 'governed_service_item_response.dart';
 import 'maintenance_mode_configuration_model_response.dart';
@@ -13,42 +14,61 @@ import 'system_data_response.dart';
 class GetCommunityResult {
   /// Address Space.
   final String? addressSpace;
+
   /// Approval requirements for various actions on the community's resources.
   final ApprovalSettingsResponse? approvalSettings;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Community role assignments
   final List<RoleAssignmentItemResponse>? communityRoleAssignments;
+
   /// DNS Servers.
   final List<String>? dnsServers;
+
   /// SKU of the community's Azure Firewall (Basic, Standard, Premium). Standard is the default
   final String? firewallSku;
+
   /// List of services governed by a community.
   final List<GovernedServiceItemResponse>? governedServiceList;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The managed service identities assigned to this resource.
   final ManagedServiceIdentityResponse? identity;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Maintenance Mode configuration.
   final MaintenanceModeConfigurationModelResponse? maintenanceModeConfiguration;
+
   /// Managed On Behalf Of Configuration.
   final ManagedOnBehalfOfConfigurationResponse? managedOnBehalfOfConfiguration;
+
   /// Managed resource group name.
   final String? managedResourceGroupName;
+
   /// The name of the resource
   final String? name;
+
   /// Policy override setting for the community. Specifies whether to apply enclave-specific policies or disable policy enforcement.
   final String? policyOverride;
+
   /// Provisioning State.
   final String? provisioningState;
+
   /// List of resource ids created by communities.
   final List<String>? resourceCollection;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -73,7 +93,7 @@ class GetCommunityResult {
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetCommunityResult({
+  new({
     this.addressSpace,
     this.approvalSettings,
     this.azureApiVersion,
@@ -101,15 +121,30 @@ class GetCommunityResult {
       'addressSpace': ?addressSpace,
       'approvalSettings': ?approvalSettings?.toMap(),
       'azureApiVersion': ?azureApiVersion,
-      'communityRoleAssignments': ?(() { final guardedValue = communityRoleAssignments; if (guardedValue == null) return null; return pulumi.Input.encodeList<RoleAssignmentItemResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'communityRoleAssignments': ?switch (communityRoleAssignments) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            RoleAssignmentItemResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'dnsServers': ?dnsServers,
       'firewallSku': ?firewallSku,
-      'governedServiceList': ?(() { final guardedValue = governedServiceList; if (guardedValue == null) return null; return pulumi.Input.encodeList<GovernedServiceItemResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'governedServiceList': ?switch (governedServiceList) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GovernedServiceItemResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'identity': ?identity?.toMap(),
       'location': ?location,
       'maintenanceModeConfiguration': ?maintenanceModeConfiguration?.toMap(),
-      'managedOnBehalfOfConfiguration': ?managedOnBehalfOfConfiguration?.toMap(),
+      'managedOnBehalfOfConfiguration': ?managedOnBehalfOfConfiguration
+          ?.toMap(),
       'managedResourceGroupName': ?managedResourceGroupName,
       'name': ?name,
       'policyOverride': ?policyOverride,
@@ -121,28 +156,78 @@ class GetCommunityResult {
     };
   }
 
-  factory GetCommunityResult.fromMap(Map<String, dynamic> map) {
-    return GetCommunityResult(
-      addressSpace: (() { final guardedValue = map['addressSpace']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      approvalSettings: (() { final guardedValue = map['approvalSettings']; if (guardedValue == null) return null; return ApprovalSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      communityRoleAssignments: (() { final guardedValue = map['communityRoleAssignments']; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleAssignmentItemResponse>(guardedValue, (value) => RoleAssignmentItemResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      firewallSku: (() { final guardedValue = map['firewallSku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      governedServiceList: (() { final guardedValue = map['governedServiceList']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GovernedServiceItemResponse>(guardedValue, (value) => GovernedServiceItemResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maintenanceModeConfiguration: (() { final guardedValue = map['maintenanceModeConfiguration']; if (guardedValue == null) return null; return MaintenanceModeConfigurationModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      managedOnBehalfOfConfiguration: (() { final guardedValue = map['managedOnBehalfOfConfiguration']; if (guardedValue == null) return null; return ManagedOnBehalfOfConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      managedResourceGroupName: (() { final guardedValue = map['managedResourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyOverride: (() { final guardedValue = map['policyOverride']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceCollection: (() { final guardedValue = map['resourceCollection']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpace: pulumi.decodeOptional(
+        map['addressSpace'],
+        pulumi.decodeString,
+      ),
+      approvalSettings: pulumi.decodeNullableObject(
+        map['approvalSettings'],
+        ApprovalSettingsResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      communityRoleAssignments: pulumi.decodeOptional(
+        map['communityRoleAssignments'],
+        (value) =>
+            pulumi.decodeObjectList(value, RoleAssignmentItemResponse.fromMap),
+      ),
+      dnsServers: pulumi.decodeOptional(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      firewallSku: pulumi.decodeOptional(
+        map['firewallSku'],
+        pulumi.decodeString,
+      ),
+      governedServiceList: pulumi.decodeOptional(
+        map['governedServiceList'],
+        (value) =>
+            pulumi.decodeObjectList(value, GovernedServiceItemResponse.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      maintenanceModeConfiguration: pulumi.decodeNullableObject(
+        map['maintenanceModeConfiguration'],
+        MaintenanceModeConfigurationModelResponse.fromMap,
+      ),
+      managedOnBehalfOfConfiguration: pulumi.decodeNullableObject(
+        map['managedOnBehalfOfConfiguration'],
+        ManagedOnBehalfOfConfigurationResponse.fromMap,
+      ),
+      managedResourceGroupName: pulumi.decodeOptional(
+        map['managedResourceGroupName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      policyOverride: pulumi.decodeOptional(
+        map['policyOverride'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceCollection: pulumi.decodeOptional(
+        map['resourceCollection'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

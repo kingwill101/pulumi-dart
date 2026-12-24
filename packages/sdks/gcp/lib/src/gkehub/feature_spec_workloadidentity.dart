@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureSpecWorkloadidentity {
+class const FeatureSpecWorkloadidentity({
   /// Pool to be used for Workload Identity. This pool in trust-domain mode is used with Fleet Tenancy, so that sameness can be enforced. ex: projects/example/locations/global/workloadidentitypools/custompool
-  final pulumi.Input<String?>? scopeTenancyPool;
-
-  /// Creates a new [FeatureSpecWorkloadidentity].
-  /// [scopeTenancyPool] Pool to be used for Workload Identity. This pool in trust-domain mode is used with Fleet Tenancy, so that sameness can be enforced. ex: projects/example/locations/global/workloadidentitypools/custompool
-  const FeatureSpecWorkloadidentity({
-    this.scopeTenancyPool,
-  });
-
+  final pulumi.Input<String?>? scopeTenancyPool,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scopeTenancyPool': ?scopeTenancyPool,
-    };
+    return <String, dynamic>{'scopeTenancyPool': ?scopeTenancyPool};
   }
 
-  factory FeatureSpecWorkloadidentity.fromMap(Map<String, dynamic> map) {
-    return FeatureSpecWorkloadidentity(
-      scopeTenancyPool: (() { final guardedValue = map['scopeTenancyPool']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scopeTenancyPool: pulumi.decodeOptionalInput(
+        map['scopeTenancyPool'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

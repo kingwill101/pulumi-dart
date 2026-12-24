@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hci_logical_network_args.dart';
 import 'hci_logical_network_state.dart';
 import 'hci_logical_network_subnet.dart';
@@ -304,18 +305,25 @@ import 'hci_logical_network_subnet.dart';
 class HciLogicalNetwork extends pulumi.CustomResource {
   /// The ID of Custom Location where the Azure Stack HCI Logical Network should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> customLocationId;
+
   /// A list of IPv4 addresses of DNS servers available to VMs deployed in the Logical Networks. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// The Azure Region where the Azure Stack HCI Logical Network should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Azure Stack HCI Logical Network. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Azure Stack HCI Logical Network should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `subnet` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<HciLogicalNetworkSubnet> subnet;
+
   /// A mapping of tags which should be assigned to the Azure Stack HCI Logical Network.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The name of the virtual switch on the cluster used to associate with the Azure Stack HCI Logical Network. Possible switch names can be retrieved by following this [Azure guide](https://learn.microsoft.com/azure-stack/hci/manage/create-logical-networks?tabs=azurecli#prerequisites). Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualSwitchName;
 
@@ -328,18 +336,34 @@ class HciLogicalNetwork extends pulumi.CustomResource {
     HciLogicalNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:stack/hciLogicalNetwork:HciLogicalNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:stack/hciLogicalNetwork:HciLogicalNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<HciLogicalNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HciLogicalNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<HciLogicalNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HciLogicalNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualSwitchName = registerOutput<String>('virtualSwitchName');
   }
 
@@ -362,18 +386,34 @@ class HciLogicalNetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:stack/hciLogicalNetwork:HciLogicalNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:stack/hciLogicalNetwork:HciLogicalNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<HciLogicalNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HciLogicalNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<HciLogicalNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HciLogicalNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualSwitchName = registerOutput<String>('virtualSwitchName');
   }
 
@@ -387,12 +427,28 @@ class HciLogicalNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<HciLogicalNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HciLogicalNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<HciLogicalNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HciLogicalNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualSwitchName = registerOutput<String>('virtualSwitchName');
   }
 }

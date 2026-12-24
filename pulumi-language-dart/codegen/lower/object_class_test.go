@@ -46,5 +46,5 @@ func TestObjectClassAllowsPartialInvokeResults(t *testing.T) {
 
 	require.False(t, actual.Properties[0].Required)
 	require.Equal(t, "String?", actual.Properties[0].FieldType)
-	require.Contains(t, actual.Properties[0].FromMapExpression, "guardedValue")
+	require.Contains(t, actual.Properties[0].FromMapExpression, "pulumi.decodeOptional(map['value'], pulumi.decodeString)")
 }

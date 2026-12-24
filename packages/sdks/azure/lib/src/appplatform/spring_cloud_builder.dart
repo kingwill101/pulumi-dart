@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_builder_args.dart';
 import 'spring_cloud_builder_build_pack_group.dart';
 import 'spring_cloud_builder_stack.dart';
@@ -296,11 +297,15 @@ import 'spring_cloud_builder_state.dart';
 /// ```
 class SpringCloudBuilder extends pulumi.CustomResource {
   /// One or more `buildPackGroup` blocks as defined below.
-  late final pulumi.Output<List<SpringCloudBuilderBuildPackGroup>> buildPackGroups;
+  late final pulumi.Output<List<SpringCloudBuilderBuildPackGroup>>
+  buildPackGroups;
+
   /// The name which should be used for this Spring Cloud Builder. Changing this forces a new Spring Cloud Builder to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Builder to be created.
   late final pulumi.Output<String> springCloudServiceId;
+
   /// A `stack` block as defined below.
   late final pulumi.Output<SpringCloudBuilderStack> stack;
 
@@ -313,15 +318,28 @@ class SpringCloudBuilder extends pulumi.CustomResource {
     SpringCloudBuilderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudBuilder:SpringCloudBuilder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>('buildPackGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudBuilderBuildPackGroup>(guardedValue, (value) => SpringCloudBuilderBuildPackGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:appplatform/springCloudBuilder:SpringCloudBuilder',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>(
+      'buildPackGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SpringCloudBuilderBuildPackGroup.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
-    stack = registerOutput<SpringCloudBuilderStack>('stack', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudBuilderStack.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stack = registerOutput<SpringCloudBuilderStack>(
+      'stack',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpringCloudBuilderStack.fromMap),
+    );
   }
 
   /// Gets an existing [SpringCloudBuilder] resource's state with the given [name] and [id].
@@ -343,15 +361,28 @@ class SpringCloudBuilder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudBuilder:SpringCloudBuilder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>('buildPackGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudBuilderBuildPackGroup>(guardedValue, (value) => SpringCloudBuilderBuildPackGroup.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:appplatform/springCloudBuilder:SpringCloudBuilder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>(
+      'buildPackGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SpringCloudBuilderBuildPackGroup.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
-    stack = registerOutput<SpringCloudBuilderStack>('stack', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudBuilderStack.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stack = registerOutput<SpringCloudBuilderStack>(
+      'stack',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpringCloudBuilderStack.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SpringCloudBuilder] resource.
@@ -363,9 +394,22 @@ class SpringCloudBuilder extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>('buildPackGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudBuilderBuildPackGroup>(guardedValue, (value) => SpringCloudBuilderBuildPackGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    buildPackGroups = registerOutput<List<SpringCloudBuilderBuildPackGroup>>(
+      'buildPackGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SpringCloudBuilderBuildPackGroup.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
-    stack = registerOutput<SpringCloudBuilderStack>('stack', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpringCloudBuilderStack.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stack = registerOutput<SpringCloudBuilderStack>(
+      'stack',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpringCloudBuilderStack.fromMap),
+    );
   }
 }

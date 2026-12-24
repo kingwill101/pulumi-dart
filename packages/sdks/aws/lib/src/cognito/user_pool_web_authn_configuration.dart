@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserPoolWebAuthnConfiguration {
+class const UserPoolWebAuthnConfiguration({
   /// The authentication domain that passkeys providers use as a relying party.
-  final pulumi.Input<String?>? relyingPartyId;
+  final pulumi.Input<String?>? relyingPartyId,
+
   /// If your user pool should require a passkey. Must be one of `required` or `preferred`.
-  final pulumi.Input<String?>? userVerification;
-
-  /// Creates a new [UserPoolWebAuthnConfiguration].
-  /// [relyingPartyId] The authentication domain that passkeys providers use as a relying party.
-  /// [userVerification] If your user pool should require a passkey. Must be one of `required` or `preferred`.
-  const UserPoolWebAuthnConfiguration({
-    this.relyingPartyId,
-    this.userVerification,
-  });
-
+  final pulumi.Input<String?>? userVerification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'relyingPartyId': ?relyingPartyId,
@@ -23,10 +16,16 @@ class UserPoolWebAuthnConfiguration {
     };
   }
 
-  factory UserPoolWebAuthnConfiguration.fromMap(Map<String, dynamic> map) {
-    return UserPoolWebAuthnConfiguration(
-      relyingPartyId: (() { final guardedValue = map['relyingPartyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userVerification: (() { final guardedValue = map['userVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      relyingPartyId: pulumi.decodeOptionalInput(
+        map['relyingPartyId'],
+        pulumi.decodeString,
+      ),
+      userVerification: pulumi.decodeOptionalInput(
+        map['userVerification'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

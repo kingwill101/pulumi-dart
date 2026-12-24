@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_args.dart';
 import 'get_domain_ownership_identifier_args.dart';
 import 'get_domain_ownership_identifier_result.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:domainregistration:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:domainregistration:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Description for Get ownership identifier for domain
@@ -59,15 +62,18 @@ Future<GetDomainOwnershipIdentifierResult> getDomainOwnershipIdentifier(
   return GetDomainOwnershipIdentifierResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainOwnershipIdentifierResult> getDomainOwnershipIdentifierOutput(
+pulumi.Output<GetDomainOwnershipIdentifierResult>
+getDomainOwnershipIdentifierOutput(
   GetDomainOwnershipIdentifierArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:domainregistration:getDomainOwnershipIdentifier',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainOwnershipIdentifierResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:domainregistration:getDomainOwnershipIdentifier',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainOwnershipIdentifierResult.fromMap);
 }
 
 /// Description for Get domain name recommendations based on keywords.
@@ -94,11 +100,13 @@ pulumi.Output<ListDomainRecommendationsResult> listDomainRecommendationsOutput(
   ListDomainRecommendationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:domainregistration:listDomainRecommendations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDomainRecommendationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:domainregistration:listDomainRecommendations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDomainRecommendationsResult.fromMap);
 }
 
 /// Description for Gets all legal agreements that user needs to accept before purchasing a domain.
@@ -121,13 +129,16 @@ Future<ListTopLevelDomainAgreementsResult> listTopLevelDomainAgreements(
   return ListTopLevelDomainAgreementsResult.fromMap(result);
 }
 
-pulumi.Output<ListTopLevelDomainAgreementsResult> listTopLevelDomainAgreementsOutput(
+pulumi.Output<ListTopLevelDomainAgreementsResult>
+listTopLevelDomainAgreementsOutput(
   ListTopLevelDomainAgreementsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:domainregistration:listTopLevelDomainAgreements',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListTopLevelDomainAgreementsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:domainregistration:listTopLevelDomainAgreements',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListTopLevelDomainAgreementsResult.fromMap);
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listEffectiveConnectivityConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_list_effective_connectivity_configuration_args_doc}
-class ListEffectiveConnectivityConfigurationArgs {
+class const ListEffectiveConnectivityConfigurationArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  final pulumi.Input<String?>? skipToken;
+  final pulumi.Input<String?>? skipToken,
+
   /// The name of the virtual network.
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [ListEffectiveConnectivityConfigurationArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [skipToken] When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  /// [virtualNetworkName] The name of the virtual network.
-  const ListEffectiveConnectivityConfigurationArgs({
-    required this.resourceGroupName,
-    this.skipToken,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class ListEffectiveConnectivityConfigurationArgs {
     };
   }
 
-  factory ListEffectiveConnectivityConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return ListEffectiveConnectivityConfigurationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skipToken: (() { final guardedValue = map['skipToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skipToken: pulumi.decodeOptionalInput(
+        map['skipToken'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Datapolicyv2DataPolicyDataMaskingPolicy {
+class const Datapolicyv2DataPolicyDataMaskingPolicy({
   /// A predefined masking expression.
   /// Possible values:
   /// SHA256
@@ -13,20 +13,13 @@ class Datapolicyv2DataPolicyDataMaskingPolicy {
   /// EMAIL_MASK
   /// DATE_YEAR_MASK
   /// RANDOM_HASH
-  final pulumi.Input<String?>? predefinedExpression;
+  final pulumi.Input<String?>? predefinedExpression,
+
   /// The name of the BigQuery routine that contains the custom masking
   /// routine, in the format of
   /// `projects/{project_number}/datasets/{dataset_id}/routines/{routine_id}`.
-  final pulumi.Input<String?>? routine;
-
-  /// Creates a new [Datapolicyv2DataPolicyDataMaskingPolicy].
-  /// [predefinedExpression] A predefined masking expression.
-  /// [routine] The name of the BigQuery routine that contains the custom masking
-  const Datapolicyv2DataPolicyDataMaskingPolicy({
-    this.predefinedExpression,
-    this.routine,
-  });
-
+  final pulumi.Input<String?>? routine,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'predefinedExpression': ?predefinedExpression,
@@ -34,10 +27,13 @@ class Datapolicyv2DataPolicyDataMaskingPolicy {
     };
   }
 
-  factory Datapolicyv2DataPolicyDataMaskingPolicy.fromMap(Map<String, dynamic> map) {
-    return Datapolicyv2DataPolicyDataMaskingPolicy(
-      predefinedExpression: (() { final guardedValue = map['predefinedExpression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routine: (() { final guardedValue = map['routine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      predefinedExpression: pulumi.decodeOptionalInput(
+        map['predefinedExpression'],
+        pulumi.decodeString,
+      ),
+      routine: pulumi.decodeOptionalInput(map['routine'], pulumi.decodeString),
     );
   }
 }

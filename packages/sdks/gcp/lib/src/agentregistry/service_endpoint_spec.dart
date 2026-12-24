@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceEndpointSpec {
+class const ServiceEndpointSpec({
   /// The type of the Endpoint spec content.
   /// Possible values are: `NO_SPEC`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ServiceEndpointSpec].
-  /// [type] The type of the Endpoint spec content.
-  const ServiceEndpointSpec({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory ServiceEndpointSpec.fromMap(Map<String, dynamic> map) {
-    return ServiceEndpointSpec(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

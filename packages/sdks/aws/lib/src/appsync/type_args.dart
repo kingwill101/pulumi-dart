@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Type.
 /// {@endtemplate}
 /// {@macro pulumi_appsync_type_type_args_doc}
-class TypeArgs {
+class const TypeArgs({
   /// GraphQL API ID.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Type definition.
-  final pulumi.Input<String> definition;
+  required final pulumi.Input<String> definition,
+
   /// Type format: `SDL` or `JSON`.
-  final pulumi.Input<String> format;
+  required final pulumi.Input<String> format,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [TypeArgs].
-  /// [apiId] GraphQL API ID.
-  /// [definition] Type definition.
-  /// [format] Type format: `SDL` or `JSON`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const TypeArgs({
-    required this.apiId,
-    required this.definition,
-    required this.format,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -37,12 +28,12 @@ class TypeArgs {
     };
   }
 
-  factory TypeArgs.fromMap(Map<String, dynamic> map) {
-    return TypeArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      definition: pulumi.Input.fromValue(map['definition'] as String),
-      format: pulumi.Input.fromValue(map['format'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      definition: pulumi.decodeInput(map['definition'], pulumi.decodeString),
+      format: pulumi.decodeInput(map['format'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

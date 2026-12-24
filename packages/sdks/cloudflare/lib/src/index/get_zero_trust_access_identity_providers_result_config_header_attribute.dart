@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute {
+class const GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute({
   /// attribute name from the IDP
-  final pulumi.Input<String> attributeName;
+  required final pulumi.Input<String> attributeName,
+
   /// header that will be added on the request to the origin
-  final pulumi.Input<String> headerName;
-
-  /// Creates a new [GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute].
-  /// [attributeName] attribute name from the IDP
-  /// [headerName] header that will be added on the request to the origin
-  const GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute({
-    required this.attributeName,
-    required this.headerName,
-  });
-
+  required final pulumi.Input<String> headerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -23,10 +16,13 @@ class GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute {
     };
   }
 
-  factory GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataStoreAdvancedSiteSearchConfig {
+class const GetDataStoreAdvancedSiteSearchConfig({
   /// If set true, automatic refresh is disabled for the DataStore.
-  final pulumi.Input<bool> disableAutomaticRefresh;
+  required final pulumi.Input<bool> disableAutomaticRefresh,
+
   /// If set true, initial indexing is disabled for the DataStore.
-  final pulumi.Input<bool> disableInitialIndex;
-
-  /// Creates a new [GetDataStoreAdvancedSiteSearchConfig].
-  /// [disableAutomaticRefresh] If set true, automatic refresh is disabled for the DataStore.
-  /// [disableInitialIndex] If set true, initial indexing is disabled for the DataStore.
-  const GetDataStoreAdvancedSiteSearchConfig({
-    required this.disableAutomaticRefresh,
-    required this.disableInitialIndex,
-  });
-
+  required final pulumi.Input<bool> disableInitialIndex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableAutomaticRefresh': disableAutomaticRefresh,
@@ -23,10 +16,16 @@ class GetDataStoreAdvancedSiteSearchConfig {
     };
   }
 
-  factory GetDataStoreAdvancedSiteSearchConfig.fromMap(Map<String, dynamic> map) {
-    return GetDataStoreAdvancedSiteSearchConfig(
-      disableAutomaticRefresh: pulumi.Input.fromValue(map['disableAutomaticRefresh'] as bool),
-      disableInitialIndex: pulumi.Input.fromValue(map['disableInitialIndex'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableAutomaticRefresh: pulumi.decodeInput(
+        map['disableAutomaticRefresh'],
+        pulumi.decodeBool,
+      ),
+      disableInitialIndex: pulumi.decodeInput(
+        map['disableInitialIndex'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

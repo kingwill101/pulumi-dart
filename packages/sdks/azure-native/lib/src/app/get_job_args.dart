@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJob.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_job_args_doc}
-class GetJobArgs {
+class const GetJobArgs({
   /// Job Name
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetJobArgs].
-  /// [jobName] Job Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetJobArgs({
-    required this.jobName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobName': jobName,
@@ -27,10 +20,13 @@ class GetJobArgs {
     };
   }
 
-  factory GetJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobArgs(
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how APIs are allowed to communicate within the Service Perimeter.
-class VpcAccessibleServices {
+class const VpcAccessibleServices({
   /// The list of APIs usable within the Service Perimeter. Must be empty unless 'enable_restriction' is True. You can specify a list of individual services, as well as include the 'RESTRICTED-SERVICES' value, which automatically includes all of the services protected by the perimeter.
-  final pulumi.Input<List<String>?>? allowedServices;
+  final pulumi.Input<List<String>?>? allowedServices,
+
   /// Whether to restrict API calls within the Service Perimeter to the list of APIs specified in 'allowed_services'.
-  final pulumi.Input<bool?>? enableRestriction;
-
-  /// Creates a new [VpcAccessibleServices].
-  /// [allowedServices] The list of APIs usable within the Service Perimeter. Must be empty unless 'enable_restriction' is True. You can specify a list of individual services, as well as include the 'RESTRICTED-SERVICES' value, which automatically includes all of the services protected by the perimeter.
-  /// [enableRestriction] Whether to restrict API calls within the Service Perimeter to the list of APIs specified in 'allowed_services'.
-  const VpcAccessibleServices({
-    this.allowedServices,
-    this.enableRestriction,
-  });
-
+  final pulumi.Input<bool?>? enableRestriction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedServices': ?allowedServices,
@@ -24,10 +17,16 @@ class VpcAccessibleServices {
     };
   }
 
-  factory VpcAccessibleServices.fromMap(Map<String, dynamic> map) {
-    return VpcAccessibleServices(
-      allowedServices: (() { final guardedValue = map['allowedServices']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enableRestriction: (() { final guardedValue = map['enableRestriction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedServices: pulumi.decodeOptionalInput(
+        map['allowedServices'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enableRestriction: pulumi.decodeOptionalInput(
+        map['enableRestriction'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource creation begin.
-class ResourceTypeExtensionOptionsResourceCreationBeginResponse {
+class const ResourceTypeExtensionOptionsResourceCreationBeginResponse({
   /// The request.
-  final pulumi.Input<List<String>?>? request;
+  final pulumi.Input<List<String>?>? request,
+
   /// The response.
-  final pulumi.Input<List<String>?>? response;
-
-  /// Creates a new [ResourceTypeExtensionOptionsResourceCreationBeginResponse].
-  /// [request] The request.
-  /// [response] The response.
-  const ResourceTypeExtensionOptionsResourceCreationBeginResponse({
-    this.request,
-    this.response,
-  });
-
+  final pulumi.Input<List<String>?>? response,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'request': ?request,
-      'response': ?response,
-    };
+    return <String, dynamic>{'request': ?request, 'response': ?response};
   }
 
-  factory ResourceTypeExtensionOptionsResourceCreationBeginResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeExtensionOptionsResourceCreationBeginResponse(
-      request: (() { final guardedValue = map['request']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      response: (() { final guardedValue = map['response']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      request: pulumi.decodeOptionalInput(
+        map['request'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      response: pulumi.decodeOptionalInput(
+        map['response'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserRole {
+class const UserRole({
   /// The name of the database to which the role will be applied. Changing this forces a new resource to be created.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// The role name. The only possible value is `root`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [UserRole].
-  /// [database] The name of the database to which the role will be applied. Changing this forces a new resource to be created.
-  /// [name] The role name. The only possible value is `root`. Changing this forces a new resource to be created.
-  const UserRole({
-    required this.database,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'database': database,
-      'name': name,
-    };
+    return <String, dynamic>{'database': database, 'name': name};
   }
 
-  factory UserRole.fromMap(Map<String, dynamic> map) {
-    return UserRole(
-      database: pulumi.Input.fromValue(map['database'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

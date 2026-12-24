@@ -2,28 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterMaintenanceConfig {
+class const BareMetalClusterMaintenanceConfig({
   /// All IPv4 address from these ranges will be placed into maintenance mode.
   /// Nodes in maintenance mode will be cordoned and drained. When both of these
   /// are true, the "baremetal.cluster.gke.io/maintenance" annotation will be set
   /// on the node resource.
-  final pulumi.Input<List<String>> maintenanceAddressCidrBlocks;
-
-  /// Creates a new [BareMetalClusterMaintenanceConfig].
-  /// [maintenanceAddressCidrBlocks] All IPv4 address from these ranges will be placed into maintenance mode.
-  const BareMetalClusterMaintenanceConfig({
-    required this.maintenanceAddressCidrBlocks,
-  });
-
+  required final pulumi.Input<List<String>> maintenanceAddressCidrBlocks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maintenanceAddressCidrBlocks': maintenanceAddressCidrBlocks,
     };
   }
 
-  factory BareMetalClusterMaintenanceConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterMaintenanceConfig(
-      maintenanceAddressCidrBlocks: pulumi.Input.fromValue((map['maintenanceAddressCidrBlocks'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maintenanceAddressCidrBlocks: pulumi.decodeInput(
+        map['maintenanceAddressCidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

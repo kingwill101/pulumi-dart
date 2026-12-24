@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile {
+class const PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile({
   /// File type to use. The only supported value is s3.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// ARN of the Amazon S3 object containing the environment variable file.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile].
-  /// [type] File type to use. The only supported value is s3.
-  /// [value] ARN of the Amazon S3 object containing the environment variable file.
-  const PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile({
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'type': type, 'value': value};
   }
 
-  factory PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersEcsTaskParametersOverridesContainerOverrideEnvironmentFile(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

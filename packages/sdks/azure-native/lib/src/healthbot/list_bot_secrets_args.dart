@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listBotSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_healthbot_list_bot_secrets_args_doc}
-class ListBotSecretsArgs {
+class const ListBotSecretsArgs({
   /// The name of the Bot resource.
-  final pulumi.Input<String> botName;
+  required final pulumi.Input<String> botName,
+
   /// The name of the Bot resource group in the user subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListBotSecretsArgs].
-  /// [botName] The name of the Bot resource.
-  /// [resourceGroupName] The name of the Bot resource group in the user subscription.
-  const ListBotSecretsArgs({
-    required this.botName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'botName': botName,
@@ -27,10 +20,13 @@ class ListBotSecretsArgs {
     };
   }
 
-  factory ListBotSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListBotSecretsArgs(
-      botName: pulumi.Input.fromValue(map['botName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      botName: pulumi.decodeInput(map['botName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

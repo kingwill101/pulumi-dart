@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_connection_custom_keys_args.dart';
 import 'account_connection_custom_keys_state.dart';
 
@@ -430,16 +431,21 @@ import 'account_connection_custom_keys_state.dart';
 class AccountConnectionCustomKeys extends pulumi.CustomResource {
   /// The category of the connection. Possible values are `CustomKeys`, `RemoteA2A`, and `RemoteTool`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> category;
+
   /// The ID of the Cognitive Services Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cognitiveAccountId;
+
   /// A mapping of custom keys for authentication. All values in this map are sensitive.
   late final pulumi.Output<Map<String, String>> customKeys;
+
   /// A mapping of metadata key-value pairs for the connection.
   ///
   /// &gt; **Note:** To determine the `metadata` shape for a connection category, create an equivalent connection in the Foundry portal, retrieve its resource ID, then inspect it with `az rest --method get --url "{connection_resource_id}?api-version=2026-03-01"`.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name of the Cognitive Services Account Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The target endpoint or resource for the connection.
   late final pulumi.Output<String> target;
 
@@ -452,16 +458,29 @@ class AccountConnectionCustomKeys extends pulumi.CustomResource {
     AccountConnectionCustomKeysArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountConnectionCustomKeys:AccountConnectionCustomKeys',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['customKeys'],
-        ) {
+         'azure:cognitive/accountConnectionCustomKeys:AccountConnectionCustomKeys',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['customKeys'],
+       ) {
     category = registerOutput<String>('category');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    customKeys = registerOutput<Map<String, String>>('customKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    customKeys = registerOutput<Map<String, String>>(
+      'customKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     target = registerOutput<String>('target');
   }
@@ -485,15 +504,28 @@ class AccountConnectionCustomKeys extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountConnectionCustomKeys:AccountConnectionCustomKeys',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cognitive/accountConnectionCustomKeys:AccountConnectionCustomKeys',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     category = registerOutput<String>('category');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    customKeys = registerOutput<Map<String, String>>('customKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    customKeys = registerOutput<Map<String, String>>(
+      'customKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     target = registerOutput<String>('target');
   }
@@ -505,14 +537,27 @@ class AccountConnectionCustomKeys extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['customKeys'],
+        additionalSecretOutputs: const ['customKeys'],
         isResourceReference: true,
       ) {
     category = registerOutput<String>('category');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    customKeys = registerOutput<Map<String, String>>('customKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    customKeys = registerOutput<Map<String, String>>(
+      'customKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     target = registerOutput<String>('target');
   }
 }

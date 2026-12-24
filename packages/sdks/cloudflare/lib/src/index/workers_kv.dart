@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_kv_args.dart';
 import 'workers_kv_state.dart';
 
@@ -166,16 +167,22 @@ import 'workers_kv_state.dart';
 class WorkersKv extends pulumi.CustomResource {
   /// ID of the Cloudflare account that owns the Workers KV namespaces.
   late final pulumi.Output<String> accountId;
+
   /// Expires the key at a certain time, measured in number of seconds since the UNIX epoch.
   late final pulumi.Output<double?> expiration;
+
   /// Number of seconds until the key expires. Must be at least 60. Takes precedence over `expiration` when both are specified.
   late final pulumi.Output<double?> expirationTtl;
+
   /// A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
   late final pulumi.Output<String> keyName;
+
   /// Associates arbitrary JSON data with a key/value pair.
   late final pulumi.Output<String?> metadata;
+
   /// ID of the Workers KV namespace.
   late final pulumi.Output<String> namespaceId;
+
   /// A byte sequence to be stored, up to 25 MiB in length.
   late final pulumi.Output<String> value;
 
@@ -188,11 +195,11 @@ class WorkersKv extends pulumi.CustomResource {
     WorkersKvArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersKv:WorkersKv',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersKv:WorkersKv',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     expiration = registerOutput<double?>('expiration');
     expirationTtl = registerOutput<double?>('expirationTtl');
@@ -221,11 +228,11 @@ class WorkersKv extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersKv:WorkersKv',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersKv:WorkersKv',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     expiration = registerOutput<double?>('expiration');
     expirationTtl = registerOutput<double?>('expirationTtl');

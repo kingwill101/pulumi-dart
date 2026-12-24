@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTopicEventSubscriptionDeliveryAttributes.
-class GetTopicEventSubscriptionDeliveryAttributesResult {
+class const GetTopicEventSubscriptionDeliveryAttributesResult({
   /// A collection of DeliveryAttributeMapping
-  final List<dynamic>? value;
-
-  /// Creates a new [GetTopicEventSubscriptionDeliveryAttributesResult].
-  /// [value] A collection of DeliveryAttributeMapping
-  const GetTopicEventSubscriptionDeliveryAttributesResult({
-    this.value,
-  });
-
+  final List<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory GetTopicEventSubscriptionDeliveryAttributesResult.fromMap(Map<String, dynamic> map) {
-    return GetTopicEventSubscriptionDeliveryAttributesResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

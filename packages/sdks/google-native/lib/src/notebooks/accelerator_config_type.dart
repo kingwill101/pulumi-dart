@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of this accelerator.
-enum AcceleratorConfigType implements pulumi.PulumiEnum<String> {
+enum AcceleratorConfigType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   acceleratorTypeUnspecified("ACCELERATOR_TYPE_UNSPECIFIED"),
   nvidiaTeslaK80("NVIDIA_TESLA_K80"),
   nvidiaTeslaP100("NVIDIA_TESLA_P100"),
@@ -16,16 +17,20 @@ enum AcceleratorConfigType implements pulumi.PulumiEnum<String> {
   tpuV2("TPU_V2"),
   tpuV3("TPU_V3");
 
-  const AcceleratorConfigType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AcceleratorConfigType fromValue(String value) {
-    for (final item in AcceleratorConfigType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AcceleratorConfigType value: $value');
-  }
+  static AcceleratorConfigType fromValue(String value) => switch (value) {
+    "ACCELERATOR_TYPE_UNSPECIFIED" => .acceleratorTypeUnspecified,
+    "NVIDIA_TESLA_K80" => .nvidiaTeslaK80,
+    "NVIDIA_TESLA_P100" => .nvidiaTeslaP100,
+    "NVIDIA_TESLA_V100" => .nvidiaTeslaV100,
+    "NVIDIA_TESLA_P4" => .nvidiaTeslaP4,
+    "NVIDIA_TESLA_T4" => .nvidiaTeslaT4,
+    "NVIDIA_TESLA_A100" => .nvidiaTeslaA100,
+    "NVIDIA_L4" => .nvidiaL4,
+    "NVIDIA_TESLA_T4_VWS" => .nvidiaTeslaT4Vws,
+    "NVIDIA_TESLA_P100_VWS" => .nvidiaTeslaP100Vws,
+    "NVIDIA_TESLA_P4_VWS" => .nvidiaTeslaP4Vws,
+    "TPU_V2" => .tpuV2,
+    "TPU_V3" => .tpuV3,
+    _ => throw ArgumentError('Unknown AcceleratorConfigType value: $value'),
+  };
 }

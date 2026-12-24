@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_security_perimeter_association_args.dart';
 import 'sub_resource_response.dart';
 
@@ -205,22 +206,31 @@ import 'sub_resource_response.dart';
 class NetworkSecurityPerimeterAssociation extends pulumi.CustomResource {
   /// Access mode on the association.
   late final pulumi.Output<String?> accessMode;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Specifies if there are provisioning issues
   late final pulumi.Output<String> hasProvisioningIssues;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The PaaS resource to be associated.
   late final pulumi.Output<SubResourceResponse?> privateLinkResource;
+
   /// Profile id to which the PaaS resource is associated.
   late final pulumi.Output<SubResourceResponse?> profile;
+
   /// The provisioning state of the resource  association resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -233,20 +243,34 @@ class NetworkSecurityPerimeterAssociation extends pulumi.CustomResource {
     NetworkSecurityPerimeterAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkSecurityPerimeterAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:NetworkSecurityPerimeterAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessMode = registerOutput<String?>('accessMode');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hasProvisioningIssues = registerOutput<String>('hasProvisioningIssues');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    privateLinkResource = registerOutput<SubResourceResponse?>('privateLinkResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profile = registerOutput<SubResourceResponse?>('profile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateLinkResource = registerOutput<SubResourceResponse?>(
+      'privateLinkResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    profile = registerOutput<SubResourceResponse?>(
+      'profile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -263,11 +287,25 @@ class NetworkSecurityPerimeterAssociation extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hasProvisioningIssues = registerOutput<String>('hasProvisioningIssues');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    privateLinkResource = registerOutput<SubResourceResponse?>('privateLinkResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profile = registerOutput<SubResourceResponse?>('profile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    privateLinkResource = registerOutput<SubResourceResponse?>(
+      'privateLinkResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    profile = registerOutput<SubResourceResponse?>(
+      'profile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

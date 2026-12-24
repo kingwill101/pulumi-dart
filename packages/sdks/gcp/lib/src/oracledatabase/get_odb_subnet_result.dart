@@ -1,59 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOdbSubnet.
-class GetOdbSubnetResult {
-  final String? cidrRange;
-  final String? createTime;
-  final String? deletionPolicy;
-  final bool? deletionProtection;
-  final Map<String, String>? effectiveLabels;
+class const GetOdbSubnetResult({
+  final String? cidrRange,
+  final String? createTime,
+  final String? deletionPolicy,
+  final bool? deletionProtection,
+  final Map<String, String>? effectiveLabels,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final Map<String, String>? labels;
-  final String? location;
-  final String? name;
-  final String? odbSubnetId;
-  final String? odbnetwork;
-  final String? project;
-  final Map<String, String>? pulumiLabels;
-  final String? purpose;
-  final String? state;
-
-  /// Creates a new [GetOdbSubnetResult].
-  /// [cidrRange] Optional.
-  /// [createTime] Optional.
-  /// [deletionPolicy] Optional.
-  /// [deletionProtection] Optional.
-  /// [effectiveLabels] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [labels] Optional.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [odbSubnetId] Optional.
-  /// [odbnetwork] Optional.
-  /// [project] Optional.
-  /// [pulumiLabels] Optional.
-  /// [purpose] Optional.
-  /// [state] Optional.
-  const GetOdbSubnetResult({
-    this.cidrRange,
-    this.createTime,
-    this.deletionPolicy,
-    this.deletionProtection,
-    this.effectiveLabels,
-    this.id,
-    this.labels,
-    this.location,
-    this.name,
-    this.odbSubnetId,
-    this.odbnetwork,
-    this.project,
-    this.pulumiLabels,
-    this.purpose,
-    this.state,
-  });
-
+  final String? id,
+  final Map<String, String>? labels,
+  final String? location,
+  final String? name,
+  final String? odbSubnetId,
+  final String? odbnetwork,
+  final String? project,
+  final Map<String, String>? pulumiLabels,
+  final String? purpose,
+  final String? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrRange': ?cidrRange,
@@ -74,23 +42,41 @@ class GetOdbSubnetResult {
     };
   }
 
-  factory GetOdbSubnetResult.fromMap(Map<String, dynamic> map) {
-    return GetOdbSubnetResult(
-      cidrRange: (() { final guardedValue = map['cidrRange']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      odbSubnetId: (() { final guardedValue = map['odbSubnetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      odbnetwork: (() { final guardedValue = map['odbnetwork']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      purpose: (() { final guardedValue = map['purpose']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrRange: pulumi.decodeOptional(map['cidrRange'], pulumi.decodeString),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptional(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      effectiveLabels: pulumi.decodeOptional(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      odbSubnetId: pulumi.decodeOptional(
+        map['odbSubnetId'],
+        pulumi.decodeString,
+      ),
+      odbnetwork: pulumi.decodeOptional(map['odbnetwork'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      pulumiLabels: pulumi.decodeOptional(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      purpose: pulumi.decodeOptional(map['purpose'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
     );
   }
 }

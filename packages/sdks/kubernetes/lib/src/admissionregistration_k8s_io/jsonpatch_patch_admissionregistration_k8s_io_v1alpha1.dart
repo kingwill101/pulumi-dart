@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// JSONPatch defines a JSON Patch.
-class JSONPatchPatchAdmissionregistrationK8sIoV1alpha1 {
+class const JSONPatchPatchAdmissionregistrationK8sIoV1alpha1({
   /// expression will be evaluated by CEL to create a [JSON patch](https://jsonpatch.com/). ref: https://github.com/google/cel-spec
   ///
   /// expression must return an array of JSONPatch values.
@@ -58,23 +58,18 @@ class JSONPatchPatchAdmissionregistrationK8sIoV1alpha1 {
   /// - 'jsonpatch.escapeKey' - Performs JSONPatch key escaping. '~' and  '/' are escaped as '~0' and `~1' respectively).
   ///
   /// Only property names of the form `[a-zA-Z_.-/][a-zA-Z0-9_.-/]*` are accessible. Required.
-  final pulumi.Input<String?>? expression;
-
-  /// Creates a new [JSONPatchPatchAdmissionregistrationK8sIoV1alpha1].
-  /// [expression] expression will be evaluated by CEL to create a [JSON patch](https://jsonpatch.com/). ref: https://github.com/google/cel-spec
-  const JSONPatchPatchAdmissionregistrationK8sIoV1alpha1({
-    this.expression,
-  });
-
+  final pulumi.Input<String?>? expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': ?expression,
-    };
+    return <String, dynamic>{'expression': ?expression};
   }
 
-  factory JSONPatchPatchAdmissionregistrationK8sIoV1alpha1.fromMap(Map<String, dynamic> map) {
-    return JSONPatchPatchAdmissionregistrationK8sIoV1alpha1(
-      expression: (() { final guardedValue = map['expression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeOptionalInput(
+        map['expression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

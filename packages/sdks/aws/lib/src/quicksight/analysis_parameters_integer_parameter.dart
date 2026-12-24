@@ -2,32 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalysisParametersIntegerParameter {
+class const AnalysisParametersIntegerParameter({
   /// Display name for the analysis.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<int>> values;
-
-  /// Creates a new [AnalysisParametersIntegerParameter].
-  /// [name] Display name for the analysis.
-  /// [values] Required.
-  const AnalysisParametersIntegerParameter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<int>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory AnalysisParametersIntegerParameter.fromMap(Map<String, dynamic> map) {
-    return AnalysisParametersIntegerParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering OutboundWebIdentityFederation resources.
-class OutboundWebIdentityFederationState {
+class const OutboundWebIdentityFederationState({
   /// A unique issuer URL for your AWS account that hosts the OpenID Connect (OIDC) discovery endpoints.
-  final pulumi.Input<String?>? issuerIdentifier;
-
-  /// Creates a new [OutboundWebIdentityFederationState].
-  /// [issuerIdentifier] A unique issuer URL for your AWS account that hosts the OpenID Connect (OIDC) discovery endpoints.
-  const OutboundWebIdentityFederationState({
-    this.issuerIdentifier,
-  });
-
+  final pulumi.Input<String?>? issuerIdentifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issuerIdentifier': ?issuerIdentifier,
-    };
+    return <String, dynamic>{'issuerIdentifier': ?issuerIdentifier};
   }
 
-  factory OutboundWebIdentityFederationState.fromMap(Map<String, dynamic> map) {
-    return OutboundWebIdentityFederationState(
-      issuerIdentifier: (() { final guardedValue = map['issuerIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuerIdentifier: pulumi.decodeOptionalInput(
+        map['issuerIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

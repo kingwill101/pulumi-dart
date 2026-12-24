@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocation.
 /// {@endtemplate}
 /// {@macro pulumi_core_get_location_get_location_args_doc}
-class GetLocationArgs {
+class const GetLocationArgs({
   /// Specifies the supported Azure location where the resource exists.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetLocationArgs].
-  /// [location] Specifies the supported Azure location where the resource exists.
-  const GetLocationArgs({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory GetLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocationArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

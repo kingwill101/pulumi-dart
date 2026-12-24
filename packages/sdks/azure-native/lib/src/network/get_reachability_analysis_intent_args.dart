@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReachabilityAnalysisIntent.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_reachability_analysis_intent_args_doc}
-class GetReachabilityAnalysisIntentArgs {
+class const GetReachabilityAnalysisIntentArgs({
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// Reachability Analysis Intent name.
-  final pulumi.Input<String> reachabilityAnalysisIntentName;
+  required final pulumi.Input<String> reachabilityAnalysisIntentName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Workspace name.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetReachabilityAnalysisIntentArgs].
-  /// [networkManagerName] The name of the network manager.
-  /// [reachabilityAnalysisIntentName] Reachability Analysis Intent name.
-  /// [resourceGroupName] The name of the resource group.
-  /// [workspaceName] Workspace name.
-  const GetReachabilityAnalysisIntentArgs({
-    required this.networkManagerName,
-    required this.reachabilityAnalysisIntentName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerName': networkManagerName,
@@ -37,12 +28,24 @@ class GetReachabilityAnalysisIntentArgs {
     };
   }
 
-  factory GetReachabilityAnalysisIntentArgs.fromMap(Map<String, dynamic> map) {
-    return GetReachabilityAnalysisIntentArgs(
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      reachabilityAnalysisIntentName: pulumi.Input.fromValue(map['reachabilityAnalysisIntentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      reachabilityAnalysisIntentName: pulumi.decodeInput(
+        map['reachabilityAnalysisIntentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterClusterTelemetry {
+class const GetClusterClusterTelemetry({
   /// Type of the integration.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetClusterClusterTelemetry].
-  /// [type] Type of the integration.
-  const GetClusterClusterTelemetry({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetClusterClusterTelemetry.fromMap(Map<String, dynamic> map) {
-    return GetClusterClusterTelemetry(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

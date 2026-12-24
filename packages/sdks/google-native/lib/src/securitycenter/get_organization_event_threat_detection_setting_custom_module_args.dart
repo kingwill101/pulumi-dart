@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationEventThreatDetectionSettingCustomModule.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_organization_event_threat_detection_setting_custom_module_args_doc}
-class GetOrganizationEventThreatDetectionSettingCustomModuleArgs {
-  final pulumi.Input<String> customModuleId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationEventThreatDetectionSettingCustomModuleArgs].
-  /// [customModuleId] Required.
-  /// [organizationId] Required.
-  const GetOrganizationEventThreatDetectionSettingCustomModuleArgs({
-    required this.customModuleId,
-    required this.organizationId,
-  });
-
+class const GetOrganizationEventThreatDetectionSettingCustomModuleArgs({
+  required final pulumi.Input<String> customModuleId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customModuleId': customModuleId,
@@ -25,10 +17,16 @@ class GetOrganizationEventThreatDetectionSettingCustomModuleArgs {
     };
   }
 
-  factory GetOrganizationEventThreatDetectionSettingCustomModuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationEventThreatDetectionSettingCustomModuleArgs(
-      customModuleId: pulumi.Input.fromValue(map['customModuleId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customModuleId: pulumi.decodeInput(
+        map['customModuleId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

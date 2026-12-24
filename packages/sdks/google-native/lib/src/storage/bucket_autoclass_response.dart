@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The bucket's Autoclass configuration.
-class BucketAutoclassResponse {
+class const BucketAutoclassResponse({
   /// Whether or not Autoclass is enabled on this bucket
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The storage class that objects in the bucket eventually transition to if they are not read for a certain length of time. Valid values are NEARLINE and ARCHIVE.
-  final pulumi.Input<String> terminalStorageClass;
+  required final pulumi.Input<String> terminalStorageClass,
+
   /// A date and time in RFC 3339 format representing the time of the most recent update to "terminalStorageClass".
-  final pulumi.Input<String> terminalStorageClassUpdateTime;
+  required final pulumi.Input<String> terminalStorageClassUpdateTime,
+
   /// A date and time in RFC 3339 format representing the instant at which "enabled" was last toggled.
-  final pulumi.Input<String> toggleTime;
-
-  /// Creates a new [BucketAutoclassResponse].
-  /// [enabled] Whether or not Autoclass is enabled on this bucket
-  /// [terminalStorageClass] The storage class that objects in the bucket eventually transition to if they are not read for a certain length of time. Valid values are NEARLINE and ARCHIVE.
-  /// [terminalStorageClassUpdateTime] A date and time in RFC 3339 format representing the time of the most recent update to "terminalStorageClass".
-  /// [toggleTime] A date and time in RFC 3339 format representing the instant at which "enabled" was last toggled.
-  const BucketAutoclassResponse({
-    required this.enabled,
-    required this.terminalStorageClass,
-    required this.terminalStorageClassUpdateTime,
-    required this.toggleTime,
-  });
-
+  required final pulumi.Input<String> toggleTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -34,12 +25,18 @@ class BucketAutoclassResponse {
     };
   }
 
-  factory BucketAutoclassResponse.fromMap(Map<String, dynamic> map) {
-    return BucketAutoclassResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      terminalStorageClass: pulumi.Input.fromValue(map['terminalStorageClass'] as String),
-      terminalStorageClassUpdateTime: pulumi.Input.fromValue(map['terminalStorageClassUpdateTime'] as String),
-      toggleTime: pulumi.Input.fromValue(map['toggleTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      terminalStorageClass: pulumi.decodeInput(
+        map['terminalStorageClass'],
+        pulumi.decodeString,
+      ),
+      terminalStorageClassUpdateTime: pulumi.decodeInput(
+        map['terminalStorageClassUpdateTime'],
+        pulumi.decodeString,
+      ),
+      toggleTime: pulumi.decodeInput(map['toggleTime'], pulumi.decodeString),
     );
   }
 }

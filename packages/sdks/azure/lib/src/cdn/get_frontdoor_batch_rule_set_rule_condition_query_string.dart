@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleConditionQueryString {
+class const GetFrontdoorBatchRuleSetRuleConditionQueryString({
   /// The operator for this condition.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The transforms associated with this condition.
-  final pulumi.Input<List<String>> transforms;
+  required final pulumi.Input<List<String>> transforms,
+
   /// The SSL protocol values associated with this condition.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleConditionQueryString].
-  /// [operator] The operator for this condition.
-  /// [transforms] The transforms associated with this condition.
-  /// [values] The SSL protocol values associated with this condition.
-  const GetFrontdoorBatchRuleSetRuleConditionQueryString({
-    required this.operator,
-    required this.transforms,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operator': operator,
@@ -28,11 +20,17 @@ class GetFrontdoorBatchRuleSetRuleConditionQueryString {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleConditionQueryString.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleConditionQueryString(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      transforms: pulumi.Input.fromValue((map['transforms'] as List).cast<String>()),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      transforms: pulumi.decodeInput(
+        map['transforms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

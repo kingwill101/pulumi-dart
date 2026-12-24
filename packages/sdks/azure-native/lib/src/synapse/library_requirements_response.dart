@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Library requirements for a Big Data pool powered by Apache Spark
-class LibraryRequirementsResponse {
+class const LibraryRequirementsResponse({
   /// The library requirements.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The filename of the library requirements file.
-  final pulumi.Input<String?>? filename;
+  final pulumi.Input<String?>? filename,
+
   /// The last update time of the library requirements file.
-  final pulumi.Input<String> time;
-
-  /// Creates a new [LibraryRequirementsResponse].
-  /// [content] The library requirements.
-  /// [filename] The filename of the library requirements file.
-  /// [time] The last update time of the library requirements file.
-  const LibraryRequirementsResponse({
-    this.content,
-    this.filename,
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': ?content,
@@ -29,11 +21,14 @@ class LibraryRequirementsResponse {
     };
   }
 
-  factory LibraryRequirementsResponse.fromMap(Map<String, dynamic> map) {
-    return LibraryRequirementsResponse(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      time: pulumi.Input.fromValue(map['time'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      filename: pulumi.decodeOptionalInput(
+        map['filename'],
+        pulumi.decodeString,
+      ),
+      time: pulumi.decodeInput(map['time'], pulumi.decodeString),
     );
   }
 }

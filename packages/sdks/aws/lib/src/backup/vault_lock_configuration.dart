@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vault_lock_configuration_args.dart';
 import 'vault_lock_configuration_state.dart';
 
@@ -141,14 +142,19 @@ import 'vault_lock_configuration_state.dart';
 class VaultLockConfiguration extends pulumi.CustomResource {
   /// ARN of the vault.
   late final pulumi.Output<String> backupVaultArn;
+
   /// Name of the backup vault to add a lock configuration for.
   late final pulumi.Output<String> backupVaultName;
+
   /// Number of days before the lock date. If omitted creates a vault lock in `governance` mode, otherwise it will create a vault lock in `compliance` mode.
   late final pulumi.Output<int?> changeableForDays;
+
   /// Maximum retention period that the vault retains its recovery points.
   late final pulumi.Output<int?> maxRetentionDays;
+
   /// Minimum retention period that the vault retains its recovery points.
   late final pulumi.Output<int?> minRetentionDays;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -161,11 +167,11 @@ class VaultLockConfiguration extends pulumi.CustomResource {
     VaultLockConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/vaultLockConfiguration:VaultLockConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:backup/vaultLockConfiguration:VaultLockConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     backupVaultArn = registerOutput<String>('backupVaultArn');
     backupVaultName = registerOutput<String>('backupVaultName');
     changeableForDays = registerOutput<int?>('changeableForDays');
@@ -193,11 +199,11 @@ class VaultLockConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/vaultLockConfiguration:VaultLockConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:backup/vaultLockConfiguration:VaultLockConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backupVaultArn = registerOutput<String>('backupVaultArn');
     backupVaultName = registerOutput<String>('backupVaultName');
     changeableForDays = registerOutput<int?>('changeableForDays');

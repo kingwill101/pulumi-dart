@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LinkedService.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_linked_service_args_doc}
-class LinkedServiceArgs {
+class const LinkedServiceArgs({
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// The linked service name.
-  final pulumi.Input<String?>? linkedServiceName;
+  final pulumi.Input<String?>? linkedServiceName,
+
   /// Properties of linked service.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [LinkedServiceArgs].
-  /// [factoryName] The factory name.
-  /// [linkedServiceName] The linked service name.
-  /// [properties] Properties of linked service.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const LinkedServiceArgs({
-    required this.factoryName,
-    this.linkedServiceName,
-    required this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'factoryName': factoryName,
@@ -37,12 +28,18 @@ class LinkedServiceArgs {
     };
   }
 
-  factory LinkedServiceArgs.fromMap(Map<String, dynamic> map) {
-    return LinkedServiceArgs(
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      linkedServiceName: (() { final guardedValue = map['linkedServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      linkedServiceName: pulumi.decodeOptionalInput(
+        map['linkedServiceName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

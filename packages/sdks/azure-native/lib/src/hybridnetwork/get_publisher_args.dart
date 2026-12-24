@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublisher.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_publisher_args_doc}
-class GetPublisherArgs {
+class const GetPublisherArgs({
   /// The name of the publisher.
-  final pulumi.Input<String> publisherName;
+  required final pulumi.Input<String> publisherName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPublisherArgs].
-  /// [publisherName] The name of the publisher.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPublisherArgs({
-    required this.publisherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publisherName': publisherName,
@@ -27,10 +20,16 @@ class GetPublisherArgs {
     };
   }
 
-  factory GetPublisherArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublisherArgs(
-      publisherName: pulumi.Input.fromValue(map['publisherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publisherName: pulumi.decodeInput(
+        map['publisherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

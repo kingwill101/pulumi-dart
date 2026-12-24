@@ -53,62 +53,50 @@ func WireType(typeSpec schemair.Type) string {
 func DecodeExpression(typeSpec schemair.Type, sourceExpr string) string {
 	switch typeSpec.Kind {
 	case "enum":
-		wireType := typeSpec.ReferenceWireType
-		if wireType == "" {
-			wireType = "String"
-		}
-		return fmt.Sprintf("%s.fromValue(%s as %s)", typeSpec.ReferenceType, sourceExpr, wireType)
+		return fmt.Sprintf("pulumi.decodeEnum(%s, %s.fromValue)", sourceExpr, typeSpec.ReferenceType)
 	case "object":
 		if typeSpec.ReferenceType == "" {
 			return fmt.Sprintf("(%s as Map).cast<String, dynamic>()", sourceExpr)
 		}
-		return fmt.Sprintf("%s.fromMap((%s as Map).cast<String, dynamic>())", typeSpec.ReferenceType, sourceExpr)
+		return fmt.Sprintf("pulumi.decodeObject(%s, %s.fromMap)", sourceExpr, typeSpec.ReferenceType)
 	case "array":
 		element := ElementType(typeSpec)
-		if NeedsDecodeConversion(element) {
-			return fmt.Sprintf("pulumi.Input.decodeList<%s>(%s, (value) => %s)", element.DartType, sourceExpr, DecodeExpression(element, "value"))
+		switch element.Kind {
+		case "object":
+			if element.ReferenceType != "" {
+				return fmt.Sprintf("pulumi.decodeObjectList(%s, %s.fromMap)", sourceExpr, element.ReferenceType)
+			}
+		case "enum":
+			return fmt.Sprintf("pulumi.decodeEnumList(%s, %s.fromValue)", sourceExpr, element.ReferenceType)
 		}
-		return fmt.Sprintf("(%s as List).cast<%s>()", sourceExpr, element.DartType)
+		return fmt.Sprintf("pulumi.decodeList(%s, %s)", sourceExpr, DecoderFunction(element))
 	case "map":
 		element := ElementType(typeSpec)
-		if NeedsDecodeConversion(element) {
-			return fmt.Sprintf("pulumi.Input.decodeMapValues<%s>(%s, (value) => %s)", element.DartType, sourceExpr, DecodeExpression(element, "value"))
+		switch element.Kind {
+		case "object":
+			if element.ReferenceType != "" {
+				return fmt.Sprintf("pulumi.decodeObjectMap(%s, %s.fromMap)", sourceExpr, element.ReferenceType)
+			}
+		case "enum":
+			return fmt.Sprintf("pulumi.decodeEnumMap(%s, %s.fromValue)", sourceExpr, element.ReferenceType)
 		}
-		return fmt.Sprintf("(%s as Map).cast<String, %s>()", sourceExpr, element.DartType)
+		return fmt.Sprintf("pulumi.decodeMap(%s, %s)", sourceExpr, DecoderFunction(element))
 	case "dynamic":
 		return sourceExpr
 	default:
-		if typeSpec.DartType == "" || typeSpec.DartType == "dynamic" {
+		switch typeSpec.DartType {
+		case "String":
+			return fmt.Sprintf("pulumi.decodeString(%s)", sourceExpr)
+		case "bool":
+			return fmt.Sprintf("pulumi.decodeBool(%s)", sourceExpr)
+		case "int":
+			return fmt.Sprintf("pulumi.decodeInt(%s)", sourceExpr)
+		case "double":
+			return fmt.Sprintf("pulumi.decodeNumber(%s)", sourceExpr)
+		case "", "dynamic":
 			return sourceExpr
-		}
-		if typeSpec.DartType == "int" {
-			return fmt.Sprintf("((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(%s)", sourceExpr)
-		}
-		if typeSpec.DartType == "double" {
-			return fmt.Sprintf("(%s as num).toDouble()", sourceExpr)
-		}
-		return fmt.Sprintf("%s as %s", sourceExpr, typeSpec.DartType)
-	}
-}
-
-func EncodeExpression(typeSpec schemair.Type, sourceExpr string) string {
-	switch typeSpec.Kind {
-	case "enum":
-		return fmt.Sprintf("%s.wireValue", sourceExpr)
-	case "object":
-		if typeSpec.ReferenceType != "" {
-			return fmt.Sprintf("%s.toMap()", sourceExpr)
-		}
-	case "array":
-		element := ElementType(typeSpec)
-		if NeedsEncodeConversion(element) {
-			return fmt.Sprintf("pulumi.Input.encodeList<%s, %s>(%s, (value) => %s)", element.DartType, WireType(element), sourceExpr, EncodeExpression(element, "value"))
-		}
-	case "map":
-		element := ElementType(typeSpec)
-		if NeedsEncodeConversion(element) {
-			return fmt.Sprintf("pulumi.Input.encodeMapValues<%s, %s>(%s, (value) => %s)", element.DartType, WireType(element), sourceExpr, EncodeExpression(element, "value"))
+		default:
+			return fmt.Sprintf("%s as %s", sourceExpr, typeSpec.DartType)
 		}
 	}
-	return sourceExpr
 }

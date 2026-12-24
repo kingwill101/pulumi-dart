@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NotebookExecutionWorkbenchRuntimeCustomContainerImage {
+class const NotebookExecutionWorkbenchRuntimeCustomContainerImage({
   /// The path to the container image repository.
   /// For example: gcr.io/{project_id}/{imageName}
-  final pulumi.Input<String> repository;
+  required final pulumi.Input<String> repository,
+
   /// The tag of the container image. If not specified, this defaults to the latest tag.
-  final pulumi.Input<String?>? tag;
-
-  /// Creates a new [NotebookExecutionWorkbenchRuntimeCustomContainerImage].
-  /// [repository] The path to the container image repository.
-  /// [tag] The tag of the container image. If not specified, this defaults to the latest tag.
-  const NotebookExecutionWorkbenchRuntimeCustomContainerImage({
-    required this.repository,
-    this.tag,
-  });
-
+  final pulumi.Input<String?>? tag,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'repository': repository,
-      'tag': ?tag,
-    };
+    return <String, dynamic>{'repository': repository, 'tag': ?tag};
   }
 
-  factory NotebookExecutionWorkbenchRuntimeCustomContainerImage.fromMap(Map<String, dynamic> map) {
-    return NotebookExecutionWorkbenchRuntimeCustomContainerImage(
-      repository: pulumi.Input.fromValue(map['repository'] as String),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repository: pulumi.decodeInput(map['repository'], pulumi.decodeString),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
     );
   }
 }

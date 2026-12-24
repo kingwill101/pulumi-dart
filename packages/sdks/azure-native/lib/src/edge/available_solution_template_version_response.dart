@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Available Solution template Version along with latest revision
-class AvailableSolutionTemplateVersionResponse {
+class const AvailableSolutionTemplateVersionResponse({
   /// Has this solution template version been configured
-  final pulumi.Input<bool> isConfigured;
+  required final pulumi.Input<bool> isConfigured,
+
   /// Latest Configuration Revision
-  final pulumi.Input<String> latestConfigRevision;
+  required final pulumi.Input<String> latestConfigRevision,
+
   /// Solution template Version
-  final pulumi.Input<String> solutionTemplateVersion;
-
-  /// Creates a new [AvailableSolutionTemplateVersionResponse].
-  /// [isConfigured] Has this solution template version been configured
-  /// [latestConfigRevision] Latest Configuration Revision
-  /// [solutionTemplateVersion] Solution template Version
-  const AvailableSolutionTemplateVersionResponse({
-    required this.isConfigured,
-    required this.latestConfigRevision,
-    required this.solutionTemplateVersion,
-  });
-
+  required final pulumi.Input<String> solutionTemplateVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isConfigured': isConfigured,
@@ -29,11 +21,17 @@ class AvailableSolutionTemplateVersionResponse {
     };
   }
 
-  factory AvailableSolutionTemplateVersionResponse.fromMap(Map<String, dynamic> map) {
-    return AvailableSolutionTemplateVersionResponse(
-      isConfigured: pulumi.Input.fromValue(map['isConfigured'] as bool),
-      latestConfigRevision: pulumi.Input.fromValue(map['latestConfigRevision'] as String),
-      solutionTemplateVersion: pulumi.Input.fromValue(map['solutionTemplateVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isConfigured: pulumi.decodeInput(map['isConfigured'], pulumi.decodeBool),
+      latestConfigRevision: pulumi.decodeInput(
+        map['latestConfigRevision'],
+        pulumi.decodeString,
+      ),
+      solutionTemplateVersion: pulumi.decodeInput(
+        map['solutionTemplateVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

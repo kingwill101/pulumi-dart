@@ -1,36 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_network_profile_account_access.dart';
 import 'account_network_profile_node_management_access.dart';
 
-class AccountNetworkProfile {
+class const AccountNetworkProfile({
   /// An `accountAccess` block as defined below.
-  final pulumi.Input<AccountNetworkProfileAccountAccess?>? accountAccess;
+  final pulumi.Input<AccountNetworkProfileAccountAccess?>? accountAccess,
+
   /// A `nodeManagementAccess` block as defined below.
   ///
   /// &gt; **NOTE:** At least one of `accountAccess` or `nodeManagementAccess` must be specified.
-  final pulumi.Input<AccountNetworkProfileNodeManagementAccess?>? nodeManagementAccess;
-
-  /// Creates a new [AccountNetworkProfile].
-  /// [accountAccess] An `accountAccess` block as defined below.
-  /// [nodeManagementAccess] A `nodeManagementAccess` block as defined below.
-  const AccountNetworkProfile({
-    this.accountAccess,
-    this.nodeManagementAccess,
-  });
-
+  final pulumi.Input<AccountNetworkProfileNodeManagementAccess?>?
+  nodeManagementAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accountAccess': ?pulumi.Input.mapOptionalInputValue<AccountNetworkProfileAccountAccess, Map<String, dynamic>>(accountAccess, (value) => value.toMap()),
-      'nodeManagementAccess': ?pulumi.Input.mapOptionalInputValue<AccountNetworkProfileNodeManagementAccess, Map<String, dynamic>>(nodeManagementAccess, (value) => value.toMap()),
+      'accountAccess':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountNetworkProfileAccountAccess,
+            Map<String, dynamic>
+          >(accountAccess, (value) => value.toMap()),
+      'nodeManagementAccess':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountNetworkProfileNodeManagementAccess,
+            Map<String, dynamic>
+          >(nodeManagementAccess, (value) => value.toMap()),
     };
   }
 
-  factory AccountNetworkProfile.fromMap(Map<String, dynamic> map) {
-    return AccountNetworkProfile(
-      accountAccess: (() { final guardedValue = map['accountAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountNetworkProfileAccountAccess.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      nodeManagementAccess: (() { final guardedValue = map['nodeManagementAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountNetworkProfileNodeManagementAccess.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountAccess: pulumi.decodeOptionalObjectInput(
+        map['accountAccess'],
+        AccountNetworkProfileAccountAccess.fromMap,
+      ),
+      nodeManagementAccess: pulumi.decodeOptionalObjectInput(
+        map['nodeManagementAccess'],
+        AccountNetworkProfileNodeManagementAccess.fromMap,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SparkClusterMonitor {
+class const SparkClusterMonitor({
   /// The Operations Management Suite (OMS) workspace ID.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The Operations Management Suite (OMS) workspace key.
-  final pulumi.Input<String> primaryKey;
-
-  /// Creates a new [SparkClusterMonitor].
-  /// [logAnalyticsWorkspaceId] The Operations Management Suite (OMS) workspace ID.
-  /// [primaryKey] The Operations Management Suite (OMS) workspace key.
-  const SparkClusterMonitor({
-    required this.logAnalyticsWorkspaceId,
-    required this.primaryKey,
-  });
-
+  required final pulumi.Input<String> primaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logAnalyticsWorkspaceId': logAnalyticsWorkspaceId,
@@ -23,10 +16,13 @@ class SparkClusterMonitor {
     };
   }
 
-  factory SparkClusterMonitor.fromMap(Map<String, dynamic> map) {
-    return SparkClusterMonitor(
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      primaryKey: pulumi.Input.fromValue(map['primaryKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      primaryKey: pulumi.decodeInput(map['primaryKey'], pulumi.decodeString),
     );
   }
 }

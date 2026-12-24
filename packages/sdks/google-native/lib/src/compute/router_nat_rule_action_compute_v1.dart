@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouterNatRuleActionComputeV1 {
+class const RouterNatRuleActionComputeV1({
   /// A list of URLs of the IP resources used for this NAT rule. These IP addresses must be valid static external IP addresses assigned to the project. This field is used for public NAT.
-  final pulumi.Input<List<String>?>? sourceNatActiveIps;
+  final pulumi.Input<List<String>?>? sourceNatActiveIps,
+
   /// A list of URLs of the subnetworks used as source ranges for this NAT Rule. These subnetworks must have purpose set to PRIVATE_NAT. This field is used for private NAT.
-  final pulumi.Input<List<String>?>? sourceNatActiveRanges;
+  final pulumi.Input<List<String>?>? sourceNatActiveRanges,
+
   /// A list of URLs of the IP resources to be drained. These IPs must be valid static external IPs that have been assigned to the NAT. These IPs should be used for updating/patching a NAT rule only. This field is used for public NAT.
-  final pulumi.Input<List<String>?>? sourceNatDrainIps;
+  final pulumi.Input<List<String>?>? sourceNatDrainIps,
+
   /// A list of URLs of subnetworks representing source ranges to be drained. This is only supported on patch/update, and these subnetworks must have previously been used as active ranges in this NAT Rule. This field is used for private NAT.
-  final pulumi.Input<List<String>?>? sourceNatDrainRanges;
-
-  /// Creates a new [RouterNatRuleActionComputeV1].
-  /// [sourceNatActiveIps] A list of URLs of the IP resources used for this NAT rule. These IP addresses must be valid static external IP addresses assigned to the project. This field is used for public NAT.
-  /// [sourceNatActiveRanges] A list of URLs of the subnetworks used as source ranges for this NAT Rule. These subnetworks must have purpose set to PRIVATE_NAT. This field is used for private NAT.
-  /// [sourceNatDrainIps] A list of URLs of the IP resources to be drained. These IPs must be valid static external IPs that have been assigned to the NAT. These IPs should be used for updating/patching a NAT rule only. This field is used for public NAT.
-  /// [sourceNatDrainRanges] A list of URLs of subnetworks representing source ranges to be drained. This is only supported on patch/update, and these subnetworks must have previously been used as active ranges in this NAT Rule. This field is used for private NAT.
-  const RouterNatRuleActionComputeV1({
-    this.sourceNatActiveIps,
-    this.sourceNatActiveRanges,
-    this.sourceNatDrainIps,
-    this.sourceNatDrainRanges,
-  });
-
+  final pulumi.Input<List<String>?>? sourceNatDrainRanges,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceNatActiveIps': ?sourceNatActiveIps,
@@ -33,12 +24,24 @@ class RouterNatRuleActionComputeV1 {
     };
   }
 
-  factory RouterNatRuleActionComputeV1.fromMap(Map<String, dynamic> map) {
-    return RouterNatRuleActionComputeV1(
-      sourceNatActiveIps: (() { final guardedValue = map['sourceNatActiveIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceNatActiveRanges: (() { final guardedValue = map['sourceNatActiveRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceNatDrainIps: (() { final guardedValue = map['sourceNatDrainIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceNatDrainRanges: (() { final guardedValue = map['sourceNatDrainRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceNatActiveIps: pulumi.decodeOptionalInput(
+        map['sourceNatActiveIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceNatActiveRanges: pulumi.decodeOptionalInput(
+        map['sourceNatActiveRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceNatDrainIps: pulumi.decodeOptionalInput(
+        map['sourceNatDrainIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceNatDrainRanges: pulumi.decodeOptionalInput(
+        map['sourceNatDrainRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

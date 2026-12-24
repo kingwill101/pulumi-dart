@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupRoleManagementPolicyActiveAssignmentRules {
+class const GroupRoleManagementPolicyActiveAssignmentRules({
   /// Must an assignment have an expiry date. `false` allows permanent assignment.
-  final pulumi.Input<bool?>? expirationRequired;
+  final pulumi.Input<bool?>? expirationRequired,
+
   /// The maximum length of time an assignment can be valid, as an ISO8601 duration. Permitted values: `P15D`, `P30D`, `P90D`, `P180D`, or `P365D`.
-  final pulumi.Input<String?>? expireAfter;
+  final pulumi.Input<String?>? expireAfter,
+
   /// Is a justification required to create new assignments.
-  final pulumi.Input<bool?>? requireJustification;
+  final pulumi.Input<bool?>? requireJustification,
+
   /// Is multi-factor authentication required to create new assignments.
-  final pulumi.Input<bool?>? requireMultifactorAuthentication;
+  final pulumi.Input<bool?>? requireMultifactorAuthentication,
+
   /// Is ticket information required to create new assignments.
   ///
   /// One of `expirationRequired` or `expireAfter` must be provided.
-  final pulumi.Input<bool?>? requireTicketInfo;
-
-  /// Creates a new [GroupRoleManagementPolicyActiveAssignmentRules].
-  /// [expirationRequired] Must an assignment have an expiry date. `false` allows permanent assignment.
-  /// [expireAfter] The maximum length of time an assignment can be valid, as an ISO8601 duration. Permitted values: `P15D`, `P30D`, `P90D`, `P180D`, or `P365D`.
-  /// [requireJustification] Is a justification required to create new assignments.
-  /// [requireMultifactorAuthentication] Is multi-factor authentication required to create new assignments.
-  /// [requireTicketInfo] Is ticket information required to create new assignments.
-  const GroupRoleManagementPolicyActiveAssignmentRules({
-    this.expirationRequired,
-    this.expireAfter,
-    this.requireJustification,
-    this.requireMultifactorAuthentication,
-    this.requireTicketInfo,
-  });
-
+  final pulumi.Input<bool?>? requireTicketInfo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationRequired': ?expirationRequired,
@@ -40,13 +30,28 @@ class GroupRoleManagementPolicyActiveAssignmentRules {
     };
   }
 
-  factory GroupRoleManagementPolicyActiveAssignmentRules.fromMap(Map<String, dynamic> map) {
-    return GroupRoleManagementPolicyActiveAssignmentRules(
-      expirationRequired: (() { final guardedValue = map['expirationRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      expireAfter: (() { final guardedValue = map['expireAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requireJustification: (() { final guardedValue = map['requireJustification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requireMultifactorAuthentication: (() { final guardedValue = map['requireMultifactorAuthentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requireTicketInfo: (() { final guardedValue = map['requireTicketInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationRequired: pulumi.decodeOptionalInput(
+        map['expirationRequired'],
+        pulumi.decodeBool,
+      ),
+      expireAfter: pulumi.decodeOptionalInput(
+        map['expireAfter'],
+        pulumi.decodeString,
+      ),
+      requireJustification: pulumi.decodeOptionalInput(
+        map['requireJustification'],
+        pulumi.decodeBool,
+      ),
+      requireMultifactorAuthentication: pulumi.decodeOptionalInput(
+        map['requireMultifactorAuthentication'],
+        pulumi.decodeBool,
+      ),
+      requireTicketInfo: pulumi.decodeOptionalInput(
+        map['requireTicketInfo'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

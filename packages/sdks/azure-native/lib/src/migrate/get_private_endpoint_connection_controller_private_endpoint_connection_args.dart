@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpointConnectionControllerPrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_private_endpoint_connection_controller_private_endpoint_connection_args_doc}
-class GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs {
+class const GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs({
   /// Migrate project name.
-  final pulumi.Input<String> migrateProjectName;
+  required final pulumi.Input<String> migrateProjectName,
+
   /// Private endpoint connection name.
-  final pulumi.Input<String> peConnectionName;
+  required final pulumi.Input<String> peConnectionName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs].
-  /// [migrateProjectName] Migrate project name.
-  /// [peConnectionName] Private endpoint connection name.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  const GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs({
-    required this.migrateProjectName,
-    required this.peConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'migrateProjectName': migrateProjectName,
@@ -32,11 +24,20 @@ class GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs(
-      migrateProjectName: pulumi.Input.fromValue(map['migrateProjectName'] as String),
-      peConnectionName: pulumi.Input.fromValue(map['peConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      migrateProjectName: pulumi.decodeInput(
+        map['migrateProjectName'],
+        pulumi.decodeString,
+      ),
+      peConnectionName: pulumi.decodeInput(
+        map['peConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

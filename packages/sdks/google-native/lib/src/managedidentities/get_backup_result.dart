@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getBackup.
-class GetBackupResult {
+class const GetBackupResult({
   /// The time the backups was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Optional. Resource labels to represent user provided metadata.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
-  final String? name;
+  final String? name,
+
   /// The current state of the backup.
-  final String? state;
+  final String? state,
+
   /// Additional information about the current status of this backup, if available.
-  final String? statusMessage;
+  final String? statusMessage,
+
   /// Indicates whether it’s an on-demand backup or scheduled.
-  final String? type;
+  final String? type,
+
   /// Last update time.
-  final String? updateTime;
-
-  /// Creates a new [GetBackupResult].
-  /// [createTime] The time the backups was created.
-  /// [labels] Optional. Resource labels to represent user provided metadata.
-  /// [name] The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
-  /// [state] The current state of the backup.
-  /// [statusMessage] Additional information about the current status of this backup, if available.
-  /// [type] Indicates whether it’s an on-demand backup or scheduled.
-  /// [updateTime] Last update time.
-  const GetBackupResult({
-    this.createTime,
-    this.labels,
-    this.name,
-    this.state,
-    this.statusMessage,
-    this.type,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -48,15 +37,21 @@ class GetBackupResult {
     };
   }
 
-  factory GetBackupResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statusMessage: (() { final guardedValue = map['statusMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      statusMessage: pulumi.decodeOptional(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

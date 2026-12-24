@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'launch_configuration_args.dart';
 import 'launch_configuration_ebs_block_device.dart';
 import 'launch_configuration_ephemeral_block_device.dart';
@@ -270,44 +271,65 @@ import 'launch_configuration_state.dart';
 class LaunchConfiguration extends pulumi.CustomResource {
   /// ARN of the launch configuration.
   late final pulumi.Output<String> arn;
+
   /// Associate a public IP address with an instance in a VPC.
   late final pulumi.Output<bool?> associatePublicIpAddress;
+
   /// Additional EBS block devices to attach to the instance. See Block Devices below for details.
-  late final pulumi.Output<List<LaunchConfigurationEbsBlockDevice>> ebsBlockDevices;
+  late final pulumi.Output<List<LaunchConfigurationEbsBlockDevice>>
+  ebsBlockDevices;
+
   /// If true, the launched EC2 instance will be EBS-optimized.
   late final pulumi.Output<bool> ebsOptimized;
+
   /// Enables/disables detailed monitoring. This is enabled by default.
   late final pulumi.Output<bool?> enableMonitoring;
+
   /// Customize Ephemeral (also known as "Instance Store") volumes on the instance. See Block Devices below for details.
-  late final pulumi.Output<List<LaunchConfigurationEphemeralBlockDevice>?> ephemeralBlockDevices;
+  late final pulumi.Output<List<LaunchConfigurationEphemeralBlockDevice>?>
+  ephemeralBlockDevices;
+
   /// The name attribute of the IAM instance profile to associate with launched instances.
   late final pulumi.Output<String?> iamInstanceProfile;
+
   /// The EC2 image ID to launch.
   late final pulumi.Output<String> imageId;
+
   /// The size of instance to launch.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> instanceType;
+
   /// The key name that should be used for the instance.
   late final pulumi.Output<String> keyName;
+
   /// The metadata options for the instance.
   late final pulumi.Output<LaunchConfigurationMetadataOptions> metadataOptions;
+
   /// The name of the launch configuration. If you leave this blank, this provider will auto-generate a unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// The tenancy of the instance. Valid values are `default` or `dedicated`, see [AWS's Create Launch Configuration](http://docs.aws.amazon.com/AutoScaling/latest/APIReference/API_CreateLaunchConfiguration.html) for more details.
   late final pulumi.Output<String?> placementTenancy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Customize details about the root block device of the instance. See Block Devices below for details.
   late final pulumi.Output<LaunchConfigurationRootBlockDevice> rootBlockDevice;
+
   /// A list of associated security group IDs.
   late final pulumi.Output<List<String>?> securityGroups;
+
   /// The maximum price to use for reserving spot instances.
   late final pulumi.Output<String?> spotPrice;
+
   /// The user data to provide when launching the instance. Do not pass gzip-compressed data via this argument; see `userDataBase64` instead.
   late final pulumi.Output<String?> userData;
+
   /// Can be used instead of `userData` to pass base64-encoded binary data directly. Use this instead of `userData` whenever the value is not a valid UTF-8 string. For example, gzip-encoded user data must be base64-encoded and passed via this argument to avoid corruption.
   late final pulumi.Output<String?> userDataBase64;
 
@@ -320,28 +342,67 @@ class LaunchConfiguration extends pulumi.CustomResource {
     LaunchConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/launchConfiguration:LaunchConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/launchConfiguration:LaunchConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    associatePublicIpAddress = registerOutput<bool?>('associatePublicIpAddress');
-    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>('ebsBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEbsBlockDevice>(guardedValue, (value) => LaunchConfigurationEbsBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    associatePublicIpAddress = registerOutput<bool?>(
+      'associatePublicIpAddress',
+    );
+    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>(
+      'ebsBlockDevices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LaunchConfigurationEbsBlockDevice.fromMap,
+        ),
+      ),
+    );
     ebsOptimized = registerOutput<bool>('ebsOptimized');
     enableMonitoring = registerOutput<bool?>('enableMonitoring');
-    ephemeralBlockDevices = registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>('ephemeralBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEphemeralBlockDevice>(guardedValue, (value) => LaunchConfigurationEphemeralBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    ephemeralBlockDevices =
+        registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>(
+          'ephemeralBlockDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LaunchConfigurationEphemeralBlockDevice.fromMap,
+            ),
+          ),
+        );
     iamInstanceProfile = registerOutput<String?>('iamInstanceProfile');
     imageId = registerOutput<String>('imageId');
     instanceType = registerOutput<String>('instanceType');
     keyName = registerOutput<String>('keyName');
-    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>('metadataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationMetadataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>(
+      'metadataOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationMetadataOptions.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     placementTenancy = registerOutput<String?>('placementTenancy');
     region = registerOutput<String>('region');
-    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>('rootBlockDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationRootBlockDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroups = registerOutput<List<String>?>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>(
+      'rootBlockDevice',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationRootBlockDevice.fromMap,
+      ),
+    );
+    securityGroups = registerOutput<List<String>?>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     spotPrice = registerOutput<String?>('spotPrice');
     userData = registerOutput<String?>('userData');
     userDataBase64 = registerOutput<String?>('userDataBase64');
@@ -366,28 +427,67 @@ class LaunchConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/launchConfiguration:LaunchConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/launchConfiguration:LaunchConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    associatePublicIpAddress = registerOutput<bool?>('associatePublicIpAddress');
-    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>('ebsBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEbsBlockDevice>(guardedValue, (value) => LaunchConfigurationEbsBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    associatePublicIpAddress = registerOutput<bool?>(
+      'associatePublicIpAddress',
+    );
+    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>(
+      'ebsBlockDevices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LaunchConfigurationEbsBlockDevice.fromMap,
+        ),
+      ),
+    );
     ebsOptimized = registerOutput<bool>('ebsOptimized');
     enableMonitoring = registerOutput<bool?>('enableMonitoring');
-    ephemeralBlockDevices = registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>('ephemeralBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEphemeralBlockDevice>(guardedValue, (value) => LaunchConfigurationEphemeralBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    ephemeralBlockDevices =
+        registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>(
+          'ephemeralBlockDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LaunchConfigurationEphemeralBlockDevice.fromMap,
+            ),
+          ),
+        );
     iamInstanceProfile = registerOutput<String?>('iamInstanceProfile');
     imageId = registerOutput<String>('imageId');
     instanceType = registerOutput<String>('instanceType');
     keyName = registerOutput<String>('keyName');
-    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>('metadataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationMetadataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>(
+      'metadataOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationMetadataOptions.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     placementTenancy = registerOutput<String?>('placementTenancy');
     region = registerOutput<String>('region');
-    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>('rootBlockDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationRootBlockDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroups = registerOutput<List<String>?>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>(
+      'rootBlockDevice',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationRootBlockDevice.fromMap,
+      ),
+    );
+    securityGroups = registerOutput<List<String>?>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     spotPrice = registerOutput<String?>('spotPrice');
     userData = registerOutput<String?>('userData');
     userDataBase64 = registerOutput<String?>('userDataBase64');
@@ -403,22 +503,61 @@ class LaunchConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    associatePublicIpAddress = registerOutput<bool?>('associatePublicIpAddress');
-    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>('ebsBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEbsBlockDevice>(guardedValue, (value) => LaunchConfigurationEbsBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    associatePublicIpAddress = registerOutput<bool?>(
+      'associatePublicIpAddress',
+    );
+    ebsBlockDevices = registerOutput<List<LaunchConfigurationEbsBlockDevice>>(
+      'ebsBlockDevices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LaunchConfigurationEbsBlockDevice.fromMap,
+        ),
+      ),
+    );
     ebsOptimized = registerOutput<bool>('ebsOptimized');
     enableMonitoring = registerOutput<bool?>('enableMonitoring');
-    ephemeralBlockDevices = registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>('ephemeralBlockDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LaunchConfigurationEphemeralBlockDevice>(guardedValue, (value) => LaunchConfigurationEphemeralBlockDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    ephemeralBlockDevices =
+        registerOutput<List<LaunchConfigurationEphemeralBlockDevice>?>(
+          'ephemeralBlockDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LaunchConfigurationEphemeralBlockDevice.fromMap,
+            ),
+          ),
+        );
     iamInstanceProfile = registerOutput<String?>('iamInstanceProfile');
     imageId = registerOutput<String>('imageId');
     instanceType = registerOutput<String>('instanceType');
     keyName = registerOutput<String>('keyName');
-    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>('metadataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationMetadataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    metadataOptions = registerOutput<LaunchConfigurationMetadataOptions>(
+      'metadataOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationMetadataOptions.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     placementTenancy = registerOutput<String?>('placementTenancy');
     region = registerOutput<String>('region');
-    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>('rootBlockDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LaunchConfigurationRootBlockDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroups = registerOutput<List<String>?>('securityGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rootBlockDevice = registerOutput<LaunchConfigurationRootBlockDevice>(
+      'rootBlockDevice',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LaunchConfigurationRootBlockDevice.fromMap,
+      ),
+    );
+    securityGroups = registerOutput<List<String>?>(
+      'securityGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     spotPrice = registerOutput<String?>('spotPrice');
     userData = registerOutput<String?>('userData');
     userDataBase64 = registerOutput<String?>('userDataBase64');

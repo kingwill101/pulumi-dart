@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Emission format type.
-enum EmissionType implements pulumi.PulumiEnum<String> {
+enum EmissionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   iPFIX("IPFIX");
 
-  const EmissionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EmissionType fromValue(String value) {
-    for (final item in EmissionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EmissionType value: $value');
-  }
+  static EmissionType fromValue(String value) => switch (value) {
+    "IPFIX" => .iPFIX,
+    _ => throw ArgumentError('Unknown EmissionType value: $value'),
+  };
 }

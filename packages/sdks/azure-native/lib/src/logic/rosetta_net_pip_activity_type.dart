@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The RosettaNet ProcessConfiguration activity type.
-enum RosettaNetPipActivityType implements pulumi.PulumiEnum<String> {
+enum RosettaNetPipActivityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueInformationDistribution("InformationDistribution"),
   valueBusinessTransaction("BusinessTransaction"),
@@ -10,16 +11,14 @@ enum RosettaNetPipActivityType implements pulumi.PulumiEnum<String> {
   valueRequestConfirm("RequestConfirm"),
   valueRequestResponse("RequestResponse");
 
-  const RosettaNetPipActivityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RosettaNetPipActivityType fromValue(String value) {
-    for (final item in RosettaNetPipActivityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RosettaNetPipActivityType value: $value');
-  }
+  static RosettaNetPipActivityType fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "InformationDistribution" => .valueInformationDistribution,
+    "BusinessTransaction" => .valueBusinessTransaction,
+    "Notification" => .valueNotification,
+    "QueryResponse" => .valueQueryResponse,
+    "RequestConfirm" => .valueRequestConfirm,
+    "RequestResponse" => .valueRequestResponse,
+    _ => throw ArgumentError('Unknown RosettaNetPipActivityType value: $value'),
+  };
 }

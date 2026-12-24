@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The cluster sku definition.
-class ClusterSku {
+class const ClusterSku({
   /// The capacity reservation level in Gigabytes for this cluster.
-  final pulumi.Input<double?>? capacity;
+  final pulumi.Input<double?>? capacity,
+
   /// The SKU (tier) of a cluster.
-  final pulumi.Input<dynamic>? name;
-
-  /// Creates a new [ClusterSku].
-  /// [capacity] The capacity reservation level in Gigabytes for this cluster.
-  /// [name] The SKU (tier) of a cluster.
-  const ClusterSku({
-    this.capacity,
-    this.name,
-  });
-
+  final pulumi.Input<dynamic>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacity': ?capacity,
-      'name': ?name,
-    };
+    return <String, dynamic>{'capacity': ?capacity, 'name': ?name};
   }
 
-  factory ClusterSku.fromMap(Map<String, dynamic> map) {
-    return ClusterSku(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(
+        map['capacity'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
     );
   }
 }

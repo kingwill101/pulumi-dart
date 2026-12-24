@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU name.
-enum SkuName implements pulumi.PulumiEnum<String> {
+enum SkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueGateway("Gateway"),
   valueEdge("Edge"),
   valueTEA1Node("TEA_1Node"),
@@ -32,16 +33,36 @@ enum SkuName implements pulumi.PulumiEnum<String> {
   valueEP2256GPU2Mx1("EP2_256_GPU2_Mx1"),
   valueEdgeMRTCP("EdgeMR_TCP");
 
-  const SkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SkuName fromValue(String value) {
-    for (final item in SkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SkuName value: $value');
-  }
+  static SkuName fromValue(String value) => switch (value) {
+    "Gateway" => .valueGateway,
+    "Edge" => .valueEdge,
+    "TEA_1Node" => .valueTEA1Node,
+    "TEA_1Node_UPS" => .valueTEA1NodeUPS,
+    "TEA_1Node_Heater" => .valueTEA1NodeHeater,
+    "TEA_1Node_UPS_Heater" => .valueTEA1NodeUPSHeater,
+    "TEA_4Node_Heater" => .valueTEA4NodeHeater,
+    "TEA_4Node_UPS_Heater" => .valueTEA4NodeUPSHeater,
+    "TMA" => .valueTMA,
+    "TDC" => .valueTDC,
+    "TCA_Small" => .valueTCASmall,
+    "GPU" => .valueGPU,
+    "TCA_Large" => .valueTCALarge,
+    "EdgeP_Base" => .valueEdgePBase,
+    "EdgeP_High" => .valueEdgePHigh,
+    "EdgePR_Base" => .valueEdgePRBase,
+    "EdgePR_Base_UPS" => .valueEdgePRBaseUPS,
+    "EP2_64_1VPU_W" => .valueEP2641VPUW,
+    "EP2_128_1T4_Mx1_W" => .valueEP21281T4Mx1W,
+    "EP2_256_2T4_W" => .valueEP22562T4W,
+    "EdgeMR_Mini" => .valueEdgeMRMini,
+    "RCA_Small" => .valueRCASmall,
+    "RCA_Large" => .valueRCALarge,
+    "RDC" => .valueRDC,
+    "Management" => .valueManagement,
+    "EP2_64_Mx1_W" => .valueEP264Mx1W,
+    "EP2_128_GPU1_Mx1_W" => .valueEP2128GPU1Mx1W,
+    "EP2_256_GPU2_Mx1" => .valueEP2256GPU2Mx1,
+    "EdgeMR_TCP" => .valueEdgeMRTCP,
+    _ => throw ArgumentError('Unknown SkuName value: $value'),
+  };
 }

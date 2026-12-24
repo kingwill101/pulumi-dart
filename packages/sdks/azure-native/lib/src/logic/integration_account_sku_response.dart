@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The integration account sku.
-class IntegrationAccountSkuResponse {
+class const IntegrationAccountSkuResponse({
   /// The sku name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [IntegrationAccountSkuResponse].
-  /// [name] The sku name.
-  const IntegrationAccountSkuResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory IntegrationAccountSkuResponse.fromMap(Map<String, dynamic> map) {
-    return IntegrationAccountSkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

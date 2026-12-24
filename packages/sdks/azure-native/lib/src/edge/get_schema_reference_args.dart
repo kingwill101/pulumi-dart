@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchemaReference.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_schema_reference_args_doc}
-class GetSchemaReferenceArgs {
+class const GetSchemaReferenceArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The name of the SchemaReference
-  final pulumi.Input<String> schemaReferenceName;
-
-  /// Creates a new [GetSchemaReferenceArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [schemaReferenceName] The name of the SchemaReference
-  const GetSchemaReferenceArgs({
-    required this.resourceUri,
-    required this.schemaReferenceName,
-  });
-
+  required final pulumi.Input<String> schemaReferenceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceUri': resourceUri,
@@ -27,10 +20,13 @@ class GetSchemaReferenceArgs {
     };
   }
 
-  factory GetSchemaReferenceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaReferenceArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      schemaReferenceName: pulumi.Input.fromValue(map['schemaReferenceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      schemaReferenceName: pulumi.decodeInput(
+        map['schemaReferenceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

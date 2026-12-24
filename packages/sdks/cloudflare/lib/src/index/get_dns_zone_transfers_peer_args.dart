@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnsZoneTransfersPeer.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_dns_zone_transfers_peer_get_dns_zone_transfers_peer_args_doc}
-class GetDnsZoneTransfersPeerArgs {
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<String> peerId;
-
-  /// Creates a new [GetDnsZoneTransfersPeerArgs].
-  /// [accountId] Optional.
-  /// [peerId] Required.
-  const GetDnsZoneTransfersPeerArgs({
-    this.accountId,
-    required this.peerId,
-  });
-
+class const GetDnsZoneTransfersPeerArgs({
+  final pulumi.Input<String?>? accountId,
+  required final pulumi.Input<String> peerId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'peerId': peerId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'peerId': peerId};
   }
 
-  factory GetDnsZoneTransfersPeerArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnsZoneTransfersPeerArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerId: pulumi.Input.fromValue(map['peerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      peerId: pulumi.decodeInput(map['peerId'], pulumi.decodeString),
     );
   }
 }

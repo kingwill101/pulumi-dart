@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents configuration for private service connect.
-class GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig {
+class const GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig({
   /// If true, expose the IndexEndpoint via private service connect.
-  final pulumi.Input<bool> enablePrivateServiceConnect;
+  required final pulumi.Input<bool> enablePrivateServiceConnect,
+
   /// A list of Projects from which the forwarding rule will target the service attachment.
-  final pulumi.Input<List<String>?>? projectAllowlist;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig].
-  /// [enablePrivateServiceConnect] If true, expose the IndexEndpoint via private service connect.
-  /// [projectAllowlist] A list of Projects from which the forwarding rule will target the service attachment.
-  const GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig({
-    required this.enablePrivateServiceConnect,
-    this.projectAllowlist,
-  });
-
+  final pulumi.Input<List<String>?>? projectAllowlist,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enablePrivateServiceConnect': enablePrivateServiceConnect,
@@ -24,10 +17,16 @@ class GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig {
     };
   }
 
-  factory GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1PrivateServiceConnectConfig(
-      enablePrivateServiceConnect: pulumi.Input.fromValue(map['enablePrivateServiceConnect'] as bool),
-      projectAllowlist: (() { final guardedValue = map['projectAllowlist']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enablePrivateServiceConnect: pulumi.decodeInput(
+        map['enablePrivateServiceConnect'],
+        pulumi.decodeBool,
+      ),
+      projectAllowlist: pulumi.decodeOptionalInput(
+        map['projectAllowlist'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

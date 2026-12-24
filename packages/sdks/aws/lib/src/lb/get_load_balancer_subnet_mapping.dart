@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerSubnetMapping {
-  final pulumi.Input<String> allocationId;
-  final pulumi.Input<String> ipv6Address;
-  final pulumi.Input<String> outpostId;
-  final pulumi.Input<String> privateIpv4Address;
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [GetLoadBalancerSubnetMapping].
-  /// [allocationId] Required.
-  /// [ipv6Address] Required.
-  /// [outpostId] Required.
-  /// [privateIpv4Address] Required.
-  /// [subnetId] Required.
-  const GetLoadBalancerSubnetMapping({
-    required this.allocationId,
-    required this.ipv6Address,
-    required this.outpostId,
-    required this.privateIpv4Address,
-    required this.subnetId,
-  });
-
+class const GetLoadBalancerSubnetMapping({
+  required final pulumi.Input<String> allocationId,
+  required final pulumi.Input<String> ipv6Address,
+  required final pulumi.Input<String> outpostId,
+  required final pulumi.Input<String> privateIpv4Address,
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationId': allocationId,
@@ -33,13 +19,19 @@ class GetLoadBalancerSubnetMapping {
     };
   }
 
-  factory GetLoadBalancerSubnetMapping.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerSubnetMapping(
-      allocationId: pulumi.Input.fromValue(map['allocationId'] as String),
-      ipv6Address: pulumi.Input.fromValue(map['ipv6Address'] as String),
-      outpostId: pulumi.Input.fromValue(map['outpostId'] as String),
-      privateIpv4Address: pulumi.Input.fromValue(map['privateIpv4Address'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationId: pulumi.decodeInput(
+        map['allocationId'],
+        pulumi.decodeString,
+      ),
+      ipv6Address: pulumi.decodeInput(map['ipv6Address'], pulumi.decodeString),
+      outpostId: pulumi.decodeInput(map['outpostId'], pulumi.decodeString),
+      privateIpv4Address: pulumi.decodeInput(
+        map['privateIpv4Address'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

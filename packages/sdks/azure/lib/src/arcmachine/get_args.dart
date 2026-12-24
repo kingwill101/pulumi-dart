@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for get.
 /// {@endtemplate}
 /// {@macro pulumi_arcmachine_get_get_args_doc}
-class GetArgs {
+class const GetArgs({
   /// The name of this Azure Arc machine.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Hybrid Compute exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetArgs].
-  /// [name] The name of this Azure Arc machine.
-  /// [resourceGroupName] The name of the Resource Group where the Hybrid Compute exists.
-  const GetArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetArgs {
     };
   }
 
-  factory GetArgs.fromMap(Map<String, dynamic> map) {
-    return GetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

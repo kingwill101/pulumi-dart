@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_feed_args.dart';
 import 'get_feed_result.dart';
 import 'get_saved_query_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetFeedResult> getFeedOutput(
   GetFeedArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudasset/v1:getFeed',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeedResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudasset/v1:getFeed',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeedResult.fromMap);
 }
 
 /// Gets details about a saved query.
@@ -51,9 +54,11 @@ pulumi.Output<GetSavedQueryResult> getSavedQueryOutput(
   GetSavedQueryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudasset/v1:getSavedQuery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSavedQueryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudasset/v1:getSavedQuery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSavedQueryResult.fromMap);
 }

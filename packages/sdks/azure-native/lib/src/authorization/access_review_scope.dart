@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Descriptor for what needs to be reviewed
-class AccessReviewScope {
+class const AccessReviewScope({
   /// This is used to indicate the resource id(s) to exclude
-  final pulumi.Input<String?>? excludeResourceId;
+  final pulumi.Input<String?>? excludeResourceId,
+
   /// This is used to indicate the role definition id(s) to exclude
-  final pulumi.Input<String?>? excludeRoleDefinitionId;
+  final pulumi.Input<String?>? excludeRoleDefinitionId,
+
   /// Flag to indicate whether to expand nested memberships or not.
-  final pulumi.Input<bool?>? expandNestedMemberships;
+  final pulumi.Input<bool?>? expandNestedMemberships,
+
   /// Duration users are inactive for. The value should be in ISO  8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations).This code can be used to convert TimeSpan to a valid interval string: XmlConvert.ToString(new TimeSpan(hours, minutes, seconds))
-  final pulumi.Input<String?>? inactiveDuration;
-  /// Flag to indicate whether to expand nested memberships or not.
-  final pulumi.Input<bool?>? includeAccessBelowResource;
-  /// Flag to indicate whether to expand nested memberships or not.
-  final pulumi.Input<bool?>? includeInheritedAccess;
+  final pulumi.Input<String?>? inactiveDuration,
 
-  /// Creates a new [AccessReviewScope].
-  /// [excludeResourceId] This is used to indicate the resource id(s) to exclude
-  /// [excludeRoleDefinitionId] This is used to indicate the role definition id(s) to exclude
-  /// [expandNestedMemberships] Flag to indicate whether to expand nested memberships or not.
-  /// [inactiveDuration] Duration users are inactive for. The value should be in ISO  8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations).This code can be used to convert TimeSpan to a valid interval string: XmlConvert.ToString(new TimeSpan(hours, minutes, seconds))
-  /// [includeAccessBelowResource] Flag to indicate whether to expand nested memberships or not.
-  /// [includeInheritedAccess] Flag to indicate whether to expand nested memberships or not.
-  const AccessReviewScope({
-    this.excludeResourceId,
-    this.excludeRoleDefinitionId,
-    this.expandNestedMemberships,
-    this.inactiveDuration,
-    this.includeAccessBelowResource,
-    this.includeInheritedAccess,
-  });
+  /// Flag to indicate whether to expand nested memberships or not.
+  final pulumi.Input<bool?>? includeAccessBelowResource,
 
+  /// Flag to indicate whether to expand nested memberships or not.
+  final pulumi.Input<bool?>? includeInheritedAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeResourceId': ?excludeResourceId,
@@ -44,14 +33,32 @@ class AccessReviewScope {
     };
   }
 
-  factory AccessReviewScope.fromMap(Map<String, dynamic> map) {
-    return AccessReviewScope(
-      excludeResourceId: (() { final guardedValue = map['excludeResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludeRoleDefinitionId: (() { final guardedValue = map['excludeRoleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expandNestedMemberships: (() { final guardedValue = map['expandNestedMemberships']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      inactiveDuration: (() { final guardedValue = map['inactiveDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includeAccessBelowResource: (() { final guardedValue = map['includeAccessBelowResource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      includeInheritedAccess: (() { final guardedValue = map['includeInheritedAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeResourceId: pulumi.decodeOptionalInput(
+        map['excludeResourceId'],
+        pulumi.decodeString,
+      ),
+      excludeRoleDefinitionId: pulumi.decodeOptionalInput(
+        map['excludeRoleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      expandNestedMemberships: pulumi.decodeOptionalInput(
+        map['expandNestedMemberships'],
+        pulumi.decodeBool,
+      ),
+      inactiveDuration: pulumi.decodeOptionalInput(
+        map['inactiveDuration'],
+        pulumi.decodeString,
+      ),
+      includeAccessBelowResource: pulumi.decodeOptionalInput(
+        map['includeAccessBelowResource'],
+        pulumi.decodeBool,
+      ),
+      includeInheritedAccess: pulumi.decodeOptionalInput(
+        map['includeInheritedAccess'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

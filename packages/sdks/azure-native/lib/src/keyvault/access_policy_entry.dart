@@ -1,46 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permissions.dart';
 
 /// An identity that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID.
-class AccessPolicyEntry {
+class const AccessPolicyEntry({
   /// Application ID of the client making request on behalf of a principal
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// Permissions the identity has for keys, secrets and certificates.
-  final pulumi.Input<Permissions> permissions;
+  required final pulumi.Input<Permissions> permissions,
+
   /// The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [AccessPolicyEntry].
-  /// [applicationId] Application ID of the client making request on behalf of a principal
-  /// [objectId] The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
-  /// [permissions] Permissions the identity has for keys, secrets and certificates.
-  /// [tenantId] The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
-  const AccessPolicyEntry({
-    this.applicationId,
-    required this.objectId,
-    required this.permissions,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
       'objectId': objectId,
-      'permissions': pulumi.Input.mapInputValue<Permissions, Map<String, dynamic>>(permissions, (value) => value.toMap()),
+      'permissions':
+          pulumi.Input.mapInputValue<Permissions, Map<String, dynamic>>(
+            permissions,
+            (value) => value.toMap(),
+          ),
       'tenantId': tenantId,
     };
   }
 
-  factory AccessPolicyEntry.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyEntry(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      permissions: pulumi.Input.fromValue(Permissions.fromMap((map['permissions']! as Map).cast<String, dynamic>())),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      permissions: pulumi.decodeObjectInput(
+        map['permissions'],
+        Permissions.fromMap,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

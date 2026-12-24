@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kubernetes_cluster_node_pool_args.dart';
 import 'kubernetes_cluster_node_pool_kubelet_config.dart';
 import 'kubernetes_cluster_node_pool_linux_os_config.dart';
@@ -338,113 +339,158 @@ import 'kubernetes_cluster_node_pool_windows_profile.dart';
 class KubernetesClusterNodePool extends pulumi.CustomResource {
   /// Whether to enable [auto-scaler](https://docs.microsoft.com/azure/aks/cluster-autoscaler).
   late final pulumi.Output<bool?> autoScalingEnabled;
+
   /// Specifies the ID of the Capacity Reservation Group where this Node Pool should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> capacityReservationGroupId;
+
   /// The Eviction Policy which should be used for Virtual Machines within the Virtual Machine Scale Set powering this Node Pool. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** An Eviction Policy can only be configured when `priority` is set to `Spot` and will default to `Delete` unless otherwise specified.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Should the nodes in this Node Pool have Federal Information Processing Standard enabled? Changing this property requires specifying `temporaryNameForRotation`.
   ///
   /// &gt; **Note:** FIPS support is in Public Preview - more information and details on how to opt into the Preview can be found in [this article](https://docs.microsoft.com/azure/aks/use-multiple-node-pools#add-a-fips-enabled-node-pool-preview).
   late final pulumi.Output<bool?> fipsEnabled;
+
   /// Specifies whether to install the GPU Driver for the nodes. Possible values are `Install` and `None`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> gpuDriver;
+
   /// Specifies the GPU MIG instance profile for supported GPU VM SKU. The allowed values are `MIG1g`, `MIG2g`, `MIG3g`, `MIG4g` and `MIG7g`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> gpuInstance;
+
   /// Should the nodes in this Node Pool have host encryption enabled? Changing this property requires specifying `temporaryNameForRotation`.
   ///
   /// &gt; **NOTE:** Additional fields must be configured depending on the value of this field - see below.
   late final pulumi.Output<bool?> hostEncryptionEnabled;
+
   /// The fully qualified resource ID of the Dedicated Host Group to provision virtual machines from. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> hostGroupId;
+
   /// A `kubeletConfig` block as defined below. Changing this requires specifying `temporaryNameForRotation`.
-  late final pulumi.Output<KubernetesClusterNodePoolKubeletConfig?> kubeletConfig;
+  late final pulumi.Output<KubernetesClusterNodePoolKubeletConfig?>
+  kubeletConfig;
+
   /// The type of disk used by kubelet. Possible values are `OS` and `Temporary`. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<String> kubeletDiskType;
+
   /// The ID of the Kubernetes Cluster where this Node Pool should exist. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** The type of Default Node Pool for the Kubernetes Cluster must be `VirtualMachineScaleSets` to attach multiple node pools.
   late final pulumi.Output<String> kubernetesClusterId;
+
   /// A `linuxOsConfig` block as defined below. Changing this requires specifying `temporaryNameForRotation`.
-  late final pulumi.Output<KubernetesClusterNodePoolLinuxOsConfig?> linuxOsConfig;
+  late final pulumi.Output<KubernetesClusterNodePoolLinuxOsConfig?>
+  linuxOsConfig;
   late final pulumi.Output<int?> maxCount;
+
   /// The maximum number of pods that can run on each agent. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<int> maxPods;
   late final pulumi.Output<int?> minCount;
+
   /// Should this Node Pool be used for System or User resources? Possible values are `System` and `User`. Defaults to `User`.
   late final pulumi.Output<String?> mode;
+
   /// The name of the Node Pool which should be created within the Kubernetes Cluster. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** A Windows Node Pool cannot have a `name` longer than 6 characters.
   late final pulumi.Output<String> name;
   late final pulumi.Output<int> nodeCount;
+
   /// The current node image version running on this Node Pool.
   late final pulumi.Output<String> nodeImageVersion;
+
   /// A map of Kubernetes labels which should be applied to nodes in this Node Pool.
   late final pulumi.Output<Map<String, String>> nodeLabels;
+
   /// A `nodeNetworkProfile` block as documented below.
-  late final pulumi.Output<KubernetesClusterNodePoolNodeNetworkProfile?> nodeNetworkProfile;
+  late final pulumi.Output<KubernetesClusterNodePoolNodeNetworkProfile?>
+  nodeNetworkProfile;
+
   /// Should each node have a Public IP Address? Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<bool?> nodePublicIpEnabled;
+
   /// Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `nodePublicIpEnabled` should be `true`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> nodePublicIpPrefixId;
+
   /// A list of Kubernetes taints which should be applied to nodes in the agent pool (e.g `key=value:NoSchedule`).
   late final pulumi.Output<List<String>?> nodeTaints;
+
   /// Version of Kubernetes used for the Agents. If not specified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
   ///
   /// &gt; **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
   late final pulumi.Output<String> orchestratorVersion;
+
   /// The Agent Operating System disk size in GB. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<int> osDiskSizeGb;
+
   /// The type of disk which should be used for the Operating System. Possible values are `Ephemeral` and `Managed`. Defaults to `Managed`. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<String?> osDiskType;
+
   /// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; any other change forces a new resource to be created.
   ///
   /// &gt; **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
   late final pulumi.Output<String> osSku;
+
   /// The Operating System which should be used for this Node Pool. Changing this forces a new resource to be created. Possible values are `Linux` and `Windows`. Defaults to `Linux`.
   late final pulumi.Output<String?> osType;
+
   /// The ID of the Subnet where the pods in the Node Pool should exist. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<String?> podSubnetId;
+
   /// The Priority for Virtual Machines within the Virtual Machine Scale Set that powers this Node Pool. Possible values are `Regular` and `Spot`. Defaults to `Regular`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> priority;
+
   /// The ID of the Proximity Placement Group where the Virtual Machine Scale Set that powers this Node Pool will be placed. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When setting `priority` to Spot - you must configure an `evictionPolicy`, `spotMaxPrice` and add the applicable `nodeLabels` and `nodeTaints` [as per the Azure Documentation](https://docs.microsoft.com/azure/aks/spot-node-pool).
   late final pulumi.Output<String?> proximityPlacementGroupId;
+
   /// Specifies how the node pool should deal with scaled-down nodes. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
   late final pulumi.Output<String?> scaleDownMode;
+
   /// The ID of the Snapshot which should be used to create this Node Pool. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<String?> snapshotId;
+
   /// The maximum price you're willing to pay in USD per Virtual Machine. Valid values are `-1` (the current on-demand price for a Virtual Machine) or a positive value with up to five decimal places. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This field can only be configured when `priority` is set to `Spot`.
   late final pulumi.Output<double?> spotMaxPrice;
+
   /// A mapping of tags to assign to the resource.
   ///
   /// &gt; At this time there's a bug in the AKS API where Tags for a Node Pool are not stored in the correct case - you may wish to use [`ignoreChanges`](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) functionality to ignore changes to the casing until this is fixed in the AKS API.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the name of the temporary node pool used to cycle the node pool when one of the relevant properties are updated.
   late final pulumi.Output<String?> temporaryNameForRotation;
+
   /// Used to specify whether the UltraSSD is enabled in the Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<bool?> ultraSsdEnabled;
+
   /// A `upgradeSettings` block as documented below.
-  late final pulumi.Output<KubernetesClusterNodePoolUpgradeSettings?> upgradeSettings;
+  late final pulumi.Output<KubernetesClusterNodePoolUpgradeSettings?>
+  upgradeSettings;
+
   /// The SKU which should be used for the Virtual Machines used in this Node Pool. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<String> vmSize;
+
   /// The ID of the Subnet where this Node Pool should exist. Changing this property requires specifying `temporaryNameForRotation`.
   ///
   /// &gt; **NOTE:** A route table must be configured on this Subnet.
   late final pulumi.Output<String?> vnetSubnetId;
+
   /// A `windowsProfile` block as documented below. Changing this forces a new resource to be created.
-  late final pulumi.Output<KubernetesClusterNodePoolWindowsProfile?> windowsProfile;
+  late final pulumi.Output<KubernetesClusterNodePoolWindowsProfile?>
+  windowsProfile;
+
   /// Used to specify the workload runtime. Allowed values are `KataVmIsolation`, `OCIContainer` and `WasmWasi`.
   ///
   /// &gt; **Note:** `KataVmIsolation` requires `osSku` to be set to `AzureLinux` and the selected VM size must support nested virtualization.
   ///
   /// &gt; **Note:** WebAssembly System Interface node pools are in Public Preview - more information and details on how to opt into the preview can be found in [this article](https://docs.microsoft.com/azure/aks/use-wasi-node-pools)
   late final pulumi.Output<String?> workloadRuntime;
+
   /// Specifies a list of Availability Zones in which this Kubernetes Cluster Node Pool should be located. Changing this property requires specifying `temporaryNameForRotation`.
   late final pulumi.Output<List<String>?> zones;
 
@@ -457,23 +503,37 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     KubernetesClusterNodePoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/kubernetesClusterNodePool:KubernetesClusterNodePool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/kubernetesClusterNodePool:KubernetesClusterNodePool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     autoScalingEnabled = registerOutput<bool?>('autoScalingEnabled');
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     gpuDriver = registerOutput<String?>('gpuDriver');
     gpuInstance = registerOutput<String?>('gpuInstance');
     hostEncryptionEnabled = registerOutput<bool?>('hostEncryptionEnabled');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>('kubeletConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolKubeletConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>(
+      'kubeletConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolKubeletConfig.fromMap,
+      ),
+    );
     kubeletDiskType = registerOutput<String>('kubeletDiskType');
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
-    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>('linuxOsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolLinuxOsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>(
+      'linuxOsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolLinuxOsConfig.fromMap,
+      ),
+    );
     maxCount = registerOutput<int?>('maxCount');
     maxPods = registerOutput<int>('maxPods');
     minCount = registerOutput<int?>('minCount');
@@ -481,11 +541,30 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     nodeImageVersion = registerOutput<String>('nodeImageVersion');
-    nodeLabels = registerOutput<Map<String, String>>('nodeLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    nodeNetworkProfile = registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>('nodeNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolNodeNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeLabels = registerOutput<Map<String, String>>(
+      'nodeLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    nodeNetworkProfile =
+        registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>(
+          'nodeNetworkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNodePoolNodeNetworkProfile.fromMap,
+          ),
+        );
     nodePublicIpEnabled = registerOutput<bool?>('nodePublicIpEnabled');
     nodePublicIpPrefixId = registerOutput<String?>('nodePublicIpPrefixId');
-    nodeTaints = registerOutput<List<String>?>('nodeTaints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nodeTaints = registerOutput<List<String>?>(
+      'nodeTaints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     orchestratorVersion = registerOutput<String>('orchestratorVersion');
     osDiskSizeGb = registerOutput<int>('osDiskSizeGb');
     osDiskType = registerOutput<String?>('osDiskType');
@@ -493,19 +572,47 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     osType = registerOutput<String?>('osType');
     podSubnetId = registerOutput<String?>('podSubnetId');
     priority = registerOutput<String?>('priority');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     scaleDownMode = registerOutput<String?>('scaleDownMode');
     snapshotId = registerOutput<String?>('snapshotId');
     spotMaxPrice = registerOutput<double?>('spotMaxPrice');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    temporaryNameForRotation = registerOutput<String?>('temporaryNameForRotation');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    temporaryNameForRotation = registerOutput<String?>(
+      'temporaryNameForRotation',
+    );
     ultraSsdEnabled = registerOutput<bool?>('ultraSsdEnabled');
-    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>('upgradeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolUpgradeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>(
+      'upgradeSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolUpgradeSettings.fromMap,
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     vnetSubnetId = registerOutput<String?>('vnetSubnetId');
-    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>('windowsProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolWindowsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>(
+      'windowsProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolWindowsProfile.fromMap,
+      ),
+    );
     workloadRuntime = registerOutput<String?>('workloadRuntime');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [KubernetesClusterNodePool] resource's state with the given [name] and [id].
@@ -527,23 +634,37 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/kubernetesClusterNodePool:KubernetesClusterNodePool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/kubernetesClusterNodePool:KubernetesClusterNodePool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoScalingEnabled = registerOutput<bool?>('autoScalingEnabled');
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     gpuDriver = registerOutput<String?>('gpuDriver');
     gpuInstance = registerOutput<String?>('gpuInstance');
     hostEncryptionEnabled = registerOutput<bool?>('hostEncryptionEnabled');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>('kubeletConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolKubeletConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>(
+      'kubeletConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolKubeletConfig.fromMap,
+      ),
+    );
     kubeletDiskType = registerOutput<String>('kubeletDiskType');
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
-    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>('linuxOsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolLinuxOsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>(
+      'linuxOsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolLinuxOsConfig.fromMap,
+      ),
+    );
     maxCount = registerOutput<int?>('maxCount');
     maxPods = registerOutput<int>('maxPods');
     minCount = registerOutput<int?>('minCount');
@@ -551,11 +672,30 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     nodeImageVersion = registerOutput<String>('nodeImageVersion');
-    nodeLabels = registerOutput<Map<String, String>>('nodeLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    nodeNetworkProfile = registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>('nodeNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolNodeNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeLabels = registerOutput<Map<String, String>>(
+      'nodeLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    nodeNetworkProfile =
+        registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>(
+          'nodeNetworkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNodePoolNodeNetworkProfile.fromMap,
+          ),
+        );
     nodePublicIpEnabled = registerOutput<bool?>('nodePublicIpEnabled');
     nodePublicIpPrefixId = registerOutput<String?>('nodePublicIpPrefixId');
-    nodeTaints = registerOutput<List<String>?>('nodeTaints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nodeTaints = registerOutput<List<String>?>(
+      'nodeTaints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     orchestratorVersion = registerOutput<String>('orchestratorVersion');
     osDiskSizeGb = registerOutput<int>('osDiskSizeGb');
     osDiskType = registerOutput<String?>('osDiskType');
@@ -563,19 +703,47 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     osType = registerOutput<String?>('osType');
     podSubnetId = registerOutput<String?>('podSubnetId');
     priority = registerOutput<String?>('priority');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     scaleDownMode = registerOutput<String?>('scaleDownMode');
     snapshotId = registerOutput<String?>('snapshotId');
     spotMaxPrice = registerOutput<double?>('spotMaxPrice');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    temporaryNameForRotation = registerOutput<String?>('temporaryNameForRotation');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    temporaryNameForRotation = registerOutput<String?>(
+      'temporaryNameForRotation',
+    );
     ultraSsdEnabled = registerOutput<bool?>('ultraSsdEnabled');
-    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>('upgradeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolUpgradeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>(
+      'upgradeSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolUpgradeSettings.fromMap,
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     vnetSubnetId = registerOutput<String?>('vnetSubnetId');
-    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>('windowsProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolWindowsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>(
+      'windowsProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolWindowsProfile.fromMap,
+      ),
+    );
     workloadRuntime = registerOutput<String?>('workloadRuntime');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [KubernetesClusterNodePool] resource.
@@ -588,29 +756,62 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     autoScalingEnabled = registerOutput<bool?>('autoScalingEnabled');
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     gpuDriver = registerOutput<String?>('gpuDriver');
     gpuInstance = registerOutput<String?>('gpuInstance');
     hostEncryptionEnabled = registerOutput<bool?>('hostEncryptionEnabled');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>('kubeletConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolKubeletConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubeletConfig = registerOutput<KubernetesClusterNodePoolKubeletConfig?>(
+      'kubeletConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolKubeletConfig.fromMap,
+      ),
+    );
     kubeletDiskType = registerOutput<String>('kubeletDiskType');
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
-    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>('linuxOsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolLinuxOsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linuxOsConfig = registerOutput<KubernetesClusterNodePoolLinuxOsConfig?>(
+      'linuxOsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolLinuxOsConfig.fromMap,
+      ),
+    );
     maxCount = registerOutput<int?>('maxCount');
     maxPods = registerOutput<int>('maxPods');
     minCount = registerOutput<int?>('minCount');
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     nodeImageVersion = registerOutput<String>('nodeImageVersion');
-    nodeLabels = registerOutput<Map<String, String>>('nodeLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    nodeNetworkProfile = registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>('nodeNetworkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolNodeNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeLabels = registerOutput<Map<String, String>>(
+      'nodeLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    nodeNetworkProfile =
+        registerOutput<KubernetesClusterNodePoolNodeNetworkProfile?>(
+          'nodeNetworkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNodePoolNodeNetworkProfile.fromMap,
+          ),
+        );
     nodePublicIpEnabled = registerOutput<bool?>('nodePublicIpEnabled');
     nodePublicIpPrefixId = registerOutput<String?>('nodePublicIpPrefixId');
-    nodeTaints = registerOutput<List<String>?>('nodeTaints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nodeTaints = registerOutput<List<String>?>(
+      'nodeTaints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     orchestratorVersion = registerOutput<String>('orchestratorVersion');
     osDiskSizeGb = registerOutput<int>('osDiskSizeGb');
     osDiskType = registerOutput<String?>('osDiskType');
@@ -618,18 +819,46 @@ class KubernetesClusterNodePool extends pulumi.CustomResource {
     osType = registerOutput<String?>('osType');
     podSubnetId = registerOutput<String?>('podSubnetId');
     priority = registerOutput<String?>('priority');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     scaleDownMode = registerOutput<String?>('scaleDownMode');
     snapshotId = registerOutput<String?>('snapshotId');
     spotMaxPrice = registerOutput<double?>('spotMaxPrice');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    temporaryNameForRotation = registerOutput<String?>('temporaryNameForRotation');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    temporaryNameForRotation = registerOutput<String?>(
+      'temporaryNameForRotation',
+    );
     ultraSsdEnabled = registerOutput<bool?>('ultraSsdEnabled');
-    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>('upgradeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolUpgradeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradeSettings = registerOutput<KubernetesClusterNodePoolUpgradeSettings?>(
+      'upgradeSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolUpgradeSettings.fromMap,
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     vnetSubnetId = registerOutput<String?>('vnetSubnetId');
-    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>('windowsProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePoolWindowsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    windowsProfile = registerOutput<KubernetesClusterNodePoolWindowsProfile?>(
+      'windowsProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNodePoolWindowsProfile.fromMap,
+      ),
+    );
     workloadRuntime = registerOutput<String?>('workloadRuntime');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

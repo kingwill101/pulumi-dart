@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule definition parameters.
-class RuleDefinitionResponse {
+class const RuleDefinitionResponse({
   /// The minimum delay in seconds before bin processing.
-  final pulumi.Input<int?>? binDelay;
+  final pulumi.Input<int?>? binDelay,
+
   /// Scheduled window in minutes. Allowed values: 20, 30, 60, 120, 180, 360, 720, 1440.
-  final pulumi.Input<int?>? binSize;
+  final pulumi.Input<int?>? binSize,
+
   /// The start time (UTC) when Summary rule execution starts.
-  final pulumi.Input<String?>? binStartTime;
+  final pulumi.Input<String?>? binStartTime,
+
   /// The destination table used for the Summary rule results.
-  final pulumi.Input<String?>? destinationTable;
+  final pulumi.Input<String?>? destinationTable,
+
   /// Summary rule query.
-  final pulumi.Input<String?>? query;
+  final pulumi.Input<String?>? query,
+
   /// The time cursor used in Summary rules bins processing, e.g. TimeGenerated.
-  final pulumi.Input<String?>? timeSelector;
-
-  /// Creates a new [RuleDefinitionResponse].
-  /// [binDelay] The minimum delay in seconds before bin processing.
-  /// [binSize] Scheduled window in minutes. Allowed values: 20, 30, 60, 120, 180, 360, 720, 1440.
-  /// [binStartTime] The start time (UTC) when Summary rule execution starts.
-  /// [destinationTable] The destination table used for the Summary rule results.
-  /// [query] Summary rule query.
-  /// [timeSelector] The time cursor used in Summary rules bins processing, e.g. TimeGenerated.
-  const RuleDefinitionResponse({
-    this.binDelay,
-    this.binSize,
-    this.binStartTime,
-    this.destinationTable,
-    this.query,
-    this.timeSelector,
-  });
-
+  final pulumi.Input<String?>? timeSelector,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'binDelay': ?binDelay,
@@ -44,14 +33,23 @@ class RuleDefinitionResponse {
     };
   }
 
-  factory RuleDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return RuleDefinitionResponse(
-      binDelay: (() { final guardedValue = map['binDelay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      binSize: (() { final guardedValue = map['binSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      binStartTime: (() { final guardedValue = map['binStartTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationTable: (() { final guardedValue = map['destinationTable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      query: (() { final guardedValue = map['query']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeSelector: (() { final guardedValue = map['timeSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      binDelay: pulumi.decodeOptionalInput(map['binDelay'], pulumi.decodeInt),
+      binSize: pulumi.decodeOptionalInput(map['binSize'], pulumi.decodeInt),
+      binStartTime: pulumi.decodeOptionalInput(
+        map['binStartTime'],
+        pulumi.decodeString,
+      ),
+      destinationTable: pulumi.decodeOptionalInput(
+        map['destinationTable'],
+        pulumi.decodeString,
+      ),
+      query: pulumi.decodeOptionalInput(map['query'], pulumi.decodeString),
+      timeSelector: pulumi.decodeOptionalInput(
+        map['timeSelector'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

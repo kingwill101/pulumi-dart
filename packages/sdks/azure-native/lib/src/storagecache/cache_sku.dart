@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU for the cache.
-class CacheSku {
+class const CacheSku({
   /// SKU name for this cache.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CacheSku].
-  /// [name] SKU name for this cache.
-  const CacheSku({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory CacheSku.fromMap(Map<String, dynamic> map) {
-    return CacheSku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

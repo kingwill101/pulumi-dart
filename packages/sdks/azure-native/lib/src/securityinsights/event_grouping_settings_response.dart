@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Event grouping settings property bag.
-class EventGroupingSettingsResponse {
+class const EventGroupingSettingsResponse({
   /// The event grouping aggregation kinds
-  final pulumi.Input<String?>? aggregationKind;
-
-  /// Creates a new [EventGroupingSettingsResponse].
-  /// [aggregationKind] The event grouping aggregation kinds
-  const EventGroupingSettingsResponse({
-    this.aggregationKind,
-  });
-
+  final pulumi.Input<String?>? aggregationKind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'aggregationKind': ?aggregationKind,
-    };
+    return <String, dynamic>{'aggregationKind': ?aggregationKind};
   }
 
-  factory EventGroupingSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return EventGroupingSettingsResponse(
-      aggregationKind: (() { final guardedValue = map['aggregationKind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregationKind: pulumi.decodeOptionalInput(
+        map['aggregationKind'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

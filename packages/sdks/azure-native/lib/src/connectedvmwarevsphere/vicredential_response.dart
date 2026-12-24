@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Username / Password Credentials to connect to vcenter.
-class VICredentialResponse {
+class const VICredentialResponse({
   /// Gets or sets username to connect with the vCenter.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [VICredentialResponse].
-  /// [username] Gets or sets username to connect with the vCenter.
-  const VICredentialResponse({
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': ?username,
-    };
+    return <String, dynamic>{'username': ?username};
   }
 
-  factory VICredentialResponse.fromMap(Map<String, dynamic> map) {
-    return VICredentialResponse(
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

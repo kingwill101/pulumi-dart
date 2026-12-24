@@ -2,39 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTargetGroupHealthCheck {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<int> healthyThreshold;
-  final pulumi.Input<int> interval;
-  final pulumi.Input<String> matcher;
-  final pulumi.Input<String> path;
-  final pulumi.Input<String> port;
-  final pulumi.Input<String> protocol;
-  final pulumi.Input<int> timeout;
-  final pulumi.Input<int> unhealthyThreshold;
-
-  /// Creates a new [GetTargetGroupHealthCheck].
-  /// [enabled] Required.
-  /// [healthyThreshold] Required.
-  /// [interval] Required.
-  /// [matcher] Required.
-  /// [path] Required.
-  /// [port] Required.
-  /// [protocol] Required.
-  /// [timeout] Required.
-  /// [unhealthyThreshold] Required.
-  const GetTargetGroupHealthCheck({
-    required this.enabled,
-    required this.healthyThreshold,
-    required this.interval,
-    required this.matcher,
-    required this.path,
-    required this.port,
-    required this.protocol,
-    required this.timeout,
-    required this.unhealthyThreshold,
-  });
-
+class const GetTargetGroupHealthCheck({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<int> healthyThreshold,
+  required final pulumi.Input<int> interval,
+  required final pulumi.Input<String> matcher,
+  required final pulumi.Input<String> path,
+  required final pulumi.Input<String> port,
+  required final pulumi.Input<String> protocol,
+  required final pulumi.Input<int> timeout,
+  required final pulumi.Input<int> unhealthyThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -49,17 +27,23 @@ class GetTargetGroupHealthCheck {
     };
   }
 
-  factory GetTargetGroupHealthCheck.fromMap(Map<String, dynamic> map) {
-    return GetTargetGroupHealthCheck(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      healthyThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['healthyThreshold'])),
-      interval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['interval'])),
-      matcher: pulumi.Input.fromValue(map['matcher'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      port: pulumi.Input.fromValue(map['port'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      timeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['timeout'])),
-      unhealthyThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['unhealthyThreshold'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      healthyThreshold: pulumi.decodeInput(
+        map['healthyThreshold'],
+        pulumi.decodeInt,
+      ),
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeInt),
+      matcher: pulumi.decodeInput(map['matcher'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeString),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      timeout: pulumi.decodeInput(map['timeout'], pulumi.decodeInt),
+      unhealthyThreshold: pulumi.decodeInput(
+        map['unhealthyThreshold'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

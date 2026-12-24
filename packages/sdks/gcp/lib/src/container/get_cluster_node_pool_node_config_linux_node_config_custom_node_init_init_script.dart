@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript {
+class const GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript({
   /// The Secret Manager secret URI of the init script.
-  final pulumi.Input<String> gcpSecretManagerSecretUri;
+  required final pulumi.Input<String> gcpSecretManagerSecretUri,
+
   /// The GCS generation of the init script.
-  final pulumi.Input<int> gcsGeneration;
+  required final pulumi.Input<int> gcsGeneration,
+
   /// The GCS URI of the init script.
-  final pulumi.Input<String> gcsUri;
-
-  /// Creates a new [GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript].
-  /// [gcpSecretManagerSecretUri] The Secret Manager secret URI of the init script.
-  /// [gcsGeneration] The GCS generation of the init script.
-  /// [gcsUri] The GCS URI of the init script.
-  const GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript({
-    required this.gcpSecretManagerSecretUri,
-    required this.gcsGeneration,
-    required this.gcsUri,
-  });
-
+  required final pulumi.Input<String> gcsUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcpSecretManagerSecretUri': gcpSecretManagerSecretUri,
@@ -28,11 +20,14 @@ class GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript {
     };
   }
 
-  factory GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolNodeConfigLinuxNodeConfigCustomNodeInitInitScript(
-      gcpSecretManagerSecretUri: pulumi.Input.fromValue(map['gcpSecretManagerSecretUri'] as String),
-      gcsGeneration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['gcsGeneration'])),
-      gcsUri: pulumi.Input.fromValue(map['gcsUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpSecretManagerSecretUri: pulumi.decodeInput(
+        map['gcpSecretManagerSecretUri'],
+        pulumi.decodeString,
+      ),
+      gcsGeneration: pulumi.decodeInput(map['gcsGeneration'], pulumi.decodeInt),
+      gcsUri: pulumi.decodeInput(map['gcsUri'], pulumi.decodeString),
     );
   }
 }

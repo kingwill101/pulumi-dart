@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ComponentForeignChild.
 /// {@endtemplate}
 /// {@macro pulumi_index_component_foreign_child_args_doc}
-class ComponentForeignChildArgs {
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [ComponentForeignChildArgs].
-  /// [value] Required.
-  const ComponentForeignChildArgs({
-    required this.value,
-  });
-
+class const ComponentForeignChildArgs({
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ComponentForeignChildArgs.fromMap(Map<String, dynamic> map) {
-    return ComponentForeignChildArgs(
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

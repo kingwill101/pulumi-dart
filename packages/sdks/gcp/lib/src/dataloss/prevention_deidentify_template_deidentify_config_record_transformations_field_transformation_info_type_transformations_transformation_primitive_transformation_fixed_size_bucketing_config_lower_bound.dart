@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound {
+class const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound({
   /// A float value.
-  final pulumi.Input<double?>? floatValue;
+  final pulumi.Input<double?>? floatValue,
+
   /// An integer value (int64 format)
-  final pulumi.Input<String?>? integerValue;
-
-  /// Creates a new [PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound].
-  /// [floatValue] A float value.
-  /// [integerValue] An integer value (int64 format)
-  const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound({
-    this.floatValue,
-    this.integerValue,
-  });
-
+  final pulumi.Input<String?>? integerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'floatValue': ?floatValue,
@@ -23,10 +16,16 @@ class PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTran
     };
   }
 
-  factory PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound.fromMap(Map<String, dynamic> map) {
-    return PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationFixedSizeBucketingConfigLowerBound(
-      floatValue: (() { final guardedValue = map['floatValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      integerValue: (() { final guardedValue = map['integerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      floatValue: pulumi.decodeOptionalInput(
+        map['floatValue'],
+        pulumi.decodeNumber,
+      ),
+      integerValue: pulumi.decodeOptionalInput(
+        map['integerValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

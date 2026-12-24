@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionDiskSourceSnapshotEncryptionKey {
+class const RegionDiskSourceSnapshotEncryptionKey({
   /// (Optional, Beta)
   /// The name of the encryption key that is stored in Google Cloud KMS.
-  final pulumi.Input<String?>? kmsKeyName;
+  final pulumi.Input<String?>? kmsKeyName,
+
   /// Specifies a 256-bit customer-supplied encryption key, encoded in
   /// RFC 4648 base64 to either encrypt or decrypt this resource.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String?>? rawKey;
+  final pulumi.Input<String?>? rawKey,
+
   /// (Output)
   /// The RFC 4648 base64 encoded SHA-256 hash of the customer-supplied
   /// encryption key that protects this resource.
-  final pulumi.Input<String?>? sha256;
-
-  /// Creates a new [RegionDiskSourceSnapshotEncryptionKey].
-  /// [kmsKeyName] (Optional, Beta)
-  /// [rawKey] Specifies a 256-bit customer-supplied encryption key, encoded in
-  /// [sha256] (Output)
-  const RegionDiskSourceSnapshotEncryptionKey({
-    this.kmsKeyName,
-    this.rawKey,
-    this.sha256,
-  });
-
+  final pulumi.Input<String?>? sha256,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyName': ?kmsKeyName,
@@ -33,11 +25,14 @@ class RegionDiskSourceSnapshotEncryptionKey {
     };
   }
 
-  factory RegionDiskSourceSnapshotEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return RegionDiskSourceSnapshotEncryptionKey(
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rawKey: (() { final guardedValue = map['rawKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sha256: (() { final guardedValue = map['sha256']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      rawKey: pulumi.decodeOptionalInput(map['rawKey'], pulumi.decodeString),
+      sha256: pulumi.decodeOptionalInput(map['sha256'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Routing rule.
-class ResourceTypeRegistrationPropertiesRoutingRuleResponse {
+class const ResourceTypeRegistrationPropertiesRoutingRuleResponse({
   /// Hosted resource type.
-  final pulumi.Input<String?>? hostResourceType;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesRoutingRuleResponse].
-  /// [hostResourceType] Hosted resource type.
-  const ResourceTypeRegistrationPropertiesRoutingRuleResponse({
-    this.hostResourceType,
-  });
-
+  final pulumi.Input<String?>? hostResourceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostResourceType': ?hostResourceType,
-    };
+    return <String, dynamic>{'hostResourceType': ?hostResourceType};
   }
 
-  factory ResourceTypeRegistrationPropertiesRoutingRuleResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesRoutingRuleResponse(
-      hostResourceType: (() { final guardedValue = map['hostResourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostResourceType: pulumi.decodeOptionalInput(
+        map['hostResourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

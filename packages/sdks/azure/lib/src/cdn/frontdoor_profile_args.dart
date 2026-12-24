@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_profile_identity.dart';
 import 'frontdoor_profile_log_scrubbing_rule.dart';
 
@@ -8,46 +9,50 @@ import 'frontdoor_profile_log_scrubbing_rule.dart';
 /// The set of arguments for FrontdoorProfile.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_frontdoor_profile_frontdoor_profile_args_doc}
-class FrontdoorProfileArgs {
+class const FrontdoorProfileArgs({
   /// An `identity` block as defined below.
-  final pulumi.Input<FrontdoorProfileIdentity?>? identity;
+  final pulumi.Input<FrontdoorProfileIdentity?>? identity,
+
   /// One or more `logScrubbingRule` blocks as defined below.
   ///
   /// &gt; **Note:** When no `logScrubbingRule` blocks are defined, log scrubbing will be automatically `disabled`. When one or more `logScrubbingRule` blocks are present, log scrubbing will be `enabled`.
-  final pulumi.Input<List<FrontdoorProfileLogScrubbingRule>?>? logScrubbingRules;
+  final pulumi.Input<List<FrontdoorProfileLogScrubbingRule>?>?
+  logScrubbingRules,
+
   /// Specifies the name of the Front Door Profile. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where this Front Door Profile should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the maximum response timeout in seconds. Possible values are between `16` and `240` seconds (inclusive). Defaults to `120` seconds.
-  final pulumi.Input<int?>? responseTimeoutSeconds;
+  final pulumi.Input<int?>? responseTimeoutSeconds,
+
   /// Specifies the SKU for this Front Door Profile. Possible values include `Standard_AzureFrontDoor` and `Premium_AzureFrontDoor`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> skuName;
+  required final pulumi.Input<String> skuName,
+
   /// Specifies a mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [FrontdoorProfileArgs].
-  /// [identity] An `identity` block as defined below.
-  /// [logScrubbingRules] One or more `logScrubbingRule` blocks as defined below.
-  /// [name] Specifies the name of the Front Door Profile. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group where this Front Door Profile should exist. Changing this forces a new resource to be created.
-  /// [responseTimeoutSeconds] Specifies the maximum response timeout in seconds. Possible values are between `16` and `240` seconds (inclusive). Defaults to `120` seconds.
-  /// [skuName] Specifies the SKU for this Front Door Profile. Possible values include `Standard_AzureFrontDoor` and `Premium_AzureFrontDoor`. Changing this forces a new resource to be created.
-  /// [tags] Specifies a mapping of tags to assign to the resource.
-  const FrontdoorProfileArgs({
-    this.identity,
-    this.logScrubbingRules,
-    this.name,
-    required this.resourceGroupName,
-    this.responseTimeoutSeconds,
-    required this.skuName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'identity': ?pulumi.Input.mapOptionalInputValue<FrontdoorProfileIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
-      'logScrubbingRules': ?pulumi.Input.mapOptionalInputValue<List<FrontdoorProfileLogScrubbingRule>, List<Map<String, dynamic>>>(logScrubbingRules, (value) => pulumi.Input.encodeList<FrontdoorProfileLogScrubbingRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            FrontdoorProfileIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
+      'logScrubbingRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<FrontdoorProfileLogScrubbingRule>,
+            List<Map<String, dynamic>>
+          >(
+            logScrubbingRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  FrontdoorProfileLogScrubbingRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'resourceGroupName': resourceGroupName,
       'responseTimeoutSeconds': ?responseTimeoutSeconds,
@@ -56,15 +61,33 @@ class FrontdoorProfileArgs {
     };
   }
 
-  factory FrontdoorProfileArgs.fromMap(Map<String, dynamic> map) {
-    return FrontdoorProfileArgs(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FrontdoorProfileIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logScrubbingRules: (() { final guardedValue = map['logScrubbingRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<FrontdoorProfileLogScrubbingRule>(guardedValue, (value) => FrontdoorProfileLogScrubbingRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      responseTimeoutSeconds: (() { final guardedValue = map['responseTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      skuName: pulumi.Input.fromValue(map['skuName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        FrontdoorProfileIdentity.fromMap,
+      ),
+      logScrubbingRules: pulumi.decodeOptionalInput(
+        map['logScrubbingRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontdoorProfileLogScrubbingRule.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      responseTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['responseTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      skuName: pulumi.decodeInput(map['skuName'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

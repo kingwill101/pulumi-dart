@@ -2,55 +2,38 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetProjectsProject {
+class const GetProjectsProject({
   /// The date and time when the project was created, (ISO8601)
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// The description of the project
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The environment of the project's resources. The possible values are: `Development`, `Staging`, `Production`.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// The ID of the project
-  final pulumi.Input<String> id;
-  final pulumi.Input<bool> isDefault;
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<bool> isDefault,
+
   /// The name of the project
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project owner
-  final pulumi.Input<int> ownerId;
+  required final pulumi.Input<int> ownerId,
+
   /// The unique universal identifier of the project owner
-  final pulumi.Input<String> ownerUuid;
+  required final pulumi.Input<String> ownerUuid,
+
   /// The purpose of the project (Default: "Web Application")
-  final pulumi.Input<String> purpose;
+  required final pulumi.Input<String> purpose,
+
   /// A set of uniform resource names (URNs) for the resources associated with the project
-  final pulumi.Input<List<String>> resources;
+  required final pulumi.Input<List<String>> resources,
+
   /// The date and time when the project was last updated, (ISO8601)
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetProjectsProject].
-  /// [createdAt] The date and time when the project was created, (ISO8601)
-  /// [description] The description of the project
-  /// [environment] The environment of the project's resources. The possible values are: `Development`, `Staging`, `Production`.
-  /// [id] The ID of the project
-  /// [isDefault] Required.
-  /// [name] The name of the project
-  /// [ownerId] The ID of the project owner
-  /// [ownerUuid] The unique universal identifier of the project owner
-  /// [purpose] The purpose of the project (Default: "Web Application")
-  /// [resources] A set of uniform resource names (URNs) for the resources associated with the project
-  /// [updatedAt] The date and time when the project was last updated, (ISO8601)
-  const GetProjectsProject({
-    required this.createdAt,
-    required this.description,
-    required this.environment,
-    required this.id,
-    required this.isDefault,
-    required this.name,
-    required this.ownerId,
-    required this.ownerUuid,
-    required this.purpose,
-    required this.resources,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -67,19 +50,22 @@ class GetProjectsProject {
     };
   }
 
-  factory GetProjectsProject.fromMap(Map<String, dynamic> map) {
-    return GetProjectsProject(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      isDefault: pulumi.Input.fromValue(map['isDefault'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      ownerId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ownerId'])),
-      ownerUuid: pulumi.Input.fromValue(map['ownerUuid'] as String),
-      purpose: pulumi.Input.fromValue(map['purpose'] as String),
-      resources: pulumi.Input.fromValue((map['resources'] as List).cast<String>()),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      isDefault: pulumi.decodeInput(map['isDefault'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      ownerId: pulumi.decodeInput(map['ownerId'], pulumi.decodeInt),
+      ownerUuid: pulumi.decodeInput(map['ownerUuid'], pulumi.decodeString),
+      purpose: pulumi.decodeInput(map['purpose'], pulumi.decodeString),
+      resources: pulumi.decodeInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

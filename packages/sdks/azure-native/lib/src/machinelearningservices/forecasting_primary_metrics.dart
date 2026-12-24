@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Primary metrics for Forecasting task.
-enum ForecastingPrimaryMetrics implements pulumi.PulumiEnum<String> {
+enum ForecastingPrimaryMetrics(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   spearmanCorrelation("SpearmanCorrelation"),
   normalizedRootMeanSquaredError("NormalizedRootMeanSquaredError"),
   r2Score("R2Score"),
   normalizedMeanAbsoluteError("NormalizedMeanAbsoluteError");
 
-  const ForecastingPrimaryMetrics(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ForecastingPrimaryMetrics fromValue(String value) {
-    for (final item in ForecastingPrimaryMetrics.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ForecastingPrimaryMetrics value: $value');
-  }
+  static ForecastingPrimaryMetrics fromValue(String value) => switch (value) {
+    "SpearmanCorrelation" => .spearmanCorrelation,
+    "NormalizedRootMeanSquaredError" => .normalizedRootMeanSquaredError,
+    "R2Score" => .r2Score,
+    "NormalizedMeanAbsoluteError" => .normalizedMeanAbsoluteError,
+    _ => throw ArgumentError('Unknown ForecastingPrimaryMetrics value: $value'),
+  };
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReceivedLicenseReceivedMetadata {
+class const GetReceivedLicenseReceivedMetadata({
   /// A list of allowed operations.
-  final pulumi.Input<List<String>> allowedOperations;
+  required final pulumi.Input<List<String>> allowedOperations,
+
   /// Received status.
-  final pulumi.Input<String> receivedStatus;
+  required final pulumi.Input<String> receivedStatus,
+
   /// Received status reason.
-  final pulumi.Input<String> receivedStatusReason;
-
-  /// Creates a new [GetReceivedLicenseReceivedMetadata].
-  /// [allowedOperations] A list of allowed operations.
-  /// [receivedStatus] Received status.
-  /// [receivedStatusReason] Received status reason.
-  const GetReceivedLicenseReceivedMetadata({
-    required this.allowedOperations,
-    required this.receivedStatus,
-    required this.receivedStatusReason,
-  });
-
+  required final pulumi.Input<String> receivedStatusReason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOperations': allowedOperations,
@@ -28,11 +20,20 @@ class GetReceivedLicenseReceivedMetadata {
     };
   }
 
-  factory GetReceivedLicenseReceivedMetadata.fromMap(Map<String, dynamic> map) {
-    return GetReceivedLicenseReceivedMetadata(
-      allowedOperations: pulumi.Input.fromValue((map['allowedOperations'] as List).cast<String>()),
-      receivedStatus: pulumi.Input.fromValue(map['receivedStatus'] as String),
-      receivedStatusReason: pulumi.Input.fromValue(map['receivedStatusReason'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOperations: pulumi.decodeInput(
+        map['allowedOperations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      receivedStatus: pulumi.decodeInput(
+        map['receivedStatus'],
+        pulumi.decodeString,
+      ),
+      receivedStatusReason: pulumi.decodeInput(
+        map['receivedStatusReason'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

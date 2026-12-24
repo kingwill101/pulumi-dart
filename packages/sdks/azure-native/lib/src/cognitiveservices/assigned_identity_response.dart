@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type representing an identity assignment
-class AssignedIdentityResponse {
+class const AssignedIdentityResponse({
   /// The client ID of the identity.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Specifies the kind of Entra identity described by this object.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The principal ID of the identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// Represents the provisioning state of an identity resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The subject of this identity assignment.
-  final pulumi.Input<String?>? subject;
+  final pulumi.Input<String?>? subject,
+
   /// The tenant ID of the identity.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Enumeration of identity types, from the perspective of management.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AssignedIdentityResponse].
-  /// [clientId] The client ID of the identity.
-  /// [kind] Specifies the kind of Entra identity described by this object.
-  /// [principalId] The principal ID of the identity.
-  /// [provisioningState] Represents the provisioning state of an identity resource.
-  /// [subject] The subject of this identity assignment.
-  /// [tenantId] The tenant ID of the identity.
-  /// [type] Enumeration of identity types, from the perspective of management.
-  const AssignedIdentityResponse({
-    required this.clientId,
-    required this.kind,
-    required this.principalId,
-    required this.provisioningState,
-    this.subject,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -49,15 +37,18 @@ class AssignedIdentityResponse {
     };
   }
 
-  factory AssignedIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return AssignedIdentityResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      subject: (() { final guardedValue = map['subject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subject: pulumi.decodeOptionalInput(map['subject'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

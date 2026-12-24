@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log Analytics configuration, must only be provided when destination is configured as 'log-analytics'
-class LogAnalyticsConfiguration {
+class const LogAnalyticsConfiguration({
   /// Log analytics customer id
-  final pulumi.Input<String?>? customerId;
+  final pulumi.Input<String?>? customerId,
+
   /// Boolean indicating whether to parse json string log into dynamic json columns
-  final pulumi.Input<bool?>? dynamicJsonColumns;
+  final pulumi.Input<bool?>? dynamicJsonColumns,
+
   /// Log analytics customer key
-  final pulumi.Input<String?>? sharedKey;
-
-  /// Creates a new [LogAnalyticsConfiguration].
-  /// [customerId] Log analytics customer id
-  /// [dynamicJsonColumns] Boolean indicating whether to parse json string log into dynamic json columns
-  /// [sharedKey] Log analytics customer key
-  const LogAnalyticsConfiguration({
-    this.customerId,
-    this.dynamicJsonColumns,
-    this.sharedKey,
-  });
-
+  final pulumi.Input<String?>? sharedKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerId': ?customerId,
@@ -29,11 +21,20 @@ class LogAnalyticsConfiguration {
     };
   }
 
-  factory LogAnalyticsConfiguration.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsConfiguration(
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dynamicJsonColumns: (() { final guardedValue = map['dynamicJsonColumns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
+      dynamicJsonColumns: pulumi.decodeOptionalInput(
+        map['dynamicJsonColumns'],
+        pulumi.decodeBool,
+      ),
+      sharedKey: pulumi.decodeOptionalInput(
+        map['sharedKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

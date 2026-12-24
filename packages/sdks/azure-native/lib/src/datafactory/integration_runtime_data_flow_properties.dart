@@ -1,52 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_data_flow_properties_custom_properties_item.dart';
 
 /// Data flow properties for managed integration runtime.
-class IntegrationRuntimeDataFlowProperties {
+class const IntegrationRuntimeDataFlowProperties({
   /// Cluster will not be recycled and it will be used in next data flow activity run until TTL (time to live) is reached if this is set as false. Default is true.
-  final pulumi.Input<bool?>? cleanup;
+  final pulumi.Input<bool?>? cleanup,
+
   /// Compute type of the cluster which will execute data flow job.
-  final pulumi.Input<dynamic>? computeType;
+  final pulumi.Input<dynamic>? computeType,
+
   /// Core count of the cluster which will execute data flow job. Supported values are: 8, 16, 32, 48, 80, 144 and 272.
-  final pulumi.Input<int?>? coreCount;
+  final pulumi.Input<int?>? coreCount,
+
   /// Custom properties are used to tune the data flow runtime performance.
-  final pulumi.Input<List<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem>?>? customProperties;
+  final pulumi.Input<
+    List<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem>?
+  >?
+  customProperties,
+
   /// Time to live (in minutes) setting of the cluster which will execute data flow job.
-  final pulumi.Input<int?>? timeToLive;
-
-  /// Creates a new [IntegrationRuntimeDataFlowProperties].
-  /// [cleanup] Cluster will not be recycled and it will be used in next data flow activity run until TTL (time to live) is reached if this is set as false. Default is true.
-  /// [computeType] Compute type of the cluster which will execute data flow job.
-  /// [coreCount] Core count of the cluster which will execute data flow job. Supported values are: 8, 16, 32, 48, 80, 144 and 272.
-  /// [customProperties] Custom properties are used to tune the data flow runtime performance.
-  /// [timeToLive] Time to live (in minutes) setting of the cluster which will execute data flow job.
-  const IntegrationRuntimeDataFlowProperties({
-    this.cleanup,
-    this.computeType,
-    this.coreCount,
-    this.customProperties,
-    this.timeToLive,
-  });
-
+  final pulumi.Input<int?>? timeToLive,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cleanup': ?cleanup,
       'computeType': ?computeType,
       'coreCount': ?coreCount,
-      'customProperties': ?pulumi.Input.mapOptionalInputValue<List<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem>, List<Map<String, dynamic>>>(customProperties, (value) => pulumi.Input.encodeList<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem>,
+            List<Map<String, dynamic>>
+          >(
+            customProperties,
+            (value) =>
+                pulumi.Input.encodeList<
+                  IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'timeToLive': ?timeToLive,
     };
   }
 
-  factory IntegrationRuntimeDataFlowProperties.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeDataFlowProperties(
-      cleanup: (() { final guardedValue = map['cleanup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      computeType: (() { final guardedValue = map['computeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      coreCount: (() { final guardedValue = map['coreCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      customProperties: (() { final guardedValue = map['customProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem>(guardedValue, (value) => IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      timeToLive: (() { final guardedValue = map['timeToLive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cleanup: pulumi.decodeOptionalInput(map['cleanup'], pulumi.decodeBool),
+      computeType: pulumi.decodeOptionalInput(
+        map['computeType'],
+        (value) => value,
+      ),
+      coreCount: pulumi.decodeOptionalInput(map['coreCount'], pulumi.decodeInt),
+      customProperties: pulumi.decodeOptionalInput(
+        map['customProperties'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem.fromMap,
+        ),
+      ),
+      timeToLive: pulumi.decodeOptionalInput(
+        map['timeToLive'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

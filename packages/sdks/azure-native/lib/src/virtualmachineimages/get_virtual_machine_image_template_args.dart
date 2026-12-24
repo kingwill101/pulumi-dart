@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualMachineImageTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_virtualmachineimages_get_virtual_machine_image_template_args_doc}
-class GetVirtualMachineImageTemplateArgs {
+class const GetVirtualMachineImageTemplateArgs({
   /// The name of the image Template
-  final pulumi.Input<String> imageTemplateName;
+  required final pulumi.Input<String> imageTemplateName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetVirtualMachineImageTemplateArgs].
-  /// [imageTemplateName] The name of the image Template
-  /// [resourceGroupName] The name of the resource group.
-  const GetVirtualMachineImageTemplateArgs({
-    required this.imageTemplateName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageTemplateName': imageTemplateName,
@@ -27,10 +20,16 @@ class GetVirtualMachineImageTemplateArgs {
     };
   }
 
-  factory GetVirtualMachineImageTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineImageTemplateArgs(
-      imageTemplateName: pulumi.Input.fromValue(map['imageTemplateName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageTemplateName: pulumi.decodeInput(
+        map['imageTemplateName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

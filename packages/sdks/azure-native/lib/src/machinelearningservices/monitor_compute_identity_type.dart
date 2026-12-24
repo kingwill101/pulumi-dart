@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of identity to use within the monitoring jobs.
-enum MonitorComputeIdentityType implements pulumi.PulumiEnum<String> {
+enum MonitorComputeIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   amlToken("AmlToken"),
   managedIdentity("ManagedIdentity");
 
-  const MonitorComputeIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MonitorComputeIdentityType fromValue(String value) {
-    for (final item in MonitorComputeIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MonitorComputeIdentityType value: $value');
-  }
+  static MonitorComputeIdentityType fromValue(String value) => switch (value) {
+    "AmlToken" => .amlToken,
+    "ManagedIdentity" => .managedIdentity,
+    _ => throw ArgumentError(
+      'Unknown MonitorComputeIdentityType value: $value',
+    ),
+  };
 }

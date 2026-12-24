@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CrossSubscriptionRestore Settings
-class CrossSubscriptionRestoreSettingsResponse {
+class const CrossSubscriptionRestoreSettingsResponse({
   /// CrossSubscriptionRestore state
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [CrossSubscriptionRestoreSettingsResponse].
-  /// [state] CrossSubscriptionRestore state
-  const CrossSubscriptionRestoreSettingsResponse({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory CrossSubscriptionRestoreSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return CrossSubscriptionRestoreSettingsResponse(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

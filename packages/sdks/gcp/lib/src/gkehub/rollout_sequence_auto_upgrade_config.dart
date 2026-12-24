@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rollout_sequence_auto_upgrade_config_rollout_creation_scope.dart';
 
-class RolloutSequenceAutoUpgradeConfig {
+class const RolloutSequenceAutoUpgradeConfig({
   /// Specifies the scope of automation for the creation of rollouts.
   /// Represents the types of rollouts (version upgrades) the sequence should
   /// initiate automatically.
@@ -14,23 +15,25 @@ class RolloutSequenceAutoUpgradeConfig {
   /// end-of-support and outdated control plane patch enforcements).
   /// These policy enforcements cannot be disabled.
   /// Structure is documented below.
-  final pulumi.Input<RolloutSequenceAutoUpgradeConfigRolloutCreationScope?>? rolloutCreationScope;
-
-  /// Creates a new [RolloutSequenceAutoUpgradeConfig].
-  /// [rolloutCreationScope] Specifies the scope of automation for the creation of rollouts.
-  const RolloutSequenceAutoUpgradeConfig({
-    this.rolloutCreationScope,
-  });
-
+  final pulumi.Input<RolloutSequenceAutoUpgradeConfigRolloutCreationScope?>?
+  rolloutCreationScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'rolloutCreationScope': ?pulumi.Input.mapOptionalInputValue<RolloutSequenceAutoUpgradeConfigRolloutCreationScope, Map<String, dynamic>>(rolloutCreationScope, (value) => value.toMap()),
+      'rolloutCreationScope':
+          ?pulumi.Input.mapOptionalInputValue<
+            RolloutSequenceAutoUpgradeConfigRolloutCreationScope,
+            Map<String, dynamic>
+          >(rolloutCreationScope, (value) => value.toMap()),
     };
   }
 
-  factory RolloutSequenceAutoUpgradeConfig.fromMap(Map<String, dynamic> map) {
-    return RolloutSequenceAutoUpgradeConfig(
-      rolloutCreationScope: (() { final guardedValue = map['rolloutCreationScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RolloutSequenceAutoUpgradeConfigRolloutCreationScope.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rolloutCreationScope: pulumi.decodeOptionalObjectInput(
+        map['rolloutCreationScope'],
+        RolloutSequenceAutoUpgradeConfigRolloutCreationScope.fromMap,
+      ),
     );
   }
 }

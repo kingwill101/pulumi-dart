@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionEksPropertyPodPropertyImagePullSecret {
+class const GetJobDefinitionEksPropertyPodPropertyImagePullSecret({
   /// Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetJobDefinitionEksPropertyPodPropertyImagePullSecret].
-  /// [name] Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  const GetJobDefinitionEksPropertyPodPropertyImagePullSecret({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetJobDefinitionEksPropertyPodPropertyImagePullSecret.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionEksPropertyPodPropertyImagePullSecret(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

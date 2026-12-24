@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataStoreInfo base
-class DataStoreInfoBase {
+class const DataStoreInfoBase({
   /// type of datastore; Operational/Vault/Archive
-  final pulumi.Input<dynamic> dataStoreType;
+  required final pulumi.Input<dynamic> dataStoreType,
+
   /// Type of Datasource object, used to initialize the right inherited type
-  final pulumi.Input<String> objectType;
-
-  /// Creates a new [DataStoreInfoBase].
-  /// [dataStoreType] type of datastore; Operational/Vault/Archive
-  /// [objectType] Type of Datasource object, used to initialize the right inherited type
-  const DataStoreInfoBase({
-    required this.dataStoreType,
-    required this.objectType,
-  });
-
+  required final pulumi.Input<String> objectType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataStoreType': dataStoreType,
@@ -24,10 +17,10 @@ class DataStoreInfoBase {
     };
   }
 
-  factory DataStoreInfoBase.fromMap(Map<String, dynamic> map) {
-    return DataStoreInfoBase(
-      dataStoreType: pulumi.Input.fromValue(map['dataStoreType']),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataStoreType: pulumi.decodeInput(map['dataStoreType'], (value) => value),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
     );
   }
 }

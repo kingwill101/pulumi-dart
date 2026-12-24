@@ -1,62 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku_response.dart';
 
 /// Result data returned by getController.
-class GetControllerResult {
+class const GetControllerResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// DNS name for accessing DataPlane services
-  final String? dataPlaneFqdn;
+  final String? dataPlaneFqdn,
+
   /// DNS suffix for public endpoints running in the Azure Dev Spaces Controller.
-  final String? hostSuffix;
+  final String? hostSuffix,
+
   /// Fully qualified resource Id for the resource.
-  final String? id;
+  final String? id,
+
   /// Region where the Azure resource is located.
-  final String? location;
+  final String? location,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the Azure Dev Spaces Controller.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Model representing SKU for Azure Dev Spaces Controller.
-  final SkuResponse? sku;
+  final SkuResponse? sku,
+
   /// Tags for the Azure resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// DNS of the target container host's API server
-  final String? targetContainerHostApiServerFqdn;
+  final String? targetContainerHostApiServerFqdn,
+
   /// Resource ID of the target container host
-  final String? targetContainerHostResourceId;
+  final String? targetContainerHostResourceId,
+
   /// The type of the resource.
-  final String? type;
-
-  /// Creates a new [GetControllerResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [dataPlaneFqdn] DNS name for accessing DataPlane services
-  /// [hostSuffix] DNS suffix for public endpoints running in the Azure Dev Spaces Controller.
-  /// [id] Fully qualified resource Id for the resource.
-  /// [location] Region where the Azure resource is located.
-  /// [name] The name of the resource.
-  /// [provisioningState] Provisioning state of the Azure Dev Spaces Controller.
-  /// [sku] Model representing SKU for Azure Dev Spaces Controller.
-  /// [tags] Tags for the Azure resource.
-  /// [targetContainerHostApiServerFqdn] DNS of the target container host's API server
-  /// [targetContainerHostResourceId] Resource ID of the target container host
-  /// [type] The type of the resource.
-  const GetControllerResult({
-    this.azureApiVersion,
-    this.dataPlaneFqdn,
-    this.hostSuffix,
-    this.id,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.sku,
-    this.tags,
-    this.targetContainerHostApiServerFqdn,
-    this.targetContainerHostResourceId,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -74,20 +59,38 @@ class GetControllerResult {
     };
   }
 
-  factory GetControllerResult.fromMap(Map<String, dynamic> map) {
-    return GetControllerResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataPlaneFqdn: (() { final guardedValue = map['dataPlaneFqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostSuffix: (() { final guardedValue = map['hostSuffix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      targetContainerHostApiServerFqdn: (() { final guardedValue = map['targetContainerHostApiServerFqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetContainerHostResourceId: (() { final guardedValue = map['targetContainerHostResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      dataPlaneFqdn: pulumi.decodeOptional(
+        map['dataPlaneFqdn'],
+        pulumi.decodeString,
+      ),
+      hostSuffix: pulumi.decodeOptional(map['hostSuffix'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetContainerHostApiServerFqdn: pulumi.decodeOptional(
+        map['targetContainerHostApiServerFqdn'],
+        pulumi.decodeString,
+      ),
+      targetContainerHostResourceId: pulumi.decodeOptional(
+        map['targetContainerHostResourceId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

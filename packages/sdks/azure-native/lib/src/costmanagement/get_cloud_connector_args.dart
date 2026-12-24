@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudConnector.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_cloud_connector_args_doc}
-class GetCloudConnectorArgs {
+class const GetCloudConnectorArgs({
   /// Connector Name.
-  final pulumi.Input<String> connectorName;
+  required final pulumi.Input<String> connectorName,
+
   /// May be used to expand the collectionInfo property. By default, collectionInfo is not included.
-  final pulumi.Input<String?>? expand;
-
-  /// Creates a new [GetCloudConnectorArgs].
-  /// [connectorName] Connector Name.
-  /// [expand] May be used to expand the collectionInfo property. By default, collectionInfo is not included.
-  const GetCloudConnectorArgs({
-    required this.connectorName,
-    this.expand,
-  });
-
+  final pulumi.Input<String?>? expand,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectorName': connectorName,
-      'expand': ?expand,
-    };
+    return <String, dynamic>{'connectorName': connectorName, 'expand': ?expand};
   }
 
-  factory GetCloudConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudConnectorArgs(
-      connectorName: pulumi.Input.fromValue(map['connectorName'] as String),
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorName: pulumi.decodeInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
     );
   }
 }

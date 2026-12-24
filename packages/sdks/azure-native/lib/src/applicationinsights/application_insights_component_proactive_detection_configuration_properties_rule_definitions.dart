@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Static definitions of the ProactiveDetection configuration rule (same values for all components).
-class ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions {
+class const ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions({
   /// The rule description
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The rule name as it is displayed in UI
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// URL which displays additional info about the proactive detection rule
-  final pulumi.Input<String?>? helpUrl;
+  final pulumi.Input<String?>? helpUrl,
+
   /// A flag indicating whether the rule is enabled by default
-  final pulumi.Input<bool?>? isEnabledByDefault;
+  final pulumi.Input<bool?>? isEnabledByDefault,
+
   /// A flag indicating whether the rule is hidden (from the UI)
-  final pulumi.Input<bool?>? isHidden;
+  final pulumi.Input<bool?>? isHidden,
+
   /// A flag indicating whether the rule is in preview
-  final pulumi.Input<bool?>? isInPreview;
+  final pulumi.Input<bool?>? isInPreview,
+
   /// The rule name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A flag indicating whether email notifications are supported for detections for this rule
-  final pulumi.Input<bool?>? supportsEmailNotifications;
-
-  /// Creates a new [ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions].
-  /// [description] The rule description
-  /// [displayName] The rule name as it is displayed in UI
-  /// [helpUrl] URL which displays additional info about the proactive detection rule
-  /// [isEnabledByDefault] A flag indicating whether the rule is enabled by default
-  /// [isHidden] A flag indicating whether the rule is hidden (from the UI)
-  /// [isInPreview] A flag indicating whether the rule is in preview
-  /// [name] The rule name
-  /// [supportsEmailNotifications] A flag indicating whether email notifications are supported for detections for this rule
-  const ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions({
-    this.description,
-    this.displayName,
-    this.helpUrl,
-    this.isEnabledByDefault,
-    this.isHidden,
-    this.isInPreview,
-    this.name,
-    this.supportsEmailNotifications,
-  });
-
+  final pulumi.Input<bool?>? supportsEmailNotifications,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -54,16 +41,31 @@ class ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleD
     };
   }
 
-  factory ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions.fromMap(Map<String, dynamic> map) {
-    return ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesRuleDefinitions(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      helpUrl: (() { final guardedValue = map['helpUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEnabledByDefault: (() { final guardedValue = map['isEnabledByDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isHidden: (() { final guardedValue = map['isHidden']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isInPreview: (() { final guardedValue = map['isInPreview']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      supportsEmailNotifications: (() { final guardedValue = map['supportsEmailNotifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      helpUrl: pulumi.decodeOptionalInput(map['helpUrl'], pulumi.decodeString),
+      isEnabledByDefault: pulumi.decodeOptionalInput(
+        map['isEnabledByDefault'],
+        pulumi.decodeBool,
+      ),
+      isHidden: pulumi.decodeOptionalInput(map['isHidden'], pulumi.decodeBool),
+      isInPreview: pulumi.decodeOptionalInput(
+        map['isInPreview'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      supportsEmailNotifications: pulumi.decodeOptionalInput(
+        map['supportsEmailNotifications'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

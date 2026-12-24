@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ExtensionStatusResponse {
   /// Status code provided by the Extension
   final pulumi.Input<String?>? code;
+
   /// Short description of status of the extension.
   final pulumi.Input<String?>? displayStatus;
+
   /// Level of the status.
   final pulumi.Input<String?>? level;
+
   /// Detailed message of the status from the Extension.
   final pulumi.Input<String?>? message;
+
   /// DateLiteral (per ISO8601) noting the time of installation status.
   final pulumi.Input<String?>? time;
 
@@ -21,7 +25,7 @@ class ExtensionStatusResponse {
   /// [level] Level of the status.
   /// [message] Detailed message of the status from the Extension.
   /// [time] DateLiteral (per ISO8601) noting the time of installation status.
-  ExtensionStatusResponse({
+  new({
     this.code,
     this.displayStatus,
     pulumi.Input<String?>? level,
@@ -39,13 +43,16 @@ class ExtensionStatusResponse {
     };
   }
 
-  factory ExtensionStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ExtensionStatusResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayStatus: (() { final guardedValue = map['displayStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      time: (() { final guardedValue = map['time']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      displayStatus: pulumi.decodeOptionalInput(
+        map['displayStatus'],
+        pulumi.decodeString,
+      ),
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      time: pulumi.decodeOptionalInput(map['time'], pulumi.decodeString),
     );
   }
 }

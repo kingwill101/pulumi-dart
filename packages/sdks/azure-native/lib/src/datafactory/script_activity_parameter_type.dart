@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the parameter.
-enum ScriptActivityParameterType implements pulumi.PulumiEnum<String> {
+enum ScriptActivityParameterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   boolean("Boolean"),
   dateTime("DateTime"),
   dateTimeOffset("DateTimeOffset"),
@@ -15,16 +16,21 @@ enum ScriptActivityParameterType implements pulumi.PulumiEnum<String> {
   string_("String"),
   timespan("Timespan");
 
-  const ScriptActivityParameterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScriptActivityParameterType fromValue(String value) {
-    for (final item in ScriptActivityParameterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScriptActivityParameterType value: $value');
-  }
+  static ScriptActivityParameterType fromValue(String value) => switch (value) {
+    "Boolean" => .boolean,
+    "DateTime" => .dateTime,
+    "DateTimeOffset" => .dateTimeOffset,
+    "Decimal" => .decimal,
+    "Double" => .double_,
+    "Guid" => .guid,
+    "Int16" => .int16,
+    "Int32" => .int32,
+    "Int64" => .int64,
+    "Single" => .single,
+    "String" => .string_,
+    "Timespan" => .timespan,
+    _ => throw ArgumentError(
+      'Unknown ScriptActivityParameterType value: $value',
+    ),
+  };
 }

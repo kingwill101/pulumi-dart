@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoggingConfigurationDestinationConfigurationFirehose {
+class const LoggingConfigurationDestinationConfigurationFirehose({
   /// Name of the Amazon Kinesis Firehose delivery stream where chat activity will be logged.
-  final pulumi.Input<String> deliveryStreamName;
-
-  /// Creates a new [LoggingConfigurationDestinationConfigurationFirehose].
-  /// [deliveryStreamName] Name of the Amazon Kinesis Firehose delivery stream where chat activity will be logged.
-  const LoggingConfigurationDestinationConfigurationFirehose({
-    required this.deliveryStreamName,
-  });
-
+  required final pulumi.Input<String> deliveryStreamName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deliveryStreamName': deliveryStreamName,
-    };
+    return <String, dynamic>{'deliveryStreamName': deliveryStreamName};
   }
 
-  factory LoggingConfigurationDestinationConfigurationFirehose.fromMap(Map<String, dynamic> map) {
-    return LoggingConfigurationDestinationConfigurationFirehose(
-      deliveryStreamName: pulumi.Input.fromValue(map['deliveryStreamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStreamName: pulumi.decodeInput(
+        map['deliveryStreamName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

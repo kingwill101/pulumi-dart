@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies operating system operation settings for cluster provisioning.
-class BareMetalAdminOsEnvironmentConfig {
+class const BareMetalAdminOsEnvironmentConfig({
   /// Whether the package repo should be added when initializing bare metal machines.
-  final pulumi.Input<bool?>? packageRepoExcluded;
-
-  /// Creates a new [BareMetalAdminOsEnvironmentConfig].
-  /// [packageRepoExcluded] Whether the package repo should be added when initializing bare metal machines.
-  const BareMetalAdminOsEnvironmentConfig({
-    this.packageRepoExcluded,
-  });
-
+  final pulumi.Input<bool?>? packageRepoExcluded,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'packageRepoExcluded': ?packageRepoExcluded,
-    };
+    return <String, dynamic>{'packageRepoExcluded': ?packageRepoExcluded};
   }
 
-  factory BareMetalAdminOsEnvironmentConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminOsEnvironmentConfig(
-      packageRepoExcluded: (() { final guardedValue = map['packageRepoExcluded']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      packageRepoExcluded: pulumi.decodeOptionalInput(
+        map['packageRepoExcluded'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

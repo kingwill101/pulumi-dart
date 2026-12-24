@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SqlServerDatabaseResourcePropertiesBackupInformation {
+class const SqlServerDatabaseResourcePropertiesBackupInformation({
   /// Date time of last full backup.
-  final pulumi.Input<String?>? lastFullBackup;
+  final pulumi.Input<String?>? lastFullBackup,
+
   /// Date time of last log backup.
-  final pulumi.Input<String?>? lastLogBackup;
-
-  /// Creates a new [SqlServerDatabaseResourcePropertiesBackupInformation].
-  /// [lastFullBackup] Date time of last full backup.
-  /// [lastLogBackup] Date time of last log backup.
-  const SqlServerDatabaseResourcePropertiesBackupInformation({
-    this.lastFullBackup,
-    this.lastLogBackup,
-  });
-
+  final pulumi.Input<String?>? lastLogBackup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastFullBackup': ?lastFullBackup,
@@ -23,10 +16,16 @@ class SqlServerDatabaseResourcePropertiesBackupInformation {
     };
   }
 
-  factory SqlServerDatabaseResourcePropertiesBackupInformation.fromMap(Map<String, dynamic> map) {
-    return SqlServerDatabaseResourcePropertiesBackupInformation(
-      lastFullBackup: (() { final guardedValue = map['lastFullBackup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastLogBackup: (() { final guardedValue = map['lastLogBackup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastFullBackup: pulumi.decodeOptionalInput(
+        map['lastFullBackup'],
+        pulumi.decodeString,
+      ),
+      lastLogBackup: pulumi.decodeOptionalInput(
+        map['lastLogBackup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

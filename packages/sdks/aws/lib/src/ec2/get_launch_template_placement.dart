@@ -2,39 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplatePlacement {
-  final pulumi.Input<String> affinity;
-  final pulumi.Input<String> availabilityZone;
-  final pulumi.Input<String> groupId;
-  final pulumi.Input<String> groupName;
-  final pulumi.Input<String> hostId;
-  final pulumi.Input<String> hostResourceGroupArn;
-  final pulumi.Input<int> partitionNumber;
-  final pulumi.Input<String> spreadDomain;
-  final pulumi.Input<String> tenancy;
-
-  /// Creates a new [GetLaunchTemplatePlacement].
-  /// [affinity] Required.
-  /// [availabilityZone] Required.
-  /// [groupId] Required.
-  /// [groupName] Required.
-  /// [hostId] Required.
-  /// [hostResourceGroupArn] Required.
-  /// [partitionNumber] Required.
-  /// [spreadDomain] Required.
-  /// [tenancy] Required.
-  const GetLaunchTemplatePlacement({
-    required this.affinity,
-    required this.availabilityZone,
-    required this.groupId,
-    required this.groupName,
-    required this.hostId,
-    required this.hostResourceGroupArn,
-    required this.partitionNumber,
-    required this.spreadDomain,
-    required this.tenancy,
-  });
-
+class const GetLaunchTemplatePlacement({
+  required final pulumi.Input<String> affinity,
+  required final pulumi.Input<String> availabilityZone,
+  required final pulumi.Input<String> groupId,
+  required final pulumi.Input<String> groupName,
+  required final pulumi.Input<String> hostId,
+  required final pulumi.Input<String> hostResourceGroupArn,
+  required final pulumi.Input<int> partitionNumber,
+  required final pulumi.Input<String> spreadDomain,
+  required final pulumi.Input<String> tenancy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affinity': affinity,
@@ -49,17 +27,29 @@ class GetLaunchTemplatePlacement {
     };
   }
 
-  factory GetLaunchTemplatePlacement.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplatePlacement(
-      affinity: pulumi.Input.fromValue(map['affinity'] as String),
-      availabilityZone: pulumi.Input.fromValue(map['availabilityZone'] as String),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      hostId: pulumi.Input.fromValue(map['hostId'] as String),
-      hostResourceGroupArn: pulumi.Input.fromValue(map['hostResourceGroupArn'] as String),
-      partitionNumber: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['partitionNumber'])),
-      spreadDomain: pulumi.Input.fromValue(map['spreadDomain'] as String),
-      tenancy: pulumi.Input.fromValue(map['tenancy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinity: pulumi.decodeInput(map['affinity'], pulumi.decodeString),
+      availabilityZone: pulumi.decodeInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      hostId: pulumi.decodeInput(map['hostId'], pulumi.decodeString),
+      hostResourceGroupArn: pulumi.decodeInput(
+        map['hostResourceGroupArn'],
+        pulumi.decodeString,
+      ),
+      partitionNumber: pulumi.decodeInput(
+        map['partitionNumber'],
+        pulumi.decodeInt,
+      ),
+      spreadDomain: pulumi.decodeInput(
+        map['spreadDomain'],
+        pulumi.decodeString,
+      ),
+      tenancy: pulumi.decodeInput(map['tenancy'], pulumi.decodeString),
     );
   }
 }

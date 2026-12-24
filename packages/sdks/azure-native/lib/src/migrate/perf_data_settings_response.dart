@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data model of Performance Data Settings.
-class PerfDataSettingsResponse {
+class const PerfDataSettingsResponse({
   /// Gets percentile utilization for performance data.
-  final pulumi.Input<String> percentile;
+  required final pulumi.Input<String> percentile,
+
   /// Gets or sets perf data end time.
-  final pulumi.Input<String?>? perfDataEndTime;
+  final pulumi.Input<String?>? perfDataEndTime,
+
   /// Gets or sets perf data start time.
-  final pulumi.Input<String?>? perfDataStartTime;
+  final pulumi.Input<String?>? perfDataStartTime,
+
   /// Gets perf data time range.
-  final pulumi.Input<String> timeRange;
-
-  /// Creates a new [PerfDataSettingsResponse].
-  /// [percentile] Gets percentile utilization for performance data.
-  /// [perfDataEndTime] Gets or sets perf data end time.
-  /// [perfDataStartTime] Gets or sets perf data start time.
-  /// [timeRange] Gets perf data time range.
-  const PerfDataSettingsResponse({
-    required this.percentile,
-    this.perfDataEndTime,
-    this.perfDataStartTime,
-    required this.timeRange,
-  });
-
+  required final pulumi.Input<String> timeRange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'percentile': percentile,
@@ -34,12 +25,18 @@ class PerfDataSettingsResponse {
     };
   }
 
-  factory PerfDataSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return PerfDataSettingsResponse(
-      percentile: pulumi.Input.fromValue(map['percentile'] as String),
-      perfDataEndTime: (() { final guardedValue = map['perfDataEndTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      perfDataStartTime: (() { final guardedValue = map['perfDataStartTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeRange: pulumi.Input.fromValue(map['timeRange'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      percentile: pulumi.decodeInput(map['percentile'], pulumi.decodeString),
+      perfDataEndTime: pulumi.decodeOptionalInput(
+        map['perfDataEndTime'],
+        pulumi.decodeString,
+      ),
+      perfDataStartTime: pulumi.decodeOptionalInput(
+        map['perfDataStartTime'],
+        pulumi.decodeString,
+      ),
+      timeRange: pulumi.decodeInput(map['timeRange'], pulumi.decodeString),
     );
   }
 }

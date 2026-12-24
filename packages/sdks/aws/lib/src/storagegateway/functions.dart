@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_local_disk_args.dart';
 import 'get_local_disk_result.dart';
 
@@ -131,9 +132,11 @@ pulumi.Output<GetLocalDiskResult> getLocalDiskOutput(
   GetLocalDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:storagegateway/getLocalDisk:getLocalDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:storagegateway/getLocalDisk:getLocalDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalDiskResult.fromMap);
 }

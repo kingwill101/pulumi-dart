@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile {
-  final pulumi.Input<String> certificateChain;
-  final pulumi.Input<String> privateKey;
-
-  /// Creates a new [GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile].
-  /// [certificateChain] Required.
-  /// [privateKey] Required.
-  const GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile({
-    required this.certificateChain,
-    required this.privateKey,
-  });
-
+class const GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile({
+  required final pulumi.Input<String> certificateChain,
+  required final pulumi.Input<String> privateKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateChain': certificateChain,
@@ -21,10 +13,13 @@ class GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile {
     };
   }
 
-  factory GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile.fromMap(Map<String, dynamic> map) {
-    return GetVirtualGatewaySpecBackendDefaultClientPolicyTlCertificateFile(
-      certificateChain: pulumi.Input.fromValue(map['certificateChain'] as String),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateChain: pulumi.decodeInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
     );
   }
 }

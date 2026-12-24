@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionTrustedSignerItem {
+class const DistributionTrustedSignerItem({
   /// AWS account ID or `self`
-  final pulumi.Input<String?>? awsAccountNumber;
+  final pulumi.Input<String?>? awsAccountNumber,
+
   /// Set of active CloudFront key pairs associated with the signer account
-  final pulumi.Input<List<String>?>? keyPairIds;
-
-  /// Creates a new [DistributionTrustedSignerItem].
-  /// [awsAccountNumber] AWS account ID or `self`
-  /// [keyPairIds] Set of active CloudFront key pairs associated with the signer account
-  const DistributionTrustedSignerItem({
-    this.awsAccountNumber,
-    this.keyPairIds,
-  });
-
+  final pulumi.Input<List<String>?>? keyPairIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsAccountNumber': ?awsAccountNumber,
@@ -23,10 +16,16 @@ class DistributionTrustedSignerItem {
     };
   }
 
-  factory DistributionTrustedSignerItem.fromMap(Map<String, dynamic> map) {
-    return DistributionTrustedSignerItem(
-      awsAccountNumber: (() { final guardedValue = map['awsAccountNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyPairIds: (() { final guardedValue = map['keyPairIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsAccountNumber: pulumi.decodeOptionalInput(
+        map['awsAccountNumber'],
+        pulumi.decodeString,
+      ),
+      keyPairIds: pulumi.decodeOptionalInput(
+        map['keyPairIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

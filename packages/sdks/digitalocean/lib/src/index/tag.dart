@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_args.dart';
 import 'tag_state.dart';
 
@@ -200,16 +201,22 @@ import 'tag_state.dart';
 class Tag extends pulumi.CustomResource {
   /// A count of the database clusters that the tag is applied to.
   late final pulumi.Output<int> databasesCount;
+
   /// A count of the Droplets the tag is applied to.
   late final pulumi.Output<int> dropletsCount;
+
   /// A count of the images that the tag is applied to.
   late final pulumi.Output<int> imagesCount;
+
   /// The name of the tag
   late final pulumi.Output<String> name;
+
   /// A count of the total number of resources that the tag is applied to.
   late final pulumi.Output<int> totalResourceCount;
+
   /// A count of the volume snapshots that the tag is applied to.
   late final pulumi.Output<int> volumeSnapshotsCount;
+
   /// A count of the volumes that the tag is applied to.
   late final pulumi.Output<int> volumesCount;
 
@@ -217,16 +224,13 @@ class Tag extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Tag]. {@macro pulumi_index_tag_tag_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Tag(
-    String name, {
-    TagArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'digitalocean:index/tag:Tag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+  Tag(String name, {TagArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'digitalocean:index/tag:Tag',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+      ) {
     databasesCount = registerOutput<int>('databasesCount');
     dropletsCount = registerOutput<int>('dropletsCount');
     imagesCount = registerOutput<int>('imagesCount');
@@ -255,11 +259,11 @@ class Tag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/tag:Tag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/tag:Tag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     databasesCount = registerOutput<int>('databasesCount');
     dropletsCount = registerOutput<int>('dropletsCount');
     imagesCount = registerOutput<int>('imagesCount');
@@ -281,7 +285,7 @@ class Tag extends pulumi.CustomResource {
     databasesCount = registerOutput<int>('databasesCount');
     dropletsCount = registerOutput<int>('dropletsCount');
     imagesCount = registerOutput<int>('imagesCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     totalResourceCount = registerOutput<int>('totalResourceCount');
     volumeSnapshotsCount = registerOutput<int>('volumeSnapshotsCount');
     volumesCount = registerOutput<int>('volumesCount');

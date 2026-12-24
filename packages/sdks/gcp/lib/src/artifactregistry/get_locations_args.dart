@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocations.
 /// {@endtemplate}
 /// {@macro pulumi_artifactregistry_get_locations_get_locations_args_doc}
-class GetLocationsArgs {
+class const GetLocationsArgs({
   /// The project to list versions for. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLocationsArgs].
-  /// [project] The project to list versions for. If it
-  const GetLocationsArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetLocationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocationsArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

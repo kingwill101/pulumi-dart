@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web3_hostname_args.dart';
 import 'web3_hostname_state.dart';
 
@@ -149,19 +150,25 @@ import 'web3_hostname_state.dart';
 /// ```
 class Web3Hostname extends pulumi.CustomResource {
   late final pulumi.Output<String> createdOn;
+
   /// Specify an optional description of the hostname.
   late final pulumi.Output<String?> description;
+
   /// Specify the DNSLink value used if the target is ipfs.
   late final pulumi.Output<String?> dnslink;
   late final pulumi.Output<String> modifiedOn;
+
   /// Specify the hostname that points to the target gateway via CNAME.
   late final pulumi.Output<String> name;
+
   /// Specifies the status of the hostname's activation.
   /// Available values: "active", "pending", "deleting", "error".
   late final pulumi.Output<String> status;
+
   /// Specify the target gateway of the hostname.
   /// Available values: "ethereum", "ipfs", "ipfs*universal*path".
   late final pulumi.Output<String> target;
+
   /// Specify the identifier of the hostname.
   late final pulumi.Output<String> zoneId;
 
@@ -174,11 +181,11 @@ class Web3Hostname extends pulumi.CustomResource {
     Web3HostnameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/web3Hostname:Web3Hostname',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/web3Hostname:Web3Hostname',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     dnslink = registerOutput<String?>('dnslink');
@@ -208,11 +215,11 @@ class Web3Hostname extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/web3Hostname:Web3Hostname',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/web3Hostname:Web3Hostname',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     dnslink = registerOutput<String?>('dnslink');
@@ -236,7 +243,7 @@ class Web3Hostname extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     dnslink = registerOutput<String?>('dnslink');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     status = registerOutput<String>('status');
     target = registerOutput<String>('target');
     zoneId = registerOutput<String>('zoneId');

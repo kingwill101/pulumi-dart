@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for identity.
 /// {@endtemplate}
 /// {@macro pulumi_providers_identity_args_doc}
-class IdentityArgs {
-  final pulumi.Input<pulumi.ProviderResource> self;
-
-  /// Creates a new [IdentityArgs].
-  /// [self] Required.
-  const IdentityArgs({
-    required this.self,
-  });
-
+class const IdentityArgs({
+  required final pulumi.Input<pulumi.ProviderResource> self,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
     };
   }
 
-  factory IdentityArgs.fromMap(Map<String, dynamic> map) {
-    return IdentityArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as pulumi.ProviderResource),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as pulumi.ProviderResource),
     );
   }
 }

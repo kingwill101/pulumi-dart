@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_queue_properties_args.dart';
 import 'account_queue_properties_cors_rule.dart';
 import 'account_queue_properties_hour_metrics.dart';
@@ -443,14 +444,18 @@ import 'account_queue_properties_state.dart';
 class AccountQueuePropertiesStorage extends pulumi.CustomResource {
   /// A `corsRule` block as defined above.
   late final pulumi.Output<List<AccountQueuePropertiesCorsRule>?> corsRules;
+
   /// A `hourMetrics` block as defined below.
   ///
   /// &gt; **Note:** At least one of `corsRule`, `logging`, `minuteMetrics`, or `hourMetrics` must be specified.
   late final pulumi.Output<AccountQueuePropertiesHourMetrics> hourMetrics;
+
   /// A `logging` block as defined below.
   late final pulumi.Output<AccountQueuePropertiesLogging> logging;
+
   /// A `minuteMetrics` block as defined below.
   late final pulumi.Output<AccountQueuePropertiesMinuteMetrics> minuteMetrics;
+
   /// The ID of the Storage Account to set Queue Properties on. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
 
@@ -463,15 +468,42 @@ class AccountQueuePropertiesStorage extends pulumi.CustomResource {
     AccountQueuePropertiesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/accountQueueProperties:AccountQueueProperties',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountQueuePropertiesCorsRule>(guardedValue, (value) => AccountQueuePropertiesCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
-    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>('hourMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesHourMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logging = registerOutput<AccountQueuePropertiesLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>('minuteMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesMinuteMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:storage/accountQueueProperties:AccountQueueProperties',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountQueuePropertiesCorsRule.fromMap,
+        ),
+      ),
+    );
+    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>(
+      'hourMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesHourMetrics.fromMap,
+      ),
+    );
+    logging = registerOutput<AccountQueuePropertiesLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesLogging.fromMap,
+      ),
+    );
+    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>(
+      'minuteMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesMinuteMetrics.fromMap,
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -494,15 +526,42 @@ class AccountQueuePropertiesStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/accountQueueProperties:AccountQueueProperties',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountQueuePropertiesCorsRule>(guardedValue, (value) => AccountQueuePropertiesCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
-    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>('hourMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesHourMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logging = registerOutput<AccountQueuePropertiesLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>('minuteMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesMinuteMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:storage/accountQueueProperties:AccountQueueProperties',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountQueuePropertiesCorsRule.fromMap,
+        ),
+      ),
+    );
+    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>(
+      'hourMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesHourMetrics.fromMap,
+      ),
+    );
+    logging = registerOutput<AccountQueuePropertiesLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesLogging.fromMap,
+      ),
+    );
+    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>(
+      'minuteMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesMinuteMetrics.fromMap,
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -515,10 +574,37 @@ class AccountQueuePropertiesStorage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountQueuePropertiesCorsRule>(guardedValue, (value) => AccountQueuePropertiesCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
-    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>('hourMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesHourMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logging = registerOutput<AccountQueuePropertiesLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>('minuteMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountQueuePropertiesMinuteMetrics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    corsRules = registerOutput<List<AccountQueuePropertiesCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountQueuePropertiesCorsRule.fromMap,
+        ),
+      ),
+    );
+    hourMetrics = registerOutput<AccountQueuePropertiesHourMetrics>(
+      'hourMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesHourMetrics.fromMap,
+      ),
+    );
+    logging = registerOutput<AccountQueuePropertiesLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesLogging.fromMap,
+      ),
+    );
+    minuteMetrics = registerOutput<AccountQueuePropertiesMinuteMetrics>(
+      'minuteMetrics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountQueuePropertiesMinuteMetrics.fromMap,
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 }

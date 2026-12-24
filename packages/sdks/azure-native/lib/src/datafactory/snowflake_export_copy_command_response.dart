@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Snowflake export command settings.
-class SnowflakeExportCopyCommandResponse {
+class const SnowflakeExportCopyCommandResponse({
   /// Additional copy options directly passed to snowflake Copy Command. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalCopyOptions": { "DATE_FORMAT": "MM/DD/YYYY", "TIME_FORMAT": "'HH24:MI:SS.FF'" }
-  final pulumi.Input<dynamic>? additionalCopyOptions;
+  final pulumi.Input<dynamic>? additionalCopyOptions,
+
   /// Additional format options directly passed to snowflake Copy Command. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalFormatOptions": { "OVERWRITE": "TRUE", "MAX_FILE_SIZE": "'FALSE'" }
-  final pulumi.Input<dynamic>? additionalFormatOptions;
+  final pulumi.Input<dynamic>? additionalFormatOptions,
+
   /// The name of the snowflake storage integration to use for the copy operation. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? storageIntegration;
+  final pulumi.Input<dynamic>? storageIntegration,
+
   /// The export setting type.
   /// Expected value is 'SnowflakeExportCopyCommand'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SnowflakeExportCopyCommandResponse].
-  /// [additionalCopyOptions] Additional copy options directly passed to snowflake Copy Command. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalCopyOptions": { "DATE_FORMAT": "MM/DD/YYYY", "TIME_FORMAT": "'HH24:MI:SS.FF'" }
-  /// [additionalFormatOptions] Additional format options directly passed to snowflake Copy Command. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalFormatOptions": { "OVERWRITE": "TRUE", "MAX_FILE_SIZE": "'FALSE'" }
-  /// [storageIntegration] The name of the snowflake storage integration to use for the copy operation. Type: string (or Expression with resultType string).
-  /// [type] The export setting type.
-  const SnowflakeExportCopyCommandResponse({
-    this.additionalCopyOptions,
-    this.additionalFormatOptions,
-    this.storageIntegration,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalCopyOptions': ?additionalCopyOptions,
@@ -35,12 +26,21 @@ class SnowflakeExportCopyCommandResponse {
     };
   }
 
-  factory SnowflakeExportCopyCommandResponse.fromMap(Map<String, dynamic> map) {
-    return SnowflakeExportCopyCommandResponse(
-      additionalCopyOptions: (() { final guardedValue = map['additionalCopyOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      additionalFormatOptions: (() { final guardedValue = map['additionalFormatOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      storageIntegration: (() { final guardedValue = map['storageIntegration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalCopyOptions: pulumi.decodeOptionalInput(
+        map['additionalCopyOptions'],
+        (value) => value,
+      ),
+      additionalFormatOptions: pulumi.decodeOptionalInput(
+        map['additionalFormatOptions'],
+        (value) => value,
+      ),
+      storageIntegration: pulumi.decodeOptionalInput(
+        map['storageIntegration'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -15,25 +15,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// StandardPlus_ChinaCdn = The SKU name for a China CDN profile for live-streaming using GB based billing model.
 /// StandardPlus_955BandWidth_ChinaCdn = The SKU name for a China CDN live-streaming profile using 95-5 peak bandwidth billing model.
 /// StandardPlus_AvgBandWidth_ChinaCdn = The SKU name for a China CDN live-streaming profile using monthly average peak bandwidth billing model.
-class SkuResponse {
+class const SkuResponse({
   /// Name of the pricing tier.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SkuResponse].
-  /// [name] Name of the pricing tier.
-  const SkuResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory SkuResponse.fromMap(Map<String, dynamic> map) {
-    return SkuResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

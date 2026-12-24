@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details for an outcome with a SKIPPED outcome summary.
-class SkippedDetail {
+class const SkippedDetail({
   /// If the App doesn't support the specific API level.
-  final pulumi.Input<bool?>? incompatibleAppVersion;
+  final pulumi.Input<bool?>? incompatibleAppVersion,
+
   /// If the App doesn't run on the specific architecture, for example, x86.
-  final pulumi.Input<bool?>? incompatibleArchitecture;
+  final pulumi.Input<bool?>? incompatibleArchitecture,
+
   /// If the requested OS version doesn't run on the specific device model.
-  final pulumi.Input<bool?>? incompatibleDevice;
-
-  /// Creates a new [SkippedDetail].
-  /// [incompatibleAppVersion] If the App doesn't support the specific API level.
-  /// [incompatibleArchitecture] If the App doesn't run on the specific architecture, for example, x86.
-  /// [incompatibleDevice] If the requested OS version doesn't run on the specific device model.
-  const SkippedDetail({
-    this.incompatibleAppVersion,
-    this.incompatibleArchitecture,
-    this.incompatibleDevice,
-  });
-
+  final pulumi.Input<bool?>? incompatibleDevice,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'incompatibleAppVersion': ?incompatibleAppVersion,
@@ -29,11 +21,20 @@ class SkippedDetail {
     };
   }
 
-  factory SkippedDetail.fromMap(Map<String, dynamic> map) {
-    return SkippedDetail(
-      incompatibleAppVersion: (() { final guardedValue = map['incompatibleAppVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      incompatibleArchitecture: (() { final guardedValue = map['incompatibleArchitecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      incompatibleDevice: (() { final guardedValue = map['incompatibleDevice']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      incompatibleAppVersion: pulumi.decodeOptionalInput(
+        map['incompatibleAppVersion'],
+        pulumi.decodeBool,
+      ),
+      incompatibleArchitecture: pulumi.decodeOptionalInput(
+        map['incompatibleArchitecture'],
+        pulumi.decodeBool,
+      ),
+      incompatibleDevice: pulumi.decodeOptionalInput(
+        map['incompatibleDevice'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

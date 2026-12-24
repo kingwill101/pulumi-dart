@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'node_group_args.dart';
 import 'node_group_launch_template.dart';
 import 'node_group_node_repair_config.dart';
@@ -1053,56 +1054,81 @@ import 'node_group_warm_pool_config.dart';
 class NodeGroup extends pulumi.CustomResource {
   /// Type of AMI associated with the EKS Node Group. See the [AWS documentation](https://docs.aws.amazon.com/eks/latest/APIReference/API_Nodegroup.html#AmazonEKS-Type-Nodegroup-amiType) for valid values. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<String> amiType;
+
   /// ARN of the EKS Node Group.
   late final pulumi.Output<String> arn;
+
   /// Type of capacity associated with the EKS Node Group. Valid values: `ON_DEMAND`, `SPOT`. This provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<String> capacityType;
+
   /// Name of the EKS Cluster.
   late final pulumi.Output<String> clusterName;
+
   /// Disk size in GiB for worker nodes. Defaults to `50` for Windows, `20` all other node groups. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<int> diskSize;
+
   /// Force version update if existing pods are unable to be drained due to a pod disruption budget issue.
   late final pulumi.Output<bool?> forceUpdateVersion;
+
   /// List of instance types associated with the EKS Node Group. Defaults to `["t3.medium"]`. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<List<String>> instanceTypes;
+
   /// Key-value map of Kubernetes labels. Only labels that are applied with the EKS API are managed by this argument. Other Kubernetes labels applied to the EKS Node Group will not be managed.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Configuration block with Launch Template settings. See `launchTemplate` below for details. Conflicts with `remoteAccess`.
   late final pulumi.Output<NodeGroupLaunchTemplate?> launchTemplate;
+
   /// Name of the EKS Node Group. If omitted, the provider will assign a random, unique name. Conflicts with `nodeGroupNamePrefix`. The node group name can't be longer than 63 characters. It must start with a letter or digit, but can also include hyphens and underscores for the remaining characters.
   late final pulumi.Output<String> nodeGroupName;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `nodeGroupName`.
   late final pulumi.Output<String> nodeGroupNamePrefix;
+
   /// The node auto repair configuration for the node group. See `nodeRepairConfig` below for details.
   late final pulumi.Output<NodeGroupNodeRepairConfig> nodeRepairConfig;
+
   /// ARN of the IAM Role that provides permissions for the EKS Node Group.
   late final pulumi.Output<String> nodeRoleArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// AMI version of the EKS Node Group. Defaults to latest version for Kubernetes version.
   late final pulumi.Output<String> releaseVersion;
+
   /// Configuration block with remote access settings. See `remoteAccess` below for details. Conflicts with `launchTemplate`.
   late final pulumi.Output<NodeGroupRemoteAccess?> remoteAccess;
+
   /// List of objects containing information about underlying resources.
   late final pulumi.Output<List<NodeGroupResource>> resources;
+
   /// Configuration block with scaling settings. See `scalingConfig` below for details.
   late final pulumi.Output<NodeGroupScalingConfig> scalingConfig;
+
   /// Status of the EKS Node Group.
   late final pulumi.Output<String> status;
+
   /// Identifiers of EC2 Subnets to associate with the EKS Node Group.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The Kubernetes taints to be applied to the nodes in the node group. Maximum of 50 taints per node group. See taint below for details.
   late final pulumi.Output<List<NodeGroupTaint>?> taints;
+
   /// Configuration block with update settings. See `updateConfig` below for details.
   late final pulumi.Output<NodeGroupUpdateConfig> updateConfig;
+
   /// Kubernetes version. Defaults to EKS Cluster Kubernetes version. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<String> version;
+
   /// Configuration block with EC2 Auto Scaling warm pool settings. Including this block enables the warm pool; removing it disables and removes the warm pool. See `warmPoolConfig` below for details.
   late final pulumi.Output<NodeGroupWarmPoolConfig?> warmPoolConfig;
 
@@ -1115,37 +1141,103 @@ class NodeGroup extends pulumi.CustomResource {
     NodeGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eks/nodeGroup:NodeGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:eks/nodeGroup:NodeGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     amiType = registerOutput<String>('amiType');
     arn = registerOutput<String>('arn');
     capacityType = registerOutput<String>('capacityType');
     clusterName = registerOutput<String>('clusterName');
     diskSize = registerOutput<int>('diskSize');
     forceUpdateVersion = registerOutput<bool?>('forceUpdateVersion');
-    instanceTypes = registerOutput<List<String>>('instanceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>('launchTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupLaunchTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceTypes = registerOutput<List<String>>(
+      'instanceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>(
+      'launchTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupLaunchTemplate.fromMap),
+    );
     nodeGroupName = registerOutput<String>('nodeGroupName');
     nodeGroupNamePrefix = registerOutput<String>('nodeGroupNamePrefix');
-    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>('nodeRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupNodeRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>(
+      'nodeRepairConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupNodeRepairConfig.fromMap),
+    );
     nodeRoleArn = registerOutput<String>('nodeRoleArn');
     region = registerOutput<String>('region');
     releaseVersion = registerOutput<String>('releaseVersion');
-    remoteAccess = registerOutput<NodeGroupRemoteAccess?>('remoteAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupRemoteAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<List<NodeGroupResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupResource>(guardedValue, (value) => NodeGroupResource.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<NodeGroupScalingConfig>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAccess = registerOutput<NodeGroupRemoteAccess?>(
+      'remoteAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupRemoteAccess.fromMap),
+    );
+    resources = registerOutput<List<NodeGroupResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupResource.fromMap),
+      ),
+    );
+    scalingConfig = registerOutput<NodeGroupScalingConfig>(
+      'scalingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupScalingConfig.fromMap),
+    );
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    taints = registerOutput<List<NodeGroupTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupTaint>(guardedValue, (value) => NodeGroupTaint.fromMap((value as Map).cast<String, dynamic>())); });
-    updateConfig = registerOutput<NodeGroupUpdateConfig>('updateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupUpdateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<NodeGroupTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupTaint.fromMap),
+      ),
+    );
+    updateConfig = registerOutput<NodeGroupUpdateConfig>(
+      'updateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupUpdateConfig.fromMap),
+    );
     version = registerOutput<String>('version');
-    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>('warmPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupWarmPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>(
+      'warmPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupWarmPoolConfig.fromMap),
+    );
   }
 
   /// Gets an existing [NodeGroup] resource's state with the given [name] and [id].
@@ -1167,37 +1259,103 @@ class NodeGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eks/nodeGroup:NodeGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:eks/nodeGroup:NodeGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     amiType = registerOutput<String>('amiType');
     arn = registerOutput<String>('arn');
     capacityType = registerOutput<String>('capacityType');
     clusterName = registerOutput<String>('clusterName');
     diskSize = registerOutput<int>('diskSize');
     forceUpdateVersion = registerOutput<bool?>('forceUpdateVersion');
-    instanceTypes = registerOutput<List<String>>('instanceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>('launchTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupLaunchTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceTypes = registerOutput<List<String>>(
+      'instanceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>(
+      'launchTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupLaunchTemplate.fromMap),
+    );
     nodeGroupName = registerOutput<String>('nodeGroupName');
     nodeGroupNamePrefix = registerOutput<String>('nodeGroupNamePrefix');
-    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>('nodeRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupNodeRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>(
+      'nodeRepairConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupNodeRepairConfig.fromMap),
+    );
     nodeRoleArn = registerOutput<String>('nodeRoleArn');
     region = registerOutput<String>('region');
     releaseVersion = registerOutput<String>('releaseVersion');
-    remoteAccess = registerOutput<NodeGroupRemoteAccess?>('remoteAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupRemoteAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<List<NodeGroupResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupResource>(guardedValue, (value) => NodeGroupResource.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<NodeGroupScalingConfig>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAccess = registerOutput<NodeGroupRemoteAccess?>(
+      'remoteAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupRemoteAccess.fromMap),
+    );
+    resources = registerOutput<List<NodeGroupResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupResource.fromMap),
+      ),
+    );
+    scalingConfig = registerOutput<NodeGroupScalingConfig>(
+      'scalingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupScalingConfig.fromMap),
+    );
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    taints = registerOutput<List<NodeGroupTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupTaint>(guardedValue, (value) => NodeGroupTaint.fromMap((value as Map).cast<String, dynamic>())); });
-    updateConfig = registerOutput<NodeGroupUpdateConfig>('updateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupUpdateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<NodeGroupTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupTaint.fromMap),
+      ),
+    );
+    updateConfig = registerOutput<NodeGroupUpdateConfig>(
+      'updateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupUpdateConfig.fromMap),
+    );
     version = registerOutput<String>('version');
-    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>('warmPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupWarmPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>(
+      'warmPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupWarmPoolConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [NodeGroup] resource.
@@ -1215,25 +1373,91 @@ class NodeGroup extends pulumi.CustomResource {
     clusterName = registerOutput<String>('clusterName');
     diskSize = registerOutput<int>('diskSize');
     forceUpdateVersion = registerOutput<bool?>('forceUpdateVersion');
-    instanceTypes = registerOutput<List<String>>('instanceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>('launchTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupLaunchTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instanceTypes = registerOutput<List<String>>(
+      'instanceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    launchTemplate = registerOutput<NodeGroupLaunchTemplate?>(
+      'launchTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupLaunchTemplate.fromMap),
+    );
     nodeGroupName = registerOutput<String>('nodeGroupName');
     nodeGroupNamePrefix = registerOutput<String>('nodeGroupNamePrefix');
-    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>('nodeRepairConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupNodeRepairConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeRepairConfig = registerOutput<NodeGroupNodeRepairConfig>(
+      'nodeRepairConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupNodeRepairConfig.fromMap),
+    );
     nodeRoleArn = registerOutput<String>('nodeRoleArn');
     region = registerOutput<String>('region');
     releaseVersion = registerOutput<String>('releaseVersion');
-    remoteAccess = registerOutput<NodeGroupRemoteAccess?>('remoteAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupRemoteAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<List<NodeGroupResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupResource>(guardedValue, (value) => NodeGroupResource.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<NodeGroupScalingConfig>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteAccess = registerOutput<NodeGroupRemoteAccess?>(
+      'remoteAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupRemoteAccess.fromMap),
+    );
+    resources = registerOutput<List<NodeGroupResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupResource.fromMap),
+      ),
+    );
+    scalingConfig = registerOutput<NodeGroupScalingConfig>(
+      'scalingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupScalingConfig.fromMap),
+    );
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    taints = registerOutput<List<NodeGroupTaint>?>('taints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupTaint>(guardedValue, (value) => NodeGroupTaint.fromMap((value as Map).cast<String, dynamic>())); });
-    updateConfig = registerOutput<NodeGroupUpdateConfig>('updateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupUpdateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    taints = registerOutput<List<NodeGroupTaint>?>(
+      'taints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeGroupTaint.fromMap),
+      ),
+    );
+    updateConfig = registerOutput<NodeGroupUpdateConfig>(
+      'updateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupUpdateConfig.fromMap),
+    );
     version = registerOutput<String>('version');
-    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>('warmPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeGroupWarmPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmPoolConfig = registerOutput<NodeGroupWarmPoolConfig?>(
+      'warmPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeGroupWarmPoolConfig.fromMap),
+    );
   }
 }

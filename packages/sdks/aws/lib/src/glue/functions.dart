@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_catalog_args.dart';
 import 'get_catalog_result.dart';
 import 'get_catalog_table_args.dart';
@@ -134,11 +135,13 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
   GetCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getCatalog:getCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getCatalog:getCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogResult.fromMap);
 }
 
 /// This data source can be used to fetch information about an AWS Glue Data Catalog Table.
@@ -270,11 +273,13 @@ pulumi.Output<GetCatalogTableResult> getCatalogTableOutput(
   GetCatalogTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getCatalogTable:getCatalogTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getCatalogTable:getCatalogTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogTableResult.fromMap);
 }
 
 /// Provides details about an AWS Glue Connection.
@@ -399,11 +404,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getConnection:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getConnection:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// This data source can be used to fetch information about AWS Glue Data Catalog Encryption Settings.
@@ -524,15 +531,18 @@ Future<GetDataCatalogEncryptionSettingsResult> getDataCatalogEncryptionSettings(
   return GetDataCatalogEncryptionSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetDataCatalogEncryptionSettingsResult> getDataCatalogEncryptionSettingsOutput(
+pulumi.Output<GetDataCatalogEncryptionSettingsResult>
+getDataCatalogEncryptionSettingsOutput(
   GetDataCatalogEncryptionSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getDataCatalogEncryptionSettings:getDataCatalogEncryptionSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataCatalogEncryptionSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getDataCatalogEncryptionSettings:getDataCatalogEncryptionSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataCatalogEncryptionSettingsResult.fromMap);
 }
 
 /// Data source for managing an AWS Glue Registry.
@@ -659,11 +669,13 @@ pulumi.Output<GetRegistryResult> getRegistryOutput(
   GetRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getRegistry:getRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getRegistry:getRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryResult.fromMap);
 }
 
 /// Use this data source to generate a Glue script from a Directed Acyclic Graph (DAG).
@@ -2037,9 +2049,11 @@ pulumi.Output<GetScriptResult> getScriptOutput(
   GetScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:glue/getScript:getScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:glue/getScript:getScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScriptResult.fromMap);
 }

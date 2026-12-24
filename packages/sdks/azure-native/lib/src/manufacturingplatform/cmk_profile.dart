@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties related to CMK
-class CmkProfile {
+class const CmkProfile({
   /// URI of Key in AKV
-  final pulumi.Input<String> keyUri;
-
-  /// Creates a new [CmkProfile].
-  /// [keyUri] URI of Key in AKV
-  const CmkProfile({
-    required this.keyUri,
-  });
-
+  required final pulumi.Input<String> keyUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyUri': keyUri,
-    };
+    return <String, dynamic>{'keyUri': keyUri};
   }
 
-  factory CmkProfile.fromMap(Map<String, dynamic> map) {
-    return CmkProfile(
-      keyUri: pulumi.Input.fromValue(map['keyUri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(keyUri: pulumi.decodeInput(map['keyUri'], pulumi.decodeString));
   }
 }

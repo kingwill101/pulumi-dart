@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings {
+class const CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings({
   /// Sensitivity of the speech model that detects the end of speech. Scale from 0 to 100.
-  final pulumi.Input<int?>? endpointerSensitivity;
+  final pulumi.Input<int?>? endpointerSensitivity,
+
   /// Mapping from language to Speech-to-Text model. The mapped Speech-to-Text model will be selected for requests from its corresponding language. For more information, see [Speech models](https://cloud.google.com/dialogflow/cx/docs/concept/speech-models).
   /// An object containing a list of **"key": value** pairs. Example: **{ "name": "wrench", "mass": "1.3kg", "count": "3" }**.
-  final pulumi.Input<Map<String, String>?>? models;
+  final pulumi.Input<Map<String, String>?>? models,
+
   /// Timeout before detecting no speech.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.500s".
-  final pulumi.Input<String?>? noSpeechTimeout;
+  final pulumi.Input<String?>? noSpeechTimeout,
+
   /// Use timeout based endpointing, interpreting endpointer sensitivity as seconds of timeout value.
-  final pulumi.Input<bool?>? useTimeoutBasedEndpointing;
-
-  /// Creates a new [CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings].
-  /// [endpointerSensitivity] Sensitivity of the speech model that detects the end of speech. Scale from 0 to 100.
-  /// [models] Mapping from language to Speech-to-Text model. The mapped Speech-to-Text model will be selected for requests from its corresponding language. For more information, see [Speech models](https://cloud.google.com/dialogflow/cx/docs/concept/speech-models).
-  /// [noSpeechTimeout] Timeout before detecting no speech.
-  /// [useTimeoutBasedEndpointing] Use timeout based endpointing, interpreting endpointer sensitivity as seconds of timeout value.
-  const CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings({
-    this.endpointerSensitivity,
-    this.models,
-    this.noSpeechTimeout,
-    this.useTimeoutBasedEndpointing,
-  });
-
+  final pulumi.Input<bool?>? useTimeoutBasedEndpointing,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointerSensitivity': ?endpointerSensitivity,
@@ -35,12 +26,24 @@ class CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSe
     };
   }
 
-  factory CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings.fromMap(Map<String, dynamic> map) {
-    return CxFlowKnowledgeConnectorSettingsTriggerFulfillmentAdvancedSettingsSpeechSettings(
-      endpointerSensitivity: (() { final guardedValue = map['endpointerSensitivity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      models: (() { final guardedValue = map['models']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      noSpeechTimeout: (() { final guardedValue = map['noSpeechTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useTimeoutBasedEndpointing: (() { final guardedValue = map['useTimeoutBasedEndpointing']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointerSensitivity: pulumi.decodeOptionalInput(
+        map['endpointerSensitivity'],
+        pulumi.decodeInt,
+      ),
+      models: pulumi.decodeOptionalInput(
+        map['models'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      noSpeechTimeout: pulumi.decodeOptionalInput(
+        map['noSpeechTimeout'],
+        pulumi.decodeString,
+      ),
+      useTimeoutBasedEndpointing: pulumi.decodeOptionalInput(
+        map['useTimeoutBasedEndpointing'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

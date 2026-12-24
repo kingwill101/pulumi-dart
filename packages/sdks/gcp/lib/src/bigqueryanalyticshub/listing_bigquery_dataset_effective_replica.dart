@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListingBigqueryDatasetEffectiveReplica {
+class const ListingBigqueryDatasetEffectiveReplica({
   /// The name of the location this data exchange listing.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Output-only. Indicates that this replica is the primary replica.
   /// Possible values: PRIMARY_STATE_UNSPECIFIED, PRIMARY_REPLICA
-  final pulumi.Input<String?>? primaryState;
+  final pulumi.Input<String?>? primaryState,
+
   /// Output-only. Assigned by Analytics Hub based on real BigQuery replication state.
   /// Possible values: REPLICA_STATE_UNSPECIFIED, READY_TO_USE, UNAVAILABLE
-  final pulumi.Input<String?>? replicaState;
-
-  /// Creates a new [ListingBigqueryDatasetEffectiveReplica].
-  /// [location] The name of the location this data exchange listing.
-  /// [primaryState] Output-only. Indicates that this replica is the primary replica.
-  /// [replicaState] Output-only. Assigned by Analytics Hub based on real BigQuery replication state.
-  const ListingBigqueryDatasetEffectiveReplica({
-    this.location,
-    this.primaryState,
-    this.replicaState,
-  });
-
+  final pulumi.Input<String?>? replicaState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -30,11 +22,20 @@ class ListingBigqueryDatasetEffectiveReplica {
     };
   }
 
-  factory ListingBigqueryDatasetEffectiveReplica.fromMap(Map<String, dynamic> map) {
-    return ListingBigqueryDatasetEffectiveReplica(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryState: (() { final guardedValue = map['primaryState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicaState: (() { final guardedValue = map['replicaState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      primaryState: pulumi.decodeOptionalInput(
+        map['primaryState'],
+        pulumi.decodeString,
+      ),
+      replicaState: pulumi.decodeOptionalInput(
+        map['replicaState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

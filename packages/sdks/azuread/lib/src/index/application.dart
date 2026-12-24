@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_api.dart';
 import 'application_app_role.dart';
 import 'application_args.dart';
@@ -1412,84 +1413,120 @@ import 'application_web.dart';
 class Application extends pulumi.CustomResource {
   /// An `api` block as documented below, which configures API related settings for this application.
   late final pulumi.Output<ApplicationApi?> api;
+
   /// A mapping of app role values to app role IDs, intended to be useful when referencing app roles in other resources in your configuration.
   late final pulumi.Output<Map<String, String>> appRoleIds;
+
   /// A collection of `appRole` blocks as documented below. For more information see [official documentation on Application Roles](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/app-roles).
   late final pulumi.Output<List<ApplicationAppRole>?> appRoles;
+
   /// The Client ID for the application.
   late final pulumi.Output<String> clientId;
+
   /// A description of the application, as shown to end users.
   late final pulumi.Output<String?> description;
+
   /// Specifies whether this application supports device authentication without a user. Defaults to `false`.
   late final pulumi.Output<bool?> deviceOnlyAuthEnabled;
+
   /// Whether Microsoft has disabled the registered application. If the application is disabled, this will be a string indicating the status/reason, e.g. `DisabledDueToViolationOfServicesAgreement`
   late final pulumi.Output<String> disabledByMicrosoft;
+
   /// The display name for the application.
   late final pulumi.Output<String> displayName;
+
   /// Specifies whether the application is a public client. Appropriate for apps using token grant flows that don't use a redirect URI. Defaults to `false`.
   late final pulumi.Output<bool?> fallbackPublicClientEnabled;
+
   /// A `featureTags` block as described below. Cannot be used together with the `tags` property.
   ///
   /// &gt; **Features and Tags** Features are configured for an application using tags, and are provided as a shortcut to set the corresponding magic tag value for each feature. You cannot configure `featureTags` and `tags` for an application at the same time, so if you need to assign additional custom tags it's recommended to use the `tags` property instead. Tag values also propagate to any linked service principals.
   late final pulumi.Output<List<ApplicationFeatureTag>> featureTags;
+
   /// A set of strings containing membership claims issued in a user or OAuth 2.0 access token that the app expects. Possible values are `None`, `SecurityGroup`, `DirectoryRole`, `ApplicationGroup` or `All`.
   late final pulumi.Output<List<String>?> groupMembershipClaims;
+
   /// A set of user-defined URI(s) that uniquely identify an application within its Azure AD tenant, or within a verified custom domain if the application is multi-tenant.
   late final pulumi.Output<List<String>?> identifierUris;
+
   /// A logo image to upload for the application, as a raw base64-encoded string. The image should be in gif, jpeg or png format. Note that once an image has been uploaded, it is not possible to remove it without replacing it with another image.
   late final pulumi.Output<String?> logoImage;
+
   /// CDN URL to the application's logo, as uploaded with the `logoImage` property.
   late final pulumi.Output<String> logoUrl;
+
   /// URL of the application's marketing page.
   late final pulumi.Output<String?> marketingUrl;
+
   /// User-specified notes relevant for the management of the application.
   late final pulumi.Output<String?> notes;
+
   /// A mapping of OAuth2.0 permission scope values to scope IDs, intended to be useful when referencing permission scopes in other resources in your configuration.
   late final pulumi.Output<Map<String, String>> oauth2PermissionScopeIds;
+
   /// Specifies whether, as part of OAuth 2.0 token requests, Azure AD allows POST requests, as opposed to GET requests. Defaults to `false`, which specifies that only GET requests are allowed.
   late final pulumi.Output<bool?> oauth2PostResponseRequired;
+
   /// The application's object ID.
   late final pulumi.Output<String> objectId;
+
   /// An `optionalClaims` block as documented below.
   late final pulumi.Output<ApplicationOptionalClaims?> optionalClaims;
+
   /// A set of object IDs of principals that will be granted ownership of the application. Supported object types are users or service principals. By default, no owners are assigned.
   ///
   /// &gt; **Ownership of Applications** It's recommended to always specify one or more application owners, including the principal being used to execute Terraform, such as in the example above.
   late final pulumi.Output<List<String>?> owners;
+
   /// A single `password` block as documented below. The password is generated during creation. By default, no password is generated.
   ///
   /// &gt; **Creating a Password** The `password` block supports a single password for the application, and is provided so that a password can be generated when a new application is created. This helps to make new applications available for authentication more quickly. To add additional passwords to an application, see the azuread.ApplicationPassword resource.
   late final pulumi.Output<ApplicationPassword?> password;
+
   /// If `true`, will return an error if an existing application is found with the same name. Defaults to `false`.
   late final pulumi.Output<bool?> preventDuplicateNames;
+
   /// URL of the application's privacy statement.
   late final pulumi.Output<String?> privacyStatementUrl;
+
   /// A `publicClient` block as documented below, which configures non-web app or non-web API application settings, for example mobile or other public clients such as an installed application running on a desktop device.
   late final pulumi.Output<ApplicationPublicClient?> publicClient;
+
   /// The verified publisher domain for the application.
   late final pulumi.Output<String> publisherDomain;
+
   /// A collection of `requiredResourceAccess` blocks as documented below.
-  late final pulumi.Output<List<ApplicationRequiredResourceAccess>?> requiredResourceAccesses;
+  late final pulumi.Output<List<ApplicationRequiredResourceAccess>?>
+  requiredResourceAccesses;
+
   /// References application context information from a Service or Asset Management database.
   late final pulumi.Output<String?> serviceManagementReference;
+
   /// The Microsoft account types that are supported for the current application. Must be one of `AzureADMyOrg`, `AzureADMultipleOrgs`, `AzureADandPersonalMicrosoftAccount` or `PersonalMicrosoftAccount`. Defaults to `AzureADMyOrg`.
   ///
   /// &gt; **Changing `signInAudience` for existing applications** When updating an existing application to use a `signInAudience` value of `AzureADandPersonalMicrosoftAccount` or `PersonalMicrosoftAccount`, your configuration may no longer be valid. Refer to [official documentation](https://docs.microsoft.com/en-gb/azure/active-directory/develop/supported-accounts-validation) to understand the differences in supported configurations. Where possible, the provider will attempt to validate your configuration and try to avoid applying unsupported settings to your application.
   late final pulumi.Output<String?> signInAudience;
+
   /// A `singlePageApplication` block as documented below, which configures single-page application (SPA) related settings for this application.
-  late final pulumi.Output<ApplicationSinglePageApplication?> singlePageApplication;
+  late final pulumi.Output<ApplicationSinglePageApplication?>
+  singlePageApplication;
+
   /// URL of the application's support page.
   late final pulumi.Output<String?> supportUrl;
+
   /// A set of tags to apply to the application for configuring specific behaviours of the application and linked service principals. Note that these are not provided for use by practitioners. Cannot be used together with the `featureTags` block.
   ///
   /// &gt; **Tags and Features** Azure Active Directory uses special tag values to configure the behaviour of applications. These can be specified using either the `tags` property or with the `featureTags` block. If you need to set any custom tag values not supported by the `featureTags` block, it's recommended to use the `tags` property. Tag values also propagate to any linked service principals.
   late final pulumi.Output<List<String>> tags;
+
   /// Unique ID for a templated application in the Azure AD App Gallery, from which to create the application. Changing this forces a new resource to be created.
   ///
   /// &gt; **Tip for Gallery Applications** This resource can  be used to instantiate a gallery application, however it will also attempt to manage the properties of the resulting application. If this is not desired, consider using the azuread.ApplicationRegistration resource instead.
   late final pulumi.Output<String> templateId;
+
   /// URL of the application's terms of service statement.
   late final pulumi.Output<String?> termsOfServiceUrl;
+
   /// A `web` block as documented below, which configures web related settings for this application.
   ///
   /// &gt; **Application Name Uniqueness** Application names are not unique within Azure Active Directory. Use the `preventDuplicateNames` argument to check for existing applications if you want to avoid name collisions.
@@ -1504,46 +1541,137 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    api = registerOutput<ApplicationApi?>('api', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationApi.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    appRoleIds = registerOutput<Map<String, String>>('appRoleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    appRoles = registerOutput<List<ApplicationAppRole>?>('appRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppRole>(guardedValue, (value) => ApplicationAppRole.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    api = registerOutput<ApplicationApi?>(
+      'api',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationApi.fromMap),
+    );
+    appRoleIds = registerOutput<Map<String, String>>(
+      'appRoleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    appRoles = registerOutput<List<ApplicationAppRole>?>(
+      'appRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppRole.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     description = registerOutput<String?>('description');
     deviceOnlyAuthEnabled = registerOutput<bool?>('deviceOnlyAuthEnabled');
     disabledByMicrosoft = registerOutput<String>('disabledByMicrosoft');
     displayName = registerOutput<String>('displayName');
-    fallbackPublicClientEnabled = registerOutput<bool?>('fallbackPublicClientEnabled');
-    featureTags = registerOutput<List<ApplicationFeatureTag>>('featureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationFeatureTag>(guardedValue, (value) => ApplicationFeatureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    groupMembershipClaims = registerOutput<List<String>?>('groupMembershipClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    identifierUris = registerOutput<List<String>?>('identifierUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fallbackPublicClientEnabled = registerOutput<bool?>(
+      'fallbackPublicClientEnabled',
+    );
+    featureTags = registerOutput<List<ApplicationFeatureTag>>(
+      'featureTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationFeatureTag.fromMap),
+      ),
+    );
+    groupMembershipClaims = registerOutput<List<String>?>(
+      'groupMembershipClaims',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    identifierUris = registerOutput<List<String>?>(
+      'identifierUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logoImage = registerOutput<String?>('logoImage');
     logoUrl = registerOutput<String>('logoUrl');
     marketingUrl = registerOutput<String?>('marketingUrl');
     notes = registerOutput<String?>('notes');
-    oauth2PermissionScopeIds = registerOutput<Map<String, String>>('oauth2PermissionScopeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    oauth2PostResponseRequired = registerOutput<bool?>('oauth2PostResponseRequired');
+    oauth2PermissionScopeIds = registerOutput<Map<String, String>>(
+      'oauth2PermissionScopeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    oauth2PostResponseRequired = registerOutput<bool?>(
+      'oauth2PostResponseRequired',
+    );
     objectId = registerOutput<String>('objectId');
-    optionalClaims = registerOutput<ApplicationOptionalClaims?>('optionalClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationOptionalClaims.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    owners = registerOutput<List<String>?>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    password = registerOutput<ApplicationPassword?>('password', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    optionalClaims = registerOutput<ApplicationOptionalClaims?>(
+      'optionalClaims',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationOptionalClaims.fromMap),
+    );
+    owners = registerOutput<List<String>?>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    password = registerOutput<ApplicationPassword?>(
+      'password',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPassword.fromMap),
+    );
     preventDuplicateNames = registerOutput<bool?>('preventDuplicateNames');
     privacyStatementUrl = registerOutput<String?>('privacyStatementUrl');
-    publicClient = registerOutput<ApplicationPublicClient?>('publicClient', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPublicClient.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClient = registerOutput<ApplicationPublicClient?>(
+      'publicClient',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPublicClient.fromMap),
+    );
     publisherDomain = registerOutput<String>('publisherDomain');
-    requiredResourceAccesses = registerOutput<List<ApplicationRequiredResourceAccess>?>('requiredResourceAccesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRequiredResourceAccess>(guardedValue, (value) => ApplicationRequiredResourceAccess.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceManagementReference = registerOutput<String?>('serviceManagementReference');
+    requiredResourceAccesses =
+        registerOutput<List<ApplicationRequiredResourceAccess>?>(
+          'requiredResourceAccesses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRequiredResourceAccess.fromMap,
+            ),
+          ),
+        );
+    serviceManagementReference = registerOutput<String?>(
+      'serviceManagementReference',
+    );
     signInAudience = registerOutput<String?>('signInAudience');
-    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>('singlePageApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSinglePageApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>(
+      'singlePageApplication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSinglePageApplication.fromMap,
+      ),
+    );
     supportUrl = registerOutput<String?>('supportUrl');
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     termsOfServiceUrl = registerOutput<String?>('termsOfServiceUrl');
-    web = registerOutput<ApplicationWeb?>('web', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationWeb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    web = registerOutput<ApplicationWeb?>(
+      'web',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationWeb.fromMap),
+    );
   }
 
   /// Gets an existing [Application] resource's state with the given [name] and [id].
@@ -1565,46 +1693,137 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    api = registerOutput<ApplicationApi?>('api', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationApi.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    appRoleIds = registerOutput<Map<String, String>>('appRoleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    appRoles = registerOutput<List<ApplicationAppRole>?>('appRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppRole>(guardedValue, (value) => ApplicationAppRole.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    api = registerOutput<ApplicationApi?>(
+      'api',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationApi.fromMap),
+    );
+    appRoleIds = registerOutput<Map<String, String>>(
+      'appRoleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    appRoles = registerOutput<List<ApplicationAppRole>?>(
+      'appRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppRole.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     description = registerOutput<String?>('description');
     deviceOnlyAuthEnabled = registerOutput<bool?>('deviceOnlyAuthEnabled');
     disabledByMicrosoft = registerOutput<String>('disabledByMicrosoft');
     displayName = registerOutput<String>('displayName');
-    fallbackPublicClientEnabled = registerOutput<bool?>('fallbackPublicClientEnabled');
-    featureTags = registerOutput<List<ApplicationFeatureTag>>('featureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationFeatureTag>(guardedValue, (value) => ApplicationFeatureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    groupMembershipClaims = registerOutput<List<String>?>('groupMembershipClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    identifierUris = registerOutput<List<String>?>('identifierUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fallbackPublicClientEnabled = registerOutput<bool?>(
+      'fallbackPublicClientEnabled',
+    );
+    featureTags = registerOutput<List<ApplicationFeatureTag>>(
+      'featureTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationFeatureTag.fromMap),
+      ),
+    );
+    groupMembershipClaims = registerOutput<List<String>?>(
+      'groupMembershipClaims',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    identifierUris = registerOutput<List<String>?>(
+      'identifierUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logoImage = registerOutput<String?>('logoImage');
     logoUrl = registerOutput<String>('logoUrl');
     marketingUrl = registerOutput<String?>('marketingUrl');
     notes = registerOutput<String?>('notes');
-    oauth2PermissionScopeIds = registerOutput<Map<String, String>>('oauth2PermissionScopeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    oauth2PostResponseRequired = registerOutput<bool?>('oauth2PostResponseRequired');
+    oauth2PermissionScopeIds = registerOutput<Map<String, String>>(
+      'oauth2PermissionScopeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    oauth2PostResponseRequired = registerOutput<bool?>(
+      'oauth2PostResponseRequired',
+    );
     objectId = registerOutput<String>('objectId');
-    optionalClaims = registerOutput<ApplicationOptionalClaims?>('optionalClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationOptionalClaims.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    owners = registerOutput<List<String>?>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    password = registerOutput<ApplicationPassword?>('password', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    optionalClaims = registerOutput<ApplicationOptionalClaims?>(
+      'optionalClaims',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationOptionalClaims.fromMap),
+    );
+    owners = registerOutput<List<String>?>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    password = registerOutput<ApplicationPassword?>(
+      'password',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPassword.fromMap),
+    );
     preventDuplicateNames = registerOutput<bool?>('preventDuplicateNames');
     privacyStatementUrl = registerOutput<String?>('privacyStatementUrl');
-    publicClient = registerOutput<ApplicationPublicClient?>('publicClient', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPublicClient.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClient = registerOutput<ApplicationPublicClient?>(
+      'publicClient',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPublicClient.fromMap),
+    );
     publisherDomain = registerOutput<String>('publisherDomain');
-    requiredResourceAccesses = registerOutput<List<ApplicationRequiredResourceAccess>?>('requiredResourceAccesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRequiredResourceAccess>(guardedValue, (value) => ApplicationRequiredResourceAccess.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceManagementReference = registerOutput<String?>('serviceManagementReference');
+    requiredResourceAccesses =
+        registerOutput<List<ApplicationRequiredResourceAccess>?>(
+          'requiredResourceAccesses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRequiredResourceAccess.fromMap,
+            ),
+          ),
+        );
+    serviceManagementReference = registerOutput<String?>(
+      'serviceManagementReference',
+    );
     signInAudience = registerOutput<String?>('signInAudience');
-    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>('singlePageApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSinglePageApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>(
+      'singlePageApplication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSinglePageApplication.fromMap,
+      ),
+    );
     supportUrl = registerOutput<String?>('supportUrl');
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     termsOfServiceUrl = registerOutput<String?>('termsOfServiceUrl');
-    web = registerOutput<ApplicationWeb?>('web', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationWeb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    web = registerOutput<ApplicationWeb?>(
+      'web',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationWeb.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Application] resource.
@@ -1616,40 +1835,131 @@ class Application extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    api = registerOutput<ApplicationApi?>('api', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationApi.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    appRoleIds = registerOutput<Map<String, String>>('appRoleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    appRoles = registerOutput<List<ApplicationAppRole>?>('appRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppRole>(guardedValue, (value) => ApplicationAppRole.fromMap((value as Map).cast<String, dynamic>())); });
+    api = registerOutput<ApplicationApi?>(
+      'api',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationApi.fromMap),
+    );
+    appRoleIds = registerOutput<Map<String, String>>(
+      'appRoleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    appRoles = registerOutput<List<ApplicationAppRole>?>(
+      'appRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppRole.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     description = registerOutput<String?>('description');
     deviceOnlyAuthEnabled = registerOutput<bool?>('deviceOnlyAuthEnabled');
     disabledByMicrosoft = registerOutput<String>('disabledByMicrosoft');
     displayName = registerOutput<String>('displayName');
-    fallbackPublicClientEnabled = registerOutput<bool?>('fallbackPublicClientEnabled');
-    featureTags = registerOutput<List<ApplicationFeatureTag>>('featureTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationFeatureTag>(guardedValue, (value) => ApplicationFeatureTag.fromMap((value as Map).cast<String, dynamic>())); });
-    groupMembershipClaims = registerOutput<List<String>?>('groupMembershipClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    identifierUris = registerOutput<List<String>?>('identifierUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fallbackPublicClientEnabled = registerOutput<bool?>(
+      'fallbackPublicClientEnabled',
+    );
+    featureTags = registerOutput<List<ApplicationFeatureTag>>(
+      'featureTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationFeatureTag.fromMap),
+      ),
+    );
+    groupMembershipClaims = registerOutput<List<String>?>(
+      'groupMembershipClaims',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    identifierUris = registerOutput<List<String>?>(
+      'identifierUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logoImage = registerOutput<String?>('logoImage');
     logoUrl = registerOutput<String>('logoUrl');
     marketingUrl = registerOutput<String?>('marketingUrl');
     notes = registerOutput<String?>('notes');
-    oauth2PermissionScopeIds = registerOutput<Map<String, String>>('oauth2PermissionScopeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    oauth2PostResponseRequired = registerOutput<bool?>('oauth2PostResponseRequired');
+    oauth2PermissionScopeIds = registerOutput<Map<String, String>>(
+      'oauth2PermissionScopeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    oauth2PostResponseRequired = registerOutput<bool?>(
+      'oauth2PostResponseRequired',
+    );
     objectId = registerOutput<String>('objectId');
-    optionalClaims = registerOutput<ApplicationOptionalClaims?>('optionalClaims', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationOptionalClaims.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    owners = registerOutput<List<String>?>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    password = registerOutput<ApplicationPassword?>('password', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    optionalClaims = registerOutput<ApplicationOptionalClaims?>(
+      'optionalClaims',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationOptionalClaims.fromMap),
+    );
+    owners = registerOutput<List<String>?>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    password = registerOutput<ApplicationPassword?>(
+      'password',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPassword.fromMap),
+    );
     preventDuplicateNames = registerOutput<bool?>('preventDuplicateNames');
     privacyStatementUrl = registerOutput<String?>('privacyStatementUrl');
-    publicClient = registerOutput<ApplicationPublicClient?>('publicClient', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationPublicClient.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClient = registerOutput<ApplicationPublicClient?>(
+      'publicClient',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationPublicClient.fromMap),
+    );
     publisherDomain = registerOutput<String>('publisherDomain');
-    requiredResourceAccesses = registerOutput<List<ApplicationRequiredResourceAccess>?>('requiredResourceAccesses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationRequiredResourceAccess>(guardedValue, (value) => ApplicationRequiredResourceAccess.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceManagementReference = registerOutput<String?>('serviceManagementReference');
+    requiredResourceAccesses =
+        registerOutput<List<ApplicationRequiredResourceAccess>?>(
+          'requiredResourceAccesses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationRequiredResourceAccess.fromMap,
+            ),
+          ),
+        );
+    serviceManagementReference = registerOutput<String?>(
+      'serviceManagementReference',
+    );
     signInAudience = registerOutput<String?>('signInAudience');
-    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>('singlePageApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationSinglePageApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singlePageApplication = registerOutput<ApplicationSinglePageApplication?>(
+      'singlePageApplication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationSinglePageApplication.fromMap,
+      ),
+    );
     supportUrl = registerOutput<String?>('supportUrl');
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     termsOfServiceUrl = registerOutput<String?>('termsOfServiceUrl');
-    web = registerOutput<ApplicationWeb?>('web', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationWeb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    web = registerOutput<ApplicationWeb?>(
+      'web',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationWeb.fromMap),
+    );
   }
 }

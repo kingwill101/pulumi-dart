@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network settings.
-class NetworkSettingsResponse {
+class const NetworkSettingsResponse({
   /// Network hardware and software cost percentage.
-  final pulumi.Input<double> hardwareSoftwareCostPercentage;
+  required final pulumi.Input<double> hardwareSoftwareCostPercentage,
+
   /// Network maintenance cost percentage.
-  final pulumi.Input<double> maintenanceCostPercentage;
-
-  /// Creates a new [NetworkSettingsResponse].
-  /// [hardwareSoftwareCostPercentage] Network hardware and software cost percentage.
-  /// [maintenanceCostPercentage] Network maintenance cost percentage.
-  const NetworkSettingsResponse({
-    required this.hardwareSoftwareCostPercentage,
-    required this.maintenanceCostPercentage,
-  });
-
+  required final pulumi.Input<double> maintenanceCostPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hardwareSoftwareCostPercentage': hardwareSoftwareCostPercentage,
@@ -24,10 +17,16 @@ class NetworkSettingsResponse {
     };
   }
 
-  factory NetworkSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkSettingsResponse(
-      hardwareSoftwareCostPercentage: pulumi.Input.fromValue((map['hardwareSoftwareCostPercentage'] as num).toDouble()),
-      maintenanceCostPercentage: pulumi.Input.fromValue((map['maintenanceCostPercentage'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hardwareSoftwareCostPercentage: pulumi.decodeInput(
+        map['hardwareSoftwareCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      maintenanceCostPercentage: pulumi.decodeInput(
+        map['maintenanceCostPercentage'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

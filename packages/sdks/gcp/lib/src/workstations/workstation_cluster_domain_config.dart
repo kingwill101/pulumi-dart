@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkstationClusterDomainConfig {
+class const WorkstationClusterDomainConfig({
   /// Domain used by Workstations for HTTP ingress.
-  final pulumi.Input<String> domain;
-
-  /// Creates a new [WorkstationClusterDomainConfig].
-  /// [domain] Domain used by Workstations for HTTP ingress.
-  const WorkstationClusterDomainConfig({
-    required this.domain,
-  });
-
+  required final pulumi.Input<String> domain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': domain,
-    };
+    return <String, dynamic>{'domain': domain};
   }
 
-  factory WorkstationClusterDomainConfig.fromMap(Map<String, dynamic> map) {
-    return WorkstationClusterDomainConfig(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(domain: pulumi.decodeInput(map['domain'], pulumi.decodeString));
   }
 }

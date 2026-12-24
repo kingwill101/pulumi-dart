@@ -1,58 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_volume_configuration_managed_ebs_volume_tag_specification.dart';
 
-class ServiceVolumeConfigurationManagedEbsVolume {
+class const ServiceVolumeConfigurationManagedEbsVolume({
   /// Whether the volume should be encrypted. Default value is `true`.
-  final pulumi.Input<bool?>? encrypted;
+  final pulumi.Input<bool?>? encrypted,
+
   /// Linux filesystem type for the volume. For volumes created from a snapshot, same filesystem type must be specified that the volume was using when the snapshot was created. Valid values are `ext3`, `ext4`, `xfs`. Default value is `xfs`.
-  final pulumi.Input<String?>? fileSystemType;
+  final pulumi.Input<String?>? fileSystemType,
+
   /// Number of I/O operations per second (IOPS).
-  final pulumi.Input<int?>? iops;
+  final pulumi.Input<int?>? iops,
+
   /// ARN identifier of the Amazon Web Services KMS key to use for Amazon EBS encryption.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Amazon ECS infrastructure IAM role that is used to manage your Amazon Web Services infrastructure. Recommended using the Amazon ECS-managed `AmazonECSInfrastructureRolePolicyForVolumes` IAM policy with this role.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// Size of the volume in GiB. You must specify either a `sizeInGb` or a `snapshotId`. You can optionally specify a volume size greater than or equal to the snapshot size.
-  final pulumi.Input<int?>? sizeInGb;
+  final pulumi.Input<int?>? sizeInGb,
+
   /// Snapshot that Amazon ECS uses to create the volume. You must specify either a `sizeInGb` or a `snapshotId`.
-  final pulumi.Input<String?>? snapshotId;
+  final pulumi.Input<String?>? snapshotId,
+
   /// Tags to apply to the volume. See below.
-  final pulumi.Input<List<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification>?>? tagSpecifications;
+  final pulumi.Input<
+    List<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification>?
+  >?
+  tagSpecifications,
+
   /// Throughput to provision for a volume, in MiB/s, with a maximum of 1,000 MiB/s.
-  final pulumi.Input<int?>? throughput;
+  final pulumi.Input<int?>? throughput,
+
   /// Volume Initialization Rate in MiB/s. You must also specify a `snapshotId`.
-  final pulumi.Input<int?>? volumeInitializationRate;
+  final pulumi.Input<int?>? volumeInitializationRate,
+
   /// Volume type.
-  final pulumi.Input<String?>? volumeType;
-
-  /// Creates a new [ServiceVolumeConfigurationManagedEbsVolume].
-  /// [encrypted] Whether the volume should be encrypted. Default value is `true`.
-  /// [fileSystemType] Linux filesystem type for the volume. For volumes created from a snapshot, same filesystem type must be specified that the volume was using when the snapshot was created. Valid values are `ext3`, `ext4`, `xfs`. Default value is `xfs`.
-  /// [iops] Number of I/O operations per second (IOPS).
-  /// [kmsKeyId] ARN identifier of the Amazon Web Services KMS key to use for Amazon EBS encryption.
-  /// [roleArn] Amazon ECS infrastructure IAM role that is used to manage your Amazon Web Services infrastructure. Recommended using the Amazon ECS-managed `AmazonECSInfrastructureRolePolicyForVolumes` IAM policy with this role.
-  /// [sizeInGb] Size of the volume in GiB. You must specify either a `sizeInGb` or a `snapshotId`. You can optionally specify a volume size greater than or equal to the snapshot size.
-  /// [snapshotId] Snapshot that Amazon ECS uses to create the volume. You must specify either a `sizeInGb` or a `snapshotId`.
-  /// [tagSpecifications] Tags to apply to the volume. See below.
-  /// [throughput] Throughput to provision for a volume, in MiB/s, with a maximum of 1,000 MiB/s.
-  /// [volumeInitializationRate] Volume Initialization Rate in MiB/s. You must also specify a `snapshotId`.
-  /// [volumeType] Volume type.
-  const ServiceVolumeConfigurationManagedEbsVolume({
-    this.encrypted,
-    this.fileSystemType,
-    this.iops,
-    this.kmsKeyId,
-    required this.roleArn,
-    this.sizeInGb,
-    this.snapshotId,
-    this.tagSpecifications,
-    this.throughput,
-    this.volumeInitializationRate,
-    this.volumeType,
-  });
-
+  final pulumi.Input<String?>? volumeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encrypted': ?encrypted,
@@ -62,26 +50,64 @@ class ServiceVolumeConfigurationManagedEbsVolume {
       'roleArn': roleArn,
       'sizeInGb': ?sizeInGb,
       'snapshotId': ?snapshotId,
-      'tagSpecifications': ?pulumi.Input.mapOptionalInputValue<List<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification>, List<Map<String, dynamic>>>(tagSpecifications, (value) => pulumi.Input.encodeList<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'tagSpecifications':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification>,
+            List<Map<String, dynamic>>
+          >(
+            tagSpecifications,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ServiceVolumeConfigurationManagedEbsVolumeTagSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'throughput': ?throughput,
       'volumeInitializationRate': ?volumeInitializationRate,
       'volumeType': ?volumeType,
     };
   }
 
-  factory ServiceVolumeConfigurationManagedEbsVolume.fromMap(Map<String, dynamic> map) {
-    return ServiceVolumeConfigurationManagedEbsVolume(
-      encrypted: (() { final guardedValue = map['encrypted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      fileSystemType: (() { final guardedValue = map['fileSystemType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iops: (() { final guardedValue = map['iops']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      sizeInGb: (() { final guardedValue = map['sizeInGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotId: (() { final guardedValue = map['snapshotId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tagSpecifications: (() { final guardedValue = map['tagSpecifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ServiceVolumeConfigurationManagedEbsVolumeTagSpecification>(guardedValue, (value) => ServiceVolumeConfigurationManagedEbsVolumeTagSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      throughput: (() { final guardedValue = map['throughput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      volumeInitializationRate: (() { final guardedValue = map['volumeInitializationRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      volumeType: (() { final guardedValue = map['volumeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encrypted: pulumi.decodeOptionalInput(
+        map['encrypted'],
+        pulumi.decodeBool,
+      ),
+      fileSystemType: pulumi.decodeOptionalInput(
+        map['fileSystemType'],
+        pulumi.decodeString,
+      ),
+      iops: pulumi.decodeOptionalInput(map['iops'], pulumi.decodeInt),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      sizeInGb: pulumi.decodeOptionalInput(map['sizeInGb'], pulumi.decodeInt),
+      snapshotId: pulumi.decodeOptionalInput(
+        map['snapshotId'],
+        pulumi.decodeString,
+      ),
+      tagSpecifications: pulumi.decodeOptionalInput(
+        map['tagSpecifications'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceVolumeConfigurationManagedEbsVolumeTagSpecification.fromMap,
+        ),
+      ),
+      throughput: pulumi.decodeOptionalInput(
+        map['throughput'],
+        pulumi.decodeInt,
+      ),
+      volumeInitializationRate: pulumi.decodeOptionalInput(
+        map['volumeInitializationRate'],
+        pulumi.decodeInt,
+      ),
+      volumeType: pulumi.decodeOptionalInput(
+        map['volumeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

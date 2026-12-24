@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'training_job_algorithm_specification.dart';
 import 'training_job_args.dart';
 import 'training_job_checkpoint_config.dart';
@@ -2097,71 +2098,107 @@ import 'training_job_vpc_config.dart';
 /// ```
 class TrainingJob extends pulumi.CustomResource {
   /// Algorithm-related parameters of the training job. See `algorithmSpecification` below. Conflicts with `serverlessJobConfig`.
-  late final pulumi.Output<TrainingJobAlgorithmSpecification?> algorithmSpecification;
+  late final pulumi.Output<TrainingJobAlgorithmSpecification?>
+  algorithmSpecification;
+
   /// ARN of the Training Job.
   late final pulumi.Output<String> arn;
+
   /// Location of checkpoints during training. See `checkpointConfig` below. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<TrainingJobCheckpointConfig?> checkpointConfig;
+
   /// Configuration for debugging rules. See `debugHookConfig` below. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<TrainingJobDebugHookConfig?> debugHookConfig;
+
   /// List of debug rule configurations. Maximum of 20. See `debugRuleConfigurations` below.
-  late final pulumi.Output<List<TrainingJobDebugRuleConfiguration>?> debugRuleConfigurations;
+  late final pulumi.Output<List<TrainingJobDebugRuleConfiguration>?>
+  debugRuleConfigurations;
+
   /// Whether to delete model packages in the configured model package group when the training job is destroyed. Default is `false`.
   late final pulumi.Output<bool?> deleteModelPackagesOnDestroy;
+
   /// Whether to delete detached VPC ENIs SageMaker may leave behind when the training job is destroyed. Default is `false`.
   late final pulumi.Output<bool?> deleteVpcEnisOnDestroy;
+
   /// Whether to encrypt inter-container traffic. When enabled, communications between containers are encrypted.
   late final pulumi.Output<bool> enableInterContainerTrafficEncryption;
+
   /// Whether to use managed spot training. Optimizes the cost of training by using Amazon EC2 Spot Instances. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<bool> enableManagedSpotTraining;
+
   /// Whether to isolate the training container from the network. No inbound or outbound network calls can be made.
   late final pulumi.Output<bool> enableNetworkIsolation;
+
   /// Map of environment variables to set in the training container. Maximum of 100 entries.  Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<Map<String, String>?> environment;
+
   /// Associates a SageMaker AI Experiment or Trial to the training job. See `experimentConfig` below. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<TrainingJobExperimentConfig?> experimentConfig;
+
   /// Map of hyperparameters for the training algorithm. Maximum of 100 entries.
   late final pulumi.Output<Map<String, String>?> hyperParameters;
+
   /// Infrastructure health check configuration. See `infraCheckConfig` below.
   late final pulumi.Output<TrainingJobInfraCheckConfig?> infraCheckConfig;
+
   /// List of input data channel configurations for the training job. Maximum of 20. See `inputDataConfig` below.
   late final pulumi.Output<List<TrainingJobInputDataConfig>?> inputDataConfigs;
+
   /// MLflow integration configuration. See `mlflowConfig` below.
   late final pulumi.Output<TrainingJobMlflowConfig?> mlflowConfig;
+
   /// Model package configuration. Requires `serverlessJobConfig`. See `modelPackageConfig` below.
   late final pulumi.Output<TrainingJobModelPackageConfig?> modelPackageConfig;
+
   /// Location of the output data from the training job. See `outputDataConfig` below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<TrainingJobOutputDataConfig?> outputDataConfig;
+
   /// Configuration for the profiler. See `profilerConfig` below. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<TrainingJobProfilerConfig?> profilerConfig;
+
   /// List of profiler rule configurations. Maximum of 20. See `profilerRuleConfigurations` below. Conflicts with `serverlessJobConfig`.
-  late final pulumi.Output<List<TrainingJobProfilerRuleConfiguration>?> profilerRuleConfigurations;
+  late final pulumi.Output<List<TrainingJobProfilerRuleConfiguration>?>
+  profilerRuleConfigurations;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration for remote debugging. See `remoteDebugConfig` below.
   late final pulumi.Output<TrainingJobRemoteDebugConfig?> remoteDebugConfig;
+
   /// Resources for the training job, including compute instances and storage volumes. See `resourceConfig` below.
   late final pulumi.Output<TrainingJobResourceConfig?> resourceConfig;
+
   /// Number of times to retry the job if it fails. See `retryStrategy` below. Conflicts with `serverlessJobConfig`.
   late final pulumi.Output<TrainingJobRetryStrategy?> retryStrategy;
+
   /// ARN of the IAM role that SageMaker AI assumes to perform tasks on your behalf during training.
   late final pulumi.Output<String> roleArn;
+
   /// Configuration for serverless training jobs using foundation models. Conflicts with `algorithmSpecification`, `enableManagedSpotTraining`, `environment`, `retryStrategy`, `checkpointConfig`, `debugHookConfig`, `experimentConfig`, `profilerConfig`, `profilerRuleConfigurations`, and `tensorBoardOutputConfig`. See `serverlessJobConfig` below.
   late final pulumi.Output<TrainingJobServerlessJobConfig?> serverlessJobConfig;
+
   /// Configuration for session tag chaining. See `sessionChainingConfig` below.
-  late final pulumi.Output<TrainingJobSessionChainingConfig?> sessionChainingConfig;
+  late final pulumi.Output<TrainingJobSessionChainingConfig?>
+  sessionChainingConfig;
   late final pulumi.Output<TrainingJobStoppingCondition?> stoppingCondition;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration for TensorBoard output. See `tensorBoardOutputConfig` below. Conflicts with `serverlessJobConfig`.
-  late final pulumi.Output<TrainingJobTensorBoardOutputConfig?> tensorBoardOutputConfig;
+  late final pulumi.Output<TrainingJobTensorBoardOutputConfig?>
+  tensorBoardOutputConfig;
   late final pulumi.Output<TrainingJobTimeouts?> timeouts;
+
   /// Name of the training job. Must be between 1 and 63 characters, start with a letter or number, and contain only letters, numbers, and hyphens.
   late final pulumi.Output<String> trainingJobName;
+
   /// VPC configuration for the training job. See `vpcConfig` below.
   late final pulumi.Output<TrainingJobVpcConfig?> vpcConfig;
 
@@ -2174,45 +2211,189 @@ class TrainingJob extends pulumi.CustomResource {
     TrainingJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/trainingJob:TrainingJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>('algorithmSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobAlgorithmSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:sagemaker/trainingJob:TrainingJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>(
+      'algorithmSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobAlgorithmSpecification.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
-    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>('checkpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobCheckpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>('debugHookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobDebugHookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugRuleConfigurations = registerOutput<List<TrainingJobDebugRuleConfiguration>?>('debugRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobDebugRuleConfiguration>(guardedValue, (value) => TrainingJobDebugRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    deleteModelPackagesOnDestroy = registerOutput<bool?>('deleteModelPackagesOnDestroy');
+    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>(
+      'checkpointConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobCheckpointConfig.fromMap),
+    );
+    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>(
+      'debugHookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobDebugHookConfig.fromMap),
+    );
+    debugRuleConfigurations =
+        registerOutput<List<TrainingJobDebugRuleConfiguration>?>(
+          'debugRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobDebugRuleConfiguration.fromMap,
+            ),
+          ),
+        );
+    deleteModelPackagesOnDestroy = registerOutput<bool?>(
+      'deleteModelPackagesOnDestroy',
+    );
     deleteVpcEnisOnDestroy = registerOutput<bool?>('deleteVpcEnisOnDestroy');
-    enableInterContainerTrafficEncryption = registerOutput<bool>('enableInterContainerTrafficEncryption');
-    enableManagedSpotTraining = registerOutput<bool>('enableManagedSpotTraining');
+    enableInterContainerTrafficEncryption = registerOutput<bool>(
+      'enableInterContainerTrafficEncryption',
+    );
+    enableManagedSpotTraining = registerOutput<bool>(
+      'enableManagedSpotTraining',
+    );
     enableNetworkIsolation = registerOutput<bool>('enableNetworkIsolation');
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    experimentConfig = registerOutput<TrainingJobExperimentConfig?>('experimentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobExperimentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hyperParameters = registerOutput<Map<String, String>?>('hyperParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>('infraCheckConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobInfraCheckConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>('inputDataConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobInputDataConfig>(guardedValue, (value) => TrainingJobInputDataConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>('mlflowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobMlflowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>('modelPackageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobModelPackageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerConfig = registerOutput<TrainingJobProfilerConfig?>('profilerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobProfilerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerRuleConfigurations = registerOutput<List<TrainingJobProfilerRuleConfiguration>?>('profilerRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobProfilerRuleConfiguration>(guardedValue, (value) => TrainingJobProfilerRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    experimentConfig = registerOutput<TrainingJobExperimentConfig?>(
+      'experimentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobExperimentConfig.fromMap),
+    );
+    hyperParameters = registerOutput<Map<String, String>?>(
+      'hyperParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>(
+      'infraCheckConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobInfraCheckConfig.fromMap),
+    );
+    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>(
+      'inputDataConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrainingJobInputDataConfig.fromMap),
+      ),
+    );
+    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>(
+      'mlflowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobMlflowConfig.fromMap),
+    );
+    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>(
+      'modelPackageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobModelPackageConfig.fromMap,
+      ),
+    );
+    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobOutputDataConfig.fromMap),
+    );
+    profilerConfig = registerOutput<TrainingJobProfilerConfig?>(
+      'profilerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobProfilerConfig.fromMap),
+    );
+    profilerRuleConfigurations =
+        registerOutput<List<TrainingJobProfilerRuleConfiguration>?>(
+          'profilerRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobProfilerRuleConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>('remoteDebugConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRemoteDebugConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceConfig = registerOutput<TrainingJobResourceConfig?>('resourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retryStrategy = registerOutput<TrainingJobRetryStrategy?>('retryStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRetryStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>(
+      'remoteDebugConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobRemoteDebugConfig.fromMap,
+      ),
+    );
+    resourceConfig = registerOutput<TrainingJobResourceConfig?>(
+      'resourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobResourceConfig.fromMap),
+    );
+    retryStrategy = registerOutput<TrainingJobRetryStrategy?>(
+      'retryStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobRetryStrategy.fromMap),
+    );
     roleArn = registerOutput<String>('roleArn');
-    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>('serverlessJobConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobServerlessJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>('sessionChainingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobSessionChainingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>('stoppingCondition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobStoppingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tensorBoardOutputConfig = registerOutput<TrainingJobTensorBoardOutputConfig?>('tensorBoardOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTensorBoardOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<TrainingJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>(
+      'serverlessJobConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobServerlessJobConfig.fromMap,
+      ),
+    );
+    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>(
+      'sessionChainingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobSessionChainingConfig.fromMap,
+      ),
+    );
+    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>(
+      'stoppingCondition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobStoppingCondition.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tensorBoardOutputConfig =
+        registerOutput<TrainingJobTensorBoardOutputConfig?>(
+          'tensorBoardOutputConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrainingJobTensorBoardOutputConfig.fromMap,
+          ),
+        );
+    timeouts = registerOutput<TrainingJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobTimeouts.fromMap),
+    );
     trainingJobName = registerOutput<String>('trainingJobName');
-    vpcConfig = registerOutput<TrainingJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<TrainingJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [TrainingJob] resource's state with the given [name] and [id].
@@ -2234,45 +2415,189 @@ class TrainingJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/trainingJob:TrainingJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>('algorithmSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobAlgorithmSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:sagemaker/trainingJob:TrainingJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>(
+      'algorithmSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobAlgorithmSpecification.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
-    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>('checkpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobCheckpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>('debugHookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobDebugHookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugRuleConfigurations = registerOutput<List<TrainingJobDebugRuleConfiguration>?>('debugRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobDebugRuleConfiguration>(guardedValue, (value) => TrainingJobDebugRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    deleteModelPackagesOnDestroy = registerOutput<bool?>('deleteModelPackagesOnDestroy');
+    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>(
+      'checkpointConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobCheckpointConfig.fromMap),
+    );
+    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>(
+      'debugHookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobDebugHookConfig.fromMap),
+    );
+    debugRuleConfigurations =
+        registerOutput<List<TrainingJobDebugRuleConfiguration>?>(
+          'debugRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobDebugRuleConfiguration.fromMap,
+            ),
+          ),
+        );
+    deleteModelPackagesOnDestroy = registerOutput<bool?>(
+      'deleteModelPackagesOnDestroy',
+    );
     deleteVpcEnisOnDestroy = registerOutput<bool?>('deleteVpcEnisOnDestroy');
-    enableInterContainerTrafficEncryption = registerOutput<bool>('enableInterContainerTrafficEncryption');
-    enableManagedSpotTraining = registerOutput<bool>('enableManagedSpotTraining');
+    enableInterContainerTrafficEncryption = registerOutput<bool>(
+      'enableInterContainerTrafficEncryption',
+    );
+    enableManagedSpotTraining = registerOutput<bool>(
+      'enableManagedSpotTraining',
+    );
     enableNetworkIsolation = registerOutput<bool>('enableNetworkIsolation');
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    experimentConfig = registerOutput<TrainingJobExperimentConfig?>('experimentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobExperimentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hyperParameters = registerOutput<Map<String, String>?>('hyperParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>('infraCheckConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobInfraCheckConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>('inputDataConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobInputDataConfig>(guardedValue, (value) => TrainingJobInputDataConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>('mlflowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobMlflowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>('modelPackageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobModelPackageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerConfig = registerOutput<TrainingJobProfilerConfig?>('profilerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobProfilerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerRuleConfigurations = registerOutput<List<TrainingJobProfilerRuleConfiguration>?>('profilerRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobProfilerRuleConfiguration>(guardedValue, (value) => TrainingJobProfilerRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    experimentConfig = registerOutput<TrainingJobExperimentConfig?>(
+      'experimentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobExperimentConfig.fromMap),
+    );
+    hyperParameters = registerOutput<Map<String, String>?>(
+      'hyperParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>(
+      'infraCheckConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobInfraCheckConfig.fromMap),
+    );
+    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>(
+      'inputDataConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrainingJobInputDataConfig.fromMap),
+      ),
+    );
+    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>(
+      'mlflowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobMlflowConfig.fromMap),
+    );
+    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>(
+      'modelPackageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobModelPackageConfig.fromMap,
+      ),
+    );
+    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobOutputDataConfig.fromMap),
+    );
+    profilerConfig = registerOutput<TrainingJobProfilerConfig?>(
+      'profilerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobProfilerConfig.fromMap),
+    );
+    profilerRuleConfigurations =
+        registerOutput<List<TrainingJobProfilerRuleConfiguration>?>(
+          'profilerRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobProfilerRuleConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>('remoteDebugConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRemoteDebugConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceConfig = registerOutput<TrainingJobResourceConfig?>('resourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retryStrategy = registerOutput<TrainingJobRetryStrategy?>('retryStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRetryStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>(
+      'remoteDebugConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobRemoteDebugConfig.fromMap,
+      ),
+    );
+    resourceConfig = registerOutput<TrainingJobResourceConfig?>(
+      'resourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobResourceConfig.fromMap),
+    );
+    retryStrategy = registerOutput<TrainingJobRetryStrategy?>(
+      'retryStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobRetryStrategy.fromMap),
+    );
     roleArn = registerOutput<String>('roleArn');
-    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>('serverlessJobConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobServerlessJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>('sessionChainingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobSessionChainingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>('stoppingCondition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobStoppingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tensorBoardOutputConfig = registerOutput<TrainingJobTensorBoardOutputConfig?>('tensorBoardOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTensorBoardOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<TrainingJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>(
+      'serverlessJobConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobServerlessJobConfig.fromMap,
+      ),
+    );
+    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>(
+      'sessionChainingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobSessionChainingConfig.fromMap,
+      ),
+    );
+    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>(
+      'stoppingCondition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobStoppingCondition.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tensorBoardOutputConfig =
+        registerOutput<TrainingJobTensorBoardOutputConfig?>(
+          'tensorBoardOutputConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrainingJobTensorBoardOutputConfig.fromMap,
+          ),
+        );
+    timeouts = registerOutput<TrainingJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobTimeouts.fromMap),
+    );
     trainingJobName = registerOutput<String>('trainingJobName');
-    vpcConfig = registerOutput<TrainingJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<TrainingJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [TrainingJob] resource.
@@ -2284,39 +2609,183 @@ class TrainingJob extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>('algorithmSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobAlgorithmSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    algorithmSpecification = registerOutput<TrainingJobAlgorithmSpecification?>(
+      'algorithmSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobAlgorithmSpecification.fromMap,
+      ),
+    );
     arn = registerOutput<String>('arn');
-    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>('checkpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobCheckpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>('debugHookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobDebugHookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    debugRuleConfigurations = registerOutput<List<TrainingJobDebugRuleConfiguration>?>('debugRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobDebugRuleConfiguration>(guardedValue, (value) => TrainingJobDebugRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    deleteModelPackagesOnDestroy = registerOutput<bool?>('deleteModelPackagesOnDestroy');
+    checkpointConfig = registerOutput<TrainingJobCheckpointConfig?>(
+      'checkpointConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobCheckpointConfig.fromMap),
+    );
+    debugHookConfig = registerOutput<TrainingJobDebugHookConfig?>(
+      'debugHookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobDebugHookConfig.fromMap),
+    );
+    debugRuleConfigurations =
+        registerOutput<List<TrainingJobDebugRuleConfiguration>?>(
+          'debugRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobDebugRuleConfiguration.fromMap,
+            ),
+          ),
+        );
+    deleteModelPackagesOnDestroy = registerOutput<bool?>(
+      'deleteModelPackagesOnDestroy',
+    );
     deleteVpcEnisOnDestroy = registerOutput<bool?>('deleteVpcEnisOnDestroy');
-    enableInterContainerTrafficEncryption = registerOutput<bool>('enableInterContainerTrafficEncryption');
-    enableManagedSpotTraining = registerOutput<bool>('enableManagedSpotTraining');
+    enableInterContainerTrafficEncryption = registerOutput<bool>(
+      'enableInterContainerTrafficEncryption',
+    );
+    enableManagedSpotTraining = registerOutput<bool>(
+      'enableManagedSpotTraining',
+    );
     enableNetworkIsolation = registerOutput<bool>('enableNetworkIsolation');
-    environment = registerOutput<Map<String, String>?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    experimentConfig = registerOutput<TrainingJobExperimentConfig?>('experimentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobExperimentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hyperParameters = registerOutput<Map<String, String>?>('hyperParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>('infraCheckConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobInfraCheckConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>('inputDataConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobInputDataConfig>(guardedValue, (value) => TrainingJobInputDataConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>('mlflowConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobMlflowConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>('modelPackageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobModelPackageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerConfig = registerOutput<TrainingJobProfilerConfig?>('profilerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobProfilerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    profilerRuleConfigurations = registerOutput<List<TrainingJobProfilerRuleConfiguration>?>('profilerRuleConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrainingJobProfilerRuleConfiguration>(guardedValue, (value) => TrainingJobProfilerRuleConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    environment = registerOutput<Map<String, String>?>(
+      'environment',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    experimentConfig = registerOutput<TrainingJobExperimentConfig?>(
+      'experimentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobExperimentConfig.fromMap),
+    );
+    hyperParameters = registerOutput<Map<String, String>?>(
+      'hyperParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    infraCheckConfig = registerOutput<TrainingJobInfraCheckConfig?>(
+      'infraCheckConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobInfraCheckConfig.fromMap),
+    );
+    inputDataConfigs = registerOutput<List<TrainingJobInputDataConfig>?>(
+      'inputDataConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrainingJobInputDataConfig.fromMap),
+      ),
+    );
+    mlflowConfig = registerOutput<TrainingJobMlflowConfig?>(
+      'mlflowConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobMlflowConfig.fromMap),
+    );
+    modelPackageConfig = registerOutput<TrainingJobModelPackageConfig?>(
+      'modelPackageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobModelPackageConfig.fromMap,
+      ),
+    );
+    outputDataConfig = registerOutput<TrainingJobOutputDataConfig?>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobOutputDataConfig.fromMap),
+    );
+    profilerConfig = registerOutput<TrainingJobProfilerConfig?>(
+      'profilerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobProfilerConfig.fromMap),
+    );
+    profilerRuleConfigurations =
+        registerOutput<List<TrainingJobProfilerRuleConfiguration>?>(
+          'profilerRuleConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrainingJobProfilerRuleConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>('remoteDebugConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRemoteDebugConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceConfig = registerOutput<TrainingJobResourceConfig?>('resourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retryStrategy = registerOutput<TrainingJobRetryStrategy?>('retryStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobRetryStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteDebugConfig = registerOutput<TrainingJobRemoteDebugConfig?>(
+      'remoteDebugConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobRemoteDebugConfig.fromMap,
+      ),
+    );
+    resourceConfig = registerOutput<TrainingJobResourceConfig?>(
+      'resourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobResourceConfig.fromMap),
+    );
+    retryStrategy = registerOutput<TrainingJobRetryStrategy?>(
+      'retryStrategy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobRetryStrategy.fromMap),
+    );
     roleArn = registerOutput<String>('roleArn');
-    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>('serverlessJobConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobServerlessJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>('sessionChainingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobSessionChainingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>('stoppingCondition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobStoppingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tensorBoardOutputConfig = registerOutput<TrainingJobTensorBoardOutputConfig?>('tensorBoardOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTensorBoardOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<TrainingJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessJobConfig = registerOutput<TrainingJobServerlessJobConfig?>(
+      'serverlessJobConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobServerlessJobConfig.fromMap,
+      ),
+    );
+    sessionChainingConfig = registerOutput<TrainingJobSessionChainingConfig?>(
+      'sessionChainingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobSessionChainingConfig.fromMap,
+      ),
+    );
+    stoppingCondition = registerOutput<TrainingJobStoppingCondition?>(
+      'stoppingCondition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrainingJobStoppingCondition.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tensorBoardOutputConfig =
+        registerOutput<TrainingJobTensorBoardOutputConfig?>(
+          'tensorBoardOutputConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrainingJobTensorBoardOutputConfig.fromMap,
+          ),
+        );
+    timeouts = registerOutput<TrainingJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobTimeouts.fromMap),
+    );
     trainingJobName = registerOutput<String>('trainingJobName');
-    vpcConfig = registerOutput<TrainingJobVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrainingJobVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<TrainingJobVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrainingJobVpcConfig.fromMap),
+    );
   }
 }

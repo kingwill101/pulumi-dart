@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_catalog_args.dart';
 import 'get_catalog_result.dart';
 import 'get_deployment_args.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
   GetCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogResult.fromMap);
 }
 
 /// Get a Deployment. '.default' and '.unassigned' are system defined values and cannot be used for product or device group name.
@@ -71,11 +74,13 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }
 
 /// Get a Device. Use '.unassigned' or '.default' for the device group and product names when a device does not belong to a device group and product.
@@ -100,11 +105,13 @@ pulumi.Output<GetDeviceResult> getDeviceOutput(
   GetDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceResult.fromMap);
 }
 
 /// Get a DeviceGroup. '.default' and '.unassigned' are system defined values and cannot be used for product or device group name.
@@ -129,11 +136,13 @@ pulumi.Output<GetDeviceGroupResult> getDeviceGroupOutput(
   GetDeviceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getDeviceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getDeviceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceGroupResult.fromMap);
 }
 
 /// Get a Image
@@ -158,11 +167,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Get a Product. '.default' and '.unassigned' are system defined values and cannot be used for product name.
@@ -187,11 +198,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Lists deployments for catalog.
@@ -216,11 +229,13 @@ pulumi.Output<ListCatalogDeploymentsResult> listCatalogDeploymentsOutput(
   ListCatalogDeploymentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:listCatalogDeployments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCatalogDeploymentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:listCatalogDeployments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCatalogDeploymentsResult.fromMap);
 }
 
 /// List the device groups for the catalog.
@@ -245,11 +260,13 @@ pulumi.Output<ListCatalogDeviceGroupsResult> listCatalogDeviceGroupsOutput(
   ListCatalogDeviceGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:listCatalogDeviceGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCatalogDeviceGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:listCatalogDeviceGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCatalogDeviceGroupsResult.fromMap);
 }
 
 /// Lists device insights for catalog.
@@ -274,11 +291,13 @@ pulumi.Output<ListCatalogDeviceInsightsResult> listCatalogDeviceInsightsOutput(
   ListCatalogDeviceInsightsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:listCatalogDeviceInsights',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCatalogDeviceInsightsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:listCatalogDeviceInsights',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCatalogDeviceInsightsResult.fromMap);
 }
 
 /// Lists devices for catalog.
@@ -303,9 +322,11 @@ pulumi.Output<ListCatalogDevicesResult> listCatalogDevicesOutput(
   ListCatalogDevicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuresphere:listCatalogDevices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCatalogDevicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuresphere:listCatalogDevices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCatalogDevicesResult.fromMap);
 }

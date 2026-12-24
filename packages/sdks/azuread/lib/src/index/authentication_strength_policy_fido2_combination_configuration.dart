@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authentication_strength_policy_fido2_combination_configuration_args.dart';
 import 'authentication_strength_policy_fido2_combination_configuration_state.dart';
 
@@ -204,9 +205,11 @@ import 'authentication_strength_policy_fido2_combination_configuration_state.dar
 /// ```sh
 /// $ pulumi import azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration example /policies/authenticationStrengthPolicies/00000000-0000-0000-0000-000000000000/combinationConfigurations/11111111-1111-1111-1111-111111111111
 /// ```
-class AuthenticationStrengthPolicyFido2CombinationConfiguration extends pulumi.CustomResource {
+class AuthenticationStrengthPolicyFido2CombinationConfiguration
+    extends pulumi.CustomResource {
   /// A set of Authenticator Attestation GUIDs (AAGUIDs) allowed to satisfy the `fido2` combination.
   late final pulumi.Output<List<String>> allowedAaguids;
+
   /// The object ID of the authentication strength policy to which this combination configuration applies. Changing this field forces a new resource to be created.
   ///
   /// &gt; The associated authentication strength policy must specify `fido2` in its `allowedCombinations`, otherwise the API rejects the combination configuration.
@@ -221,13 +224,21 @@ class AuthenticationStrengthPolicyFido2CombinationConfiguration extends pulumi.C
     AuthenticationStrengthPolicyFido2CombinationConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    allowedAaguids = registerOutput<List<String>>('allowedAaguids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+         'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    allowedAaguids = registerOutput<List<String>>(
+      'allowedAaguids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 
   /// Gets an existing [AuthenticationStrengthPolicyFido2CombinationConfiguration] resource's state with the given [name] and [id].
@@ -249,25 +260,42 @@ class AuthenticationStrengthPolicyFido2CombinationConfiguration extends pulumi.C
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedAaguids = registerOutput<List<String>>('allowedAaguids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+         'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedAaguids = registerOutput<List<String>>(
+      'allowedAaguids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 
   /// Creates a typed reference to an existing [AuthenticationStrengthPolicyFido2CombinationConfiguration] resource.
-  AuthenticationStrengthPolicyFido2CombinationConfiguration.reference(String urn)
-    : super(
+  AuthenticationStrengthPolicyFido2CombinationConfiguration.reference(
+    String urn,
+  ) : super(
         'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedAaguids = registerOutput<List<String>>('allowedAaguids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+    allowedAaguids = registerOutput<List<String>>(
+      'allowedAaguids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 }

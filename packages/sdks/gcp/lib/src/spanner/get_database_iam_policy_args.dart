@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_spanner_get_database_iam_policy_get_database_iam_policy_args_doc}
-class GetDatabaseIamPolicyArgs {
+class const GetDatabaseIamPolicyArgs({
   /// The name of the Spanner database.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// The name of the Spanner instance the database belongs to.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatabaseIamPolicyArgs].
-  /// [database] The name of the Spanner database.
-  /// [instance] The name of the Spanner instance the database belongs to.
-  /// [project] The ID of the project in which the resource belongs. If it
-  const GetDatabaseIamPolicyArgs({
-    required this.database,
-    required this.instance,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'database': database,
@@ -33,11 +25,11 @@ class GetDatabaseIamPolicyArgs {
     };
   }
 
-  factory GetDatabaseIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseIamPolicyArgs(
-      database: pulumi.Input.fromValue(map['database'] as String),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

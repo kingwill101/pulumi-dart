@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDlpSensitivityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_dlp_sensitivity_group_zero_trust_dlp_sensitivity_group_args_doc}
-class ZeroTrustDlpSensitivityGroupArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ZeroTrustDlpSensitivityGroupArgs].
-  /// [accountId] Required.
-  /// [description] Optional.
-  /// [name] Required.
-  const ZeroTrustDlpSensitivityGroupArgs({
-    required this.accountId,
-    this.description,
-    required this.name,
-  });
-
+class const ZeroTrustDlpSensitivityGroupArgs({
+  required final pulumi.Input<String> accountId,
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -29,11 +19,14 @@ class ZeroTrustDlpSensitivityGroupArgs {
     };
   }
 
-  factory ZeroTrustDlpSensitivityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpSensitivityGroupArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

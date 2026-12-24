@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyListPolicyDeny {
+class const PolicyListPolicyDeny({
   /// The policy allows or denies all values.
-  final pulumi.Input<bool?>? all;
+  final pulumi.Input<bool?>? all,
+
   /// The policy can define specific values that are allowed or denied.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [PolicyListPolicyDeny].
-  /// [all] The policy allows or denies all values.
-  /// [values] The policy can define specific values that are allowed or denied.
-  const PolicyListPolicyDeny({
-    this.all,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'all': ?all,
-      'values': ?values,
-    };
+    return <String, dynamic>{'all': ?all, 'values': ?values};
   }
 
-  factory PolicyListPolicyDeny.fromMap(Map<String, dynamic> map) {
-    return PolicyListPolicyDeny(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(map['all'], pulumi.decodeBool),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

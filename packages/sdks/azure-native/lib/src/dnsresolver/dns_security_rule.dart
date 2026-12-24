@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_security_rule_action_response.dart';
 import 'dns_security_rule_args.dart';
 import 'sub_resource_response.dart';
@@ -253,26 +254,37 @@ import 'system_data_response.dart';
 class DnsSecurityRule extends pulumi.CustomResource {
   /// The action to take on DNS requests that match the DNS security rule.
   late final pulumi.Output<DnsSecurityRuleActionResponse> action;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// DNS resolver policy domains lists that the DNS security rule applies to.
   late final pulumi.Output<List<SubResourceResponse>> dnsResolverDomainLists;
+
   /// The state of DNS security rule.
   late final pulumi.Output<String?> dnsSecurityRuleState;
+
   /// ETag of the DNS security rule.
   late final pulumi.Output<String> etag;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The priority of the DNS security rule.
   late final pulumi.Output<int> priority;
+
   /// The current provisioning state of the DNS security rule. This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -285,22 +297,44 @@ class DnsSecurityRule extends pulumi.CustomResource {
     DnsSecurityRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:dnsresolver:DnsSecurityRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<DnsSecurityRuleActionResponse>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsSecurityRuleActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:dnsresolver:DnsSecurityRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<DnsSecurityRuleActionResponse>(
+      'action',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DnsSecurityRuleActionResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dnsResolverDomainLists = registerOutput<List<SubResourceResponse>>('dnsResolverDomainLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    dnsResolverDomainLists = registerOutput<List<SubResourceResponse>>(
+      'dnsResolverDomainLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     dnsSecurityRuleState = registerOutput<String?>('dnsSecurityRuleState');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -313,17 +347,39 @@ class DnsSecurityRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<DnsSecurityRuleActionResponse>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsSecurityRuleActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<DnsSecurityRuleActionResponse>(
+      'action',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DnsSecurityRuleActionResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dnsResolverDomainLists = registerOutput<List<SubResourceResponse>>('dnsResolverDomainLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    dnsResolverDomainLists = registerOutput<List<SubResourceResponse>>(
+      'dnsResolverDomainLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
     dnsSecurityRuleState = registerOutput<String?>('dnsSecurityRuleState');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

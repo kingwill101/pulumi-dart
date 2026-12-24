@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pool_args.dart';
 import 'pool_auto_scale.dart';
 import 'pool_certificate.dart';
@@ -637,63 +638,92 @@ import 'pool_window.dart';
 class Pool extends pulumi.CustomResource {
   /// Specifies the name of the Batch account in which the pool will be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accountName;
+
   /// A `autoScale` block that describes the scale settings when using auto scale as defined below.
   ///
   /// &gt; **Note:** `fixedScale` and `autoScale` blocks cannot be used both at the same time.
   late final pulumi.Output<PoolAutoScale?> autoScale;
   late final pulumi.Output<List<PoolCertificate>?> certificates;
+
   /// The container configuration used in the pool's VMs. One `containerConfiguration` block as defined below.
   late final pulumi.Output<PoolContainerConfiguration?> containerConfiguration;
+
   /// A `dataDisks` block describes the data disk settings as defined below.
   late final pulumi.Output<List<PoolDataDisk>?> dataDisks;
+
   /// A `diskEncryption` block, as defined below, describes the disk encryption configuration applied on compute nodes in the pool. Disk encryption configuration is not supported on Linux pool created with Virtual Machine Image or Shared Image Gallery Image.
   late final pulumi.Output<List<PoolDiskEncryption>?> diskEncryptions;
+
   /// Specifies the display name of the Batch pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> displayName;
+
   /// An `extensions` block as defined below.
   late final pulumi.Output<List<PoolExtension>?> extensions;
+
   /// A `fixedScale` block that describes the scale settings when using fixed scale as defined below.
   late final pulumi.Output<PoolFixedScale?> fixedScale;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<PoolIdentity?> identity;
+
   /// Whether the pool permits direct communication between nodes. This imposes restrictions on which nodes can be assigned to the pool. Enabling this value can reduce the chance of the requested number of nodes to be allocated in the pool. Values allowed are `Disabled` and `Enabled`. Defaults to `Enabled`.
   late final pulumi.Output<String?> interNodeCommunication;
+
   /// The type of on-premises license to be used when deploying the operating system. This only applies to images that contain the Windows operating system, and should only be used when you hold valid on-premises licenses for the nodes which will be deployed. If omitted, no on-premises licensing discount is applied. Values are: "Windows_Server" - The on-premises license is for Windows Server. "Windows_Client" - The on-premises license is for Windows Client.
   late final pulumi.Output<String?> licenseType;
+
   /// Specifies the maximum number of tasks that can run concurrently on a single compute node in the pool. Defaults to `1`. Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maxTasksPerNode;
+
   /// A map of custom batch pool metadata.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// A `mount` block defined as below.
   late final pulumi.Output<List<PoolMount>?> mounts;
+
   /// Specifies the name of the Batch pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkConfiguration` block that describes the network configurations for the Batch pool as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<PoolNetworkConfiguration?> networkConfiguration;
+
   /// Specifies the SKU of the node agents that will be created in the Batch pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> nodeAgentSkuId;
+
   /// A `nodePlacement` block that describes the placement policy for allocating nodes in the pool as defined below.
   late final pulumi.Output<List<PoolNodePlacement>?> nodePlacements;
+
   /// Specifies the ephemeral disk placement for operating system disk for all VMs in the pool. This property can be used by user in the request to choose which location the operating system should be in. e.g., cache disk space for Ephemeral OS disk provisioning. For more information on Ephemeral OS disk size requirements, please refer to Ephemeral OS disk size requirements for Windows VMs at &lt;https://docs.microsoft.com/en-us/azure/virtual-machines/windows/ephemeral-os-disks#size-requirements&gt; and Linux VMs at &lt;https://docs.microsoft.com/en-us/azure/virtual-machines/linux/ephemeral-os-disks#size-requirements&gt;. The only possible value is `CacheDisk`.
   late final pulumi.Output<String?> osDiskPlacement;
+
   /// The name of the resource group in which to create the Batch pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `securityProfile` block that describes the security settings for the Batch pool as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<PoolSecurityProfile?> securityProfile;
+
   /// A `startTask` block that describes the start task settings for the Batch pool as defined below.
   late final pulumi.Output<PoolStartTask?> startTask;
+
   /// Whether to stop if there is a pending resize operation on this pool.
   late final pulumi.Output<bool?> stopPendingResizeOperation;
+
   /// A `storageImageReference` block for the virtual machines that will compose the Batch pool as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<PoolStorageImageReference> storageImageReference;
+
   /// The desired node communication mode for the pool. Possible values are `Classic`, `Default` and `Simplified`.
   late final pulumi.Output<String?> targetNodeCommunicationMode;
+
   /// A `taskSchedulingPolicy` block that describes how tasks are distributed across compute nodes in a pool as defined below. If not specified, the default is spread as defined below.
-  late final pulumi.Output<List<PoolTaskSchedulingPolicy>> taskSchedulingPolicies;
+  late final pulumi.Output<List<PoolTaskSchedulingPolicy>>
+  taskSchedulingPolicies;
+
   /// A `userAccounts` block that describes the list of user accounts to be created on each node in the pool as defined below.
   late final pulumi.Output<List<PoolUserAccount>?> userAccounts;
+
   /// Specifies the size of the VM created in the Batch pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> vmSize;
+
   /// A `windows` block that describes the Windows configuration in the pool as defined below.
   late final pulumi.Output<List<PoolWindow>?> windows;
 
@@ -701,46 +731,137 @@ class Pool extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Pool]. {@macro pulumi_batch_pool_pool_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Pool(
-    String name, {
-    PoolArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:batch/pool:Pool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Pool(String name, {PoolArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:batch/pool:Pool',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     accountName = registerOutput<String>('accountName');
-    autoScale = registerOutput<PoolAutoScale?>('autoScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolAutoScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<PoolCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCertificate>(guardedValue, (value) => PoolCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    containerConfiguration = registerOutput<PoolContainerConfiguration?>('containerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolContainerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDisks = registerOutput<List<PoolDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDataDisk>(guardedValue, (value) => PoolDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDiskEncryption>(guardedValue, (value) => PoolDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    autoScale = registerOutput<PoolAutoScale?>(
+      'autoScale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolAutoScale.fromMap),
+    );
+    certificates = registerOutput<List<PoolCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCertificate.fromMap),
+      ),
+    );
+    containerConfiguration = registerOutput<PoolContainerConfiguration?>(
+      'containerConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolContainerConfiguration.fromMap),
+    );
+    dataDisks = registerOutput<List<PoolDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDataDisk.fromMap),
+      ),
+    );
+    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDiskEncryption.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    extensions = registerOutput<List<PoolExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolExtension>(guardedValue, (value) => PoolExtension.fromMap((value as Map).cast<String, dynamic>())); });
-    fixedScale = registerOutput<PoolFixedScale?>('fixedScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolFixedScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<PoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extensions = registerOutput<List<PoolExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolExtension.fromMap),
+      ),
+    );
+    fixedScale = registerOutput<PoolFixedScale?>(
+      'fixedScale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolFixedScale.fromMap),
+    );
+    identity = registerOutput<PoolIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolIdentity.fromMap),
+    );
     interNodeCommunication = registerOutput<String?>('interNodeCommunication');
     licenseType = registerOutput<String?>('licenseType');
     maxTasksPerNode = registerOutput<int?>('maxTasksPerNode');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    mounts = registerOutput<List<PoolMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolMount>(guardedValue, (value) => PoolMount.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    mounts = registerOutput<List<PoolMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolMount.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<PoolNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<PoolNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolNetworkConfiguration.fromMap),
+    );
     nodeAgentSkuId = registerOutput<String>('nodeAgentSkuId');
-    nodePlacements = registerOutput<List<PoolNodePlacement>?>('nodePlacements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolNodePlacement>(guardedValue, (value) => PoolNodePlacement.fromMap((value as Map).cast<String, dynamic>())); });
+    nodePlacements = registerOutput<List<PoolNodePlacement>?>(
+      'nodePlacements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolNodePlacement.fromMap),
+      ),
+    );
     osDiskPlacement = registerOutput<String?>('osDiskPlacement');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    securityProfile = registerOutput<PoolSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    startTask = registerOutput<PoolStartTask?>('startTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStartTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stopPendingResizeOperation = registerOutput<bool?>('stopPendingResizeOperation');
-    storageImageReference = registerOutput<PoolStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetNodeCommunicationMode = registerOutput<String?>('targetNodeCommunicationMode');
-    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>('taskSchedulingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTaskSchedulingPolicy>(guardedValue, (value) => PoolTaskSchedulingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    userAccounts = registerOutput<List<PoolUserAccount>?>('userAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolUserAccount>(guardedValue, (value) => PoolUserAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    securityProfile = registerOutput<PoolSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolSecurityProfile.fromMap),
+    );
+    startTask = registerOutput<PoolStartTask?>(
+      'startTask',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolStartTask.fromMap),
+    );
+    stopPendingResizeOperation = registerOutput<bool?>(
+      'stopPendingResizeOperation',
+    );
+    storageImageReference = registerOutput<PoolStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolStorageImageReference.fromMap),
+    );
+    targetNodeCommunicationMode = registerOutput<String?>(
+      'targetNodeCommunicationMode',
+    );
+    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>(
+      'taskSchedulingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolTaskSchedulingPolicy.fromMap),
+      ),
+    );
+    userAccounts = registerOutput<List<PoolUserAccount>?>(
+      'userAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolUserAccount.fromMap),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
-    windows = registerOutput<List<PoolWindow>?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolWindow>(guardedValue, (value) => PoolWindow.fromMap((value as Map).cast<String, dynamic>())); });
+    windows = registerOutput<List<PoolWindow>?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolWindow.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Pool] resource's state with the given [name] and [id].
@@ -762,41 +883,135 @@ class Pool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/pool:Pool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:batch/pool:Pool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
-    autoScale = registerOutput<PoolAutoScale?>('autoScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolAutoScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<PoolCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCertificate>(guardedValue, (value) => PoolCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    containerConfiguration = registerOutput<PoolContainerConfiguration?>('containerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolContainerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDisks = registerOutput<List<PoolDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDataDisk>(guardedValue, (value) => PoolDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDiskEncryption>(guardedValue, (value) => PoolDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    autoScale = registerOutput<PoolAutoScale?>(
+      'autoScale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolAutoScale.fromMap),
+    );
+    certificates = registerOutput<List<PoolCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCertificate.fromMap),
+      ),
+    );
+    containerConfiguration = registerOutput<PoolContainerConfiguration?>(
+      'containerConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolContainerConfiguration.fromMap),
+    );
+    dataDisks = registerOutput<List<PoolDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDataDisk.fromMap),
+      ),
+    );
+    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDiskEncryption.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    extensions = registerOutput<List<PoolExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolExtension>(guardedValue, (value) => PoolExtension.fromMap((value as Map).cast<String, dynamic>())); });
-    fixedScale = registerOutput<PoolFixedScale?>('fixedScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolFixedScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<PoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extensions = registerOutput<List<PoolExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolExtension.fromMap),
+      ),
+    );
+    fixedScale = registerOutput<PoolFixedScale?>(
+      'fixedScale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolFixedScale.fromMap),
+    );
+    identity = registerOutput<PoolIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolIdentity.fromMap),
+    );
     interNodeCommunication = registerOutput<String?>('interNodeCommunication');
     licenseType = registerOutput<String?>('licenseType');
     maxTasksPerNode = registerOutput<int?>('maxTasksPerNode');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    mounts = registerOutput<List<PoolMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolMount>(guardedValue, (value) => PoolMount.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    mounts = registerOutput<List<PoolMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolMount.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<PoolNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<PoolNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolNetworkConfiguration.fromMap),
+    );
     nodeAgentSkuId = registerOutput<String>('nodeAgentSkuId');
-    nodePlacements = registerOutput<List<PoolNodePlacement>?>('nodePlacements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolNodePlacement>(guardedValue, (value) => PoolNodePlacement.fromMap((value as Map).cast<String, dynamic>())); });
+    nodePlacements = registerOutput<List<PoolNodePlacement>?>(
+      'nodePlacements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolNodePlacement.fromMap),
+      ),
+    );
     osDiskPlacement = registerOutput<String?>('osDiskPlacement');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    securityProfile = registerOutput<PoolSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    startTask = registerOutput<PoolStartTask?>('startTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStartTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stopPendingResizeOperation = registerOutput<bool?>('stopPendingResizeOperation');
-    storageImageReference = registerOutput<PoolStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetNodeCommunicationMode = registerOutput<String?>('targetNodeCommunicationMode');
-    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>('taskSchedulingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTaskSchedulingPolicy>(guardedValue, (value) => PoolTaskSchedulingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    userAccounts = registerOutput<List<PoolUserAccount>?>('userAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolUserAccount>(guardedValue, (value) => PoolUserAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    securityProfile = registerOutput<PoolSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolSecurityProfile.fromMap),
+    );
+    startTask = registerOutput<PoolStartTask?>(
+      'startTask',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolStartTask.fromMap),
+    );
+    stopPendingResizeOperation = registerOutput<bool?>(
+      'stopPendingResizeOperation',
+    );
+    storageImageReference = registerOutput<PoolStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolStorageImageReference.fromMap),
+    );
+    targetNodeCommunicationMode = registerOutput<String?>(
+      'targetNodeCommunicationMode',
+    );
+    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>(
+      'taskSchedulingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolTaskSchedulingPolicy.fromMap),
+      ),
+    );
+    userAccounts = registerOutput<List<PoolUserAccount>?>(
+      'userAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolUserAccount.fromMap),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
-    windows = registerOutput<List<PoolWindow>?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolWindow>(guardedValue, (value) => PoolWindow.fromMap((value as Map).cast<String, dynamic>())); });
+    windows = registerOutput<List<PoolWindow>?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolWindow.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Pool] resource.
@@ -809,34 +1024,128 @@ class Pool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountName = registerOutput<String>('accountName');
-    autoScale = registerOutput<PoolAutoScale?>('autoScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolAutoScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificates = registerOutput<List<PoolCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolCertificate>(guardedValue, (value) => PoolCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    containerConfiguration = registerOutput<PoolContainerConfiguration?>('containerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolContainerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDisks = registerOutput<List<PoolDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDataDisk>(guardedValue, (value) => PoolDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolDiskEncryption>(guardedValue, (value) => PoolDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    autoScale = registerOutput<PoolAutoScale?>(
+      'autoScale',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolAutoScale.fromMap),
+    );
+    certificates = registerOutput<List<PoolCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolCertificate.fromMap),
+      ),
+    );
+    containerConfiguration = registerOutput<PoolContainerConfiguration?>(
+      'containerConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolContainerConfiguration.fromMap),
+    );
+    dataDisks = registerOutput<List<PoolDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDataDisk.fromMap),
+      ),
+    );
+    diskEncryptions = registerOutput<List<PoolDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolDiskEncryption.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    extensions = registerOutput<List<PoolExtension>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolExtension>(guardedValue, (value) => PoolExtension.fromMap((value as Map).cast<String, dynamic>())); });
-    fixedScale = registerOutput<PoolFixedScale?>('fixedScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolFixedScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<PoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extensions = registerOutput<List<PoolExtension>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolExtension.fromMap),
+      ),
+    );
+    fixedScale = registerOutput<PoolFixedScale?>(
+      'fixedScale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolFixedScale.fromMap),
+    );
+    identity = registerOutput<PoolIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolIdentity.fromMap),
+    );
     interNodeCommunication = registerOutput<String?>('interNodeCommunication');
     licenseType = registerOutput<String?>('licenseType');
     maxTasksPerNode = registerOutput<int?>('maxTasksPerNode');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    mounts = registerOutput<List<PoolMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolMount>(guardedValue, (value) => PoolMount.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<PoolNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    mounts = registerOutput<List<PoolMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolMount.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<PoolNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolNetworkConfiguration.fromMap),
+    );
     nodeAgentSkuId = registerOutput<String>('nodeAgentSkuId');
-    nodePlacements = registerOutput<List<PoolNodePlacement>?>('nodePlacements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolNodePlacement>(guardedValue, (value) => PoolNodePlacement.fromMap((value as Map).cast<String, dynamic>())); });
+    nodePlacements = registerOutput<List<PoolNodePlacement>?>(
+      'nodePlacements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolNodePlacement.fromMap),
+      ),
+    );
     osDiskPlacement = registerOutput<String?>('osDiskPlacement');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    securityProfile = registerOutput<PoolSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    startTask = registerOutput<PoolStartTask?>('startTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStartTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    stopPendingResizeOperation = registerOutput<bool?>('stopPendingResizeOperation');
-    storageImageReference = registerOutput<PoolStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PoolStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetNodeCommunicationMode = registerOutput<String?>('targetNodeCommunicationMode');
-    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>('taskSchedulingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolTaskSchedulingPolicy>(guardedValue, (value) => PoolTaskSchedulingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    userAccounts = registerOutput<List<PoolUserAccount>?>('userAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolUserAccount>(guardedValue, (value) => PoolUserAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    securityProfile = registerOutput<PoolSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolSecurityProfile.fromMap),
+    );
+    startTask = registerOutput<PoolStartTask?>(
+      'startTask',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PoolStartTask.fromMap),
+    );
+    stopPendingResizeOperation = registerOutput<bool?>(
+      'stopPendingResizeOperation',
+    );
+    storageImageReference = registerOutput<PoolStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PoolStorageImageReference.fromMap),
+    );
+    targetNodeCommunicationMode = registerOutput<String?>(
+      'targetNodeCommunicationMode',
+    );
+    taskSchedulingPolicies = registerOutput<List<PoolTaskSchedulingPolicy>>(
+      'taskSchedulingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PoolTaskSchedulingPolicy.fromMap),
+      ),
+    );
+    userAccounts = registerOutput<List<PoolUserAccount>?>(
+      'userAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolUserAccount.fromMap),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
-    windows = registerOutput<List<PoolWindow>?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PoolWindow>(guardedValue, (value) => PoolWindow.fromMap((value as Map).cast<String, dynamic>())); });
+    windows = registerOutput<List<PoolWindow>?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PoolWindow.fromMap),
+      ),
+    );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeSourceParametersManagedStreamingKafkaParametersCredentials {
+class const PipeSourceParametersManagedStreamingKafkaParametersCredentials({
   /// ARN of the Secrets Manager secret containing the credentials.
-  final pulumi.Input<String?>? clientCertificateTlsAuth;
+  final pulumi.Input<String?>? clientCertificateTlsAuth,
+
   /// ARN of the Secrets Manager secret containing the credentials.
-  final pulumi.Input<String?>? saslScram512Auth;
-
-  /// Creates a new [PipeSourceParametersManagedStreamingKafkaParametersCredentials].
-  /// [clientCertificateTlsAuth] ARN of the Secrets Manager secret containing the credentials.
-  /// [saslScram512Auth] ARN of the Secrets Manager secret containing the credentials.
-  const PipeSourceParametersManagedStreamingKafkaParametersCredentials({
-    this.clientCertificateTlsAuth,
-    this.saslScram512Auth,
-  });
-
+  final pulumi.Input<String?>? saslScram512Auth,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientCertificateTlsAuth': ?clientCertificateTlsAuth,
@@ -23,10 +16,16 @@ class PipeSourceParametersManagedStreamingKafkaParametersCredentials {
     };
   }
 
-  factory PipeSourceParametersManagedStreamingKafkaParametersCredentials.fromMap(Map<String, dynamic> map) {
-    return PipeSourceParametersManagedStreamingKafkaParametersCredentials(
-      clientCertificateTlsAuth: (() { final guardedValue = map['clientCertificateTlsAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      saslScram512Auth: (() { final guardedValue = map['saslScram512Auth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientCertificateTlsAuth: pulumi.decodeOptionalInput(
+        map['clientCertificateTlsAuth'],
+        pulumi.decodeString,
+      ),
+      saslScram512Auth: pulumi.decodeOptionalInput(
+        map['saslScram512Auth'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

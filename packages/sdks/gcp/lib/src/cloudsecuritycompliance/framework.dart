@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'framework_args.dart';
 import 'framework_cloud_control_detail.dart';
 import 'framework_state.dart';
@@ -1483,10 +1484,13 @@ import 'framework_state.dart';
 class Framework extends pulumi.CustomResource {
   /// The category of the framework.
   late final pulumi.Output<List<String>> categories;
+
   /// The details of the cloud controls directly added without any grouping in
   /// the framework.
   /// Structure is documented below.
-  late final pulumi.Output<List<FrameworkCloudControlDetail>?> cloudControlDetails;
+  late final pulumi.Output<List<FrameworkCloudControlDetail>?>
+  cloudControlDetails;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1494,38 +1498,50 @@ class Framework extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the framework. The maximum length is 2000 characters.
   late final pulumi.Output<String?> description;
+
   /// Display name of the framework. The maximum length is 200 characters.
   late final pulumi.Output<String?> displayName;
+
   /// ID of the framework.
   /// This is not the full name of the framework.
   /// This is the last part of the full name of the framework.
   late final pulumi.Output<String> frameworkId;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Major revision of the framework incremented in ascending order.
   late final pulumi.Output<String> majorRevisionId;
+
   /// Identifier. The name of the framework.
   /// Format:
   /// {parent}/locations/{location}/frameworks/{framework_id}
   late final pulumi.Output<String> name;
+
   /// (Optional, Deprecated)
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   ///
   /// &gt; **Warning:** Use `parent` instead.
   late final pulumi.Output<String> organization;
+
   /// The parent resource in which to create the resource.
   /// Must be in one of the following formats:
   /// * `projects/{{project}}`
   /// * `organizations/{{organization}}`
   late final pulumi.Output<String> parent;
+
   /// cloud providers supported
   late final pulumi.Output<List<String>> supportedCloudProviders;
+
   /// The supported enforcement modes of the framework.
   late final pulumi.Output<List<String>> supportedEnforcementModes;
+
   /// target resource types supported by the Framework.
   late final pulumi.Output<List<String>> supportedTargetResourceTypes;
+
   /// The type of the framework. The default is TYPE_CUSTOM.
   /// Possible values:
   /// BUILT_IN
@@ -1541,13 +1557,26 @@ class Framework extends pulumi.CustomResource {
     FrameworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsecuritycompliance/framework:Framework',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>('cloudControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkCloudControlDetail>(guardedValue, (value) => FrameworkCloudControlDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:cloudsecuritycompliance/framework:Framework',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>(
+      'cloudControlDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrameworkCloudControlDetail.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -1557,9 +1586,27 @@ class Framework extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    supportedCloudProviders = registerOutput<List<String>>('supportedCloudProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedEnforcementModes = registerOutput<List<String>>('supportedEnforcementModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedTargetResourceTypes = registerOutput<List<String>>('supportedTargetResourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    supportedCloudProviders = registerOutput<List<String>>(
+      'supportedCloudProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedEnforcementModes = registerOutput<List<String>>(
+      'supportedEnforcementModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedTargetResourceTypes = registerOutput<List<String>>(
+      'supportedTargetResourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1582,13 +1629,26 @@ class Framework extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsecuritycompliance/framework:Framework',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>('cloudControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkCloudControlDetail>(guardedValue, (value) => FrameworkCloudControlDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:cloudsecuritycompliance/framework:Framework',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>(
+      'cloudControlDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrameworkCloudControlDetail.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -1598,9 +1658,27 @@ class Framework extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    supportedCloudProviders = registerOutput<List<String>>('supportedCloudProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedEnforcementModes = registerOutput<List<String>>('supportedEnforcementModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedTargetResourceTypes = registerOutput<List<String>>('supportedTargetResourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    supportedCloudProviders = registerOutput<List<String>>(
+      'supportedCloudProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedEnforcementModes = registerOutput<List<String>>(
+      'supportedEnforcementModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedTargetResourceTypes = registerOutput<List<String>>(
+      'supportedTargetResourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1613,20 +1691,51 @@ class Framework extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>('cloudControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkCloudControlDetail>(guardedValue, (value) => FrameworkCloudControlDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cloudControlDetails = registerOutput<List<FrameworkCloudControlDetail>?>(
+      'cloudControlDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrameworkCloudControlDetail.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     frameworkId = registerOutput<String>('frameworkId');
     location = registerOutput<String>('location');
     majorRevisionId = registerOutput<String>('majorRevisionId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    supportedCloudProviders = registerOutput<List<String>>('supportedCloudProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedEnforcementModes = registerOutput<List<String>>('supportedEnforcementModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedTargetResourceTypes = registerOutput<List<String>>('supportedTargetResourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    supportedCloudProviders = registerOutput<List<String>>(
+      'supportedCloudProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedEnforcementModes = registerOutput<List<String>>(
+      'supportedEnforcementModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedTargetResourceTypes = registerOutput<List<String>>(
+      'supportedTargetResourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

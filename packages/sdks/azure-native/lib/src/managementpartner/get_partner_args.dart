@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartner.
 /// {@endtemplate}
 /// {@macro pulumi_managementpartner_get_partner_args_doc}
-class GetPartnerArgs {
+class const GetPartnerArgs({
   /// Id of the Partner
-  final pulumi.Input<String> partnerId;
-
-  /// Creates a new [GetPartnerArgs].
-  /// [partnerId] Id of the Partner
-  const GetPartnerArgs({
-    required this.partnerId,
-  });
-
+  required final pulumi.Input<String> partnerId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partnerId': partnerId,
-    };
+    return <String, dynamic>{'partnerId': partnerId};
   }
 
-  factory GetPartnerArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerArgs(
-      partnerId: pulumi.Input.fromValue(map['partnerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerId: pulumi.decodeInput(map['partnerId'], pulumi.decodeString),
     );
   }
 }

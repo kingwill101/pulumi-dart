@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration {
+class const AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration({
   /// ARN of the Lambda to use for custom transformation.
-  final pulumi.Input<String> lambdaArn;
-
-  /// Creates a new [AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration].
-  /// [lambdaArn] ARN of the Lambda to use for custom transformation.
-  const AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration({
-    required this.lambdaArn,
-  });
-
+  required final pulumi.Input<String> lambdaArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'lambdaArn': lambdaArn,
-    };
+    return <String, dynamic>{'lambdaArn': lambdaArn};
   }
 
-  factory AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceVectorIngestionConfigurationCustomTransformationConfigurationTransformationTransformationFunctionTransformationLambdaConfiguration(
-      lambdaArn: pulumi.Input.fromValue(map['lambdaArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lambdaArn: pulumi.decodeInput(map['lambdaArn'], pulumi.decodeString),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRaiExternalSafetyProvider.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_rai_external_safety_provider_args_doc}
-class GetRaiExternalSafetyProviderArgs {
+class const GetRaiExternalSafetyProviderArgs({
   /// The name of the Rai External Safety Provider associated with the Cognitive Services Account
-  final pulumi.Input<String> safetyProviderName;
-
-  /// Creates a new [GetRaiExternalSafetyProviderArgs].
-  /// [safetyProviderName] The name of the Rai External Safety Provider associated with the Cognitive Services Account
-  const GetRaiExternalSafetyProviderArgs({
-    required this.safetyProviderName,
-  });
-
+  required final pulumi.Input<String> safetyProviderName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'safetyProviderName': safetyProviderName,
-    };
+    return <String, dynamic>{'safetyProviderName': safetyProviderName};
   }
 
-  factory GetRaiExternalSafetyProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetRaiExternalSafetyProviderArgs(
-      safetyProviderName: pulumi.Input.fromValue(map['safetyProviderName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      safetyProviderName: pulumi.decodeInput(
+        map['safetyProviderName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

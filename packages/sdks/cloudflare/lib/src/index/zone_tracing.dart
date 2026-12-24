@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_tracing_args.dart';
 import 'zone_tracing_state.dart';
 
@@ -170,17 +171,23 @@ import 'zone_tracing_state.dart';
 class ZoneTracing extends pulumi.CustomResource {
   /// Up to 100 OpenTelemetry destination identifiers that receive traces.
   late final pulumi.Output<List<String>?> destinations;
+
   /// Whether Cloudflare Traces is enabled for the zone.
   late final pulumi.Output<bool?> enabled;
+
   /// Whether trace context is sent externally or across a zone boundary.
   late final pulumi.Output<bool?> forwardContext;
+
   /// Whether traces are persisted in Cloudflare.
   late final pulumi.Output<bool?> persist;
+
   /// When inbound trace context may be continued. Authenticated propagation is not supported yet.
   /// Available values: "accept", "authenticated", "reject".
   late final pulumi.Output<String?> propagationPolicy;
+
   /// The ratio of requests sampled for tracing, from 0 to 1.
   late final pulumi.Output<double?> samplingRatio;
+
   /// Specify the zone ID.
   late final pulumi.Output<String> zoneId;
 
@@ -193,12 +200,18 @@ class ZoneTracing extends pulumi.CustomResource {
     ZoneTracingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneTracing:ZoneTracing',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    destinations = registerOutput<List<String>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/zoneTracing:ZoneTracing',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    destinations = registerOutput<List<String>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardContext = registerOutput<bool?>('forwardContext');
     persist = registerOutput<bool?>('persist');
@@ -226,12 +239,18 @@ class ZoneTracing extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneTracing:ZoneTracing',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinations = registerOutput<List<String>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/zoneTracing:ZoneTracing',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinations = registerOutput<List<String>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardContext = registerOutput<bool?>('forwardContext');
     persist = registerOutput<bool?>('persist');
@@ -249,7 +268,13 @@ class ZoneTracing extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinations = registerOutput<List<String>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinations = registerOutput<List<String>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardContext = registerOutput<bool?>('forwardContext');
     persist = registerOutput<bool?>('persist');

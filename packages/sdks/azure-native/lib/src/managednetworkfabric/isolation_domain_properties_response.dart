@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Isolation Domain Properties.
-class IsolationDomainPropertiesResponse {
+class const IsolationDomainPropertiesResponse({
   /// Type of encapsulation.
-  final pulumi.Input<String?>? encapsulation;
+  final pulumi.Input<String?>? encapsulation,
+
   /// List of Neighbor Group IDs.
-  final pulumi.Input<List<String>?>? neighborGroupIds;
-
-  /// Creates a new [IsolationDomainPropertiesResponse].
-  /// [encapsulation] Type of encapsulation.
-  /// [neighborGroupIds] List of Neighbor Group IDs.
-  const IsolationDomainPropertiesResponse({
-    this.encapsulation,
-    this.neighborGroupIds,
-  });
-
+  final pulumi.Input<List<String>?>? neighborGroupIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encapsulation': ?encapsulation,
@@ -24,10 +17,16 @@ class IsolationDomainPropertiesResponse {
     };
   }
 
-  factory IsolationDomainPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return IsolationDomainPropertiesResponse(
-      encapsulation: (() { final guardedValue = map['encapsulation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      neighborGroupIds: (() { final guardedValue = map['neighborGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encapsulation: pulumi.decodeOptionalInput(
+        map['encapsulation'],
+        pulumi.decodeString,
+      ),
+      neighborGroupIds: pulumi.decodeOptionalInput(
+        map['neighborGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

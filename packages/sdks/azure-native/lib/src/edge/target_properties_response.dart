@@ -1,55 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_status_response.dart';
 
 /// Target Properties
-class TargetPropertiesResponse {
+class const TargetPropertiesResponse({
   /// List of capabilities
-  final pulumi.Input<List<String>> capabilities;
+  required final pulumi.Input<List<String>> capabilities,
+
   /// ArmId of Context
-  final pulumi.Input<String> contextId;
+  required final pulumi.Input<String> contextId,
+
   /// Description of target
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Display name of target
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Hierarchy Level
-  final pulumi.Input<String> hierarchyLevel;
+  required final pulumi.Input<String> hierarchyLevel,
+
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Scope of the target resource
-  final pulumi.Input<String?>? solutionScope;
+  final pulumi.Input<String?>? solutionScope,
+
   /// State of resource
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Status of target
-  final pulumi.Input<DeploymentStatusResponse> status;
+  required final pulumi.Input<DeploymentStatusResponse> status,
+
   /// target spec
-  final pulumi.Input<dynamic> targetSpecification;
-
-  /// Creates a new [TargetPropertiesResponse].
-  /// [capabilities] List of capabilities
-  /// [contextId] ArmId of Context
-  /// [description] Description of target
-  /// [displayName] Display name of target
-  /// [hierarchyLevel] Hierarchy Level
-  /// [provisioningState] Provisioning state of resource
-  /// [solutionScope] Scope of the target resource
-  /// [state] State of resource
-  /// [status] Status of target
-  /// [targetSpecification] target spec
-  const TargetPropertiesResponse({
-    required this.capabilities,
-    required this.contextId,
-    required this.description,
-    required this.displayName,
-    required this.hierarchyLevel,
-    required this.provisioningState,
-    this.solutionScope,
-    this.state,
-    required this.status,
-    required this.targetSpecification,
-  });
-
+  required final pulumi.Input<dynamic> targetSpecification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilities': capabilities,
@@ -60,23 +46,45 @@ class TargetPropertiesResponse {
       'provisioningState': provisioningState,
       'solutionScope': ?solutionScope,
       'state': ?state,
-      'status': pulumi.Input.mapInputValue<DeploymentStatusResponse, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'status':
+          pulumi.Input.mapInputValue<
+            DeploymentStatusResponse,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
       'targetSpecification': targetSpecification,
     };
   }
 
-  factory TargetPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return TargetPropertiesResponse(
-      capabilities: pulumi.Input.fromValue((map['capabilities'] as List).cast<String>()),
-      contextId: pulumi.Input.fromValue(map['contextId'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      hierarchyLevel: pulumi.Input.fromValue(map['hierarchyLevel'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      solutionScope: (() { final guardedValue = map['solutionScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(DeploymentStatusResponse.fromMap((map['status']! as Map).cast<String, dynamic>())),
-      targetSpecification: pulumi.Input.fromValue(map['targetSpecification']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilities: pulumi.decodeInput(
+        map['capabilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contextId: pulumi.decodeInput(map['contextId'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      hierarchyLevel: pulumi.decodeInput(
+        map['hierarchyLevel'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      solutionScope: pulumi.decodeOptionalInput(
+        map['solutionScope'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      status: pulumi.decodeObjectInput(
+        map['status'],
+        DeploymentStatusResponse.fromMap,
+      ),
+      targetSpecification: pulumi.decodeInput(
+        map['targetSpecification'],
+        (value) => value,
+      ),
     );
   }
 }

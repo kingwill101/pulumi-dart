@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationalUnitDescendantAccounts.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_organizational_unit_descendant_accounts_get_organizational_unit_descendant_accounts_args_doc}
-class GetOrganizationalUnitDescendantAccountsArgs {
+class const GetOrganizationalUnitDescendantAccountsArgs({
   /// Parent ID of the accounts.
-  final pulumi.Input<String> parentId;
-
-  /// Creates a new [GetOrganizationalUnitDescendantAccountsArgs].
-  /// [parentId] Parent ID of the accounts.
-  const GetOrganizationalUnitDescendantAccountsArgs({
-    required this.parentId,
-  });
-
+  required final pulumi.Input<String> parentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parentId': parentId,
-    };
+    return <String, dynamic>{'parentId': parentId};
   }
 
-  factory GetOrganizationalUnitDescendantAccountsArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationalUnitDescendantAccountsArgs(
-      parentId: pulumi.Input.fromValue(map['parentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parentId: pulumi.decodeInput(map['parentId'], pulumi.decodeString),
     );
   }
 }

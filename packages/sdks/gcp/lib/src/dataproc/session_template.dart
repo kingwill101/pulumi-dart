@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'session_template_args.dart';
 import 'session_template_environment_config.dart';
 import 'session_template_jupyter_session.dart';
@@ -1448,8 +1449,10 @@ import 'session_template_state.dart';
 class SessionTemplate extends pulumi.CustomResource {
   /// The time when the session template was created.
   late final pulumi.Output<String> createTime;
+
   /// The email address of the user who created the session template.
   late final pulumi.Output<String> creator;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1457,37 +1460,49 @@ class SessionTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Environment configuration for the session execution.
   /// Structure is documented below.
   late final pulumi.Output<SessionTemplateEnvironmentConfig?> environmentConfig;
+
   /// Jupyter configuration for an interactive session.
   /// Structure is documented below.
   late final pulumi.Output<SessionTemplateJupyterSession?> jupyterSession;
+
   /// The labels to associate with this session template.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location in which the session template will be created in.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the session template in the following format:
   /// projects/{project}/locations/{location}/sessionTemplates/{template_id}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Runtime configuration for the session template.
   /// Structure is documented below.
   late final pulumi.Output<SessionTemplateRuntimeConfig?> runtimeConfig;
+
   /// Spark connect configuration for an interactive session.
   late final pulumi.Output<Map<String, dynamic>?> sparkConnectSession;
+
   /// The time when the session template was updated.
   late final pulumi.Output<String> updateTime;
+
   /// A session template UUID (Unique Universal Identifier). The service generates this value when it creates the session template.
   late final pulumi.Output<String> uuid;
 
@@ -1500,25 +1515,65 @@ class SessionTemplate extends pulumi.CustomResource {
     SessionTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/sessionTemplate:SessionTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:dataproc/sessionTemplate:SessionTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jupyterSession = registerOutput<SessionTemplateJupyterSession?>('jupyterSession', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateJupyterSession.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateEnvironmentConfig.fromMap,
+      ),
+    );
+    jupyterSession = registerOutput<SessionTemplateJupyterSession?>(
+      'jupyterSession',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateJupyterSession.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkConnectSession = registerOutput<Map<String, dynamic>?>('sparkConnectSession');
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateRuntimeConfig.fromMap,
+      ),
+    );
+    sparkConnectSession = registerOutput<Map<String, dynamic>?>(
+      'sparkConnectSession',
+    );
     updateTime = registerOutput<String>('updateTime');
     uuid = registerOutput<String>('uuid');
   }
@@ -1542,24 +1597,64 @@ class SessionTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/sessionTemplate:SessionTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataproc/sessionTemplate:SessionTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jupyterSession = registerOutput<SessionTemplateJupyterSession?>('jupyterSession', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateJupyterSession.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateEnvironmentConfig.fromMap,
+      ),
+    );
+    jupyterSession = registerOutput<SessionTemplateJupyterSession?>(
+      'jupyterSession',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateJupyterSession.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkConnectSession = registerOutput<Map<String, dynamic>?>('sparkConnectSession');
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateRuntimeConfig.fromMap,
+      ),
+    );
+    sparkConnectSession = registerOutput<Map<String, dynamic>?>(
+      'sparkConnectSession',
+    );
     updateTime = registerOutput<String>('updateTime');
     uuid = registerOutput<String>('uuid');
   }
@@ -1571,22 +1666,62 @@ class SessionTemplate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jupyterSession = registerOutput<SessionTemplateJupyterSession?>('jupyterSession', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateJupyterSession.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<SessionTemplateEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateEnvironmentConfig.fromMap,
+      ),
+    );
+    jupyterSession = registerOutput<SessionTemplateJupyterSession?>(
+      'jupyterSession',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateJupyterSession.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SessionTemplateRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkConnectSession = registerOutput<Map<String, dynamic>?>('sparkConnectSession');
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    runtimeConfig = registerOutput<SessionTemplateRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SessionTemplateRuntimeConfig.fromMap,
+      ),
+    );
+    sparkConnectSession = registerOutput<Map<String, dynamic>?>(
+      'sparkConnectSession',
+    );
     updateTime = registerOutput<String>('updateTime');
     uuid = registerOutput<String>('uuid');
   }

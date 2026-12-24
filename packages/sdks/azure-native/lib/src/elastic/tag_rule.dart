@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitoring_tag_rules_properties_tag_rule_response.dart';
 import 'system_data_response.dart';
 import 'tag_rule_args.dart';
@@ -156,12 +157,17 @@ import 'tag_rule_args.dart';
 class TagRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Name of the rule set.
   late final pulumi.Output<String> name;
+
   /// Properties of the monitoring tag rules.
-  late final pulumi.Output<MonitoringTagRulesPropertiesTagRuleResponse> properties;
+  late final pulumi.Output<MonitoringTagRulesPropertiesTagRuleResponse>
+  properties;
+
   /// The system metadata relating to this resource
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the rule set.
   late final pulumi.Output<String> type;
 
@@ -174,15 +180,25 @@ class TagRule extends pulumi.CustomResource {
     TagRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:elastic:TagRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:elastic:TagRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<MonitoringTagRulesPropertiesTagRuleResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitoringTagRulesPropertiesTagRuleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<MonitoringTagRulesPropertiesTagRuleResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MonitoringTagRulesPropertiesTagRuleResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -196,9 +212,19 @@ class TagRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<MonitoringTagRulesPropertiesTagRuleResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitoringTagRulesPropertiesTagRuleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<MonitoringTagRulesPropertiesTagRuleResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MonitoringTagRulesPropertiesTagRuleResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

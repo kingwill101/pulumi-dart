@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeDataProtectionBackupPolicy {
+class const VolumeDataProtectionBackupPolicy({
   /// Resource ID of the backup policy to apply to the volume.
-  final pulumi.Input<String> backupPolicyId;
+  required final pulumi.Input<String> backupPolicyId,
+
   /// Resource ID of the backup backup vault to associate this volume to.
-  final pulumi.Input<String> backupVaultId;
+  required final pulumi.Input<String> backupVaultId,
+
   /// Enables the backup policy on the volume, defaults to `true`.
   ///
   /// For more information on Azure NetApp Files Backup feature please see [Understand Azure NetApp Files backup](https://learn.microsoft.com/en-us/azure/azure-netapp-files/backup-introduction)
-  final pulumi.Input<bool?>? policyEnabled;
-
-  /// Creates a new [VolumeDataProtectionBackupPolicy].
-  /// [backupPolicyId] Resource ID of the backup policy to apply to the volume.
-  /// [backupVaultId] Resource ID of the backup backup vault to associate this volume to.
-  /// [policyEnabled] Enables the backup policy on the volume, defaults to `true`.
-  const VolumeDataProtectionBackupPolicy({
-    required this.backupPolicyId,
-    required this.backupVaultId,
-    this.policyEnabled,
-  });
-
+  final pulumi.Input<bool?>? policyEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupPolicyId': backupPolicyId,
@@ -30,11 +22,20 @@ class VolumeDataProtectionBackupPolicy {
     };
   }
 
-  factory VolumeDataProtectionBackupPolicy.fromMap(Map<String, dynamic> map) {
-    return VolumeDataProtectionBackupPolicy(
-      backupPolicyId: pulumi.Input.fromValue(map['backupPolicyId'] as String),
-      backupVaultId: pulumi.Input.fromValue(map['backupVaultId'] as String),
-      policyEnabled: (() { final guardedValue = map['policyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupPolicyId: pulumi.decodeInput(
+        map['backupPolicyId'],
+        pulumi.decodeString,
+      ),
+      backupVaultId: pulumi.decodeInput(
+        map['backupVaultId'],
+        pulumi.decodeString,
+      ),
+      policyEnabled: pulumi.decodeOptionalInput(
+        map['policyEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

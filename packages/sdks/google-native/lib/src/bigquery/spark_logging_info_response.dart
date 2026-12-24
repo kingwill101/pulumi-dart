@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SparkLoggingInfoResponse {
+class const SparkLoggingInfoResponse({
   /// Project ID used for logging
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Resource type used for logging
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [SparkLoggingInfoResponse].
-  /// [project] Project ID used for logging
-  /// [resourceType] Resource type used for logging
-  const SparkLoggingInfoResponse({
-    required this.project,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': project,
-      'resourceType': resourceType,
-    };
+    return <String, dynamic>{'project': project, 'resourceType': resourceType};
   }
 
-  factory SparkLoggingInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SparkLoggingInfoResponse(
-      project: pulumi.Input.fromValue(map['project'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

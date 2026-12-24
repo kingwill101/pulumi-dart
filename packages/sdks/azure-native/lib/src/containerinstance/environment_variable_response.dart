@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The environment variable to set within the container instance.
-class EnvironmentVariableResponse {
+class const EnvironmentVariableResponse({
   /// The name of the environment variable.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value of the secure environment variable.
-  final pulumi.Input<String?>? secureValue;
+  final pulumi.Input<String?>? secureValue,
+
   /// The reference of the secure environment variable.
-  final pulumi.Input<String?>? secureValueReference;
+  final pulumi.Input<String?>? secureValueReference,
+
   /// The value of the environment variable.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [EnvironmentVariableResponse].
-  /// [name] The name of the environment variable.
-  /// [secureValue] The value of the secure environment variable.
-  /// [secureValueReference] The reference of the secure environment variable.
-  /// [value] The value of the environment variable.
-  const EnvironmentVariableResponse({
-    required this.name,
-    this.secureValue,
-    this.secureValueReference,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,12 +25,18 @@ class EnvironmentVariableResponse {
     };
   }
 
-  factory EnvironmentVariableResponse.fromMap(Map<String, dynamic> map) {
-    return EnvironmentVariableResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      secureValue: (() { final guardedValue = map['secureValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secureValueReference: (() { final guardedValue = map['secureValueReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      secureValue: pulumi.decodeOptionalInput(
+        map['secureValue'],
+        pulumi.decodeString,
+      ),
+      secureValueReference: pulumi.decodeOptionalInput(
+        map['secureValueReference'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

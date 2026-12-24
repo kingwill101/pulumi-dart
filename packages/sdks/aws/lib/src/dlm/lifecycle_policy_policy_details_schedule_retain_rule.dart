@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LifecyclePolicyPolicyDetailsScheduleRetainRule {
-  final pulumi.Input<int?>? count;
-  final pulumi.Input<int?>? interval;
-  final pulumi.Input<String?>? intervalUnit;
-
-  /// Creates a new [LifecyclePolicyPolicyDetailsScheduleRetainRule].
-  /// [count] Optional.
-  /// [interval] Optional.
-  /// [intervalUnit] Optional.
-  const LifecyclePolicyPolicyDetailsScheduleRetainRule({
-    this.count,
-    this.interval,
-    this.intervalUnit,
-  });
-
+class const LifecyclePolicyPolicyDetailsScheduleRetainRule({
+  final pulumi.Input<int?>? count,
+  final pulumi.Input<int?>? interval,
+  final pulumi.Input<String?>? intervalUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'count': ?count,
@@ -25,11 +15,14 @@ class LifecyclePolicyPolicyDetailsScheduleRetainRule {
     };
   }
 
-  factory LifecyclePolicyPolicyDetailsScheduleRetainRule.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyPolicyDetailsScheduleRetainRule(
-      count: (() { final guardedValue = map['count']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      intervalUnit: (() { final guardedValue = map['intervalUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeOptionalInput(map['count'], pulumi.decodeInt),
+      interval: pulumi.decodeOptionalInput(map['interval'], pulumi.decodeInt),
+      intervalUnit: pulumi.decodeOptionalInput(
+        map['intervalUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

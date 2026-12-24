@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'powershell72_module_args.dart';
 import 'powershell72_module_module_link.dart';
 import 'powershell72_module_state.dart';
@@ -252,10 +253,13 @@ import 'powershell72_module_state.dart';
 class Powershell72Module extends pulumi.CustomResource {
   /// The ID of Automation Account to manage this Watcher. Changing this forces a new Watcher to be created.
   late final pulumi.Output<String> automationAccountId;
+
   /// A `moduleLink` block as defined below.
   late final pulumi.Output<Powershell72ModuleModuleLink> moduleLink;
+
   /// Specifies the name of the Module. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -268,15 +272,27 @@ class Powershell72Module extends pulumi.CustomResource {
     Powershell72ModuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/powershell72Module:Powershell72Module',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/powershell72Module:Powershell72Module',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
-    moduleLink = registerOutput<Powershell72ModuleModuleLink>('moduleLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Powershell72ModuleModuleLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    moduleLink = registerOutput<Powershell72ModuleModuleLink>(
+      'moduleLink',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Powershell72ModuleModuleLink.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Powershell72Module] resource's state with the given [name] and [id].
@@ -298,15 +314,27 @@ class Powershell72Module extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/powershell72Module:Powershell72Module',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/powershell72Module:Powershell72Module',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
-    moduleLink = registerOutput<Powershell72ModuleModuleLink>('moduleLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Powershell72ModuleModuleLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    moduleLink = registerOutput<Powershell72ModuleModuleLink>(
+      'moduleLink',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Powershell72ModuleModuleLink.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Powershell72Module] resource.
@@ -319,8 +347,20 @@ class Powershell72Module extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
-    moduleLink = registerOutput<Powershell72ModuleModuleLink>('moduleLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Powershell72ModuleModuleLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    moduleLink = registerOutput<Powershell72ModuleModuleLink>(
+      'moduleLink',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Powershell72ModuleModuleLink.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

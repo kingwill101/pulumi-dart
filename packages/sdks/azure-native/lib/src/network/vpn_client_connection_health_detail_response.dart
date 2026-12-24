@@ -3,60 +3,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VPN client connection health detail.
-class VpnClientConnectionHealthDetailResponse {
+class const VpnClientConnectionHealthDetailResponse({
   /// The egress bytes per second.
-  final pulumi.Input<double> egressBytesTransferred;
+  required final pulumi.Input<double> egressBytesTransferred,
+
   /// The egress packets per second.
-  final pulumi.Input<double> egressPacketsTransferred;
+  required final pulumi.Input<double> egressPacketsTransferred,
+
   /// The ingress bytes per second.
-  final pulumi.Input<double> ingressBytesTransferred;
+  required final pulumi.Input<double> ingressBytesTransferred,
+
   /// The ingress packets per second.
-  final pulumi.Input<double> ingressPacketsTransferred;
+  required final pulumi.Input<double> ingressPacketsTransferred,
+
   /// The max band width.
-  final pulumi.Input<double> maxBandwidth;
+  required final pulumi.Input<double> maxBandwidth,
+
   /// The max packets transferred per second.
-  final pulumi.Input<double> maxPacketsPerSecond;
+  required final pulumi.Input<double> maxPacketsPerSecond,
+
   /// The assigned private Ip of a connected vpn client.
-  final pulumi.Input<String> privateIpAddress;
+  required final pulumi.Input<String> privateIpAddress,
+
   /// The public Ip of a connected vpn client.
-  final pulumi.Input<String> publicIpAddress;
+  required final pulumi.Input<String> publicIpAddress,
+
   /// The duration time of a connected vpn client.
-  final pulumi.Input<double> vpnConnectionDuration;
+  required final pulumi.Input<double> vpnConnectionDuration,
+
   /// The vpn client Id.
-  final pulumi.Input<String> vpnConnectionId;
+  required final pulumi.Input<String> vpnConnectionId,
+
   /// The start time of a connected vpn client.
-  final pulumi.Input<String> vpnConnectionTime;
+  required final pulumi.Input<String> vpnConnectionTime,
+
   /// The user name of a connected vpn client.
-  final pulumi.Input<String> vpnUserName;
-
-  /// Creates a new [VpnClientConnectionHealthDetailResponse].
-  /// [egressBytesTransferred] The egress bytes per second.
-  /// [egressPacketsTransferred] The egress packets per second.
-  /// [ingressBytesTransferred] The ingress bytes per second.
-  /// [ingressPacketsTransferred] The ingress packets per second.
-  /// [maxBandwidth] The max band width.
-  /// [maxPacketsPerSecond] The max packets transferred per second.
-  /// [privateIpAddress] The assigned private Ip of a connected vpn client.
-  /// [publicIpAddress] The public Ip of a connected vpn client.
-  /// [vpnConnectionDuration] The duration time of a connected vpn client.
-  /// [vpnConnectionId] The vpn client Id.
-  /// [vpnConnectionTime] The start time of a connected vpn client.
-  /// [vpnUserName] The user name of a connected vpn client.
-  const VpnClientConnectionHealthDetailResponse({
-    required this.egressBytesTransferred,
-    required this.egressPacketsTransferred,
-    required this.ingressBytesTransferred,
-    required this.ingressPacketsTransferred,
-    required this.maxBandwidth,
-    required this.maxPacketsPerSecond,
-    required this.privateIpAddress,
-    required this.publicIpAddress,
-    required this.vpnConnectionDuration,
-    required this.vpnConnectionId,
-    required this.vpnConnectionTime,
-    required this.vpnUserName,
-  });
-
+  required final pulumi.Input<String> vpnUserName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'egressBytesTransferred': egressBytesTransferred,
@@ -74,20 +57,53 @@ class VpnClientConnectionHealthDetailResponse {
     };
   }
 
-  factory VpnClientConnectionHealthDetailResponse.fromMap(Map<String, dynamic> map) {
-    return VpnClientConnectionHealthDetailResponse(
-      egressBytesTransferred: pulumi.Input.fromValue((map['egressBytesTransferred'] as num).toDouble()),
-      egressPacketsTransferred: pulumi.Input.fromValue((map['egressPacketsTransferred'] as num).toDouble()),
-      ingressBytesTransferred: pulumi.Input.fromValue((map['ingressBytesTransferred'] as num).toDouble()),
-      ingressPacketsTransferred: pulumi.Input.fromValue((map['ingressPacketsTransferred'] as num).toDouble()),
-      maxBandwidth: pulumi.Input.fromValue((map['maxBandwidth'] as num).toDouble()),
-      maxPacketsPerSecond: pulumi.Input.fromValue((map['maxPacketsPerSecond'] as num).toDouble()),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      publicIpAddress: pulumi.Input.fromValue(map['publicIpAddress'] as String),
-      vpnConnectionDuration: pulumi.Input.fromValue((map['vpnConnectionDuration'] as num).toDouble()),
-      vpnConnectionId: pulumi.Input.fromValue(map['vpnConnectionId'] as String),
-      vpnConnectionTime: pulumi.Input.fromValue(map['vpnConnectionTime'] as String),
-      vpnUserName: pulumi.Input.fromValue(map['vpnUserName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egressBytesTransferred: pulumi.decodeInput(
+        map['egressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      egressPacketsTransferred: pulumi.decodeInput(
+        map['egressPacketsTransferred'],
+        pulumi.decodeNumber,
+      ),
+      ingressBytesTransferred: pulumi.decodeInput(
+        map['ingressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      ingressPacketsTransferred: pulumi.decodeInput(
+        map['ingressPacketsTransferred'],
+        pulumi.decodeNumber,
+      ),
+      maxBandwidth: pulumi.decodeInput(
+        map['maxBandwidth'],
+        pulumi.decodeNumber,
+      ),
+      maxPacketsPerSecond: pulumi.decodeInput(
+        map['maxPacketsPerSecond'],
+        pulumi.decodeNumber,
+      ),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      publicIpAddress: pulumi.decodeInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
+      vpnConnectionDuration: pulumi.decodeInput(
+        map['vpnConnectionDuration'],
+        pulumi.decodeNumber,
+      ),
+      vpnConnectionId: pulumi.decodeInput(
+        map['vpnConnectionId'],
+        pulumi.decodeString,
+      ),
+      vpnConnectionTime: pulumi.decodeInput(
+        map['vpnConnectionTime'],
+        pulumi.decodeString,
+      ),
+      vpnUserName: pulumi.decodeInput(map['vpnUserName'], pulumi.decodeString),
     );
   }
 }

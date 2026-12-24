@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScalingPlanHostPool {
+class const ScalingPlanHostPool({
   /// The ID of the HostPool to assign the Scaling Plan to.
-  final pulumi.Input<String> hostpoolId;
+  required final pulumi.Input<String> hostpoolId,
+
   /// Specifies if the scaling plan is enabled or disabled for the HostPool.
-  final pulumi.Input<bool> scalingPlanEnabled;
-
-  /// Creates a new [ScalingPlanHostPool].
-  /// [hostpoolId] The ID of the HostPool to assign the Scaling Plan to.
-  /// [scalingPlanEnabled] Specifies if the scaling plan is enabled or disabled for the HostPool.
-  const ScalingPlanHostPool({
-    required this.hostpoolId,
-    required this.scalingPlanEnabled,
-  });
-
+  required final pulumi.Input<bool> scalingPlanEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostpoolId': hostpoolId,
@@ -23,10 +16,13 @@ class ScalingPlanHostPool {
     };
   }
 
-  factory ScalingPlanHostPool.fromMap(Map<String, dynamic> map) {
-    return ScalingPlanHostPool(
-      hostpoolId: pulumi.Input.fromValue(map['hostpoolId'] as String),
-      scalingPlanEnabled: pulumi.Input.fromValue(map['scalingPlanEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostpoolId: pulumi.decodeInput(map['hostpoolId'], pulumi.decodeString),
+      scalingPlanEnabled: pulumi.decodeInput(
+        map['scalingPlanEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams {
+class const RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams({
   /// Optional. Specifies the disk name.
-  final pulumi.Input<String?>? diskName;
+  final pulumi.Input<String?>? diskName,
+
   /// Optional. URL of the zone where the disk should be created.
-  final pulumi.Input<List<String>?>? replicaZones;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams].
-  /// [diskName] Optional. Specifies the disk name.
-  /// [replicaZones] Optional. URL of the zone where the disk should be created.
-  const RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams({
-    this.diskName,
-    this.replicaZones,
-  });
-
+  final pulumi.Input<List<String>?>? replicaZones,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskName': ?diskName,
@@ -23,10 +16,16 @@ class RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams {
     };
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesDiskInitializeParams(
-      diskName: (() { final guardedValue = map['diskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicaZones: (() { final guardedValue = map['replicaZones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskName: pulumi.decodeOptionalInput(
+        map['diskName'],
+        pulumi.decodeString,
+      ),
+      replicaZones: pulumi.decodeOptionalInput(
+        map['replicaZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

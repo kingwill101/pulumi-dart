@@ -1,68 +1,102 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cloud_exadata_infrastructure_property_customer_contact.dart';
 import 'get_cloud_exadata_infrastructure_property_exascale_config.dart';
 import 'get_cloud_exadata_infrastructure_property_maintenance_window.dart';
 
-class GetCloudExadataInfrastructureProperty {
+class const GetCloudExadataInfrastructureProperty({
   /// The requested number of additional storage servers activated for the
   /// Exadata Infrastructure.
-  final pulumi.Input<int> activatedStorageCount;
+  required final pulumi.Input<int> activatedStorageCount,
+
   /// The requested number of additional storage servers for the Exadata
   /// Infrastructure.
-  final pulumi.Input<int> additionalStorageCount;
+  required final pulumi.Input<int> additionalStorageCount,
+
   /// The available storage can be allocated to the Exadata Infrastructure
   /// resource, in gigabytes (GB).
-  final pulumi.Input<int> availableStorageSizeGb;
+  required final pulumi.Input<int> availableStorageSizeGb,
+
   /// The number of compute servers for the Exadata Infrastructure.
-  final pulumi.Input<int> computeCount;
+  required final pulumi.Input<int> computeCount,
+
   /// The number of enabled CPU cores.
-  final pulumi.Input<int> cpuCount;
+  required final pulumi.Input<int> cpuCount,
+
   /// The list of customer contacts.
-  final pulumi.Input<List<GetCloudExadataInfrastructurePropertyCustomerContact>> customerContacts;
+  required final pulumi.Input<
+    List<GetCloudExadataInfrastructurePropertyCustomerContact>
+  >
+  customerContacts,
+
   /// Size, in terabytes, of the DATA disk group.
-  final pulumi.Input<double> dataStorageSizeTb;
+  required final pulumi.Input<double> dataStorageSizeTb,
+
   /// The local node storage allocated in GBs.
-  final pulumi.Input<int> dbNodeStorageSizeGb;
+  required final pulumi.Input<int> dbNodeStorageSizeGb,
+
   /// The software version of the database servers (dom0) in the Exadata
   /// Infrastructure.
-  final pulumi.Input<String> dbServerVersion;
+  required final pulumi.Input<String> dbServerVersion,
+
   /// The Exascale configuration for the Exadata Infrastructure.
-  final pulumi.Input<List<GetCloudExadataInfrastructurePropertyExascaleConfig>> exascaleConfigs;
+  required final pulumi.Input<
+    List<GetCloudExadataInfrastructurePropertyExascaleConfig>
+  >
+  exascaleConfigs,
+
   /// Maintenance window as defined by Oracle.
   /// https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/MaintenanceWindow
-  final pulumi.Input<List<GetCloudExadataInfrastructurePropertyMaintenanceWindow>> maintenanceWindows;
+  required final pulumi.Input<
+    List<GetCloudExadataInfrastructurePropertyMaintenanceWindow>
+  >
+  maintenanceWindows,
+
   /// The total number of CPU cores available.
-  final pulumi.Input<int> maxCpuCount;
+  required final pulumi.Input<int> maxCpuCount,
+
   /// The total available DATA disk group size.
-  final pulumi.Input<double> maxDataStorageTb;
+  required final pulumi.Input<double> maxDataStorageTb,
+
   /// The total local node storage available in GBs.
-  final pulumi.Input<int> maxDbNodeStorageSizeGb;
+  required final pulumi.Input<int> maxDbNodeStorageSizeGb,
+
   /// The total memory available in GBs.
-  final pulumi.Input<int> maxMemoryGb;
+  required final pulumi.Input<int> maxMemoryGb,
+
   /// The memory allocated in GBs.
-  final pulumi.Input<int> memorySizeGb;
+  required final pulumi.Input<int> memorySizeGb,
+
   /// The monthly software version of the database servers (dom0)
   /// in the Exadata Infrastructure. Example: 20.1.15
-  final pulumi.Input<String> monthlyDbServerVersion;
+  required final pulumi.Input<String> monthlyDbServerVersion,
+
   /// The monthly software version of the storage servers (cells)
   /// in the Exadata Infrastructure. Example: 20.1.15
-  final pulumi.Input<String> monthlyStorageServerVersion;
+  required final pulumi.Input<String> monthlyStorageServerVersion,
+
   /// The OCID of the next maintenance run.
-  final pulumi.Input<String> nextMaintenanceRunId;
+  required final pulumi.Input<String> nextMaintenanceRunId,
+
   /// The time when the next maintenance run will occur.
-  final pulumi.Input<String> nextMaintenanceRunTime;
+  required final pulumi.Input<String> nextMaintenanceRunTime,
+
   /// The time when the next security maintenance run will occur.
-  final pulumi.Input<String> nextSecurityMaintenanceRunTime;
+  required final pulumi.Input<String> nextSecurityMaintenanceRunTime,
+
   /// Deep link to the OCI console to view this resource.
-  final pulumi.Input<String> ociUrl;
+  required final pulumi.Input<String> ociUrl,
+
   /// OCID of created infra.
   /// https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle
-  final pulumi.Input<String> ocid;
+  required final pulumi.Input<String> ocid,
+
   /// The shape of the Exadata Infrastructure. The shape determines the
   /// amount of CPU, storage, and memory resources allocated to the instance.
-  final pulumi.Input<String> shape;
+  required final pulumi.Input<String> shape,
+
   /// The current lifecycle state of the Exadata Infrastructure.
   /// Possible values:
   /// STATE_UNSPECIFIED
@@ -73,76 +107,19 @@ class GetCloudExadataInfrastructureProperty {
   /// TERMINATED
   /// FAILED
   /// MAINTENANCE_IN_PROGRESS
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The number of Cloud Exadata storage servers for the Exadata Infrastructure.
-  final pulumi.Input<int> storageCount;
+  required final pulumi.Input<int> storageCount,
+
   /// The software version of the storage servers (cells) in the Exadata
   /// Infrastructure.
-  final pulumi.Input<String> storageServerVersion;
+  required final pulumi.Input<String> storageServerVersion,
+
   /// The total storage allocated to the Exadata Infrastructure
   /// resource, in gigabytes (GB).
-  final pulumi.Input<int> totalStorageSizeGb;
-
-  /// Creates a new [GetCloudExadataInfrastructureProperty].
-  /// [activatedStorageCount] The requested number of additional storage servers activated for the
-  /// [additionalStorageCount] The requested number of additional storage servers for the Exadata
-  /// [availableStorageSizeGb] The available storage can be allocated to the Exadata Infrastructure
-  /// [computeCount] The number of compute servers for the Exadata Infrastructure.
-  /// [cpuCount] The number of enabled CPU cores.
-  /// [customerContacts] The list of customer contacts.
-  /// [dataStorageSizeTb] Size, in terabytes, of the DATA disk group.
-  /// [dbNodeStorageSizeGb] The local node storage allocated in GBs.
-  /// [dbServerVersion] The software version of the database servers (dom0) in the Exadata
-  /// [exascaleConfigs] The Exascale configuration for the Exadata Infrastructure.
-  /// [maintenanceWindows] Maintenance window as defined by Oracle.
-  /// [maxCpuCount] The total number of CPU cores available.
-  /// [maxDataStorageTb] The total available DATA disk group size.
-  /// [maxDbNodeStorageSizeGb] The total local node storage available in GBs.
-  /// [maxMemoryGb] The total memory available in GBs.
-  /// [memorySizeGb] The memory allocated in GBs.
-  /// [monthlyDbServerVersion] The monthly software version of the database servers (dom0)
-  /// [monthlyStorageServerVersion] The monthly software version of the storage servers (cells)
-  /// [nextMaintenanceRunId] The OCID of the next maintenance run.
-  /// [nextMaintenanceRunTime] The time when the next maintenance run will occur.
-  /// [nextSecurityMaintenanceRunTime] The time when the next security maintenance run will occur.
-  /// [ociUrl] Deep link to the OCI console to view this resource.
-  /// [ocid] OCID of created infra.
-  /// [shape] The shape of the Exadata Infrastructure. The shape determines the
-  /// [state] The current lifecycle state of the Exadata Infrastructure.
-  /// [storageCount] The number of Cloud Exadata storage servers for the Exadata Infrastructure.
-  /// [storageServerVersion] The software version of the storage servers (cells) in the Exadata
-  /// [totalStorageSizeGb] The total storage allocated to the Exadata Infrastructure
-  const GetCloudExadataInfrastructureProperty({
-    required this.activatedStorageCount,
-    required this.additionalStorageCount,
-    required this.availableStorageSizeGb,
-    required this.computeCount,
-    required this.cpuCount,
-    required this.customerContacts,
-    required this.dataStorageSizeTb,
-    required this.dbNodeStorageSizeGb,
-    required this.dbServerVersion,
-    required this.exascaleConfigs,
-    required this.maintenanceWindows,
-    required this.maxCpuCount,
-    required this.maxDataStorageTb,
-    required this.maxDbNodeStorageSizeGb,
-    required this.maxMemoryGb,
-    required this.memorySizeGb,
-    required this.monthlyDbServerVersion,
-    required this.monthlyStorageServerVersion,
-    required this.nextMaintenanceRunId,
-    required this.nextMaintenanceRunTime,
-    required this.nextSecurityMaintenanceRunTime,
-    required this.ociUrl,
-    required this.ocid,
-    required this.shape,
-    required this.state,
-    required this.storageCount,
-    required this.storageServerVersion,
-    required this.totalStorageSizeGb,
-  });
-
+  required final pulumi.Input<int> totalStorageSizeGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activatedStorageCount': activatedStorageCount,
@@ -150,12 +127,45 @@ class GetCloudExadataInfrastructureProperty {
       'availableStorageSizeGb': availableStorageSizeGb,
       'computeCount': computeCount,
       'cpuCount': cpuCount,
-      'customerContacts': pulumi.Input.mapInputValue<List<GetCloudExadataInfrastructurePropertyCustomerContact>, List<Map<String, dynamic>>>(customerContacts, (value) => pulumi.Input.encodeList<GetCloudExadataInfrastructurePropertyCustomerContact, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customerContacts':
+          pulumi.Input.mapInputValue<
+            List<GetCloudExadataInfrastructurePropertyCustomerContact>,
+            List<Map<String, dynamic>>
+          >(
+            customerContacts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCloudExadataInfrastructurePropertyCustomerContact,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dataStorageSizeTb': dataStorageSizeTb,
       'dbNodeStorageSizeGb': dbNodeStorageSizeGb,
       'dbServerVersion': dbServerVersion,
-      'exascaleConfigs': pulumi.Input.mapInputValue<List<GetCloudExadataInfrastructurePropertyExascaleConfig>, List<Map<String, dynamic>>>(exascaleConfigs, (value) => pulumi.Input.encodeList<GetCloudExadataInfrastructurePropertyExascaleConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'maintenanceWindows': pulumi.Input.mapInputValue<List<GetCloudExadataInfrastructurePropertyMaintenanceWindow>, List<Map<String, dynamic>>>(maintenanceWindows, (value) => pulumi.Input.encodeList<GetCloudExadataInfrastructurePropertyMaintenanceWindow, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exascaleConfigs':
+          pulumi.Input.mapInputValue<
+            List<GetCloudExadataInfrastructurePropertyExascaleConfig>,
+            List<Map<String, dynamic>>
+          >(
+            exascaleConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCloudExadataInfrastructurePropertyExascaleConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'maintenanceWindows':
+          pulumi.Input.mapInputValue<
+            List<GetCloudExadataInfrastructurePropertyMaintenanceWindow>,
+            List<Map<String, dynamic>>
+          >(
+            maintenanceWindows,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCloudExadataInfrastructurePropertyMaintenanceWindow,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'maxCpuCount': maxCpuCount,
       'maxDataStorageTb': maxDataStorageTb,
       'maxDbNodeStorageSizeGb': maxDbNodeStorageSizeGb,
@@ -176,36 +186,99 @@ class GetCloudExadataInfrastructureProperty {
     };
   }
 
-  factory GetCloudExadataInfrastructureProperty.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructureProperty(
-      activatedStorageCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['activatedStorageCount'])),
-      additionalStorageCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['additionalStorageCount'])),
-      availableStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['availableStorageSizeGb'])),
-      computeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['computeCount'])),
-      cpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpuCount'])),
-      customerContacts: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCloudExadataInfrastructurePropertyCustomerContact>(map['customerContacts']!, (value) => GetCloudExadataInfrastructurePropertyCustomerContact.fromMap((value as Map).cast<String, dynamic>()))),
-      dataStorageSizeTb: pulumi.Input.fromValue((map['dataStorageSizeTb'] as num).toDouble()),
-      dbNodeStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dbNodeStorageSizeGb'])),
-      dbServerVersion: pulumi.Input.fromValue(map['dbServerVersion'] as String),
-      exascaleConfigs: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCloudExadataInfrastructurePropertyExascaleConfig>(map['exascaleConfigs']!, (value) => GetCloudExadataInfrastructurePropertyExascaleConfig.fromMap((value as Map).cast<String, dynamic>()))),
-      maintenanceWindows: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCloudExadataInfrastructurePropertyMaintenanceWindow>(map['maintenanceWindows']!, (value) => GetCloudExadataInfrastructurePropertyMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>()))),
-      maxCpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxCpuCount'])),
-      maxDataStorageTb: pulumi.Input.fromValue((map['maxDataStorageTb'] as num).toDouble()),
-      maxDbNodeStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxDbNodeStorageSizeGb'])),
-      maxMemoryGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxMemoryGb'])),
-      memorySizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memorySizeGb'])),
-      monthlyDbServerVersion: pulumi.Input.fromValue(map['monthlyDbServerVersion'] as String),
-      monthlyStorageServerVersion: pulumi.Input.fromValue(map['monthlyStorageServerVersion'] as String),
-      nextMaintenanceRunId: pulumi.Input.fromValue(map['nextMaintenanceRunId'] as String),
-      nextMaintenanceRunTime: pulumi.Input.fromValue(map['nextMaintenanceRunTime'] as String),
-      nextSecurityMaintenanceRunTime: pulumi.Input.fromValue(map['nextSecurityMaintenanceRunTime'] as String),
-      ociUrl: pulumi.Input.fromValue(map['ociUrl'] as String),
-      ocid: pulumi.Input.fromValue(map['ocid'] as String),
-      shape: pulumi.Input.fromValue(map['shape'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      storageCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['storageCount'])),
-      storageServerVersion: pulumi.Input.fromValue(map['storageServerVersion'] as String),
-      totalStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalStorageSizeGb'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activatedStorageCount: pulumi.decodeInput(
+        map['activatedStorageCount'],
+        pulumi.decodeInt,
+      ),
+      additionalStorageCount: pulumi.decodeInput(
+        map['additionalStorageCount'],
+        pulumi.decodeInt,
+      ),
+      availableStorageSizeGb: pulumi.decodeInput(
+        map['availableStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      computeCount: pulumi.decodeInput(map['computeCount'], pulumi.decodeInt),
+      cpuCount: pulumi.decodeInput(map['cpuCount'], pulumi.decodeInt),
+      customerContacts: pulumi.decodeInput(
+        map['customerContacts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCloudExadataInfrastructurePropertyCustomerContact.fromMap,
+        ),
+      ),
+      dataStorageSizeTb: pulumi.decodeInput(
+        map['dataStorageSizeTb'],
+        pulumi.decodeNumber,
+      ),
+      dbNodeStorageSizeGb: pulumi.decodeInput(
+        map['dbNodeStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      dbServerVersion: pulumi.decodeInput(
+        map['dbServerVersion'],
+        pulumi.decodeString,
+      ),
+      exascaleConfigs: pulumi.decodeInput(
+        map['exascaleConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCloudExadataInfrastructurePropertyExascaleConfig.fromMap,
+        ),
+      ),
+      maintenanceWindows: pulumi.decodeInput(
+        map['maintenanceWindows'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCloudExadataInfrastructurePropertyMaintenanceWindow.fromMap,
+        ),
+      ),
+      maxCpuCount: pulumi.decodeInput(map['maxCpuCount'], pulumi.decodeInt),
+      maxDataStorageTb: pulumi.decodeInput(
+        map['maxDataStorageTb'],
+        pulumi.decodeNumber,
+      ),
+      maxDbNodeStorageSizeGb: pulumi.decodeInput(
+        map['maxDbNodeStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      maxMemoryGb: pulumi.decodeInput(map['maxMemoryGb'], pulumi.decodeInt),
+      memorySizeGb: pulumi.decodeInput(map['memorySizeGb'], pulumi.decodeInt),
+      monthlyDbServerVersion: pulumi.decodeInput(
+        map['monthlyDbServerVersion'],
+        pulumi.decodeString,
+      ),
+      monthlyStorageServerVersion: pulumi.decodeInput(
+        map['monthlyStorageServerVersion'],
+        pulumi.decodeString,
+      ),
+      nextMaintenanceRunId: pulumi.decodeInput(
+        map['nextMaintenanceRunId'],
+        pulumi.decodeString,
+      ),
+      nextMaintenanceRunTime: pulumi.decodeInput(
+        map['nextMaintenanceRunTime'],
+        pulumi.decodeString,
+      ),
+      nextSecurityMaintenanceRunTime: pulumi.decodeInput(
+        map['nextSecurityMaintenanceRunTime'],
+        pulumi.decodeString,
+      ),
+      ociUrl: pulumi.decodeInput(map['ociUrl'], pulumi.decodeString),
+      ocid: pulumi.decodeInput(map['ocid'], pulumi.decodeString),
+      shape: pulumi.decodeInput(map['shape'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      storageCount: pulumi.decodeInput(map['storageCount'], pulumi.decodeInt),
+      storageServerVersion: pulumi.decodeInput(
+        map['storageServerVersion'],
+        pulumi.decodeString,
+      ),
+      totalStorageSizeGb: pulumi.decodeInput(
+        map['totalStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

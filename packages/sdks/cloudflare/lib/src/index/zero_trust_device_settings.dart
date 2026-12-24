@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_settings_args.dart';
 import 'zero_trust_device_settings_state.dart';
 
@@ -183,22 +184,31 @@ import 'zero_trust_device_settings_state.dart';
 /// ```
 class ZeroTrustDeviceSettings extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Sets the time limit, in seconds, that a user can use an override code to bypass WARP.
   late final pulumi.Output<double> disableForTime;
+
   /// Controls whether the external emergency disconnect feature is enabled.
   late final pulumi.Output<bool> externalEmergencySignalEnabled;
+
   /// The SHA256 fingerprint (64 hexadecimal characters) of the HTTPS server certificate for the external*emergency*signal_url. If provided, the WARP client will use this value to verify the server's identity. The device will ignore any response if the server's certificate fingerprint does not exactly match this value.
   late final pulumi.Output<String> externalEmergencySignalFingerprint;
+
   /// The interval at which the WARP client fetches the emergency disconnect signal, formatted as a duration string (e.g., "5m", "2m30s", "1h"). Minimum 30 seconds.
   late final pulumi.Output<String> externalEmergencySignalInterval;
+
   /// The HTTPS URL from which to fetch the emergency disconnect signal. Must use HTTPS and have an IPv4 or IPv6 address as the host.
   late final pulumi.Output<String> externalEmergencySignalUrl;
+
   /// Enable gateway proxy filtering on TCP.
   late final pulumi.Output<bool> gatewayProxyEnabled;
+
   /// Enable gateway proxy filtering on UDP.
   late final pulumi.Output<bool> gatewayUdpProxyEnabled;
+
   /// Enable installation of cloudflare managed root certificate.
   late final pulumi.Output<bool> rootCertificateInstallationEnabled;
+
   /// Enable using CGNAT virtual IPv4.
   late final pulumi.Output<bool> useZtVirtualIp;
 
@@ -211,20 +221,30 @@ class ZeroTrustDeviceSettings extends pulumi.CustomResource {
     ZeroTrustDeviceSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     disableForTime = registerOutput<double>('disableForTime');
-    externalEmergencySignalEnabled = registerOutput<bool>('externalEmergencySignalEnabled');
-    externalEmergencySignalFingerprint = registerOutput<String>('externalEmergencySignalFingerprint');
-    externalEmergencySignalInterval = registerOutput<String>('externalEmergencySignalInterval');
-    externalEmergencySignalUrl = registerOutput<String>('externalEmergencySignalUrl');
+    externalEmergencySignalEnabled = registerOutput<bool>(
+      'externalEmergencySignalEnabled',
+    );
+    externalEmergencySignalFingerprint = registerOutput<String>(
+      'externalEmergencySignalFingerprint',
+    );
+    externalEmergencySignalInterval = registerOutput<String>(
+      'externalEmergencySignalInterval',
+    );
+    externalEmergencySignalUrl = registerOutput<String>(
+      'externalEmergencySignalUrl',
+    );
     gatewayProxyEnabled = registerOutput<bool>('gatewayProxyEnabled');
     gatewayUdpProxyEnabled = registerOutput<bool>('gatewayUdpProxyEnabled');
-    rootCertificateInstallationEnabled = registerOutput<bool>('rootCertificateInstallationEnabled');
+    rootCertificateInstallationEnabled = registerOutput<bool>(
+      'rootCertificateInstallationEnabled',
+    );
     useZtVirtualIp = registerOutput<bool>('useZtVirtualIp');
   }
 
@@ -247,20 +267,30 @@ class ZeroTrustDeviceSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     disableForTime = registerOutput<double>('disableForTime');
-    externalEmergencySignalEnabled = registerOutput<bool>('externalEmergencySignalEnabled');
-    externalEmergencySignalFingerprint = registerOutput<String>('externalEmergencySignalFingerprint');
-    externalEmergencySignalInterval = registerOutput<String>('externalEmergencySignalInterval');
-    externalEmergencySignalUrl = registerOutput<String>('externalEmergencySignalUrl');
+    externalEmergencySignalEnabled = registerOutput<bool>(
+      'externalEmergencySignalEnabled',
+    );
+    externalEmergencySignalFingerprint = registerOutput<String>(
+      'externalEmergencySignalFingerprint',
+    );
+    externalEmergencySignalInterval = registerOutput<String>(
+      'externalEmergencySignalInterval',
+    );
+    externalEmergencySignalUrl = registerOutput<String>(
+      'externalEmergencySignalUrl',
+    );
     gatewayProxyEnabled = registerOutput<bool>('gatewayProxyEnabled');
     gatewayUdpProxyEnabled = registerOutput<bool>('gatewayUdpProxyEnabled');
-    rootCertificateInstallationEnabled = registerOutput<bool>('rootCertificateInstallationEnabled');
+    rootCertificateInstallationEnabled = registerOutput<bool>(
+      'rootCertificateInstallationEnabled',
+    );
     useZtVirtualIp = registerOutput<bool>('useZtVirtualIp');
   }
 
@@ -275,13 +305,23 @@ class ZeroTrustDeviceSettings extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     disableForTime = registerOutput<double>('disableForTime');
-    externalEmergencySignalEnabled = registerOutput<bool>('externalEmergencySignalEnabled');
-    externalEmergencySignalFingerprint = registerOutput<String>('externalEmergencySignalFingerprint');
-    externalEmergencySignalInterval = registerOutput<String>('externalEmergencySignalInterval');
-    externalEmergencySignalUrl = registerOutput<String>('externalEmergencySignalUrl');
+    externalEmergencySignalEnabled = registerOutput<bool>(
+      'externalEmergencySignalEnabled',
+    );
+    externalEmergencySignalFingerprint = registerOutput<String>(
+      'externalEmergencySignalFingerprint',
+    );
+    externalEmergencySignalInterval = registerOutput<String>(
+      'externalEmergencySignalInterval',
+    );
+    externalEmergencySignalUrl = registerOutput<String>(
+      'externalEmergencySignalUrl',
+    );
     gatewayProxyEnabled = registerOutput<bool>('gatewayProxyEnabled');
     gatewayUdpProxyEnabled = registerOutput<bool>('gatewayUdpProxyEnabled');
-    rootCertificateInstallationEnabled = registerOutput<bool>('rootCertificateInstallationEnabled');
+    rootCertificateInstallationEnabled = registerOutput<bool>(
+      'rootCertificateInstallationEnabled',
+    );
     useZtVirtualIp = registerOutput<bool>('useZtVirtualIp');
   }
 }

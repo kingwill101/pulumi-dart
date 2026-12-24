@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monetization_rules_args.dart';
 import 'monetization_rules_rule.dart';
 import 'monetization_rules_state.dart';
@@ -187,6 +188,7 @@ import 'monetization_rules_state.dart';
 class MonetizationRules extends pulumi.CustomResource {
   /// Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment.
   late final pulumi.Output<List<MonetizationRulesRule>> rules;
+
   /// The unique ID of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -199,12 +201,19 @@ class MonetizationRules extends pulumi.CustomResource {
     MonetizationRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/monetizationRules:MonetizationRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    rules = registerOutput<List<MonetizationRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonetizationRulesRule>(guardedValue, (value) => MonetizationRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/monetizationRules:MonetizationRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    rules = registerOutput<List<MonetizationRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonetizationRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -227,12 +236,19 @@ class MonetizationRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/monetizationRules:MonetizationRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<MonetizationRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonetizationRulesRule>(guardedValue, (value) => MonetizationRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/monetizationRules:MonetizationRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<MonetizationRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonetizationRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -245,7 +261,14 @@ class MonetizationRules extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<MonetizationRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonetizationRulesRule>(guardedValue, (value) => MonetizationRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<MonetizationRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonetizationRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

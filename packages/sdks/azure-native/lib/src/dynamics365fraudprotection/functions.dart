@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_details_args.dart';
 import 'get_instance_details_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetInstanceDetailsResult> getInstanceDetailsOutput(
   GetInstanceDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dynamics365fraudprotection:getInstanceDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dynamics365fraudprotection:getInstanceDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceDetailsResult.fromMap);
 }

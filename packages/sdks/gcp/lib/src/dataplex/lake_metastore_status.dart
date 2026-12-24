@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LakeMetastoreStatus {
+class const LakeMetastoreStatus({
   /// The URI of the endpoint used to access the Metastore service.
-  final pulumi.Input<String?>? endpoint;
+  final pulumi.Input<String?>? endpoint,
+
   /// Additional information about the current status.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Output only. Current state of the lake. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Output only. The time when the lake was last updated.
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [LakeMetastoreStatus].
-  /// [endpoint] The URI of the endpoint used to access the Metastore service.
-  /// [message] Additional information about the current status.
-  /// [state] Output only. Current state of the lake. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
-  /// [updateTime] Output only. The time when the lake was last updated.
-  const LakeMetastoreStatus({
-    this.endpoint,
-    this.message,
-    this.state,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': ?endpoint,
@@ -33,12 +24,18 @@ class LakeMetastoreStatus {
     };
   }
 
-  factory LakeMetastoreStatus.fromMap(Map<String, dynamic> map) {
-    return LakeMetastoreStatus(
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

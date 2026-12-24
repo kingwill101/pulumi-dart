@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Published upcoming future maintenance schedule.
-class MaintenanceScheduleResponse {
+class const MaintenanceScheduleResponse({
   /// The scheduled end time for the maintenance.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// The scheduled start time for the maintenance.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [MaintenanceScheduleResponse].
-  /// [endTime] The scheduled end time for the maintenance.
-  /// [startTime] The scheduled start time for the maintenance.
-  const MaintenanceScheduleResponse({
-    required this.endTime,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': endTime,
-      'startTime': startTime,
-    };
+    return <String, dynamic>{'endTime': endTime, 'startTime': startTime};
   }
 
-  factory MaintenanceScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return MaintenanceScheduleResponse(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

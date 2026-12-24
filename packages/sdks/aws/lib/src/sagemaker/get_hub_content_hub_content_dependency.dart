@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetHubContentHubContentDependency {
+class const GetHubContentHubContentDependency({
   /// Hub content dependency copy path.
-  final pulumi.Input<String> dependencyCopyPath;
+  required final pulumi.Input<String> dependencyCopyPath,
+
   /// Hub content dependency origin path.
-  final pulumi.Input<String> dependencyOriginPath;
-
-  /// Creates a new [GetHubContentHubContentDependency].
-  /// [dependencyCopyPath] Hub content dependency copy path.
-  /// [dependencyOriginPath] Hub content dependency origin path.
-  const GetHubContentHubContentDependency({
-    required this.dependencyCopyPath,
-    required this.dependencyOriginPath,
-  });
-
+  required final pulumi.Input<String> dependencyOriginPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dependencyCopyPath': dependencyCopyPath,
@@ -23,10 +16,16 @@ class GetHubContentHubContentDependency {
     };
   }
 
-  factory GetHubContentHubContentDependency.fromMap(Map<String, dynamic> map) {
-    return GetHubContentHubContentDependency(
-      dependencyCopyPath: pulumi.Input.fromValue(map['dependencyCopyPath'] as String),
-      dependencyOriginPath: pulumi.Input.fromValue(map['dependencyOriginPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dependencyCopyPath: pulumi.decodeInput(
+        map['dependencyCopyPath'],
+        pulumi.decodeString,
+      ),
+      dependencyOriginPath: pulumi.decodeInput(
+        map['dependencyOriginPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

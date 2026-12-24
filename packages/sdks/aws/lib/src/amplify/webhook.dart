@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'webhook_args.dart';
 import 'webhook_state.dart';
 
@@ -203,14 +204,19 @@ import 'webhook_state.dart';
 class Webhook extends pulumi.CustomResource {
   /// Unique ID for an Amplify app.
   late final pulumi.Output<String> appId;
+
   /// ARN for the webhook.
   late final pulumi.Output<String> arn;
+
   /// Name for a branch that is part of the Amplify app.
   late final pulumi.Output<String> branchName;
+
   /// Description for a webhook.
   late final pulumi.Output<String?> description;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// URL of the webhook.
   late final pulumi.Output<String> url;
 
@@ -223,11 +229,11 @@ class Webhook extends pulumi.CustomResource {
     WebhookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amplify/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:amplify/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     appId = registerOutput<String>('appId');
     arn = registerOutput<String>('arn');
     branchName = registerOutput<String>('branchName');
@@ -255,11 +261,11 @@ class Webhook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amplify/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:amplify/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String>('appId');
     arn = registerOutput<String>('arn');
     branchName = registerOutput<String>('branchName');

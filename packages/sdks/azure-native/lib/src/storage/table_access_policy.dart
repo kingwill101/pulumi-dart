@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Table Access Policy Properties Object.
-class TableAccessPolicy {
+class const TableAccessPolicy({
   /// Expiry time of the access policy
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// Required. List of abbreviated permissions. Supported permission values include 'r','a','u','d'
-  final pulumi.Input<String> permission;
+  required final pulumi.Input<String> permission,
+
   /// Start time of the access policy
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [TableAccessPolicy].
-  /// [expiryTime] Expiry time of the access policy
-  /// [permission] Required. List of abbreviated permissions. Supported permission values include 'r','a','u','d'
-  /// [startTime] Start time of the access policy
-  const TableAccessPolicy({
-    this.expiryTime,
-    required this.permission,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expiryTime': ?expiryTime,
@@ -29,11 +21,17 @@ class TableAccessPolicy {
     };
   }
 
-  factory TableAccessPolicy.fromMap(Map<String, dynamic> map) {
-    return TableAccessPolicy(
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      permission: pulumi.Input.fromValue(map['permission'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      permission: pulumi.decodeInput(map['permission'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

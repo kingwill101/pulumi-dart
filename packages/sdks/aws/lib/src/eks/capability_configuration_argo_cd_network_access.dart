@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CapabilityConfigurationArgoCdNetworkAccess {
+class const CapabilityConfigurationArgoCdNetworkAccess({
   /// VPC Endpoint IDs.
-  final pulumi.Input<List<String>?>? vpceIds;
-
-  /// Creates a new [CapabilityConfigurationArgoCdNetworkAccess].
-  /// [vpceIds] VPC Endpoint IDs.
-  const CapabilityConfigurationArgoCdNetworkAccess({
-    this.vpceIds,
-  });
-
+  final pulumi.Input<List<String>?>? vpceIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vpceIds': ?vpceIds,
-    };
+    return <String, dynamic>{'vpceIds': ?vpceIds};
   }
 
-  factory CapabilityConfigurationArgoCdNetworkAccess.fromMap(Map<String, dynamic> map) {
-    return CapabilityConfigurationArgoCdNetworkAccess(
-      vpceIds: (() { final guardedValue = map['vpceIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vpceIds: pulumi.decodeOptionalInput(
+        map['vpceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

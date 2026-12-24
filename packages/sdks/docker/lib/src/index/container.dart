@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_args.dart';
 import 'container_capabilities.dart';
 import 'container_device.dart';
@@ -355,158 +356,235 @@ import 'container_volume.dart';
 class Container extends pulumi.CustomResource {
   /// If `true` attach to the container after its creation and waits the end of its execution. Defaults to `false`.
   late final pulumi.Output<bool?> attach;
+
   /// The network bridge of the container as read from its NetworkSettings.
   late final pulumi.Output<String> bridge;
+
   /// Add or drop certain linux capabilities.
   late final pulumi.Output<ContainerCapabilities?> capabilities;
+
   /// Optional parent cgroup for the container
   late final pulumi.Output<String?> cgroupParent;
+
   /// Cgroup namespace mode to use for the container. Possible values are: `private`, `host`.
   late final pulumi.Output<String?> cgroupnsMode;
+
   /// The command to use to start the container. For example, to run `/usr/bin/myprogram -f baz.conf` set the command to be `["/usr/bin/myprogram","-f","baz.conf"]`.
   late final pulumi.Output<List<String>> command;
+
   /// The logs of the container if its execution is done (`attach` must be disabled).
   late final pulumi.Output<String> containerLogs;
+
   /// The total number of milliseconds to wait for the container to reach status 'running'
   late final pulumi.Output<int?> containerReadRefreshTimeoutMilliseconds;
+
   /// Specify the CPU CFS scheduler period (in microseconds), which is used alongside `cpu-quota`. Is ignored if `cpus` is set.
   late final pulumi.Output<int?> cpuPeriod;
+
   /// Impose a CPU CFS quota on the container (in microseconds). The number of microseconds per `cpu-period` that the container is limited to before throttled. Is ignored if `cpus` is set.
   late final pulumi.Output<int?> cpuQuota;
+
   /// A comma-separated list or hyphen-separated range of CPUs a container can use, e.g. `0-1`.
   late final pulumi.Output<String?> cpuSet;
+
   /// CPU shares (relative weight) for the container.
   late final pulumi.Output<int?> cpuShares;
+
   /// Specify how much of the available CPU resources a container can use. e.g a value of 1.5 means the container is guaranteed at most one and a half of the CPUs. Has precedence over `cpuPeriod` and `cpuQuota`.
   late final pulumi.Output<String?> cpus;
+
   /// If defined will attempt to stop the container before destroying. Container will be destroyed after `n` seconds or on successful stop.
   late final pulumi.Output<int?> destroyGraceSeconds;
+
   /// Cgroup rules to allow access to classes of devices without binding specific device nodes.
   late final pulumi.Output<List<String>?> deviceCgroupRules;
+
   /// Limit read rate (bytes per second) from a device. This is the equivalent to repeating `--device-read-bps` for `docker run`.
   late final pulumi.Output<List<ContainerDeviceReadBp>?> deviceReadBps;
+
   /// Limit read rate (IO per second) from a device. This is the equivalent to repeating `--device-read-iops` for `docker run`.
   late final pulumi.Output<List<ContainerDeviceReadIop>?> deviceReadIops;
+
   /// Device requests for the container, such as CDI devices (e.g., `nvidia.com/gpu=all`) or GPU requests. This is the equivalent to using the `--device` flag for CDI devices in `docker run`.
   late final pulumi.Output<List<ContainerDeviceRequest>?> deviceRequests;
+
   /// Limit write rate (bytes per second) to a device. This is the equivalent to repeating `--device-write-bps` for `docker run`.
   late final pulumi.Output<List<ContainerDeviceWriteBp>?> deviceWriteBps;
+
   /// Limit write rate (IO per second) to a device. This is the equivalent to repeating `--device-write-iops` for `docker run`.
   late final pulumi.Output<List<ContainerDeviceWriteIop>?> deviceWriteIops;
+
   /// Bind traditional devices to the container (e.g., `/dev/nvidia0`). For CDI devices, use `deviceRequests` instead.
   late final pulumi.Output<List<ContainerDevice>?> devices;
+
   /// DNS servers to use.
   late final pulumi.Output<List<String>?> dns;
+
   /// DNS options used by the DNS provider(s), see `resolv.conf` documentation for valid list of options.
   late final pulumi.Output<List<String>?> dnsOpts;
+
   /// DNS search domains that are used when bare unqualified hostnames are used inside of the container.
   late final pulumi.Output<List<String>?> dnsSearches;
+
   /// Domain name of the container.
   late final pulumi.Output<String?> domainname;
+
   /// The command to use as the Entrypoint for the container. The Entrypoint allows you to configure a container to run as an executable. For example, to run `/usr/bin/myprogram` when starting a container, set the entrypoint to be `"/usr/bin/myprogram"]`.
   late final pulumi.Output<List<String>> entrypoints;
+
   /// Environment variables to set in the form of `KEY=VALUE`, e.g. `DEBUG=0`
   late final pulumi.Output<List<String>> envs;
+
   /// The exit code of the container if its execution is done (`mustRun` must be disabled).
   late final pulumi.Output<int> exitCode;
+
   /// GPU devices to add to the container. Supported values are `all` or `device=&lt;id[,id...]&gt;`, for example `device=0,2` or `device=GPU-3a23c669-1f69-c64e-cf85-44e9b07e7a2a`.
   late final pulumi.Output<String?> gpus;
+
   /// Additional groups for the container user
   late final pulumi.Output<List<String>?> groupAdds;
+
   /// A test to perform to check that the container is healthy
   late final pulumi.Output<ContainerHealthcheck> healthcheck;
+
   /// Hostname of the container.
   late final pulumi.Output<String> hostname;
+
   /// Additional hosts to add to the container.
   late final pulumi.Output<List<ContainerHost>?> hosts;
+
   /// The ID of the image to back this container. The easiest way to get this value is to use the `imageId` attribute of the `docker.RemoteImage` resource as is shown in the example.
   late final pulumi.Output<String> image;
+
   /// Configured whether an init process should be injected for this container. If unset this will default to the `dockerd` defaults.
   late final pulumi.Output<bool> init;
+
   /// IPC sharing mode for the container. Possible values are: `none`, `private`, `shareable`, `container:&lt;name|id&gt;` or `host`.
   late final pulumi.Output<String> ipcMode;
+
   /// User-defined key/value metadata
   late final pulumi.Output<List<ContainerLabel>> labels;
+
   /// The logging driver to use for the container.
   late final pulumi.Output<String> logDriver;
+
   /// Key/value pairs to use as options for the logging driver.
   late final pulumi.Output<Map<String, String>?> logOpts;
+
   /// Save the container logs (`attach` must be enabled). Defaults to `false`.
   late final pulumi.Output<bool?> logs;
+
   /// The maximum amount of times to an attempt a restart when `restart` is set to 'on-failure'.
   late final pulumi.Output<int?> maxRetryCount;
+
   /// The memory limit for the container in MBs.
   late final pulumi.Output<int?> memory;
+
   /// The memory-resveration for the container in MBs. Defaults to 0. Allows you to specify a soft limit smaller than `memory` which is activated when Docker detects contention or low memory on the host machine. If you use `memory-reservation`, it must be set lower than `memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.
   late final pulumi.Output<int?> memoryReservation;
+
   /// The total memory limit (memory + swap) for the container in MBs. This setting may compute to `-1` after `pulumi up` if the target host doesn't support memory swap, when that is the case docker will use a soft limitation.
   late final pulumi.Output<int?> memorySwap;
+
   /// Specification for mounts to be added to containers created as part of the service.
   late final pulumi.Output<List<ContainerMount>?> mounts;
+
   /// If `true`, then the Docker container will be kept running. If `false`, Terraform leaves the container alone. This attribute is also used to trigger a restart of a stopped container. If your container is stopped, Terraform will set `mustRun` to `false` and this will trigger a change. Defaults to `true`.
   late final pulumi.Output<bool?> mustRun;
+
   /// The name of the container.
   late final pulumi.Output<String> name;
+
   /// The data of the networks the container is connected to.
   late final pulumi.Output<List<ContainerNetworkData>> networkDatas;
+
   /// Network mode of the container. Defaults to `bridge`. If your host OS is any other OS, you need to set this value explicitly, e.g. `nat` when your container will be running on an Windows host. See https://docs.docker.com/engine/network/ for more information.
   late final pulumi.Output<String?> networkMode;
+
   /// The networks the container is attached to. This is the equivalent to the `--network` option of `docker run`
   late final pulumi.Output<List<ContainerNetworksAdvanced>?> networksAdvanced;
+
   /// The PID (Process) Namespace mode for the container. Either `container:&lt;name|id&gt;` or `host`.
   late final pulumi.Output<String?> pidMode;
+
   /// Platform in the format `os[/arch[/variant]]` used for image lookup and container runtime, for example `linux/amd64`.
   late final pulumi.Output<String> platform;
+
   /// Publish a container's port(s) to the host.
   late final pulumi.Output<List<ContainerPort>?> ports;
+
   /// If `true`, the container runs in privileged mode.
   late final pulumi.Output<bool?> privileged;
+
   /// Publish all ports of the container.
   late final pulumi.Output<bool?> publishAllPorts;
+
   /// If `true`, the container will be started as readonly. Defaults to `false`.
   late final pulumi.Output<bool?> readOnly;
+
   /// If `true`, it will remove anonymous volumes associated with the container. Defaults to `true`.
   late final pulumi.Output<bool?> removeVolumes;
+
   /// The restart policy for the container. Must be one of 'no', 'on-failure', 'always', 'unless-stopped'. Defaults to `no`.
   late final pulumi.Output<String?> restart;
+
   /// If `true`, then the container will be automatically removed when it exits. Defaults to `false`.
   late final pulumi.Output<bool?> rm;
+
   /// Runtime to use for the container.
   late final pulumi.Output<String> runtime;
+
   /// List of string values to customize labels for MLS systems, such as SELinux. See https://docs.docker.com/engine/reference/run/#security-configuration.
   late final pulumi.Output<List<String>> securityOpts;
+
   /// Size of `/dev/shm` in MBs.
   late final pulumi.Output<int> shmSize;
+
   /// If `true`, then the Docker container will be started after creation. If `false`, then the container is only created. Defaults to `true`.
   late final pulumi.Output<bool?> start;
+
   /// If `true`, keep STDIN open even if not attached (`docker run -i`). Defaults to `false`.
   late final pulumi.Output<bool?> stdinOpen;
+
   /// Signal to stop a container (default `SIGTERM`).
   late final pulumi.Output<String> stopSignal;
+
   /// Timeout (in seconds) to stop a container.
   late final pulumi.Output<int> stopTimeout;
+
   /// Key/value pairs for the storage driver options, e.g. `size`: `120G`
   late final pulumi.Output<Map<String, String>?> storageOpts;
+
   /// A map of kernel parameters (sysctls) to set in the container.
   late final pulumi.Output<Map<String, String>?> sysctls;
+
   /// A map of container directories which should be replaced by `tmpfs mounts`, and their corresponding mount options.
   late final pulumi.Output<Map<String, String>?> tmpfs;
+
   /// If `true`, allocate a pseudo-tty (`docker run -t`). Defaults to `false`.
   late final pulumi.Output<bool?> tty;
+
   /// Ulimit options to add.
   late final pulumi.Output<List<ContainerUlimit>?> ulimits;
+
   /// Specifies files to upload to the container before starting it. Only one of `content` or `contentBase64` can be set and at least one of them has to be set.
   late final pulumi.Output<List<ContainerUpload>?> uploads;
+
   /// User used for run the first process. Format is `user` or `user:group` which user and group can be passed literally or by name.
   late final pulumi.Output<String?> user;
+
   /// Sets the usernamespace mode for the container when usernamespace remapping option is enabled.
   late final pulumi.Output<String?> usernsMode;
+
   /// Spec for mounting volumes in the container.
   late final pulumi.Output<List<ContainerVolume>?> volumes;
+
   /// If `true`, then the Docker container is waited for being healthy state after creation. This requires your container to have a healthcheck, otherwise this provider will error. If `false`, then the container health state is not checked. Defaults to `false`.
   late final pulumi.Output<bool?> wait;
+
   /// The timeout in seconds to wait the container to be healthy after creation. Defaults to `60`.
   late final pulumi.Output<int?> waitTimeout;
+
   /// The working directory for commands to run in.
   late final pulumi.Output<String?> workingDir;
 
@@ -519,64 +597,206 @@ class Container extends pulumi.CustomResource {
     ContainerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/container:Container',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
-        ) {
+         'docker:index/container:Container',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
+       ) {
     attach = registerOutput<bool?>('attach');
     bridge = registerOutput<String>('bridge');
-    capabilities = registerOutput<ContainerCapabilities?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<ContainerCapabilities?>(
+      'capabilities',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerCapabilities.fromMap),
+    );
     cgroupParent = registerOutput<String?>('cgroupParent');
     cgroupnsMode = registerOutput<String?>('cgroupnsMode');
-    command = registerOutput<List<String>>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    command = registerOutput<List<String>>(
+      'command',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerLogs = registerOutput<String>('containerLogs');
-    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>('containerReadRefreshTimeoutMilliseconds');
+    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>(
+      'containerReadRefreshTimeoutMilliseconds',
+    );
     cpuPeriod = registerOutput<int?>('cpuPeriod');
     cpuQuota = registerOutput<int?>('cpuQuota');
     cpuSet = registerOutput<String?>('cpuSet');
     cpuShares = registerOutput<int?>('cpuShares');
     cpus = registerOutput<String?>('cpus');
     destroyGraceSeconds = registerOutput<int?>('destroyGraceSeconds');
-    deviceCgroupRules = registerOutput<List<String>?>('deviceCgroupRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>('deviceReadBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadBp>(guardedValue, (value) => ContainerDeviceReadBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>('deviceReadIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadIop>(guardedValue, (value) => ContainerDeviceReadIop.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>('deviceRequests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceRequest>(guardedValue, (value) => ContainerDeviceRequest.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>('deviceWriteBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteBp>(guardedValue, (value) => ContainerDeviceWriteBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>('deviceWriteIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteIop>(guardedValue, (value) => ContainerDeviceWriteIop.fromMap((value as Map).cast<String, dynamic>())); });
-    devices = registerOutput<List<ContainerDevice>?>('devices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDevice>(guardedValue, (value) => ContainerDevice.fromMap((value as Map).cast<String, dynamic>())); });
-    dns = registerOutput<List<String>?>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsOpts = registerOutput<List<String>?>('dnsOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsSearches = registerOutput<List<String>?>('dnsSearches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deviceCgroupRules = registerOutput<List<String>?>(
+      'deviceCgroupRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>(
+      'deviceReadBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadBp.fromMap),
+      ),
+    );
+    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>(
+      'deviceReadIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadIop.fromMap),
+      ),
+    );
+    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>(
+      'deviceRequests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceRequest.fromMap),
+      ),
+    );
+    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>(
+      'deviceWriteBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteBp.fromMap),
+      ),
+    );
+    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>(
+      'deviceWriteIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteIop.fromMap),
+      ),
+    );
+    devices = registerOutput<List<ContainerDevice>?>(
+      'devices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerDevice.fromMap),
+      ),
+    );
+    dns = registerOutput<List<String>?>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsOpts = registerOutput<List<String>?>(
+      'dnsOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsSearches = registerOutput<List<String>?>(
+      'dnsSearches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainname = registerOutput<String?>('domainname');
-    entrypoints = registerOutput<List<String>>('entrypoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    envs = registerOutput<List<String>>('envs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    entrypoints = registerOutput<List<String>>(
+      'entrypoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    envs = registerOutput<List<String>>(
+      'envs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     exitCode = registerOutput<int>('exitCode');
     gpus = registerOutput<String?>('gpus');
-    groupAdds = registerOutput<List<String>?>('groupAdds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    healthcheck = registerOutput<ContainerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    groupAdds = registerOutput<List<String>?>(
+      'groupAdds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    healthcheck = registerOutput<ContainerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerHealthcheck.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    hosts = registerOutput<List<ContainerHost>?>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerHost>(guardedValue, (value) => ContainerHost.fromMap((value as Map).cast<String, dynamic>())); });
+    hosts = registerOutput<List<ContainerHost>?>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerHost.fromMap),
+      ),
+    );
     image = registerOutput<String>('image');
     init = registerOutput<bool>('init');
     ipcMode = registerOutput<String>('ipcMode');
-    labels = registerOutput<List<ContainerLabel>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerLabel>(guardedValue, (value) => ContainerLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<ContainerLabel>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerLabel.fromMap),
+      ),
+    );
     logDriver = registerOutput<String>('logDriver');
-    logOpts = registerOutput<Map<String, String>?>('logOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    logOpts = registerOutput<Map<String, String>?>(
+      'logOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     logs = registerOutput<bool?>('logs');
     maxRetryCount = registerOutput<int?>('maxRetryCount');
     memory = registerOutput<int?>('memory');
     memoryReservation = registerOutput<int?>('memoryReservation');
     memorySwap = registerOutput<int?>('memorySwap');
-    mounts = registerOutput<List<ContainerMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerMount>(guardedValue, (value) => ContainerMount.fromMap((value as Map).cast<String, dynamic>())); });
+    mounts = registerOutput<List<ContainerMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerMount.fromMap),
+      ),
+    );
     mustRun = registerOutput<bool?>('mustRun');
     this.name = registerOutput<String>('name');
-    networkDatas = registerOutput<List<ContainerNetworkData>>('networkDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkData>(guardedValue, (value) => ContainerNetworkData.fromMap((value as Map).cast<String, dynamic>())); });
+    networkDatas = registerOutput<List<ContainerNetworkData>>(
+      'networkDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerNetworkData.fromMap),
+      ),
+    );
     networkMode = registerOutput<String?>('networkMode');
-    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>('networksAdvanced', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworksAdvanced>(guardedValue, (value) => ContainerNetworksAdvanced.fromMap((value as Map).cast<String, dynamic>())); });
+    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>(
+      'networksAdvanced',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerNetworksAdvanced.fromMap),
+      ),
+    );
     pidMode = registerOutput<String?>('pidMode');
     platform = registerOutput<String>('platform');
-    ports = registerOutput<List<ContainerPort>?>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerPort>(guardedValue, (value) => ContainerPort.fromMap((value as Map).cast<String, dynamic>())); });
+    ports = registerOutput<List<ContainerPort>?>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerPort.fromMap),
+      ),
+    );
     privileged = registerOutput<bool?>('privileged');
     publishAllPorts = registerOutput<bool?>('publishAllPorts');
     readOnly = registerOutput<bool?>('readOnly');
@@ -584,21 +804,63 @@ class Container extends pulumi.CustomResource {
     restart = registerOutput<String?>('restart');
     rm = registerOutput<bool?>('rm');
     runtime = registerOutput<String>('runtime');
-    securityOpts = registerOutput<List<String>>('securityOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityOpts = registerOutput<List<String>>(
+      'securityOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     shmSize = registerOutput<int>('shmSize');
     start = registerOutput<bool?>('start');
     stdinOpen = registerOutput<bool?>('stdinOpen');
     stopSignal = registerOutput<String>('stopSignal');
     stopTimeout = registerOutput<int>('stopTimeout');
-    storageOpts = registerOutput<Map<String, String>?>('storageOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sysctls = registerOutput<Map<String, String>?>('sysctls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tmpfs = registerOutput<Map<String, String>?>('tmpfs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageOpts = registerOutput<Map<String, String>?>(
+      'storageOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sysctls = registerOutput<Map<String, String>?>(
+      'sysctls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tmpfs = registerOutput<Map<String, String>?>(
+      'tmpfs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tty = registerOutput<bool?>('tty');
-    ulimits = registerOutput<List<ContainerUlimit>?>('ulimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUlimit>(guardedValue, (value) => ContainerUlimit.fromMap((value as Map).cast<String, dynamic>())); });
-    uploads = registerOutput<List<ContainerUpload>?>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUpload>(guardedValue, (value) => ContainerUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    ulimits = registerOutput<List<ContainerUlimit>?>(
+      'ulimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUlimit.fromMap),
+      ),
+    );
+    uploads = registerOutput<List<ContainerUpload>?>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUpload.fromMap),
+      ),
+    );
     user = registerOutput<String?>('user');
     usernsMode = registerOutput<String?>('usernsMode');
-    volumes = registerOutput<List<ContainerVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerVolume>(guardedValue, (value) => ContainerVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<ContainerVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerVolume.fromMap),
+      ),
+    );
     wait = registerOutput<bool?>('wait');
     waitTimeout = registerOutput<int?>('waitTimeout');
     workingDir = registerOutput<String?>('workingDir');
@@ -623,64 +885,206 @@ class Container extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/container:Container',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'docker:index/container:Container',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attach = registerOutput<bool?>('attach');
     bridge = registerOutput<String>('bridge');
-    capabilities = registerOutput<ContainerCapabilities?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<ContainerCapabilities?>(
+      'capabilities',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerCapabilities.fromMap),
+    );
     cgroupParent = registerOutput<String?>('cgroupParent');
     cgroupnsMode = registerOutput<String?>('cgroupnsMode');
-    command = registerOutput<List<String>>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    command = registerOutput<List<String>>(
+      'command',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerLogs = registerOutput<String>('containerLogs');
-    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>('containerReadRefreshTimeoutMilliseconds');
+    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>(
+      'containerReadRefreshTimeoutMilliseconds',
+    );
     cpuPeriod = registerOutput<int?>('cpuPeriod');
     cpuQuota = registerOutput<int?>('cpuQuota');
     cpuSet = registerOutput<String?>('cpuSet');
     cpuShares = registerOutput<int?>('cpuShares');
     cpus = registerOutput<String?>('cpus');
     destroyGraceSeconds = registerOutput<int?>('destroyGraceSeconds');
-    deviceCgroupRules = registerOutput<List<String>?>('deviceCgroupRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>('deviceReadBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadBp>(guardedValue, (value) => ContainerDeviceReadBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>('deviceReadIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadIop>(guardedValue, (value) => ContainerDeviceReadIop.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>('deviceRequests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceRequest>(guardedValue, (value) => ContainerDeviceRequest.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>('deviceWriteBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteBp>(guardedValue, (value) => ContainerDeviceWriteBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>('deviceWriteIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteIop>(guardedValue, (value) => ContainerDeviceWriteIop.fromMap((value as Map).cast<String, dynamic>())); });
-    devices = registerOutput<List<ContainerDevice>?>('devices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDevice>(guardedValue, (value) => ContainerDevice.fromMap((value as Map).cast<String, dynamic>())); });
-    dns = registerOutput<List<String>?>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsOpts = registerOutput<List<String>?>('dnsOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsSearches = registerOutput<List<String>?>('dnsSearches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deviceCgroupRules = registerOutput<List<String>?>(
+      'deviceCgroupRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>(
+      'deviceReadBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadBp.fromMap),
+      ),
+    );
+    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>(
+      'deviceReadIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadIop.fromMap),
+      ),
+    );
+    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>(
+      'deviceRequests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceRequest.fromMap),
+      ),
+    );
+    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>(
+      'deviceWriteBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteBp.fromMap),
+      ),
+    );
+    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>(
+      'deviceWriteIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteIop.fromMap),
+      ),
+    );
+    devices = registerOutput<List<ContainerDevice>?>(
+      'devices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerDevice.fromMap),
+      ),
+    );
+    dns = registerOutput<List<String>?>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsOpts = registerOutput<List<String>?>(
+      'dnsOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsSearches = registerOutput<List<String>?>(
+      'dnsSearches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainname = registerOutput<String?>('domainname');
-    entrypoints = registerOutput<List<String>>('entrypoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    envs = registerOutput<List<String>>('envs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    entrypoints = registerOutput<List<String>>(
+      'entrypoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    envs = registerOutput<List<String>>(
+      'envs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     exitCode = registerOutput<int>('exitCode');
     gpus = registerOutput<String?>('gpus');
-    groupAdds = registerOutput<List<String>?>('groupAdds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    healthcheck = registerOutput<ContainerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    groupAdds = registerOutput<List<String>?>(
+      'groupAdds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    healthcheck = registerOutput<ContainerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerHealthcheck.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    hosts = registerOutput<List<ContainerHost>?>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerHost>(guardedValue, (value) => ContainerHost.fromMap((value as Map).cast<String, dynamic>())); });
+    hosts = registerOutput<List<ContainerHost>?>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerHost.fromMap),
+      ),
+    );
     image = registerOutput<String>('image');
     init = registerOutput<bool>('init');
     ipcMode = registerOutput<String>('ipcMode');
-    labels = registerOutput<List<ContainerLabel>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerLabel>(guardedValue, (value) => ContainerLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<ContainerLabel>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerLabel.fromMap),
+      ),
+    );
     logDriver = registerOutput<String>('logDriver');
-    logOpts = registerOutput<Map<String, String>?>('logOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    logOpts = registerOutput<Map<String, String>?>(
+      'logOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     logs = registerOutput<bool?>('logs');
     maxRetryCount = registerOutput<int?>('maxRetryCount');
     memory = registerOutput<int?>('memory');
     memoryReservation = registerOutput<int?>('memoryReservation');
     memorySwap = registerOutput<int?>('memorySwap');
-    mounts = registerOutput<List<ContainerMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerMount>(guardedValue, (value) => ContainerMount.fromMap((value as Map).cast<String, dynamic>())); });
+    mounts = registerOutput<List<ContainerMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerMount.fromMap),
+      ),
+    );
     mustRun = registerOutput<bool?>('mustRun');
     this.name = registerOutput<String>('name');
-    networkDatas = registerOutput<List<ContainerNetworkData>>('networkDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkData>(guardedValue, (value) => ContainerNetworkData.fromMap((value as Map).cast<String, dynamic>())); });
+    networkDatas = registerOutput<List<ContainerNetworkData>>(
+      'networkDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerNetworkData.fromMap),
+      ),
+    );
     networkMode = registerOutput<String?>('networkMode');
-    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>('networksAdvanced', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworksAdvanced>(guardedValue, (value) => ContainerNetworksAdvanced.fromMap((value as Map).cast<String, dynamic>())); });
+    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>(
+      'networksAdvanced',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerNetworksAdvanced.fromMap),
+      ),
+    );
     pidMode = registerOutput<String?>('pidMode');
     platform = registerOutput<String>('platform');
-    ports = registerOutput<List<ContainerPort>?>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerPort>(guardedValue, (value) => ContainerPort.fromMap((value as Map).cast<String, dynamic>())); });
+    ports = registerOutput<List<ContainerPort>?>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerPort.fromMap),
+      ),
+    );
     privileged = registerOutput<bool?>('privileged');
     publishAllPorts = registerOutput<bool?>('publishAllPorts');
     readOnly = registerOutput<bool?>('readOnly');
@@ -688,21 +1092,63 @@ class Container extends pulumi.CustomResource {
     restart = registerOutput<String?>('restart');
     rm = registerOutput<bool?>('rm');
     runtime = registerOutput<String>('runtime');
-    securityOpts = registerOutput<List<String>>('securityOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityOpts = registerOutput<List<String>>(
+      'securityOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     shmSize = registerOutput<int>('shmSize');
     start = registerOutput<bool?>('start');
     stdinOpen = registerOutput<bool?>('stdinOpen');
     stopSignal = registerOutput<String>('stopSignal');
     stopTimeout = registerOutput<int>('stopTimeout');
-    storageOpts = registerOutput<Map<String, String>?>('storageOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sysctls = registerOutput<Map<String, String>?>('sysctls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tmpfs = registerOutput<Map<String, String>?>('tmpfs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageOpts = registerOutput<Map<String, String>?>(
+      'storageOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sysctls = registerOutput<Map<String, String>?>(
+      'sysctls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tmpfs = registerOutput<Map<String, String>?>(
+      'tmpfs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tty = registerOutput<bool?>('tty');
-    ulimits = registerOutput<List<ContainerUlimit>?>('ulimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUlimit>(guardedValue, (value) => ContainerUlimit.fromMap((value as Map).cast<String, dynamic>())); });
-    uploads = registerOutput<List<ContainerUpload>?>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUpload>(guardedValue, (value) => ContainerUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    ulimits = registerOutput<List<ContainerUlimit>?>(
+      'ulimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUlimit.fromMap),
+      ),
+    );
+    uploads = registerOutput<List<ContainerUpload>?>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUpload.fromMap),
+      ),
+    );
     user = registerOutput<String?>('user');
     usernsMode = registerOutput<String?>('usernsMode');
-    volumes = registerOutput<List<ContainerVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerVolume>(guardedValue, (value) => ContainerVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<ContainerVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerVolume.fromMap),
+      ),
+    );
     wait = registerOutput<bool?>('wait');
     waitTimeout = registerOutput<int?>('waitTimeout');
     workingDir = registerOutput<String?>('workingDir');
@@ -719,57 +1165,199 @@ class Container extends pulumi.CustomResource {
       ) {
     attach = registerOutput<bool?>('attach');
     bridge = registerOutput<String>('bridge');
-    capabilities = registerOutput<ContainerCapabilities?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<ContainerCapabilities?>(
+      'capabilities',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerCapabilities.fromMap),
+    );
     cgroupParent = registerOutput<String?>('cgroupParent');
     cgroupnsMode = registerOutput<String?>('cgroupnsMode');
-    command = registerOutput<List<String>>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    command = registerOutput<List<String>>(
+      'command',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerLogs = registerOutput<String>('containerLogs');
-    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>('containerReadRefreshTimeoutMilliseconds');
+    containerReadRefreshTimeoutMilliseconds = registerOutput<int?>(
+      'containerReadRefreshTimeoutMilliseconds',
+    );
     cpuPeriod = registerOutput<int?>('cpuPeriod');
     cpuQuota = registerOutput<int?>('cpuQuota');
     cpuSet = registerOutput<String?>('cpuSet');
     cpuShares = registerOutput<int?>('cpuShares');
     cpus = registerOutput<String?>('cpus');
     destroyGraceSeconds = registerOutput<int?>('destroyGraceSeconds');
-    deviceCgroupRules = registerOutput<List<String>?>('deviceCgroupRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>('deviceReadBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadBp>(guardedValue, (value) => ContainerDeviceReadBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>('deviceReadIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceReadIop>(guardedValue, (value) => ContainerDeviceReadIop.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>('deviceRequests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceRequest>(guardedValue, (value) => ContainerDeviceRequest.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>('deviceWriteBps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteBp>(guardedValue, (value) => ContainerDeviceWriteBp.fromMap((value as Map).cast<String, dynamic>())); });
-    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>('deviceWriteIops', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDeviceWriteIop>(guardedValue, (value) => ContainerDeviceWriteIop.fromMap((value as Map).cast<String, dynamic>())); });
-    devices = registerOutput<List<ContainerDevice>?>('devices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerDevice>(guardedValue, (value) => ContainerDevice.fromMap((value as Map).cast<String, dynamic>())); });
-    dns = registerOutput<List<String>?>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsOpts = registerOutput<List<String>?>('dnsOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dnsSearches = registerOutput<List<String>?>('dnsSearches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deviceCgroupRules = registerOutput<List<String>?>(
+      'deviceCgroupRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deviceReadBps = registerOutput<List<ContainerDeviceReadBp>?>(
+      'deviceReadBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadBp.fromMap),
+      ),
+    );
+    deviceReadIops = registerOutput<List<ContainerDeviceReadIop>?>(
+      'deviceReadIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceReadIop.fromMap),
+      ),
+    );
+    deviceRequests = registerOutput<List<ContainerDeviceRequest>?>(
+      'deviceRequests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceRequest.fromMap),
+      ),
+    );
+    deviceWriteBps = registerOutput<List<ContainerDeviceWriteBp>?>(
+      'deviceWriteBps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteBp.fromMap),
+      ),
+    );
+    deviceWriteIops = registerOutput<List<ContainerDeviceWriteIop>?>(
+      'deviceWriteIops',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerDeviceWriteIop.fromMap),
+      ),
+    );
+    devices = registerOutput<List<ContainerDevice>?>(
+      'devices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerDevice.fromMap),
+      ),
+    );
+    dns = registerOutput<List<String>?>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsOpts = registerOutput<List<String>?>(
+      'dnsOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dnsSearches = registerOutput<List<String>?>(
+      'dnsSearches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainname = registerOutput<String?>('domainname');
-    entrypoints = registerOutput<List<String>>('entrypoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    envs = registerOutput<List<String>>('envs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    entrypoints = registerOutput<List<String>>(
+      'entrypoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    envs = registerOutput<List<String>>(
+      'envs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     exitCode = registerOutput<int>('exitCode');
     gpus = registerOutput<String?>('gpus');
-    groupAdds = registerOutput<List<String>?>('groupAdds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    healthcheck = registerOutput<ContainerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    groupAdds = registerOutput<List<String>?>(
+      'groupAdds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    healthcheck = registerOutput<ContainerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContainerHealthcheck.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    hosts = registerOutput<List<ContainerHost>?>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerHost>(guardedValue, (value) => ContainerHost.fromMap((value as Map).cast<String, dynamic>())); });
+    hosts = registerOutput<List<ContainerHost>?>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerHost.fromMap),
+      ),
+    );
     image = registerOutput<String>('image');
     init = registerOutput<bool>('init');
     ipcMode = registerOutput<String>('ipcMode');
-    labels = registerOutput<List<ContainerLabel>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerLabel>(guardedValue, (value) => ContainerLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<ContainerLabel>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerLabel.fromMap),
+      ),
+    );
     logDriver = registerOutput<String>('logDriver');
-    logOpts = registerOutput<Map<String, String>?>('logOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    logOpts = registerOutput<Map<String, String>?>(
+      'logOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     logs = registerOutput<bool?>('logs');
     maxRetryCount = registerOutput<int?>('maxRetryCount');
     memory = registerOutput<int?>('memory');
     memoryReservation = registerOutput<int?>('memoryReservation');
     memorySwap = registerOutput<int?>('memorySwap');
-    mounts = registerOutput<List<ContainerMount>?>('mounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerMount>(guardedValue, (value) => ContainerMount.fromMap((value as Map).cast<String, dynamic>())); });
+    mounts = registerOutput<List<ContainerMount>?>(
+      'mounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerMount.fromMap),
+      ),
+    );
     mustRun = registerOutput<bool?>('mustRun');
-    this.name = registerOutput<String>('name');
-    networkDatas = registerOutput<List<ContainerNetworkData>>('networkDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkData>(guardedValue, (value) => ContainerNetworkData.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    networkDatas = registerOutput<List<ContainerNetworkData>>(
+      'networkDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerNetworkData.fromMap),
+      ),
+    );
     networkMode = registerOutput<String?>('networkMode');
-    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>('networksAdvanced', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworksAdvanced>(guardedValue, (value) => ContainerNetworksAdvanced.fromMap((value as Map).cast<String, dynamic>())); });
+    networksAdvanced = registerOutput<List<ContainerNetworksAdvanced>?>(
+      'networksAdvanced',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerNetworksAdvanced.fromMap),
+      ),
+    );
     pidMode = registerOutput<String?>('pidMode');
     platform = registerOutput<String>('platform');
-    ports = registerOutput<List<ContainerPort>?>('ports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerPort>(guardedValue, (value) => ContainerPort.fromMap((value as Map).cast<String, dynamic>())); });
+    ports = registerOutput<List<ContainerPort>?>(
+      'ports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerPort.fromMap),
+      ),
+    );
     privileged = registerOutput<bool?>('privileged');
     publishAllPorts = registerOutput<bool?>('publishAllPorts');
     readOnly = registerOutput<bool?>('readOnly');
@@ -777,21 +1365,63 @@ class Container extends pulumi.CustomResource {
     restart = registerOutput<String?>('restart');
     rm = registerOutput<bool?>('rm');
     runtime = registerOutput<String>('runtime');
-    securityOpts = registerOutput<List<String>>('securityOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityOpts = registerOutput<List<String>>(
+      'securityOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     shmSize = registerOutput<int>('shmSize');
     start = registerOutput<bool?>('start');
     stdinOpen = registerOutput<bool?>('stdinOpen');
     stopSignal = registerOutput<String>('stopSignal');
     stopTimeout = registerOutput<int>('stopTimeout');
-    storageOpts = registerOutput<Map<String, String>?>('storageOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sysctls = registerOutput<Map<String, String>?>('sysctls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tmpfs = registerOutput<Map<String, String>?>('tmpfs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageOpts = registerOutput<Map<String, String>?>(
+      'storageOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sysctls = registerOutput<Map<String, String>?>(
+      'sysctls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tmpfs = registerOutput<Map<String, String>?>(
+      'tmpfs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tty = registerOutput<bool?>('tty');
-    ulimits = registerOutput<List<ContainerUlimit>?>('ulimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUlimit>(guardedValue, (value) => ContainerUlimit.fromMap((value as Map).cast<String, dynamic>())); });
-    uploads = registerOutput<List<ContainerUpload>?>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerUpload>(guardedValue, (value) => ContainerUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    ulimits = registerOutput<List<ContainerUlimit>?>(
+      'ulimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUlimit.fromMap),
+      ),
+    );
+    uploads = registerOutput<List<ContainerUpload>?>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerUpload.fromMap),
+      ),
+    );
     user = registerOutput<String?>('user');
     usernsMode = registerOutput<String?>('usernsMode');
-    volumes = registerOutput<List<ContainerVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerVolume>(guardedValue, (value) => ContainerVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<ContainerVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContainerVolume.fromMap),
+      ),
+    );
     wait = registerOutput<bool?>('wait');
     waitTimeout = registerOutput<int?>('waitTimeout');
     workingDir = registerOutput<String?>('workingDir');

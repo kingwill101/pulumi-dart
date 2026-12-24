@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthenticatedOriginPullsHostnameCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_authenticated_origin_pulls_hostname_certificate_get_authenticated_origin_pulls_hostname_certificate_args_doc}
-class GetAuthenticatedOriginPullsHostnameCertificateArgs {
+class const GetAuthenticatedOriginPullsHostnameCertificateArgs({
   /// Identifier.
-  final pulumi.Input<String> certificateId;
+  required final pulumi.Input<String> certificateId,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetAuthenticatedOriginPullsHostnameCertificateArgs].
-  /// [certificateId] Identifier.
-  /// [zoneId] Identifier.
-  const GetAuthenticatedOriginPullsHostnameCertificateArgs({
-    required this.certificateId,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateId': certificateId,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'certificateId': certificateId, 'zoneId': zoneId};
   }
 
-  factory GetAuthenticatedOriginPullsHostnameCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthenticatedOriginPullsHostnameCertificateArgs(
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

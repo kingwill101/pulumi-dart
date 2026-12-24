@@ -2,29 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceConnectionManagedIdentityResponse {
-  final pulumi.Input<String?>? clientId;
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [WorkspaceConnectionManagedIdentityResponse].
-  /// [clientId] Optional.
-  /// [resourceId] Optional.
-  const WorkspaceConnectionManagedIdentityResponse({
-    this.clientId,
-    this.resourceId,
-  });
-
+class const WorkspaceConnectionManagedIdentityResponse({
+  final pulumi.Input<String?>? clientId,
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': ?clientId,
-      'resourceId': ?resourceId,
-    };
+    return <String, dynamic>{'clientId': ?clientId, 'resourceId': ?resourceId};
   }
 
-  factory WorkspaceConnectionManagedIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return WorkspaceConnectionManagedIdentityResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

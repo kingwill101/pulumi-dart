@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_result.dart';
 import 'get_discovered_service_args.dart';
@@ -143,11 +144,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apphub/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apphub/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Get information about a discovered service from its uri.
@@ -280,11 +283,13 @@ pulumi.Output<GetDiscoveredServiceResult> getDiscoveredServiceOutput(
   GetDiscoveredServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apphub/getDiscoveredService:getDiscoveredService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveredServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apphub/getDiscoveredService:getDiscoveredService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveredServiceResult.fromMap);
 }
 
 /// Get information about a discovered workload from its uri.
@@ -417,9 +422,11 @@ pulumi.Output<GetDiscoveredWorkloadResult> getDiscoveredWorkloadOutput(
   GetDiscoveredWorkloadArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apphub/getDiscoveredWorkload:getDiscoveredWorkload',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveredWorkloadResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apphub/getDiscoveredWorkload:getDiscoveredWorkload',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveredWorkloadResult.fromMap);
 }

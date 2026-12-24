@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_mirror_target_args.dart';
 import 'traffic_mirror_target_state.dart';
 
@@ -204,22 +205,30 @@ import 'traffic_mirror_target_state.dart';
 class TrafficMirrorTarget extends pulumi.CustomResource {
   /// The ARN of the traffic mirror target.
   late final pulumi.Output<String> arn;
+
   /// A description of the traffic mirror session.
   late final pulumi.Output<String?> description;
+
   /// The VPC Endpoint ID of the Gateway Load Balancer that is associated with the target.
   late final pulumi.Output<String?> gatewayLoadBalancerEndpointId;
+
   /// The network interface ID that is associated with the target.
   late final pulumi.Output<String?> networkInterfaceId;
+
   /// ARN of the Network Load Balancer that is associated with the target.
   late final pulumi.Output<String?> networkLoadBalancerArn;
+
   /// The ID of the AWS account that owns the traffic mirror target.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// **NOTE:** Either `networkInterfaceId` or `networkLoadBalancerArn` should be specified and both should not be specified together
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -232,20 +241,34 @@ class TrafficMirrorTarget extends pulumi.CustomResource {
     TrafficMirrorTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/trafficMirrorTarget:TrafficMirrorTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/trafficMirrorTarget:TrafficMirrorTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    gatewayLoadBalancerEndpointId = registerOutput<String?>('gatewayLoadBalancerEndpointId');
+    gatewayLoadBalancerEndpointId = registerOutput<String?>(
+      'gatewayLoadBalancerEndpointId',
+    );
     networkInterfaceId = registerOutput<String?>('networkInterfaceId');
     networkLoadBalancerArn = registerOutput<String?>('networkLoadBalancerArn');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [TrafficMirrorTarget] resource's state with the given [name] and [id].
@@ -267,20 +290,34 @@ class TrafficMirrorTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/trafficMirrorTarget:TrafficMirrorTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/trafficMirrorTarget:TrafficMirrorTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    gatewayLoadBalancerEndpointId = registerOutput<String?>('gatewayLoadBalancerEndpointId');
+    gatewayLoadBalancerEndpointId = registerOutput<String?>(
+      'gatewayLoadBalancerEndpointId',
+    );
     networkInterfaceId = registerOutput<String?>('networkInterfaceId');
     networkLoadBalancerArn = registerOutput<String?>('networkLoadBalancerArn');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TrafficMirrorTarget] resource.
@@ -294,12 +331,26 @@ class TrafficMirrorTarget extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    gatewayLoadBalancerEndpointId = registerOutput<String?>('gatewayLoadBalancerEndpointId');
+    gatewayLoadBalancerEndpointId = registerOutput<String?>(
+      'gatewayLoadBalancerEndpointId',
+    );
     networkInterfaceId = registerOutput<String?>('networkInterfaceId');
     networkLoadBalancerArn = registerOutput<String?>('networkLoadBalancerArn');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

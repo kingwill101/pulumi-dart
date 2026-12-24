@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kx_volume_args.dart';
 import 'kx_volume_attached_cluster.dart';
 import 'kx_volume_nas1_configuration.dart';
@@ -192,33 +193,47 @@ import 'kx_volume_state.dart';
 class KxVolume extends pulumi.CustomResource {
   /// ARN identifier of the KX volume.
   late final pulumi.Output<String> arn;
+
   /// Clusters attached to the volume. See `attachedClusters` Block below.
   late final pulumi.Output<List<KxVolumeAttachedCluster>> attachedClusters;
+
   /// Identifier of the AWS Availability Zone IDs.
   late final pulumi.Output<List<String>> availabilityZones;
+
   /// Number of availability zones you want to assign per volume. Currently, FinSpace only supports `SINGLE` for volumes, which assigns one availability zone per volume.
   late final pulumi.Output<String> azMode;
+
   /// Timestamp at which the volume was created in FinSpace. The value is determined as epoch time in milliseconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000000.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Description of the volume.
   late final pulumi.Output<String?> description;
+
   /// Unique identifier for the kdb environment, whose clusters can attach to the volume.
   late final pulumi.Output<String> environmentId;
+
   /// Last timestamp at which the volume was updated in FinSpace. Value determined as epoch time in seconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000.
   late final pulumi.Output<String> lastModifiedTimestamp;
+
   /// Unique name for the volume that you want to create.
   late final pulumi.Output<String> name;
+
   /// Configuration for the Network attached storage (`NAS_1`) file system volume. This parameter is required when `volumeType` is `NAS_1`. See `nas1Configuration` Block below.
   late final pulumi.Output<List<KxVolumeNas1Configuration>?> nas1Configurations;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of volume creation. Values are `CREATING` (volume creation is in progress), `CREATE_FAILED` (volume creation has failed), `ACTIVE` (volume is active), `UPDATING` (volume is in the process of being updated), `UPDATE_FAILED` (update action failed), `UPDATED` (volume is successfully updated), `DELETING` (volume is in the process of being deleted), `DELETE_FAILED` (system failed to delete the volume), and `DELETED` (volume is successfully deleted).
   late final pulumi.Output<String> status;
+
   /// Error message when a failed state occurs.
   late final pulumi.Output<String> statusReason;
+
   /// Key-value pairs to label the volume. You can add up to 50 tags to a volume.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of file system volume. Currently, FinSpace only supports the `NAS_1` volume type. When you select the `NAS_1` volume type, you must also provide `nas1Configuration`.
   ///
   /// The following arguments are optional:
@@ -233,26 +248,58 @@ class KxVolume extends pulumi.CustomResource {
     KxVolumeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:finspace/kxVolume:KxVolume',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:finspace/kxVolume:KxVolume',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>('attachedClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeAttachedCluster>(guardedValue, (value) => KxVolumeAttachedCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>(
+      'attachedClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeAttachedCluster.fromMap),
+      ),
+    );
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azMode = registerOutput<String>('azMode');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String>('environmentId');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
     this.name = registerOutput<String>('name');
-    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>('nas1Configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeNas1Configuration>(guardedValue, (value) => KxVolumeNas1Configuration.fromMap((value as Map).cast<String, dynamic>())); });
+    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>(
+      'nas1Configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeNas1Configuration.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -275,26 +322,58 @@ class KxVolume extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:finspace/kxVolume:KxVolume',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:finspace/kxVolume:KxVolume',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>('attachedClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeAttachedCluster>(guardedValue, (value) => KxVolumeAttachedCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>(
+      'attachedClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeAttachedCluster.fromMap),
+      ),
+    );
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azMode = registerOutput<String>('azMode');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String>('environmentId');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
     this.name = registerOutput<String>('name');
-    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>('nas1Configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeNas1Configuration>(guardedValue, (value) => KxVolumeNas1Configuration.fromMap((value as Map).cast<String, dynamic>())); });
+    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>(
+      'nas1Configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeNas1Configuration.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -308,20 +387,52 @@ class KxVolume extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>('attachedClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeAttachedCluster>(guardedValue, (value) => KxVolumeAttachedCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    attachedClusters = registerOutput<List<KxVolumeAttachedCluster>>(
+      'attachedClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeAttachedCluster.fromMap),
+      ),
+    );
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azMode = registerOutput<String>('azMode');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String>('environmentId');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
-    this.name = registerOutput<String>('name');
-    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>('nas1Configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxVolumeNas1Configuration>(guardedValue, (value) => KxVolumeNas1Configuration.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nas1Configurations = registerOutput<List<KxVolumeNas1Configuration>?>(
+      'nas1Configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KxVolumeNas1Configuration.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

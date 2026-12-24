@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_advanced_security_options.dart';
 import 'domain_aiml_options.dart';
 import 'domain_args.dart';
@@ -2184,66 +2185,99 @@ import 'domain_vpc_options.dart';
 class Domain extends pulumi.CustomResource {
   /// IAM policy document specifying the access policies for the domain.
   late final pulumi.Output<String> accessPolicies;
+
   /// Key-value string pairs to specify advanced configuration options. Note that the values for these configuration options must be strings (wrapped in quotes) or they may be wrong and cause a perpetual diff, causing the provider to want to recreate your OpenSearch domain on every apply.
   late final pulumi.Output<Map<String, String>> advancedOptions;
+
   /// Configuration block for [fine-grained access control](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html). Detailed below.
-  late final pulumi.Output<DomainAdvancedSecurityOptions> advancedSecurityOptions;
+  late final pulumi.Output<DomainAdvancedSecurityOptions>
+  advancedSecurityOptions;
+
   /// Configuration block for parameters required to enable all machine learning features. Detailed below.
   late final pulumi.Output<DomainAimlOptions> aimlOptions;
+
   /// ARN of the domain.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for the Auto-Tune options of the domain. Detailed below.
   late final pulumi.Output<DomainAutoTuneOptions> autoTuneOptions;
+
   /// Configuration block for the cluster of the domain. Detailed below.
   late final pulumi.Output<DomainClusterConfig> clusterConfig;
+
   /// Configuration block for authenticating dashboard with Cognito. Detailed below.
   late final pulumi.Output<DomainCognitoOptions?> cognitoOptions;
+
   /// Domain-specific endpoint for Dashboard without HTTPS scheme.
   late final pulumi.Output<String> dashboardEndpoint;
+
   /// V2 domain endpoint for Dashboard that works with both IPv4 and IPv6 addresses, without HTTPS scheme.
   late final pulumi.Output<String> dashboardEndpointV2;
+
   /// Configuration block for the deployment strategy options of the domain. Detailed below.
-  late final pulumi.Output<DomainDeploymentStrategyOptions> deploymentStrategyOptions;
+  late final pulumi.Output<DomainDeploymentStrategyOptions>
+  deploymentStrategyOptions;
+
   /// Configuration block for domain endpoint HTTP(S) related options. Detailed below.
   late final pulumi.Output<DomainDomainEndpointOptions> domainEndpointOptions;
+
   /// Dual stack hosted zone ID for the domain.
   late final pulumi.Output<String> domainEndpointV2HostedZoneId;
+
   /// Unique identifier for the domain.
   late final pulumi.Output<String> domainId;
+
   /// Name of the domain.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> domainName;
+
   /// Configuration block for EBS related options, may be required based on chosen [instance size](https://aws.amazon.com/opensearch-service/pricing/). Detailed below.
   late final pulumi.Output<DomainEbsOptions> ebsOptions;
+
   /// Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
   late final pulumi.Output<DomainEncryptAtRest> encryptAtRest;
+
   /// Domain-specific endpoint used to submit index, search, and data upload requests.
   late final pulumi.Output<String> endpoint;
+
   /// V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
   late final pulumi.Output<String> endpointV2;
+
   /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
   late final pulumi.Output<String> engineVersion;
+
   /// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
   late final pulumi.Output<DomainIdentityCenterOptions?> identityCenterOptions;
+
   /// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
   late final pulumi.Output<String> ipAddressType;
+
   /// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
-  late final pulumi.Output<List<DomainLogPublishingOption>?> logPublishingOptions;
+  late final pulumi.Output<List<DomainLogPublishingOption>?>
+  logPublishingOptions;
+
   /// Configuration block for node-to-node encryption options. Detailed below.
   late final pulumi.Output<DomainNodeToNodeEncryption> nodeToNodeEncryption;
+
   /// Configuration to add Off Peak update options. ([documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html)). Detailed below.
   late final pulumi.Output<DomainOffPeakWindowOptions> offPeakWindowOptions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for snapshot related options. Detailed below. DEPRECATED. For domains running OpenSearch 5.3 and later, Amazon OpenSearch takes hourly automated snapshots, making this setting irrelevant. For domains running earlier versions, OpenSearch takes daily automated snapshots.
   late final pulumi.Output<DomainSnapshotOptions?> snapshotOptions;
+
   /// Software update options for the domain. Detailed below.
   late final pulumi.Output<DomainSoftwareUpdateOptions> softwareUpdateOptions;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for VPC related options. Adding or removing this configuration forces a new resource ([documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html)). Detailed below.
   late final pulumi.Output<DomainVpcOptions?> vpcOptions;
 
@@ -2251,47 +2285,135 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_opensearch_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:opensearch/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:opensearch/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accessPolicies = registerOutput<String>('accessPolicies');
-    advancedOptions = registerOutput<Map<String, String>>('advancedOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>('advancedSecurityOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAdvancedSecurityOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aimlOptions = registerOutput<DomainAimlOptions>('aimlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAimlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedOptions = registerOutput<Map<String, String>>(
+      'advancedOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>(
+      'advancedSecurityOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainAdvancedSecurityOptions.fromMap,
+      ),
+    );
+    aimlOptions = registerOutput<DomainAimlOptions>(
+      'aimlOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAimlOptions.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    autoTuneOptions = registerOutput<DomainAutoTuneOptions>('autoTuneOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAutoTuneOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterConfig = registerOutput<DomainClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cognitoOptions = registerOutput<DomainCognitoOptions?>('cognitoOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainCognitoOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoTuneOptions = registerOutput<DomainAutoTuneOptions>(
+      'autoTuneOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAutoTuneOptions.fromMap),
+    );
+    clusterConfig = registerOutput<DomainClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainClusterConfig.fromMap),
+    );
+    cognitoOptions = registerOutput<DomainCognitoOptions?>(
+      'cognitoOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainCognitoOptions.fromMap),
+    );
     dashboardEndpoint = registerOutput<String>('dashboardEndpoint');
     dashboardEndpointV2 = registerOutput<String>('dashboardEndpointV2');
-    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>('deploymentStrategyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDeploymentStrategyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>('domainEndpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointV2HostedZoneId = registerOutput<String>('domainEndpointV2HostedZoneId');
+    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>(
+      'deploymentStrategyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainDeploymentStrategyOptions.fromMap,
+      ),
+    );
+    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>(
+      'domainEndpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainEndpointOptions.fromMap),
+    );
+    domainEndpointV2HostedZoneId = registerOutput<String>(
+      'domainEndpointV2HostedZoneId',
+    );
     domainId = registerOutput<String>('domainId');
     domainName = registerOutput<String>('domainName');
-    ebsOptions = registerOutput<DomainEbsOptions>('ebsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEbsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptAtRest = registerOutput<DomainEncryptAtRest>('encryptAtRest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEncryptAtRest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ebsOptions = registerOutput<DomainEbsOptions>(
+      'ebsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEbsOptions.fromMap),
+    );
+    encryptAtRest = registerOutput<DomainEncryptAtRest>(
+      'encryptAtRest',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEncryptAtRest.fromMap),
+    );
     endpoint = registerOutput<String>('endpoint');
     endpointV2 = registerOutput<String>('endpointV2');
     engineVersion = registerOutput<String>('engineVersion');
-    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>('identityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>(
+      'identityCenterOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentityCenterOptions.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainLogPublishingOption>(guardedValue, (value) => DomainLogPublishingOption.fromMap((value as Map).cast<String, dynamic>())); });
-    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>('nodeToNodeEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainNodeToNodeEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>('offPeakWindowOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainOffPeakWindowOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DomainLogPublishingOption.fromMap),
+      ),
+    );
+    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>(
+      'nodeToNodeEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainNodeToNodeEncryption.fromMap),
+    );
+    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>(
+      'offPeakWindowOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainOffPeakWindowOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    snapshotOptions = registerOutput<DomainSnapshotOptions?>('snapshotOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSnapshotOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>('softwareUpdateOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSoftwareUpdateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcOptions = registerOutput<DomainVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapshotOptions = registerOutput<DomainSnapshotOptions?>(
+      'snapshotOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSnapshotOptions.fromMap),
+    );
+    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>(
+      'softwareUpdateOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSoftwareUpdateOptions.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcOptions = registerOutput<DomainVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainVpcOptions.fromMap),
+    );
   }
 
   /// Gets an existing [Domain] resource's state with the given [name] and [id].
@@ -2313,42 +2435,133 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPolicies = registerOutput<String>('accessPolicies');
-    advancedOptions = registerOutput<Map<String, String>>('advancedOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>('advancedSecurityOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAdvancedSecurityOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aimlOptions = registerOutput<DomainAimlOptions>('aimlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAimlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedOptions = registerOutput<Map<String, String>>(
+      'advancedOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>(
+      'advancedSecurityOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainAdvancedSecurityOptions.fromMap,
+      ),
+    );
+    aimlOptions = registerOutput<DomainAimlOptions>(
+      'aimlOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAimlOptions.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    autoTuneOptions = registerOutput<DomainAutoTuneOptions>('autoTuneOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAutoTuneOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterConfig = registerOutput<DomainClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cognitoOptions = registerOutput<DomainCognitoOptions?>('cognitoOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainCognitoOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoTuneOptions = registerOutput<DomainAutoTuneOptions>(
+      'autoTuneOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAutoTuneOptions.fromMap),
+    );
+    clusterConfig = registerOutput<DomainClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainClusterConfig.fromMap),
+    );
+    cognitoOptions = registerOutput<DomainCognitoOptions?>(
+      'cognitoOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainCognitoOptions.fromMap),
+    );
     dashboardEndpoint = registerOutput<String>('dashboardEndpoint');
     dashboardEndpointV2 = registerOutput<String>('dashboardEndpointV2');
-    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>('deploymentStrategyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDeploymentStrategyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>('domainEndpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointV2HostedZoneId = registerOutput<String>('domainEndpointV2HostedZoneId');
+    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>(
+      'deploymentStrategyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainDeploymentStrategyOptions.fromMap,
+      ),
+    );
+    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>(
+      'domainEndpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainEndpointOptions.fromMap),
+    );
+    domainEndpointV2HostedZoneId = registerOutput<String>(
+      'domainEndpointV2HostedZoneId',
+    );
     domainId = registerOutput<String>('domainId');
     domainName = registerOutput<String>('domainName');
-    ebsOptions = registerOutput<DomainEbsOptions>('ebsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEbsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptAtRest = registerOutput<DomainEncryptAtRest>('encryptAtRest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEncryptAtRest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ebsOptions = registerOutput<DomainEbsOptions>(
+      'ebsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEbsOptions.fromMap),
+    );
+    encryptAtRest = registerOutput<DomainEncryptAtRest>(
+      'encryptAtRest',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEncryptAtRest.fromMap),
+    );
     endpoint = registerOutput<String>('endpoint');
     endpointV2 = registerOutput<String>('endpointV2');
     engineVersion = registerOutput<String>('engineVersion');
-    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>('identityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>(
+      'identityCenterOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentityCenterOptions.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainLogPublishingOption>(guardedValue, (value) => DomainLogPublishingOption.fromMap((value as Map).cast<String, dynamic>())); });
-    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>('nodeToNodeEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainNodeToNodeEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>('offPeakWindowOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainOffPeakWindowOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DomainLogPublishingOption.fromMap),
+      ),
+    );
+    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>(
+      'nodeToNodeEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainNodeToNodeEncryption.fromMap),
+    );
+    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>(
+      'offPeakWindowOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainOffPeakWindowOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    snapshotOptions = registerOutput<DomainSnapshotOptions?>('snapshotOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSnapshotOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>('softwareUpdateOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSoftwareUpdateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcOptions = registerOutput<DomainVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapshotOptions = registerOutput<DomainSnapshotOptions?>(
+      'snapshotOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSnapshotOptions.fromMap),
+    );
+    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>(
+      'softwareUpdateOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSoftwareUpdateOptions.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcOptions = registerOutput<DomainVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainVpcOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Domain] resource.
@@ -2361,35 +2574,126 @@ class Domain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accessPolicies = registerOutput<String>('accessPolicies');
-    advancedOptions = registerOutput<Map<String, String>>('advancedOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>('advancedSecurityOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAdvancedSecurityOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    aimlOptions = registerOutput<DomainAimlOptions>('aimlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAimlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedOptions = registerOutput<Map<String, String>>(
+      'advancedOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    advancedSecurityOptions = registerOutput<DomainAdvancedSecurityOptions>(
+      'advancedSecurityOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainAdvancedSecurityOptions.fromMap,
+      ),
+    );
+    aimlOptions = registerOutput<DomainAimlOptions>(
+      'aimlOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAimlOptions.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    autoTuneOptions = registerOutput<DomainAutoTuneOptions>('autoTuneOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainAutoTuneOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterConfig = registerOutput<DomainClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cognitoOptions = registerOutput<DomainCognitoOptions?>('cognitoOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainCognitoOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoTuneOptions = registerOutput<DomainAutoTuneOptions>(
+      'autoTuneOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainAutoTuneOptions.fromMap),
+    );
+    clusterConfig = registerOutput<DomainClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainClusterConfig.fromMap),
+    );
+    cognitoOptions = registerOutput<DomainCognitoOptions?>(
+      'cognitoOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainCognitoOptions.fromMap),
+    );
     dashboardEndpoint = registerOutput<String>('dashboardEndpoint');
     dashboardEndpointV2 = registerOutput<String>('dashboardEndpointV2');
-    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>('deploymentStrategyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDeploymentStrategyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>('domainEndpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domainEndpointV2HostedZoneId = registerOutput<String>('domainEndpointV2HostedZoneId');
+    deploymentStrategyOptions = registerOutput<DomainDeploymentStrategyOptions>(
+      'deploymentStrategyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainDeploymentStrategyOptions.fromMap,
+      ),
+    );
+    domainEndpointOptions = registerOutput<DomainDomainEndpointOptions>(
+      'domainEndpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainEndpointOptions.fromMap),
+    );
+    domainEndpointV2HostedZoneId = registerOutput<String>(
+      'domainEndpointV2HostedZoneId',
+    );
     domainId = registerOutput<String>('domainId');
     domainName = registerOutput<String>('domainName');
-    ebsOptions = registerOutput<DomainEbsOptions>('ebsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEbsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptAtRest = registerOutput<DomainEncryptAtRest>('encryptAtRest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEncryptAtRest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ebsOptions = registerOutput<DomainEbsOptions>(
+      'ebsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEbsOptions.fromMap),
+    );
+    encryptAtRest = registerOutput<DomainEncryptAtRest>(
+      'encryptAtRest',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEncryptAtRest.fromMap),
+    );
     endpoint = registerOutput<String>('endpoint');
     endpointV2 = registerOutput<String>('endpointV2');
     engineVersion = registerOutput<String>('engineVersion');
-    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>('identityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identityCenterOptions = registerOutput<DomainIdentityCenterOptions?>(
+      'identityCenterOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentityCenterOptions.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainLogPublishingOption>(guardedValue, (value) => DomainLogPublishingOption.fromMap((value as Map).cast<String, dynamic>())); });
-    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>('nodeToNodeEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainNodeToNodeEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>('offPeakWindowOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainOffPeakWindowOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logPublishingOptions = registerOutput<List<DomainLogPublishingOption>?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DomainLogPublishingOption.fromMap),
+      ),
+    );
+    nodeToNodeEncryption = registerOutput<DomainNodeToNodeEncryption>(
+      'nodeToNodeEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainNodeToNodeEncryption.fromMap),
+    );
+    offPeakWindowOptions = registerOutput<DomainOffPeakWindowOptions>(
+      'offPeakWindowOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainOffPeakWindowOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    snapshotOptions = registerOutput<DomainSnapshotOptions?>('snapshotOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSnapshotOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>('softwareUpdateOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSoftwareUpdateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcOptions = registerOutput<DomainVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapshotOptions = registerOutput<DomainSnapshotOptions?>(
+      'snapshotOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSnapshotOptions.fromMap),
+    );
+    softwareUpdateOptions = registerOutput<DomainSoftwareUpdateOptions>(
+      'softwareUpdateOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSoftwareUpdateOptions.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcOptions = registerOutput<DomainVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainVpcOptions.fromMap),
+    );
   }
 }

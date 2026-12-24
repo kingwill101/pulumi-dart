@@ -2,79 +2,56 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabaseBackupsAutonomousDatabaseBackup {
+class const GetAutonomousDatabaseBackupsAutonomousDatabaseBackup({
   /// Indicates whether the backup is user-initiated or automatic.
-  final pulumi.Input<bool> automatic;
+  required final pulumi.Input<bool> automatic,
+
   /// The backup OCID.
-  final pulumi.Input<String> autonomousDatabaseBackupOcid;
+  required final pulumi.Input<String> autonomousDatabaseBackupOcid,
+
   /// The OCID of the Autonomous Database OCID.
-  final pulumi.Input<String> autonomousDatabaseOcid;
-  final pulumi.Input<double> databaseBackupSizeInTbs;
+  required final pulumi.Input<String> autonomousDatabaseOcid,
+  required final pulumi.Input<double> databaseBackupSizeInTbs,
+
   /// The Oracle Database version of the Autonomous Database at the time the backup was taken.
-  final pulumi.Input<String> databaseVersion;
+  required final pulumi.Input<String> databaseVersion,
+
   /// The user-friendly name of the backup.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The ID of the Autonomous Database Backup.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Information about the current lifecycle state of the backup.
-  final pulumi.Input<String> lifecycleDetails;
+  required final pulumi.Input<String> lifecycleDetails,
+
   /// The current state of the backup.
-  final pulumi.Input<String> lifecycleState;
+  required final pulumi.Input<String> lifecycleState,
+
   /// `- The Azure Region where the Autonomous Database Backup exists.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The current provisioning state of the Autonomous Database Backup.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Indicates whether the backup can be used to restore the Autonomous Database.
-  final pulumi.Input<bool> restorable;
+  required final pulumi.Input<bool> restorable,
+
   /// The retention period in days for the Autonomous Database Backup.
-  final pulumi.Input<int> retentionPeriodInDays;
+  required final pulumi.Input<int> retentionPeriodInDays,
+
   /// The date and time the backup will become unusable.
-  final pulumi.Input<String> timeAvailableTil;
+  required final pulumi.Input<String> timeAvailableTil,
+
   /// The date and time the backup was completed.
-  final pulumi.Input<String> timeEnded;
+  required final pulumi.Input<String> timeEnded,
+
   /// The date and time the backup started.
-  final pulumi.Input<String> timeStarted;
+  required final pulumi.Input<String> timeStarted,
+
   /// The type of backup.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetAutonomousDatabaseBackupsAutonomousDatabaseBackup].
-  /// [automatic] Indicates whether the backup is user-initiated or automatic.
-  /// [autonomousDatabaseBackupOcid] The backup OCID.
-  /// [autonomousDatabaseOcid] The OCID of the Autonomous Database OCID.
-  /// [databaseBackupSizeInTbs] Required.
-  /// [databaseVersion] The Oracle Database version of the Autonomous Database at the time the backup was taken.
-  /// [displayName] The user-friendly name of the backup.
-  /// [id] The ID of the Autonomous Database Backup.
-  /// [lifecycleDetails] Information about the current lifecycle state of the backup.
-  /// [lifecycleState] The current state of the backup.
-  /// [location] `- The Azure Region where the Autonomous Database Backup exists.
-  /// [provisioningState] The current provisioning state of the Autonomous Database Backup.
-  /// [restorable] Indicates whether the backup can be used to restore the Autonomous Database.
-  /// [retentionPeriodInDays] The retention period in days for the Autonomous Database Backup.
-  /// [timeAvailableTil] The date and time the backup will become unusable.
-  /// [timeEnded] The date and time the backup was completed.
-  /// [timeStarted] The date and time the backup started.
-  /// [type] The type of backup.
-  const GetAutonomousDatabaseBackupsAutonomousDatabaseBackup({
-    required this.automatic,
-    required this.autonomousDatabaseBackupOcid,
-    required this.autonomousDatabaseOcid,
-    required this.databaseBackupSizeInTbs,
-    required this.databaseVersion,
-    required this.displayName,
-    required this.id,
-    required this.lifecycleDetails,
-    required this.lifecycleState,
-    required this.location,
-    required this.provisioningState,
-    required this.restorable,
-    required this.retentionPeriodInDays,
-    required this.timeAvailableTil,
-    required this.timeEnded,
-    required this.timeStarted,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automatic': automatic,
@@ -97,25 +74,52 @@ class GetAutonomousDatabaseBackupsAutonomousDatabaseBackup {
     };
   }
 
-  factory GetAutonomousDatabaseBackupsAutonomousDatabaseBackup.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabaseBackupsAutonomousDatabaseBackup(
-      automatic: pulumi.Input.fromValue(map['automatic'] as bool),
-      autonomousDatabaseBackupOcid: pulumi.Input.fromValue(map['autonomousDatabaseBackupOcid'] as String),
-      autonomousDatabaseOcid: pulumi.Input.fromValue(map['autonomousDatabaseOcid'] as String),
-      databaseBackupSizeInTbs: pulumi.Input.fromValue((map['databaseBackupSizeInTbs'] as num).toDouble()),
-      databaseVersion: pulumi.Input.fromValue(map['databaseVersion'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      lifecycleDetails: pulumi.Input.fromValue(map['lifecycleDetails'] as String),
-      lifecycleState: pulumi.Input.fromValue(map['lifecycleState'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      restorable: pulumi.Input.fromValue(map['restorable'] as bool),
-      retentionPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionPeriodInDays'])),
-      timeAvailableTil: pulumi.Input.fromValue(map['timeAvailableTil'] as String),
-      timeEnded: pulumi.Input.fromValue(map['timeEnded'] as String),
-      timeStarted: pulumi.Input.fromValue(map['timeStarted'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automatic: pulumi.decodeInput(map['automatic'], pulumi.decodeBool),
+      autonomousDatabaseBackupOcid: pulumi.decodeInput(
+        map['autonomousDatabaseBackupOcid'],
+        pulumi.decodeString,
+      ),
+      autonomousDatabaseOcid: pulumi.decodeInput(
+        map['autonomousDatabaseOcid'],
+        pulumi.decodeString,
+      ),
+      databaseBackupSizeInTbs: pulumi.decodeInput(
+        map['databaseBackupSizeInTbs'],
+        pulumi.decodeNumber,
+      ),
+      databaseVersion: pulumi.decodeInput(
+        map['databaseVersion'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      lifecycleDetails: pulumi.decodeInput(
+        map['lifecycleDetails'],
+        pulumi.decodeString,
+      ),
+      lifecycleState: pulumi.decodeInput(
+        map['lifecycleState'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      restorable: pulumi.decodeInput(map['restorable'], pulumi.decodeBool),
+      retentionPeriodInDays: pulumi.decodeInput(
+        map['retentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
+      timeAvailableTil: pulumi.decodeInput(
+        map['timeAvailableTil'],
+        pulumi.decodeString,
+      ),
+      timeEnded: pulumi.decodeInput(map['timeEnded'], pulumi.decodeString),
+      timeStarted: pulumi.decodeInput(map['timeStarted'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

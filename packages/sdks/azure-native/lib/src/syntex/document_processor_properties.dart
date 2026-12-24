@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Document processor properties
-class DocumentProcessorProperties {
+class const DocumentProcessorProperties({
   /// The ID (GUID) of an SharePoint Online (SPO) tenant associated with this document processor resource
-  final pulumi.Input<String> spoTenantId;
+  required final pulumi.Input<String> spoTenantId,
+
   /// The URL of an SharePoint Online (SPO) tenant associated with this document processor resource
-  final pulumi.Input<String> spoTenantUrl;
-
-  /// Creates a new [DocumentProcessorProperties].
-  /// [spoTenantId] The ID (GUID) of an SharePoint Online (SPO) tenant associated with this document processor resource
-  /// [spoTenantUrl] The URL of an SharePoint Online (SPO) tenant associated with this document processor resource
-  const DocumentProcessorProperties({
-    required this.spoTenantId,
-    required this.spoTenantUrl,
-  });
-
+  required final pulumi.Input<String> spoTenantUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'spoTenantId': spoTenantId,
@@ -24,10 +17,13 @@ class DocumentProcessorProperties {
     };
   }
 
-  factory DocumentProcessorProperties.fromMap(Map<String, dynamic> map) {
-    return DocumentProcessorProperties(
-      spoTenantId: pulumi.Input.fromValue(map['spoTenantId'] as String),
-      spoTenantUrl: pulumi.Input.fromValue(map['spoTenantUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      spoTenantId: pulumi.decodeInput(map['spoTenantId'], pulumi.decodeString),
+      spoTenantUrl: pulumi.decodeInput(
+        map['spoTenantUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

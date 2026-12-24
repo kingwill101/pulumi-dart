@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationRoleScopes.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_organization_role_scopes_args_doc}
-class GetOrganizationRoleScopesArgs {
+class const GetOrganizationRoleScopesArgs({
   /// The Pulumi Cloud organization name.
-  final pulumi.Input<String> organizationName;
-
-  /// Creates a new [GetOrganizationRoleScopesArgs].
-  /// [organizationName] The Pulumi Cloud organization name.
-  const GetOrganizationRoleScopesArgs({
-    required this.organizationName,
-  });
-
+  required final pulumi.Input<String> organizationName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationName': organizationName,
-    };
+    return <String, dynamic>{'organizationName': organizationName};
   }
 
-  factory GetOrganizationRoleScopesArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationRoleScopesArgs(
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

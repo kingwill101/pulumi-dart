@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'system_data_response.dart';
 import 'virtual_network_args.dart';
@@ -195,28 +196,42 @@ import 'virtual_network_status_response.dart';
 class VirtualNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// DhcpOptions contains an array of DNS servers available to VMs deployed in the virtual network. Standard DHCP option for a subnet overrides VNET DHCP options.
-  late final pulumi.Output<VirtualNetworkPropertiesResponseDhcpOptions?> dhcpOptions;
+  late final pulumi.Output<VirtualNetworkPropertiesResponseDhcpOptions?>
+  dhcpOptions;
+
   /// The extendedLocation of the resource.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Type of the network
   late final pulumi.Output<String?> networkType;
+
   /// Provisioning state of the virtual network.
   late final pulumi.Output<String> provisioningState;
+
   /// The observed state of virtual networks
   late final pulumi.Output<VirtualNetworkStatusResponse> status;
+
   /// Subnet - list of subnets under the virtual network
-  late final pulumi.Output<List<VirtualNetworkPropertiesResponseSubnets>?> subnets;
+  late final pulumi.Output<List<VirtualNetworkPropertiesResponseSubnets>?>
+  subnets;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// name of the network switch to be used for VMs
   late final pulumi.Output<String?> vmSwitchName;
 
@@ -229,22 +244,57 @@ class VirtualNetwork extends pulumi.CustomResource {
     VirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:azurestackhci:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:azurestackhci:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dhcpOptions = registerOutput<VirtualNetworkPropertiesResponseDhcpOptions?>('dhcpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkPropertiesResponseDhcpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dhcpOptions = registerOutput<VirtualNetworkPropertiesResponseDhcpOptions?>(
+      'dhcpOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkPropertiesResponseDhcpOptions.fromMap,
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     networkType = registerOutput<String?>('networkType');
     provisioningState = registerOutput<String>('provisioningState');
-    status = registerOutput<VirtualNetworkStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnets = registerOutput<List<VirtualNetworkPropertiesResponseSubnets>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkPropertiesResponseSubnets>(guardedValue, (value) => VirtualNetworkPropertiesResponseSubnets.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    status = registerOutput<VirtualNetworkStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkStatusResponse.fromMap,
+      ),
+    );
+    subnets = registerOutput<List<VirtualNetworkPropertiesResponseSubnets>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualNetworkPropertiesResponseSubnets.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vmSwitchName = registerOutput<String?>('vmSwitchName');
   }
@@ -259,16 +309,51 @@ class VirtualNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dhcpOptions = registerOutput<VirtualNetworkPropertiesResponseDhcpOptions?>('dhcpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkPropertiesResponseDhcpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dhcpOptions = registerOutput<VirtualNetworkPropertiesResponseDhcpOptions?>(
+      'dhcpOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkPropertiesResponseDhcpOptions.fromMap,
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkType = registerOutput<String?>('networkType');
     provisioningState = registerOutput<String>('provisioningState');
-    status = registerOutput<VirtualNetworkStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subnets = registerOutput<List<VirtualNetworkPropertiesResponseSubnets>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkPropertiesResponseSubnets>(guardedValue, (value) => VirtualNetworkPropertiesResponseSubnets.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    status = registerOutput<VirtualNetworkStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualNetworkStatusResponse.fromMap,
+      ),
+    );
+    subnets = registerOutput<List<VirtualNetworkPropertiesResponseSubnets>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualNetworkPropertiesResponseSubnets.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vmSwitchName = registerOutput<String?>('vmSwitchName');
   }

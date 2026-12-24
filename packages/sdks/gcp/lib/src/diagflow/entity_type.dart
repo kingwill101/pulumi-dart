@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entity_type_args.dart';
 import 'entity_type_entity.dart';
 import 'entity_type_state.dart';
@@ -315,13 +316,17 @@ class EntityType extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of this entity type to be displayed on the console.
   late final pulumi.Output<String> displayName;
+
   /// Enables fuzzy entity extraction during classification.
   late final pulumi.Output<bool?> enableFuzzyExtraction;
+
   /// The collection of entity entries associated with the entity type.
   /// Structure is documented below.
   late final pulumi.Output<List<EntityTypeEntity>?> entities;
+
   /// Indicates the kind of entity type.
   /// * KIND_MAP: Map entity types allow mapping of a group of synonyms to a reference value.
   /// * KIND_LIST: List entity types contain a set of entries that do not map to reference values. However, list entity
@@ -329,9 +334,11 @@ class EntityType extends pulumi.CustomResource {
   /// * KIND_REGEXP: Regexp entity types allow to specify regular expressions in entries values.
   /// Possible values are: `KIND_MAP`, `KIND_LIST`, `KIND_REGEXP`.
   late final pulumi.Output<String> kind;
+
   /// The unique identifier of the entity type.
   /// Format: projects/&lt;Project ID&gt;/agent/entityTypes/&lt;Entity type ID&gt;.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -345,15 +352,21 @@ class EntityType extends pulumi.CustomResource {
     EntityTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/entityType:EntityType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/entityType:EntityType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enableFuzzyExtraction = registerOutput<bool?>('enableFuzzyExtraction');
-    entities = registerOutput<List<EntityTypeEntity>?>('entities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntityTypeEntity>(guardedValue, (value) => EntityTypeEntity.fromMap((value as Map).cast<String, dynamic>())); });
+    entities = registerOutput<List<EntityTypeEntity>?>(
+      'entities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntityTypeEntity.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -378,15 +391,21 @@ class EntityType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/entityType:EntityType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/entityType:EntityType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enableFuzzyExtraction = registerOutput<bool?>('enableFuzzyExtraction');
-    entities = registerOutput<List<EntityTypeEntity>?>('entities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntityTypeEntity>(guardedValue, (value) => EntityTypeEntity.fromMap((value as Map).cast<String, dynamic>())); });
+    entities = registerOutput<List<EntityTypeEntity>?>(
+      'entities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntityTypeEntity.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -404,9 +423,15 @@ class EntityType extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enableFuzzyExtraction = registerOutput<bool?>('enableFuzzyExtraction');
-    entities = registerOutput<List<EntityTypeEntity>?>('entities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntityTypeEntity>(guardedValue, (value) => EntityTypeEntity.fromMap((value as Map).cast<String, dynamic>())); });
+    entities = registerOutput<List<EntityTypeEntity>?>(
+      'entities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntityTypeEntity.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

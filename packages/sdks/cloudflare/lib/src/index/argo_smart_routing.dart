@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'argo_smart_routing_args.dart';
 import 'argo_smart_routing_state.dart';
 
@@ -135,11 +136,14 @@ import 'argo_smart_routing_state.dart';
 class ArgoSmartRouting extends pulumi.CustomResource {
   /// Specifies if the setting is editable.
   late final pulumi.Output<bool> editable;
+
   /// Specifies the time when the setting was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Specifies the enablement value of Argo Smart Routing.
   /// Available values: "on", "off".
   late final pulumi.Output<String> value;
+
   /// Specifies the zone associated with the API call.
   late final pulumi.Output<String> zoneId;
 
@@ -152,11 +156,11 @@ class ArgoSmartRouting extends pulumi.CustomResource {
     ArgoSmartRoutingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/argoSmartRouting:ArgoSmartRouting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/argoSmartRouting:ArgoSmartRouting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
     value = registerOutput<String>('value');
@@ -182,11 +186,11 @@ class ArgoSmartRouting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/argoSmartRouting:ArgoSmartRouting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/argoSmartRouting:ArgoSmartRouting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
     value = registerOutput<String>('value');

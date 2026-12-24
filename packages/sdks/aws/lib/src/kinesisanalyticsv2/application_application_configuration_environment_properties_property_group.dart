@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup {
+class const ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup({
   /// Key of the application execution property key-value map.
-  final pulumi.Input<String> propertyGroupId;
+  required final pulumi.Input<String> propertyGroupId,
+
   /// Application execution property key-value map.
-  final pulumi.Input<Map<String, String>> propertyMap;
-
-  /// Creates a new [ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup].
-  /// [propertyGroupId] Key of the application execution property key-value map.
-  /// [propertyMap] Application execution property key-value map.
-  const ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup({
-    required this.propertyGroupId,
-    required this.propertyMap,
-  });
-
+  required final pulumi.Input<Map<String, String>> propertyMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'propertyGroupId': propertyGroupId,
@@ -23,10 +16,16 @@ class ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup {
     };
   }
 
-  factory ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationEnvironmentPropertiesPropertyGroup(
-      propertyGroupId: pulumi.Input.fromValue(map['propertyGroupId'] as String),
-      propertyMap: pulumi.Input.fromValue((map['propertyMap'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      propertyGroupId: pulumi.decodeInput(
+        map['propertyGroupId'],
+        pulumi.decodeString,
+      ),
+      propertyMap: pulumi.decodeInput(
+        map['propertyMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

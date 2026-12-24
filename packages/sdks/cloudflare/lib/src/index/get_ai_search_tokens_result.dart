@@ -2,39 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchTokensResult {
-  final pulumi.Input<String> cfApiId;
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> createdBy;
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> id;
-  final pulumi.Input<bool> legacy;
-  final pulumi.Input<String> modifiedAt;
-  final pulumi.Input<String> modifiedBy;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetAiSearchTokensResult].
-  /// [cfApiId] Required.
-  /// [createdAt] Required.
-  /// [createdBy] Required.
-  /// [enabled] Required.
-  /// [id] Required.
-  /// [legacy] Required.
-  /// [modifiedAt] Required.
-  /// [modifiedBy] Required.
-  /// [name] Required.
-  const GetAiSearchTokensResult({
-    required this.cfApiId,
-    required this.createdAt,
-    required this.createdBy,
-    required this.enabled,
-    required this.id,
-    required this.legacy,
-    required this.modifiedAt,
-    required this.modifiedBy,
-    required this.name,
-  });
-
+class const GetAiSearchTokensResult({
+  required final pulumi.Input<String> cfApiId,
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> createdBy,
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<bool> legacy,
+  required final pulumi.Input<String> modifiedAt,
+  required final pulumi.Input<String> modifiedBy,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cfApiId': cfApiId,
@@ -49,17 +27,17 @@ class GetAiSearchTokensResult {
     };
   }
 
-  factory GetAiSearchTokensResult.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchTokensResult(
-      cfApiId: pulumi.Input.fromValue(map['cfApiId'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      createdBy: pulumi.Input.fromValue(map['createdBy'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      legacy: pulumi.Input.fromValue(map['legacy'] as bool),
-      modifiedAt: pulumi.Input.fromValue(map['modifiedAt'] as String),
-      modifiedBy: pulumi.Input.fromValue(map['modifiedBy'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cfApiId: pulumi.decodeInput(map['cfApiId'], pulumi.decodeString),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeInput(map['createdBy'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      legacy: pulumi.decodeInput(map['legacy'], pulumi.decodeBool),
+      modifiedAt: pulumi.decodeInput(map['modifiedAt'], pulumi.decodeString),
+      modifiedBy: pulumi.decodeInput(map['modifiedBy'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the condition that can be filtered using the selected IPs.
-class IpMatchCondition {
+class const IpMatchCondition({
   /// The List of IP Group Names that need to be matched.
-  final pulumi.Input<List<String>?>? ipGroupNames;
+  final pulumi.Input<List<String>?>? ipGroupNames,
+
   /// The list of IP Prefixes that need to be matched.
-  final pulumi.Input<List<String>?>? ipPrefixValues;
+  final pulumi.Input<List<String>?>? ipPrefixValues,
+
   /// IP Prefix Type that needs to be matched.
-  final pulumi.Input<dynamic>? prefixType;
+  final pulumi.Input<dynamic>? prefixType,
+
   /// IP Address type that needs to be matched.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [IpMatchCondition].
-  /// [ipGroupNames] The List of IP Group Names that need to be matched.
-  /// [ipPrefixValues] The list of IP Prefixes that need to be matched.
-  /// [prefixType] IP Prefix Type that needs to be matched.
-  /// [type] IP Address type that needs to be matched.
-  const IpMatchCondition({
-    this.ipGroupNames,
-    this.ipPrefixValues,
-    this.prefixType,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipGroupNames': ?ipGroupNames,
@@ -34,12 +25,21 @@ class IpMatchCondition {
     };
   }
 
-  factory IpMatchCondition.fromMap(Map<String, dynamic> map) {
-    return IpMatchCondition(
-      ipGroupNames: (() { final guardedValue = map['ipGroupNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipPrefixValues: (() { final guardedValue = map['ipPrefixValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      prefixType: (() { final guardedValue = map['prefixType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipGroupNames: pulumi.decodeOptionalInput(
+        map['ipGroupNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipPrefixValues: pulumi.decodeOptionalInput(
+        map['ipPrefixValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      prefixType: pulumi.decodeOptionalInput(
+        map['prefixType'],
+        (value) => value,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

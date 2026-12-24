@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicTransitSiteLansResultStaticAddressingDhcpRelay {
+class const GetMagicTransitSiteLansResultStaticAddressingDhcpRelay({
   /// List of DHCP server IPs.
-  final pulumi.Input<List<String>> serverAddresses;
-
-  /// Creates a new [GetMagicTransitSiteLansResultStaticAddressingDhcpRelay].
-  /// [serverAddresses] List of DHCP server IPs.
-  const GetMagicTransitSiteLansResultStaticAddressingDhcpRelay({
-    required this.serverAddresses,
-  });
-
+  required final pulumi.Input<List<String>> serverAddresses,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serverAddresses': serverAddresses,
-    };
+    return <String, dynamic>{'serverAddresses': serverAddresses};
   }
 
-  factory GetMagicTransitSiteLansResultStaticAddressingDhcpRelay.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitSiteLansResultStaticAddressingDhcpRelay(
-      serverAddresses: pulumi.Input.fromValue((map['serverAddresses'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverAddresses: pulumi.decodeInput(
+        map['serverAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

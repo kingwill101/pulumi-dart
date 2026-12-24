@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppDiscoverySiteDataSourcesController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_web_app_discovery_site_data_sources_controller_args_doc}
-class WebAppDiscoverySiteDataSourcesControllerArgs {
+class const WebAppDiscoverySiteDataSourcesControllerArgs({
   /// Data Source ARM name.
-  final pulumi.Input<String?>? discoverySiteDataSourceName;
+  final pulumi.Input<String?>? discoverySiteDataSourceName,
+
   /// Gets or sets the discovery site Id.
-  final pulumi.Input<String?>? discoverySiteId;
+  final pulumi.Input<String?>? discoverySiteId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
+  required final pulumi.Input<String> siteName,
+
   /// Web app site name.
-  final pulumi.Input<String> webAppSiteName;
-
-  /// Creates a new [WebAppDiscoverySiteDataSourcesControllerArgs].
-  /// [discoverySiteDataSourceName] Data Source ARM name.
-  /// [discoverySiteId] Gets or sets the discovery site Id.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  /// [webAppSiteName] Web app site name.
-  const WebAppDiscoverySiteDataSourcesControllerArgs({
-    this.discoverySiteDataSourceName,
-    this.discoverySiteId,
-    required this.resourceGroupName,
-    required this.siteName,
-    required this.webAppSiteName,
-  });
-
+  required final pulumi.Input<String> webAppSiteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoverySiteDataSourceName': ?discoverySiteDataSourceName,
@@ -42,13 +32,25 @@ class WebAppDiscoverySiteDataSourcesControllerArgs {
     };
   }
 
-  factory WebAppDiscoverySiteDataSourcesControllerArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppDiscoverySiteDataSourcesControllerArgs(
-      discoverySiteDataSourceName: (() { final guardedValue = map['discoverySiteDataSourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      discoverySiteId: (() { final guardedValue = map['discoverySiteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      webAppSiteName: pulumi.Input.fromValue(map['webAppSiteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoverySiteDataSourceName: pulumi.decodeOptionalInput(
+        map['discoverySiteDataSourceName'],
+        pulumi.decodeString,
+      ),
+      discoverySiteId: pulumi.decodeOptionalInput(
+        map['discoverySiteId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      webAppSiteName: pulumi.decodeInput(
+        map['webAppSiteName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

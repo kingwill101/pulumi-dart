@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResolverDnsForwardingRuleset.
 /// {@endtemplate}
 /// {@macro pulumi_privatedns_get_resolver_dns_forwarding_ruleset_get_resolver_dns_forwarding_ruleset_args_doc}
-class GetResolverDnsForwardingRulesetArgs {
+class const GetResolverDnsForwardingRulesetArgs({
   /// Name of the existing Private DNS Resolver Dns Forwarding Ruleset.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of the Resource Group where the Private DNS Resolver Dns Forwarding Ruleset exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetResolverDnsForwardingRulesetArgs].
-  /// [name] Name of the existing Private DNS Resolver Dns Forwarding Ruleset.
-  /// [resourceGroupName] Name of the Resource Group where the Private DNS Resolver Dns Forwarding Ruleset exists.
-  const GetResolverDnsForwardingRulesetArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetResolverDnsForwardingRulesetArgs {
     };
   }
 
-  factory GetResolverDnsForwardingRulesetArgs.fromMap(Map<String, dynamic> map) {
-    return GetResolverDnsForwardingRulesetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

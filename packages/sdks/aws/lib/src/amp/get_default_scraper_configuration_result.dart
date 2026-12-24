@@ -1,20 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDefaultScraperConfiguration.
-class GetDefaultScraperConfigurationResult {
+class const GetDefaultScraperConfigurationResult({
   /// Configuration file.
-  final String? configuration;
-  final String? region;
-
-  /// Creates a new [GetDefaultScraperConfigurationResult].
-  /// [configuration] Configuration file.
-  /// [region] Optional.
-  const GetDefaultScraperConfigurationResult({
-    this.configuration,
-    this.region,
-  });
-
+  final String? configuration,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configuration': ?configuration,
@@ -22,10 +15,13 @@ class GetDefaultScraperConfigurationResult {
     };
   }
 
-  factory GetDefaultScraperConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetDefaultScraperConfigurationResult(
-      configuration: (() { final guardedValue = map['configuration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configuration: pulumi.decodeOptional(
+        map['configuration'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

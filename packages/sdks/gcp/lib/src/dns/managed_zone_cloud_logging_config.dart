@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagedZoneCloudLoggingConfig {
+class const ManagedZoneCloudLoggingConfig({
   /// If set, enable query logging for this ManagedZone. False by default, making logging opt-in.
-  final pulumi.Input<bool> enableLogging;
-
-  /// Creates a new [ManagedZoneCloudLoggingConfig].
-  /// [enableLogging] If set, enable query logging for this ManagedZone. False by default, making logging opt-in.
-  const ManagedZoneCloudLoggingConfig({
-    required this.enableLogging,
-  });
-
+  required final pulumi.Input<bool> enableLogging,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableLogging': enableLogging,
-    };
+    return <String, dynamic>{'enableLogging': enableLogging};
   }
 
-  factory ManagedZoneCloudLoggingConfig.fromMap(Map<String, dynamic> map) {
-    return ManagedZoneCloudLoggingConfig(
-      enableLogging: pulumi.Input.fromValue(map['enableLogging'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableLogging: pulumi.decodeInput(
+        map['enableLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

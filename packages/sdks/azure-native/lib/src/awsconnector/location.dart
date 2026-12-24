@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Location
-class Location {
+class const Location({
   /// The Availability Zone in which to create your instance. Use the following format: us-east-2a (case sensitive). Be sure to add the include Availability Zones parameter to your request.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// The Region Name in which to create your instance.
-  final pulumi.Input<String?>? regionName;
-
-  /// Creates a new [Location].
-  /// [availabilityZone] The Availability Zone in which to create your instance. Use the following format: us-east-2a (case sensitive). Be sure to add the include Availability Zones parameter to your request.
-  /// [regionName] The Region Name in which to create your instance.
-  const Location({
-    this.availabilityZone,
-    this.regionName,
-  });
-
+  final pulumi.Input<String?>? regionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
@@ -24,10 +17,16 @@ class Location {
     };
   }
 
-  factory Location.fromMap(Map<String, dynamic> map) {
-    return Location(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionName: (() { final guardedValue = map['regionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      regionName: pulumi.decodeOptionalInput(
+        map['regionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

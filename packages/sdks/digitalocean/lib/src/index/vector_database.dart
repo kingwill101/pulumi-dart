@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vector_database_args.dart';
 import 'vector_database_config.dart';
 import 'vector_database_endpoint.dart';
@@ -307,24 +308,34 @@ import 'vector_database_state.dart';
 class VectorDatabase extends pulumi.CustomResource {
   /// Advanced configuration for the vector database. The structure is documented below.
   late final pulumi.Output<VectorDatabaseConfig> config;
+
   /// The date and time when the vector database was created.
   late final pulumi.Output<String> createdAt;
+
   /// The connection endpoints for the vector database. The structure is documented below.
   late final pulumi.Output<List<VectorDatabaseEndpoint>> endpoints;
+
   /// The name of the vector database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The UUID of the account that owns the vector database.
   late final pulumi.Output<String> ownerUuid;
+
   /// The ID of the project that the vector database is assigned to. If excluded, the database will be assigned to your default project. Changing this forces a new resource to be created.
   late final pulumi.Output<String> projectId;
+
   /// The slug identifier for the region where the vector database will be created (ex. `nyc1`). Changing this forces a new resource to be created.
   late final pulumi.Output<String> region;
+
   /// The slug identifier representing the size of the vector database (ex. `db-s-1vcpu-1gb`).
   late final pulumi.Output<String> size;
+
   /// The current status of the vector database (ex. `active`).
   late final pulumi.Output<String> status;
+
   /// A list of tag names to be applied to the vector database.
   late final pulumi.Output<List<String>?> tags;
+
   /// The date and time when the vector database was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -337,21 +348,38 @@ class VectorDatabase extends pulumi.CustomResource {
     VectorDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/vectorDatabase:VectorDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    config = registerOutput<VectorDatabaseConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorDatabaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/vectorDatabase:VectorDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    config = registerOutput<VectorDatabaseConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VectorDatabaseConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    endpoints = registerOutput<List<VectorDatabaseEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorDatabaseEndpoint>(guardedValue, (value) => VectorDatabaseEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<VectorDatabaseEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VectorDatabaseEndpoint.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     ownerUuid = registerOutput<String>('ownerUuid');
     projectId = registerOutput<String>('projectId');
     region = registerOutput<String>('region');
     size = registerOutput<String>('size');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -374,21 +402,38 @@ class VectorDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/vectorDatabase:VectorDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    config = registerOutput<VectorDatabaseConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorDatabaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/vectorDatabase:VectorDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    config = registerOutput<VectorDatabaseConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VectorDatabaseConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    endpoints = registerOutput<List<VectorDatabaseEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorDatabaseEndpoint>(guardedValue, (value) => VectorDatabaseEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<VectorDatabaseEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VectorDatabaseEndpoint.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     ownerUuid = registerOutput<String>('ownerUuid');
     projectId = registerOutput<String>('projectId');
     region = registerOutput<String>('region');
     size = registerOutput<String>('size');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -401,16 +446,33 @@ class VectorDatabase extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    config = registerOutput<VectorDatabaseConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorDatabaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<VectorDatabaseConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VectorDatabaseConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    endpoints = registerOutput<List<VectorDatabaseEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorDatabaseEndpoint>(guardedValue, (value) => VectorDatabaseEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    endpoints = registerOutput<List<VectorDatabaseEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VectorDatabaseEndpoint.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     ownerUuid = registerOutput<String>('ownerUuid');
     projectId = registerOutput<String>('projectId');
     region = registerOutput<String>('region');
     size = registerOutput<String>('size');
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

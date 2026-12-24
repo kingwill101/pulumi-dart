@@ -2,29 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget {
-  final pulumi.Input<String> capacityReservationId;
-  final pulumi.Input<String> capacityReservationResourceGroupArn;
-
-  /// Creates a new [GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget].
-  /// [capacityReservationId] Required.
-  /// [capacityReservationResourceGroupArn] Required.
-  const GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget({
-    required this.capacityReservationId,
-    required this.capacityReservationResourceGroupArn,
-  });
-
+class const GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget({
+  required final pulumi.Input<String> capacityReservationId,
+  required final pulumi.Input<String> capacityReservationResourceGroupArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityReservationId': capacityReservationId,
-      'capacityReservationResourceGroupArn': capacityReservationResourceGroupArn,
+      'capacityReservationResourceGroupArn':
+          capacityReservationResourceGroupArn,
     };
   }
 
-  factory GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateCapacityReservationSpecificationCapacityReservationTarget(
-      capacityReservationId: pulumi.Input.fromValue(map['capacityReservationId'] as String),
-      capacityReservationResourceGroupArn: pulumi.Input.fromValue(map['capacityReservationResourceGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityReservationId: pulumi.decodeInput(
+        map['capacityReservationId'],
+        pulumi.decodeString,
+      ),
+      capacityReservationResourceGroupArn: pulumi.decodeInput(
+        map['capacityReservationResourceGroupArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,12 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_maintenance_policy_recurring_maintenance_window_delay_until.dart';
 import 'cluster_maintenance_policy_recurring_maintenance_window_window_start_time.dart';
 
-class ClusterMaintenancePolicyRecurringMaintenanceWindow {
+class const ClusterMaintenancePolicyRecurringMaintenanceWindow({
   /// Specifies the initial date when the recurring window can start.
-  final pulumi.Input<ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil?>? delayUntil;
+  final pulumi.Input<
+    ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil?
+  >?
+  delayUntil,
+
   /// Defines when the window recurs, using the [RFC5545](https://tools.ietf.org/html/rfc5545#section-3.8.5.3) RRULE format.
   ///
   /// Examples:
@@ -47,39 +52,50 @@ class ClusterMaintenancePolicyRecurringMaintenanceWindow {
   /// }
   /// }
   /// ```
-  final pulumi.Input<String> recurrence;
+  required final pulumi.Input<String> recurrence,
+
   /// The length of each maintenance window instance. Specified as a sequence of decimal numbers, each with an optional fraction and a unit suffix, such as `"300s"`, `"1.5m"`, and `"2h45m"`. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration.
-  final pulumi.Input<String> windowDuration;
+  required final pulumi.Input<String> windowDuration,
+
   /// The time of day when each maintenance window instance begins.
-  final pulumi.Input<ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime> windowStartTime;
-
-  /// Creates a new [ClusterMaintenancePolicyRecurringMaintenanceWindow].
-  /// [delayUntil] Specifies the initial date when the recurring window can start.
-  /// [recurrence] Defines when the window recurs, using the [RFC5545](https://tools.ietf.org/html/rfc5545#section-3.8.5.3) RRULE format.
-  /// [windowDuration] The length of each maintenance window instance. Specified as a sequence of decimal numbers, each with an optional fraction and a unit suffix, such as `"300s"`, `"1.5m"`, and `"2h45m"`. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration.
-  /// [windowStartTime] The time of day when each maintenance window instance begins.
-  const ClusterMaintenancePolicyRecurringMaintenanceWindow({
-    this.delayUntil,
-    required this.recurrence,
-    required this.windowDuration,
-    required this.windowStartTime,
-  });
-
+  required final pulumi.Input<
+    ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime
+  >
+  windowStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'delayUntil': ?pulumi.Input.mapOptionalInputValue<ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil, Map<String, dynamic>>(delayUntil, (value) => value.toMap()),
+      'delayUntil':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil,
+            Map<String, dynamic>
+          >(delayUntil, (value) => value.toMap()),
       'recurrence': recurrence,
       'windowDuration': windowDuration,
-      'windowStartTime': pulumi.Input.mapInputValue<ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime, Map<String, dynamic>>(windowStartTime, (value) => value.toMap()),
+      'windowStartTime':
+          pulumi.Input.mapInputValue<
+            ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime,
+            Map<String, dynamic>
+          >(windowStartTime, (value) => value.toMap()),
     };
   }
 
-  factory ClusterMaintenancePolicyRecurringMaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return ClusterMaintenancePolicyRecurringMaintenanceWindow(
-      delayUntil: (() { final guardedValue = map['delayUntil']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      recurrence: pulumi.Input.fromValue(map['recurrence'] as String),
-      windowDuration: pulumi.Input.fromValue(map['windowDuration'] as String),
-      windowStartTime: pulumi.Input.fromValue(ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime.fromMap((map['windowStartTime']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delayUntil: pulumi.decodeOptionalObjectInput(
+        map['delayUntil'],
+        ClusterMaintenancePolicyRecurringMaintenanceWindowDelayUntil.fromMap,
+      ),
+      recurrence: pulumi.decodeInput(map['recurrence'], pulumi.decodeString),
+      windowDuration: pulumi.decodeInput(
+        map['windowDuration'],
+        pulumi.decodeString,
+      ),
+      windowStartTime: pulumi.decodeObjectInput(
+        map['windowStartTime'],
+        ClusterMaintenancePolicyRecurringMaintenanceWindowWindowStartTime
+            .fromMap,
+      ),
     );
   }
 }

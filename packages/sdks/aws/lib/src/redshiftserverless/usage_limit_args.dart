@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for UsageLimit.
 /// {@endtemplate}
 /// {@macro pulumi_redshiftserverless_usage_limit_usage_limit_args_doc}
-class UsageLimitArgs {
+class const UsageLimitArgs({
   /// The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.
-  final pulumi.Input<int> amount;
+  required final pulumi.Input<int> amount,
+
   /// The action that Amazon Redshift Serverless takes when the limit is reached. Valid values are `log`, `emit-metric`, and `deactivate`. The default is `log`.
-  final pulumi.Input<String?>? breachAction;
+  final pulumi.Input<String?>? breachAction,
+
   /// The time period that the amount applies to. A weekly period begins on Sunday. Valid values are `daily`, `weekly`, and `monthly`. The default is `monthly`.
-  final pulumi.Input<String?>? period;
+  final pulumi.Input<String?>? period,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the Amazon Redshift Serverless resource to create the usage limit for.
-  final pulumi.Input<String> resourceArn;
+  required final pulumi.Input<String> resourceArn,
+
   /// The type of Amazon Redshift Serverless usage to create a usage limit for. Valid values are `serverless-compute` or `cross-region-datasharing`.
-  final pulumi.Input<String> usageType;
-
-  /// Creates a new [UsageLimitArgs].
-  /// [amount] The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.
-  /// [breachAction] The action that Amazon Redshift Serverless takes when the limit is reached. Valid values are `log`, `emit-metric`, and `deactivate`. The default is `log`.
-  /// [period] The time period that the amount applies to. A weekly period begins on Sunday. Valid values are `daily`, `weekly`, and `monthly`. The default is `monthly`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the Amazon Redshift Serverless resource to create the usage limit for.
-  /// [usageType] The type of Amazon Redshift Serverless usage to create a usage limit for. Valid values are `serverless-compute` or `cross-region-datasharing`.
-  const UsageLimitArgs({
-    required this.amount,
-    this.breachAction,
-    this.period,
-    this.region,
-    required this.resourceArn,
-    required this.usageType,
-  });
-
+  required final pulumi.Input<String> usageType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amount': amount,
@@ -47,14 +36,17 @@ class UsageLimitArgs {
     };
   }
 
-  factory UsageLimitArgs.fromMap(Map<String, dynamic> map) {
-    return UsageLimitArgs(
-      amount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['amount'])),
-      breachAction: (() { final guardedValue = map['breachAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      period: (() { final guardedValue = map['period']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
-      usageType: pulumi.Input.fromValue(map['usageType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeInput(map['amount'], pulumi.decodeInt),
+      breachAction: pulumi.decodeOptionalInput(
+        map['breachAction'],
+        pulumi.decodeString,
+      ),
+      period: pulumi.decodeOptionalInput(map['period'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
+      usageType: pulumi.decodeInput(map['usageType'], pulumi.decodeString),
     );
   }
 }

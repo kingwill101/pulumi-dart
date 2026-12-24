@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gdc_spark_application_args.dart';
 import 'gdc_spark_application_pyspark_application_config.dart';
 import 'gdc_spark_application_spark_application_config.dart';
@@ -1408,10 +1409,13 @@ class GdcSparkApplication extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// An ApplicationEnvironment from which to inherit configuration properties.
   late final pulumi.Output<String?> applicationEnvironment;
+
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1419,54 +1423,79 @@ class GdcSparkApplication extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// List of container image uris for additional file dependencies. Dependent files are sequentially copied from each image. If a file with the same name exists in 2 images then the file from later image is used.
   late final pulumi.Output<List<String>?> dependencyImages;
+
   /// User-provided human-readable name to be used in user interfaces.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The labels to associate with this application. Labels may be used for filtering and billing tracking.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the spark application.
   late final pulumi.Output<String> location;
+
   /// URL for a monitoring UI for this application (for eventual Spark PHS/UI support) Out of scope for private GA
   late final pulumi.Output<String> monitoringEndpoint;
+
   /// Identifier. The name of the application. Format: projects/{project}/locations/{location}/serviceInstances/{service_instance}/sparkApplications/{application}
   late final pulumi.Output<String> name;
+
   /// The Kubernetes namespace in which to create the application. This namespace must already exist on the cluster.
   late final pulumi.Output<String?> namespace;
+
   /// An HCFS URI pointing to the location of stdout and stdout of the application Mainly useful for Pantheon and gcloud Not in scope for private GA
   late final pulumi.Output<String> outputUri;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// application-specific properties.
   late final pulumi.Output<Map<String, String>?> properties;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Represents the PySparkApplicationConfig.
   /// Structure is documented below.
-  late final pulumi.Output<GdcSparkApplicationPysparkApplicationConfig?> pysparkApplicationConfig;
+  late final pulumi.Output<GdcSparkApplicationPysparkApplicationConfig?>
+  pysparkApplicationConfig;
+
   /// Whether the application is currently reconciling. True if the current state of the resource does not match the intended state, and the system is working to reconcile them, whether or not the change was user initiated.
   late final pulumi.Output<bool> reconciling;
+
   /// The id of the service instance to which this spark application belongs.
   late final pulumi.Output<String> serviceinstance;
+
   /// Represents the SparkApplicationConfig.
   /// Structure is documented below.
-  late final pulumi.Output<GdcSparkApplicationSparkApplicationConfig?> sparkApplicationConfig;
+  late final pulumi.Output<GdcSparkApplicationSparkApplicationConfig?>
+  sparkApplicationConfig;
+
   /// The id of the application
   late final pulumi.Output<String> sparkApplicationId;
+
   /// Represents the SparkRApplicationConfig.
   /// Structure is documented below.
-  late final pulumi.Output<GdcSparkApplicationSparkRApplicationConfig?> sparkRApplicationConfig;
+  late final pulumi.Output<GdcSparkApplicationSparkRApplicationConfig?>
+  sparkRApplicationConfig;
+
   /// Represents the SparkRApplicationConfig.
   /// Structure is documented below.
-  late final pulumi.Output<GdcSparkApplicationSparkSqlApplicationConfig?> sparkSqlApplicationConfig;
+  late final pulumi.Output<GdcSparkApplicationSparkSqlApplicationConfig?>
+  sparkSqlApplicationConfig;
+
   /// The current state.
   /// Possible values:
   /// * `STATE_UNSPECIFIED`
@@ -1477,12 +1506,16 @@ class GdcSparkApplication extends pulumi.CustomResource {
   /// * `SUCCEEDED`
   /// * `FAILED`
   late final pulumi.Output<String> state;
+
   /// A message explaining the current state.
   late final pulumi.Output<String> stateMessage;
+
   /// System generated unique identifier for this application, formatted as UUID4.
   late final pulumi.Output<String> uid;
+
   /// The timestamp when the resource was most recently updated.
   late final pulumi.Output<String> updateTime;
+
   /// The Dataproc version of this application.
   late final pulumi.Output<String?> version;
 
@@ -1495,36 +1528,108 @@ class GdcSparkApplication extends pulumi.CustomResource {
     GdcSparkApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/gdcSparkApplication:GdcSparkApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:dataproc/gdcSparkApplication:GdcSparkApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     applicationEnvironment = registerOutput<String?>('applicationEnvironment');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencyImages = registerOutput<List<String>?>('dependencyImages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dependencyImages = registerOutput<List<String>?>(
+      'dependencyImages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     monitoringEndpoint = registerOutput<String>('monitoringEndpoint');
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
     outputUri = registerOutput<String>('outputUri');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkApplicationConfig = registerOutput<GdcSparkApplicationPysparkApplicationConfig?>('pysparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationPysparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkApplicationConfig =
+        registerOutput<GdcSparkApplicationPysparkApplicationConfig?>(
+          'pysparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationPysparkApplicationConfig.fromMap,
+          ),
+        );
     reconciling = registerOutput<bool>('reconciling');
     serviceinstance = registerOutput<String>('serviceinstance');
-    sparkApplicationConfig = registerOutput<GdcSparkApplicationSparkApplicationConfig?>('sparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkApplicationConfig?>(
+          'sparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkApplicationConfig.fromMap,
+          ),
+        );
     sparkApplicationId = registerOutput<String>('sparkApplicationId');
-    sparkRApplicationConfig = registerOutput<GdcSparkApplicationSparkRApplicationConfig?>('sparkRApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkRApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlApplicationConfig = registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>('sparkSqlApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkSqlApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkRApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkRApplicationConfig?>(
+          'sparkRApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkRApplicationConfig.fromMap,
+          ),
+        );
+    sparkSqlApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>(
+          'sparkSqlApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkSqlApplicationConfig.fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
     uid = registerOutput<String>('uid');
@@ -1551,35 +1656,107 @@ class GdcSparkApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/gdcSparkApplication:GdcSparkApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:dataproc/gdcSparkApplication:GdcSparkApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     applicationEnvironment = registerOutput<String?>('applicationEnvironment');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencyImages = registerOutput<List<String>?>('dependencyImages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dependencyImages = registerOutput<List<String>?>(
+      'dependencyImages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     monitoringEndpoint = registerOutput<String>('monitoringEndpoint');
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
     outputUri = registerOutput<String>('outputUri');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkApplicationConfig = registerOutput<GdcSparkApplicationPysparkApplicationConfig?>('pysparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationPysparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkApplicationConfig =
+        registerOutput<GdcSparkApplicationPysparkApplicationConfig?>(
+          'pysparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationPysparkApplicationConfig.fromMap,
+          ),
+        );
     reconciling = registerOutput<bool>('reconciling');
     serviceinstance = registerOutput<String>('serviceinstance');
-    sparkApplicationConfig = registerOutput<GdcSparkApplicationSparkApplicationConfig?>('sparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkApplicationConfig?>(
+          'sparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkApplicationConfig.fromMap,
+          ),
+        );
     sparkApplicationId = registerOutput<String>('sparkApplicationId');
-    sparkRApplicationConfig = registerOutput<GdcSparkApplicationSparkRApplicationConfig?>('sparkRApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkRApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlApplicationConfig = registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>('sparkSqlApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkSqlApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkRApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkRApplicationConfig?>(
+          'sparkRApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkRApplicationConfig.fromMap,
+          ),
+        );
+    sparkSqlApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>(
+          'sparkSqlApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkSqlApplicationConfig.fromMap,
+          ),
+        );
     this.state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
     uid = registerOutput<String>('uid');
@@ -1594,33 +1771,105 @@ class GdcSparkApplication extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     applicationEnvironment = registerOutput<String?>('applicationEnvironment');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dependencyImages = registerOutput<List<String>?>('dependencyImages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dependencyImages = registerOutput<List<String>?>(
+      'dependencyImages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     monitoringEndpoint = registerOutput<String>('monitoringEndpoint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
     outputUri = registerOutput<String>('outputUri');
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkApplicationConfig = registerOutput<GdcSparkApplicationPysparkApplicationConfig?>('pysparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationPysparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkApplicationConfig =
+        registerOutput<GdcSparkApplicationPysparkApplicationConfig?>(
+          'pysparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationPysparkApplicationConfig.fromMap,
+          ),
+        );
     reconciling = registerOutput<bool>('reconciling');
     serviceinstance = registerOutput<String>('serviceinstance');
-    sparkApplicationConfig = registerOutput<GdcSparkApplicationSparkApplicationConfig?>('sparkApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkApplicationConfig?>(
+          'sparkApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkApplicationConfig.fromMap,
+          ),
+        );
     sparkApplicationId = registerOutput<String>('sparkApplicationId');
-    sparkRApplicationConfig = registerOutput<GdcSparkApplicationSparkRApplicationConfig?>('sparkRApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkRApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlApplicationConfig = registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>('sparkSqlApplicationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GdcSparkApplicationSparkSqlApplicationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sparkRApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkRApplicationConfig?>(
+          'sparkRApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkRApplicationConfig.fromMap,
+          ),
+        );
+    sparkSqlApplicationConfig =
+        registerOutput<GdcSparkApplicationSparkSqlApplicationConfig?>(
+          'sparkSqlApplicationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GdcSparkApplicationSparkSqlApplicationConfig.fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
     uid = registerOutput<String>('uid');

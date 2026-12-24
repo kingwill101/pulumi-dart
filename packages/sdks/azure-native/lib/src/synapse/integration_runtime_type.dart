@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of integration runtime.
-enum IntegrationRuntimeType implements pulumi.PulumiEnum<String> {
+enum IntegrationRuntimeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueManaged("Managed"),
   valueSelfHosted("SelfHosted");
 
-  const IntegrationRuntimeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IntegrationRuntimeType fromValue(String value) {
-    for (final item in IntegrationRuntimeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IntegrationRuntimeType value: $value');
-  }
+  static IntegrationRuntimeType fromValue(String value) => switch (value) {
+    "Managed" => .valueManaged,
+    "SelfHosted" => .valueSelfHosted,
+    _ => throw ArgumentError('Unknown IntegrationRuntimeType value: $value'),
+  };
 }

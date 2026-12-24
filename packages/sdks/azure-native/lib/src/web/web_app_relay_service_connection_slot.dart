@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_relay_service_connection_slot_args.dart';
 
@@ -21,15 +22,19 @@ class WebAppRelayServiceConnectionSlot extends pulumi.CustomResource {
   late final pulumi.Output<String?> entityConnectionString;
   late final pulumi.Output<String?> entityName;
   late final pulumi.Output<String?> hostname;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
   late final pulumi.Output<int?> port;
   late final pulumi.Output<String?> resourceConnectionString;
   late final pulumi.Output<String?> resourceType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -42,11 +47,11 @@ class WebAppRelayServiceConnectionSlot extends pulumi.CustomResource {
     WebAppRelayServiceConnectionSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppRelayServiceConnectionSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppRelayServiceConnectionSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     biztalkUri = registerOutput<String?>('biztalkUri');
     entityConnectionString = registerOutput<String?>('entityConnectionString');
@@ -55,9 +60,15 @@ class WebAppRelayServiceConnectionSlot extends pulumi.CustomResource {
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    resourceConnectionString = registerOutput<String?>('resourceConnectionString');
+    resourceConnectionString = registerOutput<String?>(
+      'resourceConnectionString',
+    );
     resourceType = registerOutput<String?>('resourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -76,11 +87,17 @@ class WebAppRelayServiceConnectionSlot extends pulumi.CustomResource {
     entityName = registerOutput<String?>('entityName');
     hostname = registerOutput<String?>('hostname');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    resourceConnectionString = registerOutput<String?>('resourceConnectionString');
+    resourceConnectionString = registerOutput<String?>(
+      'resourceConnectionString',
+    );
     resourceType = registerOutput<String?>('resourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

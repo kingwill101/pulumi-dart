@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Match Variable.
-enum WebApplicationFirewallMatchVariable implements pulumi.PulumiEnum<String> {
+enum WebApplicationFirewallMatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueRemoteAddr("RemoteAddr"),
   valueRequestMethod("RequestMethod"),
   valueQueryString("QueryString"),
@@ -11,16 +12,18 @@ enum WebApplicationFirewallMatchVariable implements pulumi.PulumiEnum<String> {
   valueRequestBody("RequestBody"),
   valueRequestCookies("RequestCookies");
 
-  const WebApplicationFirewallMatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebApplicationFirewallMatchVariable fromValue(String value) {
-    for (final item in WebApplicationFirewallMatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebApplicationFirewallMatchVariable value: $value');
-  }
+  static WebApplicationFirewallMatchVariable fromValue(String value) =>
+      switch (value) {
+        "RemoteAddr" => .valueRemoteAddr,
+        "RequestMethod" => .valueRequestMethod,
+        "QueryString" => .valueQueryString,
+        "PostArgs" => .valuePostArgs,
+        "RequestUri" => .valueRequestUri,
+        "RequestHeaders" => .valueRequestHeaders,
+        "RequestBody" => .valueRequestBody,
+        "RequestCookies" => .valueRequestCookies,
+        _ => throw ArgumentError(
+          'Unknown WebApplicationFirewallMatchVariable value: $value',
+        ),
+      };
 }

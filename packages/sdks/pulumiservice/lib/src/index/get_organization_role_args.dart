@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationRole.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_organization_role_args_doc}
-class GetOrganizationRoleArgs {
+class const GetOrganizationRoleArgs({
   /// The role's name, as shown in the Pulumi Cloud console. The match is case-insensitive, as role names are unique within an organization regardless of case.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Pulumi organization.
-  final pulumi.Input<String> organizationName;
-
-  /// Creates a new [GetOrganizationRoleArgs].
-  /// [name] The role's name, as shown in the Pulumi Cloud console. The match is case-insensitive, as role names are unique within an organization regardless of case.
-  /// [organizationName] The name of the Pulumi organization.
-  const GetOrganizationRoleArgs({
-    required this.name,
-    required this.organizationName,
-  });
-
+  required final pulumi.Input<String> organizationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetOrganizationRoleArgs {
     };
   }
 
-  factory GetOrganizationRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationRoleArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

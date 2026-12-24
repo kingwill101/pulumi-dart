@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets Azure Pricing Tier - Free, Basic, etc.
-enum AzurePricingTier implements pulumi.PulumiEnum<String> {
+enum AzurePricingTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   standard("Standard"),
   basic("Basic");
 
-  const AzurePricingTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzurePricingTier fromValue(String value) {
-    for (final item in AzurePricingTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzurePricingTier value: $value');
-  }
+  static AzurePricingTier fromValue(String value) => switch (value) {
+    "Standard" => .standard,
+    "Basic" => .basic,
+    _ => throw ArgumentError('Unknown AzurePricingTier value: $value'),
+  };
 }

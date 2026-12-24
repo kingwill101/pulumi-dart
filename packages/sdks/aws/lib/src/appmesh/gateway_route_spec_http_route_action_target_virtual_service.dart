@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GatewayRouteSpecHttpRouteActionTargetVirtualService {
+class const GatewayRouteSpecHttpRouteActionTargetVirtualService({
   /// Name of the virtual service that traffic is routed to. Must be between 1 and 255 characters in length.
-  final pulumi.Input<String> virtualServiceName;
-
-  /// Creates a new [GatewayRouteSpecHttpRouteActionTargetVirtualService].
-  /// [virtualServiceName] Name of the virtual service that traffic is routed to. Must be between 1 and 255 characters in length.
-  const GatewayRouteSpecHttpRouteActionTargetVirtualService({
-    required this.virtualServiceName,
-  });
-
+  required final pulumi.Input<String> virtualServiceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'virtualServiceName': virtualServiceName,
-    };
+    return <String, dynamic>{'virtualServiceName': virtualServiceName};
   }
 
-  factory GatewayRouteSpecHttpRouteActionTargetVirtualService.fromMap(Map<String, dynamic> map) {
-    return GatewayRouteSpecHttpRouteActionTargetVirtualService(
-      virtualServiceName: pulumi.Input.fromValue(map['virtualServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      virtualServiceName: pulumi.decodeInput(
+        map['virtualServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

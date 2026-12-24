@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_endpoint_args.dart';
 import 'pipeline_endpoint_state.dart';
 import 'pipeline_endpoint_timeouts.dart';
@@ -177,13 +178,17 @@ import 'pipeline_endpoint_vpc_options.dart';
 class PipelineEndpoint extends pulumi.CustomResource {
   /// ARN of the pipeline to create the endpoint for.
   late final pulumi.Output<String> pipelineArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the endpoint.
   late final pulumi.Output<String> status;
   late final pulumi.Output<PipelineEndpointTimeouts?> timeouts;
+
   /// ID of the VPC. Derived from `subnetIds`.
   late final pulumi.Output<String> vpcId;
+
   /// VPC options for the pipeline endpoint. See `vpcOptions` Block below.
   ///
   /// The following arguments are optional:
@@ -198,17 +203,25 @@ class PipelineEndpoint extends pulumi.CustomResource {
     PipelineEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearchingest/pipelineEndpoint:PipelineEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearchingest/pipelineEndpoint:PipelineEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     pipelineArn = registerOutput<String>('pipelineArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<PipelineEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<PipelineEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
-    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointVpcOptions.fromMap),
+    );
   }
 
   /// Gets an existing [PipelineEndpoint] resource's state with the given [name] and [id].
@@ -230,17 +243,25 @@ class PipelineEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearchingest/pipelineEndpoint:PipelineEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearchingest/pipelineEndpoint:PipelineEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     pipelineArn = registerOutput<String>('pipelineArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<PipelineEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<PipelineEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
-    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointVpcOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [PipelineEndpoint] resource.
@@ -255,8 +276,16 @@ class PipelineEndpoint extends pulumi.CustomResource {
     pipelineArn = registerOutput<String>('pipelineArn');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<PipelineEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<PipelineEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
-    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<PipelineEndpointVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineEndpointVpcOptions.fromMap),
+    );
   }
 }

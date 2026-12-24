@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMongoDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_mongo_database_get_mongo_database_args_doc}
-class GetMongoDatabaseArgs {
+class const GetMongoDatabaseArgs({
   /// The name of the Cosmos DB Account where the Mongo Database exists.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of this Cosmos DB Mongo Database.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Cosmos DB Mongo Database exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMongoDatabaseArgs].
-  /// [accountName] The name of the Cosmos DB Account where the Mongo Database exists.
-  /// [name] The name of this Cosmos DB Mongo Database.
-  /// [resourceGroupName] The name of the Resource Group where the Cosmos DB Mongo Database exists.
-  const GetMongoDatabaseArgs({
-    required this.accountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetMongoDatabaseArgs {
     };
   }
 
-  factory GetMongoDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetMongoDatabaseArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_args.dart';
 import 'app_audio_processing_config.dart';
 import 'app_client_certificate_settings.dart';
@@ -2844,22 +2845,29 @@ class App extends pulumi.CustomResource {
   /// the app's resource name. If not provided, a unique ID will be
   /// automatically assigned for the app.
   late final pulumi.Output<String> appId;
+
   /// Configuration for how the input and output audio should be processed and
   /// delivered.
   /// Structure is documented below.
   late final pulumi.Output<AppAudioProcessingConfig?> audioProcessingConfig;
+
   /// The default client certificate settings for the app.
   /// Structure is documented below.
-  late final pulumi.Output<AppClientCertificateSettings?> clientCertificateSettings;
+  late final pulumi.Output<AppClientCertificateSettings?>
+  clientCertificateSettings;
+
   /// Timestamp when the app was created.
   late final pulumi.Output<String> createTime;
+
   /// Data store related settings for the app.
   /// Structure is documented below.
   late final pulumi.Output<AppDataStoreSettings?> dataStoreSettings;
+
   /// A ChannelProfile configures the agent's behavior for a specific communication
   /// channel, such as web UI or telephony.
   /// Structure is documented below.
   late final pulumi.Output<AppDefaultChannelProfile?> defaultChannelProfile;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2867,69 +2875,93 @@ class App extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Number of deployments in the app.
   late final pulumi.Output<int> deploymentCount;
+
   /// Human-readable description of the app.
   late final pulumi.Output<String?> description;
+
   /// Display name of the app.
   late final pulumi.Output<String> displayName;
+
   /// Settings to describe how errors should be handled in the app.
   /// Structure is documented below.
   late final pulumi.Output<AppErrorHandlingSettings?> errorHandlingSettings;
+
   /// Etag used to ensure the object hasn't changed during a read-modify-write
   /// operation. If the etag is empty, the update will overwrite any concurrent
   /// changes.
   late final pulumi.Output<String> etag;
+
   /// Threshold settings for metrics in an Evaluation.
   /// Structure is documented below.
-  late final pulumi.Output<AppEvaluationMetricsThresholds?> evaluationMetricsThresholds;
+  late final pulumi.Output<AppEvaluationMetricsThresholds?>
+  evaluationMetricsThresholds;
+
   /// Instructions for all the agents in the app.
   /// You can use this instruction to set up a stable identity or personality
   /// across all the agents.
   late final pulumi.Output<String?> globalInstruction;
+
   /// List of guardrails for the app.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}`
   late final pulumi.Output<List<String>?> guardrails;
+
   /// Language settings of the app.
   /// Structure is documented below.
   late final pulumi.Output<AppLanguageSettings?> languageSettings;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Indicates whether the app is locked for changes. If the app is locked,
   /// modifications to the app resources will be rejected.
   late final pulumi.Output<bool?> locked;
+
   /// Settings to describe the logging behaviors for the app.
   /// Structure is documented below.
   late final pulumi.Output<AppLoggingSettings> loggingSettings;
+
   /// Metadata about the app. This field can be used to store additional
   /// information relevant to the app's details or intended usages.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// Model settings contains various configurations for the LLM model.
   /// Structure is documented below.
   late final pulumi.Output<AppModelSettings?> modelSettings;
+
   /// Identifier. The unique identifier of the app.
   /// Format: `projects/{project}/locations/{location}/apps/{app}`
   late final pulumi.Output<String> name;
+
   /// Whether the app is pinned in the app list.
   late final pulumi.Output<bool?> pinned;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The root agent is the entry point of the app.
   /// Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`
   late final pulumi.Output<String?> rootAgent;
+
   /// TimeZone settings of the app.
   /// Structure is documented below.
   late final pulumi.Output<AppTimeZoneSettings?> timeZoneSettings;
+
   /// The tool execution mode for the app.
   /// See the [API reference](https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/reference/rpc/google.cloud.ces.v1#google.cloud.ces.v1.App.ToolExecutionMode) for more details.
   late final pulumi.Output<String?> toolExecutionMode;
+
   /// Timestamp when the app was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// The declarations of the variables.
   /// Structure is documented below.
   late final pulumi.Output<List<AppVariableDeclaration>?> variableDeclarations;
+
   /// VPC-SC settings for the app.
   /// Structure is documented below.
   late final pulumi.Output<AppVpcScSettings?> vpcScSettings;
@@ -2938,46 +2970,111 @@ class App extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [App]. {@macro pulumi_ces_app_app_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  App(
-    String name, {
-    AppArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:ces/app:App',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  App(String name, {AppArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:ces/app:App',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     appId = registerOutput<String>('appId');
-    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>('audioProcessingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAudioProcessingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>('clientCertificateSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppClientCertificateSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>(
+      'audioProcessingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAudioProcessingConfig.fromMap),
+    );
+    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>(
+      'clientCertificateSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppClientCertificateSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreSettings = registerOutput<AppDataStoreSettings?>('dataStoreSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDataStoreSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>('defaultChannelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDefaultChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataStoreSettings = registerOutput<AppDataStoreSettings?>(
+      'dataStoreSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDataStoreSettings.fromMap),
+    );
+    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>(
+      'defaultChannelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDefaultChannelProfile.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentCount = registerOutput<int>('deploymentCount');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>('errorHandlingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppErrorHandlingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>(
+      'errorHandlingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppErrorHandlingSettings.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    evaluationMetricsThresholds = registerOutput<AppEvaluationMetricsThresholds?>('evaluationMetricsThresholds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppEvaluationMetricsThresholds.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationMetricsThresholds =
+        registerOutput<AppEvaluationMetricsThresholds?>(
+          'evaluationMetricsThresholds',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AppEvaluationMetricsThresholds.fromMap,
+          ),
+        );
     globalInstruction = registerOutput<String?>('globalInstruction');
-    guardrails = registerOutput<List<String>?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    languageSettings = registerOutput<AppLanguageSettings?>('languageSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLanguageSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<List<String>?>(
+      'guardrails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    languageSettings = registerOutput<AppLanguageSettings?>(
+      'languageSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLanguageSettings.fromMap),
+    );
     location = registerOutput<String>('location');
     locked = registerOutput<bool?>('locked');
-    loggingSettings = registerOutput<AppLoggingSettings>('loggingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLoggingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    modelSettings = registerOutput<AppModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingSettings = registerOutput<AppLoggingSettings>(
+      'loggingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLoggingSettings.fromMap),
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    modelSettings = registerOutput<AppModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppModelSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     pinned = registerOutput<bool?>('pinned');
     project = registerOutput<String>('project');
     rootAgent = registerOutput<String?>('rootAgent');
-    timeZoneSettings = registerOutput<AppTimeZoneSettings?>('timeZoneSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppTimeZoneSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeZoneSettings = registerOutput<AppTimeZoneSettings?>(
+      'timeZoneSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppTimeZoneSettings.fromMap),
+    );
     toolExecutionMode = registerOutput<String?>('toolExecutionMode');
     updateTime = registerOutput<String>('updateTime');
-    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>('variableDeclarations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVariableDeclaration>(guardedValue, (value) => AppVariableDeclaration.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcScSettings = registerOutput<AppVpcScSettings?>('vpcScSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppVpcScSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>(
+      'variableDeclarations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppVariableDeclaration.fromMap),
+      ),
+    );
+    vpcScSettings = registerOutput<AppVpcScSettings?>(
+      'vpcScSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppVpcScSettings.fromMap),
+    );
   }
 
   /// Gets an existing [App] resource's state with the given [name] and [id].
@@ -2999,41 +3096,109 @@ class App extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/app:App',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/app:App',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String>('appId');
-    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>('audioProcessingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAudioProcessingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>('clientCertificateSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppClientCertificateSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>(
+      'audioProcessingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAudioProcessingConfig.fromMap),
+    );
+    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>(
+      'clientCertificateSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppClientCertificateSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreSettings = registerOutput<AppDataStoreSettings?>('dataStoreSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDataStoreSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>('defaultChannelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDefaultChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataStoreSettings = registerOutput<AppDataStoreSettings?>(
+      'dataStoreSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDataStoreSettings.fromMap),
+    );
+    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>(
+      'defaultChannelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDefaultChannelProfile.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentCount = registerOutput<int>('deploymentCount');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>('errorHandlingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppErrorHandlingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>(
+      'errorHandlingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppErrorHandlingSettings.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    evaluationMetricsThresholds = registerOutput<AppEvaluationMetricsThresholds?>('evaluationMetricsThresholds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppEvaluationMetricsThresholds.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationMetricsThresholds =
+        registerOutput<AppEvaluationMetricsThresholds?>(
+          'evaluationMetricsThresholds',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AppEvaluationMetricsThresholds.fromMap,
+          ),
+        );
     globalInstruction = registerOutput<String?>('globalInstruction');
-    guardrails = registerOutput<List<String>?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    languageSettings = registerOutput<AppLanguageSettings?>('languageSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLanguageSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<List<String>?>(
+      'guardrails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    languageSettings = registerOutput<AppLanguageSettings?>(
+      'languageSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLanguageSettings.fromMap),
+    );
     location = registerOutput<String>('location');
     locked = registerOutput<bool?>('locked');
-    loggingSettings = registerOutput<AppLoggingSettings>('loggingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLoggingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    modelSettings = registerOutput<AppModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingSettings = registerOutput<AppLoggingSettings>(
+      'loggingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLoggingSettings.fromMap),
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    modelSettings = registerOutput<AppModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppModelSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     pinned = registerOutput<bool?>('pinned');
     project = registerOutput<String>('project');
     rootAgent = registerOutput<String?>('rootAgent');
-    timeZoneSettings = registerOutput<AppTimeZoneSettings?>('timeZoneSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppTimeZoneSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeZoneSettings = registerOutput<AppTimeZoneSettings?>(
+      'timeZoneSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppTimeZoneSettings.fromMap),
+    );
     toolExecutionMode = registerOutput<String?>('toolExecutionMode');
     updateTime = registerOutput<String>('updateTime');
-    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>('variableDeclarations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVariableDeclaration>(guardedValue, (value) => AppVariableDeclaration.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcScSettings = registerOutput<AppVpcScSettings?>('vpcScSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppVpcScSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>(
+      'variableDeclarations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppVariableDeclaration.fromMap),
+      ),
+    );
+    vpcScSettings = registerOutput<AppVpcScSettings?>(
+      'vpcScSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppVpcScSettings.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [App] resource.
@@ -3046,34 +3211,102 @@ class App extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appId = registerOutput<String>('appId');
-    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>('audioProcessingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAudioProcessingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>('clientCertificateSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppClientCertificateSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audioProcessingConfig = registerOutput<AppAudioProcessingConfig?>(
+      'audioProcessingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAudioProcessingConfig.fromMap),
+    );
+    clientCertificateSettings = registerOutput<AppClientCertificateSettings?>(
+      'clientCertificateSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppClientCertificateSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreSettings = registerOutput<AppDataStoreSettings?>('dataStoreSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDataStoreSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>('defaultChannelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppDefaultChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataStoreSettings = registerOutput<AppDataStoreSettings?>(
+      'dataStoreSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDataStoreSettings.fromMap),
+    );
+    defaultChannelProfile = registerOutput<AppDefaultChannelProfile?>(
+      'defaultChannelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppDefaultChannelProfile.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentCount = registerOutput<int>('deploymentCount');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>('errorHandlingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppErrorHandlingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorHandlingSettings = registerOutput<AppErrorHandlingSettings?>(
+      'errorHandlingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppErrorHandlingSettings.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    evaluationMetricsThresholds = registerOutput<AppEvaluationMetricsThresholds?>('evaluationMetricsThresholds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppEvaluationMetricsThresholds.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationMetricsThresholds =
+        registerOutput<AppEvaluationMetricsThresholds?>(
+          'evaluationMetricsThresholds',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AppEvaluationMetricsThresholds.fromMap,
+          ),
+        );
     globalInstruction = registerOutput<String?>('globalInstruction');
-    guardrails = registerOutput<List<String>?>('guardrails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    languageSettings = registerOutput<AppLanguageSettings?>('languageSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLanguageSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guardrails = registerOutput<List<String>?>(
+      'guardrails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    languageSettings = registerOutput<AppLanguageSettings?>(
+      'languageSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLanguageSettings.fromMap),
+    );
     location = registerOutput<String>('location');
     locked = registerOutput<bool?>('locked');
-    loggingSettings = registerOutput<AppLoggingSettings>('loggingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppLoggingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    modelSettings = registerOutput<AppModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    loggingSettings = registerOutput<AppLoggingSettings>(
+      'loggingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppLoggingSettings.fromMap),
+    );
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    modelSettings = registerOutput<AppModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppModelSettings.fromMap),
+    );
+    name = registerOutput<String>('name');
     pinned = registerOutput<bool?>('pinned');
     project = registerOutput<String>('project');
     rootAgent = registerOutput<String?>('rootAgent');
-    timeZoneSettings = registerOutput<AppTimeZoneSettings?>('timeZoneSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppTimeZoneSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeZoneSettings = registerOutput<AppTimeZoneSettings?>(
+      'timeZoneSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppTimeZoneSettings.fromMap),
+    );
     toolExecutionMode = registerOutput<String?>('toolExecutionMode');
     updateTime = registerOutput<String>('updateTime');
-    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>('variableDeclarations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVariableDeclaration>(guardedValue, (value) => AppVariableDeclaration.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcScSettings = registerOutput<AppVpcScSettings?>('vpcScSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppVpcScSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    variableDeclarations = registerOutput<List<AppVariableDeclaration>?>(
+      'variableDeclarations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppVariableDeclaration.fromMap),
+      ),
+    );
+    vpcScSettings = registerOutput<AppVpcScSettings?>(
+      'vpcScSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppVpcScSettings.fromMap),
+    );
   }
 }

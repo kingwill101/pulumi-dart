@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_args.dart';
 import 'report_definition_response.dart';
 import 'report_delivery_info_response.dart';
@@ -704,18 +705,25 @@ import 'report_schedule_response.dart';
 class Report extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Has definition for the report.
   late final pulumi.Output<ReportDefinitionResponse> definition;
+
   /// Has delivery information for the report.
   late final pulumi.Output<ReportDeliveryInfoResponse> deliveryInfo;
+
   /// The format of the report being delivered.
   late final pulumi.Output<String?> format;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Has schedule information for the report.
   late final pulumi.Output<ReportScheduleResponse?> schedule;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -723,23 +731,38 @@ class Report extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Report]. {@macro pulumi_costmanagement_report_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Report(
-    String name, {
-    ReportArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:costmanagement:Report',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Report(String name, {ReportArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:costmanagement:Report',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    definition = registerOutput<ReportDefinitionResponse>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryInfo = registerOutput<ReportDeliveryInfoResponse>('deliveryInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportDeliveryInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<ReportDefinitionResponse>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportDefinitionResponse.fromMap),
+    );
+    deliveryInfo = registerOutput<ReportDeliveryInfoResponse>(
+      'deliveryInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportDeliveryInfoResponse.fromMap),
+    );
     format = registerOutput<String?>('format');
     this.name = registerOutput<String>('name');
-    schedule = registerOutput<ReportScheduleResponse?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schedule = registerOutput<ReportScheduleResponse?>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportScheduleResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -753,12 +776,30 @@ class Report extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    definition = registerOutput<ReportDefinitionResponse>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryInfo = registerOutput<ReportDeliveryInfoResponse>('deliveryInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportDeliveryInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<ReportDefinitionResponse>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportDefinitionResponse.fromMap),
+    );
+    deliveryInfo = registerOutput<ReportDeliveryInfoResponse>(
+      'deliveryInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportDeliveryInfoResponse.fromMap),
+    );
     format = registerOutput<String?>('format');
-    this.name = registerOutput<String>('name');
-    schedule = registerOutput<ReportScheduleResponse?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReportScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    schedule = registerOutput<ReportScheduleResponse?>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReportScheduleResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

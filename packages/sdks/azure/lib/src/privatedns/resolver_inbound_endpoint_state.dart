@@ -1,38 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_inbound_endpoint_ip_configurations.dart';
 
 /// Input properties used for looking up and filtering ResolverInboundEndpoint resources.
-class ResolverInboundEndpointState {
+class const ResolverInboundEndpointState({
   /// One `ipConfigurations` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<ResolverInboundEndpointIpConfigurations?>? ipConfigurations;
+  final pulumi.Input<ResolverInboundEndpointIpConfigurations?>?
+  ipConfigurations,
+
   /// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the name which should be used for this Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? privateDnsResolverId;
+  final pulumi.Input<String?>? privateDnsResolverId,
+
   /// A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ResolverInboundEndpointState].
-  /// [ipConfigurations] One `ipConfigurations` block as defined below. Changing this forces a new resource to be created.
-  /// [location] Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
-  /// [name] Specifies the name which should be used for this Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
-  /// [privateDnsResolverId] Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
-  /// [tags] A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
-  const ResolverInboundEndpointState({
-    this.ipConfigurations,
-    this.location,
-    this.name,
-    this.privateDnsResolverId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'ipConfigurations': ?pulumi.Input.mapOptionalInputValue<ResolverInboundEndpointIpConfigurations, Map<String, dynamic>>(ipConfigurations, (value) => value.toMap()),
+      'ipConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResolverInboundEndpointIpConfigurations,
+            Map<String, dynamic>
+          >(ipConfigurations, (value) => value.toMap()),
       'location': ?location,
       'name': ?name,
       'privateDnsResolverId': ?privateDnsResolverId,
@@ -40,13 +36,25 @@ class ResolverInboundEndpointState {
     };
   }
 
-  factory ResolverInboundEndpointState.fromMap(Map<String, dynamic> map) {
-    return ResolverInboundEndpointState(
-      ipConfigurations: (() { final guardedValue = map['ipConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResolverInboundEndpointIpConfigurations.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateDnsResolverId: (() { final guardedValue = map['privateDnsResolverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipConfigurations: pulumi.decodeOptionalObjectInput(
+        map['ipConfigurations'],
+        ResolverInboundEndpointIpConfigurations.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateDnsResolverId: pulumi.decodeOptionalInput(
+        map['privateDnsResolverId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

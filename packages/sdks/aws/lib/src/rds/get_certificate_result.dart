@@ -1,53 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCertificate.
-class GetCertificateResult {
+class const GetCertificateResult({
   /// ARN of the certificate.
-  final String? arn;
+  final String? arn,
+
   /// Type of certificate. For example, `CA`.
-  final String? certificateType;
+  final String? certificateType,
+
   /// Boolean whether there is an override for the default certificate identifier.
-  final bool? customerOverride;
+  final bool? customerOverride,
+
   /// If there is an override for the default certificate identifier, when the override expires.
-  final String? customerOverrideValidTill;
-  final bool? defaultForNewLaunches;
-  final String? id;
-  final bool? latestValidTill;
-  final String? region;
+  final String? customerOverrideValidTill,
+  final bool? defaultForNewLaunches,
+  final String? id,
+  final bool? latestValidTill,
+  final String? region,
+
   /// Thumbprint of the certificate.
-  final String? thumbprint;
+  final String? thumbprint,
+
   /// [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) of certificate starting validity date.
-  final String? validFrom;
+  final String? validFrom,
+
   /// [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) of certificate ending validity date.
-  final String? validTill;
-
-  /// Creates a new [GetCertificateResult].
-  /// [arn] ARN of the certificate.
-  /// [certificateType] Type of certificate. For example, `CA`.
-  /// [customerOverride] Boolean whether there is an override for the default certificate identifier.
-  /// [customerOverrideValidTill] If there is an override for the default certificate identifier, when the override expires.
-  /// [defaultForNewLaunches] Optional.
-  /// [id] Optional.
-  /// [latestValidTill] Optional.
-  /// [region] Optional.
-  /// [thumbprint] Thumbprint of the certificate.
-  /// [validFrom] [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) of certificate starting validity date.
-  /// [validTill] [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) of certificate ending validity date.
-  const GetCertificateResult({
-    this.arn,
-    this.certificateType,
-    this.customerOverride,
-    this.customerOverrideValidTill,
-    this.defaultForNewLaunches,
-    this.id,
-    this.latestValidTill,
-    this.region,
-    this.thumbprint,
-    this.validFrom,
-    this.validTill,
-  });
-
+  final String? validTill,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -64,19 +45,34 @@ class GetCertificateResult {
     };
   }
 
-  factory GetCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificateResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateType: (() { final guardedValue = map['certificateType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customerOverride: (() { final guardedValue = map['customerOverride']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      customerOverrideValidTill: (() { final guardedValue = map['customerOverrideValidTill']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultForNewLaunches: (() { final guardedValue = map['defaultForNewLaunches']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      latestValidTill: (() { final guardedValue = map['latestValidTill']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validFrom: (() { final guardedValue = map['validFrom']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validTill: (() { final guardedValue = map['validTill']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      certificateType: pulumi.decodeOptional(
+        map['certificateType'],
+        pulumi.decodeString,
+      ),
+      customerOverride: pulumi.decodeOptional(
+        map['customerOverride'],
+        pulumi.decodeBool,
+      ),
+      customerOverrideValidTill: pulumi.decodeOptional(
+        map['customerOverrideValidTill'],
+        pulumi.decodeString,
+      ),
+      defaultForNewLaunches: pulumi.decodeOptional(
+        map['defaultForNewLaunches'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      latestValidTill: pulumi.decodeOptional(
+        map['latestValidTill'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      thumbprint: pulumi.decodeOptional(map['thumbprint'], pulumi.decodeString),
+      validFrom: pulumi.decodeOptional(map['validFrom'], pulumi.decodeString),
+      validTill: pulumi.decodeOptional(map['validTill'], pulumi.decodeString),
     );
   }
 }

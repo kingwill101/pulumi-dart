@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_rego_module_args.dart';
 import 'zero_trust_cws_rego_module_state.dart';
 
@@ -132,10 +133,13 @@ class ZeroTrustCwsRegoModule extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Name of the Rego module (unique per account)
   late final pulumi.Output<String> name;
+
   /// Dotted path derived from rego_source. Begins with lib. and is unique per account.
   late final pulumi.Output<String> packagePath;
+
   /// Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes.
   late final pulumi.Output<String> regoSource;
   late final pulumi.Output<String> updatedAt;
@@ -149,11 +153,11 @@ class ZeroTrustCwsRegoModule extends pulumi.CustomResource {
     ZeroTrustCwsRegoModuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsRegoModule:ZeroTrustCwsRegoModule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsRegoModule:ZeroTrustCwsRegoModule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
@@ -181,11 +185,11 @@ class ZeroTrustCwsRegoModule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsRegoModule:ZeroTrustCwsRegoModule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsRegoModule:ZeroTrustCwsRegoModule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
@@ -205,7 +209,7 @@ class ZeroTrustCwsRegoModule extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packagePath = registerOutput<String>('packagePath');
     regoSource = registerOutput<String>('regoSource');
     updatedAt = registerOutput<String>('updatedAt');

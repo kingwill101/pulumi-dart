@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'directory_setting_args.dart';
 import 'directory_setting_state.dart';
 import 'directory_setting_timeouts.dart';
@@ -206,13 +207,17 @@ import 'directory_setting_timeouts.dart';
 class DirectorySetting extends pulumi.CustomResource {
   /// ID of the directory.
   late final pulumi.Output<String> directoryId;
+
   /// Name of the directory setting. For example, `TLS_1_0`.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<DirectorySettingTimeouts?> timeouts;
+
   /// Type of the directory setting.
   late final pulumi.Output<String> type;
+
   /// Value of the directory setting. For example, `Disable` or `Enable`.
   ///
   /// The following arguments are optional:
@@ -227,15 +232,19 @@ class DirectorySetting extends pulumi.CustomResource {
     DirectorySettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/directorySetting:DirectorySetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directoryservice/directorySetting:DirectorySetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     directoryId = registerOutput<String>('directoryId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DirectorySettingTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectorySettingTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DirectorySettingTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectorySettingTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     value = registerOutput<String>('value');
   }
@@ -259,15 +268,19 @@ class DirectorySetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/directorySetting:DirectorySetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservice/directorySetting:DirectorySetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     directoryId = registerOutput<String>('directoryId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DirectorySettingTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectorySettingTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DirectorySettingTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectorySettingTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     value = registerOutput<String>('value');
   }
@@ -282,9 +295,13 @@ class DirectorySetting extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     directoryId = registerOutput<String>('directoryId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DirectorySettingTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectorySettingTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DirectorySettingTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DirectorySettingTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     value = registerOutput<String>('value');
   }

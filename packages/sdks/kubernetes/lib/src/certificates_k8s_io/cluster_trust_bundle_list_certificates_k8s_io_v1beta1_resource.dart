@@ -1,16 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'cluster_trust_bundle_certificates_k8s_io_v1beta1.dart';
 import 'cluster_trust_bundle_list_certificates_k8s_io_v1beta1_args.dart';
 
 /// ClusterTrustBundleList is a collection of ClusterTrustBundle objects
-class ClusterTrustBundleListCertificatesK8sIoV1beta1Resource extends pulumi.CustomResource {
+class ClusterTrustBundleListCertificatesK8sIoV1beta1Resource
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// items is a collection of ClusterTrustBundle objects
-  late final pulumi.Output<List<ClusterTrustBundleCertificatesK8sIoV1beta1>> items;
+  late final pulumi.Output<List<ClusterTrustBundleCertificatesK8sIoV1beta1>>
+  items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// metadata contains the list metadata.
   late final pulumi.Output<ListMeta> metadata;
 
@@ -23,15 +29,27 @@ class ClusterTrustBundleListCertificatesK8sIoV1beta1Resource extends pulumi.Cust
     ClusterTrustBundleListCertificatesK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:certificates.k8s.io/v1beta1:ClusterTrustBundleList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:certificates.k8s.io/v1beta1:ClusterTrustBundleList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<ClusterTrustBundleCertificatesK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterTrustBundleCertificatesK8sIoV1beta1>(guardedValue, (value) => ClusterTrustBundleCertificatesK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ClusterTrustBundleCertificatesK8sIoV1beta1>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ClusterTrustBundleCertificatesK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterTrustBundleListCertificatesK8sIoV1beta1Resource] resource.
@@ -44,8 +62,20 @@ class ClusterTrustBundleListCertificatesK8sIoV1beta1Resource extends pulumi.Cust
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<ClusterTrustBundleCertificatesK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterTrustBundleCertificatesK8sIoV1beta1>(guardedValue, (value) => ClusterTrustBundleCertificatesK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ClusterTrustBundleCertificatesK8sIoV1beta1>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ClusterTrustBundleCertificatesK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

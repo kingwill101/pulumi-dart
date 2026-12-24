@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectEncryptionConfiguration {
+class const ProjectEncryptionConfiguration({
   /// Map of key-value pairs to use as the KMS encryption context.
-  final pulumi.Input<Map<String, String>?>? kmsEncryptionContext;
+  final pulumi.Input<Map<String, String>?>? kmsEncryptionContext,
+
   /// Identifier of the KMS key used to encrypt the project.
-  final pulumi.Input<String> kmsKeyId;
-
-  /// Creates a new [ProjectEncryptionConfiguration].
-  /// [kmsEncryptionContext] Map of key-value pairs to use as the KMS encryption context.
-  /// [kmsKeyId] Identifier of the KMS key used to encrypt the project.
-  const ProjectEncryptionConfiguration({
-    this.kmsEncryptionContext,
-    required this.kmsKeyId,
-  });
-
+  required final pulumi.Input<String> kmsKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsEncryptionContext': ?kmsEncryptionContext,
@@ -23,10 +16,13 @@ class ProjectEncryptionConfiguration {
     };
   }
 
-  factory ProjectEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return ProjectEncryptionConfiguration(
-      kmsEncryptionContext: (() { final guardedValue = map['kmsEncryptionContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsEncryptionContext: pulumi.decodeOptionalInput(
+        map['kmsEncryptionContext'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
     );
   }
 }

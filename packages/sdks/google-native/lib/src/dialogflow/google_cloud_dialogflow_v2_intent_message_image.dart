@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The image response message.
-class GoogleCloudDialogflowV2IntentMessageImage {
+class const GoogleCloudDialogflowV2IntentMessageImage({
   /// Optional. A text description of the image to be used for accessibility, e.g., screen readers.
-  final pulumi.Input<String?>? accessibilityText;
+  final pulumi.Input<String?>? accessibilityText,
+
   /// Optional. The public URI to an image file.
-  final pulumi.Input<String?>? imageUri;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageImage].
-  /// [accessibilityText] Optional. A text description of the image to be used for accessibility, e.g., screen readers.
-  /// [imageUri] Optional. The public URI to an image file.
-  const GoogleCloudDialogflowV2IntentMessageImage({
-    this.accessibilityText,
-    this.imageUri,
-  });
-
+  final pulumi.Input<String?>? imageUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessibilityText': ?accessibilityText,
@@ -24,10 +17,16 @@ class GoogleCloudDialogflowV2IntentMessageImage {
     };
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageImage.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageImage(
-      accessibilityText: (() { final guardedValue = map['accessibilityText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageUri: (() { final guardedValue = map['imageUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessibilityText: pulumi.decodeOptionalInput(
+        map['accessibilityText'],
+        pulumi.decodeString,
+      ),
+      imageUri: pulumi.decodeOptionalInput(
+        map['imageUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

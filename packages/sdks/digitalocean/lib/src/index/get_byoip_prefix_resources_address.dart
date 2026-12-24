@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetByoipPrefixResourcesAddress {
+class const GetByoipPrefixResourcesAddress({
   /// The timestamp when the IP was assigned.
-  final pulumi.Input<String> assignedAt;
+  required final pulumi.Input<String> assignedAt,
+
   /// The unique identifier of the IP address allocation.
-  final pulumi.Input<int> id;
+  required final pulumi.Input<int> id,
+
   /// The IP address.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// The region where the IP is allocated.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetByoipPrefixResourcesAddress].
-  /// [assignedAt] The timestamp when the IP was assigned.
-  /// [id] The unique identifier of the IP address allocation.
-  /// [ipAddress] The IP address.
-  /// [region] The region where the IP is allocated.
-  const GetByoipPrefixResourcesAddress({
-    required this.assignedAt,
-    required this.id,
-    required this.ipAddress,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignedAt': assignedAt,
@@ -33,12 +24,12 @@ class GetByoipPrefixResourcesAddress {
     };
   }
 
-  factory GetByoipPrefixResourcesAddress.fromMap(Map<String, dynamic> map) {
-    return GetByoipPrefixResourcesAddress(
-      assignedAt: pulumi.Input.fromValue(map['assignedAt'] as String),
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignedAt: pulumi.decodeInput(map['assignedAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

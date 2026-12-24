@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTemplateSpecVersion.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_template_spec_version_args_doc}
-class GetTemplateSpecVersionArgs {
+class const GetTemplateSpecVersionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Template Spec.
-  final pulumi.Input<String> templateSpecName;
+  required final pulumi.Input<String> templateSpecName,
+
   /// The version of the Template Spec.
-  final pulumi.Input<String> templateSpecVersion;
-
-  /// Creates a new [GetTemplateSpecVersionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [templateSpecName] Name of the Template Spec.
-  /// [templateSpecVersion] The version of the Template Spec.
-  const GetTemplateSpecVersionArgs({
-    required this.resourceGroupName,
-    required this.templateSpecName,
-    required this.templateSpecVersion,
-  });
-
+  required final pulumi.Input<String> templateSpecVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetTemplateSpecVersionArgs {
     };
   }
 
-  factory GetTemplateSpecVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetTemplateSpecVersionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      templateSpecName: pulumi.Input.fromValue(map['templateSpecName'] as String),
-      templateSpecVersion: pulumi.Input.fromValue(map['templateSpecVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      templateSpecName: pulumi.decodeInput(
+        map['templateSpecName'],
+        pulumi.decodeString,
+      ),
+      templateSpecVersion: pulumi.decodeInput(
+        map['templateSpecVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

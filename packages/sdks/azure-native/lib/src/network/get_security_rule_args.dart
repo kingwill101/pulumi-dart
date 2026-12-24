@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_security_rule_args_doc}
-class GetSecurityRuleArgs {
+class const GetSecurityRuleArgs({
   /// The name of the network security group.
-  final pulumi.Input<String> networkSecurityGroupName;
+  required final pulumi.Input<String> networkSecurityGroupName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the security rule.
-  final pulumi.Input<String> securityRuleName;
-
-  /// Creates a new [GetSecurityRuleArgs].
-  /// [networkSecurityGroupName] The name of the network security group.
-  /// [resourceGroupName] The name of the resource group.
-  /// [securityRuleName] The name of the security rule.
-  const GetSecurityRuleArgs({
-    required this.networkSecurityGroupName,
-    required this.resourceGroupName,
-    required this.securityRuleName,
-  });
-
+  required final pulumi.Input<String> securityRuleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkSecurityGroupName': networkSecurityGroupName,
@@ -32,11 +24,20 @@ class GetSecurityRuleArgs {
     };
   }
 
-  factory GetSecurityRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityRuleArgs(
-      networkSecurityGroupName: pulumi.Input.fromValue(map['networkSecurityGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityRuleName: pulumi.Input.fromValue(map['securityRuleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkSecurityGroupName: pulumi.decodeInput(
+        map['networkSecurityGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityRuleName: pulumi.decodeInput(
+        map['securityRuleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

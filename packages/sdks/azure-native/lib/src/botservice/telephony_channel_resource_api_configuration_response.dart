@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A resource Api configuration for the Telephony channel
-class TelephonyChannelResourceApiConfigurationResponse {
+class const TelephonyChannelResourceApiConfigurationResponse({
   /// The cognitive service region.
-  final pulumi.Input<String?>? cognitiveServiceRegion;
+  final pulumi.Input<String?>? cognitiveServiceRegion,
+
   /// The cognitive service resourceId.
-  final pulumi.Input<String?>? cognitiveServiceResourceId;
+  final pulumi.Input<String?>? cognitiveServiceResourceId,
+
   /// The cognitive service subscription key.
-  final pulumi.Input<String?>? cognitiveServiceSubscriptionKey;
+  final pulumi.Input<String?>? cognitiveServiceSubscriptionKey,
+
   /// The default locale.
-  final pulumi.Input<String?>? defaultLocale;
+  final pulumi.Input<String?>? defaultLocale,
+
   /// The id of config.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The provider name.
-  final pulumi.Input<String?>? providerName;
-
-  /// Creates a new [TelephonyChannelResourceApiConfigurationResponse].
-  /// [cognitiveServiceRegion] The cognitive service region.
-  /// [cognitiveServiceResourceId] The cognitive service resourceId.
-  /// [cognitiveServiceSubscriptionKey] The cognitive service subscription key.
-  /// [defaultLocale] The default locale.
-  /// [id] The id of config.
-  /// [providerName] The provider name.
-  const TelephonyChannelResourceApiConfigurationResponse({
-    this.cognitiveServiceRegion,
-    this.cognitiveServiceResourceId,
-    this.cognitiveServiceSubscriptionKey,
-    this.defaultLocale,
-    this.id,
-    this.providerName,
-  });
-
+  final pulumi.Input<String?>? providerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cognitiveServiceRegion': ?cognitiveServiceRegion,
@@ -44,14 +33,29 @@ class TelephonyChannelResourceApiConfigurationResponse {
     };
   }
 
-  factory TelephonyChannelResourceApiConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return TelephonyChannelResourceApiConfigurationResponse(
-      cognitiveServiceRegion: (() { final guardedValue = map['cognitiveServiceRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cognitiveServiceResourceId: (() { final guardedValue = map['cognitiveServiceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cognitiveServiceSubscriptionKey: (() { final guardedValue = map['cognitiveServiceSubscriptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultLocale: (() { final guardedValue = map['defaultLocale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providerName: (() { final guardedValue = map['providerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cognitiveServiceRegion: pulumi.decodeOptionalInput(
+        map['cognitiveServiceRegion'],
+        pulumi.decodeString,
+      ),
+      cognitiveServiceResourceId: pulumi.decodeOptionalInput(
+        map['cognitiveServiceResourceId'],
+        pulumi.decodeString,
+      ),
+      cognitiveServiceSubscriptionKey: pulumi.decodeOptionalInput(
+        map['cognitiveServiceSubscriptionKey'],
+        pulumi.decodeString,
+      ),
+      defaultLocale: pulumi.decodeOptionalInput(
+        map['defaultLocale'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      providerName: pulumi.decodeOptionalInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

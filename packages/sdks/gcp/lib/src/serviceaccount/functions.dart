@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_access_token_args.dart';
 import 'get_account_access_token_result.dart';
 import 'get_account_args.dart';
@@ -369,11 +370,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// This data source provides a google `oauth2` `accessToken` for a different service account than the one initially running the script.
@@ -719,11 +722,13 @@ pulumi.Output<GetAccountAccessTokenResult> getAccountAccessTokenOutput(
   GetAccountAccessTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getAccountAccessToken:getAccountAccessToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountAccessTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getAccountAccessToken:getAccountAccessToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountAccessTokenResult.fromMap);
 }
 
 /// This data source provides a Google OpenID Connect (`oidc`) `idToken`.  Tokens issued from this data source are typically used to call external services that accept OIDC tokens for authentication (e.g. [Google Cloud Run](https://cloud.google.com/run/docs/authenticating/service-to-service)).
@@ -1076,11 +1081,13 @@ pulumi.Output<GetAccountIdTokenResult> getAccountIdTokenOutput(
   GetAccountIdTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getAccountIdToken:getAccountIdToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountIdTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getAccountIdToken:getAccountIdToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountIdTokenResult.fromMap);
 }
 
 /// This data source provides a [self-signed JWT](https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-jwt).  Tokens issued from this data source are typically used to call external services that accept JWTs for authentication.
@@ -1268,11 +1275,13 @@ pulumi.Output<GetAccountJwtResult> getAccountJwtOutput(
   GetAccountJwtArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getAccountJwt:getAccountJwt',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountJwtResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getAccountJwt:getAccountJwt',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountJwtResult.fromMap);
 }
 
 /// Get service account public key. For more information, see [the official documentation](https://cloud.google.com/iam/docs/creating-managing-service-account-keys) and [API](https://cloud.google.com/iam/reference/rest/v1/projects.serviceAccounts.keys/get).
@@ -1462,11 +1471,13 @@ pulumi.Output<GetAccountKeyResult> getAccountKeyOutput(
   GetAccountKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getAccountKey:getAccountKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getAccountKey:getAccountKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountKeyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a service account.
@@ -1591,11 +1602,13 @@ pulumi.Output<GetIamPolicyResult> getIamPolicyOutput(
   GetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getIamPolicy:getIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getIamPolicy:getIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamPolicyResult.fromMap);
 }
 
 /// Gets a list of all service accounts from a project.
@@ -2023,10 +2036,7 @@ pulumi.Output<GetIamPolicyResult> getIamPolicyOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_serviceaccount_get_s_get_sargs_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSResult> getS(
-  GetSArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetSResult> getS(GetSArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'gcp:serviceaccount/getS:getS',
@@ -2040,9 +2050,11 @@ pulumi.Output<GetSResult> getSOutput(
   GetSArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:serviceaccount/getS:getS',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:serviceaccount/getS:getS',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSResult.fromMap);
 }

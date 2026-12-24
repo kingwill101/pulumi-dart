@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchemaValidationOperationSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_schema_validation_operation_settings_get_schema_validation_operation_settings_args_doc}
-class GetSchemaValidationOperationSettingsArgs {
-  final pulumi.Input<String> operationId;
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetSchemaValidationOperationSettingsArgs].
-  /// [operationId] Required.
-  /// [zoneId] Optional.
-  const GetSchemaValidationOperationSettingsArgs({
-    required this.operationId,
-    this.zoneId,
-  });
-
+class const GetSchemaValidationOperationSettingsArgs({
+  required final pulumi.Input<String> operationId,
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operationId': operationId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'operationId': operationId, 'zoneId': ?zoneId};
   }
 
-  factory GetSchemaValidationOperationSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaValidationOperationSettingsArgs(
-      operationId: pulumi.Input.fromValue(map['operationId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationId: pulumi.decodeInput(map['operationId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

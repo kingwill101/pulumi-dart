@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scraper_logging_configuration_args.dart';
 import 'scraper_logging_configuration_logging_destination.dart';
 import 'scraper_logging_configuration_state.dart';
@@ -499,11 +500,15 @@ import 'scraper_logging_configuration_timeouts.dart';
 /// ```
 class ScraperLoggingConfiguration extends pulumi.CustomResource {
   /// Configuration block for the logging destination. See `loggingDestination` Block below.
-  late final pulumi.Output<ScraperLoggingConfigurationLoggingDestination> loggingDestination;
+  late final pulumi.Output<ScraperLoggingConfigurationLoggingDestination>
+  loggingDestination;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Scraper components to log. Valid values: `COLLECTOR`, `EXPORTER`, `SERVICE_DISCOVERY`.
   late final pulumi.Output<List<String>> scraperComponents;
+
   /// ID of the scraper to configure logging for.
   ///
   /// The following arguments are optional:
@@ -519,16 +524,35 @@ class ScraperLoggingConfiguration extends pulumi.CustomResource {
     ScraperLoggingConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/scraperLoggingConfiguration:ScraperLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    loggingDestination = registerOutput<ScraperLoggingConfigurationLoggingDestination>('loggingDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationLoggingDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:amp/scraperLoggingConfiguration:ScraperLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    loggingDestination =
+        registerOutput<ScraperLoggingConfigurationLoggingDestination>(
+          'loggingDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScraperLoggingConfigurationLoggingDestination.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    scraperComponents = registerOutput<List<String>>('scraperComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scraperComponents = registerOutput<List<String>>(
+      'scraperComponents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scraperId = registerOutput<String>('scraperId');
-    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScraperLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ScraperLoggingConfiguration] resource's state with the given [name] and [id].
@@ -550,16 +574,35 @@ class ScraperLoggingConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/scraperLoggingConfiguration:ScraperLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    loggingDestination = registerOutput<ScraperLoggingConfigurationLoggingDestination>('loggingDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationLoggingDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:amp/scraperLoggingConfiguration:ScraperLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    loggingDestination =
+        registerOutput<ScraperLoggingConfigurationLoggingDestination>(
+          'loggingDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScraperLoggingConfigurationLoggingDestination.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    scraperComponents = registerOutput<List<String>>('scraperComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scraperComponents = registerOutput<List<String>>(
+      'scraperComponents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scraperId = registerOutput<String>('scraperId');
-    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScraperLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ScraperLoggingConfiguration] resource.
@@ -571,10 +614,29 @@ class ScraperLoggingConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    loggingDestination = registerOutput<ScraperLoggingConfigurationLoggingDestination>('loggingDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationLoggingDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingDestination =
+        registerOutput<ScraperLoggingConfigurationLoggingDestination>(
+          'loggingDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScraperLoggingConfigurationLoggingDestination.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    scraperComponents = registerOutput<List<String>>('scraperComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scraperComponents = registerOutput<List<String>>(
+      'scraperComponents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     scraperId = registerOutput<String>('scraperId');
-    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScraperLoggingConfigurationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ScraperLoggingConfigurationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScraperLoggingConfigurationTimeouts.fromMap,
+      ),
+    );
   }
 }

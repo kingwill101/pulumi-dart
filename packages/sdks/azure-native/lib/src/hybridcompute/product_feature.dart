@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Product Feature
-class ProductFeature {
+class const ProductFeature({
   /// Product feature name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Indicates the current status of the product features.
-  final pulumi.Input<dynamic>? subscriptionStatus;
-
-  /// Creates a new [ProductFeature].
-  /// [name] Product feature name.
-  /// [subscriptionStatus] Indicates the current status of the product features.
-  const ProductFeature({
-    this.name,
-    this.subscriptionStatus,
-  });
-
+  final pulumi.Input<dynamic>? subscriptionStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -24,10 +17,13 @@ class ProductFeature {
     };
   }
 
-  factory ProductFeature.fromMap(Map<String, dynamic> map) {
-    return ProductFeature(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionStatus: (() { final guardedValue = map['subscriptionStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      subscriptionStatus: pulumi.decodeOptionalInput(
+        map['subscriptionStatus'],
+        (value) => value,
+      ),
     );
   }
 }

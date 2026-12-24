@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore {
+class const IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore({
   /// PEM-encoded certificate authority (CA) content used to validate client certificates.
-  final pulumi.Input<String> caContent;
+  required final pulumi.Input<String> caContent,
+
   /// PEM-encoded certificate revocation list (CRL) content used to check whether client certificates have been revoked.
-  final pulumi.Input<String?>? crlContent;
+  final pulumi.Input<String?>? crlContent,
+
   /// ARN of the AWS KMS key used to decrypt the CRL content.
-  final pulumi.Input<String?>? kmsKeyArn;
-
-  /// Creates a new [IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore].
-  /// [caContent] PEM-encoded certificate authority (CA) content used to validate client certificates.
-  /// [crlContent] PEM-encoded certificate revocation list (CRL) content used to check whether client certificates have been revoked.
-  /// [kmsKeyArn] ARN of the AWS KMS key used to decrypt the CRL content.
-  const IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore({
-    required this.caContent,
-    this.crlContent,
-    this.kmsKeyArn,
-  });
-
+  final pulumi.Input<String?>? kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caContent': caContent,
@@ -28,11 +20,17 @@ class IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore {
     };
   }
 
-  factory IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore.fromMap(Map<String, dynamic> map) {
-    return IngressPointIngressPointConfigurationTlsAuthConfigurationTrustStore(
-      caContent: pulumi.Input.fromValue(map['caContent'] as String),
-      crlContent: (() { final guardedValue = map['crlContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caContent: pulumi.decodeInput(map['caContent'], pulumi.decodeString),
+      crlContent: pulumi.decodeOptionalInput(
+        map['crlContent'],
+        pulumi.decodeString,
+      ),
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

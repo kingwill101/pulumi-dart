@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_args.dart';
 import 'config_ingestion.dart';
 import 'config_state.dart';
@@ -972,19 +973,24 @@ class Config extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Used for optimistic concurrency control when patching config.
   late final pulumi.Output<String> etag;
+
   /// Defines how Lineage should be ingested for this resource.
   /// Structure is documented below.
   late final pulumi.Output<ConfigIngestion> ingestion;
+
   /// The region of the data lineage configuration for integration.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the config.
   /// Format: organizations/{organization_id}/locations/{location}/config,
   /// folders/{folder_id}/locations/{location}/config,
   /// projects/{project_id}/locations/{location}/config,
   /// or projects/{project_number}/locations/{location}/config.
   late final pulumi.Output<String> name;
+
   /// Parent scope for the config.
   /// Format: projects/{project-id|project-number} or folders/{folder-number} or organizations/{organization-number}.
   late final pulumi.Output<String> parent;
@@ -993,19 +999,20 @@ class Config extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Config]. {@macro pulumi_datalineage_config_config_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Config(
-    String name, {
-    ConfigArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:datalineage/config:Config',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Config(String name, {ConfigArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:datalineage/config:Config',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingestion = registerOutput<ConfigIngestion>('ingestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingestion = registerOutput<ConfigIngestion>(
+      'ingestion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigIngestion.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -1030,14 +1037,18 @@ class Config extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datalineage/config:Config',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:datalineage/config:Config',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingestion = registerOutput<ConfigIngestion>('ingestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingestion = registerOutput<ConfigIngestion>(
+      'ingestion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigIngestion.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -1054,9 +1065,13 @@ class Config extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingestion = registerOutput<ConfigIngestion>('ingestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingestion = registerOutput<ConfigIngestion>(
+      'ingestion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigIngestion.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
   }
 }

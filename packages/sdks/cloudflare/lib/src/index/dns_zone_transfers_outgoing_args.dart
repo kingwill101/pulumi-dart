@@ -6,36 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DnsZoneTransfersOutgoing.
 /// {@endtemplate}
 /// {@macro pulumi_index_dns_zone_transfers_outgoing_dns_zone_transfers_outgoing_args_doc}
-class DnsZoneTransfersOutgoingArgs {
+class const DnsZoneTransfersOutgoingArgs({
   /// Zone name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A list of peer tags.
-  final pulumi.Input<List<String>> peers;
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [DnsZoneTransfersOutgoingArgs].
-  /// [name] Zone name.
-  /// [peers] A list of peer tags.
-  /// [zoneId] Required.
-  const DnsZoneTransfersOutgoingArgs({
-    required this.name,
-    required this.peers,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<List<String>> peers,
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'peers': peers,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'name': name, 'peers': peers, 'zoneId': zoneId};
   }
 
-  factory DnsZoneTransfersOutgoingArgs.fromMap(Map<String, dynamic> map) {
-    return DnsZoneTransfersOutgoingArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      peers: pulumi.Input.fromValue((map['peers'] as List).cast<String>()),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      peers: pulumi.decodeInput(
+        map['peers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

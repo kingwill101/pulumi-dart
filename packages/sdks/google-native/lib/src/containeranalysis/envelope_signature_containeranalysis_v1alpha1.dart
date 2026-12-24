@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A DSSE signature
-class EnvelopeSignatureContaineranalysisV1alpha1 {
+class const EnvelopeSignatureContaineranalysisV1alpha1({
   /// A reference id to the key being used for signing
-  final pulumi.Input<String?>? keyid;
+  final pulumi.Input<String?>? keyid,
+
   /// The signature itself
-  final pulumi.Input<String?>? sig;
-
-  /// Creates a new [EnvelopeSignatureContaineranalysisV1alpha1].
-  /// [keyid] A reference id to the key being used for signing
-  /// [sig] The signature itself
-  const EnvelopeSignatureContaineranalysisV1alpha1({
-    this.keyid,
-    this.sig,
-  });
-
+  final pulumi.Input<String?>? sig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyid': ?keyid,
-      'sig': ?sig,
-    };
+    return <String, dynamic>{'keyid': ?keyid, 'sig': ?sig};
   }
 
-  factory EnvelopeSignatureContaineranalysisV1alpha1.fromMap(Map<String, dynamic> map) {
-    return EnvelopeSignatureContaineranalysisV1alpha1(
-      keyid: (() { final guardedValue = map['keyid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sig: (() { final guardedValue = map['sig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyid: pulumi.decodeOptionalInput(map['keyid'], pulumi.decodeString),
+      sig: pulumi.decodeOptionalInput(map['sig'], pulumi.decodeString),
     );
   }
 }

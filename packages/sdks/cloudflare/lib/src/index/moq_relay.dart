@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'moq_relay_args.dart';
 import 'moq_relay_config.dart';
 import 'moq_relay_state.dart';
@@ -125,19 +126,25 @@ import 'moq_relay_state.dart';
 class MoqRelay extends pulumi.CustomResource {
   /// Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// upstreams and lingeringSubscribe are mutually exclusive.
   late final pulumi.Output<MoqRelayConfig> config;
   late final pulumi.Output<String> created;
   late final pulumi.Output<String> modified;
+
   /// Human-readable name for the relay.
   late final pulumi.Output<String> name;
+
   /// "connected" when active, omitted otherwise.
   /// Available values: "connected".
   late final pulumi.Output<String> status;
+
   /// Full access token (publish + subscribe). Treat as sensitive.
   late final pulumi.Output<String> tokenPublishSubscribe;
+
   /// Subscribe-only token. Treat as sensitive.
   late final pulumi.Output<String> tokenSubscribe;
+
   /// Server-generated unique identifier (32 hex chars).
   late final pulumi.Output<String> uid;
 
@@ -150,19 +157,29 @@ class MoqRelay extends pulumi.CustomResource {
     MoqRelayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/moqRelay:MoqRelay',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['tokenPublishSubscribe', 'tokenSubscribe'],
-        ) {
+         'cloudflare:index/moqRelay:MoqRelay',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const [
+           'tokenPublishSubscribe',
+           'tokenSubscribe',
+         ],
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<MoqRelayConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MoqRelayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<MoqRelayConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MoqRelayConfig.fromMap),
+    );
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
     status = registerOutput<String>('status');
-    tokenPublishSubscribe = registerOutput<String>('tokenPublishSubscribe', isSecret: true);
+    tokenPublishSubscribe = registerOutput<String>(
+      'tokenPublishSubscribe',
+      isSecret: true,
+    );
     tokenSubscribe = registerOutput<String>('tokenSubscribe', isSecret: true);
     uid = registerOutput<String>('uid');
   }
@@ -186,18 +203,25 @@ class MoqRelay extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/moqRelay:MoqRelay',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/moqRelay:MoqRelay',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<MoqRelayConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MoqRelayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<MoqRelayConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MoqRelayConfig.fromMap),
+    );
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
     status = registerOutput<String>('status');
-    tokenPublishSubscribe = registerOutput<String>('tokenPublishSubscribe', isSecret: true);
+    tokenPublishSubscribe = registerOutput<String>(
+      'tokenPublishSubscribe',
+      isSecret: true,
+    );
     tokenSubscribe = registerOutput<String>('tokenSubscribe', isSecret: true);
     uid = registerOutput<String>('uid');
   }
@@ -209,16 +233,26 @@ class MoqRelay extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['tokenPublishSubscribe', 'tokenSubscribe'],
+        additionalSecretOutputs: const [
+          'tokenPublishSubscribe',
+          'tokenSubscribe',
+        ],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<MoqRelayConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MoqRelayConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<MoqRelayConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MoqRelayConfig.fromMap),
+    );
     created = registerOutput<String>('created');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     status = registerOutput<String>('status');
-    tokenPublishSubscribe = registerOutput<String>('tokenPublishSubscribe', isSecret: true);
+    tokenPublishSubscribe = registerOutput<String>(
+      'tokenPublishSubscribe',
+      isSecret: true,
+    );
     tokenSubscribe = registerOutput<String>('tokenSubscribe', isSecret: true);
     uid = registerOutput<String>('uid');
   }

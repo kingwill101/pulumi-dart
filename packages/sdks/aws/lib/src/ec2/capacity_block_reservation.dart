@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_block_reservation_args.dart';
 import 'capacity_block_reservation_state.dart';
 import 'capacity_block_reservation_timeouts.dart';
@@ -182,40 +183,57 @@ import 'capacity_block_reservation_timeouts.dart';
 class CapacityBlockReservation extends pulumi.CustomResource {
   /// The ARN of the reservation.
   late final pulumi.Output<String> arn;
+
   /// The Availability Zone in which to create the Capacity Block Reservation.
   late final pulumi.Output<String> availabilityZone;
+
   /// The Capacity Block Reservation ID.
   late final pulumi.Output<String> capacityBlockOfferingId;
+
   /// The date and time at which the Capacity Block Reservation was created.
   late final pulumi.Output<String> createdDate;
+
   /// Indicates whether the Capacity Reservation supports EBS-optimized instances.
   late final pulumi.Output<bool> ebsOptimized;
+
   /// The date and time at which the Capacity Block Reservation expires. When a Capacity Block Reservation expires, the reserved capacity is released and you can no longer launch instances into it. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
   late final pulumi.Output<String> endDate;
+
   /// Indicates the way in which the Capacity Reservation ends.
   late final pulumi.Output<String> endDateType;
+
   /// The number of instances for which to reserve capacity.
   /// This value will not be set until the Capacity Block Reservation is active.
   /// The requested instance count is set in the tag `aws:ec2capacityreservation:incrementalRequestedQuantity`.
   late final pulumi.Output<int> instanceCount;
+
   /// The type of operating system for which to reserve capacity. Valid options are `Linux/UNIX`, `Red Hat Enterprise Linux`, `SUSE Linux`, `Windows`, `Windows with SQL Server`, `Windows with SQL Server Enterprise`, `Windows with SQL Server Standard` or `Windows with SQL Server Web`.
   late final pulumi.Output<String> instancePlatform;
+
   /// The instance type for which to reserve capacity.
   late final pulumi.Output<String> instanceType;
+
   /// The ARN of the Outpost on which to create the Capacity Block Reservation.
   late final pulumi.Output<String> outpostArn;
+
   /// The ARN of the placement group in which to create the Capacity Block Reservation.
   late final pulumi.Output<String> placementGroupArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The type of Capacity Reservation.
   late final pulumi.Output<String> reservationType;
+
   /// The date and time at which the Capacity Block Reservation starts. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
   late final pulumi.Output<String> startDate;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Indicates the tenancy of the Capacity Block Reservation. Specify either `default` or `dedicated`.
   late final pulumi.Output<String> tenancy;
   late final pulumi.Output<CapacityBlockReservationTimeouts?> timeouts;
@@ -229,11 +247,11 @@ class CapacityBlockReservation extends pulumi.CustomResource {
     CapacityBlockReservationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityBlockReservation:CapacityBlockReservation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/capacityBlockReservation:CapacityBlockReservation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     capacityBlockOfferingId = registerOutput<String>('capacityBlockOfferingId');
@@ -249,10 +267,28 @@ class CapacityBlockReservation extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     reservationType = registerOutput<String>('reservationType');
     startDate = registerOutput<String>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String>('tenancy');
-    timeouts = registerOutput<CapacityBlockReservationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityBlockReservationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CapacityBlockReservationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityBlockReservationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [CapacityBlockReservation] resource's state with the given [name] and [id].
@@ -274,11 +310,11 @@ class CapacityBlockReservation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/capacityBlockReservation:CapacityBlockReservation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/capacityBlockReservation:CapacityBlockReservation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     capacityBlockOfferingId = registerOutput<String>('capacityBlockOfferingId');
@@ -294,10 +330,28 @@ class CapacityBlockReservation extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     reservationType = registerOutput<String>('reservationType');
     startDate = registerOutput<String>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String>('tenancy');
-    timeouts = registerOutput<CapacityBlockReservationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityBlockReservationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CapacityBlockReservationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityBlockReservationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CapacityBlockReservation] resource.
@@ -324,9 +378,27 @@ class CapacityBlockReservation extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     reservationType = registerOutput<String>('reservationType');
     startDate = registerOutput<String>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenancy = registerOutput<String>('tenancy');
-    timeouts = registerOutput<CapacityBlockReservationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityBlockReservationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CapacityBlockReservationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityBlockReservationTimeouts.fromMap,
+      ),
+    );
   }
 }

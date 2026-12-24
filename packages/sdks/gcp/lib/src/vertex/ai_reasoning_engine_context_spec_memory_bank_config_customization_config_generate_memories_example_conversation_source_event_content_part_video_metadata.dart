@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata {
+class const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata({
   /// The end offset of the video.
-  final pulumi.Input<String?>? endOffset;
+  final pulumi.Input<String?>? endOffset,
+
   /// The start offset of the video.
-  final pulumi.Input<String?>? startOffset;
-
-  /// Creates a new [AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata].
-  /// [endOffset] The end offset of the video.
-  /// [startOffset] The start offset of the video.
-  const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata({
-    this.endOffset,
-    this.startOffset,
-  });
-
+  final pulumi.Input<String?>? startOffset,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endOffset': ?endOffset,
@@ -23,10 +16,16 @@ class AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMem
     };
   }
 
-  factory AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigGenerateMemoriesExampleConversationSourceEventContentPartVideoMetadata(
-      endOffset: (() { final guardedValue = map['endOffset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startOffset: (() { final guardedValue = map['startOffset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endOffset: pulumi.decodeOptionalInput(
+        map['endOffset'],
+        pulumi.decodeString,
+      ),
+      startOffset: pulumi.decodeOptionalInput(
+        map['startOffset'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

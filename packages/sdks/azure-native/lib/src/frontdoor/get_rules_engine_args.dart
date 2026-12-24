@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRulesEngine.
 /// {@endtemplate}
 /// {@macro pulumi_frontdoor_get_rules_engine_args_doc}
-class GetRulesEngineArgs {
+class const GetRulesEngineArgs({
   /// Name of the Front Door which is globally unique.
-  final pulumi.Input<String> frontDoorName;
+  required final pulumi.Input<String> frontDoorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Rules Engine which is unique within the Front Door.
-  final pulumi.Input<String> rulesEngineName;
-
-  /// Creates a new [GetRulesEngineArgs].
-  /// [frontDoorName] Name of the Front Door which is globally unique.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [rulesEngineName] Name of the Rules Engine which is unique within the Front Door.
-  const GetRulesEngineArgs({
-    required this.frontDoorName,
-    required this.resourceGroupName,
-    required this.rulesEngineName,
-  });
-
+  required final pulumi.Input<String> rulesEngineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'frontDoorName': frontDoorName,
@@ -32,11 +24,20 @@ class GetRulesEngineArgs {
     };
   }
 
-  factory GetRulesEngineArgs.fromMap(Map<String, dynamic> map) {
-    return GetRulesEngineArgs(
-      frontDoorName: pulumi.Input.fromValue(map['frontDoorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      rulesEngineName: pulumi.Input.fromValue(map['rulesEngineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      frontDoorName: pulumi.decodeInput(
+        map['frontDoorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      rulesEngineName: pulumi.decodeInput(
+        map['rulesEngineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

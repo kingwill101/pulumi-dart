@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateLinkAssociationProperties {
+class const PrivateLinkAssociationProperties({
   /// The rmpl Resource ID.
-  final pulumi.Input<String?>? privateLink;
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [PrivateLinkAssociationProperties].
-  /// [privateLink] The rmpl Resource ID.
-  /// [publicNetworkAccess] Optional.
-  const PrivateLinkAssociationProperties({
-    this.privateLink,
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<String?>? privateLink,
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateLink': ?privateLink,
@@ -22,10 +14,16 @@ class PrivateLinkAssociationProperties {
     };
   }
 
-  factory PrivateLinkAssociationProperties.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkAssociationProperties(
-      privateLink: (() { final guardedValue = map['privateLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateLink: pulumi.decodeOptionalInput(
+        map['privateLink'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

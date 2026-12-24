@@ -1,58 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_blob_container_saspermissions.dart';
 
 /// Result data returned by getAccountBlobContainerSAS.
-class GetAccountBlobContainerSASResult {
-  final String? cacheControl;
-  final String? connectionString;
-  final String? containerName;
-  final String? contentDisposition;
-  final String? contentEncoding;
-  final String? contentLanguage;
-  final String? contentType;
-  final String? expiry;
-  final bool? httpsOnly;
+class const GetAccountBlobContainerSASResult({
+  final String? cacheControl,
+  final String? connectionString,
+  final String? containerName,
+  final String? contentDisposition,
+  final String? contentEncoding,
+  final String? contentLanguage,
+  final String? contentType,
+  final String? expiry,
+  final bool? httpsOnly,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? ipAddress;
-  final GetAccountBlobContainerSASPermissions? permissions;
+  final String? id,
+  final String? ipAddress,
+  final GetAccountBlobContainerSASPermissions? permissions,
+
   /// The computed Blob Container Shared Access Signature (SAS). The delimiter character ('?') for the query string is the prefix of `sas`.
-  final String? sas;
-  final String? start;
-
-  /// Creates a new [GetAccountBlobContainerSASResult].
-  /// [cacheControl] Optional.
-  /// [connectionString] Optional.
-  /// [containerName] Optional.
-  /// [contentDisposition] Optional.
-  /// [contentEncoding] Optional.
-  /// [contentLanguage] Optional.
-  /// [contentType] Optional.
-  /// [expiry] Optional.
-  /// [httpsOnly] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ipAddress] Optional.
-  /// [permissions] Optional.
-  /// [sas] The computed Blob Container Shared Access Signature (SAS). The delimiter character ('?') for the query string is the prefix of `sas`.
-  /// [start] Optional.
-  const GetAccountBlobContainerSASResult({
-    this.cacheControl,
-    this.connectionString,
-    this.containerName,
-    this.contentDisposition,
-    this.contentEncoding,
-    this.contentLanguage,
-    this.contentType,
-    this.expiry,
-    this.httpsOnly,
-    this.id,
-    this.ipAddress,
-    this.permissions,
-    this.sas,
-    this.start,
-  });
-
+  final String? sas,
+  final String? start,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheControl': ?cacheControl,
@@ -72,22 +44,46 @@ class GetAccountBlobContainerSASResult {
     };
   }
 
-  factory GetAccountBlobContainerSASResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountBlobContainerSASResult(
-      cacheControl: (() { final guardedValue = map['cacheControl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentDisposition: (() { final guardedValue = map['contentDisposition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentEncoding: (() { final guardedValue = map['contentEncoding']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentLanguage: (() { final guardedValue = map['contentLanguage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiry: (() { final guardedValue = map['expiry']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      permissions: (() { final guardedValue = map['permissions']; if (guardedValue == null) return null; return GetAccountBlobContainerSASPermissions.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sas: (() { final guardedValue = map['sas']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheControl: pulumi.decodeOptional(
+        map['cacheControl'],
+        pulumi.decodeString,
+      ),
+      connectionString: pulumi.decodeOptional(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      containerName: pulumi.decodeOptional(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      contentDisposition: pulumi.decodeOptional(
+        map['contentDisposition'],
+        pulumi.decodeString,
+      ),
+      contentEncoding: pulumi.decodeOptional(
+        map['contentEncoding'],
+        pulumi.decodeString,
+      ),
+      contentLanguage: pulumi.decodeOptional(
+        map['contentLanguage'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      expiry: pulumi.decodeOptional(map['expiry'], pulumi.decodeString),
+      httpsOnly: pulumi.decodeOptional(map['httpsOnly'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptional(map['ipAddress'], pulumi.decodeString),
+      permissions: pulumi.decodeNullableObject(
+        map['permissions'],
+        GetAccountBlobContainerSASPermissions.fromMap,
+      ),
+      sas: pulumi.decodeOptional(map['sas'], pulumi.decodeString),
+      start: pulumi.decodeOptional(map['start'], pulumi.decodeString),
     );
   }
 }

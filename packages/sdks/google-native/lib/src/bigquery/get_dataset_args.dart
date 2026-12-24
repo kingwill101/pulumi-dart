@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataset.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_v2_get_dataset_args_doc}
-class GetDatasetArgs {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String?>? datasetView;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatasetArgs].
-  /// [datasetId] Required.
-  /// [datasetView] Optional.
-  /// [project] Optional.
-  const GetDatasetArgs({
-    required this.datasetId,
-    this.datasetView,
-    this.project,
-  });
-
+class const GetDatasetArgs({
+  required final pulumi.Input<String> datasetId,
+  final pulumi.Input<String?>? datasetView,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -29,11 +19,14 @@ class GetDatasetArgs {
     };
   }
 
-  factory GetDatasetArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatasetArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      datasetView: (() { final guardedValue = map['datasetView']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      datasetView: pulumi.decodeOptionalInput(
+        map['datasetView'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

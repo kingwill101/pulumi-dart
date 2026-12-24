@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The V3 type of the mapped entity
-enum EntityMappingType implements pulumi.PulumiEnum<String> {
+enum EntityMappingType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAccount("Account"),
   valueHost("Host"),
   valueIP("IP"),
@@ -21,16 +22,25 @@ enum EntityMappingType implements pulumi.PulumiEnum<String> {
   valueMailMessage("MailMessage"),
   valueSubmissionMail("SubmissionMail");
 
-  const EntityMappingType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EntityMappingType fromValue(String value) {
-    for (final item in EntityMappingType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EntityMappingType value: $value');
-  }
+  static EntityMappingType fromValue(String value) => switch (value) {
+    "Account" => .valueAccount,
+    "Host" => .valueHost,
+    "IP" => .valueIP,
+    "Malware" => .valueMalware,
+    "File" => .valueFile,
+    "Process" => .valueProcess,
+    "CloudApplication" => .valueCloudApplication,
+    "DNS" => .valueDNS,
+    "AzureResource" => .valueAzureResource,
+    "FileHash" => .valueFileHash,
+    "RegistryKey" => .valueRegistryKey,
+    "RegistryValue" => .valueRegistryValue,
+    "SecurityGroup" => .valueSecurityGroup,
+    "URL" => .valueURL,
+    "Mailbox" => .valueMailbox,
+    "MailCluster" => .valueMailCluster,
+    "MailMessage" => .valueMailMessage,
+    "SubmissionMail" => .valueSubmissionMail,
+    _ => throw ArgumentError('Unknown EntityMappingType value: $value'),
+  };
 }

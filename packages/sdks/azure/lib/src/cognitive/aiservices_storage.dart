@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AIServicesStorage {
+class const AIServicesStorage({
   /// The client ID of the Managed Identity associated with the Storage Account.
-  final pulumi.Input<String?>? identityClientId;
+  final pulumi.Input<String?>? identityClientId,
+
   /// The ID of the Storage Account.
-  final pulumi.Input<String> storageAccountId;
-
-  /// Creates a new [AIServicesStorage].
-  /// [identityClientId] The client ID of the Managed Identity associated with the Storage Account.
-  /// [storageAccountId] The ID of the Storage Account.
-  const AIServicesStorage({
-    this.identityClientId,
-    required this.storageAccountId,
-  });
-
+  required final pulumi.Input<String> storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': ?identityClientId,
@@ -23,10 +16,16 @@ class AIServicesStorage {
     };
   }
 
-  factory AIServicesStorage.fromMap(Map<String, dynamic> map) {
-    return AIServicesStorage(
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

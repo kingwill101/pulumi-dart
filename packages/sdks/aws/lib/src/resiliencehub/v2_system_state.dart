@@ -3,58 +3,42 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering V2System resources.
-class V2SystemState {
+class const V2SystemState({
   /// ARN of the system.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Description of the system.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// KMS key ARN.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Name of the system. Changing this value requires creating a new resource.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// AWS Organizations identifier for the system.
-  final pulumi.Input<String?>? organizationId;
+  final pulumi.Input<String?>? organizationId,
+
   /// Organizational unit (OU) identifier for the system.
-  final pulumi.Input<String?>? ouId;
+  final pulumi.Input<String?>? ouId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether cross-account sharing is enabled for this system.
-  final pulumi.Input<bool?>? sharingEnabled;
+  final pulumi.Input<bool?>? sharingEnabled,
+
   /// System ID for cross-account use without exposing account structure.
-  final pulumi.Input<String?>? systemId;
+  final pulumi.Input<String?>? systemId,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [V2SystemState].
-  /// [arn] ARN of the system.
-  /// [description] Description of the system.
-  /// [kmsKeyId] KMS key ARN.
-  /// [name] Name of the system. Changing this value requires creating a new resource.
-  /// [organizationId] AWS Organizations identifier for the system.
-  /// [ouId] Organizational unit (OU) identifier for the system.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sharingEnabled] Whether cross-account sharing is enabled for this system.
-  /// [systemId] System ID for cross-account use without exposing account structure.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const V2SystemState({
-    this.arn,
-    this.description,
-    this.kmsKeyId,
-    this.name,
-    this.organizationId,
-    this.ouId,
-    this.region,
-    this.sharingEnabled,
-    this.systemId,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -71,19 +55,40 @@ class V2SystemState {
     };
   }
 
-  factory V2SystemState.fromMap(Map<String, dynamic> map) {
-    return V2SystemState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: (() { final guardedValue = map['organizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ouId: (() { final guardedValue = map['ouId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharingEnabled: (() { final guardedValue = map['sharingEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      systemId: (() { final guardedValue = map['systemId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeOptionalInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      ouId: pulumi.decodeOptionalInput(map['ouId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sharingEnabled: pulumi.decodeOptionalInput(
+        map['sharingEnabled'],
+        pulumi.decodeBool,
+      ),
+      systemId: pulumi.decodeOptionalInput(
+        map['systemId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

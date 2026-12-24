@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHybridIdentityMetadata.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_hybrid_identity_metadata_args_doc}
-class GetHybridIdentityMetadataArgs {
+class const GetHybridIdentityMetadataArgs({
   /// Name of the HybridIdentityMetadata.
-  final pulumi.Input<String> metadataName;
+  required final pulumi.Input<String> metadataName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the vm.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [GetHybridIdentityMetadataArgs].
-  /// [metadataName] Name of the HybridIdentityMetadata.
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualMachineName] Name of the vm.
-  const GetHybridIdentityMetadataArgs({
-    required this.metadataName,
-    required this.resourceGroupName,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataName': metadataName,
@@ -32,11 +24,20 @@ class GetHybridIdentityMetadataArgs {
     };
   }
 
-  factory GetHybridIdentityMetadataArgs.fromMap(Map<String, dynamic> map) {
-    return GetHybridIdentityMetadataArgs(
-      metadataName: pulumi.Input.fromValue(map['metadataName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataName: pulumi.decodeInput(
+        map['metadataName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

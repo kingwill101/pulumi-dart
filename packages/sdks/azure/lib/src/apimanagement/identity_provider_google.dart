@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_provider_google_args.dart';
 import 'identity_provider_google_state.dart';
 
@@ -257,10 +258,13 @@ import 'identity_provider_google_state.dart';
 class IdentityProviderGoogle extends pulumi.CustomResource {
   /// The Name of the API Management Service where this Google Identity Provider should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// Client Id for Google Sign-in.
   late final pulumi.Output<String> clientId;
+
   /// Client secret for Google Sign-in.
   late final pulumi.Output<String> clientSecret;
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -273,12 +277,12 @@ class IdentityProviderGoogle extends pulumi.CustomResource {
     IdentityProviderGoogleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderGoogle:IdentityProviderGoogle',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['clientSecret'],
-        ) {
+         'azure:apimanagement/identityProviderGoogle:IdentityProviderGoogle',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['clientSecret'],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     clientId = registerOutput<String>('clientId');
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -304,11 +308,11 @@ class IdentityProviderGoogle extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderGoogle:IdentityProviderGoogle',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/identityProviderGoogle:IdentityProviderGoogle',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     clientId = registerOutput<String>('clientId');
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -322,7 +326,7 @@ class IdentityProviderGoogle extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientSecret'],
+        additionalSecretOutputs: const ['clientSecret'],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');

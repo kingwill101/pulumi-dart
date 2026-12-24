@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobTemplateConfigEncryptionDrmSystems {
+class const JobTemplateConfigEncryptionDrmSystems({
   /// Clearkey configuration.
-  final pulumi.Input<Map<String, dynamic>?>? clearkey;
+  final pulumi.Input<Map<String, dynamic>?>? clearkey,
+
   /// Fairplay configuration.
-  final pulumi.Input<Map<String, dynamic>?>? fairplay;
+  final pulumi.Input<Map<String, dynamic>?>? fairplay,
+
   /// Playready configuration.
-  final pulumi.Input<Map<String, dynamic>?>? playready;
+  final pulumi.Input<Map<String, dynamic>?>? playready,
+
   /// Widevine configuration.
-  final pulumi.Input<Map<String, dynamic>?>? widevine;
-
-  /// Creates a new [JobTemplateConfigEncryptionDrmSystems].
-  /// [clearkey] Clearkey configuration.
-  /// [fairplay] Fairplay configuration.
-  /// [playready] Playready configuration.
-  /// [widevine] Widevine configuration.
-  const JobTemplateConfigEncryptionDrmSystems({
-    this.clearkey,
-    this.fairplay,
-    this.playready,
-    this.widevine,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? widevine,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clearkey': ?clearkey,
@@ -33,12 +24,24 @@ class JobTemplateConfigEncryptionDrmSystems {
     };
   }
 
-  factory JobTemplateConfigEncryptionDrmSystems.fromMap(Map<String, dynamic> map) {
-    return JobTemplateConfigEncryptionDrmSystems(
-      clearkey: (() { final guardedValue = map['clearkey']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      fairplay: (() { final guardedValue = map['fairplay']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      playready: (() { final guardedValue = map['playready']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      widevine: (() { final guardedValue = map['widevine']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clearkey: pulumi.decodeOptionalInput(
+        map['clearkey'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      fairplay: pulumi.decodeOptionalInput(
+        map['fairplay'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      playready: pulumi.decodeOptionalInput(
+        map['playready'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      widevine: pulumi.decodeOptionalInput(
+        map['widevine'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

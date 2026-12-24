@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterOpenMonitoringPrometheusNodeExporter {
+class const ClusterOpenMonitoringPrometheusNodeExporter({
   /// Whether to enable or disable the Node Exporter.
-  final pulumi.Input<bool> enabledInBroker;
-
-  /// Creates a new [ClusterOpenMonitoringPrometheusNodeExporter].
-  /// [enabledInBroker] Whether to enable or disable the Node Exporter.
-  const ClusterOpenMonitoringPrometheusNodeExporter({
-    required this.enabledInBroker,
-  });
-
+  required final pulumi.Input<bool> enabledInBroker,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledInBroker': enabledInBroker,
-    };
+    return <String, dynamic>{'enabledInBroker': enabledInBroker};
   }
 
-  factory ClusterOpenMonitoringPrometheusNodeExporter.fromMap(Map<String, dynamic> map) {
-    return ClusterOpenMonitoringPrometheusNodeExporter(
-      enabledInBroker: pulumi.Input.fromValue(map['enabledInBroker'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledInBroker: pulumi.decodeInput(
+        map['enabledInBroker'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

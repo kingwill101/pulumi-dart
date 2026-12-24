@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroupRoleManagementPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_group_role_management_policy_get_group_role_management_policy_args_doc}
-class GetGroupRoleManagementPolicyArgs {
+class const GetGroupRoleManagementPolicyArgs({
   /// The ID of the Azure AD group for which the policy applies.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The type of assignment this policy covers. Can be either `member` or `owner`.
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [GetGroupRoleManagementPolicyArgs].
-  /// [groupId] The ID of the Azure AD group for which the policy applies.
-  /// [roleId] The type of assignment this policy covers. Can be either `member` or `owner`.
-  const GetGroupRoleManagementPolicyArgs({
-    required this.groupId,
-    required this.roleId,
-  });
-
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-      'roleId': roleId,
-    };
+    return <String, dynamic>{'groupId': groupId, 'roleId': roleId};
   }
 
-  factory GetGroupRoleManagementPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupRoleManagementPolicyArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
     );
   }
 }

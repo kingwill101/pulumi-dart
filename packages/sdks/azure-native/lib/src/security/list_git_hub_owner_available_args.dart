@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listGitHubOwnerAvailable.
 /// {@endtemplate}
 /// {@macro pulumi_security_list_git_hub_owner_available_args_doc}
-class ListGitHubOwnerAvailableArgs {
+class const ListGitHubOwnerAvailableArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The security connector name.
-  final pulumi.Input<String> securityConnectorName;
-
-  /// Creates a new [ListGitHubOwnerAvailableArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityConnectorName] The security connector name.
-  const ListGitHubOwnerAvailableArgs({
-    required this.resourceGroupName,
-    required this.securityConnectorName,
-  });
-
+  required final pulumi.Input<String> securityConnectorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListGitHubOwnerAvailableArgs {
     };
   }
 
-  factory ListGitHubOwnerAvailableArgs.fromMap(Map<String, dynamic> map) {
-    return ListGitHubOwnerAvailableArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityConnectorName: pulumi.Input.fromValue(map['securityConnectorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityConnectorName: pulumi.decodeInput(
+        map['securityConnectorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

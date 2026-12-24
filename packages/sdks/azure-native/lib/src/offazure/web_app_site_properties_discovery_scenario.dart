@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the discovery scenario.
-enum WebAppSitePropertiesDiscoveryScenario implements pulumi.PulumiEnum<String> {
+enum WebAppSitePropertiesDiscoveryScenario(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   migrate("Migrate"),
   dR("DR");
 
-  const WebAppSitePropertiesDiscoveryScenario(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebAppSitePropertiesDiscoveryScenario fromValue(String value) {
-    for (final item in WebAppSitePropertiesDiscoveryScenario.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebAppSitePropertiesDiscoveryScenario value: $value');
-  }
+  static WebAppSitePropertiesDiscoveryScenario fromValue(String value) =>
+      switch (value) {
+        "Migrate" => .migrate,
+        "DR" => .dR,
+        _ => throw ArgumentError(
+          'Unknown WebAppSitePropertiesDiscoveryScenario value: $value',
+        ),
+      };
 }

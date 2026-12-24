@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TargetAssociatedEntityAnthosCluster {
+class const TargetAssociatedEntityAnthosCluster({
   /// Optional. Membership of the GKE Hub-registered cluster to which to apply the Skaffold configuration. Format is `projects/{project}/locations/{location}/memberships/{membership_name}`.
-  final pulumi.Input<String?>? membership;
-
-  /// Creates a new [TargetAssociatedEntityAnthosCluster].
-  /// [membership] Optional. Membership of the GKE Hub-registered cluster to which to apply the Skaffold configuration. Format is `projects/{project}/locations/{location}/memberships/{membership_name}`.
-  const TargetAssociatedEntityAnthosCluster({
-    this.membership,
-  });
-
+  final pulumi.Input<String?>? membership,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'membership': ?membership,
-    };
+    return <String, dynamic>{'membership': ?membership};
   }
 
-  factory TargetAssociatedEntityAnthosCluster.fromMap(Map<String, dynamic> map) {
-    return TargetAssociatedEntityAnthosCluster(
-      membership: (() { final guardedValue = map['membership']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      membership: pulumi.decodeOptionalInput(
+        map['membership'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

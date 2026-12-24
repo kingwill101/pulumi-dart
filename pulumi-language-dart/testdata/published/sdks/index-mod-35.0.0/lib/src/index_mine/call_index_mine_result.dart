@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by call.
-class CallIndexMineResult {
-  final double? output;
-
-  /// Creates a new [CallIndexMineResult].
-  /// [output] Optional.
-  const CallIndexMineResult({
-    this.output,
-  });
-
+class const CallIndexMineResult({
+  final double? output,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'output': ?output,
     };
   }
 
-  factory CallIndexMineResult.fromMap(Map<String, dynamic> map) {
-    return CallIndexMineResult(
-      output: (() { final guardedValue = map['output']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      output: pulumi.decodeOptional(map['output'], pulumi.decodeNumber),
     );
   }
 }

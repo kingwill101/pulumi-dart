@@ -1,16 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'mutating_admission_policy_admissionregistration_k8s_io_v1beta1.dart';
 import 'mutating_admission_policy_list_admissionregistration_k8s_io_v1beta1_args.dart';
 
 /// MutatingAdmissionPolicyList is a list of MutatingAdmissionPolicy.
-class MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource extends pulumi.CustomResource {
+class MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// List of ValidatingAdmissionPolicy.
-  late final pulumi.Output<List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>> items;
+  late final pulumi.Output<
+    List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>
+  >
+  items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// metadata is the standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<ListMeta> metadata;
 
@@ -23,20 +31,36 @@ class MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource exten
     MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicyList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicyList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>(guardedValue, (value) => MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items =
+        registerOutput<
+          List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>
+        >(
+          'items',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource] resource.
-  MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource.reference(String urn)
-    : super(
+  MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource.reference(
+    String urn,
+  ) : super(
         'kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicyList',
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
@@ -44,8 +68,23 @@ class MutatingAdmissionPolicyListAdmissionregistrationK8sIoV1beta1Resource exten
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>(guardedValue, (value) => MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items =
+        registerOutput<
+          List<MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1>
+        >(
+          'items',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MutatingAdmissionPolicyAdmissionregistrationK8sIoV1beta1.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

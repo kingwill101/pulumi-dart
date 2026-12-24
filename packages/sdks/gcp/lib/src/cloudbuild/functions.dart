@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_trigger_args.dart';
 import 'get_trigger_result.dart';
 import 'get_worker_pool_args.dart';
@@ -144,11 +145,13 @@ pulumi.Output<GetTriggerResult> getTriggerOutput(
   GetTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudbuild/getTrigger:getTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudbuild/getTrigger:getTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerResult.fromMap);
 }
 
 /// To get more information about Cloudbuild worker pool, see:
@@ -291,9 +294,11 @@ pulumi.Output<GetWorkerPoolResult> getWorkerPoolOutput(
   GetWorkerPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudbuild/getWorkerPool:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudbuild/getWorkerPool:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'resource_slice_patch_resource_k8s_io_v1beta2_args.dart';
 import 'resource_slice_spec_patch_resource_k8s_io_v1beta2.dart';
@@ -20,13 +21,17 @@ import 'resource_slice_spec_patch_resource_k8s_io_v1beta2.dart';
 /// For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
 ///
 /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-class ResourceSlicePatchResourceK8sIoV1beta2Resource extends pulumi.CustomResource {
+class ResourceSlicePatchResourceK8sIoV1beta2Resource
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Contains the information published by the driver.
   ///
   /// Changing the spec automatically increments the metadata.generation number.
@@ -41,15 +46,25 @@ class ResourceSlicePatchResourceK8sIoV1beta2Resource extends pulumi.CustomResour
     ResourceSlicePatchResourceK8sIoV1beta2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:resource.k8s.io/v1beta2:ResourceSlicePatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:resource.k8s.io/v1beta2:ResourceSlicePatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ResourceSliceSpecPatchResourceK8sIoV1beta2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceSliceSpecPatchResourceK8sIoV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<ResourceSliceSpecPatchResourceK8sIoV1beta2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceSliceSpecPatchResourceK8sIoV1beta2.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceSlicePatchResourceK8sIoV1beta2Resource] resource.
@@ -63,7 +78,17 @@ class ResourceSlicePatchResourceK8sIoV1beta2Resource extends pulumi.CustomResour
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ResourceSliceSpecPatchResourceK8sIoV1beta2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceSliceSpecPatchResourceK8sIoV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<ResourceSliceSpecPatchResourceK8sIoV1beta2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceSliceSpecPatchResourceK8sIoV1beta2.fromMap,
+      ),
+    );
   }
 }

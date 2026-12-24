@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_keys_configuration_args.dart';
 import 'access_keys_configuration_state.dart';
 
@@ -133,10 +134,13 @@ import 'access_keys_configuration_state.dart';
 class AccessKeysConfiguration extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The number of days until the next key rotation.
   late final pulumi.Output<double> daysUntilNextRotation;
+
   /// The number of days between key rotations.
   late final pulumi.Output<double> keyRotationIntervalDays;
+
   /// The timestamp of the previous key rotation.
   late final pulumi.Output<String> lastKeyRotationAt;
 
@@ -149,11 +153,11 @@ class AccessKeysConfiguration extends pulumi.CustomResource {
     AccessKeysConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessKeysConfiguration:AccessKeysConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessKeysConfiguration:AccessKeysConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     daysUntilNextRotation = registerOutput<double>('daysUntilNextRotation');
     keyRotationIntervalDays = registerOutput<double>('keyRotationIntervalDays');
@@ -179,11 +183,11 @@ class AccessKeysConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessKeysConfiguration:AccessKeysConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessKeysConfiguration:AccessKeysConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     daysUntilNextRotation = registerOutput<double>('daysUntilNextRotation');
     keyRotationIntervalDays = registerOutput<double>('keyRotationIntervalDays');

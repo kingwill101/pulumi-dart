@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAlias.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_alias_args_doc}
-class GetAliasArgs {
-  final pulumi.Input<String> aliasId;
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> keystoreId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetAliasArgs].
-  /// [aliasId] Required.
-  /// [environmentId] Required.
-  /// [keystoreId] Required.
-  /// [organizationId] Required.
-  const GetAliasArgs({
-    required this.aliasId,
-    required this.environmentId,
-    required this.keystoreId,
-    required this.organizationId,
-  });
-
+class const GetAliasArgs({
+  required final pulumi.Input<String> aliasId,
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> keystoreId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aliasId': aliasId,
@@ -33,12 +21,18 @@ class GetAliasArgs {
     };
   }
 
-  factory GetAliasArgs.fromMap(Map<String, dynamic> map) {
-    return GetAliasArgs(
-      aliasId: pulumi.Input.fromValue(map['aliasId'] as String),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      keystoreId: pulumi.Input.fromValue(map['keystoreId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliasId: pulumi.decodeInput(map['aliasId'], pulumi.decodeString),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      keystoreId: pulumi.decodeInput(map['keystoreId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

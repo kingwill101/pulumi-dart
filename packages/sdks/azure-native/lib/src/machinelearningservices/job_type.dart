@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of job.
-enum JobType implements pulumi.PulumiEnum<String> {
+enum JobType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   autoML("AutoML"),
   command("Command"),
   sweep("Sweep"),
   pipeline("Pipeline"),
   spark("Spark");
 
-  const JobType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobType fromValue(String value) {
-    for (final item in JobType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobType value: $value');
-  }
+  static JobType fromValue(String value) => switch (value) {
+    "AutoML" => .autoML,
+    "Command" => .command,
+    "Sweep" => .sweep,
+    "Pipeline" => .pipeline,
+    "Spark" => .spark,
+    _ => throw ArgumentError('Unknown JobType value: $value'),
+  };
 }

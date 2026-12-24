@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Azure Large Instance SKU.
-enum AzureLargeInstanceSizeNamesEnum implements pulumi.PulumiEnum<String> {
+enum AzureLargeInstanceSizeNamesEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   s72m("S72m"),
   s144m("S144m"),
   s72("S72"),
@@ -48,16 +49,55 @@ enum AzureLargeInstanceSizeNamesEnum implements pulumi.PulumiEnum<String> {
   s896ooo("S896ooo"),
   s960m("S960m");
 
-  const AzureLargeInstanceSizeNamesEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureLargeInstanceSizeNamesEnum fromValue(String value) {
-    for (final item in AzureLargeInstanceSizeNamesEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureLargeInstanceSizeNamesEnum value: $value');
-  }
+  static AzureLargeInstanceSizeNamesEnum fromValue(String value) =>
+      switch (value) {
+        "S72m" => .s72m,
+        "S144m" => .s144m,
+        "S72" => .s72,
+        "S144" => .s144,
+        "S192" => .s192,
+        "S192m" => .s192m,
+        "S192xm" => .s192xm,
+        "S96" => .s96,
+        "S112" => .s112,
+        "S224" => .s224,
+        "S224m" => .s224m,
+        "S224om" => .s224om,
+        "S224oo" => .s224oo,
+        "S224oom" => .s224oom,
+        "S224ooo" => .s224ooo,
+        "S224se" => .s224se,
+        "S384" => .s384,
+        "S384m" => .s384m,
+        "S384xm" => .s384xm,
+        "S384xxm" => .s384xxm,
+        "S448" => .s448,
+        "S448m" => .s448m,
+        "S448om" => .s448om,
+        "S448oo" => .s448oo,
+        "S448oom" => .s448oom,
+        "S448ooo" => .s448ooo,
+        "S448se" => .s448se,
+        "S576m" => .s576m,
+        "S576xm" => .s576xm,
+        "S672" => .s672,
+        "S672m" => .s672m,
+        "S672om" => .s672om,
+        "S672oo" => .s672oo,
+        "S672oom" => .s672oom,
+        "S672ooo" => .s672ooo,
+        "S768" => .s768,
+        "S768m" => .s768m,
+        "S768xm" => .s768xm,
+        "S896" => .s896,
+        "S896m" => .s896m,
+        "S896om" => .s896om,
+        "S896oo" => .s896oo,
+        "S896oom" => .s896oom,
+        "S896ooo" => .s896ooo,
+        "S960m" => .s960m,
+        _ => throw ArgumentError(
+          'Unknown AzureLargeInstanceSizeNamesEnum value: $value',
+        ),
+      };
 }

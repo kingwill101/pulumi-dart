@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessLevelsAccessLevelCustomExpr {
+class const AccessLevelsAccessLevelCustomExpr({
   /// Description of the expression
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Textual representation of an expression in Common Expression Language syntax.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// String indicating the location of the expression for error reporting, e.g. a file name and a position in the file
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Title for the expression, i.e. a short string describing its purpose.
-  final pulumi.Input<String?>? title;
-
-  /// Creates a new [AccessLevelsAccessLevelCustomExpr].
-  /// [description] Description of the expression
-  /// [expression] Textual representation of an expression in Common Expression Language syntax.
-  /// [location] String indicating the location of the expression for error reporting, e.g. a file name and a position in the file
-  /// [title] Title for the expression, i.e. a short string describing its purpose.
-  const AccessLevelsAccessLevelCustomExpr({
-    this.description,
-    required this.expression,
-    this.location,
-    this.title,
-  });
-
+  final pulumi.Input<String?>? title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,18 @@ class AccessLevelsAccessLevelCustomExpr {
     };
   }
 
-  factory AccessLevelsAccessLevelCustomExpr.fromMap(Map<String, dynamic> map) {
-    return AccessLevelsAccessLevelCustomExpr(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
     );
   }
 }

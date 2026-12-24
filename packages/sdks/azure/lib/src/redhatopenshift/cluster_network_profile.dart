@@ -2,43 +2,41 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNetworkProfile {
+class const ClusterNetworkProfile({
   /// The outbound (egress) routing method. Possible values are `Loadbalancer` and `UserDefinedRouting`. Defaults to `Loadbalancer`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? outboundType;
+  final pulumi.Input<String?>? outboundType,
+
   /// The CIDR to use for pod IP addresses. Changing this forces a new resource to be created.
-  final pulumi.Input<String> podCidr;
+  required final pulumi.Input<String> podCidr,
+
   /// Whether a preconfigured network security group is being used on the subnets. Defaults to `false`. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? preconfiguredNetworkSecurityGroupEnabled;
+  final pulumi.Input<bool?>? preconfiguredNetworkSecurityGroupEnabled,
+
   /// The network range used by the OpenShift service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serviceCidr;
-
-  /// Creates a new [ClusterNetworkProfile].
-  /// [outboundType] The outbound (egress) routing method. Possible values are `Loadbalancer` and `UserDefinedRouting`. Defaults to `Loadbalancer`. Changing this forces a new resource to be created.
-  /// [podCidr] The CIDR to use for pod IP addresses. Changing this forces a new resource to be created.
-  /// [preconfiguredNetworkSecurityGroupEnabled] Whether a preconfigured network security group is being used on the subnets. Defaults to `false`. Changing this forces a new resource to be created.
-  /// [serviceCidr] The network range used by the OpenShift service. Changing this forces a new resource to be created.
-  const ClusterNetworkProfile({
-    this.outboundType,
-    required this.podCidr,
-    this.preconfiguredNetworkSecurityGroupEnabled,
-    required this.serviceCidr,
-  });
-
+  required final pulumi.Input<String> serviceCidr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'outboundType': ?outboundType,
       'podCidr': podCidr,
-      'preconfiguredNetworkSecurityGroupEnabled': ?preconfiguredNetworkSecurityGroupEnabled,
+      'preconfiguredNetworkSecurityGroupEnabled':
+          ?preconfiguredNetworkSecurityGroupEnabled,
       'serviceCidr': serviceCidr,
     };
   }
 
-  factory ClusterNetworkProfile.fromMap(Map<String, dynamic> map) {
-    return ClusterNetworkProfile(
-      outboundType: (() { final guardedValue = map['outboundType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      podCidr: pulumi.Input.fromValue(map['podCidr'] as String),
-      preconfiguredNetworkSecurityGroupEnabled: (() { final guardedValue = map['preconfiguredNetworkSecurityGroupEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      serviceCidr: pulumi.Input.fromValue(map['serviceCidr'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      outboundType: pulumi.decodeOptionalInput(
+        map['outboundType'],
+        pulumi.decodeString,
+      ),
+      podCidr: pulumi.decodeInput(map['podCidr'], pulumi.decodeString),
+      preconfiguredNetworkSecurityGroupEnabled: pulumi.decodeOptionalInput(
+        map['preconfiguredNetworkSecurityGroupEnabled'],
+        pulumi.decodeBool,
+      ),
+      serviceCidr: pulumi.decodeInput(map['serviceCidr'], pulumi.decodeString),
     );
   }
 }

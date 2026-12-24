@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_response_args.dart';
 import 'route_response_state.dart';
 
@@ -139,14 +140,19 @@ import 'route_response_state.dart';
 class RouteResponse extends pulumi.CustomResource {
   /// API identifier.
   late final pulumi.Output<String> apiId;
+
   /// [Model selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-model-selection-expressions) for the route response.
   late final pulumi.Output<String?> modelSelectionExpression;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Response models for the route response.
   late final pulumi.Output<Map<String, String>?> responseModels;
+
   /// Identifier of the `aws.apigatewayv2.Route`.
   late final pulumi.Output<String> routeId;
+
   /// Route response key.
   late final pulumi.Output<String> routeResponseKey;
 
@@ -159,15 +165,23 @@ class RouteResponse extends pulumi.CustomResource {
     RouteResponseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigatewayv2/routeResponse:RouteResponse',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigatewayv2/routeResponse:RouteResponse',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     apiId = registerOutput<String>('apiId');
-    modelSelectionExpression = registerOutput<String?>('modelSelectionExpression');
+    modelSelectionExpression = registerOutput<String?>(
+      'modelSelectionExpression',
+    );
     region = registerOutput<String>('region');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     routeId = registerOutput<String>('routeId');
     routeResponseKey = registerOutput<String>('routeResponseKey');
   }
@@ -191,15 +205,23 @@ class RouteResponse extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigatewayv2/routeResponse:RouteResponse',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigatewayv2/routeResponse:RouteResponse',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiId = registerOutput<String>('apiId');
-    modelSelectionExpression = registerOutput<String?>('modelSelectionExpression');
+    modelSelectionExpression = registerOutput<String?>(
+      'modelSelectionExpression',
+    );
     region = registerOutput<String>('region');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     routeId = registerOutput<String>('routeId');
     routeResponseKey = registerOutput<String>('routeResponseKey');
   }
@@ -214,9 +236,17 @@ class RouteResponse extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiId = registerOutput<String>('apiId');
-    modelSelectionExpression = registerOutput<String?>('modelSelectionExpression');
+    modelSelectionExpression = registerOutput<String?>(
+      'modelSelectionExpression',
+    );
     region = registerOutput<String>('region');
-    responseModels = registerOutput<Map<String, String>?>('responseModels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    responseModels = registerOutput<Map<String, String>?>(
+      'responseModels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     routeId = registerOutput<String>('routeId');
     routeResponseKey = registerOutput<String>('routeResponseKey');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_domain_args.dart';
 import 'system_data_response.dart';
 
@@ -169,24 +170,34 @@ import 'system_data_response.dart';
 class CustomDomain extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Certificate parameters for securing custom HTTPS
   late final pulumi.Output<dynamic> customHttpsParameters;
+
   /// Provisioning status of the custom domain.
   late final pulumi.Output<String> customHttpsProvisioningState;
+
   /// Provisioning substate shows the progress of custom HTTPS enabling/disabling process step by step.
   late final pulumi.Output<String> customHttpsProvisioningSubstate;
+
   /// The host name of the custom domain. Must be a domain name.
   late final pulumi.Output<String> hostName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning status of Custom Https of the custom domain.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource status of the custom domain.
   late final pulumi.Output<String> resourceState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Special validation or data may be required when delivering CDN to some regions due to local compliance reasons. E.g. ICP license number of a custom domain is required to deliver content in China.
   late final pulumi.Output<String?> validationData;
 
@@ -199,20 +210,28 @@ class CustomDomain extends pulumi.CustomResource {
     CustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cdn:CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cdn:CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customHttpsParameters = registerOutput<dynamic>('customHttpsParameters');
-    customHttpsProvisioningState = registerOutput<String>('customHttpsProvisioningState');
-    customHttpsProvisioningSubstate = registerOutput<String>('customHttpsProvisioningSubstate');
+    customHttpsProvisioningState = registerOutput<String>(
+      'customHttpsProvisioningState',
+    );
+    customHttpsProvisioningSubstate = registerOutput<String>(
+      'customHttpsProvisioningSubstate',
+    );
     hostName = registerOutput<String>('hostName');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     validationData = registerOutput<String?>('validationData');
   }
@@ -228,13 +247,21 @@ class CustomDomain extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customHttpsParameters = registerOutput<dynamic>('customHttpsParameters');
-    customHttpsProvisioningState = registerOutput<String>('customHttpsProvisioningState');
-    customHttpsProvisioningSubstate = registerOutput<String>('customHttpsProvisioningSubstate');
+    customHttpsProvisioningState = registerOutput<String>(
+      'customHttpsProvisioningState',
+    );
+    customHttpsProvisioningSubstate = registerOutput<String>(
+      'customHttpsProvisioningSubstate',
+    );
     hostName = registerOutput<String>('hostName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     validationData = registerOutput<String?>('validationData');
   }

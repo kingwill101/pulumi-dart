@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'allowed_images_settings_args.dart';
 import 'allowed_images_settings_image_criterion.dart';
 import 'allowed_images_settings_state.dart';
@@ -311,9 +312,12 @@ import 'allowed_images_settings_state.dart';
 /// ```
 class AllowedImagesSettings extends pulumi.CustomResource {
   /// List of image criteria. Maximum of 10 criterion blocks allowed. See `imageCriterion` below.
-  late final pulumi.Output<List<AllowedImagesSettingsImageCriterion>?> imageCriterions;
+  late final pulumi.Output<List<AllowedImagesSettingsImageCriterion>?>
+  imageCriterions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the allowed images settings. Valid values are `enabled` or `audit-mode`.
   late final pulumi.Output<String> state;
 
@@ -326,12 +330,22 @@ class AllowedImagesSettings extends pulumi.CustomResource {
     AllowedImagesSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/allowedImagesSettings:AllowedImagesSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    imageCriterions = registerOutput<List<AllowedImagesSettingsImageCriterion>?>('imageCriterions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AllowedImagesSettingsImageCriterion>(guardedValue, (value) => AllowedImagesSettingsImageCriterion.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ec2/allowedImagesSettings:AllowedImagesSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    imageCriterions =
+        registerOutput<List<AllowedImagesSettingsImageCriterion>?>(
+          'imageCriterions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AllowedImagesSettingsImageCriterion.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
   }
@@ -355,12 +369,22 @@ class AllowedImagesSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/allowedImagesSettings:AllowedImagesSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    imageCriterions = registerOutput<List<AllowedImagesSettingsImageCriterion>?>('imageCriterions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AllowedImagesSettingsImageCriterion>(guardedValue, (value) => AllowedImagesSettingsImageCriterion.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ec2/allowedImagesSettings:AllowedImagesSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    imageCriterions =
+        registerOutput<List<AllowedImagesSettingsImageCriterion>?>(
+          'imageCriterions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AllowedImagesSettingsImageCriterion.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
   }
@@ -374,7 +398,17 @@ class AllowedImagesSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    imageCriterions = registerOutput<List<AllowedImagesSettingsImageCriterion>?>('imageCriterions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AllowedImagesSettingsImageCriterion>(guardedValue, (value) => AllowedImagesSettingsImageCriterion.fromMap((value as Map).cast<String, dynamic>())); });
+    imageCriterions =
+        registerOutput<List<AllowedImagesSettingsImageCriterion>?>(
+          'imageCriterions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AllowedImagesSettingsImageCriterion.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
   }

@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Deprecated] Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. The default is SCSI.
-enum RegionDiskInterfaceComputeBeta implements pulumi.PulumiEnum<String> {
+enum RegionDiskInterfaceComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nvme("NVME"),
   scsi("SCSI"),
   unspecified("UNSPECIFIED");
 
-  const RegionDiskInterfaceComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegionDiskInterfaceComputeBeta fromValue(String value) {
-    for (final item in RegionDiskInterfaceComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegionDiskInterfaceComputeBeta value: $value');
-  }
+  static RegionDiskInterfaceComputeBeta fromValue(String value) =>
+      switch (value) {
+        "NVME" => .nvme,
+        "SCSI" => .scsi,
+        "UNSPECIFIED" => .unspecified,
+        _ => throw ArgumentError(
+          'Unknown RegionDiskInterfaceComputeBeta value: $value',
+        ),
+      };
 }

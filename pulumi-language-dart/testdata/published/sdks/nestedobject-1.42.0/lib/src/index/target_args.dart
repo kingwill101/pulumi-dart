@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Target.
 /// {@endtemplate}
 /// {@macro pulumi_index_target_args_doc}
-class TargetArgs {
-  final pulumi.Input<String> name;
-
-  /// Creates a new [TargetArgs].
-  /// [name] Required.
-  const TargetArgs({
-    required this.name,
-  });
-
+class const TargetArgs({
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
     };
   }
 
-  factory TargetArgs.fromMap(Map<String, dynamic> map) {
-    return TargetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

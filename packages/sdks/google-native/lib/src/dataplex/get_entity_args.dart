@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEntity.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_entity_args_doc}
-class GetEntityArgs {
-  final pulumi.Input<String> entityId;
-  final pulumi.Input<String> lakeId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetEntityArgs].
-  /// [entityId] Required.
-  /// [lakeId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  /// [zone] Required.
-  const GetEntityArgs({
-    required this.entityId,
-    required this.lakeId,
-    required this.location,
-    this.project,
-    this.view,
-    required this.zone,
-  });
-
+class const GetEntityArgs({
+  required final pulumi.Input<String> entityId,
+  required final pulumi.Input<String> lakeId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityId': entityId,
@@ -41,14 +25,14 @@ class GetEntityArgs {
     };
   }
 
-  factory GetEntityArgs.fromMap(Map<String, dynamic> map) {
-    return GetEntityArgs(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      lakeId: pulumi.Input.fromValue(map['lakeId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      lakeId: pulumi.decodeInput(map['lakeId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

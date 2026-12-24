@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BlockchainNodesEthereumDetailsGethDetails {
+class const BlockchainNodesEthereumDetailsGethDetails({
   /// Blockchain garbage collection modes. Only applicable when NodeType is FULL or ARCHIVE.
   /// Possible values are: `FULL`, `ARCHIVE`.
   ///
   /// &lt;a name="nestedEthereumDetailsAdditionalEndpoints"&gt;&lt;/a&gt;The `additionalEndpoints` block contains:
-  final pulumi.Input<String?>? garbageCollectionMode;
-
-  /// Creates a new [BlockchainNodesEthereumDetailsGethDetails].
-  /// [garbageCollectionMode] Blockchain garbage collection modes. Only applicable when NodeType is FULL or ARCHIVE.
-  const BlockchainNodesEthereumDetailsGethDetails({
-    this.garbageCollectionMode,
-  });
-
+  final pulumi.Input<String?>? garbageCollectionMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'garbageCollectionMode': ?garbageCollectionMode,
-    };
+    return <String, dynamic>{'garbageCollectionMode': ?garbageCollectionMode};
   }
 
-  factory BlockchainNodesEthereumDetailsGethDetails.fromMap(Map<String, dynamic> map) {
-    return BlockchainNodesEthereumDetailsGethDetails(
-      garbageCollectionMode: (() { final guardedValue = map['garbageCollectionMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      garbageCollectionMode: pulumi.decodeOptionalInput(
+        map['garbageCollectionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

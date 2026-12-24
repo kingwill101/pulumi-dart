@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getElasticCapacityPool.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_elastic_capacity_pool_args_doc}
-class GetElasticCapacityPoolArgs {
+class const GetElasticCapacityPoolArgs({
   /// The name of the ElasticAccount
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the ElasticCapacityPool
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetElasticCapacityPoolArgs].
-  /// [accountName] The name of the ElasticAccount
-  /// [poolName] The name of the ElasticCapacityPool
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetElasticCapacityPoolArgs({
-    required this.accountName,
-    required this.poolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetElasticCapacityPoolArgs {
     };
   }
 
-  factory GetElasticCapacityPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetElasticCapacityPoolArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

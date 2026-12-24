@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm {
+class const ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm({
   /// Operator to use in a condition. Valid values are `EQ`, `GT`, `GTE`, `LT`, `LTE`, `NE`, `CONTAINS`, `STARTS_WITH`.
-  final pulumi.Input<String?>? comparator;
+  final pulumi.Input<String?>? comparator,
+
   /// Object property to use in the condition.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Array that lists the values to use in the condition.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm].
-  /// [comparator] Operator to use in a condition. Valid values are `EQ`, `GT`, `GTE`, `LT`, `LTE`, `NE`, `CONTAINS`, `STARTS_WITH`.
-  /// [key] Object property to use in the condition.
-  /// [values] Array that lists the values to use in the condition.
-  const ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm({
-    this.comparator,
-    this.key,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comparator': ?comparator,
@@ -28,11 +20,17 @@ class ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm {
     };
   }
 
-  factory ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm.fromMap(Map<String, dynamic> map) {
-    return ClassificationJobS3JobDefinitionScopingIncludesAndSimpleScopeTerm(
-      comparator: (() { final guardedValue = map['comparator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comparator: pulumi.decodeOptionalInput(
+        map['comparator'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of Cognitive Services Project'.
-class ProjectPropertiesResponse {
+class const ProjectPropertiesResponse({
   /// The description of the Cognitive Services Project.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the Cognitive Services Project.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The list of endpoint for this Cognitive Services Project.
-  final pulumi.Input<Map<String, String>> endpoints;
+  required final pulumi.Input<Map<String, String>> endpoints,
+
   /// Indicates whether the project is the default project for the account.
-  final pulumi.Input<bool> isDefault;
+  required final pulumi.Input<bool> isDefault,
+
   /// Gets the status of the cognitive services project at the time the operation was called.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [ProjectPropertiesResponse].
-  /// [description] The description of the Cognitive Services Project.
-  /// [displayName] The display name of the Cognitive Services Project.
-  /// [endpoints] The list of endpoint for this Cognitive Services Project.
-  /// [isDefault] Indicates whether the project is the default project for the account.
-  /// [provisioningState] Gets the status of the cognitive services project at the time the operation was called.
-  const ProjectPropertiesResponse({
-    this.description,
-    this.displayName,
-    required this.endpoints,
-    required this.isDefault,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,13 +29,25 @@ class ProjectPropertiesResponse {
     };
   }
 
-  factory ProjectPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ProjectPropertiesResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoints: pulumi.Input.fromValue((map['endpoints'] as Map).cast<String, String>()),
-      isDefault: pulumi.Input.fromValue(map['isDefault'] as bool),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      endpoints: pulumi.decodeInput(
+        map['endpoints'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isDefault: pulumi.decodeInput(map['isDefault'], pulumi.decodeBool),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

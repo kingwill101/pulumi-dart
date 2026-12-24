@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_args.dart';
 import 'repository_pubsub_config.dart';
 import 'repository_state.dart';
@@ -355,6 +356,7 @@ import 'repository_state.dart';
 class Repository extends pulumi.CustomResource {
   /// If set to true, skip repository creation if a repository with the same name already exists.
   late final pulumi.Output<bool?> createIgnoreAlreadyExists;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -362,18 +364,23 @@ class Repository extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Resource name of the repository, of the form `{{repo}}`.
   /// The repo name may contain slashes. eg, `name/with/slash`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// How this repository publishes a change in the repository through Cloud Pub/Sub.
   /// Keyed by the topic names.
   /// Structure is documented below.
   late final pulumi.Output<List<RepositoryPubsubConfig>?> pubsubConfigs;
+
   /// The disk usage of the repo, in bytes.
   late final pulumi.Output<int> size;
+
   /// URL to clone the repository from Google Cloud Source Repositories.
   late final pulumi.Output<String> url;
 
@@ -386,16 +393,25 @@ class Repository extends pulumi.CustomResource {
     RepositoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sourcerepo/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+         'gcp:sourcerepo/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>('pubsubConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryPubsubConfig>(guardedValue, (value) => RepositoryPubsubConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>(
+      'pubsubConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryPubsubConfig.fromMap),
+      ),
+    );
     size = registerOutput<int>('size');
     url = registerOutput<String>('url');
   }
@@ -419,16 +435,25 @@ class Repository extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sourcerepo/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+         'gcp:sourcerepo/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>('pubsubConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryPubsubConfig>(guardedValue, (value) => RepositoryPubsubConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>(
+      'pubsubConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryPubsubConfig.fromMap),
+      ),
+    );
     size = registerOutput<int>('size');
     url = registerOutput<String>('url');
   }
@@ -442,11 +467,20 @@ class Repository extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>('pubsubConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryPubsubConfig>(guardedValue, (value) => RepositoryPubsubConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    pubsubConfigs = registerOutput<List<RepositoryPubsubConfig>?>(
+      'pubsubConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryPubsubConfig.fromMap),
+      ),
+    );
     size = registerOutput<int>('size');
     url = registerOutput<String>('url');
   }

@@ -2,68 +2,49 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SnapshotClusterConfiguration {
+class const SnapshotClusterConfiguration({
   /// Description for the cluster.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Engine that will run on cluster nodes.
-  final pulumi.Input<String?>? engine;
+  final pulumi.Input<String?>? engine,
+
   /// Version number of the engine used by the cluster.
-  final pulumi.Input<String?>? engineVersion;
+  final pulumi.Input<String?>? engineVersion,
+
   /// Weekly time range during which maintenance on the cluster is performed.
-  final pulumi.Input<String?>? maintenanceWindow;
+  final pulumi.Input<String?>? maintenanceWindow,
+
   /// Name of the snapshot. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Compute and memory capacity of the nodes in the cluster.
-  final pulumi.Input<String?>? nodeType;
+  final pulumi.Input<String?>? nodeType,
+
   /// Number of shards in the cluster.
-  final pulumi.Input<int?>? numShards;
+  final pulumi.Input<int?>? numShards,
+
   /// Name of the parameter group associated with the cluster.
-  final pulumi.Input<String?>? parameterGroupName;
+  final pulumi.Input<String?>? parameterGroupName,
+
   /// Port number on which the cluster accepts connections.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// Number of days for which MemoryDB retains automatic snapshots before deleting them.
-  final pulumi.Input<int?>? snapshotRetentionLimit;
+  final pulumi.Input<int?>? snapshotRetentionLimit,
+
   /// Daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of the shard.
-  final pulumi.Input<String?>? snapshotWindow;
+  final pulumi.Input<String?>? snapshotWindow,
+
   /// Name of the subnet group used by the cluster.
-  final pulumi.Input<String?>? subnetGroupName;
+  final pulumi.Input<String?>? subnetGroupName,
+
   /// ARN of the SNS topic to which cluster notifications are sent.
-  final pulumi.Input<String?>? topicArn;
+  final pulumi.Input<String?>? topicArn,
+
   /// VPC in which the cluster exists.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [SnapshotClusterConfiguration].
-  /// [description] Description for the cluster.
-  /// [engine] Engine that will run on cluster nodes.
-  /// [engineVersion] Version number of the engine used by the cluster.
-  /// [maintenanceWindow] Weekly time range during which maintenance on the cluster is performed.
-  /// [name] Name of the snapshot. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  /// [nodeType] Compute and memory capacity of the nodes in the cluster.
-  /// [numShards] Number of shards in the cluster.
-  /// [parameterGroupName] Name of the parameter group associated with the cluster.
-  /// [port] Port number on which the cluster accepts connections.
-  /// [snapshotRetentionLimit] Number of days for which MemoryDB retains automatic snapshots before deleting them.
-  /// [snapshotWindow] Daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of the shard.
-  /// [subnetGroupName] Name of the subnet group used by the cluster.
-  /// [topicArn] ARN of the SNS topic to which cluster notifications are sent.
-  /// [vpcId] VPC in which the cluster exists.
-  const SnapshotClusterConfiguration({
-    this.description,
-    this.engine,
-    this.engineVersion,
-    this.maintenanceWindow,
-    this.name,
-    this.nodeType,
-    this.numShards,
-    this.parameterGroupName,
-    this.port,
-    this.snapshotRetentionLimit,
-    this.snapshotWindow,
-    this.subnetGroupName,
-    this.topicArn,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -83,22 +64,49 @@ class SnapshotClusterConfiguration {
     };
   }
 
-  factory SnapshotClusterConfiguration.fromMap(Map<String, dynamic> map) {
-    return SnapshotClusterConfiguration(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maintenanceWindow: (() { final guardedValue = map['maintenanceWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodeType: (() { final guardedValue = map['nodeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numShards: (() { final guardedValue = map['numShards']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      parameterGroupName: (() { final guardedValue = map['parameterGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotRetentionLimit: (() { final guardedValue = map['snapshotRetentionLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotWindow: (() { final guardedValue = map['snapshotWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetGroupName: (() { final guardedValue = map['subnetGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topicArn: (() { final guardedValue = map['topicArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      engine: pulumi.decodeOptionalInput(map['engine'], pulumi.decodeString),
+      engineVersion: pulumi.decodeOptionalInput(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      maintenanceWindow: pulumi.decodeOptionalInput(
+        map['maintenanceWindow'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nodeType: pulumi.decodeOptionalInput(
+        map['nodeType'],
+        pulumi.decodeString,
+      ),
+      numShards: pulumi.decodeOptionalInput(map['numShards'], pulumi.decodeInt),
+      parameterGroupName: pulumi.decodeOptionalInput(
+        map['parameterGroupName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      snapshotRetentionLimit: pulumi.decodeOptionalInput(
+        map['snapshotRetentionLimit'],
+        pulumi.decodeInt,
+      ),
+      snapshotWindow: pulumi.decodeOptionalInput(
+        map['snapshotWindow'],
+        pulumi.decodeString,
+      ),
+      subnetGroupName: pulumi.decodeOptionalInput(
+        map['subnetGroupName'],
+        pulumi.decodeString,
+      ),
+      topicArn: pulumi.decodeOptionalInput(
+        map['topicArn'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

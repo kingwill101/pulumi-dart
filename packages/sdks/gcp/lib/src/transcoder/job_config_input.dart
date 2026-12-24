@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobConfigInput {
+class const JobConfigInput({
   /// A unique key for this input. Must be specified when using advanced mapping and edit lists.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, gs://bucket/inputs/file.mp4).
   /// If empty, the value is populated from Job.input_uri.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [JobConfigInput].
-  /// [key] A unique key for this input. Must be specified when using advanced mapping and edit lists.
-  /// [uri] URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, gs://bucket/inputs/file.mp4).
-  const JobConfigInput({
-    this.key,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'key': ?key, 'uri': ?uri};
   }
 
-  factory JobConfigInput.fromMap(Map<String, dynamic> map) {
-    return JobConfigInput(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

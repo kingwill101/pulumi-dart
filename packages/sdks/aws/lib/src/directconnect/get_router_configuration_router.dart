@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouterConfigurationRouter {
+class const GetRouterConfigurationRouter({
   /// Router platform
-  final pulumi.Input<String> platform;
+  required final pulumi.Input<String> platform,
+
   /// ID of the Router Type. For example: `CiscoSystemsInc-2900SeriesRouters-IOS124`
   ///
   /// There is currently no AWS API to retrieve the full list of `routerTypeIdentifier` values. Here is a list of known `RouterType` objects that can be used:
@@ -23,31 +24,18 @@ class GetRouterConfigurationRouter {
   /// {"platform":"PA-3000+ and 5000+ series","routerTypeIdentifier":"PaloAltoNetworks-PA3000and5000series-PANOS803","software":"PAN-OS 8.0.3+","vendor":"Palo Alto Networks","xsltTemplateName":"customer-router-palo-alto-generic.xslt","xsltTemplateNameForMacSec":""}]
   /// }
   /// ```
-  final pulumi.Input<String> routerTypeIdentifier;
+  required final pulumi.Input<String> routerTypeIdentifier,
+
   /// Router operating system
-  final pulumi.Input<String> software;
+  required final pulumi.Input<String> software,
+
   /// Router vendor
-  final pulumi.Input<String> vendor;
+  required final pulumi.Input<String> vendor,
+
   /// Router XSLT Template Name
-  final pulumi.Input<String> xsltTemplateName;
-  final pulumi.Input<String> xsltTemplateNameForMacSec;
-
-  /// Creates a new [GetRouterConfigurationRouter].
-  /// [platform] Router platform
-  /// [routerTypeIdentifier] ID of the Router Type. For example: `CiscoSystemsInc-2900SeriesRouters-IOS124`
-  /// [software] Router operating system
-  /// [vendor] Router vendor
-  /// [xsltTemplateName] Router XSLT Template Name
-  /// [xsltTemplateNameForMacSec] Required.
-  const GetRouterConfigurationRouter({
-    required this.platform,
-    required this.routerTypeIdentifier,
-    required this.software,
-    required this.vendor,
-    required this.xsltTemplateName,
-    required this.xsltTemplateNameForMacSec,
-  });
-
+  required final pulumi.Input<String> xsltTemplateName,
+  required final pulumi.Input<String> xsltTemplateNameForMacSec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'platform': platform,
@@ -59,14 +47,23 @@ class GetRouterConfigurationRouter {
     };
   }
 
-  factory GetRouterConfigurationRouter.fromMap(Map<String, dynamic> map) {
-    return GetRouterConfigurationRouter(
-      platform: pulumi.Input.fromValue(map['platform'] as String),
-      routerTypeIdentifier: pulumi.Input.fromValue(map['routerTypeIdentifier'] as String),
-      software: pulumi.Input.fromValue(map['software'] as String),
-      vendor: pulumi.Input.fromValue(map['vendor'] as String),
-      xsltTemplateName: pulumi.Input.fromValue(map['xsltTemplateName'] as String),
-      xsltTemplateNameForMacSec: pulumi.Input.fromValue(map['xsltTemplateNameForMacSec'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      platform: pulumi.decodeInput(map['platform'], pulumi.decodeString),
+      routerTypeIdentifier: pulumi.decodeInput(
+        map['routerTypeIdentifier'],
+        pulumi.decodeString,
+      ),
+      software: pulumi.decodeInput(map['software'], pulumi.decodeString),
+      vendor: pulumi.decodeInput(map['vendor'], pulumi.decodeString),
+      xsltTemplateName: pulumi.decodeInput(
+        map['xsltTemplateName'],
+        pulumi.decodeString,
+      ),
+      xsltTemplateNameForMacSec: pulumi.decodeInput(
+        map['xsltTemplateNameForMacSec'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

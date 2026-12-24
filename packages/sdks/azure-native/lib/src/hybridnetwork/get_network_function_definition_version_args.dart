@@ -6,43 +6,47 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkFunctionDefinitionVersion.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_network_function_definition_version_args_doc}
-class GetNetworkFunctionDefinitionVersionArgs {
+class const GetNetworkFunctionDefinitionVersionArgs({
   /// The name of the network function definition group.
-  final pulumi.Input<String> networkFunctionDefinitionGroupName;
+  required final pulumi.Input<String> networkFunctionDefinitionGroupName,
+
   /// The name of the network function definition version. The name should conform to the SemVer 2.0.0 specification: https://semver.org/spec/v2.0.0.html.
-  final pulumi.Input<String> networkFunctionDefinitionVersionName;
+  required final pulumi.Input<String> networkFunctionDefinitionVersionName,
+
   /// The name of the publisher.
-  final pulumi.Input<String> publisherName;
+  required final pulumi.Input<String> publisherName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkFunctionDefinitionVersionArgs].
-  /// [networkFunctionDefinitionGroupName] The name of the network function definition group.
-  /// [networkFunctionDefinitionVersionName] The name of the network function definition version. The name should conform to the SemVer 2.0.0 specification: https://semver.org/spec/v2.0.0.html.
-  /// [publisherName] The name of the publisher.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkFunctionDefinitionVersionArgs({
-    required this.networkFunctionDefinitionGroupName,
-    required this.networkFunctionDefinitionVersionName,
-    required this.publisherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkFunctionDefinitionGroupName': networkFunctionDefinitionGroupName,
-      'networkFunctionDefinitionVersionName': networkFunctionDefinitionVersionName,
+      'networkFunctionDefinitionVersionName':
+          networkFunctionDefinitionVersionName,
       'publisherName': publisherName,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory GetNetworkFunctionDefinitionVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkFunctionDefinitionVersionArgs(
-      networkFunctionDefinitionGroupName: pulumi.Input.fromValue(map['networkFunctionDefinitionGroupName'] as String),
-      networkFunctionDefinitionVersionName: pulumi.Input.fromValue(map['networkFunctionDefinitionVersionName'] as String),
-      publisherName: pulumi.Input.fromValue(map['publisherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkFunctionDefinitionGroupName: pulumi.decodeInput(
+        map['networkFunctionDefinitionGroupName'],
+        pulumi.decodeString,
+      ),
+      networkFunctionDefinitionVersionName: pulumi.decodeInput(
+        map['networkFunctionDefinitionVersionName'],
+        pulumi.decodeString,
+      ),
+      publisherName: pulumi.decodeInput(
+        map['publisherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

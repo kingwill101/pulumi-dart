@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_proxy_endpoint_args.dart';
 import 'zero_trust_gateway_proxy_endpoint_state.dart';
 
@@ -137,13 +138,17 @@ class ZeroTrustGatewayProxyEndpoint extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Specify the list of CIDRs to restrict ingress connections.
   late final pulumi.Output<List<String>?> ips;
+
   /// The proxy endpoint kind
   /// Available values: "ip", "identity".
   late final pulumi.Output<String> kind;
+
   /// Specify the name of the proxy endpoint.
   late final pulumi.Output<String> name;
+
   /// Specify the subdomain to use as the destination in the proxy client.
   late final pulumi.Output<String> subdomain;
   late final pulumi.Output<String> updatedAt;
@@ -157,14 +162,20 @@ class ZeroTrustGatewayProxyEndpoint extends pulumi.CustomResource {
     ZeroTrustGatewayProxyEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayProxyEndpoint:ZeroTrustGatewayProxyEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewayProxyEndpoint:ZeroTrustGatewayProxyEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     subdomain = registerOutput<String>('subdomain');
@@ -190,14 +201,20 @@ class ZeroTrustGatewayProxyEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayProxyEndpoint:ZeroTrustGatewayProxyEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewayProxyEndpoint:ZeroTrustGatewayProxyEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     subdomain = registerOutput<String>('subdomain');
@@ -215,9 +232,15 @@ class ZeroTrustGatewayProxyEndpoint extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     subdomain = registerOutput<String>('subdomain');
     updatedAt = registerOutput<String>('updatedAt');
   }

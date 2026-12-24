@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The IPSec integrity algorithm (IKE phase 1).
-enum IpsecIntegrity implements pulumi.PulumiEnum<String> {
+enum IpsecIntegrity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMD5("MD5"),
   valueSHA1("SHA1"),
   valueSHA256("SHA256"),
@@ -9,16 +10,13 @@ enum IpsecIntegrity implements pulumi.PulumiEnum<String> {
   valueGCMAES192("GCMAES192"),
   valueGCMAES256("GCMAES256");
 
-  const IpsecIntegrity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IpsecIntegrity fromValue(String value) {
-    for (final item in IpsecIntegrity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IpsecIntegrity value: $value');
-  }
+  static IpsecIntegrity fromValue(String value) => switch (value) {
+    "MD5" => .valueMD5,
+    "SHA1" => .valueSHA1,
+    "SHA256" => .valueSHA256,
+    "GCMAES128" => .valueGCMAES128,
+    "GCMAES192" => .valueGCMAES192,
+    "GCMAES256" => .valueGCMAES256,
+    _ => throw ArgumentError('Unknown IpsecIntegrity value: $value'),
+  };
 }

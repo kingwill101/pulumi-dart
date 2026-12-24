@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkers.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_workers_get_workers_args_doc}
-class GetWorkersArgs {
+class const GetWorkersArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Sort direction.
   /// Available values: "asc", "desc".
-  final pulumi.Input<String?>? order;
+  final pulumi.Input<String?>? order,
+
   /// Property to sort results by.
   /// Available values: "deployed*on", "updated*on", "createdOn", "name".
-  final pulumi.Input<String?>? orderBy;
-
-  /// Creates a new [GetWorkersArgs].
-  /// [accountId] Identifier.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [order] Sort direction.
-  /// [orderBy] Property to sort results by.
-  const GetWorkersArgs({
-    this.accountId,
-    this.maxItems,
-    this.order,
-    this.orderBy,
-  });
-
+  final pulumi.Input<String?>? orderBy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -39,12 +30,15 @@ class GetWorkersArgs {
     };
   }
 
-  factory GetWorkersArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkersArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      order: (() { final guardedValue = map['order']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      orderBy: (() { final guardedValue = map['orderBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      order: pulumi.decodeOptionalInput(map['order'], pulumi.decodeString),
+      orderBy: pulumi.decodeOptionalInput(map['orderBy'], pulumi.decodeString),
     );
   }
 }

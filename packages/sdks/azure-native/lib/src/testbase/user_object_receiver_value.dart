@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user object receiver value.
-class UserObjectReceiverValue {
+class const UserObjectReceiverValue({
   /// user object ids.
-  final pulumi.Input<List<String>?>? userObjectIds;
-
-  /// Creates a new [UserObjectReceiverValue].
-  /// [userObjectIds] user object ids.
-  const UserObjectReceiverValue({
-    this.userObjectIds,
-  });
-
+  final pulumi.Input<List<String>?>? userObjectIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userObjectIds': ?userObjectIds,
-    };
+    return <String, dynamic>{'userObjectIds': ?userObjectIds};
   }
 
-  factory UserObjectReceiverValue.fromMap(Map<String, dynamic> map) {
-    return UserObjectReceiverValue(
-      userObjectIds: (() { final guardedValue = map['userObjectIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userObjectIds: pulumi.decodeOptionalInput(
+        map['userObjectIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

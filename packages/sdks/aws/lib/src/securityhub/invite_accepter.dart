@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invite_accepter_args.dart';
 import 'invite_accepter_state.dart';
 
@@ -220,8 +221,10 @@ import 'invite_accepter_state.dart';
 class InviteAccepter extends pulumi.CustomResource {
   /// The ID of the invitation.
   late final pulumi.Output<String> invitationId;
+
   /// The account ID of the master Security Hub account whose invitation you're accepting.
   late final pulumi.Output<String> masterId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -234,11 +237,11 @@ class InviteAccepter extends pulumi.CustomResource {
     InviteAccepterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/inviteAccepter:InviteAccepter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securityhub/inviteAccepter:InviteAccepter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     invitationId = registerOutput<String>('invitationId');
     masterId = registerOutput<String>('masterId');
     region = registerOutput<String>('region');
@@ -263,11 +266,11 @@ class InviteAccepter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/inviteAccepter:InviteAccepter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/inviteAccepter:InviteAccepter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     invitationId = registerOutput<String>('invitationId');
     masterId = registerOutput<String>('masterId');
     region = registerOutput<String>('region');

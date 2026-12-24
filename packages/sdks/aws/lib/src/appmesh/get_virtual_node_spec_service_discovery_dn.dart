@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecServiceDiscoveryDn {
+class const GetVirtualNodeSpecServiceDiscoveryDn({
   /// DNS host name for your virtual node.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Preferred IP version that this virtual node uses.
-  final pulumi.Input<String> ipPreference;
+  required final pulumi.Input<String> ipPreference,
+
   /// DNS response type for the virtual node.
-  final pulumi.Input<String> responseType;
-
-  /// Creates a new [GetVirtualNodeSpecServiceDiscoveryDn].
-  /// [hostname] DNS host name for your virtual node.
-  /// [ipPreference] Preferred IP version that this virtual node uses.
-  /// [responseType] DNS response type for the virtual node.
-  const GetVirtualNodeSpecServiceDiscoveryDn({
-    required this.hostname,
-    required this.ipPreference,
-    required this.responseType,
-  });
-
+  required final pulumi.Input<String> responseType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostname': hostname,
@@ -28,11 +20,17 @@ class GetVirtualNodeSpecServiceDiscoveryDn {
     };
   }
 
-  factory GetVirtualNodeSpecServiceDiscoveryDn.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecServiceDiscoveryDn(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      ipPreference: pulumi.Input.fromValue(map['ipPreference'] as String),
-      responseType: pulumi.Input.fromValue(map['responseType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      ipPreference: pulumi.decodeInput(
+        map['ipPreference'],
+        pulumi.decodeString,
+      ),
+      responseType: pulumi.decodeInput(
+        map['responseType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

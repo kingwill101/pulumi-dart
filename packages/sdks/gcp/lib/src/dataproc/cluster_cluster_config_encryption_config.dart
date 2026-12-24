@@ -2,28 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigEncryptionConfig {
+class const ClusterClusterConfigEncryptionConfig({
   /// The Cloud KMS key name to use for PD disk encryption for
   /// all instances in the cluster.
   ///
   /// - - -
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [ClusterClusterConfigEncryptionConfig].
-  /// [kmsKeyName] The Cloud KMS key name to use for PD disk encryption for
-  const ClusterClusterConfigEncryptionConfig({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory ClusterClusterConfigEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigEncryptionConfig(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

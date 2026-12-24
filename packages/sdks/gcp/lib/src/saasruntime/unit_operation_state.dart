@@ -1,77 +1,94 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'unit_operation_condition.dart';
 import 'unit_operation_provision.dart';
 import 'unit_operation_upgrade.dart';
 
 /// Input properties used for looking up and filtering UnitOperation resources.
-class UnitOperationState {
+class const UnitOperationState({
   /// Annotations is an unstructured key-value map stored with a resource that
   /// may be set by external tools to store and retrieve arbitrary metadata.
   /// They are not queryable and should be preserved when modifying objects.
   /// More info: https://kubernetes.io/docs/user-guide/annotations
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
-  final pulumi.Input<Map<String, String>?>? annotations;
+  final pulumi.Input<Map<String, String>?>? annotations,
+
   /// A set of conditions which indicate the various conditions this resource can
   /// have.
   /// Structure is documented below.
-  final pulumi.Input<List<UnitOperationCondition>?>? conditions;
+  final pulumi.Input<List<UnitOperationCondition>?>? conditions,
+
   /// The timestamp when the resource was created.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Deprovision is the unit operation that deprovision the underlying
   /// resources represented by a Unit. Can only execute if the Unit is currently
   /// provisioned.
-  final pulumi.Input<Map<String, dynamic>?>? deprovision;
+  final pulumi.Input<Map<String, dynamic>?>? deprovision,
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
-  final pulumi.Input<Map<String, String>?>? effectiveAnnotations;
+  final pulumi.Input<Map<String, String>?>? effectiveAnnotations,
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
-  final pulumi.Input<Map<String, String>?>? effectiveLabels;
+  final pulumi.Input<Map<String, String>?>? effectiveLabels,
+
   /// The engine state for on-going
   /// deployment engine operation(s).
   /// This field is opaque for external usage.
-  final pulumi.Input<String?>? engineState;
+  final pulumi.Input<String?>? engineState,
+
   /// Possible values:
   /// NOT_APPLICABLE
   /// FATAL
   /// RETRIABLE
   /// IGNORABLE
   /// STANDARD
-  final pulumi.Input<String?>? errorCategory;
+  final pulumi.Input<String?>? errorCategory,
+
   /// An opaque value that uniquely identifies a version or
   /// generation of a resource. It can be used to confirm that the client
   /// and server agree on the ordering of a resource being written.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// The labels on the resource, which can be used for categorization.
   /// similar to Kubernetes resource labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Identifier. The resource name (full URI of the resource) following the standard naming
   /// scheme:
   /// "projects/{project}/locations/{location}/unitOperations/{unitOperation}"
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Provision is the unit operation that provision the underlying resources
   /// represented by a Unit. Can only execute if the Unit is not currently
   /// provisioned.
   /// Structure is documented below.
-  final pulumi.Input<UnitOperationProvision?>? provision;
+  final pulumi.Input<UnitOperationProvision?>? provision,
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
-  final pulumi.Input<Map<String, String>?>? pulumiLabels;
+  final pulumi.Input<Map<String, String>?>? pulumiLabels,
+
   /// UnitOperationState describes the current state of the unit operation.
   /// Possible values:
   /// UNIT_OPERATION_STATE_UNKNOWN
@@ -81,84 +98,51 @@ class UnitOperationState {
   /// UNIT_OPERATION_STATE_SUCCEEDED
   /// UNIT_OPERATION_STATE_FAILED
   /// UNIT_OPERATION_STATE_CANCELLED
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// The unique identifier of the resource. UID is unique in the time
   /// and space for this resource within the scope of the service. It is
   /// typically generated by the server on successful creation of a resource
   /// and must not be changed. UID is used to uniquely identify resources
   /// with resource name reuses. This should be a UUID4.
-  final pulumi.Input<String?>? uid;
+  final pulumi.Input<String?>? uid,
+
   /// The Unit a given UnitOperation will act upon.
-  final pulumi.Input<String?>? unit;
+  final pulumi.Input<String?>? unit,
+
   /// The ID value for the new unit operation.
-  final pulumi.Input<String?>? unitOperationId;
+  final pulumi.Input<String?>? unitOperationId,
+
   /// The timestamp when the resource was last updated. Any
   /// change to the resource made by users must refresh this value.
   /// Changes to a resource made by the service should refresh this value.
-  final pulumi.Input<String?>? updateTime;
+  final pulumi.Input<String?>? updateTime,
+
   /// Upgrade is the unit operation that upgrades a provisioned unit, which may
   /// also include the underlying resources represented by a Unit. Can only execute
   /// if the Unit is currently provisioned.
   /// Structure is documented below.
-  final pulumi.Input<UnitOperationUpgrade?>? upgrade;
+  final pulumi.Input<UnitOperationUpgrade?>? upgrade,
+
   /// If true, wait for the UnitOperation to reach a terminal state (SUCCEEDED, FAILED, CANCELLED)
   /// before completing the apply.
-  final pulumi.Input<bool?>? waitForCompletion;
-
-  /// Creates a new [UnitOperationState].
-  /// [annotations] Annotations is an unstructured key-value map stored with a resource that
-  /// [conditions] A set of conditions which indicate the various conditions this resource can
-  /// [createTime] The timestamp when the resource was created.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [deprovision] Deprovision is the unit operation that deprovision the underlying
-  /// [effectiveAnnotations] All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
-  /// [effectiveLabels] All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
-  /// [engineState] The engine state for on-going
-  /// [errorCategory] Possible values:
-  /// [etag] An opaque value that uniquely identifies a version or
-  /// [labels] The labels on the resource, which can be used for categorization.
-  /// [location] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [name] Identifier. The resource name (full URI of the resource) following the standard naming
-  /// [project] The ID of the project in which the resource belongs.
-  /// [provision] Provision is the unit operation that provision the underlying resources
-  /// [pulumiLabels] The combination of labels configured directly on the resource
-  /// [state] UnitOperationState describes the current state of the unit operation.
-  /// [uid] The unique identifier of the resource. UID is unique in the time
-  /// [unit] The Unit a given UnitOperation will act upon.
-  /// [unitOperationId] The ID value for the new unit operation.
-  /// [updateTime] The timestamp when the resource was last updated. Any
-  /// [upgrade] Upgrade is the unit operation that upgrades a provisioned unit, which may
-  /// [waitForCompletion] If true, wait for the UnitOperation to reach a terminal state (SUCCEEDED, FAILED, CANCELLED)
-  const UnitOperationState({
-    this.annotations,
-    this.conditions,
-    this.createTime,
-    this.deletionPolicy,
-    this.deprovision,
-    this.effectiveAnnotations,
-    this.effectiveLabels,
-    this.engineState,
-    this.errorCategory,
-    this.etag,
-    this.labels,
-    this.location,
-    this.name,
-    this.project,
-    this.provision,
-    this.pulumiLabels,
-    this.state,
-    this.uid,
-    this.unit,
-    this.unitOperationId,
-    this.updateTime,
-    this.upgrade,
-    this.waitForCompletion,
-  });
-
+  final pulumi.Input<bool?>? waitForCompletion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
-      'conditions': ?pulumi.Input.mapOptionalInputValue<List<UnitOperationCondition>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<UnitOperationCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'conditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UnitOperationCondition>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  UnitOperationCondition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'createTime': ?createTime,
       'deletionPolicy': ?deletionPolicy,
       'deprovision': ?deprovision,
@@ -171,43 +155,103 @@ class UnitOperationState {
       'location': ?location,
       'name': ?name,
       'project': ?project,
-      'provision': ?pulumi.Input.mapOptionalInputValue<UnitOperationProvision, Map<String, dynamic>>(provision, (value) => value.toMap()),
+      'provision':
+          ?pulumi.Input.mapOptionalInputValue<
+            UnitOperationProvision,
+            Map<String, dynamic>
+          >(provision, (value) => value.toMap()),
       'pulumiLabels': ?pulumiLabels,
       'state': ?state,
       'uid': ?uid,
       'unit': ?unit,
       'unitOperationId': ?unitOperationId,
       'updateTime': ?updateTime,
-      'upgrade': ?pulumi.Input.mapOptionalInputValue<UnitOperationUpgrade, Map<String, dynamic>>(upgrade, (value) => value.toMap()),
+      'upgrade':
+          ?pulumi.Input.mapOptionalInputValue<
+            UnitOperationUpgrade,
+            Map<String, dynamic>
+          >(upgrade, (value) => value.toMap()),
       'waitForCompletion': ?waitForCompletion,
     };
   }
 
-  factory UnitOperationState.fromMap(Map<String, dynamic> map) {
-    return UnitOperationState(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      conditions: (() { final guardedValue = map['conditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UnitOperationCondition>(guardedValue, (value) => UnitOperationCondition.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deprovision: (() { final guardedValue = map['deprovision']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      effectiveAnnotations: (() { final guardedValue = map['effectiveAnnotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      engineState: (() { final guardedValue = map['engineState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      errorCategory: (() { final guardedValue = map['errorCategory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provision: (() { final guardedValue = map['provision']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UnitOperationProvision.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      unitOperationId: (() { final guardedValue = map['unitOperationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      upgrade: (() { final guardedValue = map['upgrade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UnitOperationUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      waitForCompletion: (() { final guardedValue = map['waitForCompletion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      conditions: pulumi.decodeOptionalInput(
+        map['conditions'],
+        (value) =>
+            pulumi.decodeObjectList(value, UnitOperationCondition.fromMap),
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deprovision: pulumi.decodeOptionalInput(
+        map['deprovision'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      effectiveAnnotations: pulumi.decodeOptionalInput(
+        map['effectiveAnnotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      effectiveLabels: pulumi.decodeOptionalInput(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      engineState: pulumi.decodeOptionalInput(
+        map['engineState'],
+        pulumi.decodeString,
+      ),
+      errorCategory: pulumi.decodeOptionalInput(
+        map['errorCategory'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      provision: pulumi.decodeOptionalObjectInput(
+        map['provision'],
+        UnitOperationProvision.fromMap,
+      ),
+      pulumiLabels: pulumi.decodeOptionalInput(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeString),
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
+      unitOperationId: pulumi.decodeOptionalInput(
+        map['unitOperationId'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
+      upgrade: pulumi.decodeOptionalObjectInput(
+        map['upgrade'],
+        UnitOperationUpgrade.fromMap,
+      ),
+      waitForCompletion: pulumi.decodeOptionalInput(
+        map['waitForCompletion'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

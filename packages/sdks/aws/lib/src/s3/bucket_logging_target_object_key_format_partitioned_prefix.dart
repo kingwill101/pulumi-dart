@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketLoggingTargetObjectKeyFormatPartitionedPrefix {
+class const BucketLoggingTargetObjectKeyFormatPartitionedPrefix({
   /// Partition date source for the partitioned prefix. Valid values: `EventTime`, `DeliveryTime`.
-  final pulumi.Input<String> partitionDateSource;
-
-  /// Creates a new [BucketLoggingTargetObjectKeyFormatPartitionedPrefix].
-  /// [partitionDateSource] Partition date source for the partitioned prefix. Valid values: `EventTime`, `DeliveryTime`.
-  const BucketLoggingTargetObjectKeyFormatPartitionedPrefix({
-    required this.partitionDateSource,
-  });
-
+  required final pulumi.Input<String> partitionDateSource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partitionDateSource': partitionDateSource,
-    };
+    return <String, dynamic>{'partitionDateSource': partitionDateSource};
   }
 
-  factory BucketLoggingTargetObjectKeyFormatPartitionedPrefix.fromMap(Map<String, dynamic> map) {
-    return BucketLoggingTargetObjectKeyFormatPartitionedPrefix(
-      partitionDateSource: pulumi.Input.fromValue(map['partitionDateSource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionDateSource: pulumi.decodeInput(
+        map['partitionDateSource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

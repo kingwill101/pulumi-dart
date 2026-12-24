@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_hsm_sku_response.dart';
 import 'managed_service_identity_response.dart';
 import 'mhsmprivate_endpoint_connection_args.dart';
@@ -188,26 +189,38 @@ import 'system_data_response.dart';
 class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Modified whenever there is a change in the state of private endpoint connection.
   late final pulumi.Output<String?> etag;
+
   /// Managed service identity
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Properties of the private endpoint object.
   late final pulumi.Output<MHSMPrivateEndpointResponse?> privateEndpoint;
+
   /// Approval state of the private link connection.
-  late final pulumi.Output<MHSMPrivateLinkServiceConnectionStateResponse?> privateLinkServiceConnectionState;
+  late final pulumi.Output<MHSMPrivateLinkServiceConnectionStateResponse?>
+  privateLinkServiceConnectionState;
+
   /// Provisioning state of the private endpoint connection.
   late final pulumi.Output<String> provisioningState;
+
   /// SKU details
   late final pulumi.Output<ManagedHsmSkuResponse?> sku;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -220,22 +233,53 @@ class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
     MHSMPrivateEndpointConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:keyvault:MHSMPrivateEndpointConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:keyvault:MHSMPrivateEndpointConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<MHSMPrivateEndpointResponse?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MHSMPrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<MHSMPrivateLinkServiceConnectionStateResponse?>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MHSMPrivateLinkServiceConnectionStateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<MHSMPrivateEndpointResponse?>(
+      'privateEndpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MHSMPrivateEndpointResponse.fromMap),
+    );
+    privateLinkServiceConnectionState =
+        registerOutput<MHSMPrivateLinkServiceConnectionStateResponse?>(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MHSMPrivateLinkServiceConnectionStateResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<ManagedHsmSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedHsmSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ManagedHsmSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedHsmSkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -250,15 +294,46 @@ class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<MHSMPrivateEndpointResponse?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MHSMPrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<MHSMPrivateLinkServiceConnectionStateResponse?>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MHSMPrivateLinkServiceConnectionStateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    privateEndpoint = registerOutput<MHSMPrivateEndpointResponse?>(
+      'privateEndpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MHSMPrivateEndpointResponse.fromMap),
+    );
+    privateLinkServiceConnectionState =
+        registerOutput<MHSMPrivateLinkServiceConnectionStateResponse?>(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MHSMPrivateLinkServiceConnectionStateResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<ManagedHsmSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedHsmSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ManagedHsmSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedHsmSkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

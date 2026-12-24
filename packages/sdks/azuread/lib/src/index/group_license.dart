@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_license_args.dart';
 import 'group_license_state.dart';
 
@@ -309,8 +310,10 @@ import 'group_license_state.dart';
 class GroupLicense extends pulumi.CustomResource {
   /// A set of unique identifiers (GUIDs) for the service plans to disable for this license. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> disabledPlans;
+
   /// The object ID of the group to which the license should be assigned. Changing this forces a new resource to be created.
   late final pulumi.Output<String> groupObjectId;
+
   /// The unique identifier (GUID) for the SKU (license) to assign to the group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> skuId;
 
@@ -323,12 +326,18 @@ class GroupLicense extends pulumi.CustomResource {
     GroupLicenseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/groupLicense:GroupLicense',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    disabledPlans = registerOutput<List<String>?>('disabledPlans', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azuread:index/groupLicense:GroupLicense',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    disabledPlans = registerOutput<List<String>?>(
+      'disabledPlans',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupObjectId = registerOutput<String>('groupObjectId');
     skuId = registerOutput<String>('skuId');
   }
@@ -352,12 +361,18 @@ class GroupLicense extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/groupLicense:GroupLicense',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    disabledPlans = registerOutput<List<String>?>('disabledPlans', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azuread:index/groupLicense:GroupLicense',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    disabledPlans = registerOutput<List<String>?>(
+      'disabledPlans',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupObjectId = registerOutput<String>('groupObjectId');
     skuId = registerOutput<String>('skuId');
   }
@@ -371,7 +386,13 @@ class GroupLicense extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    disabledPlans = registerOutput<List<String>?>('disabledPlans', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledPlans = registerOutput<List<String>?>(
+      'disabledPlans',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupObjectId = registerOutput<String>('groupObjectId');
     skuId = registerOutput<String>('skuId');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_user_journey_args.dart';
 import 'v2_user_journey_state.dart';
 
@@ -386,16 +387,21 @@ import 'v2_user_journey_state.dart';
 class V2UserJourney extends pulumi.CustomResource {
   /// Description of the user journey.
   late final pulumi.Output<String?> description;
+
   /// Name of the user journey.
   late final pulumi.Output<String> name;
+
   /// ARN of the resilience policy to associate with this user journey.
   late final pulumi.Output<String?> policyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the system this user journey belongs to. Changing this value requires creating a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> systemArn;
+
   /// Unique identifier of the user journey.
   late final pulumi.Output<String> userJourneyId;
 
@@ -408,11 +414,11 @@ class V2UserJourney extends pulumi.CustomResource {
     V2UserJourneyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2UserJourney:V2UserJourney',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2UserJourney:V2UserJourney',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     policyArn = registerOutput<String?>('policyArn');
@@ -440,11 +446,11 @@ class V2UserJourney extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2UserJourney:V2UserJourney',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2UserJourney:V2UserJourney',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     policyArn = registerOutput<String?>('policyArn');
@@ -463,7 +469,7 @@ class V2UserJourney extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyArn = registerOutput<String?>('policyArn');
     region = registerOutput<String>('region');
     systemArn = registerOutput<String>('systemArn');

@@ -6,60 +6,43 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SpringCloudAppDynamicsApplicationPerformanceMonitoring.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_spring_cloud_app_dynamics_application_performance_monitoring_spring_cloud_app_dynamics_application_performance_monitoring_args_doc}
-class SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs {
+class const SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs({
   /// Specifies the account access key used to authenticate with the Controller.
-  final pulumi.Input<String> agentAccountAccessKey;
+  required final pulumi.Input<String> agentAccountAccessKey,
+
   /// Specifies the account name of the App Dynamics account.
-  final pulumi.Input<String> agentAccountName;
+  required final pulumi.Input<String> agentAccountName,
+
   /// Specifies the name of the logical business application that this JVM node belongs to.
-  final pulumi.Input<String?>? agentApplicationName;
+  final pulumi.Input<String?>? agentApplicationName,
+
   /// Specifies the name of the node. Where JVMs are dynamically created.
-  final pulumi.Input<String?>? agentNodeName;
+  final pulumi.Input<String?>? agentNodeName,
+
   /// Specifies the name of the tier that this JVM node belongs to.
-  final pulumi.Input<String?>? agentTierName;
+  final pulumi.Input<String?>? agentTierName,
+
   /// Specifies the unique host ID which is used to Logically partition a single physical host or virtual machine such that it appears to the Controller that the application is running on different machines.
-  final pulumi.Input<String?>? agentUniqueHostId;
+  final pulumi.Input<String?>? agentUniqueHostId,
+
   /// Specifies the hostname or the IP address of the AppDynamics Controller.
-  final pulumi.Input<String> controllerHostName;
+  required final pulumi.Input<String> controllerHostName,
+
   /// Specifies the HTTP(S) port of the AppDynamics Controller. This is the port used to access the AppDynamics browser-based user interface.
-  final pulumi.Input<int?>? controllerPort;
+  final pulumi.Input<int?>? controllerPort,
+
   /// Specifies whether enable use SSL (HTTPS) to connect to the AppDynamics Controller.
-  final pulumi.Input<bool?>? controllerSslEnabled;
+  final pulumi.Input<bool?>? controllerSslEnabled,
+
   /// Specifies whether the Spring Cloud Application Performance Monitoring resource for Application Insights is enabled globally. Defaults to `false`.
-  final pulumi.Input<bool?>? globallyEnabled;
+  final pulumi.Input<bool?>? globallyEnabled,
+
   /// The name which should be used for this Spring Cloud Application Performance Monitoring resource for App Dynamics. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Spring Cloud Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> springCloudServiceId;
-
-  /// Creates a new [SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs].
-  /// [agentAccountAccessKey] Specifies the account access key used to authenticate with the Controller.
-  /// [agentAccountName] Specifies the account name of the App Dynamics account.
-  /// [agentApplicationName] Specifies the name of the logical business application that this JVM node belongs to.
-  /// [agentNodeName] Specifies the name of the node. Where JVMs are dynamically created.
-  /// [agentTierName] Specifies the name of the tier that this JVM node belongs to.
-  /// [agentUniqueHostId] Specifies the unique host ID which is used to Logically partition a single physical host or virtual machine such that it appears to the Controller that the application is running on different machines.
-  /// [controllerHostName] Specifies the hostname or the IP address of the AppDynamics Controller.
-  /// [controllerPort] Specifies the HTTP(S) port of the AppDynamics Controller. This is the port used to access the AppDynamics browser-based user interface.
-  /// [controllerSslEnabled] Specifies whether enable use SSL (HTTPS) to connect to the AppDynamics Controller.
-  /// [globallyEnabled] Specifies whether the Spring Cloud Application Performance Monitoring resource for Application Insights is enabled globally. Defaults to `false`.
-  /// [name] The name which should be used for this Spring Cloud Application Performance Monitoring resource for App Dynamics. Changing this forces a new resource to be created.
-  /// [springCloudServiceId] The ID of the Spring Cloud Service. Changing this forces a new resource to be created.
-  const SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs({
-    required this.agentAccountAccessKey,
-    required this.agentAccountName,
-    this.agentApplicationName,
-    this.agentNodeName,
-    this.agentTierName,
-    this.agentUniqueHostId,
-    required this.controllerHostName,
-    this.controllerPort,
-    this.controllerSslEnabled,
-    this.globallyEnabled,
-    this.name,
-    required this.springCloudServiceId,
-  });
-
+  required final pulumi.Input<String> springCloudServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentAccountAccessKey': agentAccountAccessKey,
@@ -77,20 +60,53 @@ class SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs {
     };
   }
 
-  factory SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs.fromMap(Map<String, dynamic> map) {
-    return SpringCloudAppDynamicsApplicationPerformanceMonitoringArgs(
-      agentAccountAccessKey: pulumi.Input.fromValue(map['agentAccountAccessKey'] as String),
-      agentAccountName: pulumi.Input.fromValue(map['agentAccountName'] as String),
-      agentApplicationName: (() { final guardedValue = map['agentApplicationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentNodeName: (() { final guardedValue = map['agentNodeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentTierName: (() { final guardedValue = map['agentTierName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentUniqueHostId: (() { final guardedValue = map['agentUniqueHostId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      controllerHostName: pulumi.Input.fromValue(map['controllerHostName'] as String),
-      controllerPort: (() { final guardedValue = map['controllerPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      controllerSslEnabled: (() { final guardedValue = map['controllerSslEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      globallyEnabled: (() { final guardedValue = map['globallyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      springCloudServiceId: pulumi.Input.fromValue(map['springCloudServiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentAccountAccessKey: pulumi.decodeInput(
+        map['agentAccountAccessKey'],
+        pulumi.decodeString,
+      ),
+      agentAccountName: pulumi.decodeInput(
+        map['agentAccountName'],
+        pulumi.decodeString,
+      ),
+      agentApplicationName: pulumi.decodeOptionalInput(
+        map['agentApplicationName'],
+        pulumi.decodeString,
+      ),
+      agentNodeName: pulumi.decodeOptionalInput(
+        map['agentNodeName'],
+        pulumi.decodeString,
+      ),
+      agentTierName: pulumi.decodeOptionalInput(
+        map['agentTierName'],
+        pulumi.decodeString,
+      ),
+      agentUniqueHostId: pulumi.decodeOptionalInput(
+        map['agentUniqueHostId'],
+        pulumi.decodeString,
+      ),
+      controllerHostName: pulumi.decodeInput(
+        map['controllerHostName'],
+        pulumi.decodeString,
+      ),
+      controllerPort: pulumi.decodeOptionalInput(
+        map['controllerPort'],
+        pulumi.decodeInt,
+      ),
+      controllerSslEnabled: pulumi.decodeOptionalInput(
+        map['controllerSslEnabled'],
+        pulumi.decodeBool,
+      ),
+      globallyEnabled: pulumi.decodeOptionalInput(
+        map['globallyEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      springCloudServiceId: pulumi.decodeInput(
+        map['springCloudServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

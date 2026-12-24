@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetQueueSettings {
+class const GetQueueSettings({
   /// Number of seconds to delay delivery of all messages to consumers.
-  final pulumi.Input<double> deliveryDelay;
+  required final pulumi.Input<double> deliveryDelay,
+
   /// Indicates if message delivery to consumers is currently paused.
-  final pulumi.Input<bool> deliveryPaused;
+  required final pulumi.Input<bool> deliveryPaused,
+
   /// Number of seconds after which an unconsumed message will be delayed.
-  final pulumi.Input<double> messageRetentionPeriod;
-
-  /// Creates a new [GetQueueSettings].
-  /// [deliveryDelay] Number of seconds to delay delivery of all messages to consumers.
-  /// [deliveryPaused] Indicates if message delivery to consumers is currently paused.
-  /// [messageRetentionPeriod] Number of seconds after which an unconsumed message will be delayed.
-  const GetQueueSettings({
-    required this.deliveryDelay,
-    required this.deliveryPaused,
-    required this.messageRetentionPeriod,
-  });
-
+  required final pulumi.Input<double> messageRetentionPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryDelay': deliveryDelay,
@@ -28,11 +20,20 @@ class GetQueueSettings {
     };
   }
 
-  factory GetQueueSettings.fromMap(Map<String, dynamic> map) {
-    return GetQueueSettings(
-      deliveryDelay: pulumi.Input.fromValue((map['deliveryDelay'] as num).toDouble()),
-      deliveryPaused: pulumi.Input.fromValue(map['deliveryPaused'] as bool),
-      messageRetentionPeriod: pulumi.Input.fromValue((map['messageRetentionPeriod'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryDelay: pulumi.decodeInput(
+        map['deliveryDelay'],
+        pulumi.decodeNumber,
+      ),
+      deliveryPaused: pulumi.decodeInput(
+        map['deliveryPaused'],
+        pulumi.decodeBool,
+      ),
+      messageRetentionPeriod: pulumi.decodeInput(
+        map['messageRetentionPeriod'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

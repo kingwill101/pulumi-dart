@@ -1,25 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKubeconfig.
-class GetKubeconfigContainerV1beta1Result {
-  final String? kubeconfig;
-
-  /// Creates a new [GetKubeconfigContainerV1beta1Result].
-  /// [kubeconfig] Optional.
-  const GetKubeconfigContainerV1beta1Result({
-    this.kubeconfig,
-  });
-
+class const GetKubeconfigContainerV1beta1Result({final String? kubeconfig}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kubeconfig': ?kubeconfig,
-    };
+    return <String, dynamic>{'kubeconfig': ?kubeconfig};
   }
 
-  factory GetKubeconfigContainerV1beta1Result.fromMap(Map<String, dynamic> map) {
-    return GetKubeconfigContainerV1beta1Result(
-      kubeconfig: (() { final guardedValue = map['kubeconfig']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubeconfig: pulumi.decodeOptional(map['kubeconfig'], pulumi.decodeString),
     );
   }
 }

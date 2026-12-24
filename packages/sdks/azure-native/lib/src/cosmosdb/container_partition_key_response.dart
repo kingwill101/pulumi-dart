@@ -6,28 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ContainerPartitionKeyResponse {
   /// Indicates the kind of algorithm used for partitioning
   final pulumi.Input<String?>? kind;
+
   /// List of paths using which data within the container can be partitioned
   final pulumi.Input<List<String>?>? paths;
 
   /// Creates a new [ContainerPartitionKeyResponse].
   /// [kind] Indicates the kind of algorithm used for partitioning
   /// [paths] List of paths using which data within the container can be partitioned
-  ContainerPartitionKeyResponse({
-    pulumi.Input<String?>? kind,
-    this.paths,
-  }) : kind = kind ?? pulumi.Input.fromValue('Hash');
+  new({pulumi.Input<String?>? kind, this.paths})
+    : kind = kind ?? pulumi.Input.fromValue('Hash');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': ?kind,
-      'paths': ?paths,
-    };
+    return <String, dynamic>{'kind': ?kind, 'paths': ?paths};
   }
 
-  factory ContainerPartitionKeyResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerPartitionKeyResponse(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      paths: (() { final guardedValue = map['paths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      paths: pulumi.decodeOptionalInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

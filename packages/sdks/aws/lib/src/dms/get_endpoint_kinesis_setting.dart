@@ -2,42 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointKinesisSetting {
-  final pulumi.Input<bool> includeControlDetails;
-  final pulumi.Input<bool> includeNullAndEmpty;
-  final pulumi.Input<bool> includePartitionValue;
-  final pulumi.Input<bool> includeTableAlterOperations;
-  final pulumi.Input<bool> includeTransactionDetails;
-  final pulumi.Input<String> messageFormat;
-  final pulumi.Input<bool> partitionIncludeSchemaTable;
-  final pulumi.Input<String> serviceAccessRoleArn;
-  final pulumi.Input<String> streamArn;
-  final pulumi.Input<bool> useLargeIntegerValue;
-
-  /// Creates a new [GetEndpointKinesisSetting].
-  /// [includeControlDetails] Required.
-  /// [includeNullAndEmpty] Required.
-  /// [includePartitionValue] Required.
-  /// [includeTableAlterOperations] Required.
-  /// [includeTransactionDetails] Required.
-  /// [messageFormat] Required.
-  /// [partitionIncludeSchemaTable] Required.
-  /// [serviceAccessRoleArn] Required.
-  /// [streamArn] Required.
-  /// [useLargeIntegerValue] Required.
-  const GetEndpointKinesisSetting({
-    required this.includeControlDetails,
-    required this.includeNullAndEmpty,
-    required this.includePartitionValue,
-    required this.includeTableAlterOperations,
-    required this.includeTransactionDetails,
-    required this.messageFormat,
-    required this.partitionIncludeSchemaTable,
-    required this.serviceAccessRoleArn,
-    required this.streamArn,
-    required this.useLargeIntegerValue,
-  });
-
+class const GetEndpointKinesisSetting({
+  required final pulumi.Input<bool> includeControlDetails,
+  required final pulumi.Input<bool> includeNullAndEmpty,
+  required final pulumi.Input<bool> includePartitionValue,
+  required final pulumi.Input<bool> includeTableAlterOperations,
+  required final pulumi.Input<bool> includeTransactionDetails,
+  required final pulumi.Input<String> messageFormat,
+  required final pulumi.Input<bool> partitionIncludeSchemaTable,
+  required final pulumi.Input<String> serviceAccessRoleArn,
+  required final pulumi.Input<String> streamArn,
+  required final pulumi.Input<bool> useLargeIntegerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeControlDetails': includeControlDetails,
@@ -53,18 +29,45 @@ class GetEndpointKinesisSetting {
     };
   }
 
-  factory GetEndpointKinesisSetting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointKinesisSetting(
-      includeControlDetails: pulumi.Input.fromValue(map['includeControlDetails'] as bool),
-      includeNullAndEmpty: pulumi.Input.fromValue(map['includeNullAndEmpty'] as bool),
-      includePartitionValue: pulumi.Input.fromValue(map['includePartitionValue'] as bool),
-      includeTableAlterOperations: pulumi.Input.fromValue(map['includeTableAlterOperations'] as bool),
-      includeTransactionDetails: pulumi.Input.fromValue(map['includeTransactionDetails'] as bool),
-      messageFormat: pulumi.Input.fromValue(map['messageFormat'] as String),
-      partitionIncludeSchemaTable: pulumi.Input.fromValue(map['partitionIncludeSchemaTable'] as bool),
-      serviceAccessRoleArn: pulumi.Input.fromValue(map['serviceAccessRoleArn'] as String),
-      streamArn: pulumi.Input.fromValue(map['streamArn'] as String),
-      useLargeIntegerValue: pulumi.Input.fromValue(map['useLargeIntegerValue'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeControlDetails: pulumi.decodeInput(
+        map['includeControlDetails'],
+        pulumi.decodeBool,
+      ),
+      includeNullAndEmpty: pulumi.decodeInput(
+        map['includeNullAndEmpty'],
+        pulumi.decodeBool,
+      ),
+      includePartitionValue: pulumi.decodeInput(
+        map['includePartitionValue'],
+        pulumi.decodeBool,
+      ),
+      includeTableAlterOperations: pulumi.decodeInput(
+        map['includeTableAlterOperations'],
+        pulumi.decodeBool,
+      ),
+      includeTransactionDetails: pulumi.decodeInput(
+        map['includeTransactionDetails'],
+        pulumi.decodeBool,
+      ),
+      messageFormat: pulumi.decodeInput(
+        map['messageFormat'],
+        pulumi.decodeString,
+      ),
+      partitionIncludeSchemaTable: pulumi.decodeInput(
+        map['partitionIncludeSchemaTable'],
+        pulumi.decodeBool,
+      ),
+      serviceAccessRoleArn: pulumi.decodeInput(
+        map['serviceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      streamArn: pulumi.decodeInput(map['streamArn'], pulumi.decodeString),
+      useLargeIntegerValue: pulumi.decodeInput(
+        map['useLargeIntegerValue'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

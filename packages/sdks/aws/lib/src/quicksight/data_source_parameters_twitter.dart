@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersTwitter {
+class const DataSourceParametersTwitter({
   /// Maximum number of rows to query.
-  final pulumi.Input<int> maxRows;
+  required final pulumi.Input<int> maxRows,
+
   /// Twitter query to retrieve the data.
-  final pulumi.Input<String> query;
-
-  /// Creates a new [DataSourceParametersTwitter].
-  /// [maxRows] Maximum number of rows to query.
-  /// [query] Twitter query to retrieve the data.
-  const DataSourceParametersTwitter({
-    required this.maxRows,
-    required this.query,
-  });
-
+  required final pulumi.Input<String> query,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxRows': maxRows,
-      'query': query,
-    };
+    return <String, dynamic>{'maxRows': maxRows, 'query': query};
   }
 
-  factory DataSourceParametersTwitter.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersTwitter(
-      maxRows: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxRows'])),
-      query: pulumi.Input.fromValue(map['query'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxRows: pulumi.decodeInput(map['maxRows'], pulumi.decodeInt),
+      query: pulumi.decodeInput(map['query'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadNetworkDhcp.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_workload_network_dhcp_args_doc}
-class GetWorkloadNetworkDhcpArgs {
+class const GetWorkloadNetworkDhcpArgs({
   /// The ID of the DHCP configuration
-  final pulumi.Input<String> dhcpId;
+  required final pulumi.Input<String> dhcpId,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWorkloadNetworkDhcpArgs].
-  /// [dhcpId] The ID of the DHCP configuration
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetWorkloadNetworkDhcpArgs({
-    required this.dhcpId,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhcpId': dhcpId,
@@ -32,11 +24,17 @@ class GetWorkloadNetworkDhcpArgs {
     };
   }
 
-  factory GetWorkloadNetworkDhcpArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkDhcpArgs(
-      dhcpId: pulumi.Input.fromValue(map['dhcpId'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dhcpId: pulumi.decodeInput(map['dhcpId'], pulumi.decodeString),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

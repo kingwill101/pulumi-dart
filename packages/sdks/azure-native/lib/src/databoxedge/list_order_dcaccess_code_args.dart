@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listOrderDCAccessCode.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_list_order_dcaccess_code_args_doc}
-class ListOrderDCAccessCodeArgs {
+class const ListOrderDCAccessCodeArgs({
   /// The device name
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListOrderDCAccessCodeArgs].
-  /// [deviceName] The device name
-  /// [resourceGroupName] The resource group name.
-  const ListOrderDCAccessCodeArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -27,10 +20,13 @@ class ListOrderDCAccessCodeArgs {
     };
   }
 
-  factory ListOrderDCAccessCodeArgs.fromMap(Map<String, dynamic> map) {
-    return ListOrderDCAccessCodeArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

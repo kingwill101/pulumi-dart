@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Watchlist.
 /// {@endtemplate}
 /// {@macro pulumi_sentinel_watchlist_watchlist_args_doc}
-class WatchlistArgs {
+class const WatchlistArgs({
   /// The default duration in ISO8601 duration form of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String?>? defaultDuration;
+  final pulumi.Input<String?>? defaultDuration,
+
   /// The description of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The key used to optimize query performance when using Watchlist for joins with other data. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String> itemSearchKey;
+  required final pulumi.Input<String> itemSearchKey,
+
   /// Specifies a list of labels related to this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<List<String>?>? labels;
+  final pulumi.Input<List<String>?>? labels,
+
   /// The ID of the Log Analytics Workspace where this Sentinel Watchlist resides in. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The name which should be used for this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [WatchlistArgs].
-  /// [defaultDuration] The default duration in ISO8601 duration form of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  /// [description] The description of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  /// [displayName] The display name of this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  /// [itemSearchKey] The key used to optimize query performance when using Watchlist for joins with other data. Changing this forces a new Sentinel Watchlist to be created.
-  /// [labels] Specifies a list of labels related to this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  /// [logAnalyticsWorkspaceId] The ID of the Log Analytics Workspace where this Sentinel Watchlist resides in. Changing this forces a new Sentinel Watchlist to be created.
-  /// [name] The name which should be used for this Sentinel Watchlist. Changing this forces a new Sentinel Watchlist to be created.
-  const WatchlistArgs({
-    this.defaultDuration,
-    this.description,
-    required this.displayName,
-    required this.itemSearchKey,
-    this.labels,
-    required this.logAnalyticsWorkspaceId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultDuration': ?defaultDuration,
@@ -52,15 +40,30 @@ class WatchlistArgs {
     };
   }
 
-  factory WatchlistArgs.fromMap(Map<String, dynamic> map) {
-    return WatchlistArgs(
-      defaultDuration: (() { final guardedValue = map['defaultDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      itemSearchKey: pulumi.Input.fromValue(map['itemSearchKey'] as String),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultDuration: pulumi.decodeOptionalInput(
+        map['defaultDuration'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      itemSearchKey: pulumi.decodeInput(
+        map['itemSearchKey'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

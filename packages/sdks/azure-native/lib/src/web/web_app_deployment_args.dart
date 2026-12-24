@@ -6,64 +6,46 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_deployment_args_doc}
-class WebAppDeploymentArgs {
+class const WebAppDeploymentArgs({
   /// True if deployment is currently active, false if completed and null if not started.
-  final pulumi.Input<bool?>? active;
+  final pulumi.Input<bool?>? active,
+
   /// Who authored the deployment.
-  final pulumi.Input<String?>? author;
+  final pulumi.Input<String?>? author,
+
   /// Author email.
-  final pulumi.Input<String?>? authorEmail;
+  final pulumi.Input<String?>? authorEmail,
+
   /// Who performed the deployment.
-  final pulumi.Input<String?>? deployer;
+  final pulumi.Input<String?>? deployer,
+
   /// Details on deployment.
-  final pulumi.Input<String?>? details;
+  final pulumi.Input<String?>? details,
+
   /// End time.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Deployment ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Details about deployment status.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Start time.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// Deployment status.
-  final pulumi.Input<int?>? status;
-
-  /// Creates a new [WebAppDeploymentArgs].
-  /// [active] True if deployment is currently active, false if completed and null if not started.
-  /// [author] Who authored the deployment.
-  /// [authorEmail] Author email.
-  /// [deployer] Who performed the deployment.
-  /// [details] Details on deployment.
-  /// [endTime] End time.
-  /// [id] Deployment ID.
-  /// [kind] Kind of resource.
-  /// [message] Details about deployment status.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [startTime] Start time.
-  /// [status] Deployment status.
-  const WebAppDeploymentArgs({
-    this.active,
-    this.author,
-    this.authorEmail,
-    this.deployer,
-    this.details,
-    this.endTime,
-    this.id,
-    this.kind,
-    this.message,
-    required this.name,
-    required this.resourceGroupName,
-    this.startTime,
-    this.status,
-  });
-
+  final pulumi.Input<int?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
@@ -82,21 +64,33 @@ class WebAppDeploymentArgs {
     };
   }
 
-  factory WebAppDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppDeploymentArgs(
-      active: (() { final guardedValue = map['active']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      author: (() { final guardedValue = map['author']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorEmail: (() { final guardedValue = map['authorEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deployer: (() { final guardedValue = map['deployer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      active: pulumi.decodeOptionalInput(map['active'], pulumi.decodeBool),
+      author: pulumi.decodeOptionalInput(map['author'], pulumi.decodeString),
+      authorEmail: pulumi.decodeOptionalInput(
+        map['authorEmail'],
+        pulumi.decodeString,
+      ),
+      deployer: pulumi.decodeOptionalInput(
+        map['deployer'],
+        pulumi.decodeString,
+      ),
+      details: pulumi.decodeOptionalInput(map['details'], pulumi.decodeString),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeInt),
     );
   }
 }

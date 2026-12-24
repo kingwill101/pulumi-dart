@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionalSecretPolicyMember {
+class const GetRegionalSecretPolicyMember({
   /// IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier.
   /// If a resource is deleted and recreated with the same name, the binding will not be applicable to the
   /// new resource. Format:
   /// 'principal://secretmanager.googleapis.com/projects/{{project_number}}/uid/locations/{{location}}/secrets/{{secret_id}}-{{uid}}'
-  final pulumi.Input<String> iamPolicyUidPrincipal;
-
-  /// Creates a new [GetRegionalSecretPolicyMember].
-  /// [iamPolicyUidPrincipal] IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier.
-  const GetRegionalSecretPolicyMember({
-    required this.iamPolicyUidPrincipal,
-  });
-
+  required final pulumi.Input<String> iamPolicyUidPrincipal,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'iamPolicyUidPrincipal': iamPolicyUidPrincipal,
-    };
+    return <String, dynamic>{'iamPolicyUidPrincipal': iamPolicyUidPrincipal};
   }
 
-  factory GetRegionalSecretPolicyMember.fromMap(Map<String, dynamic> map) {
-    return GetRegionalSecretPolicyMember(
-      iamPolicyUidPrincipal: pulumi.Input.fromValue(map['iamPolicyUidPrincipal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      iamPolicyUidPrincipal: pulumi.decodeInput(
+        map['iamPolicyUidPrincipal'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDeviceCustomProfileServiceModeV2 {
+class const ZeroTrustDeviceCustomProfileServiceModeV2({
   /// The mode to run the WARP client under.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// The port number when used with proxy mode.
-  final pulumi.Input<double?>? port;
-
-  /// Creates a new [ZeroTrustDeviceCustomProfileServiceModeV2].
-  /// [mode] The mode to run the WARP client under.
-  /// [port] The port number when used with proxy mode.
-  const ZeroTrustDeviceCustomProfileServiceModeV2({
-    this.mode,
-    this.port,
-  });
-
+  final pulumi.Input<double?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': ?mode,
-      'port': ?port,
-    };
+    return <String, dynamic>{'mode': ?mode, 'port': ?port};
   }
 
-  factory ZeroTrustDeviceCustomProfileServiceModeV2.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDeviceCustomProfileServiceModeV2(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeNumber),
     );
   }
 }

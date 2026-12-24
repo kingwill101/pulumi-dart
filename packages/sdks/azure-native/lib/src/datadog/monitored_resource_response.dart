@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a resource currently being monitored by the Datadog monitor resource.
-class MonitoredResourceResponse {
+class const MonitoredResourceResponse({
   /// The ARM id of the resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Reason for why the resource is sending logs (or why it is not sending).
-  final pulumi.Input<String?>? reasonForLogsStatus;
+  final pulumi.Input<String?>? reasonForLogsStatus,
+
   /// Reason for why the resource is sending metrics (or why it is not sending).
-  final pulumi.Input<String?>? reasonForMetricsStatus;
+  final pulumi.Input<String?>? reasonForMetricsStatus,
+
   /// Flag indicating if resource is sending logs to Datadog.
-  final pulumi.Input<bool?>? sendingLogs;
+  final pulumi.Input<bool?>? sendingLogs,
+
   /// Flag indicating if resource is sending metrics to Datadog.
-  final pulumi.Input<bool?>? sendingMetrics;
-
-  /// Creates a new [MonitoredResourceResponse].
-  /// [id] The ARM id of the resource.
-  /// [reasonForLogsStatus] Reason for why the resource is sending logs (or why it is not sending).
-  /// [reasonForMetricsStatus] Reason for why the resource is sending metrics (or why it is not sending).
-  /// [sendingLogs] Flag indicating if resource is sending logs to Datadog.
-  /// [sendingMetrics] Flag indicating if resource is sending metrics to Datadog.
-  const MonitoredResourceResponse({
-    this.id,
-    this.reasonForLogsStatus,
-    this.reasonForMetricsStatus,
-    this.sendingLogs,
-    this.sendingMetrics,
-  });
-
+  final pulumi.Input<bool?>? sendingMetrics,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -39,13 +29,25 @@ class MonitoredResourceResponse {
     };
   }
 
-  factory MonitoredResourceResponse.fromMap(Map<String, dynamic> map) {
-    return MonitoredResourceResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reasonForLogsStatus: (() { final guardedValue = map['reasonForLogsStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reasonForMetricsStatus: (() { final guardedValue = map['reasonForMetricsStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sendingLogs: (() { final guardedValue = map['sendingLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sendingMetrics: (() { final guardedValue = map['sendingMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      reasonForLogsStatus: pulumi.decodeOptionalInput(
+        map['reasonForLogsStatus'],
+        pulumi.decodeString,
+      ),
+      reasonForMetricsStatus: pulumi.decodeOptionalInput(
+        map['reasonForMetricsStatus'],
+        pulumi.decodeString,
+      ),
+      sendingLogs: pulumi.decodeOptionalInput(
+        map['sendingLogs'],
+        pulumi.decodeBool,
+      ),
+      sendingMetrics: pulumi.decodeOptionalInput(
+        map['sendingMetrics'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

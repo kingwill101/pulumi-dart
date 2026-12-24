@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Host OS supported by the Kubernetes role.
-enum PlatformType implements pulumi.PulumiEnum<String> {
+enum PlatformType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWindows("Windows"),
   valueLinux("Linux");
 
-  const PlatformType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PlatformType fromValue(String value) {
-    for (final item in PlatformType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PlatformType value: $value');
-  }
+  static PlatformType fromValue(String value) => switch (value) {
+    "Windows" => .valueWindows,
+    "Linux" => .valueLinux,
+    _ => throw ArgumentError('Unknown PlatformType value: $value'),
+  };
 }

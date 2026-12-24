@@ -1,55 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gateway_route_config_properties.dart';
 
 /// {@template pulumi_appplatform_gateway_route_config_args_doc}
 /// The set of arguments for GatewayRouteConfig.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_gateway_route_config_args_doc}
-class GatewayRouteConfigArgs {
+class const GatewayRouteConfigArgs({
   /// The name of Spring Cloud Gateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// API route config of the Spring Cloud Gateway
-  final pulumi.Input<GatewayRouteConfigProperties?>? properties;
+  final pulumi.Input<GatewayRouteConfigProperties?>? properties,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Spring Cloud Gateway route config.
-  final pulumi.Input<String?>? routeConfigName;
+  final pulumi.Input<String?>? routeConfigName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GatewayRouteConfigArgs].
-  /// [gatewayName] The name of Spring Cloud Gateway.
-  /// [properties] API route config of the Spring Cloud Gateway
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [routeConfigName] The name of the Spring Cloud Gateway route config.
-  /// [serviceName] The name of the Service resource.
-  const GatewayRouteConfigArgs({
-    required this.gatewayName,
-    this.properties,
-    required this.resourceGroupName,
-    this.routeConfigName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
-      'properties': ?pulumi.Input.mapOptionalInputValue<GatewayRouteConfigProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            GatewayRouteConfigProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'routeConfigName': ?routeConfigName,
       'serviceName': serviceName,
     };
   }
 
-  factory GatewayRouteConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GatewayRouteConfigArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GatewayRouteConfigProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeConfigName: (() { final guardedValue = map['routeConfigName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        GatewayRouteConfigProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeConfigName: pulumi.decodeOptionalInput(
+        map['routeConfigName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

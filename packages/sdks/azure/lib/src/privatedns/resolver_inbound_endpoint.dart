@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_inbound_endpoint_args.dart';
 import 'resolver_inbound_endpoint_ip_configurations.dart';
 import 'resolver_inbound_endpoint_state.dart';
@@ -467,13 +468,18 @@ import 'resolver_inbound_endpoint_state.dart';
 /// ```
 class ResolverInboundEndpoint extends pulumi.CustomResource {
   /// One `ipConfigurations` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<ResolverInboundEndpointIpConfigurations> ipConfigurations;
+  late final pulumi.Output<ResolverInboundEndpointIpConfigurations>
+  ipConfigurations;
+
   /// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> privateDnsResolverId;
+
   /// A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -486,16 +492,28 @@ class ResolverInboundEndpoint extends pulumi.CustomResource {
     ResolverInboundEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverInboundEndpoint:ResolverInboundEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResolverInboundEndpointIpConfigurations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:privatedns/resolverInboundEndpoint:ResolverInboundEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResolverInboundEndpointIpConfigurations.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     privateDnsResolverId = registerOutput<String>('privateDnsResolverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ResolverInboundEndpoint] resource's state with the given [name] and [id].
@@ -517,16 +535,28 @@ class ResolverInboundEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverInboundEndpoint:ResolverInboundEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResolverInboundEndpointIpConfigurations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:privatedns/resolverInboundEndpoint:ResolverInboundEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResolverInboundEndpointIpConfigurations.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     privateDnsResolverId = registerOutput<String>('privateDnsResolverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResolverInboundEndpoint] resource.
@@ -538,10 +568,22 @@ class ResolverInboundEndpoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResolverInboundEndpointIpConfigurations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipConfigurations = registerOutput<ResolverInboundEndpointIpConfigurations>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResolverInboundEndpointIpConfigurations.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateDnsResolverId = registerOutput<String>('privateDnsResolverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

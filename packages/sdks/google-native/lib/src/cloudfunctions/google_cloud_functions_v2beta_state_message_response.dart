@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Informational messages about the state of the Cloud Function or Operation.
-class GoogleCloudFunctionsV2betaStateMessageResponse {
+class const GoogleCloudFunctionsV2betaStateMessageResponse({
   /// The message.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Severity of the state message.
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// One-word CamelCase type of the state message.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GoogleCloudFunctionsV2betaStateMessageResponse].
-  /// [message] The message.
-  /// [severity] Severity of the state message.
-  /// [type] One-word CamelCase type of the state message.
-  const GoogleCloudFunctionsV2betaStateMessageResponse({
-    required this.message,
-    required this.severity,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'message': message,
@@ -29,11 +21,11 @@ class GoogleCloudFunctionsV2betaStateMessageResponse {
     };
   }
 
-  factory GoogleCloudFunctionsV2betaStateMessageResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudFunctionsV2betaStateMessageResponse(
-      message: pulumi.Input.fromValue(map['message'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

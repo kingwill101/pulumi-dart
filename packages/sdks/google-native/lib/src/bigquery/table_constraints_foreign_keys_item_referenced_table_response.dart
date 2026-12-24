@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableConstraintsForeignKeysItemReferencedTableResponse {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> project;
-  final pulumi.Input<String> tableId;
-
-  /// Creates a new [TableConstraintsForeignKeysItemReferencedTableResponse].
-  /// [datasetId] Required.
-  /// [project] Required.
-  /// [tableId] Required.
-  const TableConstraintsForeignKeysItemReferencedTableResponse({
-    required this.datasetId,
-    required this.project,
-    required this.tableId,
-  });
-
+class const TableConstraintsForeignKeysItemReferencedTableResponse({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> project,
+  required final pulumi.Input<String> tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -25,11 +15,11 @@ class TableConstraintsForeignKeysItemReferencedTableResponse {
     };
   }
 
-  factory TableConstraintsForeignKeysItemReferencedTableResponse.fromMap(Map<String, dynamic> map) {
-    return TableConstraintsForeignKeysItemReferencedTableResponse(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      tableId: pulumi.Input.fromValue(map['tableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

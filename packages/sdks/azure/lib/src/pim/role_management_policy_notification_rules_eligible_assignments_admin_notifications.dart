@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications {
+class const RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications({
   /// The additional recipients to notify
-  final pulumi.Input<List<String>?>? additionalRecipients;
+  final pulumi.Input<List<String>?>? additionalRecipients,
+
   /// Whether the default recipients are notified
-  final pulumi.Input<bool> defaultRecipients;
+  required final pulumi.Input<bool> defaultRecipients,
+
   /// What level of notifications are sent
-  final pulumi.Input<String> notificationLevel;
-
-  /// Creates a new [RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications].
-  /// [additionalRecipients] The additional recipients to notify
-  /// [defaultRecipients] Whether the default recipients are notified
-  /// [notificationLevel] What level of notifications are sent
-  const RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications({
-    this.additionalRecipients,
-    required this.defaultRecipients,
-    required this.notificationLevel,
-  });
-
+  required final pulumi.Input<String> notificationLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalRecipients': ?additionalRecipients,
@@ -28,11 +20,20 @@ class RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications
     };
   }
 
-  factory RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications.fromMap(Map<String, dynamic> map) {
-    return RoleManagementPolicyNotificationRulesEligibleAssignmentsAdminNotifications(
-      additionalRecipients: (() { final guardedValue = map['additionalRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      defaultRecipients: pulumi.Input.fromValue(map['defaultRecipients'] as bool),
-      notificationLevel: pulumi.Input.fromValue(map['notificationLevel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalRecipients: pulumi.decodeOptionalInput(
+        map['additionalRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      defaultRecipients: pulumi.decodeInput(
+        map['defaultRecipients'],
+        pulumi.decodeBool,
+      ),
+      notificationLevel: pulumi.decodeInput(
+        map['notificationLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

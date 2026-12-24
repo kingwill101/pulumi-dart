@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImage.
 /// {@endtemplate}
 /// {@macro pulumi_azuresphere_get_image_args_doc}
-class GetImageArgs {
+class const GetImageArgs({
   /// Name of catalog
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// Image name. Use an image GUID for GA versions of the API.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetImageArgs].
-  /// [catalogName] Name of catalog
-  /// [imageName] Image name. Use an image GUID for GA versions of the API.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetImageArgs({
-    required this.catalogName,
-    required this.imageName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -32,11 +24,14 @@ class GetImageArgs {
     };
   }
 
-  factory GetImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

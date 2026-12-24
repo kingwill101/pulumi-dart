@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceGroupManagerParam {
+class const GetInstanceGroupManagerParam({
   /// Resource manager tags to bind to the managed instance group. The tags are key-value pairs. Keys must be in the format tagKeys/123 and values in the format tagValues/456.
-  final pulumi.Input<Map<String, String>> resourceManagerTags;
-
-  /// Creates a new [GetInstanceGroupManagerParam].
-  /// [resourceManagerTags] Resource manager tags to bind to the managed instance group. The tags are key-value pairs. Keys must be in the format tagKeys/123 and values in the format tagValues/456.
-  const GetInstanceGroupManagerParam({
-    required this.resourceManagerTags,
-  });
-
+  required final pulumi.Input<Map<String, String>> resourceManagerTags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceManagerTags': resourceManagerTags,
-    };
+    return <String, dynamic>{'resourceManagerTags': resourceManagerTags};
   }
 
-  factory GetInstanceGroupManagerParam.fromMap(Map<String, dynamic> map) {
-    return GetInstanceGroupManagerParam(
-      resourceManagerTags: pulumi.Input.fromValue((map['resourceManagerTags'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceManagerTags: pulumi.decodeInput(
+        map['resourceManagerTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

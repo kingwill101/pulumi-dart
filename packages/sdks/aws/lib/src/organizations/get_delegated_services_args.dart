@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDelegatedServices.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_delegated_services_get_delegated_services_args_doc}
-class GetDelegatedServicesArgs {
+class const GetDelegatedServicesArgs({
   /// Account ID number of a delegated administrator account in the organization.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetDelegatedServicesArgs].
-  /// [accountId] Account ID number of a delegated administrator account in the organization.
-  const GetDelegatedServicesArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetDelegatedServicesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDelegatedServicesArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

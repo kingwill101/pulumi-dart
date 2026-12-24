@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_definition.dart';
 import 'report_delivery_info.dart';
 import 'report_schedule.dart';
@@ -9,49 +10,63 @@ import 'report_schedule.dart';
 /// The set of arguments for Report.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_report_args_doc}
-class ReportArgs {
+class const ReportArgs({
   /// Has definition for the report.
-  final pulumi.Input<ReportDefinition> definition;
+  required final pulumi.Input<ReportDefinition> definition,
+
   /// Has delivery information for the report.
-  final pulumi.Input<ReportDeliveryInfo> deliveryInfo;
+  required final pulumi.Input<ReportDeliveryInfo> deliveryInfo,
+
   /// The format of the report being delivered.
-  final pulumi.Input<dynamic>? format;
+  final pulumi.Input<dynamic>? format,
+
   /// Report Name.
-  final pulumi.Input<String?>? reportName;
+  final pulumi.Input<String?>? reportName,
+
   /// Has schedule information for the report.
-  final pulumi.Input<ReportSchedule?>? schedule;
-
-  /// Creates a new [ReportArgs].
-  /// [definition] Has definition for the report.
-  /// [deliveryInfo] Has delivery information for the report.
-  /// [format] The format of the report being delivered.
-  /// [reportName] Report Name.
-  /// [schedule] Has schedule information for the report.
-  const ReportArgs({
-    required this.definition,
-    required this.deliveryInfo,
-    this.format,
-    this.reportName,
-    this.schedule,
-  });
-
+  final pulumi.Input<ReportSchedule?>? schedule,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'definition': pulumi.Input.mapInputValue<ReportDefinition, Map<String, dynamic>>(definition, (value) => value.toMap()),
-      'deliveryInfo': pulumi.Input.mapInputValue<ReportDeliveryInfo, Map<String, dynamic>>(deliveryInfo, (value) => value.toMap()),
+      'definition':
+          pulumi.Input.mapInputValue<ReportDefinition, Map<String, dynamic>>(
+            definition,
+            (value) => value.toMap(),
+          ),
+      'deliveryInfo':
+          pulumi.Input.mapInputValue<ReportDeliveryInfo, Map<String, dynamic>>(
+            deliveryInfo,
+            (value) => value.toMap(),
+          ),
       'format': ?format,
       'reportName': ?reportName,
-      'schedule': ?pulumi.Input.mapOptionalInputValue<ReportSchedule, Map<String, dynamic>>(schedule, (value) => value.toMap()),
+      'schedule':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReportSchedule,
+            Map<String, dynamic>
+          >(schedule, (value) => value.toMap()),
     };
   }
 
-  factory ReportArgs.fromMap(Map<String, dynamic> map) {
-    return ReportArgs(
-      definition: pulumi.Input.fromValue(ReportDefinition.fromMap((map['definition']! as Map).cast<String, dynamic>())),
-      deliveryInfo: pulumi.Input.fromValue(ReportDeliveryInfo.fromMap((map['deliveryInfo']! as Map).cast<String, dynamic>())),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      reportName: (() { final guardedValue = map['reportName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReportSchedule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definition: pulumi.decodeObjectInput(
+        map['definition'],
+        ReportDefinition.fromMap,
+      ),
+      deliveryInfo: pulumi.decodeObjectInput(
+        map['deliveryInfo'],
+        ReportDeliveryInfo.fromMap,
+      ),
+      format: pulumi.decodeOptionalInput(map['format'], (value) => value),
+      reportName: pulumi.decodeOptionalInput(
+        map['reportName'],
+        pulumi.decodeString,
+      ),
+      schedule: pulumi.decodeOptionalObjectInput(
+        map['schedule'],
+        ReportSchedule.fromMap,
+      ),
     );
   }
 }

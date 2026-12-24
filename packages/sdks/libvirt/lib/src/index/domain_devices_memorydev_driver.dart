@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesMemorydevDriver {
-  final pulumi.Input<String?>? ats;
-  final pulumi.Input<String?>? iommu;
-  final pulumi.Input<String?>? packed;
-  final pulumi.Input<String?>? pagePerVq;
-
-  /// Creates a new [DomainDevicesMemorydevDriver].
-  /// [ats] Optional.
-  /// [iommu] Optional.
-  /// [packed] Optional.
-  /// [pagePerVq] Optional.
-  const DomainDevicesMemorydevDriver({
-    this.ats,
-    this.iommu,
-    this.packed,
-    this.pagePerVq,
-  });
-
+class const DomainDevicesMemorydevDriver({
+  final pulumi.Input<String?>? ats,
+  final pulumi.Input<String?>? iommu,
+  final pulumi.Input<String?>? packed,
+  final pulumi.Input<String?>? pagePerVq,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ats': ?ats,
@@ -29,12 +17,15 @@ class DomainDevicesMemorydevDriver {
     };
   }
 
-  factory DomainDevicesMemorydevDriver.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesMemorydevDriver(
-      ats: (() { final guardedValue = map['ats']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iommu: (() { final guardedValue = map['iommu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      packed: (() { final guardedValue = map['packed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pagePerVq: (() { final guardedValue = map['pagePerVq']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ats: pulumi.decodeOptionalInput(map['ats'], pulumi.decodeString),
+      iommu: pulumi.decodeOptionalInput(map['iommu'], pulumi.decodeString),
+      packed: pulumi.decodeOptionalInput(map['packed'], pulumi.decodeString),
+      pagePerVq: pulumi.decodeOptionalInput(
+        map['pagePerVq'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

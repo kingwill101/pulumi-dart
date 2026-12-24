@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the disk for which update is pending.
-class PropertyUpdatesInProgressResponse {
+class const PropertyUpdatesInProgressResponse({
   /// The target performance tier of the disk if a tier change operation is in progress.
-  final pulumi.Input<String?>? targetTier;
-
-  /// Creates a new [PropertyUpdatesInProgressResponse].
-  /// [targetTier] The target performance tier of the disk if a tier change operation is in progress.
-  const PropertyUpdatesInProgressResponse({
-    this.targetTier,
-  });
-
+  final pulumi.Input<String?>? targetTier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetTier': ?targetTier,
-    };
+    return <String, dynamic>{'targetTier': ?targetTier};
   }
 
-  factory PropertyUpdatesInProgressResponse.fromMap(Map<String, dynamic> map) {
-    return PropertyUpdatesInProgressResponse(
-      targetTier: (() { final guardedValue = map['targetTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetTier: pulumi.decodeOptionalInput(
+        map['targetTier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

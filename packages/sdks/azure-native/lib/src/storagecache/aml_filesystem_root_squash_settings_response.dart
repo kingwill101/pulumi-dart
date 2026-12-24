@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AML file system squash settings.
-class AmlFilesystemRootSquashSettingsResponse {
+class const AmlFilesystemRootSquashSettingsResponse({
   /// Squash mode of the AML file system. 'All': User and Group IDs on files will be squashed to the provided values for all users on non-trusted systems. 'RootOnly': User and Group IDs on files will be squashed to provided values for solely the root user on non-trusted systems. 'None': No squashing of User and Group IDs is performed for any users on any systems.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Semicolon separated NID IP Address list(s) to be added to the TrustedSystems.
-  final pulumi.Input<String?>? noSquashNidLists;
+  final pulumi.Input<String?>? noSquashNidLists,
+
   /// Group ID to squash to.
-  final pulumi.Input<double?>? squashGID;
+  final pulumi.Input<double?>? squashGID,
+
   /// User ID to squash to.
-  final pulumi.Input<double?>? squashUID;
+  final pulumi.Input<double?>? squashUID,
+
   /// AML file system squash status.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [AmlFilesystemRootSquashSettingsResponse].
-  /// [mode] Squash mode of the AML file system. 'All': User and Group IDs on files will be squashed to the provided values for all users on non-trusted systems. 'RootOnly': User and Group IDs on files will be squashed to provided values for solely the root user on non-trusted systems. 'None': No squashing of User and Group IDs is performed for any users on any systems.
-  /// [noSquashNidLists] Semicolon separated NID IP Address list(s) to be added to the TrustedSystems.
-  /// [squashGID] Group ID to squash to.
-  /// [squashUID] User ID to squash to.
-  /// [status] AML file system squash status.
-  const AmlFilesystemRootSquashSettingsResponse({
-    this.mode,
-    this.noSquashNidLists,
-    this.squashGID,
-    this.squashUID,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': ?mode,
@@ -39,13 +29,22 @@ class AmlFilesystemRootSquashSettingsResponse {
     };
   }
 
-  factory AmlFilesystemRootSquashSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemRootSquashSettingsResponse(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      noSquashNidLists: (() { final guardedValue = map['noSquashNidLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      squashGID: (() { final guardedValue = map['squashGID']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      squashUID: (() { final guardedValue = map['squashUID']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      noSquashNidLists: pulumi.decodeOptionalInput(
+        map['noSquashNidLists'],
+        pulumi.decodeString,
+      ),
+      squashGID: pulumi.decodeOptionalInput(
+        map['squashGID'],
+        pulumi.decodeNumber,
+      ),
+      squashUID: pulumi.decodeOptionalInput(
+        map['squashUID'],
+        pulumi.decodeNumber,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

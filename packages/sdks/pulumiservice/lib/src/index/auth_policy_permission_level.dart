@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AuthPolicyPermissionLevel implements pulumi.PulumiEnum<String> {
+enum AuthPolicyPermissionLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("standard"),
   valueAdmin("admin");
 
-  const AuthPolicyPermissionLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthPolicyPermissionLevel fromValue(String value) {
-    for (final item in AuthPolicyPermissionLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthPolicyPermissionLevel value: $value');
-  }
+  static AuthPolicyPermissionLevel fromValue(String value) => switch (value) {
+    "standard" => .valueStandard,
+    "admin" => .valueAdmin,
+    _ => throw ArgumentError('Unknown AuthPolicyPermissionLevel value: $value'),
+  };
 }

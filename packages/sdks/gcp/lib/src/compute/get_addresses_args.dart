@@ -6,7 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAddresses.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_addresses_get_addresses_args_doc}
-class GetAddressesArgs {
+class const GetAddressesArgs({
   /// A filter expression that
   /// filters resources listed in the response. The expression must specify
   /// the field name, an operator, and the value that you want to use for
@@ -29,24 +29,16 @@ class GetAddressesArgs {
   /// can include "AND" and "OR" expressions explicitly. For example: """
   /// (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell")
   /// AND (scheduling.automaticRestart = true)
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The google project in which addresses are listed.
   /// Defaults to provider's configuration if missing.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Region that should be considered to search addresses.
   /// All regions are considered if missing.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetAddressesArgs].
-  /// [filter] A filter expression that
-  /// [project] The google project in which addresses are listed.
-  /// [region] Region that should be considered to search addresses.
-  const GetAddressesArgs({
-    this.filter,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -55,11 +47,11 @@ class GetAddressesArgs {
     };
   }
 
-  factory GetAddressesArgs.fromMap(Map<String, dynamic> map) {
-    return GetAddressesArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

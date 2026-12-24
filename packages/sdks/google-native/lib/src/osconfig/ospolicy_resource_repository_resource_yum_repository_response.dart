@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`.
-class OSPolicyResourceRepositoryResourceYumRepositoryResponse {
+class const OSPolicyResourceRepositoryResourceYumRepositoryResponse({
   /// The location of the repository directory.
-  final pulumi.Input<String> baseUrl;
+  required final pulumi.Input<String> baseUrl,
+
   /// The display name of the repository.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// URIs of GPG keys.
-  final pulumi.Input<List<String>> gpgKeys;
-
-  /// Creates a new [OSPolicyResourceRepositoryResourceYumRepositoryResponse].
-  /// [baseUrl] The location of the repository directory.
-  /// [displayName] The display name of the repository.
-  /// [gpgKeys] URIs of GPG keys.
-  const OSPolicyResourceRepositoryResourceYumRepositoryResponse({
-    required this.baseUrl,
-    required this.displayName,
-    required this.gpgKeys,
-  });
-
+  required final pulumi.Input<List<String>> gpgKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baseUrl': baseUrl,
@@ -29,11 +21,14 @@ class OSPolicyResourceRepositoryResourceYumRepositoryResponse {
     };
   }
 
-  factory OSPolicyResourceRepositoryResourceYumRepositoryResponse.fromMap(Map<String, dynamic> map) {
-    return OSPolicyResourceRepositoryResourceYumRepositoryResponse(
-      baseUrl: pulumi.Input.fromValue(map['baseUrl'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      gpgKeys: pulumi.Input.fromValue((map['gpgKeys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baseUrl: pulumi.decodeInput(map['baseUrl'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      gpgKeys: pulumi.decodeInput(
+        map['gpgKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

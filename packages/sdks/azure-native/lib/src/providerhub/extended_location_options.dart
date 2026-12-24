@@ -2,19 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExtendedLocationOptions {
-  final pulumi.Input<dynamic>? supportedPolicy;
+class const ExtendedLocationOptions({
+  final pulumi.Input<dynamic>? supportedPolicy,
+
   /// The type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [ExtendedLocationOptions].
-  /// [supportedPolicy] Optional.
-  /// [type] The type.
-  const ExtendedLocationOptions({
-    this.supportedPolicy,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'supportedPolicy': ?supportedPolicy,
@@ -22,10 +15,13 @@ class ExtendedLocationOptions {
     };
   }
 
-  factory ExtendedLocationOptions.fromMap(Map<String, dynamic> map) {
-    return ExtendedLocationOptions(
-      supportedPolicy: (() { final guardedValue = map['supportedPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      supportedPolicy: pulumi.decodeOptionalInput(
+        map['supportedPolicy'],
+        (value) => value,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

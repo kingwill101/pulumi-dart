@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueryLoggingConfigurationDestinationFilters {
+class const QueryLoggingConfigurationDestinationFilters({
   /// Query Samples Processed (QSP) threshold above which queries will be logged. Queries processing more samples than this threshold will be captured in logs.
-  final pulumi.Input<int> qspThreshold;
-
-  /// Creates a new [QueryLoggingConfigurationDestinationFilters].
-  /// [qspThreshold] Query Samples Processed (QSP) threshold above which queries will be logged. Queries processing more samples than this threshold will be captured in logs.
-  const QueryLoggingConfigurationDestinationFilters({
-    required this.qspThreshold,
-  });
-
+  required final pulumi.Input<int> qspThreshold,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'qspThreshold': qspThreshold,
-    };
+    return <String, dynamic>{'qspThreshold': qspThreshold};
   }
 
-  factory QueryLoggingConfigurationDestinationFilters.fromMap(Map<String, dynamic> map) {
-    return QueryLoggingConfigurationDestinationFilters(
-      qspThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['qspThreshold'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      qspThreshold: pulumi.decodeInput(map['qspThreshold'], pulumi.decodeInt),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolution.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_solution_args_doc}
-class GetSolutionArgs {
+class const GetSolutionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the solution
-  final pulumi.Input<String> solutionName;
+  required final pulumi.Input<String> solutionName,
+
   /// Name of the target
-  final pulumi.Input<String> targetName;
-
-  /// Creates a new [GetSolutionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionName] Name of the solution
-  /// [targetName] Name of the target
-  const GetSolutionArgs({
-    required this.resourceGroupName,
-    required this.solutionName,
-    required this.targetName,
-  });
-
+  required final pulumi.Input<String> targetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetSolutionArgs {
     };
   }
 
-  factory GetSolutionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
-      targetName: pulumi.Input.fromValue(map['targetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeInput(map['targetName'], pulumi.decodeString),
     );
   }
 }

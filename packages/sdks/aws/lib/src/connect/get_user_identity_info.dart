@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserIdentityInfo {
+class const GetUserIdentityInfo({
   /// The email address.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// The first name.
-  final pulumi.Input<String> firstName;
+  required final pulumi.Input<String> firstName,
+
   /// The last name.
-  final pulumi.Input<String> lastName;
+  required final pulumi.Input<String> lastName,
+
   /// The secondary email address. If present, email notifications will be sent to this email address instead of the primary one.
-  final pulumi.Input<String> secondaryEmail;
-
-  /// Creates a new [GetUserIdentityInfo].
-  /// [email] The email address.
-  /// [firstName] The first name.
-  /// [lastName] The last name.
-  /// [secondaryEmail] The secondary email address. If present, email notifications will be sent to this email address instead of the primary one.
-  const GetUserIdentityInfo({
-    required this.email,
-    required this.firstName,
-    required this.lastName,
-    required this.secondaryEmail,
-  });
-
+  required final pulumi.Input<String> secondaryEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'email': email,
@@ -33,12 +24,15 @@ class GetUserIdentityInfo {
     };
   }
 
-  factory GetUserIdentityInfo.fromMap(Map<String, dynamic> map) {
-    return GetUserIdentityInfo(
-      email: pulumi.Input.fromValue(map['email'] as String),
-      firstName: pulumi.Input.fromValue(map['firstName'] as String),
-      lastName: pulumi.Input.fromValue(map['lastName'] as String),
-      secondaryEmail: pulumi.Input.fromValue(map['secondaryEmail'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      firstName: pulumi.decodeInput(map['firstName'], pulumi.decodeString),
+      lastName: pulumi.decodeInput(map['lastName'], pulumi.decodeString),
+      secondaryEmail: pulumi.decodeInput(
+        map['secondaryEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

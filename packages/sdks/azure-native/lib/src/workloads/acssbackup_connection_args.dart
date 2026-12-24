@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ACSSBackupConnection.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_acssbackup_connection_args_doc}
-class ACSSBackupConnectionArgs {
+class const ACSSBackupConnectionArgs({
   /// Information about the recovery services vault and backup policy used for backup.
-  final pulumi.Input<dynamic>? backupData;
+  final pulumi.Input<dynamic>? backupData,
+
   /// The name of the backup connection resource of virtual instance for SAP.
-  final pulumi.Input<String?>? backupName;
+  final pulumi.Input<String?>? backupName,
+
   /// The name of the connector resource
-  final pulumi.Input<String> connectorName;
+  required final pulumi.Input<String> connectorName,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ACSSBackupConnectionArgs].
-  /// [backupData] Information about the recovery services vault and backup policy used for backup.
-  /// [backupName] The name of the backup connection resource of virtual instance for SAP.
-  /// [connectorName] The name of the connector resource
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const ACSSBackupConnectionArgs({
-    this.backupData,
-    this.backupName,
-    required this.connectorName,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupData': ?backupData,
@@ -47,14 +36,32 @@ class ACSSBackupConnectionArgs {
     };
   }
 
-  factory ACSSBackupConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return ACSSBackupConnectionArgs(
-      backupData: (() { final guardedValue = map['backupData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      backupName: (() { final guardedValue = map['backupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectorName: pulumi.Input.fromValue(map['connectorName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupData: pulumi.decodeOptionalInput(
+        map['backupData'],
+        (value) => value,
+      ),
+      backupName: pulumi.decodeOptionalInput(
+        map['backupName'],
+        pulumi.decodeString,
+      ),
+      connectorName: pulumi.decodeInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

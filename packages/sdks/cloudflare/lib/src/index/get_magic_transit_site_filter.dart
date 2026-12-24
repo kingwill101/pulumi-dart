@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicTransitSiteFilter {
+class const GetMagicTransitSiteFilter({
   /// Identifier
-  final pulumi.Input<String?>? connectorid;
-
-  /// Creates a new [GetMagicTransitSiteFilter].
-  /// [connectorid] Identifier
-  const GetMagicTransitSiteFilter({
-    this.connectorid,
-  });
-
+  final pulumi.Input<String?>? connectorid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectorid': ?connectorid,
-    };
+    return <String, dynamic>{'connectorid': ?connectorid};
   }
 
-  factory GetMagicTransitSiteFilter.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitSiteFilter(
-      connectorid: (() { final guardedValue = map['connectorid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorid: pulumi.decodeOptionalInput(
+        map['connectorid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

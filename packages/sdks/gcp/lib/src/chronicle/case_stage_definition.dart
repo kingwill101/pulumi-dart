@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'case_stage_definition_args.dart';
 import 'case_stage_definition_state.dart';
 
@@ -161,6 +162,7 @@ import 'case_stage_definition_state.dart';
 class CaseStageDefinition extends pulumi.CustomResource {
   /// The unique identifier for the CaseStageDefinition.
   late final pulumi.Output<String> caseStageDefinitionId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -168,18 +170,24 @@ class CaseStageDefinition extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the stage. The display name must be unique within the instance. The display name must not contain special characters.
   late final pulumi.Output<String> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the CaseStageDefinition.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/caseStageDefinitions/{case_stage_definition}
   late final pulumi.Output<String> name;
+
   /// Defines the case stage order in the lifetime of a case.
   late final pulumi.Output<int> order;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -193,11 +201,11 @@ class CaseStageDefinition extends pulumi.CustomResource {
     CaseStageDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseStageDefinition:CaseStageDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/caseStageDefinition:CaseStageDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     caseStageDefinitionId = registerOutput<String>('caseStageDefinitionId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -227,11 +235,11 @@ class CaseStageDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseStageDefinition:CaseStageDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/caseStageDefinition:CaseStageDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     caseStageDefinitionId = registerOutput<String>('caseStageDefinitionId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -256,7 +264,7 @@ class CaseStageDefinition extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     order = registerOutput<int>('order');
     project = registerOutput<String>('project');
   }

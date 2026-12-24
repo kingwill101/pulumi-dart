@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpn_connection_args.dart';
 import 'vpn_connection_detail.dart';
 import 'vpn_connection_state.dart';
@@ -477,8 +478,10 @@ import 'vpn_connection_vpc_project.dart';
 class VpnConnection extends pulumi.CustomResource {
   /// The canonical Cluster name to connect to. It is in the form of projects/{project}/locations/{location}/clusters/{cluster}.
   late final pulumi.Output<String> cluster;
+
   /// The time when the VPN connection was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -486,36 +489,49 @@ class VpnConnection extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A nested object resource.
   /// Structure is documented below.
   late final pulumi.Output<List<VpnConnectionDetail>> details;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Whether this VPN connection has HA enabled on cluster side. If enabled, when creating VPN connection we will attempt to use 2 ANG floating IPs.
   late final pulumi.Output<bool> enableHighAvailability;
+
   /// Labels associated with this resource.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Google Cloud Platform location.
   late final pulumi.Output<String> location;
+
   /// The resource name of VPN connection
   late final pulumi.Output<String> name;
+
   /// NAT gateway IP, or WAN IP address. If a customer has multiple NAT IPs, the customer needs to configure NAT such that only one external IP maps to the GMEC Anthos cluster.
   /// This is empty if NAT is not used.
   late final pulumi.Output<String?> natGatewayIp;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The VPN connection Cloud Router name.
   late final pulumi.Output<String?> router;
+
   /// The time when the VPN connection was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// The network ID of VPC to connect to.
   late final pulumi.Output<String?> vpc;
+
   /// Project detail of the VPC network. Required if VPC is in a different project than the cluster project.
   /// Structure is documented below.
   late final pulumi.Output<VpnConnectionVpcProject?> vpcProject;
@@ -529,28 +545,58 @@ class VpnConnection extends pulumi.CustomResource {
     VpnConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:edgecontainer/vpnConnection:VpnConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:edgecontainer/vpnConnection:VpnConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     cluster = registerOutput<String>('cluster');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<List<VpnConnectionDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnConnectionDetail>(guardedValue, (value) => VpnConnectionDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    details = registerOutput<List<VpnConnectionDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VpnConnectionDetail.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableHighAvailability = registerOutput<bool>('enableHighAvailability');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     natGatewayIp = registerOutput<String?>('natGatewayIp');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     router = registerOutput<String?>('router');
     updateTime = registerOutput<String>('updateTime');
     vpc = registerOutput<String?>('vpc');
-    vpcProject = registerOutput<VpnConnectionVpcProject?>('vpcProject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnConnectionVpcProject.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcProject = registerOutput<VpnConnectionVpcProject?>(
+      'vpcProject',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnConnectionVpcProject.fromMap),
+    );
   }
 
   /// Gets an existing [VpnConnection] resource's state with the given [name] and [id].
@@ -572,27 +618,57 @@ class VpnConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:edgecontainer/vpnConnection:VpnConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:edgecontainer/vpnConnection:VpnConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cluster = registerOutput<String>('cluster');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<List<VpnConnectionDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnConnectionDetail>(guardedValue, (value) => VpnConnectionDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    details = registerOutput<List<VpnConnectionDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VpnConnectionDetail.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableHighAvailability = registerOutput<bool>('enableHighAvailability');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     natGatewayIp = registerOutput<String?>('natGatewayIp');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     router = registerOutput<String?>('router');
     updateTime = registerOutput<String>('updateTime');
     vpc = registerOutput<String?>('vpc');
-    vpcProject = registerOutput<VpnConnectionVpcProject?>('vpcProject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnConnectionVpcProject.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcProject = registerOutput<VpnConnectionVpcProject?>(
+      'vpcProject',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnConnectionVpcProject.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [VpnConnection] resource.
@@ -602,24 +678,54 @@ class VpnConnection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     cluster = registerOutput<String>('cluster');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<List<VpnConnectionDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnConnectionDetail>(guardedValue, (value) => VpnConnectionDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    details = registerOutput<List<VpnConnectionDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VpnConnectionDetail.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableHighAvailability = registerOutput<bool>('enableHighAvailability');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     natGatewayIp = registerOutput<String?>('natGatewayIp');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     router = registerOutput<String?>('router');
     updateTime = registerOutput<String>('updateTime');
     vpc = registerOutput<String?>('vpc');
-    vpcProject = registerOutput<VpnConnectionVpcProject?>('vpcProject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnConnectionVpcProject.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcProject = registerOutput<VpnConnectionVpcProject?>(
+      'vpcProject',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnConnectionVpcProject.fromMap),
+    );
   }
 }

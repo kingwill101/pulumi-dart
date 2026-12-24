@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of a Redis Enterprise cluster SKU.
-class SkuDetailsResponse {
+class const SkuDetailsResponse({
   /// The name of the SKU.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The cache size in GB.
-  final pulumi.Input<double> sizeInGB;
-
-  /// Creates a new [SkuDetailsResponse].
-  /// [name] The name of the SKU.
-  /// [sizeInGB] The cache size in GB.
-  const SkuDetailsResponse({
-    required this.name,
-    required this.sizeInGB,
-  });
-
+  required final pulumi.Input<double> sizeInGB,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'sizeInGB': sizeInGB,
-    };
+    return <String, dynamic>{'name': name, 'sizeInGB': sizeInGB};
   }
 
-  factory SkuDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return SkuDetailsResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sizeInGB: pulumi.Input.fromValue((map['sizeInGB'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sizeInGB: pulumi.decodeInput(map['sizeInGB'], pulumi.decodeNumber),
     );
   }
 }

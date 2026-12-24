@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigWindowsNodeConfig {
+class const GetClusterNodeConfigWindowsNodeConfig({
   /// The OS Version of the windows nodepool.Values are OS_VERSION_UNSPECIFIED,OS_VERSION_LTSC2019 and OS_VERSION_LTSC2022
-  final pulumi.Input<String> osversion;
-
-  /// Creates a new [GetClusterNodeConfigWindowsNodeConfig].
-  /// [osversion] The OS Version of the windows nodepool.Values are OS_VERSION_UNSPECIFIED,OS_VERSION_LTSC2019 and OS_VERSION_LTSC2022
-  const GetClusterNodeConfigWindowsNodeConfig({
-    required this.osversion,
-  });
-
+  required final pulumi.Input<String> osversion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'osversion': osversion,
-    };
+    return <String, dynamic>{'osversion': osversion};
   }
 
-  factory GetClusterNodeConfigWindowsNodeConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigWindowsNodeConfig(
-      osversion: pulumi.Input.fromValue(map['osversion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osversion: pulumi.decodeInput(map['osversion'], pulumi.decodeString),
     );
   }
 }

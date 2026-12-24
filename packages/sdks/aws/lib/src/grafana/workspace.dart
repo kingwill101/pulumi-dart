@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_args.dart';
 import 'workspace_network_access_control.dart';
 import 'workspace_state.dart';
@@ -483,48 +484,69 @@ import 'workspace_vpc_configuration.dart';
 class Workspace extends pulumi.CustomResource {
   /// Type of account access for the workspace. Valid values are `CURRENT_ACCOUNT` and `ORGANIZATION`. If `ORGANIZATION` is specified, then `organizationalUnits` must also be present.
   late final pulumi.Output<String> accountAccessType;
+
   /// ARN of the Grafana workspace.
   late final pulumi.Output<String> arn;
+
   /// Authentication providers for the workspace. Valid values are `AWS_SSO`, `SAML`, or both.
   late final pulumi.Output<List<String>> authenticationProviders;
+
   /// Configuration string for the workspace that you create. For more information about the format and configuration options available, see [Working in your Grafana workspace](https://docs.aws.amazon.com/grafana/latest/userguide/AMG-configure-workspace.html).
   late final pulumi.Output<String> configuration;
+
   /// Data sources for the workspace. Valid values are `AMAZON_OPENSEARCH_SERVICE`, `ATHENA`, `CLOUDWATCH`, `PROMETHEUS`, `REDSHIFT`, `SITEWISE`, `TIMESTREAM`, `TWINMAKER`, `XRAY`
   late final pulumi.Output<List<String>?> dataSources;
+
   /// Workspace description.
   late final pulumi.Output<String?> description;
+
   /// Endpoint of the Grafana workspace.
   late final pulumi.Output<String> endpoint;
+
   /// Version of Grafana to support in the new workspace. Supported values are `9.4`, `10.4`, `12.4` and `13.2`. If not specified, defaults to the latest version.
   late final pulumi.Output<String> grafanaVersion;
+
   /// ARN of the AWS KMS key for encrypting workspace data.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Grafana workspace name.
   late final pulumi.Output<String> name;
+
   /// Configuration for network access to your workspace. See `networkAccessControl` Block below.
   late final pulumi.Output<WorkspaceNetworkAccessControl?> networkAccessControl;
+
   /// Notification destinations. If a data source is specified here, Amazon Managed Grafana will create IAM roles and permissions needed to use these destinations. Must be set to `SNS`.
   late final pulumi.Output<List<String>?> notificationDestinations;
+
   /// Role name that the workspace uses to access resources through Amazon Organizations.
   late final pulumi.Output<String?> organizationRoleName;
+
   /// Amazon Organizations organizational units that the workspace is authorized to use data sources from.
   late final pulumi.Output<List<String>?> organizationalUnits;
+
   /// Permission type of the workspace. If `SERVICE_MANAGED` is specified, the IAM roles and IAM policy attachments are generated automatically. If `CUSTOMER_MANAGED` is specified, the IAM roles and IAM policy attachments will not be created.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> permissionType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM role ARN that the workspace assumes.
   late final pulumi.Output<String?> roleArn;
+
   /// Status of the SAML configuration.
   late final pulumi.Output<String> samlConfigurationStatus;
+
   /// AWS CloudFormation stack set name that provisions IAM roles to be used by the workspace.
   late final pulumi.Output<String?> stackSetName;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration settings for an Amazon VPC that contains data sources for your Grafana workspace to connect to. See `vpcConfiguration` Block below.
   late final pulumi.Output<WorkspaceVpcConfiguration?> vpcConfiguration;
 
@@ -537,33 +559,79 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:grafana/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountAccessType = registerOutput<String>('accountAccessType');
     arn = registerOutput<String>('arn');
-    authenticationProviders = registerOutput<List<String>>('authenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationProviders = registerOutput<List<String>>(
+      'authenticationProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String>('configuration');
-    dataSources = registerOutput<List<String>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataSources = registerOutput<List<String>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     endpoint = registerOutput<String>('endpoint');
     grafanaVersion = registerOutput<String>('grafanaVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>('networkAccessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNetworkAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationDestinations = registerOutput<List<String>?>('notificationDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>(
+      'networkAccessControl',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNetworkAccessControl.fromMap,
+      ),
+    );
+    notificationDestinations = registerOutput<List<String>?>(
+      'notificationDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organizationRoleName = registerOutput<String?>('organizationRoleName');
-    organizationalUnits = registerOutput<List<String>?>('organizationalUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnits = registerOutput<List<String>?>(
+      'organizationalUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     permissionType = registerOutput<String>('permissionType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     samlConfigurationStatus = registerOutput<String>('samlConfigurationStatus');
     stackSetName = registerOutput<String?>('stackSetName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceVpcConfiguration.fromMap),
+    );
   }
 
   /// Gets an existing [Workspace] resource's state with the given [name] and [id].
@@ -585,33 +653,79 @@ class Workspace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:grafana/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountAccessType = registerOutput<String>('accountAccessType');
     arn = registerOutput<String>('arn');
-    authenticationProviders = registerOutput<List<String>>('authenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationProviders = registerOutput<List<String>>(
+      'authenticationProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String>('configuration');
-    dataSources = registerOutput<List<String>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataSources = registerOutput<List<String>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     endpoint = registerOutput<String>('endpoint');
     grafanaVersion = registerOutput<String>('grafanaVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>('networkAccessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNetworkAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationDestinations = registerOutput<List<String>?>('notificationDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>(
+      'networkAccessControl',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNetworkAccessControl.fromMap,
+      ),
+    );
+    notificationDestinations = registerOutput<List<String>?>(
+      'notificationDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organizationRoleName = registerOutput<String?>('organizationRoleName');
-    organizationalUnits = registerOutput<List<String>?>('organizationalUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnits = registerOutput<List<String>?>(
+      'organizationalUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     permissionType = registerOutput<String>('permissionType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     samlConfigurationStatus = registerOutput<String>('samlConfigurationStatus');
     stackSetName = registerOutput<String?>('stackSetName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceVpcConfiguration.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Workspace] resource.
@@ -625,25 +739,71 @@ class Workspace extends pulumi.CustomResource {
       ) {
     accountAccessType = registerOutput<String>('accountAccessType');
     arn = registerOutput<String>('arn');
-    authenticationProviders = registerOutput<List<String>>('authenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    authenticationProviders = registerOutput<List<String>>(
+      'authenticationProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String>('configuration');
-    dataSources = registerOutput<List<String>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataSources = registerOutput<List<String>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     endpoint = registerOutput<String>('endpoint');
     grafanaVersion = registerOutput<String>('grafanaVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    this.name = registerOutput<String>('name');
-    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>('networkAccessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNetworkAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationDestinations = registerOutput<List<String>?>('notificationDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    networkAccessControl = registerOutput<WorkspaceNetworkAccessControl?>(
+      'networkAccessControl',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNetworkAccessControl.fromMap,
+      ),
+    );
+    notificationDestinations = registerOutput<List<String>?>(
+      'notificationDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     organizationRoleName = registerOutput<String?>('organizationRoleName');
-    organizationalUnits = registerOutput<List<String>?>('organizationalUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnits = registerOutput<List<String>?>(
+      'organizationalUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     permissionType = registerOutput<String>('permissionType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String?>('roleArn');
     samlConfigurationStatus = registerOutput<String>('samlConfigurationStatus');
     stackSetName = registerOutput<String?>('stackSetName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcConfiguration = registerOutput<WorkspaceVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceVpcConfiguration.fromMap),
+    );
   }
 }

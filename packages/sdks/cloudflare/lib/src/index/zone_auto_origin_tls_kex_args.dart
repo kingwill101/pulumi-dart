@@ -6,30 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZoneAutoOriginTlsKex.
 /// {@endtemplate}
 /// {@macro pulumi_index_zone_auto_origin_tls_kex_zone_auto_origin_tls_kex_args_doc}
-class ZoneAutoOriginTlsKexArgs {
+class const ZoneAutoOriginTlsKexArgs({
   /// Controls enablement of Auto-Origin TLS KEX selection for the zone.
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ZoneAutoOriginTlsKexArgs].
-  /// [enabled] Controls enablement of Auto-Origin TLS KEX selection for the zone.
-  /// [zoneId] Required.
-  const ZoneAutoOriginTlsKexArgs({
-    required this.enabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'enabled': enabled, 'zoneId': zoneId};
   }
 
-  factory ZoneAutoOriginTlsKexArgs.fromMap(Map<String, dynamic> map) {
-    return ZoneAutoOriginTlsKexArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

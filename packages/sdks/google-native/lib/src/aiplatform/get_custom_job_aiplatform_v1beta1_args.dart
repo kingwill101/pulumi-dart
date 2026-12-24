@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomJob.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_custom_job_aiplatform_v1beta1_args_doc}
-class GetCustomJobAiplatformV1beta1Args {
-  final pulumi.Input<String> customJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCustomJobAiplatformV1beta1Args].
-  /// [customJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCustomJobAiplatformV1beta1Args({
-    required this.customJobId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCustomJobAiplatformV1beta1Args({
+  required final pulumi.Input<String> customJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customJobId': customJobId,
@@ -29,11 +19,11 @@ class GetCustomJobAiplatformV1beta1Args {
     };
   }
 
-  factory GetCustomJobAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetCustomJobAiplatformV1beta1Args(
-      customJobId: pulumi.Input.fromValue(map['customJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customJobId: pulumi.decodeInput(map['customJobId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

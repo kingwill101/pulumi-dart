@@ -2,24 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProviderFeaturesTemplateDeployment {
-  final pulumi.Input<bool> deleteNestedItemsDuringDeletion;
-
-  /// Creates a new [ProviderFeaturesTemplateDeployment].
-  /// [deleteNestedItemsDuringDeletion] Required.
-  const ProviderFeaturesTemplateDeployment({
-    required this.deleteNestedItemsDuringDeletion,
-  });
-
+class const ProviderFeaturesTemplateDeployment({
+  required final pulumi.Input<bool> deleteNestedItemsDuringDeletion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteNestedItemsDuringDeletion': deleteNestedItemsDuringDeletion,
     };
   }
 
-  factory ProviderFeaturesTemplateDeployment.fromMap(Map<String, dynamic> map) {
-    return ProviderFeaturesTemplateDeployment(
-      deleteNestedItemsDuringDeletion: pulumi.Input.fromValue(map['deleteNestedItemsDuringDeletion'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteNestedItemsDuringDeletion: pulumi.decodeInput(
+        map['deleteNestedItemsDuringDeletion'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,29 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOdbSubnet.
 /// {@endtemplate}
 /// {@macro pulumi_oracledatabase_get_odb_subnet_get_odb_subnet_args_doc}
-class GetOdbSubnetArgs {
+class const GetOdbSubnetArgs({
   /// The location of the resource.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The ID of the ODB Subnet.
-  final pulumi.Input<String> odbSubnetId;
+  required final pulumi.Input<String> odbSubnetId,
+
   /// The ID of the parent ODB Network.
-  final pulumi.Input<String> odbnetwork;
+  required final pulumi.Input<String> odbnetwork,
+
   /// The project to which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetOdbSubnetArgs].
-  /// [location] The location of the resource.
-  /// [odbSubnetId] The ID of the ODB Subnet.
-  /// [odbnetwork] The ID of the parent ODB Network.
-  /// [project] The project to which the resource belongs. If it
-  const GetOdbSubnetArgs({
-    required this.location,
-    required this.odbSubnetId,
-    required this.odbnetwork,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -38,12 +29,12 @@ class GetOdbSubnetArgs {
     };
   }
 
-  factory GetOdbSubnetArgs.fromMap(Map<String, dynamic> map) {
-    return GetOdbSubnetArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      odbSubnetId: pulumi.Input.fromValue(map['odbSubnetId'] as String),
-      odbnetwork: pulumi.Input.fromValue(map['odbnetwork'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      odbSubnetId: pulumi.decodeInput(map['odbSubnetId'], pulumi.decodeString),
+      odbnetwork: pulumi.decodeInput(map['odbnetwork'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

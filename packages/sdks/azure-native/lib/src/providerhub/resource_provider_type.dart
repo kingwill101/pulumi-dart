@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The provider type.
-enum ResourceProviderType implements pulumi.PulumiEnum<String> {
+enum ResourceProviderType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   internal("Internal"),
   external("External"),
@@ -11,16 +12,15 @@ enum ResourceProviderType implements pulumi.PulumiEnum<String> {
   tenantOnly("TenantOnly"),
   authorizationFree("AuthorizationFree");
 
-  const ResourceProviderType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceProviderType fromValue(String value) {
-    for (final item in ResourceProviderType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceProviderType value: $value');
-  }
+  static ResourceProviderType fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "Internal" => .internal,
+    "External" => .external,
+    "Hidden" => .hidden,
+    "RegistrationFree" => .registrationFree,
+    "LegacyRegistrationRequired" => .legacyRegistrationRequired,
+    "TenantOnly" => .tenantOnly,
+    "AuthorizationFree" => .authorizationFree,
+    _ => throw ArgumentError('Unknown ResourceProviderType value: $value'),
+  };
 }

@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReplicationGroupNodeGroupConfiguration {
+class const GetReplicationGroupNodeGroupConfiguration({
   /// ID of the node group.
-  final pulumi.Input<String> nodeGroupId;
+  required final pulumi.Input<String> nodeGroupId,
+
   /// Availability Zone for the primary node.
-  final pulumi.Input<String> primaryAvailabilityZone;
+  required final pulumi.Input<String> primaryAvailabilityZone,
+
   /// Outpost ARN of the primary node.
-  final pulumi.Input<String> primaryOutpostArn;
+  required final pulumi.Input<String> primaryOutpostArn,
+
   /// List of Availability Zones for the replica nodes.
-  final pulumi.Input<List<String>> replicaAvailabilityZones;
+  required final pulumi.Input<List<String>> replicaAvailabilityZones,
+
   /// Number of replica nodes in this node group.
-  final pulumi.Input<int> replicaCount;
+  required final pulumi.Input<int> replicaCount,
+
   /// List of outpost ARNs for the replica nodes.
-  final pulumi.Input<List<String>> replicaOutpostArns;
+  required final pulumi.Input<List<String>> replicaOutpostArns,
+
   /// Keyspace for this node group (shard).
-  final pulumi.Input<String> slots;
-
-  /// Creates a new [GetReplicationGroupNodeGroupConfiguration].
-  /// [nodeGroupId] ID of the node group.
-  /// [primaryAvailabilityZone] Availability Zone for the primary node.
-  /// [primaryOutpostArn] Outpost ARN of the primary node.
-  /// [replicaAvailabilityZones] List of Availability Zones for the replica nodes.
-  /// [replicaCount] Number of replica nodes in this node group.
-  /// [replicaOutpostArns] List of outpost ARNs for the replica nodes.
-  /// [slots] Keyspace for this node group (shard).
-  const GetReplicationGroupNodeGroupConfiguration({
-    required this.nodeGroupId,
-    required this.primaryAvailabilityZone,
-    required this.primaryOutpostArn,
-    required this.replicaAvailabilityZones,
-    required this.replicaCount,
-    required this.replicaOutpostArns,
-    required this.slots,
-  });
-
+  required final pulumi.Input<String> slots,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeGroupId': nodeGroupId,
@@ -48,15 +36,27 @@ class GetReplicationGroupNodeGroupConfiguration {
     };
   }
 
-  factory GetReplicationGroupNodeGroupConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetReplicationGroupNodeGroupConfiguration(
-      nodeGroupId: pulumi.Input.fromValue(map['nodeGroupId'] as String),
-      primaryAvailabilityZone: pulumi.Input.fromValue(map['primaryAvailabilityZone'] as String),
-      primaryOutpostArn: pulumi.Input.fromValue(map['primaryOutpostArn'] as String),
-      replicaAvailabilityZones: pulumi.Input.fromValue((map['replicaAvailabilityZones'] as List).cast<String>()),
-      replicaCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['replicaCount'])),
-      replicaOutpostArns: pulumi.Input.fromValue((map['replicaOutpostArns'] as List).cast<String>()),
-      slots: pulumi.Input.fromValue(map['slots'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeGroupId: pulumi.decodeInput(map['nodeGroupId'], pulumi.decodeString),
+      primaryAvailabilityZone: pulumi.decodeInput(
+        map['primaryAvailabilityZone'],
+        pulumi.decodeString,
+      ),
+      primaryOutpostArn: pulumi.decodeInput(
+        map['primaryOutpostArn'],
+        pulumi.decodeString,
+      ),
+      replicaAvailabilityZones: pulumi.decodeInput(
+        map['replicaAvailabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      replicaCount: pulumi.decodeInput(map['replicaCount'], pulumi.decodeInt),
+      replicaOutpostArns: pulumi.decodeInput(
+        map['replicaOutpostArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      slots: pulumi.decodeInput(map['slots'], pulumi.decodeString),
     );
   }
 }

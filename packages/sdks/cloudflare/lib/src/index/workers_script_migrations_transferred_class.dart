@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkersScriptMigrationsTransferredClass {
-  final pulumi.Input<String?>? from;
-  final pulumi.Input<String?>? fromScript;
-  final pulumi.Input<String?>? to;
-
-  /// Creates a new [WorkersScriptMigrationsTransferredClass].
-  /// [from] Optional.
-  /// [fromScript] Optional.
-  /// [to] Optional.
-  const WorkersScriptMigrationsTransferredClass({
-    this.from,
-    this.fromScript,
-    this.to,
-  });
-
+class const WorkersScriptMigrationsTransferredClass({
+  final pulumi.Input<String?>? from,
+  final pulumi.Input<String?>? fromScript,
+  final pulumi.Input<String?>? to,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'from': ?from,
@@ -25,11 +15,14 @@ class WorkersScriptMigrationsTransferredClass {
     };
   }
 
-  factory WorkersScriptMigrationsTransferredClass.fromMap(Map<String, dynamic> map) {
-    return WorkersScriptMigrationsTransferredClass(
-      from: (() { final guardedValue = map['from']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fromScript: (() { final guardedValue = map['fromScript']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      to: (() { final guardedValue = map['to']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeOptionalInput(map['from'], pulumi.decodeString),
+      fromScript: pulumi.decodeOptionalInput(
+        map['fromScript'],
+        pulumi.decodeString,
+      ),
+      to: pulumi.decodeOptionalInput(map['to'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'acl_config_args.dart';
 import 'acl_config_idp_config.dart';
 import 'acl_config_state.dart';
@@ -184,12 +185,15 @@ class AclConfig extends pulumi.CustomResource {
   /// Identity provider config.
   /// Structure is documented below.
   late final pulumi.Output<AclConfigIdpConfig?> idpConfig;
+
   /// The geographic location where the data store should reside. The value can
   /// only be one of "global", "us" and "eu".
   late final pulumi.Output<String> location;
+
   /// The unique full resource name of the aclConfig. Values are of the format
   /// `projects/{project}/locations/{location}/aclConfig`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -203,12 +207,16 @@ class AclConfig extends pulumi.CustomResource {
     AclConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/aclConfig:AclConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    idpConfig = registerOutput<AclConfigIdpConfig?>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AclConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:discoveryengine/aclConfig:AclConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    idpConfig = registerOutput<AclConfigIdpConfig?>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AclConfigIdpConfig.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -233,12 +241,16 @@ class AclConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/aclConfig:AclConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    idpConfig = registerOutput<AclConfigIdpConfig?>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AclConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:discoveryengine/aclConfig:AclConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    idpConfig = registerOutput<AclConfigIdpConfig?>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AclConfigIdpConfig.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -253,9 +265,13 @@ class AclConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    idpConfig = registerOutput<AclConfigIdpConfig?>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AclConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<AclConfigIdpConfig?>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AclConfigIdpConfig.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

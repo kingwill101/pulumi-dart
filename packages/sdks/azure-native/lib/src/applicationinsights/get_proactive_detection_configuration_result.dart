@@ -1,38 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_insights_component_proactive_detection_configuration_properties_response.dart';
 
 /// Result data returned by getProactiveDetectionConfiguration.
-class GetProactiveDetectionConfigurationResult {
+class const GetProactiveDetectionConfigurationResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Azure resource Id
-  final String? id;
+  final String? id,
+
   /// Resource location
-  final String? location;
+  final String? location,
+
   /// Azure resource name
-  final String? name;
+  final String? name,
+
   /// Properties that define a ProactiveDetection configuration.
-  final ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesResponse? properties;
+  final ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesResponse?
+  properties,
+
   /// Azure resource type
-  final String? type;
-
-  /// Creates a new [GetProactiveDetectionConfigurationResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Azure resource Id
-  /// [location] Resource location
-  /// [name] Azure resource name
-  /// [properties] Properties that define a ProactiveDetection configuration.
-  /// [type] Azure resource type
-  const GetProactiveDetectionConfigurationResult({
-    this.azureApiVersion,
-    this.id,
-    this.location,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -44,14 +36,21 @@ class GetProactiveDetectionConfigurationResult {
     };
   }
 
-  factory GetProactiveDetectionConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetProactiveDetectionConfigurationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        ApplicationInsightsComponentProactiveDetectionConfigurationPropertiesResponse
+            .fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

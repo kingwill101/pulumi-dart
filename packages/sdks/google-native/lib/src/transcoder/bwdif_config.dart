@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Bob Weaver Deinterlacing Filter Configuration.
-class BwdifConfig {
+class const BwdifConfig({
   /// Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`.
-  final pulumi.Input<bool?>? deinterlaceAllFrames;
+  final pulumi.Input<bool?>? deinterlaceAllFrames,
+
   /// Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity
-  final pulumi.Input<String?>? parity;
-
-  /// Creates a new [BwdifConfig].
-  /// [deinterlaceAllFrames] Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`.
-  /// [mode] Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field
-  /// [parity] The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity
-  const BwdifConfig({
-    this.deinterlaceAllFrames,
-    this.mode,
-    this.parity,
-  });
-
+  final pulumi.Input<String?>? parity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deinterlaceAllFrames': ?deinterlaceAllFrames,
@@ -29,11 +21,14 @@ class BwdifConfig {
     };
   }
 
-  factory BwdifConfig.fromMap(Map<String, dynamic> map) {
-    return BwdifConfig(
-      deinterlaceAllFrames: (() { final guardedValue = map['deinterlaceAllFrames']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parity: (() { final guardedValue = map['parity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deinterlaceAllFrames: pulumi.decodeOptionalInput(
+        map['deinterlaceAllFrames'],
+        pulumi.decodeBool,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      parity: pulumi.decodeOptionalInput(map['parity'], pulumi.decodeString),
     );
   }
 }

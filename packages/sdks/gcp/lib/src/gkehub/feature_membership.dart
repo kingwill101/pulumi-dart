@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_membership_args.dart';
 import 'feature_membership_configmanagement.dart';
 import 'feature_membership_mesh.dart';
@@ -2745,6 +2746,7 @@ import 'feature_membership_state.dart';
 class FeatureMembership extends pulumi.CustomResource {
   /// Config Management-specific spec. Structure is documented below.
   late final pulumi.Output<FeatureMembershipConfigmanagement?> configmanagement;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2752,18 +2754,25 @@ class FeatureMembership extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the feature
   late final pulumi.Output<String> feature;
+
   /// The location of the feature
   late final pulumi.Output<String> location;
+
   /// The name of the membership
   late final pulumi.Output<String> membership;
+
   /// The location of the membership, for example, "us-central1". Default is "global".
   late final pulumi.Output<String?> membershipLocation;
+
   /// Service mesh specific spec. Structure is documented below.
   late final pulumi.Output<FeatureMembershipMesh?> mesh;
+
   /// Policy Controller-specific spec. Structure is documented below.
   late final pulumi.Output<FeatureMembershipPolicycontroller?> policycontroller;
+
   /// The project of the feature
   late final pulumi.Output<String> project;
 
@@ -2776,19 +2785,35 @@ class FeatureMembership extends pulumi.CustomResource {
     FeatureMembershipArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/featureMembership:FeatureMembership',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>('configmanagement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipConfigmanagement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/featureMembership:FeatureMembership',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>(
+      'configmanagement',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipConfigmanagement.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feature = registerOutput<String>('feature');
     location = registerOutput<String>('location');
     membership = registerOutput<String>('membership');
     membershipLocation = registerOutput<String?>('membershipLocation');
-    mesh = registerOutput<FeatureMembershipMesh?>('mesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>('policycontroller', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipPolicycontroller.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mesh = registerOutput<FeatureMembershipMesh?>(
+      'mesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeatureMembershipMesh.fromMap),
+    );
+    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>(
+      'policycontroller',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipPolicycontroller.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -2811,19 +2836,35 @@ class FeatureMembership extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/featureMembership:FeatureMembership',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>('configmanagement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipConfigmanagement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/featureMembership:FeatureMembership',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>(
+      'configmanagement',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipConfigmanagement.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feature = registerOutput<String>('feature');
     location = registerOutput<String>('location');
     membership = registerOutput<String>('membership');
     membershipLocation = registerOutput<String?>('membershipLocation');
-    mesh = registerOutput<FeatureMembershipMesh?>('mesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>('policycontroller', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipPolicycontroller.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mesh = registerOutput<FeatureMembershipMesh?>(
+      'mesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeatureMembershipMesh.fromMap),
+    );
+    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>(
+      'policycontroller',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipPolicycontroller.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 
@@ -2836,14 +2877,30 @@ class FeatureMembership extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>('configmanagement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipConfigmanagement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configmanagement = registerOutput<FeatureMembershipConfigmanagement?>(
+      'configmanagement',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipConfigmanagement.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feature = registerOutput<String>('feature');
     location = registerOutput<String>('location');
     membership = registerOutput<String>('membership');
     membershipLocation = registerOutput<String?>('membershipLocation');
-    mesh = registerOutput<FeatureMembershipMesh?>('mesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>('policycontroller', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureMembershipPolicycontroller.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mesh = registerOutput<FeatureMembershipMesh?>(
+      'mesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeatureMembershipMesh.fromMap),
+    );
+    policycontroller = registerOutput<FeatureMembershipPolicycontroller?>(
+      'policycontroller',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureMembershipPolicycontroller.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
   }
 }

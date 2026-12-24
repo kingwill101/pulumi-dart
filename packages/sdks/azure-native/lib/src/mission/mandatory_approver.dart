@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Approver Metadata for approvals request.
-class MandatoryApprover {
+class const MandatoryApprover({
   /// EntraId of the approver
-  final pulumi.Input<String> approverEntraId;
-
-  /// Creates a new [MandatoryApprover].
-  /// [approverEntraId] EntraId of the approver
-  const MandatoryApprover({
-    required this.approverEntraId,
-  });
-
+  required final pulumi.Input<String> approverEntraId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'approverEntraId': approverEntraId,
-    };
+    return <String, dynamic>{'approverEntraId': approverEntraId};
   }
 
-  factory MandatoryApprover.fromMap(Map<String, dynamic> map) {
-    return MandatoryApprover(
-      approverEntraId: pulumi.Input.fromValue(map['approverEntraId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approverEntraId: pulumi.decodeInput(
+        map['approverEntraId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_addons_config.dart';
 import 'cluster_anonymous_authentication_config.dart';
 import 'cluster_args.dart';
@@ -1230,18 +1231,26 @@ class Cluster extends pulumi.CustomResource {
   /// The configuration for addons supported by GKE.
   /// Structure is documented below.
   late final pulumi.Output<ClusterAddonsConfig> addonsConfig;
+
   /// Enable NET_ADMIN for the cluster. Defaults to
   /// `false`. This field should only be enabled for Autopilot clusters (`enableAutopilot`
   /// set to `true`).
   late final pulumi.Output<bool?> allowNetAdmin;
+
   /// Configuration for [anonymous authentication restrictions](https://cloud.google.com/kubernetes-engine/docs/how-to/hardening-your-cluster#restrict-anon-access). Structure is documented below.
-  late final pulumi.Output<ClusterAnonymousAuthenticationConfig> anonymousAuthenticationConfig;
+  late final pulumi.Output<ClusterAnonymousAuthenticationConfig>
+  anonymousAuthenticationConfig;
+
   /// Configuration for the
   /// [Google Groups for GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/role-based-access-control#groups-setup-gsuite) feature.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterAuthenticatorGroupsConfig> authenticatorGroupsConfig;
+  late final pulumi.Output<ClusterAuthenticatorGroupsConfig>
+  authenticatorGroupsConfig;
+
   /// Per-cluster configuration of Autopilot cluster policies in GKE clusters. This field can only be configured in non Autopilot clusters. Structure is documented below.
-  late final pulumi.Output<ClusterAutopilotClusterPolicyConfig> autopilotClusterPolicyConfig;
+  late final pulumi.Output<ClusterAutopilotClusterPolicyConfig>
+  autopilotClusterPolicyConfig;
+
   /// The customer
   /// allowlist Cloud Storage paths for the cluster. These paths are used with the
   /// `--autopilot-privileged-admission` flag to authorize privileged workloads in
@@ -1249,46 +1258,60 @@ class Cluster extends pulumi.CustomResource {
   /// [PrivilegedAdmissionConfig](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters#privilegedadmissionconfig)
   /// documentation for more details.
   late final pulumi.Output<List<String>> autopilotPrivilegedAdmissions;
+
   /// Configuration options for the Binary
   /// Authorization feature. Structure is documented below.
   late final pulumi.Output<ClusterBinaryAuthorization?> binaryAuthorization;
+
   /// Per-cluster configuration of Node Auto-Provisioning with Cluster Autoscaler to
   /// automatically adjust the size of the cluster and create/delete node pools based
   /// on the current needs of the cluster's workload. See the
   /// [guide to using Node Auto-Provisioning](https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-provisioning)
   /// for more details. Structure is documented below.
   late final pulumi.Output<ClusterClusterAutoscaling> clusterAutoscaling;
+
   /// The IP address range of the Kubernetes pods
   /// in this cluster in CIDR notation (e.g. `10.96.0.0/14`). Leave blank to have one
   /// automatically chosen or specify a `/14` block in `10.0.0.0/8`. This field will
   /// default a new cluster to routes-based, where `ipAllocationPolicy` is not defined.
   late final pulumi.Output<String> clusterIpv4Cidr;
+
   /// ) Configuration for
   /// [ClusterTelemetry](https://cloud.google.com/monitoring/kubernetes-engine/installing#controlling_the_collection_of_application_logs) feature,
   /// Structure is documented below.
   late final pulumi.Output<ClusterClusterTelemetry> clusterTelemetry;
+
   /// Configuration for [Confidential Nodes](https://cloud.google.com/kubernetes-engine/docs/how-to/confidential-gke-nodes) feature. Structure is documented below documented below.
   late final pulumi.Output<ClusterConfidentialNodes> confidentialNodes;
+
   /// Configuration for all of the cluster's control plane endpoints.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterControlPlaneEndpointsConfig> controlPlaneEndpointsConfig;
+  late final pulumi.Output<ClusterControlPlaneEndpointsConfig>
+  controlPlaneEndpointsConfig;
+
   /// Configuration for the
   /// [Cost Allocation](https://cloud.google.com/kubernetes-engine/docs/how-to/cost-allocations) feature.
   /// Structure is documented below.
   late final pulumi.Output<ClusterCostManagementConfig> costManagementConfig;
+
   /// Structure is documented below.
   late final pulumi.Output<ClusterDatabaseEncryption> databaseEncryption;
+
   /// The desired datapath provider for this cluster. This is set to `LEGACY_DATAPATH` by default, which uses the IPTables-based kube-proxy implementation. Set to `ADVANCED_DATAPATH` to enable Dataplane v2.
   late final pulumi.Output<String> datapathProvider;
+
   /// The dataplane optimization mode for the cluster. Possible values: `SCALE_OPTIMIZED`.
   late final pulumi.Output<String?> dataplaneOptimizationMode;
+
   /// The default maximum number of pods
   /// per node in this cluster. This doesn't work on "routes-based" clusters, clusters
   /// that don't have IP Aliasing enabled. See the [official documentation](https://cloud.google.com/kubernetes-engine/docs/how-to/flexible-pod-cidr)
   /// for more information.
   late final pulumi.Output<int> defaultMaxPodsPerNode;
+
   /// [GKE SNAT](https://cloud.google.com/kubernetes-engine/docs/how-to/ip-masquerade-agent#how_ipmasq_works) DefaultSnatStatus contains the desired state of whether default sNAT should be disabled on the cluster, [API doc](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters#networkconfig). Structure is documented below
   late final pulumi.Output<ClusterDefaultSnatStatus> defaultSnatStatus;
+
   /// (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1298,72 +1321,99 @@ class Cluster extends pulumi.CustomResource {
   ///
   /// &lt;a name="nestedDefaultSnatStatus"&gt;&lt;/a&gt;The `defaultSnatStatus` block supports
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from
   /// destroying the cluster.  Deleting this cluster via `terraform destroy` or
   /// `pulumi up` will only succeed if this field is `false` in the Terraform
   /// state.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// Description of the cluster.
   late final pulumi.Output<String?> description;
+
   /// The desired emulated version for the cluster. Used to complete a rollback-safe upgrade after a soak period. Must be in major.minor format (e.g., "1.31"). To complete the upgrade declaratively, set this field to the target minor version. Removing this field from your configuration will not trigger completion.
   late final pulumi.Output<String?> desiredEmulatedVersion;
+
   /// Disable L4 load balancer VPC firewalls to enable firewall policies.
   late final pulumi.Output<bool?> disableL4LbFirewallReconciliation;
+
   /// Configuration for [Using Cloud DNS for GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/cloud-dns). Structure is documented below.
   late final pulumi.Output<ClusterDnsConfig?> dnsConfig;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The current emulated Kubernetes version running on the GKE cluster control plane.
   late final pulumi.Output<String> emulatedVersion;
+
   /// Enable Autopilot for this cluster. Defaults to `false`.
   /// Note that when this option is enabled, certain features of Standard GKE are not available.
   /// See the [official documentation](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview#comparison)
   /// for available features.
   late final pulumi.Output<bool?> enableAutopilot;
+
   /// Whether CiliumClusterWideNetworkPolicy is enabled on this cluster. Defaults to false.
   late final pulumi.Output<bool?> enableCiliumClusterwideNetworkPolicy;
+
   /// Whether FQDN Network Policy is enabled on this cluster. Users who enable this feature for existing Standard clusters must restart the GKE Dataplane V2 `anetd` DaemonSet after enabling it. See the [Enable FQDN Network Policy in an existing cluster](https://cloud.google.com/kubernetes-engine/docs/how-to/fqdn-network-policies#enable_fqdn_network_policy_in_an_existing_cluster) for more information.
   late final pulumi.Output<bool?> enableFqdnNetworkPolicy;
+
   /// Whether Intra-node visibility is enabled for this cluster. This makes same node pod to pod traffic visible for VPC network.
   late final pulumi.Output<bool> enableIntranodeVisibility;
+
   /// Configuration for Kubernetes Beta APIs.
   /// Structure is documented below.
   late final pulumi.Output<ClusterEnableK8sBetaApis?> enableK8sBetaApis;
+
   /// Whether to enable Kubernetes Alpha features for
   /// this cluster. Note that when this option is enabled, the cluster cannot be upgraded
   /// and will be automatically deleted after 30 days.
   late final pulumi.Output<bool?> enableKubernetesAlpha;
+
   /// Whether L4ILB Subsetting is enabled for this cluster.
   late final pulumi.Output<bool> enableL4IlbSubsetting;
+
   /// Whether the ABAC authorizer is enabled for this cluster.
   /// When enabled, identities in the system, including service accounts, nodes, and controllers,
   /// will have statically granted permissions beyond those provided by the RBAC configuration or IAM.
   /// Defaults to `false`
   late final pulumi.Output<bool?> enableLegacyAbac;
+
   /// Whether multi-networking is enabled for this cluster.
   late final pulumi.Output<bool?> enableMultiNetworking;
+
   /// Enable Shielded Nodes features on all nodes in this cluster.  Defaults to `true`.
   late final pulumi.Output<bool?> enableShieldedNodes;
+
   /// Whether to enable Cloud TPU resources in this cluster.
   /// See the [official documentation](https://cloud.google.com/tpu/docs/kubernetes-engine-setup).
   late final pulumi.Output<bool> enableTpu;
+
   /// The IP address of this cluster's Kubernetes master.
   late final pulumi.Output<String> endpoint;
+
   /// (DEPRECATED) Configuration for [Enterprise edition].(https://cloud.google.com/kubernetes-engine/enterprise/docs/concepts/gke-editions). Structure is documented below. Deprecated as GKE Enterprise features are now available without an Enterprise tier. See https://cloud.google.com/blog/products/containers-kubernetes/gke-gets-new-pricing-and-capabilities-on-10th-birthday for the announcement of this change.
   late final pulumi.Output<ClusterEnterpriseConfig> enterpriseConfig;
+
   /// Fleet configuration for the cluster. Structure is documented below.
   late final pulumi.Output<ClusterFleet?> fleet;
+
   /// Configuration for [GKE Gateway API controller](https://cloud.google.com/kubernetes-engine/docs/concepts/gateway-api). Structure is documented below.
   late final pulumi.Output<ClusterGatewayApiConfig> gatewayApiConfig;
+
   /// Configuration options for the auto-upgrade patch type feature, which provide more control over the speed of automatic upgrades of your GKE clusters.
   /// Structure is documented below.
   late final pulumi.Output<ClusterGkeAutoUpgradeConfig> gkeAutoUpgradeConfig;
+
   /// . Structure is documented below.
   late final pulumi.Output<ClusterIdentityServiceConfig> identityServiceConfig;
+
   /// Whether to ignore external changes (drift) to the GKE node count (e.g. from GKE autoscaling). Setting this to `true` skips querying Compute Engine Instance Group Managers (IGMs) to determine the current node count on read, which can save API quota and speed up plans on large clusters. Unlike Terraform core's `lifecycle { ignoreChanges = [nodeCount] }`, this allows configuration-driven scaling updates in your HCL while still ignoring runtime autoscaling drift.
   late final pulumi.Output<bool?> ignoreNodeCountChanges;
+
   /// Defines the config of in-transit encryption. Valid values are `IN_TRANSIT_ENCRYPTION_DISABLED` and `IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT`.
   late final pulumi.Output<String?> inTransitEncryptionConfig;
+
   /// The number of nodes to create in this
   /// cluster's default node pool. In regional or multi-zonal clusters, this is the
   /// number of nodes per zone. When omitted (or set to `0`) with no `nodeConfig` or
@@ -1374,12 +1424,15 @@ class Cluster extends pulumi.CustomResource {
   /// set this to a value of at least `1`, alongside setting
   /// `removeDefaultNodePool` to `true`.
   late final pulumi.Output<int?> initialNodeCount;
+
   /// Configuration of cluster IP allocation for
   /// VPC-native clusters. If this block is unset during creation, it will be set by the GKE backend.
   /// Structure is documented below.
   late final pulumi.Output<ClusterIpAllocationPolicy> ipAllocationPolicy;
+
   /// The fingerprint of the set of labels for this cluster.
   late final pulumi.Output<String> labelFingerprint;
+
   /// The location (region or zone) in which the cluster
   /// master will be created, as well as the default node location. If you specify a
   /// zone (such as `us-central1-a`), the cluster will be a zonal cluster with a
@@ -1387,20 +1440,28 @@ class Cluster extends pulumi.CustomResource {
   /// cluster will be a regional cluster with multiple masters spread across zones in
   /// the region, and with default node locations in those zones as well
   late final pulumi.Output<String> location;
+
   /// Logging configuration for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterLoggingConfig> loggingConfig;
+
   /// The logging service that the cluster should
   /// write logs to. Available options include `logging.googleapis.com`(Legacy Stackdriver),
   /// `logging.googleapis.com/kubernetes`(Stackdriver Kubernetes Engine Logging), and `none`. Defaults to `logging.googleapis.com/kubernetes`
   late final pulumi.Output<String> loggingService;
+
   /// The maintenance policy to use for the cluster. Structure is
   /// documented below.
   late final pulumi.Output<ClusterMaintenancePolicy?> maintenancePolicy;
+
   /// ) Configuration for the [GKE Managed ML Diagnostics](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/TODO) feature. Structure is documented below.
-  late final pulumi.Output<ClusterManagedMachineLearningDiagnosticsConfig> managedMachineLearningDiagnosticsConfig;
+  late final pulumi.Output<ClusterManagedMachineLearningDiagnosticsConfig>
+  managedMachineLearningDiagnosticsConfig;
+
   /// Configuration for the [GKE Managed OpenTelemetry](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/managed-otel-gke) feature. Structure is documented below.
-  late final pulumi.Output<ClusterManagedOpentelemetryConfig> managedOpentelemetryConfig;
+  late final pulumi.Output<ClusterManagedOpentelemetryConfig>
+  managedOpentelemetryConfig;
+
   /// The authentication information for accessing the
   /// Kubernetes master. Some values in this block are only returned by the API if
   /// your service account has permission to get credentials for your GKE cluster. If
@@ -1408,18 +1469,23 @@ class Cluster extends pulumi.CustomResource {
   /// `container.clusters.getCredentials` permission.
   /// Structure is documented below.
   late final pulumi.Output<ClusterMasterAuth> masterAuth;
+
   /// The desired
   /// configuration options for master authorized networks. Omit the
   /// nested `cidrBlocks` attribute to disallow external access (except
   /// the cluster node IPs, which GKE automatically whitelists).
   /// Structure is documented below.
-  late final pulumi.Output<ClusterMasterAuthorizedNetworksConfig> masterAuthorizedNetworksConfig;
+  late final pulumi.Output<ClusterMasterAuthorizedNetworksConfig>
+  masterAuthorizedNetworksConfig;
+
   /// The current version of the master in the cluster. This may
   /// be different than the `minMasterVersion` set in the config if the master
   /// has been updated by GKE.
   late final pulumi.Output<String> masterVersion;
+
   /// Structure is documented below.
   late final pulumi.Output<ClusterMeshCertificates> meshCertificates;
+
   /// The minimum version of the master. GKE
   /// will auto-update the master to new versions, so this does not guarantee the
   /// current master version--use the read-only `masterVersion` field to obtain that.
@@ -1434,9 +1500,11 @@ class Cluster extends pulumi.CustomResource {
   /// to the datasource. A region can have a different set of supported versions than its corresponding zones, and not all zones in a
   /// region are guaranteed to support the same version.
   late final pulumi.Output<String?> minMasterVersion;
+
   /// Monitoring configuration for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterMonitoringConfig> monitoringConfig;
+
   /// The monitoring service that the cluster
   /// should write metrics to.
   /// Automatically send metrics from pods in the cluster to the Google Cloud Monitoring API.
@@ -1445,32 +1513,41 @@ class Cluster extends pulumi.CustomResource {
   /// `monitoring.googleapis.com`(Legacy Stackdriver), `monitoring.googleapis.com/kubernetes`(Stackdriver Kubernetes Engine Monitoring), and `none`.
   /// Defaults to `monitoring.googleapis.com/kubernetes`
   late final pulumi.Output<String> monitoringService;
+
   /// The name of the cluster, unique within the project and
   /// location.
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// The name or selfLink of the Google Compute Engine
   /// network to which the cluster is connected. For Shared VPC, set this to the self link of the
   /// shared network.
   late final pulumi.Output<String?> network;
+
   /// Network bandwidth tier configuration. Structure is documented below.
-  late final pulumi.Output<ClusterNetworkPerformanceConfig?> networkPerformanceConfig;
+  late final pulumi.Output<ClusterNetworkPerformanceConfig?>
+  networkPerformanceConfig;
+
   /// Configuration options for the
   /// [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/networkpolicies/)
   /// feature. Structure is documented below.
   late final pulumi.Output<ClusterNetworkPolicy?> networkPolicy;
+
   /// Determines whether alias IPs or routes will be used for pod IPs in the cluster.
   /// Options are `VPC_NATIVE` or `ROUTES`. `VPC_NATIVE` enables [IP aliasing](https://cloud.google.com/kubernetes-engine/docs/how-to/ip-aliases). Newly created clusters will default to `VPC_NATIVE`.
   late final pulumi.Output<String> networkingMode;
+
   /// Parameters used in creating the default node pool.
   /// Generally, this field should not be used at the same time as a
   /// `gcp.container.NodePool` or a `nodePool` block; this configuration
   /// manages the default node pool, which isn't recommended to be used.
   /// Structure is documented below.
   late final pulumi.Output<ClusterNodeConfig> nodeConfig;
+
   /// Configuration for [node creation config](https://clouddocs.devsite.corp.google.com/kubernetes-engine/security/control-plane-node-creation). Structure is documented below.
   late final pulumi.Output<ClusterNodeCreationConfig> nodeCreationConfig;
+
   /// The list of zones in which the cluster's nodes
   /// are located. Nodes must be in the region of their regional cluster or in the
   /// same region as their cluster's zone for zonal clusters. If this is specified for
@@ -1483,18 +1560,22 @@ class Cluster extends pulumi.CustomResource {
   /// in multiple zones in the region. For that reason, regional clusters should be
   /// preferred.
   late final pulumi.Output<List<String>> nodeLocations;
+
   /// Node pool configs that apply to auto-provisioned node pools in
   /// [autopilot](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview#comparison) clusters and
   /// [node auto-provisioning](https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-provisioning)-enabled clusters. Structure is documented below.
   late final pulumi.Output<ClusterNodePoolAutoConfig> nodePoolAutoConfig;
+
   /// Default NodePool settings for the entire cluster. These settings are overridden if specified on the specific NodePool object. Structure is documented below.
   late final pulumi.Output<ClusterNodePoolDefaults> nodePoolDefaults;
+
   /// List of node pools associated with this cluster. Structure is documented below. See gcp.container.NodePool for exact schema.
   /// **Warning:** node pools defined inside a cluster can't be changed (or added/removed) after
   /// cluster creation without deleting and recreating the entire cluster. Unless you absolutely need the ability
   /// to say "these are the _only_ node pools associated with this cluster", use the
   /// gcp.container.NodePool resource instead of this property.
   late final pulumi.Output<List<ClusterNodePool>> nodePools;
+
   /// The Kubernetes version on the nodes. Must either be unset
   /// or set to the same value as `minMasterVersion` on create. Defaults to the default
   /// version set by GKE which is not necessarily the latest version. This only affects
@@ -1504,31 +1585,42 @@ class Cluster extends pulumi.CustomResource {
   /// `versionPrefix` field to approximate fuzzy versions.
   /// To update nodes in other node pools, use the `version` attribute on the node pool.
   late final pulumi.Output<String> nodeVersion;
+
   /// Configuration for the [cluster upgrade notifications](https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-upgrade-notifications) feature. Structure is documented below.
   late final pulumi.Output<ClusterNotificationConfig> notificationConfig;
   late final pulumi.Output<String> operation;
+
   /// Configuration for the
   /// Structure is documented below.
   late final pulumi.Output<ClusterPodAutoscaling> podAutoscaling;
+
   /// ) Configuration for the
   /// [PodSecurityPolicy](https://cloud.google.com/kubernetes-engine/docs/how-to/pod-security-policies) feature.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterPodSecurityPolicyConfig?> podSecurityPolicyConfig;
+  late final pulumi.Output<ClusterPodSecurityPolicyConfig?>
+  podSecurityPolicyConfig;
+
   /// Configuration for [private clusters](https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters),
   /// clusters with private nodes. Structure is documented below.
   late final pulumi.Output<ClusterPrivateClusterConfig> privateClusterConfig;
+
   /// The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4).
   late final pulumi.Output<String> privateIpv6GoogleAccess;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// )
   /// Enable/Disable Protect API features for the cluster. Structure is documented below.
   late final pulumi.Output<ClusterProtectConfig> protectConfig;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. Structure is documented below.
   late final pulumi.Output<ClusterRbacBindingConfig> rbacBindingConfig;
+
   /// Configuration options for the [Release channel](https://cloud.google.com/kubernetes-engine/docs/concepts/release-channels)
   /// feature, which provide more control over automatic upgrades of your GKE clusters.
   /// When updating this field, GKE imposes specific version requirements. See
@@ -1539,6 +1631,7 @@ class Cluster extends pulumi.CustomResource {
   /// release channel, but will not unenroll it. Instead, use the `"UNSPECIFIED"`
   /// channel. Structure is documented below.
   late final pulumi.Output<ClusterReleaseChannel> releaseChannel;
+
   /// If `true`, deletes the default node
   /// pool upon cluster creation. On GKE versions that support clusters without a
   /// default node pool, you can instead omit `initialNodeCount` and
@@ -1548,62 +1641,84 @@ class Cluster extends pulumi.CustomResource {
   /// pool, this should be set to `true`, alongside setting `initialNodeCount`
   /// to at least `1`.
   late final pulumi.Output<bool?> removeDefaultNodePool;
+
   /// The GCE resource labels (a map of key/value pairs) to be applied to the cluster.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field 'effective_labels' for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> resourceLabels;
+
   /// Configuration for the
   /// [ResourceUsageExportConfig](https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-usage-metering) feature.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterResourceUsageExportConfig?> resourceUsageExportConfig;
+  late final pulumi.Output<ClusterResourceUsageExportConfig?>
+  resourceUsageExportConfig;
+
   /// Configuration for rollback-safe (two-step) upgrades. Structure is documented below.
   late final pulumi.Output<ClusterRollbackSafeUpgrade?> rollbackSafeUpgrade;
+
   /// Configuration for [scheduled upgrades](https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#scheduled_upgrades). Structure is documented below.
   late final pulumi.Output<ClusterScheduleUpgradeConfig> scheduleUpgradeConfig;
+
   /// Configuration for the
   /// [SecretManagerConfig](https://cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component) feature.
   /// Structure is documented below.
   late final pulumi.Output<ClusterSecretManagerConfig?> secretManagerConfig;
+
   /// Configuration for the
   /// [SecretSyncConfig](https://cloud.google.com/secret-manager/docs/sync-k8-secrets) feature.
   /// Structure is documented below.
   late final pulumi.Output<ClusterSecretSyncConfig?> secretSyncConfig;
+
   /// Enable/Disable Security Posture API features for the cluster. Structure is documented below.
   late final pulumi.Output<ClusterSecurityPostureConfig> securityPostureConfig;
+
   /// The server-defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Structure is documented below.
-  late final pulumi.Output<ClusterServiceExternalIpsConfig> serviceExternalIpsConfig;
+  late final pulumi.Output<ClusterServiceExternalIpsConfig>
+  serviceExternalIpsConfig;
+
   /// The IP address range of the Kubernetes services in this
   /// cluster, in [CIDR](http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
   /// notation (e.g. `1.2.3.4/29`). Service addresses are typically put in the last
   /// `/16` from the container CIDR.
   late final pulumi.Output<String> servicesIpv4Cidr;
+
   /// Whether to skip refreshing the GKE cluster's inline node pool list during read operations. Setting this to `true` prevents the provider from querying GKE API for node pools, resolving long plan times on clusters with a large number of node pools. **Warning:** When enabled, the cluster's `nodePool` attribute in the Terraform state will remain empty (`[]`), even if node pools exist externally. This flag cannot be set to `true` if you define inline `nodePool` blocks in your configuration; doing so will result in a validation error during plan.
   late final pulumi.Output<bool?> skipNodePoolRefresh;
+
   /// The name or selfLink of the Google Compute Engine
   /// subnetwork in which the cluster's instances are launched.
   late final pulumi.Output<String> subnetwork;
+
   /// ) Configuration for Cloud TPU in this cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterTpuConfig> tpuConfig;
+
   /// The IP address range of the Cloud TPUs in this cluster, in
   /// [CIDR](http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
   /// notation (e.g. `1.2.3.4/29`).
   late final pulumi.Output<String> tpuIpv4CidrBlock;
+
   /// The custom keys configuration of the cluster. Structure is documented below.
   late final pulumi.Output<ClusterUserManagedKeysConfig?> userManagedKeysConfig;
+
   /// Vertical Pod Autoscaling automatically adjusts the resources of pods controlled by it.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterVerticalPodAutoscaling> verticalPodAutoscaling;
+  late final pulumi.Output<ClusterVerticalPodAutoscaling>
+  verticalPodAutoscaling;
+
   /// )
   /// Configuration for [direct-path (via ALTS) with workload identity.](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters#workloadaltsconfig). Structure is documented below.
   late final pulumi.Output<ClusterWorkloadAltsConfig> workloadAltsConfig;
+
   /// Workload Identity allows Kubernetes service accounts to act as a user-managed
   /// [Google IAM Service Account](https://cloud.google.com/iam/docs/service-accounts#user-managed_service_accounts).
   /// Structure is documented below.
-  late final pulumi.Output<ClusterWorkloadIdentityConfig> workloadIdentityConfig;
+  late final pulumi.Output<ClusterWorkloadIdentityConfig>
+  workloadIdentityConfig;
 
   /// Creates a new [Cluster].
   /// [name] The Pulumi resource name.
@@ -1614,43 +1729,132 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    addonsConfig = registerOutput<ClusterAddonsConfig>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:container/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    addonsConfig = registerOutput<ClusterAddonsConfig>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAddonsConfig.fromMap),
+    );
     allowNetAdmin = registerOutput<bool?>('allowNetAdmin');
-    anonymousAuthenticationConfig = registerOutput<ClusterAnonymousAuthenticationConfig>('anonymousAuthenticationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAnonymousAuthenticationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authenticatorGroupsConfig = registerOutput<ClusterAuthenticatorGroupsConfig>('authenticatorGroupsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAuthenticatorGroupsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotClusterPolicyConfig = registerOutput<ClusterAutopilotClusterPolicyConfig>('autopilotClusterPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutopilotClusterPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotPrivilegedAdmissions = registerOutput<List<String>>('autopilotPrivilegedAdmissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>('clusterAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anonymousAuthenticationConfig =
+        registerOutput<ClusterAnonymousAuthenticationConfig>(
+          'anonymousAuthenticationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAnonymousAuthenticationConfig.fromMap,
+          ),
+        );
+    authenticatorGroupsConfig =
+        registerOutput<ClusterAuthenticatorGroupsConfig>(
+          'authenticatorGroupsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAuthenticatorGroupsConfig.fromMap,
+          ),
+        );
+    autopilotClusterPolicyConfig =
+        registerOutput<ClusterAutopilotClusterPolicyConfig>(
+          'autopilotClusterPolicyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAutopilotClusterPolicyConfig.fromMap,
+          ),
+        );
+    autopilotPrivilegedAdmissions = registerOutput<List<String>>(
+      'autopilotPrivilegedAdmissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBinaryAuthorization.fromMap),
+    );
+    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>(
+      'clusterAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterAutoscaling.fromMap),
+    );
     clusterIpv4Cidr = registerOutput<String>('clusterIpv4Cidr');
-    clusterTelemetry = registerOutput<ClusterClusterTelemetry>('clusterTelemetry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterTelemetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    confidentialNodes = registerOutput<ClusterConfidentialNodes>('confidentialNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfidentialNodes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneEndpointsConfig = registerOutput<ClusterControlPlaneEndpointsConfig>('controlPlaneEndpointsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterControlPlaneEndpointsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    costManagementConfig = registerOutput<ClusterCostManagementConfig>('costManagementConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCostManagementConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    databaseEncryption = registerOutput<ClusterDatabaseEncryption>('databaseEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDatabaseEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clusterTelemetry = registerOutput<ClusterClusterTelemetry>(
+      'clusterTelemetry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterTelemetry.fromMap),
+    );
+    confidentialNodes = registerOutput<ClusterConfidentialNodes>(
+      'confidentialNodes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfidentialNodes.fromMap),
+    );
+    controlPlaneEndpointsConfig =
+        registerOutput<ClusterControlPlaneEndpointsConfig>(
+          'controlPlaneEndpointsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterControlPlaneEndpointsConfig.fromMap,
+          ),
+        );
+    costManagementConfig = registerOutput<ClusterCostManagementConfig>(
+      'costManagementConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCostManagementConfig.fromMap),
+    );
+    databaseEncryption = registerOutput<ClusterDatabaseEncryption>(
+      'databaseEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDatabaseEncryption.fromMap),
+    );
     datapathProvider = registerOutput<String>('datapathProvider');
-    dataplaneOptimizationMode = registerOutput<String?>('dataplaneOptimizationMode');
+    dataplaneOptimizationMode = registerOutput<String?>(
+      'dataplaneOptimizationMode',
+    );
     defaultMaxPodsPerNode = registerOutput<int>('defaultMaxPodsPerNode');
-    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>('defaultSnatStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDefaultSnatStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>(
+      'defaultSnatStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDefaultSnatStatus.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
     desiredEmulatedVersion = registerOutput<String?>('desiredEmulatedVersion');
-    disableL4LbFirewallReconciliation = registerOutput<bool?>('disableL4LbFirewallReconciliation');
-    dnsConfig = registerOutput<ClusterDnsConfig?>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    disableL4LbFirewallReconciliation = registerOutput<bool?>(
+      'disableL4LbFirewallReconciliation',
+    );
+    dnsConfig = registerOutput<ClusterDnsConfig?>(
+      'dnsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDnsConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     emulatedVersion = registerOutput<String>('emulatedVersion');
     enableAutopilot = registerOutput<bool?>('enableAutopilot');
-    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>('enableCiliumClusterwideNetworkPolicy');
+    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>(
+      'enableCiliumClusterwideNetworkPolicy',
+    );
     enableFqdnNetworkPolicy = registerOutput<bool?>('enableFqdnNetworkPolicy');
-    enableIntranodeVisibility = registerOutput<bool>('enableIntranodeVisibility');
-    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>('enableK8sBetaApis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnableK8sBetaApis.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enableIntranodeVisibility = registerOutput<bool>(
+      'enableIntranodeVisibility',
+    );
+    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>(
+      'enableK8sBetaApis',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnableK8sBetaApis.fromMap),
+    );
     enableKubernetesAlpha = registerOutput<bool?>('enableKubernetesAlpha');
     enableL4IlbSubsetting = registerOutput<bool>('enableL4IlbSubsetting');
     enableLegacyAbac = registerOutput<bool?>('enableLegacyAbac');
@@ -1658,71 +1862,283 @@ class Cluster extends pulumi.CustomResource {
     enableShieldedNodes = registerOutput<bool?>('enableShieldedNodes');
     enableTpu = registerOutput<bool>('enableTpu');
     endpoint = registerOutput<String>('endpoint');
-    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>('enterpriseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnterpriseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fleet = registerOutput<ClusterFleet?>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>('gatewayApiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGatewayApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>('gkeAutoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGkeAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>('identityServiceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIdentityServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>(
+      'enterpriseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnterpriseConfig.fromMap),
+    );
+    fleet = registerOutput<ClusterFleet?>(
+      'fleet',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ClusterFleet.fromMap),
+    );
+    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>(
+      'gatewayApiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGatewayApiConfig.fromMap),
+    );
+    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>(
+      'gkeAutoUpgradeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGkeAutoUpgradeConfig.fromMap),
+    );
+    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>(
+      'identityServiceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterIdentityServiceConfig.fromMap,
+      ),
+    );
     ignoreNodeCountChanges = registerOutput<bool?>('ignoreNodeCountChanges');
-    inTransitEncryptionConfig = registerOutput<String?>('inTransitEncryptionConfig');
+    inTransitEncryptionConfig = registerOutput<String?>(
+      'inTransitEncryptionConfig',
+    );
     initialNodeCount = registerOutput<int?>('initialNodeCount');
-    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>('ipAllocationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIpAllocationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>(
+      'ipAllocationPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterIpAllocationPolicy.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingConfig.fromMap),
+    );
     loggingService = registerOutput<String>('loggingService');
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedMachineLearningDiagnosticsConfig = registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>('managedMachineLearningDiagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedMachineLearningDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedOpentelemetryConfig = registerOutput<ClusterManagedOpentelemetryConfig>('managedOpentelemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedOpentelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuth = registerOutput<ClusterMasterAuth>('masterAuth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuthorizedNetworksConfig = registerOutput<ClusterMasterAuthorizedNetworksConfig>('masterAuthorizedNetworksConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuthorizedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    managedMachineLearningDiagnosticsConfig =
+        registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>(
+          'managedMachineLearningDiagnosticsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedMachineLearningDiagnosticsConfig.fromMap,
+          ),
+        );
+    managedOpentelemetryConfig =
+        registerOutput<ClusterManagedOpentelemetryConfig>(
+          'managedOpentelemetryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedOpentelemetryConfig.fromMap,
+          ),
+        );
+    masterAuth = registerOutput<ClusterMasterAuth>(
+      'masterAuth',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMasterAuth.fromMap),
+    );
+    masterAuthorizedNetworksConfig =
+        registerOutput<ClusterMasterAuthorizedNetworksConfig>(
+          'masterAuthorizedNetworksConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterMasterAuthorizedNetworksConfig.fromMap,
+          ),
+        );
     masterVersion = registerOutput<String>('masterVersion');
-    meshCertificates = registerOutput<ClusterMeshCertificates>('meshCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMeshCertificates.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meshCertificates = registerOutput<ClusterMeshCertificates>(
+      'meshCertificates',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMeshCertificates.fromMap),
+    );
     minMasterVersion = registerOutput<String?>('minMasterVersion');
-    monitoringConfig = registerOutput<ClusterMonitoringConfig>('monitoringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMonitoringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitoringConfig = registerOutput<ClusterMonitoringConfig>(
+      'monitoringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMonitoringConfig.fromMap),
+    );
     monitoringService = registerOutput<String>('monitoringService');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
-    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>('networkPerformanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkPolicy = registerOutput<ClusterNetworkPolicy?>('networkPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>(
+      'networkPerformanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterNetworkPerformanceConfig.fromMap,
+      ),
+    );
+    networkPolicy = registerOutput<ClusterNetworkPolicy?>(
+      'networkPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkPolicy.fromMap),
+    );
     networkingMode = registerOutput<String>('networkingMode');
-    nodeConfig = registerOutput<ClusterNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>('nodeCreationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeCreationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeLocations = registerOutput<List<String>>('nodeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>('nodePoolAutoConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolAutoConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>('nodePoolDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<ClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodePool>(guardedValue, (value) => ClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeConfig = registerOutput<ClusterNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeConfig.fromMap),
+    );
+    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>(
+      'nodeCreationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeCreationConfig.fromMap),
+    );
+    nodeLocations = registerOutput<List<String>>(
+      'nodeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>(
+      'nodePoolAutoConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolAutoConfig.fromMap),
+    );
+    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>(
+      'nodePoolDefaults',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolDefaults.fromMap),
+    );
+    nodePools = registerOutput<List<ClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodePool.fromMap),
+      ),
+    );
     nodeVersion = registerOutput<String>('nodeVersion');
-    notificationConfig = registerOutput<ClusterNotificationConfig>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfig = registerOutput<ClusterNotificationConfig>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNotificationConfig.fromMap),
+    );
     operation = registerOutput<String>('operation');
-    podAutoscaling = registerOutput<ClusterPodAutoscaling>('podAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>('podSecurityPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodSecurityPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>('privateClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPrivateClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    podAutoscaling = registerOutput<ClusterPodAutoscaling>(
+      'podAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPodAutoscaling.fromMap),
+    );
+    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>(
+      'podSecurityPolicyConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterPodSecurityPolicyConfig.fromMap,
+      ),
+    );
+    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>(
+      'privateClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPrivateClusterConfig.fromMap),
+    );
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
-    protectConfig = registerOutput<ClusterProtectConfig>('protectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterProtectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>('rbacBindingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRbacBindingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    releaseChannel = registerOutput<ClusterReleaseChannel>('releaseChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReleaseChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protectConfig = registerOutput<ClusterProtectConfig>(
+      'protectConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterProtectConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>(
+      'rbacBindingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRbacBindingConfig.fromMap),
+    );
+    releaseChannel = registerOutput<ClusterReleaseChannel>(
+      'releaseChannel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterReleaseChannel.fromMap),
+    );
     removeDefaultNodePool = registerOutput<bool?>('removeDefaultNodePool');
-    resourceLabels = registerOutput<Map<String, String>?>('resourceLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    resourceUsageExportConfig = registerOutput<ClusterResourceUsageExportConfig?>('resourceUsageExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterResourceUsageExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>('rollbackSafeUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRollbackSafeUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>('scheduleUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScheduleUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>('secretManagerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretManagerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>('secretSyncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>('securityPostureConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecurityPostureConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceLabels = registerOutput<Map<String, String>?>(
+      'resourceLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    resourceUsageExportConfig =
+        registerOutput<ClusterResourceUsageExportConfig?>(
+          'resourceUsageExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterResourceUsageExportConfig.fromMap,
+          ),
+        );
+    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>(
+      'rollbackSafeUpgrade',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRollbackSafeUpgrade.fromMap),
+    );
+    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>(
+      'scheduleUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterScheduleUpgradeConfig.fromMap,
+      ),
+    );
+    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>(
+      'secretManagerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretManagerConfig.fromMap),
+    );
+    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>(
+      'secretSyncConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretSyncConfig.fromMap),
+    );
+    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>(
+      'securityPostureConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterSecurityPostureConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>('serviceExternalIpsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceExternalIpsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>(
+      'serviceExternalIpsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceExternalIpsConfig.fromMap,
+      ),
+    );
     servicesIpv4Cidr = registerOutput<String>('servicesIpv4Cidr');
     skipNodePoolRefresh = registerOutput<bool?>('skipNodePoolRefresh');
     subnetwork = registerOutput<String>('subnetwork');
-    tpuConfig = registerOutput<ClusterTpuConfig>('tpuConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTpuConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpuConfig = registerOutput<ClusterTpuConfig>(
+      'tpuConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTpuConfig.fromMap),
+    );
     tpuIpv4CidrBlock = registerOutput<String>('tpuIpv4CidrBlock');
-    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>('userManagedKeysConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUserManagedKeysConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>('verticalPodAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVerticalPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>('workloadAltsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadAltsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>('workloadIdentityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadIdentityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>(
+      'userManagedKeysConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterUserManagedKeysConfig.fromMap,
+      ),
+    );
+    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>(
+      'verticalPodAutoscaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterVerticalPodAutoscaling.fromMap,
+      ),
+    );
+    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>(
+      'workloadAltsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterWorkloadAltsConfig.fromMap),
+    );
+    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>(
+      'workloadIdentityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterWorkloadIdentityConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -1744,42 +2160,131 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addonsConfig = registerOutput<ClusterAddonsConfig>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:container/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addonsConfig = registerOutput<ClusterAddonsConfig>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAddonsConfig.fromMap),
+    );
     allowNetAdmin = registerOutput<bool?>('allowNetAdmin');
-    anonymousAuthenticationConfig = registerOutput<ClusterAnonymousAuthenticationConfig>('anonymousAuthenticationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAnonymousAuthenticationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authenticatorGroupsConfig = registerOutput<ClusterAuthenticatorGroupsConfig>('authenticatorGroupsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAuthenticatorGroupsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotClusterPolicyConfig = registerOutput<ClusterAutopilotClusterPolicyConfig>('autopilotClusterPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutopilotClusterPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotPrivilegedAdmissions = registerOutput<List<String>>('autopilotPrivilegedAdmissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>('clusterAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anonymousAuthenticationConfig =
+        registerOutput<ClusterAnonymousAuthenticationConfig>(
+          'anonymousAuthenticationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAnonymousAuthenticationConfig.fromMap,
+          ),
+        );
+    authenticatorGroupsConfig =
+        registerOutput<ClusterAuthenticatorGroupsConfig>(
+          'authenticatorGroupsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAuthenticatorGroupsConfig.fromMap,
+          ),
+        );
+    autopilotClusterPolicyConfig =
+        registerOutput<ClusterAutopilotClusterPolicyConfig>(
+          'autopilotClusterPolicyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAutopilotClusterPolicyConfig.fromMap,
+          ),
+        );
+    autopilotPrivilegedAdmissions = registerOutput<List<String>>(
+      'autopilotPrivilegedAdmissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBinaryAuthorization.fromMap),
+    );
+    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>(
+      'clusterAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterAutoscaling.fromMap),
+    );
     clusterIpv4Cidr = registerOutput<String>('clusterIpv4Cidr');
-    clusterTelemetry = registerOutput<ClusterClusterTelemetry>('clusterTelemetry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterTelemetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    confidentialNodes = registerOutput<ClusterConfidentialNodes>('confidentialNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfidentialNodes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneEndpointsConfig = registerOutput<ClusterControlPlaneEndpointsConfig>('controlPlaneEndpointsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterControlPlaneEndpointsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    costManagementConfig = registerOutput<ClusterCostManagementConfig>('costManagementConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCostManagementConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    databaseEncryption = registerOutput<ClusterDatabaseEncryption>('databaseEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDatabaseEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clusterTelemetry = registerOutput<ClusterClusterTelemetry>(
+      'clusterTelemetry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterTelemetry.fromMap),
+    );
+    confidentialNodes = registerOutput<ClusterConfidentialNodes>(
+      'confidentialNodes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfidentialNodes.fromMap),
+    );
+    controlPlaneEndpointsConfig =
+        registerOutput<ClusterControlPlaneEndpointsConfig>(
+          'controlPlaneEndpointsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterControlPlaneEndpointsConfig.fromMap,
+          ),
+        );
+    costManagementConfig = registerOutput<ClusterCostManagementConfig>(
+      'costManagementConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCostManagementConfig.fromMap),
+    );
+    databaseEncryption = registerOutput<ClusterDatabaseEncryption>(
+      'databaseEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDatabaseEncryption.fromMap),
+    );
     datapathProvider = registerOutput<String>('datapathProvider');
-    dataplaneOptimizationMode = registerOutput<String?>('dataplaneOptimizationMode');
+    dataplaneOptimizationMode = registerOutput<String?>(
+      'dataplaneOptimizationMode',
+    );
     defaultMaxPodsPerNode = registerOutput<int>('defaultMaxPodsPerNode');
-    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>('defaultSnatStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDefaultSnatStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>(
+      'defaultSnatStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDefaultSnatStatus.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
     desiredEmulatedVersion = registerOutput<String?>('desiredEmulatedVersion');
-    disableL4LbFirewallReconciliation = registerOutput<bool?>('disableL4LbFirewallReconciliation');
-    dnsConfig = registerOutput<ClusterDnsConfig?>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    disableL4LbFirewallReconciliation = registerOutput<bool?>(
+      'disableL4LbFirewallReconciliation',
+    );
+    dnsConfig = registerOutput<ClusterDnsConfig?>(
+      'dnsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDnsConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     emulatedVersion = registerOutput<String>('emulatedVersion');
     enableAutopilot = registerOutput<bool?>('enableAutopilot');
-    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>('enableCiliumClusterwideNetworkPolicy');
+    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>(
+      'enableCiliumClusterwideNetworkPolicy',
+    );
     enableFqdnNetworkPolicy = registerOutput<bool?>('enableFqdnNetworkPolicy');
-    enableIntranodeVisibility = registerOutput<bool>('enableIntranodeVisibility');
-    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>('enableK8sBetaApis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnableK8sBetaApis.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enableIntranodeVisibility = registerOutput<bool>(
+      'enableIntranodeVisibility',
+    );
+    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>(
+      'enableK8sBetaApis',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnableK8sBetaApis.fromMap),
+    );
     enableKubernetesAlpha = registerOutput<bool?>('enableKubernetesAlpha');
     enableL4IlbSubsetting = registerOutput<bool>('enableL4IlbSubsetting');
     enableLegacyAbac = registerOutput<bool?>('enableLegacyAbac');
@@ -1787,71 +2292,283 @@ class Cluster extends pulumi.CustomResource {
     enableShieldedNodes = registerOutput<bool?>('enableShieldedNodes');
     enableTpu = registerOutput<bool>('enableTpu');
     endpoint = registerOutput<String>('endpoint');
-    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>('enterpriseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnterpriseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fleet = registerOutput<ClusterFleet?>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>('gatewayApiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGatewayApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>('gkeAutoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGkeAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>('identityServiceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIdentityServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>(
+      'enterpriseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnterpriseConfig.fromMap),
+    );
+    fleet = registerOutput<ClusterFleet?>(
+      'fleet',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ClusterFleet.fromMap),
+    );
+    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>(
+      'gatewayApiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGatewayApiConfig.fromMap),
+    );
+    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>(
+      'gkeAutoUpgradeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGkeAutoUpgradeConfig.fromMap),
+    );
+    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>(
+      'identityServiceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterIdentityServiceConfig.fromMap,
+      ),
+    );
     ignoreNodeCountChanges = registerOutput<bool?>('ignoreNodeCountChanges');
-    inTransitEncryptionConfig = registerOutput<String?>('inTransitEncryptionConfig');
+    inTransitEncryptionConfig = registerOutput<String?>(
+      'inTransitEncryptionConfig',
+    );
     initialNodeCount = registerOutput<int?>('initialNodeCount');
-    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>('ipAllocationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIpAllocationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>(
+      'ipAllocationPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterIpAllocationPolicy.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingConfig.fromMap),
+    );
     loggingService = registerOutput<String>('loggingService');
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedMachineLearningDiagnosticsConfig = registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>('managedMachineLearningDiagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedMachineLearningDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedOpentelemetryConfig = registerOutput<ClusterManagedOpentelemetryConfig>('managedOpentelemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedOpentelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuth = registerOutput<ClusterMasterAuth>('masterAuth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuthorizedNetworksConfig = registerOutput<ClusterMasterAuthorizedNetworksConfig>('masterAuthorizedNetworksConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuthorizedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    managedMachineLearningDiagnosticsConfig =
+        registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>(
+          'managedMachineLearningDiagnosticsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedMachineLearningDiagnosticsConfig.fromMap,
+          ),
+        );
+    managedOpentelemetryConfig =
+        registerOutput<ClusterManagedOpentelemetryConfig>(
+          'managedOpentelemetryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedOpentelemetryConfig.fromMap,
+          ),
+        );
+    masterAuth = registerOutput<ClusterMasterAuth>(
+      'masterAuth',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMasterAuth.fromMap),
+    );
+    masterAuthorizedNetworksConfig =
+        registerOutput<ClusterMasterAuthorizedNetworksConfig>(
+          'masterAuthorizedNetworksConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterMasterAuthorizedNetworksConfig.fromMap,
+          ),
+        );
     masterVersion = registerOutput<String>('masterVersion');
-    meshCertificates = registerOutput<ClusterMeshCertificates>('meshCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMeshCertificates.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meshCertificates = registerOutput<ClusterMeshCertificates>(
+      'meshCertificates',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMeshCertificates.fromMap),
+    );
     minMasterVersion = registerOutput<String?>('minMasterVersion');
-    monitoringConfig = registerOutput<ClusterMonitoringConfig>('monitoringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMonitoringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitoringConfig = registerOutput<ClusterMonitoringConfig>(
+      'monitoringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMonitoringConfig.fromMap),
+    );
     monitoringService = registerOutput<String>('monitoringService');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
-    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>('networkPerformanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkPolicy = registerOutput<ClusterNetworkPolicy?>('networkPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>(
+      'networkPerformanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterNetworkPerformanceConfig.fromMap,
+      ),
+    );
+    networkPolicy = registerOutput<ClusterNetworkPolicy?>(
+      'networkPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkPolicy.fromMap),
+    );
     networkingMode = registerOutput<String>('networkingMode');
-    nodeConfig = registerOutput<ClusterNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>('nodeCreationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeCreationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeLocations = registerOutput<List<String>>('nodeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>('nodePoolAutoConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolAutoConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>('nodePoolDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<ClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodePool>(guardedValue, (value) => ClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeConfig = registerOutput<ClusterNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeConfig.fromMap),
+    );
+    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>(
+      'nodeCreationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeCreationConfig.fromMap),
+    );
+    nodeLocations = registerOutput<List<String>>(
+      'nodeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>(
+      'nodePoolAutoConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolAutoConfig.fromMap),
+    );
+    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>(
+      'nodePoolDefaults',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolDefaults.fromMap),
+    );
+    nodePools = registerOutput<List<ClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodePool.fromMap),
+      ),
+    );
     nodeVersion = registerOutput<String>('nodeVersion');
-    notificationConfig = registerOutput<ClusterNotificationConfig>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfig = registerOutput<ClusterNotificationConfig>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNotificationConfig.fromMap),
+    );
     operation = registerOutput<String>('operation');
-    podAutoscaling = registerOutput<ClusterPodAutoscaling>('podAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>('podSecurityPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodSecurityPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>('privateClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPrivateClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    podAutoscaling = registerOutput<ClusterPodAutoscaling>(
+      'podAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPodAutoscaling.fromMap),
+    );
+    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>(
+      'podSecurityPolicyConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterPodSecurityPolicyConfig.fromMap,
+      ),
+    );
+    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>(
+      'privateClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPrivateClusterConfig.fromMap),
+    );
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
-    protectConfig = registerOutput<ClusterProtectConfig>('protectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterProtectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>('rbacBindingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRbacBindingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    releaseChannel = registerOutput<ClusterReleaseChannel>('releaseChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReleaseChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protectConfig = registerOutput<ClusterProtectConfig>(
+      'protectConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterProtectConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>(
+      'rbacBindingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRbacBindingConfig.fromMap),
+    );
+    releaseChannel = registerOutput<ClusterReleaseChannel>(
+      'releaseChannel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterReleaseChannel.fromMap),
+    );
     removeDefaultNodePool = registerOutput<bool?>('removeDefaultNodePool');
-    resourceLabels = registerOutput<Map<String, String>?>('resourceLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    resourceUsageExportConfig = registerOutput<ClusterResourceUsageExportConfig?>('resourceUsageExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterResourceUsageExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>('rollbackSafeUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRollbackSafeUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>('scheduleUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScheduleUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>('secretManagerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretManagerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>('secretSyncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>('securityPostureConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecurityPostureConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceLabels = registerOutput<Map<String, String>?>(
+      'resourceLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    resourceUsageExportConfig =
+        registerOutput<ClusterResourceUsageExportConfig?>(
+          'resourceUsageExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterResourceUsageExportConfig.fromMap,
+          ),
+        );
+    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>(
+      'rollbackSafeUpgrade',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRollbackSafeUpgrade.fromMap),
+    );
+    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>(
+      'scheduleUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterScheduleUpgradeConfig.fromMap,
+      ),
+    );
+    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>(
+      'secretManagerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretManagerConfig.fromMap),
+    );
+    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>(
+      'secretSyncConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretSyncConfig.fromMap),
+    );
+    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>(
+      'securityPostureConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterSecurityPostureConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>('serviceExternalIpsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceExternalIpsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>(
+      'serviceExternalIpsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceExternalIpsConfig.fromMap,
+      ),
+    );
     servicesIpv4Cidr = registerOutput<String>('servicesIpv4Cidr');
     skipNodePoolRefresh = registerOutput<bool?>('skipNodePoolRefresh');
     subnetwork = registerOutput<String>('subnetwork');
-    tpuConfig = registerOutput<ClusterTpuConfig>('tpuConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTpuConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpuConfig = registerOutput<ClusterTpuConfig>(
+      'tpuConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTpuConfig.fromMap),
+    );
     tpuIpv4CidrBlock = registerOutput<String>('tpuIpv4CidrBlock');
-    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>('userManagedKeysConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUserManagedKeysConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>('verticalPodAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVerticalPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>('workloadAltsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadAltsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>('workloadIdentityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadIdentityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>(
+      'userManagedKeysConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterUserManagedKeysConfig.fromMap,
+      ),
+    );
+    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>(
+      'verticalPodAutoscaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterVerticalPodAutoscaling.fromMap,
+      ),
+    );
+    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>(
+      'workloadAltsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterWorkloadAltsConfig.fromMap),
+    );
+    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>(
+      'workloadIdentityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterWorkloadIdentityConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -1861,40 +2578,129 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    addonsConfig = registerOutput<ClusterAddonsConfig>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    addonsConfig = registerOutput<ClusterAddonsConfig>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAddonsConfig.fromMap),
+    );
     allowNetAdmin = registerOutput<bool?>('allowNetAdmin');
-    anonymousAuthenticationConfig = registerOutput<ClusterAnonymousAuthenticationConfig>('anonymousAuthenticationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAnonymousAuthenticationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authenticatorGroupsConfig = registerOutput<ClusterAuthenticatorGroupsConfig>('authenticatorGroupsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAuthenticatorGroupsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotClusterPolicyConfig = registerOutput<ClusterAutopilotClusterPolicyConfig>('autopilotClusterPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutopilotClusterPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autopilotPrivilegedAdmissions = registerOutput<List<String>>('autopilotPrivilegedAdmissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>('clusterAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    anonymousAuthenticationConfig =
+        registerOutput<ClusterAnonymousAuthenticationConfig>(
+          'anonymousAuthenticationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAnonymousAuthenticationConfig.fromMap,
+          ),
+        );
+    authenticatorGroupsConfig =
+        registerOutput<ClusterAuthenticatorGroupsConfig>(
+          'authenticatorGroupsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAuthenticatorGroupsConfig.fromMap,
+          ),
+        );
+    autopilotClusterPolicyConfig =
+        registerOutput<ClusterAutopilotClusterPolicyConfig>(
+          'autopilotClusterPolicyConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterAutopilotClusterPolicyConfig.fromMap,
+          ),
+        );
+    autopilotPrivilegedAdmissions = registerOutput<List<String>>(
+      'autopilotPrivilegedAdmissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ClusterBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBinaryAuthorization.fromMap),
+    );
+    clusterAutoscaling = registerOutput<ClusterClusterAutoscaling>(
+      'clusterAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterAutoscaling.fromMap),
+    );
     clusterIpv4Cidr = registerOutput<String>('clusterIpv4Cidr');
-    clusterTelemetry = registerOutput<ClusterClusterTelemetry>('clusterTelemetry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterTelemetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    confidentialNodes = registerOutput<ClusterConfidentialNodes>('confidentialNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfidentialNodes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    controlPlaneEndpointsConfig = registerOutput<ClusterControlPlaneEndpointsConfig>('controlPlaneEndpointsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterControlPlaneEndpointsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    costManagementConfig = registerOutput<ClusterCostManagementConfig>('costManagementConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCostManagementConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    databaseEncryption = registerOutput<ClusterDatabaseEncryption>('databaseEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDatabaseEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clusterTelemetry = registerOutput<ClusterClusterTelemetry>(
+      'clusterTelemetry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterTelemetry.fromMap),
+    );
+    confidentialNodes = registerOutput<ClusterConfidentialNodes>(
+      'confidentialNodes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfidentialNodes.fromMap),
+    );
+    controlPlaneEndpointsConfig =
+        registerOutput<ClusterControlPlaneEndpointsConfig>(
+          'controlPlaneEndpointsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterControlPlaneEndpointsConfig.fromMap,
+          ),
+        );
+    costManagementConfig = registerOutput<ClusterCostManagementConfig>(
+      'costManagementConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCostManagementConfig.fromMap),
+    );
+    databaseEncryption = registerOutput<ClusterDatabaseEncryption>(
+      'databaseEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDatabaseEncryption.fromMap),
+    );
     datapathProvider = registerOutput<String>('datapathProvider');
-    dataplaneOptimizationMode = registerOutput<String?>('dataplaneOptimizationMode');
+    dataplaneOptimizationMode = registerOutput<String?>(
+      'dataplaneOptimizationMode',
+    );
     defaultMaxPodsPerNode = registerOutput<int>('defaultMaxPodsPerNode');
-    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>('defaultSnatStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDefaultSnatStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSnatStatus = registerOutput<ClusterDefaultSnatStatus>(
+      'defaultSnatStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDefaultSnatStatus.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
     desiredEmulatedVersion = registerOutput<String?>('desiredEmulatedVersion');
-    disableL4LbFirewallReconciliation = registerOutput<bool?>('disableL4LbFirewallReconciliation');
-    dnsConfig = registerOutput<ClusterDnsConfig?>('dnsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDnsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    disableL4LbFirewallReconciliation = registerOutput<bool?>(
+      'disableL4LbFirewallReconciliation',
+    );
+    dnsConfig = registerOutput<ClusterDnsConfig?>(
+      'dnsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDnsConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     emulatedVersion = registerOutput<String>('emulatedVersion');
     enableAutopilot = registerOutput<bool?>('enableAutopilot');
-    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>('enableCiliumClusterwideNetworkPolicy');
+    enableCiliumClusterwideNetworkPolicy = registerOutput<bool?>(
+      'enableCiliumClusterwideNetworkPolicy',
+    );
     enableFqdnNetworkPolicy = registerOutput<bool?>('enableFqdnNetworkPolicy');
-    enableIntranodeVisibility = registerOutput<bool>('enableIntranodeVisibility');
-    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>('enableK8sBetaApis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnableK8sBetaApis.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enableIntranodeVisibility = registerOutput<bool>(
+      'enableIntranodeVisibility',
+    );
+    enableK8sBetaApis = registerOutput<ClusterEnableK8sBetaApis?>(
+      'enableK8sBetaApis',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnableK8sBetaApis.fromMap),
+    );
     enableKubernetesAlpha = registerOutput<bool?>('enableKubernetesAlpha');
     enableL4IlbSubsetting = registerOutput<bool>('enableL4IlbSubsetting');
     enableLegacyAbac = registerOutput<bool?>('enableLegacyAbac');
@@ -1902,70 +2708,282 @@ class Cluster extends pulumi.CustomResource {
     enableShieldedNodes = registerOutput<bool?>('enableShieldedNodes');
     enableTpu = registerOutput<bool>('enableTpu');
     endpoint = registerOutput<String>('endpoint');
-    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>('enterpriseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEnterpriseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fleet = registerOutput<ClusterFleet?>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>('gatewayApiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGatewayApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>('gkeAutoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGkeAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>('identityServiceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIdentityServiceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enterpriseConfig = registerOutput<ClusterEnterpriseConfig>(
+      'enterpriseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEnterpriseConfig.fromMap),
+    );
+    fleet = registerOutput<ClusterFleet?>(
+      'fleet',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ClusterFleet.fromMap),
+    );
+    gatewayApiConfig = registerOutput<ClusterGatewayApiConfig>(
+      'gatewayApiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGatewayApiConfig.fromMap),
+    );
+    gkeAutoUpgradeConfig = registerOutput<ClusterGkeAutoUpgradeConfig>(
+      'gkeAutoUpgradeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGkeAutoUpgradeConfig.fromMap),
+    );
+    identityServiceConfig = registerOutput<ClusterIdentityServiceConfig>(
+      'identityServiceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterIdentityServiceConfig.fromMap,
+      ),
+    );
     ignoreNodeCountChanges = registerOutput<bool?>('ignoreNodeCountChanges');
-    inTransitEncryptionConfig = registerOutput<String?>('inTransitEncryptionConfig');
+    inTransitEncryptionConfig = registerOutput<String?>(
+      'inTransitEncryptionConfig',
+    );
     initialNodeCount = registerOutput<int?>('initialNodeCount');
-    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>('ipAllocationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterIpAllocationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipAllocationPolicy = registerOutput<ClusterIpAllocationPolicy>(
+      'ipAllocationPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterIpAllocationPolicy.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingConfig.fromMap),
+    );
     loggingService = registerOutput<String>('loggingService');
-    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedMachineLearningDiagnosticsConfig = registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>('managedMachineLearningDiagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedMachineLearningDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedOpentelemetryConfig = registerOutput<ClusterManagedOpentelemetryConfig>('managedOpentelemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterManagedOpentelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuth = registerOutput<ClusterMasterAuth>('masterAuth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    masterAuthorizedNetworksConfig = registerOutput<ClusterMasterAuthorizedNetworksConfig>('masterAuthorizedNetworksConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMasterAuthorizedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<ClusterMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMaintenancePolicy.fromMap),
+    );
+    managedMachineLearningDiagnosticsConfig =
+        registerOutput<ClusterManagedMachineLearningDiagnosticsConfig>(
+          'managedMachineLearningDiagnosticsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedMachineLearningDiagnosticsConfig.fromMap,
+          ),
+        );
+    managedOpentelemetryConfig =
+        registerOutput<ClusterManagedOpentelemetryConfig>(
+          'managedOpentelemetryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterManagedOpentelemetryConfig.fromMap,
+          ),
+        );
+    masterAuth = registerOutput<ClusterMasterAuth>(
+      'masterAuth',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMasterAuth.fromMap),
+    );
+    masterAuthorizedNetworksConfig =
+        registerOutput<ClusterMasterAuthorizedNetworksConfig>(
+          'masterAuthorizedNetworksConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterMasterAuthorizedNetworksConfig.fromMap,
+          ),
+        );
     masterVersion = registerOutput<String>('masterVersion');
-    meshCertificates = registerOutput<ClusterMeshCertificates>('meshCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMeshCertificates.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meshCertificates = registerOutput<ClusterMeshCertificates>(
+      'meshCertificates',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMeshCertificates.fromMap),
+    );
     minMasterVersion = registerOutput<String?>('minMasterVersion');
-    monitoringConfig = registerOutput<ClusterMonitoringConfig>('monitoringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMonitoringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitoringConfig = registerOutput<ClusterMonitoringConfig>(
+      'monitoringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterMonitoringConfig.fromMap),
+    );
     monitoringService = registerOutput<String>('monitoringService');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
-    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>('networkPerformanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkPolicy = registerOutput<ClusterNetworkPolicy?>('networkPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkPerformanceConfig = registerOutput<ClusterNetworkPerformanceConfig?>(
+      'networkPerformanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterNetworkPerformanceConfig.fromMap,
+      ),
+    );
+    networkPolicy = registerOutput<ClusterNetworkPolicy?>(
+      'networkPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkPolicy.fromMap),
+    );
     networkingMode = registerOutput<String>('networkingMode');
-    nodeConfig = registerOutput<ClusterNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>('nodeCreationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodeCreationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodeLocations = registerOutput<List<String>>('nodeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>('nodePoolAutoConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolAutoConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>('nodePoolDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNodePoolDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePools = registerOutput<List<ClusterNodePool>>('nodePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodePool>(guardedValue, (value) => ClusterNodePool.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeConfig = registerOutput<ClusterNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeConfig.fromMap),
+    );
+    nodeCreationConfig = registerOutput<ClusterNodeCreationConfig>(
+      'nodeCreationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodeCreationConfig.fromMap),
+    );
+    nodeLocations = registerOutput<List<String>>(
+      'nodeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    nodePoolAutoConfig = registerOutput<ClusterNodePoolAutoConfig>(
+      'nodePoolAutoConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolAutoConfig.fromMap),
+    );
+    nodePoolDefaults = registerOutput<ClusterNodePoolDefaults>(
+      'nodePoolDefaults',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNodePoolDefaults.fromMap),
+    );
+    nodePools = registerOutput<List<ClusterNodePool>>(
+      'nodePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodePool.fromMap),
+      ),
+    );
     nodeVersion = registerOutput<String>('nodeVersion');
-    notificationConfig = registerOutput<ClusterNotificationConfig>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfig = registerOutput<ClusterNotificationConfig>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNotificationConfig.fromMap),
+    );
     operation = registerOutput<String>('operation');
-    podAutoscaling = registerOutput<ClusterPodAutoscaling>('podAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>('podSecurityPolicyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPodSecurityPolicyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>('privateClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPrivateClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    podAutoscaling = registerOutput<ClusterPodAutoscaling>(
+      'podAutoscaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPodAutoscaling.fromMap),
+    );
+    podSecurityPolicyConfig = registerOutput<ClusterPodSecurityPolicyConfig?>(
+      'podSecurityPolicyConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterPodSecurityPolicyConfig.fromMap,
+      ),
+    );
+    privateClusterConfig = registerOutput<ClusterPrivateClusterConfig>(
+      'privateClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPrivateClusterConfig.fromMap),
+    );
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
-    protectConfig = registerOutput<ClusterProtectConfig>('protectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterProtectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>('rbacBindingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRbacBindingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    releaseChannel = registerOutput<ClusterReleaseChannel>('releaseChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReleaseChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protectConfig = registerOutput<ClusterProtectConfig>(
+      'protectConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterProtectConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rbacBindingConfig = registerOutput<ClusterRbacBindingConfig>(
+      'rbacBindingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRbacBindingConfig.fromMap),
+    );
+    releaseChannel = registerOutput<ClusterReleaseChannel>(
+      'releaseChannel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterReleaseChannel.fromMap),
+    );
     removeDefaultNodePool = registerOutput<bool?>('removeDefaultNodePool');
-    resourceLabels = registerOutput<Map<String, String>?>('resourceLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    resourceUsageExportConfig = registerOutput<ClusterResourceUsageExportConfig?>('resourceUsageExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterResourceUsageExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>('rollbackSafeUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRollbackSafeUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>('scheduleUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterScheduleUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>('secretManagerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretManagerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>('secretSyncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecretSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>('securityPostureConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecurityPostureConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceLabels = registerOutput<Map<String, String>?>(
+      'resourceLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    resourceUsageExportConfig =
+        registerOutput<ClusterResourceUsageExportConfig?>(
+          'resourceUsageExportConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterResourceUsageExportConfig.fromMap,
+          ),
+        );
+    rollbackSafeUpgrade = registerOutput<ClusterRollbackSafeUpgrade?>(
+      'rollbackSafeUpgrade',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRollbackSafeUpgrade.fromMap),
+    );
+    scheduleUpgradeConfig = registerOutput<ClusterScheduleUpgradeConfig>(
+      'scheduleUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterScheduleUpgradeConfig.fromMap,
+      ),
+    );
+    secretManagerConfig = registerOutput<ClusterSecretManagerConfig?>(
+      'secretManagerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretManagerConfig.fromMap),
+    );
+    secretSyncConfig = registerOutput<ClusterSecretSyncConfig?>(
+      'secretSyncConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecretSyncConfig.fromMap),
+    );
+    securityPostureConfig = registerOutput<ClusterSecurityPostureConfig>(
+      'securityPostureConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterSecurityPostureConfig.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>('serviceExternalIpsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceExternalIpsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceExternalIpsConfig = registerOutput<ClusterServiceExternalIpsConfig>(
+      'serviceExternalIpsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceExternalIpsConfig.fromMap,
+      ),
+    );
     servicesIpv4Cidr = registerOutput<String>('servicesIpv4Cidr');
     skipNodePoolRefresh = registerOutput<bool?>('skipNodePoolRefresh');
     subnetwork = registerOutput<String>('subnetwork');
-    tpuConfig = registerOutput<ClusterTpuConfig>('tpuConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTpuConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tpuConfig = registerOutput<ClusterTpuConfig>(
+      'tpuConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTpuConfig.fromMap),
+    );
     tpuIpv4CidrBlock = registerOutput<String>('tpuIpv4CidrBlock');
-    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>('userManagedKeysConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUserManagedKeysConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>('verticalPodAutoscaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVerticalPodAutoscaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>('workloadAltsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadAltsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>('workloadIdentityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterWorkloadIdentityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userManagedKeysConfig = registerOutput<ClusterUserManagedKeysConfig?>(
+      'userManagedKeysConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterUserManagedKeysConfig.fromMap,
+      ),
+    );
+    verticalPodAutoscaling = registerOutput<ClusterVerticalPodAutoscaling>(
+      'verticalPodAutoscaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterVerticalPodAutoscaling.fromMap,
+      ),
+    );
+    workloadAltsConfig = registerOutput<ClusterWorkloadAltsConfig>(
+      'workloadAltsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterWorkloadAltsConfig.fromMap),
+    );
+    workloadIdentityConfig = registerOutput<ClusterWorkloadIdentityConfig>(
+      'workloadIdentityConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterWorkloadIdentityConfig.fromMap,
+      ),
+    );
   }
 }

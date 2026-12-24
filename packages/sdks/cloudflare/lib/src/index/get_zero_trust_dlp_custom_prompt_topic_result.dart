@@ -1,44 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustDlpCustomPromptTopic.
-class GetZeroTrustDlpCustomPromptTopicResult {
-  final String? accountId;
-  final String? createdAt;
-  final String? description;
-  final bool? enabled;
-  final String? entryId;
+class const GetZeroTrustDlpCustomPromptTopicResult({
+  final String? accountId,
+  final String? createdAt,
+  final String? description,
+  final bool? enabled,
+  final String? entryId,
+
   /// The ID of this resource.
-  final String? id;
-  final String? name;
-  final String? profileId;
-  final String? topic;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustDlpCustomPromptTopicResult].
-  /// [accountId] Optional.
-  /// [createdAt] Optional.
-  /// [description] Optional.
-  /// [enabled] Optional.
-  /// [entryId] Optional.
-  /// [id] The ID of this resource.
-  /// [name] Optional.
-  /// [profileId] Optional.
-  /// [topic] Optional.
-  /// [updatedAt] Optional.
-  const GetZeroTrustDlpCustomPromptTopicResult({
-    this.accountId,
-    this.createdAt,
-    this.description,
-    this.enabled,
-    this.entryId,
-    this.id,
-    this.name,
-    this.profileId,
-    this.topic,
-    this.updatedAt,
-  });
-
+  final String? id,
+  final String? name,
+  final String? profileId,
+  final String? topic,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -54,18 +32,21 @@ class GetZeroTrustDlpCustomPromptTopicResult {
     };
   }
 
-  factory GetZeroTrustDlpCustomPromptTopicResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpCustomPromptTopicResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      entryId: (() { final guardedValue = map['entryId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      profileId: (() { final guardedValue = map['profileId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      topic: (() { final guardedValue = map['topic']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      entryId: pulumi.decodeOptional(map['entryId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      profileId: pulumi.decodeOptional(map['profileId'], pulumi.decodeString),
+      topic: pulumi.decodeOptional(map['topic'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

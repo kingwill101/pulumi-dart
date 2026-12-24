@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAutomatedBackupPolicyTimeBasedRetention {
+class const GetClusterAutomatedBackupPolicyTimeBasedRetention({
   /// The retention period.
   /// A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s".
-  final pulumi.Input<String> retentionPeriod;
-
-  /// Creates a new [GetClusterAutomatedBackupPolicyTimeBasedRetention].
-  /// [retentionPeriod] The retention period.
-  const GetClusterAutomatedBackupPolicyTimeBasedRetention({
-    required this.retentionPeriod,
-  });
-
+  required final pulumi.Input<String> retentionPeriod,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'retentionPeriod': retentionPeriod,
-    };
+    return <String, dynamic>{'retentionPeriod': retentionPeriod};
   }
 
-  factory GetClusterAutomatedBackupPolicyTimeBasedRetention.fromMap(Map<String, dynamic> map) {
-    return GetClusterAutomatedBackupPolicyTimeBasedRetention(
-      retentionPeriod: pulumi.Input.fromValue(map['retentionPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retentionPeriod: pulumi.decodeInput(
+        map['retentionPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

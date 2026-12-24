@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_allow_policy_args.dart';
 import 'email_security_allow_policy_state.dart';
 
@@ -208,26 +209,36 @@ class EmailSecurityAllowPolicy extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String?> comments;
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration.
   late final pulumi.Output<String?> expiresAt;
+
   /// Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply.
   late final pulumi.Output<bool> isAcceptableSender;
+
   /// Bypasses all detections for messages to this recipient.
   late final pulumi.Output<bool> isExemptRecipient;
+
   /// Deprecated as of July 1, 2025. Use `isExemptRecipient` instead. End of life: July 1, 2026.
   late final pulumi.Output<bool?> isRecipient;
   late final pulumi.Output<bool> isRegex;
+
   /// Deprecated as of July 1, 2025. Use `isTrustedSender` instead. End of life: July 1, 2026.
   late final pulumi.Output<bool?> isSender;
+
   /// Deprecated as of July 1, 2025. Use `isAcceptableSender` instead. End of life: July 1, 2026.
   late final pulumi.Output<bool?> isSpoof;
+
   /// Bypasses all detections and link following for messages from this sender.
   late final pulumi.Output<bool> isTrustedSender;
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
   late final pulumi.Output<String> lastModified;
   late final pulumi.Output<String> modifiedAt;
+
   /// The pattern value to match. The format depends on `patternType`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case.
   late final pulumi.Output<String> pattern;
+
   /// Type of pattern matching.
   /// - EMAIL: matches a full email address (e.g. `user@example.com`)
   /// - DOMAIN: matches a domain name (e.g. `example.com`)
@@ -235,6 +246,7 @@ class EmailSecurityAllowPolicy extends pulumi.CustomResource {
   /// - UNKNOWN: deprecated; you cannot use this when creating or updating policies, but it may appear on existing entries.
   /// Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
   late final pulumi.Output<String> patternType;
+
   /// Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication.
   late final pulumi.Output<bool> verifySender;
 
@@ -247,11 +259,11 @@ class EmailSecurityAllowPolicy extends pulumi.CustomResource {
     EmailSecurityAllowPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityAllowPolicy:EmailSecurityAllowPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSecurityAllowPolicy:EmailSecurityAllowPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');
@@ -289,11 +301,11 @@ class EmailSecurityAllowPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityAllowPolicy:EmailSecurityAllowPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSecurityAllowPolicy:EmailSecurityAllowPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');

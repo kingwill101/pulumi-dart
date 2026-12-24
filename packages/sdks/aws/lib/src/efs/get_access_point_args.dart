@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessPoint.
 /// {@endtemplate}
 /// {@macro pulumi_efs_get_access_point_get_access_point_args_doc}
-class GetAccessPointArgs {
+class const GetAccessPointArgs({
   /// ID that identifies the file system.
-  final pulumi.Input<String> accessPointId;
+  required final pulumi.Input<String> accessPointId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetAccessPointArgs].
-  /// [accessPointId] ID that identifies the file system.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags.
-  const GetAccessPointArgs({
-    required this.accessPointId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPointId': accessPointId,
@@ -32,11 +24,17 @@ class GetAccessPointArgs {
     };
   }
 
-  factory GetAccessPointArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessPointArgs(
-      accessPointId: pulumi.Input.fromValue(map['accessPointId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPointId: pulumi.decodeInput(
+        map['accessPointId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

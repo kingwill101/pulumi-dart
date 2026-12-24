@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceBindingIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1_get_service_binding_iam_policy_args_doc}
-class GetServiceBindingIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceBindingId;
-
-  /// Creates a new [GetServiceBindingIamPolicyArgs].
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [serviceBindingId] Required.
-  const GetServiceBindingIamPolicyArgs({
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.serviceBindingId,
-  });
-
+class const GetServiceBindingIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceBindingId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetServiceBindingIamPolicyArgs {
     };
   }
 
-  factory GetServiceBindingIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceBindingIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBindingId: pulumi.Input.fromValue(map['serviceBindingId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceBindingId: pulumi.decodeInput(
+        map['serviceBindingId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

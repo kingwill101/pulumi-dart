@@ -1,33 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitoring_threshold.dart';
 
-class FeatureAttributionMetricThreshold {
+class const FeatureAttributionMetricThreshold({
   /// [Required] The feature attribution metric to calculate.
-  final pulumi.Input<dynamic> metric;
+  required final pulumi.Input<dynamic> metric,
+
   /// The threshold value. If null, a default value will be set depending on the selected metric.
-  final pulumi.Input<MonitoringThreshold?>? threshold;
-
-  /// Creates a new [FeatureAttributionMetricThreshold].
-  /// [metric] [Required] The feature attribution metric to calculate.
-  /// [threshold] The threshold value. If null, a default value will be set depending on the selected metric.
-  const FeatureAttributionMetricThreshold({
-    required this.metric,
-    this.threshold,
-  });
-
+  final pulumi.Input<MonitoringThreshold?>? threshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metric': metric,
-      'threshold': ?pulumi.Input.mapOptionalInputValue<MonitoringThreshold, Map<String, dynamic>>(threshold, (value) => value.toMap()),
+      'threshold':
+          ?pulumi.Input.mapOptionalInputValue<
+            MonitoringThreshold,
+            Map<String, dynamic>
+          >(threshold, (value) => value.toMap()),
     };
   }
 
-  factory FeatureAttributionMetricThreshold.fromMap(Map<String, dynamic> map) {
-    return FeatureAttributionMetricThreshold(
-      metric: pulumi.Input.fromValue(map['metric']),
-      threshold: (() { final guardedValue = map['threshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MonitoringThreshold.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metric: pulumi.decodeInput(map['metric'], (value) => value),
+      threshold: pulumi.decodeOptionalObjectInput(
+        map['threshold'],
+        MonitoringThreshold.fromMap,
+      ),
     );
   }
 }

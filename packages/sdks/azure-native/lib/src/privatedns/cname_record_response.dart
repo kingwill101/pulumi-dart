@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A CNAME record.
-class CnameRecordResponse {
+class const CnameRecordResponse({
   /// The canonical name for this CNAME record.
-  final pulumi.Input<String?>? cname;
-
-  /// Creates a new [CnameRecordResponse].
-  /// [cname] The canonical name for this CNAME record.
-  const CnameRecordResponse({
-    this.cname,
-  });
-
+  final pulumi.Input<String?>? cname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cname': ?cname,
-    };
+    return <String, dynamic>{'cname': ?cname};
   }
 
-  factory CnameRecordResponse.fromMap(Map<String, dynamic> map) {
-    return CnameRecordResponse(
-      cname: (() { final guardedValue = map['cname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cname: pulumi.decodeOptionalInput(map['cname'], pulumi.decodeString),
     );
   }
 }

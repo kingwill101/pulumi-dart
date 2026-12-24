@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureFleetDefaultMemberConfigMesh {
+class const FeatureFleetDefaultMemberConfigMesh({
   /// Whether to automatically manage Service Mesh
   /// Possible values are: `MANAGEMENT_UNSPECIFIED`, `MANAGEMENT_AUTOMATIC`, `MANAGEMENT_MANUAL`.
-  final pulumi.Input<String> management;
-
-  /// Creates a new [FeatureFleetDefaultMemberConfigMesh].
-  /// [management] Whether to automatically manage Service Mesh
-  const FeatureFleetDefaultMemberConfigMesh({
-    required this.management,
-  });
-
+  required final pulumi.Input<String> management,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'management': management,
-    };
+    return <String, dynamic>{'management': management};
   }
 
-  factory FeatureFleetDefaultMemberConfigMesh.fromMap(Map<String, dynamic> map) {
-    return FeatureFleetDefaultMemberConfigMesh(
-      management: pulumi.Input.fromValue(map['management'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      management: pulumi.decodeInput(map['management'], pulumi.decodeString),
     );
   }
 }

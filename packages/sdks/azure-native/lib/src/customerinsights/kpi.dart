@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kpi_alias_response.dart';
 import 'kpi_args.dart';
 import 'kpi_extract_response.dart';
@@ -320,46 +321,68 @@ import 'kpi_thresholds_response.dart';
 class Kpi extends pulumi.CustomResource {
   /// The aliases.
   late final pulumi.Output<List<KpiAliasResponse>?> aliases;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The calculation window.
   late final pulumi.Output<String> calculationWindow;
+
   /// Name of calculation window field.
   late final pulumi.Output<String?> calculationWindowFieldName;
+
   /// Localized description for the KPI.
   late final pulumi.Output<Map<String, String>?> description;
+
   /// Localized display name for the KPI.
   late final pulumi.Output<Map<String, String>?> displayName;
+
   /// The mapping entity type.
   late final pulumi.Output<String> entityType;
+
   /// The mapping entity name.
   late final pulumi.Output<String> entityTypeName;
+
   /// The computation expression for the KPI.
   late final pulumi.Output<String> expression;
+
   /// The KPI extracts.
   late final pulumi.Output<List<KpiExtractResponse>?> extracts;
+
   /// The filter expression for the KPI.
   late final pulumi.Output<String?> filter;
+
   /// The computation function for the KPI.
   late final pulumi.Output<String> function;
+
   /// the group by properties for the KPI.
   late final pulumi.Output<List<String>?> groupBy;
+
   /// The KPI GroupByMetadata.
   late final pulumi.Output<List<KpiGroupByMetadataResponse>> groupByMetadata;
+
   /// The KPI name.
   late final pulumi.Output<String> kpiName;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The participant profiles.
-  late final pulumi.Output<List<KpiParticipantProfilesMetadataResponse>> participantProfilesMetadata;
+  late final pulumi.Output<List<KpiParticipantProfilesMetadataResponse>>
+  participantProfilesMetadata;
+
   /// Provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The hub name.
   late final pulumi.Output<String> tenantId;
+
   /// The KPI thresholds.
   late final pulumi.Output<KpiThresholdsResponse?> thresHolds;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The unit of measurement for the KPI.
   late final pulumi.Output<String?> unit;
 
@@ -367,36 +390,86 @@ class Kpi extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Kpi]. {@macro pulumi_customerinsights_kpi_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Kpi(
-    String name, {
-    KpiArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:customerinsights:Kpi',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliases = registerOutput<List<KpiAliasResponse>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiAliasResponse>(guardedValue, (value) => KpiAliasResponse.fromMap((value as Map).cast<String, dynamic>())); });
+  Kpi(String name, {KpiArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:customerinsights:Kpi',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
+    aliases = registerOutput<List<KpiAliasResponse>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KpiAliasResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     calculationWindow = registerOutput<String>('calculationWindow');
-    calculationWindowFieldName = registerOutput<String?>('calculationWindowFieldName');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    calculationWindowFieldName = registerOutput<String?>(
+      'calculationWindowFieldName',
+    );
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     entityType = registerOutput<String>('entityType');
     entityTypeName = registerOutput<String>('entityTypeName');
     expression = registerOutput<String>('expression');
-    extracts = registerOutput<List<KpiExtractResponse>?>('extracts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiExtractResponse>(guardedValue, (value) => KpiExtractResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extracts = registerOutput<List<KpiExtractResponse>?>(
+      'extracts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KpiExtractResponse.fromMap),
+      ),
+    );
     filter = registerOutput<String?>('filter');
     function = registerOutput<String>('function');
-    groupBy = registerOutput<List<String>?>('groupBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    groupByMetadata = registerOutput<List<KpiGroupByMetadataResponse>>('groupByMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiGroupByMetadataResponse>(guardedValue, (value) => KpiGroupByMetadataResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    groupBy = registerOutput<List<String>?>(
+      'groupBy',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    groupByMetadata = registerOutput<List<KpiGroupByMetadataResponse>>(
+      'groupByMetadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KpiGroupByMetadataResponse.fromMap),
+      ),
+    );
     kpiName = registerOutput<String>('kpiName');
     this.name = registerOutput<String>('name');
-    participantProfilesMetadata = registerOutput<List<KpiParticipantProfilesMetadataResponse>>('participantProfilesMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiParticipantProfilesMetadataResponse>(guardedValue, (value) => KpiParticipantProfilesMetadataResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    participantProfilesMetadata =
+        registerOutput<List<KpiParticipantProfilesMetadataResponse>>(
+          'participantProfilesMetadata',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KpiParticipantProfilesMetadataResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     tenantId = registerOutput<String>('tenantId');
-    thresHolds = registerOutput<KpiThresholdsResponse?>('thresHolds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KpiThresholdsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    thresHolds = registerOutput<KpiThresholdsResponse?>(
+      'thresHolds',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KpiThresholdsResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     unit = registerOutput<String?>('unit');
   }
@@ -410,26 +483,79 @@ class Kpi extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aliases = registerOutput<List<KpiAliasResponse>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiAliasResponse>(guardedValue, (value) => KpiAliasResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    aliases = registerOutput<List<KpiAliasResponse>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KpiAliasResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     calculationWindow = registerOutput<String>('calculationWindow');
-    calculationWindowFieldName = registerOutput<String?>('calculationWindowFieldName');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    calculationWindowFieldName = registerOutput<String?>(
+      'calculationWindowFieldName',
+    );
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     entityType = registerOutput<String>('entityType');
     entityTypeName = registerOutput<String>('entityTypeName');
     expression = registerOutput<String>('expression');
-    extracts = registerOutput<List<KpiExtractResponse>?>('extracts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiExtractResponse>(guardedValue, (value) => KpiExtractResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extracts = registerOutput<List<KpiExtractResponse>?>(
+      'extracts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KpiExtractResponse.fromMap),
+      ),
+    );
     filter = registerOutput<String?>('filter');
     function = registerOutput<String>('function');
-    groupBy = registerOutput<List<String>?>('groupBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    groupByMetadata = registerOutput<List<KpiGroupByMetadataResponse>>('groupByMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiGroupByMetadataResponse>(guardedValue, (value) => KpiGroupByMetadataResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    groupBy = registerOutput<List<String>?>(
+      'groupBy',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    groupByMetadata = registerOutput<List<KpiGroupByMetadataResponse>>(
+      'groupByMetadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KpiGroupByMetadataResponse.fromMap),
+      ),
+    );
     kpiName = registerOutput<String>('kpiName');
-    this.name = registerOutput<String>('name');
-    participantProfilesMetadata = registerOutput<List<KpiParticipantProfilesMetadataResponse>>('participantProfilesMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KpiParticipantProfilesMetadataResponse>(guardedValue, (value) => KpiParticipantProfilesMetadataResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    participantProfilesMetadata =
+        registerOutput<List<KpiParticipantProfilesMetadataResponse>>(
+          'participantProfilesMetadata',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KpiParticipantProfilesMetadataResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     tenantId = registerOutput<String>('tenantId');
-    thresHolds = registerOutput<KpiThresholdsResponse?>('thresHolds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KpiThresholdsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    thresHolds = registerOutput<KpiThresholdsResponse?>(
+      'thresHolds',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KpiThresholdsResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     unit = registerOutput<String?>('unit');
   }

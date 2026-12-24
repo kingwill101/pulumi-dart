@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ByoipPrefix.
 /// {@endtemplate}
 /// {@macro pulumi_index_byoip_prefix_byoip_prefix_args_doc}
-class ByoipPrefixArgs {
+class const ByoipPrefixArgs({
   /// A boolean indicating whether the prefix should be advertised.
   /// Defaults to `false`.
-  final pulumi.Input<bool?>? advertised;
+  final pulumi.Input<bool?>? advertised,
+
   /// The CIDR notation of the prefix (e.g., "192.0.2.0/24").
-  final pulumi.Input<String> prefix;
+  required final pulumi.Input<String> prefix,
+
   /// The DigitalOcean region where the prefix will be deployed.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// The cryptographic signature proving ownership of the prefix.
   /// This is required during creation but can be omitted in subsequent updates.
-  final pulumi.Input<String?>? signature;
-
-  /// Creates a new [ByoipPrefixArgs].
-  /// [advertised] A boolean indicating whether the prefix should be advertised.
-  /// [prefix] The CIDR notation of the prefix (e.g., "192.0.2.0/24").
-  /// [region] The DigitalOcean region where the prefix will be deployed.
-  /// [signature] The cryptographic signature proving ownership of the prefix.
-  const ByoipPrefixArgs({
-    this.advertised,
-    required this.prefix,
-    required this.region,
-    this.signature,
-  });
-
+  final pulumi.Input<String?>? signature,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advertised': ?advertised,
@@ -39,12 +30,18 @@ class ByoipPrefixArgs {
     };
   }
 
-  factory ByoipPrefixArgs.fromMap(Map<String, dynamic> map) {
-    return ByoipPrefixArgs(
-      advertised: (() { final guardedValue = map['advertised']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      signature: (() { final guardedValue = map['signature']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advertised: pulumi.decodeOptionalInput(
+        map['advertised'],
+        pulumi.decodeBool,
+      ),
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      signature: pulumi.decodeOptionalInput(
+        map['signature'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

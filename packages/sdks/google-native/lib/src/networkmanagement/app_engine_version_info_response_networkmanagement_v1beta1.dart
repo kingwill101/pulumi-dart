@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For display only. Metadata associated with an App Engine version.
-class AppEngineVersionInfoResponseNetworkmanagementV1beta1 {
+class const AppEngineVersionInfoResponseNetworkmanagementV1beta1({
   /// Name of an App Engine version.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// App Engine execution environment for a version.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// Runtime of the App Engine version.
-  final pulumi.Input<String> runtime;
+  required final pulumi.Input<String> runtime,
+
   /// URI of an App Engine version.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [AppEngineVersionInfoResponseNetworkmanagementV1beta1].
-  /// [displayName] Name of an App Engine version.
-  /// [environment] App Engine execution environment for a version.
-  /// [runtime] Runtime of the App Engine version.
-  /// [uri] URI of an App Engine version.
-  const AppEngineVersionInfoResponseNetworkmanagementV1beta1({
-    required this.displayName,
-    required this.environment,
-    required this.runtime,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -34,12 +25,12 @@ class AppEngineVersionInfoResponseNetworkmanagementV1beta1 {
     };
   }
 
-  factory AppEngineVersionInfoResponseNetworkmanagementV1beta1.fromMap(Map<String, dynamic> map) {
-    return AppEngineVersionInfoResponseNetworkmanagementV1beta1(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      runtime: pulumi.Input.fromValue(map['runtime'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      runtime: pulumi.decodeInput(map['runtime'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

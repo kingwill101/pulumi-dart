@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Linked resource is reference to a resource deployed in an Azure subscription, add the linked resource `uniqueName` value as an optional parameter for operations on Azure Maps Geospatial REST APIs.
-class LinkedResourceResponse {
+class const LinkedResourceResponse({
   /// ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}'.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// A provided name which uniquely identifies the linked resource.
-  final pulumi.Input<String> uniqueName;
-
-  /// Creates a new [LinkedResourceResponse].
-  /// [id] ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}'.
-  /// [uniqueName] A provided name which uniquely identifies the linked resource.
-  const LinkedResourceResponse({
-    required this.id,
-    required this.uniqueName,
-  });
-
+  required final pulumi.Input<String> uniqueName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'uniqueName': uniqueName,
-    };
+    return <String, dynamic>{'id': id, 'uniqueName': uniqueName};
   }
 
-  factory LinkedResourceResponse.fromMap(Map<String, dynamic> map) {
-    return LinkedResourceResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      uniqueName: pulumi.Input.fromValue(map['uniqueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      uniqueName: pulumi.decodeInput(map['uniqueName'], pulumi.decodeString),
     );
   }
 }

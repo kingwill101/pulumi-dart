@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a RegistrationInfo definition.
-class RegistrationInfoResponse {
+class const RegistrationInfoResponse({
   /// Expiration time of registration token.
-  final pulumi.Input<String?>? expirationTime;
+  final pulumi.Input<String?>? expirationTime,
+
   /// The type of resetting the token.
-  final pulumi.Input<String?>? registrationTokenOperation;
+  final pulumi.Input<String?>? registrationTokenOperation,
+
   /// The registration token base64 encoded string.
-  final pulumi.Input<String?>? token;
-
-  /// Creates a new [RegistrationInfoResponse].
-  /// [expirationTime] Expiration time of registration token.
-  /// [registrationTokenOperation] The type of resetting the token.
-  /// [token] The registration token base64 encoded string.
-  const RegistrationInfoResponse({
-    this.expirationTime,
-    this.registrationTokenOperation,
-    this.token,
-  });
-
+  final pulumi.Input<String?>? token,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTime': ?expirationTime,
@@ -29,11 +21,17 @@ class RegistrationInfoResponse {
     };
   }
 
-  factory RegistrationInfoResponse.fromMap(Map<String, dynamic> map) {
-    return RegistrationInfoResponse(
-      expirationTime: (() { final guardedValue = map['expirationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationTokenOperation: (() { final guardedValue = map['registrationTokenOperation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTime: pulumi.decodeOptionalInput(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      registrationTokenOperation: pulumi.decodeOptionalInput(
+        map['registrationTokenOperation'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
     );
   }
 }

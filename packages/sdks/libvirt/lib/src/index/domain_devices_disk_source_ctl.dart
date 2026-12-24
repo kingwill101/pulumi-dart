@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskSourceCtl {
-  final pulumi.Input<String> dev;
-
-  /// Creates a new [DomainDevicesDiskSourceCtl].
-  /// [dev] Required.
-  const DomainDevicesDiskSourceCtl({
-    required this.dev,
-  });
-
+class const DomainDevicesDiskSourceCtl({
+  required final pulumi.Input<String> dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-    };
+    return <String, dynamic>{'dev': dev};
   }
 
-  factory DomainDevicesDiskSourceCtl.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskSourceCtl(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dev: pulumi.decodeInput(map['dev'], pulumi.decodeString));
   }
 }

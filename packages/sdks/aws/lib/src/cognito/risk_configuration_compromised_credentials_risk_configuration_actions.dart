@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RiskConfigurationCompromisedCredentialsRiskConfigurationActions {
+class const RiskConfigurationCompromisedCredentialsRiskConfigurationActions({
   /// The event action. Valid values are `BLOCK` or `NO_ACTION`.
-  final pulumi.Input<String> eventAction;
-
-  /// Creates a new [RiskConfigurationCompromisedCredentialsRiskConfigurationActions].
-  /// [eventAction] The event action. Valid values are `BLOCK` or `NO_ACTION`.
-  const RiskConfigurationCompromisedCredentialsRiskConfigurationActions({
-    required this.eventAction,
-  });
-
+  required final pulumi.Input<String> eventAction,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventAction': eventAction,
-    };
+    return <String, dynamic>{'eventAction': eventAction};
   }
 
-  factory RiskConfigurationCompromisedCredentialsRiskConfigurationActions.fromMap(Map<String, dynamic> map) {
-    return RiskConfigurationCompromisedCredentialsRiskConfigurationActions(
-      eventAction: pulumi.Input.fromValue(map['eventAction'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventAction: pulumi.decodeInput(map['eventAction'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ContainerExtendedResourceRequest has the mapping of container name, extended resource name to the device request name.
-class ContainerExtendedResourceRequestPatch {
+class const ContainerExtendedResourceRequestPatch({
   /// The name of the container requesting resources.
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// The name of the request in the special ResourceClaim which corresponds to the extended resource.
-  final pulumi.Input<String?>? requestName;
+  final pulumi.Input<String?>? requestName,
+
   /// The name of the extended resource in that container which gets backed by DRA.
-  final pulumi.Input<String?>? resourceName;
-
-  /// Creates a new [ContainerExtendedResourceRequestPatch].
-  /// [containerName] The name of the container requesting resources.
-  /// [requestName] The name of the request in the special ResourceClaim which corresponds to the extended resource.
-  /// [resourceName] The name of the extended resource in that container which gets backed by DRA.
-  const ContainerExtendedResourceRequestPatch({
-    this.containerName,
-    this.requestName,
-    this.resourceName,
-  });
-
+  final pulumi.Input<String?>? resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -29,11 +21,20 @@ class ContainerExtendedResourceRequestPatch {
     };
   }
 
-  factory ContainerExtendedResourceRequestPatch.fromMap(Map<String, dynamic> map) {
-    return ContainerExtendedResourceRequestPatch(
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestName: (() { final guardedValue = map['requestName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      requestName: pulumi.decodeOptionalInput(
+        map['requestName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

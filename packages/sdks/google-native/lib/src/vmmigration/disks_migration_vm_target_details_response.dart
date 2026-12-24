@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details for the VM created VM as part of disks migration.
-class DisksMigrationVmTargetDetailsResponse {
+class const DisksMigrationVmTargetDetailsResponse({
   /// The URI of the Compute Engine VM.
-  final pulumi.Input<String> vmUri;
-
-  /// Creates a new [DisksMigrationVmTargetDetailsResponse].
-  /// [vmUri] The URI of the Compute Engine VM.
-  const DisksMigrationVmTargetDetailsResponse({
-    required this.vmUri,
-  });
-
+  required final pulumi.Input<String> vmUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vmUri': vmUri,
-    };
+    return <String, dynamic>{'vmUri': vmUri};
   }
 
-  factory DisksMigrationVmTargetDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return DisksMigrationVmTargetDetailsResponse(
-      vmUri: pulumi.Input.fromValue(map['vmUri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(vmUri: pulumi.decodeInput(map['vmUri'], pulumi.decodeString));
   }
 }

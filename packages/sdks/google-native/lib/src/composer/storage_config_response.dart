@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration for data storage in the environment.
-class StorageConfigResponse {
+class const StorageConfigResponse({
   /// Optional. The name of the Cloud Storage bucket used by the environment. No `gs://` prefix.
-  final pulumi.Input<String> bucket;
-
-  /// Creates a new [StorageConfigResponse].
-  /// [bucket] Optional. The name of the Cloud Storage bucket used by the environment. No `gs://` prefix.
-  const StorageConfigResponse({
-    required this.bucket,
-  });
-
+  required final pulumi.Input<String> bucket,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': bucket,
-    };
+    return <String, dynamic>{'bucket': bucket};
   }
 
-  factory StorageConfigResponse.fromMap(Map<String, dynamic> map) {
-    return StorageConfigResponse(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString));
   }
 }

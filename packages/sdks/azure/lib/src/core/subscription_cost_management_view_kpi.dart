@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionCostManagementViewKpi {
+class const SubscriptionCostManagementViewKpi({
   /// KPI type. Possible values are `Budget` and `Forecast`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SubscriptionCostManagementViewKpi].
-  /// [type] KPI type. Possible values are `Budget` and `Forecast`.
-  const SubscriptionCostManagementViewKpi({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory SubscriptionCostManagementViewKpi.fromMap(Map<String, dynamic> map) {
-    return SubscriptionCostManagementViewKpi(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

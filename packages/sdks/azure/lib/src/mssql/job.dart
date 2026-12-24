@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_args.dart';
 import 'job_state.dart';
 
@@ -405,8 +406,10 @@ import 'job_state.dart';
 class Job extends pulumi.CustomResource {
   /// The description of the Elastic Job.
   late final pulumi.Output<String?> description;
+
   /// The ID of the Elastic Job Agent. Changing this forces a new Elastic Job to be created.
   late final pulumi.Output<String> jobAgentId;
+
   /// The name which should be used for this Elastic Job. Changing this forces a new Elastic Job to be created.
   late final pulumi.Output<String> name;
 
@@ -414,16 +417,13 @@ class Job extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Job]. {@macro pulumi_mssql_job_job_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Job(
-    String name, {
-    JobArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:mssql/job:Job',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Job(String name, {JobArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:mssql/job:Job',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     description = registerOutput<String?>('description');
     jobAgentId = registerOutput<String>('jobAgentId');
     this.name = registerOutput<String>('name');
@@ -448,11 +448,11 @@ class Job extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/job:Job',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/job:Job',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     jobAgentId = registerOutput<String>('jobAgentId');
     this.name = registerOutput<String>('name');
@@ -469,6 +469,6 @@ class Job extends pulumi.CustomResource {
       ) {
     description = registerOutput<String?>('description');
     jobAgentId = registerOutput<String>('jobAgentId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

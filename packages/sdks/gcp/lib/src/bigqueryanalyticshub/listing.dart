@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listing_args.dart';
 import 'listing_bigquery_dataset.dart';
 import 'listing_commercial_info.dart';
@@ -2973,21 +2974,28 @@ import 'listing_state.dart';
 class Listing extends pulumi.CustomResource {
   /// If true, the listing is only available to get the resource metadata. Listing is non subscribable.
   late final pulumi.Output<bool?> allowOnlyMetadataSharing;
+
   /// Shared dataset i.e. BigQuery dataset source.
   /// Structure is documented below.
   late final pulumi.Output<ListingBigqueryDataset?> bigqueryDataset;
+
   /// Categories of the listing. Up to two categories are allowed.
   late final pulumi.Output<List<String>?> categories;
+
   /// Commercial info contains the information about the commercial data products associated with the listing.
   /// Structure is documented below.
   late final pulumi.Output<List<ListingCommercialInfo>> commercialInfos;
+
   /// The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> dataExchangeId;
+
   /// Details of the data provider who owns the source data.
   /// Structure is documented below.
   late final pulumi.Output<ListingDataProvider?> dataProvider;
+
   /// If the listing is commercial then this field must be set to true, otherwise a failure is thrown. This acts as a safety guard to avoid deleting commercial listings accidentally.
   late final pulumi.Output<bool?> deleteCommercial;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2995,41 +3003,58 @@ class Listing extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF).
   late final pulumi.Output<String?> description;
+
   /// Specifies the type of discovery on the discovery page. Cannot be set for a restricted listing. Note that this does not control the visibility of the exchange/listing which is defined by IAM permission.
   /// Possible values are: `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`.
   late final pulumi.Output<String> discoveryType;
+
   /// Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces.
   late final pulumi.Output<String> displayName;
+
   /// Documentation describing the listing.
   late final pulumi.Output<String?> documentation;
+
   /// Base64 encoded image representing the listing.
   late final pulumi.Output<String?> icon;
+
   /// The ID of the listing. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> listingId;
+
   /// The name of the location this data exchange listing.
   late final pulumi.Output<String> location;
+
   /// If true, subscriber email logging is enabled and all queries on the linked dataset will log the email address of the querying user. Once enabled, this setting cannot be turned off.
   late final pulumi.Output<bool?> logLinkedDatasetQueryUserEmail;
+
   /// The resource name of the listing. e.g. "projects/myproject/locations/US/dataExchanges/123/listings/456"
   late final pulumi.Output<String> name;
+
   /// Email or URL of the primary point of contact of the listing.
   late final pulumi.Output<String?> primaryContact;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Details of the publisher who owns the listing and who can share the source data.
   /// Structure is documented below.
   late final pulumi.Output<ListingPublisher?> publisher;
+
   /// Pub/Sub topic source.
   /// Structure is documented below.
   late final pulumi.Output<ListingPubsubTopic?> pubsubTopic;
+
   /// Email or URL of the request access of the listing. Subscribers can use this reference to request access.
   late final pulumi.Output<String?> requestAccess;
+
   /// If set, restricted export configuration will be propagated and enforced on the linked dataset.
   /// Structure is documented below.
-  late final pulumi.Output<ListingRestrictedExportConfig?> restrictedExportConfig;
+  late final pulumi.Output<ListingRestrictedExportConfig?>
+  restrictedExportConfig;
+
   /// Current state of the listing.
   late final pulumi.Output<String> state;
 
@@ -3042,17 +3067,40 @@ class Listing extends pulumi.CustomResource {
     ListingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/listing:Listing',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allowOnlyMetadataSharing = registerOutput<bool?>('allowOnlyMetadataSharing');
-    bigqueryDataset = registerOutput<ListingBigqueryDataset?>('bigqueryDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingBigqueryDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    categories = registerOutput<List<String>?>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    commercialInfos = registerOutput<List<ListingCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingCommercialInfo>(guardedValue, (value) => ListingCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigqueryanalyticshub/listing:Listing',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allowOnlyMetadataSharing = registerOutput<bool?>(
+      'allowOnlyMetadataSharing',
+    );
+    bigqueryDataset = registerOutput<ListingBigqueryDataset?>(
+      'bigqueryDataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingBigqueryDataset.fromMap),
+    );
+    categories = registerOutput<List<String>?>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    commercialInfos = registerOutput<List<ListingCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ListingCommercialInfo.fromMap),
+      ),
+    );
     dataExchangeId = registerOutput<String>('dataExchangeId');
-    dataProvider = registerOutput<ListingDataProvider?>('dataProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingDataProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataProvider = registerOutput<ListingDataProvider?>(
+      'dataProvider',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingDataProvider.fromMap),
+    );
     deleteCommercial = registerOutput<bool?>('deleteCommercial');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3062,14 +3110,30 @@ class Listing extends pulumi.CustomResource {
     icon = registerOutput<String?>('icon');
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool?>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool?>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
-    publisher = registerOutput<ListingPublisher?>('publisher', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPublisher.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pubsubTopic = registerOutput<ListingPubsubTopic?>('pubsubTopic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPubsubTopic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publisher = registerOutput<ListingPublisher?>(
+      'publisher',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPublisher.fromMap),
+    );
+    pubsubTopic = registerOutput<ListingPubsubTopic?>(
+      'pubsubTopic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPubsubTopic.fromMap),
+    );
     requestAccess = registerOutput<String?>('requestAccess');
-    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>('restrictedExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingRestrictedExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>(
+      'restrictedExportConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingRestrictedExportConfig.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -3092,17 +3156,40 @@ class Listing extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/listing:Listing',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowOnlyMetadataSharing = registerOutput<bool?>('allowOnlyMetadataSharing');
-    bigqueryDataset = registerOutput<ListingBigqueryDataset?>('bigqueryDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingBigqueryDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    categories = registerOutput<List<String>?>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    commercialInfos = registerOutput<List<ListingCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingCommercialInfo>(guardedValue, (value) => ListingCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigqueryanalyticshub/listing:Listing',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowOnlyMetadataSharing = registerOutput<bool?>(
+      'allowOnlyMetadataSharing',
+    );
+    bigqueryDataset = registerOutput<ListingBigqueryDataset?>(
+      'bigqueryDataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingBigqueryDataset.fromMap),
+    );
+    categories = registerOutput<List<String>?>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    commercialInfos = registerOutput<List<ListingCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ListingCommercialInfo.fromMap),
+      ),
+    );
     dataExchangeId = registerOutput<String>('dataExchangeId');
-    dataProvider = registerOutput<ListingDataProvider?>('dataProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingDataProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataProvider = registerOutput<ListingDataProvider?>(
+      'dataProvider',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingDataProvider.fromMap),
+    );
     deleteCommercial = registerOutput<bool?>('deleteCommercial');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3112,14 +3199,30 @@ class Listing extends pulumi.CustomResource {
     icon = registerOutput<String?>('icon');
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool?>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool?>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
-    publisher = registerOutput<ListingPublisher?>('publisher', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPublisher.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pubsubTopic = registerOutput<ListingPubsubTopic?>('pubsubTopic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPubsubTopic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publisher = registerOutput<ListingPublisher?>(
+      'publisher',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPublisher.fromMap),
+    );
+    pubsubTopic = registerOutput<ListingPubsubTopic?>(
+      'pubsubTopic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPubsubTopic.fromMap),
+    );
     requestAccess = registerOutput<String?>('requestAccess');
-    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>('restrictedExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingRestrictedExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>(
+      'restrictedExportConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingRestrictedExportConfig.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -3132,12 +3235,35 @@ class Listing extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowOnlyMetadataSharing = registerOutput<bool?>('allowOnlyMetadataSharing');
-    bigqueryDataset = registerOutput<ListingBigqueryDataset?>('bigqueryDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingBigqueryDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    categories = registerOutput<List<String>?>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    commercialInfos = registerOutput<List<ListingCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingCommercialInfo>(guardedValue, (value) => ListingCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    allowOnlyMetadataSharing = registerOutput<bool?>(
+      'allowOnlyMetadataSharing',
+    );
+    bigqueryDataset = registerOutput<ListingBigqueryDataset?>(
+      'bigqueryDataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingBigqueryDataset.fromMap),
+    );
+    categories = registerOutput<List<String>?>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    commercialInfos = registerOutput<List<ListingCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ListingCommercialInfo.fromMap),
+      ),
+    );
     dataExchangeId = registerOutput<String>('dataExchangeId');
-    dataProvider = registerOutput<ListingDataProvider?>('dataProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingDataProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataProvider = registerOutput<ListingDataProvider?>(
+      'dataProvider',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingDataProvider.fromMap),
+    );
     deleteCommercial = registerOutput<bool?>('deleteCommercial');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3147,14 +3273,30 @@ class Listing extends pulumi.CustomResource {
     icon = registerOutput<String?>('icon');
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool?>('logLinkedDatasetQueryUserEmail');
-    this.name = registerOutput<String>('name');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool?>(
+      'logLinkedDatasetQueryUserEmail',
+    );
+    name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
-    publisher = registerOutput<ListingPublisher?>('publisher', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPublisher.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pubsubTopic = registerOutput<ListingPubsubTopic?>('pubsubTopic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingPubsubTopic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publisher = registerOutput<ListingPublisher?>(
+      'publisher',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPublisher.fromMap),
+    );
+    pubsubTopic = registerOutput<ListingPubsubTopic?>(
+      'pubsubTopic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListingPubsubTopic.fromMap),
+    );
     requestAccess = registerOutput<String?>('requestAccess');
-    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>('restrictedExportConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingRestrictedExportConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictedExportConfig = registerOutput<ListingRestrictedExportConfig?>(
+      'restrictedExportConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingRestrictedExportConfig.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

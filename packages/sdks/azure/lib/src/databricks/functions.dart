@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_connector_args.dart';
 import 'get_access_connector_result.dart';
 import 'get_workspace_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetAccessConnectorResult> getAccessConnectorOutput(
   GetAccessConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:databricks/getAccessConnector:getAccessConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:databricks/getAccessConnector:getAccessConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessConnectorResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Databricks workspace.
@@ -315,11 +318,13 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:databricks/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:databricks/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }
 
 /// Use this data source to access information on an existing Databricks Workspace private endpoint connection state.
@@ -456,7 +461,8 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
 /// * `Microsoft.Databricks` - 2026-01-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_databricks_get_workspace_private_endpoint_connection_get_workspace_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointConnection(
+Future<GetWorkspacePrivateEndpointConnectionResult>
+getWorkspacePrivateEndpointConnection(
   GetWorkspacePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -469,13 +475,16 @@ Future<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointC
   return GetWorkspacePrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointConnectionOutput(
+pulumi.Output<GetWorkspacePrivateEndpointConnectionResult>
+getWorkspacePrivateEndpointConnectionOutput(
   GetWorkspacePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:databricks/getWorkspacePrivateEndpointConnection:getWorkspacePrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspacePrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:databricks/getWorkspacePrivateEndpointConnection:getWorkspacePrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspacePrivateEndpointConnectionResult.fromMap);
 }

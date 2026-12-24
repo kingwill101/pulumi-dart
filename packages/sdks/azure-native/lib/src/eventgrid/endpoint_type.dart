@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the endpoint for the event subscription destination.
-enum EndpointType implements pulumi.PulumiEnum<String> {
+enum EndpointType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWebHook("WebHook"),
   valueEventHub("EventHub"),
   valueStorageQueue("StorageQueue"),
@@ -12,16 +13,16 @@ enum EndpointType implements pulumi.PulumiEnum<String> {
   valueMonitorAlert("MonitorAlert"),
   valueNamespaceTopic("NamespaceTopic");
 
-  const EndpointType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointType fromValue(String value) {
-    for (final item in EndpointType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointType value: $value');
-  }
+  static EndpointType fromValue(String value) => switch (value) {
+    "WebHook" => .valueWebHook,
+    "EventHub" => .valueEventHub,
+    "StorageQueue" => .valueStorageQueue,
+    "HybridConnection" => .valueHybridConnection,
+    "ServiceBusQueue" => .valueServiceBusQueue,
+    "ServiceBusTopic" => .valueServiceBusTopic,
+    "AzureFunction" => .valueAzureFunction,
+    "MonitorAlert" => .valueMonitorAlert,
+    "NamespaceTopic" => .valueNamespaceTopic,
+    _ => throw ArgumentError('Unknown EndpointType value: $value'),
+  };
 }

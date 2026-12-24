@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Endpoint
-class RdsDbInstanceEndpointResponse {
+class const RdsDbInstanceEndpointResponse({
   /// Specifies the DNS address of the DB instance.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Specifies the ID that Amazon Route 53 assigns when you create a hosted zone.
-  final pulumi.Input<String?>? hostedZoneId;
+  final pulumi.Input<String?>? hostedZoneId,
+
   /// Specifies the port that the database engine is listening on.
-  final pulumi.Input<String?>? port;
-
-  /// Creates a new [RdsDbInstanceEndpointResponse].
-  /// [address] Specifies the DNS address of the DB instance.
-  /// [hostedZoneId] Specifies the ID that Amazon Route 53 assigns when you create a hosted zone.
-  /// [port] Specifies the port that the database engine is listening on.
-  const RdsDbInstanceEndpointResponse({
-    this.address,
-    this.hostedZoneId,
-    this.port,
-  });
-
+  final pulumi.Input<String?>? port,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -29,11 +21,14 @@ class RdsDbInstanceEndpointResponse {
     };
   }
 
-  factory RdsDbInstanceEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return RdsDbInstanceEndpointResponse(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostedZoneId: (() { final guardedValue = map['hostedZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      hostedZoneId: pulumi.decodeOptionalInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
     );
   }
 }

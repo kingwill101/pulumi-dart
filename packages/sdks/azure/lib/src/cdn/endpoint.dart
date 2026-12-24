@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_delivery_rule.dart';
 import 'endpoint_geo_filter.dart';
@@ -282,42 +283,60 @@ import 'endpoint_state.dart';
 class Endpoint extends pulumi.CustomResource {
   /// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
   late final pulumi.Output<List<String>?> contentTypesToCompresses;
+
   /// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
   late final pulumi.Output<List<EndpointDeliveryRule>?> deliveryRules;
+
   /// The Fully Qualified Domain Name of the CDN Endpoint.
   late final pulumi.Output<String> fqdn;
+
   /// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
   late final pulumi.Output<List<EndpointGeoFilter>?> geoFilters;
+
   /// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
   late final pulumi.Output<EndpointGlobalDeliveryRule?> globalDeliveryRule;
+
   /// Indicates whether compression is to be enabled.
   late final pulumi.Output<bool?> isCompressionEnabled;
+
   /// Specifies if http allowed. Defaults to `true`.
   late final pulumi.Output<bool?> isHttpAllowed;
+
   /// Specifies if https allowed. Defaults to `true`.
   late final pulumi.Output<bool?> isHttpsAllowed;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the CDN Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// What types of optimization should this CDN Endpoint optimize for? Possible values include `DynamicSiteAcceleration`, `GeneralMediaStreaming`, `GeneralWebDelivery`, `LargeFileDownload` and `VideoOnDemandMediaStreaming`.
   late final pulumi.Output<String?> optimizationType;
+
   /// The host header CDN provider will send along with content requests to origins.
   late final pulumi.Output<String?> originHostHeader;
+
   /// The path used at for origin requests.
   late final pulumi.Output<String?> originPath;
+
   /// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<EndpointOrigin>> origins;
+
   /// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
   ///
   /// &gt; **Note:** `globalDeliveryRule` and `deliveryRule` are currently only available for `Microsoft_Standard` CDN profiles.
   late final pulumi.Output<String?> probePath;
+
   /// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> profileName;
+
   /// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
   late final pulumi.Output<String?> querystringCachingBehaviour;
+
   /// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -330,16 +349,38 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    contentTypesToCompresses = registerOutput<List<String>?>('contentTypesToCompresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>('deliveryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointDeliveryRule>(guardedValue, (value) => EndpointDeliveryRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:cdn/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    contentTypesToCompresses = registerOutput<List<String>?>(
+      'contentTypesToCompresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>(
+      'deliveryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointDeliveryRule.fromMap),
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
-    geoFilters = registerOutput<List<EndpointGeoFilter>?>('geoFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGeoFilter>(guardedValue, (value) => EndpointGeoFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>('globalDeliveryRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointGlobalDeliveryRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoFilters = registerOutput<List<EndpointGeoFilter>?>(
+      'geoFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointGeoFilter.fromMap),
+      ),
+    );
+    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>(
+      'globalDeliveryRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointGlobalDeliveryRule.fromMap),
+    );
     isCompressionEnabled = registerOutput<bool?>('isCompressionEnabled');
     isHttpAllowed = registerOutput<bool?>('isHttpAllowed');
     isHttpsAllowed = registerOutput<bool?>('isHttpsAllowed');
@@ -348,12 +389,26 @@ class Endpoint extends pulumi.CustomResource {
     optimizationType = registerOutput<String?>('optimizationType');
     originHostHeader = registerOutput<String?>('originHostHeader');
     originPath = registerOutput<String?>('originPath');
-    origins = registerOutput<List<EndpointOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointOrigin>(guardedValue, (value) => EndpointOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    origins = registerOutput<List<EndpointOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointOrigin.fromMap),
+      ),
+    );
     probePath = registerOutput<String?>('probePath');
     profileName = registerOutput<String>('profileName');
-    querystringCachingBehaviour = registerOutput<String?>('querystringCachingBehaviour');
+    querystringCachingBehaviour = registerOutput<String?>(
+      'querystringCachingBehaviour',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Endpoint] resource's state with the given [name] and [id].
@@ -375,16 +430,38 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    contentTypesToCompresses = registerOutput<List<String>?>('contentTypesToCompresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>('deliveryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointDeliveryRule>(guardedValue, (value) => EndpointDeliveryRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:cdn/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    contentTypesToCompresses = registerOutput<List<String>?>(
+      'contentTypesToCompresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>(
+      'deliveryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointDeliveryRule.fromMap),
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
-    geoFilters = registerOutput<List<EndpointGeoFilter>?>('geoFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGeoFilter>(guardedValue, (value) => EndpointGeoFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>('globalDeliveryRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointGlobalDeliveryRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoFilters = registerOutput<List<EndpointGeoFilter>?>(
+      'geoFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointGeoFilter.fromMap),
+      ),
+    );
+    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>(
+      'globalDeliveryRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointGlobalDeliveryRule.fromMap),
+    );
     isCompressionEnabled = registerOutput<bool?>('isCompressionEnabled');
     isHttpAllowed = registerOutput<bool?>('isHttpAllowed');
     isHttpsAllowed = registerOutput<bool?>('isHttpsAllowed');
@@ -393,12 +470,26 @@ class Endpoint extends pulumi.CustomResource {
     optimizationType = registerOutput<String?>('optimizationType');
     originHostHeader = registerOutput<String?>('originHostHeader');
     originPath = registerOutput<String?>('originPath');
-    origins = registerOutput<List<EndpointOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointOrigin>(guardedValue, (value) => EndpointOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    origins = registerOutput<List<EndpointOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointOrigin.fromMap),
+      ),
+    );
     probePath = registerOutput<String?>('probePath');
     profileName = registerOutput<String>('profileName');
-    querystringCachingBehaviour = registerOutput<String?>('querystringCachingBehaviour');
+    querystringCachingBehaviour = registerOutput<String?>(
+      'querystringCachingBehaviour',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Endpoint] resource.
@@ -410,24 +501,60 @@ class Endpoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    contentTypesToCompresses = registerOutput<List<String>?>('contentTypesToCompresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>('deliveryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointDeliveryRule>(guardedValue, (value) => EndpointDeliveryRule.fromMap((value as Map).cast<String, dynamic>())); });
+    contentTypesToCompresses = registerOutput<List<String>?>(
+      'contentTypesToCompresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    deliveryRules = registerOutput<List<EndpointDeliveryRule>?>(
+      'deliveryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointDeliveryRule.fromMap),
+      ),
+    );
     fqdn = registerOutput<String>('fqdn');
-    geoFilters = registerOutput<List<EndpointGeoFilter>?>('geoFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointGeoFilter>(guardedValue, (value) => EndpointGeoFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>('globalDeliveryRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointGlobalDeliveryRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geoFilters = registerOutput<List<EndpointGeoFilter>?>(
+      'geoFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointGeoFilter.fromMap),
+      ),
+    );
+    globalDeliveryRule = registerOutput<EndpointGlobalDeliveryRule?>(
+      'globalDeliveryRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointGlobalDeliveryRule.fromMap),
+    );
     isCompressionEnabled = registerOutput<bool?>('isCompressionEnabled');
     isHttpAllowed = registerOutput<bool?>('isHttpAllowed');
     isHttpsAllowed = registerOutput<bool?>('isHttpsAllowed');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     optimizationType = registerOutput<String?>('optimizationType');
     originHostHeader = registerOutput<String?>('originHostHeader');
     originPath = registerOutput<String?>('originPath');
-    origins = registerOutput<List<EndpointOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointOrigin>(guardedValue, (value) => EndpointOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    origins = registerOutput<List<EndpointOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EndpointOrigin.fromMap),
+      ),
+    );
     probePath = registerOutput<String?>('probePath');
     profileName = registerOutput<String>('profileName');
-    querystringCachingBehaviour = registerOutput<String?>('querystringCachingBehaviour');
+    querystringCachingBehaviour = registerOutput<String?>(
+      'querystringCachingBehaviour',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AuthConfig {
   /// Indicates if the server supports Microsoft Entra authentication.
   final pulumi.Input<dynamic>? activeDirectoryAuth;
+
   /// Indicates if the server supports password based authentication.
   final pulumi.Input<dynamic>? passwordAuth;
+
   /// Identifier of the tenant of the delegated resource.
   final pulumi.Input<String?>? tenantId;
 
@@ -15,11 +17,12 @@ class AuthConfig {
   /// [activeDirectoryAuth] Indicates if the server supports Microsoft Entra authentication.
   /// [passwordAuth] Indicates if the server supports password based authentication.
   /// [tenantId] Identifier of the tenant of the delegated resource.
-  AuthConfig({
+  new({
     this.activeDirectoryAuth,
     pulumi.Input<dynamic>? passwordAuth,
     pulumi.Input<String?>? tenantId,
-  }) : passwordAuth = passwordAuth ?? pulumi.Input.fromValue('Enabled'), tenantId = tenantId ?? pulumi.Input.fromValue('');
+  }) : passwordAuth = passwordAuth ?? pulumi.Input.fromValue('Enabled'),
+       tenantId = tenantId ?? pulumi.Input.fromValue('');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +32,20 @@ class AuthConfig {
     };
   }
 
-  factory AuthConfig.fromMap(Map<String, dynamic> map) {
-    return AuthConfig(
-      activeDirectoryAuth: (() { final guardedValue = map['activeDirectoryAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      passwordAuth: (() { final guardedValue = map['passwordAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectoryAuth: pulumi.decodeOptionalInput(
+        map['activeDirectoryAuth'],
+        (value) => value,
+      ),
+      passwordAuth: pulumi.decodeOptionalInput(
+        map['passwordAuth'],
+        (value) => value,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

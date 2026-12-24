@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnectorsRegistrySettings properties.
-enum AkriConnectorsRegistrySettingsType implements pulumi.PulumiEnum<String> {
+enum AkriConnectorsRegistrySettingsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   registryEndpointRef("RegistryEndpointRef"),
   containerRegistry("ContainerRegistry");
 
-  const AkriConnectorsRegistrySettingsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AkriConnectorsRegistrySettingsType fromValue(String value) {
-    for (final item in AkriConnectorsRegistrySettingsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AkriConnectorsRegistrySettingsType value: $value');
-  }
+  static AkriConnectorsRegistrySettingsType fromValue(String value) =>
+      switch (value) {
+        "RegistryEndpointRef" => .registryEndpointRef,
+        "ContainerRegistry" => .containerRegistry,
+        _ => throw ArgumentError(
+          'Unknown AkriConnectorsRegistrySettingsType value: $value',
+        ),
+      };
 }

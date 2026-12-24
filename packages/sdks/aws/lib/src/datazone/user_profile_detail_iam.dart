@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileDetailIam {
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [UserProfileDetailIam].
-  /// [arn] Required.
-  const UserProfileDetailIam({
-    required this.arn,
-  });
-
+class const UserProfileDetailIam({required final pulumi.Input<String> arn}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-    };
+    return <String, dynamic>{'arn': arn};
   }
 
-  factory UserProfileDetailIam.fromMap(Map<String, dynamic> map) {
-    return UserProfileDetailIam(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(arn: pulumi.decodeInput(map['arn'], pulumi.decodeString));
   }
 }

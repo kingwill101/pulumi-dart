@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanDataQualitySpecRuleSetExpectation {
+class const DatascanDataQualitySpecRuleSetExpectation({
   /// Expected values for the column value.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [DatascanDataQualitySpecRuleSetExpectation].
-  /// [values] Expected values for the column value.
-  const DatascanDataQualitySpecRuleSetExpectation({
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': values,
-    };
+    return <String, dynamic>{'values': values};
   }
 
-  factory DatascanDataQualitySpecRuleSetExpectation.fromMap(Map<String, dynamic> map) {
-    return DatascanDataQualitySpecRuleSetExpectation(
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

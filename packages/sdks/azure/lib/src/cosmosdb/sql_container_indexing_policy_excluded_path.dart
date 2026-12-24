@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SqlContainerIndexingPolicyExcludedPath {
+class const SqlContainerIndexingPolicyExcludedPath({
   /// Path that is excluded from indexing.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [SqlContainerIndexingPolicyExcludedPath].
-  /// [path] Path that is excluded from indexing.
-  const SqlContainerIndexingPolicyExcludedPath({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory SqlContainerIndexingPolicyExcludedPath.fromMap(Map<String, dynamic> map) {
-    return SqlContainerIndexingPolicyExcludedPath(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

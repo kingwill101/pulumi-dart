@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PagesProjectDeploymentConfigsPreviewMtlsCertificates {
-  final pulumi.Input<String> certificateId;
-
-  /// Creates a new [PagesProjectDeploymentConfigsPreviewMtlsCertificates].
-  /// [certificateId] Required.
-  const PagesProjectDeploymentConfigsPreviewMtlsCertificates({
-    required this.certificateId,
-  });
-
+class const PagesProjectDeploymentConfigsPreviewMtlsCertificates({
+  required final pulumi.Input<String> certificateId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateId': certificateId,
-    };
+    return <String, dynamic>{'certificateId': certificateId};
   }
 
-  factory PagesProjectDeploymentConfigsPreviewMtlsCertificates.fromMap(Map<String, dynamic> map) {
-    return PagesProjectDeploymentConfigsPreviewMtlsCertificates(
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

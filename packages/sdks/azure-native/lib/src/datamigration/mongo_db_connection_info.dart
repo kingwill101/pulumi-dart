@@ -6,30 +6,42 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MongoDbConnectionInfo {
   /// Additional connection settings
   final pulumi.Input<String?>? additionalSettings;
+
   /// Authentication type to use for connection
   final pulumi.Input<dynamic>? authentication;
+
   /// A MongoDB connection string or blob container URL. The user name and password can be specified here or in the userName and password properties
   final pulumi.Input<String> connectionString;
+
   /// Data source
   final pulumi.Input<String?>? dataSource;
+
   /// Whether to encrypt the connection
   final pulumi.Input<bool?>? encryptConnection;
   final pulumi.Input<bool?>? enforceSSL;
+
   /// Password credential.
   final pulumi.Input<String?>? password;
+
   /// port for server
   final pulumi.Input<int?>? port;
+
   /// server brand version
   final pulumi.Input<String?>? serverBrandVersion;
+
   /// name of the server
   final pulumi.Input<String?>? serverName;
+
   /// server version
   final pulumi.Input<String?>? serverVersion;
+
   /// Whether to trust the server certificate
   final pulumi.Input<bool?>? trustServerCertificate;
+
   /// Type of connection info
   /// Expected value is 'MongoDbConnectionInfo'.
   final pulumi.Input<String> type;
+
   /// User name
   final pulumi.Input<String?>? userName;
 
@@ -48,7 +60,7 @@ class MongoDbConnectionInfo {
   /// [trustServerCertificate] Whether to trust the server certificate
   /// [type] Type of connection info
   /// [userName] User name
-  MongoDbConnectionInfo({
+  new({
     this.additionalSettings,
     this.authentication,
     required this.connectionString,
@@ -63,7 +75,8 @@ class MongoDbConnectionInfo {
     pulumi.Input<bool?>? trustServerCertificate,
     required this.type,
     this.userName,
-  }) : trustServerCertificate = trustServerCertificate ?? pulumi.Input.fromValue(false);
+  }) : trustServerCertificate =
+           trustServerCertificate ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -84,22 +97,58 @@ class MongoDbConnectionInfo {
     };
   }
 
-  factory MongoDbConnectionInfo.fromMap(Map<String, dynamic> map) {
-    return MongoDbConnectionInfo(
-      additionalSettings: (() { final guardedValue = map['additionalSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptConnection: (() { final guardedValue = map['encryptConnection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enforceSSL: (() { final guardedValue = map['enforceSSL']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      serverBrandVersion: (() { final guardedValue = map['serverBrandVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverVersion: (() { final guardedValue = map['serverVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustServerCertificate: (() { final guardedValue = map['trustServerCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalSettings: pulumi.decodeOptionalInput(
+        map['additionalSettings'],
+        pulumi.decodeString,
+      ),
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        (value) => value,
+      ),
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
+      encryptConnection: pulumi.decodeOptionalInput(
+        map['encryptConnection'],
+        pulumi.decodeBool,
+      ),
+      enforceSSL: pulumi.decodeOptionalInput(
+        map['enforceSSL'],
+        pulumi.decodeBool,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      serverBrandVersion: pulumi.decodeOptionalInput(
+        map['serverBrandVersion'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      serverVersion: pulumi.decodeOptionalInput(
+        map['serverVersion'],
+        pulumi.decodeString,
+      ),
+      trustServerCertificate: pulumi.decodeOptionalInput(
+        map['trustServerCertificate'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

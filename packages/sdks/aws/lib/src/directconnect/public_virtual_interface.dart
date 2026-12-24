@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'public_virtual_interface_args.dart';
 import 'public_virtual_interface_state.dart';
 
@@ -188,33 +189,47 @@ import 'public_virtual_interface_state.dart';
 class PublicVirtualInterface extends pulumi.CustomResource {
   /// The address family for the BGP peer. `ipv4 ` or `ipv6`.
   late final pulumi.Output<String> addressFamily;
+
   /// The IPv4 CIDR address to use to send traffic to Amazon. Required for IPv4 BGP peers.
   late final pulumi.Output<String> amazonAddress;
   late final pulumi.Output<String> amazonSideAsn;
+
   /// The ARN of the virtual interface.
   late final pulumi.Output<String> arn;
+
   /// The Direct Connect endpoint on which the virtual interface terminates.
   late final pulumi.Output<String> awsDevice;
+
   /// BGP autonomous system number as an integer between `1` and `2147483646`. For larger values, use `bgpAsnLong`. Exactly one of `bgpAsn` or `bgpAsnLong` must be specified.
   late final pulumi.Output<int> bgpAsn;
+
   /// The authentication key for BGP configuration.
   late final pulumi.Output<String> bgpAuthKey;
+
   /// The ID of the Direct Connect connection (or LAG) on which to create the virtual interface.
   late final pulumi.Output<String> connectionId;
+
   /// The IPv4 CIDR destination address to which Amazon should send traffic. Required for IPv4 BGP peers.
   late final pulumi.Output<String> customerAddress;
+
   /// The name for the virtual interface.
   late final pulumi.Output<String> name;
+
   /// Maximum bandwidth allocation for the virtual interface, restricting the bandwidth it can use on the parent connection. Specify a supported bandwidth value without a space (for example, `50Mbps`, `1Gbps`, or `10Gbps`); the value cannot exceed the bandwidth of the parent connection or link aggregation group (LAG), and supported values range up to `1.6Tbps`. See the [VIF Rate Limiters documentation](https://docs.aws.amazon.com/directconnect/latest/UserGuide/vif-rate-limiters.html) for the full list of supported values. Rate Limiters are supported only on Direct Connect dedicated connections (including LAGs); they are not supported on hosted connections.
   late final pulumi.Output<String> rateLimit;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A list of routes to be advertised to the AWS network in this region.
   late final pulumi.Output<List<String>> routeFilterPrefixes;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The VLAN ID.
   late final pulumi.Output<int> vlan;
 
@@ -227,11 +242,11 @@ class PublicVirtualInterface extends pulumi.CustomResource {
     PublicVirtualInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/publicVirtualInterface:PublicVirtualInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directconnect/publicVirtualInterface:PublicVirtualInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     amazonAddress = registerOutput<String>('amazonAddress');
     amazonSideAsn = registerOutput<String>('amazonSideAsn');
@@ -244,9 +259,27 @@ class PublicVirtualInterface extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
-    routeFilterPrefixes = registerOutput<List<String>>('routeFilterPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routeFilterPrefixes = registerOutput<List<String>>(
+      'routeFilterPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 
@@ -269,11 +302,11 @@ class PublicVirtualInterface extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/publicVirtualInterface:PublicVirtualInterface',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directconnect/publicVirtualInterface:PublicVirtualInterface',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     amazonAddress = registerOutput<String>('amazonAddress');
     amazonSideAsn = registerOutput<String>('amazonSideAsn');
@@ -286,9 +319,27 @@ class PublicVirtualInterface extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
-    routeFilterPrefixes = registerOutput<List<String>>('routeFilterPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routeFilterPrefixes = registerOutput<List<String>>(
+      'routeFilterPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 
@@ -310,12 +361,30 @@ class PublicVirtualInterface extends pulumi.CustomResource {
     bgpAuthKey = registerOutput<String>('bgpAuthKey');
     connectionId = registerOutput<String>('connectionId');
     customerAddress = registerOutput<String>('customerAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
-    routeFilterPrefixes = registerOutput<List<String>>('routeFilterPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routeFilterPrefixes = registerOutput<List<String>>(
+      'routeFilterPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 }

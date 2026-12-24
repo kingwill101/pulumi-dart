@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_collection_info_connector_response.dart';
 
@@ -188,30 +189,43 @@ import 'connector_collection_info_connector_response.dart';
 class Connector extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Collection information
   late final pulumi.Output<ConnectorCollectionInfoConnectorResponse> collection;
+
   /// Connector definition creation datetime
   late final pulumi.Output<String> createdOn;
+
   /// Credentials authentication key (eg AWS ARN)
   late final pulumi.Output<String?> credentialsKey;
+
   /// Connector DisplayName (defaults to Name)
   late final pulumi.Output<String?> displayName;
+
   /// Connector kind (eg aws)
   late final pulumi.Output<String?> kind;
+
   /// Connector location
   late final pulumi.Output<String?> location;
+
   /// Connector last modified datetime
   late final pulumi.Output<String> modifiedOn;
+
   /// Connector name
   late final pulumi.Output<String> name;
+
   /// Connector providerAccountId (determined from credentials)
   late final pulumi.Output<String> providerAccountId;
+
   /// Identifying source report. (For AWS this is a CUR report name, defined with Daily and with Resources)
   late final pulumi.Output<String?> reportId;
+
   /// Connector status
   late final pulumi.Output<String?> status;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Connector type
   late final pulumi.Output<String> type;
 
@@ -224,13 +238,19 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:costmanagement:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:costmanagement:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    collection = registerOutput<ConnectorCollectionInfoConnectorResponse>('collection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorCollectionInfoConnectorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    collection = registerOutput<ConnectorCollectionInfoConnectorResponse>(
+      'collection',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorCollectionInfoConnectorResponse.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     credentialsKey = registerOutput<String?>('credentialsKey');
     displayName = registerOutput<String?>('displayName');
@@ -241,7 +261,13 @@ class Connector extends pulumi.CustomResource {
     providerAccountId = registerOutput<String>('providerAccountId');
     reportId = registerOutput<String?>('reportId');
     status = registerOutput<String?>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -255,18 +281,30 @@ class Connector extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    collection = registerOutput<ConnectorCollectionInfoConnectorResponse>('collection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorCollectionInfoConnectorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    collection = registerOutput<ConnectorCollectionInfoConnectorResponse>(
+      'collection',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorCollectionInfoConnectorResponse.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     credentialsKey = registerOutput<String?>('credentialsKey');
     displayName = registerOutput<String?>('displayName');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String?>('location');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     providerAccountId = registerOutput<String>('providerAccountId');
     reportId = registerOutput<String?>('reportId');
     status = registerOutput<String?>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

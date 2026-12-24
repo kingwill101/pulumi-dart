@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool {
+class const PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool({
   /// A list of CIDR Ranges which should be used as Address Prefixes.
-  final pulumi.Input<List<String>> addressPrefixes;
-
-  /// Creates a new [PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool].
-  /// [addressPrefixes] A list of CIDR Ranges which should be used as Address Prefixes.
-  const PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool({
-    required this.addressPrefixes,
-  });
-
+  required final pulumi.Input<List<String>> addressPrefixes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressPrefixes': addressPrefixes,
-    };
+    return <String, dynamic>{'addressPrefixes': addressPrefixes};
   }
 
-  factory PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool.fromMap(Map<String, dynamic> map) {
-    return PointToPointVpnGatewayConnectionConfigurationVpnClientAddressPool(
-      addressPrefixes: pulumi.Input.fromValue((map['addressPrefixes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

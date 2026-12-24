@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStreamPlayback {
+class const GetStreamPlayback({
   /// DASH Media Presentation Description for the video.
-  final pulumi.Input<String> dash;
+  required final pulumi.Input<String> dash,
+
   /// The HLS manifest for the video.
-  final pulumi.Input<String> hls;
-
-  /// Creates a new [GetStreamPlayback].
-  /// [dash] DASH Media Presentation Description for the video.
-  /// [hls] The HLS manifest for the video.
-  const GetStreamPlayback({
-    required this.dash,
-    required this.hls,
-  });
-
+  required final pulumi.Input<String> hls,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dash': dash,
-      'hls': hls,
-    };
+    return <String, dynamic>{'dash': dash, 'hls': hls};
   }
 
-  factory GetStreamPlayback.fromMap(Map<String, dynamic> map) {
-    return GetStreamPlayback(
-      dash: pulumi.Input.fromValue(map['dash'] as String),
-      hls: pulumi.Input.fromValue(map['hls'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dash: pulumi.decodeInput(map['dash'], pulumi.decodeString),
+      hls: pulumi.decodeInput(map['hls'], pulumi.decodeString),
     );
   }
 }

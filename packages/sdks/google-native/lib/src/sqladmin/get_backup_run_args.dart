@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupRun.
 /// {@endtemplate}
 /// {@macro pulumi_sqladmin_v1_get_backup_run_args_doc}
-class GetBackupRunArgs {
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> instance;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBackupRunArgs].
-  /// [id] Required.
-  /// [instance] Required.
-  /// [project] Optional.
-  const GetBackupRunArgs({
-    required this.id,
-    required this.instance,
-    this.project,
-  });
-
+class const GetBackupRunArgs({
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> instance,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -29,11 +19,11 @@ class GetBackupRunArgs {
     };
   }
 
-  factory GetBackupRunArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupRunArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

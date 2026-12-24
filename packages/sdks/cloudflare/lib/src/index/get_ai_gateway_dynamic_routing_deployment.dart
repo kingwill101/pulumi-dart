@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiGatewayDynamicRoutingDeployment {
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> deploymentId;
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [GetAiGatewayDynamicRoutingDeployment].
-  /// [createdAt] Required.
-  /// [deploymentId] Required.
-  /// [versionId] Required.
-  const GetAiGatewayDynamicRoutingDeployment({
-    required this.createdAt,
-    required this.deploymentId,
-    required this.versionId,
-  });
-
+class const GetAiGatewayDynamicRoutingDeployment({
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> deploymentId,
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -25,11 +15,14 @@ class GetAiGatewayDynamicRoutingDeployment {
     };
   }
 
-  factory GetAiGatewayDynamicRoutingDeployment.fromMap(Map<String, dynamic> map) {
-    return GetAiGatewayDynamicRoutingDeployment(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      deploymentId: pulumi.Input.fromValue(map['deploymentId'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      deploymentId: pulumi.decodeInput(
+        map['deploymentId'],
+        pulumi.decodeString,
+      ),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

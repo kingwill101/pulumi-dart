@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../accesscontextmanager/condition.dart';
 import 'app_connection_iam_binding_args.dart';
 
@@ -6,8 +7,10 @@ import 'app_connection_iam_binding_args.dart';
 class AppConnectionIamBinding extends pulumi.CustomResource {
   /// An IAM Condition for a given binding. See https://cloud.google.com/iam/docs/conditions-overview for additional details.
   late final pulumi.Output<Condition?> condition;
+
   /// The etag of the resource's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Identities that will be granted the privilege in role. Each entry can have one of the following values:
   ///
   /// * user:{emailid}: An email address that represents a specific Google account. For example, alice@gmail.com or joe@example.com.
@@ -15,10 +18,13 @@ class AppConnectionIamBinding extends pulumi.CustomResource {
   /// * group:{emailid}: An email address that represents a Google group. For example, admins@example.com.
   /// * domain:{domain}: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
   late final pulumi.Output<List<String>> members;
+
   /// The name of the resource to manage IAM policies for.
   late final pulumi.Output<String> name;
+
   /// The project in which the resource belongs. If it is not provided, a default will be supplied.
   late final pulumi.Output<String> project;
+
   /// The role that should be applied. Only one `IamBinding` can be used per role.
   late final pulumi.Output<String> role;
 
@@ -31,14 +37,23 @@ class AppConnectionIamBinding extends pulumi.CustomResource {
     AppConnectionIamBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:beyondcorp/v1:AppConnectionIamBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
-        ) {
-    condition = registerOutput<Condition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Condition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'google-native:beyondcorp/v1:AppConnectionIamBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
+       ) {
+    condition = registerOutput<Condition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Condition.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
@@ -53,10 +68,19 @@ class AppConnectionIamBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<Condition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Condition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<Condition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Condition.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
   }

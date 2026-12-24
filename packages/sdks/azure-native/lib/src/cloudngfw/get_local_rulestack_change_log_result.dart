@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLocalRulestackChangeLog.
-class GetLocalRulestackChangeLogResult {
+class const GetLocalRulestackChangeLogResult({
   /// list of changes
-  final List<String>? changes;
+  final List<String>? changes,
+
   /// lastCommitted timestamp
-  final String? lastCommitted;
+  final String? lastCommitted,
+
   /// lastModified timestamp
-  final String? lastModified;
-
-  /// Creates a new [GetLocalRulestackChangeLogResult].
-  /// [changes] list of changes
-  /// [lastCommitted] lastCommitted timestamp
-  /// [lastModified] lastModified timestamp
-  const GetLocalRulestackChangeLogResult({
-    this.changes,
-    this.lastCommitted,
-    this.lastModified,
-  });
-
+  final String? lastModified,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'changes': ?changes,
@@ -28,11 +21,20 @@ class GetLocalRulestackChangeLogResult {
     };
   }
 
-  factory GetLocalRulestackChangeLogResult.fromMap(Map<String, dynamic> map) {
-    return GetLocalRulestackChangeLogResult(
-      changes: (() { final guardedValue = map['changes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      lastCommitted: (() { final guardedValue = map['lastCommitted']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      changes: pulumi.decodeOptional(
+        map['changes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      lastCommitted: pulumi.decodeOptional(
+        map['lastCommitted'],
+        pulumi.decodeString,
+      ),
+      lastModified: pulumi.decodeOptional(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

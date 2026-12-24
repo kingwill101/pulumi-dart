@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The managed application definition artifact name.
-enum ApplicationDefinitionArtifactName implements pulumi.PulumiEnum<String> {
+enum ApplicationDefinitionArtifactName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueApplicationResourceTemplate("ApplicationResourceTemplate"),
   valueCreateUiDefinition("CreateUiDefinition"),
   valueMainTemplateParameters("MainTemplateParameters");
 
-  const ApplicationDefinitionArtifactName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApplicationDefinitionArtifactName fromValue(String value) {
-    for (final item in ApplicationDefinitionArtifactName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApplicationDefinitionArtifactName value: $value');
-  }
+  static ApplicationDefinitionArtifactName fromValue(String value) =>
+      switch (value) {
+        "NotSpecified" => .valueNotSpecified,
+        "ApplicationResourceTemplate" => .valueApplicationResourceTemplate,
+        "CreateUiDefinition" => .valueCreateUiDefinition,
+        "MainTemplateParameters" => .valueMainTemplateParameters,
+        _ => throw ArgumentError(
+          'Unknown ApplicationDefinitionArtifactName value: $value',
+        ),
+      };
 }

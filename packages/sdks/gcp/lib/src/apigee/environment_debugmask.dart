@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_debugmask_args.dart';
 import 'environment_debugmask_state.dart';
 
@@ -412,27 +413,35 @@ class EnvironmentDebugmask extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> envId;
+
   /// List of XPath expressions that specify the XML elements or attributes that the
   /// debug mask applies to for fault messages.
   late final pulumi.Output<List<String>?> faultXPaths;
+
   /// The fully qualified name of the debug mask, in the format
   /// `organizations/{{org_name}}/environments/{{env_name}}/debugmask`.
   late final pulumi.Output<String> name;
+
   /// Map of namespace prefixes to URIs used to evaluate the configured XPath
   /// expressions.
   late final pulumi.Output<Map<String, String>?> namespaces;
+
   /// List of JSONPath expressions that specify the JSON elements or attributes that
   /// the debug mask applies to for request messages.
   late final pulumi.Output<List<String>?> requestJsonPaths;
+
   /// List of XPath expressions that specify the XML elements or attributes that the
   /// debug mask applies to for request messages.
   late final pulumi.Output<List<String>?> requestXPaths;
+
   /// List of JSONPath expressions that specify the JSON elements or attributes that
   /// the debug mask applies to for response messages.
   late final pulumi.Output<List<String>?> responseJsonPaths;
+
   /// List of XPath expressions that specify the XML elements or attributes that the
   /// debug mask applies to for response messages.
   late final pulumi.Output<List<String>?> responseXPaths;
+
   /// List of flow variables that the debug mask applies to.
   late final pulumi.Output<List<String>?> variables;
 
@@ -445,20 +454,62 @@ class EnvironmentDebugmask extends pulumi.CustomResource {
     EnvironmentDebugmaskArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentDebugmask:EnvironmentDebugmask',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/environmentDebugmask:EnvironmentDebugmask',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     envId = registerOutput<String>('envId');
-    faultXPaths = registerOutput<List<String>?>('faultXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    faultXPaths = registerOutput<List<String>?>(
+      'faultXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    namespaces = registerOutput<Map<String, String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestJsonPaths = registerOutput<List<String>?>('requestJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requestXPaths = registerOutput<List<String>?>('requestXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseJsonPaths = registerOutput<List<String>?>('responseJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseXPaths = registerOutput<List<String>?>('responseXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variables = registerOutput<List<String>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    namespaces = registerOutput<Map<String, String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestJsonPaths = registerOutput<List<String>?>(
+      'requestJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requestXPaths = registerOutput<List<String>?>(
+      'requestXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseJsonPaths = registerOutput<List<String>?>(
+      'responseJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseXPaths = registerOutput<List<String>?>(
+      'responseXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variables = registerOutput<List<String>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [EnvironmentDebugmask] resource's state with the given [name] and [id].
@@ -480,20 +531,62 @@ class EnvironmentDebugmask extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentDebugmask:EnvironmentDebugmask',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/environmentDebugmask:EnvironmentDebugmask',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     envId = registerOutput<String>('envId');
-    faultXPaths = registerOutput<List<String>?>('faultXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    faultXPaths = registerOutput<List<String>?>(
+      'faultXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    namespaces = registerOutput<Map<String, String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestJsonPaths = registerOutput<List<String>?>('requestJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requestXPaths = registerOutput<List<String>?>('requestXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseJsonPaths = registerOutput<List<String>?>('responseJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseXPaths = registerOutput<List<String>?>('responseXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variables = registerOutput<List<String>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    namespaces = registerOutput<Map<String, String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestJsonPaths = registerOutput<List<String>?>(
+      'requestJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requestXPaths = registerOutput<List<String>?>(
+      'requestXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseJsonPaths = registerOutput<List<String>?>(
+      'responseJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseXPaths = registerOutput<List<String>?>(
+      'responseXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variables = registerOutput<List<String>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EnvironmentDebugmask] resource.
@@ -506,13 +599,55 @@ class EnvironmentDebugmask extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     envId = registerOutput<String>('envId');
-    faultXPaths = registerOutput<List<String>?>('faultXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    namespaces = registerOutput<Map<String, String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    requestJsonPaths = registerOutput<List<String>?>('requestJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requestXPaths = registerOutput<List<String>?>('requestXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseJsonPaths = registerOutput<List<String>?>('responseJsonPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseXPaths = registerOutput<List<String>?>('responseXPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variables = registerOutput<List<String>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    faultXPaths = registerOutput<List<String>?>(
+      'faultXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    namespaces = registerOutput<Map<String, String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    requestJsonPaths = registerOutput<List<String>?>(
+      'requestJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requestXPaths = registerOutput<List<String>?>(
+      'requestXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseJsonPaths = registerOutput<List<String>?>(
+      'responseJsonPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseXPaths = registerOutput<List<String>?>(
+      'responseXPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variables = registerOutput<List<String>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

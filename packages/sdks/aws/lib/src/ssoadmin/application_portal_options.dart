@@ -1,33 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_portal_options_sign_in_options.dart';
 
-class ApplicationPortalOptions {
+class const ApplicationPortalOptions({
   /// Sign-in options for the access portal. See `signInOptions` below.
-  final pulumi.Input<ApplicationPortalOptionsSignInOptions?>? signInOptions;
+  final pulumi.Input<ApplicationPortalOptionsSignInOptions?>? signInOptions,
+
   /// Indicates whether this application is visible in the access portal. Valid values are `ENABLED` and `DISABLED`.
-  final pulumi.Input<String?>? visibility;
-
-  /// Creates a new [ApplicationPortalOptions].
-  /// [signInOptions] Sign-in options for the access portal. See `signInOptions` below.
-  /// [visibility] Indicates whether this application is visible in the access portal. Valid values are `ENABLED` and `DISABLED`.
-  const ApplicationPortalOptions({
-    this.signInOptions,
-    this.visibility,
-  });
-
+  final pulumi.Input<String?>? visibility,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'signInOptions': ?pulumi.Input.mapOptionalInputValue<ApplicationPortalOptionsSignInOptions, Map<String, dynamic>>(signInOptions, (value) => value.toMap()),
+      'signInOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ApplicationPortalOptionsSignInOptions,
+            Map<String, dynamic>
+          >(signInOptions, (value) => value.toMap()),
       'visibility': ?visibility,
     };
   }
 
-  factory ApplicationPortalOptions.fromMap(Map<String, dynamic> map) {
-    return ApplicationPortalOptions(
-      signInOptions: (() { final guardedValue = map['signInOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ApplicationPortalOptionsSignInOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      visibility: (() { final guardedValue = map['visibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      signInOptions: pulumi.decodeOptionalObjectInput(
+        map['signInOptions'],
+        ApplicationPortalOptionsSignInOptions.fromMap,
+      ),
+      visibility: pulumi.decodeOptionalInput(
+        map['visibility'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getChannelPartnerRepricingConfig.
 /// {@endtemplate}
 /// {@macro pulumi_cloudchannel_v1_get_channel_partner_repricing_config_args_doc}
-class GetChannelPartnerRepricingConfigArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> channelPartnerLinkId;
-  final pulumi.Input<String> channelPartnerRepricingConfigId;
-
-  /// Creates a new [GetChannelPartnerRepricingConfigArgs].
-  /// [accountId] Required.
-  /// [channelPartnerLinkId] Required.
-  /// [channelPartnerRepricingConfigId] Required.
-  const GetChannelPartnerRepricingConfigArgs({
-    required this.accountId,
-    required this.channelPartnerLinkId,
-    required this.channelPartnerRepricingConfigId,
-  });
-
+class const GetChannelPartnerRepricingConfigArgs({
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> channelPartnerLinkId,
+  required final pulumi.Input<String> channelPartnerRepricingConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -29,11 +19,17 @@ class GetChannelPartnerRepricingConfigArgs {
     };
   }
 
-  factory GetChannelPartnerRepricingConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetChannelPartnerRepricingConfigArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      channelPartnerLinkId: pulumi.Input.fromValue(map['channelPartnerLinkId'] as String),
-      channelPartnerRepricingConfigId: pulumi.Input.fromValue(map['channelPartnerRepricingConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      channelPartnerLinkId: pulumi.decodeInput(
+        map['channelPartnerLinkId'],
+        pulumi.decodeString,
+      ),
+      channelPartnerRepricingConfigId: pulumi.decodeInput(
+        map['channelPartnerRepricingConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

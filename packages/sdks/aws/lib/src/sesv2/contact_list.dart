@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contact_list_args.dart';
 import 'contact_list_state.dart';
 import 'contact_list_topic.dart';
@@ -281,21 +282,28 @@ import 'contact_list_topic.dart';
 class ContactList extends pulumi.CustomResource {
   /// ARN of the contact list.
   late final pulumi.Output<String> arn;
+
   /// Name of the contact list.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> contactListName;
+
   /// Timestamp noting when the contact list was created in ISO 8601 format.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Description of what the contact list is about.
   late final pulumi.Output<String?> description;
+
   /// Timestamp noting the last time the contact list was updated in ISO 8601 format.
   late final pulumi.Output<String> lastUpdatedTimestamp;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags for the contact list. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block(s) with topic for the contact list. Detailed below.
   late final pulumi.Output<List<ContactListTopic>?> topics;
 
@@ -308,20 +316,38 @@ class ContactList extends pulumi.CustomResource {
     ContactListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/contactList:ContactList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/contactList:ContactList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     contactListName = registerOutput<String>('contactListName');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     description = registerOutput<String?>('description');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<ContactListTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContactListTopic>(guardedValue, (value) => ContactListTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<ContactListTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContactListTopic.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ContactList] resource's state with the given [name] and [id].
@@ -343,20 +369,38 @@ class ContactList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/contactList:ContactList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/contactList:ContactList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     contactListName = registerOutput<String>('contactListName');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     description = registerOutput<String?>('description');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<ContactListTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContactListTopic>(guardedValue, (value) => ContactListTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<ContactListTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContactListTopic.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ContactList] resource.
@@ -374,8 +418,26 @@ class ContactList extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topics = registerOutput<List<ContactListTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContactListTopic>(guardedValue, (value) => ContactListTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topics = registerOutput<List<ContactListTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ContactListTopic.fromMap),
+      ),
+    );
   }
 }

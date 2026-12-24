@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKeyVaultNetworkAcl {
-  final pulumi.Input<String> bypass;
-  final pulumi.Input<String> defaultAction;
-  final pulumi.Input<List<String>> ipRules;
-  final pulumi.Input<List<String>> virtualNetworkSubnetIds;
-
-  /// Creates a new [GetKeyVaultNetworkAcl].
-  /// [bypass] Required.
-  /// [defaultAction] Required.
-  /// [ipRules] Required.
-  /// [virtualNetworkSubnetIds] Required.
-  const GetKeyVaultNetworkAcl({
-    required this.bypass,
-    required this.defaultAction,
-    required this.ipRules,
-    required this.virtualNetworkSubnetIds,
-  });
-
+class const GetKeyVaultNetworkAcl({
+  required final pulumi.Input<String> bypass,
+  required final pulumi.Input<String> defaultAction,
+  required final pulumi.Input<List<String>> ipRules,
+  required final pulumi.Input<List<String>> virtualNetworkSubnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bypass': bypass,
@@ -29,12 +17,21 @@ class GetKeyVaultNetworkAcl {
     };
   }
 
-  factory GetKeyVaultNetworkAcl.fromMap(Map<String, dynamic> map) {
-    return GetKeyVaultNetworkAcl(
-      bypass: pulumi.Input.fromValue(map['bypass'] as String),
-      defaultAction: pulumi.Input.fromValue(map['defaultAction'] as String),
-      ipRules: pulumi.Input.fromValue((map['ipRules'] as List).cast<String>()),
-      virtualNetworkSubnetIds: pulumi.Input.fromValue((map['virtualNetworkSubnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bypass: pulumi.decodeInput(map['bypass'], pulumi.decodeString),
+      defaultAction: pulumi.decodeInput(
+        map['defaultAction'],
+        pulumi.decodeString,
+      ),
+      ipRules: pulumi.decodeInput(
+        map['ipRules'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      virtualNetworkSubnetIds: pulumi.decodeInput(
+        map['virtualNetworkSubnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

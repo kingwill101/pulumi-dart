@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by dynListToDyn.
-class DynListToDynResult {
-  final dynamic result;
-
-  /// Creates a new [DynListToDynResult].
-  /// [result] Optional.
-  const DynListToDynResult({
-    this.result,
-  });
-
+class const DynListToDynResult({
+  final dynamic result,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'result': ?result,
     };
   }
 
-  factory DynListToDynResult.fromMap(Map<String, dynamic> map) {
-    return DynListToDynResult(
-      result: (() { final guardedValue = map['result']; if (guardedValue == null) return null; return guardedValue; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      result: pulumi.decodeOptional(map['result'], (value) => value),
     );
   }
 }

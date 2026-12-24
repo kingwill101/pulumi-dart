@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ComputeClusterSsh {
+class const ComputeClusterSsh({
   /// Password of the administrator user account. Changing this forces a new Machine Learning Compute Cluster to be created.
-  final pulumi.Input<String?>? adminPassword;
+  final pulumi.Input<String?>? adminPassword,
+
   /// Name of the administrator user account which can be used to SSH to nodes. Changing this forces a new Machine Learning Compute Cluster to be created.
-  final pulumi.Input<String> adminUsername;
+  required final pulumi.Input<String> adminUsername,
+
   /// SSH public key of the administrator user account. Changing this forces a new Machine Learning Compute Cluster to be created.
   ///
   /// &gt; **Note:** At least one of `adminPassword` and `keyValue` shoud be specified.
-  final pulumi.Input<String?>? keyValue;
-
-  /// Creates a new [ComputeClusterSsh].
-  /// [adminPassword] Password of the administrator user account. Changing this forces a new Machine Learning Compute Cluster to be created.
-  /// [adminUsername] Name of the administrator user account which can be used to SSH to nodes. Changing this forces a new Machine Learning Compute Cluster to be created.
-  /// [keyValue] SSH public key of the administrator user account. Changing this forces a new Machine Learning Compute Cluster to be created.
-  const ComputeClusterSsh({
-    this.adminPassword,
-    required this.adminUsername,
-    this.keyValue,
-  });
-
+  final pulumi.Input<String?>? keyValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminPassword': ?adminPassword,
@@ -30,11 +22,20 @@ class ComputeClusterSsh {
     };
   }
 
-  factory ComputeClusterSsh.fromMap(Map<String, dynamic> map) {
-    return ComputeClusterSsh(
-      adminPassword: (() { final guardedValue = map['adminPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminUsername: pulumi.Input.fromValue(map['adminUsername'] as String),
-      keyValue: (() { final guardedValue = map['keyValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminPassword: pulumi.decodeOptionalInput(
+        map['adminPassword'],
+        pulumi.decodeString,
+      ),
+      adminUsername: pulumi.decodeInput(
+        map['adminUsername'],
+        pulumi.decodeString,
+      ),
+      keyValue: pulumi.decodeOptionalInput(
+        map['keyValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersCloudwatchLogsParameters {
+class const PipeTargetParametersCloudwatchLogsParameters({
   /// Name of the log stream.
-  final pulumi.Input<String?>? logStreamName;
+  final pulumi.Input<String?>? logStreamName,
+
   /// Time the event occurred, expressed as the number of milliseconds after Jan 1, 1970 00:00:00 UTC. This is the JSON path to the field in the event e.g. $.detail.timestamp
-  final pulumi.Input<String?>? timestamp;
-
-  /// Creates a new [PipeTargetParametersCloudwatchLogsParameters].
-  /// [logStreamName] Name of the log stream.
-  /// [timestamp] Time the event occurred, expressed as the number of milliseconds after Jan 1, 1970 00:00:00 UTC. This is the JSON path to the field in the event e.g. $.detail.timestamp
-  const PipeTargetParametersCloudwatchLogsParameters({
-    this.logStreamName,
-    this.timestamp,
-  });
-
+  final pulumi.Input<String?>? timestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logStreamName': ?logStreamName,
@@ -23,10 +16,16 @@ class PipeTargetParametersCloudwatchLogsParameters {
     };
   }
 
-  factory PipeTargetParametersCloudwatchLogsParameters.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersCloudwatchLogsParameters(
-      logStreamName: (() { final guardedValue = map['logStreamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timestamp: (() { final guardedValue = map['timestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logStreamName: pulumi.decodeOptionalInput(
+        map['logStreamName'],
+        pulumi.decodeString,
+      ),
+      timestamp: pulumi.decodeOptionalInput(
+        map['timestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

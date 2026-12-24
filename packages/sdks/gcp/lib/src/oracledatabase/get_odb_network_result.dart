@@ -1,59 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOdbNetwork.
-class GetOdbNetworkResult {
-  final String? createTime;
-  final String? deletionPolicy;
-  final bool? deletionProtection;
-  final Map<String, String>? effectiveLabels;
-  final String? entitlementId;
-  final String? gcpOracleZone;
+class const GetOdbNetworkResult({
+  final String? createTime,
+  final String? deletionPolicy,
+  final bool? deletionProtection,
+  final Map<String, String>? effectiveLabels,
+  final String? entitlementId,
+  final String? gcpOracleZone,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final Map<String, String>? labels;
-  final String? location;
-  final String? name;
-  final String? network;
-  final String? odbNetworkId;
-  final String? project;
-  final Map<String, String>? pulumiLabels;
-  final String? state;
-
-  /// Creates a new [GetOdbNetworkResult].
-  /// [createTime] Optional.
-  /// [deletionPolicy] Optional.
-  /// [deletionProtection] Optional.
-  /// [effectiveLabels] Optional.
-  /// [entitlementId] Optional.
-  /// [gcpOracleZone] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [labels] Optional.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [network] Optional.
-  /// [odbNetworkId] Optional.
-  /// [project] Optional.
-  /// [pulumiLabels] Optional.
-  /// [state] Optional.
-  const GetOdbNetworkResult({
-    this.createTime,
-    this.deletionPolicy,
-    this.deletionProtection,
-    this.effectiveLabels,
-    this.entitlementId,
-    this.gcpOracleZone,
-    this.id,
-    this.labels,
-    this.location,
-    this.name,
-    this.network,
-    this.odbNetworkId,
-    this.project,
-    this.pulumiLabels,
-    this.state,
-  });
-
+  final String? id,
+  final Map<String, String>? labels,
+  final String? location,
+  final String? name,
+  final String? network,
+  final String? odbNetworkId,
+  final String? project,
+  final Map<String, String>? pulumiLabels,
+  final String? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -74,23 +42,47 @@ class GetOdbNetworkResult {
     };
   }
 
-  factory GetOdbNetworkResult.fromMap(Map<String, dynamic> map) {
-    return GetOdbNetworkResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      entitlementId: (() { final guardedValue = map['entitlementId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      gcpOracleZone: (() { final guardedValue = map['gcpOracleZone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      odbNetworkId: (() { final guardedValue = map['odbNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptional(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      effectiveLabels: pulumi.decodeOptional(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      entitlementId: pulumi.decodeOptional(
+        map['entitlementId'],
+        pulumi.decodeString,
+      ),
+      gcpOracleZone: pulumi.decodeOptional(
+        map['gcpOracleZone'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      network: pulumi.decodeOptional(map['network'], pulumi.decodeString),
+      odbNetworkId: pulumi.decodeOptional(
+        map['odbNetworkId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      pulumiLabels: pulumi.decodeOptional(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
     );
   }
 }

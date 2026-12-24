@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceUserMetadata {
+class const InstanceUserMetadata({
   /// Number of additional Developer Users to allocate to the Looker Instance.
-  final pulumi.Input<int?>? additionalDeveloperUserCount;
+  final pulumi.Input<int?>? additionalDeveloperUserCount,
+
   /// Number of additional Standard Users to allocate to the Looker Instance.
-  final pulumi.Input<int?>? additionalStandardUserCount;
+  final pulumi.Input<int?>? additionalStandardUserCount,
+
   /// Number of additional Viewer Users to allocate to the Looker Instance.
-  final pulumi.Input<int?>? additionalViewerUserCount;
-
-  /// Creates a new [InstanceUserMetadata].
-  /// [additionalDeveloperUserCount] Number of additional Developer Users to allocate to the Looker Instance.
-  /// [additionalStandardUserCount] Number of additional Standard Users to allocate to the Looker Instance.
-  /// [additionalViewerUserCount] Number of additional Viewer Users to allocate to the Looker Instance.
-  const InstanceUserMetadata({
-    this.additionalDeveloperUserCount,
-    this.additionalStandardUserCount,
-    this.additionalViewerUserCount,
-  });
-
+  final pulumi.Input<int?>? additionalViewerUserCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalDeveloperUserCount': ?additionalDeveloperUserCount,
@@ -28,11 +20,20 @@ class InstanceUserMetadata {
     };
   }
 
-  factory InstanceUserMetadata.fromMap(Map<String, dynamic> map) {
-    return InstanceUserMetadata(
-      additionalDeveloperUserCount: (() { final guardedValue = map['additionalDeveloperUserCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      additionalStandardUserCount: (() { final guardedValue = map['additionalStandardUserCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      additionalViewerUserCount: (() { final guardedValue = map['additionalViewerUserCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalDeveloperUserCount: pulumi.decodeOptionalInput(
+        map['additionalDeveloperUserCount'],
+        pulumi.decodeInt,
+      ),
+      additionalStandardUserCount: pulumi.decodeOptionalInput(
+        map['additionalStandardUserCount'],
+        pulumi.decodeInt,
+      ),
+      additionalViewerUserCount: pulumi.decodeOptionalInput(
+        map['additionalViewerUserCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

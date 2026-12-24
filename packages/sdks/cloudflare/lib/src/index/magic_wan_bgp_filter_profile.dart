@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_wan_bgp_filter_profile_args.dart';
 import 'magic_wan_bgp_filter_profile_state.dart';
 
@@ -152,14 +153,18 @@ class MagicWanBgpFilterProfile extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdOn;
+
   /// Description of the filter profile
   late final pulumi.Output<String> description;
+
   /// Action to take when a route matches one of the targets in this profile
   /// Available values: "allow", "deny".
   late final pulumi.Output<String> matchAction;
   late final pulumi.Output<String> modifiedOn;
+
   /// Friendly name for the filter profile
   late final pulumi.Output<String> name;
+
   /// List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N.
   late final pulumi.Output<List<String>> targets;
 
@@ -172,18 +177,24 @@ class MagicWanBgpFilterProfile extends pulumi.CustomResource {
     MagicWanBgpFilterProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicWanBgpFilterProfile:MagicWanBgpFilterProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicWanBgpFilterProfile:MagicWanBgpFilterProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     matchAction = registerOutput<String>('matchAction');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    targets = registerOutput<List<String>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targets = registerOutput<List<String>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [MagicWanBgpFilterProfile] resource's state with the given [name] and [id].
@@ -205,18 +216,24 @@ class MagicWanBgpFilterProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicWanBgpFilterProfile:MagicWanBgpFilterProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicWanBgpFilterProfile:MagicWanBgpFilterProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     matchAction = registerOutput<String>('matchAction');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    targets = registerOutput<List<String>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targets = registerOutput<List<String>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MagicWanBgpFilterProfile] resource.
@@ -233,7 +250,13 @@ class MagicWanBgpFilterProfile extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     matchAction = registerOutput<String>('matchAction');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
-    targets = registerOutput<List<String>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    targets = registerOutput<List<String>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

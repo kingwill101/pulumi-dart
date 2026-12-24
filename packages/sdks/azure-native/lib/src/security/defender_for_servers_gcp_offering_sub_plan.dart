@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// configuration for the servers offering subPlan
-class DefenderForServersGcpOfferingSubPlan {
+class const DefenderForServersGcpOfferingSubPlan({
   /// The available sub plans
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [DefenderForServersGcpOfferingSubPlan].
-  /// [type] The available sub plans
-  const DefenderForServersGcpOfferingSubPlan({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory DefenderForServersGcpOfferingSubPlan.fromMap(Map<String, dynamic> map) {
-    return DefenderForServersGcpOfferingSubPlan(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

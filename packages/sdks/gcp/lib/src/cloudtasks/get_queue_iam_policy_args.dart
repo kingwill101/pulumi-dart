@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueueIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtasks_get_queue_iam_policy_get_queue_iam_policy_args_doc}
-class GetQueueIamPolicyArgs {
+class const GetQueueIamPolicyArgs({
   /// The location of the queue Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no location is provided in the parent identifier and no
   /// location is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetQueueIamPolicyArgs].
-  /// [location] The location of the queue Used to find the parent resource to bind the IAM policy to. If not specified,
-  /// [name] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetQueueIamPolicyArgs({
-    this.location,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -35,11 +27,14 @@ class GetQueueIamPolicyArgs {
     };
   }
 
-  factory GetQueueIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueIamPolicyArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

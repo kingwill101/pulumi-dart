@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_my_sqlserver_args.dart';
 import 'get_my_sqlserver_result.dart';
 import 'get_my_sqlsite_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetMySQLServerResult> getMySQLServerOutput(
   GetMySQLServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mysqldiscovery:getMySQLServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMySQLServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mysqldiscovery:getMySQLServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMySQLServerResult.fromMap);
 }
 
 /// Gets the MySQLSites resource.
@@ -55,9 +58,11 @@ pulumi.Output<GetMySQLSiteResult> getMySQLSiteOutput(
   GetMySQLSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mysqldiscovery:getMySQLSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMySQLSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mysqldiscovery:getMySQLSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMySQLSiteResult.fromMap);
 }

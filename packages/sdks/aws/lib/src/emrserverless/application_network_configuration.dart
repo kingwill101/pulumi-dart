@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationNetworkConfiguration {
+class const ApplicationNetworkConfiguration({
   /// The array of security group IDs for customer VPC connectivity.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// The array of subnet IDs for customer VPC connectivity.
-  final pulumi.Input<List<String>?>? subnetIds;
-
-  /// Creates a new [ApplicationNetworkConfiguration].
-  /// [securityGroupIds] The array of security group IDs for customer VPC connectivity.
-  /// [subnetIds] The array of subnet IDs for customer VPC connectivity.
-  const ApplicationNetworkConfiguration({
-    this.securityGroupIds,
-    this.subnetIds,
-  });
-
+  final pulumi.Input<List<String>?>? subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': ?securityGroupIds,
@@ -23,10 +16,16 @@ class ApplicationNetworkConfiguration {
     };
   }
 
-  factory ApplicationNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationNetworkConfiguration(
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterMasterUserSecret {
+class const GetClusterMasterUserSecret({
   /// Amazon Web Services KMS key identifier that is used to encrypt the secret.
-  final pulumi.Input<String> kmsKeyId;
+  required final pulumi.Input<String> kmsKeyId,
+
   /// ARN of the secret.
-  final pulumi.Input<String> secretArn;
+  required final pulumi.Input<String> secretArn,
+
   /// Status of the secret.
-  final pulumi.Input<String> secretStatus;
-
-  /// Creates a new [GetClusterMasterUserSecret].
-  /// [kmsKeyId] Amazon Web Services KMS key identifier that is used to encrypt the secret.
-  /// [secretArn] ARN of the secret.
-  /// [secretStatus] Status of the secret.
-  const GetClusterMasterUserSecret({
-    required this.kmsKeyId,
-    required this.secretArn,
-    required this.secretStatus,
-  });
-
+  required final pulumi.Input<String> secretStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyId': kmsKeyId,
@@ -28,11 +20,14 @@ class GetClusterMasterUserSecret {
     };
   }
 
-  factory GetClusterMasterUserSecret.fromMap(Map<String, dynamic> map) {
-    return GetClusterMasterUserSecret(
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
-      secretStatus: pulumi.Input.fromValue(map['secretStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
+      secretStatus: pulumi.decodeInput(
+        map['secretStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

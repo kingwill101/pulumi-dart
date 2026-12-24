@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_keyvaluemaps_args.dart';
 import 'environment_keyvaluemaps_state.dart';
 
@@ -563,9 +564,11 @@ class EnvironmentKeyvaluemaps extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Apigee environment group associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}/environments/{{env_name}}`.
   late final pulumi.Output<String> envId;
+
   /// Required. ID of the key value map.
   late final pulumi.Output<String> name;
 
@@ -578,11 +581,11 @@ class EnvironmentKeyvaluemaps extends pulumi.CustomResource {
     EnvironmentKeyvaluemapsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentKeyvaluemaps:EnvironmentKeyvaluemaps',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/environmentKeyvaluemaps:EnvironmentKeyvaluemaps',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
     this.name = registerOutput<String>('name');
@@ -607,11 +610,11 @@ class EnvironmentKeyvaluemaps extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentKeyvaluemaps:EnvironmentKeyvaluemaps',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/environmentKeyvaluemaps:EnvironmentKeyvaluemaps',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
     this.name = registerOutput<String>('name');
@@ -628,6 +631,6 @@ class EnvironmentKeyvaluemaps extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The security domain properties of the managed hsm.
-class ManagedHSMSecurityDomainPropertiesResponse {
+class const ManagedHSMSecurityDomainPropertiesResponse({
   /// Activation Status
-  final pulumi.Input<String> activationStatus;
+  required final pulumi.Input<String> activationStatus,
+
   /// Activation Status Message.
-  final pulumi.Input<String> activationStatusMessage;
-
-  /// Creates a new [ManagedHSMSecurityDomainPropertiesResponse].
-  /// [activationStatus] Activation Status
-  /// [activationStatusMessage] Activation Status Message.
-  const ManagedHSMSecurityDomainPropertiesResponse({
-    required this.activationStatus,
-    required this.activationStatusMessage,
-  });
-
+  required final pulumi.Input<String> activationStatusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activationStatus': activationStatus,
@@ -24,10 +17,16 @@ class ManagedHSMSecurityDomainPropertiesResponse {
     };
   }
 
-  factory ManagedHSMSecurityDomainPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedHSMSecurityDomainPropertiesResponse(
-      activationStatus: pulumi.Input.fromValue(map['activationStatus'] as String),
-      activationStatusMessage: pulumi.Input.fromValue(map['activationStatusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activationStatus: pulumi.decodeInput(
+        map['activationStatus'],
+        pulumi.decodeString,
+      ),
+      activationStatusMessage: pulumi.decodeInput(
+        map['activationStatusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

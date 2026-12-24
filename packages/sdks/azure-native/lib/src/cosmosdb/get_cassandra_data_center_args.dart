@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCassandraDataCenter.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_cassandra_data_center_args_doc}
-class GetCassandraDataCenterArgs {
+class const GetCassandraDataCenterArgs({
   /// Managed Cassandra cluster name.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Data center name in a managed Cassandra cluster.
-  final pulumi.Input<String> dataCenterName;
+  required final pulumi.Input<String> dataCenterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCassandraDataCenterArgs].
-  /// [clusterName] Managed Cassandra cluster name.
-  /// [dataCenterName] Data center name in a managed Cassandra cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCassandraDataCenterArgs({
-    required this.clusterName,
-    required this.dataCenterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,17 @@ class GetCassandraDataCenterArgs {
     };
   }
 
-  factory GetCassandraDataCenterArgs.fromMap(Map<String, dynamic> map) {
-    return GetCassandraDataCenterArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      dataCenterName: pulumi.Input.fromValue(map['dataCenterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      dataCenterName: pulumi.decodeInput(
+        map['dataCenterName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

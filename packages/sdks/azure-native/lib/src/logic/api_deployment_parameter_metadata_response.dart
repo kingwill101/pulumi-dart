@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The API deployment parameter metadata.
-class ApiDeploymentParameterMetadataResponse {
+class const ApiDeploymentParameterMetadataResponse({
   /// The description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Indicates whether its required.
-  final pulumi.Input<bool?>? isRequired;
+  final pulumi.Input<bool?>? isRequired,
+
   /// The type.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// The visibility.
-  final pulumi.Input<String?>? visibility;
-
-  /// Creates a new [ApiDeploymentParameterMetadataResponse].
-  /// [description] The description.
-  /// [displayName] The display name.
-  /// [isRequired] Indicates whether its required.
-  /// [type] The type.
-  /// [visibility] The visibility.
-  const ApiDeploymentParameterMetadataResponse({
-    this.description,
-    this.displayName,
-    this.isRequired,
-    this.type,
-    this.visibility,
-  });
-
+  final pulumi.Input<String?>? visibility,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,13 +29,25 @@ class ApiDeploymentParameterMetadataResponse {
     };
   }
 
-  factory ApiDeploymentParameterMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return ApiDeploymentParameterMetadataResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isRequired: (() { final guardedValue = map['isRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visibility: (() { final guardedValue = map['visibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      isRequired: pulumi.decodeOptionalInput(
+        map['isRequired'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      visibility: pulumi.decodeOptionalInput(
+        map['visibility'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

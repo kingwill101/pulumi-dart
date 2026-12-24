@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The object representing the state of the migration between the backup policies.
-class BackupPolicyMigrationState {
+class const BackupPolicyMigrationState({
   /// Time at which the backup policy migration started (ISO-8601 format).
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// Describes the status of migration between backup policy types.
-  final pulumi.Input<dynamic>? status;
+  final pulumi.Input<dynamic>? status,
+
   /// Describes the target backup policy type of the backup policy migration.
-  final pulumi.Input<dynamic>? targetType;
-
-  /// Creates a new [BackupPolicyMigrationState].
-  /// [startTime] Time at which the backup policy migration started (ISO-8601 format).
-  /// [status] Describes the status of migration between backup policy types.
-  /// [targetType] Describes the target backup policy type of the backup policy migration.
-  const BackupPolicyMigrationState({
-    this.startTime,
-    this.status,
-    this.targetType,
-  });
-
+  final pulumi.Input<dynamic>? targetType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'startTime': ?startTime,
@@ -29,11 +21,17 @@ class BackupPolicyMigrationState {
     };
   }
 
-  factory BackupPolicyMigrationState.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyMigrationState(
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetType: (() { final guardedValue = map['targetType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
+      targetType: pulumi.decodeOptionalInput(
+        map['targetType'],
+        (value) => value,
+      ),
     );
   }
 }

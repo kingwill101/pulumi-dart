@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Points to a DeployedModel.
-class GoogleCloudAiplatformV1beta1DeployedModelRefResponse {
+class const GoogleCloudAiplatformV1beta1DeployedModelRefResponse({
   /// Immutable. An ID of a DeployedModel in the above Endpoint.
-  final pulumi.Input<String> deployedModelId;
+  required final pulumi.Input<String> deployedModelId,
+
   /// Immutable. A resource name of an Endpoint.
-  final pulumi.Input<String> endpoint;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1DeployedModelRefResponse].
-  /// [deployedModelId] Immutable. An ID of a DeployedModel in the above Endpoint.
-  /// [endpoint] Immutable. A resource name of an Endpoint.
-  const GoogleCloudAiplatformV1beta1DeployedModelRefResponse({
-    required this.deployedModelId,
-    required this.endpoint,
-  });
-
+  required final pulumi.Input<String> endpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deployedModelId': deployedModelId,
@@ -24,10 +17,13 @@ class GoogleCloudAiplatformV1beta1DeployedModelRefResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1beta1DeployedModelRefResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1DeployedModelRefResponse(
-      deployedModelId: pulumi.Input.fromValue(map['deployedModelId'] as String),
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deployedModelId: pulumi.decodeInput(
+        map['deployedModelId'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
     );
   }
 }

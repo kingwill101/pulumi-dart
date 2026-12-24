@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_provider_args.dart';
 import 'identity_provider_state.dart';
 
@@ -243,16 +244,22 @@ import 'identity_provider_state.dart';
 class IdentityProvider extends pulumi.CustomResource {
   /// The map of attribute mapping of user pool attributes. [AttributeMapping in AWS API documentation](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateIdentityProvider.html#CognitoUserPools-CreateIdentityProvider-request-AttributeMapping)
   late final pulumi.Output<Map<String, String>> attributeMapping;
+
   /// The list of identity providers.
   late final pulumi.Output<List<String>?> idpIdentifiers;
+
   /// The map of identity details, such as access token
   late final pulumi.Output<Map<String, String>> providerDetails;
+
   /// The provider name
   late final pulumi.Output<String> providerName;
+
   /// The provider type.  [See AWS API for valid values](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateIdentityProvider.html#CognitoUserPools-CreateIdentityProvider-request-ProviderType)
   late final pulumi.Output<String> providerType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The user pool ID
   late final pulumi.Output<String> userPoolId;
 
@@ -265,14 +272,32 @@ class IdentityProvider extends pulumi.CustomResource {
     IdentityProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/identityProvider:IdentityProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    attributeMapping = registerOutput<Map<String, String>>('attributeMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    idpIdentifiers = registerOutput<List<String>?>('idpIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<Map<String, String>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'aws:cognito/identityProvider:IdentityProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    attributeMapping = registerOutput<Map<String, String>>(
+      'attributeMapping',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    idpIdentifiers = registerOutput<List<String>?>(
+      'idpIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<Map<String, String>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     providerName = registerOutput<String>('providerName');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
@@ -298,14 +323,32 @@ class IdentityProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/identityProvider:IdentityProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributeMapping = registerOutput<Map<String, String>>('attributeMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    idpIdentifiers = registerOutput<List<String>?>('idpIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<Map<String, String>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'aws:cognito/identityProvider:IdentityProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attributeMapping = registerOutput<Map<String, String>>(
+      'attributeMapping',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    idpIdentifiers = registerOutput<List<String>?>(
+      'idpIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<Map<String, String>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     providerName = registerOutput<String>('providerName');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
@@ -321,9 +364,27 @@ class IdentityProvider extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributeMapping = registerOutput<Map<String, String>>('attributeMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    idpIdentifiers = registerOutput<List<String>?>('idpIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    providerDetails = registerOutput<Map<String, String>>('providerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    attributeMapping = registerOutput<Map<String, String>>(
+      'attributeMapping',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    idpIdentifiers = registerOutput<List<String>?>(
+      'idpIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    providerDetails = registerOutput<Map<String, String>>(
+      'providerDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     providerName = registerOutput<String>('providerName');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');

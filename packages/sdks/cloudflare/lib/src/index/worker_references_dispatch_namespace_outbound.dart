@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerReferencesDispatchNamespaceOutbound {
+class const WorkerReferencesDispatchNamespaceOutbound({
   /// ID of the dispatch namespace.
-  final pulumi.Input<String?>? namespaceId;
+  final pulumi.Input<String?>? namespaceId,
+
   /// Name of the dispatch namespace.
-  final pulumi.Input<String?>? namespaceName;
+  final pulumi.Input<String?>? namespaceName,
+
   /// ID of the Worker using the dispatch namespace.
-  final pulumi.Input<String?>? workerId;
+  final pulumi.Input<String?>? workerId,
+
   /// Name of the Worker using the dispatch namespace.
-  final pulumi.Input<String?>? workerName;
-
-  /// Creates a new [WorkerReferencesDispatchNamespaceOutbound].
-  /// [namespaceId] ID of the dispatch namespace.
-  /// [namespaceName] Name of the dispatch namespace.
-  /// [workerId] ID of the Worker using the dispatch namespace.
-  /// [workerName] Name of the Worker using the dispatch namespace.
-  const WorkerReferencesDispatchNamespaceOutbound({
-    this.namespaceId,
-    this.namespaceName,
-    this.workerId,
-    this.workerName,
-  });
-
+  final pulumi.Input<String?>? workerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceId': ?namespaceId,
@@ -33,12 +24,24 @@ class WorkerReferencesDispatchNamespaceOutbound {
     };
   }
 
-  factory WorkerReferencesDispatchNamespaceOutbound.fromMap(Map<String, dynamic> map) {
-    return WorkerReferencesDispatchNamespaceOutbound(
-      namespaceId: (() { final guardedValue = map['namespaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: (() { final guardedValue = map['namespaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workerId: (() { final guardedValue = map['workerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workerName: (() { final guardedValue = map['workerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceId: pulumi.decodeOptionalInput(
+        map['namespaceId'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeOptionalInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      workerId: pulumi.decodeOptionalInput(
+        map['workerId'],
+        pulumi.decodeString,
+      ),
+      workerName: pulumi.decodeOptionalInput(
+        map['workerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

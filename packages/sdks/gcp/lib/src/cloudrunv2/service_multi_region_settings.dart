@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceMultiRegionSettings {
+class const ServiceMultiRegionSettings({
   /// (Output)
   /// System-generated unique id for the multi-region Service.
-  final pulumi.Input<String?>? multiRegionId;
+  final pulumi.Input<String?>? multiRegionId,
+
   /// The list of regions to deploy the multi-region Service.
-  final pulumi.Input<List<String>?>? regions;
-
-  /// Creates a new [ServiceMultiRegionSettings].
-  /// [multiRegionId] (Output)
-  /// [regions] The list of regions to deploy the multi-region Service.
-  const ServiceMultiRegionSettings({
-    this.multiRegionId,
-    this.regions,
-  });
-
+  final pulumi.Input<List<String>?>? regions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'multiRegionId': ?multiRegionId,
@@ -24,10 +17,16 @@ class ServiceMultiRegionSettings {
     };
   }
 
-  factory ServiceMultiRegionSettings.fromMap(Map<String, dynamic> map) {
-    return ServiceMultiRegionSettings(
-      multiRegionId: (() { final guardedValue = map['multiRegionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      multiRegionId: pulumi.decodeOptionalInput(
+        map['multiRegionId'],
+        pulumi.decodeString,
+      ),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

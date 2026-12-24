@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'deployment_patch_apps_v1beta1_args.dart';
 import 'deployment_spec_patch_apps_v1beta1.dart';
@@ -36,12 +37,16 @@ import 'deployment_status_patch_apps_v1beta1.dart';
 class DeploymentPatchResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object metadata.
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Specification of the desired behavior of the Deployment.
   late final pulumi.Output<DeploymentSpecPatchAppsV1beta1?> spec;
+
   /// Most recently observed status of the Deployment.
   late final pulumi.Output<DeploymentStatusPatchAppsV1beta1?> status;
 
@@ -54,16 +59,32 @@ class DeploymentPatchResource extends pulumi.CustomResource {
     DeploymentPatchAppsV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:apps/v1beta1:DeploymentPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:apps/v1beta1:DeploymentPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DeploymentSpecPatchAppsV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSpecPatchAppsV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DeploymentStatusPatchAppsV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentStatusPatchAppsV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<DeploymentSpecPatchAppsV1beta1?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSpecPatchAppsV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<DeploymentStatusPatchAppsV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentStatusPatchAppsV1beta1.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentPatchResource] resource.
@@ -77,8 +98,24 @@ class DeploymentPatchResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DeploymentSpecPatchAppsV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSpecPatchAppsV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DeploymentStatusPatchAppsV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentStatusPatchAppsV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<DeploymentSpecPatchAppsV1beta1?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSpecPatchAppsV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<DeploymentStatusPatchAppsV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentStatusPatchAppsV1beta1.fromMap,
+      ),
+    );
   }
 }

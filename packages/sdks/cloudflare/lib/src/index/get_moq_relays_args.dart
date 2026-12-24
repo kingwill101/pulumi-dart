@@ -6,42 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMoqRelays.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_moq_relays_get_moq_relays_args_doc}
-class GetMoqRelaysArgs {
+class const GetMoqRelaysArgs({
   /// Cloudflare account identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Sort order by `created`. When true, results are returned oldest-first
   /// (ascending); otherwise newest-first (descending, the default).
-  final pulumi.Input<bool?>? asc;
+  final pulumi.Input<bool?>? asc,
+
   /// Cursor for pagination. Returns relays created strictly after this
   /// RFC 3339 timestamp (typically the `created` value of the last item
   /// on the current page, to fetch the next page).
-  final pulumi.Input<String?>? createdAfter;
+  final pulumi.Input<String?>? createdAfter,
+
   /// Cursor for pagination. Returns relays created strictly before this
   /// RFC 3339 timestamp (typically the `created` value of the first item
   /// on the current page, to fetch the previous page).
-  final pulumi.Input<String?>? createdBefore;
+  final pulumi.Input<String?>? createdBefore,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Maximum number of relays to return per page. Values above the maximum are
   /// clamped to it rather than rejected.
-  final pulumi.Input<int?>? perPage;
-
-  /// Creates a new [GetMoqRelaysArgs].
-  /// [accountId] Cloudflare account identifier.
-  /// [asc] Sort order by `created`. When true, results are returned oldest-first
-  /// [createdAfter] Cursor for pagination. Returns relays created strictly after this
-  /// [createdBefore] Cursor for pagination. Returns relays created strictly before this
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [perPage] Maximum number of relays to return per page. Values above the maximum are
-  const GetMoqRelaysArgs({
-    required this.accountId,
-    this.asc,
-    this.createdAfter,
-    this.createdBefore,
-    this.maxItems,
-    this.perPage,
-  });
-
+  final pulumi.Input<int?>? perPage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -53,14 +42,20 @@ class GetMoqRelaysArgs {
     };
   }
 
-  factory GetMoqRelaysArgs.fromMap(Map<String, dynamic> map) {
-    return GetMoqRelaysArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      asc: (() { final guardedValue = map['asc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      createdAfter: (() { final guardedValue = map['createdAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdBefore: (() { final guardedValue = map['createdBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      perPage: (() { final guardedValue = map['perPage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      asc: pulumi.decodeOptionalInput(map['asc'], pulumi.decodeBool),
+      createdAfter: pulumi.decodeOptionalInput(
+        map['createdAfter'],
+        pulumi.decodeString,
+      ),
+      createdBefore: pulumi.decodeOptionalInput(
+        map['createdBefore'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      perPage: pulumi.decodeOptionalInput(map['perPage'], pulumi.decodeInt),
     );
   }
 }

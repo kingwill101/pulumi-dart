@@ -13,7 +13,7 @@ Future<bool> myInvokeScalar(
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as bool;
+  return pulumi.decodeBool(value);
 }
 
 pulumi.Output<bool> myInvokeScalarOutput(
@@ -24,5 +24,5 @@ pulumi.Output<bool> myInvokeScalarOutput(
     'simple-invoke-with-scalar-return:index:myInvokeScalar',
     pulumi.Input.mapToInputs(args.toMap()),
     options: options,
-  ).apply<bool>((value) => value as bool);
+  ).apply<bool>((value) => pulumi.decodeBool(value));
 }

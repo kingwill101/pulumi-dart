@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssetTypeFormsInput {
-  final pulumi.Input<String> mapBlockKey;
-  final pulumi.Input<bool?>? required;
-  final pulumi.Input<String> typeIdentifier;
-  final pulumi.Input<String> typeRevision;
-
-  /// Creates a new [AssetTypeFormsInput].
-  /// [mapBlockKey] Required.
-  /// [required] Optional.
-  /// [typeIdentifier] Required.
-  /// [typeRevision] Required.
-  const AssetTypeFormsInput({
-    required this.mapBlockKey,
-    this.required,
-    required this.typeIdentifier,
-    required this.typeRevision,
-  });
-
+class const AssetTypeFormsInput({
+  required final pulumi.Input<String> mapBlockKey,
+  final pulumi.Input<bool?>? required,
+  required final pulumi.Input<String> typeIdentifier,
+  required final pulumi.Input<String> typeRevision,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mapBlockKey': mapBlockKey,
@@ -29,12 +17,18 @@ class AssetTypeFormsInput {
     };
   }
 
-  factory AssetTypeFormsInput.fromMap(Map<String, dynamic> map) {
-    return AssetTypeFormsInput(
-      mapBlockKey: pulumi.Input.fromValue(map['mapBlockKey'] as String),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      typeIdentifier: pulumi.Input.fromValue(map['typeIdentifier'] as String),
-      typeRevision: pulumi.Input.fromValue(map['typeRevision'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mapBlockKey: pulumi.decodeInput(map['mapBlockKey'], pulumi.decodeString),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
+      typeIdentifier: pulumi.decodeInput(
+        map['typeIdentifier'],
+        pulumi.decodeString,
+      ),
+      typeRevision: pulumi.decodeInput(
+        map['typeRevision'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

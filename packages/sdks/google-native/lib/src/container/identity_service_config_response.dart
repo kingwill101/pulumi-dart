@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IdentityServiceConfig is configuration for Identity Service which allows customers to use external identity providers with the K8S API
-class IdentityServiceConfigResponse {
+class const IdentityServiceConfigResponse({
   /// Whether to enable the Identity Service component
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [IdentityServiceConfigResponse].
-  /// [enabled] Whether to enable the Identity Service component
-  const IdentityServiceConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory IdentityServiceConfigResponse.fromMap(Map<String, dynamic> map) {
-    return IdentityServiceConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

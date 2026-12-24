@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleSetRuleActionInvokeLambda {
+class const RuleSetRuleActionInvokeLambda({
   /// Policy applied when the action fails.
-  final pulumi.Input<String?>? actionFailurePolicy;
+  final pulumi.Input<String?>? actionFailurePolicy,
+
   /// ARN of the Lambda function.
-  final pulumi.Input<String> functionArn;
+  required final pulumi.Input<String> functionArn,
+
   /// Lambda invocation type.
-  final pulumi.Input<String> invocationType;
+  required final pulumi.Input<String> invocationType,
+
   /// Maximum retry time in minutes.
-  final pulumi.Input<int?>? retryTimeMinutes;
+  final pulumi.Input<int?>? retryTimeMinutes,
+
   /// ARN of the IAM role used to invoke the function.
-  final pulumi.Input<String> roleArn;
-
-  /// Creates a new [RuleSetRuleActionInvokeLambda].
-  /// [actionFailurePolicy] Policy applied when the action fails.
-  /// [functionArn] ARN of the Lambda function.
-  /// [invocationType] Lambda invocation type.
-  /// [retryTimeMinutes] Maximum retry time in minutes.
-  /// [roleArn] ARN of the IAM role used to invoke the function.
-  const RuleSetRuleActionInvokeLambda({
-    this.actionFailurePolicy,
-    required this.functionArn,
-    required this.invocationType,
-    this.retryTimeMinutes,
-    required this.roleArn,
-  });
-
+  required final pulumi.Input<String> roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionFailurePolicy': ?actionFailurePolicy,
@@ -38,13 +28,22 @@ class RuleSetRuleActionInvokeLambda {
     };
   }
 
-  factory RuleSetRuleActionInvokeLambda.fromMap(Map<String, dynamic> map) {
-    return RuleSetRuleActionInvokeLambda(
-      actionFailurePolicy: (() { final guardedValue = map['actionFailurePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      functionArn: pulumi.Input.fromValue(map['functionArn'] as String),
-      invocationType: pulumi.Input.fromValue(map['invocationType'] as String),
-      retryTimeMinutes: (() { final guardedValue = map['retryTimeMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionFailurePolicy: pulumi.decodeOptionalInput(
+        map['actionFailurePolicy'],
+        pulumi.decodeString,
+      ),
+      functionArn: pulumi.decodeInput(map['functionArn'], pulumi.decodeString),
+      invocationType: pulumi.decodeInput(
+        map['invocationType'],
+        pulumi.decodeString,
+      ),
+      retryTimeMinutes: pulumi.decodeOptionalInput(
+        map['retryTimeMinutes'],
+        pulumi.decodeInt,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

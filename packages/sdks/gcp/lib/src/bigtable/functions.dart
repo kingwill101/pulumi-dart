@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_iam_policy_args.dart';
 import 'get_instance_iam_policy_result.dart';
 import 'get_table_iam_policy_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigtable/getInstanceIamPolicy:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigtable/getInstanceIamPolicy:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Bigtable Table.
@@ -262,9 +265,11 @@ pulumi.Output<GetTableIamPolicyResult> getTableIamPolicyOutput(
   GetTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigtable/getTableIamPolicy:getTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigtable/getTableIamPolicy:getTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableIamPolicyResult.fromMap);
 }

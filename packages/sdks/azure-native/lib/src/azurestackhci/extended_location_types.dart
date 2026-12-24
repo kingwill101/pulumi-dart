@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the extended location.
-enum ExtendedLocationTypes implements pulumi.PulumiEnum<String> {
+enum ExtendedLocationTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   customLocation("CustomLocation");
 
-  const ExtendedLocationTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ExtendedLocationTypes fromValue(String value) {
-    for (final item in ExtendedLocationTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ExtendedLocationTypes value: $value');
-  }
+  static ExtendedLocationTypes fromValue(String value) => switch (value) {
+    "CustomLocation" => .customLocation,
+    _ => throw ArgumentError('Unknown ExtendedLocationTypes value: $value'),
+  };
 }

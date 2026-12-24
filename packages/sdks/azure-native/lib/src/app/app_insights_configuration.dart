@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of Application Insights
-class AppInsightsConfiguration {
+class const AppInsightsConfiguration({
   /// Application Insights connection string
-  final pulumi.Input<String?>? connectionString;
-
-  /// Creates a new [AppInsightsConfiguration].
-  /// [connectionString] Application Insights connection string
-  const AppInsightsConfiguration({
-    this.connectionString,
-  });
-
+  final pulumi.Input<String?>? connectionString,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionString': ?connectionString,
-    };
+    return <String, dynamic>{'connectionString': ?connectionString};
   }
 
-  factory AppInsightsConfiguration.fromMap(Map<String, dynamic> map) {
-    return AppInsightsConfiguration(
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

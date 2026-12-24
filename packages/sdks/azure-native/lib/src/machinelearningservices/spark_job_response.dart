@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_service_response.dart';
 import 'notification_setting_response.dart';
 import 'queue_settings_response.dart';
@@ -10,59 +11,85 @@ import 'spark_resource_configuration_response.dart';
 class SparkJobResponse {
   /// Archive files used in the job.
   final pulumi.Input<List<String>?>? archives;
+
   /// Arguments for the job.
   final pulumi.Input<String?>? args;
+
   /// [Required] arm-id of the code asset.
   final pulumi.Input<String> codeId;
+
   /// ARM resource ID of the component resource.
   final pulumi.Input<String?>? componentId;
+
   /// ARM resource ID of the compute resource.
   final pulumi.Input<String?>? computeId;
+
   /// Spark configured properties.
   final pulumi.Input<Map<String, String>?>? conf;
+
   /// The asset description text.
   final pulumi.Input<String?>? description;
+
   /// Display name of job.
   final pulumi.Input<String?>? displayName;
+
   /// [Required] The entry to execute on startup of the job.
   final pulumi.Input<dynamic> entry;
+
   /// The ARM resource ID of the Environment specification for the job.
   final pulumi.Input<String?>? environmentId;
+
   /// Environment variables included in the job.
   final pulumi.Input<Map<String, String>?>? environmentVariables;
+
   /// The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment.
   final pulumi.Input<String?>? experimentName;
+
   /// Files used in the job.
   final pulumi.Input<List<String>?>? files;
+
   /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
   /// Defaults to AmlToken if null.
   final pulumi.Input<dynamic>? identity;
+
   /// Mapping of input data bindings used in the job.
   final pulumi.Input<Map<String, dynamic>?>? inputs;
+
   /// Is the asset archived?
   final pulumi.Input<bool?>? isArchived;
+
   /// Jar files used in the job.
   final pulumi.Input<List<String>?>? jars;
+
   /// Enum to determine the type of job.
   /// Expected value is 'Spark'.
   final pulumi.Input<String> jobType;
+
   /// Notification setting for the job
   final pulumi.Input<NotificationSettingResponse?>? notificationSetting;
+
   /// Mapping of output data bindings used in the job.
   final pulumi.Input<Map<String, dynamic>?>? outputs;
+
   /// The asset property dictionary.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// Python files used in the job.
   final pulumi.Input<List<String>?>? pyFiles;
+
   /// Queue settings for the job
   final pulumi.Input<QueueSettingsResponse?>? queueSettings;
+
   /// Compute Resource configuration for the job.
   final pulumi.Input<SparkResourceConfigurationResponse?>? resources;
+
   /// List of JobEndpoints.
   /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
   final pulumi.Input<Map<String, JobServiceResponse>?>? services;
+
   /// Status of the job.
   final pulumi.Input<String> status;
+
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -94,7 +121,7 @@ class SparkJobResponse {
   /// [services] List of JobEndpoints.
   /// [status] Status of the job.
   /// [tags] Tag dictionary. Tags can be added, removed, and updated.
-  SparkJobResponse({
+  new({
     this.archives,
     this.args,
     required this.codeId,
@@ -122,7 +149,8 @@ class SparkJobResponse {
     this.services,
     required this.status,
     this.tags,
-  }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'), isArchived = isArchived ?? pulumi.Input.fromValue(false);
+  }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
+       isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -144,47 +172,133 @@ class SparkJobResponse {
       'isArchived': ?isArchived,
       'jars': ?jars,
       'jobType': jobType,
-      'notificationSetting': ?pulumi.Input.mapOptionalInputValue<NotificationSettingResponse, Map<String, dynamic>>(notificationSetting, (value) => value.toMap()),
+      'notificationSetting':
+          ?pulumi.Input.mapOptionalInputValue<
+            NotificationSettingResponse,
+            Map<String, dynamic>
+          >(notificationSetting, (value) => value.toMap()),
       'outputs': ?outputs,
       'properties': ?properties,
       'pyFiles': ?pyFiles,
-      'queueSettings': ?pulumi.Input.mapOptionalInputValue<QueueSettingsResponse, Map<String, dynamic>>(queueSettings, (value) => value.toMap()),
-      'resources': ?pulumi.Input.mapOptionalInputValue<SparkResourceConfigurationResponse, Map<String, dynamic>>(resources, (value) => value.toMap()),
-      'services': ?pulumi.Input.mapOptionalInputValue<Map<String, JobServiceResponse>, Map<String, Map<String, dynamic>>>(services, (value) => pulumi.Input.encodeMapValues<JobServiceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'queueSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            QueueSettingsResponse,
+            Map<String, dynamic>
+          >(queueSettings, (value) => value.toMap()),
+      'resources':
+          ?pulumi.Input.mapOptionalInputValue<
+            SparkResourceConfigurationResponse,
+            Map<String, dynamic>
+          >(resources, (value) => value.toMap()),
+      'services':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, JobServiceResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            services,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  JobServiceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'status': status,
       'tags': ?tags,
     };
   }
 
-  factory SparkJobResponse.fromMap(Map<String, dynamic> map) {
-    return SparkJobResponse(
-      archives: (() { final guardedValue = map['archives']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      args: (() { final guardedValue = map['args']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      codeId: pulumi.Input.fromValue(map['codeId'] as String),
-      componentId: (() { final guardedValue = map['componentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      computeId: (() { final guardedValue = map['computeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      conf: (() { final guardedValue = map['conf']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entry: pulumi.Input.fromValue(map['entry']),
-      environmentId: (() { final guardedValue = map['environmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentVariables: (() { final guardedValue = map['environmentVariables']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      experimentName: (() { final guardedValue = map['experimentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      files: (() { final guardedValue = map['files']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      inputs: (() { final guardedValue = map['inputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      isArchived: (() { final guardedValue = map['isArchived']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      jars: (() { final guardedValue = map['jars']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      jobType: pulumi.Input.fromValue(map['jobType'] as String),
-      notificationSetting: (() { final guardedValue = map['notificationSetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NotificationSettingResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      outputs: (() { final guardedValue = map['outputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      pyFiles: (() { final guardedValue = map['pyFiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      queueSettings: (() { final guardedValue = map['queueSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(QueueSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SparkResourceConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<JobServiceResponse>(guardedValue, (value) => JobServiceResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      archives: pulumi.decodeOptionalInput(
+        map['archives'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      args: pulumi.decodeOptionalInput(map['args'], pulumi.decodeString),
+      codeId: pulumi.decodeInput(map['codeId'], pulumi.decodeString),
+      componentId: pulumi.decodeOptionalInput(
+        map['componentId'],
+        pulumi.decodeString,
+      ),
+      computeId: pulumi.decodeOptionalInput(
+        map['computeId'],
+        pulumi.decodeString,
+      ),
+      conf: pulumi.decodeOptionalInput(
+        map['conf'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      entry: pulumi.decodeInput(map['entry'], (value) => value),
+      environmentId: pulumi.decodeOptionalInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      environmentVariables: pulumi.decodeOptionalInput(
+        map['environmentVariables'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      experimentName: pulumi.decodeOptionalInput(
+        map['experimentName'],
+        pulumi.decodeString,
+      ),
+      files: pulumi.decodeOptionalInput(
+        map['files'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      identity: pulumi.decodeOptionalInput(map['identity'], (value) => value),
+      inputs: pulumi.decodeOptionalInput(
+        map['inputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      isArchived: pulumi.decodeOptionalInput(
+        map['isArchived'],
+        pulumi.decodeBool,
+      ),
+      jars: pulumi.decodeOptionalInput(
+        map['jars'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      jobType: pulumi.decodeInput(map['jobType'], pulumi.decodeString),
+      notificationSetting: pulumi.decodeOptionalObjectInput(
+        map['notificationSetting'],
+        NotificationSettingResponse.fromMap,
+      ),
+      outputs: pulumi.decodeOptionalInput(
+        map['outputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      pyFiles: pulumi.decodeOptionalInput(
+        map['pyFiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      queueSettings: pulumi.decodeOptionalObjectInput(
+        map['queueSettings'],
+        QueueSettingsResponse.fromMap,
+      ),
+      resources: pulumi.decodeOptionalObjectInput(
+        map['resources'],
+        SparkResourceConfigurationResponse.fromMap,
+      ),
+      services: pulumi.decodeOptionalInput(
+        map['services'],
+        (value) => pulumi.decodeObjectMap(value, JobServiceResponse.fromMap),
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool {
+class const EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool({
   /// The tool ID to filter the tools to retrieve the schema for.
-  final pulumi.Input<String?>? toolId;
+  final pulumi.Input<String?>? toolId,
+
   /// The resource name of the Toolset.
-  final pulumi.Input<String?>? toolset;
-
-  /// Creates a new [EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool].
-  /// [toolId] The tool ID to filter the tools to retrieve the schema for.
-  /// [toolset] The resource name of the Toolset.
-  const EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool({
-    this.toolId,
-    this.toolset,
-  });
-
+  final pulumi.Input<String?>? toolset,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'toolId': ?toolId,
-      'toolset': ?toolset,
-    };
+    return <String, dynamic>{'toolId': ?toolId, 'toolset': ?toolset};
   }
 
-  factory EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool.fromMap(Map<String, dynamic> map) {
-    return EvaluationScenarioScenarioExpectationToolExpectationMockToolResponseToolsetTool(
-      toolId: (() { final guardedValue = map['toolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      toolset: (() { final guardedValue = map['toolset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      toolId: pulumi.decodeOptionalInput(map['toolId'], pulumi.decodeString),
+      toolset: pulumi.decodeOptionalInput(map['toolset'], pulumi.decodeString),
     );
   }
 }

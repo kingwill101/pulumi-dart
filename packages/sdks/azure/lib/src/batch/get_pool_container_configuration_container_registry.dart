@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolContainerConfigurationContainerRegistry {
+class const GetPoolContainerConfigurationContainerRegistry({
   /// The password for the user account.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The container registry URL. The default is "docker.io".
-  final pulumi.Input<String> registryServer;
+  required final pulumi.Input<String> registryServer,
+
   /// The reference to the user assigned identity to use to access an Azure Container Registry instead of username and password.
-  final pulumi.Input<String> userAssignedIdentityId;
+  required final pulumi.Input<String> userAssignedIdentityId,
+
   /// The user to use for authentication against the CIFS file system.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [GetPoolContainerConfigurationContainerRegistry].
-  /// [password] The password for the user account.
-  /// [registryServer] The container registry URL. The default is "docker.io".
-  /// [userAssignedIdentityId] The reference to the user assigned identity to use to access an Azure Container Registry instead of username and password.
-  /// [userName] The user to use for authentication against the CIFS file system.
-  const GetPoolContainerConfigurationContainerRegistry({
-    required this.password,
-    required this.registryServer,
-    required this.userAssignedIdentityId,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -33,12 +24,18 @@ class GetPoolContainerConfigurationContainerRegistry {
     };
   }
 
-  factory GetPoolContainerConfigurationContainerRegistry.fromMap(Map<String, dynamic> map) {
-    return GetPoolContainerConfigurationContainerRegistry(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      registryServer: pulumi.Input.fromValue(map['registryServer'] as String),
-      userAssignedIdentityId: pulumi.Input.fromValue(map['userAssignedIdentityId'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      registryServer: pulumi.decodeInput(
+        map['registryServer'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentityId: pulumi.decodeInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

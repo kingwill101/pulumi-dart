@@ -1,35 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'issuance_policy_response.dart';
 import 'publishing_options_response.dart';
 
 /// Result data returned by getCaPool.
-class GetCaPoolResult {
+class const GetCaPoolResult({
   /// Optional. The IssuancePolicy to control how Certificates will be issued from this CaPool.
-  final IssuancePolicyResponse? issuancePolicy;
+  final IssuancePolicyResponse? issuancePolicy,
+
   /// Optional. Labels with user-defined metadata.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// The resource name for this CaPool in the format `projects/*/locations/*/caPools/*`.
-  final String? name;
+  final String? name,
+
   /// Optional. The PublishingOptions to follow when issuing Certificates from any CertificateAuthority in this CaPool.
-  final PublishingOptionsResponse? publishingOptions;
+  final PublishingOptionsResponse? publishingOptions,
+
   /// Immutable. The Tier of this CaPool.
-  final String? tier;
-
-  /// Creates a new [GetCaPoolResult].
-  /// [issuancePolicy] Optional. The IssuancePolicy to control how Certificates will be issued from this CaPool.
-  /// [labels] Optional. Labels with user-defined metadata.
-  /// [name] The resource name for this CaPool in the format `projects/*/locations/*/caPools/*`.
-  /// [publishingOptions] Optional. The PublishingOptions to follow when issuing Certificates from any CertificateAuthority in this CaPool.
-  /// [tier] Immutable. The Tier of this CaPool.
-  const GetCaPoolResult({
-    this.issuancePolicy,
-    this.labels,
-    this.name,
-    this.publishingOptions,
-    this.tier,
-  });
-
+  final String? tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'issuancePolicy': ?issuancePolicy?.toMap(),
@@ -40,13 +32,22 @@ class GetCaPoolResult {
     };
   }
 
-  factory GetCaPoolResult.fromMap(Map<String, dynamic> map) {
-    return GetCaPoolResult(
-      issuancePolicy: (() { final guardedValue = map['issuancePolicy']; if (guardedValue == null) return null; return IssuancePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publishingOptions: (() { final guardedValue = map['publishingOptions']; if (guardedValue == null) return null; return PublishingOptionsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuancePolicy: pulumi.decodeNullableObject(
+        map['issuancePolicy'],
+        IssuancePolicyResponse.fromMap,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publishingOptions: pulumi.decodeNullableObject(
+        map['publishingOptions'],
+        PublishingOptionsResponse.fromMap,
+      ),
+      tier: pulumi.decodeOptional(map['tier'], pulumi.decodeString),
     );
   }
 }

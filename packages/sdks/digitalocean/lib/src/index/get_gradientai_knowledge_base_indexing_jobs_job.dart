@@ -2,72 +2,52 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiKnowledgeBaseIndexingJobsJob {
+class const GetGradientaiKnowledgeBaseIndexingJobsJob({
   /// Number of datasources indexed completed
-  final pulumi.Input<int> completedDatasources;
+  required final pulumi.Input<int> completedDatasources,
+
   /// Creation timestamp
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// List of data source UUIDs
-  final pulumi.Input<List<String>> dataSourceUuids;
+  required final pulumi.Input<List<String>> dataSourceUuids,
+
   /// Finish timestamp
-  final pulumi.Input<String> finishedAt;
+  required final pulumi.Input<String> finishedAt,
+
   /// Knowledge base UUID
-  final pulumi.Input<String> knowledgeBaseUuid;
+  required final pulumi.Input<String> knowledgeBaseUuid,
+
   /// Current phase of the batch job
-  final pulumi.Input<String> phase;
+  required final pulumi.Input<String> phase,
+
   /// Start timestamp
-  final pulumi.Input<String> startedAt;
+  required final pulumi.Input<String> startedAt,
+
   /// Status of the indexing job
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Number of tokens
-  final pulumi.Input<int> tokens;
+  required final pulumi.Input<int> tokens,
+
   /// Total number of datasources being indexed
-  final pulumi.Input<int> totalDatasources;
+  required final pulumi.Input<int> totalDatasources,
+
   /// Total items failed
-  final pulumi.Input<String> totalItemsFailed;
+  required final pulumi.Input<String> totalItemsFailed,
+
   /// Total items indexed
-  final pulumi.Input<String> totalItemsIndexed;
+  required final pulumi.Input<String> totalItemsIndexed,
+
   /// Total items skipped
-  final pulumi.Input<String> totalItemsSkipped;
+  required final pulumi.Input<String> totalItemsSkipped,
+
   /// Last update timestamp
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// Unique identifier of the indexing job
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetGradientaiKnowledgeBaseIndexingJobsJob].
-  /// [completedDatasources] Number of datasources indexed completed
-  /// [createdAt] Creation timestamp
-  /// [dataSourceUuids] List of data source UUIDs
-  /// [finishedAt] Finish timestamp
-  /// [knowledgeBaseUuid] Knowledge base UUID
-  /// [phase] Current phase of the batch job
-  /// [startedAt] Start timestamp
-  /// [status] Status of the indexing job
-  /// [tokens] Number of tokens
-  /// [totalDatasources] Total number of datasources being indexed
-  /// [totalItemsFailed] Total items failed
-  /// [totalItemsIndexed] Total items indexed
-  /// [totalItemsSkipped] Total items skipped
-  /// [updatedAt] Last update timestamp
-  /// [uuid] Unique identifier of the indexing job
-  const GetGradientaiKnowledgeBaseIndexingJobsJob({
-    required this.completedDatasources,
-    required this.createdAt,
-    required this.dataSourceUuids,
-    required this.finishedAt,
-    required this.knowledgeBaseUuid,
-    required this.phase,
-    required this.startedAt,
-    required this.status,
-    required this.tokens,
-    required this.totalDatasources,
-    required this.totalItemsFailed,
-    required this.totalItemsIndexed,
-    required this.totalItemsSkipped,
-    required this.updatedAt,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completedDatasources': completedDatasources,
@@ -88,23 +68,44 @@ class GetGradientaiKnowledgeBaseIndexingJobsJob {
     };
   }
 
-  factory GetGradientaiKnowledgeBaseIndexingJobsJob.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiKnowledgeBaseIndexingJobsJob(
-      completedDatasources: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['completedDatasources'])),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      dataSourceUuids: pulumi.Input.fromValue((map['dataSourceUuids'] as List).cast<String>()),
-      finishedAt: pulumi.Input.fromValue(map['finishedAt'] as String),
-      knowledgeBaseUuid: pulumi.Input.fromValue(map['knowledgeBaseUuid'] as String),
-      phase: pulumi.Input.fromValue(map['phase'] as String),
-      startedAt: pulumi.Input.fromValue(map['startedAt'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      tokens: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['tokens'])),
-      totalDatasources: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalDatasources'])),
-      totalItemsFailed: pulumi.Input.fromValue(map['totalItemsFailed'] as String),
-      totalItemsIndexed: pulumi.Input.fromValue(map['totalItemsIndexed'] as String),
-      totalItemsSkipped: pulumi.Input.fromValue(map['totalItemsSkipped'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completedDatasources: pulumi.decodeInput(
+        map['completedDatasources'],
+        pulumi.decodeInt,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      dataSourceUuids: pulumi.decodeInput(
+        map['dataSourceUuids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      finishedAt: pulumi.decodeInput(map['finishedAt'], pulumi.decodeString),
+      knowledgeBaseUuid: pulumi.decodeInput(
+        map['knowledgeBaseUuid'],
+        pulumi.decodeString,
+      ),
+      phase: pulumi.decodeInput(map['phase'], pulumi.decodeString),
+      startedAt: pulumi.decodeInput(map['startedAt'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      tokens: pulumi.decodeInput(map['tokens'], pulumi.decodeInt),
+      totalDatasources: pulumi.decodeInput(
+        map['totalDatasources'],
+        pulumi.decodeInt,
+      ),
+      totalItemsFailed: pulumi.decodeInput(
+        map['totalItemsFailed'],
+        pulumi.decodeString,
+      ),
+      totalItemsIndexed: pulumi.decodeInput(
+        map['totalItemsIndexed'],
+        pulumi.decodeString,
+      ),
+      totalItemsSkipped: pulumi.decodeInput(
+        map['totalItemsSkipped'],
+        pulumi.decodeString,
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

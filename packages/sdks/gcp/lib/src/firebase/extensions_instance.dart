@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extensions_instance_args.dart';
 import 'extensions_instance_config.dart';
 import 'extensions_instance_error_status.dart';
@@ -382,8 +383,10 @@ class ExtensionsInstance extends pulumi.CustomResource {
   /// The current Config of the Extension Instance.
   /// Structure is documented below.
   late final pulumi.Output<ExtensionsInstanceConfig> config;
+
   /// The time at which the Extension Instance was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -391,35 +394,46 @@ class ExtensionsInstance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// If this Instance has `state: ERRORED`, the error messages
   /// will be found here.
   /// Structure is documented below.
   late final pulumi.Output<List<ExtensionsInstanceErrorStatus>> errorStatuses;
+
   /// A weak etag that is computed by the server based on other configuration
   /// values and may be sent on update and delete requests to ensure the
   /// client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The ID to use for the Extension Instance, which will become the final
   /// component of the instance's name.
   late final pulumi.Output<String> instanceId;
+
   /// The name of the last operation that acted on this Extension
   /// Instance
   late final pulumi.Output<String> lastOperationName;
+
   /// The type of the last operation that acted on the Extension Instance.
   late final pulumi.Output<String> lastOperationType;
+
   /// The fully-qualified resource name of the Extension Instance.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Data set by the extension instance at runtime.
   /// Structure is documented below.
   late final pulumi.Output<List<ExtensionsInstanceRuntimeData>> runtimeDatas;
+
   /// The email of the service account to be used at runtime by compute resources
   /// created for the operation of the Extension instance.
   late final pulumi.Output<String> serviceAccountEmail;
+
   /// The processing state of the extension instance.
   late final pulumi.Output<String> state;
+
   /// The time at which the Extension Instance was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -432,22 +446,44 @@ class ExtensionsInstance extends pulumi.CustomResource {
     ExtensionsInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/extensionsInstance:ExtensionsInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    config = registerOutput<ExtensionsInstanceConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionsInstanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firebase/extensionsInstance:ExtensionsInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    config = registerOutput<ExtensionsInstanceConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtensionsInstanceConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>('errorStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceErrorStatus>(guardedValue, (value) => ExtensionsInstanceErrorStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>(
+      'errorStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceErrorStatus.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     lastOperationName = registerOutput<String>('lastOperationName');
     lastOperationType = registerOutput<String>('lastOperationType');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>('runtimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceRuntimeData>(guardedValue, (value) => ExtensionsInstanceRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>(
+      'runtimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceRuntimeData.fromMap,
+        ),
+      ),
+    );
     serviceAccountEmail = registerOutput<String>('serviceAccountEmail');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -472,22 +508,44 @@ class ExtensionsInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/extensionsInstance:ExtensionsInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    config = registerOutput<ExtensionsInstanceConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionsInstanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firebase/extensionsInstance:ExtensionsInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    config = registerOutput<ExtensionsInstanceConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtensionsInstanceConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>('errorStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceErrorStatus>(guardedValue, (value) => ExtensionsInstanceErrorStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>(
+      'errorStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceErrorStatus.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     lastOperationName = registerOutput<String>('lastOperationName');
     lastOperationType = registerOutput<String>('lastOperationType');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>('runtimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceRuntimeData>(guardedValue, (value) => ExtensionsInstanceRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>(
+      'runtimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceRuntimeData.fromMap,
+        ),
+      ),
+    );
     serviceAccountEmail = registerOutput<String>('serviceAccountEmail');
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -502,17 +560,39 @@ class ExtensionsInstance extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    config = registerOutput<ExtensionsInstanceConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionsInstanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ExtensionsInstanceConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtensionsInstanceConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>('errorStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceErrorStatus>(guardedValue, (value) => ExtensionsInstanceErrorStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    errorStatuses = registerOutput<List<ExtensionsInstanceErrorStatus>>(
+      'errorStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceErrorStatus.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     instanceId = registerOutput<String>('instanceId');
     lastOperationName = registerOutput<String>('lastOperationName');
     lastOperationType = registerOutput<String>('lastOperationType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>('runtimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExtensionsInstanceRuntimeData>(guardedValue, (value) => ExtensionsInstanceRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeDatas = registerOutput<List<ExtensionsInstanceRuntimeData>>(
+      'runtimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExtensionsInstanceRuntimeData.fromMap,
+        ),
+      ),
+    );
     serviceAccountEmail = registerOutput<String>('serviceAccountEmail');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');

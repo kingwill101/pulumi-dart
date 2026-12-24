@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNotificationPoliciesResultMechanismsWebhook {
+class const GetNotificationPoliciesResultMechanismsWebhook({
   /// UUID
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetNotificationPoliciesResultMechanismsWebhook].
-  /// [id] UUID
-  const GetNotificationPoliciesResultMechanismsWebhook({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetNotificationPoliciesResultMechanismsWebhook.fromMap(Map<String, dynamic> map) {
-    return GetNotificationPoliciesResultMechanismsWebhook(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

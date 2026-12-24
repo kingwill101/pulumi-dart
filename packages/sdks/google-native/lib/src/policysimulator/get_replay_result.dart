@@ -1,31 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_policysimulator_v1_replay_config_response.dart';
 import 'google_cloud_policysimulator_v1_replay_results_summary_response.dart';
 
 /// Result data returned by getReplay.
-class GetReplayResult {
+class const GetReplayResult({
   /// The configuration used for the `Replay`.
-  final GoogleCloudPolicysimulatorV1ReplayConfigResponse? config;
+  final GoogleCloudPolicysimulatorV1ReplayConfigResponse? config,
+
   /// The resource name of the `Replay`, which has the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36`
-  final String? name;
+  final String? name,
+
   /// Summary statistics about the replayed log entries.
-  final GoogleCloudPolicysimulatorV1ReplayResultsSummaryResponse? resultsSummary;
+  final GoogleCloudPolicysimulatorV1ReplayResultsSummaryResponse?
+  resultsSummary,
+
   /// The current state of the `Replay`.
-  final String? state;
-
-  /// Creates a new [GetReplayResult].
-  /// [config] The configuration used for the `Replay`.
-  /// [name] The resource name of the `Replay`, which has the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36`
-  /// [resultsSummary] Summary statistics about the replayed log entries.
-  /// [state] The current state of the `Replay`.
-  const GetReplayResult({
-    this.config,
-    this.name,
-    this.resultsSummary,
-    this.state,
-  });
-
+  final String? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'config': ?config?.toMap(),
@@ -35,12 +29,18 @@ class GetReplayResult {
     };
   }
 
-  factory GetReplayResult.fromMap(Map<String, dynamic> map) {
-    return GetReplayResult(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1ReplayConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resultsSummary: (() { final guardedValue = map['resultsSummary']; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1ReplayResultsSummaryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeNullableObject(
+        map['config'],
+        GoogleCloudPolicysimulatorV1ReplayConfigResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resultsSummary: pulumi.decodeNullableObject(
+        map['resultsSummary'],
+        GoogleCloudPolicysimulatorV1ReplayResultsSummaryResponse.fromMap,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
     );
   }
 }

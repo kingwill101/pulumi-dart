@@ -1,43 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'build_response.dart';
 import 'config_response.dart';
 
 /// Result data returned by getInstance.
-class GetInstanceResult {
+class const GetInstanceResult({
   /// Build info of the Instance if it's in `ACTIVE` state.
-  final BuildResponse? build;
+  final BuildResponse? build,
+
   /// Config of the Instance.
-  final ConfigResponse? config;
+  final ConfigResponse? config,
+
   /// Creation timestamp.
-  final String? createTime;
+  final String? createTime,
+
   /// Format: `projects/*/locations/*/instance`. Currently only `locations/global` is supported.
-  final String? name;
+  final String? name,
+
   /// The current state of the Instance.
-  final String? state;
+  final String? state,
+
   /// Extra information of Instance.State if the state is `FAILED`.
-  final String? stateMessage;
+  final String? stateMessage,
+
   /// Last update timestamp.
-  final String? updateTime;
-
-  /// Creates a new [GetInstanceResult].
-  /// [build] Build info of the Instance if it's in `ACTIVE` state.
-  /// [config] Config of the Instance.
-  /// [createTime] Creation timestamp.
-  /// [name] Format: `projects/*/locations/*/instance`. Currently only `locations/global` is supported.
-  /// [state] The current state of the Instance.
-  /// [stateMessage] Extra information of Instance.State if the state is `FAILED`.
-  /// [updateTime] Last update timestamp.
-  const GetInstanceResult({
-    this.build,
-    this.config,
-    this.createTime,
-    this.name,
-    this.state,
-    this.stateMessage,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'build': ?build?.toMap(),
@@ -50,15 +40,21 @@ class GetInstanceResult {
     };
   }
 
-  factory GetInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetInstanceResult(
-      build: (() { final guardedValue = map['build']; if (guardedValue == null) return null; return BuildResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return ConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stateMessage: (() { final guardedValue = map['stateMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      build: pulumi.decodeNullableObject(map['build'], BuildResponse.fromMap),
+      config: pulumi.decodeNullableObject(
+        map['config'],
+        ConfigResponse.fromMap,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stateMessage: pulumi.decodeOptional(
+        map['stateMessage'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

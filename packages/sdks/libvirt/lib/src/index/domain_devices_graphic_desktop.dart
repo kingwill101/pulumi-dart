@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesGraphicDesktop {
+class const DomainDevicesGraphicDesktop({
   /// Sets the display option for the desktop graphics configuration.
-  final pulumi.Input<String?>? display;
+  final pulumi.Input<String?>? display,
+
   /// Configures the fullscreen setting for the desktop graphics display.
-  final pulumi.Input<String?>? fullScreen;
-
-  /// Creates a new [DomainDevicesGraphicDesktop].
-  /// [display] Sets the display option for the desktop graphics configuration.
-  /// [fullScreen] Configures the fullscreen setting for the desktop graphics display.
-  const DomainDevicesGraphicDesktop({
-    this.display,
-    this.fullScreen,
-  });
-
+  final pulumi.Input<String?>? fullScreen,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'display': ?display,
-      'fullScreen': ?fullScreen,
-    };
+    return <String, dynamic>{'display': ?display, 'fullScreen': ?fullScreen};
   }
 
-  factory DomainDevicesGraphicDesktop.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesGraphicDesktop(
-      display: (() { final guardedValue = map['display']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fullScreen: (() { final guardedValue = map['fullScreen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      display: pulumi.decodeOptionalInput(map['display'], pulumi.decodeString),
+      fullScreen: pulumi.decodeOptionalInput(
+        map['fullScreen'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

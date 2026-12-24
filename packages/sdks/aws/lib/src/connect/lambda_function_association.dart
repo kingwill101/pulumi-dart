@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lambda_function_association_args.dart';
 import 'lambda_function_association_state.dart';
 
@@ -128,8 +129,10 @@ import 'lambda_function_association_state.dart';
 class LambdaFunctionAssociation extends pulumi.CustomResource {
   /// ARN of the Lambda Function, omitting any version or alias qualifier.
   late final pulumi.Output<String> functionArn;
+
   /// The identifier of the Amazon Connect instance. You can find the instanceId in the ARN of the instance.
   late final pulumi.Output<String> instanceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -142,11 +145,11 @@ class LambdaFunctionAssociation extends pulumi.CustomResource {
     LambdaFunctionAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/lambdaFunctionAssociation:LambdaFunctionAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/lambdaFunctionAssociation:LambdaFunctionAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     functionArn = registerOutput<String>('functionArn');
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
@@ -171,11 +174,11 @@ class LambdaFunctionAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/lambdaFunctionAssociation:LambdaFunctionAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/lambdaFunctionAssociation:LambdaFunctionAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     functionArn = registerOutput<String>('functionArn');
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');

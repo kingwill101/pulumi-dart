@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NamespaceIpFilterRule.
 /// {@endtemplate}
 /// {@macro pulumi_servicebus_namespace_ip_filter_rule_args_doc}
-class NamespaceIpFilterRuleArgs {
+class const NamespaceIpFilterRuleArgs({
   /// The IP Filter Action
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// IP Filter name
-  final pulumi.Input<String?>? filterName;
+  final pulumi.Input<String?>? filterName,
+
   /// The IP Filter Rule name.
-  final pulumi.Input<String?>? ipFilterRuleName;
+  final pulumi.Input<String?>? ipFilterRuleName,
+
   /// IP Mask
-  final pulumi.Input<String?>? ipMask;
+  final pulumi.Input<String?>? ipMask,
+
   /// The namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the Resource group within the Azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [NamespaceIpFilterRuleArgs].
-  /// [action] The IP Filter Action
-  /// [filterName] IP Filter name
-  /// [ipFilterRuleName] The IP Filter Rule name.
-  /// [ipMask] IP Mask
-  /// [namespaceName] The namespace name
-  /// [resourceGroupName] Name of the Resource group within the Azure subscription.
-  const NamespaceIpFilterRuleArgs({
-    this.action,
-    this.filterName,
-    this.ipFilterRuleName,
-    this.ipMask,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -47,14 +36,26 @@ class NamespaceIpFilterRuleArgs {
     };
   }
 
-  factory NamespaceIpFilterRuleArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceIpFilterRuleArgs(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      filterName: (() { final guardedValue = map['filterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipFilterRuleName: (() { final guardedValue = map['ipFilterRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipMask: (() { final guardedValue = map['ipMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      filterName: pulumi.decodeOptionalInput(
+        map['filterName'],
+        pulumi.decodeString,
+      ),
+      ipFilterRuleName: pulumi.decodeOptionalInput(
+        map['ipFilterRuleName'],
+        pulumi.decodeString,
+      ),
+      ipMask: pulumi.decodeOptionalInput(map['ipMask'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_notification_recipient_user_args.dart';
 
 /// Recipient User details.
@@ -168,10 +169,13 @@ import 'workspace_notification_recipient_user_args.dart';
 class WorkspaceNotificationRecipientUser extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// API Management UserId subscribed to notification.
   late final pulumi.Output<String?> userId;
 
@@ -184,11 +188,11 @@ class WorkspaceNotificationRecipientUser extends pulumi.CustomResource {
     WorkspaceNotificationRecipientUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:WorkspaceNotificationRecipientUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:WorkspaceNotificationRecipientUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -205,7 +209,7 @@ class WorkspaceNotificationRecipientUser extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     userId = registerOutput<String?>('userId');
   }

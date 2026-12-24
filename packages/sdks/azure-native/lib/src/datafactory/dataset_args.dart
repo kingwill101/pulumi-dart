@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Dataset.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_dataset_args_doc}
-class DatasetArgs {
+class const DatasetArgs({
   /// The dataset name.
-  final pulumi.Input<String?>? datasetName;
+  final pulumi.Input<String?>? datasetName,
+
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// Dataset properties.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [DatasetArgs].
-  /// [datasetName] The dataset name.
-  /// [factoryName] The factory name.
-  /// [properties] Dataset properties.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const DatasetArgs({
-    this.datasetName,
-    required this.factoryName,
-    required this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetName': ?datasetName,
@@ -37,12 +28,18 @@ class DatasetArgs {
     };
   }
 
-  factory DatasetArgs.fromMap(Map<String, dynamic> map) {
-    return DatasetArgs(
-      datasetName: (() { final guardedValue = map['datasetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetName: pulumi.decodeOptionalInput(
+        map['datasetName'],
+        pulumi.decodeString,
+      ),
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

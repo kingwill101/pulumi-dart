@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ipsec_policy_response.dart';
 import 'routing_configuration_vpn_gateway_response.dart';
 import 'sub_resource_response.dart';
@@ -8,100 +9,75 @@ import 'traffic_selector_policy_response.dart';
 import 'vpn_site_link_connection_response.dart';
 
 /// VpnConnection Resource.
-class VpnConnectionResponse {
+class const VpnConnectionResponse({
   /// Expected bandwidth in MBPS.
-  final pulumi.Input<int?>? connectionBandwidth;
+  final pulumi.Input<int?>? connectionBandwidth,
+
   /// The connection status.
-  final pulumi.Input<String> connectionStatus;
+  required final pulumi.Input<String> connectionStatus,
+
   /// DPD timeout in seconds for vpn connection.
-  final pulumi.Input<int?>? dpdTimeoutSeconds;
+  final pulumi.Input<int?>? dpdTimeoutSeconds,
+
   /// Egress bytes transferred.
-  final pulumi.Input<double> egressBytesTransferred;
+  required final pulumi.Input<double> egressBytesTransferred,
+
   /// EnableBgp flag.
-  final pulumi.Input<bool?>? enableBgp;
+  final pulumi.Input<bool?>? enableBgp,
+
   /// Enable internet security.
-  final pulumi.Input<bool?>? enableInternetSecurity;
+  final pulumi.Input<bool?>? enableInternetSecurity,
+
   /// EnableBgp flag.
-  final pulumi.Input<bool?>? enableRateLimiting;
+  final pulumi.Input<bool?>? enableRateLimiting,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Ingress bytes transferred.
-  final pulumi.Input<double> ingressBytesTransferred;
+  required final pulumi.Input<double> ingressBytesTransferred,
+
   /// The IPSec Policies to be considered by this connection.
-  final pulumi.Input<List<IpsecPolicyResponse>?>? ipsecPolicies;
+  final pulumi.Input<List<IpsecPolicyResponse>?>? ipsecPolicies,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The provisioning state of the VPN connection resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Id of the connected vpn site.
-  final pulumi.Input<SubResourceResponse?>? remoteVpnSite;
+  final pulumi.Input<SubResourceResponse?>? remoteVpnSite,
+
   /// The Routing Configuration indicating the associated and propagated route tables on this connection.
-  final pulumi.Input<RoutingConfigurationVpnGatewayResponse?>? routingConfiguration;
+  final pulumi.Input<RoutingConfigurationVpnGatewayResponse?>?
+  routingConfiguration,
+
   /// Routing weight for vpn connection.
-  final pulumi.Input<int?>? routingWeight;
+  final pulumi.Input<int?>? routingWeight,
+
   /// SharedKey for the vpn connection.
-  final pulumi.Input<String?>? sharedKey;
+  final pulumi.Input<String?>? sharedKey,
+
   /// The Traffic Selector Policies to be considered by this connection.
-  final pulumi.Input<List<TrafficSelectorPolicyResponse>?>? trafficSelectorPolicies;
+  final pulumi.Input<List<TrafficSelectorPolicyResponse>?>?
+  trafficSelectorPolicies,
+
   /// Use local azure ip to initiate connection.
-  final pulumi.Input<bool?>? useLocalAzureIpAddress;
+  final pulumi.Input<bool?>? useLocalAzureIpAddress,
+
   /// Enable policy-based traffic selectors.
-  final pulumi.Input<bool?>? usePolicyBasedTrafficSelectors;
+  final pulumi.Input<bool?>? usePolicyBasedTrafficSelectors,
+
   /// Connection protocol used for this connection.
-  final pulumi.Input<String?>? vpnConnectionProtocolType;
+  final pulumi.Input<String?>? vpnConnectionProtocolType,
+
   /// List of all vpn site link connections to the gateway.
-  final pulumi.Input<List<VpnSiteLinkConnectionResponse>?>? vpnLinkConnections;
-
-  /// Creates a new [VpnConnectionResponse].
-  /// [connectionBandwidth] Expected bandwidth in MBPS.
-  /// [connectionStatus] The connection status.
-  /// [dpdTimeoutSeconds] DPD timeout in seconds for vpn connection.
-  /// [egressBytesTransferred] Egress bytes transferred.
-  /// [enableBgp] EnableBgp flag.
-  /// [enableInternetSecurity] Enable internet security.
-  /// [enableRateLimiting] EnableBgp flag.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [ingressBytesTransferred] Ingress bytes transferred.
-  /// [ipsecPolicies] The IPSec Policies to be considered by this connection.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [provisioningState] The provisioning state of the VPN connection resource.
-  /// [remoteVpnSite] Id of the connected vpn site.
-  /// [routingConfiguration] The Routing Configuration indicating the associated and propagated route tables on this connection.
-  /// [routingWeight] Routing weight for vpn connection.
-  /// [sharedKey] SharedKey for the vpn connection.
-  /// [trafficSelectorPolicies] The Traffic Selector Policies to be considered by this connection.
-  /// [useLocalAzureIpAddress] Use local azure ip to initiate connection.
-  /// [usePolicyBasedTrafficSelectors] Enable policy-based traffic selectors.
-  /// [vpnConnectionProtocolType] Connection protocol used for this connection.
-  /// [vpnLinkConnections] List of all vpn site link connections to the gateway.
-  const VpnConnectionResponse({
-    this.connectionBandwidth,
-    required this.connectionStatus,
-    this.dpdTimeoutSeconds,
-    required this.egressBytesTransferred,
-    this.enableBgp,
-    this.enableInternetSecurity,
-    this.enableRateLimiting,
-    required this.etag,
-    this.id,
-    required this.ingressBytesTransferred,
-    this.ipsecPolicies,
-    this.name,
-    required this.provisioningState,
-    this.remoteVpnSite,
-    this.routingConfiguration,
-    this.routingWeight,
-    this.sharedKey,
-    this.trafficSelectorPolicies,
-    this.useLocalAzureIpAddress,
-    this.usePolicyBasedTrafficSelectors,
-    this.vpnConnectionProtocolType,
-    this.vpnLinkConnections,
-  });
-
+  final pulumi.Input<List<VpnSiteLinkConnectionResponse>?>? vpnLinkConnections,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionBandwidth': ?connectionBandwidth,
@@ -114,45 +90,149 @@ class VpnConnectionResponse {
       'etag': etag,
       'id': ?id,
       'ingressBytesTransferred': ingressBytesTransferred,
-      'ipsecPolicies': ?pulumi.Input.mapOptionalInputValue<List<IpsecPolicyResponse>, List<Map<String, dynamic>>>(ipsecPolicies, (value) => pulumi.Input.encodeList<IpsecPolicyResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipsecPolicies':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IpsecPolicyResponse>,
+            List<Map<String, dynamic>>
+          >(
+            ipsecPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  IpsecPolicyResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'provisioningState': provisioningState,
-      'remoteVpnSite': ?pulumi.Input.mapOptionalInputValue<SubResourceResponse, Map<String, dynamic>>(remoteVpnSite, (value) => value.toMap()),
-      'routingConfiguration': ?pulumi.Input.mapOptionalInputValue<RoutingConfigurationVpnGatewayResponse, Map<String, dynamic>>(routingConfiguration, (value) => value.toMap()),
+      'remoteVpnSite':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubResourceResponse,
+            Map<String, dynamic>
+          >(remoteVpnSite, (value) => value.toMap()),
+      'routingConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoutingConfigurationVpnGatewayResponse,
+            Map<String, dynamic>
+          >(routingConfiguration, (value) => value.toMap()),
       'routingWeight': ?routingWeight,
       'sharedKey': ?sharedKey,
-      'trafficSelectorPolicies': ?pulumi.Input.mapOptionalInputValue<List<TrafficSelectorPolicyResponse>, List<Map<String, dynamic>>>(trafficSelectorPolicies, (value) => pulumi.Input.encodeList<TrafficSelectorPolicyResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'trafficSelectorPolicies':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TrafficSelectorPolicyResponse>,
+            List<Map<String, dynamic>>
+          >(
+            trafficSelectorPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TrafficSelectorPolicyResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'useLocalAzureIpAddress': ?useLocalAzureIpAddress,
       'usePolicyBasedTrafficSelectors': ?usePolicyBasedTrafficSelectors,
       'vpnConnectionProtocolType': ?vpnConnectionProtocolType,
-      'vpnLinkConnections': ?pulumi.Input.mapOptionalInputValue<List<VpnSiteLinkConnectionResponse>, List<Map<String, dynamic>>>(vpnLinkConnections, (value) => pulumi.Input.encodeList<VpnSiteLinkConnectionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'vpnLinkConnections':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VpnSiteLinkConnectionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            vpnLinkConnections,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VpnSiteLinkConnectionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory VpnConnectionResponse.fromMap(Map<String, dynamic> map) {
-    return VpnConnectionResponse(
-      connectionBandwidth: (() { final guardedValue = map['connectionBandwidth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      connectionStatus: pulumi.Input.fromValue(map['connectionStatus'] as String),
-      dpdTimeoutSeconds: (() { final guardedValue = map['dpdTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      egressBytesTransferred: pulumi.Input.fromValue((map['egressBytesTransferred'] as num).toDouble()),
-      enableBgp: (() { final guardedValue = map['enableBgp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableInternetSecurity: (() { final guardedValue = map['enableInternetSecurity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableRateLimiting: (() { final guardedValue = map['enableRateLimiting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ingressBytesTransferred: pulumi.Input.fromValue((map['ingressBytesTransferred'] as num).toDouble()),
-      ipsecPolicies: (() { final guardedValue = map['ipsecPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IpsecPolicyResponse>(guardedValue, (value) => IpsecPolicyResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      remoteVpnSite: (() { final guardedValue = map['remoteVpnSite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      routingConfiguration: (() { final guardedValue = map['routingConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoutingConfigurationVpnGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      routingWeight: (() { final guardedValue = map['routingWeight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trafficSelectorPolicies: (() { final guardedValue = map['trafficSelectorPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TrafficSelectorPolicyResponse>(guardedValue, (value) => TrafficSelectorPolicyResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      useLocalAzureIpAddress: (() { final guardedValue = map['useLocalAzureIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      usePolicyBasedTrafficSelectors: (() { final guardedValue = map['usePolicyBasedTrafficSelectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      vpnConnectionProtocolType: (() { final guardedValue = map['vpnConnectionProtocolType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpnLinkConnections: (() { final guardedValue = map['vpnLinkConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VpnSiteLinkConnectionResponse>(guardedValue, (value) => VpnSiteLinkConnectionResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionBandwidth: pulumi.decodeOptionalInput(
+        map['connectionBandwidth'],
+        pulumi.decodeInt,
+      ),
+      connectionStatus: pulumi.decodeInput(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      dpdTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['dpdTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      egressBytesTransferred: pulumi.decodeInput(
+        map['egressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      enableBgp: pulumi.decodeOptionalInput(
+        map['enableBgp'],
+        pulumi.decodeBool,
+      ),
+      enableInternetSecurity: pulumi.decodeOptionalInput(
+        map['enableInternetSecurity'],
+        pulumi.decodeBool,
+      ),
+      enableRateLimiting: pulumi.decodeOptionalInput(
+        map['enableRateLimiting'],
+        pulumi.decodeBool,
+      ),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      ingressBytesTransferred: pulumi.decodeInput(
+        map['ingressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      ipsecPolicies: pulumi.decodeOptionalInput(
+        map['ipsecPolicies'],
+        (value) => pulumi.decodeObjectList(value, IpsecPolicyResponse.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      remoteVpnSite: pulumi.decodeOptionalObjectInput(
+        map['remoteVpnSite'],
+        SubResourceResponse.fromMap,
+      ),
+      routingConfiguration: pulumi.decodeOptionalObjectInput(
+        map['routingConfiguration'],
+        RoutingConfigurationVpnGatewayResponse.fromMap,
+      ),
+      routingWeight: pulumi.decodeOptionalInput(
+        map['routingWeight'],
+        pulumi.decodeInt,
+      ),
+      sharedKey: pulumi.decodeOptionalInput(
+        map['sharedKey'],
+        pulumi.decodeString,
+      ),
+      trafficSelectorPolicies: pulumi.decodeOptionalInput(
+        map['trafficSelectorPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficSelectorPolicyResponse.fromMap,
+        ),
+      ),
+      useLocalAzureIpAddress: pulumi.decodeOptionalInput(
+        map['useLocalAzureIpAddress'],
+        pulumi.decodeBool,
+      ),
+      usePolicyBasedTrafficSelectors: pulumi.decodeOptionalInput(
+        map['usePolicyBasedTrafficSelectors'],
+        pulumi.decodeBool,
+      ),
+      vpnConnectionProtocolType: pulumi.decodeOptionalInput(
+        map['vpnConnectionProtocolType'],
+        pulumi.decodeString,
+      ),
+      vpnLinkConnections: pulumi.decodeOptionalInput(
+        map['vpnLinkConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VpnSiteLinkConnectionResponse.fromMap,
+        ),
+      ),
     );
   }
 }

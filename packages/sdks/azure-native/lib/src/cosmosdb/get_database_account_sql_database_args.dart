@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseAccountSqlDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_database_account_sql_database_args_doc}
-class GetDatabaseAccountSqlDatabaseArgs {
+class const GetDatabaseAccountSqlDatabaseArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB database name.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Name of an Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDatabaseAccountSqlDatabaseArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [databaseName] Cosmos DB database name.
-  /// [resourceGroupName] Name of an Azure resource group.
-  const GetDatabaseAccountSqlDatabaseArgs({
-    required this.accountName,
-    required this.databaseName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetDatabaseAccountSqlDatabaseArgs {
     };
   }
 
-  factory GetDatabaseAccountSqlDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseAccountSqlDatabaseArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

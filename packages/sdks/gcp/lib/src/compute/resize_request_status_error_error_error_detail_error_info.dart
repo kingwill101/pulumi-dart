@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResizeRequestStatusErrorErrorErrorDetailErrorInfo {
+class const ResizeRequestStatusErrorErrorErrorDetailErrorInfo({
   /// (Output)
   /// The logical grouping to which the "reason" belongs. The error domain is typically the registered service name of the tool or product that generates the error. Example: "pubsub.googleapis.com".
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// (Output)
   /// Additional structured details about this error.
-  final pulumi.Input<Map<String, String>?>? metadatas;
+  final pulumi.Input<Map<String, String>?>? metadatas,
+
   /// (Output)
   /// The reason of the error. This is a constant value that identifies the proximate cause of the error. Error reasons are unique within a particular domain of errors.
-  final pulumi.Input<String?>? reason;
-
-  /// Creates a new [ResizeRequestStatusErrorErrorErrorDetailErrorInfo].
-  /// [domain] (Output)
-  /// [metadatas] (Output)
-  /// [reason] (Output)
-  const ResizeRequestStatusErrorErrorErrorDetailErrorInfo({
-    this.domain,
-    this.metadatas,
-    this.reason,
-  });
-
+  final pulumi.Input<String?>? reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -31,11 +23,14 @@ class ResizeRequestStatusErrorErrorErrorDetailErrorInfo {
     };
   }
 
-  factory ResizeRequestStatusErrorErrorErrorDetailErrorInfo.fromMap(Map<String, dynamic> map) {
-    return ResizeRequestStatusErrorErrorErrorDetailErrorInfo(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadatas: (() { final guardedValue = map['metadatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      metadatas: pulumi.decodeOptionalInput(
+        map['metadatas'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
     );
   }
 }

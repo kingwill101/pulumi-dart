@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of an Access Control Rule Identity.
-class AccessControlRulesIdentity {
+class const AccessControlRulesIdentity({
   /// The path to the executable.
-  final pulumi.Input<String?>? exePath;
+  final pulumi.Input<String?>? exePath,
+
   /// The groupName corresponding to this identity.
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// The name of the identity.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The process name of the executable.
-  final pulumi.Input<String?>? processName;
+  final pulumi.Input<String?>? processName,
+
   /// The username corresponding to this identity.
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [AccessControlRulesIdentity].
-  /// [exePath] The path to the executable.
-  /// [groupName] The groupName corresponding to this identity.
-  /// [name] The name of the identity.
-  /// [processName] The process name of the executable.
-  /// [userName] The username corresponding to this identity.
-  const AccessControlRulesIdentity({
-    this.exePath,
-    this.groupName,
-    required this.name,
-    this.processName,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exePath': ?exePath,
@@ -39,13 +29,22 @@ class AccessControlRulesIdentity {
     };
   }
 
-  factory AccessControlRulesIdentity.fromMap(Map<String, dynamic> map) {
-    return AccessControlRulesIdentity(
-      exePath: (() { final guardedValue = map['exePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      processName: (() { final guardedValue = map['processName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exePath: pulumi.decodeOptionalInput(map['exePath'], pulumi.decodeString),
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      processName: pulumi.decodeOptionalInput(
+        map['processName'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

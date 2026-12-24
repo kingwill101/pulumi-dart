@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The secret management attributes.
-class SecretAttributesResponse {
+class const SecretAttributesResponse({
   /// Creation time in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<int> created;
+  required final pulumi.Input<int> created,
+
   /// Determines whether the object is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Expiry date in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<int?>? expires;
+  final pulumi.Input<int?>? expires,
+
   /// Not before date in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<int?>? notBefore;
+  final pulumi.Input<int?>? notBefore,
+
   /// Last updated time in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<int> updated;
-
-  /// Creates a new [SecretAttributesResponse].
-  /// [created] Creation time in seconds since 1970-01-01T00:00:00Z.
-  /// [enabled] Determines whether the object is enabled.
-  /// [expires] Expiry date in seconds since 1970-01-01T00:00:00Z.
-  /// [notBefore] Not before date in seconds since 1970-01-01T00:00:00Z.
-  /// [updated] Last updated time in seconds since 1970-01-01T00:00:00Z.
-  const SecretAttributesResponse({
-    required this.created,
-    this.enabled,
-    this.expires,
-    this.notBefore,
-    required this.updated,
-  });
-
+  required final pulumi.Input<int> updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': created,
@@ -39,13 +29,13 @@ class SecretAttributesResponse {
     };
   }
 
-  factory SecretAttributesResponse.fromMap(Map<String, dynamic> map) {
-    return SecretAttributesResponse(
-      created: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['created'])),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      expires: (() { final guardedValue = map['expires']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      notBefore: (() { final guardedValue = map['notBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      updated: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['updated'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeInput(map['created'], pulumi.decodeInt),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      expires: pulumi.decodeOptionalInput(map['expires'], pulumi.decodeInt),
+      notBefore: pulumi.decodeOptionalInput(map['notBefore'], pulumi.decodeInt),
+      updated: pulumi.decodeInput(map['updated'], pulumi.decodeInt),
     );
   }
 }

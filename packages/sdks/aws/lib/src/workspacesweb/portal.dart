@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'portal_args.dart';
 import 'portal_state.dart';
 import 'portal_timeouts.dart';
@@ -371,51 +372,74 @@ import 'portal_timeouts.dart';
 class Portal extends pulumi.CustomResource {
   /// Additional encryption context for the customer managed key. Forces replacement if changed.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
+
   /// Authentication type for the portal. Valid values: `Standard`, `IAM_Identity_Center`.
   late final pulumi.Output<String> authenticationType;
+
   /// ARN of the browser settings to use for the portal.
   late final pulumi.Output<String> browserSettingsArn;
+
   /// Browser type of the portal.
   late final pulumi.Output<String> browserType;
+
   /// Creation date of the portal.
   late final pulumi.Output<String> creationDate;
+
   /// ARN of the customer managed key. Forces replacement if changed.
   late final pulumi.Output<String?> customerManagedKey;
+
   /// ARN of the data protection settings associated with the portal.
   late final pulumi.Output<String> dataProtectionSettingsArn;
+
   /// Display name of the portal.
   late final pulumi.Output<String> displayName;
+
   /// Instance type for the portal. Valid values: `standard.regular`, `standard.large`.
   late final pulumi.Output<String> instanceType;
+
   /// ARN of the IP access settings associated with the portal.
   late final pulumi.Output<String> ipAccessSettingsArn;
+
   /// Maximum number of concurrent sessions for the portal.
   late final pulumi.Output<int> maxConcurrentSessions;
+
   /// ARN of the network settings associated with the portal.
   late final pulumi.Output<String> networkSettingsArn;
+
   /// ARN of the portal.
   late final pulumi.Output<String> portalArn;
+
   /// Endpoint URL of the portal.
   late final pulumi.Output<String> portalEndpoint;
+
   /// Status of the portal.
   late final pulumi.Output<String> portalStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Renderer type of the portal.
   late final pulumi.Output<String> rendererType;
+
   /// ARN of the session logger associated with the portal.
   late final pulumi.Output<String> sessionLoggerArn;
+
   /// Reason for the current status of the portal.
   late final pulumi.Output<String> statusReason;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<PortalTimeouts?> timeouts;
+
   /// ARN of the trust store associated with the portal.
   late final pulumi.Output<String> trustStoreArn;
+
   /// ARN of the user access logging settings associated with the portal.
   late final pulumi.Output<String> userAccessLoggingSettingsArn;
+
   /// ARN of the user settings associated with the portal.
   late final pulumi.Output<String> userSettingsArn;
 
@@ -423,23 +447,28 @@ class Portal extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Portal]. {@macro pulumi_workspacesweb_portal_portal_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Portal(
-    String name, {
-    PortalArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:workspacesweb/portal:Portal',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+  Portal(String name, {PortalArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:workspacesweb/portal:Portal',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     authenticationType = registerOutput<String>('authenticationType');
     browserSettingsArn = registerOutput<String>('browserSettingsArn');
     browserType = registerOutput<String>('browserType');
     creationDate = registerOutput<String>('creationDate');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     displayName = registerOutput<String>('displayName');
     instanceType = registerOutput<String>('instanceType');
     ipAccessSettingsArn = registerOutput<String>('ipAccessSettingsArn');
@@ -452,11 +481,29 @@ class Portal extends pulumi.CustomResource {
     rendererType = registerOutput<String>('rendererType');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PortalTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PortalTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PortalTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PortalTimeouts.fromMap),
+    );
     trustStoreArn = registerOutput<String>('trustStoreArn');
-    userAccessLoggingSettingsArn = registerOutput<String>('userAccessLoggingSettingsArn');
+    userAccessLoggingSettingsArn = registerOutput<String>(
+      'userAccessLoggingSettingsArn',
+    );
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }
 
@@ -479,18 +526,26 @@ class Portal extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/portal:Portal',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'aws:workspacesweb/portal:Portal',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     authenticationType = registerOutput<String>('authenticationType');
     browserSettingsArn = registerOutput<String>('browserSettingsArn');
     browserType = registerOutput<String>('browserType');
     creationDate = registerOutput<String>('creationDate');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     displayName = registerOutput<String>('displayName');
     instanceType = registerOutput<String>('instanceType');
     ipAccessSettingsArn = registerOutput<String>('ipAccessSettingsArn');
@@ -503,11 +558,29 @@ class Portal extends pulumi.CustomResource {
     rendererType = registerOutput<String>('rendererType');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PortalTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PortalTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PortalTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PortalTimeouts.fromMap),
+    );
     trustStoreArn = registerOutput<String>('trustStoreArn');
-    userAccessLoggingSettingsArn = registerOutput<String>('userAccessLoggingSettingsArn');
+    userAccessLoggingSettingsArn = registerOutput<String>(
+      'userAccessLoggingSettingsArn',
+    );
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }
 
@@ -520,13 +593,21 @@ class Portal extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     authenticationType = registerOutput<String>('authenticationType');
     browserSettingsArn = registerOutput<String>('browserSettingsArn');
     browserType = registerOutput<String>('browserType');
     creationDate = registerOutput<String>('creationDate');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
-    dataProtectionSettingsArn = registerOutput<String>('dataProtectionSettingsArn');
+    dataProtectionSettingsArn = registerOutput<String>(
+      'dataProtectionSettingsArn',
+    );
     displayName = registerOutput<String>('displayName');
     instanceType = registerOutput<String>('instanceType');
     ipAccessSettingsArn = registerOutput<String>('ipAccessSettingsArn');
@@ -539,11 +620,29 @@ class Portal extends pulumi.CustomResource {
     rendererType = registerOutput<String>('rendererType');
     sessionLoggerArn = registerOutput<String>('sessionLoggerArn');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PortalTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PortalTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PortalTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PortalTimeouts.fromMap),
+    );
     trustStoreArn = registerOutput<String>('trustStoreArn');
-    userAccessLoggingSettingsArn = registerOutput<String>('userAccessLoggingSettingsArn');
+    userAccessLoggingSettingsArn = registerOutput<String>(
+      'userAccessLoggingSettingsArn',
+    );
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }
 }

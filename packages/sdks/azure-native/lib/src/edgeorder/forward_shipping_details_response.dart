@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Forward shipment details.
-class ForwardShippingDetailsResponse {
+class const ForwardShippingDetailsResponse({
   /// Carrier Name for display purpose. Not to be used for any processing.
-  final pulumi.Input<String> carrierDisplayName;
+  required final pulumi.Input<String> carrierDisplayName,
+
   /// Name of the carrier.
-  final pulumi.Input<String> carrierName;
+  required final pulumi.Input<String> carrierName,
+
   /// TrackingId of the package.
-  final pulumi.Input<String> trackingId;
+  required final pulumi.Input<String> trackingId,
+
   /// TrackingUrl of the package.
-  final pulumi.Input<String> trackingUrl;
-
-  /// Creates a new [ForwardShippingDetailsResponse].
-  /// [carrierDisplayName] Carrier Name for display purpose. Not to be used for any processing.
-  /// [carrierName] Name of the carrier.
-  /// [trackingId] TrackingId of the package.
-  /// [trackingUrl] TrackingUrl of the package.
-  const ForwardShippingDetailsResponse({
-    required this.carrierDisplayName,
-    required this.carrierName,
-    required this.trackingId,
-    required this.trackingUrl,
-  });
-
+  required final pulumi.Input<String> trackingUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'carrierDisplayName': carrierDisplayName,
@@ -34,12 +25,15 @@ class ForwardShippingDetailsResponse {
     };
   }
 
-  factory ForwardShippingDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ForwardShippingDetailsResponse(
-      carrierDisplayName: pulumi.Input.fromValue(map['carrierDisplayName'] as String),
-      carrierName: pulumi.Input.fromValue(map['carrierName'] as String),
-      trackingId: pulumi.Input.fromValue(map['trackingId'] as String),
-      trackingUrl: pulumi.Input.fromValue(map['trackingUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      carrierDisplayName: pulumi.decodeInput(
+        map['carrierDisplayName'],
+        pulumi.decodeString,
+      ),
+      carrierName: pulumi.decodeInput(map['carrierName'], pulumi.decodeString),
+      trackingId: pulumi.decodeInput(map['trackingId'], pulumi.decodeString),
+      trackingUrl: pulumi.decodeInput(map['trackingUrl'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Runs a script through an interpreter.
-class SoftwareRecipeStepRunScriptResponse {
+class const SoftwareRecipeStepRunScriptResponse({
   /// Return codes that indicate that the software installed or updated successfully. Behaviour defaults to [0]
-  final pulumi.Input<List<int>> allowedExitCodes;
+  required final pulumi.Input<List<int>> allowedExitCodes,
+
   /// The script interpreter to use to run the script. If no interpreter is specified the script is executed directly, which likely only succeed for scripts with [shebang lines](https://en.wikipedia.org/wiki/Shebang_\(Unix\)).
-  final pulumi.Input<String> interpreter;
+  required final pulumi.Input<String> interpreter,
+
   /// The shell script to be executed.
-  final pulumi.Input<String> script;
-
-  /// Creates a new [SoftwareRecipeStepRunScriptResponse].
-  /// [allowedExitCodes] Return codes that indicate that the software installed or updated successfully. Behaviour defaults to [0]
-  /// [interpreter] The script interpreter to use to run the script. If no interpreter is specified the script is executed directly, which likely only succeed for scripts with [shebang lines](https://en.wikipedia.org/wiki/Shebang_\(Unix\)).
-  /// [script] The shell script to be executed.
-  const SoftwareRecipeStepRunScriptResponse({
-    required this.allowedExitCodes,
-    required this.interpreter,
-    required this.script,
-  });
-
+  required final pulumi.Input<String> script,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedExitCodes': allowedExitCodes,
@@ -29,11 +21,14 @@ class SoftwareRecipeStepRunScriptResponse {
     };
   }
 
-  factory SoftwareRecipeStepRunScriptResponse.fromMap(Map<String, dynamic> map) {
-    return SoftwareRecipeStepRunScriptResponse(
-      allowedExitCodes: pulumi.Input.fromValue((map['allowedExitCodes'] as List).cast<int>()),
-      interpreter: pulumi.Input.fromValue(map['interpreter'] as String),
-      script: pulumi.Input.fromValue(map['script'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedExitCodes: pulumi.decodeInput(
+        map['allowedExitCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      interpreter: pulumi.decodeInput(map['interpreter'], pulumi.decodeString),
+      script: pulumi.decodeInput(map['script'], pulumi.decodeString),
     );
   }
 }

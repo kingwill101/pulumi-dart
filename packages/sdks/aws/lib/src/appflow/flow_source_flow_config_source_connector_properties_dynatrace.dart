@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowSourceFlowConfigSourceConnectorPropertiesDynatrace {
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [FlowSourceFlowConfigSourceConnectorPropertiesDynatrace].
-  /// [object_] Required.
-  const FlowSourceFlowConfigSourceConnectorPropertiesDynatrace({
-    required this.object_,
-  });
-
+class const FlowSourceFlowConfigSourceConnectorPropertiesDynatrace({
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'object': object_,
-    };
+    return <String, dynamic>{'object': object_};
   }
 
-  factory FlowSourceFlowConfigSourceConnectorPropertiesDynatrace.fromMap(Map<String, dynamic> map) {
-    return FlowSourceFlowConfigSourceConnectorPropertiesDynatrace(
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

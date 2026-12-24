@@ -2,147 +2,101 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadCrrAccessTokenResponse {
+class const WorkloadCrrAccessTokenResponse({
   /// Access token used for authentication
-  final pulumi.Input<String?>? accessTokenString;
+  final pulumi.Input<String?>? accessTokenString,
+
   /// Active region name of BMS Stamp
-  final pulumi.Input<String?>? bMSActiveRegion;
+  final pulumi.Input<String?>? bMSActiveRegion,
+
   /// Backup Management Type
-  final pulumi.Input<String?>? backupManagementType;
+  final pulumi.Input<String?>? backupManagementType,
+
   /// Container Id
-  final pulumi.Input<String?>? containerId;
+  final pulumi.Input<String?>? containerId,
+
   /// Container Unique name
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// Container Type
-  final pulumi.Input<String?>? containerType;
+  final pulumi.Input<String?>? containerType,
+
   /// CoordinatorServiceStampId to be used by BCM in restore call
-  final pulumi.Input<String?>? coordinatorServiceStampId;
+  final pulumi.Input<String?>? coordinatorServiceStampId,
+
   /// CoordinatorServiceStampUri to be used by BCM in restore call
-  final pulumi.Input<String?>? coordinatorServiceStampUri;
+  final pulumi.Input<String?>? coordinatorServiceStampUri,
+
   /// Datasource Container Unique Name
-  final pulumi.Input<String?>? datasourceContainerName;
+  final pulumi.Input<String?>? datasourceContainerName,
+
   /// Datasource Id
-  final pulumi.Input<String?>? datasourceId;
+  final pulumi.Input<String?>? datasourceId,
+
   /// Datasource Friendly Name
-  final pulumi.Input<String?>? datasourceName;
+  final pulumi.Input<String?>? datasourceName,
+
   /// Datasource Type
-  final pulumi.Input<String?>? datasourceType;
+  final pulumi.Input<String?>? datasourceType,
+
   /// Type of the specific object - used for deserializing
   /// Expected value is 'WorkloadCrrAccessToken'.
-  final pulumi.Input<String> objectType;
+  required final pulumi.Input<String> objectType,
+
   /// Policy Id
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// Policy Name
-  final pulumi.Input<String?>? policyName;
-  final pulumi.Input<String?>? protectableObjectContainerHostOsName;
-  final pulumi.Input<String?>? protectableObjectFriendlyName;
-  final pulumi.Input<String?>? protectableObjectParentLogicalContainerName;
-  final pulumi.Input<String?>? protectableObjectProtectionState;
-  final pulumi.Input<String?>? protectableObjectUniqueName;
-  final pulumi.Input<String?>? protectableObjectWorkloadType;
+  final pulumi.Input<String?>? policyName,
+  final pulumi.Input<String?>? protectableObjectContainerHostOsName,
+  final pulumi.Input<String?>? protectableObjectFriendlyName,
+  final pulumi.Input<String?>? protectableObjectParentLogicalContainerName,
+  final pulumi.Input<String?>? protectableObjectProtectionState,
+  final pulumi.Input<String?>? protectableObjectUniqueName,
+  final pulumi.Input<String?>? protectableObjectWorkloadType,
+
   /// Protected item container id
-  final pulumi.Input<double?>? protectionContainerId;
+  final pulumi.Input<double?>? protectionContainerId,
+
   /// ProtectionServiceStampId to be used by BCM in restore call
-  final pulumi.Input<String?>? protectionServiceStampId;
+  final pulumi.Input<String?>? protectionServiceStampId,
+
   /// ProtectionServiceStampUri to be used by BCM in restore call
-  final pulumi.Input<String?>? protectionServiceStampUri;
+  final pulumi.Input<String?>? protectionServiceStampUri,
+
   /// Recovery Point Id
-  final pulumi.Input<String?>? recoveryPointId;
+  final pulumi.Input<String?>? recoveryPointId,
+
   /// Recovery Point Time
-  final pulumi.Input<String?>? recoveryPointTime;
+  final pulumi.Input<String?>? recoveryPointTime,
+
   /// Resource Group name of the source vault
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Resource Id of the source vault
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Resource Name of the source vault
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// Recovery point information: Managed virtual machine
-  final pulumi.Input<bool?>? rpIsManagedVirtualMachine;
+  final pulumi.Input<bool?>? rpIsManagedVirtualMachine,
+
   /// Recovery point information: Original SA option
-  final pulumi.Input<bool?>? rpOriginalSAOption;
+  final pulumi.Input<bool?>? rpOriginalSAOption,
+
   /// Recovery point Tier Information
-  final pulumi.Input<Map<String, String>?>? rpTierInformation;
+  final pulumi.Input<Map<String, String>?>? rpTierInformation,
+
   /// Recovery point information: VM size description
-  final pulumi.Input<String?>? rpVMSizeDescription;
+  final pulumi.Input<String?>? rpVMSizeDescription,
+
   /// Subscription Id of the source vault
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// Extended Information about the token like FileSpec etc.
-  final pulumi.Input<String?>? tokenExtendedInformation;
-
-  /// Creates a new [WorkloadCrrAccessTokenResponse].
-  /// [accessTokenString] Access token used for authentication
-  /// [bMSActiveRegion] Active region name of BMS Stamp
-  /// [backupManagementType] Backup Management Type
-  /// [containerId] Container Id
-  /// [containerName] Container Unique name
-  /// [containerType] Container Type
-  /// [coordinatorServiceStampId] CoordinatorServiceStampId to be used by BCM in restore call
-  /// [coordinatorServiceStampUri] CoordinatorServiceStampUri to be used by BCM in restore call
-  /// [datasourceContainerName] Datasource Container Unique Name
-  /// [datasourceId] Datasource Id
-  /// [datasourceName] Datasource Friendly Name
-  /// [datasourceType] Datasource Type
-  /// [objectType] Type of the specific object - used for deserializing
-  /// [policyId] Policy Id
-  /// [policyName] Policy Name
-  /// [protectableObjectContainerHostOsName] Optional.
-  /// [protectableObjectFriendlyName] Optional.
-  /// [protectableObjectParentLogicalContainerName] Optional.
-  /// [protectableObjectProtectionState] Optional.
-  /// [protectableObjectUniqueName] Optional.
-  /// [protectableObjectWorkloadType] Optional.
-  /// [protectionContainerId] Protected item container id
-  /// [protectionServiceStampId] ProtectionServiceStampId to be used by BCM in restore call
-  /// [protectionServiceStampUri] ProtectionServiceStampUri to be used by BCM in restore call
-  /// [recoveryPointId] Recovery Point Id
-  /// [recoveryPointTime] Recovery Point Time
-  /// [resourceGroupName] Resource Group name of the source vault
-  /// [resourceId] Resource Id of the source vault
-  /// [resourceName] Resource Name of the source vault
-  /// [rpIsManagedVirtualMachine] Recovery point information: Managed virtual machine
-  /// [rpOriginalSAOption] Recovery point information: Original SA option
-  /// [rpTierInformation] Recovery point Tier Information
-  /// [rpVMSizeDescription] Recovery point information: VM size description
-  /// [subscriptionId] Subscription Id of the source vault
-  /// [tokenExtendedInformation] Extended Information about the token like FileSpec etc.
-  const WorkloadCrrAccessTokenResponse({
-    this.accessTokenString,
-    this.bMSActiveRegion,
-    this.backupManagementType,
-    this.containerId,
-    this.containerName,
-    this.containerType,
-    this.coordinatorServiceStampId,
-    this.coordinatorServiceStampUri,
-    this.datasourceContainerName,
-    this.datasourceId,
-    this.datasourceName,
-    this.datasourceType,
-    required this.objectType,
-    this.policyId,
-    this.policyName,
-    this.protectableObjectContainerHostOsName,
-    this.protectableObjectFriendlyName,
-    this.protectableObjectParentLogicalContainerName,
-    this.protectableObjectProtectionState,
-    this.protectableObjectUniqueName,
-    this.protectableObjectWorkloadType,
-    this.protectionContainerId,
-    this.protectionServiceStampId,
-    this.protectionServiceStampUri,
-    this.recoveryPointId,
-    this.recoveryPointTime,
-    this.resourceGroupName,
-    this.resourceId,
-    this.resourceName,
-    this.rpIsManagedVirtualMachine,
-    this.rpOriginalSAOption,
-    this.rpTierInformation,
-    this.rpVMSizeDescription,
-    this.subscriptionId,
-    this.tokenExtendedInformation,
-  });
-
+  final pulumi.Input<String?>? tokenExtendedInformation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessTokenString': ?accessTokenString,
@@ -160,9 +114,11 @@ class WorkloadCrrAccessTokenResponse {
       'objectType': objectType,
       'policyId': ?policyId,
       'policyName': ?policyName,
-      'protectableObjectContainerHostOsName': ?protectableObjectContainerHostOsName,
+      'protectableObjectContainerHostOsName':
+          ?protectableObjectContainerHostOsName,
       'protectableObjectFriendlyName': ?protectableObjectFriendlyName,
-      'protectableObjectParentLogicalContainerName': ?protectableObjectParentLogicalContainerName,
+      'protectableObjectParentLogicalContainerName':
+          ?protectableObjectParentLogicalContainerName,
       'protectableObjectProtectionState': ?protectableObjectProtectionState,
       'protectableObjectUniqueName': ?protectableObjectUniqueName,
       'protectableObjectWorkloadType': ?protectableObjectWorkloadType,
@@ -183,43 +139,145 @@ class WorkloadCrrAccessTokenResponse {
     };
   }
 
-  factory WorkloadCrrAccessTokenResponse.fromMap(Map<String, dynamic> map) {
-    return WorkloadCrrAccessTokenResponse(
-      accessTokenString: (() { final guardedValue = map['accessTokenString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bMSActiveRegion: (() { final guardedValue = map['bMSActiveRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      backupManagementType: (() { final guardedValue = map['backupManagementType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerId: (() { final guardedValue = map['containerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerType: (() { final guardedValue = map['containerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coordinatorServiceStampId: (() { final guardedValue = map['coordinatorServiceStampId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coordinatorServiceStampUri: (() { final guardedValue = map['coordinatorServiceStampUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasourceContainerName: (() { final guardedValue = map['datasourceContainerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasourceId: (() { final guardedValue = map['datasourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasourceName: (() { final guardedValue = map['datasourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasourceType: (() { final guardedValue = map['datasourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectContainerHostOsName: (() { final guardedValue = map['protectableObjectContainerHostOsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectFriendlyName: (() { final guardedValue = map['protectableObjectFriendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectParentLogicalContainerName: (() { final guardedValue = map['protectableObjectParentLogicalContainerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectProtectionState: (() { final guardedValue = map['protectableObjectProtectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectUniqueName: (() { final guardedValue = map['protectableObjectUniqueName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectableObjectWorkloadType: (() { final guardedValue = map['protectableObjectWorkloadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectionContainerId: (() { final guardedValue = map['protectionContainerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      protectionServiceStampId: (() { final guardedValue = map['protectionServiceStampId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectionServiceStampUri: (() { final guardedValue = map['protectionServiceStampUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryPointId: (() { final guardedValue = map['recoveryPointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryPointTime: (() { final guardedValue = map['recoveryPointTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rpIsManagedVirtualMachine: (() { final guardedValue = map['rpIsManagedVirtualMachine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      rpOriginalSAOption: (() { final guardedValue = map['rpOriginalSAOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      rpTierInformation: (() { final guardedValue = map['rpTierInformation']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      rpVMSizeDescription: (() { final guardedValue = map['rpVMSizeDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenExtendedInformation: (() { final guardedValue = map['tokenExtendedInformation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessTokenString: pulumi.decodeOptionalInput(
+        map['accessTokenString'],
+        pulumi.decodeString,
+      ),
+      bMSActiveRegion: pulumi.decodeOptionalInput(
+        map['bMSActiveRegion'],
+        pulumi.decodeString,
+      ),
+      backupManagementType: pulumi.decodeOptionalInput(
+        map['backupManagementType'],
+        pulumi.decodeString,
+      ),
+      containerId: pulumi.decodeOptionalInput(
+        map['containerId'],
+        pulumi.decodeString,
+      ),
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      containerType: pulumi.decodeOptionalInput(
+        map['containerType'],
+        pulumi.decodeString,
+      ),
+      coordinatorServiceStampId: pulumi.decodeOptionalInput(
+        map['coordinatorServiceStampId'],
+        pulumi.decodeString,
+      ),
+      coordinatorServiceStampUri: pulumi.decodeOptionalInput(
+        map['coordinatorServiceStampUri'],
+        pulumi.decodeString,
+      ),
+      datasourceContainerName: pulumi.decodeOptionalInput(
+        map['datasourceContainerName'],
+        pulumi.decodeString,
+      ),
+      datasourceId: pulumi.decodeOptionalInput(
+        map['datasourceId'],
+        pulumi.decodeString,
+      ),
+      datasourceName: pulumi.decodeOptionalInput(
+        map['datasourceName'],
+        pulumi.decodeString,
+      ),
+      datasourceType: pulumi.decodeOptionalInput(
+        map['datasourceType'],
+        pulumi.decodeString,
+      ),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      protectableObjectContainerHostOsName: pulumi.decodeOptionalInput(
+        map['protectableObjectContainerHostOsName'],
+        pulumi.decodeString,
+      ),
+      protectableObjectFriendlyName: pulumi.decodeOptionalInput(
+        map['protectableObjectFriendlyName'],
+        pulumi.decodeString,
+      ),
+      protectableObjectParentLogicalContainerName: pulumi.decodeOptionalInput(
+        map['protectableObjectParentLogicalContainerName'],
+        pulumi.decodeString,
+      ),
+      protectableObjectProtectionState: pulumi.decodeOptionalInput(
+        map['protectableObjectProtectionState'],
+        pulumi.decodeString,
+      ),
+      protectableObjectUniqueName: pulumi.decodeOptionalInput(
+        map['protectableObjectUniqueName'],
+        pulumi.decodeString,
+      ),
+      protectableObjectWorkloadType: pulumi.decodeOptionalInput(
+        map['protectableObjectWorkloadType'],
+        pulumi.decodeString,
+      ),
+      protectionContainerId: pulumi.decodeOptionalInput(
+        map['protectionContainerId'],
+        pulumi.decodeNumber,
+      ),
+      protectionServiceStampId: pulumi.decodeOptionalInput(
+        map['protectionServiceStampId'],
+        pulumi.decodeString,
+      ),
+      protectionServiceStampUri: pulumi.decodeOptionalInput(
+        map['protectionServiceStampUri'],
+        pulumi.decodeString,
+      ),
+      recoveryPointId: pulumi.decodeOptionalInput(
+        map['recoveryPointId'],
+        pulumi.decodeString,
+      ),
+      recoveryPointTime: pulumi.decodeOptionalInput(
+        map['recoveryPointTime'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      rpIsManagedVirtualMachine: pulumi.decodeOptionalInput(
+        map['rpIsManagedVirtualMachine'],
+        pulumi.decodeBool,
+      ),
+      rpOriginalSAOption: pulumi.decodeOptionalInput(
+        map['rpOriginalSAOption'],
+        pulumi.decodeBool,
+      ),
+      rpTierInformation: pulumi.decodeOptionalInput(
+        map['rpTierInformation'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      rpVMSizeDescription: pulumi.decodeOptionalInput(
+        map['rpVMSizeDescription'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tokenExtendedInformation: pulumi.decodeOptionalInput(
+        map['tokenExtendedInformation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

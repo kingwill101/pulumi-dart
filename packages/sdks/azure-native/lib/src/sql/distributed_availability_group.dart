@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'distributed_availability_group_args.dart';
 import 'distributed_availability_group_database_response.dart';
 
@@ -405,30 +406,44 @@ import 'distributed_availability_group_database_response.dart';
 class DistributedAvailabilityGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Databases in the distributed availability group
-  late final pulumi.Output<List<DistributedAvailabilityGroupDatabaseResponse>?> databases;
+  late final pulumi.Output<List<DistributedAvailabilityGroupDatabaseResponse>?>
+  databases;
+
   /// ID of the distributed availability group
   late final pulumi.Output<String> distributedAvailabilityGroupId;
+
   /// Name of the distributed availability group
   late final pulumi.Output<String> distributedAvailabilityGroupName;
+
   /// The link failover mode - can be Manual if intended to be used for two-way failover with a supported SQL Server, or None for one-way failover to Azure.
   late final pulumi.Output<String?> failoverMode;
+
   /// Managed instance side availability group name
   late final pulumi.Output<String?> instanceAvailabilityGroupName;
+
   /// Managed instance side link role
   late final pulumi.Output<String?> instanceLinkRole;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// SQL server side availability group name
   late final pulumi.Output<String?> partnerAvailabilityGroupName;
+
   /// SQL server side endpoint - IP or DNS resolvable name
   late final pulumi.Output<String?> partnerEndpoint;
+
   /// SQL server side link role
   late final pulumi.Output<String> partnerLinkRole;
+
   /// Replication mode of the link
   late final pulumi.Output<String?> replicationMode;
+
   /// Database seeding mode – can be Automatic (default), or Manual for supported scenarios.
   late final pulumi.Output<String?> seedingMode;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -441,20 +456,38 @@ class DistributedAvailabilityGroup extends pulumi.CustomResource {
     DistributedAvailabilityGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:DistributedAvailabilityGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:DistributedAvailabilityGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    databases = registerOutput<List<DistributedAvailabilityGroupDatabaseResponse>?>('databases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributedAvailabilityGroupDatabaseResponse>(guardedValue, (value) => DistributedAvailabilityGroupDatabaseResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    distributedAvailabilityGroupId = registerOutput<String>('distributedAvailabilityGroupId');
-    distributedAvailabilityGroupName = registerOutput<String>('distributedAvailabilityGroupName');
+    databases =
+        registerOutput<List<DistributedAvailabilityGroupDatabaseResponse>?>(
+          'databases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DistributedAvailabilityGroupDatabaseResponse.fromMap,
+            ),
+          ),
+        );
+    distributedAvailabilityGroupId = registerOutput<String>(
+      'distributedAvailabilityGroupId',
+    );
+    distributedAvailabilityGroupName = registerOutput<String>(
+      'distributedAvailabilityGroupName',
+    );
     failoverMode = registerOutput<String?>('failoverMode');
-    instanceAvailabilityGroupName = registerOutput<String?>('instanceAvailabilityGroupName');
+    instanceAvailabilityGroupName = registerOutput<String?>(
+      'instanceAvailabilityGroupName',
+    );
     instanceLinkRole = registerOutput<String?>('instanceLinkRole');
     this.name = registerOutput<String>('name');
-    partnerAvailabilityGroupName = registerOutput<String?>('partnerAvailabilityGroupName');
+    partnerAvailabilityGroupName = registerOutput<String?>(
+      'partnerAvailabilityGroupName',
+    );
     partnerEndpoint = registerOutput<String?>('partnerEndpoint');
     partnerLinkRole = registerOutput<String>('partnerLinkRole');
     replicationMode = registerOutput<String?>('replicationMode');
@@ -472,14 +505,32 @@ class DistributedAvailabilityGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    databases = registerOutput<List<DistributedAvailabilityGroupDatabaseResponse>?>('databases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DistributedAvailabilityGroupDatabaseResponse>(guardedValue, (value) => DistributedAvailabilityGroupDatabaseResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    distributedAvailabilityGroupId = registerOutput<String>('distributedAvailabilityGroupId');
-    distributedAvailabilityGroupName = registerOutput<String>('distributedAvailabilityGroupName');
+    databases =
+        registerOutput<List<DistributedAvailabilityGroupDatabaseResponse>?>(
+          'databases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DistributedAvailabilityGroupDatabaseResponse.fromMap,
+            ),
+          ),
+        );
+    distributedAvailabilityGroupId = registerOutput<String>(
+      'distributedAvailabilityGroupId',
+    );
+    distributedAvailabilityGroupName = registerOutput<String>(
+      'distributedAvailabilityGroupName',
+    );
     failoverMode = registerOutput<String?>('failoverMode');
-    instanceAvailabilityGroupName = registerOutput<String?>('instanceAvailabilityGroupName');
+    instanceAvailabilityGroupName = registerOutput<String?>(
+      'instanceAvailabilityGroupName',
+    );
     instanceLinkRole = registerOutput<String?>('instanceLinkRole');
-    this.name = registerOutput<String>('name');
-    partnerAvailabilityGroupName = registerOutput<String?>('partnerAvailabilityGroupName');
+    name = registerOutput<String>('name');
+    partnerAvailabilityGroupName = registerOutput<String?>(
+      'partnerAvailabilityGroupName',
+    );
     partnerEndpoint = registerOutput<String?>('partnerEndpoint');
     partnerLinkRole = registerOutput<String>('partnerLinkRole');
     replicationMode = registerOutput<String?>('replicationMode');

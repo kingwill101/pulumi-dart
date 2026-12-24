@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppPublicCertificateSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_public_certificate_slot_args_doc}
-class GetWebAppPublicCertificateSlotArgs {
+class const GetWebAppPublicCertificateSlotArgs({
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Public certificate name.
-  final pulumi.Input<String> publicCertificateName;
+  required final pulumi.Input<String> publicCertificateName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. If a slot is not specified, the API the named binding for the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [GetWebAppPublicCertificateSlotArgs].
-  /// [name] Name of the app.
-  /// [publicCertificateName] Public certificate name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. If a slot is not specified, the API the named binding for the production slot.
-  const GetWebAppPublicCertificateSlotArgs({
-    required this.name,
-    required this.publicCertificateName,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class GetWebAppPublicCertificateSlotArgs {
     };
   }
 
-  factory GetWebAppPublicCertificateSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppPublicCertificateSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      publicCertificateName: pulumi.Input.fromValue(map['publicCertificateName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      publicCertificateName: pulumi.decodeInput(
+        map['publicCertificateName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

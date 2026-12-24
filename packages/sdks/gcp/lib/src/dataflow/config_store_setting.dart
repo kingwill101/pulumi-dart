@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_store_setting_args.dart';
 import 'config_store_setting_state.dart';
 import 'config_store_setting_value.dart';
@@ -195,6 +196,7 @@ import 'config_store_setting_value.dart';
 class ConfigStoreSetting extends pulumi.CustomResource {
   /// The ID of the config store setting (e.g. `defaultLauncherMachineType`).
   late final pulumi.Output<String> configStoreSettingId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -202,19 +204,23 @@ class ConfigStoreSetting extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Dataflow region for the setting (e.g. `us-central1`).
   late final pulumi.Output<String> location;
+
   /// The resource name of the setting.
   /// Format: `projects/{project_number}/locations/{location}/configStoreSettings/{config_store_setting_id}`
   /// or `folders/{folder_id}/locations/{location}/configStoreSettings/{config_store_setting_id}`
   /// or `organizations/{organization_id}/locations/{location}/configStoreSettings/{config_store_setting_id}`
   late final pulumi.Output<String> name;
+
   /// The parent resource in which to create the config store setting.
   /// Must be in one of the following formats:
   /// * `projects/{project_number}` (numeric project number is required)
   /// * `folders/{folder_id}`
   /// * `organizations/{organization_id}`
   late final pulumi.Output<String> parent;
+
   /// The configuration value of the setting.
   /// Structure is documented below.
   late final pulumi.Output<ConfigStoreSettingValue> value;
@@ -228,17 +234,21 @@ class ConfigStoreSetting extends pulumi.CustomResource {
     ConfigStoreSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataflow/configStoreSetting:ConfigStoreSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dataflow/configStoreSetting:ConfigStoreSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     configStoreSettingId = registerOutput<String>('configStoreSettingId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    value = registerOutput<ConfigStoreSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigStoreSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ConfigStoreSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigStoreSettingValue.fromMap),
+    );
   }
 
   /// Gets an existing [ConfigStoreSetting] resource's state with the given [name] and [id].
@@ -260,17 +270,21 @@ class ConfigStoreSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataflow/configStoreSetting:ConfigStoreSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataflow/configStoreSetting:ConfigStoreSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configStoreSettingId = registerOutput<String>('configStoreSettingId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    value = registerOutput<ConfigStoreSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigStoreSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ConfigStoreSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigStoreSettingValue.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ConfigStoreSetting] resource.
@@ -285,8 +299,12 @@ class ConfigStoreSetting extends pulumi.CustomResource {
     configStoreSettingId = registerOutput<String>('configStoreSettingId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    value = registerOutput<ConfigStoreSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigStoreSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<ConfigStoreSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigStoreSettingValue.fromMap),
+    );
   }
 }

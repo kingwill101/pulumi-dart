@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton {
-  final pulumi.Input<String> text;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton].
-  /// [text] Required.
-  /// [value] Required.
-  const V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton({
-    required this.text,
-    required this.value,
-  });
-
+class const V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton({
+  required final pulumi.Input<String> text,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': text,
-      'value': value,
-    };
+    return <String, dynamic>{'text': text, 'value': value};
   }
 
-  factory V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageImageResponseCardButton(
-      text: pulumi.Input.fromValue(map['text'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

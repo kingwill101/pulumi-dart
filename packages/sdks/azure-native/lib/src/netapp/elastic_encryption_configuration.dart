@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CMK Encryption Configuration
-class ElasticEncryptionConfiguration {
+class const ElasticEncryptionConfiguration({
   /// Pool Encryption Key Source.
-  final pulumi.Input<dynamic> elasticPoolEncryptionKeySource;
+  required final pulumi.Input<dynamic> elasticPoolEncryptionKeySource,
+
   /// The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
-  final pulumi.Input<String> keyVaultPrivateEndpointResourceId;
-
-  /// Creates a new [ElasticEncryptionConfiguration].
-  /// [elasticPoolEncryptionKeySource] Pool Encryption Key Source.
-  /// [keyVaultPrivateEndpointResourceId] The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
-  const ElasticEncryptionConfiguration({
-    required this.elasticPoolEncryptionKeySource,
-    required this.keyVaultPrivateEndpointResourceId,
-  });
-
+  required final pulumi.Input<String> keyVaultPrivateEndpointResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticPoolEncryptionKeySource': elasticPoolEncryptionKeySource,
@@ -24,10 +17,16 @@ class ElasticEncryptionConfiguration {
     };
   }
 
-  factory ElasticEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return ElasticEncryptionConfiguration(
-      elasticPoolEncryptionKeySource: pulumi.Input.fromValue(map['elasticPoolEncryptionKeySource']),
-      keyVaultPrivateEndpointResourceId: pulumi.Input.fromValue(map['keyVaultPrivateEndpointResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticPoolEncryptionKeySource: pulumi.decodeInput(
+        map['elasticPoolEncryptionKeySource'],
+        (value) => value,
+      ),
+      keyVaultPrivateEndpointResourceId: pulumi.decodeInput(
+        map['keyVaultPrivateEndpointResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

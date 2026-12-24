@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig {
+class const GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig({
   /// If true, will use native text instead of OCR text on pages containing native text.
-  final pulumi.Input<bool> useNativeText;
-
-  /// Creates a new [GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig].
-  /// [useNativeText] If true, will use native text instead of OCR text on pages containing native text.
-  const GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig({
-    required this.useNativeText,
-  });
-
+  required final pulumi.Input<bool> useNativeText,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'useNativeText': useNativeText,
-    };
+    return <String, dynamic>{'useNativeText': useNativeText};
   }
 
-  factory GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig.fromMap(Map<String, dynamic> map) {
-    return GetDataStoreDocumentProcessingConfigParsingConfigOverrideOcrParsingConfig(
-      useNativeText: pulumi.Input.fromValue(map['useNativeText'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      useNativeText: pulumi.decodeInput(
+        map['useNativeText'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

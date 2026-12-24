@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information for an interconnect attachment when this belongs to an interconnect of type DEDICATED.
-class InterconnectAttachmentPrivateInfoResponse {
+class const InterconnectAttachmentPrivateInfoResponse({
   /// 802.1q encapsulation tag to be used for traffic between Google and the customer, going to and from this network and region.
-  final pulumi.Input<int> tag8021q;
-
-  /// Creates a new [InterconnectAttachmentPrivateInfoResponse].
-  /// [tag8021q] 802.1q encapsulation tag to be used for traffic between Google and the customer, going to and from this network and region.
-  const InterconnectAttachmentPrivateInfoResponse({
-    required this.tag8021q,
-  });
-
+  required final pulumi.Input<int> tag8021q,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tag8021q': tag8021q,
-    };
+    return <String, dynamic>{'tag8021q': tag8021q};
   }
 
-  factory InterconnectAttachmentPrivateInfoResponse.fromMap(Map<String, dynamic> map) {
-    return InterconnectAttachmentPrivateInfoResponse(
-      tag8021q: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['tag8021q'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tag8021q: pulumi.decodeInput(map['tag8021q'], pulumi.decodeInt),
     );
   }
 }

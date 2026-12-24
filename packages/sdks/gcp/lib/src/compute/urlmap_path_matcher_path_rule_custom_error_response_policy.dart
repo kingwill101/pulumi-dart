@@ -1,42 +1,62 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'urlmap_path_matcher_path_rule_custom_error_response_policy_error_response_rule.dart';
 
-class URLMapPathMatcherPathRuleCustomErrorResponsePolicy {
+class const URLMapPathMatcherPathRuleCustomErrorResponsePolicy({
   /// Specifies rules for returning error responses.
   /// In a given policy, if you specify rules for both a range of error codes as well as rules for specific error codes then rules with specific error codes have a higher priority.
   /// For example, assume that you configure a rule for 401 (Un-authorized) code, and another for all 4 series error codes (4XX).
   /// If the backend service returns a 401, then the rule for 401 will be applied. However if the backend service returns a 403, the rule for 4xx takes effect.
   /// Structure is documented below.
-  final pulumi.Input<List<URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule>?>? errorResponseRules;
+  final pulumi.Input<
+    List<URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule>?
+  >?
+  errorResponseRules,
+
   /// The full or partial URL to the BackendBucket resource that contains the custom error content. Examples are:
   /// https://www.googleapis.com/compute/v1/projects/project/global/backendBuckets/myBackendBucket
   /// compute/v1/projects/project/global/backendBuckets/myBackendBucket
   /// global/backendBuckets/myBackendBucket
   /// If errorService is not specified at lower levels like pathMatcher, pathRule and routeRule, an errorService specified at a higher level in the UrlMap will be used. If UrlMap.defaultCustomErrorResponsePolicy contains one or more errorResponseRules[], it must specify errorService.
   /// If load balancer cannot reach the backendBucket, a simple Not Found Error will be returned, with the original response code (or overrideResponseCode if configured).
-  final pulumi.Input<String?>? errorService;
-
-  /// Creates a new [URLMapPathMatcherPathRuleCustomErrorResponsePolicy].
-  /// [errorResponseRules] Specifies rules for returning error responses.
-  /// [errorService] The full or partial URL to the BackendBucket resource that contains the custom error content. Examples are:
-  const URLMapPathMatcherPathRuleCustomErrorResponsePolicy({
-    this.errorResponseRules,
-    this.errorService,
-  });
-
+  final pulumi.Input<String?>? errorService,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'errorResponseRules': ?pulumi.Input.mapOptionalInputValue<List<URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule>, List<Map<String, dynamic>>>(errorResponseRules, (value) => pulumi.Input.encodeList<URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'errorResponseRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule
+            >,
+            List<Map<String, dynamic>>
+          >(
+            errorResponseRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'errorService': ?errorService,
     };
   }
 
-  factory URLMapPathMatcherPathRuleCustomErrorResponsePolicy.fromMap(Map<String, dynamic> map) {
-    return URLMapPathMatcherPathRuleCustomErrorResponsePolicy(
-      errorResponseRules: (() { final guardedValue = map['errorResponseRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule>(guardedValue, (value) => URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      errorService: (() { final guardedValue = map['errorService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorResponseRules: pulumi.decodeOptionalInput(
+        map['errorResponseRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          URLMapPathMatcherPathRuleCustomErrorResponsePolicyErrorResponseRule
+              .fromMap,
+        ),
+      ),
+      errorService: pulumi.decodeOptionalInput(
+        map['errorService'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

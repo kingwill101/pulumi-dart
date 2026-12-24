@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch {
+class const URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch({
   /// The end of the range (exclusive).
-  final pulumi.Input<int> rangeEnd;
+  required final pulumi.Input<int> rangeEnd,
+
   /// The start of the range (inclusive).
-  final pulumi.Input<int> rangeStart;
-
-  /// Creates a new [URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch].
-  /// [rangeEnd] The end of the range (exclusive).
-  /// [rangeStart] The start of the range (inclusive).
-  const URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch({
-    required this.rangeEnd,
-    required this.rangeStart,
-  });
-
+  required final pulumi.Input<int> rangeStart,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rangeEnd': rangeEnd,
-      'rangeStart': rangeStart,
-    };
+    return <String, dynamic>{'rangeEnd': rangeEnd, 'rangeStart': rangeStart};
   }
 
-  factory URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch.fromMap(Map<String, dynamic> map) {
-    return URLMapPathMatcherRouteRuleMatchRuleHeaderMatchRangeMatch(
-      rangeEnd: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rangeEnd'])),
-      rangeStart: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rangeStart'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rangeEnd: pulumi.decodeInput(map['rangeEnd'], pulumi.decodeInt),
+      rangeStart: pulumi.decodeInput(map['rangeStart'], pulumi.decodeInt),
     );
   }
 }

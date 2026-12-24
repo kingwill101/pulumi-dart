@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of DeadLetterConfig
-class DeadLetterConfigResponse {
+class const DeadLetterConfigResponse({
   /// The Amazon Resource Name (ARN) of an Amazon SQS queue or Amazon SNS topic.
-  final pulumi.Input<String?>? targetArn;
-
-  /// Creates a new [DeadLetterConfigResponse].
-  /// [targetArn] The Amazon Resource Name (ARN) of an Amazon SQS queue or Amazon SNS topic.
-  const DeadLetterConfigResponse({
-    this.targetArn,
-  });
-
+  final pulumi.Input<String?>? targetArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetArn': ?targetArn,
-    };
+    return <String, dynamic>{'targetArn': ?targetArn};
   }
 
-  factory DeadLetterConfigResponse.fromMap(Map<String, dynamic> map) {
-    return DeadLetterConfigResponse(
-      targetArn: (() { final guardedValue = map['targetArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetArn: pulumi.decodeOptionalInput(
+        map['targetArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

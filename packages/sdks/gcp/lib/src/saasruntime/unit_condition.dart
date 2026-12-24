@@ -2,40 +2,30 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UnitCondition {
+class const UnitCondition({
   /// Last time the condition transited from one status to another.
-  final pulumi.Input<String> lastTransitionTime;
+  required final pulumi.Input<String> lastTransitionTime,
+
   /// Human readable message indicating details about the last transition.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Brief reason for the condition's last transition.
-  final pulumi.Input<String> reason;
+  required final pulumi.Input<String> reason,
+
   /// Status of the condition.
   /// Possible values:
   /// STATUS_UNKNOWN
   /// STATUS_TRUE
   /// STATUS_FALSE
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Name of a supported variable type. Supported types are string, int, bool.
   /// Possible values:
   /// STRING
   /// INT
   /// BOOL
-  final pulumi.Input<String> type;
-
-  /// Creates a new [UnitCondition].
-  /// [lastTransitionTime] Last time the condition transited from one status to another.
-  /// [message] Human readable message indicating details about the last transition.
-  /// [reason] Brief reason for the condition's last transition.
-  /// [status] Status of the condition.
-  /// [type] Name of a supported variable type. Supported types are string, int, bool.
-  const UnitCondition({
-    required this.lastTransitionTime,
-    required this.message,
-    required this.reason,
-    required this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastTransitionTime': lastTransitionTime,
@@ -46,13 +36,16 @@ class UnitCondition {
     };
   }
 
-  factory UnitCondition.fromMap(Map<String, dynamic> map) {
-    return UnitCondition(
-      lastTransitionTime: pulumi.Input.fromValue(map['lastTransitionTime'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastTransitionTime: pulumi.decodeInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getConnector.
-class GetConnectorResult {
+class const GetConnectorResult({
   /// ARN of the connector.
-  final String? arn;
+  final String? arn,
+
   /// Summary description of the connector.
-  final String? description;
+  final String? description,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? region;
+  final String? id,
+  final String? name,
+  final String? region,
+
   /// Map of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Current version of the connector.
-  final String? version;
-
-  /// Creates a new [GetConnectorResult].
-  /// [arn] ARN of the connector.
-  /// [description] Summary description of the connector.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [tags] Map of tags assigned to the resource.
-  /// [version] Current version of the connector.
-  const GetConnectorResult({
-    this.arn,
-    this.description,
-    this.id,
-    this.name,
-    this.region,
-    this.tags,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -46,15 +33,21 @@ class GetConnectorResult {
     };
   }
 
-  factory GetConnectorResult.fromMap(Map<String, dynamic> map) {
-    return GetConnectorResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MulticastGroupRangeActivationState {
+class const MulticastGroupRangeActivationState({
   /// (Output)
   /// The state of the multicast resource.
   /// Possible values:
@@ -13,23 +13,15 @@ class MulticastGroupRangeActivationState {
   /// UPDATING
   /// UPDATE_FAILED
   /// INACTIVE
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [MulticastGroupRangeActivationState].
-  /// [state] (Output)
-  const MulticastGroupRangeActivationState({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory MulticastGroupRangeActivationState.fromMap(Map<String, dynamic> map) {
-    return MulticastGroupRangeActivationState(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

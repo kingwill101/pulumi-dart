@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Protection state of the backup engine
-enum ProtectedItemState implements pulumi.PulumiEnum<String> {
+enum ProtectedItemState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueIRPending("IRPending"),
   valueProtected("Protected"),
@@ -10,16 +11,14 @@ enum ProtectedItemState implements pulumi.PulumiEnum<String> {
   valueProtectionPaused("ProtectionPaused"),
   valueBackupsSuspended("BackupsSuspended");
 
-  const ProtectedItemState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProtectedItemState fromValue(String value) {
-    for (final item in ProtectedItemState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProtectedItemState value: $value');
-  }
+  static ProtectedItemState fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "IRPending" => .valueIRPending,
+    "Protected" => .valueProtected,
+    "ProtectionError" => .valueProtectionError,
+    "ProtectionStopped" => .valueProtectionStopped,
+    "ProtectionPaused" => .valueProtectionPaused,
+    "BackupsSuspended" => .valueBackupsSuspended,
+    _ => throw ArgumentError('Unknown ProtectedItemState value: $value'),
+  };
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SettingsApplicationSettingsAccessDeniedPageSettings {
+class const SettingsApplicationSettingsAccessDeniedPageSettings({
   /// The URI to be redirected to when access is denied.
-  final pulumi.Input<String?>? accessDeniedPageUri;
+  final pulumi.Input<String?>? accessDeniedPageUri,
+
   /// Whether to generate a troubleshooting URL on access denied events to this application.
-  final pulumi.Input<bool?>? generateTroubleshootingUri;
+  final pulumi.Input<bool?>? generateTroubleshootingUri,
+
   /// Whether to generate remediation token on access denied events to this application.
-  final pulumi.Input<bool?>? remediationTokenGenerationEnabled;
-
-  /// Creates a new [SettingsApplicationSettingsAccessDeniedPageSettings].
-  /// [accessDeniedPageUri] The URI to be redirected to when access is denied.
-  /// [generateTroubleshootingUri] Whether to generate a troubleshooting URL on access denied events to this application.
-  /// [remediationTokenGenerationEnabled] Whether to generate remediation token on access denied events to this application.
-  const SettingsApplicationSettingsAccessDeniedPageSettings({
-    this.accessDeniedPageUri,
-    this.generateTroubleshootingUri,
-    this.remediationTokenGenerationEnabled,
-  });
-
+  final pulumi.Input<bool?>? remediationTokenGenerationEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessDeniedPageUri': ?accessDeniedPageUri,
@@ -28,11 +20,20 @@ class SettingsApplicationSettingsAccessDeniedPageSettings {
     };
   }
 
-  factory SettingsApplicationSettingsAccessDeniedPageSettings.fromMap(Map<String, dynamic> map) {
-    return SettingsApplicationSettingsAccessDeniedPageSettings(
-      accessDeniedPageUri: (() { final guardedValue = map['accessDeniedPageUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      generateTroubleshootingUri: (() { final guardedValue = map['generateTroubleshootingUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      remediationTokenGenerationEnabled: (() { final guardedValue = map['remediationTokenGenerationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessDeniedPageUri: pulumi.decodeOptionalInput(
+        map['accessDeniedPageUri'],
+        pulumi.decodeString,
+      ),
+      generateTroubleshootingUri: pulumi.decodeOptionalInput(
+        map['generateTroubleshootingUri'],
+        pulumi.decodeBool,
+      ),
+      remediationTokenGenerationEnabled: pulumi.decodeOptionalInput(
+        map['remediationTokenGenerationEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouteMap.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_route_map_args_doc}
-class GetRouteMapArgs {
+class const GetRouteMapArgs({
   /// The resource group name of the RouteMap's resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the RouteMap.
-  final pulumi.Input<String> routeMapName;
+  required final pulumi.Input<String> routeMapName,
+
   /// The name of the VirtualHub containing the RouteMap.
-  final pulumi.Input<String> virtualHubName;
-
-  /// Creates a new [GetRouteMapArgs].
-  /// [resourceGroupName] The resource group name of the RouteMap's resource group.
-  /// [routeMapName] The name of the RouteMap.
-  /// [virtualHubName] The name of the VirtualHub containing the RouteMap.
-  const GetRouteMapArgs({
-    required this.resourceGroupName,
-    required this.routeMapName,
-    required this.virtualHubName,
-  });
-
+  required final pulumi.Input<String> virtualHubName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetRouteMapArgs {
     };
   }
 
-  factory GetRouteMapArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteMapArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeMapName: pulumi.Input.fromValue(map['routeMapName'] as String),
-      virtualHubName: pulumi.Input.fromValue(map['virtualHubName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeMapName: pulumi.decodeInput(
+        map['routeMapName'],
+        pulumi.decodeString,
+      ),
+      virtualHubName: pulumi.decodeInput(
+        map['virtualHubName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

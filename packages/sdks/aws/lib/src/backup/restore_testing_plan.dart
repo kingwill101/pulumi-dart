@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'restore_testing_plan_args.dart';
 import 'restore_testing_plan_recovery_point_selection.dart';
 import 'restore_testing_plan_state.dart';
@@ -178,20 +179,29 @@ import 'restore_testing_plan_state.dart';
 class RestoreTestingPlan extends pulumi.CustomResource {
   /// ARN of the Restore Testing Plan.
   late final pulumi.Output<String> arn;
+
   /// Name of the restore testing plan. Must be between 1 and 50 characters long and contain only alphanumeric characters and underscores.
   late final pulumi.Output<String> name;
+
   /// Recovery point selection configuration. See `recoveryPointSelection` below.
-  late final pulumi.Output<RestoreTestingPlanRecoveryPointSelection> recoveryPointSelection;
+  late final pulumi.Output<RestoreTestingPlanRecoveryPointSelection>
+  recoveryPointSelection;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Schedule expression for the restore testing plan.
   late final pulumi.Output<String> scheduleExpression;
+
   /// Timezone for the schedule expression. If not provided, the state value will be used.
   late final pulumi.Output<String> scheduleExpressionTimezone;
+
   /// Number of hours in the start window for the restore testing plan. Must be between 1 and 168.
   late final pulumi.Output<int> startWindowHours;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -204,20 +214,41 @@ class RestoreTestingPlan extends pulumi.CustomResource {
     RestoreTestingPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/restoreTestingPlan:RestoreTestingPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:backup/restoreTestingPlan:RestoreTestingPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    recoveryPointSelection = registerOutput<RestoreTestingPlanRecoveryPointSelection>('recoveryPointSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingPlanRecoveryPointSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recoveryPointSelection =
+        registerOutput<RestoreTestingPlanRecoveryPointSelection>(
+          'recoveryPointSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingPlanRecoveryPointSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     scheduleExpression = registerOutput<String>('scheduleExpression');
-    scheduleExpressionTimezone = registerOutput<String>('scheduleExpressionTimezone');
+    scheduleExpressionTimezone = registerOutput<String>(
+      'scheduleExpressionTimezone',
+    );
     startWindowHours = registerOutput<int>('startWindowHours');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RestoreTestingPlan] resource's state with the given [name] and [id].
@@ -239,20 +270,41 @@ class RestoreTestingPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/restoreTestingPlan:RestoreTestingPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:backup/restoreTestingPlan:RestoreTestingPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    recoveryPointSelection = registerOutput<RestoreTestingPlanRecoveryPointSelection>('recoveryPointSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingPlanRecoveryPointSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recoveryPointSelection =
+        registerOutput<RestoreTestingPlanRecoveryPointSelection>(
+          'recoveryPointSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingPlanRecoveryPointSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     scheduleExpression = registerOutput<String>('scheduleExpression');
-    scheduleExpressionTimezone = registerOutput<String>('scheduleExpressionTimezone');
+    scheduleExpressionTimezone = registerOutput<String>(
+      'scheduleExpressionTimezone',
+    );
     startWindowHours = registerOutput<int>('startWindowHours');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RestoreTestingPlan] resource.
@@ -265,13 +317,34 @@ class RestoreTestingPlan extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
-    recoveryPointSelection = registerOutput<RestoreTestingPlanRecoveryPointSelection>('recoveryPointSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingPlanRecoveryPointSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    recoveryPointSelection =
+        registerOutput<RestoreTestingPlanRecoveryPointSelection>(
+          'recoveryPointSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingPlanRecoveryPointSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     scheduleExpression = registerOutput<String>('scheduleExpression');
-    scheduleExpressionTimezone = registerOutput<String>('scheduleExpressionTimezone');
+    scheduleExpressionTimezone = registerOutput<String>(
+      'scheduleExpressionTimezone',
+    );
     startWindowHours = registerOutput<int>('startWindowHours');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

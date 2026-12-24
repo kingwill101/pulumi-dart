@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_role_assignments_args.dart';
 import 'get_role_assignments_result.dart';
 import 'get_role_management_policy_args.dart';
@@ -189,11 +190,13 @@ pulumi.Output<GetRoleAssignmentsResult> getRoleAssignmentsOutput(
   GetRoleAssignmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:pim/getRoleAssignments:getRoleAssignments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleAssignmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:pim/getRoleAssignments:getRoleAssignments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleAssignmentsResult.fromMap);
 }
 
 /// Use this data source to get information on a role policy for an Azure Management Group, Subscription, Resource Group or resource.
@@ -579,9 +582,11 @@ pulumi.Output<GetRoleManagementPolicyResult> getRoleManagementPolicyOutput(
   GetRoleManagementPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:pim/getRoleManagementPolicy:getRoleManagementPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleManagementPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:pim/getRoleManagementPolicy:getRoleManagementPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleManagementPolicyResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_instance_args.dart';
 import 'cluster_instance_state.dart';
 
@@ -246,58 +247,85 @@ import 'cluster_instance_state.dart';
 class ClusterInstance extends pulumi.CustomResource {
   /// Hostname of the instance. See also `endpoint` and `port`.
   late final pulumi.Output<String> address;
+
   /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
   late final pulumi.Output<bool> applyImmediately;
+
   /// ARN of neptune instance
   late final pulumi.Output<String> arn;
+
   /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
   late final pulumi.Output<bool?> autoMinorVersionUpgrade;
+
   /// EC2 Availability Zone that the neptune instance is created in.
   late final pulumi.Output<String> availabilityZone;
+
   /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// Region-unique, immutable identifier for the neptune instance.
   late final pulumi.Output<String> dbiResourceId;
+
   /// Connection endpoint in `address:port` format.
   late final pulumi.Output<String> endpoint;
+
   /// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
   late final pulumi.Output<String?> engine;
+
   /// Neptune engine version. Currently configuring this argument has no effect.
   late final pulumi.Output<String> engineVersion;
+
   /// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
   late final pulumi.Output<String> identifier;
+
   /// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
   late final pulumi.Output<String> identifierPrefix;
+
   /// Instance class to use.
   late final pulumi.Output<String> instanceClass;
+
   /// ARN for the KMS encryption key if one is set to the neptune cluster.
   late final pulumi.Output<String> kmsKeyArn;
+
   /// Name of the neptune parameter group to associate with this instance.
   late final pulumi.Output<String> neptuneParameterGroupName;
+
   /// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
   late final pulumi.Output<String> neptuneSubnetGroupName;
+
   /// Port on which the DB accepts connections. Defaults to `8182`.
   late final pulumi.Output<int?> port;
+
   /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
   late final pulumi.Output<String> preferredBackupWindow;
+
   /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
   late final pulumi.Output<String> preferredMaintenanceWindow;
+
   /// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
   late final pulumi.Output<int?> promotionTier;
+
   /// Bool to control if instance is publicly accessible. Default is `false`.
   late final pulumi.Output<bool?> publiclyAccessible;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether a final DB snapshot is created before the DB instance is deleted.
   late final pulumi.Output<bool?> skipFinalSnapshot;
+
   /// Whether the neptune cluster is encrypted.
   late final pulumi.Output<bool> storageEncrypted;
+
   /// Storage type associated with the cluster `standard/iopt1`.
   late final pulumi.Output<String> storageType;
+
   /// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
   late final pulumi.Output<bool> writer;
 
@@ -310,11 +338,11 @@ class ClusterInstance extends pulumi.CustomResource {
     ClusterInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:neptune/clusterInstance:ClusterInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:neptune/clusterInstance:ClusterInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     address = registerOutput<String>('address');
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
@@ -329,19 +357,35 @@ class ClusterInstance extends pulumi.CustomResource {
     identifierPrefix = registerOutput<String>('identifierPrefix');
     instanceClass = registerOutput<String>('instanceClass');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
-    neptuneParameterGroupName = registerOutput<String>('neptuneParameterGroupName');
+    neptuneParameterGroupName = registerOutput<String>(
+      'neptuneParameterGroupName',
+    );
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     promotionTier = registerOutput<int?>('promotionTier');
     publiclyAccessible = registerOutput<bool?>('publiclyAccessible');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     writer = registerOutput<bool>('writer');
   }
 
@@ -364,11 +408,11 @@ class ClusterInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:neptune/clusterInstance:ClusterInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:neptune/clusterInstance:ClusterInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String>('address');
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
@@ -383,19 +427,35 @@ class ClusterInstance extends pulumi.CustomResource {
     identifierPrefix = registerOutput<String>('identifierPrefix');
     instanceClass = registerOutput<String>('instanceClass');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
-    neptuneParameterGroupName = registerOutput<String>('neptuneParameterGroupName');
+    neptuneParameterGroupName = registerOutput<String>(
+      'neptuneParameterGroupName',
+    );
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     promotionTier = registerOutput<int?>('promotionTier');
     publiclyAccessible = registerOutput<bool?>('publiclyAccessible');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     writer = registerOutput<bool>('writer');
   }
 
@@ -422,19 +482,35 @@ class ClusterInstance extends pulumi.CustomResource {
     identifierPrefix = registerOutput<String>('identifierPrefix');
     instanceClass = registerOutput<String>('instanceClass');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
-    neptuneParameterGroupName = registerOutput<String>('neptuneParameterGroupName');
+    neptuneParameterGroupName = registerOutput<String>(
+      'neptuneParameterGroupName',
+    );
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     promotionTier = registerOutput<int?>('promotionTier');
     publiclyAccessible = registerOutput<bool?>('publiclyAccessible');
     region = registerOutput<String>('region');
     skipFinalSnapshot = registerOutput<bool?>('skipFinalSnapshot');
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     writer = registerOutput<bool>('writer');
   }
 }

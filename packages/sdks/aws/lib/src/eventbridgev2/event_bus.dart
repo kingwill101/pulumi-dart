@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_bus_args.dart';
 import 'event_bus_encryption_configuration.dart';
 import 'event_bus_state.dart';
@@ -666,28 +667,40 @@ import 'event_bus_timeouts.dart';
 class EventBus extends pulumi.CustomResource {
   /// ARN of the event bus.
   late final pulumi.Output<String> arn;
+
   /// Time the event bus was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Description of the event bus.
   late final pulumi.Output<String?> description;
+
   /// Encryption configuration for the event bus. If omitted, events are encrypted with an AWS owned key. Removing it reverts the event bus to an AWS owned key. See `encryptionConfiguration` Block below.
-  late final pulumi.Output<EventBusEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<EventBusEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Time the event bus was last modified, in RFC3339 format.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Name of the event bus. Must start with an alphanumeric character and contain only alphanumeric characters, periods (`.`), hyphens (`-`), and underscores (`_`). Changing this value creates a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Lifecycle state of the event bus.
   late final pulumi.Output<String> state;
+
   /// Explanation of why the event bus is in its current state. Only set when the event bus is not `ACTIVE`.
   late final pulumi.Output<String> stateReason;
+
   /// Event storage configuration for the event bus. If omitted, the service default is applied. Removing it reverts the event bus to the default retention period. See `storageConfiguration` Block below.
   late final pulumi.Output<EventBusStorageConfiguration?> storageConfiguration;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<EventBusTimeouts?> timeouts;
@@ -701,24 +714,52 @@ class EventBus extends pulumi.CustomResource {
     EventBusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eventbridgev2/eventBus:EventBus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:eventbridgev2/eventBus:EventBus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    storageConfiguration = registerOutput<EventBusStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EventBusTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageConfiguration = registerOutput<EventBusStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EventBusTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [EventBus] resource's state with the given [name] and [id].
@@ -740,24 +781,52 @@ class EventBus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:eventbridgev2/eventBus:EventBus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:eventbridgev2/eventBus:EventBus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    storageConfiguration = registerOutput<EventBusStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EventBusTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageConfiguration = registerOutput<EventBusStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EventBusTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [EventBus] resource.
@@ -772,15 +841,43 @@ class EventBus extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<EventBusEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    storageConfiguration = registerOutput<EventBusStorageConfiguration?>('storageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusStorageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EventBusTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageConfiguration = registerOutput<EventBusStorageConfiguration?>(
+      'storageConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventBusStorageConfiguration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EventBusTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusTimeouts.fromMap),
+    );
   }
 }

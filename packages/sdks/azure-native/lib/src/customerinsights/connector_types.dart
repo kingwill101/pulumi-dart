@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of connector.
-enum ConnectorTypes implements pulumi.PulumiEnum<String> {
+enum ConnectorTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueCRM("CRM"),
   valueAzureBlob("AzureBlob"),
@@ -9,16 +10,13 @@ enum ConnectorTypes implements pulumi.PulumiEnum<String> {
   valueExchangeOnline("ExchangeOnline"),
   valueOutbound("Outbound");
 
-  const ConnectorTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectorTypes fromValue(String value) {
-    for (final item in ConnectorTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectorTypes value: $value');
-  }
+  static ConnectorTypes fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "CRM" => .valueCRM,
+    "AzureBlob" => .valueAzureBlob,
+    "Salesforce" => .valueSalesforce,
+    "ExchangeOnline" => .valueExchangeOnline,
+    "Outbound" => .valueOutbound,
+    _ => throw ArgumentError('Unknown ConnectorTypes value: $value'),
+  };
 }

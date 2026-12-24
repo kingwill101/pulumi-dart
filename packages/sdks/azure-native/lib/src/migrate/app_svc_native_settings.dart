@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// App service native settings.
-class AppSvcNativeSettings {
+class const AppSvcNativeSettings({
   /// Gets or sets the isolation required.
-  final pulumi.Input<bool> isolationRequired;
-
-  /// Creates a new [AppSvcNativeSettings].
-  /// [isolationRequired] Gets or sets the isolation required.
-  const AppSvcNativeSettings({
-    required this.isolationRequired,
-  });
-
+  required final pulumi.Input<bool> isolationRequired,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isolationRequired': isolationRequired,
-    };
+    return <String, dynamic>{'isolationRequired': isolationRequired};
   }
 
-  factory AppSvcNativeSettings.fromMap(Map<String, dynamic> map) {
-    return AppSvcNativeSettings(
-      isolationRequired: pulumi.Input.fromValue(map['isolationRequired'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isolationRequired: pulumi.decodeInput(
+        map['isolationRequired'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_account_response.dart';
 import 'ou_container_args.dart';
 import 'system_data_response.dart';
@@ -177,32 +178,46 @@ import 'system_data_response.dart';
 class OuContainer extends pulumi.CustomResource {
   /// The list of container accounts
   late final pulumi.Output<List<ContainerAccountResponse>?> accounts;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The OuContainer name
   late final pulumi.Output<String> containerId;
+
   /// The Deployment id
   late final pulumi.Output<String> deploymentId;
+
   /// Distinguished Name of OuContainer instance
   late final pulumi.Output<String> distinguishedName;
+
   /// The domain name of Domain Services.
   late final pulumi.Output<String> domainName;
+
   /// Resource etag
   late final pulumi.Output<String?> etag;
+
   /// Resource location
   late final pulumi.Output<String?> location;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// The current deployment or provisioning state, which only appears in the response.
   late final pulumi.Output<String> provisioningState;
+
   /// Status of OuContainer instance
   late final pulumi.Output<String> serviceStatus;
+
   /// The system meta data relating to this resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Azure Active Directory tenant id
   late final pulumi.Output<String> tenantId;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -215,12 +230,19 @@ class OuContainer extends pulumi.CustomResource {
     OuContainerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:aad:OuContainer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accounts = registerOutput<List<ContainerAccountResponse>?>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerAccountResponse>(guardedValue, (value) => ContainerAccountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:aad:OuContainer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accounts = registerOutput<List<ContainerAccountResponse>?>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerAccountResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     containerId = registerOutput<String>('containerId');
     deploymentId = registerOutput<String>('deploymentId');
@@ -231,8 +253,18 @@ class OuContainer extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     serviceStatus = registerOutput<String>('serviceStatus');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }
@@ -246,7 +278,14 @@ class OuContainer extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accounts = registerOutput<List<ContainerAccountResponse>?>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerAccountResponse>(guardedValue, (value) => ContainerAccountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    accounts = registerOutput<List<ContainerAccountResponse>?>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ContainerAccountResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     containerId = registerOutput<String>('containerId');
     deploymentId = registerOutput<String>('deploymentId');
@@ -254,11 +293,21 @@ class OuContainer extends pulumi.CustomResource {
     domainName = registerOutput<String>('domainName');
     etag = registerOutput<String?>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     serviceStatus = registerOutput<String>('serviceStatus');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }

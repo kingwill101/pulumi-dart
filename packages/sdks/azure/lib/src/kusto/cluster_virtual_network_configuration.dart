@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterVirtualNetworkConfiguration {
-  final pulumi.Input<String> dataManagementPublicIpId;
-  final pulumi.Input<String> enginePublicIpId;
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [ClusterVirtualNetworkConfiguration].
-  /// [dataManagementPublicIpId] Required.
-  /// [enginePublicIpId] Required.
-  /// [subnetId] Required.
-  const ClusterVirtualNetworkConfiguration({
-    required this.dataManagementPublicIpId,
-    required this.enginePublicIpId,
-    required this.subnetId,
-  });
-
+class const ClusterVirtualNetworkConfiguration({
+  required final pulumi.Input<String> dataManagementPublicIpId,
+  required final pulumi.Input<String> enginePublicIpId,
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataManagementPublicIpId': dataManagementPublicIpId,
@@ -25,11 +15,17 @@ class ClusterVirtualNetworkConfiguration {
     };
   }
 
-  factory ClusterVirtualNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return ClusterVirtualNetworkConfiguration(
-      dataManagementPublicIpId: pulumi.Input.fromValue(map['dataManagementPublicIpId'] as String),
-      enginePublicIpId: pulumi.Input.fromValue(map['enginePublicIpId'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataManagementPublicIpId: pulumi.decodeInput(
+        map['dataManagementPublicIpId'],
+        pulumi.decodeString,
+      ),
+      enginePublicIpId: pulumi.decodeInput(
+        map['enginePublicIpId'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

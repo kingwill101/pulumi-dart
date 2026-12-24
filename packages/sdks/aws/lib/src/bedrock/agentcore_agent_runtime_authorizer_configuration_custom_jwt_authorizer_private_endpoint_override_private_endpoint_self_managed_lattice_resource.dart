@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource {
+class const AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
   /// Identifier of the VPC Lattice resource configuration.
-  final pulumi.Input<String?>? resourceConfigurationIdentifier;
-
-  /// Creates a new [AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource].
-  /// [resourceConfigurationIdentifier] Identifier of the VPC Lattice resource configuration.
-  const AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
-    this.resourceConfigurationIdentifier,
-  });
-
+  final pulumi.Input<String?>? resourceConfigurationIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceConfigurationIdentifier': ?resourceConfigurationIdentifier,
     };
   }
 
-  factory AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource.fromMap(Map<String, dynamic> map) {
-    return AgentcoreAgentRuntimeAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource(
-      resourceConfigurationIdentifier: (() { final guardedValue = map['resourceConfigurationIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceConfigurationIdentifier: pulumi.decodeOptionalInput(
+        map['resourceConfigurationIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatadogApiKeyResponse {
+class const DatadogApiKeyResponse({
   /// The time of creation of the API key.
-  final pulumi.Input<String?>? created;
+  final pulumi.Input<String?>? created,
+
   /// The user that created the API key.
-  final pulumi.Input<String?>? createdBy;
+  final pulumi.Input<String?>? createdBy,
+
   /// The value of the API key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The name of the API key.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DatadogApiKeyResponse].
-  /// [created] The time of creation of the API key.
-  /// [createdBy] The user that created the API key.
-  /// [key] The value of the API key.
-  /// [name] The name of the API key.
-  const DatadogApiKeyResponse({
-    this.created,
-    this.createdBy,
-    required this.key,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': ?created,
@@ -33,12 +24,15 @@ class DatadogApiKeyResponse {
     };
   }
 
-  factory DatadogApiKeyResponse.fromMap(Map<String, dynamic> map) {
-    return DatadogApiKeyResponse(
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeString),
+      createdBy: pulumi.decodeOptionalInput(
+        map['createdBy'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

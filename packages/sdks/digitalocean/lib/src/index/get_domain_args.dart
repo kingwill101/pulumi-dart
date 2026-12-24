@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomain.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_domain_get_domain_args_doc}
-class GetDomainArgs {
+class const GetDomainArgs({
   /// The name of the domain.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDomainArgs].
-  /// [name] The name of the domain.
-  const GetDomainArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

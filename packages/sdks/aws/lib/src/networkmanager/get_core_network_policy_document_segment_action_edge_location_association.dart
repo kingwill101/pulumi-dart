@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation {
+class const GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation({
   /// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
-  final pulumi.Input<String> edgeLocation;
+  required final pulumi.Input<String> edgeLocation,
+
   /// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
-  final pulumi.Input<String> peerEdgeLocation;
+  required final pulumi.Input<String> peerEdgeLocation,
+
   /// Set of routing policy names to apply to this edge location pair.
-  final pulumi.Input<List<String>> routingPolicyNames;
-
-  /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation].
-  /// [edgeLocation] AWS Region code for the first edge location in the association (e.g., `us-east-1`).
-  /// [peerEdgeLocation] AWS Region code for the second edge location in the association (e.g., `us-west-2`).
-  /// [routingPolicyNames] Set of routing policy names to apply to this edge location pair.
-  const GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation({
-    required this.edgeLocation,
-    required this.peerEdgeLocation,
-    required this.routingPolicyNames,
-  });
-
+  required final pulumi.Input<List<String>> routingPolicyNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeLocation': edgeLocation,
@@ -28,11 +20,20 @@ class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation {
     };
   }
 
-  factory GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation(
-      edgeLocation: pulumi.Input.fromValue(map['edgeLocation'] as String),
-      peerEdgeLocation: pulumi.Input.fromValue(map['peerEdgeLocation'] as String),
-      routingPolicyNames: pulumi.Input.fromValue((map['routingPolicyNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeLocation: pulumi.decodeInput(
+        map['edgeLocation'],
+        pulumi.decodeString,
+      ),
+      peerEdgeLocation: pulumi.decodeInput(
+        map['peerEdgeLocation'],
+        pulumi.decodeString,
+      ),
+      routingPolicyNames: pulumi.decodeInput(
+        map['routingPolicyNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

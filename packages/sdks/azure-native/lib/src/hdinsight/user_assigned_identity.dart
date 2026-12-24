@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The User Assigned Identity
-class UserAssignedIdentity {
+class const UserAssignedIdentity({
   /// The tenant id of user assigned identity.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [UserAssignedIdentity].
-  /// [tenantId] The tenant id of user assigned identity.
-  const UserAssignedIdentity({
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tenantId': ?tenantId,
-    };
+    return <String, dynamic>{'tenantId': ?tenantId};
   }
 
-  factory UserAssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return UserAssignedIdentity(
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

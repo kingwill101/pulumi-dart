@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Repository.
 /// {@endtemplate}
 /// {@macro pulumi_codecommit_repository_repository_args_doc}
-class RepositoryArgs {
+class const RepositoryArgs({
   /// The default branch of the repository. The branch specified here needs to exist.
-  final pulumi.Input<String?>? defaultBranch;
+  final pulumi.Input<String?>? defaultBranch,
+
   /// The description of the repository. This needs to be less than 1000 characters
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The ARN of the encryption key. If no key is specified, the default `aws/codecommit` Amazon Web Services managed key is used.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The name for the repository. This needs to be less than 100 characters.
-  final pulumi.Input<String> repositoryName;
+  required final pulumi.Input<String> repositoryName,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [RepositoryArgs].
-  /// [defaultBranch] The default branch of the repository. The branch specified here needs to exist.
-  /// [description] The description of the repository. This needs to be less than 1000 characters
-  /// [kmsKeyId] The ARN of the encryption key. If no key is specified, the default `aws/codecommit` Amazon Web Services managed key is used.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [repositoryName] The name for the repository. This needs to be less than 100 characters.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const RepositoryArgs({
-    this.defaultBranch,
-    this.description,
-    this.kmsKeyId,
-    this.region,
-    required this.repositoryName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultBranch': ?defaultBranch,
@@ -47,14 +36,29 @@ class RepositoryArgs {
     };
   }
 
-  factory RepositoryArgs.fromMap(Map<String, dynamic> map) {
-    return RepositoryArgs(
-      defaultBranch: (() { final guardedValue = map['defaultBranch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultBranch: pulumi.decodeOptionalInput(
+        map['defaultBranch'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

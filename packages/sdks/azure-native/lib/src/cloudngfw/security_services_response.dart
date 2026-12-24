@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// security services
-class SecurityServicesResponse {
+class const SecurityServicesResponse({
   /// Anti spyware Profile data
-  final pulumi.Input<String?>? antiSpywareProfile;
+  final pulumi.Input<String?>? antiSpywareProfile,
+
   /// anti virus profile data
-  final pulumi.Input<String?>? antiVirusProfile;
+  final pulumi.Input<String?>? antiVirusProfile,
+
   /// DNS Subscription profile data
-  final pulumi.Input<String?>? dnsSubscription;
+  final pulumi.Input<String?>? dnsSubscription,
+
   /// File blocking profile data
-  final pulumi.Input<String?>? fileBlockingProfile;
+  final pulumi.Input<String?>? fileBlockingProfile,
+
   /// Trusted Egress Decryption profile data
-  final pulumi.Input<String?>? outboundTrustCertificate;
+  final pulumi.Input<String?>? outboundTrustCertificate,
+
   /// Untrusted Egress Decryption profile data
-  final pulumi.Input<String?>? outboundUnTrustCertificate;
+  final pulumi.Input<String?>? outboundUnTrustCertificate,
+
   /// URL filtering profile data
-  final pulumi.Input<String?>? urlFilteringProfile;
+  final pulumi.Input<String?>? urlFilteringProfile,
+
   /// IPs Vulnerability Profile Data
-  final pulumi.Input<String?>? vulnerabilityProfile;
-
-  /// Creates a new [SecurityServicesResponse].
-  /// [antiSpywareProfile] Anti spyware Profile data
-  /// [antiVirusProfile] anti virus profile data
-  /// [dnsSubscription] DNS Subscription profile data
-  /// [fileBlockingProfile] File blocking profile data
-  /// [outboundTrustCertificate] Trusted Egress Decryption profile data
-  /// [outboundUnTrustCertificate] Untrusted Egress Decryption profile data
-  /// [urlFilteringProfile] URL filtering profile data
-  /// [vulnerabilityProfile] IPs Vulnerability Profile Data
-  const SecurityServicesResponse({
-    this.antiSpywareProfile,
-    this.antiVirusProfile,
-    this.dnsSubscription,
-    this.fileBlockingProfile,
-    this.outboundTrustCertificate,
-    this.outboundUnTrustCertificate,
-    this.urlFilteringProfile,
-    this.vulnerabilityProfile,
-  });
-
+  final pulumi.Input<String?>? vulnerabilityProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'antiSpywareProfile': ?antiSpywareProfile,
@@ -54,16 +41,40 @@ class SecurityServicesResponse {
     };
   }
 
-  factory SecurityServicesResponse.fromMap(Map<String, dynamic> map) {
-    return SecurityServicesResponse(
-      antiSpywareProfile: (() { final guardedValue = map['antiSpywareProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      antiVirusProfile: (() { final guardedValue = map['antiVirusProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsSubscription: (() { final guardedValue = map['dnsSubscription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileBlockingProfile: (() { final guardedValue = map['fileBlockingProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundTrustCertificate: (() { final guardedValue = map['outboundTrustCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundUnTrustCertificate: (() { final guardedValue = map['outboundUnTrustCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      urlFilteringProfile: (() { final guardedValue = map['urlFilteringProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vulnerabilityProfile: (() { final guardedValue = map['vulnerabilityProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      antiSpywareProfile: pulumi.decodeOptionalInput(
+        map['antiSpywareProfile'],
+        pulumi.decodeString,
+      ),
+      antiVirusProfile: pulumi.decodeOptionalInput(
+        map['antiVirusProfile'],
+        pulumi.decodeString,
+      ),
+      dnsSubscription: pulumi.decodeOptionalInput(
+        map['dnsSubscription'],
+        pulumi.decodeString,
+      ),
+      fileBlockingProfile: pulumi.decodeOptionalInput(
+        map['fileBlockingProfile'],
+        pulumi.decodeString,
+      ),
+      outboundTrustCertificate: pulumi.decodeOptionalInput(
+        map['outboundTrustCertificate'],
+        pulumi.decodeString,
+      ),
+      outboundUnTrustCertificate: pulumi.decodeOptionalInput(
+        map['outboundUnTrustCertificate'],
+        pulumi.decodeString,
+      ),
+      urlFilteringProfile: pulumi.decodeOptionalInput(
+        map['urlFilteringProfile'],
+        pulumi.decodeString,
+      ),
+      vulnerabilityProfile: pulumi.decodeOptionalInput(
+        map['vulnerabilityProfile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

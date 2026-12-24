@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A class that contains the optimized auto scale definition.
-class OptimizedAutoscale {
+class const OptimizedAutoscale({
   /// A boolean value that indicate if the optimized autoscale feature is enabled or not.
-  final pulumi.Input<bool> isEnabled;
+  required final pulumi.Input<bool> isEnabled,
+
   /// Maximum allowed instances count.
-  final pulumi.Input<int> maximum;
+  required final pulumi.Input<int> maximum,
+
   /// Minimum allowed instances count.
-  final pulumi.Input<int> minimum;
+  required final pulumi.Input<int> minimum,
+
   /// The version of the template defined, for instance 1.
-  final pulumi.Input<int> version;
-
-  /// Creates a new [OptimizedAutoscale].
-  /// [isEnabled] A boolean value that indicate if the optimized autoscale feature is enabled or not.
-  /// [maximum] Maximum allowed instances count.
-  /// [minimum] Minimum allowed instances count.
-  /// [version] The version of the template defined, for instance 1.
-  const OptimizedAutoscale({
-    required this.isEnabled,
-    required this.maximum,
-    required this.minimum,
-    required this.version,
-  });
-
+  required final pulumi.Input<int> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isEnabled': isEnabled,
@@ -34,12 +25,12 @@ class OptimizedAutoscale {
     };
   }
 
-  factory OptimizedAutoscale.fromMap(Map<String, dynamic> map) {
-    return OptimizedAutoscale(
-      isEnabled: pulumi.Input.fromValue(map['isEnabled'] as bool),
-      maximum: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maximum'])),
-      minimum: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minimum'])),
-      version: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['version'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isEnabled: pulumi.decodeInput(map['isEnabled'], pulumi.decodeBool),
+      maximum: pulumi.decodeInput(map['maximum'], pulumi.decodeInt),
+      minimum: pulumi.decodeInput(map['minimum'], pulumi.decodeInt),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeInt),
     );
   }
 }

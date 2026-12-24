@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of S3BucketDefinitionForJob
-class S3BucketDefinitionForJobResponse {
+class const S3BucketDefinitionForJobResponse({
   /// &lt;p&gt;The unique identifier for the Amazon Web Services account that owns the buckets.&lt;/p&gt;
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// &lt;p&gt;An array that lists the names of the buckets.&lt;/p&gt;
-  final pulumi.Input<List<String>?>? buckets;
-
-  /// Creates a new [S3BucketDefinitionForJobResponse].
-  /// [accountId] &lt;p&gt;The unique identifier for the Amazon Web Services account that owns the buckets.&lt;/p&gt;
-  /// [buckets] &lt;p&gt;An array that lists the names of the buckets.&lt;/p&gt;
-  const S3BucketDefinitionForJobResponse({
-    this.accountId,
-    this.buckets,
-  });
-
+  final pulumi.Input<List<String>?>? buckets,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'buckets': ?buckets,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'buckets': ?buckets};
   }
 
-  factory S3BucketDefinitionForJobResponse.fromMap(Map<String, dynamic> map) {
-    return S3BucketDefinitionForJobResponse(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      buckets: (() { final guardedValue = map['buckets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      buckets: pulumi.decodeOptionalInput(
+        map['buckets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

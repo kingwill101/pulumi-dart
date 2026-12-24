@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The allowed type DNS record types for this profile.
-enum AllowedEndpointRecordType implements pulumi.PulumiEnum<String> {
+enum AllowedEndpointRecordType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   domainName("DomainName"),
   iPv4Address("IPv4Address"),
   iPv6Address("IPv6Address"),
   any("Any");
 
-  const AllowedEndpointRecordType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AllowedEndpointRecordType fromValue(String value) {
-    for (final item in AllowedEndpointRecordType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AllowedEndpointRecordType value: $value');
-  }
+  static AllowedEndpointRecordType fromValue(String value) => switch (value) {
+    "DomainName" => .domainName,
+    "IPv4Address" => .iPv4Address,
+    "IPv6Address" => .iPv6Address,
+    "Any" => .any,
+    _ => throw ArgumentError('Unknown AllowedEndpointRecordType value: $value'),
+  };
 }

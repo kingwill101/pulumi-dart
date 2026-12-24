@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext {
+class const ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext({
   /// Disable SELinux
-  final pulumi.Input<bool?>? disable;
+  final pulumi.Input<bool?>? disable,
+
   /// SELinux level label
-  final pulumi.Input<String?>? level;
+  final pulumi.Input<String?>? level,
+
   /// SELinux role label
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// SELinux type label
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// SELinux user label
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext].
-  /// [disable] Disable SELinux
-  /// [level] SELinux level label
-  /// [role] SELinux role label
-  /// [type] SELinux type label
-  /// [user] SELinux user label
-  const ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext({
-    this.disable,
-    this.level,
-    this.role,
-    this.type,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disable': ?disable,
@@ -38,13 +28,13 @@ class ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext {
     };
   }
 
-  factory ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext.fromMap(Map<String, dynamic> map) {
-    return ServiceTaskSpecContainerSpecPrivilegesSeLinuxContext(
-      disable: (() { final guardedValue = map['disable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disable: pulumi.decodeOptionalInput(map['disable'], pulumi.decodeBool),
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

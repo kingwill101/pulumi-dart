@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomLocation.
 /// {@endtemplate}
 /// {@macro pulumi_extendedlocation_get_custom_location_args_doc}
-class GetCustomLocationArgs {
+class const GetCustomLocationArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Custom Locations name.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetCustomLocationArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] Custom Locations name.
-  const GetCustomLocationArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetCustomLocationArgs {
     };
   }
 
-  factory GetCustomLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomLocationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

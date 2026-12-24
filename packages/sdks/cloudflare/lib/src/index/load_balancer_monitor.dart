@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_monitor_args.dart';
 import 'load_balancer_monitor_state.dart';
 
@@ -267,38 +268,54 @@ import 'load_balancer_monitor_state.dart';
 class LoadBalancerMonitor extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<bool> allowInsecure;
+
   /// To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times.
   late final pulumi.Output<int?> consecutiveDown;
+
   /// To be marked healthy the monitored origin must pass this healthcheck N consecutive times.
   late final pulumi.Output<int?> consecutiveUp;
   late final pulumi.Output<String> createdOn;
+
   /// Object description.
   late final pulumi.Output<String> description;
+
   /// A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<String> expectedBody;
+
   /// The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<String> expectedCodes;
+
   /// Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<bool> followRedirects;
+
   /// The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<Map<String, List<String>>?> header;
+
   /// The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations.
   late final pulumi.Output<int> interval;
+
   /// The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks.
   late final pulumi.Output<String> method;
   late final pulumi.Output<String> modifiedOn;
+
   /// The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<String> path;
+
   /// The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443).
   late final pulumi.Output<int?> port;
+
   /// Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors.
   late final pulumi.Output<String> probeZone;
+
   /// The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately.
   late final pulumi.Output<int> retries;
+
   /// The timeout (in seconds) before marking the health check as failed.
   late final pulumi.Output<int> timeout;
+
   /// The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'.
   /// Available values: "http", "https", "tcp", "udp*icmp", "icmp*ping", "smtp".
   late final pulumi.Output<String> type;
@@ -312,11 +329,11 @@ class LoadBalancerMonitor extends pulumi.CustomResource {
     LoadBalancerMonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerMonitor:LoadBalancerMonitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/loadBalancerMonitor:LoadBalancerMonitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowInsecure = registerOutput<bool>('allowInsecure');
     consecutiveDown = registerOutput<int?>('consecutiveDown');
@@ -326,7 +343,16 @@ class LoadBalancerMonitor extends pulumi.CustomResource {
     expectedBody = registerOutput<String>('expectedBody');
     expectedCodes = registerOutput<String>('expectedCodes');
     followRedirects = registerOutput<bool>('followRedirects');
-    header = registerOutput<Map<String, List<String>>?>('header', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    header = registerOutput<Map<String, List<String>>?>(
+      'header',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     interval = registerOutput<int>('interval');
     method = registerOutput<String>('method');
     modifiedOn = registerOutput<String>('modifiedOn');
@@ -357,11 +383,11 @@ class LoadBalancerMonitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerMonitor:LoadBalancerMonitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/loadBalancerMonitor:LoadBalancerMonitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowInsecure = registerOutput<bool>('allowInsecure');
     consecutiveDown = registerOutput<int?>('consecutiveDown');
@@ -371,7 +397,16 @@ class LoadBalancerMonitor extends pulumi.CustomResource {
     expectedBody = registerOutput<String>('expectedBody');
     expectedCodes = registerOutput<String>('expectedCodes');
     followRedirects = registerOutput<bool>('followRedirects');
-    header = registerOutput<Map<String, List<String>>?>('header', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    header = registerOutput<Map<String, List<String>>?>(
+      'header',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     interval = registerOutput<int>('interval');
     method = registerOutput<String>('method');
     modifiedOn = registerOutput<String>('modifiedOn');
@@ -401,7 +436,16 @@ class LoadBalancerMonitor extends pulumi.CustomResource {
     expectedBody = registerOutput<String>('expectedBody');
     expectedCodes = registerOutput<String>('expectedCodes');
     followRedirects = registerOutput<bool>('followRedirects');
-    header = registerOutput<Map<String, List<String>>?>('header', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    header = registerOutput<Map<String, List<String>>?>(
+      'header',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     interval = registerOutput<int>('interval');
     method = registerOutput<String>('method');
     modifiedOn = registerOutput<String>('modifiedOn');

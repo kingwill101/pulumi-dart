@@ -1,20 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kafka_shared_subscription_properties.dart';
 
 /// Mqtt to Kafka route properties
 class MqttToKafkaRoutes {
   /// The kafka acks to use.
   final pulumi.Input<dynamic> kafkaAcks;
+
   /// The kafka topic to publish to.
   final pulumi.Input<String> kafkaTopic;
+
   /// The mqtt topic to pull from.
   final pulumi.Input<String> mqttTopic;
+
   /// The name of the route.
   final pulumi.Input<String> name;
+
   /// The qos to use for mqtt.
   final pulumi.Input<int?>? qos;
+
   /// The properties for shared subscription.
   final pulumi.Input<KafkaSharedSubscriptionProperties?>? sharedSubscription;
 
@@ -25,7 +31,7 @@ class MqttToKafkaRoutes {
   /// [name] The name of the route.
   /// [qos] The qos to use for mqtt.
   /// [sharedSubscription] The properties for shared subscription.
-  MqttToKafkaRoutes({
+  new({
     required this.kafkaAcks,
     required this.kafkaTopic,
     required this.mqttTopic,
@@ -41,18 +47,25 @@ class MqttToKafkaRoutes {
       'mqttTopic': mqttTopic,
       'name': name,
       'qos': ?qos,
-      'sharedSubscription': ?pulumi.Input.mapOptionalInputValue<KafkaSharedSubscriptionProperties, Map<String, dynamic>>(sharedSubscription, (value) => value.toMap()),
+      'sharedSubscription':
+          ?pulumi.Input.mapOptionalInputValue<
+            KafkaSharedSubscriptionProperties,
+            Map<String, dynamic>
+          >(sharedSubscription, (value) => value.toMap()),
     };
   }
 
-  factory MqttToKafkaRoutes.fromMap(Map<String, dynamic> map) {
-    return MqttToKafkaRoutes(
-      kafkaAcks: pulumi.Input.fromValue(map['kafkaAcks']),
-      kafkaTopic: pulumi.Input.fromValue(map['kafkaTopic'] as String),
-      mqttTopic: pulumi.Input.fromValue(map['mqttTopic'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      qos: (() { final guardedValue = map['qos']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sharedSubscription: (() { final guardedValue = map['sharedSubscription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KafkaSharedSubscriptionProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kafkaAcks: pulumi.decodeInput(map['kafkaAcks'], (value) => value),
+      kafkaTopic: pulumi.decodeInput(map['kafkaTopic'], pulumi.decodeString),
+      mqttTopic: pulumi.decodeInput(map['mqttTopic'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      qos: pulumi.decodeOptionalInput(map['qos'], pulumi.decodeInt),
+      sharedSubscription: pulumi.decodeOptionalObjectInput(
+        map['sharedSubscription'],
+        KafkaSharedSubscriptionProperties.fromMap,
+      ),
     );
   }
 }

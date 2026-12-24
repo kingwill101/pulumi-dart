@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// KEDA (Kubernetes Event-driven Autoscaling) settings for the workload auto-scaler profile.
-class ManagedClusterWorkloadAutoScalerProfileKeda {
+class const ManagedClusterWorkloadAutoScalerProfileKeda({
   /// Whether to enable KEDA.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ManagedClusterWorkloadAutoScalerProfileKeda].
-  /// [enabled] Whether to enable KEDA.
-  const ManagedClusterWorkloadAutoScalerProfileKeda({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ManagedClusterWorkloadAutoScalerProfileKeda.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterWorkloadAutoScalerProfileKeda(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Template artifact profile.
-class ArmTemplateArtifactProfile {
+class const ArmTemplateArtifactProfile({
   /// Template name.
-  final pulumi.Input<String?>? templateName;
+  final pulumi.Input<String?>? templateName,
+
   /// Template version.
-  final pulumi.Input<String?>? templateVersion;
-
-  /// Creates a new [ArmTemplateArtifactProfile].
-  /// [templateName] Template name.
-  /// [templateVersion] Template version.
-  const ArmTemplateArtifactProfile({
-    this.templateName,
-    this.templateVersion,
-  });
-
+  final pulumi.Input<String?>? templateVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'templateName': ?templateName,
@@ -24,10 +17,16 @@ class ArmTemplateArtifactProfile {
     };
   }
 
-  factory ArmTemplateArtifactProfile.fromMap(Map<String, dynamic> map) {
-    return ArmTemplateArtifactProfile(
-      templateName: (() { final guardedValue = map['templateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      templateVersion: (() { final guardedValue = map['templateVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      templateName: pulumi.decodeOptionalInput(
+        map['templateName'],
+        pulumi.decodeString,
+      ),
+      templateVersion: pulumi.decodeOptionalInput(
+        map['templateVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

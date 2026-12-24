@@ -1,76 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'perimeter_based_access_rule_response.dart';
 import 'subscription_id_response.dart';
 
 /// Result data returned by getNspAccessRule.
-class GetNspAccessRuleResult {
+class const GetNspAccessRuleResult({
   /// Inbound address prefixes (IPv4/IPv6)
-  final List<String>? addressPrefixes;
+  final List<String>? addressPrefixes,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Direction that specifies whether the access rules is inbound/outbound.
-  final String? direction;
+  final String? direction,
+
   /// Outbound rules email address format.
-  final List<String>? emailAddresses;
+  final List<String>? emailAddresses,
+
   /// Outbound rules fully qualified domain name format.
-  final List<String>? fullyQualifiedDomainNames;
+  final List<String>? fullyQualifiedDomainNames,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Rule specified by the perimeter id.
-  final List<PerimeterBasedAccessRuleResponse>? networkSecurityPerimeters;
+  final List<PerimeterBasedAccessRuleResponse>? networkSecurityPerimeters,
+
   /// Outbound rules phone number format.
-  final List<String>? phoneNumbers;
+  final List<String>? phoneNumbers,
+
   /// The provisioning state of the scope assignment resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Inbound rules service tag names.
-  final List<String>? serviceTags;
+  final List<String>? serviceTags,
+
   /// List of subscription ids
-  final List<SubscriptionIdResponse>? subscriptions;
+  final List<SubscriptionIdResponse>? subscriptions,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetNspAccessRuleResult].
-  /// [addressPrefixes] Inbound address prefixes (IPv4/IPv6)
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [direction] Direction that specifies whether the access rules is inbound/outbound.
-  /// [emailAddresses] Outbound rules email address format.
-  /// [fullyQualifiedDomainNames] Outbound rules fully qualified domain name format.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [networkSecurityPerimeters] Rule specified by the perimeter id.
-  /// [phoneNumbers] Outbound rules phone number format.
-  /// [provisioningState] The provisioning state of the scope assignment resource.
-  /// [serviceTags] Inbound rules service tag names.
-  /// [subscriptions] List of subscription ids
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetNspAccessRuleResult({
-    this.addressPrefixes,
-    this.azureApiVersion,
-    this.direction,
-    this.emailAddresses,
-    this.fullyQualifiedDomainNames,
-    this.id,
-    this.location,
-    this.name,
-    this.networkSecurityPerimeters,
-    this.phoneNumbers,
-    this.provisioningState,
-    this.serviceTags,
-    this.subscriptions,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': ?addressPrefixes,
@@ -81,33 +62,81 @@ class GetNspAccessRuleResult {
       'id': ?id,
       'location': ?location,
       'name': ?name,
-      'networkSecurityPerimeters': ?(() { final guardedValue = networkSecurityPerimeters; if (guardedValue == null) return null; return pulumi.Input.encodeList<PerimeterBasedAccessRuleResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'networkSecurityPerimeters': ?switch (networkSecurityPerimeters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PerimeterBasedAccessRuleResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'phoneNumbers': ?phoneNumbers,
       'provisioningState': ?provisioningState,
       'serviceTags': ?serviceTags,
-      'subscriptions': ?(() { final guardedValue = subscriptions; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubscriptionIdResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'subscriptions': ?switch (subscriptions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubscriptionIdResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'tags': ?tags,
       'type': ?type,
     };
   }
 
-  factory GetNspAccessRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetNspAccessRuleResult(
-      addressPrefixes: (() { final guardedValue = map['addressPrefixes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      emailAddresses: (() { final guardedValue = map['emailAddresses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      fullyQualifiedDomainNames: (() { final guardedValue = map['fullyQualifiedDomainNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkSecurityPerimeters: (() { final guardedValue = map['networkSecurityPerimeters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PerimeterBasedAccessRuleResponse>(guardedValue, (value) => PerimeterBasedAccessRuleResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      phoneNumbers: (() { final guardedValue = map['phoneNumbers']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceTags: (() { final guardedValue = map['serviceTags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      subscriptions: (() { final guardedValue = map['subscriptions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionIdResponse>(guardedValue, (value) => SubscriptionIdResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeOptional(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      direction: pulumi.decodeOptional(map['direction'], pulumi.decodeString),
+      emailAddresses: pulumi.decodeOptional(
+        map['emailAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      fullyQualifiedDomainNames: pulumi.decodeOptional(
+        map['fullyQualifiedDomainNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkSecurityPerimeters: pulumi.decodeOptional(
+        map['networkSecurityPerimeters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PerimeterBasedAccessRuleResponse.fromMap,
+        ),
+      ),
+      phoneNumbers: pulumi.decodeOptional(
+        map['phoneNumbers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      serviceTags: pulumi.decodeOptional(
+        map['serviceTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subscriptions: pulumi.decodeOptional(
+        map['subscriptions'],
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionIdResponse.fromMap),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

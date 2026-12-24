@@ -1,28 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_claim_scheduling_status_patch.dart';
 
 /// PodSchedulingStatus describes where resources for the Pod can be allocated.
-class PodSchedulingStatusPatch {
+class const PodSchedulingStatusPatch({
   /// ResourceClaims describes resource availability for each pod.spec.resourceClaim entry where the corresponding ResourceClaim uses "WaitForFirstConsumer" allocation mode.
-  final pulumi.Input<List<ResourceClaimSchedulingStatusPatch>?>? resourceClaims;
-
-  /// Creates a new [PodSchedulingStatusPatch].
-  /// [resourceClaims] ResourceClaims describes resource availability for each pod.spec.resourceClaim entry where the corresponding ResourceClaim uses "WaitForFirstConsumer" allocation mode.
-  const PodSchedulingStatusPatch({
-    this.resourceClaims,
-  });
-
+  final pulumi.Input<List<ResourceClaimSchedulingStatusPatch>?>? resourceClaims,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'resourceClaims': ?pulumi.Input.mapOptionalInputValue<List<ResourceClaimSchedulingStatusPatch>, List<Map<String, dynamic>>>(resourceClaims, (value) => pulumi.Input.encodeList<ResourceClaimSchedulingStatusPatch, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'resourceClaims':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceClaimSchedulingStatusPatch>,
+            List<Map<String, dynamic>>
+          >(
+            resourceClaims,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ResourceClaimSchedulingStatusPatch,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory PodSchedulingStatusPatch.fromMap(Map<String, dynamic> map) {
-    return PodSchedulingStatusPatch(
-      resourceClaims: (() { final guardedValue = map['resourceClaims']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceClaimSchedulingStatusPatch>(guardedValue, (value) => ResourceClaimSchedulingStatusPatch.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceClaims: pulumi.decodeOptionalInput(
+        map['resourceClaims'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResourceClaimSchedulingStatusPatch.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dedicated_inference_token_args.dart';
 import 'dedicated_inference_token_state.dart';
 
@@ -247,10 +248,13 @@ import 'dedicated_inference_token_state.dart';
 class DedicatedInferenceToken extends pulumi.CustomResource {
   /// The date and time when the token was created.
   late final pulumi.Output<String> createdAt;
+
   /// The ID of the dedicated inference endpoint this token belongs to. Changing this forces a new resource.
   late final pulumi.Output<String> dedicatedInferenceId;
+
   /// A human-readable name for the token. Changing this forces a new resource.
   late final pulumi.Output<String> name;
+
   /// (Sensitive) The token value. Only available immediately after creation and not retrievable afterwards.
   late final pulumi.Output<String> token;
 
@@ -263,12 +267,12 @@ class DedicatedInferenceToken extends pulumi.CustomResource {
     DedicatedInferenceTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dedicatedInferenceToken:DedicatedInferenceToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'digitalocean:index/dedicatedInferenceToken:DedicatedInferenceToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dedicatedInferenceId = registerOutput<String>('dedicatedInferenceId');
     this.name = registerOutput<String>('name');
@@ -294,11 +298,11 @@ class DedicatedInferenceToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dedicatedInferenceToken:DedicatedInferenceToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/dedicatedInferenceToken:DedicatedInferenceToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dedicatedInferenceId = registerOutput<String>('dedicatedInferenceId');
     this.name = registerOutput<String>('name');
@@ -312,12 +316,12 @@ class DedicatedInferenceToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token'],
+        additionalSecretOutputs: const ['token'],
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
     dedicatedInferenceId = registerOutput<String>('dedicatedInferenceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     token = registerOutput<String>('token', isSecret: true);
   }
 }

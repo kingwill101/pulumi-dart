@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Audio encoding of the audio content to process.
-enum GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   audioEncodingUnspecified("AUDIO_ENCODING_UNSPECIFIED"),
   audioEncodingLinear16("AUDIO_ENCODING_LINEAR_16"),
   audioEncodingFlac("AUDIO_ENCODING_FLAC"),
@@ -11,16 +13,20 @@ enum GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding implements pulu
   audioEncodingOggOpus("AUDIO_ENCODING_OGG_OPUS"),
   audioEncodingSpeexWithHeaderByte("AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE");
 
-  const GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding fromValue(String value) {
-    for (final item in GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding value: $value');
-  }
+  static GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding fromValue(
+    String value,
+  ) => switch (value) {
+    "AUDIO_ENCODING_UNSPECIFIED" => .audioEncodingUnspecified,
+    "AUDIO_ENCODING_LINEAR_16" => .audioEncodingLinear16,
+    "AUDIO_ENCODING_FLAC" => .audioEncodingFlac,
+    "AUDIO_ENCODING_MULAW" => .audioEncodingMulaw,
+    "AUDIO_ENCODING_AMR" => .audioEncodingAmr,
+    "AUDIO_ENCODING_AMR_WB" => .audioEncodingAmrWb,
+    "AUDIO_ENCODING_OGG_OPUS" => .audioEncodingOggOpus,
+    "AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE" =>
+      .audioEncodingSpeexWithHeaderByte,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDialogflowCxV3beta1InputAudioConfigAudioEncoding value: $value',
+    ),
+  };
 }

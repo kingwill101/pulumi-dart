@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice {
+class const GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice({
   /// Path on the container where the host volume is mounted.
-  final pulumi.Input<String> containerPath;
+  required final pulumi.Input<String> containerPath,
+
   /// Path for the device on the host container instance.
-  final pulumi.Input<String> hostPath;
+  required final pulumi.Input<String> hostPath,
+
   /// Explicit permissions to provide to the container for the device.
-  final pulumi.Input<List<String>> permissions;
-
-  /// Creates a new [GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice].
-  /// [containerPath] Path on the container where the host volume is mounted.
-  /// [hostPath] Path for the device on the host container instance.
-  /// [permissions] Explicit permissions to provide to the container for the device.
-  const GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice({
-    required this.containerPath,
-    required this.hostPath,
-    required this.permissions,
-  });
-
+  required final pulumi.Input<List<String>> permissions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerPath': containerPath,
@@ -28,11 +20,17 @@ class GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice
     };
   }
 
-  factory GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionNodePropertyNodeRangePropertyContainerLinuxParameterDevice(
-      containerPath: pulumi.Input.fromValue(map['containerPath'] as String),
-      hostPath: pulumi.Input.fromValue(map['hostPath'] as String),
-      permissions: pulumi.Input.fromValue((map['permissions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPath: pulumi.decodeInput(
+        map['containerPath'],
+        pulumi.decodeString,
+      ),
+      hostPath: pulumi.decodeInput(map['hostPath'], pulumi.decodeString),
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current state of the CryptoKeyVersion.
-enum CryptoKeyVersionState implements pulumi.PulumiEnum<String> {
+enum CryptoKeyVersionState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cryptoKeyVersionStateUnspecified("CRYPTO_KEY_VERSION_STATE_UNSPECIFIED"),
   pendingGeneration("PENDING_GENERATION"),
   enabled("ENABLED"),
@@ -14,16 +15,18 @@ enum CryptoKeyVersionState implements pulumi.PulumiEnum<String> {
   pendingExternalDestruction("PENDING_EXTERNAL_DESTRUCTION"),
   externalDestructionFailed("EXTERNAL_DESTRUCTION_FAILED");
 
-  const CryptoKeyVersionState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CryptoKeyVersionState fromValue(String value) {
-    for (final item in CryptoKeyVersionState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CryptoKeyVersionState value: $value');
-  }
+  static CryptoKeyVersionState fromValue(String value) => switch (value) {
+    "CRYPTO_KEY_VERSION_STATE_UNSPECIFIED" => .cryptoKeyVersionStateUnspecified,
+    "PENDING_GENERATION" => .pendingGeneration,
+    "ENABLED" => .enabled,
+    "DISABLED" => .disabled,
+    "DESTROYED" => .destroyed,
+    "DESTROY_SCHEDULED" => .destroyScheduled,
+    "PENDING_IMPORT" => .pendingImport,
+    "IMPORT_FAILED" => .importFailed,
+    "GENERATION_FAILED" => .generationFailed,
+    "PENDING_EXTERNAL_DESTRUCTION" => .pendingExternalDestruction,
+    "EXTERNAL_DESTRUCTION_FAILED" => .externalDestructionFailed,
+    _ => throw ArgumentError('Unknown CryptoKeyVersionState value: $value'),
+  };
 }

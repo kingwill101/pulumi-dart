@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetExternalAccessRuleDestinationIpRange {
+class const GetExternalAccessRuleDestinationIpRange({
   /// The name of an 'ExternalAddress' resource.
-  final pulumi.Input<String> externalAddress;
+  required final pulumi.Input<String> externalAddress,
+
   /// An IP address range in the CIDR format.
-  final pulumi.Input<String> ipAddressRange;
-
-  /// Creates a new [GetExternalAccessRuleDestinationIpRange].
-  /// [externalAddress] The name of an 'ExternalAddress' resource.
-  /// [ipAddressRange] An IP address range in the CIDR format.
-  const GetExternalAccessRuleDestinationIpRange({
-    required this.externalAddress,
-    required this.ipAddressRange,
-  });
-
+  required final pulumi.Input<String> ipAddressRange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'externalAddress': externalAddress,
@@ -23,10 +16,16 @@ class GetExternalAccessRuleDestinationIpRange {
     };
   }
 
-  factory GetExternalAccessRuleDestinationIpRange.fromMap(Map<String, dynamic> map) {
-    return GetExternalAccessRuleDestinationIpRange(
-      externalAddress: pulumi.Input.fromValue(map['externalAddress'] as String),
-      ipAddressRange: pulumi.Input.fromValue(map['ipAddressRange'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalAddress: pulumi.decodeInput(
+        map['externalAddress'],
+        pulumi.decodeString,
+      ),
+      ipAddressRange: pulumi.decodeInput(
+        map['ipAddressRange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PluginConfigTemplateAdditionalConfigTemplateEnumOption {
+class const PluginConfigTemplateAdditionalConfigTemplateEnumOption({
   /// Description of the option.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Display name of the option.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Id of the option.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [PluginConfigTemplateAdditionalConfigTemplateEnumOption].
-  /// [description] Description of the option.
-  /// [displayName] Display name of the option.
-  /// [id] Id of the option.
-  const PluginConfigTemplateAdditionalConfigTemplateEnumOption({
-    this.description,
-    required this.displayName,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,14 @@ class PluginConfigTemplateAdditionalConfigTemplateEnumOption {
     };
   }
 
-  factory PluginConfigTemplateAdditionalConfigTemplateEnumOption.fromMap(Map<String, dynamic> map) {
-    return PluginConfigTemplateAdditionalConfigTemplateEnumOption(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

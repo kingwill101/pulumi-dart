@@ -1,41 +1,87 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cost_category_rule_rule_not_and_cost_category.dart';
 import 'get_cost_category_rule_rule_not_and_dimension.dart';
 import 'get_cost_category_rule_rule_not_and_tag.dart';
 
-class GetCostCategoryRuleRuleNotAnd {
+class const GetCostCategoryRuleRuleNotAnd({
   /// Configuration block for the filter that's based on `CostCategory` values. See below.
-  final pulumi.Input<List<GetCostCategoryRuleRuleNotAndCostCategory>> costCategories;
+  required final pulumi.Input<List<GetCostCategoryRuleRuleNotAndCostCategory>>
+  costCategories,
+
   /// Configuration block for the specific `Dimension` to use for `Expression`. See below.
-  final pulumi.Input<List<GetCostCategoryRuleRuleNotAndDimension>> dimensions;
+  required final pulumi.Input<List<GetCostCategoryRuleRuleNotAndDimension>>
+  dimensions,
+
   /// Configuration block for the specific `Tag` to use for `Expression`. See below.
-  final pulumi.Input<List<GetCostCategoryRuleRuleNotAndTag>> tags;
-
-  /// Creates a new [GetCostCategoryRuleRuleNotAnd].
-  /// [costCategories] Configuration block for the filter that's based on `CostCategory` values. See below.
-  /// [dimensions] Configuration block for the specific `Dimension` to use for `Expression`. See below.
-  /// [tags] Configuration block for the specific `Tag` to use for `Expression`. See below.
-  const GetCostCategoryRuleRuleNotAnd({
-    required this.costCategories,
-    required this.dimensions,
-    required this.tags,
-  });
-
+  required final pulumi.Input<List<GetCostCategoryRuleRuleNotAndTag>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'costCategories': pulumi.Input.mapInputValue<List<GetCostCategoryRuleRuleNotAndCostCategory>, List<Map<String, dynamic>>>(costCategories, (value) => pulumi.Input.encodeList<GetCostCategoryRuleRuleNotAndCostCategory, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'dimensions': pulumi.Input.mapInputValue<List<GetCostCategoryRuleRuleNotAndDimension>, List<Map<String, dynamic>>>(dimensions, (value) => pulumi.Input.encodeList<GetCostCategoryRuleRuleNotAndDimension, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'tags': pulumi.Input.mapInputValue<List<GetCostCategoryRuleRuleNotAndTag>, List<Map<String, dynamic>>>(tags, (value) => pulumi.Input.encodeList<GetCostCategoryRuleRuleNotAndTag, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'costCategories':
+          pulumi.Input.mapInputValue<
+            List<GetCostCategoryRuleRuleNotAndCostCategory>,
+            List<Map<String, dynamic>>
+          >(
+            costCategories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCostCategoryRuleRuleNotAndCostCategory,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'dimensions':
+          pulumi.Input.mapInputValue<
+            List<GetCostCategoryRuleRuleNotAndDimension>,
+            List<Map<String, dynamic>>
+          >(
+            dimensions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCostCategoryRuleRuleNotAndDimension,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'tags':
+          pulumi.Input.mapInputValue<
+            List<GetCostCategoryRuleRuleNotAndTag>,
+            List<Map<String, dynamic>>
+          >(
+            tags,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCostCategoryRuleRuleNotAndTag,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetCostCategoryRuleRuleNotAnd.fromMap(Map<String, dynamic> map) {
-    return GetCostCategoryRuleRuleNotAnd(
-      costCategories: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCostCategoryRuleRuleNotAndCostCategory>(map['costCategories']!, (value) => GetCostCategoryRuleRuleNotAndCostCategory.fromMap((value as Map).cast<String, dynamic>()))),
-      dimensions: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCostCategoryRuleRuleNotAndDimension>(map['dimensions']!, (value) => GetCostCategoryRuleRuleNotAndDimension.fromMap((value as Map).cast<String, dynamic>()))),
-      tags: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCostCategoryRuleRuleNotAndTag>(map['tags']!, (value) => GetCostCategoryRuleRuleNotAndTag.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      costCategories: pulumi.decodeInput(
+        map['costCategories'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCostCategoryRuleRuleNotAndCostCategory.fromMap,
+        ),
+      ),
+      dimensions: pulumi.decodeInput(
+        map['dimensions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCostCategoryRuleRuleNotAndDimension.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCostCategoryRuleRuleNotAndTag.fromMap,
+        ),
+      ),
     );
   }
 }

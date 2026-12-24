@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFleetVpcConfig {
+class const GetFleetVpcConfig({
   /// A list of one or more security groups IDs in your Amazon VPC.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// A list of one or more subnet IDs in your Amazon VPC.
-  final pulumi.Input<List<String>> subnets;
+  required final pulumi.Input<List<String>> subnets,
+
   /// The ID of the Amazon VPC.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [GetFleetVpcConfig].
-  /// [securityGroupIds] A list of one or more security groups IDs in your Amazon VPC.
-  /// [subnets] A list of one or more subnet IDs in your Amazon VPC.
-  /// [vpcId] The ID of the Amazon VPC.
-  const GetFleetVpcConfig({
-    required this.securityGroupIds,
-    required this.subnets,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -28,11 +20,17 @@ class GetFleetVpcConfig {
     };
   }
 
-  factory GetFleetVpcConfig.fromMap(Map<String, dynamic> map) {
-    return GetFleetVpcConfig(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

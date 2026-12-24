@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The quota policy.
-enum QuotaPolicy implements pulumi.PulumiEnum<String> {
+enum QuotaPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("Default"),
   none("None"),
   restricted("Restricted");
 
-  const QuotaPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static QuotaPolicy fromValue(String value) {
-    for (final item in QuotaPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown QuotaPolicy value: $value');
-  }
+  static QuotaPolicy fromValue(String value) => switch (value) {
+    "Default" => .default_,
+    "None" => .none,
+    "Restricted" => .restricted,
+    _ => throw ArgumentError('Unknown QuotaPolicy value: $value'),
+  };
 }

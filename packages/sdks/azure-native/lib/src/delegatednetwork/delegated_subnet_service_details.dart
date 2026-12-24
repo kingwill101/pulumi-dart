@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'controller_details_response.dart';
 import 'delegated_subnet_service_details_args.dart';
 import 'subnet_details_response.dart';
@@ -385,22 +386,31 @@ class DelegatedSubnetServiceDetails extends pulumi.CustomResource {
   /// Defines prefix size of CIDR blocks allocated to nodes in VnetBlock Mode.
   /// Delegated subnet's prefix size should be smaller than this by a minimum of 3.
   late final pulumi.Output<int?> allocationBlockPrefixSize;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Properties of the controller.
   late final pulumi.Output<ControllerDetailsResponse?> controllerDetails;
+
   /// Location of the resource.
   late final pulumi.Output<String?> location;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// The current state of dnc delegated subnet resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource guid.
   late final pulumi.Output<String> resourceGuid;
+
   /// subnet details
   late final pulumi.Output<SubnetDetailsResponse?> subnetDetails;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of resource.
   late final pulumi.Output<String> type;
 
@@ -413,20 +423,36 @@ class DelegatedSubnetServiceDetails extends pulumi.CustomResource {
     DelegatedSubnetServiceDetailsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:delegatednetwork:DelegatedSubnetServiceDetails',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allocationBlockPrefixSize = registerOutput<int?>('allocationBlockPrefixSize');
+         'azure-native:delegatednetwork:DelegatedSubnetServiceDetails',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allocationBlockPrefixSize = registerOutput<int?>(
+      'allocationBlockPrefixSize',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    controllerDetails = registerOutput<ControllerDetailsResponse?>('controllerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControllerDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controllerDetails = registerOutput<ControllerDetailsResponse?>(
+      'controllerDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ControllerDetailsResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnetDetails = registerOutput<SubnetDetailsResponse?>('subnetDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetDetails = registerOutput<SubnetDetailsResponse?>(
+      'subnetDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetDetailsResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -439,15 +465,31 @@ class DelegatedSubnetServiceDetails extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allocationBlockPrefixSize = registerOutput<int?>('allocationBlockPrefixSize');
+    allocationBlockPrefixSize = registerOutput<int?>(
+      'allocationBlockPrefixSize',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    controllerDetails = registerOutput<ControllerDetailsResponse?>('controllerDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControllerDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controllerDetails = registerOutput<ControllerDetailsResponse?>(
+      'controllerDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ControllerDetailsResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnetDetails = registerOutput<SubnetDetailsResponse?>('subnetDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetDetails = registerOutput<SubnetDetailsResponse?>(
+      'subnetDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetDetailsResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

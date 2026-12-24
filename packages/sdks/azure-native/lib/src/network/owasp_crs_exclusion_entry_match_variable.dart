@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The variable to be excluded.
-enum OwaspCrsExclusionEntryMatchVariable implements pulumi.PulumiEnum<String> {
+enum OwaspCrsExclusionEntryMatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueRequestHeaderNames("RequestHeaderNames"),
   valueRequestCookieNames("RequestCookieNames"),
   valueRequestArgNames("RequestArgNames"),
@@ -12,16 +13,19 @@ enum OwaspCrsExclusionEntryMatchVariable implements pulumi.PulumiEnum<String> {
   valueRequestArgKeys("RequestArgKeys"),
   valueRequestArgValues("RequestArgValues");
 
-  const OwaspCrsExclusionEntryMatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OwaspCrsExclusionEntryMatchVariable fromValue(String value) {
-    for (final item in OwaspCrsExclusionEntryMatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OwaspCrsExclusionEntryMatchVariable value: $value');
-  }
+  static OwaspCrsExclusionEntryMatchVariable fromValue(String value) =>
+      switch (value) {
+        "RequestHeaderNames" => .valueRequestHeaderNames,
+        "RequestCookieNames" => .valueRequestCookieNames,
+        "RequestArgNames" => .valueRequestArgNames,
+        "RequestHeaderKeys" => .valueRequestHeaderKeys,
+        "RequestHeaderValues" => .valueRequestHeaderValues,
+        "RequestCookieKeys" => .valueRequestCookieKeys,
+        "RequestCookieValues" => .valueRequestCookieValues,
+        "RequestArgKeys" => .valueRequestArgKeys,
+        "RequestArgValues" => .valueRequestArgValues,
+        _ => throw ArgumentError(
+          'Unknown OwaspCrsExclusionEntryMatchVariable value: $value',
+        ),
+      };
 }

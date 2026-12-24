@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLiveToken.
 /// {@endtemplate}
 /// {@macro pulumi_applicationinsights_get_live_token_args_doc}
-class GetLiveTokenArgs {
+class const GetLiveTokenArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetLiveTokenArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetLiveTokenArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetLiveTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetLiveTokenArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

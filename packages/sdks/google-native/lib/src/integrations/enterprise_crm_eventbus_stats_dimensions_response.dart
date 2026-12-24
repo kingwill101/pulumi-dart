@@ -2,44 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmEventbusStatsDimensionsResponse {
-  final pulumi.Input<String> clientId;
+class const EnterpriseCrmEventbusStatsDimensionsResponse({
+  required final pulumi.Input<String> clientId,
+
   /// Whether to include or exclude the enums matching the regex.
-  final pulumi.Input<String> enumFilterType;
-  final pulumi.Input<String> errorEnumString;
-  final pulumi.Input<String> retryAttempt;
-  final pulumi.Input<String> taskName;
-  final pulumi.Input<String> taskNumber;
+  required final pulumi.Input<String> enumFilterType,
+  required final pulumi.Input<String> errorEnumString,
+  required final pulumi.Input<String> retryAttempt,
+  required final pulumi.Input<String> taskName,
+  required final pulumi.Input<String> taskNumber,
+
   /// Stats have been or will be aggregated on set fields for any semantically-meaningful combination.
-  final pulumi.Input<String> triggerId;
-  final pulumi.Input<String> warningEnumString;
-  final pulumi.Input<String> workflowId;
-  final pulumi.Input<String> workflowName;
-
-  /// Creates a new [EnterpriseCrmEventbusStatsDimensionsResponse].
-  /// [clientId] Required.
-  /// [enumFilterType] Whether to include or exclude the enums matching the regex.
-  /// [errorEnumString] Required.
-  /// [retryAttempt] Required.
-  /// [taskName] Required.
-  /// [taskNumber] Required.
-  /// [triggerId] Stats have been or will be aggregated on set fields for any semantically-meaningful combination.
-  /// [warningEnumString] Required.
-  /// [workflowId] Required.
-  /// [workflowName] Required.
-  const EnterpriseCrmEventbusStatsDimensionsResponse({
-    required this.clientId,
-    required this.enumFilterType,
-    required this.errorEnumString,
-    required this.retryAttempt,
-    required this.taskName,
-    required this.taskNumber,
-    required this.triggerId,
-    required this.warningEnumString,
-    required this.workflowId,
-    required this.workflowName,
-  });
-
+  required final pulumi.Input<String> triggerId,
+  required final pulumi.Input<String> warningEnumString,
+  required final pulumi.Input<String> workflowId,
+  required final pulumi.Input<String> workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -55,18 +33,33 @@ class EnterpriseCrmEventbusStatsDimensionsResponse {
     };
   }
 
-  factory EnterpriseCrmEventbusStatsDimensionsResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusStatsDimensionsResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      enumFilterType: pulumi.Input.fromValue(map['enumFilterType'] as String),
-      errorEnumString: pulumi.Input.fromValue(map['errorEnumString'] as String),
-      retryAttempt: pulumi.Input.fromValue(map['retryAttempt'] as String),
-      taskName: pulumi.Input.fromValue(map['taskName'] as String),
-      taskNumber: pulumi.Input.fromValue(map['taskNumber'] as String),
-      triggerId: pulumi.Input.fromValue(map['triggerId'] as String),
-      warningEnumString: pulumi.Input.fromValue(map['warningEnumString'] as String),
-      workflowId: pulumi.Input.fromValue(map['workflowId'] as String),
-      workflowName: pulumi.Input.fromValue(map['workflowName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      enumFilterType: pulumi.decodeInput(
+        map['enumFilterType'],
+        pulumi.decodeString,
+      ),
+      errorEnumString: pulumi.decodeInput(
+        map['errorEnumString'],
+        pulumi.decodeString,
+      ),
+      retryAttempt: pulumi.decodeInput(
+        map['retryAttempt'],
+        pulumi.decodeString,
+      ),
+      taskName: pulumi.decodeInput(map['taskName'], pulumi.decodeString),
+      taskNumber: pulumi.decodeInput(map['taskNumber'], pulumi.decodeString),
+      triggerId: pulumi.decodeInput(map['triggerId'], pulumi.decodeString),
+      warningEnumString: pulumi.decodeInput(
+        map['warningEnumString'],
+        pulumi.decodeString,
+      ),
+      workflowId: pulumi.decodeInput(map['workflowId'], pulumi.decodeString),
+      workflowName: pulumi.decodeInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

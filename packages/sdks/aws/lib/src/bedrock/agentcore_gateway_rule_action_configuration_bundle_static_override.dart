@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayRuleActionConfigurationBundleStaticOverride {
+class const AgentcoreGatewayRuleActionConfigurationBundleStaticOverride({
   /// ARN of the configuration bundle to apply.
-  final pulumi.Input<String> bundleArn;
+  required final pulumi.Input<String> bundleArn,
+
   /// Version (UUID) of the configuration bundle to apply.
-  final pulumi.Input<String> bundleVersion;
-
-  /// Creates a new [AgentcoreGatewayRuleActionConfigurationBundleStaticOverride].
-  /// [bundleArn] ARN of the configuration bundle to apply.
-  /// [bundleVersion] Version (UUID) of the configuration bundle to apply.
-  const AgentcoreGatewayRuleActionConfigurationBundleStaticOverride({
-    required this.bundleArn,
-    required this.bundleVersion,
-  });
-
+  required final pulumi.Input<String> bundleVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundleArn': bundleArn,
@@ -23,10 +16,13 @@ class AgentcoreGatewayRuleActionConfigurationBundleStaticOverride {
     };
   }
 
-  factory AgentcoreGatewayRuleActionConfigurationBundleStaticOverride.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayRuleActionConfigurationBundleStaticOverride(
-      bundleArn: pulumi.Input.fromValue(map['bundleArn'] as String),
-      bundleVersion: pulumi.Input.fromValue(map['bundleVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleArn: pulumi.decodeInput(map['bundleArn'], pulumi.decodeString),
+      bundleVersion: pulumi.decodeInput(
+        map['bundleVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

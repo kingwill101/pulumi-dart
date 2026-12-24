@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination {
+class const AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination({
   /// Account ID that owns the destination bucket.
-  final pulumi.Input<String?>? bucketAccountId;
+  final pulumi.Input<String?>? bucketAccountId,
+
   /// ARN of the destination bucket.
-  final pulumi.Input<String> bucketArn;
+  required final pulumi.Input<String> bucketArn,
+
   /// Output format of exported analytics data. Allowed values: `CSV`. Default value: `CSV`.
-  final pulumi.Input<String?>? format;
+  final pulumi.Input<String?>? format,
+
   /// Prefix to append to exported analytics data.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination].
-  /// [bucketAccountId] Account ID that owns the destination bucket.
-  /// [bucketArn] ARN of the destination bucket.
-  /// [format] Output format of exported analytics data. Allowed values: `CSV`. Default value: `CSV`.
-  /// [prefix] Prefix to append to exported analytics data.
-  const AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination({
-    this.bucketAccountId,
-    required this.bucketArn,
-    this.format,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketAccountId': ?bucketAccountId,
@@ -33,12 +24,15 @@ class AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDes
     };
   }
 
-  factory AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination.fromMap(Map<String, dynamic> map) {
-    return AnalyticsConfigurationStorageClassAnalysisDataExportDestinationS3BucketDestination(
-      bucketAccountId: (() { final guardedValue = map['bucketAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bucketArn: pulumi.Input.fromValue(map['bucketArn'] as String),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketAccountId: pulumi.decodeOptionalInput(
+        map['bucketAccountId'],
+        pulumi.decodeString,
+      ),
+      bucketArn: pulumi.decodeInput(map['bucketArn'], pulumi.decodeString),
+      format: pulumi.decodeOptionalInput(map['format'], pulumi.decodeString),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_account_args.dart';
 import 'encryption_properties_response.dart';
 import 'identity_response.dart';
@@ -188,40 +189,59 @@ import 'system_data_response.dart';
 class AutomationAccount extends pulumi.CustomResource {
   /// URL of automation hybrid service which is used for hybrid worker on-boarding.
   late final pulumi.Output<String?> automationHybridServiceUrl;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets the creation time.
   late final pulumi.Output<String> creationTime;
+
   /// Gets or sets the description.
   late final pulumi.Output<String?> description;
+
   /// Indicates whether requests using non-AAD authentication are blocked
   late final pulumi.Output<bool?> disableLocalAuth;
+
   /// Encryption properties for the automation account
   late final pulumi.Output<EncryptionPropertiesResponse?> encryption;
+
   /// Gets or sets the etag of the resource.
   late final pulumi.Output<String?> etag;
+
   /// Identity for the resource.
   late final pulumi.Output<IdentityResponse?> identity;
+
   /// Gets or sets the last modified by.
   late final pulumi.Output<String?> lastModifiedBy;
+
   /// Gets the last modified time.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// List of Automation operations supported by the Automation resource provider.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>?> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>?>
+  privateEndpointConnections;
+
   /// Indicates whether traffic on the non-ARM endpoint (Webhook/Agent) is allowed from the public internet
   late final pulumi.Output<bool?> publicNetworkAccess;
+
   /// Gets or sets the SKU of account.
   late final pulumi.Output<SkuResponse?> sku;
+
   /// Gets status of account.
   late final pulumi.Output<String> state;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -234,29 +254,64 @@ class AutomationAccount extends pulumi.CustomResource {
     AutomationAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:AutomationAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    automationHybridServiceUrl = registerOutput<String?>('automationHybridServiceUrl');
+         'azure-native:automation:AutomationAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    automationHybridServiceUrl = registerOutput<String?>(
+      'automationHybridServiceUrl',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     disableLocalAuth = registerOutput<bool?>('disableLocalAuth');
-    encryption = registerOutput<EncryptionPropertiesResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionPropertiesResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     lastModifiedBy = registerOutput<String?>('lastModifiedBy');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>?>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>?>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     publicNetworkAccess = registerOutput<bool?>('publicNetworkAccess');
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
     state = registerOutput<String>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -269,24 +324,59 @@ class AutomationAccount extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    automationHybridServiceUrl = registerOutput<String?>('automationHybridServiceUrl');
+    automationHybridServiceUrl = registerOutput<String?>(
+      'automationHybridServiceUrl',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     disableLocalAuth = registerOutput<bool?>('disableLocalAuth');
-    encryption = registerOutput<EncryptionPropertiesResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionPropertiesResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     lastModifiedBy = registerOutput<String?>('lastModifiedBy');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>?>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>?>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     publicNetworkAccess = registerOutput<bool?>('publicNetworkAccess');
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
     state = registerOutput<String>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

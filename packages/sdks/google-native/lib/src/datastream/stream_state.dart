@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state of the stream.
-enum StreamState implements pulumi.PulumiEnum<String> {
+enum StreamState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   notStarted("NOT_STARTED"),
   running("RUNNING"),
@@ -12,16 +13,16 @@ enum StreamState implements pulumi.PulumiEnum<String> {
   starting("STARTING"),
   draining("DRAINING");
 
-  const StreamState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StreamState fromValue(String value) {
-    for (final item in StreamState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StreamState value: $value');
-  }
+  static StreamState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "NOT_STARTED" => .notStarted,
+    "RUNNING" => .running,
+    "PAUSED" => .paused,
+    "MAINTENANCE" => .maintenance,
+    "FAILED" => .failed,
+    "FAILED_PERMANENTLY" => .failedPermanently,
+    "STARTING" => .starting,
+    "DRAINING" => .draining,
+    _ => throw ArgumentError('Unknown StreamState value: $value'),
+  };
 }

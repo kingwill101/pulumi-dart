@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_arc_management_settings.dart';
 
 /// Azure arc settings for a business case.
-class AzureArcSettings {
+class const AzureArcSettings({
   /// AzureArc state indicates whether to include azure arc related costs in on-premises or not.
-  final pulumi.Input<dynamic> azureArcState;
+  required final pulumi.Input<dynamic> azureArcState,
+
   /// Gets Azure arc labour cost percentage.
-  final pulumi.Input<double?>? laborCostPercentage;
+  final pulumi.Input<double?>? laborCostPercentage,
+
   /// Management settings.
-  final pulumi.Input<AzureArcManagementSettings?>? managementSettings;
-
-  /// Creates a new [AzureArcSettings].
-  /// [azureArcState] AzureArc state indicates whether to include azure arc related costs in on-premises or not.
-  /// [laborCostPercentage] Gets Azure arc labour cost percentage.
-  /// [managementSettings] Management settings.
-  const AzureArcSettings({
-    required this.azureArcState,
-    this.laborCostPercentage,
-    this.managementSettings,
-  });
-
+  final pulumi.Input<AzureArcManagementSettings?>? managementSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureArcState': azureArcState,
       'laborCostPercentage': ?laborCostPercentage,
-      'managementSettings': ?pulumi.Input.mapOptionalInputValue<AzureArcManagementSettings, Map<String, dynamic>>(managementSettings, (value) => value.toMap()),
+      'managementSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            AzureArcManagementSettings,
+            Map<String, dynamic>
+          >(managementSettings, (value) => value.toMap()),
     };
   }
 
-  factory AzureArcSettings.fromMap(Map<String, dynamic> map) {
-    return AzureArcSettings(
-      azureArcState: pulumi.Input.fromValue(map['azureArcState']),
-      laborCostPercentage: (() { final guardedValue = map['laborCostPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      managementSettings: (() { final guardedValue = map['managementSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AzureArcManagementSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureArcState: pulumi.decodeInput(map['azureArcState'], (value) => value),
+      laborCostPercentage: pulumi.decodeOptionalInput(
+        map['laborCostPercentage'],
+        pulumi.decodeNumber,
+      ),
+      managementSettings: pulumi.decodeOptionalObjectInput(
+        map['managementSettings'],
+        AzureArcManagementSettings.fromMap,
+      ),
     );
   }
 }

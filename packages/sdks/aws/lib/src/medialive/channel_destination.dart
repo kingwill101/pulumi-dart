@@ -1,47 +1,79 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_destination_media_package_setting.dart';
 import 'channel_destination_multiplex_settings.dart';
 import 'channel_destination_setting.dart';
 
-class ChannelDestination {
+class const ChannelDestination({
   /// User-specified ID used in an output group or an output.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Destination settings for a MediaPackage output; one destination for both encoders. See `mediaPackageSettings` Block for details.
-  final pulumi.Input<List<ChannelDestinationMediaPackageSetting>?>? mediaPackageSettings;
+  final pulumi.Input<List<ChannelDestinationMediaPackageSetting>?>?
+  mediaPackageSettings,
+
   /// Destination settings for a Multiplex output; one destination for both encoders. See `multiplexSettings` Block for details.
-  final pulumi.Input<ChannelDestinationMultiplexSettings?>? multiplexSettings;
+  final pulumi.Input<ChannelDestinationMultiplexSettings?>? multiplexSettings,
+
   /// Destination settings for a standard output; one destination for each redundant encoder. See `settings` Block for details.
-  final pulumi.Input<List<ChannelDestinationSetting>?>? settings;
-
-  /// Creates a new [ChannelDestination].
-  /// [id] User-specified ID used in an output group or an output.
-  /// [mediaPackageSettings] Destination settings for a MediaPackage output; one destination for both encoders. See `mediaPackageSettings` Block for details.
-  /// [multiplexSettings] Destination settings for a Multiplex output; one destination for both encoders. See `multiplexSettings` Block for details.
-  /// [settings] Destination settings for a standard output; one destination for each redundant encoder. See `settings` Block for details.
-  const ChannelDestination({
-    required this.id,
-    this.mediaPackageSettings,
-    this.multiplexSettings,
-    this.settings,
-  });
-
+  final pulumi.Input<List<ChannelDestinationSetting>?>? settings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
-      'mediaPackageSettings': ?pulumi.Input.mapOptionalInputValue<List<ChannelDestinationMediaPackageSetting>, List<Map<String, dynamic>>>(mediaPackageSettings, (value) => pulumi.Input.encodeList<ChannelDestinationMediaPackageSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'multiplexSettings': ?pulumi.Input.mapOptionalInputValue<ChannelDestinationMultiplexSettings, Map<String, dynamic>>(multiplexSettings, (value) => value.toMap()),
-      'settings': ?pulumi.Input.mapOptionalInputValue<List<ChannelDestinationSetting>, List<Map<String, dynamic>>>(settings, (value) => pulumi.Input.encodeList<ChannelDestinationSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'mediaPackageSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ChannelDestinationMediaPackageSetting>,
+            List<Map<String, dynamic>>
+          >(
+            mediaPackageSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ChannelDestinationMediaPackageSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'multiplexSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ChannelDestinationMultiplexSettings,
+            Map<String, dynamic>
+          >(multiplexSettings, (value) => value.toMap()),
+      'settings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ChannelDestinationSetting>,
+            List<Map<String, dynamic>>
+          >(
+            settings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ChannelDestinationSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ChannelDestination.fromMap(Map<String, dynamic> map) {
-    return ChannelDestination(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      mediaPackageSettings: (() { final guardedValue = map['mediaPackageSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ChannelDestinationMediaPackageSetting>(guardedValue, (value) => ChannelDestinationMediaPackageSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      multiplexSettings: (() { final guardedValue = map['multiplexSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ChannelDestinationMultiplexSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ChannelDestinationSetting>(guardedValue, (value) => ChannelDestinationSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      mediaPackageSettings: pulumi.decodeOptionalInput(
+        map['mediaPackageSettings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChannelDestinationMediaPackageSetting.fromMap,
+        ),
+      ),
+      multiplexSettings: pulumi.decodeOptionalObjectInput(
+        map['multiplexSettings'],
+        ChannelDestinationMultiplexSettings.fromMap,
+      ),
+      settings: pulumi.decodeOptionalInput(
+        map['settings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelDestinationSetting.fromMap),
+      ),
     );
   }
 }

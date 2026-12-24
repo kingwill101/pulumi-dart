@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointConnectionLogOption {
-  final pulumi.Input<String> cloudwatchLogGroup;
-  final pulumi.Input<String> cloudwatchLogStream;
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetEndpointConnectionLogOption].
-  /// [cloudwatchLogGroup] Required.
-  /// [cloudwatchLogStream] Required.
-  /// [enabled] Required.
-  const GetEndpointConnectionLogOption({
-    required this.cloudwatchLogGroup,
-    required this.cloudwatchLogStream,
-    required this.enabled,
-  });
-
+class const GetEndpointConnectionLogOption({
+  required final pulumi.Input<String> cloudwatchLogGroup,
+  required final pulumi.Input<String> cloudwatchLogStream,
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLogGroup': cloudwatchLogGroup,
@@ -25,11 +15,17 @@ class GetEndpointConnectionLogOption {
     };
   }
 
-  factory GetEndpointConnectionLogOption.fromMap(Map<String, dynamic> map) {
-    return GetEndpointConnectionLogOption(
-      cloudwatchLogGroup: pulumi.Input.fromValue(map['cloudwatchLogGroup'] as String),
-      cloudwatchLogStream: pulumi.Input.fromValue(map['cloudwatchLogStream'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogGroup: pulumi.decodeInput(
+        map['cloudwatchLogGroup'],
+        pulumi.decodeString,
+      ),
+      cloudwatchLogStream: pulumi.decodeInput(
+        map['cloudwatchLogStream'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

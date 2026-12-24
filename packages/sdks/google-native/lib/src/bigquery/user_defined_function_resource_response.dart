@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is used for defining User Defined Function (UDF) resources only when using legacy SQL. Users of Standard SQL should leverage either DDL (e.g. CREATE [TEMPORARY] FUNCTION ... ) or the Routines API to define UDF resources. For additional information on migrating, see: https://cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#differences_in_user-defined_javascript_functions
-class UserDefinedFunctionResourceResponse {
+class const UserDefinedFunctionResourceResponse({
   /// [Pick one] An inline resource that contains code for a user-defined function (UDF). Providing a inline code resource is equivalent to providing a URI for a file containing the same code.
-  final pulumi.Input<String> inlineCode;
+  required final pulumi.Input<String> inlineCode,
+
   /// [Pick one] A code resource to load from a Google Cloud Storage URI (gs://bucket/path).
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [UserDefinedFunctionResourceResponse].
-  /// [inlineCode] [Pick one] An inline resource that contains code for a user-defined function (UDF). Providing a inline code resource is equivalent to providing a URI for a file containing the same code.
-  /// [resourceUri] [Pick one] A code resource to load from a Google Cloud Storage URI (gs://bucket/path).
-  const UserDefinedFunctionResourceResponse({
-    required this.inlineCode,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inlineCode': inlineCode,
@@ -24,10 +17,10 @@ class UserDefinedFunctionResourceResponse {
     };
   }
 
-  factory UserDefinedFunctionResourceResponse.fromMap(Map<String, dynamic> map) {
-    return UserDefinedFunctionResourceResponse(
-      inlineCode: pulumi.Input.fromValue(map['inlineCode'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inlineCode: pulumi.decodeInput(map['inlineCode'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

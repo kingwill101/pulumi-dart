@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a storage account connection.
-class StorageAccount {
+class const StorageAccount({
   /// The Azure Resource Manager ID of the storage account resource.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The storage account key.
-  final pulumi.Input<String> key;
-
-  /// Creates a new [StorageAccount].
-  /// [id] The Azure Resource Manager ID of the storage account resource.
-  /// [key] The storage account key.
-  const StorageAccount({
-    required this.id,
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'key': key,
-    };
+    return <String, dynamic>{'id': id, 'key': key};
   }
 
-  factory StorageAccount.fromMap(Map<String, dynamic> map) {
-    return StorageAccount(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
     );
   }
 }

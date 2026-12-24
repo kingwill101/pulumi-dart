@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpotInstanceRequestPrimaryNetworkInterface {
+class const SpotInstanceRequestPrimaryNetworkInterface({
   /// Whether the network interface will be deleted when the instance terminates.
-  final pulumi.Input<bool?>? deleteOnTermination;
+  final pulumi.Input<bool?>? deleteOnTermination,
+
   /// ID of the network interface to attach.
-  final pulumi.Input<String?>? networkInterfaceId;
-
-  /// Creates a new [SpotInstanceRequestPrimaryNetworkInterface].
-  /// [deleteOnTermination] Whether the network interface will be deleted when the instance terminates.
-  /// [networkInterfaceId] ID of the network interface to attach.
-  const SpotInstanceRequestPrimaryNetworkInterface({
-    this.deleteOnTermination,
-    this.networkInterfaceId,
-  });
-
+  final pulumi.Input<String?>? networkInterfaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOnTermination': ?deleteOnTermination,
@@ -23,10 +16,16 @@ class SpotInstanceRequestPrimaryNetworkInterface {
     };
   }
 
-  factory SpotInstanceRequestPrimaryNetworkInterface.fromMap(Map<String, dynamic> map) {
-    return SpotInstanceRequestPrimaryNetworkInterface(
-      deleteOnTermination: (() { final guardedValue = map['deleteOnTermination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      networkInterfaceId: (() { final guardedValue = map['networkInterfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOnTermination: pulumi.decodeOptionalInput(
+        map['deleteOnTermination'],
+        pulumi.decodeBool,
+      ),
+      networkInterfaceId: pulumi.decodeOptionalInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

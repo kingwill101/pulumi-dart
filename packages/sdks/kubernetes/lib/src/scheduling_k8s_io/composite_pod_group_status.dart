@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/condition.dart';
 
 /// CompositePodGroupStatus represents information about the status of a composite pod group.
-class CompositePodGroupStatus {
+class const CompositePodGroupStatus({
   /// conditions represent the latest observations of the CompositePodGroup's state.
   ///
   /// Known condition types: - "CompositePodGroupInitiallyScheduled": Indicates whether the overall scheduling requirement
@@ -24,23 +25,30 @@ class CompositePodGroupStatus {
   ///
   /// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
   /// to free up capacity for higher-priority preemptors.
-  final pulumi.Input<List<Condition>?>? conditions;
-
-  /// Creates a new [CompositePodGroupStatus].
-  /// [conditions] conditions represent the latest observations of the CompositePodGroup's state.
-  const CompositePodGroupStatus({
-    this.conditions,
-  });
-
+  final pulumi.Input<List<Condition>?>? conditions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'conditions': ?pulumi.Input.mapOptionalInputValue<List<Condition>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<Condition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'conditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Condition>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) => pulumi.Input.encodeList<Condition, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory CompositePodGroupStatus.fromMap(Map<String, dynamic> map) {
-    return CompositePodGroupStatus(
-      conditions: (() { final guardedValue = map['conditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Condition>(guardedValue, (value) => Condition.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditions: pulumi.decodeOptionalInput(
+        map['conditions'],
+        (value) => pulumi.decodeObjectList(value, Condition.fromMap),
+      ),
     );
   }
 }

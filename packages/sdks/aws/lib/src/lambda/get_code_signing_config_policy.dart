@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCodeSigningConfigPolicy {
+class const GetCodeSigningConfigPolicy({
   /// Code signing configuration policy for deployment validation failure. Valid values: `Warn`, `Enforce`.
-  final pulumi.Input<String> untrustedArtifactOnDeployment;
-
-  /// Creates a new [GetCodeSigningConfigPolicy].
-  /// [untrustedArtifactOnDeployment] Code signing configuration policy for deployment validation failure. Valid values: `Warn`, `Enforce`.
-  const GetCodeSigningConfigPolicy({
-    required this.untrustedArtifactOnDeployment,
-  });
-
+  required final pulumi.Input<String> untrustedArtifactOnDeployment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'untrustedArtifactOnDeployment': untrustedArtifactOnDeployment,
     };
   }
 
-  factory GetCodeSigningConfigPolicy.fromMap(Map<String, dynamic> map) {
-    return GetCodeSigningConfigPolicy(
-      untrustedArtifactOnDeployment: pulumi.Input.fromValue(map['untrustedArtifactOnDeployment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      untrustedArtifactOnDeployment: pulumi.decodeInput(
+        map['untrustedArtifactOnDeployment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

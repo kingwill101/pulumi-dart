@@ -1,69 +1,83 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slo_basic_sli_availability.dart';
 import 'slo_basic_sli_latency.dart';
 
-class SloBasicSli {
+class const SloBasicSli({
   /// Availability based SLI, dervied from count of requests made to this service that return successfully.
   /// Structure is documented below.
-  final pulumi.Input<SloBasicSliAvailability?>? availability;
+  final pulumi.Input<SloBasicSliAvailability?>? availability,
+
   /// Parameters for a latency threshold SLI.
   /// Structure is documented below.
-  final pulumi.Input<SloBasicSliLatency?>? latency;
+  final pulumi.Input<SloBasicSliLatency?>? latency,
+
   /// An optional set of locations to which this SLI is relevant.
   /// Telemetry from other locations will not be used to calculate
   /// performance for this SLI. If omitted, this SLI applies to all
   /// locations in which the Service has activity. For service types
   /// that don't support breaking down by location, setting this
   /// field will result in an error.
-  final pulumi.Input<List<String>?>? locations;
+  final pulumi.Input<List<String>?>? locations,
+
   /// An optional set of RPCs to which this SLI is relevant.
   /// Telemetry from other methods will not be used to calculate
   /// performance for this SLI. If omitted, this SLI applies to all
   /// the Service's methods. For service types that don't support
   /// breaking down by method, setting this field will result in an
   /// error.
-  final pulumi.Input<List<String>?>? methods;
+  final pulumi.Input<List<String>?>? methods,
+
   /// The set of API versions to which this SLI is relevant.
   /// Telemetry from other API versions will not be used to
   /// calculate performance for this SLI. If omitted,
   /// this SLI applies to all API versions. For service types
   /// that don't support breaking down by version, setting this
   /// field will result in an error.
-  final pulumi.Input<List<String>?>? versions;
-
-  /// Creates a new [SloBasicSli].
-  /// [availability] Availability based SLI, dervied from count of requests made to this service that return successfully.
-  /// [latency] Parameters for a latency threshold SLI.
-  /// [locations] An optional set of locations to which this SLI is relevant.
-  /// [methods] An optional set of RPCs to which this SLI is relevant.
-  /// [versions] The set of API versions to which this SLI is relevant.
-  const SloBasicSli({
-    this.availability,
-    this.latency,
-    this.locations,
-    this.methods,
-    this.versions,
-  });
-
+  final pulumi.Input<List<String>?>? versions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'availability': ?pulumi.Input.mapOptionalInputValue<SloBasicSliAvailability, Map<String, dynamic>>(availability, (value) => value.toMap()),
-      'latency': ?pulumi.Input.mapOptionalInputValue<SloBasicSliLatency, Map<String, dynamic>>(latency, (value) => value.toMap()),
+      'availability':
+          ?pulumi.Input.mapOptionalInputValue<
+            SloBasicSliAvailability,
+            Map<String, dynamic>
+          >(availability, (value) => value.toMap()),
+      'latency':
+          ?pulumi.Input.mapOptionalInputValue<
+            SloBasicSliLatency,
+            Map<String, dynamic>
+          >(latency, (value) => value.toMap()),
       'locations': ?locations,
       'methods': ?methods,
       'versions': ?versions,
     };
   }
 
-  factory SloBasicSli.fromMap(Map<String, dynamic> map) {
-    return SloBasicSli(
-      availability: (() { final guardedValue = map['availability']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SloBasicSliAvailability.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      latency: (() { final guardedValue = map['latency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SloBasicSliLatency.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      locations: (() { final guardedValue = map['locations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      methods: (() { final guardedValue = map['methods']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      versions: (() { final guardedValue = map['versions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availability: pulumi.decodeOptionalObjectInput(
+        map['availability'],
+        SloBasicSliAvailability.fromMap,
+      ),
+      latency: pulumi.decodeOptionalObjectInput(
+        map['latency'],
+        SloBasicSliLatency.fromMap,
+      ),
+      locations: pulumi.decodeOptionalInput(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      methods: pulumi.decodeOptionalInput(
+        map['methods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      versions: pulumi.decodeOptionalInput(
+        map['versions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

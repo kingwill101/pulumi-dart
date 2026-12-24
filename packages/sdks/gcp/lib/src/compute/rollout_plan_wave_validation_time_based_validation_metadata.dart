@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RolloutPlanWaveValidationTimeBasedValidationMetadata {
+class const RolloutPlanWaveValidationTimeBasedValidationMetadata({
   /// The duration that the system waits in between waves. This wait starts
   /// after all changes in the wave are rolled out.
-  final pulumi.Input<String?>? waitDuration;
-
-  /// Creates a new [RolloutPlanWaveValidationTimeBasedValidationMetadata].
-  /// [waitDuration] The duration that the system waits in between waves. This wait starts
-  const RolloutPlanWaveValidationTimeBasedValidationMetadata({
-    this.waitDuration,
-  });
-
+  final pulumi.Input<String?>? waitDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'waitDuration': ?waitDuration,
-    };
+    return <String, dynamic>{'waitDuration': ?waitDuration};
   }
 
-  factory RolloutPlanWaveValidationTimeBasedValidationMetadata.fromMap(Map<String, dynamic> map) {
-    return RolloutPlanWaveValidationTimeBasedValidationMetadata(
-      waitDuration: (() { final guardedValue = map['waitDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      waitDuration: pulumi.decodeOptionalInput(
+        map['waitDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

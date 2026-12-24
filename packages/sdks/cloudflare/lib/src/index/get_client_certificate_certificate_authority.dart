@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClientCertificateCertificateAuthority {
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetClientCertificateCertificateAuthority].
-  /// [id] Required.
-  /// [name] Required.
-  const GetClientCertificateCertificateAuthority({
-    required this.id,
-    required this.name,
-  });
-
+class const GetClientCertificateCertificateAuthority({
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'id': id, 'name': name};
   }
 
-  factory GetClientCertificateCertificateAuthority.fromMap(Map<String, dynamic> map) {
-    return GetClientCertificateCertificateAuthority(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter {
+class const AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter({
   /// Description of the parameter. Helps the foundation model determine how to elicit the parameters from the user.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the parameter.
   ///
   /// **Note:** The argument name `mapBlockKey` may seem out of context, but is necessary for backward compatibility reasons in the provider.
-  final pulumi.Input<String> mapBlockKey;
+  required final pulumi.Input<String> mapBlockKey,
+
   /// Whether to require the parameter for the agent to complete the function for action group invocation.
-  final pulumi.Input<bool?>? required;
+  final pulumi.Input<bool?>? required,
+
   /// Data type of the parameter. Valid values: `string`, `number`, `integer`, `boolean`, `array`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter].
-  /// [description] Description of the parameter. Helps the foundation model determine how to elicit the parameters from the user.
-  /// [mapBlockKey] Name of the parameter.
-  /// [required] Whether to require the parameter for the agent to complete the function for action group invocation.
-  /// [type] Data type of the parameter. Valid values: `string`, `number`, `integer`, `boolean`, `array`.
-  const AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter({
-    this.description,
-    required this.mapBlockKey,
-    this.required,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -35,12 +26,15 @@ class AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter {
     };
   }
 
-  factory AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter.fromMap(Map<String, dynamic> map) {
-    return AgentAgentActionGroupFunctionSchemaMemberFunctionsFunctionParameter(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mapBlockKey: pulumi.Input.fromValue(map['mapBlockKey'] as String),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      mapBlockKey: pulumi.decodeInput(map['mapBlockKey'], pulumi.decodeString),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_service_args.dart';
 import 'get_app_service_plan_args.dart';
 import 'get_app_service_plan_result.dart';
@@ -173,11 +174,13 @@ pulumi.Output<GetAppServiceResult> getAppServiceOutput(
   GetAppServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getAppService:getAppService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getAppService:getAppService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppServiceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
@@ -325,11 +328,13 @@ pulumi.Output<GetAppServicePlanResult> getAppServicePlanOutput(
   GetAppServicePlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getAppServicePlan:getAppServicePlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppServicePlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getAppServicePlan:getAppServicePlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppServicePlanResult.fromMap);
 }
 
 /// Use this data source to access information about an App Service Certificate.
@@ -483,11 +488,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Use this data source to access information about an existing App Service Certificate Order.
@@ -641,11 +648,13 @@ pulumi.Output<GetCertificateOrderResult> getCertificateOrderOutput(
   GetCertificateOrderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getCertificateOrder:getCertificateOrder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateOrderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getCertificateOrder:getCertificateOrder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateOrderResult.fromMap);
 }
 
 /// Use this data source to access information about an existing 3rd Generation (v3) App Service Environment.
@@ -799,11 +808,13 @@ pulumi.Output<GetEnvironmentV3Result> getEnvironmentV3Output(
   GetEnvironmentV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getEnvironmentV3:getEnvironmentV3',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getEnvironmentV3:getEnvironmentV3',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentV3Result.fromMap);
 }
 
 /// Use this data source to access information about a Function App.
@@ -937,11 +948,13 @@ pulumi.Output<GetFunctionAppResult> getFunctionAppOutput(
   GetFunctionAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getFunctionApp:getFunctionApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getFunctionApp:getFunctionApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionAppResult.fromMap);
 }
 
 /// Use this data source to fetch the Host Keys of an existing Function App
@@ -1081,11 +1094,13 @@ pulumi.Output<GetFunctionAppHostKeysResult> getFunctionAppHostKeysOutput(
   GetFunctionAppHostKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getFunctionAppHostKeys:getFunctionAppHostKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionAppHostKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getFunctionAppHostKeys:getFunctionAppHostKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionAppHostKeysResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Linux Function App.
@@ -1239,11 +1254,13 @@ pulumi.Output<GetLinuxFunctionAppResult> getLinuxFunctionAppOutput(
   GetLinuxFunctionAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getLinuxFunctionApp:getLinuxFunctionApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinuxFunctionAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getLinuxFunctionApp:getLinuxFunctionApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinuxFunctionAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Linux Web App.
@@ -1397,11 +1414,13 @@ pulumi.Output<GetLinuxWebAppResult> getLinuxWebAppOutput(
   GetLinuxWebAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getLinuxWebApp:getLinuxWebApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinuxWebAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getLinuxWebApp:getLinuxWebApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinuxWebAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Service Plan.
@@ -1555,11 +1574,13 @@ pulumi.Output<GetServicePlanResult> getServicePlanOutput(
   GetServicePlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getServicePlan:getServicePlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getServicePlan:getServicePlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePlanResult.fromMap);
 }
 
 /// Use this data source to access information about an existing App Service Source Control Token.
@@ -1708,11 +1729,13 @@ pulumi.Output<GetSourceControlTokenResult> getSourceControlTokenOutput(
   GetSourceControlTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getSourceControlToken:getSourceControlToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceControlTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getSourceControlToken:getSourceControlToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceControlTokenResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Static Web App.
@@ -1852,11 +1875,13 @@ pulumi.Output<GetStaticWebAppResult> getStaticWebAppOutput(
   GetStaticWebAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getStaticWebApp:getStaticWebApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStaticWebAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getStaticWebApp:getStaticWebApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStaticWebAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Windows Function App.
@@ -2010,11 +2035,13 @@ pulumi.Output<GetWindowsFunctionAppResult> getWindowsFunctionAppOutput(
   GetWindowsFunctionAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getWindowsFunctionApp:getWindowsFunctionApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWindowsFunctionAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getWindowsFunctionApp:getWindowsFunctionApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWindowsFunctionAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Windows Web App.
@@ -2168,9 +2195,11 @@ pulumi.Output<GetWindowsWebAppResult> getWindowsWebAppOutput(
   GetWindowsWebAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appservice/getWindowsWebApp:getWindowsWebApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWindowsWebAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appservice/getWindowsWebApp:getWindowsWebApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWindowsWebAppResult.fromMap);
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAclPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_memorystore_get_acl_policy_get_acl_policy_args_doc}
-class GetAclPolicyArgs {
+class const GetAclPolicyArgs({
   /// The logical name of the ACL Policy in the customer project.
-  final pulumi.Input<String> aclPolicyId;
+  required final pulumi.Input<String> aclPolicyId,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAclPolicyArgs].
-  /// [aclPolicyId] The logical name of the ACL Policy in the customer project.
-  /// [location] Resource ID segment making up resource `name`. It identifies the resource within its parent collection.
-  /// [project] The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  const GetAclPolicyArgs({
-    required this.aclPolicyId,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aclPolicyId': aclPolicyId,
@@ -32,11 +24,14 @@ class GetAclPolicyArgs {
     };
   }
 
-  factory GetAclPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAclPolicyArgs(
-      aclPolicyId: pulumi.Input.fromValue(map['aclPolicyId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aclPolicyId: pulumi.decodeInput(map['aclPolicyId'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

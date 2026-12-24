@@ -2,41 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate {
+class const GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate({
   /// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0
   /// to specify a year by itself or a year and month where the day isn't
   /// significant.
-  final pulumi.Input<int> day;
+  required final pulumi.Input<int> day,
+
   /// Month of a year. Must be from 1 to 12, or 0 to specify a year without a
   /// month and day.
-  final pulumi.Input<int> month;
+  required final pulumi.Input<int> month,
+
   /// Year of the date. Must be from 1 to 9999, or 0 to specify a date without
   /// a year.
-  final pulumi.Input<int> year;
-
-  /// Creates a new [GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate].
-  /// [day] Day of a month. Must be from 1 to 31 and valid for the year and month, or 0
-  /// [month] Month of a year. Must be from 1 to 12, or 0 to specify a year without a
-  /// [year] Year of the date. Must be from 1 to 9999, or 0 to specify a date without
-  const GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate({
-    required this.day,
-    required this.month,
-    required this.year,
-  });
-
+  required final pulumi.Input<int> year,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'day': day,
-      'month': month,
-      'year': year,
-    };
+    return <String, dynamic>{'day': day, 'month': month, 'year': year};
   }
 
-  factory GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate.fromMap(Map<String, dynamic> map) {
-    return GetInstanceMaintenancePolicyMaintenanceExclusionWindowStartDate(
-      day: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['day'])),
-      month: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['month'])),
-      year: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['year'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      day: pulumi.decodeInput(map['day'], pulumi.decodeInt),
+      month: pulumi.decodeInput(map['month'], pulumi.decodeInt),
+      year: pulumi.decodeInput(map['year'], pulumi.decodeInt),
     );
   }
 }

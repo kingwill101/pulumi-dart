@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification for vertex dataset resources.
-class GoogleCloudDatacatalogV1VertexDatasetSpecResponse {
+class const GoogleCloudDatacatalogV1VertexDatasetSpecResponse({
   /// The number of DataItems in this Dataset. Only apply for non-structured Dataset.
-  final pulumi.Input<String> dataItemCount;
+  required final pulumi.Input<String> dataItemCount,
+
   /// Type of the dataset.
-  final pulumi.Input<String> dataType;
-
-  /// Creates a new [GoogleCloudDatacatalogV1VertexDatasetSpecResponse].
-  /// [dataItemCount] The number of DataItems in this Dataset. Only apply for non-structured Dataset.
-  /// [dataType] Type of the dataset.
-  const GoogleCloudDatacatalogV1VertexDatasetSpecResponse({
-    required this.dataItemCount,
-    required this.dataType,
-  });
-
+  required final pulumi.Input<String> dataType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataItemCount': dataItemCount,
@@ -24,10 +17,13 @@ class GoogleCloudDatacatalogV1VertexDatasetSpecResponse {
     };
   }
 
-  factory GoogleCloudDatacatalogV1VertexDatasetSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1VertexDatasetSpecResponse(
-      dataItemCount: pulumi.Input.fromValue(map['dataItemCount'] as String),
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataItemCount: pulumi.decodeInput(
+        map['dataItemCount'],
+        pulumi.decodeString,
+      ),
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
     );
   }
 }

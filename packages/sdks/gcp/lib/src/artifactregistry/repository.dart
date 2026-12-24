@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_args.dart';
 import 'repository_cleanup_policy.dart';
 import 'repository_docker_config.dart';
@@ -5569,11 +5570,14 @@ class Repository extends pulumi.CustomResource {
   /// unique within a repository and be under 128 characters in length.
   /// Structure is documented below.
   late final pulumi.Output<List<RepositoryCleanupPolicy>?> cleanupPolicies;
+
   /// If true, the cleanup pipeline is prevented from deleting versions in this
   /// repository.
   late final pulumi.Output<bool?> cleanupPolicyDryRun;
+
   /// The time when the repository was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5581,26 +5585,33 @@ class Repository extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-provided description of the repository.
   late final pulumi.Output<String?> description;
+
   /// If this is true, an unspecified repo type will be treated as error rather
   /// than defaulting to standard.
   late final pulumi.Output<bool?> disallowUnspecifiedMode;
+
   /// Docker repository config contains repository level configuration for the repositories of docker type.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryDockerConfig?> dockerConfig;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The format of packages that are stored in the repository. Supported formats
   /// can be found [here](https://cloud.google.com/artifact-registry/docs/supported-formats).
   /// You can only create alpha formats if you are a member of the
   /// [alpha user group](https://cloud.google.com/artifact-registry/docs/supported-formats#alpha-access).
   late final pulumi.Output<String> format;
+
   /// The Cloud KMS resource name of the customer managed encryption key that’s
   /// used to encrypt the contents of the Repository. Has the form:
   /// `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`.
   /// This value may not be changed after the Repository has been created.
   late final pulumi.Output<String?> kmsKeyName;
+
   /// Labels with user-defined metadata.
   /// This field may contain up to 64 entries. Label keys and values may be no
   /// longer than 63 characters. Label keys must begin with a lowercase letter
@@ -5610,6 +5621,7 @@ class Repository extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The name of the repository's location. In addition to specific regions,
   /// special values for multi-region locations are `asia`, `europe`, and `us`.
   /// See [here](https://cloud.google.com/artifact-registry/docs/repositories/repo-locations),
@@ -5617,43 +5629,58 @@ class Repository extends pulumi.CustomResource {
   /// gcp.artifactregistry.getLocations
   /// data source for possible values.
   late final pulumi.Output<String> location;
+
   /// MavenRepositoryConfig is maven related repository details.
   /// Provides additional configuration details for repositories of the maven
   /// format type.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryMavenConfig?> mavenConfig;
+
   /// The mode configures the repository to serve artifacts from different sources.
   /// Default value is `STANDARD_REPOSITORY`.
   /// Possible values are: `STANDARD_REPOSITORY`, `VIRTUAL_REPOSITORY`, `REMOTE_REPOSITORY`.
   late final pulumi.Output<String?> mode;
+
   /// The name of the repository, for example:
   /// "repo1"
   late final pulumi.Output<String> name;
+
   /// Configuration for platform logs.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryPlatformLogsConfig?> platformLogsConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The repository endpoint, for example: us-docker.pkg.dev/my-proj/my-repo.
   late final pulumi.Output<String> registryUri;
+
   /// Configuration specific for a Remote Repository.
   /// Structure is documented below.
-  late final pulumi.Output<RepositoryRemoteRepositoryConfig?> remoteRepositoryConfig;
+  late final pulumi.Output<RepositoryRemoteRepositoryConfig?>
+  remoteRepositoryConfig;
+
   /// The last part of the repository name, for example:
   /// "repo1"
   late final pulumi.Output<String> repositoryId;
+
   /// The time when the repository was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// Configuration specific for a Virtual Repository.
   /// Structure is documented below.
-  late final pulumi.Output<RepositoryVirtualRepositoryConfig?> virtualRepositoryConfig;
+  late final pulumi.Output<RepositoryVirtualRepositoryConfig?>
+  virtualRepositoryConfig;
+
   /// Configuration for vulnerability scanning of artifacts stored in this repository.
   /// Structure is documented below.
-  late final pulumi.Output<RepositoryVulnerabilityScanningConfig> vulnerabilityScanningConfig;
+  late final pulumi.Output<RepositoryVulnerabilityScanningConfig>
+  vulnerabilityScanningConfig;
 
   /// Creates a new [Repository].
   /// [name] The Pulumi resource name.
@@ -5664,36 +5691,97 @@ class Repository extends pulumi.CustomResource {
     RepositoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:artifactregistry/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>('cleanupPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryCleanupPolicy>(guardedValue, (value) => RepositoryCleanupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:artifactregistry/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>(
+      'cleanupPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryCleanupPolicy.fromMap),
+      ),
+    );
     cleanupPolicyDryRun = registerOutput<bool?>('cleanupPolicyDryRun');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disallowUnspecifiedMode = registerOutput<bool?>('disallowUnspecifiedMode');
-    dockerConfig = registerOutput<RepositoryDockerConfig?>('dockerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryDockerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dockerConfig = registerOutput<RepositoryDockerConfig?>(
+      'dockerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryDockerConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     format = registerOutput<String>('format');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mavenConfig = registerOutput<RepositoryMavenConfig?>('mavenConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryMavenConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mavenConfig = registerOutput<RepositoryMavenConfig?>(
+      'mavenConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryMavenConfig.fromMap),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     registryUri = registerOutput<String>('registryUri');
-    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>('remoteRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryRemoteRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>(
+      'remoteRepositoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryRemoteRepositoryConfig.fromMap,
+      ),
+    );
     repositoryId = registerOutput<String>('repositoryId');
     updateTime = registerOutput<String>('updateTime');
-    virtualRepositoryConfig = registerOutput<RepositoryVirtualRepositoryConfig?>('virtualRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVirtualRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vulnerabilityScanningConfig = registerOutput<RepositoryVulnerabilityScanningConfig>('vulnerabilityScanningConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVulnerabilityScanningConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualRepositoryConfig =
+        registerOutput<RepositoryVirtualRepositoryConfig?>(
+          'virtualRepositoryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVirtualRepositoryConfig.fromMap,
+          ),
+        );
+    vulnerabilityScanningConfig =
+        registerOutput<RepositoryVulnerabilityScanningConfig>(
+          'vulnerabilityScanningConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVulnerabilityScanningConfig.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [Repository] resource's state with the given [name] and [id].
@@ -5715,35 +5803,96 @@ class Repository extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:artifactregistry/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>('cleanupPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryCleanupPolicy>(guardedValue, (value) => RepositoryCleanupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:artifactregistry/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>(
+      'cleanupPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryCleanupPolicy.fromMap),
+      ),
+    );
     cleanupPolicyDryRun = registerOutput<bool?>('cleanupPolicyDryRun');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disallowUnspecifiedMode = registerOutput<bool?>('disallowUnspecifiedMode');
-    dockerConfig = registerOutput<RepositoryDockerConfig?>('dockerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryDockerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dockerConfig = registerOutput<RepositoryDockerConfig?>(
+      'dockerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryDockerConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     format = registerOutput<String>('format');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mavenConfig = registerOutput<RepositoryMavenConfig?>('mavenConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryMavenConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mavenConfig = registerOutput<RepositoryMavenConfig?>(
+      'mavenConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryMavenConfig.fromMap),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     registryUri = registerOutput<String>('registryUri');
-    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>('remoteRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryRemoteRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>(
+      'remoteRepositoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryRemoteRepositoryConfig.fromMap,
+      ),
+    );
     repositoryId = registerOutput<String>('repositoryId');
     updateTime = registerOutput<String>('updateTime');
-    virtualRepositoryConfig = registerOutput<RepositoryVirtualRepositoryConfig?>('virtualRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVirtualRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vulnerabilityScanningConfig = registerOutput<RepositoryVulnerabilityScanningConfig>('vulnerabilityScanningConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVulnerabilityScanningConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualRepositoryConfig =
+        registerOutput<RepositoryVirtualRepositoryConfig?>(
+          'virtualRepositoryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVirtualRepositoryConfig.fromMap,
+          ),
+        );
+    vulnerabilityScanningConfig =
+        registerOutput<RepositoryVulnerabilityScanningConfig>(
+          'vulnerabilityScanningConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVulnerabilityScanningConfig.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Repository] resource.
@@ -5753,32 +5902,93 @@ class Repository extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>('cleanupPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryCleanupPolicy>(guardedValue, (value) => RepositoryCleanupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    cleanupPolicies = registerOutput<List<RepositoryCleanupPolicy>?>(
+      'cleanupPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RepositoryCleanupPolicy.fromMap),
+      ),
+    );
     cleanupPolicyDryRun = registerOutput<bool?>('cleanupPolicyDryRun');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disallowUnspecifiedMode = registerOutput<bool?>('disallowUnspecifiedMode');
-    dockerConfig = registerOutput<RepositoryDockerConfig?>('dockerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryDockerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dockerConfig = registerOutput<RepositoryDockerConfig?>(
+      'dockerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryDockerConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     format = registerOutput<String>('format');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mavenConfig = registerOutput<RepositoryMavenConfig?>('mavenConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryMavenConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mavenConfig = registerOutput<RepositoryMavenConfig?>(
+      'mavenConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryMavenConfig.fromMap),
+    );
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String>('name');
-    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>('platformLogsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryPlatformLogsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    platformLogsConfig = registerOutput<RepositoryPlatformLogsConfig?>(
+      'platformLogsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryPlatformLogsConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     registryUri = registerOutput<String>('registryUri');
-    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>('remoteRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryRemoteRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteRepositoryConfig = registerOutput<RepositoryRemoteRepositoryConfig?>(
+      'remoteRepositoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryRemoteRepositoryConfig.fromMap,
+      ),
+    );
     repositoryId = registerOutput<String>('repositoryId');
     updateTime = registerOutput<String>('updateTime');
-    virtualRepositoryConfig = registerOutput<RepositoryVirtualRepositoryConfig?>('virtualRepositoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVirtualRepositoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vulnerabilityScanningConfig = registerOutput<RepositoryVulnerabilityScanningConfig>('vulnerabilityScanningConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryVulnerabilityScanningConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualRepositoryConfig =
+        registerOutput<RepositoryVirtualRepositoryConfig?>(
+          'virtualRepositoryConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVirtualRepositoryConfig.fromMap,
+          ),
+        );
+    vulnerabilityScanningConfig =
+        registerOutput<RepositoryVulnerabilityScanningConfig>(
+          'vulnerabilityScanningConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryVulnerabilityScanningConfig.fromMap,
+          ),
+        );
   }
 }

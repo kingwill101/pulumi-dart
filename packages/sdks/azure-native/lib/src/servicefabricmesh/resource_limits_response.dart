@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This type describes the resource limits for a given container. It describes the most amount of resources a container is allowed to use before being restarted.
-class ResourceLimitsResponse {
+class const ResourceLimitsResponse({
   /// CPU limits in cores. At present, only full cores are supported.
-  final pulumi.Input<double?>? cpu;
+  final pulumi.Input<double?>? cpu,
+
   /// The memory limit in GB.
-  final pulumi.Input<double?>? memoryInGB;
-
-  /// Creates a new [ResourceLimitsResponse].
-  /// [cpu] CPU limits in cores. At present, only full cores are supported.
-  /// [memoryInGB] The memory limit in GB.
-  const ResourceLimitsResponse({
-    this.cpu,
-    this.memoryInGB,
-  });
-
+  final pulumi.Input<double?>? memoryInGB,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': ?cpu,
-      'memoryInGB': ?memoryInGB,
-    };
+    return <String, dynamic>{'cpu': ?cpu, 'memoryInGB': ?memoryInGB};
   }
 
-  factory ResourceLimitsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceLimitsResponse(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      memoryInGB: (() { final guardedValue = map['memoryInGB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeNumber),
+      memoryInGB: pulumi.decodeOptionalInput(
+        map['memoryInGB'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

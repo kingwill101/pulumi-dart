@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrganizationDelegatedAdminAccount.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtrail_organization_delegated_admin_account_organization_delegated_admin_account_args_doc}
-class OrganizationDelegatedAdminAccountArgs {
+class const OrganizationDelegatedAdminAccountArgs({
   /// An organization member account ID that you want to designate as a delegated administrator.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [OrganizationDelegatedAdminAccountArgs].
-  /// [accountId] An organization member account ID that you want to designate as a delegated administrator.
-  const OrganizationDelegatedAdminAccountArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory OrganizationDelegatedAdminAccountArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationDelegatedAdminAccountArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

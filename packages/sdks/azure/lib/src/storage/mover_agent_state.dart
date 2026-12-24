@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering MoverAgent resources.
-class MoverAgentState {
+class const MoverAgentState({
   /// Specifies the fully qualified ID of the Hybrid Compute resource for the Storage Mover Agent. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? arcVirtualMachineId;
+  final pulumi.Input<String?>? arcVirtualMachineId,
+
   /// Specifies the Hybrid Compute resource's unique SMBIOS ID. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? arcVirtualMachineUuid;
+  final pulumi.Input<String?>? arcVirtualMachineUuid,
+
   /// Specifies a description for this Storage Mover Agent.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the name which should be used for this Storage Mover Agent. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the Storage Mover that this Agent should be connected to. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? storageMoverId;
-
-  /// Creates a new [MoverAgentState].
-  /// [arcVirtualMachineId] Specifies the fully qualified ID of the Hybrid Compute resource for the Storage Mover Agent. Changing this forces a new resource to be created.
-  /// [arcVirtualMachineUuid] Specifies the Hybrid Compute resource's unique SMBIOS ID. Changing this forces a new resource to be created.
-  /// [description] Specifies a description for this Storage Mover Agent.
-  /// [name] Specifies the name which should be used for this Storage Mover Agent. Changing this forces a new resource to be created.
-  /// [storageMoverId] Specifies the ID of the Storage Mover that this Agent should be connected to. Changing this forces a new resource to be created.
-  const MoverAgentState({
-    this.arcVirtualMachineId,
-    this.arcVirtualMachineUuid,
-    this.description,
-    this.name,
-    this.storageMoverId,
-  });
-
+  final pulumi.Input<String?>? storageMoverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arcVirtualMachineId': ?arcVirtualMachineId,
@@ -39,13 +29,25 @@ class MoverAgentState {
     };
   }
 
-  factory MoverAgentState.fromMap(Map<String, dynamic> map) {
-    return MoverAgentState(
-      arcVirtualMachineId: (() { final guardedValue = map['arcVirtualMachineId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arcVirtualMachineUuid: (() { final guardedValue = map['arcVirtualMachineUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageMoverId: (() { final guardedValue = map['storageMoverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arcVirtualMachineId: pulumi.decodeOptionalInput(
+        map['arcVirtualMachineId'],
+        pulumi.decodeString,
+      ),
+      arcVirtualMachineUuid: pulumi.decodeOptionalInput(
+        map['arcVirtualMachineUuid'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      storageMoverId: pulumi.decodeOptionalInput(
+        map['storageMoverId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

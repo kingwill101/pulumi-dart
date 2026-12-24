@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionOriginS3OriginConfig {
+class const DistributionOriginS3OriginConfig({
   /// The CloudFront origin access identity to associate with the origin.
-  final pulumi.Input<String> originAccessIdentity;
-
-  /// Creates a new [DistributionOriginS3OriginConfig].
-  /// [originAccessIdentity] The CloudFront origin access identity to associate with the origin.
-  const DistributionOriginS3OriginConfig({
-    required this.originAccessIdentity,
-  });
-
+  required final pulumi.Input<String> originAccessIdentity,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'originAccessIdentity': originAccessIdentity,
-    };
+    return <String, dynamic>{'originAccessIdentity': originAccessIdentity};
   }
 
-  factory DistributionOriginS3OriginConfig.fromMap(Map<String, dynamic> map) {
-    return DistributionOriginS3OriginConfig(
-      originAccessIdentity: pulumi.Input.fromValue(map['originAccessIdentity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      originAccessIdentity: pulumi.decodeInput(
+        map['originAccessIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

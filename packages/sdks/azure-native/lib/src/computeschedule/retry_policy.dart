@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The retry policy for the user request
-class RetryPolicy {
+class const RetryPolicy({
   /// Retry count for user request
-  final pulumi.Input<int?>? retryCount;
+  final pulumi.Input<int?>? retryCount,
+
   /// Retry window in minutes for user request
-  final pulumi.Input<int?>? retryWindowInMinutes;
-
-  /// Creates a new [RetryPolicy].
-  /// [retryCount] Retry count for user request
-  /// [retryWindowInMinutes] Retry window in minutes for user request
-  const RetryPolicy({
-    this.retryCount,
-    this.retryWindowInMinutes,
-  });
-
+  final pulumi.Input<int?>? retryWindowInMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'retryCount': ?retryCount,
@@ -24,10 +17,16 @@ class RetryPolicy {
     };
   }
 
-  factory RetryPolicy.fromMap(Map<String, dynamic> map) {
-    return RetryPolicy(
-      retryCount: (() { final guardedValue = map['retryCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      retryWindowInMinutes: (() { final guardedValue = map['retryWindowInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retryCount: pulumi.decodeOptionalInput(
+        map['retryCount'],
+        pulumi.decodeInt,
+      ),
+      retryWindowInMinutes: pulumi.decodeOptionalInput(
+        map['retryWindowInMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'mutating_admission_policy_patch_args.dart';
 import 'mutating_admission_policy_spec_patch.dart';
@@ -10,13 +11,17 @@ import 'mutating_admission_policy_spec_patch.dart';
 /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
 /// MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
-class MutatingAdmissionPolicyPatchAdmissionregistrationK8sIoV1 extends pulumi.CustomResource {
+class MutatingAdmissionPolicyPatchAdmissionregistrationK8sIoV1
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// spec defines the desired behavior of the MutatingAdmissionPolicy.
   late final pulumi.Output<MutatingAdmissionPolicySpecPatch?> spec;
 
@@ -29,15 +34,25 @@ class MutatingAdmissionPolicyPatchAdmissionregistrationK8sIoV1 extends pulumi.Cu
     MutatingAdmissionPolicyPatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:admissionregistration.k8s.io/v1:MutatingAdmissionPolicyPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:admissionregistration.k8s.io/v1:MutatingAdmissionPolicyPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<MutatingAdmissionPolicySpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MutatingAdmissionPolicySpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<MutatingAdmissionPolicySpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MutatingAdmissionPolicySpecPatch.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MutatingAdmissionPolicyPatchAdmissionregistrationK8sIoV1] resource.
@@ -51,7 +66,17 @@ class MutatingAdmissionPolicyPatchAdmissionregistrationK8sIoV1 extends pulumi.Cu
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<MutatingAdmissionPolicySpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MutatingAdmissionPolicySpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<MutatingAdmissionPolicySpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MutatingAdmissionPolicySpecPatch.fromMap,
+      ),
+    );
   }
 }

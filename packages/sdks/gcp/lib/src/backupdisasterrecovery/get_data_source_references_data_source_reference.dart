@@ -2,42 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSourceReferencesDataSourceReference {
+class const GetDataSourceReferencesDataSourceReference({
   /// The state of the backup config for the data source.
-  final pulumi.Input<String> backupConfigState;
+  required final pulumi.Input<String> backupConfigState,
+
   /// The number of backups for the data source.
-  final pulumi.Input<int> backupCount;
+  required final pulumi.Input<int> backupCount,
+
   /// The underlying data source resource.
-  final pulumi.Input<String> dataSource;
+  required final pulumi.Input<String> dataSource,
+
   /// The GCP resource name for the data source.
-  final pulumi.Input<String> gcpResourceName;
+  required final pulumi.Input<String> gcpResourceName,
+
   /// The state of the last backup.
-  final pulumi.Input<String> lastBackupState;
+  required final pulumi.Input<String> lastBackupState,
+
   /// The last time a successful backup was made.
-  final pulumi.Input<String> lastSuccessfulBackupTime;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [GetDataSourceReferencesDataSourceReference].
-  /// [backupConfigState] The state of the backup config for the data source.
-  /// [backupCount] The number of backups for the data source.
-  /// [dataSource] The underlying data source resource.
-  /// [gcpResourceName] The GCP resource name for the data source.
-  /// [lastBackupState] The state of the last backup.
-  /// [lastSuccessfulBackupTime] The last time a successful backup was made.
-  /// [name] Required.
-  /// [resourceType] Required.
-  const GetDataSourceReferencesDataSourceReference({
-    required this.backupConfigState,
-    required this.backupCount,
-    required this.dataSource,
-    required this.gcpResourceName,
-    required this.lastBackupState,
-    required this.lastSuccessfulBackupTime,
-    required this.name,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> lastSuccessfulBackupTime,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupConfigState': backupConfigState,
@@ -51,16 +36,31 @@ class GetDataSourceReferencesDataSourceReference {
     };
   }
 
-  factory GetDataSourceReferencesDataSourceReference.fromMap(Map<String, dynamic> map) {
-    return GetDataSourceReferencesDataSourceReference(
-      backupConfigState: pulumi.Input.fromValue(map['backupConfigState'] as String),
-      backupCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['backupCount'])),
-      dataSource: pulumi.Input.fromValue(map['dataSource'] as String),
-      gcpResourceName: pulumi.Input.fromValue(map['gcpResourceName'] as String),
-      lastBackupState: pulumi.Input.fromValue(map['lastBackupState'] as String),
-      lastSuccessfulBackupTime: pulumi.Input.fromValue(map['lastSuccessfulBackupTime'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupConfigState: pulumi.decodeInput(
+        map['backupConfigState'],
+        pulumi.decodeString,
+      ),
+      backupCount: pulumi.decodeInput(map['backupCount'], pulumi.decodeInt),
+      dataSource: pulumi.decodeInput(map['dataSource'], pulumi.decodeString),
+      gcpResourceName: pulumi.decodeInput(
+        map['gcpResourceName'],
+        pulumi.decodeString,
+      ),
+      lastBackupState: pulumi.decodeInput(
+        map['lastBackupState'],
+        pulumi.decodeString,
+      ),
+      lastSuccessfulBackupTime: pulumi.decodeInput(
+        map['lastSuccessfulBackupTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

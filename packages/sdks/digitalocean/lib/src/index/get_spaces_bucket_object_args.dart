@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpacesBucketObject.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_spaces_bucket_object_get_spaces_bucket_object_args_doc}
-class GetSpacesBucketObjectArgs {
+class const GetSpacesBucketObjectArgs({
   /// The name of the bucket to read the object from.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// The full path to the object inside the bucket
-  final pulumi.Input<String> key;
-  final pulumi.Input<String?>? range;
+  required final pulumi.Input<String> key,
+  final pulumi.Input<String?>? range,
+
   /// The slug of the region where the bucket is stored.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// Specific version ID of the object returned (defaults to latest version)
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [GetSpacesBucketObjectArgs].
-  /// [bucket] The name of the bucket to read the object from.
-  /// [key] The full path to the object inside the bucket
-  /// [range] Optional.
-  /// [region] The slug of the region where the bucket is stored.
-  /// [versionId] Specific version ID of the object returned (defaults to latest version)
-  const GetSpacesBucketObjectArgs({
-    required this.bucket,
-    required this.key,
-    this.range,
-    required this.region,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -41,13 +30,16 @@ class GetSpacesBucketObjectArgs {
     };
   }
 
-  factory GetSpacesBucketObjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpacesBucketObjectArgs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      range: (() { final guardedValue = map['range']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      range: pulumi.decodeOptionalInput(map['range'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

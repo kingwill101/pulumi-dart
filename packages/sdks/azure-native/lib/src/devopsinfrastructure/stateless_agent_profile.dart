@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Stateless profile meaning that the machines will be cleaned up after running a job.
-class StatelessAgentProfile {
+class const StatelessAgentProfile({
   /// Discriminator property for AgentProfile.
   /// Expected value is 'Stateless'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Defines pool buffer/stand-by agents.
-  final pulumi.Input<dynamic>? resourcePredictions;
+  final pulumi.Input<dynamic>? resourcePredictions,
+
   /// Defines how the pool buffer/stand-by agents is provided.
-  final pulumi.Input<dynamic>? resourcePredictionsProfile;
-
-  /// Creates a new [StatelessAgentProfile].
-  /// [kind] Discriminator property for AgentProfile.
-  /// [resourcePredictions] Defines pool buffer/stand-by agents.
-  /// [resourcePredictionsProfile] Defines how the pool buffer/stand-by agents is provided.
-  const StatelessAgentProfile({
-    required this.kind,
-    this.resourcePredictions,
-    this.resourcePredictionsProfile,
-  });
-
+  final pulumi.Input<dynamic>? resourcePredictionsProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -30,11 +22,17 @@ class StatelessAgentProfile {
     };
   }
 
-  factory StatelessAgentProfile.fromMap(Map<String, dynamic> map) {
-    return StatelessAgentProfile(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      resourcePredictions: (() { final guardedValue = map['resourcePredictions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourcePredictionsProfile: (() { final guardedValue = map['resourcePredictionsProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      resourcePredictions: pulumi.decodeOptionalInput(
+        map['resourcePredictions'],
+        (value) => value,
+      ),
+      resourcePredictionsProfile: pulumi.decodeOptionalInput(
+        map['resourcePredictionsProfile'],
+        (value) => value,
+      ),
     );
   }
 }

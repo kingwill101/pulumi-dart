@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_service_account_args.dart';
 import 'notification_service_account_state.dart';
 
@@ -390,10 +391,13 @@ import 'notification_service_account_state.dart';
 class NotificationServiceAccount extends pulumi.CustomResource {
   /// The email address of the Cloud Security Command Center Notification service account.
   late final pulumi.Output<String> email;
+
   /// The Identity of the Cloud Security Command Center Notification service account in the form `serviceAccount:{email}`. This value is often used to refer to the service account in order to grant IAM permissions.
   late final pulumi.Output<String> member;
+
   /// The organization ID for which the service account should be generated. Exactly one of `organization` or `project` must be specified.
   late final pulumi.Output<String?> organization;
+
   /// The project ID or number for which the service account should be generated. Exactly one of `organization` or `project` must be specified. If omitted and `organization` is not specified, it defaults to the provider project.
   late final pulumi.Output<String> project;
 
@@ -406,11 +410,11 @@ class NotificationServiceAccount extends pulumi.CustomResource {
     NotificationServiceAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/notificationServiceAccount:NotificationServiceAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/notificationServiceAccount:NotificationServiceAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     email = registerOutput<String>('email');
     member = registerOutput<String>('member');
     organization = registerOutput<String?>('organization');
@@ -436,11 +440,11 @@ class NotificationServiceAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/notificationServiceAccount:NotificationServiceAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/notificationServiceAccount:NotificationServiceAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     email = registerOutput<String>('email');
     member = registerOutput<String>('member');
     organization = registerOutput<String?>('organization');

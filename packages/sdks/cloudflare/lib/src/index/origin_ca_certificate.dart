@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_ca_certificate_args.dart';
 import 'origin_ca_certificate_state.dart';
 
@@ -290,21 +291,28 @@ import 'origin_ca_certificate_state.dart';
 class OriginCaCertificate extends pulumi.CustomResource {
   /// The Origin CA certificate. Will be newline-encoded.
   late final pulumi.Output<String> certificate;
+
   /// The Certificate Signing Request (CSR). Must be newline-encoded.
   late final pulumi.Output<String> csr;
+
   /// When the certificate will expire.
   late final pulumi.Output<String> expiresOn;
+
   /// Array of hostnames or wildcard names bound to the certificate.
   /// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
   late final pulumi.Output<List<String>> hostnames;
+
   /// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
   /// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
   late final pulumi.Output<String> requestType;
+
   /// The number of days for which the certificate should be valid.
   /// Available values: 7, 30, 90, 365, 730, 1095, 5475.
   late final pulumi.Output<double> requestedValidity;
+
   /// When the certificate was revoked.
   late final pulumi.Output<String> revokedAt;
+
   /// Identifier of the zone whose keyless servers the certificate is for. Required when `requestType` is `keyless-certificate`; ignored otherwise.
   late final pulumi.Output<String?> zoneId;
 
@@ -317,15 +325,21 @@ class OriginCaCertificate extends pulumi.CustomResource {
     OriginCaCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originCaCertificate:OriginCaCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/originCaCertificate:OriginCaCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     certificate = registerOutput<String>('certificate');
     csr = registerOutput<String>('csr');
     expiresOn = registerOutput<String>('expiresOn');
-    hostnames = registerOutput<List<String>>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestType = registerOutput<String>('requestType');
     requestedValidity = registerOutput<double>('requestedValidity');
     revokedAt = registerOutput<String>('revokedAt');
@@ -351,15 +365,21 @@ class OriginCaCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originCaCertificate:OriginCaCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/originCaCertificate:OriginCaCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
     csr = registerOutput<String>('csr');
     expiresOn = registerOutput<String>('expiresOn');
-    hostnames = registerOutput<List<String>>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestType = registerOutput<String>('requestType');
     requestedValidity = registerOutput<double>('requestedValidity');
     revokedAt = registerOutput<String>('revokedAt');
@@ -378,7 +398,13 @@ class OriginCaCertificate extends pulumi.CustomResource {
     certificate = registerOutput<String>('certificate');
     csr = registerOutput<String>('csr');
     expiresOn = registerOutput<String>('expiresOn');
-    hostnames = registerOutput<List<String>>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     requestType = registerOutput<String>('requestType');
     requestedValidity = registerOutput<double>('requestedValidity');
     revokedAt = registerOutput<String>('revokedAt');

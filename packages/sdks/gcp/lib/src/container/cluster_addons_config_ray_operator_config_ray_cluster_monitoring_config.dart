@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig {
+class const ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig({
   /// Whether Ray Cluster monitoring is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig].
-  /// [enabled] Whether Ray Cluster monitoring is enabled.
-  const ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterAddonsConfigRayOperatorConfigRayClusterMonitoringConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

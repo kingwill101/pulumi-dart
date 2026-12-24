@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_rule_args.dart';
 import 'event_rule_state.dart';
 
@@ -267,14 +268,19 @@ import 'event_rule_state.dart';
 class EventRule extends pulumi.CustomResource {
   /// ARN of the Event Rule.
   late final pulumi.Output<String> arn;
+
   /// JSON string defining the event pattern to match. Maximum length is 4096 characters.
   late final pulumi.Output<String?> eventPattern;
+
   /// Type of event to match. Must be between 1 and 128 characters, and match the pattern `([a-zA-Z0-9 \-\(\)])+`.
   late final pulumi.Output<String> eventType;
+
   /// ARN of the notification configuration to associate with this event rule. Must match the pattern `arn:aws:notifications::[0-9]{12}:configuration/[a-z0-9]{27}`.
   late final pulumi.Output<String> notificationConfigurationArn;
+
   /// Set of AWS regions where the event rule will be applied. Each region must be between 2 and 25 characters, and match the pattern `([a-z]{1,2})-([a-z]{1,15}-)+([0-9])`.
   late final pulumi.Output<List<String>> regions;
+
   /// Source of the event. Must be between 1 and 36 characters, and match the pattern `aws.([a-z0-9\-])+`.
   ///
   /// The following arguments are optional:
@@ -289,16 +295,24 @@ class EventRule extends pulumi.CustomResource {
     EventRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/eventRule:EventRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:notifications/eventRule:EventRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     eventPattern = registerOutput<String?>('eventPattern');
     eventType = registerOutput<String>('eventType');
-    notificationConfigurationArn = registerOutput<String>('notificationConfigurationArn');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationConfigurationArn = registerOutput<String>(
+      'notificationConfigurationArn',
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     source = registerOutput<String>('source');
   }
 
@@ -321,16 +335,24 @@ class EventRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/eventRule:EventRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:notifications/eventRule:EventRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     eventPattern = registerOutput<String?>('eventPattern');
     eventType = registerOutput<String>('eventType');
-    notificationConfigurationArn = registerOutput<String>('notificationConfigurationArn');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationConfigurationArn = registerOutput<String>(
+      'notificationConfigurationArn',
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     source = registerOutput<String>('source');
   }
 
@@ -346,8 +368,16 @@ class EventRule extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     eventPattern = registerOutput<String?>('eventPattern');
     eventType = registerOutput<String>('eventType');
-    notificationConfigurationArn = registerOutput<String>('notificationConfigurationArn');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationConfigurationArn = registerOutput<String>(
+      'notificationConfigurationArn',
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     source = registerOutput<String>('source');
   }
 }

@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfiguredTableTableReference {
-  final pulumi.Input<String> databaseName;
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [ConfiguredTableTableReference].
-  /// [databaseName] Required.
-  /// [tableName] Required.
-  const ConfiguredTableTableReference({
-    required this.databaseName,
-    required this.tableName,
-  });
-
+class const ConfiguredTableTableReference({
+  required final pulumi.Input<String> databaseName,
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -21,10 +13,13 @@ class ConfiguredTableTableReference {
     };
   }
 
-  factory ConfiguredTableTableReference.fromMap(Map<String, dynamic> map) {
-    return ConfiguredTableTableReference(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TerminateNotificationProfileResponse {
+class const TerminateNotificationProfileResponse({
   /// Specifies whether the Terminate Scheduled event is enabled or disabled.
-  final pulumi.Input<bool?>? enable;
+  final pulumi.Input<bool?>? enable,
+
   /// Configurable length of time a Virtual Machine being deleted will have to potentially approve the Terminate Scheduled Event before the event is auto approved (timed out). The configuration must be specified in ISO 8601 format, the default value is 5 minutes (PT5M)
-  final pulumi.Input<String?>? notBeforeTimeout;
-
-  /// Creates a new [TerminateNotificationProfileResponse].
-  /// [enable] Specifies whether the Terminate Scheduled event is enabled or disabled.
-  /// [notBeforeTimeout] Configurable length of time a Virtual Machine being deleted will have to potentially approve the Terminate Scheduled Event before the event is auto approved (timed out). The configuration must be specified in ISO 8601 format, the default value is 5 minutes (PT5M)
-  const TerminateNotificationProfileResponse({
-    this.enable,
-    this.notBeforeTimeout,
-  });
-
+  final pulumi.Input<String?>? notBeforeTimeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enable': ?enable,
@@ -23,10 +16,13 @@ class TerminateNotificationProfileResponse {
     };
   }
 
-  factory TerminateNotificationProfileResponse.fromMap(Map<String, dynamic> map) {
-    return TerminateNotificationProfileResponse(
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notBeforeTimeout: (() { final guardedValue = map['notBeforeTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
+      notBeforeTimeout: pulumi.decodeOptionalInput(
+        map['notBeforeTimeout'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

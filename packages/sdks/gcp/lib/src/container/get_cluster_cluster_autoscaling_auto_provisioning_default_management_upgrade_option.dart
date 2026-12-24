@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption {
+class const GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption({
   /// This field is set when upgrades are about to commence with the approximate start time for the upgrades, in RFC3339 text format.
-  final pulumi.Input<String> autoUpgradeStartTime;
+  required final pulumi.Input<String> autoUpgradeStartTime,
+
   /// This field is set when upgrades are about to commence with the description of the upgrade.
-  final pulumi.Input<String> description;
-
-  /// Creates a new [GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption].
-  /// [autoUpgradeStartTime] This field is set when upgrades are about to commence with the approximate start time for the upgrades, in RFC3339 text format.
-  /// [description] This field is set when upgrades are about to commence with the description of the upgrade.
-  const GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption({
-    required this.autoUpgradeStartTime,
-    required this.description,
-  });
-
+  required final pulumi.Input<String> description,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoUpgradeStartTime': autoUpgradeStartTime,
@@ -23,10 +16,13 @@ class GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption
     };
   }
 
-  factory GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption.fromMap(Map<String, dynamic> map) {
-    return GetClusterClusterAutoscalingAutoProvisioningDefaultManagementUpgradeOption(
-      autoUpgradeStartTime: pulumi.Input.fromValue(map['autoUpgradeStartTime'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoUpgradeStartTime: pulumi.decodeInput(
+        map['autoUpgradeStartTime'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
     );
   }
 }

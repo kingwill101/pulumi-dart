@@ -201,6 +201,8 @@ func TestGeneratePackagePreservesExistingPubspec(t *testing.T) {
 	existingPubspec := strings.TrimSpace(`
 name: custom_package
 description: user managed package metadata
+environment:
+  sdk: "^3.14.0"
 version: 9.9.9
 dependencies:
   pulumi: ^1.0.0
@@ -266,6 +268,9 @@ dependencies:
 
 	assert.FileExists(t, filepath.Join(generatedDir, "lib", "pulumi_command.dart"))
 	assert.FileExists(t, filepath.Join(workspaceMemberDir, "lib", "pulumi_command.dart"))
+	member, err := readAndParsePubspec(filepath.Join(workspaceMemberDir, "pubspec.yaml"))
+	require.NoError(t, err)
+	assert.Equal(t, ">=3.13.0 <4.0.0", member.Environment["sdk"])
 }
 
 func TestGeneratePackageFailsWhenExistingPubspecMissingRequiredDependencies(t *testing.T) {

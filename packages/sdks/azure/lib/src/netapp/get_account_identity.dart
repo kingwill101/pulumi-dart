@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountIdentity {
-  final pulumi.Input<List<String>?>? identityIds;
-  final pulumi.Input<String> principalId;
-  final pulumi.Input<String> tenantId;
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetAccountIdentity].
-  /// [identityIds] Optional.
-  /// [principalId] Required.
-  /// [tenantId] Required.
-  /// [type] Required.
-  const GetAccountIdentity({
-    this.identityIds,
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+class const GetAccountIdentity({
+  final pulumi.Input<List<String>?>? identityIds,
+  required final pulumi.Input<String> principalId,
+  required final pulumi.Input<String> tenantId,
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityIds': ?identityIds,
@@ -29,12 +17,15 @@ class GetAccountIdentity {
     };
   }
 
-  factory GetAccountIdentity.fromMap(Map<String, dynamic> map) {
-    return GetAccountIdentity(
-      identityIds: (() { final guardedValue = map['identityIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeOptionalInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssociatedTenant.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_associated_tenant_args_doc}
-class GetAssociatedTenantArgs {
+class const GetAssociatedTenantArgs({
   /// The ID that uniquely identifies a tenant.
-  final pulumi.Input<String> associatedTenantName;
+  required final pulumi.Input<String> associatedTenantName,
+
   /// The ID that uniquely identifies a billing account.
-  final pulumi.Input<String> billingAccountName;
-
-  /// Creates a new [GetAssociatedTenantArgs].
-  /// [associatedTenantName] The ID that uniquely identifies a tenant.
-  /// [billingAccountName] The ID that uniquely identifies a billing account.
-  const GetAssociatedTenantArgs({
-    required this.associatedTenantName,
-    required this.billingAccountName,
-  });
-
+  required final pulumi.Input<String> billingAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associatedTenantName': associatedTenantName,
@@ -27,10 +20,16 @@ class GetAssociatedTenantArgs {
     };
   }
 
-  factory GetAssociatedTenantArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssociatedTenantArgs(
-      associatedTenantName: pulumi.Input.fromValue(map['associatedTenantName'] as String),
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedTenantName: pulumi.decodeInput(
+        map['associatedTenantName'],
+        pulumi.decodeString,
+      ),
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

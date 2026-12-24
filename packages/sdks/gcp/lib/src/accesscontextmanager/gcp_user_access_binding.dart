@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gcp_user_access_binding_args.dart';
 import 'gcp_user_access_binding_principal.dart';
 import 'gcp_user_access_binding_scoped_access_setting.dart';
@@ -451,6 +452,7 @@ import 'gcp_user_access_binding_state.dart';
 class GcpUserAccessBinding extends pulumi.CustomResource {
   /// Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"
   late final pulumi.Output<String?> accessLevels;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -458,30 +460,39 @@ class GcpUserAccessBinding extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Dry run access level that will be evaluated but will not be enforced. The
   /// access denial based on dry run policy will be logged. Only one access
   /// level is supported, not multiple. This list must have exactly one element.
   /// Example: "accessPolicies/9522/accessLevels/device_trusted"
   late final pulumi.Output<String?> dryRunAccessLevels;
+
   /// Immutable. Google Group id whose members are subject to this binding's restrictions.
   /// See "id" in the Google Workspace Directory API's Group Resource (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource).
   /// If a group's email address/alias is changed, this resource will continue to point at the changed group.
   /// This field does not accept group email addresses or aliases.
   /// Example: "01d520gv4vjcrht"
   late final pulumi.Output<String?> groupKey;
+
   /// Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by RFC 3986 Section 2.3). Should not be specified by the client during creation. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"
   late final pulumi.Output<String> name;
+
   /// Required. ID of the parent organization.
   late final pulumi.Output<String> organizationId;
+
   /// Optional. Immutable. The principal that is subject to the access policies in this policy binding.
   /// Structure is documented below.
   late final pulumi.Output<GcpUserAccessBindingPrincipal?> principal;
+
   /// Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications.
   /// Structure is documented below.
-  late final pulumi.Output<List<GcpUserAccessBindingScopedAccessSetting>?> scopedAccessSettings;
+  late final pulumi.Output<List<GcpUserAccessBindingScopedAccessSetting>?>
+  scopedAccessSettings;
+
   /// Optional. The Google Cloud session length (GCSL) policy for the group key.
   /// Structure is documented below.
-  late final pulumi.Output<GcpUserAccessBindingSessionSettings?> sessionSettings;
+  late final pulumi.Output<GcpUserAccessBindingSessionSettings?>
+  sessionSettings;
 
   /// Creates a new [GcpUserAccessBinding].
   /// [name] The Pulumi resource name.
@@ -492,20 +503,42 @@ class GcpUserAccessBinding extends pulumi.CustomResource {
     GcpUserAccessBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/gcpUserAccessBinding:GcpUserAccessBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/gcpUserAccessBinding:GcpUserAccessBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     accessLevels = registerOutput<String?>('accessLevels');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dryRunAccessLevels = registerOutput<String?>('dryRunAccessLevels');
     groupKey = registerOutput<String?>('groupKey');
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    principal = registerOutput<GcpUserAccessBindingPrincipal?>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scopedAccessSettings = registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>('scopedAccessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GcpUserAccessBindingScopedAccessSetting>(guardedValue, (value) => GcpUserAccessBindingScopedAccessSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>('sessionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingSessionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<GcpUserAccessBindingPrincipal?>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingPrincipal.fromMap,
+      ),
+    );
+    scopedAccessSettings =
+        registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>(
+          'scopedAccessSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GcpUserAccessBindingScopedAccessSetting.fromMap,
+            ),
+          ),
+        );
+    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>(
+      'sessionSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingSessionSettings.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [GcpUserAccessBinding] resource's state with the given [name] and [id].
@@ -527,20 +560,42 @@ class GcpUserAccessBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/gcpUserAccessBinding:GcpUserAccessBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/gcpUserAccessBinding:GcpUserAccessBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessLevels = registerOutput<String?>('accessLevels');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dryRunAccessLevels = registerOutput<String?>('dryRunAccessLevels');
     groupKey = registerOutput<String?>('groupKey');
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    principal = registerOutput<GcpUserAccessBindingPrincipal?>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scopedAccessSettings = registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>('scopedAccessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GcpUserAccessBindingScopedAccessSetting>(guardedValue, (value) => GcpUserAccessBindingScopedAccessSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>('sessionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingSessionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<GcpUserAccessBindingPrincipal?>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingPrincipal.fromMap,
+      ),
+    );
+    scopedAccessSettings =
+        registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>(
+          'scopedAccessSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GcpUserAccessBindingScopedAccessSetting.fromMap,
+            ),
+          ),
+        );
+    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>(
+      'sessionSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingSessionSettings.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [GcpUserAccessBinding] resource.
@@ -556,10 +611,32 @@ class GcpUserAccessBinding extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dryRunAccessLevels = registerOutput<String?>('dryRunAccessLevels');
     groupKey = registerOutput<String?>('groupKey');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    principal = registerOutput<GcpUserAccessBindingPrincipal?>('principal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingPrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scopedAccessSettings = registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>('scopedAccessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GcpUserAccessBindingScopedAccessSetting>(guardedValue, (value) => GcpUserAccessBindingScopedAccessSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>('sessionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GcpUserAccessBindingSessionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    principal = registerOutput<GcpUserAccessBindingPrincipal?>(
+      'principal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingPrincipal.fromMap,
+      ),
+    );
+    scopedAccessSettings =
+        registerOutput<List<GcpUserAccessBindingScopedAccessSetting>?>(
+          'scopedAccessSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GcpUserAccessBindingScopedAccessSetting.fromMap,
+            ),
+          ),
+        );
+    sessionSettings = registerOutput<GcpUserAccessBindingSessionSettings?>(
+      'sessionSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GcpUserAccessBindingSessionSettings.fromMap,
+      ),
+    );
   }
 }

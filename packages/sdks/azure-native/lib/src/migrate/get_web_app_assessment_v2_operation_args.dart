@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppAssessmentV2Operation.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_web_app_assessment_v2_operation_args_doc}
-class GetWebAppAssessmentV2OperationArgs {
+class const GetWebAppAssessmentV2OperationArgs({
   /// Web app Assessment arm name.
-  final pulumi.Input<String> assessmentName;
+  required final pulumi.Input<String> assessmentName,
+
   /// Group ARM name
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Assessment Project Name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWebAppAssessmentV2OperationArgs].
-  /// [assessmentName] Web app Assessment arm name.
-  /// [groupName] Group ARM name
-  /// [projectName] Assessment Project Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetWebAppAssessmentV2OperationArgs({
-    required this.assessmentName,
-    required this.groupName,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentName': assessmentName,
@@ -37,12 +28,18 @@ class GetWebAppAssessmentV2OperationArgs {
     };
   }
 
-  factory GetWebAppAssessmentV2OperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppAssessmentV2OperationArgs(
-      assessmentName: pulumi.Input.fromValue(map['assessmentName'] as String),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentName: pulumi.decodeInput(
+        map['assessmentName'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

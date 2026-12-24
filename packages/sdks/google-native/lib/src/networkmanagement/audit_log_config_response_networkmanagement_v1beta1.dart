@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging.
-class AuditLogConfigResponseNetworkmanagementV1beta1 {
+class const AuditLogConfigResponseNetworkmanagementV1beta1({
   /// Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members.
-  final pulumi.Input<List<String>> exemptedMembers;
+  required final pulumi.Input<List<String>> exemptedMembers,
+
   /// The log type that this config enables.
-  final pulumi.Input<String> logType;
-
-  /// Creates a new [AuditLogConfigResponseNetworkmanagementV1beta1].
-  /// [exemptedMembers] Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members.
-  /// [logType] The log type that this config enables.
-  const AuditLogConfigResponseNetworkmanagementV1beta1({
-    required this.exemptedMembers,
-    required this.logType,
-  });
-
+  required final pulumi.Input<String> logType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exemptedMembers': exemptedMembers,
@@ -24,10 +17,13 @@ class AuditLogConfigResponseNetworkmanagementV1beta1 {
     };
   }
 
-  factory AuditLogConfigResponseNetworkmanagementV1beta1.fromMap(Map<String, dynamic> map) {
-    return AuditLogConfigResponseNetworkmanagementV1beta1(
-      exemptedMembers: pulumi.Input.fromValue((map['exemptedMembers'] as List).cast<String>()),
-      logType: pulumi.Input.fromValue(map['logType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exemptedMembers: pulumi.decodeInput(
+        map['exemptedMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      logType: pulumi.decodeInput(map['logType'], pulumi.decodeString),
     );
   }
 }

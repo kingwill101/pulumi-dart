@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedDatabasePointInTimeRestore {
+class const GetManagedDatabasePointInTimeRestore({
   /// The point in time for the restore from `sourceDatabaseId`.
-  final pulumi.Input<String> restorePointInTime;
+  required final pulumi.Input<String> restorePointInTime,
+
   /// The source database ID that is used to restore from.
-  final pulumi.Input<String> sourceDatabaseId;
-
-  /// Creates a new [GetManagedDatabasePointInTimeRestore].
-  /// [restorePointInTime] The point in time for the restore from `sourceDatabaseId`.
-  /// [sourceDatabaseId] The source database ID that is used to restore from.
-  const GetManagedDatabasePointInTimeRestore({
-    required this.restorePointInTime,
-    required this.sourceDatabaseId,
-  });
-
+  required final pulumi.Input<String> sourceDatabaseId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'restorePointInTime': restorePointInTime,
@@ -23,10 +16,16 @@ class GetManagedDatabasePointInTimeRestore {
     };
   }
 
-  factory GetManagedDatabasePointInTimeRestore.fromMap(Map<String, dynamic> map) {
-    return GetManagedDatabasePointInTimeRestore(
-      restorePointInTime: pulumi.Input.fromValue(map['restorePointInTime'] as String),
-      sourceDatabaseId: pulumi.Input.fromValue(map['sourceDatabaseId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      restorePointInTime: pulumi.decodeInput(
+        map['restorePointInTime'],
+        pulumi.decodeString,
+      ),
+      sourceDatabaseId: pulumi.decodeInput(
+        map['sourceDatabaseId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

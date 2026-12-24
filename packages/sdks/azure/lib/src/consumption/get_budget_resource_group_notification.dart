@@ -2,39 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBudgetResourceGroupNotification {
+class const GetBudgetResourceGroupNotification({
   /// A list of email addresses to send the budget notification to when the threshold is exceeded.
-  final pulumi.Input<List<String>> contactEmails;
+  required final pulumi.Input<List<String>> contactEmails,
+
   /// A list of Action Group IDs to send the budget notification to when the threshold is exceeded.
-  final pulumi.Input<List<String>> contactGroups;
+  required final pulumi.Input<List<String>> contactGroups,
+
   /// A list of contact roles to send the budget notification to when the threshold is exceeded.
-  final pulumi.Input<List<String>> contactRoles;
+  required final pulumi.Input<List<String>> contactRoles,
+
   /// Whether the notification is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The operator used for comparison.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// Threshold value associated with the notification.
-  final pulumi.Input<int> threshold;
-  final pulumi.Input<String> thresholdType;
-
-  /// Creates a new [GetBudgetResourceGroupNotification].
-  /// [contactEmails] A list of email addresses to send the budget notification to when the threshold is exceeded.
-  /// [contactGroups] A list of Action Group IDs to send the budget notification to when the threshold is exceeded.
-  /// [contactRoles] A list of contact roles to send the budget notification to when the threshold is exceeded.
-  /// [enabled] Whether the notification is enabled.
-  /// [operator] The operator used for comparison.
-  /// [threshold] Threshold value associated with the notification.
-  /// [thresholdType] Required.
-  const GetBudgetResourceGroupNotification({
-    required this.contactEmails,
-    required this.contactGroups,
-    required this.contactRoles,
-    required this.enabled,
-    required this.operator,
-    required this.threshold,
-    required this.thresholdType,
-  });
-
+  required final pulumi.Input<int> threshold,
+  required final pulumi.Input<String> thresholdType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactEmails': contactEmails,
@@ -47,15 +34,27 @@ class GetBudgetResourceGroupNotification {
     };
   }
 
-  factory GetBudgetResourceGroupNotification.fromMap(Map<String, dynamic> map) {
-    return GetBudgetResourceGroupNotification(
-      contactEmails: pulumi.Input.fromValue((map['contactEmails'] as List).cast<String>()),
-      contactGroups: pulumi.Input.fromValue((map['contactGroups'] as List).cast<String>()),
-      contactRoles: pulumi.Input.fromValue((map['contactRoles'] as List).cast<String>()),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      threshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['threshold'])),
-      thresholdType: pulumi.Input.fromValue(map['thresholdType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactEmails: pulumi.decodeInput(
+        map['contactEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactGroups: pulumi.decodeInput(
+        map['contactGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactRoles: pulumi.decodeInput(
+        map['contactRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeInt),
+      thresholdType: pulumi.decodeInput(
+        map['thresholdType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

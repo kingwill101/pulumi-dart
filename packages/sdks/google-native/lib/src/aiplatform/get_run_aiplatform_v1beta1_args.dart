@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRun.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_run_aiplatform_v1beta1_args_doc}
-class GetRunAiplatformV1beta1Args {
-  final pulumi.Input<String> experimentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> runId;
-  final pulumi.Input<String> tensorboardId;
-
-  /// Creates a new [GetRunAiplatformV1beta1Args].
-  /// [experimentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [runId] Required.
-  /// [tensorboardId] Required.
-  const GetRunAiplatformV1beta1Args({
-    required this.experimentId,
-    required this.location,
-    this.project,
-    required this.runId,
-    required this.tensorboardId,
-  });
-
+class const GetRunAiplatformV1beta1Args({
+  required final pulumi.Input<String> experimentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> runId,
+  required final pulumi.Input<String> tensorboardId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'experimentId': experimentId,
@@ -37,13 +23,19 @@ class GetRunAiplatformV1beta1Args {
     };
   }
 
-  factory GetRunAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetRunAiplatformV1beta1Args(
-      experimentId: pulumi.Input.fromValue(map['experimentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runId: pulumi.Input.fromValue(map['runId'] as String),
-      tensorboardId: pulumi.Input.fromValue(map['tensorboardId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      experimentId: pulumi.decodeInput(
+        map['experimentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      runId: pulumi.decodeInput(map['runId'], pulumi.decodeString),
+      tensorboardId: pulumi.decodeInput(
+        map['tensorboardId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

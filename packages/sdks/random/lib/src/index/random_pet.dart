@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'random_pet_args.dart';
 import 'random_pet_state.dart';
 
@@ -202,10 +203,13 @@ import 'random_pet_state.dart';
 class RandomPet extends pulumi.CustomResource {
   /// Arbitrary map of values that, when changed, will trigger recreation of resource. See the main provider documentation for more information.
   late final pulumi.Output<Map<String, String>?> keepers;
+
   /// The length (in words) of the pet name. Defaults to 2
   late final pulumi.Output<int> length;
+
   /// A string to prefix the name with.
   late final pulumi.Output<String?> prefix;
+
   /// The character to separate words in the pet name. Defaults to "-"
   late final pulumi.Output<String> separator;
 
@@ -218,12 +222,18 @@ class RandomPet extends pulumi.CustomResource {
     RandomPetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomPet:RandomPet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
-        ) {
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'random:index/randomPet:RandomPet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
+       ) {
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     prefix = registerOutput<String?>('prefix');
     separator = registerOutput<String>('separator');
@@ -248,12 +258,18 @@ class RandomPet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomPet:RandomPet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'random:index/randomPet:RandomPet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     prefix = registerOutput<String?>('prefix');
     separator = registerOutput<String>('separator');
@@ -268,7 +284,13 @@ class RandomPet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     length = registerOutput<int>('length');
     prefix = registerOutput<String?>('prefix');
     separator = registerOutput<String>('separator');

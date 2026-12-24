@@ -2,49 +2,49 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration {
+class const GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration({
   /// List of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
-  final pulumi.Input<List<String>> dnsIps;
+  required final pulumi.Input<List<String>> dnsIps,
+
   /// Fully qualified domain name of the self-managed AD directory.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Name of the domain group whose members have administrative privileges for the FSx file system.
-  final pulumi.Input<String> fileSystemAdministratorsGroup;
+  required final pulumi.Input<String> fileSystemAdministratorsGroup,
+
   /// Fully qualified distinguished name of the organizational unit within the self-managed AD directory to which the SVM is joined.
-  final pulumi.Input<String> organizationalUnitDistinguishedName;
+  required final pulumi.Input<String> organizationalUnitDistinguishedName,
+
   /// User name for the service account on your self-managed AD domain that FSx uses to join to your AD domain.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration].
-  /// [dnsIps] List of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
-  /// [domainName] Fully qualified domain name of the self-managed AD directory.
-  /// [fileSystemAdministratorsGroup] Name of the domain group whose members have administrative privileges for the FSx file system.
-  /// [organizationalUnitDistinguishedName] Fully qualified distinguished name of the organizational unit within the self-managed AD directory to which the SVM is joined.
-  /// [username] User name for the service account on your self-managed AD domain that FSx uses to join to your AD domain.
-  const GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration({
-    required this.dnsIps,
-    required this.domainName,
-    required this.fileSystemAdministratorsGroup,
-    required this.organizationalUnitDistinguishedName,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsIps': dnsIps,
       'domainName': domainName,
       'fileSystemAdministratorsGroup': fileSystemAdministratorsGroup,
-      'organizationalUnitDistinguishedName': organizationalUnitDistinguishedName,
+      'organizationalUnitDistinguishedName':
+          organizationalUnitDistinguishedName,
       'username': username,
     };
   }
 
-  factory GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetOntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration(
-      dnsIps: pulumi.Input.fromValue((map['dnsIps'] as List).cast<String>()),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      fileSystemAdministratorsGroup: pulumi.Input.fromValue(map['fileSystemAdministratorsGroup'] as String),
-      organizationalUnitDistinguishedName: pulumi.Input.fromValue(map['organizationalUnitDistinguishedName'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsIps: pulumi.decodeInput(
+        map['dnsIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      fileSystemAdministratorsGroup: pulumi.decodeInput(
+        map['fileSystemAdministratorsGroup'],
+        pulumi.decodeString,
+      ),
+      organizationalUnitDistinguishedName: pulumi.decodeInput(
+        map['organizationalUnitDistinguishedName'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

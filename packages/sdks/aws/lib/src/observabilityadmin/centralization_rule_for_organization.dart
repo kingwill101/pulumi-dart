@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'centralization_rule_for_organization_args.dart';
 import 'centralization_rule_for_organization_rule.dart';
 import 'centralization_rule_for_organization_state.dart';
@@ -1281,18 +1282,25 @@ import 'centralization_rule_for_organization_timeouts.dart';
 class CentralizationRuleForOrganization extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for the centralization rule. See `rule` Block below.
   late final pulumi.Output<CentralizationRuleForOrganizationRule> rule;
+
   /// ARN of the centralization rule.
   late final pulumi.Output<String> ruleArn;
+
   /// Name of the centralization rule. Must be unique within the organization.
   late final pulumi.Output<String> ruleName;
+
   /// Reason tag propagation is unhealthy, when applicable (for example, `RoleNotAssumable` or `RoleLacksPermissions`).
   late final pulumi.Output<String> tagPropagationFailureReason;
+
   /// Health status of tag propagation for the rule (for example, `Healthy` or `Unhealthy`). Independent of the overall rule health.
   late final pulumi.Output<String> tagPropagationStatus;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<CentralizationRuleForOrganizationTimeouts?> timeouts;
@@ -1306,20 +1314,46 @@ class CentralizationRuleForOrganization extends pulumi.CustomResource {
     CentralizationRuleForOrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/centralizationRuleForOrganization:CentralizationRuleForOrganization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:observabilityadmin/centralizationRuleForOrganization:CentralizationRuleForOrganization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
-    rule = registerOutput<CentralizationRuleForOrganizationRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<CentralizationRuleForOrganizationRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationRule.fromMap,
+      ),
+    );
     ruleArn = registerOutput<String>('ruleArn');
     ruleName = registerOutput<String>('ruleName');
-    tagPropagationFailureReason = registerOutput<String>('tagPropagationFailureReason');
+    tagPropagationFailureReason = registerOutput<String>(
+      'tagPropagationFailureReason',
+    );
     tagPropagationStatus = registerOutput<String>('tagPropagationStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [CentralizationRuleForOrganization] resource's state with the given [name] and [id].
@@ -1341,20 +1375,46 @@ class CentralizationRuleForOrganization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/centralizationRuleForOrganization:CentralizationRuleForOrganization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:observabilityadmin/centralizationRuleForOrganization:CentralizationRuleForOrganization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
-    rule = registerOutput<CentralizationRuleForOrganizationRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<CentralizationRuleForOrganizationRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationRule.fromMap,
+      ),
+    );
     ruleArn = registerOutput<String>('ruleArn');
     ruleName = registerOutput<String>('ruleName');
-    tagPropagationFailureReason = registerOutput<String>('tagPropagationFailureReason');
+    tagPropagationFailureReason = registerOutput<String>(
+      'tagPropagationFailureReason',
+    );
     tagPropagationStatus = registerOutput<String>('tagPropagationStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CentralizationRuleForOrganization] resource.
@@ -1367,13 +1427,39 @@ class CentralizationRuleForOrganization extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     region = registerOutput<String>('region');
-    rule = registerOutput<CentralizationRuleForOrganizationRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<CentralizationRuleForOrganizationRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationRule.fromMap,
+      ),
+    );
     ruleArn = registerOutput<String>('ruleArn');
     ruleName = registerOutput<String>('ruleName');
-    tagPropagationFailureReason = registerOutput<String>('tagPropagationFailureReason');
+    tagPropagationFailureReason = registerOutput<String>(
+      'tagPropagationFailureReason',
+    );
     tagPropagationStatus = registerOutput<String>('tagPropagationStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CentralizationRuleForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CentralizationRuleForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CentralizationRuleForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 }

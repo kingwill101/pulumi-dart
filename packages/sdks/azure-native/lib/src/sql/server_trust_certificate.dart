@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_trust_certificate_args.dart';
 
 /// Server trust certificate imported from box to enable connection between box and Sql Managed Instance.
@@ -161,14 +162,19 @@ import 'server_trust_certificate_args.dart';
 class ServerTrustCertificate extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The certificate name
   late final pulumi.Output<String> certificateName;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The certificate public blob
   late final pulumi.Output<String?> publicBlob;
+
   /// The certificate thumbprint
   late final pulumi.Output<String> thumbprint;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -181,11 +187,11 @@ class ServerTrustCertificate extends pulumi.CustomResource {
     ServerTrustCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ServerTrustCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:ServerTrustCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateName = registerOutput<String>('certificateName');
     this.name = registerOutput<String>('name');
@@ -205,7 +211,7 @@ class ServerTrustCertificate extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateName = registerOutput<String>('certificateName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publicBlob = registerOutput<String?>('publicBlob');
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');

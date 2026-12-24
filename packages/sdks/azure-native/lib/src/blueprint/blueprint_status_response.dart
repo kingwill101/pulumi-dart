@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the blueprint. This field is readonly.
-class BlueprintStatusResponse {
+class const BlueprintStatusResponse({
   /// Last modified time of this blueprint definition.
-  final pulumi.Input<String> lastModified;
+  required final pulumi.Input<String> lastModified,
+
   /// Creation time of this blueprint definition.
-  final pulumi.Input<String> timeCreated;
-
-  /// Creates a new [BlueprintStatusResponse].
-  /// [lastModified] Last modified time of this blueprint definition.
-  /// [timeCreated] Creation time of this blueprint definition.
-  const BlueprintStatusResponse({
-    required this.lastModified,
-    required this.timeCreated,
-  });
-
+  required final pulumi.Input<String> timeCreated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastModified': lastModified,
@@ -24,10 +17,13 @@ class BlueprintStatusResponse {
     };
   }
 
-  factory BlueprintStatusResponse.fromMap(Map<String, dynamic> map) {
-    return BlueprintStatusResponse(
-      lastModified: pulumi.Input.fromValue(map['lastModified'] as String),
-      timeCreated: pulumi.Input.fromValue(map['timeCreated'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastModified: pulumi.decodeInput(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      timeCreated: pulumi.decodeInput(map['timeCreated'], pulumi.decodeString),
     );
   }
 }

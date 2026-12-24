@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the properties of a remote support job for HCI.
-class HciRemoteSupportJobProperties {
+class const HciRemoteSupportJobProperties({
   /// Remote support access level.
-  final pulumi.Input<dynamic> accessLevel;
+  required final pulumi.Input<dynamic> accessLevel,
+
   /// Deployment mode to trigger job.
-  final pulumi.Input<dynamic>? deploymentMode;
+  final pulumi.Input<dynamic>? deploymentMode,
+
   /// Remote support expiration timestamp.
-  final pulumi.Input<String> expirationTimestamp;
+  required final pulumi.Input<String> expirationTimestamp,
+
   /// Job Type supported.
   /// Expected value is 'RemoteSupport'.
-  final pulumi.Input<String> jobType;
+  required final pulumi.Input<String> jobType,
+
   /// Remote support type.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [HciRemoteSupportJobProperties].
-  /// [accessLevel] Remote support access level.
-  /// [deploymentMode] Deployment mode to trigger job.
-  /// [expirationTimestamp] Remote support expiration timestamp.
-  /// [jobType] Job Type supported.
-  /// [type] Remote support type.
-  const HciRemoteSupportJobProperties({
-    required this.accessLevel,
-    this.deploymentMode,
-    required this.expirationTimestamp,
-    required this.jobType,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessLevel': accessLevel,
@@ -40,13 +30,19 @@ class HciRemoteSupportJobProperties {
     };
   }
 
-  factory HciRemoteSupportJobProperties.fromMap(Map<String, dynamic> map) {
-    return HciRemoteSupportJobProperties(
-      accessLevel: pulumi.Input.fromValue(map['accessLevel']),
-      deploymentMode: (() { final guardedValue = map['deploymentMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      expirationTimestamp: pulumi.Input.fromValue(map['expirationTimestamp'] as String),
-      jobType: pulumi.Input.fromValue(map['jobType'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessLevel: pulumi.decodeInput(map['accessLevel'], (value) => value),
+      deploymentMode: pulumi.decodeOptionalInput(
+        map['deploymentMode'],
+        (value) => value,
+      ),
+      expirationTimestamp: pulumi.decodeInput(
+        map['expirationTimestamp'],
+        pulumi.decodeString,
+      ),
+      jobType: pulumi.decodeInput(map['jobType'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

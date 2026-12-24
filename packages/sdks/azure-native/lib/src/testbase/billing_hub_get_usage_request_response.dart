@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BillingHubGetUsageRequestResponse {
-  final pulumi.Input<String> endTimeStamp;
-  final pulumi.Input<int?>? pageIndex;
-  final pulumi.Input<int?>? pageSize;
-  final pulumi.Input<String> startTimeStamp;
-
-  /// Creates a new [BillingHubGetUsageRequestResponse].
-  /// [endTimeStamp] Required.
-  /// [pageIndex] Optional.
-  /// [pageSize] Optional.
-  /// [startTimeStamp] Required.
-  const BillingHubGetUsageRequestResponse({
-    required this.endTimeStamp,
-    this.pageIndex,
-    this.pageSize,
-    required this.startTimeStamp,
-  });
-
+class const BillingHubGetUsageRequestResponse({
+  required final pulumi.Input<String> endTimeStamp,
+  final pulumi.Input<int?>? pageIndex,
+  final pulumi.Input<int?>? pageSize,
+  required final pulumi.Input<String> startTimeStamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTimeStamp': endTimeStamp,
@@ -29,12 +17,18 @@ class BillingHubGetUsageRequestResponse {
     };
   }
 
-  factory BillingHubGetUsageRequestResponse.fromMap(Map<String, dynamic> map) {
-    return BillingHubGetUsageRequestResponse(
-      endTimeStamp: pulumi.Input.fromValue(map['endTimeStamp'] as String),
-      pageIndex: (() { final guardedValue = map['pageIndex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pageSize: (() { final guardedValue = map['pageSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startTimeStamp: pulumi.Input.fromValue(map['startTimeStamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTimeStamp: pulumi.decodeInput(
+        map['endTimeStamp'],
+        pulumi.decodeString,
+      ),
+      pageIndex: pulumi.decodeOptionalInput(map['pageIndex'], pulumi.decodeInt),
+      pageSize: pulumi.decodeOptionalInput(map['pageSize'], pulumi.decodeInt),
+      startTimeStamp: pulumi.decodeInput(
+        map['startTimeStamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

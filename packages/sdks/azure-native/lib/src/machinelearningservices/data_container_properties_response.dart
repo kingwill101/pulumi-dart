@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DataContainerPropertiesResponse {
   /// [Required] Specifies the type of data.
   final pulumi.Input<String> dataType;
+
   /// The asset description text.
   final pulumi.Input<String?>? description;
+
   /// Is the asset archived?
   final pulumi.Input<bool?>? isArchived;
+
   /// The latest version inside this container.
   final pulumi.Input<String> latestVersion;
+
   /// The next auto incremental version
   final pulumi.Input<String> nextVersion;
+
   /// The asset property dictionary.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -27,7 +33,7 @@ class DataContainerPropertiesResponse {
   /// [nextVersion] The next auto incremental version
   /// [properties] The asset property dictionary.
   /// [tags] Tag dictionary. Tags can be added, removed, and updated.
-  DataContainerPropertiesResponse({
+  new({
     required this.dataType,
     this.description,
     pulumi.Input<bool?>? isArchived,
@@ -49,15 +55,30 @@ class DataContainerPropertiesResponse {
     };
   }
 
-  factory DataContainerPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DataContainerPropertiesResponse(
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isArchived: (() { final guardedValue = map['isArchived']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      latestVersion: pulumi.Input.fromValue(map['latestVersion'] as String),
-      nextVersion: pulumi.Input.fromValue(map['nextVersion'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isArchived: pulumi.decodeOptionalInput(
+        map['isArchived'],
+        pulumi.decodeBool,
+      ),
+      latestVersion: pulumi.decodeInput(
+        map['latestVersion'],
+        pulumi.decodeString,
+      ),
+      nextVersion: pulumi.decodeInput(map['nextVersion'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

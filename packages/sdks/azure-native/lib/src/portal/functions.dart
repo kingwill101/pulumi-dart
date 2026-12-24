@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_console_args.dart';
 import 'get_console_result.dart';
 import 'get_console_with_location_args.dart';
@@ -35,11 +36,13 @@ pulumi.Output<GetConsoleResult> getConsoleOutput(
   GetConsoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getConsole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getConsole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsoleResult.fromMap);
 }
 
 /// Gets the console for the user.
@@ -64,11 +67,13 @@ pulumi.Output<GetConsoleWithLocationResult> getConsoleWithLocationOutput(
   GetConsoleWithLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getConsoleWithLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsoleWithLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getConsoleWithLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsoleWithLocationResult.fromMap);
 }
 
 /// Gets the Dashboard.
@@ -95,11 +100,13 @@ pulumi.Output<GetDashboardResult> getDashboardOutput(
   GetDashboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getDashboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDashboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getDashboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDashboardResult.fromMap);
 }
 
 /// Gets the tenant configuration.
@@ -126,11 +133,13 @@ pulumi.Output<GetTenantConfigurationResult> getTenantConfigurationOutput(
   GetTenantConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getTenantConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTenantConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getTenantConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTenantConfigurationResult.fromMap);
 }
 
 /// Get current user settings for current signed in user. This operation returns settings for the user's cloud shell preferences including preferred location, storage profile, shell type, font and size settings.
@@ -155,11 +164,13 @@ pulumi.Output<GetUserSettingsResult> getUserSettingsOutput(
   GetUserSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getUserSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getUserSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserSettingsResult.fromMap);
 }
 
 /// Get current user settings for current signed in user. This operation returns settings for the user's cloud shell preferences including preferred location, storage profile, shell type, font and size settings.
@@ -180,15 +191,18 @@ Future<GetUserSettingsWithLocationResult> getUserSettingsWithLocation(
   return GetUserSettingsWithLocationResult.fromMap(result);
 }
 
-pulumi.Output<GetUserSettingsWithLocationResult> getUserSettingsWithLocationOutput(
+pulumi.Output<GetUserSettingsWithLocationResult>
+getUserSettingsWithLocationOutput(
   GetUserSettingsWithLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:getUserSettingsWithLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserSettingsWithLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:getUserSettingsWithLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserSettingsWithLocationResult.fromMap);
 }
 
 /// Gets list of items that violate tenant's configuration.
@@ -197,10 +211,8 @@ pulumi.Output<GetUserSettingsWithLocationResult> getUserSettingsWithLocationOutp
 ///
 /// Other available API versions: 2020-09-01-preview, 2025-04-01-preview, 2026-04-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native portal [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListListTenantConfigurationViolationResult> listListTenantConfigurationViolation(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<ListListTenantConfigurationViolationResult>
+listListTenantConfigurationViolation({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:portal:listListTenantConfigurationViolation',
@@ -210,13 +222,15 @@ Future<ListListTenantConfigurationViolationResult> listListTenantConfigurationVi
   return ListListTenantConfigurationViolationResult.fromMap(result);
 }
 
-pulumi.Output<ListListTenantConfigurationViolationResult> listListTenantConfigurationViolationOutput(
-  {
+pulumi.Output<ListListTenantConfigurationViolationResult>
+listListTenantConfigurationViolationOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:portal:listListTenantConfigurationViolation',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListListTenantConfigurationViolationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:portal:listListTenantConfigurationViolation',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListListTenantConfigurationViolationResult.fromMap);
 }

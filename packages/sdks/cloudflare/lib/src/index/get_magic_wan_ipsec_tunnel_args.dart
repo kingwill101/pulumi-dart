@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMagicWanIpsecTunnel.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_magic_wan_ipsec_tunnel_get_magic_wan_ipsec_tunnel_args_doc}
-class GetMagicWanIpsecTunnelArgs {
+class const GetMagicWanIpsecTunnelArgs({
   /// Identifier
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Identifier
-  final pulumi.Input<String> ipsecTunnelId;
-
-  /// Creates a new [GetMagicWanIpsecTunnelArgs].
-  /// [accountId] Identifier
-  /// [ipsecTunnelId] Identifier
-  const GetMagicWanIpsecTunnelArgs({
-    this.accountId,
-    required this.ipsecTunnelId,
-  });
-
+  required final pulumi.Input<String> ipsecTunnelId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -27,10 +20,16 @@ class GetMagicWanIpsecTunnelArgs {
     };
   }
 
-  factory GetMagicWanIpsecTunnelArgs.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanIpsecTunnelArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipsecTunnelId: pulumi.Input.fromValue(map['ipsecTunnelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      ipsecTunnelId: pulumi.decodeInput(
+        map['ipsecTunnelId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

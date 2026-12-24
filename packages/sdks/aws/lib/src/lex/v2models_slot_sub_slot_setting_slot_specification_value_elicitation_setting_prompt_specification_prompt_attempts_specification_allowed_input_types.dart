@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes {
-  final pulumi.Input<bool> allowAudioInput;
-  final pulumi.Input<bool> allowDtmfInput;
-
-  /// Creates a new [V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes].
-  /// [allowAudioInput] Required.
-  /// [allowDtmfInput] Required.
-  const V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes({
-    required this.allowAudioInput,
-    required this.allowDtmfInput,
-  });
-
+class const V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes({
+  required final pulumi.Input<bool> allowAudioInput,
+  required final pulumi.Input<bool> allowDtmfInput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowAudioInput': allowAudioInput,
@@ -21,10 +13,16 @@ class V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSp
     };
   }
 
-  factory V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAllowedInputTypes(
-      allowAudioInput: pulumi.Input.fromValue(map['allowAudioInput'] as bool),
-      allowDtmfInput: pulumi.Input.fromValue(map['allowDtmfInput'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowAudioInput: pulumi.decodeInput(
+        map['allowAudioInput'],
+        pulumi.decodeBool,
+      ),
+      allowDtmfInput: pulumi.decodeInput(
+        map['allowDtmfInput'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

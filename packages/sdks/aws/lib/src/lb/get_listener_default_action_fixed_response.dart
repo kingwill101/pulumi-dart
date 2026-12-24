@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerDefaultActionFixedResponse {
-  final pulumi.Input<String> contentType;
-  final pulumi.Input<String> messageBody;
-  final pulumi.Input<String> statusCode;
-
-  /// Creates a new [GetListenerDefaultActionFixedResponse].
-  /// [contentType] Required.
-  /// [messageBody] Required.
-  /// [statusCode] Required.
-  const GetListenerDefaultActionFixedResponse({
-    required this.contentType,
-    required this.messageBody,
-    required this.statusCode,
-  });
-
+class const GetListenerDefaultActionFixedResponse({
+  required final pulumi.Input<String> contentType,
+  required final pulumi.Input<String> messageBody,
+  required final pulumi.Input<String> statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': contentType,
@@ -25,11 +15,11 @@ class GetListenerDefaultActionFixedResponse {
     };
   }
 
-  factory GetListenerDefaultActionFixedResponse.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultActionFixedResponse(
-      contentType: pulumi.Input.fromValue(map['contentType'] as String),
-      messageBody: pulumi.Input.fromValue(map['messageBody'] as String),
-      statusCode: pulumi.Input.fromValue(map['statusCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeInput(map['contentType'], pulumi.decodeString),
+      messageBody: pulumi.decodeInput(map['messageBody'], pulumi.decodeString),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeString),
     );
   }
 }

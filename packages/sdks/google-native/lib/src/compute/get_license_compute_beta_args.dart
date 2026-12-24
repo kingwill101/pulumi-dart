@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLicense.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_license_compute_beta_args_doc}
-class GetLicenseComputeBetaArgs {
-  final pulumi.Input<String> license;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLicenseComputeBetaArgs].
-  /// [license] Required.
-  /// [project] Optional.
-  const GetLicenseComputeBetaArgs({
-    required this.license,
-    this.project,
-  });
-
+class const GetLicenseComputeBetaArgs({
+  required final pulumi.Input<String> license,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'license': license,
-      'project': ?project,
-    };
+    return <String, dynamic>{'license': license, 'project': ?project};
   }
 
-  factory GetLicenseComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetLicenseComputeBetaArgs(
-      license: pulumi.Input.fromValue(map['license'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      license: pulumi.decodeInput(map['license'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

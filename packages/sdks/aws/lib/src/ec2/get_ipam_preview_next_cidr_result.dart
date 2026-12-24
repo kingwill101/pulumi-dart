@@ -1,33 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getIpamPreviewNextCidr.
-class GetIpamPreviewNextCidrResult {
+class const GetIpamPreviewNextCidrResult({
   /// Previewed CIDR from the pool.
-  final String? cidr;
-  final List<String>? disallowedCidrs;
+  final String? cidr,
+  final List<String>? disallowedCidrs,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? ipamPoolId;
-  final int? netmaskLength;
-  final String? region;
-
-  /// Creates a new [GetIpamPreviewNextCidrResult].
-  /// [cidr] Previewed CIDR from the pool.
-  /// [disallowedCidrs] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ipamPoolId] Optional.
-  /// [netmaskLength] Optional.
-  /// [region] Optional.
-  const GetIpamPreviewNextCidrResult({
-    this.cidr,
-    this.disallowedCidrs,
-    this.id,
-    this.ipamPoolId,
-    this.netmaskLength,
-    this.region,
-  });
-
+  final String? id,
+  final String? ipamPoolId,
+  final int? netmaskLength,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidr': ?cidr,
@@ -39,14 +25,20 @@ class GetIpamPreviewNextCidrResult {
     };
   }
 
-  factory GetIpamPreviewNextCidrResult.fromMap(Map<String, dynamic> map) {
-    return GetIpamPreviewNextCidrResult(
-      cidr: (() { final guardedValue = map['cidr']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      disallowedCidrs: (() { final guardedValue = map['disallowedCidrs']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipamPoolId: (() { final guardedValue = map['ipamPoolId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      netmaskLength: (() { final guardedValue = map['netmaskLength']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeOptional(map['cidr'], pulumi.decodeString),
+      disallowedCidrs: pulumi.decodeOptional(
+        map['disallowedCidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipamPoolId: pulumi.decodeOptional(map['ipamPoolId'], pulumi.decodeString),
+      netmaskLength: pulumi.decodeOptional(
+        map['netmaskLength'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

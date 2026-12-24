@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines what happens to the task upon failure.
-enum GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy implements pulumi.PulumiEnum<String> {
+enum GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   retryStrategyUnspecified("RETRY_STRATEGY_UNSPECIFIED"),
   ignore("IGNORE"),
   none("NONE"),
@@ -11,16 +13,19 @@ enum GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy implements pulumi.
   exponentialBackoff("EXPONENTIAL_BACKOFF"),
   restartIntegrationWithBackoff("RESTART_INTEGRATION_WITH_BACKOFF");
 
-  const GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy fromValue(String value) {
-    for (final item in GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy value: $value');
-  }
+  static GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy fromValue(
+    String value,
+  ) => switch (value) {
+    "RETRY_STRATEGY_UNSPECIFIED" => .retryStrategyUnspecified,
+    "IGNORE" => .ignore,
+    "NONE" => .none,
+    "FATAL" => .fatal,
+    "FIXED_INTERVAL" => .fixedInterval,
+    "LINEAR_BACKOFF" => .linearBackoff,
+    "EXPONENTIAL_BACKOFF" => .exponentialBackoff,
+    "RESTART_INTEGRATION_WITH_BACKOFF" => .restartIntegrationWithBackoff,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategy value: $value',
+    ),
+  };
 }

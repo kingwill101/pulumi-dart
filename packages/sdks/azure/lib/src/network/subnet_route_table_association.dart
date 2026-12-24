@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnet_route_table_association_args.dart';
 import 'subnet_route_table_association_state.dart';
 
@@ -392,6 +393,7 @@ class SubnetRouteTableAssociation extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Use this resource only when the subnet is managed as a standalone `azure.network.Subnet`. If the subnet is declared inline inside `azure.network.VirtualNetwork`, set `routeTableId` in the inline `subnet` block and do not create this association for the same subnet.
   late final pulumi.Output<String> routeTableId;
+
   /// The ID of the Subnet. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subnetId;
 
@@ -404,11 +406,11 @@ class SubnetRouteTableAssociation extends pulumi.CustomResource {
     SubnetRouteTableAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/subnetRouteTableAssociation:SubnetRouteTableAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/subnetRouteTableAssociation:SubnetRouteTableAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     routeTableId = registerOutput<String>('routeTableId');
     subnetId = registerOutput<String>('subnetId');
   }
@@ -432,11 +434,11 @@ class SubnetRouteTableAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/subnetRouteTableAssociation:SubnetRouteTableAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/subnetRouteTableAssociation:SubnetRouteTableAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     routeTableId = registerOutput<String>('routeTableId');
     subnetId = registerOutput<String>('subnetId');
   }

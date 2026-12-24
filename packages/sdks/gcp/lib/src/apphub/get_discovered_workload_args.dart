@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscoveredWorkload.
 /// {@endtemplate}
 /// {@macro pulumi_apphub_get_discovered_workload_get_discovered_workload_args_doc}
-class GetDiscoveredWorkloadArgs {
+class const GetDiscoveredWorkloadArgs({
   /// The location of the discovered workload.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The host project of the discovered workload.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The uri of the workload (instance group managed by the Instance Group Manager). Example: "//compute.googleapis.com/projects/1/regions/us-east1/instanceGroups/id1"
-  final pulumi.Input<String> workloadUri;
-
-  /// Creates a new [GetDiscoveredWorkloadArgs].
-  /// [location] The location of the discovered workload.
-  /// [project] The host project of the discovered workload.
-  /// [workloadUri] The uri of the workload (instance group managed by the Instance Group Manager). Example: "//compute.googleapis.com/projects/1/regions/us-east1/instanceGroups/id1"
-  const GetDiscoveredWorkloadArgs({
-    required this.location,
-    this.project,
-    required this.workloadUri,
-  });
-
+  required final pulumi.Input<String> workloadUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -32,11 +24,11 @@ class GetDiscoveredWorkloadArgs {
     };
   }
 
-  factory GetDiscoveredWorkloadArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscoveredWorkloadArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadUri: pulumi.Input.fromValue(map['workloadUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workloadUri: pulumi.decodeInput(map['workloadUri'], pulumi.decodeString),
     );
   }
 }

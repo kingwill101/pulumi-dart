@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for trimIamRolePath.
 /// {@endtemplate}
 /// {@macro pulumi_index_trim_iam_role_path_trim_iam_role_path_args_doc}
-class TrimIamRolePathArgs {
+class const TrimIamRolePathArgs({
   /// IAM role Amazon Resource Name (ARN)
-  final pulumi.Input<String> arn;
-
-  /// Creates a new [TrimIamRolePathArgs].
-  /// [arn] IAM role Amazon Resource Name (ARN)
-  const TrimIamRolePathArgs({
-    required this.arn,
-  });
-
+  required final pulumi.Input<String> arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-    };
+    return <String, dynamic>{'arn': arn};
   }
 
-  factory TrimIamRolePathArgs.fromMap(Map<String, dynamic> map) {
-    return TrimIamRolePathArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(arn: pulumi.decodeInput(map['arn'], pulumi.decodeString));
   }
 }

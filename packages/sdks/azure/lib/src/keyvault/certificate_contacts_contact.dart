@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateContactsContact {
+class const CertificateContactsContact({
   /// E-mail address of the contact.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// Name of the contact.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Phone number of the contact.
-  final pulumi.Input<String?>? phone;
-
-  /// Creates a new [CertificateContactsContact].
-  /// [email] E-mail address of the contact.
-  /// [name] Name of the contact.
-  /// [phone] Phone number of the contact.
-  const CertificateContactsContact({
-    required this.email,
-    this.name,
-    this.phone,
-  });
-
+  final pulumi.Input<String?>? phone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-      'name': ?name,
-      'phone': ?phone,
-    };
+    return <String, dynamic>{'email': email, 'name': ?name, 'phone': ?phone};
   }
 
-  factory CertificateContactsContact.fromMap(Map<String, dynamic> map) {
-    return CertificateContactsContact(
-      email: pulumi.Input.fromValue(map['email'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phone: (() { final guardedValue = map['phone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      phone: pulumi.decodeOptionalInput(map['phone'], pulumi.decodeString),
     );
   }
 }

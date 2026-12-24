@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dx_gateway_attachment_args.dart';
 import 'dx_gateway_attachment_state.dart';
 import 'dx_gateway_attachment_timeouts.dart';
@@ -145,30 +146,42 @@ import 'dx_gateway_attachment_timeouts.dart';
 class DxGatewayAttachment extends pulumi.CustomResource {
   /// ARN of the attachment.
   late final pulumi.Output<String> arn;
+
   /// Policy rule number associated with the attachment.
   late final pulumi.Output<int> attachmentPolicyRuleNumber;
+
   /// Type of attachment.
   late final pulumi.Output<String> attachmentType;
+
   /// ARN of the core network for the attachment.
   late final pulumi.Output<String> coreNetworkArn;
+
   /// ID of the Cloud WAN core network to which the Direct Connect gateway attachment should be attached.
   late final pulumi.Output<String> coreNetworkId;
+
   /// ARN of the Direct Connect gateway attachment.
   late final pulumi.Output<String> directConnectGatewayArn;
+
   /// One or more core network edge locations to associate with the Direct Connect gateway attachment.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> edgeLocations;
+
   /// ID of the attachment account owner.
   late final pulumi.Output<String> ownerAccountId;
+
   /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   late final pulumi.Output<String?> routingPolicyLabel;
+
   /// Name of the segment attachment.
   late final pulumi.Output<String> segmentName;
+
   /// State of the attachment.
   late final pulumi.Output<String> state;
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<DxGatewayAttachmentTimeouts?> timeouts;
@@ -182,25 +195,49 @@ class DxGatewayAttachment extends pulumi.CustomResource {
     DxGatewayAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/dxGatewayAttachment:DxGatewayAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/dxGatewayAttachment:DxGatewayAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     directConnectGatewayArn = registerOutput<String>('directConnectGatewayArn');
-    edgeLocations = registerOutput<List<String>>('edgeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    edgeLocations = registerOutput<List<String>>(
+      'edgeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerAccountId = registerOutput<String>('ownerAccountId');
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DxGatewayAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DxGatewayAttachmentTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [DxGatewayAttachment] resource's state with the given [name] and [id].
@@ -222,25 +259,49 @@ class DxGatewayAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/dxGatewayAttachment:DxGatewayAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/dxGatewayAttachment:DxGatewayAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     directConnectGatewayArn = registerOutput<String>('directConnectGatewayArn');
-    edgeLocations = registerOutput<List<String>>('edgeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    edgeLocations = registerOutput<List<String>>(
+      'edgeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerAccountId = registerOutput<String>('ownerAccountId');
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DxGatewayAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DxGatewayAttachmentTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DxGatewayAttachment] resource.
@@ -253,18 +314,42 @@ class DxGatewayAttachment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     directConnectGatewayArn = registerOutput<String>('directConnectGatewayArn');
-    edgeLocations = registerOutput<List<String>>('edgeLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    edgeLocations = registerOutput<List<String>>(
+      'edgeLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerAccountId = registerOutput<String>('ownerAccountId');
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DxGatewayAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DxGatewayAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DxGatewayAttachmentTimeouts.fromMap),
+    );
   }
 }

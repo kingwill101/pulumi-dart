@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_principal_args.dart';
 
 /// A service principal is a member of a Pulumi Cloud organization that isn't a person. Automation acts as it instead of as a human member, so the automation doesn't depend on anyone's account, and holds only the access it needs. For example, a stack's deployments can run as a service principal: set `operationContext.servicePrincipal.login` on `DeploymentSettings`.
@@ -233,12 +234,15 @@ import 'service_principal_args.dart';
 class ServicePrincipal extends pulumi.CustomResource {
   /// The service principal's login, such as `service-principal:d333a711-4aa0-402f-be6d-72af9665fc37`. It doesn't change when the service principal is renamed. Pass it as the `username` of `OrganizationMemberEntityAccess`, or as `operationContext.servicePrincipal.login` of `DeploymentSettings`.
   late final pulumi.Output<String> login;
+
   /// The service principal's display name, unique (ignoring case) among the organization's service principals. Up to 255 characters: ASCII letters, digits, spaces, hyphens, underscores and periods, starting with a letter or digit. Changing it renames the service principal in place.
   ///
   /// If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
   late final pulumi.Output<String> name;
+
   /// The organization's name.
   late final pulumi.Output<String> organizationName;
+
   /// The IDs of the organization-wide roles the service principal holds. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can assign any number of custom roles and the built-in Admin, Maintainer, Builder and Reader roles. Without custom roles, a service principal holds at most one of the Reader, Maintainer and Admin roles. Omit it, or leave it empty, for a service principal whose only access is its entity access.
   late final pulumi.Output<List<String>?> roleIds;
 
@@ -251,15 +255,22 @@ class ServicePrincipal extends pulumi.CustomResource {
     ServicePrincipalArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:ServicePrincipal',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName']).merge(options),
-        ) {
+         'pulumiservice:index:ServicePrincipal',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName'])
+             .merge(options),
+       ) {
     login = registerOutput<String>('login');
     this.name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    roleIds = registerOutput<List<String>?>('roleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roleIds = registerOutput<List<String>?>(
+      'roleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServicePrincipal] resource.
@@ -272,8 +283,14 @@ class ServicePrincipal extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     login = registerOutput<String>('login');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    roleIds = registerOutput<List<String>?>('roleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roleIds = registerOutput<List<String>?>(
+      'roleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGlobalClusterMember {
+class const GetGlobalClusterMember({
   /// ARN of member DB Cluster
-  final pulumi.Input<String> dbClusterArn;
+  required final pulumi.Input<String> dbClusterArn,
+
   /// Whether the member is the primary DB Cluster
-  final pulumi.Input<bool> isWriter;
-
-  /// Creates a new [GetGlobalClusterMember].
-  /// [dbClusterArn] ARN of member DB Cluster
-  /// [isWriter] Whether the member is the primary DB Cluster
-  const GetGlobalClusterMember({
-    required this.dbClusterArn,
-    required this.isWriter,
-  });
-
+  required final pulumi.Input<bool> isWriter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbClusterArn': dbClusterArn,
@@ -23,10 +16,13 @@ class GetGlobalClusterMember {
     };
   }
 
-  factory GetGlobalClusterMember.fromMap(Map<String, dynamic> map) {
-    return GetGlobalClusterMember(
-      dbClusterArn: pulumi.Input.fromValue(map['dbClusterArn'] as String),
-      isWriter: pulumi.Input.fromValue(map['isWriter'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbClusterArn: pulumi.decodeInput(
+        map['dbClusterArn'],
+        pulumi.decodeString,
+      ),
+      isWriter: pulumi.decodeInput(map['isWriter'], pulumi.decodeBool),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerScriptBindingOutboundParam {
+class const WorkerScriptBindingOutboundParam({
   /// Name of the parameter.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WorkerScriptBindingOutboundParam].
-  /// [name] Name of the parameter.
-  const WorkerScriptBindingOutboundParam({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory WorkerScriptBindingOutboundParam.fromMap(Map<String, dynamic> map) {
-    return WorkerScriptBindingOutboundParam(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

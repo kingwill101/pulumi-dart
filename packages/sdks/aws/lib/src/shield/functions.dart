@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_protection_args.dart';
 import 'get_protection_result.dart';
 
@@ -229,9 +230,11 @@ pulumi.Output<GetProtectionResult> getProtectionOutput(
   GetProtectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:shield/getProtection:getProtection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:shield/getProtection:getProtection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectionResult.fromMap);
 }

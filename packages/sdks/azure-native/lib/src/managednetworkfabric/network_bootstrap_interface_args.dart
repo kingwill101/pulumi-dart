@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkBootstrapInterface.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_network_bootstrap_interface_args_doc}
-class NetworkBootstrapInterfaceArgs {
+class const NetworkBootstrapInterfaceArgs({
   /// Additional description of the interface.
-  final pulumi.Input<String?>? additionalDescription;
+  final pulumi.Input<String?>? additionalDescription,
+
   /// Switch configuration description.
-  final pulumi.Input<String?>? annotation;
+  final pulumi.Input<String?>? annotation,
+
   /// Name of the Network Bootstrap Device.
-  final pulumi.Input<String> networkBootstrapDeviceName;
+  required final pulumi.Input<String> networkBootstrapDeviceName,
+
   /// Name of the Network Bootstrap Interface.
-  final pulumi.Input<String?>? networkBootstrapInterfaceName;
+  final pulumi.Input<String?>? networkBootstrapInterfaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber.
-  final pulumi.Input<String?>? serialNumber;
-
-  /// Creates a new [NetworkBootstrapInterfaceArgs].
-  /// [additionalDescription] Additional description of the interface.
-  /// [annotation] Switch configuration description.
-  /// [networkBootstrapDeviceName] Name of the Network Bootstrap Device.
-  /// [networkBootstrapInterfaceName] Name of the Network Bootstrap Interface.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serialNumber] Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber.
-  const NetworkBootstrapInterfaceArgs({
-    this.additionalDescription,
-    this.annotation,
-    required this.networkBootstrapDeviceName,
-    this.networkBootstrapInterfaceName,
-    required this.resourceGroupName,
-    this.serialNumber,
-  });
-
+  final pulumi.Input<String?>? serialNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalDescription': ?additionalDescription,
@@ -47,14 +36,32 @@ class NetworkBootstrapInterfaceArgs {
     };
   }
 
-  factory NetworkBootstrapInterfaceArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkBootstrapInterfaceArgs(
-      additionalDescription: (() { final guardedValue = map['additionalDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkBootstrapDeviceName: pulumi.Input.fromValue(map['networkBootstrapDeviceName'] as String),
-      networkBootstrapInterfaceName: (() { final guardedValue = map['networkBootstrapInterfaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalDescription: pulumi.decodeOptionalInput(
+        map['additionalDescription'],
+        pulumi.decodeString,
+      ),
+      annotation: pulumi.decodeOptionalInput(
+        map['annotation'],
+        pulumi.decodeString,
+      ),
+      networkBootstrapDeviceName: pulumi.decodeInput(
+        map['networkBootstrapDeviceName'],
+        pulumi.decodeString,
+      ),
+      networkBootstrapInterfaceName: pulumi.decodeOptionalInput(
+        map['networkBootstrapInterfaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeOptionalInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

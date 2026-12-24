@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcEndpointPolicy resources.
-class VpcEndpointPolicyState {
+class const VpcEndpointPolicyState({
   /// Policy to attach to the endpoint that controls access to the service. Defaults to full access. All `Gateway` and some `Interface` endpoints support policies - see the [relevant AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html) for more details.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// VPC Endpoint ID.
-  final pulumi.Input<String?>? vpcEndpointId;
-
-  /// Creates a new [VpcEndpointPolicyState].
-  /// [policy] Policy to attach to the endpoint that controls access to the service. Defaults to full access. All `Gateway` and some `Interface` endpoints support policies - see the [relevant AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html) for more details.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcEndpointId] VPC Endpoint ID.
-  const VpcEndpointPolicyState({
-    this.policy,
-    this.region,
-    this.vpcEndpointId,
-  });
-
+  final pulumi.Input<String?>? vpcEndpointId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,
@@ -29,11 +21,14 @@ class VpcEndpointPolicyState {
     };
   }
 
-  factory VpcEndpointPolicyState.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointPolicyState(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointId: (() { final guardedValue = map['vpcEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcEndpointId: pulumi.decodeOptionalInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

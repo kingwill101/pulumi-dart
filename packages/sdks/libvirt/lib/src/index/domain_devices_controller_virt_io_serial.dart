@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesControllerVirtIoSerial {
+class const DomainDevicesControllerVirtIoSerial({
   /// Specifies the number of ports available on the VirtIO serial controller device.
-  final pulumi.Input<double?>? ports;
+  final pulumi.Input<double?>? ports,
+
   /// Sets the number of vectors allocated for the VirtIO serial controller device.
-  final pulumi.Input<double?>? vectors;
-
-  /// Creates a new [DomainDevicesControllerVirtIoSerial].
-  /// [ports] Specifies the number of ports available on the VirtIO serial controller device.
-  /// [vectors] Sets the number of vectors allocated for the VirtIO serial controller device.
-  const DomainDevicesControllerVirtIoSerial({
-    this.ports,
-    this.vectors,
-  });
-
+  final pulumi.Input<double?>? vectors,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ports': ?ports,
-      'vectors': ?vectors,
-    };
+    return <String, dynamic>{'ports': ?ports, 'vectors': ?vectors};
   }
 
-  factory DomainDevicesControllerVirtIoSerial.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesControllerVirtIoSerial(
-      ports: (() { final guardedValue = map['ports']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      vectors: (() { final guardedValue = map['vectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ports: pulumi.decodeOptionalInput(map['ports'], pulumi.decodeNumber),
+      vectors: pulumi.decodeOptionalInput(map['vectors'], pulumi.decodeNumber),
     );
   }
 }

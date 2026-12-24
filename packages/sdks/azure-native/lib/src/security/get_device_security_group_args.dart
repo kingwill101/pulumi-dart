@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeviceSecurityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_device_security_group_args_doc}
-class GetDeviceSecurityGroupArgs {
+class const GetDeviceSecurityGroupArgs({
   /// The name of the device security group. Note that the name of the device security group is case insensitive.
-  final pulumi.Input<String> deviceSecurityGroupName;
+  required final pulumi.Input<String> deviceSecurityGroupName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [GetDeviceSecurityGroupArgs].
-  /// [deviceSecurityGroupName] The name of the device security group. Note that the name of the device security group is case insensitive.
-  /// [resourceId] The fully qualified Azure Resource manager identifier of the resource.
-  const GetDeviceSecurityGroupArgs({
-    required this.deviceSecurityGroupName,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceSecurityGroupName': deviceSecurityGroupName,
@@ -27,10 +20,13 @@ class GetDeviceSecurityGroupArgs {
     };
   }
 
-  factory GetDeviceSecurityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeviceSecurityGroupArgs(
-      deviceSecurityGroupName: pulumi.Input.fromValue(map['deviceSecurityGroupName'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceSecurityGroupName: pulumi.decodeInput(
+        map['deviceSecurityGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

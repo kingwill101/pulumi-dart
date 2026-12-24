@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provisioning state of the console.
-enum ProvisioningState implements pulumi.PulumiEnum<String> {
+enum ProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueAccepted("Accepted"),
   valuePending("Pending"),
@@ -12,16 +13,16 @@ enum ProvisioningState implements pulumi.PulumiEnum<String> {
   valueCanceled("Canceled"),
   valueSucceeded("Succeeded");
 
-  const ProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProvisioningState fromValue(String value) {
-    for (final item in ProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProvisioningState value: $value');
-  }
+  static ProvisioningState fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "Accepted" => .valueAccepted,
+    "Pending" => .valuePending,
+    "Updating" => .valueUpdating,
+    "Creating" => .valueCreating,
+    "Repairing" => .valueRepairing,
+    "Failed" => .valueFailed,
+    "Canceled" => .valueCanceled,
+    "Succeeded" => .valueSucceeded,
+    _ => throw ArgumentError('Unknown ProvisioningState value: $value'),
+  };
 }

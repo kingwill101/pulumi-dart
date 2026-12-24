@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_channel_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:engagementfabric:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:engagementfabric:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// The EngagementFabric channel
@@ -59,11 +62,13 @@ pulumi.Output<GetChannelResult> getChannelOutput(
   GetChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:engagementfabric:getChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:engagementfabric:getChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelResult.fromMap);
 }
 
 /// List of the EngagementFabric channel descriptions
@@ -88,11 +93,13 @@ pulumi.Output<ListAccountChannelTypesResult> listAccountChannelTypesOutput(
   ListAccountChannelTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:engagementfabric:listAccountChannelTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccountChannelTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:engagementfabric:listAccountChannelTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccountChannelTypesResult.fromMap);
 }
 
 /// The list of the EngagementFabric account keys
@@ -117,9 +124,11 @@ pulumi.Output<ListAccountKeysResult> listAccountKeysOutput(
   ListAccountKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:engagementfabric:listAccountKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccountKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:engagementfabric:listAccountKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccountKeysResult.fromMap);
 }

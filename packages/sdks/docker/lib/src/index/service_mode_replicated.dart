@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceModeReplicated {
+class const ServiceModeReplicated({
   /// The amount of replicas of the service. Defaults to `1`
-  final pulumi.Input<int?>? replicas;
-
-  /// Creates a new [ServiceModeReplicated].
-  /// [replicas] The amount of replicas of the service. Defaults to `1`
-  const ServiceModeReplicated({
-    this.replicas,
-  });
-
+  final pulumi.Input<int?>? replicas,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'replicas': ?replicas,
-    };
+    return <String, dynamic>{'replicas': ?replicas};
   }
 
-  factory ServiceModeReplicated.fromMap(Map<String, dynamic> map) {
-    return ServiceModeReplicated(
-      replicas: (() { final guardedValue = map['replicas']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replicas: pulumi.decodeOptionalInput(map['replicas'], pulumi.decodeInt),
     );
   }
 }

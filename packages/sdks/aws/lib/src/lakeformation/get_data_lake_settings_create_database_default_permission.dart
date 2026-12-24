@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataLakeSettingsCreateDatabaseDefaultPermission {
+class const GetDataLakeSettingsCreateDatabaseDefaultPermission({
   /// List of permissions granted to the principal.
-  final pulumi.Input<List<String>> permissions;
+  required final pulumi.Input<List<String>> permissions,
+
   /// Principal who is granted permissions.
-  final pulumi.Input<String> principal;
-
-  /// Creates a new [GetDataLakeSettingsCreateDatabaseDefaultPermission].
-  /// [permissions] List of permissions granted to the principal.
-  /// [principal] Principal who is granted permissions.
-  const GetDataLakeSettingsCreateDatabaseDefaultPermission({
-    required this.permissions,
-    required this.principal,
-  });
-
+  required final pulumi.Input<String> principal,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'permissions': permissions,
@@ -23,10 +16,13 @@ class GetDataLakeSettingsCreateDatabaseDefaultPermission {
     };
   }
 
-  factory GetDataLakeSettingsCreateDatabaseDefaultPermission.fromMap(Map<String, dynamic> map) {
-    return GetDataLakeSettingsCreateDatabaseDefaultPermission(
-      permissions: pulumi.Input.fromValue((map['permissions'] as List).cast<String>()),
-      principal: pulumi.Input.fromValue(map['principal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principal: pulumi.decodeInput(map['principal'], pulumi.decodeString),
     );
   }
 }

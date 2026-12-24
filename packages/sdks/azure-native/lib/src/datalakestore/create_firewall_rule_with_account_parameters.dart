@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The parameters used to create a new firewall rule while creating a new Data Lake Store account.
-class CreateFirewallRuleWithAccountParameters {
+class const CreateFirewallRuleWithAccountParameters({
   /// The end IP address for the firewall rule. This can be either ipv4 or ipv6. Start and End should be in the same protocol.
-  final pulumi.Input<String> endIpAddress;
+  required final pulumi.Input<String> endIpAddress,
+
   /// The unique name of the firewall rule to create.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The start IP address for the firewall rule. This can be either ipv4 or ipv6. Start and End should be in the same protocol.
-  final pulumi.Input<String> startIpAddress;
-
-  /// Creates a new [CreateFirewallRuleWithAccountParameters].
-  /// [endIpAddress] The end IP address for the firewall rule. This can be either ipv4 or ipv6. Start and End should be in the same protocol.
-  /// [name] The unique name of the firewall rule to create.
-  /// [startIpAddress] The start IP address for the firewall rule. This can be either ipv4 or ipv6. Start and End should be in the same protocol.
-  const CreateFirewallRuleWithAccountParameters({
-    required this.endIpAddress,
-    required this.name,
-    required this.startIpAddress,
-  });
-
+  required final pulumi.Input<String> startIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endIpAddress': endIpAddress,
@@ -29,11 +21,17 @@ class CreateFirewallRuleWithAccountParameters {
     };
   }
 
-  factory CreateFirewallRuleWithAccountParameters.fromMap(Map<String, dynamic> map) {
-    return CreateFirewallRuleWithAccountParameters(
-      endIpAddress: pulumi.Input.fromValue(map['endIpAddress'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      startIpAddress: pulumi.Input.fromValue(map['startIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIpAddress: pulumi.decodeInput(
+        map['endIpAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      startIpAddress: pulumi.decodeInput(
+        map['startIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

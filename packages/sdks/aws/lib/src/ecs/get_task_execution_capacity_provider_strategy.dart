@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTaskExecutionCapacityProviderStrategy {
+class const GetTaskExecutionCapacityProviderStrategy({
   /// Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
-  final pulumi.Input<int?>? base;
+  final pulumi.Input<int?>? base,
+
   /// Name of the capacity provider.
-  final pulumi.Input<String> capacityProvider;
+  required final pulumi.Input<String> capacityProvider,
+
   /// Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
-  final pulumi.Input<int?>? weight;
-
-  /// Creates a new [GetTaskExecutionCapacityProviderStrategy].
-  /// [base] Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
-  /// [capacityProvider] Name of the capacity provider.
-  /// [weight] Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
-  const GetTaskExecutionCapacityProviderStrategy({
-    this.base,
-    required this.capacityProvider,
-    this.weight,
-  });
-
+  final pulumi.Input<int?>? weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'base': ?base,
@@ -28,11 +20,14 @@ class GetTaskExecutionCapacityProviderStrategy {
     };
   }
 
-  factory GetTaskExecutionCapacityProviderStrategy.fromMap(Map<String, dynamic> map) {
-    return GetTaskExecutionCapacityProviderStrategy(
-      base: (() { final guardedValue = map['base']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      capacityProvider: pulumi.Input.fromValue(map['capacityProvider'] as String),
-      weight: (() { final guardedValue = map['weight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      base: pulumi.decodeOptionalInput(map['base'], pulumi.decodeInt),
+      capacityProvider: pulumi.decodeInput(
+        map['capacityProvider'],
+        pulumi.decodeString,
+      ),
+      weight: pulumi.decodeOptionalInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

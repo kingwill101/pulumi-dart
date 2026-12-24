@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_args.dart';
 import 'deployment_server_response.dart';
 import 'system_data_response.dart';
@@ -233,24 +234,34 @@ import 'system_data_response.dart';
 class DeploymentType extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The custom metadata defined for API catalog entities.
   late final pulumi.Output<dynamic> customProperties;
+
   /// API center-scoped definition resource ID.
   late final pulumi.Output<String?> definitionId;
+
   /// Description of the deployment.
   late final pulumi.Output<String?> description;
+
   /// API center-scoped environment resource ID.
   late final pulumi.Output<String?> environmentId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The deployment server
   late final pulumi.Output<DeploymentServerResponse?> server;
+
   /// State of API deployment.
   late final pulumi.Output<String?> state;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// API deployment title
   late final pulumi.Output<String?> title;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -263,20 +274,28 @@ class DeploymentType extends pulumi.CustomResource {
     DeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apicenter:Deployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apicenter:Deployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     customProperties = registerOutput<dynamic>('customProperties');
     definitionId = registerOutput<String?>('definitionId');
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String?>('environmentId');
     this.name = registerOutput<String>('name');
-    server = registerOutput<DeploymentServerResponse?>('server', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentServerResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    server = registerOutput<DeploymentServerResponse?>(
+      'server',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentServerResponse.fromMap),
+    );
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     title = registerOutput<String?>('title');
     type = registerOutput<String>('type');
   }
@@ -295,10 +314,18 @@ class DeploymentType extends pulumi.CustomResource {
     definitionId = registerOutput<String?>('definitionId');
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String?>('environmentId');
-    this.name = registerOutput<String>('name');
-    server = registerOutput<DeploymentServerResponse?>('server', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentServerResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    server = registerOutput<DeploymentServerResponse?>(
+      'server',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentServerResponse.fromMap),
+    );
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     title = registerOutput<String?>('title');
     type = registerOutput<String>('type');
   }

@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the type of job details.
-enum ClassDiscriminator implements pulumi.PulumiEnum<String> {
+enum ClassDiscriminator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDataBox("DataBox"),
   valueDataBoxDisk("DataBoxDisk"),
   valueDataBoxHeavy("DataBoxHeavy"),
   valueDataBoxCustomerDisk("DataBoxCustomerDisk");
 
-  const ClassDiscriminator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClassDiscriminator fromValue(String value) {
-    for (final item in ClassDiscriminator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClassDiscriminator value: $value');
-  }
+  static ClassDiscriminator fromValue(String value) => switch (value) {
+    "DataBox" => .valueDataBox,
+    "DataBoxDisk" => .valueDataBoxDisk,
+    "DataBoxHeavy" => .valueDataBoxHeavy,
+    "DataBoxCustomerDisk" => .valueDataBoxCustomerDisk,
+    _ => throw ArgumentError('Unknown ClassDiscriminator value: $value'),
+  };
 }

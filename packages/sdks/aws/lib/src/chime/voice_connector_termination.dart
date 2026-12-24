@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'voice_connector_termination_args.dart';
 import 'voice_connector_termination_state.dart';
 
@@ -211,16 +212,22 @@ import 'voice_connector_termination_state.dart';
 class VoiceConnectorTermination extends pulumi.CustomResource {
   /// The countries to which calls are allowed, in ISO 3166-1 alpha-2 format.
   late final pulumi.Output<List<String>> callingRegions;
+
   /// The IP addresses allowed to make calls, in CIDR format.
   late final pulumi.Output<List<String>> cidrAllowLists;
+
   /// The limit on calls per second. Max value based on account service quota. Default value of `1`.
   late final pulumi.Output<int?> cpsLimit;
+
   /// The default caller ID phone number.
   late final pulumi.Output<String?> defaultPhoneNumber;
+
   /// When termination settings are disabled, outbound calls can not be made.
   late final pulumi.Output<bool?> disabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The Amazon Chime Voice Connector ID.
   late final pulumi.Output<String> voiceConnectorId;
 
@@ -233,13 +240,25 @@ class VoiceConnectorTermination extends pulumi.CustomResource {
     VoiceConnectorTerminationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorTermination:VoiceConnectorTermination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    callingRegions = registerOutput<List<String>>('callingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cidrAllowLists = registerOutput<List<String>>('cidrAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:chime/voiceConnectorTermination:VoiceConnectorTermination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    callingRegions = registerOutput<List<String>>(
+      'callingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cidrAllowLists = registerOutput<List<String>>(
+      'cidrAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cpsLimit = registerOutput<int?>('cpsLimit');
     defaultPhoneNumber = registerOutput<String?>('defaultPhoneNumber');
     disabled = registerOutput<bool?>('disabled');
@@ -266,13 +285,25 @@ class VoiceConnectorTermination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorTermination:VoiceConnectorTermination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    callingRegions = registerOutput<List<String>>('callingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cidrAllowLists = registerOutput<List<String>>('cidrAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:chime/voiceConnectorTermination:VoiceConnectorTermination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    callingRegions = registerOutput<List<String>>(
+      'callingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cidrAllowLists = registerOutput<List<String>>(
+      'cidrAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cpsLimit = registerOutput<int?>('cpsLimit');
     defaultPhoneNumber = registerOutput<String?>('defaultPhoneNumber');
     disabled = registerOutput<bool?>('disabled');
@@ -289,8 +320,20 @@ class VoiceConnectorTermination extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    callingRegions = registerOutput<List<String>>('callingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cidrAllowLists = registerOutput<List<String>>('cidrAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    callingRegions = registerOutput<List<String>>(
+      'callingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cidrAllowLists = registerOutput<List<String>>(
+      'cidrAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cpsLimit = registerOutput<int?>('cpsLimit');
     defaultPhoneNumber = registerOutput<String?>('defaultPhoneNumber');
     disabled = registerOutput<bool?>('disabled');

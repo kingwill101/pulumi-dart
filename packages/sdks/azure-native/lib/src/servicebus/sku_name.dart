@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Name of this SKU.
-enum SkuName implements pulumi.PulumiEnum<String> {
+enum SkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBasic("Basic"),
   valueStandard("Standard"),
   valuePremium("Premium");
 
-  const SkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SkuName fromValue(String value) {
-    for (final item in SkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SkuName value: $value');
-  }
+  static SkuName fromValue(String value) => switch (value) {
+    "Basic" => .valueBasic,
+    "Standard" => .valueStandard,
+    "Premium" => .valuePremium,
+    _ => throw ArgumentError('Unknown SkuName value: $value'),
+  };
 }

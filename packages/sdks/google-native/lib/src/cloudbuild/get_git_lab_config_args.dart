@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGitLabConfig.
 /// {@endtemplate}
 /// {@macro pulumi_cloudbuild_v1_get_git_lab_config_args_doc}
-class GetGitLabConfigArgs {
-  final pulumi.Input<String> gitLabConfigId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGitLabConfigArgs].
-  /// [gitLabConfigId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetGitLabConfigArgs({
-    required this.gitLabConfigId,
-    required this.location,
-    this.project,
-  });
-
+class const GetGitLabConfigArgs({
+  required final pulumi.Input<String> gitLabConfigId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gitLabConfigId': gitLabConfigId,
@@ -29,11 +19,14 @@ class GetGitLabConfigArgs {
     };
   }
 
-  factory GetGitLabConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetGitLabConfigArgs(
-      gitLabConfigId: pulumi.Input.fromValue(map['gitLabConfigId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gitLabConfigId: pulumi.decodeInput(
+        map['gitLabConfigId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

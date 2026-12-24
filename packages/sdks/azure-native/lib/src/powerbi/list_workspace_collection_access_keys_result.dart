@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWorkspaceCollectionAccessKeys.
-class ListWorkspaceCollectionAccessKeysResult {
+class const ListWorkspaceCollectionAccessKeysResult({
   /// Access key 1
-  final String? key1;
+  final String? key1,
+
   /// Access key 2
-  final String? key2;
-
-  /// Creates a new [ListWorkspaceCollectionAccessKeysResult].
-  /// [key1] Access key 1
-  /// [key2] Access key 2
-  const ListWorkspaceCollectionAccessKeysResult({
-    this.key1,
-    this.key2,
-  });
-
+  final String? key2,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key1': ?key1,
-      'key2': ?key2,
-    };
+    return <String, dynamic>{'key1': ?key1, 'key2': ?key2};
   }
 
-  factory ListWorkspaceCollectionAccessKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListWorkspaceCollectionAccessKeysResult(
-      key1: (() { final guardedValue = map['key1']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key2: (() { final guardedValue = map['key2']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key1: pulumi.decodeOptional(map['key1'], pulumi.decodeString),
+      key2: pulumi.decodeOptional(map['key2'], pulumi.decodeString),
     );
   }
 }

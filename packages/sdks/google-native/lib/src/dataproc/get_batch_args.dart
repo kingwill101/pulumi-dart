@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBatch.
 /// {@endtemplate}
 /// {@macro pulumi_dataproc_v1_get_batch_args_doc}
-class GetBatchArgs {
-  final pulumi.Input<String> batchId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBatchArgs].
-  /// [batchId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetBatchArgs({
-    required this.batchId,
-    required this.location,
-    this.project,
-  });
-
+class const GetBatchArgs({
+  required final pulumi.Input<String> batchId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'batchId': batchId,
@@ -29,11 +19,11 @@ class GetBatchArgs {
     };
   }
 
-  factory GetBatchArgs.fromMap(Map<String, dynamic> map) {
-    return GetBatchArgs(
-      batchId: pulumi.Input.fromValue(map['batchId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      batchId: pulumi.decodeInput(map['batchId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

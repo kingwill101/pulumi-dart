@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallLogProfile.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_firewall_log_profile_args_doc}
-class GetFirewallLogProfileArgs {
+class const GetFirewallLogProfileArgs({
   /// Firewall resource name
-  final pulumi.Input<String> firewallName;
+  required final pulumi.Input<String> firewallName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFirewallLogProfileArgs].
-  /// [firewallName] Firewall resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFirewallLogProfileArgs({
-    required this.firewallName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallName': firewallName,
@@ -27,10 +20,16 @@ class GetFirewallLogProfileArgs {
     };
   }
 
-  factory GetFirewallLogProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallLogProfileArgs(
-      firewallName: pulumi.Input.fromValue(map['firewallName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallName: pulumi.decodeInput(
+        map['firewallName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

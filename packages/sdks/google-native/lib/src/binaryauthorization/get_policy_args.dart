@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_binaryauthorization_v1_get_policy_args_doc}
-class GetPolicyArgs {
-  final pulumi.Input<String> platformId;
-  final pulumi.Input<String> policyId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPolicyArgs].
-  /// [platformId] Required.
-  /// [policyId] Required.
-  /// [project] Optional.
-  const GetPolicyArgs({
-    required this.platformId,
-    required this.policyId,
-    this.project,
-  });
-
+class const GetPolicyArgs({
+  required final pulumi.Input<String> platformId,
+  required final pulumi.Input<String> policyId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'platformId': platformId,
@@ -29,11 +19,11 @@ class GetPolicyArgs {
     };
   }
 
-  factory GetPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyArgs(
-      platformId: pulumi.Input.fromValue(map['platformId'] as String),
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      platformId: pulumi.decodeInput(map['platformId'], pulumi.decodeString),
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

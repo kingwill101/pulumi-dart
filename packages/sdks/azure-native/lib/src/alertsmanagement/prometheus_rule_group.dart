@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prometheus_rule_group_args.dart';
 import 'prometheus_rule_response.dart';
 import 'system_data_response.dart';
@@ -784,26 +785,37 @@ import 'system_data_response.dart';
 class PrometheusRuleGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Apply rule to data from a specific cluster.
   late final pulumi.Output<String?> clusterName;
+
   /// Rule group description.
   late final pulumi.Output<String?> description;
+
   /// Enable/disable rule group.
   late final pulumi.Output<bool?> enabled;
+
   /// The interval in which to run the Prometheus rule group represented in ISO 8601 duration format. Should be between 1 and 15 minutes
   late final pulumi.Output<String?> interval;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Defines the rules in the Prometheus rule group.
   late final pulumi.Output<List<PrometheusRuleResponse>> rules;
+
   /// Target Azure Monitor workspaces resource ids. This api-version is currently limited to creating with one scope. This may change in future.
   late final pulumi.Output<List<String>> scopes;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -816,11 +828,11 @@ class PrometheusRuleGroup extends pulumi.CustomResource {
     PrometheusRuleGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:alertsmanagement:PrometheusRuleGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:alertsmanagement:PrometheusRuleGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clusterName = registerOutput<String?>('clusterName');
     description = registerOutput<String?>('description');
@@ -828,10 +840,33 @@ class PrometheusRuleGroup extends pulumi.CustomResource {
     interval = registerOutput<String?>('interval');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<PrometheusRuleResponse>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrometheusRuleResponse>(guardedValue, (value) => PrometheusRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<PrometheusRuleResponse>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrometheusRuleResponse.fromMap),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -850,11 +885,34 @@ class PrometheusRuleGroup extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     interval = registerOutput<String?>('interval');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    rules = registerOutput<List<PrometheusRuleResponse>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrometheusRuleResponse>(guardedValue, (value) => PrometheusRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    rules = registerOutput<List<PrometheusRuleResponse>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrometheusRuleResponse.fromMap),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

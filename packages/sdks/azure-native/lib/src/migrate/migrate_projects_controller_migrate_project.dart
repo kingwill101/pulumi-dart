@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'migrate_project_properties_migrate_projects_controller_migrate_project_response.dart';
 import 'migrate_projects_controller_migrate_project_args.dart';
 import 'system_data_response.dart';
@@ -178,16 +179,25 @@ import 'system_data_response.dart';
 class MigrateProjectsControllerMigrateProject extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// For optimistic concurrency control.
   late final pulumi.Output<String?> eTag;
+
   /// Azure location in which project is created.
   late final pulumi.Output<String?> location;
+
   /// Name of the project.
   late final pulumi.Output<String> name;
+
   /// Properties of a migrate project.
-  late final pulumi.Output<MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse> properties;
+  late final pulumi.Output<
+    MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse
+  >
+  properties;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the object = [Microsoft.Migrate/migrateProjects].
   late final pulumi.Output<String> type;
 
@@ -200,17 +210,31 @@ class MigrateProjectsControllerMigrateProject extends pulumi.CustomResource {
     MigrateProjectsControllerMigrateProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:migrate:MigrateProjectsControllerMigrateProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:migrate:MigrateProjectsControllerMigrateProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties =
+        registerOutput<
+          MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse
+        >(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse
+                .fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -226,9 +250,23 @@ class MigrateProjectsControllerMigrateProject extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties =
+        registerOutput<
+          MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse
+        >(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrateProjectPropertiesMigrateProjectsControllerMigrateProjectResponse
+                .fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

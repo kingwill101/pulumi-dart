@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowGraph graph node configuration.
-class DataflowGraphGraphNodeConfigurationResponse {
+class const DataflowGraphGraphNodeConfigurationResponse({
   /// Key of the configuration.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Value of the configuration.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DataflowGraphGraphNodeConfigurationResponse].
-  /// [key] Key of the configuration.
-  /// [value] Value of the configuration.
-  const DataflowGraphGraphNodeConfigurationResponse({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory DataflowGraphGraphNodeConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowGraphGraphNodeConfigurationResponse(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

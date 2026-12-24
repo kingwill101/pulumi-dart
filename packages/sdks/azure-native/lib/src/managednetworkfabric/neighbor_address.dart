@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Neighbor Address properties.
-class NeighborAddress {
+class const NeighborAddress({
   /// IP Address.
-  final pulumi.Input<String?>? address;
-
-  /// Creates a new [NeighborAddress].
-  /// [address] IP Address.
-  const NeighborAddress({
-    this.address,
-  });
-
+  final pulumi.Input<String?>? address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-    };
+    return <String, dynamic>{'address': ?address};
   }
 
-  factory NeighborAddress.fromMap(Map<String, dynamic> map) {
-    return NeighborAddress(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
     );
   }
 }

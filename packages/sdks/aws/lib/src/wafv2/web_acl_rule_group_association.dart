@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_group_association_args.dart';
 import 'web_acl_rule_group_association_managed_rule_group.dart';
 import 'web_acl_rule_group_association_rule_group_reference.dart';
@@ -1949,20 +1950,30 @@ import 'web_acl_rule_group_association_visibility_config.dart';
 /// ```
 class WebAclRuleGroupAssociation extends pulumi.CustomResource {
   /// Managed Rule Group configuration. One of `ruleGroupReference` or `managedRuleGroup` is required. Conflicts with `ruleGroupReference`. See below.
-  late final pulumi.Output<WebAclRuleGroupAssociationManagedRuleGroup?> managedRuleGroup;
+  late final pulumi.Output<WebAclRuleGroupAssociationManagedRuleGroup?>
+  managedRuleGroup;
+
   /// Override action for the rule group. Valid values are `none` and `count`. Defaults to `none`. When set to `count`, the actions defined in the rule group rules are overridden to count matches instead of blocking or allowing requests.
   late final pulumi.Output<String> overrideAction;
+
   /// Priority of the rule within the Web ACL. Rules are evaluated in order of priority, with lower numbers evaluated first.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Custom Rule Group reference configuration. One of `ruleGroupReference` or `managedRuleGroup` is required. Conflicts with `managedRuleGroup`. See below.
-  late final pulumi.Output<WebAclRuleGroupAssociationRuleGroupReference?> ruleGroupReference;
+  late final pulumi.Output<WebAclRuleGroupAssociationRuleGroupReference?>
+  ruleGroupReference;
+
   /// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
   late final pulumi.Output<String> ruleName;
   late final pulumi.Output<WebAclRuleGroupAssociationTimeouts?> timeouts;
+
   /// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
-  late final pulumi.Output<WebAclRuleGroupAssociationVisibilityConfig?> visibilityConfig;
+  late final pulumi.Output<WebAclRuleGroupAssociationVisibilityConfig?>
+  visibilityConfig;
+
   /// ARN of the Web ACL to associate the Rule Group with.
   ///
   /// The following arguments are optional:
@@ -1977,19 +1988,46 @@ class WebAclRuleGroupAssociation extends pulumi.CustomResource {
     WebAclRuleGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclRuleGroupAssociation:WebAclRuleGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    managedRuleGroup = registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>('managedRuleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationManagedRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:wafv2/webAclRuleGroupAssociation:WebAclRuleGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    managedRuleGroup =
+        registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>(
+          'managedRuleGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationManagedRuleGroup.fromMap,
+          ),
+        );
     overrideAction = registerOutput<String>('overrideAction');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleGroupReference = registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>('ruleGroupReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationRuleGroupReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroupReference =
+        registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>(
+          'ruleGroupReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationRuleGroupReference.fromMap,
+          ),
+        );
     ruleName = registerOutput<String>('ruleName');
-    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclRuleGroupAssociationTimeouts.fromMap,
+      ),
+    );
+    visibilityConfig =
+        registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>(
+          'visibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationVisibilityConfig.fromMap,
+          ),
+        );
     webAclArn = registerOutput<String>('webAclArn');
   }
 
@@ -2012,19 +2050,46 @@ class WebAclRuleGroupAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclRuleGroupAssociation:WebAclRuleGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    managedRuleGroup = registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>('managedRuleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationManagedRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:wafv2/webAclRuleGroupAssociation:WebAclRuleGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    managedRuleGroup =
+        registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>(
+          'managedRuleGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationManagedRuleGroup.fromMap,
+          ),
+        );
     overrideAction = registerOutput<String>('overrideAction');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleGroupReference = registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>('ruleGroupReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationRuleGroupReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroupReference =
+        registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>(
+          'ruleGroupReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationRuleGroupReference.fromMap,
+          ),
+        );
     ruleName = registerOutput<String>('ruleName');
-    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclRuleGroupAssociationTimeouts.fromMap,
+      ),
+    );
+    visibilityConfig =
+        registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>(
+          'visibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationVisibilityConfig.fromMap,
+          ),
+        );
     webAclArn = registerOutput<String>('webAclArn');
   }
 
@@ -2037,14 +2102,41 @@ class WebAclRuleGroupAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    managedRuleGroup = registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>('managedRuleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationManagedRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedRuleGroup =
+        registerOutput<WebAclRuleGroupAssociationManagedRuleGroup?>(
+          'managedRuleGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationManagedRuleGroup.fromMap,
+          ),
+        );
     overrideAction = registerOutput<String>('overrideAction');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleGroupReference = registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>('ruleGroupReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationRuleGroupReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroupReference =
+        registerOutput<WebAclRuleGroupAssociationRuleGroupReference?>(
+          'ruleGroupReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationRuleGroupReference.fromMap,
+          ),
+        );
     ruleName = registerOutput<String>('ruleName');
-    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleGroupAssociationVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<WebAclRuleGroupAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclRuleGroupAssociationTimeouts.fromMap,
+      ),
+    );
+    visibilityConfig =
+        registerOutput<WebAclRuleGroupAssociationVisibilityConfig?>(
+          'visibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WebAclRuleGroupAssociationVisibilityConfig.fromMap,
+          ),
+        );
     webAclArn = registerOutput<String>('webAclArn');
   }
 }

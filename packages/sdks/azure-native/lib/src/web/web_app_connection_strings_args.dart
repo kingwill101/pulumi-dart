@@ -1,49 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'conn_string_value_type_pair.dart';
 
 /// {@template pulumi_web_web_app_connection_strings_args_doc}
 /// The set of arguments for WebAppConnectionStrings.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_connection_strings_args_doc}
-class WebAppConnectionStringsArgs {
+class const WebAppConnectionStringsArgs({
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Connection strings.
-  final pulumi.Input<Map<String, ConnStringValueTypePair>?>? properties;
+  final pulumi.Input<Map<String, ConnStringValueTypePair>?>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [WebAppConnectionStringsArgs].
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [properties] Connection strings.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const WebAppConnectionStringsArgs({
-    this.kind,
-    required this.name,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': ?kind,
       'name': name,
-      'properties': ?pulumi.Input.mapOptionalInputValue<Map<String, ConnStringValueTypePair>, Map<String, Map<String, dynamic>>>(properties, (value) => pulumi.Input.encodeMapValues<ConnStringValueTypePair, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ConnStringValueTypePair>,
+            Map<String, Map<String, dynamic>>
+          >(
+            properties,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ConnStringValueTypePair,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory WebAppConnectionStringsArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppConnectionStringsArgs(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ConnStringValueTypePair>(guardedValue, (value) => ConnStringValueTypePair.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ConnStringValueTypePair.fromMap),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobConfigManifest {
+class const JobConfigManifest({
   /// The name of the generated file. The default is `manifest`.
-  final pulumi.Input<String?>? fileName;
+  final pulumi.Input<String?>? fileName,
+
   /// List of user supplied MuxStream.key values that should appear in this manifest.
-  final pulumi.Input<List<String>?>? muxStreams;
+  final pulumi.Input<List<String>?>? muxStreams,
+
   /// Type of the manifest.
   /// Possible values are: `MANIFEST_TYPE_UNSPECIFIED`, `HLS`, `DASH`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [JobConfigManifest].
-  /// [fileName] The name of the generated file. The default is `manifest`.
-  /// [muxStreams] List of user supplied MuxStream.key values that should appear in this manifest.
-  /// [type] Type of the manifest.
-  const JobConfigManifest({
-    this.fileName,
-    this.muxStreams,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileName': ?fileName,
@@ -29,11 +21,17 @@ class JobConfigManifest {
     };
   }
 
-  factory JobConfigManifest.fromMap(Map<String, dynamic> map) {
-    return JobConfigManifest(
-      fileName: (() { final guardedValue = map['fileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      muxStreams: (() { final guardedValue = map['muxStreams']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileName: pulumi.decodeOptionalInput(
+        map['fileName'],
+        pulumi.decodeString,
+      ),
+      muxStreams: pulumi.decodeOptionalInput(
+        map['muxStreams'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineKeyVaultCredential {
+class const VirtualMachineKeyVaultCredential({
   /// The Azure Key Vault url. Changing this forces a new resource to be created.
-  final pulumi.Input<String> keyVaultUrl;
+  required final pulumi.Input<String> keyVaultUrl,
+
   /// The credential name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The service principal name to access key vault. Changing this forces a new resource to be created.
-  final pulumi.Input<String> servicePrincipalName;
+  required final pulumi.Input<String> servicePrincipalName,
+
   /// The service principal name secret to access key vault. Changing this forces a new resource to be created.
-  final pulumi.Input<String> servicePrincipalSecret;
-
-  /// Creates a new [VirtualMachineKeyVaultCredential].
-  /// [keyVaultUrl] The Azure Key Vault url. Changing this forces a new resource to be created.
-  /// [name] The credential name.
-  /// [servicePrincipalName] The service principal name to access key vault. Changing this forces a new resource to be created.
-  /// [servicePrincipalSecret] The service principal name secret to access key vault. Changing this forces a new resource to be created.
-  const VirtualMachineKeyVaultCredential({
-    required this.keyVaultUrl,
-    required this.name,
-    required this.servicePrincipalName,
-    required this.servicePrincipalSecret,
-  });
-
+  required final pulumi.Input<String> servicePrincipalSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultUrl': keyVaultUrl,
@@ -33,12 +24,18 @@ class VirtualMachineKeyVaultCredential {
     };
   }
 
-  factory VirtualMachineKeyVaultCredential.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineKeyVaultCredential(
-      keyVaultUrl: pulumi.Input.fromValue(map['keyVaultUrl'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      servicePrincipalName: pulumi.Input.fromValue(map['servicePrincipalName'] as String),
-      servicePrincipalSecret: pulumi.Input.fromValue(map['servicePrincipalSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultUrl: pulumi.decodeInput(map['keyVaultUrl'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      servicePrincipalName: pulumi.decodeInput(
+        map['servicePrincipalName'],
+        pulumi.decodeString,
+      ),
+      servicePrincipalSecret: pulumi.decodeInput(
+        map['servicePrincipalSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

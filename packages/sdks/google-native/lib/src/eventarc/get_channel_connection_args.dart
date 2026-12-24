@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getChannelConnection.
 /// {@endtemplate}
 /// {@macro pulumi_eventarc_v1_get_channel_connection_args_doc}
-class GetChannelConnectionArgs {
-  final pulumi.Input<String> channelConnectionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetChannelConnectionArgs].
-  /// [channelConnectionId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetChannelConnectionArgs({
-    required this.channelConnectionId,
-    required this.location,
-    this.project,
-  });
-
+class const GetChannelConnectionArgs({
+  required final pulumi.Input<String> channelConnectionId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelConnectionId': channelConnectionId,
@@ -29,11 +19,14 @@ class GetChannelConnectionArgs {
     };
   }
 
-  factory GetChannelConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetChannelConnectionArgs(
-      channelConnectionId: pulumi.Input.fromValue(map['channelConnectionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelConnectionId: pulumi.decodeInput(
+        map['channelConnectionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

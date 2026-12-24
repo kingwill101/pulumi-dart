@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The option associated with messaging flows.
-class MessagingOptionsResponse {
+class const MessagingOptionsResponse({
   /// Billing tier for this messaging flow
-  final pulumi.Input<String?>? billingTier;
-
-  /// Creates a new [MessagingOptionsResponse].
-  /// [billingTier] Billing tier for this messaging flow
-  const MessagingOptionsResponse({
-    this.billingTier,
-  });
-
+  final pulumi.Input<String?>? billingTier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'billingTier': ?billingTier,
-    };
+    return <String, dynamic>{'billingTier': ?billingTier};
   }
 
-  factory MessagingOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return MessagingOptionsResponse(
-      billingTier: (() { final guardedValue = map['billingTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingTier: pulumi.decodeOptionalInput(
+        map['billingTier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

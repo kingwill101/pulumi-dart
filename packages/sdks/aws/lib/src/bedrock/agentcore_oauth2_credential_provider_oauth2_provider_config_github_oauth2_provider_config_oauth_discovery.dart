@@ -1,33 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_oauth2_credential_provider_oauth2_provider_config_github_oauth2_provider_config_oauth_discovery_authorization_server_metadata.dart';
 
-class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery {
+class const AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery({
   /// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
-  final pulumi.Input<List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>> authorizationServerMetadatas;
+  required final pulumi.Input<
+    List<
+      AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata
+    >
+  >
+  authorizationServerMetadatas,
+
   /// OpenID Connect discovery URL resolved by the service.
-  final pulumi.Input<String> discoveryUrl;
-
-  /// Creates a new [AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery].
-  /// [authorizationServerMetadatas] OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
-  /// [discoveryUrl] OpenID Connect discovery URL resolved by the service.
-  const AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery({
-    required this.authorizationServerMetadatas,
-    required this.discoveryUrl,
-  });
-
+  required final pulumi.Input<String> discoveryUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authorizationServerMetadatas': pulumi.Input.mapInputValue<List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>, List<Map<String, dynamic>>>(authorizationServerMetadatas, (value) => pulumi.Input.encodeList<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'authorizationServerMetadatas':
+          pulumi.Input.mapInputValue<
+            List<
+              AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata
+            >,
+            List<Map<String, dynamic>>
+          >(
+            authorizationServerMetadatas,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'discoveryUrl': discoveryUrl,
     };
   }
 
-  factory AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery.fromMap(Map<String, dynamic> map) {
-    return AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery(
-      authorizationServerMetadatas: pulumi.Input.fromValue(pulumi.Input.decodeList<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>(map['authorizationServerMetadatas']!, (value) => AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata.fromMap((value as Map).cast<String, dynamic>()))),
-      discoveryUrl: pulumi.Input.fromValue(map['discoveryUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationServerMetadatas: pulumi.decodeInput(
+        map['authorizationServerMetadatas'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata
+              .fromMap,
+        ),
+      ),
+      discoveryUrl: pulumi.decodeInput(
+        map['discoveryUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

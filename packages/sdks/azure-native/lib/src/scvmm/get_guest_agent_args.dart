@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGuestAgent.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_guest_agent_args_doc}
-class GetGuestAgentArgs {
+class const GetGuestAgentArgs({
   /// Name of the GuestAgent.
-  final pulumi.Input<String> guestAgentName;
+  required final pulumi.Input<String> guestAgentName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the vm.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [GetGuestAgentArgs].
-  /// [guestAgentName] Name of the GuestAgent.
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualMachineName] Name of the vm.
-  const GetGuestAgentArgs({
-    required this.guestAgentName,
-    required this.resourceGroupName,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'guestAgentName': guestAgentName,
@@ -32,11 +24,20 @@ class GetGuestAgentArgs {
     };
   }
 
-  factory GetGuestAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetGuestAgentArgs(
-      guestAgentName: pulumi.Input.fromValue(map['guestAgentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guestAgentName: pulumi.decodeInput(
+        map['guestAgentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

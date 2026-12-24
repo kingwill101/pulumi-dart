@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthority.
 /// {@endtemplate}
 /// {@macro pulumi_verifiedid_get_authority_args_doc}
-class GetAuthorityArgs {
+class const GetAuthorityArgs({
   /// The ID of the authority
-  final pulumi.Input<String> authorityName;
+  required final pulumi.Input<String> authorityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAuthorityArgs].
-  /// [authorityName] The ID of the authority
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAuthorityArgs({
-    required this.authorityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorityName': authorityName,
@@ -27,10 +20,16 @@ class GetAuthorityArgs {
     };
   }
 
-  factory GetAuthorityArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorityArgs(
-      authorityName: pulumi.Input.fromValue(map['authorityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorityName: pulumi.decodeInput(
+        map['authorityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

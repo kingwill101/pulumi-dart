@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HciNetworkInterfaceIpConfiguration {
+class const HciNetworkInterfaceIpConfiguration({
   /// The IPv4 address of the gateway for the Network Interface.
-  final pulumi.Input<String?>? gateway;
+  final pulumi.Input<String?>? gateway,
+
   /// The prefix length for the address of the Network Interface.
-  final pulumi.Input<String?>? prefixLength;
+  final pulumi.Input<String?>? prefixLength,
+
   /// The IPv4 address of the IP configuration. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? privateIpAddress;
+  final pulumi.Input<String?>? privateIpAddress,
+
   /// The resource ID of the Stack HCI Logical Network bound to the IP configuration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [HciNetworkInterfaceIpConfiguration].
-  /// [gateway] The IPv4 address of the gateway for the Network Interface.
-  /// [prefixLength] The prefix length for the address of the Network Interface.
-  /// [privateIpAddress] The IPv4 address of the IP configuration. Changing this forces a new resource to be created.
-  /// [subnetId] The resource ID of the Stack HCI Logical Network bound to the IP configuration. Changing this forces a new resource to be created.
-  const HciNetworkInterfaceIpConfiguration({
-    this.gateway,
-    this.prefixLength,
-    this.privateIpAddress,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gateway': ?gateway,
@@ -33,12 +24,18 @@ class HciNetworkInterfaceIpConfiguration {
     };
   }
 
-  factory HciNetworkInterfaceIpConfiguration.fromMap(Map<String, dynamic> map) {
-    return HciNetworkInterfaceIpConfiguration(
-      gateway: (() { final guardedValue = map['gateway']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefixLength: (() { final guardedValue = map['prefixLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIpAddress: (() { final guardedValue = map['privateIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gateway: pulumi.decodeOptionalInput(map['gateway'], pulumi.decodeString),
+      prefixLength: pulumi.decodeOptionalInput(
+        map['prefixLength'],
+        pulumi.decodeString,
+      ),
+      privateIpAddress: pulumi.decodeOptionalInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

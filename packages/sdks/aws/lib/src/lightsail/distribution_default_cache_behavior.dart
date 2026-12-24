@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionDefaultCacheBehavior {
+class const DistributionDefaultCacheBehavior({
   /// Cache behavior of the distribution. Valid values: `cache`, `dont-cache`.
-  final pulumi.Input<String> behavior;
-
-  /// Creates a new [DistributionDefaultCacheBehavior].
-  /// [behavior] Cache behavior of the distribution. Valid values: `cache`, `dont-cache`.
-  const DistributionDefaultCacheBehavior({
-    required this.behavior,
-  });
-
+  required final pulumi.Input<String> behavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'behavior': behavior,
-    };
+    return <String, dynamic>{'behavior': behavior};
   }
 
-  factory DistributionDefaultCacheBehavior.fromMap(Map<String, dynamic> map) {
-    return DistributionDefaultCacheBehavior(
-      behavior: pulumi.Input.fromValue(map['behavior'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      behavior: pulumi.decodeInput(map['behavior'], pulumi.decodeString),
     );
   }
 }

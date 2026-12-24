@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DataflowBuiltInTransformationFilterResponse {
   /// A user provided optional description of the filter.
   final pulumi.Input<String?>? description;
+
   /// Condition to filter data. Can reference input fields with {n} where n is the index of the input field starting from 1. Example: $1 &lt; 0 || $1 &gt; $2 (Assuming inputs section $1 and $2 are provided)
   final pulumi.Input<String> expression;
+
   /// List of fields for filtering in JSON path expression.
   final pulumi.Input<List<String>> inputs;
+
   /// The type of dataflow operation.
   final pulumi.Input<String?>? type;
 
@@ -18,7 +21,7 @@ class DataflowBuiltInTransformationFilterResponse {
   /// [expression] Condition to filter data. Can reference input fields with {n} where n is the index of the input field starting from 1. Example: $1 &lt; 0 || $1 &gt; $2 (Assuming inputs section $1 and $2 are provided)
   /// [inputs] List of fields for filtering in JSON path expression.
   /// [type] The type of dataflow operation.
-  DataflowBuiltInTransformationFilterResponse({
+  new({
     this.description,
     required this.expression,
     required this.inputs,
@@ -34,12 +37,18 @@ class DataflowBuiltInTransformationFilterResponse {
     };
   }
 
-  factory DataflowBuiltInTransformationFilterResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowBuiltInTransformationFilterResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      inputs: pulumi.Input.fromValue((map['inputs'] as List).cast<String>()),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      inputs: pulumi.decodeInput(
+        map['inputs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

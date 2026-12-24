@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobMlflowConfig {
+class const TrainingJobMlflowConfig({
   /// Name of the MLflow experiment.
-  final pulumi.Input<String?>? mlflowExperimentName;
+  final pulumi.Input<String?>? mlflowExperimentName,
+
   /// ARN of the MLflow tracking server.
-  final pulumi.Input<String> mlflowResourceArn;
+  required final pulumi.Input<String> mlflowResourceArn,
+
   /// Name of the MLflow run.
-  final pulumi.Input<String?>? mlflowRunName;
-
-  /// Creates a new [TrainingJobMlflowConfig].
-  /// [mlflowExperimentName] Name of the MLflow experiment.
-  /// [mlflowResourceArn] ARN of the MLflow tracking server.
-  /// [mlflowRunName] Name of the MLflow run.
-  const TrainingJobMlflowConfig({
-    this.mlflowExperimentName,
-    required this.mlflowResourceArn,
-    this.mlflowRunName,
-  });
-
+  final pulumi.Input<String?>? mlflowRunName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mlflowExperimentName': ?mlflowExperimentName,
@@ -28,11 +20,20 @@ class TrainingJobMlflowConfig {
     };
   }
 
-  factory TrainingJobMlflowConfig.fromMap(Map<String, dynamic> map) {
-    return TrainingJobMlflowConfig(
-      mlflowExperimentName: (() { final guardedValue = map['mlflowExperimentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mlflowResourceArn: pulumi.Input.fromValue(map['mlflowResourceArn'] as String),
-      mlflowRunName: (() { final guardedValue = map['mlflowRunName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mlflowExperimentName: pulumi.decodeOptionalInput(
+        map['mlflowExperimentName'],
+        pulumi.decodeString,
+      ),
+      mlflowResourceArn: pulumi.decodeInput(
+        map['mlflowResourceArn'],
+        pulumi.decodeString,
+      ),
+      mlflowRunName: pulumi.decodeOptionalInput(
+        map['mlflowRunName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

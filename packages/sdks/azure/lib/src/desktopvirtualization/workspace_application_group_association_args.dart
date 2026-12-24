@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspaceApplicationGroupAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_workspace_application_group_association_workspace_application_group_association_args_doc}
-class WorkspaceApplicationGroupAssociationArgs {
+class const WorkspaceApplicationGroupAssociationArgs({
   /// The resource ID for the Virtual Desktop Application Group. Changing this forces a new resource to be created.
-  final pulumi.Input<String> applicationGroupId;
+  required final pulumi.Input<String> applicationGroupId,
+
   /// The resource ID for the Virtual Desktop Workspace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [WorkspaceApplicationGroupAssociationArgs].
-  /// [applicationGroupId] The resource ID for the Virtual Desktop Application Group. Changing this forces a new resource to be created.
-  /// [workspaceId] The resource ID for the Virtual Desktop Workspace. Changing this forces a new resource to be created.
-  const WorkspaceApplicationGroupAssociationArgs({
-    required this.applicationGroupId,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationGroupId': applicationGroupId,
@@ -27,10 +20,13 @@ class WorkspaceApplicationGroupAssociationArgs {
     };
   }
 
-  factory WorkspaceApplicationGroupAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceApplicationGroupAssociationArgs(
-      applicationGroupId: pulumi.Input.fromValue(map['applicationGroupId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationGroupId: pulumi.decodeInput(
+        map['applicationGroupId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

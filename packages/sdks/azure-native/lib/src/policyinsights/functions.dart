@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attestation_at_resource_args.dart';
 import 'get_attestation_at_resource_group_args.dart';
 import 'get_attestation_at_resource_group_result.dart';
@@ -46,11 +47,13 @@ pulumi.Output<GetAttestationAtResourceResult> getAttestationAtResourceOutput(
   GetAttestationAtResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getAttestationAtResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestationAtResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getAttestationAtResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestationAtResourceResult.fromMap);
 }
 
 /// Gets an existing attestation at resource group scope.
@@ -73,15 +76,18 @@ Future<GetAttestationAtResourceGroupResult> getAttestationAtResourceGroup(
   return GetAttestationAtResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetAttestationAtResourceGroupResult> getAttestationAtResourceGroupOutput(
+pulumi.Output<GetAttestationAtResourceGroupResult>
+getAttestationAtResourceGroupOutput(
   GetAttestationAtResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getAttestationAtResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestationAtResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getAttestationAtResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestationAtResourceGroupResult.fromMap);
 }
 
 /// Gets an existing attestation at subscription scope.
@@ -104,15 +110,18 @@ Future<GetAttestationAtSubscriptionResult> getAttestationAtSubscription(
   return GetAttestationAtSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetAttestationAtSubscriptionResult> getAttestationAtSubscriptionOutput(
+pulumi.Output<GetAttestationAtSubscriptionResult>
+getAttestationAtSubscriptionOutput(
   GetAttestationAtSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getAttestationAtSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestationAtSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getAttestationAtSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestationAtSubscriptionResult.fromMap);
 }
 
 /// Gets an existing remediation at management group scope.
@@ -135,15 +144,18 @@ Future<GetRemediationAtManagementGroupResult> getRemediationAtManagementGroup(
   return GetRemediationAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetRemediationAtManagementGroupResult> getRemediationAtManagementGroupOutput(
+pulumi.Output<GetRemediationAtManagementGroupResult>
+getRemediationAtManagementGroupOutput(
   GetRemediationAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getRemediationAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemediationAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getRemediationAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemediationAtManagementGroupResult.fromMap);
 }
 
 /// Gets an existing remediation at resource scope.
@@ -170,11 +182,13 @@ pulumi.Output<GetRemediationAtResourceResult> getRemediationAtResourceOutput(
   GetRemediationAtResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getRemediationAtResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemediationAtResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getRemediationAtResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemediationAtResourceResult.fromMap);
 }
 
 /// Gets an existing remediation at resource group scope.
@@ -197,15 +211,18 @@ Future<GetRemediationAtResourceGroupResult> getRemediationAtResourceGroup(
   return GetRemediationAtResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetRemediationAtResourceGroupResult> getRemediationAtResourceGroupOutput(
+pulumi.Output<GetRemediationAtResourceGroupResult>
+getRemediationAtResourceGroupOutput(
   GetRemediationAtResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getRemediationAtResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemediationAtResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getRemediationAtResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemediationAtResourceGroupResult.fromMap);
 }
 
 /// Gets an existing remediation at subscription scope.
@@ -228,15 +245,18 @@ Future<GetRemediationAtSubscriptionResult> getRemediationAtSubscription(
   return GetRemediationAtSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetRemediationAtSubscriptionResult> getRemediationAtSubscriptionOutput(
+pulumi.Output<GetRemediationAtSubscriptionResult>
+getRemediationAtSubscriptionOutput(
   GetRemediationAtSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:getRemediationAtSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemediationAtSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:getRemediationAtSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemediationAtSubscriptionResult.fromMap);
 }
 
 /// Gets all deployments for a remediation at management group scope.
@@ -246,7 +266,8 @@ pulumi.Output<GetRemediationAtSubscriptionResult> getRemediationAtSubscriptionOu
 /// Other available API versions: 2021-10-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native policyinsights [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_policyinsights_list_remediation_deployments_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListRemediationDeploymentsAtManagementGroupResult> listRemediationDeploymentsAtManagementGroup(
+Future<ListRemediationDeploymentsAtManagementGroupResult>
+listRemediationDeploymentsAtManagementGroup(
   ListRemediationDeploymentsAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -259,15 +280,18 @@ Future<ListRemediationDeploymentsAtManagementGroupResult> listRemediationDeploym
   return ListRemediationDeploymentsAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<ListRemediationDeploymentsAtManagementGroupResult> listRemediationDeploymentsAtManagementGroupOutput(
+pulumi.Output<ListRemediationDeploymentsAtManagementGroupResult>
+listRemediationDeploymentsAtManagementGroupOutput(
   ListRemediationDeploymentsAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:listRemediationDeploymentsAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRemediationDeploymentsAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:listRemediationDeploymentsAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRemediationDeploymentsAtManagementGroupResult.fromMap);
 }
 
 /// Gets all deployments for a remediation at resource scope.
@@ -277,7 +301,8 @@ pulumi.Output<ListRemediationDeploymentsAtManagementGroupResult> listRemediation
 /// Other available API versions: 2021-10-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native policyinsights [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_policyinsights_list_remediation_deployments_at_resource_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListRemediationDeploymentsAtResourceResult> listRemediationDeploymentsAtResource(
+Future<ListRemediationDeploymentsAtResourceResult>
+listRemediationDeploymentsAtResource(
   ListRemediationDeploymentsAtResourceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -290,15 +315,18 @@ Future<ListRemediationDeploymentsAtResourceResult> listRemediationDeploymentsAtR
   return ListRemediationDeploymentsAtResourceResult.fromMap(result);
 }
 
-pulumi.Output<ListRemediationDeploymentsAtResourceResult> listRemediationDeploymentsAtResourceOutput(
+pulumi.Output<ListRemediationDeploymentsAtResourceResult>
+listRemediationDeploymentsAtResourceOutput(
   ListRemediationDeploymentsAtResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:listRemediationDeploymentsAtResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRemediationDeploymentsAtResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:listRemediationDeploymentsAtResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRemediationDeploymentsAtResourceResult.fromMap);
 }
 
 /// Gets all deployments for a remediation at resource group scope.
@@ -308,7 +336,8 @@ pulumi.Output<ListRemediationDeploymentsAtResourceResult> listRemediationDeploym
 /// Other available API versions: 2021-10-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native policyinsights [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_policyinsights_list_remediation_deployments_at_resource_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListRemediationDeploymentsAtResourceGroupResult> listRemediationDeploymentsAtResourceGroup(
+Future<ListRemediationDeploymentsAtResourceGroupResult>
+listRemediationDeploymentsAtResourceGroup(
   ListRemediationDeploymentsAtResourceGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -321,15 +350,18 @@ Future<ListRemediationDeploymentsAtResourceGroupResult> listRemediationDeploymen
   return ListRemediationDeploymentsAtResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<ListRemediationDeploymentsAtResourceGroupResult> listRemediationDeploymentsAtResourceGroupOutput(
+pulumi.Output<ListRemediationDeploymentsAtResourceGroupResult>
+listRemediationDeploymentsAtResourceGroupOutput(
   ListRemediationDeploymentsAtResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:listRemediationDeploymentsAtResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRemediationDeploymentsAtResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:listRemediationDeploymentsAtResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRemediationDeploymentsAtResourceGroupResult.fromMap);
 }
 
 /// Gets all deployments for a remediation at subscription scope.
@@ -339,7 +371,8 @@ pulumi.Output<ListRemediationDeploymentsAtResourceGroupResult> listRemediationDe
 /// Other available API versions: 2021-10-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native policyinsights [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_policyinsights_list_remediation_deployments_at_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListRemediationDeploymentsAtSubscriptionResult> listRemediationDeploymentsAtSubscription(
+Future<ListRemediationDeploymentsAtSubscriptionResult>
+listRemediationDeploymentsAtSubscription(
   ListRemediationDeploymentsAtSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -352,13 +385,16 @@ Future<ListRemediationDeploymentsAtSubscriptionResult> listRemediationDeployment
   return ListRemediationDeploymentsAtSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<ListRemediationDeploymentsAtSubscriptionResult> listRemediationDeploymentsAtSubscriptionOutput(
+pulumi.Output<ListRemediationDeploymentsAtSubscriptionResult>
+listRemediationDeploymentsAtSubscriptionOutput(
   ListRemediationDeploymentsAtSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:policyinsights:listRemediationDeploymentsAtSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRemediationDeploymentsAtSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:policyinsights:listRemediationDeploymentsAtSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRemediationDeploymentsAtSubscriptionResult.fromMap);
 }

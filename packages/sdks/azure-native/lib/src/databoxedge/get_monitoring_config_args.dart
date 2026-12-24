@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMonitoringConfig.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_monitoring_config_args_doc}
-class GetMonitoringConfigArgs {
+class const GetMonitoringConfigArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The role name.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [GetMonitoringConfigArgs].
-  /// [deviceName] The device name.
-  /// [resourceGroupName] The resource group name.
-  /// [roleName] The role name.
-  const GetMonitoringConfigArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -32,11 +24,14 @@ class GetMonitoringConfigArgs {
     };
   }
 
-  factory GetMonitoringConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetMonitoringConfigArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

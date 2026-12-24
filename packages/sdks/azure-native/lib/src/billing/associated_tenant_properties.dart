@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An associated tenant.
-class AssociatedTenantProperties {
+class const AssociatedTenantProperties({
   /// The state determines whether users from the associated tenant can be assigned roles for commerce activities like viewing and downloading invoices, managing payments, and making purchases.
-  final pulumi.Input<dynamic>? billingManagementState;
+  final pulumi.Input<dynamic>? billingManagementState,
+
   /// The name of the associated tenant.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The state determines whether subscriptions and licenses can be provisioned in the associated tenant. It can be set to 'Pending' to initiate a billing request.
-  final pulumi.Input<dynamic>? provisioningManagementState;
+  final pulumi.Input<dynamic>? provisioningManagementState,
+
   /// The ID that uniquely identifies a tenant.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [AssociatedTenantProperties].
-  /// [billingManagementState] The state determines whether users from the associated tenant can be assigned roles for commerce activities like viewing and downloading invoices, managing payments, and making purchases.
-  /// [displayName] The name of the associated tenant.
-  /// [provisioningManagementState] The state determines whether subscriptions and licenses can be provisioned in the associated tenant. It can be set to 'Pending' to initiate a billing request.
-  /// [tenantId] The ID that uniquely identifies a tenant.
-  const AssociatedTenantProperties({
-    this.billingManagementState,
-    this.displayName,
-    this.provisioningManagementState,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingManagementState': ?billingManagementState,
@@ -34,12 +25,24 @@ class AssociatedTenantProperties {
     };
   }
 
-  factory AssociatedTenantProperties.fromMap(Map<String, dynamic> map) {
-    return AssociatedTenantProperties(
-      billingManagementState: (() { final guardedValue = map['billingManagementState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningManagementState: (() { final guardedValue = map['provisioningManagementState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingManagementState: pulumi.decodeOptionalInput(
+        map['billingManagementState'],
+        (value) => value,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      provisioningManagementState: pulumi.decodeOptionalInput(
+        map['provisioningManagementState'],
+        (value) => value,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

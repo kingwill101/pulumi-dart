@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the last operation.
-enum ProvisioningState implements pulumi.PulumiEnum<String> {
+enum ProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   created("Created"),
   updated("Updated"),
   running("Running"),
@@ -10,16 +11,14 @@ enum ProvisioningState implements pulumi.PulumiEnum<String> {
   succeeded("Succeeded"),
   canceled("Canceled");
 
-  const ProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProvisioningState fromValue(String value) {
-    for (final item in ProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProvisioningState value: $value');
-  }
+  static ProvisioningState fromValue(String value) => switch (value) {
+    "Created" => .created,
+    "Updated" => .updated,
+    "Running" => .running,
+    "Completed" => .completed,
+    "Failed" => .failed,
+    "Succeeded" => .succeeded,
+    "Canceled" => .canceled,
+    _ => throw ArgumentError('Unknown ProvisioningState value: $value'),
+  };
 }

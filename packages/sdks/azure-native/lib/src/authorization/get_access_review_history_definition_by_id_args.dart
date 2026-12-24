@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessReviewHistoryDefinitionById.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_access_review_history_definition_by_id_args_doc}
-class GetAccessReviewHistoryDefinitionByIdArgs {
+class const GetAccessReviewHistoryDefinitionByIdArgs({
   /// The id of the access review history definition.
-  final pulumi.Input<String> historyDefinitionId;
-
-  /// Creates a new [GetAccessReviewHistoryDefinitionByIdArgs].
-  /// [historyDefinitionId] The id of the access review history definition.
-  const GetAccessReviewHistoryDefinitionByIdArgs({
-    required this.historyDefinitionId,
-  });
-
+  required final pulumi.Input<String> historyDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'historyDefinitionId': historyDefinitionId,
-    };
+    return <String, dynamic>{'historyDefinitionId': historyDefinitionId};
   }
 
-  factory GetAccessReviewHistoryDefinitionByIdArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessReviewHistoryDefinitionByIdArgs(
-      historyDefinitionId: pulumi.Input.fromValue(map['historyDefinitionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      historyDefinitionId: pulumi.decodeInput(
+        map['historyDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

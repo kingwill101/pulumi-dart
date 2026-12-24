@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_settings_args.dart';
 import 'region_settings_state.dart';
 
@@ -296,8 +297,10 @@ import 'region_settings_state.dart';
 class RegionSettings extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of service names to their full management preferences for the Region. For more information, see the AWS Documentation on [what full management is](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html#full-management) and [which services support full management](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource).
   late final pulumi.Output<Map<String, bool>> resourceTypeManagementPreference;
+
   /// Map of service names to their opt-in preferences for the Region. See [AWS Documentation on which services support backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html).
   late final pulumi.Output<Map<String, bool>> resourceTypeOptInPreference;
 
@@ -310,14 +313,26 @@ class RegionSettings extends pulumi.CustomResource {
     RegionSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/regionSettings:RegionSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:backup/regionSettings:RegionSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
-    resourceTypeManagementPreference = registerOutput<Map<String, bool>>('resourceTypeManagementPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
-    resourceTypeOptInPreference = registerOutput<Map<String, bool>>('resourceTypeOptInPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    resourceTypeManagementPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeManagementPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
+    resourceTypeOptInPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeOptInPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
   }
 
   /// Gets an existing [RegionSettings] resource's state with the given [name] and [id].
@@ -339,14 +354,26 @@ class RegionSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/regionSettings:RegionSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:backup/regionSettings:RegionSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
-    resourceTypeManagementPreference = registerOutput<Map<String, bool>>('resourceTypeManagementPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
-    resourceTypeOptInPreference = registerOutput<Map<String, bool>>('resourceTypeOptInPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    resourceTypeManagementPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeManagementPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
+    resourceTypeOptInPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeOptInPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RegionSettings] resource.
@@ -359,7 +386,19 @@ class RegionSettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     region = registerOutput<String>('region');
-    resourceTypeManagementPreference = registerOutput<Map<String, bool>>('resourceTypeManagementPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
-    resourceTypeOptInPreference = registerOutput<Map<String, bool>>('resourceTypeOptInPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, bool>(); });
+    resourceTypeManagementPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeManagementPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
+    resourceTypeOptInPreference = registerOutput<Map<String, bool>>(
+      'resourceTypeOptInPreference',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
   }
 }

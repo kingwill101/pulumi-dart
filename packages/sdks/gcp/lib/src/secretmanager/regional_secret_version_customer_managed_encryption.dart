@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionalSecretVersionCustomerManagedEncryption {
+class const RegionalSecretVersionCustomerManagedEncryption({
   /// (Output)
   /// The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads.
-  final pulumi.Input<String?>? kmsKeyVersionName;
-
-  /// Creates a new [RegionalSecretVersionCustomerManagedEncryption].
-  /// [kmsKeyVersionName] (Output)
-  const RegionalSecretVersionCustomerManagedEncryption({
-    this.kmsKeyVersionName,
-  });
-
+  final pulumi.Input<String?>? kmsKeyVersionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyVersionName': ?kmsKeyVersionName,
-    };
+    return <String, dynamic>{'kmsKeyVersionName': ?kmsKeyVersionName};
   }
 
-  factory RegionalSecretVersionCustomerManagedEncryption.fromMap(Map<String, dynamic> map) {
-    return RegionalSecretVersionCustomerManagedEncryption(
-      kmsKeyVersionName: (() { final guardedValue = map['kmsKeyVersionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyVersionName: pulumi.decodeOptionalInput(
+        map['kmsKeyVersionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

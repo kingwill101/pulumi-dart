@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNotificationConfig.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_notification_config_args_doc}
-class GetNotificationConfigArgs {
-  final pulumi.Input<String> notificationConfigId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetNotificationConfigArgs].
-  /// [notificationConfigId] Required.
-  /// [project] Optional.
-  const GetNotificationConfigArgs({
-    required this.notificationConfigId,
-    this.project,
-  });
-
+class const GetNotificationConfigArgs({
+  required final pulumi.Input<String> notificationConfigId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notificationConfigId': notificationConfigId,
@@ -25,10 +17,13 @@ class GetNotificationConfigArgs {
     };
   }
 
-  factory GetNotificationConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetNotificationConfigArgs(
-      notificationConfigId: pulumi.Input.fromValue(map['notificationConfigId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationConfigId: pulumi.decodeInput(
+        map['notificationConfigId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

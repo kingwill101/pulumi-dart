@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkAppliance.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_appliance_args_doc}
-class GetVirtualNetworkApplianceArgs {
+class const GetVirtualNetworkApplianceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network appliance.
-  final pulumi.Input<String> virtualNetworkApplianceName;
-
-  /// Creates a new [GetVirtualNetworkApplianceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualNetworkApplianceName] The name of the virtual network appliance.
-  const GetVirtualNetworkApplianceArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkApplianceName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkApplianceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualNetworkApplianceArgs {
     };
   }
 
-  factory GetVirtualNetworkApplianceArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkApplianceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkApplianceName: pulumi.Input.fromValue(map['virtualNetworkApplianceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkApplianceName: pulumi.decodeInput(
+        map['virtualNetworkApplianceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

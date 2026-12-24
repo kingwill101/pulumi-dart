@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataCollectionRuleDestinationLogAnalytic {
+class const GetDataCollectionRuleDestinationLogAnalytic({
   /// Specifies the name of the Data Collection Rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of a Log Analytic Workspace resource.
-  final pulumi.Input<String> workspaceResourceId;
-
-  /// Creates a new [GetDataCollectionRuleDestinationLogAnalytic].
-  /// [name] Specifies the name of the Data Collection Rule.
-  /// [workspaceResourceId] The ID of a Log Analytic Workspace resource.
-  const GetDataCollectionRuleDestinationLogAnalytic({
-    required this.name,
-    required this.workspaceResourceId,
-  });
-
+  required final pulumi.Input<String> workspaceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -23,10 +16,13 @@ class GetDataCollectionRuleDestinationLogAnalytic {
     };
   }
 
-  factory GetDataCollectionRuleDestinationLogAnalytic.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleDestinationLogAnalytic(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      workspaceResourceId: pulumi.Input.fromValue(map['workspaceResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      workspaceResourceId: pulumi.decodeInput(
+        map['workspaceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

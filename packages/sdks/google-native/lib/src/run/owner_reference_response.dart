@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is not supported or used by Cloud Run.
-class OwnerReferenceResponse {
+class const OwnerReferenceResponse({
   /// This is not supported or used by Cloud Run.
-  final pulumi.Input<String> apiVersion;
-  /// This is not supported or used by Cloud Run.
-  final pulumi.Input<bool> blockOwnerDeletion;
-  /// This is not supported or used by Cloud Run.
-  final pulumi.Input<bool> controller;
-  /// This is not supported or used by Cloud Run.
-  final pulumi.Input<String> kind;
-  /// This is not supported or used by Cloud Run.
-  final pulumi.Input<String> name;
-  /// This is not supported or used by Cloud Run.
-  final pulumi.Input<String> uid;
+  required final pulumi.Input<String> apiVersion,
 
-  /// Creates a new [OwnerReferenceResponse].
-  /// [apiVersion] This is not supported or used by Cloud Run.
-  /// [blockOwnerDeletion] This is not supported or used by Cloud Run.
-  /// [controller] This is not supported or used by Cloud Run.
-  /// [kind] This is not supported or used by Cloud Run.
-  /// [name] This is not supported or used by Cloud Run.
-  /// [uid] This is not supported or used by Cloud Run.
-  const OwnerReferenceResponse({
-    required this.apiVersion,
-    required this.blockOwnerDeletion,
-    required this.controller,
-    required this.kind,
-    required this.name,
-    required this.uid,
-  });
+  /// This is not supported or used by Cloud Run.
+  required final pulumi.Input<bool> blockOwnerDeletion,
 
+  /// This is not supported or used by Cloud Run.
+  required final pulumi.Input<bool> controller,
+
+  /// This is not supported or used by Cloud Run.
+  required final pulumi.Input<String> kind,
+
+  /// This is not supported or used by Cloud Run.
+  required final pulumi.Input<String> name,
+
+  /// This is not supported or used by Cloud Run.
+  required final pulumi.Input<String> uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': apiVersion,
@@ -44,14 +33,17 @@ class OwnerReferenceResponse {
     };
   }
 
-  factory OwnerReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return OwnerReferenceResponse(
-      apiVersion: pulumi.Input.fromValue(map['apiVersion'] as String),
-      blockOwnerDeletion: pulumi.Input.fromValue(map['blockOwnerDeletion'] as bool),
-      controller: pulumi.Input.fromValue(map['controller'] as bool),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      uid: pulumi.Input.fromValue(map['uid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeInput(map['apiVersion'], pulumi.decodeString),
+      blockOwnerDeletion: pulumi.decodeInput(
+        map['blockOwnerDeletion'],
+        pulumi.decodeBool,
+      ),
+      controller: pulumi.decodeInput(map['controller'], pulumi.decodeBool),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      uid: pulumi.decodeInput(map['uid'], pulumi.decodeString),
     );
   }
 }

@@ -6,34 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Api.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_v1_api_args_doc}
-class ApiArgs {
+class const ApiArgs({
   /// Required. Identifier to assign to the API. Must be unique within scope of the parent resource.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Optional. Display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+
   /// Optional. Immutable. The name of a Google Managed Service ( https://cloud.google.com/service-infrastructure/docs/glossary#managed). If not specified, a new Service will automatically be created in the same project as this API.
-  final pulumi.Input<String?>? managedService;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [ApiArgs].
-  /// [apiId] Required. Identifier to assign to the API. Must be unique within scope of the parent resource.
-  /// [displayName] Optional. Display name.
-  /// [labels] Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources
-  /// [location] Optional.
-  /// [managedService] Optional. Immutable. The name of a Google Managed Service ( https://cloud.google.com/service-infrastructure/docs/glossary#managed). If not specified, a new Service will automatically be created in the same project as this API.
-  /// [project] Optional.
-  const ApiArgs({
-    required this.apiId,
-    this.displayName,
-    this.labels,
-    this.location,
-    this.managedService,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? managedService,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -45,14 +32,26 @@ class ApiArgs {
     };
   }
 
-  factory ApiArgs.fromMap(Map<String, dynamic> map) {
-    return ApiArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedService: (() { final guardedValue = map['managedService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      managedService: pulumi.decodeOptionalInput(
+        map['managedService'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Grafana users settings
-class UsersResponse {
+class const UsersResponse({
   /// Set to true so viewers can access and use explore and perform temporary edits on panels in dashboards they have access to. They cannot save their changes.
-  final pulumi.Input<bool?>? viewersCanEdit;
-
-  /// Creates a new [UsersResponse].
-  /// [viewersCanEdit] Set to true so viewers can access and use explore and perform temporary edits on panels in dashboards they have access to. They cannot save their changes.
-  const UsersResponse({
-    this.viewersCanEdit,
-  });
-
+  final pulumi.Input<bool?>? viewersCanEdit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'viewersCanEdit': ?viewersCanEdit,
-    };
+    return <String, dynamic>{'viewersCanEdit': ?viewersCanEdit};
   }
 
-  factory UsersResponse.fromMap(Map<String, dynamic> map) {
-    return UsersResponse(
-      viewersCanEdit: (() { final guardedValue = map['viewersCanEdit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      viewersCanEdit: pulumi.decodeOptionalInput(
+        map['viewersCanEdit'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

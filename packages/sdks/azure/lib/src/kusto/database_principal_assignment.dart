@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_principal_assignment_args.dart';
 import 'database_principal_assignment_state.dart';
 
@@ -380,22 +381,31 @@ import 'database_principal_assignment_state.dart';
 class DatabasePrincipalAssignment extends pulumi.CustomResource {
   /// The name of the cluster in which to create the resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterName;
+
   /// The name of the database in which to create the resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> databaseName;
+
   /// The name of the kusto principal assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The object id of the principal. Changing this forces a new resource to be created.
   late final pulumi.Output<String> principalId;
+
   /// The name of the principal.
   late final pulumi.Output<String> principalName;
+
   /// The type of the principal. Valid values include `App`, `Group`, `User`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> principalType;
+
   /// The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The database role assigned to the principal. Valid values include `Admin`, `Ingestor`, `Monitor`, `UnrestrictedViewer`, `User` and `Viewer`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> role;
+
   /// The tenant id in which the principal resides. Changing this forces a new resource to be created.
   late final pulumi.Output<String> tenantId;
+
   /// The name of the tenant.
   late final pulumi.Output<String> tenantName;
 
@@ -408,11 +418,11 @@ class DatabasePrincipalAssignment extends pulumi.CustomResource {
     DatabasePrincipalAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:kusto/databasePrincipalAssignment:DatabasePrincipalAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:kusto/databasePrincipalAssignment:DatabasePrincipalAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clusterName = registerOutput<String>('clusterName');
     databaseName = registerOutput<String>('databaseName');
     this.name = registerOutput<String>('name');
@@ -444,11 +454,11 @@ class DatabasePrincipalAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:kusto/databasePrincipalAssignment:DatabasePrincipalAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:kusto/databasePrincipalAssignment:DatabasePrincipalAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterName = registerOutput<String>('clusterName');
     databaseName = registerOutput<String>('databaseName');
     this.name = registerOutput<String>('name');
@@ -472,7 +482,7 @@ class DatabasePrincipalAssignment extends pulumi.CustomResource {
       ) {
     clusterName = registerOutput<String>('clusterName');
     databaseName = registerOutput<String>('databaseName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     principalName = registerOutput<String>('principalName');
     principalType = registerOutput<String>('principalType');

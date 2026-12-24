@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_dns_forwarding_ruleset_args.dart';
 import 'resolver_dns_forwarding_ruleset_state.dart';
 
@@ -524,12 +525,16 @@ import 'resolver_dns_forwarding_ruleset_state.dart';
 class ResolverDnsForwardingRuleset extends pulumi.CustomResource {
   /// Specifies the Azure Region where the Private DNS Resolver Dns Forwarding Ruleset should exist. Changing this forces a new Private DNS Resolver Dns Forwarding Ruleset to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Private DNS Resolver Dns Forwarding Ruleset. Changing this forces a new Private DNS Resolver Dns Forwarding Ruleset to be created.
   late final pulumi.Output<String> name;
+
   /// The list of IDs of the Private DNS Resolver Outbound Endpoint that is linked to the Private DNS Resolver Dns Forwarding Ruleset.
   late final pulumi.Output<List<String>> privateDnsResolverOutboundEndpointIds;
+
   /// Specifies the name of the Resource Group where the Private DNS Resolver Dns Forwarding Ruleset should exist. Changing this forces a new Private DNS Resolver Dns Forwarding Ruleset to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Private DNS Resolver Dns Forwarding Ruleset.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -542,16 +547,28 @@ class ResolverDnsForwardingRuleset extends pulumi.CustomResource {
     ResolverDnsForwardingRulesetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverDnsForwardingRuleset:ResolverDnsForwardingRuleset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:privatedns/resolverDnsForwardingRuleset:ResolverDnsForwardingRuleset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>('privateDnsResolverOutboundEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>(
+      'privateDnsResolverOutboundEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ResolverDnsForwardingRuleset] resource's state with the given [name] and [id].
@@ -573,16 +590,28 @@ class ResolverDnsForwardingRuleset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverDnsForwardingRuleset:ResolverDnsForwardingRuleset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:privatedns/resolverDnsForwardingRuleset:ResolverDnsForwardingRuleset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>('privateDnsResolverOutboundEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>(
+      'privateDnsResolverOutboundEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResolverDnsForwardingRuleset] resource.
@@ -595,9 +624,21 @@ class ResolverDnsForwardingRuleset extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>('privateDnsResolverOutboundEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    privateDnsResolverOutboundEndpointIds = registerOutput<List<String>>(
+      'privateDnsResolverOutboundEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

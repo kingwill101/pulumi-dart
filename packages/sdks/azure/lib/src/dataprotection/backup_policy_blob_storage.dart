@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_policy_blob_storage_args.dart';
 import 'backup_policy_blob_storage_retention_rule.dart';
 import 'backup_policy_blob_storage_state.dart';
@@ -524,20 +525,27 @@ import 'backup_policy_blob_storage_state.dart';
 class BackupPolicyBlobStorage extends pulumi.CustomResource {
   /// Specifies a list of repeating time interval. It should follow `ISO 8601` repeating time interval. Changing this forces a new Backup Policy Blob Storage to be created.
   late final pulumi.Output<List<String>?> backupRepeatingTimeIntervals;
+
   /// The name which should be used for this Backup Policy Blob Storage. Changing this forces a new Backup Policy Blob Storage to be created.
   late final pulumi.Output<String> name;
+
   /// The duration of operational default retention rule. It should follow `ISO 8601` duration format. Changing this forces a new Backup Policy Blob Storage to be created.
   late final pulumi.Output<String?> operationalDefaultRetentionDuration;
+
   /// One or more `retentionRule` blocks as defined below. Changing this forces a new Backup Policy Blob Storage to be created.
   ///
   /// &gt; **Note:** Setting `retentionRule` also requires setting `vaultDefaultRetentionDuration`.
-  late final pulumi.Output<List<BackupPolicyBlobStorageRetentionRule>?> retentionRules;
+  late final pulumi.Output<List<BackupPolicyBlobStorageRetentionRule>?>
+  retentionRules;
+
   /// Specifies the Time Zone which should be used by the backup schedule. Changing this forces a new Backup Policy Blob Storage to be created.
   late final pulumi.Output<String?> timeZone;
+
   /// The duration of vault default retention rule. It should follow `ISO 8601` duration format. Changing this forces a new Backup Policy Blob Storage to be created.
   ///
   /// &gt; **Note:** Setting `vaultDefaultRetentionDuration` also requires setting `backupRepeatingTimeIntervals`. At least one of `operationalDefaultRetentionDuration` or `vaultDefaultRetentionDuration` must be specified.
   late final pulumi.Output<String?> vaultDefaultRetentionDuration;
+
   /// The ID of the Backup Vault within which the Backup Policy Blob Storage should exist. Changing this forces a new Backup Policy Blob Storage to be created.
   late final pulumi.Output<String> vaultId;
 
@@ -550,17 +558,37 @@ class BackupPolicyBlobStorage extends pulumi.CustomResource {
     BackupPolicyBlobStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>?>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backupRepeatingTimeIntervals = registerOutput<List<String>?>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    operationalDefaultRetentionDuration = registerOutput<String?>('operationalDefaultRetentionDuration');
-    retentionRules = registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyBlobStorageRetentionRule>(guardedValue, (value) => BackupPolicyBlobStorageRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    operationalDefaultRetentionDuration = registerOutput<String?>(
+      'operationalDefaultRetentionDuration',
+    );
+    retentionRules =
+        registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyBlobStorageRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
-    vaultDefaultRetentionDuration = registerOutput<String?>('vaultDefaultRetentionDuration');
+    vaultDefaultRetentionDuration = registerOutput<String?>(
+      'vaultDefaultRetentionDuration',
+    );
     vaultId = registerOutput<String>('vaultId');
   }
 
@@ -583,17 +611,37 @@ class BackupPolicyBlobStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>?>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backupRepeatingTimeIntervals = registerOutput<List<String>?>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    operationalDefaultRetentionDuration = registerOutput<String?>('operationalDefaultRetentionDuration');
-    retentionRules = registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyBlobStorageRetentionRule>(guardedValue, (value) => BackupPolicyBlobStorageRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    operationalDefaultRetentionDuration = registerOutput<String?>(
+      'operationalDefaultRetentionDuration',
+    );
+    retentionRules =
+        registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyBlobStorageRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
-    vaultDefaultRetentionDuration = registerOutput<String?>('vaultDefaultRetentionDuration');
+    vaultDefaultRetentionDuration = registerOutput<String?>(
+      'vaultDefaultRetentionDuration',
+    );
     vaultId = registerOutput<String>('vaultId');
   }
 
@@ -606,12 +654,32 @@ class BackupPolicyBlobStorage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backupRepeatingTimeIntervals = registerOutput<List<String>?>('backupRepeatingTimeIntervals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    operationalDefaultRetentionDuration = registerOutput<String?>('operationalDefaultRetentionDuration');
-    retentionRules = registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>('retentionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackupPolicyBlobStorageRetentionRule>(guardedValue, (value) => BackupPolicyBlobStorageRetentionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    backupRepeatingTimeIntervals = registerOutput<List<String>?>(
+      'backupRepeatingTimeIntervals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    operationalDefaultRetentionDuration = registerOutput<String?>(
+      'operationalDefaultRetentionDuration',
+    );
+    retentionRules =
+        registerOutput<List<BackupPolicyBlobStorageRetentionRule>?>(
+          'retentionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackupPolicyBlobStorageRetentionRule.fromMap,
+            ),
+          ),
+        );
     timeZone = registerOutput<String?>('timeZone');
-    vaultDefaultRetentionDuration = registerOutput<String?>('vaultDefaultRetentionDuration');
+    vaultDefaultRetentionDuration = registerOutput<String?>(
+      'vaultDefaultRetentionDuration',
+    );
     vaultId = registerOutput<String>('vaultId');
   }
 }

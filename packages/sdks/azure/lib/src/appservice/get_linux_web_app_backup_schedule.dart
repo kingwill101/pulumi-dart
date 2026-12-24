@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppBackupSchedule {
+class const GetLinuxWebAppBackupSchedule({
   /// How often the backup will be executed.
-  final pulumi.Input<int> frequencyInterval;
+  required final pulumi.Input<int> frequencyInterval,
+
   /// The unit of time for how often the backup should take place.
-  final pulumi.Input<String> frequencyUnit;
+  required final pulumi.Input<String> frequencyUnit,
+
   /// Will the service keep at least one backup, regardless of age of backup.
-  final pulumi.Input<bool> keepAtLeastOneBackup;
+  required final pulumi.Input<bool> keepAtLeastOneBackup,
+
   /// The time of the last backup attempt.
-  final pulumi.Input<String> lastExecutionTime;
+  required final pulumi.Input<String> lastExecutionTime,
+
   /// After how many days backups should be deleted.
-  final pulumi.Input<int> retentionPeriodDays;
+  required final pulumi.Input<int> retentionPeriodDays,
+
   /// When the schedule should start in RFC-3339 format.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [GetLinuxWebAppBackupSchedule].
-  /// [frequencyInterval] How often the backup will be executed.
-  /// [frequencyUnit] The unit of time for how often the backup should take place.
-  /// [keepAtLeastOneBackup] Will the service keep at least one backup, regardless of age of backup.
-  /// [lastExecutionTime] The time of the last backup attempt.
-  /// [retentionPeriodDays] After how many days backups should be deleted.
-  /// [startTime] When the schedule should start in RFC-3339 format.
-  const GetLinuxWebAppBackupSchedule({
-    required this.frequencyInterval,
-    required this.frequencyUnit,
-    required this.keepAtLeastOneBackup,
-    required this.lastExecutionTime,
-    required this.retentionPeriodDays,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'frequencyInterval': frequencyInterval,
@@ -43,14 +32,29 @@ class GetLinuxWebAppBackupSchedule {
     };
   }
 
-  factory GetLinuxWebAppBackupSchedule.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppBackupSchedule(
-      frequencyInterval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['frequencyInterval'])),
-      frequencyUnit: pulumi.Input.fromValue(map['frequencyUnit'] as String),
-      keepAtLeastOneBackup: pulumi.Input.fromValue(map['keepAtLeastOneBackup'] as bool),
-      lastExecutionTime: pulumi.Input.fromValue(map['lastExecutionTime'] as String),
-      retentionPeriodDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionPeriodDays'])),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      frequencyInterval: pulumi.decodeInput(
+        map['frequencyInterval'],
+        pulumi.decodeInt,
+      ),
+      frequencyUnit: pulumi.decodeInput(
+        map['frequencyUnit'],
+        pulumi.decodeString,
+      ),
+      keepAtLeastOneBackup: pulumi.decodeInput(
+        map['keepAtLeastOneBackup'],
+        pulumi.decodeBool,
+      ),
+      lastExecutionTime: pulumi.decodeInput(
+        map['lastExecutionTime'],
+        pulumi.decodeString,
+      ),
+      retentionPeriodDays: pulumi.decodeInput(
+        map['retentionPeriodDays'],
+        pulumi.decodeInt,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

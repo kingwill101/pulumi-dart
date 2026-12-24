@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the storage of the tokens if a file system is used.
-class FileSystemTokenStore {
+class const FileSystemTokenStore({
   /// The directory in which the tokens will be stored.
-  final pulumi.Input<String?>? directory;
-
-  /// Creates a new [FileSystemTokenStore].
-  /// [directory] The directory in which the tokens will be stored.
-  const FileSystemTokenStore({
-    this.directory,
-  });
-
+  final pulumi.Input<String?>? directory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'directory': ?directory,
-    };
+    return <String, dynamic>{'directory': ?directory};
   }
 
-  factory FileSystemTokenStore.fromMap(Map<String, dynamic> map) {
-    return FileSystemTokenStore(
-      directory: (() { final guardedValue = map['directory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directory: pulumi.decodeOptionalInput(
+        map['directory'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

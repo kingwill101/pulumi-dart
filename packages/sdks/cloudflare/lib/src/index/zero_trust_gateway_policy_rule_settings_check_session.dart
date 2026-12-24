@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsCheckSession {
+class const ZeroTrustGatewayPolicyRuleSettingsCheckSession({
   /// Sets the required session freshness threshold. The API returns a normalized version of this value.
-  final pulumi.Input<String?>? duration;
+  final pulumi.Input<String?>? duration,
+
   /// Enable session enforcement.
-  final pulumi.Input<bool?>? enforce;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsCheckSession].
-  /// [duration] Sets the required session freshness threshold. The API returns a normalized version of this value.
-  /// [enforce] Enable session enforcement.
-  const ZeroTrustGatewayPolicyRuleSettingsCheckSession({
-    this.duration,
-    this.enforce,
-  });
-
+  final pulumi.Input<bool?>? enforce,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'duration': ?duration,
-      'enforce': ?enforce,
-    };
+    return <String, dynamic>{'duration': ?duration, 'enforce': ?enforce};
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsCheckSession.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsCheckSession(
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enforce: (() { final guardedValue = map['enforce']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeOptionalInput(
+        map['duration'],
+        pulumi.decodeString,
+      ),
+      enforce: pulumi.decodeOptionalInput(map['enforce'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'telemetry_enrichment_args.dart';
 import 'telemetry_enrichment_state.dart';
 import 'telemetry_enrichment_timeouts.dart';
@@ -123,6 +124,7 @@ import 'telemetry_enrichment_timeouts.dart';
 class TelemetryEnrichment extends pulumi.CustomResource {
   /// ARN of the AWS Resource Explorer managed view created for the telemetry enrichment feature.
   late final pulumi.Output<String> awsResourceExplorerManagedViewArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<TelemetryEnrichmentTimeouts?> timeouts;
@@ -136,14 +138,20 @@ class TelemetryEnrichment extends pulumi.CustomResource {
     TelemetryEnrichmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEnrichment:TelemetryEnrichment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    awsResourceExplorerManagedViewArn = registerOutput<String>('awsResourceExplorerManagedViewArn');
+         'aws:observabilityadmin/telemetryEnrichment:TelemetryEnrichment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    awsResourceExplorerManagedViewArn = registerOutput<String>(
+      'awsResourceExplorerManagedViewArn',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEnrichmentTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [TelemetryEnrichment] resource's state with the given [name] and [id].
@@ -165,14 +173,20 @@ class TelemetryEnrichment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEnrichment:TelemetryEnrichment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    awsResourceExplorerManagedViewArn = registerOutput<String>('awsResourceExplorerManagedViewArn');
+         'aws:observabilityadmin/telemetryEnrichment:TelemetryEnrichment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    awsResourceExplorerManagedViewArn = registerOutput<String>(
+      'awsResourceExplorerManagedViewArn',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEnrichmentTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [TelemetryEnrichment] resource.
@@ -184,8 +198,14 @@ class TelemetryEnrichment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    awsResourceExplorerManagedViewArn = registerOutput<String>('awsResourceExplorerManagedViewArn');
+    awsResourceExplorerManagedViewArn = registerOutput<String>(
+      'awsResourceExplorerManagedViewArn',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEnrichmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEnrichmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TelemetryEnrichmentTimeouts.fromMap),
+    );
   }
 }

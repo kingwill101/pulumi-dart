@@ -2,36 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkInsightsAnalysisExplanationTransitGatewayAttachment {
+class const NetworkInsightsAnalysisExplanationTransitGatewayAttachment({
   /// ARN of the Network Insights Analysis.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ID of the Network Insights Analysis.
-  final pulumi.Input<String?>? id;
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [NetworkInsightsAnalysisExplanationTransitGatewayAttachment].
-  /// [arn] ARN of the Network Insights Analysis.
-  /// [id] ID of the Network Insights Analysis.
-  /// [name] Optional.
-  const NetworkInsightsAnalysisExplanationTransitGatewayAttachment({
-    this.arn,
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? id,
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': ?arn,
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'arn': ?arn, 'id': ?id, 'name': ?name};
   }
 
-  factory NetworkInsightsAnalysisExplanationTransitGatewayAttachment.fromMap(Map<String, dynamic> map) {
-    return NetworkInsightsAnalysisExplanationTransitGatewayAttachment(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

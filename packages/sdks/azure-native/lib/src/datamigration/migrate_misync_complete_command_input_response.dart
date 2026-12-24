@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input for command that completes online migration for an Azure SQL Database Managed Instance.
-class MigrateMISyncCompleteCommandInputResponse {
+class const MigrateMISyncCompleteCommandInputResponse({
   /// Name of managed instance database
-  final pulumi.Input<String> sourceDatabaseName;
-
-  /// Creates a new [MigrateMISyncCompleteCommandInputResponse].
-  /// [sourceDatabaseName] Name of managed instance database
-  const MigrateMISyncCompleteCommandInputResponse({
-    required this.sourceDatabaseName,
-  });
-
+  required final pulumi.Input<String> sourceDatabaseName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceDatabaseName': sourceDatabaseName,
-    };
+    return <String, dynamic>{'sourceDatabaseName': sourceDatabaseName};
   }
 
-  factory MigrateMISyncCompleteCommandInputResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateMISyncCompleteCommandInputResponse(
-      sourceDatabaseName: pulumi.Input.fromValue(map['sourceDatabaseName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceDatabaseName: pulumi.decodeInput(
+        map['sourceDatabaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

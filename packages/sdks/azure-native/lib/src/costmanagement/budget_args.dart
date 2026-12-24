@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_filter.dart';
 import 'budget_time_period.dart';
 import 'notification.dart';
@@ -9,32 +10,38 @@ import 'notification.dart';
 /// The set of arguments for Budget.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_budget_args_doc}
-class BudgetArgs {
+class const BudgetArgs({
   /// The total amount of cost to track with the budget.
   ///
   /// Supported for CategoryType(s): Cost.
   ///
   /// Required for CategoryType(s): Cost.
-  final pulumi.Input<double?>? amount;
+  final pulumi.Input<double?>? amount,
+
   /// Budget Name.
-  final pulumi.Input<String?>? budgetName;
+  final pulumi.Input<String?>? budgetName,
+
   /// The category of the budget.
   /// - 'Cost' defines a Budget.
   /// - 'ReservationUtilization' defines a Reservation Utilization Alert Rule.
-  final pulumi.Input<dynamic> category;
+  required final pulumi.Input<dynamic> category,
+
   /// eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not.
-  final pulumi.Input<String?>? eTag;
+  final pulumi.Input<String?>? eTag,
+
   /// May be used to filter budgets by user-specified dimensions and/or tags.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
-  final pulumi.Input<BudgetFilter?>? filter;
+  final pulumi.Input<BudgetFilter?>? filter,
+
   /// Dictionary of notifications associated with the budget.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   ///
   /// - Constraints for **CategoryType: Cost** - Budget can have up to 5 notifications with thresholdType: Actual and 5 notifications with thresholdType: Forecasted.
   /// - Constraints for **CategoryType: ReservationUtilization** - Only one notification allowed. thresholdType is not applicable.
-  final pulumi.Input<Map<String, Notification>?>? notifications;
+  final pulumi.Input<Map<String, Notification>?>? notifications,
+
   /// The scope associated with budget operations.
   ///
   /// Supported scopes for **CategoryType: Cost**
@@ -64,7 +71,8 @@ class BudgetArgs {
   /// MCA (Modern Customer Agreement) Scopes:
   /// - '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billingProfile scope (non-CSP only)
   /// - '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}' for customer scope (CSP only)
-  final pulumi.Input<String> scope;
+  required final pulumi.Input<String> scope,
+
   /// The time covered by a budget. Tracking of the amount will be reset based on the time grain.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
@@ -85,61 +93,71 @@ class BudgetArgs {
   /// - Last30Days
   ///
   /// Required for CategoryType(s): Cost, ReservationUtilization.
-  final pulumi.Input<dynamic> timeGrain;
+  required final pulumi.Input<dynamic> timeGrain,
+
   /// The time period that defines the active period of the budget. The budget will evaluate data on or after the startDate and will expire on the endDate.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   ///
   /// Required for CategoryType(s): Cost, ReservationUtilization.
-  final pulumi.Input<BudgetTimePeriod> timePeriod;
-
-  /// Creates a new [BudgetArgs].
-  /// [amount] The total amount of cost to track with the budget.
-  /// [budgetName] Budget Name.
-  /// [category] The category of the budget.
-  /// [eTag] eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not.
-  /// [filter] May be used to filter budgets by user-specified dimensions and/or tags.
-  /// [notifications] Dictionary of notifications associated with the budget.
-  /// [scope] The scope associated with budget operations.
-  /// [timeGrain] The time covered by a budget. Tracking of the amount will be reset based on the time grain.
-  /// [timePeriod] The time period that defines the active period of the budget. The budget will evaluate data on or after the startDate and will expire on the endDate.
-  const BudgetArgs({
-    this.amount,
-    this.budgetName,
-    required this.category,
-    this.eTag,
-    this.filter,
-    this.notifications,
-    required this.scope,
-    required this.timeGrain,
-    required this.timePeriod,
-  });
-
+  required final pulumi.Input<BudgetTimePeriod> timePeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amount': ?amount,
       'budgetName': ?budgetName,
       'category': category,
       'eTag': ?eTag,
-      'filter': ?pulumi.Input.mapOptionalInputValue<BudgetFilter, Map<String, dynamic>>(filter, (value) => value.toMap()),
-      'notifications': ?pulumi.Input.mapOptionalInputValue<Map<String, Notification>, Map<String, Map<String, dynamic>>>(notifications, (value) => pulumi.Input.encodeMapValues<Notification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filter':
+          ?pulumi.Input.mapOptionalInputValue<
+            BudgetFilter,
+            Map<String, dynamic>
+          >(filter, (value) => value.toMap()),
+      'notifications':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, Notification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            notifications,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  Notification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'scope': scope,
       'timeGrain': timeGrain,
-      'timePeriod': pulumi.Input.mapInputValue<BudgetTimePeriod, Map<String, dynamic>>(timePeriod, (value) => value.toMap()),
+      'timePeriod':
+          pulumi.Input.mapInputValue<BudgetTimePeriod, Map<String, dynamic>>(
+            timePeriod,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory BudgetArgs.fromMap(Map<String, dynamic> map) {
-    return BudgetArgs(
-      amount: (() { final guardedValue = map['amount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      budgetName: (() { final guardedValue = map['budgetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: pulumi.Input.fromValue(map['category']),
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BudgetFilter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      notifications: (() { final guardedValue = map['notifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<Notification>(guardedValue, (value) => Notification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-      timeGrain: pulumi.Input.fromValue(map['timeGrain']),
-      timePeriod: pulumi.Input.fromValue(BudgetTimePeriod.fromMap((map['timePeriod']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeOptionalInput(map['amount'], pulumi.decodeNumber),
+      budgetName: pulumi.decodeOptionalInput(
+        map['budgetName'],
+        pulumi.decodeString,
+      ),
+      category: pulumi.decodeInput(map['category'], (value) => value),
+      eTag: pulumi.decodeOptionalInput(map['eTag'], pulumi.decodeString),
+      filter: pulumi.decodeOptionalObjectInput(
+        map['filter'],
+        BudgetFilter.fromMap,
+      ),
+      notifications: pulumi.decodeOptionalInput(
+        map['notifications'],
+        (value) => pulumi.decodeObjectMap(value, Notification.fromMap),
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
+      timeGrain: pulumi.decodeInput(map['timeGrain'], (value) => value),
+      timePeriod: pulumi.decodeObjectInput(
+        map['timePeriod'],
+        BudgetTimePeriod.fromMap,
+      ),
     );
   }
 }

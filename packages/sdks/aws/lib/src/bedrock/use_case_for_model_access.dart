@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'use_case_for_model_access_args.dart';
 import 'use_case_for_model_access_state.dart';
 
@@ -215,11 +216,11 @@ class UseCaseForModelAccess extends pulumi.CustomResource {
     UseCaseForModelAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/useCaseForModelAccess:UseCaseForModelAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/useCaseForModelAccess:UseCaseForModelAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     formData = registerOutput<String>('formData');
   }
 
@@ -242,11 +243,11 @@ class UseCaseForModelAccess extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/useCaseForModelAccess:UseCaseForModelAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/useCaseForModelAccess:UseCaseForModelAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     formData = registerOutput<String>('formData');
   }
 

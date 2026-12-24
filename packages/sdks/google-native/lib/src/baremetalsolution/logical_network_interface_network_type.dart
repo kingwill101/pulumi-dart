@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of network.
-enum LogicalNetworkInterfaceNetworkType implements pulumi.PulumiEnum<String> {
+enum LogicalNetworkInterfaceNetworkType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   client("CLIENT"),
   private("PRIVATE");
 
-  const LogicalNetworkInterfaceNetworkType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LogicalNetworkInterfaceNetworkType fromValue(String value) {
-    for (final item in LogicalNetworkInterfaceNetworkType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LogicalNetworkInterfaceNetworkType value: $value');
-  }
+  static LogicalNetworkInterfaceNetworkType fromValue(String value) =>
+      switch (value) {
+        "TYPE_UNSPECIFIED" => .typeUnspecified,
+        "CLIENT" => .client,
+        "PRIVATE" => .private,
+        _ => throw ArgumentError(
+          'Unknown LogicalNetworkInterfaceNetworkType value: $value',
+        ),
+      };
 }

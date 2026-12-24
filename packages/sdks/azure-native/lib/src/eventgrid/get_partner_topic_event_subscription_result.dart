@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dead_letter_with_resource_identity_response.dart';
 import 'delivery_with_resource_identity_response.dart';
 import 'event_subscription_filter_response.dart';
@@ -11,38 +13,53 @@ import 'system_data_response.dart';
 class GetPartnerTopicEventSubscriptionResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
   /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
   final StorageBlobDeadLetterDestinationResponse? deadLetterDestination;
+
   /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
   /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
   final DeadLetterWithResourceIdentityResponse? deadLetterWithResourceIdentity;
+
   /// Information about the destination where events have to be delivered for the event subscription.
   /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
   final DeliveryWithResourceIdentityResponse? deliveryWithResourceIdentity;
+
   /// Information about the destination where events have to be delivered for the event subscription.
   /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
   final dynamic destination;
+
   /// The event delivery schema for the event subscription.
   final String? eventDeliverySchema;
+
   /// Expiration time of the event subscription.
   final String? expirationTimeUtc;
+
   /// Information about the filter for the event subscription.
   final EventSubscriptionFilterResponse? filter;
+
   /// Fully qualified identifier of the resource.
   final String? id;
+
   /// List of user defined labels.
   final List<String>? labels;
+
   /// Name of the resource.
   final String? name;
+
   /// Provisioning state of the event subscription.
   final String? provisioningState;
+
   /// The retry policy for events. This can be used to configure maximum number of delivery attempts and time to live for events.
   final RetryPolicyResponse? retryPolicy;
+
   /// The system metadata relating to the Event Grid resource.
   final SystemDataResponse? systemData;
+
   /// Name of the topic of the event subscription.
   final String? topic;
+
   /// Type of the resource.
   final String? type;
 
@@ -63,7 +80,7 @@ class GetPartnerTopicEventSubscriptionResult {
   /// [systemData] The system metadata relating to the Event Grid resource.
   /// [topic] Name of the topic of the event subscription.
   /// [type] Type of the resource.
-  GetPartnerTopicEventSubscriptionResult({
+  new({
     this.azureApiVersion,
     this.deadLetterDestination,
     this.deadLetterWithResourceIdentity,
@@ -86,7 +103,8 @@ class GetPartnerTopicEventSubscriptionResult {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'deadLetterDestination': ?deadLetterDestination?.toMap(),
-      'deadLetterWithResourceIdentity': ?deadLetterWithResourceIdentity?.toMap(),
+      'deadLetterWithResourceIdentity': ?deadLetterWithResourceIdentity
+          ?.toMap(),
       'deliveryWithResourceIdentity': ?deliveryWithResourceIdentity?.toMap(),
       'destination': ?destination,
       'eventDeliverySchema': ?eventDeliverySchema,
@@ -103,24 +121,57 @@ class GetPartnerTopicEventSubscriptionResult {
     };
   }
 
-  factory GetPartnerTopicEventSubscriptionResult.fromMap(Map<String, dynamic> map) {
-    return GetPartnerTopicEventSubscriptionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deadLetterDestination: (() { final guardedValue = map['deadLetterDestination']; if (guardedValue == null) return null; return StorageBlobDeadLetterDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      deadLetterWithResourceIdentity: (() { final guardedValue = map['deadLetterWithResourceIdentity']; if (guardedValue == null) return null; return DeadLetterWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      deliveryWithResourceIdentity: (() { final guardedValue = map['deliveryWithResourceIdentity']; if (guardedValue == null) return null; return DeliveryWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return guardedValue; })(),
-      eventDeliverySchema: (() { final guardedValue = map['eventDeliverySchema']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expirationTimeUtc: (() { final guardedValue = map['expirationTimeUtc']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return EventSubscriptionFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      retryPolicy: (() { final guardedValue = map['retryPolicy']; if (guardedValue == null) return null; return RetryPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      topic: (() { final guardedValue = map['topic']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      deadLetterDestination: pulumi.decodeNullableObject(
+        map['deadLetterDestination'],
+        StorageBlobDeadLetterDestinationResponse.fromMap,
+      ),
+      deadLetterWithResourceIdentity: pulumi.decodeNullableObject(
+        map['deadLetterWithResourceIdentity'],
+        DeadLetterWithResourceIdentityResponse.fromMap,
+      ),
+      deliveryWithResourceIdentity: pulumi.decodeNullableObject(
+        map['deliveryWithResourceIdentity'],
+        DeliveryWithResourceIdentityResponse.fromMap,
+      ),
+      destination: pulumi.decodeOptional(map['destination'], (value) => value),
+      eventDeliverySchema: pulumi.decodeOptional(
+        map['eventDeliverySchema'],
+        pulumi.decodeString,
+      ),
+      expirationTimeUtc: pulumi.decodeOptional(
+        map['expirationTimeUtc'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        EventSubscriptionFilterResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      retryPolicy: pulumi.decodeNullableObject(
+        map['retryPolicy'],
+        RetryPolicyResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      topic: pulumi.decodeOptional(map['topic'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

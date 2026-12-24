@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FindingsFilterFindingCriteriaCriterion {
+class const FindingsFilterFindingCriteriaCriterion({
   /// Value for the property exclusively matches (equals an exact match for) all the specified values. If you specify multiple values, Amazon Macie uses AND logic to join the values.
-  final pulumi.Input<List<String>?>? eqExactMatches;
+  final pulumi.Input<List<String>?>? eqExactMatches,
+
   /// Value for the property matches (equals) the specified value. If you specify multiple values, Amazon Macie uses OR logic to join the values.
-  final pulumi.Input<List<String>?>? eqs;
+  final pulumi.Input<List<String>?>? eqs,
+
   /// Name of the field to be evaluated.
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// Value for the property is greater than the specified value.
-  final pulumi.Input<String?>? gt;
+  final pulumi.Input<String?>? gt,
+
   /// Value for the property is greater than or equal to the specified value.
-  final pulumi.Input<String?>? gte;
+  final pulumi.Input<String?>? gte,
+
   /// Value for the property is less than the specified value.
-  final pulumi.Input<String?>? lt;
+  final pulumi.Input<String?>? lt,
+
   /// Value for the property is less than or equal to the specified value.
-  final pulumi.Input<String?>? lte;
+  final pulumi.Input<String?>? lte,
+
   /// Value for the property doesn't match (doesn't equal) the specified value. If you specify multiple values, Amazon Macie uses OR logic to join the values.
-  final pulumi.Input<List<String>?>? neqs;
-
-  /// Creates a new [FindingsFilterFindingCriteriaCriterion].
-  /// [eqExactMatches] Value for the property exclusively matches (equals an exact match for) all the specified values. If you specify multiple values, Amazon Macie uses AND logic to join the values.
-  /// [eqs] Value for the property matches (equals) the specified value. If you specify multiple values, Amazon Macie uses OR logic to join the values.
-  /// [field] Name of the field to be evaluated.
-  /// [gt] Value for the property is greater than the specified value.
-  /// [gte] Value for the property is greater than or equal to the specified value.
-  /// [lt] Value for the property is less than the specified value.
-  /// [lte] Value for the property is less than or equal to the specified value.
-  /// [neqs] Value for the property doesn't match (doesn't equal) the specified value. If you specify multiple values, Amazon Macie uses OR logic to join the values.
-  const FindingsFilterFindingCriteriaCriterion({
-    this.eqExactMatches,
-    this.eqs,
-    required this.field,
-    this.gt,
-    this.gte,
-    this.lt,
-    this.lte,
-    this.neqs,
-  });
-
+  final pulumi.Input<List<String>?>? neqs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eqExactMatches': ?eqExactMatches,
@@ -53,16 +40,25 @@ class FindingsFilterFindingCriteriaCriterion {
     };
   }
 
-  factory FindingsFilterFindingCriteriaCriterion.fromMap(Map<String, dynamic> map) {
-    return FindingsFilterFindingCriteriaCriterion(
-      eqExactMatches: (() { final guardedValue = map['eqExactMatches']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      eqs: (() { final guardedValue = map['eqs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      field: pulumi.Input.fromValue(map['field'] as String),
-      gt: (() { final guardedValue = map['gt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gte: (() { final guardedValue = map['gte']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lt: (() { final guardedValue = map['lt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lte: (() { final guardedValue = map['lte']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      neqs: (() { final guardedValue = map['neqs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eqExactMatches: pulumi.decodeOptionalInput(
+        map['eqExactMatches'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      eqs: pulumi.decodeOptionalInput(
+        map['eqs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      gt: pulumi.decodeOptionalInput(map['gt'], pulumi.decodeString),
+      gte: pulumi.decodeOptionalInput(map['gte'], pulumi.decodeString),
+      lt: pulumi.decodeOptionalInput(map['lt'], pulumi.decodeString),
+      lte: pulumi.decodeOptionalInput(map['lte'], pulumi.decodeString),
+      neqs: pulumi.decodeOptionalInput(
+        map['neqs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

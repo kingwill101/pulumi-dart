@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersAlgorithm {
+class const RulesetRuleActionParametersAlgorithm({
   /// Name of the compression algorithm to enable.
   /// Available values: "none", "auto", "default", "gzip", "brotli", "zstd".
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [RulesetRuleActionParametersAlgorithm].
-  /// [name] Name of the compression algorithm to enable.
-  const RulesetRuleActionParametersAlgorithm({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory RulesetRuleActionParametersAlgorithm.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersAlgorithm(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

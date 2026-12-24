@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationLex {
+class const AgentFlowDefinitionNodeConfigurationLex({
   /// ARN of the Amazon Lex bot alias to invoke.
-  final pulumi.Input<String> botAliasArn;
+  required final pulumi.Input<String> botAliasArn,
+
   /// Locale to use when invoking the Amazon Lex bot, such as `en_US`.
-  final pulumi.Input<String> localeId;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationLex].
-  /// [botAliasArn] ARN of the Amazon Lex bot alias to invoke.
-  /// [localeId] Locale to use when invoking the Amazon Lex bot, such as `en_US`.
-  const AgentFlowDefinitionNodeConfigurationLex({
-    required this.botAliasArn,
-    required this.localeId,
-  });
-
+  required final pulumi.Input<String> localeId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'botAliasArn': botAliasArn,
-      'localeId': localeId,
-    };
+    return <String, dynamic>{'botAliasArn': botAliasArn, 'localeId': localeId};
   }
 
-  factory AgentFlowDefinitionNodeConfigurationLex.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationLex(
-      botAliasArn: pulumi.Input.fromValue(map['botAliasArn'] as String),
-      localeId: pulumi.Input.fromValue(map['localeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      botAliasArn: pulumi.decodeInput(map['botAliasArn'], pulumi.decodeString),
+      localeId: pulumi.decodeInput(map['localeId'], pulumi.decodeString),
     );
   }
 }

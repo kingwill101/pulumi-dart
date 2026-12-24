@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A default (public Internet) network authorization rule, which contains rights if no other network rule matches.
-class PublicInternetAuthorizationRule {
+class const PublicInternetAuthorizationRule({
   /// List of access rights.
-  final pulumi.Input<List<dynamic>> rights;
-
-  /// Creates a new [PublicInternetAuthorizationRule].
-  /// [rights] List of access rights.
-  const PublicInternetAuthorizationRule({
-    required this.rights,
-  });
-
+  required final pulumi.Input<List<dynamic>> rights,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rights': rights,
-    };
+    return <String, dynamic>{'rights': rights};
   }
 
-  factory PublicInternetAuthorizationRule.fromMap(Map<String, dynamic> map) {
-    return PublicInternetAuthorizationRule(
-      rights: pulumi.Input.fromValue((map['rights'] as List).cast<dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rights: pulumi.decodeInput(
+        map['rights'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

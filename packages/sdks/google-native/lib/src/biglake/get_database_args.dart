@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_biglake_v1_get_database_args_doc}
-class GetDatabaseArgs {
-  final pulumi.Input<String> catalogId;
-  final pulumi.Input<String> databaseId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatabaseArgs].
-  /// [catalogId] Required.
-  /// [databaseId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDatabaseArgs({
-    required this.catalogId,
-    required this.databaseId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDatabaseArgs({
+  required final pulumi.Input<String> catalogId,
+  required final pulumi.Input<String> databaseId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': catalogId,
@@ -33,12 +21,12 @@ class GetDatabaseArgs {
     };
   }
 
-  factory GetDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseArgs(
-      catalogId: pulumi.Input.fromValue(map['catalogId'] as String),
-      databaseId: pulumi.Input.fromValue(map['databaseId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeInput(map['catalogId'], pulumi.decodeString),
+      databaseId: pulumi.decodeInput(map['databaseId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

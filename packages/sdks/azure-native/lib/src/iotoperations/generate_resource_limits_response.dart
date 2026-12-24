@@ -9,19 +9,16 @@ class GenerateResourceLimitsResponse {
 
   /// Creates a new [GenerateResourceLimitsResponse].
   /// [cpu] The toggle to enable/disable cpu resource limits.
-  GenerateResourceLimitsResponse({
-    pulumi.Input<String?>? cpu,
-  }) : cpu = cpu ?? pulumi.Input.fromValue('Enabled');
+  new({pulumi.Input<String?>? cpu})
+    : cpu = cpu ?? pulumi.Input.fromValue('Enabled');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': ?cpu,
-    };
+    return <String, dynamic>{'cpu': ?cpu};
   }
 
-  factory GenerateResourceLimitsResponse.fromMap(Map<String, dynamic> map) {
-    return GenerateResourceLimitsResponse(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeString),
     );
   }
 }

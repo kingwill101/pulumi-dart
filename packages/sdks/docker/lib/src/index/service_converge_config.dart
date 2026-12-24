@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceConvergeConfig {
+class const ServiceConvergeConfig({
   /// The interval to check if the desired state is reached `(ms|s)`. Defaults to `7s`.
-  final pulumi.Input<String?>? delay;
+  final pulumi.Input<String?>? delay,
+
   /// The timeout of the service to reach the desired state `(s|m)`. Defaults to `3m`
-  final pulumi.Input<String?>? timeout;
-
-  /// Creates a new [ServiceConvergeConfig].
-  /// [delay] The interval to check if the desired state is reached `(ms|s)`. Defaults to `7s`.
-  /// [timeout] The timeout of the service to reach the desired state `(s|m)`. Defaults to `3m`
-  const ServiceConvergeConfig({
-    this.delay,
-    this.timeout,
-  });
-
+  final pulumi.Input<String?>? timeout,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'delay': ?delay,
-      'timeout': ?timeout,
-    };
+    return <String, dynamic>{'delay': ?delay, 'timeout': ?timeout};
   }
 
-  factory ServiceConvergeConfig.fromMap(Map<String, dynamic> map) {
-    return ServiceConvergeConfig(
-      delay: (() { final guardedValue = map['delay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delay: pulumi.decodeOptionalInput(map['delay'], pulumi.decodeString),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeString),
     );
   }
 }

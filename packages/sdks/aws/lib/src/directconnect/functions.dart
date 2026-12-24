@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_args.dart';
 import 'get_connection_result.dart';
 import 'get_gateway_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directconnect/getConnection:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directconnect/getConnection:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Retrieve information about a Direct Connect Gateway.
@@ -261,11 +264,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directconnect/getGateway:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directconnect/getGateway:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Retrieve information about a specific AWS Direct Connect location in the current AWS Region.
@@ -393,11 +398,13 @@ pulumi.Output<GetLocationResult> getLocationOutput(
   GetLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directconnect/getLocation:getLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directconnect/getLocation:getLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationResult.fromMap);
 }
 
 /// Retrieve information about the AWS Direct Connect locations in the current AWS Region.
@@ -515,11 +522,13 @@ pulumi.Output<GetLocationsResult> getLocationsOutput(
   GetLocationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directconnect/getLocations:getLocations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directconnect/getLocations:getLocations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationsResult.fromMap);
 }
 
 /// Data source for retrieving Router Configuration instructions for a given AWS Direct Connect Virtual Interface and Router Type.
@@ -653,9 +662,11 @@ pulumi.Output<GetRouterConfigurationResult> getRouterConfigurationOutput(
   GetRouterConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directconnect/getRouterConfiguration:getRouterConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouterConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directconnect/getRouterConfiguration:getRouterConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouterConfigurationResult.fromMap);
 }

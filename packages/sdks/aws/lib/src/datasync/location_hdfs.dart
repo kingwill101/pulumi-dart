@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'location_hdfs_args.dart';
 import 'location_hdfs_name_node.dart';
 import 'location_hdfs_qop_configuration.dart';
@@ -405,38 +406,55 @@ import 'location_hdfs_state.dart';
 class LocationHdfs extends pulumi.CustomResource {
   /// A list of DataSync Agent ARNs with which this location will be associated.
   late final pulumi.Output<List<String>> agentArns;
+
   /// ARN of the DataSync Location.
   late final pulumi.Output<String> arn;
+
   /// The type of authentication used to determine the identity of the user. Valid values are `SIMPLE` and `KERBEROS`.
   late final pulumi.Output<String?> authenticationType;
+
   /// The size of data blocks to write into the HDFS cluster. The block size must be a multiple of 512 bytes. The default block size is 128 mebibytes (MiB).
   late final pulumi.Output<int?> blockSize;
+
   /// The Kerberos key table (keytab) that contains mappings between the defined Kerberos principal and the encrypted keys. Use `kerberosKeytabBase64` instead whenever the value is not a valid UTF-8 string. If `KERBEROS` is specified for `authenticationType`, this parameter (or `kerberosKeytabBase64`) is required.
   late final pulumi.Output<String?> kerberosKeytab;
+
   /// Use instead of `kerberosKeytab` to pass base64-encoded binary data directly. If `KERBEROS` is specified for `authenticationType`, this parameter (or `kerberosKeytab`) is required.
   late final pulumi.Output<String?> kerberosKeytabBase64;
+
   /// The krb5.conf file that contains the Kerberos configuration information. Use `kerberosKrb5ConfBase64` instead whenever the value is not a valid UTF-8 string. If `KERBEROS` is specified for `authenticationType`, this parameter (or `kerberosKrb5ConfBase64`) is required.
   late final pulumi.Output<String?> kerberosKrb5Conf;
+
   /// Use instead of `kerberosKrb5Conf` to pass base64-encoded binary data directly. If `KERBEROS` is specified for `authenticationType`, this parameter (or `kerberosKrb5Conf`) is required.
   late final pulumi.Output<String?> kerberosKrb5ConfBase64;
+
   /// The Kerberos principal with access to the files and folders on the HDFS cluster. If `KERBEROS` is specified for `authenticationType`, this parameter is required.
   late final pulumi.Output<String?> kerberosPrincipal;
+
   /// The URI of the HDFS cluster's Key Management Server (KMS).
   late final pulumi.Output<String?> kmsKeyProviderUri;
+
   /// The NameNode that manages the HDFS namespace. The NameNode performs operations such as opening, closing, and renaming files and directories. The NameNode contains the information to map blocks of data to the DataNodes. You can use only one NameNode. See configuration below.
   late final pulumi.Output<List<LocationHdfsNameNode>> nameNodes;
+
   /// The Quality of Protection (QOP) configuration specifies the Remote Procedure Call (RPC) and data transfer protection settings configured on the Hadoop Distributed File System (HDFS) cluster. If `qopConfiguration` isn't specified, `rpcProtection` and `dataTransferProtection` default to `PRIVACY`. If you set RpcProtection or DataTransferProtection, the other parameter assumes the same value.  See configuration below.
   late final pulumi.Output<LocationHdfsQopConfiguration> qopConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The number of DataNodes to replicate the data to when writing to the HDFS cluster. By default, data is replicated to three DataNodes.
   late final pulumi.Output<int?> replicationFactor;
+
   /// The user name used to identify the client on the host operating system. If `SIMPLE` is specified for `authenticationType`, this parameter is required.
   late final pulumi.Output<String?> simpleUser;
+
   /// A subdirectory in the HDFS cluster. This subdirectory is used to read data from or write data to the HDFS cluster. If the subdirectory isn't specified, it will default to /.
   late final pulumi.Output<String?> subdirectory;
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<String> uri;
@@ -450,12 +468,18 @@ class LocationHdfs extends pulumi.CustomResource {
     LocationHdfsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationHdfs:LocationHdfs',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:datasync/locationHdfs:LocationHdfs',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String?>('authenticationType');
     blockSize = registerOutput<int?>('blockSize');
@@ -465,14 +489,38 @@ class LocationHdfs extends pulumi.CustomResource {
     kerberosKrb5ConfBase64 = registerOutput<String?>('kerberosKrb5ConfBase64');
     kerberosPrincipal = registerOutput<String?>('kerberosPrincipal');
     kmsKeyProviderUri = registerOutput<String?>('kmsKeyProviderUri');
-    nameNodes = registerOutput<List<LocationHdfsNameNode>>('nameNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocationHdfsNameNode>(guardedValue, (value) => LocationHdfsNameNode.fromMap((value as Map).cast<String, dynamic>())); });
-    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>('qopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationHdfsQopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nameNodes = registerOutput<List<LocationHdfsNameNode>>(
+      'nameNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LocationHdfsNameNode.fromMap),
+      ),
+    );
+    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>(
+      'qopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationHdfsQopConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int?>('replicationFactor');
     simpleUser = registerOutput<String?>('simpleUser');
     subdirectory = registerOutput<String?>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -495,12 +543,18 @@ class LocationHdfs extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationHdfs:LocationHdfs',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:datasync/locationHdfs:LocationHdfs',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String?>('authenticationType');
     blockSize = registerOutput<int?>('blockSize');
@@ -510,14 +564,38 @@ class LocationHdfs extends pulumi.CustomResource {
     kerberosKrb5ConfBase64 = registerOutput<String?>('kerberosKrb5ConfBase64');
     kerberosPrincipal = registerOutput<String?>('kerberosPrincipal');
     kmsKeyProviderUri = registerOutput<String?>('kmsKeyProviderUri');
-    nameNodes = registerOutput<List<LocationHdfsNameNode>>('nameNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocationHdfsNameNode>(guardedValue, (value) => LocationHdfsNameNode.fromMap((value as Map).cast<String, dynamic>())); });
-    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>('qopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationHdfsQopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nameNodes = registerOutput<List<LocationHdfsNameNode>>(
+      'nameNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LocationHdfsNameNode.fromMap),
+      ),
+    );
+    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>(
+      'qopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationHdfsQopConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int?>('replicationFactor');
     simpleUser = registerOutput<String?>('simpleUser');
     subdirectory = registerOutput<String?>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -530,7 +608,13 @@ class LocationHdfs extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String?>('authenticationType');
     blockSize = registerOutput<int?>('blockSize');
@@ -540,14 +624,38 @@ class LocationHdfs extends pulumi.CustomResource {
     kerberosKrb5ConfBase64 = registerOutput<String?>('kerberosKrb5ConfBase64');
     kerberosPrincipal = registerOutput<String?>('kerberosPrincipal');
     kmsKeyProviderUri = registerOutput<String?>('kmsKeyProviderUri');
-    nameNodes = registerOutput<List<LocationHdfsNameNode>>('nameNodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocationHdfsNameNode>(guardedValue, (value) => LocationHdfsNameNode.fromMap((value as Map).cast<String, dynamic>())); });
-    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>('qopConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationHdfsQopConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nameNodes = registerOutput<List<LocationHdfsNameNode>>(
+      'nameNodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LocationHdfsNameNode.fromMap),
+      ),
+    );
+    qopConfiguration = registerOutput<LocationHdfsQopConfiguration>(
+      'qopConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationHdfsQopConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int?>('replicationFactor');
     simpleUser = registerOutput<String?>('simpleUser');
     subdirectory = registerOutput<String?>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 }

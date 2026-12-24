@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableRetentionProperties {
+class const TableRetentionProperties({
   /// Duration for which data must be stored in the magnetic store. Minimum value of 1. Maximum value of 73000.
-  final pulumi.Input<int> magneticStoreRetentionPeriodInDays;
+  required final pulumi.Input<int> magneticStoreRetentionPeriodInDays,
+
   /// Duration for which data must be stored in the memory store. Minimum value of 1. Maximum value of 8766.
-  final pulumi.Input<int> memoryStoreRetentionPeriodInHours;
-
-  /// Creates a new [TableRetentionProperties].
-  /// [magneticStoreRetentionPeriodInDays] Duration for which data must be stored in the magnetic store. Minimum value of 1. Maximum value of 73000.
-  /// [memoryStoreRetentionPeriodInHours] Duration for which data must be stored in the memory store. Minimum value of 1. Maximum value of 8766.
-  const TableRetentionProperties({
-    required this.magneticStoreRetentionPeriodInDays,
-    required this.memoryStoreRetentionPeriodInHours,
-  });
-
+  required final pulumi.Input<int> memoryStoreRetentionPeriodInHours,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'magneticStoreRetentionPeriodInDays': magneticStoreRetentionPeriodInDays,
@@ -23,10 +16,16 @@ class TableRetentionProperties {
     };
   }
 
-  factory TableRetentionProperties.fromMap(Map<String, dynamic> map) {
-    return TableRetentionProperties(
-      magneticStoreRetentionPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['magneticStoreRetentionPeriodInDays'])),
-      memoryStoreRetentionPeriodInHours: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memoryStoreRetentionPeriodInHours'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      magneticStoreRetentionPeriodInDays: pulumi.decodeInput(
+        map['magneticStoreRetentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
+      memoryStoreRetentionPeriodInHours: pulumi.decodeInput(
+        map['memoryStoreRetentionPeriodInHours'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

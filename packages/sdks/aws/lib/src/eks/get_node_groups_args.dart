@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodeGroups.
 /// {@endtemplate}
 /// {@macro pulumi_eks_get_node_groups_get_node_groups_args_doc}
-class GetNodeGroupsArgs {
+class const GetNodeGroupsArgs({
   /// Name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetNodeGroupsArgs].
-  /// [clusterName] Name of the cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetNodeGroupsArgs({
-    required this.clusterName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterName': clusterName,
-      'region': ?region,
-    };
+    return <String, dynamic>{'clusterName': clusterName, 'region': ?region};
   }
 
-  factory GetNodeGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetNodeGroupsArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

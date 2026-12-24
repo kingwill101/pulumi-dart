@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup {
+class const GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup({
   /// The ID of the Front Door Origin Group associated with this action.
-  final pulumi.Input<String> cdnFrontdoorOriginGroupId;
+  required final pulumi.Input<String> cdnFrontdoorOriginGroupId,
+
   /// The forwarding protocol applied to this action.
-  final pulumi.Input<String> forwardingProtocol;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup].
-  /// [cdnFrontdoorOriginGroupId] The ID of the Front Door Origin Group associated with this action.
-  /// [forwardingProtocol] The forwarding protocol applied to this action.
-  const GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup({
-    required this.cdnFrontdoorOriginGroupId,
-    required this.forwardingProtocol,
-  });
-
+  required final pulumi.Input<String> forwardingProtocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cdnFrontdoorOriginGroupId': cdnFrontdoorOriginGroupId,
@@ -23,10 +16,16 @@ class GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideOriginGroup(
-      cdnFrontdoorOriginGroupId: pulumi.Input.fromValue(map['cdnFrontdoorOriginGroupId'] as String),
-      forwardingProtocol: pulumi.Input.fromValue(map['forwardingProtocol'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cdnFrontdoorOriginGroupId: pulumi.decodeInput(
+        map['cdnFrontdoorOriginGroupId'],
+        pulumi.decodeString,
+      ),
+      forwardingProtocol: pulumi.decodeInput(
+        map['forwardingProtocol'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

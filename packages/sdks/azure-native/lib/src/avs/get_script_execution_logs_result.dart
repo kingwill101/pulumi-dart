@@ -1,92 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getScriptExecutionLogs.
-class GetScriptExecutionLogsResult {
+class const GetScriptExecutionLogsResult({
   /// Standard error output stream from the powershell execution
-  final List<String>? errors;
+  final List<String>? errors,
+
   /// Error message if the script was able to run, but if the script itself had
   /// errors or powershell threw an exception
-  final String? failureReason;
+  final String? failureReason,
+
   /// Time the script execution was finished
-  final String? finishedAt;
+  final String? finishedAt,
+
   /// Parameters that will be hidden/not visible to ARM, such as passwords and
   /// credentials
-  final List<dynamic>? hiddenParameters;
+  final List<dynamic>? hiddenParameters,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Standard information out stream from the powershell execution
-  final List<String>? information;
+  final List<String>? information,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// User-defined dictionary.
-  final Map<String, dynamic>? namedOutputs;
+  final Map<String, dynamic>? namedOutputs,
+
   /// Standard output stream from the powershell execution
-  final List<String>? output;
+  final List<String>? output,
+
   /// Parameters the script will accept
-  final List<dynamic>? parameters;
+  final List<dynamic>? parameters,
+
   /// The state of the script execution resource
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Time to live for the resource. If not provided, will be available for 60 days
-  final String? retention;
+  final String? retention,
+
   /// A reference to the script cmdlet resource if user is running a AVS script
-  final String? scriptCmdletId;
+  final String? scriptCmdletId,
+
   /// Time the script execution was started
-  final String? startedAt;
+  final String? startedAt,
+
   /// Time the script execution was submitted
-  final String? submittedAt;
+  final String? submittedAt,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Time limit for execution
-  final String? timeout;
+  final String? timeout,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Standard warning out stream from the powershell execution
-  final List<String>? warnings;
-
-  /// Creates a new [GetScriptExecutionLogsResult].
-  /// [errors] Standard error output stream from the powershell execution
-  /// [failureReason] Error message if the script was able to run, but if the script itself had
-  /// [finishedAt] Time the script execution was finished
-  /// [hiddenParameters] Parameters that will be hidden/not visible to ARM, such as passwords and
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [information] Standard information out stream from the powershell execution
-  /// [name] The name of the resource
-  /// [namedOutputs] User-defined dictionary.
-  /// [output] Standard output stream from the powershell execution
-  /// [parameters] Parameters the script will accept
-  /// [provisioningState] The state of the script execution resource
-  /// [retention] Time to live for the resource. If not provided, will be available for 60 days
-  /// [scriptCmdletId] A reference to the script cmdlet resource if user is running a AVS script
-  /// [startedAt] Time the script execution was started
-  /// [submittedAt] Time the script execution was submitted
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [timeout] Time limit for execution
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [warnings] Standard warning out stream from the powershell execution
-  const GetScriptExecutionLogsResult({
-    this.errors,
-    this.failureReason,
-    this.finishedAt,
-    this.hiddenParameters,
-    this.id,
-    this.information,
-    this.name,
-    this.namedOutputs,
-    this.output,
-    this.parameters,
-    this.provisioningState,
-    this.retention,
-    this.scriptCmdletId,
-    this.startedAt,
-    this.submittedAt,
-    this.systemData,
-    this.timeout,
-    this.type,
-    this.warnings,
-  });
-
+  final List<String>? warnings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errors': ?errors,
@@ -111,27 +89,63 @@ class GetScriptExecutionLogsResult {
     };
   }
 
-  factory GetScriptExecutionLogsResult.fromMap(Map<String, dynamic> map) {
-    return GetScriptExecutionLogsResult(
-      errors: (() { final guardedValue = map['errors']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      failureReason: (() { final guardedValue = map['failureReason']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      finishedAt: (() { final guardedValue = map['finishedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hiddenParameters: (() { final guardedValue = map['hiddenParameters']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      information: (() { final guardedValue = map['information']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      namedOutputs: (() { final guardedValue = map['namedOutputs']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); })(),
-      output: (() { final guardedValue = map['output']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      retention: (() { final guardedValue = map['retention']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scriptCmdletId: (() { final guardedValue = map['scriptCmdletId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startedAt: (() { final guardedValue = map['startedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      submittedAt: (() { final guardedValue = map['submittedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      warnings: (() { final guardedValue = map['warnings']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errors: pulumi.decodeOptional(
+        map['errors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      failureReason: pulumi.decodeOptional(
+        map['failureReason'],
+        pulumi.decodeString,
+      ),
+      finishedAt: pulumi.decodeOptional(map['finishedAt'], pulumi.decodeString),
+      hiddenParameters: pulumi.decodeOptional(
+        map['hiddenParameters'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      information: pulumi.decodeOptional(
+        map['information'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      namedOutputs: pulumi.decodeOptional(
+        map['namedOutputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      output: pulumi.decodeOptional(
+        map['output'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      parameters: pulumi.decodeOptional(
+        map['parameters'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      retention: pulumi.decodeOptional(map['retention'], pulumi.decodeString),
+      scriptCmdletId: pulumi.decodeOptional(
+        map['scriptCmdletId'],
+        pulumi.decodeString,
+      ),
+      startedAt: pulumi.decodeOptional(map['startedAt'], pulumi.decodeString),
+      submittedAt: pulumi.decodeOptional(
+        map['submittedAt'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      timeout: pulumi.decodeOptional(map['timeout'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      warnings: pulumi.decodeOptional(
+        map['warnings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

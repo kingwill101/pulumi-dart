@@ -1,42 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enterprise_crm_eventbus_proto_combined_condition_response.dart';
 
 /// The task that is next in line to be executed, if the condition specified evaluated to true.
-class EnterpriseCrmEventbusProtoNextTaskResponse {
+class const EnterpriseCrmEventbusProtoNextTaskResponse({
   /// Combined condition for this task to become an eligible next task. Each of these combined_conditions are joined with logical OR. DEPRECATED: use `condition`
-  final pulumi.Input<List<EnterpriseCrmEventbusProtoCombinedConditionResponse>> combinedConditions;
+  required final pulumi.Input<
+    List<EnterpriseCrmEventbusProtoCombinedConditionResponse>
+  >
+  combinedConditions,
+
   /// Standard filter expression for this task to become an eligible next task.
-  final pulumi.Input<String> condition;
+  required final pulumi.Input<String> condition,
+
   /// User-provided description intended to give more business context about the next task edge or condition.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// User-provided label that is attached to this edge in the UI.
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// ID of the next task.
-  final pulumi.Input<String> taskConfigId;
+  required final pulumi.Input<String> taskConfigId,
+
   /// Task number of the next task.
-  final pulumi.Input<String> taskNumber;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoNextTaskResponse].
-  /// [combinedConditions] Combined condition for this task to become an eligible next task. Each of these combined_conditions are joined with logical OR. DEPRECATED: use `condition`
-  /// [condition] Standard filter expression for this task to become an eligible next task.
-  /// [description] User-provided description intended to give more business context about the next task edge or condition.
-  /// [label] User-provided label that is attached to this edge in the UI.
-  /// [taskConfigId] ID of the next task.
-  /// [taskNumber] Task number of the next task.
-  const EnterpriseCrmEventbusProtoNextTaskResponse({
-    required this.combinedConditions,
-    required this.condition,
-    required this.description,
-    required this.label,
-    required this.taskConfigId,
-    required this.taskNumber,
-  });
-
+  required final pulumi.Input<String> taskNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'combinedConditions': pulumi.Input.mapInputValue<List<EnterpriseCrmEventbusProtoCombinedConditionResponse>, List<Map<String, dynamic>>>(combinedConditions, (value) => pulumi.Input.encodeList<EnterpriseCrmEventbusProtoCombinedConditionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'combinedConditions':
+          pulumi.Input.mapInputValue<
+            List<EnterpriseCrmEventbusProtoCombinedConditionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            combinedConditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  EnterpriseCrmEventbusProtoCombinedConditionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'condition': condition,
       'description': description,
       'label': label,
@@ -45,14 +49,23 @@ class EnterpriseCrmEventbusProtoNextTaskResponse {
     };
   }
 
-  factory EnterpriseCrmEventbusProtoNextTaskResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoNextTaskResponse(
-      combinedConditions: pulumi.Input.fromValue(pulumi.Input.decodeList<EnterpriseCrmEventbusProtoCombinedConditionResponse>(map['combinedConditions']!, (value) => EnterpriseCrmEventbusProtoCombinedConditionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      condition: pulumi.Input.fromValue(map['condition'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      label: pulumi.Input.fromValue(map['label'] as String),
-      taskConfigId: pulumi.Input.fromValue(map['taskConfigId'] as String),
-      taskNumber: pulumi.Input.fromValue(map['taskNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      combinedConditions: pulumi.decodeInput(
+        map['combinedConditions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnterpriseCrmEventbusProtoCombinedConditionResponse.fromMap,
+        ),
+      ),
+      condition: pulumi.decodeInput(map['condition'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      taskConfigId: pulumi.decodeInput(
+        map['taskConfigId'],
+        pulumi.decodeString,
+      ),
+      taskNumber: pulumi.decodeInput(map['taskNumber'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_args.dart';
 import 'firewall_policy_custom_rule.dart';
 import 'firewall_policy_managed_rule.dart';
@@ -863,26 +864,37 @@ import 'firewall_policy_state.dart';
 class FirewallPolicy extends pulumi.CustomResource {
   /// If a `customRule` block's action type is `block`, this is the response body. The body must be specified in base64 encoding.
   late final pulumi.Output<String?> customBlockResponseBody;
+
   /// If a `customRule` block's action type is `block`, this is the response status code. Possible values are `200`, `403`, `405`, `406`, or `429`.
   late final pulumi.Output<int?> customBlockResponseStatusCode;
+
   /// One or more `customRule` blocks as defined below.
   late final pulumi.Output<List<FirewallPolicyCustomRule>?> customRules;
+
   /// Is the policy a enabled state or disabled state. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The Frontend Endpoints associated with this Front Door Web Application Firewall policy.
   late final pulumi.Output<List<String>> frontendEndpointIds;
+
   /// The Azure Region where this Front Door Firewall Policy exists.
   late final pulumi.Output<String> location;
+
   /// One or more `managedRule` blocks as defined below.
   late final pulumi.Output<List<FirewallPolicyManagedRule>?> managedRules;
+
   /// The firewall policy mode. Possible values are `Detection`, `Prevention`. Defaults to `Prevention`.
   late final pulumi.Output<String?> mode;
+
   /// The name of the policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// If action type is redirect, this field represents redirect URL for the client.
   late final pulumi.Output<String?> redirectUrl;
+
   /// The name of the resource group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Web Application Firewall Policy.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -895,23 +907,53 @@ class FirewallPolicy extends pulumi.CustomResource {
     FirewallPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:frontdoor/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    customBlockResponseBody = registerOutput<String?>('customBlockResponseBody');
-    customBlockResponseStatusCode = registerOutput<int?>('customBlockResponseStatusCode');
-    customRules = registerOutput<List<FirewallPolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyCustomRule>(guardedValue, (value) => FirewallPolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:frontdoor/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    customBlockResponseBody = registerOutput<String?>(
+      'customBlockResponseBody',
+    );
+    customBlockResponseStatusCode = registerOutput<int?>(
+      'customBlockResponseStatusCode',
+    );
+    customRules = registerOutput<List<FirewallPolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyCustomRule.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    frontendEndpointIds = registerOutput<List<String>>('frontendEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    frontendEndpointIds = registerOutput<List<String>>(
+      'frontendEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyManagedRule>(guardedValue, (value) => FirewallPolicyManagedRule.fromMap((value as Map).cast<String, dynamic>())); });
+    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>(
+      'managedRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyManagedRule.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
     redirectUrl = registerOutput<String?>('redirectUrl');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FirewallPolicy] resource's state with the given [name] and [id].
@@ -933,23 +975,53 @@ class FirewallPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:frontdoor/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customBlockResponseBody = registerOutput<String?>('customBlockResponseBody');
-    customBlockResponseStatusCode = registerOutput<int?>('customBlockResponseStatusCode');
-    customRules = registerOutput<List<FirewallPolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyCustomRule>(guardedValue, (value) => FirewallPolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:frontdoor/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customBlockResponseBody = registerOutput<String?>(
+      'customBlockResponseBody',
+    );
+    customBlockResponseStatusCode = registerOutput<int?>(
+      'customBlockResponseStatusCode',
+    );
+    customRules = registerOutput<List<FirewallPolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyCustomRule.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    frontendEndpointIds = registerOutput<List<String>>('frontendEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    frontendEndpointIds = registerOutput<List<String>>(
+      'frontendEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyManagedRule>(guardedValue, (value) => FirewallPolicyManagedRule.fromMap((value as Map).cast<String, dynamic>())); });
+    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>(
+      'managedRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyManagedRule.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
     redirectUrl = registerOutput<String?>('redirectUrl');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FirewallPolicy] resource.
@@ -961,17 +1033,47 @@ class FirewallPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customBlockResponseBody = registerOutput<String?>('customBlockResponseBody');
-    customBlockResponseStatusCode = registerOutput<int?>('customBlockResponseStatusCode');
-    customRules = registerOutput<List<FirewallPolicyCustomRule>?>('customRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyCustomRule>(guardedValue, (value) => FirewallPolicyCustomRule.fromMap((value as Map).cast<String, dynamic>())); });
+    customBlockResponseBody = registerOutput<String?>(
+      'customBlockResponseBody',
+    );
+    customBlockResponseStatusCode = registerOutput<int?>(
+      'customBlockResponseStatusCode',
+    );
+    customRules = registerOutput<List<FirewallPolicyCustomRule>?>(
+      'customRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyCustomRule.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    frontendEndpointIds = registerOutput<List<String>>('frontendEndpointIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    frontendEndpointIds = registerOutput<List<String>>(
+      'frontendEndpointIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>('managedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyManagedRule>(guardedValue, (value) => FirewallPolicyManagedRule.fromMap((value as Map).cast<String, dynamic>())); });
+    managedRules = registerOutput<List<FirewallPolicyManagedRule>?>(
+      'managedRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPolicyManagedRule.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     redirectUrl = registerOutput<String?>('redirectUrl');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

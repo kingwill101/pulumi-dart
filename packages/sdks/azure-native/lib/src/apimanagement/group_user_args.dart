@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupUser.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_group_user_args_doc}
-class GroupUserArgs {
+class const GroupUserArgs({
   /// Group identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// User identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? userId;
-
-  /// Creates a new [GroupUserArgs].
-  /// [groupId] Group identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [userId] User identifier. Must be unique in the current API Management service instance.
-  const GroupUserArgs({
-    required this.groupId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    this.userId,
-  });
-
+  final pulumi.Input<String?>? userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -37,12 +28,15 @@ class GroupUserArgs {
     };
   }
 
-  factory GroupUserArgs.fromMap(Map<String, dynamic> map) {
-    return GroupUserArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      userId: pulumi.decodeOptionalInput(map['userId'], pulumi.decodeString),
     );
   }
 }

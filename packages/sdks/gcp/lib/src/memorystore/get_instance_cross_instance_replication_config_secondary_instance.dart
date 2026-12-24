@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceCrossInstanceReplicationConfigSecondaryInstance {
+class const GetInstanceCrossInstanceReplicationConfigSecondaryInstance({
   /// The full resource path of the Nth instance in the format: projects/{project}/locations/{region}/instance/{instance-id}
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// The unique id of the Nth instance.
-  final pulumi.Input<String> uid;
-
-  /// Creates a new [GetInstanceCrossInstanceReplicationConfigSecondaryInstance].
-  /// [instance] The full resource path of the Nth instance in the format: projects/{project}/locations/{region}/instance/{instance-id}
-  /// [uid] The unique id of the Nth instance.
-  const GetInstanceCrossInstanceReplicationConfigSecondaryInstance({
-    required this.instance,
-    required this.uid,
-  });
-
+  required final pulumi.Input<String> uid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instance': instance,
-      'uid': uid,
-    };
+    return <String, dynamic>{'instance': instance, 'uid': uid};
   }
 
-  factory GetInstanceCrossInstanceReplicationConfigSecondaryInstance.fromMap(Map<String, dynamic> map) {
-    return GetInstanceCrossInstanceReplicationConfigSecondaryInstance(
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      uid: pulumi.Input.fromValue(map['uid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      uid: pulumi.decodeInput(map['uid'], pulumi.decodeString),
     );
   }
 }

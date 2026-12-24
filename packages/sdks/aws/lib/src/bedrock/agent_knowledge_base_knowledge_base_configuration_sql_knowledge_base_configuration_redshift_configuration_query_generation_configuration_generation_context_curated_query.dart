@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery {
+class const AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery({
   /// Example natural language query.
-  final pulumi.Input<String> naturalLanguage;
+  required final pulumi.Input<String> naturalLanguage,
+
   /// SQL equivalent of `naturalLanguage`.
-  final pulumi.Input<String> sql;
-
-  /// Creates a new [AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery].
-  /// [naturalLanguage] Example natural language query.
-  /// [sql] SQL equivalent of `naturalLanguage`.
-  const AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery({
-    required this.naturalLanguage,
-    required this.sql,
-  });
-
+  required final pulumi.Input<String> sql,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'naturalLanguage': naturalLanguage,
-      'sql': sql,
-    };
+    return <String, dynamic>{'naturalLanguage': naturalLanguage, 'sql': sql};
   }
 
-  factory AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery.fromMap(Map<String, dynamic> map) {
-    return AgentKnowledgeBaseKnowledgeBaseConfigurationSqlKnowledgeBaseConfigurationRedshiftConfigurationQueryGenerationConfigurationGenerationContextCuratedQuery(
-      naturalLanguage: pulumi.Input.fromValue(map['naturalLanguage'] as String),
-      sql: pulumi.Input.fromValue(map['sql'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      naturalLanguage: pulumi.decodeInput(
+        map['naturalLanguage'],
+        pulumi.decodeString,
+      ),
+      sql: pulumi.decodeInput(map['sql'], pulumi.decodeString),
     );
   }
 }

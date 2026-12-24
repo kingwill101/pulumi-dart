@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_document_args.dart';
 import 'get_document_result.dart';
 import 'get_document_schema_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetDocumentResult> getDocumentOutput(
   GetDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:contentwarehouse/v1:getDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:contentwarehouse/v1:getDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentResult.fromMap);
 }
 
 /// Gets a document schema. Returns NOT_FOUND if the document schema does not exist.
@@ -55,11 +58,13 @@ pulumi.Output<GetDocumentSchemaResult> getDocumentSchemaOutput(
   GetDocumentSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:contentwarehouse/v1:getDocumentSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:contentwarehouse/v1:getDocumentSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentSchemaResult.fromMap);
 }
 
 /// Gets a ruleset. Returns NOT_FOUND if the ruleset does not exist.
@@ -82,11 +87,13 @@ pulumi.Output<GetRuleSetResult> getRuleSetOutput(
   GetRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:contentwarehouse/v1:getRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:contentwarehouse/v1:getRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleSetResult.fromMap);
 }
 
 /// Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset does not exist
@@ -109,9 +116,11 @@ pulumi.Output<GetSynonymSetResult> getSynonymSetOutput(
   GetSynonymSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:contentwarehouse/v1:getSynonymSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSynonymSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:contentwarehouse/v1:getSynonymSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSynonymSetResult.fromMap);
 }

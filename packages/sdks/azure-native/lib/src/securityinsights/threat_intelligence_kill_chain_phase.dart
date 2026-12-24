@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes threat kill chain phase entity
-class ThreatIntelligenceKillChainPhase {
+class const ThreatIntelligenceKillChainPhase({
   /// Kill chainName name
-  final pulumi.Input<String?>? killChainName;
+  final pulumi.Input<String?>? killChainName,
+
   /// Phase name
-  final pulumi.Input<String?>? phaseName;
-
-  /// Creates a new [ThreatIntelligenceKillChainPhase].
-  /// [killChainName] Kill chainName name
-  /// [phaseName] Phase name
-  const ThreatIntelligenceKillChainPhase({
-    this.killChainName,
-    this.phaseName,
-  });
-
+  final pulumi.Input<String?>? phaseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'killChainName': ?killChainName,
@@ -24,10 +17,16 @@ class ThreatIntelligenceKillChainPhase {
     };
   }
 
-  factory ThreatIntelligenceKillChainPhase.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelligenceKillChainPhase(
-      killChainName: (() { final guardedValue = map['killChainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phaseName: (() { final guardedValue = map['phaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      killChainName: pulumi.decodeOptionalInput(
+        map['killChainName'],
+        pulumi.decodeString,
+      ),
+      phaseName: pulumi.decodeOptionalInput(
+        map['phaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

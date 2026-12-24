@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_version_args.dart';
 import 'image_version_state.dart';
 
@@ -266,31 +267,44 @@ import 'image_version_state.dart';
 class ImageVersion extends pulumi.CustomResource {
   /// A list of aliases for the image version.
   late final pulumi.Output<List<String>?> aliases;
+
   /// ARN assigned by AWS to this Image Version.
   late final pulumi.Output<String> arn;
+
   /// The registry path of the container image on which this image version is based.
   late final pulumi.Output<String> baseImage;
+
   /// The registry path of the container image that contains this image version.
   late final pulumi.Output<String> containerImage;
+
   /// Indicates Horovod compatibility.
   late final pulumi.Output<bool?> horovod;
   late final pulumi.Output<String> imageArn;
+
   /// The name of the image. Must be unique to your account.
   late final pulumi.Output<String> imageName;
+
   /// Indicates SageMaker AI job type compatibility. Valid values are: `TRAINING`, `INFERENCE`, and `NOTEBOOK_KERNEL`.
   late final pulumi.Output<String?> jobType;
+
   /// The machine learning framework vended in the image version.
   late final pulumi.Output<String?> mlFramework;
+
   /// Indicates CPU or GPU compatibility. Valid values are: `CPU` and `GPU`.
   late final pulumi.Output<String?> processor;
+
   /// The supported programming language and its version.
   late final pulumi.Output<String?> programmingLang;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The maintainer description of the image version.
   late final pulumi.Output<String?> releaseNotes;
+
   /// The stability of the image version, specified by the maintainer. Valid values are: `NOT_PROVIDED`, `STABLE`, `TO_BE_ARCHIVED`, and `ARCHIVED`.
   late final pulumi.Output<String?> vendorGuidance;
+
   /// The version of the image. If not specified, the latest version is described.
   late final pulumi.Output<int> version;
 
@@ -303,12 +317,18 @@ class ImageVersion extends pulumi.CustomResource {
     ImageVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/imageVersion:ImageVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:sagemaker/imageVersion:ImageVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImage = registerOutput<String>('baseImage');
     containerImage = registerOutput<String>('containerImage');
@@ -344,12 +364,18 @@ class ImageVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/imageVersion:ImageVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:sagemaker/imageVersion:ImageVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImage = registerOutput<String>('baseImage');
     containerImage = registerOutput<String>('containerImage');
@@ -375,7 +401,13 @@ class ImageVersion extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aliases = registerOutput<List<String>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliases = registerOutput<List<String>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImage = registerOutput<String>('baseImage');
     containerImage = registerOutput<String>('containerImage');

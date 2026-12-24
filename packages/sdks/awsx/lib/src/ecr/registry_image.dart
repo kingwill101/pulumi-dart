@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_image_args.dart';
+
 import 'package:pulumi_docker/index.dart' as pulumi_docker_index;
 
 /// Manages the lifecycle of a docker image in a registry. You can upload images to a registry (= `docker push`) and also delete them again. In contrast to [`awsx.ecr.Image`](/registry/packages/awsx/api-docs/ecr/image/), this resource does not require to build the image, but can be used to push an existing image to an ECR repository. The image will be pushed whenever the source image changes or is updated.
@@ -132,12 +134,12 @@ class RegistryImage extends pulumi.ComponentResource {
     RegistryImageArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecr:RegistryImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:ecr:RegistryImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     image = registerOutput<pulumi_docker_index.RegistryImage?>('image');
   }
 }

@@ -1,75 +1,93 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bundle_compute_type.dart';
 import 'get_bundle_root_storage.dart';
 import 'get_bundle_user_storage.dart';
 
 /// Result data returned by getBundle.
-class GetBundleResult {
-  final String? bundleId;
+class const GetBundleResult({
+  final String? bundleId,
+
   /// Compute type. See supported fields below.
-  final List<GetBundleComputeType>? computeTypes;
+  final List<GetBundleComputeType>? computeTypes,
+
   /// Description of the bundle.
-  final String? description;
+  final String? description,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Name of the compute type.
-  final String? name;
-  final String? owner;
-  final String? region;
+  final String? name,
+  final String? owner,
+  final String? region,
+
   /// Root volume. See supported fields below.
-  final List<GetBundleRootStorage>? rootStorages;
+  final List<GetBundleRootStorage>? rootStorages,
+
   /// User storage. See supported fields below.
-  final List<GetBundleUserStorage>? userStorages;
-
-  /// Creates a new [GetBundleResult].
-  /// [bundleId] Optional.
-  /// [computeTypes] Compute type. See supported fields below.
-  /// [description] Description of the bundle.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the compute type.
-  /// [owner] Optional.
-  /// [region] Optional.
-  /// [rootStorages] Root volume. See supported fields below.
-  /// [userStorages] User storage. See supported fields below.
-  const GetBundleResult({
-    this.bundleId,
-    this.computeTypes,
-    this.description,
-    this.id,
-    this.name,
-    this.owner,
-    this.region,
-    this.rootStorages,
-    this.userStorages,
-  });
-
+  final List<GetBundleUserStorage>? userStorages,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundleId': ?bundleId,
-      'computeTypes': ?(() { final guardedValue = computeTypes; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetBundleComputeType, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'computeTypes': ?switch (computeTypes) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetBundleComputeType, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'description': ?description,
       'id': ?id,
       'name': ?name,
       'owner': ?owner,
       'region': ?region,
-      'rootStorages': ?(() { final guardedValue = rootStorages; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetBundleRootStorage, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'userStorages': ?(() { final guardedValue = userStorages; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetBundleUserStorage, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'rootStorages': ?switch (rootStorages) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetBundleRootStorage, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'userStorages': ?switch (userStorages) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetBundleUserStorage, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetBundleResult.fromMap(Map<String, dynamic> map) {
-    return GetBundleResult(
-      bundleId: (() { final guardedValue = map['bundleId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      computeTypes: (() { final guardedValue = map['computeTypes']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetBundleComputeType>(guardedValue, (value) => GetBundleComputeType.fromMap((value as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rootStorages: (() { final guardedValue = map['rootStorages']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetBundleRootStorage>(guardedValue, (value) => GetBundleRootStorage.fromMap((value as Map).cast<String, dynamic>())); })(),
-      userStorages: (() { final guardedValue = map['userStorages']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetBundleUserStorage>(guardedValue, (value) => GetBundleUserStorage.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleId: pulumi.decodeOptional(map['bundleId'], pulumi.decodeString),
+      computeTypes: pulumi.decodeOptional(
+        map['computeTypes'],
+        (value) => pulumi.decodeObjectList(value, GetBundleComputeType.fromMap),
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeOptional(map['owner'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      rootStorages: pulumi.decodeOptional(
+        map['rootStorages'],
+        (value) => pulumi.decodeObjectList(value, GetBundleRootStorage.fromMap),
+      ),
+      userStorages: pulumi.decodeOptional(
+        map['userStorages'],
+        (value) => pulumi.decodeObjectList(value, GetBundleUserStorage.fromMap),
+      ),
     );
   }
 }

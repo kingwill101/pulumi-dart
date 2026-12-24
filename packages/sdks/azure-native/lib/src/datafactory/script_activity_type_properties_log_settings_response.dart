@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_location_settings_response.dart';
 
 /// Log settings of script activity.
-class ScriptActivityTypePropertiesLogSettingsResponse {
+class const ScriptActivityTypePropertiesLogSettingsResponse({
   /// The destination of logs. Type: string.
-  final pulumi.Input<String> logDestination;
+  required final pulumi.Input<String> logDestination,
+
   /// Log location settings customer needs to provide when enabling log.
-  final pulumi.Input<LogLocationSettingsResponse?>? logLocationSettings;
-
-  /// Creates a new [ScriptActivityTypePropertiesLogSettingsResponse].
-  /// [logDestination] The destination of logs. Type: string.
-  /// [logLocationSettings] Log location settings customer needs to provide when enabling log.
-  const ScriptActivityTypePropertiesLogSettingsResponse({
-    required this.logDestination,
-    this.logLocationSettings,
-  });
-
+  final pulumi.Input<LogLocationSettingsResponse?>? logLocationSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logDestination': logDestination,
-      'logLocationSettings': ?pulumi.Input.mapOptionalInputValue<LogLocationSettingsResponse, Map<String, dynamic>>(logLocationSettings, (value) => value.toMap()),
+      'logLocationSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            LogLocationSettingsResponse,
+            Map<String, dynamic>
+          >(logLocationSettings, (value) => value.toMap()),
     };
   }
 
-  factory ScriptActivityTypePropertiesLogSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ScriptActivityTypePropertiesLogSettingsResponse(
-      logDestination: pulumi.Input.fromValue(map['logDestination'] as String),
-      logLocationSettings: (() { final guardedValue = map['logLocationSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LogLocationSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logDestination: pulumi.decodeInput(
+        map['logDestination'],
+        pulumi.decodeString,
+      ),
+      logLocationSettings: pulumi.decodeOptionalObjectInput(
+        map['logLocationSettings'],
+        LogLocationSettingsResponse.fromMap,
+      ),
     );
   }
 }

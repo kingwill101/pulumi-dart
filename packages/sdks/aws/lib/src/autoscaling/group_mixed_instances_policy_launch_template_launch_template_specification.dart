@@ -2,23 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification {
+class const GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification({
   /// ID of the launch template. Conflicts with `launchTemplateName`.
-  final pulumi.Input<String?>? launchTemplateId;
+  final pulumi.Input<String?>? launchTemplateId,
+
   /// Name of the launch template. Conflicts with `launchTemplateId`.
-  final pulumi.Input<String?>? launchTemplateName;
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification].
-  /// [launchTemplateId] ID of the launch template. Conflicts with `launchTemplateName`.
-  /// [launchTemplateName] Name of the launch template. Conflicts with `launchTemplateId`.
-  /// [version] Optional.
-  const GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification({
-    this.launchTemplateId,
-    this.launchTemplateName,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? launchTemplateName,
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'launchTemplateId': ?launchTemplateId,
@@ -27,11 +18,17 @@ class GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification {
     };
   }
 
-  factory GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification.fromMap(Map<String, dynamic> map) {
-    return GroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification(
-      launchTemplateId: (() { final guardedValue = map['launchTemplateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      launchTemplateName: (() { final guardedValue = map['launchTemplateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      launchTemplateId: pulumi.decodeOptionalInput(
+        map['launchTemplateId'],
+        pulumi.decodeString,
+      ),
+      launchTemplateName: pulumi.decodeOptionalInput(
+        map['launchTemplateName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

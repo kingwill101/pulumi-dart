@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Partner server information for the failover group.
-class PartnerInfoResponse {
+class const PartnerInfoResponse({
   /// Resource identifier of the partner server.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Geo location of the partner server.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Replication role of the partner server.
-  final pulumi.Input<String> replicationRole;
-
-  /// Creates a new [PartnerInfoResponse].
-  /// [id] Resource identifier of the partner server.
-  /// [location] Geo location of the partner server.
-  /// [replicationRole] Replication role of the partner server.
-  const PartnerInfoResponse({
-    required this.id,
-    required this.location,
-    required this.replicationRole,
-  });
-
+  required final pulumi.Input<String> replicationRole,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -29,11 +21,14 @@ class PartnerInfoResponse {
     };
   }
 
-  factory PartnerInfoResponse.fromMap(Map<String, dynamic> map) {
-    return PartnerInfoResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      replicationRole: pulumi.Input.fromValue(map['replicationRole'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      replicationRole: pulumi.decodeInput(
+        map['replicationRole'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

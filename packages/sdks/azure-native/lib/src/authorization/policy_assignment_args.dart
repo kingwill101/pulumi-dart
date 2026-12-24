@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity.dart';
 import 'non_compliance_message.dart';
 import 'override.dart';
@@ -14,34 +15,49 @@ import 'resource_selector.dart';
 class PolicyAssignmentArgs {
   /// The type of policy assignment. Possible values are NotSpecified, System, SystemHidden, and Custom. Immutable.
   final pulumi.Input<dynamic>? assignmentType;
+
   /// The version of the policy definition to use.
   final pulumi.Input<String?>? definitionVersion;
+
   /// This message will be part of response in case of policy violation.
   final pulumi.Input<String?>? description;
+
   /// The display name of the policy assignment.
   final pulumi.Input<String?>? displayName;
+
   /// The policy assignment enforcement mode. Possible values are Default, DoNotEnforce, and Enroll
   final pulumi.Input<dynamic>? enforcementMode;
+
   /// The managed identity associated with the policy assignment.
   final pulumi.Input<Identity?>? identity;
+
   /// The location of the policy assignment. Only required when utilizing managed identity.
   final pulumi.Input<String?>? location;
+
   /// The policy assignment metadata. Metadata is an open ended object and is typically a collection of key value pairs.
   final pulumi.Input<dynamic>? metadata;
+
   /// The messages that describe why a resource is non-compliant with the policy.
   final pulumi.Input<List<NonComplianceMessage>?>? nonComplianceMessages;
+
   /// The policy's excluded scopes.
   final pulumi.Input<List<String>?>? notScopes;
+
   /// The policy property value override.
   final pulumi.Input<List<Override>?>? overrides;
+
   /// The parameter values for the assigned policy rule. The keys are the parameter names.
   final pulumi.Input<Map<String, ParameterValuesValue>?>? parameters;
+
   /// The name of the policy assignment.
   final pulumi.Input<String?>? policyAssignmentName;
+
   /// The ID of the policy definition or policy set definition being assigned.
   final pulumi.Input<String?>? policyDefinitionId;
+
   /// The resource selector list to filter policies by resource properties.
   final pulumi.Input<List<ResourceSelector>?>? resourceSelectors;
+
   /// The scope of the policy assignment. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'), resource group (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}', or resource (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/[{parentResourcePath}/]{resourceType}/{resourceName}'
   final pulumi.Input<String> scope;
 
@@ -62,7 +78,7 @@ class PolicyAssignmentArgs {
   /// [policyDefinitionId] The ID of the policy definition or policy set definition being assigned.
   /// [resourceSelectors] The resource selector list to filter policies by resource properties.
   /// [scope] The scope of the policy assignment. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'), resource group (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}', or resource (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/[{parentResourcePath}/]{resourceType}/{resourceName}'
-  PolicyAssignmentArgs({
+  new({
     this.assignmentType,
     this.definitionVersion,
     this.description,
@@ -88,38 +104,127 @@ class PolicyAssignmentArgs {
       'description': ?description,
       'displayName': ?displayName,
       'enforcementMode': ?enforcementMode,
-      'identity': ?pulumi.Input.mapOptionalInputValue<Identity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<Identity, Map<String, dynamic>>(
+            identity,
+            (value) => value.toMap(),
+          ),
       'location': ?location,
       'metadata': ?metadata,
-      'nonComplianceMessages': ?pulumi.Input.mapOptionalInputValue<List<NonComplianceMessage>, List<Map<String, dynamic>>>(nonComplianceMessages, (value) => pulumi.Input.encodeList<NonComplianceMessage, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'nonComplianceMessages':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NonComplianceMessage>,
+            List<Map<String, dynamic>>
+          >(
+            nonComplianceMessages,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NonComplianceMessage,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'notScopes': ?notScopes,
-      'overrides': ?pulumi.Input.mapOptionalInputValue<List<Override>, List<Map<String, dynamic>>>(overrides, (value) => pulumi.Input.encodeList<Override, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterValuesValue>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterValuesValue, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'overrides':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Override>,
+            List<Map<String, dynamic>>
+          >(
+            overrides,
+            (value) => pulumi.Input.encodeList<Override, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterValuesValue>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterValuesValue,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'policyAssignmentName': ?policyAssignmentName,
       'policyDefinitionId': ?policyDefinitionId,
-      'resourceSelectors': ?pulumi.Input.mapOptionalInputValue<List<ResourceSelector>, List<Map<String, dynamic>>>(resourceSelectors, (value) => pulumi.Input.encodeList<ResourceSelector, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'resourceSelectors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceSelector>,
+            List<Map<String, dynamic>>
+          >(
+            resourceSelectors,
+            (value) =>
+                pulumi.Input.encodeList<ResourceSelector, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'scope': scope,
     };
   }
 
-  factory PolicyAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyAssignmentArgs(
-      assignmentType: (() { final guardedValue = map['assignmentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      definitionVersion: (() { final guardedValue = map['definitionVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enforcementMode: (() { final guardedValue = map['enforcementMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Identity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      nonComplianceMessages: (() { final guardedValue = map['nonComplianceMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NonComplianceMessage>(guardedValue, (value) => NonComplianceMessage.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      notScopes: (() { final guardedValue = map['notScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      overrides: (() { final guardedValue = map['overrides']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Override>(guardedValue, (value) => Override.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterValuesValue>(guardedValue, (value) => ParameterValuesValue.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      policyAssignmentName: (() { final guardedValue = map['policyAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyDefinitionId: (() { final guardedValue = map['policyDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceSelectors: (() { final guardedValue = map['resourceSelectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceSelector>(guardedValue, (value) => ResourceSelector.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignmentType: pulumi.decodeOptionalInput(
+        map['assignmentType'],
+        (value) => value,
+      ),
+      definitionVersion: pulumi.decodeOptionalInput(
+        map['definitionVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      enforcementMode: pulumi.decodeOptionalInput(
+        map['enforcementMode'],
+        (value) => value,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        Identity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(map['metadata'], (value) => value),
+      nonComplianceMessages: pulumi.decodeOptionalInput(
+        map['nonComplianceMessages'],
+        (value) => pulumi.decodeObjectList(value, NonComplianceMessage.fromMap),
+      ),
+      notScopes: pulumi.decodeOptionalInput(
+        map['notScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      overrides: pulumi.decodeOptionalInput(
+        map['overrides'],
+        (value) => pulumi.decodeObjectList(value, Override.fromMap),
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeObjectMap(value, ParameterValuesValue.fromMap),
+      ),
+      policyAssignmentName: pulumi.decodeOptionalInput(
+        map['policyAssignmentName'],
+        pulumi.decodeString,
+      ),
+      policyDefinitionId: pulumi.decodeOptionalInput(
+        map['policyDefinitionId'],
+        pulumi.decodeString,
+      ),
+      resourceSelectors: pulumi.decodeOptionalInput(
+        map['resourceSelectors'],
+        (value) => pulumi.decodeObjectList(value, ResourceSelector.fromMap),
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

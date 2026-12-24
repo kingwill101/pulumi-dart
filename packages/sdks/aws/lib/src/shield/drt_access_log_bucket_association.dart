@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'drt_access_log_bucket_association_args.dart';
 import 'drt_access_log_bucket_association_state.dart';
 import 'drt_access_log_bucket_association_timeouts.dart';
@@ -161,6 +162,7 @@ import 'drt_access_log_bucket_association_timeouts.dart';
 class DrtAccessLogBucketAssociation extends pulumi.CustomResource {
   /// The Amazon S3 bucket that contains the logs that you want to share.
   late final pulumi.Output<String> logBucket;
+
   /// The ID of the Role ARN association used for allowing Shield DRT Access.
   late final pulumi.Output<String> roleArnAssociationId;
   late final pulumi.Output<DrtAccessLogBucketAssociationTimeouts?> timeouts;
@@ -174,14 +176,20 @@ class DrtAccessLogBucketAssociation extends pulumi.CustomResource {
     DrtAccessLogBucketAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:shield/drtAccessLogBucketAssociation:DrtAccessLogBucketAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:shield/drtAccessLogBucketAssociation:DrtAccessLogBucketAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     logBucket = registerOutput<String>('logBucket');
     roleArnAssociationId = registerOutput<String>('roleArnAssociationId');
-    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DrtAccessLogBucketAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DrtAccessLogBucketAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DrtAccessLogBucketAssociation] resource's state with the given [name] and [id].
@@ -203,14 +211,20 @@ class DrtAccessLogBucketAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:shield/drtAccessLogBucketAssociation:DrtAccessLogBucketAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:shield/drtAccessLogBucketAssociation:DrtAccessLogBucketAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     logBucket = registerOutput<String>('logBucket');
     roleArnAssociationId = registerOutput<String>('roleArnAssociationId');
-    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DrtAccessLogBucketAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DrtAccessLogBucketAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DrtAccessLogBucketAssociation] resource.
@@ -224,6 +238,12 @@ class DrtAccessLogBucketAssociation extends pulumi.CustomResource {
       ) {
     logBucket = registerOutput<String>('logBucket');
     roleArnAssociationId = registerOutput<String>('roleArnAssociationId');
-    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DrtAccessLogBucketAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DrtAccessLogBucketAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DrtAccessLogBucketAssociationTimeouts.fromMap,
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'principal_portfolio_association_args.dart';
 import 'principal_portfolio_association_state.dart';
 
@@ -129,14 +130,18 @@ import 'principal_portfolio_association_state.dart';
 class PrincipalPortfolioAssociation extends pulumi.CustomResource {
   /// Language code. Valid values: `en` (English), `jp` (Japanese), `zh` (Chinese). Default value is `en`.
   late final pulumi.Output<String?> acceptLanguage;
+
   /// Portfolio identifier.
   late final pulumi.Output<String> portfolioId;
+
   /// Principal ARN.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> principalArn;
+
   /// Principal type. Setting this argument empty (e.g., `principalType = ""`) will result in an error. Valid values are `IAM` and `IAM_PATTERN`. Default is `IAM`.
   late final pulumi.Output<String?> principalType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -149,11 +154,11 @@ class PrincipalPortfolioAssociation extends pulumi.CustomResource {
     PrincipalPortfolioAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/principalPortfolioAssociation:PrincipalPortfolioAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:servicecatalog/principalPortfolioAssociation:PrincipalPortfolioAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceptLanguage = registerOutput<String?>('acceptLanguage');
     portfolioId = registerOutput<String>('portfolioId');
     principalArn = registerOutput<String>('principalArn');
@@ -180,11 +185,11 @@ class PrincipalPortfolioAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/principalPortfolioAssociation:PrincipalPortfolioAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:servicecatalog/principalPortfolioAssociation:PrincipalPortfolioAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptLanguage = registerOutput<String?>('acceptLanguage');
     portfolioId = registerOutput<String>('portfolioId');
     principalArn = registerOutput<String>('principalArn');

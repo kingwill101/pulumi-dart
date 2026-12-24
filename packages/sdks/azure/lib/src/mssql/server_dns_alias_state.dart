@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ServerDnsAlias resources.
-class ServerDnsAliasState {
+class const ServerDnsAliasState({
   /// The fully qualified DNS record for alias.
-  final pulumi.Input<String?>? dnsRecord;
+  final pulumi.Input<String?>? dnsRecord,
+
   /// The ID of the mssql server. Changing this forces a new MSSQL Server DNS Alias to be created.
-  final pulumi.Input<String?>? mssqlServerId;
+  final pulumi.Input<String?>? mssqlServerId,
+
   /// The name which should be used for this MSSQL Server DNS Alias. Changing this forces a new MSSQL Server DNS Alias to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ServerDnsAliasState].
-  /// [dnsRecord] The fully qualified DNS record for alias.
-  /// [mssqlServerId] The ID of the mssql server. Changing this forces a new MSSQL Server DNS Alias to be created.
-  /// [name] The name which should be used for this MSSQL Server DNS Alias. Changing this forces a new MSSQL Server DNS Alias to be created.
-  const ServerDnsAliasState({
-    this.dnsRecord,
-    this.mssqlServerId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsRecord': ?dnsRecord,
@@ -29,11 +21,17 @@ class ServerDnsAliasState {
     };
   }
 
-  factory ServerDnsAliasState.fromMap(Map<String, dynamic> map) {
-    return ServerDnsAliasState(
-      dnsRecord: (() { final guardedValue = map['dnsRecord']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mssqlServerId: (() { final guardedValue = map['mssqlServerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsRecord: pulumi.decodeOptionalInput(
+        map['dnsRecord'],
+        pulumi.decodeString,
+      ),
+      mssqlServerId: pulumi.decodeOptionalInput(
+        map['mssqlServerId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

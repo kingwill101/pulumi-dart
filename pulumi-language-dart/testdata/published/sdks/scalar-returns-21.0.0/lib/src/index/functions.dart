@@ -15,7 +15,7 @@ Future<List<bool>> invokeArray(
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return (value as List).cast<bool>();
+  return pulumi.decodeList(value, pulumi.decodeBool);
 }
 
 pulumi.Output<List<bool>> invokeArrayOutput(
@@ -26,7 +26,7 @@ pulumi.Output<List<bool>> invokeArrayOutput(
     'scalar-returns:index:invokeArray',
     pulumi.Input.mapToInputs(args.toMap()),
     options: options,
-  ).apply<List<bool>>((value) => (value as List).cast<bool>());
+  ).apply<List<bool>>((value) => pulumi.decodeList(value, pulumi.decodeBool));
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_invoke_map_args_doc}
@@ -41,7 +41,7 @@ Future<Map<String, String>> invokeMap(
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return (value as Map).cast<String, String>();
+  return pulumi.decodeMap(value, pulumi.decodeString);
 }
 
 pulumi.Output<Map<String, String>> invokeMapOutput(
@@ -52,7 +52,7 @@ pulumi.Output<Map<String, String>> invokeMapOutput(
     'scalar-returns:index:invokeMap',
     pulumi.Input.mapToInputs(args.toMap()),
     options: options,
-  ).apply<Map<String, String>>((value) => (value as Map).cast<String, String>());
+  ).apply<Map<String, String>>((value) => pulumi.decodeMap(value, pulumi.decodeString));
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_invoke_secret_args_doc}
@@ -67,7 +67,7 @@ Future<double> invokeSecret(
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return (value as num).toDouble();
+  return pulumi.decodeNumber(value);
 }
 
 pulumi.Output<double> invokeSecretOutput(
@@ -78,5 +78,5 @@ pulumi.Output<double> invokeSecretOutput(
     'scalar-returns:index:invokeSecret',
     pulumi.Input.mapToInputs(args.toMap()),
     options: options,
-  ).apply<double>((value) => (value as num).toDouble());
+  ).apply<double>((value) => pulumi.decodeNumber(value));
 }

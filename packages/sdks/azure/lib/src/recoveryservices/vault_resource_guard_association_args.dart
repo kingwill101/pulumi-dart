@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VaultResourceGuardAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_recoveryservices_vault_resource_guard_association_vault_resource_guard_association_args_doc}
-class VaultResourceGuardAssociationArgs {
+class const VaultResourceGuardAssociationArgs({
   /// ID of the Resource Guard which should be associated with. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGuardId;
+  required final pulumi.Input<String> resourceGuardId,
+
   /// ID of the Recovery Services Vault which should be associated with. Changing this forces a new resource to be created.
-  final pulumi.Input<String> vaultId;
-
-  /// Creates a new [VaultResourceGuardAssociationArgs].
-  /// [resourceGuardId] ID of the Resource Guard which should be associated with. Changing this forces a new resource to be created.
-  /// [vaultId] ID of the Recovery Services Vault which should be associated with. Changing this forces a new resource to be created.
-  const VaultResourceGuardAssociationArgs({
-    required this.resourceGuardId,
-    required this.vaultId,
-  });
-
+  required final pulumi.Input<String> vaultId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGuardId': resourceGuardId,
@@ -27,10 +20,13 @@ class VaultResourceGuardAssociationArgs {
     };
   }
 
-  factory VaultResourceGuardAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return VaultResourceGuardAssociationArgs(
-      resourceGuardId: pulumi.Input.fromValue(map['resourceGuardId'] as String),
-      vaultId: pulumi.Input.fromValue(map['vaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGuardId: pulumi.decodeInput(
+        map['resourceGuardId'],
+        pulumi.decodeString,
+      ),
+      vaultId: pulumi.decodeInput(map['vaultId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_args.dart';
 import 'subscription_scheduled_change.dart';
 import 'subscription_state.dart';
@@ -314,25 +315,34 @@ import 'subscription_timeouts.dart';
 class Subscription extends pulumi.CustomResource {
   /// Whether the subscription requires explicit approval before billing starts. Valid values: `MANUAL`, `IMMEDIATE`. If not set, AWS defaults to `MANUAL` for paid-tier subscriptions and `IMMEDIATE` for `FREE` tier subscriptions. With `MANUAL`, paid-tier subscriptions remain in `PENDING_APPROVAL` (unbilled, and unmodifiable) until approved with a separate `ApprovePaidSubscription` API call. This value is used only at creation time and is not returned by the AWS API. Changing this argument creates a new resource.
   late final pulumi.Output<String?> approvalMode;
+
   /// ARN of the subscription.
   late final pulumi.Output<String> arn;
+
   /// Entity tag of the subscription, used by AWS for optimistic concurrency control.
   late final pulumi.Output<String> etag;
+
   /// Pricing plan family to subscribe to, such as `CloudFront`. Changing this argument creates a new resource.
   late final pulumi.Output<String> planFamily;
+
   /// Tier level for the subscription, such as `FREE`, `PRO`, `BUSINESS`, or `PREMIUM`. Upgrades take effect immediately. Downgrades are scheduled by AWS to take effect at the end of the current billing period: until then AWS keeps billing the old tier and this argument reflects the desired (scheduled) tier, with the pending change exposed in `scheduledChange`. Raising the tier again before the downgrade takes effect reverts the pending change.
   late final pulumi.Output<String> planTier;
+
   /// Set of ARNs of the AWS resources to include in the subscription, between 1 and 10 entries. For subscriptions in the `CloudFront` plan family, the resources must include exactly one CloudFront distribution and exactly one WAF web ACL, and can also include other supported resources such as Route 53 hosted zones (any tier) and CloudFront KeyValueStores (paid tiers only). Associated resources are protected by AWS while covered — for example, a hosted zone cannot be deleted until it is disassociated from the plan.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> resourceArns;
+
   /// Pending change that takes effect at the end of the current billing period, if any. See `scheduledChange` below.
   late final pulumi.Output<List<SubscriptionScheduledChange>> scheduledChanges;
+
   /// Current status of the subscription. Valid values: `PENDING_APPROVAL`, `ACTIVE`, `SYNC_IN_PROGRESS`, `FAILED`.
   late final pulumi.Output<String> status;
+
   /// Human-readable explanation of the current status, when available.
   late final pulumi.Output<String> statusReason;
   late final pulumi.Output<SubscriptionTimeouts?> timeouts;
+
   /// Usage level within the plan tier. Specify `DEFAULT` for the base configuration, or a higher level if the plan tier supports it. If omitted on an update, the usage level is reset to the plan tier's default.
   late final pulumi.Output<String> usageLevel;
 
@@ -345,21 +355,38 @@ class Subscription extends pulumi.CustomResource {
     SubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pricingplanmanager/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pricingplanmanager/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     approvalMode = registerOutput<String?>('approvalMode');
     arn = registerOutput<String>('arn');
     etag = registerOutput<String>('etag');
     planFamily = registerOutput<String>('planFamily');
     planTier = registerOutput<String>('planTier');
-    resourceArns = registerOutput<List<String>>('resourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>('scheduledChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionScheduledChange>(guardedValue, (value) => SubscriptionScheduledChange.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceArns = registerOutput<List<String>>(
+      'resourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>(
+      'scheduledChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionScheduledChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<SubscriptionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SubscriptionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionTimeouts.fromMap),
+    );
     usageLevel = registerOutput<String>('usageLevel');
   }
 
@@ -382,21 +409,38 @@ class Subscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pricingplanmanager/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pricingplanmanager/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     approvalMode = registerOutput<String?>('approvalMode');
     arn = registerOutput<String>('arn');
     etag = registerOutput<String>('etag');
     planFamily = registerOutput<String>('planFamily');
     planTier = registerOutput<String>('planTier');
-    resourceArns = registerOutput<List<String>>('resourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>('scheduledChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionScheduledChange>(guardedValue, (value) => SubscriptionScheduledChange.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceArns = registerOutput<List<String>>(
+      'resourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>(
+      'scheduledChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionScheduledChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<SubscriptionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SubscriptionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionTimeouts.fromMap),
+    );
     usageLevel = registerOutput<String>('usageLevel');
   }
 
@@ -414,11 +458,28 @@ class Subscription extends pulumi.CustomResource {
     etag = registerOutput<String>('etag');
     planFamily = registerOutput<String>('planFamily');
     planTier = registerOutput<String>('planTier');
-    resourceArns = registerOutput<List<String>>('resourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>('scheduledChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionScheduledChange>(guardedValue, (value) => SubscriptionScheduledChange.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceArns = registerOutput<List<String>>(
+      'resourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scheduledChanges = registerOutput<List<SubscriptionScheduledChange>>(
+      'scheduledChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubscriptionScheduledChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<SubscriptionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SubscriptionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionTimeouts.fromMap),
+    );
     usageLevel = registerOutput<String>('usageLevel');
   }
 }

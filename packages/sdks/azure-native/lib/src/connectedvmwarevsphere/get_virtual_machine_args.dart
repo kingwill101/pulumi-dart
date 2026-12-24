@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualMachine.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_virtual_machine_args_doc}
-class GetVirtualMachineArgs {
+class const GetVirtualMachineArgs({
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the virtual machine resource.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [GetVirtualMachineArgs].
-  /// [resourceGroupName] The Resource Group Name.
-  /// [virtualMachineName] Name of the virtual machine resource.
-  const GetVirtualMachineArgs({
-    required this.resourceGroupName,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualMachineArgs {
     };
   }
 
-  factory GetVirtualMachineArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TransactionInfoResponse {
+class const TransactionInfoResponse({
   /// // [Alpha] Id of the transaction.
-  final pulumi.Input<String> transactionId;
-
-  /// Creates a new [TransactionInfoResponse].
-  /// [transactionId] // [Alpha] Id of the transaction.
-  const TransactionInfoResponse({
-    required this.transactionId,
-  });
-
+  required final pulumi.Input<String> transactionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'transactionId': transactionId,
-    };
+    return <String, dynamic>{'transactionId': transactionId};
   }
 
-  factory TransactionInfoResponse.fromMap(Map<String, dynamic> map) {
-    return TransactionInfoResponse(
-      transactionId: pulumi.Input.fromValue(map['transactionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      transactionId: pulumi.decodeInput(
+        map['transactionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

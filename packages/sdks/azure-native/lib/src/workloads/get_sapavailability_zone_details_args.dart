@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSAPAvailabilityZoneDetails.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sapavailability_zone_details_args_doc}
-class GetSAPAvailabilityZoneDetailsArgs {
+class const GetSAPAvailabilityZoneDetailsArgs({
   /// The geo-location where the SAP resources will be created.
-  final pulumi.Input<String> appLocation;
+  required final pulumi.Input<String> appLocation,
+
   /// The database type. Eg: HANA, DB2, etc
-  final pulumi.Input<dynamic> databaseType;
+  required final pulumi.Input<dynamic> databaseType,
+
   /// The name of Azure region.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Defines the SAP Product type.
-  final pulumi.Input<dynamic> sapProduct;
-
-  /// Creates a new [GetSAPAvailabilityZoneDetailsArgs].
-  /// [appLocation] The geo-location where the SAP resources will be created.
-  /// [databaseType] The database type. Eg: HANA, DB2, etc
-  /// [location] The name of Azure region.
-  /// [sapProduct] Defines the SAP Product type.
-  const GetSAPAvailabilityZoneDetailsArgs({
-    required this.appLocation,
-    required this.databaseType,
-    required this.location,
-    required this.sapProduct,
-  });
-
+  required final pulumi.Input<dynamic> sapProduct,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appLocation': appLocation,
@@ -37,12 +28,12 @@ class GetSAPAvailabilityZoneDetailsArgs {
     };
   }
 
-  factory GetSAPAvailabilityZoneDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSAPAvailabilityZoneDetailsArgs(
-      appLocation: pulumi.Input.fromValue(map['appLocation'] as String),
-      databaseType: pulumi.Input.fromValue(map['databaseType']),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      sapProduct: pulumi.Input.fromValue(map['sapProduct']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appLocation: pulumi.decodeInput(map['appLocation'], pulumi.decodeString),
+      databaseType: pulumi.decodeInput(map['databaseType'], (value) => value),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      sapProduct: pulumi.decodeInput(map['sapProduct'], (value) => value),
     );
   }
 }

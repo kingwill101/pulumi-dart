@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse {
+class const InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse({
   /// The number of seconds to wait for a readiness signal during initialization before timing out.
-  final pulumi.Input<int> timeoutSec;
-
-  /// Creates a new [InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse].
-  /// [timeoutSec] The number of seconds to wait for a readiness signal during initialization before timing out.
-  const InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse({
-    required this.timeoutSec,
-  });
-
+  required final pulumi.Input<int> timeoutSec,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'timeoutSec': timeoutSec,
-    };
+    return <String, dynamic>{'timeoutSec': timeoutSec};
   }
 
-  factory InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerInstanceLifecyclePolicyMetadataBasedReadinessSignalResponse(
-      timeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['timeoutSec'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      timeoutSec: pulumi.decodeInput(map['timeoutSec'], pulumi.decodeInt),
     );
   }
 }

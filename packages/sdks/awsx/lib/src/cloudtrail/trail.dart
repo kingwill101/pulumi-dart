@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trail_args.dart';
+
 import 'package:pulumi_aws/cloudtrail.dart' as pulumi_aws_cloudtrail;
 import 'package:pulumi_aws/cloudwatch.dart' as pulumi_aws_cloudwatch;
 import 'package:pulumi_aws/s3.dart' as pulumi_aws_s3;
@@ -7,8 +9,10 @@ import 'package:pulumi_aws/s3.dart' as pulumi_aws_s3;
 class Trail extends pulumi.ComponentResource {
   /// The managed S3 Bucket where the Trail will place its logs.
   late final pulumi.Output<pulumi_aws_s3.Bucket?> bucket;
+
   /// The managed Cloudwatch Log Group.
   late final pulumi.Output<pulumi_aws_cloudwatch.LogGroup?> logGroup;
+
   /// The CloudTrail Trail.
   late final pulumi.Output<pulumi_aws_cloudtrail.Trail?> trail;
 
@@ -21,12 +25,12 @@ class Trail extends pulumi.ComponentResource {
     TrailArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:cloudtrail:Trail',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:cloudtrail:Trail',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     bucket = registerOutput<pulumi_aws_s3.Bucket?>('bucket');
     logGroup = registerOutput<pulumi_aws_cloudwatch.LogGroup?>('logGroup');
     trail = registerOutput<pulumi_aws_cloudtrail.Trail?>('trail');

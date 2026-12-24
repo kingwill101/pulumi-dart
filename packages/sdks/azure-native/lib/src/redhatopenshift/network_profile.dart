@@ -1,38 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_profile.dart';
 
 /// NetworkProfile represents a network profile.
-class NetworkProfile {
+class const NetworkProfile({
   /// The cluster load balancer profile.
-  final pulumi.Input<LoadBalancerProfile?>? loadBalancerProfile;
+  final pulumi.Input<LoadBalancerProfile?>? loadBalancerProfile,
+
   /// The OutboundType used for egress traffic.
-  final pulumi.Input<dynamic>? outboundType;
+  final pulumi.Input<dynamic>? outboundType,
+
   /// The CIDR used for OpenShift/Kubernetes Pods.
-  final pulumi.Input<String?>? podCidr;
+  final pulumi.Input<String?>? podCidr,
+
   /// Specifies whether subnets are pre-attached with an NSG
-  final pulumi.Input<dynamic>? preconfiguredNSG;
+  final pulumi.Input<dynamic>? preconfiguredNSG,
+
   /// The CIDR used for OpenShift/Kubernetes Services.
-  final pulumi.Input<String?>? serviceCidr;
-
-  /// Creates a new [NetworkProfile].
-  /// [loadBalancerProfile] The cluster load balancer profile.
-  /// [outboundType] The OutboundType used for egress traffic.
-  /// [podCidr] The CIDR used for OpenShift/Kubernetes Pods.
-  /// [preconfiguredNSG] Specifies whether subnets are pre-attached with an NSG
-  /// [serviceCidr] The CIDR used for OpenShift/Kubernetes Services.
-  const NetworkProfile({
-    this.loadBalancerProfile,
-    this.outboundType,
-    this.podCidr,
-    this.preconfiguredNSG,
-    this.serviceCidr,
-  });
-
+  final pulumi.Input<String?>? serviceCidr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'loadBalancerProfile': ?pulumi.Input.mapOptionalInputValue<LoadBalancerProfile, Map<String, dynamic>>(loadBalancerProfile, (value) => value.toMap()),
+      'loadBalancerProfile':
+          ?pulumi.Input.mapOptionalInputValue<
+            LoadBalancerProfile,
+            Map<String, dynamic>
+          >(loadBalancerProfile, (value) => value.toMap()),
       'outboundType': ?outboundType,
       'podCidr': ?podCidr,
       'preconfiguredNSG': ?preconfiguredNSG,
@@ -40,13 +35,25 @@ class NetworkProfile {
     };
   }
 
-  factory NetworkProfile.fromMap(Map<String, dynamic> map) {
-    return NetworkProfile(
-      loadBalancerProfile: (() { final guardedValue = map['loadBalancerProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LoadBalancerProfile.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      outboundType: (() { final guardedValue = map['outboundType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      podCidr: (() { final guardedValue = map['podCidr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preconfiguredNSG: (() { final guardedValue = map['preconfiguredNSG']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceCidr: (() { final guardedValue = map['serviceCidr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadBalancerProfile: pulumi.decodeOptionalObjectInput(
+        map['loadBalancerProfile'],
+        LoadBalancerProfile.fromMap,
+      ),
+      outboundType: pulumi.decodeOptionalInput(
+        map['outboundType'],
+        (value) => value,
+      ),
+      podCidr: pulumi.decodeOptionalInput(map['podCidr'], pulumi.decodeString),
+      preconfiguredNSG: pulumi.decodeOptionalInput(
+        map['preconfiguredNSG'],
+        (value) => value,
+      ),
+      serviceCidr: pulumi.decodeOptionalInput(
+        map['serviceCidr'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

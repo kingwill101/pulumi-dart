@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContentSafety {
+class const ContentSafety({
   /// [Required] Specifies the status of content safety.
-  final pulumi.Input<dynamic> contentSafetyStatus;
-
-  /// Creates a new [ContentSafety].
-  /// [contentSafetyStatus] [Required] Specifies the status of content safety.
-  const ContentSafety({
-    required this.contentSafetyStatus,
-  });
-
+  required final pulumi.Input<dynamic> contentSafetyStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'contentSafetyStatus': contentSafetyStatus,
-    };
+    return <String, dynamic>{'contentSafetyStatus': contentSafetyStatus};
   }
 
-  factory ContentSafety.fromMap(Map<String, dynamic> map) {
-    return ContentSafety(
-      contentSafetyStatus: pulumi.Input.fromValue(map['contentSafetyStatus']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentSafetyStatus: pulumi.decodeInput(
+        map['contentSafetyStatus'],
+        (value) => value,
+      ),
     );
   }
 }

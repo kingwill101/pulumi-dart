@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrgToken.
 /// {@endtemplate}
 /// {@macro pulumi_api_tokens_org_token_args_doc}
-class OrgTokenArgs {
+class const OrgTokenArgs({
   /// Whether the entity has admin privileges
-  final pulumi.Input<bool> admin;
+  required final pulumi.Input<bool> admin,
+
   /// The description
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The expiration time
-  final pulumi.Input<int> expires;
+  required final pulumi.Input<int> expires,
+
   /// The display name of the token. Must be between 1 and 40 characters.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
+  required final pulumi.Input<String> orgName,
+
   /// Audit log reason for creating this token
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// The role identifier
-  final pulumi.Input<String?>? roleID;
-
-  /// Creates a new [OrgTokenArgs].
-  /// [admin] Whether the entity has admin privileges
-  /// [description] The description
-  /// [expires] The expiration time
-  /// [name] The display name of the token. Must be between 1 and 40 characters.
-  /// [orgName] The organization name
-  /// [reason] Audit log reason for creating this token
-  /// [roleID] The role identifier
-  const OrgTokenArgs({
-    required this.admin,
-    required this.description,
-    required this.expires,
-    required this.name,
-    required this.orgName,
-    this.reason,
-    this.roleID,
-  });
-
+  final pulumi.Input<String?>? roleID,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'admin': admin,
@@ -52,15 +40,15 @@ class OrgTokenArgs {
     };
   }
 
-  factory OrgTokenArgs.fromMap(Map<String, dynamic> map) {
-    return OrgTokenArgs(
-      admin: pulumi.Input.fromValue(map['admin'] as bool),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      expires: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['expires'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleID: (() { final guardedValue = map['roleID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      admin: pulumi.decodeInput(map['admin'], pulumi.decodeBool),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      expires: pulumi.decodeInput(map['expires'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      roleID: pulumi.decodeOptionalInput(map['roleID'], pulumi.decodeString),
     );
   }
 }

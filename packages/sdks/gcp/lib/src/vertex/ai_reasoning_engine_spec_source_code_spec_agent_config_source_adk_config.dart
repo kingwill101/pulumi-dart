@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig {
+class const AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig({
   /// Required. The value of the ADK config in JSON format.
-  final pulumi.Input<String> jsonConfig;
-
-  /// Creates a new [AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig].
-  /// [jsonConfig] Required. The value of the ADK config in JSON format.
-  const AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig({
-    required this.jsonConfig,
-  });
-
+  required final pulumi.Input<String> jsonConfig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'jsonConfig': jsonConfig,
-    };
+    return <String, dynamic>{'jsonConfig': jsonConfig};
   }
 
-  factory AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineSpecSourceCodeSpecAgentConfigSourceAdkConfig(
-      jsonConfig: pulumi.Input.fromValue(map['jsonConfig'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jsonConfig: pulumi.decodeInput(map['jsonConfig'], pulumi.decodeString),
     );
   }
 }

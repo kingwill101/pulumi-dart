@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getValues.
-class GetValuesResult {
-  final List<String>? results;
-
-  /// Creates a new [GetValuesResult].
-  /// [results] Optional.
-  const GetValuesResult({
-    this.results,
-  });
-
+class const GetValuesResult({
+  final List<String>? results,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'results': ?results,
     };
   }
 
-  factory GetValuesResult.fromMap(Map<String, dynamic> map) {
-    return GetValuesResult(
-      results: (() { final guardedValue = map['results']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      results: pulumi.decodeOptional(map['results'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
     );
   }
 }

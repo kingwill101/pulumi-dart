@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_args.dart';
 import 'router_bgp.dart';
 import 'router_md5_authentication_keys.dart';
@@ -964,8 +965,10 @@ class Router extends pulumi.CustomResource {
   /// BGP information specific to this router.
   /// Structure is documented below.
   late final pulumi.Output<RouterBgp?> bgp;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -973,17 +976,21 @@ class Router extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Indicates if a router is dedicated for use with encrypted VLAN
   /// attachments (interconnectAttachments).
   late final pulumi.Output<bool?> encryptedInterconnectRouter;
+
   /// (Optional, Deprecated)
   /// Keys used for MD5 authentication.
   /// Structure is documented below.
   ///
   /// &gt; **Warning:** `md5AuthenticationKeys` is deprecated and will be removed in a future major release. It has no effect; use the `md5AuthenticationKey` block of `gcp.compute.RouterPeer` to configure MD5 authentication for a BGP peer instead.
   late final pulumi.Output<RouterMd5AuthenticationKeys?> md5AuthenticationKeys;
+
   /// Name of the resource. The name must be 1-63 characters long, and
   /// comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?`
@@ -991,20 +998,27 @@ class Router extends pulumi.CustomResource {
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// A URI of an NCC Gateway spoke
   late final pulumi.Output<String?> nccGateway;
+
   /// A reference to the network to which this router belongs.
   late final pulumi.Output<String?> network;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<RouterParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where the router resides.
   late final pulumi.Output<String> region;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> routerId;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
 
@@ -1012,26 +1026,35 @@ class Router extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Router]. {@macro pulumi_compute_router_router_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Router(
-    String name, {
-    RouterArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:compute/router:Router',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    bgp = registerOutput<RouterBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Router(String name, {RouterArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:compute/router:Router',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    bgp = registerOutput<RouterBgp?>(
+      'bgp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterBgp.fromMap),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptedInterconnectRouter = registerOutput<bool?>('encryptedInterconnectRouter');
-    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>('md5AuthenticationKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterMd5AuthenticationKeys.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptedInterconnectRouter = registerOutput<bool?>(
+      'encryptedInterconnectRouter',
+    );
+    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>(
+      'md5AuthenticationKeys',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouterMd5AuthenticationKeys.fromMap),
+    );
     this.name = registerOutput<String>('name');
     nccGateway = registerOutput<String?>('nccGateway');
     network = registerOutput<String?>('network');
-    params = registerOutput<RouterParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RouterParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     routerId = registerOutput<int>('routerId');
@@ -1057,21 +1080,33 @@ class Router extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/router:Router',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bgp = registerOutput<RouterBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/router:Router',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bgp = registerOutput<RouterBgp?>(
+      'bgp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterBgp.fromMap),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptedInterconnectRouter = registerOutput<bool?>('encryptedInterconnectRouter');
-    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>('md5AuthenticationKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterMd5AuthenticationKeys.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptedInterconnectRouter = registerOutput<bool?>(
+      'encryptedInterconnectRouter',
+    );
+    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>(
+      'md5AuthenticationKeys',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouterMd5AuthenticationKeys.fromMap),
+    );
     this.name = registerOutput<String>('name');
     nccGateway = registerOutput<String?>('nccGateway');
     network = registerOutput<String?>('network');
-    params = registerOutput<RouterParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RouterParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     routerId = registerOutput<int>('routerId');
@@ -1087,16 +1122,28 @@ class Router extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bgp = registerOutput<RouterBgp?>('bgp', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterBgp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgp = registerOutput<RouterBgp?>(
+      'bgp',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterBgp.fromMap),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptedInterconnectRouter = registerOutput<bool?>('encryptedInterconnectRouter');
-    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>('md5AuthenticationKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterMd5AuthenticationKeys.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptedInterconnectRouter = registerOutput<bool?>(
+      'encryptedInterconnectRouter',
+    );
+    md5AuthenticationKeys = registerOutput<RouterMd5AuthenticationKeys?>(
+      'md5AuthenticationKeys',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouterMd5AuthenticationKeys.fromMap),
+    );
+    name = registerOutput<String>('name');
     nccGateway = registerOutput<String?>('nccGateway');
     network = registerOutput<String?>('network');
-    params = registerOutput<RouterParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouterParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RouterParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RouterParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     routerId = registerOutput<int>('routerId');

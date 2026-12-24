@@ -2,55 +2,54 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration {
+class const OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration({
   /// List of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
-  final pulumi.Input<List<String>> dnsIps;
+  required final pulumi.Input<List<String>> dnsIps,
+
   /// Fully qualified domain name of the self-managed AD directory. For example, `corp.example.com`.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Name of the domain group whose members are granted administrative privileges for the SVM. The group that you specify must already exist in your domain. Defaults to `Domain Admins`.
-  final pulumi.Input<String?>? fileSystemAdministratorsGroup;
+  final pulumi.Input<String?>? fileSystemAdministratorsGroup,
+
   /// Fully qualified distinguished name of the organizational unit within your self-managed AD directory that the Windows File Server instance will join. For example, `OU=FSx,DC=yourdomain,DC=corp,DC=com`. Only accepts OU as the direct parent of the SVM. If none is provided, the SVM is created in the default location of your self-managed AD directory. To learn more, see [RFC 2253](https://tools.ietf.org/html/rfc2253).
-  final pulumi.Input<String?>? organizationalUnitDistinguishedName;
+  final pulumi.Input<String?>? organizationalUnitDistinguishedName,
+
   /// Password for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// User name for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration].
-  /// [dnsIps] List of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
-  /// [domainName] Fully qualified domain name of the self-managed AD directory. For example, `corp.example.com`.
-  /// [fileSystemAdministratorsGroup] Name of the domain group whose members are granted administrative privileges for the SVM. The group that you specify must already exist in your domain. Defaults to `Domain Admins`.
-  /// [organizationalUnitDistinguishedName] Fully qualified distinguished name of the organizational unit within your self-managed AD directory that the Windows File Server instance will join. For example, `OU=FSx,DC=yourdomain,DC=corp,DC=com`. Only accepts OU as the direct parent of the SVM. If none is provided, the SVM is created in the default location of your self-managed AD directory. To learn more, see [RFC 2253](https://tools.ietf.org/html/rfc2253).
-  /// [password] Password for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain.
-  /// [username] User name for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain.
-  const OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration({
-    required this.dnsIps,
-    required this.domainName,
-    this.fileSystemAdministratorsGroup,
-    this.organizationalUnitDistinguishedName,
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsIps': dnsIps,
       'domainName': domainName,
       'fileSystemAdministratorsGroup': ?fileSystemAdministratorsGroup,
-      'organizationalUnitDistinguishedName': ?organizationalUnitDistinguishedName,
+      'organizationalUnitDistinguishedName':
+          ?organizationalUnitDistinguishedName,
       'password': password,
       'username': username,
     };
   }
 
-  factory OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration.fromMap(Map<String, dynamic> map) {
-    return OntapStorageVirtualMachineActiveDirectoryConfigurationSelfManagedActiveDirectoryConfiguration(
-      dnsIps: pulumi.Input.fromValue((map['dnsIps'] as List).cast<String>()),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      fileSystemAdministratorsGroup: (() { final guardedValue = map['fileSystemAdministratorsGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnitDistinguishedName: (() { final guardedValue = map['organizationalUnitDistinguishedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsIps: pulumi.decodeInput(
+        map['dnsIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      fileSystemAdministratorsGroup: pulumi.decodeOptionalInput(
+        map['fileSystemAdministratorsGroup'],
+        pulumi.decodeString,
+      ),
+      organizationalUnitDistinguishedName: pulumi.decodeOptionalInput(
+        map['organizationalUnitDistinguishedName'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

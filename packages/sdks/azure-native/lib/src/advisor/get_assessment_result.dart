@@ -1,70 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getAssessment.
-class GetAssessmentResult {
+class const GetAssessmentResult({
   /// Assessment Id.
-  final String? assessmentId;
+  final String? assessmentId,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Assessment Type Description.
-  final String? description;
+  final String? description,
+
   /// Assessment Id
-  final String? id;
+  final String? id,
+
   /// Assessment Type Locale.
-  final String? locale;
+  final String? locale,
+
   /// Assessment Name
-  final String? name;
+  final String? name,
+
   /// Assessment Score.
-  final int? score;
+  final int? score,
+
   /// Assessment State.
-  final String? state;
+  final String? state,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource Type
-  final String? type;
+  final String? type,
+
   /// Assessment Type Id.
-  final String? typeId;
+  final String? typeId,
+
   /// Assessment Type Version.
-  final String? typeVersion;
+  final String? typeVersion,
+
   /// Workload Id.
-  final String? workloadId;
+  final String? workloadId,
+
   /// Workload Name.
-  final String? workloadName;
-
-  /// Creates a new [GetAssessmentResult].
-  /// [assessmentId] Assessment Id.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [description] Assessment Type Description.
-  /// [id] Assessment Id
-  /// [locale] Assessment Type Locale.
-  /// [name] Assessment Name
-  /// [score] Assessment Score.
-  /// [state] Assessment State.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [type] Resource Type
-  /// [typeId] Assessment Type Id.
-  /// [typeVersion] Assessment Type Version.
-  /// [workloadId] Workload Id.
-  /// [workloadName] Workload Name.
-  const GetAssessmentResult({
-    this.assessmentId,
-    this.azureApiVersion,
-    this.description,
-    this.id,
-    this.locale,
-    this.name,
-    this.score,
-    this.state,
-    this.systemData,
-    this.type,
-    this.typeId,
-    this.typeVersion,
-    this.workloadId,
-    this.workloadName,
-  });
-
+  final String? workloadName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentId': ?assessmentId,
@@ -84,22 +67,40 @@ class GetAssessmentResult {
     };
   }
 
-  factory GetAssessmentResult.fromMap(Map<String, dynamic> map) {
-    return GetAssessmentResult(
-      assessmentId: (() { final guardedValue = map['assessmentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locale: (() { final guardedValue = map['locale']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      score: (() { final guardedValue = map['score']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      typeId: (() { final guardedValue = map['typeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      typeVersion: (() { final guardedValue = map['typeVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workloadId: (() { final guardedValue = map['workloadId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workloadName: (() { final guardedValue = map['workloadName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentId: pulumi.decodeOptional(
+        map['assessmentId'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      locale: pulumi.decodeOptional(map['locale'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      score: pulumi.decodeOptional(map['score'], pulumi.decodeInt),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      typeId: pulumi.decodeOptional(map['typeId'], pulumi.decodeString),
+      typeVersion: pulumi.decodeOptional(
+        map['typeVersion'],
+        pulumi.decodeString,
+      ),
+      workloadId: pulumi.decodeOptional(map['workloadId'], pulumi.decodeString),
+      workloadName: pulumi.decodeOptional(
+        map['workloadName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

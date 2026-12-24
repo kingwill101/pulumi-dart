@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_acl.dart';
 import 'table_args.dart';
 import 'table_state.dart';
@@ -232,12 +233,16 @@ import 'table_state.dart';
 class Table extends pulumi.CustomResource {
   /// One or more `acl` blocks as defined below.
   late final pulumi.Output<List<TableAcl>?> acls;
+
   /// The name of the storage table. Only Alphanumeric characters allowed, starting with a letter. Must be unique within the storage account the table is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Resource Manager ID of this Storage Table.
   late final pulumi.Output<String> resourceManagerId;
+
   /// Specifies the ID of the storage account in which to create the storage table. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> storageAccountId;
+
   /// Specifies the storage account in which to create the storage table. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This property is deprecated in favour of `storageAccountId` and will be removed in version 5.0 of the AzureRM Provider.
@@ -247,17 +252,20 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_storage_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:storage/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    acls = registerOutput<List<TableAcl>?>('acls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAcl>(guardedValue, (value) => TableAcl.fromMap((value as Map).cast<String, dynamic>())); });
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:storage/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    acls = registerOutput<List<TableAcl>?>(
+      'acls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAcl.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -283,12 +291,18 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acls = registerOutput<List<TableAcl>?>('acls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAcl>(guardedValue, (value) => TableAcl.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:storage/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acls = registerOutput<List<TableAcl>?>(
+      'acls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAcl.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -304,8 +318,14 @@ class Table extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acls = registerOutput<List<TableAcl>?>('acls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAcl>(guardedValue, (value) => TableAcl.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    acls = registerOutput<List<TableAcl>?>(
+      'acls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAcl.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
     storageAccountName = registerOutput<String?>('storageAccountName');

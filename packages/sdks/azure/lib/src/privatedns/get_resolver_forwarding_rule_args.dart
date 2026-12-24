@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResolverForwardingRule.
 /// {@endtemplate}
 /// {@macro pulumi_privatedns_get_resolver_forwarding_rule_get_resolver_forwarding_rule_args_doc}
-class GetResolverForwardingRuleArgs {
+class const GetResolverForwardingRuleArgs({
   /// ID of the Private DNS Resolver Forwarding Ruleset.
-  final pulumi.Input<String> dnsForwardingRulesetId;
+  required final pulumi.Input<String> dnsForwardingRulesetId,
+
   /// Name of the Private DNS Resolver Forwarding Rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetResolverForwardingRuleArgs].
-  /// [dnsForwardingRulesetId] ID of the Private DNS Resolver Forwarding Ruleset.
-  /// [name] Name of the Private DNS Resolver Forwarding Rule.
-  const GetResolverForwardingRuleArgs({
-    required this.dnsForwardingRulesetId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsForwardingRulesetId': dnsForwardingRulesetId,
@@ -27,10 +20,13 @@ class GetResolverForwardingRuleArgs {
     };
   }
 
-  factory GetResolverForwardingRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetResolverForwardingRuleArgs(
-      dnsForwardingRulesetId: pulumi.Input.fromValue(map['dnsForwardingRulesetId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsForwardingRulesetId: pulumi.decodeInput(
+        map['dnsForwardingRulesetId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

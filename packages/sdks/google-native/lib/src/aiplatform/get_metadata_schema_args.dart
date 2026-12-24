@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMetadataSchema.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_metadata_schema_args_doc}
-class GetMetadataSchemaArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> metadataSchemaId;
-  final pulumi.Input<String> metadataStoreId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMetadataSchemaArgs].
-  /// [location] Required.
-  /// [metadataSchemaId] Required.
-  /// [metadataStoreId] Required.
-  /// [project] Optional.
-  const GetMetadataSchemaArgs({
-    required this.location,
-    required this.metadataSchemaId,
-    required this.metadataStoreId,
-    this.project,
-  });
-
+class const GetMetadataSchemaArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> metadataSchemaId,
+  required final pulumi.Input<String> metadataStoreId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetMetadataSchemaArgs {
     };
   }
 
-  factory GetMetadataSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetMetadataSchemaArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      metadataSchemaId: pulumi.Input.fromValue(map['metadataSchemaId'] as String),
-      metadataStoreId: pulumi.Input.fromValue(map['metadataStoreId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      metadataSchemaId: pulumi.decodeInput(
+        map['metadataSchemaId'],
+        pulumi.decodeString,
+      ),
+      metadataStoreId: pulumi.decodeInput(
+        map['metadataStoreId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

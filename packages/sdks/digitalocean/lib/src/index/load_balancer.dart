@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_args.dart';
 import 'load_balancer_domain.dart';
 import 'load_balancer_firewall.dart';
@@ -286,67 +287,94 @@ class LoadBalancer extends pulumi.CustomResource {
   /// **Deprecated** This field has been deprecated. You can no longer specify an algorithm for load balancers.
   /// or `leastConnections`. The default value is `roundRobin`.
   late final pulumi.Output<String?> algorithm;
+
   /// A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer. Default value is `false`.
   late final pulumi.Output<bool?> disableLetsEncryptDnsRecords;
+
   /// A list of `domains` required to ingress traffic to a Global Load Balancer. The `domains` block is documented below.
   late final pulumi.Output<List<LoadBalancerDomain>> domains;
+
   /// A list of the IDs of each droplet to be attached to the Load Balancer.
   late final pulumi.Output<List<int>> dropletIds;
+
   /// The name of a Droplet tag corresponding to Droplets to be assigned to the Load Balancer.
   late final pulumi.Output<String?> dropletTag;
+
   /// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets. Default value is `false`.
   late final pulumi.Output<bool?> enableBackendKeepalive;
+
   /// A boolean value indicating whether PROXY
   /// Protocol should be used to pass information from connecting client requests to
   /// the backend service. Default value is `false`.
   late final pulumi.Output<bool?> enableProxyProtocol;
+
   /// A block containing rules for allowing/denying traffic to the Load Balancer. The `firewall` block is documented below. Only 1 firewall is allowed.
   late final pulumi.Output<LoadBalancerFirewall> firewall;
+
   /// A list of `forwardingRule` to be assigned to the
   /// Load Balancer. The `forwardingRule` block is documented below.
   late final pulumi.Output<List<LoadBalancerForwardingRule>?> forwardingRules;
+
   /// A block containing `glbSettings` required to define target rules for a Global Load Balancer. The `glbSettings` block is documented below.
   late final pulumi.Output<LoadBalancerGlbSettings> glbSettings;
+
   /// A `healthcheck` block to be assigned to the
   /// Load Balancer. The `healthcheck` block is documented below. Only 1 healthcheck is allowed.
   late final pulumi.Output<LoadBalancerHealthcheck> healthcheck;
+
   /// Specifies the idle timeout for HTTPS connections on the load balancer in seconds.
   late final pulumi.Output<int> httpIdleTimeoutSeconds;
+
   /// The ip of the Load Balancer
   late final pulumi.Output<String> ip;
   late final pulumi.Output<String> ipv6;
+
   /// The uniform resource name for the Load Balancer
   late final pulumi.Output<String> loadBalancerUrn;
+
   /// The Load Balancer name
   late final pulumi.Output<String> name;
+
   /// The type of network the Load Balancer is accessible from. It must be either of `INTERNAL` or `EXTERNAL`. Defaults to `EXTERNAL`.
   late final pulumi.Output<String?> network;
+
   /// The network stack determines the allocation of ipv4/ipv6 addresses to the load balancer. It must be either of `IPV4` or `DUALSTACK`. Defaults to `IPV4`.
   late final pulumi.Output<String?> networkStack;
+
   /// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project.
   late final pulumi.Output<String> projectId;
+
   /// A boolean value indicating whether
   /// HTTP requests to the Load Balancer on port 80 will be redirected to HTTPS on port 443.
   /// Default value is `false`.
   late final pulumi.Output<bool?> redirectHttpToHttps;
+
   /// The region to start in
   late final pulumi.Output<String?> region;
+
   /// The size of the Load Balancer. It must be either `lb-small`, `lb-medium`, or `lb-large`. Defaults to `lb-small`. Only one of `size` or `sizeUnit` may be provided.
   late final pulumi.Output<String?> size;
+
   /// The size of the Load Balancer. It must be in the range (1, 200). Defaults to `1`. Only one of `size` or `sizeUnit` may be provided.
   late final pulumi.Output<int> sizeUnit;
   late final pulumi.Output<String> status;
+
   /// A `stickySessions` block to be assigned to the
   /// Load Balancer. The `stickySessions` block is documented below. Only 1 stickySessions block is allowed.
   late final pulumi.Output<LoadBalancerStickySessions> stickySessions;
+
   /// The ID of the VPC subnet where the load balancer will be located. Must be a valid subnet in the specified VPC. Requires that `vpcUuid` is also set.
   late final pulumi.Output<String> subnetUuid;
+
   /// A list of Load Balancer IDs to be attached behind a Global Load Balancer.
   late final pulumi.Output<List<String>> targetLoadBalancerIds;
+
   /// The tls cipher policy controls the cipher suites to be used by the load balancer. It must be either of `DEFAULT` or `STRONG`. Defaults to `DEFAULT`.
   late final pulumi.Output<String?> tlsCipherPolicy;
+
   /// The type of the Load Balancer. It must be either of `REGIONAL`, `REGIONAL_NETWORK`, or `GLOBAL`. Defaults to `REGIONAL`.
   late final pulumi.Output<String> type;
+
   /// The ID of the VPC where the load balancer will be located.
   late final pulumi.Output<String> vpcUuid;
 
@@ -359,22 +387,55 @@ class LoadBalancer extends pulumi.CustomResource {
     LoadBalancerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     algorithm = registerOutput<String?>('algorithm');
-    disableLetsEncryptDnsRecords = registerOutput<bool?>('disableLetsEncryptDnsRecords');
-    domains = registerOutput<List<LoadBalancerDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerDomain>(guardedValue, (value) => LoadBalancerDomain.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletIds = registerOutput<List<int>>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    disableLetsEncryptDnsRecords = registerOutput<bool?>(
+      'disableLetsEncryptDnsRecords',
+    );
+    domains = registerOutput<List<LoadBalancerDomain>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerDomain.fromMap),
+      ),
+    );
+    dropletIds = registerOutput<List<int>>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     dropletTag = registerOutput<String?>('dropletTag');
     enableBackendKeepalive = registerOutput<bool?>('enableBackendKeepalive');
     enableProxyProtocol = registerOutput<bool?>('enableProxyProtocol');
-    firewall = registerOutput<LoadBalancerFirewall>('firewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>('forwardingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerForwardingRule>(guardedValue, (value) => LoadBalancerForwardingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    glbSettings = registerOutput<LoadBalancerGlbSettings>('glbSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerGlbSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthcheck = registerOutput<LoadBalancerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    firewall = registerOutput<LoadBalancerFirewall>(
+      'firewall',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerFirewall.fromMap),
+    );
+    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>(
+      'forwardingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerForwardingRule.fromMap),
+      ),
+    );
+    glbSettings = registerOutput<LoadBalancerGlbSettings>(
+      'glbSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerGlbSettings.fromMap),
+    );
+    healthcheck = registerOutput<LoadBalancerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerHealthcheck.fromMap),
+    );
     httpIdleTimeoutSeconds = registerOutput<int>('httpIdleTimeoutSeconds');
     ip = registerOutput<String>('ip');
     ipv6 = registerOutput<String>('ipv6');
@@ -388,9 +449,19 @@ class LoadBalancer extends pulumi.CustomResource {
     size = registerOutput<String?>('size');
     sizeUnit = registerOutput<int>('sizeUnit');
     status = registerOutput<String>('status');
-    stickySessions = registerOutput<LoadBalancerStickySessions>('stickySessions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerStickySessions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stickySessions = registerOutput<LoadBalancerStickySessions>(
+      'stickySessions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerStickySessions.fromMap),
+    );
     subnetUuid = registerOutput<String>('subnetUuid');
-    targetLoadBalancerIds = registerOutput<List<String>>('targetLoadBalancerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetLoadBalancerIds = registerOutput<List<String>>(
+      'targetLoadBalancerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tlsCipherPolicy = registerOutput<String?>('tlsCipherPolicy');
     type = registerOutput<String>('type');
     vpcUuid = registerOutput<String>('vpcUuid');
@@ -415,22 +486,55 @@ class LoadBalancer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     algorithm = registerOutput<String?>('algorithm');
-    disableLetsEncryptDnsRecords = registerOutput<bool?>('disableLetsEncryptDnsRecords');
-    domains = registerOutput<List<LoadBalancerDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerDomain>(guardedValue, (value) => LoadBalancerDomain.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletIds = registerOutput<List<int>>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    disableLetsEncryptDnsRecords = registerOutput<bool?>(
+      'disableLetsEncryptDnsRecords',
+    );
+    domains = registerOutput<List<LoadBalancerDomain>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerDomain.fromMap),
+      ),
+    );
+    dropletIds = registerOutput<List<int>>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     dropletTag = registerOutput<String?>('dropletTag');
     enableBackendKeepalive = registerOutput<bool?>('enableBackendKeepalive');
     enableProxyProtocol = registerOutput<bool?>('enableProxyProtocol');
-    firewall = registerOutput<LoadBalancerFirewall>('firewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>('forwardingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerForwardingRule>(guardedValue, (value) => LoadBalancerForwardingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    glbSettings = registerOutput<LoadBalancerGlbSettings>('glbSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerGlbSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthcheck = registerOutput<LoadBalancerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    firewall = registerOutput<LoadBalancerFirewall>(
+      'firewall',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerFirewall.fromMap),
+    );
+    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>(
+      'forwardingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerForwardingRule.fromMap),
+      ),
+    );
+    glbSettings = registerOutput<LoadBalancerGlbSettings>(
+      'glbSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerGlbSettings.fromMap),
+    );
+    healthcheck = registerOutput<LoadBalancerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerHealthcheck.fromMap),
+    );
     httpIdleTimeoutSeconds = registerOutput<int>('httpIdleTimeoutSeconds');
     ip = registerOutput<String>('ip');
     ipv6 = registerOutput<String>('ipv6');
@@ -444,9 +548,19 @@ class LoadBalancer extends pulumi.CustomResource {
     size = registerOutput<String?>('size');
     sizeUnit = registerOutput<int>('sizeUnit');
     status = registerOutput<String>('status');
-    stickySessions = registerOutput<LoadBalancerStickySessions>('stickySessions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerStickySessions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stickySessions = registerOutput<LoadBalancerStickySessions>(
+      'stickySessions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerStickySessions.fromMap),
+    );
     subnetUuid = registerOutput<String>('subnetUuid');
-    targetLoadBalancerIds = registerOutput<List<String>>('targetLoadBalancerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetLoadBalancerIds = registerOutput<List<String>>(
+      'targetLoadBalancerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tlsCipherPolicy = registerOutput<String?>('tlsCipherPolicy');
     type = registerOutput<String>('type');
     vpcUuid = registerOutput<String>('vpcUuid');
@@ -462,21 +576,54 @@ class LoadBalancer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     algorithm = registerOutput<String?>('algorithm');
-    disableLetsEncryptDnsRecords = registerOutput<bool?>('disableLetsEncryptDnsRecords');
-    domains = registerOutput<List<LoadBalancerDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerDomain>(guardedValue, (value) => LoadBalancerDomain.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletIds = registerOutput<List<int>>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    disableLetsEncryptDnsRecords = registerOutput<bool?>(
+      'disableLetsEncryptDnsRecords',
+    );
+    domains = registerOutput<List<LoadBalancerDomain>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerDomain.fromMap),
+      ),
+    );
+    dropletIds = registerOutput<List<int>>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     dropletTag = registerOutput<String?>('dropletTag');
     enableBackendKeepalive = registerOutput<bool?>('enableBackendKeepalive');
     enableProxyProtocol = registerOutput<bool?>('enableProxyProtocol');
-    firewall = registerOutput<LoadBalancerFirewall>('firewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>('forwardingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerForwardingRule>(guardedValue, (value) => LoadBalancerForwardingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    glbSettings = registerOutput<LoadBalancerGlbSettings>('glbSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerGlbSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthcheck = registerOutput<LoadBalancerHealthcheck>('healthcheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerHealthcheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    firewall = registerOutput<LoadBalancerFirewall>(
+      'firewall',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerFirewall.fromMap),
+    );
+    forwardingRules = registerOutput<List<LoadBalancerForwardingRule>?>(
+      'forwardingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerForwardingRule.fromMap),
+      ),
+    );
+    glbSettings = registerOutput<LoadBalancerGlbSettings>(
+      'glbSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerGlbSettings.fromMap),
+    );
+    healthcheck = registerOutput<LoadBalancerHealthcheck>(
+      'healthcheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerHealthcheck.fromMap),
+    );
     httpIdleTimeoutSeconds = registerOutput<int>('httpIdleTimeoutSeconds');
     ip = registerOutput<String>('ip');
     ipv6 = registerOutput<String>('ipv6');
     loadBalancerUrn = registerOutput<String>('loadBalancerUrn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     networkStack = registerOutput<String?>('networkStack');
     projectId = registerOutput<String>('projectId');
@@ -485,9 +632,19 @@ class LoadBalancer extends pulumi.CustomResource {
     size = registerOutput<String?>('size');
     sizeUnit = registerOutput<int>('sizeUnit');
     status = registerOutput<String>('status');
-    stickySessions = registerOutput<LoadBalancerStickySessions>('stickySessions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerStickySessions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    stickySessions = registerOutput<LoadBalancerStickySessions>(
+      'stickySessions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerStickySessions.fromMap),
+    );
     subnetUuid = registerOutput<String>('subnetUuid');
-    targetLoadBalancerIds = registerOutput<List<String>>('targetLoadBalancerIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetLoadBalancerIds = registerOutput<List<String>>(
+      'targetLoadBalancerIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tlsCipherPolicy = registerOutput<String?>('tlsCipherPolicy');
     type = registerOutput<String>('type');
     vpcUuid = registerOutput<String>('vpcUuid');

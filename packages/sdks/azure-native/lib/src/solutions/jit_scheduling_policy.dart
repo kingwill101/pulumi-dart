@@ -3,23 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The JIT scheduling policies.
-class JitSchedulingPolicy {
-  final pulumi.Input<String> duration;
+class const JitSchedulingPolicy({
+  required final pulumi.Input<String> duration,
+
   /// The start time of the request.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// The type of JIT schedule.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [JitSchedulingPolicy].
-  /// [duration] Required.
-  /// [startTime] The start time of the request.
-  /// [type] The type of JIT schedule.
-  const JitSchedulingPolicy({
-    required this.duration,
-    required this.startTime,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'duration': duration,
@@ -28,11 +20,11 @@ class JitSchedulingPolicy {
     };
   }
 
-  factory JitSchedulingPolicy.fromMap(Map<String, dynamic> map) {
-    return JitSchedulingPolicy(
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

@@ -1,54 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAuthenticatedOriginPullsHostnameCertificate.
-class GetAuthenticatedOriginPullsHostnameCertificateResult {
+class const GetAuthenticatedOriginPullsHostnameCertificateResult({
   /// The hostname certificate.
-  final String? certificate;
+  final String? certificate,
+
   /// Identifier.
-  final String? certificateId;
+  final String? certificateId,
+
   /// The date when the certificate expires.
-  final String? expiresOn;
+  final String? expiresOn,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// The certificate authority that issued the certificate.
-  final String? issuer;
+  final String? issuer,
+
   /// The serial number on the uploaded certificate.
-  final String? serialNumber;
+  final String? serialNumber,
+
   /// The type of hash used for the certificate.
-  final String? signature;
+  final String? signature,
+
   /// Status of the certificate or the association.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deleted", "deployment*timed*out", "deletion*timed*out".
-  final String? status;
+  final String? status,
+
   /// The time when the certificate was uploaded.
-  final String? uploadedOn;
+  final String? uploadedOn,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetAuthenticatedOriginPullsHostnameCertificateResult].
-  /// [certificate] The hostname certificate.
-  /// [certificateId] Identifier.
-  /// [expiresOn] The date when the certificate expires.
-  /// [id] Identifier.
-  /// [issuer] The certificate authority that issued the certificate.
-  /// [serialNumber] The serial number on the uploaded certificate.
-  /// [signature] The type of hash used for the certificate.
-  /// [status] Status of the certificate or the association.
-  /// [uploadedOn] The time when the certificate was uploaded.
-  /// [zoneId] Identifier.
-  const GetAuthenticatedOriginPullsHostnameCertificateResult({
-    this.certificate,
-    this.certificateId,
-    this.expiresOn,
-    this.id,
-    this.issuer,
-    this.serialNumber,
-    this.signature,
-    this.status,
-    this.uploadedOn,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificate': ?certificate,
@@ -64,18 +50,27 @@ class GetAuthenticatedOriginPullsHostnameCertificateResult {
     };
   }
 
-  factory GetAuthenticatedOriginPullsHostnameCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetAuthenticatedOriginPullsHostnameCertificateResult(
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateId: (() { final guardedValue = map['certificateId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiresOn: (() { final guardedValue = map['expiresOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      signature: (() { final guardedValue = map['signature']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uploadedOn: (() { final guardedValue = map['uploadedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificate: pulumi.decodeOptional(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      certificateId: pulumi.decodeOptional(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      expiresOn: pulumi.decodeOptional(map['expiresOn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      issuer: pulumi.decodeOptional(map['issuer'], pulumi.decodeString),
+      serialNumber: pulumi.decodeOptional(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      signature: pulumi.decodeOptional(map['signature'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      uploadedOn: pulumi.decodeOptional(map['uploadedOn'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

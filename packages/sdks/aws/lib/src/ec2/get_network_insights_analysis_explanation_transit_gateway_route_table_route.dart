@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute {
-  final pulumi.Input<String> attachmentId;
-  final pulumi.Input<String> destinationCidr;
-  final pulumi.Input<String> prefixListId;
-  final pulumi.Input<String> resourceId;
-  final pulumi.Input<String> resourceType;
-  final pulumi.Input<String> routeOrigin;
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute].
-  /// [attachmentId] Required.
-  /// [destinationCidr] Required.
-  /// [prefixListId] Required.
-  /// [resourceId] Required.
-  /// [resourceType] Required.
-  /// [routeOrigin] Required.
-  /// [state] Required.
-  const GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute({
-    required this.attachmentId,
-    required this.destinationCidr,
-    required this.prefixListId,
-    required this.resourceId,
-    required this.resourceType,
-    required this.routeOrigin,
-    required this.state,
-  });
-
+class const GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute({
+  required final pulumi.Input<String> attachmentId,
+  required final pulumi.Input<String> destinationCidr,
+  required final pulumi.Input<String> prefixListId,
+  required final pulumi.Input<String> resourceId,
+  required final pulumi.Input<String> resourceType,
+  required final pulumi.Input<String> routeOrigin,
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachmentId': attachmentId,
@@ -41,15 +23,27 @@ class GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute {
     };
   }
 
-  factory GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInsightsAnalysisExplanationTransitGatewayRouteTableRoute(
-      attachmentId: pulumi.Input.fromValue(map['attachmentId'] as String),
-      destinationCidr: pulumi.Input.fromValue(map['destinationCidr'] as String),
-      prefixListId: pulumi.Input.fromValue(map['prefixListId'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      routeOrigin: pulumi.Input.fromValue(map['routeOrigin'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentId: pulumi.decodeInput(
+        map['attachmentId'],
+        pulumi.decodeString,
+      ),
+      destinationCidr: pulumi.decodeInput(
+        map['destinationCidr'],
+        pulumi.decodeString,
+      ),
+      prefixListId: pulumi.decodeInput(
+        map['prefixListId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      routeOrigin: pulumi.decodeInput(map['routeOrigin'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppTemplateVolume {
+class const GetAppTemplateVolume({
   /// Mount options used while mounting the AzureFile.
-  final pulumi.Input<String> mountOptions;
+  required final pulumi.Input<String> mountOptions,
+
   /// The name of the Container App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the `AzureFile` storage.
-  final pulumi.Input<String> storageName;
+  required final pulumi.Input<String> storageName,
+
   /// The type of storage volume.
-  final pulumi.Input<String> storageType;
-
-  /// Creates a new [GetAppTemplateVolume].
-  /// [mountOptions] Mount options used while mounting the AzureFile.
-  /// [name] The name of the Container App.
-  /// [storageName] The name of the `AzureFile` storage.
-  /// [storageType] The type of storage volume.
-  const GetAppTemplateVolume({
-    required this.mountOptions,
-    required this.name,
-    required this.storageName,
-    required this.storageType,
-  });
-
+  required final pulumi.Input<String> storageType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountOptions': mountOptions,
@@ -33,12 +24,15 @@ class GetAppTemplateVolume {
     };
   }
 
-  factory GetAppTemplateVolume.fromMap(Map<String, dynamic> map) {
-    return GetAppTemplateVolume(
-      mountOptions: pulumi.Input.fromValue(map['mountOptions'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      storageName: pulumi.Input.fromValue(map['storageName'] as String),
-      storageType: pulumi.Input.fromValue(map['storageType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountOptions: pulumi.decodeInput(
+        map['mountOptions'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      storageName: pulumi.decodeInput(map['storageName'], pulumi.decodeString),
+      storageType: pulumi.decodeInput(map['storageType'], pulumi.decodeString),
     );
   }
 }

@@ -1,48 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'public_ipaddress_service_gateway_response.dart';
 import 'subnet_response.dart';
 
 /// IP configuration.
-class IPConfigurationServiceGatewayResponse {
+class const IPConfigurationServiceGatewayResponse({
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The private IP address of the IP configuration.
-  final pulumi.Input<String?>? privateIPAddress;
+  final pulumi.Input<String?>? privateIPAddress,
+
   /// The private IP address allocation method.
-  final pulumi.Input<String?>? privateIPAllocationMethod;
+  final pulumi.Input<String?>? privateIPAllocationMethod,
+
   /// The provisioning state of the IP configuration resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The reference to the public IP resource.
-  final pulumi.Input<PublicIPAddressServiceGatewayResponse?>? publicIPAddress;
+  final pulumi.Input<PublicIPAddressServiceGatewayResponse?>? publicIPAddress,
+
   /// The reference to the subnet resource.
-  final pulumi.Input<SubnetResponse?>? subnet;
-
-  /// Creates a new [IPConfigurationServiceGatewayResponse].
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [privateIPAddress] The private IP address of the IP configuration.
-  /// [privateIPAllocationMethod] The private IP address allocation method.
-  /// [provisioningState] The provisioning state of the IP configuration resource.
-  /// [publicIPAddress] The reference to the public IP resource.
-  /// [subnet] The reference to the subnet resource.
-  const IPConfigurationServiceGatewayResponse({
-    required this.etag,
-    this.id,
-    this.name,
-    this.privateIPAddress,
-    this.privateIPAllocationMethod,
-    required this.provisioningState,
-    this.publicIPAddress,
-    this.subnet,
-  });
-
+  final pulumi.Input<SubnetResponse?>? subnet,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': etag,
@@ -51,21 +39,44 @@ class IPConfigurationServiceGatewayResponse {
       'privateIPAddress': ?privateIPAddress,
       'privateIPAllocationMethod': ?privateIPAllocationMethod,
       'provisioningState': provisioningState,
-      'publicIPAddress': ?pulumi.Input.mapOptionalInputValue<PublicIPAddressServiceGatewayResponse, Map<String, dynamic>>(publicIPAddress, (value) => value.toMap()),
-      'subnet': ?pulumi.Input.mapOptionalInputValue<SubnetResponse, Map<String, dynamic>>(subnet, (value) => value.toMap()),
+      'publicIPAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            PublicIPAddressServiceGatewayResponse,
+            Map<String, dynamic>
+          >(publicIPAddress, (value) => value.toMap()),
+      'subnet':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubnetResponse,
+            Map<String, dynamic>
+          >(subnet, (value) => value.toMap()),
     };
   }
 
-  factory IPConfigurationServiceGatewayResponse.fromMap(Map<String, dynamic> map) {
-    return IPConfigurationServiceGatewayResponse(
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIPAddress: (() { final guardedValue = map['privateIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIPAllocationMethod: (() { final guardedValue = map['privateIPAllocationMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicIPAddress: (() { final guardedValue = map['publicIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PublicIPAddressServiceGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubnetResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateIPAddress: pulumi.decodeOptionalInput(
+        map['privateIPAddress'],
+        pulumi.decodeString,
+      ),
+      privateIPAllocationMethod: pulumi.decodeOptionalInput(
+        map['privateIPAllocationMethod'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicIPAddress: pulumi.decodeOptionalObjectInput(
+        map['publicIPAddress'],
+        PublicIPAddressServiceGatewayResponse.fromMap,
+      ),
+      subnet: pulumi.decodeOptionalObjectInput(
+        map['subnet'],
+        SubnetResponse.fromMap,
+      ),
     );
   }
 }

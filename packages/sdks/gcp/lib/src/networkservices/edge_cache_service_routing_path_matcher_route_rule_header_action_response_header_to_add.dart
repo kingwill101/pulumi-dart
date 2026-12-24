@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd {
+class const EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd({
   /// The name of the header to add.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// The value of the header to add.
-  final pulumi.Input<String> headerValue;
+  required final pulumi.Input<String> headerValue,
+
   /// Whether to replace all existing headers with the same name.
-  final pulumi.Input<bool?>? replace;
-
-  /// Creates a new [EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd].
-  /// [headerName] The name of the header to add.
-  /// [headerValue] The value of the header to add.
-  /// [replace] Whether to replace all existing headers with the same name.
-  const EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd({
-    required this.headerName,
-    required this.headerValue,
-    this.replace,
-  });
-
+  final pulumi.Input<bool?>? replace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -28,11 +20,11 @@ class EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd
     };
   }
 
-  factory EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd.fromMap(Map<String, dynamic> map) {
-    return EdgeCacheServiceRoutingPathMatcherRouteRuleHeaderActionResponseHeaderToAdd(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
-      replace: (() { final guardedValue = map['replace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
+      replace: pulumi.decodeOptionalInput(map['replace'], pulumi.decodeBool),
     );
   }
 }

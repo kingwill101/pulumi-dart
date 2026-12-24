@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connectivity_test_run_args.dart';
 import 'get_connectivity_test_run_result.dart';
 import 'get_connectivity_tests_args.dart';
@@ -538,11 +539,13 @@ pulumi.Output<GetConnectivityTestRunResult> getConnectivityTestRunOutput(
   GetConnectivityTestRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networkmanagement/getConnectivityTestRun:getConnectivityTestRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectivityTestRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networkmanagement/getConnectivityTestRun:getConnectivityTestRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectivityTestRunResult.fromMap);
 }
 
 /// A connectivity test is a static analysis of your resource configurations
@@ -676,9 +679,11 @@ pulumi.Output<GetConnectivityTestsResult> getConnectivityTestsOutput(
   GetConnectivityTestsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networkmanagement/getConnectivityTests:getConnectivityTests',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectivityTestsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networkmanagement/getConnectivityTests:getConnectivityTests',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectivityTestsResult.fromMap);
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFluidRelayServer.
 /// {@endtemplate}
 /// {@macro pulumi_fluidrelay_get_fluid_relay_server_args_doc}
-class GetFluidRelayServerArgs {
+class const GetFluidRelayServerArgs({
   /// The Fluid Relay server resource name.
-  final pulumi.Input<String> fluidRelayServerName;
+  required final pulumi.Input<String> fluidRelayServerName,
+
   /// The resource group containing the resource.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetFluidRelayServerArgs].
-  /// [fluidRelayServerName] The Fluid Relay server resource name.
-  /// [resourceGroup] The resource group containing the resource.
-  const GetFluidRelayServerArgs({
-    required this.fluidRelayServerName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fluidRelayServerName': fluidRelayServerName,
@@ -27,10 +20,16 @@ class GetFluidRelayServerArgs {
     };
   }
 
-  factory GetFluidRelayServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetFluidRelayServerArgs(
-      fluidRelayServerName: pulumi.Input.fromValue(map['fluidRelayServerName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fluidRelayServerName: pulumi.decodeInput(
+        map['fluidRelayServerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,114 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_domain_validation_option.dart';
 import 'certificate_options.dart';
 import 'certificate_renewal_summary.dart';
 import 'certificate_validation_option.dart';
 
 /// Input properties used for looking up and filtering Certificate resources.
-class CertificateState {
+class const CertificateState({
   /// ARN of the certificate
-  final pulumi.Input<String?>? arn;
-  final pulumi.Input<String?>? certificateAuthorityArn;
-  final pulumi.Input<String?>? certificateBody;
-  final pulumi.Input<String?>? certificateChain;
+  final pulumi.Input<String?>? arn,
+  final pulumi.Input<String?>? certificateAuthorityArn,
+  final pulumi.Input<String?>? certificateBody,
+  final pulumi.Input<String?>? certificateChain,
+
   /// Domain to be validated
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// Set of domain validation objects which can be used to complete certificate validation.
   /// Can have more than one element, e.g., if SANs are defined.
   /// Only set if `DNS`-validation was used.
-  final pulumi.Input<List<CertificateDomainValidationOption>?>? domainValidationOptions;
-  final pulumi.Input<String?>? earlyRenewalDuration;
-  final pulumi.Input<String?>? keyAlgorithm;
+  final pulumi.Input<List<CertificateDomainValidationOption>?>?
+  domainValidationOptions,
+  final pulumi.Input<String?>? earlyRenewalDuration,
+  final pulumi.Input<String?>? keyAlgorithm,
+
   /// Expiration date and time of the certificate.
-  final pulumi.Input<String?>? notAfter;
+  final pulumi.Input<String?>? notAfter,
+
   /// Start of the validity period of the certificate.
-  final pulumi.Input<String?>? notBefore;
-  final pulumi.Input<CertificateOptions?>? options;
+  final pulumi.Input<String?>? notBefore,
+  final pulumi.Input<CertificateOptions?>? options,
+
   /// `true` if a Private certificate eligible for managed renewal is within the `earlyRenewalDuration` period.
-  final pulumi.Input<bool?>? pendingRenewal;
-  final pulumi.Input<String?>? privateKey;
+  final pulumi.Input<bool?>? pendingRenewal,
+  final pulumi.Input<String?>? privateKey,
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  final pulumi.Input<String?>? privateKeyWo;
-  final pulumi.Input<int?>? privateKeyWoVersion;
+  final pulumi.Input<String?>? privateKeyWo,
+  final pulumi.Input<int?>? privateKeyWoVersion,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// * Creating an Amazon issued certificate
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether the certificate is eligible for managed renewal.
-  final pulumi.Input<String?>? renewalEligibility;
+  final pulumi.Input<String?>? renewalEligibility,
+
   /// Contains information about the status of ACM's [managed renewal](https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html) for the certificate.
-  final pulumi.Input<List<CertificateRenewalSummary>?>? renewalSummaries;
+  final pulumi.Input<List<CertificateRenewalSummary>?>? renewalSummaries,
+
   /// Status of the certificate.
-  final pulumi.Input<String?>? status;
-  final pulumi.Input<List<String>?>? subjectAlternativeNames;
+  final pulumi.Input<String?>? status,
+  final pulumi.Input<List<String>?>? subjectAlternativeNames,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// Source of the certificate.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// List of addresses that received a validation email. Only set if `EMAIL` validation was used.
-  final pulumi.Input<List<String>?>? validationEmails;
-  final pulumi.Input<String?>? validationMethod;
-  final pulumi.Input<List<CertificateValidationOption>?>? validationOptions;
-
-  /// Creates a new [CertificateState].
-  /// [arn] ARN of the certificate
-  /// [certificateAuthorityArn] Optional.
-  /// [certificateBody] Optional.
-  /// [certificateChain] Optional.
-  /// [domainName] Domain to be validated
-  /// [domainValidationOptions] Set of domain validation objects which can be used to complete certificate validation.
-  /// [earlyRenewalDuration] Optional.
-  /// [keyAlgorithm] Optional.
-  /// [notAfter] Expiration date and time of the certificate.
-  /// [notBefore] Start of the validity period of the certificate.
-  /// [options] Optional.
-  /// [pendingRenewal] `true` if a Private certificate eligible for managed renewal is within the `earlyRenewalDuration` period.
-  /// [privateKey] Optional.
-  /// [privateKeyWo] **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// [privateKeyWoVersion] Optional.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [renewalEligibility] Whether the certificate is eligible for managed renewal.
-  /// [renewalSummaries] Contains information about the status of ACM's [managed renewal](https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html) for the certificate.
-  /// [status] Status of the certificate.
-  /// [subjectAlternativeNames] Optional.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [type] Source of the certificate.
-  /// [validationEmails] List of addresses that received a validation email. Only set if `EMAIL` validation was used.
-  /// [validationMethod] Optional.
-  /// [validationOptions] Optional.
-  const CertificateState({
-    this.arn,
-    this.certificateAuthorityArn,
-    this.certificateBody,
-    this.certificateChain,
-    this.domainName,
-    this.domainValidationOptions,
-    this.earlyRenewalDuration,
-    this.keyAlgorithm,
-    this.notAfter,
-    this.notBefore,
-    this.options,
-    this.pendingRenewal,
-    this.privateKey,
-    this.privateKeyWo,
-    this.privateKeyWoVersion,
-    this.region,
-    this.renewalEligibility,
-    this.renewalSummaries,
-    this.status,
-    this.subjectAlternativeNames,
-    this.tags,
-    this.tagsAll,
-    this.type,
-    this.validationEmails,
-    this.validationMethod,
-    this.validationOptions,
-  });
-
+  final pulumi.Input<List<String>?>? validationEmails,
+  final pulumi.Input<String?>? validationMethod,
+  final pulumi.Input<List<CertificateValidationOption>?>? validationOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -116,19 +76,45 @@ class CertificateState {
       'certificateBody': ?certificateBody,
       'certificateChain': ?certificateChain,
       'domainName': ?domainName,
-      'domainValidationOptions': ?pulumi.Input.mapOptionalInputValue<List<CertificateDomainValidationOption>, List<Map<String, dynamic>>>(domainValidationOptions, (value) => pulumi.Input.encodeList<CertificateDomainValidationOption, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'domainValidationOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CertificateDomainValidationOption>,
+            List<Map<String, dynamic>>
+          >(
+            domainValidationOptions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CertificateDomainValidationOption,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'earlyRenewalDuration': ?earlyRenewalDuration,
       'keyAlgorithm': ?keyAlgorithm,
       'notAfter': ?notAfter,
       'notBefore': ?notBefore,
-      'options': ?pulumi.Input.mapOptionalInputValue<CertificateOptions, Map<String, dynamic>>(options, (value) => value.toMap()),
+      'options':
+          ?pulumi.Input.mapOptionalInputValue<
+            CertificateOptions,
+            Map<String, dynamic>
+          >(options, (value) => value.toMap()),
       'pendingRenewal': ?pendingRenewal,
       'privateKey': ?privateKey,
       'privateKeyWo': ?privateKeyWo,
       'privateKeyWoVersion': ?privateKeyWoVersion,
       'region': ?region,
       'renewalEligibility': ?renewalEligibility,
-      'renewalSummaries': ?pulumi.Input.mapOptionalInputValue<List<CertificateRenewalSummary>, List<Map<String, dynamic>>>(renewalSummaries, (value) => pulumi.Input.encodeList<CertificateRenewalSummary, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'renewalSummaries':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CertificateRenewalSummary>,
+            List<Map<String, dynamic>>
+          >(
+            renewalSummaries,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CertificateRenewalSummary,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'status': ?status,
       'subjectAlternativeNames': ?subjectAlternativeNames,
       'tags': ?tags,
@@ -136,38 +122,120 @@ class CertificateState {
       'type': ?type,
       'validationEmails': ?validationEmails,
       'validationMethod': ?validationMethod,
-      'validationOptions': ?pulumi.Input.mapOptionalInputValue<List<CertificateValidationOption>, List<Map<String, dynamic>>>(validationOptions, (value) => pulumi.Input.encodeList<CertificateValidationOption, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'validationOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CertificateValidationOption>,
+            List<Map<String, dynamic>>
+          >(
+            validationOptions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CertificateValidationOption,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory CertificateState.fromMap(Map<String, dynamic> map) {
-    return CertificateState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateAuthorityArn: (() { final guardedValue = map['certificateAuthorityArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateBody: (() { final guardedValue = map['certificateBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateChain: (() { final guardedValue = map['certificateChain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainValidationOptions: (() { final guardedValue = map['domainValidationOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CertificateDomainValidationOption>(guardedValue, (value) => CertificateDomainValidationOption.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      earlyRenewalDuration: (() { final guardedValue = map['earlyRenewalDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyAlgorithm: (() { final guardedValue = map['keyAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notBefore: (() { final guardedValue = map['notBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      options: (() { final guardedValue = map['options']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CertificateOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pendingRenewal: (() { final guardedValue = map['pendingRenewal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKeyWo: (() { final guardedValue = map['privateKeyWo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKeyWoVersion: (() { final guardedValue = map['privateKeyWoVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      renewalEligibility: (() { final guardedValue = map['renewalEligibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      renewalSummaries: (() { final guardedValue = map['renewalSummaries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CertificateRenewalSummary>(guardedValue, (value) => CertificateRenewalSummary.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subjectAlternativeNames: (() { final guardedValue = map['subjectAlternativeNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationEmails: (() { final guardedValue = map['validationEmails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      validationMethod: (() { final guardedValue = map['validationMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationOptions: (() { final guardedValue = map['validationOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CertificateValidationOption>(guardedValue, (value) => CertificateValidationOption.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      certificateAuthorityArn: pulumi.decodeOptionalInput(
+        map['certificateAuthorityArn'],
+        pulumi.decodeString,
+      ),
+      certificateBody: pulumi.decodeOptionalInput(
+        map['certificateBody'],
+        pulumi.decodeString,
+      ),
+      certificateChain: pulumi.decodeOptionalInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      domainValidationOptions: pulumi.decodeOptionalInput(
+        map['domainValidationOptions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificateDomainValidationOption.fromMap,
+        ),
+      ),
+      earlyRenewalDuration: pulumi.decodeOptionalInput(
+        map['earlyRenewalDuration'],
+        pulumi.decodeString,
+      ),
+      keyAlgorithm: pulumi.decodeOptionalInput(
+        map['keyAlgorithm'],
+        pulumi.decodeString,
+      ),
+      notAfter: pulumi.decodeOptionalInput(
+        map['notAfter'],
+        pulumi.decodeString,
+      ),
+      notBefore: pulumi.decodeOptionalInput(
+        map['notBefore'],
+        pulumi.decodeString,
+      ),
+      options: pulumi.decodeOptionalObjectInput(
+        map['options'],
+        CertificateOptions.fromMap,
+      ),
+      pendingRenewal: pulumi.decodeOptionalInput(
+        map['pendingRenewal'],
+        pulumi.decodeBool,
+      ),
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        pulumi.decodeString,
+      ),
+      privateKeyWo: pulumi.decodeOptionalInput(
+        map['privateKeyWo'],
+        pulumi.decodeString,
+      ),
+      privateKeyWoVersion: pulumi.decodeOptionalInput(
+        map['privateKeyWoVersion'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      renewalEligibility: pulumi.decodeOptionalInput(
+        map['renewalEligibility'],
+        pulumi.decodeString,
+      ),
+      renewalSummaries: pulumi.decodeOptionalInput(
+        map['renewalSummaries'],
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRenewalSummary.fromMap),
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      subjectAlternativeNames: pulumi.decodeOptionalInput(
+        map['subjectAlternativeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      validationEmails: pulumi.decodeOptionalInput(
+        map['validationEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      validationMethod: pulumi.decodeOptionalInput(
+        map['validationMethod'],
+        pulumi.decodeString,
+      ),
+      validationOptions: pulumi.decodeOptionalInput(
+        map['validationOptions'],
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateValidationOption.fromMap),
+      ),
     );
   }
 }

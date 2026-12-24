@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContainerCapabilities {
+class const ContainerCapabilities({
   /// List of linux capabilities to add.
-  final pulumi.Input<List<String>?>? adds;
+  final pulumi.Input<List<String>?>? adds,
+
   /// List of linux capabilities to drop.
-  final pulumi.Input<List<String>?>? drops;
-
-  /// Creates a new [ContainerCapabilities].
-  /// [adds] List of linux capabilities to add.
-  /// [drops] List of linux capabilities to drop.
-  const ContainerCapabilities({
-    this.adds,
-    this.drops,
-  });
-
+  final pulumi.Input<List<String>?>? drops,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'adds': ?adds,
-      'drops': ?drops,
-    };
+    return <String, dynamic>{'adds': ?adds, 'drops': ?drops};
   }
 
-  factory ContainerCapabilities.fromMap(Map<String, dynamic> map) {
-    return ContainerCapabilities(
-      adds: (() { final guardedValue = map['adds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      drops: (() { final guardedValue = map['drops']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adds: pulumi.decodeOptionalInput(
+        map['adds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      drops: pulumi.decodeOptionalInput(
+        map['drops'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

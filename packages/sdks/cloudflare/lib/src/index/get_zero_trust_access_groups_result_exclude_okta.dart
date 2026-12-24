@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessGroupsResultExcludeOkta {
+class const GetZeroTrustAccessGroupsResultExcludeOkta({
   /// The ID of your Okta identity provider.
-  final pulumi.Input<String> identityProviderId;
+  required final pulumi.Input<String> identityProviderId,
+
   /// The name of the Okta group.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetZeroTrustAccessGroupsResultExcludeOkta].
-  /// [identityProviderId] The ID of your Okta identity provider.
-  /// [name] The name of the Okta group.
-  const GetZeroTrustAccessGroupsResultExcludeOkta({
-    required this.identityProviderId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityProviderId': identityProviderId,
@@ -23,10 +16,13 @@ class GetZeroTrustAccessGroupsResultExcludeOkta {
     };
   }
 
-  factory GetZeroTrustAccessGroupsResultExcludeOkta.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessGroupsResultExcludeOkta(
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContainerDeviceReadBp {
+class const ContainerDeviceReadBp({
   /// The device path on the host, e.g. `/dev/sda`.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The read rate limit in bytes per second.
-  final pulumi.Input<int> rate;
-
-  /// Creates a new [ContainerDeviceReadBp].
-  /// [path] The device path on the host, e.g. `/dev/sda`.
-  /// [rate] The read rate limit in bytes per second.
-  const ContainerDeviceReadBp({
-    required this.path,
-    required this.rate,
-  });
-
+  required final pulumi.Input<int> rate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'rate': rate,
-    };
+    return <String, dynamic>{'path': path, 'rate': rate};
   }
 
-  factory ContainerDeviceReadBp.fromMap(Map<String, dynamic> map) {
-    return ContainerDeviceReadBp(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      rate: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rate'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      rate: pulumi.decodeInput(map['rate'], pulumi.decodeInt),
     );
   }
 }

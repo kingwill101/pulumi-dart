@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_args.dart';
 import 'container_state.dart';
 
@@ -264,28 +265,38 @@ class Container extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When updating `containerAccessType` for an existing storage container resource, Shared Key authentication will always be used, as AzureAD authentication is not supported.
   late final pulumi.Output<String?> containerAccessType;
+
   /// The default encryption scope to use for blobs uploaded to this container. Changing this forces a new resource to be created.
   late final pulumi.Output<String> defaultEncryptionScope;
+
   /// Whether to allow blobs to override the default encryption scope for this container. Can only be set when specifying `defaultEncryptionScope`. Defaults to `true`. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> encryptionScopeOverrideEnabled;
+
   /// Is there an Immutability Policy configured on this Storage Container?
   late final pulumi.Output<bool> hasImmutabilityPolicy;
+
   /// Is there a Legal Hold configured on this Storage Container?
   late final pulumi.Output<bool> hasLegalHold;
+
   /// A mapping of MetaData for this Container. All metadata keys should be lowercase.
   late final pulumi.Output<Map<String, String>> metadata;
+
   /// The name of the Container which should be created within the Storage Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Resource Manager ID of this Storage Container.
   late final pulumi.Output<String> resourceManagerId;
+
   /// The name of the Storage Account where the Container should be created.
   ///
   /// &gt; **Note:** One of `storageAccountName` or `storageAccountId` must be specified. When specifying `storageAccountId` the resource will use the Resource Manager API, rather than the Data Plane API.
   late final pulumi.Output<String?> storageAccountId;
+
   /// The name of the Storage Account where the Container should be created. This property is deprecated in favour of `storageAccountId`.
   ///
   /// &gt; **Note:** Migrating from the deprecated `storageAccountName` to `storageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
   late final pulumi.Output<String?> storageAccountName;
+
   /// The data plane URL of the Storage Container in the format of `&lt;storage blob endpoint&gt;/&lt;container name&gt;`. E.g. `https://example.blob.core.windows.net/mycontainer`.
   late final pulumi.Output<String> url;
 
@@ -298,17 +309,25 @@ class Container extends pulumi.CustomResource {
     ContainerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/container:Container',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/container:Container',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     containerAccessType = registerOutput<String?>('containerAccessType');
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
-    encryptionScopeOverrideEnabled = registerOutput<bool?>('encryptionScopeOverrideEnabled');
+    encryptionScopeOverrideEnabled = registerOutput<bool?>(
+      'encryptionScopeOverrideEnabled',
+    );
     hasImmutabilityPolicy = registerOutput<bool>('hasImmutabilityPolicy');
     hasLegalHold = registerOutput<bool>('hasLegalHold');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -335,17 +354,25 @@ class Container extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/container:Container',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/container:Container',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerAccessType = registerOutput<String?>('containerAccessType');
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
-    encryptionScopeOverrideEnabled = registerOutput<bool?>('encryptionScopeOverrideEnabled');
+    encryptionScopeOverrideEnabled = registerOutput<bool?>(
+      'encryptionScopeOverrideEnabled',
+    );
     hasImmutabilityPolicy = registerOutput<bool>('hasImmutabilityPolicy');
     hasLegalHold = registerOutput<bool>('hasLegalHold');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -364,11 +391,19 @@ class Container extends pulumi.CustomResource {
       ) {
     containerAccessType = registerOutput<String?>('containerAccessType');
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
-    encryptionScopeOverrideEnabled = registerOutput<bool?>('encryptionScopeOverrideEnabled');
+    encryptionScopeOverrideEnabled = registerOutput<bool?>(
+      'encryptionScopeOverrideEnabled',
+    );
     hasImmutabilityPolicy = registerOutput<bool>('hasImmutabilityPolicy');
     hasLegalHold = registerOutput<bool>('hasLegalHold');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceManagerId = registerOutput<String>('resourceManagerId');
     storageAccountId = registerOutput<String?>('storageAccountId');
     storageAccountName = registerOutput<String?>('storageAccountName');

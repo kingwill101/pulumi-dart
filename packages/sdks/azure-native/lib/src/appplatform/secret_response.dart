@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Secret definition.
-class SecretResponse {
+class const SecretResponse({
   /// Secret Name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SecretResponse].
-  /// [name] Secret Name.
-  const SecretResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory SecretResponse.fromMap(Map<String, dynamic> map) {
-    return SecretResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_rule_by_name_args.dart';
 
 /// Action rule object containing target scope, conditions and suppression logic
@@ -471,14 +472,19 @@ import 'action_rule_by_name_args.dart';
 class ActionRuleByName extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource location
   late final pulumi.Output<String> location;
+
   /// Azure resource name
   late final pulumi.Output<String> name;
+
   /// action rule properties
   late final pulumi.Output<dynamic> properties;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Azure resource type
   late final pulumi.Output<String> type;
 
@@ -491,16 +497,22 @@ class ActionRuleByName extends pulumi.CustomResource {
     ActionRuleByNameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:alertsmanagement:ActionRuleByName',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:alertsmanagement:ActionRuleByName',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     properties = registerOutput<dynamic>('properties');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -515,9 +527,15 @@ class ActionRuleByName extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     properties = registerOutput<dynamic>('properties');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

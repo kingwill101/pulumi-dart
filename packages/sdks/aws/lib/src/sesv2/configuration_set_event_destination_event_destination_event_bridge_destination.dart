@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationSetEventDestinationEventDestinationEventBridgeDestination {
+class const ConfigurationSetEventDestinationEventDestinationEventBridgeDestination({
   /// ARN of the Amazon EventBridge bus to publish email events to. Only the default bus is supported.
-  final pulumi.Input<String> eventBusArn;
-
-  /// Creates a new [ConfigurationSetEventDestinationEventDestinationEventBridgeDestination].
-  /// [eventBusArn] ARN of the Amazon EventBridge bus to publish email events to. Only the default bus is supported.
-  const ConfigurationSetEventDestinationEventDestinationEventBridgeDestination({
-    required this.eventBusArn,
-  });
-
+  required final pulumi.Input<String> eventBusArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventBusArn': eventBusArn,
-    };
+    return <String, dynamic>{'eventBusArn': eventBusArn};
   }
 
-  factory ConfigurationSetEventDestinationEventDestinationEventBridgeDestination.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetEventDestinationEventDestinationEventBridgeDestination(
-      eventBusArn: pulumi.Input.fromValue(map['eventBusArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventBusArn: pulumi.decodeInput(map['eventBusArn'], pulumi.decodeString),
     );
   }
 }

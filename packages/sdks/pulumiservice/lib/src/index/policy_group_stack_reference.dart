@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a stack within a policy group.
-class PolicyGroupStackReference {
+class const PolicyGroupStackReference({
   /// The name of the stack.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The routing project name (also known as project name).
-  final pulumi.Input<String> routingProject;
-
-  /// Creates a new [PolicyGroupStackReference].
-  /// [name] The name of the stack.
-  /// [routingProject] The routing project name (also known as project name).
-  const PolicyGroupStackReference({
-    required this.name,
-    required this.routingProject,
-  });
-
+  required final pulumi.Input<String> routingProject,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'routingProject': routingProject,
-    };
+    return <String, dynamic>{'name': name, 'routingProject': routingProject};
   }
 
-  factory PolicyGroupStackReference.fromMap(Map<String, dynamic> map) {
-    return PolicyGroupStackReference(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      routingProject: pulumi.Input.fromValue(map['routingProject'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      routingProject: pulumi.decodeInput(
+        map['routingProject'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

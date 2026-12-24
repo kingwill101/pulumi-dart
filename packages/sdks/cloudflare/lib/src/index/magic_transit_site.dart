@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_site_args.dart';
 import 'magic_transit_site_location.dart';
 import 'magic_transit_site_state.dart';
@@ -189,15 +190,20 @@ import 'magic_transit_site_state.dart';
 class MagicTransitSite extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// Magic Connector identifier tag.
   late final pulumi.Output<String?> connectorId;
   late final pulumi.Output<String?> description;
+
   /// Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode.
   late final pulumi.Output<bool?> haMode;
+
   /// Location of site in latitude and longitude.
   late final pulumi.Output<MagicTransitSiteLocation?> location;
+
   /// The name of the site.
   late final pulumi.Output<String> name;
+
   /// Magic Connector identifier tag. Used when high availability mode is on.
   late final pulumi.Output<String?> secondaryConnectorId;
 
@@ -210,16 +216,20 @@ class MagicTransitSite extends pulumi.CustomResource {
     MagicTransitSiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSite:MagicTransitSite',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicTransitSite:MagicTransitSite',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     connectorId = registerOutput<String?>('connectorId');
     description = registerOutput<String?>('description');
     haMode = registerOutput<bool?>('haMode');
-    location = registerOutput<MagicTransitSiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<MagicTransitSiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLocation.fromMap),
+    );
     this.name = registerOutput<String>('name');
     secondaryConnectorId = registerOutput<String?>('secondaryConnectorId');
   }
@@ -243,16 +253,20 @@ class MagicTransitSite extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSite:MagicTransitSite',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitSite:MagicTransitSite',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     connectorId = registerOutput<String?>('connectorId');
     description = registerOutput<String?>('description');
     haMode = registerOutput<bool?>('haMode');
-    location = registerOutput<MagicTransitSiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<MagicTransitSiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLocation.fromMap),
+    );
     this.name = registerOutput<String>('name');
     secondaryConnectorId = registerOutput<String?>('secondaryConnectorId');
   }
@@ -270,8 +284,12 @@ class MagicTransitSite extends pulumi.CustomResource {
     connectorId = registerOutput<String?>('connectorId');
     description = registerOutput<String?>('description');
     haMode = registerOutput<bool?>('haMode');
-    location = registerOutput<MagicTransitSiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    location = registerOutput<MagicTransitSiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLocation.fromMap),
+    );
+    name = registerOutput<String>('name');
     secondaryConnectorId = registerOutput<String?>('secondaryConnectorId');
   }
 }

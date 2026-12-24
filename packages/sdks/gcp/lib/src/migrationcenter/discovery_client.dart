@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'discovery_client_args.dart';
 import 'discovery_client_error.dart';
 import 'discovery_client_state.dart';
@@ -332,6 +333,7 @@ import 'discovery_client_state.dart';
 class DiscoveryClient extends pulumi.CustomResource {
   /// Time when the discovery client was first created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -339,50 +341,66 @@ class DiscoveryClient extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Free text description.
   /// Maximum length is 1000 characters.
   late final pulumi.Output<String?> description;
+
   /// User specified ID for the discovery client. It will become the last
   /// component of the discovery client name. The ID must be unique within the
   /// project, is restricted to lower-cased letters and has a maximum length of
   /// 63 characters. The ID must match the regular expression:
   /// `a-z?`.
   late final pulumi.Output<String> discoveryClientId;
+
   /// Free text display name.
   /// Maximum length is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Errors affecting client functionality.
   /// Structure is documented below.
   late final pulumi.Output<List<DiscoveryClientError>> errors;
+
   /// Client expiration time in UTC. If specified, the backend will not accept
   /// new frames after this time.
   late final pulumi.Output<String> expireTime;
+
   /// Last heartbeat time.
   /// Healthy clients are expected to send heartbeats regularly (normally every
   /// few minutes).
   late final pulumi.Output<String> heartbeatTime;
+
   /// Labels as key value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. Full name of this discovery client.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Service account used by the discovery client for various operation.
   late final pulumi.Output<String> serviceAccount;
+
   /// This field is intended for internal use.
   late final pulumi.Output<String> signalsEndpoint;
+
   /// Full name of the source object associated with this discovery client.
   late final pulumi.Output<String> source;
+
   /// Current state of the discovery client.
   /// Possible values:
   /// ACTIVE
@@ -390,15 +408,18 @@ class DiscoveryClient extends pulumi.CustomResource {
   /// DEGRADED
   /// EXPIRED
   late final pulumi.Output<String> state;
+
   /// Input only. Client time-to-live. If specified, the backend will not accept new
   /// frames after this time.
   /// This field is input only. The derived expiration time is provided as
   /// output through the `expireTime` field.
   late final pulumi.Output<String?> ttl;
+
   /// Time when the discovery client was last updated. This value is not updated
   /// by heartbeats, to view the last heartbeat time please refer to the
   /// `heartbeatTime` field.
   late final pulumi.Output<String> updateTime;
+
   /// Client version, as reported in recent heartbeat.
   late final pulumi.Output<String> version;
 
@@ -411,26 +432,52 @@ class DiscoveryClient extends pulumi.CustomResource {
     DiscoveryClientArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/discoveryClient:DiscoveryClient',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:migrationcenter/discoveryClient:DiscoveryClient',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     discoveryClientId = registerOutput<String>('discoveryClientId');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<DiscoveryClientError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiscoveryClientError>(guardedValue, (value) => DiscoveryClientError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<DiscoveryClientError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiscoveryClientError.fromMap),
+      ),
+    );
     expireTime = registerOutput<String>('expireTime');
     heartbeatTime = registerOutput<String>('heartbeatTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     signalsEndpoint = registerOutput<String>('signalsEndpoint');
     source = registerOutput<String>('source');
@@ -459,25 +506,51 @@ class DiscoveryClient extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/discoveryClient:DiscoveryClient',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/discoveryClient:DiscoveryClient',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     discoveryClientId = registerOutput<String>('discoveryClientId');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<DiscoveryClientError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiscoveryClientError>(guardedValue, (value) => DiscoveryClientError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<DiscoveryClientError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiscoveryClientError.fromMap),
+      ),
+    );
     expireTime = registerOutput<String>('expireTime');
     heartbeatTime = registerOutput<String>('heartbeatTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     signalsEndpoint = registerOutput<String>('signalsEndpoint');
     source = registerOutput<String>('source');
@@ -494,7 +567,7 @@ class DiscoveryClient extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -502,15 +575,41 @@ class DiscoveryClient extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     discoveryClientId = registerOutput<String>('discoveryClientId');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<DiscoveryClientError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiscoveryClientError>(guardedValue, (value) => DiscoveryClientError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<DiscoveryClientError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DiscoveryClientError.fromMap),
+      ),
+    );
     expireTime = registerOutput<String>('expireTime');
     heartbeatTime = registerOutput<String>('heartbeatTime');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     signalsEndpoint = registerOutput<String>('signalsEndpoint');
     source = registerOutput<String>('source');

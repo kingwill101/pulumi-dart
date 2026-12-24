@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hl7_store_args.dart';
 import 'hl7_store_notification_config.dart';
 import 'hl7_store_notification_configs.dart';
@@ -1199,6 +1200,7 @@ class Hl7Store extends pulumi.CustomResource {
   /// Identifies the dataset addressed by this request. Must be in the format
   /// 'projects/{project}/locations/{location}/datasets/{dataset}'
   late final pulumi.Output<String> dataset;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1206,8 +1208,10 @@ class Hl7Store extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// User-supplied key-value pairs used to organize HL7v2 stores.
   /// Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must
   /// conform to the following PCRE regular expression: [\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}
@@ -1220,28 +1224,36 @@ class Hl7Store extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource name for the Hl7V2Store.
   /// ** Changing this property may recreate the Hl7v2 store (removing all data) **
   late final pulumi.Output<String> name;
+
   /// (Optional, Deprecated)
   /// A nested object resource.
   /// Structure is documented below.
   ///
   /// &gt; **Warning:** `notificationConfig` is deprecated and will be removed in a future major release. Use `notificationConfigs` instead.
   late final pulumi.Output<Hl7StoreNotificationConfig?> notificationConfig;
+
   /// A list of notification configs. Each configuration uses a filter to determine whether to publish a
   /// message (both Ingest & Create) on the corresponding notification destination. Only the message name
   /// is sent as part of the notification. Supplied by the client.
   /// Structure is documented below.
-  late final pulumi.Output<List<Hl7StoreNotificationConfigs>?> notificationConfigs;
+  late final pulumi.Output<List<Hl7StoreNotificationConfigs>?>
+  notificationConfigs;
+
   /// A nested object resource.
   /// Structure is documented below.
   late final pulumi.Output<Hl7StoreParserConfig> parserConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Determines whether duplicate messages are allowed.
   late final pulumi.Output<bool?> rejectDuplicateMessage;
+
   /// The fully qualified name of this dataset
   late final pulumi.Output<String> selfLink;
 
@@ -1254,21 +1266,56 @@ class Hl7Store extends pulumi.CustomResource {
     Hl7StoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/hl7Store:Hl7Store',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:healthcare/hl7Store:Hl7Store',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>('notificationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Hl7StoreNotificationConfigs>(guardedValue, (value) => Hl7StoreNotificationConfigs.fromMap((value as Map).cast<String, dynamic>())); });
-    parserConfig = registerOutput<Hl7StoreParserConfig>('parserConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreParserConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreNotificationConfig.fromMap),
+    );
+    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>(
+      'notificationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, Hl7StoreNotificationConfigs.fromMap),
+      ),
+    );
+    parserConfig = registerOutput<Hl7StoreParserConfig>(
+      'parserConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreParserConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rejectDuplicateMessage = registerOutput<bool?>('rejectDuplicateMessage');
     selfLink = registerOutput<String>('selfLink');
   }
@@ -1292,20 +1339,55 @@ class Hl7Store extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/hl7Store:Hl7Store',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:healthcare/hl7Store:Hl7Store',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>('notificationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Hl7StoreNotificationConfigs>(guardedValue, (value) => Hl7StoreNotificationConfigs.fromMap((value as Map).cast<String, dynamic>())); });
-    parserConfig = registerOutput<Hl7StoreParserConfig>('parserConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreParserConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreNotificationConfig.fromMap),
+    );
+    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>(
+      'notificationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, Hl7StoreNotificationConfigs.fromMap),
+      ),
+    );
+    parserConfig = registerOutput<Hl7StoreParserConfig>(
+      'parserConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreParserConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rejectDuplicateMessage = registerOutput<bool?>('rejectDuplicateMessage');
     selfLink = registerOutput<String>('selfLink');
   }
@@ -1317,18 +1399,53 @@ class Hl7Store extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>('notificationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Hl7StoreNotificationConfigs>(guardedValue, (value) => Hl7StoreNotificationConfigs.fromMap((value as Map).cast<String, dynamic>())); });
-    parserConfig = registerOutput<Hl7StoreParserConfig>('parserConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Hl7StoreParserConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    notificationConfig = registerOutput<Hl7StoreNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreNotificationConfig.fromMap),
+    );
+    notificationConfigs = registerOutput<List<Hl7StoreNotificationConfigs>?>(
+      'notificationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, Hl7StoreNotificationConfigs.fromMap),
+      ),
+    );
+    parserConfig = registerOutput<Hl7StoreParserConfig>(
+      'parserConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Hl7StoreParserConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rejectDuplicateMessage = registerOutput<bool?>('rejectDuplicateMessage');
     selfLink = registerOutput<String>('selfLink');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_autonomous_vm_cluster_args.dart';
 import 'cloud_autonomous_vm_cluster_maintenance_window.dart';
 import 'cloud_autonomous_vm_cluster_state.dart';
@@ -592,109 +593,162 @@ import 'cloud_autonomous_vm_cluster_timeouts.dart';
 class CloudAutonomousVmCluster extends pulumi.CustomResource {
   /// ARN for the Exadata infrastructure.
   late final pulumi.Output<String> arn;
+
   /// Progress of the current operation on the Autonomous VM cluster, as a percentage.
   late final pulumi.Output<double> autonomousDataStoragePercentage;
+
   /// Data storage size allocated for Autonomous Databases in the Autonomous VM cluster, in TB. Changing this will force terraform to create new resource.
   late final pulumi.Output<double> autonomousDataStorageSizeInTbs;
+
   /// Available data storage space for Autonomous Databases in the Autonomous VM cluster, in TB.
   late final pulumi.Output<double> availableAutonomousDataStorageSizeInTbs;
+
   /// Number of Autonomous CDBs that you can create with the currently available storage.
   late final pulumi.Output<int> availableContainerDatabases;
+
   /// Number of CPU cores available for allocation to Autonomous Databases.
   late final pulumi.Output<double> availableCpus;
+
   /// Exadata infrastructure ARN. Changing this will force Terraform to create a new resource. Either the combination of `cloudExadataInfrastructureId` and `odbNetworkId` or `cloudExadataInfrastructureArn` and `odbNetworkArn` must be used.
   late final pulumi.Output<String> cloudExadataInfrastructureArn;
+
   /// Exadata infrastructure ID. Changing this will force Terraform to create a new resource. Either the combination of `cloudExadataInfrastructureId` and `odbNetworkId` or `cloudExadataInfrastructureArn` and `odbNetworkArn` must be used.
   late final pulumi.Output<String> cloudExadataInfrastructureId;
+
   /// Compute model of the Autonomous VM cluster: ECPU or OCPU.
   late final pulumi.Output<String> computeModel;
+
   /// Total number of CPU cores in the Autonomous VM cluster.
   late final pulumi.Output<int> cpuCoreCount;
+
   /// Number of CPU cores enabled per node in the Autonomous VM cluster. Changing this will force terraform to create new resource.
   late final pulumi.Output<int> cpuCoreCountPerNode;
+
   /// Percentage of total CPU cores currently in use in the Autonomous VM cluster.
   late final pulumi.Output<double> cpuPercentage;
+
   /// Date and time when the Autonomous VM cluster was created.
   late final pulumi.Output<String> createdAt;
+
   /// Total data storage allocated to the Autonomous VM cluster, in GB.
   late final pulumi.Output<double> dataStorageSizeInGbs;
+
   /// Total data storage allocated to the Autonomous VM cluster, in TB.
   late final pulumi.Output<double> dataStorageSizeInTbs;
+
   /// Database servers in the Autonomous VM cluster. Changing this will force terraform to create new resource.
   late final pulumi.Output<List<String>> dbServers;
+
   /// Description of the Autonomous VM cluster.
   late final pulumi.Output<String?> description;
+
   /// Display name of the Autonomous VM cluster. Changing this will force terraform to create new resource.
   late final pulumi.Output<String> displayName;
+
   /// Domain name of the Autonomous VM cluster.
   late final pulumi.Output<String> domain;
+
   /// Minimum value to which you can scale down the Exadata storage, in TB.
   late final pulumi.Output<double> exadataStorageInTbsLowestScaledValue;
+
   /// Hostname of the Autonomous VM cluster.
   late final pulumi.Output<String> hostname;
+
   /// Whether mutual TLS (mTLS) authentication is enabled for the Autonomous VM cluster. Changing this will force terraform to create new resource.
   late final pulumi.Output<bool> isMtlsEnabledVmCluster;
+
   /// License model for the Autonomous VM cluster. Valid values are LICENSE_INCLUDED or BRING_YOUR_OWN_LICENSE. Changing this will force terraform to create new resource.
   late final pulumi.Output<String> licenseModel;
+
   /// Maintenance window of the Autonomous VM cluster. Changing this will force terraform to create new resource.
-  late final pulumi.Output<CloudAutonomousVmClusterMaintenanceWindow> maintenanceWindow;
+  late final pulumi.Output<CloudAutonomousVmClusterMaintenanceWindow>
+  maintenanceWindow;
+
   /// Minimum value to which you can scale down the maximum number of Autonomous CDBs.
   late final pulumi.Output<int> maxAcdsLowestScaledValue;
+
   /// Amount of memory allocated per Oracle Compute Unit, in GB. Changing this will force terraform to create new resource.
   late final pulumi.Output<int> memoryPerOracleComputeUnitInGbs;
+
   /// Total amount of memory allocated to the Autonomous VM cluster, in gigabytes(GB).
   late final pulumi.Output<int> memorySizeInGbs;
+
   /// Number of database server nodes in the Autonomous VM cluster.
   late final pulumi.Output<int> nodeCount;
+
   /// Number of Autonomous CDBs that can't be provisioned because of resource constraints.
   late final pulumi.Output<int> nonProvisionableAutonomousContainerDatabases;
+
   /// Name of the OCI resource anchor associated with this Autonomous VM cluster.
   late final pulumi.Output<String> ociResourceAnchorName;
+
   /// URL for accessing the OCI console page for this Autonomous VM cluster.
   late final pulumi.Output<String> ociUrl;
+
   /// Oracle Cloud Identifier (OCID) of the Autonomous VM cluster.
   late final pulumi.Output<String> ocid;
+
   /// ARN of the ODB network associated with this Autonomous VM Cluster. Changing this will force Terraform to create a new resource. Either the combination of `cloudExadataInfrastructureId` and `odbNetworkId` or `cloudExadataInfrastructureArn` and `odbNetworkArn` must be used.
   late final pulumi.Output<String> odbNetworkArn;
+
   /// Unique identifier of the ODB network associated with this Autonomous VM Cluster. Changing this will force Terraform to create a new resource. Changing this will create a new resource. Either the combination of `cloudExadataInfrastructureId` and `odbNetworkId` or `cloudExadataInfrastructureArn` and `odbNetworkArn` must be used.
   late final pulumi.Output<String> odbNetworkId;
+
   /// Local node storage allocated to the Autonomous VM cluster, in gigabytes (GB).
   late final pulumi.Output<int> odbNodeStorageSizeInGbs;
+
   /// Progress of the current operation on the Autonomous VM cluster, as a percentage.
   late final pulumi.Output<double> percentProgress;
+
   /// Number of Autonomous CDBs that can be provisioned in the Autonomous VM cluster.
   late final pulumi.Output<int> provisionableAutonomousContainerDatabases;
+
   /// Number of Autonomous CDBs currently provisioned in the Autonomous VM cluster.
   late final pulumi.Output<int> provisionedAutonomousContainerDatabases;
+
   /// Number of CPUs provisioned in the Autonomous VM cluster.
   late final pulumi.Output<double> provisionedCpus;
+
   /// Number of CPU cores that can be reclaimed from terminated or scaled-down Autonomous Databases.
   late final pulumi.Output<double> reclaimableCpus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Number of CPU cores reserved for system operations and redundancy.
   late final pulumi.Output<double> reservedCpus;
+
   /// SCAN listener port for non-TLS (TCP) protocol. The default is 1521. Changing this will force terraform to create new resource.
   late final pulumi.Output<int> scanListenerPortNonTls;
+
   /// SCAN listener port for TLS (TCP) protocol. The default is 2484. Changing this will force terraform to create new resource.
   late final pulumi.Output<int> scanListenerPortTls;
+
   /// Shape of the Exadata infrastructure for the Autonomous VM cluster.
   late final pulumi.Output<String> shape;
+
   /// Status of the Autonomous VM cluster. Possible values include CREATING, AVAILABLE, UPDATING, DELETING, DELETED, FAILED.
   late final pulumi.Output<String> status;
+
   /// Additional information about the current status of the Autonomous VM cluster.
   late final pulumi.Output<String> statusReason;
+
   /// Map of tags to assign to the exadata infrastructure. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Combined set of user-defined and provider-defined tags.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Expiration date and time of the database SSL certificate.
   late final pulumi.Output<String> timeDatabaseSslCertificateExpires;
+
   /// Expiration date and time of the ORDS certificate.
   late final pulumi.Output<String> timeOrdsCertificateExpires;
+
   /// Time zone of the Autonomous VM cluster. Changing this will force terraform to create new resource.
   late final pulumi.Output<String> timeZone;
   late final pulumi.Output<CloudAutonomousVmClusterTimeouts?> timeouts;
+
   /// Total number of Autonomous Container Databases that can be created with the allocated local storage. Changing this will force terraform to create new resource.
   ///
   /// The following arguments are optional:
@@ -709,19 +763,31 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     CloudAutonomousVmClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/cloudAutonomousVmCluster:CloudAutonomousVmCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:odb/cloudAutonomousVmCluster:CloudAutonomousVmCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autonomousDataStoragePercentage = registerOutput<double>('autonomousDataStoragePercentage');
-    autonomousDataStorageSizeInTbs = registerOutput<double>('autonomousDataStorageSizeInTbs');
-    availableAutonomousDataStorageSizeInTbs = registerOutput<double>('availableAutonomousDataStorageSizeInTbs');
-    availableContainerDatabases = registerOutput<int>('availableContainerDatabases');
+    autonomousDataStoragePercentage = registerOutput<double>(
+      'autonomousDataStoragePercentage',
+    );
+    autonomousDataStorageSizeInTbs = registerOutput<double>(
+      'autonomousDataStorageSizeInTbs',
+    );
+    availableAutonomousDataStorageSizeInTbs = registerOutput<double>(
+      'availableAutonomousDataStorageSizeInTbs',
+    );
+    availableContainerDatabases = registerOutput<int>(
+      'availableContainerDatabases',
+    );
     availableCpus = registerOutput<double>('availableCpus');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     cpuCoreCountPerNode = registerOutput<int>('cpuCoreCountPerNode');
@@ -729,20 +795,39 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     dataStorageSizeInGbs = registerOutput<double>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
-    exadataStorageInTbsLowestScaledValue = registerOutput<double>('exadataStorageInTbsLowestScaledValue');
+    exadataStorageInTbsLowestScaledValue = registerOutput<double>(
+      'exadataStorageInTbsLowestScaledValue',
+    );
     hostname = registerOutput<String>('hostname');
     isMtlsEnabledVmCluster = registerOutput<bool>('isMtlsEnabledVmCluster');
     licenseModel = registerOutput<String>('licenseModel');
-    maintenanceWindow = registerOutput<CloudAutonomousVmClusterMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow =
+        registerOutput<CloudAutonomousVmClusterMaintenanceWindow>(
+          'maintenanceWindow',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CloudAutonomousVmClusterMaintenanceWindow.fromMap,
+          ),
+        );
     maxAcdsLowestScaledValue = registerOutput<int>('maxAcdsLowestScaledValue');
-    memoryPerOracleComputeUnitInGbs = registerOutput<int>('memoryPerOracleComputeUnitInGbs');
+    memoryPerOracleComputeUnitInGbs = registerOutput<int>(
+      'memoryPerOracleComputeUnitInGbs',
+    );
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
     nodeCount = registerOutput<int>('nodeCount');
-    nonProvisionableAutonomousContainerDatabases = registerOutput<int>('nonProvisionableAutonomousContainerDatabases');
+    nonProvisionableAutonomousContainerDatabases = registerOutput<int>(
+      'nonProvisionableAutonomousContainerDatabases',
+    );
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
     ocid = registerOutput<String>('ocid');
@@ -750,8 +835,12 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     odbNetworkId = registerOutput<String>('odbNetworkId');
     odbNodeStorageSizeInGbs = registerOutput<int>('odbNodeStorageSizeInGbs');
     percentProgress = registerOutput<double>('percentProgress');
-    provisionableAutonomousContainerDatabases = registerOutput<int>('provisionableAutonomousContainerDatabases');
-    provisionedAutonomousContainerDatabases = registerOutput<int>('provisionedAutonomousContainerDatabases');
+    provisionableAutonomousContainerDatabases = registerOutput<int>(
+      'provisionableAutonomousContainerDatabases',
+    );
+    provisionedAutonomousContainerDatabases = registerOutput<int>(
+      'provisionedAutonomousContainerDatabases',
+    );
     provisionedCpus = registerOutput<double>('provisionedCpus');
     reclaimableCpus = registerOutput<double>('reclaimableCpus');
     region = registerOutput<String>('region');
@@ -761,12 +850,34 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     shape = registerOutput<String>('shape');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeDatabaseSslCertificateExpires = registerOutput<String>('timeDatabaseSslCertificateExpires');
-    timeOrdsCertificateExpires = registerOutput<String>('timeOrdsCertificateExpires');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeDatabaseSslCertificateExpires = registerOutput<String>(
+      'timeDatabaseSslCertificateExpires',
+    );
+    timeOrdsCertificateExpires = registerOutput<String>(
+      'timeOrdsCertificateExpires',
+    );
     timeZone = registerOutput<String>('timeZone');
-    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudAutonomousVmClusterTimeouts.fromMap,
+      ),
+    );
     totalContainerDatabases = registerOutput<int>('totalContainerDatabases');
   }
 
@@ -789,19 +900,31 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/cloudAutonomousVmCluster:CloudAutonomousVmCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:odb/cloudAutonomousVmCluster:CloudAutonomousVmCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autonomousDataStoragePercentage = registerOutput<double>('autonomousDataStoragePercentage');
-    autonomousDataStorageSizeInTbs = registerOutput<double>('autonomousDataStorageSizeInTbs');
-    availableAutonomousDataStorageSizeInTbs = registerOutput<double>('availableAutonomousDataStorageSizeInTbs');
-    availableContainerDatabases = registerOutput<int>('availableContainerDatabases');
+    autonomousDataStoragePercentage = registerOutput<double>(
+      'autonomousDataStoragePercentage',
+    );
+    autonomousDataStorageSizeInTbs = registerOutput<double>(
+      'autonomousDataStorageSizeInTbs',
+    );
+    availableAutonomousDataStorageSizeInTbs = registerOutput<double>(
+      'availableAutonomousDataStorageSizeInTbs',
+    );
+    availableContainerDatabases = registerOutput<int>(
+      'availableContainerDatabases',
+    );
     availableCpus = registerOutput<double>('availableCpus');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     cpuCoreCountPerNode = registerOutput<int>('cpuCoreCountPerNode');
@@ -809,20 +932,39 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     dataStorageSizeInGbs = registerOutput<double>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
-    exadataStorageInTbsLowestScaledValue = registerOutput<double>('exadataStorageInTbsLowestScaledValue');
+    exadataStorageInTbsLowestScaledValue = registerOutput<double>(
+      'exadataStorageInTbsLowestScaledValue',
+    );
     hostname = registerOutput<String>('hostname');
     isMtlsEnabledVmCluster = registerOutput<bool>('isMtlsEnabledVmCluster');
     licenseModel = registerOutput<String>('licenseModel');
-    maintenanceWindow = registerOutput<CloudAutonomousVmClusterMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow =
+        registerOutput<CloudAutonomousVmClusterMaintenanceWindow>(
+          'maintenanceWindow',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CloudAutonomousVmClusterMaintenanceWindow.fromMap,
+          ),
+        );
     maxAcdsLowestScaledValue = registerOutput<int>('maxAcdsLowestScaledValue');
-    memoryPerOracleComputeUnitInGbs = registerOutput<int>('memoryPerOracleComputeUnitInGbs');
+    memoryPerOracleComputeUnitInGbs = registerOutput<int>(
+      'memoryPerOracleComputeUnitInGbs',
+    );
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
     nodeCount = registerOutput<int>('nodeCount');
-    nonProvisionableAutonomousContainerDatabases = registerOutput<int>('nonProvisionableAutonomousContainerDatabases');
+    nonProvisionableAutonomousContainerDatabases = registerOutput<int>(
+      'nonProvisionableAutonomousContainerDatabases',
+    );
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
     ocid = registerOutput<String>('ocid');
@@ -830,8 +972,12 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     odbNetworkId = registerOutput<String>('odbNetworkId');
     odbNodeStorageSizeInGbs = registerOutput<int>('odbNodeStorageSizeInGbs');
     percentProgress = registerOutput<double>('percentProgress');
-    provisionableAutonomousContainerDatabases = registerOutput<int>('provisionableAutonomousContainerDatabases');
-    provisionedAutonomousContainerDatabases = registerOutput<int>('provisionedAutonomousContainerDatabases');
+    provisionableAutonomousContainerDatabases = registerOutput<int>(
+      'provisionableAutonomousContainerDatabases',
+    );
+    provisionedAutonomousContainerDatabases = registerOutput<int>(
+      'provisionedAutonomousContainerDatabases',
+    );
     provisionedCpus = registerOutput<double>('provisionedCpus');
     reclaimableCpus = registerOutput<double>('reclaimableCpus');
     region = registerOutput<String>('region');
@@ -841,12 +987,34 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     shape = registerOutput<String>('shape');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeDatabaseSslCertificateExpires = registerOutput<String>('timeDatabaseSslCertificateExpires');
-    timeOrdsCertificateExpires = registerOutput<String>('timeOrdsCertificateExpires');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeDatabaseSslCertificateExpires = registerOutput<String>(
+      'timeDatabaseSslCertificateExpires',
+    );
+    timeOrdsCertificateExpires = registerOutput<String>(
+      'timeOrdsCertificateExpires',
+    );
     timeZone = registerOutput<String>('timeZone');
-    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudAutonomousVmClusterTimeouts.fromMap,
+      ),
+    );
     totalContainerDatabases = registerOutput<int>('totalContainerDatabases');
   }
 
@@ -860,13 +1028,25 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autonomousDataStoragePercentage = registerOutput<double>('autonomousDataStoragePercentage');
-    autonomousDataStorageSizeInTbs = registerOutput<double>('autonomousDataStorageSizeInTbs');
-    availableAutonomousDataStorageSizeInTbs = registerOutput<double>('availableAutonomousDataStorageSizeInTbs');
-    availableContainerDatabases = registerOutput<int>('availableContainerDatabases');
+    autonomousDataStoragePercentage = registerOutput<double>(
+      'autonomousDataStoragePercentage',
+    );
+    autonomousDataStorageSizeInTbs = registerOutput<double>(
+      'autonomousDataStorageSizeInTbs',
+    );
+    availableAutonomousDataStorageSizeInTbs = registerOutput<double>(
+      'availableAutonomousDataStorageSizeInTbs',
+    );
+    availableContainerDatabases = registerOutput<int>(
+      'availableContainerDatabases',
+    );
     availableCpus = registerOutput<double>('availableCpus');
-    cloudExadataInfrastructureArn = registerOutput<String>('cloudExadataInfrastructureArn');
-    cloudExadataInfrastructureId = registerOutput<String>('cloudExadataInfrastructureId');
+    cloudExadataInfrastructureArn = registerOutput<String>(
+      'cloudExadataInfrastructureArn',
+    );
+    cloudExadataInfrastructureId = registerOutput<String>(
+      'cloudExadataInfrastructureId',
+    );
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     cpuCoreCountPerNode = registerOutput<int>('cpuCoreCountPerNode');
@@ -874,20 +1054,39 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     dataStorageSizeInGbs = registerOutput<double>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
-    dbServers = registerOutput<List<String>>('dbServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dbServers = registerOutput<List<String>>(
+      'dbServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     domain = registerOutput<String>('domain');
-    exadataStorageInTbsLowestScaledValue = registerOutput<double>('exadataStorageInTbsLowestScaledValue');
+    exadataStorageInTbsLowestScaledValue = registerOutput<double>(
+      'exadataStorageInTbsLowestScaledValue',
+    );
     hostname = registerOutput<String>('hostname');
     isMtlsEnabledVmCluster = registerOutput<bool>('isMtlsEnabledVmCluster');
     licenseModel = registerOutput<String>('licenseModel');
-    maintenanceWindow = registerOutput<CloudAutonomousVmClusterMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow =
+        registerOutput<CloudAutonomousVmClusterMaintenanceWindow>(
+          'maintenanceWindow',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CloudAutonomousVmClusterMaintenanceWindow.fromMap,
+          ),
+        );
     maxAcdsLowestScaledValue = registerOutput<int>('maxAcdsLowestScaledValue');
-    memoryPerOracleComputeUnitInGbs = registerOutput<int>('memoryPerOracleComputeUnitInGbs');
+    memoryPerOracleComputeUnitInGbs = registerOutput<int>(
+      'memoryPerOracleComputeUnitInGbs',
+    );
     memorySizeInGbs = registerOutput<int>('memorySizeInGbs');
     nodeCount = registerOutput<int>('nodeCount');
-    nonProvisionableAutonomousContainerDatabases = registerOutput<int>('nonProvisionableAutonomousContainerDatabases');
+    nonProvisionableAutonomousContainerDatabases = registerOutput<int>(
+      'nonProvisionableAutonomousContainerDatabases',
+    );
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
     ocid = registerOutput<String>('ocid');
@@ -895,8 +1094,12 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     odbNetworkId = registerOutput<String>('odbNetworkId');
     odbNodeStorageSizeInGbs = registerOutput<int>('odbNodeStorageSizeInGbs');
     percentProgress = registerOutput<double>('percentProgress');
-    provisionableAutonomousContainerDatabases = registerOutput<int>('provisionableAutonomousContainerDatabases');
-    provisionedAutonomousContainerDatabases = registerOutput<int>('provisionedAutonomousContainerDatabases');
+    provisionableAutonomousContainerDatabases = registerOutput<int>(
+      'provisionableAutonomousContainerDatabases',
+    );
+    provisionedAutonomousContainerDatabases = registerOutput<int>(
+      'provisionedAutonomousContainerDatabases',
+    );
     provisionedCpus = registerOutput<double>('provisionedCpus');
     reclaimableCpus = registerOutput<double>('reclaimableCpus');
     region = registerOutput<String>('region');
@@ -906,12 +1109,34 @@ class CloudAutonomousVmCluster extends pulumi.CustomResource {
     shape = registerOutput<String>('shape');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeDatabaseSslCertificateExpires = registerOutput<String>('timeDatabaseSslCertificateExpires');
-    timeOrdsCertificateExpires = registerOutput<String>('timeOrdsCertificateExpires');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeDatabaseSslCertificateExpires = registerOutput<String>(
+      'timeDatabaseSslCertificateExpires',
+    );
+    timeOrdsCertificateExpires = registerOutput<String>(
+      'timeOrdsCertificateExpires',
+    );
     timeZone = registerOutput<String>('timeZone');
-    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudAutonomousVmClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CloudAutonomousVmClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CloudAutonomousVmClusterTimeouts.fromMap,
+      ),
+    );
     totalContainerDatabases = registerOutput<int>('totalContainerDatabases');
   }
 }

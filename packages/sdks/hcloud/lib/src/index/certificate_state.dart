@@ -3,42 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Certificate resources.
-class CertificateState {
-  final pulumi.Input<String?>? certificate;
-  final pulumi.Input<String?>? created;
-  final pulumi.Input<List<String>?>? domainNames;
-  final pulumi.Input<String?>? fingerprint;
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? notValidAfter;
-  final pulumi.Input<String?>? notValidBefore;
-  final pulumi.Input<String?>? privateKey;
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [CertificateState].
-  /// [certificate] Optional.
-  /// [created] Optional.
-  /// [domainNames] Optional.
-  /// [fingerprint] Optional.
-  /// [labels] Optional.
-  /// [name] Optional.
-  /// [notValidAfter] Optional.
-  /// [notValidBefore] Optional.
-  /// [privateKey] Optional.
-  /// [type] Optional.
-  const CertificateState({
-    this.certificate,
-    this.created,
-    this.domainNames,
-    this.fingerprint,
-    this.labels,
-    this.name,
-    this.notValidAfter,
-    this.notValidBefore,
-    this.privateKey,
-    this.type,
-  });
-
+class const CertificateState({
+  final pulumi.Input<String?>? certificate,
+  final pulumi.Input<String?>? created,
+  final pulumi.Input<List<String>?>? domainNames,
+  final pulumi.Input<String?>? fingerprint,
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? notValidAfter,
+  final pulumi.Input<String?>? notValidBefore,
+  final pulumi.Input<String?>? privateKey,
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificate': ?certificate,
@@ -54,18 +30,39 @@ class CertificateState {
     };
   }
 
-  factory CertificateState.fromMap(Map<String, dynamic> map) {
-    return CertificateState(
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainNames: (() { final guardedValue = map['domainNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notValidAfter: (() { final guardedValue = map['notValidAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notValidBefore: (() { final guardedValue = map['notValidBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificate: pulumi.decodeOptionalInput(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeString),
+      domainNames: pulumi.decodeOptionalInput(
+        map['domainNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      fingerprint: pulumi.decodeOptionalInput(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      notValidAfter: pulumi.decodeOptionalInput(
+        map['notValidAfter'],
+        pulumi.decodeString,
+      ),
+      notValidBefore: pulumi.decodeOptionalInput(
+        map['notValidBefore'],
+        pulumi.decodeString,
+      ),
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

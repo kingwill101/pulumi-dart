@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSlotAuthSettingsActiveDirectory {
+class const WindowsWebAppSlotAuthSettingsActiveDirectory({
   /// Specifies a list of Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
   ///
   /// &gt; **Note:** The `clientId` value is always considered an allowed audience, so should not be included.
-  final pulumi.Input<List<String>?>? allowedAudiences;
+  final pulumi.Input<List<String>?>? allowedAudiences,
+
   /// The ID of the Client to use to authenticate with Azure Active Directory.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The Client Secret for the Client ID. Cannot be used with `clientSecretSettingName`.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// The App Setting name that contains the client secret of the Client. Cannot be used with `clientSecret`.
-  final pulumi.Input<String?>? clientSecretSettingName;
-
-  /// Creates a new [WindowsWebAppSlotAuthSettingsActiveDirectory].
-  /// [allowedAudiences] Specifies a list of Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
-  /// [clientId] The ID of the Client to use to authenticate with Azure Active Directory.
-  /// [clientSecret] The Client Secret for the Client ID. Cannot be used with `clientSecretSettingName`.
-  /// [clientSecretSettingName] The App Setting name that contains the client secret of the Client. Cannot be used with `clientSecret`.
-  const WindowsWebAppSlotAuthSettingsActiveDirectory({
-    this.allowedAudiences,
-    required this.clientId,
-    this.clientSecret,
-    this.clientSecretSettingName,
-  });
-
+  final pulumi.Input<String?>? clientSecretSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAudiences': ?allowedAudiences,
@@ -35,12 +26,21 @@ class WindowsWebAppSlotAuthSettingsActiveDirectory {
     };
   }
 
-  factory WindowsWebAppSlotAuthSettingsActiveDirectory.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSlotAuthSettingsActiveDirectory(
-      allowedAudiences: (() { final guardedValue = map['allowedAudiences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecretSettingName: (() { final guardedValue = map['clientSecretSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAudiences: pulumi.decodeOptionalInput(
+        map['allowedAudiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      clientSecretSettingName: pulumi.decodeOptionalInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TransitGatewayRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_transit_gateway_registration_transit_gateway_registration_args_doc}
-class TransitGatewayRegistrationArgs {
+class const TransitGatewayRegistrationArgs({
   /// ID of the Global Network to register to.
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// ARN of the Transit Gateway to register.
-  final pulumi.Input<String> transitGatewayArn;
-
-  /// Creates a new [TransitGatewayRegistrationArgs].
-  /// [globalNetworkId] ID of the Global Network to register to.
-  /// [transitGatewayArn] ARN of the Transit Gateway to register.
-  const TransitGatewayRegistrationArgs({
-    required this.globalNetworkId,
-    required this.transitGatewayArn,
-  });
-
+  required final pulumi.Input<String> transitGatewayArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalNetworkId': globalNetworkId,
@@ -27,10 +20,16 @@ class TransitGatewayRegistrationArgs {
     };
   }
 
-  factory TransitGatewayRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return TransitGatewayRegistrationArgs(
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      transitGatewayArn: pulumi.Input.fromValue(map['transitGatewayArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      transitGatewayArn: pulumi.decodeInput(
+        map['transitGatewayArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

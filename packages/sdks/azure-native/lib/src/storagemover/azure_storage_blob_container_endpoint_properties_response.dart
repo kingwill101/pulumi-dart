@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of Azure Storage blob container endpoint.
-class AzureStorageBlobContainerEndpointPropertiesResponse {
+class const AzureStorageBlobContainerEndpointPropertiesResponse({
   /// The name of the Storage blob container that is the target destination.
-  final pulumi.Input<String> blobContainerName;
+  required final pulumi.Input<String> blobContainerName,
+
   /// A description for the Endpoint.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Endpoint resource type.
   /// Expected value is 'AzureStorageBlobContainer'.
-  final pulumi.Input<String> endpointType;
+  required final pulumi.Input<String> endpointType,
+
   /// The provisioning state of this resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The Azure Resource ID of the storage account that is the target destination.
-  final pulumi.Input<String> storageAccountResourceId;
-
-  /// Creates a new [AzureStorageBlobContainerEndpointPropertiesResponse].
-  /// [blobContainerName] The name of the Storage blob container that is the target destination.
-  /// [description] A description for the Endpoint.
-  /// [endpointType] The Endpoint resource type.
-  /// [provisioningState] The provisioning state of this resource.
-  /// [storageAccountResourceId] The Azure Resource ID of the storage account that is the target destination.
-  const AzureStorageBlobContainerEndpointPropertiesResponse({
-    required this.blobContainerName,
-    this.description,
-    required this.endpointType,
-    required this.provisioningState,
-    required this.storageAccountResourceId,
-  });
-
+  required final pulumi.Input<String> storageAccountResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blobContainerName': blobContainerName,
@@ -40,13 +30,28 @@ class AzureStorageBlobContainerEndpointPropertiesResponse {
     };
   }
 
-  factory AzureStorageBlobContainerEndpointPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AzureStorageBlobContainerEndpointPropertiesResponse(
-      blobContainerName: pulumi.Input.fromValue(map['blobContainerName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointType: pulumi.Input.fromValue(map['endpointType'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      storageAccountResourceId: pulumi.Input.fromValue(map['storageAccountResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobContainerName: pulumi.decodeInput(
+        map['blobContainerName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endpointType: pulumi.decodeInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      storageAccountResourceId: pulumi.decodeInput(
+        map['storageAccountResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTriggerGithubPullRequest {
+class const GetTriggerGithubPullRequest({
   /// Regex of branches to match.
-  final pulumi.Input<String> branch;
+  required final pulumi.Input<String> branch,
+
   /// Whether to block builds on a "/gcbrun" comment from a repository owner or collaborator. Possible values: ["COMMENTS_DISABLED", "COMMENTS_ENABLED", "COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY"]
-  final pulumi.Input<String> commentControl;
+  required final pulumi.Input<String> commentControl,
+
   /// If true, branches that do NOT match the gitRef will trigger a build.
-  final pulumi.Input<bool> invertRegex;
-
-  /// Creates a new [GetTriggerGithubPullRequest].
-  /// [branch] Regex of branches to match.
-  /// [commentControl] Whether to block builds on a "/gcbrun" comment from a repository owner or collaborator. Possible values: ["COMMENTS_DISABLED", "COMMENTS_ENABLED", "COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY"]
-  /// [invertRegex] If true, branches that do NOT match the gitRef will trigger a build.
-  const GetTriggerGithubPullRequest({
-    required this.branch,
-    required this.commentControl,
-    required this.invertRegex,
-  });
-
+  required final pulumi.Input<bool> invertRegex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branch': branch,
@@ -28,11 +20,14 @@ class GetTriggerGithubPullRequest {
     };
   }
 
-  factory GetTriggerGithubPullRequest.fromMap(Map<String, dynamic> map) {
-    return GetTriggerGithubPullRequest(
-      branch: pulumi.Input.fromValue(map['branch'] as String),
-      commentControl: pulumi.Input.fromValue(map['commentControl'] as String),
-      invertRegex: pulumi.Input.fromValue(map['invertRegex'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeInput(map['branch'], pulumi.decodeString),
+      commentControl: pulumi.decodeInput(
+        map['commentControl'],
+        pulumi.decodeString,
+      ),
+      invertRegex: pulumi.decodeInput(map['invertRegex'], pulumi.decodeBool),
     );
   }
 }

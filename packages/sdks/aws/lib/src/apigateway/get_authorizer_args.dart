@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizer.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_get_authorizer_get_authorizer_args_doc}
-class GetAuthorizerArgs {
+class const GetAuthorizerArgs({
   /// Authorizer identifier.
-  final pulumi.Input<String> authorizerId;
+  required final pulumi.Input<String> authorizerId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated REST API.
-  final pulumi.Input<String> restApiId;
-
-  /// Creates a new [GetAuthorizerArgs].
-  /// [authorizerId] Authorizer identifier.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApiId] ID of the associated REST API.
-  const GetAuthorizerArgs({
-    required this.authorizerId,
-    this.region,
-    required this.restApiId,
-  });
-
+  required final pulumi.Input<String> restApiId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizerId': authorizerId,
@@ -32,11 +24,14 @@ class GetAuthorizerArgs {
     };
   }
 
-  factory GetAuthorizerArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizerArgs(
-      authorizerId: pulumi.Input.fromValue(map['authorizerId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApiId: pulumi.Input.fromValue(map['restApiId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizerId: pulumi.decodeInput(
+        map['authorizerId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApiId: pulumi.decodeInput(map['restApiId'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch {
-  final pulumi.Input<String> exact;
-
-  /// Creates a new [GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch].
-  /// [exact] Required.
-  const GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch({
-    required this.exact,
-  });
-
+class const GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch({
+  required final pulumi.Input<String> exact,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exact': exact,
-    };
+    return <String, dynamic>{'exact': exact};
   }
 
-  factory GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch.fromMap(Map<String, dynamic> map) {
-    return GetGatewayRouteSpecHttpRouteMatchQueryParameterMatch(
-      exact: pulumi.Input.fromValue(map['exact'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(exact: pulumi.decodeInput(map['exact'], pulumi.decodeString));
   }
 }

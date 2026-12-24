@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authorized groundstation.
-class AuthorizedGroundstationResponse {
+class const AuthorizedGroundstationResponse({
   /// Date of authorization expiration.
-  final pulumi.Input<String> expirationDate;
+  required final pulumi.Input<String> expirationDate,
+
   /// Groundstation name.
-  final pulumi.Input<String> groundStation;
-
-  /// Creates a new [AuthorizedGroundstationResponse].
-  /// [expirationDate] Date of authorization expiration.
-  /// [groundStation] Groundstation name.
-  const AuthorizedGroundstationResponse({
-    required this.expirationDate,
-    required this.groundStation,
-  });
-
+  required final pulumi.Input<String> groundStation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationDate': expirationDate,
@@ -24,10 +17,16 @@ class AuthorizedGroundstationResponse {
     };
   }
 
-  factory AuthorizedGroundstationResponse.fromMap(Map<String, dynamic> map) {
-    return AuthorizedGroundstationResponse(
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      groundStation: pulumi.Input.fromValue(map['groundStation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      groundStation: pulumi.decodeInput(
+        map['groundStation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

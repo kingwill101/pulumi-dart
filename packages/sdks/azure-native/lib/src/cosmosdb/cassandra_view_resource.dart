@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cosmos DB Cassandra view resource object
-class CassandraViewResource {
+class const CassandraViewResource({
   /// Name of the Cosmos DB Cassandra view
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// View Definition of the Cosmos DB Cassandra view
-  final pulumi.Input<String> viewDefinition;
-
-  /// Creates a new [CassandraViewResource].
-  /// [id] Name of the Cosmos DB Cassandra view
-  /// [viewDefinition] View Definition of the Cosmos DB Cassandra view
-  const CassandraViewResource({
-    required this.id,
-    required this.viewDefinition,
-  });
-
+  required final pulumi.Input<String> viewDefinition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'viewDefinition': viewDefinition,
-    };
+    return <String, dynamic>{'id': id, 'viewDefinition': viewDefinition};
   }
 
-  factory CassandraViewResource.fromMap(Map<String, dynamic> map) {
-    return CassandraViewResource(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      viewDefinition: pulumi.Input.fromValue(map['viewDefinition'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      viewDefinition: pulumi.decodeInput(
+        map['viewDefinition'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

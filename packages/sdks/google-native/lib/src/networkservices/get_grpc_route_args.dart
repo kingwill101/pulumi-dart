@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGrpcRoute.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1_get_grpc_route_args_doc}
-class GetGrpcRouteArgs {
-  final pulumi.Input<String> grpcRouteId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGrpcRouteArgs].
-  /// [grpcRouteId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetGrpcRouteArgs({
-    required this.grpcRouteId,
-    required this.location,
-    this.project,
-  });
-
+class const GetGrpcRouteArgs({
+  required final pulumi.Input<String> grpcRouteId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grpcRouteId': grpcRouteId,
@@ -29,11 +19,11 @@ class GetGrpcRouteArgs {
     };
   }
 
-  factory GetGrpcRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetGrpcRouteArgs(
-      grpcRouteId: pulumi.Input.fromValue(map['grpcRouteId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grpcRouteId: pulumi.decodeInput(map['grpcRouteId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

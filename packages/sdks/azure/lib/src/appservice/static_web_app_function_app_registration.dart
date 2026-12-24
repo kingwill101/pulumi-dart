@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_web_app_function_app_registration_args.dart';
 import 'static_web_app_function_app_registration_state.dart';
 
@@ -428,6 +429,7 @@ class StaticWebAppFunctionAppRegistration extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Connecting a Function App resource to a Static Web App resource updates the Function App to use AuthV2 and configures the `azureStaticWebAppV2` which may need to be accounted for by the use of `ignoreChanges` depending on the existing `authSettingsV2` configuration of the target Function App.
   late final pulumi.Output<String> functionAppId;
+
   /// The ID of the Static Web App to register the Function App to as a backend. Changing this forces a new resource to be created.
   late final pulumi.Output<String> staticWebAppId;
 
@@ -440,11 +442,11 @@ class StaticWebAppFunctionAppRegistration extends pulumi.CustomResource {
     StaticWebAppFunctionAppRegistrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticWebAppFunctionAppRegistration:StaticWebAppFunctionAppRegistration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appservice/staticWebAppFunctionAppRegistration:StaticWebAppFunctionAppRegistration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     functionAppId = registerOutput<String>('functionAppId');
     staticWebAppId = registerOutput<String>('staticWebAppId');
   }
@@ -468,11 +470,11 @@ class StaticWebAppFunctionAppRegistration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticWebAppFunctionAppRegistration:StaticWebAppFunctionAppRegistration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/staticWebAppFunctionAppRegistration:StaticWebAppFunctionAppRegistration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     functionAppId = registerOutput<String>('functionAppId');
     staticWebAppId = registerOutput<String>('staticWebAppId');
   }

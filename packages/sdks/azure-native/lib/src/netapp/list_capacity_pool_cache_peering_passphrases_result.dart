@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listCapacityPoolCachePeeringPassphrases.
-class ListCapacityPoolCachePeeringPassphrasesResult {
+class const ListCapacityPoolCachePeeringPassphrasesResult({
   /// The cluster peering command.
-  final String? clusterPeeringCommand;
+  final String? clusterPeeringCommand,
+
   /// The cluster peering passphrase.
-  final String? clusterPeeringPassphrase;
+  final String? clusterPeeringPassphrase,
+
   /// The vserver peering command.
-  final String? vserverPeeringCommand;
-
-  /// Creates a new [ListCapacityPoolCachePeeringPassphrasesResult].
-  /// [clusterPeeringCommand] The cluster peering command.
-  /// [clusterPeeringPassphrase] The cluster peering passphrase.
-  /// [vserverPeeringCommand] The vserver peering command.
-  const ListCapacityPoolCachePeeringPassphrasesResult({
-    this.clusterPeeringCommand,
-    this.clusterPeeringPassphrase,
-    this.vserverPeeringCommand,
-  });
-
+  final String? vserverPeeringCommand,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterPeeringCommand': ?clusterPeeringCommand,
@@ -28,11 +21,20 @@ class ListCapacityPoolCachePeeringPassphrasesResult {
     };
   }
 
-  factory ListCapacityPoolCachePeeringPassphrasesResult.fromMap(Map<String, dynamic> map) {
-    return ListCapacityPoolCachePeeringPassphrasesResult(
-      clusterPeeringCommand: (() { final guardedValue = map['clusterPeeringCommand']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterPeeringPassphrase: (() { final guardedValue = map['clusterPeeringPassphrase']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vserverPeeringCommand: (() { final guardedValue = map['vserverPeeringCommand']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterPeeringCommand: pulumi.decodeOptional(
+        map['clusterPeeringCommand'],
+        pulumi.decodeString,
+      ),
+      clusterPeeringPassphrase: pulumi.decodeOptional(
+        map['clusterPeeringPassphrase'],
+        pulumi.decodeString,
+      ),
+      vserverPeeringCommand: pulumi.decodeOptional(
+        map['vserverPeeringCommand'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover {
+class const GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover({
   /// The ID of the object which will act as an approver.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The type of object acting as an approver. Possible options are `singleUser` and `groupMembers`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover].
-  /// [objectId] The ID of the object which will act as an approver.
-  /// [type] The type of object acting as an approver. Possible options are `singleUser` and `groupMembers`.
-  const GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover({
-    required this.objectId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectId': objectId,
-      'type': ?type,
-    };
+    return <String, dynamic>{'objectId': objectId, 'type': ?type};
   }
 
-  factory GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover.fromMap(Map<String, dynamic> map) {
-    return GroupRoleManagementPolicyActivationRulesApprovalStagePrimaryApprover(
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,41 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dbbackup_policy_properties_response.dart';
 
 /// Defines the SQL Backup data for a virtual instance for SAP.
-class SqlBackupDataResponse {
+class const SqlBackupDataResponse({
   /// Defines the policy properties for database backup.
-  final pulumi.Input<DBBackupPolicyPropertiesResponse> backupPolicy;
+  required final pulumi.Input<DBBackupPolicyPropertiesResponse> backupPolicy,
+
   /// The type of backup, VM, SQL or HANA.
   /// Expected value is 'SQL'.
-  final pulumi.Input<String> backupType;
+  required final pulumi.Input<String> backupType,
+
   /// The properties of the recovery services vault used for backup.
-  final pulumi.Input<dynamic> recoveryServicesVault;
-
-  /// Creates a new [SqlBackupDataResponse].
-  /// [backupPolicy] Defines the policy properties for database backup.
-  /// [backupType] The type of backup, VM, SQL or HANA.
-  /// [recoveryServicesVault] The properties of the recovery services vault used for backup.
-  const SqlBackupDataResponse({
-    required this.backupPolicy,
-    required this.backupType,
-    required this.recoveryServicesVault,
-  });
-
+  required final pulumi.Input<dynamic> recoveryServicesVault,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'backupPolicy': pulumi.Input.mapInputValue<DBBackupPolicyPropertiesResponse, Map<String, dynamic>>(backupPolicy, (value) => value.toMap()),
+      'backupPolicy':
+          pulumi.Input.mapInputValue<
+            DBBackupPolicyPropertiesResponse,
+            Map<String, dynamic>
+          >(backupPolicy, (value) => value.toMap()),
       'backupType': backupType,
       'recoveryServicesVault': recoveryServicesVault,
     };
   }
 
-  factory SqlBackupDataResponse.fromMap(Map<String, dynamic> map) {
-    return SqlBackupDataResponse(
-      backupPolicy: pulumi.Input.fromValue(DBBackupPolicyPropertiesResponse.fromMap((map['backupPolicy']! as Map).cast<String, dynamic>())),
-      backupType: pulumi.Input.fromValue(map['backupType'] as String),
-      recoveryServicesVault: pulumi.Input.fromValue(map['recoveryServicesVault']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupPolicy: pulumi.decodeObjectInput(
+        map['backupPolicy'],
+        DBBackupPolicyPropertiesResponse.fromMap,
+      ),
+      backupType: pulumi.decodeInput(map['backupType'], pulumi.decodeString),
+      recoveryServicesVault: pulumi.decodeInput(
+        map['recoveryServicesVault'],
+        (value) => value,
+      ),
     );
   }
 }

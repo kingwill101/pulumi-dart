@@ -1,48 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ai_search_token_filter.dart';
 
 /// Result data returned by getAiSearchToken.
-class GetAiSearchTokenResult {
-  final String? accountId;
-  final String? cfApiId;
-  final String? createdAt;
-  final String? createdBy;
-  final bool? enabled;
-  final GetAiSearchTokenFilter? filter;
+class const GetAiSearchTokenResult({
+  final String? accountId,
+  final String? cfApiId,
+  final String? createdAt,
+  final String? createdBy,
+  final bool? enabled,
+  final GetAiSearchTokenFilter? filter,
+
   /// The ID of this resource.
-  final String? id;
-  final bool? legacy;
-  final String? modifiedAt;
-  final String? modifiedBy;
-  final String? name;
-
-  /// Creates a new [GetAiSearchTokenResult].
-  /// [accountId] Optional.
-  /// [cfApiId] Optional.
-  /// [createdAt] Optional.
-  /// [createdBy] Optional.
-  /// [enabled] Optional.
-  /// [filter] Optional.
-  /// [id] The ID of this resource.
-  /// [legacy] Optional.
-  /// [modifiedAt] Optional.
-  /// [modifiedBy] Optional.
-  /// [name] Optional.
-  const GetAiSearchTokenResult({
-    this.accountId,
-    this.cfApiId,
-    this.createdAt,
-    this.createdBy,
-    this.enabled,
-    this.filter,
-    this.id,
-    this.legacy,
-    this.modifiedAt,
-    this.modifiedBy,
-    this.name,
-  });
-
+  final String? id,
+  final bool? legacy,
+  final String? modifiedAt,
+  final String? modifiedBy,
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -59,19 +36,22 @@ class GetAiSearchTokenResult {
     };
   }
 
-  factory GetAiSearchTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchTokenResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cfApiId: (() { final guardedValue = map['cfApiId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetAiSearchTokenFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      legacy: (() { final guardedValue = map['legacy']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedBy: (() { final guardedValue = map['modifiedBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      cfApiId: pulumi.decodeOptional(map['cfApiId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeOptional(map['createdBy'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetAiSearchTokenFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      legacy: pulumi.decodeOptional(map['legacy'], pulumi.decodeBool),
+      modifiedAt: pulumi.decodeOptional(map['modifiedAt'], pulumi.decodeString),
+      modifiedBy: pulumi.decodeOptional(map['modifiedBy'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

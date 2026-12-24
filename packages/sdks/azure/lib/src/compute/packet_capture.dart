@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'packet_capture_args.dart';
 import 'packet_capture_filter.dart';
 import 'packet_capture_state.dart';
@@ -823,18 +824,25 @@ import 'packet_capture_storage_location.dart';
 class PacketCapture extends pulumi.CustomResource {
   /// One or more `filter` blocks as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<PacketCaptureFilter>?> filters;
+
   /// The number of bytes captured per packet. The remaining bytes are truncated. Defaults to `0` (Entire Packet Captured). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumBytesPerPacket;
+
   /// Maximum size of the capture in Bytes. Defaults to `1073741824` (1GB). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumBytesPerSession;
+
   /// The maximum duration of the capture session in seconds. Defaults to `18000` (5 hours). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumCaptureDurationInSeconds;
+
   /// The name to use for this Network Packet Capture. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The resource ID of the Network Watcher. Changing this forces a new resource to be created.
   late final pulumi.Output<String> networkWatcherId;
+
   /// A `storageLocation` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<PacketCaptureStorageLocation> storageLocation;
+
   /// The resource ID of the target Virtual Machine to capture packets from. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineId;
 
@@ -847,18 +855,32 @@ class PacketCapture extends pulumi.CustomResource {
     PacketCaptureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/packetCapture:PacketCapture',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    filters = registerOutput<List<PacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PacketCaptureFilter>(guardedValue, (value) => PacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/packetCapture:PacketCapture',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    filters = registerOutput<List<PacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PacketCaptureFilter.fromMap),
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<PacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<PacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketCaptureStorageLocation.fromMap,
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -881,18 +903,32 @@ class PacketCapture extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/packetCapture:PacketCapture',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    filters = registerOutput<List<PacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PacketCaptureFilter>(guardedValue, (value) => PacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/packetCapture:PacketCapture',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    filters = registerOutput<List<PacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PacketCaptureFilter.fromMap),
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<PacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<PacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketCaptureStorageLocation.fromMap,
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -905,13 +941,27 @@ class PacketCapture extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    filters = registerOutput<List<PacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PacketCaptureFilter>(guardedValue, (value) => PacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<PacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PacketCaptureFilter.fromMap),
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
-    this.name = registerOutput<String>('name');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
+    name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<PacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<PacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketCaptureStorageLocation.fromMap,
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 }

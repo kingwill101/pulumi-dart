@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_resource_reference_by_tar_resources_args.dart';
 import 'get_dns_resource_reference_by_tar_resources_result.dart';
 import 'get_dnssec_config_args.dart';
@@ -15,7 +16,8 @@ import 'get_zone_result.dart';
 /// Other available API versions: 2018-05-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dns [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dns_get_dns_resource_reference_by_tar_resources_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDnsResourceReferenceByTarResourcesResult> getDnsResourceReferenceByTarResources(
+Future<GetDnsResourceReferenceByTarResourcesResult>
+getDnsResourceReferenceByTarResources(
   GetDnsResourceReferenceByTarResourcesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -28,15 +30,18 @@ Future<GetDnsResourceReferenceByTarResourcesResult> getDnsResourceReferenceByTar
   return GetDnsResourceReferenceByTarResourcesResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsResourceReferenceByTarResourcesResult> getDnsResourceReferenceByTarResourcesOutput(
+pulumi.Output<GetDnsResourceReferenceByTarResourcesResult>
+getDnsResourceReferenceByTarResourcesOutput(
   GetDnsResourceReferenceByTarResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dns:getDnsResourceReferenceByTarResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsResourceReferenceByTarResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dns:getDnsResourceReferenceByTarResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsResourceReferenceByTarResourcesResult.fromMap);
 }
 
 /// Gets the DNSSEC configuration.
@@ -61,11 +66,13 @@ pulumi.Output<GetDnssecConfigResult> getDnssecConfigOutput(
   GetDnssecConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dns:getDnssecConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnssecConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dns:getDnssecConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnssecConfigResult.fromMap);
 }
 
 /// Gets a record set.
@@ -92,11 +99,13 @@ pulumi.Output<GetRecordSetResult> getRecordSetOutput(
   GetRecordSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dns:getRecordSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecordSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dns:getRecordSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecordSetResult.fromMap);
 }
 
 /// Gets a DNS zone. Retrieves the zone properties, but not the record sets within the zone.
@@ -123,9 +132,11 @@ pulumi.Output<GetZoneResult> getZoneOutput(
   GetZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dns:getZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dns:getZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneResult.fromMap);
 }

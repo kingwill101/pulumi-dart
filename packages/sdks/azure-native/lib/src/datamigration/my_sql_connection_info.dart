@@ -6,21 +6,29 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MySqlConnectionInfo {
   /// Additional connection settings
   final pulumi.Input<String?>? additionalSettings;
+
   /// Authentication type to use for connection
   final pulumi.Input<dynamic>? authentication;
+
   /// Data source
   final pulumi.Input<String?>? dataSource;
+
   /// Whether to encrypt the connection
   final pulumi.Input<bool?>? encryptConnection;
+
   /// Password credential.
   final pulumi.Input<String?>? password;
+
   /// Port for Server
   final pulumi.Input<int> port;
+
   /// Name of the server
   final pulumi.Input<String> serverName;
+
   /// Type of connection info
   /// Expected value is 'MySqlConnectionInfo'.
   final pulumi.Input<String> type;
+
   /// User name
   final pulumi.Input<String?>? userName;
 
@@ -34,7 +42,7 @@ class MySqlConnectionInfo {
   /// [serverName] Name of the server
   /// [type] Type of connection info
   /// [userName] User name
-  MySqlConnectionInfo({
+  new({
     this.additionalSettings,
     this.authentication,
     this.dataSource,
@@ -60,17 +68,35 @@ class MySqlConnectionInfo {
     };
   }
 
-  factory MySqlConnectionInfo.fromMap(Map<String, dynamic> map) {
-    return MySqlConnectionInfo(
-      additionalSettings: (() { final guardedValue = map['additionalSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptConnection: (() { final guardedValue = map['encryptConnection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalSettings: pulumi.decodeOptionalInput(
+        map['additionalSettings'],
+        pulumi.decodeString,
+      ),
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        (value) => value,
+      ),
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
+      encryptConnection: pulumi.decodeOptionalInput(
+        map['encryptConnection'],
+        pulumi.decodeBool,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

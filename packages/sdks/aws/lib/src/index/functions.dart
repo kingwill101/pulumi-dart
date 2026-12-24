@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'arn_build_args.dart';
 import 'arn_parse_args.dart';
 import 'arn_parse_result.dart';
@@ -50,17 +51,22 @@ Future<String> arnBuild(
   pulumi.Input<String> service,
   pulumi.Input<String> region,
   pulumi.Input<String> accountId,
-  pulumi.Input<String> resource,
-  {
+  pulumi.Input<String> resource, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final value = await deployment.invokeSingle<dynamic>(
     'aws:index/arnBuild:arnBuild',
-    ArnBuildArgs(partition: partition, service: service, region: region, accountId: accountId, resource: resource, ).toMap(),
+    ArnBuildArgs(
+      partition: partition,
+      service: service,
+      region: region,
+      accountId: accountId,
+      resource: resource,
+    ).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as String;
+  return pulumi.decodeString(value);
 }
 
 pulumi.Output<String> arnBuildOutput(
@@ -68,15 +74,24 @@ pulumi.Output<String> arnBuildOutput(
   pulumi.Input<String> service,
   pulumi.Input<String> region,
   pulumi.Input<String> accountId,
-  pulumi.Input<String> resource,
-  {
+  pulumi.Input<String> resource, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'aws:index/arnBuild:arnBuild',
-    pulumi.Input.mapToInputs(ArnBuildArgs(partition: partition, service: service, region: region, accountId: accountId, resource: resource, ).toMap()),
-    options: options,
-  ).apply<String>((value) => value as String);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'aws:index/arnBuild:arnBuild',
+        pulumi.Input.mapToInputs(
+          ArnBuildArgs(
+            partition: partition,
+            service: service,
+            region: region,
+            accountId: accountId,
+            resource: resource,
+          ).toMap(),
+        ),
+        options: options,
+      )
+      .apply<String>((value) => pulumi.decodeString(value));
 }
 
 /// Parses an ARN into its constituent parts.
@@ -92,29 +107,29 @@ pulumi.Output<String> arnBuildOutput(
 /// [arn] Value for the `arn` invoke input.
 /// [options] Invoke options controlling this call.
 Future<ArnParseResult> arnParse(
-  pulumi.Input<String> arn,
-  {
+  pulumi.Input<String> arn, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'aws:index/arnParse:arnParse',
-    ArnParseArgs(arn: arn, ).toMap(),
+    ArnParseArgs(arn: arn).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
   return ArnParseResult.fromMap(result);
 }
 
 pulumi.Output<ArnParseResult> arnParseOutput(
-  pulumi.Input<String> arn,
-  {
+  pulumi.Input<String> arn, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/arnParse:arnParse',
-    pulumi.Input.mapToInputs(ArnParseArgs(arn: arn, ).toMap()),
-    options: options,
-  ).apply(ArnParseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/arnParse:arnParse',
+        pulumi.Input.mapToInputs(ArnParseArgs(arn: arn).toMap()),
+        options: options,
+      )
+      .apply(ArnParseResult.fromMap);
 }
 
 /// Parses an ARN into its constituent parts.
@@ -239,11 +254,13 @@ pulumi.Output<GetArnResult> getArnOutput(
   GetArnArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getArn:getArn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArnResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getArn:getArn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArnResult.fromMap);
 }
 
 /// `aws.getAvailabilityZone` provides details about a specific availability zone (AZ)
@@ -623,11 +640,13 @@ pulumi.Output<GetAvailabilityZoneResult> getAvailabilityZoneOutput(
   GetAvailabilityZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getAvailabilityZone:getAvailabilityZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilityZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getAvailabilityZone:getAvailabilityZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilityZoneResult.fromMap);
 }
 
 /// The Availability Zones data source allows access to the list of AWS
@@ -1126,11 +1145,13 @@ pulumi.Output<GetAvailabilityZonesResult> getAvailabilityZonesOutput(
   GetAvailabilityZonesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getAvailabilityZones:getAvailabilityZones',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilityZonesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getAvailabilityZones:getAvailabilityZones',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilityZonesResult.fromMap);
 }
 
 /// Use this data source to get the Account ID of the [AWS Billing and Cost Management Service Account](http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-getting-started.html#step-2) for the purpose of permitting in S3 bucket policy.
@@ -1576,11 +1597,13 @@ pulumi.Output<GetBillingServiceAccountResult> getBillingServiceAccountOutput(
   GetBillingServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getBillingServiceAccount:getBillingServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getBillingServiceAccount:getBillingServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingServiceAccountResult.fromMap);
 }
 
 /// Use this data source to get the access to the effective Account ID, User ID, and ARN in
@@ -1728,11 +1751,13 @@ pulumi.Output<GetCallerIdentityResult> getCallerIdentityOutput(
   GetCallerIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getCallerIdentity:getCallerIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCallerIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getCallerIdentity:getCallerIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCallerIdentityResult.fromMap);
 }
 
 /// Use this data source to get the default tags configured on the provider.
@@ -1930,11 +1955,13 @@ pulumi.Output<GetDefaultTagsResult> getDefaultTagsOutput(
   GetDefaultTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getDefaultTags:getDefaultTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getDefaultTags:getDefaultTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultTagsResult.fromMap);
 }
 
 /// Use this data source to get the IP ranges of various AWS products and services. For more information about the contents of this data source and required JSON syntax if referencing a custom URL, see the [AWS IP Address Ranges documentation](https://docs.aws.amazon.com/general/latest/gr/aws-ip-ranges.html).
@@ -2215,11 +2242,13 @@ pulumi.Output<GetIpRangesResult> getIpRangesOutput(
   GetIpRangesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getIpRanges:getIpRanges',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpRangesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getIpRanges:getIpRanges',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpRangesResult.fromMap);
 }
 
 /// Use this data source to lookup information about the current AWS partition in
@@ -2413,11 +2442,13 @@ pulumi.Output<GetPartitionResult> getPartitionOutput(
   GetPartitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getPartition:getPartition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getPartition:getPartition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartitionResult.fromMap);
 }
 
 /// `aws.getRegion` provides details about a specific AWS Region.
@@ -2540,11 +2571,13 @@ pulumi.Output<GetRegionResult> getRegionOutput(
   GetRegionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getRegion:getRegion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getRegion:getRegion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionResult.fromMap);
 }
 
 /// Provides information about AWS Regions. Can be used to filter regions i.e., by Opt-In status or only regions enabled for current account. To get details like endpoint and description of each region the data source can be combined with the `aws.getRegion` data source.
@@ -2907,11 +2940,13 @@ pulumi.Output<GetRegionsResult> getRegionsOutput(
   GetRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getRegions:getRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getRegions:getRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionsResult.fromMap);
 }
 
 /// Use this data source to compose and decompose AWS service DNS names.
@@ -3269,11 +3304,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Use this data source to create a Service Principal Name for a service in a given region. Service Principal Names should always end in the standard global format: `{servicename}.amazonaws.com`. However, in some AWS partitions, AWS may expect a different format.
@@ -3432,11 +3469,13 @@ pulumi.Output<GetServicePrincipalResult> getServicePrincipalOutput(
   GetServicePrincipalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:index/getServicePrincipal:getServicePrincipal',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePrincipalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:index/getServicePrincipal:getServicePrincipal',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePrincipalResult.fromMap);
 }
 
 /// Trims the path prefix from an IAM role ARN.
@@ -3453,29 +3492,29 @@ pulumi.Output<GetServicePrincipalResult> getServicePrincipalOutput(
 /// [arn] Value for the `arn` invoke input.
 /// [options] Invoke options controlling this call.
 Future<String> trimIamRolePath(
-  pulumi.Input<String> arn,
-  {
+  pulumi.Input<String> arn, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final value = await deployment.invokeSingle<dynamic>(
     'aws:index/trimIamRolePath:trimIamRolePath',
-    TrimIamRolePathArgs(arn: arn, ).toMap(),
+    TrimIamRolePathArgs(arn: arn).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as String;
+  return pulumi.decodeString(value);
 }
 
 pulumi.Output<String> trimIamRolePathOutput(
-  pulumi.Input<String> arn,
-  {
+  pulumi.Input<String> arn, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'aws:index/trimIamRolePath:trimIamRolePath',
-    pulumi.Input.mapToInputs(TrimIamRolePathArgs(arn: arn, ).toMap()),
-    options: options,
-  ).apply<String>((value) => value as String);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'aws:index/trimIamRolePath:trimIamRolePath',
+        pulumi.Input.mapToInputs(TrimIamRolePathArgs(arn: arn).toMap()),
+        options: options,
+      )
+      .apply<String>((value) => pulumi.decodeString(value));
 }
 
 /// Formats a User-Agent product for use with the `userAgent` argument in the `provider` block.
@@ -3495,29 +3534,39 @@ pulumi.Output<String> trimIamRolePathOutput(
 Future<String> userAgent(
   pulumi.Input<String> productName,
   pulumi.Input<String> productVersion,
-  pulumi.Input<String> comment,
-  {
+  pulumi.Input<String> comment, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final value = await deployment.invokeSingle<dynamic>(
     'aws:index/userAgent:userAgent',
-    UserAgentArgs(productName: productName, productVersion: productVersion, comment: comment, ).toMap(),
+    UserAgentArgs(
+      productName: productName,
+      productVersion: productVersion,
+      comment: comment,
+    ).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as String;
+  return pulumi.decodeString(value);
 }
 
 pulumi.Output<String> userAgentOutput(
   pulumi.Input<String> productName,
   pulumi.Input<String> productVersion,
-  pulumi.Input<String> comment,
-  {
+  pulumi.Input<String> comment, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'aws:index/userAgent:userAgent',
-    pulumi.Input.mapToInputs(UserAgentArgs(productName: productName, productVersion: productVersion, comment: comment, ).toMap()),
-    options: options,
-  ).apply<String>((value) => value as String);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'aws:index/userAgent:userAgent',
+        pulumi.Input.mapToInputs(
+          UserAgentArgs(
+            productName: productName,
+            productVersion: productVersion,
+            comment: comment,
+          ).toMap(),
+        ),
+        options: options,
+      )
+      .apply<String>((value) => pulumi.decodeString(value));
 }

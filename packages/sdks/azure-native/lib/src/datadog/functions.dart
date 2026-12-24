@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_billing_info_args.dart';
 import 'get_billing_info_result.dart';
 import 'get_monitor_args.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetBillingInfoResult> getBillingInfoOutput(
   GetBillingInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:getBillingInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:getBillingInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingInfoResult.fromMap);
 }
 
 /// Uses Azure REST API version 2023-10-20.
@@ -71,11 +74,13 @@ pulumi.Output<GetMonitorResult> getMonitorOutput(
   GetMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:getMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:getMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorResult.fromMap);
 }
 
 /// Get the default application key.
@@ -98,15 +103,18 @@ Future<GetMonitorDefaultApplicationKeyResult> getMonitorDefaultApplicationKey(
   return GetMonitorDefaultApplicationKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetMonitorDefaultApplicationKeyResult> getMonitorDefaultApplicationKeyOutput(
+pulumi.Output<GetMonitorDefaultApplicationKeyResult>
+getMonitorDefaultApplicationKeyOutput(
   GetMonitorDefaultApplicationKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:getMonitorDefaultApplicationKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorDefaultApplicationKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:getMonitorDefaultApplicationKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorDefaultApplicationKeyResult.fromMap);
 }
 
 /// Uses Azure REST API version 2023-10-20.
@@ -131,11 +139,13 @@ pulumi.Output<GetMonitorDefaultKeyResult> getMonitorDefaultKeyOutput(
   GetMonitorDefaultKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:getMonitorDefaultKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorDefaultKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:getMonitorDefaultKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorDefaultKeyResult.fromMap);
 }
 
 /// The request to update subscriptions needed to be monitored by the Datadog monitor resource.
@@ -162,11 +172,13 @@ pulumi.Output<GetMonitoredSubscriptionResult> getMonitoredSubscriptionOutput(
   GetMonitoredSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:getMonitoredSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitoredSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:getMonitoredSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitoredSubscriptionResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -193,11 +205,13 @@ pulumi.Output<ListMonitorApiKeysResult> listMonitorApiKeysOutput(
   ListMonitorApiKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:listMonitorApiKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMonitorApiKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:listMonitorApiKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMonitorApiKeysResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -224,11 +238,13 @@ pulumi.Output<ListMonitorHostsResult> listMonitorHostsOutput(
   ListMonitorHostsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:listMonitorHosts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMonitorHostsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:listMonitorHosts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMonitorHostsResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -251,15 +267,18 @@ Future<ListMonitorLinkedResourcesResult> listMonitorLinkedResources(
   return ListMonitorLinkedResourcesResult.fromMap(result);
 }
 
-pulumi.Output<ListMonitorLinkedResourcesResult> listMonitorLinkedResourcesOutput(
+pulumi.Output<ListMonitorLinkedResourcesResult>
+listMonitorLinkedResourcesOutput(
   ListMonitorLinkedResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:listMonitorLinkedResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMonitorLinkedResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:listMonitorLinkedResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMonitorLinkedResourcesResult.fromMap);
 }
 
 /// Response of a list operation.
@@ -282,13 +301,16 @@ Future<ListMonitorMonitoredResourcesResult> listMonitorMonitoredResources(
   return ListMonitorMonitoredResourcesResult.fromMap(result);
 }
 
-pulumi.Output<ListMonitorMonitoredResourcesResult> listMonitorMonitoredResourcesOutput(
+pulumi.Output<ListMonitorMonitoredResourcesResult>
+listMonitorMonitoredResourcesOutput(
   ListMonitorMonitoredResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datadog:listMonitorMonitoredResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMonitorMonitoredResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datadog:listMonitorMonitoredResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMonitorMonitoredResourcesResult.fromMap);
 }

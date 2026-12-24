@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetDataSetUsageConfiguration {
-  final pulumi.Input<bool> disableUseAsDirectQuerySource;
-  final pulumi.Input<bool> disableUseAsImportedSource;
-
-  /// Creates a new [GetDataSetDataSetUsageConfiguration].
-  /// [disableUseAsDirectQuerySource] Required.
-  /// [disableUseAsImportedSource] Required.
-  const GetDataSetDataSetUsageConfiguration({
-    required this.disableUseAsDirectQuerySource,
-    required this.disableUseAsImportedSource,
-  });
-
+class const GetDataSetDataSetUsageConfiguration({
+  required final pulumi.Input<bool> disableUseAsDirectQuerySource,
+  required final pulumi.Input<bool> disableUseAsImportedSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableUseAsDirectQuerySource': disableUseAsDirectQuerySource,
@@ -21,10 +13,16 @@ class GetDataSetDataSetUsageConfiguration {
     };
   }
 
-  factory GetDataSetDataSetUsageConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetDataSetDataSetUsageConfiguration(
-      disableUseAsDirectQuerySource: pulumi.Input.fromValue(map['disableUseAsDirectQuerySource'] as bool),
-      disableUseAsImportedSource: pulumi.Input.fromValue(map['disableUseAsImportedSource'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableUseAsDirectQuerySource: pulumi.decodeInput(
+        map['disableUseAsDirectQuerySource'],
+        pulumi.decodeBool,
+      ),
+      disableUseAsImportedSource: pulumi.decodeInput(
+        map['disableUseAsImportedSource'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

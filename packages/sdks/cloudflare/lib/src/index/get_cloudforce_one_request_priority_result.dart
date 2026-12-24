@@ -1,71 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCloudforceOneRequestPriority.
-class GetCloudforceOneRequestPriorityResult {
+class const GetCloudforceOneRequestPriorityResult({
   /// Identifier.
-  final String? accountId;
-  final String? completed;
+  final String? accountId,
+  final String? completed,
+
   /// Request content.
-  final String? content;
-  final String? created;
+  final String? content,
+  final String? created,
+
   /// UUID.
-  final String? id;
+  final String? id,
+
   /// Tokens for the request messages.
-  final int? messageTokens;
-  final String? priority;
+  final int? messageTokens,
+  final String? priority,
+
   /// UUID.
-  final String? priorityId;
+  final String? priorityId,
+
   /// Readable Request ID.
-  final String? readableId;
+  final String? readableId,
+
   /// Requested information from request.
-  final String? request;
+  final String? request,
+
   /// Request Status.
   /// Available values: "open", "accepted", "reported", "approved", "completed", "declined".
-  final String? status;
+  final String? status,
+
   /// Brief description of the request.
-  final String? summary;
+  final String? summary,
+
   /// The CISA defined Traffic Light Protocol (TLP).
   /// Available values: "clear", "amber", "amber-strict", "green", "red".
-  final String? tlp;
+  final String? tlp,
+
   /// Tokens for the request.
-  final int? tokens;
-  final String? updated;
-
-  /// Creates a new [GetCloudforceOneRequestPriorityResult].
-  /// [accountId] Identifier.
-  /// [completed] Optional.
-  /// [content] Request content.
-  /// [created] Optional.
-  /// [id] UUID.
-  /// [messageTokens] Tokens for the request messages.
-  /// [priority] Optional.
-  /// [priorityId] UUID.
-  /// [readableId] Readable Request ID.
-  /// [request] Requested information from request.
-  /// [status] Request Status.
-  /// [summary] Brief description of the request.
-  /// [tlp] The CISA defined Traffic Light Protocol (TLP).
-  /// [tokens] Tokens for the request.
-  /// [updated] Optional.
-  const GetCloudforceOneRequestPriorityResult({
-    this.accountId,
-    this.completed,
-    this.content,
-    this.created,
-    this.id,
-    this.messageTokens,
-    this.priority,
-    this.priorityId,
-    this.readableId,
-    this.request,
-    this.status,
-    this.summary,
-    this.tlp,
-    this.tokens,
-    this.updated,
-  });
-
+  final int? tokens,
+  final String? updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -86,23 +63,26 @@ class GetCloudforceOneRequestPriorityResult {
     };
   }
 
-  factory GetCloudforceOneRequestPriorityResult.fromMap(Map<String, dynamic> map) {
-    return GetCloudforceOneRequestPriorityResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      completed: (() { final guardedValue = map['completed']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      messageTokens: (() { final guardedValue = map['messageTokens']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      priorityId: (() { final guardedValue = map['priorityId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      readableId: (() { final guardedValue = map['readableId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      request: (() { final guardedValue = map['request']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      summary: (() { final guardedValue = map['summary']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tlp: (() { final guardedValue = map['tlp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tokens: (() { final guardedValue = map['tokens']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      completed: pulumi.decodeOptional(map['completed'], pulumi.decodeString),
+      content: pulumi.decodeOptional(map['content'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      messageTokens: pulumi.decodeOptional(
+        map['messageTokens'],
+        pulumi.decodeInt,
+      ),
+      priority: pulumi.decodeOptional(map['priority'], pulumi.decodeString),
+      priorityId: pulumi.decodeOptional(map['priorityId'], pulumi.decodeString),
+      readableId: pulumi.decodeOptional(map['readableId'], pulumi.decodeString),
+      request: pulumi.decodeOptional(map['request'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      summary: pulumi.decodeOptional(map['summary'], pulumi.decodeString),
+      tlp: pulumi.decodeOptional(map['tlp'], pulumi.decodeString),
+      tokens: pulumi.decodeOptional(map['tokens'], pulumi.decodeInt),
+      updated: pulumi.decodeOptional(map['updated'], pulumi.decodeString),
     );
   }
 }

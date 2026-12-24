@@ -3,29 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering IamMemberRemove resources.
-class IamMemberRemoveState {
+class const IamMemberRemoveState({
   /// The IAM principal that should not have the target role.
   /// Each entry can have one of the following values:
   /// * **user:{emailid}**: An email address that represents a specific Google account. For example, alice@gmail.com or joe@example.com.
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<String?>? member;
+  final pulumi.Input<String?>? member,
+
   /// The project id of the target project.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The target role that should be removed.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [IamMemberRemoveState].
-  /// [member] The IAM principal that should not have the target role.
-  /// [project] The project id of the target project.
-  /// [role] The target role that should be removed.
-  const IamMemberRemoveState({
-    this.member,
-    this.project,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'member': ?member,
@@ -34,11 +26,11 @@ class IamMemberRemoveState {
     };
   }
 
-  factory IamMemberRemoveState.fromMap(Map<String, dynamic> map) {
-    return IamMemberRemoveState(
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

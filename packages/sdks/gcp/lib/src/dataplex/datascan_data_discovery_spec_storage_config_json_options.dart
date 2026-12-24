@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanDataDiscoverySpecStorageConfigJsonOptions {
+class const DatascanDataDiscoverySpecStorageConfigJsonOptions({
   /// The character encoding of the data. The default is UTF-8.
-  final pulumi.Input<String?>? encoding;
+  final pulumi.Input<String?>? encoding,
+
   /// Whether to disable the inference of data types for JSON data. If true, all columns are registered as their primitive types (strings, number, or boolean).
-  final pulumi.Input<bool?>? typeInferenceDisabled;
-
-  /// Creates a new [DatascanDataDiscoverySpecStorageConfigJsonOptions].
-  /// [encoding] The character encoding of the data. The default is UTF-8.
-  /// [typeInferenceDisabled] Whether to disable the inference of data types for JSON data. If true, all columns are registered as their primitive types (strings, number, or boolean).
-  const DatascanDataDiscoverySpecStorageConfigJsonOptions({
-    this.encoding,
-    this.typeInferenceDisabled,
-  });
-
+  final pulumi.Input<bool?>? typeInferenceDisabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encoding': ?encoding,
@@ -23,10 +16,16 @@ class DatascanDataDiscoverySpecStorageConfigJsonOptions {
     };
   }
 
-  factory DatascanDataDiscoverySpecStorageConfigJsonOptions.fromMap(Map<String, dynamic> map) {
-    return DatascanDataDiscoverySpecStorageConfigJsonOptions(
-      encoding: (() { final guardedValue = map['encoding']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeInferenceDisabled: (() { final guardedValue = map['typeInferenceDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encoding: pulumi.decodeOptionalInput(
+        map['encoding'],
+        pulumi.decodeString,
+      ),
+      typeInferenceDisabled: pulumi.decodeOptionalInput(
+        map['typeInferenceDisabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

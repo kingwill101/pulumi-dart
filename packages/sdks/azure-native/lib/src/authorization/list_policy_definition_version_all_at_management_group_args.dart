@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listPolicyDefinitionVersionAllAtManagementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_list_policy_definition_version_all_at_management_group_args_doc}
-class ListPolicyDefinitionVersionAllAtManagementGroupArgs {
+class const ListPolicyDefinitionVersionAllAtManagementGroupArgs({
   /// The name of the management group. The name is case insensitive.
-  final pulumi.Input<String> managementGroupName;
-
-  /// Creates a new [ListPolicyDefinitionVersionAllAtManagementGroupArgs].
-  /// [managementGroupName] The name of the management group. The name is case insensitive.
-  const ListPolicyDefinitionVersionAllAtManagementGroupArgs({
-    required this.managementGroupName,
-  });
-
+  required final pulumi.Input<String> managementGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managementGroupName': managementGroupName,
-    };
+    return <String, dynamic>{'managementGroupName': managementGroupName};
   }
 
-  factory ListPolicyDefinitionVersionAllAtManagementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ListPolicyDefinitionVersionAllAtManagementGroupArgs(
-      managementGroupName: pulumi.Input.fromValue(map['managementGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupName: pulumi.decodeInput(
+        map['managementGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

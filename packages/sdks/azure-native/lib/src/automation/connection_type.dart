@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_type_args.dart';
 import 'field_definition_response.dart';
 import 'system_data_response.dart';
@@ -290,20 +291,29 @@ import 'system_data_response.dart';
 class ConnectionType extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets the creation time.
   late final pulumi.Output<String> creationTime;
+
   /// Gets or sets the description.
   late final pulumi.Output<String?> description;
+
   /// Gets the field definitions of the connection type.
-  late final pulumi.Output<Map<String, FieldDefinitionResponse>> fieldDefinitions;
+  late final pulumi.Output<Map<String, FieldDefinitionResponse>>
+  fieldDefinitions;
+
   /// Gets or sets a Boolean value to indicate if the connection type is global.
   late final pulumi.Output<bool?> isGlobal;
+
   /// Gets or sets the last modified time.
   late final pulumi.Output<String?> lastModifiedTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -316,19 +326,30 @@ class ConnectionType extends pulumi.CustomResource {
     ConnectionTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:ConnectionType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:automation:ConnectionType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    fieldDefinitions = registerOutput<Map<String, FieldDefinitionResponse>>('fieldDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<FieldDefinitionResponse>(guardedValue, (value) => FieldDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    fieldDefinitions = registerOutput<Map<String, FieldDefinitionResponse>>(
+      'fieldDefinitions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, FieldDefinitionResponse.fromMap),
+      ),
+    );
     isGlobal = registerOutput<bool?>('isGlobal');
     lastModifiedTime = registerOutput<String?>('lastModifiedTime');
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -344,11 +365,22 @@ class ConnectionType extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    fieldDefinitions = registerOutput<Map<String, FieldDefinitionResponse>>('fieldDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<FieldDefinitionResponse>(guardedValue, (value) => FieldDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    fieldDefinitions = registerOutput<Map<String, FieldDefinitionResponse>>(
+      'fieldDefinitions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, FieldDefinitionResponse.fromMap),
+      ),
+    );
     isGlobal = registerOutput<bool?>('isGlobal');
     lastModifiedTime = registerOutput<String?>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

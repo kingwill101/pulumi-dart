@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectStandardOutputConfigurationDocumentExtractionGranularity {
+class const ProjectStandardOutputConfigurationDocumentExtractionGranularity({
   /// Set of granularity levels. Valid values: `DOCUMENT`, `PAGE`, `ELEMENT`, `WORD`, `LINE`.
-  final pulumi.Input<List<String>?>? types;
-
-  /// Creates a new [ProjectStandardOutputConfigurationDocumentExtractionGranularity].
-  /// [types] Set of granularity levels. Valid values: `DOCUMENT`, `PAGE`, `ELEMENT`, `WORD`, `LINE`.
-  const ProjectStandardOutputConfigurationDocumentExtractionGranularity({
-    this.types,
-  });
-
+  final pulumi.Input<List<String>?>? types,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'types': ?types,
-    };
+    return <String, dynamic>{'types': ?types};
   }
 
-  factory ProjectStandardOutputConfigurationDocumentExtractionGranularity.fromMap(Map<String, dynamic> map) {
-    return ProjectStandardOutputConfigurationDocumentExtractionGranularity(
-      types: (() { final guardedValue = map['types']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      types: pulumi.decodeOptionalInput(
+        map['types'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
-class PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2 {
+class const PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2({
   /// `name` is the name of the priority level configuration being referenced Required.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2].
-  /// [name] `name` is the name of the priority level configuration being referenced Required.
-  const PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2.fromMap(Map<String, dynamic> map) {
-    return PriorityLevelConfigurationReferenceFlowcontrolApiserverK8sIoV1beta2(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

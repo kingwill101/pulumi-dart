@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The databases DSPM configuration
-class DefenderCspmAwsOfferingDatabasesDspm {
+class const DefenderCspmAwsOfferingDatabasesDspm({
   /// The cloud role ARN in AWS for this feature
-  final pulumi.Input<String?>? cloudRoleArn;
+  final pulumi.Input<String?>? cloudRoleArn,
+
   /// Is databases DSPM protection enabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [DefenderCspmAwsOfferingDatabasesDspm].
-  /// [cloudRoleArn] The cloud role ARN in AWS for this feature
-  /// [enabled] Is databases DSPM protection enabled
-  const DefenderCspmAwsOfferingDatabasesDspm({
-    this.cloudRoleArn,
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudRoleArn': ?cloudRoleArn,
@@ -24,10 +17,13 @@ class DefenderCspmAwsOfferingDatabasesDspm {
     };
   }
 
-  factory DefenderCspmAwsOfferingDatabasesDspm.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmAwsOfferingDatabasesDspm(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

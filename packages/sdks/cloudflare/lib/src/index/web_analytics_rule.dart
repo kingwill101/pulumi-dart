@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_analytics_rule_args.dart';
 import 'web_analytics_rule_state.dart';
 
@@ -158,12 +159,15 @@ class WebAnalyticsRule extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> created;
   late final pulumi.Output<String?> host;
+
   /// Whether the rule includes or excludes traffic from being measured.
   late final pulumi.Output<bool?> inclusive;
+
   /// Whether the rule is paused or not.
   late final pulumi.Output<bool?> isPaused;
   late final pulumi.Output<List<String>?> paths;
   late final pulumi.Output<double> priority;
+
   /// The Web Analytics ruleset identifier.
   late final pulumi.Output<String> rulesetId;
 
@@ -176,17 +180,23 @@ class WebAnalyticsRule extends pulumi.CustomResource {
     WebAnalyticsRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/webAnalyticsRule:WebAnalyticsRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/webAnalyticsRule:WebAnalyticsRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     host = registerOutput<String?>('host');
     inclusive = registerOutput<bool?>('inclusive');
     isPaused = registerOutput<bool?>('isPaused');
-    paths = registerOutput<List<String>?>('paths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    paths = registerOutput<List<String>?>(
+      'paths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     priority = registerOutput<double>('priority');
     rulesetId = registerOutput<String>('rulesetId');
   }
@@ -210,17 +220,23 @@ class WebAnalyticsRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/webAnalyticsRule:WebAnalyticsRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/webAnalyticsRule:WebAnalyticsRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     host = registerOutput<String?>('host');
     inclusive = registerOutput<bool?>('inclusive');
     isPaused = registerOutput<bool?>('isPaused');
-    paths = registerOutput<List<String>?>('paths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    paths = registerOutput<List<String>?>(
+      'paths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     priority = registerOutput<double>('priority');
     rulesetId = registerOutput<String>('rulesetId');
   }
@@ -239,7 +255,13 @@ class WebAnalyticsRule extends pulumi.CustomResource {
     host = registerOutput<String?>('host');
     inclusive = registerOutput<bool?>('inclusive');
     isPaused = registerOutput<bool?>('isPaused');
-    paths = registerOutput<List<String>?>('paths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    paths = registerOutput<List<String>?>(
+      'paths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     priority = registerOutput<double>('priority');
     rulesetId = registerOutput<String>('rulesetId');
   }

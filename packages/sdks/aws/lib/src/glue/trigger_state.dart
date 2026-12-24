@@ -1,86 +1,94 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_action.dart';
 import 'trigger_event_batching_condition.dart';
 import 'trigger_predicate.dart';
 
 /// Input properties used for looking up and filtering Trigger resources.
-class TriggerState {
+class const TriggerState({
   /// List of actions initiated by this trigger when it fires. See `actions` below.
-  final pulumi.Input<List<TriggerAction>?>? actions;
+  final pulumi.Input<List<TriggerAction>?>? actions,
+
   /// ARN of Glue Trigger
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Description of the new trigger.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Start the trigger. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Batch condition that must be met (specified number of events received or batch time window expired) before EventBridge event trigger fires. See `eventBatchingCondition`.
-  final pulumi.Input<List<TriggerEventBatchingCondition>?>? eventBatchingConditions;
+  final pulumi.Input<List<TriggerEventBatchingCondition>?>?
+  eventBatchingConditions,
+
   /// Name of the trigger.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Predicate to specify when the new trigger should fire. Required when trigger type is `CONDITIONAL`. See `predicate` below.
-  final pulumi.Input<TriggerPredicate?>? predicate;
+  final pulumi.Input<TriggerPredicate?>? predicate,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Cron expression used to specify the schedule. [Time-Based Schedules for Jobs and Crawlers](https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html)
-  final pulumi.Input<String?>? schedule;
+  final pulumi.Input<String?>? schedule,
+
   /// Set to true to start `SCHEDULED` and `CONDITIONAL` triggers when created. True is not supported for `ON_DEMAND` triggers.
-  final pulumi.Input<bool?>? startOnCreation;
+  final pulumi.Input<bool?>? startOnCreation,
+
   /// Current state of the trigger.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// Type of trigger. Valid values are `CONDITIONAL`, `EVENT`, `ON_DEMAND`, and `SCHEDULED`.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Workflow to which the trigger should be associated to. Every workflow graph (DAG) needs a starting trigger (`ON_DEMAND` or `SCHEDULED` type) and can contain multiple additional `CONDITIONAL` triggers.
-  final pulumi.Input<String?>? workflowName;
-
-  /// Creates a new [TriggerState].
-  /// [actions] List of actions initiated by this trigger when it fires. See `actions` below.
-  /// [arn] ARN of Glue Trigger
-  /// [description] Description of the new trigger.
-  /// [enabled] Start the trigger. Defaults to `true`.
-  /// [eventBatchingConditions] Batch condition that must be met (specified number of events received or batch time window expired) before EventBridge event trigger fires. See `eventBatchingCondition`.
-  /// [name] Name of the trigger.
-  /// [predicate] Predicate to specify when the new trigger should fire. Required when trigger type is `CONDITIONAL`. See `predicate` below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [schedule] Cron expression used to specify the schedule. [Time-Based Schedules for Jobs and Crawlers](https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html)
-  /// [startOnCreation] Set to true to start `SCHEDULED` and `CONDITIONAL` triggers when created. True is not supported for `ON_DEMAND` triggers.
-  /// [state] Current state of the trigger.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [type] Type of trigger. Valid values are `CONDITIONAL`, `EVENT`, `ON_DEMAND`, and `SCHEDULED`.
-  /// [workflowName] Workflow to which the trigger should be associated to. Every workflow graph (DAG) needs a starting trigger (`ON_DEMAND` or `SCHEDULED` type) and can contain multiple additional `CONDITIONAL` triggers.
-  const TriggerState({
-    this.actions,
-    this.arn,
-    this.description,
-    this.enabled,
-    this.eventBatchingConditions,
-    this.name,
-    this.predicate,
-    this.region,
-    this.schedule,
-    this.startOnCreation,
-    this.state,
-    this.tags,
-    this.tagsAll,
-    this.type,
-    this.workflowName,
-  });
-
+  final pulumi.Input<String?>? workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'actions': ?pulumi.Input.mapOptionalInputValue<List<TriggerAction>, List<Map<String, dynamic>>>(actions, (value) => pulumi.Input.encodeList<TriggerAction, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'actions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TriggerAction>,
+            List<Map<String, dynamic>>
+          >(
+            actions,
+            (value) =>
+                pulumi.Input.encodeList<TriggerAction, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'arn': ?arn,
       'description': ?description,
       'enabled': ?enabled,
-      'eventBatchingConditions': ?pulumi.Input.mapOptionalInputValue<List<TriggerEventBatchingCondition>, List<Map<String, dynamic>>>(eventBatchingConditions, (value) => pulumi.Input.encodeList<TriggerEventBatchingCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'eventBatchingConditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TriggerEventBatchingCondition>,
+            List<Map<String, dynamic>>
+          >(
+            eventBatchingConditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TriggerEventBatchingCondition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
-      'predicate': ?pulumi.Input.mapOptionalInputValue<TriggerPredicate, Map<String, dynamic>>(predicate, (value) => value.toMap()),
+      'predicate':
+          ?pulumi.Input.mapOptionalInputValue<
+            TriggerPredicate,
+            Map<String, dynamic>
+          >(predicate, (value) => value.toMap()),
       'region': ?region,
       'schedule': ?schedule,
       'startOnCreation': ?startOnCreation,
@@ -92,23 +100,53 @@ class TriggerState {
     };
   }
 
-  factory TriggerState.fromMap(Map<String, dynamic> map) {
-    return TriggerState(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TriggerAction>(guardedValue, (value) => TriggerAction.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      eventBatchingConditions: (() { final guardedValue = map['eventBatchingConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TriggerEventBatchingCondition>(guardedValue, (value) => TriggerEventBatchingCondition.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      predicate: (() { final guardedValue = map['predicate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TriggerPredicate.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startOnCreation: (() { final guardedValue = map['startOnCreation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workflowName: (() { final guardedValue = map['workflowName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeObjectList(value, TriggerAction.fromMap),
+      ),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      eventBatchingConditions: pulumi.decodeOptionalInput(
+        map['eventBatchingConditions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TriggerEventBatchingCondition.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      predicate: pulumi.decodeOptionalObjectInput(
+        map['predicate'],
+        TriggerPredicate.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      schedule: pulumi.decodeOptionalInput(
+        map['schedule'],
+        pulumi.decodeString,
+      ),
+      startOnCreation: pulumi.decodeOptionalInput(
+        map['startOnCreation'],
+        pulumi.decodeBool,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      workflowName: pulumi.decodeOptionalInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The workload type of the instances that will target this reservation.
-enum AllocationAggregateReservationWorkloadTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum AllocationAggregateReservationWorkloadTypeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   batch("BATCH"),
   serving("SERVING"),
   unspecified("UNSPECIFIED");
 
-  const AllocationAggregateReservationWorkloadTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AllocationAggregateReservationWorkloadTypeComputeBeta fromValue(String value) {
-    for (final item in AllocationAggregateReservationWorkloadTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AllocationAggregateReservationWorkloadTypeComputeBeta value: $value');
-  }
+  static AllocationAggregateReservationWorkloadTypeComputeBeta fromValue(
+    String value,
+  ) => switch (value) {
+    "BATCH" => .batch,
+    "SERVING" => .serving,
+    "UNSPECIFIED" => .unspecified,
+    _ => throw ArgumentError(
+      'Unknown AllocationAggregateReservationWorkloadTypeComputeBeta value: $value',
+    ),
+  };
 }

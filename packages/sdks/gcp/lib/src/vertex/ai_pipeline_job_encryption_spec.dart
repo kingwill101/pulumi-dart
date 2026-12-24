@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiPipelineJobEncryptionSpec {
+class const AiPipelineJobEncryptionSpec({
   /// The Cloud KMS resource identifier of the customer managed encryption key used to protect a resource. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. The key needs to be in the same region as where the compute resource is created.
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [AiPipelineJobEncryptionSpec].
-  /// [kmsKeyName] The Cloud KMS resource identifier of the customer managed encryption key used to protect a resource. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. The key needs to be in the same region as where the compute resource is created.
-  const AiPipelineJobEncryptionSpec({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory AiPipelineJobEncryptionSpec.fromMap(Map<String, dynamic> map) {
-    return AiPipelineJobEncryptionSpec(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

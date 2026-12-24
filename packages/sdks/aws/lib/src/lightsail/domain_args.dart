@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Domain.
 /// {@endtemplate}
 /// {@macro pulumi_lightsail_domain_domain_args_doc}
-class DomainArgs {
+class const DomainArgs({
   /// Name of the Lightsail domain to manage.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DomainArgs].
-  /// [domainName] Name of the Lightsail domain to manage.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DomainArgs({
-    required this.domainName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainName': domainName,
-      'region': ?region,
-    };
+    return <String, dynamic>{'domainName': domainName, 'region': ?region};
   }
 
-  factory DomainArgs.fromMap(Map<String, dynamic> map) {
-    return DomainArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

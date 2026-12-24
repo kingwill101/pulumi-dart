@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration {
+class const ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration({
   /// How the application should be restored. Valid values: `RESTORE_FROM_CUSTOM_SNAPSHOT`, `RESTORE_FROM_LATEST_SNAPSHOT`, `SKIP_RESTORE_FROM_SNAPSHOT`.
-  final pulumi.Input<String?>? applicationRestoreType;
+  final pulumi.Input<String?>? applicationRestoreType,
+
   /// Identifier of an existing snapshot of application state to use to restart an application. The application uses this value if `RESTORE_FROM_CUSTOM_SNAPSHOT` is specified for `applicationRestoreType`.
-  final pulumi.Input<String?>? snapshotName;
-
-  /// Creates a new [ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration].
-  /// [applicationRestoreType] How the application should be restored. Valid values: `RESTORE_FROM_CUSTOM_SNAPSHOT`, `RESTORE_FROM_LATEST_SNAPSHOT`, `SKIP_RESTORE_FROM_SNAPSHOT`.
-  /// [snapshotName] Identifier of an existing snapshot of application state to use to restart an application. The application uses this value if `RESTORE_FROM_CUSTOM_SNAPSHOT` is specified for `applicationRestoreType`.
-  const ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration({
-    this.applicationRestoreType,
-    this.snapshotName,
-  });
-
+  final pulumi.Input<String?>? snapshotName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationRestoreType': ?applicationRestoreType,
@@ -23,10 +16,16 @@ class ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfi
     };
   }
 
-  factory ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationRunConfigurationApplicationRestoreConfiguration(
-      applicationRestoreType: (() { final guardedValue = map['applicationRestoreType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationRestoreType: pulumi.decodeOptionalInput(
+        map['applicationRestoreType'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeOptionalInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

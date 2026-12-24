@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_assignment_args_doc}
-class GetAssignmentArgs {
+class const GetAssignmentArgs({
   /// The security assignment key - unique key for the standard assignment
-  final pulumi.Input<String> assignmentId;
+  required final pulumi.Input<String> assignmentId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAssignmentArgs].
-  /// [assignmentId] The security assignment key - unique key for the standard assignment
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAssignmentArgs({
-    required this.assignmentId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignmentId': assignmentId,
@@ -27,10 +20,16 @@ class GetAssignmentArgs {
     };
   }
 
-  factory GetAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssignmentArgs(
-      assignmentId: pulumi.Input.fromValue(map['assignmentId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignmentId: pulumi.decodeInput(
+        map['assignmentId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

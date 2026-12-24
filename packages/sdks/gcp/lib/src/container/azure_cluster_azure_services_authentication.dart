@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureClusterAzureServicesAuthentication {
+class const AzureClusterAzureServicesAuthentication({
   /// The Azure Active Directory Application ID for Authentication configuration.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// The Azure Active Directory Tenant ID for Authentication configuration.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [AzureClusterAzureServicesAuthentication].
-  /// [applicationId] The Azure Active Directory Application ID for Authentication configuration.
-  /// [tenantId] The Azure Active Directory Tenant ID for Authentication configuration.
-  const AzureClusterAzureServicesAuthentication({
-    required this.applicationId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -23,10 +16,13 @@ class AzureClusterAzureServicesAuthentication {
     };
   }
 
-  factory AzureClusterAzureServicesAuthentication.fromMap(Map<String, dynamic> map) {
-    return AzureClusterAzureServicesAuthentication(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

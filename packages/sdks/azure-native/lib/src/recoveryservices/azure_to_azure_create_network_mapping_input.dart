@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Create network mappings input properties/behavior specific to Azure to Azure Network mapping.
-class AzureToAzureCreateNetworkMappingInput {
+class const AzureToAzureCreateNetworkMappingInput({
   /// The instance type.
   /// Expected value is 'AzureToAzure'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The primary azure vnet Id.
-  final pulumi.Input<String> primaryNetworkId;
-
-  /// Creates a new [AzureToAzureCreateNetworkMappingInput].
-  /// [instanceType] The instance type.
-  /// [primaryNetworkId] The primary azure vnet Id.
-  const AzureToAzureCreateNetworkMappingInput({
-    required this.instanceType,
-    required this.primaryNetworkId,
-  });
-
+  required final pulumi.Input<String> primaryNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': instanceType,
@@ -25,10 +18,16 @@ class AzureToAzureCreateNetworkMappingInput {
     };
   }
 
-  factory AzureToAzureCreateNetworkMappingInput.fromMap(Map<String, dynamic> map) {
-    return AzureToAzureCreateNetworkMappingInput(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      primaryNetworkId: pulumi.Input.fromValue(map['primaryNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      primaryNetworkId: pulumi.decodeInput(
+        map['primaryNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

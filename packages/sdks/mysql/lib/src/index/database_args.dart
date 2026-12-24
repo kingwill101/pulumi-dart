@@ -6,11 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Database.
 /// {@endtemplate}
 /// {@macro pulumi_index_database_database_args_doc}
-class DatabaseArgs {
+class const DatabaseArgs({
   /// The default character set to use when
   /// a table is created without specifying an explicit character set. Defaults
   /// to "utf8".
-  final pulumi.Input<String?>? defaultCharacterSet;
+  final pulumi.Input<String?>? defaultCharacterSet,
+
   /// The default collation to use when a table
   /// is created without specifying an explicit collation. Defaults to
   /// ``utf8GeneralCi``. Each character set has its own set of collations, so
@@ -22,22 +23,13 @@ class DatabaseArgs {
   /// you wish to use the server's defaults you must consult the server's
   /// configuration and then set the ``defaultCharacterSet`` and
   /// ``defaultCollation`` to match.
-  final pulumi.Input<String?>? defaultCollation;
+  final pulumi.Input<String?>? defaultCollation,
+
   /// The name of the database. This must be unique within
   /// a given MySQL server and may or may not be case-sensitive depending on
   /// the operating system on which the MySQL server is running.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DatabaseArgs].
-  /// [defaultCharacterSet] The default character set to use when
-  /// [defaultCollation] The default collation to use when a table
-  /// [name] The name of the database. This must be unique within
-  const DatabaseArgs({
-    this.defaultCharacterSet,
-    this.defaultCollation,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultCharacterSet': ?defaultCharacterSet,
@@ -46,11 +38,17 @@ class DatabaseArgs {
     };
   }
 
-  factory DatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseArgs(
-      defaultCharacterSet: (() { final guardedValue = map['defaultCharacterSet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultCollation: (() { final guardedValue = map['defaultCollation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultCharacterSet: pulumi.decodeOptionalInput(
+        map['defaultCharacterSet'],
+        pulumi.decodeString,
+      ),
+      defaultCollation: pulumi.decodeOptionalInput(
+        map['defaultCollation'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

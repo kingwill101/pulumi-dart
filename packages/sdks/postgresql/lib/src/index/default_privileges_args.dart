@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DefaultPrivileges.
 /// {@endtemplate}
 /// {@macro pulumi_index_default_privileges_default_privileges_args_doc}
-class DefaultPrivilegesArgs {
+class const DefaultPrivilegesArgs({
   /// The database to grant default privileges for this role.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// The PostgreSQL object type to set the default privileges on (one of: table, sequence, function, routine, type, schema).
-  final pulumi.Input<String> objectType;
+  required final pulumi.Input<String> objectType,
+
   /// Specifies the role that creates objects for which the default privileges will be applied.
-  final pulumi.Input<String> owner;
+  required final pulumi.Input<String> owner,
+
   /// List of privileges (e.g., SELECT, INSERT, UPDATE, DELETE) to grant on new objects created by the owner. An empty list could be provided to revoke all default privileges for this role.
-  final pulumi.Input<List<String>> privileges;
+  required final pulumi.Input<List<String>> privileges,
+
   /// The role that will automatically be granted the specified privileges on new objects created by the owner.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The database schema to set default privileges for this role.
-  final pulumi.Input<String?>? schema;
+  final pulumi.Input<String?>? schema,
+
   /// Permit the grant recipient to grant it to others
-  final pulumi.Input<bool?>? withGrantOption;
-
-  /// Creates a new [DefaultPrivilegesArgs].
-  /// [database] The database to grant default privileges for this role.
-  /// [objectType] The PostgreSQL object type to set the default privileges on (one of: table, sequence, function, routine, type, schema).
-  /// [owner] Specifies the role that creates objects for which the default privileges will be applied.
-  /// [privileges] List of privileges (e.g., SELECT, INSERT, UPDATE, DELETE) to grant on new objects created by the owner. An empty list could be provided to revoke all default privileges for this role.
-  /// [role] The role that will automatically be granted the specified privileges on new objects created by the owner.
-  /// [schema] The database schema to set default privileges for this role.
-  /// [withGrantOption] Permit the grant recipient to grant it to others
-  const DefaultPrivilegesArgs({
-    required this.database,
-    required this.objectType,
-    required this.owner,
-    required this.privileges,
-    required this.role,
-    this.schema,
-    this.withGrantOption,
-  });
-
+  final pulumi.Input<bool?>? withGrantOption,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'database': database,
@@ -52,15 +40,21 @@ class DefaultPrivilegesArgs {
     };
   }
 
-  factory DefaultPrivilegesArgs.fromMap(Map<String, dynamic> map) {
-    return DefaultPrivilegesArgs(
-      database: pulumi.Input.fromValue(map['database'] as String),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
-      owner: pulumi.Input.fromValue(map['owner'] as String),
-      privileges: pulumi.Input.fromValue((map['privileges'] as List).cast<String>()),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      withGrantOption: (() { final guardedValue = map['withGrantOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
+      owner: pulumi.decodeInput(map['owner'], pulumi.decodeString),
+      privileges: pulumi.decodeInput(
+        map['privileges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      schema: pulumi.decodeOptionalInput(map['schema'], pulumi.decodeString),
+      withGrantOption: pulumi.decodeOptionalInput(
+        map['withGrantOption'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProcessor.
 /// {@endtemplate}
 /// {@macro pulumi_documentai_v1_get_processor_args_doc}
-class GetProcessorArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> processorId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetProcessorArgs].
-  /// [location] Required.
-  /// [processorId] Required.
-  /// [project] Optional.
-  const GetProcessorArgs({
-    required this.location,
-    required this.processorId,
-    this.project,
-  });
-
+class const GetProcessorArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> processorId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetProcessorArgs {
     };
   }
 
-  factory GetProcessorArgs.fromMap(Map<String, dynamic> map) {
-    return GetProcessorArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      processorId: pulumi.Input.fromValue(map['processorId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      processorId: pulumi.decodeInput(map['processorId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

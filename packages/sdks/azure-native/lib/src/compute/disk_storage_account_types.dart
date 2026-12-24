@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The sku name.
-enum DiskStorageAccountTypes implements pulumi.PulumiEnum<String> {
+enum DiskStorageAccountTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   standardLRS("Standard_LRS"),
   premiumLRS("Premium_LRS"),
   standardSSDLRS("StandardSSD_LRS"),
@@ -10,16 +11,14 @@ enum DiskStorageAccountTypes implements pulumi.PulumiEnum<String> {
   standardSSDZRS("StandardSSD_ZRS"),
   premiumV2LRS("PremiumV2_LRS");
 
-  const DiskStorageAccountTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskStorageAccountTypes fromValue(String value) {
-    for (final item in DiskStorageAccountTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskStorageAccountTypes value: $value');
-  }
+  static DiskStorageAccountTypes fromValue(String value) => switch (value) {
+    "Standard_LRS" => .standardLRS,
+    "Premium_LRS" => .premiumLRS,
+    "StandardSSD_LRS" => .standardSSDLRS,
+    "UltraSSD_LRS" => .ultraSSDLRS,
+    "Premium_ZRS" => .premiumZRS,
+    "StandardSSD_ZRS" => .standardSSDZRS,
+    "PremiumV2_LRS" => .premiumV2LRS,
+    _ => throw ArgumentError('Unknown DiskStorageAccountTypes value: $value'),
+  };
 }

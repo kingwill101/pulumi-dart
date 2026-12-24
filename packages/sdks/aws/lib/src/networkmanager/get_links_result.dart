@@ -1,36 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLinks.
-class GetLinksResult {
-  final String? globalNetworkId;
+class const GetLinksResult({
+  final String? globalNetworkId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// IDs of the links.
-  final List<String>? ids;
-  final String? providerName;
-  final String? siteId;
-  final Map<String, String>? tags;
-  final String? type;
-
-  /// Creates a new [GetLinksResult].
-  /// [globalNetworkId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ids] IDs of the links.
-  /// [providerName] Optional.
-  /// [siteId] Optional.
-  /// [tags] Optional.
-  /// [type] Optional.
-  const GetLinksResult({
-    this.globalNetworkId,
-    this.id,
-    this.ids,
-    this.providerName,
-    this.siteId,
-    this.tags,
-    this.type,
-  });
-
+  final List<String>? ids,
+  final String? providerName,
+  final String? siteId,
+  final Map<String, String>? tags,
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalNetworkId': ?globalNetworkId,
@@ -43,15 +28,27 @@ class GetLinksResult {
     };
   }
 
-  factory GetLinksResult.fromMap(Map<String, dynamic> map) {
-    return GetLinksResult(
-      globalNetworkId: (() { final guardedValue = map['globalNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ids: (() { final guardedValue = map['ids']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      providerName: (() { final guardedValue = map['providerName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      siteId: (() { final guardedValue = map['siteId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalNetworkId: pulumi.decodeOptional(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ids: pulumi.decodeOptional(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      providerName: pulumi.decodeOptional(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      siteId: pulumi.decodeOptional(map['siteId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

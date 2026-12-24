@@ -1,45 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getObjectSignedUrl.
-class GetObjectSignedUrlResult {
-  final String? bucket;
-  final String? contentMd5;
-  final String? contentType;
-  final String? credentials;
-  final String? duration;
-  final Map<String, String>? extensionHeaders;
-  final String? httpMethod;
+class const GetObjectSignedUrlResult({
+  final String? bucket,
+  final String? contentMd5,
+  final String? contentType,
+  final String? credentials,
+  final String? duration,
+  final Map<String, String>? extensionHeaders,
+  final String? httpMethod,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? path;
+  final String? id,
+  final String? path,
+
   /// The signed URL that can be used to access the storage object without authentication.
-  final String? signedUrl;
-
-  /// Creates a new [GetObjectSignedUrlResult].
-  /// [bucket] Optional.
-  /// [contentMd5] Optional.
-  /// [contentType] Optional.
-  /// [credentials] Optional.
-  /// [duration] Optional.
-  /// [extensionHeaders] Optional.
-  /// [httpMethod] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [path] Optional.
-  /// [signedUrl] The signed URL that can be used to access the storage object without authentication.
-  const GetObjectSignedUrlResult({
-    this.bucket,
-    this.contentMd5,
-    this.contentType,
-    this.credentials,
-    this.duration,
-    this.extensionHeaders,
-    this.httpMethod,
-    this.id,
-    this.path,
-    this.signedUrl,
-  });
-
+  final String? signedUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -55,18 +34,27 @@ class GetObjectSignedUrlResult {
     };
   }
 
-  factory GetObjectSignedUrlResult.fromMap(Map<String, dynamic> map) {
-    return GetObjectSignedUrlResult(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentMd5: (() { final guardedValue = map['contentMd5']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      extensionHeaders: (() { final guardedValue = map['extensionHeaders']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      httpMethod: (() { final guardedValue = map['httpMethod']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      signedUrl: (() { final guardedValue = map['signedUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptional(map['bucket'], pulumi.decodeString),
+      contentMd5: pulumi.decodeOptional(map['contentMd5'], pulumi.decodeString),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeOptional(
+        map['credentials'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeOptional(map['duration'], pulumi.decodeString),
+      extensionHeaders: pulumi.decodeOptional(
+        map['extensionHeaders'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      httpMethod: pulumi.decodeOptional(map['httpMethod'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      path: pulumi.decodeOptional(map['path'], pulumi.decodeString),
+      signedUrl: pulumi.decodeOptional(map['signedUrl'], pulumi.decodeString),
     );
   }
 }

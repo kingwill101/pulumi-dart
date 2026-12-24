@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Edit atom.
-class EditAtomResponse {
+class const EditAtomResponse({
   /// End time in seconds for the atom, relative to the input file timeline. When `end_time_offset` is not specified, the `inputs` are used until the end of the atom.
-  final pulumi.Input<String> endTimeOffset;
+  required final pulumi.Input<String> endTimeOffset,
+
   /// List of Input.key values identifying files that should be used in this atom. The listed `inputs` must have the same timeline.
-  final pulumi.Input<List<String>> inputs;
+  required final pulumi.Input<List<String>> inputs,
+
   /// A unique key for this atom. Must be specified when using advanced mapping.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Start time in seconds for the atom, relative to the input file timeline. The default is `0s`.
-  final pulumi.Input<String> startTimeOffset;
-
-  /// Creates a new [EditAtomResponse].
-  /// [endTimeOffset] End time in seconds for the atom, relative to the input file timeline. When `end_time_offset` is not specified, the `inputs` are used until the end of the atom.
-  /// [inputs] List of Input.key values identifying files that should be used in this atom. The listed `inputs` must have the same timeline.
-  /// [key] A unique key for this atom. Must be specified when using advanced mapping.
-  /// [startTimeOffset] Start time in seconds for the atom, relative to the input file timeline. The default is `0s`.
-  const EditAtomResponse({
-    required this.endTimeOffset,
-    required this.inputs,
-    required this.key,
-    required this.startTimeOffset,
-  });
-
+  required final pulumi.Input<String> startTimeOffset,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTimeOffset': endTimeOffset,
@@ -34,12 +25,21 @@ class EditAtomResponse {
     };
   }
 
-  factory EditAtomResponse.fromMap(Map<String, dynamic> map) {
-    return EditAtomResponse(
-      endTimeOffset: pulumi.Input.fromValue(map['endTimeOffset'] as String),
-      inputs: pulumi.Input.fromValue((map['inputs'] as List).cast<String>()),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      startTimeOffset: pulumi.Input.fromValue(map['startTimeOffset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTimeOffset: pulumi.decodeInput(
+        map['endTimeOffset'],
+        pulumi.decodeString,
+      ),
+      inputs: pulumi.decodeInput(
+        map['inputs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      startTimeOffset: pulumi.decodeInput(
+        map['startTimeOffset'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

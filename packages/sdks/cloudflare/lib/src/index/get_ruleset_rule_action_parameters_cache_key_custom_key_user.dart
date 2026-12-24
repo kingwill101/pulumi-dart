@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersCacheKeyCustomKeyUser {
+class const GetRulesetRuleActionParametersCacheKeyCustomKeyUser({
   /// Whether to use the user agent's device type in the cache key.
-  final pulumi.Input<bool> deviceType;
+  required final pulumi.Input<bool> deviceType,
+
   /// Whether to use the user agents's country in the cache key.
-  final pulumi.Input<bool> geo;
+  required final pulumi.Input<bool> geo,
+
   /// Whether to use the user agent's language in the cache key.
-  final pulumi.Input<bool> lang;
-
-  /// Creates a new [GetRulesetRuleActionParametersCacheKeyCustomKeyUser].
-  /// [deviceType] Whether to use the user agent's device type in the cache key.
-  /// [geo] Whether to use the user agents's country in the cache key.
-  /// [lang] Whether to use the user agent's language in the cache key.
-  const GetRulesetRuleActionParametersCacheKeyCustomKeyUser({
-    required this.deviceType,
-    required this.geo,
-    required this.lang,
-  });
-
+  required final pulumi.Input<bool> lang,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceType': deviceType,
@@ -28,11 +20,11 @@ class GetRulesetRuleActionParametersCacheKeyCustomKeyUser {
     };
   }
 
-  factory GetRulesetRuleActionParametersCacheKeyCustomKeyUser.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersCacheKeyCustomKeyUser(
-      deviceType: pulumi.Input.fromValue(map['deviceType'] as bool),
-      geo: pulumi.Input.fromValue(map['geo'] as bool),
-      lang: pulumi.Input.fromValue(map['lang'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceType: pulumi.decodeInput(map['deviceType'], pulumi.decodeBool),
+      geo: pulumi.decodeInput(map['geo'], pulumi.decodeBool),
+      lang: pulumi.decodeInput(map['lang'], pulumi.decodeBool),
     );
   }
 }

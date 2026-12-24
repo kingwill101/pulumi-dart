@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableSchemaCompositePartitionKey {
+class const TableSchemaCompositePartitionKey({
   /// Level of enforcement for the specification of a dimension key in ingested records. Valid values: `REQUIRED`, `OPTIONAL`.
-  final pulumi.Input<String?>? enforcementInRecord;
+  final pulumi.Input<String?>? enforcementInRecord,
+
   /// Name of the attribute used for a dimension key.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Type of the partition key. Valid values: `DIMENSION`, `MEASURE`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TableSchemaCompositePartitionKey].
-  /// [enforcementInRecord] Level of enforcement for the specification of a dimension key in ingested records. Valid values: `REQUIRED`, `OPTIONAL`.
-  /// [name] Name of the attribute used for a dimension key.
-  /// [type] Type of the partition key. Valid values: `DIMENSION`, `MEASURE`.
-  const TableSchemaCompositePartitionKey({
-    this.enforcementInRecord,
-    this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enforcementInRecord': ?enforcementInRecord,
@@ -28,11 +20,14 @@ class TableSchemaCompositePartitionKey {
     };
   }
 
-  factory TableSchemaCompositePartitionKey.fromMap(Map<String, dynamic> map) {
-    return TableSchemaCompositePartitionKey(
-      enforcementInRecord: (() { final guardedValue = map['enforcementInRecord']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforcementInRecord: pulumi.decodeOptionalInput(
+        map['enforcementInRecord'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

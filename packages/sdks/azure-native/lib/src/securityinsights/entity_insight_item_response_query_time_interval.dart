@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Time interval that the query actually executed on.
-class EntityInsightItemResponseQueryTimeInterval {
+class const EntityInsightItemResponseQueryTimeInterval({
   /// Insight query end time
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Insight query start time
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [EntityInsightItemResponseQueryTimeInterval].
-  /// [endTime] Insight query end time
-  /// [startTime] Insight query start time
-  const EntityInsightItemResponseQueryTimeInterval({
-    this.endTime,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': ?endTime,
-      'startTime': ?startTime,
-    };
+    return <String, dynamic>{'endTime': ?endTime, 'startTime': ?startTime};
   }
 
-  factory EntityInsightItemResponseQueryTimeInterval.fromMap(Map<String, dynamic> map) {
-    return EntityInsightItemResponseQueryTimeInterval(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

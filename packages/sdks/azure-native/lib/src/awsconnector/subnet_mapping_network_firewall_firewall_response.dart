@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of SubnetMapping
-class SubnetMappingNetworkFirewallFirewallResponse {
+class const SubnetMappingNetworkFirewallFirewallResponse({
   /// A IPAddressType
-  final pulumi.Input<String?>? ipAddressType;
+  final pulumi.Input<String?>? ipAddressType,
+
   /// A SubnetId.
-  final pulumi.Input<String?>? subnetId;
-
-  /// Creates a new [SubnetMappingNetworkFirewallFirewallResponse].
-  /// [ipAddressType] A IPAddressType
-  /// [subnetId] A SubnetId.
-  const SubnetMappingNetworkFirewallFirewallResponse({
-    this.ipAddressType,
-    this.subnetId,
-  });
-
+  final pulumi.Input<String?>? subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddressType': ?ipAddressType,
@@ -24,10 +17,16 @@ class SubnetMappingNetworkFirewallFirewallResponse {
     };
   }
 
-  factory SubnetMappingNetworkFirewallFirewallResponse.fromMap(Map<String, dynamic> map) {
-    return SubnetMappingNetworkFirewallFirewallResponse(
-      ipAddressType: (() { final guardedValue = map['ipAddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddressType: pulumi.decodeOptionalInput(
+        map['ipAddressType'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

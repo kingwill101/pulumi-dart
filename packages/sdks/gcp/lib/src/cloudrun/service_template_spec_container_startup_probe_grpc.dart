@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTemplateSpecContainerStartupProbeGrpc {
+class const ServiceTemplateSpecContainerStartupProbeGrpc({
   /// Port number to access on the container. Number must be in the range 1 to 65535.
   /// If not specified, defaults to the same value as container.ports[0].containerPort.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The name of the service to place in the gRPC HealthCheckRequest
   /// (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
   /// If this is not specified, the default behavior is defined by gRPC.
-  final pulumi.Input<String?>? service;
-
-  /// Creates a new [ServiceTemplateSpecContainerStartupProbeGrpc].
-  /// [port] Port number to access on the container. Number must be in the range 1 to 65535.
-  /// [service] The name of the service to place in the gRPC HealthCheckRequest
-  const ServiceTemplateSpecContainerStartupProbeGrpc({
-    this.port,
-    this.service,
-  });
-
+  final pulumi.Input<String?>? service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': ?port,
-      'service': ?service,
-    };
+    return <String, dynamic>{'port': ?port, 'service': ?service};
   }
 
-  factory ServiceTemplateSpecContainerStartupProbeGrpc.fromMap(Map<String, dynamic> map) {
-    return ServiceTemplateSpecContainerStartupProbeGrpc(
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
     );
   }
 }

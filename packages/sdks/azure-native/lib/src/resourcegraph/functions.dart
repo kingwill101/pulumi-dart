@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_graph_query_args.dart';
 import 'get_graph_query_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetGraphQueryResult> getGraphQueryOutput(
   GetGraphQueryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resourcegraph:getGraphQuery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGraphQueryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resourcegraph:getGraphQuery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGraphQueryResult.fromMap);
 }

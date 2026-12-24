@@ -1,39 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_cluster_config.dart';
 
 /// {@template pulumi_gkehub_v1_fleet_args_doc}
 /// The set of arguments for Fleet.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1_fleet_args_doc}
-class FleetArgs {
+class const FleetArgs({
   /// Optional. The default cluster configurations to apply across the fleet.
-  final pulumi.Input<DefaultClusterConfig?>? defaultClusterConfig;
+  final pulumi.Input<DefaultClusterConfig?>? defaultClusterConfig,
+
   /// Optional. A user-assigned display name of the Fleet. When present, it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `Production Fleet`
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Optional. Labels for this Fleet.
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [FleetArgs].
-  /// [defaultClusterConfig] Optional. The default cluster configurations to apply across the fleet.
-  /// [displayName] Optional. A user-assigned display name of the Fleet. When present, it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `Production Fleet`
-  /// [labels] Optional. Labels for this Fleet.
-  /// [location] Optional.
-  /// [project] Optional.
-  const FleetArgs({
-    this.defaultClusterConfig,
-    this.displayName,
-    this.labels,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'defaultClusterConfig': ?pulumi.Input.mapOptionalInputValue<DefaultClusterConfig, Map<String, dynamic>>(defaultClusterConfig, (value) => value.toMap()),
+      'defaultClusterConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            DefaultClusterConfig,
+            Map<String, dynamic>
+          >(defaultClusterConfig, (value) => value.toMap()),
       'displayName': ?displayName,
       'labels': ?labels,
       'location': ?location,
@@ -41,13 +34,25 @@ class FleetArgs {
     };
   }
 
-  factory FleetArgs.fromMap(Map<String, dynamic> map) {
-    return FleetArgs(
-      defaultClusterConfig: (() { final guardedValue = map['defaultClusterConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DefaultClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultClusterConfig: pulumi.decodeOptionalObjectInput(
+        map['defaultClusterConfig'],
+        DefaultClusterConfig.fromMap,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_args.dart';
 import 'workspace_encryption.dart';
 import 'workspace_feature_store.dart';
@@ -1099,62 +1100,87 @@ import 'workspace_state.dart';
 class Workspace extends pulumi.CustomResource {
   /// The ID of the Application Insights associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationInsightsId;
+
   /// The ID of the container registry associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `adminEnabled` should be `true` in order to associate the Container Registry to this Machine Learning Workspace.
   late final pulumi.Output<String?> containerRegistryId;
+
   /// The description of this Machine Learning Workspace.
   late final pulumi.Output<String?> description;
+
   /// The url for the discovery service to identify regional endpoints for machine learning experimentation services.
   late final pulumi.Output<String> discoveryUrl;
+
   /// An `encryption` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<WorkspaceEncryption?> encryption;
+
   /// A `featureStore` block as defined below.
   late final pulumi.Output<WorkspaceFeatureStore?> featureStore;
+
   /// Display name for this Machine Learning Workspace.
   late final pulumi.Output<String?> friendlyName;
+
   /// Flag to signal High Business Impact (HBI) data in the workspace and reduce diagnostic data collected by the service. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> highBusinessImpact;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<WorkspaceIdentity> identity;
+
   /// The compute name for image build of the Machine Learning Workspace.
   late final pulumi.Output<String?> imageBuildComputeName;
+
   /// The ID of key vault associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
+
   /// The type of the Workspace. Possible values are `Default`, `FeatureStore`. Defaults to `Default`
   late final pulumi.Output<String?> kind;
+
   /// Specifies the supported Azure location where the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `managedNetwork` block as defined below.
   late final pulumi.Output<WorkspaceManagedNetwork> managedNetwork;
+
   /// Specifies the name of the Machine Learning Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The user assigned identity id that represents the workspace identity.
   late final pulumi.Output<String?> primaryUserAssignedIdentity;
+
   /// Enable public access when this Machine Learning Workspace is behind VNet. Defaults to `true`.
   ///
   /// &gt; **Note:** `publicAccessBehindVirtualNetworkEnabled` is deprecated and will be removed in favour of the property `publicNetworkAccessEnabled`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// Specifies the name of the Resource Group in which the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `serverlessCompute` block as defined below.
   late final pulumi.Output<WorkspaceServerlessCompute?> serverlessCompute;
+
   /// Whether to enable service-side encryption with customer-managed keys (CMK). Default to `false`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Setting `serviceSideEncryptionEnabled` requires the `encryption` block to be set. When you use service-side encryption, Azure charges will continue to accrue during the soft delete retention period.
   late final pulumi.Output<bool?> serviceSideEncryptionEnabled;
+
   /// SKU/edition of the Machine Learning Workspace, possible values are `Free`, `Basic`, `Standard` and `Premium`. Defaults to `Basic`.
   late final pulumi.Output<String?> skuName;
+
   /// The access type for the system storage account. Possible values are `AccessKey` and `Identity`. Defaults to `AccessKey`.
   late final pulumi.Output<String?> storageAccountAccessType;
+
   /// The ID of the Storage Account associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `accountTier` cannot be `Premium` in order to associate the Storage Account to this Machine Learning Workspace.
   late final pulumi.Output<String> storageAccountId;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Enable V1 API features, enabling `v1LegacyMode` may prevent you from using features provided by the v2 API. Defaults to `false`.
   late final pulumi.Output<bool?> v1LegacyModeEnabled;
+
   /// The immutable id associated with this workspace.
   late final pulumi.Output<String> workspaceId;
 
@@ -1167,35 +1193,69 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:machinelearning/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:machinelearning/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     containerRegistryId = registerOutput<String?>('containerRegistryId');
     description = registerOutput<String?>('description');
     discoveryUrl = registerOutput<String>('discoveryUrl');
-    encryption = registerOutput<WorkspaceEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    featureStore = registerOutput<WorkspaceFeatureStore?>('featureStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceFeatureStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<WorkspaceEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceEncryption.fromMap),
+    );
+    featureStore = registerOutput<WorkspaceFeatureStore?>(
+      'featureStore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceFeatureStore.fromMap),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     highBusinessImpact = registerOutput<bool?>('highBusinessImpact');
-    identity = registerOutput<WorkspaceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WorkspaceIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceIdentity.fromMap),
+    );
     imageBuildComputeName = registerOutput<String?>('imageBuildComputeName');
     keyVaultId = registerOutput<String>('keyVaultId');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    managedNetwork = registerOutput<WorkspaceManagedNetwork>('managedNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceManagedNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedNetwork = registerOutput<WorkspaceManagedNetwork>(
+      'managedNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceManagedNetwork.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    primaryUserAssignedIdentity = registerOutput<String?>('primaryUserAssignedIdentity');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryUserAssignedIdentity = registerOutput<String?>(
+      'primaryUserAssignedIdentity',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>('serverlessCompute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceServerlessCompute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceSideEncryptionEnabled = registerOutput<bool?>('serviceSideEncryptionEnabled');
+    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>(
+      'serverlessCompute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceServerlessCompute.fromMap),
+    );
+    serviceSideEncryptionEnabled = registerOutput<bool?>(
+      'serviceSideEncryptionEnabled',
+    );
     skuName = registerOutput<String?>('skuName');
-    storageAccountAccessType = registerOutput<String?>('storageAccountAccessType');
+    storageAccountAccessType = registerOutput<String?>(
+      'storageAccountAccessType',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     v1LegacyModeEnabled = registerOutput<bool?>('v1LegacyModeEnabled');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -1219,35 +1279,69 @@ class Workspace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:machinelearning/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:machinelearning/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     containerRegistryId = registerOutput<String?>('containerRegistryId');
     description = registerOutput<String?>('description');
     discoveryUrl = registerOutput<String>('discoveryUrl');
-    encryption = registerOutput<WorkspaceEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    featureStore = registerOutput<WorkspaceFeatureStore?>('featureStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceFeatureStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<WorkspaceEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceEncryption.fromMap),
+    );
+    featureStore = registerOutput<WorkspaceFeatureStore?>(
+      'featureStore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceFeatureStore.fromMap),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     highBusinessImpact = registerOutput<bool?>('highBusinessImpact');
-    identity = registerOutput<WorkspaceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WorkspaceIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceIdentity.fromMap),
+    );
     imageBuildComputeName = registerOutput<String?>('imageBuildComputeName');
     keyVaultId = registerOutput<String>('keyVaultId');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    managedNetwork = registerOutput<WorkspaceManagedNetwork>('managedNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceManagedNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedNetwork = registerOutput<WorkspaceManagedNetwork>(
+      'managedNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceManagedNetwork.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    primaryUserAssignedIdentity = registerOutput<String?>('primaryUserAssignedIdentity');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryUserAssignedIdentity = registerOutput<String?>(
+      'primaryUserAssignedIdentity',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>('serverlessCompute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceServerlessCompute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceSideEncryptionEnabled = registerOutput<bool?>('serviceSideEncryptionEnabled');
+    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>(
+      'serverlessCompute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceServerlessCompute.fromMap),
+    );
+    serviceSideEncryptionEnabled = registerOutput<bool?>(
+      'serviceSideEncryptionEnabled',
+    );
     skuName = registerOutput<String?>('skuName');
-    storageAccountAccessType = registerOutput<String?>('storageAccountAccessType');
+    storageAccountAccessType = registerOutput<String?>(
+      'storageAccountAccessType',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     v1LegacyModeEnabled = registerOutput<bool?>('v1LegacyModeEnabled');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -1265,26 +1359,60 @@ class Workspace extends pulumi.CustomResource {
     containerRegistryId = registerOutput<String?>('containerRegistryId');
     description = registerOutput<String?>('description');
     discoveryUrl = registerOutput<String>('discoveryUrl');
-    encryption = registerOutput<WorkspaceEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    featureStore = registerOutput<WorkspaceFeatureStore?>('featureStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceFeatureStore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<WorkspaceEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceEncryption.fromMap),
+    );
+    featureStore = registerOutput<WorkspaceFeatureStore?>(
+      'featureStore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceFeatureStore.fromMap),
+    );
     friendlyName = registerOutput<String?>('friendlyName');
     highBusinessImpact = registerOutput<bool?>('highBusinessImpact');
-    identity = registerOutput<WorkspaceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WorkspaceIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceIdentity.fromMap),
+    );
     imageBuildComputeName = registerOutput<String?>('imageBuildComputeName');
     keyVaultId = registerOutput<String>('keyVaultId');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    managedNetwork = registerOutput<WorkspaceManagedNetwork>('managedNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceManagedNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    primaryUserAssignedIdentity = registerOutput<String?>('primaryUserAssignedIdentity');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    managedNetwork = registerOutput<WorkspaceManagedNetwork>(
+      'managedNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceManagedNetwork.fromMap),
+    );
+    name = registerOutput<String>('name');
+    primaryUserAssignedIdentity = registerOutput<String?>(
+      'primaryUserAssignedIdentity',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>('serverlessCompute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceServerlessCompute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceSideEncryptionEnabled = registerOutput<bool?>('serviceSideEncryptionEnabled');
+    serverlessCompute = registerOutput<WorkspaceServerlessCompute?>(
+      'serverlessCompute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkspaceServerlessCompute.fromMap),
+    );
+    serviceSideEncryptionEnabled = registerOutput<bool?>(
+      'serviceSideEncryptionEnabled',
+    );
     skuName = registerOutput<String?>('skuName');
-    storageAccountAccessType = registerOutput<String?>('storageAccountAccessType');
+    storageAccountAccessType = registerOutput<String?>(
+      'storageAccountAccessType',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     v1LegacyModeEnabled = registerOutput<bool?>('v1LegacyModeEnabled');
     workspaceId = registerOutput<String>('workspaceId');
   }

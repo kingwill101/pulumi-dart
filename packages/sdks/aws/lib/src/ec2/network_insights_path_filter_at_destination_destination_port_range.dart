@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkInsightsPathFilterAtDestinationDestinationPortRange {
+class const NetworkInsightsPathFilterAtDestinationDestinationPortRange({
   /// The first port in the range.
-  final pulumi.Input<int?>? fromPort;
+  final pulumi.Input<int?>? fromPort,
+
   /// The last port in the range.
-  final pulumi.Input<int?>? toPort;
-
-  /// Creates a new [NetworkInsightsPathFilterAtDestinationDestinationPortRange].
-  /// [fromPort] The first port in the range.
-  /// [toPort] The last port in the range.
-  const NetworkInsightsPathFilterAtDestinationDestinationPortRange({
-    this.fromPort,
-    this.toPort,
-  });
-
+  final pulumi.Input<int?>? toPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fromPort': ?fromPort,
-      'toPort': ?toPort,
-    };
+    return <String, dynamic>{'fromPort': ?fromPort, 'toPort': ?toPort};
   }
 
-  factory NetworkInsightsPathFilterAtDestinationDestinationPortRange.fromMap(Map<String, dynamic> map) {
-    return NetworkInsightsPathFilterAtDestinationDestinationPortRange(
-      fromPort: (() { final guardedValue = map['fromPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      toPort: (() { final guardedValue = map['toPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fromPort: pulumi.decodeOptionalInput(map['fromPort'], pulumi.decodeInt),
+      toPort: pulumi.decodeOptionalInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

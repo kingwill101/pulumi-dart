@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OutboundConnectionLocalDomainInfo {
+class const OutboundConnectionLocalDomainInfo({
   /// Name of the local domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Account ID of the owner of the local domain.
-  final pulumi.Input<String> ownerId;
+  required final pulumi.Input<String> ownerId,
+
   /// Region of the local domain.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [OutboundConnectionLocalDomainInfo].
-  /// [domainName] Name of the local domain.
-  /// [ownerId] Account ID of the owner of the local domain.
-  /// [region] Region of the local domain.
-  const OutboundConnectionLocalDomainInfo({
-    required this.domainName,
-    required this.ownerId,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -28,11 +20,11 @@ class OutboundConnectionLocalDomainInfo {
     };
   }
 
-  factory OutboundConnectionLocalDomainInfo.fromMap(Map<String, dynamic> map) {
-    return OutboundConnectionLocalDomainInfo(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      ownerId: pulumi.Input.fromValue(map['ownerId'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      ownerId: pulumi.decodeInput(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings that will be leveraged for Sql source partitioning.
-class SqlPartitionSettings {
+class const SqlPartitionSettings({
   /// The name of the column in integer or datetime type that will be used for proceeding partitioning. If not specified, the primary key of the table is auto-detected and used as the partition column. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionColumnName;
+  final pulumi.Input<dynamic>? partitionColumnName,
+
   /// The minimum value of the partition column for partition range splitting. This value is used to decide the partition stride, not for filtering the rows in table. All rows in the table or query result will be partitioned and copied. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionLowerBound;
+  final pulumi.Input<dynamic>? partitionLowerBound,
+
   /// The maximum value of the partition column for partition range splitting. This value is used to decide the partition stride, not for filtering the rows in table. All rows in the table or query result will be partitioned and copied. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionUpperBound;
-
-  /// Creates a new [SqlPartitionSettings].
-  /// [partitionColumnName] The name of the column in integer or datetime type that will be used for proceeding partitioning. If not specified, the primary key of the table is auto-detected and used as the partition column. Type: string (or Expression with resultType string).
-  /// [partitionLowerBound] The minimum value of the partition column for partition range splitting. This value is used to decide the partition stride, not for filtering the rows in table. All rows in the table or query result will be partitioned and copied. Type: string (or Expression with resultType string).
-  /// [partitionUpperBound] The maximum value of the partition column for partition range splitting. This value is used to decide the partition stride, not for filtering the rows in table. All rows in the table or query result will be partitioned and copied. Type: string (or Expression with resultType string).
-  const SqlPartitionSettings({
-    this.partitionColumnName,
-    this.partitionLowerBound,
-    this.partitionUpperBound,
-  });
-
+  final pulumi.Input<dynamic>? partitionUpperBound,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitionColumnName': ?partitionColumnName,
@@ -29,11 +21,20 @@ class SqlPartitionSettings {
     };
   }
 
-  factory SqlPartitionSettings.fromMap(Map<String, dynamic> map) {
-    return SqlPartitionSettings(
-      partitionColumnName: (() { final guardedValue = map['partitionColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionLowerBound: (() { final guardedValue = map['partitionLowerBound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionUpperBound: (() { final guardedValue = map['partitionUpperBound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionColumnName: pulumi.decodeOptionalInput(
+        map['partitionColumnName'],
+        (value) => value,
+      ),
+      partitionLowerBound: pulumi.decodeOptionalInput(
+        map['partitionLowerBound'],
+        (value) => value,
+      ),
+      partitionUpperBound: pulumi.decodeOptionalInput(
+        map['partitionUpperBound'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of database instance
-class DatabaseInstanceProperties {
+class const DatabaseInstanceProperties({
   /// Resource Id of existing database instance
-  final pulumi.Input<String?>? databaseInstanceId;
-
-  /// Creates a new [DatabaseInstanceProperties].
-  /// [databaseInstanceId] Resource Id of existing database instance
-  const DatabaseInstanceProperties({
-    this.databaseInstanceId,
-  });
-
+  final pulumi.Input<String?>? databaseInstanceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'databaseInstanceId': ?databaseInstanceId,
-    };
+    return <String, dynamic>{'databaseInstanceId': ?databaseInstanceId};
   }
 
-  factory DatabaseInstanceProperties.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstanceProperties(
-      databaseInstanceId: (() { final guardedValue = map['databaseInstanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseInstanceId: pulumi.decodeOptionalInput(
+        map['databaseInstanceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

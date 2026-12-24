@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the intent to trigger programmatically rather than as a result of natural language processing.
-class GoogleCloudDialogflowCxV3IntentInput {
+class const GoogleCloudDialogflowCxV3IntentInput({
   /// The unique identifier of the intent. Format: `projects//locations//agents//intents/`.
-  final pulumi.Input<String> intent;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3IntentInput].
-  /// [intent] The unique identifier of the intent. Format: `projects//locations//agents//intents/`.
-  const GoogleCloudDialogflowCxV3IntentInput({
-    required this.intent,
-  });
-
+  required final pulumi.Input<String> intent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'intent': intent,
-    };
+    return <String, dynamic>{'intent': intent};
   }
 
-  factory GoogleCloudDialogflowCxV3IntentInput.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3IntentInput(
-      intent: pulumi.Input.fromValue(map['intent'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(intent: pulumi.decodeInput(map['intent'], pulumi.decodeString));
   }
 }

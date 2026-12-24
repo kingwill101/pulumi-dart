@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainResourceFibreChannel {
+class const DomainResourceFibreChannel({
   /// Sets the application ID for the Fibre Channel resource.
-  final pulumi.Input<String> appId;
-
-  /// Creates a new [DomainResourceFibreChannel].
-  /// [appId] Sets the application ID for the Fibre Channel resource.
-  const DomainResourceFibreChannel({
-    required this.appId,
-  });
-
+  required final pulumi.Input<String> appId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-    };
+    return <String, dynamic>{'appId': appId};
   }
 
-  factory DomainResourceFibreChannel.fromMap(Map<String, dynamic> map) {
-    return DomainResourceFibreChannel(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(appId: pulumi.decodeInput(map['appId'], pulumi.decodeString));
   }
 }

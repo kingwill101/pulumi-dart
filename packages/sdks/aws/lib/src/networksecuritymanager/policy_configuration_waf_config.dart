@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyConfigurationWafConfig {
+class const PolicyConfigurationWafConfig({
   /// Conflict-resolution strategy. Valid values: `MERGE_WHERE_APPLICABLE`.
-  final pulumi.Input<String> conflictResolution;
+  required final pulumi.Input<String> conflictResolution,
+
   /// How remediation is handled when a resource already has a customer-created web ACL. Valid values: `RETROFIT`, `OVERRIDE_ASSOCIATION`, `NO_REMEDIATION`.
-  final pulumi.Input<String> existingCustomerWebAclResolution;
-
-  /// Creates a new [PolicyConfigurationWafConfig].
-  /// [conflictResolution] Conflict-resolution strategy. Valid values: `MERGE_WHERE_APPLICABLE`.
-  /// [existingCustomerWebAclResolution] How remediation is handled when a resource already has a customer-created web ACL. Valid values: `RETROFIT`, `OVERRIDE_ASSOCIATION`, `NO_REMEDIATION`.
-  const PolicyConfigurationWafConfig({
-    required this.conflictResolution,
-    required this.existingCustomerWebAclResolution,
-  });
-
+  required final pulumi.Input<String> existingCustomerWebAclResolution,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conflictResolution': conflictResolution,
@@ -23,10 +16,16 @@ class PolicyConfigurationWafConfig {
     };
   }
 
-  factory PolicyConfigurationWafConfig.fromMap(Map<String, dynamic> map) {
-    return PolicyConfigurationWafConfig(
-      conflictResolution: pulumi.Input.fromValue(map['conflictResolution'] as String),
-      existingCustomerWebAclResolution: pulumi.Input.fromValue(map['existingCustomerWebAclResolution'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conflictResolution: pulumi.decodeInput(
+        map['conflictResolution'],
+        pulumi.decodeString,
+      ),
+      existingCustomerWebAclResolution: pulumi.decodeInput(
+        map['existingCustomerWebAclResolution'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

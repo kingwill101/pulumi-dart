@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallAvailabilityZoneMapping {
+class const GetFirewallAvailabilityZoneMapping({
   /// ID of the Availability Zone where the firewall endpoint is located.
-  final pulumi.Input<String> availabilityZoneId;
-
-  /// Creates a new [GetFirewallAvailabilityZoneMapping].
-  /// [availabilityZoneId] ID of the Availability Zone where the firewall endpoint is located.
-  const GetFirewallAvailabilityZoneMapping({
-    required this.availabilityZoneId,
-  });
-
+  required final pulumi.Input<String> availabilityZoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'availabilityZoneId': availabilityZoneId,
-    };
+    return <String, dynamic>{'availabilityZoneId': availabilityZoneId};
   }
 
-  factory GetFirewallAvailabilityZoneMapping.fromMap(Map<String, dynamic> map) {
-    return GetFirewallAvailabilityZoneMapping(
-      availabilityZoneId: pulumi.Input.fromValue(map['availabilityZoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZoneId: pulumi.decodeInput(
+        map['availabilityZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

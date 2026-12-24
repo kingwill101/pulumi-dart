@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_all_setting.dart';
 import 'environment_args.dart';
 import 'environment_setting.dart';
@@ -183,64 +184,87 @@ class Environment extends pulumi.CustomResource {
   /// are a combination of default settings and their overrides from `setting` in
   /// the configuration.
   late final pulumi.Output<List<EnvironmentAllSetting>> allSettings;
+
   /// Name of the application that contains the version
   /// to be deployed
   late final pulumi.Output<String> application;
   late final pulumi.Output<String> arn;
+
   /// The Auto Scaling groups used by this Environment.
   late final pulumi.Output<List<String>> autoscalingGroups;
+
   /// Fully qualified DNS name for this Environment.
   late final pulumi.Output<String> cname;
+
   /// Prefix to use for the fully qualified DNS name of
   /// the Environment.
   late final pulumi.Output<String> cnamePrefix;
+
   /// Short description of the Environment
   late final pulumi.Output<String?> description;
+
   /// The URL to the Load Balancer for this Environment
   late final pulumi.Output<String> endpointUrl;
+
   /// Instances used by this Environment.
   late final pulumi.Output<List<String>> instances;
+
   /// Launch configurations in use by this Environment.
   late final pulumi.Output<List<String>> launchConfigurations;
+
   /// Elastic load balancers in use by this Environment.
   late final pulumi.Output<List<String>> loadBalancers;
+
   /// A unique name for this Environment. This name is used
   /// in the application URL
   late final pulumi.Output<String> name;
+
   /// The [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the Elastic Beanstalk [Platform](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-beanstalk-environment.html#cfn-beanstalk-environment-platformarn)
   /// to use in deployment
   late final pulumi.Output<String> platformArn;
+
   /// The time between polling the AWS API to
   /// check if changes have been applied. Use this to adjust the rate of API calls
   /// for any `create` or `update` action. Minimum `10s`, maximum `180s`. Omit this to
   /// use the default behavior, which is an exponential backoff
   late final pulumi.Output<String?> pollInterval;
+
   /// SQS queues in use by this Environment.
   late final pulumi.Output<List<String>> queues;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Option settings to configure the new Environment. These
   /// override specific values that are set as defaults. The format is detailed
   /// below in Option Settings
   late final pulumi.Output<List<EnvironmentSetting>?> settings;
+
   /// A solution stack to base your environment
   /// off of. Example stacks can be found in the [Amazon API documentation](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.platforms.html)
   late final pulumi.Output<String> solutionStackName;
+
   /// A set of tags to apply to the Environment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The name of the Elastic Beanstalk Configuration
   /// template to use in deployment
   late final pulumi.Output<String?> templateName;
+
   /// Elastic Beanstalk Environment tier. Valid values are `Worker`
   /// or `WebServer`. If tier is left blank `WebServer` will be used.
   late final pulumi.Output<String?> tier;
+
   /// Auto Scaling triggers in use by this Environment.
   late final pulumi.Output<List<String>> triggers;
+
   /// The name of the Elastic Beanstalk Application Version
   /// to use in deployment.
   late final pulumi.Output<String> version;
+
   /// The maximum
   /// [duration](https://golang.org/pkg/time/#ParseDuration) that this provider should
   /// wait for an Elastic Beanstalk Environment to be in a ready state before timing
@@ -256,34 +280,95 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticbeanstalk/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    allSettings = registerOutput<List<EnvironmentAllSetting>>('allSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentAllSetting>(guardedValue, (value) => EnvironmentAllSetting.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:elasticbeanstalk/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    allSettings = registerOutput<List<EnvironmentAllSetting>>(
+      'allSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentAllSetting.fromMap),
+      ),
+    );
     application = registerOutput<String>('application');
     arn = registerOutput<String>('arn');
-    autoscalingGroups = registerOutput<List<String>>('autoscalingGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoscalingGroups = registerOutput<List<String>>(
+      'autoscalingGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
     cnamePrefix = registerOutput<String>('cnamePrefix');
     description = registerOutput<String?>('description');
     endpointUrl = registerOutput<String>('endpointUrl');
-    instances = registerOutput<List<String>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    launchConfigurations = registerOutput<List<String>>('launchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancers = registerOutput<List<String>>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    instances = registerOutput<List<String>>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    launchConfigurations = registerOutput<List<String>>(
+      'launchConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancers = registerOutput<List<String>>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     platformArn = registerOutput<String>('platformArn');
     pollInterval = registerOutput<String?>('pollInterval');
-    queues = registerOutput<List<String>>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    queues = registerOutput<List<String>>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    settings = registerOutput<List<EnvironmentSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentSetting>(guardedValue, (value) => EnvironmentSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<EnvironmentSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EnvironmentSetting.fromMap),
+      ),
+    );
     solutionStackName = registerOutput<String>('solutionStackName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateName = registerOutput<String?>('templateName');
     tier = registerOutput<String?>('tier');
-    triggers = registerOutput<List<String>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    triggers = registerOutput<List<String>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     waitForReadyTimeout = registerOutput<String?>('waitForReadyTimeout');
   }
@@ -307,34 +392,95 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticbeanstalk/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allSettings = registerOutput<List<EnvironmentAllSetting>>('allSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentAllSetting>(guardedValue, (value) => EnvironmentAllSetting.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:elasticbeanstalk/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allSettings = registerOutput<List<EnvironmentAllSetting>>(
+      'allSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentAllSetting.fromMap),
+      ),
+    );
     application = registerOutput<String>('application');
     arn = registerOutput<String>('arn');
-    autoscalingGroups = registerOutput<List<String>>('autoscalingGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoscalingGroups = registerOutput<List<String>>(
+      'autoscalingGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
     cnamePrefix = registerOutput<String>('cnamePrefix');
     description = registerOutput<String?>('description');
     endpointUrl = registerOutput<String>('endpointUrl');
-    instances = registerOutput<List<String>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    launchConfigurations = registerOutput<List<String>>('launchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancers = registerOutput<List<String>>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    instances = registerOutput<List<String>>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    launchConfigurations = registerOutput<List<String>>(
+      'launchConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancers = registerOutput<List<String>>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     platformArn = registerOutput<String>('platformArn');
     pollInterval = registerOutput<String?>('pollInterval');
-    queues = registerOutput<List<String>>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    queues = registerOutput<List<String>>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    settings = registerOutput<List<EnvironmentSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentSetting>(guardedValue, (value) => EnvironmentSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<EnvironmentSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EnvironmentSetting.fromMap),
+      ),
+    );
     solutionStackName = registerOutput<String>('solutionStackName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateName = registerOutput<String?>('templateName');
     tier = registerOutput<String?>('tier');
-    triggers = registerOutput<List<String>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    triggers = registerOutput<List<String>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     waitForReadyTimeout = registerOutput<String?>('waitForReadyTimeout');
   }
@@ -348,29 +494,90 @@ class Environment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allSettings = registerOutput<List<EnvironmentAllSetting>>('allSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentAllSetting>(guardedValue, (value) => EnvironmentAllSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    allSettings = registerOutput<List<EnvironmentAllSetting>>(
+      'allSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentAllSetting.fromMap),
+      ),
+    );
     application = registerOutput<String>('application');
     arn = registerOutput<String>('arn');
-    autoscalingGroups = registerOutput<List<String>>('autoscalingGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    autoscalingGroups = registerOutput<List<String>>(
+      'autoscalingGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
     cnamePrefix = registerOutput<String>('cnamePrefix');
     description = registerOutput<String?>('description');
     endpointUrl = registerOutput<String>('endpointUrl');
-    instances = registerOutput<List<String>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    launchConfigurations = registerOutput<List<String>>('launchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancers = registerOutput<List<String>>('loadBalancers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    instances = registerOutput<List<String>>(
+      'instances',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    launchConfigurations = registerOutput<List<String>>(
+      'launchConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancers = registerOutput<List<String>>(
+      'loadBalancers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     platformArn = registerOutput<String>('platformArn');
     pollInterval = registerOutput<String?>('pollInterval');
-    queues = registerOutput<List<String>>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    queues = registerOutput<List<String>>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    settings = registerOutput<List<EnvironmentSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentSetting>(guardedValue, (value) => EnvironmentSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<EnvironmentSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EnvironmentSetting.fromMap),
+      ),
+    );
     solutionStackName = registerOutput<String>('solutionStackName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateName = registerOutput<String?>('templateName');
     tier = registerOutput<String?>('tier');
-    triggers = registerOutput<List<String>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    triggers = registerOutput<List<String>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
     waitForReadyTimeout = registerOutput<String?>('waitForReadyTimeout');
   }

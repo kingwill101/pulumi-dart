@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'leaked_credential_check_rule_args.dart';
 import 'leaked_credential_check_rule_state.dart';
 
@@ -138,8 +139,10 @@ import 'leaked_credential_check_rule_state.dart';
 class LeakedCredentialCheckRule extends pulumi.CustomResource {
   /// Defines ehe ruleset expression to use in matching the password in a request.
   late final pulumi.Output<String?> password;
+
   /// Defines the ruleset expression to use in matching the username in a request.
   late final pulumi.Output<String?> username;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -152,11 +155,11 @@ class LeakedCredentialCheckRule extends pulumi.CustomResource {
     LeakedCredentialCheckRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/leakedCredentialCheckRule:LeakedCredentialCheckRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/leakedCredentialCheckRule:LeakedCredentialCheckRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     password = registerOutput<String?>('password');
     username = registerOutput<String?>('username');
     zoneId = registerOutput<String>('zoneId');
@@ -181,11 +184,11 @@ class LeakedCredentialCheckRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/leakedCredentialCheckRule:LeakedCredentialCheckRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/leakedCredentialCheckRule:LeakedCredentialCheckRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     password = registerOutput<String?>('password');
     username = registerOutput<String?>('username');
     zoneId = registerOutput<String>('zoneId');

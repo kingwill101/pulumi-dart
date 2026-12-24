@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfig.
 /// {@endtemplate}
 /// {@macro pulumi_servicemanagement_v1_get_config_args_doc}
-class GetConfigArgs {
-  final pulumi.Input<String> configId;
-  final pulumi.Input<String> serviceName;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetConfigArgs].
-  /// [configId] Required.
-  /// [serviceName] Required.
-  /// [view] Optional.
-  const GetConfigArgs({
-    required this.configId,
-    required this.serviceName,
-    this.view,
-  });
-
+class const GetConfigArgs({
+  required final pulumi.Input<String> configId,
+  required final pulumi.Input<String> serviceName,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configId': configId,
@@ -29,11 +19,11 @@ class GetConfigArgs {
     };
   }
 
-  factory GetConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigArgs(
-      configId: pulumi.Input.fromValue(map['configId'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configId: pulumi.decodeInput(map['configId'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

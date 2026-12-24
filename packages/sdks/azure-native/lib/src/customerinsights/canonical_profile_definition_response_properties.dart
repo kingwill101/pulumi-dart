@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The definition of a canonical profile property.
-class CanonicalProfileDefinitionResponseProperties {
+class const CanonicalProfileDefinitionResponseProperties({
   /// Profile name.
-  final pulumi.Input<String?>? profileName;
+  final pulumi.Input<String?>? profileName,
+
   /// Property name of profile.
-  final pulumi.Input<String?>? profilePropertyName;
+  final pulumi.Input<String?>? profilePropertyName,
+
   /// The rank.
-  final pulumi.Input<int?>? rank;
+  final pulumi.Input<int?>? rank,
+
   /// Type of canonical property value.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Value of the canonical property.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [CanonicalProfileDefinitionResponseProperties].
-  /// [profileName] Profile name.
-  /// [profilePropertyName] Property name of profile.
-  /// [rank] The rank.
-  /// [type] Type of canonical property value.
-  /// [value] Value of the canonical property.
-  const CanonicalProfileDefinitionResponseProperties({
-    this.profileName,
-    this.profilePropertyName,
-    this.rank,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'profileName': ?profileName,
@@ -39,13 +29,19 @@ class CanonicalProfileDefinitionResponseProperties {
     };
   }
 
-  factory CanonicalProfileDefinitionResponseProperties.fromMap(Map<String, dynamic> map) {
-    return CanonicalProfileDefinitionResponseProperties(
-      profileName: (() { final guardedValue = map['profileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profilePropertyName: (() { final guardedValue = map['profilePropertyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rank: (() { final guardedValue = map['rank']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profileName: pulumi.decodeOptionalInput(
+        map['profileName'],
+        pulumi.decodeString,
+      ),
+      profilePropertyName: pulumi.decodeOptionalInput(
+        map['profilePropertyName'],
+        pulumi.decodeString,
+      ),
+      rank: pulumi.decodeOptionalInput(map['rank'], pulumi.decodeInt),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

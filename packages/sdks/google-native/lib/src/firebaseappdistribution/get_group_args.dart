@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroup.
 /// {@endtemplate}
 /// {@macro pulumi_firebaseappdistribution_v1_get_group_args_doc}
-class GetGroupArgs {
-  final pulumi.Input<String> groupId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGroupArgs].
-  /// [groupId] Required.
-  /// [project] Optional.
-  const GetGroupArgs({
-    required this.groupId,
-    this.project,
-  });
-
+class const GetGroupArgs({
+  required final pulumi.Input<String> groupId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'groupId': groupId, 'project': ?project};
   }
 
-  factory GetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

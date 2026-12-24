@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition {
+class const AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition({
   /// (Output)
   /// The string representation of cloud.api.Expression condition.
-  final pulumi.Input<String?>? expression;
-
-  /// Creates a new [AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition].
-  /// [expression] (Output)
-  const AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition({
-    this.expression,
-  });
-
+  final pulumi.Input<String?>? expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': ?expression,
-    };
+    return <String, dynamic>{'expression': ?expression};
   }
 
-  factory AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAgentTransferRuleDeterministicTransferExpressionCondition(
-      expression: (() { final guardedValue = map['expression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeOptionalInput(
+        map['expression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

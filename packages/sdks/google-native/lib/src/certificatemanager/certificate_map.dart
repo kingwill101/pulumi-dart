@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_map_args.dart';
 import 'gclb_target_response.dart';
 
@@ -6,18 +7,24 @@ import 'gclb_target_response.dart';
 class CertificateMap extends pulumi.CustomResource {
   /// Required. A user-provided name of the certificate map.
   late final pulumi.Output<String> certificateMapId;
+
   /// The creation timestamp of a Certificate Map.
   late final pulumi.Output<String> createTime;
+
   /// One or more paragraphs of text description of a certificate map.
   late final pulumi.Output<String> description;
+
   /// A list of GCLB targets that use this Certificate Map. A Target Proxy is only present on this list if it's attached to a Forwarding Rule.
   late final pulumi.Output<List<GclbTargetResponse>> gclbTargets;
+
   /// Set of labels associated with a Certificate Map.
   late final pulumi.Output<Map<String, String>> labels;
   late final pulumi.Output<String> location;
+
   /// A user-defined name of the Certificate Map. Certificate Map names must be unique globally and match pattern `projects/*/locations/*/certificateMaps/*`.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// The update timestamp of a Certificate Map.
   late final pulumi.Output<String> updateTime;
 
@@ -30,16 +37,31 @@ class CertificateMap extends pulumi.CustomResource {
     CertificateMapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:certificatemanager/v1:CertificateMap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['certificateMapId', 'location', 'project']).merge(options),
-        ) {
+         'google-native:certificatemanager/v1:CertificateMap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['certificateMapId', 'location', 'project'],
+         ).merge(options),
+       ) {
     certificateMapId = registerOutput<String>('certificateMapId');
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
-    gclbTargets = registerOutput<List<GclbTargetResponse>>('gclbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GclbTargetResponse>(guardedValue, (value) => GclbTargetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    gclbTargets = registerOutput<List<GclbTargetResponse>>(
+      'gclbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GclbTargetResponse.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -58,10 +80,22 @@ class CertificateMap extends pulumi.CustomResource {
     certificateMapId = registerOutput<String>('certificateMapId');
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
-    gclbTargets = registerOutput<List<GclbTargetResponse>>('gclbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GclbTargetResponse>(guardedValue, (value) => GclbTargetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    gclbTargets = registerOutput<List<GclbTargetResponse>>(
+      'gclbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GclbTargetResponse.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

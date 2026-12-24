@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStreamLiveInput.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_stream_live_input_get_stream_live_input_args_doc}
-class GetStreamLiveInputArgs {
+class const GetStreamLiveInputArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// A unique identifier for a live input.
-  final pulumi.Input<String> liveInputIdentifier;
-
-  /// Creates a new [GetStreamLiveInputArgs].
-  /// [accountId] Identifier.
-  /// [liveInputIdentifier] A unique identifier for a live input.
-  const GetStreamLiveInputArgs({
-    required this.accountId,
-    required this.liveInputIdentifier,
-  });
-
+  required final pulumi.Input<String> liveInputIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -27,10 +20,13 @@ class GetStreamLiveInputArgs {
     };
   }
 
-  factory GetStreamLiveInputArgs.fromMap(Map<String, dynamic> map) {
-    return GetStreamLiveInputArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      liveInputIdentifier: pulumi.Input.fromValue(map['liveInputIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      liveInputIdentifier: pulumi.decodeInput(
+        map['liveInputIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

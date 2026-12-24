@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Daily Schedule properties
-class DailySchedule {
+class const DailySchedule({
   /// Indicates which hour in UTC timezone a snapshot should be taken
-  final pulumi.Input<int?>? hour;
+  final pulumi.Input<int?>? hour,
+
   /// Indicates which minute snapshot should be taken
-  final pulumi.Input<int?>? minute;
+  final pulumi.Input<int?>? minute,
+
   /// Daily snapshot count to keep
-  final pulumi.Input<int?>? snapshotsToKeep;
+  final pulumi.Input<int?>? snapshotsToKeep,
+
   /// Resource size in bytes, current storage usage for the volume in bytes
-  final pulumi.Input<double?>? usedBytes;
-
-  /// Creates a new [DailySchedule].
-  /// [hour] Indicates which hour in UTC timezone a snapshot should be taken
-  /// [minute] Indicates which minute snapshot should be taken
-  /// [snapshotsToKeep] Daily snapshot count to keep
-  /// [usedBytes] Resource size in bytes, current storage usage for the volume in bytes
-  const DailySchedule({
-    this.hour,
-    this.minute,
-    this.snapshotsToKeep,
-    this.usedBytes,
-  });
-
+  final pulumi.Input<double?>? usedBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hour': ?hour,
@@ -34,12 +25,18 @@ class DailySchedule {
     };
   }
 
-  factory DailySchedule.fromMap(Map<String, dynamic> map) {
-    return DailySchedule(
-      hour: (() { final guardedValue = map['hour']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minute: (() { final guardedValue = map['minute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotsToKeep: (() { final guardedValue = map['snapshotsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      usedBytes: (() { final guardedValue = map['usedBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hour: pulumi.decodeOptionalInput(map['hour'], pulumi.decodeInt),
+      minute: pulumi.decodeOptionalInput(map['minute'], pulumi.decodeInt),
+      snapshotsToKeep: pulumi.decodeOptionalInput(
+        map['snapshotsToKeep'],
+        pulumi.decodeInt,
+      ),
+      usedBytes: pulumi.decodeOptionalInput(
+        map['usedBytes'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

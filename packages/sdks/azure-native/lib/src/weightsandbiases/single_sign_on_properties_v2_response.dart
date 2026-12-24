@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties specific to Single Sign On Resource
-class SingleSignOnPropertiesV2Response {
+class const SingleSignOnPropertiesV2Response({
   /// List of AAD domains fetched from Microsoft Graph for user.
-  final pulumi.Input<List<String>?>? aadDomains;
+  final pulumi.Input<List<String>?>? aadDomains,
+
   /// AAD enterprise application Id used to setup SSO
-  final pulumi.Input<String?>? enterpriseAppId;
+  final pulumi.Input<String?>? enterpriseAppId,
+
   /// State of the Single Sign On for the resource
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Type of Single Sign-On mechanism being used
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// URL for SSO to be used by the partner to redirect the user to their system
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [SingleSignOnPropertiesV2Response].
-  /// [aadDomains] List of AAD domains fetched from Microsoft Graph for user.
-  /// [enterpriseAppId] AAD enterprise application Id used to setup SSO
-  /// [state] State of the Single Sign On for the resource
-  /// [type] Type of Single Sign-On mechanism being used
-  /// [url] URL for SSO to be used by the partner to redirect the user to their system
-  const SingleSignOnPropertiesV2Response({
-    this.aadDomains,
-    this.enterpriseAppId,
-    this.state,
-    required this.type,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadDomains': ?aadDomains,
@@ -39,13 +29,19 @@ class SingleSignOnPropertiesV2Response {
     };
   }
 
-  factory SingleSignOnPropertiesV2Response.fromMap(Map<String, dynamic> map) {
-    return SingleSignOnPropertiesV2Response(
-      aadDomains: (() { final guardedValue = map['aadDomains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enterpriseAppId: (() { final guardedValue = map['enterpriseAppId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadDomains: pulumi.decodeOptionalInput(
+        map['aadDomains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enterpriseAppId: pulumi.decodeOptionalInput(
+        map['enterpriseAppId'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

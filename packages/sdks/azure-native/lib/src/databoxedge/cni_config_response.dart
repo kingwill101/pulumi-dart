@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cni configuration
-class CniConfigResponse {
+class const CniConfigResponse({
   /// Pod Subnet
-  final pulumi.Input<String> podSubnet;
+  required final pulumi.Input<String> podSubnet,
+
   /// Service subnet
-  final pulumi.Input<String> serviceSubnet;
+  required final pulumi.Input<String> serviceSubnet,
+
   /// Cni type
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Cni version
-  final pulumi.Input<String> version;
-
-  /// Creates a new [CniConfigResponse].
-  /// [podSubnet] Pod Subnet
-  /// [serviceSubnet] Service subnet
-  /// [type] Cni type
-  /// [version] Cni version
-  const CniConfigResponse({
-    required this.podSubnet,
-    required this.serviceSubnet,
-    required this.type,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'podSubnet': podSubnet,
@@ -34,12 +25,15 @@ class CniConfigResponse {
     };
   }
 
-  factory CniConfigResponse.fromMap(Map<String, dynamic> map) {
-    return CniConfigResponse(
-      podSubnet: pulumi.Input.fromValue(map['podSubnet'] as String),
-      serviceSubnet: pulumi.Input.fromValue(map['serviceSubnet'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      podSubnet: pulumi.decodeInput(map['podSubnet'], pulumi.decodeString),
+      serviceSubnet: pulumi.decodeInput(
+        map['serviceSubnet'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

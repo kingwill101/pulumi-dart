@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to.
-class PolicyRule {
+class const PolicyRule({
   /// apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed. "" represents the core API group and "*" represents all API groups.
-  final pulumi.Input<List<String>?>? apiGroups;
+  final pulumi.Input<List<String>?>? apiGroups,
+
   /// nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path Since non-resource URLs are not namespaced, this field is only applicable for ClusterRoles referenced from a ClusterRoleBinding. Rules can either apply to API resources (such as "pods" or "secrets") or non-resource URL paths (such as "/api"),  but not both.
-  final pulumi.Input<List<String>?>? nonResourceURLs;
+  final pulumi.Input<List<String>?>? nonResourceURLs,
+
   /// resourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.
-  final pulumi.Input<List<String>?>? resourceNames;
+  final pulumi.Input<List<String>?>? resourceNames,
+
   /// resources is a list of resources this rule applies to. '*' represents all resources.
-  final pulumi.Input<List<String>?>? resources;
+  final pulumi.Input<List<String>?>? resources,
+
   /// verbs is a list of Verbs that apply to ALL the ResourceKinds contained in this rule. '*' represents all verbs.
-  final pulumi.Input<List<String>> verbs;
-
-  /// Creates a new [PolicyRule].
-  /// [apiGroups] apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed. "" represents the core API group and "*" represents all API groups.
-  /// [nonResourceURLs] nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path Since non-resource URLs are not namespaced, this field is only applicable for ClusterRoles referenced from a ClusterRoleBinding. Rules can either apply to API resources (such as "pods" or "secrets") or non-resource URL paths (such as "/api"),  but not both.
-  /// [resourceNames] resourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.
-  /// [resources] resources is a list of resources this rule applies to. '*' represents all resources.
-  /// [verbs] verbs is a list of Verbs that apply to ALL the ResourceKinds contained in this rule. '*' represents all verbs.
-  const PolicyRule({
-    this.apiGroups,
-    this.nonResourceURLs,
-    this.resourceNames,
-    this.resources,
-    required this.verbs,
-  });
-
+  required final pulumi.Input<List<String>> verbs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiGroups': ?apiGroups,
@@ -39,13 +29,28 @@ class PolicyRule {
     };
   }
 
-  factory PolicyRule.fromMap(Map<String, dynamic> map) {
-    return PolicyRule(
-      apiGroups: (() { final guardedValue = map['apiGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      nonResourceURLs: (() { final guardedValue = map['nonResourceURLs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceNames: (() { final guardedValue = map['resourceNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      verbs: pulumi.Input.fromValue((map['verbs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiGroups: pulumi.decodeOptionalInput(
+        map['apiGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      nonResourceURLs: pulumi.decodeOptionalInput(
+        map['nonResourceURLs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceNames: pulumi.decodeOptionalInput(
+        map['resourceNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resources: pulumi.decodeOptionalInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      verbs: pulumi.decodeInput(
+        map['verbs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

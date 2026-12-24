@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppPremierAddOnSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_premier_add_on_slot_args_doc}
-class GetWebAppPremierAddOnSlotArgs {
+class const GetWebAppPremierAddOnSlotArgs({
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Add-on name.
-  final pulumi.Input<String> premierAddOnName;
+  required final pulumi.Input<String> premierAddOnName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. If a slot is not specified, the API will get the named add-on for the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [GetWebAppPremierAddOnSlotArgs].
-  /// [name] Name of the app.
-  /// [premierAddOnName] Add-on name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. If a slot is not specified, the API will get the named add-on for the production slot.
-  const GetWebAppPremierAddOnSlotArgs({
-    required this.name,
-    required this.premierAddOnName,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class GetWebAppPremierAddOnSlotArgs {
     };
   }
 
-  factory GetWebAppPremierAddOnSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppPremierAddOnSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      premierAddOnName: pulumi.Input.fromValue(map['premierAddOnName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      premierAddOnName: pulumi.decodeInput(
+        map['premierAddOnName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

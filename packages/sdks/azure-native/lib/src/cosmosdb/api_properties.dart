@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiProperties {
+class const ApiProperties({
   /// Describes the version of the MongoDB account.
-  final pulumi.Input<dynamic>? serverVersion;
-
-  /// Creates a new [ApiProperties].
-  /// [serverVersion] Describes the version of the MongoDB account.
-  const ApiProperties({
-    this.serverVersion,
-  });
-
+  final pulumi.Input<dynamic>? serverVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serverVersion': ?serverVersion,
-    };
+    return <String, dynamic>{'serverVersion': ?serverVersion};
   }
 
-  factory ApiProperties.fromMap(Map<String, dynamic> map) {
-    return ApiProperties(
-      serverVersion: (() { final guardedValue = map['serverVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverVersion: pulumi.decodeOptionalInput(
+        map['serverVersion'],
+        (value) => value,
+      ),
     );
   }
 }

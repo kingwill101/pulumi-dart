@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// configuration for Vulnerability Assessment autoprovisioning
-class DefenderForServersAwsOfferingVaAutoProvisioningConfiguration {
+class const DefenderForServersAwsOfferingVaAutoProvisioningConfiguration({
   /// The Vulnerability Assessment solution to be provisioned. Can be either 'TVM' or 'Qualys'
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [DefenderForServersAwsOfferingVaAutoProvisioningConfiguration].
-  /// [type] The Vulnerability Assessment solution to be provisioned. Can be either 'TVM' or 'Qualys'
-  const DefenderForServersAwsOfferingVaAutoProvisioningConfiguration({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory DefenderForServersAwsOfferingVaAutoProvisioningConfiguration.fromMap(Map<String, dynamic> map) {
-    return DefenderForServersAwsOfferingVaAutoProvisioningConfiguration(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

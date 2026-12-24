@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ProgressiveLambdaLifecycleStage implements pulumi.PulumiEnum<String> {
+enum ProgressiveLambdaLifecycleStage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   rECONCILESERVICE("RECONCILE_SERVICE"),
   pRESCALEUP("PRE_SCALE_UP"),
   pOSTSCALEUP("POST_SCALE_UP"),
@@ -10,16 +11,18 @@ enum ProgressiveLambdaLifecycleStage implements pulumi.PulumiEnum<String> {
   pRODUCTIONTRAFFICSHIFT("PRODUCTION_TRAFFIC_SHIFT"),
   pOSTPRODUCTIONTRAFFICSHIFT("POST_PRODUCTION_TRAFFIC_SHIFT");
 
-  const ProgressiveLambdaLifecycleStage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProgressiveLambdaLifecycleStage fromValue(String value) {
-    for (final item in ProgressiveLambdaLifecycleStage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProgressiveLambdaLifecycleStage value: $value');
-  }
+  static ProgressiveLambdaLifecycleStage fromValue(String value) =>
+      switch (value) {
+        "RECONCILE_SERVICE" => .rECONCILESERVICE,
+        "PRE_SCALE_UP" => .pRESCALEUP,
+        "POST_SCALE_UP" => .pOSTSCALEUP,
+        "TEST_TRAFFIC_SHIFT" => .tESTTRAFFICSHIFT,
+        "POST_TEST_TRAFFIC_SHIFT" => .pOSTTESTTRAFFICSHIFT,
+        "PRE_PRODUCTION_TRAFFIC_SHIFT" => .pREPRODUCTIONTRAFFICSHIFT,
+        "PRODUCTION_TRAFFIC_SHIFT" => .pRODUCTIONTRAFFICSHIFT,
+        "POST_PRODUCTION_TRAFFIC_SHIFT" => .pOSTPRODUCTIONTRAFFICSHIFT,
+        _ => throw ArgumentError(
+          'Unknown ProgressiveLambdaLifecycleStage value: $value',
+        ),
+      };
 }

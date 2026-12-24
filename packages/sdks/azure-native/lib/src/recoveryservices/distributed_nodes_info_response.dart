@@ -1,47 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'error_detail_response.dart';
 
 /// This is used to represent the various nodes of the distributed container.
-class DistributedNodesInfoResponse {
+class const DistributedNodesInfoResponse({
   /// Error Details if the Status is non-success.
-  final pulumi.Input<ErrorDetailResponse?>? errorDetail;
+  final pulumi.Input<ErrorDetailResponse?>? errorDetail,
+
   /// Name of the node under a distributed container.
-  final pulumi.Input<String?>? nodeName;
+  final pulumi.Input<String?>? nodeName,
+
   /// ARM resource id of the node
-  final pulumi.Input<String?>? sourceResourceId;
+  final pulumi.Input<String?>? sourceResourceId,
+
   /// Status of this Node.
   /// Failed | Succeeded
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DistributedNodesInfoResponse].
-  /// [errorDetail] Error Details if the Status is non-success.
-  /// [nodeName] Name of the node under a distributed container.
-  /// [sourceResourceId] ARM resource id of the node
-  /// [status] Status of this Node.
-  const DistributedNodesInfoResponse({
-    this.errorDetail,
-    this.nodeName,
-    this.sourceResourceId,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'errorDetail': ?pulumi.Input.mapOptionalInputValue<ErrorDetailResponse, Map<String, dynamic>>(errorDetail, (value) => value.toMap()),
+      'errorDetail':
+          ?pulumi.Input.mapOptionalInputValue<
+            ErrorDetailResponse,
+            Map<String, dynamic>
+          >(errorDetail, (value) => value.toMap()),
       'nodeName': ?nodeName,
       'sourceResourceId': ?sourceResourceId,
       'status': ?status,
     };
   }
 
-  factory DistributedNodesInfoResponse.fromMap(Map<String, dynamic> map) {
-    return DistributedNodesInfoResponse(
-      errorDetail: (() { final guardedValue = map['errorDetail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ErrorDetailResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      nodeName: (() { final guardedValue = map['nodeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorDetail: pulumi.decodeOptionalObjectInput(
+        map['errorDetail'],
+        ErrorDetailResponse.fromMap,
+      ),
+      nodeName: pulumi.decodeOptionalInput(
+        map['nodeName'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

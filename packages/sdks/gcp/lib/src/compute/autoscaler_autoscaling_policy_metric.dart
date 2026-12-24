@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoscalerAutoscalingPolicyMetric {
+class const AutoscalerAutoscalingPolicyMetric({
   /// A filter string to be used as the filter string for
   /// a Stackdriver Monitoring TimeSeries.list API call.
   /// This filter is used to select a specific TimeSeries for
@@ -30,11 +30,13 @@ class AutoscalerAutoscalingPolicyMetric {
   /// (if you are using gceInstance resource type). If multiple
   /// TimeSeries are returned upon the query execution, the autoscaler
   /// will sum their respective values to obtain its scaling value.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The identifier (type) of the Stackdriver Monitoring metric.
   /// The metric cannot have negative values.
   /// The metric must have a value type of INT64 or DOUBLE.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// If scaling is based on a per-group metric value that represents the
   /// total amount of work to be done or resource usage, set this value to
   /// an amount assigned for a single instance of the scaled group.
@@ -49,7 +51,8 @@ class AutoscalerAutoscalingPolicyMetric {
   /// latency, since this value can't include a chunk assignable to a
   /// single instance, it could be better used with utilizationTarget
   /// instead.
-  final pulumi.Input<double?>? singleInstanceAssignment;
+  final pulumi.Input<double?>? singleInstanceAssignment,
+
   /// The target value of the metric that autoscaler should
   /// maintain. This must be a positive value. A utilization
   /// metric scales number of virtual machines handling requests
@@ -58,26 +61,13 @@ class AutoscalerAutoscalingPolicyMetric {
   /// www.googleapis.com/compute/instance/network/received_bytes_count.
   /// The autoscaler will work to keep this value constant for each
   /// of the instances.
-  final pulumi.Input<double?>? target;
+  final pulumi.Input<double?>? target,
+
   /// Defines how target utilization value is expressed for a
   /// Stackdriver Monitoring metric.
   /// Possible values are: `GAUGE`, `DELTA_PER_SECOND`, `DELTA_PER_MINUTE`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [AutoscalerAutoscalingPolicyMetric].
-  /// [filter] A filter string to be used as the filter string for
-  /// [name] The identifier (type) of the Stackdriver Monitoring metric.
-  /// [singleInstanceAssignment] If scaling is based on a per-group metric value that represents the
-  /// [target] The target value of the metric that autoscaler should
-  /// [type] Defines how target utilization value is expressed for a
-  const AutoscalerAutoscalingPolicyMetric({
-    this.filter,
-    required this.name,
-    this.singleInstanceAssignment,
-    this.target,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -88,13 +78,16 @@ class AutoscalerAutoscalingPolicyMetric {
     };
   }
 
-  factory AutoscalerAutoscalingPolicyMetric.fromMap(Map<String, dynamic> map) {
-    return AutoscalerAutoscalingPolicyMetric(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      singleInstanceAssignment: (() { final guardedValue = map['singleInstanceAssignment']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      singleInstanceAssignment: pulumi.decodeOptionalInput(
+        map['singleInstanceAssignment'],
+        pulumi.decodeNumber,
+      ),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeNumber),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

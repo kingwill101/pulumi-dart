@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUpdate.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_update_args_doc}
-class GetUpdateArgs {
+class const GetUpdateArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Update
-  final pulumi.Input<String> updateName;
-
-  /// Creates a new [GetUpdateArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [updateName] The name of the Update
-  const GetUpdateArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.updateName,
-  });
-
+  required final pulumi.Input<String> updateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,14 @@ class GetUpdateArgs {
     };
   }
 
-  factory GetUpdateArgs.fromMap(Map<String, dynamic> map) {
-    return GetUpdateArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      updateName: pulumi.Input.fromValue(map['updateName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      updateName: pulumi.decodeInput(map['updateName'], pulumi.decodeString),
     );
   }
 }

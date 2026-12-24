@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig {
-  final pulumi.Input<String?>? bucketName;
-  final pulumi.Input<String?>? bucketPrefix;
+class const FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig({
+  final pulumi.Input<String?>? bucketName,
+  final pulumi.Input<String?>? bucketPrefix,
+
   /// Whether to fail the flow after the first instance of a failure when attempting to place data in the destination.
-  final pulumi.Input<bool?>? failOnFirstDestinationError;
-
-  /// Creates a new [FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig].
-  /// [bucketName] Optional.
-  /// [bucketPrefix] Optional.
-  /// [failOnFirstDestinationError] Whether to fail the flow after the first instance of a failure when attempting to place data in the destination.
-  const FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig({
-    this.bucketName,
-    this.bucketPrefix,
-    this.failOnFirstDestinationError,
-  });
-
+  final pulumi.Input<bool?>? failOnFirstDestinationError,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -26,11 +17,20 @@ class FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHand
     };
   }
 
-  factory FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig.fromMap(Map<String, dynamic> map) {
-    return FlowDestinationFlowConfigDestinationConnectorPropertiesSalesforceErrorHandlingConfig(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bucketPrefix: (() { final guardedValue = map['bucketPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      failOnFirstDestinationError: (() { final guardedValue = map['failOnFirstDestinationError']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      bucketPrefix: pulumi.decodeOptionalInput(
+        map['bucketPrefix'],
+        pulumi.decodeString,
+      ),
+      failOnFirstDestinationError: pulumi.decodeOptionalInput(
+        map['failOnFirstDestinationError'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

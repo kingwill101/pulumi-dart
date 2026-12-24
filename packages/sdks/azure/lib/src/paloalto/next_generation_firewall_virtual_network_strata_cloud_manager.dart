@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'next_generation_firewall_virtual_network_strata_cloud_manager_args.dart';
 import 'next_generation_firewall_virtual_network_strata_cloud_manager_destination_nat.dart';
 import 'next_generation_firewall_virtual_network_strata_cloud_manager_dns_settings.dart';
@@ -758,27 +759,50 @@ import 'next_generation_firewall_virtual_network_strata_cloud_manager_state.dart
 /// ```sh
 /// $ pulumi import azure:paloalto/nextGenerationFirewallVirtualNetworkStrataCloudManager:NextGenerationFirewallVirtualNetworkStrataCloudManager example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/PaloAltoNetworks.Cloudngfw/firewalls/myVNetStrataCloudManagerFW
 /// ```
-class NextGenerationFirewallVirtualNetworkStrataCloudManager extends pulumi.CustomResource {
+class NextGenerationFirewallVirtualNetworkStrataCloudManager
+    extends pulumi.CustomResource {
   /// One or more `destinationNat` blocks as defined below.
-  late final pulumi.Output<List<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>?> destinationNats;
+  late final pulumi.Output<
+    List<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>?
+  >
+  destinationNats;
+
   /// A `dnsSettings` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?> dnsSettings;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?
+  >
+  dnsSettings;
+
   /// An `identity` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?> identity;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?
+  >
+  identity;
+
   /// The Azure Region where the Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager should exist. Changing this forces a new Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager to be created.
   late final pulumi.Output<String> location;
+
   /// The marketplace offer ID. Defaults to `panSwfwCloudNgfw`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> marketplaceOfferId;
+
   /// The name which should be used for this Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager. Changing this forces a new Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkProfile` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile> networkProfile;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+  >
+  networkProfile;
+
   /// The billing plan ID as published by Liftr.PAN. Defaults to `panw-cngfw-payg`.
   late final pulumi.Output<String?> planId;
+
   /// The name of the Resource Group where the Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager should exist. Changing this forces a new Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Strata Cloud Manager name which is intended to manage the policy for this firewall.
   late final pulumi.Output<String> strataCloudManagerTenantName;
+
   /// A mapping of tags which should be assigned to the Palo Alto Next Generation Firewall Virtual Network Strata Cloud Manager.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -791,22 +815,75 @@ class NextGenerationFirewallVirtualNetworkStrataCloudManager extends pulumi.Cust
     NextGenerationFirewallVirtualNetworkStrataCloudManagerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualNetworkStrataCloudManager:NextGenerationFirewallVirtualNetworkStrataCloudManager',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualNetworkStrataCloudManager:NextGenerationFirewallVirtualNetworkStrataCloudManager',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+          >?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings
+                .fromMap,
+          ),
+        );
+    identity =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?
+        >(
+          'identity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity
+                .fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    strataCloudManagerTenantName = registerOutput<String>('strataCloudManagerTenantName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    strataCloudManagerTenantName = registerOutput<String>(
+      'strataCloudManagerTenantName',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NextGenerationFirewallVirtualNetworkStrataCloudManager] resource's state with the given [name] and [id].
@@ -828,22 +905,75 @@ class NextGenerationFirewallVirtualNetworkStrataCloudManager extends pulumi.Cust
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualNetworkStrataCloudManager:NextGenerationFirewallVirtualNetworkStrataCloudManager',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualNetworkStrataCloudManager:NextGenerationFirewallVirtualNetworkStrataCloudManager',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+          >?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings
+                .fromMap,
+          ),
+        );
+    identity =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?
+        >(
+          'identity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity
+                .fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    strataCloudManagerTenantName = registerOutput<String>('strataCloudManagerTenantName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    strataCloudManagerTenantName = registerOutput<String>(
+      'strataCloudManagerTenantName',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NextGenerationFirewallVirtualNetworkStrataCloudManager] resource.
@@ -855,16 +985,69 @@ class NextGenerationFirewallVirtualNetworkStrataCloudManager extends pulumi.Cust
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationNats =
+        registerOutput<
+          List<
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+          >?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualNetworkStrataCloudManagerDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerDnsSettings
+                .fromMap,
+          ),
+        );
+    identity =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity?
+        >(
+          'identity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity
+                .fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    strataCloudManagerTenantName = registerOutput<String>('strataCloudManagerTenantName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    strataCloudManagerTenantName = registerOutput<String>(
+      'strataCloudManagerTenantName',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

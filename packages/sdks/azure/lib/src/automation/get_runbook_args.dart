@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRunbook.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_runbook_get_runbook_args_doc}
-class GetRunbookArgs {
+class const GetRunbookArgs({
   /// The name of the Automation Account the runbook belongs to.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The name of the Automation Runbook.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Automation exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRunbookArgs].
-  /// [automationAccountName] The name of the Automation Account the runbook belongs to.
-  /// [name] The name of the Automation Runbook.
-  /// [resourceGroupName] The name of the Resource Group where the Automation exists.
-  const GetRunbookArgs({
-    required this.automationAccountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,17 @@ class GetRunbookArgs {
     };
   }
 
-  factory GetRunbookArgs.fromMap(Map<String, dynamic> map) {
-    return GetRunbookArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

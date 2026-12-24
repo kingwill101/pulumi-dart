@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SpringCloudAccelerator resources.
-class SpringCloudAcceleratorState {
+class const SpringCloudAcceleratorState({
   /// The name which should be used for this Spring Cloud Accelerator. Changing this forces a new Spring Cloud Accelerator to be created. The only possible value is `default`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Accelerator to be created.
-  final pulumi.Input<String?>? springCloudServiceId;
-
-  /// Creates a new [SpringCloudAcceleratorState].
-  /// [name] The name which should be used for this Spring Cloud Accelerator. Changing this forces a new Spring Cloud Accelerator to be created. The only possible value is `default`.
-  /// [springCloudServiceId] The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Accelerator to be created.
-  const SpringCloudAcceleratorState({
-    this.name,
-    this.springCloudServiceId,
-  });
-
+  final pulumi.Input<String?>? springCloudServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -24,10 +17,13 @@ class SpringCloudAcceleratorState {
     };
   }
 
-  factory SpringCloudAcceleratorState.fromMap(Map<String, dynamic> map) {
-    return SpringCloudAcceleratorState(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      springCloudServiceId: (() { final guardedValue = map['springCloudServiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      springCloudServiceId: pulumi.decodeOptionalInput(
+        map['springCloudServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

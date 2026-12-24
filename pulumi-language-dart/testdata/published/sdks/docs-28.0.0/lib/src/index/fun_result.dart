@@ -1,26 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by fun.
-class FunResult {
+class const FunResult({
   /// Will be the opposite of in_ can be used to set in_.
-  final bool? out;
-
-  /// Creates a new [FunResult].
-  /// [out] Will be the opposite of in_ can be used to set in_.
-  const FunResult({
-    this.out,
-  });
-
+  final bool? out,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'out': ?out,
     };
   }
 
-  factory FunResult.fromMap(Map<String, dynamic> map) {
-    return FunResult(
-      out: (() { final guardedValue = map['out']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      out: pulumi.decodeOptional(map['out'], pulumi.decodeBool),
     );
   }
 }

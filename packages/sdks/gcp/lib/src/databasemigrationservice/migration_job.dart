@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'migration_job_args.dart';
 import 'migration_job_dump_flags.dart';
 import 'migration_job_error.dart';
@@ -3410,6 +3411,7 @@ import 'migration_job_vpc_peering_connectivity.dart';
 class MigrationJob extends pulumi.CustomResource {
   /// Output only. The timestamp when the resource was created. A timestamp in RFC3339 UTC 'Zulu' format, accurate to nanoseconds. Example: '2014-10-02T15:01:23.045123456Z'.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3417,78 +3419,106 @@ class MigrationJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The desired state of the migration job. If set to `RUNNING`, the migration job will be started.
   /// Possible values are: `NOT_STARTED`, `RUNNING`.
   late final pulumi.Output<String> desiredState;
+
   /// The name of the destination connection profile resource in the form of projects/{project}/locations/{location}/connectionProfiles/{destinationConnectionProfile}.
   late final pulumi.Output<String> destination;
+
   /// The migration job display name.
   late final pulumi.Output<String?> displayName;
+
   /// The initial dump flags.
   /// Structure is documented below.
   late final pulumi.Output<MigrationJobDumpFlags?> dumpFlags;
+
   /// The path to the dump file in Google Cloud Storage,
   /// in the format: (gs://[BUCKET_NAME]/[OBJECT_NAME]).
   /// This field and the "dumpFlags" field are mutually exclusive.
   late final pulumi.Output<String?> dumpPath;
+
   /// The type of the data dump. Supported for MySQL to CloudSQL for MySQL
   /// migrations only.
   /// Possible values are: `LOGICAL`, `PHYSICAL`.
   late final pulumi.Output<String?> dumpType;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Output only. The error details in case of state FAILED.
   /// Structure is documented below.
   late final pulumi.Output<List<MigrationJobError>> errors;
+
   /// The resource labels for migration job to use to annotate any related underlying resources such as Compute Engine VMs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location where the migration job should reside.
   late final pulumi.Output<String?> location;
+
   /// The ID of the migration job.
   late final pulumi.Output<String> migrationJobId;
+
   /// The name of this migration job resource in the form of projects/{project}/locations/{location}/migrationJobs/{migrationJob}.
   late final pulumi.Output<String> name;
+
   /// The objects that need to be migrated. If unset, the default is to migrate
   /// all objects available on the source.
   /// Structure is documented below.
   late final pulumi.Output<MigrationJobObjectsConfig> objectsConfig;
+
   /// Data dump parallelism settings used by the migration.
   /// Structure is documented below.
   late final pulumi.Output<MigrationJobPerformanceConfig?> performanceConfig;
+
   /// The current migration job phase.
   late final pulumi.Output<String> phase;
+
   /// PostgreSQL to PostgreSQL configuration.
   /// Structure is documented below.
-  late final pulumi.Output<MigrationJobPostgresHomogeneousConfig?> postgresHomogeneousConfig;
+  late final pulumi.Output<MigrationJobPostgresHomogeneousConfig?>
+  postgresHomogeneousConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The details of the VPC network that the source database is located in.
   /// Structure is documented below.
-  late final pulumi.Output<MigrationJobReverseSshConnectivity?> reverseSshConnectivity;
+  late final pulumi.Output<MigrationJobReverseSshConnectivity?>
+  reverseSshConnectivity;
+
   /// The name of the source connection profile resource in the form of projects/{project}/locations/{location}/connectionProfiles/{sourceConnectionProfile}.
   late final pulumi.Output<String> source;
+
   /// The current migration job state.
   late final pulumi.Output<String> state;
+
   /// If set to an empty object (`{}`), the source database will allow incoming
   /// connections from the public IP of the destination database.
   /// You can retrieve the public IP of the Cloud SQL instance from the
   /// Cloud SQL console or using Cloud SQL APIs.
   late final pulumi.Output<Map<String, dynamic>?> staticIpConnectivity;
+
   /// If set to true, will stop the pulumi up if there are validation warnings.
   late final pulumi.Output<bool?> stopOnWarnings;
+
   /// The type of the migration job.
   /// Possible values are: `ONE_TIME`, `CONTINUOUS`.
   late final pulumi.Output<String> type;
+
   /// The details of the VPC network that the source database is located in.
   /// Structure is documented below.
-  late final pulumi.Output<MigrationJobVpcPeeringConnectivity?> vpcPeeringConnectivity;
+  late final pulumi.Output<MigrationJobVpcPeeringConnectivity?>
+  vpcPeeringConnectivity;
 
   /// Creates a new [MigrationJob].
   /// [name] The Pulumi resource name.
@@ -3499,39 +3529,102 @@ class MigrationJob extends pulumi.CustomResource {
     MigrationJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:databasemigrationservice/migrationJob:MigrationJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:databasemigrationservice/migrationJob:MigrationJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String>('desiredState');
     destination = registerOutput<String>('destination');
     displayName = registerOutput<String?>('displayName');
-    dumpFlags = registerOutput<MigrationJobDumpFlags?>('dumpFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobDumpFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dumpFlags = registerOutput<MigrationJobDumpFlags?>(
+      'dumpFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobDumpFlags.fromMap),
+    );
     dumpPath = registerOutput<String?>('dumpPath');
     dumpType = registerOutput<String?>('dumpType');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<MigrationJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationJobError>(guardedValue, (value) => MigrationJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<MigrationJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MigrationJobError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     migrationJobId = registerOutput<String>('migrationJobId');
     this.name = registerOutput<String>('name');
-    objectsConfig = registerOutput<MigrationJobObjectsConfig>('objectsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobObjectsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>('performanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    objectsConfig = registerOutput<MigrationJobObjectsConfig>(
+      'objectsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobObjectsConfig.fromMap),
+    );
+    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>(
+      'performanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrationJobPerformanceConfig.fromMap,
+      ),
+    );
     phase = registerOutput<String>('phase');
-    postgresHomogeneousConfig = registerOutput<MigrationJobPostgresHomogeneousConfig?>('postgresHomogeneousConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPostgresHomogeneousConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    postgresHomogeneousConfig =
+        registerOutput<MigrationJobPostgresHomogeneousConfig?>(
+          'postgresHomogeneousConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobPostgresHomogeneousConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reverseSshConnectivity = registerOutput<MigrationJobReverseSshConnectivity?>('reverseSshConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobReverseSshConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reverseSshConnectivity =
+        registerOutput<MigrationJobReverseSshConnectivity?>(
+          'reverseSshConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobReverseSshConnectivity.fromMap,
+          ),
+        );
     source = registerOutput<String>('source');
     state = registerOutput<String>('state');
-    staticIpConnectivity = registerOutput<Map<String, dynamic>?>('staticIpConnectivity');
+    staticIpConnectivity = registerOutput<Map<String, dynamic>?>(
+      'staticIpConnectivity',
+    );
     stopOnWarnings = registerOutput<bool?>('stopOnWarnings');
     type = registerOutput<String>('type');
-    vpcPeeringConnectivity = registerOutput<MigrationJobVpcPeeringConnectivity?>('vpcPeeringConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobVpcPeeringConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConnectivity =
+        registerOutput<MigrationJobVpcPeeringConnectivity?>(
+          'vpcPeeringConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobVpcPeeringConnectivity.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [MigrationJob] resource's state with the given [name] and [id].
@@ -3553,38 +3646,101 @@ class MigrationJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:databasemigrationservice/migrationJob:MigrationJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:databasemigrationservice/migrationJob:MigrationJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String>('desiredState');
     destination = registerOutput<String>('destination');
     displayName = registerOutput<String?>('displayName');
-    dumpFlags = registerOutput<MigrationJobDumpFlags?>('dumpFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobDumpFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dumpFlags = registerOutput<MigrationJobDumpFlags?>(
+      'dumpFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobDumpFlags.fromMap),
+    );
     dumpPath = registerOutput<String?>('dumpPath');
     dumpType = registerOutput<String?>('dumpType');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<MigrationJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationJobError>(guardedValue, (value) => MigrationJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<MigrationJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MigrationJobError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     migrationJobId = registerOutput<String>('migrationJobId');
     this.name = registerOutput<String>('name');
-    objectsConfig = registerOutput<MigrationJobObjectsConfig>('objectsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobObjectsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>('performanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    objectsConfig = registerOutput<MigrationJobObjectsConfig>(
+      'objectsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobObjectsConfig.fromMap),
+    );
+    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>(
+      'performanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrationJobPerformanceConfig.fromMap,
+      ),
+    );
     phase = registerOutput<String>('phase');
-    postgresHomogeneousConfig = registerOutput<MigrationJobPostgresHomogeneousConfig?>('postgresHomogeneousConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPostgresHomogeneousConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    postgresHomogeneousConfig =
+        registerOutput<MigrationJobPostgresHomogeneousConfig?>(
+          'postgresHomogeneousConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobPostgresHomogeneousConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reverseSshConnectivity = registerOutput<MigrationJobReverseSshConnectivity?>('reverseSshConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobReverseSshConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reverseSshConnectivity =
+        registerOutput<MigrationJobReverseSshConnectivity?>(
+          'reverseSshConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobReverseSshConnectivity.fromMap,
+          ),
+        );
     source = registerOutput<String>('source');
     this.state = registerOutput<String>('state');
-    staticIpConnectivity = registerOutput<Map<String, dynamic>?>('staticIpConnectivity');
+    staticIpConnectivity = registerOutput<Map<String, dynamic>?>(
+      'staticIpConnectivity',
+    );
     stopOnWarnings = registerOutput<bool?>('stopOnWarnings');
     type = registerOutput<String>('type');
-    vpcPeeringConnectivity = registerOutput<MigrationJobVpcPeeringConnectivity?>('vpcPeeringConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobVpcPeeringConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConnectivity =
+        registerOutput<MigrationJobVpcPeeringConnectivity?>(
+          'vpcPeeringConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobVpcPeeringConnectivity.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [MigrationJob] resource.
@@ -3594,7 +3750,7 @@ class MigrationJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -3602,27 +3758,90 @@ class MigrationJob extends pulumi.CustomResource {
     desiredState = registerOutput<String>('desiredState');
     destination = registerOutput<String>('destination');
     displayName = registerOutput<String?>('displayName');
-    dumpFlags = registerOutput<MigrationJobDumpFlags?>('dumpFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobDumpFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dumpFlags = registerOutput<MigrationJobDumpFlags?>(
+      'dumpFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobDumpFlags.fromMap),
+    );
     dumpPath = registerOutput<String?>('dumpPath');
     dumpType = registerOutput<String?>('dumpType');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<MigrationJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationJobError>(guardedValue, (value) => MigrationJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<MigrationJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MigrationJobError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     migrationJobId = registerOutput<String>('migrationJobId');
-    this.name = registerOutput<String>('name');
-    objectsConfig = registerOutput<MigrationJobObjectsConfig>('objectsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobObjectsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>('performanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPerformanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    objectsConfig = registerOutput<MigrationJobObjectsConfig>(
+      'objectsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationJobObjectsConfig.fromMap),
+    );
+    performanceConfig = registerOutput<MigrationJobPerformanceConfig?>(
+      'performanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrationJobPerformanceConfig.fromMap,
+      ),
+    );
     phase = registerOutput<String>('phase');
-    postgresHomogeneousConfig = registerOutput<MigrationJobPostgresHomogeneousConfig?>('postgresHomogeneousConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobPostgresHomogeneousConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    postgresHomogeneousConfig =
+        registerOutput<MigrationJobPostgresHomogeneousConfig?>(
+          'postgresHomogeneousConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobPostgresHomogeneousConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reverseSshConnectivity = registerOutput<MigrationJobReverseSshConnectivity?>('reverseSshConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobReverseSshConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reverseSshConnectivity =
+        registerOutput<MigrationJobReverseSshConnectivity?>(
+          'reverseSshConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobReverseSshConnectivity.fromMap,
+          ),
+        );
     source = registerOutput<String>('source');
     state = registerOutput<String>('state');
-    staticIpConnectivity = registerOutput<Map<String, dynamic>?>('staticIpConnectivity');
+    staticIpConnectivity = registerOutput<Map<String, dynamic>?>(
+      'staticIpConnectivity',
+    );
     stopOnWarnings = registerOutput<bool?>('stopOnWarnings');
     type = registerOutput<String>('type');
-    vpcPeeringConnectivity = registerOutput<MigrationJobVpcPeeringConnectivity?>('vpcPeeringConnectivity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationJobVpcPeeringConnectivity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConnectivity =
+        registerOutput<MigrationJobVpcPeeringConnectivity?>(
+          'vpcPeeringConnectivity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationJobVpcPeeringConnectivity.fromMap,
+          ),
+        );
   }
 }

@@ -1,60 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_tunnel_cloudflareds_result.dart';
 
 /// Result data returned by getZeroTrustTunnelCloudflareds.
-class GetZeroTrustTunnelCloudflaredsInvokeResult {
+class const GetZeroTrustTunnelCloudflaredsInvokeResult({
   /// Cloudflare account ID
-  final String? accountId;
-  final String? excludePrefix;
+  final String? accountId,
+  final String? excludePrefix,
+
   /// If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-  final String? existedAt;
-  final String? includePrefix;
+  final String? existedAt,
+  final String? includePrefix,
+
   /// If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
-  final bool? isDeleted;
+  final bool? isDeleted,
+
   /// Max items to fetch, default: 1000
-  final int? maxItems;
+  final int? maxItems,
+
   /// A user-friendly name for a tunnel.
-  final String? name;
+  final String? name,
+
   /// The items returned by the data source
-  final List<GetZeroTrustTunnelCloudflaredsResult>? results;
+  final List<GetZeroTrustTunnelCloudflaredsResult>? results,
+
   /// The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
   /// Available values: "inactive", "degraded", "healthy", "down".
-  final String? status;
+  final String? status,
+
   /// UUID of the tunnel.
-  final String? uuid;
-  final String? wasActiveAt;
-  final String? wasInactiveAt;
-
-  /// Creates a new [GetZeroTrustTunnelCloudflaredsInvokeResult].
-  /// [accountId] Cloudflare account ID
-  /// [excludePrefix] Optional.
-  /// [existedAt] If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-  /// [includePrefix] Optional.
-  /// [isDeleted] If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [name] A user-friendly name for a tunnel.
-  /// [results] The items returned by the data source
-  /// [status] The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
-  /// [uuid] UUID of the tunnel.
-  /// [wasActiveAt] Optional.
-  /// [wasInactiveAt] Optional.
-  const GetZeroTrustTunnelCloudflaredsInvokeResult({
-    this.accountId,
-    this.excludePrefix,
-    this.existedAt,
-    this.includePrefix,
-    this.isDeleted,
-    this.maxItems,
-    this.name,
-    this.results,
-    this.status,
-    this.uuid,
-    this.wasActiveAt,
-    this.wasInactiveAt,
-  });
-
+  final String? uuid,
+  final String? wasActiveAt,
+  final String? wasInactiveAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -64,7 +44,14 @@ class GetZeroTrustTunnelCloudflaredsInvokeResult {
       'isDeleted': ?isDeleted,
       'maxItems': ?maxItems,
       'name': ?name,
-      'results': ?(() { final guardedValue = results; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetZeroTrustTunnelCloudflaredsResult, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'results': ?switch (results) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetZeroTrustTunnelCloudflaredsResult,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'status': ?status,
       'uuid': ?uuid,
       'wasActiveAt': ?wasActiveAt,
@@ -72,20 +59,38 @@ class GetZeroTrustTunnelCloudflaredsInvokeResult {
     };
   }
 
-  factory GetZeroTrustTunnelCloudflaredsInvokeResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelCloudflaredsInvokeResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      excludePrefix: (() { final guardedValue = map['excludePrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      existedAt: (() { final guardedValue = map['existedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includePrefix: (() { final guardedValue = map['includePrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isDeleted: (() { final guardedValue = map['isDeleted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      results: (() { final guardedValue = map['results']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetZeroTrustTunnelCloudflaredsResult>(guardedValue, (value) => GetZeroTrustTunnelCloudflaredsResult.fromMap((value as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      wasActiveAt: (() { final guardedValue = map['wasActiveAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      wasInactiveAt: (() { final guardedValue = map['wasInactiveAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      excludePrefix: pulumi.decodeOptional(
+        map['excludePrefix'],
+        pulumi.decodeString,
+      ),
+      existedAt: pulumi.decodeOptional(map['existedAt'], pulumi.decodeString),
+      includePrefix: pulumi.decodeOptional(
+        map['includePrefix'],
+        pulumi.decodeString,
+      ),
+      isDeleted: pulumi.decodeOptional(map['isDeleted'], pulumi.decodeBool),
+      maxItems: pulumi.decodeOptional(map['maxItems'], pulumi.decodeInt),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      results: pulumi.decodeOptional(
+        map['results'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustTunnelCloudflaredsResult.fromMap,
+        ),
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      uuid: pulumi.decodeOptional(map['uuid'], pulumi.decodeString),
+      wasActiveAt: pulumi.decodeOptional(
+        map['wasActiveAt'],
+        pulumi.decodeString,
+      ),
+      wasInactiveAt: pulumi.decodeOptional(
+        map['wasInactiveAt'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

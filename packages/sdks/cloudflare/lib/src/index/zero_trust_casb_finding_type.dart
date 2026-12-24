@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_casb_finding_type_args.dart';
 import 'zero_trust_casb_finding_type_category.dart';
 import 'zero_trust_casb_finding_type_state.dart';
@@ -213,39 +214,55 @@ import 'zero_trust_casb_finding_type_state.dart';
 /// ```
 class ZeroTrustCasbFindingType extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// When true, this finding type applies to every current and future integration of the vendor.
   late final pulumi.Output<bool> appliesToAllIntegrations;
+
   /// Asset class this finding type applies to (PascalCase, e.g. GoogleWorkspaceFile)
   late final pulumi.Output<String> assetClass;
+
   /// Canonical vendor enum for the platform whose assets this finding type evaluates.
   /// Available values: "ANTHROPIC", "AWS", "BITBUCKET", "BOX", "CONFLUENCE", "DROPBOX", "GITHUB", "GOOGLE*CLOUD*PLATFORM", "GOOGLE_WORKSPACE", "JIRA", "MICROSOFT", "OPENAI", "SALESFORCE", "SERVICENOW", "SLACK", "ZOOM".
   late final pulumi.Output<String> assetVendor;
+
   /// Category information for a finding.
   late final pulumi.Output<ZeroTrustCasbFindingTypeCategory> category;
+
   /// Timestamp when the finding type was created.
   late final pulumi.Output<String> createdAt;
+
   /// Human-readable description of the finding type. Cannot be empty. Maximum 4096 characters.
   late final pulumi.Output<String> description;
+
   /// Rego expression body for the policy. `package cloudflare.casb.custom` and `import rego.v1` are added automatically. Do not include package or import declarations. This field cannot be changed after creation. Maximum 4096 characters.
   late final pulumi.Output<String> expression;
+
   /// Required and non-empty when applies*to*all_integrations is false; omit when it is true.
   late final pulumi.Output<List<String>> integrationIds;
+
   /// Number of currently active finding instances across the account's integrations. Zero when none have been detected.
   late final pulumi.Output<int> matchCount;
+
   /// Human-readable name for the finding type. Maximum 256 characters.
   late final pulumi.Output<String> name;
+
   /// Whether the finding type is system-managed or customer-created.
   /// Available values: "system", "custom".
   late final pulumi.Output<String> origin;
+
   /// Whether evaluation of this finding type is suspended by an operator. Present only when true.
   late final pulumi.Output<bool> quarantined;
+
   /// Default severity used when no integration-specific severity override exists.
   /// Available values: "Critical", "High", "Medium", "Low".
   late final pulumi.Output<String> severity;
+
   /// Timestamp when the finding type was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The SaaS/Cloud vendor of the platform with which the finding is associated.
   late final pulumi.Output<String> vendor;
+
   /// Current version of the finding type. Incremented on each update.
   late final pulumi.Output<int> version;
 
@@ -258,20 +275,32 @@ class ZeroTrustCasbFindingType extends pulumi.CustomResource {
     ZeroTrustCasbFindingTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbFindingType:ZeroTrustCasbFindingType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCasbFindingType:ZeroTrustCasbFindingType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     assetClass = registerOutput<String>('assetClass');
     assetVendor = registerOutput<String>('assetVendor');
-    category = registerOutput<ZeroTrustCasbFindingTypeCategory>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbFindingTypeCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<ZeroTrustCasbFindingTypeCategory>(
+      'category',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbFindingTypeCategory.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     expression = registerOutput<String>('expression');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     matchCount = registerOutput<int>('matchCount');
     this.name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
@@ -301,20 +330,32 @@ class ZeroTrustCasbFindingType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbFindingType:ZeroTrustCasbFindingType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCasbFindingType:ZeroTrustCasbFindingType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     assetClass = registerOutput<String>('assetClass');
     assetVendor = registerOutput<String>('assetVendor');
-    category = registerOutput<ZeroTrustCasbFindingTypeCategory>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbFindingTypeCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<ZeroTrustCasbFindingTypeCategory>(
+      'category',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbFindingTypeCategory.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     expression = registerOutput<String>('expression');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     matchCount = registerOutput<int>('matchCount');
     this.name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
@@ -338,13 +379,25 @@ class ZeroTrustCasbFindingType extends pulumi.CustomResource {
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     assetClass = registerOutput<String>('assetClass');
     assetVendor = registerOutput<String>('assetVendor');
-    category = registerOutput<ZeroTrustCasbFindingTypeCategory>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbFindingTypeCategory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<ZeroTrustCasbFindingTypeCategory>(
+      'category',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustCasbFindingTypeCategory.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     expression = registerOutput<String>('expression');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     matchCount = registerOutput<int>('matchCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
     quarantined = registerOutput<bool>('quarantined');
     severity = registerOutput<String>('severity');

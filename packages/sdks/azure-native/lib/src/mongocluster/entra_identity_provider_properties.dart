@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Microsoft Entra ID provider properties.
-class EntraIdentityProviderProperties {
+class const EntraIdentityProviderProperties({
   /// The principal type of the user.
-  final pulumi.Input<dynamic> principalType;
-
-  /// Creates a new [EntraIdentityProviderProperties].
-  /// [principalType] The principal type of the user.
-  const EntraIdentityProviderProperties({
-    required this.principalType,
-  });
-
+  required final pulumi.Input<dynamic> principalType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'principalType': principalType,
-    };
+    return <String, dynamic>{'principalType': principalType};
   }
 
-  factory EntraIdentityProviderProperties.fromMap(Map<String, dynamic> map) {
-    return EntraIdentityProviderProperties(
-      principalType: pulumi.Input.fromValue(map['principalType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalType: pulumi.decodeInput(map['principalType'], (value) => value),
     );
   }
 }

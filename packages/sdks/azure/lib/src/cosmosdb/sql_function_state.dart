@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SqlFunction resources.
-class SqlFunctionState {
+class const SqlFunctionState({
   /// Body of the User Defined Function.
-  final pulumi.Input<String?>? body;
+  final pulumi.Input<String?>? body,
+
   /// The id of the Cosmos DB SQL Container to create the SQL User Defined Function within. Changing this forces a new SQL User Defined Function to be created.
-  final pulumi.Input<String?>? containerId;
+  final pulumi.Input<String?>? containerId,
+
   /// The name which should be used for this SQL User Defined Function. Changing this forces a new SQL User Defined Function to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SqlFunctionState].
-  /// [body] Body of the User Defined Function.
-  /// [containerId] The id of the Cosmos DB SQL Container to create the SQL User Defined Function within. Changing this forces a new SQL User Defined Function to be created.
-  /// [name] The name which should be used for this SQL User Defined Function. Changing this forces a new SQL User Defined Function to be created.
-  const SqlFunctionState({
-    this.body,
-    this.containerId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': ?body,
@@ -29,11 +21,14 @@ class SqlFunctionState {
     };
   }
 
-  factory SqlFunctionState.fromMap(Map<String, dynamic> map) {
-    return SqlFunctionState(
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerId: (() { final guardedValue = map['containerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeOptionalInput(map['body'], pulumi.decodeString),
+      containerId: pulumi.decodeOptionalInput(
+        map['containerId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHunt.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_hunt_args_doc}
-class GetHuntArgs {
+class const GetHuntArgs({
   /// The hunt id (GUID)
-  final pulumi.Input<String> huntId;
+  required final pulumi.Input<String> huntId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetHuntArgs].
-  /// [huntId] The hunt id (GUID)
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetHuntArgs({
-    required this.huntId,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'huntId': huntId,
@@ -32,11 +24,17 @@ class GetHuntArgs {
     };
   }
 
-  factory GetHuntArgs.fromMap(Map<String, dynamic> map) {
-    return GetHuntArgs(
-      huntId: pulumi.Input.fromValue(map['huntId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      huntId: pulumi.decodeInput(map['huntId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

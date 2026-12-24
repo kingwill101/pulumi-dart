@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_nginx_get_certificate_get_certificate_args_doc}
-class GetCertificateArgs {
+class const GetCertificateArgs({
   /// The name of the NGINX Certificate.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the NGINX Deployment that the certificate is associated with.
-  final pulumi.Input<String> nginxDeploymentId;
-
-  /// Creates a new [GetCertificateArgs].
-  /// [name] The name of the NGINX Certificate.
-  /// [nginxDeploymentId] The ID of the NGINX Deployment that the certificate is associated with.
-  const GetCertificateArgs({
-    required this.name,
-    required this.nginxDeploymentId,
-  });
-
+  required final pulumi.Input<String> nginxDeploymentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetCertificateArgs {
     };
   }
 
-  factory GetCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nginxDeploymentId: pulumi.Input.fromValue(map['nginxDeploymentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nginxDeploymentId: pulumi.decodeInput(
+        map['nginxDeploymentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

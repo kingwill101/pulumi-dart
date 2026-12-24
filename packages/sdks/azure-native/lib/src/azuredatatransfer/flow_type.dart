@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Flow type for the specified resource
-enum FlowType implements pulumi.PulumiEnum<String> {
+enum FlowType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueComplex("Complex"),
   valueDevSecOps("DevSecOps"),
@@ -15,16 +16,19 @@ enum FlowType implements pulumi.PulumiEnum<String> {
   valueOpaque("Opaque"),
   valueMissionOpaqueXML("MissionOpaqueXML");
 
-  const FlowType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FlowType fromValue(String value) {
-    for (final item in FlowType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FlowType value: $value');
-  }
+  static FlowType fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "Complex" => .valueComplex,
+    "DevSecOps" => .valueDevSecOps,
+    "Messaging" => .valueMessaging,
+    "Mission" => .valueMission,
+    "MicrosoftInternal" => .valueMicrosoftInternal,
+    "BasicFiles" => .valueBasicFiles,
+    "Data" => .valueData,
+    "Standard" => .valueStandard,
+    "StreamingVideo" => .valueStreamingVideo,
+    "Opaque" => .valueOpaque,
+    "MissionOpaqueXML" => .valueMissionOpaqueXML,
+    _ => throw ArgumentError('Unknown FlowType value: $value'),
+  };
 }

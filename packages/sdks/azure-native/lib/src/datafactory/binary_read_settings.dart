@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Binary read settings.
-class BinaryReadSettings {
+class const BinaryReadSettings({
   /// Compression settings.
-  final pulumi.Input<dynamic>? compressionProperties;
+  final pulumi.Input<dynamic>? compressionProperties,
+
   /// The read setting type.
   /// Expected value is 'BinaryReadSettings'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [BinaryReadSettings].
-  /// [compressionProperties] Compression settings.
-  /// [type] The read setting type.
-  const BinaryReadSettings({
-    this.compressionProperties,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -25,10 +18,13 @@ class BinaryReadSettings {
     };
   }
 
-  factory BinaryReadSettings.fromMap(Map<String, dynamic> map) {
-    return BinaryReadSettings(
-      compressionProperties: (() { final guardedValue = map['compressionProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compressionProperties: pulumi.decodeOptionalInput(
+        map['compressionProperties'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

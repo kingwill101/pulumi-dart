@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter {
+class const MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter({
   /// The parameter name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The array of strings.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter].
-  /// [name] The parameter name.
-  /// [values] The array of strings.
-  const MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter.fromMap(Map<String, dynamic> map) {
-    return MaintenanceWindowTaskTaskInvocationParametersRunCommandParametersParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

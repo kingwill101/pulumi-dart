@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadPolicyConfig is the configuration of workload policy for autopilot clusters.
-class WorkloadPolicyConfigResponseContainerV1beta1 {
+class const WorkloadPolicyConfigResponseContainerV1beta1({
   /// If true, workloads can use NET_ADMIN capability.
-  final pulumi.Input<bool> allowNetAdmin;
-
-  /// Creates a new [WorkloadPolicyConfigResponseContainerV1beta1].
-  /// [allowNetAdmin] If true, workloads can use NET_ADMIN capability.
-  const WorkloadPolicyConfigResponseContainerV1beta1({
-    required this.allowNetAdmin,
-  });
-
+  required final pulumi.Input<bool> allowNetAdmin,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowNetAdmin': allowNetAdmin,
-    };
+    return <String, dynamic>{'allowNetAdmin': allowNetAdmin};
   }
 
-  factory WorkloadPolicyConfigResponseContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return WorkloadPolicyConfigResponseContainerV1beta1(
-      allowNetAdmin: pulumi.Input.fromValue(map['allowNetAdmin'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowNetAdmin: pulumi.decodeInput(
+        map['allowNetAdmin'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,63 +2,44 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppSiteConfigApplicationStack {
+class const GetLinuxWebAppSiteConfigApplicationStack({
   /// The docker image, including tag, used by this Linux Web App.
-  final pulumi.Input<String> dockerImageName;
+  required final pulumi.Input<String> dockerImageName,
+
   /// The User Name to use for authentication against the registry to pull the image.
-  final pulumi.Input<String> dockerRegistryPassword;
+  required final pulumi.Input<String> dockerRegistryPassword,
+
   /// The URL of the container registry where the `dockerImageName` is located.
-  final pulumi.Input<String> dockerRegistryUrl;
+  required final pulumi.Input<String> dockerRegistryUrl,
+
   /// The User Name to use for authentication against the registry to pull the image.
-  final pulumi.Input<String> dockerRegistryUsername;
+  required final pulumi.Input<String> dockerRegistryUsername,
+
   /// The version of .NET in use.
-  final pulumi.Input<String> dotnetVersion;
-  final pulumi.Input<String> goVersion;
+  required final pulumi.Input<String> dotnetVersion,
+  required final pulumi.Input<String> goVersion,
+
   /// The Java server type.
-  final pulumi.Input<String> javaServer;
+  required final pulumi.Input<String> javaServer,
+
   /// The Version of the `javaServer` in use.
-  final pulumi.Input<String> javaServerVersion;
+  required final pulumi.Input<String> javaServerVersion,
+
   /// The Version of Java in use.
-  final pulumi.Input<String> javaVersion;
+  required final pulumi.Input<String> javaVersion,
+
   /// The version of Node in use.
-  final pulumi.Input<String> nodeVersion;
+  required final pulumi.Input<String> nodeVersion,
+
   /// The version of PHP in use.
-  final pulumi.Input<String> phpVersion;
+  required final pulumi.Input<String> phpVersion,
+
   /// The version of Python in use.
-  final pulumi.Input<String> pythonVersion;
+  required final pulumi.Input<String> pythonVersion,
+
   /// The version of Ruby in use.
-  final pulumi.Input<String> rubyVersion;
-
-  /// Creates a new [GetLinuxWebAppSiteConfigApplicationStack].
-  /// [dockerImageName] The docker image, including tag, used by this Linux Web App.
-  /// [dockerRegistryPassword] The User Name to use for authentication against the registry to pull the image.
-  /// [dockerRegistryUrl] The URL of the container registry where the `dockerImageName` is located.
-  /// [dockerRegistryUsername] The User Name to use for authentication against the registry to pull the image.
-  /// [dotnetVersion] The version of .NET in use.
-  /// [goVersion] Required.
-  /// [javaServer] The Java server type.
-  /// [javaServerVersion] The Version of the `javaServer` in use.
-  /// [javaVersion] The Version of Java in use.
-  /// [nodeVersion] The version of Node in use.
-  /// [phpVersion] The version of PHP in use.
-  /// [pythonVersion] The version of Python in use.
-  /// [rubyVersion] The version of Ruby in use.
-  const GetLinuxWebAppSiteConfigApplicationStack({
-    required this.dockerImageName,
-    required this.dockerRegistryPassword,
-    required this.dockerRegistryUrl,
-    required this.dockerRegistryUsername,
-    required this.dotnetVersion,
-    required this.goVersion,
-    required this.javaServer,
-    required this.javaServerVersion,
-    required this.javaVersion,
-    required this.nodeVersion,
-    required this.phpVersion,
-    required this.pythonVersion,
-    required this.rubyVersion,
-  });
-
+  required final pulumi.Input<String> rubyVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dockerImageName': dockerImageName,
@@ -77,21 +58,42 @@ class GetLinuxWebAppSiteConfigApplicationStack {
     };
   }
 
-  factory GetLinuxWebAppSiteConfigApplicationStack.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppSiteConfigApplicationStack(
-      dockerImageName: pulumi.Input.fromValue(map['dockerImageName'] as String),
-      dockerRegistryPassword: pulumi.Input.fromValue(map['dockerRegistryPassword'] as String),
-      dockerRegistryUrl: pulumi.Input.fromValue(map['dockerRegistryUrl'] as String),
-      dockerRegistryUsername: pulumi.Input.fromValue(map['dockerRegistryUsername'] as String),
-      dotnetVersion: pulumi.Input.fromValue(map['dotnetVersion'] as String),
-      goVersion: pulumi.Input.fromValue(map['goVersion'] as String),
-      javaServer: pulumi.Input.fromValue(map['javaServer'] as String),
-      javaServerVersion: pulumi.Input.fromValue(map['javaServerVersion'] as String),
-      javaVersion: pulumi.Input.fromValue(map['javaVersion'] as String),
-      nodeVersion: pulumi.Input.fromValue(map['nodeVersion'] as String),
-      phpVersion: pulumi.Input.fromValue(map['phpVersion'] as String),
-      pythonVersion: pulumi.Input.fromValue(map['pythonVersion'] as String),
-      rubyVersion: pulumi.Input.fromValue(map['rubyVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dockerImageName: pulumi.decodeInput(
+        map['dockerImageName'],
+        pulumi.decodeString,
+      ),
+      dockerRegistryPassword: pulumi.decodeInput(
+        map['dockerRegistryPassword'],
+        pulumi.decodeString,
+      ),
+      dockerRegistryUrl: pulumi.decodeInput(
+        map['dockerRegistryUrl'],
+        pulumi.decodeString,
+      ),
+      dockerRegistryUsername: pulumi.decodeInput(
+        map['dockerRegistryUsername'],
+        pulumi.decodeString,
+      ),
+      dotnetVersion: pulumi.decodeInput(
+        map['dotnetVersion'],
+        pulumi.decodeString,
+      ),
+      goVersion: pulumi.decodeInput(map['goVersion'], pulumi.decodeString),
+      javaServer: pulumi.decodeInput(map['javaServer'], pulumi.decodeString),
+      javaServerVersion: pulumi.decodeInput(
+        map['javaServerVersion'],
+        pulumi.decodeString,
+      ),
+      javaVersion: pulumi.decodeInput(map['javaVersion'], pulumi.decodeString),
+      nodeVersion: pulumi.decodeInput(map['nodeVersion'], pulumi.decodeString),
+      phpVersion: pulumi.decodeInput(map['phpVersion'], pulumi.decodeString),
+      pythonVersion: pulumi.decodeInput(
+        map['pythonVersion'],
+        pulumi.decodeString,
+      ),
+      rubyVersion: pulumi.decodeInput(map['rubyVersion'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network Virtual Appliance Sku Properties.
-class VirtualApplianceSkuProperties {
+class const VirtualApplianceSkuProperties({
   /// Virtual Appliance Scale Unit.
-  final pulumi.Input<String?>? bundledScaleUnit;
+  final pulumi.Input<String?>? bundledScaleUnit,
+
   /// Virtual Appliance Version.
-  final pulumi.Input<String?>? marketPlaceVersion;
+  final pulumi.Input<String?>? marketPlaceVersion,
+
   /// Virtual Appliance Vendor.
-  final pulumi.Input<String?>? vendor;
-
-  /// Creates a new [VirtualApplianceSkuProperties].
-  /// [bundledScaleUnit] Virtual Appliance Scale Unit.
-  /// [marketPlaceVersion] Virtual Appliance Version.
-  /// [vendor] Virtual Appliance Vendor.
-  const VirtualApplianceSkuProperties({
-    this.bundledScaleUnit,
-    this.marketPlaceVersion,
-    this.vendor,
-  });
-
+  final pulumi.Input<String?>? vendor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundledScaleUnit': ?bundledScaleUnit,
@@ -29,11 +21,17 @@ class VirtualApplianceSkuProperties {
     };
   }
 
-  factory VirtualApplianceSkuProperties.fromMap(Map<String, dynamic> map) {
-    return VirtualApplianceSkuProperties(
-      bundledScaleUnit: (() { final guardedValue = map['bundledScaleUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      marketPlaceVersion: (() { final guardedValue = map['marketPlaceVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vendor: (() { final guardedValue = map['vendor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundledScaleUnit: pulumi.decodeOptionalInput(
+        map['bundledScaleUnit'],
+        pulumi.decodeString,
+      ),
+      marketPlaceVersion: pulumi.decodeOptionalInput(
+        map['marketPlaceVersion'],
+        pulumi.decodeString,
+      ),
+      vendor: pulumi.decodeOptionalInput(map['vendor'], pulumi.decodeString),
     );
   }
 }

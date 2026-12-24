@@ -1,73 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_encryption_response.dart';
 import 'active_directory_response.dart';
 import 'managed_service_identity_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getAccount.
-class GetAccountResult {
+class const GetAccountResult({
   /// Active Directories
-  final List<ActiveDirectoryResponse>? activeDirectories;
+  final List<ActiveDirectoryResponse>? activeDirectories,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Shows the status of disableShowmount for all volumes under the subscription, null equals false
-  final bool? disableShowmount;
+  final bool? disableShowmount,
+
   /// Encryption settings
-  final AccountEncryptionResponse? encryption;
+  final AccountEncryptionResponse? encryption,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The identity used for the resource.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Azure lifecycle management
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetAccountResult].
-  /// [activeDirectories] Active Directories
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [disableShowmount] Shows the status of disableShowmount for all volumes under the subscription, null equals false
-  /// [encryption] Encryption settings
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [identity] The identity used for the resource.
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [provisioningState] Azure lifecycle management
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetAccountResult({
-    this.activeDirectories,
-    this.azureApiVersion,
-    this.disableShowmount,
-    this.encryption,
-    this.etag,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'activeDirectories': ?(() { final guardedValue = activeDirectories; if (guardedValue == null) return null; return pulumi.Input.encodeList<ActiveDirectoryResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'activeDirectories': ?switch (activeDirectories) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ActiveDirectoryResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'azureApiVersion': ?azureApiVersion,
       'disableShowmount': ?disableShowmount,
       'encryption': ?encryption?.toMap(),
@@ -83,21 +73,46 @@ class GetAccountResult {
     };
   }
 
-  factory GetAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountResult(
-      activeDirectories: (() { final guardedValue = map['activeDirectories']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActiveDirectoryResponse>(guardedValue, (value) => ActiveDirectoryResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      disableShowmount: (() { final guardedValue = map['disableShowmount']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return AccountEncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectories: pulumi.decodeOptional(
+        map['activeDirectories'],
+        (value) =>
+            pulumi.decodeObjectList(value, ActiveDirectoryResponse.fromMap),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      disableShowmount: pulumi.decodeOptional(
+        map['disableShowmount'],
+        pulumi.decodeBool,
+      ),
+      encryption: pulumi.decodeNullableObject(
+        map['encryption'],
+        AccountEncryptionResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

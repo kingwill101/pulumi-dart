@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Load Balancer details such as Load Balancer ID.
-class LoadBalancerDetailsResponse {
+class const LoadBalancerDetailsResponse({
   /// Fully qualified resource ID for the load balancer.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [LoadBalancerDetailsResponse].
-  /// [id] Fully qualified resource ID for the load balancer.
-  const LoadBalancerDetailsResponse({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory LoadBalancerDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerDetailsResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

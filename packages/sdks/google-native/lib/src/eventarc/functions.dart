@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_channel_args.dart';
 import 'get_channel_connection_args.dart';
 import 'get_channel_connection_iam_policy_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetChannelResult> getChannelOutput(
   GetChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelResult.fromMap);
 }
 
 /// Get a single ChannelConnection.
@@ -63,11 +66,13 @@ pulumi.Output<GetChannelConnectionResult> getChannelConnectionOutput(
   GetChannelConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getChannelConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getChannelConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -86,15 +91,18 @@ Future<GetChannelConnectionIamPolicyResult> getChannelConnectionIamPolicy(
   return GetChannelConnectionIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetChannelConnectionIamPolicyResult> getChannelConnectionIamPolicyOutput(
+pulumi.Output<GetChannelConnectionIamPolicyResult>
+getChannelConnectionIamPolicyOutput(
   GetChannelConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getChannelConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getChannelConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -117,11 +125,13 @@ pulumi.Output<GetChannelIamPolicyResult> getChannelIamPolicyOutput(
   GetChannelIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getChannelIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getChannelIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelIamPolicyResult.fromMap);
 }
 
 /// Get a single trigger.
@@ -144,11 +154,13 @@ pulumi.Output<GetTriggerResult> getTriggerOutput(
   GetTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -171,11 +183,13 @@ pulumi.Output<GetTriggerIamPolicyResult> getTriggerIamPolicyOutput(
   GetTriggerIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1:getTriggerIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1:getTriggerIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerIamPolicyResult.fromMap);
 }
 
 /// Get a single trigger.
@@ -198,17 +212,20 @@ pulumi.Output<GetTriggerEventarcV1beta1Result> getTriggerEventarcV1beta1Output(
   GetTriggerEventarcV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1beta1:getTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerEventarcV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1beta1:getTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerEventarcV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventarc_v1beta1_get_trigger_iam_policy_eventarc_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTriggerIamPolicyEventarcV1beta1Result> getTriggerIamPolicyEventarcV1beta1(
+Future<GetTriggerIamPolicyEventarcV1beta1Result>
+getTriggerIamPolicyEventarcV1beta1(
   GetTriggerIamPolicyEventarcV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -221,13 +238,16 @@ Future<GetTriggerIamPolicyEventarcV1beta1Result> getTriggerIamPolicyEventarcV1be
   return GetTriggerIamPolicyEventarcV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTriggerIamPolicyEventarcV1beta1Result> getTriggerIamPolicyEventarcV1beta1Output(
+pulumi.Output<GetTriggerIamPolicyEventarcV1beta1Result>
+getTriggerIamPolicyEventarcV1beta1Output(
   GetTriggerIamPolicyEventarcV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:eventarc/v1beta1:getTriggerIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerIamPolicyEventarcV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:eventarc/v1beta1:getTriggerIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerIamPolicyEventarcV1beta1Result.fromMap);
 }

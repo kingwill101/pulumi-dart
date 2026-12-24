@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCoreNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_get_core_network_get_core_network_args_doc}
-class GetCoreNetworkArgs {
+class const GetCoreNetworkArgs({
   /// ID of the core network.
-  final pulumi.Input<String> coreNetworkId;
-
-  /// Creates a new [GetCoreNetworkArgs].
-  /// [coreNetworkId] ID of the core network.
-  const GetCoreNetworkArgs({
-    required this.coreNetworkId,
-  });
-
+  required final pulumi.Input<String> coreNetworkId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'coreNetworkId': coreNetworkId,
-    };
+    return <String, dynamic>{'coreNetworkId': coreNetworkId};
   }
 
-  factory GetCoreNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkArgs(
-      coreNetworkId: pulumi.Input.fromValue(map['coreNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      coreNetworkId: pulumi.decodeInput(
+        map['coreNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

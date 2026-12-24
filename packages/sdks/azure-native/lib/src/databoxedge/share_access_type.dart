@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of access to be allowed for the user.
-enum ShareAccessType implements pulumi.PulumiEnum<String> {
+enum ShareAccessType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueChange("Change"),
   valueRead("Read"),
   valueCustom("Custom");
 
-  const ShareAccessType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ShareAccessType fromValue(String value) {
-    for (final item in ShareAccessType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ShareAccessType value: $value');
-  }
+  static ShareAccessType fromValue(String value) => switch (value) {
+    "Change" => .valueChange,
+    "Read" => .valueRead,
+    "Custom" => .valueCustom,
+    _ => throw ArgumentError('Unknown ShareAccessType value: $value'),
+  };
 }

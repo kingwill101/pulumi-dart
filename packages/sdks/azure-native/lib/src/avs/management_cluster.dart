@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a management cluster
-class ManagementCluster {
+class const ManagementCluster({
   /// The cluster size
-  final pulumi.Input<int?>? clusterSize;
+  final pulumi.Input<int?>? clusterSize,
+
   /// The hosts
-  final pulumi.Input<List<String>?>? hosts;
+  final pulumi.Input<List<String>?>? hosts,
+
   /// Name of the vsan datastore associated with the cluster
-  final pulumi.Input<String?>? vsanDatastoreName;
-
-  /// Creates a new [ManagementCluster].
-  /// [clusterSize] The cluster size
-  /// [hosts] The hosts
-  /// [vsanDatastoreName] Name of the vsan datastore associated with the cluster
-  const ManagementCluster({
-    this.clusterSize,
-    this.hosts,
-    this.vsanDatastoreName,
-  });
-
+  final pulumi.Input<String?>? vsanDatastoreName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterSize': ?clusterSize,
@@ -29,11 +21,20 @@ class ManagementCluster {
     };
   }
 
-  factory ManagementCluster.fromMap(Map<String, dynamic> map) {
-    return ManagementCluster(
-      clusterSize: (() { final guardedValue = map['clusterSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hosts: (() { final guardedValue = map['hosts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vsanDatastoreName: (() { final guardedValue = map['vsanDatastoreName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterSize: pulumi.decodeOptionalInput(
+        map['clusterSize'],
+        pulumi.decodeInt,
+      ),
+      hosts: pulumi.decodeOptionalInput(
+        map['hosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vsanDatastoreName: pulumi.decodeOptionalInput(
+        map['vsanDatastoreName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigGkeBackupAgentConfig {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterAddonsConfigGkeBackupAgentConfig].
-  /// [enabled] Required.
-  const GetClusterAddonsConfigGkeBackupAgentConfig({
-    required this.enabled,
-  });
-
+class const GetClusterAddonsConfigGkeBackupAgentConfig({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterAddonsConfigGkeBackupAgentConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigGkeBackupAgentConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

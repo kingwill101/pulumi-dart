@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountVdmAttributesDashboardAttributes {
+class const AccountVdmAttributesDashboardAttributes({
   /// Status of your VDM engagement metrics collection. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? engagementMetrics;
-
-  /// Creates a new [AccountVdmAttributesDashboardAttributes].
-  /// [engagementMetrics] Status of your VDM engagement metrics collection. Valid values: `ENABLED`, `DISABLED`.
-  const AccountVdmAttributesDashboardAttributes({
-    this.engagementMetrics,
-  });
-
+  final pulumi.Input<String?>? engagementMetrics,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'engagementMetrics': ?engagementMetrics,
-    };
+    return <String, dynamic>{'engagementMetrics': ?engagementMetrics};
   }
 
-  factory AccountVdmAttributesDashboardAttributes.fromMap(Map<String, dynamic> map) {
-    return AccountVdmAttributesDashboardAttributes(
-      engagementMetrics: (() { final guardedValue = map['engagementMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      engagementMetrics: pulumi.decodeOptionalInput(
+        map['engagementMetrics'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

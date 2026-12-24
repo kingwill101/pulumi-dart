@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rules_engine_args.dart';
 import 'rules_engine_rule_response.dart';
 
@@ -674,12 +675,16 @@ import 'rules_engine_rule_response.dart';
 class RulesEngine extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Resource status.
   late final pulumi.Output<String> resourceState;
+
   /// A list of rules that define a particular Rules Engine Configuration.
   late final pulumi.Output<List<RulesEngineRuleResponse>?> rules;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -692,15 +697,22 @@ class RulesEngine extends pulumi.CustomResource {
     RulesEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:frontdoor:RulesEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:frontdoor:RulesEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     resourceState = registerOutput<String>('resourceState');
-    rules = registerOutput<List<RulesEngineRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RulesEngineRuleResponse>(guardedValue, (value) => RulesEngineRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RulesEngineRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RulesEngineRuleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -714,9 +726,16 @@ class RulesEngine extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceState = registerOutput<String>('resourceState');
-    rules = registerOutput<List<RulesEngineRuleResponse>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RulesEngineRuleResponse>(guardedValue, (value) => RulesEngineRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RulesEngineRuleResponse>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RulesEngineRuleResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

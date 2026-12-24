@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_logging_info_broker_logs.dart';
 
-class ClusterLoggingInfo {
+class const ClusterLoggingInfo({
   /// Configuration block for Broker Logs settings for logging info. See `brokerLogs` Block below.
-  final pulumi.Input<ClusterLoggingInfoBrokerLogs> brokerLogs;
-
-  /// Creates a new [ClusterLoggingInfo].
-  /// [brokerLogs] Configuration block for Broker Logs settings for logging info. See `brokerLogs` Block below.
-  const ClusterLoggingInfo({
-    required this.brokerLogs,
-  });
-
+  required final pulumi.Input<ClusterLoggingInfoBrokerLogs> brokerLogs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'brokerLogs': pulumi.Input.mapInputValue<ClusterLoggingInfoBrokerLogs, Map<String, dynamic>>(brokerLogs, (value) => value.toMap()),
+      'brokerLogs':
+          pulumi.Input.mapInputValue<
+            ClusterLoggingInfoBrokerLogs,
+            Map<String, dynamic>
+          >(brokerLogs, (value) => value.toMap()),
     };
   }
 
-  factory ClusterLoggingInfo.fromMap(Map<String, dynamic> map) {
-    return ClusterLoggingInfo(
-      brokerLogs: pulumi.Input.fromValue(ClusterLoggingInfoBrokerLogs.fromMap((map['brokerLogs']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      brokerLogs: pulumi.decodeObjectInput(
+        map['brokerLogs'],
+        ClusterLoggingInfoBrokerLogs.fromMap,
+      ),
     );
   }
 }

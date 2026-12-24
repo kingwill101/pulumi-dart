@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workstation_config_iam_policy_args.dart';
 import 'get_workstation_config_iam_policy_result.dart';
 import 'get_workstation_iam_policy_args.dart';
@@ -144,15 +145,18 @@ Future<GetWorkstationConfigIamPolicyResult> getWorkstationConfigIamPolicy(
   return GetWorkstationConfigIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkstationConfigIamPolicyResult> getWorkstationConfigIamPolicyOutput(
+pulumi.Output<GetWorkstationConfigIamPolicyResult>
+getWorkstationConfigIamPolicyOutput(
   GetWorkstationConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:workstations/getWorkstationConfigIamPolicy:getWorkstationConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkstationConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:workstations/getWorkstationConfigIamPolicy:getWorkstationConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkstationConfigIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for workstation
@@ -306,9 +310,11 @@ pulumi.Output<GetWorkstationIamPolicyResult> getWorkstationIamPolicyOutput(
   GetWorkstationIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:workstations/getWorkstationIamPolicy:getWorkstationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkstationIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:workstations/getWorkstationIamPolicy:getWorkstationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkstationIamPolicyResult.fromMap);
 }

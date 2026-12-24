@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleGroupRuleVariablesPortSetPortSet {
+class const RuleGroupRuleGroupRuleVariablesPortSetPortSet({
   /// Set of port ranges.
-  final pulumi.Input<List<String>> definitions;
-
-  /// Creates a new [RuleGroupRuleGroupRuleVariablesPortSetPortSet].
-  /// [definitions] Set of port ranges.
-  const RuleGroupRuleGroupRuleVariablesPortSetPortSet({
-    required this.definitions,
-  });
-
+  required final pulumi.Input<List<String>> definitions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'definitions': definitions,
-    };
+    return <String, dynamic>{'definitions': definitions};
   }
 
-  factory RuleGroupRuleGroupRuleVariablesPortSetPortSet.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleGroupRuleVariablesPortSetPortSet(
-      definitions: pulumi.Input.fromValue((map['definitions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definitions: pulumi.decodeInput(
+        map['definitions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

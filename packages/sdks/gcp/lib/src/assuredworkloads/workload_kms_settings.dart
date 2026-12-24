@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadKmsSettings {
+class const WorkloadKmsSettings({
   /// Required. Input only. Immutable. The time at which the Key Management Service will automatically create a new version of the crypto key and mark it as the primary.
-  final pulumi.Input<String> nextRotationTime;
+  required final pulumi.Input<String> nextRotationTime,
+
   /// Required. Input only. Immutable. will be advanced by this period when the Key Management Service automatically rotates a key. Must be at least 24 hours and at most 876,000 hours.
-  final pulumi.Input<String> rotationPeriod;
-
-  /// Creates a new [WorkloadKmsSettings].
-  /// [nextRotationTime] Required. Input only. Immutable. The time at which the Key Management Service will automatically create a new version of the crypto key and mark it as the primary.
-  /// [rotationPeriod] Required. Input only. Immutable. will be advanced by this period when the Key Management Service automatically rotates a key. Must be at least 24 hours and at most 876,000 hours.
-  const WorkloadKmsSettings({
-    required this.nextRotationTime,
-    required this.rotationPeriod,
-  });
-
+  required final pulumi.Input<String> rotationPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextRotationTime': nextRotationTime,
@@ -23,10 +16,16 @@ class WorkloadKmsSettings {
     };
   }
 
-  factory WorkloadKmsSettings.fromMap(Map<String, dynamic> map) {
-    return WorkloadKmsSettings(
-      nextRotationTime: pulumi.Input.fromValue(map['nextRotationTime'] as String),
-      rotationPeriod: pulumi.Input.fromValue(map['rotationPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextRotationTime: pulumi.decodeInput(
+        map['nextRotationTime'],
+        pulumi.decodeString,
+      ),
+      rotationPeriod: pulumi.decodeInput(
+        map['rotationPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kind of workbook. Only valid value is shared.
-enum WorkbookSharedTypeKind implements pulumi.PulumiEnum<String> {
+enum WorkbookSharedTypeKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   shared("shared");
 
-  const WorkbookSharedTypeKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkbookSharedTypeKind fromValue(String value) {
-    for (final item in WorkbookSharedTypeKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkbookSharedTypeKind value: $value');
-  }
+  static WorkbookSharedTypeKind fromValue(String value) => switch (value) {
+    "shared" => .shared,
+    _ => throw ArgumentError('Unknown WorkbookSharedTypeKind value: $value'),
+  };
 }

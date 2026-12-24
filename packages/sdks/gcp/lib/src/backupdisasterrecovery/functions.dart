@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_args.dart';
 import 'get_backup_plan_args.dart';
 import 'get_backup_plan_association_args.dart';
@@ -163,11 +164,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getBackup:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getBackup:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_backupdisasterrecovery_get_backup_plan_get_backup_plan_args_doc}
@@ -189,11 +192,13 @@ pulumi.Output<GetBackupPlanResult> getBackupPlanOutput(
   GetBackupPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getBackupPlan:getBackupPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getBackupPlan:getBackupPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanResult.fromMap);
 }
 
 /// A Backup and DR BackupPlanAssociation.
@@ -325,11 +330,13 @@ pulumi.Output<GetBackupPlanAssociationResult> getBackupPlanAssociationOutput(
   GetBackupPlanAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getBackupPlanAssociation:getBackupPlanAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getBackupPlanAssociation:getBackupPlanAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanAssociationResult.fromMap);
 }
 
 /// Provides a list of Backup and DR BackupPlanAssociations.
@@ -454,11 +461,13 @@ pulumi.Output<GetBackupPlanAssociationsResult> getBackupPlanAssociationsOutput(
   GetBackupPlanAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getBackupPlanAssociations:getBackupPlanAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getBackupPlanAssociations:getBackupPlanAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanAssociationsResult.fromMap);
 }
 
 /// A Backup and DRBackupVault.
@@ -590,11 +599,13 @@ pulumi.Output<GetBackupVaultResult> getBackupVaultOutput(
   GetBackupVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getBackupVault:getBackupVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getBackupVault:getBackupVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupVaultResult.fromMap);
 }
 
 /// A Backup and DR Data Source.
@@ -740,11 +751,13 @@ pulumi.Output<GetDataSourceResult> getDataSourceOutput(
   GetDataSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getDataSource:getDataSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getDataSource:getDataSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourceResult.fromMap);
 }
 
 /// Get information about a specific Backup and DR data source reference.
@@ -767,11 +780,13 @@ pulumi.Output<GetDataSourceReferenceResult> getDataSourceReferenceOutput(
   GetDataSourceReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getDataSourceReference:getDataSourceReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourceReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getDataSourceReference:getDataSourceReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourceReferenceResult.fromMap);
 }
 
 /// A list of Backup and DR data source references.
@@ -794,11 +809,13 @@ pulumi.Output<GetDataSourceReferencesResult> getDataSourceReferencesOutput(
   GetDataSourceReferencesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getDataSourceReferences:getDataSourceReferences',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourceReferencesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getDataSourceReferences:getDataSourceReferences',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourceReferencesResult.fromMap);
 }
 
 /// A Backup and DR Data Sources.
@@ -937,11 +954,13 @@ pulumi.Output<GetDataSourcesResult> getDataSourcesOutput(
   GetDataSourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getDataSources:getDataSources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getDataSources:getDataSources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourcesResult.fromMap);
 }
 
 /// Get information about a Google Backup DR Management server.
@@ -1069,9 +1088,11 @@ pulumi.Output<GetManagementServerResult> getManagementServerOutput(
   GetManagementServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:backupdisasterrecovery/getManagementServer:getManagementServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:backupdisasterrecovery/getManagementServer:getManagementServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementServerResult.fromMap);
 }

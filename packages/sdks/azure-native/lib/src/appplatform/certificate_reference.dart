@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to the certificate
-class CertificateReference {
+class const CertificateReference({
   /// Resource Id of the certificate
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [CertificateReference].
-  /// [resourceId] Resource Id of the certificate
-  const CertificateReference({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory CertificateReference.fromMap(Map<String, dynamic> map) {
-    return CertificateReference(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

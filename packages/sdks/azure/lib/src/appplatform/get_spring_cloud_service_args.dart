@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpringCloudService.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_spring_cloud_service_get_spring_cloud_service_args_doc}
-class GetSpringCloudServiceArgs {
+class const GetSpringCloudServiceArgs({
   /// Specifies The name of the Spring Cloud Service resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the Resource Group where the Spring Cloud Service exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSpringCloudServiceArgs].
-  /// [name] Specifies The name of the Spring Cloud Service resource.
-  /// [resourceGroupName] Specifies the name of the Resource Group where the Spring Cloud Service exists.
-  const GetSpringCloudServiceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetSpringCloudServiceArgs {
     };
   }
 
-  factory GetSpringCloudServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpringCloudServiceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyIntrusionDetectionTrafficBypass {
+class const FirewallPolicyIntrusionDetectionTrafficBypass({
   /// The description for this bypass traffic setting.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies a list of destination IP addresses that shall be bypassed by intrusion detection.
-  final pulumi.Input<List<String>?>? destinationAddresses;
+  final pulumi.Input<List<String>?>? destinationAddresses,
+
   /// Specifies a list of destination IP groups that shall be bypassed by intrusion detection.
-  final pulumi.Input<List<String>?>? destinationIpGroups;
+  final pulumi.Input<List<String>?>? destinationIpGroups,
+
   /// Specifies a list of destination IP ports that shall be bypassed by intrusion detection.
-  final pulumi.Input<List<String>?>? destinationPorts;
+  final pulumi.Input<List<String>?>? destinationPorts,
+
   /// The name which should be used for this bypass traffic setting.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The protocols any of `ANY`, `TCP`, `ICMP`, `UDP` that shall be bypassed by intrusion detection.
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// Specifies a list of source addresses that shall be bypassed by intrusion detection.
-  final pulumi.Input<List<String>?>? sourceAddresses;
+  final pulumi.Input<List<String>?>? sourceAddresses,
+
   /// Specifies a list of source IP groups that shall be bypassed by intrusion detection.
-  final pulumi.Input<List<String>?>? sourceIpGroups;
-
-  /// Creates a new [FirewallPolicyIntrusionDetectionTrafficBypass].
-  /// [description] The description for this bypass traffic setting.
-  /// [destinationAddresses] Specifies a list of destination IP addresses that shall be bypassed by intrusion detection.
-  /// [destinationIpGroups] Specifies a list of destination IP groups that shall be bypassed by intrusion detection.
-  /// [destinationPorts] Specifies a list of destination IP ports that shall be bypassed by intrusion detection.
-  /// [name] The name which should be used for this bypass traffic setting.
-  /// [protocol] The protocols any of `ANY`, `TCP`, `ICMP`, `UDP` that shall be bypassed by intrusion detection.
-  /// [sourceAddresses] Specifies a list of source addresses that shall be bypassed by intrusion detection.
-  /// [sourceIpGroups] Specifies a list of source IP groups that shall be bypassed by intrusion detection.
-  const FirewallPolicyIntrusionDetectionTrafficBypass({
-    this.description,
-    this.destinationAddresses,
-    this.destinationIpGroups,
-    this.destinationPorts,
-    required this.name,
-    required this.protocol,
-    this.sourceAddresses,
-    this.sourceIpGroups,
-  });
-
+  final pulumi.Input<List<String>?>? sourceIpGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -53,16 +40,34 @@ class FirewallPolicyIntrusionDetectionTrafficBypass {
     };
   }
 
-  factory FirewallPolicyIntrusionDetectionTrafficBypass.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyIntrusionDetectionTrafficBypass(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAddresses: (() { final guardedValue = map['destinationAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationIpGroups: (() { final guardedValue = map['destinationIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationPorts: (() { final guardedValue = map['destinationPorts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      sourceAddresses: (() { final guardedValue = map['sourceAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceIpGroups: (() { final guardedValue = map['sourceIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationAddresses: pulumi.decodeOptionalInput(
+        map['destinationAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationIpGroups: pulumi.decodeOptionalInput(
+        map['destinationIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationPorts: pulumi.decodeOptionalInput(
+        map['destinationPorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      sourceAddresses: pulumi.decodeOptionalInput(
+        map['sourceAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceIpGroups: pulumi.decodeOptionalInput(
+        map['sourceIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

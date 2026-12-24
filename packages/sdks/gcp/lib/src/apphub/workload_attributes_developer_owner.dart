@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadAttributesDeveloperOwner {
+class const WorkloadAttributesDeveloperOwner({
   /// Contact's name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Email address of the contacts.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [WorkloadAttributesDeveloperOwner].
-  /// [displayName] Contact's name.
-  /// [email] Email address of the contacts.
-  const WorkloadAttributesDeveloperOwner({
-    this.displayName,
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': ?displayName,
-      'email': email,
-    };
+    return <String, dynamic>{'displayName': ?displayName, 'email': email};
   }
 
-  factory WorkloadAttributesDeveloperOwner.fromMap(Map<String, dynamic> map) {
-    return WorkloadAttributesDeveloperOwner(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: pulumi.Input.fromValue(map['email'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
     );
   }
 }

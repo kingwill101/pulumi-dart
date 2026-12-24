@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Name of the policy. The valid value is AccessTimeTracking. This field is currently read only
-enum Name implements pulumi.PulumiEnum<String> {
+enum Name(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAccessTimeTracking("AccessTimeTracking");
 
-  const Name(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Name fromValue(String value) {
-    for (final item in Name.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Name value: $value');
-  }
+  static Name fromValue(String value) => switch (value) {
+    "AccessTimeTracking" => .valueAccessTimeTracking,
+    _ => throw ArgumentError('Unknown Name value: $value'),
+  };
 }

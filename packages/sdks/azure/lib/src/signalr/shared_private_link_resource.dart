@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_private_link_resource_args.dart';
 import 'shared_private_link_resource_state.dart';
 
@@ -432,14 +433,19 @@ import 'shared_private_link_resource_state.dart';
 class SharedPrivateLinkResource extends pulumi.CustomResource {
   /// The name of the Signalr Shared Private Link Resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The request message for requesting approval of the Shared Private Link Enabled Remote Resource.
   late final pulumi.Output<String?> requestMessage;
+
   /// The id of the Signalr Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> signalrServiceId;
+
   /// The status of a private endpoint connection. Possible values are `Pending`, `Approved`, `Rejected` or `Disconnected`.
   late final pulumi.Output<String> status;
+
   /// The sub resource name which the Signalr Private Endpoint can connect to. Possible values are `sites`, `vault`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subResourceName;
+
   /// The ID of the Shared Private Link Enabled Remote Resource which this Signalr Private Endpoint should be connected to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `subResourceName` should match with the type of the `targetResourceId` that's being specified.
@@ -454,11 +460,11 @@ class SharedPrivateLinkResource extends pulumi.CustomResource {
     SharedPrivateLinkResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/sharedPrivateLinkResource:SharedPrivateLinkResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:signalr/sharedPrivateLinkResource:SharedPrivateLinkResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     requestMessage = registerOutput<String?>('requestMessage');
     signalrServiceId = registerOutput<String>('signalrServiceId');
@@ -486,11 +492,11 @@ class SharedPrivateLinkResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/sharedPrivateLinkResource:SharedPrivateLinkResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:signalr/sharedPrivateLinkResource:SharedPrivateLinkResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     requestMessage = registerOutput<String?>('requestMessage');
     signalrServiceId = registerOutput<String>('signalrServiceId');
@@ -508,7 +514,7 @@ class SharedPrivateLinkResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     requestMessage = registerOutput<String?>('requestMessage');
     signalrServiceId = registerOutput<String>('signalrServiceId');
     status = registerOutput<String>('status');

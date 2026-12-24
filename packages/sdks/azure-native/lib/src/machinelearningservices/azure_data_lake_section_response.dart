@@ -2,64 +2,46 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureDataLakeSectionResponse {
+class const AzureDataLakeSectionResponse({
   /// The authority URL used for authentication.
-  final pulumi.Input<String?>? authorityUrl;
+  final pulumi.Input<String?>? authorityUrl,
+
   /// The content of the certificate used for authentication.
-  final pulumi.Input<String?>? certificate;
+  final pulumi.Input<String?>? certificate,
+
   /// The Client ID/Application ID
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The client secret.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// The Azure Data Lake credential type.
-  final pulumi.Input<String?>? credentialType;
+  final pulumi.Input<String?>? credentialType,
+
   /// Is it using certificate to authenticate. If false then use client secret.
-  final pulumi.Input<bool?>? isCertAuth;
+  final pulumi.Input<bool?>? isCertAuth,
+
   /// Resource Group.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// The resource the service principal/app has access to.
-  final pulumi.Input<String?>? resourceUri;
+  final pulumi.Input<String?>? resourceUri,
+
   /// Indicates which identity to use to authenticate service data access to customer's storage.
-  final pulumi.Input<String?>? serviceDataAccessAuthIdentity;
+  final pulumi.Input<String?>? serviceDataAccessAuthIdentity,
+
   /// The Azure Data Lake store name.
-  final pulumi.Input<String?>? storeName;
+  final pulumi.Input<String?>? storeName,
+
   /// Subscription ID.
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// The ID of the tenant the service principal/app belongs to.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The thumbprint of the certificate above.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [AzureDataLakeSectionResponse].
-  /// [authorityUrl] The authority URL used for authentication.
-  /// [certificate] The content of the certificate used for authentication.
-  /// [clientId] The Client ID/Application ID
-  /// [clientSecret] The client secret.
-  /// [credentialType] The Azure Data Lake credential type.
-  /// [isCertAuth] Is it using certificate to authenticate. If false then use client secret.
-  /// [resourceGroup] Resource Group.
-  /// [resourceUri] The resource the service principal/app has access to.
-  /// [serviceDataAccessAuthIdentity] Indicates which identity to use to authenticate service data access to customer's storage.
-  /// [storeName] The Azure Data Lake store name.
-  /// [subscriptionId] Subscription ID.
-  /// [tenantId] The ID of the tenant the service principal/app belongs to.
-  /// [thumbprint] The thumbprint of the certificate above.
-  const AzureDataLakeSectionResponse({
-    this.authorityUrl,
-    this.certificate,
-    this.clientId,
-    this.clientSecret,
-    this.credentialType,
-    this.isCertAuth,
-    this.resourceGroup,
-    this.resourceUri,
-    this.serviceDataAccessAuthIdentity,
-    this.storeName,
-    this.subscriptionId,
-    this.tenantId,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorityUrl': ?authorityUrl,
@@ -78,21 +60,60 @@ class AzureDataLakeSectionResponse {
     };
   }
 
-  factory AzureDataLakeSectionResponse.fromMap(Map<String, dynamic> map) {
-    return AzureDataLakeSectionResponse(
-      authorityUrl: (() { final guardedValue = map['authorityUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentialType: (() { final guardedValue = map['credentialType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isCertAuth: (() { final guardedValue = map['isCertAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUri: (() { final guardedValue = map['resourceUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceDataAccessAuthIdentity: (() { final guardedValue = map['serviceDataAccessAuthIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storeName: (() { final guardedValue = map['storeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorityUrl: pulumi.decodeOptionalInput(
+        map['authorityUrl'],
+        pulumi.decodeString,
+      ),
+      certificate: pulumi.decodeOptionalInput(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      credentialType: pulumi.decodeOptionalInput(
+        map['credentialType'],
+        pulumi.decodeString,
+      ),
+      isCertAuth: pulumi.decodeOptionalInput(
+        map['isCertAuth'],
+        pulumi.decodeBool,
+      ),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeOptionalInput(
+        map['resourceUri'],
+        pulumi.decodeString,
+      ),
+      serviceDataAccessAuthIdentity: pulumi.decodeOptionalInput(
+        map['serviceDataAccessAuthIdentity'],
+        pulumi.decodeString,
+      ),
+      storeName: pulumi.decodeOptionalInput(
+        map['storeName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

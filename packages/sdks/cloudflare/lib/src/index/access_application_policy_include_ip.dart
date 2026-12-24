@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessApplicationPolicyIncludeIp {
+class const AccessApplicationPolicyIncludeIp({
   /// An IPv4 or IPv6 CIDR block.
-  final pulumi.Input<String> ip;
-
-  /// Creates a new [AccessApplicationPolicyIncludeIp].
-  /// [ip] An IPv4 or IPv6 CIDR block.
-  const AccessApplicationPolicyIncludeIp({
-    required this.ip,
-  });
-
+  required final pulumi.Input<String> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ip': ip,
-    };
+    return <String, dynamic>{'ip': ip};
   }
 
-  factory AccessApplicationPolicyIncludeIp.fromMap(Map<String, dynamic> map) {
-    return AccessApplicationPolicyIncludeIp(
-      ip: pulumi.Input.fromValue(map['ip'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(ip: pulumi.decodeInput(map['ip'], pulumi.decodeString));
   }
 }

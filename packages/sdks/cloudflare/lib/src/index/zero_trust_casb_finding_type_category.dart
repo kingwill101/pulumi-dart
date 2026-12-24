@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustCasbFindingTypeCategory {
+class const ZeroTrustCasbFindingTypeCategory({
   /// The type of the observation.
   /// Available values: "Issue", "Insight", "Activity".
-  final pulumi.Input<String?>? observation;
+  final pulumi.Input<String?>? observation,
+
   /// The product category.
   /// Available values: "SaaS", "Cloud".
-  final pulumi.Input<String?>? product;
+  final pulumi.Input<String?>? product,
+
   /// The type of the finding category.
   /// Available values: "Content", "Posture".
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ZeroTrustCasbFindingTypeCategory].
-  /// [observation] The type of the observation.
-  /// [product] The product category.
-  /// [type] The type of the finding category.
-  const ZeroTrustCasbFindingTypeCategory({
-    this.observation,
-    this.product,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'observation': ?observation,
@@ -31,11 +23,14 @@ class ZeroTrustCasbFindingTypeCategory {
     };
   }
 
-  factory ZeroTrustCasbFindingTypeCategory.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustCasbFindingTypeCategory(
-      observation: (() { final guardedValue = map['observation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      product: (() { final guardedValue = map['product']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      observation: pulumi.decodeOptionalInput(
+        map['observation'],
+        pulumi.decodeString,
+      ),
+      product: pulumi.decodeOptionalInput(map['product'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

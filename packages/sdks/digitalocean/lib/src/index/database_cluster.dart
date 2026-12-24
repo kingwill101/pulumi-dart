@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_cluster_args.dart';
 import 'database_cluster_backup_restore.dart';
 import 'database_cluster_maintenance_window.dart';
@@ -1131,66 +1132,98 @@ import 'database_cluster_storage_autoscale.dart';
 /// ```
 class DatabaseCluster extends pulumi.CustomResource {
   late final pulumi.Output<DatabaseClusterBackupRestore?> backupRestore;
+
   /// The uniform resource name of the database cluster.
   late final pulumi.Output<String> clusterUrn;
+
   /// Name of the cluster's default database.
   late final pulumi.Output<String> database;
+
   /// Database engine used by the cluster (ex. `pg` for PostgreSQL, `mysql` for MySQL, `valkey` for Valkey, `mongodb` for MongoDB, or `kafka` for Kafka).
   late final pulumi.Output<String> engine;
+
   /// A string specifying the eviction policy for a Valkey cluster. Valid values are: `noeviction`, `allkeysLru`, `allkeysRandom`, `volatileLru`, `volatileRandom`, or `volatileTtl`.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Database cluster's hostname.
   late final pulumi.Output<String> host;
+
   /// Defines when the automatic maintenance should be performed for the database cluster.
-  late final pulumi.Output<List<DatabaseClusterMaintenanceWindow>?> maintenanceWindows;
+  late final pulumi.Output<List<DatabaseClusterMaintenanceWindow>?>
+  maintenanceWindows;
+
   /// A list of metrics endpoints for the database cluster, providing URLs to access Prometheus-compatible metrics.
   late final pulumi.Output<List<String>> metricsEndpoints;
+
   /// The name of the database cluster.
   late final pulumi.Output<String> name;
+
   /// Number of nodes that will be included in the cluster. For `kafka` clusters, this must be 3.
   late final pulumi.Output<int> nodeCount;
+
   /// Password for the cluster's default user.
   late final pulumi.Output<String> password;
+
   /// Network port that the database cluster is listening on.
   late final pulumi.Output<int> port;
+
   /// Same as `host`, but only accessible from resources within the account and in the same region.
   late final pulumi.Output<String> privateHost;
+
   /// The ID of the VPC where the database cluster will be located.
   late final pulumi.Output<String> privateNetworkUuid;
+
   /// Same as `uri`, but only accessible from resources within the account and in the same region.
   late final pulumi.Output<String> privateUri;
+
   /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
   late final pulumi.Output<String> projectId;
+
   /// DigitalOcean region where the cluster will reside.
   late final pulumi.Output<String> region;
+
   /// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
   late final pulumi.Output<String> size;
+
   /// When true, passwords and connection URIs are not stored in state.
   late final pulumi.Output<bool?> skipCredentials;
+
   /// A comma separated string specifying the  SQL modes for a MySQL cluster.
   late final pulumi.Output<String?> sqlMode;
+
   /// Storage autoscaling configuration for the database cluster.
   late final pulumi.Output<DatabaseClusterStorageAutoscale?> storageAutoscale;
+
   /// Defines the disk size, in MiB, allocated to the cluster. This can be adjusted on MySQL and PostgreSQL clusters based on predefined ranges for each slug/droplet size.
   late final pulumi.Output<String> storageSizeMib;
+
   /// A list of tag names to be applied to the database cluster.
   late final pulumi.Output<List<String>?> tags;
+
   /// Name of the OpenSearch dashboard db.
   late final pulumi.Output<String> uiDatabase;
+
   /// Hostname for the OpenSearch dashboard.
   late final pulumi.Output<String> uiHost;
+
   /// Password for the OpenSearch dashboard's default user.
   late final pulumi.Output<String> uiPassword;
+
   /// Network port that the OpenSearch dashboard is listening on.
   late final pulumi.Output<int> uiPort;
+
   /// The full URI for connecting to the OpenSearch dashboard.
   late final pulumi.Output<String> uiUri;
+
   /// Username for OpenSearch dashboard's default user.
   late final pulumi.Output<String> uiUser;
+
   /// The full URI for connecting to the database cluster.
   late final pulumi.Output<String> uri;
+
   /// Username for the cluster's default user.
   late final pulumi.Output<String> user;
+
   /// Engine version used by the cluster (ex. `14` for PostgreSQL 14).
   /// When this value is changed, a call to the [Upgrade major Version for a Database](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_update_major_version) API operation is made with the new version.
   late final pulumi.Output<String?> version;
@@ -1204,20 +1237,48 @@ class DatabaseCluster extends pulumi.CustomResource {
     DatabaseClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseCluster:DatabaseCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['password', 'privateUri', 'uiPassword', 'uiUri', 'uri'],
-        ) {
-    backupRestore = registerOutput<DatabaseClusterBackupRestore?>('backupRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterBackupRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/databaseCluster:DatabaseCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const [
+           'password',
+           'privateUri',
+           'uiPassword',
+           'uiUri',
+           'uri',
+         ],
+       ) {
+    backupRestore = registerOutput<DatabaseClusterBackupRestore?>(
+      'backupRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterBackupRestore.fromMap,
+      ),
+    );
     clusterUrn = registerOutput<String>('clusterUrn');
     database = registerOutput<String>('database');
     engine = registerOutput<String>('engine');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     host = registerOutput<String>('host');
-    maintenanceWindows = registerOutput<List<DatabaseClusterMaintenanceWindow>?>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseClusterMaintenanceWindow>(guardedValue, (value) => DatabaseClusterMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
-    metricsEndpoints = registerOutput<List<String>>('metricsEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    maintenanceWindows =
+        registerOutput<List<DatabaseClusterMaintenanceWindow>?>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DatabaseClusterMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
+    metricsEndpoints = registerOutput<List<String>>(
+      'metricsEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     password = registerOutput<String>('password', isSecret: true);
@@ -1230,9 +1291,21 @@ class DatabaseCluster extends pulumi.CustomResource {
     size = registerOutput<String>('size');
     skipCredentials = registerOutput<bool?>('skipCredentials');
     sqlMode = registerOutput<String?>('sqlMode');
-    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>('storageAutoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterStorageAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>(
+      'storageAutoscale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterStorageAutoscale.fromMap,
+      ),
+    );
     storageSizeMib = registerOutput<String>('storageSizeMib');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     uiDatabase = registerOutput<String>('uiDatabase');
     uiHost = registerOutput<String>('uiHost');
     uiPassword = registerOutput<String>('uiPassword', isSecret: true);
@@ -1263,19 +1336,41 @@ class DatabaseCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseCluster:DatabaseCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backupRestore = registerOutput<DatabaseClusterBackupRestore?>('backupRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterBackupRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/databaseCluster:DatabaseCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backupRestore = registerOutput<DatabaseClusterBackupRestore?>(
+      'backupRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterBackupRestore.fromMap,
+      ),
+    );
     clusterUrn = registerOutput<String>('clusterUrn');
     database = registerOutput<String>('database');
     engine = registerOutput<String>('engine');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     host = registerOutput<String>('host');
-    maintenanceWindows = registerOutput<List<DatabaseClusterMaintenanceWindow>?>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseClusterMaintenanceWindow>(guardedValue, (value) => DatabaseClusterMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
-    metricsEndpoints = registerOutput<List<String>>('metricsEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    maintenanceWindows =
+        registerOutput<List<DatabaseClusterMaintenanceWindow>?>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DatabaseClusterMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
+    metricsEndpoints = registerOutput<List<String>>(
+      'metricsEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     password = registerOutput<String>('password', isSecret: true);
@@ -1288,9 +1383,21 @@ class DatabaseCluster extends pulumi.CustomResource {
     size = registerOutput<String>('size');
     skipCredentials = registerOutput<bool?>('skipCredentials');
     sqlMode = registerOutput<String?>('sqlMode');
-    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>('storageAutoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterStorageAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>(
+      'storageAutoscale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterStorageAutoscale.fromMap,
+      ),
+    );
     storageSizeMib = registerOutput<String>('storageSizeMib');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     uiDatabase = registerOutput<String>('uiDatabase');
     uiHost = registerOutput<String>('uiHost');
     uiPassword = registerOutput<String>('uiPassword', isSecret: true);
@@ -1309,18 +1416,46 @@ class DatabaseCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password', 'privateUri', 'uiPassword', 'uiUri', 'uri'],
+        additionalSecretOutputs: const [
+          'password',
+          'privateUri',
+          'uiPassword',
+          'uiUri',
+          'uri',
+        ],
         isResourceReference: true,
       ) {
-    backupRestore = registerOutput<DatabaseClusterBackupRestore?>('backupRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterBackupRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backupRestore = registerOutput<DatabaseClusterBackupRestore?>(
+      'backupRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterBackupRestore.fromMap,
+      ),
+    );
     clusterUrn = registerOutput<String>('clusterUrn');
     database = registerOutput<String>('database');
     engine = registerOutput<String>('engine');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
     host = registerOutput<String>('host');
-    maintenanceWindows = registerOutput<List<DatabaseClusterMaintenanceWindow>?>('maintenanceWindows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseClusterMaintenanceWindow>(guardedValue, (value) => DatabaseClusterMaintenanceWindow.fromMap((value as Map).cast<String, dynamic>())); });
-    metricsEndpoints = registerOutput<List<String>>('metricsEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    maintenanceWindows =
+        registerOutput<List<DatabaseClusterMaintenanceWindow>?>(
+          'maintenanceWindows',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DatabaseClusterMaintenanceWindow.fromMap,
+            ),
+          ),
+        );
+    metricsEndpoints = registerOutput<List<String>>(
+      'metricsEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     nodeCount = registerOutput<int>('nodeCount');
     password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int>('port');
@@ -1332,9 +1467,21 @@ class DatabaseCluster extends pulumi.CustomResource {
     size = registerOutput<String>('size');
     skipCredentials = registerOutput<bool?>('skipCredentials');
     sqlMode = registerOutput<String?>('sqlMode');
-    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>('storageAutoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseClusterStorageAutoscale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageAutoscale = registerOutput<DatabaseClusterStorageAutoscale?>(
+      'storageAutoscale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseClusterStorageAutoscale.fromMap,
+      ),
+    );
     storageSizeMib = registerOutput<String>('storageSizeMib');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     uiDatabase = registerOutput<String>('uiDatabase');
     uiHost = registerOutput<String>('uiHost');
     uiPassword = registerOutput<String>('uiPassword', isSecret: true);

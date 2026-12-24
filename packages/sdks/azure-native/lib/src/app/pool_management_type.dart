@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The pool management type of the session pool.
-enum PoolManagementType implements pulumi.PulumiEnum<String> {
+enum PoolManagementType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueManual("Manual"),
   valueDynamic("Dynamic");
 
-  const PoolManagementType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PoolManagementType fromValue(String value) {
-    for (final item in PoolManagementType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PoolManagementType value: $value');
-  }
+  static PoolManagementType fromValue(String value) => switch (value) {
+    "Manual" => .valueManual,
+    "Dynamic" => .valueDynamic,
+    _ => throw ArgumentError('Unknown PoolManagementType value: $value'),
+  };
 }

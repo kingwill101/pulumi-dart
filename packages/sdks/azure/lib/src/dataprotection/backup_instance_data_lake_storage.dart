@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_instance_data_lake_storage_args.dart';
 import 'backup_instance_data_lake_storage_state.dart';
 
@@ -575,16 +576,22 @@ import 'backup_instance_data_lake_storage_state.dart';
 class BackupInstanceDataLakeStorage extends pulumi.CustomResource {
   /// The ID of the Backup Policy.
   late final pulumi.Output<String> backupPolicyDataLakeStorageId;
+
   /// The ID of the Backup Vault within which the Backup Instance Data Lake Storage should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> dataProtectionBackupVaultId;
+
   /// The location of the source Storage Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Backup Instance Data Lake Storage. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The protection state of the Backup Instance Data Lake Storage.
   late final pulumi.Output<String> protectionState;
+
   /// The ID of the source Storage Account. The Storage Account must have Hierarchical Namespace enabled. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
+
   /// The names of the storage containers of the source Storage Account.
   late final pulumi.Output<List<String>> storageContainerNames;
 
@@ -597,18 +604,28 @@ class BackupInstanceDataLakeStorage extends pulumi.CustomResource {
     BackupInstanceDataLakeStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupInstanceDataLakeStorage:BackupInstanceDataLakeStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backupPolicyDataLakeStorageId = registerOutput<String>('backupPolicyDataLakeStorageId');
-    dataProtectionBackupVaultId = registerOutput<String>('dataProtectionBackupVaultId');
+         'azure:dataprotection/backupInstanceDataLakeStorage:BackupInstanceDataLakeStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backupPolicyDataLakeStorageId = registerOutput<String>(
+      'backupPolicyDataLakeStorageId',
+    );
+    dataProtectionBackupVaultId = registerOutput<String>(
+      'dataProtectionBackupVaultId',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageContainerNames = registerOutput<List<String>>('storageContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageContainerNames = registerOutput<List<String>>(
+      'storageContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [BackupInstanceDataLakeStorage] resource's state with the given [name] and [id].
@@ -630,18 +647,28 @@ class BackupInstanceDataLakeStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupInstanceDataLakeStorage:BackupInstanceDataLakeStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backupPolicyDataLakeStorageId = registerOutput<String>('backupPolicyDataLakeStorageId');
-    dataProtectionBackupVaultId = registerOutput<String>('dataProtectionBackupVaultId');
+         'azure:dataprotection/backupInstanceDataLakeStorage:BackupInstanceDataLakeStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backupPolicyDataLakeStorageId = registerOutput<String>(
+      'backupPolicyDataLakeStorageId',
+    );
+    dataProtectionBackupVaultId = registerOutput<String>(
+      'dataProtectionBackupVaultId',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageContainerNames = registerOutput<List<String>>('storageContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageContainerNames = registerOutput<List<String>>(
+      'storageContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BackupInstanceDataLakeStorage] resource.
@@ -653,12 +680,22 @@ class BackupInstanceDataLakeStorage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backupPolicyDataLakeStorageId = registerOutput<String>('backupPolicyDataLakeStorageId');
-    dataProtectionBackupVaultId = registerOutput<String>('dataProtectionBackupVaultId');
+    backupPolicyDataLakeStorageId = registerOutput<String>(
+      'backupPolicyDataLakeStorageId',
+    );
+    dataProtectionBackupVaultId = registerOutput<String>(
+      'dataProtectionBackupVaultId',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageContainerNames = registerOutput<List<String>>('storageContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageContainerNames = registerOutput<List<String>>(
+      'storageContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

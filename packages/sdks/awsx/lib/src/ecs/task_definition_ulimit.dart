@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionUlimit {
-  final pulumi.Input<int> hardLimit;
-  final pulumi.Input<String> name;
-  final pulumi.Input<int> softLimit;
-
-  /// Creates a new [TaskDefinitionUlimit].
-  /// [hardLimit] Required.
-  /// [name] Required.
-  /// [softLimit] Required.
-  const TaskDefinitionUlimit({
-    required this.hardLimit,
-    required this.name,
-    required this.softLimit,
-  });
-
+class const TaskDefinitionUlimit({
+  required final pulumi.Input<int> hardLimit,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<int> softLimit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hardLimit': hardLimit,
@@ -25,11 +15,11 @@ class TaskDefinitionUlimit {
     };
   }
 
-  factory TaskDefinitionUlimit.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionUlimit(
-      hardLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hardLimit'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      softLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['softLimit'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hardLimit: pulumi.decodeInput(map['hardLimit'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      softLimit: pulumi.decodeInput(map['softLimit'], pulumi.decodeInt),
     );
   }
 }

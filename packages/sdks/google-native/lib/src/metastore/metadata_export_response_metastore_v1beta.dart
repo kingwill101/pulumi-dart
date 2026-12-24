@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The details of a metadata export operation.
-class MetadataExportResponseMetastoreV1beta {
+class const MetadataExportResponseMetastoreV1beta({
   /// The type of the database dump.
-  final pulumi.Input<String> databaseDumpType;
+  required final pulumi.Input<String> databaseDumpType,
+
   /// A Cloud Storage URI of a folder that metadata are exported to, in the form of gs:////, where is automatically generated.
-  final pulumi.Input<String> destinationGcsUri;
+  required final pulumi.Input<String> destinationGcsUri,
+
   /// The time when the export ended.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// The time when the export started.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// The current state of the export.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [MetadataExportResponseMetastoreV1beta].
-  /// [databaseDumpType] The type of the database dump.
-  /// [destinationGcsUri] A Cloud Storage URI of a folder that metadata are exported to, in the form of gs:////, where is automatically generated.
-  /// [endTime] The time when the export ended.
-  /// [startTime] The time when the export started.
-  /// [state] The current state of the export.
-  const MetadataExportResponseMetastoreV1beta({
-    required this.databaseDumpType,
-    required this.destinationGcsUri,
-    required this.endTime,
-    required this.startTime,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseDumpType': databaseDumpType,
@@ -39,13 +29,19 @@ class MetadataExportResponseMetastoreV1beta {
     };
   }
 
-  factory MetadataExportResponseMetastoreV1beta.fromMap(Map<String, dynamic> map) {
-    return MetadataExportResponseMetastoreV1beta(
-      databaseDumpType: pulumi.Input.fromValue(map['databaseDumpType'] as String),
-      destinationGcsUri: pulumi.Input.fromValue(map['destinationGcsUri'] as String),
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseDumpType: pulumi.decodeInput(
+        map['databaseDumpType'],
+        pulumi.decodeString,
+      ),
+      destinationGcsUri: pulumi.decodeInput(
+        map['destinationGcsUri'],
+        pulumi.decodeString,
+      ),
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

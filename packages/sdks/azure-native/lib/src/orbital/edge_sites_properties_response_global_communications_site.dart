@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to global communications site.
-class EdgeSitesPropertiesResponseGlobalCommunicationsSite {
+class const EdgeSitesPropertiesResponseGlobalCommunicationsSite({
   /// Resource ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [EdgeSitesPropertiesResponseGlobalCommunicationsSite].
-  /// [id] Resource ID.
-  const EdgeSitesPropertiesResponseGlobalCommunicationsSite({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory EdgeSitesPropertiesResponseGlobalCommunicationsSite.fromMap(Map<String, dynamic> map) {
-    return EdgeSitesPropertiesResponseGlobalCommunicationsSite(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

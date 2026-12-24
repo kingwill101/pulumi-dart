@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of Cognitive Services Project'.
-class ProjectProperties {
+class const ProjectProperties({
   /// The description of the Cognitive Services Project.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the Cognitive Services Project.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [ProjectProperties].
-  /// [description] The description of the Cognitive Services Project.
-  /// [displayName] The display name of the Cognitive Services Project.
-  const ProjectProperties({
-    this.description,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -24,10 +17,16 @@ class ProjectProperties {
     };
   }
 
-  factory ProjectProperties.fromMap(Map<String, dynamic> map) {
-    return ProjectProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

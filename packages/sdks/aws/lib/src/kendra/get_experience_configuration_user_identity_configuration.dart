@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetExperienceConfigurationUserIdentityConfiguration {
+class const GetExperienceConfigurationUserIdentityConfiguration({
   /// AWS SSO field name that contains the identifiers of your users, such as their emails.
-  final pulumi.Input<String> identityAttributeName;
-
-  /// Creates a new [GetExperienceConfigurationUserIdentityConfiguration].
-  /// [identityAttributeName] AWS SSO field name that contains the identifiers of your users, such as their emails.
-  const GetExperienceConfigurationUserIdentityConfiguration({
-    required this.identityAttributeName,
-  });
-
+  required final pulumi.Input<String> identityAttributeName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityAttributeName': identityAttributeName,
-    };
+    return <String, dynamic>{'identityAttributeName': identityAttributeName};
   }
 
-  factory GetExperienceConfigurationUserIdentityConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetExperienceConfigurationUserIdentityConfiguration(
-      identityAttributeName: pulumi.Input.fromValue(map['identityAttributeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityAttributeName: pulumi.decodeInput(
+        map['identityAttributeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The instance size of this the instance configuration.
-enum InstanceConfigInstanceSize implements pulumi.PulumiEnum<String> {
+enum InstanceConfigInstanceSize(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   instanceSizeUnspecified("INSTANCE_SIZE_UNSPECIFIED"),
   standardSmall("STANDARD_SMALL"),
   standardMedium("STANDARD_MEDIUM"),
@@ -11,16 +12,17 @@ enum InstanceConfigInstanceSize implements pulumi.PulumiEnum<String> {
   standard3xlarge("STANDARD_3XLARGE"),
   devXsmall("DEV_XSMALL");
 
-  const InstanceConfigInstanceSize(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceConfigInstanceSize fromValue(String value) {
-    for (final item in InstanceConfigInstanceSize.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceConfigInstanceSize value: $value');
-  }
+  static InstanceConfigInstanceSize fromValue(String value) => switch (value) {
+    "INSTANCE_SIZE_UNSPECIFIED" => .instanceSizeUnspecified,
+    "STANDARD_SMALL" => .standardSmall,
+    "STANDARD_MEDIUM" => .standardMedium,
+    "STANDARD_LARGE" => .standardLarge,
+    "STANDARD_XLARGE" => .standardXlarge,
+    "STANDARD_2XLARGE" => .standard2xlarge,
+    "STANDARD_3XLARGE" => .standard3xlarge,
+    "DEV_XSMALL" => .devXsmall,
+    _ => throw ArgumentError(
+      'Unknown InstanceConfigInstanceSize value: $value',
+    ),
+  };
 }

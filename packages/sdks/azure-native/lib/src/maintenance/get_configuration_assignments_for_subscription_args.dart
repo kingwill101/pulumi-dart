@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationAssignmentsForSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_maintenance_get_configuration_assignments_for_subscription_args_doc}
-class GetConfigurationAssignmentsForSubscriptionArgs {
+class const GetConfigurationAssignmentsForSubscriptionArgs({
   /// The name of the ConfigurationAssignment
-  final pulumi.Input<String> configurationAssignmentName;
-
-  /// Creates a new [GetConfigurationAssignmentsForSubscriptionArgs].
-  /// [configurationAssignmentName] The name of the ConfigurationAssignment
-  const GetConfigurationAssignmentsForSubscriptionArgs({
-    required this.configurationAssignmentName,
-  });
-
+  required final pulumi.Input<String> configurationAssignmentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationAssignmentName': configurationAssignmentName,
     };
   }
 
-  factory GetConfigurationAssignmentsForSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationAssignmentsForSubscriptionArgs(
-      configurationAssignmentName: pulumi.Input.fromValue(map['configurationAssignmentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationAssignmentName: pulumi.decodeInput(
+        map['configurationAssignmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

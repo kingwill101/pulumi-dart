@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamespace.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_namespace_args_doc}
-class GetNamespaceArgs {
+class const GetNamespaceArgs({
   /// The name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the managed cluster resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetNamespaceArgs].
-  /// [namespaceName] The name of the namespace.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the managed cluster resource.
-  const GetNamespaceArgs({
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetNamespaceArgs {
     };
   }
 
-  factory GetNamespaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

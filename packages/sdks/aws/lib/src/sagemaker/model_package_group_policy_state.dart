@@ -3,23 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ModelPackageGroupPolicy resources.
-class ModelPackageGroupPolicyState {
+class const ModelPackageGroupPolicyState({
   /// The name of the model package group.
-  final pulumi.Input<String?>? modelPackageGroupName;
+  final pulumi.Input<String?>? modelPackageGroupName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-  final pulumi.Input<String?>? resourcePolicy;
-
-  /// Creates a new [ModelPackageGroupPolicyState].
-  /// [modelPackageGroupName] The name of the model package group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourcePolicy] Optional.
-  const ModelPackageGroupPolicyState({
-    this.modelPackageGroupName,
-    this.region,
-    this.resourcePolicy,
-  });
-
+  final pulumi.Input<String?>? region,
+  final pulumi.Input<String?>? resourcePolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modelPackageGroupName': ?modelPackageGroupName,
@@ -28,11 +19,17 @@ class ModelPackageGroupPolicyState {
     };
   }
 
-  factory ModelPackageGroupPolicyState.fromMap(Map<String, dynamic> map) {
-    return ModelPackageGroupPolicyState(
-      modelPackageGroupName: (() { final guardedValue = map['modelPackageGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePolicy: (() { final guardedValue = map['resourcePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelPackageGroupName: pulumi.decodeOptionalInput(
+        map['modelPackageGroupName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourcePolicy: pulumi.decodeOptionalInput(
+        map['resourcePolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

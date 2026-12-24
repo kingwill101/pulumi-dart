@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpcIpam.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_get_vpc_ipam_get_vpc_ipam_args_doc}
-class GetVpcIpamArgs {
+class const GetVpcIpamArgs({
   /// ID of the IPAM.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetVpcIpamArgs].
-  /// [id] ID of the IPAM.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetVpcIpamArgs({
-    required this.id,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'region': ?region,
-    };
+    return <String, dynamic>{'id': id, 'region': ?region};
   }
 
-  factory GetVpcIpamArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpcIpamArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -2,48 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeMonitoringDataResponse {
+class const NodeMonitoringDataResponse({
   /// Unmatched properties from the message are deserialized in this collection.
-  final pulumi.Input<Map<String, dynamic>> additionalProperties;
+  required final pulumi.Input<Map<String, dynamic>> additionalProperties,
+
   /// Available memory (MB) on the integration runtime node.
-  final pulumi.Input<int> availableMemoryInMB;
+  required final pulumi.Input<int> availableMemoryInMB,
+
   /// Maximum concurrent jobs on the integration runtime node.
-  final pulumi.Input<int> concurrentJobsLimit;
+  required final pulumi.Input<int> concurrentJobsLimit,
+
   /// The number of jobs currently running on the integration runtime node.
-  final pulumi.Input<int> concurrentJobsRunning;
+  required final pulumi.Input<int> concurrentJobsRunning,
+
   /// CPU percentage on the integration runtime node.
-  final pulumi.Input<int> cpuUtilization;
+  required final pulumi.Input<int> cpuUtilization,
+
   /// The maximum concurrent jobs in this integration runtime.
-  final pulumi.Input<int> maxConcurrentJobs;
+  required final pulumi.Input<int> maxConcurrentJobs,
+
   /// Name of the integration runtime node.
-  final pulumi.Input<String> nodeName;
+  required final pulumi.Input<String> nodeName,
+
   /// Received bytes on the integration runtime node.
-  final pulumi.Input<double> receivedBytes;
+  required final pulumi.Input<double> receivedBytes,
+
   /// Sent bytes on the integration runtime node.
-  final pulumi.Input<double> sentBytes;
-
-  /// Creates a new [NodeMonitoringDataResponse].
-  /// [additionalProperties] Unmatched properties from the message are deserialized in this collection.
-  /// [availableMemoryInMB] Available memory (MB) on the integration runtime node.
-  /// [concurrentJobsLimit] Maximum concurrent jobs on the integration runtime node.
-  /// [concurrentJobsRunning] The number of jobs currently running on the integration runtime node.
-  /// [cpuUtilization] CPU percentage on the integration runtime node.
-  /// [maxConcurrentJobs] The maximum concurrent jobs in this integration runtime.
-  /// [nodeName] Name of the integration runtime node.
-  /// [receivedBytes] Received bytes on the integration runtime node.
-  /// [sentBytes] Sent bytes on the integration runtime node.
-  const NodeMonitoringDataResponse({
-    required this.additionalProperties,
-    required this.availableMemoryInMB,
-    required this.concurrentJobsLimit,
-    required this.concurrentJobsRunning,
-    required this.cpuUtilization,
-    required this.maxConcurrentJobs,
-    required this.nodeName,
-    required this.receivedBytes,
-    required this.sentBytes,
-  });
-
+  required final pulumi.Input<double> sentBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalProperties': additionalProperties,
@@ -58,17 +44,38 @@ class NodeMonitoringDataResponse {
     };
   }
 
-  factory NodeMonitoringDataResponse.fromMap(Map<String, dynamic> map) {
-    return NodeMonitoringDataResponse(
-      additionalProperties: pulumi.Input.fromValue((map['additionalProperties'] as Map).cast<String, dynamic>()),
-      availableMemoryInMB: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['availableMemoryInMB'])),
-      concurrentJobsLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['concurrentJobsLimit'])),
-      concurrentJobsRunning: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['concurrentJobsRunning'])),
-      cpuUtilization: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpuUtilization'])),
-      maxConcurrentJobs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxConcurrentJobs'])),
-      nodeName: pulumi.Input.fromValue(map['nodeName'] as String),
-      receivedBytes: pulumi.Input.fromValue((map['receivedBytes'] as num).toDouble()),
-      sentBytes: pulumi.Input.fromValue((map['sentBytes'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalProperties: pulumi.decodeInput(
+        map['additionalProperties'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      availableMemoryInMB: pulumi.decodeInput(
+        map['availableMemoryInMB'],
+        pulumi.decodeInt,
+      ),
+      concurrentJobsLimit: pulumi.decodeInput(
+        map['concurrentJobsLimit'],
+        pulumi.decodeInt,
+      ),
+      concurrentJobsRunning: pulumi.decodeInput(
+        map['concurrentJobsRunning'],
+        pulumi.decodeInt,
+      ),
+      cpuUtilization: pulumi.decodeInput(
+        map['cpuUtilization'],
+        pulumi.decodeInt,
+      ),
+      maxConcurrentJobs: pulumi.decodeInput(
+        map['maxConcurrentJobs'],
+        pulumi.decodeInt,
+      ),
+      nodeName: pulumi.decodeInput(map['nodeName'], pulumi.decodeString),
+      receivedBytes: pulumi.decodeInput(
+        map['receivedBytes'],
+        pulumi.decodeNumber,
+      ),
+      sentBytes: pulumi.decodeInput(map['sentBytes'], pulumi.decodeNumber),
     );
   }
 }

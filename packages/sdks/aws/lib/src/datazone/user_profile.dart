@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_profile_args.dart';
 import 'user_profile_detail.dart';
 import 'user_profile_state.dart';
@@ -151,19 +152,25 @@ import 'user_profile_timeouts.dart';
 class UserProfile extends pulumi.CustomResource {
   /// Details about the user profile.
   late final pulumi.Output<List<UserProfileDetail>> details;
+
   /// The domain identifier.
   late final pulumi.Output<String> domainIdentifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The user profile status.
   late final pulumi.Output<String> status;
   late final pulumi.Output<UserProfileTimeouts?> timeouts;
+
   /// The user profile type.
   late final pulumi.Output<String> type;
+
   /// The user identifier.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> userIdentifier;
+
   /// The user type.
   late final pulumi.Output<String> userType;
 
@@ -176,16 +183,26 @@ class UserProfile extends pulumi.CustomResource {
     UserProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/userProfile:UserProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    details = registerOutput<List<UserProfileDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserProfileDetail>(guardedValue, (value) => UserProfileDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:datazone/userProfile:UserProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    details = registerOutput<List<UserProfileDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserProfileDetail.fromMap),
+      ),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<UserProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<UserProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserProfileTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     userIdentifier = registerOutput<String>('userIdentifier');
     userType = registerOutput<String>('userType');
@@ -210,16 +227,26 @@ class UserProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/userProfile:UserProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    details = registerOutput<List<UserProfileDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserProfileDetail>(guardedValue, (value) => UserProfileDetail.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:datazone/userProfile:UserProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    details = registerOutput<List<UserProfileDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserProfileDetail.fromMap),
+      ),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<UserProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<UserProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserProfileTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     userIdentifier = registerOutput<String>('userIdentifier');
     userType = registerOutput<String>('userType');
@@ -234,11 +261,21 @@ class UserProfile extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    details = registerOutput<List<UserProfileDetail>>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserProfileDetail>(guardedValue, (value) => UserProfileDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    details = registerOutput<List<UserProfileDetail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserProfileDetail.fromMap),
+      ),
+    );
     domainIdentifier = registerOutput<String>('domainIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<UserProfileTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserProfileTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<UserProfileTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserProfileTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     userIdentifier = registerOutput<String>('userIdentifier');
     userType = registerOutput<String>('userType');

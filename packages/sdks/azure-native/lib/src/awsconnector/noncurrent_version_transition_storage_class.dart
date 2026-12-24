@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The class of storage used to store the object.
-enum NoncurrentVersionTransitionStorageClass implements pulumi.PulumiEnum<String> {
+enum NoncurrentVersionTransitionStorageClass(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dEEPARCHIVE("DEEP_ARCHIVE"),
   gLACIER("GLACIER"),
   gLACIERIR("GLACIER_IR"),
@@ -9,16 +10,16 @@ enum NoncurrentVersionTransitionStorageClass implements pulumi.PulumiEnum<String
   oNEZONEIA("ONEZONE_IA"),
   sTANDARDIA("STANDARD_IA");
 
-  const NoncurrentVersionTransitionStorageClass(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NoncurrentVersionTransitionStorageClass fromValue(String value) {
-    for (final item in NoncurrentVersionTransitionStorageClass.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NoncurrentVersionTransitionStorageClass value: $value');
-  }
+  static NoncurrentVersionTransitionStorageClass fromValue(String value) =>
+      switch (value) {
+        "DEEP_ARCHIVE" => .dEEPARCHIVE,
+        "GLACIER" => .gLACIER,
+        "GLACIER_IR" => .gLACIERIR,
+        "INTELLIGENT_TIERING" => .iNTELLIGENTTIERING,
+        "ONEZONE_IA" => .oNEZONEIA,
+        "STANDARD_IA" => .sTANDARDIA,
+        _ => throw ArgumentError(
+          'Unknown NoncurrentVersionTransitionStorageClass value: $value',
+        ),
+      };
 }

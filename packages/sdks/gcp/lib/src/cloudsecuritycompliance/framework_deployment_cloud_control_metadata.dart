@@ -1,38 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'framework_deployment_cloud_control_metadata_cloud_control_details.dart';
 
-class FrameworkDeploymentCloudControlMetadata {
+class const FrameworkDeploymentCloudControlMetadata({
   /// CloudControlDetails contains the details of a CloudControl.
   /// Structure is documented below.
-  final pulumi.Input<FrameworkDeploymentCloudControlMetadataCloudControlDetails> cloudControlDetails;
+  required final pulumi.Input<
+    FrameworkDeploymentCloudControlMetadataCloudControlDetails
+  >
+  cloudControlDetails,
+
   /// Enforcement mode for the framework deployment.
   /// Possible values:
   /// PREVENTIVE
   /// DETECTIVE
   /// AUDIT
-  final pulumi.Input<String> enforcementMode;
-
-  /// Creates a new [FrameworkDeploymentCloudControlMetadata].
-  /// [cloudControlDetails] CloudControlDetails contains the details of a CloudControl.
-  /// [enforcementMode] Enforcement mode for the framework deployment.
-  const FrameworkDeploymentCloudControlMetadata({
-    required this.cloudControlDetails,
-    required this.enforcementMode,
-  });
-
+  required final pulumi.Input<String> enforcementMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'cloudControlDetails': pulumi.Input.mapInputValue<FrameworkDeploymentCloudControlMetadataCloudControlDetails, Map<String, dynamic>>(cloudControlDetails, (value) => value.toMap()),
+      'cloudControlDetails':
+          pulumi.Input.mapInputValue<
+            FrameworkDeploymentCloudControlMetadataCloudControlDetails,
+            Map<String, dynamic>
+          >(cloudControlDetails, (value) => value.toMap()),
       'enforcementMode': enforcementMode,
     };
   }
 
-  factory FrameworkDeploymentCloudControlMetadata.fromMap(Map<String, dynamic> map) {
-    return FrameworkDeploymentCloudControlMetadata(
-      cloudControlDetails: pulumi.Input.fromValue(FrameworkDeploymentCloudControlMetadataCloudControlDetails.fromMap((map['cloudControlDetails']! as Map).cast<String, dynamic>())),
-      enforcementMode: pulumi.Input.fromValue(map['enforcementMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudControlDetails: pulumi.decodeObjectInput(
+        map['cloudControlDetails'],
+        FrameworkDeploymentCloudControlMetadataCloudControlDetails.fromMap,
+      ),
+      enforcementMode: pulumi.decodeInput(
+        map['enforcementMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

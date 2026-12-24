@@ -1,109 +1,109 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'applied_license_response.dart';
 import 'compute_scheduling_response.dart';
 import 'encryption_response.dart';
 import 'network_interface_response.dart';
 
 /// ComputeEngineTargetDefaults is a collection of details for creating a VM in a target Compute Engine project.
-class ComputeEngineTargetDefaultsResponse {
+class const ComputeEngineTargetDefaultsResponse({
   /// Additional licenses to assign to the VM.
-  final pulumi.Input<List<String>> additionalLicenses;
+  required final pulumi.Input<List<String>> additionalLicenses,
+
   /// The OS license returned from the adaptation module report.
-  final pulumi.Input<AppliedLicenseResponse> appliedLicense;
+  required final pulumi.Input<AppliedLicenseResponse> appliedLicense,
+
   /// The VM Boot Option, as set in the source VM.
-  final pulumi.Input<String> bootOption;
+  required final pulumi.Input<String> bootOption,
+
   /// Compute instance scheduling information (if empty default is used).
-  final pulumi.Input<ComputeSchedulingResponse> computeScheduling;
+  required final pulumi.Input<ComputeSchedulingResponse> computeScheduling,
+
   /// The disk type to use in the VM.
-  final pulumi.Input<String> diskType;
+  required final pulumi.Input<String> diskType,
+
   /// Optional. Immutable. The encryption to apply to the VM disks.
-  final pulumi.Input<EncryptionResponse> encryption;
+  required final pulumi.Input<EncryptionResponse> encryption,
+
   /// The hostname to assign to the VM.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// A map of labels to associate with the VM.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// The license type to use in OS adaptation.
-  final pulumi.Input<String> licenseType;
+  required final pulumi.Input<String> licenseType,
+
   /// The machine type to create the VM with.
-  final pulumi.Input<String> machineType;
+  required final pulumi.Input<String> machineType,
+
   /// The machine type series to create the VM with.
-  final pulumi.Input<String> machineTypeSeries;
+  required final pulumi.Input<String> machineTypeSeries,
+
   /// The metadata key/value pairs to assign to the VM.
-  final pulumi.Input<Map<String, String>> metadata;
+  required final pulumi.Input<Map<String, String>> metadata,
+
   /// List of NICs connected to this VM.
-  final pulumi.Input<List<NetworkInterfaceResponse>> networkInterfaces;
+  required final pulumi.Input<List<NetworkInterfaceResponse>> networkInterfaces,
+
   /// A list of network tags to associate with the VM.
-  final pulumi.Input<List<String>> networkTags;
+  required final pulumi.Input<List<String>> networkTags,
+
   /// Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI.
-  final pulumi.Input<bool> secureBoot;
+  required final pulumi.Input<bool> secureBoot,
+
   /// The service account to associate the VM with.
-  final pulumi.Input<String> serviceAccount;
+  required final pulumi.Input<String> serviceAccount,
+
   /// The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM.
-  final pulumi.Input<String> targetProject;
+  required final pulumi.Input<String> targetProject,
+
   /// The name of the VM to create.
-  final pulumi.Input<String> vmName;
+  required final pulumi.Input<String> vmName,
+
   /// The zone in which to create the VM.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [ComputeEngineTargetDefaultsResponse].
-  /// [additionalLicenses] Additional licenses to assign to the VM.
-  /// [appliedLicense] The OS license returned from the adaptation module report.
-  /// [bootOption] The VM Boot Option, as set in the source VM.
-  /// [computeScheduling] Compute instance scheduling information (if empty default is used).
-  /// [diskType] The disk type to use in the VM.
-  /// [encryption] Optional. Immutable. The encryption to apply to the VM disks.
-  /// [hostname] The hostname to assign to the VM.
-  /// [labels] A map of labels to associate with the VM.
-  /// [licenseType] The license type to use in OS adaptation.
-  /// [machineType] The machine type to create the VM with.
-  /// [machineTypeSeries] The machine type series to create the VM with.
-  /// [metadata] The metadata key/value pairs to assign to the VM.
-  /// [networkInterfaces] List of NICs connected to this VM.
-  /// [networkTags] A list of network tags to associate with the VM.
-  /// [secureBoot] Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI.
-  /// [serviceAccount] The service account to associate the VM with.
-  /// [targetProject] The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM.
-  /// [vmName] The name of the VM to create.
-  /// [zone] The zone in which to create the VM.
-  const ComputeEngineTargetDefaultsResponse({
-    required this.additionalLicenses,
-    required this.appliedLicense,
-    required this.bootOption,
-    required this.computeScheduling,
-    required this.diskType,
-    required this.encryption,
-    required this.hostname,
-    required this.labels,
-    required this.licenseType,
-    required this.machineType,
-    required this.machineTypeSeries,
-    required this.metadata,
-    required this.networkInterfaces,
-    required this.networkTags,
-    required this.secureBoot,
-    required this.serviceAccount,
-    required this.targetProject,
-    required this.vmName,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalLicenses': additionalLicenses,
-      'appliedLicense': pulumi.Input.mapInputValue<AppliedLicenseResponse, Map<String, dynamic>>(appliedLicense, (value) => value.toMap()),
+      'appliedLicense':
+          pulumi.Input.mapInputValue<
+            AppliedLicenseResponse,
+            Map<String, dynamic>
+          >(appliedLicense, (value) => value.toMap()),
       'bootOption': bootOption,
-      'computeScheduling': pulumi.Input.mapInputValue<ComputeSchedulingResponse, Map<String, dynamic>>(computeScheduling, (value) => value.toMap()),
+      'computeScheduling':
+          pulumi.Input.mapInputValue<
+            ComputeSchedulingResponse,
+            Map<String, dynamic>
+          >(computeScheduling, (value) => value.toMap()),
       'diskType': diskType,
-      'encryption': pulumi.Input.mapInputValue<EncryptionResponse, Map<String, dynamic>>(encryption, (value) => value.toMap()),
+      'encryption':
+          pulumi.Input.mapInputValue<EncryptionResponse, Map<String, dynamic>>(
+            encryption,
+            (value) => value.toMap(),
+          ),
       'hostname': hostname,
       'labels': labels,
       'licenseType': licenseType,
       'machineType': machineType,
       'machineTypeSeries': machineTypeSeries,
       'metadata': metadata,
-      'networkInterfaces': pulumi.Input.mapInputValue<List<NetworkInterfaceResponse>, List<Map<String, dynamic>>>(networkInterfaces, (value) => pulumi.Input.encodeList<NetworkInterfaceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'networkInterfaces':
+          pulumi.Input.mapInputValue<
+            List<NetworkInterfaceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            networkInterfaces,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkInterfaceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'networkTags': networkTags,
       'secureBoot': secureBoot,
       'serviceAccount': serviceAccount,
@@ -113,27 +113,61 @@ class ComputeEngineTargetDefaultsResponse {
     };
   }
 
-  factory ComputeEngineTargetDefaultsResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeEngineTargetDefaultsResponse(
-      additionalLicenses: pulumi.Input.fromValue((map['additionalLicenses'] as List).cast<String>()),
-      appliedLicense: pulumi.Input.fromValue(AppliedLicenseResponse.fromMap((map['appliedLicense']! as Map).cast<String, dynamic>())),
-      bootOption: pulumi.Input.fromValue(map['bootOption'] as String),
-      computeScheduling: pulumi.Input.fromValue(ComputeSchedulingResponse.fromMap((map['computeScheduling']! as Map).cast<String, dynamic>())),
-      diskType: pulumi.Input.fromValue(map['diskType'] as String),
-      encryption: pulumi.Input.fromValue(EncryptionResponse.fromMap((map['encryption']! as Map).cast<String, dynamic>())),
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      licenseType: pulumi.Input.fromValue(map['licenseType'] as String),
-      machineType: pulumi.Input.fromValue(map['machineType'] as String),
-      machineTypeSeries: pulumi.Input.fromValue(map['machineTypeSeries'] as String),
-      metadata: pulumi.Input.fromValue((map['metadata'] as Map).cast<String, String>()),
-      networkInterfaces: pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkInterfaceResponse>(map['networkInterfaces']!, (value) => NetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      networkTags: pulumi.Input.fromValue((map['networkTags'] as List).cast<String>()),
-      secureBoot: pulumi.Input.fromValue(map['secureBoot'] as bool),
-      serviceAccount: pulumi.Input.fromValue(map['serviceAccount'] as String),
-      targetProject: pulumi.Input.fromValue(map['targetProject'] as String),
-      vmName: pulumi.Input.fromValue(map['vmName'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalLicenses: pulumi.decodeInput(
+        map['additionalLicenses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      appliedLicense: pulumi.decodeObjectInput(
+        map['appliedLicense'],
+        AppliedLicenseResponse.fromMap,
+      ),
+      bootOption: pulumi.decodeInput(map['bootOption'], pulumi.decodeString),
+      computeScheduling: pulumi.decodeObjectInput(
+        map['computeScheduling'],
+        ComputeSchedulingResponse.fromMap,
+      ),
+      diskType: pulumi.decodeInput(map['diskType'], pulumi.decodeString),
+      encryption: pulumi.decodeObjectInput(
+        map['encryption'],
+        EncryptionResponse.fromMap,
+      ),
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      licenseType: pulumi.decodeInput(map['licenseType'], pulumi.decodeString),
+      machineType: pulumi.decodeInput(map['machineType'], pulumi.decodeString),
+      machineTypeSeries: pulumi.decodeInput(
+        map['machineTypeSeries'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      networkInterfaces: pulumi.decodeInput(
+        map['networkInterfaces'],
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkInterfaceResponse.fromMap),
+      ),
+      networkTags: pulumi.decodeInput(
+        map['networkTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      secureBoot: pulumi.decodeInput(map['secureBoot'], pulumi.decodeBool),
+      serviceAccount: pulumi.decodeInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      targetProject: pulumi.decodeInput(
+        map['targetProject'],
+        pulumi.decodeString,
+      ),
+      vmName: pulumi.decodeInput(map['vmName'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

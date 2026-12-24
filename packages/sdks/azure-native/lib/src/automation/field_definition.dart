@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of the connection fields.
-class FieldDefinition {
+class const FieldDefinition({
   /// Gets or sets the isEncrypted flag of the connection field definition.
-  final pulumi.Input<bool?>? isEncrypted;
+  final pulumi.Input<bool?>? isEncrypted,
+
   /// Gets or sets the isOptional flag of the connection field definition.
-  final pulumi.Input<bool?>? isOptional;
+  final pulumi.Input<bool?>? isOptional,
+
   /// Gets or sets the type of the connection field definition.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FieldDefinition].
-  /// [isEncrypted] Gets or sets the isEncrypted flag of the connection field definition.
-  /// [isOptional] Gets or sets the isOptional flag of the connection field definition.
-  /// [type] Gets or sets the type of the connection field definition.
-  const FieldDefinition({
-    this.isEncrypted,
-    this.isOptional,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isEncrypted': ?isEncrypted,
@@ -29,11 +21,17 @@ class FieldDefinition {
     };
   }
 
-  factory FieldDefinition.fromMap(Map<String, dynamic> map) {
-    return FieldDefinition(
-      isEncrypted: (() { final guardedValue = map['isEncrypted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isOptional: (() { final guardedValue = map['isOptional']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isEncrypted: pulumi.decodeOptionalInput(
+        map['isEncrypted'],
+        pulumi.decodeBool,
+      ),
+      isOptional: pulumi.decodeOptionalInput(
+        map['isOptional'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

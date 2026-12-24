@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_apns_credential.dart';
 import 'hub_args.dart';
 import 'hub_browser_credential.dart';
@@ -255,20 +256,27 @@ class Hub extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Removing the `apnsCredential` block will currently force a recreation of this resource [due to this bug in the Azure SDK for Go](https://github.com/Azure/azure-sdk-for-go/issues/2246) - we'll remove this limitation when the SDK bug is fixed.
   late final pulumi.Output<HubApnsCredential?> apnsCredential;
+
   /// A `browserCredential` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<HubBrowserCredential?> browserCredential;
+
   /// A `gcmCredential` block as defined below.
   ///
   /// &gt; **Note:** Removing the `gcmCredential` block will currently force a recreation of this resource [due to this bug in the Azure SDK for Go](https://github.com/Azure/azure-sdk-for-go/issues/2246) - we'll remove this limitation when the SDK bug is fixed.
   late final pulumi.Output<HubGcmCredential?> gcmCredential;
+
   /// The Azure Region in which this Notification Hub Namespace exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name to use for this Notification Hub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Notification Hub Namespace in which to create this Notification Hub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> namespaceName;
+
   /// The name of the Resource Group in which the Notification Hub Namespace exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -276,24 +284,39 @@ class Hub extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Hub]. {@macro pulumi_notificationhub_hub_hub_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Hub(
-    String name, {
-    HubArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:notificationhub/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    apnsCredential = registerOutput<HubApnsCredential?>('apnsCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubApnsCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    browserCredential = registerOutput<HubBrowserCredential?>('browserCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubBrowserCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gcmCredential = registerOutput<HubGcmCredential?>('gcmCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubGcmCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Hub(String name, {HubArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:notificationhub/hub:Hub',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    apnsCredential = registerOutput<HubApnsCredential?>(
+      'apnsCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubApnsCredential.fromMap),
+    );
+    browserCredential = registerOutput<HubBrowserCredential?>(
+      'browserCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubBrowserCredential.fromMap),
+    );
+    gcmCredential = registerOutput<HubGcmCredential?>(
+      'gcmCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubGcmCredential.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Hub] resource's state with the given [name] and [id].
@@ -315,19 +338,37 @@ class Hub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:notificationhub/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apnsCredential = registerOutput<HubApnsCredential?>('apnsCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubApnsCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    browserCredential = registerOutput<HubBrowserCredential?>('browserCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubBrowserCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gcmCredential = registerOutput<HubGcmCredential?>('gcmCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubGcmCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:notificationhub/hub:Hub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apnsCredential = registerOutput<HubApnsCredential?>(
+      'apnsCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubApnsCredential.fromMap),
+    );
+    browserCredential = registerOutput<HubBrowserCredential?>(
+      'browserCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubBrowserCredential.fromMap),
+    );
+    gcmCredential = registerOutput<HubGcmCredential?>(
+      'gcmCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubGcmCredential.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Hub] resource.
@@ -339,13 +380,31 @@ class Hub extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apnsCredential = registerOutput<HubApnsCredential?>('apnsCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubApnsCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    browserCredential = registerOutput<HubBrowserCredential?>('browserCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubBrowserCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gcmCredential = registerOutput<HubGcmCredential?>('gcmCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubGcmCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apnsCredential = registerOutput<HubApnsCredential?>(
+      'apnsCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubApnsCredential.fromMap),
+    );
+    browserCredential = registerOutput<HubBrowserCredential?>(
+      'browserCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubBrowserCredential.fromMap),
+    );
+    gcmCredential = registerOutput<HubGcmCredential?>(
+      'gcmCredential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubGcmCredential.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

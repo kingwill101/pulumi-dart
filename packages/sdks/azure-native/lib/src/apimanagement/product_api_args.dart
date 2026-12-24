@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProductApi.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_product_api_args_doc}
-class ProductApiArgs {
+class const ProductApiArgs({
   /// API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  final pulumi.Input<String?>? apiId;
+  final pulumi.Input<String?>? apiId,
+
   /// Product identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ProductApiArgs].
-  /// [apiId] API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  /// [productId] Product identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const ProductApiArgs({
-    this.apiId,
-    required this.productId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': ?apiId,
@@ -37,12 +28,15 @@ class ProductApiArgs {
     };
   }
 
-  factory ProductApiArgs.fromMap(Map<String, dynamic> map) {
-    return ProductApiArgs(
-      apiId: (() { final guardedValue = map['apiId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeOptionalInput(map['apiId'], pulumi.decodeString),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

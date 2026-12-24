@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicyPacks.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_policy_packs_args_doc}
-class GetPolicyPacksArgs {
+class const GetPolicyPacksArgs({
   /// The name of the Pulumi organization.
-  final pulumi.Input<String> organizationName;
-
-  /// Creates a new [GetPolicyPacksArgs].
-  /// [organizationName] The name of the Pulumi organization.
-  const GetPolicyPacksArgs({
-    required this.organizationName,
-  });
-
+  required final pulumi.Input<String> organizationName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationName': organizationName,
-    };
+    return <String, dynamic>{'organizationName': organizationName};
   }
 
-  factory GetPolicyPacksArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyPacksArgs(
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

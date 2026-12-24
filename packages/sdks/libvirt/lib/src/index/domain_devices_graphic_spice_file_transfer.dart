@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesGraphicSpiceFileTransfer {
+class const DomainDevicesGraphicSpiceFileTransfer({
   /// Enables or disables file transfer functionality for the Spice connection.
-  final pulumi.Input<String> enable;
-
-  /// Creates a new [DomainDevicesGraphicSpiceFileTransfer].
-  /// [enable] Enables or disables file transfer functionality for the Spice connection.
-  const DomainDevicesGraphicSpiceFileTransfer({
-    required this.enable,
-  });
-
+  required final pulumi.Input<String> enable,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enable': enable,
-    };
+    return <String, dynamic>{'enable': enable};
   }
 
-  factory DomainDevicesGraphicSpiceFileTransfer.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesGraphicSpiceFileTransfer(
-      enable: pulumi.Input.fromValue(map['enable'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enable: pulumi.decodeInput(map['enable'], pulumi.decodeString));
   }
 }

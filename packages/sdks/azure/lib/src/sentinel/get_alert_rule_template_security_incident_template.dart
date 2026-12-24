@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAlertRuleTemplateSecurityIncidentTemplate {
+class const GetAlertRuleTemplateSecurityIncidentTemplate({
   /// The description of this Sentinel Scheduled Alert Rule Template.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The Microsoft Security Service from where the alert will be generated.
-  final pulumi.Input<String> productFilter;
-
-  /// Creates a new [GetAlertRuleTemplateSecurityIncidentTemplate].
-  /// [description] The description of this Sentinel Scheduled Alert Rule Template.
-  /// [productFilter] The Microsoft Security Service from where the alert will be generated.
-  const GetAlertRuleTemplateSecurityIncidentTemplate({
-    required this.description,
-    required this.productFilter,
-  });
-
+  required final pulumi.Input<String> productFilter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -23,10 +16,13 @@ class GetAlertRuleTemplateSecurityIncidentTemplate {
     };
   }
 
-  factory GetAlertRuleTemplateSecurityIncidentTemplate.fromMap(Map<String, dynamic> map) {
-    return GetAlertRuleTemplateSecurityIncidentTemplate(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      productFilter: pulumi.Input.fromValue(map['productFilter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      productFilter: pulumi.decodeInput(
+        map['productFilter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_autonomous_database_property_apex_detail.dart';
 import 'get_autonomous_database_property_connection_string.dart';
 import 'get_autonomous_database_property_connection_url.dart';
@@ -8,16 +9,20 @@ import 'get_autonomous_database_property_customer_contact.dart';
 import 'get_autonomous_database_property_local_standby_db.dart';
 import 'get_autonomous_database_property_scheduled_operation_detail.dart';
 
-class GetAutonomousDatabaseProperty {
+class const GetAutonomousDatabaseProperty({
   /// The amount of storage currently being used for user and system data, in
   /// terabytes.
-  final pulumi.Input<double> actualUsedDataStorageSizeTb;
+  required final pulumi.Input<double> actualUsedDataStorageSizeTb,
+
   /// The amount of storage currently allocated for the database tables and
   /// billed for, rounded up in terabytes.
-  final pulumi.Input<double> allocatedStorageSizeTb;
+  required final pulumi.Input<double> allocatedStorageSizeTb,
+
   /// Oracle APEX Application Development.
   /// https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseApex
-  final pulumi.Input<List<GetAutonomousDatabasePropertyApexDetail>> apexDetails;
+  required final pulumi.Input<List<GetAutonomousDatabasePropertyApexDetail>>
+  apexDetails,
+
   /// This field indicates the status of Data Guard and Access control for the
   /// Autonomous Database. The field's value is null if Data Guard is disabled
   /// or Access Control is disabled. The field's value is TRUE if both Data Guard
@@ -26,31 +31,48 @@ class GetAutonomousDatabaseProperty {
   /// FALSE if both Data Guard and Access Control are enabled, and the Autonomous
   /// Database is using a different IP access control list (ACL) for standby
   /// compared to primary.
-  final pulumi.Input<bool> arePrimaryAllowlistedIpsUsed;
+  required final pulumi.Input<bool> arePrimaryAllowlistedIpsUsed,
+
   /// The Autonomous Container Database OCID.
-  final pulumi.Input<String> autonomousContainerDatabaseId;
+  required final pulumi.Input<String> autonomousContainerDatabaseId,
+
   /// The list of available Oracle Database upgrade versions for an Autonomous
   /// Database.
-  final pulumi.Input<List<String>> availableUpgradeVersions;
+  required final pulumi.Input<List<String>> availableUpgradeVersions,
+
   /// The retention period for the Autonomous Database. This field is specified
   /// in days, can range from 1 day to 60 days, and has a default value of
   /// 60 days.
-  final pulumi.Input<int> backupRetentionPeriodDays;
+  required final pulumi.Input<int> backupRetentionPeriodDays,
+
   /// The character set for the Autonomous Database. The default is AL32UTF8.
-  final pulumi.Input<String> characterSet;
+  required final pulumi.Input<String> characterSet,
+
   /// The number of compute servers for the Autonomous Database.
-  final pulumi.Input<double> computeCount;
+  required final pulumi.Input<double> computeCount,
+
   /// The connection string used to connect to the Autonomous Database.
   /// https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseConnectionStrings
-  final pulumi.Input<List<GetAutonomousDatabasePropertyConnectionString>> connectionStrings;
+  required final pulumi.Input<
+    List<GetAutonomousDatabasePropertyConnectionString>
+  >
+  connectionStrings,
+
   /// The URLs for accessing Oracle Application Express (APEX) and SQL Developer
   /// Web with a browser from a Compute instance.
   /// https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseConnectionUrls
-  final pulumi.Input<List<GetAutonomousDatabasePropertyConnectionUrl>> connectionUrls;
+  required final pulumi.Input<List<GetAutonomousDatabasePropertyConnectionUrl>>
+  connectionUrls,
+
   /// The number of CPU cores to be made available to the database.
-  final pulumi.Input<int> cpuCoreCount;
+  required final pulumi.Input<int> cpuCoreCount,
+
   /// The list of customer contacts.
-  final pulumi.Input<List<GetAutonomousDatabasePropertyCustomerContact>> customerContacts;
+  required final pulumi.Input<
+    List<GetAutonomousDatabasePropertyCustomerContact>
+  >
+  customerContacts,
+
   /// The current state of the Data Safe registration for the
   /// Autonomous Database.
   /// Possible values:
@@ -60,11 +82,14 @@ class GetAutonomousDatabaseProperty {
   /// DEREGISTERING
   /// NOT_REGISTERED
   /// FAILED
-  final pulumi.Input<String> dataSafeState;
+  required final pulumi.Input<String> dataSafeState,
+
   /// The size of the data stored in the database, in gigabytes.
-  final pulumi.Input<int> dataStorageSizeGb;
+  required final pulumi.Input<int> dataStorageSizeGb,
+
   /// The size of the data stored in the database, in terabytes.
-  final pulumi.Input<int> dataStorageSizeTb;
+  required final pulumi.Input<int> dataStorageSizeTb,
+
   /// The current state of database management for the Autonomous Database.
   /// Possible values:
   /// DATABASE_MANAGEMENT_STATE_UNSPECIFIED
@@ -74,87 +99,112 @@ class GetAutonomousDatabaseProperty {
   /// NOT_ENABLED
   /// FAILED_ENABLING
   /// FAILED_DISABLING
-  final pulumi.Input<String> databaseManagementState;
+  required final pulumi.Input<String> databaseManagementState,
+
   /// The edition of the Autonomous Databases.
   /// Possible values:
   /// DATABASE_EDITION_UNSPECIFIED
   /// STANDARD_EDITION
   /// ENTERPRISE_EDITION
-  final pulumi.Input<String> dbEdition;
+  required final pulumi.Input<String> dbEdition,
+
   /// The Oracle Database version for the Autonomous Database.
-  final pulumi.Input<String> dbVersion;
+  required final pulumi.Input<String> dbVersion,
+
   /// Possible values:
   /// DB_WORKLOAD_UNSPECIFIED
   /// OLTP
   /// DW
   /// AJD
   /// APEX
-  final pulumi.Input<String> dbWorkload;
+  required final pulumi.Input<String> dbWorkload,
+
   /// This field indicates the number of seconds of data loss during a Data
   /// Guard failover.
-  final pulumi.Input<String> failedDataRecoveryDuration;
+  required final pulumi.Input<String> failedDataRecoveryDuration,
+
   /// This field indicates if auto scaling is enabled for the Autonomous Database
   /// CPU core count.
-  final pulumi.Input<bool> isAutoScalingEnabled;
+  required final pulumi.Input<bool> isAutoScalingEnabled,
+
   /// This field indicates whether the Autonomous Database has local (in-region)
   /// Data Guard enabled.
-  final pulumi.Input<bool> isLocalDataGuardEnabled;
+  required final pulumi.Input<bool> isLocalDataGuardEnabled,
+
   /// This field indicates if auto scaling is enabled for the Autonomous Database
   /// storage.
-  final pulumi.Input<bool> isStorageAutoScalingEnabled;
+  required final pulumi.Input<bool> isStorageAutoScalingEnabled,
+
   /// The license type used for the Autonomous Database.
   /// Possible values:
   /// LICENSE_TYPE_UNSPECIFIED
   /// LICENSE_INCLUDED
   /// BRING_YOUR_OWN_LICENSE
-  final pulumi.Input<String> licenseType;
+  required final pulumi.Input<String> licenseType,
+
   /// The details of the current lifestyle state of the Autonomous Database.
-  final pulumi.Input<String> lifecycleDetails;
+  required final pulumi.Input<String> lifecycleDetails,
+
   /// This field indicates the maximum data loss limit for an Autonomous
   /// Database, in seconds.
-  final pulumi.Input<int> localAdgAutoFailoverMaxDataLossLimit;
+  required final pulumi.Input<int> localAdgAutoFailoverMaxDataLossLimit,
+
   /// This field indicates the local disaster recovery (DR) type of an
   /// Autonomous Database.
   /// Possible values:
   /// LOCAL_DISASTER_RECOVERY_TYPE_UNSPECIFIED
   /// ADG
   /// BACKUP_BASED
-  final pulumi.Input<String> localDisasterRecoveryType;
+  required final pulumi.Input<String> localDisasterRecoveryType,
+
   /// Autonomous Data Guard standby database details.
   /// https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseStandbySummary
-  final pulumi.Input<List<GetAutonomousDatabasePropertyLocalStandbyDb>> localStandbyDbs;
+  required final pulumi.Input<List<GetAutonomousDatabasePropertyLocalStandbyDb>>
+  localStandbyDbs,
+
   /// The date and time when maintenance will begin.
-  final pulumi.Input<String> maintenanceBeginTime;
+  required final pulumi.Input<String> maintenanceBeginTime,
+
   /// The date and time when maintenance will end.
-  final pulumi.Input<String> maintenanceEndTime;
+  required final pulumi.Input<String> maintenanceEndTime,
+
   /// The maintenance schedule of the Autonomous Database.
   /// Possible values:
   /// MAINTENANCE_SCHEDULE_TYPE_UNSPECIFIED
   /// EARLY
   /// REGULAR
-  final pulumi.Input<String> maintenanceScheduleType;
+  required final pulumi.Input<String> maintenanceScheduleType,
+
   /// The amount of memory enabled per ECPU, in gigabytes.
-  final pulumi.Input<int> memoryPerOracleComputeUnitGbs;
+  required final pulumi.Input<int> memoryPerOracleComputeUnitGbs,
+
   /// The memory assigned to in-memory tables in an Autonomous Database.
-  final pulumi.Input<int> memoryTableGbs;
+  required final pulumi.Input<int> memoryTableGbs,
+
   /// This field specifies if the Autonomous Database requires mTLS connections.
-  final pulumi.Input<bool> mtlsConnectionRequired;
+  required final pulumi.Input<bool> mtlsConnectionRequired,
+
   /// The national character set for the Autonomous Database. The default is
   /// AL16UTF16.
-  final pulumi.Input<String> nCharacterSet;
+  required final pulumi.Input<String> nCharacterSet,
+
   /// The long term backup schedule of the Autonomous Database.
-  final pulumi.Input<String> nextLongTermBackupTime;
+  required final pulumi.Input<String> nextLongTermBackupTime,
+
   /// The Oracle Cloud Infrastructure link for the Autonomous Database.
-  final pulumi.Input<String> ociUrl;
+  required final pulumi.Input<String> ociUrl,
+
   /// OCID of the Autonomous Database.
   /// https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle
-  final pulumi.Input<String> ocid;
+  required final pulumi.Input<String> ocid,
+
   /// This field indicates the current mode of the Autonomous Database.
   /// Possible values:
   /// OPEN_MODE_UNSPECIFIED
   /// READ_ONLY
   /// READ_WRITE
-  final pulumi.Input<String> openMode;
+  required final pulumi.Input<String> openMode,
+
   /// Possible values:
   /// OPERATIONS_INSIGHTS_STATE_UNSPECIFIED
   /// ENABLING
@@ -163,34 +213,42 @@ class GetAutonomousDatabaseProperty {
   /// NOT_ENABLED
   /// FAILED_ENABLING
   /// FAILED_DISABLING
-  final pulumi.Input<String> operationsInsightsState;
+  required final pulumi.Input<String> operationsInsightsState,
+
   /// The list of OCIDs of standby databases located in Autonomous Data Guard
   /// remote regions that are associated with the source database.
-  final pulumi.Input<List<String>> peerDbIds;
+  required final pulumi.Input<List<String>> peerDbIds,
+
   /// The permission level of the Autonomous Database.
   /// Possible values:
   /// PERMISSION_LEVEL_UNSPECIFIED
   /// RESTRICTED
   /// UNRESTRICTED
-  final pulumi.Input<String> permissionLevel;
+  required final pulumi.Input<String> permissionLevel,
+
   /// The private endpoint for the Autonomous Database.
-  final pulumi.Input<String> privateEndpoint;
+  required final pulumi.Input<String> privateEndpoint,
+
   /// The private endpoint IP address for the Autonomous Database.
-  final pulumi.Input<String> privateEndpointIp;
+  required final pulumi.Input<String> privateEndpointIp,
+
   /// The private endpoint label for the Autonomous Database.
-  final pulumi.Input<String> privateEndpointLabel;
+  required final pulumi.Input<String> privateEndpointLabel,
+
   /// The refresh mode of the cloned Autonomous Database.
   /// Possible values:
   /// REFRESHABLE_MODE_UNSPECIFIED
   /// AUTOMATIC
   /// MANUAL
-  final pulumi.Input<String> refreshableMode;
+  required final pulumi.Input<String> refreshableMode,
+
   /// The refresh State of the clone.
   /// Possible values:
   /// REFRESHABLE_STATE_UNSPECIFIED
   /// REFRESHING
   /// NOT_REFRESHING
-  final pulumi.Input<String> refreshableState;
+  required final pulumi.Input<String> refreshableState,
+
   /// The Data Guard role of the Autonomous Database.
   /// Possible values:
   /// ROLE_UNSPECIFIED
@@ -199,14 +257,21 @@ class GetAutonomousDatabaseProperty {
   /// DISABLED_STANDBY
   /// BACKUP_COPY
   /// SNAPSHOT_STANDBY
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The list and details of the scheduled operations of the Autonomous
   /// Database.
-  final pulumi.Input<List<GetAutonomousDatabasePropertyScheduledOperationDetail>> scheduledOperationDetails;
+  required final pulumi.Input<
+    List<GetAutonomousDatabasePropertyScheduledOperationDetail>
+  >
+  scheduledOperationDetails,
+
   /// The ID of the Oracle Cloud Infrastructure vault secret.
-  final pulumi.Input<String> secretId;
+  required final pulumi.Input<String> secretId,
+
   /// The SQL Web Developer URL for the Autonomous Database.
-  final pulumi.Input<String> sqlWebDeveloperUrl;
+  required final pulumi.Input<String> sqlWebDeveloperUrl,
+
   /// Possible values:
   /// STATE_UNSPECIFIED
   /// PROVISIONING
@@ -230,151 +295,81 @@ class GetAutonomousDatabaseProperty {
   /// UPGRADING
   /// INACCESSIBLE
   /// STANDBY
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The list of available regions that can be used to create a clone for the
   /// Autonomous Database.
-  final pulumi.Input<List<String>> supportedCloneRegions;
+  required final pulumi.Input<List<String>> supportedCloneRegions,
+
   /// The storage space used by automatic backups of Autonomous Database, in
   /// gigabytes.
-  final pulumi.Input<double> totalAutoBackupStorageSizeGbs;
+  required final pulumi.Input<double> totalAutoBackupStorageSizeGbs,
+
   /// The storage space used by Autonomous Database, in gigabytes.
-  final pulumi.Input<int> usedDataStorageSizeTbs;
+  required final pulumi.Input<int> usedDataStorageSizeTbs,
+
   /// The ID of the Oracle Cloud Infrastructure vault.
-  final pulumi.Input<String> vaultId;
-
-  /// Creates a new [GetAutonomousDatabaseProperty].
-  /// [actualUsedDataStorageSizeTb] The amount of storage currently being used for user and system data, in
-  /// [allocatedStorageSizeTb] The amount of storage currently allocated for the database tables and
-  /// [apexDetails] Oracle APEX Application Development.
-  /// [arePrimaryAllowlistedIpsUsed] This field indicates the status of Data Guard and Access control for the
-  /// [autonomousContainerDatabaseId] The Autonomous Container Database OCID.
-  /// [availableUpgradeVersions] The list of available Oracle Database upgrade versions for an Autonomous
-  /// [backupRetentionPeriodDays] The retention period for the Autonomous Database. This field is specified
-  /// [characterSet] The character set for the Autonomous Database. The default is AL32UTF8.
-  /// [computeCount] The number of compute servers for the Autonomous Database.
-  /// [connectionStrings] The connection string used to connect to the Autonomous Database.
-  /// [connectionUrls] The URLs for accessing Oracle Application Express (APEX) and SQL Developer
-  /// [cpuCoreCount] The number of CPU cores to be made available to the database.
-  /// [customerContacts] The list of customer contacts.
-  /// [dataSafeState] The current state of the Data Safe registration for the
-  /// [dataStorageSizeGb] The size of the data stored in the database, in gigabytes.
-  /// [dataStorageSizeTb] The size of the data stored in the database, in terabytes.
-  /// [databaseManagementState] The current state of database management for the Autonomous Database.
-  /// [dbEdition] The edition of the Autonomous Databases.
-  /// [dbVersion] The Oracle Database version for the Autonomous Database.
-  /// [dbWorkload] Possible values:
-  /// [failedDataRecoveryDuration] This field indicates the number of seconds of data loss during a Data
-  /// [isAutoScalingEnabled] This field indicates if auto scaling is enabled for the Autonomous Database
-  /// [isLocalDataGuardEnabled] This field indicates whether the Autonomous Database has local (in-region)
-  /// [isStorageAutoScalingEnabled] This field indicates if auto scaling is enabled for the Autonomous Database
-  /// [licenseType] The license type used for the Autonomous Database.
-  /// [lifecycleDetails] The details of the current lifestyle state of the Autonomous Database.
-  /// [localAdgAutoFailoverMaxDataLossLimit] This field indicates the maximum data loss limit for an Autonomous
-  /// [localDisasterRecoveryType] This field indicates the local disaster recovery (DR) type of an
-  /// [localStandbyDbs] Autonomous Data Guard standby database details.
-  /// [maintenanceBeginTime] The date and time when maintenance will begin.
-  /// [maintenanceEndTime] The date and time when maintenance will end.
-  /// [maintenanceScheduleType] The maintenance schedule of the Autonomous Database.
-  /// [memoryPerOracleComputeUnitGbs] The amount of memory enabled per ECPU, in gigabytes.
-  /// [memoryTableGbs] The memory assigned to in-memory tables in an Autonomous Database.
-  /// [mtlsConnectionRequired] This field specifies if the Autonomous Database requires mTLS connections.
-  /// [nCharacterSet] The national character set for the Autonomous Database. The default is
-  /// [nextLongTermBackupTime] The long term backup schedule of the Autonomous Database.
-  /// [ociUrl] The Oracle Cloud Infrastructure link for the Autonomous Database.
-  /// [ocid] OCID of the Autonomous Database.
-  /// [openMode] This field indicates the current mode of the Autonomous Database.
-  /// [operationsInsightsState] Possible values:
-  /// [peerDbIds] The list of OCIDs of standby databases located in Autonomous Data Guard
-  /// [permissionLevel] The permission level of the Autonomous Database.
-  /// [privateEndpoint] The private endpoint for the Autonomous Database.
-  /// [privateEndpointIp] The private endpoint IP address for the Autonomous Database.
-  /// [privateEndpointLabel] The private endpoint label for the Autonomous Database.
-  /// [refreshableMode] The refresh mode of the cloned Autonomous Database.
-  /// [refreshableState] The refresh State of the clone.
-  /// [role] The Data Guard role of the Autonomous Database.
-  /// [scheduledOperationDetails] The list and details of the scheduled operations of the Autonomous
-  /// [secretId] The ID of the Oracle Cloud Infrastructure vault secret.
-  /// [sqlWebDeveloperUrl] The SQL Web Developer URL for the Autonomous Database.
-  /// [state] Possible values:
-  /// [supportedCloneRegions] The list of available regions that can be used to create a clone for the
-  /// [totalAutoBackupStorageSizeGbs] The storage space used by automatic backups of Autonomous Database, in
-  /// [usedDataStorageSizeTbs] The storage space used by Autonomous Database, in gigabytes.
-  /// [vaultId] The ID of the Oracle Cloud Infrastructure vault.
-  const GetAutonomousDatabaseProperty({
-    required this.actualUsedDataStorageSizeTb,
-    required this.allocatedStorageSizeTb,
-    required this.apexDetails,
-    required this.arePrimaryAllowlistedIpsUsed,
-    required this.autonomousContainerDatabaseId,
-    required this.availableUpgradeVersions,
-    required this.backupRetentionPeriodDays,
-    required this.characterSet,
-    required this.computeCount,
-    required this.connectionStrings,
-    required this.connectionUrls,
-    required this.cpuCoreCount,
-    required this.customerContacts,
-    required this.dataSafeState,
-    required this.dataStorageSizeGb,
-    required this.dataStorageSizeTb,
-    required this.databaseManagementState,
-    required this.dbEdition,
-    required this.dbVersion,
-    required this.dbWorkload,
-    required this.failedDataRecoveryDuration,
-    required this.isAutoScalingEnabled,
-    required this.isLocalDataGuardEnabled,
-    required this.isStorageAutoScalingEnabled,
-    required this.licenseType,
-    required this.lifecycleDetails,
-    required this.localAdgAutoFailoverMaxDataLossLimit,
-    required this.localDisasterRecoveryType,
-    required this.localStandbyDbs,
-    required this.maintenanceBeginTime,
-    required this.maintenanceEndTime,
-    required this.maintenanceScheduleType,
-    required this.memoryPerOracleComputeUnitGbs,
-    required this.memoryTableGbs,
-    required this.mtlsConnectionRequired,
-    required this.nCharacterSet,
-    required this.nextLongTermBackupTime,
-    required this.ociUrl,
-    required this.ocid,
-    required this.openMode,
-    required this.operationsInsightsState,
-    required this.peerDbIds,
-    required this.permissionLevel,
-    required this.privateEndpoint,
-    required this.privateEndpointIp,
-    required this.privateEndpointLabel,
-    required this.refreshableMode,
-    required this.refreshableState,
-    required this.role,
-    required this.scheduledOperationDetails,
-    required this.secretId,
-    required this.sqlWebDeveloperUrl,
-    required this.state,
-    required this.supportedCloneRegions,
-    required this.totalAutoBackupStorageSizeGbs,
-    required this.usedDataStorageSizeTbs,
-    required this.vaultId,
-  });
-
+  required final pulumi.Input<String> vaultId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actualUsedDataStorageSizeTb': actualUsedDataStorageSizeTb,
       'allocatedStorageSizeTb': allocatedStorageSizeTb,
-      'apexDetails': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyApexDetail>, List<Map<String, dynamic>>>(apexDetails, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyApexDetail, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'apexDetails':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyApexDetail>,
+            List<Map<String, dynamic>>
+          >(
+            apexDetails,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyApexDetail,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'arePrimaryAllowlistedIpsUsed': arePrimaryAllowlistedIpsUsed,
       'autonomousContainerDatabaseId': autonomousContainerDatabaseId,
       'availableUpgradeVersions': availableUpgradeVersions,
       'backupRetentionPeriodDays': backupRetentionPeriodDays,
       'characterSet': characterSet,
       'computeCount': computeCount,
-      'connectionStrings': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyConnectionString>, List<Map<String, dynamic>>>(connectionStrings, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyConnectionString, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'connectionUrls': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyConnectionUrl>, List<Map<String, dynamic>>>(connectionUrls, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyConnectionUrl, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectionStrings':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyConnectionString>,
+            List<Map<String, dynamic>>
+          >(
+            connectionStrings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyConnectionString,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'connectionUrls':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyConnectionUrl>,
+            List<Map<String, dynamic>>
+          >(
+            connectionUrls,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyConnectionUrl,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'cpuCoreCount': cpuCoreCount,
-      'customerContacts': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyCustomerContact>, List<Map<String, dynamic>>>(customerContacts, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyCustomerContact, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customerContacts':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyCustomerContact>,
+            List<Map<String, dynamic>>
+          >(
+            customerContacts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyCustomerContact,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dataSafeState': dataSafeState,
       'dataStorageSizeGb': dataStorageSizeGb,
       'dataStorageSizeTb': dataStorageSizeTb,
@@ -388,9 +383,21 @@ class GetAutonomousDatabaseProperty {
       'isStorageAutoScalingEnabled': isStorageAutoScalingEnabled,
       'licenseType': licenseType,
       'lifecycleDetails': lifecycleDetails,
-      'localAdgAutoFailoverMaxDataLossLimit': localAdgAutoFailoverMaxDataLossLimit,
+      'localAdgAutoFailoverMaxDataLossLimit':
+          localAdgAutoFailoverMaxDataLossLimit,
       'localDisasterRecoveryType': localDisasterRecoveryType,
-      'localStandbyDbs': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyLocalStandbyDb>, List<Map<String, dynamic>>>(localStandbyDbs, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyLocalStandbyDb, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'localStandbyDbs':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyLocalStandbyDb>,
+            List<Map<String, dynamic>>
+          >(
+            localStandbyDbs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyLocalStandbyDb,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'maintenanceBeginTime': maintenanceBeginTime,
       'maintenanceEndTime': maintenanceEndTime,
       'maintenanceScheduleType': maintenanceScheduleType,
@@ -411,7 +418,18 @@ class GetAutonomousDatabaseProperty {
       'refreshableMode': refreshableMode,
       'refreshableState': refreshableState,
       'role': role,
-      'scheduledOperationDetails': pulumi.Input.mapInputValue<List<GetAutonomousDatabasePropertyScheduledOperationDetail>, List<Map<String, dynamic>>>(scheduledOperationDetails, (value) => pulumi.Input.encodeList<GetAutonomousDatabasePropertyScheduledOperationDetail, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'scheduledOperationDetails':
+          pulumi.Input.mapInputValue<
+            List<GetAutonomousDatabasePropertyScheduledOperationDetail>,
+            List<Map<String, dynamic>>
+          >(
+            scheduledOperationDetails,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAutonomousDatabasePropertyScheduledOperationDetail,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'secretId': secretId,
       'sqlWebDeveloperUrl': sqlWebDeveloperUrl,
       'state': state,
@@ -422,65 +440,218 @@ class GetAutonomousDatabaseProperty {
     };
   }
 
-  factory GetAutonomousDatabaseProperty.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabaseProperty(
-      actualUsedDataStorageSizeTb: pulumi.Input.fromValue((map['actualUsedDataStorageSizeTb'] as num).toDouble()),
-      allocatedStorageSizeTb: pulumi.Input.fromValue((map['allocatedStorageSizeTb'] as num).toDouble()),
-      apexDetails: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyApexDetail>(map['apexDetails']!, (value) => GetAutonomousDatabasePropertyApexDetail.fromMap((value as Map).cast<String, dynamic>()))),
-      arePrimaryAllowlistedIpsUsed: pulumi.Input.fromValue(map['arePrimaryAllowlistedIpsUsed'] as bool),
-      autonomousContainerDatabaseId: pulumi.Input.fromValue(map['autonomousContainerDatabaseId'] as String),
-      availableUpgradeVersions: pulumi.Input.fromValue((map['availableUpgradeVersions'] as List).cast<String>()),
-      backupRetentionPeriodDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['backupRetentionPeriodDays'])),
-      characterSet: pulumi.Input.fromValue(map['characterSet'] as String),
-      computeCount: pulumi.Input.fromValue((map['computeCount'] as num).toDouble()),
-      connectionStrings: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyConnectionString>(map['connectionStrings']!, (value) => GetAutonomousDatabasePropertyConnectionString.fromMap((value as Map).cast<String, dynamic>()))),
-      connectionUrls: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyConnectionUrl>(map['connectionUrls']!, (value) => GetAutonomousDatabasePropertyConnectionUrl.fromMap((value as Map).cast<String, dynamic>()))),
-      cpuCoreCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpuCoreCount'])),
-      customerContacts: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyCustomerContact>(map['customerContacts']!, (value) => GetAutonomousDatabasePropertyCustomerContact.fromMap((value as Map).cast<String, dynamic>()))),
-      dataSafeState: pulumi.Input.fromValue(map['dataSafeState'] as String),
-      dataStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataStorageSizeGb'])),
-      dataStorageSizeTb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataStorageSizeTb'])),
-      databaseManagementState: pulumi.Input.fromValue(map['databaseManagementState'] as String),
-      dbEdition: pulumi.Input.fromValue(map['dbEdition'] as String),
-      dbVersion: pulumi.Input.fromValue(map['dbVersion'] as String),
-      dbWorkload: pulumi.Input.fromValue(map['dbWorkload'] as String),
-      failedDataRecoveryDuration: pulumi.Input.fromValue(map['failedDataRecoveryDuration'] as String),
-      isAutoScalingEnabled: pulumi.Input.fromValue(map['isAutoScalingEnabled'] as bool),
-      isLocalDataGuardEnabled: pulumi.Input.fromValue(map['isLocalDataGuardEnabled'] as bool),
-      isStorageAutoScalingEnabled: pulumi.Input.fromValue(map['isStorageAutoScalingEnabled'] as bool),
-      licenseType: pulumi.Input.fromValue(map['licenseType'] as String),
-      lifecycleDetails: pulumi.Input.fromValue(map['lifecycleDetails'] as String),
-      localAdgAutoFailoverMaxDataLossLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['localAdgAutoFailoverMaxDataLossLimit'])),
-      localDisasterRecoveryType: pulumi.Input.fromValue(map['localDisasterRecoveryType'] as String),
-      localStandbyDbs: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyLocalStandbyDb>(map['localStandbyDbs']!, (value) => GetAutonomousDatabasePropertyLocalStandbyDb.fromMap((value as Map).cast<String, dynamic>()))),
-      maintenanceBeginTime: pulumi.Input.fromValue(map['maintenanceBeginTime'] as String),
-      maintenanceEndTime: pulumi.Input.fromValue(map['maintenanceEndTime'] as String),
-      maintenanceScheduleType: pulumi.Input.fromValue(map['maintenanceScheduleType'] as String),
-      memoryPerOracleComputeUnitGbs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memoryPerOracleComputeUnitGbs'])),
-      memoryTableGbs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memoryTableGbs'])),
-      mtlsConnectionRequired: pulumi.Input.fromValue(map['mtlsConnectionRequired'] as bool),
-      nCharacterSet: pulumi.Input.fromValue(map['nCharacterSet'] as String),
-      nextLongTermBackupTime: pulumi.Input.fromValue(map['nextLongTermBackupTime'] as String),
-      ociUrl: pulumi.Input.fromValue(map['ociUrl'] as String),
-      ocid: pulumi.Input.fromValue(map['ocid'] as String),
-      openMode: pulumi.Input.fromValue(map['openMode'] as String),
-      operationsInsightsState: pulumi.Input.fromValue(map['operationsInsightsState'] as String),
-      peerDbIds: pulumi.Input.fromValue((map['peerDbIds'] as List).cast<String>()),
-      permissionLevel: pulumi.Input.fromValue(map['permissionLevel'] as String),
-      privateEndpoint: pulumi.Input.fromValue(map['privateEndpoint'] as String),
-      privateEndpointIp: pulumi.Input.fromValue(map['privateEndpointIp'] as String),
-      privateEndpointLabel: pulumi.Input.fromValue(map['privateEndpointLabel'] as String),
-      refreshableMode: pulumi.Input.fromValue(map['refreshableMode'] as String),
-      refreshableState: pulumi.Input.fromValue(map['refreshableState'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      scheduledOperationDetails: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAutonomousDatabasePropertyScheduledOperationDetail>(map['scheduledOperationDetails']!, (value) => GetAutonomousDatabasePropertyScheduledOperationDetail.fromMap((value as Map).cast<String, dynamic>()))),
-      secretId: pulumi.Input.fromValue(map['secretId'] as String),
-      sqlWebDeveloperUrl: pulumi.Input.fromValue(map['sqlWebDeveloperUrl'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      supportedCloneRegions: pulumi.Input.fromValue((map['supportedCloneRegions'] as List).cast<String>()),
-      totalAutoBackupStorageSizeGbs: pulumi.Input.fromValue((map['totalAutoBackupStorageSizeGbs'] as num).toDouble()),
-      usedDataStorageSizeTbs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['usedDataStorageSizeTbs'])),
-      vaultId: pulumi.Input.fromValue(map['vaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actualUsedDataStorageSizeTb: pulumi.decodeInput(
+        map['actualUsedDataStorageSizeTb'],
+        pulumi.decodeNumber,
+      ),
+      allocatedStorageSizeTb: pulumi.decodeInput(
+        map['allocatedStorageSizeTb'],
+        pulumi.decodeNumber,
+      ),
+      apexDetails: pulumi.decodeInput(
+        map['apexDetails'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyApexDetail.fromMap,
+        ),
+      ),
+      arePrimaryAllowlistedIpsUsed: pulumi.decodeInput(
+        map['arePrimaryAllowlistedIpsUsed'],
+        pulumi.decodeBool,
+      ),
+      autonomousContainerDatabaseId: pulumi.decodeInput(
+        map['autonomousContainerDatabaseId'],
+        pulumi.decodeString,
+      ),
+      availableUpgradeVersions: pulumi.decodeInput(
+        map['availableUpgradeVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      backupRetentionPeriodDays: pulumi.decodeInput(
+        map['backupRetentionPeriodDays'],
+        pulumi.decodeInt,
+      ),
+      characterSet: pulumi.decodeInput(
+        map['characterSet'],
+        pulumi.decodeString,
+      ),
+      computeCount: pulumi.decodeInput(
+        map['computeCount'],
+        pulumi.decodeNumber,
+      ),
+      connectionStrings: pulumi.decodeInput(
+        map['connectionStrings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyConnectionString.fromMap,
+        ),
+      ),
+      connectionUrls: pulumi.decodeInput(
+        map['connectionUrls'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyConnectionUrl.fromMap,
+        ),
+      ),
+      cpuCoreCount: pulumi.decodeInput(map['cpuCoreCount'], pulumi.decodeInt),
+      customerContacts: pulumi.decodeInput(
+        map['customerContacts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyCustomerContact.fromMap,
+        ),
+      ),
+      dataSafeState: pulumi.decodeInput(
+        map['dataSafeState'],
+        pulumi.decodeString,
+      ),
+      dataStorageSizeGb: pulumi.decodeInput(
+        map['dataStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      dataStorageSizeTb: pulumi.decodeInput(
+        map['dataStorageSizeTb'],
+        pulumi.decodeInt,
+      ),
+      databaseManagementState: pulumi.decodeInput(
+        map['databaseManagementState'],
+        pulumi.decodeString,
+      ),
+      dbEdition: pulumi.decodeInput(map['dbEdition'], pulumi.decodeString),
+      dbVersion: pulumi.decodeInput(map['dbVersion'], pulumi.decodeString),
+      dbWorkload: pulumi.decodeInput(map['dbWorkload'], pulumi.decodeString),
+      failedDataRecoveryDuration: pulumi.decodeInput(
+        map['failedDataRecoveryDuration'],
+        pulumi.decodeString,
+      ),
+      isAutoScalingEnabled: pulumi.decodeInput(
+        map['isAutoScalingEnabled'],
+        pulumi.decodeBool,
+      ),
+      isLocalDataGuardEnabled: pulumi.decodeInput(
+        map['isLocalDataGuardEnabled'],
+        pulumi.decodeBool,
+      ),
+      isStorageAutoScalingEnabled: pulumi.decodeInput(
+        map['isStorageAutoScalingEnabled'],
+        pulumi.decodeBool,
+      ),
+      licenseType: pulumi.decodeInput(map['licenseType'], pulumi.decodeString),
+      lifecycleDetails: pulumi.decodeInput(
+        map['lifecycleDetails'],
+        pulumi.decodeString,
+      ),
+      localAdgAutoFailoverMaxDataLossLimit: pulumi.decodeInput(
+        map['localAdgAutoFailoverMaxDataLossLimit'],
+        pulumi.decodeInt,
+      ),
+      localDisasterRecoveryType: pulumi.decodeInput(
+        map['localDisasterRecoveryType'],
+        pulumi.decodeString,
+      ),
+      localStandbyDbs: pulumi.decodeInput(
+        map['localStandbyDbs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyLocalStandbyDb.fromMap,
+        ),
+      ),
+      maintenanceBeginTime: pulumi.decodeInput(
+        map['maintenanceBeginTime'],
+        pulumi.decodeString,
+      ),
+      maintenanceEndTime: pulumi.decodeInput(
+        map['maintenanceEndTime'],
+        pulumi.decodeString,
+      ),
+      maintenanceScheduleType: pulumi.decodeInput(
+        map['maintenanceScheduleType'],
+        pulumi.decodeString,
+      ),
+      memoryPerOracleComputeUnitGbs: pulumi.decodeInput(
+        map['memoryPerOracleComputeUnitGbs'],
+        pulumi.decodeInt,
+      ),
+      memoryTableGbs: pulumi.decodeInput(
+        map['memoryTableGbs'],
+        pulumi.decodeInt,
+      ),
+      mtlsConnectionRequired: pulumi.decodeInput(
+        map['mtlsConnectionRequired'],
+        pulumi.decodeBool,
+      ),
+      nCharacterSet: pulumi.decodeInput(
+        map['nCharacterSet'],
+        pulumi.decodeString,
+      ),
+      nextLongTermBackupTime: pulumi.decodeInput(
+        map['nextLongTermBackupTime'],
+        pulumi.decodeString,
+      ),
+      ociUrl: pulumi.decodeInput(map['ociUrl'], pulumi.decodeString),
+      ocid: pulumi.decodeInput(map['ocid'], pulumi.decodeString),
+      openMode: pulumi.decodeInput(map['openMode'], pulumi.decodeString),
+      operationsInsightsState: pulumi.decodeInput(
+        map['operationsInsightsState'],
+        pulumi.decodeString,
+      ),
+      peerDbIds: pulumi.decodeInput(
+        map['peerDbIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permissionLevel: pulumi.decodeInput(
+        map['permissionLevel'],
+        pulumi.decodeString,
+      ),
+      privateEndpoint: pulumi.decodeInput(
+        map['privateEndpoint'],
+        pulumi.decodeString,
+      ),
+      privateEndpointIp: pulumi.decodeInput(
+        map['privateEndpointIp'],
+        pulumi.decodeString,
+      ),
+      privateEndpointLabel: pulumi.decodeInput(
+        map['privateEndpointLabel'],
+        pulumi.decodeString,
+      ),
+      refreshableMode: pulumi.decodeInput(
+        map['refreshableMode'],
+        pulumi.decodeString,
+      ),
+      refreshableState: pulumi.decodeInput(
+        map['refreshableState'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      scheduledOperationDetails: pulumi.decodeInput(
+        map['scheduledOperationDetails'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAutonomousDatabasePropertyScheduledOperationDetail.fromMap,
+        ),
+      ),
+      secretId: pulumi.decodeInput(map['secretId'], pulumi.decodeString),
+      sqlWebDeveloperUrl: pulumi.decodeInput(
+        map['sqlWebDeveloperUrl'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      supportedCloneRegions: pulumi.decodeInput(
+        map['supportedCloneRegions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      totalAutoBackupStorageSizeGbs: pulumi.decodeInput(
+        map['totalAutoBackupStorageSizeGbs'],
+        pulumi.decodeNumber,
+      ),
+      usedDataStorageSizeTbs: pulumi.decodeInput(
+        map['usedDataStorageSizeTbs'],
+        pulumi.decodeInt,
+      ),
+      vaultId: pulumi.decodeInput(map['vaultId'], pulumi.decodeString),
     );
   }
 }

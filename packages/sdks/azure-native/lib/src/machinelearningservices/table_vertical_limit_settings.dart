@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TableVerticalLimitSettings {
   /// Enable early termination, determines whether or not if AutoMLJob will terminate early if there is no score improvement in last 20 iterations.
   final pulumi.Input<bool?>? enableEarlyTermination;
+
   /// Exit score for the AutoML job.
   final pulumi.Input<double?>? exitScore;
+
   /// Maximum Concurrent iterations.
   final pulumi.Input<int?>? maxConcurrentTrials;
+
   /// Max cores per iteration.
   final pulumi.Input<int?>? maxCoresPerTrial;
+
   /// Number of iterations.
   final pulumi.Input<int?>? maxTrials;
+
   /// AutoML job timeout.
   final pulumi.Input<String?>? timeout;
+
   /// Iteration timeout.
   final pulumi.Input<String?>? trialTimeout;
 
@@ -27,7 +33,7 @@ class TableVerticalLimitSettings {
   /// [maxTrials] Number of iterations.
   /// [timeout] AutoML job timeout.
   /// [trialTimeout] Iteration timeout.
-  TableVerticalLimitSettings({
+  new({
     pulumi.Input<bool?>? enableEarlyTermination,
     this.exitScore,
     pulumi.Input<int?>? maxConcurrentTrials,
@@ -35,7 +41,13 @@ class TableVerticalLimitSettings {
     pulumi.Input<int?>? maxTrials,
     pulumi.Input<String?>? timeout,
     pulumi.Input<String?>? trialTimeout,
-  }) : enableEarlyTermination = enableEarlyTermination ?? pulumi.Input.fromValue(true), maxConcurrentTrials = maxConcurrentTrials ?? pulumi.Input.fromValue(1), maxCoresPerTrial = maxCoresPerTrial ?? pulumi.Input.fromValue(-1), maxTrials = maxTrials ?? pulumi.Input.fromValue(1000), timeout = timeout ?? pulumi.Input.fromValue('PT6H'), trialTimeout = trialTimeout ?? pulumi.Input.fromValue('PT30M');
+  }) : enableEarlyTermination =
+           enableEarlyTermination ?? pulumi.Input.fromValue(true),
+       maxConcurrentTrials = maxConcurrentTrials ?? pulumi.Input.fromValue(1),
+       maxCoresPerTrial = maxCoresPerTrial ?? pulumi.Input.fromValue(-1),
+       maxTrials = maxTrials ?? pulumi.Input.fromValue(1000),
+       timeout = timeout ?? pulumi.Input.fromValue('PT6H'),
+       trialTimeout = trialTimeout ?? pulumi.Input.fromValue('PT30M');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -49,15 +61,30 @@ class TableVerticalLimitSettings {
     };
   }
 
-  factory TableVerticalLimitSettings.fromMap(Map<String, dynamic> map) {
-    return TableVerticalLimitSettings(
-      enableEarlyTermination: (() { final guardedValue = map['enableEarlyTermination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      exitScore: (() { final guardedValue = map['exitScore']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxConcurrentTrials: (() { final guardedValue = map['maxConcurrentTrials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxCoresPerTrial: (() { final guardedValue = map['maxCoresPerTrial']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxTrials: (() { final guardedValue = map['maxTrials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trialTimeout: (() { final guardedValue = map['trialTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableEarlyTermination: pulumi.decodeOptionalInput(
+        map['enableEarlyTermination'],
+        pulumi.decodeBool,
+      ),
+      exitScore: pulumi.decodeOptionalInput(
+        map['exitScore'],
+        pulumi.decodeNumber,
+      ),
+      maxConcurrentTrials: pulumi.decodeOptionalInput(
+        map['maxConcurrentTrials'],
+        pulumi.decodeInt,
+      ),
+      maxCoresPerTrial: pulumi.decodeOptionalInput(
+        map['maxCoresPerTrial'],
+        pulumi.decodeInt,
+      ),
+      maxTrials: pulumi.decodeOptionalInput(map['maxTrials'], pulumi.decodeInt),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeString),
+      trialTimeout: pulumi.decodeOptionalInput(
+        map['trialTimeout'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

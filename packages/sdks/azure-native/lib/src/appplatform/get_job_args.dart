@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJob.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_job_args_doc}
-class GetJobArgs {
+class const GetJobArgs({
   /// The name of the Job resource.
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetJobArgs].
-  /// [jobName] The name of the Job resource.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const GetJobArgs({
-    required this.jobName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobName': jobName,
@@ -32,11 +24,14 @@ class GetJobArgs {
     };
   }
 
-  factory GetJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobArgs(
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

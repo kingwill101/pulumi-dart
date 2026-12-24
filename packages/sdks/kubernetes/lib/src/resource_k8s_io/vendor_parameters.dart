@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VendorParameters are opaque parameters for one particular driver.
-class VendorParameters {
+class const VendorParameters({
   /// DriverName is the name used by the DRA driver kubelet plugin.
-  final pulumi.Input<String?>? driverName;
+  final pulumi.Input<String?>? driverName,
+
   /// Parameters can be arbitrary setup parameters. They are ignored while allocating a claim.
-  final pulumi.Input<dynamic>? parameters;
-
-  /// Creates a new [VendorParameters].
-  /// [driverName] DriverName is the name used by the DRA driver kubelet plugin.
-  /// [parameters] Parameters can be arbitrary setup parameters. They are ignored while allocating a claim.
-  const VendorParameters({
-    this.driverName,
-    this.parameters,
-  });
-
+  final pulumi.Input<dynamic>? parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'driverName': ?driverName,
@@ -24,10 +17,16 @@ class VendorParameters {
     };
   }
 
-  factory VendorParameters.fromMap(Map<String, dynamic> map) {
-    return VendorParameters(
-      driverName: (() { final guardedValue = map['driverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      driverName: pulumi.decodeOptionalInput(
+        map['driverName'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
     );
   }
 }

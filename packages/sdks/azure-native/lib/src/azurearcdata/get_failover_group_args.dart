@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFailoverGroup.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_failover_group_args_doc}
-class GetFailoverGroupArgs {
+class const GetFailoverGroupArgs({
   /// The name of the Failover Group
-  final pulumi.Input<String> failoverGroupName;
+  required final pulumi.Input<String> failoverGroupName,
+
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of SQL Managed Instance
-  final pulumi.Input<String> sqlManagedInstanceName;
-
-  /// Creates a new [GetFailoverGroupArgs].
-  /// [failoverGroupName] The name of the Failover Group
-  /// [resourceGroupName] The name of the Azure resource group
-  /// [sqlManagedInstanceName] Name of SQL Managed Instance
-  const GetFailoverGroupArgs({
-    required this.failoverGroupName,
-    required this.resourceGroupName,
-    required this.sqlManagedInstanceName,
-  });
-
+  required final pulumi.Input<String> sqlManagedInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failoverGroupName': failoverGroupName,
@@ -32,11 +24,20 @@ class GetFailoverGroupArgs {
     };
   }
 
-  factory GetFailoverGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetFailoverGroupArgs(
-      failoverGroupName: pulumi.Input.fromValue(map['failoverGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlManagedInstanceName: pulumi.Input.fromValue(map['sqlManagedInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverGroupName: pulumi.decodeInput(
+        map['failoverGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlManagedInstanceName: pulumi.decodeInput(
+        map['sqlManagedInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

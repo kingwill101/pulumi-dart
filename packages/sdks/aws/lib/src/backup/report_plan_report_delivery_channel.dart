@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReportPlanReportDeliveryChannel {
+class const ReportPlanReportDeliveryChannel({
   /// List of the format of your reports: CSV, JSON, or both. If not specified, the default format is CSV.
-  final pulumi.Input<List<String>?>? formats;
+  final pulumi.Input<List<String>?>? formats,
+
   /// Unique name of the S3 bucket that receives your reports.
-  final pulumi.Input<String> s3BucketName;
+  required final pulumi.Input<String> s3BucketName,
+
   /// Prefix for where Backup Audit Manager delivers your reports to Amazon S3. The prefix is this part of the following path: s3://your-bucket-name/prefix/Backup/us-west-2/year/month/day/report-name. If not specified, there is no prefix.
-  final pulumi.Input<String?>? s3KeyPrefix;
-
-  /// Creates a new [ReportPlanReportDeliveryChannel].
-  /// [formats] List of the format of your reports: CSV, JSON, or both. If not specified, the default format is CSV.
-  /// [s3BucketName] Unique name of the S3 bucket that receives your reports.
-  /// [s3KeyPrefix] Prefix for where Backup Audit Manager delivers your reports to Amazon S3. The prefix is this part of the following path: s3://your-bucket-name/prefix/Backup/us-west-2/year/month/day/report-name. If not specified, there is no prefix.
-  const ReportPlanReportDeliveryChannel({
-    this.formats,
-    required this.s3BucketName,
-    this.s3KeyPrefix,
-  });
-
+  final pulumi.Input<String?>? s3KeyPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'formats': ?formats,
@@ -28,11 +20,20 @@ class ReportPlanReportDeliveryChannel {
     };
   }
 
-  factory ReportPlanReportDeliveryChannel.fromMap(Map<String, dynamic> map) {
-    return ReportPlanReportDeliveryChannel(
-      formats: (() { final guardedValue = map['formats']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      s3BucketName: pulumi.Input.fromValue(map['s3BucketName'] as String),
-      s3KeyPrefix: (() { final guardedValue = map['s3KeyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      formats: pulumi.decodeOptionalInput(
+        map['formats'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      s3BucketName: pulumi.decodeInput(
+        map['s3BucketName'],
+        pulumi.decodeString,
+      ),
+      s3KeyPrefix: pulumi.decodeOptionalInput(
+        map['s3KeyPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

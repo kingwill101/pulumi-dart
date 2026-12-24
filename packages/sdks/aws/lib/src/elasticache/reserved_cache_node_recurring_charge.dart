@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReservedCacheNodeRecurringCharge {
-  final pulumi.Input<double> recurringChargeAmount;
-  final pulumi.Input<String> recurringChargeFrequency;
-
-  /// Creates a new [ReservedCacheNodeRecurringCharge].
-  /// [recurringChargeAmount] Required.
-  /// [recurringChargeFrequency] Required.
-  const ReservedCacheNodeRecurringCharge({
-    required this.recurringChargeAmount,
-    required this.recurringChargeFrequency,
-  });
-
+class const ReservedCacheNodeRecurringCharge({
+  required final pulumi.Input<double> recurringChargeAmount,
+  required final pulumi.Input<String> recurringChargeFrequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recurringChargeAmount': recurringChargeAmount,
@@ -21,10 +13,16 @@ class ReservedCacheNodeRecurringCharge {
     };
   }
 
-  factory ReservedCacheNodeRecurringCharge.fromMap(Map<String, dynamic> map) {
-    return ReservedCacheNodeRecurringCharge(
-      recurringChargeAmount: pulumi.Input.fromValue((map['recurringChargeAmount'] as num).toDouble()),
-      recurringChargeFrequency: pulumi.Input.fromValue(map['recurringChargeFrequency'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recurringChargeAmount: pulumi.decodeInput(
+        map['recurringChargeAmount'],
+        pulumi.decodeNumber,
+      ),
+      recurringChargeFrequency: pulumi.decodeInput(
+        map['recurringChargeFrequency'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

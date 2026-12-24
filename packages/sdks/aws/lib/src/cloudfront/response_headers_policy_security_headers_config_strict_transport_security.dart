@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity {
+class const ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity({
   /// A number that CloudFront uses as the value for the `max-age` directive in the `Strict-Transport-Security` HTTP response header.
-  final pulumi.Input<int> accessControlMaxAgeSec;
+  required final pulumi.Input<int> accessControlMaxAgeSec,
+
   /// Whether CloudFront includes the `includeSubDomains` directive in the `Strict-Transport-Security` HTTP response header.
-  final pulumi.Input<bool?>? includeSubdomains;
+  final pulumi.Input<bool?>? includeSubdomains,
+
   /// Whether CloudFront overrides the `Strict-Transport-Security` HTTP response header received from the origin with the one specified in this response headers policy.
-  final pulumi.Input<bool> override;
+  required final pulumi.Input<bool> override,
+
   /// Whether CloudFront includes the `preload` directive in the `Strict-Transport-Security` HTTP response header.
-  final pulumi.Input<bool?>? preload;
-
-  /// Creates a new [ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity].
-  /// [accessControlMaxAgeSec] A number that CloudFront uses as the value for the `max-age` directive in the `Strict-Transport-Security` HTTP response header.
-  /// [includeSubdomains] Whether CloudFront includes the `includeSubDomains` directive in the `Strict-Transport-Security` HTTP response header.
-  /// [override] Whether CloudFront overrides the `Strict-Transport-Security` HTTP response header received from the origin with the one specified in this response headers policy.
-  /// [preload] Whether CloudFront includes the `preload` directive in the `Strict-Transport-Security` HTTP response header.
-  const ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity({
-    required this.accessControlMaxAgeSec,
-    this.includeSubdomains,
-    required this.override,
-    this.preload,
-  });
-
+  final pulumi.Input<bool?>? preload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessControlMaxAgeSec': accessControlMaxAgeSec,
@@ -33,12 +24,18 @@ class ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity {
     };
   }
 
-  factory ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity.fromMap(Map<String, dynamic> map) {
-    return ResponseHeadersPolicySecurityHeadersConfigStrictTransportSecurity(
-      accessControlMaxAgeSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['accessControlMaxAgeSec'])),
-      includeSubdomains: (() { final guardedValue = map['includeSubdomains']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      override: pulumi.Input.fromValue(map['override'] as bool),
-      preload: (() { final guardedValue = map['preload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessControlMaxAgeSec: pulumi.decodeInput(
+        map['accessControlMaxAgeSec'],
+        pulumi.decodeInt,
+      ),
+      includeSubdomains: pulumi.decodeOptionalInput(
+        map['includeSubdomains'],
+        pulumi.decodeBool,
+      ),
+      override: pulumi.decodeInput(map['override'], pulumi.decodeBool),
+      preload: pulumi.decodeOptionalInput(map['preload'], pulumi.decodeBool),
     );
   }
 }

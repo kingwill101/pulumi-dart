@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The node image upgrade type.
-enum NodeImageSelectionType implements pulumi.PulumiEnum<String> {
+enum NodeImageSelectionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   latest("Latest"),
   consistent("Consistent"),
   custom("Custom");
 
-  const NodeImageSelectionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeImageSelectionType fromValue(String value) {
-    for (final item in NodeImageSelectionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeImageSelectionType value: $value');
-  }
+  static NodeImageSelectionType fromValue(String value) => switch (value) {
+    "Latest" => .latest,
+    "Consistent" => .consistent,
+    "Custom" => .custom,
+    _ => throw ArgumentError('Unknown NodeImageSelectionType value: $value'),
+  };
 }

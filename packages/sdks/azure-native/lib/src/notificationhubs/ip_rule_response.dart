@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A network authorization rule that filters traffic based on IP address.
-class IpRuleResponse {
+class const IpRuleResponse({
   /// IP mask.
-  final pulumi.Input<String> ipMask;
+  required final pulumi.Input<String> ipMask,
+
   /// List of access rights.
-  final pulumi.Input<List<String>> rights;
-
-  /// Creates a new [IpRuleResponse].
-  /// [ipMask] IP mask.
-  /// [rights] List of access rights.
-  const IpRuleResponse({
-    required this.ipMask,
-    required this.rights,
-  });
-
+  required final pulumi.Input<List<String>> rights,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipMask': ipMask,
-      'rights': rights,
-    };
+    return <String, dynamic>{'ipMask': ipMask, 'rights': rights};
   }
 
-  factory IpRuleResponse.fromMap(Map<String, dynamic> map) {
-    return IpRuleResponse(
-      ipMask: pulumi.Input.fromValue(map['ipMask'] as String),
-      rights: pulumi.Input.fromValue((map['rights'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipMask: pulumi.decodeInput(map['ipMask'], pulumi.decodeString),
+      rights: pulumi.decodeInput(
+        map['rights'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TriggerRepositoryEventConfigPush {
+class const TriggerRepositoryEventConfigPush({
   /// Regex of branches to match.
-  final pulumi.Input<String?>? branch;
+  final pulumi.Input<String?>? branch,
+
   /// If true, only trigger a build if the revision regex does NOT match the gitRef regex.
-  final pulumi.Input<bool?>? invertRegex;
+  final pulumi.Input<bool?>? invertRegex,
+
   /// Regex of tags to match.
-  final pulumi.Input<String?>? tag;
-
-  /// Creates a new [TriggerRepositoryEventConfigPush].
-  /// [branch] Regex of branches to match.
-  /// [invertRegex] If true, only trigger a build if the revision regex does NOT match the gitRef regex.
-  /// [tag] Regex of tags to match.
-  const TriggerRepositoryEventConfigPush({
-    this.branch,
-    this.invertRegex,
-    this.tag,
-  });
-
+  final pulumi.Input<String?>? tag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branch': ?branch,
@@ -28,11 +20,14 @@ class TriggerRepositoryEventConfigPush {
     };
   }
 
-  factory TriggerRepositoryEventConfigPush.fromMap(Map<String, dynamic> map) {
-    return TriggerRepositoryEventConfigPush(
-      branch: (() { final guardedValue = map['branch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invertRegex: (() { final guardedValue = map['invertRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeOptionalInput(map['branch'], pulumi.decodeString),
+      invertRegex: pulumi.decodeOptionalInput(
+        map['invertRegex'],
+        pulumi.decodeBool,
+      ),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
     );
   }
 }

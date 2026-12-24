@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImportJob.
 /// {@endtemplate}
 /// {@macro pulumi_storagecache_get_import_job_args_doc}
-class GetImportJobArgs {
+class const GetImportJobArgs({
   /// Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  final pulumi.Input<String> amlFilesystemName;
+  required final pulumi.Input<String> amlFilesystemName,
+
   /// Name for the import job. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  final pulumi.Input<String> importJobName;
+  required final pulumi.Input<String> importJobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetImportJobArgs].
-  /// [amlFilesystemName] Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  /// [importJobName] Name for the import job. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetImportJobArgs({
-    required this.amlFilesystemName,
-    required this.importJobName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amlFilesystemName': amlFilesystemName,
@@ -32,11 +24,20 @@ class GetImportJobArgs {
     };
   }
 
-  factory GetImportJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetImportJobArgs(
-      amlFilesystemName: pulumi.Input.fromValue(map['amlFilesystemName'] as String),
-      importJobName: pulumi.Input.fromValue(map['importJobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amlFilesystemName: pulumi.decodeInput(
+        map['amlFilesystemName'],
+        pulumi.decodeString,
+      ),
+      importJobName: pulumi.decodeInput(
+        map['importJobName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

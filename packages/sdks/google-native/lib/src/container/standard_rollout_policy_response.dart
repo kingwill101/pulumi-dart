@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Standard rollout policy is the default policy for blue-green.
-class StandardRolloutPolicyResponse {
+class const StandardRolloutPolicyResponse({
   /// Number of blue nodes to drain in a batch.
-  final pulumi.Input<int> batchNodeCount;
+  required final pulumi.Input<int> batchNodeCount,
+
   /// Percentage of the blue pool nodes to drain in a batch. The range of this field should be (0.0, 1.0].
-  final pulumi.Input<double> batchPercentage;
+  required final pulumi.Input<double> batchPercentage,
+
   /// Soak time after each batch gets drained. Default to zero.
-  final pulumi.Input<String> batchSoakDuration;
-
-  /// Creates a new [StandardRolloutPolicyResponse].
-  /// [batchNodeCount] Number of blue nodes to drain in a batch.
-  /// [batchPercentage] Percentage of the blue pool nodes to drain in a batch. The range of this field should be (0.0, 1.0].
-  /// [batchSoakDuration] Soak time after each batch gets drained. Default to zero.
-  const StandardRolloutPolicyResponse({
-    required this.batchNodeCount,
-    required this.batchPercentage,
-    required this.batchSoakDuration,
-  });
-
+  required final pulumi.Input<String> batchSoakDuration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'batchNodeCount': batchNodeCount,
@@ -29,11 +21,20 @@ class StandardRolloutPolicyResponse {
     };
   }
 
-  factory StandardRolloutPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return StandardRolloutPolicyResponse(
-      batchNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['batchNodeCount'])),
-      batchPercentage: pulumi.Input.fromValue((map['batchPercentage'] as num).toDouble()),
-      batchSoakDuration: pulumi.Input.fromValue(map['batchSoakDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      batchNodeCount: pulumi.decodeInput(
+        map['batchNodeCount'],
+        pulumi.decodeInt,
+      ),
+      batchPercentage: pulumi.decodeInput(
+        map['batchPercentage'],
+        pulumi.decodeNumber,
+      ),
+      batchSoakDuration: pulumi.decodeInput(
+        map['batchSoakDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

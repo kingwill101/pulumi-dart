@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesFleetManagerHubProfile {
-  final pulumi.Input<String> dnsPrefix;
-  final pulumi.Input<String?>? fqdn;
-  final pulumi.Input<String?>? kubernetesVersion;
-
-  /// Creates a new [KubernetesFleetManagerHubProfile].
-  /// [dnsPrefix] Required.
-  /// [fqdn] Optional.
-  /// [kubernetesVersion] Optional.
-  const KubernetesFleetManagerHubProfile({
-    required this.dnsPrefix,
-    this.fqdn,
-    this.kubernetesVersion,
-  });
-
+class const KubernetesFleetManagerHubProfile({
+  required final pulumi.Input<String> dnsPrefix,
+  final pulumi.Input<String?>? fqdn,
+  final pulumi.Input<String?>? kubernetesVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsPrefix': dnsPrefix,
@@ -25,11 +15,14 @@ class KubernetesFleetManagerHubProfile {
     };
   }
 
-  factory KubernetesFleetManagerHubProfile.fromMap(Map<String, dynamic> map) {
-    return KubernetesFleetManagerHubProfile(
-      dnsPrefix: pulumi.Input.fromValue(map['dnsPrefix'] as String),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kubernetesVersion: (() { final guardedValue = map['kubernetesVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsPrefix: pulumi.decodeInput(map['dnsPrefix'], pulumi.decodeString),
+      fqdn: pulumi.decodeOptionalInput(map['fqdn'], pulumi.decodeString),
+      kubernetesVersion: pulumi.decodeOptionalInput(
+        map['kubernetesVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

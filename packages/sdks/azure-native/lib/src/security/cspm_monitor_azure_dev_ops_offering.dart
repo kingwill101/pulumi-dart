@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The CSPM monitoring for AzureDevOps offering
-class CspmMonitorAzureDevOpsOffering {
+class const CspmMonitorAzureDevOpsOffering({
   /// The type of the security offering.
   /// Expected value is 'CspmMonitorAzureDevOps'.
-  final pulumi.Input<String> offeringType;
-
-  /// Creates a new [CspmMonitorAzureDevOpsOffering].
-  /// [offeringType] The type of the security offering.
-  const CspmMonitorAzureDevOpsOffering({
-    required this.offeringType,
-  });
-
+  required final pulumi.Input<String> offeringType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'offeringType': offeringType,
-    };
+    return <String, dynamic>{'offeringType': offeringType};
   }
 
-  factory CspmMonitorAzureDevOpsOffering.fromMap(Map<String, dynamic> map) {
-    return CspmMonitorAzureDevOpsOffering(
-      offeringType: pulumi.Input.fromValue(map['offeringType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offeringType: pulumi.decodeInput(
+        map['offeringType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

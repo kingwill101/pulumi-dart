@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceSchedulingOnInstanceStopAction {
+class const GetInstanceSchedulingOnInstanceStopAction({
   /// If true, the contents of any attached Local SSD disks will be discarded.
-  final pulumi.Input<bool> discardLocalSsd;
-
-  /// Creates a new [GetInstanceSchedulingOnInstanceStopAction].
-  /// [discardLocalSsd] If true, the contents of any attached Local SSD disks will be discarded.
-  const GetInstanceSchedulingOnInstanceStopAction({
-    required this.discardLocalSsd,
-  });
-
+  required final pulumi.Input<bool> discardLocalSsd,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'discardLocalSsd': discardLocalSsd,
-    };
+    return <String, dynamic>{'discardLocalSsd': discardLocalSsd};
   }
 
-  factory GetInstanceSchedulingOnInstanceStopAction.fromMap(Map<String, dynamic> map) {
-    return GetInstanceSchedulingOnInstanceStopAction(
-      discardLocalSsd: pulumi.Input.fromValue(map['discardLocalSsd'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discardLocalSsd: pulumi.decodeInput(
+        map['discardLocalSsd'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

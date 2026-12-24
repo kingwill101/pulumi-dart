@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CidrLocation.
 /// {@endtemplate}
 /// {@macro pulumi_route53_cidr_location_cidr_location_args_doc}
-class CidrLocationArgs {
+class const CidrLocationArgs({
   /// CIDR blocks for the location.
-  final pulumi.Input<List<String>> cidrBlocks;
+  required final pulumi.Input<List<String>> cidrBlocks,
+
   /// The ID of the CIDR collection to update.
-  final pulumi.Input<String> cidrCollectionId;
+  required final pulumi.Input<String> cidrCollectionId,
+
   /// Name for the CIDR location.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CidrLocationArgs].
-  /// [cidrBlocks] CIDR blocks for the location.
-  /// [cidrCollectionId] The ID of the CIDR collection to update.
-  /// [name] Name for the CIDR location.
-  const CidrLocationArgs({
-    required this.cidrBlocks,
-    required this.cidrCollectionId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlocks': cidrBlocks,
@@ -32,11 +24,17 @@ class CidrLocationArgs {
     };
   }
 
-  factory CidrLocationArgs.fromMap(Map<String, dynamic> map) {
-    return CidrLocationArgs(
-      cidrBlocks: pulumi.Input.fromValue((map['cidrBlocks'] as List).cast<String>()),
-      cidrCollectionId: pulumi.Input.fromValue(map['cidrCollectionId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlocks: pulumi.decodeInput(
+        map['cidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      cidrCollectionId: pulumi.decodeInput(
+        map['cidrCollectionId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

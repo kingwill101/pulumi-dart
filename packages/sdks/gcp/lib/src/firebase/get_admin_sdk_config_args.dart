@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAdminSdkConfig.
 /// {@endtemplate}
 /// {@macro pulumi_firebase_get_admin_sdk_config_get_admin_sdk_config_args_doc}
-class GetAdminSdkConfigArgs {
+class const GetAdminSdkConfigArgs({
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAdminSdkConfigArgs].
-  /// [project] The ID of the project in which the resource belongs. If it
-  const GetAdminSdkConfigArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetAdminSdkConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetAdminSdkConfigArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_args.dart';
 import 'assessment_assessment_reports_destination.dart';
 import 'assessment_role.dart';
@@ -277,26 +278,37 @@ import 'assessment_state.dart';
 class Assessment extends pulumi.CustomResource {
   /// ARN of the assessment.
   late final pulumi.Output<String> arn;
+
   /// Assessment report storage destination configuration. See `assessmentReportsDestination` below.
-  late final pulumi.Output<AssessmentAssessmentReportsDestination?> assessmentReportsDestination;
+  late final pulumi.Output<AssessmentAssessmentReportsDestination?>
+  assessmentReportsDestination;
+
   /// Description of the assessment.
   late final pulumi.Output<String?> description;
+
   /// Unique identifier of the framework the assessment will be created from.
   late final pulumi.Output<String> frameworkId;
+
   /// Name of the assessment.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of roles for the assessment. See `roles` below.
   late final pulumi.Output<List<AssessmentRole>> roles;
+
   /// Complete list of all roles with access to the assessment. This includes both roles explicitly configured via the `roles` block, and any roles which have access to all Audit Manager assessments by default.
   late final pulumi.Output<List<AssessmentRolesAll>> rolesAlls;
+
   /// Amazon Web Services accounts and services that are in scope for the assessment. See `scope` below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<AssessmentScope?> scope;
+
   /// Status of the assessment. Valid values are `ACTIVE` and `INACTIVE`.
   late final pulumi.Output<String> status;
+
   /// A map of tags to assign to the assessment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -310,23 +322,58 @@ class Assessment extends pulumi.CustomResource {
     AssessmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:auditmanager/assessment:Assessment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:auditmanager/assessment:Assessment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    assessmentReportsDestination = registerOutput<AssessmentAssessmentReportsDestination?>('assessmentReportsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentAssessmentReportsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assessmentReportsDestination =
+        registerOutput<AssessmentAssessmentReportsDestination?>(
+          'assessmentReportsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AssessmentAssessmentReportsDestination.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     frameworkId = registerOutput<String>('frameworkId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    roles = registerOutput<List<AssessmentRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRole>(guardedValue, (value) => AssessmentRole.fromMap((value as Map).cast<String, dynamic>())); });
-    rolesAlls = registerOutput<List<AssessmentRolesAll>>('rolesAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRolesAll>(guardedValue, (value) => AssessmentRolesAll.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<AssessmentScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<List<AssessmentRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRole.fromMap),
+      ),
+    );
+    rolesAlls = registerOutput<List<AssessmentRolesAll>>(
+      'rolesAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRolesAll.fromMap),
+      ),
+    );
+    scope = registerOutput<AssessmentScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentScope.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Assessment] resource's state with the given [name] and [id].
@@ -348,23 +395,58 @@ class Assessment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:auditmanager/assessment:Assessment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:auditmanager/assessment:Assessment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    assessmentReportsDestination = registerOutput<AssessmentAssessmentReportsDestination?>('assessmentReportsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentAssessmentReportsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assessmentReportsDestination =
+        registerOutput<AssessmentAssessmentReportsDestination?>(
+          'assessmentReportsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AssessmentAssessmentReportsDestination.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     frameworkId = registerOutput<String>('frameworkId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    roles = registerOutput<List<AssessmentRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRole>(guardedValue, (value) => AssessmentRole.fromMap((value as Map).cast<String, dynamic>())); });
-    rolesAlls = registerOutput<List<AssessmentRolesAll>>('rolesAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRolesAll>(guardedValue, (value) => AssessmentRolesAll.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<AssessmentScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<List<AssessmentRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRole.fromMap),
+      ),
+    );
+    rolesAlls = registerOutput<List<AssessmentRolesAll>>(
+      'rolesAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRolesAll.fromMap),
+      ),
+    );
+    scope = registerOutput<AssessmentScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentScope.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Assessment] resource.
@@ -377,16 +459,51 @@ class Assessment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    assessmentReportsDestination = registerOutput<AssessmentAssessmentReportsDestination?>('assessmentReportsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentAssessmentReportsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assessmentReportsDestination =
+        registerOutput<AssessmentAssessmentReportsDestination?>(
+          'assessmentReportsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AssessmentAssessmentReportsDestination.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     frameworkId = registerOutput<String>('frameworkId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    roles = registerOutput<List<AssessmentRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRole>(guardedValue, (value) => AssessmentRole.fromMap((value as Map).cast<String, dynamic>())); });
-    rolesAlls = registerOutput<List<AssessmentRolesAll>>('rolesAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentRolesAll>(guardedValue, (value) => AssessmentRolesAll.fromMap((value as Map).cast<String, dynamic>())); });
-    scope = registerOutput<AssessmentScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<List<AssessmentRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRole.fromMap),
+      ),
+    );
+    rolesAlls = registerOutput<List<AssessmentRolesAll>>(
+      'rolesAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssessmentRolesAll.fromMap),
+      ),
+    );
+    scope = registerOutput<AssessmentScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentScope.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

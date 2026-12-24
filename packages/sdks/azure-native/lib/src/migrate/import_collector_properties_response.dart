@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImportCollectorPropertiesResponse {
-  final pulumi.Input<String> createdTimestamp;
-  final pulumi.Input<String?>? discoverySiteId;
-  final pulumi.Input<String> updatedTimestamp;
-
-  /// Creates a new [ImportCollectorPropertiesResponse].
-  /// [createdTimestamp] Required.
-  /// [discoverySiteId] Optional.
-  /// [updatedTimestamp] Required.
-  const ImportCollectorPropertiesResponse({
-    required this.createdTimestamp,
-    this.discoverySiteId,
-    required this.updatedTimestamp,
-  });
-
+class const ImportCollectorPropertiesResponse({
+  required final pulumi.Input<String> createdTimestamp,
+  final pulumi.Input<String?>? discoverySiteId,
+  required final pulumi.Input<String> updatedTimestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdTimestamp': createdTimestamp,
@@ -25,11 +15,20 @@ class ImportCollectorPropertiesResponse {
     };
   }
 
-  factory ImportCollectorPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ImportCollectorPropertiesResponse(
-      createdTimestamp: pulumi.Input.fromValue(map['createdTimestamp'] as String),
-      discoverySiteId: (() { final guardedValue = map['discoverySiteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedTimestamp: pulumi.Input.fromValue(map['updatedTimestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdTimestamp: pulumi.decodeInput(
+        map['createdTimestamp'],
+        pulumi.decodeString,
+      ),
+      discoverySiteId: pulumi.decodeOptionalInput(
+        map['discoverySiteId'],
+        pulumi.decodeString,
+      ),
+      updatedTimestamp: pulumi.decodeInput(
+        map['updatedTimestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

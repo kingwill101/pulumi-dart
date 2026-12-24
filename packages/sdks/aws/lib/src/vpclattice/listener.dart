@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listener_args.dart';
 import 'listener_default_action.dart';
 import 'listener_state.dart';
@@ -890,27 +891,38 @@ import 'listener_state.dart';
 class Listener extends pulumi.CustomResource {
   /// ARN of the listener.
   late final pulumi.Output<String> arn;
+
   /// Date and time that the listener was created, specified in ISO-8601 format.
   late final pulumi.Output<String> createdAt;
+
   /// Default action block for the default listener rule. Default action blocks are defined below.
   late final pulumi.Output<ListenerDefaultAction> defaultAction;
+
   /// Date and time that the listener was last updated, specified in ISO-8601 format.
   late final pulumi.Output<String> lastUpdatedAt;
+
   /// Standalone ID of the listener, e.g. `listener-0a1b2c3d4e5f6g`.
   late final pulumi.Output<String> listenerId;
+
   /// Name of the listener. A listener name must be unique within a service. Valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
   late final pulumi.Output<String> name;
+
   /// Listener port. You can specify a value from 1 to 65535. If `port` is not specified and `protocol` is HTTP, the value will default to 80. If `port` is not specified and `protocol` is HTTPS, the value will default to 443.
   late final pulumi.Output<int> port;
+
   /// Protocol for the listener. Supported values are `HTTP`, `HTTPS` or `TLS_PASSTHROUGH`
   late final pulumi.Output<String> protocol;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the VPC Lattice service. You must include either the `serviceArn` or `serviceIdentifier` arguments.
   late final pulumi.Output<String> serviceArn;
+
   /// ID of the VPC Lattice service. You must include either the `serviceArn` or `serviceIdentifier` arguments.
   /// &gt; **NOTE:** You must specify one of the following arguments: `serviceArn` or `serviceIdentifier`.
   late final pulumi.Output<String> serviceIdentifier;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -924,14 +936,18 @@ class Listener extends pulumi.CustomResource {
     ListenerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/listener:Listener',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpclattice/listener:Listener',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    defaultAction = registerOutput<ListenerDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<ListenerDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerDefaultAction.fromMap),
+    );
     lastUpdatedAt = registerOutput<String>('lastUpdatedAt');
     listenerId = registerOutput<String>('listenerId');
     this.name = registerOutput<String>('name');
@@ -940,8 +956,20 @@ class Listener extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Listener] resource's state with the given [name] and [id].
@@ -963,14 +991,18 @@ class Listener extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/listener:Listener',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpclattice/listener:Listener',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    defaultAction = registerOutput<ListenerDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<ListenerDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerDefaultAction.fromMap),
+    );
     lastUpdatedAt = registerOutput<String>('lastUpdatedAt');
     listenerId = registerOutput<String>('listenerId');
     this.name = registerOutput<String>('name');
@@ -979,8 +1011,20 @@ class Listener extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Listener] resource.
@@ -994,16 +1038,32 @@ class Listener extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    defaultAction = registerOutput<ListenerDefaultAction>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListenerDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<ListenerDefaultAction>(
+      'defaultAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListenerDefaultAction.fromMap),
+    );
     lastUpdatedAt = registerOutput<String>('lastUpdatedAt');
     listenerId = registerOutput<String>('listenerId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<int>('port');
     protocol = registerOutput<String>('protocol');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

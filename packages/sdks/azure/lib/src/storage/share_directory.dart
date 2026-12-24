@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'share_directory_args.dart';
 import 'share_directory_state.dart';
 
@@ -278,9 +279,11 @@ import 'share_directory_state.dart';
 class ShareDirectory extends pulumi.CustomResource {
   /// A mapping of metadata to assign to this Directory.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name (or path) of the Directory that should be created within this File Share. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> storageShareId;
+
   /// The Storage Share URL in which this file will be placed into. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageShareUrl;
 
@@ -293,12 +296,18 @@ class ShareDirectory extends pulumi.CustomResource {
     ShareDirectoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/shareDirectory:ShareDirectory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:storage/shareDirectory:ShareDirectory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     storageShareId = registerOutput<String>('storageShareId');
     storageShareUrl = registerOutput<String>('storageShareUrl');
@@ -323,12 +332,18 @@ class ShareDirectory extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/shareDirectory:ShareDirectory',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:storage/shareDirectory:ShareDirectory',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     storageShareId = registerOutput<String>('storageShareId');
     storageShareUrl = registerOutput<String>('storageShareUrl');
@@ -343,8 +358,14 @@ class ShareDirectory extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     storageShareId = registerOutput<String>('storageShareId');
     storageShareUrl = registerOutput<String>('storageShareUrl');
   }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput {
+class const ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput({
   /// ARN of the input Kinesis data stream to read.
-  final pulumi.Input<String> resourceArn;
-
-  /// Creates a new [ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput].
-  /// [resourceArn] ARN of the input Kinesis data stream to read.
-  const ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput({
-    required this.resourceArn,
-  });
-
+  required final pulumi.Input<String> resourceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceArn': resourceArn,
-    };
+    return <String, dynamic>{'resourceArn': resourceArn};
   }
 
-  factory ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationSqlApplicationConfigurationInputKinesisStreamsInput(
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
     );
   }
 }

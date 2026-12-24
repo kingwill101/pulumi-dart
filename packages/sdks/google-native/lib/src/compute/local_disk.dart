@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LocalDisk {
+class const LocalDisk({
   /// Specifies the number of such disks.
-  final pulumi.Input<int?>? diskCount;
+  final pulumi.Input<int?>? diskCount,
+
   /// Specifies the size of the disk in base-2 GB.
-  final pulumi.Input<int?>? diskSizeGb;
+  final pulumi.Input<int?>? diskSizeGb,
+
   /// Specifies the desired disk type on the node. This disk type must be a local storage type (e.g.: local-ssd). Note that for nodeTemplates, this should be the name of the disk type and not its URL.
-  final pulumi.Input<String?>? diskType;
-
-  /// Creates a new [LocalDisk].
-  /// [diskCount] Specifies the number of such disks.
-  /// [diskSizeGb] Specifies the size of the disk in base-2 GB.
-  /// [diskType] Specifies the desired disk type on the node. This disk type must be a local storage type (e.g.: local-ssd). Note that for nodeTemplates, this should be the name of the disk type and not its URL.
-  const LocalDisk({
-    this.diskCount,
-    this.diskSizeGb,
-    this.diskType,
-  });
-
+  final pulumi.Input<String?>? diskType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskCount': ?diskCount,
@@ -28,11 +20,17 @@ class LocalDisk {
     };
   }
 
-  factory LocalDisk.fromMap(Map<String, dynamic> map) {
-    return LocalDisk(
-      diskCount: (() { final guardedValue = map['diskCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      diskSizeGb: (() { final guardedValue = map['diskSizeGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      diskType: (() { final guardedValue = map['diskType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskCount: pulumi.decodeOptionalInput(map['diskCount'], pulumi.decodeInt),
+      diskSizeGb: pulumi.decodeOptionalInput(
+        map['diskSizeGb'],
+        pulumi.decodeInt,
+      ),
+      diskType: pulumi.decodeOptionalInput(
+        map['diskType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

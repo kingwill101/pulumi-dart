@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_certificate_args.dart';
 import 'workspace_certificate_state.dart';
 
@@ -331,24 +332,32 @@ import 'workspace_certificate_state.dart';
 class WorkspaceCertificate extends pulumi.CustomResource {
   /// Specifies the ID of the API Management Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementWorkspaceId;
+
   /// Specifies the base64-encoded string containing the certificate in PKCS#12 (.pfx) format.
   ///
   /// &gt; **Note:** This is required when `password` is specified. Exactly one of `certificateDataBase64` or `keyVaultSecretId` must be specified.
   late final pulumi.Output<String?> certificateDataBase64;
+
   /// The expiration date of the API Management Workspace Certificate.
   late final pulumi.Output<String> expiration;
+
   /// Specifies the ID of the key vault secret.
   ///
   /// &gt; **Note:** This is required when `userAssignedIdentityClientId` is specified. Exactly one of `certificateDataBase64` or `keyVaultSecretId` must be specified.
   late final pulumi.Output<String?> keyVaultSecretId;
+
   /// Specifies the name of the API Management Workspace Certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the password used to access the `certificateDataBase64`.
   late final pulumi.Output<String?> password;
+
   /// The subject name of the API Management Workspace Certificate.
   late final pulumi.Output<String> subject;
+
   /// The thumbprint of the API Management Workspace Certificate.
   late final pulumi.Output<String> thumbprint;
+
   /// Specifies the client ID of user-assigned identity to be used for accessing the `keyVaultSecretId`.
   late final pulumi.Output<String?> userAssignedIdentityClientId;
 
@@ -361,21 +370,28 @@ class WorkspaceCertificate extends pulumi.CustomResource {
     WorkspaceCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceCertificate:WorkspaceCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['certificateDataBase64', 'password'],
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
-    certificateDataBase64 = registerOutput<String?>('certificateDataBase64', isSecret: true);
+         'azure:apimanagement/workspaceCertificate:WorkspaceCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['certificateDataBase64', 'password'],
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
+    certificateDataBase64 = registerOutput<String?>(
+      'certificateDataBase64',
+      isSecret: true,
+    );
     expiration = registerOutput<String>('expiration');
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     subject = registerOutput<String>('subject');
     thumbprint = registerOutput<String>('thumbprint');
-    userAssignedIdentityClientId = registerOutput<String?>('userAssignedIdentityClientId');
+    userAssignedIdentityClientId = registerOutput<String?>(
+      'userAssignedIdentityClientId',
+    );
   }
 
   /// Gets an existing [WorkspaceCertificate] resource's state with the given [name] and [id].
@@ -397,20 +413,27 @@ class WorkspaceCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceCertificate:WorkspaceCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
-    certificateDataBase64 = registerOutput<String?>('certificateDataBase64', isSecret: true);
+         'azure:apimanagement/workspaceCertificate:WorkspaceCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
+    certificateDataBase64 = registerOutput<String?>(
+      'certificateDataBase64',
+      isSecret: true,
+    );
     expiration = registerOutput<String>('expiration');
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     subject = registerOutput<String>('subject');
     thumbprint = registerOutput<String>('thumbprint');
-    userAssignedIdentityClientId = registerOutput<String?>('userAssignedIdentityClientId');
+    userAssignedIdentityClientId = registerOutput<String?>(
+      'userAssignedIdentityClientId',
+    );
   }
 
   /// Creates a typed reference to an existing [WorkspaceCertificate] resource.
@@ -420,17 +443,24 @@ class WorkspaceCertificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificateDataBase64', 'password'],
+        additionalSecretOutputs: const ['certificateDataBase64', 'password'],
         isResourceReference: true,
       ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
-    certificateDataBase64 = registerOutput<String?>('certificateDataBase64', isSecret: true);
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
+    certificateDataBase64 = registerOutput<String?>(
+      'certificateDataBase64',
+      isSecret: true,
+    );
     expiration = registerOutput<String>('expiration');
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     subject = registerOutput<String>('subject');
     thumbprint = registerOutput<String>('thumbprint');
-    userAssignedIdentityClientId = registerOutput<String?>('userAssignedIdentityClientId');
+    userAssignedIdentityClientId = registerOutput<String?>(
+      'userAssignedIdentityClientId',
+    );
   }
 }

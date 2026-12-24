@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCostAllocationRule.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_cost_allocation_rule_args_doc}
-class GetCostAllocationRuleArgs {
+class const GetCostAllocationRuleArgs({
   /// BillingAccount ID
-  final pulumi.Input<String> billingAccountId;
+  required final pulumi.Input<String> billingAccountId,
+
   /// Cost allocation rule name. The name cannot include spaces or any non alphanumeric characters other than '_' and '-'. The max length is 260 characters.
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [GetCostAllocationRuleArgs].
-  /// [billingAccountId] BillingAccount ID
-  /// [ruleName] Cost allocation rule name. The name cannot include spaces or any non alphanumeric characters other than '_' and '-'. The max length is 260 characters.
-  const GetCostAllocationRuleArgs({
-    required this.billingAccountId,
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -27,10 +20,13 @@ class GetCostAllocationRuleArgs {
     };
   }
 
-  factory GetCostAllocationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetCostAllocationRuleArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

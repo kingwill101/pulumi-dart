@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayProbeMatch {
+class const GetApplicationGatewayProbeMatch({
   /// A snippet from the Response Body which must be present in the Response.
-  final pulumi.Input<String> body;
+  required final pulumi.Input<String> body,
+
   /// Status code of the application gateway custom error.
-  final pulumi.Input<List<String>> statusCodes;
-
-  /// Creates a new [GetApplicationGatewayProbeMatch].
-  /// [body] A snippet from the Response Body which must be present in the Response.
-  /// [statusCodes] Status code of the application gateway custom error.
-  const GetApplicationGatewayProbeMatch({
-    required this.body,
-    required this.statusCodes,
-  });
-
+  required final pulumi.Input<List<String>> statusCodes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'body': body,
-      'statusCodes': statusCodes,
-    };
+    return <String, dynamic>{'body': body, 'statusCodes': statusCodes};
   }
 
-  factory GetApplicationGatewayProbeMatch.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayProbeMatch(
-      body: pulumi.Input.fromValue(map['body'] as String),
-      statusCodes: pulumi.Input.fromValue((map['statusCodes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeInput(map['body'], pulumi.decodeString),
+      statusCodes: pulumi.decodeInput(
+        map['statusCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

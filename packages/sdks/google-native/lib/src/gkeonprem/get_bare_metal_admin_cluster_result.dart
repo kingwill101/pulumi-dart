@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bare_metal_admin_cluster_operations_config_response.dart';
 import 'bare_metal_admin_control_plane_config_response.dart';
 import 'bare_metal_admin_load_balancer_config_response.dart';
@@ -18,128 +20,94 @@ import 'resource_status_response.dart';
 import 'validation_check_response.dart';
 
 /// Result data returned by getBareMetalAdminCluster.
-class GetBareMetalAdminClusterResult {
+class const GetBareMetalAdminClusterResult({
   /// Annotations on the bare metal admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between.
-  final Map<String, String>? annotations;
+  final Map<String, String>? annotations,
+
   /// The Anthos clusters on bare metal version for the bare metal admin cluster.
-  final String? bareMetalVersion;
+  final String? bareMetalVersion,
+
   /// Binary Authorization related configurations.
-  final BinaryAuthorizationResponse? binaryAuthorization;
+  final BinaryAuthorizationResponse? binaryAuthorization,
+
   /// Cluster operations configuration.
-  final BareMetalAdminClusterOperationsConfigResponse? clusterOperations;
+  final BareMetalAdminClusterOperationsConfigResponse? clusterOperations,
+
   /// Control plane configuration.
-  final BareMetalAdminControlPlaneConfigResponse? controlPlane;
+  final BareMetalAdminControlPlaneConfigResponse? controlPlane,
+
   /// The time at which this bare metal admin cluster was created.
-  final String? createTime;
+  final String? createTime,
+
   /// The time at which this bare metal admin cluster was deleted. If the resource is not deleted, this must be empty
-  final String? deleteTime;
+  final String? deleteTime,
+
   /// A human readable description of this bare metal admin cluster.
-  final String? description;
+  final String? description,
+
   /// The IP address name of bare metal admin cluster's API server.
-  final String? endpoint;
+  final String? endpoint,
+
   /// This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control.
-  final String? etag;
+  final String? etag,
+
   /// Fleet configuration for the cluster.
-  final FleetResponse? fleet;
+  final FleetResponse? fleet,
+
   /// Load balancer configuration.
-  final BareMetalAdminLoadBalancerConfigResponse? loadBalancer;
+  final BareMetalAdminLoadBalancerConfigResponse? loadBalancer,
+
   /// The object name of the bare metal cluster custom resource. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs.
-  final String? localName;
+  final String? localName,
+
   /// Maintenance configuration.
-  final BareMetalAdminMaintenanceConfigResponse? maintenanceConfig;
+  final BareMetalAdminMaintenanceConfigResponse? maintenanceConfig,
+
   /// MaintenanceStatus representing state of maintenance.
-  final BareMetalAdminMaintenanceStatusResponse? maintenanceStatus;
+  final BareMetalAdminMaintenanceStatusResponse? maintenanceStatus,
+
   /// Immutable. The bare metal admin cluster resource name.
-  final String? name;
+  final String? name,
+
   /// Network configuration.
-  final BareMetalAdminNetworkConfigResponse? networkConfig;
+  final BareMetalAdminNetworkConfigResponse? networkConfig,
+
   /// Node access related configurations.
-  final BareMetalAdminNodeAccessConfigResponse? nodeAccessConfig;
+  final BareMetalAdminNodeAccessConfigResponse? nodeAccessConfig,
+
   /// Workload node configuration.
-  final BareMetalAdminWorkloadNodeConfigResponse? nodeConfig;
+  final BareMetalAdminWorkloadNodeConfigResponse? nodeConfig,
+
   /// OS environment related configurations.
-  final BareMetalAdminOsEnvironmentConfigResponse? osEnvironmentConfig;
+  final BareMetalAdminOsEnvironmentConfigResponse? osEnvironmentConfig,
+
   /// Proxy configuration.
-  final BareMetalAdminProxyConfigResponse? proxy;
+  final BareMetalAdminProxyConfigResponse? proxy,
+
   /// If set, there are currently changes in flight to the bare metal Admin Cluster.
-  final bool? reconciling;
+  final bool? reconciling,
+
   /// Security related configuration.
-  final BareMetalAdminSecurityConfigResponse? securityConfig;
+  final BareMetalAdminSecurityConfigResponse? securityConfig,
+
   /// The current state of the bare metal admin cluster.
-  final String? state;
+  final String? state,
+
   /// ResourceStatus representing detailed cluster status.
-  final ResourceStatusResponse? status;
+  final ResourceStatusResponse? status,
+
   /// Storage configuration.
-  final BareMetalAdminStorageConfigResponse? storage;
+  final BareMetalAdminStorageConfigResponse? storage,
+
   /// The unique identifier of the bare metal admin cluster.
-  final String? uid;
+  final String? uid,
+
   /// The time at which this bare metal admin cluster was last updated.
-  final String? updateTime;
+  final String? updateTime,
+
   /// ValidationCheck representing the result of the preflight check.
-  final ValidationCheckResponse? validationCheck;
-
-  /// Creates a new [GetBareMetalAdminClusterResult].
-  /// [annotations] Annotations on the bare metal admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between.
-  /// [bareMetalVersion] The Anthos clusters on bare metal version for the bare metal admin cluster.
-  /// [binaryAuthorization] Binary Authorization related configurations.
-  /// [clusterOperations] Cluster operations configuration.
-  /// [controlPlane] Control plane configuration.
-  /// [createTime] The time at which this bare metal admin cluster was created.
-  /// [deleteTime] The time at which this bare metal admin cluster was deleted. If the resource is not deleted, this must be empty
-  /// [description] A human readable description of this bare metal admin cluster.
-  /// [endpoint] The IP address name of bare metal admin cluster's API server.
-  /// [etag] This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control.
-  /// [fleet] Fleet configuration for the cluster.
-  /// [loadBalancer] Load balancer configuration.
-  /// [localName] The object name of the bare metal cluster custom resource. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs.
-  /// [maintenanceConfig] Maintenance configuration.
-  /// [maintenanceStatus] MaintenanceStatus representing state of maintenance.
-  /// [name] Immutable. The bare metal admin cluster resource name.
-  /// [networkConfig] Network configuration.
-  /// [nodeAccessConfig] Node access related configurations.
-  /// [nodeConfig] Workload node configuration.
-  /// [osEnvironmentConfig] OS environment related configurations.
-  /// [proxy] Proxy configuration.
-  /// [reconciling] If set, there are currently changes in flight to the bare metal Admin Cluster.
-  /// [securityConfig] Security related configuration.
-  /// [state] The current state of the bare metal admin cluster.
-  /// [status] ResourceStatus representing detailed cluster status.
-  /// [storage] Storage configuration.
-  /// [uid] The unique identifier of the bare metal admin cluster.
-  /// [updateTime] The time at which this bare metal admin cluster was last updated.
-  /// [validationCheck] ValidationCheck representing the result of the preflight check.
-  const GetBareMetalAdminClusterResult({
-    this.annotations,
-    this.bareMetalVersion,
-    this.binaryAuthorization,
-    this.clusterOperations,
-    this.controlPlane,
-    this.createTime,
-    this.deleteTime,
-    this.description,
-    this.endpoint,
-    this.etag,
-    this.fleet,
-    this.loadBalancer,
-    this.localName,
-    this.maintenanceConfig,
-    this.maintenanceStatus,
-    this.name,
-    this.networkConfig,
-    this.nodeAccessConfig,
-    this.nodeConfig,
-    this.osEnvironmentConfig,
-    this.proxy,
-    this.reconciling,
-    this.securityConfig,
-    this.state,
-    this.status,
-    this.storage,
-    this.uid,
-    this.updateTime,
-    this.validationCheck,
-  });
-
+  final ValidationCheckResponse? validationCheck,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -174,37 +142,91 @@ class GetBareMetalAdminClusterResult {
     };
   }
 
-  factory GetBareMetalAdminClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetBareMetalAdminClusterResult(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      bareMetalVersion: (() { final guardedValue = map['bareMetalVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      binaryAuthorization: (() { final guardedValue = map['binaryAuthorization']; if (guardedValue == null) return null; return BinaryAuthorizationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      clusterOperations: (() { final guardedValue = map['clusterOperations']; if (guardedValue == null) return null; return BareMetalAdminClusterOperationsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      controlPlane: (() { final guardedValue = map['controlPlane']; if (guardedValue == null) return null; return BareMetalAdminControlPlaneConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deleteTime: (() { final guardedValue = map['deleteTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fleet: (() { final guardedValue = map['fleet']; if (guardedValue == null) return null; return FleetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      loadBalancer: (() { final guardedValue = map['loadBalancer']; if (guardedValue == null) return null; return BareMetalAdminLoadBalancerConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      localName: (() { final guardedValue = map['localName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maintenanceConfig: (() { final guardedValue = map['maintenanceConfig']; if (guardedValue == null) return null; return BareMetalAdminMaintenanceConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      maintenanceStatus: (() { final guardedValue = map['maintenanceStatus']; if (guardedValue == null) return null; return BareMetalAdminMaintenanceStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkConfig: (() { final guardedValue = map['networkConfig']; if (guardedValue == null) return null; return BareMetalAdminNetworkConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      nodeAccessConfig: (() { final guardedValue = map['nodeAccessConfig']; if (guardedValue == null) return null; return BareMetalAdminNodeAccessConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      nodeConfig: (() { final guardedValue = map['nodeConfig']; if (guardedValue == null) return null; return BareMetalAdminWorkloadNodeConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      osEnvironmentConfig: (() { final guardedValue = map['osEnvironmentConfig']; if (guardedValue == null) return null; return BareMetalAdminOsEnvironmentConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      proxy: (() { final guardedValue = map['proxy']; if (guardedValue == null) return null; return BareMetalAdminProxyConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      reconciling: (() { final guardedValue = map['reconciling']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      securityConfig: (() { final guardedValue = map['securityConfig']; if (guardedValue == null) return null; return BareMetalAdminSecurityConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return ResourceStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      storage: (() { final guardedValue = map['storage']; if (guardedValue == null) return null; return BareMetalAdminStorageConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validationCheck: (() { final guardedValue = map['validationCheck']; if (guardedValue == null) return null; return ValidationCheckResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptional(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      bareMetalVersion: pulumi.decodeOptional(
+        map['bareMetalVersion'],
+        pulumi.decodeString,
+      ),
+      binaryAuthorization: pulumi.decodeNullableObject(
+        map['binaryAuthorization'],
+        BinaryAuthorizationResponse.fromMap,
+      ),
+      clusterOperations: pulumi.decodeNullableObject(
+        map['clusterOperations'],
+        BareMetalAdminClusterOperationsConfigResponse.fromMap,
+      ),
+      controlPlane: pulumi.decodeNullableObject(
+        map['controlPlane'],
+        BareMetalAdminControlPlaneConfigResponse.fromMap,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deleteTime: pulumi.decodeOptional(map['deleteTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      fleet: pulumi.decodeNullableObject(map['fleet'], FleetResponse.fromMap),
+      loadBalancer: pulumi.decodeNullableObject(
+        map['loadBalancer'],
+        BareMetalAdminLoadBalancerConfigResponse.fromMap,
+      ),
+      localName: pulumi.decodeOptional(map['localName'], pulumi.decodeString),
+      maintenanceConfig: pulumi.decodeNullableObject(
+        map['maintenanceConfig'],
+        BareMetalAdminMaintenanceConfigResponse.fromMap,
+      ),
+      maintenanceStatus: pulumi.decodeNullableObject(
+        map['maintenanceStatus'],
+        BareMetalAdminMaintenanceStatusResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkConfig: pulumi.decodeNullableObject(
+        map['networkConfig'],
+        BareMetalAdminNetworkConfigResponse.fromMap,
+      ),
+      nodeAccessConfig: pulumi.decodeNullableObject(
+        map['nodeAccessConfig'],
+        BareMetalAdminNodeAccessConfigResponse.fromMap,
+      ),
+      nodeConfig: pulumi.decodeNullableObject(
+        map['nodeConfig'],
+        BareMetalAdminWorkloadNodeConfigResponse.fromMap,
+      ),
+      osEnvironmentConfig: pulumi.decodeNullableObject(
+        map['osEnvironmentConfig'],
+        BareMetalAdminOsEnvironmentConfigResponse.fromMap,
+      ),
+      proxy: pulumi.decodeNullableObject(
+        map['proxy'],
+        BareMetalAdminProxyConfigResponse.fromMap,
+      ),
+      reconciling: pulumi.decodeOptional(map['reconciling'], pulumi.decodeBool),
+      securityConfig: pulumi.decodeNullableObject(
+        map['securityConfig'],
+        BareMetalAdminSecurityConfigResponse.fromMap,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      status: pulumi.decodeNullableObject(
+        map['status'],
+        ResourceStatusResponse.fromMap,
+      ),
+      storage: pulumi.decodeNullableObject(
+        map['storage'],
+        BareMetalAdminStorageConfigResponse.fromMap,
+      ),
+      uid: pulumi.decodeOptional(map['uid'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
+      validationCheck: pulumi.decodeNullableObject(
+        map['validationCheck'],
+        ValidationCheckResponse.fromMap,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperParameterTuningJobTrainingJobDefinitionRetryStrategy {
+class const HyperParameterTuningJobTrainingJobDefinitionRetryStrategy({
   /// Maximum retry attempts.
-  final pulumi.Input<int> maximumRetryAttempts;
-
-  /// Creates a new [HyperParameterTuningJobTrainingJobDefinitionRetryStrategy].
-  /// [maximumRetryAttempts] Maximum retry attempts.
-  const HyperParameterTuningJobTrainingJobDefinitionRetryStrategy({
-    required this.maximumRetryAttempts,
-  });
-
+  required final pulumi.Input<int> maximumRetryAttempts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maximumRetryAttempts': maximumRetryAttempts,
-    };
+    return <String, dynamic>{'maximumRetryAttempts': maximumRetryAttempts};
   }
 
-  factory HyperParameterTuningJobTrainingJobDefinitionRetryStrategy.fromMap(Map<String, dynamic> map) {
-    return HyperParameterTuningJobTrainingJobDefinitionRetryStrategy(
-      maximumRetryAttempts: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maximumRetryAttempts'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximumRetryAttempts: pulumi.decodeInput(
+        map['maximumRetryAttempts'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

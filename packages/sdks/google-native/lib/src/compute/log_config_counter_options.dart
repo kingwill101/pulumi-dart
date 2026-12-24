@@ -1,40 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_config_counter_options_custom_field.dart';
 
 /// This is deprecated and has no effect. Do not use.
-class LogConfigCounterOptions {
+class const LogConfigCounterOptions({
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<LogConfigCounterOptionsCustomField>?>? customFields;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String?>? field;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String?>? metric;
+  final pulumi.Input<List<LogConfigCounterOptionsCustomField>?>? customFields,
 
-  /// Creates a new [LogConfigCounterOptions].
-  /// [customFields] This is deprecated and has no effect. Do not use.
-  /// [field] This is deprecated and has no effect. Do not use.
-  /// [metric] This is deprecated and has no effect. Do not use.
-  const LogConfigCounterOptions({
-    this.customFields,
-    this.field,
-    this.metric,
-  });
+  /// This is deprecated and has no effect. Do not use.
+  final pulumi.Input<String?>? field,
 
+  /// This is deprecated and has no effect. Do not use.
+  final pulumi.Input<String?>? metric,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customFields': ?pulumi.Input.mapOptionalInputValue<List<LogConfigCounterOptionsCustomField>, List<Map<String, dynamic>>>(customFields, (value) => pulumi.Input.encodeList<LogConfigCounterOptionsCustomField, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customFields':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LogConfigCounterOptionsCustomField>,
+            List<Map<String, dynamic>>
+          >(
+            customFields,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LogConfigCounterOptionsCustomField,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'field': ?field,
       'metric': ?metric,
     };
   }
 
-  factory LogConfigCounterOptions.fromMap(Map<String, dynamic> map) {
-    return LogConfigCounterOptions(
-      customFields: (() { final guardedValue = map['customFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LogConfigCounterOptionsCustomField>(guardedValue, (value) => LogConfigCounterOptionsCustomField.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metric: (() { final guardedValue = map['metric']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customFields: pulumi.decodeOptionalInput(
+        map['customFields'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          LogConfigCounterOptionsCustomField.fromMap,
+        ),
+      ),
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
+      metric: pulumi.decodeOptionalInput(map['metric'], pulumi.decodeString),
     );
   }
 }

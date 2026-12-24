@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMagicTransitSiteAcls.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_magic_transit_site_acls_get_magic_transit_site_acls_args_doc}
-class GetMagicTransitSiteAclsArgs {
+class const GetMagicTransitSiteAclsArgs({
   /// Identifier
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Identifier
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetMagicTransitSiteAclsArgs].
-  /// [accountId] Identifier
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [siteId] Identifier
-  const GetMagicTransitSiteAclsArgs({
-    this.accountId,
-    this.maxItems,
-    required this.siteId,
-  });
-
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -32,11 +24,14 @@ class GetMagicTransitSiteAclsArgs {
     };
   }
 
-  factory GetMagicTransitSiteAclsArgs.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitSiteAclsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

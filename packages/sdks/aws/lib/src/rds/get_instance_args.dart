@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_rds_get_instance_get_instance_args_doc}
-class GetInstanceArgs {
+class const GetInstanceArgs({
   /// Name of the RDS instance.
-  final pulumi.Input<String?>? dbInstanceIdentifier;
+  final pulumi.Input<String?>? dbInstanceIdentifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags, each pair of which must exactly match a pair on the desired instance.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [dbInstanceIdentifier] Name of the RDS instance.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired instance.
-  const GetInstanceArgs({
-    this.dbInstanceIdentifier,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbInstanceIdentifier': ?dbInstanceIdentifier,
@@ -32,11 +24,17 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      dbInstanceIdentifier: (() { final guardedValue = map['dbInstanceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbInstanceIdentifier: pulumi.decodeOptionalInput(
+        map['dbInstanceIdentifier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

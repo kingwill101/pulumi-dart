@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Simple.
 /// {@endtemplate}
 /// {@macro pulumi_index_simple_args_doc}
-class SimpleArgs {
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [SimpleArgs].
-  /// [value] Required.
-  const SimpleArgs({
-    required this.value,
-  });
-
+class const SimpleArgs({
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory SimpleArgs.fromMap(Map<String, dynamic> map) {
-    return SimpleArgs(
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

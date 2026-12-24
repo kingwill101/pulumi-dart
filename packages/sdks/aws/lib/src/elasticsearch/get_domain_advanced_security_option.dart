@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainAdvancedSecurityOption {
+class const GetDomainAdvancedSecurityOption({
   /// Whether node to node encryption is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Whether the internal user database is enabled.
-  final pulumi.Input<bool> internalUserDatabaseEnabled;
-
-  /// Creates a new [GetDomainAdvancedSecurityOption].
-  /// [enabled] Whether node to node encryption is enabled.
-  /// [internalUserDatabaseEnabled] Whether the internal user database is enabled.
-  const GetDomainAdvancedSecurityOption({
-    required this.enabled,
-    required this.internalUserDatabaseEnabled,
-  });
-
+  required final pulumi.Input<bool> internalUserDatabaseEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class GetDomainAdvancedSecurityOption {
     };
   }
 
-  factory GetDomainAdvancedSecurityOption.fromMap(Map<String, dynamic> map) {
-    return GetDomainAdvancedSecurityOption(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      internalUserDatabaseEnabled: pulumi.Input.fromValue(map['internalUserDatabaseEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      internalUserDatabaseEnabled: pulumi.decodeInput(
+        map['internalUserDatabaseEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

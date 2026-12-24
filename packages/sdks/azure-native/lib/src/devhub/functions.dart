@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_adooauth_info_args.dart';
 import 'get_adooauth_info_result.dart';
 import 'get_git_hub_oauth_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetADOOAuthInfoResult> getADOOAuthInfoOutput(
   GetADOOAuthInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devhub:getADOOAuthInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADOOAuthInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devhub:getADOOAuthInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADOOAuthInfoResult.fromMap);
 }
 
 /// URL used to authorize the Developer Hub GitHub App
@@ -63,11 +66,13 @@ pulumi.Output<GetGitHubOAuthResult> getGitHubOAuthOutput(
   GetGitHubOAuthArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devhub:getGitHubOAuth',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGitHubOAuthResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devhub:getGitHubOAuth',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGitHubOAuthResult.fromMap);
 }
 
 /// Resource representation of a IacProfile.
@@ -94,11 +99,13 @@ pulumi.Output<GetIacProfileResult> getIacProfileOutput(
   GetIacProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devhub:getIacProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIacProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devhub:getIacProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIacProfileResult.fromMap);
 }
 
 /// Resource representation of a workflow
@@ -125,9 +132,11 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devhub:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devhub:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }

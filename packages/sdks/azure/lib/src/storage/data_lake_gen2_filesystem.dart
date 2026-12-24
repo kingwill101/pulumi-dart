@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_lake_gen2_filesystem_ace.dart';
 import 'data_lake_gen2_filesystem_args.dart';
 import 'data_lake_gen2_filesystem_state.dart';
@@ -265,18 +266,24 @@ import 'data_lake_gen2_filesystem_state.dart';
 class DataLakeGen2Filesystem extends pulumi.CustomResource {
   /// One or more `ace` blocks as defined below to specify the entries for the ACL for the path.
   late final pulumi.Output<List<DataLakeGen2FilesystemAce>> aces;
+
   /// The default encryption scope to use for this filesystem. Changing this forces a new resource to be created.
   late final pulumi.Output<String> defaultEncryptionScope;
+
   /// Specifies the Object ID of the Azure Active Directory Group to make the owning group of the root path (i.e. `/`). Possible values also include `$superuser`.
   ///
   /// &gt; **Note:** The Storage Account requires `accountKind` to be either `StorageV2` or `BlobStorage`. In addition, `isHnsEnabled` has to be set to `true`.
   late final pulumi.Output<String> group;
+
   /// The name of the Data Lake Gen2 File System which should be created within the Storage Account. Must be unique within the storage account the queue is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the Object ID of the Azure Active Directory User to make the owning user of the root path (i.e. `/`). Possible values also include `$superuser`.
   late final pulumi.Output<String> owner;
+
   /// A mapping of Key to Base64-Encoded Values which should be assigned to this Data Lake Gen2 File System.
   late final pulumi.Output<Map<String, String>?> properties;
+
   /// Specifies the ID of the Storage Account in which the Data Lake Gen2 File System should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
 
@@ -289,17 +296,30 @@ class DataLakeGen2Filesystem extends pulumi.CustomResource {
     DataLakeGen2FilesystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/dataLakeGen2Filesystem:DataLakeGen2Filesystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    aces = registerOutput<List<DataLakeGen2FilesystemAce>>('aces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeGen2FilesystemAce>(guardedValue, (value) => DataLakeGen2FilesystemAce.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:storage/dataLakeGen2Filesystem:DataLakeGen2Filesystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    aces = registerOutput<List<DataLakeGen2FilesystemAce>>(
+      'aces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataLakeGen2FilesystemAce.fromMap),
+      ),
+    );
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -322,17 +342,30 @@ class DataLakeGen2Filesystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/dataLakeGen2Filesystem:DataLakeGen2Filesystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aces = registerOutput<List<DataLakeGen2FilesystemAce>>('aces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeGen2FilesystemAce>(guardedValue, (value) => DataLakeGen2FilesystemAce.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:storage/dataLakeGen2Filesystem:DataLakeGen2Filesystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aces = registerOutput<List<DataLakeGen2FilesystemAce>>(
+      'aces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataLakeGen2FilesystemAce.fromMap),
+      ),
+    );
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -345,12 +378,25 @@ class DataLakeGen2Filesystem extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aces = registerOutput<List<DataLakeGen2FilesystemAce>>('aces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeGen2FilesystemAce>(guardedValue, (value) => DataLakeGen2FilesystemAce.fromMap((value as Map).cast<String, dynamic>())); });
+    aces = registerOutput<List<DataLakeGen2FilesystemAce>>(
+      'aces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataLakeGen2FilesystemAce.fromMap),
+      ),
+    );
     defaultEncryptionScope = registerOutput<String>('defaultEncryptionScope');
     group = registerOutput<String>('group');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 }

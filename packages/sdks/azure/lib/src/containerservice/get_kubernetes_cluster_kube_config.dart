@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterKubeConfig {
+class const GetKubernetesClusterKubeConfig({
   /// Base64 encoded public certificate used by clients to authenticate to the Kubernetes cluster.
-  final pulumi.Input<String> clientCertificate;
+  required final pulumi.Input<String> clientCertificate,
+
   /// Base64 encoded private key used by clients to authenticate to the Kubernetes cluster.
-  final pulumi.Input<String> clientKey;
+  required final pulumi.Input<String> clientKey,
+
   /// Base64 encoded public CA certificate used as the root of trust for the Kubernetes cluster.
-  final pulumi.Input<String> clusterCaCertificate;
+  required final pulumi.Input<String> clusterCaCertificate,
+
   /// The Kubernetes cluster server host.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// A password or token used to authenticate to the Kubernetes cluster.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// A username used to authenticate to the Kubernetes cluster.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetKubernetesClusterKubeConfig].
-  /// [clientCertificate] Base64 encoded public certificate used by clients to authenticate to the Kubernetes cluster.
-  /// [clientKey] Base64 encoded private key used by clients to authenticate to the Kubernetes cluster.
-  /// [clusterCaCertificate] Base64 encoded public CA certificate used as the root of trust for the Kubernetes cluster.
-  /// [host] The Kubernetes cluster server host.
-  /// [password] A password or token used to authenticate to the Kubernetes cluster.
-  /// [username] A username used to authenticate to the Kubernetes cluster.
-  const GetKubernetesClusterKubeConfig({
-    required this.clientCertificate,
-    required this.clientKey,
-    required this.clusterCaCertificate,
-    required this.host,
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientCertificate': clientCertificate,
@@ -43,14 +32,20 @@ class GetKubernetesClusterKubeConfig {
     };
   }
 
-  factory GetKubernetesClusterKubeConfig.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterKubeConfig(
-      clientCertificate: pulumi.Input.fromValue(map['clientCertificate'] as String),
-      clientKey: pulumi.Input.fromValue(map['clientKey'] as String),
-      clusterCaCertificate: pulumi.Input.fromValue(map['clusterCaCertificate'] as String),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientCertificate: pulumi.decodeInput(
+        map['clientCertificate'],
+        pulumi.decodeString,
+      ),
+      clientKey: pulumi.decodeInput(map['clientKey'], pulumi.decodeString),
+      clusterCaCertificate: pulumi.decodeInput(
+        map['clusterCaCertificate'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

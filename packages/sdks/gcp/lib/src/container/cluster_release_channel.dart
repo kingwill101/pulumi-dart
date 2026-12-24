@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterReleaseChannel {
+class const ClusterReleaseChannel({
   /// The selected release channel.
   /// Accepted values are:
   /// * UNSPECIFIED: Not set.
@@ -10,23 +10,15 @@ class ClusterReleaseChannel {
   /// * REGULAR: Multiple per month upgrade cadence; Production users who need features not yet offered in the Stable channel.
   /// * STABLE: Every few months upgrade cadence; Production users who need stability above all else, and for whom frequent upgrades are too risky.
   /// * EXTENDED: GKE provides extended support for Kubernetes minor versions through the Extended channel. With this channel, you can stay on a minor version for up to 24 months.
-  final pulumi.Input<String> channel;
-
-  /// Creates a new [ClusterReleaseChannel].
-  /// [channel] The selected release channel.
-  const ClusterReleaseChannel({
-    required this.channel,
-  });
-
+  required final pulumi.Input<String> channel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channel': channel,
-    };
+    return <String, dynamic>{'channel': channel};
   }
 
-  factory ClusterReleaseChannel.fromMap(Map<String, dynamic> map) {
-    return ClusterReleaseChannel(
-      channel: pulumi.Input.fromValue(map['channel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channel: pulumi.decodeInput(map['channel'], pulumi.decodeString),
     );
   }
 }

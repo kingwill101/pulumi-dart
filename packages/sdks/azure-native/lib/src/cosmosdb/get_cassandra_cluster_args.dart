@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCassandraCluster.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_cassandra_cluster_args_doc}
-class GetCassandraClusterArgs {
+class const GetCassandraClusterArgs({
   /// Managed Cassandra cluster name.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCassandraClusterArgs].
-  /// [clusterName] Managed Cassandra cluster name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCassandraClusterArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetCassandraClusterArgs {
     };
   }
 
-  factory GetCassandraClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetCassandraClusterArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

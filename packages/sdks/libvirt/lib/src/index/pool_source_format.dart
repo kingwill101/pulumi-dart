@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolSourceFormat {
+class const PoolSourceFormat({
   /// Defines the specific type of format for the storage source.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PoolSourceFormat].
-  /// [type] Defines the specific type of format for the storage source.
-  const PoolSourceFormat({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory PoolSourceFormat.fromMap(Map<String, dynamic> map) {
-    return PoolSourceFormat(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

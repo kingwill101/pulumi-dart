@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// LUN to expose the Azure Managed Disk.
-class IscsiLun {
+class const IscsiLun({
   /// Azure Resource ID of the Managed Disk.
-  final pulumi.Input<String> managedDiskAzureResourceId;
+  required final pulumi.Input<String> managedDiskAzureResourceId,
+
   /// User defined name for iSCSI LUN; example: "lun0"
-  final pulumi.Input<String> name;
-
-  /// Creates a new [IscsiLun].
-  /// [managedDiskAzureResourceId] Azure Resource ID of the Managed Disk.
-  /// [name] User defined name for iSCSI LUN; example: "lun0"
-  const IscsiLun({
-    required this.managedDiskAzureResourceId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedDiskAzureResourceId': managedDiskAzureResourceId,
@@ -24,10 +17,13 @@ class IscsiLun {
     };
   }
 
-  factory IscsiLun.fromMap(Map<String, dynamic> map) {
-    return IscsiLun(
-      managedDiskAzureResourceId: pulumi.Input.fromValue(map['managedDiskAzureResourceId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedDiskAzureResourceId: pulumi.decodeInput(
+        map['managedDiskAzureResourceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

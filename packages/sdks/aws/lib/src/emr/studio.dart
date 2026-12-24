@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'studio_args.dart';
 import 'studio_state.dart';
 
@@ -182,37 +183,53 @@ import 'studio_state.dart';
 class Studio extends pulumi.CustomResource {
   /// ARN of the studio.
   late final pulumi.Output<String> arn;
+
   /// Specifies whether the Studio authenticates users using IAM or Amazon Web Services SSO. Valid values are `SSO` or `IAM`.
   late final pulumi.Output<String> authMode;
+
   /// The Amazon S3 location to back up Amazon EMR Studio Workspaces and notebook files.
   late final pulumi.Output<String> defaultS3Location;
+
   /// A detailed description of the Amazon EMR Studio.
   late final pulumi.Output<String?> description;
+
   /// The AWS KMS key identifier (ARN) used to encrypt Amazon EMR Studio workspace and notebook files when backed up to Amazon S3.
   late final pulumi.Output<String?> encryptionKeyArn;
+
   /// The ID of the Amazon EMR Studio Engine security group. The Engine security group allows inbound network traffic from the Workspace security group, and it must be in the same VPC specified by `vpcId`.
   late final pulumi.Output<String> engineSecurityGroupId;
+
   /// The authentication endpoint of your identity provider (IdP). Specify this value when you use IAM authentication and want to let federated users log in to a Studio with the Studio URL and credentials from your IdP. Amazon EMR Studio redirects users to this endpoint to enter credentials.
   late final pulumi.Output<String?> idpAuthUrl;
+
   /// The name that your identity provider (IdP) uses for its RelayState parameter. For example, RelayState or TargetSource. Specify this value when you use IAM authentication and want to let federated users log in to a Studio using the Studio URL. The RelayState parameter differs by IdP.
   late final pulumi.Output<String?> idpRelayStateParameterName;
+
   /// A descriptive name for the Amazon EMR Studio.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The IAM role that the Amazon EMR Studio assumes. The service role provides a way for Amazon EMR Studio to interoperate with other Amazon Web Services services.
   late final pulumi.Output<String> serviceRole;
+
   /// A list of subnet IDs to associate with the Amazon EMR Studio. A Studio can have a maximum of 5 subnets. The subnets must belong to the VPC specified by `vpcId`. Studio users can create a Workspace in any of the specified subnets.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// list of tags to apply to the EMR Cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The unique access URL of the Amazon EMR Studio.
   late final pulumi.Output<String> url;
+
   /// The IAM user role that users and groups assume when logged in to an Amazon EMR Studio. Only specify a User Role when you use Amazon Web Services SSO authentication. The permissions attached to the User Role can be scoped down for each user or group using session policies.
   late final pulumi.Output<String?> userRole;
+
   /// ID of the VPC to associate with the Studio.
   late final pulumi.Output<String> vpcId;
+
   /// The ID of the Amazon EMR Studio Workspace security group. The Workspace security group allows outbound network traffic to resources in the Engine security group, and it must be in the same VPC specified by `vpcId`.
   ///
   /// The following arguments are optional:
@@ -222,16 +239,13 @@ class Studio extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Studio]. {@macro pulumi_emr_studio_studio_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Studio(
-    String name, {
-    StudioArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:emr/studio:Studio',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Studio(String name, {StudioArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:emr/studio:Studio',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     authMode = registerOutput<String>('authMode');
     defaultS3Location = registerOutput<String>('defaultS3Location');
@@ -239,17 +253,39 @@ class Studio extends pulumi.CustomResource {
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
     engineSecurityGroupId = registerOutput<String>('engineSecurityGroupId');
     idpAuthUrl = registerOutput<String?>('idpAuthUrl');
-    idpRelayStateParameterName = registerOutput<String?>('idpRelayStateParameterName');
+    idpRelayStateParameterName = registerOutput<String?>(
+      'idpRelayStateParameterName',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     userRole = registerOutput<String?>('userRole');
     vpcId = registerOutput<String>('vpcId');
-    workspaceSecurityGroupId = registerOutput<String>('workspaceSecurityGroupId');
+    workspaceSecurityGroupId = registerOutput<String>(
+      'workspaceSecurityGroupId',
+    );
   }
 
   /// Gets an existing [Studio] resource's state with the given [name] and [id].
@@ -271,11 +307,11 @@ class Studio extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/studio:Studio',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emr/studio:Studio',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     authMode = registerOutput<String>('authMode');
     defaultS3Location = registerOutput<String>('defaultS3Location');
@@ -283,17 +319,39 @@ class Studio extends pulumi.CustomResource {
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
     engineSecurityGroupId = registerOutput<String>('engineSecurityGroupId');
     idpAuthUrl = registerOutput<String?>('idpAuthUrl');
-    idpRelayStateParameterName = registerOutput<String?>('idpRelayStateParameterName');
+    idpRelayStateParameterName = registerOutput<String?>(
+      'idpRelayStateParameterName',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     userRole = registerOutput<String?>('userRole');
     vpcId = registerOutput<String>('vpcId');
-    workspaceSecurityGroupId = registerOutput<String>('workspaceSecurityGroupId');
+    workspaceSecurityGroupId = registerOutput<String>(
+      'workspaceSecurityGroupId',
+    );
   }
 
   /// Creates a typed reference to an existing [Studio] resource.
@@ -312,16 +370,38 @@ class Studio extends pulumi.CustomResource {
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
     engineSecurityGroupId = registerOutput<String>('engineSecurityGroupId');
     idpAuthUrl = registerOutput<String?>('idpAuthUrl');
-    idpRelayStateParameterName = registerOutput<String?>('idpRelayStateParameterName');
-    this.name = registerOutput<String>('name');
+    idpRelayStateParameterName = registerOutput<String?>(
+      'idpRelayStateParameterName',
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceRole = registerOutput<String>('serviceRole');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     userRole = registerOutput<String?>('userRole');
     vpcId = registerOutput<String>('vpcId');
-    workspaceSecurityGroupId = registerOutput<String>('workspaceSecurityGroupId');
+    workspaceSecurityGroupId = registerOutput<String>(
+      'workspaceSecurityGroupId',
+    );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMageRcmFailback NIC details.
-class InMageRcmFailbackNicDetailsResponse {
+class const InMageRcmFailbackNicDetailsResponse({
   /// The adapter type.
-  final pulumi.Input<String> adapterType;
+  required final pulumi.Input<String> adapterType,
+
   /// The mac address.
-  final pulumi.Input<String> macAddress;
+  required final pulumi.Input<String> macAddress,
+
   /// The network name.
-  final pulumi.Input<String> networkName;
+  required final pulumi.Input<String> networkName,
+
   /// The IP address.
-  final pulumi.Input<String> sourceIpAddress;
-
-  /// Creates a new [InMageRcmFailbackNicDetailsResponse].
-  /// [adapterType] The adapter type.
-  /// [macAddress] The mac address.
-  /// [networkName] The network name.
-  /// [sourceIpAddress] The IP address.
-  const InMageRcmFailbackNicDetailsResponse({
-    required this.adapterType,
-    required this.macAddress,
-    required this.networkName,
-    required this.sourceIpAddress,
-  });
-
+  required final pulumi.Input<String> sourceIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adapterType': adapterType,
@@ -34,12 +25,15 @@ class InMageRcmFailbackNicDetailsResponse {
     };
   }
 
-  factory InMageRcmFailbackNicDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageRcmFailbackNicDetailsResponse(
-      adapterType: pulumi.Input.fromValue(map['adapterType'] as String),
-      macAddress: pulumi.Input.fromValue(map['macAddress'] as String),
-      networkName: pulumi.Input.fromValue(map['networkName'] as String),
-      sourceIpAddress: pulumi.Input.fromValue(map['sourceIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adapterType: pulumi.decodeInput(map['adapterType'], pulumi.decodeString),
+      macAddress: pulumi.decodeInput(map['macAddress'], pulumi.decodeString),
+      networkName: pulumi.decodeInput(map['networkName'], pulumi.decodeString),
+      sourceIpAddress: pulumi.decodeInput(
+        map['sourceIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum UrlFileNameOperator implements pulumi.PulumiEnum<String> {
+enum UrlFileNameOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   equal("Equal"),
   contains("Contains"),
@@ -13,16 +14,17 @@ enum UrlFileNameOperator implements pulumi.PulumiEnum<String> {
   greaterThanOrEqual("GreaterThanOrEqual"),
   regEx("RegEx");
 
-  const UrlFileNameOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UrlFileNameOperator fromValue(String value) {
-    for (final item in UrlFileNameOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UrlFileNameOperator value: $value');
-  }
+  static UrlFileNameOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    "LessThan" => .lessThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThan" => .greaterThan,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "RegEx" => .regEx,
+    _ => throw ArgumentError('Unknown UrlFileNameOperator value: $value'),
+  };
 }

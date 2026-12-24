@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouter.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_router_args_doc}
-class GetRouterArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> router;
-
-  /// Creates a new [GetRouterArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [router] Required.
-  const GetRouterArgs({
-    this.project,
-    required this.region,
-    required this.router,
-  });
-
+class const GetRouterArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> router,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetRouterArgs {
     };
   }
 
-  factory GetRouterArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouterArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      router: pulumi.Input.fromValue(map['router'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      router: pulumi.decodeInput(map['router'], pulumi.decodeString),
     );
   }
 }

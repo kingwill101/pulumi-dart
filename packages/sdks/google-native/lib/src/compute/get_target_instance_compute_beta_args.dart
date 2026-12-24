@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTargetInstance.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_target_instance_compute_beta_args_doc}
-class GetTargetInstanceComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> targetInstance;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetTargetInstanceComputeBetaArgs].
-  /// [project] Optional.
-  /// [targetInstance] Required.
-  /// [zone] Required.
-  const GetTargetInstanceComputeBetaArgs({
-    this.project,
-    required this.targetInstance,
-    required this.zone,
-  });
-
+class const GetTargetInstanceComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> targetInstance,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetTargetInstanceComputeBetaArgs {
     };
   }
 
-  factory GetTargetInstanceComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetInstanceComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetInstance: pulumi.Input.fromValue(map['targetInstance'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      targetInstance: pulumi.decodeInput(
+        map['targetInstance'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

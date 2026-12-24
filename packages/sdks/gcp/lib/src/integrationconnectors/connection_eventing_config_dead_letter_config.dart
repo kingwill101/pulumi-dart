@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionEventingConfigDeadLetterConfig {
+class const ConnectionEventingConfigDeadLetterConfig({
   /// Project which has the topic given.
-  final pulumi.Input<String> projectId;
+  required final pulumi.Input<String> projectId,
+
   /// Topic to push events which couldn't be processed.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [ConnectionEventingConfigDeadLetterConfig].
-  /// [projectId] Project which has the topic given.
-  /// [topic] Topic to push events which couldn't be processed.
-  const ConnectionEventingConfigDeadLetterConfig({
-    required this.projectId,
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectId': projectId,
-      'topic': topic,
-    };
+    return <String, dynamic>{'projectId': projectId, 'topic': topic};
   }
 
-  factory ConnectionEventingConfigDeadLetterConfig.fromMap(Map<String, dynamic> map) {
-    return ConnectionEventingConfigDeadLetterConfig(
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

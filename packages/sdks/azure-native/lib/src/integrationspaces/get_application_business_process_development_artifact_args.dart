@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplicationBusinessProcessDevelopmentArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_integrationspaces_get_application_business_process_development_artifact_args_doc}
-class GetApplicationBusinessProcessDevelopmentArtifactArgs {
+class const GetApplicationBusinessProcessDevelopmentArtifactArgs({
   /// The name of the Application
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The name of the business process development artifact.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the space
-  final pulumi.Input<String> spaceName;
-
-  /// Creates a new [GetApplicationBusinessProcessDevelopmentArtifactArgs].
-  /// [applicationName] The name of the Application
-  /// [name] The name of the business process development artifact.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spaceName] The name of the space
-  const GetApplicationBusinessProcessDevelopmentArtifactArgs({
-    required this.applicationName,
-    required this.name,
-    required this.resourceGroupName,
-    required this.spaceName,
-  });
-
+  required final pulumi.Input<String> spaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -37,12 +28,18 @@ class GetApplicationBusinessProcessDevelopmentArtifactArgs {
     };
   }
 
-  factory GetApplicationBusinessProcessDevelopmentArtifactArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationBusinessProcessDevelopmentArtifactArgs(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spaceName: pulumi.Input.fromValue(map['spaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spaceName: pulumi.decodeInput(map['spaceName'], pulumi.decodeString),
     );
   }
 }

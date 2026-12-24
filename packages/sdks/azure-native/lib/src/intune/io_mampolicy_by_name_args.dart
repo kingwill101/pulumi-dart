@@ -19,16 +19,20 @@ class IoMAMPolicyByNameArgs {
   final pulumi.Input<String?>? fileEncryptionLevel;
   final pulumi.Input<String?>? fileSharingSaveAs;
   final pulumi.Input<String> friendlyName;
+
   /// Location hostName for the tenant
   final pulumi.Input<String> hostName;
+
   /// Resource Location
   final pulumi.Input<String?>? location;
   final pulumi.Input<String?>? managedBrowser;
   final pulumi.Input<String?>? offlineWipeTimeout;
   final pulumi.Input<String?>? pin;
   final pulumi.Input<int?>? pinNumRetry;
+
   /// Unique name for the policy
   final pulumi.Input<String?>? policyName;
+
   /// Resource Tags
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<String?>? touchId;
@@ -55,7 +59,7 @@ class IoMAMPolicyByNameArgs {
   /// [policyName] Unique name for the policy
   /// [tags] Resource Tags
   /// [touchId] Optional.
-  IoMAMPolicyByNameArgs({
+  new({
     this.accessRecheckOfflineTimeout,
     this.accessRecheckOnlineTimeout,
     pulumi.Input<String?>? appSharingFromLevel,
@@ -77,7 +81,20 @@ class IoMAMPolicyByNameArgs {
     this.policyName,
     this.tags,
     pulumi.Input<String?>? touchId,
-  }) : appSharingFromLevel = appSharingFromLevel ?? pulumi.Input.fromValue('none'), appSharingToLevel = appSharingToLevel ?? pulumi.Input.fromValue('none'), authentication = authentication ?? pulumi.Input.fromValue('required'), clipboardSharingLevel = clipboardSharingLevel ?? pulumi.Input.fromValue('blocked'), dataBackup = dataBackup ?? pulumi.Input.fromValue('allow'), deviceCompliance = deviceCompliance ?? pulumi.Input.fromValue('enable'), fileEncryptionLevel = fileEncryptionLevel ?? pulumi.Input.fromValue('deviceLocked'), fileSharingSaveAs = fileSharingSaveAs ?? pulumi.Input.fromValue('allow'), managedBrowser = managedBrowser ?? pulumi.Input.fromValue('required'), pin = pin ?? pulumi.Input.fromValue('required'), touchId = touchId ?? pulumi.Input.fromValue('enable');
+  }) : appSharingFromLevel =
+           appSharingFromLevel ?? pulumi.Input.fromValue('none'),
+       appSharingToLevel = appSharingToLevel ?? pulumi.Input.fromValue('none'),
+       authentication = authentication ?? pulumi.Input.fromValue('required'),
+       clipboardSharingLevel =
+           clipboardSharingLevel ?? pulumi.Input.fromValue('blocked'),
+       dataBackup = dataBackup ?? pulumi.Input.fromValue('allow'),
+       deviceCompliance = deviceCompliance ?? pulumi.Input.fromValue('enable'),
+       fileEncryptionLevel =
+           fileEncryptionLevel ?? pulumi.Input.fromValue('deviceLocked'),
+       fileSharingSaveAs = fileSharingSaveAs ?? pulumi.Input.fromValue('allow'),
+       managedBrowser = managedBrowser ?? pulumi.Input.fromValue('required'),
+       pin = pin ?? pulumi.Input.fromValue('required'),
+       touchId = touchId ?? pulumi.Input.fromValue('enable');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -105,29 +122,83 @@ class IoMAMPolicyByNameArgs {
     };
   }
 
-  factory IoMAMPolicyByNameArgs.fromMap(Map<String, dynamic> map) {
-    return IoMAMPolicyByNameArgs(
-      accessRecheckOfflineTimeout: (() { final guardedValue = map['accessRecheckOfflineTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accessRecheckOnlineTimeout: (() { final guardedValue = map['accessRecheckOnlineTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appSharingFromLevel: (() { final guardedValue = map['appSharingFromLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appSharingToLevel: (() { final guardedValue = map['appSharingToLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clipboardSharingLevel: (() { final guardedValue = map['clipboardSharingLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataBackup: (() { final guardedValue = map['dataBackup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceCompliance: (() { final guardedValue = map['deviceCompliance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileEncryptionLevel: (() { final guardedValue = map['fileEncryptionLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileSharingSaveAs: (() { final guardedValue = map['fileSharingSaveAs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      friendlyName: pulumi.Input.fromValue(map['friendlyName'] as String),
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedBrowser: (() { final guardedValue = map['managedBrowser']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      offlineWipeTimeout: (() { final guardedValue = map['offlineWipeTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pin: (() { final guardedValue = map['pin']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pinNumRetry: (() { final guardedValue = map['pinNumRetry']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      touchId: (() { final guardedValue = map['touchId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessRecheckOfflineTimeout: pulumi.decodeOptionalInput(
+        map['accessRecheckOfflineTimeout'],
+        pulumi.decodeString,
+      ),
+      accessRecheckOnlineTimeout: pulumi.decodeOptionalInput(
+        map['accessRecheckOnlineTimeout'],
+        pulumi.decodeString,
+      ),
+      appSharingFromLevel: pulumi.decodeOptionalInput(
+        map['appSharingFromLevel'],
+        pulumi.decodeString,
+      ),
+      appSharingToLevel: pulumi.decodeOptionalInput(
+        map['appSharingToLevel'],
+        pulumi.decodeString,
+      ),
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        pulumi.decodeString,
+      ),
+      clipboardSharingLevel: pulumi.decodeOptionalInput(
+        map['clipboardSharingLevel'],
+        pulumi.decodeString,
+      ),
+      dataBackup: pulumi.decodeOptionalInput(
+        map['dataBackup'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      deviceCompliance: pulumi.decodeOptionalInput(
+        map['deviceCompliance'],
+        pulumi.decodeString,
+      ),
+      fileEncryptionLevel: pulumi.decodeOptionalInput(
+        map['fileEncryptionLevel'],
+        pulumi.decodeString,
+      ),
+      fileSharingSaveAs: pulumi.decodeOptionalInput(
+        map['fileSharingSaveAs'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      managedBrowser: pulumi.decodeOptionalInput(
+        map['managedBrowser'],
+        pulumi.decodeString,
+      ),
+      offlineWipeTimeout: pulumi.decodeOptionalInput(
+        map['offlineWipeTimeout'],
+        pulumi.decodeString,
+      ),
+      pin: pulumi.decodeOptionalInput(map['pin'], pulumi.decodeString),
+      pinNumRetry: pulumi.decodeOptionalInput(
+        map['pinNumRetry'],
+        pulumi.decodeInt,
+      ),
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      touchId: pulumi.decodeOptionalInput(map['touchId'], pulumi.decodeString),
     );
   }
 }

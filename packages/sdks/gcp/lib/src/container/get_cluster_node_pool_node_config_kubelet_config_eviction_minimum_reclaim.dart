@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim {
+class const GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim({
   /// Defines percentage of minimum reclaim for imagefs.available.
-  final pulumi.Input<String> imagefsAvailable;
+  required final pulumi.Input<String> imagefsAvailable,
+
   /// Defines percentage of minimum reclaim for imagefs.inodesFree.
-  final pulumi.Input<String> imagefsInodesFree;
+  required final pulumi.Input<String> imagefsInodesFree,
+
   /// Defines percentage of minimum reclaim for memory.available.
-  final pulumi.Input<String> memoryAvailable;
+  required final pulumi.Input<String> memoryAvailable,
+
   /// Defines percentage of minimum reclaim for nodefs.available.
-  final pulumi.Input<String> nodefsAvailable;
+  required final pulumi.Input<String> nodefsAvailable,
+
   /// Defines percentage of minimum reclaim for nodefs.inodesFree.
-  final pulumi.Input<String> nodefsInodesFree;
+  required final pulumi.Input<String> nodefsInodesFree,
+
   /// Defines percentage of minimum reclaim for pid.available.
-  final pulumi.Input<String> pidAvailable;
-
-  /// Creates a new [GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim].
-  /// [imagefsAvailable] Defines percentage of minimum reclaim for imagefs.available.
-  /// [imagefsInodesFree] Defines percentage of minimum reclaim for imagefs.inodesFree.
-  /// [memoryAvailable] Defines percentage of minimum reclaim for memory.available.
-  /// [nodefsAvailable] Defines percentage of minimum reclaim for nodefs.available.
-  /// [nodefsInodesFree] Defines percentage of minimum reclaim for nodefs.inodesFree.
-  /// [pidAvailable] Defines percentage of minimum reclaim for pid.available.
-  const GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim({
-    required this.imagefsAvailable,
-    required this.imagefsInodesFree,
-    required this.memoryAvailable,
-    required this.nodefsAvailable,
-    required this.nodefsInodesFree,
-    required this.pidAvailable,
-  });
-
+  required final pulumi.Input<String> pidAvailable,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imagefsAvailable': imagefsAvailable,
@@ -43,14 +32,32 @@ class GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim {
     };
   }
 
-  factory GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolNodeConfigKubeletConfigEvictionMinimumReclaim(
-      imagefsAvailable: pulumi.Input.fromValue(map['imagefsAvailable'] as String),
-      imagefsInodesFree: pulumi.Input.fromValue(map['imagefsInodesFree'] as String),
-      memoryAvailable: pulumi.Input.fromValue(map['memoryAvailable'] as String),
-      nodefsAvailable: pulumi.Input.fromValue(map['nodefsAvailable'] as String),
-      nodefsInodesFree: pulumi.Input.fromValue(map['nodefsInodesFree'] as String),
-      pidAvailable: pulumi.Input.fromValue(map['pidAvailable'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imagefsAvailable: pulumi.decodeInput(
+        map['imagefsAvailable'],
+        pulumi.decodeString,
+      ),
+      imagefsInodesFree: pulumi.decodeInput(
+        map['imagefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      memoryAvailable: pulumi.decodeInput(
+        map['memoryAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsAvailable: pulumi.decodeInput(
+        map['nodefsAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsInodesFree: pulumi.decodeInput(
+        map['nodefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      pidAvailable: pulumi.decodeInput(
+        map['pidAvailable'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

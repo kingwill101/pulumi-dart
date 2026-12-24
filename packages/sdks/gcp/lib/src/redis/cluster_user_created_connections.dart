@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_user_created_connections_args.dart';
 import 'cluster_user_created_connections_cluster_endpoint.dart';
 import 'cluster_user_created_connections_state.dart';
@@ -2196,7 +2197,9 @@ import 'cluster_user_created_connections_state.dart';
 class ClusterUserCreatedConnections extends pulumi.CustomResource {
   /// A list of cluster endpoints
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterUserCreatedConnectionsClusterEndpoint>?> clusterEndpoints;
+  late final pulumi.Output<List<ClusterUserCreatedConnectionsClusterEndpoint>?>
+  clusterEndpoints;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2204,11 +2207,14 @@ class ClusterUserCreatedConnections extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the Redis cluster these endpoints should be added to.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the region of the Redis cluster these endpoints should be added to.
   late final pulumi.Output<String> region;
 
@@ -2221,12 +2227,22 @@ class ClusterUserCreatedConnections extends pulumi.CustomResource {
     ClusterUserCreatedConnectionsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/clusterUserCreatedConnections:ClusterUserCreatedConnections',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    clusterEndpoints = registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterUserCreatedConnectionsClusterEndpoint>(guardedValue, (value) => ClusterUserCreatedConnectionsClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:redis/clusterUserCreatedConnections:ClusterUserCreatedConnections',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    clusterEndpoints =
+        registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>(
+          'clusterEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterUserCreatedConnectionsClusterEndpoint.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -2252,12 +2268,22 @@ class ClusterUserCreatedConnections extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/clusterUserCreatedConnections:ClusterUserCreatedConnections',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    clusterEndpoints = registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterUserCreatedConnectionsClusterEndpoint>(guardedValue, (value) => ClusterUserCreatedConnectionsClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:redis/clusterUserCreatedConnections:ClusterUserCreatedConnections',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    clusterEndpoints =
+        registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>(
+          'clusterEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterUserCreatedConnectionsClusterEndpoint.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -2273,9 +2299,19 @@ class ClusterUserCreatedConnections extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    clusterEndpoints = registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterUserCreatedConnectionsClusterEndpoint>(guardedValue, (value) => ClusterUserCreatedConnectionsClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterEndpoints =
+        registerOutput<List<ClusterUserCreatedConnectionsClusterEndpoint>?>(
+          'clusterEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterUserCreatedConnectionsClusterEndpoint.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

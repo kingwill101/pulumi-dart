@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterEnterpriseConfig {
+class const GetClusterEnterpriseConfig({
   /// Indicates the effective cluster tier. Available options include STANDARD and ENTERPRISE.
-  final pulumi.Input<String> clusterTier;
+  required final pulumi.Input<String> clusterTier,
+
   /// Indicates the desired cluster tier. Available options include STANDARD and ENTERPRISE.
-  final pulumi.Input<String> desiredTier;
-
-  /// Creates a new [GetClusterEnterpriseConfig].
-  /// [clusterTier] Indicates the effective cluster tier. Available options include STANDARD and ENTERPRISE.
-  /// [desiredTier] Indicates the desired cluster tier. Available options include STANDARD and ENTERPRISE.
-  const GetClusterEnterpriseConfig({
-    required this.clusterTier,
-    required this.desiredTier,
-  });
-
+  required final pulumi.Input<String> desiredTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterTier': clusterTier,
@@ -23,10 +16,10 @@ class GetClusterEnterpriseConfig {
     };
   }
 
-  factory GetClusterEnterpriseConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterEnterpriseConfig(
-      clusterTier: pulumi.Input.fromValue(map['clusterTier'] as String),
-      desiredTier: pulumi.Input.fromValue(map['desiredTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterTier: pulumi.decodeInput(map['clusterTier'], pulumi.decodeString),
+      desiredTier: pulumi.decodeInput(map['desiredTier'], pulumi.decodeString),
     );
   }
 }

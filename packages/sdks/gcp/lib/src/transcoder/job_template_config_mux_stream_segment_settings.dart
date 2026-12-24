@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobTemplateConfigMuxStreamSegmentSettings {
+class const JobTemplateConfigMuxStreamSegmentSettings({
   /// Duration of the segments in seconds. The default is `6.0s`.
-  final pulumi.Input<String?>? segmentDuration;
-
-  /// Creates a new [JobTemplateConfigMuxStreamSegmentSettings].
-  /// [segmentDuration] Duration of the segments in seconds. The default is `6.0s`.
-  const JobTemplateConfigMuxStreamSegmentSettings({
-    this.segmentDuration,
-  });
-
+  final pulumi.Input<String?>? segmentDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'segmentDuration': ?segmentDuration,
-    };
+    return <String, dynamic>{'segmentDuration': ?segmentDuration};
   }
 
-  factory JobTemplateConfigMuxStreamSegmentSettings.fromMap(Map<String, dynamic> map) {
-    return JobTemplateConfigMuxStreamSegmentSettings(
-      segmentDuration: (() { final guardedValue = map['segmentDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      segmentDuration: pulumi.decodeOptionalInput(
+        map['segmentDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

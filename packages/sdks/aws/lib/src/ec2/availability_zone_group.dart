@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'availability_zone_group_args.dart';
 import 'availability_zone_group_state.dart';
 
@@ -129,8 +130,10 @@ import 'availability_zone_group_state.dart';
 class AvailabilityZoneGroup extends pulumi.CustomResource {
   /// Name of the Availability Zone Group.
   late final pulumi.Output<String> groupName;
+
   /// Indicates whether to enable or disable Availability Zone Group. Valid values: `opted-in` or `not-opted-in`.
   late final pulumi.Output<String> optInStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -143,11 +146,11 @@ class AvailabilityZoneGroup extends pulumi.CustomResource {
     AvailabilityZoneGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/availabilityZoneGroup:AvailabilityZoneGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/availabilityZoneGroup:AvailabilityZoneGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     groupName = registerOutput<String>('groupName');
     optInStatus = registerOutput<String>('optInStatus');
     region = registerOutput<String>('region');
@@ -172,11 +175,11 @@ class AvailabilityZoneGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/availabilityZoneGroup:AvailabilityZoneGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/availabilityZoneGroup:AvailabilityZoneGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     groupName = registerOutput<String>('groupName');
     optInStatus = registerOutput<String>('optInStatus');
     region = registerOutput<String>('region');

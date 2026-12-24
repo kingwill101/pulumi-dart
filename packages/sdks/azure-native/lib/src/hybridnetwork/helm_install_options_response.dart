@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The helm deployment install options
-class HelmInstallOptionsResponse {
+class const HelmInstallOptionsResponse({
   /// The helm deployment atomic options
-  final pulumi.Input<String?>? atomic;
+  final pulumi.Input<String?>? atomic,
+
   /// The helm deployment timeout options
-  final pulumi.Input<String?>? timeout;
+  final pulumi.Input<String?>? timeout,
+
   /// The helm deployment wait options
-  final pulumi.Input<String?>? wait;
-
-  /// Creates a new [HelmInstallOptionsResponse].
-  /// [atomic] The helm deployment atomic options
-  /// [timeout] The helm deployment timeout options
-  /// [wait] The helm deployment wait options
-  const HelmInstallOptionsResponse({
-    this.atomic,
-    this.timeout,
-    this.wait,
-  });
-
+  final pulumi.Input<String?>? wait,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'atomic': ?atomic,
@@ -29,11 +21,11 @@ class HelmInstallOptionsResponse {
     };
   }
 
-  factory HelmInstallOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return HelmInstallOptionsResponse(
-      atomic: (() { final guardedValue = map['atomic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      wait: (() { final guardedValue = map['wait']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      atomic: pulumi.decodeOptionalInput(map['atomic'], pulumi.decodeString),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeString),
+      wait: pulumi.decodeOptionalInput(map['wait'], pulumi.decodeString),
     );
   }
 }

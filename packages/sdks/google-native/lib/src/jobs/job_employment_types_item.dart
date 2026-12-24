@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum JobEmploymentTypesItem implements pulumi.PulumiEnum<String> {
+enum JobEmploymentTypesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   employmentTypeUnspecified("EMPLOYMENT_TYPE_UNSPECIFIED"),
   fullTime("FULL_TIME"),
   partTime("PART_TIME"),
@@ -13,16 +14,18 @@ enum JobEmploymentTypesItem implements pulumi.PulumiEnum<String> {
   flyInFlyOut("FLY_IN_FLY_OUT"),
   otherEmploymentType("OTHER_EMPLOYMENT_TYPE");
 
-  const JobEmploymentTypesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobEmploymentTypesItem fromValue(String value) {
-    for (final item in JobEmploymentTypesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobEmploymentTypesItem value: $value');
-  }
+  static JobEmploymentTypesItem fromValue(String value) => switch (value) {
+    "EMPLOYMENT_TYPE_UNSPECIFIED" => .employmentTypeUnspecified,
+    "FULL_TIME" => .fullTime,
+    "PART_TIME" => .partTime,
+    "CONTRACTOR" => .contractor,
+    "CONTRACT_TO_HIRE" => .contractToHire,
+    "TEMPORARY" => .temporary,
+    "INTERN" => .intern,
+    "VOLUNTEER" => .volunteer,
+    "PER_DIEM" => .perDiem,
+    "FLY_IN_FLY_OUT" => .flyInFlyOut,
+    "OTHER_EMPLOYMENT_TYPE" => .otherEmploymentType,
+    _ => throw ArgumentError('Unknown JobEmploymentTypesItem value: $value'),
+  };
 }

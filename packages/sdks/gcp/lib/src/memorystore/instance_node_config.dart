@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceNodeConfig {
+class const InstanceNodeConfig({
   /// (Output)
   /// Output only. Memory size in GB of the node.
-  final pulumi.Input<double?>? sizeGb;
-
-  /// Creates a new [InstanceNodeConfig].
-  /// [sizeGb] (Output)
-  const InstanceNodeConfig({
-    this.sizeGb,
-  });
-
+  final pulumi.Input<double?>? sizeGb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sizeGb': ?sizeGb,
-    };
+    return <String, dynamic>{'sizeGb': ?sizeGb};
   }
 
-  factory InstanceNodeConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceNodeConfig(
-      sizeGb: (() { final guardedValue = map['sizeGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sizeGb: pulumi.decodeOptionalInput(map['sizeGb'], pulumi.decodeNumber),
     );
   }
 }

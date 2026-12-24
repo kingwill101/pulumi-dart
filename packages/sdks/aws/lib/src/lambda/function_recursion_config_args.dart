@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FunctionRecursionConfig.
 /// {@endtemplate}
 /// {@macro pulumi_lambda_function_recursion_config_function_recursion_config_args_doc}
-class FunctionRecursionConfigArgs {
+class const FunctionRecursionConfigArgs({
   /// Name of the Lambda function.
-  final pulumi.Input<String> functionName;
+  required final pulumi.Input<String> functionName,
+
   /// Lambda function recursion configuration. Valid values are `Allow` or `Terminate`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> recursiveLoop;
+  required final pulumi.Input<String> recursiveLoop,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [FunctionRecursionConfigArgs].
-  /// [functionName] Name of the Lambda function.
-  /// [recursiveLoop] Lambda function recursion configuration. Valid values are `Allow` or `Terminate`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const FunctionRecursionConfigArgs({
-    required this.functionName,
-    required this.recursiveLoop,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionName': functionName,
@@ -34,11 +26,17 @@ class FunctionRecursionConfigArgs {
     };
   }
 
-  factory FunctionRecursionConfigArgs.fromMap(Map<String, dynamic> map) {
-    return FunctionRecursionConfigArgs(
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
-      recursiveLoop: pulumi.Input.fromValue(map['recursiveLoop'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      recursiveLoop: pulumi.decodeInput(
+        map['recursiveLoop'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

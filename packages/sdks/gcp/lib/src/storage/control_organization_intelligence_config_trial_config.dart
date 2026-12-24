@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ControlOrganizationIntelligenceConfigTrialConfig {
+class const ControlOrganizationIntelligenceConfigTrialConfig({
   /// (Output)
   /// The time at which the trial expires.
-  final pulumi.Input<String?>? expireTime;
-
-  /// Creates a new [ControlOrganizationIntelligenceConfigTrialConfig].
-  /// [expireTime] (Output)
-  const ControlOrganizationIntelligenceConfigTrialConfig({
-    this.expireTime,
-  });
-
+  final pulumi.Input<String?>? expireTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expireTime': ?expireTime,
-    };
+    return <String, dynamic>{'expireTime': ?expireTime};
   }
 
-  factory ControlOrganizationIntelligenceConfigTrialConfig.fromMap(Map<String, dynamic> map) {
-    return ControlOrganizationIntelligenceConfigTrialConfig(
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expireTime: pulumi.decodeOptionalInput(
+        map['expireTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

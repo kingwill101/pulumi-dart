@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTagTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_v1beta1_get_tag_template_datacatalog_v1beta1_args_doc}
-class GetTagTemplateDatacatalogV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tagTemplateId;
-
-  /// Creates a new [GetTagTemplateDatacatalogV1beta1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [tagTemplateId] Required.
-  const GetTagTemplateDatacatalogV1beta1Args({
-    required this.location,
-    this.project,
-    required this.tagTemplateId,
-  });
-
+class const GetTagTemplateDatacatalogV1beta1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tagTemplateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetTagTemplateDatacatalogV1beta1Args {
     };
   }
 
-  factory GetTagTemplateDatacatalogV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetTagTemplateDatacatalogV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tagTemplateId: pulumi.Input.fromValue(map['tagTemplateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tagTemplateId: pulumi.decodeInput(
+        map['tagTemplateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

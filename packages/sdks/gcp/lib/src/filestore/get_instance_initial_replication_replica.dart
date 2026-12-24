@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceInitialReplicationReplica {
+class const GetInstanceInitialReplicationReplica({
   /// The peer instance.
-  final pulumi.Input<String> peerInstance;
-
-  /// Creates a new [GetInstanceInitialReplicationReplica].
-  /// [peerInstance] The peer instance.
-  const GetInstanceInitialReplicationReplica({
-    required this.peerInstance,
-  });
-
+  required final pulumi.Input<String> peerInstance,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'peerInstance': peerInstance,
-    };
+    return <String, dynamic>{'peerInstance': peerInstance};
   }
 
-  factory GetInstanceInitialReplicationReplica.fromMap(Map<String, dynamic> map) {
-    return GetInstanceInitialReplicationReplica(
-      peerInstance: pulumi.Input.fromValue(map['peerInstance'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peerInstance: pulumi.decodeInput(
+        map['peerInstance'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

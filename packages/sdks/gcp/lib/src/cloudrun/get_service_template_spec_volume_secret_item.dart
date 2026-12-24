@@ -2,44 +2,32 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceTemplateSpecVolumeSecretItem {
+class const GetServiceTemplateSpecVolumeSecretItem({
   /// The Cloud Secret Manager secret version.
   /// Can be 'latest' for the latest value or an integer for a specific version.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Mode bits to use on this file, must be a value between 0000 and 0777. If
   /// not specified, the volume defaultMode will be used. This might be in
   /// conflict with other options that affect the file mode, like fsGroup, and
   /// the result can be other mode bits set.
-  final pulumi.Input<int> mode;
+  required final pulumi.Input<int> mode,
+
   /// The relative path of the file to map the key to.
   /// May not be an absolute path.
   /// May not contain the path element '..'.
   /// May not start with the string '..'.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [GetServiceTemplateSpecVolumeSecretItem].
-  /// [key] The Cloud Secret Manager secret version.
-  /// [mode] Mode bits to use on this file, must be a value between 0000 and 0777. If
-  /// [path] The relative path of the file to map the key to.
-  const GetServiceTemplateSpecVolumeSecretItem({
-    required this.key,
-    required this.mode,
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'mode': mode,
-      'path': path,
-    };
+    return <String, dynamic>{'key': key, 'mode': mode, 'path': path};
   }
 
-  factory GetServiceTemplateSpecVolumeSecretItem.fromMap(Map<String, dynamic> map) {
-    return GetServiceTemplateSpecVolumeSecretItem(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      mode: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['mode'])),
-      path: pulumi.Input.fromValue(map['path'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeInt),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThemeConfigurationSheetTileLayoutGutter {
+class const ThemeConfigurationSheetTileLayoutGutter({
   /// Whether to display a gutter space between sheet tiles.
-  final pulumi.Input<bool?>? show;
-
-  /// Creates a new [ThemeConfigurationSheetTileLayoutGutter].
-  /// [show] Whether to display a gutter space between sheet tiles.
-  const ThemeConfigurationSheetTileLayoutGutter({
-    this.show,
-  });
-
+  final pulumi.Input<bool?>? show,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'show': ?show,
-    };
+    return <String, dynamic>{'show': ?show};
   }
 
-  factory ThemeConfigurationSheetTileLayoutGutter.fromMap(Map<String, dynamic> map) {
-    return ThemeConfigurationSheetTileLayoutGutter(
-      show: (() { final guardedValue = map['show']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      show: pulumi.decodeOptionalInput(map['show'], pulumi.decodeBool),
     );
   }
 }

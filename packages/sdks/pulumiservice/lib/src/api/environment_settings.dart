@@ -1,10 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_settings_args.dart';
 
 /// Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
 class EnvironmentSettings extends pulumi.CustomResource {
   /// Whether the environment is protected from deletion.
   late final pulumi.Output<bool> deletionProtected;
+
   /// The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
   late final pulumi.Output<dynamic> secretRotation;
 
@@ -17,12 +19,12 @@ class EnvironmentSettings extends pulumi.CustomResource {
     EnvironmentSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/esc:EnvironmentSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-          additionalSecretOutputs: const ['secretRotation'],
-        ) {
+         'pulumiservice:api/esc:EnvironmentSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+         additionalSecretOutputs: const ['secretRotation'],
+       ) {
     deletionProtected = registerOutput<bool>('deletionProtected');
     secretRotation = registerOutput<dynamic>('secretRotation', isSecret: true);
   }
@@ -34,7 +36,7 @@ class EnvironmentSettings extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secretRotation'],
+        additionalSecretOutputs: const ['secretRotation'],
         isResourceReference: true,
       ) {
     deletionProtected = registerOutput<bool>('deletionProtected');

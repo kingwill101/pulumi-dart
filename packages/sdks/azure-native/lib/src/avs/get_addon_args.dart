@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAddon.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_addon_args_doc}
-class GetAddonArgs {
+class const GetAddonArgs({
   /// Name of the addon.
-  final pulumi.Input<String> addonName;
+  required final pulumi.Input<String> addonName,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAddonArgs].
-  /// [addonName] Name of the addon.
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAddonArgs({
-    required this.addonName,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonName': addonName,
@@ -32,11 +24,17 @@ class GetAddonArgs {
     };
   }
 
-  factory GetAddonArgs.fromMap(Map<String, dynamic> map) {
-    return GetAddonArgs(
-      addonName: pulumi.Input.fromValue(map['addonName'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonName: pulumi.decodeInput(map['addonName'], pulumi.decodeString),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

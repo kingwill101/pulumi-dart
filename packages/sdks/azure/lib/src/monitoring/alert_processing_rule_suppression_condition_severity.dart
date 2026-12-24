@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertProcessingRuleSuppressionConditionSeverity {
+class const AlertProcessingRuleSuppressionConditionSeverity({
   /// The operator for a given condition. Possible values are `Equals` and `NotEquals`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// Specifies list of values to match for a given condition. Possible values are `Sev0`, `Sev1`, `Sev2`, `Sev3`, and `Sev4`.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [AlertProcessingRuleSuppressionConditionSeverity].
-  /// [operator] The operator for a given condition. Possible values are `Equals` and `NotEquals`.
-  /// [values] Specifies list of values to match for a given condition. Possible values are `Sev0`, `Sev1`, `Sev2`, `Sev3`, and `Sev4`.
-  const AlertProcessingRuleSuppressionConditionSeverity({
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'values': values,
-    };
+    return <String, dynamic>{'operator': operator, 'values': values};
   }
 
-  factory AlertProcessingRuleSuppressionConditionSeverity.fromMap(Map<String, dynamic> map) {
-    return AlertProcessingRuleSuppressionConditionSeverity(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

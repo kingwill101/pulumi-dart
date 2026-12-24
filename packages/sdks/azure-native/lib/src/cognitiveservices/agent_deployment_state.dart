@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the current operational state of the deployment (and, intrinsically, of the comprising agents).
-enum AgentDeploymentState implements pulumi.PulumiEnum<String> {
+enum AgentDeploymentState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   starting("Starting"),
   running("Running"),
   stopping("Stopping"),
@@ -11,16 +12,15 @@ enum AgentDeploymentState implements pulumi.PulumiEnum<String> {
   deleted("Deleted"),
   updating("Updating");
 
-  const AgentDeploymentState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AgentDeploymentState fromValue(String value) {
-    for (final item in AgentDeploymentState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AgentDeploymentState value: $value');
-  }
+  static AgentDeploymentState fromValue(String value) => switch (value) {
+    "Starting" => .starting,
+    "Running" => .running,
+    "Stopping" => .stopping,
+    "Stopped" => .stopped,
+    "Failed" => .failed,
+    "Deleting" => .deleting,
+    "Deleted" => .deleted,
+    "Updating" => .updating,
+    _ => throw ArgumentError('Unknown AgentDeploymentState value: $value'),
+  };
 }

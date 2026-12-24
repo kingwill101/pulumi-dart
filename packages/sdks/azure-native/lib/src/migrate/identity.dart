@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the MSI properties of the Move Collection.
-class Identity {
+class const Identity({
   /// Gets or sets the principal id.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// Gets or sets the tenant id.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The type of identity used for the resource mover service.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [Identity].
-  /// [principalId] Gets or sets the principal id.
-  /// [tenantId] Gets or sets the tenant id.
-  /// [type] The type of identity used for the resource mover service.
-  const Identity({
-    this.principalId,
-    this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -29,11 +21,17 @@ class Identity {
     };
   }
 
-  factory Identity.fromMap(Map<String, dynamic> map) {
-    return Identity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

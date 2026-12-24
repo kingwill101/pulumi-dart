@@ -1,33 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_input_attachment_input_settings_audio_selector_selector_settings.dart';
 
-class ChannelInputAttachmentInputSettingsAudioSelector {
+class const ChannelInputAttachmentInputSettingsAudioSelector({
   /// Name of the audio selector.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Audio selector settings. See `audio_selector.selector_settings` Block for details.
-  final pulumi.Input<ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings?>? selectorSettings;
-
-  /// Creates a new [ChannelInputAttachmentInputSettingsAudioSelector].
-  /// [name] Name of the audio selector.
-  /// [selectorSettings] Audio selector settings. See `audio_selector.selector_settings` Block for details.
-  const ChannelInputAttachmentInputSettingsAudioSelector({
-    required this.name,
-    this.selectorSettings,
-  });
-
+  final pulumi.Input<
+    ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings?
+  >?
+  selectorSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
-      'selectorSettings': ?pulumi.Input.mapOptionalInputValue<ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings, Map<String, dynamic>>(selectorSettings, (value) => value.toMap()),
+      'selectorSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings,
+            Map<String, dynamic>
+          >(selectorSettings, (value) => value.toMap()),
     };
   }
 
-  factory ChannelInputAttachmentInputSettingsAudioSelector.fromMap(Map<String, dynamic> map) {
-    return ChannelInputAttachmentInputSettingsAudioSelector(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      selectorSettings: (() { final guardedValue = map['selectorSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      selectorSettings: pulumi.decodeOptionalObjectInput(
+        map['selectorSettings'],
+        ChannelInputAttachmentInputSettingsAudioSelectorSelectorSettings
+            .fromMap,
+      ),
     );
   }
 }

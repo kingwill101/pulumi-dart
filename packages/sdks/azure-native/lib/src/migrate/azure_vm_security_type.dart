@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Vm Security Type
-enum AzureVmSecurityType implements pulumi.PulumiEnum<String> {
+enum AzureVmSecurityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   standard("Standard"),
   tVM("TVM"),
   cVM("CVM");
 
-  const AzureVmSecurityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureVmSecurityType fromValue(String value) {
-    for (final item in AzureVmSecurityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureVmSecurityType value: $value');
-  }
+  static AzureVmSecurityType fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Standard" => .standard,
+    "TVM" => .tVM,
+    "CVM" => .cVM,
+    _ => throw ArgumentError('Unknown AzureVmSecurityType value: $value'),
+  };
 }

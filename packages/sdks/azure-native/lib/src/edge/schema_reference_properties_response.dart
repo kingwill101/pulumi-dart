@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schema Reference Properties
-class SchemaReferencePropertiesResponse {
+class const SchemaReferencePropertiesResponse({
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Schema Id of schema reference
-  final pulumi.Input<String> schemaId;
-
-  /// Creates a new [SchemaReferencePropertiesResponse].
-  /// [provisioningState] Provisioning state of resource
-  /// [schemaId] Schema Id of schema reference
-  const SchemaReferencePropertiesResponse({
-    required this.provisioningState,
-    required this.schemaId,
-  });
-
+  required final pulumi.Input<String> schemaId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -24,10 +17,13 @@ class SchemaReferencePropertiesResponse {
     };
   }
 
-  factory SchemaReferencePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SchemaReferencePropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
     );
   }
 }

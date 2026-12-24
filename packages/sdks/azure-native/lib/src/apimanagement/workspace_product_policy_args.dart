@@ -9,16 +9,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class WorkspaceProductPolicyArgs {
   /// Format of the policyContent.
   final pulumi.Input<dynamic>? format;
+
   /// The identifier of the Policy.
   final pulumi.Input<String?>? policyId;
+
   /// Product identifier. Must be unique in the current API Management service instance.
   final pulumi.Input<String> productId;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// The name of the API Management service.
   final pulumi.Input<String> serviceName;
+
   /// Contents of the Policy as defined by the format.
   final pulumi.Input<String> value;
+
   /// Workspace identifier. Must be unique in the current API Management service instance.
   final pulumi.Input<String> workspaceId;
 
@@ -30,7 +36,7 @@ class WorkspaceProductPolicyArgs {
   /// [serviceName] The name of the API Management service.
   /// [value] Contents of the Policy as defined by the format.
   /// [workspaceId] Workspace identifier. Must be unique in the current API Management service instance.
-  WorkspaceProductPolicyArgs({
+  new({
     pulumi.Input<dynamic>? format,
     this.policyId,
     required this.productId,
@@ -52,15 +58,21 @@ class WorkspaceProductPolicyArgs {
     };
   }
 
-  factory WorkspaceProductPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceProductPolicyArgs(
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      format: pulumi.decodeOptionalInput(map['format'], (value) => value),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

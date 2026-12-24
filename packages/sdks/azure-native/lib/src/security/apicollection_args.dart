@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for APICollection.
 /// {@endtemplate}
 /// {@macro pulumi_security_apicollection_args_doc}
-class APICollectionArgs {
+class const APICollectionArgs({
   /// A string representing the apiCollections resource within the Microsoft.Security provider namespace. This string matches the Azure API Management API name.
-  final pulumi.Input<String?>? apiCollectionId;
+  final pulumi.Input<String?>? apiCollectionId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [APICollectionArgs].
-  /// [apiCollectionId] A string representing the apiCollections resource within the Microsoft.Security provider namespace. This string matches the Azure API Management API name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const APICollectionArgs({
-    this.apiCollectionId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiCollectionId': ?apiCollectionId,
@@ -32,11 +24,17 @@ class APICollectionArgs {
     };
   }
 
-  factory APICollectionArgs.fromMap(Map<String, dynamic> map) {
-    return APICollectionArgs(
-      apiCollectionId: (() { final guardedValue = map['apiCollectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiCollectionId: pulumi.decodeOptionalInput(
+        map['apiCollectionId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

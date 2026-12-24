@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Protocol over which communication will happen over this endpoint
-enum Protocol implements pulumi.PulumiEnum<String> {
+enum Protocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tcp("tcp"),
   udp("udp"),
   http("http");
 
-  const Protocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Protocol fromValue(String value) {
-    for (final item in Protocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Protocol value: $value');
-  }
+  static Protocol fromValue(String value) => switch (value) {
+    "tcp" => .tcp,
+    "udp" => .udp,
+    "http" => .http,
+    _ => throw ArgumentError('Unknown Protocol value: $value'),
+  };
 }

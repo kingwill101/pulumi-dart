@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_page_asset_args.dart';
 import 'custom_page_asset_state.dart';
 
@@ -147,15 +148,20 @@ import 'custom_page_asset_state.dart';
 class CustomPageAsset extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// A short description of the custom asset.
   late final pulumi.Output<String> description;
   late final pulumi.Output<String> lastUpdated;
+
   /// The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
   late final pulumi.Output<String> name;
+
   /// The size of the asset content in bytes.
   late final pulumi.Output<int> sizeBytes;
+
   /// The URL where the asset content is fetched from.
   late final pulumi.Output<String> url;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -168,11 +174,11 @@ class CustomPageAsset extends pulumi.CustomResource {
     CustomPageAssetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customPageAsset:CustomPageAsset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/customPageAsset:CustomPageAsset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
@@ -201,11 +207,11 @@ class CustomPageAsset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customPageAsset:CustomPageAsset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customPageAsset:CustomPageAsset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
@@ -227,7 +233,7 @@ class CustomPageAsset extends pulumi.CustomResource {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sizeBytes = registerOutput<int>('sizeBytes');
     url = registerOutput<String>('url');
     zoneId = registerOutput<String?>('zoneId');

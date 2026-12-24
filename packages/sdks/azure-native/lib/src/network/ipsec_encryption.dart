@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The IPSec encryption algorithm (IKE phase 1).
-enum IpsecEncryption implements pulumi.PulumiEnum<String> {
+enum IpsecEncryption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueDES("DES"),
   valueDES3("DES3"),
@@ -12,16 +13,16 @@ enum IpsecEncryption implements pulumi.PulumiEnum<String> {
   valueGCMAES192("GCMAES192"),
   valueGCMAES256("GCMAES256");
 
-  const IpsecEncryption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IpsecEncryption fromValue(String value) {
-    for (final item in IpsecEncryption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IpsecEncryption value: $value');
-  }
+  static IpsecEncryption fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "DES" => .valueDES,
+    "DES3" => .valueDES3,
+    "AES128" => .valueAES128,
+    "AES192" => .valueAES192,
+    "AES256" => .valueAES256,
+    "GCMAES128" => .valueGCMAES128,
+    "GCMAES192" => .valueGCMAES192,
+    "GCMAES256" => .valueGCMAES256,
+    _ => throw ArgumentError('Unknown IpsecEncryption value: $value'),
+  };
 }

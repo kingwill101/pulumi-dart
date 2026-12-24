@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'open_lineage_job_args.dart';
 import 'open_lineage_job_input.dart';
 import 'open_lineage_job_output.dart';
@@ -1303,21 +1304,28 @@ class OpenLineageJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the OpenLineage job.
   late final pulumi.Output<String?> description;
+
   /// Input datasets consumed by this job.
   /// Structure is documented below.
   late final pulumi.Output<List<OpenLineageJobInput>?> inputs;
+
   /// Name of the OpenLineage job.
   late final pulumi.Output<String> name;
+
   /// Namespace of the OpenLineage job.
   late final pulumi.Output<String> namespace;
+
   /// Output datasets produced by this job.
   /// Structure is documented below.
   late final pulumi.Output<List<OpenLineageJobOutput>?> outputs;
+
   /// (Output)
   /// Data Lineage process identifier.
   late final pulumi.Output<String> process;
+
   /// (Output)
   /// Latest Data Lineage run identifier.
   late final pulumi.Output<String> run;
@@ -1331,17 +1339,29 @@ class OpenLineageJob extends pulumi.CustomResource {
     OpenLineageJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datalineage/openLineageJob:OpenLineageJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:datalineage/openLineageJob:OpenLineageJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<List<OpenLineageJobInput>?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobInput>(guardedValue, (value) => OpenLineageJobInput.fromMap((value as Map).cast<String, dynamic>())); });
+    inputs = registerOutput<List<OpenLineageJobInput>?>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    outputs = registerOutput<List<OpenLineageJobOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobOutput>(guardedValue, (value) => OpenLineageJobOutput.fromMap((value as Map).cast<String, dynamic>())); });
+    outputs = registerOutput<List<OpenLineageJobOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobOutput.fromMap),
+      ),
+    );
     process = registerOutput<String>('process');
     run = registerOutput<String>('run');
   }
@@ -1365,17 +1385,29 @@ class OpenLineageJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datalineage/openLineageJob:OpenLineageJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:datalineage/openLineageJob:OpenLineageJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<List<OpenLineageJobInput>?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobInput>(guardedValue, (value) => OpenLineageJobInput.fromMap((value as Map).cast<String, dynamic>())); });
+    inputs = registerOutput<List<OpenLineageJobInput>?>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    outputs = registerOutput<List<OpenLineageJobOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobOutput>(guardedValue, (value) => OpenLineageJobOutput.fromMap((value as Map).cast<String, dynamic>())); });
+    outputs = registerOutput<List<OpenLineageJobOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobOutput.fromMap),
+      ),
+    );
     process = registerOutput<String>('process');
     run = registerOutput<String>('run');
   }
@@ -1391,10 +1423,22 @@ class OpenLineageJob extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    inputs = registerOutput<List<OpenLineageJobInput>?>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobInput>(guardedValue, (value) => OpenLineageJobInput.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    inputs = registerOutput<List<OpenLineageJobInput>?>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobInput.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    outputs = registerOutput<List<OpenLineageJobOutput>?>('outputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenLineageJobOutput>(guardedValue, (value) => OpenLineageJobOutput.fromMap((value as Map).cast<String, dynamic>())); });
+    outputs = registerOutput<List<OpenLineageJobOutput>?>(
+      'outputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OpenLineageJobOutput.fromMap),
+      ),
+    );
     process = registerOutput<String>('process');
     run = registerOutput<String>('run');
   }

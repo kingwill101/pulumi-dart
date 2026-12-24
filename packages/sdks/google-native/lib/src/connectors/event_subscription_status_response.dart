@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// EventSubscription Status denotes the status of the EventSubscription resource.
-class EventSubscriptionStatusResponse {
+class const EventSubscriptionStatusResponse({
   /// Description of the state.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// State of Event Subscription resource.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [EventSubscriptionStatusResponse].
-  /// [description] Description of the state.
-  /// [state] State of Event Subscription resource.
-  const EventSubscriptionStatusResponse({
-    required this.description,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-      'state': state,
-    };
+    return <String, dynamic>{'description': description, 'state': state};
   }
 
-  factory EventSubscriptionStatusResponse.fromMap(Map<String, dynamic> map) {
-    return EventSubscriptionStatusResponse(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

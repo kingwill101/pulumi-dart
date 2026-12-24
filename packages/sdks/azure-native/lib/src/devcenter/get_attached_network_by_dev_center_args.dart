@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttachedNetworkByDevCenter.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_attached_network_by_dev_center_args_doc}
-class GetAttachedNetworkByDevCenterArgs {
+class const GetAttachedNetworkByDevCenterArgs({
   /// The name of the attached NetworkConnection.
-  final pulumi.Input<String> attachedNetworkConnectionName;
+  required final pulumi.Input<String> attachedNetworkConnectionName,
+
   /// The name of the devcenter.
-  final pulumi.Input<String> devCenterName;
+  required final pulumi.Input<String> devCenterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAttachedNetworkByDevCenterArgs].
-  /// [attachedNetworkConnectionName] The name of the attached NetworkConnection.
-  /// [devCenterName] The name of the devcenter.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAttachedNetworkByDevCenterArgs({
-    required this.attachedNetworkConnectionName,
-    required this.devCenterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachedNetworkConnectionName': attachedNetworkConnectionName,
@@ -32,11 +24,20 @@ class GetAttachedNetworkByDevCenterArgs {
     };
   }
 
-  factory GetAttachedNetworkByDevCenterArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttachedNetworkByDevCenterArgs(
-      attachedNetworkConnectionName: pulumi.Input.fromValue(map['attachedNetworkConnectionName'] as String),
-      devCenterName: pulumi.Input.fromValue(map['devCenterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachedNetworkConnectionName: pulumi.decodeInput(
+        map['attachedNetworkConnectionName'],
+        pulumi.decodeString,
+      ),
+      devCenterName: pulumi.decodeInput(
+        map['devCenterName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

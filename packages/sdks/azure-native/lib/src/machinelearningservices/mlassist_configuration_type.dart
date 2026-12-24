@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Indicates whether MLAssist feature is enabled.
-enum MLAssistConfigurationType implements pulumi.PulumiEnum<String> {
+enum MLAssistConfigurationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const MLAssistConfigurationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MLAssistConfigurationType fromValue(String value) {
-    for (final item in MLAssistConfigurationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MLAssistConfigurationType value: $value');
-  }
+  static MLAssistConfigurationType fromValue(String value) => switch (value) {
+    "Enabled" => .valueEnabled,
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown MLAssistConfigurationType value: $value'),
+  };
 }

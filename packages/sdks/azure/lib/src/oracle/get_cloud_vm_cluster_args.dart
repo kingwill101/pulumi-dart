@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudVmCluster.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_cloud_vm_cluster_get_cloud_vm_cluster_args_doc}
-class GetCloudVmClusterArgs {
+class const GetCloudVmClusterArgs({
   /// The name of this Cloud VM Cluster.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Cloud VM Cluster exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudVmClusterArgs].
-  /// [name] The name of this Cloud VM Cluster.
-  /// [resourceGroupName] The name of the Resource Group where the Cloud VM Cluster exists.
-  const GetCloudVmClusterArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetCloudVmClusterArgs {
     };
   }
 
-  factory GetCloudVmClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudVmClusterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

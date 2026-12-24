@@ -1,43 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_query_log_config_filter.dart';
 
 /// {@template pulumi_route53_get_query_log_config_get_query_log_config_args_doc}
 /// Arguments for getQueryLogConfig.
 /// {@endtemplate}
 /// {@macro pulumi_route53_get_query_log_config_get_query_log_config_args_doc}
-class GetQueryLogConfigArgs {
+class const GetQueryLogConfigArgs({
   /// One or more name/value pairs to use as filters. There are
   /// several valid keys, for a full reference, check out
   /// [Route53resolver Filter value in the AWS API reference](https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_Filter.html).
-  final pulumi.Input<List<GetQueryLogConfigFilter>?>? filters;
+  final pulumi.Input<List<GetQueryLogConfigFilter>?>? filters,
+
   /// The name of the query logging configuration.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Route53 Resolver Query Logging Configuration.
-  final pulumi.Input<String?>? resolverQueryLogConfigId;
+  final pulumi.Input<String?>? resolverQueryLogConfigId,
+
   /// Map of tags to assign to the service.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetQueryLogConfigArgs].
-  /// [filters] One or more name/value pairs to use as filters. There are
-  /// [name] The name of the query logging configuration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resolverQueryLogConfigId] ID of the Route53 Resolver Query Logging Configuration.
-  /// [tags] Map of tags to assign to the service.
-  const GetQueryLogConfigArgs({
-    this.filters,
-    this.name,
-    this.region,
-    this.resolverQueryLogConfigId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<GetQueryLogConfigFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<GetQueryLogConfigFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GetQueryLogConfigFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetQueryLogConfigFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'region': ?region,
       'resolverQueryLogConfigId': ?resolverQueryLogConfigId,
@@ -45,13 +47,23 @@ class GetQueryLogConfigArgs {
     };
   }
 
-  factory GetQueryLogConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueryLogConfigArgs(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetQueryLogConfigFilter>(guardedValue, (value) => GetQueryLogConfigFilter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resolverQueryLogConfigId: (() { final guardedValue = map['resolverQueryLogConfigId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetQueryLogConfigFilter.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resolverQueryLogConfigId: pulumi.decodeOptionalInput(
+        map['resolverQueryLogConfigId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

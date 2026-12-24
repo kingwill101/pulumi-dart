@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'experience_args.dart';
 import 'experience_configuration.dart';
 import 'experience_endpoint.dart';
@@ -217,26 +218,35 @@ import 'experience_state.dart';
 class Experience extends pulumi.CustomResource {
   /// ARN of the Experience.
   late final pulumi.Output<String> arn;
+
   /// Configuration information for your Amazon Kendra experience. The provider will only perform drift detection of its value when present in a configuration. Detailed below.
   late final pulumi.Output<ExperienceConfiguration> configuration;
+
   /// Description for your Amazon Kendra experience.
   late final pulumi.Output<String?> description;
+
   /// Shows the endpoint URLs for your Amazon Kendra experiences. The URLs are unique and fully hosted by AWS.
   late final pulumi.Output<List<ExperienceEndpoint>> endpoints;
+
   /// Unique identifier of the experience.
   late final pulumi.Output<String> experienceId;
+
   /// Identifier of the index for your Amazon Kendra experience.
   late final pulumi.Output<String> indexId;
+
   /// Name for your Amazon Kendra experience.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   ///
   /// &gt; **NOTE:** By default of the AWS Kendra API, updates to an existing `aws.kendra.Experience` resource (e.g. updating the `name`) will also update the `configuration.content_source_configuration.direct_put_content` parameter to `false` if not already provided.
   late final pulumi.Output<String> region;
+
   /// ARN of a role with permission to access `Query API`, `QuerySuggestions API`, `SubmitFeedback API`, and `AWS SSO` that stores your user and group information. For more information, see [IAM roles for Amazon Kendra](https://docs.aws.amazon.com/kendra/latest/dg/iam-roles.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// Current processing status of your Amazon Kendra experience.
   late final pulumi.Output<String> status;
 
@@ -249,15 +259,25 @@ class Experience extends pulumi.CustomResource {
     ExperienceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/experience:Experience',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kendra/experience:Experience',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ExperienceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperienceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<ExperienceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExperienceConfiguration.fromMap),
+    );
     description = registerOutput<String?>('description');
-    endpoints = registerOutput<List<ExperienceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperienceEndpoint>(guardedValue, (value) => ExperienceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ExperienceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExperienceEndpoint.fromMap),
+      ),
+    );
     experienceId = registerOutput<String>('experienceId');
     indexId = registerOutput<String>('indexId');
     this.name = registerOutput<String>('name');
@@ -285,15 +305,25 @@ class Experience extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/experience:Experience',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kendra/experience:Experience',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ExperienceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperienceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<ExperienceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExperienceConfiguration.fromMap),
+    );
     description = registerOutput<String?>('description');
-    endpoints = registerOutput<List<ExperienceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperienceEndpoint>(guardedValue, (value) => ExperienceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ExperienceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExperienceEndpoint.fromMap),
+      ),
+    );
     experienceId = registerOutput<String>('experienceId');
     indexId = registerOutput<String>('indexId');
     this.name = registerOutput<String>('name');
@@ -312,12 +342,22 @@ class Experience extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ExperienceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExperienceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<ExperienceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExperienceConfiguration.fromMap),
+    );
     description = registerOutput<String?>('description');
-    endpoints = registerOutput<List<ExperienceEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExperienceEndpoint>(guardedValue, (value) => ExperienceEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ExperienceEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExperienceEndpoint.fromMap),
+      ),
+    );
     experienceId = registerOutput<String>('experienceId');
     indexId = registerOutput<String>('indexId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');

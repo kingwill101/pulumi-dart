@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCostCategoryRuleRuleOrNotCostCategory {
+class const GetCostCategoryRuleRuleOrNotCostCategory({
   /// Key for the tag.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-  final pulumi.Input<List<String>> matchOptions;
+  required final pulumi.Input<List<String>> matchOptions,
+
   /// Parameter values.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetCostCategoryRuleRuleOrNotCostCategory].
-  /// [key] Key for the tag.
-  /// [matchOptions] Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-  /// [values] Parameter values.
-  const GetCostCategoryRuleRuleOrNotCostCategory({
-    required this.key,
-    required this.matchOptions,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -28,11 +20,17 @@ class GetCostCategoryRuleRuleOrNotCostCategory {
     };
   }
 
-  factory GetCostCategoryRuleRuleOrNotCostCategory.fromMap(Map<String, dynamic> map) {
-    return GetCostCategoryRuleRuleOrNotCostCategory(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      matchOptions: pulumi.Input.fromValue((map['matchOptions'] as List).cast<String>()),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      matchOptions: pulumi.decodeInput(
+        map['matchOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

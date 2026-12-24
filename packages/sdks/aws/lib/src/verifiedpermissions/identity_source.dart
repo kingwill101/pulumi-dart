@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_source_args.dart';
 import 'identity_source_configuration.dart';
 import 'identity_source_state.dart';
@@ -583,10 +584,13 @@ import 'identity_source_state.dart';
 class IdentitySource extends pulumi.CustomResource {
   /// Details required to communicate with the identity provider (IdP) associated with this identity source. See Configuration below.
   late final pulumi.Output<IdentitySourceConfiguration> configuration;
+
   /// ID of the policy store in which you want to store this identity source.
   late final pulumi.Output<String> policyStoreId;
+
   /// Namespace and data type of the principals generated for identities authenticated by the new identity source.
   late final pulumi.Output<String> principalEntityType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -599,12 +603,16 @@ class IdentitySource extends pulumi.CustomResource {
     IdentitySourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/identitySource:IdentitySource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    configuration = registerOutput<IdentitySourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentitySourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:verifiedpermissions/identitySource:IdentitySource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    configuration = registerOutput<IdentitySourceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentitySourceConfiguration.fromMap),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     principalEntityType = registerOutput<String>('principalEntityType');
     region = registerOutput<String>('region');
@@ -629,12 +637,16 @@ class IdentitySource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/identitySource:IdentitySource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configuration = registerOutput<IdentitySourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentitySourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:verifiedpermissions/identitySource:IdentitySource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configuration = registerOutput<IdentitySourceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentitySourceConfiguration.fromMap),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     principalEntityType = registerOutput<String>('principalEntityType');
     region = registerOutput<String>('region');
@@ -649,7 +661,11 @@ class IdentitySource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configuration = registerOutput<IdentitySourceConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentitySourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<IdentitySourceConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentitySourceConfiguration.fromMap),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     principalEntityType = registerOutput<String>('principalEntityType');
     region = registerOutput<String>('region');

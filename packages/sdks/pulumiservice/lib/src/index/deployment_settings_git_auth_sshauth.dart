@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Git source settings for a deployment.
-class DeploymentSettingsGitAuthSSHAuth {
+class const DeploymentSettingsGitAuthSSHAuth({
   /// Optional password for SSH authentication.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// SSH private key.
-  final pulumi.Input<String> sshPrivateKey;
-
-  /// Creates a new [DeploymentSettingsGitAuthSSHAuth].
-  /// [password] Optional password for SSH authentication.
-  /// [sshPrivateKey] SSH private key.
-  const DeploymentSettingsGitAuthSSHAuth({
-    this.password,
-    required this.sshPrivateKey,
-  });
-
+  required final pulumi.Input<String> sshPrivateKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -24,10 +17,16 @@ class DeploymentSettingsGitAuthSSHAuth {
     };
   }
 
-  factory DeploymentSettingsGitAuthSSHAuth.fromMap(Map<String, dynamic> map) {
-    return DeploymentSettingsGitAuthSSHAuth(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sshPrivateKey: pulumi.Input.fromValue(map['sshPrivateKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      sshPrivateKey: pulumi.decodeInput(
+        map['sshPrivateKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

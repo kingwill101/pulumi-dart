@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_action_rule_by_name_args.dart';
 import 'get_action_rule_by_name_result.dart';
 import 'get_alert_processing_rule_by_name_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetActionRuleByNameResult> getActionRuleByNameOutput(
   GetActionRuleByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:getActionRuleByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionRuleByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:getActionRuleByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionRuleByNameResult.fromMap);
 }
 
 /// Get an alert processing rule by name.
@@ -63,15 +66,18 @@ Future<GetAlertProcessingRuleByNameResult> getAlertProcessingRuleByName(
   return GetAlertProcessingRuleByNameResult.fromMap(result);
 }
 
-pulumi.Output<GetAlertProcessingRuleByNameResult> getAlertProcessingRuleByNameOutput(
+pulumi.Output<GetAlertProcessingRuleByNameResult>
+getAlertProcessingRuleByNameOutput(
   GetAlertProcessingRuleByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:getAlertProcessingRuleByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertProcessingRuleByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:getAlertProcessingRuleByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertProcessingRuleByNameResult.fromMap);
 }
 
 /// Get issue properties
@@ -96,11 +102,13 @@ pulumi.Output<GetIssueResult> getIssueOutput(
   GetIssueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:getIssue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIssueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:getIssue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIssueResult.fromMap);
 }
 
 /// Retrieve a Prometheus rule group definition.
@@ -127,11 +135,13 @@ pulumi.Output<GetPrometheusRuleGroupResult> getPrometheusRuleGroupOutput(
   GetPrometheusRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:getPrometheusRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrometheusRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:getPrometheusRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrometheusRuleGroupResult.fromMap);
 }
 
 /// Get a specific Smart Detector alert rule.
@@ -158,11 +168,13 @@ pulumi.Output<GetSmartDetectorAlertRuleResult> getSmartDetectorAlertRuleOutput(
   GetSmartDetectorAlertRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:getSmartDetectorAlertRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSmartDetectorAlertRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:getSmartDetectorAlertRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSmartDetectorAlertRuleResult.fromMap);
 }
 
 /// List all alerts in the issue - this method uses pagination to return all alerts
@@ -187,11 +199,13 @@ pulumi.Output<ListIssueAlertsResult> listIssueAlertsOutput(
   ListIssueAlertsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:listIssueAlerts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIssueAlertsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:listIssueAlerts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIssueAlertsResult.fromMap);
 }
 
 /// List all resources in the issue - this method uses pagination to return all resources
@@ -216,9 +230,11 @@ pulumi.Output<ListIssueResourcesResult> listIssueResourcesOutput(
   ListIssueResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:alertsmanagement:listIssueResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIssueResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:alertsmanagement:listIssueResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIssueResourcesResult.fromMap);
 }

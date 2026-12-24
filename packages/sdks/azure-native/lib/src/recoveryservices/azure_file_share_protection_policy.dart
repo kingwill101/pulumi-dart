@@ -1,48 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vault_retention_policy.dart';
 
 /// AzureStorage backup policy.
-class AzureFileShareProtectionPolicy {
+class const AzureFileShareProtectionPolicy({
   /// This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
   /// Expected value is 'AzureStorage'.
-  final pulumi.Input<String> backupManagementType;
+  required final pulumi.Input<String> backupManagementType,
+
   /// Number of items associated with this policy.
-  final pulumi.Input<int?>? protectedItemsCount;
+  final pulumi.Input<int?>? protectedItemsCount,
+
   /// ResourceGuard Operation Requests
-  final pulumi.Input<List<String>?>? resourceGuardOperationRequests;
+  final pulumi.Input<List<String>?>? resourceGuardOperationRequests,
+
   /// Retention policy with the details on backup copy retention ranges.
-  final pulumi.Input<dynamic>? retentionPolicy;
+  final pulumi.Input<dynamic>? retentionPolicy,
+
   /// Backup schedule specified as part of backup policy.
-  final pulumi.Input<dynamic>? schedulePolicy;
+  final pulumi.Input<dynamic>? schedulePolicy,
+
   /// TimeZone optional input as string. For example: TimeZone = "Pacific Standard Time".
-  final pulumi.Input<String?>? timeZone;
+  final pulumi.Input<String?>? timeZone,
+
   /// Retention policy with the details on hardened backup copy retention ranges.
-  final pulumi.Input<VaultRetentionPolicy?>? vaultRetentionPolicy;
+  final pulumi.Input<VaultRetentionPolicy?>? vaultRetentionPolicy,
+
   /// Type of workload for the backup management
-  final pulumi.Input<dynamic>? workLoadType;
-
-  /// Creates a new [AzureFileShareProtectionPolicy].
-  /// [backupManagementType] This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
-  /// [protectedItemsCount] Number of items associated with this policy.
-  /// [resourceGuardOperationRequests] ResourceGuard Operation Requests
-  /// [retentionPolicy] Retention policy with the details on backup copy retention ranges.
-  /// [schedulePolicy] Backup schedule specified as part of backup policy.
-  /// [timeZone] TimeZone optional input as string. For example: TimeZone = "Pacific Standard Time".
-  /// [vaultRetentionPolicy] Retention policy with the details on hardened backup copy retention ranges.
-  /// [workLoadType] Type of workload for the backup management
-  const AzureFileShareProtectionPolicy({
-    required this.backupManagementType,
-    this.protectedItemsCount,
-    this.resourceGuardOperationRequests,
-    this.retentionPolicy,
-    this.schedulePolicy,
-    this.timeZone,
-    this.vaultRetentionPolicy,
-    this.workLoadType,
-  });
-
+  final pulumi.Input<dynamic>? workLoadType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -51,21 +39,49 @@ class AzureFileShareProtectionPolicy {
       'retentionPolicy': ?retentionPolicy,
       'schedulePolicy': ?schedulePolicy,
       'timeZone': ?timeZone,
-      'vaultRetentionPolicy': ?pulumi.Input.mapOptionalInputValue<VaultRetentionPolicy, Map<String, dynamic>>(vaultRetentionPolicy, (value) => value.toMap()),
+      'vaultRetentionPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            VaultRetentionPolicy,
+            Map<String, dynamic>
+          >(vaultRetentionPolicy, (value) => value.toMap()),
       'workLoadType': ?workLoadType,
     };
   }
 
-  factory AzureFileShareProtectionPolicy.fromMap(Map<String, dynamic> map) {
-    return AzureFileShareProtectionPolicy(
-      backupManagementType: pulumi.Input.fromValue(map['backupManagementType'] as String),
-      protectedItemsCount: (() { final guardedValue = map['protectedItemsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      resourceGuardOperationRequests: (() { final guardedValue = map['resourceGuardOperationRequests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      retentionPolicy: (() { final guardedValue = map['retentionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      schedulePolicy: (() { final guardedValue = map['schedulePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vaultRetentionPolicy: (() { final guardedValue = map['vaultRetentionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VaultRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      workLoadType: (() { final guardedValue = map['workLoadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupManagementType: pulumi.decodeInput(
+        map['backupManagementType'],
+        pulumi.decodeString,
+      ),
+      protectedItemsCount: pulumi.decodeOptionalInput(
+        map['protectedItemsCount'],
+        pulumi.decodeInt,
+      ),
+      resourceGuardOperationRequests: pulumi.decodeOptionalInput(
+        map['resourceGuardOperationRequests'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      retentionPolicy: pulumi.decodeOptionalInput(
+        map['retentionPolicy'],
+        (value) => value,
+      ),
+      schedulePolicy: pulumi.decodeOptionalInput(
+        map['schedulePolicy'],
+        (value) => value,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
+      vaultRetentionPolicy: pulumi.decodeOptionalObjectInput(
+        map['vaultRetentionPolicy'],
+        VaultRetentionPolicy.fromMap,
+      ),
+      workLoadType: pulumi.decodeOptionalInput(
+        map['workLoadType'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IdentitySelectorResponse {
+class const IdentitySelectorResponse({
   /// The type of managed identity that is being selected.
-  final pulumi.Input<String?>? identityType;
+  final pulumi.Input<String?>? identityType,
+
   /// The user assigned managed identity resource ID to use. Mutually exclusive with a system assigned identity type.
-  final pulumi.Input<String?>? userAssignedIdentityResourceId;
-
-  /// Creates a new [IdentitySelectorResponse].
-  /// [identityType] The type of managed identity that is being selected.
-  /// [userAssignedIdentityResourceId] The user assigned managed identity resource ID to use. Mutually exclusive with a system assigned identity type.
-  const IdentitySelectorResponse({
-    this.identityType,
-    this.userAssignedIdentityResourceId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityType': ?identityType,
@@ -23,10 +16,16 @@ class IdentitySelectorResponse {
     };
   }
 
-  factory IdentitySelectorResponse.fromMap(Map<String, dynamic> map) {
-    return IdentitySelectorResponse(
-      identityType: (() { final guardedValue = map['identityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentityResourceId: (() { final guardedValue = map['userAssignedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityType: pulumi.decodeOptionalInput(
+        map['identityType'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

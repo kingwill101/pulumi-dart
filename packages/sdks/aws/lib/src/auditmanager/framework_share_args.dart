@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FrameworkShare.
 /// {@endtemplate}
 /// {@macro pulumi_auditmanager_framework_share_framework_share_args_doc}
-class FrameworkShareArgs {
+class const FrameworkShareArgs({
   /// Comment from the sender about the share request.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// Amazon Web Services account of the recipient.
-  final pulumi.Input<String> destinationAccount;
+  required final pulumi.Input<String> destinationAccount,
+
   /// Amazon Web Services region of the recipient.
-  final pulumi.Input<String> destinationRegion;
+  required final pulumi.Input<String> destinationRegion,
+
   /// Unique identifier for the shared custom framework.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> frameworkId;
+  required final pulumi.Input<String> frameworkId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [FrameworkShareArgs].
-  /// [comment] Comment from the sender about the share request.
-  /// [destinationAccount] Amazon Web Services account of the recipient.
-  /// [destinationRegion] Amazon Web Services region of the recipient.
-  /// [frameworkId] Unique identifier for the shared custom framework.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const FrameworkShareArgs({
-    this.comment,
-    required this.destinationAccount,
-    required this.destinationRegion,
-    required this.frameworkId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
@@ -44,13 +34,19 @@ class FrameworkShareArgs {
     };
   }
 
-  factory FrameworkShareArgs.fromMap(Map<String, dynamic> map) {
-    return FrameworkShareArgs(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAccount: pulumi.Input.fromValue(map['destinationAccount'] as String),
-      destinationRegion: pulumi.Input.fromValue(map['destinationRegion'] as String),
-      frameworkId: pulumi.Input.fromValue(map['frameworkId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      destinationAccount: pulumi.decodeInput(
+        map['destinationAccount'],
+        pulumi.decodeString,
+      ),
+      destinationRegion: pulumi.decodeInput(
+        map['destinationRegion'],
+        pulumi.decodeString,
+      ),
+      frameworkId: pulumi.decodeInput(map['frameworkId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

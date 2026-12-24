@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceEphemeralBlockDevice {
+class const GetInstanceEphemeralBlockDevice({
   /// Physical name of the device.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// Whether the specified device included in the device mapping was suppressed or not (Boolean).
-  final pulumi.Input<bool?>? noDevice;
+  final pulumi.Input<bool?>? noDevice,
+
   /// Virtual device name.
-  final pulumi.Input<String?>? virtualName;
-
-  /// Creates a new [GetInstanceEphemeralBlockDevice].
-  /// [deviceName] Physical name of the device.
-  /// [noDevice] Whether the specified device included in the device mapping was suppressed or not (Boolean).
-  /// [virtualName] Virtual device name.
-  const GetInstanceEphemeralBlockDevice({
-    required this.deviceName,
-    this.noDevice,
-    this.virtualName,
-  });
-
+  final pulumi.Input<String?>? virtualName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -28,11 +20,14 @@ class GetInstanceEphemeralBlockDevice {
     };
   }
 
-  factory GetInstanceEphemeralBlockDevice.fromMap(Map<String, dynamic> map) {
-    return GetInstanceEphemeralBlockDevice(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      noDevice: (() { final guardedValue = map['noDevice']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualName: (() { final guardedValue = map['virtualName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      noDevice: pulumi.decodeOptionalInput(map['noDevice'], pulumi.decodeBool),
+      virtualName: pulumi.decodeOptionalInput(
+        map['virtualName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

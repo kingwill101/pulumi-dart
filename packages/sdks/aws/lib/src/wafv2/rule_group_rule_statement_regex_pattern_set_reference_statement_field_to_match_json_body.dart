@@ -1,45 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_rule_statement_regex_pattern_set_reference_statement_field_to_match_json_body_match_pattern.dart';
 
-class RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody {
+class const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody({
   /// What to do when JSON parsing fails. Defaults to evaluating up to the first parsing failure. Valid values are `EVALUATE_AS_STRING`, `MATCH` and `NO_MATCH`.
-  final pulumi.Input<String?>? invalidFallbackBehavior;
+  final pulumi.Input<String?>? invalidFallbackBehavior,
+
   /// Patterns to look for in the JSON body. You must specify exactly one setting: either `all` or `includedPaths`. See [JsonMatchPattern](https://docs.aws.amazon.com/waf/latest/APIReference/API_JsonMatchPattern.html) for details.
-  final pulumi.Input<RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern> matchPattern;
+  required final pulumi.Input<
+    RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern
+  >
+  matchPattern,
+
   /// Parts of the JSON to match against using the `matchPattern`. Valid values are `ALL`, `KEY` and `VALUE`.
-  final pulumi.Input<String> matchScope;
+  required final pulumi.Input<String> matchScope,
+
   /// What to do if the body is larger than can be inspected. Valid values are `CONTINUE` (default), `MATCH` and `NO_MATCH`.
-  final pulumi.Input<String?>? oversizeHandling;
-
-  /// Creates a new [RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody].
-  /// [invalidFallbackBehavior] What to do when JSON parsing fails. Defaults to evaluating up to the first parsing failure. Valid values are `EVALUATE_AS_STRING`, `MATCH` and `NO_MATCH`.
-  /// [matchPattern] Patterns to look for in the JSON body. You must specify exactly one setting: either `all` or `includedPaths`. See [JsonMatchPattern](https://docs.aws.amazon.com/waf/latest/APIReference/API_JsonMatchPattern.html) for details.
-  /// [matchScope] Parts of the JSON to match against using the `matchPattern`. Valid values are `ALL`, `KEY` and `VALUE`.
-  /// [oversizeHandling] What to do if the body is larger than can be inspected. Valid values are `CONTINUE` (default), `MATCH` and `NO_MATCH`.
-  const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody({
-    this.invalidFallbackBehavior,
-    required this.matchPattern,
-    required this.matchScope,
-    this.oversizeHandling,
-  });
-
+  final pulumi.Input<String?>? oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'invalidFallbackBehavior': ?invalidFallbackBehavior,
-      'matchPattern': pulumi.Input.mapInputValue<RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern, Map<String, dynamic>>(matchPattern, (value) => value.toMap()),
+      'matchPattern':
+          pulumi.Input.mapInputValue<
+            RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern,
+            Map<String, dynamic>
+          >(matchPattern, (value) => value.toMap()),
       'matchScope': matchScope,
       'oversizeHandling': ?oversizeHandling,
     };
   }
 
-  factory RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBody(
-      invalidFallbackBehavior: (() { final guardedValue = map['invalidFallbackBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchPattern: pulumi.Input.fromValue(RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern.fromMap((map['matchPattern']! as Map).cast<String, dynamic>())),
-      matchScope: pulumi.Input.fromValue(map['matchScope'] as String),
-      oversizeHandling: (() { final guardedValue = map['oversizeHandling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invalidFallbackBehavior: pulumi.decodeOptionalInput(
+        map['invalidFallbackBehavior'],
+        pulumi.decodeString,
+      ),
+      matchPattern: pulumi.decodeObjectInput(
+        map['matchPattern'],
+        RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJsonBodyMatchPattern
+            .fromMap,
+      ),
+      matchScope: pulumi.decodeInput(map['matchScope'], pulumi.decodeString),
+      oversizeHandling: pulumi.decodeOptionalInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

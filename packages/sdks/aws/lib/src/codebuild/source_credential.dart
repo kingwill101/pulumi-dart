@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_credential_args.dart';
 import 'source_credential_state.dart';
 
@@ -393,18 +394,23 @@ import 'source_credential_state.dart';
 class SourceCredential extends pulumi.CustomResource {
   /// The ARN of Source Credential.
   late final pulumi.Output<String> arn;
+
   /// The type of authentication used to connect to a GitHub, GitHub Enterprise, or Bitbucket
   /// repository. Valid values are `BASIC_AUTH`,
   /// `PERSONAL_ACCESS_TOKEN`, `CODECONNECTIONS`, and `SECRETS_MANAGER`. An OAuth connection is not supported by the API.
   late final pulumi.Output<String> authType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The source provider used for this project.
   late final pulumi.Output<String> serverType;
+
   /// For a GitHub and GitHub Enterprise, this is the personal access token. For Bitbucket, this is the
   /// app password. When using an AWS CodeStar connection (`authType = "CODECONNECTIONS")`, this is an AWS CodeStar
   /// Connection ARN.
   late final pulumi.Output<String> token;
+
   /// The Bitbucket username when the authType is `BASIC_AUTH`. This parameter is not valid for
   /// other types of source providers or connections.
   late final pulumi.Output<String?> userName;
@@ -418,12 +424,12 @@ class SourceCredential extends pulumi.CustomResource {
     SourceCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codebuild/sourceCredential:SourceCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'aws:codebuild/sourceCredential:SourceCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     region = registerOutput<String>('region');
@@ -451,11 +457,11 @@ class SourceCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codebuild/sourceCredential:SourceCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codebuild/sourceCredential:SourceCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     region = registerOutput<String>('region');
@@ -471,7 +477,7 @@ class SourceCredential extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token'],
+        additionalSecretOutputs: const ['token'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_project_args.dart';
 import 'account_project_identity.dart';
 import 'account_project_state.dart';
@@ -337,20 +338,28 @@ import 'account_project_state.dart';
 class AccountProject extends pulumi.CustomResource {
   /// The ID of the Cognitive Account where the Project should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cognitiveAccountId;
+
   /// Whether this project is the default project for the Cognitive Account.
   late final pulumi.Output<bool> default_;
+
   /// A description of the Cognitive Account Project.
   late final pulumi.Output<String?> description;
+
   /// The display name of the Cognitive Account Project.
   late final pulumi.Output<String?> displayName;
+
   /// A mapping of endpoint names to endpoint URLs for the project.
   late final pulumi.Output<Map<String, String>> endpoints;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AccountProjectIdentity> identity;
+
   /// The Azure Region where the Cognitive Account Project should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Cognitive Account Project. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -363,20 +372,36 @@ class AccountProject extends pulumi.CustomResource {
     AccountProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountProject:AccountProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cognitive/accountProject:AccountProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpoints = registerOutput<Map<String, String>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    identity = registerOutput<AccountProjectIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountProjectIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<Map<String, String>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    identity = registerOutput<AccountProjectIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountProjectIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountProject] resource's state with the given [name] and [id].
@@ -398,20 +423,36 @@ class AccountProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountProject:AccountProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cognitive/accountProject:AccountProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpoints = registerOutput<Map<String, String>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    identity = registerOutput<AccountProjectIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountProjectIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<Map<String, String>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    identity = registerOutput<AccountProjectIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountProjectIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountProject] resource.
@@ -427,10 +468,26 @@ class AccountProject extends pulumi.CustomResource {
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpoints = registerOutput<Map<String, String>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    identity = registerOutput<AccountProjectIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountProjectIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<Map<String, String>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    identity = registerOutput<AccountProjectIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountProjectIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserPoolSchemaAttributeStringAttributeConstraint {
+class const GetUserPoolSchemaAttributeStringAttributeConstraint({
   /// - Maximum allowed length.
-  final pulumi.Input<String> maxLength;
+  required final pulumi.Input<String> maxLength,
+
   /// - Minimum allowed length.
-  final pulumi.Input<String> minLength;
-
-  /// Creates a new [GetUserPoolSchemaAttributeStringAttributeConstraint].
-  /// [maxLength] - Maximum allowed length.
-  /// [minLength] - Minimum allowed length.
-  const GetUserPoolSchemaAttributeStringAttributeConstraint({
-    required this.maxLength,
-    required this.minLength,
-  });
-
+  required final pulumi.Input<String> minLength,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxLength': maxLength,
-      'minLength': minLength,
-    };
+    return <String, dynamic>{'maxLength': maxLength, 'minLength': minLength};
   }
 
-  factory GetUserPoolSchemaAttributeStringAttributeConstraint.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolSchemaAttributeStringAttributeConstraint(
-      maxLength: pulumi.Input.fromValue(map['maxLength'] as String),
-      minLength: pulumi.Input.fromValue(map['minLength'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxLength: pulumi.decodeInput(map['maxLength'], pulumi.decodeString),
+      minLength: pulumi.decodeInput(map['minLength'], pulumi.decodeString),
     );
   }
 }

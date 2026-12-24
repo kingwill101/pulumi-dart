@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetResourcePolicyInstanceSchedulePolicyVmStopSchedule {
+class const GetResourcePolicyInstanceSchedulePolicyVmStopSchedule({
   /// Specifies the frequency for the operation, using the unix-cron format.
-  final pulumi.Input<String> schedule;
-
-  /// Creates a new [GetResourcePolicyInstanceSchedulePolicyVmStopSchedule].
-  /// [schedule] Specifies the frequency for the operation, using the unix-cron format.
-  const GetResourcePolicyInstanceSchedulePolicyVmStopSchedule({
-    required this.schedule,
-  });
-
+  required final pulumi.Input<String> schedule,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schedule': schedule,
-    };
+    return <String, dynamic>{'schedule': schedule};
   }
 
-  factory GetResourcePolicyInstanceSchedulePolicyVmStopSchedule.fromMap(Map<String, dynamic> map) {
-    return GetResourcePolicyInstanceSchedulePolicyVmStopSchedule(
-      schedule: pulumi.Input.fromValue(map['schedule'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schedule: pulumi.decodeInput(map['schedule'], pulumi.decodeString),
     );
   }
 }

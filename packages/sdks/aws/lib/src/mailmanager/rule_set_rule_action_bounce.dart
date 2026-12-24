@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleSetRuleActionBounce {
+class const RuleSetRuleActionBounce({
   /// Policy applied when the action fails.
-  final pulumi.Input<String?>? actionFailurePolicy;
+  final pulumi.Input<String?>? actionFailurePolicy,
+
   /// Diagnostic message included in the bounce.
-  final pulumi.Input<String> diagnosticMessage;
+  required final pulumi.Input<String> diagnosticMessage,
+
   /// Human-readable bounce message.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// ARN of the IAM role used to send the bounce.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// Sender address of the bounce.
-  final pulumi.Input<String> sender;
+  required final pulumi.Input<String> sender,
+
   /// SMTP reply code.
-  final pulumi.Input<String> smtpReplyCode;
+  required final pulumi.Input<String> smtpReplyCode,
+
   /// Enhanced status code.
-  final pulumi.Input<String> statusCode;
-
-  /// Creates a new [RuleSetRuleActionBounce].
-  /// [actionFailurePolicy] Policy applied when the action fails.
-  /// [diagnosticMessage] Diagnostic message included in the bounce.
-  /// [message] Human-readable bounce message.
-  /// [roleArn] ARN of the IAM role used to send the bounce.
-  /// [sender] Sender address of the bounce.
-  /// [smtpReplyCode] SMTP reply code.
-  /// [statusCode] Enhanced status code.
-  const RuleSetRuleActionBounce({
-    this.actionFailurePolicy,
-    required this.diagnosticMessage,
-    this.message,
-    required this.roleArn,
-    required this.sender,
-    required this.smtpReplyCode,
-    required this.statusCode,
-  });
-
+  required final pulumi.Input<String> statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionFailurePolicy': ?actionFailurePolicy,
@@ -48,15 +36,24 @@ class RuleSetRuleActionBounce {
     };
   }
 
-  factory RuleSetRuleActionBounce.fromMap(Map<String, dynamic> map) {
-    return RuleSetRuleActionBounce(
-      actionFailurePolicy: (() { final guardedValue = map['actionFailurePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diagnosticMessage: pulumi.Input.fromValue(map['diagnosticMessage'] as String),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      sender: pulumi.Input.fromValue(map['sender'] as String),
-      smtpReplyCode: pulumi.Input.fromValue(map['smtpReplyCode'] as String),
-      statusCode: pulumi.Input.fromValue(map['statusCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionFailurePolicy: pulumi.decodeOptionalInput(
+        map['actionFailurePolicy'],
+        pulumi.decodeString,
+      ),
+      diagnosticMessage: pulumi.decodeInput(
+        map['diagnosticMessage'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      sender: pulumi.decodeInput(map['sender'], pulumi.decodeString),
+      smtpReplyCode: pulumi.decodeInput(
+        map['smtpReplyCode'],
+        pulumi.decodeString,
+      ),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeString),
     );
   }
 }

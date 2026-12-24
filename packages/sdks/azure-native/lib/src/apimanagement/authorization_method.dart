@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AuthorizationMethod implements pulumi.PulumiEnum<String> {
+enum AuthorizationMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHEAD("HEAD"),
   valueOPTIONS("OPTIONS"),
   valueTRACE("TRACE"),
@@ -10,16 +11,15 @@ enum AuthorizationMethod implements pulumi.PulumiEnum<String> {
   valuePATCH("PATCH"),
   valueDELETE("DELETE");
 
-  const AuthorizationMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthorizationMethod fromValue(String value) {
-    for (final item in AuthorizationMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthorizationMethod value: $value');
-  }
+  static AuthorizationMethod fromValue(String value) => switch (value) {
+    "HEAD" => .valueHEAD,
+    "OPTIONS" => .valueOPTIONS,
+    "TRACE" => .valueTRACE,
+    "GET" => .valueGET,
+    "POST" => .valuePOST,
+    "PUT" => .valuePUT,
+    "PATCH" => .valuePATCH,
+    "DELETE" => .valueDELETE,
+    _ => throw ArgumentError('Unknown AuthorizationMethod value: $value'),
+  };
 }

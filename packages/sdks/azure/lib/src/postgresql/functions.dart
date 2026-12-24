@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_flexible_server_args.dart';
 import 'get_flexible_server_result.dart';
 import 'get_server_args.dart';
@@ -155,11 +156,13 @@ pulumi.Output<GetFlexibleServerResult> getFlexibleServerOutput(
   GetFlexibleServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:postgresql/getFlexibleServer:getFlexibleServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlexibleServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:postgresql/getFlexibleServer:getFlexibleServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlexibleServerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing PostgreSQL Azure Database Server.
@@ -315,9 +318,11 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:postgresql/getServer:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:postgresql/getServer:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }

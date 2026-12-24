@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointInformationResponse {
+class const EndpointInformationResponse({
   /// The endpoint.
-  final pulumi.Input<String?>? endpoint;
+  final pulumi.Input<String?>? endpoint,
+
   /// The endpoint type.
-  final pulumi.Input<String?>? endpointType;
+  final pulumi.Input<String?>? endpointType,
+
   /// The schema version.
-  final pulumi.Input<String?>? schemaVersion;
-
-  /// Creates a new [EndpointInformationResponse].
-  /// [endpoint] The endpoint.
-  /// [endpointType] The endpoint type.
-  /// [schemaVersion] The schema version.
-  const EndpointInformationResponse({
-    this.endpoint,
-    this.endpointType,
-    this.schemaVersion,
-  });
-
+  final pulumi.Input<String?>? schemaVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': ?endpoint,
@@ -28,11 +20,20 @@ class EndpointInformationResponse {
     };
   }
 
-  factory EndpointInformationResponse.fromMap(Map<String, dynamic> map) {
-    return EndpointInformationResponse(
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointType: (() { final guardedValue = map['endpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaVersion: (() { final guardedValue = map['schemaVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      endpointType: pulumi.decodeOptionalInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      schemaVersion: pulumi.decodeOptionalInput(
+        map['schemaVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

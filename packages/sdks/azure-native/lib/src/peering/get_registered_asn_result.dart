@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRegisteredAsn.
-class GetRegisteredAsnResult {
+class const GetRegisteredAsnResult({
   /// The customer's ASN from which traffic originates.
-  final int? asn;
+  final int? asn,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The ID of the resource.
-  final String? id;
+  final String? id,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// The peering service prefix key that is to be shared with the customer.
-  final String? peeringServicePrefixKey;
+  final String? peeringServicePrefixKey,
+
   /// The provisioning state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The type of the resource.
-  final String? type;
-
-  /// Creates a new [GetRegisteredAsnResult].
-  /// [asn] The customer's ASN from which traffic originates.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] The ID of the resource.
-  /// [name] The name of the resource.
-  /// [peeringServicePrefixKey] The peering service prefix key that is to be shared with the customer.
-  /// [provisioningState] The provisioning state of the resource.
-  /// [type] The type of the resource.
-  const GetRegisteredAsnResult({
-    this.asn,
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.peeringServicePrefixKey,
-    this.provisioningState,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asn': ?asn,
@@ -48,15 +37,24 @@ class GetRegisteredAsnResult {
     };
   }
 
-  factory GetRegisteredAsnResult.fromMap(Map<String, dynamic> map) {
-    return GetRegisteredAsnResult(
-      asn: (() { final guardedValue = map['asn']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peeringServicePrefixKey: (() { final guardedValue = map['peeringServicePrefixKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asn: pulumi.decodeOptional(map['asn'], pulumi.decodeInt),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peeringServicePrefixKey: pulumi.decodeOptional(
+        map['peeringServicePrefixKey'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

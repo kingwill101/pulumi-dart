@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ConfigChangeStatus implements pulumi.PulumiEnum<String> {
+enum ConfigChangeStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   applyingChanges("ApplyingChanges"),
   cancelled("Cancelled"),
   completed("Completed"),
@@ -11,16 +12,15 @@ enum ConfigChangeStatus implements pulumi.PulumiEnum<String> {
   validating("Validating"),
   validationFailed("ValidationFailed");
 
-  const ConfigChangeStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConfigChangeStatus fromValue(String value) {
-    for (final item in ConfigChangeStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConfigChangeStatus value: $value');
-  }
+  static ConfigChangeStatus fromValue(String value) => switch (value) {
+    "ApplyingChanges" => .applyingChanges,
+    "Cancelled" => .cancelled,
+    "Completed" => .completed,
+    "Initializing" => .initializing,
+    "Pending" => .pending,
+    "PendingUserInput" => .pendingUserInput,
+    "Validating" => .validating,
+    "ValidationFailed" => .validationFailed,
+    _ => throw ArgumentError('Unknown ConfigChangeStatus value: $value'),
+  };
 }

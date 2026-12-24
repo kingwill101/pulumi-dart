@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Evaluates whether each column value is contained by a specified set.
-class GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse {
+class const GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse({
   /// Optional. Expected values for the column value.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse].
-  /// [values] Optional. Expected values for the column value.
-  const GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse({
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': values,
-    };
+    return <String, dynamic>{'values': values};
   }
 
-  factory GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1DataQualityRuleSetExpectationResponse(
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_custom_target_type_iam_policy_args.dart';
 import 'get_custom_target_type_iam_policy_result.dart';
 import 'get_delivery_pipeline_iam_policy_args.dart';
@@ -139,15 +140,18 @@ Future<GetCustomTargetTypeIamPolicyResult> getCustomTargetTypeIamPolicy(
   return GetCustomTargetTypeIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomTargetTypeIamPolicyResult> getCustomTargetTypeIamPolicyOutput(
+pulumi.Output<GetCustomTargetTypeIamPolicyResult>
+getCustomTargetTypeIamPolicyOutput(
   GetCustomTargetTypeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:clouddeploy/getCustomTargetTypeIamPolicy:getCustomTargetTypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomTargetTypeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:clouddeploy/getCustomTargetTypeIamPolicy:getCustomTargetTypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomTargetTypeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for deliverypipeline
@@ -283,15 +287,18 @@ Future<GetDeliveryPipelineIamPolicyResult> getDeliveryPipelineIamPolicy(
   return GetDeliveryPipelineIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetDeliveryPipelineIamPolicyResult> getDeliveryPipelineIamPolicyOutput(
+pulumi.Output<GetDeliveryPipelineIamPolicyResult>
+getDeliveryPipelineIamPolicyOutput(
   GetDeliveryPipelineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:clouddeploy/getDeliveryPipelineIamPolicy:getDeliveryPipelineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeliveryPipelineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:clouddeploy/getDeliveryPipelineIamPolicy:getDeliveryPipelineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeliveryPipelineIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for target
@@ -431,9 +438,11 @@ pulumi.Output<GetTargetIamPolicyResult> getTargetIamPolicyOutput(
   GetTargetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:clouddeploy/getTargetIamPolicy:getTargetIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:clouddeploy/getTargetIamPolicy:getTargetIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetIamPolicyResult.fromMap);
 }

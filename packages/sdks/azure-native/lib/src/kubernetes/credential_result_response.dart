@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The credential result response.
-class CredentialResultResponse {
+class const CredentialResultResponse({
   /// The name of the credential.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Base64-encoded Kubernetes configuration file.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [CredentialResultResponse].
-  /// [name] The name of the credential.
-  /// [value] Base64-encoded Kubernetes configuration file.
-  const CredentialResultResponse({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory CredentialResultResponse.fromMap(Map<String, dynamic> map) {
-    return CredentialResultResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

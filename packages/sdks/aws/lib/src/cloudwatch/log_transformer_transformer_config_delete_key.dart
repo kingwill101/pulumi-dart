@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogTransformerTransformerConfigDeleteKey {
+class const LogTransformerTransformerConfigDeleteKey({
   /// Specifies the keys to be deleted.
-  final pulumi.Input<List<String>> withKeys;
-
-  /// Creates a new [LogTransformerTransformerConfigDeleteKey].
-  /// [withKeys] Specifies the keys to be deleted.
-  const LogTransformerTransformerConfigDeleteKey({
-    required this.withKeys,
-  });
-
+  required final pulumi.Input<List<String>> withKeys,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'withKeys': withKeys,
-    };
+    return <String, dynamic>{'withKeys': withKeys};
   }
 
-  factory LogTransformerTransformerConfigDeleteKey.fromMap(Map<String, dynamic> map) {
-    return LogTransformerTransformerConfigDeleteKey(
-      withKeys: pulumi.Input.fromValue((map['withKeys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      withKeys: pulumi.decodeInput(
+        map['withKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

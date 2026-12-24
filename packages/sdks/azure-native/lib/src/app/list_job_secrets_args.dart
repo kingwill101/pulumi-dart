@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listJobSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_app_list_job_secrets_args_doc}
-class ListJobSecretsArgs {
+class const ListJobSecretsArgs({
   /// Job Name
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListJobSecretsArgs].
-  /// [jobName] Job Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListJobSecretsArgs({
-    required this.jobName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobName': jobName,
@@ -27,10 +20,13 @@ class ListJobSecretsArgs {
     };
   }
 
-  factory ListJobSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListJobSecretsArgs(
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

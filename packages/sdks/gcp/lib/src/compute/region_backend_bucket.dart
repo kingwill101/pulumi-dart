@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_backend_bucket_args.dart';
 import 'region_backend_bucket_state.dart';
 
@@ -823,8 +824,10 @@ class RegionBackendBucket extends pulumi.CustomResource {
   /// Cloud Storage bucket name. The bucket must be in the same region as this
   /// backend bucket.
   late final pulumi.Output<String> bucketName;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -832,9 +835,11 @@ class RegionBackendBucket extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional textual description of the resource; provided by the
   /// client when the resource is created.
   late final pulumi.Output<String?> description;
+
   /// Specifies the load balancer type this backend bucket will be used with.
   /// Possible values:
   /// - 'INTERNAL_MANAGED': for regional internal Application Load Balancers
@@ -842,6 +847,7 @@ class RegionBackendBucket extends pulumi.CustomResource {
   /// This field is required for regional backend buckets.
   /// Possible values are: `INTERNAL_MANAGED`, `EXTERNAL_MANAGED`.
   late final pulumi.Output<String> loadBalancingScheme;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035.  Specifically, the name must be 1-63 characters long and
@@ -850,11 +856,14 @@ class RegionBackendBucket extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the
   /// last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region where the backend bucket resides.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
 
@@ -867,11 +876,11 @@ class RegionBackendBucket extends pulumi.CustomResource {
     RegionBackendBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionBackendBucket:RegionBackendBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionBackendBucket:RegionBackendBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -902,11 +911,11 @@ class RegionBackendBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionBackendBucket:RegionBackendBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionBackendBucket:RegionBackendBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucketName = registerOutput<String>('bucketName');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -932,7 +941,7 @@ class RegionBackendBucket extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     loadBalancingScheme = registerOutput<String>('loadBalancingScheme');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');

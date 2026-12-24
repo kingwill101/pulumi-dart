@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCluster.
 /// {@endtemplate}
 /// {@macro pulumi_redis_get_cluster_get_cluster_args_doc}
-class GetClusterArgs {
+class const GetClusterArgs({
   /// The name of the Redis cluster.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// (optional)
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region of the Redis cluster.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetClusterArgs].
-  /// [name] The name of the Redis cluster.
-  /// [project] (optional)
-  /// [region] The region of the Redis cluster.
-  const GetClusterArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -33,11 +25,11 @@ class GetClusterArgs {
     };
   }
 
-  factory GetClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetClusterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

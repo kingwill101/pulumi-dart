@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getL2Network.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_l2_network_args_doc}
-class GetL2NetworkArgs {
+class const GetL2NetworkArgs({
   /// The name of the L2 network.
-  final pulumi.Input<String> l2NetworkName;
+  required final pulumi.Input<String> l2NetworkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetL2NetworkArgs].
-  /// [l2NetworkName] The name of the L2 network.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetL2NetworkArgs({
-    required this.l2NetworkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'l2NetworkName': l2NetworkName,
@@ -27,10 +20,16 @@ class GetL2NetworkArgs {
     };
   }
 
-  factory GetL2NetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetL2NetworkArgs(
-      l2NetworkName: pulumi.Input.fromValue(map['l2NetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      l2NetworkName: pulumi.decodeInput(
+        map['l2NetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

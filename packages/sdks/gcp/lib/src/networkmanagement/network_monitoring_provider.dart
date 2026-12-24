@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_monitoring_provider_args.dart';
 import 'network_monitoring_provider_state.dart';
 
@@ -156,30 +157,40 @@ import 'network_monitoring_provider_state.dart';
 class NetworkMonitoringProvider extends pulumi.CustomResource {
   /// The time the Network Monitoring Provider was created.
   late final pulumi.Output<String> createTime;
+
   /// The deletion policy for the Network Monitoring Provider.
   /// Setting `deletionPolicy = "FORCE"` forces the deletion of all nested resources
   /// (MonitoringPoints, NetworkPaths, WebPaths) belonging to this provider on deletion.
   late final pulumi.Output<String?> deletionPolicy;
+
   /// The list of error messages detected for the Network Monitoring Provider.
   late final pulumi.Output<List<String>> errors;
+
   /// The location of the Network Monitoring Provider. Currently only `global` is supported.
   late final pulumi.Output<String> location;
+
   /// The full resource name of the Network Monitoring Provider, in the format
   /// `projects/{project}/locations/{location}/networkMonitoringProviders/{id}`.
   late final pulumi.Output<String> name;
+
   /// The ID to use for the Network Monitoring Provider. This will become the last
   /// component of the provider's resource name.
   late final pulumi.Output<String> networkMonitoringProviderId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The type of the Network Monitoring Provider.
   /// Currently only `EXTERNAL` is supported.
   late final pulumi.Output<String> providerType;
+
   /// Link to the provider's UI.
   late final pulumi.Output<String> providerUri;
+
   /// The current state of the Network Monitoring Provider.
   late final pulumi.Output<String> state;
+
   /// The time the Network Monitoring Provider was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -192,17 +203,25 @@ class NetworkMonitoringProvider extends pulumi.CustomResource {
     NetworkMonitoringProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkmanagement/networkMonitoringProvider:NetworkMonitoringProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:networkmanagement/networkMonitoringProvider:NetworkMonitoringProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String?>('deletionPolicy');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkMonitoringProviderId = registerOutput<String>('networkMonitoringProviderId');
+    networkMonitoringProviderId = registerOutput<String>(
+      'networkMonitoringProviderId',
+    );
     project = registerOutput<String>('project');
     providerType = registerOutput<String>('providerType');
     providerUri = registerOutput<String>('providerUri');
@@ -229,17 +248,25 @@ class NetworkMonitoringProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkmanagement/networkMonitoringProvider:NetworkMonitoringProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkmanagement/networkMonitoringProvider:NetworkMonitoringProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String?>('deletionPolicy');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkMonitoringProviderId = registerOutput<String>('networkMonitoringProviderId');
+    networkMonitoringProviderId = registerOutput<String>(
+      'networkMonitoringProviderId',
+    );
     project = registerOutput<String>('project');
     providerType = registerOutput<String>('providerType');
     providerUri = registerOutput<String>('providerUri');
@@ -258,10 +285,18 @@ class NetworkMonitoringProvider extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String?>('deletionPolicy');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkMonitoringProviderId = registerOutput<String>('networkMonitoringProviderId');
+    name = registerOutput<String>('name');
+    networkMonitoringProviderId = registerOutput<String>(
+      'networkMonitoringProviderId',
+    );
     project = registerOutput<String>('project');
     providerType = registerOutput<String>('providerType');
     providerUri = registerOutput<String>('providerUri');

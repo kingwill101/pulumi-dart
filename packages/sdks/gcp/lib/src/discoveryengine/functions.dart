@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_store_args.dart';
 import 'get_data_store_result.dart';
 import 'get_data_stores_args.dart';
@@ -235,11 +236,13 @@ pulumi.Output<GetDataStoreResult> getDataStoreOutput(
   GetDataStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:discoveryengine/getDataStore:getDataStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:discoveryengine/getDataStore:getDataStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataStoreResult.fromMap);
 }
 
 /// Gets a list of existing Discovery Engine data stores.
@@ -366,11 +369,13 @@ pulumi.Output<GetDataStoresResult> getDataStoresOutput(
   GetDataStoresArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:discoveryengine/getDataStores:getDataStores',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataStoresResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:discoveryengine/getDataStores:getDataStores',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataStoresResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for searchengine
@@ -517,9 +522,11 @@ pulumi.Output<GetSearchEngineIamPolicyResult> getSearchEngineIamPolicyOutput(
   GetSearchEngineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:discoveryengine/getSearchEngineIamPolicy:getSearchEngineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSearchEngineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:discoveryengine/getSearchEngineIamPolicy:getSearchEngineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSearchEngineIamPolicyResult.fromMap);
 }

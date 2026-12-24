@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHorizonDbParameterGroup.
 /// {@endtemplate}
 /// {@macro pulumi_horizondb_get_horizon_db_parameter_group_args_doc}
-class GetHorizonDbParameterGroupArgs {
+class const GetHorizonDbParameterGroupArgs({
   /// The name of the HorizonDB parameter group.
-  final pulumi.Input<String> parameterGroupName;
+  required final pulumi.Input<String> parameterGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHorizonDbParameterGroupArgs].
-  /// [parameterGroupName] The name of the HorizonDB parameter group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetHorizonDbParameterGroupArgs({
-    required this.parameterGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameterGroupName': parameterGroupName,
@@ -27,10 +20,16 @@ class GetHorizonDbParameterGroupArgs {
     };
   }
 
-  factory GetHorizonDbParameterGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetHorizonDbParameterGroupArgs(
-      parameterGroupName: pulumi.Input.fromValue(map['parameterGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterGroupName: pulumi.decodeInput(
+        map['parameterGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

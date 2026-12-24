@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The administration properties of the Fabric capacity resource
-class CapacityAdministrationResponse {
+class const CapacityAdministrationResponse({
   /// An array of administrator user identities.
-  final pulumi.Input<List<String>> members;
-
-  /// Creates a new [CapacityAdministrationResponse].
-  /// [members] An array of administrator user identities.
-  const CapacityAdministrationResponse({
-    required this.members,
-  });
-
+  required final pulumi.Input<List<String>> members,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'members': members,
-    };
+    return <String, dynamic>{'members': members};
   }
 
-  factory CapacityAdministrationResponse.fromMap(Map<String, dynamic> map) {
-    return CapacityAdministrationResponse(
-      members: pulumi.Input.fromValue((map['members'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      members: pulumi.decodeInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'developer_app_args.dart';
 import 'developer_app_attribute.dart';
 import 'developer_app_credential.dart';
@@ -1149,17 +1150,22 @@ import 'developer_app_state.dart';
 class DeveloperApp extends pulumi.CustomResource {
   /// List of API products associated with the developer app.
   late final pulumi.Output<List<String>?> apiProducts;
+
   /// Developer app family.
   late final pulumi.Output<String> appFamily;
+
   /// ID of the developer app. This ID is not user specified but is
   /// automatically generated on app creation. appId is a UUID.
   late final pulumi.Output<String> appId;
+
   /// Developer attributes (name/value pairs). The custom attribute limit is 18.
   /// Structure is documented below.
   late final pulumi.Output<List<DeveloperAppAttribute>?> attributes;
+
   /// Callback URL used by OAuth 2.0 authorization servers to communicate
   /// authorization codes back to developer apps.
   late final pulumi.Output<String> callbackUrl;
+
   /// Optionally specify a static consumer key for the developer app's credential.
   /// If not set, the API auto-generates a key. The consumer key must be unique
   /// across all developer apps in an organization. Changing this field forces the
@@ -1168,6 +1174,7 @@ class DeveloperApp extends pulumi.CustomResource {
   /// credential with this key via the keys API and removes the auto-generated
   /// one. The effective key is exposed in the `credentials` output.
   late final pulumi.Output<String?> consumerKey;
+
   /// Optionally specify a static consumer secret for the developer app's
   /// credential. Required if `consumerKey` is specified. If not set, the API
   /// auto-generates a secret. Changing this field forces the resource to be
@@ -1176,12 +1183,15 @@ class DeveloperApp extends pulumi.CustomResource {
   /// exposed in the `credentials` output.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String?> consumerSecret;
+
   /// Time at which the developer was created in milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
+
   /// Output only. Set of credentials for the developer app consisting of
   /// the consumer key/secret pairs associated with the API products.
   /// Structure is documented below.
   late final pulumi.Output<List<DeveloperAppCredential>> credentials;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1189,27 +1199,35 @@ class DeveloperApp extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Email address of the developer.
   /// This value is used to uniquely identify the developer in Apigee hybrid.
   /// Note that the email address has to be in lowercase only.
   late final pulumi.Output<String> developerEmail;
+
   /// ID of the developer.
   late final pulumi.Output<String> developerId;
+
   /// Expiration time, in milliseconds, for the consumer key that is generated
   /// for the developer app. If not set or left to the default value of -1,
   /// the API key never expires. The expiration time can't be updated after it is set.
   late final pulumi.Output<String?> keyExpiresIn;
+
   /// Time at which the developer was last modified in milliseconds since epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// Name of the developer app.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee instance,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// Scopes to apply to the developer app.
   /// The specified scopes must already exist for the API product that
   /// you associate with the developer app.
   late final pulumi.Output<List<String>?> scopes;
+
   /// Status of the credential. Valid values include approved or revoked.
   late final pulumi.Output<String> status;
 
@@ -1222,21 +1240,41 @@ class DeveloperApp extends pulumi.CustomResource {
     DeveloperAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/developerApp:DeveloperApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['consumerSecret'],
-        ) {
-    apiProducts = registerOutput<List<String>?>('apiProducts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/developerApp:DeveloperApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['consumerSecret'],
+       ) {
+    apiProducts = registerOutput<List<String>?>(
+      'apiProducts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     appFamily = registerOutput<String>('appFamily');
     appId = registerOutput<String>('appId');
-    attributes = registerOutput<List<DeveloperAppAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppAttribute>(guardedValue, (value) => DeveloperAppAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<DeveloperAppAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppAttribute.fromMap),
+      ),
+    );
     callbackUrl = registerOutput<String>('callbackUrl');
     consumerKey = registerOutput<String?>('consumerKey');
     consumerSecret = registerOutput<String?>('consumerSecret', isSecret: true);
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<List<DeveloperAppCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppCredential>(guardedValue, (value) => DeveloperAppCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    credentials = registerOutput<List<DeveloperAppCredential>>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppCredential.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     developerEmail = registerOutput<String>('developerEmail');
     developerId = registerOutput<String>('developerId');
@@ -1244,7 +1282,13 @@ class DeveloperApp extends pulumi.CustomResource {
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
   }
 
@@ -1267,20 +1311,40 @@ class DeveloperApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/developerApp:DeveloperApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiProducts = registerOutput<List<String>?>('apiProducts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/developerApp:DeveloperApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiProducts = registerOutput<List<String>?>(
+      'apiProducts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     appFamily = registerOutput<String>('appFamily');
     appId = registerOutput<String>('appId');
-    attributes = registerOutput<List<DeveloperAppAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppAttribute>(guardedValue, (value) => DeveloperAppAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<DeveloperAppAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppAttribute.fromMap),
+      ),
+    );
     callbackUrl = registerOutput<String>('callbackUrl');
     consumerKey = registerOutput<String?>('consumerKey');
     consumerSecret = registerOutput<String?>('consumerSecret', isSecret: true);
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<List<DeveloperAppCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppCredential>(guardedValue, (value) => DeveloperAppCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    credentials = registerOutput<List<DeveloperAppCredential>>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppCredential.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     developerEmail = registerOutput<String>('developerEmail');
     developerId = registerOutput<String>('developerId');
@@ -1288,7 +1352,13 @@ class DeveloperApp extends pulumi.CustomResource {
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
   }
 
@@ -1299,26 +1369,52 @@ class DeveloperApp extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['consumerSecret'],
+        additionalSecretOutputs: const ['consumerSecret'],
         isResourceReference: true,
       ) {
-    apiProducts = registerOutput<List<String>?>('apiProducts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    apiProducts = registerOutput<List<String>?>(
+      'apiProducts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     appFamily = registerOutput<String>('appFamily');
     appId = registerOutput<String>('appId');
-    attributes = registerOutput<List<DeveloperAppAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppAttribute>(guardedValue, (value) => DeveloperAppAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<DeveloperAppAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppAttribute.fromMap),
+      ),
+    );
     callbackUrl = registerOutput<String>('callbackUrl');
     consumerKey = registerOutput<String?>('consumerKey');
     consumerSecret = registerOutput<String?>('consumerSecret', isSecret: true);
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<List<DeveloperAppCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAppCredential>(guardedValue, (value) => DeveloperAppCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    credentials = registerOutput<List<DeveloperAppCredential>>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DeveloperAppCredential.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     developerEmail = registerOutput<String>('developerEmail');
     developerId = registerOutput<String>('developerId');
     keyExpiresIn = registerOutput<String?>('keyExpiresIn');
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
-    scopes = registerOutput<List<String>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
   }
 }

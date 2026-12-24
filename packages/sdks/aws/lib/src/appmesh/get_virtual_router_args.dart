@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualRouter.
 /// {@endtemplate}
 /// {@macro pulumi_appmesh_get_virtual_router_get_virtual_router_args_doc}
-class GetVirtualRouterArgs {
+class const GetVirtualRouterArgs({
   /// Name of the mesh in which the virtual router exists
-  final pulumi.Input<String> meshName;
+  required final pulumi.Input<String> meshName,
+
   /// AWS account ID of the service mesh's owner.
-  final pulumi.Input<String?>? meshOwner;
+  final pulumi.Input<String?>? meshOwner,
+
   /// Name of the virtual router.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetVirtualRouterArgs].
-  /// [meshName] Name of the mesh in which the virtual router exists
-  /// [meshOwner] AWS account ID of the service mesh's owner.
-  /// [name] Name of the virtual router.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags.
-  const GetVirtualRouterArgs({
-    required this.meshName,
-    this.meshOwner,
-    required this.name,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'meshName': meshName,
@@ -42,13 +32,19 @@ class GetVirtualRouterArgs {
     };
   }
 
-  factory GetVirtualRouterArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualRouterArgs(
-      meshName: pulumi.Input.fromValue(map['meshName'] as String),
-      meshOwner: (() { final guardedValue = map['meshOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      meshName: pulumi.decodeInput(map['meshName'], pulumi.decodeString),
+      meshOwner: pulumi.decodeOptionalInput(
+        map['meshOwner'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

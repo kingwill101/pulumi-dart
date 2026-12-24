@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMicrovmsMicroVmSize {
+class const GetMicrovmsMicroVmSize({
   /// Number of vCPUs
-  final pulumi.Input<int> cpu;
+  required final pulumi.Input<int> cpu,
+
   /// Attached disk in GB (provisioned with the size)
-  final pulumi.Input<int> disk;
+  required final pulumi.Input<int> disk,
+
   /// Memory in MiB
-  final pulumi.Input<int> memory;
-
-  /// Creates a new [GetMicrovmsMicroVmSize].
-  /// [cpu] Number of vCPUs
-  /// [disk] Attached disk in GB (provisioned with the size)
-  /// [memory] Memory in MiB
-  const GetMicrovmsMicroVmSize({
-    required this.cpu,
-    required this.disk,
-    required this.memory,
-  });
-
+  required final pulumi.Input<int> memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': cpu,
-      'disk': disk,
-      'memory': memory,
-    };
+    return <String, dynamic>{'cpu': cpu, 'disk': disk, 'memory': memory};
   }
 
-  factory GetMicrovmsMicroVmSize.fromMap(Map<String, dynamic> map) {
-    return GetMicrovmsMicroVmSize(
-      cpu: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpu'])),
-      disk: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['disk'])),
-      memory: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memory'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeInt),
+      disk: pulumi.decodeInput(map['disk'], pulumi.decodeInt),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeInt),
     );
   }
 }

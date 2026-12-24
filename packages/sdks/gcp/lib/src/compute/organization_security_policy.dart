@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_security_policy_advanced_options_config.dart';
 import 'organization_security_policy_args.dart';
 import 'organization_security_policy_state.dart';
@@ -351,7 +352,9 @@ import 'organization_security_policy_state.dart';
 class OrganizationSecurityPolicy extends pulumi.CustomResource {
   /// Additional options for this security policy.
   /// Structure is documented below.
-  late final pulumi.Output<OrganizationSecurityPolicyAdvancedOptionsConfig?> advancedOptionsConfig;
+  late final pulumi.Output<OrganizationSecurityPolicyAdvancedOptionsConfig?>
+  advancedOptionsConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -359,20 +362,27 @@ class OrganizationSecurityPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A textual description for the organization security policy.
   late final pulumi.Output<String?> description;
+
   /// User-provided name of the organization security policy. The name should be unique in the organization in which the security policy is created. This should only be used when SecurityPolicyType is FIREWALL.
   late final pulumi.Output<String?> displayName;
+
   /// Fingerprint of this resource. This field is used internally during
   /// updates of this resource.
   late final pulumi.Output<String> fingerprint;
+
   /// The parent of this OrganizationSecurityPolicy in the Cloud Resource Hierarchy.
   /// Format: organizations/{organization_id} or folders/{folder_id}
   late final pulumi.Output<String> parent;
+
   /// The unique identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> policyId;
+
   /// User-provided name of the organization security policy. The name should be unique in the organization in which the security policy is created. This should only be used when SecurityPolicyType is CLOUD_ARMOR.
   late final pulumi.Output<String?> shortName;
+
   /// The type indicates the intended use of the security policy. This field can be set only at resource creation time.
   /// **NOTE** : 'FIREWALL' type is deprecated and will be removed in a future major release. Please use 'google_compute_firewall_policy' instead."
   /// Possible values are: `FIREWALL`, `CLOUD_ARMOR`, `CLOUD_ARMOR_EDGE`, `CLOUD_ARMOR_INTERNAL_SERVICE`, `CLOUD_ARMOR_NETWORK`.
@@ -387,12 +397,19 @@ class OrganizationSecurityPolicy extends pulumi.CustomResource {
     OrganizationSecurityPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicy:OrganizationSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    advancedOptionsConfig = registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/organizationSecurityPolicy:OrganizationSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    advancedOptionsConfig =
+        registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -422,12 +439,19 @@ class OrganizationSecurityPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicy:OrganizationSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    advancedOptionsConfig = registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/organizationSecurityPolicy:OrganizationSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    advancedOptionsConfig =
+        registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
@@ -447,7 +471,14 @@ class OrganizationSecurityPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    advancedOptionsConfig = registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedOptionsConfig =
+        registerOutput<OrganizationSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');

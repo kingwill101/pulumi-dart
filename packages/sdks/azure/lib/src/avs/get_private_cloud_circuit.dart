@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPrivateCloudCircuit {
+class const GetPrivateCloudCircuit({
   /// The ID of the ExpressRoute Circuit.
-  final pulumi.Input<String> expressRouteId;
+  required final pulumi.Input<String> expressRouteId,
+
   /// The ID of the ExpressRoute Circuit private peering.
-  final pulumi.Input<String> expressRoutePrivatePeeringId;
+  required final pulumi.Input<String> expressRoutePrivatePeeringId,
+
   /// The CIDR of the primary subnet.
-  final pulumi.Input<String> primarySubnetCidr;
+  required final pulumi.Input<String> primarySubnetCidr,
+
   /// The CIDR of the secondary subnet.
-  final pulumi.Input<String> secondarySubnetCidr;
-
-  /// Creates a new [GetPrivateCloudCircuit].
-  /// [expressRouteId] The ID of the ExpressRoute Circuit.
-  /// [expressRoutePrivatePeeringId] The ID of the ExpressRoute Circuit private peering.
-  /// [primarySubnetCidr] The CIDR of the primary subnet.
-  /// [secondarySubnetCidr] The CIDR of the secondary subnet.
-  const GetPrivateCloudCircuit({
-    required this.expressRouteId,
-    required this.expressRoutePrivatePeeringId,
-    required this.primarySubnetCidr,
-    required this.secondarySubnetCidr,
-  });
-
+  required final pulumi.Input<String> secondarySubnetCidr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRouteId': expressRouteId,
@@ -33,12 +24,24 @@ class GetPrivateCloudCircuit {
     };
   }
 
-  factory GetPrivateCloudCircuit.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudCircuit(
-      expressRouteId: pulumi.Input.fromValue(map['expressRouteId'] as String),
-      expressRoutePrivatePeeringId: pulumi.Input.fromValue(map['expressRoutePrivatePeeringId'] as String),
-      primarySubnetCidr: pulumi.Input.fromValue(map['primarySubnetCidr'] as String),
-      secondarySubnetCidr: pulumi.Input.fromValue(map['secondarySubnetCidr'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRouteId: pulumi.decodeInput(
+        map['expressRouteId'],
+        pulumi.decodeString,
+      ),
+      expressRoutePrivatePeeringId: pulumi.decodeInput(
+        map['expressRoutePrivatePeeringId'],
+        pulumi.decodeString,
+      ),
+      primarySubnetCidr: pulumi.decodeInput(
+        map['primarySubnetCidr'],
+        pulumi.decodeString,
+      ),
+      secondarySubnetCidr: pulumi.decodeInput(
+        map['secondarySubnetCidr'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

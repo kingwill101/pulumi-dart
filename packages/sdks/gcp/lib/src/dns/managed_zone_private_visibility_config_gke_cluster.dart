@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagedZonePrivateVisibilityConfigGkeCluster {
+class const ManagedZonePrivateVisibilityConfigGkeCluster({
   /// The resource name of the cluster to bind this ManagedZone to.
   /// This should be specified in the format like
   /// `projects/*/locations/*/clusters/*`
-  final pulumi.Input<String> gkeClusterName;
-
-  /// Creates a new [ManagedZonePrivateVisibilityConfigGkeCluster].
-  /// [gkeClusterName] The resource name of the cluster to bind this ManagedZone to.
-  const ManagedZonePrivateVisibilityConfigGkeCluster({
-    required this.gkeClusterName,
-  });
-
+  required final pulumi.Input<String> gkeClusterName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gkeClusterName': gkeClusterName,
-    };
+    return <String, dynamic>{'gkeClusterName': gkeClusterName};
   }
 
-  factory ManagedZonePrivateVisibilityConfigGkeCluster.fromMap(Map<String, dynamic> map) {
-    return ManagedZonePrivateVisibilityConfigGkeCluster(
-      gkeClusterName: pulumi.Input.fromValue(map['gkeClusterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gkeClusterName: pulumi.decodeInput(
+        map['gkeClusterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

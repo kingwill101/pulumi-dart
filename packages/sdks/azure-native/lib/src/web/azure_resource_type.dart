@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure resource type.
-enum AzureResourceType implements pulumi.PulumiEnum<String> {
+enum AzureResourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWebsite("Website"),
   valueTrafficManager("TrafficManager");
 
-  const AzureResourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureResourceType fromValue(String value) {
-    for (final item in AzureResourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureResourceType value: $value');
-  }
+  static AzureResourceType fromValue(String value) => switch (value) {
+    "Website" => .valueWebsite,
+    "TrafficManager" => .valueTrafficManager,
+    _ => throw ArgumentError('Unknown AzureResourceType value: $value'),
+  };
 }

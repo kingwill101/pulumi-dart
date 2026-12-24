@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert {
+class const ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert({
   /// URI for the Secret Manager secret that hosts the client certificate.
-  final pulumi.Input<String?>? gcpSecretManagerSecretUri;
-
-  /// Creates a new [ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert].
-  /// [gcpSecretManagerSecretUri] URI for the Secret Manager secret that hosts the client certificate.
-  const ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert({
-    this.gcpSecretManagerSecretUri,
-  });
-
+  final pulumi.Input<String?>? gcpSecretManagerSecretUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcpSecretManagerSecretUri': ?gcpSecretManagerSecretUri,
     };
   }
 
-  factory ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert.fromMap(Map<String, dynamic> map) {
-    return ClusterNodePoolDefaultsNodeConfigDefaultsContainerdConfigRegistryHostHostClientCert(
-      gcpSecretManagerSecretUri: (() { final guardedValue = map['gcpSecretManagerSecretUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpSecretManagerSecretUri: pulumi.decodeOptionalInput(
+        map['gcpSecretManagerSecretUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

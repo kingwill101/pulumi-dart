@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_lake_settings_args.dart';
 import 'get_data_lake_settings_result.dart';
 import 'get_permissions_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetDataLakeSettingsResult> getDataLakeSettingsOutput(
   GetDataLakeSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lakeformation/getDataLakeSettings:getDataLakeSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataLakeSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lakeformation/getDataLakeSettings:getDataLakeSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataLakeSettingsResult.fromMap);
 }
 
 /// Get permissions for a principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Permissions are granted to a principal, in a Data Catalog, relative to a Lake Formation resource, which includes the Data Catalog, databases, tables, LF-tags, and LF-tag policies. For more information, see [Security and Access Control to Metadata and Data in Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html).
@@ -629,11 +632,13 @@ pulumi.Output<GetPermissionsResult> getPermissionsOutput(
   GetPermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lakeformation/getPermissions:getPermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lakeformation/getPermissions:getPermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPermissionsResult.fromMap);
 }
 
 /// Provides details about a Lake Formation resource.
@@ -758,9 +763,11 @@ pulumi.Output<GetResourceResult> getResourceOutput(
   GetResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lakeformation/getResource:getResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lakeformation/getResource:getResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceResult.fromMap);
 }

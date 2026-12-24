@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azurerm_portal_dashboard_args.dart';
 import 'azurerm_portal_dashboard_result.dart';
 import 'get_grafana_args.dart';
@@ -155,11 +156,13 @@ pulumi.Output<AzurermPortalDashboardResult> azurermPortalDashboardOutput(
   AzurermPortalDashboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dashboard/azurerm_portal_dashboard:azurerm_portal_dashboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(AzurermPortalDashboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dashboard/azurerm_portal_dashboard:azurerm_portal_dashboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(AzurermPortalDashboardResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Grafana Dashboard.
@@ -313,9 +316,11 @@ pulumi.Output<GetGrafanaResult> getGrafanaOutput(
   GetGrafanaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dashboard/getGrafana:getGrafana',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGrafanaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dashboard/getGrafana:getGrafana',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGrafanaResult.fromMap);
 }

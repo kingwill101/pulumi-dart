@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceNetworkServiceAssociationsItemDnsEntry {
+class const GetServiceNetworkServiceAssociationsItemDnsEntry({
   /// Domain name of the service.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// ID of the hosted zone.
-  final pulumi.Input<String> hostedZoneId;
-
-  /// Creates a new [GetServiceNetworkServiceAssociationsItemDnsEntry].
-  /// [domainName] Domain name of the service.
-  /// [hostedZoneId] ID of the hosted zone.
-  const GetServiceNetworkServiceAssociationsItemDnsEntry({
-    required this.domainName,
-    required this.hostedZoneId,
-  });
-
+  required final pulumi.Input<String> hostedZoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -23,10 +16,13 @@ class GetServiceNetworkServiceAssociationsItemDnsEntry {
     };
   }
 
-  factory GetServiceNetworkServiceAssociationsItemDnsEntry.fromMap(Map<String, dynamic> map) {
-    return GetServiceNetworkServiceAssociationsItemDnsEntry(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      hostedZoneId: pulumi.Input.fromValue(map['hostedZoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      hostedZoneId: pulumi.decodeInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

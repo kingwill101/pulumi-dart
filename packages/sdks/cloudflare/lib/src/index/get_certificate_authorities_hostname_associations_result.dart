@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCertificateAuthoritiesHostnameAssociations.
-class GetCertificateAuthoritiesHostnameAssociationsResult {
+class const GetCertificateAuthoritiesHostnameAssociationsResult({
   /// Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations.
-  final List<String>? hostnames;
+  final List<String>? hostnames,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// The UUID to match against for a certificate that was uploaded to the mTLS Certificate Management endpoint. If no mtls*certificate*id is given, the results will be the hostnames associated to your active Cloudflare Managed CA.
-  final String? mtlsCertificateId;
+  final String? mtlsCertificateId,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetCertificateAuthoritiesHostnameAssociationsResult].
-  /// [hostnames] Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations.
-  /// [id] Identifier.
-  /// [mtlsCertificateId] The UUID to match against for a certificate that was uploaded to the mTLS Certificate Management endpoint. If no mtls*certificate*id is given, the results will be the hostnames associated to your active Cloudflare Managed CA.
-  /// [zoneId] Identifier.
-  const GetCertificateAuthoritiesHostnameAssociationsResult({
-    this.hostnames,
-    this.id,
-    this.mtlsCertificateId,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostnames': ?hostnames,
@@ -33,12 +25,18 @@ class GetCertificateAuthoritiesHostnameAssociationsResult {
     };
   }
 
-  factory GetCertificateAuthoritiesHostnameAssociationsResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificateAuthoritiesHostnameAssociationsResult(
-      hostnames: (() { final guardedValue = map['hostnames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mtlsCertificateId: (() { final guardedValue = map['mtlsCertificateId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostnames: pulumi.decodeOptional(
+        map['hostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      mtlsCertificateId: pulumi.decodeOptional(
+        map['mtlsCertificateId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

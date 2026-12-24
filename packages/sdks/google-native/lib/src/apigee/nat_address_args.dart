@@ -6,22 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NatAddress.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_nat_address_args_doc}
-class NatAddressArgs {
-  final pulumi.Input<String> instanceId;
+class const NatAddressArgs({
+  required final pulumi.Input<String> instanceId,
+
   /// Resource ID of the NAT address.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [NatAddressArgs].
-  /// [instanceId] Required.
-  /// [name] Resource ID of the NAT address.
-  /// [organizationId] Required.
-  const NatAddressArgs({
-    required this.instanceId,
-    this.name,
-    required this.organizationId,
-  });
-
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -30,11 +21,14 @@ class NatAddressArgs {
     };
   }
 
-  factory NatAddressArgs.fromMap(Map<String, dynamic> map) {
-    return NatAddressArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

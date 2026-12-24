@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkDnsTxT {
+class const NetworkDnsTxT({
   /// Specifies the name for the TXT record.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Sets the value associated with the TXT record.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [NetworkDnsTxT].
-  /// [name] Specifies the name for the TXT record.
-  /// [value] Sets the value associated with the TXT record.
-  const NetworkDnsTxT({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory NetworkDnsTxT.fromMap(Map<String, dynamic> map) {
-    return NetworkDnsTxT(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -1,40 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_cws_basic_auth_secret_filter.dart';
 
 /// Result data returned by getZeroTrustCwsBasicAuthSecret.
-class GetZeroTrustCwsBasicAuthSecretResult {
+class const GetZeroTrustCwsBasicAuthSecretResult({
   /// Cloudflare account ID (32-character hexadecimal string)
-  final String? accountId;
-  final String? createdAt;
+  final String? accountId,
+  final String? createdAt,
+
   /// ID of the parent credential
-  final String? credentialId;
+  final String? credentialId,
+
   /// Optional RFC 3339 expiration time. Omit for no expiration.
-  final String? expiresAt;
-  final GetZeroTrustCwsBasicAuthSecretFilter? filter;
-  /// ID of the secret to retrieve
-  final String? id;
-  /// ID of the secret to retrieve
-  final String? secretId;
+  final String? expiresAt,
+  final GetZeroTrustCwsBasicAuthSecretFilter? filter,
 
-  /// Creates a new [GetZeroTrustCwsBasicAuthSecretResult].
-  /// [accountId] Cloudflare account ID (32-character hexadecimal string)
-  /// [createdAt] Optional.
-  /// [credentialId] ID of the parent credential
-  /// [expiresAt] Optional RFC 3339 expiration time. Omit for no expiration.
-  /// [filter] Optional.
-  /// [id] ID of the secret to retrieve
-  /// [secretId] ID of the secret to retrieve
-  const GetZeroTrustCwsBasicAuthSecretResult({
-    this.accountId,
-    this.createdAt,
-    this.credentialId,
-    this.expiresAt,
-    this.filter,
-    this.id,
-    this.secretId,
-  });
+  /// ID of the secret to retrieve
+  final String? id,
 
+  /// ID of the secret to retrieve
+  final String? secretId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -47,15 +35,21 @@ class GetZeroTrustCwsBasicAuthSecretResult {
     };
   }
 
-  factory GetZeroTrustCwsBasicAuthSecretResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsBasicAuthSecretResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentialId: (() { final guardedValue = map['credentialId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiresAt: (() { final guardedValue = map['expiresAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustCwsBasicAuthSecretFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secretId: (() { final guardedValue = map['secretId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      credentialId: pulumi.decodeOptional(
+        map['credentialId'],
+        pulumi.decodeString,
+      ),
+      expiresAt: pulumi.decodeOptional(map['expiresAt'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustCwsBasicAuthSecretFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      secretId: pulumi.decodeOptional(map['secretId'], pulumi.decodeString),
     );
   }
 }

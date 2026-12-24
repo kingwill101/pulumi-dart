@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listCapacityPoolCachePeeringPassphrases.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_list_capacity_pool_cache_peering_passphrases_args_doc}
-class ListCapacityPoolCachePeeringPassphrasesArgs {
+class const ListCapacityPoolCachePeeringPassphrasesArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the cache resource.
-  final pulumi.Input<String> cacheName;
+  required final pulumi.Input<String> cacheName,
+
   /// The name of the capacity pool
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListCapacityPoolCachePeeringPassphrasesArgs].
-  /// [accountName] The name of the NetApp account
-  /// [cacheName] The name of the cache resource.
-  /// [poolName] The name of the capacity pool
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListCapacityPoolCachePeeringPassphrasesArgs({
-    required this.accountName,
-    required this.cacheName,
-    required this.poolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,15 @@ class ListCapacityPoolCachePeeringPassphrasesArgs {
     };
   }
 
-  factory ListCapacityPoolCachePeeringPassphrasesArgs.fromMap(Map<String, dynamic> map) {
-    return ListCapacityPoolCachePeeringPassphrasesArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      cacheName: pulumi.Input.fromValue(map['cacheName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      cacheName: pulumi.decodeInput(map['cacheName'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

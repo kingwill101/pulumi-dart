@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServiceFabric.
 /// {@endtemplate}
 /// {@macro pulumi_devtestlab_service_fabric_args_doc}
-class ServiceFabricArgs {
+class const ServiceFabricArgs({
   /// The resource id of the environment under which the service fabric resource is present
-  final pulumi.Input<String?>? environmentId;
+  final pulumi.Input<String?>? environmentId,
+
   /// The backing service fabric resource's id
-  final pulumi.Input<String?>? externalServiceFabricId;
+  final pulumi.Input<String?>? externalServiceFabricId,
+
   /// The name of the lab.
-  final pulumi.Input<String> labName;
+  required final pulumi.Input<String> labName,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the service fabric.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The name of the user profile.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [ServiceFabricArgs].
-  /// [environmentId] The resource id of the environment under which the service fabric resource is present
-  /// [externalServiceFabricId] The backing service fabric resource's id
-  /// [labName] The name of the lab.
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the service fabric.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  /// [userName] The name of the user profile.
-  const ServiceFabricArgs({
-    this.environmentId,
-    this.externalServiceFabricId,
-    required this.labName,
-    this.location,
-    this.name,
-    required this.resourceGroupName,
-    this.tags,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': ?environmentId,
@@ -57,16 +44,31 @@ class ServiceFabricArgs {
     };
   }
 
-  factory ServiceFabricArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceFabricArgs(
-      environmentId: (() { final guardedValue = map['environmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalServiceFabricId: (() { final guardedValue = map['externalServiceFabricId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labName: pulumi.Input.fromValue(map['labName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeOptionalInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      externalServiceFabricId: pulumi.decodeOptionalInput(
+        map['externalServiceFabricId'],
+        pulumi.decodeString,
+      ),
+      labName: pulumi.decodeInput(map['labName'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

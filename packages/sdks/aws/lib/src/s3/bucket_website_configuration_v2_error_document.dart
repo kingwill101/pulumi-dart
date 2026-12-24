@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketWebsiteConfigurationV2ErrorDocument {
+class const BucketWebsiteConfigurationV2ErrorDocument({
   /// Object key name to use when a 4XX class error occurs.
-  final pulumi.Input<String> key;
-
-  /// Creates a new [BucketWebsiteConfigurationV2ErrorDocument].
-  /// [key] Object key name to use when a 4XX class error occurs.
-  const BucketWebsiteConfigurationV2ErrorDocument({
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-    };
+    return <String, dynamic>{'key': key};
   }
 
-  factory BucketWebsiteConfigurationV2ErrorDocument.fromMap(Map<String, dynamic> map) {
-    return BucketWebsiteConfigurationV2ErrorDocument(
-      key: pulumi.Input.fromValue(map['key'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(key: pulumi.decodeInput(map['key'], pulumi.decodeString));
   }
 }

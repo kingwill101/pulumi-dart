@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dra_args.dart';
 import 'get_dra_result.dart';
 import 'get_fabric_agent_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetDraResult> getDraOutput(
   GetDraArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getDra',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDraResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getDra',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDraResult.fromMap);
 }
 
 /// Gets the details of the fabric.
@@ -69,11 +72,13 @@ pulumi.Output<GetFabricResult> getFabricOutput(
   GetFabricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getFabric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFabricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getFabric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFabricResult.fromMap);
 }
 
 /// Gets the details of the fabric agent.
@@ -100,11 +105,13 @@ pulumi.Output<GetFabricAgentResult> getFabricAgentOutput(
   GetFabricAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getFabricAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFabricAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getFabricAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFabricAgentResult.fromMap);
 }
 
 /// Gets the details of the policy.
@@ -131,11 +138,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Gets the private endpoint connection details.
@@ -158,15 +167,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the details of the protected item.
@@ -193,11 +205,13 @@ pulumi.Output<GetProtectedItemResult> getProtectedItemOutput(
   GetProtectedItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getProtectedItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectedItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getProtectedItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectedItemResult.fromMap);
 }
 
 /// Gets the details of the replication extension.
@@ -224,11 +238,13 @@ pulumi.Output<GetReplicationExtensionResult> getReplicationExtensionOutput(
   GetReplicationExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getReplicationExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getReplicationExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationExtensionResult.fromMap);
 }
 
 /// Gets the details of the vault.
@@ -255,9 +271,11 @@ pulumi.Output<GetVaultResult> getVaultOutput(
   GetVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datareplication:getVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datareplication:getVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVaultResult.fromMap);
 }

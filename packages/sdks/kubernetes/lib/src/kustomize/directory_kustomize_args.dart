@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Directory.
 /// {@endtemplate}
 /// {@macro pulumi_kustomize_directory_kustomize_args_doc}
-class DirectoryKustomizeArgs {
+class const DirectoryKustomizeArgs({
   /// The directory containing the kustomization to apply. The value can be a local directory or a folder in a
   /// git repository.
   /// Example: ./helloWorld
   /// Example: https://github.com/kubernetes-sigs/kustomize/tree/master/examples/helloWorld
-  final pulumi.Input<String> directory;
+  required final pulumi.Input<String> directory,
+
   /// An optional prefix for the auto-generated resource names. Example: A resource created with resourcePrefix="foo" would produce a resource named "foo-resourceName".
-  final pulumi.Input<String?>? resourcePrefix;
+  final pulumi.Input<String?>? resourcePrefix,
+
   /// A set of transformations to apply to Kubernetes resource definitions before registering with engine.
-  final pulumi.Input<List<dynamic>?>? transformations_;
-
-  /// Creates a new [DirectoryKustomizeArgs].
-  /// [directory] The directory containing the kustomization to apply. The value can be a local directory or a folder in a
-  /// [resourcePrefix] An optional prefix for the auto-generated resource names. Example: A resource created with resourcePrefix="foo" would produce a resource named "foo-resourceName".
-  /// [transformations_] A set of transformations to apply to Kubernetes resource definitions before registering with engine.
-  const DirectoryKustomizeArgs({
-    required this.directory,
-    this.resourcePrefix,
-    this.transformations_,
-  });
-
+  final pulumi.Input<List<dynamic>?>? transformations_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'directory': directory,
@@ -35,11 +27,17 @@ class DirectoryKustomizeArgs {
     };
   }
 
-  factory DirectoryKustomizeArgs.fromMap(Map<String, dynamic> map) {
-    return DirectoryKustomizeArgs(
-      directory: pulumi.Input.fromValue(map['directory'] as String),
-      resourcePrefix: (() { final guardedValue = map['resourcePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transformations_: (() { final guardedValue = map['transformations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directory: pulumi.decodeInput(map['directory'], pulumi.decodeString),
+      resourcePrefix: pulumi.decodeOptionalInput(
+        map['resourcePrefix'],
+        pulumi.decodeString,
+      ),
+      transformations_: pulumi.decodeOptionalInput(
+        map['transformations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

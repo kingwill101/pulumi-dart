@@ -2,28 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BindingTarget {
+class const BindingTarget({
   /// The identifier of the target Agent, MCP Server, or Endpoint. Format:
   /// * `urn:agent:{publisher}:{namespace}:{name}`
   /// * `urn:mcp:{publisher}:{namespace}:{name}`
   /// * `urn:endpoint:{publisher}:{namespace}:{name}`
-  final pulumi.Input<String> identifier;
-
-  /// Creates a new [BindingTarget].
-  /// [identifier] The identifier of the target Agent, MCP Server, or Endpoint. Format:
-  const BindingTarget({
-    required this.identifier,
-  });
-
+  required final pulumi.Input<String> identifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identifier': identifier,
-    };
+    return <String, dynamic>{'identifier': identifier};
   }
 
-  factory BindingTarget.fromMap(Map<String, dynamic> map) {
-    return BindingTarget(
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
     );
   }
 }

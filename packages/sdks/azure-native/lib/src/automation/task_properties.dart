@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Task properties of the software update configuration.
-class TaskProperties {
+class const TaskProperties({
   /// Gets or sets the parameters of the task.
-  final pulumi.Input<Map<String, String>?>? parameters;
+  final pulumi.Input<Map<String, String>?>? parameters,
+
   /// Gets or sets the name of the runbook.
-  final pulumi.Input<String?>? source;
-
-  /// Creates a new [TaskProperties].
-  /// [parameters] Gets or sets the parameters of the task.
-  /// [source] Gets or sets the name of the runbook.
-  const TaskProperties({
-    this.parameters,
-    this.source,
-  });
-
+  final pulumi.Input<String?>? source,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parameters': ?parameters,
-      'source': ?source,
-    };
+    return <String, dynamic>{'parameters': ?parameters, 'source': ?source};
   }
 
-  factory TaskProperties.fromMap(Map<String, dynamic> map) {
-    return TaskProperties(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_queue_args.dart';
 import 'job_queue_compute_environment_order.dart';
 import 'job_queue_job_state_time_limit_action.dart';
@@ -502,22 +503,33 @@ import 'job_queue_timeouts.dart';
 class JobQueue extends pulumi.CustomResource {
   /// ARN of the job queue.
   late final pulumi.Output<String> arn;
+
   /// Set of compute environments mapped to a job queue and their order relative to each other. The job scheduler uses this parameter to determine which compute environment runs a specific job. Compute environments must be in the VALID state before you can associate them with a job queue. You can associate up to three compute environments with a job queue.
-  late final pulumi.Output<List<JobQueueComputeEnvironmentOrder>?> computeEnvironmentOrders;
+  late final pulumi.Output<List<JobQueueComputeEnvironmentOrder>?>
+  computeEnvironmentOrders;
+
   /// Set of job state time limit actions mapped to a job queue. Specifies an action that AWS Batch will take after the job has remained at the head of the queue in the specified state for longer than the specified time.
-  late final pulumi.Output<List<JobQueueJobStateTimeLimitAction>?> jobStateTimeLimitActions;
+  late final pulumi.Output<List<JobQueueJobStateTimeLimitAction>?>
+  jobStateTimeLimitActions;
+
   /// Name of the job queue.
   late final pulumi.Output<String> name;
+
   /// Priority of the job queue. Job queues with a higher priority are evaluated first when associated with the same compute environment.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the fair share scheduling policy. If this parameter is specified, the job queue uses a fair share scheduling policy. If this parameter isn't specified, the job queue uses a first in, first out (FIFO) scheduling policy. After a job queue is created, you can replace but can't remove the fair share scheduling policy.
   late final pulumi.Output<String?> schedulingPolicyArn;
+
   /// State of the job queue. Must be one of: `ENABLED` or `DISABLED`
   late final pulumi.Output<String> state;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<JobQueueTimeouts?> timeouts;
@@ -531,22 +543,58 @@ class JobQueue extends pulumi.CustomResource {
     JobQueueArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:batch/jobQueue:JobQueue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:batch/jobQueue:JobQueue',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    computeEnvironmentOrders = registerOutput<List<JobQueueComputeEnvironmentOrder>?>('computeEnvironmentOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueComputeEnvironmentOrder>(guardedValue, (value) => JobQueueComputeEnvironmentOrder.fromMap((value as Map).cast<String, dynamic>())); });
-    jobStateTimeLimitActions = registerOutput<List<JobQueueJobStateTimeLimitAction>?>('jobStateTimeLimitActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueJobStateTimeLimitAction>(guardedValue, (value) => JobQueueJobStateTimeLimitAction.fromMap((value as Map).cast<String, dynamic>())); });
+    computeEnvironmentOrders =
+        registerOutput<List<JobQueueComputeEnvironmentOrder>?>(
+          'computeEnvironmentOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueComputeEnvironmentOrder.fromMap,
+            ),
+          ),
+        );
+    jobStateTimeLimitActions =
+        registerOutput<List<JobQueueJobStateTimeLimitAction>?>(
+          'jobStateTimeLimitActions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueJobStateTimeLimitAction.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     schedulingPolicyArn = registerOutput<String?>('schedulingPolicyArn');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<JobQueueTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobQueueTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<JobQueueTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobQueueTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [JobQueue] resource's state with the given [name] and [id].
@@ -568,22 +616,58 @@ class JobQueue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:batch/jobQueue:JobQueue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:batch/jobQueue:JobQueue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    computeEnvironmentOrders = registerOutput<List<JobQueueComputeEnvironmentOrder>?>('computeEnvironmentOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueComputeEnvironmentOrder>(guardedValue, (value) => JobQueueComputeEnvironmentOrder.fromMap((value as Map).cast<String, dynamic>())); });
-    jobStateTimeLimitActions = registerOutput<List<JobQueueJobStateTimeLimitAction>?>('jobStateTimeLimitActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueJobStateTimeLimitAction>(guardedValue, (value) => JobQueueJobStateTimeLimitAction.fromMap((value as Map).cast<String, dynamic>())); });
+    computeEnvironmentOrders =
+        registerOutput<List<JobQueueComputeEnvironmentOrder>?>(
+          'computeEnvironmentOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueComputeEnvironmentOrder.fromMap,
+            ),
+          ),
+        );
+    jobStateTimeLimitActions =
+        registerOutput<List<JobQueueJobStateTimeLimitAction>?>(
+          'jobStateTimeLimitActions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueJobStateTimeLimitAction.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     schedulingPolicyArn = registerOutput<String?>('schedulingPolicyArn');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<JobQueueTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobQueueTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<JobQueueTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobQueueTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [JobQueue] resource.
@@ -596,15 +680,51 @@ class JobQueue extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    computeEnvironmentOrders = registerOutput<List<JobQueueComputeEnvironmentOrder>?>('computeEnvironmentOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueComputeEnvironmentOrder>(guardedValue, (value) => JobQueueComputeEnvironmentOrder.fromMap((value as Map).cast<String, dynamic>())); });
-    jobStateTimeLimitActions = registerOutput<List<JobQueueJobStateTimeLimitAction>?>('jobStateTimeLimitActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobQueueJobStateTimeLimitAction>(guardedValue, (value) => JobQueueJobStateTimeLimitAction.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    computeEnvironmentOrders =
+        registerOutput<List<JobQueueComputeEnvironmentOrder>?>(
+          'computeEnvironmentOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueComputeEnvironmentOrder.fromMap,
+            ),
+          ),
+        );
+    jobStateTimeLimitActions =
+        registerOutput<List<JobQueueJobStateTimeLimitAction>?>(
+          'jobStateTimeLimitActions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JobQueueJobStateTimeLimitAction.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     schedulingPolicyArn = registerOutput<String?>('schedulingPolicyArn');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<JobQueueTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobQueueTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<JobQueueTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobQueueTimeouts.fromMap),
+    );
   }
 }

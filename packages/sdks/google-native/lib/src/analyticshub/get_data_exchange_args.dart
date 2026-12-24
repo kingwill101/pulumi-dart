@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataExchange.
 /// {@endtemplate}
 /// {@macro pulumi_analyticshub_v1_get_data_exchange_args_doc}
-class GetDataExchangeArgs {
-  final pulumi.Input<String> dataExchangeId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataExchangeArgs].
-  /// [dataExchangeId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDataExchangeArgs({
-    required this.dataExchangeId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDataExchangeArgs({
+  required final pulumi.Input<String> dataExchangeId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataExchangeId': dataExchangeId,
@@ -29,11 +19,14 @@ class GetDataExchangeArgs {
     };
   }
 
-  factory GetDataExchangeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataExchangeArgs(
-      dataExchangeId: pulumi.Input.fromValue(map['dataExchangeId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataExchangeId: pulumi.decodeInput(
+        map['dataExchangeId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

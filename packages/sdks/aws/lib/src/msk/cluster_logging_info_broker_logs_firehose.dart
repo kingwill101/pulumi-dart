@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterLoggingInfoBrokerLogsFirehose {
+class const ClusterLoggingInfoBrokerLogsFirehose({
   /// Name of the Kinesis Data Firehose delivery stream to deliver logs to.
-  final pulumi.Input<String?>? deliveryStream;
+  final pulumi.Input<String?>? deliveryStream,
+
   /// Whether to enable or disable streaming broker logs to Kinesis Data Firehose.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterLoggingInfoBrokerLogsFirehose].
-  /// [deliveryStream] Name of the Kinesis Data Firehose delivery stream to deliver logs to.
-  /// [enabled] Whether to enable or disable streaming broker logs to Kinesis Data Firehose.
-  const ClusterLoggingInfoBrokerLogsFirehose({
-    this.deliveryStream,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryStream': ?deliveryStream,
@@ -23,10 +16,13 @@ class ClusterLoggingInfoBrokerLogsFirehose {
     };
   }
 
-  factory ClusterLoggingInfoBrokerLogsFirehose.fromMap(Map<String, dynamic> map) {
-    return ClusterLoggingInfoBrokerLogsFirehose(
-      deliveryStream: (() { final guardedValue = map['deliveryStream']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStream: pulumi.decodeOptionalInput(
+        map['deliveryStream'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

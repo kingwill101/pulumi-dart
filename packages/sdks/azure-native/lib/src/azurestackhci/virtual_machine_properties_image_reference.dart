@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Which Image to use for the virtual machine
-class VirtualMachinePropertiesImageReference {
+class const VirtualMachinePropertiesImageReference({
   /// Resource ID of the image
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [VirtualMachinePropertiesImageReference].
-  /// [id] Resource ID of the image
-  const VirtualMachinePropertiesImageReference({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory VirtualMachinePropertiesImageReference.fromMap(Map<String, dynamic> map) {
-    return VirtualMachinePropertiesImageReference(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

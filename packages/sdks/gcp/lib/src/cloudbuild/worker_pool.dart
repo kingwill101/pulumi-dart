@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_pool_args.dart';
 import 'worker_pool_network_config.dart';
 import 'worker_pool_private_service_connect.dart';
@@ -593,10 +594,13 @@ class WorkerPool extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Output only. Time at which the request to create the `WorkerPool` was received.
   late final pulumi.Output<String> createTime;
+
   /// Output only. Time at which the request to delete the `WorkerPool` was received.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -604,29 +608,41 @@ class WorkerPool extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-specified, human-readable name for the `WorkerPool`. If provided, this value must be 1-63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// User-defined name of the `WorkerPool`.
   ///
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// Network configuration for the `WorkerPool`. Structure is documented below.
   late final pulumi.Output<WorkerPoolNetworkConfig?> networkConfig;
+
   /// Private Service Connect configuration for the pool.
-  late final pulumi.Output<WorkerPoolPrivateServiceConnect?> privateServiceConnect;
+  late final pulumi.Output<WorkerPoolPrivateServiceConnect?>
+  privateServiceConnect;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// Output only. WorkerPool state. Possible values: STATE_UNSPECIFIED, PENDING, APPROVED, REJECTED, CANCELLED
   late final pulumi.Output<String> state;
+
   /// Output only. A unique identifier for the `WorkerPool`.
   late final pulumi.Output<String> uid;
+
   /// Output only. Time at which the request to update the `WorkerPool` was received.
   late final pulumi.Output<String> updateTime;
+
   /// Configuration to be used for a creating workers in the `WorkerPool`. Structure is documented below.
   late final pulumi.Output<WorkerPoolWorkerConfig> workerConfig;
 
@@ -639,26 +655,52 @@ class WorkerPool extends pulumi.CustomResource {
     WorkerPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudbuild/workerPool:WorkerPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:cloudbuild/workerPool:WorkerPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<WorkerPoolNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>('privateServiceConnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolPrivateServiceConnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<WorkerPoolNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolNetworkConfig.fromMap),
+    );
+    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>(
+      'privateServiceConnect',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolPrivateServiceConnect.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workerConfig = registerOutput<WorkerPoolWorkerConfig>('workerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolWorkerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfig = registerOutput<WorkerPoolWorkerConfig>(
+      'workerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolWorkerConfig.fromMap),
+    );
   }
 
   /// Gets an existing [WorkerPool] resource's state with the given [name] and [id].
@@ -680,26 +722,52 @@ class WorkerPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudbuild/workerPool:WorkerPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:cloudbuild/workerPool:WorkerPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<WorkerPoolNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>('privateServiceConnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolPrivateServiceConnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<WorkerPoolNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolNetworkConfig.fromMap),
+    );
+    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>(
+      'privateServiceConnect',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolPrivateServiceConnect.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workerConfig = registerOutput<WorkerPoolWorkerConfig>('workerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolWorkerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfig = registerOutput<WorkerPoolWorkerConfig>(
+      'workerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolWorkerConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [WorkerPool] resource.
@@ -711,20 +779,46 @@ class WorkerPool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<WorkerPoolNetworkConfig?>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>('privateServiceConnect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolPrivateServiceConnect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfig = registerOutput<WorkerPoolNetworkConfig?>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolNetworkConfig.fromMap),
+    );
+    privateServiceConnect = registerOutput<WorkerPoolPrivateServiceConnect?>(
+      'privateServiceConnect',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolPrivateServiceConnect.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workerConfig = registerOutput<WorkerPoolWorkerConfig>('workerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolWorkerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfig = registerOutput<WorkerPoolWorkerConfig>(
+      'workerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolWorkerConfig.fromMap),
+    );
   }
 }

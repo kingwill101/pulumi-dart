@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of StatefulEngineOptions
-class StatefulEngineOptionsResponse {
+class const StatefulEngineOptionsResponse({
   /// Property ruleOrder
-  final pulumi.Input<String?>? ruleOrder;
+  final pulumi.Input<String?>? ruleOrder,
+
   /// Property streamExceptionPolicy
-  final pulumi.Input<String?>? streamExceptionPolicy;
-
-  /// Creates a new [StatefulEngineOptionsResponse].
-  /// [ruleOrder] Property ruleOrder
-  /// [streamExceptionPolicy] Property streamExceptionPolicy
-  const StatefulEngineOptionsResponse({
-    this.ruleOrder,
-    this.streamExceptionPolicy,
-  });
-
+  final pulumi.Input<String?>? streamExceptionPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ruleOrder': ?ruleOrder,
@@ -24,10 +17,16 @@ class StatefulEngineOptionsResponse {
     };
   }
 
-  factory StatefulEngineOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return StatefulEngineOptionsResponse(
-      ruleOrder: (() { final guardedValue = map['ruleOrder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streamExceptionPolicy: (() { final guardedValue = map['streamExceptionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleOrder: pulumi.decodeOptionalInput(
+        map['ruleOrder'],
+        pulumi.decodeString,
+      ),
+      streamExceptionPolicy: pulumi.decodeOptionalInput(
+        map['streamExceptionPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

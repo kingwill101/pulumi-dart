@@ -1,27 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_vmtiering_policy_archived_restore_point.dart';
 
-class PolicyVMTieringPolicy {
+class const PolicyVMTieringPolicy({
   /// An `archivedRestorePoint` block as defined below.
-  final pulumi.Input<PolicyVMTieringPolicyArchivedRestorePoint> archivedRestorePoint;
-
-  /// Creates a new [PolicyVMTieringPolicy].
-  /// [archivedRestorePoint] An `archivedRestorePoint` block as defined below.
-  const PolicyVMTieringPolicy({
-    required this.archivedRestorePoint,
-  });
-
+  required final pulumi.Input<PolicyVMTieringPolicyArchivedRestorePoint>
+  archivedRestorePoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'archivedRestorePoint': pulumi.Input.mapInputValue<PolicyVMTieringPolicyArchivedRestorePoint, Map<String, dynamic>>(archivedRestorePoint, (value) => value.toMap()),
+      'archivedRestorePoint':
+          pulumi.Input.mapInputValue<
+            PolicyVMTieringPolicyArchivedRestorePoint,
+            Map<String, dynamic>
+          >(archivedRestorePoint, (value) => value.toMap()),
     };
   }
 
-  factory PolicyVMTieringPolicy.fromMap(Map<String, dynamic> map) {
-    return PolicyVMTieringPolicy(
-      archivedRestorePoint: pulumi.Input.fromValue(PolicyVMTieringPolicyArchivedRestorePoint.fromMap((map['archivedRestorePoint']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      archivedRestorePoint: pulumi.decodeObjectInput(
+        map['archivedRestorePoint'],
+        PolicyVMTieringPolicyArchivedRestorePoint.fromMap,
+      ),
     );
   }
 }

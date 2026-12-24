@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the resource
-class ResourceOperationalStatusResponse {
+class const ResourceOperationalStatusResponse({
   /// Reason for state.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// state of the resource
-  final pulumi.Input<String> state;
-
-  /// Creates a new [ResourceOperationalStatusResponse].
-  /// [message] Reason for state.
-  /// [state] state of the resource
-  const ResourceOperationalStatusResponse({
-    this.message,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'state': state,
-    };
+    return <String, dynamic>{'message': ?message, 'state': state};
   }
 
-  factory ResourceOperationalStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceOperationalStatusResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

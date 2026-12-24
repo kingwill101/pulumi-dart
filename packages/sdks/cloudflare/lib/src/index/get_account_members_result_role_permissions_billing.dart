@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountMembersResultRolePermissionsBilling {
-  final pulumi.Input<bool> read;
-  final pulumi.Input<bool> write;
-
-  /// Creates a new [GetAccountMembersResultRolePermissionsBilling].
-  /// [read] Required.
-  /// [write] Required.
-  const GetAccountMembersResultRolePermissionsBilling({
-    required this.read,
-    required this.write,
-  });
-
+class const GetAccountMembersResultRolePermissionsBilling({
+  required final pulumi.Input<bool> read,
+  required final pulumi.Input<bool> write,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'read': read,
-      'write': write,
-    };
+    return <String, dynamic>{'read': read, 'write': write};
   }
 
-  factory GetAccountMembersResultRolePermissionsBilling.fromMap(Map<String, dynamic> map) {
-    return GetAccountMembersResultRolePermissionsBilling(
-      read: pulumi.Input.fromValue(map['read'] as bool),
-      write: pulumi.Input.fromValue(map['write'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      read: pulumi.decodeInput(map['read'], pulumi.decodeBool),
+      write: pulumi.decodeInput(map['write'], pulumi.decodeBool),
     );
   }
 }

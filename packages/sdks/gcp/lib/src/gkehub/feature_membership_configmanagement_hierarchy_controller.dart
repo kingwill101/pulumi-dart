@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureMembershipConfigmanagementHierarchyController {
+class const FeatureMembershipConfigmanagementHierarchyController({
   /// Whether hierarchical resource quota is enabled in this cluster.
-  final pulumi.Input<bool?>? enableHierarchicalResourceQuota;
+  final pulumi.Input<bool?>? enableHierarchicalResourceQuota,
+
   /// Whether pod tree labels are enabled in this cluster.
-  final pulumi.Input<bool?>? enablePodTreeLabels;
+  final pulumi.Input<bool?>? enablePodTreeLabels,
+
   /// Whether Hierarchy Controller is enabled in this cluster.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [FeatureMembershipConfigmanagementHierarchyController].
-  /// [enableHierarchicalResourceQuota] Whether hierarchical resource quota is enabled in this cluster.
-  /// [enablePodTreeLabels] Whether pod tree labels are enabled in this cluster.
-  /// [enabled] Whether Hierarchy Controller is enabled in this cluster.
-  const FeatureMembershipConfigmanagementHierarchyController({
-    this.enableHierarchicalResourceQuota,
-    this.enablePodTreeLabels,
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableHierarchicalResourceQuota': ?enableHierarchicalResourceQuota,
@@ -28,11 +20,17 @@ class FeatureMembershipConfigmanagementHierarchyController {
     };
   }
 
-  factory FeatureMembershipConfigmanagementHierarchyController.fromMap(Map<String, dynamic> map) {
-    return FeatureMembershipConfigmanagementHierarchyController(
-      enableHierarchicalResourceQuota: (() { final guardedValue = map['enableHierarchicalResourceQuota']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enablePodTreeLabels: (() { final guardedValue = map['enablePodTreeLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableHierarchicalResourceQuota: pulumi.decodeOptionalInput(
+        map['enableHierarchicalResourceQuota'],
+        pulumi.decodeBool,
+      ),
+      enablePodTreeLabels: pulumi.decodeOptionalInput(
+        map['enablePodTreeLabels'],
+        pulumi.decodeBool,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The protocol of a Network Rule resource.
-enum AzureFirewallNetworkRuleProtocol implements pulumi.PulumiEnum<String> {
+enum AzureFirewallNetworkRuleProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTCP("TCP"),
   valueUDP("UDP"),
   valueAny("Any"),
   valueICMP("ICMP");
 
-  const AzureFirewallNetworkRuleProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureFirewallNetworkRuleProtocol fromValue(String value) {
-    for (final item in AzureFirewallNetworkRuleProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureFirewallNetworkRuleProtocol value: $value');
-  }
+  static AzureFirewallNetworkRuleProtocol fromValue(String value) =>
+      switch (value) {
+        "TCP" => .valueTCP,
+        "UDP" => .valueUDP,
+        "Any" => .valueAny,
+        "ICMP" => .valueICMP,
+        _ => throw ArgumentError(
+          'Unknown AzureFirewallNetworkRuleProtocol value: $value',
+        ),
+      };
 }

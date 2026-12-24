@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU size.
-enum SkuSize implements pulumi.PulumiEnum<String> {
+enum SkuSize(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueExtraSmall("Extra small"),
   valueSmall("Small"),
   valueMedium("Medium"),
   valueLarge("Large");
 
-  const SkuSize(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SkuSize fromValue(String value) {
-    for (final item in SkuSize.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SkuSize value: $value');
-  }
+  static SkuSize fromValue(String value) => switch (value) {
+    "Extra small" => .valueExtraSmall,
+    "Small" => .valueSmall,
+    "Medium" => .valueMedium,
+    "Large" => .valueLarge,
+    _ => throw ArgumentError('Unknown SkuSize value: $value'),
+  };
 }

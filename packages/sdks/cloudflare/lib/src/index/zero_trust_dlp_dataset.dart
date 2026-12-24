@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_dataset_args.dart';
 import 'zero_trust_dlp_dataset_column.dart';
 import 'zero_trust_dlp_dataset_dataset.dart';
@@ -157,6 +158,7 @@ import 'zero_trust_dlp_dataset_upload.dart';
 /// &gt; This resource does not currently support `pulumi import`.
 class ZeroTrustDlpDataset extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Only applies to custom word lists.
   /// Determines if the words should be matched in a case-sensitive manner
   /// Cannot be set to false if `secret` is true or undefined
@@ -165,25 +167,31 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<ZeroTrustDlpDatasetDataset> dataset;
   late final pulumi.Output<String?> datasetId;
+
   /// The description of the dataset.
   late final pulumi.Output<String?> description;
+
   /// Dataset encoding version
   late final pulumi.Output<int?> encodingVersion;
   late final pulumi.Output<int> maxCells;
   late final pulumi.Output<String> name;
   late final pulumi.Output<int> numCells;
+
   /// Generate a secret dataset.
   ///
   /// If true, the response will include a secret to use with the EDM encoder.
   /// If false, the response has no secret and the dataset is uploaded in plaintext.
   late final pulumi.Output<bool?> secret;
+
   /// Available values: "empty", "uploading", "pending", "processing", "failed", "complete".
   late final pulumi.Output<String> status;
+
   /// Stores when the dataset was last updated.
   ///
   /// This includes name or description changes as well as uploads.
   late final pulumi.Output<String> updatedAt;
   late final pulumi.Output<List<ZeroTrustDlpDatasetUpload>> uploads;
+
   /// The version to use when uploading the dataset.
   late final pulumi.Output<int> version;
 
@@ -196,16 +204,27 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
     ZeroTrustDlpDatasetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataset:ZeroTrustDlpDataset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataset:ZeroTrustDlpDataset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool?>('caseSensitive');
-    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetColumn>(guardedValue, (value) => ZeroTrustDlpDatasetColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetColumn.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataset = registerOutput<ZeroTrustDlpDatasetDataset>('dataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpDatasetDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataset = registerOutput<ZeroTrustDlpDatasetDataset>(
+      'dataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDlpDatasetDataset.fromMap),
+    );
     datasetId = registerOutput<String?>('datasetId');
     description = registerOutput<String?>('description');
     encodingVersion = registerOutput<int?>('encodingVersion');
@@ -215,7 +234,14 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
     secret = registerOutput<bool?>('secret');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
-    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetUpload>(guardedValue, (value) => ZeroTrustDlpDatasetUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetUpload.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -238,16 +264,27 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataset:ZeroTrustDlpDataset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataset:ZeroTrustDlpDataset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool?>('caseSensitive');
-    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetColumn>(guardedValue, (value) => ZeroTrustDlpDatasetColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetColumn.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataset = registerOutput<ZeroTrustDlpDatasetDataset>('dataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpDatasetDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataset = registerOutput<ZeroTrustDlpDatasetDataset>(
+      'dataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDlpDatasetDataset.fromMap),
+    );
     datasetId = registerOutput<String?>('datasetId');
     description = registerOutput<String?>('description');
     encodingVersion = registerOutput<int?>('encodingVersion');
@@ -257,7 +294,14 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
     secret = registerOutput<bool?>('secret');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
-    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetUpload>(guardedValue, (value) => ZeroTrustDlpDatasetUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetUpload.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -272,19 +316,37 @@ class ZeroTrustDlpDataset extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool?>('caseSensitive');
-    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetColumn>(guardedValue, (value) => ZeroTrustDlpDatasetColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<ZeroTrustDlpDatasetColumn>>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetColumn.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataset = registerOutput<ZeroTrustDlpDatasetDataset>('dataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpDatasetDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataset = registerOutput<ZeroTrustDlpDatasetDataset>(
+      'dataset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDlpDatasetDataset.fromMap),
+    );
     datasetId = registerOutput<String?>('datasetId');
     description = registerOutput<String?>('description');
     encodingVersion = registerOutput<int?>('encodingVersion');
     maxCells = registerOutput<int>('maxCells');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numCells = registerOutput<int>('numCells');
     secret = registerOutput<bool?>('secret');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
-    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>('uploads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDatasetUpload>(guardedValue, (value) => ZeroTrustDlpDatasetUpload.fromMap((value as Map).cast<String, dynamic>())); });
+    uploads = registerOutput<List<ZeroTrustDlpDatasetUpload>>(
+      'uploads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDlpDatasetUpload.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

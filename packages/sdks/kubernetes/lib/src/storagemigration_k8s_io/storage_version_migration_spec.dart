@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/group_resource.dart';
 
 /// Spec of the storage version migration.
-class StorageVersionMigrationSpec {
+class const StorageVersionMigrationSpec({
   /// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
-  final pulumi.Input<GroupResource> resource;
-
-  /// Creates a new [StorageVersionMigrationSpec].
-  /// [resource] The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
-  const StorageVersionMigrationSpec({
-    required this.resource,
-  });
-
+  required final pulumi.Input<GroupResource> resource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'resource': pulumi.Input.mapInputValue<GroupResource, Map<String, dynamic>>(resource, (value) => value.toMap()),
+      'resource':
+          pulumi.Input.mapInputValue<GroupResource, Map<String, dynamic>>(
+            resource,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory StorageVersionMigrationSpec.fromMap(Map<String, dynamic> map) {
-    return StorageVersionMigrationSpec(
-      resource: pulumi.Input.fromValue(GroupResource.fromMap((map['resource']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resource: pulumi.decodeObjectInput(
+        map['resource'],
+        GroupResource.fromMap,
+      ),
     );
   }
 }

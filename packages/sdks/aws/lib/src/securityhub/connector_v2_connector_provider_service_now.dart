@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorV2ConnectorProviderServiceNow {
+class const ConnectorV2ConnectorProviderServiceNow({
   /// Status of the authorization between ServiceNow and the service.
-  final pulumi.Input<String?>? authStatus;
+  final pulumi.Input<String?>? authStatus,
+
   /// Instance name of ServiceNow ITSM.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// ARN of the AWS Secrets Manager secret that contains the ServiceNow credentials.
-  final pulumi.Input<String> secretArn;
-
-  /// Creates a new [ConnectorV2ConnectorProviderServiceNow].
-  /// [authStatus] Status of the authorization between ServiceNow and the service.
-  /// [instanceName] Instance name of ServiceNow ITSM.
-  /// [secretArn] ARN of the AWS Secrets Manager secret that contains the ServiceNow credentials.
-  const ConnectorV2ConnectorProviderServiceNow({
-    this.authStatus,
-    required this.instanceName,
-    required this.secretArn,
-  });
-
+  required final pulumi.Input<String> secretArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authStatus': ?authStatus,
@@ -28,11 +20,17 @@ class ConnectorV2ConnectorProviderServiceNow {
     };
   }
 
-  factory ConnectorV2ConnectorProviderServiceNow.fromMap(Map<String, dynamic> map) {
-    return ConnectorV2ConnectorProviderServiceNow(
-      authStatus: (() { final guardedValue = map['authStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authStatus: pulumi.decodeOptionalInput(
+        map['authStatus'],
+        pulumi.decodeString,
+      ),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
     );
   }
 }

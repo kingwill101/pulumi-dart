@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole {
+class const AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole({
   /// AWS Region used for SigV4 signing of upstream requests. Defaults to the gateway's Region when omitted. Can only be set when `service` is set.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Target AWS service name used for SigV4 signing of upstream requests. Required when calling SigV4-protected endpoints such as another Bedrock AgentCore Runtime (use `bedrock-agentcore`). Omit for non-SigV4 IAM-role-based authentication, in which case the block can be empty (`gatewayIamRole {}`).
-  final pulumi.Input<String?>? service;
-
-  /// Creates a new [AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole].
-  /// [region] AWS Region used for SigV4 signing of upstream requests. Defaults to the gateway's Region when omitted. Can only be set when `service` is set.
-  /// [service] Target AWS service name used for SigV4 signing of upstream requests. Required when calling SigV4-protected endpoints such as another Bedrock AgentCore Runtime (use `bedrock-agentcore`). Omit for non-SigV4 IAM-role-based authentication, in which case the block can be empty (`gatewayIamRole {}`).
-  const AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole({
-    this.region,
-    this.service,
-  });
-
+  final pulumi.Input<String?>? service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'service': ?service,
-    };
+    return <String, dynamic>{'region': ?region, 'service': ?service};
   }
 
-  factory AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
     );
   }
 }

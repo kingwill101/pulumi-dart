@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The format of packages that are stored in the repository.
-enum RepositoryFormatArtifactregistryV1beta2 implements pulumi.PulumiEnum<String> {
+enum RepositoryFormatArtifactregistryV1beta2(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   formatUnspecified("FORMAT_UNSPECIFIED"),
   docker("DOCKER"),
   maven("MAVEN"),
@@ -11,16 +12,18 @@ enum RepositoryFormatArtifactregistryV1beta2 implements pulumi.PulumiEnum<String
   googet("GOOGET"),
   python("PYTHON");
 
-  const RepositoryFormatArtifactregistryV1beta2(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RepositoryFormatArtifactregistryV1beta2 fromValue(String value) {
-    for (final item in RepositoryFormatArtifactregistryV1beta2.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RepositoryFormatArtifactregistryV1beta2 value: $value');
-  }
+  static RepositoryFormatArtifactregistryV1beta2 fromValue(String value) =>
+      switch (value) {
+        "FORMAT_UNSPECIFIED" => .formatUnspecified,
+        "DOCKER" => .docker,
+        "MAVEN" => .maven,
+        "NPM" => .npm,
+        "APT" => .apt,
+        "YUM" => .yum,
+        "GOOGET" => .googet,
+        "PYTHON" => .python,
+        _ => throw ArgumentError(
+          'Unknown RepositoryFormatArtifactregistryV1beta2 value: $value',
+        ),
+      };
 }

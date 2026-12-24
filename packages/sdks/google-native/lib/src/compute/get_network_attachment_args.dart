@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_network_attachment_args_doc}
-class GetNetworkAttachmentArgs {
-  final pulumi.Input<String> networkAttachment;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetNetworkAttachmentArgs].
-  /// [networkAttachment] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetNetworkAttachmentArgs({
-    required this.networkAttachment,
-    this.project,
-    required this.region,
-  });
-
+class const GetNetworkAttachmentArgs({
+  required final pulumi.Input<String> networkAttachment,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkAttachment': networkAttachment,
@@ -29,11 +19,14 @@ class GetNetworkAttachmentArgs {
     };
   }
 
-  factory GetNetworkAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkAttachmentArgs(
-      networkAttachment: pulumi.Input.fromValue(map['networkAttachment'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkAttachment: pulumi.decodeInput(
+        map['networkAttachment'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

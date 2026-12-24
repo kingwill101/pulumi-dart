@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configurations for a Search Engine.
-class GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse {
+class const GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse({
   /// The add-on that this search engine enables.
-  final pulumi.Input<List<String>> searchAddOns;
+  required final pulumi.Input<List<String>> searchAddOns,
+
   /// The search feature tier of this engine. Different tiers might have different pricing. To learn more, please check the pricing documentation. Defaults to SearchTier.SEARCH_TIER_STANDARD if not specified.
-  final pulumi.Input<String> searchTier;
-
-  /// Creates a new [GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse].
-  /// [searchAddOns] The add-on that this search engine enables.
-  /// [searchTier] The search feature tier of this engine. Different tiers might have different pricing. To learn more, please check the pricing documentation. Defaults to SearchTier.SEARCH_TIER_STANDARD if not specified.
-  const GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse({
-    required this.searchAddOns,
-    required this.searchTier,
-  });
-
+  required final pulumi.Input<String> searchTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'searchAddOns': searchAddOns,
@@ -24,10 +17,13 @@ class GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse {
     };
   }
 
-  factory GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfigResponse(
-      searchAddOns: pulumi.Input.fromValue((map['searchAddOns'] as List).cast<String>()),
-      searchTier: pulumi.Input.fromValue(map['searchTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      searchAddOns: pulumi.decodeInput(
+        map['searchAddOns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      searchTier: pulumi.decodeInput(map['searchTier'], pulumi.decodeString),
     );
   }
 }

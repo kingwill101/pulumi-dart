@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HostVpcConfiguration {
+class const HostVpcConfiguration({
   /// ID of the security group or security groups associated with the Amazon VPC connected to the infrastructure where your provider type is installed.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// The ID of the subnet or subnets associated with the Amazon VPC connected to the infrastructure where your provider type is installed.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// Value of the TLS certificate associated with the infrastructure where your provider type is installed.
-  final pulumi.Input<String?>? tlsCertificate;
+  final pulumi.Input<String?>? tlsCertificate,
+
   /// The ID of the Amazon VPC connected to the infrastructure where your provider type is installed.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [HostVpcConfiguration].
-  /// [securityGroupIds] ID of the security group or security groups associated with the Amazon VPC connected to the infrastructure where your provider type is installed.
-  /// [subnetIds] The ID of the subnet or subnets associated with the Amazon VPC connected to the infrastructure where your provider type is installed.
-  /// [tlsCertificate] Value of the TLS certificate associated with the infrastructure where your provider type is installed.
-  /// [vpcId] The ID of the Amazon VPC connected to the infrastructure where your provider type is installed.
-  const HostVpcConfiguration({
-    required this.securityGroupIds,
-    required this.subnetIds,
-    this.tlsCertificate,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -33,12 +24,21 @@ class HostVpcConfiguration {
     };
   }
 
-  factory HostVpcConfiguration.fromMap(Map<String, dynamic> map) {
-    return HostVpcConfiguration(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      tlsCertificate: (() { final guardedValue = map['tlsCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tlsCertificate: pulumi.decodeOptionalInput(
+        map['tlsCertificate'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

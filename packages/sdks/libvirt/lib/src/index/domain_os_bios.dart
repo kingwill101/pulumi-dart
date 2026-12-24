@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainOsBios {
+class const DomainOsBios({
   /// Defines the timeout duration for rebooting the domain, controlling wait time before action is taken.
-  final pulumi.Input<double?>? rebootTimeout;
+  final pulumi.Input<double?>? rebootTimeout,
+
   /// Configures whether the BIOS should use the serial console for output.
-  final pulumi.Input<String?>? useSerial;
-
-  /// Creates a new [DomainOsBios].
-  /// [rebootTimeout] Defines the timeout duration for rebooting the domain, controlling wait time before action is taken.
-  /// [useSerial] Configures whether the BIOS should use the serial console for output.
-  const DomainOsBios({
-    this.rebootTimeout,
-    this.useSerial,
-  });
-
+  final pulumi.Input<String?>? useSerial,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'rebootTimeout': ?rebootTimeout,
@@ -23,10 +16,16 @@ class DomainOsBios {
     };
   }
 
-  factory DomainOsBios.fromMap(Map<String, dynamic> map) {
-    return DomainOsBios(
-      rebootTimeout: (() { final guardedValue = map['rebootTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      useSerial: (() { final guardedValue = map['useSerial']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rebootTimeout: pulumi.decodeOptionalInput(
+        map['rebootTimeout'],
+        pulumi.decodeNumber,
+      ),
+      useSerial: pulumi.decodeOptionalInput(
+        map['useSerial'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

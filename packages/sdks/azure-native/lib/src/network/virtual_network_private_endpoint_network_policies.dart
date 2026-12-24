@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enable or Disable apply network policies on private end point in the subnet.
-enum VirtualNetworkPrivateEndpointNetworkPolicies implements pulumi.PulumiEnum<String> {
+enum VirtualNetworkPrivateEndpointNetworkPolicies(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled"),
   valueNetworkSecurityGroupEnabled("NetworkSecurityGroupEnabled"),
   valueRouteTableEnabled("RouteTableEnabled");
 
-  const VirtualNetworkPrivateEndpointNetworkPolicies(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VirtualNetworkPrivateEndpointNetworkPolicies fromValue(String value) {
-    for (final item in VirtualNetworkPrivateEndpointNetworkPolicies.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VirtualNetworkPrivateEndpointNetworkPolicies value: $value');
-  }
+  static VirtualNetworkPrivateEndpointNetworkPolicies fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        "NetworkSecurityGroupEnabled" => .valueNetworkSecurityGroupEnabled,
+        "RouteTableEnabled" => .valueRouteTableEnabled,
+        _ => throw ArgumentError(
+          'Unknown VirtualNetworkPrivateEndpointNetworkPolicies value: $value',
+        ),
+      };
 }

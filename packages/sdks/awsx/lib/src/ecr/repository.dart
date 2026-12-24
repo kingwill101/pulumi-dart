@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_args.dart';
+
 import 'package:pulumi_aws/ecr.dart' as pulumi_aws_ecr;
 
 /// A [Repository] represents an [aws.ecr.Repository] along with an associated [LifecyclePolicy] controlling how images are retained in the repo.
@@ -8,8 +10,10 @@ import 'package:pulumi_aws/ecr.dart' as pulumi_aws_ecr;
 class Repository extends pulumi.ComponentResource {
   /// Underlying repository lifecycle policy
   late final pulumi.Output<pulumi_aws_ecr.LifecyclePolicy?> lifecyclePolicy;
+
   /// Underlying Repository resource
   late final pulumi.Output<pulumi_aws_ecr.Repository?> repository;
+
   /// The URL of the repository (in the form aws_account_id.dkr.ecr.region.amazonaws.com/repositoryName).
   late final pulumi.Output<String?> url;
 
@@ -22,13 +26,15 @@ class Repository extends pulumi.ComponentResource {
     RepositoryArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecr:Repository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
-    lifecyclePolicy = registerOutput<pulumi_aws_ecr.LifecyclePolicy?>('lifecyclePolicy');
+         'awsx:ecr:Repository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
+    lifecyclePolicy = registerOutput<pulumi_aws_ecr.LifecyclePolicy?>(
+      'lifecyclePolicy',
+    );
     repository = registerOutput<pulumi_aws_ecr.Repository?>('repository');
     url = registerOutput<String?>('url');
   }

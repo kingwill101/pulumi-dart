@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWorkspaceKeys.
-class ListWorkspaceKeysResult {
+class const ListWorkspaceKeysResult({
   /// Primary authorization key for this workspace.
-  final String? primaryToken;
+  final String? primaryToken,
+
   /// Secondary authorization key for this workspace.
-  final String? secondaryToken;
-
-  /// Creates a new [ListWorkspaceKeysResult].
-  /// [primaryToken] Primary authorization key for this workspace.
-  /// [secondaryToken] Secondary authorization key for this workspace.
-  const ListWorkspaceKeysResult({
-    this.primaryToken,
-    this.secondaryToken,
-  });
-
+  final String? secondaryToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryToken': ?primaryToken,
@@ -23,10 +17,16 @@ class ListWorkspaceKeysResult {
     };
   }
 
-  factory ListWorkspaceKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListWorkspaceKeysResult(
-      primaryToken: (() { final guardedValue = map['primaryToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryToken: (() { final guardedValue = map['secondaryToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryToken: pulumi.decodeOptional(
+        map['primaryToken'],
+        pulumi.decodeString,
+      ),
+      secondaryToken: pulumi.decodeOptional(
+        map['secondaryToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

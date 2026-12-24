@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_posture_rule_args.dart';
 import 'device_posture_rule_input.dart';
 import 'device_posture_rule_match.dart';
@@ -236,20 +237,28 @@ import 'device_posture_rule_state.dart';
 /// ```
 class DevicePostureRule extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The description of the device posture rule.
   late final pulumi.Output<String> description;
+
   /// Whether the rule is enabled. This is a computed, read-only value. It is false for deprecated Kolide posture rules that still use the issueCount input, and true otherwise.
   late final pulumi.Output<bool> enabled;
+
   /// Sets the expiration time for a posture check result. If empty, the result remains valid until it is overwritten by new data from the WARP client.
   late final pulumi.Output<String?> expiration;
+
   /// The value to be checked against.
   late final pulumi.Output<DevicePostureRuleInput?> input;
+
   /// The conditions that the client must match to run the rule.
   late final pulumi.Output<List<DevicePostureRuleMatch>?> matches;
+
   /// The name of the device posture rule.
   late final pulumi.Output<String?> name;
+
   /// Polling frequency for the WARP client posture check. Default: `5m` (poll every five minutes). Minimum: `1m`.
   late final pulumi.Output<String?> schedule;
+
   /// The type of device posture rule.
   /// Available values: "file", "application", "tanium", "gateway", "warp", "disk*encryption", "serial*number", "sentinelone", "carbonblack", "firewall", "os*version", "domain*joined", "client*certificate", "client*certificate*v2", "antivirus", "unique*client*id", "kolide", "tanium*s2s", "crowdstrike*s2s", "intune", "workspace*one", "sentinelone*s2s", "custom*s2s".
   late final pulumi.Output<String> type;
@@ -263,17 +272,28 @@ class DevicePostureRule extends pulumi.CustomResource {
     DevicePostureRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/devicePostureRule:DevicePostureRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/devicePostureRule:DevicePostureRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     expiration = registerOutput<String?>('expiration');
-    input = registerOutput<DevicePostureRuleInput?>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DevicePostureRuleInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matches = registerOutput<List<DevicePostureRuleMatch>?>('matches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DevicePostureRuleMatch>(guardedValue, (value) => DevicePostureRuleMatch.fromMap((value as Map).cast<String, dynamic>())); });
+    input = registerOutput<DevicePostureRuleInput?>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DevicePostureRuleInput.fromMap),
+    );
+    matches = registerOutput<List<DevicePostureRuleMatch>?>(
+      'matches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DevicePostureRuleMatch.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     schedule = registerOutput<String?>('schedule');
     type = registerOutput<String>('type');
@@ -298,17 +318,28 @@ class DevicePostureRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/devicePostureRule:DevicePostureRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/devicePostureRule:DevicePostureRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     expiration = registerOutput<String?>('expiration');
-    input = registerOutput<DevicePostureRuleInput?>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DevicePostureRuleInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matches = registerOutput<List<DevicePostureRuleMatch>?>('matches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DevicePostureRuleMatch>(guardedValue, (value) => DevicePostureRuleMatch.fromMap((value as Map).cast<String, dynamic>())); });
+    input = registerOutput<DevicePostureRuleInput?>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DevicePostureRuleInput.fromMap),
+    );
+    matches = registerOutput<List<DevicePostureRuleMatch>?>(
+      'matches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DevicePostureRuleMatch.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     schedule = registerOutput<String?>('schedule');
     type = registerOutput<String>('type');
@@ -327,9 +358,20 @@ class DevicePostureRule extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     expiration = registerOutput<String?>('expiration');
-    input = registerOutput<DevicePostureRuleInput?>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DevicePostureRuleInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matches = registerOutput<List<DevicePostureRuleMatch>?>('matches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DevicePostureRuleMatch>(guardedValue, (value) => DevicePostureRuleMatch.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String?>('name');
+    input = registerOutput<DevicePostureRuleInput?>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DevicePostureRuleInput.fromMap),
+    );
+    matches = registerOutput<List<DevicePostureRuleMatch>?>(
+      'matches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DevicePostureRuleMatch.fromMap),
+      ),
+    );
+    name = registerOutput<String?>('name');
     schedule = registerOutput<String?>('schedule');
     type = registerOutput<String>('type');
   }

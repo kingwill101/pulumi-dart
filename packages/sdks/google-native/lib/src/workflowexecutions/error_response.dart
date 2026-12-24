@@ -1,40 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stack_trace_response.dart';
 
 /// Error describes why the execution was abnormally terminated.
-class ErrorResponse {
+class const ErrorResponse({
   /// Human-readable stack trace string.
-  final pulumi.Input<String> context;
+  required final pulumi.Input<String> context,
+
   /// Error message and data returned represented as a JSON string.
-  final pulumi.Input<String> payload;
+  required final pulumi.Input<String> payload,
+
   /// Stack trace with detailed information of where error was generated.
-  final pulumi.Input<StackTraceResponse> stackTrace;
-
-  /// Creates a new [ErrorResponse].
-  /// [context] Human-readable stack trace string.
-  /// [payload] Error message and data returned represented as a JSON string.
-  /// [stackTrace] Stack trace with detailed information of where error was generated.
-  const ErrorResponse({
-    required this.context,
-    required this.payload,
-    required this.stackTrace,
-  });
-
+  required final pulumi.Input<StackTraceResponse> stackTrace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'context': context,
       'payload': payload,
-      'stackTrace': pulumi.Input.mapInputValue<StackTraceResponse, Map<String, dynamic>>(stackTrace, (value) => value.toMap()),
+      'stackTrace':
+          pulumi.Input.mapInputValue<StackTraceResponse, Map<String, dynamic>>(
+            stackTrace,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory ErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ErrorResponse(
-      context: pulumi.Input.fromValue(map['context'] as String),
-      payload: pulumi.Input.fromValue(map['payload'] as String),
-      stackTrace: pulumi.Input.fromValue(StackTraceResponse.fromMap((map['stackTrace']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeInput(map['context'], pulumi.decodeString),
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
+      stackTrace: pulumi.decodeObjectInput(
+        map['stackTrace'],
+        StackTraceResponse.fromMap,
+      ),
     );
   }
 }

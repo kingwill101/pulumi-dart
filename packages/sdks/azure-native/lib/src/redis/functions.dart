@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_args.dart';
 import 'get_access_policy_assignment_args.dart';
 import 'get_access_policy_assignment_result.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetAccessPolicyResult> getAccessPolicyOutput(
   GetAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyResult.fromMap);
 }
 
 /// Gets the list of assignments for an access policy of a redis cache
@@ -75,11 +78,13 @@ pulumi.Output<GetAccessPolicyAssignmentResult> getAccessPolicyAssignmentOutput(
   GetAccessPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getAccessPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getAccessPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyAssignmentResult.fromMap);
 }
 
 /// Gets a single firewall rule in a specified redis cache.
@@ -106,11 +111,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Gets the detailed information about a linked server of a redis cache (requires Premium SKU).
@@ -137,11 +144,13 @@ pulumi.Output<GetLinkedServerResult> getLinkedServerOutput(
   GetLinkedServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getLinkedServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkedServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getLinkedServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkedServerResult.fromMap);
 }
 
 /// Gets the patching schedule of a redis cache.
@@ -168,11 +177,13 @@ pulumi.Output<GetPatchScheduleResult> getPatchScheduleOutput(
   GetPatchScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getPatchSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPatchScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getPatchSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPatchScheduleResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the redis cache.
@@ -195,15 +206,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets a Redis cache (resource description).
@@ -230,11 +244,13 @@ pulumi.Output<GetRedisResult> getRedisOutput(
   GetRedisArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getRedis',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedisResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getRedis',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedisResult.fromMap);
 }
 
 /// Gets a single firewall rule in a specified redis cache.
@@ -259,11 +275,13 @@ pulumi.Output<GetRedisFirewallRuleResult> getRedisFirewallRuleOutput(
   GetRedisFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getRedisFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedisFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getRedisFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedisFirewallRuleResult.fromMap);
 }
 
 /// Gets the detailed information about a linked server of a redis cache (requires Premium SKU).
@@ -288,11 +306,13 @@ pulumi.Output<GetRedisLinkedServerResult> getRedisLinkedServerOutput(
   GetRedisLinkedServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:getRedisLinkedServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedisLinkedServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:getRedisLinkedServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedisLinkedServerResult.fromMap);
 }
 
 /// Retrieve a Redis cache's access keys. This operation requires write permission to the cache resource.
@@ -319,9 +339,11 @@ pulumi.Output<ListRedisKeysResult> listRedisKeysOutput(
   ListRedisKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redis:listRedisKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRedisKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redis:listRedisKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRedisKeysResult.fromMap);
 }

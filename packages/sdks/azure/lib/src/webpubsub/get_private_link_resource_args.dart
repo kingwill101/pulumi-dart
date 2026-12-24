@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLinkResource.
 /// {@endtemplate}
 /// {@macro pulumi_webpubsub_get_private_link_resource_get_private_link_resource_args_doc}
-class GetPrivateLinkResourceArgs {
+class const GetPrivateLinkResourceArgs({
   /// The ID of an existing Web Pubsub Resource which Private Link Resource should be retrieved for.
-  final pulumi.Input<String> webPubsubId;
-
-  /// Creates a new [GetPrivateLinkResourceArgs].
-  /// [webPubsubId] The ID of an existing Web Pubsub Resource which Private Link Resource should be retrieved for.
-  const GetPrivateLinkResourceArgs({
-    required this.webPubsubId,
-  });
-
+  required final pulumi.Input<String> webPubsubId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'webPubsubId': webPubsubId,
-    };
+    return <String, dynamic>{'webPubsubId': webPubsubId};
   }
 
-  factory GetPrivateLinkResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkResourceArgs(
-      webPubsubId: pulumi.Input.fromValue(map['webPubsubId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      webPubsubId: pulumi.decodeInput(map['webPubsubId'], pulumi.decodeString),
     );
   }
 }

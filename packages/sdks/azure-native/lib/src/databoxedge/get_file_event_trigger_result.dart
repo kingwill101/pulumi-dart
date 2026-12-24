@@ -1,53 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_source_info_response.dart';
 import 'role_sink_info_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getFileEventTrigger.
-class GetFileEventTriggerResult {
+class const GetFileEventTriggerResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module.
-  final String? customContextTag;
+  final String? customContextTag,
+
   /// The path ID that uniquely identifies the object.
-  final String? id;
+  final String? id,
+
   /// Trigger Kind.
   /// Expected value is 'FileEvent'.
-  final String? kind;
+  final String? kind,
+
   /// The object name.
-  final String? name;
+  final String? name,
+
   /// Role sink info.
-  final RoleSinkInfoResponse? sinkInfo;
+  final RoleSinkInfoResponse? sinkInfo,
+
   /// File event source details.
-  final FileSourceInfoResponse? sourceInfo;
+  final FileSourceInfoResponse? sourceInfo,
+
   /// Metadata pertaining to creation and last modification of Trigger
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The hierarchical type of the object.
-  final String? type;
-
-  /// Creates a new [GetFileEventTriggerResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [customContextTag] A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module.
-  /// [id] The path ID that uniquely identifies the object.
-  /// [kind] Trigger Kind.
-  /// [name] The object name.
-  /// [sinkInfo] Role sink info.
-  /// [sourceInfo] File event source details.
-  /// [systemData] Metadata pertaining to creation and last modification of Trigger
-  /// [type] The hierarchical type of the object.
-  const GetFileEventTriggerResult({
-    this.azureApiVersion,
-    this.customContextTag,
-    this.id,
-    this.kind,
-    this.name,
-    this.sinkInfo,
-    this.sourceInfo,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -62,17 +50,32 @@ class GetFileEventTriggerResult {
     };
   }
 
-  factory GetFileEventTriggerResult.fromMap(Map<String, dynamic> map) {
-    return GetFileEventTriggerResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customContextTag: (() { final guardedValue = map['customContextTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sinkInfo: (() { final guardedValue = map['sinkInfo']; if (guardedValue == null) return null; return RoleSinkInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sourceInfo: (() { final guardedValue = map['sourceInfo']; if (guardedValue == null) return null; return FileSourceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      customContextTag: pulumi.decodeOptional(
+        map['customContextTag'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sinkInfo: pulumi.decodeNullableObject(
+        map['sinkInfo'],
+        RoleSinkInfoResponse.fromMap,
+      ),
+      sourceInfo: pulumi.decodeNullableObject(
+        map['sourceInfo'],
+        FileSourceInfoResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

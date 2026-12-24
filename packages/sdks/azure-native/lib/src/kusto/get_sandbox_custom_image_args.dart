@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSandboxCustomImage.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_get_sandbox_custom_image_args_doc}
-class GetSandboxCustomImageArgs {
+class const GetSandboxCustomImageArgs({
   /// The name of the Kusto cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the sandbox custom image.
-  final pulumi.Input<String> sandboxCustomImageName;
-
-  /// Creates a new [GetSandboxCustomImageArgs].
-  /// [clusterName] The name of the Kusto cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sandboxCustomImageName] The name of the sandbox custom image.
-  const GetSandboxCustomImageArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.sandboxCustomImageName,
-  });
-
+  required final pulumi.Input<String> sandboxCustomImageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,17 @@ class GetSandboxCustomImageArgs {
     };
   }
 
-  factory GetSandboxCustomImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetSandboxCustomImageArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sandboxCustomImageName: pulumi.Input.fromValue(map['sandboxCustomImageName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sandboxCustomImageName: pulumi.decodeInput(
+        map['sandboxCustomImageName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

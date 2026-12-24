@@ -1,74 +1,64 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_vault_secret_reference_response.dart';
 
 /// Describes the properties of a Virtual Machine Scale Set Extension.
-class VirtualMachineScaleSetExtensionPropertiesResponse {
+class const VirtualMachineScaleSetExtensionPropertiesResponse({
   /// Indicates whether the extension should use a newer minor version if one is
   /// available at deployment time. Once deployed, however, the extension will not
   /// upgrade minor versions unless redeployed, even with this property set to true.
-  final pulumi.Input<bool?>? autoUpgradeMinorVersion;
+  final pulumi.Input<bool?>? autoUpgradeMinorVersion,
+
   /// Indicates whether the extension should be automatically upgraded by the
   /// platform if there is a newer version of the extension available.
-  final pulumi.Input<bool?>? enableAutomaticUpgrade;
+  final pulumi.Input<bool?>? enableAutomaticUpgrade,
+
   /// If a value is provided and is different from the previous value, the extension
   /// handler will be forced to update even if the extension configuration has not
   /// changed.
-  final pulumi.Input<String?>? forceUpdateTag;
+  final pulumi.Input<String?>? forceUpdateTag,
+
   /// The extensions protected settings that are passed by reference, and consumed
   /// from key vault
-  final pulumi.Input<KeyVaultSecretReferenceResponse?>? protectedSettingsFromKeyVault;
+  final pulumi.Input<KeyVaultSecretReferenceResponse?>?
+  protectedSettingsFromKeyVault,
+
   /// Collection of extension names after which this extension needs to be
   /// provisioned.
-  final pulumi.Input<List<String>?>? provisionAfterExtensions;
+  final pulumi.Input<List<String>?>? provisionAfterExtensions,
+
   /// The provisioning state, which only appears in the response.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The name of the extension handler publisher.
-  final pulumi.Input<String?>? publisher;
+  final pulumi.Input<String?>? publisher,
+
   /// Json formatted public settings for the extension.
-  final pulumi.Input<dynamic>? settings;
+  final pulumi.Input<dynamic>? settings,
+
   /// Indicates whether failures stemming from the extension will be suppressed
   /// (Operational failures such as not connecting to the VM will not be suppressed
   /// regardless of this value). The default is false.
-  final pulumi.Input<bool?>? suppressFailures;
+  final pulumi.Input<bool?>? suppressFailures,
+
   /// Specifies the type of the extension; an example is "CustomScriptExtension".
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Specifies the version of the script handler.
-  final pulumi.Input<String?>? typeHandlerVersion;
-
-  /// Creates a new [VirtualMachineScaleSetExtensionPropertiesResponse].
-  /// [autoUpgradeMinorVersion] Indicates whether the extension should use a newer minor version if one is
-  /// [enableAutomaticUpgrade] Indicates whether the extension should be automatically upgraded by the
-  /// [forceUpdateTag] If a value is provided and is different from the previous value, the extension
-  /// [protectedSettingsFromKeyVault] The extensions protected settings that are passed by reference, and consumed
-  /// [provisionAfterExtensions] Collection of extension names after which this extension needs to be
-  /// [provisioningState] The provisioning state, which only appears in the response.
-  /// [publisher] The name of the extension handler publisher.
-  /// [settings] Json formatted public settings for the extension.
-  /// [suppressFailures] Indicates whether failures stemming from the extension will be suppressed
-  /// [type] Specifies the type of the extension; an example is "CustomScriptExtension".
-  /// [typeHandlerVersion] Specifies the version of the script handler.
-  const VirtualMachineScaleSetExtensionPropertiesResponse({
-    this.autoUpgradeMinorVersion,
-    this.enableAutomaticUpgrade,
-    this.forceUpdateTag,
-    this.protectedSettingsFromKeyVault,
-    this.provisionAfterExtensions,
-    required this.provisioningState,
-    this.publisher,
-    this.settings,
-    this.suppressFailures,
-    this.type,
-    this.typeHandlerVersion,
-  });
-
+  final pulumi.Input<String?>? typeHandlerVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoUpgradeMinorVersion': ?autoUpgradeMinorVersion,
       'enableAutomaticUpgrade': ?enableAutomaticUpgrade,
       'forceUpdateTag': ?forceUpdateTag,
-      'protectedSettingsFromKeyVault': ?pulumi.Input.mapOptionalInputValue<KeyVaultSecretReferenceResponse, Map<String, dynamic>>(protectedSettingsFromKeyVault, (value) => value.toMap()),
+      'protectedSettingsFromKeyVault':
+          ?pulumi.Input.mapOptionalInputValue<
+            KeyVaultSecretReferenceResponse,
+            Map<String, dynamic>
+          >(protectedSettingsFromKeyVault, (value) => value.toMap()),
       'provisionAfterExtensions': ?provisionAfterExtensions,
       'provisioningState': provisioningState,
       'publisher': ?publisher,
@@ -79,19 +69,46 @@ class VirtualMachineScaleSetExtensionPropertiesResponse {
     };
   }
 
-  factory VirtualMachineScaleSetExtensionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineScaleSetExtensionPropertiesResponse(
-      autoUpgradeMinorVersion: (() { final guardedValue = map['autoUpgradeMinorVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableAutomaticUpgrade: (() { final guardedValue = map['enableAutomaticUpgrade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      forceUpdateTag: (() { final guardedValue = map['forceUpdateTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectedSettingsFromKeyVault: (() { final guardedValue = map['protectedSettingsFromKeyVault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyVaultSecretReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisionAfterExtensions: (() { final guardedValue = map['provisionAfterExtensions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      suppressFailures: (() { final guardedValue = map['suppressFailures']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeHandlerVersion: (() { final guardedValue = map['typeHandlerVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoUpgradeMinorVersion: pulumi.decodeOptionalInput(
+        map['autoUpgradeMinorVersion'],
+        pulumi.decodeBool,
+      ),
+      enableAutomaticUpgrade: pulumi.decodeOptionalInput(
+        map['enableAutomaticUpgrade'],
+        pulumi.decodeBool,
+      ),
+      forceUpdateTag: pulumi.decodeOptionalInput(
+        map['forceUpdateTag'],
+        pulumi.decodeString,
+      ),
+      protectedSettingsFromKeyVault: pulumi.decodeOptionalObjectInput(
+        map['protectedSettingsFromKeyVault'],
+        KeyVaultSecretReferenceResponse.fromMap,
+      ),
+      provisionAfterExtensions: pulumi.decodeOptionalInput(
+        map['provisionAfterExtensions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
+      settings: pulumi.decodeOptionalInput(map['settings'], (value) => value),
+      suppressFailures: pulumi.decodeOptionalInput(
+        map['suppressFailures'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      typeHandlerVersion: pulumi.decodeOptionalInput(
+        map['typeHandlerVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

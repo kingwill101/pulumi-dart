@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The approver type.
-enum JitApproverType implements pulumi.PulumiEnum<String> {
+enum JitApproverType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUser("user"),
   valueGroup("group");
 
-  const JitApproverType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JitApproverType fromValue(String value) {
-    for (final item in JitApproverType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JitApproverType value: $value');
-  }
+  static JitApproverType fromValue(String value) => switch (value) {
+    "user" => .valueUser,
+    "group" => .valueGroup,
+    _ => throw ArgumentError('Unknown JitApproverType value: $value'),
+  };
 }

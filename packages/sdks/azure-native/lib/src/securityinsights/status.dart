@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the hunt.
-enum Status implements pulumi.PulumiEnum<String> {
+enum Status(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNew("New"),
   valueActive("Active"),
   valueClosed("Closed"),
   valueBacklog("Backlog"),
   valueApproved("Approved");
 
-  const Status(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Status fromValue(String value) {
-    for (final item in Status.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Status value: $value');
-  }
+  static Status fromValue(String value) => switch (value) {
+    "New" => .valueNew,
+    "Active" => .valueActive,
+    "Closed" => .valueClosed,
+    "Backlog" => .valueBacklog,
+    "Approved" => .valueApproved,
+    _ => throw ArgumentError('Unknown Status value: $value'),
+  };
 }

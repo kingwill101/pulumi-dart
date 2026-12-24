@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_partner_provider_args.dart';
 import 'sub_resource_response.dart';
 
@@ -203,22 +204,31 @@ import 'sub_resource_response.dart';
 class SecurityPartnerProvider extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The connection status with the Security Partner Provider.
   late final pulumi.Output<String> connectionStatus;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the Security Partner Provider resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The security provider name.
   late final pulumi.Output<String?> securityProviderName;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The virtualHub to which the Security Partner Provider belongs.
   late final pulumi.Output<SubResourceResponse?> virtualHub;
 
@@ -231,11 +241,11 @@ class SecurityPartnerProvider extends pulumi.CustomResource {
     SecurityPartnerProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:SecurityPartnerProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:SecurityPartnerProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectionStatus = registerOutput<String>('connectionStatus');
     etag = registerOutput<String>('etag');
@@ -243,9 +253,19 @@ class SecurityPartnerProvider extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     securityProviderName = registerOutput<String?>('securityProviderName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SecurityPartnerProvider] resource.
@@ -261,11 +281,21 @@ class SecurityPartnerProvider extends pulumi.CustomResource {
     connectionStatus = registerOutput<String>('connectionStatus');
     etag = registerOutput<String>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     securityProviderName = registerOutput<String?>('securityProviderName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 }

@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountMembersResultRolePermissionsCachePurge {
-  final pulumi.Input<bool> read;
-  final pulumi.Input<bool> write;
-
-  /// Creates a new [GetAccountMembersResultRolePermissionsCachePurge].
-  /// [read] Required.
-  /// [write] Required.
-  const GetAccountMembersResultRolePermissionsCachePurge({
-    required this.read,
-    required this.write,
-  });
-
+class const GetAccountMembersResultRolePermissionsCachePurge({
+  required final pulumi.Input<bool> read,
+  required final pulumi.Input<bool> write,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'read': read,
-      'write': write,
-    };
+    return <String, dynamic>{'read': read, 'write': write};
   }
 
-  factory GetAccountMembersResultRolePermissionsCachePurge.fromMap(Map<String, dynamic> map) {
-    return GetAccountMembersResultRolePermissionsCachePurge(
-      read: pulumi.Input.fromValue(map['read'] as bool),
-      write: pulumi.Input.fromValue(map['write'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      read: pulumi.decodeInput(map['read'], pulumi.decodeBool),
+      write: pulumi.decodeInput(map['write'], pulumi.decodeBool),
     );
   }
 }

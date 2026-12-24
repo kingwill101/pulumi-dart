@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insights_log_export_policy_args.dart';
 import 'insights_log_export_policy_state.dart';
 
@@ -417,22 +418,29 @@ import 'insights_log_export_policy_state.dart';
 class InsightsLogExportPolicy extends pulumi.CustomResource {
   /// The time the policy was created.
   late final pulumi.Output<String> createdAt;
+
   /// The UUID of the log export destination that receives the logs.
   late final pulumi.Output<String> destinationUuid;
+
   /// Whether logs are exported by this policy. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The policy's display name. Must be unique within the team.
   late final pulumi.Output<String> name;
+
   /// The region whose logs are exported. Changing this forces a new resource.
   late final pulumi.Output<String> region;
+
   /// Resource URNs whose logs are exported (for example
   /// `do:droplet:12345`). Empty selects all logs of the team in the region. At most 100 URNs.
   ///
   /// &gt; On update, `resourceUrns` always replaces the stored list. Clearing it selects
   /// all logs in the region.
   late final pulumi.Output<List<String>?> resourceUrns;
+
   /// The time the policy was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The UUID of the policy.
   late final pulumi.Output<String> uuid;
 
@@ -445,17 +453,23 @@ class InsightsLogExportPolicy extends pulumi.CustomResource {
     InsightsLogExportPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     destinationUuid = registerOutput<String>('destinationUuid');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    resourceUrns = registerOutput<List<String>?>('resourceUrns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceUrns = registerOutput<List<String>?>(
+      'resourceUrns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }
@@ -479,17 +493,23 @@ class InsightsLogExportPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     destinationUuid = registerOutput<String>('destinationUuid');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    resourceUrns = registerOutput<List<String>?>('resourceUrns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceUrns = registerOutput<List<String>?>(
+      'resourceUrns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }
@@ -506,9 +526,15 @@ class InsightsLogExportPolicy extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     destinationUuid = registerOutput<String>('destinationUuid');
     enabled = registerOutput<bool?>('enabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    resourceUrns = registerOutput<List<String>?>('resourceUrns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceUrns = registerOutput<List<String>?>(
+      'resourceUrns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     uuid = registerOutput<String>('uuid');
   }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions {
+class const SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions({
   /// A list of site keys to be used during the validation of reCAPTCHA action-tokens. The provided site keys need to be created from reCAPTCHA API under the same project where the security policy is created.
-  final pulumi.Input<List<String>?>? actionTokenSiteKeys;
+  final pulumi.Input<List<String>?>? actionTokenSiteKeys,
+
   /// A list of site keys to be used during the validation of reCAPTCHA session-tokens. The provided site keys need to be created from reCAPTCHA API under the same project where the security policy is created.
-  final pulumi.Input<List<String>?>? sessionTokenSiteKeys;
-
-  /// Creates a new [SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions].
-  /// [actionTokenSiteKeys] A list of site keys to be used during the validation of reCAPTCHA action-tokens. The provided site keys need to be created from reCAPTCHA API under the same project where the security policy is created.
-  /// [sessionTokenSiteKeys] A list of site keys to be used during the validation of reCAPTCHA session-tokens. The provided site keys need to be created from reCAPTCHA API under the same project where the security policy is created.
-  const SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions({
-    this.actionTokenSiteKeys,
-    this.sessionTokenSiteKeys,
-  });
-
+  final pulumi.Input<List<String>?>? sessionTokenSiteKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionTokenSiteKeys': ?actionTokenSiteKeys,
@@ -23,10 +16,16 @@ class SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions {
     };
   }
 
-  factory SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions(
-      actionTokenSiteKeys: (() { final guardedValue = map['actionTokenSiteKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sessionTokenSiteKeys: (() { final guardedValue = map['sessionTokenSiteKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionTokenSiteKeys: pulumi.decodeOptionalInput(
+        map['actionTokenSiteKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sessionTokenSiteKeys: pulumi.decodeOptionalInput(
+        map['sessionTokenSiteKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

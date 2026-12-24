@@ -3,41 +3,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication info when authType is servicePrincipal certificate
-class ServicePrincipalCertificateAuthInfo {
+class const ServicePrincipalCertificateAuthInfo({
   /// Optional. Indicates how to configure authentication. If optInAllAuth, service linker configures authentication such as enabling identity on source resource and granting RBAC roles. If optOutAllAuth, opt out authentication setup. Default is optInAllAuth.
-  final pulumi.Input<dynamic>? authMode;
+  final pulumi.Input<dynamic>? authMode,
+
   /// The authentication type.
   /// Expected value is 'servicePrincipalCertificate'.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// ServicePrincipal certificate for servicePrincipal auth.
-  final pulumi.Input<String> certificate;
+  required final pulumi.Input<String> certificate,
+
   /// Application clientId for servicePrincipal auth.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Indicates whether to clean up previous operation when Linker is updating or deleting
-  final pulumi.Input<dynamic>? deleteOrUpdateBehavior;
+  final pulumi.Input<dynamic>? deleteOrUpdateBehavior,
+
   /// Principal Id for servicePrincipal auth.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// Optional, this value specifies the Azure roles to be assigned. Automatically
-  final pulumi.Input<List<String>?>? roles;
-
-  /// Creates a new [ServicePrincipalCertificateAuthInfo].
-  /// [authMode] Optional. Indicates how to configure authentication. If optInAllAuth, service linker configures authentication such as enabling identity on source resource and granting RBAC roles. If optOutAllAuth, opt out authentication setup. Default is optInAllAuth.
-  /// [authType] The authentication type.
-  /// [certificate] ServicePrincipal certificate for servicePrincipal auth.
-  /// [clientId] Application clientId for servicePrincipal auth.
-  /// [deleteOrUpdateBehavior] Indicates whether to clean up previous operation when Linker is updating or deleting
-  /// [principalId] Principal Id for servicePrincipal auth.
-  /// [roles] Optional, this value specifies the Azure roles to be assigned. Automatically
-  const ServicePrincipalCertificateAuthInfo({
-    this.authMode,
-    required this.authType,
-    required this.certificate,
-    required this.clientId,
-    this.deleteOrUpdateBehavior,
-    required this.principalId,
-    this.roles,
-  });
-
+  final pulumi.Input<List<String>?>? roles,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authMode': ?authMode,
@@ -50,15 +38,21 @@ class ServicePrincipalCertificateAuthInfo {
     };
   }
 
-  factory ServicePrincipalCertificateAuthInfo.fromMap(Map<String, dynamic> map) {
-    return ServicePrincipalCertificateAuthInfo(
-      authMode: (() { final guardedValue = map['authMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      certificate: pulumi.Input.fromValue(map['certificate'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      deleteOrUpdateBehavior: (() { final guardedValue = map['deleteOrUpdateBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      roles: (() { final guardedValue = map['roles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authMode: pulumi.decodeOptionalInput(map['authMode'], (value) => value),
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      certificate: pulumi.decodeInput(map['certificate'], pulumi.decodeString),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      deleteOrUpdateBehavior: pulumi.decodeOptionalInput(
+        map['deleteOrUpdateBehavior'],
+        (value) => value,
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      roles: pulumi.decodeOptionalInput(
+        map['roles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

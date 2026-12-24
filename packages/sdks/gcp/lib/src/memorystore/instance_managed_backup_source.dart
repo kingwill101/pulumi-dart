@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceManagedBackupSource {
+class const InstanceManagedBackupSource({
   /// Example: `projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup}`.
-  final pulumi.Input<String> backup;
-
-  /// Creates a new [InstanceManagedBackupSource].
-  /// [backup] Example: `projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup}`.
-  const InstanceManagedBackupSource({
-    required this.backup,
-  });
-
+  required final pulumi.Input<String> backup,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'backup': backup,
-    };
+    return <String, dynamic>{'backup': backup};
   }
 
-  factory InstanceManagedBackupSource.fromMap(Map<String, dynamic> map) {
-    return InstanceManagedBackupSource(
-      backup: pulumi.Input.fromValue(map['backup'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(backup: pulumi.decodeInput(map['backup'], pulumi.decodeString));
   }
 }

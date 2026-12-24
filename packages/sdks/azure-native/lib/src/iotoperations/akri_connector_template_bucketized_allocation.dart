@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnectorTemplateBucketizedAllocation properties.
-class AkriConnectorTemplateBucketizedAllocation {
+class const AkriConnectorTemplateBucketizedAllocation({
   /// The bucketized allocation of AEPs for connectors.
-  final pulumi.Input<int> bucketSize;
+  required final pulumi.Input<int> bucketSize,
+
   /// AkriConnectorTemplateAllocationPolicy properties.
   /// Expected value is 'Bucketized'.
-  final pulumi.Input<String> policy;
-
-  /// Creates a new [AkriConnectorTemplateBucketizedAllocation].
-  /// [bucketSize] The bucketized allocation of AEPs for connectors.
-  /// [policy] AkriConnectorTemplateAllocationPolicy properties.
-  const AkriConnectorTemplateBucketizedAllocation({
-    required this.bucketSize,
-    required this.policy,
-  });
-
+  required final pulumi.Input<String> policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucketSize': bucketSize,
-      'policy': policy,
-    };
+    return <String, dynamic>{'bucketSize': bucketSize, 'policy': policy};
   }
 
-  factory AkriConnectorTemplateBucketizedAllocation.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorTemplateBucketizedAllocation(
-      bucketSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bucketSize'])),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketSize: pulumi.decodeInput(map['bucketSize'], pulumi.decodeInt),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
     );
   }
 }

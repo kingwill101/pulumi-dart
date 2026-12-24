@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFirehoseDeliveryStream.
-class GetFirehoseDeliveryStreamResult {
+class const GetFirehoseDeliveryStreamResult({
   /// ARN of the Kinesis Firehose Delivery Stream (same as `id`).
-  final String? arn;
+  final String? arn,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? region;
-
-  /// Creates a new [GetFirehoseDeliveryStreamResult].
-  /// [arn] ARN of the Kinesis Firehose Delivery Stream (same as `id`).
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [region] Optional.
-  const GetFirehoseDeliveryStreamResult({
-    this.arn,
-    this.id,
-    this.name,
-    this.region,
-  });
-
+  final String? id,
+  final String? name,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -31,12 +21,12 @@ class GetFirehoseDeliveryStreamResult {
     };
   }
 
-  factory GetFirehoseDeliveryStreamResult.fromMap(Map<String, dynamic> map) {
-    return GetFirehoseDeliveryStreamResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

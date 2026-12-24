@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration to set up an ICA.
-class CertificateAuthorityConfigurationResponse {
+class const CertificateAuthorityConfigurationResponse({
   /// Crypto type: ECC.
-  final pulumi.Input<String> keyType;
+  required final pulumi.Input<String> keyType,
+
   /// Certificate subject.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// Certificate is valid not after this date. Format ISO8601. Generated based on validity period.
-  final pulumi.Input<String> validityNotAfter;
+  required final pulumi.Input<String> validityNotAfter,
+
   /// Certificate is valid not before this date. Format ISO8601. Generated based on on validity period.
-  final pulumi.Input<String> validityNotBefore;
-
-  /// Creates a new [CertificateAuthorityConfigurationResponse].
-  /// [keyType] Crypto type: ECC.
-  /// [subject] Certificate subject.
-  /// [validityNotAfter] Certificate is valid not after this date. Format ISO8601. Generated based on validity period.
-  /// [validityNotBefore] Certificate is valid not before this date. Format ISO8601. Generated based on on validity period.
-  const CertificateAuthorityConfigurationResponse({
-    required this.keyType,
-    required this.subject,
-    required this.validityNotAfter,
-    required this.validityNotBefore,
-  });
-
+  required final pulumi.Input<String> validityNotBefore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyType': keyType,
@@ -34,12 +25,18 @@ class CertificateAuthorityConfigurationResponse {
     };
   }
 
-  factory CertificateAuthorityConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return CertificateAuthorityConfigurationResponse(
-      keyType: pulumi.Input.fromValue(map['keyType'] as String),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      validityNotAfter: pulumi.Input.fromValue(map['validityNotAfter'] as String),
-      validityNotBefore: pulumi.Input.fromValue(map['validityNotBefore'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyType: pulumi.decodeInput(map['keyType'], pulumi.decodeString),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      validityNotAfter: pulumi.decodeInput(
+        map['validityNotAfter'],
+        pulumi.decodeString,
+      ),
+      validityNotBefore: pulumi.decodeInput(
+        map['validityNotBefore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Protocol Type
-enum ProtocolType implements pulumi.PulumiEnum<String> {
+enum ProtocolType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTCP("TCP"),
   valueUDP("UDP");
 
-  const ProtocolType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProtocolType fromValue(String value) {
-    for (final item in ProtocolType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProtocolType value: $value');
-  }
+  static ProtocolType fromValue(String value) => switch (value) {
+    "TCP" => .valueTCP,
+    "UDP" => .valueUDP,
+    _ => throw ArgumentError('Unknown ProtocolType value: $value'),
+  };
 }

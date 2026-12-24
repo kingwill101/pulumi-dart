@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_resource_share_args.dart';
 import 'get_resource_share_result.dart';
 
@@ -274,9 +275,11 @@ pulumi.Output<GetResourceShareResult> getResourceShareOutput(
   GetResourceShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ram/getResourceShare:getResourceShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ram/getResourceShare:getResourceShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceShareResult.fromMap);
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessAiControlsMcpServerUpdatedTool {
+class const GetZeroTrustAccessAiControlsMcpServerUpdatedTool({
   /// Custom name exposed for the capability.
-  final pulumi.Input<String> alias;
+  required final pulumi.Input<String> alias,
+
   /// Custom description exposed for the capability.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Whether the capability is available through the MCP server.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Name of the tool or prompt capability to override.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetZeroTrustAccessAiControlsMcpServerUpdatedTool].
-  /// [alias] Custom name exposed for the capability.
-  /// [description] Custom description exposed for the capability.
-  /// [enabled] Whether the capability is available through the MCP server.
-  /// [name] Name of the tool or prompt capability to override.
-  const GetZeroTrustAccessAiControlsMcpServerUpdatedTool({
-    required this.alias,
-    required this.description,
-    required this.enabled,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': alias,
@@ -33,12 +24,12 @@ class GetZeroTrustAccessAiControlsMcpServerUpdatedTool {
     };
   }
 
-  factory GetZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessAiControlsMcpServerUpdatedTool(
-      alias: pulumi.Input.fromValue(map['alias'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeInput(map['alias'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig {
+class const BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig({
   /// Whether to enable multiple network interfaces for your pods.
   /// When set network_config.advanced_networking is automatically
   /// set to true.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig].
-  /// [enabled] Whether to enable multiple network interfaces for your pods.
-  const BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterNetworkConfigMultipleNetworkInterfacesConfig(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

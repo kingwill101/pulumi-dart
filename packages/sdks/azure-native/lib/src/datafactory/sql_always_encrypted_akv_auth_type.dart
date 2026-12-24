@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sql always encrypted AKV authentication type. Type: string.
-enum SqlAlwaysEncryptedAkvAuthType implements pulumi.PulumiEnum<String> {
+enum SqlAlwaysEncryptedAkvAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   servicePrincipal("ServicePrincipal"),
   managedIdentity("ManagedIdentity"),
   userAssignedManagedIdentity("UserAssignedManagedIdentity");
 
-  const SqlAlwaysEncryptedAkvAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SqlAlwaysEncryptedAkvAuthType fromValue(String value) {
-    for (final item in SqlAlwaysEncryptedAkvAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SqlAlwaysEncryptedAkvAuthType value: $value');
-  }
+  static SqlAlwaysEncryptedAkvAuthType fromValue(String value) =>
+      switch (value) {
+        "ServicePrincipal" => .servicePrincipal,
+        "ManagedIdentity" => .managedIdentity,
+        "UserAssignedManagedIdentity" => .userAssignedManagedIdentity,
+        _ => throw ArgumentError(
+          'Unknown SqlAlwaysEncryptedAkvAuthType value: $value',
+        ),
+      };
 }

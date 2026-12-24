@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'qa_scorecard_revision_args.dart';
 import 'qa_scorecard_revision_snapshot.dart';
 import 'qa_scorecard_revision_state.dart';
@@ -29,29 +30,37 @@ import 'qa_scorecard_revision_state.dart';
 class QaScorecardRevision extends pulumi.CustomResource {
   /// Alternative IDs for this revision of the scorecard, e.g., `latest`.
   late final pulumi.Output<List<String>> alternateIds;
+
   /// (Output)
   /// The time at which this scorecard was created.
   late final pulumi.Output<String> createTime;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// (Output)
   /// Identifier. The scorecard name.
   /// Format:
   /// projects/{project}/locations/{location}/qaScorecards/{qa_scorecard}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> qaScorecard;
+
   /// A unique ID for the new QaScorecardRevision. This ID will become the final
   /// component of the QaScorecardRevision's resource name.
   /// If no ID is specified this resource will get the latest revision on the given scorecard.
   late final pulumi.Output<String> qaScorecardRevisionId;
+
   /// A QaScorecard represents a collection of questions to be scored during
   /// analysis.
   /// Structure is documented below.
   late final pulumi.Output<List<QaScorecardRevisionSnapshot>> snapshots;
+
   /// State of the scorecard revision, indicating whether it's ready to
   /// be used in analysis.
   /// Possible values:
@@ -72,19 +81,32 @@ class QaScorecardRevision extends pulumi.CustomResource {
     QaScorecardRevisionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/qaScorecardRevision:QaScorecardRevision',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    alternateIds = registerOutput<List<String>>('alternateIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:contactcenterinsights/qaScorecardRevision:QaScorecardRevision',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    alternateIds = registerOutput<List<String>>(
+      'alternateIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     qaScorecard = registerOutput<String>('qaScorecard');
     qaScorecardRevisionId = registerOutput<String>('qaScorecardRevisionId');
-    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QaScorecardRevisionSnapshot>(guardedValue, (value) => QaScorecardRevisionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, QaScorecardRevisionSnapshot.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -107,19 +129,32 @@ class QaScorecardRevision extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/qaScorecardRevision:QaScorecardRevision',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    alternateIds = registerOutput<List<String>>('alternateIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:contactcenterinsights/qaScorecardRevision:QaScorecardRevision',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    alternateIds = registerOutput<List<String>>(
+      'alternateIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     qaScorecard = registerOutput<String>('qaScorecard');
     qaScorecardRevisionId = registerOutput<String>('qaScorecardRevisionId');
-    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QaScorecardRevisionSnapshot>(guardedValue, (value) => QaScorecardRevisionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, QaScorecardRevisionSnapshot.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -132,14 +167,27 @@ class QaScorecardRevision extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    alternateIds = registerOutput<List<String>>('alternateIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    alternateIds = registerOutput<List<String>>(
+      'alternateIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     qaScorecard = registerOutput<String>('qaScorecard');
     qaScorecardRevisionId = registerOutput<String>('qaScorecardRevisionId');
-    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QaScorecardRevisionSnapshot>(guardedValue, (value) => QaScorecardRevisionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<QaScorecardRevisionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, QaScorecardRevisionSnapshot.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

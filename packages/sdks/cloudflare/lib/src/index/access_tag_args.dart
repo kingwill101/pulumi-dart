@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccessTag.
 /// {@endtemplate}
 /// {@macro pulumi_index_access_tag_access_tag_args_doc}
-class AccessTagArgs {
+class const AccessTagArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The name of the tag
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AccessTagArgs].
-  /// [accountId] Identifier.
-  /// [name] The name of the tag
-  const AccessTagArgs({
-    required this.accountId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'name': name,
-    };
+    return <String, dynamic>{'accountId': accountId, 'name': name};
   }
 
-  factory AccessTagArgs.fromMap(Map<String, dynamic> map) {
-    return AccessTagArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

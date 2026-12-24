@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGoldengateConnectionTypesGoldengateConnectionType {
+class const GetGoldengateConnectionTypesGoldengateConnectionType({
   /// The connection type of the Goldengate Connection Type resource.
-  final pulumi.Input<String> connectionType;
+  required final pulumi.Input<String> connectionType,
+
   /// The name of the Goldengate Connection Type resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// An array of technologyTypes supported for the connection type.
-  final pulumi.Input<List<String>> technologyTypes;
-
-  /// Creates a new [GetGoldengateConnectionTypesGoldengateConnectionType].
-  /// [connectionType] The connection type of the Goldengate Connection Type resource.
-  /// [name] The name of the Goldengate Connection Type resource.
-  /// [technologyTypes] An array of technologyTypes supported for the connection type.
-  const GetGoldengateConnectionTypesGoldengateConnectionType({
-    required this.connectionType,
-    required this.name,
-    required this.technologyTypes,
-  });
-
+  required final pulumi.Input<List<String>> technologyTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionType': connectionType,
@@ -28,11 +20,17 @@ class GetGoldengateConnectionTypesGoldengateConnectionType {
     };
   }
 
-  factory GetGoldengateConnectionTypesGoldengateConnectionType.fromMap(Map<String, dynamic> map) {
-    return GetGoldengateConnectionTypesGoldengateConnectionType(
-      connectionType: pulumi.Input.fromValue(map['connectionType'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      technologyTypes: pulumi.Input.fromValue((map['technologyTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionType: pulumi.decodeInput(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      technologyTypes: pulumi.decodeInput(
+        map['technologyTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Executes an artifact or local file.
-class SoftwareRecipeStepExecFile {
+class const SoftwareRecipeStepExecFile({
   /// Defaults to [0]. A list of possible return values that the program can return to indicate a success.
-  final pulumi.Input<List<int>?>? allowedExitCodes;
+  final pulumi.Input<List<int>?>? allowedExitCodes,
+
   /// Arguments to be passed to the provided executable.
-  final pulumi.Input<List<String>?>? args;
+  final pulumi.Input<List<String>?>? args,
+
   /// The id of the relevant artifact in the recipe.
-  final pulumi.Input<String?>? artifactId;
+  final pulumi.Input<String?>? artifactId,
+
   /// The absolute path of the file on the local filesystem.
-  final pulumi.Input<String?>? localPath;
-
-  /// Creates a new [SoftwareRecipeStepExecFile].
-  /// [allowedExitCodes] Defaults to [0]. A list of possible return values that the program can return to indicate a success.
-  /// [args] Arguments to be passed to the provided executable.
-  /// [artifactId] The id of the relevant artifact in the recipe.
-  /// [localPath] The absolute path of the file on the local filesystem.
-  const SoftwareRecipeStepExecFile({
-    this.allowedExitCodes,
-    this.args,
-    this.artifactId,
-    this.localPath,
-  });
-
+  final pulumi.Input<String?>? localPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedExitCodes': ?allowedExitCodes,
@@ -34,12 +25,24 @@ class SoftwareRecipeStepExecFile {
     };
   }
 
-  factory SoftwareRecipeStepExecFile.fromMap(Map<String, dynamic> map) {
-    return SoftwareRecipeStepExecFile(
-      allowedExitCodes: (() { final guardedValue = map['allowedExitCodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      args: (() { final guardedValue = map['args']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      artifactId: (() { final guardedValue = map['artifactId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      localPath: (() { final guardedValue = map['localPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedExitCodes: pulumi.decodeOptionalInput(
+        map['allowedExitCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      args: pulumi.decodeOptionalInput(
+        map['args'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      artifactId: pulumi.decodeOptionalInput(
+        map['artifactId'],
+        pulumi.decodeString,
+      ),
+      localPath: pulumi.decodeOptionalInput(
+        map['localPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capability_args.dart';
 import 'capability_state.dart';
 
@@ -271,8 +272,10 @@ import 'capability_state.dart';
 class Capability extends pulumi.CustomResource {
   /// Capability name that should be updated on the folder.
   late final pulumi.Output<String> capabilityName;
+
   /// Folder on which Capability needs to be updated in the format folders/folder_id.
   late final pulumi.Output<String> parent;
+
   /// Capability Value.
   late final pulumi.Output<bool> value;
 
@@ -285,11 +288,11 @@ class Capability extends pulumi.CustomResource {
     CapabilityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/capability:Capability',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:resourcemanager/capability:Capability',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     capabilityName = registerOutput<String>('capabilityName');
     parent = registerOutput<String>('parent');
     value = registerOutput<bool>('value');
@@ -314,11 +317,11 @@ class Capability extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/capability:Capability',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:resourcemanager/capability:Capability',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     capabilityName = registerOutput<String>('capabilityName');
     parent = registerOutput<String>('parent');
     value = registerOutput<bool>('value');

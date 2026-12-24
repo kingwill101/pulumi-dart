@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationLambdaFunction {
+class const AgentFlowDefinitionNodeConfigurationLambdaFunction({
   /// ARN of the Lambda function to invoke.
-  final pulumi.Input<String> lambdaArn;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationLambdaFunction].
-  /// [lambdaArn] ARN of the Lambda function to invoke.
-  const AgentFlowDefinitionNodeConfigurationLambdaFunction({
-    required this.lambdaArn,
-  });
-
+  required final pulumi.Input<String> lambdaArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'lambdaArn': lambdaArn,
-    };
+    return <String, dynamic>{'lambdaArn': lambdaArn};
   }
 
-  factory AgentFlowDefinitionNodeConfigurationLambdaFunction.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationLambdaFunction(
-      lambdaArn: pulumi.Input.fromValue(map['lambdaArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lambdaArn: pulumi.decodeInput(map['lambdaArn'], pulumi.decodeString),
     );
   }
 }

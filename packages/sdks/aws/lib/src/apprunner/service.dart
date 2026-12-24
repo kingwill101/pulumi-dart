@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_encryption_configuration.dart';
 import 'service_health_check_configuration.dart';
@@ -831,32 +832,49 @@ import 'service_state.dart';
 class Service extends pulumi.CustomResource {
   /// ARN of the App Runner service.
   late final pulumi.Output<String> arn;
+
   /// ARN of an App Runner automatic scaling configuration resource that you want to associate with your service. If not provided, App Runner associates the latest revision of a default auto scaling configuration.
   late final pulumi.Output<String> autoScalingConfigurationArn;
+
   /// Custom encryption key that App Runner uses to encrypt the copy of your source repository that it maintains and your service logs. By default, App Runner uses an AWS managed CMK. See `encryptionConfiguration` below.
-  late final pulumi.Output<ServiceEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<ServiceEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Settings of the health check that AWS App Runner performs to monitor the health of your service. See `healthCheckConfiguration` below.
-  late final pulumi.Output<ServiceHealthCheckConfiguration> healthCheckConfiguration;
+  late final pulumi.Output<ServiceHealthCheckConfiguration>
+  healthCheckConfiguration;
+
   /// Runtime configuration of instances (scaling units) of the App Runner service. See `instanceConfiguration` below.
   late final pulumi.Output<ServiceInstanceConfiguration> instanceConfiguration;
+
   /// Configuration settings related to network traffic of the web application that the App Runner service runs. See `networkConfiguration` below.
   late final pulumi.Output<ServiceNetworkConfiguration> networkConfiguration;
+
   /// Observability configuration of your service. See `observabilityConfiguration` below.
-  late final pulumi.Output<ServiceObservabilityConfiguration?> observabilityConfiguration;
+  late final pulumi.Output<ServiceObservabilityConfiguration?>
+  observabilityConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Alphanumeric ID that App Runner generated for this service. Unique within the AWS Region.
   late final pulumi.Output<String> serviceId;
+
   /// Name of the service.
   late final pulumi.Output<String> serviceName;
+
   /// Subdomain URL that App Runner generated for this service. You can use this URL to access your service web application.
   late final pulumi.Output<String> serviceUrl;
+
   /// Source to deploy to the App Runner service. Can be a code or an image repository. See `sourceConfiguration` below.
   late final pulumi.Output<ServiceSourceConfiguration> sourceConfiguration;
+
   /// Current state of the App Runner service.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -869,26 +887,73 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apprunner/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
-    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>('healthCheckConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceHealthCheckConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>('instanceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceInstanceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkConfiguration = registerOutput<ServiceNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    observabilityConfiguration = registerOutput<ServiceObservabilityConfiguration?>('observabilityConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceObservabilityConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
+    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceEncryptionConfiguration.fromMap,
+      ),
+    );
+    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>(
+      'healthCheckConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceHealthCheckConfiguration.fromMap,
+      ),
+    );
+    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>(
+      'instanceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceInstanceConfiguration.fromMap,
+      ),
+    );
+    networkConfiguration = registerOutput<ServiceNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceNetworkConfiguration.fromMap),
+    );
+    observabilityConfiguration =
+        registerOutput<ServiceObservabilityConfiguration?>(
+          'observabilityConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServiceObservabilityConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
     serviceName = registerOutput<String>('serviceName');
     serviceUrl = registerOutput<String>('serviceUrl');
-    sourceConfiguration = registerOutput<ServiceSourceConfiguration>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration = registerOutput<ServiceSourceConfiguration>(
+      'sourceConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceSourceConfiguration.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -910,26 +975,73 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apprunner/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
-    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>('healthCheckConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceHealthCheckConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>('instanceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceInstanceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkConfiguration = registerOutput<ServiceNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    observabilityConfiguration = registerOutput<ServiceObservabilityConfiguration?>('observabilityConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceObservabilityConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
+    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceEncryptionConfiguration.fromMap,
+      ),
+    );
+    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>(
+      'healthCheckConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceHealthCheckConfiguration.fromMap,
+      ),
+    );
+    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>(
+      'instanceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceInstanceConfiguration.fromMap,
+      ),
+    );
+    networkConfiguration = registerOutput<ServiceNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceNetworkConfiguration.fromMap),
+    );
+    observabilityConfiguration =
+        registerOutput<ServiceObservabilityConfiguration?>(
+          'observabilityConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServiceObservabilityConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
     serviceName = registerOutput<String>('serviceName');
     serviceUrl = registerOutput<String>('serviceUrl');
-    sourceConfiguration = registerOutput<ServiceSourceConfiguration>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration = registerOutput<ServiceSourceConfiguration>(
+      'sourceConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceSourceConfiguration.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -942,19 +1054,66 @@ class Service extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
-    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>('healthCheckConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceHealthCheckConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>('instanceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceInstanceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkConfiguration = registerOutput<ServiceNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    observabilityConfiguration = registerOutput<ServiceObservabilityConfiguration?>('observabilityConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceObservabilityConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
+    encryptionConfiguration = registerOutput<ServiceEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceEncryptionConfiguration.fromMap,
+      ),
+    );
+    healthCheckConfiguration = registerOutput<ServiceHealthCheckConfiguration>(
+      'healthCheckConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceHealthCheckConfiguration.fromMap,
+      ),
+    );
+    instanceConfiguration = registerOutput<ServiceInstanceConfiguration>(
+      'instanceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceInstanceConfiguration.fromMap,
+      ),
+    );
+    networkConfiguration = registerOutput<ServiceNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceNetworkConfiguration.fromMap),
+    );
+    observabilityConfiguration =
+        registerOutput<ServiceObservabilityConfiguration?>(
+          'observabilityConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServiceObservabilityConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
     serviceName = registerOutput<String>('serviceName');
     serviceUrl = registerOutput<String>('serviceUrl');
-    sourceConfiguration = registerOutput<ServiceSourceConfiguration>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration = registerOutput<ServiceSourceConfiguration>(
+      'sourceConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceSourceConfiguration.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

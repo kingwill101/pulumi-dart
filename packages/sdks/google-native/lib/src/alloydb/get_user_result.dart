@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getUser.
-class GetUserResult {
+class const GetUserResult({
   /// Optional. List of database roles this user has. The database role strings are subject to the PostgreSQL naming conventions.
-  final List<String>? databaseRoles;
+  final List<String>? databaseRoles,
+
   /// Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}.
-  final String? name;
+  final String? name,
+
   /// Input only. Password for the user.
-  final String? password;
+  final String? password,
+
   /// Optional. Type of this user.
-  final String? userType;
-
-  /// Creates a new [GetUserResult].
-  /// [databaseRoles] Optional. List of database roles this user has. The database role strings are subject to the PostgreSQL naming conventions.
-  /// [name] Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}.
-  /// [password] Input only. Password for the user.
-  /// [userType] Optional. Type of this user.
-  const GetUserResult({
-    this.databaseRoles,
-    this.name,
-    this.password,
-    this.userType,
-  });
-
+  final String? userType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseRoles': ?databaseRoles,
@@ -33,12 +25,15 @@ class GetUserResult {
     };
   }
 
-  factory GetUserResult.fromMap(Map<String, dynamic> map) {
-    return GetUserResult(
-      databaseRoles: (() { final guardedValue = map['databaseRoles']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userType: (() { final guardedValue = map['userType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseRoles: pulumi.decodeOptional(
+        map['databaseRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      userType: pulumi.decodeOptional(map['userType'], pulumi.decodeString),
     );
   }
 }

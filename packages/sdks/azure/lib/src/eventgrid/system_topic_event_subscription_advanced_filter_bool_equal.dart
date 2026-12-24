@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SystemTopicEventSubscriptionAdvancedFilterBoolEqual {
+class const SystemTopicEventSubscriptionAdvancedFilterBoolEqual({
   /// Specifies the field within the event data that you want to use for filtering. Type of the field can be a number, boolean, or string.
-  final pulumi.Input<String> key;
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [SystemTopicEventSubscriptionAdvancedFilterBoolEqual].
-  /// [key] Specifies the field within the event data that you want to use for filtering. Type of the field can be a number, boolean, or string.
-  /// [value] Required.
-  const SystemTopicEventSubscriptionAdvancedFilterBoolEqual({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> key,
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory SystemTopicEventSubscriptionAdvancedFilterBoolEqual.fromMap(Map<String, dynamic> map) {
-    return SystemTopicEventSubscriptionAdvancedFilterBoolEqual(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

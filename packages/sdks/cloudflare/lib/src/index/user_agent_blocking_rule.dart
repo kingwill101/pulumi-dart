@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_agent_blocking_rule_args.dart';
 import 'user_agent_blocking_rule_configuration.dart';
 import 'user_agent_blocking_rule_state.dart';
@@ -172,13 +173,17 @@ import 'user_agent_blocking_rule_state.dart';
 /// ```
 class UserAgentBlockingRule extends pulumi.CustomResource {
   late final pulumi.Output<UserAgentBlockingRuleConfiguration> configuration;
+
   /// An informative summary of the rule. This value is sanitized and any tags will be removed.
   late final pulumi.Output<String?> description;
+
   /// The action to apply to a matched request.
   /// Available values: "block", "challenge", "whitelist", "js*challenge", "managed*challenge".
   late final pulumi.Output<String> mode;
+
   /// When true, indicates that the rule is currently paused.
   late final pulumi.Output<bool> paused;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -191,12 +196,18 @@ class UserAgentBlockingRule extends pulumi.CustomResource {
     UserAgentBlockingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/userAgentBlockingRule:UserAgentBlockingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    configuration = registerOutput<UserAgentBlockingRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAgentBlockingRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/userAgentBlockingRule:UserAgentBlockingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    configuration = registerOutput<UserAgentBlockingRuleConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserAgentBlockingRuleConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     mode = registerOutput<String>('mode');
     paused = registerOutput<bool>('paused');
@@ -222,12 +233,18 @@ class UserAgentBlockingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/userAgentBlockingRule:UserAgentBlockingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configuration = registerOutput<UserAgentBlockingRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAgentBlockingRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/userAgentBlockingRule:UserAgentBlockingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configuration = registerOutput<UserAgentBlockingRuleConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserAgentBlockingRuleConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     mode = registerOutput<String>('mode');
     paused = registerOutput<bool>('paused');
@@ -243,7 +260,13 @@ class UserAgentBlockingRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configuration = registerOutput<UserAgentBlockingRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAgentBlockingRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<UserAgentBlockingRuleConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserAgentBlockingRuleConfiguration.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     mode = registerOutput<String>('mode');
     paused = registerOutput<bool>('paused');

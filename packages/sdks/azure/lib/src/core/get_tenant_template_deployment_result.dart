@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTenantTemplateDeployment.
-class GetTenantTemplateDeploymentResult {
+class const GetTenantTemplateDeploymentResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// The JSON Content of the Outputs of the ARM Template Deployment.
-  final String? outputContent;
-
-  /// Creates a new [GetTenantTemplateDeploymentResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [outputContent] The JSON Content of the Outputs of the ARM Template Deployment.
-  const GetTenantTemplateDeploymentResult({
-    this.id,
-    this.name,
-    this.outputContent,
-  });
-
+  final String? outputContent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -27,11 +19,14 @@ class GetTenantTemplateDeploymentResult {
     };
   }
 
-  factory GetTenantTemplateDeploymentResult.fromMap(Map<String, dynamic> map) {
-    return GetTenantTemplateDeploymentResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outputContent: (() { final guardedValue = map['outputContent']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      outputContent: pulumi.decodeOptional(
+        map['outputContent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

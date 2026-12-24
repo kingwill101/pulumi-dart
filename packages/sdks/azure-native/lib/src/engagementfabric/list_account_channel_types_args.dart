@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAccountChannelTypes.
 /// {@endtemplate}
 /// {@macro pulumi_engagementfabric_list_account_channel_types_args_doc}
-class ListAccountChannelTypesArgs {
+class const ListAccountChannelTypesArgs({
   /// Account Name
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Resource Group Name
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListAccountChannelTypesArgs].
-  /// [accountName] Account Name
-  /// [resourceGroupName] Resource Group Name
-  const ListAccountChannelTypesArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class ListAccountChannelTypesArgs {
     };
   }
 
-  factory ListAccountChannelTypesArgs.fromMap(Map<String, dynamic> map) {
-    return ListAccountChannelTypesArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

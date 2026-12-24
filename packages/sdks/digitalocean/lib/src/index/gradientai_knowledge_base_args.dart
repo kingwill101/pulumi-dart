@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_platform_knowledge_base_data_source.dart';
 import 'gradientai_knowledge_base_last_indexing_job.dart';
 
@@ -8,62 +9,68 @@ import 'gradientai_knowledge_base_last_indexing_job.dart';
 /// The set of arguments for GradientaiKnowledgeBase.
 /// {@endtemplate}
 /// {@macro pulumi_index_gradientai_knowledge_base_gradientai_knowledge_base_args_doc}
-class GradientaiKnowledgeBaseArgs {
+class const GradientaiKnowledgeBaseArgs({
   /// The time when the knowledge base was added to the agent.
-  final pulumi.Input<String?>? addedToAgentAt;
+  final pulumi.Input<String?>? addedToAgentAt,
+
   /// The unique identifier of the DigitalOcean OpenSearch database this knowledge base will use
-  final pulumi.Input<String?>? databaseId;
+  final pulumi.Input<String?>? databaseId,
+
   /// Data sources for the knowledge base
-  final pulumi.Input<List<AgentPlatformKnowledgeBaseDataSource>> datasources;
+  required final pulumi.Input<List<AgentPlatformKnowledgeBaseDataSource>>
+  datasources,
+
   /// The unique identifier of the embedding model
-  final pulumi.Input<String> embeddingModelUuid;
+  required final pulumi.Input<String> embeddingModelUuid,
+
   /// Indicates whether the knowledge base is public or private.
-  final pulumi.Input<bool?>? isPublic;
+  final pulumi.Input<bool?>? isPublic,
+
   /// The last indexing job for the knowledge base.
-  final pulumi.Input<List<GradientaiKnowledgeBaseLastIndexingJob>?>? lastIndexingJobs;
+  final pulumi.Input<List<GradientaiKnowledgeBaseLastIndexingJob>?>?
+  lastIndexingJobs,
+
   /// The name of the knowledge base.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The unique identifier of the project to which the knowledge base belongs.
-  final pulumi.Input<String> projectId;
-  final pulumi.Input<String> region;
-  final pulumi.Input<List<String>?>? tags;
+  required final pulumi.Input<String> projectId,
+  required final pulumi.Input<String> region,
+  final pulumi.Input<List<String>?>? tags,
+
   /// The unique identifier of the VPC to which the knowledge base belongs.
-  final pulumi.Input<String?>? vpcUuid;
-
-  /// Creates a new [GradientaiKnowledgeBaseArgs].
-  /// [addedToAgentAt] The time when the knowledge base was added to the agent.
-  /// [databaseId] The unique identifier of the DigitalOcean OpenSearch database this knowledge base will use
-  /// [datasources] Data sources for the knowledge base
-  /// [embeddingModelUuid] The unique identifier of the embedding model
-  /// [isPublic] Indicates whether the knowledge base is public or private.
-  /// [lastIndexingJobs] The last indexing job for the knowledge base.
-  /// [name] The name of the knowledge base.
-  /// [projectId] The unique identifier of the project to which the knowledge base belongs.
-  /// [region] Required.
-  /// [tags] Optional.
-  /// [vpcUuid] The unique identifier of the VPC to which the knowledge base belongs.
-  const GradientaiKnowledgeBaseArgs({
-    this.addedToAgentAt,
-    this.databaseId,
-    required this.datasources,
-    required this.embeddingModelUuid,
-    this.isPublic,
-    this.lastIndexingJobs,
-    this.name,
-    required this.projectId,
-    required this.region,
-    this.tags,
-    this.vpcUuid,
-  });
-
+  final pulumi.Input<String?>? vpcUuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addedToAgentAt': ?addedToAgentAt,
       'databaseId': ?databaseId,
-      'datasources': pulumi.Input.mapInputValue<List<AgentPlatformKnowledgeBaseDataSource>, List<Map<String, dynamic>>>(datasources, (value) => pulumi.Input.encodeList<AgentPlatformKnowledgeBaseDataSource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'datasources':
+          pulumi.Input.mapInputValue<
+            List<AgentPlatformKnowledgeBaseDataSource>,
+            List<Map<String, dynamic>>
+          >(
+            datasources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AgentPlatformKnowledgeBaseDataSource,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'embeddingModelUuid': embeddingModelUuid,
       'isPublic': ?isPublic,
-      'lastIndexingJobs': ?pulumi.Input.mapOptionalInputValue<List<GradientaiKnowledgeBaseLastIndexingJob>, List<Map<String, dynamic>>>(lastIndexingJobs, (value) => pulumi.Input.encodeList<GradientaiKnowledgeBaseLastIndexingJob, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'lastIndexingJobs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GradientaiKnowledgeBaseLastIndexingJob>,
+            List<Map<String, dynamic>>
+          >(
+            lastIndexingJobs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GradientaiKnowledgeBaseLastIndexingJob,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'projectId': projectId,
       'region': region,
@@ -72,19 +79,43 @@ class GradientaiKnowledgeBaseArgs {
     };
   }
 
-  factory GradientaiKnowledgeBaseArgs.fromMap(Map<String, dynamic> map) {
-    return GradientaiKnowledgeBaseArgs(
-      addedToAgentAt: (() { final guardedValue = map['addedToAgentAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseId: (() { final guardedValue = map['databaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasources: pulumi.Input.fromValue(pulumi.Input.decodeList<AgentPlatformKnowledgeBaseDataSource>(map['datasources']!, (value) => AgentPlatformKnowledgeBaseDataSource.fromMap((value as Map).cast<String, dynamic>()))),
-      embeddingModelUuid: pulumi.Input.fromValue(map['embeddingModelUuid'] as String),
-      isPublic: (() { final guardedValue = map['isPublic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastIndexingJobs: (() { final guardedValue = map['lastIndexingJobs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GradientaiKnowledgeBaseLastIndexingJob>(guardedValue, (value) => GradientaiKnowledgeBaseLastIndexingJob.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vpcUuid: (() { final guardedValue = map['vpcUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addedToAgentAt: pulumi.decodeOptionalInput(
+        map['addedToAgentAt'],
+        pulumi.decodeString,
+      ),
+      databaseId: pulumi.decodeOptionalInput(
+        map['databaseId'],
+        pulumi.decodeString,
+      ),
+      datasources: pulumi.decodeInput(
+        map['datasources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentPlatformKnowledgeBaseDataSource.fromMap,
+        ),
+      ),
+      embeddingModelUuid: pulumi.decodeInput(
+        map['embeddingModelUuid'],
+        pulumi.decodeString,
+      ),
+      isPublic: pulumi.decodeOptionalInput(map['isPublic'], pulumi.decodeBool),
+      lastIndexingJobs: pulumi.decodeOptionalInput(
+        map['lastIndexingJobs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GradientaiKnowledgeBaseLastIndexingJob.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcUuid: pulumi.decodeOptionalInput(map['vpcUuid'], pulumi.decodeString),
     );
   }
 }

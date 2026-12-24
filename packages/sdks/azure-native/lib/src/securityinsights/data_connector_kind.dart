@@ -1,29 +1,38 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The data connector kind
-enum DataConnectorKind implements pulumi.PulumiEnum<String> {
+enum DataConnectorKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureActiveDirectory("AzureActiveDirectory"),
   valueAzureSecurityCenter("AzureSecurityCenter"),
   valueMicrosoftCloudAppSecurity("MicrosoftCloudAppSecurity"),
   valueThreatIntelligence("ThreatIntelligence"),
   valueMicrosoftThreatIntelligence("MicrosoftThreatIntelligence"),
-  valuePremiumMicrosoftDefenderForThreatIntelligence("PremiumMicrosoftDefenderForThreatIntelligence"),
+  valuePremiumMicrosoftDefenderForThreatIntelligence(
+    "PremiumMicrosoftDefenderForThreatIntelligence",
+  ),
   valueOffice365("Office365"),
   valueAmazonWebServicesCloudTrail("AmazonWebServicesCloudTrail"),
   valueAzureAdvancedThreatProtection("AzureAdvancedThreatProtection"),
-  valueMicrosoftDefenderAdvancedThreatProtection("MicrosoftDefenderAdvancedThreatProtection"),
+  valueMicrosoftDefenderAdvancedThreatProtection(
+    "MicrosoftDefenderAdvancedThreatProtection",
+  ),
   valueRestApiPoller("RestApiPoller");
 
-  const DataConnectorKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataConnectorKind fromValue(String value) {
-    for (final item in DataConnectorKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataConnectorKind value: $value');
-  }
+  static DataConnectorKind fromValue(String value) => switch (value) {
+    "AzureActiveDirectory" => .valueAzureActiveDirectory,
+    "AzureSecurityCenter" => .valueAzureSecurityCenter,
+    "MicrosoftCloudAppSecurity" => .valueMicrosoftCloudAppSecurity,
+    "ThreatIntelligence" => .valueThreatIntelligence,
+    "MicrosoftThreatIntelligence" => .valueMicrosoftThreatIntelligence,
+    "PremiumMicrosoftDefenderForThreatIntelligence" =>
+      .valuePremiumMicrosoftDefenderForThreatIntelligence,
+    "Office365" => .valueOffice365,
+    "AmazonWebServicesCloudTrail" => .valueAmazonWebServicesCloudTrail,
+    "AzureAdvancedThreatProtection" => .valueAzureAdvancedThreatProtection,
+    "MicrosoftDefenderAdvancedThreatProtection" =>
+      .valueMicrosoftDefenderAdvancedThreatProtection,
+    "RestApiPoller" => .valueRestApiPoller,
+    _ => throw ArgumentError('Unknown DataConnectorKind value: $value'),
+  };
 }

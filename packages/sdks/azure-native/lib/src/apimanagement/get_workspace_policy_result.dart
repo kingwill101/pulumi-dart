@@ -1,18 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkspacePolicy.
 class GetWorkspacePolicyResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Format of the policyContent.
   final String? format;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The name of the resource
   final String? name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Contents of the Policy as defined by the format.
   final String? value;
 
@@ -23,7 +29,7 @@ class GetWorkspacePolicyResult {
   /// [name] The name of the resource
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [value] Contents of the Policy as defined by the format.
-  GetWorkspacePolicyResult({
+  new({
     this.azureApiVersion,
     String? format,
     this.id,
@@ -43,14 +49,17 @@ class GetWorkspacePolicyResult {
     };
   }
 
-  factory GetWorkspacePolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkspacePolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      format: pulumi.decodeOptional(map['format'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

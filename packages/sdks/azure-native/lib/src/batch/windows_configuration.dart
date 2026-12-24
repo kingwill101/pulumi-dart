@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Windows operating system settings to apply to the virtual machine.
-class WindowsConfiguration {
+class const WindowsConfiguration({
   /// If omitted, the default value is true.
-  final pulumi.Input<bool?>? enableAutomaticUpdates;
-
-  /// Creates a new [WindowsConfiguration].
-  /// [enableAutomaticUpdates] If omitted, the default value is true.
-  const WindowsConfiguration({
-    this.enableAutomaticUpdates,
-  });
-
+  final pulumi.Input<bool?>? enableAutomaticUpdates,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableAutomaticUpdates': ?enableAutomaticUpdates,
-    };
+    return <String, dynamic>{'enableAutomaticUpdates': ?enableAutomaticUpdates};
   }
 
-  factory WindowsConfiguration.fromMap(Map<String, dynamic> map) {
-    return WindowsConfiguration(
-      enableAutomaticUpdates: (() { final guardedValue = map['enableAutomaticUpdates']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableAutomaticUpdates: pulumi.decodeOptionalInput(
+        map['enableAutomaticUpdates'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

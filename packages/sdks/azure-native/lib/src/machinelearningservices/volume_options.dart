@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeOptions {
+class const VolumeOptions({
   /// Indicate whether volume is nocopy
-  final pulumi.Input<bool?>? nocopy;
-
-  /// Creates a new [VolumeOptions].
-  /// [nocopy] Indicate whether volume is nocopy
-  const VolumeOptions({
-    this.nocopy,
-  });
-
+  final pulumi.Input<bool?>? nocopy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nocopy': ?nocopy,
-    };
+    return <String, dynamic>{'nocopy': ?nocopy};
   }
 
-  factory VolumeOptions.fromMap(Map<String, dynamic> map) {
-    return VolumeOptions(
-      nocopy: (() { final guardedValue = map['nocopy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nocopy: pulumi.decodeOptionalInput(map['nocopy'], pulumi.decodeBool),
     );
   }
 }

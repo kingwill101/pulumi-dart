@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataflow.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperations_get_dataflow_args_doc}
-class GetDataflowArgs {
+class const GetDataflowArgs({
   /// Name of Instance dataflowProfile dataflow resource
-  final pulumi.Input<String> dataflowName;
+  required final pulumi.Input<String> dataflowName,
+
   /// Name of Instance dataflowProfile resource
-  final pulumi.Input<String> dataflowProfileName;
+  required final pulumi.Input<String> dataflowProfileName,
+
   /// Name of instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataflowArgs].
-  /// [dataflowName] Name of Instance dataflowProfile dataflow resource
-  /// [dataflowProfileName] Name of Instance dataflowProfile resource
-  /// [instanceName] Name of instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDataflowArgs({
-    required this.dataflowName,
-    required this.dataflowProfileName,
-    required this.instanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataflowName': dataflowName,
@@ -37,12 +28,24 @@ class GetDataflowArgs {
     };
   }
 
-  factory GetDataflowArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataflowArgs(
-      dataflowName: pulumi.Input.fromValue(map['dataflowName'] as String),
-      dataflowProfileName: pulumi.Input.fromValue(map['dataflowProfileName'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataflowName: pulumi.decodeInput(
+        map['dataflowName'],
+        pulumi.decodeString,
+      ),
+      dataflowProfileName: pulumi.decodeInput(
+        map['dataflowProfileName'],
+        pulumi.decodeString,
+      ),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

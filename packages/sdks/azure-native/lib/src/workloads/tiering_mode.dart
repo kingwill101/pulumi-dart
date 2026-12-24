@@ -4,22 +4,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// 1. TierRecommended: Tier all recovery points recommended to be tiered
 /// 2. TierAfter: Tier all recovery points after a fixed period, as specified in duration + durationType below.
 /// 3. DoNotTier: Do not tier any recovery points
-enum TieringMode implements pulumi.PulumiEnum<String> {
+enum TieringMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueTierRecommended("TierRecommended"),
   valueTierAfter("TierAfter"),
   valueDoNotTier("DoNotTier");
 
-  const TieringMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TieringMode fromValue(String value) {
-    for (final item in TieringMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TieringMode value: $value');
-  }
+  static TieringMode fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "TierRecommended" => .valueTierRecommended,
+    "TierAfter" => .valueTierAfter,
+    "DoNotTier" => .valueDoNotTier,
+    _ => throw ArgumentError('Unknown TieringMode value: $value'),
+  };
 }

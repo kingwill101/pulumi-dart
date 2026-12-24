@@ -1,55 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 
 /// {@template pulumi_apps_v1_controller_revision_args_doc}
 /// The set of arguments for ControllerRevision.
 /// {@endtemplate}
 /// {@macro pulumi_apps_v1_controller_revision_args_doc}
-class ControllerRevisionArgs {
+class const ControllerRevisionArgs({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Data is the serialized representation of the state.
-  final pulumi.Input<dynamic> data;
+  required final pulumi.Input<dynamic> data,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  final pulumi.Input<ObjectMeta?>? metadata;
+  final pulumi.Input<ObjectMeta?>? metadata,
+
   /// Revision indicates the revision of the state represented by Data.
-  final pulumi.Input<int?>? revision;
-
-  /// Creates a new [ControllerRevisionArgs].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [data] Data is the serialized representation of the state.
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [metadata] Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  /// [revision] Revision indicates the revision of the state represented by Data.
-  const ControllerRevisionArgs({
-    this.apiVersion,
-    required this.data,
-    this.kind,
-    this.metadata,
-    this.revision,
-  });
-
+  final pulumi.Input<int?>? revision,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'data': data,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(metadata, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(
+            metadata,
+            (value) => value.toMap(),
+          ),
       'revision': ?revision,
     };
   }
 
-  factory ControllerRevisionArgs.fromMap(Map<String, dynamic> map) {
-    return ControllerRevisionArgs(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: pulumi.Input.fromValue(map['data']),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeInput(map['data'], (value) => value),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ObjectMeta.fromMap,
+      ),
+      revision: pulumi.decodeOptionalInput(map['revision'], pulumi.decodeInt),
     );
   }
 }

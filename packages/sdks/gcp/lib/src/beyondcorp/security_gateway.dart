@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_gateway_args.dart';
 import 'security_gateway_hub.dart';
 import 'security_gateway_proxy_protocol_config.dart';
@@ -657,8 +658,10 @@ import 'security_gateway_state.dart';
 class SecurityGateway extends pulumi.CustomResource {
   /// Output only. Timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Service account used for operations that involve resources in consumer projects.
   late final pulumi.Output<String> delegatingServiceAccount;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -666,39 +669,51 @@ class SecurityGateway extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. An arbitrary user-provided name for the SecurityGateway.
   /// Cannot exceed 64 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Output only. IP addresses that will be used for establishing
   /// connection to the endpoints.
   late final pulumi.Output<List<String>> externalIps;
+
   /// Optional. Map of Hubs that represents regional data path deployment with GCP region
   /// as a key.
   /// Structure is documented below.
   late final pulumi.Output<List<SecurityGatewayHub>?> hubs;
+
   /// (Optional, Deprecated)
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122. Must be omitted or set to `global`.
   ///
   /// &gt; **Warning:** `location` is deprecated and will be removed in a future major release.
   late final pulumi.Output<String?> location;
+
   /// Settings related to Cloud Logging.
   late final pulumi.Output<Map<String, dynamic>?> logging;
+
   /// Identifier. Name of the resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Shared proxy configuration for all apps.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityGatewayProxyProtocolConfig?> proxyProtocolConfig;
+  late final pulumi.Output<SecurityGatewayProxyProtocolConfig?>
+  proxyProtocolConfig;
+
   /// Optional. User-settable SecurityGateway resource ID.
   /// * Must start with a letter.
   /// * Must contain between 4-63 characters from `/a-z-/`.
   /// * Must end with a number or letter.
   late final pulumi.Output<String> securityGatewayId;
+
   /// Settings related to the Service Discovery.
   /// Structure is documented below.
   late final pulumi.Output<SecurityGatewayServiceDiscovery?> serviceDiscovery;
+
   /// Output only. The operational state of the SecurityGateway.
   /// Possible values:
   /// STATE_UNSPECIFIED
@@ -709,6 +724,7 @@ class SecurityGateway extends pulumi.CustomResource {
   /// DOWN
   /// ERROR
   late final pulumi.Output<String> state;
+
   /// Output only. Timestamp when the resource was last modified.
   late final pulumi.Output<String> updateTime;
 
@@ -721,24 +737,50 @@ class SecurityGateway extends pulumi.CustomResource {
     SecurityGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:beyondcorp/securityGateway:SecurityGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:beyondcorp/securityGateway:SecurityGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    delegatingServiceAccount = registerOutput<String>('delegatingServiceAccount');
+    delegatingServiceAccount = registerOutput<String>(
+      'delegatingServiceAccount',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    externalIps = registerOutput<List<String>>('externalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    hubs = registerOutput<List<SecurityGatewayHub>?>('hubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayHub>(guardedValue, (value) => SecurityGatewayHub.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIps = registerOutput<List<String>>(
+      'externalIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    hubs = registerOutput<List<SecurityGatewayHub>?>(
+      'hubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityGatewayHub.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     logging = registerOutput<Map<String, dynamic>?>('logging');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>('proxyProtocolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayProxyProtocolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>(
+      'proxyProtocolConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayProxyProtocolConfig.fromMap,
+      ),
+    );
     securityGatewayId = registerOutput<String>('securityGatewayId');
-    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>('serviceDiscovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayServiceDiscovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>(
+      'serviceDiscovery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayServiceDiscovery.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -762,24 +804,50 @@ class SecurityGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:beyondcorp/securityGateway:SecurityGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:beyondcorp/securityGateway:SecurityGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    delegatingServiceAccount = registerOutput<String>('delegatingServiceAccount');
+    delegatingServiceAccount = registerOutput<String>(
+      'delegatingServiceAccount',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    externalIps = registerOutput<List<String>>('externalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    hubs = registerOutput<List<SecurityGatewayHub>?>('hubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayHub>(guardedValue, (value) => SecurityGatewayHub.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIps = registerOutput<List<String>>(
+      'externalIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    hubs = registerOutput<List<SecurityGatewayHub>?>(
+      'hubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityGatewayHub.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     logging = registerOutput<Map<String, dynamic>?>('logging');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>('proxyProtocolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayProxyProtocolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>(
+      'proxyProtocolConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayProxyProtocolConfig.fromMap,
+      ),
+    );
     securityGatewayId = registerOutput<String>('securityGatewayId');
-    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>('serviceDiscovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayServiceDiscovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>(
+      'serviceDiscovery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayServiceDiscovery.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -794,18 +862,44 @@ class SecurityGateway extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    delegatingServiceAccount = registerOutput<String>('delegatingServiceAccount');
+    delegatingServiceAccount = registerOutput<String>(
+      'delegatingServiceAccount',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    externalIps = registerOutput<List<String>>('externalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    hubs = registerOutput<List<SecurityGatewayHub>?>('hubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayHub>(guardedValue, (value) => SecurityGatewayHub.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIps = registerOutput<List<String>>(
+      'externalIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    hubs = registerOutput<List<SecurityGatewayHub>?>(
+      'hubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityGatewayHub.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     logging = registerOutput<Map<String, dynamic>?>('logging');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>('proxyProtocolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayProxyProtocolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxyProtocolConfig = registerOutput<SecurityGatewayProxyProtocolConfig?>(
+      'proxyProtocolConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayProxyProtocolConfig.fromMap,
+      ),
+    );
     securityGatewayId = registerOutput<String>('securityGatewayId');
-    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>('serviceDiscovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGatewayServiceDiscovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDiscovery = registerOutput<SecurityGatewayServiceDiscovery?>(
+      'serviceDiscovery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGatewayServiceDiscovery.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }

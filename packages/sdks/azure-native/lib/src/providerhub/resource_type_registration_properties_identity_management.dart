@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity management.
-class ResourceTypeRegistrationPropertiesIdentityManagement {
+class const ResourceTypeRegistrationPropertiesIdentityManagement({
   /// The application id.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The application ids.
-  final pulumi.Input<List<String>?>? applicationIds;
+  final pulumi.Input<List<String>?>? applicationIds,
+
   /// The delegation app ids.
-  final pulumi.Input<List<String>?>? delegationAppIds;
+  final pulumi.Input<List<String>?>? delegationAppIds,
+
   /// The type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesIdentityManagement].
-  /// [applicationId] The application id.
-  /// [applicationIds] The application ids.
-  /// [delegationAppIds] The delegation app ids.
-  /// [type] The type.
-  const ResourceTypeRegistrationPropertiesIdentityManagement({
-    this.applicationId,
-    this.applicationIds,
-    this.delegationAppIds,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -34,12 +25,21 @@ class ResourceTypeRegistrationPropertiesIdentityManagement {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesIdentityManagement.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesIdentityManagement(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationIds: (() { final guardedValue = map['applicationIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      delegationAppIds: (() { final guardedValue = map['delegationAppIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      applicationIds: pulumi.decodeOptionalInput(
+        map['applicationIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      delegationAppIds: pulumi.decodeOptionalInput(
+        map['delegationAppIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

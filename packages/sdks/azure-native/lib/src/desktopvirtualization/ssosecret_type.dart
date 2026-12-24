@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of single sign on Secret Type.
-enum SSOSecretType implements pulumi.PulumiEnum<String> {
+enum SSOSecretType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSharedKey("SharedKey"),
   valueCertificate("Certificate"),
   valueSharedKeyInKeyVault("SharedKeyInKeyVault"),
   valueCertificateInKeyVault("CertificateInKeyVault");
 
-  const SSOSecretType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SSOSecretType fromValue(String value) {
-    for (final item in SSOSecretType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SSOSecretType value: $value');
-  }
+  static SSOSecretType fromValue(String value) => switch (value) {
+    "SharedKey" => .valueSharedKey,
+    "Certificate" => .valueCertificate,
+    "SharedKeyInKeyVault" => .valueSharedKeyInKeyVault,
+    "CertificateInKeyVault" => .valueCertificateInKeyVault,
+    _ => throw ArgumentError('Unknown SSOSecretType value: $value'),
+  };
 }

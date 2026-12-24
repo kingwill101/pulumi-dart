@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_table_microsoft_args.dart';
 import 'workspace_table_microsoft_column.dart';
 import 'workspace_table_microsoft_standard_column.dart';
@@ -232,24 +233,34 @@ import 'workspace_table_microsoft_state.dart';
 class WorkspaceTableMicrosoft extends pulumi.CustomResource {
   /// One or more `column` blocks as defined below.
   late final pulumi.Output<List<WorkspaceTableMicrosoftColumn>?> columns;
+
   /// A description of the table.
   late final pulumi.Output<String?> description;
+
   /// The display name of the table.
   late final pulumi.Output<String?> displayName;
+
   /// Specifies a list of table labels.
   late final pulumi.Output<List<String>?> labels;
+
   /// The name which should be used for this Log Analytics Workspace Table Microsoft. Possible values are `Alert`, `AppCenterError`, `ComputerGroup`, `InsightsMetrics`, `Operation` and `Usage`. Changing this forces a new Log Analytics Workspace Table Microsoft to be created.
   late final pulumi.Output<String> name;
+
   /// The table retention in days, between `4` and `730`.
   ///
   /// &gt; **Note:** `retentionInDays` must be less than or equal to `totalRetentionInDays`.
   late final pulumi.Output<int?> retentionInDays;
+
   /// The list of solutions associated with this table.
   late final pulumi.Output<List<String>> solutions;
+
   /// A `standardColumn` block as defined below.
-  late final pulumi.Output<List<WorkspaceTableMicrosoftStandardColumn>> standardColumns;
+  late final pulumi.Output<List<WorkspaceTableMicrosoftStandardColumn>>
+  standardColumns;
+
   /// The table total retention in days, between `4` and `4383`.
   late final pulumi.Output<int?> totalRetentionInDays;
+
   /// The ID of the Log Analytics Workspace. Changing this forces a new Log Analytics Workspace Table Microsoft to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -262,19 +273,50 @@ class WorkspaceTableMicrosoft extends pulumi.CustomResource {
     WorkspaceTableMicrosoftArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/workspaceTableMicrosoft:WorkspaceTableMicrosoft',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftColumn>(guardedValue, (value) => WorkspaceTableMicrosoftColumn.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:loganalytics/workspaceTableMicrosoft:WorkspaceTableMicrosoft',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableMicrosoftColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftStandardColumn>(guardedValue, (value) => WorkspaceTableMicrosoftStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableMicrosoftStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -298,19 +340,50 @@ class WorkspaceTableMicrosoft extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/workspaceTableMicrosoft:WorkspaceTableMicrosoft',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftColumn>(guardedValue, (value) => WorkspaceTableMicrosoftColumn.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:loganalytics/workspaceTableMicrosoft:WorkspaceTableMicrosoft',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableMicrosoftColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftStandardColumn>(guardedValue, (value) => WorkspaceTableMicrosoftStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableMicrosoftStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -324,14 +397,45 @@ class WorkspaceTableMicrosoft extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftColumn>(guardedValue, (value) => WorkspaceTableMicrosoftColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    columns = registerOutput<List<WorkspaceTableMicrosoftColumn>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkspaceTableMicrosoftColumn.fromMap,
+        ),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    solutions = registerOutput<List<String>>('solutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standardColumns = registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>('standardColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceTableMicrosoftStandardColumn>(guardedValue, (value) => WorkspaceTableMicrosoftStandardColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    solutions = registerOutput<List<String>>(
+      'solutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standardColumns =
+        registerOutput<List<WorkspaceTableMicrosoftStandardColumn>>(
+          'standardColumns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceTableMicrosoftStandardColumn.fromMap,
+            ),
+          ),
+        );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
     workspaceId = registerOutput<String>('workspaceId');
   }

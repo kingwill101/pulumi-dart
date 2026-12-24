@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Custom domain of app resource payload.
-class CustomDomainProperties {
+class const CustomDomainProperties({
   /// The bound certificate name of domain.
-  final pulumi.Input<String?>? certName;
+  final pulumi.Input<String?>? certName,
+
   /// The thumbprint of bound certificate.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [CustomDomainProperties].
-  /// [certName] The bound certificate name of domain.
-  /// [thumbprint] The thumbprint of bound certificate.
-  const CustomDomainProperties({
-    this.certName,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certName': ?certName,
-      'thumbprint': ?thumbprint,
-    };
+    return <String, dynamic>{'certName': ?certName, 'thumbprint': ?thumbprint};
   }
 
-  factory CustomDomainProperties.fromMap(Map<String, dynamic> map) {
-    return CustomDomainProperties(
-      certName: (() { final guardedValue = map['certName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certName: pulumi.decodeOptionalInput(
+        map['certName'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

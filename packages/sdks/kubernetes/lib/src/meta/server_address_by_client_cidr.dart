@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
-class ServerAddressByClientCIDR {
+class const ServerAddressByClientCIDR({
   /// The CIDR with which clients can match their IP to figure out the server address that they should use.
-  final pulumi.Input<String> clientCIDR;
+  required final pulumi.Input<String> clientCIDR,
+
   /// Address of this server, suitable for a client that matches the above CIDR. This can be a hostname, hostname:port, IP or IP:port.
-  final pulumi.Input<String> serverAddress;
-
-  /// Creates a new [ServerAddressByClientCIDR].
-  /// [clientCIDR] The CIDR with which clients can match their IP to figure out the server address that they should use.
-  /// [serverAddress] Address of this server, suitable for a client that matches the above CIDR. This can be a hostname, hostname:port, IP or IP:port.
-  const ServerAddressByClientCIDR({
-    required this.clientCIDR,
-    required this.serverAddress,
-  });
-
+  required final pulumi.Input<String> serverAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientCIDR': clientCIDR,
@@ -24,10 +17,13 @@ class ServerAddressByClientCIDR {
     };
   }
 
-  factory ServerAddressByClientCIDR.fromMap(Map<String, dynamic> map) {
-    return ServerAddressByClientCIDR(
-      clientCIDR: pulumi.Input.fromValue(map['clientCIDR'] as String),
-      serverAddress: pulumi.Input.fromValue(map['serverAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientCIDR: pulumi.decodeInput(map['clientCIDR'], pulumi.decodeString),
+      serverAddress: pulumi.decodeInput(
+        map['serverAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

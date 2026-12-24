@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auth_policy_definition.dart';
 import 'oidc_issuer_args.dart';
 
@@ -21,14 +22,19 @@ import 'oidc_issuer_args.dart';
 class OidcIssuer extends pulumi.CustomResource {
   /// The maximum duration of the Pulumi access token working after an exchange, specified in seconds.
   late final pulumi.Output<int?> maxExpirationSeconds;
+
   /// Issuer name, up to 255 characters. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
   late final pulumi.Output<String> name;
+
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
   late final pulumi.Output<List<AuthPolicyDefinition>> policies;
+
   /// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
   late final pulumi.Output<List<String>> thumbprints;
+
   /// The OIDC issuer URL.
   late final pulumi.Output<String> url;
 
@@ -41,16 +47,29 @@ class OidcIssuer extends pulumi.CustomResource {
     OidcIssuerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:OidcIssuer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organization', 'url']).merge(options),
-        ) {
+         'pulumiservice:index:OidcIssuer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(replaceOnChanges: ['organization', 'url'])
+             .merge(options),
+       ) {
     maxExpirationSeconds = registerOutput<int?>('maxExpirationSeconds');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    policies = registerOutput<List<AuthPolicyDefinition>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthPolicyDefinition>(guardedValue, (value) => AuthPolicyDefinition.fromMap((value as Map).cast<String, dynamic>())); });
-    thumbprints = registerOutput<List<String>>('thumbprints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policies = registerOutput<List<AuthPolicyDefinition>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AuthPolicyDefinition.fromMap),
+      ),
+    );
+    thumbprints = registerOutput<List<String>>(
+      'thumbprints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
   }
 
@@ -64,10 +83,22 @@ class OidcIssuer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     maxExpirationSeconds = registerOutput<int?>('maxExpirationSeconds');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    policies = registerOutput<List<AuthPolicyDefinition>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AuthPolicyDefinition>(guardedValue, (value) => AuthPolicyDefinition.fromMap((value as Map).cast<String, dynamic>())); });
-    thumbprints = registerOutput<List<String>>('thumbprints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policies = registerOutput<List<AuthPolicyDefinition>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AuthPolicyDefinition.fromMap),
+      ),
+    );
+    thumbprints = registerOutput<List<String>>(
+      'thumbprints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
   }
 }

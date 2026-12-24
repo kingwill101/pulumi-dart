@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'system_data_response.dart';
 
@@ -7,40 +9,58 @@ import 'system_data_response.dart';
 class GetL2NetworkResult {
   /// The list of resource IDs for the other Microsoft.NetworkCloud resources that have attached this network.
   final List<String>? associatedResourceIds;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The resource ID of the Network Cloud cluster this L2 network is associated with.
   final String? clusterId;
+
   /// The more detailed status of the L2 network.
   final String? detailedStatus;
+
   /// The descriptive message about the current detailed status.
   final String? detailedStatusMessage;
+
   /// Resource ETag.
   final String? etag;
+
   /// The extended location of the cluster associated with the resource.
   final ExtendedLocationResponse? extendedLocation;
+
   /// Field Deprecated. These fields will be empty/omitted. The list of Hybrid AKS cluster resource ID(s) that are associated with this L2 network.
   final List<String>? hybridAksClustersAssociatedIds;
+
   /// Field Deprecated. The field was previously optional, now it will have no defined behavior and will be ignored. The network plugin type for Hybrid AKS.
   final String? hybridAksPluginType;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The default interface name for this L2 network in the virtual machine. This name can be overridden by the name supplied in the network attachment configuration of that virtual machine.
   final String? interfaceName;
+
   /// The resource ID of the Network Fabric l2IsolationDomain.
   final String? l2IsolationDomainId;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// The name of the resource
   final String? name;
+
   /// The provisioning state of the L2 network.
   final String? provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Field Deprecated. These fields will be empty/omitted. The list of virtual machine resource ID(s), excluding any Hybrid AKS virtual machines, that are currently using this L2 network.
   final List<String>? virtualMachinesAssociatedIds;
 
@@ -64,7 +84,7 @@ class GetL2NetworkResult {
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [virtualMachinesAssociatedIds] Field Deprecated. These fields will be empty/omitted. The list of virtual machine resource ID(s), excluding any Hybrid AKS virtual machines, that are currently using this L2 network.
-  GetL2NetworkResult({
+  new({
     this.associatedResourceIds,
     this.azureApiVersion,
     this.clusterId,
@@ -110,27 +130,66 @@ class GetL2NetworkResult {
     };
   }
 
-  factory GetL2NetworkResult.fromMap(Map<String, dynamic> map) {
-    return GetL2NetworkResult(
-      associatedResourceIds: (() { final guardedValue = map['associatedResourceIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      detailedStatus: (() { final guardedValue = map['detailedStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      detailedStatusMessage: (() { final guardedValue = map['detailedStatusMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      hybridAksClustersAssociatedIds: (() { final guardedValue = map['hybridAksClustersAssociatedIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      hybridAksPluginType: (() { final guardedValue = map['hybridAksPluginType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      interfaceName: (() { final guardedValue = map['interfaceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      l2IsolationDomainId: (() { final guardedValue = map['l2IsolationDomainId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualMachinesAssociatedIds: (() { final guardedValue = map['virtualMachinesAssociatedIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedResourceIds: pulumi.decodeOptional(
+        map['associatedResourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clusterId: pulumi.decodeOptional(map['clusterId'], pulumi.decodeString),
+      detailedStatus: pulumi.decodeOptional(
+        map['detailedStatus'],
+        pulumi.decodeString,
+      ),
+      detailedStatusMessage: pulumi.decodeOptional(
+        map['detailedStatusMessage'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      extendedLocation: pulumi.decodeNullableObject(
+        map['extendedLocation'],
+        ExtendedLocationResponse.fromMap,
+      ),
+      hybridAksClustersAssociatedIds: pulumi.decodeOptional(
+        map['hybridAksClustersAssociatedIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hybridAksPluginType: pulumi.decodeOptional(
+        map['hybridAksPluginType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      interfaceName: pulumi.decodeOptional(
+        map['interfaceName'],
+        pulumi.decodeString,
+      ),
+      l2IsolationDomainId: pulumi.decodeOptional(
+        map['l2IsolationDomainId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualMachinesAssociatedIds: pulumi.decodeOptional(
+        map['virtualMachinesAssociatedIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL managed instance assessment settings.
-class SqlMiSettings {
+class const SqlMiSettings({
   /// Gets or sets the azure PAAS SQL instance type.
-  final pulumi.Input<dynamic>? azureSqlInstanceType;
+  final pulumi.Input<dynamic>? azureSqlInstanceType,
+
   /// Gets or sets the azure SQL service tier.
-  final pulumi.Input<dynamic>? azureSqlServiceTier;
-
-  /// Creates a new [SqlMiSettings].
-  /// [azureSqlInstanceType] Gets or sets the azure PAAS SQL instance type.
-  /// [azureSqlServiceTier] Gets or sets the azure SQL service tier.
-  const SqlMiSettings({
-    this.azureSqlInstanceType,
-    this.azureSqlServiceTier,
-  });
-
+  final pulumi.Input<dynamic>? azureSqlServiceTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureSqlInstanceType': ?azureSqlInstanceType,
@@ -24,10 +17,16 @@ class SqlMiSettings {
     };
   }
 
-  factory SqlMiSettings.fromMap(Map<String, dynamic> map) {
-    return SqlMiSettings(
-      azureSqlInstanceType: (() { final guardedValue = map['azureSqlInstanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      azureSqlServiceTier: (() { final guardedValue = map['azureSqlServiceTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureSqlInstanceType: pulumi.decodeOptionalInput(
+        map['azureSqlInstanceType'],
+        (value) => value,
+      ),
+      azureSqlServiceTier: pulumi.decodeOptionalInput(
+        map['azureSqlServiceTier'],
+        (value) => value,
+      ),
     );
   }
 }

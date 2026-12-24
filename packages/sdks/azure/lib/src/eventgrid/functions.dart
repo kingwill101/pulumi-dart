@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_args.dart';
 import 'get_domain_result.dart';
 import 'get_domain_topic_args.dart';
@@ -163,11 +164,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getDomain:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getDomain:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventGrid Domain Topic
@@ -307,11 +310,13 @@ pulumi.Output<GetDomainTopicResult> getDomainTopicOutput(
   GetDomainTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getDomainTopic:getDomainTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getDomainTopic:getDomainTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainTopicResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Event Grid Partner Namespace
@@ -465,11 +470,13 @@ pulumi.Output<GetPartnerNamespaceResult> getPartnerNamespaceOutput(
   GetPartnerNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getPartnerNamespace:getPartnerNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getPartnerNamespace:getPartnerNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerNamespaceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventGrid Partner Registration
@@ -623,11 +630,13 @@ pulumi.Output<GetPartnerRegistrationResult> getPartnerRegistrationOutput(
   GetPartnerRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getPartnerRegistration:getPartnerRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getPartnerRegistration:getPartnerRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerRegistrationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Event Grid System Topic
@@ -767,11 +776,13 @@ pulumi.Output<GetSystemTopicResult> getSystemTopicOutput(
   GetSystemTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getSystemTopic:getSystemTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSystemTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getSystemTopic:getSystemTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSystemTopicResult.fromMap);
 }
 
 /// Use this data source to access information about an existing EventGrid Topic
@@ -911,9 +922,11 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:eventgrid/getTopic:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:eventgrid/getTopic:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }

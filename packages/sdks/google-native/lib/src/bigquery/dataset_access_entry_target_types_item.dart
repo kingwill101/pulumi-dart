@@ -1,20 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum DatasetAccessEntryTargetTypesItem implements pulumi.PulumiEnum<String> {
+enum DatasetAccessEntryTargetTypesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   targetTypeUnspecified("TARGET_TYPE_UNSPECIFIED"),
   views("VIEWS"),
   routines("ROUTINES");
 
-  const DatasetAccessEntryTargetTypesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatasetAccessEntryTargetTypesItem fromValue(String value) {
-    for (final item in DatasetAccessEntryTargetTypesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatasetAccessEntryTargetTypesItem value: $value');
-  }
+  static DatasetAccessEntryTargetTypesItem fromValue(String value) =>
+      switch (value) {
+        "TARGET_TYPE_UNSPECIFIED" => .targetTypeUnspecified,
+        "VIEWS" => .views,
+        "ROUTINES" => .routines,
+        _ => throw ArgumentError(
+          'Unknown DatasetAccessEntryTargetTypesItem value: $value',
+        ),
+      };
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// String/text values.
-class GoogleCloudContentwarehouseV1TextArray {
+class const GoogleCloudContentwarehouseV1TextArray({
   /// List of text values.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [GoogleCloudContentwarehouseV1TextArray].
-  /// [values] List of text values.
-  const GoogleCloudContentwarehouseV1TextArray({
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': ?values,
-    };
+    return <String, dynamic>{'values': ?values};
   }
 
-  factory GoogleCloudContentwarehouseV1TextArray.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContentwarehouseV1TextArray(
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscoverySource.
 /// {@endtemplate}
 /// {@macro pulumi_dependencymap_get_discovery_source_args_doc}
-class GetDiscoverySourceArgs {
+class const GetDiscoverySourceArgs({
   /// Maps resource name
-  final pulumi.Input<String> mapName;
+  required final pulumi.Input<String> mapName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// discovery source resource
-  final pulumi.Input<String> sourceName;
-
-  /// Creates a new [GetDiscoverySourceArgs].
-  /// [mapName] Maps resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sourceName] discovery source resource
-  const GetDiscoverySourceArgs({
-    required this.mapName,
-    required this.resourceGroupName,
-    required this.sourceName,
-  });
-
+  required final pulumi.Input<String> sourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mapName': mapName,
@@ -32,11 +24,14 @@ class GetDiscoverySourceArgs {
     };
   }
 
-  factory GetDiscoverySourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscoverySourceArgs(
-      mapName: pulumi.Input.fromValue(map['mapName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sourceName: pulumi.Input.fromValue(map['sourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mapName: pulumi.decodeInput(map['mapName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sourceName: pulumi.decodeInput(map['sourceName'], pulumi.decodeString),
     );
   }
 }

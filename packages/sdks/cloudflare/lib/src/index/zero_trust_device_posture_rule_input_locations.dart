@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDevicePostureRuleInputLocations {
+class const ZeroTrustDevicePostureRuleInputLocations({
   /// List of paths to check for client certificate on linux.
-  final pulumi.Input<List<String>?>? paths;
+  final pulumi.Input<List<String>?>? paths,
+
   /// List of trust stores to check for client certificate.
-  final pulumi.Input<List<String>?>? trustStores;
-
-  /// Creates a new [ZeroTrustDevicePostureRuleInputLocations].
-  /// [paths] List of paths to check for client certificate on linux.
-  /// [trustStores] List of trust stores to check for client certificate.
-  const ZeroTrustDevicePostureRuleInputLocations({
-    this.paths,
-    this.trustStores,
-  });
-
+  final pulumi.Input<List<String>?>? trustStores,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'paths': ?paths,
-      'trustStores': ?trustStores,
-    };
+    return <String, dynamic>{'paths': ?paths, 'trustStores': ?trustStores};
   }
 
-  factory ZeroTrustDevicePostureRuleInputLocations.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDevicePostureRuleInputLocations(
-      paths: (() { final guardedValue = map['paths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      trustStores: (() { final guardedValue = map['trustStores']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      paths: pulumi.decodeOptionalInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      trustStores: pulumi.decodeOptionalInput(
+        map['trustStores'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

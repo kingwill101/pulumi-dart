@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_pool_args.dart';
 import 'worker_pool_binary_authorization.dart';
 import 'worker_pool_condition.dart';
@@ -4354,22 +4355,30 @@ class WorkerPool extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Settings for the Binary Authorization feature.
   /// Structure is documented below.
   late final pulumi.Output<WorkerPoolBinaryAuthorization?> binaryAuthorization;
+
   /// Arbitrary identifier for the API client.
   late final pulumi.Output<String?> client;
+
   /// Arbitrary version identifier for the API client.
   late final pulumi.Output<String?> clientVersion;
+
   /// The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the WorkerPool does not reach its Serving state. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkerPoolCondition>> conditions;
+
   /// The creation time.
   late final pulumi.Output<String> createTime;
+
   /// Email address of the authenticated creator.
   late final pulumi.Output<String> creator;
+
   /// The deletion time.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -4377,6 +4386,7 @@ class WorkerPool extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the service. Defaults to true.
   /// When a`terraform destroy` or `pulumi up` would delete the service,
   /// the command will fail if this field is not set to false in Terraform state.
@@ -4384,24 +4394,34 @@ class WorkerPool extends pulumi.CustomResource {
   /// or `terraform destroy` that would delete the WorkerPool will fail.
   /// When the field is set to false, deleting the WorkerPool is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// User-provided description of the WorkerPool. This field currently has a 512-character limit.
   late final pulumi.Output<String?> description;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.
   late final pulumi.Output<String> etag;
+
   /// For a deleted resource, the time after which it will be permanently deleted.
   late final pulumi.Output<String> expireTime;
+
   /// A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
   late final pulumi.Output<String> generation;
+
   /// Detailed status information for corresponding instance splits. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkerPoolInstanceSplitStatus>> instanceSplitStatuses;
+  late final pulumi.Output<List<WorkerPoolInstanceSplitStatus>>
+  instanceSplitStatuses;
+
   /// Specifies how to distribute instances over a collection of Revisions belonging to the WorkerPool. If instance split is empty or not provided, defaults to 100% instances assigned to the latest Ready Revision.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkerPoolInstanceSplit>> instanceSplits;
+
   /// Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component,
   /// environment, state, etc. For more information, visit https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels.
   /// Cloud Run API v2 does not support labels with  `run.googleapis.com`, `cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev` namespaces, and they will be rejected.
@@ -4409,45 +4429,61 @@ class WorkerPool extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Email address of the last authenticated modifier.
   late final pulumi.Output<String> lastModifier;
+
   /// Name of the last created revision. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   late final pulumi.Output<String> latestCreatedRevision;
+
   /// Name of the latest revision that is serving traffic. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   late final pulumi.Output<String> latestReadyRevision;
+
   /// The launch stage as defined by [Google Cloud Platform Launch Stages](https://cloud.google.com/products#product-launch-stages). Cloud Run supports ALPHA, BETA, and GA.
   /// If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features.
   /// For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output.
   /// Possible values are: `UNIMPLEMENTED`, `PRELAUNCH`, `EARLY_ACCESS`, `ALPHA`, `BETA`, `GA`, `DEPRECATED`.
   late final pulumi.Output<String> launchStage;
+
   /// The location of the cloud run worker pool
   late final pulumi.Output<String> location;
+
   /// Name of the WorkerPool.
   late final pulumi.Output<String> name;
+
   /// The generation of this WorkerPool currently serving traffic. See comments in reconciling for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
   late final pulumi.Output<String> observedGeneration;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Returns true if the WorkerPool is currently being acted upon by the system to bring it into the desired state.
   /// When a new WorkerPool is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the WorkerPool to the desired serving state. This process is called reconciliation. While reconciliation is in process, observedGeneration, latest_ready_revison, trafficStatuses, and uri will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the serving state matches the WorkerPool, or there was an error, and reconciliation failed. This state can be found in terminalCondition.state.
   /// If reconciliation succeeded, the following fields will match: traffic and trafficStatuses, observedGeneration and generation, latestReadyRevision and latestCreatedRevision.
   /// If reconciliation failed, trafficStatuses, observedGeneration, and latestReadyRevision will have the state of the last serving revision, or empty for newly created WorkerPools. Additional information on the failure can be found in terminalCondition and conditions.
   late final pulumi.Output<bool> reconciling;
+
   /// Scaling settings that apply to the worker pool.
   /// Structure is documented below.
   late final pulumi.Output<WorkerPoolScaling> scaling;
+
   /// The template used to create revisions for this WorkerPool.
   /// Structure is documented below.
   late final pulumi.Output<WorkerPoolTemplate> template;
+
   /// The Condition of this WorkerPool, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkerPoolTerminalCondition>> terminalConditions;
+  late final pulumi.Output<List<WorkerPoolTerminalCondition>>
+  terminalConditions;
+
   /// Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted.
   late final pulumi.Output<String> uid;
+
   /// The last-modified time.
   late final pulumi.Output<String> updateTime;
 
@@ -4460,31 +4496,84 @@ class WorkerPool extends pulumi.CustomResource {
     WorkerPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrunv2/workerPool:WorkerPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudrunv2/workerPool:WorkerPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolBinaryAuthorization.fromMap,
+      ),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<WorkerPoolCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolCondition>(guardedValue, (value) => WorkerPoolCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<WorkerPoolCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerPoolCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     generation = registerOutput<String>('generation');
-    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>('instanceSplitStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplitStatus>(guardedValue, (value) => WorkerPoolInstanceSplitStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>('instanceSplits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplit>(guardedValue, (value) => WorkerPoolInstanceSplit.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>(
+      'instanceSplitStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerPoolInstanceSplitStatus.fromMap,
+        ),
+      ),
+    );
+    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>(
+      'instanceSplits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolInstanceSplit.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
@@ -4493,11 +4582,33 @@ class WorkerPool extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<WorkerPoolScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    template = registerOutput<WorkerPoolTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolTerminalCondition>(guardedValue, (value) => WorkerPoolTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    scaling = registerOutput<WorkerPoolScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolScaling.fromMap),
+    );
+    template = registerOutput<WorkerPoolTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolTerminalCondition.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -4521,30 +4632,83 @@ class WorkerPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrunv2/workerPool:WorkerPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudrunv2/workerPool:WorkerPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolBinaryAuthorization.fromMap,
+      ),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<WorkerPoolCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolCondition>(guardedValue, (value) => WorkerPoolCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<WorkerPoolCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerPoolCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     generation = registerOutput<String>('generation');
-    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>('instanceSplitStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplitStatus>(guardedValue, (value) => WorkerPoolInstanceSplitStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>('instanceSplits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplit>(guardedValue, (value) => WorkerPoolInstanceSplit.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>(
+      'instanceSplitStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerPoolInstanceSplitStatus.fromMap,
+        ),
+      ),
+    );
+    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>(
+      'instanceSplits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolInstanceSplit.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
@@ -4553,11 +4717,33 @@ class WorkerPool extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<WorkerPoolScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    template = registerOutput<WorkerPoolTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolTerminalCondition>(guardedValue, (value) => WorkerPoolTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    scaling = registerOutput<WorkerPoolScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolScaling.fromMap),
+    );
+    template = registerOutput<WorkerPoolTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolTerminalCondition.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -4569,41 +4755,116 @@ class WorkerPool extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<WorkerPoolBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerPoolBinaryAuthorization.fromMap,
+      ),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<WorkerPoolCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolCondition>(guardedValue, (value) => WorkerPoolCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<WorkerPoolCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerPoolCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     generation = registerOutput<String>('generation');
-    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>('instanceSplitStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplitStatus>(guardedValue, (value) => WorkerPoolInstanceSplitStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>('instanceSplits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolInstanceSplit>(guardedValue, (value) => WorkerPoolInstanceSplit.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceSplitStatuses = registerOutput<List<WorkerPoolInstanceSplitStatus>>(
+      'instanceSplitStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerPoolInstanceSplitStatus.fromMap,
+        ),
+      ),
+    );
+    instanceSplits = registerOutput<List<WorkerPoolInstanceSplit>>(
+      'instanceSplits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolInstanceSplit.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
     launchStage = registerOutput<String>('launchStage');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<WorkerPoolScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    template = registerOutput<WorkerPoolTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPoolTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerPoolTerminalCondition>(guardedValue, (value) => WorkerPoolTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    scaling = registerOutput<WorkerPoolScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolScaling.fromMap),
+    );
+    template = registerOutput<WorkerPoolTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPoolTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<WorkerPoolTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerPoolTerminalCondition.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

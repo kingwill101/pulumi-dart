@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_user_args.dart';
 import 'local_user_permission_scope.dart';
 import 'local_user_ssh_authorized_key.dart';
@@ -442,20 +443,28 @@ import 'local_user_state.dart';
 class LocalUser extends pulumi.CustomResource {
   /// The home directory of the Storage Account Local User.
   late final pulumi.Output<String?> homeDirectory;
+
   /// The name which should be used for this Storage Account Local User. Changing this forces a new Storage Account Local User to be created.
   late final pulumi.Output<String> name;
+
   /// The value of the password, which is only available when `sshPasswordEnabled` is set to `true`.
   late final pulumi.Output<String> password;
+
   /// One or more `permissionScope` blocks as defined below.
   late final pulumi.Output<List<LocalUserPermissionScope>?> permissionScopes;
+
   /// The unique Security Identifier of this Storage Account Local User.
   late final pulumi.Output<String> sid;
+
   /// One or more `sshAuthorizedKey` blocks as defined below.
   late final pulumi.Output<List<LocalUserSshAuthorizedKey>?> sshAuthorizedKeys;
+
   /// Specifies whether SSH Key Authentication is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> sshKeyEnabled;
+
   /// Specifies whether SSH Password Authentication is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> sshPasswordEnabled;
+
   /// The ID of the Storage Account that this Storage Account Local User resides in. Changing this forces a new Storage Account Local User to be created.
   late final pulumi.Output<String> storageAccountId;
 
@@ -468,18 +477,32 @@ class LocalUser extends pulumi.CustomResource {
     LocalUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/localUser:LocalUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password', 'sid'],
-        ) {
+         'azure:storage/localUser:LocalUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password', 'sid'],
+       ) {
     homeDirectory = registerOutput<String?>('homeDirectory');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>('permissionScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserPermissionScope>(guardedValue, (value) => LocalUserPermissionScope.fromMap((value as Map).cast<String, dynamic>())); });
+    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>(
+      'permissionScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserPermissionScope.fromMap),
+      ),
+    );
     sid = registerOutput<String>('sid', isSecret: true);
-    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>('sshAuthorizedKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserSshAuthorizedKey>(guardedValue, (value) => LocalUserSshAuthorizedKey.fromMap((value as Map).cast<String, dynamic>())); });
+    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>(
+      'sshAuthorizedKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserSshAuthorizedKey.fromMap),
+      ),
+    );
     sshKeyEnabled = registerOutput<bool?>('sshKeyEnabled');
     sshPasswordEnabled = registerOutput<bool?>('sshPasswordEnabled');
     storageAccountId = registerOutput<String>('storageAccountId');
@@ -504,17 +527,31 @@ class LocalUser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/localUser:LocalUser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/localUser:LocalUser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     homeDirectory = registerOutput<String?>('homeDirectory');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>('permissionScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserPermissionScope>(guardedValue, (value) => LocalUserPermissionScope.fromMap((value as Map).cast<String, dynamic>())); });
+    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>(
+      'permissionScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserPermissionScope.fromMap),
+      ),
+    );
     sid = registerOutput<String>('sid', isSecret: true);
-    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>('sshAuthorizedKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserSshAuthorizedKey>(guardedValue, (value) => LocalUserSshAuthorizedKey.fromMap((value as Map).cast<String, dynamic>())); });
+    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>(
+      'sshAuthorizedKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserSshAuthorizedKey.fromMap),
+      ),
+    );
     sshKeyEnabled = registerOutput<bool?>('sshKeyEnabled');
     sshPasswordEnabled = registerOutput<bool?>('sshPasswordEnabled');
     storageAccountId = registerOutput<String>('storageAccountId');
@@ -527,15 +564,29 @@ class LocalUser extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password', 'sid'],
+        additionalSecretOutputs: const ['password', 'sid'],
         isResourceReference: true,
       ) {
     homeDirectory = registerOutput<String?>('homeDirectory');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>('permissionScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserPermissionScope>(guardedValue, (value) => LocalUserPermissionScope.fromMap((value as Map).cast<String, dynamic>())); });
+    permissionScopes = registerOutput<List<LocalUserPermissionScope>?>(
+      'permissionScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserPermissionScope.fromMap),
+      ),
+    );
     sid = registerOutput<String>('sid', isSecret: true);
-    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>('sshAuthorizedKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LocalUserSshAuthorizedKey>(guardedValue, (value) => LocalUserSshAuthorizedKey.fromMap((value as Map).cast<String, dynamic>())); });
+    sshAuthorizedKeys = registerOutput<List<LocalUserSshAuthorizedKey>?>(
+      'sshAuthorizedKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LocalUserSshAuthorizedKey.fromMap),
+      ),
+    );
     sshKeyEnabled = registerOutput<bool?>('sshKeyEnabled');
     sshPasswordEnabled = registerOutput<bool?>('sshPasswordEnabled');
     storageAccountId = registerOutput<String>('storageAccountId');

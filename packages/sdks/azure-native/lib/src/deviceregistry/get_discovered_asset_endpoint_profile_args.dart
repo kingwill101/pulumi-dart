@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscoveredAssetEndpointProfile.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_get_discovered_asset_endpoint_profile_args_doc}
-class GetDiscoveredAssetEndpointProfileArgs {
+class const GetDiscoveredAssetEndpointProfileArgs({
   /// Discovered Asset Endpoint Profile name parameter.
-  final pulumi.Input<String> discoveredAssetEndpointProfileName;
+  required final pulumi.Input<String> discoveredAssetEndpointProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiscoveredAssetEndpointProfileArgs].
-  /// [discoveredAssetEndpointProfileName] Discovered Asset Endpoint Profile name parameter.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiscoveredAssetEndpointProfileArgs({
-    required this.discoveredAssetEndpointProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoveredAssetEndpointProfileName': discoveredAssetEndpointProfileName,
@@ -27,10 +20,16 @@ class GetDiscoveredAssetEndpointProfileArgs {
     };
   }
 
-  factory GetDiscoveredAssetEndpointProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscoveredAssetEndpointProfileArgs(
-      discoveredAssetEndpointProfileName: pulumi.Input.fromValue(map['discoveredAssetEndpointProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoveredAssetEndpointProfileName: pulumi.decodeInput(
+        map['discoveredAssetEndpointProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

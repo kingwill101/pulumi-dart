@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RouteFilterRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_route_filter_rule_args_doc}
-class RouteFilterRuleArgs {
+class const RouteFilterRuleArgs({
   /// The access type of the rule.
-  final pulumi.Input<dynamic> access;
+  required final pulumi.Input<dynamic> access,
+
   /// The collection for bgp community values to filter on. e.g. ['12076:5010','12076:5020'].
-  final pulumi.Input<List<String>> communities;
+  required final pulumi.Input<List<String>> communities,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the route filter.
-  final pulumi.Input<String> routeFilterName;
+  required final pulumi.Input<String> routeFilterName,
+
   /// The rule type of the rule.
-  final pulumi.Input<dynamic> routeFilterRuleType;
+  required final pulumi.Input<dynamic> routeFilterRuleType,
+
   /// The name of the route filter rule.
-  final pulumi.Input<String?>? ruleName;
-
-  /// Creates a new [RouteFilterRuleArgs].
-  /// [access] The access type of the rule.
-  /// [communities] The collection for bgp community values to filter on. e.g. ['12076:5010','12076:5020'].
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [resourceGroupName] The name of the resource group.
-  /// [routeFilterName] The name of the route filter.
-  /// [routeFilterRuleType] The rule type of the rule.
-  /// [ruleName] The name of the route filter rule.
-  const RouteFilterRuleArgs({
-    required this.access,
-    required this.communities,
-    this.id,
-    this.location,
-    this.name,
-    required this.resourceGroupName,
-    required this.routeFilterName,
-    required this.routeFilterRuleType,
-    this.ruleName,
-  });
-
+  final pulumi.Input<String?>? ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'access': access,
@@ -62,17 +48,35 @@ class RouteFilterRuleArgs {
     };
   }
 
-  factory RouteFilterRuleArgs.fromMap(Map<String, dynamic> map) {
-    return RouteFilterRuleArgs(
-      access: pulumi.Input.fromValue(map['access']),
-      communities: pulumi.Input.fromValue((map['communities'] as List).cast<String>()),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeFilterName: pulumi.Input.fromValue(map['routeFilterName'] as String),
-      routeFilterRuleType: pulumi.Input.fromValue(map['routeFilterRuleType']),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      access: pulumi.decodeInput(map['access'], (value) => value),
+      communities: pulumi.decodeInput(
+        map['communities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeFilterName: pulumi.decodeInput(
+        map['routeFilterName'],
+        pulumi.decodeString,
+      ),
+      routeFilterRuleType: pulumi.decodeInput(
+        map['routeFilterRuleType'],
+        (value) => value,
+      ),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

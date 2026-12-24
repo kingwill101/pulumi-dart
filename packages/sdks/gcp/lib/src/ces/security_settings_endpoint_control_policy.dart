@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecuritySettingsEndpointControlPolicy {
+class const SecuritySettingsEndpointControlPolicy({
   /// Optional. The allowed HTTP(s) origins that tools in the App are able to directly call.
-  final pulumi.Input<List<String>?>? allowedOrigins;
+  final pulumi.Input<List<String>?>? allowedOrigins,
+
   /// Optional. The scope in which this policy's allowedOrigins list is enforced.
   /// Possible values are: `ENFORCEMENT_SCOPE_UNSPECIFIED`, `VPCSC_ONLY`, `ALWAYS`.
-  final pulumi.Input<String?>? enforcementScope;
-
-  /// Creates a new [SecuritySettingsEndpointControlPolicy].
-  /// [allowedOrigins] Optional. The allowed HTTP(s) origins that tools in the App are able to directly call.
-  /// [enforcementScope] Optional. The scope in which this policy's allowedOrigins list is enforced.
-  const SecuritySettingsEndpointControlPolicy({
-    this.allowedOrigins,
-    this.enforcementScope,
-  });
-
+  final pulumi.Input<String?>? enforcementScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOrigins': ?allowedOrigins,
@@ -24,10 +17,16 @@ class SecuritySettingsEndpointControlPolicy {
     };
   }
 
-  factory SecuritySettingsEndpointControlPolicy.fromMap(Map<String, dynamic> map) {
-    return SecuritySettingsEndpointControlPolicy(
-      allowedOrigins: (() { final guardedValue = map['allowedOrigins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enforcementScope: (() { final guardedValue = map['enforcementScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeOptionalInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enforcementScope: pulumi.decodeOptionalInput(
+        map['enforcementScope'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

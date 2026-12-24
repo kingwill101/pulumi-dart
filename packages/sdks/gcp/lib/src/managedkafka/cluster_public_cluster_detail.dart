@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterPublicClusterDetail {
+class const ClusterPublicClusterDetail({
   /// (Output)
   /// DNS discovery records that resolve to all of the external IP addresses associated with the public cluster.
-  final pulumi.Input<List<String>?>? discoveryDnsRecords;
+  final pulumi.Input<List<String>?>? discoveryDnsRecords,
+
   /// (Output)
   /// All of the external IP addresses associated with the public cluster used for configuring egress firewall rules to a public cluster.
-  final pulumi.Input<List<String>?>? externalIpAddresses;
-
-  /// Creates a new [ClusterPublicClusterDetail].
-  /// [discoveryDnsRecords] (Output)
-  /// [externalIpAddresses] (Output)
-  const ClusterPublicClusterDetail({
-    this.discoveryDnsRecords,
-    this.externalIpAddresses,
-  });
-
+  final pulumi.Input<List<String>?>? externalIpAddresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoveryDnsRecords': ?discoveryDnsRecords,
@@ -25,10 +18,16 @@ class ClusterPublicClusterDetail {
     };
   }
 
-  factory ClusterPublicClusterDetail.fromMap(Map<String, dynamic> map) {
-    return ClusterPublicClusterDetail(
-      discoveryDnsRecords: (() { final guardedValue = map['discoveryDnsRecords']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      externalIpAddresses: (() { final guardedValue = map['externalIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoveryDnsRecords: pulumi.decodeOptionalInput(
+        map['discoveryDnsRecords'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      externalIpAddresses: pulumi.decodeOptionalInput(
+        map['externalIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

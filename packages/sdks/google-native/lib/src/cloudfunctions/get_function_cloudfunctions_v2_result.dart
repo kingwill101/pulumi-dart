@@ -1,70 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'build_config_response.dart';
 import 'event_trigger_response_cloudfunctions_v2.dart';
 import 'google_cloud_functions_v2_state_message_response.dart';
 import 'service_config_response.dart';
 
 /// Result data returned by getFunction.
-class GetFunctionCloudfunctionsV2Result {
+class const GetFunctionCloudfunctionsV2Result({
   /// Describes the Build step of the function that builds a container from the given source.
-  final BuildConfigResponse? buildConfig;
+  final BuildConfigResponse? buildConfig,
+
   /// User-provided description of a function.
-  final String? description;
+  final String? description,
+
   /// Describe whether the function is 1st Gen or 2nd Gen.
-  final String? environment;
+  final String? environment,
+
   /// An Eventarc trigger managed by Google Cloud Functions that fires events in response to a condition in another service.
-  final EventTriggerResponseCloudfunctionsV2? eventTrigger;
+  final EventTriggerResponseCloudfunctionsV2? eventTrigger,
+
   /// [Preview] Resource name of a KMS crypto key (managed by the user) used to encrypt/decrypt function resources. It must match the pattern `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`.
-  final String? kmsKeyName;
+  final String? kmsKeyName,
+
   /// Labels associated with this Cloud Function.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// A user-defined name of the function. Function names must be unique globally and match pattern `projects/*/locations/*/functions/*`
-  final String? name;
+  final String? name,
+
   /// Reserved for future use.
-  final bool? satisfiesPzs;
+  final bool? satisfiesPzs,
+
   /// Describes the Service being deployed. Currently deploys services to Cloud Run (fully managed).
-  final ServiceConfigResponse? serviceConfig;
+  final ServiceConfigResponse? serviceConfig,
+
   /// State of the function.
-  final String? state;
+  final String? state,
+
   /// State Messages for this Cloud Function.
-  final List<GoogleCloudFunctionsV2StateMessageResponse>? stateMessages;
+  final List<GoogleCloudFunctionsV2StateMessageResponse>? stateMessages,
+
   /// The last update timestamp of a Cloud Function.
-  final String? updateTime;
+  final String? updateTime,
+
   /// The deployed url for the function.
-  final String? url;
-
-  /// Creates a new [GetFunctionCloudfunctionsV2Result].
-  /// [buildConfig] Describes the Build step of the function that builds a container from the given source.
-  /// [description] User-provided description of a function.
-  /// [environment] Describe whether the function is 1st Gen or 2nd Gen.
-  /// [eventTrigger] An Eventarc trigger managed by Google Cloud Functions that fires events in response to a condition in another service.
-  /// [kmsKeyName] [Preview] Resource name of a KMS crypto key (managed by the user) used to encrypt/decrypt function resources. It must match the pattern `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`.
-  /// [labels] Labels associated with this Cloud Function.
-  /// [name] A user-defined name of the function. Function names must be unique globally and match pattern `projects/*/locations/*/functions/*`
-  /// [satisfiesPzs] Reserved for future use.
-  /// [serviceConfig] Describes the Service being deployed. Currently deploys services to Cloud Run (fully managed).
-  /// [state] State of the function.
-  /// [stateMessages] State Messages for this Cloud Function.
-  /// [updateTime] The last update timestamp of a Cloud Function.
-  /// [url] The deployed url for the function.
-  const GetFunctionCloudfunctionsV2Result({
-    this.buildConfig,
-    this.description,
-    this.environment,
-    this.eventTrigger,
-    this.kmsKeyName,
-    this.labels,
-    this.name,
-    this.satisfiesPzs,
-    this.serviceConfig,
-    this.state,
-    this.stateMessages,
-    this.updateTime,
-    this.url,
-  });
-
+  final String? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'buildConfig': ?buildConfig?.toMap(),
@@ -77,27 +60,61 @@ class GetFunctionCloudfunctionsV2Result {
       'satisfiesPzs': ?satisfiesPzs,
       'serviceConfig': ?serviceConfig?.toMap(),
       'state': ?state,
-      'stateMessages': ?(() { final guardedValue = stateMessages; if (guardedValue == null) return null; return pulumi.Input.encodeList<GoogleCloudFunctionsV2StateMessageResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'stateMessages': ?switch (stateMessages) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GoogleCloudFunctionsV2StateMessageResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'updateTime': ?updateTime,
       'url': ?url,
     };
   }
 
-  factory GetFunctionCloudfunctionsV2Result.fromMap(Map<String, dynamic> map) {
-    return GetFunctionCloudfunctionsV2Result(
-      buildConfig: (() { final guardedValue = map['buildConfig']; if (guardedValue == null) return null; return BuildConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventTrigger: (() { final guardedValue = map['eventTrigger']; if (guardedValue == null) return null; return EventTriggerResponseCloudfunctionsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      satisfiesPzs: (() { final guardedValue = map['satisfiesPzs']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      serviceConfig: (() { final guardedValue = map['serviceConfig']; if (guardedValue == null) return null; return ServiceConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stateMessages: (() { final guardedValue = map['stateMessages']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudFunctionsV2StateMessageResponse>(guardedValue, (value) => GoogleCloudFunctionsV2StateMessageResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildConfig: pulumi.decodeNullableObject(
+        map['buildConfig'],
+        BuildConfigResponse.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      environment: pulumi.decodeOptional(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      eventTrigger: pulumi.decodeNullableObject(
+        map['eventTrigger'],
+        EventTriggerResponseCloudfunctionsV2.fromMap,
+      ),
+      kmsKeyName: pulumi.decodeOptional(map['kmsKeyName'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      satisfiesPzs: pulumi.decodeOptional(
+        map['satisfiesPzs'],
+        pulumi.decodeBool,
+      ),
+      serviceConfig: pulumi.decodeNullableObject(
+        map['serviceConfig'],
+        ServiceConfigResponse.fromMap,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stateMessages: pulumi.decodeOptional(
+        map['stateMessages'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudFunctionsV2StateMessageResponse.fromMap,
+        ),
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
+      url: pulumi.decodeOptional(map['url'], pulumi.decodeString),
     );
   }
 }

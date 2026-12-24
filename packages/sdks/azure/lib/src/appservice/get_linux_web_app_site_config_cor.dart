@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppSiteConfigCor {
+class const GetLinuxWebAppSiteConfigCor({
   /// A list of origins that should be allowed to make cross-origin calls.
-  final pulumi.Input<List<String>> allowedOrigins;
+  required final pulumi.Input<List<String>> allowedOrigins,
+
   /// Whether CORS requests with credentials are allowed.
-  final pulumi.Input<bool> supportCredentials;
-
-  /// Creates a new [GetLinuxWebAppSiteConfigCor].
-  /// [allowedOrigins] A list of origins that should be allowed to make cross-origin calls.
-  /// [supportCredentials] Whether CORS requests with credentials are allowed.
-  const GetLinuxWebAppSiteConfigCor({
-    required this.allowedOrigins,
-    required this.supportCredentials,
-  });
-
+  required final pulumi.Input<bool> supportCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOrigins': allowedOrigins,
@@ -23,10 +16,16 @@ class GetLinuxWebAppSiteConfigCor {
     };
   }
 
-  factory GetLinuxWebAppSiteConfigCor.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppSiteConfigCor(
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
-      supportCredentials: pulumi.Input.fromValue(map['supportCredentials'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      supportCredentials: pulumi.decodeInput(
+        map['supportCredentials'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

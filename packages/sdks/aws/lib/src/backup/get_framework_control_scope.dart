@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrameworkControlScope {
+class const GetFrameworkControlScope({
   /// ID of the only AWS resource that you want your control scope to contain.
-  final pulumi.Input<List<String>> complianceResourceIds;
+  required final pulumi.Input<List<String>> complianceResourceIds,
+
   /// Whether the control scope includes one or more types of resources, such as EFS or RDS.
-  final pulumi.Input<List<String>> complianceResourceTypes;
+  required final pulumi.Input<List<String>> complianceResourceTypes,
+
   /// Tag key-value pair applied to those AWS resources that you want to trigger an evaluation for a rule. A maximum of one key-value pair can be provided.
-  final pulumi.Input<Map<String, String>> tags;
-
-  /// Creates a new [GetFrameworkControlScope].
-  /// [complianceResourceIds] ID of the only AWS resource that you want your control scope to contain.
-  /// [complianceResourceTypes] Whether the control scope includes one or more types of resources, such as EFS or RDS.
-  /// [tags] Tag key-value pair applied to those AWS resources that you want to trigger an evaluation for a rule. A maximum of one key-value pair can be provided.
-  const GetFrameworkControlScope({
-    required this.complianceResourceIds,
-    required this.complianceResourceTypes,
-    required this.tags,
-  });
-
+  required final pulumi.Input<Map<String, String>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'complianceResourceIds': complianceResourceIds,
@@ -28,11 +20,20 @@ class GetFrameworkControlScope {
     };
   }
 
-  factory GetFrameworkControlScope.fromMap(Map<String, dynamic> map) {
-    return GetFrameworkControlScope(
-      complianceResourceIds: pulumi.Input.fromValue((map['complianceResourceIds'] as List).cast<String>()),
-      complianceResourceTypes: pulumi.Input.fromValue((map['complianceResourceTypes'] as List).cast<String>()),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      complianceResourceIds: pulumi.decodeInput(
+        map['complianceResourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      complianceResourceTypes: pulumi.decodeInput(
+        map['complianceResourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

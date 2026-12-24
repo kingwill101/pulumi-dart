@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppDefaultChannelProfilePersonaProperty {
+class const AppVersionSnapshotAppDefaultChannelProfilePersonaProperty({
   /// (Output)
   /// The persona of the channel.
   /// Possible values:
   /// UNKNOWN
   /// CONCISE
   /// CHATTY
-  final pulumi.Input<String?>? persona;
-
-  /// Creates a new [AppVersionSnapshotAppDefaultChannelProfilePersonaProperty].
-  /// [persona] (Output)
-  const AppVersionSnapshotAppDefaultChannelProfilePersonaProperty({
-    this.persona,
-  });
-
+  final pulumi.Input<String?>? persona,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'persona': ?persona,
-    };
+    return <String, dynamic>{'persona': ?persona};
   }
 
-  factory AppVersionSnapshotAppDefaultChannelProfilePersonaProperty.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppDefaultChannelProfilePersonaProperty(
-      persona: (() { final guardedValue = map['persona']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      persona: pulumi.decodeOptionalInput(map['persona'], pulumi.decodeString),
     );
   }
 }

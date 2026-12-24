@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowLimits {
-  final pulumi.Input<int?>? steps;
-
-  /// Creates a new [WorkflowLimits].
-  /// [steps] Optional.
-  const WorkflowLimits({
-    this.steps,
-  });
-
+class const WorkflowLimits({final pulumi.Input<int?>? steps}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'steps': ?steps,
-    };
+    return <String, dynamic>{'steps': ?steps};
   }
 
-  factory WorkflowLimits.fromMap(Map<String, dynamic> map) {
-    return WorkflowLimits(
-      steps: (() { final guardedValue = map['steps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      steps: pulumi.decodeOptionalInput(map['steps'], pulumi.decodeInt),
     );
   }
 }

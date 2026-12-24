@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_metric_args.dart';
 import 'bucket_metric_filter.dart';
 import 'bucket_metric_state.dart';
@@ -849,10 +850,13 @@ import 'bucket_metric_state.dart';
 class BucketMetric extends pulumi.CustomResource {
   /// Name of the bucket to put metric configuration.
   late final pulumi.Output<String> bucket;
+
   /// [Object filtering](http://docs.aws.amazon.com/AmazonS3/latest/dev/metrics-configurations.html#metrics-configurations-filter) that accepts a prefix, tags, or a logical AND of prefix and tags. See below.
   late final pulumi.Output<BucketMetricFilter?> filter;
+
   /// Unique identifier of the metrics configuration for the bucket. Must be less than or equal to 64 characters in length.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -865,13 +869,17 @@ class BucketMetric extends pulumi.CustomResource {
     BucketMetricArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketMetric:BucketMetric',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketMetric:BucketMetric',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketMetricFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketMetricFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BucketMetricFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketMetricFilter.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -895,13 +903,17 @@ class BucketMetric extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketMetric:BucketMetric',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketMetric:BucketMetric',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketMetricFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketMetricFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BucketMetricFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketMetricFilter.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -916,8 +928,12 @@ class BucketMetric extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketMetricFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketMetricFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    filter = registerOutput<BucketMetricFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketMetricFilter.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

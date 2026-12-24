@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkVirtualApplianceConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_virtual_appliance_connection_args_doc}
-class GetNetworkVirtualApplianceConnectionArgs {
+class const GetNetworkVirtualApplianceConnectionArgs({
   /// The name of the NVA connection.
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// The name of the Network Virtual Appliance.
-  final pulumi.Input<String> networkVirtualApplianceName;
+  required final pulumi.Input<String> networkVirtualApplianceName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkVirtualApplianceConnectionArgs].
-  /// [connectionName] The name of the NVA connection.
-  /// [networkVirtualApplianceName] The name of the Network Virtual Appliance.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNetworkVirtualApplianceConnectionArgs({
-    required this.connectionName,
-    required this.networkVirtualApplianceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': connectionName,
@@ -32,11 +24,20 @@ class GetNetworkVirtualApplianceConnectionArgs {
     };
   }
 
-  factory GetNetworkVirtualApplianceConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkVirtualApplianceConnectionArgs(
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      networkVirtualApplianceName: pulumi.Input.fromValue(map['networkVirtualApplianceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      networkVirtualApplianceName: pulumi.decodeInput(
+        map['networkVirtualApplianceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

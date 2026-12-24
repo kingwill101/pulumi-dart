@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Association.
 /// {@endtemplate}
 /// {@macro pulumi_licensemanager_association_association_args_doc}
-class AssociationArgs {
+class const AssociationArgs({
   /// ARN of the license configuration.
-  final pulumi.Input<String> licenseConfigurationArn;
+  required final pulumi.Input<String> licenseConfigurationArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the resource associated with the license configuration.
-  final pulumi.Input<String> resourceArn;
-
-  /// Creates a new [AssociationArgs].
-  /// [licenseConfigurationArn] ARN of the license configuration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the resource associated with the license configuration.
-  const AssociationArgs({
-    required this.licenseConfigurationArn,
-    this.region,
-    required this.resourceArn,
-  });
-
+  required final pulumi.Input<String> resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licenseConfigurationArn': licenseConfigurationArn,
@@ -32,11 +24,14 @@ class AssociationArgs {
     };
   }
 
-  factory AssociationArgs.fromMap(Map<String, dynamic> map) {
-    return AssociationArgs(
-      licenseConfigurationArn: pulumi.Input.fromValue(map['licenseConfigurationArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseConfigurationArn: pulumi.decodeInput(
+        map['licenseConfigurationArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
     );
   }
 }

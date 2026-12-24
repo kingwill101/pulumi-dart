@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiShieldSchemaUploadDetailsWarning {
+class const ApiShieldSchemaUploadDetailsWarning({
   /// Code that identifies the event that occurred.
-  final pulumi.Input<int?>? code;
+  final pulumi.Input<int?>? code,
+
   /// JSONPath location(s) in the schema where these events were encountered.  See [https://goessner.net/articles/JsonPath/](https://goessner.net/articles/JsonPath/) for JSONPath specification.
-  final pulumi.Input<List<String>?>? locations;
+  final pulumi.Input<List<String>?>? locations,
+
   /// Diagnostic message that describes the event.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [ApiShieldSchemaUploadDetailsWarning].
-  /// [code] Code that identifies the event that occurred.
-  /// [locations] JSONPath location(s) in the schema where these events were encountered.  See [https://goessner.net/articles/JsonPath/](https://goessner.net/articles/JsonPath/) for JSONPath specification.
-  /// [message] Diagnostic message that describes the event.
-  const ApiShieldSchemaUploadDetailsWarning({
-    this.code,
-    this.locations,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -28,11 +20,14 @@ class ApiShieldSchemaUploadDetailsWarning {
     };
   }
 
-  factory ApiShieldSchemaUploadDetailsWarning.fromMap(Map<String, dynamic> map) {
-    return ApiShieldSchemaUploadDetailsWarning(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      locations: (() { final guardedValue = map['locations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeInt),
+      locations: pulumi.decodeOptionalInput(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

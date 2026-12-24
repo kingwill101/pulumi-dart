@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionInstantSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_instant_snapshot_compute_beta_args_doc}
-class GetRegionInstantSnapshotComputeBetaArgs {
-  final pulumi.Input<String> instantSnapshot;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionInstantSnapshotComputeBetaArgs].
-  /// [instantSnapshot] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionInstantSnapshotComputeBetaArgs({
-    required this.instantSnapshot,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionInstantSnapshotComputeBetaArgs({
+  required final pulumi.Input<String> instantSnapshot,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instantSnapshot': instantSnapshot,
@@ -29,11 +19,14 @@ class GetRegionInstantSnapshotComputeBetaArgs {
     };
   }
 
-  factory GetRegionInstantSnapshotComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstantSnapshotComputeBetaArgs(
-      instantSnapshot: pulumi.Input.fromValue(map['instantSnapshot'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instantSnapshot: pulumi.decodeInput(
+        map['instantSnapshot'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

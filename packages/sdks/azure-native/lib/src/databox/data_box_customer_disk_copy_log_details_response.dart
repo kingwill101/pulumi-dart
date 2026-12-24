@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Copy Log Details for customer disk
-class DataBoxCustomerDiskCopyLogDetailsResponse {
+class const DataBoxCustomerDiskCopyLogDetailsResponse({
   /// Indicates the type of job details.
   /// Expected value is 'DataBoxCustomerDisk'.
-  final pulumi.Input<String> copyLogDetailsType;
+  required final pulumi.Input<String> copyLogDetailsType,
+
   /// Link for copy error logs.
-  final pulumi.Input<String> errorLogLink;
+  required final pulumi.Input<String> errorLogLink,
+
   /// Disk Serial Number.
-  final pulumi.Input<String> serialNumber;
+  required final pulumi.Input<String> serialNumber,
+
   /// Link for copy verbose logs.
-  final pulumi.Input<String> verboseLogLink;
-
-  /// Creates a new [DataBoxCustomerDiskCopyLogDetailsResponse].
-  /// [copyLogDetailsType] Indicates the type of job details.
-  /// [errorLogLink] Link for copy error logs.
-  /// [serialNumber] Disk Serial Number.
-  /// [verboseLogLink] Link for copy verbose logs.
-  const DataBoxCustomerDiskCopyLogDetailsResponse({
-    required this.copyLogDetailsType,
-    required this.errorLogLink,
-    required this.serialNumber,
-    required this.verboseLogLink,
-  });
-
+  required final pulumi.Input<String> verboseLogLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copyLogDetailsType': copyLogDetailsType,
@@ -35,12 +26,24 @@ class DataBoxCustomerDiskCopyLogDetailsResponse {
     };
   }
 
-  factory DataBoxCustomerDiskCopyLogDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return DataBoxCustomerDiskCopyLogDetailsResponse(
-      copyLogDetailsType: pulumi.Input.fromValue(map['copyLogDetailsType'] as String),
-      errorLogLink: pulumi.Input.fromValue(map['errorLogLink'] as String),
-      serialNumber: pulumi.Input.fromValue(map['serialNumber'] as String),
-      verboseLogLink: pulumi.Input.fromValue(map['verboseLogLink'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyLogDetailsType: pulumi.decodeInput(
+        map['copyLogDetailsType'],
+        pulumi.decodeString,
+      ),
+      errorLogLink: pulumi.decodeInput(
+        map['errorLogLink'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      verboseLogLink: pulumi.decodeInput(
+        map['verboseLogLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

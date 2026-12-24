@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkManagerCrossTenantScope {
+class const GetNetworkManagerCrossTenantScope({
   /// A list of management groups used as cross tenant scope for the Network Manager.
-  final pulumi.Input<List<String>> managementGroups;
+  required final pulumi.Input<List<String>> managementGroups,
+
   /// A list of subscriptions used as cross tenant scope for the Network Manager.
-  final pulumi.Input<List<String>> subscriptions;
+  required final pulumi.Input<List<String>> subscriptions,
+
   /// The tenant ID of the cross tenant scope.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetNetworkManagerCrossTenantScope].
-  /// [managementGroups] A list of management groups used as cross tenant scope for the Network Manager.
-  /// [subscriptions] A list of subscriptions used as cross tenant scope for the Network Manager.
-  /// [tenantId] The tenant ID of the cross tenant scope.
-  const GetNetworkManagerCrossTenantScope({
-    required this.managementGroups,
-    required this.subscriptions,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroups': managementGroups,
@@ -28,11 +20,17 @@ class GetNetworkManagerCrossTenantScope {
     };
   }
 
-  factory GetNetworkManagerCrossTenantScope.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerCrossTenantScope(
-      managementGroups: pulumi.Input.fromValue((map['managementGroups'] as List).cast<String>()),
-      subscriptions: pulumi.Input.fromValue((map['subscriptions'] as List).cast<String>()),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroups: pulumi.decodeInput(
+        map['managementGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subscriptions: pulumi.decodeInput(
+        map['subscriptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The call rate limit Cognitive Services account.
-class RegionSettingResponse {
+class const RegionSettingResponse({
   /// Maps the region to the regional custom subdomain.
-  final pulumi.Input<String?>? customsubdomain;
+  final pulumi.Input<String?>? customsubdomain,
+
   /// Name of the region.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A value for priority or weighted routing methods.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [RegionSettingResponse].
-  /// [customsubdomain] Maps the region to the regional custom subdomain.
-  /// [name] Name of the region.
-  /// [value] A value for priority or weighted routing methods.
-  const RegionSettingResponse({
-    this.customsubdomain,
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customsubdomain': ?customsubdomain,
@@ -29,11 +21,14 @@ class RegionSettingResponse {
     };
   }
 
-  factory RegionSettingResponse.fromMap(Map<String, dynamic> map) {
-    return RegionSettingResponse(
-      customsubdomain: (() { final guardedValue = map['customsubdomain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customsubdomain: pulumi.decodeOptionalInput(
+        map['customsubdomain'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

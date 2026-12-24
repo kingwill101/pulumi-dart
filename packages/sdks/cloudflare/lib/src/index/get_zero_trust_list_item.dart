@@ -2,23 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustListItem {
-  final pulumi.Input<String> createdAt;
+class const GetZeroTrustListItem({
+  required final pulumi.Input<String> createdAt,
+
   /// Provide the list item description (optional).
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Specify the item value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetZeroTrustListItem].
-  /// [createdAt] Required.
-  /// [description] Provide the list item description (optional).
-  /// [value] Specify the item value.
-  const GetZeroTrustListItem({
-    required this.createdAt,
-    required this.description,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -27,11 +19,11 @@ class GetZeroTrustListItem {
     };
   }
 
-  factory GetZeroTrustListItem.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustListItem(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineGroupWsfcDomainProfile {
+class const VirtualMachineGroupWsfcDomainProfile({
   /// The account name used for creating cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? clusterBootstrapAccountName;
+  final pulumi.Input<String?>? clusterBootstrapAccountName,
+
   /// The account name used for operating cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? clusterOperatorAccountName;
+  final pulumi.Input<String?>? clusterOperatorAccountName,
+
   /// The subnet type of the SQL Virtual Machine cluster. Possible values are `MultiSubnet` and `SingleSubnet`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> clusterSubnetType;
+  required final pulumi.Input<String> clusterSubnetType,
+
   /// The fully qualified name of the domain. Changing this forces a new resource to be created.
-  final pulumi.Input<String> fqdn;
+  required final pulumi.Input<String> fqdn,
+
   /// The organizational Unit path in which the nodes and cluster will be present. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? organizationalUnitPath;
+  final pulumi.Input<String?>? organizationalUnitPath,
+
   /// The account name under which SQL service will run on all participating SQL virtual machines in the cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? sqlServiceAccountName;
+  final pulumi.Input<String?>? sqlServiceAccountName,
+
   /// The primary key of the Storage Account.
-  final pulumi.Input<String?>? storageAccountPrimaryKey;
+  final pulumi.Input<String?>? storageAccountPrimaryKey,
+
   /// The SAS URL to the Storage Container of the witness storage account. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? storageAccountUrl;
-
-  /// Creates a new [VirtualMachineGroupWsfcDomainProfile].
-  /// [clusterBootstrapAccountName] The account name used for creating cluster. Changing this forces a new resource to be created.
-  /// [clusterOperatorAccountName] The account name used for operating cluster. Changing this forces a new resource to be created.
-  /// [clusterSubnetType] The subnet type of the SQL Virtual Machine cluster. Possible values are `MultiSubnet` and `SingleSubnet`. Changing this forces a new resource to be created.
-  /// [fqdn] The fully qualified name of the domain. Changing this forces a new resource to be created.
-  /// [organizationalUnitPath] The organizational Unit path in which the nodes and cluster will be present. Changing this forces a new resource to be created.
-  /// [sqlServiceAccountName] The account name under which SQL service will run on all participating SQL virtual machines in the cluster. Changing this forces a new resource to be created.
-  /// [storageAccountPrimaryKey] The primary key of the Storage Account.
-  /// [storageAccountUrl] The SAS URL to the Storage Container of the witness storage account. Changing this forces a new resource to be created.
-  const VirtualMachineGroupWsfcDomainProfile({
-    this.clusterBootstrapAccountName,
-    this.clusterOperatorAccountName,
-    required this.clusterSubnetType,
-    required this.fqdn,
-    this.organizationalUnitPath,
-    this.sqlServiceAccountName,
-    this.storageAccountPrimaryKey,
-    this.storageAccountUrl,
-  });
-
+  final pulumi.Input<String?>? storageAccountUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterBootstrapAccountName': ?clusterBootstrapAccountName,
@@ -53,16 +40,37 @@ class VirtualMachineGroupWsfcDomainProfile {
     };
   }
 
-  factory VirtualMachineGroupWsfcDomainProfile.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineGroupWsfcDomainProfile(
-      clusterBootstrapAccountName: (() { final guardedValue = map['clusterBootstrapAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterOperatorAccountName: (() { final guardedValue = map['clusterOperatorAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterSubnetType: pulumi.Input.fromValue(map['clusterSubnetType'] as String),
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-      organizationalUnitPath: (() { final guardedValue = map['organizationalUnitPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlServiceAccountName: (() { final guardedValue = map['sqlServiceAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountPrimaryKey: (() { final guardedValue = map['storageAccountPrimaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountUrl: (() { final guardedValue = map['storageAccountUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterBootstrapAccountName: pulumi.decodeOptionalInput(
+        map['clusterBootstrapAccountName'],
+        pulumi.decodeString,
+      ),
+      clusterOperatorAccountName: pulumi.decodeOptionalInput(
+        map['clusterOperatorAccountName'],
+        pulumi.decodeString,
+      ),
+      clusterSubnetType: pulumi.decodeInput(
+        map['clusterSubnetType'],
+        pulumi.decodeString,
+      ),
+      fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString),
+      organizationalUnitPath: pulumi.decodeOptionalInput(
+        map['organizationalUnitPath'],
+        pulumi.decodeString,
+      ),
+      sqlServiceAccountName: pulumi.decodeOptionalInput(
+        map['sqlServiceAccountName'],
+        pulumi.decodeString,
+      ),
+      storageAccountPrimaryKey: pulumi.decodeOptionalInput(
+        map['storageAccountPrimaryKey'],
+        pulumi.decodeString,
+      ),
+      storageAccountUrl: pulumi.decodeOptionalInput(
+        map['storageAccountUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

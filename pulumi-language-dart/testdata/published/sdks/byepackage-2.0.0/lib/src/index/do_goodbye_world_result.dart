@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by doGoodbyeWorld.
-class DoGoodbyeWorldResult {
-  final String? output;
-
-  /// Creates a new [DoGoodbyeWorldResult].
-  /// [output] Optional.
-  const DoGoodbyeWorldResult({
-    this.output,
-  });
-
+class const DoGoodbyeWorldResult({
+  final String? output,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'output': ?output,
     };
   }
 
-  factory DoGoodbyeWorldResult.fromMap(Map<String, dynamic> map) {
-    return DoGoodbyeWorldResult(
-      output: (() { final guardedValue = map['output']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      output: pulumi.decodeOptional(map['output'], pulumi.decodeString),
     );
   }
 }

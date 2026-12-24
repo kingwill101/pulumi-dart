@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'space_args.dart';
 import 'space_state.dart';
 
@@ -383,6 +384,7 @@ import 'space_state.dart';
 class Space extends pulumi.CustomResource {
   /// Create timestamp of the space.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -390,14 +392,19 @@ class Space extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the Space.
   late final pulumi.Output<String> displayName;
+
   /// Identifier. Id of the space. This field is used as the resource name, and must follow AIP-122 guidelines.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee Space, in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// Space ID of the Apigee Space.
   late final pulumi.Output<String> spaceId;
+
   /// Last modified timestamp of the space.
   late final pulumi.Output<String> updateTime;
 
@@ -405,16 +412,13 @@ class Space extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Space]. {@macro pulumi_apigee_space_space_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Space(
-    String name, {
-    SpaceArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:apigee/space:Space',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Space(String name, {SpaceArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:apigee/space:Space',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -443,11 +447,11 @@ class Space extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/space:Space',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/space:Space',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -469,7 +473,7 @@ class Space extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
     spaceId = registerOutput<String>('spaceId');
     updateTime = registerOutput<String>('updateTime');

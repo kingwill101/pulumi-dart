@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Export Route Policy Configuration.
-class ExportRoutePolicyInformation {
+class const ExportRoutePolicyInformation({
   /// Export IPv4 Route Policy Id.
-  final pulumi.Input<String?>? exportIpv4RoutePolicyId;
+  final pulumi.Input<String?>? exportIpv4RoutePolicyId,
+
   /// Export IPv6 Route Policy Id.
-  final pulumi.Input<String?>? exportIpv6RoutePolicyId;
-
-  /// Creates a new [ExportRoutePolicyInformation].
-  /// [exportIpv4RoutePolicyId] Export IPv4 Route Policy Id.
-  /// [exportIpv6RoutePolicyId] Export IPv6 Route Policy Id.
-  const ExportRoutePolicyInformation({
-    this.exportIpv4RoutePolicyId,
-    this.exportIpv6RoutePolicyId,
-  });
-
+  final pulumi.Input<String?>? exportIpv6RoutePolicyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exportIpv4RoutePolicyId': ?exportIpv4RoutePolicyId,
@@ -24,10 +17,16 @@ class ExportRoutePolicyInformation {
     };
   }
 
-  factory ExportRoutePolicyInformation.fromMap(Map<String, dynamic> map) {
-    return ExportRoutePolicyInformation(
-      exportIpv4RoutePolicyId: (() { final guardedValue = map['exportIpv4RoutePolicyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exportIpv6RoutePolicyId: (() { final guardedValue = map['exportIpv6RoutePolicyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exportIpv4RoutePolicyId: pulumi.decodeOptionalInput(
+        map['exportIpv4RoutePolicyId'],
+        pulumi.decodeString,
+      ),
+      exportIpv6RoutePolicyId: pulumi.decodeOptionalInput(
+        map['exportIpv6RoutePolicyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

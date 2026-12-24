@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_storage_account_args.dart';
 import 'managed_storage_account_state.dart';
 
@@ -464,18 +465,24 @@ import 'managed_storage_account_state.dart';
 class ManagedStorageAccount extends pulumi.CustomResource {
   /// The ID of the Key Vault where the Managed Storage Account should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
+
   /// The name which should be used for this Key Vault Managed Storage Account. Changing this forces a new Key Vault Managed Storage Account to be created.
   late final pulumi.Output<String> name;
+
   /// Should Storage Account access key be regenerated periodically?
   ///
   /// &gt; **Note:** Azure Key Vault application needs to have access to Storage Account for auto regeneration to work. Example can be found above.
   late final pulumi.Output<bool?> regenerateKeyAutomatically;
+
   /// How often Storage Account access key should be regenerated. Value needs to be in [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations).
   late final pulumi.Output<String?> regenerationPeriod;
+
   /// The ID of the Storage Account.
   late final pulumi.Output<String> storageAccountId;
+
   /// Which Storage Account access key that is managed by Key Vault. Possible values are `key1` and `key2`.
   late final pulumi.Output<String> storageAccountKey;
+
   /// A mapping of tags which should be assigned to the Key Vault Managed Storage Account. Changing this forces a new resource to be created.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -488,18 +495,26 @@ class ManagedStorageAccount extends pulumi.CustomResource {
     ManagedStorageAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/managedStorageAccount:ManagedStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:keyvault/managedStorageAccount:ManagedStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     keyVaultId = registerOutput<String>('keyVaultId');
     this.name = registerOutput<String>('name');
-    regenerateKeyAutomatically = registerOutput<bool?>('regenerateKeyAutomatically');
+    regenerateKeyAutomatically = registerOutput<bool?>(
+      'regenerateKeyAutomatically',
+    );
     regenerationPeriod = registerOutput<String?>('regenerationPeriod');
     storageAccountId = registerOutput<String>('storageAccountId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ManagedStorageAccount] resource's state with the given [name] and [id].
@@ -521,18 +536,26 @@ class ManagedStorageAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/managedStorageAccount:ManagedStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:keyvault/managedStorageAccount:ManagedStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     keyVaultId = registerOutput<String>('keyVaultId');
     this.name = registerOutput<String>('name');
-    regenerateKeyAutomatically = registerOutput<bool?>('regenerateKeyAutomatically');
+    regenerateKeyAutomatically = registerOutput<bool?>(
+      'regenerateKeyAutomatically',
+    );
     regenerationPeriod = registerOutput<String?>('regenerationPeriod');
     storageAccountId = registerOutput<String>('storageAccountId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ManagedStorageAccount] resource.
@@ -545,11 +568,19 @@ class ManagedStorageAccount extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     keyVaultId = registerOutput<String>('keyVaultId');
-    this.name = registerOutput<String>('name');
-    regenerateKeyAutomatically = registerOutput<bool?>('regenerateKeyAutomatically');
+    name = registerOutput<String>('name');
+    regenerateKeyAutomatically = registerOutput<bool?>(
+      'regenerateKeyAutomatically',
+    );
     regenerationPeriod = registerOutput<String?>('regenerationPeriod');
     storageAccountId = registerOutput<String>('storageAccountId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

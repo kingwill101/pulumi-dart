@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkersCronTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_workers_cron_trigger_get_workers_cron_trigger_args_doc}
-class GetWorkersCronTriggerArgs {
+class const GetWorkersCronTriggerArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Name of the script.
-  final pulumi.Input<String> scriptName;
-
-  /// Creates a new [GetWorkersCronTriggerArgs].
-  /// [accountId] Identifier.
-  /// [scriptName] Name of the script.
-  const GetWorkersCronTriggerArgs({
-    this.accountId,
-    required this.scriptName,
-  });
-
+  required final pulumi.Input<String> scriptName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'scriptName': scriptName,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'scriptName': scriptName};
   }
 
-  factory GetWorkersCronTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkersCronTriggerArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptName: pulumi.Input.fromValue(map['scriptName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      scriptName: pulumi.decodeInput(map['scriptName'], pulumi.decodeString),
     );
   }
 }

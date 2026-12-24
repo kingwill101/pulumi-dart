@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_active_slot_args.dart';
 import 'web_app_active_slot_state.dart';
 
@@ -671,8 +672,10 @@ import 'web_app_active_slot_state.dart';
 class WebAppActiveSlot extends pulumi.CustomResource {
   /// The timestamp of the last successful swap with `Production`.
   late final pulumi.Output<String> lastSuccessfulSwap;
+
   /// The swap action should overwrite the Production slot's network configuration with the configuration from this slot. Defaults to `true`. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> overwriteNetworkConfig;
+
   /// The ID of the Slot to swap with `Production`.
   late final pulumi.Output<String> slotId;
 
@@ -685,11 +688,11 @@ class WebAppActiveSlot extends pulumi.CustomResource {
     WebAppActiveSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/webAppActiveSlot:WebAppActiveSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appservice/webAppActiveSlot:WebAppActiveSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     lastSuccessfulSwap = registerOutput<String>('lastSuccessfulSwap');
     overwriteNetworkConfig = registerOutput<bool?>('overwriteNetworkConfig');
     slotId = registerOutput<String>('slotId');
@@ -714,11 +717,11 @@ class WebAppActiveSlot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/webAppActiveSlot:WebAppActiveSlot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/webAppActiveSlot:WebAppActiveSlot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     lastSuccessfulSwap = registerOutput<String>('lastSuccessfulSwap');
     overwriteNetworkConfig = registerOutput<bool?>('overwriteNetworkConfig');
     slotId = registerOutput<String>('slotId');

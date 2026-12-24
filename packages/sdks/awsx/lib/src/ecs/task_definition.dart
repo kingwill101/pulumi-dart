@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'task_definition_args.dart';
+
 import 'package:pulumi_aws/cloudwatch.dart' as pulumi_aws_cloudwatch;
 
 /// # Task definitions
@@ -1822,17 +1824,22 @@ import 'package:pulumi_aws/cloudwatch.dart' as pulumi_aws_cloudwatch;
 class TaskDefinition extends pulumi.ComponentResource {
   /// The ARN of the task execution role.
   late final pulumi.Output<String?> executionRoleArn;
+
   /// The family of the registered task definition.
   late final pulumi.Output<String?> family;
+
   /// The shared CloudWatch Logs log group created by the component for containers using CloudWatch
   /// logging (enabled by default) without specifying `logGroupArn`. This output is undefined when
   /// the component does not create a default log group
   late final pulumi.Output<pulumi_aws_cloudwatch.LogGroup?> logGroup;
   late final pulumi.Output<String?> region;
+
   /// The revision number assigned by ECS to the registered task definition.
   late final pulumi.Output<double?> revision;
+
   /// The ARN of the registered task-definition revision. Pass this to an ECS service or task.
   late final pulumi.Output<String?> taskDefinitionArn;
+
   /// The ARN of the task role.
   late final pulumi.Output<String?> taskRoleArn;
 
@@ -1845,12 +1852,12 @@ class TaskDefinition extends pulumi.ComponentResource {
     TaskDefinitionArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecs:TaskDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:ecs:TaskDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     family = registerOutput<String?>('family');
     logGroup = registerOutput<pulumi_aws_cloudwatch.LogGroup?>('logGroup');

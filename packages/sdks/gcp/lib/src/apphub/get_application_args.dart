@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplication.
 /// {@endtemplate}
 /// {@macro pulumi_apphub_get_application_get_application_args_doc}
-class GetApplicationArgs {
-  final pulumi.Input<String> applicationId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> project;
-
-  /// Creates a new [GetApplicationArgs].
-  /// [applicationId] Required.
-  /// [location] Required.
-  /// [project] Required.
-  const GetApplicationArgs({
-    required this.applicationId,
-    required this.location,
-    required this.project,
-  });
-
+class const GetApplicationArgs({
+  required final pulumi.Input<String> applicationId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -29,11 +19,14 @@ class GetApplicationArgs {
     };
   }
 
-  factory GetApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
     );
   }
 }

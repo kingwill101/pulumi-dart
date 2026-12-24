@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceDeploymentConfigurationCanaryConfiguration {
+class const GetServiceDeploymentConfigurationCanaryConfiguration({
   /// Time to wait before shifting remaining traffic
-  final pulumi.Input<String> canaryBakeTimeInMinutes;
+  required final pulumi.Input<String> canaryBakeTimeInMinutes,
+
   /// Percentage of traffic to route to canary deployment
-  final pulumi.Input<double> canaryPercent;
-
-  /// Creates a new [GetServiceDeploymentConfigurationCanaryConfiguration].
-  /// [canaryBakeTimeInMinutes] Time to wait before shifting remaining traffic
-  /// [canaryPercent] Percentage of traffic to route to canary deployment
-  const GetServiceDeploymentConfigurationCanaryConfiguration({
-    required this.canaryBakeTimeInMinutes,
-    required this.canaryPercent,
-  });
-
+  required final pulumi.Input<double> canaryPercent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'canaryBakeTimeInMinutes': canaryBakeTimeInMinutes,
@@ -23,10 +16,16 @@ class GetServiceDeploymentConfigurationCanaryConfiguration {
     };
   }
 
-  factory GetServiceDeploymentConfigurationCanaryConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetServiceDeploymentConfigurationCanaryConfiguration(
-      canaryBakeTimeInMinutes: pulumi.Input.fromValue(map['canaryBakeTimeInMinutes'] as String),
-      canaryPercent: pulumi.Input.fromValue((map['canaryPercent'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canaryBakeTimeInMinutes: pulumi.decodeInput(
+        map['canaryBakeTimeInMinutes'],
+        pulumi.decodeString,
+      ),
+      canaryPercent: pulumi.decodeInput(
+        map['canaryPercent'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

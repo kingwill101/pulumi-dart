@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DatasetDataLakeGen2 resources.
-class DatasetDataLakeGen2State {
+class const DatasetDataLakeGen2State({
   /// The name of the Data Share Dataset.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The path of the file in the data lake file system to be shared with the receiver. Conflicts with `folderPath` Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? filePath;
+  final pulumi.Input<String?>? filePath,
+
   /// The name of the data lake file system to be shared with the receiver. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? fileSystemName;
+  final pulumi.Input<String?>? fileSystemName,
+
   /// The folder path in the data lake file system to be shared with the receiver. Conflicts with `filePath` Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? folderPath;
+  final pulumi.Input<String?>? folderPath,
+
   /// The name which should be used for this Data Share Data Lake Gen2 Dataset. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The resource ID of the Data Share where this Data Share Data Lake Gen2 Dataset should be created. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? shareId;
+  final pulumi.Input<String?>? shareId,
+
   /// The resource id of the storage account of the data lake file system to be shared with the receiver. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  final pulumi.Input<String?>? storageAccountId;
-
-  /// Creates a new [DatasetDataLakeGen2State].
-  /// [displayName] The name of the Data Share Dataset.
-  /// [filePath] The path of the file in the data lake file system to be shared with the receiver. Conflicts with `folderPath` Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  /// [fileSystemName] The name of the data lake file system to be shared with the receiver. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  /// [folderPath] The folder path in the data lake file system to be shared with the receiver. Conflicts with `filePath` Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  /// [name] The name which should be used for this Data Share Data Lake Gen2 Dataset. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  /// [shareId] The resource ID of the Data Share where this Data Share Data Lake Gen2 Dataset should be created. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  /// [storageAccountId] The resource id of the storage account of the data lake file system to be shared with the receiver. Changing this forces a new Data Share Data Lake Gen2 Dataset to be created.
-  const DatasetDataLakeGen2State({
-    this.displayName,
-    this.filePath,
-    this.fileSystemName,
-    this.folderPath,
-    this.name,
-    this.shareId,
-    this.storageAccountId,
-  });
-
+  final pulumi.Input<String?>? storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -49,15 +37,30 @@ class DatasetDataLakeGen2State {
     };
   }
 
-  factory DatasetDataLakeGen2State.fromMap(Map<String, dynamic> map) {
-    return DatasetDataLakeGen2State(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filePath: (() { final guardedValue = map['filePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileSystemName: (() { final guardedValue = map['fileSystemName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folderPath: (() { final guardedValue = map['folderPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shareId: (() { final guardedValue = map['shareId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      filePath: pulumi.decodeOptionalInput(
+        map['filePath'],
+        pulumi.decodeString,
+      ),
+      fileSystemName: pulumi.decodeOptionalInput(
+        map['fileSystemName'],
+        pulumi.decodeString,
+      ),
+      folderPath: pulumi.decodeOptionalInput(
+        map['folderPath'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      shareId: pulumi.decodeOptionalInput(map['shareId'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeOptionalInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

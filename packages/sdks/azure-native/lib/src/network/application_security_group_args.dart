@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationSecurityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_application_security_group_args_doc}
-class ApplicationSecurityGroupArgs {
+class const ApplicationSecurityGroupArgs({
   /// The name of the application security group.
-  final pulumi.Input<String?>? applicationSecurityGroupName;
+  final pulumi.Input<String?>? applicationSecurityGroupName,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ApplicationSecurityGroupArgs].
-  /// [applicationSecurityGroupName] The name of the application security group.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [resourceGroupName] The name of the resource group.
-  /// [tags] Resource tags.
-  const ApplicationSecurityGroupArgs({
-    this.applicationSecurityGroupName,
-    this.id,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationSecurityGroupName': ?applicationSecurityGroupName,
@@ -42,13 +32,25 @@ class ApplicationSecurityGroupArgs {
     };
   }
 
-  factory ApplicationSecurityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationSecurityGroupArgs(
-      applicationSecurityGroupName: (() { final guardedValue = map['applicationSecurityGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationSecurityGroupName: pulumi.decodeOptionalInput(
+        map['applicationSecurityGroupName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

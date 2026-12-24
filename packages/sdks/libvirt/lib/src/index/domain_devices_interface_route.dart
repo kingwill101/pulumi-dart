@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceRoute {
+class const DomainDevicesInterfaceRoute({
   /// Specifies the route destination address.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Defines the address family for the routing configuration.
-  final pulumi.Input<String?>? family;
+  final pulumi.Input<String?>? family,
+
   /// Sets the gateway address for the route.
-  final pulumi.Input<String> gateway;
+  required final pulumi.Input<String> gateway,
+
   /// Configures the routing metric for determining the best route.
-  final pulumi.Input<double?>? metric;
+  final pulumi.Input<double?>? metric,
+
   /// Specifies the netmask for the route configuration.
-  final pulumi.Input<String?>? netmask;
+  final pulumi.Input<String?>? netmask,
+
   /// Sets the prefix length for the route configuration.
-  final pulumi.Input<double?>? prefix;
-
-  /// Creates a new [DomainDevicesInterfaceRoute].
-  /// [address] Specifies the route destination address.
-  /// [family] Defines the address family for the routing configuration.
-  /// [gateway] Sets the gateway address for the route.
-  /// [metric] Configures the routing metric for determining the best route.
-  /// [netmask] Specifies the netmask for the route configuration.
-  /// [prefix] Sets the prefix length for the route configuration.
-  const DomainDevicesInterfaceRoute({
-    this.address,
-    this.family,
-    required this.gateway,
-    this.metric,
-    this.netmask,
-    this.prefix,
-  });
-
+  final pulumi.Input<double?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -43,14 +32,14 @@ class DomainDevicesInterfaceRoute {
     };
   }
 
-  factory DomainDevicesInterfaceRoute.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceRoute(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      family: (() { final guardedValue = map['family']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gateway: pulumi.Input.fromValue(map['gateway'] as String),
-      metric: (() { final guardedValue = map['metric']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      netmask: (() { final guardedValue = map['netmask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      family: pulumi.decodeOptionalInput(map['family'], pulumi.decodeString),
+      gateway: pulumi.decodeInput(map['gateway'], pulumi.decodeString),
+      metric: pulumi.decodeOptionalInput(map['metric'], pulumi.decodeNumber),
+      netmask: pulumi.decodeOptionalInput(map['netmask'], pulumi.decodeString),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeNumber),
     );
   }
 }

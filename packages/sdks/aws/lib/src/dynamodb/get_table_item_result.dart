@@ -1,36 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTableItem.
-class GetTableItemResult {
-  final Map<String, String>? expressionAttributeNames;
+class const GetTableItemResult({
+  final Map<String, String>? expressionAttributeNames,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// JSON representation of a map of attribute names to [AttributeValue](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValue.html) objects, as specified by ProjectionExpression.
-  final String? item;
-  final String? key;
-  final String? projectionExpression;
-  final String? region;
-  final String? tableName;
-
-  /// Creates a new [GetTableItemResult].
-  /// [expressionAttributeNames] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [item] JSON representation of a map of attribute names to [AttributeValue](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValue.html) objects, as specified by ProjectionExpression.
-  /// [key] Optional.
-  /// [projectionExpression] Optional.
-  /// [region] Optional.
-  /// [tableName] Optional.
-  const GetTableItemResult({
-    this.expressionAttributeNames,
-    this.id,
-    this.item,
-    this.key,
-    this.projectionExpression,
-    this.region,
-    this.tableName,
-  });
-
+  final String? item,
+  final String? key,
+  final String? projectionExpression,
+  final String? region,
+  final String? tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressionAttributeNames': ?expressionAttributeNames,
@@ -43,15 +28,21 @@ class GetTableItemResult {
     };
   }
 
-  factory GetTableItemResult.fromMap(Map<String, dynamic> map) {
-    return GetTableItemResult(
-      expressionAttributeNames: (() { final guardedValue = map['expressionAttributeNames']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      item: (() { final guardedValue = map['item']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectionExpression: (() { final guardedValue = map['projectionExpression']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tableName: (() { final guardedValue = map['tableName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressionAttributeNames: pulumi.decodeOptional(
+        map['expressionAttributeNames'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      item: pulumi.decodeOptional(map['item'], pulumi.decodeString),
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      projectionExpression: pulumi.decodeOptional(
+        map['projectionExpression'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tableName: pulumi.decodeOptional(map['tableName'], pulumi.decodeString),
     );
   }
 }

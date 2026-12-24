@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_premier_add_on_slot_args.dart';
 
@@ -17,26 +18,37 @@ import 'web_app_premier_add_on_slot_args.dart';
 class WebAppPremierAddOnSlot extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Premier add on Marketplace offer.
   late final pulumi.Output<String?> marketplaceOffer;
+
   /// Premier add on Marketplace publisher.
   late final pulumi.Output<String?> marketplacePublisher;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Premier add on Product.
   late final pulumi.Output<String?> product;
+
   /// Premier add on SKU.
   late final pulumi.Output<String?> sku;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Premier add on Vendor.
   late final pulumi.Output<String?> vendor;
 
@@ -49,11 +61,11 @@ class WebAppPremierAddOnSlot extends pulumi.CustomResource {
     WebAppPremierAddOnSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppPremierAddOnSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppPremierAddOnSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
@@ -62,8 +74,18 @@ class WebAppPremierAddOnSlot extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     product = registerOutput<String?>('product');
     sku = registerOutput<String?>('sku');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vendor = registerOutput<String?>('vendor');
   }
@@ -82,11 +104,21 @@ class WebAppPremierAddOnSlot extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     marketplaceOffer = registerOutput<String?>('marketplaceOffer');
     marketplacePublisher = registerOutput<String?>('marketplacePublisher');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     product = registerOutput<String?>('product');
     sku = registerOutput<String?>('sku');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vendor = registerOutput<String?>('vendor');
   }

@@ -2,13 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineNotifications {
+class const PipelineNotifications({
   /// The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder has finished processing a job in this pipeline.
-  final pulumi.Input<String?>? completed;
+  final pulumi.Input<String?>? completed,
+
   /// The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder encounters an error condition while processing a job in this pipeline.
-  final pulumi.Input<String?>? error;
+  final pulumi.Input<String?>? error,
+
   /// The topic ARN for the Amazon Simple Notification Service (Amazon SNS) topic that you want to notify when Elastic Transcoder has started to process a job in this pipeline.
-  final pulumi.Input<String?>? progressing;
+  final pulumi.Input<String?>? progressing,
+
   /// The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder encounters a warning condition while processing a job in this pipeline.
   ///
   /// The `thumbnailConfig` object specifies information about the Amazon S3 bucket in
@@ -20,20 +23,8 @@ class PipelineNotifications {
   /// whether to create thumbnails when you create a job. For more information, see
   /// ThumbnailPattern in the topic Create Job.) If you specify values for
   /// `contentConfig` and `thumbnailConfig`, omit the OutputBucket object.
-  final pulumi.Input<String?>? warning;
-
-  /// Creates a new [PipelineNotifications].
-  /// [completed] The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder has finished processing a job in this pipeline.
-  /// [error] The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder encounters an error condition while processing a job in this pipeline.
-  /// [progressing] The topic ARN for the Amazon Simple Notification Service (Amazon SNS) topic that you want to notify when Elastic Transcoder has started to process a job in this pipeline.
-  /// [warning] The topic ARN for the Amazon SNS topic that you want to notify when Elastic Transcoder encounters a warning condition while processing a job in this pipeline.
-  const PipelineNotifications({
-    this.completed,
-    this.error,
-    this.progressing,
-    this.warning,
-  });
-
+  final pulumi.Input<String?>? warning,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completed': ?completed,
@@ -43,12 +34,18 @@ class PipelineNotifications {
     };
   }
 
-  factory PipelineNotifications.fromMap(Map<String, dynamic> map) {
-    return PipelineNotifications(
-      completed: (() { final guardedValue = map['completed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      progressing: (() { final guardedValue = map['progressing']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      warning: (() { final guardedValue = map['warning']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completed: pulumi.decodeOptionalInput(
+        map['completed'],
+        pulumi.decodeString,
+      ),
+      error: pulumi.decodeOptionalInput(map['error'], pulumi.decodeString),
+      progressing: pulumi.decodeOptionalInput(
+        map['progressing'],
+        pulumi.decodeString,
+      ),
+      warning: pulumi.decodeOptionalInput(map['warning'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlSitesController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_get_sql_sites_controller_args_doc}
-class GetSqlSitesControllerArgs {
+class const GetSqlSitesControllerArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
+  required final pulumi.Input<String> siteName,
+
   /// SQL site name.
-  final pulumi.Input<String> sqlSiteName;
-
-  /// Creates a new [GetSqlSitesControllerArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  /// [sqlSiteName] SQL site name.
-  const GetSqlSitesControllerArgs({
-    required this.resourceGroupName,
-    required this.siteName,
-    required this.sqlSiteName,
-  });
-
+  required final pulumi.Input<String> sqlSiteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetSqlSitesControllerArgs {
     };
   }
 
-  factory GetSqlSitesControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlSitesControllerArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      sqlSiteName: pulumi.Input.fromValue(map['sqlSiteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      sqlSiteName: pulumi.decodeInput(map['sqlSiteName'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The container execution command, for liveness or readiness probe
-class ContainerExecResponse {
+class const ContainerExecResponse({
   /// The commands to execute within the container.
-  final pulumi.Input<List<String>?>? command;
-
-  /// Creates a new [ContainerExecResponse].
-  /// [command] The commands to execute within the container.
-  const ContainerExecResponse({
-    this.command,
-  });
-
+  final pulumi.Input<List<String>?>? command,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'command': ?command,
-    };
+    return <String, dynamic>{'command': ?command};
   }
 
-  factory ContainerExecResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerExecResponse(
-      command: (() { final guardedValue = map['command']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      command: pulumi.decodeOptionalInput(
+        map['command'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

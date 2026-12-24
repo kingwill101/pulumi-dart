@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_tunnel_warp_connector_config_args.dart';
 import 'zero_trust_tunnel_warp_connector_config_config.dart';
 import 'zero_trust_tunnel_warp_connector_config_state.dart';
@@ -161,17 +162,23 @@ import 'zero_trust_tunnel_warp_connector_config_state.dart';
 class ZeroTrustTunnelWarpConnectorConfig extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Provider-specific configuration. Required shape depends on ha_mode. For `aws`, must contain `fnrId`. For `local`, must contain `vips`. For `none` and `disabled`, must be empty or omitted.
   late final pulumi.Output<ZeroTrustTunnelWarpConnectorConfigConfig?> config;
+
   /// Monotonically increasing configuration version, incremented on each PUT.
   late final pulumi.Output<int> configurationVersion;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.
   /// Available values: "none", "disabled", "aws", "local".
   late final pulumi.Output<String> haMode;
+
   /// UUID of the tunnel.
   late final pulumi.Output<String> tunnelId;
+
   /// Timestamp of the last update. Null if never updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -184,13 +191,19 @@ class ZeroTrustTunnelWarpConnectorConfig extends pulumi.CustomResource {
     ZeroTrustTunnelWarpConnectorConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelWarpConnectorConfig:ZeroTrustTunnelWarpConnectorConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustTunnelWarpConnectorConfig:ZeroTrustTunnelWarpConnectorConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelWarpConnectorConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelWarpConnectorConfigConfig.fromMap,
+      ),
+    );
     configurationVersion = registerOutput<int>('configurationVersion');
     createdAt = registerOutput<String>('createdAt');
     haMode = registerOutput<String>('haMode');
@@ -217,13 +230,19 @@ class ZeroTrustTunnelWarpConnectorConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelWarpConnectorConfig:ZeroTrustTunnelWarpConnectorConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustTunnelWarpConnectorConfig:ZeroTrustTunnelWarpConnectorConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelWarpConnectorConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelWarpConnectorConfigConfig.fromMap,
+      ),
+    );
     configurationVersion = registerOutput<int>('configurationVersion');
     createdAt = registerOutput<String>('createdAt');
     haMode = registerOutput<String>('haMode');
@@ -241,7 +260,13 @@ class ZeroTrustTunnelWarpConnectorConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelWarpConnectorConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelWarpConnectorConfigConfig?>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustTunnelWarpConnectorConfigConfig.fromMap,
+      ),
+    );
     configurationVersion = registerOutput<int>('configurationVersion');
     createdAt = registerOutput<String>('createdAt');
     haMode = registerOutput<String>('haMode');

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RunBookDraftContentLinkHash {
+class const RunBookDraftContentLinkHash({
   /// Specifies the hash algorithm used to hash the content.
-  final pulumi.Input<String> algorithm;
+  required final pulumi.Input<String> algorithm,
+
   /// Specifies the expected hash value of the content.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [RunBookDraftContentLinkHash].
-  /// [algorithm] Specifies the hash algorithm used to hash the content.
-  /// [value] Specifies the expected hash value of the content.
-  const RunBookDraftContentLinkHash({
-    required this.algorithm,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'algorithm': algorithm,
-      'value': value,
-    };
+    return <String, dynamic>{'algorithm': algorithm, 'value': value};
   }
 
-  factory RunBookDraftContentLinkHash.fromMap(Map<String, dynamic> map) {
-    return RunBookDraftContentLinkHash(
-      algorithm: pulumi.Input.fromValue(map['algorithm'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

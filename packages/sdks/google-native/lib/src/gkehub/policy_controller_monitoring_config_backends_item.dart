@@ -1,20 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum PolicyControllerMonitoringConfigBackendsItem implements pulumi.PulumiEnum<String> {
+enum PolicyControllerMonitoringConfigBackendsItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   monitoringBackendUnspecified("MONITORING_BACKEND_UNSPECIFIED"),
   prometheus("PROMETHEUS"),
   cloudMonitoring("CLOUD_MONITORING");
 
-  const PolicyControllerMonitoringConfigBackendsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyControllerMonitoringConfigBackendsItem fromValue(String value) {
-    for (final item in PolicyControllerMonitoringConfigBackendsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyControllerMonitoringConfigBackendsItem value: $value');
-  }
+  static PolicyControllerMonitoringConfigBackendsItem fromValue(String value) =>
+      switch (value) {
+        "MONITORING_BACKEND_UNSPECIFIED" => .monitoringBackendUnspecified,
+        "PROMETHEUS" => .prometheus,
+        "CLOUD_MONITORING" => .cloudMonitoring,
+        _ => throw ArgumentError(
+          'Unknown PolicyControllerMonitoringConfigBackendsItem value: $value',
+        ),
+      };
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_security_perimeter_response.dart';
 import 'profile_response.dart';
 import 'provisioning_issue_response.dart';
@@ -10,11 +11,14 @@ import 'resource_association_response.dart';
 class NetworkSecurityPerimeterConfigurationPropertiesResponse {
   /// Information about Network Security Perimeter
   final pulumi.Input<NetworkSecurityPerimeterResponse> networkSecurityPerimeter;
+
   /// Information about profile
   final pulumi.Input<ProfileResponse> profile;
+
   /// List of Provisioning Issues if any
   final pulumi.Input<List<ProvisioningIssueResponse>?>? provisioningIssues;
   final pulumi.Input<String?>? provisioningState;
+
   /// Information about resource association
   final pulumi.Input<ResourceAssociationResponse> resourceAssociation;
 
@@ -24,31 +28,71 @@ class NetworkSecurityPerimeterConfigurationPropertiesResponse {
   /// [provisioningIssues] List of Provisioning Issues if any
   /// [provisioningState] Optional.
   /// [resourceAssociation] Information about resource association
-  NetworkSecurityPerimeterConfigurationPropertiesResponse({
+  new({
     required this.networkSecurityPerimeter,
     required this.profile,
     this.provisioningIssues,
     pulumi.Input<String?>? provisioningState,
     required this.resourceAssociation,
-  }) : provisioningState = provisioningState ?? pulumi.Input.fromValue('Succeeded');
+  }) : provisioningState =
+           provisioningState ?? pulumi.Input.fromValue('Succeeded');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'networkSecurityPerimeter': pulumi.Input.mapInputValue<NetworkSecurityPerimeterResponse, Map<String, dynamic>>(networkSecurityPerimeter, (value) => value.toMap()),
-      'profile': pulumi.Input.mapInputValue<ProfileResponse, Map<String, dynamic>>(profile, (value) => value.toMap()),
-      'provisioningIssues': ?pulumi.Input.mapOptionalInputValue<List<ProvisioningIssueResponse>, List<Map<String, dynamic>>>(provisioningIssues, (value) => pulumi.Input.encodeList<ProvisioningIssueResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'networkSecurityPerimeter':
+          pulumi.Input.mapInputValue<
+            NetworkSecurityPerimeterResponse,
+            Map<String, dynamic>
+          >(networkSecurityPerimeter, (value) => value.toMap()),
+      'profile':
+          pulumi.Input.mapInputValue<ProfileResponse, Map<String, dynamic>>(
+            profile,
+            (value) => value.toMap(),
+          ),
+      'provisioningIssues':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ProvisioningIssueResponse>,
+            List<Map<String, dynamic>>
+          >(
+            provisioningIssues,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ProvisioningIssueResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'provisioningState': ?provisioningState,
-      'resourceAssociation': pulumi.Input.mapInputValue<ResourceAssociationResponse, Map<String, dynamic>>(resourceAssociation, (value) => value.toMap()),
+      'resourceAssociation':
+          pulumi.Input.mapInputValue<
+            ResourceAssociationResponse,
+            Map<String, dynamic>
+          >(resourceAssociation, (value) => value.toMap()),
     };
   }
 
-  factory NetworkSecurityPerimeterConfigurationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkSecurityPerimeterConfigurationPropertiesResponse(
-      networkSecurityPerimeter: pulumi.Input.fromValue(NetworkSecurityPerimeterResponse.fromMap((map['networkSecurityPerimeter']! as Map).cast<String, dynamic>())),
-      profile: pulumi.Input.fromValue(ProfileResponse.fromMap((map['profile']! as Map).cast<String, dynamic>())),
-      provisioningIssues: (() { final guardedValue = map['provisioningIssues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ProvisioningIssueResponse>(guardedValue, (value) => ProvisioningIssueResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceAssociation: pulumi.Input.fromValue(ResourceAssociationResponse.fromMap((map['resourceAssociation']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkSecurityPerimeter: pulumi.decodeObjectInput(
+        map['networkSecurityPerimeter'],
+        NetworkSecurityPerimeterResponse.fromMap,
+      ),
+      profile: pulumi.decodeObjectInput(
+        map['profile'],
+        ProfileResponse.fromMap,
+      ),
+      provisioningIssues: pulumi.decodeOptionalInput(
+        map['provisioningIssues'],
+        (value) =>
+            pulumi.decodeObjectList(value, ProvisioningIssueResponse.fromMap),
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceAssociation: pulumi.decodeObjectInput(
+        map['resourceAssociation'],
+        ResourceAssociationResponse.fromMap,
+      ),
     );
   }
 }

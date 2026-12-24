@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'member_args.dart';
 import 'member_state.dart';
 
@@ -183,14 +184,19 @@ import 'member_state.dart';
 class Member extends pulumi.CustomResource {
   /// The ID of the member AWS account.
   late final pulumi.Output<String> accountId;
+
   /// The email of the member AWS account.
   late final pulumi.Output<String?> email;
+
   /// Boolean whether to invite the account to Security Hub as a member. Defaults to `false`.
   late final pulumi.Output<bool?> invite;
+
   /// The ID of the master Security Hub AWS account.
   late final pulumi.Output<String> masterId;
+
   /// The status of the member account relationship.
   late final pulumi.Output<String> memberStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -198,16 +204,13 @@ class Member extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Member]. {@macro pulumi_securityhub_member_member_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Member(
-    String name, {
-    MemberArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:securityhub/member:Member',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Member(String name, {MemberArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:securityhub/member:Member',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     email = registerOutput<String?>('email');
     invite = registerOutput<bool?>('invite');
@@ -235,11 +238,11 @@ class Member extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/member:Member',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/member:Member',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     email = registerOutput<String?>('email');
     invite = registerOutput<bool?>('invite');

@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey {
+class const GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey({
   /// The self link of the encryption key that is stored in Google Cloud KMS. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  final pulumi.Input<String> kmsKeySelfLink;
+  required final pulumi.Input<String> kmsKeySelfLink,
+
   /// The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used.
-  final pulumi.Input<String> kmsKeyServiceAccount;
+  required final pulumi.Input<String> kmsKeyServiceAccount,
+
   /// Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  final pulumi.Input<String> rawKey;
+  required final pulumi.Input<String> rawKey,
+
   /// Specifies an RFC 4648 base64 encoded, RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  final pulumi.Input<String> rsaEncryptedKey;
+  required final pulumi.Input<String> rsaEncryptedKey,
+
   /// The SHA256 hash of the encryption key used to encrypt this disk.
-  final pulumi.Input<String> sha256;
-
-  /// Creates a new [GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey].
-  /// [kmsKeySelfLink] The self link of the encryption key that is stored in Google Cloud KMS. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  /// [kmsKeyServiceAccount] The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used.
-  /// [rawKey] Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  /// [rsaEncryptedKey] Specifies an RFC 4648 base64 encoded, RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. Only one of kms_key_self_link, rsaEncryptedKey and rawKey may be set.
-  /// [sha256] The SHA256 hash of the encryption key used to encrypt this disk.
-  const GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey({
-    required this.kmsKeySelfLink,
-    required this.kmsKeyServiceAccount,
-    required this.rawKey,
-    required this.rsaEncryptedKey,
-    required this.sha256,
-  });
-
+  required final pulumi.Input<String> sha256,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeySelfLink': kmsKeySelfLink,
@@ -38,13 +28,22 @@ class GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey {
     };
   }
 
-  factory GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return GetInstanceBootDiskInitializeParamSourceSnapshotEncryptionKey(
-      kmsKeySelfLink: pulumi.Input.fromValue(map['kmsKeySelfLink'] as String),
-      kmsKeyServiceAccount: pulumi.Input.fromValue(map['kmsKeyServiceAccount'] as String),
-      rawKey: pulumi.Input.fromValue(map['rawKey'] as String),
-      rsaEncryptedKey: pulumi.Input.fromValue(map['rsaEncryptedKey'] as String),
-      sha256: pulumi.Input.fromValue(map['sha256'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeySelfLink: pulumi.decodeInput(
+        map['kmsKeySelfLink'],
+        pulumi.decodeString,
+      ),
+      kmsKeyServiceAccount: pulumi.decodeInput(
+        map['kmsKeyServiceAccount'],
+        pulumi.decodeString,
+      ),
+      rawKey: pulumi.decodeInput(map['rawKey'], pulumi.decodeString),
+      rsaEncryptedKey: pulumi.decodeInput(
+        map['rsaEncryptedKey'],
+        pulumi.decodeString,
+      ),
+      sha256: pulumi.decodeInput(map['sha256'], pulumi.decodeString),
     );
   }
 }

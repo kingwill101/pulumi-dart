@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFolderSettings.
 /// {@endtemplate}
 /// {@macro pulumi_observability_get_folder_settings_get_folder_settings_args_doc}
-class GetFolderSettingsArgs {
+class const GetFolderSettingsArgs({
   /// The folder for which to retrieve settings.
-  final pulumi.Input<String> folder;
+  required final pulumi.Input<String> folder,
+
   /// The location of the settings.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetFolderSettingsArgs].
-  /// [folder] The folder for which to retrieve settings.
-  /// [location] The location of the settings.
-  const GetFolderSettingsArgs({
-    required this.folder,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'folder': folder,
-      'location': location,
-    };
+    return <String, dynamic>{'folder': folder, 'location': location};
   }
 
-  factory GetFolderSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetFolderSettingsArgs(
-      folder: pulumi.Input.fromValue(map['folder'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      folder: pulumi.decodeInput(map['folder'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

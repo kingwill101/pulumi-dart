@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_default_profile_local_domain_fallback_args.dart';
 import 'zero_trust_device_default_profile_local_domain_fallback_domain.dart';
 import 'zero_trust_device_default_profile_local_domain_fallback_state.dart';
@@ -166,9 +167,13 @@ import 'zero_trust_device_default_profile_local_domain_fallback_state.dart';
 /// ```sh
 /// $ pulumi import cloudflare:index/zeroTrustDeviceDefaultProfileLocalDomainFallback:ZeroTrustDeviceDefaultProfileLocalDomainFallback example '<account_id>'
 /// ```
-class ZeroTrustDeviceDefaultProfileLocalDomainFallback extends pulumi.CustomResource {
+class ZeroTrustDeviceDefaultProfileLocalDomainFallback
+    extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
-  late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>> domains;
+  late final pulumi.Output<
+    List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>
+  >
+  domains;
 
   /// Creates a new [ZeroTrustDeviceDefaultProfileLocalDomainFallback].
   /// [name] The Pulumi resource name.
@@ -179,13 +184,25 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallback extends pulumi.CustomReso
     ZeroTrustDeviceDefaultProfileLocalDomainFallbackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDefaultProfileLocalDomainFallback:ZeroTrustDeviceDefaultProfileLocalDomainFallback',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDefaultProfileLocalDomainFallback:ZeroTrustDeviceDefaultProfileLocalDomainFallback',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    domains = registerOutput<List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    domains =
+        registerOutput<
+          List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>
+        >(
+          'domains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ZeroTrustDeviceDefaultProfileLocalDomainFallback] resource's state with the given [name] and [id].
@@ -207,13 +224,25 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallback extends pulumi.CustomReso
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDefaultProfileLocalDomainFallback:ZeroTrustDeviceDefaultProfileLocalDomainFallback',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDefaultProfileLocalDomainFallback:ZeroTrustDeviceDefaultProfileLocalDomainFallback',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    domains = registerOutput<List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    domains =
+        registerOutput<
+          List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>
+        >(
+          'domains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDeviceDefaultProfileLocalDomainFallback] resource.
@@ -226,6 +255,18 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallback extends pulumi.CustomReso
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    domains = registerOutput<List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    domains =
+        registerOutput<
+          List<ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain>
+        >(
+          'domains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain.fromMap,
+            ),
+          ),
+        );
   }
 }

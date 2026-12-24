@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_edu_enrollment_args.dart';
 import 'get_edu_enrollment_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetEduEnrollmentResult> getEduEnrollmentOutput(
   GetEduEnrollmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:programenrollment:getEduEnrollment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEduEnrollmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:programenrollment:getEduEnrollment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEduEnrollmentResult.fromMap);
 }

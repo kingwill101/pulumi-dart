@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_key_configuration_args.dart';
 import 'zero_trust_access_key_configuration_state.dart';
 
@@ -133,10 +134,13 @@ import 'zero_trust_access_key_configuration_state.dart';
 class ZeroTrustAccessKeyConfiguration extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The number of days until the next key rotation.
   late final pulumi.Output<double> daysUntilNextRotation;
+
   /// The number of days between key rotations.
   late final pulumi.Output<double> keyRotationIntervalDays;
+
   /// The timestamp of the previous key rotation.
   late final pulumi.Output<String> lastKeyRotationAt;
 
@@ -149,11 +153,11 @@ class ZeroTrustAccessKeyConfiguration extends pulumi.CustomResource {
     ZeroTrustAccessKeyConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessKeyConfiguration:ZeroTrustAccessKeyConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessKeyConfiguration:ZeroTrustAccessKeyConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     daysUntilNextRotation = registerOutput<double>('daysUntilNextRotation');
     keyRotationIntervalDays = registerOutput<double>('keyRotationIntervalDays');
@@ -179,11 +183,11 @@ class ZeroTrustAccessKeyConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessKeyConfiguration:ZeroTrustAccessKeyConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessKeyConfiguration:ZeroTrustAccessKeyConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     daysUntilNextRotation = registerOutput<double>('daysUntilNextRotation');
     keyRotationIntervalDays = registerOutput<double>('keyRotationIntervalDays');

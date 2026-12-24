@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The bucket's custom placement configuration for Custom Dual Regions.
-class BucketCustomPlacementConfig {
+class const BucketCustomPlacementConfig({
   /// The list of regional locations in which data is placed.
-  final pulumi.Input<List<String>?>? dataLocations;
-
-  /// Creates a new [BucketCustomPlacementConfig].
-  /// [dataLocations] The list of regional locations in which data is placed.
-  const BucketCustomPlacementConfig({
-    this.dataLocations,
-  });
-
+  final pulumi.Input<List<String>?>? dataLocations,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataLocations': ?dataLocations,
-    };
+    return <String, dynamic>{'dataLocations': ?dataLocations};
   }
 
-  factory BucketCustomPlacementConfig.fromMap(Map<String, dynamic> map) {
-    return BucketCustomPlacementConfig(
-      dataLocations: (() { final guardedValue = map['dataLocations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataLocations: pulumi.decodeOptionalInput(
+        map['dataLocations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

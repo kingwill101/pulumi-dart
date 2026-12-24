@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Thing resources.
-class ThingState {
+class const ThingState({
   /// The ARN of the thing.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Map of attributes of the thing.
-  final pulumi.Input<Map<String, String>?>? attributes;
+  final pulumi.Input<Map<String, String>?>? attributes,
+
   /// The default client ID.
-  final pulumi.Input<String?>? defaultClientId;
+  final pulumi.Input<String?>? defaultClientId,
+
   /// The name of the thing.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The thing type name.
-  final pulumi.Input<String?>? thingTypeName;
+  final pulumi.Input<String?>? thingTypeName,
+
   /// The current version of the thing record in the registry.
-  final pulumi.Input<int?>? version;
-
-  /// Creates a new [ThingState].
-  /// [arn] The ARN of the thing.
-  /// [attributes] Map of attributes of the thing.
-  /// [defaultClientId] The default client ID.
-  /// [name] The name of the thing.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [thingTypeName] The thing type name.
-  /// [version] The current version of the thing record in the registry.
-  const ThingState({
-    this.arn,
-    this.attributes,
-    this.defaultClientId,
-    this.name,
-    this.region,
-    this.thingTypeName,
-    this.version,
-  });
-
+  final pulumi.Input<int?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -49,15 +37,24 @@ class ThingState {
     };
   }
 
-  factory ThingState.fromMap(Map<String, dynamic> map) {
-    return ThingState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      defaultClientId: (() { final guardedValue = map['defaultClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thingTypeName: (() { final guardedValue = map['thingTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      attributes: pulumi.decodeOptionalInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      defaultClientId: pulumi.decodeOptionalInput(
+        map['defaultClientId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      thingTypeName: pulumi.decodeOptionalInput(
+        map['thingTypeName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeInt),
     );
   }
 }

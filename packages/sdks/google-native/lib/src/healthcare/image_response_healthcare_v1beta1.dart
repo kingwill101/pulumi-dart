@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Raw bytes representing consent artifact content.
-class ImageResponseHealthcareV1beta1 {
+class const ImageResponseHealthcareV1beta1({
   /// Input only. Points to a Cloud Storage URI containing the consent artifact content. The URI must be in the following format: `gs://{bucket_id}/{object_id}`. The Cloud Healthcare API service account must have the `roles/storage.objectViewer` Cloud IAM role for this Cloud Storage location. The consent artifact content at this URI is copied to a Cloud Storage location managed by the Cloud Healthcare API. Responses to fetching requests return the consent artifact content in raw_bytes.
-  final pulumi.Input<String> gcsUri;
+  required final pulumi.Input<String> gcsUri,
+
   /// Consent artifact content represented as a stream of bytes. This field is populated when returned in GetConsentArtifact response, but not included in CreateConsentArtifact and ListConsentArtifact response.
-  final pulumi.Input<String> rawBytes;
-
-  /// Creates a new [ImageResponseHealthcareV1beta1].
-  /// [gcsUri] Input only. Points to a Cloud Storage URI containing the consent artifact content. The URI must be in the following format: `gs://{bucket_id}/{object_id}`. The Cloud Healthcare API service account must have the `roles/storage.objectViewer` Cloud IAM role for this Cloud Storage location. The consent artifact content at this URI is copied to a Cloud Storage location managed by the Cloud Healthcare API. Responses to fetching requests return the consent artifact content in raw_bytes.
-  /// [rawBytes] Consent artifact content represented as a stream of bytes. This field is populated when returned in GetConsentArtifact response, but not included in CreateConsentArtifact and ListConsentArtifact response.
-  const ImageResponseHealthcareV1beta1({
-    required this.gcsUri,
-    required this.rawBytes,
-  });
-
+  required final pulumi.Input<String> rawBytes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gcsUri': gcsUri,
-      'rawBytes': rawBytes,
-    };
+    return <String, dynamic>{'gcsUri': gcsUri, 'rawBytes': rawBytes};
   }
 
-  factory ImageResponseHealthcareV1beta1.fromMap(Map<String, dynamic> map) {
-    return ImageResponseHealthcareV1beta1(
-      gcsUri: pulumi.Input.fromValue(map['gcsUri'] as String),
-      rawBytes: pulumi.Input.fromValue(map['rawBytes'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcsUri: pulumi.decodeInput(map['gcsUri'], pulumi.decodeString),
+      rawBytes: pulumi.decodeInput(map['rawBytes'], pulumi.decodeString),
     );
   }
 }

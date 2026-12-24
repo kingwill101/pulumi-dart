@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertPrometheusRuleGroupRuleAlertResolution {
+class const AlertPrometheusRuleGroupRuleAlertResolution({
   /// Is the alert auto-resolution? Possible values are `true` and `false`.
-  final pulumi.Input<bool?>? autoResolved;
+  final pulumi.Input<bool?>? autoResolved,
+
   /// Specifies the alert auto-resolution interval, represented in ISO 8601 duration format.
-  final pulumi.Input<String?>? timeToResolve;
-
-  /// Creates a new [AlertPrometheusRuleGroupRuleAlertResolution].
-  /// [autoResolved] Is the alert auto-resolution? Possible values are `true` and `false`.
-  /// [timeToResolve] Specifies the alert auto-resolution interval, represented in ISO 8601 duration format.
-  const AlertPrometheusRuleGroupRuleAlertResolution({
-    this.autoResolved,
-    this.timeToResolve,
-  });
-
+  final pulumi.Input<String?>? timeToResolve,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoResolved': ?autoResolved,
@@ -23,10 +16,16 @@ class AlertPrometheusRuleGroupRuleAlertResolution {
     };
   }
 
-  factory AlertPrometheusRuleGroupRuleAlertResolution.fromMap(Map<String, dynamic> map) {
-    return AlertPrometheusRuleGroupRuleAlertResolution(
-      autoResolved: (() { final guardedValue = map['autoResolved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      timeToResolve: (() { final guardedValue = map['timeToResolve']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoResolved: pulumi.decodeOptionalInput(
+        map['autoResolved'],
+        pulumi.decodeBool,
+      ),
+      timeToResolve: pulumi.decodeOptionalInput(
+        map['timeToResolve'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

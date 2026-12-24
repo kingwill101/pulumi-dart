@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entry_link_args.dart';
 import 'entry_link_aspect.dart';
 import 'entry_link_entry_reference.dart';
@@ -1040,8 +1041,10 @@ class EntryLink extends pulumi.CustomResource {
   /// The Aspects attached to the Entry Link.
   /// Structure is documented below.
   late final pulumi.Output<List<EntryLinkAspect>?> aspects;
+
   /// The time when the Entry Link was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1049,24 +1052,32 @@ class EntryLink extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The id of the entry group this entry link is in.
   late final pulumi.Output<String> entryGroupId;
+
   /// The id of the entry link to create.
   late final pulumi.Output<String> entryLinkId;
+
   /// Relative resource name of the Entry Link Type used to create this Entry Link. For example:
   /// projects/dataplex-types/locations/global/entryLinkTypes/definition
   late final pulumi.Output<String> entryLinkType;
+
   /// Specifies the Entries referenced in the Entry Link. There should be exactly two entry references.
   /// Structure is documented below.
   late final pulumi.Output<List<EntryLinkEntryReference>> entryReferences;
+
   /// The location for the entry.
   late final pulumi.Output<String> location;
+
   /// The relative resource name of the Entry Link, of the form:
   /// projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/entryLinks/{entry_link_id}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The time when the Entry Link was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1079,18 +1090,31 @@ class EntryLink extends pulumi.CustomResource {
     EntryLinkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/entryLink:EntryLink',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    aspects = registerOutput<List<EntryLinkAspect>?>('aspects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkAspect>(guardedValue, (value) => EntryLinkAspect.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataplex/entryLink:EntryLink',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    aspects = registerOutput<List<EntryLinkAspect>?>(
+      'aspects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntryLinkAspect.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     entryGroupId = registerOutput<String>('entryGroupId');
     entryLinkId = registerOutput<String>('entryLinkId');
     entryLinkType = registerOutput<String>('entryLinkType');
-    entryReferences = registerOutput<List<EntryLinkEntryReference>>('entryReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkEntryReference>(guardedValue, (value) => EntryLinkEntryReference.fromMap((value as Map).cast<String, dynamic>())); });
+    entryReferences = registerOutput<List<EntryLinkEntryReference>>(
+      'entryReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryLinkEntryReference.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -1116,18 +1140,31 @@ class EntryLink extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/entryLink:EntryLink',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aspects = registerOutput<List<EntryLinkAspect>?>('aspects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkAspect>(guardedValue, (value) => EntryLinkAspect.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataplex/entryLink:EntryLink',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aspects = registerOutput<List<EntryLinkAspect>?>(
+      'aspects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntryLinkAspect.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     entryGroupId = registerOutput<String>('entryGroupId');
     entryLinkId = registerOutput<String>('entryLinkId');
     entryLinkType = registerOutput<String>('entryLinkType');
-    entryReferences = registerOutput<List<EntryLinkEntryReference>>('entryReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkEntryReference>(guardedValue, (value) => EntryLinkEntryReference.fromMap((value as Map).cast<String, dynamic>())); });
+    entryReferences = registerOutput<List<EntryLinkEntryReference>>(
+      'entryReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryLinkEntryReference.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -1143,15 +1180,28 @@ class EntryLink extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aspects = registerOutput<List<EntryLinkAspect>?>('aspects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkAspect>(guardedValue, (value) => EntryLinkAspect.fromMap((value as Map).cast<String, dynamic>())); });
+    aspects = registerOutput<List<EntryLinkAspect>?>(
+      'aspects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, EntryLinkAspect.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     entryGroupId = registerOutput<String>('entryGroupId');
     entryLinkId = registerOutput<String>('entryLinkId');
     entryLinkType = registerOutput<String>('entryLinkType');
-    entryReferences = registerOutput<List<EntryLinkEntryReference>>('entryReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryLinkEntryReference>(guardedValue, (value) => EntryLinkEntryReference.fromMap((value as Map).cast<String, dynamic>())); });
+    entryReferences = registerOutput<List<EntryLinkEntryReference>>(
+      'entryReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryLinkEntryReference.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

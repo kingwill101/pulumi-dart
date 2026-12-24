@@ -6,41 +6,29 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ScheduledSynchronizationSetting.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_scheduled_synchronization_setting_args_doc}
-class ScheduledSynchronizationSettingArgs {
+class const ScheduledSynchronizationSettingArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Kind of synchronization setting.
   /// Expected value is 'ScheduleBased'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Recurrence Interval
-  final pulumi.Input<dynamic> recurrenceInterval;
+  required final pulumi.Input<dynamic> recurrenceInterval,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the share to add the synchronization setting to.
-  final pulumi.Input<String> shareName;
+  required final pulumi.Input<String> shareName,
+
   /// The name of the synchronizationSetting.
-  final pulumi.Input<String?>? synchronizationSettingName;
+  final pulumi.Input<String?>? synchronizationSettingName,
+
   /// Synchronization time
-  final pulumi.Input<String> synchronizationTime;
-
-  /// Creates a new [ScheduledSynchronizationSettingArgs].
-  /// [accountName] The name of the share account.
-  /// [kind] Kind of synchronization setting.
-  /// [recurrenceInterval] Recurrence Interval
-  /// [resourceGroupName] The resource group name.
-  /// [shareName] The name of the share to add the synchronization setting to.
-  /// [synchronizationSettingName] The name of the synchronizationSetting.
-  /// [synchronizationTime] Synchronization time
-  const ScheduledSynchronizationSettingArgs({
-    required this.accountName,
-    required this.kind,
-    required this.recurrenceInterval,
-    required this.resourceGroupName,
-    required this.shareName,
-    this.synchronizationSettingName,
-    required this.synchronizationTime,
-  });
-
+  required final pulumi.Input<String> synchronizationTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -53,15 +41,27 @@ class ScheduledSynchronizationSettingArgs {
     };
   }
 
-  factory ScheduledSynchronizationSettingArgs.fromMap(Map<String, dynamic> map) {
-    return ScheduledSynchronizationSettingArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      recurrenceInterval: pulumi.Input.fromValue(map['recurrenceInterval']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareName: pulumi.Input.fromValue(map['shareName'] as String),
-      synchronizationSettingName: (() { final guardedValue = map['synchronizationSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synchronizationTime: pulumi.Input.fromValue(map['synchronizationTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      recurrenceInterval: pulumi.decodeInput(
+        map['recurrenceInterval'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareName: pulumi.decodeInput(map['shareName'], pulumi.decodeString),
+      synchronizationSettingName: pulumi.decodeOptionalInput(
+        map['synchronizationSettingName'],
+        pulumi.decodeString,
+      ),
+      synchronizationTime: pulumi.decodeInput(
+        map['synchronizationTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

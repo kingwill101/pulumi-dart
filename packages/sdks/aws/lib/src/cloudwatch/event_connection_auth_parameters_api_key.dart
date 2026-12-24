@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventConnectionAuthParametersApiKey {
+class const EventConnectionAuthParametersApiKey({
   /// Header Name.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Header Value. Created and stored in AWS Secrets Manager.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [EventConnectionAuthParametersApiKey].
-  /// [key] Header Name.
-  /// [value] Header Value. Created and stored in AWS Secrets Manager.
-  const EventConnectionAuthParametersApiKey({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory EventConnectionAuthParametersApiKey.fromMap(Map<String, dynamic> map) {
-    return EventConnectionAuthParametersApiKey(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

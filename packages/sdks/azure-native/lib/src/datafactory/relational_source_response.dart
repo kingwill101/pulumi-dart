@@ -3,41 +3,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A copy activity source for various relational databases.
-class RelationalSourceResponse {
+class const RelationalSourceResponse({
   /// Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects).
-  final pulumi.Input<dynamic>? additionalColumns;
+  final pulumi.Input<dynamic>? additionalColumns,
+
   /// If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? disableMetricsCollection;
+  final pulumi.Input<dynamic>? disableMetricsCollection,
+
   /// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  final pulumi.Input<dynamic>? maxConcurrentConnections;
+  final pulumi.Input<dynamic>? maxConcurrentConnections,
+
   /// Database query. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? query;
+  final pulumi.Input<dynamic>? query,
+
   /// Source retry count. Type: integer (or Expression with resultType integer).
-  final pulumi.Input<dynamic>? sourceRetryCount;
+  final pulumi.Input<dynamic>? sourceRetryCount,
+
   /// Source retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  final pulumi.Input<dynamic>? sourceRetryWait;
+  final pulumi.Input<dynamic>? sourceRetryWait,
+
   /// Copy source type.
   /// Expected value is 'RelationalSource'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [RelationalSourceResponse].
-  /// [additionalColumns] Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects).
-  /// [disableMetricsCollection] If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean).
-  /// [maxConcurrentConnections] The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
-  /// [query] Database query. Type: string (or Expression with resultType string).
-  /// [sourceRetryCount] Source retry count. Type: integer (or Expression with resultType integer).
-  /// [sourceRetryWait] Source retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
-  /// [type] Copy source type.
-  const RelationalSourceResponse({
-    this.additionalColumns,
-    this.disableMetricsCollection,
-    this.maxConcurrentConnections,
-    this.query,
-    this.sourceRetryCount,
-    this.sourceRetryWait,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -50,15 +38,30 @@ class RelationalSourceResponse {
     };
   }
 
-  factory RelationalSourceResponse.fromMap(Map<String, dynamic> map) {
-    return RelationalSourceResponse(
-      additionalColumns: (() { final guardedValue = map['additionalColumns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      disableMetricsCollection: (() { final guardedValue = map['disableMetricsCollection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxConcurrentConnections: (() { final guardedValue = map['maxConcurrentConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      query: (() { final guardedValue = map['query']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceRetryCount: (() { final guardedValue = map['sourceRetryCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceRetryWait: (() { final guardedValue = map['sourceRetryWait']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalColumns: pulumi.decodeOptionalInput(
+        map['additionalColumns'],
+        (value) => value,
+      ),
+      disableMetricsCollection: pulumi.decodeOptionalInput(
+        map['disableMetricsCollection'],
+        (value) => value,
+      ),
+      maxConcurrentConnections: pulumi.decodeOptionalInput(
+        map['maxConcurrentConnections'],
+        (value) => value,
+      ),
+      query: pulumi.decodeOptionalInput(map['query'], (value) => value),
+      sourceRetryCount: pulumi.decodeOptionalInput(
+        map['sourceRetryCount'],
+        (value) => value,
+      ),
+      sourceRetryWait: pulumi.decodeOptionalInput(
+        map['sourceRetryWait'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

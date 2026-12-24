@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_space_args.dart';
 import 'agent_space_state.dart';
 
@@ -378,26 +379,36 @@ import 'agent_space_state.dart';
 class AgentSpace extends pulumi.CustomResource {
   /// Unique identifier of the Agent Space.
   late final pulumi.Output<String> agentSpaceId;
+
   /// ARN of the Agent Space.
   late final pulumi.Output<String> arn;
+
   /// Timestamp when the Agent Space was created.
   late final pulumi.Output<String> createdAt;
+
   /// Description of the Agent Space.
   late final pulumi.Output<String?> description;
+
   /// ARN of the AWS KMS key used to encrypt resources. Forces new resource.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Locale for the Agent Space, which determines the language used in agent responses (e.g., `en`).
   late final pulumi.Output<String> locale;
+
   /// Name of the Agent Space.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Timestamp when the Agent Space was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -410,11 +421,11 @@ class AgentSpace extends pulumi.CustomResource {
     AgentSpaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsagent/agentSpace:AgentSpace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:devopsagent/agentSpace:AgentSpace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     agentSpaceId = registerOutput<String>('agentSpaceId');
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
@@ -423,8 +434,20 @@ class AgentSpace extends pulumi.CustomResource {
     locale = registerOutput<String>('locale');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -447,11 +470,11 @@ class AgentSpace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsagent/agentSpace:AgentSpace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:devopsagent/agentSpace:AgentSpace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentSpaceId = registerOutput<String>('agentSpaceId');
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
@@ -460,8 +483,20 @@ class AgentSpace extends pulumi.CustomResource {
     locale = registerOutput<String>('locale');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -480,10 +515,22 @@ class AgentSpace extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     locale = registerOutput<String>('locale');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

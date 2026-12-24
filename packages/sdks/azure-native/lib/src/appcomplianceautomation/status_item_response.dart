@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Single status.
-class StatusItemResponse {
+class const StatusItemResponse({
   /// Status name - e.g. "Active", "Failed".
-  final pulumi.Input<String?>? statusName;
+  final pulumi.Input<String?>? statusName,
+
   /// Status value. e.g. "100", or "100%".
-  final pulumi.Input<String?>? statusValue;
-
-  /// Creates a new [StatusItemResponse].
-  /// [statusName] Status name - e.g. "Active", "Failed".
-  /// [statusValue] Status value. e.g. "100", or "100%".
-  const StatusItemResponse({
-    this.statusName,
-    this.statusValue,
-  });
-
+  final pulumi.Input<String?>? statusValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'statusName': ?statusName,
@@ -24,10 +17,16 @@ class StatusItemResponse {
     };
   }
 
-  factory StatusItemResponse.fromMap(Map<String, dynamic> map) {
-    return StatusItemResponse(
-      statusName: (() { final guardedValue = map['statusName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusValue: (() { final guardedValue = map['statusValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      statusName: pulumi.decodeOptionalInput(
+        map['statusName'],
+        pulumi.decodeString,
+      ),
+      statusValue: pulumi.decodeOptionalInput(
+        map['statusValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

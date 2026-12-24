@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_contact_args.dart';
 import 'get_contact_profile_args.dart';
 import 'get_contact_profile_result.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetContactResult> getContactOutput(
   GetContactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getContact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getContact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactResult.fromMap);
 }
 
 /// Gets the specified contact Profile in a specified resource group.
@@ -71,11 +74,13 @@ pulumi.Output<GetContactProfileResult> getContactProfileOutput(
   GetContactProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getContactProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getContactProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactProfileResult.fromMap);
 }
 
 /// Gets the specified edge site in a specified resource group.
@@ -102,11 +107,13 @@ pulumi.Output<GetEdgeSiteResult> getEdgeSiteOutput(
   GetEdgeSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getEdgeSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getEdgeSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeSiteResult.fromMap);
 }
 
 /// Get a GeoCatalog
@@ -133,11 +140,13 @@ pulumi.Output<GetGeoCatalogResult> getGeoCatalogOutput(
   GetGeoCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getGeoCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGeoCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getGeoCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGeoCatalogResult.fromMap);
 }
 
 /// Gets the specified ground station in a specified resource group.
@@ -164,11 +173,13 @@ pulumi.Output<GetGroundStationResult> getGroundStationOutput(
   GetGroundStationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getGroundStation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroundStationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getGroundStation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroundStationResult.fromMap);
 }
 
 /// Gets the specified L2 connection in a specified resource group.
@@ -195,11 +206,13 @@ pulumi.Output<GetL2ConnectionResult> getL2ConnectionOutput(
   GetL2ConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getL2Connection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetL2ConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getL2Connection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetL2ConnectionResult.fromMap);
 }
 
 /// Gets the specified spacecraft in a specified resource group.
@@ -224,11 +237,13 @@ pulumi.Output<GetSpacecraftResult> getSpacecraftOutput(
   GetSpacecraftArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:getSpacecraft',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacecraftResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:getSpacecraft',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacecraftResult.fromMap);
 }
 
 /// Returns a list of L2 Connections attached to an edge site.
@@ -255,11 +270,13 @@ pulumi.Output<ListEdgeSiteL2ConnectionsResult> listEdgeSiteL2ConnectionsOutput(
   ListEdgeSiteL2ConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:listEdgeSiteL2Connections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEdgeSiteL2ConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:listEdgeSiteL2Connections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEdgeSiteL2ConnectionsResult.fromMap);
 }
 
 /// Returns a list of L2 Connections attached to an ground station.
@@ -282,15 +299,18 @@ Future<ListGroundStationL2ConnectionsResult> listGroundStationL2Connections(
   return ListGroundStationL2ConnectionsResult.fromMap(result);
 }
 
-pulumi.Output<ListGroundStationL2ConnectionsResult> listGroundStationL2ConnectionsOutput(
+pulumi.Output<ListGroundStationL2ConnectionsResult>
+listGroundStationL2ConnectionsOutput(
   ListGroundStationL2ConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:listGroundStationL2Connections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGroundStationL2ConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:listGroundStationL2Connections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGroundStationL2ConnectionsResult.fromMap);
 }
 
 /// Returns list of available contacts. A contact is available if the spacecraft is visible from the ground station for more than the minimum viable contact duration provided in the contact profile.
@@ -311,13 +331,16 @@ Future<ListSpacecraftAvailableContactsResult> listSpacecraftAvailableContacts(
   return ListSpacecraftAvailableContactsResult.fromMap(result);
 }
 
-pulumi.Output<ListSpacecraftAvailableContactsResult> listSpacecraftAvailableContactsOutput(
+pulumi.Output<ListSpacecraftAvailableContactsResult>
+listSpacecraftAvailableContactsOutput(
   ListSpacecraftAvailableContactsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:orbital:listSpacecraftAvailableContacts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSpacecraftAvailableContactsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:orbital:listSpacecraftAvailableContacts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSpacecraftAvailableContactsResult.fromMap);
 }

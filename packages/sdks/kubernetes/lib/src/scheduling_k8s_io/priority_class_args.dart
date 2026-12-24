@@ -1,67 +1,75 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 
 /// {@template pulumi_scheduling_k8s_io_v1_priority_class_args_doc}
 /// The set of arguments for PriorityClass.
 /// {@endtemplate}
 /// {@macro pulumi_scheduling_k8s_io_v1_priority_class_args_doc}
-class PriorityClassArgs {
+class const PriorityClassArgs({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// description is an arbitrary string that usually provides guidelines on when this priority class should be used.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// globalDefault specifies whether this PriorityClass should be considered as the default priority for pods that do not have any priority class. Only one PriorityClass can be marked as `globalDefault`. However, if more than one PriorityClasses exists with their `globalDefault` field set to true, the smallest value of such global default PriorityClasses will be used as the default priority.
-  final pulumi.Input<bool?>? globalDefault;
+  final pulumi.Input<bool?>? globalDefault,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  final pulumi.Input<ObjectMeta?>? metadata;
+  final pulumi.Input<ObjectMeta?>? metadata,
+
   /// preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset.
-  final pulumi.Input<String?>? preemptionPolicy;
+  final pulumi.Input<String?>? preemptionPolicy,
+
   /// value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec.
-  final pulumi.Input<int> value;
-
-  /// Creates a new [PriorityClassArgs].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [description] description is an arbitrary string that usually provides guidelines on when this priority class should be used.
-  /// [globalDefault] globalDefault specifies whether this PriorityClass should be considered as the default priority for pods that do not have any priority class. Only one PriorityClass can be marked as `globalDefault`. However, if more than one PriorityClasses exists with their `globalDefault` field set to true, the smallest value of such global default PriorityClasses will be used as the default priority.
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [metadata] metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  /// [preemptionPolicy] preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset.
-  /// [value] value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec.
-  const PriorityClassArgs({
-    this.apiVersion,
-    this.description,
-    this.globalDefault,
-    this.kind,
-    this.metadata,
-    this.preemptionPolicy,
-    required this.value,
-  });
-
+  required final pulumi.Input<int> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'description': ?description,
       'globalDefault': ?globalDefault,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(metadata, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(
+            metadata,
+            (value) => value.toMap(),
+          ),
       'preemptionPolicy': ?preemptionPolicy,
       'value': value,
     };
   }
 
-  factory PriorityClassArgs.fromMap(Map<String, dynamic> map) {
-    return PriorityClassArgs(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalDefault: (() { final guardedValue = map['globalDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      preemptionPolicy: (() { final guardedValue = map['preemptionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      globalDefault: pulumi.decodeOptionalInput(
+        map['globalDefault'],
+        pulumi.decodeBool,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ObjectMeta.fromMap,
+      ),
+      preemptionPolicy: pulumi.decodeOptionalInput(
+        map['preemptionPolicy'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeInt),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoadBalancerMinimumLoadBalancerCapacity {
+class const LoadBalancerMinimumLoadBalancerCapacity({
   /// The number of capacity units.
-  final pulumi.Input<int> capacityUnits;
-
-  /// Creates a new [LoadBalancerMinimumLoadBalancerCapacity].
-  /// [capacityUnits] The number of capacity units.
-  const LoadBalancerMinimumLoadBalancerCapacity({
-    required this.capacityUnits,
-  });
-
+  required final pulumi.Input<int> capacityUnits,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacityUnits': capacityUnits,
-    };
+    return <String, dynamic>{'capacityUnits': capacityUnits};
   }
 
-  factory LoadBalancerMinimumLoadBalancerCapacity.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerMinimumLoadBalancerCapacity(
-      capacityUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacityUnits'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityUnits: pulumi.decodeInput(map['capacityUnits'], pulumi.decodeInt),
     );
   }
 }

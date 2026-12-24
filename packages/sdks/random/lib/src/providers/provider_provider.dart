@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_terraform_config_result.dart';
 
 /// The provider type for the random package. By default, resources use package-wide configuration
@@ -9,15 +10,13 @@ class ProviderProvider extends pulumi.ProviderResource {
   /// Creates a new [ProviderProvider].
   /// [name] The Pulumi resource name.
   /// [options] Resource options controlling this resource's behavior.
-  ProviderProvider(
-    String name, {
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'random',
-          name,
-          const <String, pulumi.Input<dynamic>>{},
-          pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
-        );
+  ProviderProvider(String name, {pulumi.CustomResourceOptions? options})
+    : super(
+        'random',
+        name,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
+      );
 
   /// This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.
   Future<ProviderTerraformConfigResult> terraformConfig() async {

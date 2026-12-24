@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The governance email weekly notification configuration.
-class GovernanceEmailNotificationResponse {
+class const GovernanceEmailNotificationResponse({
   /// Exclude manager from weekly email notification.
-  final pulumi.Input<bool?>? disableManagerEmailNotification;
+  final pulumi.Input<bool?>? disableManagerEmailNotification,
+
   /// Exclude  owner from weekly email notification.
-  final pulumi.Input<bool?>? disableOwnerEmailNotification;
-
-  /// Creates a new [GovernanceEmailNotificationResponse].
-  /// [disableManagerEmailNotification] Exclude manager from weekly email notification.
-  /// [disableOwnerEmailNotification] Exclude  owner from weekly email notification.
-  const GovernanceEmailNotificationResponse({
-    this.disableManagerEmailNotification,
-    this.disableOwnerEmailNotification,
-  });
-
+  final pulumi.Input<bool?>? disableOwnerEmailNotification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableManagerEmailNotification': ?disableManagerEmailNotification,
@@ -24,10 +17,16 @@ class GovernanceEmailNotificationResponse {
     };
   }
 
-  factory GovernanceEmailNotificationResponse.fromMap(Map<String, dynamic> map) {
-    return GovernanceEmailNotificationResponse(
-      disableManagerEmailNotification: (() { final guardedValue = map['disableManagerEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disableOwnerEmailNotification: (() { final guardedValue = map['disableOwnerEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableManagerEmailNotification: pulumi.decodeOptionalInput(
+        map['disableManagerEmailNotification'],
+        pulumi.decodeBool,
+      ),
+      disableOwnerEmailNotification: pulumi.decodeOptionalInput(
+        map['disableOwnerEmailNotification'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateConnection.
 /// {@endtemplate}
 /// {@macro pulumi_datastream_v1_get_private_connection_args_doc}
-class GetPrivateConnectionArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> privateConnectionId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPrivateConnectionArgs].
-  /// [location] Required.
-  /// [privateConnectionId] Required.
-  /// [project] Optional.
-  const GetPrivateConnectionArgs({
-    required this.location,
-    required this.privateConnectionId,
-    this.project,
-  });
-
+class const GetPrivateConnectionArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> privateConnectionId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetPrivateConnectionArgs {
     };
   }
 
-  factory GetPrivateConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateConnectionArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      privateConnectionId: pulumi.Input.fromValue(map['privateConnectionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      privateConnectionId: pulumi.decodeInput(
+        map['privateConnectionId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

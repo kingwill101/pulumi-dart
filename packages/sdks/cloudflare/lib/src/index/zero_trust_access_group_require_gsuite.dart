@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupRequireGsuite {
+class const ZeroTrustAccessGroupRequireGsuite({
   /// The email of the Google Workspace group.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// The ID of your Google Workspace identity provider.
-  final pulumi.Input<String> identityProviderId;
-
-  /// Creates a new [ZeroTrustAccessGroupRequireGsuite].
-  /// [email] The email of the Google Workspace group.
-  /// [identityProviderId] The ID of your Google Workspace identity provider.
-  const ZeroTrustAccessGroupRequireGsuite({
-    required this.email,
-    required this.identityProviderId,
-  });
-
+  required final pulumi.Input<String> identityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'email': email,
@@ -23,10 +16,13 @@ class ZeroTrustAccessGroupRequireGsuite {
     };
   }
 
-  factory ZeroTrustAccessGroupRequireGsuite.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupRequireGsuite(
-      email: pulumi.Input.fromValue(map['email'] as String),
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

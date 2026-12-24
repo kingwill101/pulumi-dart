@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyRuleSecureTagComputeBeta {
+class const FirewallPolicyRuleSecureTagComputeBeta({
   /// Name of the secure tag, created with TagManager's TagValue API.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [FirewallPolicyRuleSecureTagComputeBeta].
-  /// [name] Name of the secure tag, created with TagManager's TagValue API.
-  const FirewallPolicyRuleSecureTagComputeBeta({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory FirewallPolicyRuleSecureTagComputeBeta.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyRuleSecureTagComputeBeta(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

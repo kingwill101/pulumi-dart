@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_dhcp_options_association_args.dart';
 import 'vpc_dhcp_options_association_state.dart';
 
@@ -128,8 +129,10 @@ import 'vpc_dhcp_options_association_state.dart';
 class VpcDhcpOptionsAssociation extends pulumi.CustomResource {
   /// ID of the DHCP Options Set to associate to the VPC.
   late final pulumi.Output<String> dhcpOptionsId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the VPC to which we would like to associate a DHCP Options Set.
   ///
   /// &gt; **Note:** Only one DHCP Options Set can be associated to a given VPC. Removing the association automatically sets AWS's `default` DHCP Options Set to the VPC.
@@ -144,11 +147,11 @@ class VpcDhcpOptionsAssociation extends pulumi.CustomResource {
     VpcDhcpOptionsAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcDhcpOptionsAssociation:VpcDhcpOptionsAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcDhcpOptionsAssociation:VpcDhcpOptionsAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     dhcpOptionsId = registerOutput<String>('dhcpOptionsId');
     region = registerOutput<String>('region');
     vpcId = registerOutput<String>('vpcId');
@@ -173,11 +176,11 @@ class VpcDhcpOptionsAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcDhcpOptionsAssociation:VpcDhcpOptionsAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcDhcpOptionsAssociation:VpcDhcpOptionsAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dhcpOptionsId = registerOutput<String>('dhcpOptionsId');
     region = registerOutput<String>('region');
     vpcId = registerOutput<String>('vpcId');

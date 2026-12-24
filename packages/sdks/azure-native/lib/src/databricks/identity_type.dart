@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity type of the Access Connector Resource.
-enum IdentityType implements pulumi.PulumiEnum<String> {
+enum IdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   systemAssigned("SystemAssigned"),
   userAssigned("UserAssigned");
 
-  const IdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityType fromValue(String value) {
-    for (final item in IdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityType value: $value');
-  }
+  static IdentityType fromValue(String value) => switch (value) {
+    "SystemAssigned" => .systemAssigned,
+    "UserAssigned" => .userAssigned,
+    _ => throw ArgumentError('Unknown IdentityType value: $value'),
+  };
 }

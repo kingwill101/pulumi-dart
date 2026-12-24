@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the deployment target platform.
-enum WorkloadDeploymentTarget implements pulumi.PulumiEnum<String> {
+enum WorkloadDeploymentTarget(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureKubernetesService("AzureKubernetesService"),
   valueAzureAppServiceContainer("AzureAppServiceContainer"),
   valueAzureAppServiceNative("AzureAppServiceNative");
 
-  const WorkloadDeploymentTarget(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkloadDeploymentTarget fromValue(String value) {
-    for (final item in WorkloadDeploymentTarget.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkloadDeploymentTarget value: $value');
-  }
+  static WorkloadDeploymentTarget fromValue(String value) => switch (value) {
+    "AzureKubernetesService" => .valueAzureKubernetesService,
+    "AzureAppServiceContainer" => .valueAzureAppServiceContainer,
+    "AzureAppServiceNative" => .valueAzureAppServiceNative,
+    _ => throw ArgumentError('Unknown WorkloadDeploymentTarget value: $value'),
+  };
 }

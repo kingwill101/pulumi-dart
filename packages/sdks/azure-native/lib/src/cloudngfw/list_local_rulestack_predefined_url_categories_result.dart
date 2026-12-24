@@ -1,34 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'predefined_url_category_response.dart';
 
 /// Result data returned by listLocalRulestackPredefinedUrlCategories.
-class ListLocalRulestackPredefinedUrlCategoriesResult {
+class const ListLocalRulestackPredefinedUrlCategoriesResult({
   /// next link
-  final String? nextLink;
+  final String? nextLink,
+
   /// predefined url categories
-  final List<PredefinedUrlCategoryResponse>? value;
-
-  /// Creates a new [ListLocalRulestackPredefinedUrlCategoriesResult].
-  /// [nextLink] next link
-  /// [value] predefined url categories
-  const ListLocalRulestackPredefinedUrlCategoriesResult({
-    this.nextLink,
-    this.value,
-  });
-
+  final List<PredefinedUrlCategoryResponse>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextLink': ?nextLink,
-      'value': ?(() { final guardedValue = value; if (guardedValue == null) return null; return pulumi.Input.encodeList<PredefinedUrlCategoryResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'value': ?switch (value) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PredefinedUrlCategoryResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory ListLocalRulestackPredefinedUrlCategoriesResult.fromMap(Map<String, dynamic> map) {
-    return ListLocalRulestackPredefinedUrlCategoriesResult(
-      nextLink: (() { final guardedValue = map['nextLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PredefinedUrlCategoryResponse>(guardedValue, (value) => PredefinedUrlCategoryResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextLink: pulumi.decodeOptional(map['nextLink'], pulumi.decodeString),
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PredefinedUrlCategoryResponse.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActionRuleByName.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_get_action_rule_by_name_args_doc}
-class GetActionRuleByNameArgs {
+class const GetActionRuleByNameArgs({
   /// The name of action rule that needs to be fetched
-  final pulumi.Input<String> actionRuleName;
+  required final pulumi.Input<String> actionRuleName,
+
   /// Resource group name where the resource is created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetActionRuleByNameArgs].
-  /// [actionRuleName] The name of action rule that needs to be fetched
-  /// [resourceGroupName] Resource group name where the resource is created.
-  const GetActionRuleByNameArgs({
-    required this.actionRuleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionRuleName': actionRuleName,
@@ -27,10 +20,16 @@ class GetActionRuleByNameArgs {
     };
   }
 
-  factory GetActionRuleByNameArgs.fromMap(Map<String, dynamic> map) {
-    return GetActionRuleByNameArgs(
-      actionRuleName: pulumi.Input.fromValue(map['actionRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionRuleName: pulumi.decodeInput(
+        map['actionRuleName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

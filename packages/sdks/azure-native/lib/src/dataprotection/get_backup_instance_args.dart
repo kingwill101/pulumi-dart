@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupInstance.
 /// {@endtemplate}
 /// {@macro pulumi_dataprotection_get_backup_instance_args_doc}
-class GetBackupInstanceArgs {
+class const GetBackupInstanceArgs({
   /// The name of the backup instance.
-  final pulumi.Input<String> backupInstanceName;
+  required final pulumi.Input<String> backupInstanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the backup vault.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetBackupInstanceArgs].
-  /// [backupInstanceName] The name of the backup instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vaultName] The name of the backup vault.
-  const GetBackupInstanceArgs({
-    required this.backupInstanceName,
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupInstanceName': backupInstanceName,
@@ -32,11 +24,17 @@ class GetBackupInstanceArgs {
     };
   }
 
-  factory GetBackupInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupInstanceArgs(
-      backupInstanceName: pulumi.Input.fromValue(map['backupInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupInstanceName: pulumi.decodeInput(
+        map['backupInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

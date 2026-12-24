@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum LoggingComponentConfigEnableComponentsItem implements pulumi.PulumiEnum<String> {
+enum LoggingComponentConfigEnableComponentsItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   componentUnspecified("COMPONENT_UNSPECIFIED"),
   systemComponents("SYSTEM_COMPONENTS"),
   workloads("WORKLOADS"),
@@ -8,16 +10,16 @@ enum LoggingComponentConfigEnableComponentsItem implements pulumi.PulumiEnum<Str
   scheduler("SCHEDULER"),
   controllerManager("CONTROLLER_MANAGER");
 
-  const LoggingComponentConfigEnableComponentsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LoggingComponentConfigEnableComponentsItem fromValue(String value) {
-    for (final item in LoggingComponentConfigEnableComponentsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LoggingComponentConfigEnableComponentsItem value: $value');
-  }
+  static LoggingComponentConfigEnableComponentsItem fromValue(String value) =>
+      switch (value) {
+        "COMPONENT_UNSPECIFIED" => .componentUnspecified,
+        "SYSTEM_COMPONENTS" => .systemComponents,
+        "WORKLOADS" => .workloads,
+        "APISERVER" => .apiserver,
+        "SCHEDULER" => .scheduler,
+        "CONTROLLER_MANAGER" => .controllerManager,
+        _ => throw ArgumentError(
+          'Unknown LoggingComponentConfigEnableComponentsItem value: $value',
+        ),
+      };
 }

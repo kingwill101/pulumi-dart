@@ -1,21 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CVSSAuthentication implements pulumi.PulumiEnum<String> {
+enum CVSSAuthentication(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   authenticationUnspecified("AUTHENTICATION_UNSPECIFIED"),
   authenticationMultiple("AUTHENTICATION_MULTIPLE"),
   authenticationSingle("AUTHENTICATION_SINGLE"),
   authenticationNone("AUTHENTICATION_NONE");
 
-  const CVSSAuthentication(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CVSSAuthentication fromValue(String value) {
-    for (final item in CVSSAuthentication.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CVSSAuthentication value: $value');
-  }
+  static CVSSAuthentication fromValue(String value) => switch (value) {
+    "AUTHENTICATION_UNSPECIFIED" => .authenticationUnspecified,
+    "AUTHENTICATION_MULTIPLE" => .authenticationMultiple,
+    "AUTHENTICATION_SINGLE" => .authenticationSingle,
+    "AUTHENTICATION_NONE" => .authenticationNone,
+    _ => throw ArgumentError('Unknown CVSSAuthentication value: $value'),
+  };
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbSystemShapes.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_db_system_shapes_get_db_system_shapes_args_doc}
-class GetDbSystemShapesArgs {
+class const GetDbSystemShapesArgs({
   /// The Azure Region to query for the system shapes in.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The Cloud Exadata Infrastructure Azure zone, used to filter out the available DB System Shapes in the specific zone.
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetDbSystemShapesArgs].
-  /// [location] The Azure Region to query for the system shapes in.
-  /// [zone] The Cloud Exadata Infrastructure Azure zone, used to filter out the available DB System Shapes in the specific zone.
-  const GetDbSystemShapesArgs({
-    required this.location,
-    this.zone,
-  });
-
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'zone': ?zone,
-    };
+    return <String, dynamic>{'location': location, 'zone': ?zone};
   }
 
-  factory GetDbSystemShapesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbSystemShapesArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

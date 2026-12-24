@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainOsInitEnv {
+class const DomainOsInitEnv({
   /// Defines the name of an environment variable to set during domain initialization.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the value associated with an environment variable for the init process.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DomainOsInitEnv].
-  /// [name] Defines the name of an environment variable to set during domain initialization.
-  /// [value] Specifies the value associated with an environment variable for the init process.
-  const DomainOsInitEnv({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory DomainOsInitEnv.fromMap(Map<String, dynamic> map) {
-    return DomainOsInitEnv(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

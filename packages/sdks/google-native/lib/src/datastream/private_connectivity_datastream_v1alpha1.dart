@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Private Connectivity
-class PrivateConnectivityDatastreamV1alpha1 {
-  final pulumi.Input<String?>? privateConnectionName;
-
-  /// Creates a new [PrivateConnectivityDatastreamV1alpha1].
-  /// [privateConnectionName] Optional.
-  const PrivateConnectivityDatastreamV1alpha1({
-    this.privateConnectionName,
-  });
-
+class const PrivateConnectivityDatastreamV1alpha1({
+  final pulumi.Input<String?>? privateConnectionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateConnectionName': ?privateConnectionName,
-    };
+    return <String, dynamic>{'privateConnectionName': ?privateConnectionName};
   }
 
-  factory PrivateConnectivityDatastreamV1alpha1.fromMap(Map<String, dynamic> map) {
-    return PrivateConnectivityDatastreamV1alpha1(
-      privateConnectionName: (() { final guardedValue = map['privateConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateConnectionName: pulumi.decodeOptionalInput(
+        map['privateConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

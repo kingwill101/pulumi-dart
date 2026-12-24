@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'management_policy_args.dart';
 import 'management_policy_rule.dart';
 import 'management_policy_state.dart';
@@ -629,6 +630,7 @@ import 'management_policy_state.dart';
 class ManagementPolicy extends pulumi.CustomResource {
   /// A `rule` block as documented below.
   late final pulumi.Output<List<ManagementPolicyRule>?> rules;
+
   /// Specifies the id of the storage account to apply the management policy to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
 
@@ -641,12 +643,18 @@ class ManagementPolicy extends pulumi.CustomResource {
     ManagementPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/managementPolicy:ManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    rules = registerOutput<List<ManagementPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementPolicyRule>(guardedValue, (value) => ManagementPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:storage/managementPolicy:ManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    rules = registerOutput<List<ManagementPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagementPolicyRule.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -669,12 +677,18 @@ class ManagementPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/managementPolicy:ManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<ManagementPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementPolicyRule>(guardedValue, (value) => ManagementPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:storage/managementPolicy:ManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<ManagementPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagementPolicyRule.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -687,7 +701,13 @@ class ManagementPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<ManagementPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementPolicyRule>(guardedValue, (value) => ManagementPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<ManagementPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ManagementPolicyRule.fromMap),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 }

@@ -2,25 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceLbPoliciesIsolationConfig {
+class const ServiceLbPoliciesIsolationConfig({
   /// (Optional, Beta)
   /// The isolation granularity of the load balancer.
   /// Possible values are: `ISOLATION_GRANULARITY_UNSPECIFIED`, `REGION`.
-  final pulumi.Input<String?>? isolationGranularity;
+  final pulumi.Input<String?>? isolationGranularity,
+
   /// (Optional, Beta)
   /// The isolation mode of the load balancer.
   /// Default value is `NEAREST`.
   /// Possible values are: `ISOLATION_MODE_UNSPECIFIED`, `NEAREST`, `STRICT`.
-  final pulumi.Input<String?>? isolationMode;
-
-  /// Creates a new [ServiceLbPoliciesIsolationConfig].
-  /// [isolationGranularity] (Optional, Beta)
-  /// [isolationMode] (Optional, Beta)
-  const ServiceLbPoliciesIsolationConfig({
-    this.isolationGranularity,
-    this.isolationMode,
-  });
-
+  final pulumi.Input<String?>? isolationMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isolationGranularity': ?isolationGranularity,
@@ -28,10 +21,16 @@ class ServiceLbPoliciesIsolationConfig {
     };
   }
 
-  factory ServiceLbPoliciesIsolationConfig.fromMap(Map<String, dynamic> map) {
-    return ServiceLbPoliciesIsolationConfig(
-      isolationGranularity: (() { final guardedValue = map['isolationGranularity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isolationMode: (() { final guardedValue = map['isolationMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isolationGranularity: pulumi.decodeOptionalInput(
+        map['isolationGranularity'],
+        pulumi.decodeString,
+      ),
+      isolationMode: pulumi.decodeOptionalInput(
+        map['isolationMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

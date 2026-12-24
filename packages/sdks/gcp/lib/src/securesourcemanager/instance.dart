@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_host_config.dart';
 import 'instance_private_config.dart';
@@ -3786,6 +3787,7 @@ import 'instance_workforce_identity_federation_config.dart';
 class Instance extends pulumi.CustomResource {
   /// Time the Instance was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to PREVENT.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3793,43 +3795,58 @@ class Instance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// A list of hostnames for this instance.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceHostConfig>> hostConfigs;
+
   /// The name for the Instance.
   late final pulumi.Output<String> instanceId;
+
   /// Customer-managed encryption key name, in the format projects/*/locations/*/keyRings/*/cryptoKeys/*.
   late final pulumi.Output<String?> kmsKey;
+
   /// Labels as key value pairs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location for the Instance.
   late final pulumi.Output<String> location;
+
   /// The resource name for the Instance.
   late final pulumi.Output<String> name;
+
   /// Private settings for private instance.
   /// Structure is documented below.
   late final pulumi.Output<InstancePrivateConfig?> privateConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The current state of the Instance.
   late final pulumi.Output<String> state;
+
   /// Provides information about the current instance state.
   late final pulumi.Output<String> stateNote;
+
   /// Time the Instance was updated in UTC.
   late final pulumi.Output<String> updateTime;
+
   /// Configuration for Workforce Identity Federation to support third party identity provider.
   /// If unset, defaults to the Google OIDC IdP.
   /// Structure is documented below.
-  late final pulumi.Output<InstanceWorkforceIdentityFederationConfig?> workforceIdentityFederationConfig;
+  late final pulumi.Output<InstanceWorkforceIdentityFederationConfig?>
+  workforceIdentityFederationConfig;
 
   /// Creates a new [Instance].
   /// [name] The Pulumi resource name.
@@ -3840,28 +3857,65 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:securesourcemanager/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    hostConfigs = registerOutput<List<InstanceHostConfig>>('hostConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceHostConfig>(guardedValue, (value) => InstanceHostConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    hostConfigs = registerOutput<List<InstanceHostConfig>>(
+      'hostConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceHostConfig.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateConfig = registerOutput<InstancePrivateConfig?>('privateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePrivateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateConfig = registerOutput<InstancePrivateConfig?>(
+      'privateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePrivateConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     stateNote = registerOutput<String>('stateNote');
     updateTime = registerOutput<String>('updateTime');
-    workforceIdentityFederationConfig = registerOutput<InstanceWorkforceIdentityFederationConfig?>('workforceIdentityFederationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceWorkforceIdentityFederationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workforceIdentityFederationConfig =
+        registerOutput<InstanceWorkforceIdentityFederationConfig?>(
+          'workforceIdentityFederationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceWorkforceIdentityFederationConfig.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -3883,27 +3937,64 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securesourcemanager/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    hostConfigs = registerOutput<List<InstanceHostConfig>>('hostConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceHostConfig>(guardedValue, (value) => InstanceHostConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    hostConfigs = registerOutput<List<InstanceHostConfig>>(
+      'hostConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceHostConfig.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateConfig = registerOutput<InstancePrivateConfig?>('privateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePrivateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateConfig = registerOutput<InstancePrivateConfig?>(
+      'privateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePrivateConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
     stateNote = registerOutput<String>('stateNote');
     updateTime = registerOutput<String>('updateTime');
-    workforceIdentityFederationConfig = registerOutput<InstanceWorkforceIdentityFederationConfig?>('workforceIdentityFederationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceWorkforceIdentityFederationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workforceIdentityFederationConfig =
+        registerOutput<InstanceWorkforceIdentityFederationConfig?>(
+          'workforceIdentityFederationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceWorkforceIdentityFederationConfig.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -3913,24 +4004,61 @@ class Instance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    hostConfigs = registerOutput<List<InstanceHostConfig>>('hostConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceHostConfig>(guardedValue, (value) => InstanceHostConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    hostConfigs = registerOutput<List<InstanceHostConfig>>(
+      'hostConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InstanceHostConfig.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateConfig = registerOutput<InstancePrivateConfig?>('privateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstancePrivateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    privateConfig = registerOutput<InstancePrivateConfig?>(
+      'privateConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstancePrivateConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     stateNote = registerOutput<String>('stateNote');
     updateTime = registerOutput<String>('updateTime');
-    workforceIdentityFederationConfig = registerOutput<InstanceWorkforceIdentityFederationConfig?>('workforceIdentityFederationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceWorkforceIdentityFederationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workforceIdentityFederationConfig =
+        registerOutput<InstanceWorkforceIdentityFederationConfig?>(
+          'workforceIdentityFederationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceWorkforceIdentityFederationConfig.fromMap,
+          ),
+        );
   }
 }

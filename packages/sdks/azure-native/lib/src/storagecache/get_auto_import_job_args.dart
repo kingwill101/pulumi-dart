@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoImportJob.
 /// {@endtemplate}
 /// {@macro pulumi_storagecache_get_auto_import_job_args_doc}
-class GetAutoImportJobArgs {
+class const GetAutoImportJobArgs({
   /// Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  final pulumi.Input<String> amlFilesystemName;
+  required final pulumi.Input<String> amlFilesystemName,
+
   /// Name for the auto import job. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  final pulumi.Input<String> autoImportJobName;
+  required final pulumi.Input<String> autoImportJobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAutoImportJobArgs].
-  /// [amlFilesystemName] Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  /// [autoImportJobName] Name for the auto import job. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAutoImportJobArgs({
-    required this.amlFilesystemName,
-    required this.autoImportJobName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amlFilesystemName': amlFilesystemName,
@@ -32,11 +24,20 @@ class GetAutoImportJobArgs {
     };
   }
 
-  factory GetAutoImportJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutoImportJobArgs(
-      amlFilesystemName: pulumi.Input.fromValue(map['amlFilesystemName'] as String),
-      autoImportJobName: pulumi.Input.fromValue(map['autoImportJobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amlFilesystemName: pulumi.decodeInput(
+        map['amlFilesystemName'],
+        pulumi.decodeString,
+      ),
+      autoImportJobName: pulumi.decodeInput(
+        map['autoImportJobName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

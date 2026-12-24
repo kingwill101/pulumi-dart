@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CloudConnector.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_cloud_connector_args_doc}
-class CloudConnectorArgs {
+class const CloudConnectorArgs({
   /// Connector billing model
-  final pulumi.Input<dynamic>? billingModel;
+  final pulumi.Input<dynamic>? billingModel,
+
   /// Connector Name.
-  final pulumi.Input<String?>? connectorName;
+  final pulumi.Input<String?>? connectorName,
+
   /// Credentials authentication key (eg AWS ARN)
-  final pulumi.Input<String?>? credentialsKey;
+  final pulumi.Input<String?>? credentialsKey,
+
   /// Credentials secret (eg AWS ExternalId)
-  final pulumi.Input<String?>? credentialsSecret;
+  final pulumi.Input<String?>? credentialsSecret,
+
   /// Default ManagementGroupId
-  final pulumi.Input<String?>? defaultManagementGroupId;
+  final pulumi.Input<String?>? defaultManagementGroupId,
+
   /// Connector DisplayName
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Connector kind (eg aws)
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Identifying source report. (For AWS this is a CUR report name, defined with Daily and with Resources)
-  final pulumi.Input<String?>? reportId;
+  final pulumi.Input<String?>? reportId,
+
   /// Billing SubscriptionId
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [CloudConnectorArgs].
-  /// [billingModel] Connector billing model
-  /// [connectorName] Connector Name.
-  /// [credentialsKey] Credentials authentication key (eg AWS ARN)
-  /// [credentialsSecret] Credentials secret (eg AWS ExternalId)
-  /// [defaultManagementGroupId] Default ManagementGroupId
-  /// [displayName] Connector DisplayName
-  /// [kind] Connector kind (eg aws)
-  /// [reportId] Identifying source report. (For AWS this is a CUR report name, defined with Daily and with Resources)
-  /// [subscriptionId] Billing SubscriptionId
-  const CloudConnectorArgs({
-    this.billingModel,
-    this.connectorName,
-    this.credentialsKey,
-    this.credentialsSecret,
-    this.defaultManagementGroupId,
-    this.displayName,
-    this.kind,
-    this.reportId,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingModel': ?billingModel,
@@ -62,17 +48,41 @@ class CloudConnectorArgs {
     };
   }
 
-  factory CloudConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return CloudConnectorArgs(
-      billingModel: (() { final guardedValue = map['billingModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectorName: (() { final guardedValue = map['connectorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentialsKey: (() { final guardedValue = map['credentialsKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentialsSecret: (() { final guardedValue = map['credentialsSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultManagementGroupId: (() { final guardedValue = map['defaultManagementGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reportId: (() { final guardedValue = map['reportId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingModel: pulumi.decodeOptionalInput(
+        map['billingModel'],
+        (value) => value,
+      ),
+      connectorName: pulumi.decodeOptionalInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      credentialsKey: pulumi.decodeOptionalInput(
+        map['credentialsKey'],
+        pulumi.decodeString,
+      ),
+      credentialsSecret: pulumi.decodeOptionalInput(
+        map['credentialsSecret'],
+        pulumi.decodeString,
+      ),
+      defaultManagementGroupId: pulumi.decodeOptionalInput(
+        map['defaultManagementGroupId'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      reportId: pulumi.decodeOptionalInput(
+        map['reportId'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

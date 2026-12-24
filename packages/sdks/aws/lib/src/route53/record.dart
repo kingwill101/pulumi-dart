@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'record_alias.dart';
 import 'record_args.dart';
 import 'record_cidr_routing_policy.dart';
@@ -1354,38 +1355,59 @@ class Record extends pulumi.CustomResource {
   /// An alias block. Conflicts with `ttl` & `records`.
   /// Documented below.
   late final pulumi.Output<List<RecordAlias>?> aliases;
+
   /// Allow creation of this record to overwrite an existing record, if any. This does not affect the ability to update the record using this provider and does not prevent other resources within this provider or manual Route 53 changes outside this provider from overwriting this record. `false` by default. This configuration is not recommended for most environments.
   ///
   /// Exactly one of `records` or `alias` must be specified: this determines whether it's an alias record.
   late final pulumi.Output<bool> allowOverwrite;
+
   /// A block indicating a routing policy based on the IP network ranges of requestors. Conflicts with any other routing policy. Documented below.
   late final pulumi.Output<RecordCidrRoutingPolicy?> cidrRoutingPolicy;
+
   /// A block indicating the routing behavior when associated health check fails. Conflicts with any other routing policy. Documented below.
-  late final pulumi.Output<List<RecordFailoverRoutingPolicy>?> failoverRoutingPolicies;
+  late final pulumi.Output<List<RecordFailoverRoutingPolicy>?>
+  failoverRoutingPolicies;
+
   /// [FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name) built using the zone domain and `name`. Does not include trailing `.`.
   late final pulumi.Output<String> fqdn;
+
   /// A block indicating a routing policy based on the geolocation of the requestor. Conflicts with any other routing policy. Documented below.
-  late final pulumi.Output<List<RecordGeolocationRoutingPolicy>?> geolocationRoutingPolicies;
+  late final pulumi.Output<List<RecordGeolocationRoutingPolicy>?>
+  geolocationRoutingPolicies;
+
   /// A block indicating a routing policy based on the geoproximity of the requestor. Conflicts with any other routing policy. Documented below.
-  late final pulumi.Output<RecordGeoproximityRoutingPolicy?> geoproximityRoutingPolicy;
+  late final pulumi.Output<RecordGeoproximityRoutingPolicy?>
+  geoproximityRoutingPolicy;
+
   /// The health check the record should be associated with.
   late final pulumi.Output<String?> healthCheckId;
+
   /// A block indicating a routing policy based on the latency between the requestor and an AWS region. Conflicts with any other routing policy. Documented below.
-  late final pulumi.Output<List<RecordLatencyRoutingPolicy>?> latencyRoutingPolicies;
+  late final pulumi.Output<List<RecordLatencyRoutingPolicy>?>
+  latencyRoutingPolicies;
+
   /// Set to `true` to indicate a multivalue answer routing policy. Conflicts with any other routing policy.
   late final pulumi.Output<bool?> multivalueAnswerRoutingPolicy;
+
   /// The name of the record.
   late final pulumi.Output<String> name;
+
   /// A string list of records. To specify a single record value longer than 255 characters such as a TXT record for DKIM, add `\"\"` inside the provider configuration string (e.g., `"first255characters\"\"morecharacters"`).
   late final pulumi.Output<List<String>?> records;
+
   /// Unique identifier to differentiate records with routing policies from one another. Required if using `cidrRoutingPolicy`, `failoverRoutingPolicy`, `geolocationRoutingPolicy`,`geoproximityRoutingPolicy`, `latencyRoutingPolicy`, `multivalueAnswerRoutingPolicy`, or `weightedRoutingPolicy`.
   late final pulumi.Output<String?> setIdentifier;
+
   /// The TTL of the record.
   late final pulumi.Output<int?> ttl;
+
   /// The record type. Valid values are `A`, `AAAA`, `CAA`, `CNAME`, `DS`, `HTTPS`, `MX`, `NAPTR`, `NS`, `PTR`, `SOA`, `SPF`, `SRV`, `SSHFP`, `SVCB`, `TLSA`, and `TXT`.
   late final pulumi.Output<String> type;
+
   /// A block indicating a weighted routing policy. Conflicts with any other routing policy. Documented below.
-  late final pulumi.Output<List<RecordWeightedRoutingPolicy>?> weightedRoutingPolicies;
+  late final pulumi.Output<List<RecordWeightedRoutingPolicy>?>
+  weightedRoutingPolicies;
+
   /// The ID of the hosted zone to contain this record.
   late final pulumi.Output<String> zoneId;
 
@@ -1393,32 +1415,91 @@ class Record extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Record]. {@macro pulumi_route53_record_record_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Record(
-    String name, {
-    RecordArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:route53/record:Record',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    aliases = registerOutput<List<RecordAlias>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordAlias>(guardedValue, (value) => RecordAlias.fromMap((value as Map).cast<String, dynamic>())); });
+  Record(String name, {RecordArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:route53/record:Record',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    aliases = registerOutput<List<RecordAlias>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RecordAlias.fromMap),
+      ),
+    );
     allowOverwrite = registerOutput<bool>('allowOverwrite');
-    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>('cidrRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordCidrRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failoverRoutingPolicies = registerOutput<List<RecordFailoverRoutingPolicy>?>('failoverRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordFailoverRoutingPolicy>(guardedValue, (value) => RecordFailoverRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>(
+      'cidrRoutingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordCidrRoutingPolicy.fromMap),
+    );
+    failoverRoutingPolicies =
+        registerOutput<List<RecordFailoverRoutingPolicy>?>(
+          'failoverRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordFailoverRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     fqdn = registerOutput<String>('fqdn');
-    geolocationRoutingPolicies = registerOutput<List<RecordGeolocationRoutingPolicy>?>('geolocationRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordGeolocationRoutingPolicy>(guardedValue, (value) => RecordGeolocationRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    geoproximityRoutingPolicy = registerOutput<RecordGeoproximityRoutingPolicy?>('geoproximityRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordGeoproximityRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geolocationRoutingPolicies =
+        registerOutput<List<RecordGeolocationRoutingPolicy>?>(
+          'geolocationRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordGeolocationRoutingPolicy.fromMap,
+            ),
+          ),
+        );
+    geoproximityRoutingPolicy =
+        registerOutput<RecordGeoproximityRoutingPolicy?>(
+          'geoproximityRoutingPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordGeoproximityRoutingPolicy.fromMap,
+          ),
+        );
     healthCheckId = registerOutput<String?>('healthCheckId');
-    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>('latencyRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordLatencyRoutingPolicy>(guardedValue, (value) => RecordLatencyRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    multivalueAnswerRoutingPolicy = registerOutput<bool?>('multivalueAnswerRoutingPolicy');
+    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>(
+      'latencyRoutingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RecordLatencyRoutingPolicy.fromMap),
+      ),
+    );
+    multivalueAnswerRoutingPolicy = registerOutput<bool?>(
+      'multivalueAnswerRoutingPolicy',
+    );
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     setIdentifier = registerOutput<String?>('setIdentifier');
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
-    weightedRoutingPolicies = registerOutput<List<RecordWeightedRoutingPolicy>?>('weightedRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordWeightedRoutingPolicy>(guardedValue, (value) => RecordWeightedRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    weightedRoutingPolicies =
+        registerOutput<List<RecordWeightedRoutingPolicy>?>(
+          'weightedRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordWeightedRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -1441,27 +1522,89 @@ class Record extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/record:Record',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliases = registerOutput<List<RecordAlias>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordAlias>(guardedValue, (value) => RecordAlias.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:route53/record:Record',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aliases = registerOutput<List<RecordAlias>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RecordAlias.fromMap),
+      ),
+    );
     allowOverwrite = registerOutput<bool>('allowOverwrite');
-    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>('cidrRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordCidrRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failoverRoutingPolicies = registerOutput<List<RecordFailoverRoutingPolicy>?>('failoverRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordFailoverRoutingPolicy>(guardedValue, (value) => RecordFailoverRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>(
+      'cidrRoutingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordCidrRoutingPolicy.fromMap),
+    );
+    failoverRoutingPolicies =
+        registerOutput<List<RecordFailoverRoutingPolicy>?>(
+          'failoverRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordFailoverRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     fqdn = registerOutput<String>('fqdn');
-    geolocationRoutingPolicies = registerOutput<List<RecordGeolocationRoutingPolicy>?>('geolocationRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordGeolocationRoutingPolicy>(guardedValue, (value) => RecordGeolocationRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    geoproximityRoutingPolicy = registerOutput<RecordGeoproximityRoutingPolicy?>('geoproximityRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordGeoproximityRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geolocationRoutingPolicies =
+        registerOutput<List<RecordGeolocationRoutingPolicy>?>(
+          'geolocationRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordGeolocationRoutingPolicy.fromMap,
+            ),
+          ),
+        );
+    geoproximityRoutingPolicy =
+        registerOutput<RecordGeoproximityRoutingPolicy?>(
+          'geoproximityRoutingPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordGeoproximityRoutingPolicy.fromMap,
+          ),
+        );
     healthCheckId = registerOutput<String?>('healthCheckId');
-    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>('latencyRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordLatencyRoutingPolicy>(guardedValue, (value) => RecordLatencyRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    multivalueAnswerRoutingPolicy = registerOutput<bool?>('multivalueAnswerRoutingPolicy');
+    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>(
+      'latencyRoutingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RecordLatencyRoutingPolicy.fromMap),
+      ),
+    );
+    multivalueAnswerRoutingPolicy = registerOutput<bool?>(
+      'multivalueAnswerRoutingPolicy',
+    );
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     setIdentifier = registerOutput<String?>('setIdentifier');
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
-    weightedRoutingPolicies = registerOutput<List<RecordWeightedRoutingPolicy>?>('weightedRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordWeightedRoutingPolicy>(guardedValue, (value) => RecordWeightedRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    weightedRoutingPolicies =
+        registerOutput<List<RecordWeightedRoutingPolicy>?>(
+          'weightedRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordWeightedRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -1474,22 +1617,84 @@ class Record extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aliases = registerOutput<List<RecordAlias>?>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordAlias>(guardedValue, (value) => RecordAlias.fromMap((value as Map).cast<String, dynamic>())); });
+    aliases = registerOutput<List<RecordAlias>?>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RecordAlias.fromMap),
+      ),
+    );
     allowOverwrite = registerOutput<bool>('allowOverwrite');
-    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>('cidrRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordCidrRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failoverRoutingPolicies = registerOutput<List<RecordFailoverRoutingPolicy>?>('failoverRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordFailoverRoutingPolicy>(guardedValue, (value) => RecordFailoverRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    cidrRoutingPolicy = registerOutput<RecordCidrRoutingPolicy?>(
+      'cidrRoutingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordCidrRoutingPolicy.fromMap),
+    );
+    failoverRoutingPolicies =
+        registerOutput<List<RecordFailoverRoutingPolicy>?>(
+          'failoverRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordFailoverRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     fqdn = registerOutput<String>('fqdn');
-    geolocationRoutingPolicies = registerOutput<List<RecordGeolocationRoutingPolicy>?>('geolocationRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordGeolocationRoutingPolicy>(guardedValue, (value) => RecordGeolocationRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    geoproximityRoutingPolicy = registerOutput<RecordGeoproximityRoutingPolicy?>('geoproximityRoutingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordGeoproximityRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    geolocationRoutingPolicies =
+        registerOutput<List<RecordGeolocationRoutingPolicy>?>(
+          'geolocationRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordGeolocationRoutingPolicy.fromMap,
+            ),
+          ),
+        );
+    geoproximityRoutingPolicy =
+        registerOutput<RecordGeoproximityRoutingPolicy?>(
+          'geoproximityRoutingPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordGeoproximityRoutingPolicy.fromMap,
+          ),
+        );
     healthCheckId = registerOutput<String?>('healthCheckId');
-    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>('latencyRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordLatencyRoutingPolicy>(guardedValue, (value) => RecordLatencyRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    multivalueAnswerRoutingPolicy = registerOutput<bool?>('multivalueAnswerRoutingPolicy');
-    this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    latencyRoutingPolicies = registerOutput<List<RecordLatencyRoutingPolicy>?>(
+      'latencyRoutingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RecordLatencyRoutingPolicy.fromMap),
+      ),
+    );
+    multivalueAnswerRoutingPolicy = registerOutput<bool?>(
+      'multivalueAnswerRoutingPolicy',
+    );
+    name = registerOutput<String>('name');
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     setIdentifier = registerOutput<String?>('setIdentifier');
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
-    weightedRoutingPolicies = registerOutput<List<RecordWeightedRoutingPolicy>?>('weightedRoutingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordWeightedRoutingPolicy>(guardedValue, (value) => RecordWeightedRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    weightedRoutingPolicies =
+        registerOutput<List<RecordWeightedRoutingPolicy>?>(
+          'weightedRoutingPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordWeightedRoutingPolicy.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 }

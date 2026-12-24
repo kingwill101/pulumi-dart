@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AdminAccountAdminScopeFirewallTypeScope {
+class const AdminAccountAdminScopeFirewallTypeScope({
   /// Whether to allow the administrator to manage all firewall types.
-  final pulumi.Input<bool?>? allFirewallTypesEnabled;
+  final pulumi.Input<bool?>? allFirewallTypesEnabled,
+
   /// Set of firewall types that the administrator can manage. Valid values: `WAF`, `SHIELD_ADVANCED`.
-  final pulumi.Input<List<String>?>? firewallTypes;
-
-  /// Creates a new [AdminAccountAdminScopeFirewallTypeScope].
-  /// [allFirewallTypesEnabled] Whether to allow the administrator to manage all firewall types.
-  /// [firewallTypes] Set of firewall types that the administrator can manage. Valid values: `WAF`, `SHIELD_ADVANCED`.
-  const AdminAccountAdminScopeFirewallTypeScope({
-    this.allFirewallTypesEnabled,
-    this.firewallTypes,
-  });
-
+  final pulumi.Input<List<String>?>? firewallTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allFirewallTypesEnabled': ?allFirewallTypesEnabled,
@@ -23,10 +16,16 @@ class AdminAccountAdminScopeFirewallTypeScope {
     };
   }
 
-  factory AdminAccountAdminScopeFirewallTypeScope.fromMap(Map<String, dynamic> map) {
-    return AdminAccountAdminScopeFirewallTypeScope(
-      allFirewallTypesEnabled: (() { final guardedValue = map['allFirewallTypesEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      firewallTypes: (() { final guardedValue = map['firewallTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allFirewallTypesEnabled: pulumi.decodeOptionalInput(
+        map['allFirewallTypesEnabled'],
+        pulumi.decodeBool,
+      ),
+      firewallTypes: pulumi.decodeOptionalInput(
+        map['firewallTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

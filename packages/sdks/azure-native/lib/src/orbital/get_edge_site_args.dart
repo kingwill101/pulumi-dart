@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEdgeSite.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_get_edge_site_args_doc}
-class GetEdgeSiteArgs {
+class const GetEdgeSiteArgs({
   /// Edge site name.
-  final pulumi.Input<String> edgeSiteName;
+  required final pulumi.Input<String> edgeSiteName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEdgeSiteArgs].
-  /// [edgeSiteName] Edge site name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEdgeSiteArgs({
-    required this.edgeSiteName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeSiteName': edgeSiteName,
@@ -27,10 +20,16 @@ class GetEdgeSiteArgs {
     };
   }
 
-  factory GetEdgeSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetEdgeSiteArgs(
-      edgeSiteName: pulumi.Input.fromValue(map['edgeSiteName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeSiteName: pulumi.decodeInput(
+        map['edgeSiteName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

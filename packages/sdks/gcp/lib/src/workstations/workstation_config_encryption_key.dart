@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkstationConfigEncryptionKey {
+class const WorkstationConfigEncryptionKey({
   /// The name of the Google Cloud KMS encryption key.
-  final pulumi.Input<String> kmsKey;
+  required final pulumi.Input<String> kmsKey,
+
   /// The service account to use with the specified KMS key.
-  final pulumi.Input<String> kmsKeyServiceAccount;
-
-  /// Creates a new [WorkstationConfigEncryptionKey].
-  /// [kmsKey] The name of the Google Cloud KMS encryption key.
-  /// [kmsKeyServiceAccount] The service account to use with the specified KMS key.
-  const WorkstationConfigEncryptionKey({
-    required this.kmsKey,
-    required this.kmsKeyServiceAccount,
-  });
-
+  required final pulumi.Input<String> kmsKeyServiceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKey': kmsKey,
@@ -23,10 +16,13 @@ class WorkstationConfigEncryptionKey {
     };
   }
 
-  factory WorkstationConfigEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return WorkstationConfigEncryptionKey(
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-      kmsKeyServiceAccount: pulumi.Input.fromValue(map['kmsKeyServiceAccount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString),
+      kmsKeyServiceAccount: pulumi.decodeInput(
+        map['kmsKeyServiceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

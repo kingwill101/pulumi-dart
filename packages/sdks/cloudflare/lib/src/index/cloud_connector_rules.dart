@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_connector_rules_args.dart';
 import 'cloud_connector_rules_rule.dart';
 import 'cloud_connector_rules_state.dart';
@@ -199,6 +200,7 @@ import 'cloud_connector_rules_state.dart';
 /// ```
 class CloudConnectorRules extends pulumi.CustomResource {
   late final pulumi.Output<List<CloudConnectorRulesRule>> rules;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -211,12 +213,19 @@ class CloudConnectorRules extends pulumi.CustomResource {
     CloudConnectorRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudConnectorRules:CloudConnectorRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    rules = registerOutput<List<CloudConnectorRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudConnectorRulesRule>(guardedValue, (value) => CloudConnectorRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/cloudConnectorRules:CloudConnectorRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    rules = registerOutput<List<CloudConnectorRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CloudConnectorRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -239,12 +248,19 @@ class CloudConnectorRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudConnectorRules:CloudConnectorRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<CloudConnectorRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudConnectorRulesRule>(guardedValue, (value) => CloudConnectorRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/cloudConnectorRules:CloudConnectorRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<CloudConnectorRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CloudConnectorRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -257,7 +273,14 @@ class CloudConnectorRules extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<CloudConnectorRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CloudConnectorRulesRule>(guardedValue, (value) => CloudConnectorRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<CloudConnectorRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CloudConnectorRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSourceControlToken.
-class GetSourceControlTokenResult {
+class const GetSourceControlTokenResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The GitHub Token value.
-  final String? token;
-  final String? tokenSecret;
-  final String? type;
-
-  /// Creates a new [GetSourceControlTokenResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [token] The GitHub Token value.
-  /// [tokenSecret] Optional.
-  /// [type] Optional.
-  const GetSourceControlTokenResult({
-    this.id,
-    this.token,
-    this.tokenSecret,
-    this.type,
-  });
-
+  final String? token,
+  final String? tokenSecret,
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -31,12 +21,15 @@ class GetSourceControlTokenResult {
     };
   }
 
-  factory GetSourceControlTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetSourceControlTokenResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tokenSecret: (() { final guardedValue = map['tokenSecret']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
+      tokenSecret: pulumi.decodeOptional(
+        map['tokenSecret'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlPoolTransparentDataEncryption.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_get_sql_pool_transparent_data_encryption_args_doc}
-class GetSqlPoolTransparentDataEncryptionArgs {
+class const GetSqlPoolTransparentDataEncryptionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// SQL pool name
-  final pulumi.Input<String> sqlPoolName;
+  required final pulumi.Input<String> sqlPoolName,
+
   /// The name of the transparent data encryption configuration.
-  final pulumi.Input<String> transparentDataEncryptionName;
+  required final pulumi.Input<String> transparentDataEncryptionName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetSqlPoolTransparentDataEncryptionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sqlPoolName] SQL pool name
-  /// [transparentDataEncryptionName] The name of the transparent data encryption configuration.
-  /// [workspaceName] The name of the workspace.
-  const GetSqlPoolTransparentDataEncryptionArgs({
-    required this.resourceGroupName,
-    required this.sqlPoolName,
-    required this.transparentDataEncryptionName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -37,12 +28,21 @@ class GetSqlPoolTransparentDataEncryptionArgs {
     };
   }
 
-  factory GetSqlPoolTransparentDataEncryptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlPoolTransparentDataEncryptionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlPoolName: pulumi.Input.fromValue(map['sqlPoolName'] as String),
-      transparentDataEncryptionName: pulumi.Input.fromValue(map['transparentDataEncryptionName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlPoolName: pulumi.decodeInput(map['sqlPoolName'], pulumi.decodeString),
+      transparentDataEncryptionName: pulumi.decodeInput(
+        map['transparentDataEncryptionName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

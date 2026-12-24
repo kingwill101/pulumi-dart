@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNetworkGatewayCustomRoute {
+class const GetVirtualNetworkGatewayCustomRoute({
   /// A list of address blocks reserved for this virtual network in CIDR notation.
-  final pulumi.Input<List<String>> addressPrefixes;
-
-  /// Creates a new [GetVirtualNetworkGatewayCustomRoute].
-  /// [addressPrefixes] A list of address blocks reserved for this virtual network in CIDR notation.
-  const GetVirtualNetworkGatewayCustomRoute({
-    required this.addressPrefixes,
-  });
-
+  required final pulumi.Input<List<String>> addressPrefixes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressPrefixes': addressPrefixes,
-    };
+    return <String, dynamic>{'addressPrefixes': addressPrefixes};
   }
 
-  factory GetVirtualNetworkGatewayCustomRoute.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayCustomRoute(
-      addressPrefixes: pulumi.Input.fromValue((map['addressPrefixes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

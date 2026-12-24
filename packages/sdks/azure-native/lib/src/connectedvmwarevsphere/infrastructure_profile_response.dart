@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the vCenter infrastructure specific settings for the virtual machine.
-class InfrastructureProfileResponse {
+class const InfrastructureProfileResponse({
   /// Gets the name of the corresponding resource in Kubernetes.
-  final pulumi.Input<String> customResourceName;
+  required final pulumi.Input<String> customResourceName,
+
   /// Firmware type
-  final pulumi.Input<String?>? firmwareType;
+  final pulumi.Input<String?>? firmwareType,
+
   /// Gets or sets the folder path of the vm.
-  final pulumi.Input<String> folderPath;
+  required final pulumi.Input<String> folderPath,
+
   /// Gets or sets the instance uuid of the vm.
-  final pulumi.Input<String> instanceUuid;
+  required final pulumi.Input<String> instanceUuid,
+
   /// Gets or sets the inventory Item ID for the virtual machine.
-  final pulumi.Input<String?>? inventoryItemId;
+  final pulumi.Input<String?>? inventoryItemId,
+
   /// Gets or sets the vCenter Managed Object name for the virtual machine.
-  final pulumi.Input<String> moName;
+  required final pulumi.Input<String> moName,
+
   /// Gets or sets the vCenter MoRef (Managed Object Reference) ID for the virtual machine.
-  final pulumi.Input<String> moRefId;
+  required final pulumi.Input<String> moRefId,
+
   /// Gets or sets the SMBIOS UUID of the vm.
-  final pulumi.Input<String?>? smbiosUuid;
+  final pulumi.Input<String?>? smbiosUuid,
+
   /// Gets or sets the ARM Id of the template resource to deploy the virtual machine.
-  final pulumi.Input<String?>? templateId;
+  final pulumi.Input<String?>? templateId,
+
   /// Gets or sets the ARM Id of the vCenter resource in which this resource pool resides.
-  final pulumi.Input<String?>? vCenterId;
-
-  /// Creates a new [InfrastructureProfileResponse].
-  /// [customResourceName] Gets the name of the corresponding resource in Kubernetes.
-  /// [firmwareType] Firmware type
-  /// [folderPath] Gets or sets the folder path of the vm.
-  /// [instanceUuid] Gets or sets the instance uuid of the vm.
-  /// [inventoryItemId] Gets or sets the inventory Item ID for the virtual machine.
-  /// [moName] Gets or sets the vCenter Managed Object name for the virtual machine.
-  /// [moRefId] Gets or sets the vCenter MoRef (Managed Object Reference) ID for the virtual machine.
-  /// [smbiosUuid] Gets or sets the SMBIOS UUID of the vm.
-  /// [templateId] Gets or sets the ARM Id of the template resource to deploy the virtual machine.
-  /// [vCenterId] Gets or sets the ARM Id of the vCenter resource in which this resource pool resides.
-  const InfrastructureProfileResponse({
-    required this.customResourceName,
-    this.firmwareType,
-    required this.folderPath,
-    required this.instanceUuid,
-    this.inventoryItemId,
-    required this.moName,
-    required this.moRefId,
-    this.smbiosUuid,
-    this.templateId,
-    this.vCenterId,
-  });
-
+  final pulumi.Input<String?>? vCenterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customResourceName': customResourceName,
@@ -64,18 +49,39 @@ class InfrastructureProfileResponse {
     };
   }
 
-  factory InfrastructureProfileResponse.fromMap(Map<String, dynamic> map) {
-    return InfrastructureProfileResponse(
-      customResourceName: pulumi.Input.fromValue(map['customResourceName'] as String),
-      firmwareType: (() { final guardedValue = map['firmwareType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folderPath: pulumi.Input.fromValue(map['folderPath'] as String),
-      instanceUuid: pulumi.Input.fromValue(map['instanceUuid'] as String),
-      inventoryItemId: (() { final guardedValue = map['inventoryItemId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      moName: pulumi.Input.fromValue(map['moName'] as String),
-      moRefId: pulumi.Input.fromValue(map['moRefId'] as String),
-      smbiosUuid: (() { final guardedValue = map['smbiosUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      templateId: (() { final guardedValue = map['templateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vCenterId: (() { final guardedValue = map['vCenterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customResourceName: pulumi.decodeInput(
+        map['customResourceName'],
+        pulumi.decodeString,
+      ),
+      firmwareType: pulumi.decodeOptionalInput(
+        map['firmwareType'],
+        pulumi.decodeString,
+      ),
+      folderPath: pulumi.decodeInput(map['folderPath'], pulumi.decodeString),
+      instanceUuid: pulumi.decodeInput(
+        map['instanceUuid'],
+        pulumi.decodeString,
+      ),
+      inventoryItemId: pulumi.decodeOptionalInput(
+        map['inventoryItemId'],
+        pulumi.decodeString,
+      ),
+      moName: pulumi.decodeInput(map['moName'], pulumi.decodeString),
+      moRefId: pulumi.decodeInput(map['moRefId'], pulumi.decodeString),
+      smbiosUuid: pulumi.decodeOptionalInput(
+        map['smbiosUuid'],
+        pulumi.decodeString,
+      ),
+      templateId: pulumi.decodeOptionalInput(
+        map['templateId'],
+        pulumi.decodeString,
+      ),
+      vCenterId: pulumi.decodeOptionalInput(
+        map['vCenterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

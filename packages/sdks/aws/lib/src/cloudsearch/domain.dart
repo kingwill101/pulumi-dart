@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_endpoint_options.dart';
 import 'domain_index_field.dart';
@@ -283,22 +284,31 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// The domain's ARN.
   late final pulumi.Output<String> arn;
+
   /// The service endpoint for updating documents in a search domain.
   late final pulumi.Output<String> documentServiceEndpoint;
+
   /// An internally generated unique identifier for the domain.
   late final pulumi.Output<String> domainId;
+
   /// Domain endpoint options. Documented below.
   late final pulumi.Output<DomainEndpointOptions> endpointOptions;
+
   /// The index fields for documents added to the domain. Documented below.
   late final pulumi.Output<List<DomainIndexField>?> indexFields;
+
   /// Whether or not to maintain extra instances for the domain in a second Availability Zone to ensure high availability.
   late final pulumi.Output<bool> multiAz;
+
   /// The name of the CloudSearch domain.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Domain scaling parameters. Documented below.
   late final pulumi.Output<DomainScalingParameters> scalingParameters;
+
   /// The service endpoint for requesting search results from a search domain.
   late final pulumi.Output<String> searchServiceEndpoint;
 
@@ -306,25 +316,36 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_cloudsearch_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cloudsearch/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cloudsearch/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     documentServiceEndpoint = registerOutput<String>('documentServiceEndpoint');
     domainId = registerOutput<String>('domainId');
-    endpointOptions = registerOutput<DomainEndpointOptions>('endpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    indexFields = registerOutput<List<DomainIndexField>?>('indexFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainIndexField>(guardedValue, (value) => DomainIndexField.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointOptions = registerOutput<DomainEndpointOptions>(
+      'endpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEndpointOptions.fromMap),
+    );
+    indexFields = registerOutput<List<DomainIndexField>?>(
+      'indexFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainIndexField.fromMap),
+      ),
+    );
     multiAz = registerOutput<bool>('multiAz');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingParameters = registerOutput<DomainScalingParameters>('scalingParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainScalingParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scalingParameters = registerOutput<DomainScalingParameters>(
+      'scalingParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainScalingParameters.fromMap),
+    );
     searchServiceEndpoint = registerOutput<String>('searchServiceEndpoint');
   }
 
@@ -347,20 +368,34 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudsearch/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudsearch/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     documentServiceEndpoint = registerOutput<String>('documentServiceEndpoint');
     domainId = registerOutput<String>('domainId');
-    endpointOptions = registerOutput<DomainEndpointOptions>('endpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    indexFields = registerOutput<List<DomainIndexField>?>('indexFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainIndexField>(guardedValue, (value) => DomainIndexField.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointOptions = registerOutput<DomainEndpointOptions>(
+      'endpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEndpointOptions.fromMap),
+    );
+    indexFields = registerOutput<List<DomainIndexField>?>(
+      'indexFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainIndexField.fromMap),
+      ),
+    );
     multiAz = registerOutput<bool>('multiAz');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingParameters = registerOutput<DomainScalingParameters>('scalingParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainScalingParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scalingParameters = registerOutput<DomainScalingParameters>(
+      'scalingParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainScalingParameters.fromMap),
+    );
     searchServiceEndpoint = registerOutput<String>('searchServiceEndpoint');
   }
 
@@ -376,12 +411,26 @@ class Domain extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     documentServiceEndpoint = registerOutput<String>('documentServiceEndpoint');
     domainId = registerOutput<String>('domainId');
-    endpointOptions = registerOutput<DomainEndpointOptions>('endpointOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainEndpointOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    indexFields = registerOutput<List<DomainIndexField>?>('indexFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainIndexField>(guardedValue, (value) => DomainIndexField.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointOptions = registerOutput<DomainEndpointOptions>(
+      'endpointOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainEndpointOptions.fromMap),
+    );
+    indexFields = registerOutput<List<DomainIndexField>?>(
+      'indexFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainIndexField.fromMap),
+      ),
+    );
     multiAz = registerOutput<bool>('multiAz');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingParameters = registerOutput<DomainScalingParameters>('scalingParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainScalingParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scalingParameters = registerOutput<DomainScalingParameters>(
+      'scalingParameters',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainScalingParameters.fromMap),
+    );
     searchServiceEndpoint = registerOutput<String>('searchServiceEndpoint');
   }
 }

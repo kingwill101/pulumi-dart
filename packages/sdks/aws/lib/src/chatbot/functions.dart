@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_slack_workspace_args.dart';
 import 'get_slack_workspace_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetSlackWorkspaceResult> getSlackWorkspaceOutput(
   GetSlackWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:chatbot/getSlackWorkspace:getSlackWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSlackWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:chatbot/getSlackWorkspace:getSlackWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSlackWorkspaceResult.fromMap);
 }

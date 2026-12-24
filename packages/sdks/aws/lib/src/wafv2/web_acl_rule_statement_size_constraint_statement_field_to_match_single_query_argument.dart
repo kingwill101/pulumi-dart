@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument {
+class const WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument({
   /// Name of the query argument to inspect.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument].
-  /// [name] Name of the query argument to inspect.
-  const WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

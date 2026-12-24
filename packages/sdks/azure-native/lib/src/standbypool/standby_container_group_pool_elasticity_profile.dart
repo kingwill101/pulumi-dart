@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the elasticity profile of the standby container group pools.
-class StandbyContainerGroupPoolElasticityProfile {
+class const StandbyContainerGroupPoolElasticityProfile({
   /// Specifies maximum number of standby container groups in the standby pool.
-  final pulumi.Input<double> maxReadyCapacity;
+  required final pulumi.Input<double> maxReadyCapacity,
+
   /// Specifies refill policy of the pool.
-  final pulumi.Input<dynamic>? refillPolicy;
-
-  /// Creates a new [StandbyContainerGroupPoolElasticityProfile].
-  /// [maxReadyCapacity] Specifies maximum number of standby container groups in the standby pool.
-  /// [refillPolicy] Specifies refill policy of the pool.
-  const StandbyContainerGroupPoolElasticityProfile({
-    required this.maxReadyCapacity,
-    this.refillPolicy,
-  });
-
+  final pulumi.Input<dynamic>? refillPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxReadyCapacity': maxReadyCapacity,
@@ -24,10 +17,16 @@ class StandbyContainerGroupPoolElasticityProfile {
     };
   }
 
-  factory StandbyContainerGroupPoolElasticityProfile.fromMap(Map<String, dynamic> map) {
-    return StandbyContainerGroupPoolElasticityProfile(
-      maxReadyCapacity: pulumi.Input.fromValue((map['maxReadyCapacity'] as num).toDouble()),
-      refillPolicy: (() { final guardedValue = map['refillPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxReadyCapacity: pulumi.decodeInput(
+        map['maxReadyCapacity'],
+        pulumi.decodeNumber,
+      ),
+      refillPolicy: pulumi.decodeOptionalInput(
+        map['refillPolicy'],
+        (value) => value,
+      ),
     );
   }
 }

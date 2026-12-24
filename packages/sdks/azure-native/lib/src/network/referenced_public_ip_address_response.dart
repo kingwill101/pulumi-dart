@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to a public IP address.
-class ReferencedPublicIpAddressResponse {
+class const ReferencedPublicIpAddressResponse({
   /// The PublicIPAddress Reference.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ReferencedPublicIpAddressResponse].
-  /// [id] The PublicIPAddress Reference.
-  const ReferencedPublicIpAddressResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ReferencedPublicIpAddressResponse.fromMap(Map<String, dynamic> map) {
-    return ReferencedPublicIpAddressResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

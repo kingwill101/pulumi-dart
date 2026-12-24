@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getJobCredential.
-class GetJobCredentialResult {
+class const GetJobCredentialResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// The credential user name.
-  final String? username;
-
-  /// Creates a new [GetJobCredentialResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [type] Resource type.
-  /// [username] The credential user name.
-  const GetJobCredentialResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.type,
-    this.username,
-  });
-
+  final String? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -38,13 +29,16 @@ class GetJobCredentialResult {
     };
   }
 
-  factory GetJobCredentialResult.fromMap(Map<String, dynamic> map) {
-    return GetJobCredentialResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      username: pulumi.decodeOptional(map['username'], pulumi.decodeString),
     );
   }
 }

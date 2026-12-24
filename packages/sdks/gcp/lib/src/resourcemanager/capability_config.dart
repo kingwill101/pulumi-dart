@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capability_config_args.dart';
 import 'capability_config_state.dart';
 
@@ -1201,11 +1202,14 @@ class CapabilityConfig extends pulumi.CustomResource {
   /// Format: `organizations/{organization}/boundaries/{boundary}` or `folders/{folder}/boundaries/{boundary}`.
   /// Boundaries must share the capability config's parent, and cannot be specified for project-scoped capability configs.
   late final pulumi.Output<List<String>?> boundaries;
+
   /// User-specified identifier of the capability config. Must be 6 to 30 characters,
   /// and contain only lowercase letters, numbers, and hyphens.
   late final pulumi.Output<String> capabilityConfigId;
+
   /// The time when the capability config was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1213,25 +1217,33 @@ class CapabilityConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-defined name for the capability config. Must be between 4 and 30 characters.
   late final pulumi.Output<String?> displayName;
+
   /// An opaque tag indicating the current version of the capability config, used for concurrency control.
   late final pulumi.Output<String> etag;
+
   /// The management project for the capability config. If unspecified, a project will be created automatically.
   /// Must be specified for project-scoped capability config.
   /// Format: `projects/{project_number}`.
   late final pulumi.Output<String> managementProject;
+
   /// The identifier for the capability config.
   /// Format: `{parent}/capabilityConfigs/{capability_config_id}`.
   late final pulumi.Output<String> name;
+
   /// The parent resource in which to create the capability config.
   /// Format: `folders/{folder_id}`, `organizations/{organization_id}`, or `projects/{project_number}`.
   late final pulumi.Output<String> parent;
+
   /// The state of the capability config.
   late final pulumi.Output<String> state;
+
   /// The capabilities enabled for the resource and its sub-tree.
   /// Possible values: "AGENT_MANAGEMENT".
   late final pulumi.Output<List<String>> types;
+
   /// The time when the capability config was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1244,12 +1256,18 @@ class CapabilityConfig extends pulumi.CustomResource {
     CapabilityConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/capabilityConfig:CapabilityConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    boundaries = registerOutput<List<String>?>('boundaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:resourcemanager/capabilityConfig:CapabilityConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    boundaries = registerOutput<List<String>?>(
+      'boundaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     capabilityConfigId = registerOutput<String>('capabilityConfigId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1259,7 +1277,13 @@ class CapabilityConfig extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     state = registerOutput<String>('state');
-    types = registerOutput<List<String>>('types', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    types = registerOutput<List<String>>(
+      'types',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1282,12 +1306,18 @@ class CapabilityConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/capabilityConfig:CapabilityConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    boundaries = registerOutput<List<String>?>('boundaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:resourcemanager/capabilityConfig:CapabilityConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    boundaries = registerOutput<List<String>?>(
+      'boundaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     capabilityConfigId = registerOutput<String>('capabilityConfigId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1297,7 +1327,13 @@ class CapabilityConfig extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     this.state = registerOutput<String>('state');
-    types = registerOutput<List<String>>('types', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    types = registerOutput<List<String>>(
+      'types',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1310,17 +1346,29 @@ class CapabilityConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    boundaries = registerOutput<List<String>?>('boundaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    boundaries = registerOutput<List<String>?>(
+      'boundaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     capabilityConfigId = registerOutput<String>('capabilityConfigId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
     managementProject = registerOutput<String>('managementProject');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     state = registerOutput<String>('state');
-    types = registerOutput<List<String>>('types', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    types = registerOutput<List<String>>(
+      'types',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

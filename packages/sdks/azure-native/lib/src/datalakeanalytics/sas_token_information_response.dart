@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SAS token information.
-class SasTokenInformationResponse {
+class const SasTokenInformationResponse({
   /// The access token for the associated Azure Storage Container.
-  final pulumi.Input<String> accessToken;
-
-  /// Creates a new [SasTokenInformationResponse].
-  /// [accessToken] The access token for the associated Azure Storage Container.
-  const SasTokenInformationResponse({
-    required this.accessToken,
-  });
-
+  required final pulumi.Input<String> accessToken,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessToken': accessToken,
-    };
+    return <String, dynamic>{'accessToken': accessToken};
   }
 
-  factory SasTokenInformationResponse.fromMap(Map<String, dynamic> map) {
-    return SasTokenInformationResponse(
-      accessToken: pulumi.Input.fromValue(map['accessToken'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeInput(map['accessToken'], pulumi.decodeString),
     );
   }
 }

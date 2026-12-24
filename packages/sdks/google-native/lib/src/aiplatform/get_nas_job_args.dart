@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNasJob.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_nas_job_args_doc}
-class GetNasJobArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> nasJobId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetNasJobArgs].
-  /// [location] Required.
-  /// [nasJobId] Required.
-  /// [project] Optional.
-  const GetNasJobArgs({
-    required this.location,
-    required this.nasJobId,
-    this.project,
-  });
-
+class const GetNasJobArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> nasJobId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetNasJobArgs {
     };
   }
 
-  factory GetNasJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetNasJobArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      nasJobId: pulumi.Input.fromValue(map['nasJobId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      nasJobId: pulumi.decodeInput(map['nasJobId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

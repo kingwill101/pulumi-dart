@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_attachment_args.dart';
 import 'network_attachment_connection_endpoint.dart';
 import 'network_attachment_state.dart';
@@ -789,12 +790,16 @@ import 'network_attachment_state.dart';
 class NetworkAttachment extends pulumi.CustomResource {
   /// An array of connections for all the producers connected to this network attachment.
   /// Structure is documented below.
-  late final pulumi.Output<List<NetworkAttachmentConnectionEndpoint>> connectionEndpoints;
+  late final pulumi.Output<List<NetworkAttachmentConnectionEndpoint>>
+  connectionEndpoints;
+
   /// The connection preference of service attachment. The value can be set to ACCEPT_AUTOMATIC. An ACCEPT_AUTOMATIC service attachment is one that always accepts the connection from consumer forwarding rules.
   /// Possible values are: `ACCEPT_AUTOMATIC`, `ACCEPT_MANUAL`, `INVALID`.
   late final pulumi.Output<String> connectionPreference;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -802,31 +807,43 @@ class NetworkAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of this resource. A hash of the contents stored in this object. This
   /// field is used in optimistic locking. An up-to-date fingerprint must be provided in order to patch.
   late final pulumi.Output<String> fingerprint;
+
   /// Type of the resource.
   late final pulumi.Output<String> kind;
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression a-z? which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The URL of the network which the Network Attachment belongs to. Practically it is inferred by fetching the network of the first subnetwork associated.
   /// Because it is required that all the subnetworks must be from the same network, it is assured that the Network Attachment belongs to the same network as all the subnetworks.
   late final pulumi.Output<String> network;
+
   /// Projects that are allowed to connect to this network attachment. The project can be specified using its id or number.
   late final pulumi.Output<List<String>?> producerAcceptLists;
+
   /// Projects that are not allowed to connect to this network attachment. The project can be specified using its id or number.
   late final pulumi.Output<List<String>?> producerRejectLists;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// URL of the region where the network attachment resides. This field applies only to the region resource. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body.
   late final pulumi.Output<String> region;
+
   /// Server-defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Server-defined URL for this resource's resource id.
   late final pulumi.Output<String> selfLinkWithId;
+
   /// An array of URLs where each entry is the URL of a subnet provided by the service consumer to use for endpoints in the producers that connect to this network attachment.
   late final pulumi.Output<List<String>> subnetworks;
 
@@ -839,12 +856,22 @@ class NetworkAttachment extends pulumi.CustomResource {
     NetworkAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkAttachment:NetworkAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    connectionEndpoints = registerOutput<List<NetworkAttachmentConnectionEndpoint>>('connectionEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAttachmentConnectionEndpoint>(guardedValue, (value) => NetworkAttachmentConnectionEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/networkAttachment:NetworkAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    connectionEndpoints =
+        registerOutput<List<NetworkAttachmentConnectionEndpoint>>(
+          'connectionEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkAttachmentConnectionEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -853,13 +880,31 @@ class NetworkAttachment extends pulumi.CustomResource {
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    producerAcceptLists = registerOutput<List<String>?>('producerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    producerRejectLists = registerOutput<List<String>?>('producerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    producerAcceptLists = registerOutput<List<String>?>(
+      'producerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    producerRejectLists = registerOutput<List<String>?>(
+      'producerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithId = registerOutput<String>('selfLinkWithId');
-    subnetworks = registerOutput<List<String>>('subnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subnetworks = registerOutput<List<String>>(
+      'subnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkAttachment] resource's state with the given [name] and [id].
@@ -881,12 +926,22 @@ class NetworkAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkAttachment:NetworkAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectionEndpoints = registerOutput<List<NetworkAttachmentConnectionEndpoint>>('connectionEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAttachmentConnectionEndpoint>(guardedValue, (value) => NetworkAttachmentConnectionEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/networkAttachment:NetworkAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectionEndpoints =
+        registerOutput<List<NetworkAttachmentConnectionEndpoint>>(
+          'connectionEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkAttachmentConnectionEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -895,13 +950,31 @@ class NetworkAttachment extends pulumi.CustomResource {
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    producerAcceptLists = registerOutput<List<String>?>('producerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    producerRejectLists = registerOutput<List<String>?>('producerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    producerAcceptLists = registerOutput<List<String>?>(
+      'producerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    producerRejectLists = registerOutput<List<String>?>(
+      'producerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithId = registerOutput<String>('selfLinkWithId');
-    subnetworks = registerOutput<List<String>>('subnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subnetworks = registerOutput<List<String>>(
+      'subnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkAttachment] resource.
@@ -913,21 +986,49 @@ class NetworkAttachment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectionEndpoints = registerOutput<List<NetworkAttachmentConnectionEndpoint>>('connectionEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAttachmentConnectionEndpoint>(guardedValue, (value) => NetworkAttachmentConnectionEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    connectionEndpoints =
+        registerOutput<List<NetworkAttachmentConnectionEndpoint>>(
+          'connectionEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkAttachmentConnectionEndpoint.fromMap,
+            ),
+          ),
+        );
     connectionPreference = registerOutput<String>('connectionPreference');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    producerAcceptLists = registerOutput<List<String>?>('producerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    producerRejectLists = registerOutput<List<String>?>('producerRejectLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    producerAcceptLists = registerOutput<List<String>?>(
+      'producerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    producerRejectLists = registerOutput<List<String>?>(
+      'producerRejectLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithId = registerOutput<String>('selfLinkWithId');
-    subnetworks = registerOutput<List<String>>('subnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subnetworks = registerOutput<List<String>>(
+      'subnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

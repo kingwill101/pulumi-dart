@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppDapr {
+class const GetAppDapr({
   /// The Dapr Application Identifier.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The port which the application is listening on. This is the same as the `ingress` port.
-  final pulumi.Input<int> appPort;
+  required final pulumi.Input<int> appPort,
+
   /// The protocol for the app.
-  final pulumi.Input<String> appProtocol;
-
-  /// Creates a new [GetAppDapr].
-  /// [appId] The Dapr Application Identifier.
-  /// [appPort] The port which the application is listening on. This is the same as the `ingress` port.
-  /// [appProtocol] The protocol for the app.
-  const GetAppDapr({
-    required this.appId,
-    required this.appPort,
-    required this.appProtocol,
-  });
-
+  required final pulumi.Input<String> appProtocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -28,11 +20,11 @@ class GetAppDapr {
     };
   }
 
-  factory GetAppDapr.fromMap(Map<String, dynamic> map) {
-    return GetAppDapr(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['appPort'])),
-      appProtocol: pulumi.Input.fromValue(map['appProtocol'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appPort: pulumi.decodeInput(map['appPort'], pulumi.decodeInt),
+      appProtocol: pulumi.decodeInput(map['appProtocol'], pulumi.decodeString),
     );
   }
 }

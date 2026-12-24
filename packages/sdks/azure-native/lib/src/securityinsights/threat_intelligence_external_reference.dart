@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes external reference
-class ThreatIntelligenceExternalReference {
+class const ThreatIntelligenceExternalReference({
   /// External reference description
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// External reference ID
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// External reference hashes
-  final pulumi.Input<Map<String, String>?>? hashes;
+  final pulumi.Input<Map<String, String>?>? hashes,
+
   /// External reference source name
-  final pulumi.Input<String?>? sourceName;
+  final pulumi.Input<String?>? sourceName,
+
   /// External reference URL
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [ThreatIntelligenceExternalReference].
-  /// [description] External reference description
-  /// [externalId] External reference ID
-  /// [hashes] External reference hashes
-  /// [sourceName] External reference source name
-  /// [url] External reference URL
-  const ThreatIntelligenceExternalReference({
-    this.description,
-    this.externalId,
-    this.hashes,
-    this.sourceName,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,13 +29,25 @@ class ThreatIntelligenceExternalReference {
     };
   }
 
-  factory ThreatIntelligenceExternalReference.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelligenceExternalReference(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hashes: (() { final guardedValue = map['hashes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      sourceName: (() { final guardedValue = map['sourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      hashes: pulumi.decodeOptionalInput(
+        map['hashes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      sourceName: pulumi.decodeOptionalInput(
+        map['sourceName'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic {
+class const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic({
   /// Managed topic enum (e.g. USER_PREFERENCES, EXPLICIT_INSTRUCTIONS).
-  final pulumi.Input<String?>? managedTopicEnum;
-
-  /// Creates a new [AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic].
-  /// [managedTopicEnum] Managed topic enum (e.g. USER_PREFERENCES, EXPLICIT_INSTRUCTIONS).
-  const AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic({
-    this.managedTopicEnum,
-  });
-
+  final pulumi.Input<String?>? managedTopicEnum,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedTopicEnum': ?managedTopicEnum,
-    };
+    return <String, dynamic>{'managedTopicEnum': ?managedTopicEnum};
   }
 
-  factory AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineContextSpecMemoryBankConfigCustomizationConfigMemoryTopicManagedMemoryTopic(
-      managedTopicEnum: (() { final guardedValue = map['managedTopicEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedTopicEnum: pulumi.decodeOptionalInput(
+        map['managedTopicEnum'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

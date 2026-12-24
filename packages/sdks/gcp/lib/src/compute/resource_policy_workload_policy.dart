@@ -2,10 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourcePolicyWorkloadPolicy {
+class const ResourcePolicyWorkloadPolicy({
   /// The accelerator topology. This field can be set only when the workload policy type is HIGH_THROUGHPUT
   /// and cannot be set if max topology distance is set.
-  final pulumi.Input<String?>? acceleratorTopology;
+  final pulumi.Input<String?>? acceleratorTopology,
+
   /// (Optional, Beta)
   /// Specifies the connection mode for the accelerator topology.
   /// Supported values are:
@@ -14,27 +15,17 @@ class ResourcePolicyWorkloadPolicy {
   /// If not specified, the default is AUTO_CONNECT.
   /// This field can be set only when the workload policy type is HIGH_THROUGHPUT and cannot be set if max topology distance is set.
   /// Possible values are: `AUTO_CONNECT`, `PROVISION_ONLY`.
-  final pulumi.Input<String?>? acceleratorTopologyMode;
+  final pulumi.Input<String?>? acceleratorTopologyMode,
+
   /// The maximum topology distance. This field can be set only when the workload policy type is HIGH_THROUGHPUT
   /// and cannot be set if accelerator topology or accelerator topology mode is set.
   /// Possible values are: `BLOCK`, `CLUSTER`, `SUBBLOCK`.
-  final pulumi.Input<String?>? maxTopologyDistance;
+  final pulumi.Input<String?>? maxTopologyDistance,
+
   /// The type of workload policy.
   /// Possible values are: `HIGH_AVAILABILITY`, `HIGH_THROUGHPUT`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ResourcePolicyWorkloadPolicy].
-  /// [acceleratorTopology] The accelerator topology. This field can be set only when the workload policy type is HIGH_THROUGHPUT
-  /// [acceleratorTopologyMode] (Optional, Beta)
-  /// [maxTopologyDistance] The maximum topology distance. This field can be set only when the workload policy type is HIGH_THROUGHPUT
-  /// [type] The type of workload policy.
-  const ResourcePolicyWorkloadPolicy({
-    this.acceleratorTopology,
-    this.acceleratorTopologyMode,
-    this.maxTopologyDistance,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorTopology': ?acceleratorTopology,
@@ -44,12 +35,21 @@ class ResourcePolicyWorkloadPolicy {
     };
   }
 
-  factory ResourcePolicyWorkloadPolicy.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyWorkloadPolicy(
-      acceleratorTopology: (() { final guardedValue = map['acceleratorTopology']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acceleratorTopologyMode: (() { final guardedValue = map['acceleratorTopologyMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxTopologyDistance: (() { final guardedValue = map['maxTopologyDistance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorTopology: pulumi.decodeOptionalInput(
+        map['acceleratorTopology'],
+        pulumi.decodeString,
+      ),
+      acceleratorTopologyMode: pulumi.decodeOptionalInput(
+        map['acceleratorTopologyMode'],
+        pulumi.decodeString,
+      ),
+      maxTopologyDistance: pulumi.decodeOptionalInput(
+        map['maxTopologyDistance'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

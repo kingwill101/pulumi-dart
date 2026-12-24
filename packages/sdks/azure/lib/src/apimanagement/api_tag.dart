@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_tag_args.dart';
 import 'api_tag_state.dart';
 
@@ -305,6 +306,7 @@ import 'api_tag_state.dart';
 class ApiTag extends pulumi.CustomResource {
   /// The ID of the API Management API. Changing this forces a new API Management API Tag to be created.
   late final pulumi.Output<String> apiId;
+
   /// The name of the tag. It must be known in the API Management instance. Changing this forces a new API Management API Tag to be created.
   late final pulumi.Output<String> name;
 
@@ -312,16 +314,13 @@ class ApiTag extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [ApiTag]. {@macro pulumi_apimanagement_api_tag_api_tag_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  ApiTag(
-    String name, {
-    ApiTagArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:apimanagement/apiTag:ApiTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  ApiTag(String name, {ApiTagArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:apimanagement/apiTag:ApiTag',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     apiId = registerOutput<String>('apiId');
     this.name = registerOutput<String>('name');
   }
@@ -345,11 +344,11 @@ class ApiTag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiTag:ApiTag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/apiTag:ApiTag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiId = registerOutput<String>('apiId');
     this.name = registerOutput<String>('name');
   }
@@ -364,6 +363,6 @@ class ApiTag extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiId = registerOutput<String>('apiId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

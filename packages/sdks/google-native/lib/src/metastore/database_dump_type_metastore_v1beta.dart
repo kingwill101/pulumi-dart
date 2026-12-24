@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The type of the database dump. If unspecified, defaults to MYSQL.
-enum DatabaseDumpTypeMetastoreV1beta implements pulumi.PulumiEnum<String> {
+enum DatabaseDumpTypeMetastoreV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   mysql("MYSQL"),
   avro("AVRO");
 
-  const DatabaseDumpTypeMetastoreV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseDumpTypeMetastoreV1beta fromValue(String value) {
-    for (final item in DatabaseDumpTypeMetastoreV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseDumpTypeMetastoreV1beta value: $value');
-  }
+  static DatabaseDumpTypeMetastoreV1beta fromValue(String value) =>
+      switch (value) {
+        "TYPE_UNSPECIFIED" => .typeUnspecified,
+        "MYSQL" => .mysql,
+        "AVRO" => .avro,
+        _ => throw ArgumentError(
+          'Unknown DatabaseDumpTypeMetastoreV1beta value: $value',
+        ),
+      };
 }

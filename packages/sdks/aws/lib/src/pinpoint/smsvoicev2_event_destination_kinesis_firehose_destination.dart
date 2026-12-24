@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Smsvoicev2EventDestinationKinesisFirehoseDestination {
+class const Smsvoicev2EventDestinationKinesisFirehoseDestination({
   /// ARN of the Amazon Data Firehose delivery stream that receives the events.
-  final pulumi.Input<String> deliveryStreamArn;
+  required final pulumi.Input<String> deliveryStreamArn,
+
   /// ARN of the IAM role that End User Messaging SMS assumes to write to the delivery stream.
-  final pulumi.Input<String> iamRoleArn;
-
-  /// Creates a new [Smsvoicev2EventDestinationKinesisFirehoseDestination].
-  /// [deliveryStreamArn] ARN of the Amazon Data Firehose delivery stream that receives the events.
-  /// [iamRoleArn] ARN of the IAM role that End User Messaging SMS assumes to write to the delivery stream.
-  const Smsvoicev2EventDestinationKinesisFirehoseDestination({
-    required this.deliveryStreamArn,
-    required this.iamRoleArn,
-  });
-
+  required final pulumi.Input<String> iamRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryStreamArn': deliveryStreamArn,
@@ -23,10 +16,13 @@ class Smsvoicev2EventDestinationKinesisFirehoseDestination {
     };
   }
 
-  factory Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap(Map<String, dynamic> map) {
-    return Smsvoicev2EventDestinationKinesisFirehoseDestination(
-      deliveryStreamArn: pulumi.Input.fromValue(map['deliveryStreamArn'] as String),
-      iamRoleArn: pulumi.Input.fromValue(map['iamRoleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStreamArn: pulumi.decodeInput(
+        map['deliveryStreamArn'],
+        pulumi.decodeString,
+      ),
+      iamRoleArn: pulumi.decodeInput(map['iamRoleArn'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_event_integration_args.dart';
 import 'get_event_integration_result.dart';
 
@@ -124,9 +125,11 @@ pulumi.Output<GetEventIntegrationResult> getEventIntegrationOutput(
   GetEventIntegrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appintegrations/getEventIntegration:getEventIntegration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventIntegrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appintegrations/getEventIntegration:getEventIntegration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventIntegrationResult.fromMap);
 }

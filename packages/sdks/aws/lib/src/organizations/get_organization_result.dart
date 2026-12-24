@@ -1,71 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_organization_account.dart';
 import 'get_organization_non_master_account.dart';
 import 'get_organization_root.dart';
 
 /// Result data returned by getOrganization.
-class GetOrganizationResult {
+class const GetOrganizationResult({
   /// List of organization accounts including the master account. For a list excluding the master account, see the `nonMasterAccounts` attribute. All elements have these attributes:
-  final List<GetOrganizationAccount>? accounts;
+  final List<GetOrganizationAccount>? accounts,
+
   /// ARN of the root.
-  final String? arn;
+  final String? arn,
+
   /// List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
-  final List<String>? awsServiceAccessPrincipals;
+  final List<String>? awsServiceAccessPrincipals,
+
   /// List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
-  final List<String>? enabledPolicyTypes;
+  final List<String>? enabledPolicyTypes,
+
   /// FeatureSet of the organization.
-  final String? featureSet;
+  final String? featureSet,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// ARN of the account that is designated as the master account for the organization.
-  final String? masterAccountArn;
+  final String? masterAccountArn,
+
   /// Email address that is associated with the AWS account that is designated as the master account for the organization.
-  final String? masterAccountEmail;
+  final String? masterAccountEmail,
+
   /// Unique identifier (ID) of the master account of an organization.
-  final String? masterAccountId;
+  final String? masterAccountId,
+
   /// Name of the master account of an organization.
-  final String? masterAccountName;
+  final String? masterAccountName,
+
   /// List of organization accounts excluding the master account. For a list including the master account, see the `accounts` attribute. All elements have these attributes:
-  final List<GetOrganizationNonMasterAccount>? nonMasterAccounts;
-  final bool? returnOrganizationOnly;
+  final List<GetOrganizationNonMasterAccount>? nonMasterAccounts,
+  final bool? returnOrganizationOnly,
+
   /// List of organization roots. All elements have these attributes:
-  final List<GetOrganizationRoot>? roots;
-
-  /// Creates a new [GetOrganizationResult].
-  /// [accounts] List of organization accounts including the master account. For a list excluding the master account, see the `nonMasterAccounts` attribute. All elements have these attributes:
-  /// [arn] ARN of the root.
-  /// [awsServiceAccessPrincipals] List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
-  /// [enabledPolicyTypes] List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
-  /// [featureSet] FeatureSet of the organization.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [masterAccountArn] ARN of the account that is designated as the master account for the organization.
-  /// [masterAccountEmail] Email address that is associated with the AWS account that is designated as the master account for the organization.
-  /// [masterAccountId] Unique identifier (ID) of the master account of an organization.
-  /// [masterAccountName] Name of the master account of an organization.
-  /// [nonMasterAccounts] List of organization accounts excluding the master account. For a list including the master account, see the `accounts` attribute. All elements have these attributes:
-  /// [returnOrganizationOnly] Optional.
-  /// [roots] List of organization roots. All elements have these attributes:
-  const GetOrganizationResult({
-    this.accounts,
-    this.arn,
-    this.awsServiceAccessPrincipals,
-    this.enabledPolicyTypes,
-    this.featureSet,
-    this.id,
-    this.masterAccountArn,
-    this.masterAccountEmail,
-    this.masterAccountId,
-    this.masterAccountName,
-    this.nonMasterAccounts,
-    this.returnOrganizationOnly,
-    this.roots,
-  });
-
+  final List<GetOrganizationRoot>? roots,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accounts': ?(() { final guardedValue = accounts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOrganizationAccount, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'accounts': ?switch (accounts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetOrganizationAccount, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'arn': ?arn,
       'awsServiceAccessPrincipals': ?awsServiceAccessPrincipals,
       'enabledPolicyTypes': ?enabledPolicyTypes,
@@ -75,27 +64,75 @@ class GetOrganizationResult {
       'masterAccountEmail': ?masterAccountEmail,
       'masterAccountId': ?masterAccountId,
       'masterAccountName': ?masterAccountName,
-      'nonMasterAccounts': ?(() { final guardedValue = nonMasterAccounts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOrganizationNonMasterAccount, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'nonMasterAccounts': ?switch (nonMasterAccounts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOrganizationNonMasterAccount,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'returnOrganizationOnly': ?returnOrganizationOnly,
-      'roots': ?(() { final guardedValue = roots; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOrganizationRoot, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'roots': ?switch (roots) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetOrganizationRoot, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetOrganizationResult.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationResult(
-      accounts: (() { final guardedValue = map['accounts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOrganizationAccount>(guardedValue, (value) => GetOrganizationAccount.fromMap((value as Map).cast<String, dynamic>())); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      awsServiceAccessPrincipals: (() { final guardedValue = map['awsServiceAccessPrincipals']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      enabledPolicyTypes: (() { final guardedValue = map['enabledPolicyTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      featureSet: (() { final guardedValue = map['featureSet']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterAccountArn: (() { final guardedValue = map['masterAccountArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterAccountEmail: (() { final guardedValue = map['masterAccountEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterAccountId: (() { final guardedValue = map['masterAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterAccountName: (() { final guardedValue = map['masterAccountName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nonMasterAccounts: (() { final guardedValue = map['nonMasterAccounts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOrganizationNonMasterAccount>(guardedValue, (value) => GetOrganizationNonMasterAccount.fromMap((value as Map).cast<String, dynamic>())); })(),
-      returnOrganizationOnly: (() { final guardedValue = map['returnOrganizationOnly']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      roots: (() { final guardedValue = map['roots']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOrganizationRoot>(guardedValue, (value) => GetOrganizationRoot.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accounts: pulumi.decodeOptional(
+        map['accounts'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetOrganizationAccount.fromMap),
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      awsServiceAccessPrincipals: pulumi.decodeOptional(
+        map['awsServiceAccessPrincipals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabledPolicyTypes: pulumi.decodeOptional(
+        map['enabledPolicyTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      featureSet: pulumi.decodeOptional(map['featureSet'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      masterAccountArn: pulumi.decodeOptional(
+        map['masterAccountArn'],
+        pulumi.decodeString,
+      ),
+      masterAccountEmail: pulumi.decodeOptional(
+        map['masterAccountEmail'],
+        pulumi.decodeString,
+      ),
+      masterAccountId: pulumi.decodeOptional(
+        map['masterAccountId'],
+        pulumi.decodeString,
+      ),
+      masterAccountName: pulumi.decodeOptional(
+        map['masterAccountName'],
+        pulumi.decodeString,
+      ),
+      nonMasterAccounts: pulumi.decodeOptional(
+        map['nonMasterAccounts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOrganizationNonMasterAccount.fromMap,
+        ),
+      ),
+      returnOrganizationOnly: pulumi.decodeOptional(
+        map['returnOrganizationOnly'],
+        pulumi.decodeBool,
+      ),
+      roots: pulumi.decodeOptional(
+        map['roots'],
+        (value) => pulumi.decodeObjectList(value, GetOrganizationRoot.fromMap),
+      ),
     );
   }
 }

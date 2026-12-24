@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnet_cidr_reservation_args.dart';
 import 'subnet_cidr_reservation_state.dart';
 
@@ -134,14 +135,19 @@ import 'subnet_cidr_reservation_state.dart';
 class SubnetCidrReservation extends pulumi.CustomResource {
   /// The CIDR block for the reservation.
   late final pulumi.Output<String> cidrBlock;
+
   /// A brief description of the reservation.
   late final pulumi.Output<String?> description;
+
   /// ID of the AWS account that owns this CIDR reservation.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The type of reservation to create. Valid values: `explicit`, `prefix`
   late final pulumi.Output<String> reservationType;
+
   /// The ID of the subnet to create the reservation for.
   late final pulumi.Output<String> subnetId;
 
@@ -154,11 +160,11 @@ class SubnetCidrReservation extends pulumi.CustomResource {
     SubnetCidrReservationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/subnetCidrReservation:SubnetCidrReservation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/subnetCidrReservation:SubnetCidrReservation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cidrBlock = registerOutput<String>('cidrBlock');
     description = registerOutput<String?>('description');
     ownerId = registerOutput<String>('ownerId');
@@ -186,11 +192,11 @@ class SubnetCidrReservation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/subnetCidrReservation:SubnetCidrReservation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/subnetCidrReservation:SubnetCidrReservation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cidrBlock = registerOutput<String>('cidrBlock');
     description = registerOutput<String?>('description');
     ownerId = registerOutput<String>('ownerId');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authorization_token_args.dart';
 import 'get_authorization_token_result.dart';
 import 'get_repository_endpoint_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetAuthorizationTokenResult> getAuthorizationTokenOutput(
   GetAuthorizationTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codeartifact/getAuthorizationToken:getAuthorizationToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codeartifact/getAuthorizationToken:getAuthorizationToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationTokenResult.fromMap);
 }
 
 /// The CodeArtifact Repository Endpoint data source returns the endpoint of a repository for a specific package format.
@@ -269,9 +272,11 @@ pulumi.Output<GetRepositoryEndpointResult> getRepositoryEndpointOutput(
   GetRepositoryEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codeartifact/getRepositoryEndpoint:getRepositoryEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codeartifact/getRepositoryEndpoint:getRepositoryEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryEndpointResult.fromMap);
 }

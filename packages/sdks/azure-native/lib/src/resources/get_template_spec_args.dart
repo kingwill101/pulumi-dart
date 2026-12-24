@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTemplateSpec.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_template_spec_args_doc}
-class GetTemplateSpecArgs {
+class const GetTemplateSpecArgs({
   /// Allows for expansion of additional Template Spec details in the response. Optional.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Template Spec.
-  final pulumi.Input<String> templateSpecName;
-
-  /// Creates a new [GetTemplateSpecArgs].
-  /// [expand] Allows for expansion of additional Template Spec details in the response. Optional.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [templateSpecName] Name of the Template Spec.
-  const GetTemplateSpecArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.templateSpecName,
-  });
-
+  required final pulumi.Input<String> templateSpecName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetTemplateSpecArgs {
     };
   }
 
-  factory GetTemplateSpecArgs.fromMap(Map<String, dynamic> map) {
-    return GetTemplateSpecArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      templateSpecName: pulumi.Input.fromValue(map['templateSpecName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      templateSpecName: pulumi.decodeInput(
+        map['templateSpecName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

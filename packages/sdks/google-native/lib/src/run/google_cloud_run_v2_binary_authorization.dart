@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for Binary Authorization feature.
-class GoogleCloudRunV2BinaryAuthorization {
+class const GoogleCloudRunV2BinaryAuthorization({
   /// If present, indicates to use Breakglass using this justification. If use_default is False, then it must be empty. For more information on breakglass, see https://cloud.google.com/binary-authorization/docs/using-breakglass
-  final pulumi.Input<String?>? breakglassJustification;
+  final pulumi.Input<String?>? breakglassJustification,
+
   /// If True, indicates to use the default project's binary authorization policy. If False, binary authorization will be disabled.
-  final pulumi.Input<bool?>? useDefault;
-
-  /// Creates a new [GoogleCloudRunV2BinaryAuthorization].
-  /// [breakglassJustification] If present, indicates to use Breakglass using this justification. If use_default is False, then it must be empty. For more information on breakglass, see https://cloud.google.com/binary-authorization/docs/using-breakglass
-  /// [useDefault] If True, indicates to use the default project's binary authorization policy. If False, binary authorization will be disabled.
-  const GoogleCloudRunV2BinaryAuthorization({
-    this.breakglassJustification,
-    this.useDefault,
-  });
-
+  final pulumi.Input<bool?>? useDefault,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'breakglassJustification': ?breakglassJustification,
@@ -24,10 +17,16 @@ class GoogleCloudRunV2BinaryAuthorization {
     };
   }
 
-  factory GoogleCloudRunV2BinaryAuthorization.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRunV2BinaryAuthorization(
-      breakglassJustification: (() { final guardedValue = map['breakglassJustification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useDefault: (() { final guardedValue = map['useDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      breakglassJustification: pulumi.decodeOptionalInput(
+        map['breakglassJustification'],
+        pulumi.decodeString,
+      ),
+      useDefault: pulumi.decodeOptionalInput(
+        map['useDefault'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

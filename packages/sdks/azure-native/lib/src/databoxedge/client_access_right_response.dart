@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The mapping between a particular client IP and the type of access client has on the NFS share.
-class ClientAccessRightResponse {
+class const ClientAccessRightResponse({
   /// Type of access to be allowed for the client.
-  final pulumi.Input<String> accessPermission;
+  required final pulumi.Input<String> accessPermission,
+
   /// IP of the client.
-  final pulumi.Input<String> client;
-
-  /// Creates a new [ClientAccessRightResponse].
-  /// [accessPermission] Type of access to be allowed for the client.
-  /// [client] IP of the client.
-  const ClientAccessRightResponse({
-    required this.accessPermission,
-    required this.client,
-  });
-
+  required final pulumi.Input<String> client,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPermission': accessPermission,
@@ -24,10 +17,13 @@ class ClientAccessRightResponse {
     };
   }
 
-  factory ClientAccessRightResponse.fromMap(Map<String, dynamic> map) {
-    return ClientAccessRightResponse(
-      accessPermission: pulumi.Input.fromValue(map['accessPermission'] as String),
-      client: pulumi.Input.fromValue(map['client'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPermission: pulumi.decodeInput(
+        map['accessPermission'],
+        pulumi.decodeString,
+      ),
+      client: pulumi.decodeInput(map['client'], pulumi.decodeString),
     );
   }
 }

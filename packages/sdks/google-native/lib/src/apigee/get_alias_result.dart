@@ -1,26 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_apigee_v1_certificate_response.dart';
 
 /// Result data returned by getAlias.
-class GetAliasResult {
+class const GetAliasResult({
   /// Resource ID for this alias. Values must match the regular expression `[^/]{1,255}`.
-  final String? alias;
+  final String? alias,
+
   /// Chain of certificates under this alias.
-  final GoogleCloudApigeeV1CertificateResponse? certsInfo;
+  final GoogleCloudApigeeV1CertificateResponse? certsInfo,
+
   /// Type of alias.
-  final String? type;
-
-  /// Creates a new [GetAliasResult].
-  /// [alias] Resource ID for this alias. Values must match the regular expression `[^/]{1,255}`.
-  /// [certsInfo] Chain of certificates under this alias.
-  /// [type] Type of alias.
-  const GetAliasResult({
-    this.alias,
-    this.certsInfo,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': ?alias,
@@ -29,11 +23,14 @@ class GetAliasResult {
     };
   }
 
-  factory GetAliasResult.fromMap(Map<String, dynamic> map) {
-    return GetAliasResult(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certsInfo: (() { final guardedValue = map['certsInfo']; if (guardedValue == null) return null; return GoogleCloudApigeeV1CertificateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptional(map['alias'], pulumi.decodeString),
+      certsInfo: pulumi.decodeNullableObject(
+        map['certsInfo'],
+        GoogleCloudApigeeV1CertificateResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigIngestionRuleIntegrationSelector {
+class const ConfigIngestionRuleIntegrationSelector({
   /// Integration to which the rule applies.
   /// Possible values are: `DATAPROC`, `LOOKER_CORE`.
-  final pulumi.Input<String> integration;
-
-  /// Creates a new [ConfigIngestionRuleIntegrationSelector].
-  /// [integration] Integration to which the rule applies.
-  const ConfigIngestionRuleIntegrationSelector({
-    required this.integration,
-  });
-
+  required final pulumi.Input<String> integration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'integration': integration,
-    };
+    return <String, dynamic>{'integration': integration};
   }
 
-  factory ConfigIngestionRuleIntegrationSelector.fromMap(Map<String, dynamic> map) {
-    return ConfigIngestionRuleIntegrationSelector(
-      integration: pulumi.Input.fromValue(map['integration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integration: pulumi.decodeInput(map['integration'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomResourceProvider.
 /// {@endtemplate}
 /// {@macro pulumi_customproviders_get_custom_resource_provider_args_doc}
-class GetCustomResourceProviderArgs {
+class const GetCustomResourceProviderArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource provider.
-  final pulumi.Input<String> resourceProviderName;
-
-  /// Creates a new [GetCustomResourceProviderArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceProviderName] The name of the resource provider.
-  const GetCustomResourceProviderArgs({
-    required this.resourceGroupName,
-    required this.resourceProviderName,
-  });
-
+  required final pulumi.Input<String> resourceProviderName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetCustomResourceProviderArgs {
     };
   }
 
-  factory GetCustomResourceProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomResourceProviderArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceProviderName: pulumi.Input.fromValue(map['resourceProviderName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceProviderName: pulumi.decodeInput(
+        map['resourceProviderName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

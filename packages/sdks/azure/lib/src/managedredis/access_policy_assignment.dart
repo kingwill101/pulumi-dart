@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_policy_assignment_args.dart';
 import 'access_policy_assignment_state.dart';
 
@@ -14,6 +15,7 @@ import 'access_policy_assignment_state.dart';
 class AccessPolicyAssignment extends pulumi.CustomResource {
   /// The ID of the Managed Redis instance. Changing this forces a new Access Policy Assignment to be created.
   late final pulumi.Output<String> managedRedisId;
+
   /// The object ID of the Azure Active Directory user, group, service principal, or managed identity to assign the access policy to. Changing this forces a new Access Policy Assignment to be created.
   ///
   /// &gt; **Note:** Access Policy Assignments are created on the `default` database of the Managed Redis instance.
@@ -28,11 +30,11 @@ class AccessPolicyAssignment extends pulumi.CustomResource {
     AccessPolicyAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedredis/accessPolicyAssignment:AccessPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:managedredis/accessPolicyAssignment:AccessPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     managedRedisId = registerOutput<String>('managedRedisId');
     objectId = registerOutput<String>('objectId');
   }
@@ -56,11 +58,11 @@ class AccessPolicyAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedredis/accessPolicyAssignment:AccessPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:managedredis/accessPolicyAssignment:AccessPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     managedRedisId = registerOutput<String>('managedRedisId');
     objectId = registerOutput<String>('objectId');
   }

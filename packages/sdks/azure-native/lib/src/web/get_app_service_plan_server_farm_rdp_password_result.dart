@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAppServicePlanServerFarmRdpPassword.
-class GetAppServicePlanServerFarmRdpPasswordResult {
+class const GetAppServicePlanServerFarmRdpPasswordResult({
   /// The RDP password for the server farm.
-  final String? rdpPassword;
+  final String? rdpPassword,
+
   /// The RDP password expiry date.
-  final String? rdpPasswordExpiry;
-
-  /// Creates a new [GetAppServicePlanServerFarmRdpPasswordResult].
-  /// [rdpPassword] The RDP password for the server farm.
-  /// [rdpPasswordExpiry] The RDP password expiry date.
-  const GetAppServicePlanServerFarmRdpPasswordResult({
-    this.rdpPassword,
-    this.rdpPasswordExpiry,
-  });
-
+  final String? rdpPasswordExpiry,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'rdpPassword': ?rdpPassword,
@@ -23,10 +17,16 @@ class GetAppServicePlanServerFarmRdpPasswordResult {
     };
   }
 
-  factory GetAppServicePlanServerFarmRdpPasswordResult.fromMap(Map<String, dynamic> map) {
-    return GetAppServicePlanServerFarmRdpPasswordResult(
-      rdpPassword: (() { final guardedValue = map['rdpPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rdpPasswordExpiry: (() { final guardedValue = map['rdpPasswordExpiry']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rdpPassword: pulumi.decodeOptional(
+        map['rdpPassword'],
+        pulumi.decodeString,
+      ),
+      rdpPasswordExpiry: pulumi.decodeOptional(
+        map['rdpPasswordExpiry'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

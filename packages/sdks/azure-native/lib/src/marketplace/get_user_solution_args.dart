@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserSolution.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_get_user_solution_args_doc}
-class GetUserSolutionArgs {
+class const GetUserSolutionArgs({
   /// The solution id
-  final pulumi.Input<String> solutionId;
-
-  /// Creates a new [GetUserSolutionArgs].
-  /// [solutionId] The solution id
-  const GetUserSolutionArgs({
-    required this.solutionId,
-  });
-
+  required final pulumi.Input<String> solutionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'solutionId': solutionId,
-    };
+    return <String, dynamic>{'solutionId': solutionId};
   }
 
-  factory GetUserSolutionArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserSolutionArgs(
-      solutionId: pulumi.Input.fromValue(map['solutionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      solutionId: pulumi.decodeInput(map['solutionId'], pulumi.decodeString),
     );
   }
 }

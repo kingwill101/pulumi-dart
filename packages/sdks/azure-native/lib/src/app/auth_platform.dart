@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the platform of ContainerApp Service Authentication/Authorization.
-class AuthPlatform {
+class const AuthPlatform({
   /// &lt;code&gt;true&lt;/code&gt; if the Authentication / Authorization feature is enabled for the current app; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The RuntimeVersion of the Authentication / Authorization feature in use for the current app.
   /// The setting in this value can control the behavior of certain features in the Authentication / Authorization module.
-  final pulumi.Input<String?>? runtimeVersion;
-
-  /// Creates a new [AuthPlatform].
-  /// [enabled] &lt;code&gt;true&lt;/code&gt; if the Authentication / Authorization feature is enabled for the current app; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [runtimeVersion] The RuntimeVersion of the Authentication / Authorization feature in use for the current app.
-  const AuthPlatform({
-    this.enabled,
-    this.runtimeVersion,
-  });
-
+  final pulumi.Input<String?>? runtimeVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -25,10 +18,13 @@ class AuthPlatform {
     };
   }
 
-  factory AuthPlatform.fromMap(Map<String, dynamic> map) {
-    return AuthPlatform(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      runtimeVersion: (() { final guardedValue = map['runtimeVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      runtimeVersion: pulumi.decodeOptionalInput(
+        map['runtimeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,11 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoscalingPolicyWorkerConfig {
+class const AutoscalingPolicyWorkerConfig({
   /// Maximum number of instances for this group.
-  final pulumi.Input<int> maxInstances;
+  required final pulumi.Input<int> maxInstances,
+
   /// Minimum number of instances for this group. Bounds: [2, maxInstances]. Defaults to 2.
-  final pulumi.Input<int?>? minInstances;
+  final pulumi.Input<int?>? minInstances,
+
   /// Weight for the instance group, which is used to determine the fraction of total workers
   /// in the cluster from this instance group. For example, if primary workers have weight 2,
   /// and secondary workers have weight 1, the cluster will have approximately 2 primary workers
@@ -19,18 +21,8 @@ class AutoscalingPolicyWorkerConfig {
   /// within the configured size bounds for each group. If weight is set for one group only,
   /// the cluster will default to zero weight on the unset group. For example if weight is set
   /// only on primary workers, the cluster will use primary workers only and no secondary workers.
-  final pulumi.Input<int?>? weight;
-
-  /// Creates a new [AutoscalingPolicyWorkerConfig].
-  /// [maxInstances] Maximum number of instances for this group.
-  /// [minInstances] Minimum number of instances for this group. Bounds: [2, maxInstances]. Defaults to 2.
-  /// [weight] Weight for the instance group, which is used to determine the fraction of total workers
-  const AutoscalingPolicyWorkerConfig({
-    required this.maxInstances,
-    this.minInstances,
-    this.weight,
-  });
-
+  final pulumi.Input<int?>? weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxInstances': maxInstances,
@@ -39,11 +31,14 @@ class AutoscalingPolicyWorkerConfig {
     };
   }
 
-  factory AutoscalingPolicyWorkerConfig.fromMap(Map<String, dynamic> map) {
-    return AutoscalingPolicyWorkerConfig(
-      maxInstances: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxInstances'])),
-      minInstances: (() { final guardedValue = map['minInstances']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      weight: (() { final guardedValue = map['weight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxInstances: pulumi.decodeInput(map['maxInstances'], pulumi.decodeInt),
+      minInstances: pulumi.decodeOptionalInput(
+        map['minInstances'],
+        pulumi.decodeInt,
+      ),
+      weight: pulumi.decodeOptionalInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

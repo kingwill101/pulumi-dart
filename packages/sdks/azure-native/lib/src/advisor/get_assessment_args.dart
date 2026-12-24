@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssessment.
 /// {@endtemplate}
 /// {@macro pulumi_advisor_get_assessment_args_doc}
-class GetAssessmentArgs {
+class const GetAssessmentArgs({
   /// Advisor assessment name.
-  final pulumi.Input<String> assessmentName;
-
-  /// Creates a new [GetAssessmentArgs].
-  /// [assessmentName] Advisor assessment name.
-  const GetAssessmentArgs({
-    required this.assessmentName,
-  });
-
+  required final pulumi.Input<String> assessmentName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assessmentName': assessmentName,
-    };
+    return <String, dynamic>{'assessmentName': assessmentName};
   }
 
-  factory GetAssessmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssessmentArgs(
-      assessmentName: pulumi.Input.fromValue(map['assessmentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentName: pulumi.decodeInput(
+        map['assessmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

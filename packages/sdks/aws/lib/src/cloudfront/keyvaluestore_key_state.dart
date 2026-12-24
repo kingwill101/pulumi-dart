@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering KeyvaluestoreKey resources.
-class KeyvaluestoreKeyState {
+class const KeyvaluestoreKeyState({
   /// Key to put.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// ARN of the Key Value Store.
-  final pulumi.Input<String?>? keyValueStoreArn;
+  final pulumi.Input<String?>? keyValueStoreArn,
+
   /// Total size of the Key Value Store in bytes.
-  final pulumi.Input<int?>? totalSizeInBytes;
+  final pulumi.Input<int?>? totalSizeInBytes,
+
   /// Value to put.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [KeyvaluestoreKeyState].
-  /// [key] Key to put.
-  /// [keyValueStoreArn] ARN of the Key Value Store.
-  /// [totalSizeInBytes] Total size of the Key Value Store in bytes.
-  /// [value] Value to put.
-  const KeyvaluestoreKeyState({
-    this.key,
-    this.keyValueStoreArn,
-    this.totalSizeInBytes,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -34,12 +25,18 @@ class KeyvaluestoreKeyState {
     };
   }
 
-  factory KeyvaluestoreKeyState.fromMap(Map<String, dynamic> map) {
-    return KeyvaluestoreKeyState(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyValueStoreArn: (() { final guardedValue = map['keyValueStoreArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      totalSizeInBytes: (() { final guardedValue = map['totalSizeInBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      keyValueStoreArn: pulumi.decodeOptionalInput(
+        map['keyValueStoreArn'],
+        pulumi.decodeString,
+      ),
+      totalSizeInBytes: pulumi.decodeOptionalInput(
+        map['totalSizeInBytes'],
+        pulumi.decodeInt,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecret.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabricmesh_get_secret_args_doc}
-class GetSecretArgs {
+class const GetSecretArgs({
   /// Azure resource group name
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the secret resource.
-  final pulumi.Input<String> secretResourceName;
-
-  /// Creates a new [GetSecretArgs].
-  /// [resourceGroupName] Azure resource group name
-  /// [secretResourceName] The name of the secret resource.
-  const GetSecretArgs({
-    required this.resourceGroupName,
-    required this.secretResourceName,
-  });
-
+  required final pulumi.Input<String> secretResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSecretArgs {
     };
   }
 
-  factory GetSecretArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecretArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretResourceName: pulumi.Input.fromValue(map['secretResourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretResourceName: pulumi.decodeInput(
+        map['secretResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

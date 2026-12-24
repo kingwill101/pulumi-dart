@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_space_response.dart';
 import 'bgp_settings_response.dart';
 import 'device_properties_response.dart';
@@ -9,80 +10,58 @@ import 'sub_resource_response.dart';
 import 'vpn_site_link_response.dart';
 
 /// Result data returned by getVpnSite.
-class GetVpnSiteResult {
+class const GetVpnSiteResult({
   /// The AddressSpace that contains an array of IP address ranges.
-  final AddressSpaceResponse? addressSpace;
+  final AddressSpaceResponse? addressSpace,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The set of bgp properties.
-  final BgpSettingsResponse? bgpProperties;
+  final BgpSettingsResponse? bgpProperties,
+
   /// The device properties.
-  final DevicePropertiesResponse? deviceProperties;
+  final DevicePropertiesResponse? deviceProperties,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The ip-address for the vpn-site.
-  final String? ipAddress;
+  final String? ipAddress,
+
   /// IsSecuritySite flag.
-  final bool? isSecuritySite;
+  final bool? isSecuritySite,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Office365 Policy.
-  final O365PolicyPropertiesResponse? o365Policy;
+  final O365PolicyPropertiesResponse? o365Policy,
+
   /// The provisioning state of the VPN site resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The key for vpn-site that can be used for connections.
-  final String? siteKey;
+  final String? siteKey,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// The VirtualWAN to which the vpnSite belongs.
-  final SubResourceResponse? virtualWan;
+  final SubResourceResponse? virtualWan,
+
   /// List of all vpn site links.
-  final List<VpnSiteLinkResponse>? vpnSiteLinks;
-
-  /// Creates a new [GetVpnSiteResult].
-  /// [addressSpace] The AddressSpace that contains an array of IP address ranges.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [bgpProperties] The set of bgp properties.
-  /// [deviceProperties] The device properties.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [ipAddress] The ip-address for the vpn-site.
-  /// [isSecuritySite] IsSecuritySite flag.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [o365Policy] Office365 Policy.
-  /// [provisioningState] The provisioning state of the VPN site resource.
-  /// [siteKey] The key for vpn-site that can be used for connections.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  /// [virtualWan] The VirtualWAN to which the vpnSite belongs.
-  /// [vpnSiteLinks] List of all vpn site links.
-  const GetVpnSiteResult({
-    this.addressSpace,
-    this.azureApiVersion,
-    this.bgpProperties,
-    this.deviceProperties,
-    this.etag,
-    this.id,
-    this.ipAddress,
-    this.isSecuritySite,
-    this.location,
-    this.name,
-    this.o365Policy,
-    this.provisioningState,
-    this.siteKey,
-    this.tags,
-    this.type,
-    this.virtualWan,
-    this.vpnSiteLinks,
-  });
-
+  final List<VpnSiteLinkResponse>? vpnSiteLinks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressSpace': ?addressSpace?.toMap(),
@@ -101,29 +80,66 @@ class GetVpnSiteResult {
       'tags': ?tags,
       'type': ?type,
       'virtualWan': ?virtualWan?.toMap(),
-      'vpnSiteLinks': ?(() { final guardedValue = vpnSiteLinks; if (guardedValue == null) return null; return pulumi.Input.encodeList<VpnSiteLinkResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'vpnSiteLinks': ?switch (vpnSiteLinks) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<VpnSiteLinkResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetVpnSiteResult.fromMap(Map<String, dynamic> map) {
-    return GetVpnSiteResult(
-      addressSpace: (() { final guardedValue = map['addressSpace']; if (guardedValue == null) return null; return AddressSpaceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bgpProperties: (() { final guardedValue = map['bgpProperties']; if (guardedValue == null) return null; return BgpSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      deviceProperties: (() { final guardedValue = map['deviceProperties']; if (guardedValue == null) return null; return DevicePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isSecuritySite: (() { final guardedValue = map['isSecuritySite']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      o365Policy: (() { final guardedValue = map['o365Policy']; if (guardedValue == null) return null; return O365PolicyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      siteKey: (() { final guardedValue = map['siteKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualWan: (() { final guardedValue = map['virtualWan']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      vpnSiteLinks: (() { final guardedValue = map['vpnSiteLinks']; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnSiteLinkResponse>(guardedValue, (value) => VpnSiteLinkResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpace: pulumi.decodeNullableObject(
+        map['addressSpace'],
+        AddressSpaceResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      bgpProperties: pulumi.decodeNullableObject(
+        map['bgpProperties'],
+        BgpSettingsResponse.fromMap,
+      ),
+      deviceProperties: pulumi.decodeNullableObject(
+        map['deviceProperties'],
+        DevicePropertiesResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptional(map['ipAddress'], pulumi.decodeString),
+      isSecuritySite: pulumi.decodeOptional(
+        map['isSecuritySite'],
+        pulumi.decodeBool,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      o365Policy: pulumi.decodeNullableObject(
+        map['o365Policy'],
+        O365PolicyPropertiesResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      siteKey: pulumi.decodeOptional(map['siteKey'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualWan: pulumi.decodeNullableObject(
+        map['virtualWan'],
+        SubResourceResponse.fromMap,
+      ),
+      vpnSiteLinks: pulumi.decodeOptional(
+        map['vpnSiteLinks'],
+        (value) => pulumi.decodeObjectList(value, VpnSiteLinkResponse.fromMap),
+      ),
     );
   }
 }

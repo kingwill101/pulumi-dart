@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kind of the signal definition
-enum SignalKind implements pulumi.PulumiEnum<String> {
+enum SignalKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azureResourceMetric("AzureResourceMetric"),
   logAnalyticsQuery("LogAnalyticsQuery"),
   prometheusMetricsQuery("PrometheusMetricsQuery");
 
-  const SignalKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SignalKind fromValue(String value) {
-    for (final item in SignalKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SignalKind value: $value');
-  }
+  static SignalKind fromValue(String value) => switch (value) {
+    "AzureResourceMetric" => .azureResourceMetric,
+    "LogAnalyticsQuery" => .logAnalyticsQuery,
+    "PrometheusMetricsQuery" => .prometheusMetricsQuery,
+    _ => throw ArgumentError('Unknown SignalKind value: $value'),
+  };
 }

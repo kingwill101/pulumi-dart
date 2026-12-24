@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_dryrun_args.dart';
 import 'create_or_update_dryrun_parameters_response.dart';
 import 'dryrun_operation_preview_response.dart';
@@ -274,18 +275,26 @@ import 'system_data_response.dart';
 class ConnectorDryrun extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// the preview of the operations for creation
-  late final pulumi.Output<List<DryrunOperationPreviewResponse>> operationPreviews;
+  late final pulumi.Output<List<DryrunOperationPreviewResponse>>
+  operationPreviews;
+
   /// The parameters of the dryrun
   late final pulumi.Output<CreateOrUpdateDryrunParametersResponse?> parameters;
+
   /// the result of the dryrun
   late final pulumi.Output<List<dynamic>> prerequisiteResults;
+
   /// The provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -298,18 +307,43 @@ class ConnectorDryrun extends pulumi.CustomResource {
     ConnectorDryrunArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicelinker:ConnectorDryrun',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicelinker:ConnectorDryrun',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    operationPreviews = registerOutput<List<DryrunOperationPreviewResponse>>('operationPreviews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DryrunOperationPreviewResponse>(guardedValue, (value) => DryrunOperationPreviewResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    parameters = registerOutput<CreateOrUpdateDryrunParametersResponse?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreateOrUpdateDryrunParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    prerequisiteResults = registerOutput<List<dynamic>>('prerequisiteResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    operationPreviews = registerOutput<List<DryrunOperationPreviewResponse>>(
+      'operationPreviews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DryrunOperationPreviewResponse.fromMap,
+        ),
+      ),
+    );
+    parameters = registerOutput<CreateOrUpdateDryrunParametersResponse?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CreateOrUpdateDryrunParametersResponse.fromMap,
+      ),
+    );
+    prerequisiteResults = registerOutput<List<dynamic>>(
+      'prerequisiteResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -323,12 +357,37 @@ class ConnectorDryrun extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    operationPreviews = registerOutput<List<DryrunOperationPreviewResponse>>('operationPreviews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DryrunOperationPreviewResponse>(guardedValue, (value) => DryrunOperationPreviewResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    parameters = registerOutput<CreateOrUpdateDryrunParametersResponse?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreateOrUpdateDryrunParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    prerequisiteResults = registerOutput<List<dynamic>>('prerequisiteResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    name = registerOutput<String>('name');
+    operationPreviews = registerOutput<List<DryrunOperationPreviewResponse>>(
+      'operationPreviews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DryrunOperationPreviewResponse.fromMap,
+        ),
+      ),
+    );
+    parameters = registerOutput<CreateOrUpdateDryrunParametersResponse?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CreateOrUpdateDryrunParametersResponse.fromMap,
+      ),
+    );
+    prerequisiteResults = registerOutput<List<dynamic>>(
+      'prerequisiteResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

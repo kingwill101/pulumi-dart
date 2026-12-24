@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCredentialOperation.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_get_credential_operation_args_doc}
-class GetCredentialOperationArgs {
+class const GetCredentialOperationArgs({
   /// Credential name
-  final pulumi.Input<String> credentialName;
+  required final pulumi.Input<String> credentialName,
+
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCredentialOperationArgs].
-  /// [credentialName] Credential name
-  /// [factoryName] The factory name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCredentialOperationArgs({
-    required this.credentialName,
-    required this.factoryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialName': credentialName,
@@ -32,11 +24,17 @@ class GetCredentialOperationArgs {
     };
   }
 
-  factory GetCredentialOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetCredentialOperationArgs(
-      credentialName: pulumi.Input.fromValue(map['credentialName'] as String),
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialName: pulumi.decodeInput(
+        map['credentialName'],
+        pulumi.decodeString,
+      ),
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

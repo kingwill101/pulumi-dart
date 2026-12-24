@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mover_agent_args.dart';
 import 'mover_agent_state.dart';
 
@@ -240,12 +241,16 @@ import 'mover_agent_state.dart';
 class MoverAgent extends pulumi.CustomResource {
   /// Specifies the fully qualified ID of the Hybrid Compute resource for the Storage Mover Agent. Changing this forces a new resource to be created.
   late final pulumi.Output<String> arcVirtualMachineId;
+
   /// Specifies the Hybrid Compute resource's unique SMBIOS ID. Changing this forces a new resource to be created.
   late final pulumi.Output<String> arcVirtualMachineUuid;
+
   /// Specifies a description for this Storage Mover Agent.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name which should be used for this Storage Mover Agent. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the Storage Mover that this Agent should be connected to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageMoverId;
 
@@ -258,11 +263,11 @@ class MoverAgent extends pulumi.CustomResource {
     MoverAgentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/moverAgent:MoverAgent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/moverAgent:MoverAgent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     arcVirtualMachineId = registerOutput<String>('arcVirtualMachineId');
     arcVirtualMachineUuid = registerOutput<String>('arcVirtualMachineUuid');
     description = registerOutput<String?>('description');
@@ -289,11 +294,11 @@ class MoverAgent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/moverAgent:MoverAgent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/moverAgent:MoverAgent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arcVirtualMachineId = registerOutput<String>('arcVirtualMachineId');
     arcVirtualMachineUuid = registerOutput<String>('arcVirtualMachineUuid');
     description = registerOutput<String?>('description');
@@ -313,7 +318,7 @@ class MoverAgent extends pulumi.CustomResource {
     arcVirtualMachineId = registerOutput<String>('arcVirtualMachineId');
     arcVirtualMachineUuid = registerOutput<String>('arcVirtualMachineUuid');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     storageMoverId = registerOutput<String>('storageMoverId');
   }
 }

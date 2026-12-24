@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The validation scheme used to authenticate the client. Default value is SubjectMatchesAuthenticationName.
-enum ClientCertificateValidationScheme implements pulumi.PulumiEnum<String> {
+enum ClientCertificateValidationScheme(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSubjectMatchesAuthenticationName("SubjectMatchesAuthenticationName"),
   valueDnsMatchesAuthenticationName("DnsMatchesAuthenticationName"),
   valueUriMatchesAuthenticationName("UriMatchesAuthenticationName"),
@@ -9,16 +10,18 @@ enum ClientCertificateValidationScheme implements pulumi.PulumiEnum<String> {
   valueEmailMatchesAuthenticationName("EmailMatchesAuthenticationName"),
   valueThumbprintMatch("ThumbprintMatch");
 
-  const ClientCertificateValidationScheme(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClientCertificateValidationScheme fromValue(String value) {
-    for (final item in ClientCertificateValidationScheme.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClientCertificateValidationScheme value: $value');
-  }
+  static ClientCertificateValidationScheme fromValue(String value) =>
+      switch (value) {
+        "SubjectMatchesAuthenticationName" =>
+          .valueSubjectMatchesAuthenticationName,
+        "DnsMatchesAuthenticationName" => .valueDnsMatchesAuthenticationName,
+        "UriMatchesAuthenticationName" => .valueUriMatchesAuthenticationName,
+        "IpMatchesAuthenticationName" => .valueIpMatchesAuthenticationName,
+        "EmailMatchesAuthenticationName" =>
+          .valueEmailMatchesAuthenticationName,
+        "ThumbprintMatch" => .valueThumbprintMatch,
+        _ => throw ArgumentError(
+          'Unknown ClientCertificateValidationScheme value: $value',
+        ),
+      };
 }

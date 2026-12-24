@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouteSpecHttp2RouteMatchPath {
-  final pulumi.Input<String> exact;
-  final pulumi.Input<String> regex;
-
-  /// Creates a new [GetRouteSpecHttp2RouteMatchPath].
-  /// [exact] Required.
-  /// [regex] Required.
-  const GetRouteSpecHttp2RouteMatchPath({
-    required this.exact,
-    required this.regex,
-  });
-
+class const GetRouteSpecHttp2RouteMatchPath({
+  required final pulumi.Input<String> exact,
+  required final pulumi.Input<String> regex,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exact': exact,
-      'regex': regex,
-    };
+    return <String, dynamic>{'exact': exact, 'regex': regex};
   }
 
-  factory GetRouteSpecHttp2RouteMatchPath.fromMap(Map<String, dynamic> map) {
-    return GetRouteSpecHttp2RouteMatchPath(
-      exact: pulumi.Input.fromValue(map['exact'] as String),
-      regex: pulumi.Input.fromValue(map['regex'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exact: pulumi.decodeInput(map['exact'], pulumi.decodeString),
+      regex: pulumi.decodeInput(map['regex'], pulumi.decodeString),
     );
   }
 }

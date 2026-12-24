@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSapInstance.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sap_instance_args_doc}
-class GetSapInstanceArgs {
+class const GetSapInstanceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the discovery site resource for SAP Migration.
-  final pulumi.Input<String> sapDiscoverySiteName;
+  required final pulumi.Input<String> sapDiscoverySiteName,
+
   /// The name of SAP Instance resource for SAP Migration.
-  final pulumi.Input<String> sapInstanceName;
-
-  /// Creates a new [GetSapInstanceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sapDiscoverySiteName] The name of the discovery site resource for SAP Migration.
-  /// [sapInstanceName] The name of SAP Instance resource for SAP Migration.
-  const GetSapInstanceArgs({
-    required this.resourceGroupName,
-    required this.sapDiscoverySiteName,
-    required this.sapInstanceName,
-  });
-
+  required final pulumi.Input<String> sapInstanceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetSapInstanceArgs {
     };
   }
 
-  factory GetSapInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSapInstanceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sapDiscoverySiteName: pulumi.Input.fromValue(map['sapDiscoverySiteName'] as String),
-      sapInstanceName: pulumi.Input.fromValue(map['sapInstanceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sapDiscoverySiteName: pulumi.decodeInput(
+        map['sapDiscoverySiteName'],
+        pulumi.decodeString,
+      ),
+      sapInstanceName: pulumi.decodeInput(
+        map['sapInstanceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

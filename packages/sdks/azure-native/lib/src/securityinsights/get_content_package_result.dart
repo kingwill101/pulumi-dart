@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metadata_author_response.dart';
 import 'metadata_categories_response.dart';
 import 'metadata_dependencies_response.dart';
@@ -8,128 +10,94 @@ import 'metadata_support_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getContentPackage.
-class GetContentPackageResult {
+class const GetContentPackageResult({
   /// The author of the package
-  final MetadataAuthorResponse? author;
+  final MetadataAuthorResponse? author,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The categories of the package
-  final MetadataCategoriesResponse? categories;
+  final MetadataCategoriesResponse? categories,
+
   /// The content id of the package
-  final String? contentId;
+  final String? contentId,
+
   /// The package kind
-  final String? contentKind;
+  final String? contentKind,
+
   /// Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package
-  final String? contentProductId;
+  final String? contentProductId,
+
   /// The version of the content schema.
-  final String? contentSchemaVersion;
+  final String? contentSchemaVersion,
+
   /// The support tier of the package
-  final MetadataDependenciesResponse? dependencies;
+  final MetadataDependenciesResponse? dependencies,
+
   /// The description of the package
-  final String? description;
+  final String? description,
+
   /// The display name of the package
-  final String? displayName;
+  final String? displayName,
+
   /// Etag of the azure resource
-  final String? etag;
+  final String? etag,
+
   /// first publish date package item
-  final String? firstPublishDate;
+  final String? firstPublishDate,
+
   /// the icon identifier. this id can later be fetched from the content metadata
-  final String? icon;
+  final String? icon,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Flag indicates if this template is deprecated
-  final String? isDeprecated;
+  final String? isDeprecated,
+
   /// Flag indicates if this package is among the featured list.
-  final String? isFeatured;
+  final String? isFeatured,
+
   /// Flag indicates if this is a newly published package.
-  final String? isNew;
+  final String? isNew,
+
   /// Flag indicates if this package is in preview.
-  final String? isPreview;
+  final String? isPreview,
+
   /// last publish date for the package item
-  final String? lastPublishDate;
+  final String? lastPublishDate,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Providers for the package item
-  final List<String>? providers;
+  final List<String>? providers,
+
   /// The publisher display name of the package
-  final String? publisherDisplayName;
+  final String? publisherDisplayName,
+
   /// The source of the package
-  final MetadataSourceResponse? source;
+  final MetadataSourceResponse? source,
+
   /// The support tier of the package
-  final MetadataSupportResponse? support;
+  final MetadataSupportResponse? support,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// the tactics the resource covers
-  final List<String>? threatAnalysisTactics;
+  final List<String>? threatAnalysisTactics,
+
   /// the techniques the resource covers, these have to be aligned with the tactics being used
-  final List<String>? threatAnalysisTechniques;
+  final List<String>? threatAnalysisTechniques,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// the latest version number of the package
-  final String? version;
-
-  /// Creates a new [GetContentPackageResult].
-  /// [author] The author of the package
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [categories] The categories of the package
-  /// [contentId] The content id of the package
-  /// [contentKind] The package kind
-  /// [contentProductId] Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package
-  /// [contentSchemaVersion] The version of the content schema.
-  /// [dependencies] The support tier of the package
-  /// [description] The description of the package
-  /// [displayName] The display name of the package
-  /// [etag] Etag of the azure resource
-  /// [firstPublishDate] first publish date package item
-  /// [icon] the icon identifier. this id can later be fetched from the content metadata
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [isDeprecated] Flag indicates if this template is deprecated
-  /// [isFeatured] Flag indicates if this package is among the featured list.
-  /// [isNew] Flag indicates if this is a newly published package.
-  /// [isPreview] Flag indicates if this package is in preview.
-  /// [lastPublishDate] last publish date for the package item
-  /// [name] The name of the resource
-  /// [providers] Providers for the package item
-  /// [publisherDisplayName] The publisher display name of the package
-  /// [source] The source of the package
-  /// [support] The support tier of the package
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [threatAnalysisTactics] the tactics the resource covers
-  /// [threatAnalysisTechniques] the techniques the resource covers, these have to be aligned with the tactics being used
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [version] the latest version number of the package
-  const GetContentPackageResult({
-    this.author,
-    this.azureApiVersion,
-    this.categories,
-    this.contentId,
-    this.contentKind,
-    this.contentProductId,
-    this.contentSchemaVersion,
-    this.dependencies,
-    this.description,
-    this.displayName,
-    this.etag,
-    this.firstPublishDate,
-    this.icon,
-    this.id,
-    this.isDeprecated,
-    this.isFeatured,
-    this.isNew,
-    this.isPreview,
-    this.lastPublishDate,
-    this.name,
-    this.providers,
-    this.publisherDisplayName,
-    this.source,
-    this.support,
-    this.systemData,
-    this.threatAnalysisTactics,
-    this.threatAnalysisTechniques,
-    this.type,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'author': ?author?.toMap(),
@@ -164,37 +132,94 @@ class GetContentPackageResult {
     };
   }
 
-  factory GetContentPackageResult.fromMap(Map<String, dynamic> map) {
-    return GetContentPackageResult(
-      author: (() { final guardedValue = map['author']; if (guardedValue == null) return null; return MetadataAuthorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      categories: (() { final guardedValue = map['categories']; if (guardedValue == null) return null; return MetadataCategoriesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      contentId: (() { final guardedValue = map['contentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentKind: (() { final guardedValue = map['contentKind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentProductId: (() { final guardedValue = map['contentProductId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentSchemaVersion: (() { final guardedValue = map['contentSchemaVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dependencies: (() { final guardedValue = map['dependencies']; if (guardedValue == null) return null; return MetadataDependenciesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      firstPublishDate: (() { final guardedValue = map['firstPublishDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      icon: (() { final guardedValue = map['icon']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isDeprecated: (() { final guardedValue = map['isDeprecated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isFeatured: (() { final guardedValue = map['isFeatured']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isNew: (() { final guardedValue = map['isNew']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isPreview: (() { final guardedValue = map['isPreview']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastPublishDate: (() { final guardedValue = map['lastPublishDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      providers: (() { final guardedValue = map['providers']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      publisherDisplayName: (() { final guardedValue = map['publisherDisplayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return MetadataSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      support: (() { final guardedValue = map['support']; if (guardedValue == null) return null; return MetadataSupportResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      threatAnalysisTactics: (() { final guardedValue = map['threatAnalysisTactics']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      threatAnalysisTechniques: (() { final guardedValue = map['threatAnalysisTechniques']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      author: pulumi.decodeNullableObject(
+        map['author'],
+        MetadataAuthorResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      categories: pulumi.decodeNullableObject(
+        map['categories'],
+        MetadataCategoriesResponse.fromMap,
+      ),
+      contentId: pulumi.decodeOptional(map['contentId'], pulumi.decodeString),
+      contentKind: pulumi.decodeOptional(
+        map['contentKind'],
+        pulumi.decodeString,
+      ),
+      contentProductId: pulumi.decodeOptional(
+        map['contentProductId'],
+        pulumi.decodeString,
+      ),
+      contentSchemaVersion: pulumi.decodeOptional(
+        map['contentSchemaVersion'],
+        pulumi.decodeString,
+      ),
+      dependencies: pulumi.decodeNullableObject(
+        map['dependencies'],
+        MetadataDependenciesResponse.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      firstPublishDate: pulumi.decodeOptional(
+        map['firstPublishDate'],
+        pulumi.decodeString,
+      ),
+      icon: pulumi.decodeOptional(map['icon'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isDeprecated: pulumi.decodeOptional(
+        map['isDeprecated'],
+        pulumi.decodeString,
+      ),
+      isFeatured: pulumi.decodeOptional(map['isFeatured'], pulumi.decodeString),
+      isNew: pulumi.decodeOptional(map['isNew'], pulumi.decodeString),
+      isPreview: pulumi.decodeOptional(map['isPreview'], pulumi.decodeString),
+      lastPublishDate: pulumi.decodeOptional(
+        map['lastPublishDate'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      providers: pulumi.decodeOptional(
+        map['providers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publisherDisplayName: pulumi.decodeOptional(
+        map['publisherDisplayName'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeNullableObject(
+        map['source'],
+        MetadataSourceResponse.fromMap,
+      ),
+      support: pulumi.decodeNullableObject(
+        map['support'],
+        MetadataSupportResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      threatAnalysisTactics: pulumi.decodeOptional(
+        map['threatAnalysisTactics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      threatAnalysisTechniques: pulumi.decodeOptional(
+        map['threatAnalysisTechniques'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RbacPermission implements pulumi.PulumiEnum<String> {
+enum RbacPermission(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   read("environment:read"),
   readDecrypt("environment:read_decrypt"),
   open("environment:open"),
@@ -9,16 +10,14 @@ enum RbacPermission implements pulumi.PulumiEnum<String> {
   clone("environment:clone"),
   rotate("environment:rotate");
 
-  const RbacPermission(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RbacPermission fromValue(String value) {
-    for (final item in RbacPermission.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RbacPermission value: $value');
-  }
+  static RbacPermission fromValue(String value) => switch (value) {
+    "environment:read" => .read,
+    "environment:read_decrypt" => .readDecrypt,
+    "environment:open" => .open,
+    "environment:write" => .write,
+    "environment:delete" => .delete,
+    "environment:clone" => .clone,
+    "environment:rotate" => .rotate,
+    _ => throw ArgumentError('Unknown RbacPermission value: $value'),
+  };
 }

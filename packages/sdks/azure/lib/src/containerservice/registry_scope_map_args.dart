@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegistryScopeMap.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_registry_scope_map_registry_scope_map_args_doc}
-class RegistryScopeMapArgs {
+class const RegistryScopeMapArgs({
   /// A list of actions to attach to the scope map (e.g. `repo/content/read`, `repo2/content/delete`).
-  final pulumi.Input<List<String>> actions;
+  required final pulumi.Input<List<String>> actions,
+
   /// The name of the Container Registry. Changing this forces a new resource to be created.
-  final pulumi.Input<String> containerRegistryName;
+  required final pulumi.Input<String> containerRegistryName,
+
   /// The description of the Container Registry.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the name of the scope map. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which to create the Container Registry token. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [RegistryScopeMapArgs].
-  /// [actions] A list of actions to attach to the scope map (e.g. `repo/content/read`, `repo2/content/delete`).
-  /// [containerRegistryName] The name of the Container Registry. Changing this forces a new resource to be created.
-  /// [description] The description of the Container Registry.
-  /// [name] Specifies the name of the scope map. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the Container Registry token. Changing this forces a new resource to be created.
-  const RegistryScopeMapArgs({
-    required this.actions,
-    required this.containerRegistryName,
-    this.description,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -42,13 +32,25 @@ class RegistryScopeMapArgs {
     };
   }
 
-  factory RegistryScopeMapArgs.fromMap(Map<String, dynamic> map) {
-    return RegistryScopeMapArgs(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
-      containerRegistryName: pulumi.Input.fromValue(map['containerRegistryName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      containerRegistryName: pulumi.decodeInput(
+        map['containerRegistryName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

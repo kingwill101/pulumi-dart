@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the parameters for the cache-key query string action.
-class CacheKeyQueryStringActionParameters {
+class const CacheKeyQueryStringActionParameters({
   /// query parameters to include or exclude (comma separated).
-  final pulumi.Input<String?>? queryParameters;
+  final pulumi.Input<String?>? queryParameters,
+
   /// Caching behavior for the requests
-  final pulumi.Input<dynamic> queryStringBehavior;
+  required final pulumi.Input<dynamic> queryStringBehavior,
+
   /// Expected value is 'DeliveryRuleCacheKeyQueryStringBehaviorActionParameters'.
-  final pulumi.Input<String> typeName;
-
-  /// Creates a new [CacheKeyQueryStringActionParameters].
-  /// [queryParameters] query parameters to include or exclude (comma separated).
-  /// [queryStringBehavior] Caching behavior for the requests
-  /// [typeName] Expected value is 'DeliveryRuleCacheKeyQueryStringBehaviorActionParameters'.
-  const CacheKeyQueryStringActionParameters({
-    this.queryParameters,
-    required this.queryStringBehavior,
-    required this.typeName,
-  });
-
+  required final pulumi.Input<String> typeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queryParameters': ?queryParameters,
@@ -29,11 +21,17 @@ class CacheKeyQueryStringActionParameters {
     };
   }
 
-  factory CacheKeyQueryStringActionParameters.fromMap(Map<String, dynamic> map) {
-    return CacheKeyQueryStringActionParameters(
-      queryParameters: (() { final guardedValue = map['queryParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryStringBehavior: pulumi.Input.fromValue(map['queryStringBehavior']),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queryParameters: pulumi.decodeOptionalInput(
+        map['queryParameters'],
+        pulumi.decodeString,
+      ),
+      queryStringBehavior: pulumi.decodeInput(
+        map['queryStringBehavior'],
+        (value) => value,
+      ),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

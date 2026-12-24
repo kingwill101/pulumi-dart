@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificateTemplateIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_privateca_v1_get_certificate_template_iam_policy_args_doc}
-class GetCertificateTemplateIamPolicyArgs {
-  final pulumi.Input<String> certificateTemplateId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCertificateTemplateIamPolicyArgs].
-  /// [certificateTemplateId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetCertificateTemplateIamPolicyArgs({
-    required this.certificateTemplateId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetCertificateTemplateIamPolicyArgs({
+  required final pulumi.Input<String> certificateTemplateId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateTemplateId': certificateTemplateId,
@@ -33,12 +21,18 @@ class GetCertificateTemplateIamPolicyArgs {
     };
   }
 
-  factory GetCertificateTemplateIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateTemplateIamPolicyArgs(
-      certificateTemplateId: pulumi.Input.fromValue(map['certificateTemplateId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateTemplateId: pulumi.decodeInput(
+        map['certificateTemplateId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

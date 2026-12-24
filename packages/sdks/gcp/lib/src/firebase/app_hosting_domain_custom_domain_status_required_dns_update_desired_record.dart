@@ -2,10 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord {
+class const AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord({
   /// (Output)
   /// The domain the record pertains to, e.g. `foo.bar.com.`.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// (Output)
   /// The data of the record. The meaning of the value depends on record type:
   /// - A and AAAA: IP addresses for the domain.
@@ -14,11 +15,13 @@ class AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord {
   /// uses TXT records to determine which Firebase projects have
   /// permission to act on the domain's behalf.
   /// - CAA: The record's flags, tag, and value, e.g. `0 issue "pki.goog"`.
-  final pulumi.Input<String?>? rdata;
+  final pulumi.Input<String?>? rdata,
+
   /// (Output)
   /// An enum that indicates which state(s) this DNS record applies to. Populated
   /// for all records with an `ADD` or `REMOVE` required action.
-  final pulumi.Input<List<String>?>? relevantStates;
+  final pulumi.Input<List<String>?>? relevantStates,
+
   /// (Output)
   /// An enum that indicates the a required action for this record. Populated
   /// when the record is part of a required change in a  `DnsUpdates`
@@ -27,7 +30,8 @@ class AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord {
   /// NONE
   /// ADD
   /// REMOVE
-  final pulumi.Input<String?>? requiredAction;
+  final pulumi.Input<String?>? requiredAction,
+
   /// (Output)
   /// The record's type, which determines what data the record contains.
   /// Possible values:
@@ -36,22 +40,8 @@ class AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord {
   /// TXT
   /// AAAA
   /// CAA
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord].
-  /// [domainName] (Output)
-  /// [rdata] (Output)
-  /// [relevantStates] (Output)
-  /// [requiredAction] (Output)
-  /// [type] (Output)
-  const AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord({
-    this.domainName,
-    this.rdata,
-    this.relevantStates,
-    this.requiredAction,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': ?domainName,
@@ -62,13 +52,22 @@ class AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord {
     };
   }
 
-  factory AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord.fromMap(Map<String, dynamic> map) {
-    return AppHostingDomainCustomDomainStatusRequiredDnsUpdateDesiredRecord(
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rdata: (() { final guardedValue = map['rdata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relevantStates: (() { final guardedValue = map['relevantStates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      requiredAction: (() { final guardedValue = map['requiredAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      rdata: pulumi.decodeOptionalInput(map['rdata'], pulumi.decodeString),
+      relevantStates: pulumi.decodeOptionalInput(
+        map['relevantStates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      requiredAction: pulumi.decodeOptionalInput(
+        map['requiredAction'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

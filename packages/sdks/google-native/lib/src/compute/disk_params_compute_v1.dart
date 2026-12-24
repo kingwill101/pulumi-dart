@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional disk params.
-class DiskParamsComputeV1 {
+class const DiskParamsComputeV1({
   /// Resource manager tags to be bound to the disk. Tag keys and values have the same definition as resource manager tags. Keys must be in the format `tagKeys/{tag_key_id}`, and values are in the format `tagValues/456`. The field is ignored (both PUT & PATCH) when empty.
-  final pulumi.Input<Map<String, String>?>? resourceManagerTags;
-
-  /// Creates a new [DiskParamsComputeV1].
-  /// [resourceManagerTags] Resource manager tags to be bound to the disk. Tag keys and values have the same definition as resource manager tags. Keys must be in the format `tagKeys/{tag_key_id}`, and values are in the format `tagValues/456`. The field is ignored (both PUT & PATCH) when empty.
-  const DiskParamsComputeV1({
-    this.resourceManagerTags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? resourceManagerTags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceManagerTags': ?resourceManagerTags,
-    };
+    return <String, dynamic>{'resourceManagerTags': ?resourceManagerTags};
   }
 
-  factory DiskParamsComputeV1.fromMap(Map<String, dynamic> map) {
-    return DiskParamsComputeV1(
-      resourceManagerTags: (() { final guardedValue = map['resourceManagerTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceManagerTags: pulumi.decodeOptionalInput(
+        map['resourceManagerTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

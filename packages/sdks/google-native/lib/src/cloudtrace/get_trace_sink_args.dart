@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTraceSink.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtrace_v2beta1_get_trace_sink_args_doc}
-class GetTraceSinkArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> traceSinkId;
-
-  /// Creates a new [GetTraceSinkArgs].
-  /// [project] Optional.
-  /// [traceSinkId] Required.
-  const GetTraceSinkArgs({
-    this.project,
-    required this.traceSinkId,
-  });
-
+class const GetTraceSinkArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> traceSinkId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'traceSinkId': traceSinkId,
-    };
+    return <String, dynamic>{'project': ?project, 'traceSinkId': traceSinkId};
   }
 
-  factory GetTraceSinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetTraceSinkArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      traceSinkId: pulumi.Input.fromValue(map['traceSinkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      traceSinkId: pulumi.decodeInput(map['traceSinkId'], pulumi.decodeString),
     );
   }
 }

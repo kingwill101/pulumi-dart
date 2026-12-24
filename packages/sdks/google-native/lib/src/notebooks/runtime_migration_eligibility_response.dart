@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RuntimeMigrationEligibility represents the feasibility information of a migration from GmN to WbI.
-class RuntimeMigrationEligibilityResponse {
+class const RuntimeMigrationEligibilityResponse({
   /// Certain configurations make the GmN ineligible for an automatic migration. A manual migration is required.
-  final pulumi.Input<List<String>> errors;
+  required final pulumi.Input<List<String>> errors,
+
   /// Certain configurations will be defaulted during the migration.
-  final pulumi.Input<List<String>> warnings;
-
-  /// Creates a new [RuntimeMigrationEligibilityResponse].
-  /// [errors] Certain configurations make the GmN ineligible for an automatic migration. A manual migration is required.
-  /// [warnings] Certain configurations will be defaulted during the migration.
-  const RuntimeMigrationEligibilityResponse({
-    required this.errors,
-    required this.warnings,
-  });
-
+  required final pulumi.Input<List<String>> warnings,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'errors': errors,
-      'warnings': warnings,
-    };
+    return <String, dynamic>{'errors': errors, 'warnings': warnings};
   }
 
-  factory RuntimeMigrationEligibilityResponse.fromMap(Map<String, dynamic> map) {
-    return RuntimeMigrationEligibilityResponse(
-      errors: pulumi.Input.fromValue((map['errors'] as List).cast<String>()),
-      warnings: pulumi.Input.fromValue((map['warnings'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errors: pulumi.decodeInput(
+        map['errors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      warnings: pulumi.decodeInput(
+        map['warnings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

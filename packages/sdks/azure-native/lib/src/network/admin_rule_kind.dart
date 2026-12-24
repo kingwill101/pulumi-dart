@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether the rule is custom or default.
-enum AdminRuleKind implements pulumi.PulumiEnum<String> {
+enum AdminRuleKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCustom("Custom"),
   valueDefault("Default");
 
-  const AdminRuleKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AdminRuleKind fromValue(String value) {
-    for (final item in AdminRuleKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AdminRuleKind value: $value');
-  }
+  static AdminRuleKind fromValue(String value) => switch (value) {
+    "Custom" => .valueCustom,
+    "Default" => .valueDefault,
+    _ => throw ArgumentError('Unknown AdminRuleKind value: $value'),
+  };
 }

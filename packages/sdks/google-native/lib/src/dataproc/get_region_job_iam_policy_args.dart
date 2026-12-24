@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionJobIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataproc_v1_get_region_job_iam_policy_args_doc}
-class GetRegionJobIamPolicyArgs {
-  final pulumi.Input<String> jobId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> regionId;
-
-  /// Creates a new [GetRegionJobIamPolicyArgs].
-  /// [jobId] Required.
-  /// [project] Optional.
-  /// [regionId] Required.
-  const GetRegionJobIamPolicyArgs({
-    required this.jobId,
-    this.project,
-    required this.regionId,
-  });
-
+class const GetRegionJobIamPolicyArgs({
+  required final pulumi.Input<String> jobId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> regionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobId': jobId,
@@ -29,11 +19,11 @@ class GetRegionJobIamPolicyArgs {
     };
   }
 
-  factory GetRegionJobIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionJobIamPolicyArgs(
-      jobId: pulumi.Input.fromValue(map['jobId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionId: pulumi.Input.fromValue(map['regionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobId: pulumi.decodeInput(map['jobId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      regionId: pulumi.decodeInput(map['regionId'], pulumi.decodeString),
     );
   }
 }

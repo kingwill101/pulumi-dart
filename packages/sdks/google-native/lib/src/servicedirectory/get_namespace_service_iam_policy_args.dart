@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamespaceServiceIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_servicedirectory_v1_get_namespace_service_iam_policy_args_doc}
-class GetNamespaceServiceIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> namespaceId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceId;
-
-  /// Creates a new [GetNamespaceServiceIamPolicyArgs].
-  /// [location] Required.
-  /// [namespaceId] Required.
-  /// [project] Optional.
-  /// [serviceId] Required.
-  const GetNamespaceServiceIamPolicyArgs({
-    required this.location,
-    required this.namespaceId,
-    this.project,
-    required this.serviceId,
-  });
-
+class const GetNamespaceServiceIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> namespaceId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,12 @@ class GetNamespaceServiceIamPolicyArgs {
     };
   }
 
-  factory GetNamespaceServiceIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceServiceIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: pulumi.Input.fromValue(map['serviceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceId: pulumi.decodeInput(map['serviceId'], pulumi.decodeString),
     );
   }
 }

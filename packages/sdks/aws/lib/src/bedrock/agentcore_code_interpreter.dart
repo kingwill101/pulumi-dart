@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_code_interpreter_args.dart';
 import 'agentcore_code_interpreter_certificate.dart';
 import 'agentcore_code_interpreter_network_configuration.dart';
@@ -440,25 +441,36 @@ import 'agentcore_code_interpreter_timeouts.dart';
 /// ```
 class AgentcoreCodeInterpreter extends pulumi.CustomResource {
   /// Certificates to install in the code interpreter. Between 1 and 200 blocks are supported. See `certificate` below.
-  late final pulumi.Output<List<AgentcoreCodeInterpreterCertificate>?> certificates;
+  late final pulumi.Output<List<AgentcoreCodeInterpreterCertificate>?>
+  certificates;
+
   /// ARN of the Code Interpreter.
   late final pulumi.Output<String> codeInterpreterArn;
+
   /// Unique identifier of the Code Interpreter.
   late final pulumi.Output<String> codeInterpreterId;
+
   /// Description of the code interpreter.
   late final pulumi.Output<String?> description;
+
   /// ARN of the IAM role that the code interpreter assumes for execution.
   late final pulumi.Output<String?> executionRoleArn;
+
   /// Name of the code interpreter.
   late final pulumi.Output<String> name;
+
   /// Network configuration for the code interpreter. See `networkConfiguration` below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<AgentcoreCodeInterpreterNetworkConfiguration> networkConfiguration;
+  late final pulumi.Output<AgentcoreCodeInterpreterNetworkConfiguration>
+  networkConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreCodeInterpreterTimeouts?> timeouts;
@@ -472,22 +484,56 @@ class AgentcoreCodeInterpreter extends pulumi.CustomResource {
     AgentcoreCodeInterpreterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreCodeInterpreter:AgentcoreCodeInterpreter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreCodeInterpreterCertificate>(guardedValue, (value) => AgentcoreCodeInterpreterCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:bedrock/agentcoreCodeInterpreter:AgentcoreCodeInterpreter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreCodeInterpreterCertificate.fromMap,
+        ),
+      ),
+    );
     codeInterpreterArn = registerOutput<String>('codeInterpreterArn');
     codeInterpreterId = registerOutput<String>('codeInterpreterId');
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration =
+        registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreCodeInterpreterNetworkConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreCodeInterpreterTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreCodeInterpreter] resource's state with the given [name] and [id].
@@ -509,22 +555,56 @@ class AgentcoreCodeInterpreter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreCodeInterpreter:AgentcoreCodeInterpreter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreCodeInterpreterCertificate>(guardedValue, (value) => AgentcoreCodeInterpreterCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:bedrock/agentcoreCodeInterpreter:AgentcoreCodeInterpreter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreCodeInterpreterCertificate.fromMap,
+        ),
+      ),
+    );
     codeInterpreterArn = registerOutput<String>('codeInterpreterArn');
     codeInterpreterId = registerOutput<String>('codeInterpreterId');
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration =
+        registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreCodeInterpreterNetworkConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreCodeInterpreterTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreCodeInterpreter] resource.
@@ -536,16 +616,50 @@ class AgentcoreCodeInterpreter extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreCodeInterpreterCertificate>(guardedValue, (value) => AgentcoreCodeInterpreterCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<AgentcoreCodeInterpreterCertificate>?>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreCodeInterpreterCertificate.fromMap,
+        ),
+      ),
+    );
     codeInterpreterArn = registerOutput<String>('codeInterpreterArn');
     codeInterpreterId = registerOutput<String>('codeInterpreterId');
     description = registerOutput<String?>('description');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfiguration =
+        registerOutput<AgentcoreCodeInterpreterNetworkConfiguration>(
+          'networkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreCodeInterpreterNetworkConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreCodeInterpreterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreCodeInterpreterTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreCodeInterpreterTimeouts.fromMap,
+      ),
+    );
   }
 }

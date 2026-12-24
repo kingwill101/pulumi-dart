@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the type and number of accelerator cards attached to the instances of an instance. See GPUs on Compute Engine (https://cloud.google.com/compute/docs/gpus/).
-class AcceleratorConfigResponse {
+class const AcceleratorConfigResponse({
   /// The number of the accelerator cards of this type exposed to this instance.
-  final pulumi.Input<int> acceleratorCount;
+  required final pulumi.Input<int> acceleratorCount,
+
   /// Full URL, partial URI, or short name of the accelerator type resource to expose to this instance. See Compute Engine AcceleratorTypes (https://cloud.google.com/compute/docs/reference/v1/acceleratorTypes).Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-k80 projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-k80 nvidia-tesla-k80Auto Zone Exception: If you are using the Dataproc Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement) feature, you must use the short name of the accelerator type resource, for example, nvidia-tesla-k80.
-  final pulumi.Input<String> acceleratorTypeUri;
-
-  /// Creates a new [AcceleratorConfigResponse].
-  /// [acceleratorCount] The number of the accelerator cards of this type exposed to this instance.
-  /// [acceleratorTypeUri] Full URL, partial URI, or short name of the accelerator type resource to expose to this instance. See Compute Engine AcceleratorTypes (https://cloud.google.com/compute/docs/reference/v1/acceleratorTypes).Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-k80 projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-k80 nvidia-tesla-k80Auto Zone Exception: If you are using the Dataproc Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement) feature, you must use the short name of the accelerator type resource, for example, nvidia-tesla-k80.
-  const AcceleratorConfigResponse({
-    required this.acceleratorCount,
-    required this.acceleratorTypeUri,
-  });
-
+  required final pulumi.Input<String> acceleratorTypeUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorCount': acceleratorCount,
@@ -24,10 +17,16 @@ class AcceleratorConfigResponse {
     };
   }
 
-  factory AcceleratorConfigResponse.fromMap(Map<String, dynamic> map) {
-    return AcceleratorConfigResponse(
-      acceleratorCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['acceleratorCount'])),
-      acceleratorTypeUri: pulumi.Input.fromValue(map['acceleratorTypeUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorCount: pulumi.decodeInput(
+        map['acceleratorCount'],
+        pulumi.decodeInt,
+      ),
+      acceleratorTypeUri: pulumi.decodeInput(
+        map['acceleratorTypeUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

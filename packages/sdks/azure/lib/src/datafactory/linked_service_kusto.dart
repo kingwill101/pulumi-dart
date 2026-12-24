@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_kusto_args.dart';
 import 'linked_service_kusto_state.dart';
 
@@ -473,32 +474,44 @@ class LinkedServiceKusto extends pulumi.CustomResource {
   ///
   /// The following supported arguments are specific to Azure Kusto Linked Service:
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service.
   late final pulumi.Output<String?> description;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
   late final pulumi.Output<String?> integrationRuntimeName;
+
   /// The Kusto Database Name.
   late final pulumi.Output<String> kustoDatabaseName;
+
   /// The URI of the Kusto Cluster endpoint.
   late final pulumi.Output<String> kustoEndpoint;
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Linked Service.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The service principal id in which to authenticate against the Kusto Database.
   late final pulumi.Output<String?> servicePrincipalId;
+
   /// The service principal key in which to authenticate against the Kusto Database.
   late final pulumi.Output<String?> servicePrincipalKey;
+
   /// The service principal tenant id or name in which to authenticate against the Kusto Database.
   ///
   /// &gt; **Note:** If `servicePrincipalId` is used, `servicePrincipalKey` and `tenant` is also required.
   ///
   /// &gt; **Note:** One of Managed Identity authentication and Service Principal authentication must be set.
   late final pulumi.Output<String?> tenant;
+
   /// Whether to use the Data Factory's managed identity to authenticate against the Kusto Database.
   late final pulumi.Output<bool?> useManagedIdentity;
 
@@ -511,23 +524,44 @@ class LinkedServiceKusto extends pulumi.CustomResource {
     LinkedServiceKustoArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceKusto:LinkedServiceKusto',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['servicePrincipalKey'],
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/linkedServiceKusto:LinkedServiceKusto',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['servicePrincipalKey'],
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
     kustoDatabaseName = registerOutput<String>('kustoDatabaseName');
     kustoEndpoint = registerOutput<String>('kustoEndpoint');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');
   }
@@ -551,22 +585,43 @@ class LinkedServiceKusto extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceKusto:LinkedServiceKusto',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/linkedServiceKusto:LinkedServiceKusto',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
     kustoDatabaseName = registerOutput<String>('kustoDatabaseName');
     kustoEndpoint = registerOutput<String>('kustoEndpoint');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');
   }
@@ -578,20 +633,41 @@ class LinkedServiceKusto extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['servicePrincipalKey'],
+        additionalSecretOutputs: const ['servicePrincipalKey'],
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
     kustoDatabaseName = registerOutput<String>('kustoDatabaseName');
     kustoEndpoint = registerOutput<String>('kustoEndpoint');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');
   }

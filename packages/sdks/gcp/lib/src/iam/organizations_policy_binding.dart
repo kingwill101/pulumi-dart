@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organizations_policy_binding_args.dart';
 import 'organizations_policy_binding_condition.dart';
 import 'organizations_policy_binding_state.dart';
@@ -743,6 +744,7 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Represents a textual expression in the Common Expression Language
   /// (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of
   /// CEL are documented at https://github.com/google/cel-spec.
@@ -769,8 +771,10 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
   /// Conditions are currently only supported when the bound policy is a principal access boundary policy.
   /// Structure is documented below.
   late final pulumi.Output<OrganizationsPolicyBindingCondition?> condition;
+
   /// Output only. The time when the policy binding was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -778,35 +782,48 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. The description of the policy binding. Must be less than or equal to 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// Optional. The etag for the policy binding. If this is provided on update, it must match the server's etag.
   late final pulumi.Output<String> etag;
+
   /// The location of the Policy Binding
   late final pulumi.Output<String> location;
+
   /// The name of the policy binding in the format `{binding_parent/locations/{location}/policyBindings/{policy_binding_id}`
   late final pulumi.Output<String> name;
+
   /// The parent organization of the Policy Binding.
   late final pulumi.Output<String> organization;
+
   /// Required. Immutable. The resource name of the policy to be bound. The binding parent and policy must belong to the same Organization (or Project).
   late final pulumi.Output<String> policy;
+
   /// The Policy Binding ID.
   late final pulumi.Output<String> policyBindingId;
+
   /// Immutable. The kind of the policy to attach in this binding. This
   /// field must be one of the following:  - Left empty (will be automatically set
   /// to the policy kind) - The input policy kind   Possible values:  POLICY_KIND_UNSPECIFIED PRINCIPAL_ACCESS_BOUNDARY ACCESS
   late final pulumi.Output<String?> policyKind;
+
   /// Output only. The globally unique ID of the policy to be bound.
   late final pulumi.Output<String> policyUid;
+
   /// Target is the full resource name of the resource to which the policy will be bound. Immutable once set.
   /// Exactly one of `principalSet` (for principal access boundary policy bindings) or
   /// `resource` (for access policy bindings) must be set.
   /// Structure is documented below.
   late final pulumi.Output<OrganizationsPolicyBindingTarget> target;
+
   /// Output only. The globally unique ID of the policy binding. Assigned when the policy binding is created.
   late final pulumi.Output<String> uid;
+
   /// Output only. The time when the policy binding was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -819,17 +836,35 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
     OrganizationsPolicyBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/organizationsPolicyBinding:OrganizationsPolicyBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    condition = registerOutput<OrganizationsPolicyBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:iam/organizationsPolicyBinding:OrganizationsPolicyBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    condition = registerOutput<OrganizationsPolicyBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingCondition.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -838,7 +873,13 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
     policyBindingId = registerOutput<String>('policyBindingId');
     policyKind = registerOutput<String?>('policyKind');
     policyUid = registerOutput<String>('policyUid');
-    target = registerOutput<OrganizationsPolicyBindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<OrganizationsPolicyBindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingTarget.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -862,17 +903,35 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/organizationsPolicyBinding:OrganizationsPolicyBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    condition = registerOutput<OrganizationsPolicyBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:iam/organizationsPolicyBinding:OrganizationsPolicyBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    condition = registerOutput<OrganizationsPolicyBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingCondition.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -881,7 +940,13 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
     policyBindingId = registerOutput<String>('policyBindingId');
     policyKind = registerOutput<String?>('policyKind');
     policyUid = registerOutput<String>('policyUid');
-    target = registerOutput<OrganizationsPolicyBindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<OrganizationsPolicyBindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingTarget.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -895,21 +960,45 @@ class OrganizationsPolicyBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    condition = registerOutput<OrganizationsPolicyBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    condition = registerOutput<OrganizationsPolicyBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingCondition.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     policy = registerOutput<String>('policy');
     policyBindingId = registerOutput<String>('policyBindingId');
     policyKind = registerOutput<String?>('policyKind');
     policyUid = registerOutput<String>('policyUid');
-    target = registerOutput<OrganizationsPolicyBindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationsPolicyBindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<OrganizationsPolicyBindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationsPolicyBindingTarget.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocation.
 /// {@endtemplate}
 /// {@macro pulumi_directconnect_get_location_get_location_args_doc}
-class GetLocationArgs {
+class const GetLocationArgs({
   /// Code for the location to retrieve.
-  final pulumi.Input<String> locationCode;
+  required final pulumi.Input<String> locationCode,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetLocationArgs].
-  /// [locationCode] Code for the location to retrieve.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetLocationArgs({
-    required this.locationCode,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locationCode': locationCode,
-      'region': ?region,
-    };
+    return <String, dynamic>{'locationCode': locationCode, 'region': ?region};
   }
 
-  factory GetLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocationArgs(
-      locationCode: pulumi.Input.fromValue(map['locationCode'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationCode: pulumi.decodeInput(
+        map['locationCode'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

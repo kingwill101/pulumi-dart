@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig {
+class const NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig({
   /// The port on which traffic will be receiveed.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// The ID of the Public IP Address resource the traffic will be received on.
-  final pulumi.Input<String> publicIpAddressId;
-
-  /// Creates a new [NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig].
-  /// [port] The port on which traffic will be receiveed.
-  /// [publicIpAddressId] The ID of the Public IP Address resource the traffic will be received on.
-  const NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig({
-    required this.port,
-    required this.publicIpAddressId,
-  });
-
+  required final pulumi.Input<String> publicIpAddressId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': port,
@@ -23,10 +16,13 @@ class NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig
     };
   }
 
-  factory NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig.fromMap(Map<String, dynamic> map) {
-    return NextGenerationFirewallVirtualHubLocalRulestackDestinationNatFrontendConfig(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      publicIpAddressId: pulumi.Input.fromValue(map['publicIpAddressId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      publicIpAddressId: pulumi.decodeInput(
+        map['publicIpAddressId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

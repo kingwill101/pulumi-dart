@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The private link service connection status.
-enum PrivateLinkServiceConnectionStateStatus implements pulumi.PulumiEnum<String> {
+enum PrivateLinkServiceConnectionStateStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueApproved("Approved"),
   valuePending("Pending"),
   valueRejected("Rejected"),
   valueDisconnected("Disconnected");
 
-  const PrivateLinkServiceConnectionStateStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PrivateLinkServiceConnectionStateStatus fromValue(String value) {
-    for (final item in PrivateLinkServiceConnectionStateStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PrivateLinkServiceConnectionStateStatus value: $value');
-  }
+  static PrivateLinkServiceConnectionStateStatus fromValue(String value) =>
+      switch (value) {
+        "Approved" => .valueApproved,
+        "Pending" => .valuePending,
+        "Rejected" => .valueRejected,
+        "Disconnected" => .valueDisconnected,
+        _ => throw ArgumentError(
+          'Unknown PrivateLinkServiceConnectionStateStatus value: $value',
+        ),
+      };
 }

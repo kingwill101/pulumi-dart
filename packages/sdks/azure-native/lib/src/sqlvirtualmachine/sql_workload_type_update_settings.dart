@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Set workload type to optimize storage for SQL Server.
-class SqlWorkloadTypeUpdateSettings {
+class const SqlWorkloadTypeUpdateSettings({
   /// SQL Server workload type.
-  final pulumi.Input<dynamic>? sqlWorkloadType;
-
-  /// Creates a new [SqlWorkloadTypeUpdateSettings].
-  /// [sqlWorkloadType] SQL Server workload type.
-  const SqlWorkloadTypeUpdateSettings({
-    this.sqlWorkloadType,
-  });
-
+  final pulumi.Input<dynamic>? sqlWorkloadType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sqlWorkloadType': ?sqlWorkloadType,
-    };
+    return <String, dynamic>{'sqlWorkloadType': ?sqlWorkloadType};
   }
 
-  factory SqlWorkloadTypeUpdateSettings.fromMap(Map<String, dynamic> map) {
-    return SqlWorkloadTypeUpdateSettings(
-      sqlWorkloadType: (() { final guardedValue = map['sqlWorkloadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sqlWorkloadType: pulumi.decodeOptionalInput(
+        map['sqlWorkloadType'],
+        (value) => value,
+      ),
     );
   }
 }

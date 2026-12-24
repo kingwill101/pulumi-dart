@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nfs_location_args.dart';
 import 'nfs_location_mount_options.dart';
 import 'nfs_location_on_prem_config.dart';
@@ -166,18 +167,25 @@ import 'nfs_location_state.dart';
 class NfsLocation extends pulumi.CustomResource {
   /// ARN of the DataSync Location.
   late final pulumi.Output<String> arn;
+
   /// Configuration block containing mount options used by DataSync to access the NFS Server.
   late final pulumi.Output<NfsLocationMountOptions?> mountOptions;
+
   /// Configuration block containing information for connecting to the NFS File System.
   late final pulumi.Output<NfsLocationOnPremConfig> onPremConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies the IP address or DNS name of the NFS server. The DataSync Agent(s) use this to mount the NFS server.
   late final pulumi.Output<String> serverHostname;
+
   /// Subdirectory to perform actions as source or destination. Should be exported by the NFS server.
   late final pulumi.Output<String> subdirectory;
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<String> uri;
@@ -191,19 +199,39 @@ class NfsLocation extends pulumi.CustomResource {
     NfsLocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/nfsLocation:NfsLocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datasync/nfsLocation:NfsLocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    mountOptions = registerOutput<NfsLocationMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onPremConfig = registerOutput<NfsLocationOnPremConfig>('onPremConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationOnPremConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<NfsLocationMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationMountOptions.fromMap),
+    );
+    onPremConfig = registerOutput<NfsLocationOnPremConfig>(
+      'onPremConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationOnPremConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -226,19 +254,39 @@ class NfsLocation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/nfsLocation:NfsLocation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datasync/nfsLocation:NfsLocation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    mountOptions = registerOutput<NfsLocationMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onPremConfig = registerOutput<NfsLocationOnPremConfig>('onPremConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationOnPremConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<NfsLocationMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationMountOptions.fromMap),
+    );
+    onPremConfig = registerOutput<NfsLocationOnPremConfig>(
+      'onPremConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationOnPremConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -252,13 +300,33 @@ class NfsLocation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    mountOptions = registerOutput<NfsLocationMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onPremConfig = registerOutput<NfsLocationOnPremConfig>('onPremConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsLocationOnPremConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<NfsLocationMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationMountOptions.fromMap),
+    );
+    onPremConfig = registerOutput<NfsLocationOnPremConfig>(
+      'onPremConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsLocationOnPremConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 }

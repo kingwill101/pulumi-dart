@@ -9,12 +9,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TtlScheduleArgs {
   /// True if the stack and all associated history and settings should be deleted.
   final pulumi.Input<bool?>? deleteAfterDestroy;
+
   /// Organization name.
   final pulumi.Input<String> organization;
+
   /// Project name.
   final pulumi.Input<String> project;
+
   /// Stack name.
   final pulumi.Input<String> stack;
+
   /// The time at which the schedule should run, in ISO 8601 format. Eg: 2020-01-01T00:00:00Z.
   final pulumi.Input<String> timestamp;
 
@@ -24,7 +28,7 @@ class TtlScheduleArgs {
   /// [project] Project name.
   /// [stack] Stack name.
   /// [timestamp] The time at which the schedule should run, in ISO 8601 format. Eg: 2020-01-01T00:00:00Z.
-  TtlScheduleArgs({
+  new({
     pulumi.Input<bool?>? deleteAfterDestroy,
     required this.organization,
     required this.project,
@@ -42,13 +46,19 @@ class TtlScheduleArgs {
     };
   }
 
-  factory TtlScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return TtlScheduleArgs(
-      deleteAfterDestroy: (() { final guardedValue = map['deleteAfterDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      stack: pulumi.Input.fromValue(map['stack'] as String),
-      timestamp: pulumi.Input.fromValue(map['timestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteAfterDestroy: pulumi.decodeOptionalInput(
+        map['deleteAfterDestroy'],
+        pulumi.decodeBool,
+      ),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      stack: pulumi.decodeInput(map['stack'], pulumi.decodeString),
+      timestamp: pulumi.decodeInput(map['timestamp'], pulumi.decodeString),
     );
   }
 }

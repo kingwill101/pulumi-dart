@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_model_garden_enable_model_args.dart';
 import 'ai_model_garden_enable_model_state.dart';
 
@@ -135,13 +136,16 @@ import 'ai_model_garden_enable_model_state.dart';
 class AiModelGardenEnableModel extends pulumi.CustomResource {
   /// Output only. The result of the model enablement.
   late final pulumi.Output<String> enablementState;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The publisher endpoint that the project is enabled for.
   /// Format:
   /// `projects/{project}/locations/{location}/publishers/{publisher}/models/{publisher_model}`.
   late final pulumi.Output<String> publisherEndpoint;
+
   /// The resource name of the Model Garden publisher model to enable.
   /// Format: `publishers/{publisher}/models/{publisher_model}`, optionally
   /// with a version suffix, for example
@@ -157,11 +161,11 @@ class AiModelGardenEnableModel extends pulumi.CustomResource {
     AiModelGardenEnableModelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiModelGardenEnableModel:AiModelGardenEnableModel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiModelGardenEnableModel:AiModelGardenEnableModel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     enablementState = registerOutput<String>('enablementState');
     project = registerOutput<String>('project');
     publisherEndpoint = registerOutput<String>('publisherEndpoint');
@@ -187,11 +191,11 @@ class AiModelGardenEnableModel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiModelGardenEnableModel:AiModelGardenEnableModel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiModelGardenEnableModel:AiModelGardenEnableModel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enablementState = registerOutput<String>('enablementState');
     project = registerOutput<String>('project');
     publisherEndpoint = registerOutput<String>('publisherEndpoint');

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Backend address of an application gateway.
-class ApplicationGatewayBackendAddressResponse {
+class const ApplicationGatewayBackendAddressResponse({
   /// Fully qualified domain name (FQDN).
-  final pulumi.Input<String?>? fqdn;
+  final pulumi.Input<String?>? fqdn,
+
   /// IP address.
-  final pulumi.Input<String?>? ipAddress;
-
-  /// Creates a new [ApplicationGatewayBackendAddressResponse].
-  /// [fqdn] Fully qualified domain name (FQDN).
-  /// [ipAddress] IP address.
-  const ApplicationGatewayBackendAddressResponse({
-    this.fqdn,
-    this.ipAddress,
-  });
-
+  final pulumi.Input<String?>? ipAddress,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fqdn': ?fqdn,
-      'ipAddress': ?ipAddress,
-    };
+    return <String, dynamic>{'fqdn': ?fqdn, 'ipAddress': ?ipAddress};
   }
 
-  factory ApplicationGatewayBackendAddressResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayBackendAddressResponse(
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeOptionalInput(map['fqdn'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

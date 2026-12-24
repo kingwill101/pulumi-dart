@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StaticSiteIdentity {
+class const StaticSiteIdentity({
   /// A list of Managed Identity IDs which should be assigned to this Static Site resource.
-  final pulumi.Input<List<String>?>? identityIds;
+  final pulumi.Input<List<String>?>? identityIds,
+
   /// (Optional) The Principal ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? principalId;
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? principalId,
+  final pulumi.Input<String?>? tenantId,
+
   /// The Type of Managed Identity assigned to this Static Site resource. Possible values are `SystemAssigned`, `UserAssigned` and `SystemAssigned, UserAssigned`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [StaticSiteIdentity].
-  /// [identityIds] A list of Managed Identity IDs which should be assigned to this Static Site resource.
-  /// [principalId] (Optional) The Principal ID associated with this Managed Service Identity.
-  /// [tenantId] Optional.
-  /// [type] The Type of Managed Identity assigned to this Static Site resource. Possible values are `SystemAssigned`, `UserAssigned` and `SystemAssigned, UserAssigned`.
-  const StaticSiteIdentity({
-    this.identityIds,
-    this.principalId,
-    this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityIds': ?identityIds,
@@ -32,12 +22,21 @@ class StaticSiteIdentity {
     };
   }
 
-  factory StaticSiteIdentity.fromMap(Map<String, dynamic> map) {
-    return StaticSiteIdentity(
-      identityIds: (() { final guardedValue = map['identityIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeOptionalInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

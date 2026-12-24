@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Blob container storage information.
-class BlobShare {
+class const BlobShare({
   /// SAS URI of Azure Storage Account Container.
-  final pulumi.Input<String?>? sasUri;
-
-  /// Creates a new [BlobShare].
-  /// [sasUri] SAS URI of Azure Storage Account Container.
-  const BlobShare({
-    this.sasUri,
-  });
-
+  final pulumi.Input<String?>? sasUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sasUri': ?sasUri,
-    };
+    return <String, dynamic>{'sasUri': ?sasUri};
   }
 
-  factory BlobShare.fromMap(Map<String, dynamic> map) {
-    return BlobShare(
-      sasUri: (() { final guardedValue = map['sasUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sasUri: pulumi.decodeOptionalInput(map['sasUri'], pulumi.decodeString),
     );
   }
 }

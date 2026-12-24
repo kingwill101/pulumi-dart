@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The validation rule for JWTAuthenticator.
-class JWTAuthenticatorValidationRule {
+class const JWTAuthenticatorValidationRule({
   /// The CEL expression used to validate the claim or attribute.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// The validation error message.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [JWTAuthenticatorValidationRule].
-  /// [expression] The CEL expression used to validate the claim or attribute.
-  /// [message] The validation error message.
-  const JWTAuthenticatorValidationRule({
-    required this.expression,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'message': ?message,
-    };
+    return <String, dynamic>{'expression': expression, 'message': ?message};
   }
 
-  factory JWTAuthenticatorValidationRule.fromMap(Map<String, dynamic> map) {
-    return JWTAuthenticatorValidationRule(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

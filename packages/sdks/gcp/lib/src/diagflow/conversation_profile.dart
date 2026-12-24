@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'conversation_profile_args.dart';
 import 'conversation_profile_automated_agent_config.dart';
 import 'conversation_profile_human_agent_assistant_config.dart';
@@ -761,7 +762,9 @@ import 'conversation_profile_tts_config.dart';
 class ConversationProfile extends pulumi.CustomResource {
   /// Configuration for an automated agent to use with this profile
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileAutomatedAgentConfig?> automatedAgentConfig;
+  late final pulumi.Output<ConversationProfileAutomatedAgentConfig?>
+  automatedAgentConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -769,51 +772,77 @@ class ConversationProfile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Required. Human readable name for this profile. Max length 1024 bytes.
   late final pulumi.Output<String> displayName;
+
   /// Configuration for connecting to a live agent
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileHumanAgentAssistantConfig?> humanAgentAssistantConfig;
+  late final pulumi.Output<ConversationProfileHumanAgentAssistantConfig?>
+  humanAgentAssistantConfig;
+
   /// Defines the hand off to a live agent, typically on which external agent service provider to connect to a conversation.
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileHumanAgentHandoffConfig?> humanAgentHandoffConfig;
+  late final pulumi.Output<ConversationProfileHumanAgentHandoffConfig?>
+  humanAgentHandoffConfig;
+
   /// Language code for the conversation profile. This should be a BCP-47 language tag.
   late final pulumi.Output<String> languageCode;
+
   /// The location of the conversation profile.
   late final pulumi.Output<String> location;
+
   /// Defines logging behavior for conversation lifecycle events.
   /// Structure is documented below.
   late final pulumi.Output<ConversationProfileLoggingConfig?> loggingConfig;
+
   /// Identifier. The unique identifier of this conversation profile.
   late final pulumi.Output<String> name;
+
   /// Pub/Sub topic on which to publish new agent assistant events.
   /// Expects the format "projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/topics/&lt;Topic ID&gt;"
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileNewMessageEventNotificationConfig?> newMessageEventNotificationConfig;
+  late final pulumi.Output<
+    ConversationProfileNewMessageEventNotificationConfig?
+  >
+  newMessageEventNotificationConfig;
+
   /// Optional. Configuration for publishing transcription intermediate results. Event will be sent in format of ConversationEvent. If configured, the following information will be populated as ConversationEvent Pub/Sub message attributes: - "participantId" - "participantRole" - "messageId"
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileNewRecognitionResultNotificationConfig?> newRecognitionResultNotificationConfig;
+  late final pulumi.Output<
+    ConversationProfileNewRecognitionResultNotificationConfig?
+  >
+  newRecognitionResultNotificationConfig;
+
   /// Pub/Sub topic on which to publish new agent assistant events.
   /// Expects the format "projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/topics/&lt;Topic ID&gt;"
   /// Structure is documented below.
-  late final pulumi.Output<ConversationProfileNotificationConfig?> notificationConfig;
+  late final pulumi.Output<ConversationProfileNotificationConfig?>
+  notificationConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Name of the CX SecuritySettings reference for the agent.
   late final pulumi.Output<String?> securitySettings;
+
   /// (Optional, Beta)
   /// Configuration for SIP.
   /// Structure is documented below.
   late final pulumi.Output<ConversationProfileSipConfig?> sipConfig;
+
   /// Settings for speech transcription.
   /// Structure is documented below.
   late final pulumi.Output<ConversationProfileSttConfig?> sttConfig;
+
   /// The time zone of this conversational profile.
   late final pulumi.Output<String?> timeZone;
+
   /// Configuration for Text-to-Speech synthesization. If agent defines synthesization options as well, agent settings overrides the option here.
   /// Structure is documented below.
   late final pulumi.Output<ConversationProfileTtsConfig?> ttsConfig;
+
   /// (Optional, Beta)
   /// Optional. Whether to use the bidi streaming API in telephony integration for the conversation profile.
   late final pulumi.Output<bool?> useBidiStreaming;
@@ -827,29 +856,96 @@ class ConversationProfile extends pulumi.CustomResource {
     ConversationProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/conversationProfile:ConversationProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    automatedAgentConfig = registerOutput<ConversationProfileAutomatedAgentConfig?>('automatedAgentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileAutomatedAgentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/conversationProfile:ConversationProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    automatedAgentConfig =
+        registerOutput<ConversationProfileAutomatedAgentConfig?>(
+          'automatedAgentConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileAutomatedAgentConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    humanAgentAssistantConfig = registerOutput<ConversationProfileHumanAgentAssistantConfig?>('humanAgentAssistantConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentAssistantConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    humanAgentHandoffConfig = registerOutput<ConversationProfileHumanAgentHandoffConfig?>('humanAgentHandoffConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentHandoffConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    humanAgentAssistantConfig =
+        registerOutput<ConversationProfileHumanAgentAssistantConfig?>(
+          'humanAgentAssistantConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentAssistantConfig.fromMap,
+          ),
+        );
+    humanAgentHandoffConfig =
+        registerOutput<ConversationProfileHumanAgentHandoffConfig?>(
+          'humanAgentHandoffConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentHandoffConfig.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>(
+      'loggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileLoggingConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    newMessageEventNotificationConfig = registerOutput<ConversationProfileNewMessageEventNotificationConfig?>('newMessageEventNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewMessageEventNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    newRecognitionResultNotificationConfig = registerOutput<ConversationProfileNewRecognitionResultNotificationConfig?>('newRecognitionResultNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewRecognitionResultNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    newMessageEventNotificationConfig =
+        registerOutput<ConversationProfileNewMessageEventNotificationConfig?>(
+          'newMessageEventNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewMessageEventNotificationConfig.fromMap,
+          ),
+        );
+    newRecognitionResultNotificationConfig =
+        registerOutput<
+          ConversationProfileNewRecognitionResultNotificationConfig?
+        >(
+          'newRecognitionResultNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewRecognitionResultNotificationConfig.fromMap,
+          ),
+        );
+    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileNotificationConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     securitySettings = registerOutput<String?>('securitySettings');
-    sipConfig = registerOutput<ConversationProfileSipConfig?>('sipConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSipConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sttConfig = registerOutput<ConversationProfileSttConfig?>('sttConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSttConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sipConfig = registerOutput<ConversationProfileSipConfig?>(
+      'sipConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSipConfig.fromMap,
+      ),
+    );
+    sttConfig = registerOutput<ConversationProfileSttConfig?>(
+      'sttConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSttConfig.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    ttsConfig = registerOutput<ConversationProfileTtsConfig?>('ttsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileTtsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttsConfig = registerOutput<ConversationProfileTtsConfig?>(
+      'ttsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileTtsConfig.fromMap,
+      ),
+    );
     useBidiStreaming = registerOutput<bool?>('useBidiStreaming');
   }
 
@@ -872,29 +968,96 @@ class ConversationProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/conversationProfile:ConversationProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    automatedAgentConfig = registerOutput<ConversationProfileAutomatedAgentConfig?>('automatedAgentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileAutomatedAgentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/conversationProfile:ConversationProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    automatedAgentConfig =
+        registerOutput<ConversationProfileAutomatedAgentConfig?>(
+          'automatedAgentConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileAutomatedAgentConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    humanAgentAssistantConfig = registerOutput<ConversationProfileHumanAgentAssistantConfig?>('humanAgentAssistantConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentAssistantConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    humanAgentHandoffConfig = registerOutput<ConversationProfileHumanAgentHandoffConfig?>('humanAgentHandoffConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentHandoffConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    humanAgentAssistantConfig =
+        registerOutput<ConversationProfileHumanAgentAssistantConfig?>(
+          'humanAgentAssistantConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentAssistantConfig.fromMap,
+          ),
+        );
+    humanAgentHandoffConfig =
+        registerOutput<ConversationProfileHumanAgentHandoffConfig?>(
+          'humanAgentHandoffConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentHandoffConfig.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>(
+      'loggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileLoggingConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    newMessageEventNotificationConfig = registerOutput<ConversationProfileNewMessageEventNotificationConfig?>('newMessageEventNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewMessageEventNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    newRecognitionResultNotificationConfig = registerOutput<ConversationProfileNewRecognitionResultNotificationConfig?>('newRecognitionResultNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewRecognitionResultNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    newMessageEventNotificationConfig =
+        registerOutput<ConversationProfileNewMessageEventNotificationConfig?>(
+          'newMessageEventNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewMessageEventNotificationConfig.fromMap,
+          ),
+        );
+    newRecognitionResultNotificationConfig =
+        registerOutput<
+          ConversationProfileNewRecognitionResultNotificationConfig?
+        >(
+          'newRecognitionResultNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewRecognitionResultNotificationConfig.fromMap,
+          ),
+        );
+    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileNotificationConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     securitySettings = registerOutput<String?>('securitySettings');
-    sipConfig = registerOutput<ConversationProfileSipConfig?>('sipConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSipConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sttConfig = registerOutput<ConversationProfileSttConfig?>('sttConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSttConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sipConfig = registerOutput<ConversationProfileSipConfig?>(
+      'sipConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSipConfig.fromMap,
+      ),
+    );
+    sttConfig = registerOutput<ConversationProfileSttConfig?>(
+      'sttConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSttConfig.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    ttsConfig = registerOutput<ConversationProfileTtsConfig?>('ttsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileTtsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttsConfig = registerOutput<ConversationProfileTtsConfig?>(
+      'ttsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileTtsConfig.fromMap,
+      ),
+    );
     useBidiStreaming = registerOutput<bool?>('useBidiStreaming');
   }
 
@@ -907,24 +1070,91 @@ class ConversationProfile extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    automatedAgentConfig = registerOutput<ConversationProfileAutomatedAgentConfig?>('automatedAgentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileAutomatedAgentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    automatedAgentConfig =
+        registerOutput<ConversationProfileAutomatedAgentConfig?>(
+          'automatedAgentConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileAutomatedAgentConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    humanAgentAssistantConfig = registerOutput<ConversationProfileHumanAgentAssistantConfig?>('humanAgentAssistantConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentAssistantConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    humanAgentHandoffConfig = registerOutput<ConversationProfileHumanAgentHandoffConfig?>('humanAgentHandoffConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileHumanAgentHandoffConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    humanAgentAssistantConfig =
+        registerOutput<ConversationProfileHumanAgentAssistantConfig?>(
+          'humanAgentAssistantConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentAssistantConfig.fromMap,
+          ),
+        );
+    humanAgentHandoffConfig =
+        registerOutput<ConversationProfileHumanAgentHandoffConfig?>(
+          'humanAgentHandoffConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileHumanAgentHandoffConfig.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    newMessageEventNotificationConfig = registerOutput<ConversationProfileNewMessageEventNotificationConfig?>('newMessageEventNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewMessageEventNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    newRecognitionResultNotificationConfig = registerOutput<ConversationProfileNewRecognitionResultNotificationConfig?>('newRecognitionResultNotificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNewRecognitionResultNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>('notificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileNotificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<ConversationProfileLoggingConfig?>(
+      'loggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileLoggingConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    newMessageEventNotificationConfig =
+        registerOutput<ConversationProfileNewMessageEventNotificationConfig?>(
+          'newMessageEventNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewMessageEventNotificationConfig.fromMap,
+          ),
+        );
+    newRecognitionResultNotificationConfig =
+        registerOutput<
+          ConversationProfileNewRecognitionResultNotificationConfig?
+        >(
+          'newRecognitionResultNotificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConversationProfileNewRecognitionResultNotificationConfig.fromMap,
+          ),
+        );
+    notificationConfig = registerOutput<ConversationProfileNotificationConfig?>(
+      'notificationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileNotificationConfig.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     securitySettings = registerOutput<String?>('securitySettings');
-    sipConfig = registerOutput<ConversationProfileSipConfig?>('sipConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSipConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sttConfig = registerOutput<ConversationProfileSttConfig?>('sttConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileSttConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sipConfig = registerOutput<ConversationProfileSipConfig?>(
+      'sipConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSipConfig.fromMap,
+      ),
+    );
+    sttConfig = registerOutput<ConversationProfileSttConfig?>(
+      'sttConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileSttConfig.fromMap,
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    ttsConfig = registerOutput<ConversationProfileTtsConfig?>('ttsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConversationProfileTtsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ttsConfig = registerOutput<ConversationProfileTtsConfig?>(
+      'ttsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConversationProfileTtsConfig.fromMap,
+      ),
+    );
     useBidiStreaming = registerOutput<bool?>('useBidiStreaming');
   }
 }

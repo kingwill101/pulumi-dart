@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VoiceConnectorStreamingMediaInsightsConfiguration {
+class const VoiceConnectorStreamingMediaInsightsConfiguration({
   /// The media insights configuration that will be invoked by the Voice Connector.
-  final pulumi.Input<String?>? configurationArn;
+  final pulumi.Input<String?>? configurationArn,
+
   /// When `true`, the media insights configuration is not enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? disabled;
-
-  /// Creates a new [VoiceConnectorStreamingMediaInsightsConfiguration].
-  /// [configurationArn] The media insights configuration that will be invoked by the Voice Connector.
-  /// [disabled] When `true`, the media insights configuration is not enabled. Defaults to `false`.
-  const VoiceConnectorStreamingMediaInsightsConfiguration({
-    this.configurationArn,
-    this.disabled,
-  });
-
+  final pulumi.Input<bool?>? disabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationArn': ?configurationArn,
@@ -23,10 +16,13 @@ class VoiceConnectorStreamingMediaInsightsConfiguration {
     };
   }
 
-  factory VoiceConnectorStreamingMediaInsightsConfiguration.fromMap(Map<String, dynamic> map) {
-    return VoiceConnectorStreamingMediaInsightsConfiguration(
-      configurationArn: (() { final guardedValue = map['configurationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationArn: pulumi.decodeOptionalInput(
+        map['configurationArn'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

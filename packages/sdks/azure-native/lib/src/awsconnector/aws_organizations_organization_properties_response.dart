@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AwsOrganizationsOrganizationPropertiesResponse {
   /// The Amazon Resource Name (ARN) of an organization.
   final pulumi.Input<String?>? arn;
+
   /// Specifies the feature set supported by the new organization. Each feature set supports different levels of functionality.
   final pulumi.Input<String?>? featureSet;
+
   /// The unique identifier (ID) of an organization.
   final pulumi.Input<String?>? id;
+
   /// The Amazon Resource Name (ARN) of the account that is designated as the management account for the organization.
   final pulumi.Input<String?>? managementAccountArn;
+
   /// The email address that is associated with the AWS account that is designated as the management account for the organization.
   final pulumi.Input<String?>? managementAccountEmail;
+
   /// The unique identifier (ID) of the management account of an organization.
   final pulumi.Input<String?>? managementAccountId;
+
   /// The unique identifier (ID) for the root.
   final pulumi.Input<String?>? rootId;
 
@@ -27,7 +33,7 @@ class AwsOrganizationsOrganizationPropertiesResponse {
   /// [managementAccountEmail] The email address that is associated with the AWS account that is designated as the management account for the organization.
   /// [managementAccountId] The unique identifier (ID) of the management account of an organization.
   /// [rootId] The unique identifier (ID) for the root.
-  AwsOrganizationsOrganizationPropertiesResponse({
+  new({
     this.arn,
     pulumi.Input<String?>? featureSet,
     this.id,
@@ -49,15 +55,27 @@ class AwsOrganizationsOrganizationPropertiesResponse {
     };
   }
 
-  factory AwsOrganizationsOrganizationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AwsOrganizationsOrganizationPropertiesResponse(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureSet: (() { final guardedValue = map['featureSet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managementAccountArn: (() { final guardedValue = map['managementAccountArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managementAccountEmail: (() { final guardedValue = map['managementAccountEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managementAccountId: (() { final guardedValue = map['managementAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rootId: (() { final guardedValue = map['rootId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      featureSet: pulumi.decodeOptionalInput(
+        map['featureSet'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      managementAccountArn: pulumi.decodeOptionalInput(
+        map['managementAccountArn'],
+        pulumi.decodeString,
+      ),
+      managementAccountEmail: pulumi.decodeOptionalInput(
+        map['managementAccountEmail'],
+        pulumi.decodeString,
+      ),
+      managementAccountId: pulumi.decodeOptionalInput(
+        map['managementAccountId'],
+        pulumi.decodeString,
+      ),
+      rootId: pulumi.decodeOptionalInput(map['rootId'], pulumi.decodeString),
     );
   }
 }

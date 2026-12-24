@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspaceApiVersionSet.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_workspace_api_version_set_args_doc}
-class GetWorkspaceApiVersionSetArgs {
+class const GetWorkspaceApiVersionSetArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Api Version Set identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> versionSetId;
+  required final pulumi.Input<String> versionSetId,
+
   /// Workspace identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetWorkspaceApiVersionSetArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [versionSetId] Api Version Set identifier. Must be unique in the current API Management service instance.
-  /// [workspaceId] Workspace identifier. Must be unique in the current API Management service instance.
-  const GetWorkspaceApiVersionSetArgs({
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.versionSetId,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -37,12 +28,18 @@ class GetWorkspaceApiVersionSetArgs {
     };
   }
 
-  factory GetWorkspaceApiVersionSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceApiVersionSetArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      versionSetId: pulumi.Input.fromValue(map['versionSetId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      versionSetId: pulumi.decodeInput(
+        map['versionSetId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

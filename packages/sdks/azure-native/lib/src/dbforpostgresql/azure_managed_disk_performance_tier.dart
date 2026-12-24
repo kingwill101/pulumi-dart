@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage tier of a server.
-enum AzureManagedDiskPerformanceTier implements pulumi.PulumiEnum<String> {
+enum AzureManagedDiskPerformanceTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   p1("P1"),
   p2("P2"),
   p3("P3"),
@@ -17,16 +18,24 @@ enum AzureManagedDiskPerformanceTier implements pulumi.PulumiEnum<String> {
   p70("P70"),
   p80("P80");
 
-  const AzureManagedDiskPerformanceTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureManagedDiskPerformanceTier fromValue(String value) {
-    for (final item in AzureManagedDiskPerformanceTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureManagedDiskPerformanceTier value: $value');
-  }
+  static AzureManagedDiskPerformanceTier fromValue(String value) =>
+      switch (value) {
+        "P1" => .p1,
+        "P2" => .p2,
+        "P3" => .p3,
+        "P4" => .p4,
+        "P6" => .p6,
+        "P10" => .p10,
+        "P15" => .p15,
+        "P20" => .p20,
+        "P30" => .p30,
+        "P40" => .p40,
+        "P50" => .p50,
+        "P60" => .p60,
+        "P70" => .p70,
+        "P80" => .p80,
+        _ => throw ArgumentError(
+          'Unknown AzureManagedDiskPerformanceTier value: $value',
+        ),
+      };
 }

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPageShieldConnections.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_page_shield_connections_get_page_shield_connections_args_doc}
-class GetPageShieldConnectionsArgs {
+class const GetPageShieldConnectionsArgs({
   /// Identifier
-  final pulumi.Input<String> connectionId;
+  required final pulumi.Input<String> connectionId,
+
   /// Identifier
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetPageShieldConnectionsArgs].
-  /// [connectionId] Identifier
-  /// [zoneId] Identifier
-  const GetPageShieldConnectionsArgs({
-    required this.connectionId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionId': connectionId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'connectionId': connectionId, 'zoneId': ?zoneId};
   }
 
-  factory GetPageShieldConnectionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetPageShieldConnectionsArgs(
-      connectionId: pulumi.Input.fromValue(map['connectionId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeInput(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

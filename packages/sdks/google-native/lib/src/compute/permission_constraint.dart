@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Custom constraint that specifies a key and a list of allowed values for Istio attributes.
-class PermissionConstraint {
+class const PermissionConstraint({
   /// Key of the constraint.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// A list of allowed values.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [PermissionConstraint].
-  /// [key] Key of the constraint.
-  /// [values] A list of allowed values.
-  const PermissionConstraint({
-    this.key,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'values': ?values,
-    };
+    return <String, dynamic>{'key': ?key, 'values': ?values};
   }
 
-  factory PermissionConstraint.fromMap(Map<String, dynamic> map) {
-    return PermissionConstraint(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

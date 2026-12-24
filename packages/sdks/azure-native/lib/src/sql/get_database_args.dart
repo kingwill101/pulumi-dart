@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_database_args_doc}
-class GetDatabaseArgs {
+class const GetDatabaseArgs({
   /// The name of the database.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The child resources to include in the response.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// An OData filter expression that filters elements in the collection.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetDatabaseArgs].
-  /// [databaseName] The name of the database.
-  /// [expand] The child resources to include in the response.
-  /// [filter] An OData filter expression that filters elements in the collection.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverName] The name of the server.
-  const GetDatabaseArgs({
-    required this.databaseName,
-    this.expand,
-    this.filter,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -42,13 +32,19 @@ class GetDatabaseArgs {
     };
   }
 
-  factory GetDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of commitment, which affects the discount rate and the eligible resources. Type MEMORY_OPTIMIZED specifies a commitment that will only apply to memory optimized machines. Type ACCELERATOR_OPTIMIZED specifies a commitment that will only apply to accelerator optimized machines.
-enum RegionCommitmentTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum RegionCommitmentTypeComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   acceleratorOptimized("ACCELERATOR_OPTIMIZED"),
   acceleratorOptimizedA3("ACCELERATOR_OPTIMIZED_A3"),
   computeOptimized("COMPUTE_OPTIMIZED"),
@@ -19,16 +20,26 @@ enum RegionCommitmentTypeComputeBeta implements pulumi.PulumiEnum<String> {
   memoryOptimizedM3("MEMORY_OPTIMIZED_M3"),
   typeUnspecified("TYPE_UNSPECIFIED");
 
-  const RegionCommitmentTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegionCommitmentTypeComputeBeta fromValue(String value) {
-    for (final item in RegionCommitmentTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegionCommitmentTypeComputeBeta value: $value');
-  }
+  static RegionCommitmentTypeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "ACCELERATOR_OPTIMIZED" => .acceleratorOptimized,
+        "ACCELERATOR_OPTIMIZED_A3" => .acceleratorOptimizedA3,
+        "COMPUTE_OPTIMIZED" => .computeOptimized,
+        "COMPUTE_OPTIMIZED_C2D" => .computeOptimizedC2d,
+        "COMPUTE_OPTIMIZED_C3" => .computeOptimizedC3,
+        "COMPUTE_OPTIMIZED_C3D" => .computeOptimizedC3d,
+        "COMPUTE_OPTIMIZED_H3" => .computeOptimizedH3,
+        "GENERAL_PURPOSE" => .generalPurpose,
+        "GENERAL_PURPOSE_E2" => .generalPurposeE2,
+        "GENERAL_PURPOSE_N2" => .generalPurposeN2,
+        "GENERAL_PURPOSE_N2D" => .generalPurposeN2d,
+        "GENERAL_PURPOSE_T2D" => .generalPurposeT2d,
+        "GRAPHICS_OPTIMIZED" => .graphicsOptimized,
+        "MEMORY_OPTIMIZED" => .memoryOptimized,
+        "MEMORY_OPTIMIZED_M3" => .memoryOptimizedM3,
+        "TYPE_UNSPECIFIED" => .typeUnspecified,
+        _ => throw ArgumentError(
+          'Unknown RegionCommitmentTypeComputeBeta value: $value',
+        ),
+      };
 }

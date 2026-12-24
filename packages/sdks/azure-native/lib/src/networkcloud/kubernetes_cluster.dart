@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aad_configuration_response.dart';
 import 'administrator_configuration_response.dart';
 import 'available_upgrade_response.dart';
@@ -2233,52 +2234,80 @@ import 'system_data_response.dart';
 class KubernetesCluster extends pulumi.CustomResource {
   /// The Azure Active Directory Integration properties.
   late final pulumi.Output<AadConfigurationResponse?> aadConfiguration;
+
   /// The administrative credentials that will be applied to the control plane and agent pool nodes that do not specify their own values.
-  late final pulumi.Output<AdministratorConfigurationResponse?> administratorConfiguration;
+  late final pulumi.Output<AdministratorConfigurationResponse?>
+  administratorConfiguration;
+
   /// The full list of network resource IDs that are attached to this cluster, including those attached only to specific agent pools.
   late final pulumi.Output<List<String>> attachedNetworkIds;
+
   /// The list of versions that this Kubernetes cluster can be upgraded to.
   late final pulumi.Output<List<AvailableUpgradeResponse>> availableUpgrades;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The resource ID of the Network Cloud cluster.
   late final pulumi.Output<String> clusterId;
+
   /// The resource ID of the connected cluster set up when this Kubernetes cluster is created.
   late final pulumi.Output<String> connectedClusterId;
+
   /// The current running version of Kubernetes on the control plane.
   late final pulumi.Output<String> controlPlaneKubernetesVersion;
+
   /// The defining characteristics of the control plane for this Kubernetes Cluster.
-  late final pulumi.Output<ControlPlaneNodeConfigurationResponse> controlPlaneNodeConfiguration;
+  late final pulumi.Output<ControlPlaneNodeConfigurationResponse>
+  controlPlaneNodeConfiguration;
+
   /// The current status of the Kubernetes cluster.
   late final pulumi.Output<String> detailedStatus;
+
   /// The descriptive message about the current detailed status.
   late final pulumi.Output<String> detailedStatusMessage;
+
   /// Resource ETag.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the cluster associated with the resource.
   late final pulumi.Output<ExtendedLocationResponse> extendedLocation;
+
   /// The current feature settings.
   late final pulumi.Output<List<FeatureStatusResponse>> featureStatuses;
+
   /// The agent pools that are created with this Kubernetes cluster for running critical system services and workloads. This data in this field is only used during creation, and the field will be empty following the creation of the Kubernetes Cluster. After creation, the management of agent pools is done using the agentPools sub-resource.
-  late final pulumi.Output<List<InitialAgentPoolConfigurationResponse>> initialAgentPoolConfigurations;
+  late final pulumi.Output<List<InitialAgentPoolConfigurationResponse>>
+  initialAgentPoolConfigurations;
+
   /// The Kubernetes version for this cluster.
   late final pulumi.Output<String> kubernetesVersion;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The configuration of the managed resource group associated with the resource.
-  late final pulumi.Output<ManagedResourceGroupConfigurationResponse?> managedResourceGroupConfiguration;
+  late final pulumi.Output<ManagedResourceGroupConfigurationResponse?>
+  managedResourceGroupConfiguration;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The configuration of the Kubernetes cluster networking, including the attachment of networks that span the cluster.
   late final pulumi.Output<NetworkConfigurationResponse> networkConfiguration;
+
   /// The details of the nodes in this cluster.
   late final pulumi.Output<List<KubernetesClusterNodeResponse>> nodes;
+
   /// The provisioning state of the Kubernetes cluster resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -2291,35 +2320,121 @@ class KubernetesCluster extends pulumi.CustomResource {
     KubernetesClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:networkcloud:KubernetesCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aadConfiguration = registerOutput<AadConfigurationResponse?>('aadConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AadConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    administratorConfiguration = registerOutput<AdministratorConfigurationResponse?>('administratorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdministratorConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    attachedNetworkIds = registerOutput<List<String>>('attachedNetworkIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    availableUpgrades = registerOutput<List<AvailableUpgradeResponse>>('availableUpgrades', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AvailableUpgradeResponse>(guardedValue, (value) => AvailableUpgradeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:networkcloud:KubernetesCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aadConfiguration = registerOutput<AadConfigurationResponse?>(
+      'aadConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AadConfigurationResponse.fromMap),
+    );
+    administratorConfiguration =
+        registerOutput<AdministratorConfigurationResponse?>(
+          'administratorConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AdministratorConfigurationResponse.fromMap,
+          ),
+        );
+    attachedNetworkIds = registerOutput<List<String>>(
+      'attachedNetworkIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    availableUpgrades = registerOutput<List<AvailableUpgradeResponse>>(
+      'availableUpgrades',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AvailableUpgradeResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clusterId = registerOutput<String>('clusterId');
     connectedClusterId = registerOutput<String>('connectedClusterId');
-    controlPlaneKubernetesVersion = registerOutput<String>('controlPlaneKubernetesVersion');
-    controlPlaneNodeConfiguration = registerOutput<ControlPlaneNodeConfigurationResponse>('controlPlaneNodeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlPlaneNodeConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlaneKubernetesVersion = registerOutput<String>(
+      'controlPlaneKubernetesVersion',
+    );
+    controlPlaneNodeConfiguration =
+        registerOutput<ControlPlaneNodeConfigurationResponse>(
+          'controlPlaneNodeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ControlPlaneNodeConfigurationResponse.fromMap,
+          ),
+        );
     detailedStatus = registerOutput<String>('detailedStatus');
     detailedStatusMessage = registerOutput<String>('detailedStatusMessage');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    featureStatuses = registerOutput<List<FeatureStatusResponse>>('featureStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureStatusResponse>(guardedValue, (value) => FeatureStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    initialAgentPoolConfigurations = registerOutput<List<InitialAgentPoolConfigurationResponse>>('initialAgentPoolConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InitialAgentPoolConfigurationResponse>(guardedValue, (value) => InitialAgentPoolConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    featureStatuses = registerOutput<List<FeatureStatusResponse>>(
+      'featureStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FeatureStatusResponse.fromMap),
+      ),
+    );
+    initialAgentPoolConfigurations =
+        registerOutput<List<InitialAgentPoolConfigurationResponse>>(
+          'initialAgentPoolConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InitialAgentPoolConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     kubernetesVersion = registerOutput<String>('kubernetesVersion');
     location = registerOutput<String>('location');
-    managedResourceGroupConfiguration = registerOutput<ManagedResourceGroupConfigurationResponse?>('managedResourceGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedResourceGroupConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedResourceGroupConfiguration =
+        registerOutput<ManagedResourceGroupConfigurationResponse?>(
+          'managedResourceGroupConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedResourceGroupConfigurationResponse.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<NetworkConfigurationResponse>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodes = registerOutput<List<KubernetesClusterNodeResponse>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterNodeResponse>(guardedValue, (value) => KubernetesClusterNodeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    networkConfiguration = registerOutput<NetworkConfigurationResponse>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkConfigurationResponse.fromMap,
+      ),
+    );
+    nodes = registerOutput<List<KubernetesClusterNodeResponse>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KubernetesClusterNodeResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -2332,30 +2447,116 @@ class KubernetesCluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aadConfiguration = registerOutput<AadConfigurationResponse?>('aadConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AadConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    administratorConfiguration = registerOutput<AdministratorConfigurationResponse?>('administratorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdministratorConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    attachedNetworkIds = registerOutput<List<String>>('attachedNetworkIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    availableUpgrades = registerOutput<List<AvailableUpgradeResponse>>('availableUpgrades', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AvailableUpgradeResponse>(guardedValue, (value) => AvailableUpgradeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    aadConfiguration = registerOutput<AadConfigurationResponse?>(
+      'aadConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AadConfigurationResponse.fromMap),
+    );
+    administratorConfiguration =
+        registerOutput<AdministratorConfigurationResponse?>(
+          'administratorConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AdministratorConfigurationResponse.fromMap,
+          ),
+        );
+    attachedNetworkIds = registerOutput<List<String>>(
+      'attachedNetworkIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    availableUpgrades = registerOutput<List<AvailableUpgradeResponse>>(
+      'availableUpgrades',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AvailableUpgradeResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clusterId = registerOutput<String>('clusterId');
     connectedClusterId = registerOutput<String>('connectedClusterId');
-    controlPlaneKubernetesVersion = registerOutput<String>('controlPlaneKubernetesVersion');
-    controlPlaneNodeConfiguration = registerOutput<ControlPlaneNodeConfigurationResponse>('controlPlaneNodeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlPlaneNodeConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlaneKubernetesVersion = registerOutput<String>(
+      'controlPlaneKubernetesVersion',
+    );
+    controlPlaneNodeConfiguration =
+        registerOutput<ControlPlaneNodeConfigurationResponse>(
+          'controlPlaneNodeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ControlPlaneNodeConfigurationResponse.fromMap,
+          ),
+        );
     detailedStatus = registerOutput<String>('detailedStatus');
     detailedStatusMessage = registerOutput<String>('detailedStatusMessage');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    featureStatuses = registerOutput<List<FeatureStatusResponse>>('featureStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureStatusResponse>(guardedValue, (value) => FeatureStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    initialAgentPoolConfigurations = registerOutput<List<InitialAgentPoolConfigurationResponse>>('initialAgentPoolConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InitialAgentPoolConfigurationResponse>(guardedValue, (value) => InitialAgentPoolConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    featureStatuses = registerOutput<List<FeatureStatusResponse>>(
+      'featureStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FeatureStatusResponse.fromMap),
+      ),
+    );
+    initialAgentPoolConfigurations =
+        registerOutput<List<InitialAgentPoolConfigurationResponse>>(
+          'initialAgentPoolConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InitialAgentPoolConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     kubernetesVersion = registerOutput<String>('kubernetesVersion');
     location = registerOutput<String>('location');
-    managedResourceGroupConfiguration = registerOutput<ManagedResourceGroupConfigurationResponse?>('managedResourceGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedResourceGroupConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<NetworkConfigurationResponse>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodes = registerOutput<List<KubernetesClusterNodeResponse>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterNodeResponse>(guardedValue, (value) => KubernetesClusterNodeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResourceGroupConfiguration =
+        registerOutput<ManagedResourceGroupConfigurationResponse?>(
+          'managedResourceGroupConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedResourceGroupConfigurationResponse.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<NetworkConfigurationResponse>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkConfigurationResponse.fromMap,
+      ),
+    );
+    nodes = registerOutput<List<KubernetesClusterNodeResponse>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KubernetesClusterNodeResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

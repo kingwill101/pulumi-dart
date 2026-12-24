@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileUserSettingsJupyterLabAppSettingsEmrSettings {
+class const UserProfileUserSettingsJupyterLabAppSettingsEmrSettings({
   /// Array of ARNs of the IAM roles that the execution role of SageMaker AI can assume for performing operations or tasks related to Amazon EMR clusters or Amazon EMR Serverless applications. These roles define the permissions and access policies required when performing Amazon EMR-related operations, such as listing, connecting to, or terminating Amazon EMR clusters or Amazon EMR Serverless applications. They are typically used in cross-account access scenarios, where the Amazon EMR resources (clusters or serverless applications) are located in a different AWS account than the SageMaker AI domain.
-  final pulumi.Input<List<String>?>? assumableRoleArns;
+  final pulumi.Input<List<String>?>? assumableRoleArns,
+
   /// Array of ARNs of the IAM roles used by the Amazon EMR cluster instances or job execution environments to access other AWS services and resources needed during the runtime of your Amazon EMR or Amazon EMR Serverless workloads, such as Amazon S3 for data access, Amazon CloudWatch for logging, or other AWS services based on the particular workload requirements.
-  final pulumi.Input<List<String>?>? executionRoleArns;
-
-  /// Creates a new [UserProfileUserSettingsJupyterLabAppSettingsEmrSettings].
-  /// [assumableRoleArns] Array of ARNs of the IAM roles that the execution role of SageMaker AI can assume for performing operations or tasks related to Amazon EMR clusters or Amazon EMR Serverless applications. These roles define the permissions and access policies required when performing Amazon EMR-related operations, such as listing, connecting to, or terminating Amazon EMR clusters or Amazon EMR Serverless applications. They are typically used in cross-account access scenarios, where the Amazon EMR resources (clusters or serverless applications) are located in a different AWS account than the SageMaker AI domain.
-  /// [executionRoleArns] Array of ARNs of the IAM roles used by the Amazon EMR cluster instances or job execution environments to access other AWS services and resources needed during the runtime of your Amazon EMR or Amazon EMR Serverless workloads, such as Amazon S3 for data access, Amazon CloudWatch for logging, or other AWS services based on the particular workload requirements.
-  const UserProfileUserSettingsJupyterLabAppSettingsEmrSettings({
-    this.assumableRoleArns,
-    this.executionRoleArns,
-  });
-
+  final pulumi.Input<List<String>?>? executionRoleArns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assumableRoleArns': ?assumableRoleArns,
@@ -23,10 +16,16 @@ class UserProfileUserSettingsJupyterLabAppSettingsEmrSettings {
     };
   }
 
-  factory UserProfileUserSettingsJupyterLabAppSettingsEmrSettings.fromMap(Map<String, dynamic> map) {
-    return UserProfileUserSettingsJupyterLabAppSettingsEmrSettings(
-      assumableRoleArns: (() { final guardedValue = map['assumableRoleArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      executionRoleArns: (() { final guardedValue = map['executionRoleArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assumableRoleArns: pulumi.decodeOptionalInput(
+        map['assumableRoleArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      executionRoleArns: pulumi.decodeOptionalInput(
+        map['executionRoleArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

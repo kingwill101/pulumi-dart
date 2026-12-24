@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_definition_args.dart';
 import 'report_definition_state.dart';
 
@@ -213,30 +214,43 @@ import 'report_definition_state.dart';
 class ReportDefinition extends pulumi.CustomResource {
   /// A list of additional artifacts. Valid values are: `REDSHIFT`, `QUICKSIGHT`, `ATHENA`. When ATHENA exists within additional_artifacts, no other artifact type can be declared and reportVersioning must be `OVERWRITE_REPORT`.
   late final pulumi.Output<List<String>?> additionalArtifacts;
+
   /// A list of schema elements. Valid values are: `RESOURCES`, `SPLIT_COST_ALLOCATION_DATA`, `MANUAL_DISCOUNT_COMPATIBILITY`.
   late final pulumi.Output<List<String>> additionalSchemaElements;
+
   /// ARN specifying the cur report.
   late final pulumi.Output<String> arn;
+
   /// Compression format for report. Valid values are: `GZIP`, `ZIP`, `Parquet`. If `Parquet` is used, then format must also be `Parquet`.
   late final pulumi.Output<String> compression;
+
   /// Format for report. Valid values are: `textORcsv`, `Parquet`. If `Parquet` is used, then Compression must also be `Parquet`.
   late final pulumi.Output<String> format;
+
   /// Set to true to update your reports after they have been finalized if AWS detects charges related to previous months.
   late final pulumi.Output<bool?> refreshClosedReports;
+
   /// Unique name for the report. Must start with a number/letter and is case sensitive. Limited to 256 characters.
   late final pulumi.Output<String> reportName;
+
   /// Overwrite the previous version of each report or to deliver the report in addition to the previous versions. Valid values are: `CREATE_NEW_REPORT` and `OVERWRITE_REPORT`.
   late final pulumi.Output<String?> reportVersioning;
+
   /// Name of the existing S3 bucket to hold generated reports.
   late final pulumi.Output<String> s3Bucket;
+
   /// Report path prefix. Limited to 256 characters. May be empty (`""`) but the resource can then not be modified via the AWS Console.
   late final pulumi.Output<String> s3Prefix;
+
   /// Region of the existing S3 bucket to hold generated reports.
   late final pulumi.Output<String> s3Region;
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The frequency on which report data are measured and displayed.  Valid values are: `DAILY`, `HOURLY`, `MONTHLY`.
   late final pulumi.Output<String> timeUnit;
 
@@ -249,13 +263,25 @@ class ReportDefinition extends pulumi.CustomResource {
     ReportDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cur/reportDefinition:ReportDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalArtifacts = registerOutput<List<String>?>('additionalArtifacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    additionalSchemaElements = registerOutput<List<String>>('additionalSchemaElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:cur/reportDefinition:ReportDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalArtifacts = registerOutput<List<String>?>(
+      'additionalArtifacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    additionalSchemaElements = registerOutput<List<String>>(
+      'additionalSchemaElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     compression = registerOutput<String>('compression');
     format = registerOutput<String>('format');
@@ -265,8 +291,20 @@ class ReportDefinition extends pulumi.CustomResource {
     s3Bucket = registerOutput<String>('s3Bucket');
     s3Prefix = registerOutput<String>('s3Prefix');
     s3Region = registerOutput<String>('s3Region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeUnit = registerOutput<String>('timeUnit');
   }
 
@@ -289,13 +327,25 @@ class ReportDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cur/reportDefinition:ReportDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalArtifacts = registerOutput<List<String>?>('additionalArtifacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    additionalSchemaElements = registerOutput<List<String>>('additionalSchemaElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:cur/reportDefinition:ReportDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalArtifacts = registerOutput<List<String>?>(
+      'additionalArtifacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    additionalSchemaElements = registerOutput<List<String>>(
+      'additionalSchemaElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     compression = registerOutput<String>('compression');
     format = registerOutput<String>('format');
@@ -305,8 +355,20 @@ class ReportDefinition extends pulumi.CustomResource {
     s3Bucket = registerOutput<String>('s3Bucket');
     s3Prefix = registerOutput<String>('s3Prefix');
     s3Region = registerOutput<String>('s3Region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeUnit = registerOutput<String>('timeUnit');
   }
 
@@ -319,8 +381,20 @@ class ReportDefinition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalArtifacts = registerOutput<List<String>?>('additionalArtifacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    additionalSchemaElements = registerOutput<List<String>>('additionalSchemaElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalArtifacts = registerOutput<List<String>?>(
+      'additionalArtifacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    additionalSchemaElements = registerOutput<List<String>>(
+      'additionalSchemaElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     compression = registerOutput<String>('compression');
     format = registerOutput<String>('format');
@@ -330,8 +404,20 @@ class ReportDefinition extends pulumi.CustomResource {
     s3Bucket = registerOutput<String>('s3Bucket');
     s3Prefix = registerOutput<String>('s3Prefix');
     s3Region = registerOutput<String>('s3Region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeUnit = registerOutput<String>('timeUnit');
   }
 }

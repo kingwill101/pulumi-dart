@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_scaling_policy_args.dart';
 import 'managed_scaling_policy_compute_limit.dart';
 import 'managed_scaling_policy_state.dart';
@@ -259,12 +260,17 @@ import 'managed_scaling_policy_state.dart';
 class ManagedScalingPolicy extends pulumi.CustomResource {
   /// ID of the EMR cluster
   late final pulumi.Output<String> clusterId;
+
   /// Configuration block with compute limit settings. Described below.
-  late final pulumi.Output<List<ManagedScalingPolicyComputeLimit>> computeLimits;
+  late final pulumi.Output<List<ManagedScalingPolicyComputeLimit>>
+  computeLimits;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies the scaling strategy. When set to `ADVANCED`, the `utilizationPerformanceIndex` argument can be used to configure an advanced scaling strategy. An advanced scaling strategy requires Amazon EMR on EC2 version 7.0 or later. Valid values: `ADVANCED`, `DEFAULT`.
   late final pulumi.Output<String?> scalingStrategy;
+
   /// Integer value that represents the advanced scaling strategy. Higher values optimize for performance, while lower values optimize for resource conservation. A value of `50` provides a balance between performance and resource conservation. See [the AWS documentation](https://docs.aws.amazon.com/emr/latest/ManagementGuide/managed-scaling-allocation-strategy-optimized.html#managed-scaling-allocation-strategy-optimized-getting-started) for more details. Required when `scalingStrategy` is set to `ADVANCED`. Valid values: `1`, `25`, `50`, `75`, `100`.
   late final pulumi.Output<int?> utilizationPerformanceIndex;
 
@@ -277,16 +283,27 @@ class ManagedScalingPolicy extends pulumi.CustomResource {
     ManagedScalingPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/managedScalingPolicy:ManagedScalingPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emr/managedScalingPolicy:ManagedScalingPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>('computeLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedScalingPolicyComputeLimit>(guardedValue, (value) => ManagedScalingPolicyComputeLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>(
+      'computeLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagedScalingPolicyComputeLimit.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     scalingStrategy = registerOutput<String?>('scalingStrategy');
-    utilizationPerformanceIndex = registerOutput<int?>('utilizationPerformanceIndex');
+    utilizationPerformanceIndex = registerOutput<int?>(
+      'utilizationPerformanceIndex',
+    );
   }
 
   /// Gets an existing [ManagedScalingPolicy] resource's state with the given [name] and [id].
@@ -308,16 +325,27 @@ class ManagedScalingPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/managedScalingPolicy:ManagedScalingPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emr/managedScalingPolicy:ManagedScalingPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>('computeLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedScalingPolicyComputeLimit>(guardedValue, (value) => ManagedScalingPolicyComputeLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>(
+      'computeLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagedScalingPolicyComputeLimit.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     scalingStrategy = registerOutput<String?>('scalingStrategy');
-    utilizationPerformanceIndex = registerOutput<int?>('utilizationPerformanceIndex');
+    utilizationPerformanceIndex = registerOutput<int?>(
+      'utilizationPerformanceIndex',
+    );
   }
 
   /// Creates a typed reference to an existing [ManagedScalingPolicy] resource.
@@ -330,9 +358,20 @@ class ManagedScalingPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>('computeLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedScalingPolicyComputeLimit>(guardedValue, (value) => ManagedScalingPolicyComputeLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    computeLimits = registerOutput<List<ManagedScalingPolicyComputeLimit>>(
+      'computeLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ManagedScalingPolicyComputeLimit.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     scalingStrategy = registerOutput<String?>('scalingStrategy');
-    utilizationPerformanceIndex = registerOutput<int?>('utilizationPerformanceIndex');
+    utilizationPerformanceIndex = registerOutput<int?>(
+      'utilizationPerformanceIndex',
+    );
   }
 }

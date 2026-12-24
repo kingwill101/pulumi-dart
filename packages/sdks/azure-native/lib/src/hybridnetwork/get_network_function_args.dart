@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkFunction.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_network_function_args_doc}
-class GetNetworkFunctionArgs {
+class const GetNetworkFunctionArgs({
   /// The name of the network function resource.
-  final pulumi.Input<String> networkFunctionName;
+  required final pulumi.Input<String> networkFunctionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkFunctionArgs].
-  /// [networkFunctionName] The name of the network function resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkFunctionArgs({
-    required this.networkFunctionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkFunctionName': networkFunctionName,
@@ -27,10 +20,16 @@ class GetNetworkFunctionArgs {
     };
   }
 
-  factory GetNetworkFunctionArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkFunctionArgs(
-      networkFunctionName: pulumi.Input.fromValue(map['networkFunctionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkFunctionName: pulumi.decodeInput(
+        map['networkFunctionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

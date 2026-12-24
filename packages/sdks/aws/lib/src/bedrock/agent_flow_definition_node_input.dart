@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeInput {
+class const AgentFlowDefinitionNodeInput({
   /// How input data flows between iterations in a DoWhile loop.
-  final pulumi.Input<String?>? category;
+  final pulumi.Input<String?>? category,
+
   /// Expression that formats the input for the node. For an explanation of how to create expressions, see [Expressions in Prompt flows in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-expressions.html).
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// Name for the flow.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Data type of the output. If the output doesn't match this type at runtime, a validation error is thrown.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AgentFlowDefinitionNodeInput].
-  /// [category] How input data flows between iterations in a DoWhile loop.
-  /// [expression] Expression that formats the input for the node. For an explanation of how to create expressions, see [Expressions in Prompt flows in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-expressions.html).
-  /// [name] Name for the flow.
-  /// [type] Data type of the output. If the output doesn't match this type at runtime, a validation error is thrown.
-  const AgentFlowDefinitionNodeInput({
-    this.category,
-    required this.expression,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': ?category,
@@ -35,12 +26,15 @@ class AgentFlowDefinitionNodeInput {
     };
   }
 
-  factory AgentFlowDefinitionNodeInput.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeInput(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

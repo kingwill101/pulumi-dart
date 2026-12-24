@@ -6,25 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DatasetVersion.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_dataset_version_args_doc}
-class DatasetVersionArgs {
-  final pulumi.Input<String> datasetId;
+class const DatasetVersionArgs({
+  required final pulumi.Input<String> datasetId,
+
   /// Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  final pulumi.Input<String?>? etag;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [DatasetVersionArgs].
-  /// [datasetId] Required.
-  /// [etag] Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  /// [location] Optional.
-  /// [project] Optional.
-  const DatasetVersionArgs({
-    required this.datasetId,
-    this.etag,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? etag,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -34,12 +23,15 @@ class DatasetVersionArgs {
     };
   }
 
-  factory DatasetVersionArgs.fromMap(Map<String, dynamic> map) {
-    return DatasetVersionArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

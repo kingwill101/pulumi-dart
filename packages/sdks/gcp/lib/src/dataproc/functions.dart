@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_autoscaling_policy_iam_policy_args.dart';
 import 'get_autoscaling_policy_iam_policy_result.dart';
 import 'get_cluster_iam_policy_args.dart';
@@ -149,15 +150,18 @@ Future<GetAutoscalingPolicyIamPolicyResult> getAutoscalingPolicyIamPolicy(
   return GetAutoscalingPolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAutoscalingPolicyIamPolicyResult> getAutoscalingPolicyIamPolicyOutput(
+pulumi.Output<GetAutoscalingPolicyIamPolicyResult>
+getAutoscalingPolicyIamPolicyOutput(
   GetAutoscalingPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getAutoscalingPolicyIamPolicy:getAutoscalingPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoscalingPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getAutoscalingPolicyIamPolicy:getAutoscalingPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoscalingPolicyIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Dataproc cluster.
@@ -289,11 +293,13 @@ pulumi.Output<GetClusterIamPolicyResult> getClusterIamPolicyOutput(
   GetClusterIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getClusterIamPolicy:getClusterIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getClusterIamPolicy:getClusterIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Dataproc job.
@@ -425,11 +431,13 @@ pulumi.Output<GetJobIamPolicyResult> getJobIamPolicyOutput(
   GetJobIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getJobIamPolicy:getJobIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getJobIamPolicy:getJobIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for database
@@ -572,15 +580,18 @@ Future<GetMetastoreDatabaseIamPolicyResult> getMetastoreDatabaseIamPolicy(
   return GetMetastoreDatabaseIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetMetastoreDatabaseIamPolicyResult> getMetastoreDatabaseIamPolicyOutput(
+pulumi.Output<GetMetastoreDatabaseIamPolicyResult>
+getMetastoreDatabaseIamPolicyOutput(
   GetMetastoreDatabaseIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getMetastoreDatabaseIamPolicy:getMetastoreDatabaseIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetastoreDatabaseIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getMetastoreDatabaseIamPolicy:getMetastoreDatabaseIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetastoreDatabaseIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for federation
@@ -716,15 +727,18 @@ Future<GetMetastoreFederationIamPolicyResult> getMetastoreFederationIamPolicy(
   return GetMetastoreFederationIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetMetastoreFederationIamPolicyResult> getMetastoreFederationIamPolicyOutput(
+pulumi.Output<GetMetastoreFederationIamPolicyResult>
+getMetastoreFederationIamPolicyOutput(
   GetMetastoreFederationIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getMetastoreFederationIamPolicy:getMetastoreFederationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetastoreFederationIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getMetastoreFederationIamPolicy:getMetastoreFederationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetastoreFederationIamPolicyResult.fromMap);
 }
 
 /// Get a Dataproc Metastore service from Google Cloud by its id and location.
@@ -856,11 +870,13 @@ pulumi.Output<GetMetastoreServiceResult> getMetastoreServiceOutput(
   GetMetastoreServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getMetastoreService:getMetastoreService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetastoreServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getMetastoreService:getMetastoreService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetastoreServiceResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for service
@@ -996,15 +1012,18 @@ Future<GetMetastoreServiceIamPolicyResult> getMetastoreServiceIamPolicy(
   return GetMetastoreServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetMetastoreServiceIamPolicyResult> getMetastoreServiceIamPolicyOutput(
+pulumi.Output<GetMetastoreServiceIamPolicyResult>
+getMetastoreServiceIamPolicyOutput(
   GetMetastoreServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getMetastoreServiceIamPolicy:getMetastoreServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetastoreServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getMetastoreServiceIamPolicy:getMetastoreServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetastoreServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for table
@@ -1154,13 +1173,16 @@ Future<GetMetastoreTableIamPolicyResult> getMetastoreTableIamPolicy(
   return GetMetastoreTableIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetMetastoreTableIamPolicyResult> getMetastoreTableIamPolicyOutput(
+pulumi.Output<GetMetastoreTableIamPolicyResult>
+getMetastoreTableIamPolicyOutput(
   GetMetastoreTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataproc/getMetastoreTableIamPolicy:getMetastoreTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetastoreTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataproc/getMetastoreTableIamPolicy:getMetastoreTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetastoreTableIamPolicyResult.fromMap);
 }

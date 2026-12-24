@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinuxVirtualMachineAdditionalCapabilities {
+class const LinuxVirtualMachineAdditionalCapabilities({
   /// Whether to enable the hibernation capability or not.
-  final pulumi.Input<bool?>? hibernationEnabled;
+  final pulumi.Input<bool?>? hibernationEnabled,
+
   /// Should the capacity to enable Data Disks of the `UltraSSD_LRS` storage account type be supported on this Virtual Machine? Defaults to `false`.
-  final pulumi.Input<bool?>? ultraSsdEnabled;
-
-  /// Creates a new [LinuxVirtualMachineAdditionalCapabilities].
-  /// [hibernationEnabled] Whether to enable the hibernation capability or not.
-  /// [ultraSsdEnabled] Should the capacity to enable Data Disks of the `UltraSSD_LRS` storage account type be supported on this Virtual Machine? Defaults to `false`.
-  const LinuxVirtualMachineAdditionalCapabilities({
-    this.hibernationEnabled,
-    this.ultraSsdEnabled,
-  });
-
+  final pulumi.Input<bool?>? ultraSsdEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hibernationEnabled': ?hibernationEnabled,
@@ -23,10 +16,16 @@ class LinuxVirtualMachineAdditionalCapabilities {
     };
   }
 
-  factory LinuxVirtualMachineAdditionalCapabilities.fromMap(Map<String, dynamic> map) {
-    return LinuxVirtualMachineAdditionalCapabilities(
-      hibernationEnabled: (() { final guardedValue = map['hibernationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ultraSsdEnabled: (() { final guardedValue = map['ultraSsdEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hibernationEnabled: pulumi.decodeOptionalInput(
+        map['hibernationEnabled'],
+        pulumi.decodeBool,
+      ),
+      ultraSsdEnabled: pulumi.decodeOptionalInput(
+        map['ultraSsdEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum RequestBodyOperator implements pulumi.PulumiEnum<String> {
+enum RequestBodyOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   equal("Equal"),
   contains("Contains"),
@@ -13,16 +14,17 @@ enum RequestBodyOperator implements pulumi.PulumiEnum<String> {
   greaterThanOrEqual("GreaterThanOrEqual"),
   regEx("RegEx");
 
-  const RequestBodyOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RequestBodyOperator fromValue(String value) {
-    for (final item in RequestBodyOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RequestBodyOperator value: $value');
-  }
+  static RequestBodyOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    "LessThan" => .lessThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThan" => .greaterThan,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "RegEx" => .regEx,
+    _ => throw ArgumentError('Unknown RequestBodyOperator value: $value'),
+  };
 }

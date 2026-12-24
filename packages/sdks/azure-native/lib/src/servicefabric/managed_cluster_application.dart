@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_upgrade_policy_response.dart';
 import 'application_user_assigned_identity_response.dart';
 import 'managed_cluster_application_args.dart';
@@ -576,26 +577,38 @@ import 'system_data_response.dart';
 class ManagedClusterApplication extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Describes the managed identities for an Azure resource.
   late final pulumi.Output<ManagedIdentityResponse?> identity;
+
   /// Resource location depends on the parent resource.
   late final pulumi.Output<String?> location;
+
   /// List of user assigned identities for the application, each mapped to a friendly name.
-  late final pulumi.Output<List<ApplicationUserAssignedIdentityResponse>?> managedIdentities;
+  late final pulumi.Output<List<ApplicationUserAssignedIdentityResponse>?>
+  managedIdentities;
+
   /// Azure resource name.
   late final pulumi.Output<String> name;
+
   /// List of application parameters with overridden values from their default values specified in the application manifest.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The current deployment or provisioning state, which only appears in the response
   late final pulumi.Output<String> provisioningState;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Azure resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Azure resource type.
   late final pulumi.Output<String> type;
+
   /// Describes the policy for a monitored application upgrade.
   late final pulumi.Output<ApplicationUpgradePolicyResponse?> upgradePolicy;
+
   /// The version of the application type as defined in the application manifest.
   /// This name must be the full Arm Resource ID for the referenced application type version.
   late final pulumi.Output<String?> version;
@@ -609,22 +622,58 @@ class ManagedClusterApplication extends pulumi.CustomResource {
     ManagedClusterApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicefabric:ManagedClusterApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicefabric:ManagedClusterApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    managedIdentities = registerOutput<List<ApplicationUserAssignedIdentityResponse>?>('managedIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationUserAssignedIdentityResponse>(guardedValue, (value) => ApplicationUserAssignedIdentityResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managedIdentities =
+        registerOutput<List<ApplicationUserAssignedIdentityResponse>?>(
+          'managedIdentities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationUserAssignedIdentityResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    upgradePolicy = registerOutput<ApplicationUpgradePolicyResponse?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationUpgradePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<ApplicationUpgradePolicyResponse?>(
+      'upgradePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationUpgradePolicyResponse.fromMap,
+      ),
+    );
     version = registerOutput<String?>('version');
   }
 
@@ -638,16 +687,52 @@ class ManagedClusterApplication extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<ManagedIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    managedIdentities = registerOutput<List<ApplicationUserAssignedIdentityResponse>?>('managedIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationUserAssignedIdentityResponse>(guardedValue, (value) => ApplicationUserAssignedIdentityResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    managedIdentities =
+        registerOutput<List<ApplicationUserAssignedIdentityResponse>?>(
+          'managedIdentities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationUserAssignedIdentityResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    upgradePolicy = registerOutput<ApplicationUpgradePolicyResponse?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationUpgradePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<ApplicationUpgradePolicyResponse?>(
+      'upgradePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationUpgradePolicyResponse.fromMap,
+      ),
+    );
     version = registerOutput<String?>('version');
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataScan.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_data_scan_args_doc}
-class GetDataScanArgs {
-  final pulumi.Input<String> dataScanId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetDataScanArgs].
-  /// [dataScanId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  const GetDataScanArgs({
-    required this.dataScanId,
-    required this.location,
-    this.project,
-    this.view,
-  });
-
+class const GetDataScanArgs({
+  required final pulumi.Input<String> dataScanId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataScanId': dataScanId,
@@ -33,12 +21,12 @@ class GetDataScanArgs {
     };
   }
 
-  factory GetDataScanArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataScanArgs(
-      dataScanId: pulumi.Input.fromValue(map['dataScanId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataScanId: pulumi.decodeInput(map['dataScanId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

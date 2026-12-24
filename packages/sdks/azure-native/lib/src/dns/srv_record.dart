@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An SRV record.
-class SrvRecord {
+class const SrvRecord({
   /// The port value for this SRV record.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The priority value for this SRV record.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// The target domain name for this SRV record.
-  final pulumi.Input<String?>? target;
+  final pulumi.Input<String?>? target,
+
   /// The weight value for this SRV record.
-  final pulumi.Input<int?>? weight;
-
-  /// Creates a new [SrvRecord].
-  /// [port] The port value for this SRV record.
-  /// [priority] The priority value for this SRV record.
-  /// [target] The target domain name for this SRV record.
-  /// [weight] The weight value for this SRV record.
-  const SrvRecord({
-    this.port,
-    this.priority,
-    this.target,
-    this.weight,
-  });
-
+  final pulumi.Input<int?>? weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': ?port,
@@ -34,12 +25,12 @@ class SrvRecord {
     };
   }
 
-  factory SrvRecord.fromMap(Map<String, dynamic> map) {
-    return SrvRecord(
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      weight: (() { final guardedValue = map['weight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      weight: pulumi.decodeOptionalInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

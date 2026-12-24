@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadDiskTargetEnvironment {
+class const RestoreWorkloadDiskTargetEnvironment({
   /// Required. Target project for the disk.
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// If true, use the BackupDR P4SA credentials for same-project restores. Default is false.
-  final pulumi.Input<bool?>? useProjectServiceAccount;
+  final pulumi.Input<bool?>? useProjectServiceAccount,
+
   /// Required. Target zone for the disk.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [RestoreWorkloadDiskTargetEnvironment].
-  /// [project] Required. Target project for the disk.
-  /// [useProjectServiceAccount] If true, use the BackupDR P4SA credentials for same-project restores. Default is false.
-  /// [zone] Required. Target zone for the disk.
-  const RestoreWorkloadDiskTargetEnvironment({
-    required this.project,
-    this.useProjectServiceAccount,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': project,
@@ -28,11 +20,14 @@ class RestoreWorkloadDiskTargetEnvironment {
     };
   }
 
-  factory RestoreWorkloadDiskTargetEnvironment.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadDiskTargetEnvironment(
-      project: pulumi.Input.fromValue(map['project'] as String),
-      useProjectServiceAccount: (() { final guardedValue = map['useProjectServiceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      useProjectServiceAccount: pulumi.decodeOptionalInput(
+        map['useProjectServiceAccount'],
+        pulumi.decodeBool,
+      ),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The protocol used by this TargetServer.
-enum TargetServerProtocol implements pulumi.PulumiEnum<String> {
+enum TargetServerProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   protocolUnspecified("PROTOCOL_UNSPECIFIED"),
   http("HTTP"),
   http2("HTTP2"),
@@ -9,16 +10,13 @@ enum TargetServerProtocol implements pulumi.PulumiEnum<String> {
   grpc("GRPC"),
   externalCallout("EXTERNAL_CALLOUT");
 
-  const TargetServerProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TargetServerProtocol fromValue(String value) {
-    for (final item in TargetServerProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TargetServerProtocol value: $value');
-  }
+  static TargetServerProtocol fromValue(String value) => switch (value) {
+    "PROTOCOL_UNSPECIFIED" => .protocolUnspecified,
+    "HTTP" => .http,
+    "HTTP2" => .http2,
+    "GRPC_TARGET" => .grpcTarget,
+    "GRPC" => .grpc,
+    "EXTERNAL_CALLOUT" => .externalCallout,
+    _ => throw ArgumentError('Unknown TargetServerProtocol value: $value'),
+  };
 }

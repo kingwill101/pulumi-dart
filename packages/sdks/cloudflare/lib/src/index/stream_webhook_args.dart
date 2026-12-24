@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StreamWebhook.
 /// {@endtemplate}
 /// {@macro pulumi_index_stream_webhook_stream_webhook_args_doc}
-class StreamWebhookArgs {
+class const StreamWebhookArgs({
   /// The account identifier tag.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The URL where webhooks will be sent.
-  final pulumi.Input<String?>? notificationUrl;
-
-  /// Creates a new [StreamWebhookArgs].
-  /// [accountId] The account identifier tag.
-  /// [notificationUrl] The URL where webhooks will be sent.
-  const StreamWebhookArgs({
-    required this.accountId,
-    this.notificationUrl,
-  });
-
+  final pulumi.Input<String?>? notificationUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -27,10 +20,13 @@ class StreamWebhookArgs {
     };
   }
 
-  factory StreamWebhookArgs.fromMap(Map<String, dynamic> map) {
-    return StreamWebhookArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      notificationUrl: (() { final guardedValue = map['notificationUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      notificationUrl: pulumi.decodeOptionalInput(
+        map['notificationUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

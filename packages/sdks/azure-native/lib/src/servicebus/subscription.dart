@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'message_count_details_response.dart';
 import 'sbclient_affine_properties_response.dart';
 import 'subscription_args.dart';
@@ -171,52 +172,77 @@ import 'system_data_response.dart';
 class Subscription extends pulumi.CustomResource {
   /// Last time there was a receive request to this subscription.
   late final pulumi.Output<String> accessedAt;
+
   /// ISO 8061 timeSpan idle interval after which the topic is automatically deleted. The minimum duration is 5 minutes.
   late final pulumi.Output<String?> autoDeleteOnIdle;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Properties specific to client affine subscriptions.
-  late final pulumi.Output<SBClientAffinePropertiesResponse?> clientAffineProperties;
+  late final pulumi.Output<SBClientAffinePropertiesResponse?>
+  clientAffineProperties;
+
   /// Message count details
   late final pulumi.Output<MessageCountDetailsResponse> countDetails;
+
   /// Exact time the message was created.
   late final pulumi.Output<String> createdAt;
+
   /// Value that indicates whether a subscription has dead letter support on filter evaluation exceptions.
   late final pulumi.Output<bool?> deadLetteringOnFilterEvaluationExceptions;
+
   /// Value that indicates whether a subscription has dead letter support when a message expires.
   late final pulumi.Output<bool?> deadLetteringOnMessageExpiration;
+
   /// ISO 8061 Default message timespan to live value. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself.
   late final pulumi.Output<String?> defaultMessageTimeToLive;
+
   /// ISO 8601 timeSpan structure that defines the duration of the duplicate detection history. The default value is 10 minutes.
   late final pulumi.Output<String?> duplicateDetectionHistoryTimeWindow;
+
   /// Value that indicates whether server-side batched operations are enabled.
   late final pulumi.Output<bool?> enableBatchedOperations;
+
   /// Queue/Topic name to forward the Dead Letter message
   late final pulumi.Output<String?> forwardDeadLetteredMessagesTo;
+
   /// Queue/Topic name to forward the messages
   late final pulumi.Output<String?> forwardTo;
+
   /// Value that indicates whether the subscription has an affinity to the client id.
   late final pulumi.Output<bool?> isClientAffine;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// ISO 8061 lock duration timespan for the subscription. The default value is 1 minute.
   late final pulumi.Output<String?> lockDuration;
+
   /// Number of maximum deliveries.
   late final pulumi.Output<int?> maxDeliveryCount;
+
   /// Number of messages.
   late final pulumi.Output<double> messageCount;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Value indicating if a subscription supports the concept of sessions.
   late final pulumi.Output<bool?> requiresSession;
+
   /// Enumerates the possible values for the status of a messaging entity.
   late final pulumi.Output<String?> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The exact time the message was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Gets and Sets Metadata of User.
   late final pulumi.Output<String?> userMetadata;
 
@@ -229,23 +255,43 @@ class Subscription extends pulumi.CustomResource {
     SubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicebus:Subscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicebus:Subscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessedAt = registerOutput<String>('accessedAt');
     autoDeleteOnIdle = registerOutput<String?>('autoDeleteOnIdle');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clientAffineProperties = registerOutput<SBClientAffinePropertiesResponse?>('clientAffineProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SBClientAffinePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    countDetails = registerOutput<MessageCountDetailsResponse>('countDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MessageCountDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientAffineProperties = registerOutput<SBClientAffinePropertiesResponse?>(
+      'clientAffineProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SBClientAffinePropertiesResponse.fromMap,
+      ),
+    );
+    countDetails = registerOutput<MessageCountDetailsResponse>(
+      'countDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MessageCountDetailsResponse.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    deadLetteringOnFilterEvaluationExceptions = registerOutput<bool?>('deadLetteringOnFilterEvaluationExceptions');
-    deadLetteringOnMessageExpiration = registerOutput<bool?>('deadLetteringOnMessageExpiration');
-    defaultMessageTimeToLive = registerOutput<String?>('defaultMessageTimeToLive');
-    duplicateDetectionHistoryTimeWindow = registerOutput<String?>('duplicateDetectionHistoryTimeWindow');
+    deadLetteringOnFilterEvaluationExceptions = registerOutput<bool?>(
+      'deadLetteringOnFilterEvaluationExceptions',
+    );
+    deadLetteringOnMessageExpiration = registerOutput<bool?>(
+      'deadLetteringOnMessageExpiration',
+    );
+    defaultMessageTimeToLive = registerOutput<String?>(
+      'defaultMessageTimeToLive',
+    );
+    duplicateDetectionHistoryTimeWindow = registerOutput<String?>(
+      'duplicateDetectionHistoryTimeWindow',
+    );
     enableBatchedOperations = registerOutput<bool?>('enableBatchedOperations');
-    forwardDeadLetteredMessagesTo = registerOutput<String?>('forwardDeadLetteredMessagesTo');
+    forwardDeadLetteredMessagesTo = registerOutput<String?>(
+      'forwardDeadLetteredMessagesTo',
+    );
     forwardTo = registerOutput<String?>('forwardTo');
     isClientAffine = registerOutput<bool?>('isClientAffine');
     location = registerOutput<String>('location');
@@ -255,7 +301,11 @@ class Subscription extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     requiresSession = registerOutput<bool?>('requiresSession');
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     userMetadata = registerOutput<String?>('userMetadata');
@@ -273,25 +323,49 @@ class Subscription extends pulumi.CustomResource {
     accessedAt = registerOutput<String>('accessedAt');
     autoDeleteOnIdle = registerOutput<String?>('autoDeleteOnIdle');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clientAffineProperties = registerOutput<SBClientAffinePropertiesResponse?>('clientAffineProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SBClientAffinePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    countDetails = registerOutput<MessageCountDetailsResponse>('countDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MessageCountDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientAffineProperties = registerOutput<SBClientAffinePropertiesResponse?>(
+      'clientAffineProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SBClientAffinePropertiesResponse.fromMap,
+      ),
+    );
+    countDetails = registerOutput<MessageCountDetailsResponse>(
+      'countDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MessageCountDetailsResponse.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    deadLetteringOnFilterEvaluationExceptions = registerOutput<bool?>('deadLetteringOnFilterEvaluationExceptions');
-    deadLetteringOnMessageExpiration = registerOutput<bool?>('deadLetteringOnMessageExpiration');
-    defaultMessageTimeToLive = registerOutput<String?>('defaultMessageTimeToLive');
-    duplicateDetectionHistoryTimeWindow = registerOutput<String?>('duplicateDetectionHistoryTimeWindow');
+    deadLetteringOnFilterEvaluationExceptions = registerOutput<bool?>(
+      'deadLetteringOnFilterEvaluationExceptions',
+    );
+    deadLetteringOnMessageExpiration = registerOutput<bool?>(
+      'deadLetteringOnMessageExpiration',
+    );
+    defaultMessageTimeToLive = registerOutput<String?>(
+      'defaultMessageTimeToLive',
+    );
+    duplicateDetectionHistoryTimeWindow = registerOutput<String?>(
+      'duplicateDetectionHistoryTimeWindow',
+    );
     enableBatchedOperations = registerOutput<bool?>('enableBatchedOperations');
-    forwardDeadLetteredMessagesTo = registerOutput<String?>('forwardDeadLetteredMessagesTo');
+    forwardDeadLetteredMessagesTo = registerOutput<String?>(
+      'forwardDeadLetteredMessagesTo',
+    );
     forwardTo = registerOutput<String?>('forwardTo');
     isClientAffine = registerOutput<bool?>('isClientAffine');
     location = registerOutput<String>('location');
     lockDuration = registerOutput<String?>('lockDuration');
     maxDeliveryCount = registerOutput<int?>('maxDeliveryCount');
     messageCount = registerOutput<double>('messageCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     requiresSession = registerOutput<bool?>('requiresSession');
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     userMetadata = registerOutput<String?>('userMetadata');

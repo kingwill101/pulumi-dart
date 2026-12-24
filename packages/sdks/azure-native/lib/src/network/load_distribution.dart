@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The load distribution policy for this rule.
-enum LoadDistribution implements pulumi.PulumiEnum<String> {
+enum LoadDistribution(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("Default"),
   valueSourceIP("SourceIP"),
   valueSourceIPProtocol("SourceIPProtocol");
 
-  const LoadDistribution(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LoadDistribution fromValue(String value) {
-    for (final item in LoadDistribution.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LoadDistribution value: $value');
-  }
+  static LoadDistribution fromValue(String value) => switch (value) {
+    "Default" => .valueDefault,
+    "SourceIP" => .valueSourceIP,
+    "SourceIPProtocol" => .valueSourceIPProtocol,
+    _ => throw ArgumentError('Unknown LoadDistribution value: $value'),
+  };
 }

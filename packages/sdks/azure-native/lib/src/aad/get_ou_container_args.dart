@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOuContainer.
 /// {@endtemplate}
 /// {@macro pulumi_aad_get_ou_container_args_doc}
-class GetOuContainerArgs {
+class const GetOuContainerArgs({
   /// The name of the domain service.
-  final pulumi.Input<String> domainServiceName;
+  required final pulumi.Input<String> domainServiceName,
+
   /// The name of the OuContainer.
-  final pulumi.Input<String> ouContainerName;
+  required final pulumi.Input<String> ouContainerName,
+
   /// The name of the resource group within the user's subscription. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOuContainerArgs].
-  /// [domainServiceName] The name of the domain service.
-  /// [ouContainerName] The name of the OuContainer.
-  /// [resourceGroupName] The name of the resource group within the user's subscription. The name is case insensitive.
-  const GetOuContainerArgs({
-    required this.domainServiceName,
-    required this.ouContainerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainServiceName': domainServiceName,
@@ -32,11 +24,20 @@ class GetOuContainerArgs {
     };
   }
 
-  factory GetOuContainerArgs.fromMap(Map<String, dynamic> map) {
-    return GetOuContainerArgs(
-      domainServiceName: pulumi.Input.fromValue(map['domainServiceName'] as String),
-      ouContainerName: pulumi.Input.fromValue(map['ouContainerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainServiceName: pulumi.decodeInput(
+        map['domainServiceName'],
+        pulumi.decodeString,
+      ),
+      ouContainerName: pulumi.decodeInput(
+        map['ouContainerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

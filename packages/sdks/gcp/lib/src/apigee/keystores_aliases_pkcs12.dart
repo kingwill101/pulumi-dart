@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'keystores_aliases_pkcs12_args.dart';
 import 'keystores_aliases_pkcs12_certs_info.dart';
 import 'keystores_aliases_pkcs12_state.dart';
@@ -29,9 +30,11 @@ import 'keystores_aliases_pkcs12_state.dart';
 class KeystoresAliasesPkcs12 extends pulumi.CustomResource {
   /// Alias Name
   late final pulumi.Output<String> alias;
+
   /// Chain of certificates under this alias.
   /// Structure is documented below.
   late final pulumi.Output<List<KeystoresAliasesPkcs12CertsInfo>> certsInfos;
+
   /// (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -41,18 +44,25 @@ class KeystoresAliasesPkcs12 extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> deletionPolicy;
+
   /// Environment associated with the alias
   late final pulumi.Output<String> environment;
+
   /// PKCS12 file content
   late final pulumi.Output<String> file;
+
   /// Hash of the pkcs file
   late final pulumi.Output<String> filehash;
+
   /// Keystore Name
   late final pulumi.Output<String> keystore;
+
   /// Organization ID associated with the alias, without organization/ prefix
   late final pulumi.Output<String> orgId;
+
   /// Password for the PKCS12 file if it's encrypted
   late final pulumi.Output<String> password;
+
   /// Optional.Type of Alias
   late final pulumi.Output<String> type;
 
@@ -65,13 +75,22 @@ class KeystoresAliasesPkcs12 extends pulumi.CustomResource {
     KeystoresAliasesPkcs12Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/keystoresAliasesPkcs12:KeystoresAliasesPkcs12',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/keystoresAliasesPkcs12:KeystoresAliasesPkcs12',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     alias = registerOutput<String>('alias');
-    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesPkcs12CertsInfo>(guardedValue, (value) => KeystoresAliasesPkcs12CertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesPkcs12CertsInfo.fromMap,
+        ),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     environment = registerOutput<String>('environment');
     file = registerOutput<String>('file');
@@ -101,13 +120,22 @@ class KeystoresAliasesPkcs12 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/keystoresAliasesPkcs12:KeystoresAliasesPkcs12',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/keystoresAliasesPkcs12:KeystoresAliasesPkcs12',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alias = registerOutput<String>('alias');
-    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesPkcs12CertsInfo>(guardedValue, (value) => KeystoresAliasesPkcs12CertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesPkcs12CertsInfo.fromMap,
+        ),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     environment = registerOutput<String>('environment');
     file = registerOutput<String>('file');
@@ -128,7 +156,16 @@ class KeystoresAliasesPkcs12 extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     alias = registerOutput<String>('alias');
-    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>('certsInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeystoresAliasesPkcs12CertsInfo>(guardedValue, (value) => KeystoresAliasesPkcs12CertsInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    certsInfos = registerOutput<List<KeystoresAliasesPkcs12CertsInfo>>(
+      'certsInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          KeystoresAliasesPkcs12CertsInfo.fromMap,
+        ),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     environment = registerOutput<String>('environment');
     file = registerOutput<String>('file');

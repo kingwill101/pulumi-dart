@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSigningJobSignedObjectS3 {
-  final pulumi.Input<String> bucket;
-  final pulumi.Input<String> key;
-
-  /// Creates a new [GetSigningJobSignedObjectS3].
-  /// [bucket] Required.
-  /// [key] Required.
-  const GetSigningJobSignedObjectS3({
-    required this.bucket,
-    required this.key,
-  });
-
+class const GetSigningJobSignedObjectS3({
+  required final pulumi.Input<String> bucket,
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': bucket,
-      'key': key,
-    };
+    return <String, dynamic>{'bucket': bucket, 'key': key};
   }
 
-  factory GetSigningJobSignedObjectS3.fromMap(Map<String, dynamic> map) {
-    return GetSigningJobSignedObjectS3(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
     );
   }
 }

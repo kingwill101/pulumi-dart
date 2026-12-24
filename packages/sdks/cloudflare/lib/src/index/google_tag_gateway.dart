@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_tag_gateway_args.dart';
 import 'google_tag_gateway_state.dart';
 
@@ -158,14 +159,19 @@ import 'google_tag_gateway_state.dart';
 class GoogleTagGateway extends pulumi.CustomResource {
   /// Enables or disables Google Tag Gateway for this zone.
   late final pulumi.Output<bool> enabled;
+
   /// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
   late final pulumi.Output<String> endpoint;
+
   /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
   late final pulumi.Output<bool> hideOriginalIp;
+
   /// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
   late final pulumi.Output<String> measurementId;
+
   /// Set up the associated Google Tag on the zone automatically when enabled.
   late final pulumi.Output<bool?> setUpTag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -178,11 +184,11 @@ class GoogleTagGateway extends pulumi.CustomResource {
     GoogleTagGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/googleTagGateway:GoogleTagGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/googleTagGateway:GoogleTagGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     endpoint = registerOutput<String>('endpoint');
     hideOriginalIp = registerOutput<bool>('hideOriginalIp');
@@ -210,11 +216,11 @@ class GoogleTagGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/googleTagGateway:GoogleTagGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/googleTagGateway:GoogleTagGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     endpoint = registerOutput<String>('endpoint');
     hideOriginalIp = registerOutput<bool>('hideOriginalIp');

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Policy resources.
-class PolicyState {
+class const PolicyState({
   /// JSON-formatted IAM policy to attach to the specified private CA resource.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the private CA to associate with the policy.
-  final pulumi.Input<String?>? resourceArn;
-
-  /// Creates a new [PolicyState].
-  /// [policy] JSON-formatted IAM policy to attach to the specified private CA resource.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the private CA to associate with the policy.
-  const PolicyState({
-    this.policy,
-    this.region,
-    this.resourceArn,
-  });
-
+  final pulumi.Input<String?>? resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,
@@ -29,11 +21,14 @@ class PolicyState {
     };
   }
 
-  factory PolicyState.fromMap(Map<String, dynamic> map) {
-    return PolicyState(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

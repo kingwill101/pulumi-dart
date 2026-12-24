@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText {
+class const AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText({
   /// Maximum number of tokens to return in the response.
-  final pulumi.Input<int?>? maxTokens;
+  final pulumi.Input<int?>? maxTokens,
+
   /// List of strings that define sequences after which the model stops generating.
-  final pulumi.Input<List<String>?>? stopSequences;
+  final pulumi.Input<List<String>?>? stopSequences,
+
   /// Controls the randomness of the response. Choose a lower value for more predictable outputs and a higher value for more surprising outputs.
-  final pulumi.Input<double?>? temperature;
+  final pulumi.Input<double?>? temperature,
+
   /// Percentage of most-likely candidates that the model considers for the next token.
-  final pulumi.Input<double?>? topP;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText].
-  /// [maxTokens] Maximum number of tokens to return in the response.
-  /// [stopSequences] List of strings that define sequences after which the model stops generating.
-  /// [temperature] Controls the randomness of the response. Choose a lower value for more predictable outputs and a higher value for more surprising outputs.
-  /// [topP] Percentage of most-likely candidates that the model considers for the next token.
-  const AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText({
-    this.maxTokens,
-    this.stopSequences,
-    this.temperature,
-    this.topP,
-  });
-
+  final pulumi.Input<double?>? topP,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxTokens': ?maxTokens,
@@ -33,12 +24,18 @@ class AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferen
     };
   }
 
-  factory AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationInlineInferenceConfigurationText(
-      maxTokens: (() { final guardedValue = map['maxTokens']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      stopSequences: (() { final guardedValue = map['stopSequences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      temperature: (() { final guardedValue = map['temperature']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      topP: (() { final guardedValue = map['topP']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxTokens: pulumi.decodeOptionalInput(map['maxTokens'], pulumi.decodeInt),
+      stopSequences: pulumi.decodeOptionalInput(
+        map['stopSequences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      temperature: pulumi.decodeOptionalInput(
+        map['temperature'],
+        pulumi.decodeNumber,
+      ),
+      topP: pulumi.decodeOptionalInput(map['topP'], pulumi.decodeNumber),
     );
   }
 }

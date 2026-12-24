@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_storagesync_get_server_endpoint_args_doc}
-class GetServerEndpointArgs {
+class const GetServerEndpointArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Server Endpoint object.
-  final pulumi.Input<String> serverEndpointName;
+  required final pulumi.Input<String> serverEndpointName,
+
   /// Name of Storage Sync Service resource.
-  final pulumi.Input<String> storageSyncServiceName;
+  required final pulumi.Input<String> storageSyncServiceName,
+
   /// Name of Sync Group resource.
-  final pulumi.Input<String> syncGroupName;
-
-  /// Creates a new [GetServerEndpointArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverEndpointName] Name of Server Endpoint object.
-  /// [storageSyncServiceName] Name of Storage Sync Service resource.
-  /// [syncGroupName] Name of Sync Group resource.
-  const GetServerEndpointArgs({
-    required this.resourceGroupName,
-    required this.serverEndpointName,
-    required this.storageSyncServiceName,
-    required this.syncGroupName,
-  });
-
+  required final pulumi.Input<String> syncGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -37,12 +28,24 @@ class GetServerEndpointArgs {
     };
   }
 
-  factory GetServerEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerEndpointArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverEndpointName: pulumi.Input.fromValue(map['serverEndpointName'] as String),
-      storageSyncServiceName: pulumi.Input.fromValue(map['storageSyncServiceName'] as String),
-      syncGroupName: pulumi.Input.fromValue(map['syncGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverEndpointName: pulumi.decodeInput(
+        map['serverEndpointName'],
+        pulumi.decodeString,
+      ),
+      storageSyncServiceName: pulumi.decodeInput(
+        map['storageSyncServiceName'],
+        pulumi.decodeString,
+      ),
+      syncGroupName: pulumi.decodeInput(
+        map['syncGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

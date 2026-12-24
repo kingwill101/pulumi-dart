@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedZoneIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dns_v1beta2_get_managed_zone_iam_policy_dns_v1beta2_args_doc}
-class GetManagedZoneIamPolicyDnsV1beta2Args {
-  final pulumi.Input<String> managedZone;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetManagedZoneIamPolicyDnsV1beta2Args].
-  /// [managedZone] Required.
-  /// [project] Optional.
-  const GetManagedZoneIamPolicyDnsV1beta2Args({
-    required this.managedZone,
-    this.project,
-  });
-
+class const GetManagedZoneIamPolicyDnsV1beta2Args({
+  required final pulumi.Input<String> managedZone,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedZone': managedZone,
-      'project': ?project,
-    };
+    return <String, dynamic>{'managedZone': managedZone, 'project': ?project};
   }
 
-  factory GetManagedZoneIamPolicyDnsV1beta2Args.fromMap(Map<String, dynamic> map) {
-    return GetManagedZoneIamPolicyDnsV1beta2Args(
-      managedZone: pulumi.Input.fromValue(map['managedZone'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedZone: pulumi.decodeInput(map['managedZone'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

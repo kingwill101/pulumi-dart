@@ -5,6 +5,7 @@ import 'package_version.dart';
 import 'pubspec_dependencies.dart';
 import 'schema_normalization.dart';
 import 'authored_example_service.dart';
+import '../../infrastructure/dart_cli.dart';
 
 final class ProviderSchema {
   ProviderSchema({
@@ -258,6 +259,32 @@ Future<void> main(List<String> args) async {
       destinationPubspec,
       dependencyConstraints,
     );
+    // Format the whole package in a single dart process so committed SDKs
+    // follow dart format conventions without per-file process spawns.
+    // `pub get` first refreshes the package language version (the formatter
+    // gates Dart 3.13 syntax on the SDK constraint in package_config).
+    final dartCli = DartCli.resolve(environment: providerEnvironment);
+    final pubGet = await dartCli.run(
+      ['pub', 'get'],
+      workingDirectory: destinationDir.path,
+    );
+    if (pubGet.exitCode != 0) {
+      throw ProcessException(
+        'dart',
+        ['pub', 'get'],
+        '${pubGet.stdout}${pubGet.stderr}',
+        pubGet.exitCode,
+      );
+    }
+    final format = await dartCli.run(['format', destinationDir.path]);
+    if (format.exitCode != 0) {
+      throw ProcessException(
+        'dart',
+        ['format', destinationDir.path],
+        '${format.stdout}${format.stderr}',
+        format.exitCode,
+      );
+    }
   }
 
   if (!parsed.keepSdks) {

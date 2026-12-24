@@ -3,32 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for RegistryEndpoint trust provided through a configmap.
-class RegistryEndpointTrustedSigningKeyConfigMapResponse {
+class const RegistryEndpointTrustedSigningKeyConfigMapResponse({
   /// The name of the configmap.
-  final pulumi.Input<String> configMapRef;
+  required final pulumi.Input<String> configMapRef,
+
   /// RegistryEndpointTrustedSigningKeyType values
   /// Expected value is 'ConfigMap'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [RegistryEndpointTrustedSigningKeyConfigMapResponse].
-  /// [configMapRef] The name of the configmap.
-  /// [type] RegistryEndpointTrustedSigningKeyType values
-  const RegistryEndpointTrustedSigningKeyConfigMapResponse({
-    required this.configMapRef,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'configMapRef': configMapRef,
-      'type': type,
-    };
+    return <String, dynamic>{'configMapRef': configMapRef, 'type': type};
   }
 
-  factory RegistryEndpointTrustedSigningKeyConfigMapResponse.fromMap(Map<String, dynamic> map) {
-    return RegistryEndpointTrustedSigningKeyConfigMapResponse(
-      configMapRef: pulumi.Input.fromValue(map['configMapRef'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configMapRef: pulumi.decodeInput(
+        map['configMapRef'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

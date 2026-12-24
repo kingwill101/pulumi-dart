@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the schedule.
-class SchedulePropertiesResponse {
+class const SchedulePropertiesResponse({
   /// UTC day on which cost analysis data will be emailed. Must be between 1 and 31. This property is applicable when frequency is Monthly and overrides weeksOfMonth or daysOfWeek.
-  final pulumi.Input<int?>? dayOfMonth;
+  final pulumi.Input<int?>? dayOfMonth,
+
   /// Day names in english on which cost analysis data will be emailed. This property is applicable when frequency is Weekly or Monthly.
-  final pulumi.Input<List<String>?>? daysOfWeek;
+  final pulumi.Input<List<String>?>? daysOfWeek,
+
   /// The end date and time of the scheduled action (UTC).
-  final pulumi.Input<String> endDate;
+  required final pulumi.Input<String> endDate,
+
   /// Frequency of the schedule.
-  final pulumi.Input<String> frequency;
+  required final pulumi.Input<String> frequency,
+
   /// UTC time at which cost analysis data will be emailed.
-  final pulumi.Input<int?>? hourOfDay;
+  final pulumi.Input<int?>? hourOfDay,
+
   /// The start date and time of the scheduled action (UTC).
-  final pulumi.Input<String> startDate;
+  required final pulumi.Input<String> startDate,
+
   /// Weeks in which cost analysis data will be emailed. This property is applicable when frequency is Monthly and used in combination with daysOfWeek.
-  final pulumi.Input<List<String>?>? weeksOfMonth;
-
-  /// Creates a new [SchedulePropertiesResponse].
-  /// [dayOfMonth] UTC day on which cost analysis data will be emailed. Must be between 1 and 31. This property is applicable when frequency is Monthly and overrides weeksOfMonth or daysOfWeek.
-  /// [daysOfWeek] Day names in english on which cost analysis data will be emailed. This property is applicable when frequency is Weekly or Monthly.
-  /// [endDate] The end date and time of the scheduled action (UTC).
-  /// [frequency] Frequency of the schedule.
-  /// [hourOfDay] UTC time at which cost analysis data will be emailed.
-  /// [startDate] The start date and time of the scheduled action (UTC).
-  /// [weeksOfMonth] Weeks in which cost analysis data will be emailed. This property is applicable when frequency is Monthly and used in combination with daysOfWeek.
-  const SchedulePropertiesResponse({
-    this.dayOfMonth,
-    this.daysOfWeek,
-    required this.endDate,
-    required this.frequency,
-    this.hourOfDay,
-    required this.startDate,
-    this.weeksOfMonth,
-  });
-
+  final pulumi.Input<List<String>?>? weeksOfMonth,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfMonth': ?dayOfMonth,
@@ -49,15 +37,24 @@ class SchedulePropertiesResponse {
     };
   }
 
-  factory SchedulePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SchedulePropertiesResponse(
-      dayOfMonth: (() { final guardedValue = map['dayOfMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      daysOfWeek: (() { final guardedValue = map['daysOfWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      endDate: pulumi.Input.fromValue(map['endDate'] as String),
-      frequency: pulumi.Input.fromValue(map['frequency'] as String),
-      hourOfDay: (() { final guardedValue = map['hourOfDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startDate: pulumi.Input.fromValue(map['startDate'] as String),
-      weeksOfMonth: (() { final guardedValue = map['weeksOfMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfMonth: pulumi.decodeOptionalInput(
+        map['dayOfMonth'],
+        pulumi.decodeInt,
+      ),
+      daysOfWeek: pulumi.decodeOptionalInput(
+        map['daysOfWeek'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endDate: pulumi.decodeInput(map['endDate'], pulumi.decodeString),
+      frequency: pulumi.decodeInput(map['frequency'], pulumi.decodeString),
+      hourOfDay: pulumi.decodeOptionalInput(map['hourOfDay'], pulumi.decodeInt),
+      startDate: pulumi.decodeInput(map['startDate'], pulumi.decodeString),
+      weeksOfMonth: pulumi.decodeOptionalInput(
+        map['weeksOfMonth'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

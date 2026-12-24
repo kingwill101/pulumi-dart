@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of GraphQLApiVisibilityEnumValue
-class GraphQLApiVisibilityEnumValueResponse {
+class const GraphQLApiVisibilityEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GraphQLApiVisibilityEnumValueResponse].
-  /// [value] Property value
-  const GraphQLApiVisibilityEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory GraphQLApiVisibilityEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return GraphQLApiVisibilityEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

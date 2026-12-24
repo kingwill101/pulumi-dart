@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of an Azure Resource Manager template parameter.
-class ArmTemplateParameterProperties {
+class const ArmTemplateParameterProperties({
   /// The name of the template parameter.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The value of the template parameter.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ArmTemplateParameterProperties].
-  /// [name] The name of the template parameter.
-  /// [value] The value of the template parameter.
-  const ArmTemplateParameterProperties({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory ArmTemplateParameterProperties.fromMap(Map<String, dynamic> map) {
-    return ArmTemplateParameterProperties(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

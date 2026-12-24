@@ -1,28 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_log_category.dart';
 
 /// Resource log configuration of a Microsoft.SignalRService resource.
-class ResourceLogConfiguration {
+class const ResourceLogConfiguration({
   /// Gets or sets the list of category configurations.
-  final pulumi.Input<List<ResourceLogCategory>?>? categories;
-
-  /// Creates a new [ResourceLogConfiguration].
-  /// [categories] Gets or sets the list of category configurations.
-  const ResourceLogConfiguration({
-    this.categories,
-  });
-
+  final pulumi.Input<List<ResourceLogCategory>?>? categories,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'categories': ?pulumi.Input.mapOptionalInputValue<List<ResourceLogCategory>, List<Map<String, dynamic>>>(categories, (value) => pulumi.Input.encodeList<ResourceLogCategory, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'categories':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceLogCategory>,
+            List<Map<String, dynamic>>
+          >(
+            categories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ResourceLogCategory,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ResourceLogConfiguration.fromMap(Map<String, dynamic> map) {
-    return ResourceLogConfiguration(
-      categories: (() { final guardedValue = map['categories']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceLogCategory>(guardedValue, (value) => ResourceLogCategory.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      categories: pulumi.decodeOptionalInput(
+        map['categories'],
+        (value) => pulumi.decodeObjectList(value, ResourceLogCategory.fromMap),
+      ),
     );
   }
 }

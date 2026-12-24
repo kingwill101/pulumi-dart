@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defender CSPM Permissions Management discovery configuration
-class DefenderCspmAwsOfferingCiemCiemDiscoveryResponse {
+class const DefenderCspmAwsOfferingCiemCiemDiscoveryResponse({
   /// The cloud role ARN in AWS for Permissions Management discovery
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderCspmAwsOfferingCiemCiemDiscoveryResponse].
-  /// [cloudRoleArn] The cloud role ARN in AWS for Permissions Management discovery
-  const DefenderCspmAwsOfferingCiemCiemDiscoveryResponse({
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudRoleArn': ?cloudRoleArn,
-    };
+    return <String, dynamic>{'cloudRoleArn': ?cloudRoleArn};
   }
 
-  factory DefenderCspmAwsOfferingCiemCiemDiscoveryResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmAwsOfferingCiemCiemDiscoveryResponse(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

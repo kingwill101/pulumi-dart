@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flow_log_response.dart';
 import 'network_interface_response.dart';
 import 'network_security_group_args.dart';
@@ -374,30 +375,43 @@ import 'subnet_response.dart';
 class NetworkSecurityGroupNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The default security rules of network security group.
   late final pulumi.Output<List<SecurityRuleResponse>> defaultSecurityRules;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// A collection of references to flow log resources.
   late final pulumi.Output<List<FlowLogResponse>> flowLogs;
+
   /// When enabled, flows created from Network Security Group connections will be re-evaluated when rules are updates. Initial enablement will trigger re-evaluation.
   late final pulumi.Output<bool?> flushConnection;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// A collection of references to network interfaces.
   late final pulumi.Output<List<NetworkInterfaceResponse>> networkInterfaces;
+
   /// The provisioning state of the network security group resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the network security group resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// A collection of security rules of the network security group.
   late final pulumi.Output<List<SecurityRuleResponse>?> securityRules;
+
   /// A collection of references to subnets.
   late final pulumi.Output<List<SubnetResponse>> subnets;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -410,24 +424,61 @@ class NetworkSecurityGroupNetwork extends pulumi.CustomResource {
     NetworkSecurityGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkSecurityGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:NetworkSecurityGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    defaultSecurityRules = registerOutput<List<SecurityRuleResponse>>('defaultSecurityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityRuleResponse>(guardedValue, (value) => SecurityRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    defaultSecurityRules = registerOutput<List<SecurityRuleResponse>>(
+      'defaultSecurityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityRuleResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    flowLogs = registerOutput<List<FlowLogResponse>>('flowLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogResponse>(guardedValue, (value) => FlowLogResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    flowLogs = registerOutput<List<FlowLogResponse>>(
+      'flowLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowLogResponse.fromMap),
+      ),
+    );
     flushConnection = registerOutput<bool?>('flushConnection');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceResponse>(guardedValue, (value) => NetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkInterfaceResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    securityRules = registerOutput<List<SecurityRuleResponse>?>('securityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityRuleResponse>(guardedValue, (value) => SecurityRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    subnets = registerOutput<List<SubnetResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityRules = registerOutput<List<SecurityRuleResponse>?>(
+      'securityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityRuleResponse.fromMap),
+      ),
+    );
+    subnets = registerOutput<List<SubnetResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -441,18 +492,55 @@ class NetworkSecurityGroupNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    defaultSecurityRules = registerOutput<List<SecurityRuleResponse>>('defaultSecurityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityRuleResponse>(guardedValue, (value) => SecurityRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    defaultSecurityRules = registerOutput<List<SecurityRuleResponse>>(
+      'defaultSecurityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityRuleResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    flowLogs = registerOutput<List<FlowLogResponse>>('flowLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogResponse>(guardedValue, (value) => FlowLogResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    flowLogs = registerOutput<List<FlowLogResponse>>(
+      'flowLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowLogResponse.fromMap),
+      ),
+    );
     flushConnection = registerOutput<bool?>('flushConnection');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceResponse>(guardedValue, (value) => NetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    networkInterfaces = registerOutput<List<NetworkInterfaceResponse>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkInterfaceResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    securityRules = registerOutput<List<SecurityRuleResponse>?>('securityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityRuleResponse>(guardedValue, (value) => SecurityRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    subnets = registerOutput<List<SubnetResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityRules = registerOutput<List<SecurityRuleResponse>?>(
+      'securityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SecurityRuleResponse.fromMap),
+      ),
+    );
+    subnets = registerOutput<List<SubnetResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

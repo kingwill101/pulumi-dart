@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificateAuthorityRevocationConfigurationOcspConfiguration {
+class const GetCertificateAuthorityRevocationConfigurationOcspConfiguration({
   /// Boolean value that specifies whether a custom OCSP responder is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// A CNAME specifying a customized OCSP domain.
-  final pulumi.Input<String> ocspCustomCname;
-
-  /// Creates a new [GetCertificateAuthorityRevocationConfigurationOcspConfiguration].
-  /// [enabled] Boolean value that specifies whether a custom OCSP responder is enabled.
-  /// [ocspCustomCname] A CNAME specifying a customized OCSP domain.
-  const GetCertificateAuthorityRevocationConfigurationOcspConfiguration({
-    required this.enabled,
-    required this.ocspCustomCname,
-  });
-
+  required final pulumi.Input<String> ocspCustomCname,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class GetCertificateAuthorityRevocationConfigurationOcspConfiguration {
     };
   }
 
-  factory GetCertificateAuthorityRevocationConfigurationOcspConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetCertificateAuthorityRevocationConfigurationOcspConfiguration(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      ocspCustomCname: pulumi.Input.fromValue(map['ocspCustomCname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      ocspCustomCname: pulumi.decodeInput(
+        map['ocspCustomCname'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

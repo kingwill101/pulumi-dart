@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication configuration information
-class DicomServiceAuthenticationConfigurationResponse {
+class const DicomServiceAuthenticationConfigurationResponse({
   /// The audiences for the service
-  final pulumi.Input<List<String>> audiences;
+  required final pulumi.Input<List<String>> audiences,
+
   /// The authority url for the service
-  final pulumi.Input<String> authority;
-
-  /// Creates a new [DicomServiceAuthenticationConfigurationResponse].
-  /// [audiences] The audiences for the service
-  /// [authority] The authority url for the service
-  const DicomServiceAuthenticationConfigurationResponse({
-    required this.audiences,
-    required this.authority,
-  });
-
+  required final pulumi.Input<String> authority,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'audiences': audiences,
-      'authority': authority,
-    };
+    return <String, dynamic>{'audiences': audiences, 'authority': authority};
   }
 
-  factory DicomServiceAuthenticationConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return DicomServiceAuthenticationConfigurationResponse(
-      audiences: pulumi.Input.fromValue((map['audiences'] as List).cast<String>()),
-      authority: pulumi.Input.fromValue(map['authority'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audiences: pulumi.decodeInput(
+        map['audiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      authority: pulumi.decodeInput(map['authority'], pulumi.decodeString),
     );
   }
 }

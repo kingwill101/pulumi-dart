@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolSourceProtocol {
+class const PoolSourceProtocol({
   /// Indicates the version of the protocol being used for the connection.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [PoolSourceProtocol].
-  /// [version] Indicates the version of the protocol being used for the connection.
-  const PoolSourceProtocol({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory PoolSourceProtocol.fromMap(Map<String, dynamic> map) {
-    return PoolSourceProtocol(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

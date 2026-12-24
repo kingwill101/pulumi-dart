@@ -2,17 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsAmazonS3SettingsAuthentication {
+class const FeedDetailsAmazonS3SettingsAuthentication({
   /// Access key ID.
-  final pulumi.Input<String?>? accessKeyId;
+  final pulumi.Input<String?>? accessKeyId,
+
   /// Client ID.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Client Secret.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// Refresh URI. Used when using OAuth auth.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String?>? refreshUri;
+  final pulumi.Input<String?>? refreshUri,
+
   /// Possible values:
   /// US_EAST_1
   /// US_EAST_2
@@ -47,27 +51,12 @@ class FeedDetailsAmazonS3SettingsAuthentication {
   /// EU_CENTRAL_2
   /// IL_CENTRAL_1
   /// ME_CENTRAL_1
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// Secret access key.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String?>? secretAccessKey;
-
-  /// Creates a new [FeedDetailsAmazonS3SettingsAuthentication].
-  /// [accessKeyId] Access key ID.
-  /// [clientId] Client ID.
-  /// [clientSecret] Client Secret.
-  /// [refreshUri] Refresh URI. Used when using OAuth auth.
-  /// [region] Possible values:
-  /// [secretAccessKey] Secret access key.
-  const FeedDetailsAmazonS3SettingsAuthentication({
-    this.accessKeyId,
-    this.clientId,
-    this.clientSecret,
-    this.refreshUri,
-    required this.region,
-    this.secretAccessKey,
-  });
-
+  final pulumi.Input<String?>? secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -79,14 +68,29 @@ class FeedDetailsAmazonS3SettingsAuthentication {
     };
   }
 
-  factory FeedDetailsAmazonS3SettingsAuthentication.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsAmazonS3SettingsAuthentication(
-      accessKeyId: (() { final guardedValue = map['accessKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshUri: (() { final guardedValue = map['refreshUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      secretAccessKey: (() { final guardedValue = map['secretAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeOptionalInput(
+        map['accessKeyId'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      refreshUri: pulumi.decodeOptionalInput(
+        map['refreshUri'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      secretAccessKey: pulumi.decodeOptionalInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

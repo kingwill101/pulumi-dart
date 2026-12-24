@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_aiplatform_v1_encryption_spec_response.dart';
 import 'google_cloud_aiplatform_v1_gcs_destination_response.dart';
 import 'google_cloud_aiplatform_v1_model_deployment_monitoring_big_query_table_response.dart';
@@ -12,108 +13,98 @@ import 'google_cloud_aiplatform_v1_sampling_strategy_response.dart';
 import 'google_rpc_status_response.dart';
 
 /// Result data returned by getModelDeploymentMonitoringJob.
-class GetModelDeploymentMonitoringJobResult {
+class const GetModelDeploymentMonitoringJobResult({
   /// YAML schema file uri describing the format of a single instance that you want Tensorflow Data Validation (TFDV) to analyze. If this field is empty, all the feature data types are inferred from predict_instance_schema_uri, meaning that TFDV will use the data in the exact format(data type) as prediction request/response. If there are any data type differences between predict instance and TFDV instance, this field can be used to override the schema. For models trained with Vertex AI, this field must be set as all the fields in predict instance formatted as string.
-  final String? analysisInstanceSchemaUri;
+  final String? analysisInstanceSchemaUri,
+
   /// The created bigquery tables for the job under customer project. Customer could do their own query & analysis. There could be 4 log tables in maximum: 1. Training data logging predict request/response 2. Serving data logging predict request/response
-  final List<GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse>? bigqueryTables;
+  final List<
+    GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse
+  >?
+  bigqueryTables,
+
   /// Timestamp when this ModelDeploymentMonitoringJob was created.
-  final String? createTime;
+  final String? createTime,
+
   /// The user-defined name of the ModelDeploymentMonitoringJob. The name can be up to 128 characters long and can consist of any UTF-8 characters. Display name of a ModelDeploymentMonitoringJob.
-  final String? displayName;
+  final String? displayName,
+
   /// If true, the scheduled monitoring pipeline logs are sent to Google Cloud Logging, including pipeline status and anomalies detected. Please note the logs incur cost, which are subject to [Cloud Logging pricing](https://cloud.google.com/logging#pricing).
-  final bool? enableMonitoringPipelineLogs;
+  final bool? enableMonitoringPipelineLogs,
+
   /// Customer-managed encryption key spec for a ModelDeploymentMonitoringJob. If set, this ModelDeploymentMonitoringJob and all sub-resources of this ModelDeploymentMonitoringJob will be secured by this key.
-  final GoogleCloudAiplatformV1EncryptionSpecResponse? encryptionSpec;
+  final GoogleCloudAiplatformV1EncryptionSpecResponse? encryptionSpec,
+
   /// Endpoint resource name. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`
-  final String? endpoint;
+  final String? endpoint,
+
   /// Only populated when the job's state is `JOB_STATE_FAILED` or `JOB_STATE_CANCELLED`.
-  final GoogleRpcStatusResponse? error;
+  final GoogleRpcStatusResponse? error,
+
   /// The labels with user-defined metadata to organize your ModelDeploymentMonitoringJob. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// Latest triggered monitoring pipeline metadata.
-  final GoogleCloudAiplatformV1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadataResponse? latestMonitoringPipelineMetadata;
+  final GoogleCloudAiplatformV1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadataResponse?
+  latestMonitoringPipelineMetadata,
+
   /// The TTL of BigQuery tables in user projects which stores logs. A day is the basic unit of the TTL and we take the ceil of TTL/86400(a day). e.g. { second: 3600} indicates ttl = 1 day.
-  final String? logTtl;
+  final String? logTtl,
+
   /// Sample Strategy for logging.
-  final GoogleCloudAiplatformV1SamplingStrategyResponse? loggingSamplingStrategy;
+  final GoogleCloudAiplatformV1SamplingStrategyResponse?
+  loggingSamplingStrategy,
+
   /// The config for monitoring objectives. This is a per DeployedModel config. Each DeployedModel needs to be configured separately.
-  final List<GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse>? modelDeploymentMonitoringObjectiveConfigs;
+  final List<
+    GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse
+  >?
+  modelDeploymentMonitoringObjectiveConfigs,
+
   /// Schedule config for running the monitoring job.
-  final GoogleCloudAiplatformV1ModelDeploymentMonitoringScheduleConfigResponse? modelDeploymentMonitoringScheduleConfig;
+  final GoogleCloudAiplatformV1ModelDeploymentMonitoringScheduleConfigResponse?
+  modelDeploymentMonitoringScheduleConfig,
+
   /// Alert config for model monitoring.
-  final GoogleCloudAiplatformV1ModelMonitoringAlertConfigResponse? modelMonitoringAlertConfig;
+  final GoogleCloudAiplatformV1ModelMonitoringAlertConfigResponse?
+  modelMonitoringAlertConfig,
+
   /// Resource name of a ModelDeploymentMonitoringJob.
-  final String? name;
+  final String? name,
+
   /// Timestamp when this monitoring pipeline will be scheduled to run for the next round.
-  final String? nextScheduleTime;
+  final String? nextScheduleTime,
+
   /// YAML schema file uri describing the format of a single instance, which are given to format this Endpoint's prediction (and explanation). If not set, we will generate predict schema from collected predict requests.
-  final String? predictInstanceSchemaUri;
+  final String? predictInstanceSchemaUri,
+
   /// Sample Predict instance, same format as PredictRequest.instances, this can be set as a replacement of ModelDeploymentMonitoringJob.predict_instance_schema_uri. If not set, we will generate predict schema from collected predict requests.
-  final dynamic samplePredictInstance;
+  final dynamic samplePredictInstance,
+
   /// Schedule state when the monitoring job is in Running state.
-  final String? scheduleState;
+  final String? scheduleState,
+
   /// The detailed state of the monitoring job. When the job is still creating, the state will be 'PENDING'. Once the job is successfully created, the state will be 'RUNNING'. Pause the job, the state will be 'PAUSED'. Resume the job, the state will return to 'RUNNING'.
-  final String? state;
+  final String? state,
+
   /// Stats anomalies base folder path.
-  final GoogleCloudAiplatformV1GcsDestinationResponse? statsAnomaliesBaseDirectory;
+  final GoogleCloudAiplatformV1GcsDestinationResponse?
+  statsAnomaliesBaseDirectory,
+
   /// Timestamp when this ModelDeploymentMonitoringJob was updated most recently.
-  final String? updateTime;
-
-  /// Creates a new [GetModelDeploymentMonitoringJobResult].
-  /// [analysisInstanceSchemaUri] YAML schema file uri describing the format of a single instance that you want Tensorflow Data Validation (TFDV) to analyze. If this field is empty, all the feature data types are inferred from predict_instance_schema_uri, meaning that TFDV will use the data in the exact format(data type) as prediction request/response. If there are any data type differences between predict instance and TFDV instance, this field can be used to override the schema. For models trained with Vertex AI, this field must be set as all the fields in predict instance formatted as string.
-  /// [bigqueryTables] The created bigquery tables for the job under customer project. Customer could do their own query & analysis. There could be 4 log tables in maximum: 1. Training data logging predict request/response 2. Serving data logging predict request/response
-  /// [createTime] Timestamp when this ModelDeploymentMonitoringJob was created.
-  /// [displayName] The user-defined name of the ModelDeploymentMonitoringJob. The name can be up to 128 characters long and can consist of any UTF-8 characters. Display name of a ModelDeploymentMonitoringJob.
-  /// [enableMonitoringPipelineLogs] If true, the scheduled monitoring pipeline logs are sent to Google Cloud Logging, including pipeline status and anomalies detected. Please note the logs incur cost, which are subject to [Cloud Logging pricing](https://cloud.google.com/logging#pricing).
-  /// [encryptionSpec] Customer-managed encryption key spec for a ModelDeploymentMonitoringJob. If set, this ModelDeploymentMonitoringJob and all sub-resources of this ModelDeploymentMonitoringJob will be secured by this key.
-  /// [endpoint] Endpoint resource name. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`
-  /// [error] Only populated when the job's state is `JOB_STATE_FAILED` or `JOB_STATE_CANCELLED`.
-  /// [labels] The labels with user-defined metadata to organize your ModelDeploymentMonitoringJob. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels.
-  /// [latestMonitoringPipelineMetadata] Latest triggered monitoring pipeline metadata.
-  /// [logTtl] The TTL of BigQuery tables in user projects which stores logs. A day is the basic unit of the TTL and we take the ceil of TTL/86400(a day). e.g. { second: 3600} indicates ttl = 1 day.
-  /// [loggingSamplingStrategy] Sample Strategy for logging.
-  /// [modelDeploymentMonitoringObjectiveConfigs] The config for monitoring objectives. This is a per DeployedModel config. Each DeployedModel needs to be configured separately.
-  /// [modelDeploymentMonitoringScheduleConfig] Schedule config for running the monitoring job.
-  /// [modelMonitoringAlertConfig] Alert config for model monitoring.
-  /// [name] Resource name of a ModelDeploymentMonitoringJob.
-  /// [nextScheduleTime] Timestamp when this monitoring pipeline will be scheduled to run for the next round.
-  /// [predictInstanceSchemaUri] YAML schema file uri describing the format of a single instance, which are given to format this Endpoint's prediction (and explanation). If not set, we will generate predict schema from collected predict requests.
-  /// [samplePredictInstance] Sample Predict instance, same format as PredictRequest.instances, this can be set as a replacement of ModelDeploymentMonitoringJob.predict_instance_schema_uri. If not set, we will generate predict schema from collected predict requests.
-  /// [scheduleState] Schedule state when the monitoring job is in Running state.
-  /// [state] The detailed state of the monitoring job. When the job is still creating, the state will be 'PENDING'. Once the job is successfully created, the state will be 'RUNNING'. Pause the job, the state will be 'PAUSED'. Resume the job, the state will return to 'RUNNING'.
-  /// [statsAnomaliesBaseDirectory] Stats anomalies base folder path.
-  /// [updateTime] Timestamp when this ModelDeploymentMonitoringJob was updated most recently.
-  const GetModelDeploymentMonitoringJobResult({
-    this.analysisInstanceSchemaUri,
-    this.bigqueryTables,
-    this.createTime,
-    this.displayName,
-    this.enableMonitoringPipelineLogs,
-    this.encryptionSpec,
-    this.endpoint,
-    this.error,
-    this.labels,
-    this.latestMonitoringPipelineMetadata,
-    this.logTtl,
-    this.loggingSamplingStrategy,
-    this.modelDeploymentMonitoringObjectiveConfigs,
-    this.modelDeploymentMonitoringScheduleConfig,
-    this.modelMonitoringAlertConfig,
-    this.name,
-    this.nextScheduleTime,
-    this.predictInstanceSchemaUri,
-    this.samplePredictInstance,
-    this.scheduleState,
-    this.state,
-    this.statsAnomaliesBaseDirectory,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'analysisInstanceSchemaUri': ?analysisInstanceSchemaUri,
-      'bigqueryTables': ?(() { final guardedValue = bigqueryTables; if (guardedValue == null) return null; return pulumi.Input.encodeList<GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'bigqueryTables': ?switch (bigqueryTables) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'createTime': ?createTime,
       'displayName': ?displayName,
       'enableMonitoringPipelineLogs': ?enableMonitoringPipelineLogs,
@@ -121,11 +112,21 @@ class GetModelDeploymentMonitoringJobResult {
       'endpoint': ?endpoint,
       'error': ?error?.toMap(),
       'labels': ?labels,
-      'latestMonitoringPipelineMetadata': ?latestMonitoringPipelineMetadata?.toMap(),
+      'latestMonitoringPipelineMetadata': ?latestMonitoringPipelineMetadata
+          ?.toMap(),
       'logTtl': ?logTtl,
       'loggingSamplingStrategy': ?loggingSamplingStrategy?.toMap(),
-      'modelDeploymentMonitoringObjectiveConfigs': ?(() { final guardedValue = modelDeploymentMonitoringObjectiveConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'modelDeploymentMonitoringScheduleConfig': ?modelDeploymentMonitoringScheduleConfig?.toMap(),
+      'modelDeploymentMonitoringObjectiveConfigs':
+          ?switch (modelDeploymentMonitoringObjectiveConfigs) {
+            null => null,
+            final guardedValue =>
+              pulumi.Input.encodeList<
+                GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse,
+                Map<String, dynamic>
+              >(guardedValue, (value) => value.toMap()),
+          },
+      'modelDeploymentMonitoringScheduleConfig':
+          ?modelDeploymentMonitoringScheduleConfig?.toMap(),
       'modelMonitoringAlertConfig': ?modelMonitoringAlertConfig?.toMap(),
       'name': ?name,
       'nextScheduleTime': ?nextScheduleTime,
@@ -138,31 +139,92 @@ class GetModelDeploymentMonitoringJobResult {
     };
   }
 
-  factory GetModelDeploymentMonitoringJobResult.fromMap(Map<String, dynamic> map) {
-    return GetModelDeploymentMonitoringJobResult(
-      analysisInstanceSchemaUri: (() { final guardedValue = map['analysisInstanceSchemaUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bigqueryTables: (() { final guardedValue = map['bigqueryTables']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse>(guardedValue, (value) => GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableMonitoringPipelineLogs: (() { final guardedValue = map['enableMonitoringPipelineLogs']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      encryptionSpec: (() { final guardedValue = map['encryptionSpec']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1EncryptionSpecResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return GoogleRpcStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      latestMonitoringPipelineMetadata: (() { final guardedValue = map['latestMonitoringPipelineMetadata']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      logTtl: (() { final guardedValue = map['logTtl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      loggingSamplingStrategy: (() { final guardedValue = map['loggingSamplingStrategy']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1SamplingStrategyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      modelDeploymentMonitoringObjectiveConfigs: (() { final guardedValue = map['modelDeploymentMonitoringObjectiveConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse>(guardedValue, (value) => GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      modelDeploymentMonitoringScheduleConfig: (() { final guardedValue = map['modelDeploymentMonitoringScheduleConfig']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1ModelDeploymentMonitoringScheduleConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      modelMonitoringAlertConfig: (() { final guardedValue = map['modelMonitoringAlertConfig']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1ModelMonitoringAlertConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nextScheduleTime: (() { final guardedValue = map['nextScheduleTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      predictInstanceSchemaUri: (() { final guardedValue = map['predictInstanceSchemaUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      samplePredictInstance: (() { final guardedValue = map['samplePredictInstance']; if (guardedValue == null) return null; return guardedValue; })(),
-      scheduleState: (() { final guardedValue = map['scheduleState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statsAnomaliesBaseDirectory: (() { final guardedValue = map['statsAnomaliesBaseDirectory']; if (guardedValue == null) return null; return GoogleCloudAiplatformV1GcsDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      analysisInstanceSchemaUri: pulumi.decodeOptional(
+        map['analysisInstanceSchemaUri'],
+        pulumi.decodeString,
+      ),
+      bigqueryTables: pulumi.decodeOptional(
+        map['bigqueryTables'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudAiplatformV1ModelDeploymentMonitoringBigQueryTableResponse
+              .fromMap,
+        ),
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      enableMonitoringPipelineLogs: pulumi.decodeOptional(
+        map['enableMonitoringPipelineLogs'],
+        pulumi.decodeBool,
+      ),
+      encryptionSpec: pulumi.decodeNullableObject(
+        map['encryptionSpec'],
+        GoogleCloudAiplatformV1EncryptionSpecResponse.fromMap,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      error: pulumi.decodeNullableObject(
+        map['error'],
+        GoogleRpcStatusResponse.fromMap,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      latestMonitoringPipelineMetadata: pulumi.decodeNullableObject(
+        map['latestMonitoringPipelineMetadata'],
+        GoogleCloudAiplatformV1ModelDeploymentMonitoringJobLatestMonitoringPipelineMetadataResponse
+            .fromMap,
+      ),
+      logTtl: pulumi.decodeOptional(map['logTtl'], pulumi.decodeString),
+      loggingSamplingStrategy: pulumi.decodeNullableObject(
+        map['loggingSamplingStrategy'],
+        GoogleCloudAiplatformV1SamplingStrategyResponse.fromMap,
+      ),
+      modelDeploymentMonitoringObjectiveConfigs: pulumi.decodeOptional(
+        map['modelDeploymentMonitoringObjectiveConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudAiplatformV1ModelDeploymentMonitoringObjectiveConfigResponse
+              .fromMap,
+        ),
+      ),
+      modelDeploymentMonitoringScheduleConfig: pulumi.decodeNullableObject(
+        map['modelDeploymentMonitoringScheduleConfig'],
+        GoogleCloudAiplatformV1ModelDeploymentMonitoringScheduleConfigResponse
+            .fromMap,
+      ),
+      modelMonitoringAlertConfig: pulumi.decodeNullableObject(
+        map['modelMonitoringAlertConfig'],
+        GoogleCloudAiplatformV1ModelMonitoringAlertConfigResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nextScheduleTime: pulumi.decodeOptional(
+        map['nextScheduleTime'],
+        pulumi.decodeString,
+      ),
+      predictInstanceSchemaUri: pulumi.decodeOptional(
+        map['predictInstanceSchemaUri'],
+        pulumi.decodeString,
+      ),
+      samplePredictInstance: pulumi.decodeOptional(
+        map['samplePredictInstance'],
+        (value) => value,
+      ),
+      scheduleState: pulumi.decodeOptional(
+        map['scheduleState'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      statsAnomaliesBaseDirectory: pulumi.decodeNullableObject(
+        map['statsAnomaliesBaseDirectory'],
+        GoogleCloudAiplatformV1GcsDestinationResponse.fromMap,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProfile.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_profile_args_doc}
-class GetProfileArgs {
+class const GetProfileArgs({
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// Locale of profile to retrieve, default is en-us.
-  final pulumi.Input<String?>? localeCode;
+  final pulumi.Input<String?>? localeCode,
+
   /// The name of the profile.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProfileArgs].
-  /// [hubName] The name of the hub.
-  /// [localeCode] Locale of profile to retrieve, default is en-us.
-  /// [profileName] The name of the profile.
-  /// [resourceGroupName] The name of the resource group.
-  const GetProfileArgs({
-    required this.hubName,
-    this.localeCode,
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubName': hubName,
@@ -37,12 +28,18 @@ class GetProfileArgs {
     };
   }
 
-  factory GetProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetProfileArgs(
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      localeCode: (() { final guardedValue = map['localeCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      localeCode: pulumi.decodeOptionalInput(
+        map['localeCode'],
+        pulumi.decodeString,
+      ),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

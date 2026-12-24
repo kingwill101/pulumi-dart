@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OperationErrorErrorsItemResponseDeploymentmanagerV2beta {
+class const OperationErrorErrorsItemResponseDeploymentmanagerV2beta({
   /// The error type identifier for this error.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Indicates the field in the request that caused the error. This property is optional.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// An optional, human-readable error message.
-  final pulumi.Input<String> message;
-
-  /// Creates a new [OperationErrorErrorsItemResponseDeploymentmanagerV2beta].
-  /// [code] The error type identifier for this error.
-  /// [location] Indicates the field in the request that caused the error. This property is optional.
-  /// [message] An optional, human-readable error message.
-  const OperationErrorErrorsItemResponseDeploymentmanagerV2beta({
-    required this.code,
-    required this.location,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -28,11 +20,11 @@ class OperationErrorErrorsItemResponseDeploymentmanagerV2beta {
     };
   }
 
-  factory OperationErrorErrorsItemResponseDeploymentmanagerV2beta.fromMap(Map<String, dynamic> map) {
-    return OperationErrorErrorsItemResponseDeploymentmanagerV2beta(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

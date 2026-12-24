@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gcpolicy_args.dart';
 import 'gcpolicy_max_age.dart';
 import 'gcpolicy_max_version.dart';
@@ -981,6 +982,7 @@ import 'gcpolicy_state.dart';
 class GCPolicy extends pulumi.CustomResource {
   /// The name of the column family.
   late final pulumi.Output<String> columnFamily;
+
   /// The deletion policy for the GC policy. Setting ABANDON allows the resource
   /// to be abandoned rather than deleted. This is useful for GC policy as it cannot be deleted
   /// in a replicated instance.
@@ -991,24 +993,32 @@ class GCPolicy extends pulumi.CustomResource {
   ///
   /// Possible values: PREVENT, ABANDON, DELETE.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Serialized JSON object to represent a more complex GC policy. Conflicts with `mode`, `maxAge` and `maxVersion`. Conflicts with `mode`, `maxAge` and `maxVersion`.
   late final pulumi.Output<String?> gcRules;
+
   /// Boolean for whether to allow ignoring warnings when updating the gc policy.
   /// Setting this to `true` allows relaxing the gc policy for replicated clusters by up to 90 days, but keep in mind this may increase how long clusters are inconsistent. Make sure
   /// you understand the risks listed at https://cloud.google.com/bigtable/docs/garbage-collection#increasing before setting this option.
   ///
   /// -----
   late final pulumi.Output<bool?> ignoreWarnings;
+
   /// The name of the Bigtable instance.
   late final pulumi.Output<String> instanceName;
+
   /// GC policy that applies to all cells older than the given age. Structure is documented below.
   late final pulumi.Output<GCPolicyMaxAge?> maxAge;
+
   /// GC policy that applies to all versions of a cell except for the most recent. Structure is documented below.
   late final pulumi.Output<List<GCPolicyMaxVersion>?> maxVersions;
+
   /// If multiple policies are set, you should choose between `UNION` OR `INTERSECTION`.
   late final pulumi.Output<String?> mode;
+
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the table.
   late final pulumi.Output<String> table;
 
@@ -1021,18 +1031,28 @@ class GCPolicy extends pulumi.CustomResource {
     GCPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/gCPolicy:GCPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigtable/gCPolicy:GCPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     columnFamily = registerOutput<String>('columnFamily');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     gcRules = registerOutput<String?>('gcRules');
     ignoreWarnings = registerOutput<bool?>('ignoreWarnings');
     instanceName = registerOutput<String>('instanceName');
-    maxAge = registerOutput<GCPolicyMaxAge?>('maxAge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GCPolicyMaxAge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>('maxVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GCPolicyMaxVersion>(guardedValue, (value) => GCPolicyMaxVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    maxAge = registerOutput<GCPolicyMaxAge?>(
+      'maxAge',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GCPolicyMaxAge.fromMap),
+    );
+    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>(
+      'maxVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GCPolicyMaxVersion.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     project = registerOutput<String>('project');
     table = registerOutput<String>('table');
@@ -1057,18 +1077,28 @@ class GCPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/gCPolicy:GCPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigtable/gCPolicy:GCPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     columnFamily = registerOutput<String>('columnFamily');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     gcRules = registerOutput<String?>('gcRules');
     ignoreWarnings = registerOutput<bool?>('ignoreWarnings');
     instanceName = registerOutput<String>('instanceName');
-    maxAge = registerOutput<GCPolicyMaxAge?>('maxAge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GCPolicyMaxAge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>('maxVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GCPolicyMaxVersion>(guardedValue, (value) => GCPolicyMaxVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    maxAge = registerOutput<GCPolicyMaxAge?>(
+      'maxAge',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GCPolicyMaxAge.fromMap),
+    );
+    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>(
+      'maxVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GCPolicyMaxVersion.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     project = registerOutput<String>('project');
     table = registerOutput<String>('table');
@@ -1088,8 +1118,18 @@ class GCPolicy extends pulumi.CustomResource {
     gcRules = registerOutput<String?>('gcRules');
     ignoreWarnings = registerOutput<bool?>('ignoreWarnings');
     instanceName = registerOutput<String>('instanceName');
-    maxAge = registerOutput<GCPolicyMaxAge?>('maxAge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GCPolicyMaxAge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>('maxVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GCPolicyMaxVersion>(guardedValue, (value) => GCPolicyMaxVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    maxAge = registerOutput<GCPolicyMaxAge?>(
+      'maxAge',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GCPolicyMaxAge.fromMap),
+    );
+    maxVersions = registerOutput<List<GCPolicyMaxVersion>?>(
+      'maxVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GCPolicyMaxVersion.fromMap),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     project = registerOutput<String>('project');
     table = registerOutput<String>('table');

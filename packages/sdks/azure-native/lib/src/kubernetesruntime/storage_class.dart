@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_class_args.dart';
 import 'system_data_response.dart';
 
@@ -178,34 +179,49 @@ import 'system_data_response.dart';
 class StorageClass extends pulumi.CustomResource {
   /// The access mode: [ReadWriteOnce, ReadWriteMany] or [ReadWriteOnce]
   late final pulumi.Output<List<String>?> accessModes;
+
   /// Volume can be expanded or not
   late final pulumi.Output<String?> allowVolumeExpansion;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Allow single data node failure
   late final pulumi.Output<String?> dataResilience;
+
   /// Failover speed: NA, Slow, Fast
   late final pulumi.Output<String?> failoverSpeed;
+
   /// Limitations of the storage class
   late final pulumi.Output<List<String>?> limitations;
+
   /// Additional mount options
   late final pulumi.Output<List<String>?> mountOptions;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Performance tier
   late final pulumi.Output<String?> performance;
+
   /// Selection priority when multiple storage classes meet the criteria. 0: Highest, -1: Never use
   late final pulumi.Output<double?> priority;
+
   /// Provisioner name
   late final pulumi.Output<String?> provisioner;
+
   /// Resource provision state
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Properties of the StorageClass
   late final pulumi.Output<dynamic> typeProperties;
+
   /// Binding mode of volumes: Immediate, WaitForFirstConsumer
   late final pulumi.Output<String?> volumeBindingMode;
 
@@ -218,24 +234,46 @@ class StorageClass extends pulumi.CustomResource {
     StorageClassArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:kubernetesruntime:StorageClass',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessModes = registerOutput<List<String>?>('accessModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:kubernetesruntime:StorageClass',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessModes = registerOutput<List<String>?>(
+      'accessModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     allowVolumeExpansion = registerOutput<String?>('allowVolumeExpansion');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dataResilience = registerOutput<String?>('dataResilience');
     failoverSpeed = registerOutput<String?>('failoverSpeed');
-    limitations = registerOutput<List<String>?>('limitations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mountOptions = registerOutput<List<String>?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    limitations = registerOutput<List<String>?>(
+      'limitations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mountOptions = registerOutput<List<String>?>(
+      'mountOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     performance = registerOutput<String?>('performance');
     priority = registerOutput<double?>('priority');
     provisioner = registerOutput<String?>('provisioner');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     typeProperties = registerOutput<dynamic>('typeProperties');
     volumeBindingMode = registerOutput<String?>('volumeBindingMode');
@@ -250,19 +288,41 @@ class StorageClass extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessModes = registerOutput<List<String>?>('accessModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    accessModes = registerOutput<List<String>?>(
+      'accessModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     allowVolumeExpansion = registerOutput<String?>('allowVolumeExpansion');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dataResilience = registerOutput<String?>('dataResilience');
     failoverSpeed = registerOutput<String?>('failoverSpeed');
-    limitations = registerOutput<List<String>?>('limitations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mountOptions = registerOutput<List<String>?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    limitations = registerOutput<List<String>?>(
+      'limitations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mountOptions = registerOutput<List<String>?>(
+      'mountOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     performance = registerOutput<String?>('performance');
     priority = registerOutput<double?>('priority');
     provisioner = registerOutput<String?>('provisioner');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     typeProperties = registerOutput<dynamic>('typeProperties');
     volumeBindingMode = registerOutput<String?>('volumeBindingMode');

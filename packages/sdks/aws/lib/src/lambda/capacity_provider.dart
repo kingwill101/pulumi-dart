@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_provider_args.dart';
 import 'capacity_provider_capacity_provider_scaling_config.dart';
 import 'capacity_provider_instance_requirement.dart';
@@ -438,23 +439,34 @@ import 'capacity_provider_vpc_config.dart';
 class CapacityProvider extends pulumi.CustomResource {
   /// ARN of the Capacity Provider.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for scaling policy settings. See Capacity Provider Scaling Config below.
-  late final pulumi.Output<List<CapacityProviderCapacityProviderScalingConfig>> capacityProviderScalingConfigs;
+  late final pulumi.Output<List<CapacityProviderCapacityProviderScalingConfig>>
+  capacityProviderScalingConfigs;
+
   /// Configuration block for instance requirements settings. See Instance Requirements below.
-  late final pulumi.Output<List<CapacityProviderInstanceRequirement>> instanceRequirements;
+  late final pulumi.Output<List<CapacityProviderInstanceRequirement>>
+  instanceRequirements;
+
   /// ARN of the KMS key used to encrypt the Capacity Provider.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Name of the Capacity Provider.
   late final pulumi.Output<String> name;
+
   /// Configuration block for permissions settings. See Permissions Config below.
   late final pulumi.Output<CapacityProviderPermissionsConfig> permissionsConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<CapacityProviderTimeouts?> timeouts;
+
   /// Configuration block for VPC settings. See VPC Config below.
   ///
   /// The following arguments are optional:
@@ -469,22 +481,68 @@ class CapacityProvider extends pulumi.CustomResource {
     CapacityProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/capacityProvider:CapacityProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lambda/capacityProvider:CapacityProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderScalingConfigs = registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>('capacityProviderScalingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderCapacityProviderScalingConfig>(guardedValue, (value) => CapacityProviderCapacityProviderScalingConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceRequirements = registerOutput<List<CapacityProviderInstanceRequirement>>('instanceRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderInstanceRequirement>(guardedValue, (value) => CapacityProviderInstanceRequirement.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderScalingConfigs =
+        registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>(
+          'capacityProviderScalingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderCapacityProviderScalingConfig.fromMap,
+            ),
+          ),
+        );
+    instanceRequirements =
+        registerOutput<List<CapacityProviderInstanceRequirement>>(
+          'instanceRequirements',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderInstanceRequirement.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
-    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>('permissionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderPermissionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>(
+      'permissionsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityProviderPermissionsConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CapacityProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfig = registerOutput<CapacityProviderVpcConfig>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CapacityProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderTimeouts.fromMap),
+    );
+    vpcConfig = registerOutput<CapacityProviderVpcConfig>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [CapacityProvider] resource's state with the given [name] and [id].
@@ -506,22 +564,68 @@ class CapacityProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/capacityProvider:CapacityProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lambda/capacityProvider:CapacityProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderScalingConfigs = registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>('capacityProviderScalingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderCapacityProviderScalingConfig>(guardedValue, (value) => CapacityProviderCapacityProviderScalingConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceRequirements = registerOutput<List<CapacityProviderInstanceRequirement>>('instanceRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderInstanceRequirement>(guardedValue, (value) => CapacityProviderInstanceRequirement.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderScalingConfigs =
+        registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>(
+          'capacityProviderScalingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderCapacityProviderScalingConfig.fromMap,
+            ),
+          ),
+        );
+    instanceRequirements =
+        registerOutput<List<CapacityProviderInstanceRequirement>>(
+          'instanceRequirements',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderInstanceRequirement.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
-    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>('permissionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderPermissionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>(
+      'permissionsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityProviderPermissionsConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CapacityProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfig = registerOutput<CapacityProviderVpcConfig>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CapacityProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderTimeouts.fromMap),
+    );
+    vpcConfig = registerOutput<CapacityProviderVpcConfig>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CapacityProvider] resource.
@@ -534,15 +638,61 @@ class CapacityProvider extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderScalingConfigs = registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>('capacityProviderScalingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderCapacityProviderScalingConfig>(guardedValue, (value) => CapacityProviderCapacityProviderScalingConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceRequirements = registerOutput<List<CapacityProviderInstanceRequirement>>('instanceRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityProviderInstanceRequirement>(guardedValue, (value) => CapacityProviderInstanceRequirement.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityProviderScalingConfigs =
+        registerOutput<List<CapacityProviderCapacityProviderScalingConfig>>(
+          'capacityProviderScalingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderCapacityProviderScalingConfig.fromMap,
+            ),
+          ),
+        );
+    instanceRequirements =
+        registerOutput<List<CapacityProviderInstanceRequirement>>(
+          'instanceRequirements',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CapacityProviderInstanceRequirement.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
-    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>('permissionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderPermissionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    permissionsConfig = registerOutput<CapacityProviderPermissionsConfig>(
+      'permissionsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityProviderPermissionsConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CapacityProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfig = registerOutput<CapacityProviderVpcConfig>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CapacityProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderTimeouts.fromMap),
+    );
+    vpcConfig = registerOutput<CapacityProviderVpcConfig>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityProviderVpcConfig.fromMap),
+    );
   }
 }

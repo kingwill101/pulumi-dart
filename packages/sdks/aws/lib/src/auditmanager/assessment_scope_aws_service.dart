@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssessmentScopeAwsService {
+class const AssessmentScopeAwsService({
   /// Name of the Amazon Web Service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [AssessmentScopeAwsService].
-  /// [serviceName] Name of the Amazon Web Service.
-  const AssessmentScopeAwsService({
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'serviceName': serviceName};
   }
 
-  factory AssessmentScopeAwsService.fromMap(Map<String, dynamic> map) {
-    return AssessmentScopeAwsService(
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

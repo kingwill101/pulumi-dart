@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReplicationRecoveryPlanAzureToAzureSetting {
-  final pulumi.Input<String> primaryEdgeZone;
-  final pulumi.Input<String> primaryZone;
-  final pulumi.Input<String> recoveryEdgeZone;
-  final pulumi.Input<String> recoveryZone;
-
-  /// Creates a new [GetReplicationRecoveryPlanAzureToAzureSetting].
-  /// [primaryEdgeZone] Required.
-  /// [primaryZone] Required.
-  /// [recoveryEdgeZone] Required.
-  /// [recoveryZone] Required.
-  const GetReplicationRecoveryPlanAzureToAzureSetting({
-    required this.primaryEdgeZone,
-    required this.primaryZone,
-    required this.recoveryEdgeZone,
-    required this.recoveryZone,
-  });
-
+class const GetReplicationRecoveryPlanAzureToAzureSetting({
+  required final pulumi.Input<String> primaryEdgeZone,
+  required final pulumi.Input<String> primaryZone,
+  required final pulumi.Input<String> recoveryEdgeZone,
+  required final pulumi.Input<String> recoveryZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryEdgeZone': primaryEdgeZone,
@@ -29,12 +17,21 @@ class GetReplicationRecoveryPlanAzureToAzureSetting {
     };
   }
 
-  factory GetReplicationRecoveryPlanAzureToAzureSetting.fromMap(Map<String, dynamic> map) {
-    return GetReplicationRecoveryPlanAzureToAzureSetting(
-      primaryEdgeZone: pulumi.Input.fromValue(map['primaryEdgeZone'] as String),
-      primaryZone: pulumi.Input.fromValue(map['primaryZone'] as String),
-      recoveryEdgeZone: pulumi.Input.fromValue(map['recoveryEdgeZone'] as String),
-      recoveryZone: pulumi.Input.fromValue(map['recoveryZone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryEdgeZone: pulumi.decodeInput(
+        map['primaryEdgeZone'],
+        pulumi.decodeString,
+      ),
+      primaryZone: pulumi.decodeInput(map['primaryZone'], pulumi.decodeString),
+      recoveryEdgeZone: pulumi.decodeInput(
+        map['recoveryEdgeZone'],
+        pulumi.decodeString,
+      ),
+      recoveryZone: pulumi.decodeInput(
+        map['recoveryZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

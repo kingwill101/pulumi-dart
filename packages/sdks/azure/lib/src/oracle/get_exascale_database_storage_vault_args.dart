@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExascaleDatabaseStorageVault.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_exascale_database_storage_vault_get_exascale_database_storage_vault_args_doc}
-class GetExascaleDatabaseStorageVaultArgs {
+class const GetExascaleDatabaseStorageVaultArgs({
   /// The name of this Exadata Database Storage Vault.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Exadata Database Storage Vault exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExascaleDatabaseStorageVaultArgs].
-  /// [name] The name of this Exadata Database Storage Vault.
-  /// [resourceGroupName] The name of the Resource Group where the Exadata Database Storage Vault exists.
-  const GetExascaleDatabaseStorageVaultArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetExascaleDatabaseStorageVaultArgs {
     };
   }
 
-  factory GetExascaleDatabaseStorageVaultArgs.fromMap(Map<String, dynamic> map) {
-    return GetExascaleDatabaseStorageVaultArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

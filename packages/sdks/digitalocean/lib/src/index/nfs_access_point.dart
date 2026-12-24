@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nfs_access_point_access_policy.dart';
 import 'nfs_access_point_args.dart';
 import 'nfs_access_point_state.dart';
@@ -299,20 +300,28 @@ import 'nfs_access_point_state.dart';
 class NfsAccessPoint extends pulumi.CustomResource {
   /// Access policy configuration for the access point. See Access Policy below.
   late final pulumi.Output<NfsAccessPointAccessPolicy> accessPolicy;
+
   /// The date and time when the access point was created.
   late final pulumi.Output<String> createdAt;
+
   /// Whether this is the default access point for the share.
   late final pulumi.Output<bool> isDefault;
+
   /// A name for the NFS access point.
   late final pulumi.Output<String> name;
+
   /// The export path for the access point.
   late final pulumi.Output<String> path;
+
   /// The ID of the NFS share.
   late final pulumi.Output<String> shareId;
+
   /// The status of the access point.
   late final pulumi.Output<String> status;
+
   /// The date and time when the access point was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The ID of the VPC that can access this access point. The VPC must be attached to the NFS share.
   late final pulumi.Output<String> vpcId;
 
@@ -325,12 +334,16 @@ class NfsAccessPoint extends pulumi.CustomResource {
     NfsAccessPointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/nfsAccessPoint:NfsAccessPoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>('accessPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsAccessPointAccessPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/nfsAccessPoint:NfsAccessPoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>(
+      'accessPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsAccessPointAccessPolicy.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     isDefault = registerOutput<bool>('isDefault');
     this.name = registerOutput<String>('name');
@@ -360,12 +373,16 @@ class NfsAccessPoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/nfsAccessPoint:NfsAccessPoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>('accessPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsAccessPointAccessPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/nfsAccessPoint:NfsAccessPoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>(
+      'accessPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsAccessPointAccessPolicy.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     isDefault = registerOutput<bool>('isDefault');
     this.name = registerOutput<String>('name');
@@ -385,10 +402,14 @@ class NfsAccessPoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>('accessPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NfsAccessPointAccessPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessPolicy = registerOutput<NfsAccessPointAccessPolicy>(
+      'accessPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NfsAccessPointAccessPolicy.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     isDefault = registerOutput<bool>('isDefault');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     shareId = registerOutput<String>('shareId');
     status = registerOutput<String>('status');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -900,28 +901,37 @@ import 'certificate_state.dart';
 class Certificate extends pulumi.CustomResource {
   /// The Name of the API Management Service where this Service should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The base-64 encoded certificate data, which must be a PFX file.
   late final pulumi.Output<String?> data;
+
   /// The Expiration Date of this Certificate, formatted as an RFC3339 string.
   late final pulumi.Output<String> expiration;
+
   /// The Client ID of the User Assigned Managed Identity to use for retrieving certificate.
   ///
   /// &gt; **Note:** If not specified, will use System Assigned identity of the API Management Service.
   late final pulumi.Output<String?> keyVaultIdentityClientId;
+
   /// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
   ///
   /// &gt; **Note:** Setting this field requires the `identity` block to be specified in API Management Service, since this identity is used to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires that Secret version isn't specified.
   late final pulumi.Output<String?> keyVaultSecretId;
+
   /// The name of the API Management Certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The password used for this certificate.
   late final pulumi.Output<String?> password;
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Either `data` or `keyVaultSecretId` must be specified - but not both.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Subject of this Certificate.
   late final pulumi.Output<String> subject;
+
   /// The Thumbprint of this Certificate.
   late final pulumi.Output<String> thumbprint;
 
@@ -934,16 +944,18 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['data', 'password'],
-        ) {
+         'azure:apimanagement/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['data', 'password'],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     data = registerOutput<String?>('data', isSecret: true);
     expiration = registerOutput<String>('expiration');
-    keyVaultIdentityClientId = registerOutput<String?>('keyVaultIdentityClientId');
+    keyVaultIdentityClientId = registerOutput<String?>(
+      'keyVaultIdentityClientId',
+    );
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -971,15 +983,17 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     data = registerOutput<String?>('data', isSecret: true);
     expiration = registerOutput<String>('expiration');
-    keyVaultIdentityClientId = registerOutput<String?>('keyVaultIdentityClientId');
+    keyVaultIdentityClientId = registerOutput<String?>(
+      'keyVaultIdentityClientId',
+    );
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -995,15 +1009,17 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['data', 'password'],
+        additionalSecretOutputs: const ['data', 'password'],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     data = registerOutput<String?>('data', isSecret: true);
     expiration = registerOutput<String>('expiration');
-    keyVaultIdentityClientId = registerOutput<String?>('keyVaultIdentityClientId');
+    keyVaultIdentityClientId = registerOutput<String?>(
+      'keyVaultIdentityClientId',
+    );
     keyVaultSecretId = registerOutput<String?>('keyVaultSecretId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subject = registerOutput<String>('subject');

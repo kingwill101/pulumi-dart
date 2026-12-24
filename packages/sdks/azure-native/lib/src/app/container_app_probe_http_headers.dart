@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HTTPHeader describes a custom header to be used in HTTP probes
-class ContainerAppProbeHttpHeaders {
+class const ContainerAppProbeHttpHeaders({
   /// The header field name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The header field value
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ContainerAppProbeHttpHeaders].
-  /// [name] The header field name
-  /// [value] The header field value
-  const ContainerAppProbeHttpHeaders({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory ContainerAppProbeHttpHeaders.fromMap(Map<String, dynamic> map) {
-    return ContainerAppProbeHttpHeaders(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

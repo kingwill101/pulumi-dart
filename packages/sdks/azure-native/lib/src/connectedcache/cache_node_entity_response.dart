@@ -3,220 +3,163 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model representing Cache Node for ConnectedCache resource
-class CacheNodeEntityResponse {
+class const CacheNodeEntityResponse({
   /// Cache node resource total addressable space defined by the Cidr Csv block.
-  final pulumi.Input<int> addressSpace;
+  required final pulumi.Input<int> addressSpace,
+
   /// Customer requested day of week for mcc install of auto update cycle. 0 is default no selection. 1-7 are days of week, 1 is Sunday, 2 is Monday, etc.
-  final pulumi.Input<int?>? autoUpdateRequestedDay;
+  final pulumi.Input<int?>? autoUpdateRequestedDay,
+
   /// Customer requested time of the day for mcc install of auto update cycle, should be hh:mm
-  final pulumi.Input<String?>? autoUpdateRequestedTime;
+  final pulumi.Input<String?>? autoUpdateRequestedTime,
+
   /// Customer requested week of month for mcc install of auto update cycle. 0 is default no selection. 1-5 are valid weeks of month, 1 is first week, 2 is second week, etc.
-  final pulumi.Input<int?>? autoUpdateRequestedWeek;
+  final pulumi.Input<int?>? autoUpdateRequestedWeek,
+
   /// Auto Update Ring Type which is stable or beta as new values. slow or fast are legacy from version 2026-06-01.
-  final pulumi.Input<String?>? autoUpdateRingType;
+  final pulumi.Input<String?>? autoUpdateRingType,
+
   /// Cache node resource total addressable space defined by Bgp and Cidr Csv blocks.
-  final pulumi.Input<int> bgpAddressSpace;
+  required final pulumi.Input<int> bgpAddressSpace,
+
   /// Cache node resource Bgp block count.
-  final pulumi.Input<int> bgpCidrBlocksCount;
+  required final pulumi.Input<int> bgpCidrBlocksCount,
+
   /// Cache node resource last Bgp Cidr Csv update timestamp
-  final pulumi.Input<String> bgpCidrCsvLastUpdateTime;
+  required final pulumi.Input<String> bgpCidrCsvLastUpdateTime,
+
   /// Cache node resource bytes truncated from Bgp output file.
-  final pulumi.Input<int> bgpFileBytesTruncated;
+  required final pulumi.Input<int> bgpFileBytesTruncated,
+
   /// Cache node resource last Bgp report timestamp.
-  final pulumi.Input<String> bgpLastReportedTime;
+  required final pulumi.Input<String> bgpLastReportedTime,
+
   /// Cache node resource Bgp record count.
-  final pulumi.Input<int> bgpNumberOfRecords;
+  required final pulumi.Input<int> bgpNumberOfRecords,
+
   /// Cache node resource Bgp update count.
-  final pulumi.Input<int> bgpNumberOfTimesUpdated;
+  required final pulumi.Input<int> bgpNumberOfTimesUpdated,
+
   /// Cache node resource Bgp review feedback text.
-  final pulumi.Input<String> bgpReviewFeedback;
+  required final pulumi.Input<String> bgpReviewFeedback,
+
   /// Cache node resource Bgp review state string text.
-  final pulumi.Input<String> bgpReviewState;
+  required final pulumi.Input<String> bgpReviewState,
+
   /// Cache node resource Bgp review state string text in detail.
-  final pulumi.Input<String> bgpReviewStateText;
+  required final pulumi.Input<String> bgpReviewStateText,
+
   /// Cache node resource identifier of the cache node
-  final pulumi.Input<String?>? cacheNodeId;
+  final pulumi.Input<String?>? cacheNodeId,
+
   /// Cache node resource name.
-  final pulumi.Input<String?>? cacheNodeName;
+  final pulumi.Input<String?>? cacheNodeName,
+
   /// Cache node resource category.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// Cache node resource comma separated values of Cidrs.
-  final pulumi.Input<List<String>?>? cidrCsv;
+  final pulumi.Input<List<String>?>? cidrCsv,
+
   /// Cache node resource last Cidr Csv update timestamp
-  final pulumi.Input<String> cidrCsvLastUpdateTime;
+  required final pulumi.Input<String> cidrCsvLastUpdateTime,
+
   /// Cache node resource current Cidr range precedence selection type.
-  final pulumi.Input<int?>? cidrSelectionType;
+  final pulumi.Input<int?>? cidrSelectionType,
+
   /// Cache node resource customer resource client tenant Id of subscription.
-  final pulumi.Input<String> clientTenantId;
+  required final pulumi.Input<String> clientTenantId,
+
   /// Cache node resource configuration state.
-  final pulumi.Input<String> configurationState;
+  required final pulumi.Input<String> configurationState,
+
   /// Cache node resource configuration state text.
-  final pulumi.Input<String> configurationStateText;
+  required final pulumi.Input<String> configurationStateText,
+
   /// Cache node resource container configuration details.
-  final pulumi.Input<String> containerConfigurations;
+  required final pulumi.Input<String> containerConfigurations,
+
   /// Cache node resource Mcc container configuration details re-sync trigger.
-  final pulumi.Input<int> containerResyncTrigger;
+  required final pulumi.Input<int> containerResyncTrigger,
+
   /// Cache node resource create async operation Id.
-  final pulumi.Input<String> createAsyncOperationId;
+  required final pulumi.Input<String> createAsyncOperationId,
+
   /// Cache node resource customer resource Asn (autonomous system number)
-  final pulumi.Input<int?>? customerAsn;
+  final pulumi.Input<int?>? customerAsn,
+
   /// Cache node resource customer resource GUID Id.
-  final pulumi.Input<String> customerId;
+  required final pulumi.Input<String> customerId,
+
   /// Cache node resource customer index as string.
-  final pulumi.Input<String?>? customerIndex;
+  final pulumi.Input<String?>? customerIndex,
+
   /// Cache node resource customer resource name.
-  final pulumi.Input<String?>? customerName;
+  final pulumi.Input<String?>? customerName,
+
   /// Cache node resource deletion async operation Id.
-  final pulumi.Input<String> deleteAsyncOperationId;
+  required final pulumi.Input<String> deleteAsyncOperationId,
+
   /// FQDN(fully qualified domain name) value of the mcc cache node
-  final pulumi.Input<String?>? fullyQualifiedDomainName;
+  final pulumi.Input<String?>? fullyQualifiedDomainName,
+
   /// Cache node resource Azure fully qualified resource Id.
-  final pulumi.Input<String?>? fullyQualifiedResourceId;
+  final pulumi.Input<String?>? fullyQualifiedResourceId,
+
   /// Cache node resource Mcc Container Id Uri.
-  final pulumi.Input<String> imageUri;
+  required final pulumi.Input<String> imageUri,
+
   /// Cache node resource Ip address.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// Cache node resource flag for indicating if cache node is enabled.
-  final pulumi.Input<bool?>? isEnabled;
+  final pulumi.Input<bool?>? isEnabled,
+
   /// Cache node resource flag for determining if managed by enterprise as boolean.
-  final pulumi.Input<bool?>? isEnterpriseManaged;
+  final pulumi.Input<bool?>? isEnterpriseManaged,
+
   /// Cache node resource flag for indicating the cache node resource is frozen (not selectable, not editable in UI).
-  final pulumi.Input<bool> isFrozen;
+  required final pulumi.Input<bool> isFrozen,
+
   /// Cache node resource last sync timestamp.
-  final pulumi.Input<String> lastSyncWithAzureTimestamp;
+  required final pulumi.Input<String> lastSyncWithAzureTimestamp,
+
   /// Cache node resource last backend updated timestamp.
-  final pulumi.Input<String> lastUpdatedTimestamp;
+  required final pulumi.Input<String> lastUpdatedTimestamp,
+
   /// Cache node resource maximum allowed egress in Mbps.
-  final pulumi.Input<int?>? maxAllowableEgressInMbps;
+  final pulumi.Input<int?>? maxAllowableEgressInMbps,
+
   /// Cache node resource maximum allowed probability of egress.
-  final pulumi.Input<double> maxAllowableProbability;
+  required final pulumi.Input<double> maxAllowableProbability,
+
   /// Cache node resource release version.
-  final pulumi.Input<int> releaseVersion;
+  required final pulumi.Input<int> releaseVersion,
+
   /// Cache node resource review feedback text.
-  final pulumi.Input<String> reviewFeedback;
+  required final pulumi.Input<String> reviewFeedback,
+
   /// Cache node resource review process state as integer
-  final pulumi.Input<int> reviewState;
+  required final pulumi.Input<int> reviewState,
+
   /// Cache node resource review state text.
-  final pulumi.Input<String> reviewStateText;
+  required final pulumi.Input<String> reviewStateText,
+
   /// Cache node resource flag for determining if customer will be migrated.
-  final pulumi.Input<bool?>? shouldMigrate;
+  final pulumi.Input<bool?>? shouldMigrate,
+
   /// Cache node resource attempts to sync with Azure.
-  final pulumi.Input<int> synchWithAzureAttemptsCount;
+  required final pulumi.Input<int> synchWithAzureAttemptsCount,
+
   /// Cache node resource Mcc container deployment worker connection count.
-  final pulumi.Input<int> workerConnections;
+  required final pulumi.Input<int> workerConnections,
+
   /// Cache node resource last updated Mcc container deployment worker connection count timestamp.
-  final pulumi.Input<String> workerConnectionsLastUpdatedDateTime;
+  required final pulumi.Input<String> workerConnectionsLastUpdatedDateTime,
+
   /// Cache node resource Azure XCid.
-  final pulumi.Input<String> xCid;
-
-  /// Creates a new [CacheNodeEntityResponse].
-  /// [addressSpace] Cache node resource total addressable space defined by the Cidr Csv block.
-  /// [autoUpdateRequestedDay] Customer requested day of week for mcc install of auto update cycle. 0 is default no selection. 1-7 are days of week, 1 is Sunday, 2 is Monday, etc.
-  /// [autoUpdateRequestedTime] Customer requested time of the day for mcc install of auto update cycle, should be hh:mm
-  /// [autoUpdateRequestedWeek] Customer requested week of month for mcc install of auto update cycle. 0 is default no selection. 1-5 are valid weeks of month, 1 is first week, 2 is second week, etc.
-  /// [autoUpdateRingType] Auto Update Ring Type which is stable or beta as new values. slow or fast are legacy from version 2026-06-01.
-  /// [bgpAddressSpace] Cache node resource total addressable space defined by Bgp and Cidr Csv blocks.
-  /// [bgpCidrBlocksCount] Cache node resource Bgp block count.
-  /// [bgpCidrCsvLastUpdateTime] Cache node resource last Bgp Cidr Csv update timestamp
-  /// [bgpFileBytesTruncated] Cache node resource bytes truncated from Bgp output file.
-  /// [bgpLastReportedTime] Cache node resource last Bgp report timestamp.
-  /// [bgpNumberOfRecords] Cache node resource Bgp record count.
-  /// [bgpNumberOfTimesUpdated] Cache node resource Bgp update count.
-  /// [bgpReviewFeedback] Cache node resource Bgp review feedback text.
-  /// [bgpReviewState] Cache node resource Bgp review state string text.
-  /// [bgpReviewStateText] Cache node resource Bgp review state string text in detail.
-  /// [cacheNodeId] Cache node resource identifier of the cache node
-  /// [cacheNodeName] Cache node resource name.
-  /// [category] Cache node resource category.
-  /// [cidrCsv] Cache node resource comma separated values of Cidrs.
-  /// [cidrCsvLastUpdateTime] Cache node resource last Cidr Csv update timestamp
-  /// [cidrSelectionType] Cache node resource current Cidr range precedence selection type.
-  /// [clientTenantId] Cache node resource customer resource client tenant Id of subscription.
-  /// [configurationState] Cache node resource configuration state.
-  /// [configurationStateText] Cache node resource configuration state text.
-  /// [containerConfigurations] Cache node resource container configuration details.
-  /// [containerResyncTrigger] Cache node resource Mcc container configuration details re-sync trigger.
-  /// [createAsyncOperationId] Cache node resource create async operation Id.
-  /// [customerAsn] Cache node resource customer resource Asn (autonomous system number)
-  /// [customerId] Cache node resource customer resource GUID Id.
-  /// [customerIndex] Cache node resource customer index as string.
-  /// [customerName] Cache node resource customer resource name.
-  /// [deleteAsyncOperationId] Cache node resource deletion async operation Id.
-  /// [fullyQualifiedDomainName] FQDN(fully qualified domain name) value of the mcc cache node
-  /// [fullyQualifiedResourceId] Cache node resource Azure fully qualified resource Id.
-  /// [imageUri] Cache node resource Mcc Container Id Uri.
-  /// [ipAddress] Cache node resource Ip address.
-  /// [isEnabled] Cache node resource flag for indicating if cache node is enabled.
-  /// [isEnterpriseManaged] Cache node resource flag for determining if managed by enterprise as boolean.
-  /// [isFrozen] Cache node resource flag for indicating the cache node resource is frozen (not selectable, not editable in UI).
-  /// [lastSyncWithAzureTimestamp] Cache node resource last sync timestamp.
-  /// [lastUpdatedTimestamp] Cache node resource last backend updated timestamp.
-  /// [maxAllowableEgressInMbps] Cache node resource maximum allowed egress in Mbps.
-  /// [maxAllowableProbability] Cache node resource maximum allowed probability of egress.
-  /// [releaseVersion] Cache node resource release version.
-  /// [reviewFeedback] Cache node resource review feedback text.
-  /// [reviewState] Cache node resource review process state as integer
-  /// [reviewStateText] Cache node resource review state text.
-  /// [shouldMigrate] Cache node resource flag for determining if customer will be migrated.
-  /// [synchWithAzureAttemptsCount] Cache node resource attempts to sync with Azure.
-  /// [workerConnections] Cache node resource Mcc container deployment worker connection count.
-  /// [workerConnectionsLastUpdatedDateTime] Cache node resource last updated Mcc container deployment worker connection count timestamp.
-  /// [xCid] Cache node resource Azure XCid.
-  const CacheNodeEntityResponse({
-    required this.addressSpace,
-    this.autoUpdateRequestedDay,
-    this.autoUpdateRequestedTime,
-    this.autoUpdateRequestedWeek,
-    this.autoUpdateRingType,
-    required this.bgpAddressSpace,
-    required this.bgpCidrBlocksCount,
-    required this.bgpCidrCsvLastUpdateTime,
-    required this.bgpFileBytesTruncated,
-    required this.bgpLastReportedTime,
-    required this.bgpNumberOfRecords,
-    required this.bgpNumberOfTimesUpdated,
-    required this.bgpReviewFeedback,
-    required this.bgpReviewState,
-    required this.bgpReviewStateText,
-    this.cacheNodeId,
-    this.cacheNodeName,
-    required this.category,
-    this.cidrCsv,
-    required this.cidrCsvLastUpdateTime,
-    this.cidrSelectionType,
-    required this.clientTenantId,
-    required this.configurationState,
-    required this.configurationStateText,
-    required this.containerConfigurations,
-    required this.containerResyncTrigger,
-    required this.createAsyncOperationId,
-    this.customerAsn,
-    required this.customerId,
-    this.customerIndex,
-    this.customerName,
-    required this.deleteAsyncOperationId,
-    this.fullyQualifiedDomainName,
-    this.fullyQualifiedResourceId,
-    required this.imageUri,
-    this.ipAddress,
-    this.isEnabled,
-    this.isEnterpriseManaged,
-    required this.isFrozen,
-    required this.lastSyncWithAzureTimestamp,
-    required this.lastUpdatedTimestamp,
-    this.maxAllowableEgressInMbps,
-    required this.maxAllowableProbability,
-    required this.releaseVersion,
-    required this.reviewFeedback,
-    required this.reviewState,
-    required this.reviewStateText,
-    this.shouldMigrate,
-    required this.synchWithAzureAttemptsCount,
-    required this.workerConnections,
-    required this.workerConnectionsLastUpdatedDateTime,
-    required this.xCid,
-  });
-
+  required final pulumi.Input<String> xCid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressSpace': addressSpace,
@@ -269,65 +212,201 @@ class CacheNodeEntityResponse {
       'shouldMigrate': ?shouldMigrate,
       'synchWithAzureAttemptsCount': synchWithAzureAttemptsCount,
       'workerConnections': workerConnections,
-      'workerConnectionsLastUpdatedDateTime': workerConnectionsLastUpdatedDateTime,
+      'workerConnectionsLastUpdatedDateTime':
+          workerConnectionsLastUpdatedDateTime,
       'xCid': xCid,
     };
   }
 
-  factory CacheNodeEntityResponse.fromMap(Map<String, dynamic> map) {
-    return CacheNodeEntityResponse(
-      addressSpace: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['addressSpace'])),
-      autoUpdateRequestedDay: (() { final guardedValue = map['autoUpdateRequestedDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      autoUpdateRequestedTime: (() { final guardedValue = map['autoUpdateRequestedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      autoUpdateRequestedWeek: (() { final guardedValue = map['autoUpdateRequestedWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      autoUpdateRingType: (() { final guardedValue = map['autoUpdateRingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bgpAddressSpace: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bgpAddressSpace'])),
-      bgpCidrBlocksCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bgpCidrBlocksCount'])),
-      bgpCidrCsvLastUpdateTime: pulumi.Input.fromValue(map['bgpCidrCsvLastUpdateTime'] as String),
-      bgpFileBytesTruncated: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bgpFileBytesTruncated'])),
-      bgpLastReportedTime: pulumi.Input.fromValue(map['bgpLastReportedTime'] as String),
-      bgpNumberOfRecords: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bgpNumberOfRecords'])),
-      bgpNumberOfTimesUpdated: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bgpNumberOfTimesUpdated'])),
-      bgpReviewFeedback: pulumi.Input.fromValue(map['bgpReviewFeedback'] as String),
-      bgpReviewState: pulumi.Input.fromValue(map['bgpReviewState'] as String),
-      bgpReviewStateText: pulumi.Input.fromValue(map['bgpReviewStateText'] as String),
-      cacheNodeId: (() { final guardedValue = map['cacheNodeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheNodeName: (() { final guardedValue = map['cacheNodeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: pulumi.Input.fromValue(map['category'] as String),
-      cidrCsv: (() { final guardedValue = map['cidrCsv']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      cidrCsvLastUpdateTime: pulumi.Input.fromValue(map['cidrCsvLastUpdateTime'] as String),
-      cidrSelectionType: (() { final guardedValue = map['cidrSelectionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      clientTenantId: pulumi.Input.fromValue(map['clientTenantId'] as String),
-      configurationState: pulumi.Input.fromValue(map['configurationState'] as String),
-      configurationStateText: pulumi.Input.fromValue(map['configurationStateText'] as String),
-      containerConfigurations: pulumi.Input.fromValue(map['containerConfigurations'] as String),
-      containerResyncTrigger: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerResyncTrigger'])),
-      createAsyncOperationId: pulumi.Input.fromValue(map['createAsyncOperationId'] as String),
-      customerAsn: (() { final guardedValue = map['customerAsn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      customerId: pulumi.Input.fromValue(map['customerId'] as String),
-      customerIndex: (() { final guardedValue = map['customerIndex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customerName: (() { final guardedValue = map['customerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deleteAsyncOperationId: pulumi.Input.fromValue(map['deleteAsyncOperationId'] as String),
-      fullyQualifiedDomainName: (() { final guardedValue = map['fullyQualifiedDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fullyQualifiedResourceId: (() { final guardedValue = map['fullyQualifiedResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageUri: pulumi.Input.fromValue(map['imageUri'] as String),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isEnterpriseManaged: (() { final guardedValue = map['isEnterpriseManaged']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isFrozen: pulumi.Input.fromValue(map['isFrozen'] as bool),
-      lastSyncWithAzureTimestamp: pulumi.Input.fromValue(map['lastSyncWithAzureTimestamp'] as String),
-      lastUpdatedTimestamp: pulumi.Input.fromValue(map['lastUpdatedTimestamp'] as String),
-      maxAllowableEgressInMbps: (() { final guardedValue = map['maxAllowableEgressInMbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxAllowableProbability: pulumi.Input.fromValue((map['maxAllowableProbability'] as num).toDouble()),
-      releaseVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['releaseVersion'])),
-      reviewFeedback: pulumi.Input.fromValue(map['reviewFeedback'] as String),
-      reviewState: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['reviewState'])),
-      reviewStateText: pulumi.Input.fromValue(map['reviewStateText'] as String),
-      shouldMigrate: (() { final guardedValue = map['shouldMigrate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      synchWithAzureAttemptsCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['synchWithAzureAttemptsCount'])),
-      workerConnections: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['workerConnections'])),
-      workerConnectionsLastUpdatedDateTime: pulumi.Input.fromValue(map['workerConnectionsLastUpdatedDateTime'] as String),
-      xCid: pulumi.Input.fromValue(map['xCid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpace: pulumi.decodeInput(map['addressSpace'], pulumi.decodeInt),
+      autoUpdateRequestedDay: pulumi.decodeOptionalInput(
+        map['autoUpdateRequestedDay'],
+        pulumi.decodeInt,
+      ),
+      autoUpdateRequestedTime: pulumi.decodeOptionalInput(
+        map['autoUpdateRequestedTime'],
+        pulumi.decodeString,
+      ),
+      autoUpdateRequestedWeek: pulumi.decodeOptionalInput(
+        map['autoUpdateRequestedWeek'],
+        pulumi.decodeInt,
+      ),
+      autoUpdateRingType: pulumi.decodeOptionalInput(
+        map['autoUpdateRingType'],
+        pulumi.decodeString,
+      ),
+      bgpAddressSpace: pulumi.decodeInput(
+        map['bgpAddressSpace'],
+        pulumi.decodeInt,
+      ),
+      bgpCidrBlocksCount: pulumi.decodeInput(
+        map['bgpCidrBlocksCount'],
+        pulumi.decodeInt,
+      ),
+      bgpCidrCsvLastUpdateTime: pulumi.decodeInput(
+        map['bgpCidrCsvLastUpdateTime'],
+        pulumi.decodeString,
+      ),
+      bgpFileBytesTruncated: pulumi.decodeInput(
+        map['bgpFileBytesTruncated'],
+        pulumi.decodeInt,
+      ),
+      bgpLastReportedTime: pulumi.decodeInput(
+        map['bgpLastReportedTime'],
+        pulumi.decodeString,
+      ),
+      bgpNumberOfRecords: pulumi.decodeInput(
+        map['bgpNumberOfRecords'],
+        pulumi.decodeInt,
+      ),
+      bgpNumberOfTimesUpdated: pulumi.decodeInput(
+        map['bgpNumberOfTimesUpdated'],
+        pulumi.decodeInt,
+      ),
+      bgpReviewFeedback: pulumi.decodeInput(
+        map['bgpReviewFeedback'],
+        pulumi.decodeString,
+      ),
+      bgpReviewState: pulumi.decodeInput(
+        map['bgpReviewState'],
+        pulumi.decodeString,
+      ),
+      bgpReviewStateText: pulumi.decodeInput(
+        map['bgpReviewStateText'],
+        pulumi.decodeString,
+      ),
+      cacheNodeId: pulumi.decodeOptionalInput(
+        map['cacheNodeId'],
+        pulumi.decodeString,
+      ),
+      cacheNodeName: pulumi.decodeOptionalInput(
+        map['cacheNodeName'],
+        pulumi.decodeString,
+      ),
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      cidrCsv: pulumi.decodeOptionalInput(
+        map['cidrCsv'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      cidrCsvLastUpdateTime: pulumi.decodeInput(
+        map['cidrCsvLastUpdateTime'],
+        pulumi.decodeString,
+      ),
+      cidrSelectionType: pulumi.decodeOptionalInput(
+        map['cidrSelectionType'],
+        pulumi.decodeInt,
+      ),
+      clientTenantId: pulumi.decodeInput(
+        map['clientTenantId'],
+        pulumi.decodeString,
+      ),
+      configurationState: pulumi.decodeInput(
+        map['configurationState'],
+        pulumi.decodeString,
+      ),
+      configurationStateText: pulumi.decodeInput(
+        map['configurationStateText'],
+        pulumi.decodeString,
+      ),
+      containerConfigurations: pulumi.decodeInput(
+        map['containerConfigurations'],
+        pulumi.decodeString,
+      ),
+      containerResyncTrigger: pulumi.decodeInput(
+        map['containerResyncTrigger'],
+        pulumi.decodeInt,
+      ),
+      createAsyncOperationId: pulumi.decodeInput(
+        map['createAsyncOperationId'],
+        pulumi.decodeString,
+      ),
+      customerAsn: pulumi.decodeOptionalInput(
+        map['customerAsn'],
+        pulumi.decodeInt,
+      ),
+      customerId: pulumi.decodeInput(map['customerId'], pulumi.decodeString),
+      customerIndex: pulumi.decodeOptionalInput(
+        map['customerIndex'],
+        pulumi.decodeString,
+      ),
+      customerName: pulumi.decodeOptionalInput(
+        map['customerName'],
+        pulumi.decodeString,
+      ),
+      deleteAsyncOperationId: pulumi.decodeInput(
+        map['deleteAsyncOperationId'],
+        pulumi.decodeString,
+      ),
+      fullyQualifiedDomainName: pulumi.decodeOptionalInput(
+        map['fullyQualifiedDomainName'],
+        pulumi.decodeString,
+      ),
+      fullyQualifiedResourceId: pulumi.decodeOptionalInput(
+        map['fullyQualifiedResourceId'],
+        pulumi.decodeString,
+      ),
+      imageUri: pulumi.decodeInput(map['imageUri'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      isEnterpriseManaged: pulumi.decodeOptionalInput(
+        map['isEnterpriseManaged'],
+        pulumi.decodeBool,
+      ),
+      isFrozen: pulumi.decodeInput(map['isFrozen'], pulumi.decodeBool),
+      lastSyncWithAzureTimestamp: pulumi.decodeInput(
+        map['lastSyncWithAzureTimestamp'],
+        pulumi.decodeString,
+      ),
+      lastUpdatedTimestamp: pulumi.decodeInput(
+        map['lastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      maxAllowableEgressInMbps: pulumi.decodeOptionalInput(
+        map['maxAllowableEgressInMbps'],
+        pulumi.decodeInt,
+      ),
+      maxAllowableProbability: pulumi.decodeInput(
+        map['maxAllowableProbability'],
+        pulumi.decodeNumber,
+      ),
+      releaseVersion: pulumi.decodeInput(
+        map['releaseVersion'],
+        pulumi.decodeInt,
+      ),
+      reviewFeedback: pulumi.decodeInput(
+        map['reviewFeedback'],
+        pulumi.decodeString,
+      ),
+      reviewState: pulumi.decodeInput(map['reviewState'], pulumi.decodeInt),
+      reviewStateText: pulumi.decodeInput(
+        map['reviewStateText'],
+        pulumi.decodeString,
+      ),
+      shouldMigrate: pulumi.decodeOptionalInput(
+        map['shouldMigrate'],
+        pulumi.decodeBool,
+      ),
+      synchWithAzureAttemptsCount: pulumi.decodeInput(
+        map['synchWithAzureAttemptsCount'],
+        pulumi.decodeInt,
+      ),
+      workerConnections: pulumi.decodeInput(
+        map['workerConnections'],
+        pulumi.decodeInt,
+      ),
+      workerConnectionsLastUpdatedDateTime: pulumi.decodeInput(
+        map['workerConnectionsLastUpdatedDateTime'],
+        pulumi.decodeString,
+      ),
+      xCid: pulumi.decodeInput(map['xCid'], pulumi.decodeString),
     );
   }
 }

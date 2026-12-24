@@ -1,31 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secret_store_properties.dart';
 
-class SecretStoreDetails {
-  final pulumi.Input<dynamic>? secretStore;
-  final pulumi.Input<SecretStoreProperties?>? secretStoreProperties;
-
-  /// Creates a new [SecretStoreDetails].
-  /// [secretStore] Optional.
-  /// [secretStoreProperties] Optional.
-  const SecretStoreDetails({
-    this.secretStore,
-    this.secretStoreProperties,
-  });
-
+class const SecretStoreDetails({
+  final pulumi.Input<dynamic>? secretStore,
+  final pulumi.Input<SecretStoreProperties?>? secretStoreProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretStore': ?secretStore,
-      'secretStoreProperties': ?pulumi.Input.mapOptionalInputValue<SecretStoreProperties, Map<String, dynamic>>(secretStoreProperties, (value) => value.toMap()),
+      'secretStoreProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            SecretStoreProperties,
+            Map<String, dynamic>
+          >(secretStoreProperties, (value) => value.toMap()),
     };
   }
 
-  factory SecretStoreDetails.fromMap(Map<String, dynamic> map) {
-    return SecretStoreDetails(
-      secretStore: (() { final guardedValue = map['secretStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      secretStoreProperties: (() { final guardedValue = map['secretStoreProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SecretStoreProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretStore: pulumi.decodeOptionalInput(
+        map['secretStore'],
+        (value) => value,
+      ),
+      secretStoreProperties: pulumi.decodeOptionalObjectInput(
+        map['secretStoreProperties'],
+        SecretStoreProperties.fromMap,
+      ),
     );
   }
 }

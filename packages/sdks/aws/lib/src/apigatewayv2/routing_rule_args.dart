@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routing_rule_action.dart';
 import 'routing_rule_condition.dart';
 
@@ -8,51 +9,69 @@ import 'routing_rule_condition.dart';
 /// The set of arguments for RoutingRule.
 /// {@endtemplate}
 /// {@macro pulumi_apigatewayv2_routing_rule_routing_rule_args_doc}
-class RoutingRuleArgs {
+class const RoutingRuleArgs({
   /// Configuration of resulting action based on matching routing rules condition. See below.
-  final pulumi.Input<List<RoutingRuleAction>> actions;
+  required final pulumi.Input<List<RoutingRuleAction>> actions,
+
   /// Conditions configuration. See below.
-  final pulumi.Input<List<RoutingRuleCondition>> conditions;
+  required final pulumi.Input<List<RoutingRuleCondition>> conditions,
+
   /// Domain name. Must be between 1 and 512 characters in length.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Order of rule evaluation. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Value must be between 1 and 1,000,000.
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [RoutingRuleArgs].
-  /// [actions] Configuration of resulting action based on matching routing rules condition. See below.
-  /// [conditions] Conditions configuration. See below.
-  /// [domainName] Domain name. Must be between 1 and 512 characters in length.
-  /// [priority] Order of rule evaluation. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Value must be between 1 and 1,000,000.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const RoutingRuleArgs({
-    required this.actions,
-    required this.conditions,
-    required this.domainName,
-    required this.priority,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'actions': pulumi.Input.mapInputValue<List<RoutingRuleAction>, List<Map<String, dynamic>>>(actions, (value) => pulumi.Input.encodeList<RoutingRuleAction, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'conditions': pulumi.Input.mapInputValue<List<RoutingRuleCondition>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<RoutingRuleCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'actions':
+          pulumi.Input.mapInputValue<
+            List<RoutingRuleAction>,
+            List<Map<String, dynamic>>
+          >(
+            actions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RoutingRuleAction,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'conditions':
+          pulumi.Input.mapInputValue<
+            List<RoutingRuleCondition>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RoutingRuleCondition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'domainName': domainName,
       'priority': priority,
       'region': ?region,
     };
   }
 
-  factory RoutingRuleArgs.fromMap(Map<String, dynamic> map) {
-    return RoutingRuleArgs(
-      actions: pulumi.Input.fromValue(pulumi.Input.decodeList<RoutingRuleAction>(map['actions']!, (value) => RoutingRuleAction.fromMap((value as Map).cast<String, dynamic>()))),
-      conditions: pulumi.Input.fromValue(pulumi.Input.decodeList<RoutingRuleCondition>(map['conditions']!, (value) => RoutingRuleCondition.fromMap((value as Map).cast<String, dynamic>()))),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeObjectList(value, RoutingRuleAction.fromMap),
+      ),
+      conditions: pulumi.decodeInput(
+        map['conditions'],
+        (value) => pulumi.decodeObjectList(value, RoutingRuleCondition.fromMap),
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

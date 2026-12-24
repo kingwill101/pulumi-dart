@@ -5,20 +5,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// AutoPause: The database will be auto paused upon exhaustion of free limits for remainder of the month.
 ///
 /// BillForUsage: The database will continue to be online upon exhaustion of free limits and any overage will be billed.
-enum FreeLimitExhaustionBehavior implements pulumi.PulumiEnum<String> {
+enum FreeLimitExhaustionBehavior(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAutoPause("AutoPause"),
   valueBillOverUsage("BillOverUsage");
 
-  const FreeLimitExhaustionBehavior(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FreeLimitExhaustionBehavior fromValue(String value) {
-    for (final item in FreeLimitExhaustionBehavior.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FreeLimitExhaustionBehavior value: $value');
-  }
+  static FreeLimitExhaustionBehavior fromValue(String value) => switch (value) {
+    "AutoPause" => .valueAutoPause,
+    "BillOverUsage" => .valueBillOverUsage,
+    _ => throw ArgumentError(
+      'Unknown FreeLimitExhaustionBehavior value: $value',
+    ),
+  };
 }

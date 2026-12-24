@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGraphResourceGraph.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_graph_resource_graph_args_doc}
-class GetGraphResourceGraphArgs {
+class const GetGraphResourceGraphArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB graph resource name.
-  final pulumi.Input<String> graphName;
+  required final pulumi.Input<String> graphName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGraphResourceGraphArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [graphName] Cosmos DB graph resource name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGraphResourceGraphArgs({
-    required this.accountName,
-    required this.graphName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetGraphResourceGraphArgs {
     };
   }
 
-  factory GetGraphResourceGraphArgs.fromMap(Map<String, dynamic> map) {
-    return GetGraphResourceGraphArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      graphName: pulumi.Input.fromValue(map['graphName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      graphName: pulumi.decodeInput(map['graphName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

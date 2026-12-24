@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sync_cloud_endpoint_args.dart';
 import 'sync_cloud_endpoint_state.dart';
 
@@ -440,12 +441,16 @@ import 'sync_cloud_endpoint_state.dart';
 class SyncCloudEndpoint extends pulumi.CustomResource {
   /// The Storage Share name to be synchronized in this Storage Sync Cloud Endpoint. Changing this forces a new Storage Sync Cloud Endpoint to be created.
   late final pulumi.Output<String> fileShareName;
+
   /// The name which should be used for this Storage Sync Cloud Endpoint. Changing this forces a new Storage Sync Cloud Endpoint to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Storage Account where the Storage Share exists. Changing this forces a new Storage Sync Cloud Endpoint to be created.
   late final pulumi.Output<String> storageAccountId;
+
   /// The Tenant ID of the Storage Account where the Storage Share exists. Changing this forces a new Storage Sync Cloud Endpoint to be created. Defaults to the current tenant id.
   late final pulumi.Output<String> storageAccountTenantId;
+
   /// The ID of the Storage Sync Group where this Cloud Endpoint should be created. Changing this forces a new Storage Sync Cloud Endpoint to be created.
   late final pulumi.Output<String> storageSyncGroupId;
 
@@ -458,11 +463,11 @@ class SyncCloudEndpoint extends pulumi.CustomResource {
     SyncCloudEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/syncCloudEndpoint:SyncCloudEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/syncCloudEndpoint:SyncCloudEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     fileShareName = registerOutput<String>('fileShareName');
     this.name = registerOutput<String>('name');
     storageAccountId = registerOutput<String>('storageAccountId');
@@ -489,11 +494,11 @@ class SyncCloudEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/syncCloudEndpoint:SyncCloudEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/syncCloudEndpoint:SyncCloudEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fileShareName = registerOutput<String>('fileShareName');
     this.name = registerOutput<String>('name');
     storageAccountId = registerOutput<String>('storageAccountId');
@@ -511,7 +516,7 @@ class SyncCloudEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fileShareName = registerOutput<String>('fileShareName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     storageAccountId = registerOutput<String>('storageAccountId');
     storageAccountTenantId = registerOutput<String>('storageAccountTenantId');
     storageSyncGroupId = registerOutput<String>('storageSyncGroupId');

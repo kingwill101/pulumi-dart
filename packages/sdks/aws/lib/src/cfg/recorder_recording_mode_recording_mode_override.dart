@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RecorderRecordingModeRecordingModeOverride {
+class const RecorderRecordingModeRecordingModeOverride({
   /// A description you provide of the override.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The recording frequency for the resources in the override block. `CONTINUOUS` or `DAILY`.
-  final pulumi.Input<String> recordingFrequency;
+  required final pulumi.Input<String> recordingFrequency,
+
   /// A list that specifies the types of AWS resources for which the override applies to.  See [restrictions in the AWS Docs](https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingModeOverride.html)
-  final pulumi.Input<List<String>> resourceTypes;
-
-  /// Creates a new [RecorderRecordingModeRecordingModeOverride].
-  /// [description] A description you provide of the override.
-  /// [recordingFrequency] The recording frequency for the resources in the override block. `CONTINUOUS` or `DAILY`.
-  /// [resourceTypes] A list that specifies the types of AWS resources for which the override applies to.  See [restrictions in the AWS Docs](https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingModeOverride.html)
-  const RecorderRecordingModeRecordingModeOverride({
-    this.description,
-    required this.recordingFrequency,
-    required this.resourceTypes,
-  });
-
+  required final pulumi.Input<List<String>> resourceTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,20 @@ class RecorderRecordingModeRecordingModeOverride {
     };
   }
 
-  factory RecorderRecordingModeRecordingModeOverride.fromMap(Map<String, dynamic> map) {
-    return RecorderRecordingModeRecordingModeOverride(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recordingFrequency: pulumi.Input.fromValue(map['recordingFrequency'] as String),
-      resourceTypes: pulumi.Input.fromValue((map['resourceTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      recordingFrequency: pulumi.decodeInput(
+        map['recordingFrequency'],
+        pulumi.decodeString,
+      ),
+      resourceTypes: pulumi.decodeInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

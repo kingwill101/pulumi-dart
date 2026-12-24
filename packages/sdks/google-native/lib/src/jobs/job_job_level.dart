@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The experience level associated with the job, such as "Entry Level".
-enum JobJobLevel implements pulumi.PulumiEnum<String> {
+enum JobJobLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   jobLevelUnspecified("JOB_LEVEL_UNSPECIFIED"),
   entryLevel("ENTRY_LEVEL"),
   experienced("EXPERIENCED"),
@@ -9,16 +10,13 @@ enum JobJobLevel implements pulumi.PulumiEnum<String> {
   director("DIRECTOR"),
   executive("EXECUTIVE");
 
-  const JobJobLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobJobLevel fromValue(String value) {
-    for (final item in JobJobLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobJobLevel value: $value');
-  }
+  static JobJobLevel fromValue(String value) => switch (value) {
+    "JOB_LEVEL_UNSPECIFIED" => .jobLevelUnspecified,
+    "ENTRY_LEVEL" => .entryLevel,
+    "EXPERIENCED" => .experienced,
+    "MANAGER" => .manager,
+    "DIRECTOR" => .director,
+    "EXECUTIVE" => .executive,
+    _ => throw ArgumentError('Unknown JobJobLevel value: $value'),
+  };
 }

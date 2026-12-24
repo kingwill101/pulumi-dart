@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatasetCreateRequestRegistration {
+class const DatasetCreateRequestRegistration({
   /// The description for the dataset.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the dataset.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Tags associated with the dataset.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [DatasetCreateRequestRegistration].
-  /// [description] The description for the dataset.
-  /// [name] The name of the dataset.
-  /// [tags] Tags associated with the dataset.
-  const DatasetCreateRequestRegistration({
-    this.description,
-    this.name,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,17 @@ class DatasetCreateRequestRegistration {
     };
   }
 
-  factory DatasetCreateRequestRegistration.fromMap(Map<String, dynamic> map) {
-    return DatasetCreateRequestRegistration(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

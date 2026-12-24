@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SomeResource.
 /// {@endtemplate}
 /// {@macro pulumi_lambda_some_resource_args_doc}
-class SomeResourceArgs {
-  final pulumi.Input<String> builtins;
-  final pulumi.Input<String> lambda;
-  final pulumi.Input<String> property;
-
-  /// Creates a new [SomeResourceArgs].
-  /// [builtins] Required.
-  /// [lambda] Required.
-  /// [property] Required.
-  const SomeResourceArgs({
-    required this.builtins,
-    required this.lambda,
-    required this.property,
-  });
-
+class const SomeResourceArgs({
+  required final pulumi.Input<String> builtins,
+  required final pulumi.Input<String> lambda,
+  required final pulumi.Input<String> property,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'builtins': builtins,
@@ -29,11 +19,11 @@ class SomeResourceArgs {
     };
   }
 
-  factory SomeResourceArgs.fromMap(Map<String, dynamic> map) {
-    return SomeResourceArgs(
-      builtins: pulumi.Input.fromValue(map['builtins'] as String),
-      lambda: pulumi.Input.fromValue(map['lambda'] as String),
-      property: pulumi.Input.fromValue(map['property'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      builtins: pulumi.decodeInput(map['builtins'], pulumi.decodeString),
+      lambda: pulumi.decodeInput(map['lambda'], pulumi.decodeString),
+      property: pulumi.decodeInput(map['property'], pulumi.decodeString),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkload.
 /// {@endtemplate}
 /// {@macro pulumi_assuredworkloads_v1_get_workload_args_doc}
-class GetWorkloadArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> workloadId;
-
-  /// Creates a new [GetWorkloadArgs].
-  /// [location] Required.
-  /// [organizationId] Required.
-  /// [workloadId] Required.
-  const GetWorkloadArgs({
-    required this.location,
-    required this.organizationId,
-    required this.workloadId,
-  });
-
+class const GetWorkloadArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> workloadId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetWorkloadArgs {
     };
   }
 
-  factory GetWorkloadArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      workloadId: pulumi.Input.fromValue(map['workloadId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      workloadId: pulumi.decodeInput(map['workloadId'], pulumi.decodeString),
     );
   }
 }

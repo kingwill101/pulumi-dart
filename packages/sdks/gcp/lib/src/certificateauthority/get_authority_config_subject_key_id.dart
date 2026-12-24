@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAuthorityConfigSubjectKeyId {
+class const GetAuthorityConfigSubjectKeyId({
   /// The value of the KeyId in lowercase hexadecimal.
-  final pulumi.Input<String> keyId;
-
-  /// Creates a new [GetAuthorityConfigSubjectKeyId].
-  /// [keyId] The value of the KeyId in lowercase hexadecimal.
-  const GetAuthorityConfigSubjectKeyId({
-    required this.keyId,
-  });
-
+  required final pulumi.Input<String> keyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyId': keyId,
-    };
+    return <String, dynamic>{'keyId': keyId};
   }
 
-  factory GetAuthorityConfigSubjectKeyId.fromMap(Map<String, dynamic> map) {
-    return GetAuthorityConfigSubjectKeyId(
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString));
   }
 }

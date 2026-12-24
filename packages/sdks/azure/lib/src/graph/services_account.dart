@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'services_account_args.dart';
 import 'services_account_state.dart';
 
@@ -238,12 +239,16 @@ import 'services_account_state.dart';
 class ServicesAccount extends pulumi.CustomResource {
   /// Customer owned application ID. Changing this forces a new Account to be created.
   late final pulumi.Output<String> applicationId;
+
   /// Billing Plan Id.
   late final pulumi.Output<String> billingPlanId;
+
   /// Specifies the name of this Account. Changing this forces a new Account to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group within which this Account should exist. Changing this forces a new Account to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Account.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -256,16 +261,22 @@ class ServicesAccount extends pulumi.CustomResource {
     ServicesAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:graph/servicesAccount:ServicesAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:graph/servicesAccount:ServicesAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     billingPlanId = registerOutput<String>('billingPlanId');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ServicesAccount] resource's state with the given [name] and [id].
@@ -287,16 +298,22 @@ class ServicesAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:graph/servicesAccount:ServicesAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:graph/servicesAccount:ServicesAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     billingPlanId = registerOutput<String>('billingPlanId');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServicesAccount] resource.
@@ -310,8 +327,14 @@ class ServicesAccount extends pulumi.CustomResource {
       ) {
     applicationId = registerOutput<String>('applicationId');
     billingPlanId = registerOutput<String>('billingPlanId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

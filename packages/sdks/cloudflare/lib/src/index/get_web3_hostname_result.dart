@@ -1,53 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWeb3Hostname.
-class GetWeb3HostnameResult {
-  final String? createdOn;
+class const GetWeb3HostnameResult({
+  final String? createdOn,
+
   /// Specify an optional description of the hostname.
-  final String? description;
+  final String? description,
+
   /// Specify the DNSLink value used if the target is ipfs.
-  final String? dnslink;
+  final String? dnslink,
+
   /// Specify the identifier of the hostname.
-  final String? id;
+  final String? id,
+
   /// Specify the identifier of the hostname.
-  final String? identifier;
-  final String? modifiedOn;
+  final String? identifier,
+  final String? modifiedOn,
+
   /// Specify the hostname that points to the target gateway via CNAME.
-  final String? name;
+  final String? name,
+
   /// Specifies the status of the hostname's activation.
   /// Available values: "active", "pending", "deleting", "error".
-  final String? status;
+  final String? status,
+
   /// Specify the target gateway of the hostname.
   /// Available values: "ethereum", "ipfs", "ipfs*universal*path".
-  final String? target;
+  final String? target,
+
   /// Specify the identifier of the hostname.
-  final String? zoneId;
-
-  /// Creates a new [GetWeb3HostnameResult].
-  /// [createdOn] Optional.
-  /// [description] Specify an optional description of the hostname.
-  /// [dnslink] Specify the DNSLink value used if the target is ipfs.
-  /// [id] Specify the identifier of the hostname.
-  /// [identifier] Specify the identifier of the hostname.
-  /// [modifiedOn] Optional.
-  /// [name] Specify the hostname that points to the target gateway via CNAME.
-  /// [status] Specifies the status of the hostname's activation.
-  /// [target] Specify the target gateway of the hostname.
-  /// [zoneId] Specify the identifier of the hostname.
-  const GetWeb3HostnameResult({
-    this.createdOn,
-    this.description,
-    this.dnslink,
-    this.id,
-    this.identifier,
-    this.modifiedOn,
-    this.name,
-    this.status,
-    this.target,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': ?createdOn,
@@ -63,18 +48,21 @@ class GetWeb3HostnameResult {
     };
   }
 
-  factory GetWeb3HostnameResult.fromMap(Map<String, dynamic> map) {
-    return GetWeb3HostnameResult(
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnslink: (() { final guardedValue = map['dnslink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dnslink: pulumi.decodeOptional(map['dnslink'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identifier: pulumi.decodeOptional(map['identifier'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      target: pulumi.decodeOptional(map['target'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

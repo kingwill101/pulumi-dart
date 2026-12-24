@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_alias_args.dart';
 import 'account_alias_state.dart';
 
@@ -129,11 +130,11 @@ class AccountAlias extends pulumi.CustomResource {
     AccountAliasArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/accountAlias:AccountAlias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/accountAlias:AccountAlias',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountAlias = registerOutput<String>('accountAlias');
   }
 
@@ -156,11 +157,11 @@ class AccountAlias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/accountAlias:AccountAlias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/accountAlias:AccountAlias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountAlias = registerOutput<String>('accountAlias');
   }
 

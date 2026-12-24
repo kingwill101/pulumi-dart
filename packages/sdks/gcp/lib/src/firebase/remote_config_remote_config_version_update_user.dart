@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RemoteConfigRemoteConfigVersionUpdateUser {
+class const RemoteConfigRemoteConfigVersionUpdateUser({
   /// (Output)
   /// Email address.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// (Output)
   /// Image URL.
-  final pulumi.Input<String?>? imageUrl;
+  final pulumi.Input<String?>? imageUrl,
+
   /// (Output)
   /// Display name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [RemoteConfigRemoteConfigVersionUpdateUser].
-  /// [email] (Output)
-  /// [imageUrl] (Output)
-  /// [name] (Output)
-  const RemoteConfigRemoteConfigVersionUpdateUser({
-    this.email,
-    this.imageUrl,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'email': ?email,
@@ -31,11 +23,14 @@ class RemoteConfigRemoteConfigVersionUpdateUser {
     };
   }
 
-  factory RemoteConfigRemoteConfigVersionUpdateUser.fromMap(Map<String, dynamic> map) {
-    return RemoteConfigRemoteConfigVersionUpdateUser(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageUrl: (() { final guardedValue = map['imageUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      imageUrl: pulumi.decodeOptionalInput(
+        map['imageUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

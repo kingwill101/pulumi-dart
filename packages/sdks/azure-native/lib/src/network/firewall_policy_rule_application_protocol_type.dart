@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Protocol type.
-enum FirewallPolicyRuleApplicationProtocolType implements pulumi.PulumiEnum<String> {
+enum FirewallPolicyRuleApplicationProtocolType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHttp("Http"),
   valueHttps("Https");
 
-  const FirewallPolicyRuleApplicationProtocolType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FirewallPolicyRuleApplicationProtocolType fromValue(String value) {
-    for (final item in FirewallPolicyRuleApplicationProtocolType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FirewallPolicyRuleApplicationProtocolType value: $value');
-  }
+  static FirewallPolicyRuleApplicationProtocolType fromValue(String value) =>
+      switch (value) {
+        "Http" => .valueHttp,
+        "Https" => .valueHttps,
+        _ => throw ArgumentError(
+          'Unknown FirewallPolicyRuleApplicationProtocolType value: $value',
+        ),
+      };
 }

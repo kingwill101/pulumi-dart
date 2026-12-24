@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gateway or VpnServerConfiguration Radius server with radius secret details
-class RadiusAuthServerResponse {
+class const RadiusAuthServerResponse({
   /// Radius server IPAddress
-  final pulumi.Input<String?>? radiusServerAddress;
+  final pulumi.Input<String?>? radiusServerAddress,
+
   /// Radius server secret
-  final pulumi.Input<String?>? radiusServerSecret;
-
-  /// Creates a new [RadiusAuthServerResponse].
-  /// [radiusServerAddress] Radius server IPAddress
-  /// [radiusServerSecret] Radius server secret
-  const RadiusAuthServerResponse({
-    this.radiusServerAddress,
-    this.radiusServerSecret,
-  });
-
+  final pulumi.Input<String?>? radiusServerSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'radiusServerAddress': ?radiusServerAddress,
@@ -24,10 +17,16 @@ class RadiusAuthServerResponse {
     };
   }
 
-  factory RadiusAuthServerResponse.fromMap(Map<String, dynamic> map) {
-    return RadiusAuthServerResponse(
-      radiusServerAddress: (() { final guardedValue = map['radiusServerAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      radiusServerSecret: (() { final guardedValue = map['radiusServerSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      radiusServerAddress: pulumi.decodeOptionalInput(
+        map['radiusServerAddress'],
+        pulumi.decodeString,
+      ),
+      radiusServerSecret: pulumi.decodeOptionalInput(
+        map['radiusServerSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

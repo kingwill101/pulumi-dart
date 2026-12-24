@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PartitionIndexPartitionIndex {
+class const PartitionIndexPartitionIndex({
   /// Name of the partition index.
-  final pulumi.Input<String?>? indexName;
+  final pulumi.Input<String?>? indexName,
+
   /// Status of the partition index.
-  final pulumi.Input<String?>? indexStatus;
+  final pulumi.Input<String?>? indexStatus,
+
   /// Keys for the partition index.
-  final pulumi.Input<List<String>?>? keys;
-
-  /// Creates a new [PartitionIndexPartitionIndex].
-  /// [indexName] Name of the partition index.
-  /// [indexStatus] Status of the partition index.
-  /// [keys] Keys for the partition index.
-  const PartitionIndexPartitionIndex({
-    this.indexName,
-    this.indexStatus,
-    this.keys,
-  });
-
+  final pulumi.Input<List<String>?>? keys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'indexName': ?indexName,
@@ -28,11 +20,20 @@ class PartitionIndexPartitionIndex {
     };
   }
 
-  factory PartitionIndexPartitionIndex.fromMap(Map<String, dynamic> map) {
-    return PartitionIndexPartitionIndex(
-      indexName: (() { final guardedValue = map['indexName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indexStatus: (() { final guardedValue = map['indexStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keys: (() { final guardedValue = map['keys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexName: pulumi.decodeOptionalInput(
+        map['indexName'],
+        pulumi.decodeString,
+      ),
+      indexStatus: pulumi.decodeOptionalInput(
+        map['indexStatus'],
+        pulumi.decodeString,
+      ),
+      keys: pulumi.decodeOptionalInput(
+        map['keys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

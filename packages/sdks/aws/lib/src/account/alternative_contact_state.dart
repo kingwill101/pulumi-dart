@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AlternativeContact resources.
-class AlternativeContactState {
+class const AlternativeContactState({
   /// ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Type of the alternate contact. Allowed values are: `BILLING`, `OPERATIONS`, `SECURITY`.
-  final pulumi.Input<String?>? alternateContactType;
+  final pulumi.Input<String?>? alternateContactType,
+
   /// An email address for the alternate contact.
-  final pulumi.Input<String?>? emailAddress;
+  final pulumi.Input<String?>? emailAddress,
+
   /// Name of the alternate contact.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Phone number for the alternate contact.
-  final pulumi.Input<String?>? phoneNumber;
+  final pulumi.Input<String?>? phoneNumber,
+
   /// Title for the alternate contact.
-  final pulumi.Input<String?>? title;
-
-  /// Creates a new [AlternativeContactState].
-  /// [accountId] ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  /// [alternateContactType] Type of the alternate contact. Allowed values are: `BILLING`, `OPERATIONS`, `SECURITY`.
-  /// [emailAddress] An email address for the alternate contact.
-  /// [name] Name of the alternate contact.
-  /// [phoneNumber] Phone number for the alternate contact.
-  /// [title] Title for the alternate contact.
-  const AlternativeContactState({
-    this.accountId,
-    this.alternateContactType,
-    this.emailAddress,
-    this.name,
-    this.phoneNumber,
-    this.title,
-  });
-
+  final pulumi.Input<String?>? title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -44,14 +33,26 @@ class AlternativeContactState {
     };
   }
 
-  factory AlternativeContactState.fromMap(Map<String, dynamic> map) {
-    return AlternativeContactState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      alternateContactType: (() { final guardedValue = map['alternateContactType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailAddress: (() { final guardedValue = map['emailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: (() { final guardedValue = map['phoneNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      alternateContactType: pulumi.decodeOptionalInput(
+        map['alternateContactType'],
+        pulumi.decodeString,
+      ),
+      emailAddress: pulumi.decodeOptionalInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      phoneNumber: pulumi.decodeOptionalInput(
+        map['phoneNumber'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
     );
   }
 }

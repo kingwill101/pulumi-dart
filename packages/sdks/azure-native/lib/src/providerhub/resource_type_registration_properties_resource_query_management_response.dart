@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource query management options.
-class ResourceTypeRegistrationPropertiesResourceQueryManagementResponse {
+class const ResourceTypeRegistrationPropertiesResourceQueryManagementResponse({
   /// Filter option.
-  final pulumi.Input<String?>? filterOption;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceQueryManagementResponse].
-  /// [filterOption] Filter option.
-  const ResourceTypeRegistrationPropertiesResourceQueryManagementResponse({
-    this.filterOption,
-  });
-
+  final pulumi.Input<String?>? filterOption,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filterOption': ?filterOption,
-    };
+    return <String, dynamic>{'filterOption': ?filterOption};
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceQueryManagementResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceQueryManagementResponse(
-      filterOption: (() { final guardedValue = map['filterOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterOption: pulumi.decodeOptionalInput(
+        map['filterOption'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

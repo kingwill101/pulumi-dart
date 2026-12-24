@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMqttBridgeConnector.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperationsmq_get_mqtt_bridge_connector_args_doc}
-class GetMqttBridgeConnectorArgs {
+class const GetMqttBridgeConnectorArgs({
   /// Name of MQ resource
-  final pulumi.Input<String> mqName;
+  required final pulumi.Input<String> mqName,
+
   /// Name of MQ mqttBridgeConnector resource
-  final pulumi.Input<String> mqttBridgeConnectorName;
+  required final pulumi.Input<String> mqttBridgeConnectorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMqttBridgeConnectorArgs].
-  /// [mqName] Name of MQ resource
-  /// [mqttBridgeConnectorName] Name of MQ mqttBridgeConnector resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMqttBridgeConnectorArgs({
-    required this.mqName,
-    required this.mqttBridgeConnectorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mqName': mqName,
@@ -32,11 +24,17 @@ class GetMqttBridgeConnectorArgs {
     };
   }
 
-  factory GetMqttBridgeConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetMqttBridgeConnectorArgs(
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      mqttBridgeConnectorName: pulumi.Input.fromValue(map['mqttBridgeConnectorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      mqttBridgeConnectorName: pulumi.decodeInput(
+        map['mqttBridgeConnectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

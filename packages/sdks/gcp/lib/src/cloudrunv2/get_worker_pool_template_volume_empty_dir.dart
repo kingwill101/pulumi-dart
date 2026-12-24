@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerPoolTemplateVolumeEmptyDir {
+class const GetWorkerPoolTemplateVolumeEmptyDir({
   /// The different types of medium supported for EmptyDir. Default value: "MEMORY" Possible values: ["MEMORY", "DISK"]
-  final pulumi.Input<String> medium;
+  required final pulumi.Input<String> medium,
+
   /// Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers in a pod. This field's values are of the 'Quantity' k8s type: https://kubernetes.io/docs/reference/kubernetes-api/common-definitions/quantity/. The default is nil which means that the limit is undefined. More info: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir.
-  final pulumi.Input<String> sizeLimit;
-
-  /// Creates a new [GetWorkerPoolTemplateVolumeEmptyDir].
-  /// [medium] The different types of medium supported for EmptyDir. Default value: "MEMORY" Possible values: ["MEMORY", "DISK"]
-  /// [sizeLimit] Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers in a pod. This field's values are of the 'Quantity' k8s type: https://kubernetes.io/docs/reference/kubernetes-api/common-definitions/quantity/. The default is nil which means that the limit is undefined. More info: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir.
-  const GetWorkerPoolTemplateVolumeEmptyDir({
-    required this.medium,
-    required this.sizeLimit,
-  });
-
+  required final pulumi.Input<String> sizeLimit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'medium': medium,
-      'sizeLimit': sizeLimit,
-    };
+    return <String, dynamic>{'medium': medium, 'sizeLimit': sizeLimit};
   }
 
-  factory GetWorkerPoolTemplateVolumeEmptyDir.fromMap(Map<String, dynamic> map) {
-    return GetWorkerPoolTemplateVolumeEmptyDir(
-      medium: pulumi.Input.fromValue(map['medium'] as String),
-      sizeLimit: pulumi.Input.fromValue(map['sizeLimit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      medium: pulumi.decodeInput(map['medium'], pulumi.decodeString),
+      sizeLimit: pulumi.decodeInput(map['sizeLimit'], pulumi.decodeString),
     );
   }
 }

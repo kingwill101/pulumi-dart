@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'serverless_cache_args.dart';
 import 'serverless_cache_cache_usage_limits.dart';
 import 'serverless_cache_endpoint.dart';
@@ -894,51 +895,72 @@ import 'serverless_cache_timeouts.dart';
 class ServerlessCache extends pulumi.CustomResource {
   /// ARN of the serverless cache.
   late final pulumi.Output<String> arn;
+
   /// Sets the cache usage limits for storage and ElastiCache Processing Units for the cache. See `cacheUsageLimits` Block for details.
   late final pulumi.Output<ServerlessCacheCacheUsageLimits?> cacheUsageLimits;
+
   /// Connectivity option for the cache. Valid values are `vpc` (reachable only from within a VPC) and `public` (reachable over the internet, `valkey` only). Defaults to `vpc`. A `public` endpoint requires `engine` `valkey` with `majorEngineVersion` `9` or later, requires IAM authentication over TLS 1.3, and is created without `subnetIds` or `securityGroupIds`. These `public` requirements are enforced by AWS and are not validated by the provider, so an invalid combination fails at apply time with the AWS API error rather than during `plan`. This value cannot be changed after creation.
   late final pulumi.Output<String> connectionType;
+
   /// Timestamp of when the serverless cache was created.
   late final pulumi.Output<String> createTime;
+
   /// The daily time that snapshots will be created from the new serverless cache. Only supported for engine types `"redis"` or `"valkey"`. Defaults to `0`.
   late final pulumi.Output<String> dailySnapshotTime;
+
   /// User-provided description for the serverless cache. The default is NULL.
   late final pulumi.Output<String> description;
+
   /// Represents the information required for client programs to connect to a cache node. See `endpoint` Block for details.
   late final pulumi.Output<List<ServerlessCacheEndpoint>> endpoints;
+
   /// Name of the cache engine to be used for this cache cluster. Valid values are `memcached`, `redis` or `valkey`.
   late final pulumi.Output<String> engine;
+
   /// The name and version number of the engine the serverless cache is compatible with.
   late final pulumi.Output<String> fullEngineVersion;
+
   /// ARN of the customer managed key for encrypting the data at rest. If no KMS key is provided, a default service key is used.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// The version of the cache engine that will be used to create the serverless cache.
   /// See [Describe Cache Engine Versions](https://docs.aws.amazon.com/cli/latest/reference/elasticache/describe-cache-engine-versions.html) in the AWS Documentation for supported versions.
   late final pulumi.Output<String> majorEngineVersion;
+
   /// The Cluster name which serves as a unique identifier to the serverless cache
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// IP protocol version used by the serverless cache. Valid values are `ipv4`, `ipv6`, or `dualStack`. `ipv6` is only supported with IPv6-only subnets. If not specified, defaults to `ipv4`, unless all provided subnets are IPv6-only, in which case it defaults to `ipv6`.
   late final pulumi.Output<String> networkType;
+
   /// Represents the information required for client programs to connect to a cache node. See `readerEndpoint` Block for details.
   late final pulumi.Output<List<ServerlessCacheReaderEndpoint>> readerEndpoints;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A list of the one or more VPC security groups to be associated with the serverless cache. The security group will authorize traffic access for the VPC end-point (private-link). If no other information is given this will be the VPC’s Default Security Group that is associated with the cluster VPC end-point.
   late final pulumi.Output<List<String>> securityGroupIds;
+
   /// The list of ARN(s) of the snapshot that the new serverless cache will be created from. Only supported for engine types `"redis"` or `"valkey"`.
   late final pulumi.Output<List<String>?> snapshotArnsToRestores;
+
   /// The number of snapshots that will be retained for the serverless cache that is being created. As new snapshots beyond this limit are added, the oldest snapshots will be deleted on a rolling basis. Only supported for engine types `"redis"` or `"valkey"`.
   late final pulumi.Output<int> snapshotRetentionLimit;
+
   /// The current status of the serverless cache. The allowed values are CREATING, AVAILABLE, DELETING, CREATE-FAILED and MODIFYING.
   late final pulumi.Output<String> status;
+
   /// A list of the identifiers of the subnets where the VPC endpoint for the serverless cache will be deployed. All the subnetIds must belong to the same VPC.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ServerlessCacheTimeouts?> timeouts;
+
   /// The identifier of the UserGroup to be associated with the serverless cache. Available for Redis and Valkey. Default is NULL.
   late final pulumi.Output<String?> userGroupId;
 
@@ -951,34 +973,90 @@ class ServerlessCache extends pulumi.CustomResource {
     ServerlessCacheArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/serverlessCache:ServerlessCache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elasticache/serverlessCache:ServerlessCache',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>('cacheUsageLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheCacheUsageLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>(
+      'cacheUsageLimits',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerlessCacheCacheUsageLimits.fromMap,
+      ),
+    );
     connectionType = registerOutput<String>('connectionType');
     createTime = registerOutput<String>('createTime');
     dailySnapshotTime = registerOutput<String>('dailySnapshotTime');
     description = registerOutput<String>('description');
-    endpoints = registerOutput<List<ServerlessCacheEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheEndpoint>(guardedValue, (value) => ServerlessCacheEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ServerlessCacheEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServerlessCacheEndpoint.fromMap),
+      ),
+    );
     engine = registerOutput<String>('engine');
     fullEngineVersion = registerOutput<String>('fullEngineVersion');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
     this.name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
-    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>('readerEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheReaderEndpoint>(guardedValue, (value) => ServerlessCacheReaderEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>(
+      'readerEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServerlessCacheReaderEndpoint.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArnsToRestores = registerOutput<List<String>?>('snapshotArnsToRestores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArnsToRestores = registerOutput<List<String>?>(
+      'snapshotArnsToRestores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ServerlessCacheTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ServerlessCacheTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerlessCacheTimeouts.fromMap),
+    );
     userGroupId = registerOutput<String?>('userGroupId');
   }
 
@@ -1001,34 +1079,90 @@ class ServerlessCache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/serverlessCache:ServerlessCache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elasticache/serverlessCache:ServerlessCache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>('cacheUsageLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheCacheUsageLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>(
+      'cacheUsageLimits',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerlessCacheCacheUsageLimits.fromMap,
+      ),
+    );
     connectionType = registerOutput<String>('connectionType');
     createTime = registerOutput<String>('createTime');
     dailySnapshotTime = registerOutput<String>('dailySnapshotTime');
     description = registerOutput<String>('description');
-    endpoints = registerOutput<List<ServerlessCacheEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheEndpoint>(guardedValue, (value) => ServerlessCacheEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ServerlessCacheEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServerlessCacheEndpoint.fromMap),
+      ),
+    );
     engine = registerOutput<String>('engine');
     fullEngineVersion = registerOutput<String>('fullEngineVersion');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
     this.name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
-    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>('readerEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheReaderEndpoint>(guardedValue, (value) => ServerlessCacheReaderEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>(
+      'readerEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServerlessCacheReaderEndpoint.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArnsToRestores = registerOutput<List<String>?>('snapshotArnsToRestores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArnsToRestores = registerOutput<List<String>?>(
+      'snapshotArnsToRestores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ServerlessCacheTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ServerlessCacheTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerlessCacheTimeouts.fromMap),
+    );
     userGroupId = registerOutput<String?>('userGroupId');
   }
 
@@ -1042,28 +1176,84 @@ class ServerlessCache extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>('cacheUsageLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheCacheUsageLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheUsageLimits = registerOutput<ServerlessCacheCacheUsageLimits?>(
+      'cacheUsageLimits',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerlessCacheCacheUsageLimits.fromMap,
+      ),
+    );
     connectionType = registerOutput<String>('connectionType');
     createTime = registerOutput<String>('createTime');
     dailySnapshotTime = registerOutput<String>('dailySnapshotTime');
     description = registerOutput<String>('description');
-    endpoints = registerOutput<List<ServerlessCacheEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheEndpoint>(guardedValue, (value) => ServerlessCacheEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<ServerlessCacheEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServerlessCacheEndpoint.fromMap),
+      ),
+    );
     engine = registerOutput<String>('engine');
     fullEngineVersion = registerOutput<String>('fullEngineVersion');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     majorEngineVersion = registerOutput<String>('majorEngineVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
-    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>('readerEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCacheReaderEndpoint>(guardedValue, (value) => ServerlessCacheReaderEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    readerEndpoints = registerOutput<List<ServerlessCacheReaderEndpoint>>(
+      'readerEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServerlessCacheReaderEndpoint.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArnsToRestores = registerOutput<List<String>?>('snapshotArnsToRestores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArnsToRestores = registerOutput<List<String>?>(
+      'snapshotArnsToRestores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     status = registerOutput<String>('status');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ServerlessCacheTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerlessCacheTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ServerlessCacheTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServerlessCacheTimeouts.fromMap),
+    );
     userGroupId = registerOutput<String?>('userGroupId');
   }
 }

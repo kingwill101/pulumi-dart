@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_assignment_args.dart';
 import 'get_access_policy_assignment_result.dart';
 import 'get_args.dart';
@@ -156,10 +157,7 @@ import 'get_result.dart';
 /// * `Microsoft.Cache` - 2025-07-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_managedredis_get_get_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResult> get(
-  GetArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetResult> get(GetArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure:managedredis/get:get',
@@ -173,11 +171,13 @@ pulumi.Output<GetResult> getOutput(
   GetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:managedredis/get:get',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:managedredis/get:get',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed Redis Access Policy Assignment.
@@ -338,9 +338,11 @@ pulumi.Output<GetAccessPolicyAssignmentResult> getAccessPolicyAssignmentOutput(
   GetAccessPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:managedredis/getAccessPolicyAssignment:getAccessPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:managedredis/getAccessPolicyAssignment:getAccessPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyAssignmentResult.fromMap);
 }

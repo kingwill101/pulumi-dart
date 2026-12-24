@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU (Stock Keeping Unit) assigned to this resource.
-class OnlineExperimentationWorkspaceSkuResponse {
+class const OnlineExperimentationWorkspaceSkuResponse({
   /// The name of the SKU. Ex - F0, P0. It is typically a letter+number code
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the SKU tier
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [OnlineExperimentationWorkspaceSkuResponse].
-  /// [name] The name of the SKU. Ex - F0, P0. It is typically a letter+number code
-  /// [tier] The name of the SKU tier
-  const OnlineExperimentationWorkspaceSkuResponse({
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': tier};
   }
 
-  factory OnlineExperimentationWorkspaceSkuResponse.fromMap(Map<String, dynamic> map) {
-    return OnlineExperimentationWorkspaceSkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

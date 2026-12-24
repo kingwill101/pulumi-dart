@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironmentBlueprint.
 /// {@endtemplate}
 /// {@macro pulumi_datazone_get_environment_blueprint_get_environment_blueprint_args_doc}
-class GetEnvironmentBlueprintArgs {
+class const GetEnvironmentBlueprintArgs({
   /// ID of the domain.
-  final pulumi.Input<String> domainId;
+  required final pulumi.Input<String> domainId,
+
   /// Whether the blueprint is managed by Amazon DataZone.
-  final pulumi.Input<bool> managed;
+  required final pulumi.Input<bool> managed,
+
   /// Name of the blueprint.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetEnvironmentBlueprintArgs].
-  /// [domainId] ID of the domain.
-  /// [managed] Whether the blueprint is managed by Amazon DataZone.
-  /// [name] Name of the blueprint.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetEnvironmentBlueprintArgs({
-    required this.domainId,
-    required this.managed,
-    required this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainId': domainId,
@@ -37,12 +28,12 @@ class GetEnvironmentBlueprintArgs {
     };
   }
 
-  factory GetEnvironmentBlueprintArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentBlueprintArgs(
-      domainId: pulumi.Input.fromValue(map['domainId'] as String),
-      managed: pulumi.Input.fromValue(map['managed'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainId: pulumi.decodeInput(map['domainId'], pulumi.decodeString),
+      managed: pulumi.decodeInput(map['managed'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

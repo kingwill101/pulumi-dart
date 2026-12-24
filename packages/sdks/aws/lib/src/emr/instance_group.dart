@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_group_args.dart';
 import 'instance_group_ebs_config.dart';
 import 'instance_group_state.dart';
@@ -147,10 +148,13 @@ import 'instance_group_state.dart';
 class InstanceGroup extends pulumi.CustomResource {
   /// The Auto Scaling policy document. This is a JSON formatted string. See [EMR Auto Scaling](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-automatic-scaling.html)
   late final pulumi.Output<String?> autoscalingPolicy;
+
   /// If set, the bid price for each EC2 instance in the instance group, expressed in USD. By setting this attribute, the instance group is being declared as a Spot Instance, and will implicitly create a Spot request. Leave this blank to use On-Demand Instances.
   late final pulumi.Output<String?> bidPrice;
+
   /// ID of the EMR Cluster to attach to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterId;
+
   /// A JSON string for supplying list of configurations specific to the EMR instance group. Note that this can only be changed when using EMR release 5.21 or later.
   ///
   ///
@@ -354,20 +358,28 @@ class InstanceGroup extends pulumi.CustomResource {
   ///         ]
   /// ```
   late final pulumi.Output<String?> configurationsJson;
+
   /// One or more `ebsConfig` blocks as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<InstanceGroupEbsConfig>> ebsConfigs;
+
   /// Indicates whether an Amazon EBS volume is EBS-optimized. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> ebsOptimized;
+
   /// target number of instances for the instance group. defaults to 0.
   late final pulumi.Output<int> instanceCount;
+
   /// The EC2 instance type for all instances in the instance group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> instanceType;
+
   /// Human friendly name given to the instance group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The number of instances currently running in this instance group.
   late final pulumi.Output<int> runningInstanceCount;
+
   /// The current status of the instance group.
   late final pulumi.Output<String> status;
 
@@ -380,16 +392,23 @@ class InstanceGroup extends pulumi.CustomResource {
     InstanceGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/instanceGroup:InstanceGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emr/instanceGroup:InstanceGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     autoscalingPolicy = registerOutput<String?>('autoscalingPolicy');
     bidPrice = registerOutput<String?>('bidPrice');
     clusterId = registerOutput<String>('clusterId');
     configurationsJson = registerOutput<String?>('configurationsJson');
-    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>('ebsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupEbsConfig>(guardedValue, (value) => InstanceGroupEbsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>(
+      'ebsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupEbsConfig.fromMap),
+      ),
+    );
     ebsOptimized = registerOutput<bool?>('ebsOptimized');
     instanceCount = registerOutput<int>('instanceCount');
     instanceType = registerOutput<String>('instanceType');
@@ -418,16 +437,23 @@ class InstanceGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/instanceGroup:InstanceGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emr/instanceGroup:InstanceGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoscalingPolicy = registerOutput<String?>('autoscalingPolicy');
     bidPrice = registerOutput<String?>('bidPrice');
     clusterId = registerOutput<String>('clusterId');
     configurationsJson = registerOutput<String?>('configurationsJson');
-    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>('ebsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupEbsConfig>(guardedValue, (value) => InstanceGroupEbsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>(
+      'ebsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupEbsConfig.fromMap),
+      ),
+    );
     ebsOptimized = registerOutput<bool?>('ebsOptimized');
     instanceCount = registerOutput<int>('instanceCount');
     instanceType = registerOutput<String>('instanceType');
@@ -450,11 +476,18 @@ class InstanceGroup extends pulumi.CustomResource {
     bidPrice = registerOutput<String?>('bidPrice');
     clusterId = registerOutput<String>('clusterId');
     configurationsJson = registerOutput<String?>('configurationsJson');
-    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>('ebsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupEbsConfig>(guardedValue, (value) => InstanceGroupEbsConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    ebsConfigs = registerOutput<List<InstanceGroupEbsConfig>>(
+      'ebsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupEbsConfig.fromMap),
+      ),
+    );
     ebsOptimized = registerOutput<bool?>('ebsOptimized');
     instanceCount = registerOutput<int>('instanceCount');
     instanceType = registerOutput<String>('instanceType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     runningInstanceCount = registerOutput<int>('runningInstanceCount');
     status = registerOutput<String>('status');

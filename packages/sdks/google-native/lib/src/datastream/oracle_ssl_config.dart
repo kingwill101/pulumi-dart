@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Oracle SSL configuration information.
-class OracleSslConfig {
+class const OracleSslConfig({
   /// Input only. PEM-encoded certificate of the CA that signed the source database server's certificate.
-  final pulumi.Input<String?>? caCertificate;
-
-  /// Creates a new [OracleSslConfig].
-  /// [caCertificate] Input only. PEM-encoded certificate of the CA that signed the source database server's certificate.
-  const OracleSslConfig({
-    this.caCertificate,
-  });
-
+  final pulumi.Input<String?>? caCertificate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'caCertificate': ?caCertificate,
-    };
+    return <String, dynamic>{'caCertificate': ?caCertificate};
   }
 
-  factory OracleSslConfig.fromMap(Map<String, dynamic> map) {
-    return OracleSslConfig(
-      caCertificate: (() { final guardedValue = map['caCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caCertificate: pulumi.decodeOptionalInput(
+        map['caCertificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

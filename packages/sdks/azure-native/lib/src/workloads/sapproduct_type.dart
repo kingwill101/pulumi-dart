@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the SAP Product type.
-enum SAPProductType implements pulumi.PulumiEnum<String> {
+enum SAPProductType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   eCC("ECC"),
   s4HANA("S4HANA"),
   other("Other");
 
-  const SAPProductType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SAPProductType fromValue(String value) {
-    for (final item in SAPProductType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SAPProductType value: $value');
-  }
+  static SAPProductType fromValue(String value) => switch (value) {
+    "ECC" => .eCC,
+    "S4HANA" => .s4HANA,
+    "Other" => .other,
+    _ => throw ArgumentError('Unknown SAPProductType value: $value'),
+  };
 }

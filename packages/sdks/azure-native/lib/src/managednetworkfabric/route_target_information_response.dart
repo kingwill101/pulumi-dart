@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Route Target Configuration.
-class RouteTargetInformationResponse {
+class const RouteTargetInformationResponse({
   /// Route Targets to be applied for outgoing routes into CE.
-  final pulumi.Input<List<String>?>? exportIpv4RouteTargets;
+  final pulumi.Input<List<String>?>? exportIpv4RouteTargets,
+
   /// Route Targets to be applied for outgoing routes from CE.
-  final pulumi.Input<List<String>?>? exportIpv6RouteTargets;
+  final pulumi.Input<List<String>?>? exportIpv6RouteTargets,
+
   /// Route Targets to be applied for incoming routes into CE.
-  final pulumi.Input<List<String>?>? importIpv4RouteTargets;
+  final pulumi.Input<List<String>?>? importIpv4RouteTargets,
+
   /// Route Targets to be applied for incoming routes from CE.
-  final pulumi.Input<List<String>?>? importIpv6RouteTargets;
-
-  /// Creates a new [RouteTargetInformationResponse].
-  /// [exportIpv4RouteTargets] Route Targets to be applied for outgoing routes into CE.
-  /// [exportIpv6RouteTargets] Route Targets to be applied for outgoing routes from CE.
-  /// [importIpv4RouteTargets] Route Targets to be applied for incoming routes into CE.
-  /// [importIpv6RouteTargets] Route Targets to be applied for incoming routes from CE.
-  const RouteTargetInformationResponse({
-    this.exportIpv4RouteTargets,
-    this.exportIpv6RouteTargets,
-    this.importIpv4RouteTargets,
-    this.importIpv6RouteTargets,
-  });
-
+  final pulumi.Input<List<String>?>? importIpv6RouteTargets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exportIpv4RouteTargets': ?exportIpv4RouteTargets,
@@ -34,12 +25,24 @@ class RouteTargetInformationResponse {
     };
   }
 
-  factory RouteTargetInformationResponse.fromMap(Map<String, dynamic> map) {
-    return RouteTargetInformationResponse(
-      exportIpv4RouteTargets: (() { final guardedValue = map['exportIpv4RouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      exportIpv6RouteTargets: (() { final guardedValue = map['exportIpv6RouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      importIpv4RouteTargets: (() { final guardedValue = map['importIpv4RouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      importIpv6RouteTargets: (() { final guardedValue = map['importIpv6RouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exportIpv4RouteTargets: pulumi.decodeOptionalInput(
+        map['exportIpv4RouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exportIpv6RouteTargets: pulumi.decodeOptionalInput(
+        map['exportIpv6RouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      importIpv4RouteTargets: pulumi.decodeOptionalInput(
+        map['importIpv4RouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      importIpv6RouteTargets: pulumi.decodeOptionalInput(
+        map['importIpv6RouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

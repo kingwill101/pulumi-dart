@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sets which mode to use for Security Posture features.
-enum SecurityPostureConfigMode implements pulumi.PulumiEnum<String> {
+enum SecurityPostureConfigMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   modeUnspecified("MODE_UNSPECIFIED"),
   disabled("DISABLED"),
   basic("BASIC");
 
-  const SecurityPostureConfigMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SecurityPostureConfigMode fromValue(String value) {
-    for (final item in SecurityPostureConfigMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SecurityPostureConfigMode value: $value');
-  }
+  static SecurityPostureConfigMode fromValue(String value) => switch (value) {
+    "MODE_UNSPECIFIED" => .modeUnspecified,
+    "DISABLED" => .disabled,
+    "BASIC" => .basic,
+    _ => throw ArgumentError('Unknown SecurityPostureConfigMode value: $value'),
+  };
 }

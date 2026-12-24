@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'match_condition_patch.dart';
 import 'match_resources_patch.dart';
 import 'mutation_patch.dart';
@@ -8,7 +9,7 @@ import 'param_kind_patch.dart';
 import 'variable_patch.dart';
 
 /// MutatingAdmissionPolicySpec defines the desired behavior of the admission policy.
-class MutatingAdmissionPolicySpecPatch {
+class const MutatingAdmissionPolicySpecPatch({
   /// failurePolicy defines how to handle failures for the admission policy. Failures can occur from CEL expression parse errors, type check errors, runtime errors and invalid or mis-configured policy definitions or bindings.
   ///
   /// A policy is invalid if paramKind refers to a non-existent Kind. A binding is invalid if paramRef.name refers to a non-existent resource.
@@ -16,7 +17,8 @@ class MutatingAdmissionPolicySpecPatch {
   /// failurePolicy does not define how validations that evaluate to false are handled.
   ///
   /// Allowed values are Ignore or Fail. Defaults to Fail.
-  final pulumi.Input<String?>? failurePolicy;
+  final pulumi.Input<String?>? failurePolicy,
+
   /// matchConditions is a list of conditions that must be met for a request to be validated. Match conditions filter requests that have already been matched by the matchConstraints. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.
   ///
   /// If a parameter object is provided, it can be accessed via the `params` handle in the same manner as validation expressions.
@@ -27,63 +29,112 @@ class MutatingAdmissionPolicySpecPatch {
   /// 3. If any matchCondition evaluates to an error (but none are FALSE):
   /// - If failurePolicy=Fail, reject the request
   /// - If failurePolicy=Ignore, the policy is skipped
-  final pulumi.Input<List<MatchConditionPatch>?>? matchConditions;
+  final pulumi.Input<List<MatchConditionPatch>?>? matchConditions,
+
   /// matchConstraints specifies what resources this policy is designed to validate. The MutatingAdmissionPolicy cares about a request if it matches _all_ Constraints. However, in order to prevent clusters from being put into an unstable state that cannot be recovered from via the API MutatingAdmissionPolicy cannot match MutatingAdmissionPolicy and MutatingAdmissionPolicyBinding. The CREATE, UPDATE and CONNECT operations are allowed.  The DELETE operation may not be matched. '*' matches CREATE, UPDATE and CONNECT. Required.
-  final pulumi.Input<MatchResourcesPatch?>? matchConstraints;
+  final pulumi.Input<MatchResourcesPatch?>? matchConstraints,
+
   /// mutations contain operations to perform on matching objects. mutations may not be empty; a minimum of one mutation is required. mutations are evaluated in order, and are reinvoked according to the reinvocationPolicy. The mutations of a policy are invoked for each binding of this policy and reinvocation of mutations occurs on a per binding basis.
-  final pulumi.Input<List<MutationPatch>?>? mutations;
+  final pulumi.Input<List<MutationPatch>?>? mutations,
+
   /// paramKind specifies the kind of resources used to parameterize this policy. If absent, there are no parameters for this policy and the param CEL variable will not be provided to validation expressions. If paramKind refers to a non-existent kind, this policy definition is mis-configured and the FailurePolicy is applied. If paramKind is specified but paramRef is unset in MutatingAdmissionPolicyBinding, the params variable will be null.
-  final pulumi.Input<ParamKindPatch?>? paramKind;
+  final pulumi.Input<ParamKindPatch?>? paramKind,
+
   /// reinvocationPolicy indicates whether mutations may be called multiple times per MutatingAdmissionPolicyBinding as part of a single admission evaluation. Allowed values are "Never" and "IfNeeded".
   ///
   /// Never: These mutations will not be called more than once per binding in a single admission evaluation.
   ///
   /// IfNeeded: These mutations may be invoked more than once per binding for a single admission request and there is no guarantee of order with respect to other admission plugins, admission webhooks, bindings of this policy and admission policies.  Mutations are only reinvoked when mutations change the object after this mutation is invoked. Required.
-  final pulumi.Input<String?>? reinvocationPolicy;
+  final pulumi.Input<String?>? reinvocationPolicy,
+
   /// variables contain definitions of variables that can be used in composition of other expressions. Each variable is defined as a named CEL expression. The variables defined here will be available under `variables` in other expressions of the policy except matchConditions because matchConditions are evaluated before the rest of the policy.
   ///
   /// The expression of a variable can refer to other variables defined earlier in the list but not those after. Thus, variables must be sorted by the order of first appearance and acyclic.
-  final pulumi.Input<List<VariablePatch>?>? variables;
-
-  /// Creates a new [MutatingAdmissionPolicySpecPatch].
-  /// [failurePolicy] failurePolicy defines how to handle failures for the admission policy. Failures can occur from CEL expression parse errors, type check errors, runtime errors and invalid or mis-configured policy definitions or bindings.
-  /// [matchConditions] matchConditions is a list of conditions that must be met for a request to be validated. Match conditions filter requests that have already been matched by the matchConstraints. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.
-  /// [matchConstraints] matchConstraints specifies what resources this policy is designed to validate. The MutatingAdmissionPolicy cares about a request if it matches _all_ Constraints. However, in order to prevent clusters from being put into an unstable state that cannot be recovered from via the API MutatingAdmissionPolicy cannot match MutatingAdmissionPolicy and MutatingAdmissionPolicyBinding. The CREATE, UPDATE and CONNECT operations are allowed.  The DELETE operation may not be matched. '*' matches CREATE, UPDATE and CONNECT. Required.
-  /// [mutations] mutations contain operations to perform on matching objects. mutations may not be empty; a minimum of one mutation is required. mutations are evaluated in order, and are reinvoked according to the reinvocationPolicy. The mutations of a policy are invoked for each binding of this policy and reinvocation of mutations occurs on a per binding basis.
-  /// [paramKind] paramKind specifies the kind of resources used to parameterize this policy. If absent, there are no parameters for this policy and the param CEL variable will not be provided to validation expressions. If paramKind refers to a non-existent kind, this policy definition is mis-configured and the FailurePolicy is applied. If paramKind is specified but paramRef is unset in MutatingAdmissionPolicyBinding, the params variable will be null.
-  /// [reinvocationPolicy] reinvocationPolicy indicates whether mutations may be called multiple times per MutatingAdmissionPolicyBinding as part of a single admission evaluation. Allowed values are "Never" and "IfNeeded".
-  /// [variables] variables contain definitions of variables that can be used in composition of other expressions. Each variable is defined as a named CEL expression. The variables defined here will be available under `variables` in other expressions of the policy except matchConditions because matchConditions are evaluated before the rest of the policy.
-  const MutatingAdmissionPolicySpecPatch({
-    this.failurePolicy,
-    this.matchConditions,
-    this.matchConstraints,
-    this.mutations,
-    this.paramKind,
-    this.reinvocationPolicy,
-    this.variables,
-  });
-
+  final pulumi.Input<List<VariablePatch>?>? variables,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failurePolicy': ?failurePolicy,
-      'matchConditions': ?pulumi.Input.mapOptionalInputValue<List<MatchConditionPatch>, List<Map<String, dynamic>>>(matchConditions, (value) => pulumi.Input.encodeList<MatchConditionPatch, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'matchConstraints': ?pulumi.Input.mapOptionalInputValue<MatchResourcesPatch, Map<String, dynamic>>(matchConstraints, (value) => value.toMap()),
-      'mutations': ?pulumi.Input.mapOptionalInputValue<List<MutationPatch>, List<Map<String, dynamic>>>(mutations, (value) => pulumi.Input.encodeList<MutationPatch, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'paramKind': ?pulumi.Input.mapOptionalInputValue<ParamKindPatch, Map<String, dynamic>>(paramKind, (value) => value.toMap()),
+      'matchConditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MatchConditionPatch>,
+            List<Map<String, dynamic>>
+          >(
+            matchConditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MatchConditionPatch,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'matchConstraints':
+          ?pulumi.Input.mapOptionalInputValue<
+            MatchResourcesPatch,
+            Map<String, dynamic>
+          >(matchConstraints, (value) => value.toMap()),
+      'mutations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MutationPatch>,
+            List<Map<String, dynamic>>
+          >(
+            mutations,
+            (value) =>
+                pulumi.Input.encodeList<MutationPatch, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'paramKind':
+          ?pulumi.Input.mapOptionalInputValue<
+            ParamKindPatch,
+            Map<String, dynamic>
+          >(paramKind, (value) => value.toMap()),
       'reinvocationPolicy': ?reinvocationPolicy,
-      'variables': ?pulumi.Input.mapOptionalInputValue<List<VariablePatch>, List<Map<String, dynamic>>>(variables, (value) => pulumi.Input.encodeList<VariablePatch, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'variables':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VariablePatch>,
+            List<Map<String, dynamic>>
+          >(
+            variables,
+            (value) =>
+                pulumi.Input.encodeList<VariablePatch, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory MutatingAdmissionPolicySpecPatch.fromMap(Map<String, dynamic> map) {
-    return MutatingAdmissionPolicySpecPatch(
-      failurePolicy: (() { final guardedValue = map['failurePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchConditions: (() { final guardedValue = map['matchConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MatchConditionPatch>(guardedValue, (value) => MatchConditionPatch.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      matchConstraints: (() { final guardedValue = map['matchConstraints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MatchResourcesPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mutations: (() { final guardedValue = map['mutations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MutationPatch>(guardedValue, (value) => MutationPatch.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      paramKind: (() { final guardedValue = map['paramKind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ParamKindPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      reinvocationPolicy: (() { final guardedValue = map['reinvocationPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      variables: (() { final guardedValue = map['variables']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VariablePatch>(guardedValue, (value) => VariablePatch.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failurePolicy: pulumi.decodeOptionalInput(
+        map['failurePolicy'],
+        pulumi.decodeString,
+      ),
+      matchConditions: pulumi.decodeOptionalInput(
+        map['matchConditions'],
+        (value) => pulumi.decodeObjectList(value, MatchConditionPatch.fromMap),
+      ),
+      matchConstraints: pulumi.decodeOptionalObjectInput(
+        map['matchConstraints'],
+        MatchResourcesPatch.fromMap,
+      ),
+      mutations: pulumi.decodeOptionalInput(
+        map['mutations'],
+        (value) => pulumi.decodeObjectList(value, MutationPatch.fromMap),
+      ),
+      paramKind: pulumi.decodeOptionalObjectInput(
+        map['paramKind'],
+        ParamKindPatch.fromMap,
+      ),
+      reinvocationPolicy: pulumi.decodeOptionalInput(
+        map['reinvocationPolicy'],
+        pulumi.decodeString,
+      ),
+      variables: pulumi.decodeOptionalInput(
+        map['variables'],
+        (value) => pulumi.decodeObjectList(value, VariablePatch.fromMap),
+      ),
     );
   }
 }

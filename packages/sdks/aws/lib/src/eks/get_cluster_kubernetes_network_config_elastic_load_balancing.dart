@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterKubernetesNetworkConfigElasticLoadBalancing {
+class const GetClusterKubernetesNetworkConfigElasticLoadBalancing({
   /// Whether zonal shift is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterKubernetesNetworkConfigElasticLoadBalancing].
-  /// [enabled] Whether zonal shift is enabled.
-  const GetClusterKubernetesNetworkConfigElasticLoadBalancing({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterKubernetesNetworkConfigElasticLoadBalancing.fromMap(Map<String, dynamic> map) {
-    return GetClusterKubernetesNetworkConfigElasticLoadBalancing(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state of the index. Output only.
-enum IndexState implements pulumi.PulumiEnum<String> {
+enum IndexState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   creating("CREATING"),
   ready("READY"),
   error("ERROR");
 
-  const IndexState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IndexState fromValue(String value) {
-    for (final item in IndexState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IndexState value: $value');
-  }
+  static IndexState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "CREATING" => .creating,
+    "READY" => .ready,
+    "ERROR" => .error,
+    _ => throw ArgumentError('Unknown IndexState value: $value'),
+  };
 }

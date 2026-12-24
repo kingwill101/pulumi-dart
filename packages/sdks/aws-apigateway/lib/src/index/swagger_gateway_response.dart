@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SwaggerGatewayResponse {
-  final pulumi.Input<Map<String, String>>? responseParameters;
-  final pulumi.Input<Map<String, String>>? responseTemplates;
-  final pulumi.Input<double>? statusCode;
-
-  /// Creates a new [SwaggerGatewayResponse].
-  /// [responseParameters] Optional.
-  /// [responseTemplates] Optional.
-  /// [statusCode] Optional.
-  const SwaggerGatewayResponse({
-    this.responseParameters,
-    this.responseTemplates,
-    this.statusCode,
-  });
-
+class const SwaggerGatewayResponse({
+  final pulumi.Input<Map<String, String>?>? responseParameters,
+  final pulumi.Input<Map<String, String>?>? responseTemplates,
+  final pulumi.Input<double?>? statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'responseParameters': ?responseParameters,
@@ -25,11 +15,20 @@ class SwaggerGatewayResponse {
     };
   }
 
-  factory SwaggerGatewayResponse.fromMap(Map<String, dynamic> map) {
-    return SwaggerGatewayResponse(
-      responseParameters: (() { final guardedValue = map['responseParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      responseTemplates: (() { final guardedValue = map['responseTemplates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      statusCode: (() { final guardedValue = map['statusCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as double); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      responseParameters: pulumi.decodeOptionalInput(
+        map['responseParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      responseTemplates: pulumi.decodeOptionalInput(
+        map['responseTemplates'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      statusCode: pulumi.decodeOptionalInput(
+        map['statusCode'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

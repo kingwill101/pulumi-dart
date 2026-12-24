@@ -1,39 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_rule_http_http_header.dart';
 
-class TopicRuleHttp {
+class const TopicRuleHttp({
   /// The HTTPS URL used to verify ownership of `url`.
-  final pulumi.Input<String?>? confirmationUrl;
+  final pulumi.Input<String?>? confirmationUrl,
+
   /// Custom HTTP header IoT Core should send. It is possible to define more than one custom header.
-  final pulumi.Input<List<TopicRuleHttpHttpHeader>?>? httpHeaders;
+  final pulumi.Input<List<TopicRuleHttpHttpHeader>?>? httpHeaders,
+
   /// The HTTPS URL.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [TopicRuleHttp].
-  /// [confirmationUrl] The HTTPS URL used to verify ownership of `url`.
-  /// [httpHeaders] Custom HTTP header IoT Core should send. It is possible to define more than one custom header.
-  /// [url] The HTTPS URL.
-  const TopicRuleHttp({
-    this.confirmationUrl,
-    this.httpHeaders,
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confirmationUrl': ?confirmationUrl,
-      'httpHeaders': ?pulumi.Input.mapOptionalInputValue<List<TopicRuleHttpHttpHeader>, List<Map<String, dynamic>>>(httpHeaders, (value) => pulumi.Input.encodeList<TopicRuleHttpHttpHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'httpHeaders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TopicRuleHttpHttpHeader>,
+            List<Map<String, dynamic>>
+          >(
+            httpHeaders,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TopicRuleHttpHttpHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'url': url,
     };
   }
 
-  factory TopicRuleHttp.fromMap(Map<String, dynamic> map) {
-    return TopicRuleHttp(
-      confirmationUrl: (() { final guardedValue = map['confirmationUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpHeaders: (() { final guardedValue = map['httpHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TopicRuleHttpHttpHeader>(guardedValue, (value) => TopicRuleHttpHttpHeader.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confirmationUrl: pulumi.decodeOptionalInput(
+        map['confirmationUrl'],
+        pulumi.decodeString,
+      ),
+      httpHeaders: pulumi.decodeOptionalInput(
+        map['httpHeaders'],
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleHttpHttpHeader.fromMap),
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

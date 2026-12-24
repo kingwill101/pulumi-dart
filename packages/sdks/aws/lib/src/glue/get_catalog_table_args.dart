@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCatalogTable.
 /// {@endtemplate}
 /// {@macro pulumi_glue_get_catalog_table_get_catalog_table_args_doc}
-class GetCatalogTableArgs {
+class const GetCatalogTableArgs({
   /// ID of the Glue Catalog and database where the table metadata resides. If omitted, this defaults to the current AWS Account ID.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Name of the metadata database where the table metadata resides.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Name of the table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with `transactionId`. Specified in RFC 3339 format, e.g. `2006-01-02T15:04:05Z07:00`.
-  final pulumi.Input<String?>? queryAsOfTime;
+  final pulumi.Input<String?>? queryAsOfTime,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Transaction ID at which to read the table contents.
-  final pulumi.Input<int?>? transactionId;
-
-  /// Creates a new [GetCatalogTableArgs].
-  /// [catalogId] ID of the Glue Catalog and database where the table metadata resides. If omitted, this defaults to the current AWS Account ID.
-  /// [databaseName] Name of the metadata database where the table metadata resides.
-  /// [name] Name of the table.
-  /// [queryAsOfTime] Time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with `transactionId`. Specified in RFC 3339 format, e.g. `2006-01-02T15:04:05Z07:00`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [transactionId] Transaction ID at which to read the table contents.
-  const GetCatalogTableArgs({
-    this.catalogId,
-    required this.databaseName,
-    required this.name,
-    this.queryAsOfTime,
-    this.region,
-    this.transactionId,
-  });
-
+  final pulumi.Input<int?>? transactionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -47,14 +36,26 @@ class GetCatalogTableArgs {
     };
   }
 
-  factory GetCatalogTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetCatalogTableArgs(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      queryAsOfTime: (() { final guardedValue = map['queryAsOfTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transactionId: (() { final guardedValue = map['transactionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      queryAsOfTime: pulumi.decodeOptionalInput(
+        map['queryAsOfTime'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      transactionId: pulumi.decodeOptionalInput(
+        map['transactionId'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

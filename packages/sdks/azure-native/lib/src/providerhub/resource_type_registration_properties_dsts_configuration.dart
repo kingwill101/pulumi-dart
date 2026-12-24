@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The dsts configuration.
-class ResourceTypeRegistrationPropertiesDstsConfiguration {
+class const ResourceTypeRegistrationPropertiesDstsConfiguration({
   /// This is a URI property.
-  final pulumi.Input<String?>? serviceDnsName;
+  final pulumi.Input<String?>? serviceDnsName,
+
   /// The service name.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesDstsConfiguration].
-  /// [serviceDnsName] This is a URI property.
-  /// [serviceName] The service name.
-  const ResourceTypeRegistrationPropertiesDstsConfiguration({
-    this.serviceDnsName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceDnsName': ?serviceDnsName,
@@ -24,10 +17,13 @@ class ResourceTypeRegistrationPropertiesDstsConfiguration {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesDstsConfiguration.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesDstsConfiguration(
-      serviceDnsName: (() { final guardedValue = map['serviceDnsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceDnsName: pulumi.decodeOptionalInput(
+        map['serviceDnsName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

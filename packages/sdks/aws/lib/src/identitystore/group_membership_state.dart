@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GroupMembership resources.
-class GroupMembershipState {
+class const GroupMembershipState({
   /// Identifier for a group in the Identity Store.
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// Identity Store ID associated with the Single Sign-On Instance.
-  final pulumi.Input<String?>? identityStoreId;
+  final pulumi.Input<String?>? identityStoreId,
+
   /// Identifier for a user in the Identity Store.
-  final pulumi.Input<String?>? memberId;
+  final pulumi.Input<String?>? memberId,
+
   /// Identifier of the newly created group membership in the Identity Store.
-  final pulumi.Input<String?>? membershipId;
+  final pulumi.Input<String?>? membershipId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GroupMembershipState].
-  /// [groupId] Identifier for a group in the Identity Store.
-  /// [identityStoreId] Identity Store ID associated with the Single Sign-On Instance.
-  /// [memberId] Identifier for a user in the Identity Store.
-  /// [membershipId] Identifier of the newly created group membership in the Identity Store.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GroupMembershipState({
-    this.groupId,
-    this.identityStoreId,
-    this.memberId,
-    this.membershipId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': ?groupId,
@@ -39,13 +29,22 @@ class GroupMembershipState {
     };
   }
 
-  factory GroupMembershipState.fromMap(Map<String, dynamic> map) {
-    return GroupMembershipState(
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityStoreId: (() { final guardedValue = map['identityStoreId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberId: (() { final guardedValue = map['memberId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      membershipId: (() { final guardedValue = map['membershipId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      identityStoreId: pulumi.decodeOptionalInput(
+        map['identityStoreId'],
+        pulumi.decodeString,
+      ),
+      memberId: pulumi.decodeOptionalInput(
+        map['memberId'],
+        pulumi.decodeString,
+      ),
+      membershipId: pulumi.decodeOptionalInput(
+        map['membershipId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

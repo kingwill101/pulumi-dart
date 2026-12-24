@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getChannel.
 /// {@endtemplate}
 /// {@macro pulumi_firebasehosting_v1beta1_get_channel_args_doc}
-class GetChannelArgs {
-  final pulumi.Input<String> channelId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetChannelArgs].
-  /// [channelId] Required.
-  /// [project] Optional.
-  /// [siteId] Required.
-  const GetChannelArgs({
-    required this.channelId,
-    this.project,
-    required this.siteId,
-  });
-
+class const GetChannelArgs({
+  required final pulumi.Input<String> channelId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelId': channelId,
@@ -29,11 +19,11 @@ class GetChannelArgs {
     };
   }
 
-  factory GetChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetChannelArgs(
-      channelId: pulumi.Input.fromValue(map['channelId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelId: pulumi.decodeInput(map['channelId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

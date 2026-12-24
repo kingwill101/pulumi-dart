@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRepository.
 /// {@endtemplate}
 /// {@macro pulumi_cloudbuild_v2_get_repository_args_doc}
-class GetRepositoryArgs {
-  final pulumi.Input<String> connectionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
-
-  /// Creates a new [GetRepositoryArgs].
-  /// [connectionId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  const GetRepositoryArgs({
-    required this.connectionId,
-    required this.location,
-    this.project,
-    required this.repositoryId,
-  });
-
+class const GetRepositoryArgs({
+  required final pulumi.Input<String> connectionId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionId': connectionId,
@@ -33,12 +21,18 @@ class GetRepositoryArgs {
     };
   }
 
-  factory GetRepositoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryArgs(
-      connectionId: pulumi.Input.fromValue(map['connectionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeInput(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'standards_subscription_args.dart';
 import 'standards_subscription_state.dart';
 
@@ -227,8 +228,10 @@ import 'standards_subscription_state.dart';
 class StandardsSubscription extends pulumi.CustomResource {
   /// The ARN of a resource that represents your subscription to a supported standard.
   late final pulumi.Output<String> arn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ARN of a standard - see below.
   ///
   /// Currently available standards (remember to replace `${var.partition}` and `${var.region}` as appropriate):
@@ -255,11 +258,11 @@ class StandardsSubscription extends pulumi.CustomResource {
     StandardsSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/standardsSubscription:StandardsSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securityhub/standardsSubscription:StandardsSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
     standardsArn = registerOutput<String>('standardsArn');
@@ -284,11 +287,11 @@ class StandardsSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/standardsSubscription:StandardsSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/standardsSubscription:StandardsSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
     standardsArn = registerOutput<String>('standardsArn');

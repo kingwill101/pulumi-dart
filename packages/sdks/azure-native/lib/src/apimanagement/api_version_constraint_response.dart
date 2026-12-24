@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Control Plane Apis version constraint for the API Management service.
-class ApiVersionConstraintResponse {
+class const ApiVersionConstraintResponse({
   /// Limit control plane API calls to API Management service with version equal to or newer than this value.
-  final pulumi.Input<String?>? minApiVersion;
-
-  /// Creates a new [ApiVersionConstraintResponse].
-  /// [minApiVersion] Limit control plane API calls to API Management service with version equal to or newer than this value.
-  const ApiVersionConstraintResponse({
-    this.minApiVersion,
-  });
-
+  final pulumi.Input<String?>? minApiVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'minApiVersion': ?minApiVersion,
-    };
+    return <String, dynamic>{'minApiVersion': ?minApiVersion};
   }
 
-  factory ApiVersionConstraintResponse.fromMap(Map<String, dynamic> map) {
-    return ApiVersionConstraintResponse(
-      minApiVersion: (() { final guardedValue = map['minApiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minApiVersion: pulumi.decodeOptionalInput(
+        map['minApiVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

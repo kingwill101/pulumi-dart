@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard {
-  final pulumi.Input<String> copyPaste;
-
-  /// Creates a new [DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard].
-  /// [copyPaste] Required.
-  const DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard({
-    required this.copyPaste,
-  });
-
+class const DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard({
+  required final pulumi.Input<String> copyPaste,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'copyPaste': copyPaste,
-    };
+    return <String, dynamic>{'copyPaste': copyPaste};
   }
 
-  factory DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskSourceVhostUserQemuVdAgentClipBoard(
-      copyPaste: pulumi.Input.fromValue(map['copyPaste'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyPaste: pulumi.decodeInput(map['copyPaste'], pulumi.decodeString),
     );
   }
 }

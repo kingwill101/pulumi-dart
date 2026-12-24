@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository {
+class const GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository({
   /// Specific uri to the registry, e.g. '"https://registry.npmjs.org"'
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository].
-  /// [uri] Specific uri to the registry, e.g. '"https://registry.npmjs.org"'
-  const GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryRemoteRepositoryConfigNpmRepositoryCustomRepository(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_entity_args.dart';
 import 'table_entity_state.dart';
 
@@ -295,10 +296,13 @@ import 'table_entity_state.dart';
 class TableEntity extends pulumi.CustomResource {
   /// A map of key/value pairs that describe the entity to be inserted/merged in to the storage table.
   late final pulumi.Output<Map<String, String>> entity;
+
   /// The key for the partition where the entity will be inserted/merged. Changing this forces a new resource to be created.
   late final pulumi.Output<String> partitionKey;
+
   /// The key for the row where the entity will be inserted/merged. Changing this forces a new resource to be created.
   late final pulumi.Output<String> rowKey;
+
   /// The Storage Share ID in which this file will be placed into.
   late final pulumi.Output<String> storageTableId;
 
@@ -311,12 +315,18 @@ class TableEntity extends pulumi.CustomResource {
     TableEntityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/tableEntity:TableEntity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    entity = registerOutput<Map<String, String>>('entity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:storage/tableEntity:TableEntity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    entity = registerOutput<Map<String, String>>(
+      'entity',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     partitionKey = registerOutput<String>('partitionKey');
     rowKey = registerOutput<String>('rowKey');
     storageTableId = registerOutput<String>('storageTableId');
@@ -341,12 +351,18 @@ class TableEntity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/tableEntity:TableEntity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    entity = registerOutput<Map<String, String>>('entity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:storage/tableEntity:TableEntity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    entity = registerOutput<Map<String, String>>(
+      'entity',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     partitionKey = registerOutput<String>('partitionKey');
     rowKey = registerOutput<String>('rowKey');
     storageTableId = registerOutput<String>('storageTableId');
@@ -361,7 +377,13 @@ class TableEntity extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    entity = registerOutput<Map<String, String>>('entity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    entity = registerOutput<Map<String, String>>(
+      'entity',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     partitionKey = registerOutput<String>('partitionKey');
     rowKey = registerOutput<String>('rowKey');
     storageTableId = registerOutput<String>('storageTableId');

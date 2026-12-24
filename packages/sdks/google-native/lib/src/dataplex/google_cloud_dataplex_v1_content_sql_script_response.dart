@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the Sql Script content.
-class GoogleCloudDataplexV1ContentSqlScriptResponse {
+class const GoogleCloudDataplexV1ContentSqlScriptResponse({
   /// Query Engine to be used for the Sql Query.
-  final pulumi.Input<String> engine;
-
-  /// Creates a new [GoogleCloudDataplexV1ContentSqlScriptResponse].
-  /// [engine] Query Engine to be used for the Sql Query.
-  const GoogleCloudDataplexV1ContentSqlScriptResponse({
-    required this.engine,
-  });
-
+  required final pulumi.Input<String> engine,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'engine': engine,
-    };
+    return <String, dynamic>{'engine': engine};
   }
 
-  factory GoogleCloudDataplexV1ContentSqlScriptResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1ContentSqlScriptResponse(
-      engine: pulumi.Input.fromValue(map['engine'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(engine: pulumi.decodeInput(map['engine'], pulumi.decodeString));
   }
 }

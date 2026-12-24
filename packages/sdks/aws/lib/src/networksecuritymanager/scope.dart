@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scope_args.dart';
 import 'scope_scope_configuration.dart';
 import 'scope_state.dart';
@@ -577,22 +578,30 @@ import 'scope_state.dart';
 class Scope extends pulumi.CustomResource {
   /// ARN of the scope.
   late final pulumi.Output<String> arn;
+
   /// Description of the scope.
   late final pulumi.Output<String?> description;
+
   /// Whether to publish the scope. When `true`, the scope is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published scope, the draft is saved on top of the published version. Defaults to `true`.
   late final pulumi.Output<bool> isPublished;
+
   /// Name of the scope.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Accounts and resources that are in scope. See `scopeConfiguration` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<ScopeScopeConfiguration> scopeConfiguration;
+
   /// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
   late final pulumi.Output<String?> specializedScopeType;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -600,25 +609,38 @@ class Scope extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Scope]. {@macro pulumi_networksecuritymanager_scope_scope_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Scope(
-    String name, {
-    ScopeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:networksecuritymanager/scope:Scope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Scope(String name, {ScopeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:networksecuritymanager/scope:Scope',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     isPublished = registerOutput<bool>('isPublished');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<ScopeScopeConfiguration>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<ScopeScopeConfiguration>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeScopeConfiguration.fromMap),
+    );
     specializedScopeType = registerOutput<String?>('specializedScopeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Scope] resource's state with the given [name] and [id].
@@ -640,20 +662,36 @@ class Scope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networksecuritymanager/scope:Scope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networksecuritymanager/scope:Scope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     isPublished = registerOutput<bool>('isPublished');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<ScopeScopeConfiguration>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<ScopeScopeConfiguration>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeScopeConfiguration.fromMap),
+    );
     specializedScopeType = registerOutput<String?>('specializedScopeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Scope] resource.
@@ -668,11 +706,27 @@ class Scope extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     isPublished = registerOutput<bool>('isPublished');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<ScopeScopeConfiguration>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<ScopeScopeConfiguration>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeScopeConfiguration.fromMap),
+    );
     specializedScopeType = registerOutput<String?>('specializedScopeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

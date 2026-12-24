@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Support contact information and instructions.
-class SupportInfoResponse {
+class const SupportInfoResponse({
   /// Support contact email address.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// Support instructions.
-  final pulumi.Input<String?>? instructions;
+  final pulumi.Input<String?>? instructions,
+
   /// Support contact phone number.
-  final pulumi.Input<String?>? phone;
+  final pulumi.Input<String?>? phone,
+
   /// Support web address.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [SupportInfoResponse].
-  /// [email] Support contact email address.
-  /// [instructions] Support instructions.
-  /// [phone] Support contact phone number.
-  /// [url] Support web address.
-  const SupportInfoResponse({
-    this.email,
-    this.instructions,
-    this.phone,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'email': ?email,
@@ -34,12 +25,15 @@ class SupportInfoResponse {
     };
   }
 
-  factory SupportInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SupportInfoResponse(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instructions: (() { final guardedValue = map['instructions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phone: (() { final guardedValue = map['phone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      instructions: pulumi.decodeOptionalInput(
+        map['instructions'],
+        pulumi.decodeString,
+      ),
+      phone: pulumi.decodeOptionalInput(map['phone'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

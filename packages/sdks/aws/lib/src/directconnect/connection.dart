@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_args.dart';
 import 'connection_rate_limiter_status.dart';
 import 'connection_state.dart';
@@ -400,54 +401,79 @@ import 'connection_state.dart';
 class Connection extends pulumi.CustomResource {
   /// The ARN of the connection.
   late final pulumi.Output<String> arn;
+
   /// The Direct Connect endpoint on which the physical connection terminates.
   late final pulumi.Output<String> awsDevice;
+
   /// The bandwidth of the connection. Valid values for dedicated connections: 1Gbps, 10Gbps, 100Gbps, and 400Gbps. Valid values for hosted connections: 50Mbps, 100Mbps, 200Mbps, 300Mbps, 400Mbps, 500Mbps, 1Gbps, 2Gbps, 5Gbps, 10Gbps, and 25Gbps. Case sensitive. Refer to the AWS Direct Connection supported bandwidths for [Dedicated Connections](https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html) and [Hosted Connections](https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html).
   late final pulumi.Output<String> bandwidth;
+
   /// The connection MAC Security (MACsec) encryption mode. MAC Security (MACsec) is only available on dedicated connections. Valid values are `noEncrypt`, `shouldEncrypt`, and `mustEncrypt`.
   late final pulumi.Output<String> encryptionMode;
+
   /// Indicates whether the connection supports a secondary BGP peer in the same address family (IPv4/IPv6).
   late final pulumi.Output<String> hasLogicalRedundancy;
+
   /// Boolean value representing if jumbo frames have been enabled for this connection.
   late final pulumi.Output<bool> jumboFrameCapable;
+
   /// The AWS Direct Connect location where the connection is located. See [DescribeLocations](https://docs.aws.amazon.com/directconnect/latest/APIReference/API_DescribeLocations.html) for the list of AWS Direct Connect locations. Use `locationCode`.
   late final pulumi.Output<String> location;
+
   /// Boolean value indicating whether the connection supports MAC Security (MACsec).
   late final pulumi.Output<bool> macsecCapable;
+
   /// The name of the connection.
   late final pulumi.Output<String> name;
+
   /// The ID of the AWS account that owns the connection.
   late final pulumi.Output<String> ownerAccountId;
+
   /// The name of the AWS Direct Connect service provider associated with the connection.
   late final pulumi.Output<String> partnerName;
+
   /// The MAC Security (MACsec) port link status of the connection.
   late final pulumi.Output<String> portEncryptionStatus;
+
   /// The total number of inbound IPv4 route prefixes that can be allocated across the virtual interfaces on the connection.
   late final pulumi.Output<int> prefixPoolSizeIpv4;
+
   /// The total number of inbound IPv6 route prefixes that can be allocated across the virtual interfaces on the connection.
   late final pulumi.Output<int> prefixPoolSizeIpv6;
+
   /// The number of inbound IPv4 route prefixes in the connection prefix pool not yet allocated to a virtual interface.
   late final pulumi.Output<int> prefixPoolUnallocatedCountIpv4;
+
   /// The number of inbound IPv6 route prefixes in the connection prefix pool not yet allocated to a virtual interface.
   late final pulumi.Output<int> prefixPoolUnallocatedCountIpv6;
+
   /// The name of the service provider associated with the connection.
   late final pulumi.Output<String> providerName;
+
   /// Rate limiter status for the connection. See `rateLimiterStatus` Block below.
-  late final pulumi.Output<List<ConnectionRateLimiterStatus>> rateLimiterStatuses;
+  late final pulumi.Output<List<ConnectionRateLimiterStatus>>
+  rateLimiterStatuses;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Boolean value indicating whether you want the connection to support MAC Security (MACsec). MAC Security (MACsec) is only available on dedicated connections. See [MACsec prerequisites](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-prerequisites) for more information about MAC Security (MACsec) prerequisites. Default value: `false`.
   ///
   /// &gt; **NOTE:** Changing the value of `requestMacsec` will cause the resource to be destroyed and re-created.
   late final pulumi.Output<bool?> requestMacsec;
+
   /// Set to true if you do not wish the connection to be deleted at destroy time, and instead just removed from the state.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// State of the connection. See [CreateConnection](https://docs.aws.amazon.com/directconnect/latest/APIReference/API_CreateConnection.html#API_CreateConnection_ResponseSyntax) for list of possible state values.
   late final pulumi.Output<String> state;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The VLAN ID.
   late final pulumi.Output<int> vlanId;
 
@@ -460,11 +486,11 @@ class Connection extends pulumi.CustomResource {
     ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directconnect/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsDevice = registerOutput<String>('awsDevice');
     bandwidth = registerOutput<String>('bandwidth');
@@ -479,16 +505,39 @@ class Connection extends pulumi.CustomResource {
     portEncryptionStatus = registerOutput<String>('portEncryptionStatus');
     prefixPoolSizeIpv4 = registerOutput<int>('prefixPoolSizeIpv4');
     prefixPoolSizeIpv6 = registerOutput<int>('prefixPoolSizeIpv6');
-    prefixPoolUnallocatedCountIpv4 = registerOutput<int>('prefixPoolUnallocatedCountIpv4');
-    prefixPoolUnallocatedCountIpv6 = registerOutput<int>('prefixPoolUnallocatedCountIpv6');
+    prefixPoolUnallocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv4',
+    );
+    prefixPoolUnallocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv6',
+    );
     providerName = registerOutput<String>('providerName');
-    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>('rateLimiterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionRateLimiterStatus>(guardedValue, (value) => ConnectionRateLimiterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>(
+      'rateLimiterStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionRateLimiterStatus.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     requestMacsec = registerOutput<bool?>('requestMacsec');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlanId = registerOutput<int>('vlanId');
   }
 
@@ -511,11 +560,11 @@ class Connection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directconnect/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsDevice = registerOutput<String>('awsDevice');
     bandwidth = registerOutput<String>('bandwidth');
@@ -530,16 +579,39 @@ class Connection extends pulumi.CustomResource {
     portEncryptionStatus = registerOutput<String>('portEncryptionStatus');
     prefixPoolSizeIpv4 = registerOutput<int>('prefixPoolSizeIpv4');
     prefixPoolSizeIpv6 = registerOutput<int>('prefixPoolSizeIpv6');
-    prefixPoolUnallocatedCountIpv4 = registerOutput<int>('prefixPoolUnallocatedCountIpv4');
-    prefixPoolUnallocatedCountIpv6 = registerOutput<int>('prefixPoolUnallocatedCountIpv6');
+    prefixPoolUnallocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv4',
+    );
+    prefixPoolUnallocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv6',
+    );
     providerName = registerOutput<String>('providerName');
-    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>('rateLimiterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionRateLimiterStatus>(guardedValue, (value) => ConnectionRateLimiterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>(
+      'rateLimiterStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionRateLimiterStatus.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     requestMacsec = registerOutput<bool?>('requestMacsec');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlanId = registerOutput<int>('vlanId');
   }
 
@@ -560,22 +632,45 @@ class Connection extends pulumi.CustomResource {
     jumboFrameCapable = registerOutput<bool>('jumboFrameCapable');
     location = registerOutput<String>('location');
     macsecCapable = registerOutput<bool>('macsecCapable');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     partnerName = registerOutput<String>('partnerName');
     portEncryptionStatus = registerOutput<String>('portEncryptionStatus');
     prefixPoolSizeIpv4 = registerOutput<int>('prefixPoolSizeIpv4');
     prefixPoolSizeIpv6 = registerOutput<int>('prefixPoolSizeIpv6');
-    prefixPoolUnallocatedCountIpv4 = registerOutput<int>('prefixPoolUnallocatedCountIpv4');
-    prefixPoolUnallocatedCountIpv6 = registerOutput<int>('prefixPoolUnallocatedCountIpv6');
+    prefixPoolUnallocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv4',
+    );
+    prefixPoolUnallocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolUnallocatedCountIpv6',
+    );
     providerName = registerOutput<String>('providerName');
-    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>('rateLimiterStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionRateLimiterStatus>(guardedValue, (value) => ConnectionRateLimiterStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    rateLimiterStatuses = registerOutput<List<ConnectionRateLimiterStatus>>(
+      'rateLimiterStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionRateLimiterStatus.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     requestMacsec = registerOutput<bool?>('requestMacsec');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlanId = registerOutput<int>('vlanId');
   }
 }

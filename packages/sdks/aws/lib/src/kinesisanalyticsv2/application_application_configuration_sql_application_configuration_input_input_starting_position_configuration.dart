@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration {
+class const ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration({
   /// Starting position on the stream. Valid values: `LAST_STOPPED_POINT`, `NOW`, `TRIM_HORIZON`.
-  final pulumi.Input<String?>? inputStartingPosition;
-
-  /// Creates a new [ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration].
-  /// [inputStartingPosition] Starting position on the stream. Valid values: `LAST_STOPPED_POINT`, `NOW`, `TRIM_HORIZON`.
-  const ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration({
-    this.inputStartingPosition,
-  });
-
+  final pulumi.Input<String?>? inputStartingPosition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inputStartingPosition': ?inputStartingPosition,
-    };
+    return <String, dynamic>{'inputStartingPosition': ?inputStartingPosition};
   }
 
-  factory ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationSqlApplicationConfigurationInputInputStartingPositionConfiguration(
-      inputStartingPosition: (() { final guardedValue = map['inputStartingPosition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputStartingPosition: pulumi.decodeOptionalInput(
+        map['inputStartingPosition'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

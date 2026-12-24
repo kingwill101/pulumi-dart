@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault.
-class ClusterPropertiesKeyEncryptionKeyIdentity {
+class const ClusterPropertiesKeyEncryptionKeyIdentity({
   /// Only userAssignedIdentity is supported in this API version; other types may be supported in the future
-  final pulumi.Input<dynamic>? identityType;
+  final pulumi.Input<dynamic>? identityType,
+
   /// User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/&lt;sub uuid&gt;/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
-  final pulumi.Input<String?>? userAssignedIdentityResourceId;
-
-  /// Creates a new [ClusterPropertiesKeyEncryptionKeyIdentity].
-  /// [identityType] Only userAssignedIdentity is supported in this API version; other types may be supported in the future
-  /// [userAssignedIdentityResourceId] User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/&lt;sub uuid&gt;/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
-  const ClusterPropertiesKeyEncryptionKeyIdentity({
-    this.identityType,
-    this.userAssignedIdentityResourceId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityType': ?identityType,
@@ -24,10 +17,16 @@ class ClusterPropertiesKeyEncryptionKeyIdentity {
     };
   }
 
-  factory ClusterPropertiesKeyEncryptionKeyIdentity.fromMap(Map<String, dynamic> map) {
-    return ClusterPropertiesKeyEncryptionKeyIdentity(
-      identityType: (() { final guardedValue = map['identityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      userAssignedIdentityResourceId: (() { final guardedValue = map['userAssignedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityType: pulumi.decodeOptionalInput(
+        map['identityType'],
+        (value) => value,
+      ),
+      userAssignedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

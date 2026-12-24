@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDlpDataTagCategory.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_dlp_data_tag_category_get_zero_trust_dlp_data_tag_category_args_doc}
-class GetZeroTrustDlpDataTagCategoryArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> categoryId;
-
-  /// Creates a new [GetZeroTrustDlpDataTagCategoryArgs].
-  /// [accountId] Required.
-  /// [categoryId] Required.
-  const GetZeroTrustDlpDataTagCategoryArgs({
-    required this.accountId,
-    required this.categoryId,
-  });
-
+class const GetZeroTrustDlpDataTagCategoryArgs({
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> categoryId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'categoryId': categoryId,
-    };
+    return <String, dynamic>{'accountId': accountId, 'categoryId': categoryId};
   }
 
-  factory GetZeroTrustDlpDataTagCategoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpDataTagCategoryArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      categoryId: pulumi.Input.fromValue(map['categoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      categoryId: pulumi.decodeInput(map['categoryId'], pulumi.decodeString),
     );
   }
 }

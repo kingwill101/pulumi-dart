@@ -2,50 +2,36 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties {
+class const GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties({
   /// Connection URL. It must start with 'jdbc:spark://'
-  final pulumi.Input<String?>? connectionUrl;
+  final pulumi.Input<String?>? connectionUrl,
+
   /// The content of the private key file (PEM file)
   /// corresponding to the API key of the fingerprint.
-  final pulumi.Input<String?>? privateKeyFile;
+  final pulumi.Input<String?>? privateKeyFile,
+
   /// The passphrase of the private key.
-  final pulumi.Input<String?>? privateKeyPassphraseSecret;
+  final pulumi.Input<String?>? privateKeyPassphraseSecret,
+
   /// The fingerprint of the API Key of the user specified by the user_id.
-  final pulumi.Input<String?>? publicKeyFingerprint;
+  final pulumi.Input<String?>? publicKeyFingerprint,
+
   /// The name of the region. e.g.: us-ashburn-1
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The technology type of OracleAiDataPlatformConnection.
-  final pulumi.Input<String?>? technologyType;
+  final pulumi.Input<String?>? technologyType,
+
   /// The OCID of the related OCI tenancy.
-  final pulumi.Input<String?>? tenancyId;
+  final pulumi.Input<String?>? tenancyId,
+
   /// Specifies that the user intends to authenticate to the instance using a
   /// resource principal.
-  final pulumi.Input<bool?>? useResourcePrincipal;
+  final pulumi.Input<bool?>? useResourcePrincipal,
+
   /// The OCID of the OCI user who will access.
-  final pulumi.Input<String?>? userId;
-
-  /// Creates a new [GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties].
-  /// [connectionUrl] Connection URL. It must start with 'jdbc:spark://'
-  /// [privateKeyFile] The content of the private key file (PEM file)
-  /// [privateKeyPassphraseSecret] The passphrase of the private key.
-  /// [publicKeyFingerprint] The fingerprint of the API Key of the user specified by the user_id.
-  /// [region] The name of the region. e.g.: us-ashburn-1
-  /// [technologyType] The technology type of OracleAiDataPlatformConnection.
-  /// [tenancyId] The OCID of the related OCI tenancy.
-  /// [useResourcePrincipal] Specifies that the user intends to authenticate to the instance using a
-  /// [userId] The OCID of the OCI user who will access.
-  const GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties({
-    this.connectionUrl,
-    this.privateKeyFile,
-    this.privateKeyPassphraseSecret,
-    this.publicKeyFingerprint,
-    this.region,
-    this.technologyType,
-    this.tenancyId,
-    this.useResourcePrincipal,
-    this.userId,
-  });
-
+  final pulumi.Input<String?>? userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionUrl': ?connectionUrl,
@@ -60,17 +46,38 @@ class GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties {
     };
   }
 
-  factory GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesOracleAiDataPlatformConnectionProperties(
-      connectionUrl: (() { final guardedValue = map['connectionUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKeyFile: (() { final guardedValue = map['privateKeyFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKeyPassphraseSecret: (() { final guardedValue = map['privateKeyPassphraseSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKeyFingerprint: (() { final guardedValue = map['publicKeyFingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      technologyType: (() { final guardedValue = map['technologyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenancyId: (() { final guardedValue = map['tenancyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useResourcePrincipal: (() { final guardedValue = map['useResourcePrincipal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionUrl: pulumi.decodeOptionalInput(
+        map['connectionUrl'],
+        pulumi.decodeString,
+      ),
+      privateKeyFile: pulumi.decodeOptionalInput(
+        map['privateKeyFile'],
+        pulumi.decodeString,
+      ),
+      privateKeyPassphraseSecret: pulumi.decodeOptionalInput(
+        map['privateKeyPassphraseSecret'],
+        pulumi.decodeString,
+      ),
+      publicKeyFingerprint: pulumi.decodeOptionalInput(
+        map['publicKeyFingerprint'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      technologyType: pulumi.decodeOptionalInput(
+        map['technologyType'],
+        pulumi.decodeString,
+      ),
+      tenancyId: pulumi.decodeOptionalInput(
+        map['tenancyId'],
+        pulumi.decodeString,
+      ),
+      useResourcePrincipal: pulumi.decodeOptionalInput(
+        map['useResourcePrincipal'],
+        pulumi.decodeBool,
+      ),
+      userId: pulumi.decodeOptionalInput(map['userId'], pulumi.decodeString),
     );
   }
 }

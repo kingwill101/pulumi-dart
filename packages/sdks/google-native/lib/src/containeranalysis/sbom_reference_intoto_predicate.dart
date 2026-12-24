@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A predicate which describes the SBOM being referenced.
-class SbomReferenceIntotoPredicate {
+class const SbomReferenceIntotoPredicate({
   /// A map of algorithm to digest of the contents of the SBOM.
-  final pulumi.Input<Map<String, String>?>? digest;
+  final pulumi.Input<Map<String, String>?>? digest,
+
   /// The location of the SBOM.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The mime type of the SBOM.
-  final pulumi.Input<String?>? mimeType;
+  final pulumi.Input<String?>? mimeType,
+
   /// The person or system referring this predicate to the consumer.
-  final pulumi.Input<String?>? referrerId;
-
-  /// Creates a new [SbomReferenceIntotoPredicate].
-  /// [digest] A map of algorithm to digest of the contents of the SBOM.
-  /// [location] The location of the SBOM.
-  /// [mimeType] The mime type of the SBOM.
-  /// [referrerId] The person or system referring this predicate to the consumer.
-  const SbomReferenceIntotoPredicate({
-    this.digest,
-    this.location,
-    this.mimeType,
-    this.referrerId,
-  });
-
+  final pulumi.Input<String?>? referrerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': ?digest,
@@ -34,12 +25,24 @@ class SbomReferenceIntotoPredicate {
     };
   }
 
-  factory SbomReferenceIntotoPredicate.fromMap(Map<String, dynamic> map) {
-    return SbomReferenceIntotoPredicate(
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mimeType: (() { final guardedValue = map['mimeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      referrerId: (() { final guardedValue = map['referrerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeOptionalInput(
+        map['digest'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      mimeType: pulumi.decodeOptionalInput(
+        map['mimeType'],
+        pulumi.decodeString,
+      ),
+      referrerId: pulumi.decodeOptionalInput(
+        map['referrerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

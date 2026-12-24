@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Switch cases with have a value and corresponding activities.
-class SwitchCase {
+class const SwitchCase({
   /// List of activities to execute for satisfied case condition.
-  final pulumi.Input<List<dynamic>?>? activities;
+  final pulumi.Input<List<dynamic>?>? activities,
+
   /// Expected value that satisfies the expression result of the 'on' property.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [SwitchCase].
-  /// [activities] List of activities to execute for satisfied case condition.
-  /// [value] Expected value that satisfies the expression result of the 'on' property.
-  const SwitchCase({
-    this.activities,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'activities': ?activities,
-      'value': ?value,
-    };
+    return <String, dynamic>{'activities': ?activities, 'value': ?value};
   }
 
-  factory SwitchCase.fromMap(Map<String, dynamic> map) {
-    return SwitchCase(
-      activities: (() { final guardedValue = map['activities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activities: pulumi.decodeOptionalInput(
+        map['activities'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

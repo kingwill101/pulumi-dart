@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets {
+class const ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets({
   /// List of bucket id regexes to exclude in the storage intelligence plan.
-  final pulumi.Input<List<String>> bucketIdRegexes;
-
-  /// Creates a new [ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets].
-  /// [bucketIdRegexes] List of bucket id regexes to exclude in the storage intelligence plan.
-  const ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets({
-    required this.bucketIdRegexes,
-  });
-
+  required final pulumi.Input<List<String>> bucketIdRegexes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucketIdRegexes': bucketIdRegexes,
-    };
+    return <String, dynamic>{'bucketIdRegexes': bucketIdRegexes};
   }
 
-  factory ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets.fromMap(Map<String, dynamic> map) {
-    return ControlFolderIntelligenceConfigFilterIncludedCloudStorageBuckets(
-      bucketIdRegexes: pulumi.Input.fromValue((map['bucketIdRegexes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketIdRegexes: pulumi.decodeInput(
+        map['bucketIdRegexes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

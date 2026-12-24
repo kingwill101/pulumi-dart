@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The network associated with this object
-class ClusterByokEntityResponse {
+class const ClusterByokEntityResponse({
   /// ID of the referred resource
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// API URL for accessing or modifying the referred object
-  final pulumi.Input<String?>? related;
+  final pulumi.Input<String?>? related,
+
   /// CRN reference to the referred resource
-  final pulumi.Input<String?>? resourceName;
-
-  /// Creates a new [ClusterByokEntityResponse].
-  /// [id] ID of the referred resource
-  /// [related] API URL for accessing or modifying the referred object
-  /// [resourceName] CRN reference to the referred resource
-  const ClusterByokEntityResponse({
-    this.id,
-    this.related,
-    this.resourceName,
-  });
-
+  final pulumi.Input<String?>? resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -29,11 +21,14 @@ class ClusterByokEntityResponse {
     };
   }
 
-  factory ClusterByokEntityResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterByokEntityResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      related: (() { final guardedValue = map['related']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      related: pulumi.decodeOptionalInput(map['related'], pulumi.decodeString),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataQualityRulesRuleTableConditionExpectation {
+class const GetDataQualityRulesRuleTableConditionExpectation({
   /// The SQL expression.
-  final pulumi.Input<String> sqlExpression;
-
-  /// Creates a new [GetDataQualityRulesRuleTableConditionExpectation].
-  /// [sqlExpression] The SQL expression.
-  const GetDataQualityRulesRuleTableConditionExpectation({
-    required this.sqlExpression,
-  });
-
+  required final pulumi.Input<String> sqlExpression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sqlExpression': sqlExpression,
-    };
+    return <String, dynamic>{'sqlExpression': sqlExpression};
   }
 
-  factory GetDataQualityRulesRuleTableConditionExpectation.fromMap(Map<String, dynamic> map) {
-    return GetDataQualityRulesRuleTableConditionExpectation(
-      sqlExpression: pulumi.Input.fromValue(map['sqlExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sqlExpression: pulumi.decodeInput(
+        map['sqlExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

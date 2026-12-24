@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The KPI alias.
-class KpiAliasResponse {
+class const KpiAliasResponse({
   /// KPI alias name.
-  final pulumi.Input<String> aliasName;
+  required final pulumi.Input<String> aliasName,
+
   /// The expression.
-  final pulumi.Input<String> expression;
-
-  /// Creates a new [KpiAliasResponse].
-  /// [aliasName] KPI alias name.
-  /// [expression] The expression.
-  const KpiAliasResponse({
-    required this.aliasName,
-    required this.expression,
-  });
-
+  required final pulumi.Input<String> expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'aliasName': aliasName,
-      'expression': expression,
-    };
+    return <String, dynamic>{'aliasName': aliasName, 'expression': expression};
   }
 
-  factory KpiAliasResponse.fromMap(Map<String, dynamic> map) {
-    return KpiAliasResponse(
-      aliasName: pulumi.Input.fromValue(map['aliasName'] as String),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliasName: pulumi.decodeInput(map['aliasName'], pulumi.decodeString),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
     );
   }
 }

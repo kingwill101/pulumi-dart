@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Validation message object.
-class ValidationMessageResponse {
+class const ValidationMessageResponse({
   /// Validation message string.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Severity of validation message.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [ValidationMessageResponse].
-  /// [message] Validation message string.
-  /// [state] Severity of validation message.
-  const ValidationMessageResponse({
-    this.message,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'state': ?state,
-    };
+    return <String, dynamic>{'message': ?message, 'state': ?state};
   }
 
-  factory ValidationMessageResponse.fromMap(Map<String, dynamic> map) {
-    return ValidationMessageResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

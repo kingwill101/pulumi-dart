@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOpenAIStatus.
 /// {@endtemplate}
 /// {@macro pulumi_elastic_get_open_aistatus_args_doc}
-class GetOpenAIStatusArgs {
+class const GetOpenAIStatusArgs({
   /// OpenAI Integration name
-  final pulumi.Input<String> integrationName;
+  required final pulumi.Input<String> integrationName,
+
   /// Monitor resource name
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOpenAIStatusArgs].
-  /// [integrationName] OpenAI Integration name
-  /// [monitorName] Monitor resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetOpenAIStatusArgs({
-    required this.integrationName,
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationName': integrationName,
@@ -32,11 +24,17 @@ class GetOpenAIStatusArgs {
     };
   }
 
-  factory GetOpenAIStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetOpenAIStatusArgs(
-      integrationName: pulumi.Input.fromValue(map['integrationName'] as String),
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationName: pulumi.decodeInput(
+        map['integrationName'],
+        pulumi.decodeString,
+      ),
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

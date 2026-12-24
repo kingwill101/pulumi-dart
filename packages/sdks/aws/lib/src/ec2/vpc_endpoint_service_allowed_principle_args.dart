@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcEndpointServiceAllowedPrinciple.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpc_endpoint_service_allowed_principle_vpc_endpoint_service_allowed_principle_args_doc}
-class VpcEndpointServiceAllowedPrincipleArgs {
+class const VpcEndpointServiceAllowedPrincipleArgs({
   /// ARN of the principal to allow permissions.
-  final pulumi.Input<String> principalArn;
+  required final pulumi.Input<String> principalArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPC endpoint service to allow permission.
-  final pulumi.Input<String> vpcEndpointServiceId;
-
-  /// Creates a new [VpcEndpointServiceAllowedPrincipleArgs].
-  /// [principalArn] ARN of the principal to allow permissions.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcEndpointServiceId] ID of the VPC endpoint service to allow permission.
-  const VpcEndpointServiceAllowedPrincipleArgs({
-    required this.principalArn,
-    this.region,
-    required this.vpcEndpointServiceId,
-  });
-
+  required final pulumi.Input<String> vpcEndpointServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalArn': principalArn,
@@ -32,11 +24,17 @@ class VpcEndpointServiceAllowedPrincipleArgs {
     };
   }
 
-  factory VpcEndpointServiceAllowedPrincipleArgs.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointServiceAllowedPrincipleArgs(
-      principalArn: pulumi.Input.fromValue(map['principalArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointServiceId: pulumi.Input.fromValue(map['vpcEndpointServiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalArn: pulumi.decodeInput(
+        map['principalArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcEndpointServiceId: pulumi.decodeInput(
+        map['vpcEndpointServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,29 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustCwsTenantStructure.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_cws_tenant_structure_zero_trust_cws_tenant_structure_args_doc}
-class ZeroTrustCwsTenantStructureArgs {
+class const ZeroTrustCwsTenantStructureArgs({
   /// Cloudflare account ID (32-character hexadecimal string)
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Platform this structure models. Immutable after creation.
   /// Available values: "aws", "cloudflare".
-  final pulumi.Input<String> application;
+  required final pulumi.Input<String> application,
+
   /// Optional unique Rego mount path in the form tenant.\n\n.\n\n; application must match. Omit to leave unmounted.
-  final pulumi.Input<String?>? importPath;
+  final pulumi.Input<String?>? importPath,
+
   /// Human-readable name; unique per account
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ZeroTrustCwsTenantStructureArgs].
-  /// [accountId] Cloudflare account ID (32-character hexadecimal string)
-  /// [application] Platform this structure models. Immutable after creation.
-  /// [importPath] Optional unique Rego mount path in the form tenant.\n\n.\n\n; application must match. Omit to leave unmounted.
-  /// [name] Human-readable name; unique per account
-  const ZeroTrustCwsTenantStructureArgs({
-    required this.accountId,
-    required this.application,
-    this.importPath,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -38,12 +29,15 @@ class ZeroTrustCwsTenantStructureArgs {
     };
   }
 
-  factory ZeroTrustCwsTenantStructureArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustCwsTenantStructureArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      application: pulumi.Input.fromValue(map['application'] as String),
-      importPath: (() { final guardedValue = map['importPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      application: pulumi.decodeInput(map['application'], pulumi.decodeString),
+      importPath: pulumi.decodeOptionalInput(
+        map['importPath'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

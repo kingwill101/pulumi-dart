@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An event to be notified for.
-class Event {
+class const Event({
   /// The event type for which this notification is enabled (i.e. AutoShutdown, Cost)
-  final pulumi.Input<dynamic>? eventName;
-
-  /// Creates a new [Event].
-  /// [eventName] The event type for which this notification is enabled (i.e. AutoShutdown, Cost)
-  const Event({
-    this.eventName,
-  });
-
+  final pulumi.Input<dynamic>? eventName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventName': ?eventName,
-    };
+    return <String, dynamic>{'eventName': ?eventName};
   }
 
-  factory Event.fromMap(Map<String, dynamic> map) {
-    return Event(
-      eventName: (() { final guardedValue = map['eventName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventName: pulumi.decodeOptionalInput(map['eventName'], (value) => value),
     );
   }
 }

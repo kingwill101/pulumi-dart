@@ -1,47 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVpcConnection.
-class GetVpcConnectionResult {
-  final String? arn;
+class const GetVpcConnectionResult({
+  final String? arn,
+
   /// Authentication type for the client VPC Connection.
-  final String? authentication;
+  final String? authentication,
+
   /// List of subnets in the client VPC.
-  final List<String>? clientSubnets;
+  final List<String>? clientSubnets,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
+  final String? id,
+  final String? region,
+
   /// Security groups attached to the ENIs for the broker nodes.
-  final List<String>? securityGroups;
+  final List<String>? securityGroups,
+
   /// Map of key-value pairs assigned to the VPC Connection.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// ARN of the cluster.
-  final String? targetClusterArn;
+  final String? targetClusterArn,
+
   /// VPC ID of the remote client.
-  final String? vpcId;
-
-  /// Creates a new [GetVpcConnectionResult].
-  /// [arn] Optional.
-  /// [authentication] Authentication type for the client VPC Connection.
-  /// [clientSubnets] List of subnets in the client VPC.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [securityGroups] Security groups attached to the ENIs for the broker nodes.
-  /// [tags] Map of key-value pairs assigned to the VPC Connection.
-  /// [targetClusterArn] ARN of the cluster.
-  /// [vpcId] VPC ID of the remote client.
-  const GetVpcConnectionResult({
-    this.arn,
-    this.authentication,
-    this.clientSubnets,
-    this.id,
-    this.region,
-    this.securityGroups,
-    this.tags,
-    this.targetClusterArn,
-    this.vpcId,
-  });
-
+  final String? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -56,17 +42,32 @@ class GetVpcConnectionResult {
     };
   }
 
-  factory GetVpcConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetVpcConnectionResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clientSubnets: (() { final guardedValue = map['clientSubnets']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityGroups: (() { final guardedValue = map['securityGroups']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      targetClusterArn: (() { final guardedValue = map['targetClusterArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      authentication: pulumi.decodeOptional(
+        map['authentication'],
+        pulumi.decodeString,
+      ),
+      clientSubnets: pulumi.decodeOptional(
+        map['clientSubnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      securityGroups: pulumi.decodeOptional(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetClusterArn: pulumi.decodeOptional(
+        map['targetClusterArn'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptional(map['vpcId'], pulumi.decodeString),
     );
   }
 }

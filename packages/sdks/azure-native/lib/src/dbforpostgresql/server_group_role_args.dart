@@ -9,16 +9,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ServerGroupRoleArgs {
   /// The name of the cluster.
   final pulumi.Input<String> clusterName;
+
   /// A type definition that refers the id to an Azure Resource Manager resource.
   final pulumi.Input<String> objectId;
+
   /// The password of the cluster role. If an identity is used, password will not be required.
   final pulumi.Input<String?>? password;
   final pulumi.Input<dynamic> principalType;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// The name of the cluster role.
   final pulumi.Input<String?>? roleName;
   final pulumi.Input<dynamic>? roleType;
+
   /// A type definition that refers the id to an Azure Resource Manager resource.
   final pulumi.Input<String?>? tenantId;
 
@@ -31,7 +36,7 @@ class ServerGroupRoleArgs {
   /// [roleName] The name of the cluster role.
   /// [roleType] Optional.
   /// [tenantId] A type definition that refers the id to an Azure Resource Manager resource.
-  ServerGroupRoleArgs({
+  new({
     required this.clusterName,
     required this.objectId,
     this.password,
@@ -55,16 +60,28 @@ class ServerGroupRoleArgs {
     };
   }
 
-  factory ServerGroupRoleArgs.fromMap(Map<String, dynamic> map) {
-    return ServerGroupRoleArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalType: pulumi.Input.fromValue(map['principalType']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleName: (() { final guardedValue = map['roleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleType: (() { final guardedValue = map['roleType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeInput(map['principalType'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeOptionalInput(
+        map['roleName'],
+        pulumi.decodeString,
+      ),
+      roleType: pulumi.decodeOptionalInput(map['roleType'], (value) => value),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

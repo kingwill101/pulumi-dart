@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms {
+class const StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms({
   /// KMS key ARN.
-  final pulumi.Input<String> keyId;
-
-  /// Creates a new [StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms].
-  /// [keyId] KMS key ARN.
-  const StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms({
-    required this.keyId,
-  });
-
+  required final pulumi.Input<String> keyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyId': keyId,
-    };
+    return <String, dynamic>{'keyId': keyId};
   }
 
-  factory StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms.fromMap(Map<String, dynamic> map) {
-    return StorageLensConfigurationStorageLensConfigurationDataExportS3BucketDestinationEncryptionSseKms(
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString));
   }
 }

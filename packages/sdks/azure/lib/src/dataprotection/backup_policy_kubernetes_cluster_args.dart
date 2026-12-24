@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_policy_kubernetes_cluster_default_retention_rule.dart';
 import 'backup_policy_kubernetes_cluster_retention_rule.dart';
 
@@ -8,61 +9,84 @@ import 'backup_policy_kubernetes_cluster_retention_rule.dart';
 /// The set of arguments for BackupPolicyKubernetesCluster.
 /// {@endtemplate}
 /// {@macro pulumi_dataprotection_backup_policy_kubernetes_cluster_backup_policy_kubernetes_cluster_args_doc}
-class BackupPolicyKubernetesClusterArgs {
+class const BackupPolicyKubernetesClusterArgs({
   /// Specifies a list of repeating time interval. It supports weekly back. It should follow `ISO 8601` repeating time interval. Changing this forces a new resource to be created.
-  final pulumi.Input<List<String>> backupRepeatingTimeIntervals;
+  required final pulumi.Input<List<String>> backupRepeatingTimeIntervals,
+
   /// A `defaultRetentionRule` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<BackupPolicyKubernetesClusterDefaultRetentionRule> defaultRetentionRule;
+  required final pulumi.Input<BackupPolicyKubernetesClusterDefaultRetentionRule>
+  defaultRetentionRule,
+
   /// The name which should be used for the Backup Policy Kubernetes Cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where the Backup Policy Kubernetes Cluster should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// One or more `retentionRule` blocks as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<List<BackupPolicyKubernetesClusterRetentionRule>?>? retentionRules;
+  final pulumi.Input<List<BackupPolicyKubernetesClusterRetentionRule>?>?
+  retentionRules,
+
   /// Specifies the Time Zone which should be used by the backup schedule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? timeZone;
+  final pulumi.Input<String?>? timeZone,
+
   /// The name of the Backup Vault where the Backup Policy Kubernetes Cluster should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [BackupPolicyKubernetesClusterArgs].
-  /// [backupRepeatingTimeIntervals] Specifies a list of repeating time interval. It supports weekly back. It should follow `ISO 8601` repeating time interval. Changing this forces a new resource to be created.
-  /// [defaultRetentionRule] A `defaultRetentionRule` block as defined below. Changing this forces a new resource to be created.
-  /// [name] The name which should be used for the Backup Policy Kubernetes Cluster. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Backup Policy Kubernetes Cluster should exist. Changing this forces a new resource to be created.
-  /// [retentionRules] One or more `retentionRule` blocks as defined below. Changing this forces a new resource to be created.
-  /// [timeZone] Specifies the Time Zone which should be used by the backup schedule. Changing this forces a new resource to be created.
-  /// [vaultName] The name of the Backup Vault where the Backup Policy Kubernetes Cluster should exist. Changing this forces a new resource to be created.
-  const BackupPolicyKubernetesClusterArgs({
-    required this.backupRepeatingTimeIntervals,
-    required this.defaultRetentionRule,
-    this.name,
-    required this.resourceGroupName,
-    this.retentionRules,
-    this.timeZone,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupRepeatingTimeIntervals': backupRepeatingTimeIntervals,
-      'defaultRetentionRule': pulumi.Input.mapInputValue<BackupPolicyKubernetesClusterDefaultRetentionRule, Map<String, dynamic>>(defaultRetentionRule, (value) => value.toMap()),
+      'defaultRetentionRule':
+          pulumi.Input.mapInputValue<
+            BackupPolicyKubernetesClusterDefaultRetentionRule,
+            Map<String, dynamic>
+          >(defaultRetentionRule, (value) => value.toMap()),
       'name': ?name,
       'resourceGroupName': resourceGroupName,
-      'retentionRules': ?pulumi.Input.mapOptionalInputValue<List<BackupPolicyKubernetesClusterRetentionRule>, List<Map<String, dynamic>>>(retentionRules, (value) => pulumi.Input.encodeList<BackupPolicyKubernetesClusterRetentionRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'retentionRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BackupPolicyKubernetesClusterRetentionRule>,
+            List<Map<String, dynamic>>
+          >(
+            retentionRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BackupPolicyKubernetesClusterRetentionRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'timeZone': ?timeZone,
       'vaultName': vaultName,
     };
   }
 
-  factory BackupPolicyKubernetesClusterArgs.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyKubernetesClusterArgs(
-      backupRepeatingTimeIntervals: pulumi.Input.fromValue((map['backupRepeatingTimeIntervals'] as List).cast<String>()),
-      defaultRetentionRule: pulumi.Input.fromValue(BackupPolicyKubernetesClusterDefaultRetentionRule.fromMap((map['defaultRetentionRule']! as Map).cast<String, dynamic>())),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      retentionRules: (() { final guardedValue = map['retentionRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BackupPolicyKubernetesClusterRetentionRule>(guardedValue, (value) => BackupPolicyKubernetesClusterRetentionRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupRepeatingTimeIntervals: pulumi.decodeInput(
+        map['backupRepeatingTimeIntervals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      defaultRetentionRule: pulumi.decodeObjectInput(
+        map['defaultRetentionRule'],
+        BackupPolicyKubernetesClusterDefaultRetentionRule.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      retentionRules: pulumi.decodeOptionalInput(
+        map['retentionRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackupPolicyKubernetesClusterRetentionRule.fromMap,
+        ),
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

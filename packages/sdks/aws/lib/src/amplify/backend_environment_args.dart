@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for BackendEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_amplify_backend_environment_backend_environment_args_doc}
-class BackendEnvironmentArgs {
+class const BackendEnvironmentArgs({
   /// Unique ID for an Amplify app.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Name of deployment artifacts.
-  final pulumi.Input<String?>? deploymentArtifacts;
+  final pulumi.Input<String?>? deploymentArtifacts,
+
   /// Name for the backend environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// AWS CloudFormation stack name of a backend environment.
-  final pulumi.Input<String?>? stackName;
-
-  /// Creates a new [BackendEnvironmentArgs].
-  /// [appId] Unique ID for an Amplify app.
-  /// [deploymentArtifacts] Name of deployment artifacts.
-  /// [environmentName] Name for the backend environment.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [stackName] AWS CloudFormation stack name of a backend environment.
-  const BackendEnvironmentArgs({
-    required this.appId,
-    this.deploymentArtifacts,
-    required this.environmentName,
-    this.region,
-    this.stackName,
-  });
-
+  final pulumi.Input<String?>? stackName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -42,13 +32,22 @@ class BackendEnvironmentArgs {
     };
   }
 
-  factory BackendEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return BackendEnvironmentArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      deploymentArtifacts: (() { final guardedValue = map['deploymentArtifacts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stackName: (() { final guardedValue = map['stackName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      deploymentArtifacts: pulumi.decodeOptionalInput(
+        map['deploymentArtifacts'],
+        pulumi.decodeString,
+      ),
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      stackName: pulumi.decodeOptionalInput(
+        map['stackName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

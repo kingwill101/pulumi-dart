@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_discovery_config_action.dart';
 import 'prevention_discovery_config_args.dart';
 import 'prevention_discovery_config_error.dart';
@@ -37,8 +38,10 @@ class PreventionDiscoveryConfig extends pulumi.CustomResource {
   /// Actions to execute at the completion of scanning
   /// Structure is documented below.
   late final pulumi.Output<List<PreventionDiscoveryConfigAction>?> actions;
+
   /// Output only. The creation timestamp of a DiscoveryConfig.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -46,35 +49,48 @@ class PreventionDiscoveryConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Display Name (max 1000 Chars)
   late final pulumi.Output<String?> displayName;
+
   /// Output only. A stream of errors encountered when the config was activated. Repeated errors may result in the config automatically being paused. Output only field. Will return the last 100 errors. Whenever the config is modified this list will be cleared.
   /// Structure is documented below.
   late final pulumi.Output<List<PreventionDiscoveryConfigError>> errors;
+
   /// Detection logic for profile generation
   late final pulumi.Output<List<String>?> inspectTemplates;
+
   /// Output only. The timestamp of the last time this config was executed
   late final pulumi.Output<String> lastRunTime;
+
   /// Location to create the discovery config in.
   late final pulumi.Output<String> location;
+
   /// Unique resource name for the DiscoveryConfig, assigned by the service when the DiscoveryConfig is created.
   late final pulumi.Output<String> name;
+
   /// A nested object resource.
   /// Structure is documented below.
   late final pulumi.Output<PreventionDiscoveryConfigOrgConfig?> orgConfig;
+
   /// A nested object resource.
   /// Structure is documented below.
-  late final pulumi.Output<PreventionDiscoveryConfigOtherCloudStartingLocation?> otherCloudStartingLocation;
+  late final pulumi.Output<PreventionDiscoveryConfigOtherCloudStartingLocation?>
+  otherCloudStartingLocation;
+
   /// The parent of the discovery config in any of the following formats:
   /// * `projects/{{project}}/locations/{{location}}`
   /// * `organizations/{{organization_id}}/locations/{{location}}`
   late final pulumi.Output<String> parent;
+
   /// Required. A status for this configuration
   /// Possible values are: `RUNNING`, `PAUSED`.
   late final pulumi.Output<String?> status;
+
   /// Target to match against for determining what to scan and how frequently
   /// Structure is documented below.
   late final pulumi.Output<List<PreventionDiscoveryConfigTarget>?> targets;
+
   /// Output only. The last update timestamp of a DiscoveryConfig.
   late final pulumi.Output<String> updateTime;
 
@@ -87,25 +103,71 @@ class PreventionDiscoveryConfig extends pulumi.CustomResource {
     PreventionDiscoveryConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionDiscoveryConfig:PreventionDiscoveryConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigAction>(guardedValue, (value) => PreventionDiscoveryConfigAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataloss/preventionDiscoveryConfig:PreventionDiscoveryConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigAction.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionDiscoveryConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigError>(guardedValue, (value) => PreventionDiscoveryConfigError.fromMap((value as Map).cast<String, dynamic>())); });
-    inspectTemplates = registerOutput<List<String>?>('inspectTemplates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<PreventionDiscoveryConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigError.fromMap,
+        ),
+      ),
+    );
+    inspectTemplates = registerOutput<List<String>?>(
+      'inspectTemplates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastRunTime = registerOutput<String>('lastRunTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>('orgConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOrgConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    otherCloudStartingLocation = registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>('otherCloudStartingLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>(
+      'orgConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionDiscoveryConfigOrgConfig.fromMap,
+      ),
+    );
+    otherCloudStartingLocation =
+        registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>(
+          'otherCloudStartingLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap,
+          ),
+        );
     parent = registerOutput<String>('parent');
     status = registerOutput<String?>('status');
-    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigTarget>(guardedValue, (value) => PreventionDiscoveryConfigTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigTarget.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -128,25 +190,71 @@ class PreventionDiscoveryConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionDiscoveryConfig:PreventionDiscoveryConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigAction>(guardedValue, (value) => PreventionDiscoveryConfigAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataloss/preventionDiscoveryConfig:PreventionDiscoveryConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigAction.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionDiscoveryConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigError>(guardedValue, (value) => PreventionDiscoveryConfigError.fromMap((value as Map).cast<String, dynamic>())); });
-    inspectTemplates = registerOutput<List<String>?>('inspectTemplates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<PreventionDiscoveryConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigError.fromMap,
+        ),
+      ),
+    );
+    inspectTemplates = registerOutput<List<String>?>(
+      'inspectTemplates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastRunTime = registerOutput<String>('lastRunTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>('orgConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOrgConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    otherCloudStartingLocation = registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>('otherCloudStartingLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>(
+      'orgConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionDiscoveryConfigOrgConfig.fromMap,
+      ),
+    );
+    otherCloudStartingLocation =
+        registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>(
+          'otherCloudStartingLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap,
+          ),
+        );
     parent = registerOutput<String>('parent');
     status = registerOutput<String?>('status');
-    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigTarget>(guardedValue, (value) => PreventionDiscoveryConfigTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigTarget.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -159,20 +267,66 @@ class PreventionDiscoveryConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigAction>(guardedValue, (value) => PreventionDiscoveryConfigAction.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<PreventionDiscoveryConfigAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigAction.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionDiscoveryConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigError>(guardedValue, (value) => PreventionDiscoveryConfigError.fromMap((value as Map).cast<String, dynamic>())); });
-    inspectTemplates = registerOutput<List<String>?>('inspectTemplates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<PreventionDiscoveryConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigError.fromMap,
+        ),
+      ),
+    );
+    inspectTemplates = registerOutput<List<String>?>(
+      'inspectTemplates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastRunTime = registerOutput<String>('lastRunTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>('orgConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOrgConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    otherCloudStartingLocation = registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>('otherCloudStartingLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    orgConfig = registerOutput<PreventionDiscoveryConfigOrgConfig?>(
+      'orgConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionDiscoveryConfigOrgConfig.fromMap,
+      ),
+    );
+    otherCloudStartingLocation =
+        registerOutput<PreventionDiscoveryConfigOtherCloudStartingLocation?>(
+          'otherCloudStartingLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionDiscoveryConfigOtherCloudStartingLocation.fromMap,
+          ),
+        );
     parent = registerOutput<String>('parent');
     status = registerOutput<String?>('status');
-    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionDiscoveryConfigTarget>(guardedValue, (value) => PreventionDiscoveryConfigTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<PreventionDiscoveryConfigTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionDiscoveryConfigTarget.fromMap,
+        ),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message to capture group information
-class GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse {
+class const GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse({
   /// The group email id
-  final pulumi.Input<String> email;
-
-  /// Creates a new [GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse].
-  /// [email] The group email id
-  const GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudBeyondcorpPartnerservicesV1alphaGroupResponse(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

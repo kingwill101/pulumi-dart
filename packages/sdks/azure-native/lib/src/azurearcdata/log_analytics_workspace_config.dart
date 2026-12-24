@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log analytics workspace id and primary key
-class LogAnalyticsWorkspaceConfig {
+class const LogAnalyticsWorkspaceConfig({
   /// Primary key of the workspace
-  final pulumi.Input<String?>? primaryKey;
+  final pulumi.Input<String?>? primaryKey,
+
   /// Azure Log Analytics workspace ID
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [LogAnalyticsWorkspaceConfig].
-  /// [primaryKey] Primary key of the workspace
-  /// [workspaceId] Azure Log Analytics workspace ID
-  const LogAnalyticsWorkspaceConfig({
-    this.primaryKey,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryKey': ?primaryKey,
@@ -24,10 +17,16 @@ class LogAnalyticsWorkspaceConfig {
     };
   }
 
-  factory LogAnalyticsWorkspaceConfig.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsWorkspaceConfig(
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryKey: pulumi.decodeOptionalInput(
+        map['primaryKey'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

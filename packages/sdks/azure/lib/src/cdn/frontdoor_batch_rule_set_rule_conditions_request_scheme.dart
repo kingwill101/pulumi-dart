@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontdoorBatchRuleSetRuleConditionsRequestScheme {
+class const FrontdoorBatchRuleSetRuleConditionsRequestScheme({
   /// A condition operator. Possible values are `Equal` and `NotEqual`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The request protocol to match. Possible values are `HTTP` and `HTTPS`.
   ///
   /// &gt; **Note:** Currently, only a single value may be specified
-  final pulumi.Input<String> values;
-
-  /// Creates a new [FrontdoorBatchRuleSetRuleConditionsRequestScheme].
-  /// [operator] A condition operator. Possible values are `Equal` and `NotEqual`.
-  /// [values] The request protocol to match. Possible values are `HTTP` and `HTTPS`.
-  const FrontdoorBatchRuleSetRuleConditionsRequestScheme({
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<String> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'values': values,
-    };
+    return <String, dynamic>{'operator': operator, 'values': values};
   }
 
-  factory FrontdoorBatchRuleSetRuleConditionsRequestScheme.fromMap(Map<String, dynamic> map) {
-    return FrontdoorBatchRuleSetRuleConditionsRequestScheme(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue(map['values'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(map['values'], pulumi.decodeString),
     );
   }
 }

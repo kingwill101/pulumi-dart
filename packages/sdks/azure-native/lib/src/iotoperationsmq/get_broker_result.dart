@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'broker_diagnostics_response.dart';
 import 'cardinality_response.dart';
 import 'cert_manager_cert_options_response.dart';
@@ -13,44 +15,65 @@ import 'system_data_response.dart';
 class GetBrokerResult {
   /// The details of Authentication Docker Image.
   final ContainerImageResponse? authImage;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The details of Broker Docker Image.
   final ContainerImageResponse? brokerImage;
+
   /// The details of Node Tolerations for Broker Pods.
   final NodeTolerationsResponse? brokerNodeTolerations;
+
   /// The cardinality details of the broker.
   final CardinalityResponse? cardinality;
+
   /// The diagnostic details of the broker deployment.
   final BrokerDiagnosticsResponse? diagnostics;
+
   /// The settings of the disk-backed message buffer.
-  final DiskBackedMessageBufferSettingsResponse? diskBackedMessageBufferSettings;
+  final DiskBackedMessageBufferSettingsResponse?
+  diskBackedMessageBufferSettings;
+
   /// The setting to enable or disable encryption of internal Traffic.
   final bool? encryptInternalTraffic;
+
   /// Extended Location
   final ExtendedLocationPropertyResponse? extendedLocation;
+
   /// The details of Health Manager Docker Image.
   final ContainerImageResponse? healthManagerImage;
+
   /// The details of Node Tolerations for Health Manager Pods.
   final NodeTolerationsResponse? healthManagerNodeTolerations;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// Details of the internal CA cert that will be used to secure communication between pods.
   final CertManagerCertOptionsResponse? internalCerts;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Memory profile of broker.
   final String? memoryProfile;
+
   /// The Running Mode of the Broker Deployment.
   final String? mode;
+
   /// The name of the resource
   final String? name;
+
   /// The status of the last operation.
   final String? provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -76,7 +99,7 @@ class GetBrokerResult {
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetBrokerResult({
+  new({
     this.authImage,
     this.azureApiVersion,
     this.brokerImage,
@@ -98,7 +121,8 @@ class GetBrokerResult {
     this.systemData,
     this.tags,
     this.type,
-  }) : encryptInternalTraffic = encryptInternalTraffic ?? true, memoryProfile = memoryProfile ?? 'medium';
+  }) : encryptInternalTraffic = encryptInternalTraffic ?? true,
+       memoryProfile = memoryProfile ?? 'medium';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -108,7 +132,8 @@ class GetBrokerResult {
       'brokerNodeTolerations': ?brokerNodeTolerations?.toMap(),
       'cardinality': ?cardinality?.toMap(),
       'diagnostics': ?diagnostics?.toMap(),
-      'diskBackedMessageBufferSettings': ?diskBackedMessageBufferSettings?.toMap(),
+      'diskBackedMessageBufferSettings': ?diskBackedMessageBufferSettings
+          ?.toMap(),
       'encryptInternalTraffic': ?encryptInternalTraffic,
       'extendedLocation': ?extendedLocation?.toMap(),
       'healthManagerImage': ?healthManagerImage?.toMap(),
@@ -126,29 +151,77 @@ class GetBrokerResult {
     };
   }
 
-  factory GetBrokerResult.fromMap(Map<String, dynamic> map) {
-    return GetBrokerResult(
-      authImage: (() { final guardedValue = map['authImage']; if (guardedValue == null) return null; return ContainerImageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      brokerImage: (() { final guardedValue = map['brokerImage']; if (guardedValue == null) return null; return ContainerImageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      brokerNodeTolerations: (() { final guardedValue = map['brokerNodeTolerations']; if (guardedValue == null) return null; return NodeTolerationsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      cardinality: (() { final guardedValue = map['cardinality']; if (guardedValue == null) return null; return CardinalityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      diagnostics: (() { final guardedValue = map['diagnostics']; if (guardedValue == null) return null; return BrokerDiagnosticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      diskBackedMessageBufferSettings: (() { final guardedValue = map['diskBackedMessageBufferSettings']; if (guardedValue == null) return null; return DiskBackedMessageBufferSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      encryptInternalTraffic: (() { final guardedValue = map['encryptInternalTraffic']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return ExtendedLocationPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      healthManagerImage: (() { final guardedValue = map['healthManagerImage']; if (guardedValue == null) return null; return ContainerImageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      healthManagerNodeTolerations: (() { final guardedValue = map['healthManagerNodeTolerations']; if (guardedValue == null) return null; return NodeTolerationsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      internalCerts: (() { final guardedValue = map['internalCerts']; if (guardedValue == null) return null; return CertManagerCertOptionsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      memoryProfile: (() { final guardedValue = map['memoryProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authImage: pulumi.decodeNullableObject(
+        map['authImage'],
+        ContainerImageResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      brokerImage: pulumi.decodeNullableObject(
+        map['brokerImage'],
+        ContainerImageResponse.fromMap,
+      ),
+      brokerNodeTolerations: pulumi.decodeNullableObject(
+        map['brokerNodeTolerations'],
+        NodeTolerationsResponse.fromMap,
+      ),
+      cardinality: pulumi.decodeNullableObject(
+        map['cardinality'],
+        CardinalityResponse.fromMap,
+      ),
+      diagnostics: pulumi.decodeNullableObject(
+        map['diagnostics'],
+        BrokerDiagnosticsResponse.fromMap,
+      ),
+      diskBackedMessageBufferSettings: pulumi.decodeNullableObject(
+        map['diskBackedMessageBufferSettings'],
+        DiskBackedMessageBufferSettingsResponse.fromMap,
+      ),
+      encryptInternalTraffic: pulumi.decodeOptional(
+        map['encryptInternalTraffic'],
+        pulumi.decodeBool,
+      ),
+      extendedLocation: pulumi.decodeNullableObject(
+        map['extendedLocation'],
+        ExtendedLocationPropertyResponse.fromMap,
+      ),
+      healthManagerImage: pulumi.decodeNullableObject(
+        map['healthManagerImage'],
+        ContainerImageResponse.fromMap,
+      ),
+      healthManagerNodeTolerations: pulumi.decodeNullableObject(
+        map['healthManagerNodeTolerations'],
+        NodeTolerationsResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      internalCerts: pulumi.decodeNullableObject(
+        map['internalCerts'],
+        CertManagerCertOptionsResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      memoryProfile: pulumi.decodeOptional(
+        map['memoryProfile'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptional(map['mode'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

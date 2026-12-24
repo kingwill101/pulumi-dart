@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserPoolUsernameConfiguration {
+class const UserPoolUsernameConfiguration({
   /// Whether username case sensitivity will be applied for all users in the user pool through Cognito APIs.
-  final pulumi.Input<bool?>? caseSensitive;
-
-  /// Creates a new [UserPoolUsernameConfiguration].
-  /// [caseSensitive] Whether username case sensitivity will be applied for all users in the user pool through Cognito APIs.
-  const UserPoolUsernameConfiguration({
-    this.caseSensitive,
-  });
-
+  final pulumi.Input<bool?>? caseSensitive,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'caseSensitive': ?caseSensitive,
-    };
+    return <String, dynamic>{'caseSensitive': ?caseSensitive};
   }
 
-  factory UserPoolUsernameConfiguration.fromMap(Map<String, dynamic> map) {
-    return UserPoolUsernameConfiguration(
-      caseSensitive: (() { final guardedValue = map['caseSensitive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caseSensitive: pulumi.decodeOptionalInput(
+        map['caseSensitive'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

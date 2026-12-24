@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'detector_args.dart';
 import 'detector_datasources.dart';
 import 'detector_state.dart';
@@ -252,18 +253,25 @@ import 'detector_state.dart';
 class Detector extends pulumi.CustomResource {
   /// AWS account ID of the GuardDuty detector
   late final pulumi.Output<String> accountId;
+
   /// ARN of the GuardDuty detector
   late final pulumi.Output<String> arn;
+
   /// Data sources to enable for the detector. See `datasources` below for more details. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.DetectorFeature` resources.
   late final pulumi.Output<DetectorDatasources> datasources;
+
   /// Enable monitoring and feedback reporting. Setting to `false` is equivalent to "suspending" GuardDuty. Defaults to `true`.
   late final pulumi.Output<bool?> enable;
+
   /// Frequency of notifications sent for subsequent finding occurrences. If the detector is a GuardDuty member account, the value is determined by the GuardDuty primary account and cannot be modified, otherwise defaults to `SIX_HOURS`. For standalone and GuardDuty primary accounts, it must be configured in Terraform to enable drift detection. Valid values for standalone and primary accounts: `FIFTEEN_MINUTES`, `ONE_HOUR`, `SIX_HOURS`. See [AWS Documentation](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_cloudwatch.html#guardduty_findings_cloudwatch_notification_frequency) for more information.
   late final pulumi.Output<String> findingPublishingFrequency;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -276,19 +284,37 @@ class Detector extends pulumi.CustomResource {
     DetectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/detector:Detector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:guardduty/detector:Detector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    datasources = registerOutput<DetectorDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DetectorDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datasources = registerOutput<DetectorDatasources>(
+      'datasources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DetectorDatasources.fromMap),
+    );
     enable = registerOutput<bool?>('enable');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Detector] resource's state with the given [name] and [id].
@@ -310,19 +336,37 @@ class Detector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/detector:Detector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:guardduty/detector:Detector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    datasources = registerOutput<DetectorDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DetectorDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datasources = registerOutput<DetectorDatasources>(
+      'datasources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DetectorDatasources.fromMap),
+    );
     enable = registerOutput<bool?>('enable');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Detector] resource.
@@ -336,11 +380,29 @@ class Detector extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    datasources = registerOutput<DetectorDatasources>('datasources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DetectorDatasources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datasources = registerOutput<DetectorDatasources>(
+      'datasources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DetectorDatasources.fromMap),
+    );
     enable = registerOutput<bool?>('enable');
-    findingPublishingFrequency = registerOutput<String>('findingPublishingFrequency');
+    findingPublishingFrequency = registerOutput<String>(
+      'findingPublishingFrequency',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

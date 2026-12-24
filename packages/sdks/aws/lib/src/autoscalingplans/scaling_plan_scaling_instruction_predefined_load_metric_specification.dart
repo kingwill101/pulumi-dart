@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScalingPlanScalingInstructionPredefinedLoadMetricSpecification {
+class const ScalingPlanScalingInstructionPredefinedLoadMetricSpecification({
   /// Metric type. Valid values: `ALBTargetGroupRequestCount`, `ASGTotalCPUUtilization`, `ASGTotalNetworkIn`, `ASGTotalNetworkOut`.
-  final pulumi.Input<String> predefinedLoadMetricType;
+  required final pulumi.Input<String> predefinedLoadMetricType,
+
   /// Identifies the resource associated with the metric type.
-  final pulumi.Input<String?>? resourceLabel;
-
-  /// Creates a new [ScalingPlanScalingInstructionPredefinedLoadMetricSpecification].
-  /// [predefinedLoadMetricType] Metric type. Valid values: `ALBTargetGroupRequestCount`, `ASGTotalCPUUtilization`, `ASGTotalNetworkIn`, `ASGTotalNetworkOut`.
-  /// [resourceLabel] Identifies the resource associated with the metric type.
-  const ScalingPlanScalingInstructionPredefinedLoadMetricSpecification({
-    required this.predefinedLoadMetricType,
-    this.resourceLabel,
-  });
-
+  final pulumi.Input<String?>? resourceLabel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'predefinedLoadMetricType': predefinedLoadMetricType,
@@ -23,10 +16,16 @@ class ScalingPlanScalingInstructionPredefinedLoadMetricSpecification {
     };
   }
 
-  factory ScalingPlanScalingInstructionPredefinedLoadMetricSpecification.fromMap(Map<String, dynamic> map) {
-    return ScalingPlanScalingInstructionPredefinedLoadMetricSpecification(
-      predefinedLoadMetricType: pulumi.Input.fromValue(map['predefinedLoadMetricType'] as String),
-      resourceLabel: (() { final guardedValue = map['resourceLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      predefinedLoadMetricType: pulumi.decodeInput(
+        map['predefinedLoadMetricType'],
+        pulumi.decodeString,
+      ),
+      resourceLabel: pulumi.decodeOptionalInput(
+        map['resourceLabel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

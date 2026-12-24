@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metering_policy_entry_args.dart';
 import 'metering_policy_entry_state.dart';
 import 'metering_policy_entry_timeouts.dart';
@@ -278,29 +279,41 @@ import 'metering_policy_entry_timeouts.dart';
 class MeteringPolicyEntry extends pulumi.CustomResource {
   /// Destination CIDR block to match. If not specified, all destination CIDR blocks are matched.
   late final pulumi.Output<String?> destinationCidrBlock;
+
   /// Destination port range to match. If not specified, all destination ports are matched.
   late final pulumi.Output<String?> destinationPortRange;
+
   /// Destination Transit Gateway attachment ID to match.
   late final pulumi.Output<String?> destinationTransitGatewayAttachmentId;
+
   /// Destination attachment resource type to match. Valid values are `vpc`, `vpn`, `vpn-concentrator`, `direct-connect-gateway`, `connect`, `peering`, `tgw-peering`, `network-function`, `client-vpn`.
   late final pulumi.Output<String?> destinationTransitGatewayAttachmentType;
+
   /// The account to charge for matching traffic. Valid values are `source-attachment-owner`, `destination-attachment-owner`, or `transit-gateway-owner`.
   late final pulumi.Output<String> meteredAccount;
+
   /// Rule number for this entry. Lower numbers have higher priority. Valid values are between `1` and `32766`.
   late final pulumi.Output<int> policyRuleNumber;
+
   /// Protocol number to match (e.g., `6` for TCP, `17` for UDP). If not specified, all protocols are matched.
   late final pulumi.Output<String?> protocol;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Source CIDR block to match. If not specified, all source CIDR blocks are matched.
   late final pulumi.Output<String?> sourceCidrBlock;
+
   /// Source port range to match. If not specified, all source ports are matched.
   late final pulumi.Output<String?> sourcePortRange;
+
   /// Source Transit Gateway attachment ID to match.
   late final pulumi.Output<String?> sourceTransitGatewayAttachmentId;
+
   /// Source attachment resource type to match. Valid values are `vpc`, `vpn`, `vpn-concentrator`, `direct-connect-gateway`, `connect`, `peering`, `tgw-peering`, `network-function`, `client-vpn`.
   late final pulumi.Output<String?> sourceTransitGatewayAttachmentType;
   late final pulumi.Output<MeteringPolicyEntryTimeouts?> timeouts;
+
   /// EC2 Transit Gateway Metering Policy identifier.
   ///
   /// The following arguments are optional:
@@ -315,25 +328,39 @@ class MeteringPolicyEntry extends pulumi.CustomResource {
     MeteringPolicyEntryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/meteringPolicyEntry:MeteringPolicyEntry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2transitgateway/meteringPolicyEntry:MeteringPolicyEntry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
     destinationPortRange = registerOutput<String?>('destinationPortRange');
-    destinationTransitGatewayAttachmentId = registerOutput<String?>('destinationTransitGatewayAttachmentId');
-    destinationTransitGatewayAttachmentType = registerOutput<String?>('destinationTransitGatewayAttachmentType');
+    destinationTransitGatewayAttachmentId = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentId',
+    );
+    destinationTransitGatewayAttachmentType = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentType',
+    );
     meteredAccount = registerOutput<String>('meteredAccount');
     policyRuleNumber = registerOutput<int>('policyRuleNumber');
     protocol = registerOutput<String?>('protocol');
     region = registerOutput<String>('region');
     sourceCidrBlock = registerOutput<String?>('sourceCidrBlock');
     sourcePortRange = registerOutput<String?>('sourcePortRange');
-    sourceTransitGatewayAttachmentId = registerOutput<String?>('sourceTransitGatewayAttachmentId');
-    sourceTransitGatewayAttachmentType = registerOutput<String?>('sourceTransitGatewayAttachmentType');
-    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyEntryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    sourceTransitGatewayAttachmentId = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentId',
+    );
+    sourceTransitGatewayAttachmentType = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentType',
+    );
+    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyEntryTimeouts.fromMap),
+    );
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 
   /// Gets an existing [MeteringPolicyEntry] resource's state with the given [name] and [id].
@@ -355,25 +382,39 @@ class MeteringPolicyEntry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/meteringPolicyEntry:MeteringPolicyEntry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2transitgateway/meteringPolicyEntry:MeteringPolicyEntry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
     destinationPortRange = registerOutput<String?>('destinationPortRange');
-    destinationTransitGatewayAttachmentId = registerOutput<String?>('destinationTransitGatewayAttachmentId');
-    destinationTransitGatewayAttachmentType = registerOutput<String?>('destinationTransitGatewayAttachmentType');
+    destinationTransitGatewayAttachmentId = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentId',
+    );
+    destinationTransitGatewayAttachmentType = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentType',
+    );
     meteredAccount = registerOutput<String>('meteredAccount');
     policyRuleNumber = registerOutput<int>('policyRuleNumber');
     protocol = registerOutput<String?>('protocol');
     region = registerOutput<String>('region');
     sourceCidrBlock = registerOutput<String?>('sourceCidrBlock');
     sourcePortRange = registerOutput<String?>('sourcePortRange');
-    sourceTransitGatewayAttachmentId = registerOutput<String?>('sourceTransitGatewayAttachmentId');
-    sourceTransitGatewayAttachmentType = registerOutput<String?>('sourceTransitGatewayAttachmentType');
-    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyEntryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    sourceTransitGatewayAttachmentId = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentId',
+    );
+    sourceTransitGatewayAttachmentType = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentType',
+    );
+    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyEntryTimeouts.fromMap),
+    );
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 
   /// Creates a typed reference to an existing [MeteringPolicyEntry] resource.
@@ -387,17 +428,31 @@ class MeteringPolicyEntry extends pulumi.CustomResource {
       ) {
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
     destinationPortRange = registerOutput<String?>('destinationPortRange');
-    destinationTransitGatewayAttachmentId = registerOutput<String?>('destinationTransitGatewayAttachmentId');
-    destinationTransitGatewayAttachmentType = registerOutput<String?>('destinationTransitGatewayAttachmentType');
+    destinationTransitGatewayAttachmentId = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentId',
+    );
+    destinationTransitGatewayAttachmentType = registerOutput<String?>(
+      'destinationTransitGatewayAttachmentType',
+    );
     meteredAccount = registerOutput<String>('meteredAccount');
     policyRuleNumber = registerOutput<int>('policyRuleNumber');
     protocol = registerOutput<String?>('protocol');
     region = registerOutput<String>('region');
     sourceCidrBlock = registerOutput<String?>('sourceCidrBlock');
     sourcePortRange = registerOutput<String?>('sourcePortRange');
-    sourceTransitGatewayAttachmentId = registerOutput<String?>('sourceTransitGatewayAttachmentId');
-    sourceTransitGatewayAttachmentType = registerOutput<String?>('sourceTransitGatewayAttachmentType');
-    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyEntryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    sourceTransitGatewayAttachmentId = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentId',
+    );
+    sourceTransitGatewayAttachmentType = registerOutput<String?>(
+      'sourceTransitGatewayAttachmentType',
+    );
+    timeouts = registerOutput<MeteringPolicyEntryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyEntryTimeouts.fromMap),
+    );
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 }

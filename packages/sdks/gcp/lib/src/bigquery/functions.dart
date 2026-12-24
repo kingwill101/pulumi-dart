@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_iam_policy_args.dart';
 import 'get_connection_iam_policy_result.dart';
 import 'get_datapolicyv2_data_policy_iam_policy_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetConnectionIamPolicyResult> getConnectionIamPolicyOutput(
   GetConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getConnectionIamPolicy:getConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getConnectionIamPolicy:getConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for datapolicy
@@ -284,7 +287,8 @@ pulumi.Output<GetConnectionIamPolicyResult> getConnectionIamPolicyOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_bigquery_get_datapolicyv2_data_policy_iam_policy_get_datapolicyv2_data_policy_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatapolicyv2DataPolicyIamPolicyResult> getDatapolicyv2DataPolicyIamPolicy(
+Future<GetDatapolicyv2DataPolicyIamPolicyResult>
+getDatapolicyv2DataPolicyIamPolicy(
   GetDatapolicyv2DataPolicyIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -297,15 +301,18 @@ Future<GetDatapolicyv2DataPolicyIamPolicyResult> getDatapolicyv2DataPolicyIamPol
   return GetDatapolicyv2DataPolicyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetDatapolicyv2DataPolicyIamPolicyResult> getDatapolicyv2DataPolicyIamPolicyOutput(
+pulumi.Output<GetDatapolicyv2DataPolicyIamPolicyResult>
+getDatapolicyv2DataPolicyIamPolicyOutput(
   GetDatapolicyv2DataPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getDatapolicyv2DataPolicyIamPolicy:getDatapolicyv2DataPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatapolicyv2DataPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getDatapolicyv2DataPolicyIamPolicy:getDatapolicyv2DataPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatapolicyv2DataPolicyIamPolicyResult.fromMap);
 }
 
 /// Get information about a BigQuery dataset. For more information see
@@ -439,11 +446,13 @@ pulumi.Output<GetDatasetResult> getDatasetOutput(
   GetDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getDataset:getDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getDataset:getDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a BigQuery dataset.
@@ -568,11 +577,13 @@ pulumi.Output<GetDatasetIamPolicyResult> getDatasetIamPolicyOutput(
   GetDatasetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getDatasetIamPolicy:getDatasetIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getDatasetIamPolicy:getDatasetIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetIamPolicyResult.fromMap);
 }
 
 /// Get a list of datasets in a GCP project. For more information see
@@ -699,11 +710,13 @@ pulumi.Output<GetDatasetsResult> getDatasetsOutput(
   GetDatasetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getDatasets:getDatasets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getDatasets:getDatasets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetsResult.fromMap);
 }
 
 /// Get the email address of a project's unique BigQuery service account.
@@ -876,11 +889,13 @@ pulumi.Output<GetDefaultServiceAccountResult> getDefaultServiceAccountOutput(
   GetDefaultServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getDefaultServiceAccount:getDefaultServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getDefaultServiceAccount:getDefaultServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultServiceAccountResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for routine
@@ -1020,11 +1035,13 @@ pulumi.Output<GetRoutineIamPolicyResult> getRoutineIamPolicyOutput(
   GetRoutineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getRoutineIamPolicy:getRoutineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getRoutineIamPolicy:getRoutineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutineIamPolicyResult.fromMap);
 }
 
 /// Get a specific table in a BigQuery dataset. For more information see
@@ -1165,11 +1182,13 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getTable:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getTable:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for table
@@ -1309,11 +1328,13 @@ pulumi.Output<GetTableIamPolicyResult> getTableIamPolicyOutput(
   GetTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getTableIamPolicy:getTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getTableIamPolicy:getTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableIamPolicyResult.fromMap);
 }
 
 /// Get a list of tables in a BigQuery dataset. For more information see
@@ -1447,9 +1468,11 @@ pulumi.Output<GetTablesResult> getTablesOutput(
   GetTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigquery/getTables:getTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigquery/getTables:getTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTablesResult.fromMap);
 }

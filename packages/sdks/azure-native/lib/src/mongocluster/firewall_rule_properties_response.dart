@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a mongo cluster firewall rule.
-class FirewallRulePropertiesResponse {
+class const FirewallRulePropertiesResponse({
   /// The end IP address of the mongo cluster firewall rule. Must be IPv4 format.
-  final pulumi.Input<String> endIpAddress;
+  required final pulumi.Input<String> endIpAddress,
+
   /// The provisioning state of the firewall rule.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The start IP address of the mongo cluster firewall rule. Must be IPv4 format.
-  final pulumi.Input<String> startIpAddress;
-
-  /// Creates a new [FirewallRulePropertiesResponse].
-  /// [endIpAddress] The end IP address of the mongo cluster firewall rule. Must be IPv4 format.
-  /// [provisioningState] The provisioning state of the firewall rule.
-  /// [startIpAddress] The start IP address of the mongo cluster firewall rule. Must be IPv4 format.
-  const FirewallRulePropertiesResponse({
-    required this.endIpAddress,
-    required this.provisioningState,
-    required this.startIpAddress,
-  });
-
+  required final pulumi.Input<String> startIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endIpAddress': endIpAddress,
@@ -29,11 +21,20 @@ class FirewallRulePropertiesResponse {
     };
   }
 
-  factory FirewallRulePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return FirewallRulePropertiesResponse(
-      endIpAddress: pulumi.Input.fromValue(map['endIpAddress'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      startIpAddress: pulumi.Input.fromValue(map['startIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIpAddress: pulumi.decodeInput(
+        map['endIpAddress'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      startIpAddress: pulumi.decodeInput(
+        map['startIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

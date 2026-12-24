@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Language in which the recipient will receive the notification
-enum CultureCode implements pulumi.PulumiEnum<String> {
+enum CultureCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enUs("en-us"),
   jaJp("ja-jp"),
   zhCn("zh-cn"),
@@ -24,16 +25,28 @@ enum CultureCode implements pulumi.PulumiEnum<String> {
   ptPt("pt-pt"),
   svSe("sv-se");
 
-  const CultureCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CultureCode fromValue(String value) {
-    for (final item in CultureCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CultureCode value: $value');
-  }
+  static CultureCode fromValue(String value) => switch (value) {
+    "en-us" => .enUs,
+    "ja-jp" => .jaJp,
+    "zh-cn" => .zhCn,
+    "de-de" => .deDe,
+    "es-es" => .esEs,
+    "fr-fr" => .frFr,
+    "it-it" => .itIt,
+    "ko-kr" => .koKr,
+    "pt-br" => .ptBr,
+    "ru-ru" => .ruRu,
+    "zh-tw" => .zhTw,
+    "cs-cz" => .csCz,
+    "pl-pl" => .plPl,
+    "tr-tr" => .trTr,
+    "da-dk" => .daDk,
+    "en-gb" => .enGb,
+    "hu-hu" => .huHu,
+    "nb-no" => .nbNo,
+    "nl-nl" => .nlNl,
+    "pt-pt" => .ptPt,
+    "sv-se" => .svSe,
+    _ => throw ArgumentError('Unknown CultureCode value: $value'),
+  };
 }

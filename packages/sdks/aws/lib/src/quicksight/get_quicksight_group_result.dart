@@ -1,41 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getQuicksightGroup.
-class GetQuicksightGroupResult {
+class const GetQuicksightGroupResult({
   /// ARN for the group.
-  final String? arn;
-  final String? awsAccountId;
+  final String? arn,
+  final String? awsAccountId,
+
   /// Group description.
-  final String? description;
-  final String? groupName;
+  final String? description,
+  final String? groupName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? namespace;
+  final String? id,
+  final String? namespace,
+
   /// Principal ID of the group.
-  final String? principalId;
-  final String? region;
-
-  /// Creates a new [GetQuicksightGroupResult].
-  /// [arn] ARN for the group.
-  /// [awsAccountId] Optional.
-  /// [description] Group description.
-  /// [groupName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [namespace] Optional.
-  /// [principalId] Principal ID of the group.
-  /// [region] Optional.
-  const GetQuicksightGroupResult({
-    this.arn,
-    this.awsAccountId,
-    this.description,
-    this.groupName,
-    this.id,
-    this.namespace,
-    this.principalId,
-    this.region,
-  });
-
+  final String? principalId,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -49,16 +33,25 @@ class GetQuicksightGroupResult {
     };
   }
 
-  factory GetQuicksightGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetQuicksightGroupResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      awsAccountId: pulumi.decodeOptional(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeOptional(map['groupName'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      namespace: pulumi.decodeOptional(map['namespace'], pulumi.decodeString),
+      principalId: pulumi.decodeOptional(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

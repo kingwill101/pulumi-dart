@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConnectionAuthenticationConfigurationBasicAuthenticationCredential {
+class const GetConnectionAuthenticationConfigurationBasicAuthenticationCredential({
   /// Password used for basic authentication.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Username used for basic authentication.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetConnectionAuthenticationConfigurationBasicAuthenticationCredential].
-  /// [password] Password used for basic authentication.
-  /// [username] Username used for basic authentication.
-  const GetConnectionAuthenticationConfigurationBasicAuthenticationCredential({
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': password,
-      'username': username,
-    };
+    return <String, dynamic>{'password': password, 'username': username};
   }
 
-  factory GetConnectionAuthenticationConfigurationBasicAuthenticationCredential.fromMap(Map<String, dynamic> map) {
-    return GetConnectionAuthenticationConfigurationBasicAuthenticationCredential(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

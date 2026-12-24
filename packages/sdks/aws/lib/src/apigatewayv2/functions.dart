@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_args.dart';
 import 'get_api_result.dart';
 import 'get_apis_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetApiResult> getApiOutput(
   GetApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigatewayv2/getApi:getApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigatewayv2/getApi:getApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiResult.fromMap);
 }
 
 /// Provides details about multiple Amazon API Gateway Version 2 APIs.
@@ -259,11 +262,13 @@ pulumi.Output<GetApisResult> getApisOutput(
   GetApisArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigatewayv2/getApis:getApis',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApisResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigatewayv2/getApis:getApis',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApisResult.fromMap);
 }
 
 /// Exports a definition of an API in a particular output format and specification.
@@ -402,11 +407,13 @@ pulumi.Output<GetExportResult> getExportOutput(
   GetExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigatewayv2/getExport:getExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigatewayv2/getExport:getExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExportResult.fromMap);
 }
 
 /// Data source for managing an AWS API Gateway V2 VPC Link.
@@ -533,9 +540,11 @@ pulumi.Output<GetVpcLinkResult> getVpcLinkOutput(
   GetVpcLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigatewayv2/getVpcLink:getVpcLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigatewayv2/getVpcLink:getVpcLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcLinkResult.fromMap);
 }

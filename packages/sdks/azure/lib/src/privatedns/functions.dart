@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aaaarecord_args.dart';
 import 'get_aaaarecord_result.dart';
 import 'get_arecord_args.dart';
@@ -194,11 +195,13 @@ pulumi.Output<GetAAAARecordResult> getAAAARecordOutput(
   GetAAAARecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getAAAARecord:getAAAARecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAAAARecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getAAAARecord:getAAAARecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAAAARecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS A Record within Azure DNS.
@@ -361,11 +364,13 @@ pulumi.Output<GetARecordResult> getARecordOutput(
   GetARecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getARecord:getARecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetARecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getARecord:getARecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetARecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS CNAME Record within Azure DNS.
@@ -530,11 +535,13 @@ pulumi.Output<GetCnameRecordResult> getCnameRecordOutput(
   GetCnameRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getCnameRecord:getCnameRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCnameRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getCnameRecord:getCnameRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCnameRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS Zone.
@@ -680,11 +687,13 @@ pulumi.Output<GetDnsZoneResult> getDnsZoneOutput(
   GetDnsZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getDnsZone:getDnsZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getDnsZone:getDnsZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS MX Record within Azure DNS.
@@ -849,11 +858,13 @@ pulumi.Output<GetMxRecordResult> getMxRecordOutput(
   GetMxRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getMxRecord:getMxRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMxRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getMxRecord:getMxRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMxRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS PTR Record within Azure DNS.
@@ -1018,11 +1029,13 @@ pulumi.Output<GetPtrRecordResult> getPtrRecordOutput(
   GetPtrRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getPtrRecord:getPtrRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPtrRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getPtrRecord:getPtrRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPtrRecordResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver.
@@ -1162,11 +1175,13 @@ pulumi.Output<GetResolverResult> getResolverOutput(
   GetResolverArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolver:getResolver',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolver:getResolver',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver Dns Forwarding Ruleset.
@@ -1302,15 +1317,18 @@ Future<GetResolverDnsForwardingRulesetResult> getResolverDnsForwardingRuleset(
   return GetResolverDnsForwardingRulesetResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverDnsForwardingRulesetResult> getResolverDnsForwardingRulesetOutput(
+pulumi.Output<GetResolverDnsForwardingRulesetResult>
+getResolverDnsForwardingRulesetOutput(
   GetResolverDnsForwardingRulesetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolverDnsForwardingRuleset:getResolverDnsForwardingRuleset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverDnsForwardingRulesetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolverDnsForwardingRuleset:getResolverDnsForwardingRuleset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverDnsForwardingRulesetResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver Forwarding Rule.
@@ -1450,11 +1468,13 @@ pulumi.Output<GetResolverForwardingRuleResult> getResolverForwardingRuleOutput(
   GetResolverForwardingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolverForwardingRule:getResolverForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverForwardingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolverForwardingRule:getResolverForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverForwardingRuleResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver Inbound Endpoint.
@@ -1590,15 +1610,18 @@ Future<GetResolverInboundEndpointResult> getResolverInboundEndpoint(
   return GetResolverInboundEndpointResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverInboundEndpointResult> getResolverInboundEndpointOutput(
+pulumi.Output<GetResolverInboundEndpointResult>
+getResolverInboundEndpointOutput(
   GetResolverInboundEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolverInboundEndpoint:getResolverInboundEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverInboundEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolverInboundEndpoint:getResolverInboundEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverInboundEndpointResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver Outbound Endpoint.
@@ -1734,15 +1757,18 @@ Future<GetResolverOutboundEndpointResult> getResolverOutboundEndpoint(
   return GetResolverOutboundEndpointResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverOutboundEndpointResult> getResolverOutboundEndpointOutput(
+pulumi.Output<GetResolverOutboundEndpointResult>
+getResolverOutboundEndpointOutput(
   GetResolverOutboundEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolverOutboundEndpoint:getResolverOutboundEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverOutboundEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolverOutboundEndpoint:getResolverOutboundEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverOutboundEndpointResult.fromMap);
 }
 
 /// Gets information about an existing Private DNS Resolver Virtual Network Link.
@@ -1878,15 +1904,18 @@ Future<GetResolverVirtualNetworkLinkResult> getResolverVirtualNetworkLink(
   return GetResolverVirtualNetworkLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverVirtualNetworkLinkResult> getResolverVirtualNetworkLinkOutput(
+pulumi.Output<GetResolverVirtualNetworkLinkResult>
+getResolverVirtualNetworkLinkOutput(
   GetResolverVirtualNetworkLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getResolverVirtualNetworkLink:getResolverVirtualNetworkLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverVirtualNetworkLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getResolverVirtualNetworkLink:getResolverVirtualNetworkLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverVirtualNetworkLinkResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS SOA Record within Azure DNS.
@@ -2036,11 +2065,13 @@ pulumi.Output<GetSoaRecordResult> getSoaRecordOutput(
   GetSoaRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getSoaRecord:getSoaRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSoaRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getSoaRecord:getSoaRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSoaRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS SRV Record within Azure DNS.
@@ -2205,11 +2236,13 @@ pulumi.Output<GetSrvRecordResult> getSrvRecordOutput(
   GetSrvRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getSrvRecord:getSrvRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSrvRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getSrvRecord:getSrvRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSrvRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS TXT Record within Azure DNS.
@@ -2374,11 +2407,13 @@ pulumi.Output<GetTxtRecordResult> getTxtRecordOutput(
   GetTxtRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getTxtRecord:getTxtRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTxtRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getTxtRecord:getTxtRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTxtRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private DNS zone Virtual Network Link. These Links enable DNS resolution and registration inside Azure Virtual Networks using Azure Private DNS.
@@ -2539,9 +2574,11 @@ pulumi.Output<GetZoneVirtualNetworkLinkResult> getZoneVirtualNetworkLinkOutput(
   GetZoneVirtualNetworkLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatedns/getZoneVirtualNetworkLink:getZoneVirtualNetworkLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneVirtualNetworkLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatedns/getZoneVirtualNetworkLink:getZoneVirtualNetworkLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneVirtualNetworkLinkResult.fromMap);
 }

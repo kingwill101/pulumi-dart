@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionTarDirectory.
 /// {@endtemplate}
 /// {@macro pulumi_subscription_get_subscription_tar_directory_args_doc}
-class GetSubscriptionTarDirectoryArgs {
+class const GetSubscriptionTarDirectoryArgs({
   /// Subscription Id.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [GetSubscriptionTarDirectoryArgs].
-  /// [subscriptionId] Subscription Id.
-  const GetSubscriptionTarDirectoryArgs({
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subscriptionId': ?subscriptionId,
-    };
+    return <String, dynamic>{'subscriptionId': ?subscriptionId};
   }
 
-  factory GetSubscriptionTarDirectoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionTarDirectoryArgs(
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

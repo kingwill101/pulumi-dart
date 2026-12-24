@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getControlProjectIntelligenceFinding.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_control_project_intelligence_finding_get_control_project_intelligence_finding_args_doc}
-class GetControlProjectIntelligenceFindingArgs {
+class const GetControlProjectIntelligenceFindingArgs({
   /// The ID of the intelligence finding.
-  final pulumi.Input<String> findingId;
+  required final pulumi.Input<String> findingId,
+
   /// The location of the intelligence finding. Currently default value is global and users cannot use for input for now.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetControlProjectIntelligenceFindingArgs].
-  /// [findingId] The ID of the intelligence finding.
-  /// [location] The location of the intelligence finding. Currently default value is global and users cannot use for input for now.
-  /// [project] The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  const GetControlProjectIntelligenceFindingArgs({
-    required this.findingId,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'findingId': findingId,
@@ -32,11 +24,14 @@ class GetControlProjectIntelligenceFindingArgs {
     };
   }
 
-  factory GetControlProjectIntelligenceFindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetControlProjectIntelligenceFindingArgs(
-      findingId: pulumi.Input.fromValue(map['findingId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      findingId: pulumi.decodeInput(map['findingId'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

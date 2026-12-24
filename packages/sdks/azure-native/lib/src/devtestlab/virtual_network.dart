@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'external_subnet_response.dart';
 import 'subnet_override_response.dart';
 import 'subnet_response.dart';
@@ -223,30 +224,43 @@ import 'virtual_network_args.dart';
 class VirtualNetwork extends pulumi.CustomResource {
   /// The allowed subnets of the virtual network.
   late final pulumi.Output<List<SubnetResponse>?> allowedSubnets;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The creation date of the virtual network.
   late final pulumi.Output<String> createdDate;
+
   /// The description of the virtual network.
   late final pulumi.Output<String?> description;
+
   /// The Microsoft.Network resource identifier of the virtual network.
   late final pulumi.Output<String?> externalProviderResourceId;
+
   /// The external subnet properties.
   late final pulumi.Output<List<ExternalSubnetResponse>> externalSubnets;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning status of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The subnet overrides of the virtual network.
   late final pulumi.Output<List<SubnetOverrideResponse>?> subnetOverrides;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The unique immutable identifier of a resource (Guid).
   late final pulumi.Output<String> uniqueIdentifier;
 
@@ -259,23 +273,55 @@ class VirtualNetwork extends pulumi.CustomResource {
     VirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:devtestlab:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedSubnets = registerOutput<List<SubnetResponse>?>('allowedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:devtestlab:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedSubnets = registerOutput<List<SubnetResponse>?>(
+      'allowedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdDate = registerOutput<String>('createdDate');
     description = registerOutput<String?>('description');
-    externalProviderResourceId = registerOutput<String?>('externalProviderResourceId');
-    externalSubnets = registerOutput<List<ExternalSubnetResponse>>('externalSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalSubnetResponse>(guardedValue, (value) => ExternalSubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    externalProviderResourceId = registerOutput<String?>(
+      'externalProviderResourceId',
+    );
+    externalSubnets = registerOutput<List<ExternalSubnetResponse>>(
+      'externalSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExternalSubnetResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    subnetOverrides = registerOutput<List<SubnetOverrideResponse>?>('subnetOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetOverrideResponse>(guardedValue, (value) => SubnetOverrideResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetOverrides = registerOutput<List<SubnetOverrideResponse>?>(
+      'subnetOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubnetOverrideResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
@@ -289,18 +335,50 @@ class VirtualNetwork extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedSubnets = registerOutput<List<SubnetResponse>?>('allowedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedSubnets = registerOutput<List<SubnetResponse>?>(
+      'allowedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdDate = registerOutput<String>('createdDate');
     description = registerOutput<String?>('description');
-    externalProviderResourceId = registerOutput<String?>('externalProviderResourceId');
-    externalSubnets = registerOutput<List<ExternalSubnetResponse>>('externalSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalSubnetResponse>(guardedValue, (value) => ExternalSubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    externalProviderResourceId = registerOutput<String?>(
+      'externalProviderResourceId',
+    );
+    externalSubnets = registerOutput<List<ExternalSubnetResponse>>(
+      'externalSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ExternalSubnetResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    subnetOverrides = registerOutput<List<SubnetOverrideResponse>?>('subnetOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetOverrideResponse>(guardedValue, (value) => SubnetOverrideResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetOverrides = registerOutput<List<SubnetOverrideResponse>?>(
+      'subnetOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubnetOverrideResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }

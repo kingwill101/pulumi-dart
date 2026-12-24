@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodeConfigLinuxNodeConfigHugepagesConfig {
+class const ClusterNodeConfigLinuxNodeConfigHugepagesConfig({
   /// Amount of 1G hugepages.
-  final pulumi.Input<int?>? hugepageSize1g;
+  final pulumi.Input<int?>? hugepageSize1g,
+
   /// Amount of 2M hugepages.
-  final pulumi.Input<int?>? hugepageSize2m;
-
-  /// Creates a new [ClusterNodeConfigLinuxNodeConfigHugepagesConfig].
-  /// [hugepageSize1g] Amount of 1G hugepages.
-  /// [hugepageSize2m] Amount of 2M hugepages.
-  const ClusterNodeConfigLinuxNodeConfigHugepagesConfig({
-    this.hugepageSize1g,
-    this.hugepageSize2m,
-  });
-
+  final pulumi.Input<int?>? hugepageSize2m,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hugepageSize1g': ?hugepageSize1g,
@@ -23,10 +16,16 @@ class ClusterNodeConfigLinuxNodeConfigHugepagesConfig {
     };
   }
 
-  factory ClusterNodeConfigLinuxNodeConfigHugepagesConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterNodeConfigLinuxNodeConfigHugepagesConfig(
-      hugepageSize1g: (() { final guardedValue = map['hugepageSize1g']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hugepageSize2m: (() { final guardedValue = map['hugepageSize2m']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hugepageSize1g: pulumi.decodeOptionalInput(
+        map['hugepageSize1g'],
+        pulumi.decodeInt,
+      ),
+      hugepageSize2m: pulumi.decodeOptionalInput(
+        map['hugepageSize2m'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

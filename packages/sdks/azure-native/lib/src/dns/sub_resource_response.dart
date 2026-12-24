@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a another resource
-class SubResourceResponse {
+class const SubResourceResponse({
   /// Resource Id.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [SubResourceResponse].
-  /// [id] Resource Id.
-  const SubResourceResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory SubResourceResponse.fromMap(Map<String, dynamic> map) {
-    return SubResourceResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

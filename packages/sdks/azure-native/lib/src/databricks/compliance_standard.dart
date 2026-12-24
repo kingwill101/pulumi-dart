@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Compliance standard that can be associated with a workspace.
-enum ComplianceStandard implements pulumi.PulumiEnum<String> {
+enum ComplianceStandard(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNONE("NONE"),
   valueHIPAA("HIPAA"),
   valuePCIDSS("PCI_DSS"),
@@ -13,16 +14,17 @@ enum ComplianceStandard implements pulumi.PulumiEnum<String> {
   valueHITRUST("HITRUST"),
   valueKFSI("K_FSI");
 
-  const ComplianceStandard(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ComplianceStandard fromValue(String value) {
-    for (final item in ComplianceStandard.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ComplianceStandard value: $value');
-  }
+  static ComplianceStandard fromValue(String value) => switch (value) {
+    "NONE" => .valueNONE,
+    "HIPAA" => .valueHIPAA,
+    "PCI_DSS" => .valuePCIDSS,
+    "CYBER_ESSENTIAL_PLUS" => .valueCYBERESSENTIALPLUS,
+    "FEDRAMP_HIGH" => .valueFEDRAMPHIGH,
+    "CANADA_PROTECTED_B" => .valueCANADAPROTECTEDB,
+    "IRAP_PROTECTED" => .valueIRAPPROTECTED,
+    "ISMAP" => .valueISMAP,
+    "HITRUST" => .valueHITRUST,
+    "K_FSI" => .valueKFSI,
+    _ => throw ArgumentError('Unknown ComplianceStandard value: $value'),
+  };
 }

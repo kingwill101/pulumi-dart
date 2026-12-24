@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iot_get_shared_access_policy_get_shared_access_policy_args_doc}
-class GetSharedAccessPolicyArgs {
+class const GetSharedAccessPolicyArgs({
   /// The name of the IoTHub to which this Shared Access Policy belongs.
-  final pulumi.Input<String> iothubName;
+  required final pulumi.Input<String> iothubName,
+
   /// Specifies the name of the IotHub Shared Access Policy resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group under which the IotHub Shared Access Policy resource has to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSharedAccessPolicyArgs].
-  /// [iothubName] The name of the IoTHub to which this Shared Access Policy belongs.
-  /// [name] Specifies the name of the IotHub Shared Access Policy resource.
-  /// [resourceGroupName] The name of the resource group under which the IotHub Shared Access Policy resource has to be created.
-  const GetSharedAccessPolicyArgs({
-    required this.iothubName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'iothubName': iothubName,
@@ -32,11 +24,14 @@ class GetSharedAccessPolicyArgs {
     };
   }
 
-  factory GetSharedAccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedAccessPolicyArgs(
-      iothubName: pulumi.Input.fromValue(map['iothubName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      iothubName: pulumi.decodeInput(map['iothubName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

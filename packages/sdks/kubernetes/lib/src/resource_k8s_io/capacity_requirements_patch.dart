@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CapacityRequirements defines the capacity requirements for a specific device request.
-class CapacityRequirementsPatch {
+class const CapacityRequirementsPatch({
   /// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
   ///
   /// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[&lt;domain&gt;].&lt;name&gt;.compareTo(quantity(&lt;request quantity&gt;)) &gt;= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) &gt;= 0.
@@ -15,23 +15,18 @@ class CapacityRequirementsPatch {
   /// - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
   ///
   /// If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
-  final pulumi.Input<Map<String, String>?>? requests;
-
-  /// Creates a new [CapacityRequirementsPatch].
-  /// [requests] Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
-  const CapacityRequirementsPatch({
-    this.requests,
-  });
-
+  final pulumi.Input<Map<String, String>?>? requests,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'requests': ?requests,
-    };
+    return <String, dynamic>{'requests': ?requests};
   }
 
-  factory CapacityRequirementsPatch.fromMap(Map<String, dynamic> map) {
-    return CapacityRequirementsPatch(
-      requests: (() { final guardedValue = map['requests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requests: pulumi.decodeOptionalInput(
+        map['requests'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

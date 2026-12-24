@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_route_args.dart';
 import 'workers_route_state.dart';
 
@@ -137,8 +138,10 @@ import 'workers_route_state.dart';
 class WorkersRoute extends pulumi.CustomResource {
   /// Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
   late final pulumi.Output<String> pattern;
+
   /// Name of the script to run if the route matches.
   late final pulumi.Output<String?> script;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -151,11 +154,11 @@ class WorkersRoute extends pulumi.CustomResource {
     WorkersRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersRoute:WorkersRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersRoute:WorkersRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     pattern = registerOutput<String>('pattern');
     script = registerOutput<String?>('script');
     zoneId = registerOutput<String>('zoneId');
@@ -180,11 +183,11 @@ class WorkersRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersRoute:WorkersRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersRoute:WorkersRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     pattern = registerOutput<String>('pattern');
     script = registerOutput<String?>('script');
     zoneId = registerOutput<String>('zoneId');

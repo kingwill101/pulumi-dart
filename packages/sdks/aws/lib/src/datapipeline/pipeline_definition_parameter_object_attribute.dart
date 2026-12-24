@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineDefinitionParameterObjectAttribute {
+class const PipelineDefinitionParameterObjectAttribute({
   /// Field identifier.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Field value, expressed as a String.
-  final pulumi.Input<String> stringValue;
-
-  /// Creates a new [PipelineDefinitionParameterObjectAttribute].
-  /// [key] Field identifier.
-  /// [stringValue] Field value, expressed as a String.
-  const PipelineDefinitionParameterObjectAttribute({
-    required this.key,
-    required this.stringValue,
-  });
-
+  required final pulumi.Input<String> stringValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'stringValue': stringValue,
-    };
+    return <String, dynamic>{'key': key, 'stringValue': stringValue};
   }
 
-  factory PipelineDefinitionParameterObjectAttribute.fromMap(Map<String, dynamic> map) {
-    return PipelineDefinitionParameterObjectAttribute(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      stringValue: pulumi.Input.fromValue(map['stringValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      stringValue: pulumi.decodeInput(map['stringValue'], pulumi.decodeString),
     );
   }
 }

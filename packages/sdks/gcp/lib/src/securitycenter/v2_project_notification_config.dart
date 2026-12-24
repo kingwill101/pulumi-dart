@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_project_notification_config_args.dart';
 import 'v2_project_notification_config_state.dart';
 import 'v2_project_notification_config_streaming_config.dart';
@@ -216,8 +217,10 @@ import 'v2_project_notification_config_streaming_config.dart';
 class V2ProjectNotificationConfig extends pulumi.CustomResource {
   /// This must be unique within the project.
   late final pulumi.Output<String> configId;
+
   /// Indicates whether the notifications will be sent for deleted findings.
   late final pulumi.Output<bool?> deletionNotificationsEnabled;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -225,25 +228,33 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the notification config (max of 1024 characters).
   late final pulumi.Output<String?> description;
+
   /// Location ID for the parent project. Defaults to `global` if location is not provided.
   late final pulumi.Output<String?> location;
+
   /// The resource name of this notification config, in the format
   /// `projects/{{projectId}}/locations/{{location}}/notificationConfigs/{{config_id}}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Pub/Sub topic to send notifications to. Its format is
   /// "projects/[projectId]/topics/[topic]".
   late final pulumi.Output<String?> pubsubTopic;
+
   /// The service account that needs "pubsub.topics.publish" permission to
   /// publish to the Pub/Sub topic.
   late final pulumi.Output<String> serviceAccount;
+
   /// The config for triggering streaming-based notifications.
   /// Structure is documented below.
-  late final pulumi.Output<V2ProjectNotificationConfigStreamingConfig> streamingConfig;
+  late final pulumi.Output<V2ProjectNotificationConfigStreamingConfig>
+  streamingConfig;
 
   /// Creates a new [V2ProjectNotificationConfig].
   /// [name] The Pulumi resource name.
@@ -254,13 +265,15 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
     V2ProjectNotificationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/v2ProjectNotificationConfig:V2ProjectNotificationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/v2ProjectNotificationConfig:V2ProjectNotificationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     location = registerOutput<String?>('location');
@@ -268,7 +281,14 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     pubsubTopic = registerOutput<String?>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<V2ProjectNotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ProjectNotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig =
+        registerOutput<V2ProjectNotificationConfigStreamingConfig>(
+          'streamingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2ProjectNotificationConfigStreamingConfig.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [V2ProjectNotificationConfig] resource's state with the given [name] and [id].
@@ -290,13 +310,15 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/v2ProjectNotificationConfig:V2ProjectNotificationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/v2ProjectNotificationConfig:V2ProjectNotificationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     location = registerOutput<String?>('location');
@@ -304,7 +326,14 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     pubsubTopic = registerOutput<String?>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<V2ProjectNotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ProjectNotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig =
+        registerOutput<V2ProjectNotificationConfigStreamingConfig>(
+          'streamingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2ProjectNotificationConfigStreamingConfig.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [V2ProjectNotificationConfig] resource.
@@ -317,14 +346,23 @@ class V2ProjectNotificationConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     configId = registerOutput<String>('configId');
-    deletionNotificationsEnabled = registerOutput<bool?>('deletionNotificationsEnabled');
+    deletionNotificationsEnabled = registerOutput<bool?>(
+      'deletionNotificationsEnabled',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     pubsubTopic = registerOutput<String?>('pubsubTopic');
     serviceAccount = registerOutput<String>('serviceAccount');
-    streamingConfig = registerOutput<V2ProjectNotificationConfigStreamingConfig>('streamingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2ProjectNotificationConfigStreamingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamingConfig =
+        registerOutput<V2ProjectNotificationConfigStreamingConfig>(
+          'streamingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2ProjectNotificationConfigStreamingConfig.fromMap,
+          ),
+        );
   }
 }

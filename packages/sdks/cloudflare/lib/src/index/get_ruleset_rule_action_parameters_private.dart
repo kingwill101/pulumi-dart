@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersPrivate {
+class const GetRulesetRuleActionParametersPrivate({
   /// Whether to apply the directive only to Cloudflare's cache.
-  final pulumi.Input<bool> cloudflareOnly;
+  required final pulumi.Input<bool> cloudflareOnly,
+
   /// The operation to perform.
   /// Available values: "set", "remove".
-  final pulumi.Input<String> operation;
+  required final pulumi.Input<String> operation,
+
   /// The qualifiers for the directive.
-  final pulumi.Input<List<String>> qualifiers;
-
-  /// Creates a new [GetRulesetRuleActionParametersPrivate].
-  /// [cloudflareOnly] Whether to apply the directive only to Cloudflare's cache.
-  /// [operation] The operation to perform.
-  /// [qualifiers] The qualifiers for the directive.
-  const GetRulesetRuleActionParametersPrivate({
-    required this.cloudflareOnly,
-    required this.operation,
-    required this.qualifiers,
-  });
-
+  required final pulumi.Input<List<String>> qualifiers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudflareOnly': cloudflareOnly,
@@ -29,11 +21,17 @@ class GetRulesetRuleActionParametersPrivate {
     };
   }
 
-  factory GetRulesetRuleActionParametersPrivate.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersPrivate(
-      cloudflareOnly: pulumi.Input.fromValue(map['cloudflareOnly'] as bool),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
-      qualifiers: pulumi.Input.fromValue((map['qualifiers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudflareOnly: pulumi.decodeInput(
+        map['cloudflareOnly'],
+        pulumi.decodeBool,
+      ),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
+      qualifiers: pulumi.decodeInput(
+        map['qualifiers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

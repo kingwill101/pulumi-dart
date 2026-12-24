@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network related properties of a server
-class Network {
+class const Network({
   /// Delegated subnet resource id used to setup vnet for a server.
-  final pulumi.Input<String?>? delegatedSubnetResourceId;
+  final pulumi.Input<String?>? delegatedSubnetResourceId,
+
   /// Private DNS zone resource id.
-  final pulumi.Input<String?>? privateDnsZoneResourceId;
+  final pulumi.Input<String?>? privateDnsZoneResourceId,
+
   /// Whether or not public network access is allowed for this server. Value is 'Disabled' when server has VNet integration.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [Network].
-  /// [delegatedSubnetResourceId] Delegated subnet resource id used to setup vnet for a server.
-  /// [privateDnsZoneResourceId] Private DNS zone resource id.
-  /// [publicNetworkAccess] Whether or not public network access is allowed for this server. Value is 'Disabled' when server has VNet integration.
-  const Network({
-    this.delegatedSubnetResourceId,
-    this.privateDnsZoneResourceId,
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'delegatedSubnetResourceId': ?delegatedSubnetResourceId,
@@ -29,11 +21,20 @@ class Network {
     };
   }
 
-  factory Network.fromMap(Map<String, dynamic> map) {
-    return Network(
-      delegatedSubnetResourceId: (() { final guardedValue = map['delegatedSubnetResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateDnsZoneResourceId: (() { final guardedValue = map['privateDnsZoneResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delegatedSubnetResourceId: pulumi.decodeOptionalInput(
+        map['delegatedSubnetResourceId'],
+        pulumi.decodeString,
+      ),
+      privateDnsZoneResourceId: pulumi.decodeOptionalInput(
+        map['privateDnsZoneResourceId'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

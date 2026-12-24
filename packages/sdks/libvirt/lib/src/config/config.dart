@@ -23,7 +23,6 @@ class LibvirtConfig {
   }
 
   bool get uriIsSecret => _isSecret('uri');
-
 }
 
 const config = LibvirtConfig();

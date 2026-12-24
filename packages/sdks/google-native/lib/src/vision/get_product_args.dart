@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProduct.
 /// {@endtemplate}
 /// {@macro pulumi_vision_v1_get_product_args_doc}
-class GetProductArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> productId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetProductArgs].
-  /// [location] Required.
-  /// [productId] Required.
-  /// [project] Optional.
-  const GetProductArgs({
-    required this.location,
-    required this.productId,
-    this.project,
-  });
-
+class const GetProductArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> productId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetProductArgs {
     };
   }
 
-  factory GetProductArgs.fromMap(Map<String, dynamic> map) {
-    return GetProductArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

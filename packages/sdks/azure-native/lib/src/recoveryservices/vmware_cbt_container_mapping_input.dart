@@ -3,62 +3,72 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VMwareCbt container mapping input.
-class VMwareCbtContainerMappingInput {
+class const VMwareCbtContainerMappingInput({
   /// The class type.
   /// Expected value is 'VMwareCbt'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The target key vault ARM Id.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// The target key vault URL.
-  final pulumi.Input<String?>? keyVaultUri;
+  final pulumi.Input<String?>? keyVaultUri,
+
   /// The secret name of the service bus connection string.
-  final pulumi.Input<String?>? serviceBusConnectionStringSecretName;
+  final pulumi.Input<String?>? serviceBusConnectionStringSecretName,
+
   /// The storage account ARM Id.
-  final pulumi.Input<String> storageAccountId;
+  required final pulumi.Input<String> storageAccountId,
+
   /// The secret name of the storage account.
-  final pulumi.Input<String?>? storageAccountSasSecretName;
+  final pulumi.Input<String?>? storageAccountSasSecretName,
+
   /// The target location.
-  final pulumi.Input<String> targetLocation;
-
-  /// Creates a new [VMwareCbtContainerMappingInput].
-  /// [instanceType] The class type.
-  /// [keyVaultId] The target key vault ARM Id.
-  /// [keyVaultUri] The target key vault URL.
-  /// [serviceBusConnectionStringSecretName] The secret name of the service bus connection string.
-  /// [storageAccountId] The storage account ARM Id.
-  /// [storageAccountSasSecretName] The secret name of the storage account.
-  /// [targetLocation] The target location.
-  const VMwareCbtContainerMappingInput({
-    required this.instanceType,
-    this.keyVaultId,
-    this.keyVaultUri,
-    this.serviceBusConnectionStringSecretName,
-    required this.storageAccountId,
-    this.storageAccountSasSecretName,
-    required this.targetLocation,
-  });
-
+  required final pulumi.Input<String> targetLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': instanceType,
       'keyVaultId': ?keyVaultId,
       'keyVaultUri': ?keyVaultUri,
-      'serviceBusConnectionStringSecretName': ?serviceBusConnectionStringSecretName,
+      'serviceBusConnectionStringSecretName':
+          ?serviceBusConnectionStringSecretName,
       'storageAccountId': storageAccountId,
       'storageAccountSasSecretName': ?storageAccountSasSecretName,
       'targetLocation': targetLocation,
     };
   }
 
-  factory VMwareCbtContainerMappingInput.fromMap(Map<String, dynamic> map) {
-    return VMwareCbtContainerMappingInput(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusConnectionStringSecretName: (() { final guardedValue = map['serviceBusConnectionStringSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
-      storageAccountSasSecretName: (() { final guardedValue = map['storageAccountSasSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetLocation: pulumi.Input.fromValue(map['targetLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
+      serviceBusConnectionStringSecretName: pulumi.decodeOptionalInput(
+        map['serviceBusConnectionStringSecretName'],
+        pulumi.decodeString,
+      ),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      storageAccountSasSecretName: pulumi.decodeOptionalInput(
+        map['storageAccountSasSecretName'],
+        pulumi.decodeString,
+      ),
+      targetLocation: pulumi.decodeInput(
+        map['targetLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

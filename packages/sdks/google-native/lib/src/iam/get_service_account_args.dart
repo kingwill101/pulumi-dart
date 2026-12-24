@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_iam_v1_get_service_account_args_doc}
-class GetServiceAccountArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceAccountId;
-
-  /// Creates a new [GetServiceAccountArgs].
-  /// [project] Optional.
-  /// [serviceAccountId] Required.
-  const GetServiceAccountArgs({
-    this.project,
-    required this.serviceAccountId,
-  });
-
+class const GetServiceAccountArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetServiceAccountArgs {
     };
   }
 
-  factory GetServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceAccountArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccountId: pulumi.Input.fromValue(map['serviceAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeInput(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

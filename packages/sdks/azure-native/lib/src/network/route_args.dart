@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Route.
 /// {@endtemplate}
 /// {@macro pulumi_network_route_args_doc}
-class RouteArgs {
+class const RouteArgs({
   /// The destination CIDR to which the route applies.
-  final pulumi.Input<String?>? addressPrefix;
+  final pulumi.Input<String?>? addressPrefix,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The IP address packets should be forwarded to. Next hop values are only allowed in routes where the next hop type is VirtualAppliance.
-  final pulumi.Input<String?>? nextHopIpAddress;
+  final pulumi.Input<String?>? nextHopIpAddress,
+
   /// The type of Azure hop the packet should be sent to.
-  final pulumi.Input<dynamic> nextHopType;
+  required final pulumi.Input<dynamic> nextHopType,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the route.
-  final pulumi.Input<String?>? routeName;
+  final pulumi.Input<String?>? routeName,
+
   /// The name of the route table.
-  final pulumi.Input<String> routeTableName;
+  required final pulumi.Input<String> routeTableName,
+
   /// The type of the resource.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [RouteArgs].
-  /// [addressPrefix] The destination CIDR to which the route applies.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [nextHopIpAddress] The IP address packets should be forwarded to. Next hop values are only allowed in routes where the next hop type is VirtualAppliance.
-  /// [nextHopType] The type of Azure hop the packet should be sent to.
-  /// [resourceGroupName] The name of the resource group.
-  /// [routeName] The name of the route.
-  /// [routeTableName] The name of the route table.
-  /// [type] The type of the resource.
-  const RouteArgs({
-    this.addressPrefix,
-    this.id,
-    this.name,
-    this.nextHopIpAddress,
-    required this.nextHopType,
-    required this.resourceGroupName,
-    this.routeName,
-    required this.routeTableName,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': ?addressPrefix,
@@ -62,17 +48,32 @@ class RouteArgs {
     };
   }
 
-  factory RouteArgs.fromMap(Map<String, dynamic> map) {
-    return RouteArgs(
-      addressPrefix: (() { final guardedValue = map['addressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextHopIpAddress: (() { final guardedValue = map['nextHopIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextHopType: pulumi.Input.fromValue(map['nextHopType']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeName: (() { final guardedValue = map['routeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeTableName: pulumi.Input.fromValue(map['routeTableName'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeOptionalInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nextHopIpAddress: pulumi.decodeOptionalInput(
+        map['nextHopIpAddress'],
+        pulumi.decodeString,
+      ),
+      nextHopType: pulumi.decodeInput(map['nextHopType'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeName: pulumi.decodeOptionalInput(
+        map['routeName'],
+        pulumi.decodeString,
+      ),
+      routeTableName: pulumi.decodeInput(
+        map['routeTableName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

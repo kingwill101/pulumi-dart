@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption settings for the cluster.
-class EncryptionConfigResponse {
+class const EncryptionConfigResponse({
   /// Optional. The Cloud KMS key name to use for PD disk encryption for all instances in the cluster.
-  final pulumi.Input<String> gcePdKmsKeyName;
+  required final pulumi.Input<String> gcePdKmsKeyName,
+
   /// Optional. The Cloud KMS key name to use for encrypting customer core content in spanner and cluster PD disk for all instances in the cluster.
-  final pulumi.Input<String> kmsKey;
-
-  /// Creates a new [EncryptionConfigResponse].
-  /// [gcePdKmsKeyName] Optional. The Cloud KMS key name to use for PD disk encryption for all instances in the cluster.
-  /// [kmsKey] Optional. The Cloud KMS key name to use for encrypting customer core content in spanner and cluster PD disk for all instances in the cluster.
-  const EncryptionConfigResponse({
-    required this.gcePdKmsKeyName,
-    required this.kmsKey,
-  });
-
+  required final pulumi.Input<String> kmsKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcePdKmsKeyName': gcePdKmsKeyName,
@@ -24,10 +17,13 @@ class EncryptionConfigResponse {
     };
   }
 
-  factory EncryptionConfigResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionConfigResponse(
-      gcePdKmsKeyName: pulumi.Input.fromValue(map['gcePdKmsKeyName'] as String),
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcePdKmsKeyName: pulumi.decodeInput(
+        map['gcePdKmsKeyName'],
+        pulumi.decodeString,
+      ),
+      kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString),
     );
   }
 }

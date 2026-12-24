@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption details for the fabric.
-class EncryptionDetailsResponse {
+class const EncryptionDetailsResponse({
   /// The key encryption key certificate expiry date.
-  final pulumi.Input<String?>? kekCertExpiryDate;
+  final pulumi.Input<String?>? kekCertExpiryDate,
+
   /// The key encryption key certificate thumbprint.
-  final pulumi.Input<String?>? kekCertThumbprint;
+  final pulumi.Input<String?>? kekCertThumbprint,
+
   /// The key encryption key state for the Vmm.
-  final pulumi.Input<String?>? kekState;
-
-  /// Creates a new [EncryptionDetailsResponse].
-  /// [kekCertExpiryDate] The key encryption key certificate expiry date.
-  /// [kekCertThumbprint] The key encryption key certificate thumbprint.
-  /// [kekState] The key encryption key state for the Vmm.
-  const EncryptionDetailsResponse({
-    this.kekCertExpiryDate,
-    this.kekCertThumbprint,
-    this.kekState,
-  });
-
+  final pulumi.Input<String?>? kekState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kekCertExpiryDate': ?kekCertExpiryDate,
@@ -29,11 +21,20 @@ class EncryptionDetailsResponse {
     };
   }
 
-  factory EncryptionDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionDetailsResponse(
-      kekCertExpiryDate: (() { final guardedValue = map['kekCertExpiryDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kekCertThumbprint: (() { final guardedValue = map['kekCertThumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kekState: (() { final guardedValue = map['kekState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kekCertExpiryDate: pulumi.decodeOptionalInput(
+        map['kekCertExpiryDate'],
+        pulumi.decodeString,
+      ),
+      kekCertThumbprint: pulumi.decodeOptionalInput(
+        map['kekCertThumbprint'],
+        pulumi.decodeString,
+      ),
+      kekState: pulumi.decodeOptionalInput(
+        map['kekState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

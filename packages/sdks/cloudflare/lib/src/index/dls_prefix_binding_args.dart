@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DlsPrefixBinding.
 /// {@endtemplate}
 /// {@macro pulumi_index_dls_prefix_binding_dls_prefix_binding_args_doc}
-class DlsPrefixBindingArgs {
+class const DlsPrefixBindingArgs({
   /// Identifier of a Cloudflare account.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// IP prefix in CIDR notation to bind.
-  final pulumi.Input<String> cidr;
+  required final pulumi.Input<String> cidr,
+
   /// The ID of the parent IP prefix that contains the CIDR.
-  final pulumi.Input<String> prefixId;
+  required final pulumi.Input<String> prefixId,
+
   /// Region key from managed regions (e.g., "us", "eu").
-  final pulumi.Input<String> regionKey;
-
-  /// Creates a new [DlsPrefixBindingArgs].
-  /// [accountId] Identifier of a Cloudflare account.
-  /// [cidr] IP prefix in CIDR notation to bind.
-  /// [prefixId] The ID of the parent IP prefix that contains the CIDR.
-  /// [regionKey] Region key from managed regions (e.g., "us", "eu").
-  const DlsPrefixBindingArgs({
-    required this.accountId,
-    required this.cidr,
-    required this.prefixId,
-    required this.regionKey,
-  });
-
+  required final pulumi.Input<String> regionKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -37,12 +28,12 @@ class DlsPrefixBindingArgs {
     };
   }
 
-  factory DlsPrefixBindingArgs.fromMap(Map<String, dynamic> map) {
-    return DlsPrefixBindingArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-      prefixId: pulumi.Input.fromValue(map['prefixId'] as String),
-      regionKey: pulumi.Input.fromValue(map['regionKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString),
+      prefixId: pulumi.decodeInput(map['prefixId'], pulumi.decodeString),
+      regionKey: pulumi.decodeInput(map['regionKey'], pulumi.decodeString),
     );
   }
 }

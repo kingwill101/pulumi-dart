@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkstation.
 /// {@endtemplate}
 /// {@macro pulumi_workstations_v1_get_workstation_args_doc}
-class GetWorkstationArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> workstationClusterId;
-  final pulumi.Input<String> workstationConfigId;
-  final pulumi.Input<String> workstationId;
-
-  /// Creates a new [GetWorkstationArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [workstationClusterId] Required.
-  /// [workstationConfigId] Required.
-  /// [workstationId] Required.
-  const GetWorkstationArgs({
-    required this.location,
-    this.project,
-    required this.workstationClusterId,
-    required this.workstationConfigId,
-    required this.workstationId,
-  });
-
+class const GetWorkstationArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> workstationClusterId,
+  required final pulumi.Input<String> workstationConfigId,
+  required final pulumi.Input<String> workstationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,13 +23,22 @@ class GetWorkstationArgs {
     };
   }
 
-  factory GetWorkstationArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkstationArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workstationClusterId: pulumi.Input.fromValue(map['workstationClusterId'] as String),
-      workstationConfigId: pulumi.Input.fromValue(map['workstationConfigId'] as String),
-      workstationId: pulumi.Input.fromValue(map['workstationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workstationClusterId: pulumi.decodeInput(
+        map['workstationClusterId'],
+        pulumi.decodeString,
+      ),
+      workstationConfigId: pulumi.decodeInput(
+        map['workstationConfigId'],
+        pulumi.decodeString,
+      ),
+      workstationId: pulumi.decodeInput(
+        map['workstationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

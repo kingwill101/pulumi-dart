@@ -1,27 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lifecycle_policy_policy_details_schedule_archive_rule_archive_retain_rule_retention_archive_tier.dart';
 
-class LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule {
+class const LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule({
   /// Information about retention period in the Amazon EBS Snapshots Archive. See the `retentionArchiveTier` block.
-  final pulumi.Input<LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier> retentionArchiveTier;
-
-  /// Creates a new [LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule].
-  /// [retentionArchiveTier] Information about retention period in the Amazon EBS Snapshots Archive. See the `retentionArchiveTier` block.
-  const LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule({
-    required this.retentionArchiveTier,
-  });
-
+  required final pulumi.Input<
+    LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier
+  >
+  retentionArchiveTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'retentionArchiveTier': pulumi.Input.mapInputValue<LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier, Map<String, dynamic>>(retentionArchiveTier, (value) => value.toMap()),
+      'retentionArchiveTier':
+          pulumi.Input.mapInputValue<
+            LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier,
+            Map<String, dynamic>
+          >(retentionArchiveTier, (value) => value.toMap()),
     };
   }
 
-  factory LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRule(
-      retentionArchiveTier: pulumi.Input.fromValue(LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier.fromMap((map['retentionArchiveTier']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retentionArchiveTier: pulumi.decodeObjectInput(
+        map['retentionArchiveTier'],
+        LifecyclePolicyPolicyDetailsScheduleArchiveRuleArchiveRetainRuleRetentionArchiveTier
+            .fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_access_control_args.dart';
 import 'origin_access_control_state.dart';
 
@@ -281,16 +282,22 @@ import 'origin_access_control_state.dart';
 class OriginAccessControl extends pulumi.CustomResource {
   /// The Origin Access Control ARN.
   late final pulumi.Output<String> arn;
+
   /// The description of the Origin Access Control. Defaults to "Managed by Pulumi" if omitted.
   late final pulumi.Output<String?> description;
+
   /// The current version of this Origin Access Control.
   late final pulumi.Output<String> etag;
+
   /// A name that identifies the Origin Access Control.
   late final pulumi.Output<String> name;
+
   /// The type of origin that this Origin Access Control is for. Valid values are `lambda`, `mediapackagev2`, `mediastore`, and `s3`.
   late final pulumi.Output<String> originAccessControlOriginType;
+
   /// Specifies which requests CloudFront signs. Specify `always` for the most common use case. Allowed values: `always`, `always-amz-auth`, `never`, and `no-override`. `always-amz-auth` is supported only for Lambda Web Function origins, and is the only value those origins support.
   late final pulumi.Output<String> signingBehavior;
+
   /// Determines how CloudFront signs (authenticates) requests. Valid values are `sigv4` and `sigv4a`.
   late final pulumi.Output<String> signingProtocol;
 
@@ -303,16 +310,18 @@ class OriginAccessControl extends pulumi.CustomResource {
     OriginAccessControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/originAccessControl:OriginAccessControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/originAccessControl:OriginAccessControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
-    originAccessControlOriginType = registerOutput<String>('originAccessControlOriginType');
+    originAccessControlOriginType = registerOutput<String>(
+      'originAccessControlOriginType',
+    );
     signingBehavior = registerOutput<String>('signingBehavior');
     signingProtocol = registerOutput<String>('signingProtocol');
   }
@@ -336,16 +345,18 @@ class OriginAccessControl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/originAccessControl:OriginAccessControl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/originAccessControl:OriginAccessControl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
-    originAccessControlOriginType = registerOutput<String>('originAccessControlOriginType');
+    originAccessControlOriginType = registerOutput<String>(
+      'originAccessControlOriginType',
+    );
     signingBehavior = registerOutput<String>('signingBehavior');
     signingProtocol = registerOutput<String>('signingProtocol');
   }
@@ -362,8 +373,10 @@ class OriginAccessControl extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
-    originAccessControlOriginType = registerOutput<String>('originAccessControlOriginType');
+    name = registerOutput<String>('name');
+    originAccessControlOriginType = registerOutput<String>(
+      'originAccessControlOriginType',
+    );
     signingBehavior = registerOutput<String>('signingBehavior');
     signingProtocol = registerOutput<String>('signingProtocol');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_plan_args.dart';
 import 'get_plan_result.dart';
 import 'get_route53_health_checks_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetPlanResult> getPlanOutput(
   GetPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:arcregionswitch/getPlan:getPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:arcregionswitch/getPlan:getPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlanResult.fromMap);
 }
 
 /// Data source for managing Amazon ARC Region Switch Route53 Health Checks.
@@ -259,9 +262,11 @@ pulumi.Output<GetRoute53HealthChecksResult> getRoute53HealthChecksOutput(
   GetRoute53HealthChecksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:arcregionswitch/getRoute53HealthChecks:getRoute53HealthChecks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoute53HealthChecksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:arcregionswitch/getRoute53HealthChecks:getRoute53HealthChecks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoute53HealthChecksResult.fromMap);
 }

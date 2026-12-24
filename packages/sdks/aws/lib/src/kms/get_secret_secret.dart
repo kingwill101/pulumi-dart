@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecretSecret {
-  final pulumi.Input<Map<String, String>?>? context;
-  final pulumi.Input<List<String>?>? grantTokens;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> payload;
-
-  /// Creates a new [GetSecretSecret].
-  /// [context] Optional.
-  /// [grantTokens] Optional.
-  /// [name] Required.
-  /// [payload] Required.
-  const GetSecretSecret({
-    this.context,
-    this.grantTokens,
-    required this.name,
-    required this.payload,
-  });
-
+class const GetSecretSecret({
+  final pulumi.Input<Map<String, String>?>? context,
+  final pulumi.Input<List<String>?>? grantTokens,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> payload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'context': ?context,
@@ -29,12 +17,18 @@ class GetSecretSecret {
     };
   }
 
-  factory GetSecretSecret.fromMap(Map<String, dynamic> map) {
-    return GetSecretSecret(
-      context: (() { final guardedValue = map['context']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      grantTokens: (() { final guardedValue = map['grantTokens']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      payload: pulumi.Input.fromValue(map['payload'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeOptionalInput(
+        map['context'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      grantTokens: pulumi.decodeOptionalInput(
+        map['grantTokens'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
     );
   }
 }

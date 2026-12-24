@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a network interface reference.
-class NetworkInterfaceReference {
+class const NetworkInterfaceReference({
   /// Specify what happens to the network interface when the VM is deleted
-  final pulumi.Input<dynamic>? deleteOption;
+  final pulumi.Input<dynamic>? deleteOption,
+
   /// Resource Id
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Specifies the primary network interface in case the virtual machine has more than 1 network interface.
-  final pulumi.Input<bool?>? primary;
-
-  /// Creates a new [NetworkInterfaceReference].
-  /// [deleteOption] Specify what happens to the network interface when the VM is deleted
-  /// [id] Resource Id
-  /// [primary] Specifies the primary network interface in case the virtual machine has more than 1 network interface.
-  const NetworkInterfaceReference({
-    this.deleteOption,
-    this.id,
-    this.primary,
-  });
-
+  final pulumi.Input<bool?>? primary,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOption': ?deleteOption,
@@ -29,11 +21,14 @@ class NetworkInterfaceReference {
     };
   }
 
-  factory NetworkInterfaceReference.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceReference(
-      deleteOption: (() { final guardedValue = map['deleteOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primary: (() { final guardedValue = map['primary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOption: pulumi.decodeOptionalInput(
+        map['deleteOption'],
+        (value) => value,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      primary: pulumi.decodeOptionalInput(map['primary'], pulumi.decodeBool),
     );
   }
 }

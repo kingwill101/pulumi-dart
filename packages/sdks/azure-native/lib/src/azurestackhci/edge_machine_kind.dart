@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Edge Machine type.
-enum EdgeMachineKind implements pulumi.PulumiEnum<String> {
+enum EdgeMachineKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   standard("Standard"),
   dedicated("Dedicated");
 
-  const EdgeMachineKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EdgeMachineKind fromValue(String value) {
-    for (final item in EdgeMachineKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EdgeMachineKind value: $value');
-  }
+  static EdgeMachineKind fromValue(String value) => switch (value) {
+    "Standard" => .standard,
+    "Dedicated" => .dedicated,
+    _ => throw ArgumentError('Unknown EdgeMachineKind value: $value'),
+  };
 }

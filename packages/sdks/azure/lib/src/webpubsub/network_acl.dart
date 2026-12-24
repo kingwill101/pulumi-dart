@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_acl_args.dart';
 import 'network_acl_private_endpoint.dart';
 import 'network_acl_public_network.dart';
@@ -567,10 +568,13 @@ import 'network_acl_state.dart';
 class NetworkAcl extends pulumi.CustomResource {
   /// The default action to control the network access when no other rule matches. Possible values are `Allow` and `Deny`. Defaults to `Deny`.
   late final pulumi.Output<String?> defaultAction;
+
   /// A `privateEndpoint` block as defined below.
   late final pulumi.Output<List<NetworkAclPrivateEndpoint>?> privateEndpoints;
+
   /// A `publicNetwork` block as defined below.
   late final pulumi.Output<NetworkAclPublicNetwork> publicNetwork;
+
   /// The ID of the Web Pubsub service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> webPubsubId;
 
@@ -583,14 +587,25 @@ class NetworkAcl extends pulumi.CustomResource {
     NetworkAclArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:webpubsub/networkAcl:NetworkAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:webpubsub/networkAcl:NetworkAcl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     defaultAction = registerOutput<String?>('defaultAction');
-    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAclPrivateEndpoint>(guardedValue, (value) => NetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<NetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkAclPrivateEndpoint.fromMap),
+      ),
+    );
+    publicNetwork = registerOutput<NetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkAclPublicNetwork.fromMap),
+    );
     webPubsubId = registerOutput<String>('webPubsubId');
   }
 
@@ -613,14 +628,25 @@ class NetworkAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:webpubsub/networkAcl:NetworkAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:webpubsub/networkAcl:NetworkAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     defaultAction = registerOutput<String?>('defaultAction');
-    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAclPrivateEndpoint>(guardedValue, (value) => NetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<NetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkAclPrivateEndpoint.fromMap),
+      ),
+    );
+    publicNetwork = registerOutput<NetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkAclPublicNetwork.fromMap),
+    );
     webPubsubId = registerOutput<String>('webPubsubId');
   }
 
@@ -634,8 +660,19 @@ class NetworkAcl extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     defaultAction = registerOutput<String?>('defaultAction');
-    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAclPrivateEndpoint>(guardedValue, (value) => NetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<NetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<NetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NetworkAclPrivateEndpoint.fromMap),
+      ),
+    );
+    publicNetwork = registerOutput<NetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkAclPublicNetwork.fromMap),
+    );
     webPubsubId = registerOutput<String>('webPubsubId');
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity {
+class const GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity({
   /// The Client ID of the user-defined Managed Identity assigned to the Kubelets.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The Object ID of the user-defined Managed Identity assigned to the Kubelets.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The ID of the User Assigned Identity assigned to the Kubelets.
-  final pulumi.Input<String> userAssignedIdentityId;
-
-  /// Creates a new [GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity].
-  /// [clientId] The Client ID of the user-defined Managed Identity assigned to the Kubelets.
-  /// [objectId] The Object ID of the user-defined Managed Identity assigned to the Kubelets.
-  /// [userAssignedIdentityId] The ID of the User Assigned Identity assigned to the Kubelets.
-  const GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity({
-    required this.clientId,
-    required this.objectId,
-    required this.userAssignedIdentityId,
-  });
-
+  required final pulumi.Input<String> userAssignedIdentityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -28,11 +20,14 @@ class GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity {
     };
   }
 
-  factory GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      userAssignedIdentityId: pulumi.Input.fromValue(map['userAssignedIdentityId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      userAssignedIdentityId: pulumi.decodeInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

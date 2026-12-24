@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_consent_store_iam_policy_args.dart';
 import 'get_consent_store_iam_policy_result.dart';
 import 'get_dataset_iam_policy_args.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetConsentStoreIamPolicyResult> getConsentStoreIamPolicyOutput(
   GetConsentStoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:healthcare/getConsentStoreIamPolicy:getConsentStoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsentStoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:healthcare/getConsentStoreIamPolicy:getConsentStoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsentStoreIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud Healthcare dataset.
@@ -269,11 +272,13 @@ pulumi.Output<GetDatasetIamPolicyResult> getDatasetIamPolicyOutput(
   GetDatasetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:healthcare/getDatasetIamPolicy:getDatasetIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:healthcare/getDatasetIamPolicy:getDatasetIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud Healthcare DICOM store.
@@ -398,11 +403,13 @@ pulumi.Output<GetDicomStoreIamPolicyResult> getDicomStoreIamPolicyOutput(
   GetDicomStoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:healthcare/getDicomStoreIamPolicy:getDicomStoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDicomStoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:healthcare/getDicomStoreIamPolicy:getDicomStoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDicomStoreIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud Healthcare FHIR store.
@@ -527,11 +534,13 @@ pulumi.Output<GetFhirStoreIamPolicyResult> getFhirStoreIamPolicyOutput(
   GetFhirStoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:healthcare/getFhirStoreIamPolicy:getFhirStoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFhirStoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:healthcare/getFhirStoreIamPolicy:getFhirStoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFhirStoreIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud Healthcare HL7v2 store.
@@ -656,9 +665,11 @@ pulumi.Output<GetHl7V2StoreIamPolicyResult> getHl7V2StoreIamPolicyOutput(
   GetHl7V2StoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:healthcare/getHl7V2StoreIamPolicy:getHl7V2StoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHl7V2StoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:healthcare/getHl7V2StoreIamPolicy:getHl7V2StoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHl7V2StoreIamPolicyResult.fromMap);
 }

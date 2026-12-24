@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification for a Kubernetes Environment to use for this resource.
-class KubeEnvironmentProfile {
+class const KubeEnvironmentProfile({
   /// Resource ID of the Kubernetes Environment.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [KubeEnvironmentProfile].
-  /// [id] Resource ID of the Kubernetes Environment.
-  const KubeEnvironmentProfile({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory KubeEnvironmentProfile.fromMap(Map<String, dynamic> map) {
-    return KubeEnvironmentProfile(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

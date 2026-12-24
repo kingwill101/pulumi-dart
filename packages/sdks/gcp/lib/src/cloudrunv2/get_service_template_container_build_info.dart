@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceTemplateContainerBuildInfo {
+class const GetServiceTemplateContainerBuildInfo({
   /// Entry point of the function when the image is a Cloud Run function.
-  final pulumi.Input<String> functionTarget;
+  required final pulumi.Input<String> functionTarget,
+
   /// Source code location of the image.
-  final pulumi.Input<String> sourceLocation;
-
-  /// Creates a new [GetServiceTemplateContainerBuildInfo].
-  /// [functionTarget] Entry point of the function when the image is a Cloud Run function.
-  /// [sourceLocation] Source code location of the image.
-  const GetServiceTemplateContainerBuildInfo({
-    required this.functionTarget,
-    required this.sourceLocation,
-  });
-
+  required final pulumi.Input<String> sourceLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionTarget': functionTarget,
@@ -23,10 +16,16 @@ class GetServiceTemplateContainerBuildInfo {
     };
   }
 
-  factory GetServiceTemplateContainerBuildInfo.fromMap(Map<String, dynamic> map) {
-    return GetServiceTemplateContainerBuildInfo(
-      functionTarget: pulumi.Input.fromValue(map['functionTarget'] as String),
-      sourceLocation: pulumi.Input.fromValue(map['sourceLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionTarget: pulumi.decodeInput(
+        map['functionTarget'],
+        pulumi.decodeString,
+      ),
+      sourceLocation: pulumi.decodeInput(
+        map['sourceLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

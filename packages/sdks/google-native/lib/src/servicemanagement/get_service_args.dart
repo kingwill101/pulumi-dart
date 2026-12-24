@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_servicemanagement_v1_get_service_args_doc}
-class GetServiceArgs {
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [serviceName] Required.
-  const GetServiceArgs({
-    required this.serviceName,
-  });
-
+class const GetServiceArgs({required final pulumi.Input<String> serviceName}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'serviceName': serviceName};
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

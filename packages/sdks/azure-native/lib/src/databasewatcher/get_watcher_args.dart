@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWatcher.
 /// {@endtemplate}
 /// {@macro pulumi_databasewatcher_get_watcher_args_doc}
-class GetWatcherArgs {
+class const GetWatcherArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The database watcher name.
-  final pulumi.Input<String> watcherName;
-
-  /// Creates a new [GetWatcherArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [watcherName] The database watcher name.
-  const GetWatcherArgs({
-    required this.resourceGroupName,
-    required this.watcherName,
-  });
-
+  required final pulumi.Input<String> watcherName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetWatcherArgs {
     };
   }
 
-  factory GetWatcherArgs.fromMap(Map<String, dynamic> map) {
-    return GetWatcherArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      watcherName: pulumi.Input.fromValue(map['watcherName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      watcherName: pulumi.decodeInput(map['watcherName'], pulumi.decodeString),
     );
   }
 }

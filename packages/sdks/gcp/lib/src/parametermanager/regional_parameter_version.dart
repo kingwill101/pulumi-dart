@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regional_parameter_version_args.dart';
 import 'regional_parameter_version_state.dart';
 
@@ -1133,8 +1134,10 @@ import 'regional_parameter_version_state.dart';
 class RegionalParameterVersion extends pulumi.CustomResource {
   /// The time at which the Regional Parameter Version was created.
   late final pulumi.Output<String> createTime;
+
   /// The integrity checksum of the payload. If provided, the server will verify that the checksum matches the payload. If not provided, the server will generate the checksum.
   late final pulumi.Output<String> dataCrc32c;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1142,23 +1145,31 @@ class RegionalParameterVersion extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The current state of Regional Parameter Version. This field is only applicable for updating Regional Parameter Version.
   late final pulumi.Output<bool?> disabled;
+
   /// The resource name of the Cloud KMS CryptoKeyVersion used to decrypt regional parameter version payload. Format
   /// `projects/{{project}}/locations/{{location}}/keyRings/{{key_ring}}/cryptoKeys/{{crypto_key}}/cryptoKeyVersions/{{crypto_key_version}}`
   late final pulumi.Output<String> kmsKeyVersion;
+
   /// Location of Parameter Manager Regional parameter resource.
   late final pulumi.Output<String> location;
+
   /// The resource name of the Regional Parameter Version. Format:
   /// `projects/{{project}}/locations/{{location}}/parameters/{{parameter_id}}/versions/{{parameter_version_id}}`
   late final pulumi.Output<String> name;
+
   /// Parameter Manager Regional Parameter resource.
   late final pulumi.Output<String> parameter;
+
   /// The Regional Parameter data.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> parameterData;
+
   /// Version ID of the Regional Parameter Version Resource. This must be unique within the Regional Parameter.
   late final pulumi.Output<String> parameterVersionId;
+
   /// The time at which the Regional Parameter Version was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1171,12 +1182,12 @@ class RegionalParameterVersion extends pulumi.CustomResource {
     RegionalParameterVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:parametermanager/regionalParameterVersion:RegionalParameterVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['parameterData'],
-        ) {
+         'gcp:parametermanager/regionalParameterVersion:RegionalParameterVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['parameterData'],
+       ) {
     createTime = registerOutput<String>('createTime');
     dataCrc32c = registerOutput<String>('dataCrc32c');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1209,11 +1220,11 @@ class RegionalParameterVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:parametermanager/regionalParameterVersion:RegionalParameterVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:parametermanager/regionalParameterVersion:RegionalParameterVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataCrc32c = registerOutput<String>('dataCrc32c');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1234,7 +1245,7 @@ class RegionalParameterVersion extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['parameterData'],
+        additionalSecretOutputs: const ['parameterData'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -1243,7 +1254,7 @@ class RegionalParameterVersion extends pulumi.CustomResource {
     disabled = registerOutput<bool?>('disabled');
     kmsKeyVersion = registerOutput<String>('kmsKeyVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parameter = registerOutput<String>('parameter');
     parameterData = registerOutput<String>('parameterData', isSecret: true);
     parameterVersionId = registerOutput<String>('parameterVersionId');

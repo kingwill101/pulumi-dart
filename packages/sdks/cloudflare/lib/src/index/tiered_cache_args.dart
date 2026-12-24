@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TieredCache.
 /// {@endtemplate}
 /// {@macro pulumi_index_tiered_cache_tiered_cache_args_doc}
-class TieredCacheArgs {
+class const TieredCacheArgs({
   /// Enable or disable the Smart Tiered Cache.
   /// Available values: "on", "off".
-  final pulumi.Input<String> value;
+  required final pulumi.Input<String> value,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [TieredCacheArgs].
-  /// [value] Enable or disable the Smart Tiered Cache.
-  /// [zoneId] Identifier.
-  const TieredCacheArgs({
-    required this.value,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'value': value, 'zoneId': zoneId};
   }
 
-  factory TieredCacheArgs.fromMap(Map<String, dynamic> map) {
-    return TieredCacheArgs(
-      value: pulumi.Input.fromValue(map['value'] as String),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

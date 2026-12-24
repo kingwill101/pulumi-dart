@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RequestValidator resources.
-class RequestValidatorState {
+class const RequestValidatorState({
   /// Name of the request validator
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated Rest API
-  final pulumi.Input<dynamic>? restApi;
+  final pulumi.Input<dynamic>? restApi,
+
   /// Boolean whether to validate request body. Defaults to `false`.
-  final pulumi.Input<bool?>? validateRequestBody;
+  final pulumi.Input<bool?>? validateRequestBody,
+
   /// Boolean whether to validate request parameters. Defaults to `false`.
-  final pulumi.Input<bool?>? validateRequestParameters;
-
-  /// Creates a new [RequestValidatorState].
-  /// [name] Name of the request validator
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApi] ID of the associated Rest API
-  /// [validateRequestBody] Boolean whether to validate request body. Defaults to `false`.
-  /// [validateRequestParameters] Boolean whether to validate request parameters. Defaults to `false`.
-  const RequestValidatorState({
-    this.name,
-    this.region,
-    this.restApi,
-    this.validateRequestBody,
-    this.validateRequestParameters,
-  });
-
+  final pulumi.Input<bool?>? validateRequestParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -39,13 +29,19 @@ class RequestValidatorState {
     };
   }
 
-  factory RequestValidatorState.fromMap(Map<String, dynamic> map) {
-    return RequestValidatorState(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApi: (() { final guardedValue = map['restApi']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      validateRequestBody: (() { final guardedValue = map['validateRequestBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      validateRequestParameters: (() { final guardedValue = map['validateRequestParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApi: pulumi.decodeOptionalInput(map['restApi'], (value) => value),
+      validateRequestBody: pulumi.decodeOptionalInput(
+        map['validateRequestBody'],
+        pulumi.decodeBool,
+      ),
+      validateRequestParameters: pulumi.decodeOptionalInput(
+        map['validateRequestParameters'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

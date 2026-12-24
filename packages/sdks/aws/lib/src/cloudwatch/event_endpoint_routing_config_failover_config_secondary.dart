@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventEndpointRoutingConfigFailoverConfigSecondary {
+class const EventEndpointRoutingConfigFailoverConfigSecondary({
   /// The name of the secondary Region.
-  final pulumi.Input<String?>? route;
-
-  /// Creates a new [EventEndpointRoutingConfigFailoverConfigSecondary].
-  /// [route] The name of the secondary Region.
-  const EventEndpointRoutingConfigFailoverConfigSecondary({
-    this.route,
-  });
-
+  final pulumi.Input<String?>? route,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'route': ?route,
-    };
+    return <String, dynamic>{'route': ?route};
   }
 
-  factory EventEndpointRoutingConfigFailoverConfigSecondary.fromMap(Map<String, dynamic> map) {
-    return EventEndpointRoutingConfigFailoverConfigSecondary(
-      route: (() { final guardedValue = map['route']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      route: pulumi.decodeOptionalInput(map['route'], pulumi.decodeString),
     );
   }
 }

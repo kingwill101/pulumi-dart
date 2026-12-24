@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration for notification of new states received from the device.
-class StateNotificationConfig {
+class const StateNotificationConfig({
   /// A Cloud Pub/Sub topic name. For example, `projects/myProject/topics/deviceEvents`.
-  final pulumi.Input<String?>? pubsubTopicName;
-
-  /// Creates a new [StateNotificationConfig].
-  /// [pubsubTopicName] A Cloud Pub/Sub topic name. For example, `projects/myProject/topics/deviceEvents`.
-  const StateNotificationConfig({
-    this.pubsubTopicName,
-  });
-
+  final pulumi.Input<String?>? pubsubTopicName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pubsubTopicName': ?pubsubTopicName,
-    };
+    return <String, dynamic>{'pubsubTopicName': ?pubsubTopicName};
   }
 
-  factory StateNotificationConfig.fromMap(Map<String, dynamic> map) {
-    return StateNotificationConfig(
-      pubsubTopicName: (() { final guardedValue = map['pubsubTopicName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pubsubTopicName: pulumi.decodeOptionalInput(
+        map['pubsubTopicName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

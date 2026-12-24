@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information regarding how the gateway should be exposed.
-class FrontendConfigurationResponse {
+class const FrontendConfigurationResponse({
   /// The default hostname of the data-plane gateway to which requests can be sent. This is only applicable for API gateway with Standard SKU.
-  final pulumi.Input<String> defaultHostname;
-
-  /// Creates a new [FrontendConfigurationResponse].
-  /// [defaultHostname] The default hostname of the data-plane gateway to which requests can be sent. This is only applicable for API gateway with Standard SKU.
-  const FrontendConfigurationResponse({
-    required this.defaultHostname,
-  });
-
+  required final pulumi.Input<String> defaultHostname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'defaultHostname': defaultHostname,
-    };
+    return <String, dynamic>{'defaultHostname': defaultHostname};
   }
 
-  factory FrontendConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return FrontendConfigurationResponse(
-      defaultHostname: pulumi.Input.fromValue(map['defaultHostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultHostname: pulumi.decodeInput(
+        map['defaultHostname'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

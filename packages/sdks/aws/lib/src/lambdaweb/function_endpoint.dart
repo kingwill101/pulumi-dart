@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_endpoint_args.dart';
 import 'function_endpoint_revision_weight.dart';
 import 'function_endpoint_scaling_config.dart';
@@ -951,32 +952,46 @@ import 'function_endpoint_timeouts.dart';
 class FunctionEndpoint extends pulumi.CustomResource {
   /// ARN of the endpoint in the format `arn:aws:lambda:{region}:{account}:web-function/{function_name}/endpoint/{endpoint_name}`.
   late final pulumi.Output<String> arn;
+
   /// Authentication mode. Valid values are `ApplicationManaged` and `IamAuth`. Can be changed in place; the endpoint keeps its domain name.
   late final pulumi.Output<String> authType;
+
   /// Deployment mode. `LatestRevision` makes the endpoint follow the latest revision automatically; `Disabled` requires explicit `revisionWeight`s. `MultiRegion` and `PerRegion` endpoints require `Disabled`. Defaults to `LatestRevision`.
   late final pulumi.Output<String> autoDeploymentMode;
+
   /// Description of the endpoint.
   late final pulumi.Output<String?> description;
+
   /// HTTPS domain name of the endpoint. Empty for `PerRegion` endpoints, which only expose `regionalDomainNames`.
   late final pulumi.Output<String> domainName;
+
   /// Name of the endpoint, up to 64 characters. Changing this forces a new resource.
   late final pulumi.Output<String> endpointName;
+
   /// Endpoint type. Valid values are `HomeRegion`, `MultiRegion`, and `PerRegion`. Changing this forces a new resource.
   late final pulumi.Output<String> endpointType;
+
   /// Name of the function this endpoint belongs to, up to 64 characters. Changing this forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> functionName;
+
   /// Region where this resource will be managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of Region to that Region's independent domain name.
   late final pulumi.Output<Map<String, String>> regionalDomainNames;
+
   /// Regions the endpoint spans. The maximum number of Regions per endpoint is a service quota, enforced by the API. Required for `MultiRegion` and `PerRegion` endpoints: specify at least one Region other than the home Region, which is added automatically. For `HomeRegion` endpoints, omit this argument or specify only the home Region. Changing this forces a new resource.
   late final pulumi.Output<List<String>> regions;
+
   /// Traffic routing. Required when `autoDeploymentMode` is `Disabled` and must be omitted when `LatestRevision`. One or two entries; weights must sum to 100. See below. When a new revision is rolled on the function, update these weights to shift traffic to it — with `autoDeploymentMode = "Disabled"` traffic never moves automatically.
-  late final pulumi.Output<List<FunctionEndpointRevisionWeight>?> revisionWeights;
+  late final pulumi.Output<List<FunctionEndpointRevisionWeight>?>
+  revisionWeights;
+
   /// Scaling limits for the endpoint. When unset, the endpoint has no `maxEnvironments` limit; removing the block clears a previously set limit. See below.
   late final pulumi.Output<FunctionEndpointScalingConfig?> scalingConfig;
+
   /// Request throttling for the endpoint. When unset, the endpoint has no `rateLimit`; removing the block clears a previously set limit. See below.
   late final pulumi.Output<FunctionEndpointThrottleConfig?> throttleConfig;
   late final pulumi.Output<FunctionEndpointTimeouts?> timeouts;
@@ -990,11 +1005,11 @@ class FunctionEndpoint extends pulumi.CustomResource {
     FunctionEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdaweb/functionEndpoint:FunctionEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lambdaweb/functionEndpoint:FunctionEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     autoDeploymentMode = registerOutput<String>('autoDeploymentMode');
@@ -1004,12 +1019,49 @@ class FunctionEndpoint extends pulumi.CustomResource {
     endpointType = registerOutput<String>('endpointType');
     functionName = registerOutput<String>('functionName');
     region = registerOutput<String>('region');
-    regionalDomainNames = registerOutput<Map<String, String>>('regionalDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>('revisionWeights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionEndpointRevisionWeight>(guardedValue, (value) => FunctionEndpointRevisionWeight.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>('throttleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointThrottleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    regionalDomainNames = registerOutput<Map<String, String>>(
+      'regionalDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>(
+      'revisionWeights',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FunctionEndpointRevisionWeight.fromMap,
+        ),
+      ),
+    );
+    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointScalingConfig.fromMap,
+      ),
+    );
+    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>(
+      'throttleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointThrottleConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEndpointTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [FunctionEndpoint] resource's state with the given [name] and [id].
@@ -1031,11 +1083,11 @@ class FunctionEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambdaweb/functionEndpoint:FunctionEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lambdaweb/functionEndpoint:FunctionEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     autoDeploymentMode = registerOutput<String>('autoDeploymentMode');
@@ -1045,12 +1097,49 @@ class FunctionEndpoint extends pulumi.CustomResource {
     endpointType = registerOutput<String>('endpointType');
     functionName = registerOutput<String>('functionName');
     region = registerOutput<String>('region');
-    regionalDomainNames = registerOutput<Map<String, String>>('regionalDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>('revisionWeights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionEndpointRevisionWeight>(guardedValue, (value) => FunctionEndpointRevisionWeight.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>('throttleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointThrottleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    regionalDomainNames = registerOutput<Map<String, String>>(
+      'regionalDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>(
+      'revisionWeights',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FunctionEndpointRevisionWeight.fromMap,
+        ),
+      ),
+    );
+    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointScalingConfig.fromMap,
+      ),
+    );
+    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>(
+      'throttleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointThrottleConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEndpointTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [FunctionEndpoint] resource.
@@ -1071,11 +1160,48 @@ class FunctionEndpoint extends pulumi.CustomResource {
     endpointType = registerOutput<String>('endpointType');
     functionName = registerOutput<String>('functionName');
     region = registerOutput<String>('region');
-    regionalDomainNames = registerOutput<Map<String, String>>('regionalDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>('revisionWeights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionEndpointRevisionWeight>(guardedValue, (value) => FunctionEndpointRevisionWeight.fromMap((value as Map).cast<String, dynamic>())); });
-    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>('scalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>('throttleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointThrottleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<FunctionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    regionalDomainNames = registerOutput<Map<String, String>>(
+      'regionalDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    revisionWeights = registerOutput<List<FunctionEndpointRevisionWeight>?>(
+      'revisionWeights',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FunctionEndpointRevisionWeight.fromMap,
+        ),
+      ),
+    );
+    scalingConfig = registerOutput<FunctionEndpointScalingConfig?>(
+      'scalingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointScalingConfig.fromMap,
+      ),
+    );
+    throttleConfig = registerOutput<FunctionEndpointThrottleConfig?>(
+      'throttleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionEndpointThrottleConfig.fromMap,
+      ),
+    );
+    timeouts = registerOutput<FunctionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEndpointTimeouts.fromMap),
+    );
   }
 }

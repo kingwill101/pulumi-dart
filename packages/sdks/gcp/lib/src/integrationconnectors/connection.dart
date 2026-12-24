@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_args.dart';
 import 'connection_auth_config.dart';
 import 'connection_config_variable.dart';
@@ -2025,25 +2026,35 @@ import 'connection_traffic_shaping_config.dart';
 class Connection extends pulumi.CustomResource {
   /// Async operations enabled for the connection. If Async Operations is enabled, Connection allows the customers to initiate async long running operations using the actions API.
   late final pulumi.Output<bool?> asyncOperationsEnabled;
+
   /// authConfig for the connection.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionAuthConfig?> authConfig;
+
   /// Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API.
   late final pulumi.Output<bool?> authOverrideEnabled;
+
   /// Config Variables for the connection.
   /// Structure is documented below.
   late final pulumi.Output<List<ConnectionConfigVariable>?> configVariables;
+
   /// Connection revision. This field is only updated when the connection is created or updated by User.
   late final pulumi.Output<String> connectionRevision;
+
   /// connectorVersion of the Connector.
   late final pulumi.Output<String> connectorVersion;
+
   /// This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version.
   /// Structure is documented below.
-  late final pulumi.Output<List<ConnectionConnectorVersionInfraConfig>> connectorVersionInfraConfigs;
+  late final pulumi.Output<List<ConnectionConnectorVersionInfraConfig>>
+  connectorVersionInfraConfigs;
+
   /// Flag to mark the version indicating the launch stage.
   late final pulumi.Output<String> connectorVersionLaunchStage;
+
   /// Time the Namespace was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2051,65 +2062,90 @@ class Connection extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An arbitrary description for the Connection.
   late final pulumi.Output<String?> description;
+
   /// Define the Connectors target endpoint.
   /// Structure is documented below.
-  late final pulumi.Output<List<ConnectionDestinationConfig>?> destinationConfigs;
+  late final pulumi.Output<List<ConnectionDestinationConfig>?>
+  destinationConfigs;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Eventing Configuration of a connection
   /// Structure is documented below.
   late final pulumi.Output<ConnectionEventingConfig?> eventingConfig;
+
   /// Eventing enablement type. Will be nil if eventing is not enabled.
   /// Possible values are: `EVENTING_AND_CONNECTION`, `ONLY_EVENTING`.
   late final pulumi.Output<String?> eventingEnablementType;
+
   /// Eventing Runtime Data.
   /// Structure is documented below.
-  late final pulumi.Output<List<ConnectionEventingRuntimeData>> eventingRuntimeDatas;
+  late final pulumi.Output<List<ConnectionEventingRuntimeData>>
+  eventingRuntimeDatas;
+
   /// Resource labels to represent user provided metadata.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Location in which Connection needs to be created.
   late final pulumi.Output<String> location;
+
   /// Determines whether or no a connection is locked. If locked, a reason must be specified.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionLockConfig?> lockConfig;
+
   /// Log configuration for the connection.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionLogConfig?> logConfig;
+
   /// Name of Connection needs to be created.
   late final pulumi.Output<String> name;
+
   /// Node configuration for the connection.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionNodeConfig> nodeConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Service account needed for runtime plane to access Google Cloud resources.
   late final pulumi.Output<String> serviceAccount;
+
   /// The name of the Service Directory service name. Used for Private Harpoon to resolve the ILB address.
   /// e.g. "projects/cloud-connectors-e2e-testing/locations/us-central1/namespaces/istio-system/services/istio-ingressgateway-connectors"
   late final pulumi.Output<String> serviceDirectory;
+
   /// SSL Configuration of a connection
   /// Structure is documented below.
   late final pulumi.Output<ConnectionSslConfig?> sslConfig;
+
   /// (Output)
   /// Current status of eventing.
   /// Structure is documented below.
   late final pulumi.Output<List<ConnectionStatus>> statuses;
+
   /// This subscription type enum states the subscription type of the project.
   late final pulumi.Output<String> subscriptionType;
+
   /// Suspended indicates if a user has suspended a connection or not.
   late final pulumi.Output<bool?> suspended;
+
   /// Traffic shaping configuration for the connection. Client specifies the throttling configuration for Connector API calls.
   /// Structure is documented below.
-  late final pulumi.Output<List<ConnectionTrafficShapingConfig>?> trafficShapingConfigs;
+  late final pulumi.Output<List<ConnectionTrafficShapingConfig>?>
+  trafficShapingConfigs;
+
   /// Time the Namespace was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -2122,43 +2158,138 @@ class Connection extends pulumi.CustomResource {
     ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:integrationconnectors/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:integrationconnectors/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     asyncOperationsEnabled = registerOutput<bool?>('asyncOperationsEnabled');
-    authConfig = registerOutput<ConnectionAuthConfig?>('authConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authConfig = registerOutput<ConnectionAuthConfig?>(
+      'authConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAuthConfig.fromMap),
+    );
     authOverrideEnabled = registerOutput<bool?>('authOverrideEnabled');
-    configVariables = registerOutput<List<ConnectionConfigVariable>?>('configVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConfigVariable>(guardedValue, (value) => ConnectionConfigVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    configVariables = registerOutput<List<ConnectionConfigVariable>?>(
+      'configVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionConfigVariable.fromMap),
+      ),
+    );
     connectionRevision = registerOutput<String>('connectionRevision');
     connectorVersion = registerOutput<String>('connectorVersion');
-    connectorVersionInfraConfigs = registerOutput<List<ConnectionConnectorVersionInfraConfig>>('connectorVersionInfraConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConnectorVersionInfraConfig>(guardedValue, (value) => ConnectionConnectorVersionInfraConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    connectorVersionLaunchStage = registerOutput<String>('connectorVersionLaunchStage');
+    connectorVersionInfraConfigs =
+        registerOutput<List<ConnectionConnectorVersionInfraConfig>>(
+          'connectorVersionInfraConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionConnectorVersionInfraConfig.fromMap,
+            ),
+          ),
+        );
+    connectorVersionLaunchStage = registerOutput<String>(
+      'connectorVersionLaunchStage',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>('destinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionDestinationConfig>(guardedValue, (value) => ConnectionDestinationConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    eventingConfig = registerOutput<ConnectionEventingConfig?>('eventingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionEventingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>(
+      'destinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionDestinationConfig.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    eventingConfig = registerOutput<ConnectionEventingConfig?>(
+      'eventingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionEventingConfig.fromMap),
+    );
     eventingEnablementType = registerOutput<String?>('eventingEnablementType');
-    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>('eventingRuntimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionEventingRuntimeData>(guardedValue, (value) => ConnectionEventingRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>(
+      'eventingRuntimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionEventingRuntimeData.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    lockConfig = registerOutput<ConnectionLockConfig?>('lockConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLockConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<ConnectionLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lockConfig = registerOutput<ConnectionLockConfig?>(
+      'lockConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLockConfig.fromMap),
+    );
+    logConfig = registerOutput<ConnectionLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<ConnectionNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeConfig = registerOutput<ConnectionNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionNodeConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     serviceDirectory = registerOutput<String>('serviceDirectory');
-    sslConfig = registerOutput<ConnectionSslConfig?>('sslConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSslConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<ConnectionStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionStatus>(guardedValue, (value) => ConnectionStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    sslConfig = registerOutput<ConnectionSslConfig?>(
+      'sslConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSslConfig.fromMap),
+    );
+    statuses = registerOutput<List<ConnectionStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionStatus.fromMap),
+      ),
+    );
     subscriptionType = registerOutput<String>('subscriptionType');
     suspended = registerOutput<bool?>('suspended');
-    trafficShapingConfigs = registerOutput<List<ConnectionTrafficShapingConfig>?>('trafficShapingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTrafficShapingConfig>(guardedValue, (value) => ConnectionTrafficShapingConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trafficShapingConfigs =
+        registerOutput<List<ConnectionTrafficShapingConfig>?>(
+          'trafficShapingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionTrafficShapingConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -2181,42 +2312,137 @@ class Connection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:integrationconnectors/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:integrationconnectors/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     asyncOperationsEnabled = registerOutput<bool?>('asyncOperationsEnabled');
-    authConfig = registerOutput<ConnectionAuthConfig?>('authConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authConfig = registerOutput<ConnectionAuthConfig?>(
+      'authConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAuthConfig.fromMap),
+    );
     authOverrideEnabled = registerOutput<bool?>('authOverrideEnabled');
-    configVariables = registerOutput<List<ConnectionConfigVariable>?>('configVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConfigVariable>(guardedValue, (value) => ConnectionConfigVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    configVariables = registerOutput<List<ConnectionConfigVariable>?>(
+      'configVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionConfigVariable.fromMap),
+      ),
+    );
     connectionRevision = registerOutput<String>('connectionRevision');
     connectorVersion = registerOutput<String>('connectorVersion');
-    connectorVersionInfraConfigs = registerOutput<List<ConnectionConnectorVersionInfraConfig>>('connectorVersionInfraConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConnectorVersionInfraConfig>(guardedValue, (value) => ConnectionConnectorVersionInfraConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    connectorVersionLaunchStage = registerOutput<String>('connectorVersionLaunchStage');
+    connectorVersionInfraConfigs =
+        registerOutput<List<ConnectionConnectorVersionInfraConfig>>(
+          'connectorVersionInfraConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionConnectorVersionInfraConfig.fromMap,
+            ),
+          ),
+        );
+    connectorVersionLaunchStage = registerOutput<String>(
+      'connectorVersionLaunchStage',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>('destinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionDestinationConfig>(guardedValue, (value) => ConnectionDestinationConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    eventingConfig = registerOutput<ConnectionEventingConfig?>('eventingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionEventingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>(
+      'destinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionDestinationConfig.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    eventingConfig = registerOutput<ConnectionEventingConfig?>(
+      'eventingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionEventingConfig.fromMap),
+    );
     eventingEnablementType = registerOutput<String?>('eventingEnablementType');
-    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>('eventingRuntimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionEventingRuntimeData>(guardedValue, (value) => ConnectionEventingRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>(
+      'eventingRuntimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionEventingRuntimeData.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    lockConfig = registerOutput<ConnectionLockConfig?>('lockConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLockConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<ConnectionLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lockConfig = registerOutput<ConnectionLockConfig?>(
+      'lockConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLockConfig.fromMap),
+    );
+    logConfig = registerOutput<ConnectionLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<ConnectionNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeConfig = registerOutput<ConnectionNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionNodeConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     serviceDirectory = registerOutput<String>('serviceDirectory');
-    sslConfig = registerOutput<ConnectionSslConfig?>('sslConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSslConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<ConnectionStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionStatus>(guardedValue, (value) => ConnectionStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    sslConfig = registerOutput<ConnectionSslConfig?>(
+      'sslConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSslConfig.fromMap),
+    );
+    statuses = registerOutput<List<ConnectionStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionStatus.fromMap),
+      ),
+    );
     subscriptionType = registerOutput<String>('subscriptionType');
     suspended = registerOutput<bool?>('suspended');
-    trafficShapingConfigs = registerOutput<List<ConnectionTrafficShapingConfig>?>('trafficShapingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTrafficShapingConfig>(guardedValue, (value) => ConnectionTrafficShapingConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trafficShapingConfigs =
+        registerOutput<List<ConnectionTrafficShapingConfig>?>(
+          'trafficShapingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionTrafficShapingConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -2227,40 +2453,135 @@ class Connection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     asyncOperationsEnabled = registerOutput<bool?>('asyncOperationsEnabled');
-    authConfig = registerOutput<ConnectionAuthConfig?>('authConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authConfig = registerOutput<ConnectionAuthConfig?>(
+      'authConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAuthConfig.fromMap),
+    );
     authOverrideEnabled = registerOutput<bool?>('authOverrideEnabled');
-    configVariables = registerOutput<List<ConnectionConfigVariable>?>('configVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConfigVariable>(guardedValue, (value) => ConnectionConfigVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    configVariables = registerOutput<List<ConnectionConfigVariable>?>(
+      'configVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionConfigVariable.fromMap),
+      ),
+    );
     connectionRevision = registerOutput<String>('connectionRevision');
     connectorVersion = registerOutput<String>('connectorVersion');
-    connectorVersionInfraConfigs = registerOutput<List<ConnectionConnectorVersionInfraConfig>>('connectorVersionInfraConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionConnectorVersionInfraConfig>(guardedValue, (value) => ConnectionConnectorVersionInfraConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    connectorVersionLaunchStage = registerOutput<String>('connectorVersionLaunchStage');
+    connectorVersionInfraConfigs =
+        registerOutput<List<ConnectionConnectorVersionInfraConfig>>(
+          'connectorVersionInfraConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionConnectorVersionInfraConfig.fromMap,
+            ),
+          ),
+        );
+    connectorVersionLaunchStage = registerOutput<String>(
+      'connectorVersionLaunchStage',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>('destinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionDestinationConfig>(guardedValue, (value) => ConnectionDestinationConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    eventingConfig = registerOutput<ConnectionEventingConfig?>('eventingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionEventingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfigs = registerOutput<List<ConnectionDestinationConfig>?>(
+      'destinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionDestinationConfig.fromMap),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    eventingConfig = registerOutput<ConnectionEventingConfig?>(
+      'eventingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionEventingConfig.fromMap),
+    );
     eventingEnablementType = registerOutput<String?>('eventingEnablementType');
-    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>('eventingRuntimeDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionEventingRuntimeData>(guardedValue, (value) => ConnectionEventingRuntimeData.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    eventingRuntimeDatas = registerOutput<List<ConnectionEventingRuntimeData>>(
+      'eventingRuntimeDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionEventingRuntimeData.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    lockConfig = registerOutput<ConnectionLockConfig?>('lockConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLockConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<ConnectionLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    nodeConfig = registerOutput<ConnectionNodeConfig>('nodeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionNodeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lockConfig = registerOutput<ConnectionLockConfig?>(
+      'lockConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLockConfig.fromMap),
+    );
+    logConfig = registerOutput<ConnectionLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionLogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
+    nodeConfig = registerOutput<ConnectionNodeConfig>(
+      'nodeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionNodeConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     serviceDirectory = registerOutput<String>('serviceDirectory');
-    sslConfig = registerOutput<ConnectionSslConfig?>('sslConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSslConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<ConnectionStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionStatus>(guardedValue, (value) => ConnectionStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    sslConfig = registerOutput<ConnectionSslConfig?>(
+      'sslConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSslConfig.fromMap),
+    );
+    statuses = registerOutput<List<ConnectionStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectionStatus.fromMap),
+      ),
+    );
     subscriptionType = registerOutput<String>('subscriptionType');
     suspended = registerOutput<bool?>('suspended');
-    trafficShapingConfigs = registerOutput<List<ConnectionTrafficShapingConfig>?>('trafficShapingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionTrafficShapingConfig>(guardedValue, (value) => ConnectionTrafficShapingConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trafficShapingConfigs =
+        registerOutput<List<ConnectionTrafficShapingConfig>?>(
+          'trafficShapingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ConnectionTrafficShapingConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

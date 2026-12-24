@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_hosting_domain_args.dart';
 import 'app_hosting_domain_custom_domain_status.dart';
 import 'app_hosting_domain_serve.dart';
@@ -576,13 +577,18 @@ import 'app_hosting_domain_state.dart';
 class AppHostingDomain extends pulumi.CustomResource {
   /// The ID of the Backend that this Domain is associated with
   late final pulumi.Output<String> backend;
+
   /// Time at which the domain was created.
   late final pulumi.Output<String> createTime;
+
   /// The status of a custom domain's linkage to the Backend.
   /// Structure is documented below.
-  late final pulumi.Output<List<AppHostingDomainCustomDomainStatus>> customDomainStatuses;
+  late final pulumi.Output<List<AppHostingDomainCustomDomainStatus>>
+  customDomainStatuses;
+
   /// Time at which the domain was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -590,29 +596,38 @@ class AppHostingDomain extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Id of the domain to create.
   /// Must be a valid domain name, such as "foo.com"
   late final pulumi.Output<String> domainId;
+
   /// Server-computed checksum based on other values; may be sent
   /// on update or delete to ensure operation is done on expected resource.
   late final pulumi.Output<String> etag;
+
   /// The location of the Backend that this Domain is associated with
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the domain, e.g.
   /// `projects/{project}/locations/{locationId}/backends/{backendId}/domains/{domainId}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Time at which a soft-deleted domain will be purged, rendering in
   /// permanently deleted.
   late final pulumi.Output<String> purgeTime;
+
   /// The serving behavior of the domain. If specified, the domain will
   /// serve content other than its Backend's live content.
   /// Structure is documented below.
   late final pulumi.Output<AppHostingDomainServe?> serve;
+
   /// System-assigned, unique identifier.
   late final pulumi.Output<String> uid;
+
   /// Time at which the domain was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -625,14 +640,24 @@ class AppHostingDomain extends pulumi.CustomResource {
     AppHostingDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingDomain:AppHostingDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/appHostingDomain:AppHostingDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    customDomainStatuses = registerOutput<List<AppHostingDomainCustomDomainStatus>>('customDomainStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingDomainCustomDomainStatus>(guardedValue, (value) => AppHostingDomainCustomDomainStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    customDomainStatuses =
+        registerOutput<List<AppHostingDomainCustomDomainStatus>>(
+          'customDomainStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AppHostingDomainCustomDomainStatus.fromMap,
+            ),
+          ),
+        );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domainId = registerOutput<String>('domainId');
@@ -641,7 +666,11 @@ class AppHostingDomain extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     purgeTime = registerOutput<String>('purgeTime');
-    serve = registerOutput<AppHostingDomainServe?>('serve', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingDomainServe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serve = registerOutput<AppHostingDomainServe?>(
+      'serve',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingDomainServe.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -665,14 +694,24 @@ class AppHostingDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingDomain:AppHostingDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appHostingDomain:AppHostingDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    customDomainStatuses = registerOutput<List<AppHostingDomainCustomDomainStatus>>('customDomainStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingDomainCustomDomainStatus>(guardedValue, (value) => AppHostingDomainCustomDomainStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    customDomainStatuses =
+        registerOutput<List<AppHostingDomainCustomDomainStatus>>(
+          'customDomainStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AppHostingDomainCustomDomainStatus.fromMap,
+            ),
+          ),
+        );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domainId = registerOutput<String>('domainId');
@@ -681,7 +720,11 @@ class AppHostingDomain extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     purgeTime = registerOutput<String>('purgeTime');
-    serve = registerOutput<AppHostingDomainServe?>('serve', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingDomainServe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serve = registerOutput<AppHostingDomainServe?>(
+      'serve',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingDomainServe.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -697,16 +740,30 @@ class AppHostingDomain extends pulumi.CustomResource {
       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    customDomainStatuses = registerOutput<List<AppHostingDomainCustomDomainStatus>>('customDomainStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingDomainCustomDomainStatus>(guardedValue, (value) => AppHostingDomainCustomDomainStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    customDomainStatuses =
+        registerOutput<List<AppHostingDomainCustomDomainStatus>>(
+          'customDomainStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AppHostingDomainCustomDomainStatus.fromMap,
+            ),
+          ),
+        );
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domainId = registerOutput<String>('domainId');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     purgeTime = registerOutput<String>('purgeTime');
-    serve = registerOutput<AppHostingDomainServe?>('serve', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingDomainServe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serve = registerOutput<AppHostingDomainServe?>(
+      'serve',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingDomainServe.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

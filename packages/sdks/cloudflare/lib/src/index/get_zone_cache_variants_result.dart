@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zone_cache_variants_value.dart';
 
 /// Result data returned by getZoneCacheVariants.
-class GetZoneCacheVariantsResult {
+class const GetZoneCacheVariantsResult({
   /// Whether the setting is editable.
-  final bool? editable;
+  final bool? editable,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Last time this setting was modified.
-  final String? modifiedOn;
+  final String? modifiedOn,
+
   /// Value of the zone setting.
-  final GetZoneCacheVariantsValue? value;
+  final GetZoneCacheVariantsValue? value,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetZoneCacheVariantsResult].
-  /// [editable] Whether the setting is editable.
-  /// [id] Identifier.
-  /// [modifiedOn] Last time this setting was modified.
-  /// [value] Value of the zone setting.
-  /// [zoneId] Identifier.
-  const GetZoneCacheVariantsResult({
-    this.editable,
-    this.id,
-    this.modifiedOn,
-    this.value,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'editable': ?editable,
@@ -39,13 +31,16 @@ class GetZoneCacheVariantsResult {
     };
   }
 
-  factory GetZoneCacheVariantsResult.fromMap(Map<String, dynamic> map) {
-    return GetZoneCacheVariantsResult(
-      editable: (() { final guardedValue = map['editable']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return GetZoneCacheVariantsValue.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      editable: pulumi.decodeOptional(map['editable'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      value: pulumi.decodeNullableObject(
+        map['value'],
+        GetZoneCacheVariantsValue.fromMap,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

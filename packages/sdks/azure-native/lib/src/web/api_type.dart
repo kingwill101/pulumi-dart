@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The API type
-enum ApiType implements pulumi.PulumiEnum<String> {
+enum ApiType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueRest("Rest"),
   valueSoap("Soap");
 
-  const ApiType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApiType fromValue(String value) {
-    for (final item in ApiType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApiType value: $value');
-  }
+  static ApiType fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "Rest" => .valueRest,
+    "Soap" => .valueSoap,
+    _ => throw ArgumentError('Unknown ApiType value: $value'),
+  };
 }

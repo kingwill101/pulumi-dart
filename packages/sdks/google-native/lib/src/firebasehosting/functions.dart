@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_channel_args.dart';
 import 'get_channel_result.dart';
 import 'get_custom_domain_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetChannelResult> getChannelOutput(
   GetChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelResult.fromMap);
 }
 
 /// Gets the specified `CustomDomain`.
@@ -59,11 +62,13 @@ pulumi.Output<GetCustomDomainResult> getCustomDomainOutput(
   GetCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomDomainResult.fromMap);
 }
 
 /// Gets a domain mapping on the specified site.
@@ -86,11 +91,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Gets the specified release for a site or channel. When used to get a release for a site, this can get releases for both the default `live` channel and any active preview channels for the specified site.
@@ -113,11 +120,13 @@ pulumi.Output<GetReleaseResult> getReleaseOutput(
   GetReleaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getRelease',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReleaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getRelease',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReleaseResult.fromMap);
 }
 
 /// Gets the specified Hosting Site.
@@ -140,11 +149,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Get the specified version that has been created for the specified site. This can include versions that were created for the default `live` channel or for any active preview channels for the specified site.
@@ -167,9 +178,11 @@ pulumi.Output<GetVersionResult> getVersionOutput(
   GetVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebasehosting/v1beta1:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebasehosting/v1beta1:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionResult.fromMap);
 }

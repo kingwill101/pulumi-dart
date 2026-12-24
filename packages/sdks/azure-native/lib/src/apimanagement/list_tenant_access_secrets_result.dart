@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listTenantAccessSecrets.
-class ListTenantAccessSecretsResult {
+class const ListTenantAccessSecretsResult({
   /// Determines whether direct access is enabled.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Access Information type ('access' or 'gitAccess')
-  final String? id;
+  final String? id,
+
   /// Primary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value.
-  final String? primaryKey;
+  final String? primaryKey,
+
   /// Principal (User) Identifier.
-  final String? principalId;
+  final String? principalId,
+
   /// Secondary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value.
-  final String? secondaryKey;
-
-  /// Creates a new [ListTenantAccessSecretsResult].
-  /// [enabled] Determines whether direct access is enabled.
-  /// [id] Access Information type ('access' or 'gitAccess')
-  /// [primaryKey] Primary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value.
-  /// [principalId] Principal (User) Identifier.
-  /// [secondaryKey] Secondary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value.
-  const ListTenantAccessSecretsResult({
-    this.enabled,
-    this.id,
-    this.primaryKey,
-    this.principalId,
-    this.secondaryKey,
-  });
-
+  final String? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -38,13 +29,19 @@ class ListTenantAccessSecretsResult {
     };
   }
 
-  factory ListTenantAccessSecretsResult.fromMap(Map<String, dynamic> map) {
-    return ListTenantAccessSecretsResult(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      primaryKey: pulumi.decodeOptional(map['primaryKey'], pulumi.decodeString),
+      principalId: pulumi.decodeOptional(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      secondaryKey: pulumi.decodeOptional(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

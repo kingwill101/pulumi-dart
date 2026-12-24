@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A common public repository base for Apt.
-enum GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase implements pulumi.PulumiEnum<String> {
+enum GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   repositoryBaseUnspecified("REPOSITORY_BASE_UNSPECIFIED"),
   debian("DEBIAN"),
   ubuntu("UBUNTU"),
   debianSnapshot("DEBIAN_SNAPSHOT");
 
-  const GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase fromValue(String value) {
-    for (final item in GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase value: $value');
-  }
+  static GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase
+  fromValue(String value) => switch (value) {
+    "REPOSITORY_BASE_UNSPECIFIED" => .repositoryBaseUnspecified,
+    "DEBIAN" => .debian,
+    "UBUNTU" => .ubuntu,
+    "DEBIAN_SNAPSHOT" => .debianSnapshot,
+    _ => throw ArgumentError(
+      'Unknown GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBase value: $value',
+    ),
+  };
 }

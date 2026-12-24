@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an Azure DevOps organization.
-class Organization {
+class const Organization({
   /// Determines if the pool should have open access to all projects in this organization.
-  final pulumi.Input<bool?>? openAccess;
+  final pulumi.Input<bool?>? openAccess,
+
   /// How many machines can be created at maximum in this organization out of the maximumConcurrency of the pool.
-  final pulumi.Input<int?>? parallelism;
+  final pulumi.Input<int?>? parallelism,
+
   /// Optional list of projects in which the pool should be created.
-  final pulumi.Input<List<String>?>? projects;
+  final pulumi.Input<List<String>?>? projects,
+
   /// The Azure DevOps organization URL in which the pool should be created.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [Organization].
-  /// [openAccess] Determines if the pool should have open access to all projects in this organization.
-  /// [parallelism] How many machines can be created at maximum in this organization out of the maximumConcurrency of the pool.
-  /// [projects] Optional list of projects in which the pool should be created.
-  /// [url] The Azure DevOps organization URL in which the pool should be created.
-  const Organization({
-    this.openAccess,
-    this.parallelism,
-    this.projects,
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'openAccess': ?openAccess,
@@ -34,12 +25,21 @@ class Organization {
     };
   }
 
-  factory Organization.fromMap(Map<String, dynamic> map) {
-    return Organization(
-      openAccess: (() { final guardedValue = map['openAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      parallelism: (() { final guardedValue = map['parallelism']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      projects: (() { final guardedValue = map['projects']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      openAccess: pulumi.decodeOptionalInput(
+        map['openAccess'],
+        pulumi.decodeBool,
+      ),
+      parallelism: pulumi.decodeOptionalInput(
+        map['parallelism'],
+        pulumi.decodeInt,
+      ),
+      projects: pulumi.decodeOptionalInput(
+        map['projects'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

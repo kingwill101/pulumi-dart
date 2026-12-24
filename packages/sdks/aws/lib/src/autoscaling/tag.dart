@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_args.dart';
 import 'tag_state.dart';
 import 'tag_tag.dart';
@@ -166,8 +167,10 @@ import 'tag_tag.dart';
 class Tag extends pulumi.CustomResource {
   /// Name of the Auto Scaling group to apply the tag to.
   late final pulumi.Output<String> autoscalingGroupName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tag to create. The `tag` block is documented below.
   late final pulumi.Output<TagTag> tag;
 
@@ -175,19 +178,19 @@ class Tag extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Tag]. {@macro pulumi_autoscaling_tag_tag_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Tag(
-    String name, {
-    TagArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:autoscaling/tag:Tag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Tag(String name, {TagArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:autoscaling/tag:Tag',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     autoscalingGroupName = registerOutput<String>('autoscalingGroupName');
     region = registerOutput<String>('region');
-    tag = registerOutput<TagTag>('tag', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TagTag.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tag = registerOutput<TagTag>(
+      'tag',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TagTag.fromMap),
+    );
   }
 
   /// Gets an existing [Tag] resource's state with the given [name] and [id].
@@ -209,14 +212,17 @@ class Tag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:autoscaling/tag:Tag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:autoscaling/tag:Tag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoscalingGroupName = registerOutput<String>('autoscalingGroupName');
     region = registerOutput<String>('region');
-    tag = registerOutput<TagTag>('tag', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TagTag.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tag = registerOutput<TagTag>(
+      'tag',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TagTag.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Tag] resource.
@@ -230,6 +236,9 @@ class Tag extends pulumi.CustomResource {
       ) {
     autoscalingGroupName = registerOutput<String>('autoscalingGroupName');
     region = registerOutput<String>('region');
-    tag = registerOutput<TagTag>('tag', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TagTag.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tag = registerOutput<TagTag>(
+      'tag',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TagTag.fromMap),
+    );
   }
 }

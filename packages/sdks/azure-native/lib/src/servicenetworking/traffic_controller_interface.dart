@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_id_response.dart';
 import 'security_policy_configurations_response.dart';
 import 'system_data_response.dart';
@@ -176,26 +177,38 @@ import 'traffic_controller_interface_args.dart';
 class TrafficControllerInterface extends pulumi.CustomResource {
   /// Associations References List
   late final pulumi.Output<List<ResourceIdResponse>> associations;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Configuration Endpoints.
   late final pulumi.Output<List<String>> configurationEndpoints;
+
   /// Frontends References List
   late final pulumi.Output<List<ResourceIdResponse>> frontends;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the last operation.
   late final pulumi.Output<String> provisioningState;
+
   /// Security Policies References List
   late final pulumi.Output<List<ResourceIdResponse>> securityPolicies;
+
   /// Security Policy Configuration
-  late final pulumi.Output<SecurityPolicyConfigurationsResponse?> securityPolicyConfigurations;
+  late final pulumi.Output<SecurityPolicyConfigurationsResponse?>
+  securityPolicyConfigurations;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -208,22 +221,63 @@ class TrafficControllerInterface extends pulumi.CustomResource {
     TrafficControllerInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicenetworking:TrafficControllerInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associations = registerOutput<List<ResourceIdResponse>>('associations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:servicenetworking:TrafficControllerInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associations = registerOutput<List<ResourceIdResponse>>(
+      'associations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    configurationEndpoints = registerOutput<List<String>>('configurationEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    frontends = registerOutput<List<ResourceIdResponse>>('frontends', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    configurationEndpoints = registerOutput<List<String>>(
+      'configurationEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    frontends = registerOutput<List<ResourceIdResponse>>(
+      'frontends',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    securityPolicies = registerOutput<List<ResourceIdResponse>>('securityPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    securityPolicyConfigurations = registerOutput<SecurityPolicyConfigurationsResponse?>('securityPolicyConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityPolicyConfigurationsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityPolicies = registerOutput<List<ResourceIdResponse>>(
+      'securityPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
+    securityPolicyConfigurations =
+        registerOutput<SecurityPolicyConfigurationsResponse?>(
+          'securityPolicyConfigurations',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityPolicyConfigurationsResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -236,17 +290,58 @@ class TrafficControllerInterface extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associations = registerOutput<List<ResourceIdResponse>>('associations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    associations = registerOutput<List<ResourceIdResponse>>(
+      'associations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    configurationEndpoints = registerOutput<List<String>>('configurationEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    frontends = registerOutput<List<ResourceIdResponse>>('frontends', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    configurationEndpoints = registerOutput<List<String>>(
+      'configurationEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    frontends = registerOutput<List<ResourceIdResponse>>(
+      'frontends',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    securityPolicies = registerOutput<List<ResourceIdResponse>>('securityPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    securityPolicyConfigurations = registerOutput<SecurityPolicyConfigurationsResponse?>('securityPolicyConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityPolicyConfigurationsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityPolicies = registerOutput<List<ResourceIdResponse>>(
+      'securityPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+    );
+    securityPolicyConfigurations =
+        registerOutput<SecurityPolicyConfigurationsResponse?>(
+          'securityPolicyConfigurations',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityPolicyConfigurationsResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

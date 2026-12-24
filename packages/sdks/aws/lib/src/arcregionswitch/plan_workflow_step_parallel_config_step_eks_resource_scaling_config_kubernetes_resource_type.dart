@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType {
+class const PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType({
   /// Kubernetes API version.
-  final pulumi.Input<String> apiVersion;
+  required final pulumi.Input<String> apiVersion,
+
   /// Kubernetes resource kind.
-  final pulumi.Input<String> kind;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType].
-  /// [apiVersion] Kubernetes API version.
-  /// [kind] Kubernetes resource kind.
-  const PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType({
-    required this.apiVersion,
-    required this.kind,
-  });
-
+  required final pulumi.Input<String> kind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiVersion': apiVersion,
-      'kind': kind,
-    };
+    return <String, dynamic>{'apiVersion': apiVersion, 'kind': kind};
   }
 
-  factory PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepEksResourceScalingConfigKubernetesResourceType(
-      apiVersion: pulumi.Input.fromValue(map['apiVersion'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeInput(map['apiVersion'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceSourceConfigurationCodeRepositorySourceCodeVersion {
+class const ServiceSourceConfigurationCodeRepositorySourceCodeVersion({
   /// Type of version identifier. For a git-based repository, branches represent versions. Valid values: `BRANCH`.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Source code version. For a git-based repository, a branch name maps to a specific version. App Runner uses the most recent commit to the branch.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ServiceSourceConfigurationCodeRepositorySourceCodeVersion].
-  /// [type] Type of version identifier. For a git-based repository, branches represent versions. Valid values: `BRANCH`.
-  /// [value] Source code version. For a git-based repository, a branch name maps to a specific version. App Runner uses the most recent commit to the branch.
-  const ServiceSourceConfigurationCodeRepositorySourceCodeVersion({
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'type': type, 'value': value};
   }
 
-  factory ServiceSourceConfigurationCodeRepositorySourceCodeVersion.fromMap(Map<String, dynamic> map) {
-    return ServiceSourceConfigurationCodeRepositorySourceCodeVersion(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

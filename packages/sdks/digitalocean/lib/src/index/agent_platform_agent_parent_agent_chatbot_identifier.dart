@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPlatformAgentParentAgentChatbotIdentifier {
-  final pulumi.Input<String?>? chatbotId;
-
-  /// Creates a new [AgentPlatformAgentParentAgentChatbotIdentifier].
-  /// [chatbotId] Optional.
-  const AgentPlatformAgentParentAgentChatbotIdentifier({
-    this.chatbotId,
-  });
-
+class const AgentPlatformAgentParentAgentChatbotIdentifier({
+  final pulumi.Input<String?>? chatbotId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'chatbotId': ?chatbotId,
-    };
+    return <String, dynamic>{'chatbotId': ?chatbotId};
   }
 
-  factory AgentPlatformAgentParentAgentChatbotIdentifier.fromMap(Map<String, dynamic> map) {
-    return AgentPlatformAgentParentAgentChatbotIdentifier(
-      chatbotId: (() { final guardedValue = map['chatbotId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chatbotId: pulumi.decodeOptionalInput(
+        map['chatbotId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

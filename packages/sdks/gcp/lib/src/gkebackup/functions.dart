@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_plan_iam_policy_args.dart';
 import 'get_backup_plan_iam_policy_result.dart';
 import 'get_restore_plan_iam_policy_args.dart';
@@ -141,11 +142,13 @@ pulumi.Output<GetBackupPlanIamPolicyResult> getBackupPlanIamPolicyOutput(
   GetBackupPlanIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:gkebackup/getBackupPlanIamPolicy:getBackupPlanIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:gkebackup/getBackupPlanIamPolicy:getBackupPlanIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for restoreplan
@@ -285,9 +288,11 @@ pulumi.Output<GetRestorePlanIamPolicyResult> getRestorePlanIamPolicyOutput(
   GetRestorePlanIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:gkebackup/getRestorePlanIamPolicy:getRestorePlanIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePlanIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:gkebackup/getRestorePlanIamPolicy:getRestorePlanIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePlanIamPolicyResult.fromMap);
 }

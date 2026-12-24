@@ -1,80 +1,96 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_profiling_group_agent_orchestration_config.dart';
 import 'get_profiling_group_profiling_status.dart';
 
 /// Result data returned by getProfilingGroup.
-class GetProfilingGroupResult {
+class const GetProfilingGroupResult({
   /// Profiling Group agent orchestration config
-  final List<GetProfilingGroupAgentOrchestrationConfig>? agentOrchestrationConfigs;
+  final List<GetProfilingGroupAgentOrchestrationConfig>?
+  agentOrchestrationConfigs,
+
   /// ARN of the Profiling Group.
-  final String? arn;
+  final String? arn,
+
   /// The compute platform of the profiling group.
-  final String? computePlatform;
+  final String? computePlatform,
+
   /// Timestamp when Profiling Group was created.
-  final String? createdAt;
-  final String? id;
-  final String? name;
+  final String? createdAt,
+  final String? id,
+  final String? name,
+
   /// The status of the Profiling Group.
-  final List<GetProfilingGroupProfilingStatus>? profilingStatuses;
-  final String? region;
+  final List<GetProfilingGroupProfilingStatus>? profilingStatuses,
+  final String? region,
+
   /// Mapping of Key-Value tags for the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Timestamp when Profiling Group was updated.
-  final String? updatedAt;
-
-  /// Creates a new [GetProfilingGroupResult].
-  /// [agentOrchestrationConfigs] Profiling Group agent orchestration config
-  /// [arn] ARN of the Profiling Group.
-  /// [computePlatform] The compute platform of the profiling group.
-  /// [createdAt] Timestamp when Profiling Group was created.
-  /// [id] Optional.
-  /// [name] Optional.
-  /// [profilingStatuses] The status of the Profiling Group.
-  /// [region] Optional.
-  /// [tags] Mapping of Key-Value tags for the resource.
-  /// [updatedAt] Timestamp when Profiling Group was updated.
-  const GetProfilingGroupResult({
-    this.agentOrchestrationConfigs,
-    this.arn,
-    this.computePlatform,
-    this.createdAt,
-    this.id,
-    this.name,
-    this.profilingStatuses,
-    this.region,
-    this.tags,
-    this.updatedAt,
-  });
-
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'agentOrchestrationConfigs': ?(() { final guardedValue = agentOrchestrationConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetProfilingGroupAgentOrchestrationConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'agentOrchestrationConfigs': ?switch (agentOrchestrationConfigs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetProfilingGroupAgentOrchestrationConfig,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'arn': ?arn,
       'computePlatform': ?computePlatform,
       'createdAt': ?createdAt,
       'id': ?id,
       'name': ?name,
-      'profilingStatuses': ?(() { final guardedValue = profilingStatuses; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetProfilingGroupProfilingStatus, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'profilingStatuses': ?switch (profilingStatuses) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetProfilingGroupProfilingStatus,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'region': ?region,
       'tags': ?tags,
       'updatedAt': ?updatedAt,
     };
   }
 
-  factory GetProfilingGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetProfilingGroupResult(
-      agentOrchestrationConfigs: (() { final guardedValue = map['agentOrchestrationConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetProfilingGroupAgentOrchestrationConfig>(guardedValue, (value) => GetProfilingGroupAgentOrchestrationConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      computePlatform: (() { final guardedValue = map['computePlatform']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      profilingStatuses: (() { final guardedValue = map['profilingStatuses']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetProfilingGroupProfilingStatus>(guardedValue, (value) => GetProfilingGroupProfilingStatus.fromMap((value as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentOrchestrationConfigs: pulumi.decodeOptional(
+        map['agentOrchestrationConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetProfilingGroupAgentOrchestrationConfig.fromMap,
+        ),
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      computePlatform: pulumi.decodeOptional(
+        map['computePlatform'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      profilingStatuses: pulumi.decodeOptional(
+        map['profilingStatuses'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetProfilingGroupProfilingStatus.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

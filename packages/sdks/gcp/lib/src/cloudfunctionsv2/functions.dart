@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_function_args.dart';
 import 'get_function_iam_policy_args.dart';
 import 'get_function_iam_policy_result.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetFunctionResult> getFunctionOutput(
   GetFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudfunctionsv2/getFunction:getFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudfunctionsv2/getFunction:getFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for function
@@ -279,9 +282,11 @@ pulumi.Output<GetFunctionIamPolicyResult> getFunctionIamPolicyOutput(
   GetFunctionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudfunctionsv2/getFunctionIamPolicy:getFunctionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudfunctionsv2/getFunctionIamPolicy:getFunctionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionIamPolicyResult.fromMap);
 }

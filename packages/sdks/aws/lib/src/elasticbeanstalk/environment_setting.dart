@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentSetting {
+class const EnvironmentSetting({
   /// Name of the configuration option
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Unique namespace identifying the option's associated AWS resource
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// resource name for [scheduled action](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options-general.html#command-options-general-autoscalingscheduledaction)
-  final pulumi.Input<String?>? resource;
+  final pulumi.Input<String?>? resource,
+
   /// Value for the configuration option
-  final pulumi.Input<String> value;
-
-  /// Creates a new [EnvironmentSetting].
-  /// [name] Name of the configuration option
-  /// [namespace] Unique namespace identifying the option's associated AWS resource
-  /// [resource] resource name for [scheduled action](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options-general.html#command-options-general-autoscalingscheduledaction)
-  /// [value] Value for the configuration option
-  const EnvironmentSetting({
-    required this.name,
-    required this.namespace,
-    this.resource,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -33,12 +24,15 @@ class EnvironmentSetting {
     };
   }
 
-  factory EnvironmentSetting.fromMap(Map<String, dynamic> map) {
-    return EnvironmentSetting(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

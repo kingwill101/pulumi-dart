@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the encryption configuration for a transfer.
-class EncryptionConfiguration {
+class const EncryptionConfiguration({
   /// The name of the KMS key used for encrypting BigQuery data.
-  final pulumi.Input<String?>? kmsKeyName;
-
-  /// Creates a new [EncryptionConfiguration].
-  /// [kmsKeyName] The name of the KMS key used for encrypting BigQuery data.
-  const EncryptionConfiguration({
-    this.kmsKeyName,
-  });
-
+  final pulumi.Input<String?>? kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': ?kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': ?kmsKeyName};
   }
 
-  factory EncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return EncryptionConfiguration(
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

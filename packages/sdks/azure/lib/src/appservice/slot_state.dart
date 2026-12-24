@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slot_auth_settings.dart';
 import 'slot_connection_string.dart';
 import 'slot_identity.dart';
@@ -10,133 +11,206 @@ import 'slot_site_credential.dart';
 import 'slot_storage_account.dart';
 
 /// Input properties used for looking up and filtering Slot resources.
-class SlotState {
+class const SlotState({
   /// The name of the App Service within which to create the App Service Slot. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? appServiceName;
+  final pulumi.Input<String?>? appServiceName,
+
   /// The ID of the App Service Plan within which to create this App Service Slot. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? appServicePlanId;
+  final pulumi.Input<String?>? appServicePlanId,
+
   /// A key-value pair of App Settings.
-  final pulumi.Input<Map<String, String>?>? appSettings;
+  final pulumi.Input<Map<String, String>?>? appSettings,
+
   /// A `authSettings` block as defined below.
-  final pulumi.Input<SlotAuthSettings?>? authSettings;
+  final pulumi.Input<SlotAuthSettings?>? authSettings,
+
   /// Should the App Service Slot send session affinity cookies, which route client requests in the same session to the same instance?
-  final pulumi.Input<bool?>? clientAffinityEnabled;
+  final pulumi.Input<bool?>? clientAffinityEnabled,
+
   /// An `connectionString` block as defined below.
-  final pulumi.Input<List<SlotConnectionString>?>? connectionStrings;
+  final pulumi.Input<List<SlotConnectionString>?>? connectionStrings,
+
   /// The Default Hostname associated with the App Service Slot - such as `mysite.azurewebsites.net`
-  final pulumi.Input<String?>? defaultSiteHostname;
+  final pulumi.Input<String?>? defaultSiteHostname,
+
   /// Is the App Service Slot Enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Can the App Service Slot only be accessed via HTTPS? Defaults to `false`.
-  final pulumi.Input<bool?>? httpsOnly;
+  final pulumi.Input<bool?>? httpsOnly,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<SlotIdentity?>? identity;
+  final pulumi.Input<SlotIdentity?>? identity,
+
   /// The User Assigned Identity Id used for looking up KeyVault secrets. The identity must be assigned to the application. See [Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity) for more information.
-  final pulumi.Input<String?>? keyVaultReferenceIdentityId;
+  final pulumi.Input<String?>? keyVaultReferenceIdentityId,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// A `logs` block as defined below.
-  final pulumi.Input<SlotLogs?>? logs;
+  final pulumi.Input<SlotLogs?>? logs,
+
   /// Specifies the name of the App Service Slot component. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which to create the App Service Slot component. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// A `siteConfig` object as defined below.
-  final pulumi.Input<SlotSiteConfig?>? siteConfig;
+  final pulumi.Input<SlotSiteConfig?>? siteConfig,
+
   /// A `siteCredential` block as defined below, which contains the site-level credentials used to publish to this App Service slot.
-  final pulumi.Input<List<SlotSiteCredential>?>? siteCredentials;
+  final pulumi.Input<List<SlotSiteCredential>?>? siteCredentials,
+
   /// One or more `storageAccount` blocks as defined below.
-  final pulumi.Input<List<SlotStorageAccount>?>? storageAccounts;
+  final pulumi.Input<List<SlotStorageAccount>?>? storageAccounts,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SlotState].
-  /// [appServiceName] The name of the App Service within which to create the App Service Slot. Changing this forces a new resource to be created.
-  /// [appServicePlanId] The ID of the App Service Plan within which to create this App Service Slot. Changing this forces a new resource to be created.
-  /// [appSettings] A key-value pair of App Settings.
-  /// [authSettings] A `authSettings` block as defined below.
-  /// [clientAffinityEnabled] Should the App Service Slot send session affinity cookies, which route client requests in the same session to the same instance?
-  /// [connectionStrings] An `connectionString` block as defined below.
-  /// [defaultSiteHostname] The Default Hostname associated with the App Service Slot - such as `mysite.azurewebsites.net`
-  /// [enabled] Is the App Service Slot Enabled? Defaults to `true`.
-  /// [httpsOnly] Can the App Service Slot only be accessed via HTTPS? Defaults to `false`.
-  /// [identity] An `identity` block as defined below.
-  /// [keyVaultReferenceIdentityId] The User Assigned Identity Id used for looking up KeyVault secrets. The identity must be assigned to the application. See [Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity) for more information.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [logs] A `logs` block as defined below.
-  /// [name] Specifies the name of the App Service Slot component. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the App Service Slot component. Changing this forces a new resource to be created.
-  /// [siteConfig] A `siteConfig` object as defined below.
-  /// [siteCredentials] A `siteCredential` block as defined below, which contains the site-level credentials used to publish to this App Service slot.
-  /// [storageAccounts] One or more `storageAccount` blocks as defined below.
-  /// [tags] A mapping of tags to assign to the resource.
-  const SlotState({
-    this.appServiceName,
-    this.appServicePlanId,
-    this.appSettings,
-    this.authSettings,
-    this.clientAffinityEnabled,
-    this.connectionStrings,
-    this.defaultSiteHostname,
-    this.enabled,
-    this.httpsOnly,
-    this.identity,
-    this.keyVaultReferenceIdentityId,
-    this.location,
-    this.logs,
-    this.name,
-    this.resourceGroupName,
-    this.siteConfig,
-    this.siteCredentials,
-    this.storageAccounts,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appServiceName': ?appServiceName,
       'appServicePlanId': ?appServicePlanId,
       'appSettings': ?appSettings,
-      'authSettings': ?pulumi.Input.mapOptionalInputValue<SlotAuthSettings, Map<String, dynamic>>(authSettings, (value) => value.toMap()),
+      'authSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotAuthSettings,
+            Map<String, dynamic>
+          >(authSettings, (value) => value.toMap()),
       'clientAffinityEnabled': ?clientAffinityEnabled,
-      'connectionStrings': ?pulumi.Input.mapOptionalInputValue<List<SlotConnectionString>, List<Map<String, dynamic>>>(connectionStrings, (value) => pulumi.Input.encodeList<SlotConnectionString, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectionStrings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SlotConnectionString>,
+            List<Map<String, dynamic>>
+          >(
+            connectionStrings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SlotConnectionString,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'defaultSiteHostname': ?defaultSiteHostname,
       'enabled': ?enabled,
       'httpsOnly': ?httpsOnly,
-      'identity': ?pulumi.Input.mapOptionalInputValue<SlotIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'keyVaultReferenceIdentityId': ?keyVaultReferenceIdentityId,
       'location': ?location,
-      'logs': ?pulumi.Input.mapOptionalInputValue<SlotLogs, Map<String, dynamic>>(logs, (value) => value.toMap()),
+      'logs':
+          ?pulumi.Input.mapOptionalInputValue<SlotLogs, Map<String, dynamic>>(
+            logs,
+            (value) => value.toMap(),
+          ),
       'name': ?name,
       'resourceGroupName': ?resourceGroupName,
-      'siteConfig': ?pulumi.Input.mapOptionalInputValue<SlotSiteConfig, Map<String, dynamic>>(siteConfig, (value) => value.toMap()),
-      'siteCredentials': ?pulumi.Input.mapOptionalInputValue<List<SlotSiteCredential>, List<Map<String, dynamic>>>(siteCredentials, (value) => pulumi.Input.encodeList<SlotSiteCredential, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'storageAccounts': ?pulumi.Input.mapOptionalInputValue<List<SlotStorageAccount>, List<Map<String, dynamic>>>(storageAccounts, (value) => pulumi.Input.encodeList<SlotStorageAccount, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'siteConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            SlotSiteConfig,
+            Map<String, dynamic>
+          >(siteConfig, (value) => value.toMap()),
+      'siteCredentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SlotSiteCredential>,
+            List<Map<String, dynamic>>
+          >(
+            siteCredentials,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SlotSiteCredential,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'storageAccounts':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SlotStorageAccount>,
+            List<Map<String, dynamic>>
+          >(
+            storageAccounts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SlotStorageAccount,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
     };
   }
 
-  factory SlotState.fromMap(Map<String, dynamic> map) {
-    return SlotState(
-      appServiceName: (() { final guardedValue = map['appServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appServicePlanId: (() { final guardedValue = map['appServicePlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appSettings: (() { final guardedValue = map['appSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      authSettings: (() { final guardedValue = map['authSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clientAffinityEnabled: (() { final guardedValue = map['clientAffinityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      connectionStrings: (() { final guardedValue = map['connectionStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SlotConnectionString>(guardedValue, (value) => SlotConnectionString.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      defaultSiteHostname: (() { final guardedValue = map['defaultSiteHostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      keyVaultReferenceIdentityId: (() { final guardedValue = map['keyVaultReferenceIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logs: (() { final guardedValue = map['logs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteConfig: (() { final guardedValue = map['siteConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      siteCredentials: (() { final guardedValue = map['siteCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SlotSiteCredential>(guardedValue, (value) => SlotSiteCredential.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      storageAccounts: (() { final guardedValue = map['storageAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SlotStorageAccount>(guardedValue, (value) => SlotStorageAccount.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appServiceName: pulumi.decodeOptionalInput(
+        map['appServiceName'],
+        pulumi.decodeString,
+      ),
+      appServicePlanId: pulumi.decodeOptionalInput(
+        map['appServicePlanId'],
+        pulumi.decodeString,
+      ),
+      appSettings: pulumi.decodeOptionalInput(
+        map['appSettings'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authSettings: pulumi.decodeOptionalObjectInput(
+        map['authSettings'],
+        SlotAuthSettings.fromMap,
+      ),
+      clientAffinityEnabled: pulumi.decodeOptionalInput(
+        map['clientAffinityEnabled'],
+        pulumi.decodeBool,
+      ),
+      connectionStrings: pulumi.decodeOptionalInput(
+        map['connectionStrings'],
+        (value) => pulumi.decodeObjectList(value, SlotConnectionString.fromMap),
+      ),
+      defaultSiteHostname: pulumi.decodeOptionalInput(
+        map['defaultSiteHostname'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      httpsOnly: pulumi.decodeOptionalInput(
+        map['httpsOnly'],
+        pulumi.decodeBool,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        SlotIdentity.fromMap,
+      ),
+      keyVaultReferenceIdentityId: pulumi.decodeOptionalInput(
+        map['keyVaultReferenceIdentityId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      logs: pulumi.decodeOptionalObjectInput(map['logs'], SlotLogs.fromMap),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteConfig: pulumi.decodeOptionalObjectInput(
+        map['siteConfig'],
+        SlotSiteConfig.fromMap,
+      ),
+      siteCredentials: pulumi.decodeOptionalInput(
+        map['siteCredentials'],
+        (value) => pulumi.decodeObjectList(value, SlotSiteCredential.fromMap),
+      ),
+      storageAccounts: pulumi.decodeOptionalInput(
+        map['storageAccounts'],
+        (value) => pulumi.decodeObjectList(value, SlotStorageAccount.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

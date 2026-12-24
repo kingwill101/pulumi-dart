@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'landing_zone_args.dart';
 import 'landing_zone_drift_status.dart';
 import 'landing_zone_state.dart';
@@ -16,20 +17,28 @@ import 'landing_zone_state.dart';
 class LandingZone extends pulumi.CustomResource {
   /// The ARN of the landing zone.
   late final pulumi.Output<String> arn;
+
   /// The drift status summary of the landing zone.
   late final pulumi.Output<List<LandingZoneDriftStatus>> driftStatuses;
+
   /// The latest available version of the landing zone.
   late final pulumi.Output<String> latestAvailableVersion;
+
   /// The manifest JSON file is a text file that describes your AWS resources. For examples, review [Launch your landing zone](https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch).
   late final pulumi.Output<String> manifestJson;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies list of remediation actions to apply. Currently only supports the `INHERITANCE_DRIFT` value.
   late final pulumi.Output<List<String>?> remediationTypes;
+
   /// Tags to apply to the landing zone. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the landing zone, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The landing zone version.
   late final pulumi.Output<String> version;
 
@@ -42,19 +51,44 @@ class LandingZone extends pulumi.CustomResource {
     LandingZoneArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:controltower/landingZone:LandingZone',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:controltower/landingZone:LandingZone',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>('driftStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LandingZoneDriftStatus>(guardedValue, (value) => LandingZoneDriftStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>(
+      'driftStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LandingZoneDriftStatus.fromMap),
+      ),
+    );
     latestAvailableVersion = registerOutput<String>('latestAvailableVersion');
     manifestJson = registerOutput<String>('manifestJson');
     region = registerOutput<String>('region');
-    remediationTypes = registerOutput<List<String>?>('remediationTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    remediationTypes = registerOutput<List<String>?>(
+      'remediationTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 
@@ -77,19 +111,44 @@ class LandingZone extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:controltower/landingZone:LandingZone',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:controltower/landingZone:LandingZone',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>('driftStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LandingZoneDriftStatus>(guardedValue, (value) => LandingZoneDriftStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>(
+      'driftStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LandingZoneDriftStatus.fromMap),
+      ),
+    );
     latestAvailableVersion = registerOutput<String>('latestAvailableVersion');
     manifestJson = registerOutput<String>('manifestJson');
     region = registerOutput<String>('region');
-    remediationTypes = registerOutput<List<String>?>('remediationTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    remediationTypes = registerOutput<List<String>?>(
+      'remediationTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 
@@ -103,13 +162,38 @@ class LandingZone extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>('driftStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LandingZoneDriftStatus>(guardedValue, (value) => LandingZoneDriftStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    driftStatuses = registerOutput<List<LandingZoneDriftStatus>>(
+      'driftStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LandingZoneDriftStatus.fromMap),
+      ),
+    );
     latestAvailableVersion = registerOutput<String>('latestAvailableVersion');
     manifestJson = registerOutput<String>('manifestJson');
     region = registerOutput<String>('region');
-    remediationTypes = registerOutput<List<String>?>('remediationTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    remediationTypes = registerOutput<List<String>?>(
+      'remediationTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 }

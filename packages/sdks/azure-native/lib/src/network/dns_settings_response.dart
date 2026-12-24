@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DNS Proxy Settings in Firewall Policy.
-class DnsSettingsResponse {
+class const DnsSettingsResponse({
   /// Enable DNS Proxy on Firewalls attached to the Firewall Policy.
-  final pulumi.Input<bool?>? enableProxy;
+  final pulumi.Input<bool?>? enableProxy,
+
   /// FQDNs in Network Rules are supported when set to true.
-  final pulumi.Input<bool?>? requireProxyForNetworkRules;
+  final pulumi.Input<bool?>? requireProxyForNetworkRules,
+
   /// List of Custom DNS Servers.
-  final pulumi.Input<List<String>?>? servers;
-
-  /// Creates a new [DnsSettingsResponse].
-  /// [enableProxy] Enable DNS Proxy on Firewalls attached to the Firewall Policy.
-  /// [requireProxyForNetworkRules] FQDNs in Network Rules are supported when set to true.
-  /// [servers] List of Custom DNS Servers.
-  const DnsSettingsResponse({
-    this.enableProxy,
-    this.requireProxyForNetworkRules,
-    this.servers,
-  });
-
+  final pulumi.Input<List<String>?>? servers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableProxy': ?enableProxy,
@@ -29,11 +21,20 @@ class DnsSettingsResponse {
     };
   }
 
-  factory DnsSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return DnsSettingsResponse(
-      enableProxy: (() { final guardedValue = map['enableProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requireProxyForNetworkRules: (() { final guardedValue = map['requireProxyForNetworkRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      servers: (() { final guardedValue = map['servers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableProxy: pulumi.decodeOptionalInput(
+        map['enableProxy'],
+        pulumi.decodeBool,
+      ),
+      requireProxyForNetworkRules: pulumi.decodeOptionalInput(
+        map['requireProxyForNetworkRules'],
+        pulumi.decodeBool,
+      ),
+      servers: pulumi.decodeOptionalInput(
+        map['servers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

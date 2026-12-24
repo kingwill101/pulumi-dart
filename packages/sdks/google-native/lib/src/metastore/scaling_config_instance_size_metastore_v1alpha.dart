@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An enum of readable instance sizes, with each instance size mapping to a float value (e.g. InstanceSize.EXTRA_SMALL = scaling_factor(0.1))
-enum ScalingConfigInstanceSizeMetastoreV1alpha implements pulumi.PulumiEnum<String> {
+enum ScalingConfigInstanceSizeMetastoreV1alpha(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   instanceSizeUnspecified("INSTANCE_SIZE_UNSPECIFIED"),
   extraSmall("EXTRA_SMALL"),
   small("SMALL"),
@@ -9,16 +10,16 @@ enum ScalingConfigInstanceSizeMetastoreV1alpha implements pulumi.PulumiEnum<Stri
   large("LARGE"),
   extraLarge("EXTRA_LARGE");
 
-  const ScalingConfigInstanceSizeMetastoreV1alpha(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScalingConfigInstanceSizeMetastoreV1alpha fromValue(String value) {
-    for (final item in ScalingConfigInstanceSizeMetastoreV1alpha.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScalingConfigInstanceSizeMetastoreV1alpha value: $value');
-  }
+  static ScalingConfigInstanceSizeMetastoreV1alpha fromValue(String value) =>
+      switch (value) {
+        "INSTANCE_SIZE_UNSPECIFIED" => .instanceSizeUnspecified,
+        "EXTRA_SMALL" => .extraSmall,
+        "SMALL" => .small,
+        "MEDIUM" => .medium,
+        "LARGE" => .large,
+        "EXTRA_LARGE" => .extraLarge,
+        _ => throw ArgumentError(
+          'Unknown ScalingConfigInstanceSizeMetastoreV1alpha value: $value',
+        ),
+      };
 }

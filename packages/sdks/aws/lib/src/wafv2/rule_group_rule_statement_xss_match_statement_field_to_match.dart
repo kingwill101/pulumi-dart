@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_rule_statement_xss_match_statement_field_to_match_body.dart';
 import 'rule_group_rule_statement_xss_match_statement_field_to_match_cookies.dart';
 import 'rule_group_rule_statement_xss_match_statement_field_to_match_header.dart';
@@ -12,103 +13,220 @@ import 'rule_group_rule_statement_xss_match_statement_field_to_match_single_head
 import 'rule_group_rule_statement_xss_match_statement_field_to_match_single_query_argument.dart';
 import 'rule_group_rule_statement_xss_match_statement_field_to_match_uri_fragment.dart';
 
-class RuleGroupRuleStatementXssMatchStatementFieldToMatch {
+class const RuleGroupRuleStatementXssMatchStatementFieldToMatch({
   /// Inspect all query arguments.
-  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments;
+  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments,
+
   /// Inspect the request body, which immediately follows the request headers.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchBody?>? body;
+  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchBody?>?
+  body,
+
   /// Inspect the cookies in the web request. See Cookies below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies?>? cookies;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies?
+  >?
+  cookies,
+
   /// Inspect the request headers. See Header Order below for details.
-  final pulumi.Input<List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder>?>? headerOrders;
+  final pulumi.Input<
+    List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder>?
+  >?
+  headerOrders,
+
   /// Inspect the request headers. See Headers below for details.
-  final pulumi.Input<List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader>?>? headers;
+  final pulumi.Input<
+    List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader>?
+  >?
+  headers,
+
   /// Inspect the JA3 fingerprint. See `ja3Fingerprint` below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint?>? ja3Fingerprint;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint?
+  >?
+  ja3Fingerprint,
+
   /// Inspect the JA4 fingerprint. See `ja4Fingerprint` below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint?>? ja4Fingerprint;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint?
+  >?
+  ja4Fingerprint,
+
   /// Inspect the request body as JSON. See JSON Body for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody?>? jsonBody;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody?
+  >?
+  jsonBody,
+
   /// Inspect the HTTP method. The method indicates the type of operation that the request is asking the origin to perform.
-  final pulumi.Input<Map<String, dynamic>?>? method;
+  final pulumi.Input<Map<String, dynamic>?>? method,
+
   /// Inspect the query string. This is the part of a URL that appears after a `?` character, if any.
-  final pulumi.Input<Map<String, dynamic>?>? queryString;
+  final pulumi.Input<Map<String, dynamic>?>? queryString,
+
   /// Inspect a single header. See Single Header below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader?>? singleHeader;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader?
+  >?
+  singleHeader,
+
   /// Inspect a single query argument. See Single Query Argument below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument?>? singleQueryArgument;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument?
+  >?
+  singleQueryArgument,
+
   /// Inspect the part of a URL that follows the "#" symbol, providing additional information about the resource. See URI Fragment below for details.
-  final pulumi.Input<RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment?>? uriFragment;
+  final pulumi.Input<
+    RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment?
+  >?
+  uriFragment,
+
   /// Inspect the request URI path. This is the part of a web request that identifies a resource, for example, `/images/daily-ad.jpg`.
-  final pulumi.Input<Map<String, dynamic>?>? uriPath;
-
-  /// Creates a new [RuleGroupRuleStatementXssMatchStatementFieldToMatch].
-  /// [allQueryArguments] Inspect all query arguments.
-  /// [body] Inspect the request body, which immediately follows the request headers.
-  /// [cookies] Inspect the cookies in the web request. See Cookies below for details.
-  /// [headerOrders] Inspect the request headers. See Header Order below for details.
-  /// [headers] Inspect the request headers. See Headers below for details.
-  /// [ja3Fingerprint] Inspect the JA3 fingerprint. See `ja3Fingerprint` below for details.
-  /// [ja4Fingerprint] Inspect the JA4 fingerprint. See `ja4Fingerprint` below for details.
-  /// [jsonBody] Inspect the request body as JSON. See JSON Body for details.
-  /// [method] Inspect the HTTP method. The method indicates the type of operation that the request is asking the origin to perform.
-  /// [queryString] Inspect the query string. This is the part of a URL that appears after a `?` character, if any.
-  /// [singleHeader] Inspect a single header. See Single Header below for details.
-  /// [singleQueryArgument] Inspect a single query argument. See Single Query Argument below for details.
-  /// [uriFragment] Inspect the part of a URL that follows the "#" symbol, providing additional information about the resource. See URI Fragment below for details.
-  /// [uriPath] Inspect the request URI path. This is the part of a web request that identifies a resource, for example, `/images/daily-ad.jpg`.
-  const RuleGroupRuleStatementXssMatchStatementFieldToMatch({
-    this.allQueryArguments,
-    this.body,
-    this.cookies,
-    this.headerOrders,
-    this.headers,
-    this.ja3Fingerprint,
-    this.ja4Fingerprint,
-    this.jsonBody,
-    this.method,
-    this.queryString,
-    this.singleHeader,
-    this.singleQueryArgument,
-    this.uriFragment,
-    this.uriPath,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? uriPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allQueryArguments': ?allQueryArguments,
-      'body': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchBody, Map<String, dynamic>>(body, (value) => value.toMap()),
-      'cookies': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies, Map<String, dynamic>>(cookies, (value) => value.toMap()),
-      'headerOrders': ?pulumi.Input.mapOptionalInputValue<List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder>, List<Map<String, dynamic>>>(headerOrders, (value) => pulumi.Input.encodeList<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'headers': ?pulumi.Input.mapOptionalInputValue<List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'ja3Fingerprint': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint, Map<String, dynamic>>(ja3Fingerprint, (value) => value.toMap()),
-      'ja4Fingerprint': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint, Map<String, dynamic>>(ja4Fingerprint, (value) => value.toMap()),
-      'jsonBody': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody, Map<String, dynamic>>(jsonBody, (value) => value.toMap()),
+      'body':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchBody,
+            Map<String, dynamic>
+          >(body, (value) => value.toMap()),
+      'cookies':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies,
+            Map<String, dynamic>
+          >(cookies, (value) => value.toMap()),
+      'headerOrders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder
+            >,
+            List<Map<String, dynamic>>
+          >(
+            headerOrders,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'headers':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'ja3Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint,
+            Map<String, dynamic>
+          >(ja3Fingerprint, (value) => value.toMap()),
+      'ja4Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint,
+            Map<String, dynamic>
+          >(ja4Fingerprint, (value) => value.toMap()),
+      'jsonBody':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody,
+            Map<String, dynamic>
+          >(jsonBody, (value) => value.toMap()),
       'method': ?method,
       'queryString': ?queryString,
-      'singleHeader': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader, Map<String, dynamic>>(singleHeader, (value) => value.toMap()),
-      'singleQueryArgument': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument, Map<String, dynamic>>(singleQueryArgument, (value) => value.toMap()),
-      'uriFragment': ?pulumi.Input.mapOptionalInputValue<RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment, Map<String, dynamic>>(uriFragment, (value) => value.toMap()),
+      'singleHeader':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader,
+            Map<String, dynamic>
+          >(singleHeader, (value) => value.toMap()),
+      'singleQueryArgument':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument,
+            Map<String, dynamic>
+          >(singleQueryArgument, (value) => value.toMap()),
+      'uriFragment':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment,
+            Map<String, dynamic>
+          >(uriFragment, (value) => value.toMap()),
       'uriPath': ?uriPath,
     };
   }
 
-  factory RuleGroupRuleStatementXssMatchStatementFieldToMatch.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementXssMatchStatementFieldToMatch(
-      allQueryArguments: (() { final guardedValue = map['allQueryArguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      cookies: (() { final guardedValue = map['cookies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      headerOrders: (() { final guardedValue = map['headerOrders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder>(guardedValue, (value) => RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader>(guardedValue, (value) => RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ja3Fingerprint: (() { final guardedValue = map['ja3Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ja4Fingerprint: (() { final guardedValue = map['ja4Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jsonBody: (() { final guardedValue = map['jsonBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      method: (() { final guardedValue = map['method']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      queryString: (() { final guardedValue = map['queryString']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      singleHeader: (() { final guardedValue = map['singleHeader']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      singleQueryArgument: (() { final guardedValue = map['singleQueryArgument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriFragment: (() { final guardedValue = map['uriFragment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriPath: (() { final guardedValue = map['uriPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allQueryArguments: pulumi.decodeOptionalInput(
+        map['allQueryArguments'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      body: pulumi.decodeOptionalObjectInput(
+        map['body'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchBody.fromMap,
+      ),
+      cookies: pulumi.decodeOptionalObjectInput(
+        map['cookies'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchCookies.fromMap,
+      ),
+      headerOrders: pulumi.decodeOptionalInput(
+        map['headerOrders'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RuleGroupRuleStatementXssMatchStatementFieldToMatchHeaderOrder
+              .fromMap,
+        ),
+      ),
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RuleGroupRuleStatementXssMatchStatementFieldToMatchHeader.fromMap,
+        ),
+      ),
+      ja3Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja3Fingerprint'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchJa3Fingerprint
+            .fromMap,
+      ),
+      ja4Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja4Fingerprint'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchJa4Fingerprint
+            .fromMap,
+      ),
+      jsonBody: pulumi.decodeOptionalObjectInput(
+        map['jsonBody'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchJsonBody.fromMap,
+      ),
+      method: pulumi.decodeOptionalInput(
+        map['method'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      queryString: pulumi.decodeOptionalInput(
+        map['queryString'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      singleHeader: pulumi.decodeOptionalObjectInput(
+        map['singleHeader'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleHeader.fromMap,
+      ),
+      singleQueryArgument: pulumi.decodeOptionalObjectInput(
+        map['singleQueryArgument'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchSingleQueryArgument
+            .fromMap,
+      ),
+      uriFragment: pulumi.decodeOptionalObjectInput(
+        map['uriFragment'],
+        RuleGroupRuleStatementXssMatchStatementFieldToMatchUriFragment.fromMap,
+      ),
+      uriPath: pulumi.decodeOptionalInput(
+        map['uriPath'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

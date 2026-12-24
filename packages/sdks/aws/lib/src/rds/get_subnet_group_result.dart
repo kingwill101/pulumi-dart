@@ -1,47 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSubnetGroup.
-class GetSubnetGroupResult {
+class const GetSubnetGroupResult({
   /// ARN for the DB subnet group.
-  final String? arn;
+  final String? arn,
+
   /// Provides the description of the DB subnet group.
-  final String? description;
+  final String? description,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? region;
+  final String? id,
+  final String? name,
+  final String? region,
+
   /// Provides the status of the DB subnet group.
-  final String? status;
+  final String? status,
+
   /// List of subnet identifiers.
-  final List<String>? subnetIds;
+  final List<String>? subnetIds,
+
   /// Network type of the DB subnet group.
-  final List<String>? supportedNetworkTypes;
+  final List<String>? supportedNetworkTypes,
+
   /// Provides the VPC ID of the DB subnet group.
-  final String? vpcId;
-
-  /// Creates a new [GetSubnetGroupResult].
-  /// [arn] ARN for the DB subnet group.
-  /// [description] Provides the description of the DB subnet group.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [status] Provides the status of the DB subnet group.
-  /// [subnetIds] List of subnet identifiers.
-  /// [supportedNetworkTypes] Network type of the DB subnet group.
-  /// [vpcId] Provides the VPC ID of the DB subnet group.
-  const GetSubnetGroupResult({
-    this.arn,
-    this.description,
-    this.id,
-    this.name,
-    this.region,
-    this.status,
-    this.subnetIds,
-    this.supportedNetworkTypes,
-    this.vpcId,
-  });
-
+  final String? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -56,17 +41,26 @@ class GetSubnetGroupResult {
     };
   }
 
-  factory GetSubnetGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetSubnetGroupResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      supportedNetworkTypes: (() { final guardedValue = map['supportedNetworkTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      subnetIds: pulumi.decodeOptional(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      supportedNetworkTypes: pulumi.decodeOptional(
+        map['supportedNetworkTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeOptional(map['vpcId'], pulumi.decodeString),
     );
   }
 }

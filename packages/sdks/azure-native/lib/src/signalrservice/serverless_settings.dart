@@ -16,9 +16,9 @@ class ServerlessSettings {
 
   /// Creates a new [ServerlessSettings].
   /// [connectionTimeoutInSeconds] Gets or sets Client Connection Timeout. Optional to be set.
-  ServerlessSettings({
-    pulumi.Input<int?>? connectionTimeoutInSeconds,
-  }) : connectionTimeoutInSeconds = connectionTimeoutInSeconds ?? pulumi.Input.fromValue(30);
+  new({pulumi.Input<int?>? connectionTimeoutInSeconds})
+    : connectionTimeoutInSeconds =
+          connectionTimeoutInSeconds ?? pulumi.Input.fromValue(30);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -26,9 +26,12 @@ class ServerlessSettings {
     };
   }
 
-  factory ServerlessSettings.fromMap(Map<String, dynamic> map) {
-    return ServerlessSettings(
-      connectionTimeoutInSeconds: (() { final guardedValue = map['connectionTimeoutInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionTimeoutInSeconds: pulumi.decodeOptionalInput(
+        map['connectionTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

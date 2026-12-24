@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_args_doc}
-class GetDeploymentArgs {
+class const GetDeploymentArgs({
   /// The name of the deployment.
-  final pulumi.Input<String> deploymentName;
+  required final pulumi.Input<String> deploymentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeploymentArgs].
-  /// [deploymentName] The name of the deployment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDeploymentArgs({
-    required this.deploymentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentName': deploymentName,
@@ -27,10 +20,16 @@ class GetDeploymentArgs {
     };
   }
 
-  factory GetDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentArgs(
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

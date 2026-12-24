@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudExadataInfrastructurePropertyCustomerContact {
+class const GetCloudExadataInfrastructurePropertyCustomerContact({
   /// The email address used by Oracle to send notifications regarding databases
   /// and infrastructure.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [GetCloudExadataInfrastructurePropertyCustomerContact].
-  /// [email] The email address used by Oracle to send notifications regarding databases
-  const GetCloudExadataInfrastructurePropertyCustomerContact({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory GetCloudExadataInfrastructurePropertyCustomerContact.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructurePropertyCustomerContact(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

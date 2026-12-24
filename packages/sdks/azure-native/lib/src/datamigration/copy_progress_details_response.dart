@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details on progress of ADF copy activity
-class CopyProgressDetailsResponse {
+class const CopyProgressDetailsResponse({
   /// Copy Duration in seconds
-  final pulumi.Input<int> copyDuration;
+  required final pulumi.Input<int> copyDuration,
+
   /// Copy Start
-  final pulumi.Input<String> copyStart;
+  required final pulumi.Input<String> copyStart,
+
   /// Copy throughput in KBps
-  final pulumi.Input<double> copyThroughput;
+  required final pulumi.Input<double> copyThroughput,
+
   /// Bytes read
-  final pulumi.Input<double> dataRead;
+  required final pulumi.Input<double> dataRead,
+
   /// Bytes written
-  final pulumi.Input<double> dataWritten;
+  required final pulumi.Input<double> dataWritten,
+
   /// Type of parallel copy (Dynamic range, Physical partition, none).
-  final pulumi.Input<String> parallelCopyType;
+  required final pulumi.Input<String> parallelCopyType,
+
   /// Rows Copied
-  final pulumi.Input<double> rowsCopied;
+  required final pulumi.Input<double> rowsCopied,
+
   /// Rows read
-  final pulumi.Input<double> rowsRead;
+  required final pulumi.Input<double> rowsRead,
+
   /// Status of the Copy activity (InProgress, Succeeded, Failed, Canceled).
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Table Name
-  final pulumi.Input<String> tableName;
+  required final pulumi.Input<String> tableName,
+
   /// The degree of parallelization.
-  final pulumi.Input<int> usedParallelCopies;
-
-  /// Creates a new [CopyProgressDetailsResponse].
-  /// [copyDuration] Copy Duration in seconds
-  /// [copyStart] Copy Start
-  /// [copyThroughput] Copy throughput in KBps
-  /// [dataRead] Bytes read
-  /// [dataWritten] Bytes written
-  /// [parallelCopyType] Type of parallel copy (Dynamic range, Physical partition, none).
-  /// [rowsCopied] Rows Copied
-  /// [rowsRead] Rows read
-  /// [status] Status of the Copy activity (InProgress, Succeeded, Failed, Canceled).
-  /// [tableName] Table Name
-  /// [usedParallelCopies] The degree of parallelization.
-  const CopyProgressDetailsResponse({
-    required this.copyDuration,
-    required this.copyStart,
-    required this.copyThroughput,
-    required this.dataRead,
-    required this.dataWritten,
-    required this.parallelCopyType,
-    required this.rowsCopied,
-    required this.rowsRead,
-    required this.status,
-    required this.tableName,
-    required this.usedParallelCopies,
-  });
-
+  required final pulumi.Input<int> usedParallelCopies,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copyDuration': copyDuration,
@@ -69,19 +53,28 @@ class CopyProgressDetailsResponse {
     };
   }
 
-  factory CopyProgressDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return CopyProgressDetailsResponse(
-      copyDuration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['copyDuration'])),
-      copyStart: pulumi.Input.fromValue(map['copyStart'] as String),
-      copyThroughput: pulumi.Input.fromValue((map['copyThroughput'] as num).toDouble()),
-      dataRead: pulumi.Input.fromValue((map['dataRead'] as num).toDouble()),
-      dataWritten: pulumi.Input.fromValue((map['dataWritten'] as num).toDouble()),
-      parallelCopyType: pulumi.Input.fromValue(map['parallelCopyType'] as String),
-      rowsCopied: pulumi.Input.fromValue((map['rowsCopied'] as num).toDouble()),
-      rowsRead: pulumi.Input.fromValue((map['rowsRead'] as num).toDouble()),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      usedParallelCopies: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['usedParallelCopies'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyDuration: pulumi.decodeInput(map['copyDuration'], pulumi.decodeInt),
+      copyStart: pulumi.decodeInput(map['copyStart'], pulumi.decodeString),
+      copyThroughput: pulumi.decodeInput(
+        map['copyThroughput'],
+        pulumi.decodeNumber,
+      ),
+      dataRead: pulumi.decodeInput(map['dataRead'], pulumi.decodeNumber),
+      dataWritten: pulumi.decodeInput(map['dataWritten'], pulumi.decodeNumber),
+      parallelCopyType: pulumi.decodeInput(
+        map['parallelCopyType'],
+        pulumi.decodeString,
+      ),
+      rowsCopied: pulumi.decodeInput(map['rowsCopied'], pulumi.decodeNumber),
+      rowsRead: pulumi.decodeInput(map['rowsRead'], pulumi.decodeNumber),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      usedParallelCopies: pulumi.decodeInput(
+        map['usedParallelCopies'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

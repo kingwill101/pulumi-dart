@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'principal_access_boundary_policy_args.dart';
 import 'principal_access_boundary_policy_details.dart';
 import 'principal_access_boundary_policy_state.dart';
@@ -462,8 +463,10 @@ class PrincipalAccessBoundaryPolicy extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Output only. The time when the principal access boundary policy was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -471,27 +474,37 @@ class PrincipalAccessBoundaryPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Principal access boundary policy details
   /// Structure is documented below.
   late final pulumi.Output<PrincipalAccessBoundaryPolicyDetails> details;
+
   /// The description of the principal access boundary policy. Must be less than or equal to 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// The etag for the principal access boundary. If this is provided on update, it must match the server's etag.
   late final pulumi.Output<String> etag;
+
   /// The location the principal access boundary policy is in.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the principal access boundary policy.  The following format is supported:
   /// `organizations/{organization_id}/locations/{location}/principalAccessBoundaryPolicies/{policy_id}`
   late final pulumi.Output<String> name;
+
   /// The parent organization of the principal access boundary policy.
   late final pulumi.Output<String> organization;
+
   /// The ID to use to create the principal access boundary policy.
   /// This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, hyphens, or dots. Pattern, /a-z{2,62}/.
   late final pulumi.Output<String> principalAccessBoundaryPolicyId;
+
   /// Output only. The globally unique ID of the principal access boundary policy.
   late final pulumi.Output<String> uid;
+
   /// Output only. The time when the principal access boundary policy was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -504,22 +517,42 @@ class PrincipalAccessBoundaryPolicy extends pulumi.CustomResource {
     PrincipalAccessBoundaryPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/principalAccessBoundaryPolicy:PrincipalAccessBoundaryPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:iam/principalAccessBoundaryPolicy:PrincipalAccessBoundaryPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrincipalAccessBoundaryPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrincipalAccessBoundaryPolicyDetails.fromMap,
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    principalAccessBoundaryPolicyId = registerOutput<String>('principalAccessBoundaryPolicyId');
+    principalAccessBoundaryPolicyId = registerOutput<String>(
+      'principalAccessBoundaryPolicyId',
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -543,22 +576,42 @@ class PrincipalAccessBoundaryPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/principalAccessBoundaryPolicy:PrincipalAccessBoundaryPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:iam/principalAccessBoundaryPolicy:PrincipalAccessBoundaryPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrincipalAccessBoundaryPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrincipalAccessBoundaryPolicyDetails.fromMap,
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    principalAccessBoundaryPolicyId = registerOutput<String>('principalAccessBoundaryPolicyId');
+    principalAccessBoundaryPolicyId = registerOutput<String>(
+      'principalAccessBoundaryPolicyId',
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -572,17 +625,37 @@ class PrincipalAccessBoundaryPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrincipalAccessBoundaryPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<PrincipalAccessBoundaryPolicyDetails>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrincipalAccessBoundaryPolicyDetails.fromMap,
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    principalAccessBoundaryPolicyId = registerOutput<String>('principalAccessBoundaryPolicyId');
+    principalAccessBoundaryPolicyId = registerOutput<String>(
+      'principalAccessBoundaryPolicyId',
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

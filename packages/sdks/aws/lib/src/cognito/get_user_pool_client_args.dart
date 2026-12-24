@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserPoolClient.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_get_user_pool_client_get_user_pool_client_args_doc}
-class GetUserPoolClientArgs {
+class const GetUserPoolClientArgs({
   /// Client ID of the user pool.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// User pool the client belongs to.
-  final pulumi.Input<String> userPoolId;
-
-  /// Creates a new [GetUserPoolClientArgs].
-  /// [clientId] Client ID of the user pool.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [userPoolId] User pool the client belongs to.
-  const GetUserPoolClientArgs({
-    required this.clientId,
-    this.region,
-    required this.userPoolId,
-  });
-
+  required final pulumi.Input<String> userPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -32,11 +24,11 @@ class GetUserPoolClientArgs {
     };
   }
 
-  factory GetUserPoolClientArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolClientArgs(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userPoolId: pulumi.Input.fromValue(map['userPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userPoolId: pulumi.decodeInput(map['userPoolId'], pulumi.decodeString),
     );
   }
 }

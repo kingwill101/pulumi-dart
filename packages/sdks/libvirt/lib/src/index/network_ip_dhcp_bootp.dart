@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkIpDhcpBootp {
+class const NetworkIpDhcpBootp({
   /// Specifies a file used for BOOTP configurations.
-  final pulumi.Input<String?>? file;
+  final pulumi.Input<String?>? file,
+
   /// Sets the server address for the BOOTP configuration.
-  final pulumi.Input<String?>? server;
-
-  /// Creates a new [NetworkIpDhcpBootp].
-  /// [file] Specifies a file used for BOOTP configurations.
-  /// [server] Sets the server address for the BOOTP configuration.
-  const NetworkIpDhcpBootp({
-    this.file,
-    this.server,
-  });
-
+  final pulumi.Input<String?>? server,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': ?file,
-      'server': ?server,
-    };
+    return <String, dynamic>{'file': ?file, 'server': ?server};
   }
 
-  factory NetworkIpDhcpBootp.fromMap(Map<String, dynamic> map) {
-    return NetworkIpDhcpBootp(
-      file: (() { final guardedValue = map['file']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      server: (() { final guardedValue = map['server']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      file: pulumi.decodeOptionalInput(map['file'], pulumi.decodeString),
+      server: pulumi.decodeOptionalInput(map['server'], pulumi.decodeString),
     );
   }
 }

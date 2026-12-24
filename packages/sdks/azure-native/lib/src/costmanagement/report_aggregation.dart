@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The aggregation expression to be used in the report.
-class ReportAggregation {
+class const ReportAggregation({
   /// The name of the aggregation function to use.
-  final pulumi.Input<dynamic> function;
+  required final pulumi.Input<dynamic> function,
+
   /// The name of the column to aggregate.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ReportAggregation].
-  /// [function] The name of the aggregation function to use.
-  /// [name] The name of the column to aggregate.
-  const ReportAggregation({
-    required this.function,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'function': function,
-      'name': name,
-    };
+    return <String, dynamic>{'function': function, 'name': name};
   }
 
-  factory ReportAggregation.fromMap(Map<String, dynamic> map) {
-    return ReportAggregation(
-      function: pulumi.Input.fromValue(map['function']),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      function: pulumi.decodeInput(map['function'], (value) => value),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

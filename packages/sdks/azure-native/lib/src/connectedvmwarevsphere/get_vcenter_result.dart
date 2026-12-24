@@ -1,94 +1,71 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'resource_status_response.dart';
 import 'system_data_response.dart';
 import 'vicredential_response.dart';
 
 /// Result data returned by getVCenter.
-class GetVCenterResult {
+class const GetVCenterResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gets or sets the connection status to the vCenter.
-  final String? connectionStatus;
+  final String? connectionStatus,
+
   /// Username / Password Credentials to connect to vcenter.
-  final VICredentialResponse? credentials;
+  final VICredentialResponse? credentials,
+
   /// Gets the name of the corresponding resource in Kubernetes.
-  final String? customResourceName;
+  final String? customResourceName,
+
   /// Gets or sets the extended location.
-  final ExtendedLocationResponse? extendedLocation;
+  final ExtendedLocationResponse? extendedLocation,
+
   /// Gets or sets the FQDN/IPAddress of the vCenter.
-  final String? fqdn;
+  final String? fqdn,
+
   /// Gets or sets the Id.
-  final String? id;
+  final String? id,
+
   /// Gets or sets the instance UUID of the vCenter.
-  final String? instanceUuid;
+  final String? instanceUuid,
+
   /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  final String? kind;
+  final String? kind,
+
   /// Gets or sets the location.
-  final String? location;
+  final String? location,
+
   /// Gets or sets the name.
-  final String? name;
+  final String? name,
+
   /// Gets or sets the port of the vCenter.
-  final int? port;
+  final int? port,
+
   /// Gets the provisioning state.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The resource status information.
-  final List<ResourceStatusResponse>? statuses;
+  final List<ResourceStatusResponse>? statuses,
+
   /// The system data.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Gets or sets the Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Gets or sets the type of the resource.
-  final String? type;
+  final String? type,
+
   /// Gets or sets a unique identifier for this resource.
-  final String? uuid;
+  final String? uuid,
+
   /// Gets or sets the version of the vCenter.
-  final String? version;
-
-  /// Creates a new [GetVCenterResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connectionStatus] Gets or sets the connection status to the vCenter.
-  /// [credentials] Username / Password Credentials to connect to vcenter.
-  /// [customResourceName] Gets the name of the corresponding resource in Kubernetes.
-  /// [extendedLocation] Gets or sets the extended location.
-  /// [fqdn] Gets or sets the FQDN/IPAddress of the vCenter.
-  /// [id] Gets or sets the Id.
-  /// [instanceUuid] Gets or sets the instance UUID of the vCenter.
-  /// [kind] Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-  /// [location] Gets or sets the location.
-  /// [name] Gets or sets the name.
-  /// [port] Gets or sets the port of the vCenter.
-  /// [provisioningState] Gets the provisioning state.
-  /// [statuses] The resource status information.
-  /// [systemData] The system data.
-  /// [tags] Gets or sets the Resource tags.
-  /// [type] Gets or sets the type of the resource.
-  /// [uuid] Gets or sets a unique identifier for this resource.
-  /// [version] Gets or sets the version of the vCenter.
-  const GetVCenterResult({
-    this.azureApiVersion,
-    this.connectionStatus,
-    this.credentials,
-    this.customResourceName,
-    this.extendedLocation,
-    this.fqdn,
-    this.id,
-    this.instanceUuid,
-    this.kind,
-    this.location,
-    this.name,
-    this.port,
-    this.provisioningState,
-    this.statuses,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.uuid,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -104,7 +81,14 @@ class GetVCenterResult {
       'name': ?name,
       'port': ?port,
       'provisioningState': ?provisioningState,
-      'statuses': ?(() { final guardedValue = statuses; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResourceStatusResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'statuses': ?switch (statuses) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ResourceStatusResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
@@ -113,27 +97,58 @@ class GetVCenterResult {
     };
   }
 
-  factory GetVCenterResult.fromMap(Map<String, dynamic> map) {
-    return GetVCenterResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionStatus: (() { final guardedValue = map['connectionStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return VICredentialResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      customResourceName: (() { final guardedValue = map['customResourceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceUuid: (() { final guardedValue = map['instanceUuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceStatusResponse>(guardedValue, (value) => ResourceStatusResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectionStatus: pulumi.decodeOptional(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeNullableObject(
+        map['credentials'],
+        VICredentialResponse.fromMap,
+      ),
+      customResourceName: pulumi.decodeOptional(
+        map['customResourceName'],
+        pulumi.decodeString,
+      ),
+      extendedLocation: pulumi.decodeNullableObject(
+        map['extendedLocation'],
+        ExtendedLocationResponse.fromMap,
+      ),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceUuid: pulumi.decodeOptional(
+        map['instanceUuid'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      port: pulumi.decodeOptional(map['port'], pulumi.decodeInt),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      statuses: pulumi.decodeOptional(
+        map['statuses'],
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceStatusResponse.fromMap),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      uuid: pulumi.decodeOptional(map['uuid'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

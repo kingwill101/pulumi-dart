@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_routing_dns_args.dart';
 import 'email_routing_dns_state.dart';
 
@@ -129,23 +130,32 @@ import 'email_routing_dns_state.dart';
 class EmailRoutingDns extends pulumi.CustomResource {
   /// The date and time the settings have been created.
   late final pulumi.Output<String> created;
+
   /// State of the zone settings for Email Routing.
   late final pulumi.Output<bool> enabled;
+
   /// The date and time the settings have been modified.
   late final pulumi.Output<String> modified;
+
   /// Domain of your zone.
   late final pulumi.Output<String?> name;
+
   /// Flag to check if the user skipped the configuration wizard.
   late final pulumi.Output<bool> skipWizard;
+
   /// Show the state of your account, and the type or configuration error.
   /// Available values: "ready", "unconfigured", "misconfigured", "misconfigured/locked", "unlocked".
   late final pulumi.Output<String> status;
+
   /// Deprecated. When supplied, the response shape differs from the documented default and is not modeled in generated SDKs. Do not rely on this parameter.
   late final pulumi.Output<String?> subdomain;
+
   /// Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules.
   late final pulumi.Output<bool> supportSubaddress;
+
   /// Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier)
   late final pulumi.Output<String> tag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -158,11 +168,11 @@ class EmailRoutingDns extends pulumi.CustomResource {
     EmailRoutingDnsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingDns:EmailRoutingDns',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailRoutingDns:EmailRoutingDns',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     created = registerOutput<String>('created');
     enabled = registerOutput<bool>('enabled');
     modified = registerOutput<String>('modified');
@@ -194,11 +204,11 @@ class EmailRoutingDns extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingDns:EmailRoutingDns',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailRoutingDns:EmailRoutingDns',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     created = registerOutput<String>('created');
     enabled = registerOutput<bool>('enabled');
     modified = registerOutput<String>('modified');
@@ -223,7 +233,7 @@ class EmailRoutingDns extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     enabled = registerOutput<bool>('enabled');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     skipWizard = registerOutput<bool>('skipWizard');
     status = registerOutput<String>('status');
     subdomain = registerOutput<String?>('subdomain');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_enterprise_knowledge_graph_args.dart';
 import 'get_enterprise_knowledge_graph_result.dart';
 
@@ -20,13 +21,16 @@ Future<GetEnterpriseKnowledgeGraphResult> getEnterpriseKnowledgeGraph(
   return GetEnterpriseKnowledgeGraphResult.fromMap(result);
 }
 
-pulumi.Output<GetEnterpriseKnowledgeGraphResult> getEnterpriseKnowledgeGraphOutput(
+pulumi.Output<GetEnterpriseKnowledgeGraphResult>
+getEnterpriseKnowledgeGraphOutput(
   GetEnterpriseKnowledgeGraphArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:enterpriseknowledgegraph:getEnterpriseKnowledgeGraph',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseKnowledgeGraphResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:enterpriseknowledgegraph:getEnterpriseKnowledgeGraph',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnterpriseKnowledgeGraphResult.fromMap);
 }

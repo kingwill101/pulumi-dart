@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The format of the file
-enum FileFormat implements pulumi.PulumiEnum<String> {
+enum FileFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCSV("CSV"),
   valueJSON("JSON"),
   valueUnspecified("Unspecified");
 
-  const FileFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FileFormat fromValue(String value) {
-    for (final item in FileFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FileFormat value: $value');
-  }
+  static FileFormat fromValue(String value) => switch (value) {
+    "CSV" => .valueCSV,
+    "JSON" => .valueJSON,
+    "Unspecified" => .valueUnspecified,
+    _ => throw ArgumentError('Unknown FileFormat value: $value'),
+  };
 }

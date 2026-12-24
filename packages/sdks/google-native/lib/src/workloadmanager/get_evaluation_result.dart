@@ -1,59 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_filter_response.dart';
 import 'resource_status_response.dart';
 
 /// Result data returned by getEvaluation.
-class GetEvaluationResult {
+class const GetEvaluationResult({
   /// [Output only] Create time stamp
-  final String? createTime;
+  final String? createTime,
+
   /// The Cloud Storage bucket name for custom rules.
-  final String? customRulesBucket;
+  final String? customRulesBucket,
+
   /// Description of the Evaluation
-  final String? description;
+  final String? description,
+
   /// Labels as key value pairs
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// name of resource names have the form 'projects/{project_id}/locations/{location_id}/evaluations/{evaluation_id}'
-  final String? name;
+  final String? name,
+
   /// annotations as key value pairs
-  final ResourceFilterResponse? resourceFilter;
+  final ResourceFilterResponse? resourceFilter,
+
   /// [Output only] The updated rule ids if exist.
-  final ResourceStatusResponse? resourceStatus;
+  final ResourceStatusResponse? resourceStatus,
+
   /// the name of the rule
-  final List<String>? ruleNames;
+  final List<String>? ruleNames,
+
   /// [Output only] The updated rule ids if exist.
-  final List<String>? ruleVersions;
+  final List<String>? ruleVersions,
+
   /// crontab format schedule for scheduled evaluation, currently only support the following schedule: "0 */1 * * *", "0 */6 * * *", "0 */12 * * *", "0 0 */1 * *", "0 0 */7 * *",
-  final String? schedule;
+  final String? schedule,
+
   /// [Output only] Update time stamp
-  final String? updateTime;
-
-  /// Creates a new [GetEvaluationResult].
-  /// [createTime] [Output only] Create time stamp
-  /// [customRulesBucket] The Cloud Storage bucket name for custom rules.
-  /// [description] Description of the Evaluation
-  /// [labels] Labels as key value pairs
-  /// [name] name of resource names have the form 'projects/{project_id}/locations/{location_id}/evaluations/{evaluation_id}'
-  /// [resourceFilter] annotations as key value pairs
-  /// [resourceStatus] [Output only] The updated rule ids if exist.
-  /// [ruleNames] the name of the rule
-  /// [ruleVersions] [Output only] The updated rule ids if exist.
-  /// [schedule] crontab format schedule for scheduled evaluation, currently only support the following schedule: "0 */1 * * *", "0 */6 * * *", "0 */12 * * *", "0 0 */1 * *", "0 0 */7 * *",
-  /// [updateTime] [Output only] Update time stamp
-  const GetEvaluationResult({
-    this.createTime,
-    this.customRulesBucket,
-    this.description,
-    this.labels,
-    this.name,
-    this.resourceFilter,
-    this.resourceStatus,
-    this.ruleNames,
-    this.ruleVersions,
-    this.schedule,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -70,19 +56,40 @@ class GetEvaluationResult {
     };
   }
 
-  factory GetEvaluationResult.fromMap(Map<String, dynamic> map) {
-    return GetEvaluationResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customRulesBucket: (() { final guardedValue = map['customRulesBucket']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceFilter: (() { final guardedValue = map['resourceFilter']; if (guardedValue == null) return null; return ResourceFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      resourceStatus: (() { final guardedValue = map['resourceStatus']; if (guardedValue == null) return null; return ResourceStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ruleNames: (() { final guardedValue = map['ruleNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      ruleVersions: (() { final guardedValue = map['ruleVersions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      customRulesBucket: pulumi.decodeOptional(
+        map['customRulesBucket'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceFilter: pulumi.decodeNullableObject(
+        map['resourceFilter'],
+        ResourceFilterResponse.fromMap,
+      ),
+      resourceStatus: pulumi.decodeNullableObject(
+        map['resourceStatus'],
+        ResourceStatusResponse.fromMap,
+      ),
+      ruleNames: pulumi.decodeOptional(
+        map['ruleNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ruleVersions: pulumi.decodeOptional(
+        map['ruleVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      schedule: pulumi.decodeOptional(map['schedule'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

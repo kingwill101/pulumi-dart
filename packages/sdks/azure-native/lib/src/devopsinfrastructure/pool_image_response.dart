@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class PoolImageResponse {
   /// List of aliases to reference the image by.
   final pulumi.Input<List<String>?>? aliases;
+
   /// The percentage of the buffer to be allocated to this image.
   final pulumi.Input<String?>? buffer;
+
   /// The ephemeral type of the image.
   final pulumi.Input<String?>? ephemeralType;
+
   /// The resource id of the image.
   final pulumi.Input<String?>? resourceId;
+
   /// The image to use from a well-known set of images made available to customers.
   final pulumi.Input<String?>? wellKnownImageName;
 
@@ -21,7 +25,7 @@ class PoolImageResponse {
   /// [ephemeralType] The ephemeral type of the image.
   /// [resourceId] The resource id of the image.
   /// [wellKnownImageName] The image to use from a well-known set of images made available to customers.
-  PoolImageResponse({
+  new({
     this.aliases,
     pulumi.Input<String?>? buffer,
     this.ephemeralType,
@@ -39,13 +43,25 @@ class PoolImageResponse {
     };
   }
 
-  factory PoolImageResponse.fromMap(Map<String, dynamic> map) {
-    return PoolImageResponse(
-      aliases: (() { final guardedValue = map['aliases']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      buffer: (() { final guardedValue = map['buffer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ephemeralType: (() { final guardedValue = map['ephemeralType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      wellKnownImageName: (() { final guardedValue = map['wellKnownImageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliases: pulumi.decodeOptionalInput(
+        map['aliases'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      buffer: pulumi.decodeOptionalInput(map['buffer'], pulumi.decodeString),
+      ephemeralType: pulumi.decodeOptionalInput(
+        map['ephemeralType'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      wellKnownImageName: pulumi.decodeOptionalInput(
+        map['wellKnownImageName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

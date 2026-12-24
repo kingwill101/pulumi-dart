@@ -1,32 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAccountAlias.
-class GetAccountAliasResult {
+class const GetAccountAliasResult({
   /// Alias associated with the AWS account.
-  final String? accountAlias;
+  final String? accountAlias,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-
-  /// Creates a new [GetAccountAliasResult].
-  /// [accountAlias] Alias associated with the AWS account.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  const GetAccountAliasResult({
-    this.accountAlias,
-    this.id,
-  });
-
+  final String? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountAlias': ?accountAlias,
-      'id': ?id,
-    };
+    return <String, dynamic>{'accountAlias': ?accountAlias, 'id': ?id};
   }
 
-  factory GetAccountAliasResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountAliasResult(
-      accountAlias: (() { final guardedValue = map['accountAlias']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountAlias: pulumi.decodeOptional(
+        map['accountAlias'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
     );
   }
 }

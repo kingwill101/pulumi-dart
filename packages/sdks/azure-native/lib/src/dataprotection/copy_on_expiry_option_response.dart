@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Copy on Expiry Option
-class CopyOnExpiryOptionResponse {
+class const CopyOnExpiryOptionResponse({
   /// Type of the specific object - used for deserializing
   /// Expected value is 'CopyOnExpiryOption'.
-  final pulumi.Input<String> objectType;
-
-  /// Creates a new [CopyOnExpiryOptionResponse].
-  /// [objectType] Type of the specific object - used for deserializing
-  const CopyOnExpiryOptionResponse({
-    required this.objectType,
-  });
-
+  required final pulumi.Input<String> objectType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectType': objectType,
-    };
+    return <String, dynamic>{'objectType': objectType};
   }
 
-  factory CopyOnExpiryOptionResponse.fromMap(Map<String, dynamic> map) {
-    return CopyOnExpiryOptionResponse(
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
     );
   }
 }

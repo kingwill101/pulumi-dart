@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for Azure Monitor based alerts
-class AzureMonitorAlertSettingsResponse {
-  final pulumi.Input<String?>? alertsForAllFailoverIssues;
-  final pulumi.Input<String?>? alertsForAllJobFailures;
-  final pulumi.Input<String?>? alertsForAllReplicationIssues;
-
-  /// Creates a new [AzureMonitorAlertSettingsResponse].
-  /// [alertsForAllFailoverIssues] Optional.
-  /// [alertsForAllJobFailures] Optional.
-  /// [alertsForAllReplicationIssues] Optional.
-  const AzureMonitorAlertSettingsResponse({
-    this.alertsForAllFailoverIssues,
-    this.alertsForAllJobFailures,
-    this.alertsForAllReplicationIssues,
-  });
-
+class const AzureMonitorAlertSettingsResponse({
+  final pulumi.Input<String?>? alertsForAllFailoverIssues,
+  final pulumi.Input<String?>? alertsForAllJobFailures,
+  final pulumi.Input<String?>? alertsForAllReplicationIssues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertsForAllFailoverIssues': ?alertsForAllFailoverIssues,
@@ -26,11 +16,20 @@ class AzureMonitorAlertSettingsResponse {
     };
   }
 
-  factory AzureMonitorAlertSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AzureMonitorAlertSettingsResponse(
-      alertsForAllFailoverIssues: (() { final guardedValue = map['alertsForAllFailoverIssues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      alertsForAllJobFailures: (() { final guardedValue = map['alertsForAllJobFailures']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      alertsForAllReplicationIssues: (() { final guardedValue = map['alertsForAllReplicationIssues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertsForAllFailoverIssues: pulumi.decodeOptionalInput(
+        map['alertsForAllFailoverIssues'],
+        pulumi.decodeString,
+      ),
+      alertsForAllJobFailures: pulumi.decodeOptionalInput(
+        map['alertsForAllJobFailures'],
+        pulumi.decodeString,
+      ),
+      alertsForAllReplicationIssues: pulumi.decodeOptionalInput(
+        map['alertsForAllReplicationIssues'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

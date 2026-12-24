@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum DeploymentStatus implements pulumi.PulumiEnum<String> {
+enum DeploymentStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cOMPLETED("COMPLETED"),
   eLIGIBLE("ELIGIBLE"),
   iNPROGRESS("IN_PROGRESS"),
   nOTELIGIBLE("NOT_ELIGIBLE"),
   pENDINGUPDATE("PENDING_UPDATE");
 
-  const DeploymentStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DeploymentStatus fromValue(String value) {
-    for (final item in DeploymentStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DeploymentStatus value: $value');
-  }
+  static DeploymentStatus fromValue(String value) => switch (value) {
+    "COMPLETED" => .cOMPLETED,
+    "ELIGIBLE" => .eLIGIBLE,
+    "IN_PROGRESS" => .iNPROGRESS,
+    "NOT_ELIGIBLE" => .nOTELIGIBLE,
+    "PENDING_UPDATE" => .pENDINGUPDATE,
+    _ => throw ArgumentError('Unknown DeploymentStatus value: $value'),
+  };
 }

@@ -1,16 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feed_details_amazon_sqs_settings_authentication.dart';
 
-class FeedDetailsAmazonSqsSettings {
+class const FeedDetailsAmazonSqsSettings({
   /// Account number of the owner of the queue.
-  final pulumi.Input<String?>? accountNumber;
+  final pulumi.Input<String?>? accountNumber,
+
   /// Amazon SQS auth.
   /// Structure is documented below.
-  final pulumi.Input<FeedDetailsAmazonSqsSettingsAuthentication?>? authentication;
+  final pulumi.Input<FeedDetailsAmazonSqsSettingsAuthentication?>?
+  authentication,
+
   /// Name of the queue.
-  final pulumi.Input<String?>? queue;
+  final pulumi.Input<String?>? queue,
+
   /// Possible values:
   /// US_EAST_1
   /// US_EAST_2
@@ -45,44 +50,44 @@ class FeedDetailsAmazonSqsSettings {
   /// EU_CENTRAL_2
   /// IL_CENTRAL_1
   /// ME_CENTRAL_1
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Possible values:
   /// SOURCE_DELETION_NEVER
   /// SOURCE_DELETION_ON_SUCCESS
   /// SOURCE_DELETION_ON_SUCCESS_FILES_ONLY
-  final pulumi.Input<String?>? sourceDeletionOption;
-
-  /// Creates a new [FeedDetailsAmazonSqsSettings].
-  /// [accountNumber] Account number of the owner of the queue.
-  /// [authentication] Amazon SQS auth.
-  /// [queue] Name of the queue.
-  /// [region] Possible values:
-  /// [sourceDeletionOption] Possible values:
-  const FeedDetailsAmazonSqsSettings({
-    this.accountNumber,
-    this.authentication,
-    this.queue,
-    this.region,
-    this.sourceDeletionOption,
-  });
-
+  final pulumi.Input<String?>? sourceDeletionOption,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountNumber': ?accountNumber,
-      'authentication': ?pulumi.Input.mapOptionalInputValue<FeedDetailsAmazonSqsSettingsAuthentication, Map<String, dynamic>>(authentication, (value) => value.toMap()),
+      'authentication':
+          ?pulumi.Input.mapOptionalInputValue<
+            FeedDetailsAmazonSqsSettingsAuthentication,
+            Map<String, dynamic>
+          >(authentication, (value) => value.toMap()),
       'queue': ?queue,
       'region': ?region,
       'sourceDeletionOption': ?sourceDeletionOption,
     };
   }
 
-  factory FeedDetailsAmazonSqsSettings.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsAmazonSqsSettings(
-      accountNumber: (() { final guardedValue = map['accountNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FeedDetailsAmazonSqsSettingsAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      queue: (() { final guardedValue = map['queue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceDeletionOption: (() { final guardedValue = map['sourceDeletionOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountNumber: pulumi.decodeOptionalInput(
+        map['accountNumber'],
+        pulumi.decodeString,
+      ),
+      authentication: pulumi.decodeOptionalObjectInput(
+        map['authentication'],
+        FeedDetailsAmazonSqsSettingsAuthentication.fromMap,
+      ),
+      queue: pulumi.decodeOptionalInput(map['queue'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sourceDeletionOption: pulumi.decodeOptionalInput(
+        map['sourceDeletionOption'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,52 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_rule_exclusion.dart';
 
 /// Defines a managed rule group override setting.
-class ManagedRuleOverride {
+class const ManagedRuleOverride({
   /// Describes the override action to be applied when rule matches.
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  final pulumi.Input<dynamic>? enabledState;
+  final pulumi.Input<dynamic>? enabledState,
+
   /// Describes the exclusions that are applied to this specific rule.
-  final pulumi.Input<List<ManagedRuleExclusion>?>? exclusions;
+  final pulumi.Input<List<ManagedRuleExclusion>?>? exclusions,
+
   /// Identifier for the managed rule.
-  final pulumi.Input<String> ruleId;
+  required final pulumi.Input<String> ruleId,
+
   /// Describes the override sensitivity to be applied when rule matches.
-  final pulumi.Input<dynamic>? sensitivity;
-
-  /// Creates a new [ManagedRuleOverride].
-  /// [action] Describes the override action to be applied when rule matches.
-  /// [enabledState] Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  /// [exclusions] Describes the exclusions that are applied to this specific rule.
-  /// [ruleId] Identifier for the managed rule.
-  /// [sensitivity] Describes the override sensitivity to be applied when rule matches.
-  const ManagedRuleOverride({
-    this.action,
-    this.enabledState,
-    this.exclusions,
-    required this.ruleId,
-    this.sensitivity,
-  });
-
+  final pulumi.Input<dynamic>? sensitivity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
       'enabledState': ?enabledState,
-      'exclusions': ?pulumi.Input.mapOptionalInputValue<List<ManagedRuleExclusion>, List<Map<String, dynamic>>>(exclusions, (value) => pulumi.Input.encodeList<ManagedRuleExclusion, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exclusions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ManagedRuleExclusion>,
+            List<Map<String, dynamic>>
+          >(
+            exclusions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ManagedRuleExclusion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'ruleId': ruleId,
       'sensitivity': ?sensitivity,
     };
   }
 
-  factory ManagedRuleOverride.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleOverride(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enabledState: (() { final guardedValue = map['enabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      exclusions: (() { final guardedValue = map['exclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ManagedRuleExclusion>(guardedValue, (value) => ManagedRuleExclusion.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-      sensitivity: (() { final guardedValue = map['sensitivity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      enabledState: pulumi.decodeOptionalInput(
+        map['enabledState'],
+        (value) => value,
+      ),
+      exclusions: pulumi.decodeOptionalInput(
+        map['exclusions'],
+        (value) => pulumi.decodeObjectList(value, ManagedRuleExclusion.fromMap),
+      ),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
+      sensitivity: pulumi.decodeOptionalInput(
+        map['sensitivity'],
+        (value) => value,
+      ),
     );
   }
 }

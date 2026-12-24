@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntentFollowupIntentInfo {
+class const IntentFollowupIntentInfo({
   /// The unique identifier of the followup intent.
   /// Format: projects/&lt;Project ID&gt;/agent/intents/&lt;Intent ID&gt;.
-  final pulumi.Input<String?>? followupIntentName;
+  final pulumi.Input<String?>? followupIntentName,
+
   /// The unique identifier of the parent intent in the chain of followup intents.
   /// Format: projects/&lt;Project ID&gt;/agent/intents/&lt;Intent ID&gt;.
-  final pulumi.Input<String?>? parentFollowupIntentName;
-
-  /// Creates a new [IntentFollowupIntentInfo].
-  /// [followupIntentName] The unique identifier of the followup intent.
-  /// [parentFollowupIntentName] The unique identifier of the parent intent in the chain of followup intents.
-  const IntentFollowupIntentInfo({
-    this.followupIntentName,
-    this.parentFollowupIntentName,
-  });
-
+  final pulumi.Input<String?>? parentFollowupIntentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'followupIntentName': ?followupIntentName,
@@ -25,10 +18,16 @@ class IntentFollowupIntentInfo {
     };
   }
 
-  factory IntentFollowupIntentInfo.fromMap(Map<String, dynamic> map) {
-    return IntentFollowupIntentInfo(
-      followupIntentName: (() { final guardedValue = map['followupIntentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parentFollowupIntentName: (() { final guardedValue = map['parentFollowupIntentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      followupIntentName: pulumi.decodeOptionalInput(
+        map['followupIntentName'],
+        pulumi.decodeString,
+      ),
+      parentFollowupIntentName: pulumi.decodeOptionalInput(
+        map['parentFollowupIntentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

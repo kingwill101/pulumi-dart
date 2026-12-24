@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitor_args.dart';
 import 'monitor_environment_property.dart';
 import 'monitor_identity.dart';
@@ -314,23 +315,33 @@ import 'monitor_user.dart';
 /// ```
 class Monitor extends pulumi.CustomResource {
   /// Properties of the Dynatrace environment. An `environmentProperties` block as defined below.
-  late final pulumi.Output<List<MonitorEnvironmentProperty>?> environmentProperties;
+  late final pulumi.Output<List<MonitorEnvironmentProperty>?>
+  environmentProperties;
+
   /// The kind of managed identity assigned to this resource. A `identity` block as defined below.
   late final pulumi.Output<MonitorIdentity> identity;
+
   /// The Azure Region where the Dynatrace monitor should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Flag specifying the Marketplace Subscription Status of the resource. If payment is not made in time, the resource will go in Suspended state. Possible values are `Active` and `Suspended`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> marketplaceSubscription;
+
   /// Flag specifying if the resource monitoring is enabled or disabled. Default is `true`. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> monitoringEnabled;
+
   /// Name of the Dynatrace monitor. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Billing plan information. A `plan` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<MonitorPlan> plan;
+
   /// The name of the Resource Group where the Dynatrace monitor should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// User's information. A `user` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<MonitorUser> user;
 
@@ -343,21 +354,44 @@ class Monitor extends pulumi.CustomResource {
     MonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dynatrace/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>('environmentProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorEnvironmentProperty>(guardedValue, (value) => MonitorEnvironmentProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<MonitorIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:dynatrace/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>(
+      'environmentProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorEnvironmentProperty.fromMap),
+      ),
+    );
+    identity = registerOutput<MonitorIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     marketplaceSubscription = registerOutput<String>('marketplaceSubscription');
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
     this.name = registerOutput<String>('name');
-    plan = registerOutput<MonitorPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<MonitorPlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 
   /// Gets an existing [Monitor] resource's state with the given [name] and [id].
@@ -379,21 +413,44 @@ class Monitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dynatrace/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>('environmentProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorEnvironmentProperty>(guardedValue, (value) => MonitorEnvironmentProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<MonitorIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:dynatrace/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>(
+      'environmentProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorEnvironmentProperty.fromMap),
+      ),
+    );
+    identity = registerOutput<MonitorIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     marketplaceSubscription = registerOutput<String>('marketplaceSubscription');
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
     this.name = registerOutput<String>('name');
-    plan = registerOutput<MonitorPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<MonitorPlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Monitor] resource.
@@ -405,15 +462,38 @@ class Monitor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>('environmentProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorEnvironmentProperty>(guardedValue, (value) => MonitorEnvironmentProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<MonitorIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    environmentProperties = registerOutput<List<MonitorEnvironmentProperty>?>(
+      'environmentProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorEnvironmentProperty.fromMap),
+      ),
+    );
+    identity = registerOutput<MonitorIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     marketplaceSubscription = registerOutput<String>('marketplaceSubscription');
     monitoringEnabled = registerOutput<bool?>('monitoringEnabled');
-    this.name = registerOutput<String>('name');
-    plan = registerOutput<MonitorPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    plan = registerOutput<MonitorPlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    user = registerOutput<MonitorUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    user = registerOutput<MonitorUser>(
+      'user',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MonitorUser.fromMap),
+    );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies current state of tabs.
-class TabStateResponse {
+class const TabStateResponse({
   /// Current tab.
-  final pulumi.Input<String?>? currentTab;
+  final pulumi.Input<String?>? currentTab,
+
   /// visited tabs.
-  final pulumi.Input<List<String>?>? visitedTabs;
-
-  /// Creates a new [TabStateResponse].
-  /// [currentTab] Current tab.
-  /// [visitedTabs] visited tabs.
-  const TabStateResponse({
-    this.currentTab,
-    this.visitedTabs,
-  });
-
+  final pulumi.Input<List<String>?>? visitedTabs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentTab': ?currentTab,
@@ -24,10 +17,16 @@ class TabStateResponse {
     };
   }
 
-  factory TabStateResponse.fromMap(Map<String, dynamic> map) {
-    return TabStateResponse(
-      currentTab: (() { final guardedValue = map['currentTab']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visitedTabs: (() { final guardedValue = map['visitedTabs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentTab: pulumi.decodeOptionalInput(
+        map['currentTab'],
+        pulumi.decodeString,
+      ),
+      visitedTabs: pulumi.decodeOptionalInput(
+        map['visitedTabs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

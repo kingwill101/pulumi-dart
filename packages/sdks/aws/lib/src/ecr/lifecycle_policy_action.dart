@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LifecyclePolicyAction {
+class const LifecyclePolicyAction({
   /// The storage class to transition the image to. Required when 'type' is 'transition'. 'archive' is the only supported value.
-  final pulumi.Input<String?>? targetStorageClass;
+  final pulumi.Input<String?>? targetStorageClass,
+
   /// The type of action to take. Either 'expire' or 'transition'.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [LifecyclePolicyAction].
-  /// [targetStorageClass] The storage class to transition the image to. Required when 'type' is 'transition'. 'archive' is the only supported value.
-  /// [type] The type of action to take. Either 'expire' or 'transition'.
-  const LifecyclePolicyAction({
-    this.targetStorageClass,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetStorageClass': ?targetStorageClass,
@@ -23,10 +16,13 @@ class LifecyclePolicyAction {
     };
   }
 
-  factory LifecyclePolicyAction.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyAction(
-      targetStorageClass: (() { final guardedValue = map['targetStorageClass']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetStorageClass: pulumi.decodeOptionalInput(
+        map['targetStorageClass'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

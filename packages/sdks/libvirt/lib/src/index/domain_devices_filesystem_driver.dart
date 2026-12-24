@@ -2,48 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesFilesystemDriver {
+class const DomainDevicesFilesystemDriver({
   /// Enables or disables Address Translation Services (ATS) for the filesystem driver.
-  final pulumi.Input<String?>? ats;
+  final pulumi.Input<String?>? ats,
+
   /// Sets the format type for the filesystem handled by the driver.
-  final pulumi.Input<String?>? format;
+  final pulumi.Input<String?>? format,
+
   /// Indicates whether the I/O Memory Management Unit (IOMMU) is enabled for the filesystem driver.
-  final pulumi.Input<String?>? iommu;
+  final pulumi.Input<String?>? iommu,
+
   /// Configures the name of the driver for the filesystem.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Determines whether the filesystem driver uses packed operations.
-  final pulumi.Input<String?>? packed;
+  final pulumi.Input<String?>? packed,
+
   /// Enables page per virtqueue settings for the filesystem driver.
-  final pulumi.Input<String?>? pagePerVq;
+  final pulumi.Input<String?>? pagePerVq,
+
   /// Configures the queue settings for the filesystem driver.
-  final pulumi.Input<double?>? queue;
+  final pulumi.Input<double?>? queue,
+
   /// Specifies the type of the filesystem driver being used.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Sets the write policy for the filesystem driver.
-  final pulumi.Input<String?>? wrPolicy;
-
-  /// Creates a new [DomainDevicesFilesystemDriver].
-  /// [ats] Enables or disables Address Translation Services (ATS) for the filesystem driver.
-  /// [format] Sets the format type for the filesystem handled by the driver.
-  /// [iommu] Indicates whether the I/O Memory Management Unit (IOMMU) is enabled for the filesystem driver.
-  /// [name] Configures the name of the driver for the filesystem.
-  /// [packed] Determines whether the filesystem driver uses packed operations.
-  /// [pagePerVq] Enables page per virtqueue settings for the filesystem driver.
-  /// [queue] Configures the queue settings for the filesystem driver.
-  /// [type] Specifies the type of the filesystem driver being used.
-  /// [wrPolicy] Sets the write policy for the filesystem driver.
-  const DomainDevicesFilesystemDriver({
-    this.ats,
-    this.format,
-    this.iommu,
-    this.name,
-    this.packed,
-    this.pagePerVq,
-    this.queue,
-    this.type,
-    this.wrPolicy,
-  });
-
+  final pulumi.Input<String?>? wrPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ats': ?ats,
@@ -58,17 +44,23 @@ class DomainDevicesFilesystemDriver {
     };
   }
 
-  factory DomainDevicesFilesystemDriver.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesFilesystemDriver(
-      ats: (() { final guardedValue = map['ats']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iommu: (() { final guardedValue = map['iommu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      packed: (() { final guardedValue = map['packed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pagePerVq: (() { final guardedValue = map['pagePerVq']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queue: (() { final guardedValue = map['queue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      wrPolicy: (() { final guardedValue = map['wrPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ats: pulumi.decodeOptionalInput(map['ats'], pulumi.decodeString),
+      format: pulumi.decodeOptionalInput(map['format'], pulumi.decodeString),
+      iommu: pulumi.decodeOptionalInput(map['iommu'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      packed: pulumi.decodeOptionalInput(map['packed'], pulumi.decodeString),
+      pagePerVq: pulumi.decodeOptionalInput(
+        map['pagePerVq'],
+        pulumi.decodeString,
+      ),
+      queue: pulumi.decodeOptionalInput(map['queue'], pulumi.decodeNumber),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      wrPolicy: pulumi.decodeOptionalInput(
+        map['wrPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TenantResourceAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_tenant_resource_association_tenant_resource_association_args_doc}
-class TenantResourceAssociationArgs {
+class const TenantResourceAssociationArgs({
   /// AWS region for SESv2 operations. If not specified, the default provider region is used.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the SES resource to associate with the tenant.
-  final pulumi.Input<String> resourceArn;
+  required final pulumi.Input<String> resourceArn,
+
   /// Name of SES Tenant.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> tenantName;
-
-  /// Creates a new [TenantResourceAssociationArgs].
-  /// [region] AWS region for SESv2 operations. If not specified, the default provider region is used.
-  /// [resourceArn] ARN of the SES resource to associate with the tenant.
-  /// [tenantName] Name of SES Tenant.
-  const TenantResourceAssociationArgs({
-    this.region,
-    required this.resourceArn,
-    required this.tenantName,
-  });
-
+  required final pulumi.Input<String> tenantName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -34,11 +26,11 @@ class TenantResourceAssociationArgs {
     };
   }
 
-  factory TenantResourceAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return TenantResourceAssociationArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
-      tenantName: pulumi.Input.fromValue(map['tenantName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
+      tenantName: pulumi.decodeInput(map['tenantName'], pulumi.decodeString),
     );
   }
 }

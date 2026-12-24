@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Automation key which is used to register a DSC Node
-class KeyResponse {
+class const KeyResponse({
   /// Automation key name.
-  final pulumi.Input<String> keyName;
+  required final pulumi.Input<String> keyName,
+
   /// Automation key permissions.
-  final pulumi.Input<String> permissions;
+  required final pulumi.Input<String> permissions,
+
   /// Value of the Automation Key used for registration.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [KeyResponse].
-  /// [keyName] Automation key name.
-  /// [permissions] Automation key permissions.
-  /// [value] Value of the Automation Key used for registration.
-  const KeyResponse({
-    required this.keyName,
-    required this.permissions,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': keyName,
@@ -29,11 +21,11 @@ class KeyResponse {
     };
   }
 
-  factory KeyResponse.fromMap(Map<String, dynamic> map) {
-    return KeyResponse(
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
-      permissions: pulumi.Input.fromValue(map['permissions'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
+      permissions: pulumi.decodeInput(map['permissions'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

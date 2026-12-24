@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentResourcePool.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_deployment_resource_pool_aiplatform_v1beta1_args_doc}
-class GetDeploymentResourcePoolAiplatformV1beta1Args {
-  final pulumi.Input<String> deploymentResourcePoolId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDeploymentResourcePoolAiplatformV1beta1Args].
-  /// [deploymentResourcePoolId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDeploymentResourcePoolAiplatformV1beta1Args({
-    required this.deploymentResourcePoolId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDeploymentResourcePoolAiplatformV1beta1Args({
+  required final pulumi.Input<String> deploymentResourcePoolId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentResourcePoolId': deploymentResourcePoolId,
@@ -29,11 +19,14 @@ class GetDeploymentResourcePoolAiplatformV1beta1Args {
     };
   }
 
-  factory GetDeploymentResourcePoolAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentResourcePoolAiplatformV1beta1Args(
-      deploymentResourcePoolId: pulumi.Input.fromValue(map['deploymentResourcePoolId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentResourcePoolId: pulumi.decodeInput(
+        map['deploymentResourcePoolId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

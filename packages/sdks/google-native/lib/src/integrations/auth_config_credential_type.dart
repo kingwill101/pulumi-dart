@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credential type of the encrypted credential.
-enum AuthConfigCredentialType implements pulumi.PulumiEnum<String> {
+enum AuthConfigCredentialType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   credentialTypeUnspecified("CREDENTIAL_TYPE_UNSPECIFIED"),
   usernameAndPassword("USERNAME_AND_PASSWORD"),
   apiKey("API_KEY"),
@@ -15,16 +16,19 @@ enum AuthConfigCredentialType implements pulumi.PulumiEnum<String> {
   clientCertificateOnly("CLIENT_CERTIFICATE_ONLY"),
   oidcToken("OIDC_TOKEN");
 
-  const AuthConfigCredentialType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthConfigCredentialType fromValue(String value) {
-    for (final item in AuthConfigCredentialType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthConfigCredentialType value: $value');
-  }
+  static AuthConfigCredentialType fromValue(String value) => switch (value) {
+    "CREDENTIAL_TYPE_UNSPECIFIED" => .credentialTypeUnspecified,
+    "USERNAME_AND_PASSWORD" => .usernameAndPassword,
+    "API_KEY" => .apiKey,
+    "OAUTH2_AUTHORIZATION_CODE" => .oauth2AuthorizationCode,
+    "OAUTH2_IMPLICIT" => .oauth2Implicit,
+    "OAUTH2_CLIENT_CREDENTIALS" => .oauth2ClientCredentials,
+    "OAUTH2_RESOURCE_OWNER_CREDENTIALS" => .oauth2ResourceOwnerCredentials,
+    "JWT" => .jwt,
+    "AUTH_TOKEN" => .authToken,
+    "SERVICE_ACCOUNT" => .serviceAccount,
+    "CLIENT_CERTIFICATE_ONLY" => .clientCertificateOnly,
+    "OIDC_TOKEN" => .oidcToken,
+    _ => throw ArgumentError('Unknown AuthConfigCredentialType value: $value'),
+  };
 }

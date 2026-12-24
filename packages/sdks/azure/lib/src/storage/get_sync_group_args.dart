@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSyncGroup.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_sync_group_get_sync_group_args_doc}
-class GetSyncGroupArgs {
+class const GetSyncGroupArgs({
   /// The name of this Storage Sync Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource ID of the Storage Sync where this Storage Sync Group is.
-  final pulumi.Input<String> storageSyncId;
-
-  /// Creates a new [GetSyncGroupArgs].
-  /// [name] The name of this Storage Sync Group.
-  /// [storageSyncId] The resource ID of the Storage Sync where this Storage Sync Group is.
-  const GetSyncGroupArgs({
-    required this.name,
-    required this.storageSyncId,
-  });
-
+  required final pulumi.Input<String> storageSyncId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'storageSyncId': storageSyncId,
-    };
+    return <String, dynamic>{'name': name, 'storageSyncId': storageSyncId};
   }
 
-  factory GetSyncGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSyncGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      storageSyncId: pulumi.Input.fromValue(map['storageSyncId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      storageSyncId: pulumi.decodeInput(
+        map['storageSyncId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

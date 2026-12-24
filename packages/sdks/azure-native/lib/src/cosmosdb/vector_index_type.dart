@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The index type of the vector. Currently, flat, diskANN, and quantizedFlat are supported.
-enum VectorIndexType implements pulumi.PulumiEnum<String> {
+enum VectorIndexType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFlat("flat"),
   valueDiskANN("diskANN"),
   valueQuantizedFlat("quantizedFlat");
 
-  const VectorIndexType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VectorIndexType fromValue(String value) {
-    for (final item in VectorIndexType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VectorIndexType value: $value');
-  }
+  static VectorIndexType fromValue(String value) => switch (value) {
+    "flat" => .valueFlat,
+    "diskANN" => .valueDiskANN,
+    "quantizedFlat" => .valueQuantizedFlat,
+    _ => throw ArgumentError('Unknown VectorIndexType value: $value'),
+  };
 }

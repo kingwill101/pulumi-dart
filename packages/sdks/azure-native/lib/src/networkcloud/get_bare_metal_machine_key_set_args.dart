@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBareMetalMachineKeySet.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_bare_metal_machine_key_set_args_doc}
-class GetBareMetalMachineKeySetArgs {
+class const GetBareMetalMachineKeySetArgs({
   /// The name of the bare metal machine key set.
-  final pulumi.Input<String> bareMetalMachineKeySetName;
+  required final pulumi.Input<String> bareMetalMachineKeySetName,
+
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBareMetalMachineKeySetArgs].
-  /// [bareMetalMachineKeySetName] The name of the bare metal machine key set.
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBareMetalMachineKeySetArgs({
-    required this.bareMetalMachineKeySetName,
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bareMetalMachineKeySetName': bareMetalMachineKeySetName,
@@ -32,11 +24,17 @@ class GetBareMetalMachineKeySetArgs {
     };
   }
 
-  factory GetBareMetalMachineKeySetArgs.fromMap(Map<String, dynamic> map) {
-    return GetBareMetalMachineKeySetArgs(
-      bareMetalMachineKeySetName: pulumi.Input.fromValue(map['bareMetalMachineKeySetName'] as String),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bareMetalMachineKeySetName: pulumi.decodeInput(
+        map['bareMetalMachineKeySetName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReplicatorReplicationInfoListTopicReplicationStartingPosition {
+class const ReplicatorReplicationInfoListTopicReplicationStartingPosition({
   /// Type of replication starting position. Supports `LATEST` and `EARLIEST`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ReplicatorReplicationInfoListTopicReplicationStartingPosition].
-  /// [type] Type of replication starting position. Supports `LATEST` and `EARLIEST`.
-  const ReplicatorReplicationInfoListTopicReplicationStartingPosition({
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory ReplicatorReplicationInfoListTopicReplicationStartingPosition.fromMap(Map<String, dynamic> map) {
-    return ReplicatorReplicationInfoListTopicReplicationStartingPosition(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

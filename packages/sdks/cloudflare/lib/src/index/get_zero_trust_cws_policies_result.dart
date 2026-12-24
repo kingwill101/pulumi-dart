@@ -2,50 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCwsPoliciesResult {
-  final pulumi.Input<String> createdAt;
+class const GetZeroTrustCwsPoliciesResult({
+  required final pulumi.Input<String> createdAt,
+
   /// Optional free-form description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Non-function rule declared in rego*source. Evaluation uses data.\n\n*path&gt;.\n\n.
-  final pulumi.Input<String> entrypoint;
+  required final pulumi.Input<String> entrypoint,
+
   /// Filter expression that determines whether this policy applies. Maximum 4096 UTF-8 bytes.
-  final pulumi.Input<String> filter;
+  required final pulumi.Input<String> filter,
+
   /// Server-assigned UUID
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Human-readable name; unique per account
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Dotted path derived from rego_source. Begins with policy. and is unique per account.
-  final pulumi.Input<String> packagePath;
+  required final pulumi.Input<String> packagePath,
+
   /// Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes.
-  final pulumi.Input<String> regoSource;
+  required final pulumi.Input<String> regoSource,
+
   /// Tags attached to this policy
-  final pulumi.Input<Map<String, String>> tags;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetZeroTrustCwsPoliciesResult].
-  /// [createdAt] Required.
-  /// [description] Optional free-form description.
-  /// [entrypoint] Non-function rule declared in rego*source. Evaluation uses data.\n\n*path&gt;.\n\n.
-  /// [filter] Filter expression that determines whether this policy applies. Maximum 4096 UTF-8 bytes.
-  /// [id] Server-assigned UUID
-  /// [name] Human-readable name; unique per account
-  /// [packagePath] Dotted path derived from rego_source. Begins with policy. and is unique per account.
-  /// [regoSource] Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes.
-  /// [tags] Tags attached to this policy
-  /// [updatedAt] Required.
-  const GetZeroTrustCwsPoliciesResult({
-    required this.createdAt,
-    required this.description,
-    required this.entrypoint,
-    required this.filter,
-    required this.id,
-    required this.name,
-    required this.packagePath,
-    required this.regoSource,
-    required this.tags,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<Map<String, String>> tags,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -61,18 +45,21 @@ class GetZeroTrustCwsPoliciesResult {
     };
   }
 
-  factory GetZeroTrustCwsPoliciesResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsPoliciesResult(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      entrypoint: pulumi.Input.fromValue(map['entrypoint'] as String),
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      packagePath: pulumi.Input.fromValue(map['packagePath'] as String),
-      regoSource: pulumi.Input.fromValue(map['regoSource'] as String),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      entrypoint: pulumi.decodeInput(map['entrypoint'], pulumi.decodeString),
+      filter: pulumi.decodeInput(map['filter'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      packagePath: pulumi.decodeInput(map['packagePath'], pulumi.decodeString),
+      regoSource: pulumi.decodeInput(map['regoSource'], pulumi.decodeString),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

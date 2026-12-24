@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enumeration of identity types, from the perspective of management.
-enum IdentityManagementType implements pulumi.PulumiEnum<String> {
+enum IdentityManagementType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   system("System"),
   user("User"),
   none("None");
 
-  const IdentityManagementType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityManagementType fromValue(String value) {
-    for (final item in IdentityManagementType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityManagementType value: $value');
-  }
+  static IdentityManagementType fromValue(String value) => switch (value) {
+    "System" => .system,
+    "User" => .user,
+    "None" => .none,
+    _ => throw ArgumentError('Unknown IdentityManagementType value: $value'),
+  };
 }

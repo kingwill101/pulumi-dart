@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'language_model_args.dart';
 import 'language_model_input_data_config.dart';
 import 'language_model_state.dart';
@@ -555,18 +556,24 @@ import 'language_model_state.dart';
 class LanguageModel extends pulumi.CustomResource {
   /// ARN of the LanguageModel.
   late final pulumi.Output<String> arn;
+
   /// Name of reference base model.
   late final pulumi.Output<String> baseModelName;
+
   /// Input data configuration for the LanguageModel. See `inputDataConfig` Block for details.
   late final pulumi.Output<LanguageModelInputDataConfig> inputDataConfig;
+
   /// Language code you selected for your language model. Refer to the [supported languages](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html) page for accepted codes.
   late final pulumi.Output<String> languageCode;
+
   /// Model name.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> modelName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the LanguageModel. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -580,19 +587,37 @@ class LanguageModel extends pulumi.CustomResource {
     LanguageModelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/languageModel:LanguageModel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:transcribe/languageModel:LanguageModel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     baseModelName = registerOutput<String>('baseModelName');
-    inputDataConfig = registerOutput<LanguageModelInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LanguageModelInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<LanguageModelInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LanguageModelInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelName = registerOutput<String>('modelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LanguageModel] resource's state with the given [name] and [id].
@@ -614,19 +639,37 @@ class LanguageModel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/languageModel:LanguageModel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transcribe/languageModel:LanguageModel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     baseModelName = registerOutput<String>('baseModelName');
-    inputDataConfig = registerOutput<LanguageModelInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LanguageModelInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<LanguageModelInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LanguageModelInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelName = registerOutput<String>('modelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LanguageModel] resource.
@@ -640,11 +683,29 @@ class LanguageModel extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     baseModelName = registerOutput<String>('baseModelName');
-    inputDataConfig = registerOutput<LanguageModelInputDataConfig>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LanguageModelInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputDataConfig = registerOutput<LanguageModelInputDataConfig>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LanguageModelInputDataConfig.fromMap,
+      ),
+    );
     languageCode = registerOutput<String>('languageCode');
     modelName = registerOutput<String>('modelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

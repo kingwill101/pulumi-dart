@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TargetGroupConfigHealthCheckMatcher {
+class const TargetGroupConfigHealthCheckMatcher({
   /// HTTP codes to use when checking for a successful response from a target.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TargetGroupConfigHealthCheckMatcher].
-  /// [value] HTTP codes to use when checking for a successful response from a target.
-  const TargetGroupConfigHealthCheckMatcher({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory TargetGroupConfigHealthCheckMatcher.fromMap(Map<String, dynamic> map) {
-    return TargetGroupConfigHealthCheckMatcher(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

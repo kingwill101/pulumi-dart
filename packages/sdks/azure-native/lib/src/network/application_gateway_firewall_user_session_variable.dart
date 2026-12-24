@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User Session clause variable.
-enum ApplicationGatewayFirewallUserSessionVariable implements pulumi.PulumiEnum<String> {
+enum ApplicationGatewayFirewallUserSessionVariable(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueClientAddr("ClientAddr"),
   valueGeoLocation("GeoLocation"),
   valueNone("None");
 
-  const ApplicationGatewayFirewallUserSessionVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApplicationGatewayFirewallUserSessionVariable fromValue(String value) {
-    for (final item in ApplicationGatewayFirewallUserSessionVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApplicationGatewayFirewallUserSessionVariable value: $value');
-  }
+  static ApplicationGatewayFirewallUserSessionVariable fromValue(
+    String value,
+  ) => switch (value) {
+    "ClientAddr" => .valueClientAddr,
+    "GeoLocation" => .valueGeoLocation,
+    "None" => .valueNone,
+    _ => throw ArgumentError(
+      'Unknown ApplicationGatewayFirewallUserSessionVariable value: $value',
+    ),
+  };
 }

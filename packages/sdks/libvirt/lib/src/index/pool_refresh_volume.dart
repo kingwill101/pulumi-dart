@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolRefreshVolume {
+class const PoolRefreshVolume({
   /// Defines how allocation amounts are calculated during the refresh operation for the volume.
-  final pulumi.Input<String> allocation;
-
-  /// Creates a new [PoolRefreshVolume].
-  /// [allocation] Defines how allocation amounts are calculated during the refresh operation for the volume.
-  const PoolRefreshVolume({
-    required this.allocation,
-  });
-
+  required final pulumi.Input<String> allocation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allocation': allocation,
-    };
+    return <String, dynamic>{'allocation': allocation};
   }
 
-  factory PoolRefreshVolume.fromMap(Map<String, dynamic> map) {
-    return PoolRefreshVolume(
-      allocation: pulumi.Input.fromValue(map['allocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocation: pulumi.decodeInput(map['allocation'], pulumi.decodeString),
     );
   }
 }

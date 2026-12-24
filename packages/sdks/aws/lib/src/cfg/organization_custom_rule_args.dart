@@ -6,60 +6,43 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrganizationCustomRule.
 /// {@endtemplate}
 /// {@macro pulumi_cfg_organization_custom_rule_organization_custom_rule_args_doc}
-class OrganizationCustomRuleArgs {
+class const OrganizationCustomRuleArgs({
   /// Description of the rule
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// List of AWS account identifiers to exclude from the rule
-  final pulumi.Input<List<String>?>? excludedAccounts;
+  final pulumi.Input<List<String>?>? excludedAccounts,
+
   /// A string in JSON format that is passed to the AWS Config Rule Lambda Function
-  final pulumi.Input<String?>? inputParameters;
+  final pulumi.Input<String?>? inputParameters,
+
   /// ARN of the rule Lambda Function
-  final pulumi.Input<String> lambdaFunctionArn;
+  required final pulumi.Input<String> lambdaFunctionArn,
+
   /// The maximum frequency with which AWS Config runs evaluations for a rule, if the rule is triggered at a periodic frequency. Defaults to `TwentyFour_Hours` for periodic frequency triggered rules. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, or `TwentyFour_Hours`.
-  final pulumi.Input<String?>? maximumExecutionFrequency;
+  final pulumi.Input<String?>? maximumExecutionFrequency,
+
   /// The name of the rule
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier of the AWS resource to evaluate
-  final pulumi.Input<String?>? resourceIdScope;
+  final pulumi.Input<String?>? resourceIdScope,
+
   /// List of types of AWS resources to evaluate
-  final pulumi.Input<List<String>?>? resourceTypesScopes;
+  final pulumi.Input<List<String>?>? resourceTypesScopes,
+
   /// Tag key of AWS resources to evaluate
-  final pulumi.Input<String?>? tagKeyScope;
+  final pulumi.Input<String?>? tagKeyScope,
+
   /// Tag value of AWS resources to evaluate
-  final pulumi.Input<String?>? tagValueScope;
+  final pulumi.Input<String?>? tagValueScope,
+
   /// List of notification types that trigger AWS Config to run an evaluation for the rule. Valid values: `ConfigurationItemChangeNotification`, `OversizedConfigurationItemChangeNotification`, and `ScheduledNotification`
-  final pulumi.Input<List<String>> triggerTypes;
-
-  /// Creates a new [OrganizationCustomRuleArgs].
-  /// [description] Description of the rule
-  /// [excludedAccounts] List of AWS account identifiers to exclude from the rule
-  /// [inputParameters] A string in JSON format that is passed to the AWS Config Rule Lambda Function
-  /// [lambdaFunctionArn] ARN of the rule Lambda Function
-  /// [maximumExecutionFrequency] The maximum frequency with which AWS Config runs evaluations for a rule, if the rule is triggered at a periodic frequency. Defaults to `TwentyFour_Hours` for periodic frequency triggered rules. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, or `TwentyFour_Hours`.
-  /// [name] The name of the rule
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceIdScope] Identifier of the AWS resource to evaluate
-  /// [resourceTypesScopes] List of types of AWS resources to evaluate
-  /// [tagKeyScope] Tag key of AWS resources to evaluate
-  /// [tagValueScope] Tag value of AWS resources to evaluate
-  /// [triggerTypes] List of notification types that trigger AWS Config to run an evaluation for the rule. Valid values: `ConfigurationItemChangeNotification`, `OversizedConfigurationItemChangeNotification`, and `ScheduledNotification`
-  const OrganizationCustomRuleArgs({
-    this.description,
-    this.excludedAccounts,
-    this.inputParameters,
-    required this.lambdaFunctionArn,
-    this.maximumExecutionFrequency,
-    this.name,
-    this.region,
-    this.resourceIdScope,
-    this.resourceTypesScopes,
-    this.tagKeyScope,
-    this.tagValueScope,
-    required this.triggerTypes,
-  });
-
+  required final pulumi.Input<List<String>> triggerTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -77,20 +60,50 @@ class OrganizationCustomRuleArgs {
     };
   }
 
-  factory OrganizationCustomRuleArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationCustomRuleArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludedAccounts: (() { final guardedValue = map['excludedAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      inputParameters: (() { final guardedValue = map['inputParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lambdaFunctionArn: pulumi.Input.fromValue(map['lambdaFunctionArn'] as String),
-      maximumExecutionFrequency: (() { final guardedValue = map['maximumExecutionFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceIdScope: (() { final guardedValue = map['resourceIdScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceTypesScopes: (() { final guardedValue = map['resourceTypesScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tagKeyScope: (() { final guardedValue = map['tagKeyScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tagValueScope: (() { final guardedValue = map['tagValueScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerTypes: pulumi.Input.fromValue((map['triggerTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      excludedAccounts: pulumi.decodeOptionalInput(
+        map['excludedAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      inputParameters: pulumi.decodeOptionalInput(
+        map['inputParameters'],
+        pulumi.decodeString,
+      ),
+      lambdaFunctionArn: pulumi.decodeInput(
+        map['lambdaFunctionArn'],
+        pulumi.decodeString,
+      ),
+      maximumExecutionFrequency: pulumi.decodeOptionalInput(
+        map['maximumExecutionFrequency'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceIdScope: pulumi.decodeOptionalInput(
+        map['resourceIdScope'],
+        pulumi.decodeString,
+      ),
+      resourceTypesScopes: pulumi.decodeOptionalInput(
+        map['resourceTypesScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tagKeyScope: pulumi.decodeOptionalInput(
+        map['tagKeyScope'],
+        pulumi.decodeString,
+      ),
+      tagValueScope: pulumi.decodeOptionalInput(
+        map['tagValueScope'],
+        pulumi.decodeString,
+      ),
+      triggerTypes: pulumi.decodeInput(
+        map['triggerTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

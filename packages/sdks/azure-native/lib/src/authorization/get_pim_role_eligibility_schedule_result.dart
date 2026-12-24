@@ -1,100 +1,77 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'expanded_properties_response.dart';
 import 'role_eligibility_schedule_request_properties_response_schedule_info.dart';
 import 'role_eligibility_schedule_request_properties_response_ticket_info.dart';
 
 /// Result data returned by getPimRoleEligibilitySchedule.
-class GetPimRoleEligibilityScheduleResult {
+class const GetPimRoleEligibilityScheduleResult({
   /// The approvalId of the role eligibility schedule request.
-  final String? approvalId;
+  final String? approvalId,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
-  final String? condition;
+  final String? condition,
+
   /// Version of the condition. Currently accepted value is '2.0'
-  final String? conditionVersion;
+  final String? conditionVersion,
+
   /// DateTime when role eligibility schedule request was created
-  final String? createdOn;
+  final String? createdOn,
+
   /// Additional properties of principal, scope and role definition
-  final ExpandedPropertiesResponse? expandedProperties;
+  final ExpandedPropertiesResponse? expandedProperties,
+
   /// The role eligibility schedule request ID.
-  final String? id;
+  final String? id,
+
   /// Justification for the role eligibility
-  final String? justification;
+  final String? justification,
+
   /// The role eligibility schedule request name.
-  final String? name;
+  final String? name,
+
   /// The principal ID.
-  final String? principalId;
+  final String? principalId,
+
   /// The principal type of the assigned principal ID.
-  final String? principalType;
+  final String? principalType,
+
   /// The type of the role assignment schedule request. Eg: SelfActivate, AdminAssign etc
-  final String? requestType;
+  final String? requestType,
+
   /// Id of the user who created this request
-  final String? requestorId;
+  final String? requestorId,
+
   /// The role definition ID.
-  final String? roleDefinitionId;
+  final String? roleDefinitionId,
+
   /// Schedule info of the role eligibility schedule
-  final RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo? scheduleInfo;
+  final RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?
+  scheduleInfo,
+
   /// The role eligibility schedule request scope.
-  final String? scope;
+  final String? scope,
+
   /// The status of the role eligibility schedule request.
-  final String? status;
+  final String? status,
+
   /// The resultant role eligibility schedule id or the role eligibility schedule id being updated
-  final String? targetRoleEligibilityScheduleId;
+  final String? targetRoleEligibilityScheduleId,
+
   /// The role eligibility schedule instance id being updated
-  final String? targetRoleEligibilityScheduleInstanceId;
+  final String? targetRoleEligibilityScheduleInstanceId,
+
   /// Ticket Info of the role eligibility
-  final RoleEligibilityScheduleRequestPropertiesResponseTicketInfo? ticketInfo;
+  final RoleEligibilityScheduleRequestPropertiesResponseTicketInfo? ticketInfo,
+
   /// The role eligibility schedule request type.
-  final String? type;
-
-  /// Creates a new [GetPimRoleEligibilityScheduleResult].
-  /// [approvalId] The approvalId of the role eligibility schedule request.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [condition] The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
-  /// [conditionVersion] Version of the condition. Currently accepted value is '2.0'
-  /// [createdOn] DateTime when role eligibility schedule request was created
-  /// [expandedProperties] Additional properties of principal, scope and role definition
-  /// [id] The role eligibility schedule request ID.
-  /// [justification] Justification for the role eligibility
-  /// [name] The role eligibility schedule request name.
-  /// [principalId] The principal ID.
-  /// [principalType] The principal type of the assigned principal ID.
-  /// [requestType] The type of the role assignment schedule request. Eg: SelfActivate, AdminAssign etc
-  /// [requestorId] Id of the user who created this request
-  /// [roleDefinitionId] The role definition ID.
-  /// [scheduleInfo] Schedule info of the role eligibility schedule
-  /// [scope] The role eligibility schedule request scope.
-  /// [status] The status of the role eligibility schedule request.
-  /// [targetRoleEligibilityScheduleId] The resultant role eligibility schedule id or the role eligibility schedule id being updated
-  /// [targetRoleEligibilityScheduleInstanceId] The role eligibility schedule instance id being updated
-  /// [ticketInfo] Ticket Info of the role eligibility
-  /// [type] The role eligibility schedule request type.
-  const GetPimRoleEligibilityScheduleResult({
-    this.approvalId,
-    this.azureApiVersion,
-    this.condition,
-    this.conditionVersion,
-    this.createdOn,
-    this.expandedProperties,
-    this.id,
-    this.justification,
-    this.name,
-    this.principalId,
-    this.principalType,
-    this.requestType,
-    this.requestorId,
-    this.roleDefinitionId,
-    this.scheduleInfo,
-    this.scope,
-    this.status,
-    this.targetRoleEligibilityScheduleId,
-    this.targetRoleEligibilityScheduleInstanceId,
-    this.ticketInfo,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'approvalId': ?approvalId,
@@ -115,35 +92,75 @@ class GetPimRoleEligibilityScheduleResult {
       'scope': ?scope,
       'status': ?status,
       'targetRoleEligibilityScheduleId': ?targetRoleEligibilityScheduleId,
-      'targetRoleEligibilityScheduleInstanceId': ?targetRoleEligibilityScheduleInstanceId,
+      'targetRoleEligibilityScheduleInstanceId':
+          ?targetRoleEligibilityScheduleInstanceId,
       'ticketInfo': ?ticketInfo?.toMap(),
       'type': ?type,
     };
   }
 
-  factory GetPimRoleEligibilityScheduleResult.fromMap(Map<String, dynamic> map) {
-    return GetPimRoleEligibilityScheduleResult(
-      approvalId: (() { final guardedValue = map['approvalId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      conditionVersion: (() { final guardedValue = map['conditionVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expandedProperties: (() { final guardedValue = map['expandedProperties']; if (guardedValue == null) return null; return ExpandedPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      justification: (() { final guardedValue = map['justification']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      principalType: (() { final guardedValue = map['principalType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requestType: (() { final guardedValue = map['requestType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requestorId: (() { final guardedValue = map['requestorId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleDefinitionId: (() { final guardedValue = map['roleDefinitionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scheduleInfo: (() { final guardedValue = map['scheduleInfo']; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetRoleEligibilityScheduleId: (() { final guardedValue = map['targetRoleEligibilityScheduleId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetRoleEligibilityScheduleInstanceId: (() { final guardedValue = map['targetRoleEligibilityScheduleInstanceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ticketInfo: (() { final guardedValue = map['ticketInfo']; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalId: pulumi.decodeOptional(map['approvalId'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      condition: pulumi.decodeOptional(map['condition'], pulumi.decodeString),
+      conditionVersion: pulumi.decodeOptional(
+        map['conditionVersion'],
+        pulumi.decodeString,
+      ),
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      expandedProperties: pulumi.decodeNullableObject(
+        map['expandedProperties'],
+        ExpandedPropertiesResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      justification: pulumi.decodeOptional(
+        map['justification'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      principalId: pulumi.decodeOptional(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeOptional(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
+      requestType: pulumi.decodeOptional(
+        map['requestType'],
+        pulumi.decodeString,
+      ),
+      requestorId: pulumi.decodeOptional(
+        map['requestorId'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeOptional(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scheduleInfo: pulumi.decodeNullableObject(
+        map['scheduleInfo'],
+        RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo.fromMap,
+      ),
+      scope: pulumi.decodeOptional(map['scope'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      targetRoleEligibilityScheduleId: pulumi.decodeOptional(
+        map['targetRoleEligibilityScheduleId'],
+        pulumi.decodeString,
+      ),
+      targetRoleEligibilityScheduleInstanceId: pulumi.decodeOptional(
+        map['targetRoleEligibilityScheduleInstanceId'],
+        pulumi.decodeString,
+      ),
+      ticketInfo: pulumi.decodeNullableObject(
+        map['ticketInfo'],
+        RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

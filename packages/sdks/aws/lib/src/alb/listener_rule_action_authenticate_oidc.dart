@@ -2,56 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListenerRuleActionAuthenticateOidc {
+class const ListenerRuleActionAuthenticateOidc({
   /// The query parameters to include in the redirect request to the authorization endpoint. Max: 10.
-  final pulumi.Input<Map<String, String>?>? authenticationRequestExtraParams;
+  final pulumi.Input<Map<String, String>?>? authenticationRequestExtraParams,
+
   /// The authorization endpoint of the IdP.
-  final pulumi.Input<String> authorizationEndpoint;
+  required final pulumi.Input<String> authorizationEndpoint,
+
   /// The OAuth 2.0 client identifier.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The OAuth 2.0 client secret.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// The OIDC issuer identifier of the IdP.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// The behavior if the user is not authenticated. Valid values: `deny`, `allow` and `authenticate`
-  final pulumi.Input<String?>? onUnauthenticatedRequest;
+  final pulumi.Input<String?>? onUnauthenticatedRequest,
+
   /// The set of user claims to be requested from the IdP.
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// The name of the cookie used to maintain session information.
-  final pulumi.Input<String?>? sessionCookieName;
+  final pulumi.Input<String?>? sessionCookieName,
+
   /// The maximum duration of the authentication session, in seconds.
-  final pulumi.Input<int?>? sessionTimeout;
+  final pulumi.Input<int?>? sessionTimeout,
+
   /// The token endpoint of the IdP.
-  final pulumi.Input<String> tokenEndpoint;
+  required final pulumi.Input<String> tokenEndpoint,
+
   /// The user info endpoint of the IdP.
-  final pulumi.Input<String> userInfoEndpoint;
-
-  /// Creates a new [ListenerRuleActionAuthenticateOidc].
-  /// [authenticationRequestExtraParams] The query parameters to include in the redirect request to the authorization endpoint. Max: 10.
-  /// [authorizationEndpoint] The authorization endpoint of the IdP.
-  /// [clientId] The OAuth 2.0 client identifier.
-  /// [clientSecret] The OAuth 2.0 client secret.
-  /// [issuer] The OIDC issuer identifier of the IdP.
-  /// [onUnauthenticatedRequest] The behavior if the user is not authenticated. Valid values: `deny`, `allow` and `authenticate`
-  /// [scope] The set of user claims to be requested from the IdP.
-  /// [sessionCookieName] The name of the cookie used to maintain session information.
-  /// [sessionTimeout] The maximum duration of the authentication session, in seconds.
-  /// [tokenEndpoint] The token endpoint of the IdP.
-  /// [userInfoEndpoint] The user info endpoint of the IdP.
-  const ListenerRuleActionAuthenticateOidc({
-    this.authenticationRequestExtraParams,
-    required this.authorizationEndpoint,
-    required this.clientId,
-    required this.clientSecret,
-    required this.issuer,
-    this.onUnauthenticatedRequest,
-    this.scope,
-    this.sessionCookieName,
-    this.sessionTimeout,
-    required this.tokenEndpoint,
-    required this.userInfoEndpoint,
-  });
-
+  required final pulumi.Input<String> userInfoEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationRequestExtraParams': ?authenticationRequestExtraParams,
@@ -68,19 +52,43 @@ class ListenerRuleActionAuthenticateOidc {
     };
   }
 
-  factory ListenerRuleActionAuthenticateOidc.fromMap(Map<String, dynamic> map) {
-    return ListenerRuleActionAuthenticateOidc(
-      authenticationRequestExtraParams: (() { final guardedValue = map['authenticationRequestExtraParams']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      authorizationEndpoint: pulumi.Input.fromValue(map['authorizationEndpoint'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      onUnauthenticatedRequest: (() { final guardedValue = map['onUnauthenticatedRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionCookieName: (() { final guardedValue = map['sessionCookieName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionTimeout: (() { final guardedValue = map['sessionTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      tokenEndpoint: pulumi.Input.fromValue(map['tokenEndpoint'] as String),
-      userInfoEndpoint: pulumi.Input.fromValue(map['userInfoEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationRequestExtraParams: pulumi.decodeOptionalInput(
+        map['authenticationRequestExtraParams'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authorizationEndpoint: pulumi.decodeInput(
+        map['authorizationEndpoint'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      onUnauthenticatedRequest: pulumi.decodeOptionalInput(
+        map['onUnauthenticatedRequest'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      sessionCookieName: pulumi.decodeOptionalInput(
+        map['sessionCookieName'],
+        pulumi.decodeString,
+      ),
+      sessionTimeout: pulumi.decodeOptionalInput(
+        map['sessionTimeout'],
+        pulumi.decodeInt,
+      ),
+      tokenEndpoint: pulumi.decodeInput(
+        map['tokenEndpoint'],
+        pulumi.decodeString,
+      ),
+      userInfoEndpoint: pulumi.decodeInput(
+        map['userInfoEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

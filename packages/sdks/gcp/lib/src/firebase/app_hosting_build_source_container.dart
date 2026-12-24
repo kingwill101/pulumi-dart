@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppHostingBuildSourceContainer {
+class const AppHostingBuildSourceContainer({
   /// A URI representing a container for the backend to use.
-  final pulumi.Input<String> image;
-
-  /// Creates a new [AppHostingBuildSourceContainer].
-  /// [image] A URI representing a container for the backend to use.
-  const AppHostingBuildSourceContainer({
-    required this.image,
-  });
-
+  required final pulumi.Input<String> image,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'image': image,
-    };
+    return <String, dynamic>{'image': image};
   }
 
-  factory AppHostingBuildSourceContainer.fromMap(Map<String, dynamic> map) {
-    return AppHostingBuildSourceContainer(
-      image: pulumi.Input.fromValue(map['image'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(image: pulumi.decodeInput(map['image'], pulumi.decodeString));
   }
 }

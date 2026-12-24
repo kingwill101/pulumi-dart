@@ -9,7 +9,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// PendingDeletion - Deletion pending.
 /// DeletionSuccess - Deletion successful.
 /// DeletionFailure - Deletion failure.
-enum DevOpsProvisioningState implements pulumi.PulumiEnum<String> {
+enum DevOpsProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSucceeded("Succeeded"),
   valueFailed("Failed"),
   valueCanceled("Canceled"),
@@ -18,16 +19,14 @@ enum DevOpsProvisioningState implements pulumi.PulumiEnum<String> {
   valueDeletionSuccess("DeletionSuccess"),
   valueDeletionFailure("DeletionFailure");
 
-  const DevOpsProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DevOpsProvisioningState fromValue(String value) {
-    for (final item in DevOpsProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DevOpsProvisioningState value: $value');
-  }
+  static DevOpsProvisioningState fromValue(String value) => switch (value) {
+    "Succeeded" => .valueSucceeded,
+    "Failed" => .valueFailed,
+    "Canceled" => .valueCanceled,
+    "Pending" => .valuePending,
+    "PendingDeletion" => .valuePendingDeletion,
+    "DeletionSuccess" => .valueDeletionSuccess,
+    "DeletionFailure" => .valueDeletionFailure,
+    _ => throw ArgumentError('Unknown DevOpsProvisioningState value: $value'),
+  };
 }

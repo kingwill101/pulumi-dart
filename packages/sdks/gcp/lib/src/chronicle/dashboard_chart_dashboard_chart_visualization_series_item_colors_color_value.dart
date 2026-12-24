@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue {
+class const DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue({
   /// (Optional)
-  final pulumi.Input<String?>? color;
+  final pulumi.Input<String?>? color,
+
   /// (Optional)
-  final pulumi.Input<String?>? label;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue].
-  /// [color] (Optional)
-  /// [label] (Optional)
-  const DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue({
-    this.color,
-    this.label,
-  });
-
+  final pulumi.Input<String?>? label,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'color': ?color,
-      'label': ?label,
-    };
+    return <String, dynamic>{'color': ?color, 'label': ?label};
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesItemColorsColorValue(
-      color: (() { final guardedValue = map['color']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      color: pulumi.decodeOptionalInput(map['color'], pulumi.decodeString),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
     );
   }
 }

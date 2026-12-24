@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EndpointEventGrid.
 /// {@endtemplate}
 /// {@macro pulumi_digitaltwins_endpoint_event_grid_endpoint_event_grid_args_doc}
-class EndpointEventGridArgs {
+class const EndpointEventGridArgs({
   /// The storage secret of the dead-lettering, whose format is `https://&lt;storageAccountname&gt;.blob.core.windows.net/&lt;containerName&gt;?&lt;SASToken&gt;`. When an endpoint can't deliver an event within a certain time period or after trying to deliver the event a certain number of times, it can send the undelivered event to a storage account.
-  final pulumi.Input<String?>? deadLetterStorageSecret;
+  final pulumi.Input<String?>? deadLetterStorageSecret,
+
   /// The resource ID of the Digital Twins Instance. Changing this forces a new Digital Twins Eventgrid Endpoint to be created.
-  final pulumi.Input<String> digitalTwinsId;
+  required final pulumi.Input<String> digitalTwinsId,
+
   /// The endpoint of the Event Grid Topic.
-  final pulumi.Input<String> eventgridTopicEndpoint;
+  required final pulumi.Input<String> eventgridTopicEndpoint,
+
   /// The primary access key of the Event Grid Topic.
-  final pulumi.Input<String> eventgridTopicPrimaryAccessKey;
+  required final pulumi.Input<String> eventgridTopicPrimaryAccessKey,
+
   /// The secondary access key of the Event Grid Topic.
-  final pulumi.Input<String> eventgridTopicSecondaryAccessKey;
+  required final pulumi.Input<String> eventgridTopicSecondaryAccessKey,
+
   /// The name which should be used for this Digital Twins Eventgrid Endpoint. Changing this forces a new Digital Twins Eventgrid Endpoint to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [EndpointEventGridArgs].
-  /// [deadLetterStorageSecret] The storage secret of the dead-lettering, whose format is `https://&lt;storageAccountname&gt;.blob.core.windows.net/&lt;containerName&gt;?&lt;SASToken&gt;`. When an endpoint can't deliver an event within a certain time period or after trying to deliver the event a certain number of times, it can send the undelivered event to a storage account.
-  /// [digitalTwinsId] The resource ID of the Digital Twins Instance. Changing this forces a new Digital Twins Eventgrid Endpoint to be created.
-  /// [eventgridTopicEndpoint] The endpoint of the Event Grid Topic.
-  /// [eventgridTopicPrimaryAccessKey] The primary access key of the Event Grid Topic.
-  /// [eventgridTopicSecondaryAccessKey] The secondary access key of the Event Grid Topic.
-  /// [name] The name which should be used for this Digital Twins Eventgrid Endpoint. Changing this forces a new Digital Twins Eventgrid Endpoint to be created.
-  const EndpointEventGridArgs({
-    this.deadLetterStorageSecret,
-    required this.digitalTwinsId,
-    required this.eventgridTopicEndpoint,
-    required this.eventgridTopicPrimaryAccessKey,
-    required this.eventgridTopicSecondaryAccessKey,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deadLetterStorageSecret': ?deadLetterStorageSecret,
@@ -47,14 +36,29 @@ class EndpointEventGridArgs {
     };
   }
 
-  factory EndpointEventGridArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointEventGridArgs(
-      deadLetterStorageSecret: (() { final guardedValue = map['deadLetterStorageSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      digitalTwinsId: pulumi.Input.fromValue(map['digitalTwinsId'] as String),
-      eventgridTopicEndpoint: pulumi.Input.fromValue(map['eventgridTopicEndpoint'] as String),
-      eventgridTopicPrimaryAccessKey: pulumi.Input.fromValue(map['eventgridTopicPrimaryAccessKey'] as String),
-      eventgridTopicSecondaryAccessKey: pulumi.Input.fromValue(map['eventgridTopicSecondaryAccessKey'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deadLetterStorageSecret: pulumi.decodeOptionalInput(
+        map['deadLetterStorageSecret'],
+        pulumi.decodeString,
+      ),
+      digitalTwinsId: pulumi.decodeInput(
+        map['digitalTwinsId'],
+        pulumi.decodeString,
+      ),
+      eventgridTopicEndpoint: pulumi.decodeInput(
+        map['eventgridTopicEndpoint'],
+        pulumi.decodeString,
+      ),
+      eventgridTopicPrimaryAccessKey: pulumi.decodeInput(
+        map['eventgridTopicPrimaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      eventgridTopicSecondaryAccessKey: pulumi.decodeInput(
+        map['eventgridTopicSecondaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

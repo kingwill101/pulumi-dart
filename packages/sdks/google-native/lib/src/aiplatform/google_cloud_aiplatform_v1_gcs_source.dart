@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Google Cloud Storage location for the input content.
-class GoogleCloudAiplatformV1GcsSource {
+class const GoogleCloudAiplatformV1GcsSource({
   /// Google Cloud Storage URI(-s) to the input file(s). May contain wildcards. For more information on wildcards, see https://cloud.google.com/storage/docs/gsutil/addlhelp/WildcardNames.
-  final pulumi.Input<List<String>> uris;
-
-  /// Creates a new [GoogleCloudAiplatformV1GcsSource].
-  /// [uris] Google Cloud Storage URI(-s) to the input file(s). May contain wildcards. For more information on wildcards, see https://cloud.google.com/storage/docs/gsutil/addlhelp/WildcardNames.
-  const GoogleCloudAiplatformV1GcsSource({
-    required this.uris,
-  });
-
+  required final pulumi.Input<List<String>> uris,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uris': uris,
-    };
+    return <String, dynamic>{'uris': uris};
   }
 
-  factory GoogleCloudAiplatformV1GcsSource.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1GcsSource(
-      uris: pulumi.Input.fromValue((map['uris'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uris: pulumi.decodeInput(
+        map['uris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// LogAnalytics output properties
-class LogAnalyticsOutputResponse {
+class const LogAnalyticsOutputResponse({
   /// Output file Uri path to blob container.
-  final pulumi.Input<String> output;
-
-  /// Creates a new [LogAnalyticsOutputResponse].
-  /// [output] Output file Uri path to blob container.
-  const LogAnalyticsOutputResponse({
-    required this.output,
-  });
-
+  required final pulumi.Input<String> output,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'output': output,
-    };
+    return <String, dynamic>{'output': output};
   }
 
-  factory LogAnalyticsOutputResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsOutputResponse(
-      output: pulumi.Input.fromValue(map['output'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(output: pulumi.decodeInput(map['output'], pulumi.decodeString));
   }
 }

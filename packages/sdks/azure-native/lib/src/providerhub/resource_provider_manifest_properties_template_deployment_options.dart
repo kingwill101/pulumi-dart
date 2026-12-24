@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The template deployment options.
-class ResourceProviderManifestPropertiesTemplateDeploymentOptions {
+class const ResourceProviderManifestPropertiesTemplateDeploymentOptions({
   /// The preflight options.
-  final pulumi.Input<List<dynamic>?>? preflightOptions;
+  final pulumi.Input<List<dynamic>?>? preflightOptions,
+
   /// Whether preflight is supported.
-  final pulumi.Input<bool?>? preflightSupported;
-
-  /// Creates a new [ResourceProviderManifestPropertiesTemplateDeploymentOptions].
-  /// [preflightOptions] The preflight options.
-  /// [preflightSupported] Whether preflight is supported.
-  const ResourceProviderManifestPropertiesTemplateDeploymentOptions({
-    this.preflightOptions,
-    this.preflightSupported,
-  });
-
+  final pulumi.Input<bool?>? preflightSupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preflightOptions': ?preflightOptions,
@@ -24,10 +17,16 @@ class ResourceProviderManifestPropertiesTemplateDeploymentOptions {
     };
   }
 
-  factory ResourceProviderManifestPropertiesTemplateDeploymentOptions.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManifestPropertiesTemplateDeploymentOptions(
-      preflightOptions: (() { final guardedValue = map['preflightOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      preflightSupported: (() { final guardedValue = map['preflightSupported']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preflightOptions: pulumi.decodeOptionalInput(
+        map['preflightOptions'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      preflightSupported: pulumi.decodeOptionalInput(
+        map['preflightSupported'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer {
+class const DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer({
   /// Optional. Args is the container arguments to use. This overrides the default arguments defined in the container image.
-  final pulumi.Input<List<String>?>? args;
+  final pulumi.Input<List<String>?>? args,
+
   /// Optional. Command is the container entrypoint to use. This overrides the default entrypoint defined in the container image.
-  final pulumi.Input<List<String>?>? commands;
+  final pulumi.Input<List<String>?>? commands,
+
   /// Optional. Environment variables that are set in the container.
-  final pulumi.Input<Map<String, String>?>? env;
+  final pulumi.Input<Map<String, String>?>? env,
+
   /// Required. Image is the container image to use.
-  final pulumi.Input<String> image;
-
-  /// Creates a new [DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer].
-  /// [args] Optional. Args is the container arguments to use. This overrides the default arguments defined in the container image.
-  /// [commands] Optional. Command is the container entrypoint to use. This overrides the default entrypoint defined in the container image.
-  /// [env] Optional. Environment variables that are set in the container.
-  /// [image] Required. Image is the container image to use.
-  const DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer({
-    this.args,
-    this.commands,
-    this.env,
-    required this.image,
-  });
-
+  required final pulumi.Input<String> image,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'args': ?args,
@@ -33,12 +24,21 @@ class DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer
     };
   }
 
-  factory DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineSerialPipelineStageStrategyStandardPostdeployTaskContainer(
-      args: (() { final guardedValue = map['args']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      commands: (() { final guardedValue = map['commands']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      image: pulumi.Input.fromValue(map['image'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      args: pulumi.decodeOptionalInput(
+        map['args'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      commands: pulumi.decodeOptionalInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      env: pulumi.decodeOptionalInput(
+        map['env'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
     );
   }
 }

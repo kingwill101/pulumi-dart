@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Tag.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_tag_tag_args_doc}
-class TagArgs {
+class const TagArgs({
   /// Tag name.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// ID of the Organizations resource to tag.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// Tag value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [TagArgs].
-  /// [key] Tag name.
-  /// [resourceId] ID of the Organizations resource to tag.
-  /// [value] Tag value.
-  const TagArgs({
-    required this.key,
-    required this.resourceId,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -32,11 +24,11 @@ class TagArgs {
     };
   }
 
-  factory TagArgs.fromMap(Map<String, dynamic> map) {
-    return TagArgs(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

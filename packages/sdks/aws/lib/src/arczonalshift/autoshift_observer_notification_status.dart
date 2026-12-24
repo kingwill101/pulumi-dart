@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autoshift_observer_notification_status_args.dart';
 import 'autoshift_observer_notification_status_state.dart';
 
@@ -125,6 +126,7 @@ import 'autoshift_observer_notification_status_state.dart';
 class AutoshiftObserverNotificationStatus extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Autoshift observer notification status. Valid values are `ENABLED` or `DISABLED`.
   ///
   /// The following arguments are optional:
@@ -139,11 +141,11 @@ class AutoshiftObserverNotificationStatus extends pulumi.CustomResource {
     AutoshiftObserverNotificationStatusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:arczonalshift/autoshiftObserverNotificationStatus:AutoshiftObserverNotificationStatus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:arczonalshift/autoshiftObserverNotificationStatus:AutoshiftObserverNotificationStatus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }
@@ -167,11 +169,11 @@ class AutoshiftObserverNotificationStatus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:arczonalshift/autoshiftObserverNotificationStatus:AutoshiftObserverNotificationStatus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:arczonalshift/autoshiftObserverNotificationStatus:AutoshiftObserverNotificationStatus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }

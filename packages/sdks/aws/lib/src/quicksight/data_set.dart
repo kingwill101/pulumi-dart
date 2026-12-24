@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_set_args.dart';
 import 'data_set_column_group.dart';
 import 'data_set_column_level_permission_rule.dart';
@@ -1616,44 +1617,67 @@ import 'data_set_state.dart';
 class DataSet extends pulumi.CustomResource {
   /// ARN of the data set.
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Groupings of columns that work together in certain Amazon QuickSight features. Currently, only geospatial hierarchy is supported. See `columnGroups` Block below.
   late final pulumi.Output<List<DataSetColumnGroup>?> columnGroups;
+
   /// Set of 1 or more definitions of a [ColumnLevelPermissionRule](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ColumnLevelPermissionRule.html). See `columnLevelPermissionRules` Block below.
-  late final pulumi.Output<List<DataSetColumnLevelPermissionRule>?> columnLevelPermissionRules;
+  late final pulumi.Output<List<DataSetColumnLevelPermissionRule>?>
+  columnLevelPermissionRules;
+
   /// Identifier for the data set.
   late final pulumi.Output<String> dataSetId;
+
   /// Usage configuration to apply to child datasets that reference this dataset as a source. See `dataSetUsageConfiguration` Block below.
-  late final pulumi.Output<DataSetDataSetUsageConfiguration> dataSetUsageConfiguration;
+  late final pulumi.Output<DataSetDataSetUsageConfiguration>
+  dataSetUsageConfiguration;
+
   /// Folder that contains fields and nested subfolders for your dataset. See `fieldFolders` Block below.
   late final pulumi.Output<List<DataSetFieldFolder>?> fieldFolders;
+
   /// Whether to import the data into SPICE. Valid values are `SPICE` and `DIRECT_QUERY`.
   late final pulumi.Output<String> importMode;
+
   /// Configures the combination and transformation of the data from the physical tables. Maximum of 1 entry. See `logicalTableMap` Block below.
   late final pulumi.Output<List<DataSetLogicalTableMap>> logicalTableMaps;
+
   /// Display name for the dataset.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Final set of columns available for use in analyses and dashboards after all data preparation and transformation steps have been applied within the data set. See `outputColumns` Block below.
   late final pulumi.Output<List<DataSetOutputColumn>> outputColumns;
+
   /// Set of resource permissions on the data source. Maximum of 64 items. See `permissions` Block below.
   late final pulumi.Output<List<DataSetPermission>?> permissions;
+
   /// Declares the physical tables that are available in the underlying data sources. See `physicalTableMap` Block below.
   late final pulumi.Output<List<DataSetPhysicalTableMap>?> physicalTableMaps;
+
   /// Refresh properties for the data set. **NOTE**: Only valid when `importMode` is set to `SPICE`. See `refreshProperties` Block below.
   late final pulumi.Output<DataSetRefreshProperties?> refreshProperties;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Row-level security configuration for the data that you want to create. See `rowLevelPermissionDataSet` Block below.
-  late final pulumi.Output<DataSetRowLevelPermissionDataSet?> rowLevelPermissionDataSet;
+  late final pulumi.Output<DataSetRowLevelPermissionDataSet?>
+  rowLevelPermissionDataSet;
+
   /// Configuration of tags on a dataset to set row-level security. Row-level security tags are currently supported for anonymous embedding only. See `rowLevelPermissionTagConfiguration` Block below.
-  late final pulumi.Output<DataSetRowLevelPermissionTagConfiguration?> rowLevelPermissionTagConfiguration;
+  late final pulumi.Output<DataSetRowLevelPermissionTagConfiguration?>
+  rowLevelPermissionTagConfiguration;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Purpose of the data set. The only valid value is `RLS_RULES`, which designates this data set as a Row Level Security (RLS) rules dataset. An RLS rules dataset is used to control access to data at the row level in QuickSight analyses and dashboards. See the [AWS documentation](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateDataSet.html#API_CreateDataSet_RequestSyntax) for details.
   late final pulumi.Output<String?> useAs;
 
@@ -1666,30 +1690,115 @@ class DataSet extends pulumi.CustomResource {
     DataSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/dataSet:DataSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/dataSet:DataSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    columnGroups = registerOutput<List<DataSetColumnGroup>?>('columnGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnGroup>(guardedValue, (value) => DataSetColumnGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    columnLevelPermissionRules = registerOutput<List<DataSetColumnLevelPermissionRule>?>('columnLevelPermissionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnLevelPermissionRule>(guardedValue, (value) => DataSetColumnLevelPermissionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    columnGroups = registerOutput<List<DataSetColumnGroup>?>(
+      'columnGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetColumnGroup.fromMap),
+      ),
+    );
+    columnLevelPermissionRules =
+        registerOutput<List<DataSetColumnLevelPermissionRule>?>(
+          'columnLevelPermissionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataSetColumnLevelPermissionRule.fromMap,
+            ),
+          ),
+        );
     dataSetId = registerOutput<String>('dataSetId');
-    dataSetUsageConfiguration = registerOutput<DataSetDataSetUsageConfiguration>('dataSetUsageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetDataSetUsageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fieldFolders = registerOutput<List<DataSetFieldFolder>?>('fieldFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetFieldFolder>(guardedValue, (value) => DataSetFieldFolder.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSetUsageConfiguration =
+        registerOutput<DataSetDataSetUsageConfiguration>(
+          'dataSetUsageConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetDataSetUsageConfiguration.fromMap,
+          ),
+        );
+    fieldFolders = registerOutput<List<DataSetFieldFolder>?>(
+      'fieldFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetFieldFolder.fromMap),
+      ),
+    );
     importMode = registerOutput<String>('importMode');
-    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>('logicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetLogicalTableMap>(guardedValue, (value) => DataSetLogicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
+    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>(
+      'logicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetLogicalTableMap.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    outputColumns = registerOutput<List<DataSetOutputColumn>>('outputColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetOutputColumn>(guardedValue, (value) => DataSetOutputColumn.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<List<DataSetPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPermission>(guardedValue, (value) => DataSetPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>('physicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPhysicalTableMap>(guardedValue, (value) => DataSetPhysicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
-    refreshProperties = registerOutput<DataSetRefreshProperties?>('refreshProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRefreshProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputColumns = registerOutput<List<DataSetOutputColumn>>(
+      'outputColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetOutputColumn.fromMap),
+      ),
+    );
+    permissions = registerOutput<List<DataSetPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetPermission.fromMap),
+      ),
+    );
+    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>(
+      'physicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetPhysicalTableMap.fromMap),
+      ),
+    );
+    refreshProperties = registerOutput<DataSetRefreshProperties?>(
+      'refreshProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSetRefreshProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    rowLevelPermissionDataSet = registerOutput<DataSetRowLevelPermissionDataSet?>('rowLevelPermissionDataSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionDataSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rowLevelPermissionTagConfiguration = registerOutput<DataSetRowLevelPermissionTagConfiguration?>('rowLevelPermissionTagConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionTagConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rowLevelPermissionDataSet =
+        registerOutput<DataSetRowLevelPermissionDataSet?>(
+          'rowLevelPermissionDataSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionDataSet.fromMap,
+          ),
+        );
+    rowLevelPermissionTagConfiguration =
+        registerOutput<DataSetRowLevelPermissionTagConfiguration?>(
+          'rowLevelPermissionTagConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionTagConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     useAs = registerOutput<String?>('useAs');
   }
 
@@ -1712,30 +1821,115 @@ class DataSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/dataSet:DataSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/dataSet:DataSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    columnGroups = registerOutput<List<DataSetColumnGroup>?>('columnGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnGroup>(guardedValue, (value) => DataSetColumnGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    columnLevelPermissionRules = registerOutput<List<DataSetColumnLevelPermissionRule>?>('columnLevelPermissionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnLevelPermissionRule>(guardedValue, (value) => DataSetColumnLevelPermissionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    columnGroups = registerOutput<List<DataSetColumnGroup>?>(
+      'columnGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetColumnGroup.fromMap),
+      ),
+    );
+    columnLevelPermissionRules =
+        registerOutput<List<DataSetColumnLevelPermissionRule>?>(
+          'columnLevelPermissionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataSetColumnLevelPermissionRule.fromMap,
+            ),
+          ),
+        );
     dataSetId = registerOutput<String>('dataSetId');
-    dataSetUsageConfiguration = registerOutput<DataSetDataSetUsageConfiguration>('dataSetUsageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetDataSetUsageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fieldFolders = registerOutput<List<DataSetFieldFolder>?>('fieldFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetFieldFolder>(guardedValue, (value) => DataSetFieldFolder.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSetUsageConfiguration =
+        registerOutput<DataSetDataSetUsageConfiguration>(
+          'dataSetUsageConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetDataSetUsageConfiguration.fromMap,
+          ),
+        );
+    fieldFolders = registerOutput<List<DataSetFieldFolder>?>(
+      'fieldFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetFieldFolder.fromMap),
+      ),
+    );
     importMode = registerOutput<String>('importMode');
-    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>('logicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetLogicalTableMap>(guardedValue, (value) => DataSetLogicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
+    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>(
+      'logicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetLogicalTableMap.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    outputColumns = registerOutput<List<DataSetOutputColumn>>('outputColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetOutputColumn>(guardedValue, (value) => DataSetOutputColumn.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<List<DataSetPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPermission>(guardedValue, (value) => DataSetPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>('physicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPhysicalTableMap>(guardedValue, (value) => DataSetPhysicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
-    refreshProperties = registerOutput<DataSetRefreshProperties?>('refreshProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRefreshProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputColumns = registerOutput<List<DataSetOutputColumn>>(
+      'outputColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetOutputColumn.fromMap),
+      ),
+    );
+    permissions = registerOutput<List<DataSetPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetPermission.fromMap),
+      ),
+    );
+    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>(
+      'physicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetPhysicalTableMap.fromMap),
+      ),
+    );
+    refreshProperties = registerOutput<DataSetRefreshProperties?>(
+      'refreshProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSetRefreshProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    rowLevelPermissionDataSet = registerOutput<DataSetRowLevelPermissionDataSet?>('rowLevelPermissionDataSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionDataSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rowLevelPermissionTagConfiguration = registerOutput<DataSetRowLevelPermissionTagConfiguration?>('rowLevelPermissionTagConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionTagConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rowLevelPermissionDataSet =
+        registerOutput<DataSetRowLevelPermissionDataSet?>(
+          'rowLevelPermissionDataSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionDataSet.fromMap,
+          ),
+        );
+    rowLevelPermissionTagConfiguration =
+        registerOutput<DataSetRowLevelPermissionTagConfiguration?>(
+          'rowLevelPermissionTagConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionTagConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     useAs = registerOutput<String?>('useAs');
   }
 
@@ -1750,23 +1944,108 @@ class DataSet extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    columnGroups = registerOutput<List<DataSetColumnGroup>?>('columnGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnGroup>(guardedValue, (value) => DataSetColumnGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    columnLevelPermissionRules = registerOutput<List<DataSetColumnLevelPermissionRule>?>('columnLevelPermissionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetColumnLevelPermissionRule>(guardedValue, (value) => DataSetColumnLevelPermissionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    columnGroups = registerOutput<List<DataSetColumnGroup>?>(
+      'columnGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetColumnGroup.fromMap),
+      ),
+    );
+    columnLevelPermissionRules =
+        registerOutput<List<DataSetColumnLevelPermissionRule>?>(
+          'columnLevelPermissionRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataSetColumnLevelPermissionRule.fromMap,
+            ),
+          ),
+        );
     dataSetId = registerOutput<String>('dataSetId');
-    dataSetUsageConfiguration = registerOutput<DataSetDataSetUsageConfiguration>('dataSetUsageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetDataSetUsageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fieldFolders = registerOutput<List<DataSetFieldFolder>?>('fieldFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetFieldFolder>(guardedValue, (value) => DataSetFieldFolder.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSetUsageConfiguration =
+        registerOutput<DataSetDataSetUsageConfiguration>(
+          'dataSetUsageConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetDataSetUsageConfiguration.fromMap,
+          ),
+        );
+    fieldFolders = registerOutput<List<DataSetFieldFolder>?>(
+      'fieldFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetFieldFolder.fromMap),
+      ),
+    );
     importMode = registerOutput<String>('importMode');
-    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>('logicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetLogicalTableMap>(guardedValue, (value) => DataSetLogicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    outputColumns = registerOutput<List<DataSetOutputColumn>>('outputColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetOutputColumn>(guardedValue, (value) => DataSetOutputColumn.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<List<DataSetPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPermission>(guardedValue, (value) => DataSetPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>('physicalTableMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataSetPhysicalTableMap>(guardedValue, (value) => DataSetPhysicalTableMap.fromMap((value as Map).cast<String, dynamic>())); });
-    refreshProperties = registerOutput<DataSetRefreshProperties?>('refreshProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRefreshProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logicalTableMaps = registerOutput<List<DataSetLogicalTableMap>>(
+      'logicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetLogicalTableMap.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    outputColumns = registerOutput<List<DataSetOutputColumn>>(
+      'outputColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetOutputColumn.fromMap),
+      ),
+    );
+    permissions = registerOutput<List<DataSetPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataSetPermission.fromMap),
+      ),
+    );
+    physicalTableMaps = registerOutput<List<DataSetPhysicalTableMap>?>(
+      'physicalTableMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataSetPhysicalTableMap.fromMap),
+      ),
+    );
+    refreshProperties = registerOutput<DataSetRefreshProperties?>(
+      'refreshProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataSetRefreshProperties.fromMap),
+    );
     region = registerOutput<String>('region');
-    rowLevelPermissionDataSet = registerOutput<DataSetRowLevelPermissionDataSet?>('rowLevelPermissionDataSet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionDataSet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rowLevelPermissionTagConfiguration = registerOutput<DataSetRowLevelPermissionTagConfiguration?>('rowLevelPermissionTagConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataSetRowLevelPermissionTagConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rowLevelPermissionDataSet =
+        registerOutput<DataSetRowLevelPermissionDataSet?>(
+          'rowLevelPermissionDataSet',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionDataSet.fromMap,
+          ),
+        );
+    rowLevelPermissionTagConfiguration =
+        registerOutput<DataSetRowLevelPermissionTagConfiguration?>(
+          'rowLevelPermissionTagConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataSetRowLevelPermissionTagConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     useAs = registerOutput<String?>('useAs');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDevicePool.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_device_pool_args_doc}
-class GetDevicePoolArgs {
+class const GetDevicePoolArgs({
   /// The name of the DevicePool
-  final pulumi.Input<String> devicePoolName;
+  required final pulumi.Input<String> devicePoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDevicePoolArgs].
-  /// [devicePoolName] The name of the DevicePool
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDevicePoolArgs({
-    required this.devicePoolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'devicePoolName': devicePoolName,
@@ -27,10 +20,16 @@ class GetDevicePoolArgs {
     };
   }
 
-  factory GetDevicePoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetDevicePoolArgs(
-      devicePoolName: pulumi.Input.fromValue(map['devicePoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devicePoolName: pulumi.decodeInput(
+        map['devicePoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

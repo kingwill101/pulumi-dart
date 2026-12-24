@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The data masking policy that is used to specify data masking rule.
-class DataMaskingPolicyResponse {
+class const DataMaskingPolicyResponse({
   /// A predefined masking expression.
-  final pulumi.Input<String> predefinedExpression;
+  required final pulumi.Input<String> predefinedExpression,
+
   /// The name of the BigQuery routine that contains the custom masking routine, in the format of `projects/{project_number}/datasets/{dataset_id}/routines/{routine_id}`.
-  final pulumi.Input<String> routine;
-
-  /// Creates a new [DataMaskingPolicyResponse].
-  /// [predefinedExpression] A predefined masking expression.
-  /// [routine] The name of the BigQuery routine that contains the custom masking routine, in the format of `projects/{project_number}/datasets/{dataset_id}/routines/{routine_id}`.
-  const DataMaskingPolicyResponse({
-    required this.predefinedExpression,
-    required this.routine,
-  });
-
+  required final pulumi.Input<String> routine,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'predefinedExpression': predefinedExpression,
@@ -24,10 +17,13 @@ class DataMaskingPolicyResponse {
     };
   }
 
-  factory DataMaskingPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return DataMaskingPolicyResponse(
-      predefinedExpression: pulumi.Input.fromValue(map['predefinedExpression'] as String),
-      routine: pulumi.Input.fromValue(map['routine'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      predefinedExpression: pulumi.decodeInput(
+        map['predefinedExpression'],
+        pulumi.decodeString,
+      ),
+      routine: pulumi.decodeInput(map['routine'], pulumi.decodeString),
     );
   }
 }

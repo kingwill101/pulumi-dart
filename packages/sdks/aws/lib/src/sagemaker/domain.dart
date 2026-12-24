@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_default_space_settings.dart';
 import 'domain_default_user_settings.dart';
@@ -680,44 +681,64 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// Specifies the VPC used for non-EFS traffic. The default value is `PublicInternetOnly`. Valid values are `PublicInternetOnly` and `VpcOnly`.
   late final pulumi.Output<String?> appNetworkAccessType;
+
   /// The entity that creates and manages the required security groups for inter-app communication in `VPCOnly` mode. Valid values are `Service` and `Customer`.
   late final pulumi.Output<String?> appSecurityGroupManagement;
+
   /// ARN assigned by AWS to this Domain.
   late final pulumi.Output<String> arn;
+
   /// The mode of authentication that members use to access the domain. Valid values are `IAM` and `SSO`.
   late final pulumi.Output<String> authMode;
+
   /// The default space settings. See `defaultSpaceSettings` Block below.
   late final pulumi.Output<DomainDefaultSpaceSettings?> defaultSpaceSettings;
+
   /// The default user settings. See `defaultUserSettings` Block below.
   late final pulumi.Output<DomainDefaultUserSettings> defaultUserSettings;
+
   /// The domain name.
   late final pulumi.Output<String> domainName;
+
   /// The domain settings. See `domainSettings` Block below.
   late final pulumi.Output<DomainDomainSettings?> domainSettings;
+
   /// The ID of the Amazon Elastic File System (EFS) managed by this Domain.
   late final pulumi.Output<String> homeEfsFileSystemId;
+
   /// The AWS KMS customer managed CMK used to encrypt the EFS volume attached to the domain.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The retention policy for this domain, which specifies whether resources will be retained after the Domain is deleted. By default, all resources are retained. See `retentionPolicy` Block below.
   late final pulumi.Output<DomainRetentionPolicy?> retentionPolicy;
+
   /// The ID of the security group that authorizes traffic between the RSessionGateway apps and the RStudioServerPro app.
   late final pulumi.Output<String> securityGroupIdForDomainBoundary;
+
   /// The ARN of the application managed by SageMaker AI in IAM Identity Center. This value is only returned for domains created after September 19, 2023.
   late final pulumi.Output<String> singleSignOnApplicationArn;
+
   /// The SSO managed application instance ID.
   late final pulumi.Output<String> singleSignOnManagedApplicationInstanceId;
+
   /// The VPC subnets that Studio uses for communication.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Indicates whether custom tag propagation is supported for the domain. Defaults to `DISABLED`. Valid values are: `ENABLED` and `DISABLED`.
   late final pulumi.Output<String?> tagPropagation;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The domain's URL.
   late final pulumi.Output<String> url;
+
   /// ID of the VPC that Studio uses for communication.
   ///
   /// The following arguments are optional:
@@ -727,35 +748,74 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_sagemaker_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sagemaker/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sagemaker/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     appNetworkAccessType = registerOutput<String?>('appNetworkAccessType');
-    appSecurityGroupManagement = registerOutput<String?>('appSecurityGroupManagement');
+    appSecurityGroupManagement = registerOutput<String?>(
+      'appSecurityGroupManagement',
+    );
     arn = registerOutput<String>('arn');
     authMode = registerOutput<String>('authMode');
-    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>('defaultSpaceSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultSpaceSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultUserSettings = registerOutput<DomainDefaultUserSettings>('defaultUserSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultUserSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>(
+      'defaultSpaceSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultSpaceSettings.fromMap),
+    );
+    defaultUserSettings = registerOutput<DomainDefaultUserSettings>(
+      'defaultUserSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultUserSettings.fromMap),
+    );
     domainName = registerOutput<String>('domainName');
-    domainSettings = registerOutput<DomainDomainSettings?>('domainSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    domainSettings = registerOutput<DomainDomainSettings?>(
+      'domainSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainSettings.fromMap),
+    );
     homeEfsFileSystemId = registerOutput<String>('homeEfsFileSystemId');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     region = registerOutput<String>('region');
-    retentionPolicy = registerOutput<DomainRetentionPolicy?>('retentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroupIdForDomainBoundary = registerOutput<String>('securityGroupIdForDomainBoundary');
-    singleSignOnApplicationArn = registerOutput<String>('singleSignOnApplicationArn');
-    singleSignOnManagedApplicationInstanceId = registerOutput<String>('singleSignOnManagedApplicationInstanceId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    retentionPolicy = registerOutput<DomainRetentionPolicy?>(
+      'retentionPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRetentionPolicy.fromMap),
+    );
+    securityGroupIdForDomainBoundary = registerOutput<String>(
+      'securityGroupIdForDomainBoundary',
+    );
+    singleSignOnApplicationArn = registerOutput<String>(
+      'singleSignOnApplicationArn',
+    );
+    singleSignOnManagedApplicationInstanceId = registerOutput<String>(
+      'singleSignOnManagedApplicationInstanceId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagPropagation = registerOutput<String?>('tagPropagation');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     vpcId = registerOutput<String>('vpcId');
   }
@@ -779,30 +839,72 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appNetworkAccessType = registerOutput<String?>('appNetworkAccessType');
-    appSecurityGroupManagement = registerOutput<String?>('appSecurityGroupManagement');
+    appSecurityGroupManagement = registerOutput<String?>(
+      'appSecurityGroupManagement',
+    );
     arn = registerOutput<String>('arn');
     authMode = registerOutput<String>('authMode');
-    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>('defaultSpaceSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultSpaceSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultUserSettings = registerOutput<DomainDefaultUserSettings>('defaultUserSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultUserSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>(
+      'defaultSpaceSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultSpaceSettings.fromMap),
+    );
+    defaultUserSettings = registerOutput<DomainDefaultUserSettings>(
+      'defaultUserSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultUserSettings.fromMap),
+    );
     domainName = registerOutput<String>('domainName');
-    domainSettings = registerOutput<DomainDomainSettings?>('domainSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    domainSettings = registerOutput<DomainDomainSettings?>(
+      'domainSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainSettings.fromMap),
+    );
     homeEfsFileSystemId = registerOutput<String>('homeEfsFileSystemId');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     region = registerOutput<String>('region');
-    retentionPolicy = registerOutput<DomainRetentionPolicy?>('retentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroupIdForDomainBoundary = registerOutput<String>('securityGroupIdForDomainBoundary');
-    singleSignOnApplicationArn = registerOutput<String>('singleSignOnApplicationArn');
-    singleSignOnManagedApplicationInstanceId = registerOutput<String>('singleSignOnManagedApplicationInstanceId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    retentionPolicy = registerOutput<DomainRetentionPolicy?>(
+      'retentionPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRetentionPolicy.fromMap),
+    );
+    securityGroupIdForDomainBoundary = registerOutput<String>(
+      'securityGroupIdForDomainBoundary',
+    );
+    singleSignOnApplicationArn = registerOutput<String>(
+      'singleSignOnApplicationArn',
+    );
+    singleSignOnManagedApplicationInstanceId = registerOutput<String>(
+      'singleSignOnManagedApplicationInstanceId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagPropagation = registerOutput<String?>('tagPropagation');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     vpcId = registerOutput<String>('vpcId');
   }
@@ -817,24 +919,66 @@ class Domain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appNetworkAccessType = registerOutput<String?>('appNetworkAccessType');
-    appSecurityGroupManagement = registerOutput<String?>('appSecurityGroupManagement');
+    appSecurityGroupManagement = registerOutput<String?>(
+      'appSecurityGroupManagement',
+    );
     arn = registerOutput<String>('arn');
     authMode = registerOutput<String>('authMode');
-    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>('defaultSpaceSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultSpaceSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    defaultUserSettings = registerOutput<DomainDefaultUserSettings>('defaultUserSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDefaultUserSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultSpaceSettings = registerOutput<DomainDefaultSpaceSettings?>(
+      'defaultSpaceSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultSpaceSettings.fromMap),
+    );
+    defaultUserSettings = registerOutput<DomainDefaultUserSettings>(
+      'defaultUserSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDefaultUserSettings.fromMap),
+    );
     domainName = registerOutput<String>('domainName');
-    domainSettings = registerOutput<DomainDomainSettings?>('domainSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainDomainSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    domainSettings = registerOutput<DomainDomainSettings?>(
+      'domainSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainDomainSettings.fromMap),
+    );
     homeEfsFileSystemId = registerOutput<String>('homeEfsFileSystemId');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     region = registerOutput<String>('region');
-    retentionPolicy = registerOutput<DomainRetentionPolicy?>('retentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityGroupIdForDomainBoundary = registerOutput<String>('securityGroupIdForDomainBoundary');
-    singleSignOnApplicationArn = registerOutput<String>('singleSignOnApplicationArn');
-    singleSignOnManagedApplicationInstanceId = registerOutput<String>('singleSignOnManagedApplicationInstanceId');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    retentionPolicy = registerOutput<DomainRetentionPolicy?>(
+      'retentionPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainRetentionPolicy.fromMap),
+    );
+    securityGroupIdForDomainBoundary = registerOutput<String>(
+      'securityGroupIdForDomainBoundary',
+    );
+    singleSignOnApplicationArn = registerOutput<String>(
+      'singleSignOnApplicationArn',
+    );
+    singleSignOnManagedApplicationInstanceId = registerOutput<String>(
+      'singleSignOnManagedApplicationInstanceId',
+    );
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagPropagation = registerOutput<String?>('tagPropagation');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     vpcId = registerOutput<String>('vpcId');
   }

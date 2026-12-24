@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class CertManagerPrivateKey {
   /// algorithm for private key.
   final pulumi.Input<String> algorithm;
+
   /// cert-manager rotationPolicy.
   final pulumi.Input<String> rotationPolicy;
+
   /// size of private key.
   final pulumi.Input<int> size;
 
@@ -15,11 +17,13 @@ class CertManagerPrivateKey {
   /// [algorithm] algorithm for private key.
   /// [rotationPolicy] cert-manager rotationPolicy.
   /// [size] size of private key.
-  CertManagerPrivateKey({
+  new({
     pulumi.Input<String>? algorithm,
     pulumi.Input<String>? rotationPolicy,
     pulumi.Input<int>? size,
-  }) : algorithm = algorithm ?? pulumi.Input.fromValue('ECDSA'), rotationPolicy = rotationPolicy ?? pulumi.Input.fromValue('Always'), size = size ?? pulumi.Input.fromValue(256);
+  }) : algorithm = algorithm ?? pulumi.Input.fromValue('ECDSA'),
+       rotationPolicy = rotationPolicy ?? pulumi.Input.fromValue('Always'),
+       size = size ?? pulumi.Input.fromValue(256);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +33,14 @@ class CertManagerPrivateKey {
     };
   }
 
-  factory CertManagerPrivateKey.fromMap(Map<String, dynamic> map) {
-    return CertManagerPrivateKey(
-      algorithm: pulumi.Input.fromValue(map['algorithm'] as String),
-      rotationPolicy: pulumi.Input.fromValue(map['rotationPolicy'] as String),
-      size: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['size'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], pulumi.decodeString),
+      rotationPolicy: pulumi.decodeInput(
+        map['rotationPolicy'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeInt),
     );
   }
 }

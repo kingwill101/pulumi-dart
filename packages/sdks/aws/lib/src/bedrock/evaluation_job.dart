@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'evaluation_job_args.dart';
 import 'evaluation_job_evaluation_config.dart';
 import 'evaluation_job_inference_config.dart';
@@ -313,40 +314,57 @@ import 'evaluation_job_timeouts.dart';
 class EvaluationJob extends pulumi.CustomResource {
   /// Whether the evaluation job evaluates a model or a knowledge base. Valid values: `ModelEvaluation`, `RagEvaluation`.
   late final pulumi.Output<String> applicationType;
+
   /// Date and time the evaluation job was created.
   late final pulumi.Output<String> createdAt;
+
   /// ARN of the customer managed KMS key to use to encrypt the evaluation job.
   late final pulumi.Output<String?> customerEncryptionKeyId;
+
   /// Configuration for either an automated or human-based evaluation job. See `evaluationConfig` Block below.
   late final pulumi.Output<EvaluationJobEvaluationConfig> evaluationConfig;
+
   /// List of reasons the evaluation job failed to create, if applicable.
   late final pulumi.Output<List<String>> failureMessages;
+
   /// Configuration for the inference model, or models, used for the evaluation job. See `inferenceConfig` Block below.
   late final pulumi.Output<EvaluationJobInferenceConfig> inferenceConfig;
+
   /// ARN of the evaluation job.
   late final pulumi.Output<String> jobArn;
+
   /// Description of the evaluation job.
   late final pulumi.Output<String?> jobDescription;
+
   /// Name for the evaluation job. Must be unique within your AWS account and Region, and consist of lowercase letters, numbers, and hyphens.
   late final pulumi.Output<String> jobName;
+
   /// Whether the evaluation job is automated or human-based.
   late final pulumi.Output<String> jobType;
+
   /// Date and time the evaluation job was last modified.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Configuration for the Amazon S3 location where the results of the evaluation job are stored. See `outputDataConfig` Block below.
   late final pulumi.Output<EvaluationJobOutputDataConfig> outputDataConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. See [Required permissions for model evaluations](https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// Whether to leave the evaluation job in its current state when destroying the resource, instead of stopping it.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Current status of the evaluation job.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the evaluation job. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<EvaluationJobTimeouts?> timeouts;
@@ -360,30 +378,72 @@ class EvaluationJob extends pulumi.CustomResource {
     EvaluationJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/evaluationJob:EvaluationJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/evaluationJob:EvaluationJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationType = registerOutput<String>('applicationType');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyId = registerOutput<String?>('customerEncryptionKeyId');
-    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>('evaluationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobEvaluationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failureMessages = registerOutput<List<String>>('failureMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>('inferenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobInferenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyId = registerOutput<String?>(
+      'customerEncryptionKeyId',
+    );
+    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>(
+      'evaluationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobEvaluationConfig.fromMap,
+      ),
+    );
+    failureMessages = registerOutput<List<String>>(
+      'failureMessages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>(
+      'inferenceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobInferenceConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobDescription = registerOutput<String?>('jobDescription');
     jobName = registerOutput<String>('jobName');
     jobType = registerOutput<String>('jobType');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobOutputDataConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EvaluationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EvaluationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationJobTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [EvaluationJob] resource's state with the given [name] and [id].
@@ -405,30 +465,72 @@ class EvaluationJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/evaluationJob:EvaluationJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/evaluationJob:EvaluationJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationType = registerOutput<String>('applicationType');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyId = registerOutput<String?>('customerEncryptionKeyId');
-    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>('evaluationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobEvaluationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failureMessages = registerOutput<List<String>>('failureMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>('inferenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobInferenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyId = registerOutput<String?>(
+      'customerEncryptionKeyId',
+    );
+    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>(
+      'evaluationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobEvaluationConfig.fromMap,
+      ),
+    );
+    failureMessages = registerOutput<List<String>>(
+      'failureMessages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>(
+      'inferenceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobInferenceConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobDescription = registerOutput<String?>('jobDescription');
     jobName = registerOutput<String>('jobName');
     jobType = registerOutput<String>('jobType');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobOutputDataConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EvaluationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EvaluationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationJobTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [EvaluationJob] resource.
@@ -442,22 +544,64 @@ class EvaluationJob extends pulumi.CustomResource {
       ) {
     applicationType = registerOutput<String>('applicationType');
     createdAt = registerOutput<String>('createdAt');
-    customerEncryptionKeyId = registerOutput<String?>('customerEncryptionKeyId');
-    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>('evaluationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobEvaluationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failureMessages = registerOutput<List<String>>('failureMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>('inferenceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobInferenceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customerEncryptionKeyId = registerOutput<String?>(
+      'customerEncryptionKeyId',
+    );
+    evaluationConfig = registerOutput<EvaluationJobEvaluationConfig>(
+      'evaluationConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobEvaluationConfig.fromMap,
+      ),
+    );
+    failureMessages = registerOutput<List<String>>(
+      'failureMessages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inferenceConfig = registerOutput<EvaluationJobInferenceConfig>(
+      'inferenceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobInferenceConfig.fromMap,
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobDescription = registerOutput<String?>('jobDescription');
     jobName = registerOutput<String>('jobName');
     jobType = registerOutput<String>('jobType');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<EvaluationJobOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EvaluationJobOutputDataConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     skipDestroy = registerOutput<bool?>('skipDestroy');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<EvaluationJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<EvaluationJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationJobTimeouts.fromMap),
+    );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of PrivateDnsNameOptionsOnLaunchModelProperties
-class PrivateDnsNameOptionsOnLaunchModelPropertiesResponse {
+class const PrivateDnsNameOptionsOnLaunchModelPropertiesResponse({
   /// Property enableResourceNameDnsAAAARecord
-  final pulumi.Input<bool?>? enableResourceNameDnsAAAARecord;
+  final pulumi.Input<bool?>? enableResourceNameDnsAAAARecord,
+
   /// Property enableResourceNameDnsARecord
-  final pulumi.Input<bool?>? enableResourceNameDnsARecord;
+  final pulumi.Input<bool?>? enableResourceNameDnsARecord,
+
   /// Property hostnameType
-  final pulumi.Input<String?>? hostnameType;
-
-  /// Creates a new [PrivateDnsNameOptionsOnLaunchModelPropertiesResponse].
-  /// [enableResourceNameDnsAAAARecord] Property enableResourceNameDnsAAAARecord
-  /// [enableResourceNameDnsARecord] Property enableResourceNameDnsARecord
-  /// [hostnameType] Property hostnameType
-  const PrivateDnsNameOptionsOnLaunchModelPropertiesResponse({
-    this.enableResourceNameDnsAAAARecord,
-    this.enableResourceNameDnsARecord,
-    this.hostnameType,
-  });
-
+  final pulumi.Input<String?>? hostnameType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableResourceNameDnsAAAARecord': ?enableResourceNameDnsAAAARecord,
@@ -29,11 +21,20 @@ class PrivateDnsNameOptionsOnLaunchModelPropertiesResponse {
     };
   }
 
-  factory PrivateDnsNameOptionsOnLaunchModelPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateDnsNameOptionsOnLaunchModelPropertiesResponse(
-      enableResourceNameDnsAAAARecord: (() { final guardedValue = map['enableResourceNameDnsAAAARecord']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableResourceNameDnsARecord: (() { final guardedValue = map['enableResourceNameDnsARecord']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      hostnameType: (() { final guardedValue = map['hostnameType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableResourceNameDnsAAAARecord: pulumi.decodeOptionalInput(
+        map['enableResourceNameDnsAAAARecord'],
+        pulumi.decodeBool,
+      ),
+      enableResourceNameDnsARecord: pulumi.decodeOptionalInput(
+        map['enableResourceNameDnsARecord'],
+        pulumi.decodeBool,
+      ),
+      hostnameType: pulumi.decodeOptionalInput(
+        map['hostnameType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

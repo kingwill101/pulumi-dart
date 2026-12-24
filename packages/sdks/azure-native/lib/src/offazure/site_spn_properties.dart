@@ -3,48 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Class for site properties.
-class SiteSpnProperties {
+class const SiteSpnProperties({
   /// Gets or sets the AAD Authority URL which was used to request the token for
   /// the
   /// service principal.
-  final pulumi.Input<String?>? aadAuthority;
+  final pulumi.Input<String?>? aadAuthority,
+
   /// Gets or sets the application/client Id for the service principal with which
   /// the
   /// on-premise management/data plane components would communicate
   /// with our Azure
   /// services.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Gets or sets the intended audience for the service principal.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Gets or sets the object Id of the service principal with which the on-premise
   ///
   /// management/data plane components would communicate with our Azure
   /// services.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// Gets or sets the raw certificate data for building certificate expiry flows.
-  final pulumi.Input<String?>? rawCertData;
+  final pulumi.Input<String?>? rawCertData,
+
   /// Gets or sets the tenant Id for the service principal with which the
   /// on-premise
   /// management/data plane components would communicate with
   /// our Azure services.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [SiteSpnProperties].
-  /// [aadAuthority] Gets or sets the AAD Authority URL which was used to request the token for
-  /// [applicationId] Gets or sets the application/client Id for the service principal with which
-  /// [audience] Gets or sets the intended audience for the service principal.
-  /// [objectId] Gets or sets the object Id of the service principal with which the on-premise
-  /// [rawCertData] Gets or sets the raw certificate data for building certificate expiry flows.
-  /// [tenantId] Gets or sets the tenant Id for the service principal with which the
-  const SiteSpnProperties({
-    this.aadAuthority,
-    this.applicationId,
-    this.audience,
-    this.objectId,
-    this.rawCertData,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadAuthority': ?aadAuthority,
@@ -56,14 +45,32 @@ class SiteSpnProperties {
     };
   }
 
-  factory SiteSpnProperties.fromMap(Map<String, dynamic> map) {
-    return SiteSpnProperties(
-      aadAuthority: (() { final guardedValue = map['aadAuthority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rawCertData: (() { final guardedValue = map['rawCertData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadAuthority: pulumi.decodeOptionalInput(
+        map['aadAuthority'],
+        pulumi.decodeString,
+      ),
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      rawCertData: pulumi.decodeOptionalInput(
+        map['rawCertData'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

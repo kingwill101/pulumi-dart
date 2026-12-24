@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listTaskDetails.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_list_task_details_args_doc}
-class ListTaskDetailsArgs {
+class const ListTaskDetailsArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the container registry task.
-  final pulumi.Input<String> taskName;
-
-  /// Creates a new [ListTaskDetailsArgs].
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  /// [taskName] The name of the container registry task.
-  const ListTaskDetailsArgs({
-    required this.registryName,
-    required this.resourceGroupName,
-    required this.taskName,
-  });
-
+  required final pulumi.Input<String> taskName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': registryName,
@@ -32,11 +24,17 @@ class ListTaskDetailsArgs {
     };
   }
 
-  factory ListTaskDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return ListTaskDetailsArgs(
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      taskName: pulumi.Input.fromValue(map['taskName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      taskName: pulumi.decodeInput(map['taskName'], pulumi.decodeString),
     );
   }
 }

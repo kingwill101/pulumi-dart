@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionalTieredCache.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_regional_tiered_cache_get_regional_tiered_cache_args_doc}
-class GetRegionalTieredCacheArgs {
+class const GetRegionalTieredCacheArgs({
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetRegionalTieredCacheArgs].
-  /// [zoneId] Identifier.
-  const GetRegionalTieredCacheArgs({
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'zoneId': ?zoneId};
   }
 
-  factory GetRegionalTieredCacheArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionalTieredCacheArgs(
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

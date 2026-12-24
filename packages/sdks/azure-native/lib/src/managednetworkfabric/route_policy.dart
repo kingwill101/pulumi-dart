@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_policy_args.dart';
 import 'route_policy_statement_properties_response.dart';
 import 'system_data_response.dart';
@@ -515,30 +516,44 @@ import 'system_data_response.dart';
 class RoutePolicy extends pulumi.CustomResource {
   /// AddressFamilyType. This parameter decides whether the given ipv4 or ipv6 route policy.
   late final pulumi.Output<String?> addressFamilyType;
+
   /// Administrative state of the resource.
   late final pulumi.Output<String> administrativeState;
+
   /// Switch configuration description.
   late final pulumi.Output<String?> annotation;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Configuration state of the resource.
   late final pulumi.Output<String> configurationState;
+
   /// Default action that needs to be applied when no condition is matched. Example: Permit | Deny.
   late final pulumi.Output<String?> defaultAction;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Arm Resource ID of Network Fabric.
   late final pulumi.Output<String> networkFabricId;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Route Policy statements.
-  late final pulumi.Output<List<RoutePolicyStatementPropertiesResponse>> statements;
+  late final pulumi.Output<List<RoutePolicyStatementPropertiesResponse>>
+  statements;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -551,11 +566,11 @@ class RoutePolicy extends pulumi.CustomResource {
     RoutePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:managednetworkfabric:RoutePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:managednetworkfabric:RoutePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressFamilyType = registerOutput<String?>('addressFamilyType');
     administrativeState = registerOutput<String>('administrativeState');
     annotation = registerOutput<String?>('annotation');
@@ -566,9 +581,28 @@ class RoutePolicy extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     networkFabricId = registerOutput<String>('networkFabricId');
     provisioningState = registerOutput<String>('provisioningState');
-    statements = registerOutput<List<RoutePolicyStatementPropertiesResponse>>('statements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutePolicyStatementPropertiesResponse>(guardedValue, (value) => RoutePolicyStatementPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statements = registerOutput<List<RoutePolicyStatementPropertiesResponse>>(
+      'statements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RoutePolicyStatementPropertiesResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -588,12 +622,31 @@ class RoutePolicy extends pulumi.CustomResource {
     configurationState = registerOutput<String>('configurationState');
     defaultAction = registerOutput<String?>('defaultAction');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkFabricId = registerOutput<String>('networkFabricId');
     provisioningState = registerOutput<String>('provisioningState');
-    statements = registerOutput<List<RoutePolicyStatementPropertiesResponse>>('statements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutePolicyStatementPropertiesResponse>(guardedValue, (value) => RoutePolicyStatementPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statements = registerOutput<List<RoutePolicyStatementPropertiesResponse>>(
+      'statements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RoutePolicyStatementPropertiesResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

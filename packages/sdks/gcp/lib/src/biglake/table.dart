@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_args.dart';
 import 'table_hive_options.dart';
 import 'table_state.dart';
@@ -612,13 +613,16 @@ class Table extends pulumi.CustomResource {
   /// digits. Examples: "2014-10-02T15:01:23Z" and
   /// "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// The id of the parent database.
   late final pulumi.Output<String?> database;
+
   /// Output only. The deletion time of the table. Only set after the
   /// table is deleted. A timestamp in RFC3339 UTC "Zulu" format, with
   /// nanosecond resolution and up to nine fractional digits. Examples:
   /// "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -626,25 +630,31 @@ class Table extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The checksum of a table object computed by the server based on the value
   /// of other fields. It may be sent on update requests to ensure the client
   /// has an up-to-date value before proceeding. It is only checked for update
   /// table operations.
   late final pulumi.Output<String> etag;
+
   /// Output only. The time when this table is considered expired. Only set
   /// after the table is deleted. A timestamp in RFC3339 UTC "Zulu" format,
   /// with nanosecond resolution and up to nine fractional digits. Examples:
   /// "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> expireTime;
+
   /// Options of a Hive table.
   /// Structure is documented below.
   late final pulumi.Output<TableHiveOptions?> hiveOptions;
+
   /// Output only. The name of the Table. Format:
   /// projects/{project_id_or_number}/locations/{locationId}/catalogs/{catalogId}/databases/{databaseId}/tables/{tableId}
   late final pulumi.Output<String> name;
+
   /// The database type.
   /// Possible values are: `HIVE`.
   late final pulumi.Output<String?> type;
+
   /// Output only. The last modification time of the table. A timestamp in
   /// RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine
   /// fractional digits. Examples: "2014-10-02T15:01:23Z" and
@@ -655,23 +665,24 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_biglake_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:biglake/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:biglake/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
-    hiveOptions = registerOutput<TableHiveOptions?>('hiveOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableHiveOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hiveOptions = registerOutput<TableHiveOptions?>(
+      'hiveOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableHiveOptions.fromMap),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
@@ -696,18 +707,22 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
-    hiveOptions = registerOutput<TableHiveOptions?>('hiveOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableHiveOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hiveOptions = registerOutput<TableHiveOptions?>(
+      'hiveOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableHiveOptions.fromMap),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
@@ -728,8 +743,12 @@ class Table extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
-    hiveOptions = registerOutput<TableHiveOptions?>('hiveOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableHiveOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    hiveOptions = registerOutput<TableHiveOptions?>(
+      'hiveOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableHiveOptions.fromMap),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
   }

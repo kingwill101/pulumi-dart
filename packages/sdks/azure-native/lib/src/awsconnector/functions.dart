@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_analyzer_analyzer_args.dart';
 import 'get_access_analyzer_analyzer_result.dart';
 import 'get_acm_certificate_summary_args.dart';
@@ -246,11 +247,13 @@ pulumi.Output<GetAccessAnalyzerAnalyzerResult> getAccessAnalyzerAnalyzerOutput(
   GetAccessAnalyzerAnalyzerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getAccessAnalyzerAnalyzer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessAnalyzerAnalyzerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getAccessAnalyzerAnalyzer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessAnalyzerAnalyzerResult.fromMap);
 }
 
 /// Get a AcmCertificateSummary
@@ -275,11 +278,13 @@ pulumi.Output<GetAcmCertificateSummaryResult> getAcmCertificateSummaryOutput(
   GetAcmCertificateSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getAcmCertificateSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAcmCertificateSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getAcmCertificateSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAcmCertificateSummaryResult.fromMap);
 }
 
 /// Get a ApiGatewayRestApi
@@ -304,11 +309,13 @@ pulumi.Output<GetApiGatewayRestApiResult> getApiGatewayRestApiOutput(
   GetApiGatewayRestApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getApiGatewayRestApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiGatewayRestApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getApiGatewayRestApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiGatewayRestApiResult.fromMap);
 }
 
 /// Get a ApiGatewayStage
@@ -333,11 +340,13 @@ pulumi.Output<GetApiGatewayStageResult> getApiGatewayStageOutput(
   GetApiGatewayStageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getApiGatewayStage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiGatewayStageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getApiGatewayStage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiGatewayStageResult.fromMap);
 }
 
 /// Get a AppSyncGraphqlApi
@@ -362,11 +371,13 @@ pulumi.Output<GetAppSyncGraphqlApiResult> getAppSyncGraphqlApiOutput(
   GetAppSyncGraphqlApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getAppSyncGraphqlApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppSyncGraphqlApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getAppSyncGraphqlApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppSyncGraphqlApiResult.fromMap);
 }
 
 /// Get a AutoScalingAutoScalingGroup
@@ -387,15 +398,18 @@ Future<GetAutoScalingAutoScalingGroupResult> getAutoScalingAutoScalingGroup(
   return GetAutoScalingAutoScalingGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetAutoScalingAutoScalingGroupResult> getAutoScalingAutoScalingGroupOutput(
+pulumi.Output<GetAutoScalingAutoScalingGroupResult>
+getAutoScalingAutoScalingGroupOutput(
   GetAutoScalingAutoScalingGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getAutoScalingAutoScalingGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoScalingAutoScalingGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getAutoScalingAutoScalingGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoScalingAutoScalingGroupResult.fromMap);
 }
 
 /// Get a CloudFormationStack
@@ -420,11 +434,13 @@ pulumi.Output<GetCloudFormationStackResult> getCloudFormationStackOutput(
   GetCloudFormationStackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCloudFormationStack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudFormationStackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCloudFormationStack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudFormationStackResult.fromMap);
 }
 
 /// Get a CloudFormationStackSet
@@ -449,11 +465,13 @@ pulumi.Output<GetCloudFormationStackSetResult> getCloudFormationStackSetOutput(
   GetCloudFormationStackSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCloudFormationStackSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudFormationStackSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCloudFormationStackSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudFormationStackSetResult.fromMap);
 }
 
 /// Get a CloudFrontDistribution
@@ -478,11 +496,13 @@ pulumi.Output<GetCloudFrontDistributionResult> getCloudFrontDistributionOutput(
   GetCloudFrontDistributionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCloudFrontDistribution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudFrontDistributionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCloudFrontDistribution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudFrontDistributionResult.fromMap);
 }
 
 /// Get a CloudTrailTrail
@@ -507,11 +527,13 @@ pulumi.Output<GetCloudTrailTrailResult> getCloudTrailTrailOutput(
   GetCloudTrailTrailArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCloudTrailTrail',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudTrailTrailResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCloudTrailTrail',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudTrailTrailResult.fromMap);
 }
 
 /// Get a CloudWatchAlarm
@@ -536,11 +558,13 @@ pulumi.Output<GetCloudWatchAlarmResult> getCloudWatchAlarmOutput(
   GetCloudWatchAlarmArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCloudWatchAlarm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudWatchAlarmResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCloudWatchAlarm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudWatchAlarmResult.fromMap);
 }
 
 /// Get a CodeBuildProject
@@ -565,11 +589,13 @@ pulumi.Output<GetCodeBuildProjectResult> getCodeBuildProjectOutput(
   GetCodeBuildProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCodeBuildProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCodeBuildProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCodeBuildProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCodeBuildProjectResult.fromMap);
 }
 
 /// Get a CodeBuildSourceCredentialsInfo
@@ -577,7 +603,8 @@ pulumi.Output<GetCodeBuildProjectResult> getCodeBuildProjectOutput(
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_code_build_source_credentials_info_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCodeBuildSourceCredentialsInfoResult> getCodeBuildSourceCredentialsInfo(
+Future<GetCodeBuildSourceCredentialsInfoResult>
+getCodeBuildSourceCredentialsInfo(
   GetCodeBuildSourceCredentialsInfoArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -590,15 +617,18 @@ Future<GetCodeBuildSourceCredentialsInfoResult> getCodeBuildSourceCredentialsInf
   return GetCodeBuildSourceCredentialsInfoResult.fromMap(result);
 }
 
-pulumi.Output<GetCodeBuildSourceCredentialsInfoResult> getCodeBuildSourceCredentialsInfoOutput(
+pulumi.Output<GetCodeBuildSourceCredentialsInfoResult>
+getCodeBuildSourceCredentialsInfoOutput(
   GetCodeBuildSourceCredentialsInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getCodeBuildSourceCredentialsInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCodeBuildSourceCredentialsInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getCodeBuildSourceCredentialsInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCodeBuildSourceCredentialsInfoResult.fromMap);
 }
 
 /// Get a ConfigServiceConfigurationRecorder
@@ -606,7 +636,8 @@ pulumi.Output<GetCodeBuildSourceCredentialsInfoResult> getCodeBuildSourceCredent
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_config_service_configuration_recorder_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigServiceConfigurationRecorderResult> getConfigServiceConfigurationRecorder(
+Future<GetConfigServiceConfigurationRecorderResult>
+getConfigServiceConfigurationRecorder(
   GetConfigServiceConfigurationRecorderArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -619,15 +650,18 @@ Future<GetConfigServiceConfigurationRecorderResult> getConfigServiceConfiguratio
   return GetConfigServiceConfigurationRecorderResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigServiceConfigurationRecorderResult> getConfigServiceConfigurationRecorderOutput(
+pulumi.Output<GetConfigServiceConfigurationRecorderResult>
+getConfigServiceConfigurationRecorderOutput(
   GetConfigServiceConfigurationRecorderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getConfigServiceConfigurationRecorder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigServiceConfigurationRecorderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getConfigServiceConfigurationRecorder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigServiceConfigurationRecorderResult.fromMap);
 }
 
 /// Get a ConfigServiceConfigurationRecorderStatus
@@ -635,7 +669,8 @@ pulumi.Output<GetConfigServiceConfigurationRecorderResult> getConfigServiceConfi
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_config_service_configuration_recorder_status_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigServiceConfigurationRecorderStatusResult> getConfigServiceConfigurationRecorderStatus(
+Future<GetConfigServiceConfigurationRecorderStatusResult>
+getConfigServiceConfigurationRecorderStatus(
   GetConfigServiceConfigurationRecorderStatusArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -648,15 +683,18 @@ Future<GetConfigServiceConfigurationRecorderStatusResult> getConfigServiceConfig
   return GetConfigServiceConfigurationRecorderStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigServiceConfigurationRecorderStatusResult> getConfigServiceConfigurationRecorderStatusOutput(
+pulumi.Output<GetConfigServiceConfigurationRecorderStatusResult>
+getConfigServiceConfigurationRecorderStatusOutput(
   GetConfigServiceConfigurationRecorderStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getConfigServiceConfigurationRecorderStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigServiceConfigurationRecorderStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getConfigServiceConfigurationRecorderStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigServiceConfigurationRecorderStatusResult.fromMap);
 }
 
 /// Get a ConfigServiceDeliveryChannel
@@ -677,15 +715,18 @@ Future<GetConfigServiceDeliveryChannelResult> getConfigServiceDeliveryChannel(
   return GetConfigServiceDeliveryChannelResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigServiceDeliveryChannelResult> getConfigServiceDeliveryChannelOutput(
+pulumi.Output<GetConfigServiceDeliveryChannelResult>
+getConfigServiceDeliveryChannelOutput(
   GetConfigServiceDeliveryChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getConfigServiceDeliveryChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigServiceDeliveryChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getConfigServiceDeliveryChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigServiceDeliveryChannelResult.fromMap);
 }
 
 /// Get a DatabaseMigrationServiceReplicationInstance
@@ -693,7 +734,8 @@ pulumi.Output<GetConfigServiceDeliveryChannelResult> getConfigServiceDeliveryCha
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_database_migration_service_replication_instance_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseMigrationServiceReplicationInstanceResult> getDatabaseMigrationServiceReplicationInstance(
+Future<GetDatabaseMigrationServiceReplicationInstanceResult>
+getDatabaseMigrationServiceReplicationInstance(
   GetDatabaseMigrationServiceReplicationInstanceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -706,15 +748,18 @@ Future<GetDatabaseMigrationServiceReplicationInstanceResult> getDatabaseMigratio
   return GetDatabaseMigrationServiceReplicationInstanceResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationServiceReplicationInstanceResult> getDatabaseMigrationServiceReplicationInstanceOutput(
+pulumi.Output<GetDatabaseMigrationServiceReplicationInstanceResult>
+getDatabaseMigrationServiceReplicationInstanceOutput(
   GetDatabaseMigrationServiceReplicationInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getDatabaseMigrationServiceReplicationInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationServiceReplicationInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getDatabaseMigrationServiceReplicationInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationServiceReplicationInstanceResult.fromMap);
 }
 
 /// Get a DaxCluster
@@ -739,11 +784,13 @@ pulumi.Output<GetDaxClusterResult> getDaxClusterOutput(
   GetDaxClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getDaxCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDaxClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getDaxCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDaxClusterResult.fromMap);
 }
 
 /// Get a DynamoDBContinuousBackupsDescription
@@ -751,7 +798,8 @@ pulumi.Output<GetDaxClusterResult> getDaxClusterOutput(
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_dynamo_db_continuous_backups_description_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDynamoDbContinuousBackupsDescriptionResult> getDynamoDbContinuousBackupsDescription(
+Future<GetDynamoDbContinuousBackupsDescriptionResult>
+getDynamoDbContinuousBackupsDescription(
   GetDynamoDbContinuousBackupsDescriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -764,15 +812,18 @@ Future<GetDynamoDbContinuousBackupsDescriptionResult> getDynamoDbContinuousBacku
   return GetDynamoDbContinuousBackupsDescriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetDynamoDbContinuousBackupsDescriptionResult> getDynamoDbContinuousBackupsDescriptionOutput(
+pulumi.Output<GetDynamoDbContinuousBackupsDescriptionResult>
+getDynamoDbContinuousBackupsDescriptionOutput(
   GetDynamoDbContinuousBackupsDescriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getDynamoDbContinuousBackupsDescription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamoDbContinuousBackupsDescriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getDynamoDbContinuousBackupsDescription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamoDbContinuousBackupsDescriptionResult.fromMap);
 }
 
 /// Get a DynamoDBTable
@@ -797,11 +848,13 @@ pulumi.Output<GetDynamoDbTableResult> getDynamoDbTableOutput(
   GetDynamoDbTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getDynamoDbTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamoDbTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getDynamoDbTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamoDbTableResult.fromMap);
 }
 
 /// Get a Ec2AccountAttribute
@@ -826,11 +879,13 @@ pulumi.Output<GetEc2AccountAttributeResult> getEc2AccountAttributeOutput(
   GetEc2AccountAttributeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2AccountAttribute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2AccountAttributeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2AccountAttribute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2AccountAttributeResult.fromMap);
 }
 
 /// Get a Ec2Address
@@ -855,11 +910,13 @@ pulumi.Output<GetEc2AddressResult> getEc2AddressOutput(
   GetEc2AddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Address',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2AddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Address',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2AddressResult.fromMap);
 }
 
 /// Get a Ec2FlowLog
@@ -884,11 +941,13 @@ pulumi.Output<GetEc2FlowLogResult> getEc2FlowLogOutput(
   GetEc2FlowLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2FlowLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2FlowLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2FlowLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2FlowLogResult.fromMap);
 }
 
 /// Get a Ec2Image
@@ -913,11 +972,13 @@ pulumi.Output<GetEc2ImageResult> getEc2ImageOutput(
   GetEc2ImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Image',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2ImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Image',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2ImageResult.fromMap);
 }
 
 /// Get a Ec2Instance
@@ -942,11 +1003,13 @@ pulumi.Output<GetEc2InstanceResult> getEc2InstanceOutput(
   GetEc2InstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Instance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2InstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Instance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2InstanceResult.fromMap);
 }
 
 /// Get a Ec2InstanceStatus
@@ -971,11 +1034,13 @@ pulumi.Output<GetEc2InstanceStatusResult> getEc2InstanceStatusOutput(
   GetEc2InstanceStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2InstanceStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2InstanceStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2InstanceStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2InstanceStatusResult.fromMap);
 }
 
 /// Get a Ec2Ipam
@@ -1000,11 +1065,13 @@ pulumi.Output<GetEc2IpamResult> getEc2IpamOutput(
   GetEc2IpamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Ipam',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2IpamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Ipam',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2IpamResult.fromMap);
 }
 
 /// Get a Ec2KeyPair
@@ -1029,11 +1096,13 @@ pulumi.Output<GetEc2KeyPairResult> getEc2KeyPairOutput(
   GetEc2KeyPairArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2KeyPair',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2KeyPairResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2KeyPair',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2KeyPairResult.fromMap);
 }
 
 /// Get a Ec2NetworkAcl
@@ -1058,11 +1127,13 @@ pulumi.Output<GetEc2NetworkAclResult> getEc2NetworkAclOutput(
   GetEc2NetworkAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2NetworkAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2NetworkAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2NetworkAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2NetworkAclResult.fromMap);
 }
 
 /// Get a Ec2NetworkInterface
@@ -1087,11 +1158,13 @@ pulumi.Output<GetEc2NetworkInterfaceResult> getEc2NetworkInterfaceOutput(
   GetEc2NetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2NetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2NetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2NetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2NetworkInterfaceResult.fromMap);
 }
 
 /// Get a Ec2RouteTable
@@ -1116,11 +1189,13 @@ pulumi.Output<GetEc2RouteTableResult> getEc2RouteTableOutput(
   GetEc2RouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2RouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2RouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2RouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2RouteTableResult.fromMap);
 }
 
 /// Get a Ec2SecurityGroup
@@ -1145,11 +1220,13 @@ pulumi.Output<GetEc2SecurityGroupResult> getEc2SecurityGroupOutput(
   GetEc2SecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2SecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2SecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2SecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2SecurityGroupResult.fromMap);
 }
 
 /// Get a Ec2Snapshot
@@ -1174,11 +1251,13 @@ pulumi.Output<GetEc2SnapshotResult> getEc2SnapshotOutput(
   GetEc2SnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Snapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2SnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Snapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2SnapshotResult.fromMap);
 }
 
 /// Get a Ec2Subnet
@@ -1203,11 +1282,13 @@ pulumi.Output<GetEc2SubnetResult> getEc2SubnetOutput(
   GetEc2SubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Subnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2SubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Subnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2SubnetResult.fromMap);
 }
 
 /// Get a Ec2Volume
@@ -1232,11 +1313,13 @@ pulumi.Output<GetEc2VolumeResult> getEc2VolumeOutput(
   GetEc2VolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Volume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2VolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Volume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2VolumeResult.fromMap);
 }
 
 /// Get a Ec2Vpc
@@ -1261,11 +1344,13 @@ pulumi.Output<GetEc2VpcResult> getEc2VpcOutput(
   GetEc2VpcArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2Vpc',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2VpcResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2Vpc',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2VpcResult.fromMap);
 }
 
 /// Get a Ec2VPCEndpoint
@@ -1290,11 +1375,13 @@ pulumi.Output<GetEc2VpcEndpointResult> getEc2VpcEndpointOutput(
   GetEc2VpcEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2VpcEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2VpcEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2VpcEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2VpcEndpointResult.fromMap);
 }
 
 /// Get a Ec2VPCPeeringConnection
@@ -1315,15 +1402,18 @@ Future<GetEc2VpcPeeringConnectionResult> getEc2VpcPeeringConnection(
   return GetEc2VpcPeeringConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetEc2VpcPeeringConnectionResult> getEc2VpcPeeringConnectionOutput(
+pulumi.Output<GetEc2VpcPeeringConnectionResult>
+getEc2VpcPeeringConnectionOutput(
   GetEc2VpcPeeringConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEc2VpcPeeringConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEc2VpcPeeringConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEc2VpcPeeringConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEc2VpcPeeringConnectionResult.fromMap);
 }
 
 /// Get a EcrImageDetail
@@ -1348,11 +1438,13 @@ pulumi.Output<GetEcrImageDetailResult> getEcrImageDetailOutput(
   GetEcrImageDetailArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEcrImageDetail',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEcrImageDetailResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEcrImageDetail',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEcrImageDetailResult.fromMap);
 }
 
 /// Get a EcrRepository
@@ -1377,11 +1469,13 @@ pulumi.Output<GetEcrRepositoryResult> getEcrRepositoryOutput(
   GetEcrRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEcrRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEcrRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEcrRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEcrRepositoryResult.fromMap);
 }
 
 /// Get a EcsCluster
@@ -1406,11 +1500,13 @@ pulumi.Output<GetEcsClusterResult> getEcsClusterOutput(
   GetEcsClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEcsCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEcsClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEcsCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEcsClusterResult.fromMap);
 }
 
 /// Get a EcsService
@@ -1435,11 +1531,13 @@ pulumi.Output<GetEcsServiceResult> getEcsServiceOutput(
   GetEcsServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEcsService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEcsServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEcsService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEcsServiceResult.fromMap);
 }
 
 /// Get a EcsTaskDefinition
@@ -1464,11 +1562,13 @@ pulumi.Output<GetEcsTaskDefinitionResult> getEcsTaskDefinitionOutput(
   GetEcsTaskDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEcsTaskDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEcsTaskDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEcsTaskDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEcsTaskDefinitionResult.fromMap);
 }
 
 /// Get a EfsFileSystem
@@ -1493,11 +1593,13 @@ pulumi.Output<GetEfsFileSystemResult> getEfsFileSystemOutput(
   GetEfsFileSystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEfsFileSystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEfsFileSystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEfsFileSystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEfsFileSystemResult.fromMap);
 }
 
 /// Get a EfsMountTarget
@@ -1522,11 +1624,13 @@ pulumi.Output<GetEfsMountTargetResult> getEfsMountTargetOutput(
   GetEfsMountTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEfsMountTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEfsMountTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEfsMountTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEfsMountTargetResult.fromMap);
 }
 
 /// Get a EksCluster
@@ -1551,11 +1655,13 @@ pulumi.Output<GetEksClusterResult> getEksClusterOutput(
   GetEksClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEksCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEksClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEksCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEksClusterResult.fromMap);
 }
 
 /// Get a EksNodegroup
@@ -1580,11 +1686,13 @@ pulumi.Output<GetEksNodegroupResult> getEksNodegroupOutput(
   GetEksNodegroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEksNodegroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEksNodegroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEksNodegroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEksNodegroupResult.fromMap);
 }
 
 /// Get a ElasticBeanstalkApplication
@@ -1605,15 +1713,18 @@ Future<GetElasticBeanstalkApplicationResult> getElasticBeanstalkApplication(
   return GetElasticBeanstalkApplicationResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticBeanstalkApplicationResult> getElasticBeanstalkApplicationOutput(
+pulumi.Output<GetElasticBeanstalkApplicationResult>
+getElasticBeanstalkApplicationOutput(
   GetElasticBeanstalkApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticBeanstalkApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBeanstalkApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticBeanstalkApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBeanstalkApplicationResult.fromMap);
 }
 
 /// Get a ElasticBeanstalkConfigurationTemplate
@@ -1621,7 +1732,8 @@ pulumi.Output<GetElasticBeanstalkApplicationResult> getElasticBeanstalkApplicati
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_elastic_beanstalk_configuration_template_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetElasticBeanstalkConfigurationTemplateResult> getElasticBeanstalkConfigurationTemplate(
+Future<GetElasticBeanstalkConfigurationTemplateResult>
+getElasticBeanstalkConfigurationTemplate(
   GetElasticBeanstalkConfigurationTemplateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1634,15 +1746,18 @@ Future<GetElasticBeanstalkConfigurationTemplateResult> getElasticBeanstalkConfig
   return GetElasticBeanstalkConfigurationTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticBeanstalkConfigurationTemplateResult> getElasticBeanstalkConfigurationTemplateOutput(
+pulumi.Output<GetElasticBeanstalkConfigurationTemplateResult>
+getElasticBeanstalkConfigurationTemplateOutput(
   GetElasticBeanstalkConfigurationTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticBeanstalkConfigurationTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBeanstalkConfigurationTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticBeanstalkConfigurationTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBeanstalkConfigurationTemplateResult.fromMap);
 }
 
 /// Get a ElasticBeanstalkEnvironment
@@ -1663,15 +1778,18 @@ Future<GetElasticBeanstalkEnvironmentResult> getElasticBeanstalkEnvironment(
   return GetElasticBeanstalkEnvironmentResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticBeanstalkEnvironmentResult> getElasticBeanstalkEnvironmentOutput(
+pulumi.Output<GetElasticBeanstalkEnvironmentResult>
+getElasticBeanstalkEnvironmentOutput(
   GetElasticBeanstalkEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticBeanstalkEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBeanstalkEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticBeanstalkEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBeanstalkEnvironmentResult.fromMap);
 }
 
 /// Get a ElasticLoadBalancingV2Listener
@@ -1679,7 +1797,8 @@ pulumi.Output<GetElasticBeanstalkEnvironmentResult> getElasticBeanstalkEnvironme
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_elastic_load_balancing_v2_listener_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetElasticLoadBalancingV2ListenerResult> getElasticLoadBalancingV2Listener(
+Future<GetElasticLoadBalancingV2ListenerResult>
+getElasticLoadBalancingV2Listener(
   GetElasticLoadBalancingV2ListenerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1692,15 +1811,18 @@ Future<GetElasticLoadBalancingV2ListenerResult> getElasticLoadBalancingV2Listene
   return GetElasticLoadBalancingV2ListenerResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticLoadBalancingV2ListenerResult> getElasticLoadBalancingV2ListenerOutput(
+pulumi.Output<GetElasticLoadBalancingV2ListenerResult>
+getElasticLoadBalancingV2ListenerOutput(
   GetElasticLoadBalancingV2ListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticLoadBalancingV2Listener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticLoadBalancingV2ListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticLoadBalancingV2Listener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticLoadBalancingV2ListenerResult.fromMap);
 }
 
 /// Get a ElasticLoadBalancingV2LoadBalancer
@@ -1708,7 +1830,8 @@ pulumi.Output<GetElasticLoadBalancingV2ListenerResult> getElasticLoadBalancingV2
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_elastic_load_balancing_v2_load_balancer_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetElasticLoadBalancingV2LoadBalancerResult> getElasticLoadBalancingV2LoadBalancer(
+Future<GetElasticLoadBalancingV2LoadBalancerResult>
+getElasticLoadBalancingV2LoadBalancer(
   GetElasticLoadBalancingV2LoadBalancerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1721,15 +1844,18 @@ Future<GetElasticLoadBalancingV2LoadBalancerResult> getElasticLoadBalancingV2Loa
   return GetElasticLoadBalancingV2LoadBalancerResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticLoadBalancingV2LoadBalancerResult> getElasticLoadBalancingV2LoadBalancerOutput(
+pulumi.Output<GetElasticLoadBalancingV2LoadBalancerResult>
+getElasticLoadBalancingV2LoadBalancerOutput(
   GetElasticLoadBalancingV2LoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticLoadBalancingV2LoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticLoadBalancingV2LoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticLoadBalancingV2LoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticLoadBalancingV2LoadBalancerResult.fromMap);
 }
 
 /// Get a ElasticLoadBalancingV2TargetGroup
@@ -1737,7 +1863,8 @@ pulumi.Output<GetElasticLoadBalancingV2LoadBalancerResult> getElasticLoadBalanci
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_elastic_load_balancing_v2_target_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetElasticLoadBalancingV2TargetGroupResult> getElasticLoadBalancingV2TargetGroup(
+Future<GetElasticLoadBalancingV2TargetGroupResult>
+getElasticLoadBalancingV2TargetGroup(
   GetElasticLoadBalancingV2TargetGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1750,15 +1877,18 @@ Future<GetElasticLoadBalancingV2TargetGroupResult> getElasticLoadBalancingV2Targ
   return GetElasticLoadBalancingV2TargetGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticLoadBalancingV2TargetGroupResult> getElasticLoadBalancingV2TargetGroupOutput(
+pulumi.Output<GetElasticLoadBalancingV2TargetGroupResult>
+getElasticLoadBalancingV2TargetGroupOutput(
   GetElasticLoadBalancingV2TargetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticLoadBalancingV2TargetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticLoadBalancingV2TargetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticLoadBalancingV2TargetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticLoadBalancingV2TargetGroupResult.fromMap);
 }
 
 /// Get a ElasticLoadBalancingv2TargetHealthDescription
@@ -1766,7 +1896,8 @@ pulumi.Output<GetElasticLoadBalancingV2TargetGroupResult> getElasticLoadBalancin
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_elastic_load_balancingv2_target_health_description_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetElasticLoadBalancingv2TargetHealthDescriptionResult> getElasticLoadBalancingv2TargetHealthDescription(
+Future<GetElasticLoadBalancingv2TargetHealthDescriptionResult>
+getElasticLoadBalancingv2TargetHealthDescription(
   GetElasticLoadBalancingv2TargetHealthDescriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1779,15 +1910,18 @@ Future<GetElasticLoadBalancingv2TargetHealthDescriptionResult> getElasticLoadBal
   return GetElasticLoadBalancingv2TargetHealthDescriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetElasticLoadBalancingv2TargetHealthDescriptionResult> getElasticLoadBalancingv2TargetHealthDescriptionOutput(
+pulumi.Output<GetElasticLoadBalancingv2TargetHealthDescriptionResult>
+getElasticLoadBalancingv2TargetHealthDescriptionOutput(
   GetElasticLoadBalancingv2TargetHealthDescriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getElasticLoadBalancingv2TargetHealthDescription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticLoadBalancingv2TargetHealthDescriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getElasticLoadBalancingv2TargetHealthDescription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticLoadBalancingv2TargetHealthDescriptionResult.fromMap);
 }
 
 /// Get a EmrCluster
@@ -1812,11 +1946,13 @@ pulumi.Output<GetEmrClusterResult> getEmrClusterOutput(
   GetEmrClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getEmrCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmrClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getEmrCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmrClusterResult.fromMap);
 }
 
 /// Get a GuardDutyDetector
@@ -1841,11 +1977,13 @@ pulumi.Output<GetGuardDutyDetectorResult> getGuardDutyDetectorOutput(
   GetGuardDutyDetectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getGuardDutyDetector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuardDutyDetectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getGuardDutyDetector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuardDutyDetectorResult.fromMap);
 }
 
 /// Get a IamAccessKeyLastUsed
@@ -1870,11 +2008,13 @@ pulumi.Output<GetIamAccessKeyLastUsedResult> getIamAccessKeyLastUsedOutput(
   GetIamAccessKeyLastUsedArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamAccessKeyLastUsed',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamAccessKeyLastUsedResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamAccessKeyLastUsed',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamAccessKeyLastUsedResult.fromMap);
 }
 
 /// Get a IamAccessKeyMetadata
@@ -1895,15 +2035,18 @@ Future<GetIamAccessKeyMetadataInfoResult> getIamAccessKeyMetadataInfo(
   return GetIamAccessKeyMetadataInfoResult.fromMap(result);
 }
 
-pulumi.Output<GetIamAccessKeyMetadataInfoResult> getIamAccessKeyMetadataInfoOutput(
+pulumi.Output<GetIamAccessKeyMetadataInfoResult>
+getIamAccessKeyMetadataInfoOutput(
   GetIamAccessKeyMetadataInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamAccessKeyMetadataInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamAccessKeyMetadataInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamAccessKeyMetadataInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamAccessKeyMetadataInfoResult.fromMap);
 }
 
 /// Get a IamGroup
@@ -1928,11 +2071,13 @@ pulumi.Output<GetIamGroupResult> getIamGroupOutput(
   GetIamGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamGroupResult.fromMap);
 }
 
 /// Get a IamInstanceProfile
@@ -1957,11 +2102,13 @@ pulumi.Output<GetIamInstanceProfileResult> getIamInstanceProfileOutput(
   GetIamInstanceProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamInstanceProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamInstanceProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamInstanceProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamInstanceProfileResult.fromMap);
 }
 
 /// Get a IamMFADevice
@@ -1986,11 +2133,13 @@ pulumi.Output<GetIamMfaDeviceResult> getIamMfaDeviceOutput(
   GetIamMfaDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamMfaDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamMfaDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamMfaDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamMfaDeviceResult.fromMap);
 }
 
 /// Get a IamPasswordPolicy
@@ -2015,11 +2164,13 @@ pulumi.Output<GetIamPasswordPolicyResult> getIamPasswordPolicyOutput(
   GetIamPasswordPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamPasswordPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamPasswordPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamPasswordPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamPasswordPolicyResult.fromMap);
 }
 
 /// Get a IamPolicyVersion
@@ -2044,11 +2195,13 @@ pulumi.Output<GetIamPolicyVersionResult> getIamPolicyVersionOutput(
   GetIamPolicyVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamPolicyVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamPolicyVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamPolicyVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamPolicyVersionResult.fromMap);
 }
 
 /// Get a IamRole
@@ -2073,11 +2226,13 @@ pulumi.Output<GetIamRoleResult> getIamRoleOutput(
   GetIamRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamRoleResult.fromMap);
 }
 
 /// Get a IamServerCertificate
@@ -2102,11 +2257,13 @@ pulumi.Output<GetIamServerCertificateResult> getIamServerCertificateOutput(
   GetIamServerCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamServerCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamServerCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamServerCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamServerCertificateResult.fromMap);
 }
 
 /// Get a IamVirtualMFADevice
@@ -2131,11 +2288,13 @@ pulumi.Output<GetIamVirtualMfaDeviceResult> getIamVirtualMfaDeviceOutput(
   GetIamVirtualMfaDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getIamVirtualMfaDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamVirtualMfaDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getIamVirtualMfaDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamVirtualMfaDeviceResult.fromMap);
 }
 
 /// Get a KmsAlias
@@ -2160,11 +2319,13 @@ pulumi.Output<GetKmsAliasResult> getKmsAliasOutput(
   GetKmsAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getKmsAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKmsAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getKmsAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKmsAliasResult.fromMap);
 }
 
 /// Get a KmsKey
@@ -2189,11 +2350,13 @@ pulumi.Output<GetKmsKeyResult> getKmsKeyOutput(
   GetKmsKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getKmsKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKmsKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getKmsKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKmsKeyResult.fromMap);
 }
 
 /// Get a LambdaFunction
@@ -2218,11 +2381,13 @@ pulumi.Output<GetLambdaFunctionResult> getLambdaFunctionOutput(
   GetLambdaFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLambdaFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLambdaFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLambdaFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLambdaFunctionResult.fromMap);
 }
 
 /// Get a LambdaFunctionCodeLocation
@@ -2243,15 +2408,18 @@ Future<GetLambdaFunctionCodeLocationResult> getLambdaFunctionCodeLocation(
   return GetLambdaFunctionCodeLocationResult.fromMap(result);
 }
 
-pulumi.Output<GetLambdaFunctionCodeLocationResult> getLambdaFunctionCodeLocationOutput(
+pulumi.Output<GetLambdaFunctionCodeLocationResult>
+getLambdaFunctionCodeLocationOutput(
   GetLambdaFunctionCodeLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLambdaFunctionCodeLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLambdaFunctionCodeLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLambdaFunctionCodeLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLambdaFunctionCodeLocationResult.fromMap);
 }
 
 /// Get a LightsailBucket
@@ -2276,11 +2444,13 @@ pulumi.Output<GetLightsailBucketResult> getLightsailBucketOutput(
   GetLightsailBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLightsailBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLightsailBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLightsailBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLightsailBucketResult.fromMap);
 }
 
 /// Get a LightsailInstance
@@ -2305,11 +2475,13 @@ pulumi.Output<GetLightsailInstanceResult> getLightsailInstanceOutput(
   GetLightsailInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLightsailInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLightsailInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLightsailInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLightsailInstanceResult.fromMap);
 }
 
 /// Get a LogsLogGroup
@@ -2334,11 +2506,13 @@ pulumi.Output<GetLogsLogGroupResult> getLogsLogGroupOutput(
   GetLogsLogGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLogsLogGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogsLogGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLogsLogGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogsLogGroupResult.fromMap);
 }
 
 /// Get a LogsLogStream
@@ -2363,11 +2537,13 @@ pulumi.Output<GetLogsLogStreamResult> getLogsLogStreamOutput(
   GetLogsLogStreamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLogsLogStream',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogsLogStreamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLogsLogStream',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogsLogStreamResult.fromMap);
 }
 
 /// Get a LogsMetricFilter
@@ -2392,11 +2568,13 @@ pulumi.Output<GetLogsMetricFilterResult> getLogsMetricFilterOutput(
   GetLogsMetricFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLogsMetricFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogsMetricFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLogsMetricFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogsMetricFilterResult.fromMap);
 }
 
 /// Get a LogsSubscriptionFilter
@@ -2421,11 +2599,13 @@ pulumi.Output<GetLogsSubscriptionFilterResult> getLogsSubscriptionFilterOutput(
   GetLogsSubscriptionFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getLogsSubscriptionFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogsSubscriptionFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getLogsSubscriptionFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogsSubscriptionFilterResult.fromMap);
 }
 
 /// Get a Macie2JobSummary
@@ -2450,11 +2630,13 @@ pulumi.Output<GetMacie2JobSummaryResult> getMacie2JobSummaryOutput(
   GetMacie2JobSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getMacie2JobSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMacie2JobSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getMacie2JobSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMacie2JobSummaryResult.fromMap);
 }
 
 /// Get a MacieAllowList
@@ -2479,11 +2661,13 @@ pulumi.Output<GetMacieAllowListResult> getMacieAllowListOutput(
   GetMacieAllowListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getMacieAllowList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMacieAllowListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getMacieAllowList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMacieAllowListResult.fromMap);
 }
 
 /// Get a NetworkFirewallFirewall
@@ -2504,15 +2688,18 @@ Future<GetNetworkFirewallFirewallResult> getNetworkFirewallFirewall(
   return GetNetworkFirewallFirewallResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallFirewallResult> getNetworkFirewallFirewallOutput(
+pulumi.Output<GetNetworkFirewallFirewallResult>
+getNetworkFirewallFirewallOutput(
   GetNetworkFirewallFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getNetworkFirewallFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getNetworkFirewallFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallFirewallResult.fromMap);
 }
 
 /// Get a NetworkFirewallFirewallPolicy
@@ -2533,15 +2720,18 @@ Future<GetNetworkFirewallFirewallPolicyResult> getNetworkFirewallFirewallPolicy(
   return GetNetworkFirewallFirewallPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallFirewallPolicyResult> getNetworkFirewallFirewallPolicyOutput(
+pulumi.Output<GetNetworkFirewallFirewallPolicyResult>
+getNetworkFirewallFirewallPolicyOutput(
   GetNetworkFirewallFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getNetworkFirewallFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getNetworkFirewallFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallFirewallPolicyResult.fromMap);
 }
 
 /// Get a NetworkFirewallRuleGroup
@@ -2562,15 +2752,18 @@ Future<GetNetworkFirewallRuleGroupResult> getNetworkFirewallRuleGroup(
   return GetNetworkFirewallRuleGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFirewallRuleGroupResult> getNetworkFirewallRuleGroupOutput(
+pulumi.Output<GetNetworkFirewallRuleGroupResult>
+getNetworkFirewallRuleGroupOutput(
   GetNetworkFirewallRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getNetworkFirewallRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFirewallRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getNetworkFirewallRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFirewallRuleGroupResult.fromMap);
 }
 
 /// Get a OpenSearchDomainStatus
@@ -2595,11 +2788,13 @@ pulumi.Output<GetOpenSearchDomainStatusResult> getOpenSearchDomainStatusOutput(
   GetOpenSearchDomainStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getOpenSearchDomainStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenSearchDomainStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getOpenSearchDomainStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenSearchDomainStatusResult.fromMap);
 }
 
 /// Get a OrganizationsAccount
@@ -2624,11 +2819,13 @@ pulumi.Output<GetOrganizationsAccountResult> getOrganizationsAccountOutput(
   GetOrganizationsAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getOrganizationsAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationsAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getOrganizationsAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationsAccountResult.fromMap);
 }
 
 /// Get a OrganizationsOrganization
@@ -2649,15 +2846,18 @@ Future<GetOrganizationsOrganizationResult> getOrganizationsOrganization(
   return GetOrganizationsOrganizationResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationsOrganizationResult> getOrganizationsOrganizationOutput(
+pulumi.Output<GetOrganizationsOrganizationResult>
+getOrganizationsOrganizationOutput(
   GetOrganizationsOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getOrganizationsOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationsOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getOrganizationsOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationsOrganizationResult.fromMap);
 }
 
 /// Get a RdsDBCluster
@@ -2682,11 +2882,13 @@ pulumi.Output<GetRdsDbClusterResult> getRdsDbClusterOutput(
   GetRdsDbClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsDbCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsDbClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsDbCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsDbClusterResult.fromMap);
 }
 
 /// Get a RdsDBInstance
@@ -2711,11 +2913,13 @@ pulumi.Output<GetRdsDbInstanceResult> getRdsDbInstanceOutput(
   GetRdsDbInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsDbInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsDbInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsDbInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsDbInstanceResult.fromMap);
 }
 
 /// Get a RdsDBSnapshot
@@ -2740,11 +2944,13 @@ pulumi.Output<GetRdsDbSnapshotResult> getRdsDbSnapshotOutput(
   GetRdsDbSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsDbSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsDbSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsDbSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsDbSnapshotResult.fromMap);
 }
 
 /// Get a RdsDBSnapshotAttributesResult
@@ -2765,15 +2971,18 @@ Future<GetRdsDbSnapshotAttributesResultResult> getRdsDbSnapshotAttributesResult(
   return GetRdsDbSnapshotAttributesResultResult.fromMap(result);
 }
 
-pulumi.Output<GetRdsDbSnapshotAttributesResultResult> getRdsDbSnapshotAttributesResultOutput(
+pulumi.Output<GetRdsDbSnapshotAttributesResultResult>
+getRdsDbSnapshotAttributesResultOutput(
   GetRdsDbSnapshotAttributesResultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsDbSnapshotAttributesResult',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsDbSnapshotAttributesResultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsDbSnapshotAttributesResult',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsDbSnapshotAttributesResultResult.fromMap);
 }
 
 /// Get a RdsEventSubscription
@@ -2798,11 +3007,13 @@ pulumi.Output<GetRdsEventSubscriptionResult> getRdsEventSubscriptionOutput(
   GetRdsEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsEventSubscriptionResult.fromMap);
 }
 
 /// Get a RdsExportTask
@@ -2827,11 +3038,13 @@ pulumi.Output<GetRdsExportTaskResult> getRdsExportTaskOutput(
   GetRdsExportTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRdsExportTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRdsExportTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRdsExportTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRdsExportTaskResult.fromMap);
 }
 
 /// Get a RedshiftCluster
@@ -2856,11 +3069,13 @@ pulumi.Output<GetRedshiftClusterResult> getRedshiftClusterOutput(
   GetRedshiftClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRedshiftCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedshiftClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRedshiftCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedshiftClusterResult.fromMap);
 }
 
 /// Get a RedshiftClusterParameterGroup
@@ -2881,15 +3096,18 @@ Future<GetRedshiftClusterParameterGroupResult> getRedshiftClusterParameterGroup(
   return GetRedshiftClusterParameterGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetRedshiftClusterParameterGroupResult> getRedshiftClusterParameterGroupOutput(
+pulumi.Output<GetRedshiftClusterParameterGroupResult>
+getRedshiftClusterParameterGroupOutput(
   GetRedshiftClusterParameterGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRedshiftClusterParameterGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedshiftClusterParameterGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRedshiftClusterParameterGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedshiftClusterParameterGroupResult.fromMap);
 }
 
 /// Get a Route53DomainsDomainSummary
@@ -2910,15 +3128,18 @@ Future<GetRoute53DomainsDomainSummaryResult> getRoute53DomainsDomainSummary(
   return GetRoute53DomainsDomainSummaryResult.fromMap(result);
 }
 
-pulumi.Output<GetRoute53DomainsDomainSummaryResult> getRoute53DomainsDomainSummaryOutput(
+pulumi.Output<GetRoute53DomainsDomainSummaryResult>
+getRoute53DomainsDomainSummaryOutput(
   GetRoute53DomainsDomainSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRoute53DomainsDomainSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoute53DomainsDomainSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRoute53DomainsDomainSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoute53DomainsDomainSummaryResult.fromMap);
 }
 
 /// Get a Route53HostedZone
@@ -2943,11 +3164,13 @@ pulumi.Output<GetRoute53HostedZoneResult> getRoute53HostedZoneOutput(
   GetRoute53HostedZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRoute53HostedZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoute53HostedZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRoute53HostedZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoute53HostedZoneResult.fromMap);
 }
 
 /// Get a Route53ResourceRecordSet
@@ -2968,15 +3191,18 @@ Future<GetRoute53ResourceRecordSetResult> getRoute53ResourceRecordSet(
   return GetRoute53ResourceRecordSetResult.fromMap(result);
 }
 
-pulumi.Output<GetRoute53ResourceRecordSetResult> getRoute53ResourceRecordSetOutput(
+pulumi.Output<GetRoute53ResourceRecordSetResult>
+getRoute53ResourceRecordSetOutput(
   GetRoute53ResourceRecordSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getRoute53ResourceRecordSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoute53ResourceRecordSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getRoute53ResourceRecordSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoute53ResourceRecordSetResult.fromMap);
 }
 
 /// Get a S3AccessControlPolicy
@@ -3001,11 +3227,13 @@ pulumi.Output<GetS3AccessControlPolicyResult> getS3AccessControlPolicyOutput(
   GetS3AccessControlPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getS3AccessControlPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3AccessControlPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getS3AccessControlPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3AccessControlPolicyResult.fromMap);
 }
 
 /// Get a S3AccessPoint
@@ -3030,11 +3258,13 @@ pulumi.Output<GetS3AccessPointResult> getS3AccessPointOutput(
   GetS3AccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getS3AccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3AccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getS3AccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3AccessPointResult.fromMap);
 }
 
 /// Get a S3Bucket
@@ -3059,11 +3289,13 @@ pulumi.Output<GetS3BucketResult> getS3BucketOutput(
   GetS3BucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getS3Bucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3BucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getS3Bucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3BucketResult.fromMap);
 }
 
 /// Get a S3BucketPolicy
@@ -3088,11 +3320,13 @@ pulumi.Output<GetS3BucketPolicyResult> getS3BucketPolicyOutput(
   GetS3BucketPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getS3BucketPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3BucketPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getS3BucketPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3BucketPolicyResult.fromMap);
 }
 
 /// Get a S3ControlMultiRegionAccessPointPolicyDocument
@@ -3100,7 +3334,8 @@ pulumi.Output<GetS3BucketPolicyResult> getS3BucketPolicyOutput(
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_s3_control_multi_region_access_point_policy_document_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetS3ControlMultiRegionAccessPointPolicyDocumentResult> getS3ControlMultiRegionAccessPointPolicyDocument(
+Future<GetS3ControlMultiRegionAccessPointPolicyDocumentResult>
+getS3ControlMultiRegionAccessPointPolicyDocument(
   GetS3ControlMultiRegionAccessPointPolicyDocumentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3113,15 +3348,18 @@ Future<GetS3ControlMultiRegionAccessPointPolicyDocumentResult> getS3ControlMulti
   return GetS3ControlMultiRegionAccessPointPolicyDocumentResult.fromMap(result);
 }
 
-pulumi.Output<GetS3ControlMultiRegionAccessPointPolicyDocumentResult> getS3ControlMultiRegionAccessPointPolicyDocumentOutput(
+pulumi.Output<GetS3ControlMultiRegionAccessPointPolicyDocumentResult>
+getS3ControlMultiRegionAccessPointPolicyDocumentOutput(
   GetS3ControlMultiRegionAccessPointPolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getS3ControlMultiRegionAccessPointPolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetS3ControlMultiRegionAccessPointPolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getS3ControlMultiRegionAccessPointPolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetS3ControlMultiRegionAccessPointPolicyDocumentResult.fromMap);
 }
 
 /// Get a SageMakerApp
@@ -3146,11 +3384,13 @@ pulumi.Output<GetSageMakerAppResult> getSageMakerAppOutput(
   GetSageMakerAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSageMakerApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSageMakerAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSageMakerApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSageMakerAppResult.fromMap);
 }
 
 /// Get a SageMakerNotebookInstanceSummary
@@ -3158,7 +3398,8 @@ pulumi.Output<GetSageMakerAppResult> getSageMakerAppOutput(
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_sage_maker_notebook_instance_summary_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSageMakerNotebookInstanceSummaryResult> getSageMakerNotebookInstanceSummary(
+Future<GetSageMakerNotebookInstanceSummaryResult>
+getSageMakerNotebookInstanceSummary(
   GetSageMakerNotebookInstanceSummaryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3171,15 +3412,18 @@ Future<GetSageMakerNotebookInstanceSummaryResult> getSageMakerNotebookInstanceSu
   return GetSageMakerNotebookInstanceSummaryResult.fromMap(result);
 }
 
-pulumi.Output<GetSageMakerNotebookInstanceSummaryResult> getSageMakerNotebookInstanceSummaryOutput(
+pulumi.Output<GetSageMakerNotebookInstanceSummaryResult>
+getSageMakerNotebookInstanceSummaryOutput(
   GetSageMakerNotebookInstanceSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSageMakerNotebookInstanceSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSageMakerNotebookInstanceSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSageMakerNotebookInstanceSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSageMakerNotebookInstanceSummaryResult.fromMap);
 }
 
 /// Get a SecretsManagerResourcePolicy
@@ -3200,15 +3444,18 @@ Future<GetSecretsManagerResourcePolicyResult> getSecretsManagerResourcePolicy(
   return GetSecretsManagerResourcePolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetSecretsManagerResourcePolicyResult> getSecretsManagerResourcePolicyOutput(
+pulumi.Output<GetSecretsManagerResourcePolicyResult>
+getSecretsManagerResourcePolicyOutput(
   GetSecretsManagerResourcePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSecretsManagerResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsManagerResourcePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSecretsManagerResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsManagerResourcePolicyResult.fromMap);
 }
 
 /// Get a SecretsManagerSecret
@@ -3233,11 +3480,13 @@ pulumi.Output<GetSecretsManagerSecretResult> getSecretsManagerSecretOutput(
   GetSecretsManagerSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSecretsManagerSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsManagerSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSecretsManagerSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsManagerSecretResult.fromMap);
 }
 
 /// Get a SnsSubscription
@@ -3262,11 +3511,13 @@ pulumi.Output<GetSnsSubscriptionResult> getSnsSubscriptionOutput(
   GetSnsSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSnsSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnsSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSnsSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnsSubscriptionResult.fromMap);
 }
 
 /// Get a SnsTopic
@@ -3291,11 +3542,13 @@ pulumi.Output<GetSnsTopicResult> getSnsTopicOutput(
   GetSnsTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSnsTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnsTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSnsTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnsTopicResult.fromMap);
 }
 
 /// Get a SqsQueue
@@ -3320,11 +3573,13 @@ pulumi.Output<GetSqsQueueResult> getSqsQueueOutput(
   GetSqsQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSqsQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqsQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSqsQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqsQueueResult.fromMap);
 }
 
 /// Get a SsmInstanceInformation
@@ -3349,11 +3604,13 @@ pulumi.Output<GetSsmInstanceInformationResult> getSsmInstanceInformationOutput(
   GetSsmInstanceInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSsmInstanceInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSsmInstanceInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSsmInstanceInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSsmInstanceInformationResult.fromMap);
 }
 
 /// Get a SsmParameter
@@ -3378,11 +3635,13 @@ pulumi.Output<GetSsmParameterResult> getSsmParameterOutput(
   GetSsmParameterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSsmParameter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSsmParameterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSsmParameter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSsmParameterResult.fromMap);
 }
 
 /// Get a SsmResourceComplianceSummaryItem
@@ -3390,7 +3649,8 @@ pulumi.Output<GetSsmParameterResult> getSsmParameterOutput(
 /// Uses Azure REST API version 2024-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_awsconnector_get_ssm_resource_compliance_summary_item_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSsmResourceComplianceSummaryItemResult> getSsmResourceComplianceSummaryItem(
+Future<GetSsmResourceComplianceSummaryItemResult>
+getSsmResourceComplianceSummaryItem(
   GetSsmResourceComplianceSummaryItemArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3403,15 +3663,18 @@ Future<GetSsmResourceComplianceSummaryItemResult> getSsmResourceComplianceSummar
   return GetSsmResourceComplianceSummaryItemResult.fromMap(result);
 }
 
-pulumi.Output<GetSsmResourceComplianceSummaryItemResult> getSsmResourceComplianceSummaryItemOutput(
+pulumi.Output<GetSsmResourceComplianceSummaryItemResult>
+getSsmResourceComplianceSummaryItemOutput(
   GetSsmResourceComplianceSummaryItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getSsmResourceComplianceSummaryItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSsmResourceComplianceSummaryItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getSsmResourceComplianceSummaryItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSsmResourceComplianceSummaryItemResult.fromMap);
 }
 
 /// Get a WafWebACLSummary
@@ -3436,11 +3699,13 @@ pulumi.Output<GetWafWebAclSummaryResult> getWafWebAclSummaryOutput(
   GetWafWebAclSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getWafWebAclSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWafWebAclSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getWafWebAclSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWafWebAclSummaryResult.fromMap);
 }
 
 /// Get a Wafv2LoggingConfiguration
@@ -3461,13 +3726,16 @@ Future<GetWafv2LoggingConfigurationResult> getWafv2LoggingConfiguration(
   return GetWafv2LoggingConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetWafv2LoggingConfigurationResult> getWafv2LoggingConfigurationOutput(
+pulumi.Output<GetWafv2LoggingConfigurationResult>
+getWafv2LoggingConfigurationOutput(
   GetWafv2LoggingConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:awsconnector:getWafv2LoggingConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWafv2LoggingConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:awsconnector:getWafv2LoggingConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWafv2LoggingConfigurationResult.fromMap);
 }

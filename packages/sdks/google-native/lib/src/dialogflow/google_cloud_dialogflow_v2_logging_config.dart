@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines logging behavior for conversation lifecycle events.
-class GoogleCloudDialogflowV2LoggingConfig {
+class const GoogleCloudDialogflowV2LoggingConfig({
   /// Whether to log conversation events like CONVERSATION_STARTED to Stackdriver in the conversation project as JSON format ConversationEvent protos.
-  final pulumi.Input<bool?>? enableStackdriverLogging;
-
-  /// Creates a new [GoogleCloudDialogflowV2LoggingConfig].
-  /// [enableStackdriverLogging] Whether to log conversation events like CONVERSATION_STARTED to Stackdriver in the conversation project as JSON format ConversationEvent protos.
-  const GoogleCloudDialogflowV2LoggingConfig({
-    this.enableStackdriverLogging,
-  });
-
+  final pulumi.Input<bool?>? enableStackdriverLogging,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableStackdriverLogging': ?enableStackdriverLogging,
     };
   }
 
-  factory GoogleCloudDialogflowV2LoggingConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2LoggingConfig(
-      enableStackdriverLogging: (() { final guardedValue = map['enableStackdriverLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableStackdriverLogging: pulumi.decodeOptionalInput(
+        map['enableStackdriverLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

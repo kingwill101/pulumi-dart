@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigHttpLoadBalancing {
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetClusterAddonsConfigHttpLoadBalancing].
-  /// [disabled] Required.
-  const GetClusterAddonsConfigHttpLoadBalancing({
-    required this.disabled,
-  });
-
+class const GetClusterAddonsConfigHttpLoadBalancing({
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory GetClusterAddonsConfigHttpLoadBalancing.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigHttpLoadBalancing(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

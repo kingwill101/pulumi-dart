@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFlagshipFlags.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_flagship_flags_get_flagship_flags_args_doc}
-class GetFlagshipFlagsArgs {
+class const GetFlagshipFlagsArgs({
   /// Cloudflare account ID that owns the Flagship app.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Flagship app ID returned when the app was created.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Max items to return (1–200).
-  final pulumi.Input<int?>? limit;
+  final pulumi.Input<int?>? limit,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
-
-  /// Creates a new [GetFlagshipFlagsArgs].
-  /// [accountId] Cloudflare account ID that owns the Flagship app.
-  /// [appId] Flagship app ID returned when the app was created.
-  /// [limit] Max items to return (1–200).
-  /// [maxItems] Max items to fetch, default: 1000
-  const GetFlagshipFlagsArgs({
-    required this.accountId,
-    required this.appId,
-    this.limit,
-    this.maxItems,
-  });
-
+  final pulumi.Input<int?>? maxItems,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -37,12 +28,12 @@ class GetFlagshipFlagsArgs {
     };
   }
 
-  factory GetFlagshipFlagsArgs.fromMap(Map<String, dynamic> map) {
-    return GetFlagshipFlagsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      limit: (() { final guardedValue = map['limit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      limit: pulumi.decodeOptionalInput(map['limit'], pulumi.decodeInt),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
     );
   }
 }

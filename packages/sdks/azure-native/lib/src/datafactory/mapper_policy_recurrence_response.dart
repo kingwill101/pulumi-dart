@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CDC policy recurrence details.
-class MapperPolicyRecurrenceResponse {
+class const MapperPolicyRecurrenceResponse({
   /// Frequency of period in terms of 'Hour', 'Minute' or 'Second'.
-  final pulumi.Input<String?>? frequency;
+  final pulumi.Input<String?>? frequency,
+
   /// Actual interval value as per chosen frequency.
-  final pulumi.Input<int?>? interval;
-
-  /// Creates a new [MapperPolicyRecurrenceResponse].
-  /// [frequency] Frequency of period in terms of 'Hour', 'Minute' or 'Second'.
-  /// [interval] Actual interval value as per chosen frequency.
-  const MapperPolicyRecurrenceResponse({
-    this.frequency,
-    this.interval,
-  });
-
+  final pulumi.Input<int?>? interval,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'frequency': ?frequency,
-      'interval': ?interval,
-    };
+    return <String, dynamic>{'frequency': ?frequency, 'interval': ?interval};
   }
 
-  factory MapperPolicyRecurrenceResponse.fromMap(Map<String, dynamic> map) {
-    return MapperPolicyRecurrenceResponse(
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      frequency: pulumi.decodeOptionalInput(
+        map['frequency'],
+        pulumi.decodeString,
+      ),
+      interval: pulumi.decodeOptionalInput(map['interval'], pulumi.decodeInt),
     );
   }
 }

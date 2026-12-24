@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Holds details about term type and duration.
-class TermTypeDetailsResponse {
+class const TermTypeDetailsResponse({
   /// Term Commitment Type
-  final pulumi.Input<String> termType;
+  required final pulumi.Input<String> termType,
+
   /// Duration for the term type.
-  final pulumi.Input<String> termTypeDuration;
-
-  /// Creates a new [TermTypeDetailsResponse].
-  /// [termType] Term Commitment Type
-  /// [termTypeDuration] Duration for the term type.
-  const TermTypeDetailsResponse({
-    required this.termType,
-    required this.termTypeDuration,
-  });
-
+  required final pulumi.Input<String> termTypeDuration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'termType': termType,
@@ -24,10 +17,13 @@ class TermTypeDetailsResponse {
     };
   }
 
-  factory TermTypeDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return TermTypeDetailsResponse(
-      termType: pulumi.Input.fromValue(map['termType'] as String),
-      termTypeDuration: pulumi.Input.fromValue(map['termTypeDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      termType: pulumi.decodeInput(map['termType'], pulumi.decodeString),
+      termTypeDuration: pulumi.decodeInput(
+        map['termTypeDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExposureControlFeatureValue.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_get_exposure_control_feature_value_args_doc}
-class GetExposureControlFeatureValueArgs {
+class const GetExposureControlFeatureValueArgs({
   /// The feature name.
-  final pulumi.Input<String?>? featureName;
+  final pulumi.Input<String?>? featureName,
+
   /// The feature type.
-  final pulumi.Input<String?>? featureType;
+  final pulumi.Input<String?>? featureType,
+
   /// The location identifier.
-  final pulumi.Input<String> locationId;
-
-  /// Creates a new [GetExposureControlFeatureValueArgs].
-  /// [featureName] The feature name.
-  /// [featureType] The feature type.
-  /// [locationId] The location identifier.
-  const GetExposureControlFeatureValueArgs({
-    this.featureName,
-    this.featureType,
-    required this.locationId,
-  });
-
+  required final pulumi.Input<String> locationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureName': ?featureName,
@@ -32,11 +24,17 @@ class GetExposureControlFeatureValueArgs {
     };
   }
 
-  factory GetExposureControlFeatureValueArgs.fromMap(Map<String, dynamic> map) {
-    return GetExposureControlFeatureValueArgs(
-      featureName: (() { final guardedValue = map['featureName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureType: (() { final guardedValue = map['featureType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      locationId: pulumi.Input.fromValue(map['locationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureName: pulumi.decodeOptionalInput(
+        map['featureName'],
+        pulumi.decodeString,
+      ),
+      featureType: pulumi.decodeOptionalInput(
+        map['featureType'],
+        pulumi.decodeString,
+      ),
+      locationId: pulumi.decodeInput(map['locationId'], pulumi.decodeString),
     );
   }
 }

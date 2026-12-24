@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Column info specific to Looker System.
-class GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse {
+class const GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse({
   /// Looker specific column type of this column.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse].
-  /// [type] Looker specific column type of this column.
-  const GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpecResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

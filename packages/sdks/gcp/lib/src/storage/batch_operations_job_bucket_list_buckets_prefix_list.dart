@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BatchOperationsJobBucketListBucketsPrefixList {
+class const BatchOperationsJobBucketListBucketsPrefixList({
   /// (Optional)
-  final pulumi.Input<List<String>?>? includedObjectPrefixes;
-
-  /// Creates a new [BatchOperationsJobBucketListBucketsPrefixList].
-  /// [includedObjectPrefixes] (Optional)
-  const BatchOperationsJobBucketListBucketsPrefixList({
-    this.includedObjectPrefixes,
-  });
-
+  final pulumi.Input<List<String>?>? includedObjectPrefixes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'includedObjectPrefixes': ?includedObjectPrefixes,
-    };
+    return <String, dynamic>{'includedObjectPrefixes': ?includedObjectPrefixes};
   }
 
-  factory BatchOperationsJobBucketListBucketsPrefixList.fromMap(Map<String, dynamic> map) {
-    return BatchOperationsJobBucketListBucketsPrefixList(
-      includedObjectPrefixes: (() { final guardedValue = map['includedObjectPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includedObjectPrefixes: pulumi.decodeOptionalInput(
+        map['includedObjectPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

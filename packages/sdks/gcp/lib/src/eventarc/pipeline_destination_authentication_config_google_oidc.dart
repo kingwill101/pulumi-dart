@@ -2,11 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineDestinationAuthenticationConfigGoogleOidc {
+class const PipelineDestinationAuthenticationConfigGoogleOidc({
   /// Audience to be used to generate the OIDC Token. The audience claim
   /// identifies the recipient that the JWT is intended for. If
   /// unspecified, the destination URI will be used.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Service account email used to generate the OIDC Token.
   /// The principal who calls this API must have
   /// iam.serviceAccounts.actAs permission in the service account. See
@@ -14,16 +15,8 @@ class PipelineDestinationAuthenticationConfigGoogleOidc {
   /// for more information. Eventarc service agents must have
   /// roles/roles/iam.serviceAccountTokenCreator role to allow the
   /// Pipeline to create OpenID tokens for authenticated requests.
-  final pulumi.Input<String> serviceAccount;
-
-  /// Creates a new [PipelineDestinationAuthenticationConfigGoogleOidc].
-  /// [audience] Audience to be used to generate the OIDC Token. The audience claim
-  /// [serviceAccount] Service account email used to generate the OIDC Token.
-  const PipelineDestinationAuthenticationConfigGoogleOidc({
-    this.audience,
-    required this.serviceAccount,
-  });
-
+  required final pulumi.Input<String> serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': ?audience,
@@ -31,10 +24,16 @@ class PipelineDestinationAuthenticationConfigGoogleOidc {
     };
   }
 
-  factory PipelineDestinationAuthenticationConfigGoogleOidc.fromMap(Map<String, dynamic> map) {
-    return PipelineDestinationAuthenticationConfigGoogleOidc(
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccount: pulumi.Input.fromValue(map['serviceAccount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      serviceAccount: pulumi.decodeInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

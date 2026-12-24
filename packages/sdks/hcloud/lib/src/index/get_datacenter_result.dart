@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatacenter.
-class GetDatacenterResult {
+class const GetDatacenterResult({
   /// List of currently available Server Types in the Datacenter.
-  final List<int>? availableServerTypeIds;
+  final List<int>? availableServerTypeIds,
+
   /// Description of the Datacenter.
-  final String? description;
+  final String? description,
+
   /// ID of the Datacenter.
-  final int? id;
+  final int? id,
+
   /// Location of the Datacenter. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
-  final Map<String, String>? location;
+  final Map<String, String>? location,
+
   /// Name of the Datacenter.
-  final String? name;
+  final String? name,
+
   /// List of supported Server Types in the Datacenter.
-  final List<int>? supportedServerTypeIds;
-
-  /// Creates a new [GetDatacenterResult].
-  /// [availableServerTypeIds] List of currently available Server Types in the Datacenter.
-  /// [description] Description of the Datacenter.
-  /// [id] ID of the Datacenter.
-  /// [location] Location of the Datacenter. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
-  /// [name] Name of the Datacenter.
-  /// [supportedServerTypeIds] List of supported Server Types in the Datacenter.
-  const GetDatacenterResult({
-    this.availableServerTypeIds,
-    this.description,
-    this.id,
-    this.location,
-    this.name,
-    this.supportedServerTypeIds,
-  });
-
+  final List<int>? supportedServerTypeIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availableServerTypeIds': ?availableServerTypeIds,
@@ -43,14 +33,26 @@ class GetDatacenterResult {
     };
   }
 
-  factory GetDatacenterResult.fromMap(Map<String, dynamic> map) {
-    return GetDatacenterResult(
-      availableServerTypeIds: (() { final guardedValue = map['availableServerTypeIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportedServerTypeIds: (() { final guardedValue = map['supportedServerTypeIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availableServerTypeIds: pulumi.decodeOptional(
+        map['availableServerTypeIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeInt),
+      location: pulumi.decodeOptional(
+        map['location'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      supportedServerTypeIds: pulumi.decodeOptional(
+        map['supportedServerTypeIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

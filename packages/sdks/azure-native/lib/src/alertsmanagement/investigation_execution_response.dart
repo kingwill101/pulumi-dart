@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details about the execution of the investigation
-class InvestigationExecutionResponse {
+class const InvestigationExecutionResponse({
   /// The time at which the investigation execution completed (in UTC)
-  final pulumi.Input<String> completedAt;
+  required final pulumi.Input<String> completedAt,
+
   /// The state of the investigation execution
-  final pulumi.Input<String> runState;
-
-  /// Creates a new [InvestigationExecutionResponse].
-  /// [completedAt] The time at which the investigation execution completed (in UTC)
-  /// [runState] The state of the investigation execution
-  const InvestigationExecutionResponse({
-    required this.completedAt,
-    required this.runState,
-  });
-
+  required final pulumi.Input<String> runState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'completedAt': completedAt,
-      'runState': runState,
-    };
+    return <String, dynamic>{'completedAt': completedAt, 'runState': runState};
   }
 
-  factory InvestigationExecutionResponse.fromMap(Map<String, dynamic> map) {
-    return InvestigationExecutionResponse(
-      completedAt: pulumi.Input.fromValue(map['completedAt'] as String),
-      runState: pulumi.Input.fromValue(map['runState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completedAt: pulumi.decodeInput(map['completedAt'], pulumi.decodeString),
+      runState: pulumi.decodeInput(map['runState'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for Hierarchy Controller
-class ConfigManagementHierarchyControllerConfigResponseGkehubV1beta {
+class const ConfigManagementHierarchyControllerConfigResponseGkehubV1beta({
   /// Whether hierarchical resource quota is enabled in this cluster.
-  final pulumi.Input<bool> enableHierarchicalResourceQuota;
+  required final pulumi.Input<bool> enableHierarchicalResourceQuota,
+
   /// Whether pod tree labels are enabled in this cluster.
-  final pulumi.Input<bool> enablePodTreeLabels;
+  required final pulumi.Input<bool> enablePodTreeLabels,
+
   /// Whether Hierarchy Controller is enabled in this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ConfigManagementHierarchyControllerConfigResponseGkehubV1beta].
-  /// [enableHierarchicalResourceQuota] Whether hierarchical resource quota is enabled in this cluster.
-  /// [enablePodTreeLabels] Whether pod tree labels are enabled in this cluster.
-  /// [enabled] Whether Hierarchy Controller is enabled in this cluster.
-  const ConfigManagementHierarchyControllerConfigResponseGkehubV1beta({
-    required this.enableHierarchicalResourceQuota,
-    required this.enablePodTreeLabels,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableHierarchicalResourceQuota': enableHierarchicalResourceQuota,
@@ -29,11 +21,17 @@ class ConfigManagementHierarchyControllerConfigResponseGkehubV1beta {
     };
   }
 
-  factory ConfigManagementHierarchyControllerConfigResponseGkehubV1beta.fromMap(Map<String, dynamic> map) {
-    return ConfigManagementHierarchyControllerConfigResponseGkehubV1beta(
-      enableHierarchicalResourceQuota: pulumi.Input.fromValue(map['enableHierarchicalResourceQuota'] as bool),
-      enablePodTreeLabels: pulumi.Input.fromValue(map['enablePodTreeLabels'] as bool),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableHierarchicalResourceQuota: pulumi.decodeInput(
+        map['enableHierarchicalResourceQuota'],
+        pulumi.decodeBool,
+      ),
+      enablePodTreeLabels: pulumi.decodeInput(
+        map['enablePodTreeLabels'],
+        pulumi.decodeBool,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

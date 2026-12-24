@@ -2,60 +2,43 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayUrlPathMapPathRule {
+class const GetApplicationGatewayUrlPathMapPathRule({
   /// The ID of the associated Backend Address Pool.
-  final pulumi.Input<String> backendAddressPoolId;
+  required final pulumi.Input<String> backendAddressPoolId,
+
   /// The Name of the Backend Address Pool which is used for this Routing Rule.
-  final pulumi.Input<String> backendAddressPoolName;
+  required final pulumi.Input<String> backendAddressPoolName,
+
   /// The ID of the associated Backend HTTP Settings Configuration.
-  final pulumi.Input<String> backendHttpSettingsId;
+  required final pulumi.Input<String> backendHttpSettingsId,
+
   /// The Name of the Backend HTTP Settings Collection which is used for this Routing Rule.
-  final pulumi.Input<String> backendHttpSettingsName;
+  required final pulumi.Input<String> backendHttpSettingsName,
+
   /// The ID of the Web Application Firewall Policy which is used as an HTTP Listener for this Path Rule.
-  final pulumi.Input<String> firewallPolicyId;
+  required final pulumi.Input<String> firewallPolicyId,
+
   /// The ID of the Rewrite Rule Set
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of this Application Gateway.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A list of Paths used in this Path Rule.
-  final pulumi.Input<List<String>> paths;
+  required final pulumi.Input<List<String>> paths,
+
   /// The ID of the associated Redirect Configuration.
-  final pulumi.Input<String> redirectConfigurationId;
+  required final pulumi.Input<String> redirectConfigurationId,
+
   /// The Name of the Redirect Configuration which is used for this Routing Rule.
-  final pulumi.Input<String> redirectConfigurationName;
+  required final pulumi.Input<String> redirectConfigurationName,
+
   /// The ID of the associated Rewrite Rule Set.
-  final pulumi.Input<String> rewriteRuleSetId;
+  required final pulumi.Input<String> rewriteRuleSetId,
+
   /// The Name of the Rewrite Rule Set which is used for this Routing Rule.
-  final pulumi.Input<String> rewriteRuleSetName;
-
-  /// Creates a new [GetApplicationGatewayUrlPathMapPathRule].
-  /// [backendAddressPoolId] The ID of the associated Backend Address Pool.
-  /// [backendAddressPoolName] The Name of the Backend Address Pool which is used for this Routing Rule.
-  /// [backendHttpSettingsId] The ID of the associated Backend HTTP Settings Configuration.
-  /// [backendHttpSettingsName] The Name of the Backend HTTP Settings Collection which is used for this Routing Rule.
-  /// [firewallPolicyId] The ID of the Web Application Firewall Policy which is used as an HTTP Listener for this Path Rule.
-  /// [id] The ID of the Rewrite Rule Set
-  /// [name] The name of this Application Gateway.
-  /// [paths] A list of Paths used in this Path Rule.
-  /// [redirectConfigurationId] The ID of the associated Redirect Configuration.
-  /// [redirectConfigurationName] The Name of the Redirect Configuration which is used for this Routing Rule.
-  /// [rewriteRuleSetId] The ID of the associated Rewrite Rule Set.
-  /// [rewriteRuleSetName] The Name of the Rewrite Rule Set which is used for this Routing Rule.
-  const GetApplicationGatewayUrlPathMapPathRule({
-    required this.backendAddressPoolId,
-    required this.backendAddressPoolName,
-    required this.backendHttpSettingsId,
-    required this.backendHttpSettingsName,
-    required this.firewallPolicyId,
-    required this.id,
-    required this.name,
-    required this.paths,
-    required this.redirectConfigurationId,
-    required this.redirectConfigurationName,
-    required this.rewriteRuleSetId,
-    required this.rewriteRuleSetName,
-  });
-
+  required final pulumi.Input<String> rewriteRuleSetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendAddressPoolId': backendAddressPoolId,
@@ -73,20 +56,50 @@ class GetApplicationGatewayUrlPathMapPathRule {
     };
   }
 
-  factory GetApplicationGatewayUrlPathMapPathRule.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayUrlPathMapPathRule(
-      backendAddressPoolId: pulumi.Input.fromValue(map['backendAddressPoolId'] as String),
-      backendAddressPoolName: pulumi.Input.fromValue(map['backendAddressPoolName'] as String),
-      backendHttpSettingsId: pulumi.Input.fromValue(map['backendHttpSettingsId'] as String),
-      backendHttpSettingsName: pulumi.Input.fromValue(map['backendHttpSettingsName'] as String),
-      firewallPolicyId: pulumi.Input.fromValue(map['firewallPolicyId'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      paths: pulumi.Input.fromValue((map['paths'] as List).cast<String>()),
-      redirectConfigurationId: pulumi.Input.fromValue(map['redirectConfigurationId'] as String),
-      redirectConfigurationName: pulumi.Input.fromValue(map['redirectConfigurationName'] as String),
-      rewriteRuleSetId: pulumi.Input.fromValue(map['rewriteRuleSetId'] as String),
-      rewriteRuleSetName: pulumi.Input.fromValue(map['rewriteRuleSetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendAddressPoolId: pulumi.decodeInput(
+        map['backendAddressPoolId'],
+        pulumi.decodeString,
+      ),
+      backendAddressPoolName: pulumi.decodeInput(
+        map['backendAddressPoolName'],
+        pulumi.decodeString,
+      ),
+      backendHttpSettingsId: pulumi.decodeInput(
+        map['backendHttpSettingsId'],
+        pulumi.decodeString,
+      ),
+      backendHttpSettingsName: pulumi.decodeInput(
+        map['backendHttpSettingsName'],
+        pulumi.decodeString,
+      ),
+      firewallPolicyId: pulumi.decodeInput(
+        map['firewallPolicyId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      paths: pulumi.decodeInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      redirectConfigurationId: pulumi.decodeInput(
+        map['redirectConfigurationId'],
+        pulumi.decodeString,
+      ),
+      redirectConfigurationName: pulumi.decodeInput(
+        map['redirectConfigurationName'],
+        pulumi.decodeString,
+      ),
+      rewriteRuleSetId: pulumi.decodeInput(
+        map['rewriteRuleSetId'],
+        pulumi.decodeString,
+      ),
+      rewriteRuleSetName: pulumi.decodeInput(
+        map['rewriteRuleSetName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_account_subscription_get_account_subscription_args_doc}
-class GetAccountSubscriptionArgs {
+class const GetAccountSubscriptionArgs({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetAccountSubscriptionArgs].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const GetAccountSubscriptionArgs({
-    this.accountId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'zoneId': ?zoneId};
   }
 
-  factory GetAccountSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountSubscriptionArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

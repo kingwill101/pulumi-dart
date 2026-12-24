@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The governance email weekly notification configuration
-class GovernanceRuleEmailNotification {
+class const GovernanceRuleEmailNotification({
   /// Defines whether manager email notifications are disabled
-  final pulumi.Input<bool?>? disableManagerEmailNotification;
+  final pulumi.Input<bool?>? disableManagerEmailNotification,
+
   /// Defines whether owner email notifications are disabled
-  final pulumi.Input<bool?>? disableOwnerEmailNotification;
-
-  /// Creates a new [GovernanceRuleEmailNotification].
-  /// [disableManagerEmailNotification] Defines whether manager email notifications are disabled
-  /// [disableOwnerEmailNotification] Defines whether owner email notifications are disabled
-  const GovernanceRuleEmailNotification({
-    this.disableManagerEmailNotification,
-    this.disableOwnerEmailNotification,
-  });
-
+  final pulumi.Input<bool?>? disableOwnerEmailNotification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableManagerEmailNotification': ?disableManagerEmailNotification,
@@ -24,10 +17,16 @@ class GovernanceRuleEmailNotification {
     };
   }
 
-  factory GovernanceRuleEmailNotification.fromMap(Map<String, dynamic> map) {
-    return GovernanceRuleEmailNotification(
-      disableManagerEmailNotification: (() { final guardedValue = map['disableManagerEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disableOwnerEmailNotification: (() { final guardedValue = map['disableOwnerEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableManagerEmailNotification: pulumi.decodeOptionalInput(
+        map['disableManagerEmailNotification'],
+        pulumi.decodeBool,
+      ),
+      disableOwnerEmailNotification: pulumi.decodeOptionalInput(
+        map['disableOwnerEmailNotification'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

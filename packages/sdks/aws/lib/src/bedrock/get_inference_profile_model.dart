@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInferenceProfileModel {
+class const GetInferenceProfileModel({
   /// ARN of the model.
-  final pulumi.Input<String> modelArn;
-
-  /// Creates a new [GetInferenceProfileModel].
-  /// [modelArn] ARN of the model.
-  const GetInferenceProfileModel({
-    required this.modelArn,
-  });
-
+  required final pulumi.Input<String> modelArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'modelArn': modelArn,
-    };
+    return <String, dynamic>{'modelArn': modelArn};
   }
 
-  factory GetInferenceProfileModel.fromMap(Map<String, dynamic> map) {
-    return GetInferenceProfileModel(
-      modelArn: pulumi.Input.fromValue(map['modelArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelArn: pulumi.decodeInput(map['modelArn'], pulumi.decodeString),
     );
   }
 }

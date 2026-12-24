@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_args.dart';
 import 'get_instance_result.dart';
 import 'get_managed_gateway_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scom:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scom:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Retrieve the details of the gateway resource.
@@ -57,11 +60,13 @@ pulumi.Output<GetManagedGatewayResult> getManagedGatewayOutput(
   GetManagedGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scom:getManagedGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scom:getManagedGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedGatewayResult.fromMap);
 }
 
 /// Retrieve the details of the monitored resource.
@@ -86,9 +91,11 @@ pulumi.Output<GetMonitoredResourceResult> getMonitoredResourceOutput(
   GetMonitoredResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scom:getMonitoredResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitoredResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scom:getMonitoredResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitoredResourceResult.fromMap);
 }

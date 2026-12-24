@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeGroupAutoscalingPolicyResponseComputeV1 {
+class const NodeGroupAutoscalingPolicyResponseComputeV1({
   /// The maximum number of nodes that the group should have. Must be set if autoscaling is enabled. Maximum value allowed is 100.
-  final pulumi.Input<int> maxNodes;
+  required final pulumi.Input<int> maxNodes,
+
   /// The minimum number of nodes that the group should have.
-  final pulumi.Input<int> minNodes;
+  required final pulumi.Input<int> minNodes,
+
   /// The autoscaling mode. Set to one of: ON, OFF, or ONLY_SCALE_OUT. For more information, see Autoscaler modes.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [NodeGroupAutoscalingPolicyResponseComputeV1].
-  /// [maxNodes] The maximum number of nodes that the group should have. Must be set if autoscaling is enabled. Maximum value allowed is 100.
-  /// [minNodes] The minimum number of nodes that the group should have.
-  /// [mode] The autoscaling mode. Set to one of: ON, OFF, or ONLY_SCALE_OUT. For more information, see Autoscaler modes.
-  const NodeGroupAutoscalingPolicyResponseComputeV1({
-    required this.maxNodes,
-    required this.minNodes,
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxNodes': maxNodes,
@@ -28,11 +20,11 @@ class NodeGroupAutoscalingPolicyResponseComputeV1 {
     };
   }
 
-  factory NodeGroupAutoscalingPolicyResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return NodeGroupAutoscalingPolicyResponseComputeV1(
-      maxNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxNodes'])),
-      minNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minNodes'])),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxNodes: pulumi.decodeInput(map['maxNodes'], pulumi.decodeInt),
+      minNodes: pulumi.decodeInput(map['minNodes'], pulumi.decodeInt),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
     );
   }
 }

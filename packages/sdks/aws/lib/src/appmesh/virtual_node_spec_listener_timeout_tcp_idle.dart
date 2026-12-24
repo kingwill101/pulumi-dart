@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNodeSpecListenerTimeoutTcpIdle {
+class const VirtualNodeSpecListenerTimeoutTcpIdle({
   /// Unit of time. Valid values: `ms`, `s`.
-  final pulumi.Input<String> unit;
+  required final pulumi.Input<String> unit,
+
   /// Value for the JSON. Must be between 1 and 100 characters in length.
-  final pulumi.Input<int> value;
-
-  /// Creates a new [VirtualNodeSpecListenerTimeoutTcpIdle].
-  /// [unit] Unit of time. Valid values: `ms`, `s`.
-  /// [value] Value for the JSON. Must be between 1 and 100 characters in length.
-  const VirtualNodeSpecListenerTimeoutTcpIdle({
-    required this.unit,
-    required this.value,
-  });
-
+  required final pulumi.Input<int> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': unit, 'value': value};
   }
 
-  factory VirtualNodeSpecListenerTimeoutTcpIdle.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecListenerTimeoutTcpIdle(
-      unit: pulumi.Input.fromValue(map['unit'] as String),
-      value: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeInt),
     );
   }
 }

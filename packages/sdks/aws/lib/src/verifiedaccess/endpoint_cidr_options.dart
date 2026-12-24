@@ -1,45 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_cidr_options_port_range.dart';
 
-class EndpointCidrOptions {
+class const EndpointCidrOptions({
   /// CIDR block to send traffic to.
-  final pulumi.Input<String> cidr;
+  required final pulumi.Input<String> cidr,
+
   /// Port ranges. See below.
-  final pulumi.Input<List<EndpointCidrOptionsPortRange>> portRanges;
+  required final pulumi.Input<List<EndpointCidrOptionsPortRange>> portRanges,
+
   /// Protocol. Currently `tcp` is supported.
-  final pulumi.Input<String?>? protocol;
+  final pulumi.Input<String?>? protocol,
+
   /// IDs of the subnets.
-  final pulumi.Input<List<String>?>? subnetIds;
-
-  /// Creates a new [EndpointCidrOptions].
-  /// [cidr] CIDR block to send traffic to.
-  /// [portRanges] Port ranges. See below.
-  /// [protocol] Protocol. Currently `tcp` is supported.
-  /// [subnetIds] IDs of the subnets.
-  const EndpointCidrOptions({
-    required this.cidr,
-    required this.portRanges,
-    this.protocol,
-    this.subnetIds,
-  });
-
+  final pulumi.Input<List<String>?>? subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidr': cidr,
-      'portRanges': pulumi.Input.mapInputValue<List<EndpointCidrOptionsPortRange>, List<Map<String, dynamic>>>(portRanges, (value) => pulumi.Input.encodeList<EndpointCidrOptionsPortRange, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'portRanges':
+          pulumi.Input.mapInputValue<
+            List<EndpointCidrOptionsPortRange>,
+            List<Map<String, dynamic>>
+          >(
+            portRanges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  EndpointCidrOptionsPortRange,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'protocol': ?protocol,
       'subnetIds': ?subnetIds,
     };
   }
 
-  factory EndpointCidrOptions.fromMap(Map<String, dynamic> map) {
-    return EndpointCidrOptions(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-      portRanges: pulumi.Input.fromValue(pulumi.Input.decodeList<EndpointCidrOptionsPortRange>(map['portRanges']!, (value) => EndpointCidrOptionsPortRange.fromMap((value as Map).cast<String, dynamic>()))),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString),
+      portRanges: pulumi.decodeInput(
+        map['portRanges'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointCidrOptionsPortRange.fromMap,
+        ),
+      ),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

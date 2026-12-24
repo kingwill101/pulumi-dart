@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_run_args.dart';
 import 'get_backup_run_result.dart';
 import 'get_backup_run_sqladmin_v1beta4_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetBackupRunResult> getBackupRunOutput(
   GetBackupRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1:getBackupRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1:getBackupRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupRunResult.fromMap);
 }
 
 /// Retrieves a resource containing information about a database inside a Cloud SQL instance.
@@ -67,11 +70,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Retrieves a resource containing information about a Cloud SQL instance.
@@ -94,11 +99,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Retrieves a particular SSL certificate. Does not include the private key (required for usage). The private key must be saved from the response to initial creation.
@@ -121,11 +128,13 @@ pulumi.Output<GetSslCertResult> getSslCertOutput(
   GetSslCertArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1:getSslCert',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslCertResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1:getSslCert',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslCertResult.fromMap);
 }
 
 /// Retrieves a resource containing information about a user.
@@ -148,11 +157,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Retrieves a resource containing information about a backup run.
@@ -171,15 +182,18 @@ Future<GetBackupRunSqladminV1beta4Result> getBackupRunSqladminV1beta4(
   return GetBackupRunSqladminV1beta4Result.fromMap(result);
 }
 
-pulumi.Output<GetBackupRunSqladminV1beta4Result> getBackupRunSqladminV1beta4Output(
+pulumi.Output<GetBackupRunSqladminV1beta4Result>
+getBackupRunSqladminV1beta4Output(
   GetBackupRunSqladminV1beta4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1beta4:getBackupRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupRunSqladminV1beta4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1beta4:getBackupRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupRunSqladminV1beta4Result.fromMap);
 }
 
 /// Retrieves a resource containing information about a database inside a Cloud SQL instance.
@@ -198,15 +212,18 @@ Future<GetDatabaseSqladminV1beta4Result> getDatabaseSqladminV1beta4(
   return GetDatabaseSqladminV1beta4Result.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseSqladminV1beta4Result> getDatabaseSqladminV1beta4Output(
+pulumi.Output<GetDatabaseSqladminV1beta4Result>
+getDatabaseSqladminV1beta4Output(
   GetDatabaseSqladminV1beta4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1beta4:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseSqladminV1beta4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1beta4:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseSqladminV1beta4Result.fromMap);
 }
 
 /// Retrieves a resource containing information about a Cloud SQL instance.
@@ -225,15 +242,18 @@ Future<GetInstanceSqladminV1beta4Result> getInstanceSqladminV1beta4(
   return GetInstanceSqladminV1beta4Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceSqladminV1beta4Result> getInstanceSqladminV1beta4Output(
+pulumi.Output<GetInstanceSqladminV1beta4Result>
+getInstanceSqladminV1beta4Output(
   GetInstanceSqladminV1beta4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1beta4:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceSqladminV1beta4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1beta4:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceSqladminV1beta4Result.fromMap);
 }
 
 /// Retrieves a particular SSL certificate. Does not include the private key (required for usage). The private key must be saved from the response to initial creation.
@@ -256,11 +276,13 @@ pulumi.Output<GetSslCertSqladminV1beta4Result> getSslCertSqladminV1beta4Output(
   GetSslCertSqladminV1beta4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1beta4:getSslCert',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSslCertSqladminV1beta4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1beta4:getSslCert',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSslCertSqladminV1beta4Result.fromMap);
 }
 
 /// Retrieves a resource containing information about a user.
@@ -283,9 +305,11 @@ pulumi.Output<GetUserSqladminV1beta4Result> getUserSqladminV1beta4Output(
   GetUserSqladminV1beta4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:sqladmin/v1beta4:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserSqladminV1beta4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:sqladmin/v1beta4:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserSqladminV1beta4Result.fromMap);
 }

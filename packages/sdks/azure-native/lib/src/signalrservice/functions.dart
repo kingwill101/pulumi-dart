@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_signal_rargs.dart';
 import 'get_signal_rcustom_certificate_args.dart';
 import 'get_signal_rcustom_certificate_result.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetSignalRResult> getSignalROutput(
   GetSignalRArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalR',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalR',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRResult.fromMap);
 }
 
 /// Get a custom certificate.
@@ -65,15 +68,18 @@ Future<GetSignalRCustomCertificateResult> getSignalRCustomCertificate(
   return GetSignalRCustomCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetSignalRCustomCertificateResult> getSignalRCustomCertificateOutput(
+pulumi.Output<GetSignalRCustomCertificateResult>
+getSignalRCustomCertificateOutput(
   GetSignalRCustomCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalRCustomCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRCustomCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalRCustomCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRCustomCertificateResult.fromMap);
 }
 
 /// Get a custom domain.
@@ -100,11 +106,13 @@ pulumi.Output<GetSignalRCustomDomainResult> getSignalRCustomDomainOutput(
   GetSignalRCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalRCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalRCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRCustomDomainResult.fromMap);
 }
 
 /// Get the specified private endpoint connection
@@ -114,7 +122,8 @@ pulumi.Output<GetSignalRCustomDomainResult> getSignalRCustomDomainOutput(
 /// Other available API versions: 2023-02-01, 2023-03-01-preview, 2023-06-01-preview, 2023-08-01-preview, 2024-01-01-preview, 2024-04-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native signalrservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_signalrservice_get_signal_rprivate_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSignalRPrivateEndpointConnectionResult> getSignalRPrivateEndpointConnection(
+Future<GetSignalRPrivateEndpointConnectionResult>
+getSignalRPrivateEndpointConnection(
   GetSignalRPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -127,15 +136,18 @@ Future<GetSignalRPrivateEndpointConnectionResult> getSignalRPrivateEndpointConne
   return GetSignalRPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetSignalRPrivateEndpointConnectionResult> getSignalRPrivateEndpointConnectionOutput(
+pulumi.Output<GetSignalRPrivateEndpointConnectionResult>
+getSignalRPrivateEndpointConnectionOutput(
   GetSignalRPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalRPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalRPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get the replica and its properties.
@@ -162,11 +174,13 @@ pulumi.Output<GetSignalRReplicaResult> getSignalRReplicaOutput(
   GetSignalRReplicaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalRReplica',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRReplicaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalRReplica',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRReplicaResult.fromMap);
 }
 
 /// Get the specified shared private link resource
@@ -176,7 +190,8 @@ pulumi.Output<GetSignalRReplicaResult> getSignalRReplicaOutput(
 /// Other available API versions: 2023-02-01, 2023-03-01-preview, 2023-06-01-preview, 2023-08-01-preview, 2024-01-01-preview, 2024-04-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native signalrservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_signalrservice_get_signal_rshared_private_link_resource_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSignalRSharedPrivateLinkResourceResult> getSignalRSharedPrivateLinkResource(
+Future<GetSignalRSharedPrivateLinkResourceResult>
+getSignalRSharedPrivateLinkResource(
   GetSignalRSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -189,15 +204,18 @@ Future<GetSignalRSharedPrivateLinkResourceResult> getSignalRSharedPrivateLinkRes
   return GetSignalRSharedPrivateLinkResourceResult.fromMap(result);
 }
 
-pulumi.Output<GetSignalRSharedPrivateLinkResourceResult> getSignalRSharedPrivateLinkResourceOutput(
+pulumi.Output<GetSignalRSharedPrivateLinkResourceResult>
+getSignalRSharedPrivateLinkResourceOutput(
   GetSignalRSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:getSignalRSharedPrivateLinkResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalRSharedPrivateLinkResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:getSignalRSharedPrivateLinkResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalRSharedPrivateLinkResourceResult.fromMap);
 }
 
 /// Get the access keys of the resource.
@@ -224,9 +242,11 @@ pulumi.Output<ListSignalRKeysResult> listSignalRKeysOutput(
   ListSignalRKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:signalrservice:listSignalRKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSignalRKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:signalrservice:listSignalRKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSignalRKeysResult.fromMap);
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HybridConnectionAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_relay_hybrid_connection_authorization_rule_args_doc}
-class HybridConnectionAuthorizationRuleArgs {
+class const HybridConnectionAuthorizationRuleArgs({
   /// The authorization rule name.
-  final pulumi.Input<String?>? authorizationRuleName;
+  final pulumi.Input<String?>? authorizationRuleName,
+
   /// The hybrid connection name.
-  final pulumi.Input<String> hybridConnectionName;
+  required final pulumi.Input<String> hybridConnectionName,
+
   /// The namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The rights associated with the rule.
-  final pulumi.Input<List<dynamic>> rights;
-
-  /// Creates a new [HybridConnectionAuthorizationRuleArgs].
-  /// [authorizationRuleName] The authorization rule name.
-  /// [hybridConnectionName] The hybrid connection name.
-  /// [namespaceName] The namespace name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [rights] The rights associated with the rule.
-  const HybridConnectionAuthorizationRuleArgs({
-    this.authorizationRuleName,
-    required this.hybridConnectionName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.rights,
-  });
-
+  required final pulumi.Input<List<dynamic>> rights,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationRuleName': ?authorizationRuleName,
@@ -42,13 +32,28 @@ class HybridConnectionAuthorizationRuleArgs {
     };
   }
 
-  factory HybridConnectionAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return HybridConnectionAuthorizationRuleArgs(
-      authorizationRuleName: (() { final guardedValue = map['authorizationRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hybridConnectionName: pulumi.Input.fromValue(map['hybridConnectionName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      rights: pulumi.Input.fromValue((map['rights'] as List).cast<dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationRuleName: pulumi.decodeOptionalInput(
+        map['authorizationRuleName'],
+        pulumi.decodeString,
+      ),
+      hybridConnectionName: pulumi.decodeInput(
+        map['hybridConnectionName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      rights: pulumi.decodeInput(
+        map['rights'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

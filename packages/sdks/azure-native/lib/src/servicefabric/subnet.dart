@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a Subnet.
-class Subnet {
+class const Subnet({
   /// Indicates wether to enable Ipv6 or not. If not provided, it will take the same configuration as the cluster.
-  final pulumi.Input<bool?>? enableIpv6;
+  final pulumi.Input<bool?>? enableIpv6,
+
   /// Subnet name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Full resource id for the network security group.
-  final pulumi.Input<String?>? networkSecurityGroupId;
+  final pulumi.Input<String?>? networkSecurityGroupId,
+
   /// Enable or Disable apply network policies on private end point in the subnet.
-  final pulumi.Input<dynamic>? privateEndpointNetworkPolicies;
+  final pulumi.Input<dynamic>? privateEndpointNetworkPolicies,
+
   /// Enable or Disable apply network policies on private link service in the subnet.
-  final pulumi.Input<dynamic>? privateLinkServiceNetworkPolicies;
-
-  /// Creates a new [Subnet].
-  /// [enableIpv6] Indicates wether to enable Ipv6 or not. If not provided, it will take the same configuration as the cluster.
-  /// [name] Subnet name.
-  /// [networkSecurityGroupId] Full resource id for the network security group.
-  /// [privateEndpointNetworkPolicies] Enable or Disable apply network policies on private end point in the subnet.
-  /// [privateLinkServiceNetworkPolicies] Enable or Disable apply network policies on private link service in the subnet.
-  const Subnet({
-    this.enableIpv6,
-    required this.name,
-    this.networkSecurityGroupId,
-    this.privateEndpointNetworkPolicies,
-    this.privateLinkServiceNetworkPolicies,
-  });
-
+  final pulumi.Input<dynamic>? privateLinkServiceNetworkPolicies,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIpv6': ?enableIpv6,
@@ -39,13 +29,25 @@ class Subnet {
     };
   }
 
-  factory Subnet.fromMap(Map<String, dynamic> map) {
-    return Subnet(
-      enableIpv6: (() { final guardedValue = map['enableIpv6']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      networkSecurityGroupId: (() { final guardedValue = map['networkSecurityGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateEndpointNetworkPolicies: (() { final guardedValue = map['privateEndpointNetworkPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      privateLinkServiceNetworkPolicies: (() { final guardedValue = map['privateLinkServiceNetworkPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIpv6: pulumi.decodeOptionalInput(
+        map['enableIpv6'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      networkSecurityGroupId: pulumi.decodeOptionalInput(
+        map['networkSecurityGroupId'],
+        pulumi.decodeString,
+      ),
+      privateEndpointNetworkPolicies: pulumi.decodeOptionalInput(
+        map['privateEndpointNetworkPolicies'],
+        (value) => value,
+      ),
+      privateLinkServiceNetworkPolicies: pulumi.decodeOptionalInput(
+        map['privateLinkServiceNetworkPolicies'],
+        (value) => value,
+      ),
     );
   }
 }

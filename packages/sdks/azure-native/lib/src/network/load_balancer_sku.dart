@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of a load balancer.
-class LoadBalancerSku {
+class const LoadBalancerSku({
   /// Name of a load balancer SKU.
-  final pulumi.Input<dynamic>? name;
+  final pulumi.Input<dynamic>? name,
+
   /// Tier of a load balancer SKU.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [LoadBalancerSku].
-  /// [name] Name of a load balancer SKU.
-  /// [tier] Tier of a load balancer SKU.
-  const LoadBalancerSku({
-    this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': ?name, 'tier': ?tier};
   }
 
-  factory LoadBalancerSku.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerSku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

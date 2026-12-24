@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart {
+class const ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart({
   /// (Output)
   /// Aggregate value which falls into the "Free" bucket.
-  final pulumi.Input<String?>? free;
+  final pulumi.Input<String?>? free,
+
   /// (Output)
   /// Aggregate value which falls into the "Used" bucket.
-  final pulumi.Input<String?>? used;
-
-  /// Creates a new [ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart].
-  /// [free] (Output)
-  /// [used] (Output)
-  const ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart({
-    this.free,
-    this.used,
-  });
-
+  final pulumi.Input<String?>? used,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'free': ?free,
-      'used': ?used,
-    };
+    return <String, dynamic>{'free': ?free, 'used': ?used};
   }
 
-  factory ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart.fromMap(Map<String, dynamic> map) {
-    return ReportSummaryGroupFindingAssetAggregateStatStorageUtilizationChart(
-      free: (() { final guardedValue = map['free']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      used: (() { final guardedValue = map['used']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      free: pulumi.decodeOptionalInput(map['free'], pulumi.decodeString),
+      used: pulumi.decodeOptionalInput(map['used'], pulumi.decodeString),
     );
   }
 }

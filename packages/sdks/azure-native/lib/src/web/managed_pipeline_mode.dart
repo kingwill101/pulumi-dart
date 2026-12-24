@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed pipeline mode.
-enum ManagedPipelineMode implements pulumi.PulumiEnum<String> {
+enum ManagedPipelineMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIntegrated("Integrated"),
   valueClassic("Classic");
 
-  const ManagedPipelineMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedPipelineMode fromValue(String value) {
-    for (final item in ManagedPipelineMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedPipelineMode value: $value');
-  }
+  static ManagedPipelineMode fromValue(String value) => switch (value) {
+    "Integrated" => .valueIntegrated,
+    "Classic" => .valueClassic,
+    _ => throw ArgumentError('Unknown ManagedPipelineMode value: $value'),
+  };
 }

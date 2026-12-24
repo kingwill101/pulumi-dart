@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_config_iam_policy_args.dart';
 import 'get_api_config_iam_policy_result.dart';
 import 'get_api_iam_policy_args.dart';
@@ -138,11 +139,13 @@ pulumi.Output<GetApiConfigIamPolicyResult> getApiConfigIamPolicyOutput(
   GetApiConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apigateway/getApiConfigIamPolicy:getApiConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apigateway/getApiConfigIamPolicy:getApiConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiConfigIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for api
@@ -277,11 +280,13 @@ pulumi.Output<GetApiIamPolicyResult> getApiIamPolicyOutput(
   GetApiIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apigateway/getApiIamPolicy:getApiIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apigateway/getApiIamPolicy:getApiIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for gateway
@@ -423,9 +428,11 @@ pulumi.Output<GetGatewayIamPolicyResult> getGatewayIamPolicyOutput(
   GetGatewayIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:apigateway/getGatewayIamPolicy:getGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:apigateway/getGatewayIamPolicy:getGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayIamPolicyResult.fromMap);
 }

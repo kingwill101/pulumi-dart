@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig {
+class const GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig({
   /// The maximum scaling factor that the service will autoscale to. The default value is 6.0.
-  final pulumi.Input<double> maxScalingFactor;
+  required final pulumi.Input<double> maxScalingFactor,
+
   /// The minimum scaling factor that the service will autoscale to. The default value is 0.1.
-  final pulumi.Input<double> minScalingFactor;
-
-  /// Creates a new [GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig].
-  /// [maxScalingFactor] The maximum scaling factor that the service will autoscale to. The default value is 6.0.
-  /// [minScalingFactor] The minimum scaling factor that the service will autoscale to. The default value is 0.1.
-  const GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig({
-    required this.maxScalingFactor,
-    required this.minScalingFactor,
-  });
-
+  required final pulumi.Input<double> minScalingFactor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxScalingFactor': maxScalingFactor,
@@ -23,10 +16,16 @@ class GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig {
     };
   }
 
-  factory GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig.fromMap(Map<String, dynamic> map) {
-    return GetMetastoreServiceScalingConfigAutoscalingConfigLimitConfig(
-      maxScalingFactor: pulumi.Input.fromValue((map['maxScalingFactor'] as num).toDouble()),
-      minScalingFactor: pulumi.Input.fromValue((map['minScalingFactor'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxScalingFactor: pulumi.decodeInput(
+        map['maxScalingFactor'],
+        pulumi.decodeNumber,
+      ),
+      minScalingFactor: pulumi.decodeInput(
+        map['minScalingFactor'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

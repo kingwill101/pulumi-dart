@@ -22,9 +22,9 @@ class ComplexResource extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '23.0.0').merge(options),
         ) {
-    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    outputObject = registerOutput<Data>('outputObject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
+    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)));
+    outputObject = registerOutput<Data>('outputObject', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
     value = registerOutput<double>('value');
   }
 
@@ -37,9 +37,9 @@ class ComplexResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    outputObject = registerOutput<Data>('outputObject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
+    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)));
+    outputObject = registerOutput<Data>('outputObject', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
     value = registerOutput<double>('value');
   }
 }

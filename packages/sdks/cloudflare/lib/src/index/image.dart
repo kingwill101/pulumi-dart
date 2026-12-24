@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_args.dart';
 import 'image_state.dart';
 
@@ -22,24 +23,34 @@ import 'image_state.dart';
 class Image extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// Can set the creator field with an internal user ID.
   late final pulumi.Output<String?> creator;
+
   /// An image binary data. Only needed when type is uploading a file.
   late final pulumi.Output<String?> file;
+
   /// Image file name.
   late final pulumi.Output<String> filename;
+
   /// An optional custom unique identifier for your image.
   late final pulumi.Output<String> imageId;
+
   /// User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes.
   late final pulumi.Output<String> meta;
+
   /// User modifiable key-value store. Can use used for keeping references to another system of record for managing images.
   late final pulumi.Output<String?> metadata;
+
   /// Indicates whether the image requires a signature token for the access.
   late final pulumi.Output<bool> requireSignedUrls;
+
   /// When the media item was uploaded.
   late final pulumi.Output<String> uploaded;
+
   /// A URL to fetch an image from origin. Only needed when type is uploading from a URL.
   late final pulumi.Output<String?> url;
+
   /// Object specifying available variants for an image.
   late final pulumi.Output<List<String>> variants;
 
@@ -47,16 +58,13 @@ class Image extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Image]. {@macro pulumi_index_image_image_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Image(
-    String name, {
-    ImageArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/image:Image',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+  Image(String name, {ImageArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/image:Image',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     creator = registerOutput<String?>('creator');
     file = registerOutput<String?>('file');
@@ -67,7 +75,13 @@ class Image extends pulumi.CustomResource {
     requireSignedUrls = registerOutput<bool>('requireSignedUrls');
     uploaded = registerOutput<String>('uploaded');
     url = registerOutput<String?>('url');
-    variants = registerOutput<List<String>>('variants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    variants = registerOutput<List<String>>(
+      'variants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Image] resource's state with the given [name] and [id].
@@ -89,11 +103,11 @@ class Image extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/image:Image',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/image:Image',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     creator = registerOutput<String?>('creator');
     file = registerOutput<String?>('file');
@@ -104,7 +118,13 @@ class Image extends pulumi.CustomResource {
     requireSignedUrls = registerOutput<bool>('requireSignedUrls');
     uploaded = registerOutput<String>('uploaded');
     url = registerOutput<String?>('url');
-    variants = registerOutput<List<String>>('variants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    variants = registerOutput<List<String>>(
+      'variants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Image] resource.
@@ -126,6 +146,12 @@ class Image extends pulumi.CustomResource {
     requireSignedUrls = registerOutput<bool>('requireSignedUrls');
     uploaded = registerOutput<String>('uploaded');
     url = registerOutput<String?>('url');
-    variants = registerOutput<List<String>>('variants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    variants = registerOutput<List<String>>(
+      'variants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

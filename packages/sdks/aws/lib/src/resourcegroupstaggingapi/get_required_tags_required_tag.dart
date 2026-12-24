@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRequiredTagsRequiredTag {
+class const GetRequiredTagsRequiredTag({
   /// CloudFormation resource types assigned the required tag keys.
-  final pulumi.Input<List<String>> cloudFormationResourceTypes;
+  required final pulumi.Input<List<String>> cloudFormationResourceTypes,
+
   /// Tag keys marked as required in the `reportRequiredTagFor` block of the effective tag policy.
-  final pulumi.Input<List<String>> reportingTagKeys;
+  required final pulumi.Input<List<String>> reportingTagKeys,
+
   /// Resource type for the required tag keys.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [GetRequiredTagsRequiredTag].
-  /// [cloudFormationResourceTypes] CloudFormation resource types assigned the required tag keys.
-  /// [reportingTagKeys] Tag keys marked as required in the `reportRequiredTagFor` block of the effective tag policy.
-  /// [resourceType] Resource type for the required tag keys.
-  const GetRequiredTagsRequiredTag({
-    required this.cloudFormationResourceTypes,
-    required this.reportingTagKeys,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudFormationResourceTypes': cloudFormationResourceTypes,
@@ -28,11 +20,20 @@ class GetRequiredTagsRequiredTag {
     };
   }
 
-  factory GetRequiredTagsRequiredTag.fromMap(Map<String, dynamic> map) {
-    return GetRequiredTagsRequiredTag(
-      cloudFormationResourceTypes: pulumi.Input.fromValue((map['cloudFormationResourceTypes'] as List).cast<String>()),
-      reportingTagKeys: pulumi.Input.fromValue((map['reportingTagKeys'] as List).cast<String>()),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudFormationResourceTypes: pulumi.decodeInput(
+        map['cloudFormationResourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      reportingTagKeys: pulumi.decodeInput(
+        map['reportingTagKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueue.
 /// {@endtemplate}
 /// {@macro pulumi_servicebus_get_queue_args_doc}
-class GetQueueArgs {
+class const GetQueueArgs({
   /// The namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The queue name.
-  final pulumi.Input<String> queueName;
+  required final pulumi.Input<String> queueName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetQueueArgs].
-  /// [namespaceName] The namespace name
-  /// [queueName] The queue name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetQueueArgs({
-    required this.namespaceName,
-    required this.queueName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,17 @@ class GetQueueArgs {
     };
   }
 
-  factory GetQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      queueName: pulumi.Input.fromValue(map['queueName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      queueName: pulumi.decodeInput(map['queueName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

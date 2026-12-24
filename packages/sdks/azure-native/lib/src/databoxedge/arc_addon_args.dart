@@ -6,45 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ArcAddon.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_arc_addon_args_doc}
-class ArcAddonArgs {
+class const ArcAddonArgs({
   /// The addon name.
-  final pulumi.Input<String?>? addonName;
+  final pulumi.Input<String?>? addonName,
+
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// Addon type.
   /// Expected value is 'ArcForKubernetes'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Arc resource location
-  final pulumi.Input<String> resourceLocation;
+  required final pulumi.Input<String> resourceLocation,
+
   /// Arc resource Name
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// The role name.
-  final pulumi.Input<String> roleName;
+  required final pulumi.Input<String> roleName,
+
   /// Arc resource subscription Id
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [ArcAddonArgs].
-  /// [addonName] The addon name.
-  /// [deviceName] The device name.
-  /// [kind] Addon type.
-  /// [resourceGroupName] The resource group name.
-  /// [resourceLocation] Arc resource location
-  /// [resourceName] Arc resource Name
-  /// [roleName] The role name.
-  /// [subscriptionId] Arc resource subscription Id
-  const ArcAddonArgs({
-    this.addonName,
-    required this.deviceName,
-    required this.kind,
-    required this.resourceGroupName,
-    required this.resourceLocation,
-    required this.resourceName,
-    required this.roleName,
-    required this.subscriptionId,
-  });
-
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonName': ?addonName,
@@ -58,16 +45,31 @@ class ArcAddonArgs {
     };
   }
 
-  factory ArcAddonArgs.fromMap(Map<String, dynamic> map) {
-    return ArcAddonArgs(
-      addonName: (() { final guardedValue = map['addonName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceLocation: pulumi.Input.fromValue(map['resourceLocation'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonName: pulumi.decodeOptionalInput(
+        map['addonName'],
+        pulumi.decodeString,
+      ),
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceLocation: pulumi.decodeInput(
+        map['resourceLocation'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

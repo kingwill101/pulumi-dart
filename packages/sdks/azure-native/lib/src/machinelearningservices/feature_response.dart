@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class FeatureResponse {
   /// Specifies type
   final pulumi.Input<String?>? dataType;
+
   /// Specifies description
   final pulumi.Input<String?>? description;
+
   /// Specifies name
   final pulumi.Input<String?>? featureName;
+
   /// Specifies tags
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -18,7 +21,7 @@ class FeatureResponse {
   /// [description] Specifies description
   /// [featureName] Specifies name
   /// [tags] Specifies tags
-  FeatureResponse({
+  new({
     pulumi.Input<String?>? dataType,
     this.description,
     this.featureName,
@@ -34,12 +37,24 @@ class FeatureResponse {
     };
   }
 
-  factory FeatureResponse.fromMap(Map<String, dynamic> map) {
-    return FeatureResponse(
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureName: (() { final guardedValue = map['featureName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeOptionalInput(
+        map['dataType'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      featureName: pulumi.decodeOptionalInput(
+        map['featureName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

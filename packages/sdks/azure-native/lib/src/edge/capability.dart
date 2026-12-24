@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Capability, to match in Solution Templates & Targets
-class Capability {
+class const Capability({
   /// Description of Capability
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Name of Capability
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// State of resource
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [Capability].
-  /// [description] Description of Capability
-  /// [name] Name of Capability
-  /// [state] State of resource
-  const Capability({
-    required this.description,
-    required this.name,
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -29,11 +21,11 @@ class Capability {
     };
   }
 
-  factory Capability.fromMap(Map<String, dynamic> map) {
-    return Capability(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

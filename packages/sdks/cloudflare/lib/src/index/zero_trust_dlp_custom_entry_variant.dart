@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDlpCustomEntryVariant {
+class const ZeroTrustDlpCustomEntryVariant({
   /// For `type: PromptTopic`: A customer-facing explanation of what this predefined AI prompt topic represents.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Available values: "Intent", "Content".
-  final pulumi.Input<String?>? topicType;
+  final pulumi.Input<String?>? topicType,
+
   /// Available values: "custom", "custom*prompt*topic", "predefined", "integration", "exact*data", "document*fingerprint", "wordList".
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ZeroTrustDlpCustomEntryVariant].
-  /// [description] For `type: PromptTopic`: A customer-facing explanation of what this predefined AI prompt topic represents.
-  /// [topicType] Available values: "Intent", "Content".
-  /// [type] Available values: "custom", "custom*prompt*topic", "predefined", "integration", "exact*data", "document*fingerprint", "wordList".
-  const ZeroTrustDlpCustomEntryVariant({
-    this.description,
-    this.topicType,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,17 @@ class ZeroTrustDlpCustomEntryVariant {
     };
   }
 
-  factory ZeroTrustDlpCustomEntryVariant.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpCustomEntryVariant(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topicType: (() { final guardedValue = map['topicType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      topicType: pulumi.decodeOptionalInput(
+        map['topicType'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

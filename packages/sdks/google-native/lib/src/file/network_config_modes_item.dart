@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NetworkConfigModesItem implements pulumi.PulumiEnum<String> {
+enum NetworkConfigModesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   addressModeUnspecified("ADDRESS_MODE_UNSPECIFIED"),
   modeIpv4("MODE_IPV4");
 
-  const NetworkConfigModesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkConfigModesItem fromValue(String value) {
-    for (final item in NetworkConfigModesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkConfigModesItem value: $value');
-  }
+  static NetworkConfigModesItem fromValue(String value) => switch (value) {
+    "ADDRESS_MODE_UNSPECIFIED" => .addressModeUnspecified,
+    "MODE_IPV4" => .modeIpv4,
+    _ => throw ArgumentError('Unknown NetworkConfigModesItem value: $value'),
+  };
 }

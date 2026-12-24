@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'stateful_set_args.dart';
 import 'stateful_set_spec.dart';
@@ -1206,12 +1207,16 @@ import 'stateful_set_status.dart';
 class StatefulSetAppsV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// Spec defines the desired identities of pods in this set.
   late final pulumi.Output<StatefulSetSpec> spec;
+
   /// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
   late final pulumi.Output<StatefulSetStatus?> status;
 
@@ -1224,16 +1229,27 @@ class StatefulSetAppsV1 extends pulumi.CustomResource {
     StatefulSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:apps/v1:StatefulSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:apps/v1:StatefulSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<StatefulSetSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StatefulSetSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<StatefulSetStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StatefulSetStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<StatefulSetSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StatefulSetSpec.fromMap),
+    );
+    status = registerOutput<StatefulSetStatus?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StatefulSetStatus.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [StatefulSetAppsV1] resource.
@@ -1247,8 +1263,19 @@ class StatefulSetAppsV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<StatefulSetSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StatefulSetSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<StatefulSetStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StatefulSetStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<StatefulSetSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StatefulSetSpec.fromMap),
+    );
+    status = registerOutput<StatefulSetStatus?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StatefulSetStatus.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_resource_bridge_appliance_args.dart';
 import 'get_resource_bridge_appliance_result.dart';
 
@@ -149,13 +150,16 @@ Future<GetResourceBridgeApplianceResult> getResourceBridgeAppliance(
   return GetResourceBridgeApplianceResult.fromMap(result);
 }
 
-pulumi.Output<GetResourceBridgeApplianceResult> getResourceBridgeApplianceOutput(
+pulumi.Output<GetResourceBridgeApplianceResult>
+getResourceBridgeApplianceOutput(
   GetResourceBridgeApplianceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:arc/getResourceBridgeAppliance:getResourceBridgeAppliance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceBridgeApplianceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:arc/getResourceBridgeAppliance:getResourceBridgeAppliance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceBridgeApplianceResult.fromMap);
 }

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InboundConnectionAccepter.
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_inbound_connection_accepter_inbound_connection_accepter_args_doc}
-class InboundConnectionAccepterArgs {
+class const InboundConnectionAccepterArgs({
   /// ID of the connection to accept.
-  final pulumi.Input<String> connectionId;
+  required final pulumi.Input<String> connectionId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [InboundConnectionAccepterArgs].
-  /// [connectionId] ID of the connection to accept.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const InboundConnectionAccepterArgs({
-    required this.connectionId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionId': connectionId,
-      'region': ?region,
-    };
+    return <String, dynamic>{'connectionId': connectionId, 'region': ?region};
   }
 
-  factory InboundConnectionAccepterArgs.fromMap(Map<String, dynamic> map) {
-    return InboundConnectionAccepterArgs(
-      connectionId: pulumi.Input.fromValue(map['connectionId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeInput(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

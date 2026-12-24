@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSingleServerConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_dbformysql_get_single_server_configuration_args_doc}
-class GetSingleServerConfigurationArgs {
+class const GetSingleServerConfigurationArgs({
   /// The name of the server configuration.
-  final pulumi.Input<String> configurationName;
+  required final pulumi.Input<String> configurationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetSingleServerConfigurationArgs].
-  /// [configurationName] The name of the server configuration.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  const GetSingleServerConfigurationArgs({
-    required this.configurationName,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationName': configurationName,
@@ -32,11 +24,17 @@ class GetSingleServerConfigurationArgs {
     };
   }
 
-  factory GetSingleServerConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSingleServerConfigurationArgs(
-      configurationName: pulumi.Input.fromValue(map['configurationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationName: pulumi.decodeInput(
+        map['configurationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

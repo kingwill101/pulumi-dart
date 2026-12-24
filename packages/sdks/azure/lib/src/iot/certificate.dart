@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -292,12 +293,16 @@ import 'certificate_state.dart';
 class Certificate extends pulumi.CustomResource {
   /// The Base-64 representation of the X509 leaf certificate .cer file or just a .pem file content.
   late final pulumi.Output<String> certificateContent;
+
   /// The name of the IoTHub that this certificate will be attached to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> iothubName;
+
   /// Is the certificate verified? Defaults to `false`.
   late final pulumi.Output<bool?> isVerified;
+
   /// Specifies the name of the IotHub Certificate resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group under which the IotHub Certificate resource has to be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -310,13 +315,16 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['certificateContent'],
-        ) {
-    certificateContent = registerOutput<String>('certificateContent', isSecret: true);
+         'azure:iot/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['certificateContent'],
+       ) {
+    certificateContent = registerOutput<String>(
+      'certificateContent',
+      isSecret: true,
+    );
     iothubName = registerOutput<String>('iothubName');
     isVerified = registerOutput<bool?>('isVerified');
     this.name = registerOutput<String>('name');
@@ -342,12 +350,15 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    certificateContent = registerOutput<String>('certificateContent', isSecret: true);
+         'azure:iot/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    certificateContent = registerOutput<String>(
+      'certificateContent',
+      isSecret: true,
+    );
     iothubName = registerOutput<String>('iothubName');
     isVerified = registerOutput<bool?>('isVerified');
     this.name = registerOutput<String>('name');
@@ -361,13 +372,16 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificateContent'],
+        additionalSecretOutputs: const ['certificateContent'],
         isResourceReference: true,
       ) {
-    certificateContent = registerOutput<String>('certificateContent', isSecret: true);
+    certificateContent = registerOutput<String>(
+      'certificateContent',
+      isSecret: true,
+    );
     iothubName = registerOutput<String>('iothubName');
     isVerified = registerOutput<bool?>('isVerified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

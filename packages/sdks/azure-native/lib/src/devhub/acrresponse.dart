@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information on the azure container registry
-class ACRResponse {
+class const ACRResponse({
   /// ACR registry
-  final pulumi.Input<String?>? acrRegistryName;
+  final pulumi.Input<String?>? acrRegistryName,
+
   /// ACR repository
-  final pulumi.Input<String?>? acrRepositoryName;
+  final pulumi.Input<String?>? acrRepositoryName,
+
   /// ACR resource group
-  final pulumi.Input<String?>? acrResourceGroup;
+  final pulumi.Input<String?>? acrResourceGroup,
+
   /// ACR subscription id
-  final pulumi.Input<String?>? acrSubscriptionId;
-
-  /// Creates a new [ACRResponse].
-  /// [acrRegistryName] ACR registry
-  /// [acrRepositoryName] ACR repository
-  /// [acrResourceGroup] ACR resource group
-  /// [acrSubscriptionId] ACR subscription id
-  const ACRResponse({
-    this.acrRegistryName,
-    this.acrRepositoryName,
-    this.acrResourceGroup,
-    this.acrSubscriptionId,
-  });
-
+  final pulumi.Input<String?>? acrSubscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acrRegistryName': ?acrRegistryName,
@@ -34,12 +25,24 @@ class ACRResponse {
     };
   }
 
-  factory ACRResponse.fromMap(Map<String, dynamic> map) {
-    return ACRResponse(
-      acrRegistryName: (() { final guardedValue = map['acrRegistryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acrRepositoryName: (() { final guardedValue = map['acrRepositoryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acrResourceGroup: (() { final guardedValue = map['acrResourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acrSubscriptionId: (() { final guardedValue = map['acrSubscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acrRegistryName: pulumi.decodeOptionalInput(
+        map['acrRegistryName'],
+        pulumi.decodeString,
+      ),
+      acrRepositoryName: pulumi.decodeOptionalInput(
+        map['acrRepositoryName'],
+        pulumi.decodeString,
+      ),
+      acrResourceGroup: pulumi.decodeOptionalInput(
+        map['acrResourceGroup'],
+        pulumi.decodeString,
+      ),
+      acrSubscriptionId: pulumi.decodeOptionalInput(
+        map['acrSubscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

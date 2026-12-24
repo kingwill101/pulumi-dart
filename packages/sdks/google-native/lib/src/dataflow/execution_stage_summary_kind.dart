@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of transform this stage is executing.
-enum ExecutionStageSummaryKind implements pulumi.PulumiEnum<String> {
+enum ExecutionStageSummaryKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknownKind("UNKNOWN_KIND"),
   parDoKind("PAR_DO_KIND"),
   groupByKeyKind("GROUP_BY_KEY_KIND"),
@@ -12,16 +13,16 @@ enum ExecutionStageSummaryKind implements pulumi.PulumiEnum<String> {
   singletonKind("SINGLETON_KIND"),
   shuffleKind("SHUFFLE_KIND");
 
-  const ExecutionStageSummaryKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ExecutionStageSummaryKind fromValue(String value) {
-    for (final item in ExecutionStageSummaryKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ExecutionStageSummaryKind value: $value');
-  }
+  static ExecutionStageSummaryKind fromValue(String value) => switch (value) {
+    "UNKNOWN_KIND" => .unknownKind,
+    "PAR_DO_KIND" => .parDoKind,
+    "GROUP_BY_KEY_KIND" => .groupByKeyKind,
+    "FLATTEN_KIND" => .flattenKind,
+    "READ_KIND" => .readKind,
+    "WRITE_KIND" => .writeKind,
+    "CONSTANT_KIND" => .constantKind,
+    "SINGLETON_KIND" => .singletonKind,
+    "SHUFFLE_KIND" => .shuffleKind,
+    _ => throw ArgumentError('Unknown ExecutionStageSummaryKind value: $value'),
+  };
 }

@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The variable type to be excluded.
-enum ManagedRuleExclusionMatchVariable implements pulumi.PulumiEnum<String> {
+enum ManagedRuleExclusionMatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   requestHeaderNames("RequestHeaderNames"),
   requestCookieNames("RequestCookieNames"),
   queryStringArgNames("QueryStringArgNames"),
   requestBodyPostArgNames("RequestBodyPostArgNames"),
   requestBodyJsonArgNames("RequestBodyJsonArgNames");
 
-  const ManagedRuleExclusionMatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedRuleExclusionMatchVariable fromValue(String value) {
-    for (final item in ManagedRuleExclusionMatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedRuleExclusionMatchVariable value: $value');
-  }
+  static ManagedRuleExclusionMatchVariable fromValue(String value) =>
+      switch (value) {
+        "RequestHeaderNames" => .requestHeaderNames,
+        "RequestCookieNames" => .requestCookieNames,
+        "QueryStringArgNames" => .queryStringArgNames,
+        "RequestBodyPostArgNames" => .requestBodyPostArgNames,
+        "RequestBodyJsonArgNames" => .requestBodyJsonArgNames,
+        _ => throw ArgumentError(
+          'Unknown ManagedRuleExclusionMatchVariable value: $value',
+        ),
+      };
 }

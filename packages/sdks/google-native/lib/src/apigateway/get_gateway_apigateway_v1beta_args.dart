@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGateway.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_v1beta_get_gateway_apigateway_v1beta_args_doc}
-class GetGatewayApigatewayV1betaArgs {
-  final pulumi.Input<String> gatewayId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGatewayApigatewayV1betaArgs].
-  /// [gatewayId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetGatewayApigatewayV1betaArgs({
-    required this.gatewayId,
-    required this.location,
-    this.project,
-  });
-
+class const GetGatewayApigatewayV1betaArgs({
+  required final pulumi.Input<String> gatewayId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayId': gatewayId,
@@ -29,11 +19,11 @@ class GetGatewayApigatewayV1betaArgs {
     };
   }
 
-  factory GetGatewayApigatewayV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetGatewayApigatewayV1betaArgs(
-      gatewayId: pulumi.Input.fromValue(map['gatewayId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayId: pulumi.decodeInput(map['gatewayId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

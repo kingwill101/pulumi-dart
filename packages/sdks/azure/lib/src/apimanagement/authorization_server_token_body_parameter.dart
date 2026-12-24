@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorizationServerTokenBodyParameter {
+class const AuthorizationServerTokenBodyParameter({
   /// The Name of the Parameter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Value of the Parameter.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [AuthorizationServerTokenBodyParameter].
-  /// [name] The Name of the Parameter.
-  /// [value] The Value of the Parameter.
-  const AuthorizationServerTokenBodyParameter({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory AuthorizationServerTokenBodyParameter.fromMap(Map<String, dynamic> map) {
-    return AuthorizationServerTokenBodyParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

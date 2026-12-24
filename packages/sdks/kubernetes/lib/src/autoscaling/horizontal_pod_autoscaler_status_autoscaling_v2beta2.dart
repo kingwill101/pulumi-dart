@@ -1,44 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'horizontal_pod_autoscaler_condition_autoscaling_v2beta2.dart';
 import 'metric_status_autoscaling_v2beta2.dart';
 
 /// HorizontalPodAutoscalerStatus describes the current status of a horizontal pod autoscaler.
-class HorizontalPodAutoscalerStatusAutoscalingV2beta2 {
+class const HorizontalPodAutoscalerStatusAutoscalingV2beta2({
   /// conditions is the set of conditions required for this autoscaler to scale its target, and indicates whether or not those conditions are met.
-  final pulumi.Input<List<HorizontalPodAutoscalerConditionAutoscalingV2beta2>> conditions;
+  required final pulumi.Input<
+    List<HorizontalPodAutoscalerConditionAutoscalingV2beta2>
+  >
+  conditions,
+
   /// currentMetrics is the last read state of the metrics used by this autoscaler.
-  final pulumi.Input<List<MetricStatusAutoscalingV2beta2>?>? currentMetrics;
+  final pulumi.Input<List<MetricStatusAutoscalingV2beta2>?>? currentMetrics,
+
   /// currentReplicas is current number of replicas of pods managed by this autoscaler, as last seen by the autoscaler.
-  final pulumi.Input<int> currentReplicas;
+  required final pulumi.Input<int> currentReplicas,
+
   /// desiredReplicas is the desired number of replicas of pods managed by this autoscaler, as last calculated by the autoscaler.
-  final pulumi.Input<int> desiredReplicas;
+  required final pulumi.Input<int> desiredReplicas,
+
   /// lastScaleTime is the last time the HorizontalPodAutoscaler scaled the number of pods, used by the autoscaler to control how often the number of pods is changed.
-  final pulumi.Input<String?>? lastScaleTime;
+  final pulumi.Input<String?>? lastScaleTime,
+
   /// observedGeneration is the most recent generation observed by this autoscaler.
-  final pulumi.Input<int?>? observedGeneration;
-
-  /// Creates a new [HorizontalPodAutoscalerStatusAutoscalingV2beta2].
-  /// [conditions] conditions is the set of conditions required for this autoscaler to scale its target, and indicates whether or not those conditions are met.
-  /// [currentMetrics] currentMetrics is the last read state of the metrics used by this autoscaler.
-  /// [currentReplicas] currentReplicas is current number of replicas of pods managed by this autoscaler, as last seen by the autoscaler.
-  /// [desiredReplicas] desiredReplicas is the desired number of replicas of pods managed by this autoscaler, as last calculated by the autoscaler.
-  /// [lastScaleTime] lastScaleTime is the last time the HorizontalPodAutoscaler scaled the number of pods, used by the autoscaler to control how often the number of pods is changed.
-  /// [observedGeneration] observedGeneration is the most recent generation observed by this autoscaler.
-  const HorizontalPodAutoscalerStatusAutoscalingV2beta2({
-    required this.conditions,
-    this.currentMetrics,
-    required this.currentReplicas,
-    required this.desiredReplicas,
-    this.lastScaleTime,
-    this.observedGeneration,
-  });
-
+  final pulumi.Input<int?>? observedGeneration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'conditions': pulumi.Input.mapInputValue<List<HorizontalPodAutoscalerConditionAutoscalingV2beta2>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<HorizontalPodAutoscalerConditionAutoscalingV2beta2, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'currentMetrics': ?pulumi.Input.mapOptionalInputValue<List<MetricStatusAutoscalingV2beta2>, List<Map<String, dynamic>>>(currentMetrics, (value) => pulumi.Input.encodeList<MetricStatusAutoscalingV2beta2, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'conditions':
+          pulumi.Input.mapInputValue<
+            List<HorizontalPodAutoscalerConditionAutoscalingV2beta2>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  HorizontalPodAutoscalerConditionAutoscalingV2beta2,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'currentMetrics':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MetricStatusAutoscalingV2beta2>,
+            List<Map<String, dynamic>>
+          >(
+            currentMetrics,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MetricStatusAutoscalingV2beta2,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'currentReplicas': currentReplicas,
       'desiredReplicas': desiredReplicas,
       'lastScaleTime': ?lastScaleTime,
@@ -46,14 +61,38 @@ class HorizontalPodAutoscalerStatusAutoscalingV2beta2 {
     };
   }
 
-  factory HorizontalPodAutoscalerStatusAutoscalingV2beta2.fromMap(Map<String, dynamic> map) {
-    return HorizontalPodAutoscalerStatusAutoscalingV2beta2(
-      conditions: pulumi.Input.fromValue(pulumi.Input.decodeList<HorizontalPodAutoscalerConditionAutoscalingV2beta2>(map['conditions']!, (value) => HorizontalPodAutoscalerConditionAutoscalingV2beta2.fromMap((value as Map).cast<String, dynamic>()))),
-      currentMetrics: (() { final guardedValue = map['currentMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MetricStatusAutoscalingV2beta2>(guardedValue, (value) => MetricStatusAutoscalingV2beta2.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      currentReplicas: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['currentReplicas'])),
-      desiredReplicas: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['desiredReplicas'])),
-      lastScaleTime: (() { final guardedValue = map['lastScaleTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      observedGeneration: (() { final guardedValue = map['observedGeneration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditions: pulumi.decodeInput(
+        map['conditions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          HorizontalPodAutoscalerConditionAutoscalingV2beta2.fromMap,
+        ),
+      ),
+      currentMetrics: pulumi.decodeOptionalInput(
+        map['currentMetrics'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          MetricStatusAutoscalingV2beta2.fromMap,
+        ),
+      ),
+      currentReplicas: pulumi.decodeInput(
+        map['currentReplicas'],
+        pulumi.decodeInt,
+      ),
+      desiredReplicas: pulumi.decodeInput(
+        map['desiredReplicas'],
+        pulumi.decodeInt,
+      ),
+      lastScaleTime: pulumi.decodeOptionalInput(
+        map['lastScaleTime'],
+        pulumi.decodeString,
+      ),
+      observedGeneration: pulumi.decodeOptionalInput(
+        map['observedGeneration'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

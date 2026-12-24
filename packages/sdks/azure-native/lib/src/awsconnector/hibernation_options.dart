@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of HibernationOptions
-class HibernationOptions {
+class const HibernationOptions({
   /// &lt;p&gt;If &lt;code&gt;true&lt;/code&gt;, your instance is enabled for hibernation; otherwise, it is not enabled for hibernation.&lt;/p&gt;
-  final pulumi.Input<bool?>? configured;
-
-  /// Creates a new [HibernationOptions].
-  /// [configured] &lt;p&gt;If &lt;code&gt;true&lt;/code&gt;, your instance is enabled for hibernation; otherwise, it is not enabled for hibernation.&lt;/p&gt;
-  const HibernationOptions({
-    this.configured,
-  });
-
+  final pulumi.Input<bool?>? configured,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'configured': ?configured,
-    };
+    return <String, dynamic>{'configured': ?configured};
   }
 
-  factory HibernationOptions.fromMap(Map<String, dynamic> map) {
-    return HibernationOptions(
-      configured: (() { final guardedValue = map['configured']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configured: pulumi.decodeOptionalInput(
+        map['configured'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

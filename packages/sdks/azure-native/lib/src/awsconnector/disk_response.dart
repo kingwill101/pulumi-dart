@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Disk
-class DiskResponse {
+class const DiskResponse({
   /// Instance attached to the disk.
-  final pulumi.Input<String?>? attachedTo;
+  final pulumi.Input<String?>? attachedTo,
+
   /// Attachment state of the disk.
-  final pulumi.Input<String?>? attachmentState;
+  final pulumi.Input<String?>? attachmentState,
+
   /// The names to use for your new Lightsail disk.
-  final pulumi.Input<String?>? diskName;
+  final pulumi.Input<String?>? diskName,
+
   /// IOPS of disk.
-  final pulumi.Input<int?>? iops;
+  final pulumi.Input<int?>? iops,
+
   /// Is the Attached disk is the system disk of the Instance.
-  final pulumi.Input<bool?>? isSystemDisk;
+  final pulumi.Input<bool?>? isSystemDisk,
+
   /// Path of the disk attached to the instance.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Size of the disk attached to the Instance.
-  final pulumi.Input<String?>? sizeInGb;
-
-  /// Creates a new [DiskResponse].
-  /// [attachedTo] Instance attached to the disk.
-  /// [attachmentState] Attachment state of the disk.
-  /// [diskName] The names to use for your new Lightsail disk.
-  /// [iops] IOPS of disk.
-  /// [isSystemDisk] Is the Attached disk is the system disk of the Instance.
-  /// [path] Path of the disk attached to the instance.
-  /// [sizeInGb] Size of the disk attached to the Instance.
-  const DiskResponse({
-    this.attachedTo,
-    this.attachmentState,
-    this.diskName,
-    this.iops,
-    this.isSystemDisk,
-    this.path,
-    this.sizeInGb,
-  });
-
+  final pulumi.Input<String?>? sizeInGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachedTo': ?attachedTo,
@@ -49,15 +37,30 @@ class DiskResponse {
     };
   }
 
-  factory DiskResponse.fromMap(Map<String, dynamic> map) {
-    return DiskResponse(
-      attachedTo: (() { final guardedValue = map['attachedTo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attachmentState: (() { final guardedValue = map['attachmentState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskName: (() { final guardedValue = map['diskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iops: (() { final guardedValue = map['iops']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      isSystemDisk: (() { final guardedValue = map['isSystemDisk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sizeInGb: (() { final guardedValue = map['sizeInGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachedTo: pulumi.decodeOptionalInput(
+        map['attachedTo'],
+        pulumi.decodeString,
+      ),
+      attachmentState: pulumi.decodeOptionalInput(
+        map['attachmentState'],
+        pulumi.decodeString,
+      ),
+      diskName: pulumi.decodeOptionalInput(
+        map['diskName'],
+        pulumi.decodeString,
+      ),
+      iops: pulumi.decodeOptionalInput(map['iops'], pulumi.decodeInt),
+      isSystemDisk: pulumi.decodeOptionalInput(
+        map['isSystemDisk'],
+        pulumi.decodeBool,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      sizeInGb: pulumi.decodeOptionalInput(
+        map['sizeInGb'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

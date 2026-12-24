@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLabelingJob.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_labeling_job_args_doc}
-class GetLabelingJobArgs {
+class const GetLabelingJobArgs({
   /// The name and identifier for the LabelingJob.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Azure Machine Learning workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetLabelingJobArgs].
-  /// [id] The name and identifier for the LabelingJob.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Name of Azure Machine Learning workspace.
-  const GetLabelingJobArgs({
-    required this.id,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -32,11 +24,17 @@ class GetLabelingJobArgs {
     };
   }
 
-  factory GetLabelingJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetLabelingJobArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

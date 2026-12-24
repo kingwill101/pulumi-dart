@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResource.
 /// {@endtemplate}
 /// {@macro pulumi_lakeformation_get_resource_get_resource_args_doc}
-class GetResourceArgs {
+class const GetResourceArgs({
   /// ARN of the resource, an S3 path.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetResourceArgs].
-  /// [arn] ARN of the resource, an S3 path.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetResourceArgs({
-    required this.arn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'arn': arn, 'region': ?region};
   }
 
-  factory GetResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

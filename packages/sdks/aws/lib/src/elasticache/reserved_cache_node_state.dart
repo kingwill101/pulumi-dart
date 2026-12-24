@@ -1,88 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reserved_cache_node_recurring_charge.dart';
 import 'reserved_cache_node_timeouts.dart';
 
 /// Input properties used for looking up and filtering ReservedCacheNode resources.
-class ReservedCacheNodeState {
+class const ReservedCacheNodeState({
   /// ARN for the reserved cache node.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Number of cache node instances to reserve.
   /// Default value is `1`.
-  final pulumi.Input<int?>? cacheNodeCount;
+  final pulumi.Input<int?>? cacheNodeCount,
+
   /// Node type for the reserved cache nodes.
-  final pulumi.Input<String?>? cacheNodeType;
+  final pulumi.Input<String?>? cacheNodeType,
+
   /// Duration of the reservation as an RFC3339 duration.
-  final pulumi.Input<String?>? duration;
+  final pulumi.Input<String?>? duration,
+
   /// Customer-specified identifier to track this reservation.
   /// If not specified, AWS will assign a random ID.
-  final pulumi.Input<String?>? elasticacheReservedCacheNodeId;
+  final pulumi.Input<String?>? elasticacheReservedCacheNodeId,
+
   /// Fixed price charged for this reserved cache node.
-  final pulumi.Input<double?>? fixedPrice;
+  final pulumi.Input<double?>? fixedPrice,
+
   /// Offering type of this reserved cache node.
-  final pulumi.Input<String?>? offeringType;
+  final pulumi.Input<String?>? offeringType,
+
   /// Engine type for the reserved cache node.
-  final pulumi.Input<String?>? productDescription;
+  final pulumi.Input<String?>? productDescription,
+
   /// Recurring price charged to run this reserved cache node.
-  final pulumi.Input<List<ReservedCacheNodeRecurringCharge>?>? recurringCharges;
+  final pulumi.Input<List<ReservedCacheNodeRecurringCharge>?>? recurringCharges,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the reserved cache node offering to purchase.
   /// To determine an `reservedCacheNodesOfferingId`, see the `aws.elasticache.getReservedCacheNodeOffering` data source.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? reservedCacheNodesOfferingId;
+  final pulumi.Input<String?>? reservedCacheNodesOfferingId,
+
   /// Time the reservation started.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// State of the reserved cache node.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Map of tags to assign to the reservation. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<ReservedCacheNodeTimeouts?>? timeouts;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<ReservedCacheNodeTimeouts?>? timeouts,
+
   /// Hourly price charged for this reserved cache node.
-  final pulumi.Input<double?>? usagePrice;
-
-  /// Creates a new [ReservedCacheNodeState].
-  /// [arn] ARN for the reserved cache node.
-  /// [cacheNodeCount] Number of cache node instances to reserve.
-  /// [cacheNodeType] Node type for the reserved cache nodes.
-  /// [duration] Duration of the reservation as an RFC3339 duration.
-  /// [elasticacheReservedCacheNodeId] Customer-specified identifier to track this reservation.
-  /// [fixedPrice] Fixed price charged for this reserved cache node.
-  /// [offeringType] Offering type of this reserved cache node.
-  /// [productDescription] Engine type for the reserved cache node.
-  /// [recurringCharges] Recurring price charged to run this reserved cache node.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [reservedCacheNodesOfferingId] ID of the reserved cache node offering to purchase.
-  /// [startTime] Time the reservation started.
-  /// [state] State of the reserved cache node.
-  /// [tags] Map of tags to assign to the reservation. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  /// [usagePrice] Hourly price charged for this reserved cache node.
-  const ReservedCacheNodeState({
-    this.arn,
-    this.cacheNodeCount,
-    this.cacheNodeType,
-    this.duration,
-    this.elasticacheReservedCacheNodeId,
-    this.fixedPrice,
-    this.offeringType,
-    this.productDescription,
-    this.recurringCharges,
-    this.region,
-    this.reservedCacheNodesOfferingId,
-    this.startTime,
-    this.state,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-    this.usagePrice,
-  });
-
+  final pulumi.Input<double?>? usagePrice,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -93,37 +71,97 @@ class ReservedCacheNodeState {
       'fixedPrice': ?fixedPrice,
       'offeringType': ?offeringType,
       'productDescription': ?productDescription,
-      'recurringCharges': ?pulumi.Input.mapOptionalInputValue<List<ReservedCacheNodeRecurringCharge>, List<Map<String, dynamic>>>(recurringCharges, (value) => pulumi.Input.encodeList<ReservedCacheNodeRecurringCharge, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'recurringCharges':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ReservedCacheNodeRecurringCharge>,
+            List<Map<String, dynamic>>
+          >(
+            recurringCharges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReservedCacheNodeRecurringCharge,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'reservedCacheNodesOfferingId': ?reservedCacheNodesOfferingId,
       'startTime': ?startTime,
       'state': ?state,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<ReservedCacheNodeTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReservedCacheNodeTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'usagePrice': ?usagePrice,
     };
   }
 
-  factory ReservedCacheNodeState.fromMap(Map<String, dynamic> map) {
-    return ReservedCacheNodeState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheNodeCount: (() { final guardedValue = map['cacheNodeCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      cacheNodeType: (() { final guardedValue = map['cacheNodeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      elasticacheReservedCacheNodeId: (() { final guardedValue = map['elasticacheReservedCacheNodeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fixedPrice: (() { final guardedValue = map['fixedPrice']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      offeringType: (() { final guardedValue = map['offeringType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productDescription: (() { final guardedValue = map['productDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recurringCharges: (() { final guardedValue = map['recurringCharges']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ReservedCacheNodeRecurringCharge>(guardedValue, (value) => ReservedCacheNodeRecurringCharge.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reservedCacheNodesOfferingId: (() { final guardedValue = map['reservedCacheNodesOfferingId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReservedCacheNodeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      usagePrice: (() { final guardedValue = map['usagePrice']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      cacheNodeCount: pulumi.decodeOptionalInput(
+        map['cacheNodeCount'],
+        pulumi.decodeInt,
+      ),
+      cacheNodeType: pulumi.decodeOptionalInput(
+        map['cacheNodeType'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeOptionalInput(
+        map['duration'],
+        pulumi.decodeString,
+      ),
+      elasticacheReservedCacheNodeId: pulumi.decodeOptionalInput(
+        map['elasticacheReservedCacheNodeId'],
+        pulumi.decodeString,
+      ),
+      fixedPrice: pulumi.decodeOptionalInput(
+        map['fixedPrice'],
+        pulumi.decodeNumber,
+      ),
+      offeringType: pulumi.decodeOptionalInput(
+        map['offeringType'],
+        pulumi.decodeString,
+      ),
+      productDescription: pulumi.decodeOptionalInput(
+        map['productDescription'],
+        pulumi.decodeString,
+      ),
+      recurringCharges: pulumi.decodeOptionalInput(
+        map['recurringCharges'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservedCacheNodeRecurringCharge.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      reservedCacheNodesOfferingId: pulumi.decodeOptionalInput(
+        map['reservedCacheNodesOfferingId'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        ReservedCacheNodeTimeouts.fromMap,
+      ),
+      usagePrice: pulumi.decodeOptionalInput(
+        map['usagePrice'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

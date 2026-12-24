@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceModelWithAllowedPropertySetResponseIdentity {
+class const ResourceModelWithAllowedPropertySetResponseIdentity({
   /// The principal ID of resource identity. The value must be an UUID.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant ID of resource. The value must be an UUID.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The identity type.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ResourceModelWithAllowedPropertySetResponseIdentity].
-  /// [principalId] The principal ID of resource identity. The value must be an UUID.
-  /// [tenantId] The tenant ID of resource. The value must be an UUID.
-  /// [type] The identity type.
-  const ResourceModelWithAllowedPropertySetResponseIdentity({
-    required this.principalId,
-    required this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -28,11 +20,11 @@ class ResourceModelWithAllowedPropertySetResponseIdentity {
     };
   }
 
-  factory ResourceModelWithAllowedPropertySetResponseIdentity.fromMap(Map<String, dynamic> map) {
-    return ResourceModelWithAllowedPropertySetResponseIdentity(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBackendAddressPoolBackendAddressInboundNatRulePortMapping {
+class const GetBackendAddressPoolBackendAddressInboundNatRulePortMapping({
   /// The Backend Port of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  final pulumi.Input<int> backendPort;
+  required final pulumi.Input<int> backendPort,
+
   /// The Frontend Port of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  final pulumi.Input<int> frontendPort;
+  required final pulumi.Input<int> frontendPort,
+
   /// The name of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  final pulumi.Input<String> inboundNatRuleName;
-
-  /// Creates a new [GetBackendAddressPoolBackendAddressInboundNatRulePortMapping].
-  /// [backendPort] The Backend Port of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  /// [frontendPort] The Frontend Port of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  /// [inboundNatRuleName] The name of the Load Balancing Inbound NAT Rules associated with this Backend Address Pool Address.
-  const GetBackendAddressPoolBackendAddressInboundNatRulePortMapping({
-    required this.backendPort,
-    required this.frontendPort,
-    required this.inboundNatRuleName,
-  });
-
+  required final pulumi.Input<String> inboundNatRuleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendPort': backendPort,
@@ -28,11 +20,14 @@ class GetBackendAddressPoolBackendAddressInboundNatRulePortMapping {
     };
   }
 
-  factory GetBackendAddressPoolBackendAddressInboundNatRulePortMapping.fromMap(Map<String, dynamic> map) {
-    return GetBackendAddressPoolBackendAddressInboundNatRulePortMapping(
-      backendPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['backendPort'])),
-      frontendPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['frontendPort'])),
-      inboundNatRuleName: pulumi.Input.fromValue(map['inboundNatRuleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendPort: pulumi.decodeInput(map['backendPort'], pulumi.decodeInt),
+      frontendPort: pulumi.decodeInput(map['frontendPort'], pulumi.decodeInt),
+      inboundNatRuleName: pulumi.decodeInput(
+        map['inboundNatRuleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

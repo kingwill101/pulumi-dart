@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The location to begin a discovery scan. Denotes an organization ID or folder ID within an organization.
-class GooglePrivacyDlpV2DiscoveryStartingLocation {
+class const GooglePrivacyDlpV2DiscoveryStartingLocation({
   /// The ID of the Folder within an organization to scan.
-  final pulumi.Input<String?>? folderId;
+  final pulumi.Input<String?>? folderId,
+
   /// The ID of an organization to scan.
-  final pulumi.Input<String?>? organizationId;
-
-  /// Creates a new [GooglePrivacyDlpV2DiscoveryStartingLocation].
-  /// [folderId] The ID of the Folder within an organization to scan.
-  /// [organizationId] The ID of an organization to scan.
-  const GooglePrivacyDlpV2DiscoveryStartingLocation({
-    this.folderId,
-    this.organizationId,
-  });
-
+  final pulumi.Input<String?>? organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'folderId': ?folderId,
@@ -24,10 +17,16 @@ class GooglePrivacyDlpV2DiscoveryStartingLocation {
     };
   }
 
-  factory GooglePrivacyDlpV2DiscoveryStartingLocation.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2DiscoveryStartingLocation(
-      folderId: (() { final guardedValue = map['folderId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: (() { final guardedValue = map['organizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      folderId: pulumi.decodeOptionalInput(
+        map['folderId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeOptionalInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

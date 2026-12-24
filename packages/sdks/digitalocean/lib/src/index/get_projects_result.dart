@@ -1,47 +1,68 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_projects_filter.dart';
 import 'get_projects_project.dart';
 import 'get_projects_sort.dart';
 
 /// Result data returned by getProjects.
-class GetProjectsResult {
-  final List<GetProjectsFilter>? filters;
+class const GetProjectsResult({
+  final List<GetProjectsFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// A set of projects satisfying any `filter` and `sort` criteria. Each project has
   /// the following attributes:
-  final List<GetProjectsProject>? projects;
-  final List<GetProjectsSort>? sorts;
-
-  /// Creates a new [GetProjectsResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [projects] A set of projects satisfying any `filter` and `sort` criteria. Each project has
-  /// [sorts] Optional.
-  const GetProjectsResult({
-    this.filters,
-    this.id,
-    this.projects,
-    this.sorts,
-  });
-
+  final List<GetProjectsProject>? projects,
+  final List<GetProjectsSort>? sorts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetProjectsFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetProjectsFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
-      'projects': ?(() { final guardedValue = projects; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetProjectsProject, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'sorts': ?(() { final guardedValue = sorts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetProjectsSort, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'projects': ?switch (projects) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetProjectsProject, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'sorts': ?switch (sorts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetProjectsSort, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetProjectsResult.fromMap(Map<String, dynamic> map) {
-    return GetProjectsResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetProjectsFilter>(guardedValue, (value) => GetProjectsFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projects: (() { final guardedValue = map['projects']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetProjectsProject>(guardedValue, (value) => GetProjectsProject.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sorts: (() { final guardedValue = map['sorts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetProjectsSort>(guardedValue, (value) => GetProjectsSort.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, GetProjectsFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      projects: pulumi.decodeOptional(
+        map['projects'],
+        (value) => pulumi.decodeObjectList(value, GetProjectsProject.fromMap),
+      ),
+      sorts: pulumi.decodeOptional(
+        map['sorts'],
+        (value) => pulumi.decodeObjectList(value, GetProjectsSort.fromMap),
+      ),
     );
   }
 }

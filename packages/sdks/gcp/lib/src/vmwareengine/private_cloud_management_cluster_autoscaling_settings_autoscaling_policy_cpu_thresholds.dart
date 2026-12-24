@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds {
+class const PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds({
   /// The utilization triggering the scale-in operation in percent.
-  final pulumi.Input<int> scaleIn;
+  required final pulumi.Input<int> scaleIn,
+
   /// The utilization triggering the scale-out operation in percent.
-  final pulumi.Input<int> scaleOut;
-
-  /// Creates a new [PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds].
-  /// [scaleIn] The utilization triggering the scale-in operation in percent.
-  /// [scaleOut] The utilization triggering the scale-out operation in percent.
-  const PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds({
-    required this.scaleIn,
-    required this.scaleOut,
-  });
-
+  required final pulumi.Input<int> scaleOut,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scaleIn': scaleIn,
-      'scaleOut': scaleOut,
-    };
+    return <String, dynamic>{'scaleIn': scaleIn, 'scaleOut': scaleOut};
   }
 
-  factory PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds.fromMap(Map<String, dynamic> map) {
-    return PrivateCloudManagementClusterAutoscalingSettingsAutoscalingPolicyCpuThresholds(
-      scaleIn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['scaleIn'])),
-      scaleOut: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['scaleOut'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scaleIn: pulumi.decodeInput(map['scaleIn'], pulumi.decodeInt),
+      scaleOut: pulumi.decodeInput(map['scaleOut'], pulumi.decodeInt),
     );
   }
 }

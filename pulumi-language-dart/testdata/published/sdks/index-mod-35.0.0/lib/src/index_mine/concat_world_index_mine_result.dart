@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by concatWorld.
-class ConcatWorldIndexMineResult {
-  final String? result;
-
-  /// Creates a new [ConcatWorldIndexMineResult].
-  /// [result] Optional.
-  const ConcatWorldIndexMineResult({
-    this.result,
-  });
-
+class const ConcatWorldIndexMineResult({
+  final String? result,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'result': ?result,
     };
   }
 
-  factory ConcatWorldIndexMineResult.fromMap(Map<String, dynamic> map) {
-    return ConcatWorldIndexMineResult(
-      result: (() { final guardedValue = map['result']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      result: pulumi.decodeOptional(map['result'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkDeviceStatus.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_device_status_args_doc}
-class GetNetworkDeviceStatusArgs {
+class const GetNetworkDeviceStatusArgs({
   /// Name of the NetworkDevice.
-  final pulumi.Input<String> networkDeviceName;
+  required final pulumi.Input<String> networkDeviceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkDeviceStatusArgs].
-  /// [networkDeviceName] Name of the NetworkDevice.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkDeviceStatusArgs({
-    required this.networkDeviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkDeviceName': networkDeviceName,
@@ -27,10 +20,16 @@ class GetNetworkDeviceStatusArgs {
     };
   }
 
-  factory GetNetworkDeviceStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkDeviceStatusArgs(
-      networkDeviceName: pulumi.Input.fromValue(map['networkDeviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkDeviceName: pulumi.decodeInput(
+        map['networkDeviceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

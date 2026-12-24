@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_origin_args.dart';
 import 'vpc_origin_state.dart';
 import 'vpc_origin_timeouts.dart';
@@ -204,17 +205,22 @@ import 'vpc_origin_vpc_origin_endpoint_config.dart';
 class VpcOrigin extends pulumi.CustomResource {
   /// The VPC origin ARN.
   late final pulumi.Output<String> arn;
+
   /// The current version of the origin.
   late final pulumi.Output<String> etag;
+
   /// Key-value tags for the place index. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<VpcOriginTimeouts?> timeouts;
+
   /// The VPC origin endpoint configuration.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<VpcOriginVpcOriginEndpointConfig> vpcOriginEndpointConfig;
+  late final pulumi.Output<VpcOriginVpcOriginEndpointConfig>
+  vpcOriginEndpointConfig;
 
   /// Creates a new [VpcOrigin].
   /// [name] The Pulumi resource name.
@@ -225,17 +231,39 @@ class VpcOrigin extends pulumi.CustomResource {
     VpcOriginArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/vpcOrigin:VpcOrigin',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/vpcOrigin:VpcOrigin',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     etag = registerOutput<String>('etag');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcOriginTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>('vpcOriginEndpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginVpcOriginEndpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcOriginTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcOriginTimeouts.fromMap),
+    );
+    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>(
+      'vpcOriginEndpointConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcOriginVpcOriginEndpointConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [VpcOrigin] resource's state with the given [name] and [id].
@@ -257,17 +285,39 @@ class VpcOrigin extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/vpcOrigin:VpcOrigin',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/vpcOrigin:VpcOrigin',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     etag = registerOutput<String>('etag');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcOriginTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>('vpcOriginEndpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginVpcOriginEndpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcOriginTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcOriginTimeouts.fromMap),
+    );
+    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>(
+      'vpcOriginEndpointConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcOriginVpcOriginEndpointConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcOrigin] resource.
@@ -281,9 +331,31 @@ class VpcOrigin extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     etag = registerOutput<String>('etag');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcOriginTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>('vpcOriginEndpointConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcOriginVpcOriginEndpointConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcOriginTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcOriginTimeouts.fromMap),
+    );
+    vpcOriginEndpointConfig = registerOutput<VpcOriginVpcOriginEndpointConfig>(
+      'vpcOriginEndpointConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcOriginVpcOriginEndpointConfig.fromMap,
+      ),
+    );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The evaluated state of this restriction.
-class MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1 {
+class const MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1({
   /// The current state of the restriction
-  final pulumi.Input<String> state;
-
-  /// Creates a new [MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1].
-  /// [state] The current state of the restriction
-  const MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1({
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1.fromMap(Map<String, dynamic> map) {
-    return MembershipRoleRestrictionEvaluationResponseCloudidentityV1beta1(
-      state: pulumi.Input.fromValue(map['state'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], pulumi.decodeString));
   }
 }

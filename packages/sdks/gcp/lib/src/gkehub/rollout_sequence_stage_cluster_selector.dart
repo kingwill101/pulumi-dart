@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RolloutSequenceStageClusterSelector {
+class const RolloutSequenceStageClusterSelector({
   /// The label selector must be a valid CEL (Common Expression Language) expression which
   /// evaluates resource.labels.
-  final pulumi.Input<String> labelSelector;
-
-  /// Creates a new [RolloutSequenceStageClusterSelector].
-  /// [labelSelector] The label selector must be a valid CEL (Common Expression Language) expression which
-  const RolloutSequenceStageClusterSelector({
-    required this.labelSelector,
-  });
-
+  required final pulumi.Input<String> labelSelector,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labelSelector': labelSelector,
-    };
+    return <String, dynamic>{'labelSelector': labelSelector};
   }
 
-  factory RolloutSequenceStageClusterSelector.fromMap(Map<String, dynamic> map) {
-    return RolloutSequenceStageClusterSelector(
-      labelSelector: pulumi.Input.fromValue(map['labelSelector'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelSelector: pulumi.decodeInput(
+        map['labelSelector'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

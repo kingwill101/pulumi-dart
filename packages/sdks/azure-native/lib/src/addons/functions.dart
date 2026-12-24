@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_support_plan_type_args.dart';
 import 'get_support_plan_type_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetSupportPlanTypeResult> getSupportPlanTypeOutput(
   GetSupportPlanTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:addons:getSupportPlanType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSupportPlanTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:addons:getSupportPlanType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSupportPlanTypeResult.fromMap);
 }

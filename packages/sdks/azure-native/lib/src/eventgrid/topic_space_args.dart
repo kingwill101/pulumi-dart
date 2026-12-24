@@ -6,36 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TopicSpace.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_topic_space_args_doc}
-class TopicSpaceArgs {
+class const TopicSpaceArgs({
   /// Description for the Topic Space resource.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The topic space name.
-  final pulumi.Input<String?>? topicSpaceName;
+  final pulumi.Input<String?>? topicSpaceName,
+
   /// The topic filters in the topic space.
   /// Example: "topicTemplates": [
   /// "devices/foo/bar",
   /// "devices/topic1/+",
   /// "devices/${principal.name}/${principal.attributes.keyName}" ].
-  final pulumi.Input<List<String>?>? topicTemplates;
-
-  /// Creates a new [TopicSpaceArgs].
-  /// [description] Description for the Topic Space resource.
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  /// [topicSpaceName] The topic space name.
-  /// [topicTemplates] The topic filters in the topic space.
-  const TopicSpaceArgs({
-    this.description,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    this.topicSpaceName,
-    this.topicTemplates,
-  });
-
+  final pulumi.Input<List<String>?>? topicTemplates,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -46,13 +36,28 @@ class TopicSpaceArgs {
     };
   }
 
-  factory TopicSpaceArgs.fromMap(Map<String, dynamic> map) {
-    return TopicSpaceArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicSpaceName: (() { final guardedValue = map['topicSpaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topicTemplates: (() { final guardedValue = map['topicTemplates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicSpaceName: pulumi.decodeOptionalInput(
+        map['topicSpaceName'],
+        pulumi.decodeString,
+      ),
+      topicTemplates: pulumi.decodeOptionalInput(
+        map['topicTemplates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

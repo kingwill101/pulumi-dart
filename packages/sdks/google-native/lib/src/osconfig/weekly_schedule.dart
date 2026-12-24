@@ -1,28 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'weekly_schedule_day_of_week.dart';
 
 /// Represents a weekly schedule.
-class WeeklySchedule {
+class const WeeklySchedule({
   /// Day of the week.
-  final pulumi.Input<WeeklyScheduleDayOfWeek> dayOfWeek;
-
-  /// Creates a new [WeeklySchedule].
-  /// [dayOfWeek] Day of the week.
-  const WeeklySchedule({
-    required this.dayOfWeek,
-  });
-
+  required final pulumi.Input<WeeklyScheduleDayOfWeek> dayOfWeek,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dayOfWeek': pulumi.Input.mapInputValue<WeeklyScheduleDayOfWeek, String>(dayOfWeek, (value) => value.wireValue),
+      'dayOfWeek': pulumi.Input.mapInputValue<WeeklyScheduleDayOfWeek, String>(
+        dayOfWeek,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory WeeklySchedule.fromMap(Map<String, dynamic> map) {
-    return WeeklySchedule(
-      dayOfWeek: pulumi.Input.fromValue(WeeklyScheduleDayOfWeek.fromValue(map['dayOfWeek']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeEnumInput(
+        map['dayOfWeek'],
+        WeeklyScheduleDayOfWeek.fromValue,
+      ),
     );
   }
 }

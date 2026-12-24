@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_args.dart';
 import 'environment_dynamic_parameter.dart';
 import 'environment_state.dart';
@@ -298,19 +299,25 @@ import 'environment_state.dart';
 class Environment extends pulumi.CustomResource {
   /// Environment nicknames.
   late final pulumi.Output<String?> aliasesJson;
+
   /// Environment icon.
   late final pulumi.Output<String?> base64Image;
+
   /// MAX_NAME_LENGTH = 256
   /// Name of the contact for the environment.
   late final pulumi.Output<String> contact;
+
   /// MAX_NAME_LENGTH = 256
   /// Email of the contact for the environment. Multiple emails can be sepereated with the `;` character.
   late final pulumi.Output<String> contactEmails;
+
   /// MAX_NAME_LENGTH = 256
   /// Phone number of the contact for the environment.
   late final pulumi.Output<String> contactPhone;
+
   /// data access scopes.
   late final pulumi.Output<String?> dataAccessScopesJson;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -318,30 +325,41 @@ class Environment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the environment. Deleting an environment will remove all its data and all playbooks, environments, integrations instances, reports and agents related to the environment. Once you delete an environment, it cannot be reversed. Deleting environments via terraform destroy or pulumi up will only succeed if this field is false in the Terraform state.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// MAX_NAME_LENGTH = 256
   /// Description of the environment.
   late final pulumi.Output<String> description;
+
   /// Name of the environment
   /// MAX_NAME_LENGTH = 256
   late final pulumi.Output<String> displayName;
+
   /// Additional custom properties for enriching the environment.
   /// Structure is documented below.
-  late final pulumi.Output<List<EnvironmentDynamicParameter>?> dynamicParameters;
+  late final pulumi.Output<List<EnvironmentDynamicParameter>?>
+  dynamicParameters;
+
   /// Id of the environment record.
   late final pulumi.Output<String> environmentId;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// URL of the environment. Used to route UI links to the correct SIEM instance
   /// when making cross-SecOps requests from SOAR.
   late final pulumi.Output<String?> instanceUri;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The unique name(ID) of the Environment.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/environments/{environment}
   late final pulumi.Output<String> name;
+
   /// The optional parallel SIEM instance used as a data source. Used to route
   /// API requests to the correct SIEM instance when making cross-SecOps requests
   /// from SOAR. For most customers, this is not required, since the parent
@@ -349,11 +367,14 @@ class Environment extends pulumi.CustomResource {
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}
   late final pulumi.Output<String?> parallelInstance;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Environment data retention in months.
   late final pulumi.Output<int> retentionDuration;
+
   /// The weight of the environment, enabling customers to control distribution
   /// of resources between the separate environments in a single instance of
   /// Chronicle SOAR.
@@ -368,11 +389,11 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     aliasesJson = registerOutput<String?>('aliasesJson');
     base64Image = registerOutput<String?>('base64Image');
     contact = registerOutput<String>('contact');
@@ -383,7 +404,14 @@ class Environment extends pulumi.CustomResource {
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>('dynamicParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDynamicParameter>(guardedValue, (value) => EnvironmentDynamicParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>(
+      'dynamicParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentDynamicParameter.fromMap),
+      ),
+    );
     environmentId = registerOutput<String>('environmentId');
     instance = registerOutput<String>('instance');
     instanceUri = registerOutput<String?>('instanceUri');
@@ -414,11 +442,11 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aliasesJson = registerOutput<String?>('aliasesJson');
     base64Image = registerOutput<String?>('base64Image');
     contact = registerOutput<String>('contact');
@@ -429,7 +457,14 @@ class Environment extends pulumi.CustomResource {
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>('dynamicParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDynamicParameter>(guardedValue, (value) => EnvironmentDynamicParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>(
+      'dynamicParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentDynamicParameter.fromMap),
+      ),
+    );
     environmentId = registerOutput<String>('environmentId');
     instance = registerOutput<String>('instance');
     instanceUri = registerOutput<String?>('instanceUri');
@@ -460,12 +495,19 @@ class Environment extends pulumi.CustomResource {
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>('dynamicParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentDynamicParameter>(guardedValue, (value) => EnvironmentDynamicParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamicParameters = registerOutput<List<EnvironmentDynamicParameter>?>(
+      'dynamicParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentDynamicParameter.fromMap),
+      ),
+    );
     environmentId = registerOutput<String>('environmentId');
     instance = registerOutput<String>('instance');
     instanceUri = registerOutput<String?>('instanceUri');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parallelInstance = registerOutput<String?>('parallelInstance');
     project = registerOutput<String>('project');
     retentionDuration = registerOutput<int>('retentionDuration');

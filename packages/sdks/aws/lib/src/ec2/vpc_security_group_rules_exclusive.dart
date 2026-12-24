@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_security_group_rules_exclusive_args.dart';
 import 'vpc_security_group_rules_exclusive_state.dart';
 
@@ -459,10 +460,13 @@ import 'vpc_security_group_rules_exclusive_state.dart';
 class VpcSecurityGroupRulesExclusive extends pulumi.CustomResource {
   /// Egress rule IDs.
   late final pulumi.Output<List<String>> egressRuleIds;
+
   /// Ingress rule IDs.
   late final pulumi.Output<List<String>> ingressRuleIds;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the security group.
   late final pulumi.Output<String> securityGroupId;
 
@@ -475,13 +479,25 @@ class VpcSecurityGroupRulesExclusive extends pulumi.CustomResource {
     VpcSecurityGroupRulesExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcSecurityGroupRulesExclusive:VpcSecurityGroupRulesExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    egressRuleIds = registerOutput<List<String>>('egressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingressRuleIds = registerOutput<List<String>>('ingressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:ec2/vpcSecurityGroupRulesExclusive:VpcSecurityGroupRulesExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    egressRuleIds = registerOutput<List<String>>(
+      'egressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingressRuleIds = registerOutput<List<String>>(
+      'ingressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
   }
@@ -505,13 +521,25 @@ class VpcSecurityGroupRulesExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcSecurityGroupRulesExclusive:VpcSecurityGroupRulesExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    egressRuleIds = registerOutput<List<String>>('egressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingressRuleIds = registerOutput<List<String>>('ingressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:ec2/vpcSecurityGroupRulesExclusive:VpcSecurityGroupRulesExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    egressRuleIds = registerOutput<List<String>>(
+      'egressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingressRuleIds = registerOutput<List<String>>(
+      'ingressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
   }
@@ -525,8 +553,20 @@ class VpcSecurityGroupRulesExclusive extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    egressRuleIds = registerOutput<List<String>>('egressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingressRuleIds = registerOutput<List<String>>('ingressRuleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    egressRuleIds = registerOutput<List<String>>(
+      'egressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingressRuleIds = registerOutput<List<String>>(
+      'ingressRuleIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
   }

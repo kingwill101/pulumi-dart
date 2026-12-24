@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'indexing_rule_args.dart';
 import 'indexing_rule_rule.dart';
 import 'indexing_rule_state.dart';
@@ -172,8 +173,10 @@ import 'indexing_rule_state.dart';
 class IndexingRule extends pulumi.CustomResource {
   /// Indexing rule name.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Rule configuration. See `rule` Block below.
   late final pulumi.Output<IndexingRuleRule> rule;
 
@@ -186,14 +189,18 @@ class IndexingRule extends pulumi.CustomResource {
     IndexingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/indexingRule:IndexingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:xray/indexingRule:IndexingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<IndexingRuleRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexingRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<IndexingRuleRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexingRuleRule.fromMap),
+    );
   }
 
   /// Gets an existing [IndexingRule] resource's state with the given [name] and [id].
@@ -215,14 +222,18 @@ class IndexingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/indexingRule:IndexingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:xray/indexingRule:IndexingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<IndexingRuleRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexingRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<IndexingRuleRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexingRuleRule.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [IndexingRule] resource.
@@ -234,8 +245,12 @@ class IndexingRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rule = registerOutput<IndexingRuleRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexingRuleRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<IndexingRuleRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexingRuleRule.fromMap),
+    );
   }
 }

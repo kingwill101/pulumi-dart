@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2ConsumerPolicyEnableRule {
+class const V2ConsumerPolicyEnableRule({
   /// List of service catalog names to be enabled in the format of catalogs/&lt;catalog_name&gt;, for example catalogs/default-cloud-services.
-  final pulumi.Input<List<String>?>? catalogs;
+  final pulumi.Input<List<String>?>? catalogs,
+
   /// List of service names to be enabled in the format of services/&lt;service_name&gt;
-  final pulumi.Input<List<String>?>? services;
-
-  /// Creates a new [V2ConsumerPolicyEnableRule].
-  /// [catalogs] List of service catalog names to be enabled in the format of catalogs/&lt;catalog_name&gt;, for example catalogs/default-cloud-services.
-  /// [services] List of service names to be enabled in the format of services/&lt;service_name&gt;
-  const V2ConsumerPolicyEnableRule({
-    this.catalogs,
-    this.services,
-  });
-
+  final pulumi.Input<List<String>?>? services,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'catalogs': ?catalogs,
-      'services': ?services,
-    };
+    return <String, dynamic>{'catalogs': ?catalogs, 'services': ?services};
   }
 
-  factory V2ConsumerPolicyEnableRule.fromMap(Map<String, dynamic> map) {
-    return V2ConsumerPolicyEnableRule(
-      catalogs: (() { final guardedValue = map['catalogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogs: pulumi.decodeOptionalInput(
+        map['catalogs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      services: pulumi.decodeOptionalInput(
+        map['services'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

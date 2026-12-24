@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'synchronization_job_args.dart';
 import 'synchronization_job_schedule.dart';
 import 'synchronization_job_state.dart';
@@ -341,10 +342,13 @@ import 'synchronization_job_state.dart';
 class SynchronizationJob extends pulumi.CustomResource {
   /// Whether the provisioning job is enabled. Default state is `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// A `schedule` list as documented below.
   late final pulumi.Output<List<SynchronizationJobSchedule>> schedules;
+
   /// The ID of the service principal for which this synchronization job should be created. Changing this field forces a new resource to be created.
   late final pulumi.Output<String> servicePrincipalId;
+
   /// Identifier of the synchronization template this job is based on.
   late final pulumi.Output<String> templateId;
 
@@ -357,13 +361,20 @@ class SynchronizationJob extends pulumi.CustomResource {
     SynchronizationJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationJob:SynchronizationJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
+         'azuread:index/synchronizationJob:SynchronizationJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
     enabled = registerOutput<bool?>('enabled');
-    schedules = registerOutput<List<SynchronizationJobSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobSchedule>(guardedValue, (value) => SynchronizationJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<SynchronizationJobSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SynchronizationJobSchedule.fromMap),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     templateId = registerOutput<String>('templateId');
   }
@@ -387,13 +398,20 @@ class SynchronizationJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationJob:SynchronizationJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azuread:index/synchronizationJob:SynchronizationJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool?>('enabled');
-    schedules = registerOutput<List<SynchronizationJobSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobSchedule>(guardedValue, (value) => SynchronizationJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<SynchronizationJobSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SynchronizationJobSchedule.fromMap),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     templateId = registerOutput<String>('templateId');
   }
@@ -408,7 +426,14 @@ class SynchronizationJob extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     enabled = registerOutput<bool?>('enabled');
-    schedules = registerOutput<List<SynchronizationJobSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobSchedule>(guardedValue, (value) => SynchronizationJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<SynchronizationJobSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SynchronizationJobSchedule.fromMap),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     templateId = registerOutput<String>('templateId');
   }

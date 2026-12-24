@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttestationProvider.
 /// {@endtemplate}
 /// {@macro pulumi_attestation_get_attestation_provider_args_doc}
-class GetAttestationProviderArgs {
+class const GetAttestationProviderArgs({
   /// Name of the attestation provider.
-  final pulumi.Input<String> providerName;
+  required final pulumi.Input<String> providerName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAttestationProviderArgs].
-  /// [providerName] Name of the attestation provider.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAttestationProviderArgs({
-    required this.providerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'providerName': providerName,
@@ -27,10 +20,16 @@ class GetAttestationProviderArgs {
     };
   }
 
-  factory GetAttestationProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttestationProviderArgs(
-      providerName: pulumi.Input.fromValue(map['providerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerName: pulumi.decodeInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

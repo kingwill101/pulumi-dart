@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchemaRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_schema_registry_args_doc}
-class GetSchemaRegistryArgs {
+class const GetSchemaRegistryArgs({
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The Schema Group name
-  final pulumi.Input<String> schemaGroupName;
-
-  /// Creates a new [GetSchemaRegistryArgs].
-  /// [namespaceName] The Namespace name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  /// [schemaGroupName] The Schema Group name
-  const GetSchemaRegistryArgs({
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.schemaGroupName,
-  });
-
+  required final pulumi.Input<String> schemaGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetSchemaRegistryArgs {
     };
   }
 
-  factory GetSchemaRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaRegistryArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaGroupName: pulumi.Input.fromValue(map['schemaGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaGroupName: pulumi.decodeInput(
+        map['schemaGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

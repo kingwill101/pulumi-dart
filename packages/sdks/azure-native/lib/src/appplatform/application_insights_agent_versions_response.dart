@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Application Insights agent versions properties payload
-class ApplicationInsightsAgentVersionsResponse {
+class const ApplicationInsightsAgentVersionsResponse({
   /// Indicates the version of application insight java agent
-  final pulumi.Input<String> java;
-
-  /// Creates a new [ApplicationInsightsAgentVersionsResponse].
-  /// [java] Indicates the version of application insight java agent
-  const ApplicationInsightsAgentVersionsResponse({
-    required this.java,
-  });
-
+  required final pulumi.Input<String> java,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'java': java,
-    };
+    return <String, dynamic>{'java': java};
   }
 
-  factory ApplicationInsightsAgentVersionsResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationInsightsAgentVersionsResponse(
-      java: pulumi.Input.fromValue(map['java'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(java: pulumi.decodeInput(map['java'], pulumi.decodeString));
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Trial.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_trial_aiplatform_v1beta1_args_doc}
-class TrialAiplatformV1beta1Args {
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> studyId;
-
-  /// Creates a new [TrialAiplatformV1beta1Args].
-  /// [location] Optional.
-  /// [project] Optional.
-  /// [studyId] Required.
-  const TrialAiplatformV1beta1Args({
-    this.location,
-    this.project,
-    required this.studyId,
-  });
-
+class const TrialAiplatformV1beta1Args({
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> studyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -29,11 +19,14 @@ class TrialAiplatformV1beta1Args {
     };
   }
 
-  factory TrialAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return TrialAiplatformV1beta1Args(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      studyId: pulumi.Input.fromValue(map['studyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      studyId: pulumi.decodeInput(map['studyId'], pulumi.decodeString),
     );
   }
 }

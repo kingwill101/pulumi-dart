@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDlpSensitivityLevelOrder.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_dlp_sensitivity_level_order_zero_trust_dlp_sensitivity_level_order_args_doc}
-class ZeroTrustDlpSensitivityLevelOrderArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<List<String>> levelIds;
-  final pulumi.Input<String> sensitivityGroupId;
-
-  /// Creates a new [ZeroTrustDlpSensitivityLevelOrderArgs].
-  /// [accountId] Required.
-  /// [levelIds] Required.
-  /// [sensitivityGroupId] Required.
-  const ZeroTrustDlpSensitivityLevelOrderArgs({
-    required this.accountId,
-    required this.levelIds,
-    required this.sensitivityGroupId,
-  });
-
+class const ZeroTrustDlpSensitivityLevelOrderArgs({
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<List<String>> levelIds,
+  required final pulumi.Input<String> sensitivityGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -29,11 +19,17 @@ class ZeroTrustDlpSensitivityLevelOrderArgs {
     };
   }
 
-  factory ZeroTrustDlpSensitivityLevelOrderArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpSensitivityLevelOrderArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      levelIds: pulumi.Input.fromValue((map['levelIds'] as List).cast<String>()),
-      sensitivityGroupId: pulumi.Input.fromValue(map['sensitivityGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      levelIds: pulumi.decodeInput(
+        map['levelIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sensitivityGroupId: pulumi.decodeInput(
+        map['sensitivityGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

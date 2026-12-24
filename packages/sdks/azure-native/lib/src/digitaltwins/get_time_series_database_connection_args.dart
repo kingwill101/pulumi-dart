@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTimeSeriesDatabaseConnection.
 /// {@endtemplate}
 /// {@macro pulumi_digitaltwins_get_time_series_database_connection_args_doc}
-class GetTimeSeriesDatabaseConnectionArgs {
+class const GetTimeSeriesDatabaseConnectionArgs({
   /// The name of the resource group that contains the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// Name of time series database connection.
-  final pulumi.Input<String> timeSeriesDatabaseConnectionName;
-
-  /// Creates a new [GetTimeSeriesDatabaseConnectionArgs].
-  /// [resourceGroupName] The name of the resource group that contains the DigitalTwinsInstance.
-  /// [resourceName] The name of the DigitalTwinsInstance.
-  /// [timeSeriesDatabaseConnectionName] Name of time series database connection.
-  const GetTimeSeriesDatabaseConnectionArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-    required this.timeSeriesDatabaseConnectionName,
-  });
-
+  required final pulumi.Input<String> timeSeriesDatabaseConnectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetTimeSeriesDatabaseConnectionArgs {
     };
   }
 
-  factory GetTimeSeriesDatabaseConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetTimeSeriesDatabaseConnectionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      timeSeriesDatabaseConnectionName: pulumi.Input.fromValue(map['timeSeriesDatabaseConnectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      timeSeriesDatabaseConnectionName: pulumi.decodeInput(
+        map['timeSeriesDatabaseConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

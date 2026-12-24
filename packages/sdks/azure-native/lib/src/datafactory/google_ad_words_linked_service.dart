@@ -1,105 +1,79 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Google AdWords service linked service.
-class GoogleAdWordsLinkedService {
+class const GoogleAdWordsLinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The OAuth 2.0 authentication mechanism used for authentication. ServiceAuthentication can only be used on self-hosted IR.
-  final pulumi.Input<dynamic>? authenticationType;
+  final pulumi.Input<dynamic>? authenticationType,
+
   /// The Client customer ID of the AdWords account that you want to fetch report data for. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? clientCustomerID;
+  final pulumi.Input<dynamic>? clientCustomerID,
+
   /// The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? clientId;
+  final pulumi.Input<dynamic>? clientId,
+
   /// The client secret of the google application used to acquire the refresh token.
-  final pulumi.Input<dynamic>? clientSecret;
+  final pulumi.Input<dynamic>? clientSecret,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// (Deprecated) Properties used to connect to GoogleAds. It is mutually exclusive with any other properties in the linked service. Type: object.
-  final pulumi.Input<dynamic>? connectionProperties;
+  final pulumi.Input<dynamic>? connectionProperties,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The developer token associated with the manager account that you use to grant access to the AdWords API.
-  final pulumi.Input<dynamic>? developerToken;
+  final pulumi.Input<dynamic>? developerToken,
+
   /// The service account email ID that is used for ServiceAuthentication and can only be used on self-hosted IR. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? email;
+  final pulumi.Input<dynamic>? email,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The Google Ads API major version such as v14. The supported major versions could be found on https://developers.google.com/google-ads/api/docs/release-notes. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? googleAdsApiVersion;
+  final pulumi.Input<dynamic>? googleAdsApiVersion,
+
   /// (Deprecated) The full path to the .p12 key file that is used to authenticate the service account email address and can only be used on self-hosted IR. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? keyFilePath;
+  final pulumi.Input<dynamic>? keyFilePath,
+
   /// The customer ID of the Google Ads Manager account through which you want to fetch report data of specific Customer. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? loginCustomerID;
+  final pulumi.Input<dynamic>? loginCustomerID,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// The private key that is used to authenticate the service account email address and can only be used on self-hosted IR.
-  final pulumi.Input<dynamic>? privateKey;
+  final pulumi.Input<dynamic>? privateKey,
+
   /// The refresh token obtained from Google for authorizing access to AdWords for UserAuthentication.
-  final pulumi.Input<dynamic>? refreshToken;
+  final pulumi.Input<dynamic>? refreshToken,
+
   /// Specifies whether to use the legacy data type mappings, which maps float, int32 and int64 from Google to string. Do not set this to true unless you want to keep backward compatibility with legacy driver's data type mappings. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? supportLegacyDataTypes;
+  final pulumi.Input<dynamic>? supportLegacyDataTypes,
+
   /// (Deprecated) The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? trustedCertPath;
+  final pulumi.Input<dynamic>? trustedCertPath,
+
   /// Type of linked service.
   /// Expected value is 'GoogleAdWords'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// (Deprecated) Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? useSystemTrustStore;
+  final pulumi.Input<dynamic>? useSystemTrustStore,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GoogleAdWordsLinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [authenticationType] The OAuth 2.0 authentication mechanism used for authentication. ServiceAuthentication can only be used on self-hosted IR.
-  /// [clientCustomerID] The Client customer ID of the AdWords account that you want to fetch report data for. Type: string (or Expression with resultType string).
-  /// [clientId] The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
-  /// [clientSecret] The client secret of the google application used to acquire the refresh token.
-  /// [connectVia] The integration runtime reference.
-  /// [connectionProperties] (Deprecated) Properties used to connect to GoogleAds. It is mutually exclusive with any other properties in the linked service. Type: object.
-  /// [description] Linked service description.
-  /// [developerToken] The developer token associated with the manager account that you use to grant access to the AdWords API.
-  /// [email] The service account email ID that is used for ServiceAuthentication and can only be used on self-hosted IR. Type: string (or Expression with resultType string).
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [googleAdsApiVersion] The Google Ads API major version such as v14. The supported major versions could be found on https://developers.google.com/google-ads/api/docs/release-notes. Type: string (or Expression with resultType string).
-  /// [keyFilePath] (Deprecated) The full path to the .p12 key file that is used to authenticate the service account email address and can only be used on self-hosted IR. Type: string (or Expression with resultType string).
-  /// [loginCustomerID] The customer ID of the Google Ads Manager account through which you want to fetch report data of specific Customer. Type: string (or Expression with resultType string).
-  /// [parameters] Parameters for linked service.
-  /// [privateKey] The private key that is used to authenticate the service account email address and can only be used on self-hosted IR.
-  /// [refreshToken] The refresh token obtained from Google for authorizing access to AdWords for UserAuthentication.
-  /// [supportLegacyDataTypes] Specifies whether to use the legacy data type mappings, which maps float, int32 and int64 from Google to string. Do not set this to true unless you want to keep backward compatibility with legacy driver's data type mappings. Type: boolean (or Expression with resultType boolean).
-  /// [trustedCertPath] (Deprecated) The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR. Type: string (or Expression with resultType string).
-  /// [type] Type of linked service.
-  /// [useSystemTrustStore] (Deprecated) Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false. Type: boolean (or Expression with resultType boolean).
-  /// [version] Version of the linked service.
-  const GoogleAdWordsLinkedService({
-    this.annotations,
-    this.authenticationType,
-    this.clientCustomerID,
-    this.clientId,
-    this.clientSecret,
-    this.connectVia,
-    this.connectionProperties,
-    this.description,
-    this.developerToken,
-    this.email,
-    this.encryptedCredential,
-    this.googleAdsApiVersion,
-    this.keyFilePath,
-    this.loginCustomerID,
-    this.parameters,
-    this.privateKey,
-    this.refreshToken,
-    this.supportLegacyDataTypes,
-    this.trustedCertPath,
-    required this.type,
-    this.useSystemTrustStore,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -107,7 +81,11 @@ class GoogleAdWordsLinkedService {
       'clientCustomerID': ?clientCustomerID,
       'clientId': ?clientId,
       'clientSecret': ?clientSecret,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'connectionProperties': ?connectionProperties,
       'description': ?description,
       'developerToken': ?developerToken,
@@ -116,7 +94,18 @@ class GoogleAdWordsLinkedService {
       'googleAdsApiVersion': ?googleAdsApiVersion,
       'keyFilePath': ?keyFilePath,
       'loginCustomerID': ?loginCustomerID,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'privateKey': ?privateKey,
       'refreshToken': ?refreshToken,
       'supportLegacyDataTypes': ?supportLegacyDataTypes,
@@ -127,30 +116,85 @@ class GoogleAdWordsLinkedService {
     };
   }
 
-  factory GoogleAdWordsLinkedService.fromMap(Map<String, dynamic> map) {
-    return GoogleAdWordsLinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientCustomerID: (() { final guardedValue = map['clientCustomerID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      connectionProperties: (() { final guardedValue = map['connectionProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      developerToken: (() { final guardedValue = map['developerToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      googleAdsApiVersion: (() { final guardedValue = map['googleAdsApiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      keyFilePath: (() { final guardedValue = map['keyFilePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      loginCustomerID: (() { final guardedValue = map['loginCustomerID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      supportLegacyDataTypes: (() { final guardedValue = map['supportLegacyDataTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      trustedCertPath: (() { final guardedValue = map['trustedCertPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      useSystemTrustStore: (() { final guardedValue = map['useSystemTrustStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        (value) => value,
+      ),
+      clientCustomerID: pulumi.decodeOptionalInput(
+        map['clientCustomerID'],
+        (value) => value,
+      ),
+      clientId: pulumi.decodeOptionalInput(map['clientId'], (value) => value),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      connectionProperties: pulumi.decodeOptionalInput(
+        map['connectionProperties'],
+        (value) => value,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      developerToken: pulumi.decodeOptionalInput(
+        map['developerToken'],
+        (value) => value,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], (value) => value),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      googleAdsApiVersion: pulumi.decodeOptionalInput(
+        map['googleAdsApiVersion'],
+        (value) => value,
+      ),
+      keyFilePath: pulumi.decodeOptionalInput(
+        map['keyFilePath'],
+        (value) => value,
+      ),
+      loginCustomerID: pulumi.decodeOptionalInput(
+        map['loginCustomerID'],
+        (value) => value,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        (value) => value,
+      ),
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        (value) => value,
+      ),
+      supportLegacyDataTypes: pulumi.decodeOptionalInput(
+        map['supportLegacyDataTypes'],
+        (value) => value,
+      ),
+      trustedCertPath: pulumi.decodeOptionalInput(
+        map['trustedCertPath'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      useSystemTrustStore: pulumi.decodeOptionalInput(
+        map['useSystemTrustStore'],
+        (value) => value,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRepositoryWorkspaceIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_get_repository_workspace_iam_policy_args_doc}
-class GetRepositoryWorkspaceIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetRepositoryWorkspaceIamPolicyArgs].
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  /// [workspaceId] Required.
-  const GetRepositoryWorkspaceIamPolicyArgs({
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.repositoryId,
-    required this.workspaceId,
-  });
-
+class const GetRepositoryWorkspaceIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,13 +23,19 @@ class GetRepositoryWorkspaceIamPolicyArgs {
     };
   }
 
-  factory GetRepositoryWorkspaceIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryWorkspaceIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificateMapGclbTargetIpConfig {
+class const GetCertificateMapGclbTargetIpConfig({
   /// An external IP address
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// A list of ports
-  final pulumi.Input<List<int>> ports;
-
-  /// Creates a new [GetCertificateMapGclbTargetIpConfig].
-  /// [ipAddress] An external IP address
-  /// [ports] A list of ports
-  const GetCertificateMapGclbTargetIpConfig({
-    required this.ipAddress,
-    required this.ports,
-  });
-
+  required final pulumi.Input<List<int>> ports,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddress': ipAddress,
-      'ports': ports,
-    };
+    return <String, dynamic>{'ipAddress': ipAddress, 'ports': ports};
   }
 
-  factory GetCertificateMapGclbTargetIpConfig.fromMap(Map<String, dynamic> map) {
-    return GetCertificateMapGclbTargetIpConfig(
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      ports: pulumi.Input.fromValue((map['ports'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      ports: pulumi.decodeInput(
+        map['ports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

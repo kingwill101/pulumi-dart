@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_user_args.dart';
 import 'database_user_setting.dart';
 import 'database_user_state.dart';
@@ -768,21 +769,29 @@ import 'database_user_state.dart';
 class DatabaseUser extends pulumi.CustomResource {
   /// Access certificate for TLS client authentication. (Kafka only)
   late final pulumi.Output<String> accessCert;
+
   /// Access key for TLS client authentication. (Kafka only)
   late final pulumi.Output<String> accessKey;
+
   /// The ID of the original source database cluster.
   late final pulumi.Output<String> clusterId;
+
   /// The authentication method to use for connections to the MySQL user account. The valid values are `mysqlNativePassword` or `cachingSha2Password` (this is the default).
   late final pulumi.Output<String?> mysqlAuthPlugin;
+
   /// The name for the database user.
   late final pulumi.Output<String> name;
+
   /// Password for the database user.
   late final pulumi.Output<String> password;
+
   /// Role for the database user. The value will be either "primary" or "normal".
   late final pulumi.Output<String> role;
+
   /// Contains optional settings for the user.
   /// The `settings` block is documented below.
   late final pulumi.Output<List<DatabaseUserSetting>?> settings;
+
   /// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
   late final pulumi.Output<bool?> skipCredentials;
 
@@ -795,12 +804,12 @@ class DatabaseUser extends pulumi.CustomResource {
     DatabaseUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseUser:DatabaseUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['accessCert', 'accessKey', 'password'],
-        ) {
+         'digitalocean:index/databaseUser:DatabaseUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['accessCert', 'accessKey', 'password'],
+       ) {
     accessCert = registerOutput<String>('accessCert', isSecret: true);
     accessKey = registerOutput<String>('accessKey', isSecret: true);
     clusterId = registerOutput<String>('clusterId');
@@ -808,7 +817,13 @@ class DatabaseUser extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     role = registerOutput<String>('role');
-    settings = registerOutput<List<DatabaseUserSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseUserSetting>(guardedValue, (value) => DatabaseUserSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<DatabaseUserSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseUserSetting.fromMap),
+      ),
+    );
     skipCredentials = registerOutput<bool?>('skipCredentials');
   }
 
@@ -831,11 +846,11 @@ class DatabaseUser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseUser:DatabaseUser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseUser:DatabaseUser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessCert = registerOutput<String>('accessCert', isSecret: true);
     accessKey = registerOutput<String>('accessKey', isSecret: true);
     clusterId = registerOutput<String>('clusterId');
@@ -843,7 +858,13 @@ class DatabaseUser extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     role = registerOutput<String>('role');
-    settings = registerOutput<List<DatabaseUserSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseUserSetting>(guardedValue, (value) => DatabaseUserSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<DatabaseUserSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseUserSetting.fromMap),
+      ),
+    );
     skipCredentials = registerOutput<bool?>('skipCredentials');
   }
 
@@ -854,17 +875,23 @@ class DatabaseUser extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['accessCert', 'accessKey', 'password'],
+        additionalSecretOutputs: const ['accessCert', 'accessKey', 'password'],
         isResourceReference: true,
       ) {
     accessCert = registerOutput<String>('accessCert', isSecret: true);
     accessKey = registerOutput<String>('accessKey', isSecret: true);
     clusterId = registerOutput<String>('clusterId');
     mysqlAuthPlugin = registerOutput<String?>('mysqlAuthPlugin');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     role = registerOutput<String>('role');
-    settings = registerOutput<List<DatabaseUserSetting>?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseUserSetting>(guardedValue, (value) => DatabaseUserSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<DatabaseUserSetting>?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseUserSetting.fromMap),
+      ),
+    );
     skipCredentials = registerOutput<bool?>('skipCredentials');
   }
 }

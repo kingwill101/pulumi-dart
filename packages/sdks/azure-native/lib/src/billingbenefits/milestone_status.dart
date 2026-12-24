@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Current status of the milestone
-enum MilestoneStatus implements pulumi.PulumiEnum<String> {
+enum MilestoneStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   scheduled("Scheduled"),
   active("Active"),
@@ -13,16 +14,17 @@ enum MilestoneStatus implements pulumi.PulumiEnum<String> {
   pendingSettlement("PendingSettlement"),
   missed("Missed");
 
-  const MilestoneStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MilestoneStatus fromValue(String value) {
-    for (final item in MilestoneStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MilestoneStatus value: $value');
-  }
+  static MilestoneStatus fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Scheduled" => .scheduled,
+    "Active" => .active,
+    "Pending" => .pending,
+    "Failed" => .failed,
+    "Completed" => .completed,
+    "Canceled" => .canceled,
+    "Removed" => .removed,
+    "PendingSettlement" => .pendingSettlement,
+    "Missed" => .missed,
+    _ => throw ArgumentError('Unknown MilestoneStatus value: $value'),
+  };
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigKubeletConfigMemoryManager {
+class const GetClusterNodeConfigKubeletConfigMemoryManager({
   /// The Memory Manager policy to use. This policy guides how memory and hugepages are allocated and managed for pods on the node, influencing NUMA affinity.
-  final pulumi.Input<String> policy;
-
-  /// Creates a new [GetClusterNodeConfigKubeletConfigMemoryManager].
-  /// [policy] The Memory Manager policy to use. This policy guides how memory and hugepages are allocated and managed for pods on the node, influencing NUMA affinity.
-  const GetClusterNodeConfigKubeletConfigMemoryManager({
-    required this.policy,
-  });
-
+  required final pulumi.Input<String> policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': policy,
-    };
+    return <String, dynamic>{'policy': policy};
   }
 
-  factory GetClusterNodeConfigKubeletConfigMemoryManager.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigKubeletConfigMemoryManager(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(policy: pulumi.decodeInput(map['policy'], pulumi.decodeString));
   }
 }

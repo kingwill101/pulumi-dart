@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_manager_virtual_machine_instance_args.dart';
 import 'virtual_machine_manager_virtual_machine_instance_hardware.dart';
 import 'virtual_machine_manager_virtual_machine_instance_infrastructure.dart';
@@ -587,29 +588,51 @@ import 'virtual_machine_manager_virtual_machine_instance_storage_disk.dart';
 /// ```sh
 /// $ pulumi import azure:systemcenter/virtualMachineManagerVirtualMachineInstance:VirtualMachineManagerVirtualMachineInstance example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resGroup1/providers/Microsoft.HybridCompute/machines/machine1/providers/Microsoft.ScVmm/virtualMachineInstances/default
 /// ```
-class VirtualMachineManagerVirtualMachineInstance extends pulumi.CustomResource {
+class VirtualMachineManagerVirtualMachineInstance
+    extends pulumi.CustomResource {
   /// The ID of the Custom Location for the System Center Virtual Machine Manager Virtual Machine Instance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> customLocationId;
+
   /// A `hardware` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This resource will be restarted while updating `hardware`.
-  late final pulumi.Output<VirtualMachineManagerVirtualMachineInstanceHardware?> hardware;
+  late final pulumi.Output<VirtualMachineManagerVirtualMachineInstanceHardware?>
+  hardware;
+
   /// An `infrastructure` block as defined below.
-  late final pulumi.Output<VirtualMachineManagerVirtualMachineInstanceInfrastructure> infrastructure;
+  late final pulumi.Output<
+    VirtualMachineManagerVirtualMachineInstanceInfrastructure
+  >
+  infrastructure;
+
   /// A `networkInterface` block as defined below.
   ///
   /// &gt; **Note:** This resource will be restarted while updating `networkInterface`.
-  late final pulumi.Output<List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?> networkInterfaces;
+  late final pulumi.Output<
+    List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?
+  >
+  networkInterfaces;
+
   /// An `operatingSystem` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<VirtualMachineManagerVirtualMachineInstanceOperatingSystem?> operatingSystem;
+  late final pulumi.Output<
+    VirtualMachineManagerVirtualMachineInstanceOperatingSystem?
+  >
+  operatingSystem;
+
   /// The ID of the Hybrid Compute Machine where this System Center Virtual Machine Manager Virtual Machine Instance is stored. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scopedResourceId;
+
   /// A `storageDisk` block as defined below.
   ///
   /// &gt; **Note:** This resource will be restarted while updating `storageDisk`.
-  late final pulumi.Output<List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?> storageDisks;
+  late final pulumi.Output<
+    List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?
+  >
+  storageDisks;
+
   /// A list of IDs of System Center Virtual Machine Manager Availability Set.
-  late final pulumi.Output<List<String>?> systemCenterVirtualMachineManagerAvailabilitySetIds;
+  late final pulumi.Output<List<String>?>
+  systemCenterVirtualMachineManagerAvailabilitySetIds;
 
   /// Creates a new [VirtualMachineManagerVirtualMachineInstance].
   /// [name] The Pulumi resource name.
@@ -620,19 +643,76 @@ class VirtualMachineManagerVirtualMachineInstance extends pulumi.CustomResource 
     VirtualMachineManagerVirtualMachineInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerVirtualMachineInstance:VirtualMachineManagerVirtualMachineInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:systemcenter/virtualMachineManagerVirtualMachineInstance:VirtualMachineManagerVirtualMachineInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    hardware = registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>('hardware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceHardware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructure = registerOutput<VirtualMachineManagerVirtualMachineInstanceInfrastructure>('infrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaces = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    operatingSystem = registerOutput<VirtualMachineManagerVirtualMachineInstanceOperatingSystem?>('operatingSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hardware =
+        registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>(
+          'hardware',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceHardware.fromMap,
+          ),
+        );
+    infrastructure =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceInfrastructure
+        >(
+          'infrastructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap,
+          ),
+        );
+    networkInterfaces =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceNetworkInterface
+                  .fromMap,
+            ),
+          ),
+        );
+    operatingSystem =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceOperatingSystem?
+        >(
+          'operatingSystem',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap,
+          ),
+        );
     scopedResourceId = registerOutput<String>('scopedResourceId');
-    storageDisks = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?>('storageDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceStorageDisk>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    systemCenterVirtualMachineManagerAvailabilitySetIds = registerOutput<List<String>?>('systemCenterVirtualMachineManagerAvailabilitySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageDisks =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?
+        >(
+          'storageDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap,
+            ),
+          ),
+        );
+    systemCenterVirtualMachineManagerAvailabilitySetIds =
+        registerOutput<List<String>?>(
+          'systemCenterVirtualMachineManagerAvailabilitySetIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeList(value, pulumi.decodeString),
+          ),
+        );
   }
 
   /// Gets an existing [VirtualMachineManagerVirtualMachineInstance] resource's state with the given [name] and [id].
@@ -654,19 +734,76 @@ class VirtualMachineManagerVirtualMachineInstance extends pulumi.CustomResource 
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerVirtualMachineInstance:VirtualMachineManagerVirtualMachineInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:systemcenter/virtualMachineManagerVirtualMachineInstance:VirtualMachineManagerVirtualMachineInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    hardware = registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>('hardware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceHardware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructure = registerOutput<VirtualMachineManagerVirtualMachineInstanceInfrastructure>('infrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaces = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    operatingSystem = registerOutput<VirtualMachineManagerVirtualMachineInstanceOperatingSystem?>('operatingSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hardware =
+        registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>(
+          'hardware',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceHardware.fromMap,
+          ),
+        );
+    infrastructure =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceInfrastructure
+        >(
+          'infrastructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap,
+          ),
+        );
+    networkInterfaces =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceNetworkInterface
+                  .fromMap,
+            ),
+          ),
+        );
+    operatingSystem =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceOperatingSystem?
+        >(
+          'operatingSystem',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap,
+          ),
+        );
     scopedResourceId = registerOutput<String>('scopedResourceId');
-    storageDisks = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?>('storageDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceStorageDisk>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    systemCenterVirtualMachineManagerAvailabilitySetIds = registerOutput<List<String>?>('systemCenterVirtualMachineManagerAvailabilitySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageDisks =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?
+        >(
+          'storageDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap,
+            ),
+          ),
+        );
+    systemCenterVirtualMachineManagerAvailabilitySetIds =
+        registerOutput<List<String>?>(
+          'systemCenterVirtualMachineManagerAvailabilitySetIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeList(value, pulumi.decodeString),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [VirtualMachineManagerVirtualMachineInstance] resource.
@@ -679,12 +816,69 @@ class VirtualMachineManagerVirtualMachineInstance extends pulumi.CustomResource 
         isResourceReference: true,
       ) {
     customLocationId = registerOutput<String>('customLocationId');
-    hardware = registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>('hardware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceHardware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructure = registerOutput<VirtualMachineManagerVirtualMachineInstanceInfrastructure>('infrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaces = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    operatingSystem = registerOutput<VirtualMachineManagerVirtualMachineInstanceOperatingSystem?>('operatingSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hardware =
+        registerOutput<VirtualMachineManagerVirtualMachineInstanceHardware?>(
+          'hardware',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceHardware.fromMap,
+          ),
+        );
+    infrastructure =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceInfrastructure
+        >(
+          'infrastructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceInfrastructure.fromMap,
+          ),
+        );
+    networkInterfaces =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceNetworkInterface
+                  .fromMap,
+            ),
+          ),
+        );
+    operatingSystem =
+        registerOutput<
+          VirtualMachineManagerVirtualMachineInstanceOperatingSystem?
+        >(
+          'operatingSystem',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineManagerVirtualMachineInstanceOperatingSystem.fromMap,
+          ),
+        );
     scopedResourceId = registerOutput<String>('scopedResourceId');
-    storageDisks = registerOutput<List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?>('storageDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineManagerVirtualMachineInstanceStorageDisk>(guardedValue, (value) => VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    systemCenterVirtualMachineManagerAvailabilitySetIds = registerOutput<List<String>?>('systemCenterVirtualMachineManagerAvailabilitySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageDisks =
+        registerOutput<
+          List<VirtualMachineManagerVirtualMachineInstanceStorageDisk>?
+        >(
+          'storageDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineManagerVirtualMachineInstanceStorageDisk.fromMap,
+            ),
+          ),
+        );
+    systemCenterVirtualMachineManagerAvailabilitySetIds =
+        registerOutput<List<String>?>(
+          'systemCenterVirtualMachineManagerAvailabilitySetIds',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeList(value, pulumi.decodeString),
+          ),
+        );
   }
 }

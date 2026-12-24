@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkFirewallRuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_network_firewall_rule_group_args_doc}
-class GetNetworkFirewallRuleGroupArgs {
+class const GetNetworkFirewallRuleGroupArgs({
   /// Name of NetworkFirewallRuleGroup
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkFirewallRuleGroupArgs].
-  /// [name] Name of NetworkFirewallRuleGroup
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkFirewallRuleGroupArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkFirewallRuleGroupArgs {
     };
   }
 
-  factory GetNetworkFirewallRuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkFirewallRuleGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

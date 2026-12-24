@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_iot_policy_attachment_policy_attachment_args_doc}
-class PolicyAttachmentArgs {
+class const PolicyAttachmentArgs({
   /// The name of the policy to attach.
-  final pulumi.Input<dynamic> policy;
+  required final pulumi.Input<dynamic> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The identity to which the policy is attached.
-  final pulumi.Input<String> target;
-
-  /// Creates a new [PolicyAttachmentArgs].
-  /// [policy] The name of the policy to attach.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [target] The identity to which the policy is attached.
-  const PolicyAttachmentArgs({
-    required this.policy,
-    this.region,
-    required this.target,
-  });
-
+  required final pulumi.Input<String> target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,
@@ -32,11 +24,11 @@ class PolicyAttachmentArgs {
     };
   }
 
-  factory PolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyAttachmentArgs(
-      policy: pulumi.Input.fromValue(map['policy']),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      target: pulumi.Input.fromValue(map['target'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], (value) => value),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
     );
   }
 }

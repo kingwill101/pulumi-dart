@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'telemetry_evaluation_for_organization_args.dart';
 import 'telemetry_evaluation_for_organization_state.dart';
 import 'telemetry_evaluation_for_organization_timeouts.dart';
@@ -346,17 +347,23 @@ import 'telemetry_evaluation_for_organization_timeouts.dart';
 class TelemetryEvaluationForOrganization extends pulumi.CustomResource {
   /// Whether to start telemetry evaluation in all AWS Regions where CloudWatch Observability Admin is available. The current region becomes the home region. Mutually exclusive with `regions`.
   late final pulumi.Output<bool?> allRegions;
+
   /// Reason for the failure status. Only populated if `status` is `FAILED_START` or `FAILED_STOP`.
   late final pulumi.Output<String> failureReason;
+
   /// AWS Region designated as the home region for multi-region telemetry evaluation. Only present when multi-region evaluation is active.
   late final pulumi.Output<String> homeRegion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Regions to include in multi-region telemetry evaluation. The current region is always implicitly included. Mutually exclusive with `allRegions`.
   late final pulumi.Output<List<String>?> regions;
+
   /// Onboarding status of the telemetry config feature for the organization. Valid values: `NOT_STARTED`, `STARTING`, `FAILED_START`, `RUNNING`, `STOPPING`, `FAILED_STOP`, `STOPPED`.
   late final pulumi.Output<String> status;
-  late final pulumi.Output<TelemetryEvaluationForOrganizationTimeouts?> timeouts;
+  late final pulumi.Output<TelemetryEvaluationForOrganizationTimeouts?>
+  timeouts;
 
   /// Creates a new [TelemetryEvaluationForOrganization].
   /// [name] The Pulumi resource name.
@@ -367,18 +374,30 @@ class TelemetryEvaluationForOrganization extends pulumi.CustomResource {
     TelemetryEvaluationForOrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEvaluationForOrganization:TelemetryEvaluationForOrganization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:observabilityadmin/telemetryEvaluationForOrganization:TelemetryEvaluationForOrganization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allRegions = registerOutput<bool?>('allRegions');
     failureReason = registerOutput<String>('failureReason');
     homeRegion = registerOutput<String>('homeRegion');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryEvaluationForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [TelemetryEvaluationForOrganization] resource's state with the given [name] and [id].
@@ -400,18 +419,30 @@ class TelemetryEvaluationForOrganization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:observabilityadmin/telemetryEvaluationForOrganization:TelemetryEvaluationForOrganization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:observabilityadmin/telemetryEvaluationForOrganization:TelemetryEvaluationForOrganization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allRegions = registerOutput<bool?>('allRegions');
     failureReason = registerOutput<String>('failureReason');
     homeRegion = registerOutput<String>('homeRegion');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryEvaluationForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TelemetryEvaluationForOrganization] resource.
@@ -427,8 +458,20 @@ class TelemetryEvaluationForOrganization extends pulumi.CustomResource {
     failureReason = registerOutput<String>('failureReason');
     homeRegion = registerOutput<String>('homeRegion');
     region = registerOutput<String>('region');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryEvaluationForOrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TelemetryEvaluationForOrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryEvaluationForOrganizationTimeouts.fromMap,
+      ),
+    );
   }
 }

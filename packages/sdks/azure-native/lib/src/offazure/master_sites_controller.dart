@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'master_sites_controller_args.dart';
 import 'private_endpoint_connection_response.dart';
 import 'system_data_response.dart';
@@ -210,30 +211,43 @@ class MasterSitesController extends pulumi.CustomResource {
   /// Gets or sets a value indicating whether multiple sites per site type are
   /// allowed.
   late final pulumi.Output<bool?> allowMultipleSites;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets a value for customer storage account ARM id.
   late final pulumi.Output<String?> customerStorageAccountArmId;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets the nested sites under Master Site.
   late final pulumi.Output<List<String>> nestedSites;
+
   /// Gets the private endpoint connections.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// provisioning state enum
   late final pulumi.Output<String> provisioningState;
+
   /// Gets or sets the state of public network access.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Gets or sets the sites that are a part of Master Site.
   /// The key
   /// should contain the Site ARM name.
   late final pulumi.Output<List<String>?> sites;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -246,23 +260,57 @@ class MasterSitesController extends pulumi.CustomResource {
     MasterSitesControllerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:offazure:MasterSitesController',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:offazure:MasterSitesController',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowMultipleSites = registerOutput<bool?>('allowMultipleSites');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customerStorageAccountArmId = registerOutput<String?>('customerStorageAccountArmId');
+    customerStorageAccountArmId = registerOutput<String?>(
+      'customerStorageAccountArmId',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    nestedSites = registerOutput<List<String>>('nestedSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    nestedSites = registerOutput<List<String>>(
+      'nestedSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    sites = registerOutput<List<String>?>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sites = registerOutput<List<String>?>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -277,16 +325,50 @@ class MasterSitesController extends pulumi.CustomResource {
       ) {
     allowMultipleSites = registerOutput<bool?>('allowMultipleSites');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customerStorageAccountArmId = registerOutput<String?>('customerStorageAccountArmId');
+    customerStorageAccountArmId = registerOutput<String?>(
+      'customerStorageAccountArmId',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    nestedSites = registerOutput<List<String>>('nestedSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nestedSites = registerOutput<List<String>>(
+      'nestedSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    sites = registerOutput<List<String>?>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sites = registerOutput<List<String>?>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

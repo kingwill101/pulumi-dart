@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Variable.
 /// {@endtemplate}
 /// {@macro pulumi_automation_variable_args_doc}
-class VariableArgs {
+class const VariableArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// Gets or sets the description of the variable.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets or sets the encrypted flag of the variable.
-  final pulumi.Input<bool?>? isEncrypted;
+  final pulumi.Input<bool?>? isEncrypted,
+
   /// Gets or sets the name of the variable.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Gets or sets the value of the variable.
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// The name of variable.
-  final pulumi.Input<String?>? variableName;
-
-  /// Creates a new [VariableArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [description] Gets or sets the description of the variable.
-  /// [isEncrypted] Gets or sets the encrypted flag of the variable.
-  /// [name] Gets or sets the name of the variable.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [value] Gets or sets the value of the variable.
-  /// [variableName] The name of variable.
-  const VariableArgs({
-    required this.automationAccountName,
-    this.description,
-    this.isEncrypted,
-    required this.name,
-    required this.resourceGroupName,
-    this.value,
-    this.variableName,
-  });
-
+  final pulumi.Input<String?>? variableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -52,15 +40,30 @@ class VariableArgs {
     };
   }
 
-  factory VariableArgs.fromMap(Map<String, dynamic> map) {
-    return VariableArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEncrypted: (() { final guardedValue = map['isEncrypted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      variableName: (() { final guardedValue = map['variableName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isEncrypted: pulumi.decodeOptionalInput(
+        map['isEncrypted'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      variableName: pulumi.decodeOptionalInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_sql_managed_instance_args.dart';
 import 'linked_service_sql_managed_instance_key_vault_connection_string.dart';
 import 'linked_service_sql_managed_instance_key_vault_password.dart';
@@ -233,28 +234,43 @@ import 'linked_service_sql_managed_instance_state.dart';
 class LinkedServiceSqlManagedInstance extends pulumi.CustomResource {
   /// List of tags that can be used for describing the Data Factory Linked Service SQL Managed Instance.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The connection string in which to authenticate with the SQL Managed Instance. Exactly one of either `connectionString` or `keyVaultConnectionString` is required.
   ///
   /// &gt; **Note:** When using service principal authentication, the connection string must not contain authentication values like `User Id`.
   late final pulumi.Output<String?> connectionString;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service SQL Managed Instance.
   late final pulumi.Output<String?> description;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service SQL Managed Instance.
   late final pulumi.Output<String?> integrationRuntimeName;
+
   /// A `keyVaultConnectionString` block as defined below. Use this argument to store SQL Managed Instance connection string in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. Exactly one of either `connectionString` or `keyVaultConnectionString` is required.
-  late final pulumi.Output<LinkedServiceSqlManagedInstanceKeyVaultConnectionString?> keyVaultConnectionString;
+  late final pulumi.Output<
+    LinkedServiceSqlManagedInstanceKeyVaultConnectionString?
+  >
+  keyVaultConnectionString;
+
   /// A `keyVaultPassword` block as defined below. Use this argument to store SQL Managed Instance password in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service.
-  late final pulumi.Output<LinkedServiceSqlManagedInstanceKeyVaultPassword?> keyVaultPassword;
+  late final pulumi.Output<LinkedServiceSqlManagedInstanceKeyVaultPassword?>
+  keyVaultPassword;
+
   /// Specifies the name of the Data Factory Linked Service SQL Managed Instance. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Linked Service SQL Managed Instance.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The service principal id in which to authenticate against the Azure SQL Managed Instance.
   late final pulumi.Output<String?> servicePrincipalId;
+
   /// The service principal key in which to authenticate against the Azure SQL Managed Instance.
   late final pulumi.Output<String?> servicePrincipalKey;
+
   /// The tenant id or name in which to authenticate against the Azure SQL Managed Instance.
   late final pulumi.Output<String?> tenant;
 
@@ -267,23 +283,60 @@ class LinkedServiceSqlManagedInstance extends pulumi.CustomResource {
     LinkedServiceSqlManagedInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceSqlManagedInstance:LinkedServiceSqlManagedInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['connectionString', 'servicePrincipalKey'],
-        ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+         'azure:datafactory/linkedServiceSqlManagedInstance:LinkedServiceSqlManagedInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'connectionString',
+           'servicePrincipalKey',
+         ],
+       ) {
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultConnectionString = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultConnectionString?>('keyVaultConnectionString', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultPassword = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultConnectionString =
+        registerOutput<
+          LinkedServiceSqlManagedInstanceKeyVaultConnectionString?
+        >(
+          'keyVaultConnectionString',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap,
+          ),
+        );
+    keyVaultPassword =
+        registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
   }
 
@@ -306,22 +359,56 @@ class LinkedServiceSqlManagedInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceSqlManagedInstance:LinkedServiceSqlManagedInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+         'azure:datafactory/linkedServiceSqlManagedInstance:LinkedServiceSqlManagedInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultConnectionString = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultConnectionString?>('keyVaultConnectionString', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultPassword = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultConnectionString =
+        registerOutput<
+          LinkedServiceSqlManagedInstanceKeyVaultConnectionString?
+        >(
+          'keyVaultConnectionString',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap,
+          ),
+        );
+    keyVaultPassword =
+        registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
   }
 
@@ -332,20 +419,57 @@ class LinkedServiceSqlManagedInstance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connectionString', 'servicePrincipalKey'],
+        additionalSecretOutputs: const [
+          'connectionString',
+          'servicePrincipalKey',
+        ],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultConnectionString = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultConnectionString?>('keyVaultConnectionString', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultPassword = registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keyVaultConnectionString =
+        registerOutput<
+          LinkedServiceSqlManagedInstanceKeyVaultConnectionString?
+        >(
+          'keyVaultConnectionString',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultConnectionString.fromMap,
+          ),
+        );
+    keyVaultPassword =
+        registerOutput<LinkedServiceSqlManagedInstanceKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
-    servicePrincipalKey = registerOutput<String?>('servicePrincipalKey', isSecret: true);
+    servicePrincipalKey = registerOutput<String?>(
+      'servicePrincipalKey',
+      isSecret: true,
+    );
     tenant = registerOutput<String?>('tenant');
   }
 }

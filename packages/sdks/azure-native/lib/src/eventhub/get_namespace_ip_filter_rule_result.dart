@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNamespaceIpFilterRule.
-class GetNamespaceIpFilterRuleResult {
+class const GetNamespaceIpFilterRuleResult({
   /// The IP Filter Action
-  final String? action;
+  final String? action,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// IP Filter name
-  final String? filterName;
+  final String? filterName,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// IP Mask
-  final String? ipMask;
+  final String? ipMask,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetNamespaceIpFilterRuleResult].
-  /// [action] The IP Filter Action
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [filterName] IP Filter name
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [ipMask] IP Mask
-  /// [name] The name of the resource
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetNamespaceIpFilterRuleResult({
-    this.action,
-    this.azureApiVersion,
-    this.filterName,
-    this.id,
-    this.ipMask,
-    this.name,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -48,15 +37,18 @@ class GetNamespaceIpFilterRuleResult {
     };
   }
 
-  factory GetNamespaceIpFilterRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceIpFilterRuleResult(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filterName: (() { final guardedValue = map['filterName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipMask: (() { final guardedValue = map['ipMask']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptional(map['action'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      filterName: pulumi.decodeOptional(map['filterName'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipMask: pulumi.decodeOptional(map['ipMask'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

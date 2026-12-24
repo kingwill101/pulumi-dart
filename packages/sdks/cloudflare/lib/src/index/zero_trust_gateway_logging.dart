@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_logging_args.dart';
 import 'zero_trust_gateway_logging_settings_by_rule_type.dart';
 import 'zero_trust_gateway_logging_state.dart';
@@ -232,10 +233,13 @@ import 'zero_trust_gateway_logging_state.dart';
 class ZeroTrustGatewayLogging extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Indicate whether to redact personally identifiable information from activity logging (PII fields include source IP, user email, user ID, device ID, URL, referrer, and user agent).
   late final pulumi.Output<bool> redactPii;
+
   /// Configure logging settings for each rule type.
-  late final pulumi.Output<ZeroTrustGatewayLoggingSettingsByRuleType> settingsByRuleType;
+  late final pulumi.Output<ZeroTrustGatewayLoggingSettingsByRuleType>
+  settingsByRuleType;
 
   /// Creates a new [ZeroTrustGatewayLogging].
   /// [name] The Pulumi resource name.
@@ -246,14 +250,21 @@ class ZeroTrustGatewayLogging extends pulumi.CustomResource {
     ZeroTrustGatewayLoggingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayLogging:ZeroTrustGatewayLogging',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewayLogging:ZeroTrustGatewayLogging',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     redactPii = registerOutput<bool>('redactPii');
-    settingsByRuleType = registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>('settingsByRuleType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayLoggingSettingsByRuleType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settingsByRuleType =
+        registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>(
+          'settingsByRuleType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustGatewayLoggingSettingsByRuleType.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [ZeroTrustGatewayLogging] resource's state with the given [name] and [id].
@@ -275,14 +286,21 @@ class ZeroTrustGatewayLogging extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayLogging:ZeroTrustGatewayLogging',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewayLogging:ZeroTrustGatewayLogging',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     redactPii = registerOutput<bool>('redactPii');
-    settingsByRuleType = registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>('settingsByRuleType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayLoggingSettingsByRuleType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settingsByRuleType =
+        registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>(
+          'settingsByRuleType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustGatewayLoggingSettingsByRuleType.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustGatewayLogging] resource.
@@ -296,6 +314,13 @@ class ZeroTrustGatewayLogging extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     redactPii = registerOutput<bool>('redactPii');
-    settingsByRuleType = registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>('settingsByRuleType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayLoggingSettingsByRuleType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settingsByRuleType =
+        registerOutput<ZeroTrustGatewayLoggingSettingsByRuleType>(
+          'settingsByRuleType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustGatewayLoggingSettingsByRuleType.fromMap,
+          ),
+        );
   }
 }

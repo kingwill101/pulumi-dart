@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallIgwFirewallConfiguration {
+class const GetFirewallIgwFirewallConfiguration({
   /// How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
-  final pulumi.Input<String> enforcementMode;
-
-  /// Creates a new [GetFirewallIgwFirewallConfiguration].
-  /// [enforcementMode] How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
-  const GetFirewallIgwFirewallConfiguration({
-    required this.enforcementMode,
-  });
-
+  required final pulumi.Input<String> enforcementMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enforcementMode': enforcementMode,
-    };
+    return <String, dynamic>{'enforcementMode': enforcementMode};
   }
 
-  factory GetFirewallIgwFirewallConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetFirewallIgwFirewallConfiguration(
-      enforcementMode: pulumi.Input.fromValue(map['enforcementMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforcementMode: pulumi.decodeInput(
+        map['enforcementMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

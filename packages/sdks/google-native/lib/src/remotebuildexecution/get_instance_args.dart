@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_remotebuildexecution_v1alpha_get_instance_args_doc}
-class GetInstanceArgs {
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [instanceId] Required.
-  /// [project] Optional.
-  const GetInstanceArgs({
-    required this.instanceId,
-    this.project,
-  });
-
+class const GetInstanceArgs({
+  required final pulumi.Input<String> instanceId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceId': instanceId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'instanceId': instanceId, 'project': ?project};
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

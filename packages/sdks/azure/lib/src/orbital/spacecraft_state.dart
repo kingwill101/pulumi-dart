@@ -1,50 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spacecraft_link.dart';
 
 /// Input properties used for looking up and filtering Spacecraft resources.
-class SpacecraftState {
+class const SpacecraftState({
   /// A `links` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<List<SpacecraftLink>?>? links;
+  final pulumi.Input<List<SpacecraftLink>?>? links,
+
   /// The location where the Spacecraft exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the Spacecraft. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// NORAD ID of the Spacecraft.
-  final pulumi.Input<String?>? noradId;
+  final pulumi.Input<String?>? noradId,
+
   /// The name of the Resource Group where the Spacecraft exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Title of the two line elements (TLE).
-  final pulumi.Input<String?>? titleLine;
+  final pulumi.Input<String?>? titleLine,
+
   /// A list of the two line elements (TLE), the first string being the first of the TLE, the second string being the second line of the TLE. Changing this forces a new resource to be created.
-  final pulumi.Input<List<String>?>? twoLineElements;
-
-  /// Creates a new [SpacecraftState].
-  /// [links] A `links` block as defined below. Changing this forces a new resource to be created.
-  /// [location] The location where the Spacecraft exists. Changing this forces a new resource to be created.
-  /// [name] The name of the Spacecraft. Changing this forces a new resource to be created.
-  /// [noradId] NORAD ID of the Spacecraft.
-  /// [resourceGroupName] The name of the Resource Group where the Spacecraft exists. Changing this forces a new resource to be created.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [titleLine] Title of the two line elements (TLE).
-  /// [twoLineElements] A list of the two line elements (TLE), the first string being the first of the TLE, the second string being the second line of the TLE. Changing this forces a new resource to be created.
-  const SpacecraftState({
-    this.links,
-    this.location,
-    this.name,
-    this.noradId,
-    this.resourceGroupName,
-    this.tags,
-    this.titleLine,
-    this.twoLineElements,
-  });
-
+  final pulumi.Input<List<String>?>? twoLineElements,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'links': ?pulumi.Input.mapOptionalInputValue<List<SpacecraftLink>, List<Map<String, dynamic>>>(links, (value) => pulumi.Input.encodeList<SpacecraftLink, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'links':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SpacecraftLink>,
+            List<Map<String, dynamic>>
+          >(
+            links,
+            (value) =>
+                pulumi.Input.encodeList<SpacecraftLink, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'location': ?location,
       'name': ?name,
       'noradId': ?noradId,
@@ -55,16 +54,34 @@ class SpacecraftState {
     };
   }
 
-  factory SpacecraftState.fromMap(Map<String, dynamic> map) {
-    return SpacecraftState(
-      links: (() { final guardedValue = map['links']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SpacecraftLink>(guardedValue, (value) => SpacecraftLink.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      noradId: (() { final guardedValue = map['noradId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      titleLine: (() { final guardedValue = map['titleLine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      twoLineElements: (() { final guardedValue = map['twoLineElements']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      links: pulumi.decodeOptionalInput(
+        map['links'],
+        (value) => pulumi.decodeObjectList(value, SpacecraftLink.fromMap),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      noradId: pulumi.decodeOptionalInput(map['noradId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      titleLine: pulumi.decodeOptionalInput(
+        map['titleLine'],
+        pulumi.decodeString,
+      ),
+      twoLineElements: pulumi.decodeOptionalInput(
+        map['twoLineElements'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

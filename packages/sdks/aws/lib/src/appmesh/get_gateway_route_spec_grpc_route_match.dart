@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGatewayRouteSpecGrpcRouteMatch {
-  final pulumi.Input<int> port;
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetGatewayRouteSpecGrpcRouteMatch].
-  /// [port] Required.
-  /// [serviceName] Required.
-  const GetGatewayRouteSpecGrpcRouteMatch({
-    required this.port,
-    required this.serviceName,
-  });
-
+class const GetGatewayRouteSpecGrpcRouteMatch({
+  required final pulumi.Input<int> port,
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': port,
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'port': port, 'serviceName': serviceName};
   }
 
-  factory GetGatewayRouteSpecGrpcRouteMatch.fromMap(Map<String, dynamic> map) {
-    return GetGatewayRouteSpecGrpcRouteMatch(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

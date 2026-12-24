@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeTemplateNodeTypeFlexibilityResponseComputeV1 {
-  final pulumi.Input<String> cpus;
-  final pulumi.Input<String> localSsd;
-  final pulumi.Input<String> memory;
-
-  /// Creates a new [NodeTemplateNodeTypeFlexibilityResponseComputeV1].
-  /// [cpus] Required.
-  /// [localSsd] Required.
-  /// [memory] Required.
-  const NodeTemplateNodeTypeFlexibilityResponseComputeV1({
-    required this.cpus,
-    required this.localSsd,
-    required this.memory,
-  });
-
+class const NodeTemplateNodeTypeFlexibilityResponseComputeV1({
+  required final pulumi.Input<String> cpus,
+  required final pulumi.Input<String> localSsd,
+  required final pulumi.Input<String> memory,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpus': cpus,
@@ -25,11 +15,11 @@ class NodeTemplateNodeTypeFlexibilityResponseComputeV1 {
     };
   }
 
-  factory NodeTemplateNodeTypeFlexibilityResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return NodeTemplateNodeTypeFlexibilityResponseComputeV1(
-      cpus: pulumi.Input.fromValue(map['cpus'] as String),
-      localSsd: pulumi.Input.fromValue(map['localSsd'] as String),
-      memory: pulumi.Input.fromValue(map['memory'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpus: pulumi.decodeInput(map['cpus'], pulumi.decodeString),
+      localSsd: pulumi.decodeInput(map['localSsd'], pulumi.decodeString),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeString),
     );
   }
 }

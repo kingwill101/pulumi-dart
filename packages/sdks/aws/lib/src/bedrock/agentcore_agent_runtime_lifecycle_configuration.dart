@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreAgentRuntimeLifecycleConfiguration {
+class const AgentcoreAgentRuntimeLifecycleConfiguration({
   /// Timeout in seconds for idle runtime sessions.
-  final pulumi.Input<int> idleRuntimeSessionTimeout;
+  required final pulumi.Input<int> idleRuntimeSessionTimeout,
+
   /// Maximum lifetime for the instance in seconds.
-  final pulumi.Input<int> maxLifetime;
-
-  /// Creates a new [AgentcoreAgentRuntimeLifecycleConfiguration].
-  /// [idleRuntimeSessionTimeout] Timeout in seconds for idle runtime sessions.
-  /// [maxLifetime] Maximum lifetime for the instance in seconds.
-  const AgentcoreAgentRuntimeLifecycleConfiguration({
-    required this.idleRuntimeSessionTimeout,
-    required this.maxLifetime,
-  });
-
+  required final pulumi.Input<int> maxLifetime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'idleRuntimeSessionTimeout': idleRuntimeSessionTimeout,
@@ -23,10 +16,13 @@ class AgentcoreAgentRuntimeLifecycleConfiguration {
     };
   }
 
-  factory AgentcoreAgentRuntimeLifecycleConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreAgentRuntimeLifecycleConfiguration(
-      idleRuntimeSessionTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['idleRuntimeSessionTimeout'])),
-      maxLifetime: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxLifetime'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      idleRuntimeSessionTimeout: pulumi.decodeInput(
+        map['idleRuntimeSessionTimeout'],
+        pulumi.decodeInt,
+      ),
+      maxLifetime: pulumi.decodeInput(map['maxLifetime'], pulumi.decodeInt),
     );
   }
 }

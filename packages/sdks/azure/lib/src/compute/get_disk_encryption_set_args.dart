@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiskEncryptionSet.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_disk_encryption_set_get_disk_encryption_set_args_doc}
-class GetDiskEncryptionSetArgs {
+class const GetDiskEncryptionSetArgs({
   /// The name of the existing Disk Encryption Set.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Disk Encryption Set exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiskEncryptionSetArgs].
-  /// [name] The name of the existing Disk Encryption Set.
-  /// [resourceGroupName] The name of the Resource Group where the Disk Encryption Set exists.
-  const GetDiskEncryptionSetArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetDiskEncryptionSetArgs {
     };
   }
 
-  factory GetDiskEncryptionSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskEncryptionSetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

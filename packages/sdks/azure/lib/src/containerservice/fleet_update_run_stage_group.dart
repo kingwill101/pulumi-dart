@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FleetUpdateRunStageGroup {
+class const FleetUpdateRunStageGroup({
   /// The name which should be used for this group.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [FleetUpdateRunStageGroup].
-  /// [name] The name which should be used for this group.
-  const FleetUpdateRunStageGroup({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory FleetUpdateRunStageGroup.fromMap(Map<String, dynamic> map) {
-    return FleetUpdateRunStageGroup(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

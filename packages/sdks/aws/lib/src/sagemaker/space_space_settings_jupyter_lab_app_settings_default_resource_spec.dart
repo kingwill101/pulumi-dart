@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec {
+class const SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec({
   /// The instance type.
-  final pulumi.Input<String?>? instanceType;
+  final pulumi.Input<String?>? instanceType,
+
   /// ARN of the Lifecycle Configuration attached to the Resource.
-  final pulumi.Input<String?>? lifecycleConfigArn;
+  final pulumi.Input<String?>? lifecycleConfigArn,
+
   /// ARN of the SageMaker AI image created on the instance.
-  final pulumi.Input<String?>? sagemakerImageArn;
+  final pulumi.Input<String?>? sagemakerImageArn,
+
   /// The SageMaker AI Image Version Alias.
-  final pulumi.Input<String?>? sagemakerImageVersionAlias;
+  final pulumi.Input<String?>? sagemakerImageVersionAlias,
+
   /// The ARN of the image version created on the instance.
-  final pulumi.Input<String?>? sagemakerImageVersionArn;
-
-  /// Creates a new [SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec].
-  /// [instanceType] The instance type.
-  /// [lifecycleConfigArn] ARN of the Lifecycle Configuration attached to the Resource.
-  /// [sagemakerImageArn] ARN of the SageMaker AI image created on the instance.
-  /// [sagemakerImageVersionAlias] The SageMaker AI Image Version Alias.
-  /// [sagemakerImageVersionArn] The ARN of the image version created on the instance.
-  const SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec({
-    this.instanceType,
-    this.lifecycleConfigArn,
-    this.sagemakerImageArn,
-    this.sagemakerImageVersionAlias,
-    this.sagemakerImageVersionArn,
-  });
-
+  final pulumi.Input<String?>? sagemakerImageVersionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': ?instanceType,
@@ -38,13 +28,28 @@ class SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec {
     };
   }
 
-  factory SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec(
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lifecycleConfigArn: (() { final guardedValue = map['lifecycleConfigArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageArn: (() { final guardedValue = map['sagemakerImageArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageVersionAlias: (() { final guardedValue = map['sagemakerImageVersionAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sagemakerImageVersionArn: (() { final guardedValue = map['sagemakerImageVersionArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      lifecycleConfigArn: pulumi.decodeOptionalInput(
+        map['lifecycleConfigArn'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageArn: pulumi.decodeOptionalInput(
+        map['sagemakerImageArn'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageVersionAlias: pulumi.decodeOptionalInput(
+        map['sagemakerImageVersionAlias'],
+        pulumi.decodeString,
+      ),
+      sagemakerImageVersionArn: pulumi.decodeOptionalInput(
+        map['sagemakerImageVersionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

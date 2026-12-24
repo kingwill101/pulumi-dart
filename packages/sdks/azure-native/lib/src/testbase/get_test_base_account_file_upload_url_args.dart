@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTestBaseAccountFileUploadUrl.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_test_base_account_file_upload_url_args_doc}
-class GetTestBaseAccountFileUploadUrlArgs {
+class const GetTestBaseAccountFileUploadUrlArgs({
   /// The custom file name of the uploaded blob.
-  final pulumi.Input<String?>? blobName;
+  final pulumi.Input<String?>? blobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource type for file uploading.
-  final pulumi.Input<dynamic>? resourceType;
+  final pulumi.Input<dynamic>? resourceType,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [GetTestBaseAccountFileUploadUrlArgs].
-  /// [blobName] The custom file name of the uploaded blob.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceType] Resource type for file uploading.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const GetTestBaseAccountFileUploadUrlArgs({
-    this.blobName,
-    required this.resourceGroupName,
-    this.resourceType,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blobName': ?blobName,
@@ -37,12 +28,24 @@ class GetTestBaseAccountFileUploadUrlArgs {
     };
   }
 
-  factory GetTestBaseAccountFileUploadUrlArgs.fromMap(Map<String, dynamic> map) {
-    return GetTestBaseAccountFileUploadUrlArgs(
-      blobName: (() { final guardedValue = map['blobName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobName: pulumi.decodeOptionalInput(
+        map['blobName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        (value) => value,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

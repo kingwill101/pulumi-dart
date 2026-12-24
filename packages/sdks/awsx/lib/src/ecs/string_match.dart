@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StringMatch {
+class const StringMatch({
   /// Regular-expression matching. Conflicts with `values`
-  final pulumi.Input<List<String>?>? regexValues;
+  final pulumi.Input<List<String>?>? regexValues,
+
   /// AWS value matching, including supported wildcards. Conflicts with `regexValues`
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [StringMatch].
-  /// [regexValues] Regular-expression matching. Conflicts with `values`
-  /// [values] AWS value matching, including supported wildcards. Conflicts with `regexValues`
-  const StringMatch({
-    this.regexValues,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regexValues': ?regexValues,
-      'values': ?values,
-    };
+    return <String, dynamic>{'regexValues': ?regexValues, 'values': ?values};
   }
 
-  factory StringMatch.fromMap(Map<String, dynamic> map) {
-    return StringMatch(
-      regexValues: (() { final guardedValue = map['regexValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regexValues: pulumi.decodeOptionalInput(
+        map['regexValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

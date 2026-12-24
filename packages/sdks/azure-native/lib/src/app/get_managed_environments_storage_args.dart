@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedEnvironmentsStorage.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_managed_environments_storage_args_doc}
-class GetManagedEnvironmentsStorageArgs {
+class const GetManagedEnvironmentsStorageArgs({
   /// Name of the Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the storage.
-  final pulumi.Input<String> storageName;
-
-  /// Creates a new [GetManagedEnvironmentsStorageArgs].
-  /// [environmentName] Name of the Environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageName] Name of the storage.
-  const GetManagedEnvironmentsStorageArgs({
-    required this.environmentName,
-    required this.resourceGroupName,
-    required this.storageName,
-  });
-
+  required final pulumi.Input<String> storageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -32,11 +24,17 @@ class GetManagedEnvironmentsStorageArgs {
     };
   }
 
-  factory GetManagedEnvironmentsStorageArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedEnvironmentsStorageArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageName: pulumi.Input.fromValue(map['storageName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageName: pulumi.decodeInput(map['storageName'], pulumi.decodeString),
     );
   }
 }

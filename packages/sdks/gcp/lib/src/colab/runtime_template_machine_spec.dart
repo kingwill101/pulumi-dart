@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuntimeTemplateMachineSpec {
+class const RuntimeTemplateMachineSpec({
   /// The number of accelerators used by the runtime.
-  final pulumi.Input<int?>? acceleratorCount;
+  final pulumi.Input<int?>? acceleratorCount,
+
   /// The type of hardware accelerator used by the runtime. If specified, acceleratorCount must also be specified.
-  final pulumi.Input<String?>? acceleratorType;
+  final pulumi.Input<String?>? acceleratorType,
+
   /// The Compute Engine machine type selected for the runtime.
-  final pulumi.Input<String?>? machineType;
-
-  /// Creates a new [RuntimeTemplateMachineSpec].
-  /// [acceleratorCount] The number of accelerators used by the runtime.
-  /// [acceleratorType] The type of hardware accelerator used by the runtime. If specified, acceleratorCount must also be specified.
-  /// [machineType] The Compute Engine machine type selected for the runtime.
-  const RuntimeTemplateMachineSpec({
-    this.acceleratorCount,
-    this.acceleratorType,
-    this.machineType,
-  });
-
+  final pulumi.Input<String?>? machineType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorCount': ?acceleratorCount,
@@ -28,11 +20,20 @@ class RuntimeTemplateMachineSpec {
     };
   }
 
-  factory RuntimeTemplateMachineSpec.fromMap(Map<String, dynamic> map) {
-    return RuntimeTemplateMachineSpec(
-      acceleratorCount: (() { final guardedValue = map['acceleratorCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      acceleratorType: (() { final guardedValue = map['acceleratorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      machineType: (() { final guardedValue = map['machineType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorCount: pulumi.decodeOptionalInput(
+        map['acceleratorCount'],
+        pulumi.decodeInt,
+      ),
+      acceleratorType: pulumi.decodeOptionalInput(
+        map['acceleratorType'],
+        pulumi.decodeString,
+      ),
+      machineType: pulumi.decodeOptionalInput(
+        map['machineType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

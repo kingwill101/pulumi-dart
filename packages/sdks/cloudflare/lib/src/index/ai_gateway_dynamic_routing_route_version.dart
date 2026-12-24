@@ -2,28 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayDynamicRoutingRouteVersion {
+class const AiGatewayDynamicRoutingRouteVersion({
   /// Available values: "true", "false".
-  final pulumi.Input<String?>? active;
-  final pulumi.Input<String?>? createdAt;
-  final pulumi.Input<String?>? data;
-  final pulumi.Input<bool?>? isValid;
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [AiGatewayDynamicRoutingRouteVersion].
-  /// [active] Available values: "true", "false".
-  /// [createdAt] Optional.
-  /// [data] Optional.
-  /// [isValid] Optional.
-  /// [versionId] Optional.
-  const AiGatewayDynamicRoutingRouteVersion({
-    this.active,
-    this.createdAt,
-    this.data,
-    this.isValid,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? active,
+  final pulumi.Input<String?>? createdAt,
+  final pulumi.Input<String?>? data,
+  final pulumi.Input<bool?>? isValid,
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
@@ -34,13 +20,19 @@ class AiGatewayDynamicRoutingRouteVersion {
     };
   }
 
-  factory AiGatewayDynamicRoutingRouteVersion.fromMap(Map<String, dynamic> map) {
-    return AiGatewayDynamicRoutingRouteVersion(
-      active: (() { final guardedValue = map['active']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isValid: (() { final guardedValue = map['isValid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      active: pulumi.decodeOptionalInput(map['active'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      isValid: pulumi.decodeOptionalInput(map['isValid'], pulumi.decodeBool),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionConfigurationDistributionLaunchTemplateConfiguration {
+class const DistributionConfigurationDistributionLaunchTemplateConfiguration({
   /// The account ID that this configuration applies to.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Indicates whether to set the specified Amazon EC2 launch template as the default launch template. Defaults to `true`.
-  final pulumi.Input<bool?>? default_;
+  final pulumi.Input<bool?>? default_,
+
   /// The ID of the Amazon EC2 launch template to use.
-  final pulumi.Input<String> launchTemplateId;
-
-  /// Creates a new [DistributionConfigurationDistributionLaunchTemplateConfiguration].
-  /// [accountId] The account ID that this configuration applies to.
-  /// [default_] Indicates whether to set the specified Amazon EC2 launch template as the default launch template. Defaults to `true`.
-  /// [launchTemplateId] The ID of the Amazon EC2 launch template to use.
-  const DistributionConfigurationDistributionLaunchTemplateConfiguration({
-    this.accountId,
-    this.default_,
-    required this.launchTemplateId,
-  });
-
+  required final pulumi.Input<String> launchTemplateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -28,11 +20,17 @@ class DistributionConfigurationDistributionLaunchTemplateConfiguration {
     };
   }
 
-  factory DistributionConfigurationDistributionLaunchTemplateConfiguration.fromMap(Map<String, dynamic> map) {
-    return DistributionConfigurationDistributionLaunchTemplateConfiguration(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      default_: (() { final guardedValue = map['default']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      launchTemplateId: pulumi.Input.fromValue(map['launchTemplateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      default_: pulumi.decodeOptionalInput(map['default'], pulumi.decodeBool),
+      launchTemplateId: pulumi.decodeInput(
+        map['launchTemplateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

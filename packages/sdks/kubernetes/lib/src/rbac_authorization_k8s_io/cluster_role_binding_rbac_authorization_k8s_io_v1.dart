@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'cluster_role_binding_args.dart';
 import 'role_ref.dart';
@@ -8,12 +9,16 @@ import 'subject.dart';
 class ClusterRoleBindingRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// metadata is the standard object's metadata.
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// roleRef can only reference a ClusterRole in the global namespace. If the RoleRef cannot be resolved, the Authorizer must return an error. This field is immutable.
   late final pulumi.Output<RoleRef> roleRef;
+
   /// subjects holds references to the objects the role applies to.
   late final pulumi.Output<List<Subject>> subjects;
 
@@ -26,16 +31,28 @@ class ClusterRoleBindingRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
     ClusterRoleBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:rbac.authorization.k8s.io/v1:ClusterRoleBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:rbac.authorization.k8s.io/v1:ClusterRoleBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roleRef = registerOutput<RoleRef>('roleRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleRef.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjects = registerOutput<List<Subject>>('subjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Subject>(guardedValue, (value) => Subject.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    roleRef = registerOutput<RoleRef>(
+      'roleRef',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RoleRef.fromMap),
+    );
+    subjects = registerOutput<List<Subject>>(
+      'subjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Subject.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterRoleBindingRbacAuthorizationK8sIoV1] resource.
@@ -49,8 +66,20 @@ class ClusterRoleBindingRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roleRef = registerOutput<RoleRef>('roleRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleRef.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjects = registerOutput<List<Subject>>('subjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Subject>(guardedValue, (value) => Subject.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    roleRef = registerOutput<RoleRef>(
+      'roleRef',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RoleRef.fromMap),
+    );
+    subjects = registerOutput<List<Subject>>(
+      'subjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Subject.fromMap),
+      ),
+    );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ValidationThresholdResponse {
+class const ValidationThresholdResponse({
   /// Selection of how the type evaluation is applied to the cluster calculation.
-  final pulumi.Input<String> grouping;
+  required final pulumi.Input<String> grouping,
+
   /// Selection of how the threshold should be evaluated.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The numeric threshold value.
-  final pulumi.Input<double> value;
-
-  /// Creates a new [ValidationThresholdResponse].
-  /// [grouping] Selection of how the type evaluation is applied to the cluster calculation.
-  /// [type] Selection of how the threshold should be evaluated.
-  /// [value] The numeric threshold value.
-  const ValidationThresholdResponse({
-    required this.grouping,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grouping': grouping,
@@ -28,11 +20,11 @@ class ValidationThresholdResponse {
     };
   }
 
-  factory ValidationThresholdResponse.fromMap(Map<String, dynamic> map) {
-    return ValidationThresholdResponse(
-      grouping: pulumi.Input.fromValue(map['grouping'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grouping: pulumi.decodeInput(map['grouping'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

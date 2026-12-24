@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMultipleActivationKey.
 /// {@endtemplate}
 /// {@macro pulumi_windowsesu_get_multiple_activation_key_args_doc}
-class GetMultipleActivationKeyArgs {
+class const GetMultipleActivationKeyArgs({
   /// The name of the MAK key.
-  final pulumi.Input<String> multipleActivationKeyName;
+  required final pulumi.Input<String> multipleActivationKeyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMultipleActivationKeyArgs].
-  /// [multipleActivationKeyName] The name of the MAK key.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMultipleActivationKeyArgs({
-    required this.multipleActivationKeyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'multipleActivationKeyName': multipleActivationKeyName,
@@ -27,10 +20,16 @@ class GetMultipleActivationKeyArgs {
     };
   }
 
-  factory GetMultipleActivationKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetMultipleActivationKeyArgs(
-      multipleActivationKeyName: pulumi.Input.fromValue(map['multipleActivationKeyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      multipleActivationKeyName: pulumi.decodeInput(
+        map['multipleActivationKeyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

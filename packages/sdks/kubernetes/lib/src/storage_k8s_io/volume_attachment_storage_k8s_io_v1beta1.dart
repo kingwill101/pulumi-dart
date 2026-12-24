@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'volume_attachment_spec_storage_k8s_io_v1beta1.dart';
 import 'volume_attachment_status_storage_k8s_io_v1beta1.dart';
@@ -8,49 +9,63 @@ import 'volume_attachment_status_storage_k8s_io_v1beta1.dart';
 /// VolumeAttachment captures the intent to attach or detach the specified volume to/from the specified node.
 ///
 /// VolumeAttachment objects are non-namespaced.
-class VolumeAttachmentStorageK8sIoV1beta1 {
+class const VolumeAttachmentStorageK8sIoV1beta1({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  final pulumi.Input<ObjectMeta?>? metadata;
+  final pulumi.Input<ObjectMeta?>? metadata,
+
   /// Specification of the desired attach/detach volume behavior. Populated by the Kubernetes system.
-  final pulumi.Input<VolumeAttachmentSpecStorageK8sIoV1beta1> spec;
+  required final pulumi.Input<VolumeAttachmentSpecStorageK8sIoV1beta1> spec,
+
   /// Status of the VolumeAttachment request. Populated by the entity completing the attach or detach operation, i.e. the external-attacher.
-  final pulumi.Input<VolumeAttachmentStatusStorageK8sIoV1beta1?>? status;
-
-  /// Creates a new [VolumeAttachmentStorageK8sIoV1beta1].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [metadata] Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  /// [spec] Specification of the desired attach/detach volume behavior. Populated by the Kubernetes system.
-  /// [status] Status of the VolumeAttachment request. Populated by the entity completing the attach or detach operation, i.e. the external-attacher.
-  const VolumeAttachmentStorageK8sIoV1beta1({
-    this.apiVersion,
-    this.kind,
-    this.metadata,
-    required this.spec,
-    this.status,
-  });
-
+  final pulumi.Input<VolumeAttachmentStatusStorageK8sIoV1beta1?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(metadata, (value) => value.toMap()),
-      'spec': pulumi.Input.mapInputValue<VolumeAttachmentSpecStorageK8sIoV1beta1, Map<String, dynamic>>(spec, (value) => value.toMap()),
-      'status': ?pulumi.Input.mapOptionalInputValue<VolumeAttachmentStatusStorageK8sIoV1beta1, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(
+            metadata,
+            (value) => value.toMap(),
+          ),
+      'spec':
+          pulumi.Input.mapInputValue<
+            VolumeAttachmentSpecStorageK8sIoV1beta1,
+            Map<String, dynamic>
+          >(spec, (value) => value.toMap()),
+      'status':
+          ?pulumi.Input.mapOptionalInputValue<
+            VolumeAttachmentStatusStorageK8sIoV1beta1,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
     };
   }
 
-  factory VolumeAttachmentStorageK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return VolumeAttachmentStorageK8sIoV1beta1(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      spec: pulumi.Input.fromValue(VolumeAttachmentSpecStorageK8sIoV1beta1.fromMap((map['spec']! as Map).cast<String, dynamic>())),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VolumeAttachmentStatusStorageK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ObjectMeta.fromMap,
+      ),
+      spec: pulumi.decodeObjectInput(
+        map['spec'],
+        VolumeAttachmentSpecStorageK8sIoV1beta1.fromMap,
+      ),
+      status: pulumi.decodeOptionalObjectInput(
+        map['status'],
+        VolumeAttachmentStatusStorageK8sIoV1beta1.fromMap,
+      ),
     );
   }
 }

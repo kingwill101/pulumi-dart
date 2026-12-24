@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'daemon_set.dart';
 import 'daemon_set_list_args.dart';
@@ -7,10 +8,13 @@ import 'daemon_set_list_args.dart';
 class DaemonSetListAppsV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// A list of daemon sets.
   late final pulumi.Output<List<DaemonSet>> items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ListMeta> metadata;
 
@@ -23,15 +27,24 @@ class DaemonSetListAppsV1 extends pulumi.CustomResource {
     DaemonSetListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:apps/v1:DaemonSetList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:apps/v1:DaemonSetList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<DaemonSet>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonSet>(guardedValue, (value) => DaemonSet.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<DaemonSet>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DaemonSet.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DaemonSetListAppsV1] resource.
@@ -44,8 +57,17 @@ class DaemonSetListAppsV1 extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<DaemonSet>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonSet>(guardedValue, (value) => DaemonSet.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<DaemonSet>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DaemonSet.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

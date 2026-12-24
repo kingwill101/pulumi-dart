@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Cloud HSM Cluster public network access
-enum PublicNetworkAccess implements pulumi.PulumiEnum<String> {
+enum PublicNetworkAccess(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDisabled("Disabled");
 
-  const PublicNetworkAccess(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PublicNetworkAccess fromValue(String value) {
-    for (final item in PublicNetworkAccess.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PublicNetworkAccess value: $value');
-  }
+  static PublicNetworkAccess fromValue(String value) => switch (value) {
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown PublicNetworkAccess value: $value'),
+  };
 }

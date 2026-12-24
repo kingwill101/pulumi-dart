@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_encryption_control_args.dart';
 import 'vpc_encryption_control_resource_exclusions.dart';
 import 'vpc_encryption_control_state.dart';
@@ -173,37 +174,53 @@ import 'vpc_encryption_control_timeouts.dart';
 class VpcEncryptionControl extends pulumi.CustomResource {
   /// Whether to exclude Egress-Only Internet Gateways from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> egressOnlyInternetGatewayExclusion;
+
   /// Whether to exclude Elastic File System (EFS) from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> elasticFileSystemExclusion;
+
   /// Whether to exclude Internet Gateways from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> internetGatewayExclusion;
+
   /// Whether to exclude Lambda Functions from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> lambdaExclusion;
+
   /// Mode to enable for VPC Encryption Control. Valid values are `monitor` or `enforce`.
   late final pulumi.Output<String> mode;
+
   /// Whether to exclude NAT Gateways from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> natGatewayExclusion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of exclusions from encryption enforcement. Will be `nil` if `mode` is `monitor`. See `resourceExclusions` below.
-  late final pulumi.Output<VpcEncryptionControlResourceExclusions> resourceExclusions;
+  late final pulumi.Output<VpcEncryptionControlResourceExclusions>
+  resourceExclusions;
+
   /// Encryption enforcement state for peered VPCs.
   late final pulumi.Output<String> state;
+
   /// Message providing additional information about the encryption enforcement state.
   late final pulumi.Output<String> stateMessage;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<VpcEncryptionControlTimeouts?> timeouts;
+
   /// Whether to exclude Virtual Private Gateways from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> virtualPrivateGatewayExclusion;
+
   /// ID of the VPC the VPC Encryption Control is linked to.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> vpcId;
+
   /// Whether to exclude VPC Lattice from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> vpcLatticeExclusion;
+
   /// Whether to exclude peered VPCs from encryption enforcement. Valid values are `disable` or `enable`. Default is `disable`. Only valid when `mode` is `enforce`.
   late final pulumi.Output<String> vpcPeeringExclusion;
 
@@ -216,25 +233,57 @@ class VpcEncryptionControl extends pulumi.CustomResource {
     VpcEncryptionControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEncryptionControl:VpcEncryptionControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    egressOnlyInternetGatewayExclusion = registerOutput<String>('egressOnlyInternetGatewayExclusion');
-    elasticFileSystemExclusion = registerOutput<String>('elasticFileSystemExclusion');
-    internetGatewayExclusion = registerOutput<String>('internetGatewayExclusion');
+         'aws:ec2/vpcEncryptionControl:VpcEncryptionControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    egressOnlyInternetGatewayExclusion = registerOutput<String>(
+      'egressOnlyInternetGatewayExclusion',
+    );
+    elasticFileSystemExclusion = registerOutput<String>(
+      'elasticFileSystemExclusion',
+    );
+    internetGatewayExclusion = registerOutput<String>(
+      'internetGatewayExclusion',
+    );
     lambdaExclusion = registerOutput<String>('lambdaExclusion');
     mode = registerOutput<String>('mode');
     natGatewayExclusion = registerOutput<String>('natGatewayExclusion');
     region = registerOutput<String>('region');
-    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>('resourceExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlResourceExclusions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>(
+      'resourceExclusions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlResourceExclusions.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEncryptionControlTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualPrivateGatewayExclusion = registerOutput<String>('virtualPrivateGatewayExclusion');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEncryptionControlTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlTimeouts.fromMap,
+      ),
+    );
+    virtualPrivateGatewayExclusion = registerOutput<String>(
+      'virtualPrivateGatewayExclusion',
+    );
     vpcId = registerOutput<String>('vpcId');
     vpcLatticeExclusion = registerOutput<String>('vpcLatticeExclusion');
     vpcPeeringExclusion = registerOutput<String>('vpcPeeringExclusion');
@@ -259,25 +308,57 @@ class VpcEncryptionControl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEncryptionControl:VpcEncryptionControl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    egressOnlyInternetGatewayExclusion = registerOutput<String>('egressOnlyInternetGatewayExclusion');
-    elasticFileSystemExclusion = registerOutput<String>('elasticFileSystemExclusion');
-    internetGatewayExclusion = registerOutput<String>('internetGatewayExclusion');
+         'aws:ec2/vpcEncryptionControl:VpcEncryptionControl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    egressOnlyInternetGatewayExclusion = registerOutput<String>(
+      'egressOnlyInternetGatewayExclusion',
+    );
+    elasticFileSystemExclusion = registerOutput<String>(
+      'elasticFileSystemExclusion',
+    );
+    internetGatewayExclusion = registerOutput<String>(
+      'internetGatewayExclusion',
+    );
     lambdaExclusion = registerOutput<String>('lambdaExclusion');
     mode = registerOutput<String>('mode');
     natGatewayExclusion = registerOutput<String>('natGatewayExclusion');
     region = registerOutput<String>('region');
-    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>('resourceExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlResourceExclusions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>(
+      'resourceExclusions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlResourceExclusions.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEncryptionControlTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualPrivateGatewayExclusion = registerOutput<String>('virtualPrivateGatewayExclusion');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEncryptionControlTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlTimeouts.fromMap,
+      ),
+    );
+    virtualPrivateGatewayExclusion = registerOutput<String>(
+      'virtualPrivateGatewayExclusion',
+    );
     vpcId = registerOutput<String>('vpcId');
     vpcLatticeExclusion = registerOutput<String>('vpcLatticeExclusion');
     vpcPeeringExclusion = registerOutput<String>('vpcPeeringExclusion');
@@ -292,20 +373,52 @@ class VpcEncryptionControl extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    egressOnlyInternetGatewayExclusion = registerOutput<String>('egressOnlyInternetGatewayExclusion');
-    elasticFileSystemExclusion = registerOutput<String>('elasticFileSystemExclusion');
-    internetGatewayExclusion = registerOutput<String>('internetGatewayExclusion');
+    egressOnlyInternetGatewayExclusion = registerOutput<String>(
+      'egressOnlyInternetGatewayExclusion',
+    );
+    elasticFileSystemExclusion = registerOutput<String>(
+      'elasticFileSystemExclusion',
+    );
+    internetGatewayExclusion = registerOutput<String>(
+      'internetGatewayExclusion',
+    );
     lambdaExclusion = registerOutput<String>('lambdaExclusion');
     mode = registerOutput<String>('mode');
     natGatewayExclusion = registerOutput<String>('natGatewayExclusion');
     region = registerOutput<String>('region');
-    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>('resourceExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlResourceExclusions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceExclusions = registerOutput<VpcEncryptionControlResourceExclusions>(
+      'resourceExclusions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlResourceExclusions.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
     stateMessage = registerOutput<String>('stateMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEncryptionControlTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEncryptionControlTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualPrivateGatewayExclusion = registerOutput<String>('virtualPrivateGatewayExclusion');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEncryptionControlTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEncryptionControlTimeouts.fromMap,
+      ),
+    );
+    virtualPrivateGatewayExclusion = registerOutput<String>(
+      'virtualPrivateGatewayExclusion',
+    );
     vpcId = registerOutput<String>('vpcId');
     vpcLatticeExclusion = registerOutput<String>('vpcLatticeExclusion');
     vpcPeeringExclusion = registerOutput<String>('vpcPeeringExclusion');

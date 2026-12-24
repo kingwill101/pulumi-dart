@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_multiple_activation_key_args.dart';
 import 'get_multiple_activation_key_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetMultipleActivationKeyResult> getMultipleActivationKeyOutput(
   GetMultipleActivationKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:windowsesu:getMultipleActivationKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMultipleActivationKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:windowsesu:getMultipleActivationKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMultipleActivationKeyResult.fromMap);
 }

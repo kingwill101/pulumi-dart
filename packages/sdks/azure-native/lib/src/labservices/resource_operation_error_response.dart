@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Error details of the latest operation failure on this resource
-class ResourceOperationErrorResponse {
+class const ResourceOperationErrorResponse({
   /// The operation action that failed
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The code that corresponds to the type of operation failure
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// The operation failure message
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// The datetime of when the error occured
-  final pulumi.Input<String?>? timestamp;
-
-  /// Creates a new [ResourceOperationErrorResponse].
-  /// [action] The operation action that failed
-  /// [code] The code that corresponds to the type of operation failure
-  /// [message] The operation failure message
-  /// [timestamp] The datetime of when the error occured
-  const ResourceOperationErrorResponse({
-    this.action,
-    this.code,
-    this.message,
-    this.timestamp,
-  });
-
+  final pulumi.Input<String?>? timestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -34,12 +25,15 @@ class ResourceOperationErrorResponse {
     };
   }
 
-  factory ResourceOperationErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceOperationErrorResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timestamp: (() { final guardedValue = map['timestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      timestamp: pulumi.decodeOptionalInput(
+        map['timestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

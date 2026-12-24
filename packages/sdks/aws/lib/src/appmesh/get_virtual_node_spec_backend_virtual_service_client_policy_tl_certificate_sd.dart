@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd {
+class const GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd({
   /// Name of the secret for a virtual node's TLS Secret Discovery Service validation context trust.
-  final pulumi.Input<String> secretName;
-
-  /// Creates a new [GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd].
-  /// [secretName] Name of the secret for a virtual node's TLS Secret Discovery Service validation context trust.
-  const GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd({
-    required this.secretName,
-  });
-
+  required final pulumi.Input<String> secretName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretName': secretName,
-    };
+    return <String, dynamic>{'secretName': secretName};
   }
 
-  factory GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecBackendVirtualServiceClientPolicyTlCertificateSd(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
     );
   }
 }

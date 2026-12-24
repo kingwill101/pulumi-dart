@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_args.dart';
 import 'stream_backfill_all.dart';
 import 'stream_destination_config.dart';
@@ -10806,13 +10807,17 @@ class Stream extends pulumi.CustomResource {
   /// Backfill strategy to automatically backfill the Stream's objects. Specific objects can be excluded.
   /// Structure is documented below.
   late final pulumi.Output<StreamBackfillAll?> backfillAll;
+
   /// Backfill strategy to disable automatic backfill for the Stream's objects.
   late final pulumi.Output<Map<String, dynamic>?> backfillNone;
+
   /// Create the stream without validating it.
   late final pulumi.Output<bool?> createWithoutValidation;
+
   /// A reference to a KMS encryption key. If provided, it will be used to encrypt the data. If left blank, data
   /// will be encrypted using an internal Stream-specific encryption key provisioned through KMS.
   late final pulumi.Output<String?> customerManagedEncryptionKey;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -10820,40 +10825,53 @@ class Stream extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Desired state of the Stream. Set this field to `RUNNING` to start the stream,
   /// `NOT_STARTED` to create the stream without starting and `PAUSED` to pause
   /// the stream from a `RUNNING` state.
   /// Possible values: NOT_STARTED, RUNNING, PAUSED. Default: NOT_STARTED
   late final pulumi.Output<String?> desiredState;
+
   /// Destination connection profile configuration.
   /// Structure is documented below.
   late final pulumi.Output<StreamDestinationConfig> destinationConfig;
+
   /// Display name.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The name of the location this stream is located in.
   late final pulumi.Output<String> location;
+
   /// The stream's name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Rule sets to apply to the stream.
   /// Structure is documented below.
   late final pulumi.Output<List<StreamRuleSet>?> ruleSets;
+
   /// Source connection profile configuration.
   /// Structure is documented below.
   late final pulumi.Output<StreamSourceConfig> sourceConfig;
+
   /// The state of the stream.
   late final pulumi.Output<String> state;
+
   /// The stream identifier.
   late final pulumi.Output<String> streamId;
 
@@ -10861,33 +10879,70 @@ class Stream extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Stream]. {@macro pulumi_datastream_stream_stream_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Stream(
-    String name, {
-    StreamArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:datastream/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    backfillAll = registerOutput<StreamBackfillAll?>('backfillAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamBackfillAll.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Stream(String name, {StreamArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:datastream/stream:Stream',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
+    backfillAll = registerOutput<StreamBackfillAll?>(
+      'backfillAll',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamBackfillAll.fromMap),
+    );
     backfillNone = registerOutput<Map<String, dynamic>?>('backfillNone');
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
-    customerManagedEncryptionKey = registerOutput<String?>('customerManagedEncryptionKey');
+    customerManagedEncryptionKey = registerOutput<String?>(
+      'customerManagedEncryptionKey',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
-    destinationConfig = registerOutput<StreamDestinationConfig>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfig = registerOutput<StreamDestinationConfig>(
+      'destinationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDestinationConfig.fromMap),
+    );
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ruleSets = registerOutput<List<StreamRuleSet>?>('ruleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamRuleSet>(guardedValue, (value) => StreamRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceConfig = registerOutput<StreamSourceConfig>('sourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ruleSets = registerOutput<List<StreamRuleSet>?>(
+      'ruleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StreamRuleSet.fromMap),
+      ),
+    );
+    sourceConfig = registerOutput<StreamSourceConfig>(
+      'sourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamSourceConfig.fromMap),
+    );
     state = registerOutput<String>('state');
     streamId = registerOutput<String>('streamId');
   }
@@ -10911,27 +10966,67 @@ class Stream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datastream/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backfillAll = registerOutput<StreamBackfillAll?>('backfillAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamBackfillAll.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:datastream/stream:Stream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backfillAll = registerOutput<StreamBackfillAll?>(
+      'backfillAll',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamBackfillAll.fromMap),
+    );
     backfillNone = registerOutput<Map<String, dynamic>?>('backfillNone');
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
-    customerManagedEncryptionKey = registerOutput<String?>('customerManagedEncryptionKey');
+    customerManagedEncryptionKey = registerOutput<String?>(
+      'customerManagedEncryptionKey',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
-    destinationConfig = registerOutput<StreamDestinationConfig>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfig = registerOutput<StreamDestinationConfig>(
+      'destinationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDestinationConfig.fromMap),
+    );
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ruleSets = registerOutput<List<StreamRuleSet>?>('ruleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamRuleSet>(guardedValue, (value) => StreamRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceConfig = registerOutput<StreamSourceConfig>('sourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ruleSets = registerOutput<List<StreamRuleSet>?>(
+      'ruleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StreamRuleSet.fromMap),
+      ),
+    );
+    sourceConfig = registerOutput<StreamSourceConfig>(
+      'sourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamSourceConfig.fromMap),
+    );
     this.state = registerOutput<String>('state');
     streamId = registerOutput<String>('streamId');
   }
@@ -10943,25 +11038,65 @@ class Stream extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    backfillAll = registerOutput<StreamBackfillAll?>('backfillAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamBackfillAll.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backfillAll = registerOutput<StreamBackfillAll?>(
+      'backfillAll',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamBackfillAll.fromMap),
+    );
     backfillNone = registerOutput<Map<String, dynamic>?>('backfillNone');
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
-    customerManagedEncryptionKey = registerOutput<String?>('customerManagedEncryptionKey');
+    customerManagedEncryptionKey = registerOutput<String?>(
+      'customerManagedEncryptionKey',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
-    destinationConfig = registerOutput<StreamDestinationConfig>('destinationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDestinationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfig = registerOutput<StreamDestinationConfig>(
+      'destinationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDestinationConfig.fromMap),
+    );
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ruleSets = registerOutput<List<StreamRuleSet>?>('ruleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamRuleSet>(guardedValue, (value) => StreamRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceConfig = registerOutput<StreamSourceConfig>('sourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ruleSets = registerOutput<List<StreamRuleSet>?>(
+      'ruleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StreamRuleSet.fromMap),
+      ),
+    );
+    sourceConfig = registerOutput<StreamSourceConfig>(
+      'sourceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamSourceConfig.fromMap),
+    );
     state = registerOutput<String>('state');
     streamId = registerOutput<String>('streamId');
   }

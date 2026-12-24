@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_adbs_character_sets_args.dart';
 import 'get_adbs_character_sets_result.dart';
 import 'get_adbs_national_character_sets_args.dart';
@@ -180,11 +181,13 @@ pulumi.Output<GetAdbsCharacterSetsResult> getAdbsCharacterSetsOutput(
   GetAdbsCharacterSetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAdbsCharacterSets:getAdbsCharacterSets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdbsCharacterSetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAdbsCharacterSets:getAdbsCharacterSets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdbsCharacterSetsResult.fromMap);
 }
 
 /// Gets a list of supported national character sets.
@@ -331,15 +334,18 @@ Future<GetAdbsNationalCharacterSetsResult> getAdbsNationalCharacterSets(
   return GetAdbsNationalCharacterSetsResult.fromMap(result);
 }
 
-pulumi.Output<GetAdbsNationalCharacterSetsResult> getAdbsNationalCharacterSetsOutput(
+pulumi.Output<GetAdbsNationalCharacterSetsResult>
+getAdbsNationalCharacterSetsOutput(
   GetAdbsNationalCharacterSetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAdbsNationalCharacterSets:getAdbsNationalCharacterSets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdbsNationalCharacterSetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAdbsNationalCharacterSets:getAdbsNationalCharacterSets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdbsNationalCharacterSetsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Autonomous Database.
@@ -493,11 +499,13 @@ pulumi.Output<GetAutonomousDatabaseResult> getAutonomousDatabaseOutput(
   GetAutonomousDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAutonomousDatabase:getAutonomousDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutonomousDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAutonomousDatabase:getAutonomousDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutonomousDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about existing Autonomous Database Backups.
@@ -626,15 +634,18 @@ Future<GetAutonomousDatabaseBackupResult> getAutonomousDatabaseBackup(
   return GetAutonomousDatabaseBackupResult.fromMap(result);
 }
 
-pulumi.Output<GetAutonomousDatabaseBackupResult> getAutonomousDatabaseBackupOutput(
+pulumi.Output<GetAutonomousDatabaseBackupResult>
+getAutonomousDatabaseBackupOutput(
   GetAutonomousDatabaseBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAutonomousDatabaseBackup:getAutonomousDatabaseBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutonomousDatabaseBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAutonomousDatabaseBackup:getAutonomousDatabaseBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutonomousDatabaseBackupResult.fromMap);
 }
 
 /// Use this data source to access information about existing Autonomous Database Backups.
@@ -763,15 +774,18 @@ Future<GetAutonomousDatabaseBackupsResult> getAutonomousDatabaseBackups(
   return GetAutonomousDatabaseBackupsResult.fromMap(result);
 }
 
-pulumi.Output<GetAutonomousDatabaseBackupsResult> getAutonomousDatabaseBackupsOutput(
+pulumi.Output<GetAutonomousDatabaseBackupsResult>
+getAutonomousDatabaseBackupsOutput(
   GetAutonomousDatabaseBackupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAutonomousDatabaseBackups:getAutonomousDatabaseBackups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutonomousDatabaseBackupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAutonomousDatabaseBackups:getAutonomousDatabaseBackups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutonomousDatabaseBackupsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing autonomous database clone from backup.
@@ -908,7 +922,8 @@ pulumi.Output<GetAutonomousDatabaseBackupsResult> getAutonomousDatabaseBackupsOu
 /// * `Oracle.Database` - 2025-09-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_oracle_get_autonomous_database_clone_from_backup_get_autonomous_database_clone_from_backup_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAutonomousDatabaseCloneFromBackupResult> getAutonomousDatabaseCloneFromBackup(
+Future<GetAutonomousDatabaseCloneFromBackupResult>
+getAutonomousDatabaseCloneFromBackup(
   GetAutonomousDatabaseCloneFromBackupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -921,15 +936,18 @@ Future<GetAutonomousDatabaseCloneFromBackupResult> getAutonomousDatabaseCloneFro
   return GetAutonomousDatabaseCloneFromBackupResult.fromMap(result);
 }
 
-pulumi.Output<GetAutonomousDatabaseCloneFromBackupResult> getAutonomousDatabaseCloneFromBackupOutput(
+pulumi.Output<GetAutonomousDatabaseCloneFromBackupResult>
+getAutonomousDatabaseCloneFromBackupOutput(
   GetAutonomousDatabaseCloneFromBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAutonomousDatabaseCloneFromBackup:getAutonomousDatabaseCloneFromBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutonomousDatabaseCloneFromBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAutonomousDatabaseCloneFromBackup:getAutonomousDatabaseCloneFromBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutonomousDatabaseCloneFromBackupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing autonomous database clone from database.
@@ -1066,7 +1084,8 @@ pulumi.Output<GetAutonomousDatabaseCloneFromBackupResult> getAutonomousDatabaseC
 /// * `Oracle.Database` - 2025-09-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_oracle_get_autonomous_database_clone_from_database_get_autonomous_database_clone_from_database_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAutonomousDatabaseCloneFromDatabaseResult> getAutonomousDatabaseCloneFromDatabase(
+Future<GetAutonomousDatabaseCloneFromDatabaseResult>
+getAutonomousDatabaseCloneFromDatabase(
   GetAutonomousDatabaseCloneFromDatabaseArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1079,15 +1098,18 @@ Future<GetAutonomousDatabaseCloneFromDatabaseResult> getAutonomousDatabaseCloneF
   return GetAutonomousDatabaseCloneFromDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetAutonomousDatabaseCloneFromDatabaseResult> getAutonomousDatabaseCloneFromDatabaseOutput(
+pulumi.Output<GetAutonomousDatabaseCloneFromDatabaseResult>
+getAutonomousDatabaseCloneFromDatabaseOutput(
   GetAutonomousDatabaseCloneFromDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getAutonomousDatabaseCloneFromDatabase:getAutonomousDatabaseCloneFromDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutonomousDatabaseCloneFromDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getAutonomousDatabaseCloneFromDatabase:getAutonomousDatabaseCloneFromDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutonomousDatabaseCloneFromDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Cloud VM Cluster.
@@ -1241,11 +1263,13 @@ pulumi.Output<GetCloudVmClusterResult> getCloudVmClusterOutput(
   GetCloudVmClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getCloudVmCluster:getCloudVmCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudVmClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getCloudVmCluster:getCloudVmCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudVmClusterResult.fromMap);
 }
 
 /// Use this data source to access information about existing Oracle Database Systems Versions.
@@ -1392,11 +1416,13 @@ pulumi.Output<GetDatabaseSystemVersionsResult> getDatabaseSystemVersionsOutput(
   GetDatabaseSystemVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getDatabaseSystemVersions:getDatabaseSystemVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseSystemVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getDatabaseSystemVersions:getDatabaseSystemVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseSystemVersionsResult.fromMap);
 }
 
 /// Lists the database nodes for the specified Cloud VM Cluster.
@@ -1547,11 +1573,13 @@ pulumi.Output<GetDbNodesResult> getDbNodesOutput(
   GetDbNodesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getDbNodes:getDbNodes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDbNodesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getDbNodes:getDbNodes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDbNodesResult.fromMap);
 }
 
 /// Use this data source to access information about existing DB Servers.
@@ -1705,11 +1733,13 @@ pulumi.Output<GetDbServersResult> getDbServersOutput(
   GetDbServersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getDbServers:getDbServers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDbServersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getDbServers:getDbServers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDbServersResult.fromMap);
 }
 
 /// This data source provides the list of DB System Shapes in Oracle Cloud Infrastructure Database service.
@@ -1869,11 +1899,13 @@ pulumi.Output<GetDbSystemShapesResult> getDbSystemShapesOutput(
   GetDbSystemShapesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getDbSystemShapes:getDbSystemShapes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDbSystemShapesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getDbSystemShapes:getDbSystemShapes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDbSystemShapesResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Cloud Exadata Infrastructure.
@@ -2027,11 +2059,13 @@ pulumi.Output<GetExadataInfrastructureResult> getExadataInfrastructureOutput(
   GetExadataInfrastructureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getExadataInfrastructure:getExadataInfrastructure',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExadataInfrastructureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getExadataInfrastructure:getExadataInfrastructure',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExadataInfrastructureResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Exadata Database Storage Vault
@@ -2181,15 +2215,18 @@ Future<GetExascaleDatabaseStorageVaultResult> getExascaleDatabaseStorageVault(
   return GetExascaleDatabaseStorageVaultResult.fromMap(result);
 }
 
-pulumi.Output<GetExascaleDatabaseStorageVaultResult> getExascaleDatabaseStorageVaultOutput(
+pulumi.Output<GetExascaleDatabaseStorageVaultResult>
+getExascaleDatabaseStorageVaultOutput(
   GetExascaleDatabaseStorageVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getExascaleDatabaseStorageVault:getExascaleDatabaseStorageVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExascaleDatabaseStorageVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getExascaleDatabaseStorageVault:getExascaleDatabaseStorageVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExascaleDatabaseStorageVaultResult.fromMap);
 }
 
 /// This data source provides the list of GI Versions in Oracle Cloud Infrastructure Database service.
@@ -2356,11 +2393,13 @@ pulumi.Output<GetGiVersionsResult> getGiVersionsOutput(
   GetGiVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getGiVersions:getGiVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGiVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getGiVersions:getGiVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGiVersionsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Oracle Resource Anchor.
@@ -2514,9 +2553,11 @@ pulumi.Output<GetResourceAnchorResult> getResourceAnchorOutput(
   GetResourceAnchorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:oracle/getResourceAnchor:getResourceAnchor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceAnchorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:oracle/getResourceAnchor:getResourceAnchor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceAnchorResult.fromMap);
 }

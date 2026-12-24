@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_peer_advertised_ip_range.dart';
 import 'router_peer_bfd.dart';
 import 'router_peer_custom_learned_ip_range.dart';
@@ -10,12 +11,13 @@ import 'router_peer_md5_authentication_key.dart';
 /// The set of arguments for RouterPeer.
 /// {@endtemplate}
 /// {@macro pulumi_compute_router_peer_router_peer_args_doc}
-class RouterPeerArgs {
+class const RouterPeerArgs({
   /// User-specified flag to indicate which mode to use for advertisement.
   /// Valid values of this enum field are: `DEFAULT`, `CUSTOM`
   /// Default value is `DEFAULT`.
   /// Possible values are: `DEFAULT`, `CUSTOM`.
-  final pulumi.Input<String?>? advertiseMode;
+  final pulumi.Input<String?>? advertiseMode,
+
   /// User-specified list of prefix groups to advertise in custom
   /// mode, which currently supports the following option:
   /// * `ALL_SUBNETS`: Advertises all of the router's own VPC subnets.
@@ -26,183 +28,175 @@ class RouterPeerArgs {
   /// and overrides the list defined for the router (in the "bgp" message).
   /// These groups are advertised in addition to any specified prefixes.
   /// Leave this field blank to advertise no custom groups.
-  final pulumi.Input<List<String>?>? advertisedGroups;
+  final pulumi.Input<List<String>?>? advertisedGroups,
+
   /// User-specified list of individual IP ranges to advertise in
   /// custom mode. This field can only be populated if advertiseMode
   /// is `CUSTOM` and is advertised to all peers of the router. These IP
   /// ranges will be advertised in addition to any specified groups.
   /// Leave this field blank to advertise no custom IP ranges.
   /// Structure is documented below.
-  final pulumi.Input<List<RouterPeerAdvertisedIpRange>?>? advertisedIpRanges;
+  final pulumi.Input<List<RouterPeerAdvertisedIpRange>?>? advertisedIpRanges,
+
   /// The priority of routes advertised to this BGP peer.
   /// Where there is more than one matching route of maximum
   /// length, the routes with the lowest priority value win.
-  final pulumi.Input<int?>? advertisedRoutePriority;
+  final pulumi.Input<int?>? advertisedRoutePriority,
+
   /// BFD configuration for the BGP peering.
   /// Structure is documented below.
-  final pulumi.Input<RouterPeerBfd?>? bfd;
+  final pulumi.Input<RouterPeerBfd?>? bfd,
+
   /// The custom learned route IP address range. Must be a valid CIDR-formatted prefix.
   /// If an IP address is provided without a subnet mask, it is interpreted as, for IPv4,
   /// a /32 singular IP address range, and, for IPv6, /128.
   /// Structure is documented below.
-  final pulumi.Input<List<RouterPeerCustomLearnedIpRange>?>? customLearnedIpRanges;
+  final pulumi.Input<List<RouterPeerCustomLearnedIpRange>?>?
+  customLearnedIpRanges,
+
   /// The user-defined custom learned route priority for a BGP session.
   /// This value is applied to all custom learned route ranges for the session.
   /// You can choose a value from 0 to 65335. If you don't provide a value,
   /// Google Cloud assigns a priority of 100 to the ranges.
-  final pulumi.Input<int?>? customLearnedRoutePriority;
+  final pulumi.Input<int?>? customLearnedRoutePriority,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The status of the BGP peer connection. If set to false, any active session
   /// with the peer is terminated and all associated routing information is removed.
   /// If set to true, the peer connection can be established with routing information.
   /// The default is true.
-  final pulumi.Input<bool?>? enable;
+  final pulumi.Input<bool?>? enable,
+
   /// Enable IPv4 traffic over BGP Peer. It is enabled by default if the peerIpAddress is version 4.
-  final pulumi.Input<bool?>? enableIpv4;
+  final pulumi.Input<bool?>? enableIpv4,
+
   /// Enable IPv6 traffic over BGP Peer. If not specified, it is disabled by default.
-  final pulumi.Input<bool?>? enableIpv6;
+  final pulumi.Input<bool?>? enableIpv6,
+
   /// (Optional, Beta)
   /// routers.list of export policies applied to this peer, in the order they must be evaluated.
   /// The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_EXPORT type.
-  final pulumi.Input<List<String>?>? exportPolicies;
+  final pulumi.Input<List<String>?>? exportPolicies,
+
   /// (Optional, Beta)
   /// routers.list of import policies applied to this peer, in the order they must be evaluated.
   /// The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_IMPORT type.
-  final pulumi.Input<List<String>?>? importPolicies;
+  final pulumi.Input<List<String>?>? importPolicies,
+
   /// Name of the interface the BGP peer is associated with.
-  final pulumi.Input<String> interface;
+  required final pulumi.Input<String> interface,
+
   /// IP address of the interface inside Google Cloud Platform.
   /// Only IPv4 is supported.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// IPv4 address of the interface inside Google Cloud Platform.
-  final pulumi.Input<String?>? ipv4NexthopAddress;
+  final pulumi.Input<String?>? ipv4NexthopAddress,
+
   /// IPv6 address of the interface inside Google Cloud Platform.
   /// The address must be in the range 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64.
   /// If you do not specify the next hop addresses, Google Cloud automatically
   /// assigns unused addresses from the 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64 range for you.
-  final pulumi.Input<String?>? ipv6NexthopAddress;
+  final pulumi.Input<String?>? ipv6NexthopAddress,
+
   /// Configuration for MD5 authentication on the BGP session.
   /// Structure is documented below.
-  final pulumi.Input<RouterPeerMd5AuthenticationKey?>? md5AuthenticationKey;
+  final pulumi.Input<RouterPeerMd5AuthenticationKey?>? md5AuthenticationKey,
+
   /// Name of this BGP peer. The name must be 1-63 characters long,
   /// and comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?` which
   /// means the first character must be a lowercase letter, and all
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Peer BGP Autonomous System Number (ASN).
   /// Each BGP interface may use a different value.
-  final pulumi.Input<int> peerAsn;
+  required final pulumi.Input<int> peerAsn,
+
   /// IP address of the BGP interface outside Google Cloud Platform.
   /// Only IPv4 is supported. Required if `ipAddress` is set.
-  final pulumi.Input<String?>? peerIpAddress;
+  final pulumi.Input<String?>? peerIpAddress,
+
   /// IPv4 address of the BGP interface outside Google Cloud Platform.
-  final pulumi.Input<String?>? peerIpv4NexthopAddress;
+  final pulumi.Input<String?>? peerIpv4NexthopAddress,
+
   /// IPv6 address of the BGP interface outside Google Cloud Platform.
   /// The address must be in the range 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64.
   /// If you do not specify the next hop addresses, Google Cloud automatically
   /// assigns unused addresses from the 2600:2d00:0:2::/64 or 2600:2d00:0:3::/64 range for you.
-  final pulumi.Input<String?>? peerIpv6NexthopAddress;
+  final pulumi.Input<String?>? peerIpv6NexthopAddress,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Region where the router and BgpPeer reside.
   /// If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The name of the Cloud Router in which this BgpPeer will be configured.
   ///
   ///
   /// - - -
-  final pulumi.Input<String> router;
+  required final pulumi.Input<String> router,
+
   /// The URI of the VM instance that is used as third-party router appliances
   /// such as Next Gen Firewalls, Virtual Routers, or Router Appliances.
   /// The VM instance must be located in zones contained in the same region as
   /// this Cloud Router. The VM instance is the peer side of the BGP session.
-  final pulumi.Input<String?>? routerApplianceInstance;
+  final pulumi.Input<String?>? routerApplianceInstance,
+
   /// The user-defined zero-advertised-route-priority for a advertised-route-priority in BGP session.
   /// This value has to be set true to force the advertisedRoutePriority to be 0.
-  final pulumi.Input<bool?>? zeroAdvertisedRoutePriority;
+  final pulumi.Input<bool?>? zeroAdvertisedRoutePriority,
+
   /// The user-defined zero-custom-learned-route-priority for a custom-learned-route-priority in BGP session.
   /// This value has to be set true to force the customLearnedRoutePriority to be 0.
-  final pulumi.Input<bool?>? zeroCustomLearnedRoutePriority;
-
-  /// Creates a new [RouterPeerArgs].
-  /// [advertiseMode] User-specified flag to indicate which mode to use for advertisement.
-  /// [advertisedGroups] User-specified list of prefix groups to advertise in custom
-  /// [advertisedIpRanges] User-specified list of individual IP ranges to advertise in
-  /// [advertisedRoutePriority] The priority of routes advertised to this BGP peer.
-  /// [bfd] BFD configuration for the BGP peering.
-  /// [customLearnedIpRanges] The custom learned route IP address range. Must be a valid CIDR-formatted prefix.
-  /// [customLearnedRoutePriority] The user-defined custom learned route priority for a BGP session.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
-  /// [enable] The status of the BGP peer connection. If set to false, any active session
-  /// [enableIpv4] Enable IPv4 traffic over BGP Peer. It is enabled by default if the peerIpAddress is version 4.
-  /// [enableIpv6] Enable IPv6 traffic over BGP Peer. If not specified, it is disabled by default.
-  /// [exportPolicies] (Optional, Beta)
-  /// [importPolicies] (Optional, Beta)
-  /// [interface] Name of the interface the BGP peer is associated with.
-  /// [ipAddress] IP address of the interface inside Google Cloud Platform.
-  /// [ipv4NexthopAddress] IPv4 address of the interface inside Google Cloud Platform.
-  /// [ipv6NexthopAddress] IPv6 address of the interface inside Google Cloud Platform.
-  /// [md5AuthenticationKey] Configuration for MD5 authentication on the BGP session.
-  /// [name] Name of this BGP peer. The name must be 1-63 characters long,
-  /// [peerAsn] Peer BGP Autonomous System Number (ASN).
-  /// [peerIpAddress] IP address of the BGP interface outside Google Cloud Platform.
-  /// [peerIpv4NexthopAddress] IPv4 address of the BGP interface outside Google Cloud Platform.
-  /// [peerIpv6NexthopAddress] IPv6 address of the BGP interface outside Google Cloud Platform.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] Region where the router and BgpPeer reside.
-  /// [router] The name of the Cloud Router in which this BgpPeer will be configured.
-  /// [routerApplianceInstance] The URI of the VM instance that is used as third-party router appliances
-  /// [zeroAdvertisedRoutePriority] The user-defined zero-advertised-route-priority for a advertised-route-priority in BGP session.
-  /// [zeroCustomLearnedRoutePriority] The user-defined zero-custom-learned-route-priority for a custom-learned-route-priority in BGP session.
-  const RouterPeerArgs({
-    this.advertiseMode,
-    this.advertisedGroups,
-    this.advertisedIpRanges,
-    this.advertisedRoutePriority,
-    this.bfd,
-    this.customLearnedIpRanges,
-    this.customLearnedRoutePriority,
-    this.deletionPolicy,
-    this.enable,
-    this.enableIpv4,
-    this.enableIpv6,
-    this.exportPolicies,
-    this.importPolicies,
-    required this.interface,
-    this.ipAddress,
-    this.ipv4NexthopAddress,
-    this.ipv6NexthopAddress,
-    this.md5AuthenticationKey,
-    this.name,
-    required this.peerAsn,
-    this.peerIpAddress,
-    this.peerIpv4NexthopAddress,
-    this.peerIpv6NexthopAddress,
-    this.project,
-    this.region,
-    required this.router,
-    this.routerApplianceInstance,
-    this.zeroAdvertisedRoutePriority,
-    this.zeroCustomLearnedRoutePriority,
-  });
-
+  final pulumi.Input<bool?>? zeroCustomLearnedRoutePriority,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advertiseMode': ?advertiseMode,
       'advertisedGroups': ?advertisedGroups,
-      'advertisedIpRanges': ?pulumi.Input.mapOptionalInputValue<List<RouterPeerAdvertisedIpRange>, List<Map<String, dynamic>>>(advertisedIpRanges, (value) => pulumi.Input.encodeList<RouterPeerAdvertisedIpRange, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'advertisedIpRanges':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RouterPeerAdvertisedIpRange>,
+            List<Map<String, dynamic>>
+          >(
+            advertisedIpRanges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RouterPeerAdvertisedIpRange,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'advertisedRoutePriority': ?advertisedRoutePriority,
-      'bfd': ?pulumi.Input.mapOptionalInputValue<RouterPeerBfd, Map<String, dynamic>>(bfd, (value) => value.toMap()),
-      'customLearnedIpRanges': ?pulumi.Input.mapOptionalInputValue<List<RouterPeerCustomLearnedIpRange>, List<Map<String, dynamic>>>(customLearnedIpRanges, (value) => pulumi.Input.encodeList<RouterPeerCustomLearnedIpRange, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'bfd':
+          ?pulumi.Input.mapOptionalInputValue<
+            RouterPeerBfd,
+            Map<String, dynamic>
+          >(bfd, (value) => value.toMap()),
+      'customLearnedIpRanges':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RouterPeerCustomLearnedIpRange>,
+            List<Map<String, dynamic>>
+          >(
+            customLearnedIpRanges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RouterPeerCustomLearnedIpRange,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'customLearnedRoutePriority': ?customLearnedRoutePriority,
       'deletionPolicy': ?deletionPolicy,
       'enable': ?enable,
@@ -214,7 +208,11 @@ class RouterPeerArgs {
       'ipAddress': ?ipAddress,
       'ipv4NexthopAddress': ?ipv4NexthopAddress,
       'ipv6NexthopAddress': ?ipv6NexthopAddress,
-      'md5AuthenticationKey': ?pulumi.Input.mapOptionalInputValue<RouterPeerMd5AuthenticationKey, Map<String, dynamic>>(md5AuthenticationKey, (value) => value.toMap()),
+      'md5AuthenticationKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            RouterPeerMd5AuthenticationKey,
+            Map<String, dynamic>
+          >(md5AuthenticationKey, (value) => value.toMap()),
       'name': ?name,
       'peerAsn': peerAsn,
       'peerIpAddress': ?peerIpAddress,
@@ -229,37 +227,104 @@ class RouterPeerArgs {
     };
   }
 
-  factory RouterPeerArgs.fromMap(Map<String, dynamic> map) {
-    return RouterPeerArgs(
-      advertiseMode: (() { final guardedValue = map['advertiseMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      advertisedGroups: (() { final guardedValue = map['advertisedGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      advertisedIpRanges: (() { final guardedValue = map['advertisedIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RouterPeerAdvertisedIpRange>(guardedValue, (value) => RouterPeerAdvertisedIpRange.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      advertisedRoutePriority: (() { final guardedValue = map['advertisedRoutePriority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      bfd: (() { final guardedValue = map['bfd']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RouterPeerBfd.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      customLearnedIpRanges: (() { final guardedValue = map['customLearnedIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RouterPeerCustomLearnedIpRange>(guardedValue, (value) => RouterPeerCustomLearnedIpRange.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      customLearnedRoutePriority: (() { final guardedValue = map['customLearnedRoutePriority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableIpv4: (() { final guardedValue = map['enableIpv4']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableIpv6: (() { final guardedValue = map['enableIpv6']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      exportPolicies: (() { final guardedValue = map['exportPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      importPolicies: (() { final guardedValue = map['importPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      interface: pulumi.Input.fromValue(map['interface'] as String),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv4NexthopAddress: (() { final guardedValue = map['ipv4NexthopAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv6NexthopAddress: (() { final guardedValue = map['ipv6NexthopAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      md5AuthenticationKey: (() { final guardedValue = map['md5AuthenticationKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RouterPeerMd5AuthenticationKey.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerAsn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['peerAsn'])),
-      peerIpAddress: (() { final guardedValue = map['peerIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerIpv4NexthopAddress: (() { final guardedValue = map['peerIpv4NexthopAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerIpv6NexthopAddress: (() { final guardedValue = map['peerIpv6NexthopAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      router: pulumi.Input.fromValue(map['router'] as String),
-      routerApplianceInstance: (() { final guardedValue = map['routerApplianceInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zeroAdvertisedRoutePriority: (() { final guardedValue = map['zeroAdvertisedRoutePriority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zeroCustomLearnedRoutePriority: (() { final guardedValue = map['zeroCustomLearnedRoutePriority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advertiseMode: pulumi.decodeOptionalInput(
+        map['advertiseMode'],
+        pulumi.decodeString,
+      ),
+      advertisedGroups: pulumi.decodeOptionalInput(
+        map['advertisedGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      advertisedIpRanges: pulumi.decodeOptionalInput(
+        map['advertisedIpRanges'],
+        (value) =>
+            pulumi.decodeObjectList(value, RouterPeerAdvertisedIpRange.fromMap),
+      ),
+      advertisedRoutePriority: pulumi.decodeOptionalInput(
+        map['advertisedRoutePriority'],
+        pulumi.decodeInt,
+      ),
+      bfd: pulumi.decodeOptionalObjectInput(map['bfd'], RouterPeerBfd.fromMap),
+      customLearnedIpRanges: pulumi.decodeOptionalInput(
+        map['customLearnedIpRanges'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RouterPeerCustomLearnedIpRange.fromMap,
+        ),
+      ),
+      customLearnedRoutePriority: pulumi.decodeOptionalInput(
+        map['customLearnedRoutePriority'],
+        pulumi.decodeInt,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
+      enableIpv4: pulumi.decodeOptionalInput(
+        map['enableIpv4'],
+        pulumi.decodeBool,
+      ),
+      enableIpv6: pulumi.decodeOptionalInput(
+        map['enableIpv6'],
+        pulumi.decodeBool,
+      ),
+      exportPolicies: pulumi.decodeOptionalInput(
+        map['exportPolicies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      importPolicies: pulumi.decodeOptionalInput(
+        map['importPolicies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      interface: pulumi.decodeInput(map['interface'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      ipv4NexthopAddress: pulumi.decodeOptionalInput(
+        map['ipv4NexthopAddress'],
+        pulumi.decodeString,
+      ),
+      ipv6NexthopAddress: pulumi.decodeOptionalInput(
+        map['ipv6NexthopAddress'],
+        pulumi.decodeString,
+      ),
+      md5AuthenticationKey: pulumi.decodeOptionalObjectInput(
+        map['md5AuthenticationKey'],
+        RouterPeerMd5AuthenticationKey.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      peerAsn: pulumi.decodeInput(map['peerAsn'], pulumi.decodeInt),
+      peerIpAddress: pulumi.decodeOptionalInput(
+        map['peerIpAddress'],
+        pulumi.decodeString,
+      ),
+      peerIpv4NexthopAddress: pulumi.decodeOptionalInput(
+        map['peerIpv4NexthopAddress'],
+        pulumi.decodeString,
+      ),
+      peerIpv6NexthopAddress: pulumi.decodeOptionalInput(
+        map['peerIpv6NexthopAddress'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      router: pulumi.decodeInput(map['router'], pulumi.decodeString),
+      routerApplianceInstance: pulumi.decodeOptionalInput(
+        map['routerApplianceInstance'],
+        pulumi.decodeString,
+      ),
+      zeroAdvertisedRoutePriority: pulumi.decodeOptionalInput(
+        map['zeroAdvertisedRoutePriority'],
+        pulumi.decodeBool,
+      ),
+      zeroCustomLearnedRoutePriority: pulumi.decodeOptionalInput(
+        map['zeroCustomLearnedRoutePriority'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

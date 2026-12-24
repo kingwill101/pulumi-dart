@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listWebAppWorkflowsConnectionsSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_list_web_app_workflows_connections_slot_args_doc}
-class ListWebAppWorkflowsConnectionsSlotArgs {
+class const ListWebAppWorkflowsConnectionsSlotArgs({
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment slot. By default, this API returns the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [ListWebAppWorkflowsConnectionsSlotArgs].
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the deployment slot. By default, this API returns the production slot.
-  const ListWebAppWorkflowsConnectionsSlotArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class ListWebAppWorkflowsConnectionsSlotArgs {
     };
   }
 
-  factory ListWebAppWorkflowsConnectionsSlotArgs.fromMap(Map<String, dynamic> map) {
-    return ListWebAppWorkflowsConnectionsSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

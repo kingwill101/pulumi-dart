@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination {
+class const ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination({
   /// Reference ID for the destination.
-  final pulumi.Input<String> destinationRefId;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination].
-  /// [destinationRefId] Reference ID for the destination.
-  const ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination({
-    required this.destinationRefId,
-  });
-
+  required final pulumi.Input<String> destinationRefId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'destinationRefId': destinationRefId,
-    };
+    return <String, dynamic>{'destinationRefId': destinationRefId};
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputGroupSettingsFrameCaptureGroupSettingsDestination(
-      destinationRefId: pulumi.Input.fromValue(map['destinationRefId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationRefId: pulumi.decodeInput(
+        map['destinationRefId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

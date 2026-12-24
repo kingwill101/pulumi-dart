@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AdditionalWorkspacesPropertiesResponse {
   /// List of data types sent to workspace
   final pulumi.Input<List<String>?>? dataTypes;
+
   /// Workspace type.
   final pulumi.Input<String?>? type;
+
   /// Workspace resource id
   final pulumi.Input<String?>? workspace;
 
@@ -15,11 +17,8 @@ class AdditionalWorkspacesPropertiesResponse {
   /// [dataTypes] List of data types sent to workspace
   /// [type] Workspace type.
   /// [workspace] Workspace resource id
-  AdditionalWorkspacesPropertiesResponse({
-    this.dataTypes,
-    pulumi.Input<String?>? type,
-    this.workspace,
-  }) : type = type ?? pulumi.Input.fromValue('Sentinel');
+  new({this.dataTypes, pulumi.Input<String?>? type, this.workspace})
+    : type = type ?? pulumi.Input.fromValue('Sentinel');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +28,17 @@ class AdditionalWorkspacesPropertiesResponse {
     };
   }
 
-  factory AdditionalWorkspacesPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AdditionalWorkspacesPropertiesResponse(
-      dataTypes: (() { final guardedValue = map['dataTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspace: (() { final guardedValue = map['workspace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataTypes: pulumi.decodeOptionalInput(
+        map['dataTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      workspace: pulumi.decodeOptionalInput(
+        map['workspace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

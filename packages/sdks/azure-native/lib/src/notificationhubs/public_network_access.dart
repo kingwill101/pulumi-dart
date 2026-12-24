@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of public network access.
-enum PublicNetworkAccess implements pulumi.PulumiEnum<String> {
+enum PublicNetworkAccess(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const PublicNetworkAccess(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PublicNetworkAccess fromValue(String value) {
-    for (final item in PublicNetworkAccess.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PublicNetworkAccess value: $value');
-  }
+  static PublicNetworkAccess fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown PublicNetworkAccess value: $value'),
+  };
 }

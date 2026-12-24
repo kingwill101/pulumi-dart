@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Volume Snapshot Properties
-class VolumeSnapshotPropertiesResponse {
+class const VolumeSnapshotPropertiesResponse({
   /// Snapshot Policy ResourceId
-  final pulumi.Input<String?>? snapshotPolicyId;
-
-  /// Creates a new [VolumeSnapshotPropertiesResponse].
-  /// [snapshotPolicyId] Snapshot Policy ResourceId
-  const VolumeSnapshotPropertiesResponse({
-    this.snapshotPolicyId,
-  });
-
+  final pulumi.Input<String?>? snapshotPolicyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'snapshotPolicyId': ?snapshotPolicyId,
-    };
+    return <String, dynamic>{'snapshotPolicyId': ?snapshotPolicyId};
   }
 
-  factory VolumeSnapshotPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VolumeSnapshotPropertiesResponse(
-      snapshotPolicyId: (() { final guardedValue = map['snapshotPolicyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      snapshotPolicyId: pulumi.decodeOptionalInput(
+        map['snapshotPolicyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

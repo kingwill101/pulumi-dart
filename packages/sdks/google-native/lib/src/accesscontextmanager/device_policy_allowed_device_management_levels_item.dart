@@ -1,21 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum DevicePolicyAllowedDeviceManagementLevelsItem implements pulumi.PulumiEnum<String> {
+enum DevicePolicyAllowedDeviceManagementLevelsItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   managementUnspecified("MANAGEMENT_UNSPECIFIED"),
   none("NONE"),
   basic("BASIC"),
   complete("COMPLETE");
 
-  const DevicePolicyAllowedDeviceManagementLevelsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DevicePolicyAllowedDeviceManagementLevelsItem fromValue(String value) {
-    for (final item in DevicePolicyAllowedDeviceManagementLevelsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DevicePolicyAllowedDeviceManagementLevelsItem value: $value');
-  }
+  static DevicePolicyAllowedDeviceManagementLevelsItem fromValue(
+    String value,
+  ) => switch (value) {
+    "MANAGEMENT_UNSPECIFIED" => .managementUnspecified,
+    "NONE" => .none,
+    "BASIC" => .basic,
+    "COMPLETE" => .complete,
+    _ => throw ArgumentError(
+      'Unknown DevicePolicyAllowedDeviceManagementLevelsItem value: $value',
+    ),
+  };
 }

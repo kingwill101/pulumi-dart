@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_permissions_args.dart';
 import 'custom_permissions_capabilities.dart';
 import 'custom_permissions_state.dart';
@@ -150,18 +151,24 @@ import 'custom_permissions_state.dart';
 class CustomPermissions extends pulumi.CustomResource {
   /// ARN of the custom permissions profile.
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Actions to include in the custom permissions profile. See `capabilities` Block.
   late final pulumi.Output<CustomPermissionsCapabilities> capabilities;
+
   /// Custom permissions profile name.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> customPermissionsName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -174,18 +181,36 @@ class CustomPermissions extends pulumi.CustomResource {
     CustomPermissionsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/customPermissions:CustomPermissions',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/customPermissions:CustomPermissions',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    capabilities = registerOutput<CustomPermissionsCapabilities>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPermissionsCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<CustomPermissionsCapabilities>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomPermissionsCapabilities.fromMap,
+      ),
+    );
     customPermissionsName = registerOutput<String>('customPermissionsName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CustomPermissions] resource's state with the given [name] and [id].
@@ -207,18 +232,36 @@ class CustomPermissions extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/customPermissions:CustomPermissions',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/customPermissions:CustomPermissions',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    capabilities = registerOutput<CustomPermissionsCapabilities>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPermissionsCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<CustomPermissionsCapabilities>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomPermissionsCapabilities.fromMap,
+      ),
+    );
     customPermissionsName = registerOutput<String>('customPermissionsName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomPermissions] resource.
@@ -232,10 +275,28 @@ class CustomPermissions extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
-    capabilities = registerOutput<CustomPermissionsCapabilities>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomPermissionsCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<CustomPermissionsCapabilities>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomPermissionsCapabilities.fromMap,
+      ),
+    );
     customPermissionsName = registerOutput<String>('customPermissionsName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConsole.
 /// {@endtemplate}
 /// {@macro pulumi_portal_get_console_args_doc}
-class GetConsoleArgs {
+class const GetConsoleArgs({
   /// The name of the console
-  final pulumi.Input<String> consoleName;
-
-  /// Creates a new [GetConsoleArgs].
-  /// [consoleName] The name of the console
-  const GetConsoleArgs({
-    required this.consoleName,
-  });
-
+  required final pulumi.Input<String> consoleName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'consoleName': consoleName,
-    };
+    return <String, dynamic>{'consoleName': consoleName};
   }
 
-  factory GetConsoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetConsoleArgs(
-      consoleName: pulumi.Input.fromValue(map['consoleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consoleName: pulumi.decodeInput(map['consoleName'], pulumi.decodeString),
     );
   }
 }

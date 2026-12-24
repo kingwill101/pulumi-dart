@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_policy_args.dart';
 import 'role_policy_state.dart';
 
@@ -346,13 +347,16 @@ class RolePolicy extends pulumi.CustomResource {
   /// The name of the role policy.
   /// If omitted, the provider will assign a random, unique name.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix.
   /// Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// The inline policy document.
   /// This is a JSON formatted string.
   /// For more information about building IAM policy documents with Pulumi, see the AWS IAM Policy Document Guide
   late final pulumi.Output<String> policy;
+
   /// The name of the IAM role to attach to the policy.
   late final pulumi.Output<String> role;
 
@@ -365,11 +369,11 @@ class RolePolicy extends pulumi.CustomResource {
     RolePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/rolePolicy:RolePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/rolePolicy:RolePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     policy = registerOutput<String>('policy');
@@ -395,11 +399,11 @@ class RolePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/rolePolicy:RolePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/rolePolicy:RolePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     policy = registerOutput<String>('policy');
@@ -415,7 +419,7 @@ class RolePolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     policy = registerOutput<String>('policy');
     role = registerOutput<String>('role');

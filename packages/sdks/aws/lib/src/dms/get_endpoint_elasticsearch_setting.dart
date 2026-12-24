@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointElasticsearchSetting {
-  final pulumi.Input<String> endpointUri;
-  final pulumi.Input<int> errorRetryDuration;
-  final pulumi.Input<int> fullLoadErrorPercentage;
-  final pulumi.Input<String> serviceAccessRoleArn;
-
-  /// Creates a new [GetEndpointElasticsearchSetting].
-  /// [endpointUri] Required.
-  /// [errorRetryDuration] Required.
-  /// [fullLoadErrorPercentage] Required.
-  /// [serviceAccessRoleArn] Required.
-  const GetEndpointElasticsearchSetting({
-    required this.endpointUri,
-    required this.errorRetryDuration,
-    required this.fullLoadErrorPercentage,
-    required this.serviceAccessRoleArn,
-  });
-
+class const GetEndpointElasticsearchSetting({
+  required final pulumi.Input<String> endpointUri,
+  required final pulumi.Input<int> errorRetryDuration,
+  required final pulumi.Input<int> fullLoadErrorPercentage,
+  required final pulumi.Input<String> serviceAccessRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointUri': endpointUri,
@@ -29,12 +17,21 @@ class GetEndpointElasticsearchSetting {
     };
   }
 
-  factory GetEndpointElasticsearchSetting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointElasticsearchSetting(
-      endpointUri: pulumi.Input.fromValue(map['endpointUri'] as String),
-      errorRetryDuration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['errorRetryDuration'])),
-      fullLoadErrorPercentage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fullLoadErrorPercentage'])),
-      serviceAccessRoleArn: pulumi.Input.fromValue(map['serviceAccessRoleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointUri: pulumi.decodeInput(map['endpointUri'], pulumi.decodeString),
+      errorRetryDuration: pulumi.decodeInput(
+        map['errorRetryDuration'],
+        pulumi.decodeInt,
+      ),
+      fullLoadErrorPercentage: pulumi.decodeInput(
+        map['fullLoadErrorPercentage'],
+        pulumi.decodeInt,
+      ),
+      serviceAccessRoleArn: pulumi.decodeInput(
+        map['serviceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

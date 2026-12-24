@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_appconfig_get_environment_get_environment_args_doc}
-class GetEnvironmentArgs {
+class const GetEnvironmentArgs({
   /// ID of the AppConfig Application to which this Environment belongs.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// ID of the AppConfig Environment.
-  final pulumi.Input<String> environmentId;
+  required final pulumi.Input<String> environmentId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags for the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetEnvironmentArgs].
-  /// [applicationId] ID of the AppConfig Application to which this Environment belongs.
-  /// [environmentId] ID of the AppConfig Environment.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags for the resource.
-  const GetEnvironmentArgs({
-    required this.applicationId,
-    required this.environmentId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -37,12 +28,21 @@ class GetEnvironmentArgs {
     };
   }
 
-  factory GetEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

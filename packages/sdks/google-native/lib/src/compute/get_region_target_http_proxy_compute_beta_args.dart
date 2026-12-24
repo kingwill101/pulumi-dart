@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionTargetHttpProxy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_target_http_proxy_compute_beta_args_doc}
-class GetRegionTargetHttpProxyComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> targetHttpProxy;
-
-  /// Creates a new [GetRegionTargetHttpProxyComputeBetaArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [targetHttpProxy] Required.
-  const GetRegionTargetHttpProxyComputeBetaArgs({
-    this.project,
-    required this.region,
-    required this.targetHttpProxy,
-  });
-
+class const GetRegionTargetHttpProxyComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> targetHttpProxy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetRegionTargetHttpProxyComputeBetaArgs {
     };
   }
 
-  factory GetRegionTargetHttpProxyComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionTargetHttpProxyComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      targetHttpProxy: pulumi.Input.fromValue(map['targetHttpProxy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      targetHttpProxy: pulumi.decodeInput(
+        map['targetHttpProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

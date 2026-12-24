@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_network_interface_configuration_response.dart';
 import 'container_network_interface_response.dart';
 import 'network_profile_args.dart';
@@ -232,22 +233,35 @@ import 'network_profile_args.dart';
 class NetworkProfile extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of chid container network interface configurations.
-  late final pulumi.Output<List<ContainerNetworkInterfaceConfigurationResponse>?> containerNetworkInterfaceConfigurations;
+  late final pulumi.Output<
+    List<ContainerNetworkInterfaceConfigurationResponse>?
+  >
+  containerNetworkInterfaceConfigurations;
+
   /// List of child container network interfaces.
-  late final pulumi.Output<List<ContainerNetworkInterfaceResponse>> containerNetworkInterfaces;
+  late final pulumi.Output<List<ContainerNetworkInterfaceResponse>>
+  containerNetworkInterfaces;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the network profile resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the network profile resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -260,20 +274,46 @@ class NetworkProfile extends pulumi.CustomResource {
     NetworkProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:NetworkProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    containerNetworkInterfaceConfigurations = registerOutput<List<ContainerNetworkInterfaceConfigurationResponse>?>('containerNetworkInterfaceConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkInterfaceConfigurationResponse>(guardedValue, (value) => ContainerNetworkInterfaceConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    containerNetworkInterfaces = registerOutput<List<ContainerNetworkInterfaceResponse>>('containerNetworkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkInterfaceResponse>(guardedValue, (value) => ContainerNetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    containerNetworkInterfaceConfigurations =
+        registerOutput<List<ContainerNetworkInterfaceConfigurationResponse>?>(
+          'containerNetworkInterfaceConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerNetworkInterfaceConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    containerNetworkInterfaces =
+        registerOutput<List<ContainerNetworkInterfaceResponse>>(
+          'containerNetworkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerNetworkInterfaceResponse.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -287,14 +327,40 @@ class NetworkProfile extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    containerNetworkInterfaceConfigurations = registerOutput<List<ContainerNetworkInterfaceConfigurationResponse>?>('containerNetworkInterfaceConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkInterfaceConfigurationResponse>(guardedValue, (value) => ContainerNetworkInterfaceConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    containerNetworkInterfaces = registerOutput<List<ContainerNetworkInterfaceResponse>>('containerNetworkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerNetworkInterfaceResponse>(guardedValue, (value) => ContainerNetworkInterfaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    containerNetworkInterfaceConfigurations =
+        registerOutput<List<ContainerNetworkInterfaceConfigurationResponse>?>(
+          'containerNetworkInterfaceConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerNetworkInterfaceConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    containerNetworkInterfaces =
+        registerOutput<List<ContainerNetworkInterfaceResponse>>(
+          'containerNetworkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerNetworkInterfaceResponse.fromMap,
+            ),
+          ),
+        );
     etag = registerOutput<String>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

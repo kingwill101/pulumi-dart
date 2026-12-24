@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a lab's announcement banner
-class LabAnnouncementPropertiesResponse {
+class const LabAnnouncementPropertiesResponse({
   /// Is the lab announcement active/enabled at this time?
-  final pulumi.Input<String?>? enabled;
+  final pulumi.Input<String?>? enabled,
+
   /// The time at which the announcement expires (null for never)
-  final pulumi.Input<String?>? expirationDate;
+  final pulumi.Input<String?>? expirationDate,
+
   /// Has this announcement expired?
-  final pulumi.Input<bool?>? expired;
+  final pulumi.Input<bool?>? expired,
+
   /// The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown.
-  final pulumi.Input<String?>? markdown;
+  final pulumi.Input<String?>? markdown,
+
   /// The provisioning status of the resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The plain text title for the lab announcement
-  final pulumi.Input<String?>? title;
+  final pulumi.Input<String?>? title,
+
   /// The unique immutable identifier of a resource (Guid).
-  final pulumi.Input<String> uniqueIdentifier;
-
-  /// Creates a new [LabAnnouncementPropertiesResponse].
-  /// [enabled] Is the lab announcement active/enabled at this time?
-  /// [expirationDate] The time at which the announcement expires (null for never)
-  /// [expired] Has this announcement expired?
-  /// [markdown] The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown.
-  /// [provisioningState] The provisioning status of the resource.
-  /// [title] The plain text title for the lab announcement
-  /// [uniqueIdentifier] The unique immutable identifier of a resource (Guid).
-  const LabAnnouncementPropertiesResponse({
-    this.enabled,
-    this.expirationDate,
-    this.expired,
-    this.markdown,
-    required this.provisioningState,
-    this.title,
-    required this.uniqueIdentifier,
-  });
-
+  required final pulumi.Input<String> uniqueIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -49,15 +37,27 @@ class LabAnnouncementPropertiesResponse {
     };
   }
 
-  factory LabAnnouncementPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LabAnnouncementPropertiesResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expired: (() { final guardedValue = map['expired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      markdown: (() { final guardedValue = map['markdown']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uniqueIdentifier: pulumi.Input.fromValue(map['uniqueIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeString),
+      expirationDate: pulumi.decodeOptionalInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      expired: pulumi.decodeOptionalInput(map['expired'], pulumi.decodeBool),
+      markdown: pulumi.decodeOptionalInput(
+        map['markdown'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
+      uniqueIdentifier: pulumi.decodeInput(
+        map['uniqueIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

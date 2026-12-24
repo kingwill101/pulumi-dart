@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomModelValidationMetric {
+class const GetCustomModelValidationMetric({
   /// Validation loss associated with the validator.
-  final pulumi.Input<double> validationLoss;
-
-  /// Creates a new [GetCustomModelValidationMetric].
-  /// [validationLoss] Validation loss associated with the validator.
-  const GetCustomModelValidationMetric({
-    required this.validationLoss,
-  });
-
+  required final pulumi.Input<double> validationLoss,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'validationLoss': validationLoss,
-    };
+    return <String, dynamic>{'validationLoss': validationLoss};
   }
 
-  factory GetCustomModelValidationMetric.fromMap(Map<String, dynamic> map) {
-    return GetCustomModelValidationMetric(
-      validationLoss: pulumi.Input.fromValue((map['validationLoss'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      validationLoss: pulumi.decodeInput(
+        map['validationLoss'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

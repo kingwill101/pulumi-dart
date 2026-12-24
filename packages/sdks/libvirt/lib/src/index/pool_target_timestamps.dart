@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolTargetTimestamps {
+class const PoolTargetTimestamps({
   /// Configures the last access time for the storage pool target.
-  final pulumi.Input<String> atime;
+  required final pulumi.Input<String> atime,
+
   /// Sets the last metadata change time for the storage pool target.
-  final pulumi.Input<String> ctime;
+  required final pulumi.Input<String> ctime,
+
   /// Specifies the last modification time for the storage pool target.
-  final pulumi.Input<String> mtime;
-
-  /// Creates a new [PoolTargetTimestamps].
-  /// [atime] Configures the last access time for the storage pool target.
-  /// [ctime] Sets the last metadata change time for the storage pool target.
-  /// [mtime] Specifies the last modification time for the storage pool target.
-  const PoolTargetTimestamps({
-    required this.atime,
-    required this.ctime,
-    required this.mtime,
-  });
-
+  required final pulumi.Input<String> mtime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'atime': atime,
-      'ctime': ctime,
-      'mtime': mtime,
-    };
+    return <String, dynamic>{'atime': atime, 'ctime': ctime, 'mtime': mtime};
   }
 
-  factory PoolTargetTimestamps.fromMap(Map<String, dynamic> map) {
-    return PoolTargetTimestamps(
-      atime: pulumi.Input.fromValue(map['atime'] as String),
-      ctime: pulumi.Input.fromValue(map['ctime'] as String),
-      mtime: pulumi.Input.fromValue(map['mtime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      atime: pulumi.decodeInput(map['atime'], pulumi.decodeString),
+      ctime: pulumi.decodeInput(map['ctime'], pulumi.decodeString),
+      mtime: pulumi.decodeInput(map['mtime'], pulumi.decodeString),
     );
   }
 }

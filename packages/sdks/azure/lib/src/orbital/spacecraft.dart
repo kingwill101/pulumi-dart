@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spacecraft_args.dart';
 import 'spacecraft_link.dart';
 import 'spacecraft_state.dart';
@@ -297,18 +298,25 @@ import 'spacecraft_state.dart';
 class Spacecraft extends pulumi.CustomResource {
   /// A `links` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<SpacecraftLink>> links;
+
   /// The location where the Spacecraft exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Spacecraft. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// NORAD ID of the Spacecraft.
   late final pulumi.Output<String> noradId;
+
   /// The name of the Resource Group where the Spacecraft exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Title of the two line elements (TLE).
   late final pulumi.Output<String> titleLine;
+
   /// A list of the two line elements (TLE), the first string being the first of the TLE, the second string being the second line of the TLE. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>> twoLineElements;
 
@@ -321,19 +329,37 @@ class Spacecraft extends pulumi.CustomResource {
     SpacecraftArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:orbital/spacecraft:Spacecraft',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    links = registerOutput<List<SpacecraftLink>>('links', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacecraftLink>(guardedValue, (value) => SpacecraftLink.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:orbital/spacecraft:Spacecraft',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    links = registerOutput<List<SpacecraftLink>>(
+      'links',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacecraftLink.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     noradId = registerOutput<String>('noradId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     titleLine = registerOutput<String>('titleLine');
-    twoLineElements = registerOutput<List<String>>('twoLineElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    twoLineElements = registerOutput<List<String>>(
+      'twoLineElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Spacecraft] resource's state with the given [name] and [id].
@@ -355,19 +381,37 @@ class Spacecraft extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:orbital/spacecraft:Spacecraft',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    links = registerOutput<List<SpacecraftLink>>('links', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacecraftLink>(guardedValue, (value) => SpacecraftLink.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:orbital/spacecraft:Spacecraft',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    links = registerOutput<List<SpacecraftLink>>(
+      'links',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacecraftLink.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     noradId = registerOutput<String>('noradId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     titleLine = registerOutput<String>('titleLine');
-    twoLineElements = registerOutput<List<String>>('twoLineElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    twoLineElements = registerOutput<List<String>>(
+      'twoLineElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Spacecraft] resource.
@@ -379,13 +423,31 @@ class Spacecraft extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    links = registerOutput<List<SpacecraftLink>>('links', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacecraftLink>(guardedValue, (value) => SpacecraftLink.fromMap((value as Map).cast<String, dynamic>())); });
+    links = registerOutput<List<SpacecraftLink>>(
+      'links',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacecraftLink.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     noradId = registerOutput<String>('noradId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     titleLine = registerOutput<String>('titleLine');
-    twoLineElements = registerOutput<List<String>>('twoLineElements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    twoLineElements = registerOutput<List<String>>(
+      'twoLineElements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

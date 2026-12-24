@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_configuration.dart';
 import 'cluster_service_connect_defaults.dart';
@@ -1058,20 +1059,28 @@ import 'cluster_state.dart';
 class Cluster extends pulumi.CustomResource {
   /// ARN that identifies the cluster.
   late final pulumi.Output<String> arn;
+
   /// Execute command configuration for the cluster. See `configuration` Block for details.
   late final pulumi.Output<ClusterConfiguration?> configuration;
+
   /// Name of the cluster (up to 255 letters, numbers, hyphens, and underscores)
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Default Service Connect namespace. See `serviceConnectDefaults` Block for details.
-  late final pulumi.Output<ClusterServiceConnectDefaults?> serviceConnectDefaults;
+  late final pulumi.Output<ClusterServiceConnectDefaults?>
+  serviceConnectDefaults;
+
   /// Configuration block(s) with cluster settings. For example, this can be used to enable CloudWatch Container Insights for a cluster. See `setting` Block for details.
   late final pulumi.Output<List<ClusterSetting>> settings;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1084,19 +1093,47 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ClusterConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<ClusterConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>('serviceConnectDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceConnectDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    settings = registerOutput<List<ClusterSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterSetting>(guardedValue, (value) => ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>(
+      'serviceConnectDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceConnectDefaults.fromMap,
+      ),
+    );
+    settings = registerOutput<List<ClusterSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterSetting.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -1118,19 +1155,47 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ClusterConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<ClusterConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>('serviceConnectDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceConnectDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    settings = registerOutput<List<ClusterSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterSetting>(guardedValue, (value) => ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>(
+      'serviceConnectDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceConnectDefaults.fromMap,
+      ),
+    );
+    settings = registerOutput<List<ClusterSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterSetting.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -1143,12 +1208,40 @@ class Cluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<ClusterConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    configuration = registerOutput<ClusterConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfiguration.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>('serviceConnectDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServiceConnectDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    settings = registerOutput<List<ClusterSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterSetting>(guardedValue, (value) => ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceConnectDefaults = registerOutput<ClusterServiceConnectDefaults?>(
+      'serviceConnectDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterServiceConnectDefaults.fromMap,
+      ),
+    );
+    settings = registerOutput<List<ClusterSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterSetting.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

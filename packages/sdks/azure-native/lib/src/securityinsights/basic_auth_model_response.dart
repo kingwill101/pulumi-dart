@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model for API authentication with basic flow - user name + password.
-class BasicAuthModelResponse {
+class const BasicAuthModelResponse({
   /// The password
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Type of paging
   /// Expected value is 'Basic'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The user name.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [BasicAuthModelResponse].
-  /// [password] The password
-  /// [type] Type of paging
-  /// [userName] The user name.
-  const BasicAuthModelResponse({
-    required this.password,
-    required this.type,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -30,11 +22,11 @@ class BasicAuthModelResponse {
     };
   }
 
-  factory BasicAuthModelResponse.fromMap(Map<String, dynamic> map) {
-    return BasicAuthModelResponse(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

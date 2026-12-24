@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The container type of the sessions.
-enum ContainerType implements pulumi.PulumiEnum<String> {
+enum ContainerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCustomContainer("CustomContainer"),
   valuePythonLTS("PythonLTS");
 
-  const ContainerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContainerType fromValue(String value) {
-    for (final item in ContainerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContainerType value: $value');
-  }
+  static ContainerType fromValue(String value) => switch (value) {
+    "CustomContainer" => .valueCustomContainer,
+    "PythonLTS" => .valuePythonLTS,
+    _ => throw ArgumentError('Unknown ContainerType value: $value'),
+  };
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LambdaFunctionAssociation resources.
-class LambdaFunctionAssociationState {
+class const LambdaFunctionAssociationState({
   /// ARN of the Lambda Function, omitting any version or alias qualifier.
-  final pulumi.Input<String?>? functionArn;
+  final pulumi.Input<String?>? functionArn,
+
   /// The identifier of the Amazon Connect instance. You can find the instanceId in the ARN of the instance.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [LambdaFunctionAssociationState].
-  /// [functionArn] ARN of the Lambda Function, omitting any version or alias qualifier.
-  /// [instanceId] The identifier of the Amazon Connect instance. You can find the instanceId in the ARN of the instance.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const LambdaFunctionAssociationState({
-    this.functionArn,
-    this.instanceId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionArn': ?functionArn,
@@ -29,11 +21,17 @@ class LambdaFunctionAssociationState {
     };
   }
 
-  factory LambdaFunctionAssociationState.fromMap(Map<String, dynamic> map) {
-    return LambdaFunctionAssociationState(
-      functionArn: (() { final guardedValue = map['functionArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionArn: pulumi.decodeOptionalInput(
+        map['functionArn'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

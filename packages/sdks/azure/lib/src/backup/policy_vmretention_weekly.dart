@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyVMRetentionWeekly {
+class const PolicyVMRetentionWeekly({
   /// The number of weekly backups to keep. Must be between `1` and `9999`
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// The weekday backups to retain. Must be one of `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` or `Saturday`.
-  final pulumi.Input<List<String>> weekdays;
-
-  /// Creates a new [PolicyVMRetentionWeekly].
-  /// [count] The number of weekly backups to keep. Must be between `1` and `9999`
-  /// [weekdays] The weekday backups to retain. Must be one of `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` or `Saturday`.
-  const PolicyVMRetentionWeekly({
-    required this.count,
-    required this.weekdays,
-  });
-
+  required final pulumi.Input<List<String>> weekdays,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'weekdays': weekdays,
-    };
+    return <String, dynamic>{'count': count, 'weekdays': weekdays};
   }
 
-  factory PolicyVMRetentionWeekly.fromMap(Map<String, dynamic> map) {
-    return PolicyVMRetentionWeekly(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      weekdays: pulumi.Input.fromValue((map['weekdays'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      weekdays: pulumi.decodeInput(
+        map['weekdays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

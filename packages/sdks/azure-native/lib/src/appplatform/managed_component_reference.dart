@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to the managed component like Config Server.
-class ManagedComponentReference {
+class const ManagedComponentReference({
   /// Resource Id of the managed component
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [ManagedComponentReference].
-  /// [resourceId] Resource Id of the managed component
-  const ManagedComponentReference({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory ManagedComponentReference.fromMap(Map<String, dynamic> map) {
-    return ManagedComponentReference(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

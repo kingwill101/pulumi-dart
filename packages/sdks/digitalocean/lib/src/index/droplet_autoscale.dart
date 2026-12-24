@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'droplet_autoscale_args.dart';
 import 'droplet_autoscale_config.dart';
 import 'droplet_autoscale_current_utilization.dart';
@@ -390,19 +391,26 @@ class DropletAutoscale extends pulumi.CustomResource {
   /// The configuration parameters for Droplet Autoscale pool, the supported arguments are
   /// documented below.
   late final pulumi.Output<DropletAutoscaleConfig> config;
+
   /// Created at timestamp for the Droplet Autoscale pool.
   late final pulumi.Output<String> createdAt;
+
   /// The current average resource utilization of the Droplet Autoscale pool, this attribute further
   /// embeds `memory` and `cpu` attributes to respectively report utilization data.
-  late final pulumi.Output<List<DropletAutoscaleCurrentUtilization>> currentUtilizations;
+  late final pulumi.Output<List<DropletAutoscaleCurrentUtilization>>
+  currentUtilizations;
+
   /// The droplet template parameters for Droplet Autoscale pool, the supported arguments
   /// are documented below.
   late final pulumi.Output<DropletAutoscaleDropletTemplate> dropletTemplate;
+
   /// The name of the Droplet Autoscale pool.
   late final pulumi.Output<String> name;
+
   /// Droplet Autoscale pool health status; this reflects if the pool is currently healthy and ready to accept
   /// traffic, or in an error state and needs user intervention.
   late final pulumi.Output<String> status;
+
   /// Updated at timestamp for the Droplet Autoscale pool.
   late final pulumi.Output<String> updatedAt;
 
@@ -415,15 +423,35 @@ class DropletAutoscale extends pulumi.CustomResource {
     DropletAutoscaleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dropletAutoscale:DropletAutoscale',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    config = registerOutput<DropletAutoscaleConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/dropletAutoscale:DropletAutoscale',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    config = registerOutput<DropletAutoscaleConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletAutoscaleConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    currentUtilizations = registerOutput<List<DropletAutoscaleCurrentUtilization>>('currentUtilizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DropletAutoscaleCurrentUtilization>(guardedValue, (value) => DropletAutoscaleCurrentUtilization.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>('dropletTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleDropletTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentUtilizations =
+        registerOutput<List<DropletAutoscaleCurrentUtilization>>(
+          'currentUtilizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DropletAutoscaleCurrentUtilization.fromMap,
+            ),
+          ),
+        );
+    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>(
+      'dropletTemplate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DropletAutoscaleDropletTemplate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
@@ -448,15 +476,35 @@ class DropletAutoscale extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dropletAutoscale:DropletAutoscale',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    config = registerOutput<DropletAutoscaleConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/dropletAutoscale:DropletAutoscale',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    config = registerOutput<DropletAutoscaleConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletAutoscaleConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    currentUtilizations = registerOutput<List<DropletAutoscaleCurrentUtilization>>('currentUtilizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DropletAutoscaleCurrentUtilization>(guardedValue, (value) => DropletAutoscaleCurrentUtilization.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>('dropletTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleDropletTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentUtilizations =
+        registerOutput<List<DropletAutoscaleCurrentUtilization>>(
+          'currentUtilizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DropletAutoscaleCurrentUtilization.fromMap,
+            ),
+          ),
+        );
+    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>(
+      'dropletTemplate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DropletAutoscaleDropletTemplate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
@@ -471,11 +519,31 @@ class DropletAutoscale extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    config = registerOutput<DropletAutoscaleConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<DropletAutoscaleConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletAutoscaleConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    currentUtilizations = registerOutput<List<DropletAutoscaleCurrentUtilization>>('currentUtilizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DropletAutoscaleCurrentUtilization>(guardedValue, (value) => DropletAutoscaleCurrentUtilization.fromMap((value as Map).cast<String, dynamic>())); });
-    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>('dropletTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletAutoscaleDropletTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    currentUtilizations =
+        registerOutput<List<DropletAutoscaleCurrentUtilization>>(
+          'currentUtilizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DropletAutoscaleCurrentUtilization.fromMap,
+            ),
+          ),
+        );
+    dropletTemplate = registerOutput<DropletAutoscaleDropletTemplate>(
+      'dropletTemplate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DropletAutoscaleDropletTemplate.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
   }

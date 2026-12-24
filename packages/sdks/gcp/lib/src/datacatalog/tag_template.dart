@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_template_args.dart';
 import 'tag_template_field.dart';
 import 'tag_template_state.dart';
@@ -409,20 +410,27 @@ class TagTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name for this template.
   late final pulumi.Output<String?> displayName;
+
   /// Set of tag template field IDs and the settings for the field. This set is an exhaustive list of the allowed fields. This set must contain at least one field and at most 500 fields. The change of fieldId will be resulting in re-creating of field. The change of primitiveType will be resulting in re-creating of field, however if the field is a required, you cannot update it.
   /// Structure is documented below.
   late final pulumi.Output<List<TagTemplateField>> fields;
+
   /// This confirms the deletion of any possible tags using this template. Must be set to true in order to delete the tag template.
   late final pulumi.Output<bool?> forceDelete;
+
   /// The resource name of the tag template in URL format. Example: projects/{project_id}/locations/{location}/tagTemplates/{tagTemplateId}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Template location region.
   late final pulumi.Output<String> region;
+
   /// The id of the tag template to create.
   late final pulumi.Output<String> tagTemplateId;
 
@@ -435,14 +443,20 @@ class TagTemplate extends pulumi.CustomResource {
     TagTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/tagTemplate:TagTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:datacatalog/tagTemplate:TagTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    fields = registerOutput<List<TagTemplateField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TagTemplateField>(guardedValue, (value) => TagTemplateField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<TagTemplateField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TagTemplateField.fromMap),
+      ),
+    );
     forceDelete = registerOutput<bool?>('forceDelete');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -469,14 +483,20 @@ class TagTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/tagTemplate:TagTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:datacatalog/tagTemplate:TagTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    fields = registerOutput<List<TagTemplateField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TagTemplateField>(guardedValue, (value) => TagTemplateField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<TagTemplateField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TagTemplateField.fromMap),
+      ),
+    );
     forceDelete = registerOutput<bool?>('forceDelete');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -495,9 +515,15 @@ class TagTemplate extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    fields = registerOutput<List<TagTemplateField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TagTemplateField>(guardedValue, (value) => TagTemplateField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<TagTemplateField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TagTemplateField.fromMap),
+      ),
+    );
     forceDelete = registerOutput<bool?>('forceDelete');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     tagTemplateId = registerOutput<String>('tagTemplateId');

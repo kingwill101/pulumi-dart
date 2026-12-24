@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOutboundRule.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_outbound_rule_args_doc}
-class GetOutboundRuleArgs {
+class const GetOutboundRuleArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Name of the managedNetwork associated with the cognitive services account. Only 'default' is supported.
-  final pulumi.Input<String> managedNetworkName;
+  required final pulumi.Input<String> managedNetworkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the cognitive services account managed network outbound rule
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [GetOutboundRuleArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [managedNetworkName] Name of the managedNetwork associated with the cognitive services account. Only 'default' is supported.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleName] Name of the cognitive services account managed network outbound rule
-  const GetOutboundRuleArgs({
-    required this.accountName,
-    required this.managedNetworkName,
-    required this.resourceGroupName,
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetOutboundRuleArgs {
     };
   }
 
-  factory GetOutboundRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetOutboundRuleArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      managedNetworkName: pulumi.Input.fromValue(map['managedNetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      managedNetworkName: pulumi.decodeInput(
+        map['managedNetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

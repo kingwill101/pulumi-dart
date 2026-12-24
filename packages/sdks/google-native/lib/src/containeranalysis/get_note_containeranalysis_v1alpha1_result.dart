@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attestation_authority_response.dart';
 import 'basis_response.dart';
 import 'build_type_response.dart';
@@ -20,108 +21,80 @@ import 'vulnerability_assessment_note_response_containeranalysis_v1alpha1.dart';
 import 'vulnerability_type_response.dart';
 
 /// Result data returned by getNote.
-class GetNoteContaineranalysisV1alpha1Result {
+class const GetNoteContaineranalysisV1alpha1Result({
   /// A note describing an attestation role.
-  final AttestationAuthorityResponse? attestationAuthority;
+  final AttestationAuthorityResponse? attestationAuthority,
+
   /// A note describing a base image.
-  final BasisResponse? baseImage;
+  final BasisResponse? baseImage,
+
   /// Build provenance type for a verifiable build.
-  final BuildTypeResponse? buildType;
+  final BuildTypeResponse? buildType,
+
   /// A note describing a compliance check.
-  final ComplianceNoteResponseContaineranalysisV1alpha1? compliance;
+  final ComplianceNoteResponseContaineranalysisV1alpha1? compliance,
+
   /// The time this note was created. This field can be used as a filter in list requests.
-  final String? createTime;
+  final String? createTime,
+
   /// A note describing something that can be deployed.
-  final DeployableResponse? deployable;
+  final DeployableResponse? deployable,
+
   /// A note describing a provider/analysis type.
-  final DiscoveryResponse? discovery;
+  final DiscoveryResponse? discovery,
+
   /// A note describing a dsse attestation note.
-  final DSSEAttestationNoteResponseContaineranalysisV1alpha1? dsseAttestation;
+  final DSSEAttestationNoteResponseContaineranalysisV1alpha1? dsseAttestation,
+
   /// Time of expiration for this note, null if note does not expire.
-  final String? expirationTime;
+  final String? expirationTime,
+
   /// This explicitly denotes which kind of note is specified. This field can be used as a filter in list requests.
-  final String? kind;
+  final String? kind,
+
   /// A detailed description of this `Note`.
-  final String? longDescription;
+  final String? longDescription,
+
   /// The name of the note in the form "projects/{provider_project_id}/notes/{NOTE_ID}"
-  final String? name;
+  final String? name,
+
   /// A note describing a package hosted by various package managers.
-  final PackageResponse? package;
+  final PackageResponse? package,
+
   /// URLs associated with this note
-  final List<RelatedUrlResponseContaineranalysisV1alpha1>? relatedUrl;
+  final List<RelatedUrlResponseContaineranalysisV1alpha1>? relatedUrl,
+
   /// A note describing a software bill of materials.
-  final DocumentNoteResponse? sbom;
+  final DocumentNoteResponse? sbom,
+
   /// A note describing a reference to an SBOM.
-  final SBOMReferenceNoteResponseContaineranalysisV1alpha1? sbomReference;
+  final SBOMReferenceNoteResponseContaineranalysisV1alpha1? sbomReference,
+
   /// A one sentence description of this `Note`.
-  final String? shortDescription;
+  final String? shortDescription,
+
   /// A note describing an SPDX File.
-  final FileNoteResponse? spdxFile;
+  final FileNoteResponse? spdxFile,
+
   /// A note describing an SPDX Package.
-  final PackageInfoNoteResponse? spdxPackage;
+  final PackageInfoNoteResponse? spdxPackage,
+
   /// A note describing a relationship between SPDX elements.
-  final RelationshipNoteResponse? spdxRelationship;
+  final RelationshipNoteResponse? spdxRelationship,
+
   /// The time this note was last updated. This field can be used as a filter in list requests.
-  final String? updateTime;
+  final String? updateTime,
+
   /// A note describing an upgrade.
-  final UpgradeNoteResponseContaineranalysisV1alpha1? upgrade;
+  final UpgradeNoteResponseContaineranalysisV1alpha1? upgrade,
+
   /// A note describing a vulnerability assessment.
-  final VulnerabilityAssessmentNoteResponseContaineranalysisV1alpha1? vulnerabilityAssessment;
+  final VulnerabilityAssessmentNoteResponseContaineranalysisV1alpha1?
+  vulnerabilityAssessment,
+
   /// A package vulnerability type of note.
-  final VulnerabilityTypeResponse? vulnerabilityType;
-
-  /// Creates a new [GetNoteContaineranalysisV1alpha1Result].
-  /// [attestationAuthority] A note describing an attestation role.
-  /// [baseImage] A note describing a base image.
-  /// [buildType] Build provenance type for a verifiable build.
-  /// [compliance] A note describing a compliance check.
-  /// [createTime] The time this note was created. This field can be used as a filter in list requests.
-  /// [deployable] A note describing something that can be deployed.
-  /// [discovery] A note describing a provider/analysis type.
-  /// [dsseAttestation] A note describing a dsse attestation note.
-  /// [expirationTime] Time of expiration for this note, null if note does not expire.
-  /// [kind] This explicitly denotes which kind of note is specified. This field can be used as a filter in list requests.
-  /// [longDescription] A detailed description of this `Note`.
-  /// [name] The name of the note in the form "projects/{provider_project_id}/notes/{NOTE_ID}"
-  /// [package] A note describing a package hosted by various package managers.
-  /// [relatedUrl] URLs associated with this note
-  /// [sbom] A note describing a software bill of materials.
-  /// [sbomReference] A note describing a reference to an SBOM.
-  /// [shortDescription] A one sentence description of this `Note`.
-  /// [spdxFile] A note describing an SPDX File.
-  /// [spdxPackage] A note describing an SPDX Package.
-  /// [spdxRelationship] A note describing a relationship between SPDX elements.
-  /// [updateTime] The time this note was last updated. This field can be used as a filter in list requests.
-  /// [upgrade] A note describing an upgrade.
-  /// [vulnerabilityAssessment] A note describing a vulnerability assessment.
-  /// [vulnerabilityType] A package vulnerability type of note.
-  const GetNoteContaineranalysisV1alpha1Result({
-    this.attestationAuthority,
-    this.baseImage,
-    this.buildType,
-    this.compliance,
-    this.createTime,
-    this.deployable,
-    this.discovery,
-    this.dsseAttestation,
-    this.expirationTime,
-    this.kind,
-    this.longDescription,
-    this.name,
-    this.package,
-    this.relatedUrl,
-    this.sbom,
-    this.sbomReference,
-    this.shortDescription,
-    this.spdxFile,
-    this.spdxPackage,
-    this.spdxRelationship,
-    this.updateTime,
-    this.upgrade,
-    this.vulnerabilityAssessment,
-    this.vulnerabilityType,
-  });
-
+  final VulnerabilityTypeResponse? vulnerabilityType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attestationAuthority': ?attestationAuthority?.toMap(),
@@ -137,7 +110,14 @@ class GetNoteContaineranalysisV1alpha1Result {
       'longDescription': ?longDescription,
       'name': ?name,
       'package': ?package?.toMap(),
-      'relatedUrl': ?(() { final guardedValue = relatedUrl; if (guardedValue == null) return null; return pulumi.Input.encodeList<RelatedUrlResponseContaineranalysisV1alpha1, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'relatedUrl': ?switch (relatedUrl) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            RelatedUrlResponseContaineranalysisV1alpha1,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'sbom': ?sbom?.toMap(),
       'sbomReference': ?sbomReference?.toMap(),
       'shortDescription': ?shortDescription,
@@ -151,32 +131,95 @@ class GetNoteContaineranalysisV1alpha1Result {
     };
   }
 
-  factory GetNoteContaineranalysisV1alpha1Result.fromMap(Map<String, dynamic> map) {
-    return GetNoteContaineranalysisV1alpha1Result(
-      attestationAuthority: (() { final guardedValue = map['attestationAuthority']; if (guardedValue == null) return null; return AttestationAuthorityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      baseImage: (() { final guardedValue = map['baseImage']; if (guardedValue == null) return null; return BasisResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      buildType: (() { final guardedValue = map['buildType']; if (guardedValue == null) return null; return BuildTypeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      compliance: (() { final guardedValue = map['compliance']; if (guardedValue == null) return null; return ComplianceNoteResponseContaineranalysisV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deployable: (() { final guardedValue = map['deployable']; if (guardedValue == null) return null; return DeployableResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      discovery: (() { final guardedValue = map['discovery']; if (guardedValue == null) return null; return DiscoveryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      dsseAttestation: (() { final guardedValue = map['dsseAttestation']; if (guardedValue == null) return null; return DSSEAttestationNoteResponseContaineranalysisV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      expirationTime: (() { final guardedValue = map['expirationTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      longDescription: (() { final guardedValue = map['longDescription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      package: (() { final guardedValue = map['package']; if (guardedValue == null) return null; return PackageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      relatedUrl: (() { final guardedValue = map['relatedUrl']; if (guardedValue == null) return null; return pulumi.Input.decodeList<RelatedUrlResponseContaineranalysisV1alpha1>(guardedValue, (value) => RelatedUrlResponseContaineranalysisV1alpha1.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sbom: (() { final guardedValue = map['sbom']; if (guardedValue == null) return null; return DocumentNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sbomReference: (() { final guardedValue = map['sbomReference']; if (guardedValue == null) return null; return SBOMReferenceNoteResponseContaineranalysisV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      shortDescription: (() { final guardedValue = map['shortDescription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      spdxFile: (() { final guardedValue = map['spdxFile']; if (guardedValue == null) return null; return FileNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      spdxPackage: (() { final guardedValue = map['spdxPackage']; if (guardedValue == null) return null; return PackageInfoNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      spdxRelationship: (() { final guardedValue = map['spdxRelationship']; if (guardedValue == null) return null; return RelationshipNoteResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      upgrade: (() { final guardedValue = map['upgrade']; if (guardedValue == null) return null; return UpgradeNoteResponseContaineranalysisV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      vulnerabilityAssessment: (() { final guardedValue = map['vulnerabilityAssessment']; if (guardedValue == null) return null; return VulnerabilityAssessmentNoteResponseContaineranalysisV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      vulnerabilityType: (() { final guardedValue = map['vulnerabilityType']; if (guardedValue == null) return null; return VulnerabilityTypeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestationAuthority: pulumi.decodeNullableObject(
+        map['attestationAuthority'],
+        AttestationAuthorityResponse.fromMap,
+      ),
+      baseImage: pulumi.decodeNullableObject(
+        map['baseImage'],
+        BasisResponse.fromMap,
+      ),
+      buildType: pulumi.decodeNullableObject(
+        map['buildType'],
+        BuildTypeResponse.fromMap,
+      ),
+      compliance: pulumi.decodeNullableObject(
+        map['compliance'],
+        ComplianceNoteResponseContaineranalysisV1alpha1.fromMap,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deployable: pulumi.decodeNullableObject(
+        map['deployable'],
+        DeployableResponse.fromMap,
+      ),
+      discovery: pulumi.decodeNullableObject(
+        map['discovery'],
+        DiscoveryResponse.fromMap,
+      ),
+      dsseAttestation: pulumi.decodeNullableObject(
+        map['dsseAttestation'],
+        DSSEAttestationNoteResponseContaineranalysisV1alpha1.fromMap,
+      ),
+      expirationTime: pulumi.decodeOptional(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      longDescription: pulumi.decodeOptional(
+        map['longDescription'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      package: pulumi.decodeNullableObject(
+        map['package'],
+        PackageResponse.fromMap,
+      ),
+      relatedUrl: pulumi.decodeOptional(
+        map['relatedUrl'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RelatedUrlResponseContaineranalysisV1alpha1.fromMap,
+        ),
+      ),
+      sbom: pulumi.decodeNullableObject(
+        map['sbom'],
+        DocumentNoteResponse.fromMap,
+      ),
+      sbomReference: pulumi.decodeNullableObject(
+        map['sbomReference'],
+        SBOMReferenceNoteResponseContaineranalysisV1alpha1.fromMap,
+      ),
+      shortDescription: pulumi.decodeOptional(
+        map['shortDescription'],
+        pulumi.decodeString,
+      ),
+      spdxFile: pulumi.decodeNullableObject(
+        map['spdxFile'],
+        FileNoteResponse.fromMap,
+      ),
+      spdxPackage: pulumi.decodeNullableObject(
+        map['spdxPackage'],
+        PackageInfoNoteResponse.fromMap,
+      ),
+      spdxRelationship: pulumi.decodeNullableObject(
+        map['spdxRelationship'],
+        RelationshipNoteResponse.fromMap,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
+      upgrade: pulumi.decodeNullableObject(
+        map['upgrade'],
+        UpgradeNoteResponseContaineranalysisV1alpha1.fromMap,
+      ),
+      vulnerabilityAssessment: pulumi.decodeNullableObject(
+        map['vulnerabilityAssessment'],
+        VulnerabilityAssessmentNoteResponseContaineranalysisV1alpha1.fromMap,
+      ),
+      vulnerabilityType: pulumi.decodeNullableObject(
+        map['vulnerabilityType'],
+        VulnerabilityTypeResponse.fromMap,
+      ),
     );
   }
 }

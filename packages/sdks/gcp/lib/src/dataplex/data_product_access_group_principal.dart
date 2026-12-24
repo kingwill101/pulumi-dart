@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataProductAccessGroupPrincipal {
+class const DataProductAccessGroupPrincipal({
   /// Email of the Google Group.
-  final pulumi.Input<String?>? googleGroup;
+  final pulumi.Input<String?>? googleGroup,
+
   /// Specifies the email of the producer service account.
-  final pulumi.Input<String?>? serviceAccount;
-
-  /// Creates a new [DataProductAccessGroupPrincipal].
-  /// [googleGroup] Email of the Google Group.
-  /// [serviceAccount] Specifies the email of the producer service account.
-  const DataProductAccessGroupPrincipal({
-    this.googleGroup,
-    this.serviceAccount,
-  });
-
+  final pulumi.Input<String?>? serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'googleGroup': ?googleGroup,
@@ -23,10 +16,16 @@ class DataProductAccessGroupPrincipal {
     };
   }
 
-  factory DataProductAccessGroupPrincipal.fromMap(Map<String, dynamic> map) {
-    return DataProductAccessGroupPrincipal(
-      googleGroup: (() { final guardedValue = map['googleGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      googleGroup: pulumi.decodeOptionalInput(
+        map['googleGroup'],
+        pulumi.decodeString,
+      ),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

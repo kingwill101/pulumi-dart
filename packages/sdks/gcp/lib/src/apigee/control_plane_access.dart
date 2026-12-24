@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_plane_access_args.dart';
 import 'control_plane_access_state.dart';
 
@@ -428,8 +429,10 @@ class ControlPlaneAccess extends pulumi.CustomResource {
   /// The `service-account-name` is formatted like an email address. For example: serviceAccount@my_project_id.iam.gserviceaccount.com
   /// You might specify multiple service accounts, for example, if you have multiple environments and wish to assign a unique service account to each one.
   late final pulumi.Output<List<String>?> analyticsPublisherIdentities;
+
   /// Name of the Apigee organization.
   late final pulumi.Output<String> name;
+
   /// Array of service accounts to grant access to control plane resources (for the Synchronizer component), each specified using the following format: `serviceAccount:service-account-name`.
   /// The `service-account-name` is formatted like an email address. For example: serviceAccount@my_project_id.iam.gserviceaccount.com
   /// You might specify multiple service accounts, for example, if you have multiple environments and wish to assign a unique service account to each one.
@@ -445,14 +448,26 @@ class ControlPlaneAccess extends pulumi.CustomResource {
     ControlPlaneAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/controlPlaneAccess:ControlPlaneAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    analyticsPublisherIdentities = registerOutput<List<String>?>('analyticsPublisherIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/controlPlaneAccess:ControlPlaneAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    analyticsPublisherIdentities = registerOutput<List<String>?>(
+      'analyticsPublisherIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    synchronizerIdentities = registerOutput<List<String>?>('synchronizerIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    synchronizerIdentities = registerOutput<List<String>?>(
+      'synchronizerIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ControlPlaneAccess] resource's state with the given [name] and [id].
@@ -474,14 +489,26 @@ class ControlPlaneAccess extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/controlPlaneAccess:ControlPlaneAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    analyticsPublisherIdentities = registerOutput<List<String>?>('analyticsPublisherIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/controlPlaneAccess:ControlPlaneAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    analyticsPublisherIdentities = registerOutput<List<String>?>(
+      'analyticsPublisherIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    synchronizerIdentities = registerOutput<List<String>?>('synchronizerIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    synchronizerIdentities = registerOutput<List<String>?>(
+      'synchronizerIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ControlPlaneAccess] resource.
@@ -493,8 +520,20 @@ class ControlPlaneAccess extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    analyticsPublisherIdentities = registerOutput<List<String>?>('analyticsPublisherIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    synchronizerIdentities = registerOutput<List<String>?>('synchronizerIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    analyticsPublisherIdentities = registerOutput<List<String>?>(
+      'analyticsPublisherIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    synchronizerIdentities = registerOutput<List<String>?>(
+      'synchronizerIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enterprise_key_android_settings.dart';
 import 'enterprise_key_args.dart';
 import 'enterprise_key_ios_settings.dart';
@@ -1454,8 +1455,10 @@ import 'enterprise_key_web_settings.dart';
 class EnterpriseKey extends pulumi.CustomResource {
   /// Settings for keys that can be used by Android apps.
   late final pulumi.Output<EnterpriseKeyAndroidSettings?> androidSettings;
+
   /// The timestamp corresponding to the creation of this Key.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1463,35 +1466,47 @@ class EnterpriseKey extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable display name of this key. Modifiable by user.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Settings for keys that can be used by reCAPTCHA Express.
   late final pulumi.Output<Map<String, dynamic>?> expressSettings;
+
   /// Settings for keys that can be used by iOS apps.
   late final pulumi.Output<EnterpriseKeyIosSettings?> iosSettings;
+
   /// See [Creating and managing labels](https://cloud.google.com/recaptcha-enterprise/docs/labels).
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource id for the Key, which is the same as the Site Key itself.
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Options for user acceptance testing.
   late final pulumi.Output<EnterpriseKeyTestingOptions?> testingOptions;
+
   /// Settings for keys that can be used by universal frontend integrations.
   late final pulumi.Output<Map<String, dynamic>?> universalSettings;
+
   /// Settings specific to keys that can be used for WAF (Web Application Firewall).
   late final pulumi.Output<EnterpriseKeyWafSettings?> wafSettings;
+
   /// Settings for keys that can be used by websites.
   late final pulumi.Output<EnterpriseKeyWebSettings?> webSettings;
 
@@ -1504,27 +1519,71 @@ class EnterpriseKey extends pulumi.CustomResource {
     EnterpriseKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:recaptcha/enterpriseKey:EnterpriseKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>('androidSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyAndroidSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:recaptcha/enterpriseKey:EnterpriseKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>(
+      'androidSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnterpriseKeyAndroidSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expressSettings = registerOutput<Map<String, dynamic>?>('expressSettings');
-    iosSettings = registerOutput<EnterpriseKeyIosSettings?>('iosSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyIosSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    iosSettings = registerOutput<EnterpriseKeyIosSettings?>(
+      'iosSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyIosSettings.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>('testingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyTestingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    universalSettings = registerOutput<Map<String, dynamic>?>('universalSettings');
-    wafSettings = registerOutput<EnterpriseKeyWafSettings?>('wafSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWafSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webSettings = registerOutput<EnterpriseKeyWebSettings?>('webSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWebSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>(
+      'testingOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyTestingOptions.fromMap),
+    );
+    universalSettings = registerOutput<Map<String, dynamic>?>(
+      'universalSettings',
+    );
+    wafSettings = registerOutput<EnterpriseKeyWafSettings?>(
+      'wafSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWafSettings.fromMap),
+    );
+    webSettings = registerOutput<EnterpriseKeyWebSettings?>(
+      'webSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWebSettings.fromMap),
+    );
   }
 
   /// Gets an existing [EnterpriseKey] resource's state with the given [name] and [id].
@@ -1546,26 +1605,70 @@ class EnterpriseKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:recaptcha/enterpriseKey:EnterpriseKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>('androidSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyAndroidSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:recaptcha/enterpriseKey:EnterpriseKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>(
+      'androidSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnterpriseKeyAndroidSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expressSettings = registerOutput<Map<String, dynamic>?>('expressSettings');
-    iosSettings = registerOutput<EnterpriseKeyIosSettings?>('iosSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyIosSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    iosSettings = registerOutput<EnterpriseKeyIosSettings?>(
+      'iosSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyIosSettings.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>('testingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyTestingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    universalSettings = registerOutput<Map<String, dynamic>?>('universalSettings');
-    wafSettings = registerOutput<EnterpriseKeyWafSettings?>('wafSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWafSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webSettings = registerOutput<EnterpriseKeyWebSettings?>('webSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWebSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>(
+      'testingOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyTestingOptions.fromMap),
+    );
+    universalSettings = registerOutput<Map<String, dynamic>?>(
+      'universalSettings',
+    );
+    wafSettings = registerOutput<EnterpriseKeyWafSettings?>(
+      'wafSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWafSettings.fromMap),
+    );
+    webSettings = registerOutput<EnterpriseKeyWebSettings?>(
+      'webSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWebSettings.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [EnterpriseKey] resource.
@@ -1575,23 +1678,67 @@ class EnterpriseKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>('androidSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyAndroidSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    androidSettings = registerOutput<EnterpriseKeyAndroidSettings?>(
+      'androidSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnterpriseKeyAndroidSettings.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     expressSettings = registerOutput<Map<String, dynamic>?>('expressSettings');
-    iosSettings = registerOutput<EnterpriseKeyIosSettings?>('iosSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyIosSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    iosSettings = registerOutput<EnterpriseKeyIosSettings?>(
+      'iosSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyIosSettings.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>('testingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyTestingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    universalSettings = registerOutput<Map<String, dynamic>?>('universalSettings');
-    wafSettings = registerOutput<EnterpriseKeyWafSettings?>('wafSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWafSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webSettings = registerOutput<EnterpriseKeyWebSettings?>('webSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnterpriseKeyWebSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    testingOptions = registerOutput<EnterpriseKeyTestingOptions?>(
+      'testingOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyTestingOptions.fromMap),
+    );
+    universalSettings = registerOutput<Map<String, dynamic>?>(
+      'universalSettings',
+    );
+    wafSettings = registerOutput<EnterpriseKeyWafSettings?>(
+      'wafSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWafSettings.fromMap),
+    );
+    webSettings = registerOutput<EnterpriseKeyWebSettings?>(
+      'webSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnterpriseKeyWebSettings.fromMap),
+    );
   }
 }

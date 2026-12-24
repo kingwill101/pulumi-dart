@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResiliencyPolicyPolicyAz {
+class const ResiliencyPolicyPolicyAz({
   /// Recovery Point Objective (RPO) as a Go duration.
-  final pulumi.Input<String> rpo;
+  required final pulumi.Input<String> rpo,
+
   /// Recovery Time Objective (RTO) as a Go duration.
-  final pulumi.Input<String> rto;
-
-  /// Creates a new [ResiliencyPolicyPolicyAz].
-  /// [rpo] Recovery Point Objective (RPO) as a Go duration.
-  /// [rto] Recovery Time Objective (RTO) as a Go duration.
-  const ResiliencyPolicyPolicyAz({
-    required this.rpo,
-    required this.rto,
-  });
-
+  required final pulumi.Input<String> rto,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rpo': rpo,
-      'rto': rto,
-    };
+    return <String, dynamic>{'rpo': rpo, 'rto': rto};
   }
 
-  factory ResiliencyPolicyPolicyAz.fromMap(Map<String, dynamic> map) {
-    return ResiliencyPolicyPolicyAz(
-      rpo: pulumi.Input.fromValue(map['rpo'] as String),
-      rto: pulumi.Input.fromValue(map['rto'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rpo: pulumi.decodeInput(map['rpo'], pulumi.decodeString),
+      rto: pulumi.decodeInput(map['rto'], pulumi.decodeString),
     );
   }
 }

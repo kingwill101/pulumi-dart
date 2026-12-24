@@ -6,53 +6,39 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Secret.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_secret_secret_args_doc}
-class SecretArgs {
+class const SecretArgs({
   /// Specifies the content type for the Key Vault Secret.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// Expiration UTC datetime (Y-m-d'T'H:M:S'Z').
-  final pulumi.Input<String?>? expirationDate;
+  final pulumi.Input<String?>? expirationDate,
+
   /// The ID of the Key Vault where the Secret should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> keyVaultId;
+  required final pulumi.Input<String> keyVaultId,
+
   /// Specifies the name of the Key Vault Secret. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Key not usable before the provided UTC datetime (Y-m-d'T'H:M:S'Z').
-  final pulumi.Input<String?>? notBeforeDate;
+  final pulumi.Input<String?>? notBeforeDate,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Specifies the value of the Key Vault Secret. Changing this will create a new version of the Key Vault Secret.
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Specifies the value of the Key Vault Secret. Changing this will create a new version of the Key Vault Secret.
   ///
   /// &gt; **Note:** One of `value` or `valueWo` must be specified.
-  final pulumi.Input<String?>? valueWo;
+  final pulumi.Input<String?>? valueWo,
+
   /// An integer value used to trigger an update for `valueWo`. This property should be incremented when updating `valueWo`.
   ///
   /// &gt; **Note:** Key Vault strips newlines. To preserve newlines in multi-line secrets try replacing them with `\n` or by base 64 encoding them with `replace(file("mySecretFile"), "/\n/", "\n")` or `base64encode(file("mySecretFile"))`, respectively.
-  final pulumi.Input<int?>? valueWoVersion;
-
-  /// Creates a new [SecretArgs].
-  /// [contentType] Specifies the content type for the Key Vault Secret.
-  /// [expirationDate] Expiration UTC datetime (Y-m-d'T'H:M:S'Z').
-  /// [keyVaultId] The ID of the Key Vault where the Secret should be created. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the Key Vault Secret. Changing this forces a new resource to be created.
-  /// [notBeforeDate] Key not usable before the provided UTC datetime (Y-m-d'T'H:M:S'Z').
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [value] Specifies the value of the Key Vault Secret. Changing this will create a new version of the Key Vault Secret.
-  /// [valueWo] **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// [valueWoVersion] An integer value used to trigger an update for `valueWo`. This property should be incremented when updating `valueWo`.
-  const SecretArgs({
-    this.contentType,
-    this.expirationDate,
-    required this.keyVaultId,
-    this.name,
-    this.notBeforeDate,
-    this.tags,
-    this.value,
-    this.valueWo,
-    this.valueWoVersion,
-  });
-
+  final pulumi.Input<int?>? valueWoVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': ?contentType,
@@ -67,17 +53,32 @@ class SecretArgs {
     };
   }
 
-  factory SecretArgs.fromMap(Map<String, dynamic> map) {
-    return SecretArgs(
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultId: pulumi.Input.fromValue(map['keyVaultId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notBeforeDate: (() { final guardedValue = map['notBeforeDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueWo: (() { final guardedValue = map['valueWo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueWoVersion: (() { final guardedValue = map['valueWoVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      expirationDate: pulumi.decodeOptionalInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeInput(map['keyVaultId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      notBeforeDate: pulumi.decodeOptionalInput(
+        map['notBeforeDate'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      valueWo: pulumi.decodeOptionalInput(map['valueWo'], pulumi.decodeString),
+      valueWoVersion: pulumi.decodeOptionalInput(
+        map['valueWoVersion'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

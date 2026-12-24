@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAzureDataTransferApprovedSchemas.
 /// {@endtemplate}
 /// {@macro pulumi_azuredatatransfer_list_azure_data_transfer_approved_schemas_args_doc}
-class ListAzureDataTransferApprovedSchemasArgs {
+class const ListAzureDataTransferApprovedSchemasArgs({
   /// The direction pipeline to filter approved schemas.
-  final pulumi.Input<dynamic>? direction;
+  final pulumi.Input<dynamic>? direction,
+
   /// The name of the pipeline to filter approved schemas.
-  final pulumi.Input<String?>? pipeline;
-
-  /// Creates a new [ListAzureDataTransferApprovedSchemasArgs].
-  /// [direction] The direction pipeline to filter approved schemas.
-  /// [pipeline] The name of the pipeline to filter approved schemas.
-  const ListAzureDataTransferApprovedSchemasArgs({
-    this.direction,
-    this.pipeline,
-  });
-
+  final pulumi.Input<String?>? pipeline,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'direction': ?direction,
-      'pipeline': ?pipeline,
-    };
+    return <String, dynamic>{'direction': ?direction, 'pipeline': ?pipeline};
   }
 
-  factory ListAzureDataTransferApprovedSchemasArgs.fromMap(Map<String, dynamic> map) {
-    return ListAzureDataTransferApprovedSchemasArgs(
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      pipeline: (() { final guardedValue = map['pipeline']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeOptionalInput(map['direction'], (value) => value),
+      pipeline: pulumi.decodeOptionalInput(
+        map['pipeline'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

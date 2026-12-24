@@ -1,43 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatasetDataLakeGen2.
-class GetDatasetDataLakeGen2Result {
+class const GetDatasetDataLakeGen2Result({
   /// The name of the Data Share Dataset.
-  final String? displayName;
+  final String? displayName,
+
   /// The path of the file in the data lake file system to be shared with the receiver.
-  final String? filePath;
+  final String? filePath,
+
   /// The name of the data lake file system to be shared with the receiver.
-  final String? fileSystemName;
+  final String? fileSystemName,
+
   /// The folder path in the data lake file system to be shared with the receiver.
-  final String? folderPath;
+  final String? folderPath,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? shareId;
+  final String? id,
+  final String? name,
+  final String? shareId,
+
   /// The resource ID of the storage account of the data lake file system to be shared with the receiver.
-  final String? storageAccountId;
-
-  /// Creates a new [GetDatasetDataLakeGen2Result].
-  /// [displayName] The name of the Data Share Dataset.
-  /// [filePath] The path of the file in the data lake file system to be shared with the receiver.
-  /// [fileSystemName] The name of the data lake file system to be shared with the receiver.
-  /// [folderPath] The folder path in the data lake file system to be shared with the receiver.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [shareId] Optional.
-  /// [storageAccountId] The resource ID of the storage account of the data lake file system to be shared with the receiver.
-  const GetDatasetDataLakeGen2Result({
-    this.displayName,
-    this.filePath,
-    this.fileSystemName,
-    this.folderPath,
-    this.id,
-    this.name,
-    this.shareId,
-    this.storageAccountId,
-  });
-
+  final String? storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -51,16 +37,25 @@ class GetDatasetDataLakeGen2Result {
     };
   }
 
-  factory GetDatasetDataLakeGen2Result.fromMap(Map<String, dynamic> map) {
-    return GetDatasetDataLakeGen2Result(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filePath: (() { final guardedValue = map['filePath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fileSystemName: (() { final guardedValue = map['fileSystemName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      folderPath: (() { final guardedValue = map['folderPath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      shareId: (() { final guardedValue = map['shareId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      filePath: pulumi.decodeOptional(map['filePath'], pulumi.decodeString),
+      fileSystemName: pulumi.decodeOptional(
+        map['fileSystemName'],
+        pulumi.decodeString,
+      ),
+      folderPath: pulumi.decodeOptional(map['folderPath'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      shareId: pulumi.decodeOptional(map['shareId'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeOptional(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

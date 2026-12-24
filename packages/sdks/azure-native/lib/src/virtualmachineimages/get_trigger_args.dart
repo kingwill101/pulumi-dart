@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_virtualmachineimages_get_trigger_args_doc}
-class GetTriggerArgs {
+class const GetTriggerArgs({
   /// The name of the image Template
-  final pulumi.Input<String> imageTemplateName;
+  required final pulumi.Input<String> imageTemplateName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the trigger
-  final pulumi.Input<String> triggerName;
-
-  /// Creates a new [GetTriggerArgs].
-  /// [imageTemplateName] The name of the image Template
-  /// [resourceGroupName] The name of the resource group.
-  /// [triggerName] The name of the trigger
-  const GetTriggerArgs({
-    required this.imageTemplateName,
-    required this.resourceGroupName,
-    required this.triggerName,
-  });
-
+  required final pulumi.Input<String> triggerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageTemplateName': imageTemplateName,
@@ -32,11 +24,17 @@ class GetTriggerArgs {
     };
   }
 
-  factory GetTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return GetTriggerArgs(
-      imageTemplateName: pulumi.Input.fromValue(map['imageTemplateName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      triggerName: pulumi.Input.fromValue(map['triggerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageTemplateName: pulumi.decodeInput(
+        map['imageTemplateName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeInput(map['triggerName'], pulumi.decodeString),
     );
   }
 }

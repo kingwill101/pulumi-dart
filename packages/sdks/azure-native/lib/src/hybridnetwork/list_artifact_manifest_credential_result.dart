@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listArtifactManifestCredential.
-class ListArtifactManifestCredentialResult {
+class const ListArtifactManifestCredentialResult({
   /// The credential type.
-  final String? credentialType;
-
-  /// Creates a new [ListArtifactManifestCredentialResult].
-  /// [credentialType] The credential type.
-  const ListArtifactManifestCredentialResult({
-    this.credentialType,
-  });
-
+  final String? credentialType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentialType': ?credentialType,
-    };
+    return <String, dynamic>{'credentialType': ?credentialType};
   }
 
-  factory ListArtifactManifestCredentialResult.fromMap(Map<String, dynamic> map) {
-    return ListArtifactManifestCredentialResult(
-      credentialType: (() { final guardedValue = map['credentialType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialType: pulumi.decodeOptional(
+        map['credentialType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

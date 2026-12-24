@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainAutoTuneOptionMaintenanceScheduleDuration {
+class const GetDomainAutoTuneOptionMaintenanceScheduleDuration({
   /// Unit of time.
-  final pulumi.Input<String> unit;
+  required final pulumi.Input<String> unit,
+
   /// Duration of an Auto-Tune maintenance window.
-  final pulumi.Input<int> value;
-
-  /// Creates a new [GetDomainAutoTuneOptionMaintenanceScheduleDuration].
-  /// [unit] Unit of time.
-  /// [value] Duration of an Auto-Tune maintenance window.
-  const GetDomainAutoTuneOptionMaintenanceScheduleDuration({
-    required this.unit,
-    required this.value,
-  });
-
+  required final pulumi.Input<int> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': unit, 'value': value};
   }
 
-  factory GetDomainAutoTuneOptionMaintenanceScheduleDuration.fromMap(Map<String, dynamic> map) {
-    return GetDomainAutoTuneOptionMaintenanceScheduleDuration(
-      unit: pulumi.Input.fromValue(map['unit'] as String),
-      value: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeInt),
     );
   }
 }

@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMaintenancePolicyRecurringWindow {
+class const ClusterMaintenancePolicyRecurringWindow({
   /// The end time of the exclusion window, in RFC3339 format. Exactly one of `endTime` and `exclusion_options.end_time_behavior` should be specified.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Defines when the window recurs, using the [RFC5545](https://tools.ietf.org/html/rfc5545#section-3.8.5.3) RRULE format.
   ///
   /// Examples:
@@ -45,20 +46,11 @@ class ClusterMaintenancePolicyRecurringWindow {
   /// }
   /// }
   /// ```
-  final pulumi.Input<String> recurrence;
+  required final pulumi.Input<String> recurrence,
+
   /// The start time of the exclusion window, in RFC3339 format.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [ClusterMaintenancePolicyRecurringWindow].
-  /// [endTime] The end time of the exclusion window, in RFC3339 format. Exactly one of `endTime` and `exclusion_options.end_time_behavior` should be specified.
-  /// [recurrence] Defines when the window recurs, using the [RFC5545](https://tools.ietf.org/html/rfc5545#section-3.8.5.3) RRULE format.
-  /// [startTime] The start time of the exclusion window, in RFC3339 format.
-  const ClusterMaintenancePolicyRecurringWindow({
-    required this.endTime,
-    required this.recurrence,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': endTime,
@@ -67,11 +59,11 @@ class ClusterMaintenancePolicyRecurringWindow {
     };
   }
 
-  factory ClusterMaintenancePolicyRecurringWindow.fromMap(Map<String, dynamic> map) {
-    return ClusterMaintenancePolicyRecurringWindow(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      recurrence: pulumi.Input.fromValue(map['recurrence'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      recurrence: pulumi.decodeInput(map['recurrence'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_impersonation_registry_args.dart';
 import 'email_security_impersonation_registry_state.dart';
 
@@ -178,24 +179,33 @@ import 'email_security_impersonation_registry_state.dart';
 class EmailSecurityImpersonationRegistry extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Optional note describing the entry.
   late final pulumi.Output<String?> comments;
   late final pulumi.Output<String> createdAt;
+
   /// Identifier of the directory the entry was synced from, when directory-synced.
   late final pulumi.Output<int?> directoryId;
+
   /// Identifier of the directory node the entry was synced from, when directory-synced.
   late final pulumi.Output<int?> directoryNodeId;
+
   /// Email address (or pattern) of the protected identity.
   late final pulumi.Output<String> email;
+
   /// Deprecated. External identifier of the directory node.
   late final pulumi.Output<String?> externalDirectoryNodeId;
+
   /// Whether `email` is a regular expression instead of a literal address.
   late final pulumi.Output<bool> isEmailRegex;
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
   late final pulumi.Output<String> lastModified;
   late final pulumi.Output<String> modifiedAt;
+
   /// Display name of the protected identity.
   late final pulumi.Output<String> name;
+
   /// Source the entry was created from.
   /// Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
   late final pulumi.Output<String?> provenance;
@@ -209,18 +219,20 @@ class EmailSecurityImpersonationRegistry extends pulumi.CustomResource {
     EmailSecurityImpersonationRegistryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityImpersonationRegistry:EmailSecurityImpersonationRegistry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSecurityImpersonationRegistry:EmailSecurityImpersonationRegistry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');
     directoryId = registerOutput<int?>('directoryId');
     directoryNodeId = registerOutput<int?>('directoryNodeId');
     email = registerOutput<String>('email');
-    externalDirectoryNodeId = registerOutput<String?>('externalDirectoryNodeId');
+    externalDirectoryNodeId = registerOutput<String?>(
+      'externalDirectoryNodeId',
+    );
     isEmailRegex = registerOutput<bool>('isEmailRegex');
     lastModified = registerOutput<String>('lastModified');
     modifiedAt = registerOutput<String>('modifiedAt');
@@ -247,18 +259,20 @@ class EmailSecurityImpersonationRegistry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityImpersonationRegistry:EmailSecurityImpersonationRegistry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSecurityImpersonationRegistry:EmailSecurityImpersonationRegistry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');
     directoryId = registerOutput<int?>('directoryId');
     directoryNodeId = registerOutput<int?>('directoryNodeId');
     email = registerOutput<String>('email');
-    externalDirectoryNodeId = registerOutput<String?>('externalDirectoryNodeId');
+    externalDirectoryNodeId = registerOutput<String?>(
+      'externalDirectoryNodeId',
+    );
     isEmailRegex = registerOutput<bool>('isEmailRegex');
     lastModified = registerOutput<String>('lastModified');
     modifiedAt = registerOutput<String>('modifiedAt');
@@ -281,11 +295,13 @@ class EmailSecurityImpersonationRegistry extends pulumi.CustomResource {
     directoryId = registerOutput<int?>('directoryId');
     directoryNodeId = registerOutput<int?>('directoryNodeId');
     email = registerOutput<String>('email');
-    externalDirectoryNodeId = registerOutput<String?>('externalDirectoryNodeId');
+    externalDirectoryNodeId = registerOutput<String?>(
+      'externalDirectoryNodeId',
+    );
     isEmailRegex = registerOutput<bool>('isEmailRegex');
     lastModified = registerOutput<String>('lastModified');
     modifiedAt = registerOutput<String>('modifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provenance = registerOutput<String?>('provenance');
   }
 }

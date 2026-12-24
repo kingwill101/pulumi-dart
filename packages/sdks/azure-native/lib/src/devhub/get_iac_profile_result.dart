@@ -1,99 +1,72 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iac_template_properties_response.dart';
 import 'stage_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getIacProfile.
-class GetIacProfileResult {
+class const GetIacProfileResult({
   /// Determines the authorization status of requests.
-  final String? authStatus;
+  final String? authStatus,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Repository Branch Name
-  final String? branchName;
+  final String? branchName,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The status of the Pull Request submitted against the users repository.
-  final String? prStatus;
+  final String? prStatus,
+
   /// The number associated with the submitted pull request.
-  final int? pullNumber;
+  final int? pullNumber,
+
   /// Repository Main Branch
-  final String? repositoryMainBranch;
+  final String? repositoryMainBranch,
+
   /// Repository Name
-  final String? repositoryName;
+  final String? repositoryName,
+
   /// Repository Owner
-  final String? repositoryOwner;
-  final List<StagePropertiesResponse>? stages;
+  final String? repositoryOwner,
+  final List<StagePropertiesResponse>? stages,
+
   /// Terraform Storage Account Name
-  final String? storageAccountName;
+  final String? storageAccountName,
+
   /// Terraform Storage Account Resource Group
-  final String? storageAccountResourceGroup;
+  final String? storageAccountResourceGroup,
+
   /// Terraform Storage Account Subscription
-  final String? storageAccountSubscription;
+  final String? storageAccountSubscription,
+
   /// Terraform Container Name
-  final String? storageContainerName;
+  final String? storageContainerName,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
-  final List<IacTemplatePropertiesResponse>? templates;
+  final Map<String, String>? tags,
+  final List<IacTemplatePropertiesResponse>? templates,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetIacProfileResult].
-  /// [authStatus] Determines the authorization status of requests.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [branchName] Repository Branch Name
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [prStatus] The status of the Pull Request submitted against the users repository.
-  /// [pullNumber] The number associated with the submitted pull request.
-  /// [repositoryMainBranch] Repository Main Branch
-  /// [repositoryName] Repository Name
-  /// [repositoryOwner] Repository Owner
-  /// [stages] Optional.
-  /// [storageAccountName] Terraform Storage Account Name
-  /// [storageAccountResourceGroup] Terraform Storage Account Resource Group
-  /// [storageAccountSubscription] Terraform Storage Account Subscription
-  /// [storageContainerName] Terraform Container Name
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [templates] Optional.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetIacProfileResult({
-    this.authStatus,
-    this.azureApiVersion,
-    this.branchName,
-    this.etag,
-    this.id,
-    this.location,
-    this.name,
-    this.prStatus,
-    this.pullNumber,
-    this.repositoryMainBranch,
-    this.repositoryName,
-    this.repositoryOwner,
-    this.stages,
-    this.storageAccountName,
-    this.storageAccountResourceGroup,
-    this.storageAccountSubscription,
-    this.storageContainerName,
-    this.systemData,
-    this.tags,
-    this.templates,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authStatus': ?authStatus,
@@ -108,41 +81,95 @@ class GetIacProfileResult {
       'repositoryMainBranch': ?repositoryMainBranch,
       'repositoryName': ?repositoryName,
       'repositoryOwner': ?repositoryOwner,
-      'stages': ?(() { final guardedValue = stages; if (guardedValue == null) return null; return pulumi.Input.encodeList<StagePropertiesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'stages': ?switch (stages) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            StagePropertiesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'storageAccountName': ?storageAccountName,
       'storageAccountResourceGroup': ?storageAccountResourceGroup,
       'storageAccountSubscription': ?storageAccountSubscription,
       'storageContainerName': ?storageContainerName,
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
-      'templates': ?(() { final guardedValue = templates; if (guardedValue == null) return null; return pulumi.Input.encodeList<IacTemplatePropertiesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'templates': ?switch (templates) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            IacTemplatePropertiesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'type': ?type,
     };
   }
 
-  factory GetIacProfileResult.fromMap(Map<String, dynamic> map) {
-    return GetIacProfileResult(
-      authStatus: (() { final guardedValue = map['authStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      branchName: (() { final guardedValue = map['branchName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      prStatus: (() { final guardedValue = map['prStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pullNumber: (() { final guardedValue = map['pullNumber']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      repositoryMainBranch: (() { final guardedValue = map['repositoryMainBranch']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      repositoryName: (() { final guardedValue = map['repositoryName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      repositoryOwner: (() { final guardedValue = map['repositoryOwner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stages: (() { final guardedValue = map['stages']; if (guardedValue == null) return null; return pulumi.Input.decodeList<StagePropertiesResponse>(guardedValue, (value) => StagePropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      storageAccountName: (() { final guardedValue = map['storageAccountName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountResourceGroup: (() { final guardedValue = map['storageAccountResourceGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountSubscription: (() { final guardedValue = map['storageAccountSubscription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageContainerName: (() { final guardedValue = map['storageContainerName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      templates: (() { final guardedValue = map['templates']; if (guardedValue == null) return null; return pulumi.Input.decodeList<IacTemplatePropertiesResponse>(guardedValue, (value) => IacTemplatePropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authStatus: pulumi.decodeOptional(map['authStatus'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      branchName: pulumi.decodeOptional(map['branchName'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      prStatus: pulumi.decodeOptional(map['prStatus'], pulumi.decodeString),
+      pullNumber: pulumi.decodeOptional(map['pullNumber'], pulumi.decodeInt),
+      repositoryMainBranch: pulumi.decodeOptional(
+        map['repositoryMainBranch'],
+        pulumi.decodeString,
+      ),
+      repositoryName: pulumi.decodeOptional(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
+      repositoryOwner: pulumi.decodeOptional(
+        map['repositoryOwner'],
+        pulumi.decodeString,
+      ),
+      stages: pulumi.decodeOptional(
+        map['stages'],
+        (value) =>
+            pulumi.decodeObjectList(value, StagePropertiesResponse.fromMap),
+      ),
+      storageAccountName: pulumi.decodeOptional(
+        map['storageAccountName'],
+        pulumi.decodeString,
+      ),
+      storageAccountResourceGroup: pulumi.decodeOptional(
+        map['storageAccountResourceGroup'],
+        pulumi.decodeString,
+      ),
+      storageAccountSubscription: pulumi.decodeOptional(
+        map['storageAccountSubscription'],
+        pulumi.decodeString,
+      ),
+      storageContainerName: pulumi.decodeOptional(
+        map['storageContainerName'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      templates: pulumi.decodeOptional(
+        map['templates'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          IacTemplatePropertiesResponse.fromMap,
+        ),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

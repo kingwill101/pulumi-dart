@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_endpoint_iam_policy_args.dart';
 import 'ai_endpoint_iam_policy_state.dart';
 
@@ -18,11 +19,11 @@ class AiEndpointIamPolicy extends pulumi.CustomResource {
     AiEndpointIamPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEndpointIamPolicy:AiEndpointIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiEndpointIamPolicy:AiEndpointIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
@@ -49,11 +50,11 @@ class AiEndpointIamPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEndpointIamPolicy:AiEndpointIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiEndpointIamPolicy:AiEndpointIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Write a Data Access (Gin) log
-class DataAccessOptionsResponseGameservicesV1beta {
-  final pulumi.Input<String> logMode;
-
-  /// Creates a new [DataAccessOptionsResponseGameservicesV1beta].
-  /// [logMode] Required.
-  const DataAccessOptionsResponseGameservicesV1beta({
-    required this.logMode,
-  });
-
+class const DataAccessOptionsResponseGameservicesV1beta({
+  required final pulumi.Input<String> logMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logMode': logMode,
-    };
+    return <String, dynamic>{'logMode': logMode};
   }
 
-  factory DataAccessOptionsResponseGameservicesV1beta.fromMap(Map<String, dynamic> map) {
-    return DataAccessOptionsResponseGameservicesV1beta(
-      logMode: pulumi.Input.fromValue(map['logMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logMode: pulumi.decodeInput(map['logMode'], pulumi.decodeString),
     );
   }
 }

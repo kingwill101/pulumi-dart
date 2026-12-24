@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRolePolicyAttachmentsAttachedPolicy {
+class const GetRolePolicyAttachmentsAttachedPolicy({
   /// ARN of the attached managed policy.
-  final pulumi.Input<String> policyArn;
+  required final pulumi.Input<String> policyArn,
+
   /// Name of the attached managed policy.
-  final pulumi.Input<String> policyName;
-
-  /// Creates a new [GetRolePolicyAttachmentsAttachedPolicy].
-  /// [policyArn] ARN of the attached managed policy.
-  /// [policyName] Name of the attached managed policy.
-  const GetRolePolicyAttachmentsAttachedPolicy({
-    required this.policyArn,
-    required this.policyName,
-  });
-
+  required final pulumi.Input<String> policyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyArn': policyArn,
-      'policyName': policyName,
-    };
+    return <String, dynamic>{'policyArn': policyArn, 'policyName': policyName};
   }
 
-  factory GetRolePolicyAttachmentsAttachedPolicy.fromMap(Map<String, dynamic> map) {
-    return GetRolePolicyAttachmentsAttachedPolicy(
-      policyArn: pulumi.Input.fromValue(map['policyArn'] as String),
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyArn: pulumi.decodeInput(map['policyArn'], pulumi.decodeString),
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
     );
   }
 }

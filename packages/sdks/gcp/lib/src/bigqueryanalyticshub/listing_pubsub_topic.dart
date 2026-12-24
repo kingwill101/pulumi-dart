@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListingPubsubTopic {
+class const ListingPubsubTopic({
   /// Region hint on where the data might be published. Data affinity regions are modifiable.
   /// See https://cloud.google.com/about/locations for full listing of possible Cloud regions.
-  final pulumi.Input<List<String>?>? dataAffinityRegions;
+  final pulumi.Input<List<String>?>? dataAffinityRegions,
+
   /// Resource name of the Pub/Sub topic source for this listing. e.g. projects/myproject/topics/topicId
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [ListingPubsubTopic].
-  /// [dataAffinityRegions] Region hint on where the data might be published. Data affinity regions are modifiable.
-  /// [topic] Resource name of the Pub/Sub topic source for this listing. e.g. projects/myproject/topics/topicId
-  const ListingPubsubTopic({
-    this.dataAffinityRegions,
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataAffinityRegions': ?dataAffinityRegions,
@@ -24,10 +17,13 @@ class ListingPubsubTopic {
     };
   }
 
-  factory ListingPubsubTopic.fromMap(Map<String, dynamic> map) {
-    return ListingPubsubTopic(
-      dataAffinityRegions: (() { final guardedValue = map['dataAffinityRegions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataAffinityRegions: pulumi.decodeOptionalInput(
+        map['dataAffinityRegions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

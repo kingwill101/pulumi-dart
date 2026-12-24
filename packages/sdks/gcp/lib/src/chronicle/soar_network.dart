@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'soar_network_args.dart';
 import 'soar_network_state.dart';
 
@@ -193,6 +194,7 @@ import 'soar_network_state.dart';
 class SoarNetwork extends pulumi.CustomResource {
   /// Subnet in CIDR format.
   late final pulumi.Output<String> address;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -200,23 +202,31 @@ class SoarNetwork extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// SoarNetwork name, limited to 4096 characters.
   late final pulumi.Output<String> displayName;
+
   /// SoarNetwork associated logical environments.
   late final pulumi.Output<String> environmentsJson;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the SoarNetwork.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/soarNetworks/{soar_network}
   late final pulumi.Output<String> name;
+
   /// SoarNetwork priority.
   late final pulumi.Output<int?> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Id of the soarNetwork record.
   late final pulumi.Output<String> soarNetworkId;
 
@@ -229,11 +239,11 @@ class SoarNetwork extends pulumi.CustomResource {
     SoarNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/soarNetwork:SoarNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/soarNetwork:SoarNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     address = registerOutput<String>('address');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -265,11 +275,11 @@ class SoarNetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/soarNetwork:SoarNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/soarNetwork:SoarNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String>('address');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -297,7 +307,7 @@ class SoarNetwork extends pulumi.CustomResource {
     environmentsJson = registerOutput<String>('environmentsJson');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int?>('priority');
     project = registerOutput<String>('project');
     soarNetworkId = registerOutput<String>('soarNetworkId');

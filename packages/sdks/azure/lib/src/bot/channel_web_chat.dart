@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_web_chat_args.dart';
 import 'channel_web_chat_site.dart';
 import 'channel_web_chat_state.dart';
@@ -283,10 +284,13 @@ import 'channel_web_chat_state.dart';
 class ChannelWebChat extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource group where the Web Chat Channel should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A site represents a client application that you want to connect to your bot. One or more `site` blocks as defined below.
   late final pulumi.Output<List<ChannelWebChatSite>?> sites;
 
@@ -299,15 +303,21 @@ class ChannelWebChat extends pulumi.CustomResource {
     ChannelWebChatArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelWebChat:ChannelWebChat',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:bot/channelWebChat:ChannelWebChat',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     botName = registerOutput<String>('botName');
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelWebChatSite>?>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelWebChatSite>(guardedValue, (value) => ChannelWebChatSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelWebChatSite>?>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelWebChatSite.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ChannelWebChat] resource's state with the given [name] and [id].
@@ -329,15 +339,21 @@ class ChannelWebChat extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelWebChat:ChannelWebChat',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelWebChat:ChannelWebChat',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelWebChatSite>?>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelWebChatSite>(guardedValue, (value) => ChannelWebChatSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelWebChatSite>?>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelWebChatSite.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ChannelWebChat] resource.
@@ -352,6 +368,12 @@ class ChannelWebChat extends pulumi.CustomResource {
     botName = registerOutput<String>('botName');
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelWebChatSite>?>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelWebChatSite>(guardedValue, (value) => ChannelWebChatSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelWebChatSite>?>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelWebChatSite.fromMap),
+      ),
+    );
   }
 }

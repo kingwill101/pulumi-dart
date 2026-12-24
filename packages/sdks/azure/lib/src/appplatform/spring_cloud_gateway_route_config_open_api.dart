@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpringCloudGatewayRouteConfigOpenApi {
+class const SpringCloudGatewayRouteConfigOpenApi({
   /// The URI of OpenAPI specification.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [SpringCloudGatewayRouteConfigOpenApi].
-  /// [uri] The URI of OpenAPI specification.
-  const SpringCloudGatewayRouteConfigOpenApi({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory SpringCloudGatewayRouteConfigOpenApi.fromMap(Map<String, dynamic> map) {
-    return SpringCloudGatewayRouteConfigOpenApi(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed service identity (either system assigned, or none)
-class SystemAssignedServiceIdentityResponse {
+class const SystemAssignedServiceIdentityResponse({
   /// The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Type of managed service identity (either system assigned, or none).
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SystemAssignedServiceIdentityResponse].
-  /// [principalId] The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.
-  /// [tenantId] The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
-  /// [type] Type of managed service identity (either system assigned, or none).
-  const SystemAssignedServiceIdentityResponse({
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -29,11 +21,11 @@ class SystemAssignedServiceIdentityResponse {
     };
   }
 
-  factory SystemAssignedServiceIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return SystemAssignedServiceIdentityResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

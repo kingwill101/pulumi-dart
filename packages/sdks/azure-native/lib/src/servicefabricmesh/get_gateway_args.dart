@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGateway.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabricmesh_get_gateway_args_doc}
-class GetGatewayArgs {
+class const GetGatewayArgs({
   /// The identity of the gateway.
-  final pulumi.Input<String> gatewayResourceName;
+  required final pulumi.Input<String> gatewayResourceName,
+
   /// Azure resource group name
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGatewayArgs].
-  /// [gatewayResourceName] The identity of the gateway.
-  /// [resourceGroupName] Azure resource group name
-  const GetGatewayArgs({
-    required this.gatewayResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayResourceName': gatewayResourceName,
@@ -27,10 +20,16 @@ class GetGatewayArgs {
     };
   }
 
-  factory GetGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetGatewayArgs(
-      gatewayResourceName: pulumi.Input.fromValue(map['gatewayResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayResourceName: pulumi.decodeInput(
+        map['gatewayResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

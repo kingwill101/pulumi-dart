@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_analytics_workspace_args.dart';
 import 'get_analytics_workspace_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetAnalyticsWorkspaceResult> getAnalyticsWorkspaceOutput(
   GetAnalyticsWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:operationalinsights/getAnalyticsWorkspace:getAnalyticsWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnalyticsWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:operationalinsights/getAnalyticsWorkspace:getAnalyticsWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnalyticsWorkspaceResult.fromMap);
 }

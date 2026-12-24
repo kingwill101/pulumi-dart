@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_docker_image_args.dart';
 import 'get_docker_image_result.dart';
 import 'get_docker_images_args.dart';
@@ -288,11 +289,13 @@ pulumi.Output<GetDockerImageResult> getDockerImageOutput(
   GetDockerImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getDockerImage:getDockerImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDockerImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getDockerImage:getDockerImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDockerImageResult.fromMap);
 }
 
 /// Get information about Artifact Registry Docker images.
@@ -426,11 +429,13 @@ pulumi.Output<GetDockerImagesResult> getDockerImagesOutput(
   GetDockerImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getDockerImages:getDockerImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDockerImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getDockerImages:getDockerImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDockerImagesResult.fromMap);
 }
 
 /// Downloads a single file from a Google Artifact Registry repository to a local
@@ -466,11 +471,13 @@ pulumi.Output<GetFileResult> getFileOutput(
   GetFileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getFile:getFile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getFile:getFile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFileResult.fromMap);
 }
 
 /// Get Artifact Registry locations available for a project.
@@ -779,11 +786,13 @@ pulumi.Output<GetLocationsResult> getLocationsOutput(
   GetLocationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getLocations:getLocations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getLocations:getLocations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationsResult.fromMap);
 }
 
 /// This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the artifact and optional version.
@@ -1013,11 +1022,13 @@ pulumi.Output<GetMavenArtifactResult> getMavenArtifactOutput(
   GetMavenArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getMavenArtifact:getMavenArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMavenArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getMavenArtifact:getMavenArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMavenArtifactResult.fromMap);
 }
 
 /// Get information about Artifact Registry Maven artifacts.
@@ -1151,11 +1162,13 @@ pulumi.Output<GetMavenArtifactsResult> getMavenArtifactsOutput(
   GetMavenArtifactsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getMavenArtifacts:getMavenArtifacts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMavenArtifactsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getMavenArtifacts:getMavenArtifacts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMavenArtifactsResult.fromMap);
 }
 
 /// This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version.
@@ -1378,11 +1391,13 @@ pulumi.Output<GetNpmPackageResult> getNpmPackageOutput(
   GetNpmPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getNpmPackage:getNpmPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNpmPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getNpmPackage:getNpmPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNpmPackageResult.fromMap);
 }
 
 /// Get information about Artifact Registry Npm packages.
@@ -1516,11 +1531,13 @@ pulumi.Output<GetNpmPackagesResult> getNpmPackagesOutput(
   GetNpmPackagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getNpmPackages:getNpmPackages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNpmPackagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getNpmPackages:getNpmPackages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNpmPackagesResult.fromMap);
 }
 
 /// This data source fetches information of a package from a provided Artifact Registry repository.
@@ -1648,11 +1665,13 @@ pulumi.Output<GetPackageResult> getPackageOutput(
   GetPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getPackage:getPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getPackage:getPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPackageResult.fromMap);
 }
 
 /// Get information about Artifact Registry packages.
@@ -1786,11 +1805,13 @@ pulumi.Output<GetPackagesResult> getPackagesOutput(
   GetPackagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getPackages:getPackages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPackagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getPackages:getPackages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPackagesResult.fromMap);
 }
 
 /// This data source fetches information from a provided Artifact Registry repository, based on a the latest version of the package and optional version.
@@ -2013,11 +2034,13 @@ pulumi.Output<GetPythonPackageResult> getPythonPackageOutput(
   GetPythonPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getPythonPackage:getPythonPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPythonPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getPythonPackage:getPythonPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPythonPackageResult.fromMap);
 }
 
 /// Get information about Artifact Registry Python packages.
@@ -2151,11 +2174,13 @@ pulumi.Output<GetPythonPackagesResult> getPythonPackagesOutput(
   GetPythonPackagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getPythonPackages:getPythonPackages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPythonPackagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getPythonPackages:getPythonPackages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPythonPackagesResult.fromMap);
 }
 
 /// Get information about Artifact Registry repositories.
@@ -2287,11 +2312,13 @@ pulumi.Output<GetRepositoriesResult> getRepositoriesOutput(
   GetRepositoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getRepositories:getRepositories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getRepositories:getRepositories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoriesResult.fromMap);
 }
 
 /// Get information about a Google Artifact Registry Repository. For more information see
@@ -2425,11 +2452,13 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getRepository:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getRepository:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for repository
@@ -2569,11 +2598,13 @@ pulumi.Output<GetRepositoryIamPolicyResult> getRepositoryIamPolicyOutput(
   GetRepositoryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getRepositoryIamPolicy:getRepositoryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getRepositoryIamPolicy:getRepositoryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryIamPolicyResult.fromMap);
 }
 
 /// This data source fetches information of a tag from a provided Artifact Registry repository.
@@ -2719,11 +2750,13 @@ pulumi.Output<GetTagResult> getTagOutput(
   GetTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getTag:getTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getTag:getTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagResult.fromMap);
 }
 
 /// Get information about Artifact Registry tags.
@@ -2864,11 +2897,13 @@ pulumi.Output<GetTagsResult> getTagsOutput(
   GetTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getTags:getTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getTags:getTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagsResult.fromMap);
 }
 
 /// This data source fetches information of a version from a provided Artifact Registry repository.
@@ -3014,11 +3049,13 @@ pulumi.Output<GetVersionResult> getVersionOutput(
   GetVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getVersion:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getVersion:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionResult.fromMap);
 }
 
 /// Get information about Artifact Registry versions.
@@ -3159,9 +3196,11 @@ pulumi.Output<GetVersionsResult> getVersionsOutput(
   GetVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:artifactregistry/getVersions:getVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:artifactregistry/getVersions:getVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionsResult.fromMap);
 }

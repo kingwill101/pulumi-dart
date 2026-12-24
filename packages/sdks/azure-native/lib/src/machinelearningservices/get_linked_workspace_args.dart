@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLinkedWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_linked_workspace_args_doc}
-class GetLinkedWorkspaceArgs {
+class const GetLinkedWorkspaceArgs({
   /// Friendly name of the linked workspace
-  final pulumi.Input<String> linkName;
+  required final pulumi.Input<String> linkName,
+
   /// Name of the resource group in which workspace is located.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Azure Machine Learning workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetLinkedWorkspaceArgs].
-  /// [linkName] Friendly name of the linked workspace
-  /// [resourceGroupName] Name of the resource group in which workspace is located.
-  /// [workspaceName] Name of Azure Machine Learning workspace.
-  const GetLinkedWorkspaceArgs({
-    required this.linkName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkName': linkName,
@@ -32,11 +24,17 @@ class GetLinkedWorkspaceArgs {
     };
   }
 
-  factory GetLinkedWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinkedWorkspaceArgs(
-      linkName: pulumi.Input.fromValue(map['linkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkName: pulumi.decodeInput(map['linkName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

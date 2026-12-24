@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesShmemServer {
+class const DomainDevicesShmemServer({
   /// Specifies the path for the server related to the shared memory device.
-  final pulumi.Input<String?>? path;
-
-  /// Creates a new [DomainDevicesShmemServer].
-  /// [path] Specifies the path for the server related to the shared memory device.
-  const DomainDevicesShmemServer({
-    this.path,
-  });
-
+  final pulumi.Input<String?>? path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': ?path,
-    };
+    return <String, dynamic>{'path': ?path};
   }
 
-  factory DomainDevicesShmemServer.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesShmemServer(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
     );
   }
 }

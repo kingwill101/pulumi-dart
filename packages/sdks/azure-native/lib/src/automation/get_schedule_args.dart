@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_schedule_args_doc}
-class GetScheduleArgs {
+class const GetScheduleArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The schedule name.
-  final pulumi.Input<String> scheduleName;
-
-  /// Creates a new [GetScheduleArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scheduleName] The schedule name.
-  const GetScheduleArgs({
-    required this.automationAccountName,
-    required this.resourceGroupName,
-    required this.scheduleName,
-  });
-
+  required final pulumi.Input<String> scheduleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,20 @@ class GetScheduleArgs {
     };
   }
 
-  factory GetScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduleArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scheduleName: pulumi.Input.fromValue(map['scheduleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scheduleName: pulumi.decodeInput(
+        map['scheduleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

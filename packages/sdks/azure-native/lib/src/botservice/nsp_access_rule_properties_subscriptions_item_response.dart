@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subscription for inbound rule
-class NspAccessRulePropertiesSubscriptionsItemResponse {
+class const NspAccessRulePropertiesSubscriptionsItemResponse({
   /// Fully qualified identifier of subscription
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [NspAccessRulePropertiesSubscriptionsItemResponse].
-  /// [id] Fully qualified identifier of subscription
-  const NspAccessRulePropertiesSubscriptionsItemResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory NspAccessRulePropertiesSubscriptionsItemResponse.fromMap(Map<String, dynamic> map) {
-    return NspAccessRulePropertiesSubscriptionsItemResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

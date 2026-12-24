@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the port condition that needs to be matched.
-class AccessControlListPortCondition {
+class const AccessControlListPortCondition({
   /// List of protocol flags that need to be matched. Example: established | initial | &lt;List-of-TCP-flags&gt;. List of eligible TCP Flags are ack, fin, not-ack, not-fin, not-psh, not-rst, not-syn, not-urg, psh, rst, syn, urg
-  final pulumi.Input<List<String>?>? flags;
+  final pulumi.Input<List<String>?>? flags,
+
   /// Layer4 protocol type that needs to be matched.
-  final pulumi.Input<dynamic> layer4Protocol;
+  required final pulumi.Input<dynamic> layer4Protocol,
+
   /// List of the port Group Names that need to be matched.
-  final pulumi.Input<List<String>?>? portGroupNames;
+  final pulumi.Input<List<String>?>? portGroupNames,
+
   /// Port type that needs to be matched.
-  final pulumi.Input<dynamic>? portType;
+  final pulumi.Input<dynamic>? portType,
+
   /// List of the Ports that need to be matched.
-  final pulumi.Input<List<String>?>? ports;
-
-  /// Creates a new [AccessControlListPortCondition].
-  /// [flags] List of protocol flags that need to be matched. Example: established | initial | &lt;List-of-TCP-flags&gt;. List of eligible TCP Flags are ack, fin, not-ack, not-fin, not-psh, not-rst, not-syn, not-urg, psh, rst, syn, urg
-  /// [layer4Protocol] Layer4 protocol type that needs to be matched.
-  /// [portGroupNames] List of the port Group Names that need to be matched.
-  /// [portType] Port type that needs to be matched.
-  /// [ports] List of the Ports that need to be matched.
-  const AccessControlListPortCondition({
-    this.flags,
-    required this.layer4Protocol,
-    this.portGroupNames,
-    this.portType,
-    this.ports,
-  });
-
+  final pulumi.Input<List<String>?>? ports,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'flags': ?flags,
@@ -39,13 +29,25 @@ class AccessControlListPortCondition {
     };
   }
 
-  factory AccessControlListPortCondition.fromMap(Map<String, dynamic> map) {
-    return AccessControlListPortCondition(
-      flags: (() { final guardedValue = map['flags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      layer4Protocol: pulumi.Input.fromValue(map['layer4Protocol']),
-      portGroupNames: (() { final guardedValue = map['portGroupNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      portType: (() { final guardedValue = map['portType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ports: (() { final guardedValue = map['ports']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flags: pulumi.decodeOptionalInput(
+        map['flags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      layer4Protocol: pulumi.decodeInput(
+        map['layer4Protocol'],
+        (value) => value,
+      ),
+      portGroupNames: pulumi.decodeOptionalInput(
+        map['portGroupNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      portType: pulumi.decodeOptionalInput(map['portType'], (value) => value),
+      ports: pulumi.decodeOptionalInput(
+        map['ports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

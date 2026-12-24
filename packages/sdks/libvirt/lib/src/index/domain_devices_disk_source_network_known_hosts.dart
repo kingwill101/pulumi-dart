@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskSourceNetworkKnownHosts {
+class const DomainDevicesDiskSourceNetworkKnownHosts({
   /// Specifies the path to the file containing known hosts for the network storage.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [DomainDevicesDiskSourceNetworkKnownHosts].
-  /// [path] Specifies the path to the file containing known hosts for the network storage.
-  const DomainDevicesDiskSourceNetworkKnownHosts({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory DomainDevicesDiskSourceNetworkKnownHosts.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskSourceNetworkKnownHosts(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

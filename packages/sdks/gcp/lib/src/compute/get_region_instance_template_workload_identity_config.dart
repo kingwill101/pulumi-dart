@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionInstanceTemplateWorkloadIdentityConfig {
+class const GetRegionInstanceTemplateWorkloadIdentityConfig({
   /// Identity SPIFFE id.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// Specifies whether identity certificates are enabled.
-  final pulumi.Input<bool> identityCertificateEnabled;
-
-  /// Creates a new [GetRegionInstanceTemplateWorkloadIdentityConfig].
-  /// [identity] Identity SPIFFE id.
-  /// [identityCertificateEnabled] Specifies whether identity certificates are enabled.
-  const GetRegionInstanceTemplateWorkloadIdentityConfig({
-    required this.identity,
-    required this.identityCertificateEnabled,
-  });
-
+  required final pulumi.Input<bool> identityCertificateEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': identity,
@@ -23,10 +16,13 @@ class GetRegionInstanceTemplateWorkloadIdentityConfig {
     };
   }
 
-  factory GetRegionInstanceTemplateWorkloadIdentityConfig.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceTemplateWorkloadIdentityConfig(
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      identityCertificateEnabled: pulumi.Input.fromValue(map['identityCertificateEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      identityCertificateEnabled: pulumi.decodeInput(
+        map['identityCertificateEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

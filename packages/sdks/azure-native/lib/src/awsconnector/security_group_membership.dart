@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of SecurityGroupMembership
-class SecurityGroupMembership {
+class const SecurityGroupMembership({
   /// &lt;p&gt;The unique ID for this security group.&lt;/p&gt;
-  final pulumi.Input<String?>? securityGroupIdentifier;
+  final pulumi.Input<String?>? securityGroupIdentifier,
+
   /// &lt;p&gt;The status of this security group.&lt;/p&gt;
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [SecurityGroupMembership].
-  /// [securityGroupIdentifier] &lt;p&gt;The unique ID for this security group.&lt;/p&gt;
-  /// [status] &lt;p&gt;The status of this security group.&lt;/p&gt;
-  const SecurityGroupMembership({
-    this.securityGroupIdentifier,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIdentifier': ?securityGroupIdentifier,
@@ -24,10 +17,13 @@ class SecurityGroupMembership {
     };
   }
 
-  factory SecurityGroupMembership.fromMap(Map<String, dynamic> map) {
-    return SecurityGroupMembership(
-      securityGroupIdentifier: (() { final guardedValue = map['securityGroupIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIdentifier: pulumi.decodeOptionalInput(
+        map['securityGroupIdentifier'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

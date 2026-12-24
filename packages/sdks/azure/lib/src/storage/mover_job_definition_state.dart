@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering MoverJobDefinition resources.
-class MoverJobDefinitionState {
+class const MoverJobDefinitionState({
   /// Specifies the name of the Storage Mover Agent to assign for new Job Runs of this Storage Mover Job Definition.
-  final pulumi.Input<String?>? agentName;
+  final pulumi.Input<String?>? agentName,
+
   /// Specifies the strategy to use for copy. Possible values are `Additive` and `Mirror`.
-  final pulumi.Input<String?>? copyMode;
+  final pulumi.Input<String?>? copyMode,
+
   /// Specifies a description for this Storage Mover Job Definition.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the name which should be used for this Storage Mover Job Definition. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the name of the Storage Mover Source Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? sourceName;
+  final pulumi.Input<String?>? sourceName,
+
   /// Specifies the sub path to use when reading from the Storage Mover Source Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? sourceSubPath;
+  final pulumi.Input<String?>? sourceSubPath,
+
   /// Specifies the ID of the Storage Mover Project. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? storageMoverProjectId;
+  final pulumi.Input<String?>? storageMoverProjectId,
+
   /// Specifies the name of the Storage Mover target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? targetName;
+  final pulumi.Input<String?>? targetName,
+
   /// Specifies the sub path to use when writing to the Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? targetSubPath;
-
-  /// Creates a new [MoverJobDefinitionState].
-  /// [agentName] Specifies the name of the Storage Mover Agent to assign for new Job Runs of this Storage Mover Job Definition.
-  /// [copyMode] Specifies the strategy to use for copy. Possible values are `Additive` and `Mirror`.
-  /// [description] Specifies a description for this Storage Mover Job Definition.
-  /// [name] Specifies the name which should be used for this Storage Mover Job Definition. Changing this forces a new resource to be created.
-  /// [sourceName] Specifies the name of the Storage Mover Source Endpoint. Changing this forces a new resource to be created.
-  /// [sourceSubPath] Specifies the sub path to use when reading from the Storage Mover Source Endpoint. Changing this forces a new resource to be created.
-  /// [storageMoverProjectId] Specifies the ID of the Storage Mover Project. Changing this forces a new resource to be created.
-  /// [targetName] Specifies the name of the Storage Mover target Endpoint. Changing this forces a new resource to be created.
-  /// [targetSubPath] Specifies the sub path to use when writing to the Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  const MoverJobDefinitionState({
-    this.agentName,
-    this.copyMode,
-    this.description,
-    this.name,
-    this.sourceName,
-    this.sourceSubPath,
-    this.storageMoverProjectId,
-    this.targetName,
-    this.targetSubPath,
-  });
-
+  final pulumi.Input<String?>? targetSubPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentName': ?agentName,
@@ -59,17 +45,41 @@ class MoverJobDefinitionState {
     };
   }
 
-  factory MoverJobDefinitionState.fromMap(Map<String, dynamic> map) {
-    return MoverJobDefinitionState(
-      agentName: (() { final guardedValue = map['agentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      copyMode: (() { final guardedValue = map['copyMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceName: (() { final guardedValue = map['sourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceSubPath: (() { final guardedValue = map['sourceSubPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageMoverProjectId: (() { final guardedValue = map['storageMoverProjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetName: (() { final guardedValue = map['targetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetSubPath: (() { final guardedValue = map['targetSubPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentName: pulumi.decodeOptionalInput(
+        map['agentName'],
+        pulumi.decodeString,
+      ),
+      copyMode: pulumi.decodeOptionalInput(
+        map['copyMode'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sourceName: pulumi.decodeOptionalInput(
+        map['sourceName'],
+        pulumi.decodeString,
+      ),
+      sourceSubPath: pulumi.decodeOptionalInput(
+        map['sourceSubPath'],
+        pulumi.decodeString,
+      ),
+      storageMoverProjectId: pulumi.decodeOptionalInput(
+        map['storageMoverProjectId'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeOptionalInput(
+        map['targetName'],
+        pulumi.decodeString,
+      ),
+      targetSubPath: pulumi.decodeOptionalInput(
+        map['targetSubPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

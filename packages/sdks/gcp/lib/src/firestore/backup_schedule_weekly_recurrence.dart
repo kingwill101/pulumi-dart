@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupScheduleWeeklyRecurrence {
+class const BackupScheduleWeeklyRecurrence({
   /// The day of week to run.
   /// Possible values are: `DAY_OF_WEEK_UNSPECIFIED`, `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
-  final pulumi.Input<String?>? day;
-
-  /// Creates a new [BackupScheduleWeeklyRecurrence].
-  /// [day] The day of week to run.
-  const BackupScheduleWeeklyRecurrence({
-    this.day,
-  });
-
+  final pulumi.Input<String?>? day,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'day': ?day,
-    };
+    return <String, dynamic>{'day': ?day};
   }
 
-  factory BackupScheduleWeeklyRecurrence.fromMap(Map<String, dynamic> map) {
-    return BackupScheduleWeeklyRecurrence(
-      day: (() { final guardedValue = map['day']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      day: pulumi.decodeOptionalInput(map['day'], pulumi.decodeString),
     );
   }
 }

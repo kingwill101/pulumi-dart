@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'quick_connect_args.dart';
 import 'quick_connect_quick_connect_config.dart';
 import 'quick_connect_state.dart';
@@ -204,20 +205,28 @@ import 'quick_connect_state.dart';
 class QuickConnect extends pulumi.CustomResource {
   /// ARN of the Quick Connect.
   late final pulumi.Output<String> arn;
+
   /// Specifies the description of the Quick Connect.
   late final pulumi.Output<String?> description;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// Specifies the name of the Quick Connect.
   late final pulumi.Output<String> name;
+
   /// A block that defines the configuration information for the Quick Connect: `quickConnectType` and one of `phoneConfig`, `queueConfig`, `userConfig` . The Quick Connect Config block is documented below.
   late final pulumi.Output<QuickConnectQuickConnectConfig> quickConnectConfig;
+
   /// The identifier for the Quick Connect.
   late final pulumi.Output<String> quickConnectId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tags to apply to the Quick Connect. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -230,20 +239,38 @@ class QuickConnect extends pulumi.CustomResource {
     QuickConnectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/quickConnect:QuickConnect',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/quickConnect:QuickConnect',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     instanceId = registerOutput<String>('instanceId');
     this.name = registerOutput<String>('name');
-    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>('quickConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuickConnectQuickConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>(
+      'quickConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuickConnectQuickConnectConfig.fromMap,
+      ),
+    );
     quickConnectId = registerOutput<String>('quickConnectId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [QuickConnect] resource's state with the given [name] and [id].
@@ -265,20 +292,38 @@ class QuickConnect extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/quickConnect:QuickConnect',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/quickConnect:QuickConnect',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     instanceId = registerOutput<String>('instanceId');
     this.name = registerOutput<String>('name');
-    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>('quickConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuickConnectQuickConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>(
+      'quickConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuickConnectQuickConnectConfig.fromMap,
+      ),
+    );
     quickConnectId = registerOutput<String>('quickConnectId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [QuickConnect] resource.
@@ -293,11 +338,29 @@ class QuickConnect extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     instanceId = registerOutput<String>('instanceId');
-    this.name = registerOutput<String>('name');
-    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>('quickConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuickConnectQuickConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    quickConnectConfig = registerOutput<QuickConnectQuickConnectConfig>(
+      'quickConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuickConnectQuickConnectConfig.fromMap,
+      ),
+    );
     quickConnectId = registerOutput<String>('quickConnectId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

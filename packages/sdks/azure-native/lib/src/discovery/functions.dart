@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bookshelf_args.dart';
 import 'get_bookshelf_private_endpoint_connection_args.dart';
 import 'get_bookshelf_private_endpoint_connection_result.dart';
@@ -46,11 +47,13 @@ pulumi.Output<GetBookshelfResult> getBookshelfOutput(
   GetBookshelfArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getBookshelf',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBookshelfResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getBookshelf',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBookshelfResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the bookshelf.
@@ -60,7 +63,8 @@ pulumi.Output<GetBookshelfResult> getBookshelfOutput(
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native discovery [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_discovery_get_bookshelf_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBookshelfPrivateEndpointConnectionResult> getBookshelfPrivateEndpointConnection(
+Future<GetBookshelfPrivateEndpointConnectionResult>
+getBookshelfPrivateEndpointConnection(
   GetBookshelfPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -73,15 +77,18 @@ Future<GetBookshelfPrivateEndpointConnectionResult> getBookshelfPrivateEndpointC
   return GetBookshelfPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetBookshelfPrivateEndpointConnectionResult> getBookshelfPrivateEndpointConnectionOutput(
+pulumi.Output<GetBookshelfPrivateEndpointConnectionResult>
+getBookshelfPrivateEndpointConnectionOutput(
   GetBookshelfPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getBookshelfPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBookshelfPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getBookshelfPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBookshelfPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get a ChatModelDeployment
@@ -108,11 +115,13 @@ pulumi.Output<GetChatModelDeploymentResult> getChatModelDeploymentOutput(
   GetChatModelDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getChatModelDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChatModelDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getChatModelDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChatModelDeploymentResult.fromMap);
 }
 
 /// Get a NodePool
@@ -139,11 +148,13 @@ pulumi.Output<GetNodePoolResult> getNodePoolOutput(
   GetNodePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getNodePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getNodePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodePoolResult.fromMap);
 }
 
 /// Get a Project
@@ -170,11 +181,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Get a StorageAsset
@@ -201,11 +214,13 @@ pulumi.Output<GetStorageAssetResult> getStorageAssetOutput(
   GetStorageAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getStorageAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getStorageAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageAssetResult.fromMap);
 }
 
 /// Get a StorageContainer
@@ -232,11 +247,13 @@ pulumi.Output<GetStorageContainerResult> getStorageContainerOutput(
   GetStorageContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getStorageContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getStorageContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageContainerResult.fromMap);
 }
 
 /// Get a Supercomputer
@@ -263,11 +280,13 @@ pulumi.Output<GetSupercomputerResult> getSupercomputerOutput(
   GetSupercomputerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getSupercomputer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSupercomputerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getSupercomputer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSupercomputerResult.fromMap);
 }
 
 /// Get a Tool
@@ -294,11 +313,13 @@ pulumi.Output<GetToolResult> getToolOutput(
   GetToolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getTool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetToolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getTool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetToolResult.fromMap);
 }
 
 /// Get a Workspace
@@ -325,11 +346,13 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the workspace.
@@ -339,7 +362,8 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native discovery [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_discovery_get_workspace_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointConnection(
+Future<GetWorkspacePrivateEndpointConnectionResult>
+getWorkspacePrivateEndpointConnection(
   GetWorkspacePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -352,13 +376,16 @@ Future<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointC
   return GetWorkspacePrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspacePrivateEndpointConnectionResult> getWorkspacePrivateEndpointConnectionOutput(
+pulumi.Output<GetWorkspacePrivateEndpointConnectionResult>
+getWorkspacePrivateEndpointConnectionOutput(
   GetWorkspacePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:discovery:getWorkspacePrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspacePrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:discovery:getWorkspacePrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspacePrivateEndpointConnectionResult.fromMap);
 }

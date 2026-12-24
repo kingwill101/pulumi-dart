@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EvaluationGoldenTurnStepUserInputBlob {
+class const EvaluationGoldenTurnStepUserInputBlob({
   /// Raw bytes of the blob.
-  final pulumi.Input<String> data;
+  required final pulumi.Input<String> data,
+
   /// The IANA standard MIME type of the source data.
-  final pulumi.Input<String> mimeType;
-
-  /// Creates a new [EvaluationGoldenTurnStepUserInputBlob].
-  /// [data] Raw bytes of the blob.
-  /// [mimeType] The IANA standard MIME type of the source data.
-  const EvaluationGoldenTurnStepUserInputBlob({
-    required this.data,
-    required this.mimeType,
-  });
-
+  required final pulumi.Input<String> mimeType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': data,
-      'mimeType': mimeType,
-    };
+    return <String, dynamic>{'data': data, 'mimeType': mimeType};
   }
 
-  factory EvaluationGoldenTurnStepUserInputBlob.fromMap(Map<String, dynamic> map) {
-    return EvaluationGoldenTurnStepUserInputBlob(
-      data: pulumi.Input.fromValue(map['data'] as String),
-      mimeType: pulumi.Input.fromValue(map['mimeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeInput(map['data'], pulumi.decodeString),
+      mimeType: pulumi.decodeInput(map['mimeType'], pulumi.decodeString),
     );
   }
 }

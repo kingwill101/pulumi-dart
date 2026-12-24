@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectDeploymentConfigsProductionVectorizeBindings {
-  final pulumi.Input<String> indexName;
-
-  /// Creates a new [GetPagesProjectDeploymentConfigsProductionVectorizeBindings].
-  /// [indexName] Required.
-  const GetPagesProjectDeploymentConfigsProductionVectorizeBindings({
-    required this.indexName,
-  });
-
+class const GetPagesProjectDeploymentConfigsProductionVectorizeBindings({
+  required final pulumi.Input<String> indexName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'indexName': indexName,
-    };
+    return <String, dynamic>{'indexName': indexName};
   }
 
-  factory GetPagesProjectDeploymentConfigsProductionVectorizeBindings.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectDeploymentConfigsProductionVectorizeBindings(
-      indexName: pulumi.Input.fromValue(map['indexName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexName: pulumi.decodeInput(map['indexName'], pulumi.decodeString),
     );
   }
 }

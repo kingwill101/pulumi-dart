@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference {
+class const PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference({
   /// The bucket to scan.
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// If within a project-level config, then this must match the config's project id.
-  final pulumi.Input<String?>? projectId;
-
-  /// Creates a new [PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference].
-  /// [bucketName] The bucket to scan.
-  /// [projectId] If within a project-level config, then this must match the config's project id.
-  const PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference({
-    this.bucketName,
-    this.projectId,
-  });
-
+  final pulumi.Input<String?>? projectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -23,10 +16,16 @@ class PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourc
     };
   }
 
-  factory PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference.fromMap(Map<String, dynamic> map) {
-    return PreventionDiscoveryConfigTargetCloudStorageTargetFilterCloudStorageResourceReference(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

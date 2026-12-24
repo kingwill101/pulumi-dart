@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolIdentity {
+class const PoolIdentity({
   /// Specifies a list of User Assigned Managed Identity IDs to be assigned to this Batch Account.
-  final pulumi.Input<List<String>> identityIds;
+  required final pulumi.Input<List<String>> identityIds,
+
   /// Specifies the type of Managed Service Identity that should be configured on this Batch Account. Only possible value is `UserAssigned`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PoolIdentity].
-  /// [identityIds] Specifies a list of User Assigned Managed Identity IDs to be assigned to this Batch Account.
-  /// [type] Specifies the type of Managed Service Identity that should be configured on this Batch Account. Only possible value is `UserAssigned`.
-  const PoolIdentity({
-    required this.identityIds,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityIds': identityIds,
-      'type': type,
-    };
+    return <String, dynamic>{'identityIds': identityIds, 'type': type};
   }
 
-  factory PoolIdentity.fromMap(Map<String, dynamic> map) {
-    return PoolIdentity(
-      identityIds: pulumi.Input.fromValue((map['identityIds'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

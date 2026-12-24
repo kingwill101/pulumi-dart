@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The nfvi details.
-class NfviDetails {
+class const NfviDetails({
   /// The nfvi name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The nfvi type.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [NfviDetails].
-  /// [name] The nfvi name.
-  /// [type] The nfvi type.
-  const NfviDetails({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory NfviDetails.fromMap(Map<String, dynamic> map) {
-    return NfviDetails(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

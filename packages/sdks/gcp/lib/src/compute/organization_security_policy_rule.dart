@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_security_policy_rule_args.dart';
 import 'organization_security_policy_rule_header_action.dart';
 import 'organization_security_policy_rule_match.dart';
@@ -1686,6 +1687,7 @@ class OrganizationSecurityPolicyRule extends pulumi.CustomResource {
   /// "gotoNext": forward the request to the next hierarchical policy for evaluation.
   /// "redirect": redirect to a different target. Parameters for this action can be configured via redirectOptions. Only EXTERNAL_302 redirect type is supported for organization security policies.
   late final pulumi.Output<String> action;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1693,47 +1695,64 @@ class OrganizationSecurityPolicyRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the rule.
   late final pulumi.Output<String?> description;
+
   /// (Optional, Beta)
   /// The direction in which this rule applies. If unspecified an INGRESS rule is created.
   /// This field may only be specified when the versionedExpr is set to FIREWALL.
   /// Possible values are: `INGRESS`, `EGRESS`.
   late final pulumi.Output<String?> direction;
+
   /// (Optional, Beta)
   /// Denotes whether to enable logging for a particular rule.
   /// If logging is enabled, logs will be exported to the
   /// configured export destination in Stackdriver.
   /// This field may only be specified when the versionedExpr is set to FIREWALL.
   late final pulumi.Output<bool?> enableLogging;
+
   /// Optional, additional actions that are performed on headers.
   /// Structure is documented below.
-  late final pulumi.Output<OrganizationSecurityPolicyRuleHeaderAction?> headerAction;
+  late final pulumi.Output<OrganizationSecurityPolicyRuleHeaderAction?>
+  headerAction;
+
   /// A match condition that incoming traffic is evaluated against. If it evaluates to true, the corresponding 'action' is enforced.
   /// Structure is documented below.
   late final pulumi.Output<OrganizationSecurityPolicyRuleMatch> match;
+
   /// The ID of the OrganizationSecurityPolicy this rule applies to.
   late final pulumi.Output<String> policyId;
+
   /// Preconfigured WAF configuration to be applied for the rule.
   /// If the rule does not evaluate preconfigured WAF rules, i.e., if evaluatePreconfiguredWaf() is not used, this field will have no effect.
   /// Structure is documented below.
-  late final pulumi.Output<OrganizationSecurityPolicyRulePreconfiguredWafConfig?> preconfiguredWafConfig;
+  late final pulumi.Output<
+    OrganizationSecurityPolicyRulePreconfiguredWafConfig?
+  >
+  preconfiguredWafConfig;
+
   /// If set to true, the specified action is not enforced.
   late final pulumi.Output<bool?> preview;
+
   /// An integer indicating the priority of a rule in the list. The priority must be a value
   /// between 0 and 2147483647. Rules are evaluated from highest to lowest priority where 0 is the
   /// highest priority and 2147483647 is the lowest prority.
   late final pulumi.Output<int> priority;
+
   /// Parameters defining the redirect action. Cannot be specified for any other actions.
   /// Note: For organization security policies, only EXTERNAL_302 redirect type is supported. GOOGLE_RECAPTCHA is not supported.
   /// Structure is documented below.
-  late final pulumi.Output<OrganizationSecurityPolicyRuleRedirectOptions?> redirectOptions;
+  late final pulumi.Output<OrganizationSecurityPolicyRuleRedirectOptions?>
+  redirectOptions;
+
   /// (Optional, Beta)
   /// A list of network resource URLs to which this rule applies.
   /// This field allows you to control which network's VMs get
   /// this rule. If this field is left blank, all VMs
   /// within the organization will receive the rule.
   late final pulumi.Output<List<String>?> targetResources;
+
   /// (Optional, Beta)
   /// A list of service accounts indicating the sets of
   /// instances that are applied with this rule.
@@ -1748,25 +1767,63 @@ class OrganizationSecurityPolicyRule extends pulumi.CustomResource {
     OrganizationSecurityPolicyRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicyRule:OrganizationSecurityPolicyRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/organizationSecurityPolicyRule:OrganizationSecurityPolicyRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     action = registerOutput<String>('action');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     direction = registerOutput<String?>('direction');
     enableLogging = registerOutput<bool?>('enableLogging');
-    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>('headerAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleHeaderAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<OrganizationSecurityPolicyRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>(
+      'headerAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleHeaderAction.fromMap,
+      ),
+    );
+    match = registerOutput<OrganizationSecurityPolicyRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleMatch.fromMap,
+      ),
+    );
     policyId = registerOutput<String>('policyId');
-    preconfiguredWafConfig = registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>('preconfiguredWafConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    preconfiguredWafConfig =
+        registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>(
+          'preconfiguredWafConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap,
+          ),
+        );
     preview = registerOutput<bool?>('preview');
     priority = registerOutput<int>('priority');
-    redirectOptions = registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>('redirectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleRedirectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResources = registerOutput<List<String>?>('targetResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectOptions =
+        registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>(
+          'redirectOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRuleRedirectOptions.fromMap,
+          ),
+        );
+    targetResources = registerOutput<List<String>?>(
+      'targetResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [OrganizationSecurityPolicyRule] resource's state with the given [name] and [id].
@@ -1788,25 +1845,63 @@ class OrganizationSecurityPolicyRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicyRule:OrganizationSecurityPolicyRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/organizationSecurityPolicyRule:OrganizationSecurityPolicyRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     direction = registerOutput<String?>('direction');
     enableLogging = registerOutput<bool?>('enableLogging');
-    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>('headerAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleHeaderAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<OrganizationSecurityPolicyRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>(
+      'headerAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleHeaderAction.fromMap,
+      ),
+    );
+    match = registerOutput<OrganizationSecurityPolicyRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleMatch.fromMap,
+      ),
+    );
     policyId = registerOutput<String>('policyId');
-    preconfiguredWafConfig = registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>('preconfiguredWafConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    preconfiguredWafConfig =
+        registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>(
+          'preconfiguredWafConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap,
+          ),
+        );
     preview = registerOutput<bool?>('preview');
     priority = registerOutput<int>('priority');
-    redirectOptions = registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>('redirectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleRedirectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResources = registerOutput<List<String>?>('targetResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectOptions =
+        registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>(
+          'redirectOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRuleRedirectOptions.fromMap,
+          ),
+        );
+    targetResources = registerOutput<List<String>?>(
+      'targetResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OrganizationSecurityPolicyRule] resource.
@@ -1823,14 +1918,52 @@ class OrganizationSecurityPolicyRule extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     direction = registerOutput<String?>('direction');
     enableLogging = registerOutput<bool?>('enableLogging');
-    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>('headerAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleHeaderAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<OrganizationSecurityPolicyRuleMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headerAction = registerOutput<OrganizationSecurityPolicyRuleHeaderAction?>(
+      'headerAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleHeaderAction.fromMap,
+      ),
+    );
+    match = registerOutput<OrganizationSecurityPolicyRuleMatch>(
+      'match',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationSecurityPolicyRuleMatch.fromMap,
+      ),
+    );
     policyId = registerOutput<String>('policyId');
-    preconfiguredWafConfig = registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>('preconfiguredWafConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    preconfiguredWafConfig =
+        registerOutput<OrganizationSecurityPolicyRulePreconfiguredWafConfig?>(
+          'preconfiguredWafConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRulePreconfiguredWafConfig.fromMap,
+          ),
+        );
     preview = registerOutput<bool?>('preview');
     priority = registerOutput<int>('priority');
-    redirectOptions = registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>('redirectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationSecurityPolicyRuleRedirectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResources = registerOutput<List<String>?>('targetResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectOptions =
+        registerOutput<OrganizationSecurityPolicyRuleRedirectOptions?>(
+          'redirectOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationSecurityPolicyRuleRedirectOptions.fromMap,
+          ),
+        );
+    targetResources = registerOutput<List<String>?>(
+      'targetResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

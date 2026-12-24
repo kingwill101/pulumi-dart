@@ -2,28 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyAdmissionWhitelistPattern {
+class const PolicyAdmissionWhitelistPattern({
   /// An image name pattern to whitelist, in the form
   /// `registry/path/to/image`. This supports a trailing * as a
   /// wildcard, but this is allowed only in text after the registry/
   /// part.
-  final pulumi.Input<String> namePattern;
-
-  /// Creates a new [PolicyAdmissionWhitelistPattern].
-  /// [namePattern] An image name pattern to whitelist, in the form
-  const PolicyAdmissionWhitelistPattern({
-    required this.namePattern,
-  });
-
+  required final pulumi.Input<String> namePattern,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namePattern': namePattern,
-    };
+    return <String, dynamic>{'namePattern': namePattern};
   }
 
-  factory PolicyAdmissionWhitelistPattern.fromMap(Map<String, dynamic> map) {
-    return PolicyAdmissionWhitelistPattern(
-      namePattern: pulumi.Input.fromValue(map['namePattern'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namePattern: pulumi.decodeInput(map['namePattern'], pulumi.decodeString),
     );
   }
 }

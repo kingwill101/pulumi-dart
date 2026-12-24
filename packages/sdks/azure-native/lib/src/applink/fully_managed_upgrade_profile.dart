@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppLinkMember fully managed upgrade profile
-class FullyManagedUpgradeProfile {
+class const FullyManagedUpgradeProfile({
   /// Release channel
-  final pulumi.Input<dynamic> releaseChannel;
-
-  /// Creates a new [FullyManagedUpgradeProfile].
-  /// [releaseChannel] Release channel
-  const FullyManagedUpgradeProfile({
-    required this.releaseChannel,
-  });
-
+  required final pulumi.Input<dynamic> releaseChannel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'releaseChannel': releaseChannel,
-    };
+    return <String, dynamic>{'releaseChannel': releaseChannel};
   }
 
-  factory FullyManagedUpgradeProfile.fromMap(Map<String, dynamic> map) {
-    return FullyManagedUpgradeProfile(
-      releaseChannel: pulumi.Input.fromValue(map['releaseChannel']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      releaseChannel: pulumi.decodeInput(
+        map['releaseChannel'],
+        (value) => value,
+      ),
     );
   }
 }

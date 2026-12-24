@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseAccountCassandraTable.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_database_account_cassandra_table_args_doc}
-class GetDatabaseAccountCassandraTableArgs {
+class const GetDatabaseAccountCassandraTableArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB keyspace name.
-  final pulumi.Input<String> keyspaceName;
+  required final pulumi.Input<String> keyspaceName,
+
   /// Name of an Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Cosmos DB table name.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [GetDatabaseAccountCassandraTableArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [keyspaceName] Cosmos DB keyspace name.
-  /// [resourceGroupName] Name of an Azure resource group.
-  /// [tableName] Cosmos DB table name.
-  const GetDatabaseAccountCassandraTableArgs({
-    required this.accountName,
-    required this.keyspaceName,
-    required this.resourceGroupName,
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetDatabaseAccountCassandraTableArgs {
     };
   }
 
-  factory GetDatabaseAccountCassandraTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseAccountCassandraTableArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      keyspaceName: pulumi.Input.fromValue(map['keyspaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      keyspaceName: pulumi.decodeInput(
+        map['keyspaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

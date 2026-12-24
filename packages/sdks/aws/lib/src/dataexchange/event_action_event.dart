@@ -1,28 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_action_event_revision_published.dart';
 
-class EventActionEvent {
+class const EventActionEvent({
   /// Configuration for a Revision Published event.
   /// Described in `revisionPublished` Configuration Block below.
-  final pulumi.Input<EventActionEventRevisionPublished> revisionPublished;
-
-  /// Creates a new [EventActionEvent].
-  /// [revisionPublished] Configuration for a Revision Published event.
-  const EventActionEvent({
-    required this.revisionPublished,
-  });
-
+  required final pulumi.Input<EventActionEventRevisionPublished>
+  revisionPublished,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'revisionPublished': pulumi.Input.mapInputValue<EventActionEventRevisionPublished, Map<String, dynamic>>(revisionPublished, (value) => value.toMap()),
+      'revisionPublished':
+          pulumi.Input.mapInputValue<
+            EventActionEventRevisionPublished,
+            Map<String, dynamic>
+          >(revisionPublished, (value) => value.toMap()),
     };
   }
 
-  factory EventActionEvent.fromMap(Map<String, dynamic> map) {
-    return EventActionEvent(
-      revisionPublished: pulumi.Input.fromValue(EventActionEventRevisionPublished.fromMap((map['revisionPublished']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revisionPublished: pulumi.decodeObjectInput(
+        map['revisionPublished'],
+        EventActionEventRevisionPublished.fromMap,
+      ),
     );
   }
 }

@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_plugin_custom_plugin.dart';
 
-class ConnectorPlugin {
+class const ConnectorPlugin({
   /// Details about a custom plugin. See `customPlugin` Block for details.
-  final pulumi.Input<ConnectorPluginCustomPlugin> customPlugin;
-
-  /// Creates a new [ConnectorPlugin].
-  /// [customPlugin] Details about a custom plugin. See `customPlugin` Block for details.
-  const ConnectorPlugin({
-    required this.customPlugin,
-  });
-
+  required final pulumi.Input<ConnectorPluginCustomPlugin> customPlugin,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customPlugin': pulumi.Input.mapInputValue<ConnectorPluginCustomPlugin, Map<String, dynamic>>(customPlugin, (value) => value.toMap()),
+      'customPlugin':
+          pulumi.Input.mapInputValue<
+            ConnectorPluginCustomPlugin,
+            Map<String, dynamic>
+          >(customPlugin, (value) => value.toMap()),
     };
   }
 
-  factory ConnectorPlugin.fromMap(Map<String, dynamic> map) {
-    return ConnectorPlugin(
-      customPlugin: pulumi.Input.fromValue(ConnectorPluginCustomPlugin.fromMap((map['customPlugin']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customPlugin: pulumi.decodeObjectInput(
+        map['customPlugin'],
+        ConnectorPluginCustomPlugin.fromMap,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This message only contains a field of string array.
-class GoogleCloudIntegrationsV1alphaStringParameterArray {
+class const GoogleCloudIntegrationsV1alphaStringParameterArray({
   /// String array.
-  final pulumi.Input<List<String>?>? stringValues;
-
-  /// Creates a new [GoogleCloudIntegrationsV1alphaStringParameterArray].
-  /// [stringValues] String array.
-  const GoogleCloudIntegrationsV1alphaStringParameterArray({
-    this.stringValues,
-  });
-
+  final pulumi.Input<List<String>?>? stringValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'stringValues': ?stringValues,
-    };
+    return <String, dynamic>{'stringValues': ?stringValues};
   }
 
-  factory GoogleCloudIntegrationsV1alphaStringParameterArray.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIntegrationsV1alphaStringParameterArray(
-      stringValues: (() { final guardedValue = map['stringValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stringValues: pulumi.decodeOptionalInput(
+        map['stringValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

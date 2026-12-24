@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGen1Environment.
 /// {@endtemplate}
 /// {@macro pulumi_timeseriesinsights_get_gen1_environment_args_doc}
-class GetGen1EnvironmentArgs {
+class const GetGen1EnvironmentArgs({
   /// The name of the Time Series Insights environment associated with the specified resource group.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Setting $expand=status will include the status of the internal services of the environment in the Time Series Insights service.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// Name of an Azure Resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGen1EnvironmentArgs].
-  /// [environmentName] The name of the Time Series Insights environment associated with the specified resource group.
-  /// [expand] Setting $expand=status will include the status of the internal services of the environment in the Time Series Insights service.
-  /// [resourceGroupName] Name of an Azure Resource group.
-  const GetGen1EnvironmentArgs({
-    required this.environmentName,
-    this.expand,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -32,11 +24,17 @@ class GetGen1EnvironmentArgs {
     };
   }
 
-  factory GetGen1EnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetGen1EnvironmentArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

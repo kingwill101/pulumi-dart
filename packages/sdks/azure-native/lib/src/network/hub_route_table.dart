@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_route_response.dart';
 import 'hub_route_table_args.dart';
 
@@ -257,20 +258,28 @@ import 'hub_route_table_args.dart';
 class HubRouteTable extends pulumi.CustomResource {
   /// List of all connections associated with this route table.
   late final pulumi.Output<List<String>> associatedConnections;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// List of labels associated with this route table.
   late final pulumi.Output<List<String>?> labels;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// List of all connections that advertise to this route table.
   late final pulumi.Output<List<String>> propagatingConnections;
+
   /// The provisioning state of the RouteTable resource.
   late final pulumi.Output<String> provisioningState;
+
   /// List of all routes.
   late final pulumi.Output<List<HubRouteResponse>?> routes;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -283,19 +292,43 @@ class HubRouteTable extends pulumi.CustomResource {
     HubRouteTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:HubRouteTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedConnections = registerOutput<List<String>>('associatedConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:network:HubRouteTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedConnections = registerOutput<List<String>>(
+      'associatedConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String?>('name');
-    propagatingConnections = registerOutput<List<String>>('propagatingConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    propagatingConnections = registerOutput<List<String>>(
+      'propagatingConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    routes = registerOutput<List<HubRouteResponse>?>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubRouteResponse>(guardedValue, (value) => HubRouteResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<HubRouteResponse>?>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubRouteResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -308,14 +341,38 @@ class HubRouteTable extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associatedConnections = registerOutput<List<String>>('associatedConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedConnections = registerOutput<List<String>>(
+      'associatedConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String?>('name');
-    propagatingConnections = registerOutput<List<String>>('propagatingConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String?>('name');
+    propagatingConnections = registerOutput<List<String>>(
+      'propagatingConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    routes = registerOutput<List<HubRouteResponse>?>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubRouteResponse>(guardedValue, (value) => HubRouteResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<HubRouteResponse>?>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubRouteResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

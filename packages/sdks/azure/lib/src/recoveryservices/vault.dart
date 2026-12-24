@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vault_args.dart';
 import 'vault_encryption.dart';
 import 'vault_identity.dart';
@@ -191,35 +192,47 @@ import 'vault_state.dart';
 class Vault extends pulumi.CustomResource {
   /// Whether to enable the Classic experience for VMware replication. If set to `false` VMware machines will be protected using the new stateless ASR replication appliance. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> classicVmwareReplicationEnabled;
+
   /// Is cross region restore enabled for this Vault? Only can be `true`, when `storageModeType` is `GeoRedundant`. Defaults to `false`.
   ///
   /// &gt; **Note:** Once `crossRegionRestoreEnabled` is set to `true`, changing it back to `false` forces a new Recovery Service Vault to be created.
   late final pulumi.Output<bool?> crossRegionRestoreEnabled;
+
   /// An `encryption` block as defined below. Required with `identity`.
   ///
   /// &gt; **Note:** Once Encryption with your own key has been Enabled it's not possible to Disable it.
   late final pulumi.Output<VaultEncryption?> encryption;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<VaultIdentity?> identity;
+
   /// Immutability Settings of vault, possible values include: `Locked`, `Unlocked` and `Disabled`.
   ///
   /// &gt; **Note:** Once `immutability` is set to `Locked`, changing it to other values forces a new Recovery Services Vault to be created.
   late final pulumi.Output<String> immutability;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `monitoring` block as defined below.
   late final pulumi.Output<VaultMonitoring?> monitoring;
+
   /// Specifies the name of the Recovery Services Vault. Recovery Service Vault name must be 2 - 50 characters long, start with a letter, contain only letters, numbers and hyphens. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Is it enabled to access the vault from public networks. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group in which to create the Recovery Services Vault. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Sets the vault's SKU. Possible values include: `Standard`, `RS0`.
   late final pulumi.Output<String> sku;
   late final pulumi.Output<bool?> softDeleteEnabled;
+
   /// The storage type of the Recovery Services Vault. Possible values are `GeoRedundant`, `LocallyRedundant` and `ZoneRedundant`. Defaults to `GeoRedundant`.
   late final pulumi.Output<String?> storageModeType;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -227,30 +240,50 @@ class Vault extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Vault]. {@macro pulumi_recoveryservices_vault_vault_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Vault(
-    String name, {
-    VaultArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:recoveryservices/vault:Vault',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    classicVmwareReplicationEnabled = registerOutput<bool?>('classicVmwareReplicationEnabled');
-    crossRegionRestoreEnabled = registerOutput<bool?>('crossRegionRestoreEnabled');
-    encryption = registerOutput<VaultEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<VaultIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Vault(String name, {VaultArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:recoveryservices/vault:Vault',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    classicVmwareReplicationEnabled = registerOutput<bool?>(
+      'classicVmwareReplicationEnabled',
+    );
+    crossRegionRestoreEnabled = registerOutput<bool?>(
+      'crossRegionRestoreEnabled',
+    );
+    encryption = registerOutput<VaultEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultEncryption.fromMap),
+    );
+    identity = registerOutput<VaultIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VaultIdentity.fromMap),
+    );
     immutability = registerOutput<String>('immutability');
     location = registerOutput<String>('location');
-    monitoring = registerOutput<VaultMonitoring?>('monitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitoring = registerOutput<VaultMonitoring?>(
+      'monitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultMonitoring.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
     softDeleteEnabled = registerOutput<bool?>('softDeleteEnabled');
     storageModeType = registerOutput<String?>('storageModeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Vault] resource's state with the given [name] and [id].
@@ -272,25 +305,48 @@ class Vault extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:recoveryservices/vault:Vault',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    classicVmwareReplicationEnabled = registerOutput<bool?>('classicVmwareReplicationEnabled');
-    crossRegionRestoreEnabled = registerOutput<bool?>('crossRegionRestoreEnabled');
-    encryption = registerOutput<VaultEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<VaultIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:recoveryservices/vault:Vault',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    classicVmwareReplicationEnabled = registerOutput<bool?>(
+      'classicVmwareReplicationEnabled',
+    );
+    crossRegionRestoreEnabled = registerOutput<bool?>(
+      'crossRegionRestoreEnabled',
+    );
+    encryption = registerOutput<VaultEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultEncryption.fromMap),
+    );
+    identity = registerOutput<VaultIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VaultIdentity.fromMap),
+    );
     immutability = registerOutput<String>('immutability');
     location = registerOutput<String>('location');
-    monitoring = registerOutput<VaultMonitoring?>('monitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    monitoring = registerOutput<VaultMonitoring?>(
+      'monitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultMonitoring.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
     softDeleteEnabled = registerOutput<bool?>('softDeleteEnabled');
     storageModeType = registerOutput<String?>('storageModeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Vault] resource.
@@ -302,19 +358,42 @@ class Vault extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    classicVmwareReplicationEnabled = registerOutput<bool?>('classicVmwareReplicationEnabled');
-    crossRegionRestoreEnabled = registerOutput<bool?>('crossRegionRestoreEnabled');
-    encryption = registerOutput<VaultEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<VaultIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    classicVmwareReplicationEnabled = registerOutput<bool?>(
+      'classicVmwareReplicationEnabled',
+    );
+    crossRegionRestoreEnabled = registerOutput<bool?>(
+      'crossRegionRestoreEnabled',
+    );
+    encryption = registerOutput<VaultEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultEncryption.fromMap),
+    );
+    identity = registerOutput<VaultIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VaultIdentity.fromMap),
+    );
     immutability = registerOutput<String>('immutability');
     location = registerOutput<String>('location');
-    monitoring = registerOutput<VaultMonitoring?>('monitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VaultMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    monitoring = registerOutput<VaultMonitoring?>(
+      'monitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VaultMonitoring.fromMap),
+    );
+    name = registerOutput<String>('name');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
     softDeleteEnabled = registerOutput<bool?>('softDeleteEnabled');
     storageModeType = registerOutput<String?>('storageModeType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the load balancer type. A backend service created for one type of load balancer cannot be used with another. For more information, refer to Choosing a load balancer.
-enum BackendServiceLoadBalancingSchemeComputeBeta implements pulumi.PulumiEnum<String> {
+enum BackendServiceLoadBalancingSchemeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   external("EXTERNAL"),
   externalManaged("EXTERNAL_MANAGED"),
   internal("INTERNAL"),
@@ -9,16 +11,16 @@ enum BackendServiceLoadBalancingSchemeComputeBeta implements pulumi.PulumiEnum<S
   internalSelfManaged("INTERNAL_SELF_MANAGED"),
   invalidLoadBalancingScheme("INVALID_LOAD_BALANCING_SCHEME");
 
-  const BackendServiceLoadBalancingSchemeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendServiceLoadBalancingSchemeComputeBeta fromValue(String value) {
-    for (final item in BackendServiceLoadBalancingSchemeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendServiceLoadBalancingSchemeComputeBeta value: $value');
-  }
+  static BackendServiceLoadBalancingSchemeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "EXTERNAL" => .external,
+        "EXTERNAL_MANAGED" => .externalManaged,
+        "INTERNAL" => .internal,
+        "INTERNAL_MANAGED" => .internalManaged,
+        "INTERNAL_SELF_MANAGED" => .internalSelfManaged,
+        "INVALID_LOAD_BALANCING_SCHEME" => .invalidLoadBalancingScheme,
+        _ => throw ArgumentError(
+          'Unknown BackendServiceLoadBalancingSchemeComputeBeta value: $value',
+        ),
+      };
 }

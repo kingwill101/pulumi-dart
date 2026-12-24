@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// details of of the impact for which insight has been generated.
-class ImpactDetails {
+class const ImpactDetails({
   /// Time at which impact was ended according to reported impact.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Azure Id of the impact.
-  final pulumi.Input<String> impactId;
+  required final pulumi.Input<String> impactId,
+
   /// List of impacted Azure resources.
-  final pulumi.Input<String> impactedResourceId;
+  required final pulumi.Input<String> impactedResourceId,
+
   /// Time at which impact was started according to reported impact.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [ImpactDetails].
-  /// [endTime] Time at which impact was ended according to reported impact.
-  /// [impactId] Azure Id of the impact.
-  /// [impactedResourceId] List of impacted Azure resources.
-  /// [startTime] Time at which impact was started according to reported impact.
-  const ImpactDetails({
-    this.endTime,
-    required this.impactId,
-    required this.impactedResourceId,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': ?endTime,
@@ -34,12 +25,15 @@ class ImpactDetails {
     };
   }
 
-  factory ImpactDetails.fromMap(Map<String, dynamic> map) {
-    return ImpactDetails(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      impactId: pulumi.Input.fromValue(map['impactId'] as String),
-      impactedResourceId: pulumi.Input.fromValue(map['impactedResourceId'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      impactId: pulumi.decodeInput(map['impactId'], pulumi.decodeString),
+      impactedResourceId: pulumi.decodeInput(
+        map['impactedResourceId'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

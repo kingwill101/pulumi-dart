@@ -1,47 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_server_vpc_association_timeouts.dart';
 
 /// Input properties used for looking up and filtering RouteServerVpcAssociation resources.
-class RouteServerVpcAssociationState {
+class const RouteServerVpcAssociationState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Unique identifier for the route server to be associated.
-  final pulumi.Input<String?>? routeServerId;
-  final pulumi.Input<RouteServerVpcAssociationTimeouts?>? timeouts;
+  final pulumi.Input<String?>? routeServerId,
+  final pulumi.Input<RouteServerVpcAssociationTimeouts?>? timeouts,
+
   /// ID of the VPC to associate with the route server.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [RouteServerVpcAssociationState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routeServerId] Unique identifier for the route server to be associated.
-  /// [timeouts] Optional.
-  /// [vpcId] ID of the VPC to associate with the route server.
-  const RouteServerVpcAssociationState({
-    this.region,
-    this.routeServerId,
-    this.timeouts,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
       'routeServerId': ?routeServerId,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<RouteServerVpcAssociationTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            RouteServerVpcAssociationTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'vpcId': ?vpcId,
     };
   }
 
-  factory RouteServerVpcAssociationState.fromMap(Map<String, dynamic> map) {
-    return RouteServerVpcAssociationState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeServerId: (() { final guardedValue = map['routeServerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RouteServerVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routeServerId: pulumi.decodeOptionalInput(
+        map['routeServerId'],
+        pulumi.decodeString,
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        RouteServerVpcAssociationTimeouts.fromMap,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

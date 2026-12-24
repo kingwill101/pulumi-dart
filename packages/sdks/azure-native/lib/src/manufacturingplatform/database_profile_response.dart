@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties related to Database Resource
-class DatabaseProfileResponse {
+class const DatabaseProfileResponse({
   /// Resource Id of Cosmos Resource
-  final pulumi.Input<String> cosmosId;
-
-  /// Creates a new [DatabaseProfileResponse].
-  /// [cosmosId] Resource Id of Cosmos Resource
-  const DatabaseProfileResponse({
-    required this.cosmosId,
-  });
-
+  required final pulumi.Input<String> cosmosId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cosmosId': cosmosId,
-    };
+    return <String, dynamic>{'cosmosId': cosmosId};
   }
 
-  factory DatabaseProfileResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseProfileResponse(
-      cosmosId: pulumi.Input.fromValue(map['cosmosId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cosmosId: pulumi.decodeInput(map['cosmosId'], pulumi.decodeString),
     );
   }
 }

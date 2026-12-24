@@ -1,62 +1,65 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_iam_binding_condition.dart';
 
 /// Input properties used for looking up and filtering AccountIamBinding resources.
-class AccountIamBindingState {
+class const AccountIamBindingState({
   /// The billing account id.
   ///
   /// For `gcp.billing.AccountIamMember` or `gcp.billing.AccountIamBinding`:
-  final pulumi.Input<String?>? billingAccountId;
-  final pulumi.Input<AccountIamBindingCondition?>? condition;
+  final pulumi.Input<String?>? billingAccountId,
+  final pulumi.Input<AccountIamBindingCondition?>? condition,
+
   /// (Computed) The etag of the billing account's IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **user:{emailid}**: An email address that represents a specific Google account. For example, alice@gmail.com or joe@example.com.
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// The role that should be applied. Only one
   /// `gcp.billing.AccountIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`. Read more about roles [here](https://cloud.google.com/bigtable/docs/access-control#roles).
   ///
   /// `gcp.billing.AccountIamPolicy` only:
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [AccountIamBindingState].
-  /// [billingAccountId] The billing account id.
-  /// [condition] Optional.
-  /// [etag] (Computed) The etag of the billing account's IAM policy.
-  /// [members] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  const AccountIamBindingState({
-    this.billingAccountId,
-    this.condition,
-    this.etag,
-    this.members,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': ?billingAccountId,
-      'condition': ?pulumi.Input.mapOptionalInputValue<AccountIamBindingCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountIamBindingCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'members': ?members,
       'role': ?role,
     };
   }
 
-  factory AccountIamBindingState.fromMap(Map<String, dynamic> map) {
-    return AccountIamBindingState(
-      billingAccountId: (() { final guardedValue = map['billingAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeOptionalInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        AccountIamBindingCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

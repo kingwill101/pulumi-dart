@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupMembership.
 /// {@endtemplate}
 /// {@macro pulumi_quicksight_group_membership_group_membership_args_doc}
-class GroupMembershipArgs {
+class const GroupMembershipArgs({
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// Name of the group in which the member will be added.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Name of the member to add to the group.
-  final pulumi.Input<String> memberName;
+  required final pulumi.Input<String> memberName,
+
   /// Namespace that you want the user to be a part of. Defaults to `default`.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GroupMembershipArgs].
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [groupName] Name of the group in which the member will be added.
-  /// [memberName] Name of the member to add to the group.
-  /// [namespace] Namespace that you want the user to be a part of. Defaults to `default`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GroupMembershipArgs({
-    this.awsAccountId,
-    required this.groupName,
-    required this.memberName,
-    this.namespace,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsAccountId': ?awsAccountId,
@@ -42,13 +32,19 @@ class GroupMembershipArgs {
     };
   }
 
-  factory GroupMembershipArgs.fromMap(Map<String, dynamic> map) {
-    return GroupMembershipArgs(
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      memberName: pulumi.Input.fromValue(map['memberName'] as String),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      memberName: pulumi.decodeInput(map['memberName'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

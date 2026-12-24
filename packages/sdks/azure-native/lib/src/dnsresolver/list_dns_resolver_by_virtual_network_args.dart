@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDnsResolverByVirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_list_dns_resolver_by_virtual_network_args_doc}
-class ListDnsResolverByVirtualNetworkArgs {
+class const ListDnsResolverByVirtualNetworkArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The maximum number of results to return. If not specified, returns up to 100 results.
-  final pulumi.Input<int?>? top;
+  final pulumi.Input<int?>? top,
+
   /// The name of the virtual network.
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [ListDnsResolverByVirtualNetworkArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [top] The maximum number of results to return. If not specified, returns up to 100 results.
-  /// [virtualNetworkName] The name of the virtual network.
-  const ListDnsResolverByVirtualNetworkArgs({
-    required this.resourceGroupName,
-    this.top,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class ListDnsResolverByVirtualNetworkArgs {
     };
   }
 
-  factory ListDnsResolverByVirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return ListDnsResolverByVirtualNetworkArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      top: (() { final guardedValue = map['top']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      top: pulumi.decodeOptionalInput(map['top'], pulumi.decodeInt),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

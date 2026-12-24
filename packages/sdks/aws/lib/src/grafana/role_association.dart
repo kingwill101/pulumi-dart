@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_association_args.dart';
 import 'role_association_state.dart';
 
@@ -331,12 +332,16 @@ import 'role_association_state.dart';
 class RoleAssociation extends pulumi.CustomResource {
   /// AWS SSO group IDs to be assigned the role given in `role`.
   late final pulumi.Output<List<String>?> groupIds;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Grafana role. Valid values can be found [here](https://docs.aws.amazon.com/grafana/latest/APIReference/API_UpdateInstruction.html#ManagedGrafana-Type-UpdateInstruction-role).
   late final pulumi.Output<String> role;
+
   /// AWS SSO user IDs to be assigned the role given in `role`.
   late final pulumi.Output<List<String>?> userIds;
+
   /// Workspace ID.
   ///
   /// The following arguments are optional:
@@ -351,15 +356,27 @@ class RoleAssociation extends pulumi.CustomResource {
     RoleAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/roleAssociation:RoleAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    groupIds = registerOutput<List<String>?>('groupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:grafana/roleAssociation:RoleAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    groupIds = registerOutput<List<String>?>(
+      'groupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    userIds = registerOutput<List<String>?>('userIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userIds = registerOutput<List<String>?>(
+      'userIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -382,15 +399,27 @@ class RoleAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/roleAssociation:RoleAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    groupIds = registerOutput<List<String>?>('groupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:grafana/roleAssociation:RoleAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    groupIds = registerOutput<List<String>?>(
+      'groupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    userIds = registerOutput<List<String>?>('userIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userIds = registerOutput<List<String>?>(
+      'userIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -403,10 +432,22 @@ class RoleAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    groupIds = registerOutput<List<String>?>('groupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    groupIds = registerOutput<List<String>?>(
+      'groupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    userIds = registerOutput<List<String>?>('userIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userIds = registerOutput<List<String>?>(
+      'userIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

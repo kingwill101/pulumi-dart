@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guest_oscustomization_response.dart';
 import 'resource_pool_response.dart';
 import 'virtual_disk_controller_response.dart';
@@ -318,56 +319,82 @@ import 'virtual_nic_response.dart';
 class VirtualMachine extends pulumi.CustomResource {
   /// The amount of memory
   late final pulumi.Output<int> amountOfRam;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The list of Virtual Disks' Controllers
   late final pulumi.Output<List<VirtualDiskControllerResponse>> controllers;
+
   /// Virtual machine properties
   late final pulumi.Output<GuestOSCustomizationResponse?> customization;
+
   /// The list of Virtual Disks
   late final pulumi.Output<List<VirtualDiskResponse>?> disks;
+
   /// The DNS name of Virtual Machine in VCenter
   late final pulumi.Output<String> dnsname;
+
   /// Expose Guest OS or not
   late final pulumi.Output<bool?> exposeToGuestVM;
+
   /// The path to virtual machine folder in VCenter
   late final pulumi.Output<String> folder;
+
   /// The name of Guest OS
   late final pulumi.Output<String> guestOS;
+
   /// The Guest OS type
   late final pulumi.Output<String> guestOSType;
+
   /// Azure region
   late final pulumi.Output<String> location;
+
   /// {virtualMachineName}
   late final pulumi.Output<String> name;
+
   /// The list of Virtual NICs
   late final pulumi.Output<List<VirtualNicResponse>?> nics;
+
   /// The number of CPU cores
   late final pulumi.Output<int> numberOfCores;
+
   /// Password for login. Deprecated - use customization property
   late final pulumi.Output<String?> password;
+
   /// Private Cloud Id
   late final pulumi.Output<String> privateCloudId;
+
   /// The provisioning status of the resource
   late final pulumi.Output<String> provisioningState;
+
   /// The public ip of Virtual Machine
   late final pulumi.Output<String> publicIP;
+
   /// Virtual Machines Resource Pool
   late final pulumi.Output<ResourcePoolResponse?> resourcePool;
+
   /// The status of Virtual machine
   late final pulumi.Output<String> status;
+
   /// The list of tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Virtual Machine Template Id
   late final pulumi.Output<String?> templateId;
+
   /// {resourceProviderNamespace}/{resourceType}
   late final pulumi.Output<String> type;
+
   /// Username for login. Deprecated - use customization property
   late final pulumi.Output<String?> username;
+
   /// The list of Virtual VSphere Networks
   late final pulumi.Output<List<String>?> vSphereNetworks;
+
   /// The internal id of Virtual Machine in VCenter
   late final pulumi.Output<String> vmId;
+
   /// VMware tools version
   late final pulumi.Output<String> vmwaretools;
 
@@ -380,16 +407,37 @@ class VirtualMachine extends pulumi.CustomResource {
     VirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:vmwarecloudsimple:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:vmwarecloudsimple:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     amountOfRam = registerOutput<int>('amountOfRam');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    controllers = registerOutput<List<VirtualDiskControllerResponse>>('controllers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualDiskControllerResponse>(guardedValue, (value) => VirtualDiskControllerResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    customization = registerOutput<GuestOSCustomizationResponse?>('customization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestOSCustomizationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    disks = registerOutput<List<VirtualDiskResponse>?>('disks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualDiskResponse>(guardedValue, (value) => VirtualDiskResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    controllers = registerOutput<List<VirtualDiskControllerResponse>>(
+      'controllers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualDiskControllerResponse.fromMap,
+        ),
+      ),
+    );
+    customization = registerOutput<GuestOSCustomizationResponse?>(
+      'customization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GuestOSCustomizationResponse.fromMap,
+      ),
+    );
+    disks = registerOutput<List<VirtualDiskResponse>?>(
+      'disks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualDiskResponse.fromMap),
+      ),
+    );
     dnsname = registerOutput<String>('dnsname');
     exposeToGuestVM = registerOutput<bool?>('exposeToGuestVM');
     folder = registerOutput<String>('folder');
@@ -397,19 +445,41 @@ class VirtualMachine extends pulumi.CustomResource {
     guestOSType = registerOutput<String>('guestOSType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    nics = registerOutput<List<VirtualNicResponse>?>('nics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNicResponse>(guardedValue, (value) => VirtualNicResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    nics = registerOutput<List<VirtualNicResponse>?>(
+      'nics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualNicResponse.fromMap),
+      ),
+    );
     numberOfCores = registerOutput<int>('numberOfCores');
     password = registerOutput<String?>('password');
     privateCloudId = registerOutput<String>('privateCloudId');
     provisioningState = registerOutput<String>('provisioningState');
     publicIP = registerOutput<String>('publicIP');
-    resourcePool = registerOutput<ResourcePoolResponse?>('resourcePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourcePoolResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourcePool = registerOutput<ResourcePoolResponse?>(
+      'resourcePool',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourcePoolResponse.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String?>('templateId');
     type = registerOutput<String>('type');
     username = registerOutput<String?>('username');
-    vSphereNetworks = registerOutput<List<String>?>('vSphereNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vSphereNetworks = registerOutput<List<String>?>(
+      'vSphereNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vmId = registerOutput<String>('vmId');
     vmwaretools = registerOutput<String>('vmwaretools');
   }
@@ -425,29 +495,72 @@ class VirtualMachine extends pulumi.CustomResource {
       ) {
     amountOfRam = registerOutput<int>('amountOfRam');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    controllers = registerOutput<List<VirtualDiskControllerResponse>>('controllers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualDiskControllerResponse>(guardedValue, (value) => VirtualDiskControllerResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    customization = registerOutput<GuestOSCustomizationResponse?>('customization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestOSCustomizationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    disks = registerOutput<List<VirtualDiskResponse>?>('disks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualDiskResponse>(guardedValue, (value) => VirtualDiskResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    controllers = registerOutput<List<VirtualDiskControllerResponse>>(
+      'controllers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualDiskControllerResponse.fromMap,
+        ),
+      ),
+    );
+    customization = registerOutput<GuestOSCustomizationResponse?>(
+      'customization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GuestOSCustomizationResponse.fromMap,
+      ),
+    );
+    disks = registerOutput<List<VirtualDiskResponse>?>(
+      'disks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualDiskResponse.fromMap),
+      ),
+    );
     dnsname = registerOutput<String>('dnsname');
     exposeToGuestVM = registerOutput<bool?>('exposeToGuestVM');
     folder = registerOutput<String>('folder');
     guestOS = registerOutput<String>('guestOS');
     guestOSType = registerOutput<String>('guestOSType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    nics = registerOutput<List<VirtualNicResponse>?>('nics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNicResponse>(guardedValue, (value) => VirtualNicResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nics = registerOutput<List<VirtualNicResponse>?>(
+      'nics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VirtualNicResponse.fromMap),
+      ),
+    );
     numberOfCores = registerOutput<int>('numberOfCores');
     password = registerOutput<String?>('password');
     privateCloudId = registerOutput<String>('privateCloudId');
     provisioningState = registerOutput<String>('provisioningState');
     publicIP = registerOutput<String>('publicIP');
-    resourcePool = registerOutput<ResourcePoolResponse?>('resourcePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourcePoolResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourcePool = registerOutput<ResourcePoolResponse?>(
+      'resourcePool',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourcePoolResponse.fromMap),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String?>('templateId');
     type = registerOutput<String>('type');
     username = registerOutput<String?>('username');
-    vSphereNetworks = registerOutput<List<String>?>('vSphereNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vSphereNetworks = registerOutput<List<String>?>(
+      'vSphereNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vmId = registerOutput<String>('vmId');
     vmwaretools = registerOutput<String>('vmwaretools');
   }

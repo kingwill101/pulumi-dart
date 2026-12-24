@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum BackendRulePathTranslation implements pulumi.PulumiEnum<String> {
+enum BackendRulePathTranslation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pathTranslationUnspecified("PATH_TRANSLATION_UNSPECIFIED"),
   constantAddress("CONSTANT_ADDRESS"),
   appendPathToAddress("APPEND_PATH_TO_ADDRESS");
 
-  const BackendRulePathTranslation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendRulePathTranslation fromValue(String value) {
-    for (final item in BackendRulePathTranslation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendRulePathTranslation value: $value');
-  }
+  static BackendRulePathTranslation fromValue(String value) => switch (value) {
+    "PATH_TRANSLATION_UNSPECIFIED" => .pathTranslationUnspecified,
+    "CONSTANT_ADDRESS" => .constantAddress,
+    "APPEND_PATH_TO_ADDRESS" => .appendPathToAddress,
+    _ => throw ArgumentError(
+      'Unknown BackendRulePathTranslation value: $value',
+    ),
+  };
 }

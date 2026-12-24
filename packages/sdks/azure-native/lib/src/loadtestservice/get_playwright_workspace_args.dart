@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPlaywrightWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_loadtestservice_get_playwright_workspace_args_doc}
-class GetPlaywrightWorkspaceArgs {
+class const GetPlaywrightWorkspaceArgs({
   /// The name of the PlaywrightWorkspace
-  final pulumi.Input<String> playwrightWorkspaceName;
+  required final pulumi.Input<String> playwrightWorkspaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPlaywrightWorkspaceArgs].
-  /// [playwrightWorkspaceName] The name of the PlaywrightWorkspace
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPlaywrightWorkspaceArgs({
-    required this.playwrightWorkspaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'playwrightWorkspaceName': playwrightWorkspaceName,
@@ -27,10 +20,16 @@ class GetPlaywrightWorkspaceArgs {
     };
   }
 
-  factory GetPlaywrightWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetPlaywrightWorkspaceArgs(
-      playwrightWorkspaceName: pulumi.Input.fromValue(map['playwrightWorkspaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      playwrightWorkspaceName: pulumi.decodeInput(
+        map['playwrightWorkspaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

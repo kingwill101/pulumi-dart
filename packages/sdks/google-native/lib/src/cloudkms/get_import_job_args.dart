@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImportJob.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_get_import_job_args_doc}
-class GetImportJobArgs {
-  final pulumi.Input<String> importJobId;
-  final pulumi.Input<String> keyRingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetImportJobArgs].
-  /// [importJobId] Required.
-  /// [keyRingId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetImportJobArgs({
-    required this.importJobId,
-    required this.keyRingId,
-    required this.location,
-    this.project,
-  });
-
+class const GetImportJobArgs({
+  required final pulumi.Input<String> importJobId,
+  required final pulumi.Input<String> keyRingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'importJobId': importJobId,
@@ -33,12 +21,12 @@ class GetImportJobArgs {
     };
   }
 
-  factory GetImportJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetImportJobArgs(
-      importJobId: pulumi.Input.fromValue(map['importJobId'] as String),
-      keyRingId: pulumi.Input.fromValue(map['keyRingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importJobId: pulumi.decodeInput(map['importJobId'], pulumi.decodeString),
+      keyRingId: pulumi.decodeInput(map['keyRingId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

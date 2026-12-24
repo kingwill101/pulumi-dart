@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ServiceEmailDomainAssociation resources.
-class ServiceEmailDomainAssociationState {
+class const ServiceEmailDomainAssociationState({
   /// The ID of the Communication Service. Changing this forces a new communication service email domain association to be created.
-  final pulumi.Input<String?>? communicationServiceId;
+  final pulumi.Input<String?>? communicationServiceId,
+
   /// The ID of the EMail Service Domain. Changing this forces a new communication service email domain association to be created.
-  final pulumi.Input<String?>? emailServiceDomainId;
-
-  /// Creates a new [ServiceEmailDomainAssociationState].
-  /// [communicationServiceId] The ID of the Communication Service. Changing this forces a new communication service email domain association to be created.
-  /// [emailServiceDomainId] The ID of the EMail Service Domain. Changing this forces a new communication service email domain association to be created.
-  const ServiceEmailDomainAssociationState({
-    this.communicationServiceId,
-    this.emailServiceDomainId,
-  });
-
+  final pulumi.Input<String?>? emailServiceDomainId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communicationServiceId': ?communicationServiceId,
@@ -24,10 +17,16 @@ class ServiceEmailDomainAssociationState {
     };
   }
 
-  factory ServiceEmailDomainAssociationState.fromMap(Map<String, dynamic> map) {
-    return ServiceEmailDomainAssociationState(
-      communicationServiceId: (() { final guardedValue = map['communicationServiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailServiceDomainId: (() { final guardedValue = map['emailServiceDomainId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communicationServiceId: pulumi.decodeOptionalInput(
+        map['communicationServiceId'],
+        pulumi.decodeString,
+      ),
+      emailServiceDomainId: pulumi.decodeOptionalInput(
+        map['emailServiceDomainId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

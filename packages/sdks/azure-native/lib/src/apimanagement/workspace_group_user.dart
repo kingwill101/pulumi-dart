@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_contract_properties_response.dart';
 import 'user_identity_contract_response.dart';
 import 'workspace_group_user_args.dart';
@@ -170,24 +171,34 @@ import 'workspace_group_user_args.dart';
 class WorkspaceGroupUser extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Email address.
   late final pulumi.Output<String?> email;
+
   /// First name.
   late final pulumi.Output<String?> firstName;
+
   /// Collection of groups user is part of.
   late final pulumi.Output<List<GroupContractPropertiesResponse>> groups;
+
   /// Collection of user identities.
   late final pulumi.Output<List<UserIdentityContractResponse>?> identities;
+
   /// Last name.
   late final pulumi.Output<String?> lastName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Optional note about a user set by the administrator.
   late final pulumi.Output<String?> note;
+
   /// Date of user registration. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
   late final pulumi.Output<String?> registrationDate;
+
   /// Account state. Specifies whether the user is active or not. Blocked users are unable to sign into the developer portal or call any APIs of subscribed products. Default state is Active.
   late final pulumi.Output<String?> state;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -200,16 +211,34 @@ class WorkspaceGroupUser extends pulumi.CustomResource {
     WorkspaceGroupUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:WorkspaceGroupUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:WorkspaceGroupUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     email = registerOutput<String?>('email');
     firstName = registerOutput<String?>('firstName');
-    groups = registerOutput<List<GroupContractPropertiesResponse>>('groups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupContractPropertiesResponse>(guardedValue, (value) => GroupContractPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identities = registerOutput<List<UserIdentityContractResponse>?>('identities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserIdentityContractResponse>(guardedValue, (value) => UserIdentityContractResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    groups = registerOutput<List<GroupContractPropertiesResponse>>(
+      'groups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GroupContractPropertiesResponse.fromMap,
+        ),
+      ),
+    );
+    identities = registerOutput<List<UserIdentityContractResponse>?>(
+      'identities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserIdentityContractResponse.fromMap,
+        ),
+      ),
+    );
     lastName = registerOutput<String?>('lastName');
     this.name = registerOutput<String>('name');
     note = registerOutput<String?>('note');
@@ -230,10 +259,28 @@ class WorkspaceGroupUser extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     email = registerOutput<String?>('email');
     firstName = registerOutput<String?>('firstName');
-    groups = registerOutput<List<GroupContractPropertiesResponse>>('groups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupContractPropertiesResponse>(guardedValue, (value) => GroupContractPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identities = registerOutput<List<UserIdentityContractResponse>?>('identities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserIdentityContractResponse>(guardedValue, (value) => UserIdentityContractResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    groups = registerOutput<List<GroupContractPropertiesResponse>>(
+      'groups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GroupContractPropertiesResponse.fromMap,
+        ),
+      ),
+    );
+    identities = registerOutput<List<UserIdentityContractResponse>?>(
+      'identities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserIdentityContractResponse.fromMap,
+        ),
+      ),
+    );
     lastName = registerOutput<String?>('lastName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     note = registerOutput<String?>('note');
     registrationDate = registerOutput<String?>('registrationDate');
     state = registerOutput<String?>('state');

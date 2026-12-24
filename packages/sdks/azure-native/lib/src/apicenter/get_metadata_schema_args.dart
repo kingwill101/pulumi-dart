@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMetadataSchema.
 /// {@endtemplate}
 /// {@macro pulumi_apicenter_get_metadata_schema_args_doc}
-class GetMetadataSchemaArgs {
+class const GetMetadataSchemaArgs({
   /// The name of the metadata schema.
-  final pulumi.Input<String> metadataSchemaName;
+  required final pulumi.Input<String> metadataSchemaName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of Azure API Center service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetMetadataSchemaArgs].
-  /// [metadataSchemaName] The name of the metadata schema.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of Azure API Center service.
-  const GetMetadataSchemaArgs({
-    required this.metadataSchemaName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataSchemaName': metadataSchemaName,
@@ -32,11 +24,17 @@ class GetMetadataSchemaArgs {
     };
   }
 
-  factory GetMetadataSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetMetadataSchemaArgs(
-      metadataSchemaName: pulumi.Input.fromValue(map['metadataSchemaName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataSchemaName: pulumi.decodeInput(
+        map['metadataSchemaName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

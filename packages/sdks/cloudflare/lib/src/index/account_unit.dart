@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountUnit {
+class const AccountUnit({
   /// Tenant unit ID
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [AccountUnit].
-  /// [id] Tenant unit ID
-  const AccountUnit({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory AccountUnit.fromMap(Map<String, dynamic> map) {
-    return AccountUnit(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

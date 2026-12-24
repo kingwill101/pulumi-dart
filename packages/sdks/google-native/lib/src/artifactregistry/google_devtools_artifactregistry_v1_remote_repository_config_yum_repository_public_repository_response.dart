@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Publicly available Yum repositories constructed from a common repository base and a custom repository path.
-class GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse {
+class const GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse({
   /// A common public repository base for Yum.
-  final pulumi.Input<String> repositoryBase;
+  required final pulumi.Input<String> repositoryBase,
+
   /// A custom field to define a path to a specific repository from the base.
-  final pulumi.Input<String> repositoryPath;
-
-  /// Creates a new [GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse].
-  /// [repositoryBase] A common public repository base for Yum.
-  /// [repositoryPath] A custom field to define a path to a specific repository from the base.
-  const GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse({
-    required this.repositoryBase,
-    required this.repositoryPath,
-  });
-
+  required final pulumi.Input<String> repositoryPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'repositoryBase': repositoryBase,
@@ -24,10 +17,16 @@ class GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicR
     };
   }
 
-  factory GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryResponse(
-      repositoryBase: pulumi.Input.fromValue(map['repositoryBase'] as String),
-      repositoryPath: pulumi.Input.fromValue(map['repositoryPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repositoryBase: pulumi.decodeInput(
+        map['repositoryBase'],
+        pulumi.decodeString,
+      ),
+      repositoryPath: pulumi.decodeInput(
+        map['repositoryPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

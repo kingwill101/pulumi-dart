@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authority_args.dart';
 import 'get_authority_result.dart';
 import 'get_ca_pool_iam_policy_args.dart';
@@ -156,11 +157,13 @@ pulumi.Output<GetAuthorityResult> getAuthorityOutput(
   GetAuthorityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:certificateauthority/getAuthority:getAuthority',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:certificateauthority/getAuthority:getAuthority',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorityResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for capool
@@ -286,11 +289,13 @@ pulumi.Output<GetCaPoolIamPolicyResult> getCaPoolIamPolicyOutput(
   GetCaPoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:certificateauthority/getCaPoolIamPolicy:getCaPoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaPoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:certificateauthority/getCaPoolIamPolicy:getCaPoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCaPoolIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for certificatetemplate
@@ -412,13 +417,16 @@ Future<GetCertificateTemplateIamPolicyResult> getCertificateTemplateIamPolicy(
   return GetCertificateTemplateIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateTemplateIamPolicyResult> getCertificateTemplateIamPolicyOutput(
+pulumi.Output<GetCertificateTemplateIamPolicyResult>
+getCertificateTemplateIamPolicyOutput(
   GetCertificateTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:certificateauthority/getCertificateTemplateIamPolicy:getCertificateTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:certificateauthority/getCertificateTemplateIamPolicy:getCertificateTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateTemplateIamPolicyResult.fromMap);
 }

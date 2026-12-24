@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'grant_args.dart';
 import 'grant_state.dart';
 
@@ -439,18 +440,25 @@ import 'grant_state.dart';
 class Grant extends pulumi.CustomResource {
   /// The columns upon which to grant the privileges. Required when `objectType` is `column`. You cannot specify this option if the `objectType` is not `column`.
   late final pulumi.Output<List<String>?> columns;
+
   /// The database to grant privileges on for this role.
   late final pulumi.Output<String> database;
+
   /// The PostgreSQL object type to grant the privileges on (one of: database, schema, table, sequence, function, procedure, routine, foreign_data_wrapper, foreign_server, column).
   late final pulumi.Output<String> objectType;
+
   /// The objects upon which to grant the privileges. An empty list (the default) means to grant permissions on *all* objects of the specified type. You cannot specify this option if the `objectType` is `database` or `schema`. When `objectType` is `column`, only one value is allowed.
   late final pulumi.Output<List<String>?> objects;
+
   /// The list of privileges to grant. There are different kinds of privileges: SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, CREATE, CONNECT, TEMPORARY, EXECUTE, and USAGE. An empty list could be provided to revoke all privileges for this role.
   late final pulumi.Output<List<String>> privileges;
+
   /// The name of the role to grant privileges on, Set it to "public" for all roles.
   late final pulumi.Output<String> role;
+
   /// The database schema to grant privileges on for this role (Required except if objectType is "database")
   late final pulumi.Output<String?> schema;
+
   /// Whether the recipient of these privileges can grant the same privileges to others. Defaults to false.
   late final pulumi.Output<bool?> withGrantOption;
 
@@ -458,21 +466,36 @@ class Grant extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Grant]. {@macro pulumi_index_grant_grant_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Grant(
-    String name, {
-    GrantArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'postgresql:index/grant:Grant',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-        ) {
-    columns = registerOutput<List<String>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+  Grant(String name, {GrantArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'postgresql:index/grant:Grant',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+      ) {
+    columns = registerOutput<List<String>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     database = registerOutput<String>('database');
     objectType = registerOutput<String>('objectType');
-    objects = registerOutput<List<String>?>('objects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<String>>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    objects = registerOutput<List<String>?>(
+      'objects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<String>>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
     schema = registerOutput<String?>('schema');
     withGrantOption = registerOutput<bool?>('withGrantOption');
@@ -497,16 +520,34 @@ class Grant extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/grant:Grant',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    columns = registerOutput<List<String>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'postgresql:index/grant:Grant',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    columns = registerOutput<List<String>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     database = registerOutput<String>('database');
     objectType = registerOutput<String>('objectType');
-    objects = registerOutput<List<String>?>('objects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<String>>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    objects = registerOutput<List<String>?>(
+      'objects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<String>>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
     schema = registerOutput<String?>('schema');
     withGrantOption = registerOutput<bool?>('withGrantOption');
@@ -521,11 +562,29 @@ class Grant extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    columns = registerOutput<List<String>?>('columns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    columns = registerOutput<List<String>?>(
+      'columns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     database = registerOutput<String>('database');
     objectType = registerOutput<String>('objectType');
-    objects = registerOutput<List<String>?>('objects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<String>>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    objects = registerOutput<List<String>?>(
+      'objects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<String>>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
     schema = registerOutput<String?>('schema');
     withGrantOption = registerOutput<bool?>('withGrantOption');

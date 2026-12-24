@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineInputDataConfigPredefinedSplit {
+class const AiTrainingPipelineInputDataConfigPredefinedSplit({
   /// The key is a name of one of the Dataset's data columns.
-  final pulumi.Input<String> key;
-
-  /// Creates a new [AiTrainingPipelineInputDataConfigPredefinedSplit].
-  /// [key] The key is a name of one of the Dataset's data columns.
-  const AiTrainingPipelineInputDataConfigPredefinedSplit({
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-    };
+    return <String, dynamic>{'key': key};
   }
 
-  factory AiTrainingPipelineInputDataConfigPredefinedSplit.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineInputDataConfigPredefinedSplit(
-      key: pulumi.Input.fromValue(map['key'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(key: pulumi.decodeInput(map['key'], pulumi.decodeString));
   }
 }

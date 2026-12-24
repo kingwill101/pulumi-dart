@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcPeering resources.
-class VpcPeeringState {
+class const VpcPeeringState({
   /// The date and time of when the VPC Peering was created.
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// A name for the VPC Peering. Must be unique and contain alphanumeric characters, dashes, and periods only.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The status of the VPC Peering.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// A set of two VPC IDs to be peered.
-  final pulumi.Input<List<String>?>? vpcIds;
-
-  /// Creates a new [VpcPeeringState].
-  /// [createdAt] The date and time of when the VPC Peering was created.
-  /// [name] A name for the VPC Peering. Must be unique and contain alphanumeric characters, dashes, and periods only.
-  /// [status] The status of the VPC Peering.
-  /// [vpcIds] A set of two VPC IDs to be peered.
-  const VpcPeeringState({
-    this.createdAt,
-    this.name,
-    this.status,
-    this.vpcIds,
-  });
-
+  final pulumi.Input<List<String>?>? vpcIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -34,12 +25,18 @@ class VpcPeeringState {
     };
   }
 
-  factory VpcPeeringState.fromMap(Map<String, dynamic> map) {
-    return VpcPeeringState(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcIds: (() { final guardedValue = map['vpcIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      vpcIds: pulumi.decodeOptionalInput(
+        map['vpcIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

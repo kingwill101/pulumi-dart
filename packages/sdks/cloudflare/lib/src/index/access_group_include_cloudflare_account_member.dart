@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessGroupIncludeCloudflareAccountMember {
+class const AccessGroupIncludeCloudflareAccountMember({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [AccessGroupIncludeCloudflareAccountMember].
-  /// [accountId] Identifier.
-  const AccessGroupIncludeCloudflareAccountMember({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory AccessGroupIncludeCloudflareAccountMember.fromMap(Map<String, dynamic> map) {
-    return AccessGroupIncludeCloudflareAccountMember(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

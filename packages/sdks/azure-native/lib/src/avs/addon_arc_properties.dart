@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of an Arc addon
-class AddonArcProperties {
+class const AddonArcProperties({
   /// Addon type
   /// Expected value is 'Arc'.
-  final pulumi.Input<String> addonType;
+  required final pulumi.Input<String> addonType,
+
   /// The VMware vCenter resource ID
-  final pulumi.Input<String?>? vCenter;
-
-  /// Creates a new [AddonArcProperties].
-  /// [addonType] Addon type
-  /// [vCenter] The VMware vCenter resource ID
-  const AddonArcProperties({
-    required this.addonType,
-    this.vCenter,
-  });
-
+  final pulumi.Input<String?>? vCenter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addonType': addonType,
-      'vCenter': ?vCenter,
-    };
+    return <String, dynamic>{'addonType': addonType, 'vCenter': ?vCenter};
   }
 
-  factory AddonArcProperties.fromMap(Map<String, dynamic> map) {
-    return AddonArcProperties(
-      addonType: pulumi.Input.fromValue(map['addonType'] as String),
-      vCenter: (() { final guardedValue = map['vCenter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonType: pulumi.decodeInput(map['addonType'], pulumi.decodeString),
+      vCenter: pulumi.decodeOptionalInput(map['vCenter'], pulumi.decodeString),
     );
   }
 }

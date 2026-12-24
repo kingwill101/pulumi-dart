@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credential info for the Cloud SQL.
-class CloudSqlCredential {
+class const CloudSqlCredential({
   /// The password for the credential.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The username for the credential.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [CloudSqlCredential].
-  /// [password] The password for the credential.
-  /// [username] The username for the credential.
-  const CloudSqlCredential({
-    this.password,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': ?password,
-      'username': ?username,
-    };
+    return <String, dynamic>{'password': ?password, 'username': ?username};
   }
 
-  factory CloudSqlCredential.fromMap(Map<String, dynamic> map) {
-    return CloudSqlCredential(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

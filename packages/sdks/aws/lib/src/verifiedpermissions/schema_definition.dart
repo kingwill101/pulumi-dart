@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SchemaDefinition {
+class const SchemaDefinition({
   /// JSON string representation of the schema.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [SchemaDefinition].
-  /// [value] JSON string representation of the schema.
-  const SchemaDefinition({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory SchemaDefinition.fromMap(Map<String, dynamic> map) {
-    return SchemaDefinition(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

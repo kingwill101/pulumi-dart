@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'voice_connector_logging_args.dart';
 import 'voice_connector_logging_state.dart';
 
@@ -174,10 +175,13 @@ import 'voice_connector_logging_state.dart';
 class VoiceConnectorLogging extends pulumi.CustomResource {
   /// When true, enables logging of detailed media metrics for Voice Connectors to Amazon CloudWatch logs.
   late final pulumi.Output<bool?> enableMediaMetricLogs;
+
   /// When true, enables SIP message logs for sending to Amazon CloudWatch Logs.
   late final pulumi.Output<bool?> enableSipLogs;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The Amazon Chime Voice Connector ID.
   late final pulumi.Output<String> voiceConnectorId;
 
@@ -190,11 +194,11 @@ class VoiceConnectorLogging extends pulumi.CustomResource {
     VoiceConnectorLoggingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorLogging:VoiceConnectorLogging',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:chime/voiceConnectorLogging:VoiceConnectorLogging',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     enableMediaMetricLogs = registerOutput<bool?>('enableMediaMetricLogs');
     enableSipLogs = registerOutput<bool?>('enableSipLogs');
     region = registerOutput<String>('region');
@@ -220,11 +224,11 @@ class VoiceConnectorLogging extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorLogging:VoiceConnectorLogging',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:chime/voiceConnectorLogging:VoiceConnectorLogging',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enableMediaMetricLogs = registerOutput<bool?>('enableMediaMetricLogs');
     enableSipLogs = registerOutput<bool?>('enableSipLogs');
     region = registerOutput<String>('region');

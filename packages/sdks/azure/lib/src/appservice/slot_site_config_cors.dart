@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SlotSiteConfigCors {
+class const SlotSiteConfigCors({
   /// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
-  final pulumi.Input<List<String>> allowedOrigins;
+  required final pulumi.Input<List<String>> allowedOrigins,
+
   /// Are credentials supported?
-  final pulumi.Input<bool?>? supportCredentials;
-
-  /// Creates a new [SlotSiteConfigCors].
-  /// [allowedOrigins] A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
-  /// [supportCredentials] Are credentials supported?
-  const SlotSiteConfigCors({
-    required this.allowedOrigins,
-    this.supportCredentials,
-  });
-
+  final pulumi.Input<bool?>? supportCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOrigins': allowedOrigins,
@@ -23,10 +16,16 @@ class SlotSiteConfigCors {
     };
   }
 
-  factory SlotSiteConfigCors.fromMap(Map<String, dynamic> map) {
-    return SlotSiteConfigCors(
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
-      supportCredentials: (() { final guardedValue = map['supportCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      supportCredentials: pulumi.decodeOptionalInput(
+        map['supportCredentials'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

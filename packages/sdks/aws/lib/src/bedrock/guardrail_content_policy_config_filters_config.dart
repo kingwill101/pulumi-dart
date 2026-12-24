@@ -2,48 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailContentPolicyConfigFiltersConfig {
+class const GuardrailContentPolicyConfigFiltersConfig({
   /// Action to take when harmful content is detected. Valid values: `BLOCK`, `NONE`.
-  final pulumi.Input<String?>? inputAction;
+  final pulumi.Input<String?>? inputAction,
+
   /// Whether to enable guardrail evaluation on input.
-  final pulumi.Input<bool?>? inputEnabled;
+  final pulumi.Input<bool?>? inputEnabled,
+
   /// List of selected input modalities. Valid values: `IMAGE`, `TEXT`.
-  final pulumi.Input<List<String>?>? inputModalities;
+  final pulumi.Input<List<String>?>? inputModalities,
+
   /// Strength for filters. Valid values: `NONE`, `LOW`, `MEDIUM`, `HIGH`.
-  final pulumi.Input<String> inputStrength;
+  required final pulumi.Input<String> inputStrength,
+
   /// Action to take when harmful content is detected. Valid values: `BLOCK`, `NONE`.
-  final pulumi.Input<String?>? outputAction;
+  final pulumi.Input<String?>? outputAction,
+
   /// Whether to enable guardrail evaluation on output.
-  final pulumi.Input<bool?>? outputEnabled;
+  final pulumi.Input<bool?>? outputEnabled,
+
   /// List of selected output modalities. Valid values: `IMAGE`, `TEXT`.
-  final pulumi.Input<List<String>?>? outputModalities;
+  final pulumi.Input<List<String>?>? outputModalities,
+
   /// Strength for filters. Valid values: `NONE`, `LOW`, `MEDIUM`, `HIGH`.
-  final pulumi.Input<String> outputStrength;
+  required final pulumi.Input<String> outputStrength,
+
   /// Type of contextual grounding filter.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GuardrailContentPolicyConfigFiltersConfig].
-  /// [inputAction] Action to take when harmful content is detected. Valid values: `BLOCK`, `NONE`.
-  /// [inputEnabled] Whether to enable guardrail evaluation on input.
-  /// [inputModalities] List of selected input modalities. Valid values: `IMAGE`, `TEXT`.
-  /// [inputStrength] Strength for filters. Valid values: `NONE`, `LOW`, `MEDIUM`, `HIGH`.
-  /// [outputAction] Action to take when harmful content is detected. Valid values: `BLOCK`, `NONE`.
-  /// [outputEnabled] Whether to enable guardrail evaluation on output.
-  /// [outputModalities] List of selected output modalities. Valid values: `IMAGE`, `TEXT`.
-  /// [outputStrength] Strength for filters. Valid values: `NONE`, `LOW`, `MEDIUM`, `HIGH`.
-  /// [type] Type of contextual grounding filter.
-  const GuardrailContentPolicyConfigFiltersConfig({
-    this.inputAction,
-    this.inputEnabled,
-    this.inputModalities,
-    required this.inputStrength,
-    this.outputAction,
-    this.outputEnabled,
-    this.outputModalities,
-    required this.outputStrength,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputAction': ?inputAction,
@@ -58,17 +44,41 @@ class GuardrailContentPolicyConfigFiltersConfig {
     };
   }
 
-  factory GuardrailContentPolicyConfigFiltersConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailContentPolicyConfigFiltersConfig(
-      inputAction: (() { final guardedValue = map['inputAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputEnabled: (() { final guardedValue = map['inputEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      inputModalities: (() { final guardedValue = map['inputModalities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      inputStrength: pulumi.Input.fromValue(map['inputStrength'] as String),
-      outputAction: (() { final guardedValue = map['outputAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outputEnabled: (() { final guardedValue = map['outputEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      outputModalities: (() { final guardedValue = map['outputModalities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      outputStrength: pulumi.Input.fromValue(map['outputStrength'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputAction: pulumi.decodeOptionalInput(
+        map['inputAction'],
+        pulumi.decodeString,
+      ),
+      inputEnabled: pulumi.decodeOptionalInput(
+        map['inputEnabled'],
+        pulumi.decodeBool,
+      ),
+      inputModalities: pulumi.decodeOptionalInput(
+        map['inputModalities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      inputStrength: pulumi.decodeInput(
+        map['inputStrength'],
+        pulumi.decodeString,
+      ),
+      outputAction: pulumi.decodeOptionalInput(
+        map['outputAction'],
+        pulumi.decodeString,
+      ),
+      outputEnabled: pulumi.decodeOptionalInput(
+        map['outputEnabled'],
+        pulumi.decodeBool,
+      ),
+      outputModalities: pulumi.decodeOptionalInput(
+        map['outputModalities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      outputStrength: pulumi.decodeInput(
+        map['outputStrength'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

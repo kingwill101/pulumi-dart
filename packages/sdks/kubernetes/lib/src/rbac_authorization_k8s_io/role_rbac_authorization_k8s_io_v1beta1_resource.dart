@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'policy_rule_rbac_authorization_k8s_io_v1beta1.dart';
 import 'role_rbac_authorization_k8s_io_v1beta1_args.dart';
@@ -7,10 +8,13 @@ import 'role_rbac_authorization_k8s_io_v1beta1_args.dart';
 class RoleRbacAuthorizationK8sIoV1beta1Resource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object's metadata.
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// Rules holds all the PolicyRules for this Role
   late final pulumi.Output<List<PolicyRuleRbacAuthorizationK8sIoV1beta1>> rules;
 
@@ -23,15 +27,27 @@ class RoleRbacAuthorizationK8sIoV1beta1Resource extends pulumi.CustomResource {
     RoleRbacAuthorizationK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:rbac.authorization.k8s.io/v1beta1:Role',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:rbac.authorization.k8s.io/v1beta1:Role',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRuleRbacAuthorizationK8sIoV1beta1>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRuleRbacAuthorizationK8sIoV1beta1>(guardedValue, (value) => PolicyRuleRbacAuthorizationK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    rules = registerOutput<List<PolicyRuleRbacAuthorizationK8sIoV1beta1>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyRuleRbacAuthorizationK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RoleRbacAuthorizationK8sIoV1beta1Resource] resource.
@@ -45,7 +61,19 @@ class RoleRbacAuthorizationK8sIoV1beta1Resource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRuleRbacAuthorizationK8sIoV1beta1>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRuleRbacAuthorizationK8sIoV1beta1>(guardedValue, (value) => PolicyRuleRbacAuthorizationK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    rules = registerOutput<List<PolicyRuleRbacAuthorizationK8sIoV1beta1>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyRuleRbacAuthorizationK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
   }
 }

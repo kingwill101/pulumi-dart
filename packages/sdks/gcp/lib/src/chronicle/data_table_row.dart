@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_table_row_args.dart';
 import 'data_table_row_state.dart';
 
@@ -369,10 +370,13 @@ import 'data_table_row_state.dart';
 class DataTableRow extends pulumi.CustomResource {
   /// DataTableRow create time
   late final pulumi.Output<String> createTime;
+
   /// The ID of the parent DataTable.
   late final pulumi.Output<String> dataTableId;
+
   /// The ID of the DataTable Row.
   late final pulumi.Output<String> dataTableRow;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -380,21 +384,28 @@ class DataTableRow extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Chronicle instance ID.
   late final pulumi.Output<String> instance;
+
   /// The GCP location of the Chronicle instance.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the data table row.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/dataTables/{data_table_id}/dataTableRows/{data_table_row}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User-provided TTL of the data table row.
   late final pulumi.Output<String?> rowTimeToLive;
+
   /// DataTableRow update time
   late final pulumi.Output<String> updateTime;
+
   /// All column values for a single row. The values should be in the same order
   /// as the columns of the data tables.
   late final pulumi.Output<List<String>> values;
@@ -408,11 +419,11 @@ class DataTableRow extends pulumi.CustomResource {
     DataTableRowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataTableRow:DataTableRow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/dataTableRow:DataTableRow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataTableId = registerOutput<String>('dataTableId');
     dataTableRow = registerOutput<String>('dataTableRow');
@@ -423,7 +434,13 @@ class DataTableRow extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     updateTime = registerOutput<String>('updateTime');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DataTableRow] resource's state with the given [name] and [id].
@@ -445,11 +462,11 @@ class DataTableRow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataTableRow:DataTableRow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/dataTableRow:DataTableRow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataTableId = registerOutput<String>('dataTableId');
     dataTableRow = registerOutput<String>('dataTableRow');
@@ -460,7 +477,13 @@ class DataTableRow extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     updateTime = registerOutput<String>('updateTime');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataTableRow] resource.
@@ -478,10 +501,16 @@ class DataTableRow extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     updateTime = registerOutput<String>('updateTime');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the parameter
-enum ConnectionParameterType implements pulumi.PulumiEnum<String> {
+enum ConnectionParameterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueString("string"),
   valueSecurestring("securestring"),
   valueSecureobject("secureobject"),
@@ -12,16 +13,16 @@ enum ConnectionParameterType implements pulumi.PulumiEnum<String> {
   valueOauthSetting("oauthSetting"),
   valueConnection("connection");
 
-  const ConnectionParameterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectionParameterType fromValue(String value) {
-    for (final item in ConnectionParameterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectionParameterType value: $value');
-  }
+  static ConnectionParameterType fromValue(String value) => switch (value) {
+    "string" => .valueString,
+    "securestring" => .valueSecurestring,
+    "secureobject" => .valueSecureobject,
+    "int" => .valueInt,
+    "bool" => .valueBool,
+    "object" => .valueObject,
+    "array" => .valueArray,
+    "oauthSetting" => .valueOauthSetting,
+    "connection" => .valueConnection,
+    _ => throw ArgumentError('Unknown ConnectionParameterType value: $value'),
+  };
 }

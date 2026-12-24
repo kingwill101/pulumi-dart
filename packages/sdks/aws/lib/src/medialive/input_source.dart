@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InputSource {
+class const InputSource({
   /// Key used to extract the password from EC2 Parameter store.
-  final pulumi.Input<String> passwordParam;
+  required final pulumi.Input<String> passwordParam,
+
   /// URL where the stream is pulled from.
-  final pulumi.Input<String> url;
+  required final pulumi.Input<String> url,
+
   /// Username for the input source.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [InputSource].
-  /// [passwordParam] Key used to extract the password from EC2 Parameter store.
-  /// [url] URL where the stream is pulled from.
-  /// [username] Username for the input source.
-  const InputSource({
-    required this.passwordParam,
-    required this.url,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'passwordParam': passwordParam,
@@ -28,11 +20,14 @@ class InputSource {
     };
   }
 
-  factory InputSource.fromMap(Map<String, dynamic> map) {
-    return InputSource(
-      passwordParam: pulumi.Input.fromValue(map['passwordParam'] as String),
-      url: pulumi.Input.fromValue(map['url'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      passwordParam: pulumi.decodeInput(
+        map['passwordParam'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

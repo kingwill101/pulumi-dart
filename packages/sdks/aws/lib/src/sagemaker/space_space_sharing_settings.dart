@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpaceSpaceSharingSettings {
+class const SpaceSpaceSharingSettings({
   /// Specifies the sharing type of the space. Valid values are `Private` and `Shared`.
-  final pulumi.Input<String> sharingType;
-
-  /// Creates a new [SpaceSpaceSharingSettings].
-  /// [sharingType] Specifies the sharing type of the space. Valid values are `Private` and `Shared`.
-  const SpaceSpaceSharingSettings({
-    required this.sharingType,
-  });
-
+  required final pulumi.Input<String> sharingType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sharingType': sharingType,
-    };
+    return <String, dynamic>{'sharingType': sharingType};
   }
 
-  factory SpaceSpaceSharingSettings.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSharingSettings(
-      sharingType: pulumi.Input.fromValue(map['sharingType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sharingType: pulumi.decodeInput(map['sharingType'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallPolicyDraft.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_firewall_policy_draft_args_doc}
-class GetFirewallPolicyDraftArgs {
+class const GetFirewallPolicyDraftArgs({
   /// The name of the Firewall Policy.
-  final pulumi.Input<String> firewallPolicyName;
+  required final pulumi.Input<String> firewallPolicyName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFirewallPolicyDraftArgs].
-  /// [firewallPolicyName] The name of the Firewall Policy.
-  /// [resourceGroupName] The name of the resource group.
-  const GetFirewallPolicyDraftArgs({
-    required this.firewallPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicyName': firewallPolicyName,
@@ -27,10 +20,16 @@ class GetFirewallPolicyDraftArgs {
     };
   }
 
-  factory GetFirewallPolicyDraftArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyDraftArgs(
-      firewallPolicyName: pulumi.Input.fromValue(map['firewallPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallPolicyName: pulumi.decodeInput(
+        map['firewallPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

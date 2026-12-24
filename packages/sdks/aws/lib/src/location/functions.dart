@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_geofence_collection_args.dart';
 import 'get_geofence_collection_result.dart';
 import 'get_map_args.dart';
@@ -138,11 +139,13 @@ pulumi.Output<GetGeofenceCollectionResult> getGeofenceCollectionOutput(
   GetGeofenceCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getGeofenceCollection:getGeofenceCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGeofenceCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getGeofenceCollection:getGeofenceCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGeofenceCollectionResult.fromMap);
 }
 
 /// Retrieve information about a Location Service Map.
@@ -267,11 +270,13 @@ pulumi.Output<GetMapResult> getMapOutput(
   GetMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getMap:getMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getMap:getMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMapResult.fromMap);
 }
 
 /// Retrieve information about a Location Service Place Index.
@@ -396,11 +401,13 @@ pulumi.Output<GetPlaceIndexResult> getPlaceIndexOutput(
   GetPlaceIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getPlaceIndex:getPlaceIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlaceIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getPlaceIndex:getPlaceIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlaceIndexResult.fromMap);
 }
 
 /// Retrieve information about a Location Service Route Calculator.
@@ -525,11 +532,13 @@ pulumi.Output<GetRouteCalculatorResult> getRouteCalculatorOutput(
   GetRouteCalculatorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getRouteCalculator:getRouteCalculator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteCalculatorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getRouteCalculator:getRouteCalculator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteCalculatorResult.fromMap);
 }
 
 /// Retrieve information about a Location Service Tracker.
@@ -654,11 +663,13 @@ pulumi.Output<GetTrackerResult> getTrackerOutput(
   GetTrackerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getTracker:getTracker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrackerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getTracker:getTracker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrackerResult.fromMap);
 }
 
 /// Retrieve information about a Location Service Tracker Association.
@@ -792,11 +803,13 @@ pulumi.Output<GetTrackerAssociationResult> getTrackerAssociationOutput(
   GetTrackerAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getTrackerAssociation:getTrackerAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrackerAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getTrackerAssociation:getTrackerAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrackerAssociationResult.fromMap);
 }
 
 /// Retrieve information about Location Service Tracker Associations.
@@ -923,9 +936,11 @@ pulumi.Output<GetTrackerAssociationsResult> getTrackerAssociationsOutput(
   GetTrackerAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:location/getTrackerAssociations:getTrackerAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrackerAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:location/getTrackerAssociations:getTrackerAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrackerAssociationsResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_box_snapshot_args.dart';
 import 'storage_box_snapshot_state.dart';
 
@@ -168,12 +169,16 @@ import 'storage_box_snapshot_state.dart';
 class StorageBoxSnapshot extends pulumi.CustomResource {
   /// Description of the Storage Box Snapshot.
   late final pulumi.Output<String> description;
+
   /// Whether the Storage Box Snapshot was created automatically.
   late final pulumi.Output<bool> isAutomatic;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Storage Box Snapshot.
   late final pulumi.Output<String> name;
+
   /// ID of the Storage Box.
   late final pulumi.Output<int> storageBoxId;
 
@@ -186,14 +191,20 @@ class StorageBoxSnapshot extends pulumi.CustomResource {
     StorageBoxSnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/storageBoxSnapshot:StorageBoxSnapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/storageBoxSnapshot:StorageBoxSnapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     description = registerOutput<String>('description');
     isAutomatic = registerOutput<bool>('isAutomatic');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     storageBoxId = registerOutput<int>('storageBoxId');
   }
@@ -217,14 +228,20 @@ class StorageBoxSnapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/storageBoxSnapshot:StorageBoxSnapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/storageBoxSnapshot:StorageBoxSnapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String>('description');
     isAutomatic = registerOutput<bool>('isAutomatic');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     storageBoxId = registerOutput<int>('storageBoxId');
   }
@@ -240,8 +257,14 @@ class StorageBoxSnapshot extends pulumi.CustomResource {
       ) {
     description = registerOutput<String>('description');
     isAutomatic = registerOutput<bool>('isAutomatic');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     storageBoxId = registerOutput<int>('storageBoxId');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 import 'policy_exclude_map.dart';
 import 'policy_include_map.dart';
@@ -339,40 +340,59 @@ import 'policy_state.dart';
 class Policy extends pulumi.CustomResource {
   /// ARN of the policy.
   late final pulumi.Output<String> arn;
+
   /// If true, the request will also perform a clean-up process. Defaults to `true`. More information can be found here [AWS Firewall Manager delete policy](https://docs.aws.amazon.com/fms/2018-01-01/APIReference/API_DeletePolicy.html)
   late final pulumi.Output<bool?> deleteAllPolicyResources;
+
   /// If true, Firewall Manager will automatically remove protections from resources that leave the policy scope. Defaults to `false`. More information can be found here [AWS Firewall Manager policy contents](https://docs.aws.amazon.com/fms/2018-01-01/APIReference/API_Policy.html)
   late final pulumi.Output<bool?> deleteUnusedFmManagedResources;
+
   /// Description of the AWS Network Firewall firewall policy.
   late final pulumi.Output<String?> description;
+
   /// Map of lists of accounts and OUs to exclude from the policy. See the `excludeMap` block.
   late final pulumi.Output<PolicyExcludeMap?> excludeMap;
+
   /// Whether resources with the tags specified in `resourceTags` are excluded from protection. If `true`, tagged resources are not protected by this policy. If `false` and `resourceTags` are populated, resources that contain those tags are protected by this policy.
   late final pulumi.Output<bool> excludeResourceTags;
+
   /// Map of lists of accounts and OUs to include in the policy. See the `includeMap` block.
   late final pulumi.Output<PolicyIncludeMap?> includeMap;
+
   /// Friendly name of the AWS Firewall Manager Policy.
   late final pulumi.Output<String> name;
+
   /// Unique identifier for each update to the policy.
   late final pulumi.Output<String> policyUpdateToken;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether the policy is automatically applied to resources that already exist in the account.
   late final pulumi.Output<bool?> remediationEnabled;
+
   /// Set of resource set IDs associated with the policy.
   late final pulumi.Output<List<String>> resourceSetIds;
+
   /// Controls how multiple resource tags are combined: with AND, so that a resource must have all tags to be included or excluded, or OR, so that a resource must have at least one tag. The valid values are `AND` and `OR`.
   late final pulumi.Output<String> resourceTagLogicalOperator;
+
   /// Map of resource tags that, if present, filter protections on resources based on `excludeResourceTags`.
   late final pulumi.Output<Map<String, String>?> resourceTags;
+
   /// Resource type to protect. Conflicts with `resourceTypeList`. See the [FMS API Reference](https://docs.aws.amazon.com/fms/2018-01-01/APIReference/API_Policy.html#fms-Type-Policy-ResourceType) for more information about supported values.
   late final pulumi.Output<String> resourceType;
+
   /// List of resource types to protect. Conflicts with `resourceType`. See the [FMS API Reference](https://docs.aws.amazon.com/fms/2018-01-01/APIReference/API_Policy.html#fms-Type-Policy-ResourceType) for more information about supported values. Lists with only one element are not supported, instead use `resourceType`.
   late final pulumi.Output<List<String>> resourceTypeLists;
+
   /// Objects to include in Security Service Policy Data. See the `securityServicePolicyData` block.
-  late final pulumi.Output<PolicySecurityServicePolicyData> securityServicePolicyData;
+  late final pulumi.Output<PolicySecurityServicePolicyData>
+  securityServicePolicyData;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -380,35 +400,82 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_fms_policy_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:fms/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:fms/policy:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    deleteAllPolicyResources = registerOutput<bool?>('deleteAllPolicyResources');
-    deleteUnusedFmManagedResources = registerOutput<bool?>('deleteUnusedFmManagedResources');
+    deleteAllPolicyResources = registerOutput<bool?>(
+      'deleteAllPolicyResources',
+    );
+    deleteUnusedFmManagedResources = registerOutput<bool?>(
+      'deleteUnusedFmManagedResources',
+    );
     description = registerOutput<String?>('description');
-    excludeMap = registerOutput<PolicyExcludeMap?>('excludeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyExcludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludeMap = registerOutput<PolicyExcludeMap?>(
+      'excludeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyExcludeMap.fromMap),
+    );
     excludeResourceTags = registerOutput<bool>('excludeResourceTags');
-    includeMap = registerOutput<PolicyIncludeMap?>('includeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyIncludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    includeMap = registerOutput<PolicyIncludeMap?>(
+      'includeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyIncludeMap.fromMap),
+    );
     this.name = registerOutput<String>('name');
     policyUpdateToken = registerOutput<String>('policyUpdateToken');
     region = registerOutput<String>('region');
     remediationEnabled = registerOutput<bool?>('remediationEnabled');
-    resourceSetIds = registerOutput<List<String>>('resourceSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourceTagLogicalOperator = registerOutput<String>('resourceTagLogicalOperator');
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceSetIds = registerOutput<List<String>>(
+      'resourceSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourceTagLogicalOperator = registerOutput<String>(
+      'resourceTagLogicalOperator',
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceType = registerOutput<String>('resourceType');
-    resourceTypeLists = registerOutput<List<String>>('resourceTypeLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>('securityServicePolicyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySecurityServicePolicyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceTypeLists = registerOutput<List<String>>(
+      'resourceTypeLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>(
+      'securityServicePolicyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicySecurityServicePolicyData.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Policy] resource's state with the given [name] and [id].
@@ -430,30 +497,80 @@ class Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fms/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fms/policy:Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deleteAllPolicyResources = registerOutput<bool?>('deleteAllPolicyResources');
-    deleteUnusedFmManagedResources = registerOutput<bool?>('deleteUnusedFmManagedResources');
+    deleteAllPolicyResources = registerOutput<bool?>(
+      'deleteAllPolicyResources',
+    );
+    deleteUnusedFmManagedResources = registerOutput<bool?>(
+      'deleteUnusedFmManagedResources',
+    );
     description = registerOutput<String?>('description');
-    excludeMap = registerOutput<PolicyExcludeMap?>('excludeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyExcludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludeMap = registerOutput<PolicyExcludeMap?>(
+      'excludeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyExcludeMap.fromMap),
+    );
     excludeResourceTags = registerOutput<bool>('excludeResourceTags');
-    includeMap = registerOutput<PolicyIncludeMap?>('includeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyIncludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    includeMap = registerOutput<PolicyIncludeMap?>(
+      'includeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyIncludeMap.fromMap),
+    );
     this.name = registerOutput<String>('name');
     policyUpdateToken = registerOutput<String>('policyUpdateToken');
     region = registerOutput<String>('region');
     remediationEnabled = registerOutput<bool?>('remediationEnabled');
-    resourceSetIds = registerOutput<List<String>>('resourceSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourceTagLogicalOperator = registerOutput<String>('resourceTagLogicalOperator');
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceSetIds = registerOutput<List<String>>(
+      'resourceSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourceTagLogicalOperator = registerOutput<String>(
+      'resourceTagLogicalOperator',
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceType = registerOutput<String>('resourceType');
-    resourceTypeLists = registerOutput<List<String>>('resourceTypeLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>('securityServicePolicyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySecurityServicePolicyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceTypeLists = registerOutput<List<String>>(
+      'resourceTypeLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>(
+      'securityServicePolicyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicySecurityServicePolicyData.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Policy] resource.
@@ -466,23 +583,73 @@ class Policy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deleteAllPolicyResources = registerOutput<bool?>('deleteAllPolicyResources');
-    deleteUnusedFmManagedResources = registerOutput<bool?>('deleteUnusedFmManagedResources');
+    deleteAllPolicyResources = registerOutput<bool?>(
+      'deleteAllPolicyResources',
+    );
+    deleteUnusedFmManagedResources = registerOutput<bool?>(
+      'deleteUnusedFmManagedResources',
+    );
     description = registerOutput<String?>('description');
-    excludeMap = registerOutput<PolicyExcludeMap?>('excludeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyExcludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludeMap = registerOutput<PolicyExcludeMap?>(
+      'excludeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyExcludeMap.fromMap),
+    );
     excludeResourceTags = registerOutput<bool>('excludeResourceTags');
-    includeMap = registerOutput<PolicyIncludeMap?>('includeMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyIncludeMap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    includeMap = registerOutput<PolicyIncludeMap?>(
+      'includeMap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyIncludeMap.fromMap),
+    );
+    name = registerOutput<String>('name');
     policyUpdateToken = registerOutput<String>('policyUpdateToken');
     region = registerOutput<String>('region');
     remediationEnabled = registerOutput<bool?>('remediationEnabled');
-    resourceSetIds = registerOutput<List<String>>('resourceSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourceTagLogicalOperator = registerOutput<String>('resourceTagLogicalOperator');
-    resourceTags = registerOutput<Map<String, String>?>('resourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceSetIds = registerOutput<List<String>>(
+      'resourceSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourceTagLogicalOperator = registerOutput<String>(
+      'resourceTagLogicalOperator',
+    );
+    resourceTags = registerOutput<Map<String, String>?>(
+      'resourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceType = registerOutput<String>('resourceType');
-    resourceTypeLists = registerOutput<List<String>>('resourceTypeLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>('securityServicePolicyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySecurityServicePolicyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceTypeLists = registerOutput<List<String>>(
+      'resourceTypeLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityServicePolicyData = registerOutput<PolicySecurityServicePolicyData>(
+      'securityServicePolicyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicySecurityServicePolicyData.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

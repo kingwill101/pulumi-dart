@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of StatefulRuleGroupOverride
-class StatefulRuleGroupOverride {
+class const StatefulRuleGroupOverride({
   /// Property action
-  final pulumi.Input<dynamic>? action;
-
-  /// Creates a new [StatefulRuleGroupOverride].
-  /// [action] Property action
-  const StatefulRuleGroupOverride({
-    this.action,
-  });
-
+  final pulumi.Input<dynamic>? action,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-    };
+    return <String, dynamic>{'action': ?action};
   }
 
-  factory StatefulRuleGroupOverride.fromMap(Map<String, dynamic> map) {
-    return StatefulRuleGroupOverride(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
     );
   }
 }

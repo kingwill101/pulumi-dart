@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automatic_cluster_api_server_access.dart';
 import 'automatic_cluster_args.dart';
 import 'automatic_cluster_hosted_system.dart';
@@ -895,40 +896,58 @@ import 'automatic_cluster_web_app_routing_ingress.dart';
 class AutomaticCluster extends pulumi.CustomResource {
   /// An `apiServerAccess` block as defined below.
   late final pulumi.Output<AutomaticClusterApiServerAccess?> apiServerAccess;
+
   /// The current version running on the Azure Kubernetes Managed Cluster.
   late final pulumi.Output<String> currentKubernetesVersion;
+
   /// The FQDN of the Azure Kubernetes Managed Cluster.
   late final pulumi.Output<String> fullyQualifiedDomainName;
+
   /// A `hostedSystem` block as defined below.
   late final pulumi.Output<AutomaticClusterHostedSystem> hostedSystem;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AutomaticClusterIdentity> identity;
+
   /// Raw Kubernetes config to be used by [kubectl](https://kubernetes.io/docs/reference/kubectl/overview/) and other compatible tools.
   late final pulumi.Output<String> kubeConfigRaw;
+
   /// A `kubeConfig` block as defined below.
   late final pulumi.Output<List<AutomaticClusterKubeConfig>> kubeConfigs;
+
   /// The location where the Managed Kubernetes Cluster should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Managed Kubernetes Cluster to create. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Resource Group containing the resources for this Managed Kubernetes Cluster.
   late final pulumi.Output<String> nodeResourceGroupId;
+
   /// The OIDC issuer URL that is associated with the cluster.
   late final pulumi.Output<String> oidcIssuerUrl;
+
   /// The FQDN for the Azure Portal resources when private link has been enabled, which is only resolvable inside the Virtual Network used by the Kubernetes Cluster.
   late final pulumi.Output<String> portalFullyQualifiedDomainName;
+
   /// A `privateCluster` block as defined below.
   late final pulumi.Output<AutomaticClusterPrivateCluster?> privateCluster;
+
   /// The FQDN for the Kubernetes Cluster when private link has been enabled, which is only resolvable inside the Virtual Network used by the Kubernetes Cluster.
   late final pulumi.Output<String> privateFullyQualifiedDomainName;
+
   /// Specifies the Resource Group where the Managed Kubernetes Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `serviceMesh` block as defined below.
   late final pulumi.Output<AutomaticClusterServiceMesh?> serviceMesh;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `webAppRoutingIngress` block as defined below.
-  late final pulumi.Output<AutomaticClusterWebAppRoutingIngress> webAppRoutingIngress;
+  late final pulumi.Output<AutomaticClusterWebAppRoutingIngress>
+  webAppRoutingIngress;
 
   /// Creates a new [AutomaticCluster].
   /// [name] The Pulumi resource name.
@@ -939,30 +958,84 @@ class AutomaticCluster extends pulumi.CustomResource {
     AutomaticClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/automaticCluster:AutomaticCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['kubeConfigRaw', 'kubeConfigs'],
-        ) {
-    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>('apiServerAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterApiServerAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    currentKubernetesVersion = registerOutput<String>('currentKubernetesVersion');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
-    hostedSystem = registerOutput<AutomaticClusterHostedSystem>('hostedSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterHostedSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AutomaticClusterIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:containerservice/automaticCluster:AutomaticCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['kubeConfigRaw', 'kubeConfigs'],
+       ) {
+    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>(
+      'apiServerAccess',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterApiServerAccess.fromMap,
+      ),
+    );
+    currentKubernetesVersion = registerOutput<String>(
+      'currentKubernetesVersion',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
+    hostedSystem = registerOutput<AutomaticClusterHostedSystem>(
+      'hostedSystem',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterHostedSystem.fromMap,
+      ),
+    );
+    identity = registerOutput<AutomaticClusterIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterIdentity.fromMap),
+    );
     kubeConfigRaw = registerOutput<String>('kubeConfigRaw', isSecret: true);
-    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomaticClusterKubeConfig>(guardedValue, (value) => AutomaticClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomaticClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     nodeResourceGroupId = registerOutput<String>('nodeResourceGroupId');
     oidcIssuerUrl = registerOutput<String>('oidcIssuerUrl');
-    portalFullyQualifiedDomainName = registerOutput<String>('portalFullyQualifiedDomainName');
-    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>('privateCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterPrivateCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateFullyQualifiedDomainName = registerOutput<String>('privateFullyQualifiedDomainName');
+    portalFullyQualifiedDomainName = registerOutput<String>(
+      'portalFullyQualifiedDomainName',
+    );
+    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>(
+      'privateCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterPrivateCluster.fromMap,
+      ),
+    );
+    privateFullyQualifiedDomainName = registerOutput<String>(
+      'privateFullyQualifiedDomainName',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>('serviceMesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterServiceMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>('webAppRoutingIngress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterWebAppRoutingIngress.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>(
+      'serviceMesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterServiceMesh.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>(
+      'webAppRoutingIngress',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterWebAppRoutingIngress.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AutomaticCluster] resource's state with the given [name] and [id].
@@ -984,29 +1057,83 @@ class AutomaticCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/automaticCluster:AutomaticCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>('apiServerAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterApiServerAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    currentKubernetesVersion = registerOutput<String>('currentKubernetesVersion');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
-    hostedSystem = registerOutput<AutomaticClusterHostedSystem>('hostedSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterHostedSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AutomaticClusterIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:containerservice/automaticCluster:AutomaticCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>(
+      'apiServerAccess',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterApiServerAccess.fromMap,
+      ),
+    );
+    currentKubernetesVersion = registerOutput<String>(
+      'currentKubernetesVersion',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
+    hostedSystem = registerOutput<AutomaticClusterHostedSystem>(
+      'hostedSystem',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterHostedSystem.fromMap,
+      ),
+    );
+    identity = registerOutput<AutomaticClusterIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterIdentity.fromMap),
+    );
     kubeConfigRaw = registerOutput<String>('kubeConfigRaw', isSecret: true);
-    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomaticClusterKubeConfig>(guardedValue, (value) => AutomaticClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomaticClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     nodeResourceGroupId = registerOutput<String>('nodeResourceGroupId');
     oidcIssuerUrl = registerOutput<String>('oidcIssuerUrl');
-    portalFullyQualifiedDomainName = registerOutput<String>('portalFullyQualifiedDomainName');
-    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>('privateCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterPrivateCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateFullyQualifiedDomainName = registerOutput<String>('privateFullyQualifiedDomainName');
+    portalFullyQualifiedDomainName = registerOutput<String>(
+      'portalFullyQualifiedDomainName',
+    );
+    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>(
+      'privateCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterPrivateCluster.fromMap,
+      ),
+    );
+    privateFullyQualifiedDomainName = registerOutput<String>(
+      'privateFullyQualifiedDomainName',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>('serviceMesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterServiceMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>('webAppRoutingIngress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterWebAppRoutingIngress.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>(
+      'serviceMesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterServiceMesh.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>(
+      'webAppRoutingIngress',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterWebAppRoutingIngress.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AutomaticCluster] resource.
@@ -1016,26 +1143,80 @@ class AutomaticCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['kubeConfigRaw', 'kubeConfigs'],
+        additionalSecretOutputs: const ['kubeConfigRaw', 'kubeConfigs'],
         isResourceReference: true,
       ) {
-    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>('apiServerAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterApiServerAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    currentKubernetesVersion = registerOutput<String>('currentKubernetesVersion');
-    fullyQualifiedDomainName = registerOutput<String>('fullyQualifiedDomainName');
-    hostedSystem = registerOutput<AutomaticClusterHostedSystem>('hostedSystem', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterHostedSystem.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AutomaticClusterIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiServerAccess = registerOutput<AutomaticClusterApiServerAccess?>(
+      'apiServerAccess',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterApiServerAccess.fromMap,
+      ),
+    );
+    currentKubernetesVersion = registerOutput<String>(
+      'currentKubernetesVersion',
+    );
+    fullyQualifiedDomainName = registerOutput<String>(
+      'fullyQualifiedDomainName',
+    );
+    hostedSystem = registerOutput<AutomaticClusterHostedSystem>(
+      'hostedSystem',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterHostedSystem.fromMap,
+      ),
+    );
+    identity = registerOutput<AutomaticClusterIdentity>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterIdentity.fromMap),
+    );
     kubeConfigRaw = registerOutput<String>('kubeConfigRaw', isSecret: true);
-    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutomaticClusterKubeConfig>(guardedValue, (value) => AutomaticClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<AutomaticClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AutomaticClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nodeResourceGroupId = registerOutput<String>('nodeResourceGroupId');
     oidcIssuerUrl = registerOutput<String>('oidcIssuerUrl');
-    portalFullyQualifiedDomainName = registerOutput<String>('portalFullyQualifiedDomainName');
-    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>('privateCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterPrivateCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateFullyQualifiedDomainName = registerOutput<String>('privateFullyQualifiedDomainName');
+    portalFullyQualifiedDomainName = registerOutput<String>(
+      'portalFullyQualifiedDomainName',
+    );
+    privateCluster = registerOutput<AutomaticClusterPrivateCluster?>(
+      'privateCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterPrivateCluster.fromMap,
+      ),
+    );
+    privateFullyQualifiedDomainName = registerOutput<String>(
+      'privateFullyQualifiedDomainName',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>('serviceMesh', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterServiceMesh.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>('webAppRoutingIngress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomaticClusterWebAppRoutingIngress.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceMesh = registerOutput<AutomaticClusterServiceMesh?>(
+      'serviceMesh',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomaticClusterServiceMesh.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    webAppRoutingIngress = registerOutput<AutomaticClusterWebAppRoutingIngress>(
+      'webAppRoutingIngress',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomaticClusterWebAppRoutingIngress.fromMap,
+      ),
+    );
   }
 }

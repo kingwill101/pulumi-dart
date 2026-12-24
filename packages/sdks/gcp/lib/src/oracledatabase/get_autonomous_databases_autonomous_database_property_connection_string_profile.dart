@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile {
+class const GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile({
   /// The current consumer group being used by the connection.
   /// Possible values:
   /// CONSUMER_GROUP_UNSPECIFIED
@@ -11,68 +11,54 @@ class GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile {
   /// LOW
   /// TP
   /// TPURGENT
-  final pulumi.Input<String> consumerGroup;
+  required final pulumi.Input<String> consumerGroup,
+
   /// The display name for the database connection.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The host name format being currently used in connection string.
   /// Possible values:
   /// HOST_FORMAT_UNSPECIFIED
   /// FQDN
   /// IP
-  final pulumi.Input<String> hostFormat;
+  required final pulumi.Input<String> hostFormat,
+
   /// This field indicates if the connection string is regional and is only
   /// applicable for cross-region Data Guard.
-  final pulumi.Input<bool> isRegional;
+  required final pulumi.Input<bool> isRegional,
+
   /// The protocol being used by the connection.
   /// Possible values:
   /// PROTOCOL_UNSPECIFIED
   /// TCP
   /// TCPS
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// The current session mode of the connection.
   /// Possible values:
   /// SESSION_MODE_UNSPECIFIED
   /// DIRECT
   /// INDIRECT
-  final pulumi.Input<String> sessionMode;
+  required final pulumi.Input<String> sessionMode,
+
   /// The syntax of the connection string.
   /// Possible values:
   /// SYNTAX_FORMAT_UNSPECIFIED
   /// LONG
   /// EZCONNECT
   /// EZCONNECTPLUS
-  final pulumi.Input<String> syntaxFormat;
+  required final pulumi.Input<String> syntaxFormat,
+
   /// This field indicates the TLS authentication type of the connection.
   /// Possible values:
   /// TLS_AUTHENTICATION_UNSPECIFIED
   /// SERVER
   /// MUTUAL
-  final pulumi.Input<String> tlsAuthentication;
+  required final pulumi.Input<String> tlsAuthentication,
+
   /// The value of the connection string.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile].
-  /// [consumerGroup] The current consumer group being used by the connection.
-  /// [displayName] The display name for the database connection.
-  /// [hostFormat] The host name format being currently used in connection string.
-  /// [isRegional] This field indicates if the connection string is regional and is only
-  /// [protocol] The protocol being used by the connection.
-  /// [sessionMode] The current session mode of the connection.
-  /// [syntaxFormat] The syntax of the connection string.
-  /// [tlsAuthentication] This field indicates the TLS authentication type of the connection.
-  /// [value] The value of the connection string.
-  const GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile({
-    required this.consumerGroup,
-    required this.displayName,
-    required this.hostFormat,
-    required this.isRegional,
-    required this.protocol,
-    required this.sessionMode,
-    required this.syntaxFormat,
-    required this.tlsAuthentication,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerGroup': consumerGroup,
@@ -87,17 +73,26 @@ class GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile {
     };
   }
 
-  factory GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabasesAutonomousDatabasePropertyConnectionStringProfile(
-      consumerGroup: pulumi.Input.fromValue(map['consumerGroup'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      hostFormat: pulumi.Input.fromValue(map['hostFormat'] as String),
-      isRegional: pulumi.Input.fromValue(map['isRegional'] as bool),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      sessionMode: pulumi.Input.fromValue(map['sessionMode'] as String),
-      syntaxFormat: pulumi.Input.fromValue(map['syntaxFormat'] as String),
-      tlsAuthentication: pulumi.Input.fromValue(map['tlsAuthentication'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerGroup: pulumi.decodeInput(
+        map['consumerGroup'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      hostFormat: pulumi.decodeInput(map['hostFormat'], pulumi.decodeString),
+      isRegional: pulumi.decodeInput(map['isRegional'], pulumi.decodeBool),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      sessionMode: pulumi.decodeInput(map['sessionMode'], pulumi.decodeString),
+      syntaxFormat: pulumi.decodeInput(
+        map['syntaxFormat'],
+        pulumi.decodeString,
+      ),
+      tlsAuthentication: pulumi.decodeInput(
+        map['tlsAuthentication'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

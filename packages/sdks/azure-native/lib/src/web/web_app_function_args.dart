@@ -6,80 +6,58 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppFunction.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_function_args_doc}
-class WebAppFunctionArgs {
+class const WebAppFunctionArgs({
   /// Config information.
-  final pulumi.Input<dynamic>? config;
+  final pulumi.Input<dynamic>? config,
+
   /// Config URI.
-  final pulumi.Input<String?>? configHref;
+  final pulumi.Input<String?>? configHref,
+
   /// File list.
-  final pulumi.Input<Map<String, String>?>? files;
+  final pulumi.Input<Map<String, String>?>? files,
+
   /// Function App ID.
-  final pulumi.Input<String?>? functionAppId;
+  final pulumi.Input<String?>? functionAppId,
+
   /// Function name.
-  final pulumi.Input<String?>? functionName;
+  final pulumi.Input<String?>? functionName,
+
   /// Function URI.
-  final pulumi.Input<String?>? href;
+  final pulumi.Input<String?>? href,
+
   /// The invocation URL
-  final pulumi.Input<String?>? invokeUrlTemplate;
+  final pulumi.Input<String?>? invokeUrlTemplate,
+
   /// Gets or sets a value indicating whether the function is disabled
-  final pulumi.Input<bool?>? isDisabled;
+  final pulumi.Input<bool?>? isDisabled,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The function language
-  final pulumi.Input<String?>? language;
+  final pulumi.Input<String?>? language,
+
   /// Site name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Script URI.
-  final pulumi.Input<String?>? scriptHref;
+  final pulumi.Input<String?>? scriptHref,
+
   /// Script root path URI.
-  final pulumi.Input<String?>? scriptRootPathHref;
+  final pulumi.Input<String?>? scriptRootPathHref,
+
   /// Secrets file URI.
-  final pulumi.Input<String?>? secretsFileHref;
+  final pulumi.Input<String?>? secretsFileHref,
+
   /// Test data used when testing via the Azure Portal.
-  final pulumi.Input<String?>? testData;
+  final pulumi.Input<String?>? testData,
+
   /// Test data URI.
-  final pulumi.Input<String?>? testDataHref;
-
-  /// Creates a new [WebAppFunctionArgs].
-  /// [config] Config information.
-  /// [configHref] Config URI.
-  /// [files] File list.
-  /// [functionAppId] Function App ID.
-  /// [functionName] Function name.
-  /// [href] Function URI.
-  /// [invokeUrlTemplate] The invocation URL
-  /// [isDisabled] Gets or sets a value indicating whether the function is disabled
-  /// [kind] Kind of resource.
-  /// [language] The function language
-  /// [name] Site name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scriptHref] Script URI.
-  /// [scriptRootPathHref] Script root path URI.
-  /// [secretsFileHref] Secrets file URI.
-  /// [testData] Test data used when testing via the Azure Portal.
-  /// [testDataHref] Test data URI.
-  const WebAppFunctionArgs({
-    this.config,
-    this.configHref,
-    this.files,
-    this.functionAppId,
-    this.functionName,
-    this.href,
-    this.invokeUrlTemplate,
-    this.isDisabled,
-    this.kind,
-    this.language,
-    required this.name,
-    required this.resourceGroupName,
-    this.scriptHref,
-    this.scriptRootPathHref,
-    this.secretsFileHref,
-    this.testData,
-    this.testDataHref,
-  });
-
+  final pulumi.Input<String?>? testDataHref,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'config': ?config,
@@ -102,25 +80,64 @@ class WebAppFunctionArgs {
     };
   }
 
-  factory WebAppFunctionArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppFunctionArgs(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      configHref: (() { final guardedValue = map['configHref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      files: (() { final guardedValue = map['files']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      functionAppId: (() { final guardedValue = map['functionAppId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      functionName: (() { final guardedValue = map['functionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      href: (() { final guardedValue = map['href']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invokeUrlTemplate: (() { final guardedValue = map['invokeUrlTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDisabled: (() { final guardedValue = map['isDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      language: (() { final guardedValue = map['language']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scriptHref: (() { final guardedValue = map['scriptHref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptRootPathHref: (() { final guardedValue = map['scriptRootPathHref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretsFileHref: (() { final guardedValue = map['secretsFileHref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testData: (() { final guardedValue = map['testData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testDataHref: (() { final guardedValue = map['testDataHref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeOptionalInput(map['config'], (value) => value),
+      configHref: pulumi.decodeOptionalInput(
+        map['configHref'],
+        pulumi.decodeString,
+      ),
+      files: pulumi.decodeOptionalInput(
+        map['files'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      functionAppId: pulumi.decodeOptionalInput(
+        map['functionAppId'],
+        pulumi.decodeString,
+      ),
+      functionName: pulumi.decodeOptionalInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      href: pulumi.decodeOptionalInput(map['href'], pulumi.decodeString),
+      invokeUrlTemplate: pulumi.decodeOptionalInput(
+        map['invokeUrlTemplate'],
+        pulumi.decodeString,
+      ),
+      isDisabled: pulumi.decodeOptionalInput(
+        map['isDisabled'],
+        pulumi.decodeBool,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      language: pulumi.decodeOptionalInput(
+        map['language'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scriptHref: pulumi.decodeOptionalInput(
+        map['scriptHref'],
+        pulumi.decodeString,
+      ),
+      scriptRootPathHref: pulumi.decodeOptionalInput(
+        map['scriptRootPathHref'],
+        pulumi.decodeString,
+      ),
+      secretsFileHref: pulumi.decodeOptionalInput(
+        map['secretsFileHref'],
+        pulumi.decodeString,
+      ),
+      testData: pulumi.decodeOptionalInput(
+        map['testData'],
+        pulumi.decodeString,
+      ),
+      testDataHref: pulumi.decodeOptionalInput(
+        map['testDataHref'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

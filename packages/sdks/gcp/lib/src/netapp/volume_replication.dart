@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_replication_args.dart';
 import 'volume_replication_destination_volume_parameters.dart';
 import 'volume_replication_hybrid_peering_detail.dart';
@@ -531,6 +532,7 @@ import 'volume_replication_transfer_stat.dart';
 class VolumeReplication extends pulumi.CustomResource {
   /// Create time of the active directory. A timestamp in RFC3339 UTC "Zulu" format. Examples: "2023-06-22T09:13:01.617Z".
   late final pulumi.Output<String> createTime;
+
   /// A destination volume is created as part of replication creation. The destination volume will not became
   /// under Terraform management unless you import it manually. If you delete the replication, this volume
   /// will remain.
@@ -539,6 +541,7 @@ class VolumeReplication extends pulumi.CustomResource {
   /// For production use, it is recommended to keep this parameter false to avoid accidental volume
   /// deletion. Handle with care. Default is false.
   late final pulumi.Output<bool?> deleteDestinationVolume;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -546,75 +549,102 @@ class VolumeReplication extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Full resource name of destination volume with format: `projects/{{project}}/locations/{{location}}/volumes/{{volumeId}}`
   late final pulumi.Output<String> destinationVolume;
+
   /// Destination volume parameters.
   /// Structure is documented below.
-  late final pulumi.Output<VolumeReplicationDestinationVolumeParameters?> destinationVolumeParameters;
+  late final pulumi.Output<VolumeReplicationDestinationVolumeParameters?>
+  destinationVolumeParameters;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Only replications with mirror_state=MIRRORED can be stopped. A replication in mirror_state=TRANSFERRING
   /// currently receives an update and stopping the update might be undesirable. Set this parameter to true
   /// to stop anyway. All data transferred to the destination will be discarded and content of destination
   /// volume will remain at the state of the last successful update. Default is false.
   late final pulumi.Output<bool?> forceStopping;
+
   /// Condition of the relationship. Can be one of the following:
   /// - true: The replication relationship is healthy. It has not missed the most recent scheduled transfer.
   /// - false: The replication relationship is not healthy. It has missed the most recent scheduled transfer.
   late final pulumi.Output<bool> healthy;
+
   /// HybridPeeringDetails contains details about the hybrid peering.
   /// Structure is documented below.
-  late final pulumi.Output<List<VolumeReplicationHybridPeeringDetail>> hybridPeeringDetails;
+  late final pulumi.Output<List<VolumeReplicationHybridPeeringDetail>>
+  hybridPeeringDetails;
+
   /// Hybrid replication type.
   late final pulumi.Output<String> hybridReplicationType;
+
   /// Copy pastable snapmirror commands to be executed on onprem cluster by the customer.
   /// Structure is documented below.
-  late final pulumi.Output<List<VolumeReplicationHybridReplicationUserCommand>> hybridReplicationUserCommands;
+  late final pulumi.Output<List<VolumeReplicationHybridReplicationUserCommand>>
+  hybridReplicationUserCommands;
+
   /// Labels as key value pairs. Example: `{ "owner": "Bob", "department": "finance", "purpose": "testing" }`
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Name of region for this resource. The resource needs to be created in the region of the destination volume.
   late final pulumi.Output<String> location;
+
   /// Indicates the state of the mirror between source and destination volumes. Depending on the amount of data
   /// in your source volume, PREPARING phase can take hours or days. mirrorState = MIRRORED indicates your baseline
   /// transfer ended and destination volume became accessible read-only. TRANSFERRING means a MIRRORED volume
   /// currently receives an update. Updated every 5 minutes.
   late final pulumi.Output<String> mirrorState;
+
   /// The name of the replication. Needs to be unique per location.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Set to false to stop/break the mirror. Stopping the mirror makes the destination volume read-write
   /// and act independently from the source volume.
   /// Set to true to enable/resume the mirror. WARNING: Resuming a mirror overwrites any changes
   /// done to the destination volume with the content of the source volume.
   late final pulumi.Output<bool?> replicationEnabled;
+
   /// Specifies the replication interval.
   /// Possible values are: `EVERY_10_MINUTES`, `HOURLY`, `DAILY`.
   late final pulumi.Output<String> replicationSchedule;
+
   /// Reverting a replication can swap source and destination volume roles. This field indicates if the `location` hosts
   /// the source or destination volume. For resume and revert and resume operations it is critical to understand
   /// which volume is the source volume, since it will overwrite changes done to the destination volume.
   late final pulumi.Output<String> role;
+
   /// Full resource name of source volume with format: `projects/{{project}}/locations/{{location}}/volumes/{{volumeId}}`
   late final pulumi.Output<String> sourceVolume;
+
   /// Indicates the state of replication resource. State of the mirror itself is indicated in mirrorState.
   late final pulumi.Output<String> state;
+
   /// State details of the replication resource.
   late final pulumi.Output<String> stateDetails;
+
   /// Replication transfer statistics. All statistics are updated every 5 minutes.
   /// Structure is documented below.
   late final pulumi.Output<List<VolumeReplicationTransferStat>> transferStats;
+
   /// The name of the existing source volume.
   late final pulumi.Output<String> volumeName;
+
   /// Replication resource state is independent of mirror_state. With enough data, it can take many hours
   /// for mirrorState to reach MIRRORED. If you want Terraform to wait for the mirror to finish on
   /// create/stop/resume operations, set this parameter to true. Default is false.
@@ -629,37 +659,93 @@ class VolumeReplication extends pulumi.CustomResource {
     VolumeReplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:netapp/volumeReplication:VolumeReplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:netapp/volumeReplication:VolumeReplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteDestinationVolume = registerOutput<bool?>('deleteDestinationVolume');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationVolume = registerOutput<String>('destinationVolume');
-    destinationVolumeParameters = registerOutput<VolumeReplicationDestinationVolumeParameters?>('destinationVolumeParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeReplicationDestinationVolumeParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destinationVolumeParameters =
+        registerOutput<VolumeReplicationDestinationVolumeParameters?>(
+          'destinationVolumeParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VolumeReplicationDestinationVolumeParameters.fromMap,
+          ),
+        );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceStopping = registerOutput<bool?>('forceStopping');
     healthy = registerOutput<bool>('healthy');
-    hybridPeeringDetails = registerOutput<List<VolumeReplicationHybridPeeringDetail>>('hybridPeeringDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridPeeringDetail>(guardedValue, (value) => VolumeReplicationHybridPeeringDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    hybridPeeringDetails =
+        registerOutput<List<VolumeReplicationHybridPeeringDetail>>(
+          'hybridPeeringDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridPeeringDetail.fromMap,
+            ),
+          ),
+        );
     hybridReplicationType = registerOutput<String>('hybridReplicationType');
-    hybridReplicationUserCommands = registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>('hybridReplicationUserCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridReplicationUserCommand>(guardedValue, (value) => VolumeReplicationHybridReplicationUserCommand.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hybridReplicationUserCommands =
+        registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>(
+          'hybridReplicationUserCommands',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridReplicationUserCommand.fromMap,
+            ),
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     mirrorState = registerOutput<String>('mirrorState');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicationEnabled = registerOutput<bool?>('replicationEnabled');
     replicationSchedule = registerOutput<String>('replicationSchedule');
     role = registerOutput<String>('role');
     sourceVolume = registerOutput<String>('sourceVolume');
     state = registerOutput<String>('state');
     stateDetails = registerOutput<String>('stateDetails');
-    transferStats = registerOutput<List<VolumeReplicationTransferStat>>('transferStats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationTransferStat>(guardedValue, (value) => VolumeReplicationTransferStat.fromMap((value as Map).cast<String, dynamic>())); });
+    transferStats = registerOutput<List<VolumeReplicationTransferStat>>(
+      'transferStats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeReplicationTransferStat.fromMap,
+        ),
+      ),
+    );
     volumeName = registerOutput<String>('volumeName');
     waitForMirror = registerOutput<bool?>('waitForMirror');
   }
@@ -683,36 +769,92 @@ class VolumeReplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:netapp/volumeReplication:VolumeReplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:netapp/volumeReplication:VolumeReplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteDestinationVolume = registerOutput<bool?>('deleteDestinationVolume');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationVolume = registerOutput<String>('destinationVolume');
-    destinationVolumeParameters = registerOutput<VolumeReplicationDestinationVolumeParameters?>('destinationVolumeParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeReplicationDestinationVolumeParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destinationVolumeParameters =
+        registerOutput<VolumeReplicationDestinationVolumeParameters?>(
+          'destinationVolumeParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VolumeReplicationDestinationVolumeParameters.fromMap,
+          ),
+        );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceStopping = registerOutput<bool?>('forceStopping');
     healthy = registerOutput<bool>('healthy');
-    hybridPeeringDetails = registerOutput<List<VolumeReplicationHybridPeeringDetail>>('hybridPeeringDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridPeeringDetail>(guardedValue, (value) => VolumeReplicationHybridPeeringDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    hybridPeeringDetails =
+        registerOutput<List<VolumeReplicationHybridPeeringDetail>>(
+          'hybridPeeringDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridPeeringDetail.fromMap,
+            ),
+          ),
+        );
     hybridReplicationType = registerOutput<String>('hybridReplicationType');
-    hybridReplicationUserCommands = registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>('hybridReplicationUserCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridReplicationUserCommand>(guardedValue, (value) => VolumeReplicationHybridReplicationUserCommand.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hybridReplicationUserCommands =
+        registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>(
+          'hybridReplicationUserCommands',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridReplicationUserCommand.fromMap,
+            ),
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     mirrorState = registerOutput<String>('mirrorState');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicationEnabled = registerOutput<bool?>('replicationEnabled');
     replicationSchedule = registerOutput<String>('replicationSchedule');
     role = registerOutput<String>('role');
     sourceVolume = registerOutput<String>('sourceVolume');
     this.state = registerOutput<String>('state');
     stateDetails = registerOutput<String>('stateDetails');
-    transferStats = registerOutput<List<VolumeReplicationTransferStat>>('transferStats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationTransferStat>(guardedValue, (value) => VolumeReplicationTransferStat.fromMap((value as Map).cast<String, dynamic>())); });
+    transferStats = registerOutput<List<VolumeReplicationTransferStat>>(
+      'transferStats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeReplicationTransferStat.fromMap,
+        ),
+      ),
+    );
     volumeName = registerOutput<String>('volumeName');
     waitForMirror = registerOutput<bool?>('waitForMirror');
   }
@@ -724,7 +866,7 @@ class VolumeReplication extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -732,26 +874,82 @@ class VolumeReplication extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationVolume = registerOutput<String>('destinationVolume');
-    destinationVolumeParameters = registerOutput<VolumeReplicationDestinationVolumeParameters?>('destinationVolumeParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeReplicationDestinationVolumeParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destinationVolumeParameters =
+        registerOutput<VolumeReplicationDestinationVolumeParameters?>(
+          'destinationVolumeParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VolumeReplicationDestinationVolumeParameters.fromMap,
+          ),
+        );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceStopping = registerOutput<bool?>('forceStopping');
     healthy = registerOutput<bool>('healthy');
-    hybridPeeringDetails = registerOutput<List<VolumeReplicationHybridPeeringDetail>>('hybridPeeringDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridPeeringDetail>(guardedValue, (value) => VolumeReplicationHybridPeeringDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    hybridPeeringDetails =
+        registerOutput<List<VolumeReplicationHybridPeeringDetail>>(
+          'hybridPeeringDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridPeeringDetail.fromMap,
+            ),
+          ),
+        );
     hybridReplicationType = registerOutput<String>('hybridReplicationType');
-    hybridReplicationUserCommands = registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>('hybridReplicationUserCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationHybridReplicationUserCommand>(guardedValue, (value) => VolumeReplicationHybridReplicationUserCommand.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hybridReplicationUserCommands =
+        registerOutput<List<VolumeReplicationHybridReplicationUserCommand>>(
+          'hybridReplicationUserCommands',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VolumeReplicationHybridReplicationUserCommand.fromMap,
+            ),
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     mirrorState = registerOutput<String>('mirrorState');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     replicationEnabled = registerOutput<bool?>('replicationEnabled');
     replicationSchedule = registerOutput<String>('replicationSchedule');
     role = registerOutput<String>('role');
     sourceVolume = registerOutput<String>('sourceVolume');
     state = registerOutput<String>('state');
     stateDetails = registerOutput<String>('stateDetails');
-    transferStats = registerOutput<List<VolumeReplicationTransferStat>>('transferStats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeReplicationTransferStat>(guardedValue, (value) => VolumeReplicationTransferStat.fromMap((value as Map).cast<String, dynamic>())); });
+    transferStats = registerOutput<List<VolumeReplicationTransferStat>>(
+      'transferStats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeReplicationTransferStat.fromMap,
+        ),
+      ),
+    );
     volumeName = registerOutput<String>('volumeName');
     waitForMirror = registerOutput<bool?>('waitForMirror');
   }

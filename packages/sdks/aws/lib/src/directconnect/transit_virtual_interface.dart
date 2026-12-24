@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transit_virtual_interface_args.dart';
 import 'transit_virtual_interface_state.dart';
 
@@ -198,46 +199,66 @@ import 'transit_virtual_interface_state.dart';
 class TransitVirtualInterface extends pulumi.CustomResource {
   /// The address family for the BGP peer. `ipv4 ` or `ipv6`.
   late final pulumi.Output<String> addressFamily;
+
   /// The IPv4 CIDR address to use to send traffic to Amazon. Required for IPv4 BGP peers.
   late final pulumi.Output<String> amazonAddress;
   late final pulumi.Output<String> amazonSideAsn;
+
   /// The ARN of the virtual interface.
   late final pulumi.Output<String> arn;
+
   /// The Direct Connect endpoint on which the virtual interface terminates.
   late final pulumi.Output<String> awsDevice;
+
   /// BGP autonomous system number as an integer between `1` and `2147483646`. For larger values, use `bgpAsnLong`. Exactly one of `bgpAsn` or `bgpAsnLong` must be specified.
   late final pulumi.Output<int?> bgpAsn;
+
   /// BGP autonomous system number as an asplain decimal string between `1` and `4294967294`. This argument also accepts values in the `bgpAsn` range. Exactly one of `bgpAsn` or `bgpAsnLong` must be specified.
   late final pulumi.Output<String?> bgpAsnLong;
+
   /// The authentication key for BGP configuration.
   late final pulumi.Output<String> bgpAuthKey;
+
   /// The ID of the Direct Connect connection (or LAG) on which to create the virtual interface.
   late final pulumi.Output<String> connectionId;
+
   /// The IPv4 CIDR destination address to which Amazon should send traffic. Required for IPv4 BGP peers.
   late final pulumi.Output<String> customerAddress;
+
   /// The ID of the Direct Connect gateway to which to connect the virtual interface.
   late final pulumi.Output<String> dxGatewayId;
+
   /// Indicates whether jumbo frames (8500 MTU) are supported.
   late final pulumi.Output<bool> jumboFrameCapable;
+
   /// The maximum transmission unit (MTU) is the size, in bytes, of the largest permissible packet that can be passed over the connection.
   /// The MTU of a virtual transit interface can be either `1500` or `8500` (jumbo frames). Default is `1500`.
   late final pulumi.Output<int?> mtu;
+
   /// The name for the virtual interface.
   late final pulumi.Output<String> name;
+
   /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
   late final pulumi.Output<int> prefixPoolAllocatedCountIpv4;
+
   /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
   late final pulumi.Output<int> prefixPoolAllocatedCountIpv6;
+
   /// Maximum bandwidth allocation for the virtual interface, restricting the bandwidth it can use on the parent connection. Specify a supported bandwidth value without a space (for example, `50Mbps`, `1Gbps`, or `10Gbps`); the value cannot exceed the bandwidth of the parent connection or link aggregation group (LAG), and supported values range up to `1.6Tbps`. See the [VIF Rate Limiters documentation](https://docs.aws.amazon.com/directconnect/latest/UserGuide/vif-rate-limiters.html) for the full list of supported values. Rate Limiters are supported only on Direct Connect dedicated connections (including LAGs); they are not supported on hosted connections.
   late final pulumi.Output<String> rateLimit;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Indicates whether to enable or disable SiteLink.
   late final pulumi.Output<bool?> sitelinkEnabled;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The VLAN ID.
   late final pulumi.Output<int> vlan;
 
@@ -250,11 +271,11 @@ class TransitVirtualInterface extends pulumi.CustomResource {
     TransitVirtualInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/transitVirtualInterface:TransitVirtualInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directconnect/transitVirtualInterface:TransitVirtualInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     amazonAddress = registerOutput<String>('amazonAddress');
     amazonSideAsn = registerOutput<String>('amazonSideAsn');
@@ -269,13 +290,29 @@ class TransitVirtualInterface extends pulumi.CustomResource {
     jumboFrameCapable = registerOutput<bool>('jumboFrameCapable');
     mtu = registerOutput<int?>('mtu');
     this.name = registerOutput<String>('name');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
     sitelinkEnabled = registerOutput<bool?>('sitelinkEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 
@@ -298,11 +335,11 @@ class TransitVirtualInterface extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/transitVirtualInterface:TransitVirtualInterface',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directconnect/transitVirtualInterface:TransitVirtualInterface',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressFamily = registerOutput<String>('addressFamily');
     amazonAddress = registerOutput<String>('amazonAddress');
     amazonSideAsn = registerOutput<String>('amazonSideAsn');
@@ -317,13 +354,29 @@ class TransitVirtualInterface extends pulumi.CustomResource {
     jumboFrameCapable = registerOutput<bool>('jumboFrameCapable');
     mtu = registerOutput<int?>('mtu');
     this.name = registerOutput<String>('name');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
     sitelinkEnabled = registerOutput<bool?>('sitelinkEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 
@@ -349,14 +402,30 @@ class TransitVirtualInterface extends pulumi.CustomResource {
     dxGatewayId = registerOutput<String>('dxGatewayId');
     jumboFrameCapable = registerOutput<bool>('jumboFrameCapable');
     mtu = registerOutput<int?>('mtu');
-    this.name = registerOutput<String>('name');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    name = registerOutput<String>('name');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     rateLimit = registerOutput<String>('rateLimit');
     region = registerOutput<String>('region');
     sitelinkEnabled = registerOutput<bool?>('sitelinkEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vlan = registerOutput<int>('vlan');
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema {
+class const AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema({
   /// JSON object defining the input schema for the tool.
-  final pulumi.Input<String?>? json;
-
-  /// Creates a new [AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema].
-  /// [json] JSON object defining the input schema for the tool.
-  const AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema({
-    this.json,
-  });
-
+  final pulumi.Input<String?>? json,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'json': ?json,
-    };
+    return <String, dynamic>{'json': ?json};
   }
 
-  factory AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema.fromMap(Map<String, dynamic> map) {
-    return AgentPromptVariantTemplateConfigurationChatToolConfigurationToolToolSpecInputSchema(
-      json: (() { final guardedValue = map['json']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      json: pulumi.decodeOptionalInput(map['json'], pulumi.decodeString),
     );
   }
 }

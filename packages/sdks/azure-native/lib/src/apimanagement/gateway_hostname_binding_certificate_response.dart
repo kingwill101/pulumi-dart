@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GatewayHostnameBindingCertificateResponse {
+class const GatewayHostnameBindingCertificateResponse({
   /// The expiration date of the certificate.
-  final pulumi.Input<String> expiry;
+  required final pulumi.Input<String> expiry,
+
   /// The subject of the certificate.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// The thumbprint of the certificate.
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [GatewayHostnameBindingCertificateResponse].
-  /// [expiry] The expiration date of the certificate.
-  /// [subject] The subject of the certificate.
-  /// [thumbprint] The thumbprint of the certificate.
-  const GatewayHostnameBindingCertificateResponse({
-    required this.expiry,
-    required this.subject,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expiry': expiry,
@@ -28,11 +20,11 @@ class GatewayHostnameBindingCertificateResponse {
     };
   }
 
-  factory GatewayHostnameBindingCertificateResponse.fromMap(Map<String, dynamic> map) {
-    return GatewayHostnameBindingCertificateResponse(
-      expiry: pulumi.Input.fromValue(map['expiry'] as String),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expiry: pulumi.decodeInput(map['expiry'], pulumi.decodeString),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

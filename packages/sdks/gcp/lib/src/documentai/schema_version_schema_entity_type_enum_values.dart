@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SchemaVersionSchemaEntityTypeEnumValues {
+class const SchemaVersionSchemaEntityTypeEnumValues({
   /// The individual values that this enum values type can include.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [SchemaVersionSchemaEntityTypeEnumValues].
-  /// [values] The individual values that this enum values type can include.
-  const SchemaVersionSchemaEntityTypeEnumValues({
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': ?values,
-    };
+    return <String, dynamic>{'values': ?values};
   }
 
-  factory SchemaVersionSchemaEntityTypeEnumValues.fromMap(Map<String, dynamic> map) {
-    return SchemaVersionSchemaEntityTypeEnumValues(
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

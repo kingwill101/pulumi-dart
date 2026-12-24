@@ -1,33 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getConsumeGroup.
-class GetConsumeGroupResult {
-  final String? eventhubName;
+class const GetConsumeGroupResult({
+  final String? eventhubName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? namespaceName;
-  final String? resourceGroupName;
+  final String? id,
+  final String? name,
+  final String? namespaceName,
+  final String? resourceGroupName,
+
   /// Specifies the user metadata.
-  final String? userMetadata;
-
-  /// Creates a new [GetConsumeGroupResult].
-  /// [eventhubName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [namespaceName] Optional.
-  /// [resourceGroupName] Optional.
-  /// [userMetadata] Specifies the user metadata.
-  const GetConsumeGroupResult({
-    this.eventhubName,
-    this.id,
-    this.name,
-    this.namespaceName,
-    this.resourceGroupName,
-    this.userMetadata,
-  });
-
+  final String? userMetadata,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventhubName': ?eventhubName,
@@ -39,14 +26,26 @@ class GetConsumeGroupResult {
     };
   }
 
-  factory GetConsumeGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetConsumeGroupResult(
-      eventhubName: (() { final guardedValue = map['eventhubName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      namespaceName: (() { final guardedValue = map['namespaceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userMetadata: (() { final guardedValue = map['userMetadata']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventhubName: pulumi.decodeOptional(
+        map['eventhubName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeOptional(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      userMetadata: pulumi.decodeOptional(
+        map['userMetadata'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

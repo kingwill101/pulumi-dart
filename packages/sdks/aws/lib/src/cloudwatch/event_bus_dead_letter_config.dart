@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventBusDeadLetterConfig {
+class const EventBusDeadLetterConfig({
   /// The ARN of the SQS queue specified as the target for the dead-letter queue.
-  final pulumi.Input<String?>? arn;
-
-  /// Creates a new [EventBusDeadLetterConfig].
-  /// [arn] The ARN of the SQS queue specified as the target for the dead-letter queue.
-  const EventBusDeadLetterConfig({
-    this.arn,
-  });
-
+  final pulumi.Input<String?>? arn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': ?arn,
-    };
+    return <String, dynamic>{'arn': ?arn};
   }
 
-  factory EventBusDeadLetterConfig.fromMap(Map<String, dynamic> map) {
-    return EventBusDeadLetterConfig(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
     );
   }
 }

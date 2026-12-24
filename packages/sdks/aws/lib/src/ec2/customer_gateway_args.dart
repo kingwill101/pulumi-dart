@@ -6,45 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomerGateway.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_customer_gateway_customer_gateway_args_doc}
-class CustomerGatewayArgs {
+class const CustomerGatewayArgs({
   /// The gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN). Valid values are from  `1` to `2147483647`. Conflicts with `bgpAsnExtended`.
-  final pulumi.Input<String?>? bgpAsn;
+  final pulumi.Input<String?>? bgpAsn,
+
   /// The gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN). Valid values are from  `2147483648` to `4294967295` Conflicts with `bgpAsn`.
-  final pulumi.Input<String?>? bgpAsnExtended;
+  final pulumi.Input<String?>? bgpAsnExtended,
+
   /// ARN for the customer gateway certificate.
-  final pulumi.Input<String?>? certificateArn;
+  final pulumi.Input<String?>? certificateArn,
+
   /// A name for the customer gateway device.
-  final pulumi.Input<String?>? deviceName;
+  final pulumi.Input<String?>? deviceName,
+
   /// The IPv4 address for the customer gateway device's outside interface.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Tags to apply to the gateway. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The type of customer gateway. The only type AWS
   /// supports at this time is "ipsec.1".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [CustomerGatewayArgs].
-  /// [bgpAsn] The gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN). Valid values are from  `1` to `2147483647`. Conflicts with `bgpAsnExtended`.
-  /// [bgpAsnExtended] The gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN). Valid values are from  `2147483648` to `4294967295` Conflicts with `bgpAsn`.
-  /// [certificateArn] ARN for the customer gateway certificate.
-  /// [deviceName] A name for the customer gateway device.
-  /// [ipAddress] The IPv4 address for the customer gateway device's outside interface.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Tags to apply to the gateway. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [type] The type of customer gateway. The only type AWS
-  const CustomerGatewayArgs({
-    this.bgpAsn,
-    this.bgpAsnExtended,
-    this.certificateArn,
-    this.deviceName,
-    this.ipAddress,
-    this.region,
-    this.tags,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bgpAsn': ?bgpAsn,
@@ -58,16 +45,31 @@ class CustomerGatewayArgs {
     };
   }
 
-  factory CustomerGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return CustomerGatewayArgs(
-      bgpAsn: (() { final guardedValue = map['bgpAsn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bgpAsnExtended: (() { final guardedValue = map['bgpAsnExtended']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateArn: (() { final guardedValue = map['certificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceName: (() { final guardedValue = map['deviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bgpAsn: pulumi.decodeOptionalInput(map['bgpAsn'], pulumi.decodeString),
+      bgpAsnExtended: pulumi.decodeOptionalInput(
+        map['bgpAsnExtended'],
+        pulumi.decodeString,
+      ),
+      certificateArn: pulumi.decodeOptionalInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      deviceName: pulumi.decodeOptionalInput(
+        map['deviceName'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

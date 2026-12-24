@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainService.
 /// {@endtemplate}
 /// {@macro pulumi_aad_get_domain_service_args_doc}
-class GetDomainServiceArgs {
+class const GetDomainServiceArgs({
   /// The name of the domain service.
-  final pulumi.Input<String> domainServiceName;
+  required final pulumi.Input<String> domainServiceName,
+
   /// The name of the resource group within the user's subscription. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDomainServiceArgs].
-  /// [domainServiceName] The name of the domain service.
-  /// [resourceGroupName] The name of the resource group within the user's subscription. The name is case insensitive.
-  const GetDomainServiceArgs({
-    required this.domainServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainServiceName': domainServiceName,
@@ -27,10 +20,16 @@ class GetDomainServiceArgs {
     };
   }
 
-  factory GetDomainServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainServiceArgs(
-      domainServiceName: pulumi.Input.fromValue(map['domainServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainServiceName: pulumi.decodeInput(
+        map['domainServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

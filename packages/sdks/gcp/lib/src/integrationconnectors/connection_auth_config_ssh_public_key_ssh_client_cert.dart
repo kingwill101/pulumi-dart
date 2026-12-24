@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionAuthConfigSshPublicKeySshClientCert {
+class const ConnectionAuthConfigSshPublicKeySshClientCert({
   /// The resource name of the secret version in the format,
   /// format as: projects/*/secrets/*/versions/*.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [ConnectionAuthConfigSshPublicKeySshClientCert].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const ConnectionAuthConfigSshPublicKeySshClientCert({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory ConnectionAuthConfigSshPublicKeySshClientCert.fromMap(Map<String, dynamic> map) {
-    return ConnectionAuthConfigSshPublicKeySshClientCert(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

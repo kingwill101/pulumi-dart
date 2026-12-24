@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBucket.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_bucket_args_doc}
-class GetBucketArgs {
-  final pulumi.Input<String> bucketId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBucketArgs].
-  /// [bucketId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetBucketArgs({
-    required this.bucketId,
-    required this.location,
-    this.project,
-  });
-
+class const GetBucketArgs({
+  required final pulumi.Input<String> bucketId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketId': bucketId,
@@ -29,11 +19,11 @@ class GetBucketArgs {
     };
   }
 
-  factory GetBucketArgs.fromMap(Map<String, dynamic> map) {
-    return GetBucketArgs(
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

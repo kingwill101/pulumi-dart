@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kubernetes_cluster_amd_gpu_device_metrics_exporter_plugin.dart';
 import 'kubernetes_cluster_amd_gpu_device_plugin.dart';
 import 'kubernetes_cluster_amd_gpu_dra_driver.dart';
@@ -1000,85 +1001,137 @@ import 'kubernetes_cluster_state.dart';
 /// ```
 class KubernetesCluster extends pulumi.CustomResource {
   /// Block containing options for the AMD GPU device metrics exporter component. If not specified, the component will not be installed in the cluster.
-  late final pulumi.Output<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin> amdGpuDeviceMetricsExporterPlugin;
+  late final pulumi.Output<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>
+  amdGpuDeviceMetricsExporterPlugin;
+
   /// Block containing options for the AMD GPU device plugin component. If not specified, the component will be enabled by default for clusters with AMD GPU nodes. Mutually exclusive with `amdGpuDraDriver`.
-  late final pulumi.Output<KubernetesClusterAmdGpuDevicePlugin> amdGpuDevicePlugin;
+  late final pulumi.Output<KubernetesClusterAmdGpuDevicePlugin>
+  amdGpuDevicePlugin;
+
   /// Block containing options for the AMD GPU DRA driver component. Mutually exclusive with `amdGpuDevicePlugin`.
   late final pulumi.Output<KubernetesClusterAmdGpuDraDriver> amdGpuDraDriver;
+
   /// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
   late final pulumi.Output<bool?> autoUpgrade;
+
   /// Block containing options for cluster auto-scaling. For more information.
-  late final pulumi.Output<List<KubernetesClusterClusterAutoscalerConfiguration>?> clusterAutoscalerConfigurations;
+  late final pulumi.Output<
+    List<KubernetesClusterClusterAutoscalerConfiguration>?
+  >
+  clusterAutoscalerConfigurations;
+
   /// The range of IP addresses in the overlay network of the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
   late final pulumi.Output<String> clusterSubnet;
+
   /// The uniform resource name (URN) for the Kubernetes cluster.
   late final pulumi.Output<String> clusterUrn;
+
   /// A block representing the cluster's control plane firewall
-  late final pulumi.Output<KubernetesClusterControlPlaneFirewall> controlPlaneFirewall;
+  late final pulumi.Output<KubernetesClusterControlPlaneFirewall>
+  controlPlaneFirewall;
+
   /// Block containing options for the CoreDNS Autoscaler component, which scales CoreDNS replicas in proportion to the cluster's size. Default: true (for 1.36.0 and later)
-  late final pulumi.Output<KubernetesClusterCorednsAutoscaler> corednsAutoscaler;
+  late final pulumi.Output<KubernetesClusterCorednsAutoscaler>
+  corednsAutoscaler;
+
   /// The date and time when the node was created.
   late final pulumi.Output<String> createdAt;
+
   /// **Use with caution.** When set to true, all associated DigitalOcean resources created via the Kubernetes API (load balancers, volumes, and volume snapshots) will be destroyed along with the cluster when it is destroyed.
   late final pulumi.Output<bool?> destroyAllAssociatedResources;
+
   /// The base URL of the API server on the Kubernetes master node.
   late final pulumi.Output<String> endpoint;
+
   /// Enable/disable launching GPU nodes in the cluster with images without GPU drivers, allowing GPU operators to manage drivers. Mutually exclusive with other GPU-related cluster options, such as `nvidiaGpuDraDriver` and `amdGpuDraDriver`. Default: false
   late final pulumi.Output<bool?> gpuOperatorReady;
+
   /// Enable/disable the high availability control plane for a cluster. Once enabled for a cluster, high availability cannot be disabled. Default: true (for 1.36.0 and later)
   late final pulumi.Output<bool> ha;
+
   /// Block containing the Insights telemetry the cluster opts in to. This can only be set when the cluster is created and is not returned by the API, so changes made after creation (or after importing the cluster) are ignored.
   late final pulumi.Output<KubernetesClusterInsights?> insights;
+
   /// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
   late final pulumi.Output<String> ipv4Address;
+
   /// Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
   late final pulumi.Output<bool?> isolatedWorkers;
+
   /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
   late final pulumi.Output<List<KubernetesClusterKubeConfig>> kubeConfigs;
+
   /// The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
   late final pulumi.Output<int?> kubeconfigExpireSeconds;
+
   /// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
-  late final pulumi.Output<KubernetesClusterMaintenancePolicy> maintenancePolicy;
+  late final pulumi.Output<KubernetesClusterMaintenancePolicy>
+  maintenancePolicy;
+
   /// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
   late final pulumi.Output<int> maxPodsPerNode;
+
   /// A name for the Kubernetes cluster.
   late final pulumi.Output<String> name;
+
   /// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
   late final pulumi.Output<KubernetesClusterNfsCsiPlugin> nfsCsiPlugin;
+
   /// A block representing the cluster's default node pool. Additional node pools may be added to the cluster using the `digitalocean.KubernetesNodePool` resource. The following arguments may be specified:
   late final pulumi.Output<KubernetesClusterNodePool> nodePool;
+
   /// Block containing options for the NVIDIA GPU device plugin component. If not specified, the component will be enabled by default for clusters with NVIDIA GPU nodes. Mutually exclusive with `nvidiaGpuDraDriver`.
-  late final pulumi.Output<KubernetesClusterNvidiaGpuDevicePlugin> nvidiaGpuDevicePlugin;
+  late final pulumi.Output<KubernetesClusterNvidiaGpuDevicePlugin>
+  nvidiaGpuDevicePlugin;
+
   /// Block containing options for the NVIDIA GPU DRA driver component. Mutually exclusive with `nvidiaGpuDevicePlugin`.
-  late final pulumi.Output<KubernetesClusterNvidiaGpuDraDriver> nvidiaGpuDraDriver;
+  late final pulumi.Output<KubernetesClusterNvidiaGpuDraDriver>
+  nvidiaGpuDraDriver;
+
   /// Block containing options for the Peer-to-peer OCI registry plugin component. If not specified, the p2p-oci-registry-plugin component will not be installed in the cluster.
-  late final pulumi.Output<KubernetesClusterP2pOciRegistryPlugin> p2pOciRegistryPlugin;
+  late final pulumi.Output<KubernetesClusterP2pOciRegistryPlugin>
+  p2pOciRegistryPlugin;
+
   /// Block containing options for the RDMA Shared Device Plugin (k8s-rdma-shared-dev-plugin) component. If not specified, the component will be enabled by default for clusters with GPU nodes connected to a dedicated high-speed networking fabric.
-  late final pulumi.Output<KubernetesClusterRdmaSharedDevicePlugin> rdmaSharedDevicePlugin;
+  late final pulumi.Output<KubernetesClusterRdmaSharedDevicePlugin>
+  rdmaSharedDevicePlugin;
+
   /// The slug identifier for the region where the Kubernetes cluster will be created.
   late final pulumi.Output<String> region;
+
   /// Enables or disables the DigitalOcean container registry integration for the cluster. This requires that a container registry has first been created for the account. Default: false
   late final pulumi.Output<bool?> registryIntegration;
+
   /// Block containing options for the routing-agent component. If not specified, the routing-agent component will not be installed in the cluster.
   late final pulumi.Output<KubernetesClusterRoutingAgent> routingAgent;
+
   /// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
   late final pulumi.Output<String> serviceSubnet;
+
   /// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
   late final pulumi.Output<bool?> skipKubeConfig;
+
   /// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
   late final pulumi.Output<List<KubernetesClusterSso>> ssos;
+
   /// A string indicating the current status of the individual node.
   late final pulumi.Output<String> status;
+
   /// Enable/disable surge upgrades for a cluster. Default: true
   late final pulumi.Output<bool?> surgeUpgrade;
+
   /// A list of tag names to be applied to the Kubernetes cluster.
   late final pulumi.Output<List<String>?> tags;
+
   /// The date and time when the node was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The slug identifier for the version of Kubernetes used for the cluster. Use [doctl](https://github.com/digitalocean/doctl) to find the available versions `doctl kubernetes options versions`. (**Note:** A cluster may only be upgraded to newer versions in-place. If the version is decreased, a new resource will be created.)
   late final pulumi.Output<String> version;
+
   /// The ID of the VPC where the Kubernetes cluster will be located.
   late final pulumi.Output<String> vpcUuid;
+
   /// The ID of the VPC subnet for placing worker nodes. Must be a valid subnet in the cluster VPC. Requires that `vpcUuid` is also set.
   late final pulumi.Output<String> workerSubnetUuid;
 
@@ -1091,49 +1144,166 @@ class KubernetesCluster extends pulumi.CustomResource {
     KubernetesClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/kubernetesCluster:KubernetesCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['kubeConfigs'],
-        ) {
-    amdGpuDeviceMetricsExporterPlugin = registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>('amdGpuDeviceMetricsExporterPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>('amdGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>('amdGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/kubernetesCluster:KubernetesCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['kubeConfigs'],
+       ) {
+    amdGpuDeviceMetricsExporterPlugin =
+        registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>(
+          'amdGpuDeviceMetricsExporterPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap,
+          ),
+        );
+    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>(
+      'amdGpuDevicePlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDevicePlugin.fromMap,
+      ),
+    );
+    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>(
+      'amdGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDraDriver.fromMap,
+      ),
+    );
     autoUpgrade = registerOutput<bool?>('autoUpgrade');
-    clusterAutoscalerConfigurations = registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>('clusterAutoscalerConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterClusterAutoscalerConfiguration>(guardedValue, (value) => KubernetesClusterClusterAutoscalerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterAutoscalerConfigurations =
+        registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>(
+          'clusterAutoscalerConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KubernetesClusterClusterAutoscalerConfiguration.fromMap,
+            ),
+          ),
+        );
     clusterSubnet = registerOutput<String>('clusterSubnet');
     clusterUrn = registerOutput<String>('clusterUrn');
-    controlPlaneFirewall = registerOutput<KubernetesClusterControlPlaneFirewall>('controlPlaneFirewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterControlPlaneFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>('corednsAutoscaler', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterCorednsAutoscaler.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlaneFirewall =
+        registerOutput<KubernetesClusterControlPlaneFirewall>(
+          'controlPlaneFirewall',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterControlPlaneFirewall.fromMap,
+          ),
+        );
+    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>(
+      'corednsAutoscaler',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterCorednsAutoscaler.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    destroyAllAssociatedResources = registerOutput<bool?>('destroyAllAssociatedResources');
+    destroyAllAssociatedResources = registerOutput<bool?>(
+      'destroyAllAssociatedResources',
+    );
     endpoint = registerOutput<String>('endpoint');
     gpuOperatorReady = registerOutput<bool?>('gpuOperatorReady');
     ha = registerOutput<bool>('ha');
-    insights = registerOutput<KubernetesClusterInsights?>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<KubernetesClusterInsights?>(
+      'insights',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterInsights.fromMap),
+    );
     ipv4Address = registerOutput<String>('ipv4Address');
     isolatedWorkers = registerOutput<bool?>('isolatedWorkers');
-    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterKubeConfig>(guardedValue, (value) => KubernetesClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     kubeconfigExpireSeconds = registerOutput<int?>('kubeconfigExpireSeconds');
-    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>(
+      'maintenancePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterMaintenancePolicy.fromMap,
+      ),
+    );
     maxPodsPerNode = registerOutput<int>('maxPodsPerNode');
     this.name = registerOutput<String>('name');
-    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>('nfsCsiPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNfsCsiPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePool = registerOutput<KubernetesClusterNodePool>('nodePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDevicePlugin = registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>('nvidiaGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>('nvidiaGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    p2pOciRegistryPlugin = registerOutput<KubernetesClusterP2pOciRegistryPlugin>('p2pOciRegistryPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterP2pOciRegistryPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rdmaSharedDevicePlugin = registerOutput<KubernetesClusterRdmaSharedDevicePlugin>('rdmaSharedDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRdmaSharedDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>(
+      'nfsCsiPlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNfsCsiPlugin.fromMap,
+      ),
+    );
+    nodePool = registerOutput<KubernetesClusterNodePool>(
+      'nodePool',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterNodePool.fromMap),
+    );
+    nvidiaGpuDevicePlugin =
+        registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>(
+          'nvidiaGpuDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNvidiaGpuDevicePlugin.fromMap,
+          ),
+        );
+    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>(
+      'nvidiaGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNvidiaGpuDraDriver.fromMap,
+      ),
+    );
+    p2pOciRegistryPlugin =
+        registerOutput<KubernetesClusterP2pOciRegistryPlugin>(
+          'p2pOciRegistryPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterP2pOciRegistryPlugin.fromMap,
+          ),
+        );
+    rdmaSharedDevicePlugin =
+        registerOutput<KubernetesClusterRdmaSharedDevicePlugin>(
+          'rdmaSharedDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterRdmaSharedDevicePlugin.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     registryIntegration = registerOutput<bool?>('registryIntegration');
-    routingAgent = registerOutput<KubernetesClusterRoutingAgent>('routingAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRoutingAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingAgent = registerOutput<KubernetesClusterRoutingAgent>(
+      'routingAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterRoutingAgent.fromMap,
+      ),
+    );
     serviceSubnet = registerOutput<String>('serviceSubnet');
     skipKubeConfig = registerOutput<bool?>('skipKubeConfig');
-    ssos = registerOutput<List<KubernetesClusterSso>>('ssos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterSso>(guardedValue, (value) => KubernetesClusterSso.fromMap((value as Map).cast<String, dynamic>())); });
+    ssos = registerOutput<List<KubernetesClusterSso>>(
+      'ssos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KubernetesClusterSso.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     surgeUpgrade = registerOutput<bool?>('surgeUpgrade');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
     vpcUuid = registerOutput<String>('vpcUuid');
@@ -1159,48 +1329,165 @@ class KubernetesCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/kubernetesCluster:KubernetesCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    amdGpuDeviceMetricsExporterPlugin = registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>('amdGpuDeviceMetricsExporterPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>('amdGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>('amdGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/kubernetesCluster:KubernetesCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    amdGpuDeviceMetricsExporterPlugin =
+        registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>(
+          'amdGpuDeviceMetricsExporterPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap,
+          ),
+        );
+    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>(
+      'amdGpuDevicePlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDevicePlugin.fromMap,
+      ),
+    );
+    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>(
+      'amdGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDraDriver.fromMap,
+      ),
+    );
     autoUpgrade = registerOutput<bool?>('autoUpgrade');
-    clusterAutoscalerConfigurations = registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>('clusterAutoscalerConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterClusterAutoscalerConfiguration>(guardedValue, (value) => KubernetesClusterClusterAutoscalerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterAutoscalerConfigurations =
+        registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>(
+          'clusterAutoscalerConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KubernetesClusterClusterAutoscalerConfiguration.fromMap,
+            ),
+          ),
+        );
     clusterSubnet = registerOutput<String>('clusterSubnet');
     clusterUrn = registerOutput<String>('clusterUrn');
-    controlPlaneFirewall = registerOutput<KubernetesClusterControlPlaneFirewall>('controlPlaneFirewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterControlPlaneFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>('corednsAutoscaler', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterCorednsAutoscaler.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlaneFirewall =
+        registerOutput<KubernetesClusterControlPlaneFirewall>(
+          'controlPlaneFirewall',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterControlPlaneFirewall.fromMap,
+          ),
+        );
+    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>(
+      'corednsAutoscaler',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterCorednsAutoscaler.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    destroyAllAssociatedResources = registerOutput<bool?>('destroyAllAssociatedResources');
+    destroyAllAssociatedResources = registerOutput<bool?>(
+      'destroyAllAssociatedResources',
+    );
     endpoint = registerOutput<String>('endpoint');
     gpuOperatorReady = registerOutput<bool?>('gpuOperatorReady');
     ha = registerOutput<bool>('ha');
-    insights = registerOutput<KubernetesClusterInsights?>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<KubernetesClusterInsights?>(
+      'insights',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterInsights.fromMap),
+    );
     ipv4Address = registerOutput<String>('ipv4Address');
     isolatedWorkers = registerOutput<bool?>('isolatedWorkers');
-    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterKubeConfig>(guardedValue, (value) => KubernetesClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     kubeconfigExpireSeconds = registerOutput<int?>('kubeconfigExpireSeconds');
-    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>(
+      'maintenancePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterMaintenancePolicy.fromMap,
+      ),
+    );
     maxPodsPerNode = registerOutput<int>('maxPodsPerNode');
     this.name = registerOutput<String>('name');
-    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>('nfsCsiPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNfsCsiPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePool = registerOutput<KubernetesClusterNodePool>('nodePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDevicePlugin = registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>('nvidiaGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>('nvidiaGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    p2pOciRegistryPlugin = registerOutput<KubernetesClusterP2pOciRegistryPlugin>('p2pOciRegistryPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterP2pOciRegistryPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rdmaSharedDevicePlugin = registerOutput<KubernetesClusterRdmaSharedDevicePlugin>('rdmaSharedDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRdmaSharedDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>(
+      'nfsCsiPlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNfsCsiPlugin.fromMap,
+      ),
+    );
+    nodePool = registerOutput<KubernetesClusterNodePool>(
+      'nodePool',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterNodePool.fromMap),
+    );
+    nvidiaGpuDevicePlugin =
+        registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>(
+          'nvidiaGpuDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNvidiaGpuDevicePlugin.fromMap,
+          ),
+        );
+    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>(
+      'nvidiaGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNvidiaGpuDraDriver.fromMap,
+      ),
+    );
+    p2pOciRegistryPlugin =
+        registerOutput<KubernetesClusterP2pOciRegistryPlugin>(
+          'p2pOciRegistryPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterP2pOciRegistryPlugin.fromMap,
+          ),
+        );
+    rdmaSharedDevicePlugin =
+        registerOutput<KubernetesClusterRdmaSharedDevicePlugin>(
+          'rdmaSharedDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterRdmaSharedDevicePlugin.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     registryIntegration = registerOutput<bool?>('registryIntegration');
-    routingAgent = registerOutput<KubernetesClusterRoutingAgent>('routingAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRoutingAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingAgent = registerOutput<KubernetesClusterRoutingAgent>(
+      'routingAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterRoutingAgent.fromMap,
+      ),
+    );
     serviceSubnet = registerOutput<String>('serviceSubnet');
     skipKubeConfig = registerOutput<bool?>('skipKubeConfig');
-    ssos = registerOutput<List<KubernetesClusterSso>>('ssos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterSso>(guardedValue, (value) => KubernetesClusterSso.fromMap((value as Map).cast<String, dynamic>())); });
+    ssos = registerOutput<List<KubernetesClusterSso>>(
+      'ssos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KubernetesClusterSso.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     surgeUpgrade = registerOutput<bool?>('surgeUpgrade');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
     vpcUuid = registerOutput<String>('vpcUuid');
@@ -1214,46 +1501,163 @@ class KubernetesCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['kubeConfigs'],
+        additionalSecretOutputs: const ['kubeConfigs'],
         isResourceReference: true,
       ) {
-    amdGpuDeviceMetricsExporterPlugin = registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>('amdGpuDeviceMetricsExporterPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>('amdGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>('amdGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterAmdGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    amdGpuDeviceMetricsExporterPlugin =
+        registerOutput<KubernetesClusterAmdGpuDeviceMetricsExporterPlugin>(
+          'amdGpuDeviceMetricsExporterPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterAmdGpuDeviceMetricsExporterPlugin.fromMap,
+          ),
+        );
+    amdGpuDevicePlugin = registerOutput<KubernetesClusterAmdGpuDevicePlugin>(
+      'amdGpuDevicePlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDevicePlugin.fromMap,
+      ),
+    );
+    amdGpuDraDriver = registerOutput<KubernetesClusterAmdGpuDraDriver>(
+      'amdGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterAmdGpuDraDriver.fromMap,
+      ),
+    );
     autoUpgrade = registerOutput<bool?>('autoUpgrade');
-    clusterAutoscalerConfigurations = registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>('clusterAutoscalerConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterClusterAutoscalerConfiguration>(guardedValue, (value) => KubernetesClusterClusterAutoscalerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterAutoscalerConfigurations =
+        registerOutput<List<KubernetesClusterClusterAutoscalerConfiguration>?>(
+          'clusterAutoscalerConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KubernetesClusterClusterAutoscalerConfiguration.fromMap,
+            ),
+          ),
+        );
     clusterSubnet = registerOutput<String>('clusterSubnet');
     clusterUrn = registerOutput<String>('clusterUrn');
-    controlPlaneFirewall = registerOutput<KubernetesClusterControlPlaneFirewall>('controlPlaneFirewall', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterControlPlaneFirewall.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>('corednsAutoscaler', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterCorednsAutoscaler.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlaneFirewall =
+        registerOutput<KubernetesClusterControlPlaneFirewall>(
+          'controlPlaneFirewall',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterControlPlaneFirewall.fromMap,
+          ),
+        );
+    corednsAutoscaler = registerOutput<KubernetesClusterCorednsAutoscaler>(
+      'corednsAutoscaler',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterCorednsAutoscaler.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    destroyAllAssociatedResources = registerOutput<bool?>('destroyAllAssociatedResources');
+    destroyAllAssociatedResources = registerOutput<bool?>(
+      'destroyAllAssociatedResources',
+    );
     endpoint = registerOutput<String>('endpoint');
     gpuOperatorReady = registerOutput<bool?>('gpuOperatorReady');
     ha = registerOutput<bool>('ha');
-    insights = registerOutput<KubernetesClusterInsights?>('insights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterInsights.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insights = registerOutput<KubernetesClusterInsights?>(
+      'insights',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterInsights.fromMap),
+    );
     ipv4Address = registerOutput<String>('ipv4Address');
     isolatedWorkers = registerOutput<bool?>('isolatedWorkers');
-    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>('kubeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterKubeConfig>(guardedValue, (value) => KubernetesClusterKubeConfig.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    kubeConfigs = registerOutput<List<KubernetesClusterKubeConfig>>(
+      'kubeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KubernetesClusterKubeConfig.fromMap),
+      ),
+      isSecret: true,
+    );
     kubeconfigExpireSeconds = registerOutput<int?>('kubeconfigExpireSeconds');
-    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<KubernetesClusterMaintenancePolicy>(
+      'maintenancePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterMaintenancePolicy.fromMap,
+      ),
+    );
     maxPodsPerNode = registerOutput<int>('maxPodsPerNode');
-    this.name = registerOutput<String>('name');
-    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>('nfsCsiPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNfsCsiPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nodePool = registerOutput<KubernetesClusterNodePool>('nodePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNodePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDevicePlugin = registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>('nvidiaGpuDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>('nvidiaGpuDraDriver', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterNvidiaGpuDraDriver.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    p2pOciRegistryPlugin = registerOutput<KubernetesClusterP2pOciRegistryPlugin>('p2pOciRegistryPlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterP2pOciRegistryPlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rdmaSharedDevicePlugin = registerOutput<KubernetesClusterRdmaSharedDevicePlugin>('rdmaSharedDevicePlugin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRdmaSharedDevicePlugin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    nfsCsiPlugin = registerOutput<KubernetesClusterNfsCsiPlugin>(
+      'nfsCsiPlugin',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNfsCsiPlugin.fromMap,
+      ),
+    );
+    nodePool = registerOutput<KubernetesClusterNodePool>(
+      'nodePool',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KubernetesClusterNodePool.fromMap),
+    );
+    nvidiaGpuDevicePlugin =
+        registerOutput<KubernetesClusterNvidiaGpuDevicePlugin>(
+          'nvidiaGpuDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterNvidiaGpuDevicePlugin.fromMap,
+          ),
+        );
+    nvidiaGpuDraDriver = registerOutput<KubernetesClusterNvidiaGpuDraDriver>(
+      'nvidiaGpuDraDriver',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterNvidiaGpuDraDriver.fromMap,
+      ),
+    );
+    p2pOciRegistryPlugin =
+        registerOutput<KubernetesClusterP2pOciRegistryPlugin>(
+          'p2pOciRegistryPlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterP2pOciRegistryPlugin.fromMap,
+          ),
+        );
+    rdmaSharedDevicePlugin =
+        registerOutput<KubernetesClusterRdmaSharedDevicePlugin>(
+          'rdmaSharedDevicePlugin',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KubernetesClusterRdmaSharedDevicePlugin.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     registryIntegration = registerOutput<bool?>('registryIntegration');
-    routingAgent = registerOutput<KubernetesClusterRoutingAgent>('routingAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesClusterRoutingAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingAgent = registerOutput<KubernetesClusterRoutingAgent>(
+      'routingAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesClusterRoutingAgent.fromMap,
+      ),
+    );
     serviceSubnet = registerOutput<String>('serviceSubnet');
     skipKubeConfig = registerOutput<bool?>('skipKubeConfig');
-    ssos = registerOutput<List<KubernetesClusterSso>>('ssos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KubernetesClusterSso>(guardedValue, (value) => KubernetesClusterSso.fromMap((value as Map).cast<String, dynamic>())); });
+    ssos = registerOutput<List<KubernetesClusterSso>>(
+      'ssos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KubernetesClusterSso.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
     surgeUpgrade = registerOutput<bool?>('surgeUpgrade');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
     vpcUuid = registerOutput<String>('vpcUuid');

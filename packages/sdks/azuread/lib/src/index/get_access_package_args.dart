@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessPackage.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_access_package_get_access_package_args_doc}
-class GetAccessPackageArgs {
+class const GetAccessPackageArgs({
   /// The ID of the Catalog this access package is in.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// The display name of the access package.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The ID of this access package.
   ///
   /// &gt; Either `objectId`, or both `catalogId` and `displayName`, must be specified.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [GetAccessPackageArgs].
-  /// [catalogId] The ID of the Catalog this access package is in.
-  /// [displayName] The display name of the access package.
-  /// [objectId] The ID of this access package.
-  const GetAccessPackageArgs({
-    this.catalogId,
-    this.displayName,
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -34,11 +26,20 @@ class GetAccessPackageArgs {
     };
   }
 
-  factory GetAccessPackageArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessPackageArgs(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The cloud that the standard is supported on.
-enum StandardSupportedCloud implements pulumi.PulumiEnum<String> {
+enum StandardSupportedCloud(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azure("Azure"),
   aWS("AWS"),
   gCP("GCP");
 
-  const StandardSupportedCloud(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StandardSupportedCloud fromValue(String value) {
-    for (final item in StandardSupportedCloud.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StandardSupportedCloud value: $value');
-  }
+  static StandardSupportedCloud fromValue(String value) => switch (value) {
+    "Azure" => .azure,
+    "AWS" => .aWS,
+    "GCP" => .gCP,
+    _ => throw ArgumentError('Unknown StandardSupportedCloud value: $value'),
+  };
 }

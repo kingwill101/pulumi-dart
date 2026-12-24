@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_acl_rule_args.dart';
 import 'network_acl_rule_state.dart';
 
@@ -233,26 +234,37 @@ import 'network_acl_rule_state.dart';
 class NetworkAclRule extends pulumi.CustomResource {
   /// Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
   late final pulumi.Output<String?> cidrBlock;
+
   /// Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
   late final pulumi.Output<bool?> egress;
+
   /// From port to match.
   late final pulumi.Output<int?> fromPort;
+
   /// ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
   late final pulumi.Output<int?> icmpCode;
+
   /// ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
   late final pulumi.Output<int?> icmpType;
+
   /// IPv6 CIDR block to allow or deny.
   late final pulumi.Output<String?> ipv6CidrBlock;
+
   /// ID of the network ACL.
   late final pulumi.Output<String> networkAclId;
+
   /// Protocol. A value of -1 means all protocols.
   late final pulumi.Output<String> protocol;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
   late final pulumi.Output<String> ruleAction;
+
   /// Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
   late final pulumi.Output<int> ruleNumber;
+
   /// To port to match.
   ///
   /// &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
@@ -271,11 +283,11 @@ class NetworkAclRule extends pulumi.CustomResource {
     NetworkAclRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkAclRule:NetworkAclRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/networkAclRule:NetworkAclRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cidrBlock = registerOutput<String?>('cidrBlock');
     egress = registerOutput<bool?>('egress');
     fromPort = registerOutput<int?>('fromPort');
@@ -309,11 +321,11 @@ class NetworkAclRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkAclRule:NetworkAclRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/networkAclRule:NetworkAclRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cidrBlock = registerOutput<String?>('cidrBlock');
     egress = registerOutput<bool?>('egress');
     fromPort = registerOutput<int?>('fromPort');

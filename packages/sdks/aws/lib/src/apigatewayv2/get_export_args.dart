@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExport.
 /// {@endtemplate}
 /// {@macro pulumi_apigatewayv2_get_export_get_export_args_doc}
-class GetExportArgs {
+class const GetExportArgs({
   /// API identifier.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Version of the API Gateway export algorithm. API Gateway uses the latest version by default. Currently, the only supported version is `1.0`.
-  final pulumi.Input<String?>? exportVersion;
+  final pulumi.Input<String?>? exportVersion,
+
   /// Whether to include API Gateway extensions in the exported API definition. API Gateway extensions are included by default.
-  final pulumi.Input<bool?>? includeExtensions;
+  final pulumi.Input<bool?>? includeExtensions,
+
   /// Output type of the exported definition file. Valid values are `JSON` and `YAML`.
-  final pulumi.Input<String> outputType;
+  required final pulumi.Input<String> outputType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Version of the API specification to use. `OAS30`, for OpenAPI 3.0, is the only supported value.
-  final pulumi.Input<String> specification;
+  required final pulumi.Input<String> specification,
+
   /// Name of the API stage to export. If you don't specify this property, a representation of the latest API configuration is exported.
-  final pulumi.Input<String?>? stageName;
-
-  /// Creates a new [GetExportArgs].
-  /// [apiId] API identifier.
-  /// [exportVersion] Version of the API Gateway export algorithm. API Gateway uses the latest version by default. Currently, the only supported version is `1.0`.
-  /// [includeExtensions] Whether to include API Gateway extensions in the exported API definition. API Gateway extensions are included by default.
-  /// [outputType] Output type of the exported definition file. Valid values are `JSON` and `YAML`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [specification] Version of the API specification to use. `OAS30`, for OpenAPI 3.0, is the only supported value.
-  /// [stageName] Name of the API stage to export. If you don't specify this property, a representation of the latest API configuration is exported.
-  const GetExportArgs({
-    required this.apiId,
-    this.exportVersion,
-    this.includeExtensions,
-    required this.outputType,
-    this.region,
-    required this.specification,
-    this.stageName,
-  });
-
+  final pulumi.Input<String?>? stageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -52,15 +40,27 @@ class GetExportArgs {
     };
   }
 
-  factory GetExportArgs.fromMap(Map<String, dynamic> map) {
-    return GetExportArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      exportVersion: (() { final guardedValue = map['exportVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includeExtensions: (() { final guardedValue = map['includeExtensions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      outputType: pulumi.Input.fromValue(map['outputType'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      specification: pulumi.Input.fromValue(map['specification'] as String),
-      stageName: (() { final guardedValue = map['stageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      exportVersion: pulumi.decodeOptionalInput(
+        map['exportVersion'],
+        pulumi.decodeString,
+      ),
+      includeExtensions: pulumi.decodeOptionalInput(
+        map['includeExtensions'],
+        pulumi.decodeBool,
+      ),
+      outputType: pulumi.decodeInput(map['outputType'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      specification: pulumi.decodeInput(
+        map['specification'],
+        pulumi.decodeString,
+      ),
+      stageName: pulumi.decodeOptionalInput(
+        map['stageName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

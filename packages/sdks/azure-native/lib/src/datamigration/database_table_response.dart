@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Table properties
-class DatabaseTableResponse {
+class const DatabaseTableResponse({
   /// Indicates whether table is empty or not
-  final pulumi.Input<bool> hasRows;
+  required final pulumi.Input<bool> hasRows,
+
   /// Schema-qualified name of the table
-  final pulumi.Input<String> name;
-
-  /// Creates a new [DatabaseTableResponse].
-  /// [hasRows] Indicates whether table is empty or not
-  /// [name] Schema-qualified name of the table
-  const DatabaseTableResponse({
-    required this.hasRows,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hasRows': hasRows,
-      'name': name,
-    };
+    return <String, dynamic>{'hasRows': hasRows, 'name': name};
   }
 
-  factory DatabaseTableResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseTableResponse(
-      hasRows: pulumi.Input.fromValue(map['hasRows'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hasRows: pulumi.decodeInput(map['hasRows'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExport.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_export_args_doc}
-class GetExportArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> exportId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetExportArgs].
-  /// [environmentId] Required.
-  /// [exportId] Required.
-  /// [organizationId] Required.
-  const GetExportArgs({
-    required this.environmentId,
-    required this.exportId,
-    required this.organizationId,
-  });
-
+class const GetExportArgs({
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> exportId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -29,11 +19,17 @@ class GetExportArgs {
     };
   }
 
-  factory GetExportArgs.fromMap(Map<String, dynamic> map) {
-    return GetExportArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      exportId: pulumi.Input.fromValue(map['exportId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      exportId: pulumi.decodeInput(map['exportId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

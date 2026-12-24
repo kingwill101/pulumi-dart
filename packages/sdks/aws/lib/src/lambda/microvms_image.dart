@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'microvms_image_args.dart';
 import 'microvms_image_code_artifact.dart';
 import 'microvms_image_cpu_configuration.dart';
@@ -549,45 +550,65 @@ import 'microvms_image_timeouts.dart';
 class MicrovmsImage extends pulumi.CustomResource {
   /// List of additional OS capabilities granted to the MicroVM runtime environment. Valid values: `ALL`.
   late final pulumi.Output<List<String>?> additionalOsCapabilities;
+
   /// ARN of the Image.
   late final pulumi.Output<String> arn;
+
   /// ARN of the base MicroVM image. AWS-managed base images use ARNs of the form `arn:aws:lambda:&lt;region&gt;:aws:microvm-image:al2023-1`.
   late final pulumi.Output<String> baseImageArn;
+
   /// Major version number of the base MicroVM image to use (e.g., `1`). If omitted, the service selects a version.
   late final pulumi.Output<String> baseImageVersion;
+
   /// ARN of the IAM role used to build the image. The role must be assumable by `lambda.amazonaws.com` and have access to the code artifact.
   late final pulumi.Output<String> buildRoleArn;
+
   /// Code artifact containing the application code and metadata for the image. See below.
   late final pulumi.Output<MicrovmsImageCodeArtifact> codeArtifact;
+
   /// CPU configuration for the MicroVM. See `cpuConfiguration` Block below.
-  late final pulumi.Output<List<MicrovmsImageCpuConfiguration>?> cpuConfigurations;
+  late final pulumi.Output<List<MicrovmsImageCpuConfiguration>?>
+  cpuConfigurations;
+
   /// RFC3339 timestamp when the image was created.
   late final pulumi.Output<String> createdAt;
+
   /// Description of the MicroVM image.
   late final pulumi.Output<String?> description;
+
   /// List of egress network connectors available to the MicroVM at runtime. Defaults to `["INTERNET_EGRESS"]`.
   late final pulumi.Output<List<String>> egressNetworkConnectors;
+
   /// Map of environment variables set in the MicroVM runtime environment.
   late final pulumi.Output<Map<String, String>?> environmentVariables;
+
   /// Current version of the image.
   late final pulumi.Output<String> imageVersion;
+
   /// Latest active version of the image.
   late final pulumi.Output<String> latestActiveImageVersion;
+
   /// Latest failed version of the image, if any.
   late final pulumi.Output<String> latestFailedImageVersion;
+
   /// Name of the MicroVM image. Changing this value creates a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current state of the image (e.g., `CREATED`).
   late final pulumi.Output<String> state;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MicrovmsImageTimeouts?> timeouts;
+
   /// RFC3339 timestamp when the image was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -600,31 +621,82 @@ class MicrovmsImage extends pulumi.CustomResource {
     MicrovmsImageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/microvmsImage:MicrovmsImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalOsCapabilities = registerOutput<List<String>?>('additionalOsCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambda/microvmsImage:MicrovmsImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalOsCapabilities = registerOutput<List<String>?>(
+      'additionalOsCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImageArn = registerOutput<String>('baseImageArn');
     baseImageVersion = registerOutput<String>('baseImageVersion');
     buildRoleArn = registerOutput<String>('buildRoleArn');
-    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>('codeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageCodeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>('cpuConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmsImageCpuConfiguration>(guardedValue, (value) => MicrovmsImageCpuConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>(
+      'codeArtifact',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageCodeArtifact.fromMap),
+    );
+    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>(
+      'cpuConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MicrovmsImageCpuConfiguration.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     imageVersion = registerOutput<String>('imageVersion');
-    latestActiveImageVersion = registerOutput<String>('latestActiveImageVersion');
-    latestFailedImageVersion = registerOutput<String>('latestFailedImageVersion');
+    latestActiveImageVersion = registerOutput<String>(
+      'latestActiveImageVersion',
+    );
+    latestFailedImageVersion = registerOutput<String>(
+      'latestFailedImageVersion',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MicrovmsImageTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MicrovmsImageTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -647,31 +719,82 @@ class MicrovmsImage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/microvmsImage:MicrovmsImage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalOsCapabilities = registerOutput<List<String>?>('additionalOsCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambda/microvmsImage:MicrovmsImage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalOsCapabilities = registerOutput<List<String>?>(
+      'additionalOsCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImageArn = registerOutput<String>('baseImageArn');
     baseImageVersion = registerOutput<String>('baseImageVersion');
     buildRoleArn = registerOutput<String>('buildRoleArn');
-    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>('codeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageCodeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>('cpuConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmsImageCpuConfiguration>(guardedValue, (value) => MicrovmsImageCpuConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>(
+      'codeArtifact',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageCodeArtifact.fromMap),
+    );
+    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>(
+      'cpuConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MicrovmsImageCpuConfiguration.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     imageVersion = registerOutput<String>('imageVersion');
-    latestActiveImageVersion = registerOutput<String>('latestActiveImageVersion');
-    latestFailedImageVersion = registerOutput<String>('latestFailedImageVersion');
+    latestActiveImageVersion = registerOutput<String>(
+      'latestActiveImageVersion',
+    );
+    latestFailedImageVersion = registerOutput<String>(
+      'latestFailedImageVersion',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MicrovmsImageTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MicrovmsImageTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -684,26 +807,77 @@ class MicrovmsImage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalOsCapabilities = registerOutput<List<String>?>('additionalOsCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalOsCapabilities = registerOutput<List<String>?>(
+      'additionalOsCapabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     baseImageArn = registerOutput<String>('baseImageArn');
     baseImageVersion = registerOutput<String>('baseImageVersion');
     buildRoleArn = registerOutput<String>('buildRoleArn');
-    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>('codeArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageCodeArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>('cpuConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MicrovmsImageCpuConfiguration>(guardedValue, (value) => MicrovmsImageCpuConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    codeArtifact = registerOutput<MicrovmsImageCodeArtifact>(
+      'codeArtifact',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageCodeArtifact.fromMap),
+    );
+    cpuConfigurations = registerOutput<List<MicrovmsImageCpuConfiguration>?>(
+      'cpuConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MicrovmsImageCpuConfiguration.fromMap,
+        ),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    egressNetworkConnectors = registerOutput<List<String>>('egressNetworkConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    environmentVariables = registerOutput<Map<String, String>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    egressNetworkConnectors = registerOutput<List<String>>(
+      'egressNetworkConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>?>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     imageVersion = registerOutput<String>('imageVersion');
-    latestActiveImageVersion = registerOutput<String>('latestActiveImageVersion');
-    latestFailedImageVersion = registerOutput<String>('latestFailedImageVersion');
-    this.name = registerOutput<String>('name');
+    latestActiveImageVersion = registerOutput<String>(
+      'latestActiveImageVersion',
+    );
+    latestFailedImageVersion = registerOutput<String>(
+      'latestFailedImageVersion',
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MicrovmsImageTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MicrovmsImageTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MicrovmsImageTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MicrovmsImageTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

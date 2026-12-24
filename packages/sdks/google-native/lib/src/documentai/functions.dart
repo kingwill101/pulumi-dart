@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_processor_args.dart';
 import 'get_processor_documentai_v1beta3_args.dart';
 import 'get_processor_documentai_v1beta3_result.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetProcessorResult> getProcessorOutput(
   GetProcessorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:documentai/v1:getProcessor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProcessorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:documentai/v1:getProcessor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProcessorResult.fromMap);
 }
 
 /// Gets a processor detail.
@@ -47,13 +50,16 @@ Future<GetProcessorDocumentaiV1beta3Result> getProcessorDocumentaiV1beta3(
   return GetProcessorDocumentaiV1beta3Result.fromMap(result);
 }
 
-pulumi.Output<GetProcessorDocumentaiV1beta3Result> getProcessorDocumentaiV1beta3Output(
+pulumi.Output<GetProcessorDocumentaiV1beta3Result>
+getProcessorDocumentaiV1beta3Output(
   GetProcessorDocumentaiV1beta3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:documentai/v1beta3:getProcessor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProcessorDocumentaiV1beta3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:documentai/v1beta3:getProcessor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProcessorDocumentaiV1beta3Result.fromMap);
 }

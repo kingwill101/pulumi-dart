@@ -6,30 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMessage.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_message_healthcare_v1beta1_args_doc}
-class GetMessageHealthcareV1beta1Args {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> hl7V2StoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> messageId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetMessageHealthcareV1beta1Args].
-  /// [datasetId] Required.
-  /// [hl7V2StoreId] Required.
-  /// [location] Required.
-  /// [messageId] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  const GetMessageHealthcareV1beta1Args({
-    required this.datasetId,
-    required this.hl7V2StoreId,
-    required this.location,
-    required this.messageId,
-    this.project,
-    this.view,
-  });
-
+class const GetMessageHealthcareV1beta1Args({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> hl7V2StoreId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> messageId,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -41,14 +25,17 @@ class GetMessageHealthcareV1beta1Args {
     };
   }
 
-  factory GetMessageHealthcareV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetMessageHealthcareV1beta1Args(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      hl7V2StoreId: pulumi.Input.fromValue(map['hl7V2StoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      messageId: pulumi.Input.fromValue(map['messageId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      hl7V2StoreId: pulumi.decodeInput(
+        map['hl7V2StoreId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      messageId: pulumi.decodeInput(map['messageId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

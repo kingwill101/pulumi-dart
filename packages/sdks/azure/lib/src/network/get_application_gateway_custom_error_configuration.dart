@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayCustomErrorConfiguration {
+class const GetApplicationGatewayCustomErrorConfiguration({
   /// Error page URL of the application gateway custom error.
-  final pulumi.Input<String> customErrorPageUrl;
+  required final pulumi.Input<String> customErrorPageUrl,
+
   /// The ID of the Rewrite Rule Set
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Status code of the application gateway custom error.
-  final pulumi.Input<String> statusCode;
-
-  /// Creates a new [GetApplicationGatewayCustomErrorConfiguration].
-  /// [customErrorPageUrl] Error page URL of the application gateway custom error.
-  /// [id] The ID of the Rewrite Rule Set
-  /// [statusCode] Status code of the application gateway custom error.
-  const GetApplicationGatewayCustomErrorConfiguration({
-    required this.customErrorPageUrl,
-    required this.id,
-    required this.statusCode,
-  });
-
+  required final pulumi.Input<String> statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customErrorPageUrl': customErrorPageUrl,
@@ -28,11 +20,14 @@ class GetApplicationGatewayCustomErrorConfiguration {
     };
   }
 
-  factory GetApplicationGatewayCustomErrorConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayCustomErrorConfiguration(
-      customErrorPageUrl: pulumi.Input.fromValue(map['customErrorPageUrl'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      statusCode: pulumi.Input.fromValue(map['statusCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customErrorPageUrl: pulumi.decodeInput(
+        map['customErrorPageUrl'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeString),
     );
   }
 }

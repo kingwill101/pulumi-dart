@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerScriptObservabilityAgents {
+class const WorkerScriptObservabilityAgents({
   /// Whether Agents observability is enabled for the Worker.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
-  final pulumi.Input<double?>? headSamplingRate;
+  final pulumi.Input<double?>? headSamplingRate,
+
   /// Whether Agents observability data is persisted for the Worker.
-  final pulumi.Input<bool?>? persist;
-
-  /// Creates a new [WorkerScriptObservabilityAgents].
-  /// [enabled] Whether Agents observability is enabled for the Worker.
-  /// [headSamplingRate] The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
-  /// [persist] Whether Agents observability data is persisted for the Worker.
-  const WorkerScriptObservabilityAgents({
-    this.enabled,
-    this.headSamplingRate,
-    this.persist,
-  });
-
+  final pulumi.Input<bool?>? persist,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -28,11 +20,14 @@ class WorkerScriptObservabilityAgents {
     };
   }
 
-  factory WorkerScriptObservabilityAgents.fromMap(Map<String, dynamic> map) {
-    return WorkerScriptObservabilityAgents(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      headSamplingRate: (() { final guardedValue = map['headSamplingRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      persist: (() { final guardedValue = map['persist']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      headSamplingRate: pulumi.decodeOptionalInput(
+        map['headSamplingRate'],
+        pulumi.decodeNumber,
+      ),
+      persist: pulumi.decodeOptionalInput(map['persist'], pulumi.decodeBool),
     );
   }
 }

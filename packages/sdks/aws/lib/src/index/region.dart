@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Region represents any valid Amazon region that may be targeted with deployments.
-enum Region implements pulumi.PulumiEnum<String> {
+enum Region(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aFSouth1("af-south-1"),
   aPEast1("ap-east-1"),
   aPEast2("ap-east-2"),
@@ -49,16 +50,53 @@ enum Region implements pulumi.PulumiEnum<String> {
   uSISOFEast1("us-isof-east-1"),
   uSISOFSouth1("us-isof-south-1");
 
-  const Region(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Region fromValue(String value) {
-    for (final item in Region.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Region value: $value');
-  }
+  static Region fromValue(String value) => switch (value) {
+    "af-south-1" => .aFSouth1,
+    "ap-east-1" => .aPEast1,
+    "ap-east-2" => .aPEast2,
+    "ap-northeast-1" => .aPNortheast1,
+    "ap-northeast-2" => .aPNortheast2,
+    "ap-northeast-3" => .aPNortheast3,
+    "ap-south-1" => .aPSouth1,
+    "ap-south-2" => .aPSouth2,
+    "ap-southeast-1" => .aPSoutheast1,
+    "ap-southeast-2" => .aPSoutheast2,
+    "ap-southeast-3" => .aPSoutheast3,
+    "ap-southeast-4" => .aPSoutheast4,
+    "ap-southeast-5" => .aPSoutheast5,
+    "ap-southeast-6" => .aPSoutheast6,
+    "ap-southeast-7" => .aPSoutheast7,
+    "ca-central-1" => .cACentral,
+    "ca-west-1" => .cAWest1,
+    "eu-central-1" => .eUCentral1,
+    "eu-central-2" => .eUCentral2,
+    "eu-north-1" => .eUNorth1,
+    "eu-south-1" => .eUSouth1,
+    "eu-south-2" => .eUSouth2,
+    "eu-west-1" => .eUWest1,
+    "eu-west-2" => .eUWest2,
+    "eu-west-3" => .eUWest3,
+    "il-central-1" => .iLCentral1,
+    "me-central-1" => .mECentral1,
+    "me-south-1" => .mESouth1,
+    "mx-central-1" => .mXCentral1,
+    "sa-east-1" => .sAEast1,
+    "us-east-1" => .uSEast1,
+    "us-east-2" => .uSEast2,
+    "us-west-1" => .uSWest1,
+    "us-west-2" => .uSWest2,
+    "cn-north-1" => .cNNorth1,
+    "cn-northwest-1" => .cNNorthwest1,
+    "eusc-de-east-1" => .eUSCDEEast1,
+    "us-gov-east-1" => .uSGovEast1,
+    "us-gov-west-1" => .uSGovWest1,
+    "us-iso-east-1" => .uSISOEast1,
+    "us-iso-west-1" => .uSISOWest1,
+    "us-isob-east-1" => .uSISOBEast1,
+    "us-isob-west-1" => .uSISOBWest1,
+    "eu-isoe-west-1" => .eUISOEWest1,
+    "us-isof-east-1" => .uSISOFEast1,
+    "us-isof-south-1" => .uSISOFSouth1,
+    _ => throw ArgumentError('Unknown Region value: $value'),
+  };
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImportPipeline.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_import_pipeline_args_doc}
-class GetImportPipelineArgs {
+class const GetImportPipelineArgs({
   /// The name of the import pipeline.
-  final pulumi.Input<String> importPipelineName;
+  required final pulumi.Input<String> importPipelineName,
+
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetImportPipelineArgs].
-  /// [importPipelineName] The name of the import pipeline.
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetImportPipelineArgs({
-    required this.importPipelineName,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'importPipelineName': importPipelineName,
@@ -32,11 +24,20 @@ class GetImportPipelineArgs {
     };
   }
 
-  factory GetImportPipelineArgs.fromMap(Map<String, dynamic> map) {
-    return GetImportPipelineArgs(
-      importPipelineName: pulumi.Input.fromValue(map['importPipelineName'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importPipelineName: pulumi.decodeInput(
+        map['importPipelineName'],
+        pulumi.decodeString,
+      ),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

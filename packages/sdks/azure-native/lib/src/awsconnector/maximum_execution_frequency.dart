@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum MaximumExecutionFrequency implements pulumi.PulumiEnum<String> {
+enum MaximumExecutionFrequency(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   oneHour("One_Hour"),
   sixHours("Six_Hours"),
   threeHours("Three_Hours"),
   twelveHours("Twelve_Hours"),
   twentyFourHours("TwentyFour_Hours");
 
-  const MaximumExecutionFrequency(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MaximumExecutionFrequency fromValue(String value) {
-    for (final item in MaximumExecutionFrequency.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MaximumExecutionFrequency value: $value');
-  }
+  static MaximumExecutionFrequency fromValue(String value) => switch (value) {
+    "One_Hour" => .oneHour,
+    "Six_Hours" => .sixHours,
+    "Three_Hours" => .threeHours,
+    "Twelve_Hours" => .twelveHours,
+    "TwentyFour_Hours" => .twentyFourHours,
+    _ => throw ArgumentError('Unknown MaximumExecutionFrequency value: $value'),
+  };
 }

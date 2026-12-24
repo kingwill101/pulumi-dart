@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'credentials_response.dart';
 import 'system_data_response.dart';
 
@@ -7,26 +9,37 @@ import 'system_data_response.dart';
 class GetKafkaConfigurationResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Consumer group for hook event hub.
   final String? consumerGroup;
+
   /// Credentials to access the event streaming service attached to the purview account.
   final CredentialsResponse? credentials;
+
   /// Optional partition Id for notification event hub. If not set, all partitions will be leveraged.
   final String? eventHubPartitionId;
+
   /// A type definition that refers the id to an Azure Resource Manager resource.
   final String? eventHubResourceId;
+
   /// The event hub type.
   final String? eventHubType;
+
   /// The state of the event streaming service
   final String? eventStreamingState;
+
   /// The event streaming service type
   final String? eventStreamingType;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The name of the resource
   final String? name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -43,7 +56,7 @@ class GetKafkaConfigurationResult {
   /// [name] The name of the resource
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetKafkaConfigurationResult({
+  new({
     this.azureApiVersion,
     this.consumerGroup,
     this.credentials,
@@ -56,7 +69,8 @@ class GetKafkaConfigurationResult {
     this.name,
     this.systemData,
     this.type,
-  }) : eventStreamingState = eventStreamingState ?? 'Enabled', eventStreamingType = eventStreamingType ?? 'None';
+  }) : eventStreamingState = eventStreamingState ?? 'Enabled',
+       eventStreamingType = eventStreamingType ?? 'None';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -75,20 +89,47 @@ class GetKafkaConfigurationResult {
     };
   }
 
-  factory GetKafkaConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetKafkaConfigurationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      consumerGroup: (() { final guardedValue = map['consumerGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return CredentialsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      eventHubPartitionId: (() { final guardedValue = map['eventHubPartitionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventHubResourceId: (() { final guardedValue = map['eventHubResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventHubType: (() { final guardedValue = map['eventHubType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventStreamingState: (() { final guardedValue = map['eventStreamingState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventStreamingType: (() { final guardedValue = map['eventStreamingType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      consumerGroup: pulumi.decodeOptional(
+        map['consumerGroup'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeNullableObject(
+        map['credentials'],
+        CredentialsResponse.fromMap,
+      ),
+      eventHubPartitionId: pulumi.decodeOptional(
+        map['eventHubPartitionId'],
+        pulumi.decodeString,
+      ),
+      eventHubResourceId: pulumi.decodeOptional(
+        map['eventHubResourceId'],
+        pulumi.decodeString,
+      ),
+      eventHubType: pulumi.decodeOptional(
+        map['eventHubType'],
+        pulumi.decodeString,
+      ),
+      eventStreamingState: pulumi.decodeOptional(
+        map['eventStreamingState'],
+        pulumi.decodeString,
+      ),
+      eventStreamingType: pulumi.decodeOptional(
+        map['eventStreamingType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

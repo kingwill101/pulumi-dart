@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rules for the InternetGateways
-class RuleProperties {
+class const RuleProperties({
   /// Specify action.
-  final pulumi.Input<dynamic> action;
+  required final pulumi.Input<dynamic> action,
+
   /// List of Addresses to be allowed or denied.
-  final pulumi.Input<List<String>> addressList;
-
-  /// Creates a new [RuleProperties].
-  /// [action] Specify action.
-  /// [addressList] List of Addresses to be allowed or denied.
-  const RuleProperties({
-    required this.action,
-    required this.addressList,
-  });
-
+  required final pulumi.Input<List<String>> addressList,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'addressList': addressList,
-    };
+    return <String, dynamic>{'action': action, 'addressList': addressList};
   }
 
-  factory RuleProperties.fromMap(Map<String, dynamic> map) {
-    return RuleProperties(
-      action: pulumi.Input.fromValue(map['action']),
-      addressList: pulumi.Input.fromValue((map['addressList'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], (value) => value),
+      addressList: pulumi.decodeInput(
+        map['addressList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

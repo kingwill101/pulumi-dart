@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SingleServerVirtualNetworkRule.
 /// {@endtemplate}
 /// {@macro pulumi_dbformysql_single_server_virtual_network_rule_args_doc}
-class SingleServerVirtualNetworkRuleArgs {
+class const SingleServerVirtualNetworkRuleArgs({
   /// Create firewall rule before the virtual network has vnet service endpoint enabled.
-  final pulumi.Input<bool?>? ignoreMissingVnetServiceEndpoint;
+  final pulumi.Input<bool?>? ignoreMissingVnetServiceEndpoint,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name of the virtual network rule.
-  final pulumi.Input<String?>? virtualNetworkRuleName;
+  final pulumi.Input<String?>? virtualNetworkRuleName,
+
   /// The ARM resource id of the virtual network subnet.
-  final pulumi.Input<String> virtualNetworkSubnetId;
-
-  /// Creates a new [SingleServerVirtualNetworkRuleArgs].
-  /// [ignoreMissingVnetServiceEndpoint] Create firewall rule before the virtual network has vnet service endpoint enabled.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [virtualNetworkRuleName] The name of the virtual network rule.
-  /// [virtualNetworkSubnetId] The ARM resource id of the virtual network subnet.
-  const SingleServerVirtualNetworkRuleArgs({
-    this.ignoreMissingVnetServiceEndpoint,
-    required this.resourceGroupName,
-    required this.serverName,
-    this.virtualNetworkRuleName,
-    required this.virtualNetworkSubnetId,
-  });
-
+  required final pulumi.Input<String> virtualNetworkSubnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ignoreMissingVnetServiceEndpoint': ?ignoreMissingVnetServiceEndpoint,
@@ -42,13 +32,25 @@ class SingleServerVirtualNetworkRuleArgs {
     };
   }
 
-  factory SingleServerVirtualNetworkRuleArgs.fromMap(Map<String, dynamic> map) {
-    return SingleServerVirtualNetworkRuleArgs(
-      ignoreMissingVnetServiceEndpoint: (() { final guardedValue = map['ignoreMissingVnetServiceEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      virtualNetworkRuleName: (() { final guardedValue = map['virtualNetworkRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkSubnetId: pulumi.Input.fromValue(map['virtualNetworkSubnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ignoreMissingVnetServiceEndpoint: pulumi.decodeOptionalInput(
+        map['ignoreMissingVnetServiceEndpoint'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      virtualNetworkRuleName: pulumi.decodeOptionalInput(
+        map['virtualNetworkRuleName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkSubnetId: pulumi.decodeInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

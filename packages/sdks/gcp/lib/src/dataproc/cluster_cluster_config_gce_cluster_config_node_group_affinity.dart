@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigGceClusterConfigNodeGroupAffinity {
+class const ClusterClusterConfigGceClusterConfigNodeGroupAffinity({
   /// The URI of a sole-tenant node group resource that the cluster will be created on.
-  final pulumi.Input<String> nodeGroupUri;
-
-  /// Creates a new [ClusterClusterConfigGceClusterConfigNodeGroupAffinity].
-  /// [nodeGroupUri] The URI of a sole-tenant node group resource that the cluster will be created on.
-  const ClusterClusterConfigGceClusterConfigNodeGroupAffinity({
-    required this.nodeGroupUri,
-  });
-
+  required final pulumi.Input<String> nodeGroupUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nodeGroupUri': nodeGroupUri,
-    };
+    return <String, dynamic>{'nodeGroupUri': nodeGroupUri};
   }
 
-  factory ClusterClusterConfigGceClusterConfigNodeGroupAffinity.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigGceClusterConfigNodeGroupAffinity(
-      nodeGroupUri: pulumi.Input.fromValue(map['nodeGroupUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeGroupUri: pulumi.decodeInput(
+        map['nodeGroupUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

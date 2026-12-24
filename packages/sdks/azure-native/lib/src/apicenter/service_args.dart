@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity.dart';
 
 /// {@template pulumi_apicenter_service_args_doc}
@@ -10,14 +11,19 @@ import 'managed_service_identity.dart';
 class ServiceArgs {
   /// The managed service identities assigned to this resource.
   final pulumi.Input<ManagedServiceIdentity?>? identity;
+
   /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Flag used to restore soft-deleted API Center service. If specified and set to 'true' all other properties will be ignored.
   final pulumi.Input<bool?>? restore;
+
   /// The name of Azure API Center service.
   final pulumi.Input<String?>? serviceName;
+
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -28,7 +34,7 @@ class ServiceArgs {
   /// [restore] Flag used to restore soft-deleted API Center service. If specified and set to 'true' all other properties will be ignored.
   /// [serviceName] The name of Azure API Center service.
   /// [tags] Resource tags.
-  ServiceArgs({
+  new({
     this.identity,
     this.location,
     required this.resourceGroupName,
@@ -39,7 +45,11 @@ class ServiceArgs {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'identity': ?pulumi.Input.mapOptionalInputValue<ManagedServiceIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            ManagedServiceIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'location': ?location,
       'resourceGroupName': resourceGroupName,
       'restore': ?restore,
@@ -48,14 +58,29 @@ class ServiceArgs {
     };
   }
 
-  factory ServiceArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceArgs(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ManagedServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      restore: (() { final guardedValue = map['restore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        ManagedServiceIdentity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      restore: pulumi.decodeOptionalInput(map['restore'], pulumi.decodeBool),
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

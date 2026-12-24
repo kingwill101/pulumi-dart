@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The period during which some deployable was active in a runtime.
-class DeploymentOccurrenceResponse {
+class const DeploymentOccurrenceResponse({
   /// Address of the runtime element hosting this deployment.
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// Configuration used to create this deployment.
-  final pulumi.Input<String> config;
+  required final pulumi.Input<String> config,
+
   /// Beginning of the lifetime of this deployment.
-  final pulumi.Input<String> deployTime;
+  required final pulumi.Input<String> deployTime,
+
   /// Platform hosting this deployment.
-  final pulumi.Input<String> platform;
+  required final pulumi.Input<String> platform,
+
   /// Resource URI for the artifact being deployed taken from the deployable field with the same name.
-  final pulumi.Input<List<String>> resourceUri;
+  required final pulumi.Input<List<String>> resourceUri,
+
   /// End of the lifetime of this deployment.
-  final pulumi.Input<String> undeployTime;
+  required final pulumi.Input<String> undeployTime,
+
   /// Identity of the user that triggered this deployment.
-  final pulumi.Input<String> userEmail;
-
-  /// Creates a new [DeploymentOccurrenceResponse].
-  /// [address] Address of the runtime element hosting this deployment.
-  /// [config] Configuration used to create this deployment.
-  /// [deployTime] Beginning of the lifetime of this deployment.
-  /// [platform] Platform hosting this deployment.
-  /// [resourceUri] Resource URI for the artifact being deployed taken from the deployable field with the same name.
-  /// [undeployTime] End of the lifetime of this deployment.
-  /// [userEmail] Identity of the user that triggered this deployment.
-  const DeploymentOccurrenceResponse({
-    required this.address,
-    required this.config,
-    required this.deployTime,
-    required this.platform,
-    required this.resourceUri,
-    required this.undeployTime,
-    required this.userEmail,
-  });
-
+  required final pulumi.Input<String> userEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': address,
@@ -49,15 +37,21 @@ class DeploymentOccurrenceResponse {
     };
   }
 
-  factory DeploymentOccurrenceResponse.fromMap(Map<String, dynamic> map) {
-    return DeploymentOccurrenceResponse(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      config: pulumi.Input.fromValue(map['config'] as String),
-      deployTime: pulumi.Input.fromValue(map['deployTime'] as String),
-      platform: pulumi.Input.fromValue(map['platform'] as String),
-      resourceUri: pulumi.Input.fromValue((map['resourceUri'] as List).cast<String>()),
-      undeployTime: pulumi.Input.fromValue(map['undeployTime'] as String),
-      userEmail: pulumi.Input.fromValue(map['userEmail'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      config: pulumi.decodeInput(map['config'], pulumi.decodeString),
+      deployTime: pulumi.decodeInput(map['deployTime'], pulumi.decodeString),
+      platform: pulumi.decodeInput(map['platform'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(
+        map['resourceUri'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      undeployTime: pulumi.decodeInput(
+        map['undeployTime'],
+        pulumi.decodeString,
+      ),
+      userEmail: pulumi.decodeInput(map['userEmail'], pulumi.decodeString),
     );
   }
 }

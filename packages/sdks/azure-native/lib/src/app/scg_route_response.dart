@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Spring Cloud Gateway route definition
-class ScgRouteResponse {
+class const ScgRouteResponse({
   /// Filters of the route
-  final pulumi.Input<List<String>?>? filters;
+  final pulumi.Input<List<String>?>? filters,
+
   /// Id of the route
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Order of the route
-  final pulumi.Input<double?>? order;
+  final pulumi.Input<double?>? order,
+
   /// Predicates of the route
-  final pulumi.Input<List<String>?>? predicates;
+  final pulumi.Input<List<String>?>? predicates,
+
   /// Uri of the route
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [ScgRouteResponse].
-  /// [filters] Filters of the route
-  /// [id] Id of the route
-  /// [order] Order of the route
-  /// [predicates] Predicates of the route
-  /// [uri] Uri of the route
-  const ScgRouteResponse({
-    this.filters,
-    required this.id,
-    this.order,
-    this.predicates,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filters': ?filters,
@@ -39,13 +29,19 @@ class ScgRouteResponse {
     };
   }
 
-  factory ScgRouteResponse.fromMap(Map<String, dynamic> map) {
-    return ScgRouteResponse(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      order: (() { final guardedValue = map['order']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      predicates: (() { final guardedValue = map['predicates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      order: pulumi.decodeOptionalInput(map['order'], pulumi.decodeNumber),
+      predicates: pulumi.decodeOptionalInput(
+        map['predicates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

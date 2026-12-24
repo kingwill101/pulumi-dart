@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of StatefulRuleOptions
-class StatefulRuleOptions {
+class const StatefulRuleOptions({
   /// Property ruleOrder
-  final pulumi.Input<dynamic>? ruleOrder;
-
-  /// Creates a new [StatefulRuleOptions].
-  /// [ruleOrder] Property ruleOrder
-  const StatefulRuleOptions({
-    this.ruleOrder,
-  });
-
+  final pulumi.Input<dynamic>? ruleOrder,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleOrder': ?ruleOrder,
-    };
+    return <String, dynamic>{'ruleOrder': ?ruleOrder};
   }
 
-  factory StatefulRuleOptions.fromMap(Map<String, dynamic> map) {
-    return StatefulRuleOptions(
-      ruleOrder: (() { final guardedValue = map['ruleOrder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleOrder: pulumi.decodeOptionalInput(map['ruleOrder'], (value) => value),
     );
   }
 }

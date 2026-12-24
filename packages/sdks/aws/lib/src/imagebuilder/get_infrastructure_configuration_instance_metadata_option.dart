@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInfrastructureConfigurationInstanceMetadataOption {
+class const GetInfrastructureConfigurationInstanceMetadataOption({
   /// Number of hops that an instance can traverse to reach its destonation.
-  final pulumi.Input<int> httpPutResponseHopLimit;
+  required final pulumi.Input<int> httpPutResponseHopLimit,
+
   /// Whether a signed token is required for instance metadata retrieval requests.
-  final pulumi.Input<String> httpTokens;
-
-  /// Creates a new [GetInfrastructureConfigurationInstanceMetadataOption].
-  /// [httpPutResponseHopLimit] Number of hops that an instance can traverse to reach its destonation.
-  /// [httpTokens] Whether a signed token is required for instance metadata retrieval requests.
-  const GetInfrastructureConfigurationInstanceMetadataOption({
-    required this.httpPutResponseHopLimit,
-    required this.httpTokens,
-  });
-
+  required final pulumi.Input<String> httpTokens,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpPutResponseHopLimit': httpPutResponseHopLimit,
@@ -23,10 +16,13 @@ class GetInfrastructureConfigurationInstanceMetadataOption {
     };
   }
 
-  factory GetInfrastructureConfigurationInstanceMetadataOption.fromMap(Map<String, dynamic> map) {
-    return GetInfrastructureConfigurationInstanceMetadataOption(
-      httpPutResponseHopLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['httpPutResponseHopLimit'])),
-      httpTokens: pulumi.Input.fromValue(map['httpTokens'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpPutResponseHopLimit: pulumi.decodeInput(
+        map['httpPutResponseHopLimit'],
+        pulumi.decodeInt,
+      ),
+      httpTokens: pulumi.decodeInput(map['httpTokens'], pulumi.decodeString),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The table type.
-enum TableType implements pulumi.PulumiEnum<String> {
+enum TableType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   hive("HIVE");
 
-  const TableType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TableType fromValue(String value) {
-    for (final item in TableType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TableType value: $value');
-  }
+  static TableType fromValue(String value) => switch (value) {
+    "TYPE_UNSPECIFIED" => .typeUnspecified,
+    "HIVE" => .hive,
+    _ => throw ArgumentError('Unknown TableType value: $value'),
+  };
 }

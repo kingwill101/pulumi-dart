@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Capacity rule.
-class ResourceTypeRegistrationPropertiesCapacityRuleResponse {
+class const ResourceTypeRegistrationPropertiesCapacityRuleResponse({
   /// Capacity policy.
-  final pulumi.Input<String?>? capacityPolicy;
+  final pulumi.Input<String?>? capacityPolicy,
+
   /// Sku alias
-  final pulumi.Input<String?>? skuAlias;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesCapacityRuleResponse].
-  /// [capacityPolicy] Capacity policy.
-  /// [skuAlias] Sku alias
-  const ResourceTypeRegistrationPropertiesCapacityRuleResponse({
-    this.capacityPolicy,
-    this.skuAlias,
-  });
-
+  final pulumi.Input<String?>? skuAlias,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityPolicy': ?capacityPolicy,
@@ -24,10 +17,16 @@ class ResourceTypeRegistrationPropertiesCapacityRuleResponse {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesCapacityRuleResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesCapacityRuleResponse(
-      capacityPolicy: (() { final guardedValue = map['capacityPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skuAlias: (() { final guardedValue = map['skuAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityPolicy: pulumi.decodeOptionalInput(
+        map['capacityPolicy'],
+        pulumi.decodeString,
+      ),
+      skuAlias: pulumi.decodeOptionalInput(
+        map['skuAlias'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

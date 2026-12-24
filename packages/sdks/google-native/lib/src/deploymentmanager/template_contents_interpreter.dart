@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Which interpreter (python or jinja) should be used during expansion.
-enum TemplateContentsInterpreter implements pulumi.PulumiEnum<String> {
+enum TemplateContentsInterpreter(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknownInterpreter("UNKNOWN_INTERPRETER"),
   python("PYTHON"),
   jinja("JINJA");
 
-  const TemplateContentsInterpreter(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TemplateContentsInterpreter fromValue(String value) {
-    for (final item in TemplateContentsInterpreter.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TemplateContentsInterpreter value: $value');
-  }
+  static TemplateContentsInterpreter fromValue(String value) => switch (value) {
+    "UNKNOWN_INTERPRETER" => .unknownInterpreter,
+    "PYTHON" => .python,
+    "JINJA" => .jinja,
+    _ => throw ArgumentError(
+      'Unknown TemplateContentsInterpreter value: $value',
+    ),
+  };
 }

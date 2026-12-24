@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_customer_subscription_args.dart';
 import 'get_customer_subscription_result.dart';
 import 'get_linked_subscription_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetCustomerSubscriptionResult> getCustomerSubscriptionOutput(
   GetCustomerSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getCustomerSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomerSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getCustomerSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomerSubscriptionResult.fromMap);
 }
 
 /// Returns the properties of a Linked Subscription resource.
@@ -69,11 +72,13 @@ pulumi.Output<GetLinkedSubscriptionResult> getLinkedSubscriptionOutput(
   GetLinkedSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getLinkedSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkedSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getLinkedSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkedSubscriptionResult.fromMap);
 }
 
 /// Returns the specified product.
@@ -100,11 +105,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Returns a list of products.
@@ -131,11 +138,13 @@ pulumi.Output<GetProductsResult> getProductsOutput(
   GetProductsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getProducts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getProducts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductsResult.fromMap);
 }
 
 /// Returns the properties of an Azure Stack registration.
@@ -162,11 +171,13 @@ pulumi.Output<GetRegistrationResult> getRegistrationOutput(
   GetRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistrationResult.fromMap);
 }
 
 /// Returns Azure Stack Activation Key.
@@ -189,15 +200,18 @@ Future<GetRegistrationActivationKeyResult> getRegistrationActivationKey(
   return GetRegistrationActivationKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetRegistrationActivationKeyResult> getRegistrationActivationKeyOutput(
+pulumi.Output<GetRegistrationActivationKeyResult>
+getRegistrationActivationKeyOutput(
   GetRegistrationActivationKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:getRegistrationActivationKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistrationActivationKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:getRegistrationActivationKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistrationActivationKeyResult.fromMap);
 }
 
 /// Returns the extended properties of a product.
@@ -224,11 +238,13 @@ pulumi.Output<ListProductDetailsResult> listProductDetailsOutput(
   ListProductDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:listProductDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListProductDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:listProductDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListProductDetailsResult.fromMap);
 }
 
 /// Returns a list of products.
@@ -253,9 +269,11 @@ pulumi.Output<ListProductsResult> listProductsOutput(
   ListProductsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestack:listProducts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListProductsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestack:listProducts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListProductsResult.fromMap);
 }

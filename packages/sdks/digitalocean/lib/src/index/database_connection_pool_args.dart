@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DatabaseConnectionPool.
 /// {@endtemplate}
 /// {@macro pulumi_index_database_connection_pool_database_connection_pool_args_doc}
-class DatabaseConnectionPoolArgs {
+class const DatabaseConnectionPoolArgs({
   /// The ID of the source database cluster. Note: This must be a PostgreSQL cluster.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// The database for use with the connection pool.
-  final pulumi.Input<String> dbName;
+  required final pulumi.Input<String> dbName,
+
   /// The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// The name for the database connection pool.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The desired size of the PGBouncer connection pool.
-  final pulumi.Input<int> size;
+  required final pulumi.Input<int> size,
+
   /// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
-  final pulumi.Input<bool?>? skipCredentials;
+  final pulumi.Input<bool?>? skipCredentials,
+
   /// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [DatabaseConnectionPoolArgs].
-  /// [clusterId] The ID of the source database cluster. Note: This must be a PostgreSQL cluster.
-  /// [dbName] The database for use with the connection pool.
-  /// [mode] The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.
-  /// [name] The name for the database connection pool.
-  /// [size] The desired size of the PGBouncer connection pool.
-  /// [skipCredentials] When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
-  /// [user] The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
-  const DatabaseConnectionPoolArgs({
-    required this.clusterId,
-    required this.dbName,
-    required this.mode,
-    this.name,
-    required this.size,
-    this.skipCredentials,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -52,15 +40,18 @@ class DatabaseConnectionPoolArgs {
     };
   }
 
-  factory DatabaseConnectionPoolArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseConnectionPoolArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      dbName: pulumi.Input.fromValue(map['dbName'] as String),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['size'])),
-      skipCredentials: (() { final guardedValue = map['skipCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      dbName: pulumi.decodeInput(map['dbName'], pulumi.decodeString),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeInt),
+      skipCredentials: pulumi.decodeOptionalInput(
+        map['skipCredentials'],
+        pulumi.decodeBool,
+      ),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

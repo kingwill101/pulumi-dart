@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementXssMatchStatementFieldToMatchBody {
-  final pulumi.Input<String?>? oversizeHandling;
-
-  /// Creates a new [RuleGroupRuleStatementXssMatchStatementFieldToMatchBody].
-  /// [oversizeHandling] Optional.
-  const RuleGroupRuleStatementXssMatchStatementFieldToMatchBody({
-    this.oversizeHandling,
-  });
-
+class const RuleGroupRuleStatementXssMatchStatementFieldToMatchBody({
+  final pulumi.Input<String?>? oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'oversizeHandling': ?oversizeHandling,
-    };
+    return <String, dynamic>{'oversizeHandling': ?oversizeHandling};
   }
 
-  factory RuleGroupRuleStatementXssMatchStatementFieldToMatchBody.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementXssMatchStatementFieldToMatchBody(
-      oversizeHandling: (() { final guardedValue = map['oversizeHandling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      oversizeHandling: pulumi.decodeOptionalInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

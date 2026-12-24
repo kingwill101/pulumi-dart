@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSitesByServiceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_sites_by_service_group_args_doc}
-class GetSitesByServiceGroupArgs {
+class const GetSitesByServiceGroupArgs({
   /// The name of the service group
-  final pulumi.Input<String> servicegroupName;
+  required final pulumi.Input<String> servicegroupName,
+
   /// The name of the Site
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetSitesByServiceGroupArgs].
-  /// [servicegroupName] The name of the service group
-  /// [siteName] The name of the Site
-  const GetSitesByServiceGroupArgs({
-    required this.servicegroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'servicegroupName': servicegroupName,
@@ -27,10 +20,13 @@ class GetSitesByServiceGroupArgs {
     };
   }
 
-  factory GetSitesByServiceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSitesByServiceGroupArgs(
-      servicegroupName: pulumi.Input.fromValue(map['servicegroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      servicegroupName: pulumi.decodeInput(
+        map['servicegroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

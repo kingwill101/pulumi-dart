@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZoneAuthoritativeNameservers {
+class const ZoneAuthoritativeNameservers({
   /// Authoritative Hetzner nameservers assigned to the Zone.
-  final pulumi.Input<List<String>?>? assigneds;
-
-  /// Creates a new [ZoneAuthoritativeNameservers].
-  /// [assigneds] Authoritative Hetzner nameservers assigned to the Zone.
-  const ZoneAuthoritativeNameservers({
-    this.assigneds,
-  });
-
+  final pulumi.Input<List<String>?>? assigneds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assigneds': ?assigneds,
-    };
+    return <String, dynamic>{'assigneds': ?assigneds};
   }
 
-  factory ZoneAuthoritativeNameservers.fromMap(Map<String, dynamic> map) {
-    return ZoneAuthoritativeNameservers(
-      assigneds: (() { final guardedValue = map['assigneds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assigneds: pulumi.decodeOptionalInput(
+        map['assigneds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScanConfig.
 /// {@endtemplate}
 /// {@macro pulumi_websecurityscanner_v1_get_scan_config_args_doc}
-class GetScanConfigArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> scanConfigId;
-
-  /// Creates a new [GetScanConfigArgs].
-  /// [project] Optional.
-  /// [scanConfigId] Required.
-  const GetScanConfigArgs({
-    this.project,
-    required this.scanConfigId,
-  });
-
+class const GetScanConfigArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> scanConfigId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'scanConfigId': scanConfigId,
-    };
+    return <String, dynamic>{'project': ?project, 'scanConfigId': scanConfigId};
   }
 
-  factory GetScanConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetScanConfigArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scanConfigId: pulumi.Input.fromValue(map['scanConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      scanConfigId: pulumi.decodeInput(
+        map['scanConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

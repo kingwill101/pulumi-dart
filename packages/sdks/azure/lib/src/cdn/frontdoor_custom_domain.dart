@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_custom_domain_args.dart';
 import 'frontdoor_custom_domain_state.dart';
 import 'frontdoor_custom_domain_tls.dart';
@@ -1170,6 +1171,7 @@ import 'frontdoor_custom_domain_tls.dart';
 class FrontdoorCustomDomain extends pulumi.CustomResource {
   /// The ID of the Front Door Profile. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cdnFrontdoorProfileId;
+
   /// The ID of the Azure DNS Zone which should be used for this Front Door Custom Domain.
   ///
   /// &gt; **Note:** If you are using Azure to host your [DNS domains](https://learn.microsoft.com/azure/dns/dns-overview), you must delegate the domain provider's domain name system (DNS) to an Azure DNS Zone. For more information, see [Delegate a domain to Azure DNS](https://learn.microsoft.com/azure/dns/dns-delegate-domain-azure-dns). Otherwise, if you're using your own domain provider to handle your DNS, you must validate the Front Door Custom Domain by creating the DNS TXT records manually.
@@ -1178,18 +1180,23 @@ class FrontdoorCustomDomain extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Currently `preValidatedCdnFrontdoorCustomDomainId` only supports domains validated by Static Web App. --&gt;
   late final pulumi.Output<String?> dnsZoneId;
+
   /// The date and time that the token expires.
   late final pulumi.Output<String> expirationDate;
+
   /// The host name of the domain. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `hostName` field must be the FQDN of your domain (e.g. `contoso.fabrikam.com`).
   late final pulumi.Output<String> hostName;
+
   /// The name which should be used for this Front Door Custom Domain. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `name` must be between 2 and 260 characters in length, must begin with a letter or number, end with a letter or number, and contain only letters, numbers, and hyphens.
   late final pulumi.Output<String> name;
+
   /// A `tls` block as defined below.
   late final pulumi.Output<FrontdoorCustomDomainTls> tls;
+
   /// Challenge used for DNS TXT record or file based validation.
   late final pulumi.Output<String> validationToken;
 
@@ -1202,17 +1209,21 @@ class FrontdoorCustomDomain extends pulumi.CustomResource {
     FrontdoorCustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorCustomDomain:FrontdoorCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cdn/frontdoorCustomDomain:FrontdoorCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     dnsZoneId = registerOutput<String?>('dnsZoneId');
     expirationDate = registerOutput<String>('expirationDate');
     hostName = registerOutput<String>('hostName');
     this.name = registerOutput<String>('name');
-    tls = registerOutput<FrontdoorCustomDomainTls>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorCustomDomainTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tls = registerOutput<FrontdoorCustomDomainTls>(
+      'tls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorCustomDomainTls.fromMap),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 
@@ -1235,17 +1246,21 @@ class FrontdoorCustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorCustomDomain:FrontdoorCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cdn/frontdoorCustomDomain:FrontdoorCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     dnsZoneId = registerOutput<String?>('dnsZoneId');
     expirationDate = registerOutput<String>('expirationDate');
     hostName = registerOutput<String>('hostName');
     this.name = registerOutput<String>('name');
-    tls = registerOutput<FrontdoorCustomDomainTls>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorCustomDomainTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tls = registerOutput<FrontdoorCustomDomainTls>(
+      'tls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorCustomDomainTls.fromMap),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 
@@ -1262,8 +1277,12 @@ class FrontdoorCustomDomain extends pulumi.CustomResource {
     dnsZoneId = registerOutput<String?>('dnsZoneId');
     expirationDate = registerOutput<String>('expirationDate');
     hostName = registerOutput<String>('hostName');
-    this.name = registerOutput<String>('name');
-    tls = registerOutput<FrontdoorCustomDomainTls>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorCustomDomainTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    tls = registerOutput<FrontdoorCustomDomainTls>(
+      'tls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorCustomDomainTls.fromMap),
+    );
     validationToken = registerOutput<String>('validationToken');
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listNamespaceTopicSharedAccessKeys.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_list_namespace_topic_shared_access_keys_args_doc}
-class ListNamespaceTopicSharedAccessKeysArgs {
+class const ListNamespaceTopicSharedAccessKeysArgs({
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the topic.
-  final pulumi.Input<String> topicName;
-
-  /// Creates a new [ListNamespaceTopicSharedAccessKeysArgs].
-  /// [namespaceName] Name of the namespace.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  /// [topicName] Name of the topic.
-  const ListNamespaceTopicSharedAccessKeysArgs({
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.topicName,
-  });
-
+  required final pulumi.Input<String> topicName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,17 @@ class ListNamespaceTopicSharedAccessKeysArgs {
     };
   }
 
-  factory ListNamespaceTopicSharedAccessKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListNamespaceTopicSharedAccessKeysArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicName: pulumi.Input.fromValue(map['topicName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicName: pulumi.decodeInput(map['topicName'], pulumi.decodeString),
     );
   }
 }

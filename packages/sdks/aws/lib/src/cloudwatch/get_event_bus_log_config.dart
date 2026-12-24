@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEventBusLogConfig {
+class const GetEventBusLogConfig({
   /// Whether EventBridge include detailed event information in the records it generates.
-  final pulumi.Input<String> includeDetail;
+  required final pulumi.Input<String> includeDetail,
+
   /// Level of logging detail to include.
-  final pulumi.Input<String> level;
-
-  /// Creates a new [GetEventBusLogConfig].
-  /// [includeDetail] Whether EventBridge include detailed event information in the records it generates.
-  /// [level] Level of logging detail to include.
-  const GetEventBusLogConfig({
-    required this.includeDetail,
-    required this.level,
-  });
-
+  required final pulumi.Input<String> level,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'includeDetail': includeDetail,
-      'level': level,
-    };
+    return <String, dynamic>{'includeDetail': includeDetail, 'level': level};
   }
 
-  factory GetEventBusLogConfig.fromMap(Map<String, dynamic> map) {
-    return GetEventBusLogConfig(
-      includeDetail: pulumi.Input.fromValue(map['includeDetail'] as String),
-      level: pulumi.Input.fromValue(map['level'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeDetail: pulumi.decodeInput(
+        map['includeDetail'],
+        pulumi.decodeString,
+      ),
+      level: pulumi.decodeInput(map['level'], pulumi.decodeString),
     );
   }
 }

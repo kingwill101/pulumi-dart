@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceNotification {
+class const GetServiceNotification({
   /// A list of additional email addresses to notify when there are alerts in the managed domain.
-  final pulumi.Input<List<String>> additionalRecipients;
+  required final pulumi.Input<List<String>> additionalRecipients,
+
   /// Whethermembers of the _AAD DC Administrators_ group are notified when there are alerts in the managed domain.
-  final pulumi.Input<bool> notifyDcAdmins;
+  required final pulumi.Input<bool> notifyDcAdmins,
+
   /// Whether all Global Administrators are notified when there are alerts in the managed domain.
-  final pulumi.Input<bool> notifyGlobalAdmins;
-
-  /// Creates a new [GetServiceNotification].
-  /// [additionalRecipients] A list of additional email addresses to notify when there are alerts in the managed domain.
-  /// [notifyDcAdmins] Whethermembers of the _AAD DC Administrators_ group are notified when there are alerts in the managed domain.
-  /// [notifyGlobalAdmins] Whether all Global Administrators are notified when there are alerts in the managed domain.
-  const GetServiceNotification({
-    required this.additionalRecipients,
-    required this.notifyDcAdmins,
-    required this.notifyGlobalAdmins,
-  });
-
+  required final pulumi.Input<bool> notifyGlobalAdmins,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalRecipients': additionalRecipients,
@@ -28,11 +20,20 @@ class GetServiceNotification {
     };
   }
 
-  factory GetServiceNotification.fromMap(Map<String, dynamic> map) {
-    return GetServiceNotification(
-      additionalRecipients: pulumi.Input.fromValue((map['additionalRecipients'] as List).cast<String>()),
-      notifyDcAdmins: pulumi.Input.fromValue(map['notifyDcAdmins'] as bool),
-      notifyGlobalAdmins: pulumi.Input.fromValue(map['notifyGlobalAdmins'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalRecipients: pulumi.decodeInput(
+        map['additionalRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notifyDcAdmins: pulumi.decodeInput(
+        map['notifyDcAdmins'],
+        pulumi.decodeBool,
+      ),
+      notifyGlobalAdmins: pulumi.decodeInput(
+        map['notifyGlobalAdmins'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

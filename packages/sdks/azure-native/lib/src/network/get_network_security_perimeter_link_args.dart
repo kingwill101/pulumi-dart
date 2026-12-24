@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkSecurityPerimeterLink.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_security_perimeter_link_args_doc}
-class GetNetworkSecurityPerimeterLinkArgs {
+class const GetNetworkSecurityPerimeterLinkArgs({
   /// The name of the NSP link.
-  final pulumi.Input<String> linkName;
+  required final pulumi.Input<String> linkName,
+
   /// The name of the network security perimeter.
-  final pulumi.Input<String> networkSecurityPerimeterName;
+  required final pulumi.Input<String> networkSecurityPerimeterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkSecurityPerimeterLinkArgs].
-  /// [linkName] The name of the NSP link.
-  /// [networkSecurityPerimeterName] The name of the network security perimeter.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNetworkSecurityPerimeterLinkArgs({
-    required this.linkName,
-    required this.networkSecurityPerimeterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkName': linkName,
@@ -32,11 +24,17 @@ class GetNetworkSecurityPerimeterLinkArgs {
     };
   }
 
-  factory GetNetworkSecurityPerimeterLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkSecurityPerimeterLinkArgs(
-      linkName: pulumi.Input.fromValue(map['linkName'] as String),
-      networkSecurityPerimeterName: pulumi.Input.fromValue(map['networkSecurityPerimeterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkName: pulumi.decodeInput(map['linkName'], pulumi.decodeString),
+      networkSecurityPerimeterName: pulumi.decodeInput(
+        map['networkSecurityPerimeterName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceDnsEntry {
+class const GetServiceDnsEntry({
   /// DNS name for the service.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Hosted zone ID where the DNS name is registered.
-  final pulumi.Input<String> hostedZoneId;
-
-  /// Creates a new [GetServiceDnsEntry].
-  /// [domainName] DNS name for the service.
-  /// [hostedZoneId] Hosted zone ID where the DNS name is registered.
-  const GetServiceDnsEntry({
-    required this.domainName,
-    required this.hostedZoneId,
-  });
-
+  required final pulumi.Input<String> hostedZoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -23,10 +16,13 @@ class GetServiceDnsEntry {
     };
   }
 
-  factory GetServiceDnsEntry.fromMap(Map<String, dynamic> map) {
-    return GetServiceDnsEntry(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      hostedZoneId: pulumi.Input.fromValue(map['hostedZoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      hostedZoneId: pulumi.decodeInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

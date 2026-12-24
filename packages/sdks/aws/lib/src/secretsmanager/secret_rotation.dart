@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secret_rotation_args.dart';
 import 'secret_rotation_external_secret_rotation_metadata.dart';
 import 'secret_rotation_rotation_rules.dart';
@@ -707,19 +708,27 @@ import 'secret_rotation_state.dart';
 /// ```
 class SecretRotation extends pulumi.CustomResource {
   /// Configuration block for metadata required by the external secret partner. Required for managed external secrets. See details below.
-  late final pulumi.Output<List<SecretRotationExternalSecretRotationMetadata>?> externalSecretRotationMetadatas;
+  late final pulumi.Output<List<SecretRotationExternalSecretRotationMetadata>?>
+  externalSecretRotationMetadatas;
+
   /// ARN of the IAM role that allows Secrets Manager to rotate the secret held by a third-party partner. Required for managed external secrets.
   late final pulumi.Output<String?> externalSecretRotationRoleArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to rotate the secret immediately or wait until the next scheduled rotation window. The rotation schedule is defined in `rotationRules`. For secrets that use a Lambda rotation function to rotate, if you don't immediately rotate the secret, Secrets Manager tests the rotation configuration by running the testSecret step (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_how.html) of the Lambda rotation function. The test creates an AWSPENDING version of the secret and then removes it. Defaults to `true`.
   late final pulumi.Output<bool?> rotateImmediately;
+
   /// Whether automatic rotation is enabled for the secret. Set to `false` to disable rotation on a secret whose rotation is otherwise managed by AWS (for example, an RDS master user password secret). When `false`, `rotationRules` must be omitted. Defaults to enabled when `rotationRules` is configured. Destroying this resource does not re-enable the automatic rotation that AWS configured.
   late final pulumi.Output<bool> rotationEnabled;
+
   /// ARN of the Lambda function that can rotate the secret. Must be supplied if the secret is not managed by AWS.
   late final pulumi.Output<String?> rotationLambdaArn;
+
   /// Structure that defines the rotation configuration for this secret. Required unless `rotationEnabled` is `false`. Defined below.
   late final pulumi.Output<SecretRotationRotationRules?> rotationRules;
+
   /// Secret to which you want to add a new version. You can specify either the ARN or the friendly name of the secret. The secret must already exist.
   late final pulumi.Output<String> secretId;
 
@@ -732,18 +741,34 @@ class SecretRotation extends pulumi.CustomResource {
     SecretRotationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:secretsmanager/secretRotation:SecretRotation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    externalSecretRotationMetadatas = registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>('externalSecretRotationMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretRotationExternalSecretRotationMetadata>(guardedValue, (value) => SecretRotationExternalSecretRotationMetadata.fromMap((value as Map).cast<String, dynamic>())); });
-    externalSecretRotationRoleArn = registerOutput<String?>('externalSecretRotationRoleArn');
+         'aws:secretsmanager/secretRotation:SecretRotation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    externalSecretRotationMetadatas =
+        registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>(
+          'externalSecretRotationMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecretRotationExternalSecretRotationMetadata.fromMap,
+            ),
+          ),
+        );
+    externalSecretRotationRoleArn = registerOutput<String?>(
+      'externalSecretRotationRoleArn',
+    );
     region = registerOutput<String>('region');
     rotateImmediately = registerOutput<bool?>('rotateImmediately');
     rotationEnabled = registerOutput<bool>('rotationEnabled');
     rotationLambdaArn = registerOutput<String?>('rotationLambdaArn');
-    rotationRules = registerOutput<SecretRotationRotationRules?>('rotationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotationRotationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rotationRules = registerOutput<SecretRotationRotationRules?>(
+      'rotationRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotationRotationRules.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
   }
 
@@ -766,18 +791,34 @@ class SecretRotation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:secretsmanager/secretRotation:SecretRotation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    externalSecretRotationMetadatas = registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>('externalSecretRotationMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretRotationExternalSecretRotationMetadata>(guardedValue, (value) => SecretRotationExternalSecretRotationMetadata.fromMap((value as Map).cast<String, dynamic>())); });
-    externalSecretRotationRoleArn = registerOutput<String?>('externalSecretRotationRoleArn');
+         'aws:secretsmanager/secretRotation:SecretRotation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    externalSecretRotationMetadatas =
+        registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>(
+          'externalSecretRotationMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecretRotationExternalSecretRotationMetadata.fromMap,
+            ),
+          ),
+        );
+    externalSecretRotationRoleArn = registerOutput<String?>(
+      'externalSecretRotationRoleArn',
+    );
     region = registerOutput<String>('region');
     rotateImmediately = registerOutput<bool?>('rotateImmediately');
     rotationEnabled = registerOutput<bool>('rotationEnabled');
     rotationLambdaArn = registerOutput<String?>('rotationLambdaArn');
-    rotationRules = registerOutput<SecretRotationRotationRules?>('rotationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotationRotationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rotationRules = registerOutput<SecretRotationRotationRules?>(
+      'rotationRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotationRotationRules.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
   }
 
@@ -790,13 +831,29 @@ class SecretRotation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    externalSecretRotationMetadatas = registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>('externalSecretRotationMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecretRotationExternalSecretRotationMetadata>(guardedValue, (value) => SecretRotationExternalSecretRotationMetadata.fromMap((value as Map).cast<String, dynamic>())); });
-    externalSecretRotationRoleArn = registerOutput<String?>('externalSecretRotationRoleArn');
+    externalSecretRotationMetadatas =
+        registerOutput<List<SecretRotationExternalSecretRotationMetadata>?>(
+          'externalSecretRotationMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecretRotationExternalSecretRotationMetadata.fromMap,
+            ),
+          ),
+        );
+    externalSecretRotationRoleArn = registerOutput<String?>(
+      'externalSecretRotationRoleArn',
+    );
     region = registerOutput<String>('region');
     rotateImmediately = registerOutput<bool?>('rotateImmediately');
     rotationEnabled = registerOutput<bool>('rotationEnabled');
     rotationLambdaArn = registerOutput<String?>('rotationLambdaArn');
-    rotationRules = registerOutput<SecretRotationRotationRules?>('rotationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretRotationRotationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rotationRules = registerOutput<SecretRotationRotationRules?>(
+      'rotationRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretRotationRotationRules.fromMap),
+    );
     secretId = registerOutput<String>('secretId');
   }
 }

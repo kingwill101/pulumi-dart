@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors {
+class const AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors({
   /// The comparison operator to apply. Possible values are:
   /// LESS, LESS_OR_EQUAL, EQUAL, NOT_EQUAL, GREATER_OR_EQUAL,
   /// GREATER.
-  final pulumi.Input<String> comparisonOperator;
+  required final pulumi.Input<String> comparisonOperator,
+
   /// The value to compare against.
-  final pulumi.Input<double> value;
-
-  /// Creates a new [AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors].
-  /// [comparisonOperator] The comparison operator to apply. Possible values are:
-  /// [value] The value to compare against.
-  const AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors({
-    required this.comparisonOperator,
-    required this.value,
-  });
-
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comparisonOperator': comparisonOperator,
@@ -25,10 +18,13 @@ class AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors {
     };
   }
 
-  factory AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors.fromMap(Map<String, dynamic> map) {
-    return AiOnlineEvaluatorCloudObservabilitySessionScopeFilterToolCallErrors(
-      comparisonOperator: pulumi.Input.fromValue(map['comparisonOperator'] as String),
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comparisonOperator: pulumi.decodeInput(
+        map['comparisonOperator'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

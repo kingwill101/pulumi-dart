@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomain.
 /// {@endtemplate}
 /// {@macro pulumi_domainregistration_get_domain_args_doc}
-class GetDomainArgs {
+class const GetDomainArgs({
   /// Name of the domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Name of the resource group to which the resource belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDomainArgs].
-  /// [domainName] Name of the domain.
-  /// [resourceGroupName] Name of the resource group to which the resource belongs.
-  const GetDomainArgs({
-    required this.domainName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -27,10 +20,13 @@ class GetDomainArgs {
     };
   }
 
-  factory GetDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

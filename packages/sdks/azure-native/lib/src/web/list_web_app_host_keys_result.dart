@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWebAppHostKeys.
-class ListWebAppHostKeysResult {
+class const ListWebAppHostKeysResult({
   /// Host level function keys.
-  final Map<String, String>? functionKeys;
+  final Map<String, String>? functionKeys,
+
   /// Secret key.
-  final String? masterKey;
+  final String? masterKey,
+
   /// System keys.
-  final Map<String, String>? systemKeys;
-
-  /// Creates a new [ListWebAppHostKeysResult].
-  /// [functionKeys] Host level function keys.
-  /// [masterKey] Secret key.
-  /// [systemKeys] System keys.
-  const ListWebAppHostKeysResult({
-    this.functionKeys,
-    this.masterKey,
-    this.systemKeys,
-  });
-
+  final Map<String, String>? systemKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionKeys': ?functionKeys,
@@ -28,11 +21,17 @@ class ListWebAppHostKeysResult {
     };
   }
 
-  factory ListWebAppHostKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListWebAppHostKeysResult(
-      functionKeys: (() { final guardedValue = map['functionKeys']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      masterKey: (() { final guardedValue = map['masterKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemKeys: (() { final guardedValue = map['systemKeys']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionKeys: pulumi.decodeOptional(
+        map['functionKeys'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      masterKey: pulumi.decodeOptional(map['masterKey'], pulumi.decodeString),
+      systemKeys: pulumi.decodeOptional(
+        map['systemKeys'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

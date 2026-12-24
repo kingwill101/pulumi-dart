@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_change_args.dart';
 import 'get_change_dns_v1beta2_args.dart';
 import 'get_change_dns_v1beta2_result.dart';
@@ -48,11 +49,13 @@ pulumi.Output<GetChangeResult> getChangeOutput(
   GetChangeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getChange',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChangeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getChange',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChangeResult.fromMap);
 }
 
 /// Fetches the representation of an existing ManagedZone.
@@ -75,11 +78,13 @@ pulumi.Output<GetManagedZoneResult> getManagedZoneOutput(
   GetManagedZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getManagedZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getManagedZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedZoneResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -102,11 +107,13 @@ pulumi.Output<GetManagedZoneIamPolicyResult> getManagedZoneIamPolicyOutput(
   GetManagedZoneIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getManagedZoneIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedZoneIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getManagedZoneIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedZoneIamPolicyResult.fromMap);
 }
 
 /// Fetches the representation of an existing Policy.
@@ -129,11 +136,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Fetches the representation of an existing ResourceRecordSet.
@@ -156,11 +165,13 @@ pulumi.Output<GetResourceRecordSetResult> getResourceRecordSetOutput(
   GetResourceRecordSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getResourceRecordSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceRecordSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getResourceRecordSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceRecordSetResult.fromMap);
 }
 
 /// Fetches the representation of an existing Response Policy.
@@ -183,11 +194,13 @@ pulumi.Output<GetResponsePolicyResult> getResponsePolicyOutput(
   GetResponsePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getResponsePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResponsePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getResponsePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResponsePolicyResult.fromMap);
 }
 
 /// Fetches the representation of an existing Response Policy Rule.
@@ -210,11 +223,13 @@ pulumi.Output<GetResponsePolicyRuleResult> getResponsePolicyRuleOutput(
   GetResponsePolicyRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1:getResponsePolicyRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResponsePolicyRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1:getResponsePolicyRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResponsePolicyRuleResult.fromMap);
 }
 
 /// Fetches the representation of an existing Change.
@@ -237,11 +252,13 @@ pulumi.Output<GetChangeDnsV1beta2Result> getChangeDnsV1beta2Output(
   GetChangeDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getChange',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChangeDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getChange',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChangeDnsV1beta2Result.fromMap);
 }
 
 /// Fetches the representation of an existing ManagedZone.
@@ -264,17 +281,20 @@ pulumi.Output<GetManagedZoneDnsV1beta2Result> getManagedZoneDnsV1beta2Output(
   GetManagedZoneDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getManagedZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedZoneDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getManagedZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedZoneDnsV1beta2Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dns_v1beta2_get_managed_zone_iam_policy_dns_v1beta2_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedZoneIamPolicyDnsV1beta2Result> getManagedZoneIamPolicyDnsV1beta2(
+Future<GetManagedZoneIamPolicyDnsV1beta2Result>
+getManagedZoneIamPolicyDnsV1beta2(
   GetManagedZoneIamPolicyDnsV1beta2Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -287,15 +307,18 @@ Future<GetManagedZoneIamPolicyDnsV1beta2Result> getManagedZoneIamPolicyDnsV1beta
   return GetManagedZoneIamPolicyDnsV1beta2Result.fromMap(result);
 }
 
-pulumi.Output<GetManagedZoneIamPolicyDnsV1beta2Result> getManagedZoneIamPolicyDnsV1beta2Output(
+pulumi.Output<GetManagedZoneIamPolicyDnsV1beta2Result>
+getManagedZoneIamPolicyDnsV1beta2Output(
   GetManagedZoneIamPolicyDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getManagedZoneIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedZoneIamPolicyDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getManagedZoneIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedZoneIamPolicyDnsV1beta2Result.fromMap);
 }
 
 /// Fetches the representation of an existing Policy.
@@ -318,11 +341,13 @@ pulumi.Output<GetPolicyDnsV1beta2Result> getPolicyDnsV1beta2Output(
   GetPolicyDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDnsV1beta2Result.fromMap);
 }
 
 /// Fetches the representation of an existing ResourceRecordSet.
@@ -341,15 +366,18 @@ Future<GetResourceRecordSetDnsV1beta2Result> getResourceRecordSetDnsV1beta2(
   return GetResourceRecordSetDnsV1beta2Result.fromMap(result);
 }
 
-pulumi.Output<GetResourceRecordSetDnsV1beta2Result> getResourceRecordSetDnsV1beta2Output(
+pulumi.Output<GetResourceRecordSetDnsV1beta2Result>
+getResourceRecordSetDnsV1beta2Output(
   GetResourceRecordSetDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getResourceRecordSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceRecordSetDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getResourceRecordSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceRecordSetDnsV1beta2Result.fromMap);
 }
 
 /// Fetches the representation of an existing Response Policy.
@@ -368,15 +396,18 @@ Future<GetResponsePolicyDnsV1beta2Result> getResponsePolicyDnsV1beta2(
   return GetResponsePolicyDnsV1beta2Result.fromMap(result);
 }
 
-pulumi.Output<GetResponsePolicyDnsV1beta2Result> getResponsePolicyDnsV1beta2Output(
+pulumi.Output<GetResponsePolicyDnsV1beta2Result>
+getResponsePolicyDnsV1beta2Output(
   GetResponsePolicyDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getResponsePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResponsePolicyDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getResponsePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResponsePolicyDnsV1beta2Result.fromMap);
 }
 
 /// Fetches the representation of an existing Response Policy Rule.
@@ -395,13 +426,16 @@ Future<GetResponsePolicyRuleDnsV1beta2Result> getResponsePolicyRuleDnsV1beta2(
   return GetResponsePolicyRuleDnsV1beta2Result.fromMap(result);
 }
 
-pulumi.Output<GetResponsePolicyRuleDnsV1beta2Result> getResponsePolicyRuleDnsV1beta2Output(
+pulumi.Output<GetResponsePolicyRuleDnsV1beta2Result>
+getResponsePolicyRuleDnsV1beta2Output(
   GetResponsePolicyRuleDnsV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dns/v1beta2:getResponsePolicyRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResponsePolicyRuleDnsV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dns/v1beta2:getResponsePolicyRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResponsePolicyRuleDnsV1beta2Result.fromMap);
 }

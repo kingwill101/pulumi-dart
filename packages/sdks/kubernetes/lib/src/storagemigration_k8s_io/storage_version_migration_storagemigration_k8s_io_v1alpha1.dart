@@ -1,54 +1,73 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'storage_version_migration_spec_storagemigration_k8s_io_v1alpha1.dart';
 import 'storage_version_migration_status_storagemigration_k8s_io_v1alpha1.dart';
 
 /// StorageVersionMigration represents a migration of stored data to the latest storage version.
-class StorageVersionMigrationStoragemigrationK8sIoV1alpha1 {
+class const StorageVersionMigrationStoragemigrationK8sIoV1alpha1({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  final pulumi.Input<ObjectMeta?>? metadata;
+  final pulumi.Input<ObjectMeta?>? metadata,
+
   /// Specification of the migration.
-  final pulumi.Input<StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1?>? spec;
+  final pulumi.Input<StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1?>?
+  spec,
+
   /// Status of the migration.
-  final pulumi.Input<StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1?>? status;
-
-  /// Creates a new [StorageVersionMigrationStoragemigrationK8sIoV1alpha1].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [metadata] Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-  /// [spec] Specification of the migration.
-  /// [status] Status of the migration.
-  const StorageVersionMigrationStoragemigrationK8sIoV1alpha1({
-    this.apiVersion,
-    this.kind,
-    this.metadata,
-    this.spec,
-    this.status,
-  });
-
+  final pulumi.Input<
+    StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1?
+  >?
+  status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(metadata, (value) => value.toMap()),
-      'spec': ?pulumi.Input.mapOptionalInputValue<StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1, Map<String, dynamic>>(spec, (value) => value.toMap()),
-      'status': ?pulumi.Input.mapOptionalInputValue<StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(
+            metadata,
+            (value) => value.toMap(),
+          ),
+      'spec':
+          ?pulumi.Input.mapOptionalInputValue<
+            StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1,
+            Map<String, dynamic>
+          >(spec, (value) => value.toMap()),
+      'status':
+          ?pulumi.Input.mapOptionalInputValue<
+            StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
     };
   }
 
-  factory StorageVersionMigrationStoragemigrationK8sIoV1alpha1.fromMap(Map<String, dynamic> map) {
-    return StorageVersionMigrationStoragemigrationK8sIoV1alpha1(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      spec: (() { final guardedValue = map['spec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ObjectMeta.fromMap,
+      ),
+      spec: pulumi.decodeOptionalObjectInput(
+        map['spec'],
+        StorageVersionMigrationSpecStoragemigrationK8sIoV1alpha1.fromMap,
+      ),
+      status: pulumi.decodeOptionalObjectInput(
+        map['status'],
+        StorageVersionMigrationStatusStoragemigrationK8sIoV1alpha1.fromMap,
+      ),
     );
   }
 }

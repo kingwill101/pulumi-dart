@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed identity profile for the identity binding.
-class IdentityBindingManagedIdentityProfile {
+class const IdentityBindingManagedIdentityProfile({
   /// The resource ID of the managed identity.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [IdentityBindingManagedIdentityProfile].
-  /// [resourceId] The resource ID of the managed identity.
-  const IdentityBindingManagedIdentityProfile({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory IdentityBindingManagedIdentityProfile.fromMap(Map<String, dynamic> map) {
-    return IdentityBindingManagedIdentityProfile(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

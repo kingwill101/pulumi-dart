@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a data store.
-class Datastore {
+class const Datastore({
   /// The Azure resource ID of an Azure Data Explorer cluster.
-  final pulumi.Input<String?>? adxClusterResourceId;
+  final pulumi.Input<String?>? adxClusterResourceId,
+
   /// The Kusto cluster display name.
-  final pulumi.Input<String?>? kustoClusterDisplayName;
+  final pulumi.Input<String?>? kustoClusterDisplayName,
+
   /// The Kusto cluster URI.
-  final pulumi.Input<String> kustoClusterUri;
+  required final pulumi.Input<String> kustoClusterUri,
+
   /// The Kusto data ingestion URI.
-  final pulumi.Input<String> kustoDataIngestionUri;
+  required final pulumi.Input<String> kustoDataIngestionUri,
+
   /// The name of a Kusto database.
-  final pulumi.Input<String> kustoDatabaseName;
+  required final pulumi.Input<String> kustoDatabaseName,
+
   /// The Kusto management URL.
-  final pulumi.Input<String> kustoManagementUrl;
+  required final pulumi.Input<String> kustoManagementUrl,
+
   /// The type of a Kusto offering.
-  final pulumi.Input<dynamic> kustoOfferingType;
-
-  /// Creates a new [Datastore].
-  /// [adxClusterResourceId] The Azure resource ID of an Azure Data Explorer cluster.
-  /// [kustoClusterDisplayName] The Kusto cluster display name.
-  /// [kustoClusterUri] The Kusto cluster URI.
-  /// [kustoDataIngestionUri] The Kusto data ingestion URI.
-  /// [kustoDatabaseName] The name of a Kusto database.
-  /// [kustoManagementUrl] The Kusto management URL.
-  /// [kustoOfferingType] The type of a Kusto offering.
-  const Datastore({
-    this.adxClusterResourceId,
-    this.kustoClusterDisplayName,
-    required this.kustoClusterUri,
-    required this.kustoDataIngestionUri,
-    required this.kustoDatabaseName,
-    required this.kustoManagementUrl,
-    required this.kustoOfferingType,
-  });
-
+  required final pulumi.Input<dynamic> kustoOfferingType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adxClusterResourceId': ?adxClusterResourceId,
@@ -49,15 +37,36 @@ class Datastore {
     };
   }
 
-  factory Datastore.fromMap(Map<String, dynamic> map) {
-    return Datastore(
-      adxClusterResourceId: (() { final guardedValue = map['adxClusterResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kustoClusterDisplayName: (() { final guardedValue = map['kustoClusterDisplayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kustoClusterUri: pulumi.Input.fromValue(map['kustoClusterUri'] as String),
-      kustoDataIngestionUri: pulumi.Input.fromValue(map['kustoDataIngestionUri'] as String),
-      kustoDatabaseName: pulumi.Input.fromValue(map['kustoDatabaseName'] as String),
-      kustoManagementUrl: pulumi.Input.fromValue(map['kustoManagementUrl'] as String),
-      kustoOfferingType: pulumi.Input.fromValue(map['kustoOfferingType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adxClusterResourceId: pulumi.decodeOptionalInput(
+        map['adxClusterResourceId'],
+        pulumi.decodeString,
+      ),
+      kustoClusterDisplayName: pulumi.decodeOptionalInput(
+        map['kustoClusterDisplayName'],
+        pulumi.decodeString,
+      ),
+      kustoClusterUri: pulumi.decodeInput(
+        map['kustoClusterUri'],
+        pulumi.decodeString,
+      ),
+      kustoDataIngestionUri: pulumi.decodeInput(
+        map['kustoDataIngestionUri'],
+        pulumi.decodeString,
+      ),
+      kustoDatabaseName: pulumi.decodeInput(
+        map['kustoDatabaseName'],
+        pulumi.decodeString,
+      ),
+      kustoManagementUrl: pulumi.decodeInput(
+        map['kustoManagementUrl'],
+        pulumi.decodeString,
+      ),
+      kustoOfferingType: pulumi.decodeInput(
+        map['kustoOfferingType'],
+        (value) => value,
+      ),
     );
   }
 }

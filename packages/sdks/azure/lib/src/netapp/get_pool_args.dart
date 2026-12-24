@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPool.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_pool_get_pool_args_doc}
-class GetPoolArgs {
+class const GetPoolArgs({
   /// The name of the NetApp account where the NetApp pool exists.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the NetApp Pool.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where the NetApp Pool exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPoolArgs].
-  /// [accountName] The name of the NetApp account where the NetApp pool exists.
-  /// [name] The name of the NetApp Pool.
-  /// [resourceGroupName] The Name of the Resource Group where the NetApp Pool exists.
-  const GetPoolArgs({
-    required this.accountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetPoolArgs {
     };
   }
 
-  factory GetPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetPoolArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

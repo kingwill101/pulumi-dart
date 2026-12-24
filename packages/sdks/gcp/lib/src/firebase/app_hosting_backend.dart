@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_hosting_backend_args.dart';
 import 'app_hosting_backend_codebase.dart';
 import 'app_hosting_backend_managed_resource.dart';
@@ -1282,21 +1283,27 @@ class AppHostingBackend extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The [ID of a Web
   /// App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id)
   /// associated with the backend.
   late final pulumi.Output<String> appId;
+
   /// Id of the backend. Also used as the service ID for Cloud Run, and as part
   /// of the default domain name.
   late final pulumi.Output<String> backendId;
+
   /// The connection to an external source repository to watch for event-driven
   /// updates to the backend.
   /// Structure is documented below.
   late final pulumi.Output<AppHostingBackendCodebase?> codebase;
+
   /// Time at which the backend was created.
   late final pulumi.Output<String> createTime;
+
   /// Time at which the backend was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1304,51 +1311,68 @@ class AppHostingBackend extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable name. 63 character limit.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The environment name of the backend, used to load environment variables
   /// from environment specific configuration.
   late final pulumi.Output<String?> environment;
+
   /// Server-computed checksum based on other values; may be sent
   /// on update or delete to ensure operation is done on expected resource.
   late final pulumi.Output<String> etag;
+
   /// Unstructured key value map that can be used to organize and categorize
   /// objects.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The canonical IDs of a Google Cloud location such as "us-east1".
   late final pulumi.Output<String> location;
+
   /// A list of the resources managed by this backend.
   /// Structure is documented below.
-  late final pulumi.Output<List<AppHostingBackendManagedResource>> managedResources;
+  late final pulumi.Output<List<AppHostingBackendManagedResource>>
+  managedResources;
+
   /// Identifier. The resource name of the backend.
   /// Format:
   /// `projects/{project}/locations/{locationId}/backends/{backendId}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The name of the service account used for Cloud Build and Cloud Run.
   /// Should have the role roles/firebaseapphosting.computeRunner
   /// or equivalent permissions.
   late final pulumi.Output<String> serviceAccount;
+
   /// Immutable. Specifies how App Hosting will serve the content for this backend. It will
   /// either be contained to a single region (REGIONAL_STRICT) or allowed to use
   /// App Hosting's global-replicated serving infrastructure (GLOBAL_ACCESS).
   /// Possible values are: `REGIONAL_STRICT`, `GLOBAL_ACCESS`.
   late final pulumi.Output<String> servingLocality;
+
   /// System-assigned, unique identifier.
   late final pulumi.Output<String> uid;
+
   /// Time at which the backend was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// The primary URI to communicate with the backend.
   late final pulumi.Output<String> uri;
 
@@ -1361,30 +1385,75 @@ class AppHostingBackend extends pulumi.CustomResource {
     AppHostingBackendArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingBackend:AppHostingBackend',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:firebase/appHostingBackend:AppHostingBackend',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appId = registerOutput<String>('appId');
     backendId = registerOutput<String>('backendId');
-    codebase = registerOutput<AppHostingBackendCodebase?>('codebase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingBackendCodebase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codebase = registerOutput<AppHostingBackendCodebase?>(
+      'codebase',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingBackendCodebase.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     environment = registerOutput<String?>('environment');
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedResources = registerOutput<List<AppHostingBackendManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingBackendManagedResource>(guardedValue, (value) => AppHostingBackendManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResources = registerOutput<List<AppHostingBackendManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppHostingBackendManagedResource.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     servingLocality = registerOutput<String>('servingLocality');
     uid = registerOutput<String>('uid');
@@ -1411,29 +1480,74 @@ class AppHostingBackend extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingBackend:AppHostingBackend',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:firebase/appHostingBackend:AppHostingBackend',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appId = registerOutput<String>('appId');
     backendId = registerOutput<String>('backendId');
-    codebase = registerOutput<AppHostingBackendCodebase?>('codebase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingBackendCodebase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codebase = registerOutput<AppHostingBackendCodebase?>(
+      'codebase',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingBackendCodebase.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     environment = registerOutput<String?>('environment');
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedResources = registerOutput<List<AppHostingBackendManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingBackendManagedResource>(guardedValue, (value) => AppHostingBackendManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    managedResources = registerOutput<List<AppHostingBackendManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppHostingBackendManagedResource.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     servingLocality = registerOutput<String>('servingLocality');
     uid = registerOutput<String>('uid');
@@ -1448,27 +1562,72 @@ class AppHostingBackend extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appId = registerOutput<String>('appId');
     backendId = registerOutput<String>('backendId');
-    codebase = registerOutput<AppHostingBackendCodebase?>('codebase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingBackendCodebase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codebase = registerOutput<AppHostingBackendCodebase?>(
+      'codebase',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingBackendCodebase.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     environment = registerOutput<String?>('environment');
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    managedResources = registerOutput<List<AppHostingBackendManagedResource>>('managedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingBackendManagedResource>(guardedValue, (value) => AppHostingBackendManagedResource.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    managedResources = registerOutput<List<AppHostingBackendManagedResource>>(
+      'managedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppHostingBackendManagedResource.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     servingLocality = registerOutput<String>('servingLocality');
     uid = registerOutput<String>('uid');

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustOrganization.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_organization_get_zero_trust_organization_args_doc}
-class GetZeroTrustOrganizationArgs {
+class const GetZeroTrustOrganizationArgs({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetZeroTrustOrganizationArgs].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const GetZeroTrustOrganizationArgs({
-    this.accountId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'zoneId': ?zoneId};
   }
 
-  factory GetZeroTrustOrganizationArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustOrganizationArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

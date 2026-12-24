@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regex_pattern_set_args.dart';
 import 'regex_pattern_set_state.dart';
 
@@ -144,8 +145,10 @@ import 'regex_pattern_set_state.dart';
 class RegexPatternSet extends pulumi.CustomResource {
   /// ARN.
   late final pulumi.Output<String> arn;
+
   /// Name or description of the Regex Pattern Set.
   late final pulumi.Output<String> name;
+
   /// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
   late final pulumi.Output<List<String>?> regexPatternStrings;
 
@@ -158,14 +161,20 @@ class RegexPatternSet extends pulumi.CustomResource {
     RegexPatternSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/regexPatternSet:RegexPatternSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:waf/regexPatternSet:RegexPatternSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    regexPatternStrings = registerOutput<List<String>?>('regexPatternStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regexPatternStrings = registerOutput<List<String>?>(
+      'regexPatternStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RegexPatternSet] resource's state with the given [name] and [id].
@@ -187,14 +196,20 @@ class RegexPatternSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/regexPatternSet:RegexPatternSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:waf/regexPatternSet:RegexPatternSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    regexPatternStrings = registerOutput<List<String>?>('regexPatternStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regexPatternStrings = registerOutput<List<String>?>(
+      'regexPatternStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RegexPatternSet] resource.
@@ -207,7 +222,13 @@ class RegexPatternSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
-    regexPatternStrings = registerOutput<List<String>?>('regexPatternStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    regexPatternStrings = registerOutput<List<String>?>(
+      'regexPatternStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

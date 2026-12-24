@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebApplicationFirewallPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_web_application_firewall_policy_args_doc}
-class GetWebApplicationFirewallPolicyArgs {
+class const GetWebApplicationFirewallPolicyArgs({
   /// The name of the policy.
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWebApplicationFirewallPolicyArgs].
-  /// [policyName] The name of the policy.
-  /// [resourceGroupName] The name of the resource group.
-  const GetWebApplicationFirewallPolicyArgs({
-    required this.policyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyName': policyName,
@@ -27,10 +20,13 @@ class GetWebApplicationFirewallPolicyArgs {
     };
   }
 
-  factory GetWebApplicationFirewallPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebApplicationFirewallPolicyArgs(
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

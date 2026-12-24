@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ssl_negotiation_policy_args.dart';
 import 'ssl_negotiation_policy_attribute.dart';
 import 'ssl_negotiation_policy_state.dart';
@@ -427,17 +428,22 @@ import 'ssl_negotiation_policy_state.dart';
 class SslNegotiationPolicy extends pulumi.CustomResource {
   /// An SSL Negotiation policy attribute. Each has two properties:
   late final pulumi.Output<List<SslNegotiationPolicyAttribute>?> attributes;
+
   /// The load balancer port to which the policy
   /// should be applied. This must be an active listener on the load
   /// balancer.
   late final pulumi.Output<int> lbPort;
+
   /// The load balancer to which the policy
   /// should be attached.
   late final pulumi.Output<String> loadBalancer;
+
   /// The name of the SSL negotiation policy.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of arbitrary keys and values that, when changed, will trigger a redeployment.
   ///
   /// To set your attributes, please see the [AWS Elastic Load Balancing Developer Guide](http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/elb-security-policy-table.html) for a listing of the supported SSL protocols, SSL options, and SSL ciphers.
@@ -454,17 +460,32 @@ class SslNegotiationPolicy extends pulumi.CustomResource {
     SslNegotiationPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/sslNegotiationPolicy:SslNegotiationPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SslNegotiationPolicyAttribute>(guardedValue, (value) => SslNegotiationPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:elb/sslNegotiationPolicy:SslNegotiationPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SslNegotiationPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SslNegotiationPolicy] resource's state with the given [name] and [id].
@@ -486,17 +507,32 @@ class SslNegotiationPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/sslNegotiationPolicy:SslNegotiationPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SslNegotiationPolicyAttribute>(guardedValue, (value) => SslNegotiationPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:elb/sslNegotiationPolicy:SslNegotiationPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SslNegotiationPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SslNegotiationPolicy] resource.
@@ -508,11 +544,26 @@ class SslNegotiationPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SslNegotiationPolicyAttribute>(guardedValue, (value) => SslNegotiationPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<SslNegotiationPolicyAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SslNegotiationPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

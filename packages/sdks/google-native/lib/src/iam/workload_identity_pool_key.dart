@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_data_response.dart';
 import 'workload_identity_pool_key_args.dart';
 
@@ -7,18 +8,23 @@ import 'workload_identity_pool_key_args.dart';
 class WorkloadIdentityPoolKey extends pulumi.CustomResource {
   /// Time after which the key will be permanently purged and cannot be recovered. Note that the key may get purged before this timestamp if the total limit of keys per provider is crossed.
   late final pulumi.Output<String> expireTime;
+
   /// Immutable. Public half of the asymmetric key.
   late final pulumi.Output<KeyDataResponse> keyData;
   late final pulumi.Output<String> location;
+
   /// The resource name of the key.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
   late final pulumi.Output<String> providerId;
+
   /// The state of the key.
   late final pulumi.Output<String> state;
+
   /// The purpose of the key.
   late final pulumi.Output<String> use;
   late final pulumi.Output<String> workloadIdentityPoolId;
+
   /// Required. The ID to use for the key, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-].
   late final pulumi.Output<String> workloadIdentityPoolProviderKeyId;
 
@@ -31,13 +37,26 @@ class WorkloadIdentityPoolKey extends pulumi.CustomResource {
     WorkloadIdentityPoolKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:iam/v1:WorkloadIdentityPoolKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project', 'providerId', 'workloadIdentityPoolId', 'workloadIdentityPoolProviderKeyId']).merge(options),
-        ) {
+         'google-native:iam/v1:WorkloadIdentityPoolKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: [
+             'location',
+             'project',
+             'providerId',
+             'workloadIdentityPoolId',
+             'workloadIdentityPoolProviderKeyId',
+           ],
+         ).merge(options),
+       ) {
     expireTime = registerOutput<String>('expireTime');
-    keyData = registerOutput<KeyDataResponse>('keyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyData = registerOutput<KeyDataResponse>(
+      'keyData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyDataResponse.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -45,7 +64,9 @@ class WorkloadIdentityPoolKey extends pulumi.CustomResource {
     state = registerOutput<String>('state');
     use = registerOutput<String>('use');
     workloadIdentityPoolId = registerOutput<String>('workloadIdentityPoolId');
-    workloadIdentityPoolProviderKeyId = registerOutput<String>('workloadIdentityPoolProviderKeyId');
+    workloadIdentityPoolProviderKeyId = registerOutput<String>(
+      'workloadIdentityPoolProviderKeyId',
+    );
   }
 
   /// Creates a typed reference to an existing [WorkloadIdentityPoolKey] resource.
@@ -58,14 +79,20 @@ class WorkloadIdentityPoolKey extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     expireTime = registerOutput<String>('expireTime');
-    keyData = registerOutput<KeyDataResponse>('keyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyData = registerOutput<KeyDataResponse>(
+      'keyData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyDataResponse.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     providerId = registerOutput<String>('providerId');
     state = registerOutput<String>('state');
     use = registerOutput<String>('use');
     workloadIdentityPoolId = registerOutput<String>('workloadIdentityPoolId');
-    workloadIdentityPoolProviderKeyId = registerOutput<String>('workloadIdentityPoolProviderKeyId');
+    workloadIdentityPoolProviderKeyId = registerOutput<String>(
+      'workloadIdentityPoolProviderKeyId',
+    );
   }
 }

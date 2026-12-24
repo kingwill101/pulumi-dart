@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'product_args.dart';
 import 'product_provisioning_artifact_parameters.dart';
 import 'product_state.dart';
@@ -182,36 +183,53 @@ import 'product_state.dart';
 class Product extends pulumi.CustomResource {
   /// Language code. Valid values: `en` (English), `jp` (Japanese), `zh` (Chinese). Default value is `en`.
   late final pulumi.Output<String?> acceptLanguage;
+
   /// ARN of the product.
   late final pulumi.Output<String> arn;
+
   /// Time when the product was created.
   late final pulumi.Output<String> createdTime;
+
   /// Description of the product.
   late final pulumi.Output<String> description;
+
   /// Distributor (i.e., vendor) of the product.
   late final pulumi.Output<String> distributor;
+
   /// Whether the product has a default path. If the product does not have a default path, call `ListLaunchPaths` to disambiguate between paths.  Otherwise, `ListLaunchPaths` is not required, and the output of ProductViewSummary can be used directly with `DescribeProvisioningParameters`.
   late final pulumi.Output<bool> hasDefaultPath;
+
   /// Name of the product.
   late final pulumi.Output<String> name;
+
   /// Owner of the product.
   late final pulumi.Output<String> owner;
+
   /// Configuration block for provisioning artifact (i.e., version) parameters. See `provisioningArtifactParameters` Block for details.
-  late final pulumi.Output<ProductProvisioningArtifactParameters> provisioningArtifactParameters;
+  late final pulumi.Output<ProductProvisioningArtifactParameters>
+  provisioningArtifactParameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the product.
   late final pulumi.Output<String> status;
+
   /// Support information about the product.
   late final pulumi.Output<String> supportDescription;
+
   /// Contact email for product support.
   late final pulumi.Output<String> supportEmail;
+
   /// Contact URL for product support.
   late final pulumi.Output<String> supportUrl;
+
   /// Tags to apply to the product. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of product. See [AWS Docs](https://docs.aws.amazon.com/servicecatalog/latest/dg/API_CreateProduct.html#API_CreateProduct_RequestSyntax) for valid list of values.
   ///
   /// The following arguments are optional:
@@ -226,11 +244,11 @@ class Product extends pulumi.CustomResource {
     ProductArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/product:Product',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:servicecatalog/product:Product',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceptLanguage = registerOutput<String?>('acceptLanguage');
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
@@ -239,14 +257,33 @@ class Product extends pulumi.CustomResource {
     hasDefaultPath = registerOutput<bool>('hasDefaultPath');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    provisioningArtifactParameters = registerOutput<ProductProvisioningArtifactParameters>('provisioningArtifactParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProductProvisioningArtifactParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisioningArtifactParameters =
+        registerOutput<ProductProvisioningArtifactParameters>(
+          'provisioningArtifactParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProductProvisioningArtifactParameters.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     supportDescription = registerOutput<String>('supportDescription');
     supportEmail = registerOutput<String>('supportEmail');
     supportUrl = registerOutput<String>('supportUrl');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -269,11 +306,11 @@ class Product extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/product:Product',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:servicecatalog/product:Product',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptLanguage = registerOutput<String?>('acceptLanguage');
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
@@ -282,14 +319,33 @@ class Product extends pulumi.CustomResource {
     hasDefaultPath = registerOutput<bool>('hasDefaultPath');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    provisioningArtifactParameters = registerOutput<ProductProvisioningArtifactParameters>('provisioningArtifactParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProductProvisioningArtifactParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisioningArtifactParameters =
+        registerOutput<ProductProvisioningArtifactParameters>(
+          'provisioningArtifactParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProductProvisioningArtifactParameters.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     supportDescription = registerOutput<String>('supportDescription');
     supportEmail = registerOutput<String>('supportEmail');
     supportUrl = registerOutput<String>('supportUrl');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -308,16 +364,35 @@ class Product extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     distributor = registerOutput<String>('distributor');
     hasDefaultPath = registerOutput<bool>('hasDefaultPath');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    provisioningArtifactParameters = registerOutput<ProductProvisioningArtifactParameters>('provisioningArtifactParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProductProvisioningArtifactParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    provisioningArtifactParameters =
+        registerOutput<ProductProvisioningArtifactParameters>(
+          'provisioningArtifactParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProductProvisioningArtifactParameters.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     supportDescription = registerOutput<String>('supportDescription');
     supportEmail = registerOutput<String>('supportEmail');
     supportUrl = registerOutput<String>('supportUrl');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

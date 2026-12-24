@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_notification_args.dart';
 import 'bucket_notification_lambda_function.dart';
 import 'bucket_notification_queue.dart';
@@ -2982,14 +2983,20 @@ class BucketNotification extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> bucket;
+
   /// Whether to enable Amazon EventBridge notifications. Defaults to `false`.
   late final pulumi.Output<bool?> eventbridge;
+
   /// Notification configuration to a Lambda Function. See below.
-  late final pulumi.Output<List<BucketNotificationLambdaFunction>?> lambdaFunctions;
+  late final pulumi.Output<List<BucketNotificationLambdaFunction>?>
+  lambdaFunctions;
+
   /// Notification configuration to SQS Queue. See below.
   late final pulumi.Output<List<BucketNotificationQueue>?> queues;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Notification configuration to SNS Topic. See below.
   late final pulumi.Output<List<BucketNotificationTopic>?> topics;
 
@@ -3002,17 +3009,40 @@ class BucketNotification extends pulumi.CustomResource {
     BucketNotificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketNotification:BucketNotification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketNotification:BucketNotification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     eventbridge = registerOutput<bool?>('eventbridge');
-    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>('lambdaFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationLambdaFunction>(guardedValue, (value) => BucketNotificationLambdaFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    queues = registerOutput<List<BucketNotificationQueue>?>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationQueue>(guardedValue, (value) => BucketNotificationQueue.fromMap((value as Map).cast<String, dynamic>())); });
+    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>(
+      'lambdaFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketNotificationLambdaFunction.fromMap,
+        ),
+      ),
+    );
+    queues = registerOutput<List<BucketNotificationQueue>?>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationQueue.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    topics = registerOutput<List<BucketNotificationTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationTopic>(guardedValue, (value) => BucketNotificationTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    topics = registerOutput<List<BucketNotificationTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationTopic.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [BucketNotification] resource's state with the given [name] and [id].
@@ -3034,17 +3064,40 @@ class BucketNotification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketNotification:BucketNotification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketNotification:BucketNotification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     eventbridge = registerOutput<bool?>('eventbridge');
-    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>('lambdaFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationLambdaFunction>(guardedValue, (value) => BucketNotificationLambdaFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    queues = registerOutput<List<BucketNotificationQueue>?>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationQueue>(guardedValue, (value) => BucketNotificationQueue.fromMap((value as Map).cast<String, dynamic>())); });
+    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>(
+      'lambdaFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketNotificationLambdaFunction.fromMap,
+        ),
+      ),
+    );
+    queues = registerOutput<List<BucketNotificationQueue>?>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationQueue.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    topics = registerOutput<List<BucketNotificationTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationTopic>(guardedValue, (value) => BucketNotificationTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    topics = registerOutput<List<BucketNotificationTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationTopic.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BucketNotification] resource.
@@ -3058,9 +3111,32 @@ class BucketNotification extends pulumi.CustomResource {
       ) {
     bucket = registerOutput<String>('bucket');
     eventbridge = registerOutput<bool?>('eventbridge');
-    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>('lambdaFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationLambdaFunction>(guardedValue, (value) => BucketNotificationLambdaFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    queues = registerOutput<List<BucketNotificationQueue>?>('queues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationQueue>(guardedValue, (value) => BucketNotificationQueue.fromMap((value as Map).cast<String, dynamic>())); });
+    lambdaFunctions = registerOutput<List<BucketNotificationLambdaFunction>?>(
+      'lambdaFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketNotificationLambdaFunction.fromMap,
+        ),
+      ),
+    );
+    queues = registerOutput<List<BucketNotificationQueue>?>(
+      'queues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationQueue.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    topics = registerOutput<List<BucketNotificationTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketNotificationTopic>(guardedValue, (value) => BucketNotificationTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    topics = registerOutput<List<BucketNotificationTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketNotificationTopic.fromMap),
+      ),
+    );
   }
 }

@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_connector_data_type_common.dart';
 
 /// Alerts data type for data connectors.
-class AlertsDataTypeOfDataConnector {
+class const AlertsDataTypeOfDataConnector({
   /// Alerts data type connection.
-  final pulumi.Input<DataConnectorDataTypeCommon> alerts;
-
-  /// Creates a new [AlertsDataTypeOfDataConnector].
-  /// [alerts] Alerts data type connection.
-  const AlertsDataTypeOfDataConnector({
-    required this.alerts,
-  });
-
+  required final pulumi.Input<DataConnectorDataTypeCommon> alerts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'alerts': pulumi.Input.mapInputValue<DataConnectorDataTypeCommon, Map<String, dynamic>>(alerts, (value) => value.toMap()),
+      'alerts':
+          pulumi.Input.mapInputValue<
+            DataConnectorDataTypeCommon,
+            Map<String, dynamic>
+          >(alerts, (value) => value.toMap()),
     };
   }
 
-  factory AlertsDataTypeOfDataConnector.fromMap(Map<String, dynamic> map) {
-    return AlertsDataTypeOfDataConnector(
-      alerts: pulumi.Input.fromValue(DataConnectorDataTypeCommon.fromMap((map['alerts']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alerts: pulumi.decodeObjectInput(
+        map['alerts'],
+        DataConnectorDataTypeCommon.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_package_assignment_policy_approval_settings.dart';
 import 'access_package_assignment_policy_args.dart';
 import 'access_package_assignment_policy_assignment_review_settings.dart';
@@ -477,24 +478,39 @@ import 'access_package_assignment_policy_state.dart';
 class AccessPackageAssignmentPolicy extends pulumi.CustomResource {
   /// The ID of the access package that will contain the policy.
   late final pulumi.Output<String> accessPackageId;
+
   /// An `approvalSettings` block to specify whether approvals are required and how they are obtained, as documented below.
-  late final pulumi.Output<AccessPackageAssignmentPolicyApprovalSettings?> approvalSettings;
+  late final pulumi.Output<AccessPackageAssignmentPolicyApprovalSettings?>
+  approvalSettings;
+
   /// An `assignmentReviewSettings` block, to specify whether assignment review is needed and how it is conducted, as documented below.
-  late final pulumi.Output<AccessPackageAssignmentPolicyAssignmentReviewSettings?> assignmentReviewSettings;
+  late final pulumi.Output<
+    AccessPackageAssignmentPolicyAssignmentReviewSettings?
+  >
+  assignmentReviewSettings;
+
   /// The description of the policy.
   late final pulumi.Output<String> description;
+
   /// The display name of the policy.
   late final pulumi.Output<String> displayName;
+
   /// How many days this assignment is valid for.
   late final pulumi.Output<int?> durationInDays;
+
   /// The date that this assignment expires, formatted as an RFC3339 date string in UTC(e.g. 2018-01-01T01:02:03Z).
   late final pulumi.Output<String?> expirationDate;
+
   /// Whether users will be able to request extension of their access to this package before their access expires.
   late final pulumi.Output<bool?> extensionEnabled;
+
   /// One or more `question` blocks for the requestor, as documented below.
-  late final pulumi.Output<List<AccessPackageAssignmentPolicyQuestion>?> questions;
+  late final pulumi.Output<List<AccessPackageAssignmentPolicyQuestion>?>
+  questions;
+
   /// A `requestorSettings` block to configure the users who can request access, as documented below.
-  late final pulumi.Output<AccessPackageAssignmentPolicyRequestorSettings?> requestorSettings;
+  late final pulumi.Output<AccessPackageAssignmentPolicyRequestorSettings?>
+  requestorSettings;
 
   /// Creates a new [AccessPackageAssignmentPolicy].
   /// [name] The Pulumi resource name.
@@ -505,21 +521,51 @@ class AccessPackageAssignmentPolicy extends pulumi.CustomResource {
     AccessPackageAssignmentPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/accessPackageAssignmentPolicy:AccessPackageAssignmentPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
+         'azuread:index/accessPackageAssignmentPolicy:AccessPackageAssignmentPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
-    approvalSettings = registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyApprovalSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assignmentReviewSettings = registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>('assignmentReviewSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalSettings =
+        registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>(
+          'approvalSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyApprovalSettings.fromMap,
+          ),
+        );
+    assignmentReviewSettings =
+        registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>(
+          'assignmentReviewSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     durationInDays = registerOutput<int?>('durationInDays');
     expirationDate = registerOutput<String?>('expirationDate');
     extensionEnabled = registerOutput<bool?>('extensionEnabled');
-    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>('questions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPackageAssignmentPolicyQuestion>(guardedValue, (value) => AccessPackageAssignmentPolicyQuestion.fromMap((value as Map).cast<String, dynamic>())); });
-    requestorSettings = registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>('requestorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyRequestorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>(
+      'questions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessPackageAssignmentPolicyQuestion.fromMap,
+        ),
+      ),
+    );
+    requestorSettings =
+        registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>(
+          'requestorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyRequestorSettings.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [AccessPackageAssignmentPolicy] resource's state with the given [name] and [id].
@@ -541,21 +587,51 @@ class AccessPackageAssignmentPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/accessPackageAssignmentPolicy:AccessPackageAssignmentPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azuread:index/accessPackageAssignmentPolicy:AccessPackageAssignmentPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
-    approvalSettings = registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyApprovalSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assignmentReviewSettings = registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>('assignmentReviewSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalSettings =
+        registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>(
+          'approvalSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyApprovalSettings.fromMap,
+          ),
+        );
+    assignmentReviewSettings =
+        registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>(
+          'assignmentReviewSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     durationInDays = registerOutput<int?>('durationInDays');
     expirationDate = registerOutput<String?>('expirationDate');
     extensionEnabled = registerOutput<bool?>('extensionEnabled');
-    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>('questions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPackageAssignmentPolicyQuestion>(guardedValue, (value) => AccessPackageAssignmentPolicyQuestion.fromMap((value as Map).cast<String, dynamic>())); });
-    requestorSettings = registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>('requestorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyRequestorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>(
+      'questions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessPackageAssignmentPolicyQuestion.fromMap,
+        ),
+      ),
+    );
+    requestorSettings =
+        registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>(
+          'requestorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyRequestorSettings.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AccessPackageAssignmentPolicy] resource.
@@ -568,14 +644,44 @@ class AccessPackageAssignmentPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
-    approvalSettings = registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyApprovalSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assignmentReviewSettings = registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>('assignmentReviewSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalSettings =
+        registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>(
+          'approvalSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyApprovalSettings.fromMap,
+          ),
+        );
+    assignmentReviewSettings =
+        registerOutput<AccessPackageAssignmentPolicyAssignmentReviewSettings?>(
+          'assignmentReviewSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyAssignmentReviewSettings.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     durationInDays = registerOutput<int?>('durationInDays');
     expirationDate = registerOutput<String?>('expirationDate');
     extensionEnabled = registerOutput<bool?>('extensionEnabled');
-    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>('questions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPackageAssignmentPolicyQuestion>(guardedValue, (value) => AccessPackageAssignmentPolicyQuestion.fromMap((value as Map).cast<String, dynamic>())); });
-    requestorSettings = registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>('requestorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyRequestorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    questions = registerOutput<List<AccessPackageAssignmentPolicyQuestion>?>(
+      'questions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessPackageAssignmentPolicyQuestion.fromMap,
+        ),
+      ),
+    );
+    requestorSettings =
+        registerOutput<AccessPackageAssignmentPolicyRequestorSettings?>(
+          'requestorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessPackageAssignmentPolicyRequestorSettings.fromMap,
+          ),
+        );
   }
 }

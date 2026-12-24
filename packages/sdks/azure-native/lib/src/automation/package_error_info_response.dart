@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of the package error info type.
-class PackageErrorInfoResponse {
+class const PackageErrorInfoResponse({
   /// Package import error code.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Package import error message.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [PackageErrorInfoResponse].
-  /// [code] Package import error code.
-  /// [message] Package import error message.
-  const PackageErrorInfoResponse({
-    this.code,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-      'message': ?message,
-    };
+    return <String, dynamic>{'code': ?code, 'message': ?message};
   }
 
-  factory PackageErrorInfoResponse.fromMap(Map<String, dynamic> map) {
-    return PackageErrorInfoResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

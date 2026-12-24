@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The OptionalServices of AzureStackHCI Cluster.
-class OptionalServices {
+class const OptionalServices({
   /// The name of custom location.
-  final pulumi.Input<String?>? customLocation;
-
-  /// Creates a new [OptionalServices].
-  /// [customLocation] The name of custom location.
-  const OptionalServices({
-    this.customLocation,
-  });
-
+  final pulumi.Input<String?>? customLocation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customLocation': ?customLocation,
-    };
+    return <String, dynamic>{'customLocation': ?customLocation};
   }
 
-  factory OptionalServices.fromMap(Map<String, dynamic> map) {
-    return OptionalServices(
-      customLocation: (() { final guardedValue = map['customLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customLocation: pulumi.decodeOptionalInput(
+        map['customLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

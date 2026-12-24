@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_accelerator_args.dart';
 import 'get_accelerator_result.dart';
 import 'get_custom_routing_accelerator_args.dart';
@@ -175,11 +176,13 @@ pulumi.Output<GetAcceleratorResult> getAcceleratorOutput(
   GetAcceleratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:globalaccelerator/getAccelerator:getAccelerator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAcceleratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:globalaccelerator/getAccelerator:getAccelerator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAcceleratorResult.fromMap);
 }
 
 /// Provides information about a Global Accelerator custom routing accelerator.
@@ -349,13 +352,16 @@ Future<GetCustomRoutingAcceleratorResult> getCustomRoutingAccelerator(
   return GetCustomRoutingAcceleratorResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomRoutingAcceleratorResult> getCustomRoutingAcceleratorOutput(
+pulumi.Output<GetCustomRoutingAcceleratorResult>
+getCustomRoutingAcceleratorOutput(
   GetCustomRoutingAcceleratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:globalaccelerator/getCustomRoutingAccelerator:getCustomRoutingAccelerator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomRoutingAcceleratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:globalaccelerator/getCustomRoutingAccelerator:getCustomRoutingAccelerator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomRoutingAcceleratorResult.fromMap);
 }

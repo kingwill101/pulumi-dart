@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppTemplateCustomScaleRuleAuthentication {
+class const GetAppTemplateCustomScaleRuleAuthentication({
   /// The name of the secret that contains the value for this environment variable.
-  final pulumi.Input<String> secretName;
-  final pulumi.Input<String> triggerParameter;
-
-  /// Creates a new [GetAppTemplateCustomScaleRuleAuthentication].
-  /// [secretName] The name of the secret that contains the value for this environment variable.
-  /// [triggerParameter] Required.
-  const GetAppTemplateCustomScaleRuleAuthentication({
-    required this.secretName,
-    required this.triggerParameter,
-  });
-
+  required final pulumi.Input<String> secretName,
+  required final pulumi.Input<String> triggerParameter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretName': secretName,
@@ -22,10 +14,13 @@ class GetAppTemplateCustomScaleRuleAuthentication {
     };
   }
 
-  factory GetAppTemplateCustomScaleRuleAuthentication.fromMap(Map<String, dynamic> map) {
-    return GetAppTemplateCustomScaleRuleAuthentication(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      triggerParameter: pulumi.Input.fromValue(map['triggerParameter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      triggerParameter: pulumi.decodeInput(
+        map['triggerParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

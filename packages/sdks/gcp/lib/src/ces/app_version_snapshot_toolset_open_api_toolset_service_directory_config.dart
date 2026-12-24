@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig {
+class const AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig({
   /// (Output)
   /// The name of [Service
   /// Directory](https://cloud.google.com/service-directory) service.
@@ -10,23 +10,15 @@ class AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig {
   /// `projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}`.
   /// Location of the service directory must be the same as the location of the
   /// app.
-  final pulumi.Input<String?>? service;
-
-  /// Creates a new [AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig].
-  /// [service] (Output)
-  const AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig({
-    this.service,
-  });
-
+  final pulumi.Input<String?>? service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'service': ?service,
-    };
+    return <String, dynamic>{'service': ?service};
   }
 
-  factory AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotToolsetOpenApiToolsetServiceDirectoryConfig(
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
     );
   }
 }

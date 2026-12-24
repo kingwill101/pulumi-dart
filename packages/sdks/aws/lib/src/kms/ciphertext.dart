@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ciphertext_args.dart';
 import 'ciphertext_state.dart';
 
@@ -188,17 +189,23 @@ import 'ciphertext_state.dart';
 class Ciphertext extends pulumi.CustomResource {
   /// Base64 encoded ciphertext
   late final pulumi.Output<String> ciphertextBlob;
+
   /// Mapping that makes up the encryption context.
   late final pulumi.Output<Map<String, String>?> context;
+
   /// Globally unique key ID for the customer master key.
   late final pulumi.Output<String> keyId;
+
   /// Data to be encrypted. Note that this may show up in logs, and it will be stored in the state file.
   late final pulumi.Output<String?> plaintext;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Data to be encrypted. Note that this may show up in logs. It will not be stored in the state file.
   late final pulumi.Output<String?> plaintextWo;
+
   /// Triggers a replacement together with `plaintextWo`. Modify this value when a replacement is required.
   late final pulumi.Output<String?> plaintextWoVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -211,14 +218,20 @@ class Ciphertext extends pulumi.CustomResource {
     CiphertextArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/ciphertext:Ciphertext',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['plaintext', 'plaintextWo'],
-        ) {
+         'aws:kms/ciphertext:Ciphertext',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['plaintext', 'plaintextWo'],
+       ) {
     ciphertextBlob = registerOutput<String>('ciphertextBlob');
-    context = registerOutput<Map<String, String>?>('context', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    context = registerOutput<Map<String, String>?>(
+      'context',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     plaintext = registerOutput<String?>('plaintext', isSecret: true);
     plaintextWo = registerOutput<String?>('plaintextWo', isSecret: true);
@@ -245,13 +258,19 @@ class Ciphertext extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/ciphertext:Ciphertext',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kms/ciphertext:Ciphertext',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     ciphertextBlob = registerOutput<String>('ciphertextBlob');
-    context = registerOutput<Map<String, String>?>('context', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    context = registerOutput<Map<String, String>?>(
+      'context',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     plaintext = registerOutput<String?>('plaintext', isSecret: true);
     plaintextWo = registerOutput<String?>('plaintextWo', isSecret: true);
@@ -266,11 +285,17 @@ class Ciphertext extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['plaintext', 'plaintextWo'],
+        additionalSecretOutputs: const ['plaintext', 'plaintextWo'],
         isResourceReference: true,
       ) {
     ciphertextBlob = registerOutput<String>('ciphertextBlob');
-    context = registerOutput<Map<String, String>?>('context', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    context = registerOutput<Map<String, String>?>(
+      'context',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     plaintext = registerOutput<String?>('plaintext', isSecret: true);
     plaintextWo = registerOutput<String?>('plaintextWo', isSecret: true);

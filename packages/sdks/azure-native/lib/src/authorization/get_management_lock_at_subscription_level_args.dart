@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementLockAtSubscriptionLevel.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_management_lock_at_subscription_level_args_doc}
-class GetManagementLockAtSubscriptionLevelArgs {
+class const GetManagementLockAtSubscriptionLevelArgs({
   /// The name of the lock to get.
-  final pulumi.Input<String> lockName;
-
-  /// Creates a new [GetManagementLockAtSubscriptionLevelArgs].
-  /// [lockName] The name of the lock to get.
-  const GetManagementLockAtSubscriptionLevelArgs({
-    required this.lockName,
-  });
-
+  required final pulumi.Input<String> lockName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'lockName': lockName,
-    };
+    return <String, dynamic>{'lockName': lockName};
   }
 
-  factory GetManagementLockAtSubscriptionLevelArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementLockAtSubscriptionLevelArgs(
-      lockName: pulumi.Input.fromValue(map['lockName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lockName: pulumi.decodeInput(map['lockName'], pulumi.decodeString),
     );
   }
 }

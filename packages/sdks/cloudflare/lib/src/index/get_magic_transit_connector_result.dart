@@ -1,66 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_magic_transit_connector_device.dart';
 import 'get_magic_transit_connector_filter.dart';
 
 /// Result data returned by getMagicTransitConnector.
-class GetMagicTransitConnectorResult {
-  final String? accountId;
-  final bool? activated;
-  final String? connectorId;
-  final GetMagicTransitConnectorDevice? device;
-  final GetMagicTransitConnectorFilter? filter;
+class const GetMagicTransitConnectorResult({
+  final String? accountId,
+  final bool? activated,
+  final String? connectorId,
+  final GetMagicTransitConnectorDevice? device,
+  final GetMagicTransitConnectorFilter? filter,
+
   /// The ID of this resource.
-  final String? id;
+  final String? id,
+
   /// Allowed days of the week for upgrades. Default is all days.
-  final List<String>? interruptWindowDaysOfWeeks;
-  final double? interruptWindowDurationHours;
+  final List<String>? interruptWindowDaysOfWeeks,
+  final double? interruptWindowDurationHours,
+
   /// List of dates (YYYY-MM-DD) when upgrades are blocked.
-  final List<String>? interruptWindowEmbargoDates;
-  final double? interruptWindowHourOfDay;
-  final String? lastHeartbeat;
-  final String? lastSeenVersion;
-  final String? lastUpdated;
-  final String? licenseKey;
-  final String? notes;
-  final String? timezone;
-
-  /// Creates a new [GetMagicTransitConnectorResult].
-  /// [accountId] Optional.
-  /// [activated] Optional.
-  /// [connectorId] Optional.
-  /// [device] Optional.
-  /// [filter] Optional.
-  /// [id] The ID of this resource.
-  /// [interruptWindowDaysOfWeeks] Allowed days of the week for upgrades. Default is all days.
-  /// [interruptWindowDurationHours] Optional.
-  /// [interruptWindowEmbargoDates] List of dates (YYYY-MM-DD) when upgrades are blocked.
-  /// [interruptWindowHourOfDay] Optional.
-  /// [lastHeartbeat] Optional.
-  /// [lastSeenVersion] Optional.
-  /// [lastUpdated] Optional.
-  /// [licenseKey] Optional.
-  /// [notes] Optional.
-  /// [timezone] Optional.
-  const GetMagicTransitConnectorResult({
-    this.accountId,
-    this.activated,
-    this.connectorId,
-    this.device,
-    this.filter,
-    this.id,
-    this.interruptWindowDaysOfWeeks,
-    this.interruptWindowDurationHours,
-    this.interruptWindowEmbargoDates,
-    this.interruptWindowHourOfDay,
-    this.lastHeartbeat,
-    this.lastSeenVersion,
-    this.lastUpdated,
-    this.licenseKey,
-    this.notes,
-    this.timezone,
-  });
-
+  final List<String>? interruptWindowEmbargoDates,
+  final double? interruptWindowHourOfDay,
+  final String? lastHeartbeat,
+  final String? lastSeenVersion,
+  final String? lastUpdated,
+  final String? licenseKey,
+  final String? notes,
+  final String? timezone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -82,24 +51,54 @@ class GetMagicTransitConnectorResult {
     };
   }
 
-  factory GetMagicTransitConnectorResult.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitConnectorResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      activated: (() { final guardedValue = map['activated']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      connectorId: (() { final guardedValue = map['connectorId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      device: (() { final guardedValue = map['device']; if (guardedValue == null) return null; return GetMagicTransitConnectorDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetMagicTransitConnectorFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      interruptWindowDaysOfWeeks: (() { final guardedValue = map['interruptWindowDaysOfWeeks']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      interruptWindowDurationHours: (() { final guardedValue = map['interruptWindowDurationHours']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      interruptWindowEmbargoDates: (() { final guardedValue = map['interruptWindowEmbargoDates']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      interruptWindowHourOfDay: (() { final guardedValue = map['interruptWindowHourOfDay']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      lastHeartbeat: (() { final guardedValue = map['lastHeartbeat']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastSeenVersion: (() { final guardedValue = map['lastSeenVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastUpdated: (() { final guardedValue = map['lastUpdated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      licenseKey: (() { final guardedValue = map['licenseKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notes: (() { final guardedValue = map['notes']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      timezone: (() { final guardedValue = map['timezone']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      activated: pulumi.decodeOptional(map['activated'], pulumi.decodeBool),
+      connectorId: pulumi.decodeOptional(
+        map['connectorId'],
+        pulumi.decodeString,
+      ),
+      device: pulumi.decodeNullableObject(
+        map['device'],
+        GetMagicTransitConnectorDevice.fromMap,
+      ),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetMagicTransitConnectorFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      interruptWindowDaysOfWeeks: pulumi.decodeOptional(
+        map['interruptWindowDaysOfWeeks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      interruptWindowDurationHours: pulumi.decodeOptional(
+        map['interruptWindowDurationHours'],
+        pulumi.decodeNumber,
+      ),
+      interruptWindowEmbargoDates: pulumi.decodeOptional(
+        map['interruptWindowEmbargoDates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      interruptWindowHourOfDay: pulumi.decodeOptional(
+        map['interruptWindowHourOfDay'],
+        pulumi.decodeNumber,
+      ),
+      lastHeartbeat: pulumi.decodeOptional(
+        map['lastHeartbeat'],
+        pulumi.decodeString,
+      ),
+      lastSeenVersion: pulumi.decodeOptional(
+        map['lastSeenVersion'],
+        pulumi.decodeString,
+      ),
+      lastUpdated: pulumi.decodeOptional(
+        map['lastUpdated'],
+        pulumi.decodeString,
+      ),
+      licenseKey: pulumi.decodeOptional(map['licenseKey'], pulumi.decodeString),
+      notes: pulumi.decodeOptional(map['notes'], pulumi.decodeString),
+      timezone: pulumi.decodeOptional(map['timezone'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_rulestack_certificate_args.dart';
 import 'local_rulestack_certificate_state.dart';
 
@@ -229,14 +230,19 @@ import 'local_rulestack_certificate_state.dart';
 class LocalRulestackCertificate extends pulumi.CustomResource {
   /// The comment for Audit purposes.
   late final pulumi.Output<String?> auditComment;
+
   /// The description for the Certificate.
   late final pulumi.Output<String?> description;
+
   /// The `versionlesId` of the Key Vault Certificate to use. Changing this forces a new Palo Alto Networks Rulestack Certificate to be created.
   late final pulumi.Output<String?> keyVaultCertificateId;
+
   /// The name which should be used for this Palo Alto Networks Rulestack Certificate.
   late final pulumi.Output<String> name;
+
   /// The ID of the TODO. Changing this forces a new Palo Alto Networks Rulestack Certificate to be created.
   late final pulumi.Output<String> rulestackId;
+
   /// Should a Self Signed Certificate be used. Defaults to `false`. Changing this forces a new Palo Alto Networks Rulestack Certificate to be created.
   ///
   /// &gt; **Note:** One and only one of `selfSigned` or `keyVaultCertificateId` must be specified.
@@ -251,11 +257,11 @@ class LocalRulestackCertificate extends pulumi.CustomResource {
     LocalRulestackCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackCertificate:LocalRulestackCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:paloalto/localRulestackCertificate:LocalRulestackCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
     keyVaultCertificateId = registerOutput<String?>('keyVaultCertificateId');
@@ -283,11 +289,11 @@ class LocalRulestackCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackCertificate:LocalRulestackCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:paloalto/localRulestackCertificate:LocalRulestackCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
     keyVaultCertificateId = registerOutput<String?>('keyVaultCertificateId');
@@ -308,7 +314,7 @@ class LocalRulestackCertificate extends pulumi.CustomResource {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
     keyVaultCertificateId = registerOutput<String?>('keyVaultCertificateId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     rulestackId = registerOutput<String>('rulestackId');
     selfSigned = registerOutput<bool?>('selfSigned');
   }

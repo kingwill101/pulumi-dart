@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about the SKU of the IoT Central application.
-class AppSkuInfo {
+class const AppSkuInfo({
   /// The name of the SKU.
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [AppSkuInfo].
-  /// [name] The name of the SKU.
-  const AppSkuInfo({
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory AppSkuInfo.fromMap(Map<String, dynamic> map) {
-    return AppSkuInfo(
-      name: pulumi.Input.fromValue(map['name']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], (value) => value));
   }
 }

@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The severity level of this CIS benchmark check.
-enum CisBenchmarkSeverityContaineranalysisV1alpha1 implements pulumi.PulumiEnum<String> {
+enum CisBenchmarkSeverityContaineranalysisV1alpha1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   severityUnspecified("SEVERITY_UNSPECIFIED"),
   minimal("MINIMAL"),
   low("LOW"),
@@ -9,16 +11,17 @@ enum CisBenchmarkSeverityContaineranalysisV1alpha1 implements pulumi.PulumiEnum<
   high("HIGH"),
   critical("CRITICAL");
 
-  const CisBenchmarkSeverityContaineranalysisV1alpha1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CisBenchmarkSeverityContaineranalysisV1alpha1 fromValue(String value) {
-    for (final item in CisBenchmarkSeverityContaineranalysisV1alpha1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CisBenchmarkSeverityContaineranalysisV1alpha1 value: $value');
-  }
+  static CisBenchmarkSeverityContaineranalysisV1alpha1 fromValue(
+    String value,
+  ) => switch (value) {
+    "SEVERITY_UNSPECIFIED" => .severityUnspecified,
+    "MINIMAL" => .minimal,
+    "LOW" => .low,
+    "MEDIUM" => .medium,
+    "HIGH" => .high,
+    "CRITICAL" => .critical,
+    _ => throw ArgumentError(
+      'Unknown CisBenchmarkSeverityContaineranalysisV1alpha1 value: $value',
+    ),
+  };
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationExtension.
 /// {@endtemplate}
 /// {@macro pulumi_datareplication_get_replication_extension_args_doc}
-class GetReplicationExtensionArgs {
+class const GetReplicationExtensionArgs({
   /// The replication extension name.
-  final pulumi.Input<String> replicationExtensionName;
+  required final pulumi.Input<String> replicationExtensionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The vault name.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetReplicationExtensionArgs].
-  /// [replicationExtensionName] The replication extension name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vaultName] The vault name.
-  const GetReplicationExtensionArgs({
-    required this.replicationExtensionName,
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'replicationExtensionName': replicationExtensionName,
@@ -32,11 +24,17 @@ class GetReplicationExtensionArgs {
     };
   }
 
-  factory GetReplicationExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationExtensionArgs(
-      replicationExtensionName: pulumi.Input.fromValue(map['replicationExtensionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replicationExtensionName: pulumi.decodeInput(
+        map['replicationExtensionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

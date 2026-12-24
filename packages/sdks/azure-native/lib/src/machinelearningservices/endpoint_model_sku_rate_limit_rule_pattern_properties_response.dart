@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointModelSkuRateLimitRulePatternPropertiesResponse {
-  final pulumi.Input<String?>? method;
-  final pulumi.Input<String?>? path;
-
-  /// Creates a new [EndpointModelSkuRateLimitRulePatternPropertiesResponse].
-  /// [method] Optional.
-  /// [path] Optional.
-  const EndpointModelSkuRateLimitRulePatternPropertiesResponse({
-    this.method,
-    this.path,
-  });
-
+class const EndpointModelSkuRateLimitRulePatternPropertiesResponse({
+  final pulumi.Input<String?>? method,
+  final pulumi.Input<String?>? path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'method': ?method,
-      'path': ?path,
-    };
+    return <String, dynamic>{'method': ?method, 'path': ?path};
   }
 
-  factory EndpointModelSkuRateLimitRulePatternPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return EndpointModelSkuRateLimitRulePatternPropertiesResponse(
-      method: (() { final guardedValue = map['method']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      method: pulumi.decodeOptionalInput(map['method'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
     );
   }
 }

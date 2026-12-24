@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'ingress_networking_k8s_io_v1beta1_args.dart';
 import 'ingress_spec_networking_k8s_io_v1beta1.dart';
@@ -22,12 +23,16 @@ import 'ingress_status_networking_k8s_io_v1beta1.dart';
 class IngressResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// Spec is the desired state of the Ingress. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<IngressSpecNetworkingK8sIoV1beta1> spec;
+
   /// Status is the current state of the Ingress. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<IngressStatusNetworkingK8sIoV1beta1?> status;
 
@@ -40,16 +45,31 @@ class IngressResource extends pulumi.CustomResource {
     IngressNetworkingK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:networking.k8s.io/v1beta1:Ingress',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:networking.k8s.io/v1beta1:Ingress',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<IngressSpecNetworkingK8sIoV1beta1>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressSpecNetworkingK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<IngressStatusNetworkingK8sIoV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressStatusNetworkingK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<IngressSpecNetworkingK8sIoV1beta1>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressSpecNetworkingK8sIoV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<IngressStatusNetworkingK8sIoV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressStatusNetworkingK8sIoV1beta1.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IngressResource] resource.
@@ -63,8 +83,23 @@ class IngressResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<IngressSpecNetworkingK8sIoV1beta1>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressSpecNetworkingK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<IngressStatusNetworkingK8sIoV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressStatusNetworkingK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<IngressSpecNetworkingK8sIoV1beta1>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressSpecNetworkingK8sIoV1beta1.fromMap,
+      ),
+    );
+    status = registerOutput<IngressStatusNetworkingK8sIoV1beta1?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressStatusNetworkingK8sIoV1beta1.fromMap,
+      ),
+    );
   }
 }

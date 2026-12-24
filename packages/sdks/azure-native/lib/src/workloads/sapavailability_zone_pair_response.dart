@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SAP Availability Zone Pair.
-class SAPAvailabilityZonePairResponse {
+class const SAPAvailabilityZonePairResponse({
   /// The zone A.
-  final pulumi.Input<double?>? zoneA;
+  final pulumi.Input<double?>? zoneA,
+
   /// The zone B.
-  final pulumi.Input<double?>? zoneB;
-
-  /// Creates a new [SAPAvailabilityZonePairResponse].
-  /// [zoneA] The zone A.
-  /// [zoneB] The zone B.
-  const SAPAvailabilityZonePairResponse({
-    this.zoneA,
-    this.zoneB,
-  });
-
+  final pulumi.Input<double?>? zoneB,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneA': ?zoneA,
-      'zoneB': ?zoneB,
-    };
+    return <String, dynamic>{'zoneA': ?zoneA, 'zoneB': ?zoneB};
   }
 
-  factory SAPAvailabilityZonePairResponse.fromMap(Map<String, dynamic> map) {
-    return SAPAvailabilityZonePairResponse(
-      zoneA: (() { final guardedValue = map['zoneA']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      zoneB: (() { final guardedValue = map['zoneB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      zoneA: pulumi.decodeOptionalInput(map['zoneA'], pulumi.decodeNumber),
+      zoneB: pulumi.decodeOptionalInput(map['zoneB'], pulumi.decodeNumber),
     );
   }
 }

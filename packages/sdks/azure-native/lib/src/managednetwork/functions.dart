@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_network_args.dart';
 import 'get_managed_network_group_args.dart';
 import 'get_managed_network_group_result.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetManagedNetworkResult> getManagedNetworkOutput(
   GetManagedNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetwork:getManagedNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetwork:getManagedNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedNetworkResult.fromMap);
 }
 
 /// The Get ManagedNetworkGroups operation gets a Managed Network Group specified by the resource group, Managed Network name, and group name
@@ -59,11 +62,13 @@ pulumi.Output<GetManagedNetworkGroupResult> getManagedNetworkGroupOutput(
   GetManagedNetworkGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetwork:getManagedNetworkGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedNetworkGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetwork:getManagedNetworkGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedNetworkGroupResult.fromMap);
 }
 
 /// The Get ManagedNetworkPeeringPolicies operation gets a Managed Network Peering Policy resource, specified by the  resource group, Managed Network name, and peering policy name
@@ -84,15 +89,18 @@ Future<GetManagedNetworkPeeringPolicyResult> getManagedNetworkPeeringPolicy(
   return GetManagedNetworkPeeringPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedNetworkPeeringPolicyResult> getManagedNetworkPeeringPolicyOutput(
+pulumi.Output<GetManagedNetworkPeeringPolicyResult>
+getManagedNetworkPeeringPolicyOutput(
   GetManagedNetworkPeeringPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetwork:getManagedNetworkPeeringPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedNetworkPeeringPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetwork:getManagedNetworkPeeringPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedNetworkPeeringPolicyResult.fromMap);
 }
 
 /// Get the specified scope assignment.
@@ -117,9 +125,11 @@ pulumi.Output<GetScopeAssignmentResult> getScopeAssignmentOutput(
   GetScopeAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managednetwork:getScopeAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managednetwork:getScopeAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeAssignmentResult.fromMap);
 }

@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkersCronTriggerSchedule {
-  final pulumi.Input<String> createdOn;
-  final pulumi.Input<String> cron;
-  final pulumi.Input<String> modifiedOn;
-
-  /// Creates a new [GetWorkersCronTriggerSchedule].
-  /// [createdOn] Required.
-  /// [cron] Required.
-  /// [modifiedOn] Required.
-  const GetWorkersCronTriggerSchedule({
-    required this.createdOn,
-    required this.cron,
-    required this.modifiedOn,
-  });
-
+class const GetWorkersCronTriggerSchedule({
+  required final pulumi.Input<String> createdOn,
+  required final pulumi.Input<String> cron,
+  required final pulumi.Input<String> modifiedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': createdOn,
@@ -25,11 +15,11 @@ class GetWorkersCronTriggerSchedule {
     };
   }
 
-  factory GetWorkersCronTriggerSchedule.fromMap(Map<String, dynamic> map) {
-    return GetWorkersCronTriggerSchedule(
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      cron: pulumi.Input.fromValue(map['cron'] as String),
-      modifiedOn: pulumi.Input.fromValue(map['modifiedOn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      cron: pulumi.decodeInput(map['cron'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeInput(map['modifiedOn'], pulumi.decodeString),
     );
   }
 }

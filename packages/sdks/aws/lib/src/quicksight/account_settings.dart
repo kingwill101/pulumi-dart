@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_settings_args.dart';
 import 'account_settings_state.dart';
 import 'account_settings_timeouts.dart';
@@ -191,10 +192,13 @@ import 'account_settings_timeouts.dart';
 class AccountSettings extends pulumi.CustomResource {
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Default namespace for this Amazon Web Services account. Currently, the default is `default`.
   late final pulumi.Output<String> defaultNamespace;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to prevent the Amazon QuickSight account from being deleted. If `true`, it does not allow the account to be deleted and results in an error message if a user tries to make a DeleteAccountSubscription request. If `false`, it will allow the account to be deleted.
   late final pulumi.Output<bool> terminationProtectionEnabled;
   late final pulumi.Output<AccountSettingsTimeouts?> timeouts;
@@ -208,16 +212,22 @@ class AccountSettings extends pulumi.CustomResource {
     AccountSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/accountSettings:AccountSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/accountSettings:AccountSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     defaultNamespace = registerOutput<String>('defaultNamespace');
     region = registerOutput<String>('region');
-    terminationProtectionEnabled = registerOutput<bool>('terminationProtectionEnabled');
-    timeouts = registerOutput<AccountSettingsTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terminationProtectionEnabled = registerOutput<bool>(
+      'terminationProtectionEnabled',
+    );
+    timeouts = registerOutput<AccountSettingsTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettingsTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AccountSettings] resource's state with the given [name] and [id].
@@ -239,16 +249,22 @@ class AccountSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/accountSettings:AccountSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/accountSettings:AccountSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     defaultNamespace = registerOutput<String>('defaultNamespace');
     region = registerOutput<String>('region');
-    terminationProtectionEnabled = registerOutput<bool>('terminationProtectionEnabled');
-    timeouts = registerOutput<AccountSettingsTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terminationProtectionEnabled = registerOutput<bool>(
+      'terminationProtectionEnabled',
+    );
+    timeouts = registerOutput<AccountSettingsTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettingsTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountSettings] resource.
@@ -263,7 +279,13 @@ class AccountSettings extends pulumi.CustomResource {
     awsAccountId = registerOutput<String>('awsAccountId');
     defaultNamespace = registerOutput<String>('defaultNamespace');
     region = registerOutput<String>('region');
-    terminationProtectionEnabled = registerOutput<bool>('terminationProtectionEnabled');
-    timeouts = registerOutput<AccountSettingsTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terminationProtectionEnabled = registerOutput<bool>(
+      'terminationProtectionEnabled',
+    );
+    timeouts = registerOutput<AccountSettingsTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettingsTimeouts.fromMap),
+    );
   }
 }

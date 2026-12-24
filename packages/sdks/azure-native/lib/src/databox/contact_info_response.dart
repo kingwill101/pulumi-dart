@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contact Info.
-class ContactInfoResponse {
+class const ContactInfoResponse({
   /// Contact name of the person.
-  final pulumi.Input<String> contactName;
+  required final pulumi.Input<String> contactName,
+
   /// Mobile number of the contact person.
-  final pulumi.Input<String?>? mobile;
+  final pulumi.Input<String?>? mobile,
+
   /// Phone number of the contact person.
-  final pulumi.Input<String> phone;
+  required final pulumi.Input<String> phone,
+
   /// Phone extension number of the contact person.
-  final pulumi.Input<String?>? phoneExtension;
-
-  /// Creates a new [ContactInfoResponse].
-  /// [contactName] Contact name of the person.
-  /// [mobile] Mobile number of the contact person.
-  /// [phone] Phone number of the contact person.
-  /// [phoneExtension] Phone extension number of the contact person.
-  const ContactInfoResponse({
-    required this.contactName,
-    this.mobile,
-    required this.phone,
-    this.phoneExtension,
-  });
-
+  final pulumi.Input<String?>? phoneExtension,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactName': contactName,
@@ -34,12 +25,15 @@ class ContactInfoResponse {
     };
   }
 
-  factory ContactInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ContactInfoResponse(
-      contactName: pulumi.Input.fromValue(map['contactName'] as String),
-      mobile: (() { final guardedValue = map['mobile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phone: pulumi.Input.fromValue(map['phone'] as String),
-      phoneExtension: (() { final guardedValue = map['phoneExtension']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactName: pulumi.decodeInput(map['contactName'], pulumi.decodeString),
+      mobile: pulumi.decodeOptionalInput(map['mobile'], pulumi.decodeString),
+      phone: pulumi.decodeInput(map['phone'], pulumi.decodeString),
+      phoneExtension: pulumi.decodeOptionalInput(
+        map['phoneExtension'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

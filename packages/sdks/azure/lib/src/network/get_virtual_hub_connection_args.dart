@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualHubConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_hub_connection_get_virtual_hub_connection_args_doc}
-class GetVirtualHubConnectionArgs {
+class const GetVirtualHubConnectionArgs({
   /// The name of the Connection which should be retrieved.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where the Virtual Hub Connection exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Virtual Hub where this Connection exists.
-  final pulumi.Input<String> virtualHubName;
-
-  /// Creates a new [GetVirtualHubConnectionArgs].
-  /// [name] The name of the Connection which should be retrieved.
-  /// [resourceGroupName] The Name of the Resource Group where the Virtual Hub Connection exists.
-  /// [virtualHubName] The name of the Virtual Hub where this Connection exists.
-  const GetVirtualHubConnectionArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.virtualHubName,
-  });
-
+  required final pulumi.Input<String> virtualHubName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetVirtualHubConnectionArgs {
     };
   }
 
-  factory GetVirtualHubConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualHubConnectionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualHubName: pulumi.Input.fromValue(map['virtualHubName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualHubName: pulumi.decodeInput(
+        map['virtualHubName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

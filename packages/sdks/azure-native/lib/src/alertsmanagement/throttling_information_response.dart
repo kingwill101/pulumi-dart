@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional throttling information for the alert rule.
-class ThrottlingInformationResponse {
+class const ThrottlingInformationResponse({
   /// The required duration (in ISO8601 format) to wait before notifying on the alert rule again. The time granularity must be in minutes and minimum value is 0 minutes
-  final pulumi.Input<String?>? duration;
-
-  /// Creates a new [ThrottlingInformationResponse].
-  /// [duration] The required duration (in ISO8601 format) to wait before notifying on the alert rule again. The time granularity must be in minutes and minimum value is 0 minutes
-  const ThrottlingInformationResponse({
-    this.duration,
-  });
-
+  final pulumi.Input<String?>? duration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'duration': ?duration,
-    };
+    return <String, dynamic>{'duration': ?duration};
   }
 
-  factory ThrottlingInformationResponse.fromMap(Map<String, dynamic> map) {
-    return ThrottlingInformationResponse(
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeOptionalInput(
+        map['duration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for UserPoolDomain.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_user_pool_domain_user_pool_domain_args_doc}
-class UserPoolDomainArgs {
+class const UserPoolDomainArgs({
   /// The ARN of an ISSUED ACM certificate in us-east-1 for a custom domain.
-  final pulumi.Input<String?>? certificateArn;
+  final pulumi.Input<String?>? certificateArn,
+
   /// For custom domains, this is the fully-qualified domain name, such as auth.example.com. For Amazon Cognito prefix domains, this is the prefix alone, such as auth.
-  final pulumi.Input<String> domain;
+  required final pulumi.Input<String> domain,
+
   /// A version number that indicates the state of managed login for your domain. Valid values: `1` for hosted UI (classic), `2` for the newer managed login with the branding designer.
-  final pulumi.Input<int?>? managedLoginVersion;
+  final pulumi.Input<int?>? managedLoginVersion,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The user pool ID.
-  final pulumi.Input<String> userPoolId;
-
-  /// Creates a new [UserPoolDomainArgs].
-  /// [certificateArn] The ARN of an ISSUED ACM certificate in us-east-1 for a custom domain.
-  /// [domain] For custom domains, this is the fully-qualified domain name, such as auth.example.com. For Amazon Cognito prefix domains, this is the prefix alone, such as auth.
-  /// [managedLoginVersion] A version number that indicates the state of managed login for your domain. Valid values: `1` for hosted UI (classic), `2` for the newer managed login with the branding designer.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [userPoolId] The user pool ID.
-  const UserPoolDomainArgs({
-    this.certificateArn,
-    required this.domain,
-    this.managedLoginVersion,
-    this.region,
-    required this.userPoolId,
-  });
-
+  required final pulumi.Input<String> userPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateArn': ?certificateArn,
@@ -42,13 +32,19 @@ class UserPoolDomainArgs {
     };
   }
 
-  factory UserPoolDomainArgs.fromMap(Map<String, dynamic> map) {
-    return UserPoolDomainArgs(
-      certificateArn: (() { final guardedValue = map['certificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-      managedLoginVersion: (() { final guardedValue = map['managedLoginVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userPoolId: pulumi.Input.fromValue(map['userPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeOptionalInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeInput(map['domain'], pulumi.decodeString),
+      managedLoginVersion: pulumi.decodeOptionalInput(
+        map['managedLoginVersion'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userPoolId: pulumi.decodeInput(map['userPoolId'], pulumi.decodeString),
     );
   }
 }

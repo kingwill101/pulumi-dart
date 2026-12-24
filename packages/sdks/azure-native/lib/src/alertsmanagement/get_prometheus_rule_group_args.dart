@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrometheusRuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_get_prometheus_rule_group_args_doc}
-class GetPrometheusRuleGroupArgs {
+class const GetPrometheusRuleGroupArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the rule group.
-  final pulumi.Input<String> ruleGroupName;
-
-  /// Creates a new [GetPrometheusRuleGroupArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleGroupName] The name of the rule group.
-  const GetPrometheusRuleGroupArgs({
-    required this.resourceGroupName,
-    required this.ruleGroupName,
-  });
-
+  required final pulumi.Input<String> ruleGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetPrometheusRuleGroupArgs {
     };
   }
 
-  factory GetPrometheusRuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrometheusRuleGroupArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleGroupName: pulumi.Input.fromValue(map['ruleGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleGroupName: pulumi.decodeInput(
+        map['ruleGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

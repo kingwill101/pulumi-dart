@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutonomousDatabaseBackups.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_autonomous_database_backups_get_autonomous_database_backups_args_doc}
-class GetAutonomousDatabaseBackupsArgs {
+class const GetAutonomousDatabaseBackupsArgs({
   /// The azureId of the Autonomous Database for which the backups will be listed.
-  final pulumi.Input<String> autonomousDatabaseId;
-
-  /// Creates a new [GetAutonomousDatabaseBackupsArgs].
-  /// [autonomousDatabaseId] The azureId of the Autonomous Database for which the backups will be listed.
-  const GetAutonomousDatabaseBackupsArgs({
-    required this.autonomousDatabaseId,
-  });
-
+  required final pulumi.Input<String> autonomousDatabaseId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'autonomousDatabaseId': autonomousDatabaseId,
-    };
+    return <String, dynamic>{'autonomousDatabaseId': autonomousDatabaseId};
   }
 
-  factory GetAutonomousDatabaseBackupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabaseBackupsArgs(
-      autonomousDatabaseId: pulumi.Input.fromValue(map['autonomousDatabaseId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autonomousDatabaseId: pulumi.decodeInput(
+        map['autonomousDatabaseId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

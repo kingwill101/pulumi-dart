@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of Arc Sql availability group database replica resource
-class SqlAvailabilityGroupDatabaseReplicaResourceProperties {
+class const SqlAvailabilityGroupDatabaseReplicaResourceProperties({
   /// the database name.
-  final pulumi.Input<String?>? databaseName;
-
-  /// Creates a new [SqlAvailabilityGroupDatabaseReplicaResourceProperties].
-  /// [databaseName] the database name.
-  const SqlAvailabilityGroupDatabaseReplicaResourceProperties({
-    this.databaseName,
-  });
-
+  final pulumi.Input<String?>? databaseName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'databaseName': ?databaseName,
-    };
+    return <String, dynamic>{'databaseName': ?databaseName};
   }
 
-  factory SqlAvailabilityGroupDatabaseReplicaResourceProperties.fromMap(Map<String, dynamic> map) {
-    return SqlAvailabilityGroupDatabaseReplicaResourceProperties(
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

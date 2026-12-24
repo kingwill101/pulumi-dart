@@ -1,62 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getWorkloadNetworkPortMirroring.
-class GetWorkloadNetworkPortMirroringResult {
+class const GetWorkloadNetworkPortMirroringResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Destination VM Group.
-  final String? destination;
+  final String? destination,
+
   /// Direction of port mirroring profile.
-  final String? direction;
+  final String? direction,
+
   /// Display name of the port mirroring profile.
-  final String? displayName;
+  final String? displayName,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The provisioning state
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// NSX revision number.
-  final double? revision;
+  final double? revision,
+
   /// Source VM Group.
-  final String? source;
+  final String? source,
+
   /// Port Mirroring Status.
-  final String? status;
+  final String? status,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetWorkloadNetworkPortMirroringResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [destination] Destination VM Group.
-  /// [direction] Direction of port mirroring profile.
-  /// [displayName] Display name of the port mirroring profile.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [name] The name of the resource
-  /// [provisioningState] The provisioning state
-  /// [revision] NSX revision number.
-  /// [source] Source VM Group.
-  /// [status] Port Mirroring Status.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetWorkloadNetworkPortMirroringResult({
-    this.azureApiVersion,
-    this.destination,
-    this.direction,
-    this.displayName,
-    this.id,
-    this.name,
-    this.provisioningState,
-    this.revision,
-    this.source,
-    this.status,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -74,20 +59,35 @@ class GetWorkloadNetworkPortMirroringResult {
     };
   }
 
-  factory GetWorkloadNetworkPortMirroringResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkPortMirroringResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      destination: pulumi.decodeOptional(
+        map['destination'],
+        pulumi.decodeString,
+      ),
+      direction: pulumi.decodeOptional(map['direction'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      revision: pulumi.decodeOptional(map['revision'], pulumi.decodeNumber),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

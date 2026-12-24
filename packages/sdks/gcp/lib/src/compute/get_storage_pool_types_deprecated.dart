@@ -2,45 +2,35 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStoragePoolTypesDeprecated {
+class const GetStoragePoolTypesDeprecated({
   /// (Output)
   /// An optional RFC3339 timestamp on or after which the state of this resource is intended to change to DELETED.
   /// This is only informational and the status will not change unless the client explicitly changes it.
-  final pulumi.Input<String> deleted;
+  required final pulumi.Input<String> deleted,
+
   /// (Output)
   /// An optional RFC3339 timestamp on or after which the state of this resource is intended to change to DEPRECATED.
   /// This is only informational and the status will not change unless the client explicitly changes it.
-  final pulumi.Input<String> deprecated;
+  required final pulumi.Input<String> deprecated,
+
   /// (Output)
   /// An optional RFC3339 timestamp on or after which the state of this resource is intended to change to OBSOLETE.
   /// This is only informational and the status will not change unless the client explicitly changes it.
-  final pulumi.Input<String> obsolete;
+  required final pulumi.Input<String> obsolete,
+
   /// (Output)
   /// The URL of the suggested replacement for a deprecated resource.
   /// The suggested replacement resource must be the same kind of resource as the deprecated resource.
-  final pulumi.Input<String> replacement;
+  required final pulumi.Input<String> replacement,
+
   /// (Output)
   /// The deprecation state of this resource. This can be ACTIVE, DEPRECATED, OBSOLETE, or DELETED.
   /// Operations which communicate the end of life date for an image, can use ACTIVE.
   /// Operations which create a new resource using a DEPRECATED resource will return successfully,
   /// but with a warning indicating the deprecated resource and recommending its replacement.
   /// Operations which use OBSOLETE or DELETED resources will be rejected and result in an error.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetStoragePoolTypesDeprecated].
-  /// [deleted] (Output)
-  /// [deprecated] (Output)
-  /// [obsolete] (Output)
-  /// [replacement] (Output)
-  /// [state] (Output)
-  const GetStoragePoolTypesDeprecated({
-    required this.deleted,
-    required this.deprecated,
-    required this.obsolete,
-    required this.replacement,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleted': deleted,
@@ -51,13 +41,13 @@ class GetStoragePoolTypesDeprecated {
     };
   }
 
-  factory GetStoragePoolTypesDeprecated.fromMap(Map<String, dynamic> map) {
-    return GetStoragePoolTypesDeprecated(
-      deleted: pulumi.Input.fromValue(map['deleted'] as String),
-      deprecated: pulumi.Input.fromValue(map['deprecated'] as String),
-      obsolete: pulumi.Input.fromValue(map['obsolete'] as String),
-      replacement: pulumi.Input.fromValue(map['replacement'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleted: pulumi.decodeInput(map['deleted'], pulumi.decodeString),
+      deprecated: pulumi.decodeInput(map['deprecated'], pulumi.decodeString),
+      obsolete: pulumi.decodeInput(map['obsolete'], pulumi.decodeString),
+      replacement: pulumi.decodeInput(map['replacement'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

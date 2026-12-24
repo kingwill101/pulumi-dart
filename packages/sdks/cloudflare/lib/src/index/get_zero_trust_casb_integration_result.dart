@@ -1,77 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_casb_integration_authorization_link.dart';
 import 'get_zero_trust_casb_integration_filter.dart';
 
 /// Result data returned by getZeroTrustCasbIntegration.
-class GetZeroTrustCasbIntegrationResult {
-  final String? accountId;
-  final Map<String, String>? application;
+class const GetZeroTrustCasbIntegrationResult({
+  final String? accountId,
+  final Map<String, String>? application,
+
   /// The integration's authentication method.
-  final Map<String, String>? authMethod;
+  final Map<String, String>? authMethod,
+
   /// Authorization link for the integration.
-  final GetZeroTrustCasbIntegrationAuthorizationLink? authorizationLink;
+  final GetZeroTrustCasbIntegrationAuthorizationLink? authorizationLink,
+
   /// When the integration was created.
-  final String? created;
+  final String? created,
+
   /// Credentials expiry time.
-  final String? credentialsExpiry;
+  final String? credentialsExpiry,
+
   /// DLP Profiles enabled for the integration.
-  final List<String>? dlpProfiles;
-  final GetZeroTrustCasbIntegrationFilter? filter;
+  final List<String>? dlpProfiles,
+  final GetZeroTrustCasbIntegrationFilter? filter,
+
   /// Health details with remediation hints.
-  final List<Map<String, String>>? healthDetails;
+  final List<Map<String, String>>? healthDetails,
+
   /// Integration ID to look up. Exactly one of `id` or `filter` must be configured.
-  final String? id;
+  final String? id,
+
   /// Whether the user paused the integration.
-  final bool? isPaused;
+  final bool? isPaused,
+
   /// Last time the integration was hydrated.
-  final String? lastHydrated;
+  final String? lastHydrated,
+
   /// Name of the integration.
-  final String? name;
+  final String? name,
+
   /// Integration status.
-  final String? status;
+  final String? status,
+
   /// When the integration was last updated.
-  final String? updated;
+  final String? updated,
+
   /// Use cases enabled for the integration.
-  final List<Map<String, String>>? useCases;
-
-  /// Creates a new [GetZeroTrustCasbIntegrationResult].
-  /// [accountId] Optional.
-  /// [application] Optional.
-  /// [authMethod] The integration's authentication method.
-  /// [authorizationLink] Authorization link for the integration.
-  /// [created] When the integration was created.
-  /// [credentialsExpiry] Credentials expiry time.
-  /// [dlpProfiles] DLP Profiles enabled for the integration.
-  /// [filter] Optional.
-  /// [healthDetails] Health details with remediation hints.
-  /// [id] Integration ID to look up. Exactly one of `id` or `filter` must be configured.
-  /// [isPaused] Whether the user paused the integration.
-  /// [lastHydrated] Last time the integration was hydrated.
-  /// [name] Name of the integration.
-  /// [status] Integration status.
-  /// [updated] When the integration was last updated.
-  /// [useCases] Use cases enabled for the integration.
-  const GetZeroTrustCasbIntegrationResult({
-    this.accountId,
-    this.application,
-    this.authMethod,
-    this.authorizationLink,
-    this.created,
-    this.credentialsExpiry,
-    this.dlpProfiles,
-    this.filter,
-    this.healthDetails,
-    this.id,
-    this.isPaused,
-    this.lastHydrated,
-    this.name,
-    this.status,
-    this.updated,
-    this.useCases,
-  });
-
+  final List<Map<String, String>>? useCases,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -93,24 +71,57 @@ class GetZeroTrustCasbIntegrationResult {
     };
   }
 
-  factory GetZeroTrustCasbIntegrationResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCasbIntegrationResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      application: (() { final guardedValue = map['application']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      authMethod: (() { final guardedValue = map['authMethod']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      authorizationLink: (() { final guardedValue = map['authorizationLink']; if (guardedValue == null) return null; return GetZeroTrustCasbIntegrationAuthorizationLink.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentialsExpiry: (() { final guardedValue = map['credentialsExpiry']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dlpProfiles: (() { final guardedValue = map['dlpProfiles']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustCasbIntegrationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      healthDetails: (() { final guardedValue = map['healthDetails']; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isPaused: (() { final guardedValue = map['isPaused']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      lastHydrated: (() { final guardedValue = map['lastHydrated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      useCases: (() { final guardedValue = map['useCases']; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      application: pulumi.decodeOptional(
+        map['application'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authMethod: pulumi.decodeOptional(
+        map['authMethod'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authorizationLink: pulumi.decodeNullableObject(
+        map['authorizationLink'],
+        GetZeroTrustCasbIntegrationAuthorizationLink.fromMap,
+      ),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      credentialsExpiry: pulumi.decodeOptional(
+        map['credentialsExpiry'],
+        pulumi.decodeString,
+      ),
+      dlpProfiles: pulumi.decodeOptional(
+        map['dlpProfiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustCasbIntegrationFilter.fromMap,
+      ),
+      healthDetails: pulumi.decodeOptional(
+        map['healthDetails'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isPaused: pulumi.decodeOptional(map['isPaused'], pulumi.decodeBool),
+      lastHydrated: pulumi.decodeOptional(
+        map['lastHydrated'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      updated: pulumi.decodeOptional(map['updated'], pulumi.decodeString),
+      useCases: pulumi.decodeOptional(
+        map['useCases'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

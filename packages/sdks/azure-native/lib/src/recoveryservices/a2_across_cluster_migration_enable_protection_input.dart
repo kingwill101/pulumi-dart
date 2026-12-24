@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A2A Cross-Cluster Migration enable protection input.
-class A2ACrossClusterMigrationEnableProtectionInput {
+class const A2ACrossClusterMigrationEnableProtectionInput({
   /// The fabric specific object Id of the virtual machine.
-  final pulumi.Input<String?>? fabricObjectId;
+  final pulumi.Input<String?>? fabricObjectId,
+
   /// The class type.
   /// Expected value is 'A2ACrossClusterMigration'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The recovery container Id.
-  final pulumi.Input<String?>? recoveryContainerId;
-
-  /// Creates a new [A2ACrossClusterMigrationEnableProtectionInput].
-  /// [fabricObjectId] The fabric specific object Id of the virtual machine.
-  /// [instanceType] The class type.
-  /// [recoveryContainerId] The recovery container Id.
-  const A2ACrossClusterMigrationEnableProtectionInput({
-    this.fabricObjectId,
-    required this.instanceType,
-    this.recoveryContainerId,
-  });
-
+  final pulumi.Input<String?>? recoveryContainerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricObjectId': ?fabricObjectId,
@@ -30,11 +22,20 @@ class A2ACrossClusterMigrationEnableProtectionInput {
     };
   }
 
-  factory A2ACrossClusterMigrationEnableProtectionInput.fromMap(Map<String, dynamic> map) {
-    return A2ACrossClusterMigrationEnableProtectionInput(
-      fabricObjectId: (() { final guardedValue = map['fabricObjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      recoveryContainerId: (() { final guardedValue = map['recoveryContainerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricObjectId: pulumi.decodeOptionalInput(
+        map['fabricObjectId'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      recoveryContainerId: pulumi.decodeOptionalInput(
+        map['recoveryContainerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

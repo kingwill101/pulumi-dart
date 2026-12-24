@@ -1,27 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_table_open_table_format_input_iceberg_input.dart';
 
-class CatalogTableOpenTableFormatInput {
+class const CatalogTableOpenTableFormatInput({
   /// Configuration block for iceberg table config. See `icebergInput` below.
-  final pulumi.Input<CatalogTableOpenTableFormatInputIcebergInput> icebergInput;
-
-  /// Creates a new [CatalogTableOpenTableFormatInput].
-  /// [icebergInput] Configuration block for iceberg table config. See `icebergInput` below.
-  const CatalogTableOpenTableFormatInput({
-    required this.icebergInput,
-  });
-
+  required final pulumi.Input<CatalogTableOpenTableFormatInputIcebergInput>
+  icebergInput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'icebergInput': pulumi.Input.mapInputValue<CatalogTableOpenTableFormatInputIcebergInput, Map<String, dynamic>>(icebergInput, (value) => value.toMap()),
+      'icebergInput':
+          pulumi.Input.mapInputValue<
+            CatalogTableOpenTableFormatInputIcebergInput,
+            Map<String, dynamic>
+          >(icebergInput, (value) => value.toMap()),
     };
   }
 
-  factory CatalogTableOpenTableFormatInput.fromMap(Map<String, dynamic> map) {
-    return CatalogTableOpenTableFormatInput(
-      icebergInput: pulumi.Input.fromValue(CatalogTableOpenTableFormatInputIcebergInput.fromMap((map['icebergInput']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      icebergInput: pulumi.decodeObjectInput(
+        map['icebergInput'],
+        CatalogTableOpenTableFormatInputIcebergInput.fromMap,
+      ),
     );
   }
 }

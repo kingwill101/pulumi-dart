@@ -1,33 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_services_type_list_response.dart';
 
 /// Result data returned by listLocalRulestackSecurityServices.
-class ListLocalRulestackSecurityServicesResult {
+class const ListLocalRulestackSecurityServicesResult({
   /// next link
-  final String? nextLink;
+  final String? nextLink,
+
   /// response value
-  final SecurityServicesTypeListResponse? value;
-
-  /// Creates a new [ListLocalRulestackSecurityServicesResult].
-  /// [nextLink] next link
-  /// [value] response value
-  const ListLocalRulestackSecurityServicesResult({
-    this.nextLink,
-    this.value,
-  });
-
+  final SecurityServicesTypeListResponse? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nextLink': ?nextLink,
-      'value': ?value?.toMap(),
-    };
+    return <String, dynamic>{'nextLink': ?nextLink, 'value': ?value?.toMap()};
   }
 
-  factory ListLocalRulestackSecurityServicesResult.fromMap(Map<String, dynamic> map) {
-    return ListLocalRulestackSecurityServicesResult(
-      nextLink: (() { final guardedValue = map['nextLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return SecurityServicesTypeListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextLink: pulumi.decodeOptional(map['nextLink'], pulumi.decodeString),
+      value: pulumi.decodeNullableObject(
+        map['value'],
+        SecurityServicesTypeListResponse.fromMap,
+      ),
     );
   }
 }

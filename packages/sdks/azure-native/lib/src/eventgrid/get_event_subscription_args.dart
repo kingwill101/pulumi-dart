@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEventSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_event_subscription_args_doc}
-class GetEventSubscriptionArgs {
+class const GetEventSubscriptionArgs({
   /// Name of the event subscription to be found.
-  final pulumi.Input<String> eventSubscriptionName;
+  required final pulumi.Input<String> eventSubscriptionName,
+
   /// The scope of the event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetEventSubscriptionArgs].
-  /// [eventSubscriptionName] Name of the event subscription to be found.
-  /// [scope] The scope of the event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.
-  const GetEventSubscriptionArgs({
-    required this.eventSubscriptionName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventSubscriptionName': eventSubscriptionName,
@@ -27,10 +20,13 @@ class GetEventSubscriptionArgs {
     };
   }
 
-  factory GetEventSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEventSubscriptionArgs(
-      eventSubscriptionName: pulumi.Input.fromValue(map['eventSubscriptionName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventSubscriptionName: pulumi.decodeInput(
+        map['eventSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

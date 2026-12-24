@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPostgresInstance.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_postgres_instance_args_doc}
-class GetPostgresInstanceArgs {
+class const GetPostgresInstanceArgs({
   /// Name of Postgres Instance
-  final pulumi.Input<String> postgresInstanceName;
+  required final pulumi.Input<String> postgresInstanceName,
+
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPostgresInstanceArgs].
-  /// [postgresInstanceName] Name of Postgres Instance
-  /// [resourceGroupName] The name of the Azure resource group
-  const GetPostgresInstanceArgs({
-    required this.postgresInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'postgresInstanceName': postgresInstanceName,
@@ -27,10 +20,16 @@ class GetPostgresInstanceArgs {
     };
   }
 
-  factory GetPostgresInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetPostgresInstanceArgs(
-      postgresInstanceName: pulumi.Input.fromValue(map['postgresInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      postgresInstanceName: pulumi.decodeInput(
+        map['postgresInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

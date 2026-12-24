@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PageRuleActionsCacheKeyFieldsHeader {
-  final pulumi.Input<List<String>?>? checkPresences;
-  final pulumi.Input<List<String>?>? excludes;
-  final pulumi.Input<List<String>?>? includes;
-
-  /// Creates a new [PageRuleActionsCacheKeyFieldsHeader].
-  /// [checkPresences] Optional.
-  /// [excludes] Optional.
-  /// [includes] Optional.
-  const PageRuleActionsCacheKeyFieldsHeader({
-    this.checkPresences,
-    this.excludes,
-    this.includes,
-  });
-
+class const PageRuleActionsCacheKeyFieldsHeader({
+  final pulumi.Input<List<String>?>? checkPresences,
+  final pulumi.Input<List<String>?>? excludes,
+  final pulumi.Input<List<String>?>? includes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkPresences': ?checkPresences,
@@ -25,11 +15,20 @@ class PageRuleActionsCacheKeyFieldsHeader {
     };
   }
 
-  factory PageRuleActionsCacheKeyFieldsHeader.fromMap(Map<String, dynamic> map) {
-    return PageRuleActionsCacheKeyFieldsHeader(
-      checkPresences: (() { final guardedValue = map['checkPresences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      excludes: (() { final guardedValue = map['excludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includes: (() { final guardedValue = map['includes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkPresences: pulumi.decodeOptionalInput(
+        map['checkPresences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludes: pulumi.decodeOptionalInput(
+        map['excludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includes: pulumi.decodeOptionalInput(
+        map['includes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

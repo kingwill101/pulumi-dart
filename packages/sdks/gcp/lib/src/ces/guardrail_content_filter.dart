@@ -2,36 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailContentFilter {
+class const GuardrailContentFilter({
   /// List of banned phrases. Applies to both user inputs and agent responses.
-  final pulumi.Input<List<String>?>? bannedContents;
+  final pulumi.Input<List<String>?>? bannedContents,
+
   /// List of banned phrases. Applies only to agent responses.
-  final pulumi.Input<List<String>?>? bannedContentsInAgentResponses;
+  final pulumi.Input<List<String>?>? bannedContentsInAgentResponses,
+
   /// List of banned phrases. Applies only to user inputs.
-  final pulumi.Input<List<String>?>? bannedContentsInUserInputs;
+  final pulumi.Input<List<String>?>? bannedContentsInUserInputs,
+
   /// If true, diacritics are ignored during matching.
-  final pulumi.Input<bool?>? disregardDiacritics;
+  final pulumi.Input<bool?>? disregardDiacritics,
+
   /// Match type for the content filter.
   /// Possible values:
   /// SIMPLE_STRING_MATCH
   /// WORD_BOUNDARY_STRING_MATCH
   /// REGEXP_MATCH
-  final pulumi.Input<String> matchType;
-
-  /// Creates a new [GuardrailContentFilter].
-  /// [bannedContents] List of banned phrases. Applies to both user inputs and agent responses.
-  /// [bannedContentsInAgentResponses] List of banned phrases. Applies only to agent responses.
-  /// [bannedContentsInUserInputs] List of banned phrases. Applies only to user inputs.
-  /// [disregardDiacritics] If true, diacritics are ignored during matching.
-  /// [matchType] Match type for the content filter.
-  const GuardrailContentFilter({
-    this.bannedContents,
-    this.bannedContentsInAgentResponses,
-    this.bannedContentsInUserInputs,
-    this.disregardDiacritics,
-    required this.matchType,
-  });
-
+  required final pulumi.Input<String> matchType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bannedContents': ?bannedContents,
@@ -42,13 +32,25 @@ class GuardrailContentFilter {
     };
   }
 
-  factory GuardrailContentFilter.fromMap(Map<String, dynamic> map) {
-    return GuardrailContentFilter(
-      bannedContents: (() { final guardedValue = map['bannedContents']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      bannedContentsInAgentResponses: (() { final guardedValue = map['bannedContentsInAgentResponses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      bannedContentsInUserInputs: (() { final guardedValue = map['bannedContentsInUserInputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      disregardDiacritics: (() { final guardedValue = map['disregardDiacritics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      matchType: pulumi.Input.fromValue(map['matchType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bannedContents: pulumi.decodeOptionalInput(
+        map['bannedContents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      bannedContentsInAgentResponses: pulumi.decodeOptionalInput(
+        map['bannedContentsInAgentResponses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      bannedContentsInUserInputs: pulumi.decodeOptionalInput(
+        map['bannedContentsInUserInputs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      disregardDiacritics: pulumi.decodeOptionalInput(
+        map['disregardDiacritics'],
+        pulumi.decodeBool,
+      ),
+      matchType: pulumi.decodeInput(map['matchType'], pulumi.decodeString),
     );
   }
 }

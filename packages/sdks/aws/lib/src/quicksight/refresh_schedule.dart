@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'refresh_schedule_args.dart';
 import 'refresh_schedule_schedule.dart';
 import 'refresh_schedule_state.dart';
@@ -560,14 +561,19 @@ import 'refresh_schedule_state.dart';
 class RefreshSchedule extends pulumi.CustomResource {
   /// ARN of the refresh schedule.
   late final pulumi.Output<String> arn;
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// ID of the dataset.
   late final pulumi.Output<String> dataSetId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// [Refresh schedule](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_RefreshSchedule.html) configuration. See `schedule` Block.
   late final pulumi.Output<RefreshScheduleSchedule> schedule;
+
   /// ID of the refresh schedule.
   ///
   /// The following arguments are optional:
@@ -582,16 +588,20 @@ class RefreshSchedule extends pulumi.CustomResource {
     RefreshScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/refreshSchedule:RefreshSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/refreshSchedule:RefreshSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     dataSetId = registerOutput<String>('dataSetId');
     region = registerOutput<String>('region');
-    schedule = registerOutput<RefreshScheduleSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RefreshScheduleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<RefreshScheduleSchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RefreshScheduleSchedule.fromMap),
+    );
     scheduleId = registerOutput<String>('scheduleId');
   }
 
@@ -614,16 +624,20 @@ class RefreshSchedule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/refreshSchedule:RefreshSchedule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/refreshSchedule:RefreshSchedule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsAccountId = registerOutput<String>('awsAccountId');
     dataSetId = registerOutput<String>('dataSetId');
     region = registerOutput<String>('region');
-    schedule = registerOutput<RefreshScheduleSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RefreshScheduleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<RefreshScheduleSchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RefreshScheduleSchedule.fromMap),
+    );
     scheduleId = registerOutput<String>('scheduleId');
   }
 
@@ -640,7 +654,11 @@ class RefreshSchedule extends pulumi.CustomResource {
     awsAccountId = registerOutput<String>('awsAccountId');
     dataSetId = registerOutput<String>('dataSetId');
     region = registerOutput<String>('region');
-    schedule = registerOutput<RefreshScheduleSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RefreshScheduleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<RefreshScheduleSchedule>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RefreshScheduleSchedule.fromMap),
+    );
     scheduleId = registerOutput<String>('scheduleId');
   }
 }

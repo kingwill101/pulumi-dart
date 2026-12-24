@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput {
+class const AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput({
   /// MIME type of the transform output.
-  final pulumi.Input<String?>? accept;
+  final pulumi.Input<String?>? accept,
+
   /// Method used to assemble the transform output. Allowed values are: `None` and `Line`.
-  final pulumi.Input<String?>? assembleWith;
+  final pulumi.Input<String?>? assembleWith,
+
   /// KMS key ID used to encrypt transform output.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// S3 or HTTPS URI where transform output is stored.
-  final pulumi.Input<String> s3OutputPath;
-
-  /// Creates a new [AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput].
-  /// [accept] MIME type of the transform output.
-  /// [assembleWith] Method used to assemble the transform output. Allowed values are: `None` and `Line`.
-  /// [kmsKeyId] KMS key ID used to encrypt transform output.
-  /// [s3OutputPath] S3 or HTTPS URI where transform output is stored.
-  const AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput({
-    this.accept,
-    this.assembleWith,
-    this.kmsKeyId,
-    required this.s3OutputPath,
-  });
-
+  required final pulumi.Input<String> s3OutputPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accept': ?accept,
@@ -33,12 +24,21 @@ class AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTr
     };
   }
 
-  factory AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput.fromMap(Map<String, dynamic> map) {
-    return AlgorithmValidationSpecificationValidationProfilesTransformJobDefinitionTransformOutput(
-      accept: (() { final guardedValue = map['accept']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      assembleWith: (() { final guardedValue = map['assembleWith']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3OutputPath: pulumi.Input.fromValue(map['s3OutputPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accept: pulumi.decodeOptionalInput(map['accept'], pulumi.decodeString),
+      assembleWith: pulumi.decodeOptionalInput(
+        map['assembleWith'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      s3OutputPath: pulumi.decodeInput(
+        map['s3OutputPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

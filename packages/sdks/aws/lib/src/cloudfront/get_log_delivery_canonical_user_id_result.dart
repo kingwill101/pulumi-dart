@@ -1,31 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLogDeliveryCanonicalUserId.
-class GetLogDeliveryCanonicalUserIdResult {
+class const GetLogDeliveryCanonicalUserIdResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-
-  /// Creates a new [GetLogDeliveryCanonicalUserIdResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  const GetLogDeliveryCanonicalUserIdResult({
-    this.id,
-    this.region,
-  });
-
+  final String? id,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'region': ?region,
-    };
+    return <String, dynamic>{'id': ?id, 'region': ?region};
   }
 
-  factory GetLogDeliveryCanonicalUserIdResult.fromMap(Map<String, dynamic> map) {
-    return GetLogDeliveryCanonicalUserIdResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

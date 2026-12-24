@@ -2,45 +2,45 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse {
-  final pulumi.Input<double> autoDeployConfidenceThreshold;
-  final pulumi.Input<int> autoDeployExpirationSec;
-  final pulumi.Input<double> autoDeployImpactedBaselineThreshold;
-  final pulumi.Input<double> autoDeployLoadThreshold;
+class const SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse({
+  required final pulumi.Input<double> autoDeployConfidenceThreshold,
+  required final pulumi.Input<int> autoDeployExpirationSec,
+  required final pulumi.Input<double> autoDeployImpactedBaselineThreshold,
+  required final pulumi.Input<double> autoDeployLoadThreshold,
+
   /// The name must be 1-63 characters long, and comply with RFC1035. The name must be unique within the security policy.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse].
-  /// [autoDeployConfidenceThreshold] Required.
-  /// [autoDeployExpirationSec] Required.
-  /// [autoDeployImpactedBaselineThreshold] Required.
-  /// [autoDeployLoadThreshold] Required.
-  /// [name] The name must be 1-63 characters long, and comply with RFC1035. The name must be unique within the security policy.
-  const SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse({
-    required this.autoDeployConfidenceThreshold,
-    required this.autoDeployExpirationSec,
-    required this.autoDeployImpactedBaselineThreshold,
-    required this.autoDeployLoadThreshold,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoDeployConfidenceThreshold': autoDeployConfidenceThreshold,
       'autoDeployExpirationSec': autoDeployExpirationSec,
-      'autoDeployImpactedBaselineThreshold': autoDeployImpactedBaselineThreshold,
+      'autoDeployImpactedBaselineThreshold':
+          autoDeployImpactedBaselineThreshold,
       'autoDeployLoadThreshold': autoDeployLoadThreshold,
       'name': name,
     };
   }
 
-  factory SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigResponse(
-      autoDeployConfidenceThreshold: pulumi.Input.fromValue((map['autoDeployConfidenceThreshold'] as num).toDouble()),
-      autoDeployExpirationSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['autoDeployExpirationSec'])),
-      autoDeployImpactedBaselineThreshold: pulumi.Input.fromValue((map['autoDeployImpactedBaselineThreshold'] as num).toDouble()),
-      autoDeployLoadThreshold: pulumi.Input.fromValue((map['autoDeployLoadThreshold'] as num).toDouble()),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoDeployConfidenceThreshold: pulumi.decodeInput(
+        map['autoDeployConfidenceThreshold'],
+        pulumi.decodeNumber,
+      ),
+      autoDeployExpirationSec: pulumi.decodeInput(
+        map['autoDeployExpirationSec'],
+        pulumi.decodeInt,
+      ),
+      autoDeployImpactedBaselineThreshold: pulumi.decodeInput(
+        map['autoDeployImpactedBaselineThreshold'],
+        pulumi.decodeNumber,
+      ),
+      autoDeployLoadThreshold: pulumi.decodeInput(
+        map['autoDeployLoadThreshold'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

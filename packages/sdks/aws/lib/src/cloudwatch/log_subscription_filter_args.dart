@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LogSubscriptionFilter.
 /// {@endtemplate}
 /// {@macro pulumi_cloudwatch_log_subscription_filter_log_subscription_filter_args_doc}
-class LogSubscriptionFilterArgs {
+class const LogSubscriptionFilterArgs({
   /// Boolean to indicate whether to apply the subscription filter on the transformed version of the log events instead of the original ingested log events. Defaults to `false`. Valid only for log groups that have an active log transformer.
-  final pulumi.Input<bool?>? applyOnTransformedLogs;
+  final pulumi.Input<bool?>? applyOnTransformedLogs,
+
   /// ARN of the destination to deliver matching log events to. Kinesis stream or Lambda function ARN.
-  final pulumi.Input<String> destinationArn;
+  required final pulumi.Input<String> destinationArn,
+
   /// Method used to distribute log data to the destination. By default log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis stream. Valid values are "Random" and "ByLogStream".
-  final pulumi.Input<String?>? distribution;
+  final pulumi.Input<String?>? distribution,
+
   /// List of system fields to include in the log events sent to the subscription destination. These fields provide source information for centralized log data in the forwarded payload. Valid values: `"@aws.account"`, `"@aws.region"`, `"@source.log"`. To remove this argument after it has been set, specify an empty list `[]` explicitly to avoid perpetual differences.
-  final pulumi.Input<List<String>?>? emitSystemFields;
+  final pulumi.Input<List<String>?>? emitSystemFields,
+
   /// Valid CloudWatch Logs filter pattern for subscribing to a filtered stream of log events. Use empty string `""` to match everything. For more information, see the [Amazon CloudWatch Logs User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
-  final pulumi.Input<String> filterPattern;
+  required final pulumi.Input<String> filterPattern,
+
   /// Name of the log group to associate the subscription filter with.
-  final pulumi.Input<dynamic> logGroup;
+  required final pulumi.Input<dynamic> logGroup,
+
   /// Name for the subscription filter.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. If you use Lambda as a destination, you should skip this argument and use `aws.lambda.Permission` resource for granting access from CloudWatch logs to the destination Lambda function.
-  final pulumi.Input<String?>? roleArn;
-
-  /// Creates a new [LogSubscriptionFilterArgs].
-  /// [applyOnTransformedLogs] Boolean to indicate whether to apply the subscription filter on the transformed version of the log events instead of the original ingested log events. Defaults to `false`. Valid only for log groups that have an active log transformer.
-  /// [destinationArn] ARN of the destination to deliver matching log events to. Kinesis stream or Lambda function ARN.
-  /// [distribution] Method used to distribute log data to the destination. By default log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis stream. Valid values are "Random" and "ByLogStream".
-  /// [emitSystemFields] List of system fields to include in the log events sent to the subscription destination. These fields provide source information for centralized log data in the forwarded payload. Valid values: `"@aws.account"`, `"@aws.region"`, `"@source.log"`. To remove this argument after it has been set, specify an empty list `[]` explicitly to avoid perpetual differences.
-  /// [filterPattern] Valid CloudWatch Logs filter pattern for subscribing to a filtered stream of log events. Use empty string `""` to match everything. For more information, see the [Amazon CloudWatch Logs User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
-  /// [logGroup] Name of the log group to associate the subscription filter with.
-  /// [name] Name for the subscription filter.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. If you use Lambda as a destination, you should skip this argument and use `aws.lambda.Permission` resource for granting access from CloudWatch logs to the destination Lambda function.
-  const LogSubscriptionFilterArgs({
-    this.applyOnTransformedLogs,
-    required this.destinationArn,
-    this.distribution,
-    this.emitSystemFields,
-    required this.filterPattern,
-    required this.logGroup,
-    this.name,
-    this.region,
-    this.roleArn,
-  });
-
+  final pulumi.Input<String?>? roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applyOnTransformedLogs': ?applyOnTransformedLogs,
@@ -62,17 +48,32 @@ class LogSubscriptionFilterArgs {
     };
   }
 
-  factory LogSubscriptionFilterArgs.fromMap(Map<String, dynamic> map) {
-    return LogSubscriptionFilterArgs(
-      applyOnTransformedLogs: (() { final guardedValue = map['applyOnTransformedLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      destinationArn: pulumi.Input.fromValue(map['destinationArn'] as String),
-      distribution: (() { final guardedValue = map['distribution']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emitSystemFields: (() { final guardedValue = map['emitSystemFields']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      filterPattern: pulumi.Input.fromValue(map['filterPattern'] as String),
-      logGroup: pulumi.Input.fromValue(map['logGroup']),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applyOnTransformedLogs: pulumi.decodeOptionalInput(
+        map['applyOnTransformedLogs'],
+        pulumi.decodeBool,
+      ),
+      destinationArn: pulumi.decodeInput(
+        map['destinationArn'],
+        pulumi.decodeString,
+      ),
+      distribution: pulumi.decodeOptionalInput(
+        map['distribution'],
+        pulumi.decodeString,
+      ),
+      emitSystemFields: pulumi.decodeOptionalInput(
+        map['emitSystemFields'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterPattern: pulumi.decodeInput(
+        map['filterPattern'],
+        pulumi.decodeString,
+      ),
+      logGroup: pulumi.decodeInput(map['logGroup'], (value) => value),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

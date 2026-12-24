@@ -6,52 +6,37 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Webhook.
 /// {@endtemplate}
 /// {@macro pulumi_appcomplianceautomation_webhook_args_doc}
-class WebhookArgs {
+class const WebhookArgs({
   /// content type
-  final pulumi.Input<dynamic>? contentType;
+  final pulumi.Input<dynamic>? contentType,
+
   /// whether to enable ssl verification
-  final pulumi.Input<dynamic>? enableSslVerification;
+  final pulumi.Input<dynamic>? enableSslVerification,
+
   /// under which event notification should be sent.
-  final pulumi.Input<List<dynamic>?>? events;
+  final pulumi.Input<List<dynamic>?>? events,
+
   /// webhook payload url
-  final pulumi.Input<String?>? payloadUrl;
+  final pulumi.Input<String?>? payloadUrl,
+
   /// Report Name.
-  final pulumi.Input<String> reportName;
+  required final pulumi.Input<String> reportName,
+
   /// whether to send notification under any event.
-  final pulumi.Input<dynamic>? sendAllEvents;
+  final pulumi.Input<dynamic>? sendAllEvents,
+
   /// Webhook status.
-  final pulumi.Input<dynamic>? status;
+  final pulumi.Input<dynamic>? status,
+
   /// whether to update webhookKey.
-  final pulumi.Input<dynamic>? updateWebhookKey;
+  final pulumi.Input<dynamic>? updateWebhookKey,
+
   /// webhook secret token. If not set, this field value is null; otherwise, please set a string value.
-  final pulumi.Input<String?>? webhookKey;
+  final pulumi.Input<String?>? webhookKey,
+
   /// Webhook Name.
-  final pulumi.Input<String?>? webhookName;
-
-  /// Creates a new [WebhookArgs].
-  /// [contentType] content type
-  /// [enableSslVerification] whether to enable ssl verification
-  /// [events] under which event notification should be sent.
-  /// [payloadUrl] webhook payload url
-  /// [reportName] Report Name.
-  /// [sendAllEvents] whether to send notification under any event.
-  /// [status] Webhook status.
-  /// [updateWebhookKey] whether to update webhookKey.
-  /// [webhookKey] webhook secret token. If not set, this field value is null; otherwise, please set a string value.
-  /// [webhookName] Webhook Name.
-  const WebhookArgs({
-    this.contentType,
-    this.enableSslVerification,
-    this.events,
-    this.payloadUrl,
-    required this.reportName,
-    this.sendAllEvents,
-    this.status,
-    this.updateWebhookKey,
-    this.webhookKey,
-    this.webhookName,
-  });
-
+  final pulumi.Input<String?>? webhookName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': ?contentType,
@@ -67,18 +52,42 @@ class WebhookArgs {
     };
   }
 
-  factory WebhookArgs.fromMap(Map<String, dynamic> map) {
-    return WebhookArgs(
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enableSslVerification: (() { final guardedValue = map['enableSslVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      events: (() { final guardedValue = map['events']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      payloadUrl: (() { final guardedValue = map['payloadUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
-      sendAllEvents: (() { final guardedValue = map['sendAllEvents']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      updateWebhookKey: (() { final guardedValue = map['updateWebhookKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      webhookKey: (() { final guardedValue = map['webhookKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webhookName: (() { final guardedValue = map['webhookName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        (value) => value,
+      ),
+      enableSslVerification: pulumi.decodeOptionalInput(
+        map['enableSslVerification'],
+        (value) => value,
+      ),
+      events: pulumi.decodeOptionalInput(
+        map['events'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      payloadUrl: pulumi.decodeOptionalInput(
+        map['payloadUrl'],
+        pulumi.decodeString,
+      ),
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
+      sendAllEvents: pulumi.decodeOptionalInput(
+        map['sendAllEvents'],
+        (value) => value,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
+      updateWebhookKey: pulumi.decodeOptionalInput(
+        map['updateWebhookKey'],
+        (value) => value,
+      ),
+      webhookKey: pulumi.decodeOptionalInput(
+        map['webhookKey'],
+        pulumi.decodeString,
+      ),
+      webhookName: pulumi.decodeOptionalInput(
+        map['webhookName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

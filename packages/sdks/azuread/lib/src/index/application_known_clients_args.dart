@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationKnownClients.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_known_clients_application_known_clients_args_doc}
-class ApplicationKnownClientsArgs {
+class const ApplicationKnownClientsArgs({
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// A set of client IDs for the known applications.
-  final pulumi.Input<List<String>> knownClientIds;
-
-  /// Creates a new [ApplicationKnownClientsArgs].
-  /// [applicationId] The resource ID of the application registration. Changing this forces a new resource to be created.
-  /// [knownClientIds] A set of client IDs for the known applications.
-  const ApplicationKnownClientsArgs({
-    required this.applicationId,
-    required this.knownClientIds,
-  });
-
+  required final pulumi.Input<List<String>> knownClientIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -27,10 +20,16 @@ class ApplicationKnownClientsArgs {
     };
   }
 
-  factory ApplicationKnownClientsArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationKnownClientsArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      knownClientIds: pulumi.Input.fromValue((map['knownClientIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      knownClientIds: pulumi.decodeInput(
+        map['knownClientIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

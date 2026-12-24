@@ -1,63 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLocalRulestack.
-class GetLocalRulestackResult {
+class const GetLocalRulestackResult({
   /// The Anti-Spyware setting used by the Palo Alto Networks Rulestack.
-  final String? antiSpywareProfile;
+  final String? antiSpywareProfile,
+
   /// The Anti-Virus setting used by the Palo Alto Networks Rulestack.
-  final String? antiVirusProfile;
+  final String? antiVirusProfile,
+
   /// The description of the Palo Alto Networks Rulestack.
-  final String? description;
+  final String? description,
+
   /// The DNS Subscription setting used by the Palo Alto Networks Rulestack.
-  final String? dnsSubscription;
+  final String? dnsSubscription,
+
   /// The File Blocking Profile used by the Palo Alto Networks Rulestack.
-  final String? fileBlockingProfile;
+  final String? fileBlockingProfile,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the Palo Alto Networks Rulestack exists.
-  final String? location;
-  final String? name;
+  final String? location,
+  final String? name,
+
   /// The trusted egress decryption profile data for the Palo Alto Networks Rulestack.
-  final String? outboundTrustCertificate;
+  final String? outboundTrustCertificate,
+
   /// The untrusted egress decryption profile data for the Palo Alto Networks Rulestack.
-  final String? outboundUntrustCertificate;
-  final String? resourceGroupName;
+  final String? outboundUntrustCertificate,
+  final String? resourceGroupName,
+
   /// The URL Filtering Profile used by the Palo Alto Networks Rulestack.
-  final String? urlFilteringProfile;
+  final String? urlFilteringProfile,
+
   /// The Vulnerability Profile used by the Palo Alto Networks Rulestack.
-  final String? vulnerabilityProfile;
-
-  /// Creates a new [GetLocalRulestackResult].
-  /// [antiSpywareProfile] The Anti-Spyware setting used by the Palo Alto Networks Rulestack.
-  /// [antiVirusProfile] The Anti-Virus setting used by the Palo Alto Networks Rulestack.
-  /// [description] The description of the Palo Alto Networks Rulestack.
-  /// [dnsSubscription] The DNS Subscription setting used by the Palo Alto Networks Rulestack.
-  /// [fileBlockingProfile] The File Blocking Profile used by the Palo Alto Networks Rulestack.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the Palo Alto Networks Rulestack exists.
-  /// [name] Optional.
-  /// [outboundTrustCertificate] The trusted egress decryption profile data for the Palo Alto Networks Rulestack.
-  /// [outboundUntrustCertificate] The untrusted egress decryption profile data for the Palo Alto Networks Rulestack.
-  /// [resourceGroupName] Optional.
-  /// [urlFilteringProfile] The URL Filtering Profile used by the Palo Alto Networks Rulestack.
-  /// [vulnerabilityProfile] The Vulnerability Profile used by the Palo Alto Networks Rulestack.
-  const GetLocalRulestackResult({
-    this.antiSpywareProfile,
-    this.antiVirusProfile,
-    this.description,
-    this.dnsSubscription,
-    this.fileBlockingProfile,
-    this.id,
-    this.location,
-    this.name,
-    this.outboundTrustCertificate,
-    this.outboundUntrustCertificate,
-    this.resourceGroupName,
-    this.urlFilteringProfile,
-    this.vulnerabilityProfile,
-  });
-
+  final String? vulnerabilityProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'antiSpywareProfile': ?antiSpywareProfile,
@@ -76,21 +57,51 @@ class GetLocalRulestackResult {
     };
   }
 
-  factory GetLocalRulestackResult.fromMap(Map<String, dynamic> map) {
-    return GetLocalRulestackResult(
-      antiSpywareProfile: (() { final guardedValue = map['antiSpywareProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      antiVirusProfile: (() { final guardedValue = map['antiVirusProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsSubscription: (() { final guardedValue = map['dnsSubscription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fileBlockingProfile: (() { final guardedValue = map['fileBlockingProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outboundTrustCertificate: (() { final guardedValue = map['outboundTrustCertificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outboundUntrustCertificate: (() { final guardedValue = map['outboundUntrustCertificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      urlFilteringProfile: (() { final guardedValue = map['urlFilteringProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vulnerabilityProfile: (() { final guardedValue = map['vulnerabilityProfile']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      antiSpywareProfile: pulumi.decodeOptional(
+        map['antiSpywareProfile'],
+        pulumi.decodeString,
+      ),
+      antiVirusProfile: pulumi.decodeOptional(
+        map['antiVirusProfile'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dnsSubscription: pulumi.decodeOptional(
+        map['dnsSubscription'],
+        pulumi.decodeString,
+      ),
+      fileBlockingProfile: pulumi.decodeOptional(
+        map['fileBlockingProfile'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      outboundTrustCertificate: pulumi.decodeOptional(
+        map['outboundTrustCertificate'],
+        pulumi.decodeString,
+      ),
+      outboundUntrustCertificate: pulumi.decodeOptional(
+        map['outboundUntrustCertificate'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      urlFilteringProfile: pulumi.decodeOptional(
+        map['urlFilteringProfile'],
+        pulumi.decodeString,
+      ),
+      vulnerabilityProfile: pulumi.decodeOptional(
+        map['vulnerabilityProfile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

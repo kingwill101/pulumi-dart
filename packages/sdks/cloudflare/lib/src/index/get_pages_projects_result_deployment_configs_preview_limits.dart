@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsPreviewLimits {
+class const GetPagesProjectsResultDeploymentConfigsPreviewLimits({
   /// CPU time limit in milliseconds.
-  final pulumi.Input<int> cpuMs;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsPreviewLimits].
-  /// [cpuMs] CPU time limit in milliseconds.
-  const GetPagesProjectsResultDeploymentConfigsPreviewLimits({
-    required this.cpuMs,
-  });
-
+  required final pulumi.Input<int> cpuMs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpuMs': cpuMs,
-    };
+    return <String, dynamic>{'cpuMs': cpuMs};
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsPreviewLimits.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsPreviewLimits(
-      cpuMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpuMs'])),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(cpuMs: pulumi.decodeInput(map['cpuMs'], pulumi.decodeInt));
   }
 }

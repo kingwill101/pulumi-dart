@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerVersionCacheOptions {
+class const WorkerVersionCacheOptions({
   /// Whether cached responses are shared across Worker version
   /// uploads. This is independent of `enabled`. It can stay true
   /// while caching is off, so the preference survives turning
   /// caching off and back on.
-  final pulumi.Input<bool?>? crossVersionCache;
+  final pulumi.Input<bool?>? crossVersionCache,
+
   /// Whether caching is enabled for this Worker.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [WorkerVersionCacheOptions].
-  /// [crossVersionCache] Whether cached responses are shared across Worker version
-  /// [enabled] Whether caching is enabled for this Worker.
-  const WorkerVersionCacheOptions({
-    this.crossVersionCache,
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossVersionCache': ?crossVersionCache,
@@ -26,10 +19,13 @@ class WorkerVersionCacheOptions {
     };
   }
 
-  factory WorkerVersionCacheOptions.fromMap(Map<String, dynamic> map) {
-    return WorkerVersionCacheOptions(
-      crossVersionCache: (() { final guardedValue = map['crossVersionCache']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossVersionCache: pulumi.decodeOptionalInput(
+        map['crossVersionCache'],
+        pulumi.decodeBool,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_virtual_cluster_args.dart';
 import 'get_virtual_cluster_result.dart';
 
@@ -147,9 +148,11 @@ pulumi.Output<GetVirtualClusterResult> getVirtualClusterOutput(
   GetVirtualClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:emrcontainers/getVirtualCluster:getVirtualCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:emrcontainers/getVirtualCluster:getVirtualCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualClusterResult.fromMap);
 }

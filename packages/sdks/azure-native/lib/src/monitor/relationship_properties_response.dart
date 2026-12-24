@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Relationship properties
-class RelationshipPropertiesResponse {
+class const RelationshipPropertiesResponse({
   /// Resource name of the child entity
-  final pulumi.Input<String> childEntityName;
+  required final pulumi.Input<String> childEntityName,
+
   /// Date when the relationship was (soft-)deleted
-  final pulumi.Input<String> deletionDate;
+  required final pulumi.Input<String> deletionDate,
+
   /// Discovered by which discovery rule. If set, the relationship cannot be deleted manually.
-  final pulumi.Input<String> discoveredBy;
+  required final pulumi.Input<String> discoveredBy,
+
   /// Display name
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Resource name of the parent entity
-  final pulumi.Input<String> parentEntityName;
+  required final pulumi.Input<String> parentEntityName,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Optional set of labels (key-value pairs)
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [RelationshipPropertiesResponse].
-  /// [childEntityName] Resource name of the child entity
-  /// [deletionDate] Date when the relationship was (soft-)deleted
-  /// [discoveredBy] Discovered by which discovery rule. If set, the relationship cannot be deleted manually.
-  /// [displayName] Display name
-  /// [parentEntityName] Resource name of the parent entity
-  /// [provisioningState] The status of the last operation.
-  /// [tags] Optional set of labels (key-value pairs)
-  const RelationshipPropertiesResponse({
-    required this.childEntityName,
-    required this.deletionDate,
-    required this.discoveredBy,
-    this.displayName,
-    required this.parentEntityName,
-    required this.provisioningState,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'childEntityName': childEntityName,
@@ -49,15 +37,36 @@ class RelationshipPropertiesResponse {
     };
   }
 
-  factory RelationshipPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return RelationshipPropertiesResponse(
-      childEntityName: pulumi.Input.fromValue(map['childEntityName'] as String),
-      deletionDate: pulumi.Input.fromValue(map['deletionDate'] as String),
-      discoveredBy: pulumi.Input.fromValue(map['discoveredBy'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parentEntityName: pulumi.Input.fromValue(map['parentEntityName'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      childEntityName: pulumi.decodeInput(
+        map['childEntityName'],
+        pulumi.decodeString,
+      ),
+      deletionDate: pulumi.decodeInput(
+        map['deletionDate'],
+        pulumi.decodeString,
+      ),
+      discoveredBy: pulumi.decodeInput(
+        map['discoveredBy'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      parentEntityName: pulumi.decodeInput(
+        map['parentEntityName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

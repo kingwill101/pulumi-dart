@@ -1,38 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'next_generation_firewall_virtual_network_strata_cloud_manager_network_profile_vnet_configuration.dart';
 
-class NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile {
+class const NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile({
   /// A list of Azure Public IP Address IDs that can be used for Egress (Source) Network Address Translation.
-  final pulumi.Input<List<String>?>? egressNatIpAddressIds;
+  final pulumi.Input<List<String>?>? egressNatIpAddressIds,
+
   /// A list of Egress NAT IP addresses.
-  final pulumi.Input<List<String>?>? egressNatIpAddresses;
+  final pulumi.Input<List<String>?>? egressNatIpAddresses,
+
   /// A list of Azure Public IP Address IDs.
-  final pulumi.Input<List<String>> publicIpAddressIds;
+  required final pulumi.Input<List<String>> publicIpAddressIds,
+
   /// A list of public IPs associated with this Next Generation Firewall.
-  final pulumi.Input<List<String>?>? publicIpAddresses;
+  final pulumi.Input<List<String>?>? publicIpAddresses,
+
   /// A list of trusted ranges to use for the Network.
-  final pulumi.Input<List<String>?>? trustedAddressRanges;
+  final pulumi.Input<List<String>?>? trustedAddressRanges,
+
   /// A `vnetConfiguration` block as defined below.
-  final pulumi.Input<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration> vnetConfiguration;
-
-  /// Creates a new [NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile].
-  /// [egressNatIpAddressIds] A list of Azure Public IP Address IDs that can be used for Egress (Source) Network Address Translation.
-  /// [egressNatIpAddresses] A list of Egress NAT IP addresses.
-  /// [publicIpAddressIds] A list of Azure Public IP Address IDs.
-  /// [publicIpAddresses] A list of public IPs associated with this Next Generation Firewall.
-  /// [trustedAddressRanges] A list of trusted ranges to use for the Network.
-  /// [vnetConfiguration] A `vnetConfiguration` block as defined below.
-  const NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile({
-    this.egressNatIpAddressIds,
-    this.egressNatIpAddresses,
-    required this.publicIpAddressIds,
-    this.publicIpAddresses,
-    this.trustedAddressRanges,
-    required this.vnetConfiguration,
-  });
-
+  required final pulumi.Input<
+    NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration
+  >
+  vnetConfiguration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'egressNatIpAddressIds': ?egressNatIpAddressIds,
@@ -40,18 +33,41 @@ class NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile {
       'publicIpAddressIds': publicIpAddressIds,
       'publicIpAddresses': ?publicIpAddresses,
       'trustedAddressRanges': ?trustedAddressRanges,
-      'vnetConfiguration': pulumi.Input.mapInputValue<NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration, Map<String, dynamic>>(vnetConfiguration, (value) => value.toMap()),
+      'vnetConfiguration':
+          pulumi.Input.mapInputValue<
+            NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration,
+            Map<String, dynamic>
+          >(vnetConfiguration, (value) => value.toMap()),
     };
   }
 
-  factory NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.fromMap(Map<String, dynamic> map) {
-    return NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile(
-      egressNatIpAddressIds: (() { final guardedValue = map['egressNatIpAddressIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      egressNatIpAddresses: (() { final guardedValue = map['egressNatIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      publicIpAddressIds: pulumi.Input.fromValue((map['publicIpAddressIds'] as List).cast<String>()),
-      publicIpAddresses: (() { final guardedValue = map['publicIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      trustedAddressRanges: (() { final guardedValue = map['trustedAddressRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vnetConfiguration: pulumi.Input.fromValue(NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration.fromMap((map['vnetConfiguration']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egressNatIpAddressIds: pulumi.decodeOptionalInput(
+        map['egressNatIpAddressIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      egressNatIpAddresses: pulumi.decodeOptionalInput(
+        map['egressNatIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publicIpAddressIds: pulumi.decodeInput(
+        map['publicIpAddressIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publicIpAddresses: pulumi.decodeOptionalInput(
+        map['publicIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      trustedAddressRanges: pulumi.decodeOptionalInput(
+        map['trustedAddressRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vnetConfiguration: pulumi.decodeObjectInput(
+        map['vnetConfiguration'],
+        NextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfileVnetConfiguration
+            .fromMap,
+      ),
     );
   }
 }

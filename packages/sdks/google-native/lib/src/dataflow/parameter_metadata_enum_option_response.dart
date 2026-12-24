@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ParameterMetadataEnumOption specifies the option shown in the enum form.
-class ParameterMetadataEnumOptionResponse {
+class const ParameterMetadataEnumOptionResponse({
   /// Optional. The description to display for the enum option.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Optional. The label to display for the enum option.
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// The value of the enum option.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ParameterMetadataEnumOptionResponse].
-  /// [description] Optional. The description to display for the enum option.
-  /// [label] Optional. The label to display for the enum option.
-  /// [value] The value of the enum option.
-  const ParameterMetadataEnumOptionResponse({
-    required this.description,
-    required this.label,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -29,11 +21,11 @@ class ParameterMetadataEnumOptionResponse {
     };
   }
 
-  factory ParameterMetadataEnumOptionResponse.fromMap(Map<String, dynamic> map) {
-    return ParameterMetadataEnumOptionResponse(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      label: pulumi.Input.fromValue(map['label'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

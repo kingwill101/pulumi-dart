@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The message scope.
-enum MessageScope implements pulumi.PulumiEnum<String> {
+enum MessageScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   registeredSubscriptions("RegisteredSubscriptions");
 
-  const MessageScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MessageScope fromValue(String value) {
-    for (final item in MessageScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MessageScope value: $value');
-  }
+  static MessageScope fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "RegisteredSubscriptions" => .registeredSubscriptions,
+    _ => throw ArgumentError('Unknown MessageScope value: $value'),
+  };
 }

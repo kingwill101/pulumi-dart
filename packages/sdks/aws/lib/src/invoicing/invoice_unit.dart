@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invoice_unit_args.dart';
 import 'invoice_unit_rule.dart';
 import 'invoice_unit_state.dart';
@@ -195,24 +196,33 @@ import 'invoice_unit_timeouts.dart';
 class InvoiceUnit extends pulumi.CustomResource {
   /// ARN of the invoice unit.
   late final pulumi.Output<String> arn;
+
   /// Description of the invoice unit.
   late final pulumi.Output<String?> description;
+
   /// AWS account ID that receives invoices for this unit. Cannot be changed after creation.
   late final pulumi.Output<String> invoiceReceiver;
+
   /// Timestamp when the invoice unit was last modified.
   late final pulumi.Output<String> lastModified;
+
   /// Unique name of the invoice unit. Cannot be changed after creation.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for invoice unit rules. See `rule` below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<InvoiceUnitRule>?> rules;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether tax inheritance is disabled for this invoice unit.
   late final pulumi.Output<bool> taxInheritanceDisabled;
   late final pulumi.Output<InvoiceUnitTimeouts?> timeouts;
@@ -226,22 +236,44 @@ class InvoiceUnit extends pulumi.CustomResource {
     InvoiceUnitArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:invoicing/invoiceUnit:InvoiceUnit',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:invoicing/invoiceUnit:InvoiceUnit',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     invoiceReceiver = registerOutput<String>('invoiceReceiver');
     lastModified = registerOutput<String>('lastModified');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<InvoiceUnitRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InvoiceUnitRule>(guardedValue, (value) => InvoiceUnitRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<InvoiceUnitRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InvoiceUnitRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taxInheritanceDisabled = registerOutput<bool>('taxInheritanceDisabled');
-    timeouts = registerOutput<InvoiceUnitTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvoiceUnitTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvoiceUnitTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvoiceUnitTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [InvoiceUnit] resource's state with the given [name] and [id].
@@ -263,22 +295,44 @@ class InvoiceUnit extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:invoicing/invoiceUnit:InvoiceUnit',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:invoicing/invoiceUnit:InvoiceUnit',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     invoiceReceiver = registerOutput<String>('invoiceReceiver');
     lastModified = registerOutput<String>('lastModified');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<InvoiceUnitRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InvoiceUnitRule>(guardedValue, (value) => InvoiceUnitRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<InvoiceUnitRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InvoiceUnitRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taxInheritanceDisabled = registerOutput<bool>('taxInheritanceDisabled');
-    timeouts = registerOutput<InvoiceUnitTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvoiceUnitTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvoiceUnitTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvoiceUnitTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [InvoiceUnit] resource.
@@ -294,12 +348,34 @@ class InvoiceUnit extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     invoiceReceiver = registerOutput<String>('invoiceReceiver');
     lastModified = registerOutput<String>('lastModified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<InvoiceUnitRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InvoiceUnitRule>(guardedValue, (value) => InvoiceUnitRule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rules = registerOutput<List<InvoiceUnitRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InvoiceUnitRule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taxInheritanceDisabled = registerOutput<bool>('taxInheritanceDisabled');
-    timeouts = registerOutput<InvoiceUnitTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvoiceUnitTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<InvoiceUnitTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InvoiceUnitTimeouts.fromMap),
+    );
   }
 }

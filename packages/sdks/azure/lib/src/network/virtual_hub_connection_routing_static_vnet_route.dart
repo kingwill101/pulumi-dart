@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualHubConnectionRoutingStaticVnetRoute {
+class const VirtualHubConnectionRoutingStaticVnetRoute({
   /// A list of CIDR Ranges which should be used as Address Prefixes.
-  final pulumi.Input<List<String>?>? addressPrefixes;
+  final pulumi.Input<List<String>?>? addressPrefixes,
+
   /// The name which should be used for this Static Route.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The IP Address which should be used for the Next Hop.
-  final pulumi.Input<String?>? nextHopIpAddress;
-
-  /// Creates a new [VirtualHubConnectionRoutingStaticVnetRoute].
-  /// [addressPrefixes] A list of CIDR Ranges which should be used as Address Prefixes.
-  /// [name] The name which should be used for this Static Route.
-  /// [nextHopIpAddress] The IP Address which should be used for the Next Hop.
-  const VirtualHubConnectionRoutingStaticVnetRoute({
-    this.addressPrefixes,
-    this.name,
-    this.nextHopIpAddress,
-  });
-
+  final pulumi.Input<String?>? nextHopIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': ?addressPrefixes,
@@ -28,11 +20,17 @@ class VirtualHubConnectionRoutingStaticVnetRoute {
     };
   }
 
-  factory VirtualHubConnectionRoutingStaticVnetRoute.fromMap(Map<String, dynamic> map) {
-    return VirtualHubConnectionRoutingStaticVnetRoute(
-      addressPrefixes: (() { final guardedValue = map['addressPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextHopIpAddress: (() { final guardedValue = map['nextHopIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeOptionalInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nextHopIpAddress: pulumi.decodeOptionalInput(
+        map['nextHopIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_intelligent_tiering_configuration_args.dart';
 import 'bucket_intelligent_tiering_configuration_filter.dart';
 import 'bucket_intelligent_tiering_configuration_state.dart';
@@ -461,16 +462,22 @@ import 'bucket_intelligent_tiering_configuration_tiering.dart';
 class BucketIntelligentTieringConfiguration extends pulumi.CustomResource {
   /// Name of the bucket this intelligent tiering configuration is associated with.
   late final pulumi.Output<String> bucket;
+
   /// Bucket filter. The configuration only includes objects that meet the filter's criteria. See `filter` Block below.
   late final pulumi.Output<BucketIntelligentTieringConfigurationFilter?> filter;
+
   /// Unique name used to identify the S3 Intelligent-Tiering configuration for the bucket.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the configuration. Valid values: `Enabled`, `Disabled`.
   late final pulumi.Output<String?> status;
+
   /// S3 Intelligent-Tiering storage class tiers of the configuration. See `tiering` Block below.
-  late final pulumi.Output<List<BucketIntelligentTieringConfigurationTiering>> tierings;
+  late final pulumi.Output<List<BucketIntelligentTieringConfigurationTiering>>
+  tierings;
 
   /// Creates a new [BucketIntelligentTieringConfiguration].
   /// [name] The Pulumi resource name.
@@ -481,17 +488,33 @@ class BucketIntelligentTieringConfiguration extends pulumi.CustomResource {
     BucketIntelligentTieringConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketIntelligentTieringConfiguration:BucketIntelligentTieringConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketIntelligentTieringConfiguration:BucketIntelligentTieringConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketIntelligentTieringConfigurationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketIntelligentTieringConfigurationFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String?>('status');
-    tierings = registerOutput<List<BucketIntelligentTieringConfigurationTiering>>('tierings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketIntelligentTieringConfigurationTiering>(guardedValue, (value) => BucketIntelligentTieringConfigurationTiering.fromMap((value as Map).cast<String, dynamic>())); });
+    tierings =
+        registerOutput<List<BucketIntelligentTieringConfigurationTiering>>(
+          'tierings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BucketIntelligentTieringConfigurationTiering.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [BucketIntelligentTieringConfiguration] resource's state with the given [name] and [id].
@@ -513,17 +536,33 @@ class BucketIntelligentTieringConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketIntelligentTieringConfiguration:BucketIntelligentTieringConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketIntelligentTieringConfiguration:BucketIntelligentTieringConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketIntelligentTieringConfigurationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketIntelligentTieringConfigurationFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String?>('status');
-    tierings = registerOutput<List<BucketIntelligentTieringConfigurationTiering>>('tierings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketIntelligentTieringConfigurationTiering>(guardedValue, (value) => BucketIntelligentTieringConfigurationTiering.fromMap((value as Map).cast<String, dynamic>())); });
+    tierings =
+        registerOutput<List<BucketIntelligentTieringConfigurationTiering>>(
+          'tierings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BucketIntelligentTieringConfigurationTiering.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [BucketIntelligentTieringConfiguration] resource.
@@ -536,10 +575,26 @@ class BucketIntelligentTieringConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
-    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketIntelligentTieringConfigurationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    filter = registerOutput<BucketIntelligentTieringConfigurationFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketIntelligentTieringConfigurationFilter.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String?>('status');
-    tierings = registerOutput<List<BucketIntelligentTieringConfigurationTiering>>('tierings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketIntelligentTieringConfigurationTiering>(guardedValue, (value) => BucketIntelligentTieringConfigurationTiering.fromMap((value as Map).cast<String, dynamic>())); });
+    tierings =
+        registerOutput<List<BucketIntelligentTieringConfigurationTiering>>(
+          'tierings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BucketIntelligentTieringConfigurationTiering.fromMap,
+            ),
+          ),
+        );
   }
 }

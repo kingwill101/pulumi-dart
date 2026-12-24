@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_lake_settings_args.dart';
 import 'data_lake_settings_create_database_default_permission.dart';
 import 'data_lake_settings_create_table_default_permission.dart';
@@ -737,26 +738,41 @@ import 'data_lake_settings_state.dart';
 class DataLakeSettings extends pulumi.CustomResource {
   /// Set of ARNs of AWS Lake Formation principals (IAM users or roles).
   late final pulumi.Output<List<String>> admins;
+
   /// Whether to allow Amazon EMR clusters to access data managed by Lake Formation.
   late final pulumi.Output<bool?> allowExternalDataFiltering;
+
   /// Whether to allow a third-party query engine to get data access credentials without session tags when a caller has full data access permissions.
   late final pulumi.Output<bool?> allowFullTableExternalDataAccess;
+
   /// Lake Formation relies on a privileged process secured by Amazon EMR or the third party integrator to tag the user's role while assuming it.
   late final pulumi.Output<List<String>> authorizedSessionTagValueLists;
+
   /// Identifier for the Data Catalog. By default, the account ID.
   late final pulumi.Output<String?> catalogId;
+
   /// Up to three configuration blocks of principal permissions for default create database permissions. Detailed below.
-  late final pulumi.Output<List<DataLakeSettingsCreateDatabaseDefaultPermission>> createDatabaseDefaultPermissions;
+  late final pulumi.Output<
+    List<DataLakeSettingsCreateDatabaseDefaultPermission>
+  >
+  createDatabaseDefaultPermissions;
+
   /// Up to three configuration blocks of principal permissions for default create table permissions. Detailed below.
-  late final pulumi.Output<List<DataLakeSettingsCreateTableDefaultPermission>> createTableDefaultPermissions;
+  late final pulumi.Output<List<DataLakeSettingsCreateTableDefaultPermission>>
+  createTableDefaultPermissions;
+
   /// A list of the account IDs of Amazon Web Services accounts with Amazon EMR clusters that are to perform data filtering.
   late final pulumi.Output<List<String>> externalDataFilteringAllowLists;
+
   /// Key-value map of additional configuration. Valid values for the `CROSS_ACCOUNT_VERSION` key are `"1"`, `"2"`, `"3"`, or `"4"`. `SET_CONTEXT` is also returned with a value of `TRUE`. In a fresh account, prior to configuring, `CROSS_ACCOUNT_VERSION` is `"1"`. Destroying this resource sets the `CROSS_ACCOUNT_VERSION` to `"1"`.
   late final pulumi.Output<Map<String, String>> parameters;
+
   /// Set of ARNs of AWS Lake Formation principals (IAM users or roles) with only view access to the resources.
   late final pulumi.Output<List<String>> readOnlyAdmins;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of the resource-owning account IDs that the caller's account can use to share their user access details (user ARNs).
   ///
   /// &gt; **NOTE:** Although optional, not including `admins`, `createDatabaseDefaultPermissions`, `createTableDefaultPermissions`, `parameters`, and/or `trustedResourceOwners` results in the setting being cleared.
@@ -771,23 +787,83 @@ class DataLakeSettings extends pulumi.CustomResource {
     DataLakeSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/dataLakeSettings:DataLakeSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    admins = registerOutput<List<String>>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowExternalDataFiltering = registerOutput<bool?>('allowExternalDataFiltering');
-    allowFullTableExternalDataAccess = registerOutput<bool?>('allowFullTableExternalDataAccess');
-    authorizedSessionTagValueLists = registerOutput<List<String>>('authorizedSessionTagValueLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lakeformation/dataLakeSettings:DataLakeSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    admins = registerOutput<List<String>>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowExternalDataFiltering = registerOutput<bool?>(
+      'allowExternalDataFiltering',
+    );
+    allowFullTableExternalDataAccess = registerOutput<bool?>(
+      'allowFullTableExternalDataAccess',
+    );
+    authorizedSessionTagValueLists = registerOutput<List<String>>(
+      'authorizedSessionTagValueLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     catalogId = registerOutput<String?>('catalogId');
-    createDatabaseDefaultPermissions = registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateDatabaseDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateTableDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    externalDataFilteringAllowLists = registerOutput<List<String>>('externalDataFilteringAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    readOnlyAdmins = registerOutput<List<String>>('readOnlyAdmins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    createDatabaseDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    externalDataFilteringAllowLists = registerOutput<List<String>>(
+      'externalDataFilteringAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    readOnlyAdmins = registerOutput<List<String>>(
+      'readOnlyAdmins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    trustedResourceOwners = registerOutput<List<String>>('trustedResourceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedResourceOwners = registerOutput<List<String>>(
+      'trustedResourceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DataLakeSettings] resource's state with the given [name] and [id].
@@ -809,23 +885,83 @@ class DataLakeSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/dataLakeSettings:DataLakeSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    admins = registerOutput<List<String>>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowExternalDataFiltering = registerOutput<bool?>('allowExternalDataFiltering');
-    allowFullTableExternalDataAccess = registerOutput<bool?>('allowFullTableExternalDataAccess');
-    authorizedSessionTagValueLists = registerOutput<List<String>>('authorizedSessionTagValueLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lakeformation/dataLakeSettings:DataLakeSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    admins = registerOutput<List<String>>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowExternalDataFiltering = registerOutput<bool?>(
+      'allowExternalDataFiltering',
+    );
+    allowFullTableExternalDataAccess = registerOutput<bool?>(
+      'allowFullTableExternalDataAccess',
+    );
+    authorizedSessionTagValueLists = registerOutput<List<String>>(
+      'authorizedSessionTagValueLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     catalogId = registerOutput<String?>('catalogId');
-    createDatabaseDefaultPermissions = registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateDatabaseDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateTableDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    externalDataFilteringAllowLists = registerOutput<List<String>>('externalDataFilteringAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    readOnlyAdmins = registerOutput<List<String>>('readOnlyAdmins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    createDatabaseDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    externalDataFilteringAllowLists = registerOutput<List<String>>(
+      'externalDataFilteringAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    readOnlyAdmins = registerOutput<List<String>>(
+      'readOnlyAdmins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    trustedResourceOwners = registerOutput<List<String>>('trustedResourceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedResourceOwners = registerOutput<List<String>>(
+      'trustedResourceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataLakeSettings] resource.
@@ -837,17 +973,77 @@ class DataLakeSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    admins = registerOutput<List<String>>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowExternalDataFiltering = registerOutput<bool?>('allowExternalDataFiltering');
-    allowFullTableExternalDataAccess = registerOutput<bool?>('allowFullTableExternalDataAccess');
-    authorizedSessionTagValueLists = registerOutput<List<String>>('authorizedSessionTagValueLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    admins = registerOutput<List<String>>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowExternalDataFiltering = registerOutput<bool?>(
+      'allowExternalDataFiltering',
+    );
+    allowFullTableExternalDataAccess = registerOutput<bool?>(
+      'allowFullTableExternalDataAccess',
+    );
+    authorizedSessionTagValueLists = registerOutput<List<String>>(
+      'authorizedSessionTagValueLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     catalogId = registerOutput<String?>('catalogId');
-    createDatabaseDefaultPermissions = registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateDatabaseDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataLakeSettingsCreateTableDefaultPermission>(guardedValue, (value) => DataLakeSettingsCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    externalDataFilteringAllowLists = registerOutput<List<String>>('externalDataFilteringAllowLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    readOnlyAdmins = registerOutput<List<String>>('readOnlyAdmins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    createDatabaseDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateDatabaseDefaultPermission>>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<DataLakeSettingsCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataLakeSettingsCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    externalDataFilteringAllowLists = registerOutput<List<String>>(
+      'externalDataFilteringAllowLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    readOnlyAdmins = registerOutput<List<String>>(
+      'readOnlyAdmins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    trustedResourceOwners = registerOutput<List<String>>('trustedResourceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedResourceOwners = registerOutput<List<String>>(
+      'trustedResourceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

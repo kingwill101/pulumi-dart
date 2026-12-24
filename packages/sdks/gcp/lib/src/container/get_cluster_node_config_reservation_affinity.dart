@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigReservationAffinity {
+class const GetClusterNodeConfigReservationAffinity({
   /// Corresponds to the type of reservation consumption.
-  final pulumi.Input<String> consumeReservationType;
+  required final pulumi.Input<String> consumeReservationType,
+
   /// The label key of a reservation resource.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The label values of the reservation resource.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetClusterNodeConfigReservationAffinity].
-  /// [consumeReservationType] Corresponds to the type of reservation consumption.
-  /// [key] The label key of a reservation resource.
-  /// [values] The label values of the reservation resource.
-  const GetClusterNodeConfigReservationAffinity({
-    required this.consumeReservationType,
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumeReservationType': consumeReservationType,
@@ -28,11 +20,17 @@ class GetClusterNodeConfigReservationAffinity {
     };
   }
 
-  factory GetClusterNodeConfigReservationAffinity.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigReservationAffinity(
-      consumeReservationType: pulumi.Input.fromValue(map['consumeReservationType'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumeReservationType: pulumi.decodeInput(
+        map['consumeReservationType'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

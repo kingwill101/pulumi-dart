@@ -1,43 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_group_config.dart';
 
 /// {@template pulumi_vpclattice_target_group_target_group_args_doc}
 /// The set of arguments for TargetGroup.
 /// {@endtemplate}
 /// {@macro pulumi_vpclattice_target_group_target_group_args_doc}
-class TargetGroupArgs {
+class const TargetGroupArgs({
   /// Target group configuration. See `config` Block below.
-  final pulumi.Input<TargetGroupConfig?>? config;
+  final pulumi.Input<TargetGroupConfig?>? config,
+
   /// Name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Type of target group. Valid values are `IP`, `LAMBDA`, `INSTANCE`, or `ALB`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TargetGroupArgs].
-  /// [config] Target group configuration. See `config` Block below.
-  /// [name] Name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [type] Type of target group. Valid values are `IP`, `LAMBDA`, `INSTANCE`, or `ALB`.
-  const TargetGroupArgs({
-    this.config,
-    this.name,
-    this.region,
-    this.tags,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'config': ?pulumi.Input.mapOptionalInputValue<TargetGroupConfig, Map<String, dynamic>>(config, (value) => value.toMap()),
+      'config':
+          ?pulumi.Input.mapOptionalInputValue<
+            TargetGroupConfig,
+            Map<String, dynamic>
+          >(config, (value) => value.toMap()),
       'name': ?name,
       'region': ?region,
       'tags': ?tags,
@@ -45,13 +40,19 @@ class TargetGroupArgs {
     };
   }
 
-  factory TargetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return TargetGroupArgs(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TargetGroupConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeOptionalObjectInput(
+        map['config'],
+        TargetGroupConfig.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

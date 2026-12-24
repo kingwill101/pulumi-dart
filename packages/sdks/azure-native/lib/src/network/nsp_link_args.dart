@@ -6,43 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NspLink.
 /// {@endtemplate}
 /// {@macro pulumi_network_nsp_link_args_doc}
-class NspLinkArgs {
+class const NspLinkArgs({
   /// Perimeter ARM Id for the remote NSP with which the link gets created in Auto-approval mode. It should be used when the NSP admin have Microsoft.Network/networkSecurityPerimeters/linkPerimeter/action permission on the remote NSP resource.
-  final pulumi.Input<String?>? autoApprovedRemotePerimeterResourceId;
+  final pulumi.Input<String?>? autoApprovedRemotePerimeterResourceId,
+
   /// A message passed to the owner of the remote NSP link resource with this connection request. In case of Auto-approved flow, it is default to 'Auto Approved'. Restricted to 140 chars.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the NSP link.
-  final pulumi.Input<String?>? linkName;
+  final pulumi.Input<String?>? linkName,
+
   /// Local Inbound profile names to which Inbound is allowed. Use ['*'] to allow inbound to all profiles.
-  final pulumi.Input<List<String>?>? localInboundProfiles;
+  final pulumi.Input<List<String>?>? localInboundProfiles,
+
   /// The name of the network security perimeter.
-  final pulumi.Input<String> networkSecurityPerimeterName;
+  required final pulumi.Input<String> networkSecurityPerimeterName,
+
   /// Remote Inbound profile names to which Inbound is allowed. Use ['*'] to allow inbound to all profiles. This property can only be updated in auto-approval mode.
-  final pulumi.Input<List<String>?>? remoteInboundProfiles;
+  final pulumi.Input<List<String>?>? remoteInboundProfiles,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [NspLinkArgs].
-  /// [autoApprovedRemotePerimeterResourceId] Perimeter ARM Id for the remote NSP with which the link gets created in Auto-approval mode. It should be used when the NSP admin have Microsoft.Network/networkSecurityPerimeters/linkPerimeter/action permission on the remote NSP resource.
-  /// [description] A message passed to the owner of the remote NSP link resource with this connection request. In case of Auto-approved flow, it is default to 'Auto Approved'. Restricted to 140 chars.
-  /// [linkName] The name of the NSP link.
-  /// [localInboundProfiles] Local Inbound profile names to which Inbound is allowed. Use ['*'] to allow inbound to all profiles.
-  /// [networkSecurityPerimeterName] The name of the network security perimeter.
-  /// [remoteInboundProfiles] Remote Inbound profile names to which Inbound is allowed. Use ['*'] to allow inbound to all profiles. This property can only be updated in auto-approval mode.
-  /// [resourceGroupName] The name of the resource group.
-  const NspLinkArgs({
-    this.autoApprovedRemotePerimeterResourceId,
-    this.description,
-    this.linkName,
-    this.localInboundProfiles,
-    required this.networkSecurityPerimeterName,
-    this.remoteInboundProfiles,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'autoApprovedRemotePerimeterResourceId': ?autoApprovedRemotePerimeterResourceId,
+      'autoApprovedRemotePerimeterResourceId':
+          ?autoApprovedRemotePerimeterResourceId,
       'description': ?description,
       'linkName': ?linkName,
       'localInboundProfiles': ?localInboundProfiles,
@@ -52,15 +41,36 @@ class NspLinkArgs {
     };
   }
 
-  factory NspLinkArgs.fromMap(Map<String, dynamic> map) {
-    return NspLinkArgs(
-      autoApprovedRemotePerimeterResourceId: (() { final guardedValue = map['autoApprovedRemotePerimeterResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkName: (() { final guardedValue = map['linkName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      localInboundProfiles: (() { final guardedValue = map['localInboundProfiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      networkSecurityPerimeterName: pulumi.Input.fromValue(map['networkSecurityPerimeterName'] as String),
-      remoteInboundProfiles: (() { final guardedValue = map['remoteInboundProfiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoApprovedRemotePerimeterResourceId: pulumi.decodeOptionalInput(
+        map['autoApprovedRemotePerimeterResourceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      linkName: pulumi.decodeOptionalInput(
+        map['linkName'],
+        pulumi.decodeString,
+      ),
+      localInboundProfiles: pulumi.decodeOptionalInput(
+        map['localInboundProfiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      networkSecurityPerimeterName: pulumi.decodeInput(
+        map['networkSecurityPerimeterName'],
+        pulumi.decodeString,
+      ),
+      remoteInboundProfiles: pulumi.decodeOptionalInput(
+        map['remoteInboundProfiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

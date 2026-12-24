@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the data type
-enum FeatureDataType implements pulumi.PulumiEnum<String> {
+enum FeatureDataType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   string_("String"),
   integer("Integer"),
   long("Long"),
@@ -11,16 +12,15 @@ enum FeatureDataType implements pulumi.PulumiEnum<String> {
   datetime("Datetime"),
   boolean("Boolean");
 
-  const FeatureDataType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FeatureDataType fromValue(String value) {
-    for (final item in FeatureDataType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FeatureDataType value: $value');
-  }
+  static FeatureDataType fromValue(String value) => switch (value) {
+    "String" => .string_,
+    "Integer" => .integer,
+    "Long" => .long,
+    "Float" => .float,
+    "Double" => .double_,
+    "Binary" => .binary,
+    "Datetime" => .datetime,
+    "Boolean" => .boolean,
+    _ => throw ArgumentError('Unknown FeatureDataType value: $value'),
+  };
 }

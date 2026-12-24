@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatasetHl7V2StoreIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1_get_dataset_hl7_v2_store_iam_policy_args_doc}
-class GetDatasetHl7V2StoreIamPolicyArgs {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> hl7V2StoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatasetHl7V2StoreIamPolicyArgs].
-  /// [datasetId] Required.
-  /// [hl7V2StoreId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetDatasetHl7V2StoreIamPolicyArgs({
-    required this.datasetId,
-    required this.hl7V2StoreId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetDatasetHl7V2StoreIamPolicyArgs({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> hl7V2StoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -37,13 +23,19 @@ class GetDatasetHl7V2StoreIamPolicyArgs {
     };
   }
 
-  factory GetDatasetHl7V2StoreIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatasetHl7V2StoreIamPolicyArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      hl7V2StoreId: pulumi.Input.fromValue(map['hl7V2StoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      hl7V2StoreId: pulumi.decodeInput(
+        map['hl7V2StoreId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

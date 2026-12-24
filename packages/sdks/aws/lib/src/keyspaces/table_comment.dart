@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableComment {
+class const TableComment({
   /// Description of the table.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [TableComment].
-  /// [message] Description of the table.
-  const TableComment({
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-    };
+    return <String, dynamic>{'message': ?message};
   }
 
-  factory TableComment.fromMap(Map<String, dynamic> map) {
-    return TableComment(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

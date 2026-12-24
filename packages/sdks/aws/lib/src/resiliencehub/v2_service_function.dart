@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_service_function_args.dart';
 import 'v2_service_function_state.dart';
 
@@ -278,16 +279,21 @@ import 'v2_service_function_state.dart';
 class V2ServiceFunction extends pulumi.CustomResource {
   /// Criticality level of the service function. Valid values: `PRIMARY`, `SUPPLEMENTAL`.
   late final pulumi.Output<String> criticality;
+
   /// Description of the service function.
   late final pulumi.Output<String?> description;
+
   /// Name of the service function.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the service this function belongs to. Changing this value requires creating a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> serviceArn;
+
   /// Unique identifier of the service function.
   late final pulumi.Output<String> serviceFunctionId;
 
@@ -300,11 +306,11 @@ class V2ServiceFunction extends pulumi.CustomResource {
     V2ServiceFunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2ServiceFunction:V2ServiceFunction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2ServiceFunction:V2ServiceFunction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     criticality = registerOutput<String>('criticality');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -332,11 +338,11 @@ class V2ServiceFunction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2ServiceFunction:V2ServiceFunction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2ServiceFunction:V2ServiceFunction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     criticality = registerOutput<String>('criticality');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -356,7 +362,7 @@ class V2ServiceFunction extends pulumi.CustomResource {
       ) {
     criticality = registerOutput<String>('criticality');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     serviceFunctionId = registerOutput<String>('serviceFunctionId');

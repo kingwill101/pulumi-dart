@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_deploymentmanager_v2beta_get_deployment_deploymentmanager_v2beta_args_doc}
-class GetDeploymentDeploymentmanagerV2betaArgs {
-  final pulumi.Input<String> deployment;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDeploymentDeploymentmanagerV2betaArgs].
-  /// [deployment] Required.
-  /// [project] Optional.
-  const GetDeploymentDeploymentmanagerV2betaArgs({
-    required this.deployment,
-    this.project,
-  });
-
+class const GetDeploymentDeploymentmanagerV2betaArgs({
+  required final pulumi.Input<String> deployment,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deployment': deployment,
-      'project': ?project,
-    };
+    return <String, dynamic>{'deployment': deployment, 'project': ?project};
   }
 
-  factory GetDeploymentDeploymentmanagerV2betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentDeploymentmanagerV2betaArgs(
-      deployment: pulumi.Input.fromValue(map['deployment'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deployment: pulumi.decodeInput(map['deployment'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

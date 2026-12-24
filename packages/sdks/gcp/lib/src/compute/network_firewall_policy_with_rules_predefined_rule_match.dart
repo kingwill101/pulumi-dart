@@ -1,44 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_firewall_policy_with_rules_predefined_rule_match_layer4_config.dart';
 import 'network_firewall_policy_with_rules_predefined_rule_match_src_secure_tag.dart';
 
-class NetworkFirewallPolicyWithRulesPredefinedRuleMatch {
+class const NetworkFirewallPolicyWithRulesPredefinedRuleMatch({
   /// Address groups which should be matched against the traffic destination.
   /// Maximum number of destination address groups is 10.
-  final pulumi.Input<List<String>?>? destAddressGroups;
+  final pulumi.Input<List<String>?>? destAddressGroups,
+
   /// Fully Qualified Domain Name (FQDN) which should be matched against
   /// traffic destination. Maximum number of destination fqdn allowed is 100.
-  final pulumi.Input<List<String>?>? destFqdns;
+  final pulumi.Input<List<String>?>? destFqdns,
+
   /// Destination IP address range in CIDR format. Required for
   /// EGRESS rules.
-  final pulumi.Input<List<String>?>? destIpRanges;
+  final pulumi.Input<List<String>?>? destIpRanges,
+
   /// Region codes whose IP addresses will be used to match for destination
   /// of traffic. Should be specified as 2 letter country code defined as per
   /// ISO 3166 alpha-2 country codes. ex."US"
   /// Maximum number of destination region codes allowed is 5000.
-  final pulumi.Input<List<String>?>? destRegionCodes;
+  final pulumi.Input<List<String>?>? destRegionCodes,
+
   /// Names of Network Threat Intelligence lists.
   /// The IPs in these lists will be matched against traffic destination.
-  final pulumi.Input<List<String>?>? destThreatIntelligences;
+  final pulumi.Input<List<String>?>? destThreatIntelligences,
+
   /// Pairs of IP protocols and ports that the rule should match.
   /// Structure is documented below.
-  final pulumi.Input<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config>?>? layer4Configs;
+  final pulumi.Input<
+    List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config>?
+  >?
+  layer4Configs,
+
   /// Address groups which should be matched against the traffic source.
   /// Maximum number of source address groups is 10.
-  final pulumi.Input<List<String>?>? srcAddressGroups;
+  final pulumi.Input<List<String>?>? srcAddressGroups,
+
   /// Fully Qualified Domain Name (FQDN) which should be matched against
   /// traffic source. Maximum number of source fqdn allowed is 100.
-  final pulumi.Input<List<String>?>? srcFqdns;
+  final pulumi.Input<List<String>?>? srcFqdns,
+
   /// Source IP address range in CIDR format. Required for
   /// INGRESS rules.
-  final pulumi.Input<List<String>?>? srcIpRanges;
+  final pulumi.Input<List<String>?>? srcIpRanges,
+
   /// Region codes whose IP addresses will be used to match for source
   /// of traffic. Should be specified as 2 letter country code defined as per
   /// ISO 3166 alpha-2 country codes. ex."US"
   /// Maximum number of source region codes allowed is 5000.
-  final pulumi.Input<List<String>?>? srcRegionCodes;
+  final pulumi.Input<List<String>?>? srcRegionCodes,
+
   /// List of secure tag values, which should be matched at the source
   /// of the traffic.
   /// For INGRESS rule, if all the &lt;code&gt;srcSecureTag&lt;/code&gt; are INEFFECTIVE,
@@ -48,39 +62,15 @@ class NetworkFirewallPolicyWithRulesPredefinedRuleMatch {
   ///
   ///
   /// &lt;a name="nestedRuleMatchLayer4Config"&gt;&lt;/a&gt;The `layer4Config` block supports:
-  final pulumi.Input<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag>?>? srcSecureTags;
+  final pulumi.Input<
+    List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag>?
+  >?
+  srcSecureTags,
+
   /// Names of Network Threat Intelligence lists.
   /// The IPs in these lists will be matched against traffic source.
-  final pulumi.Input<List<String>?>? srcThreatIntelligences;
-
-  /// Creates a new [NetworkFirewallPolicyWithRulesPredefinedRuleMatch].
-  /// [destAddressGroups] Address groups which should be matched against the traffic destination.
-  /// [destFqdns] Fully Qualified Domain Name (FQDN) which should be matched against
-  /// [destIpRanges] Destination IP address range in CIDR format. Required for
-  /// [destRegionCodes] Region codes whose IP addresses will be used to match for destination
-  /// [destThreatIntelligences] Names of Network Threat Intelligence lists.
-  /// [layer4Configs] Pairs of IP protocols and ports that the rule should match.
-  /// [srcAddressGroups] Address groups which should be matched against the traffic source.
-  /// [srcFqdns] Fully Qualified Domain Name (FQDN) which should be matched against
-  /// [srcIpRanges] Source IP address range in CIDR format. Required for
-  /// [srcRegionCodes] Region codes whose IP addresses will be used to match for source
-  /// [srcSecureTags] List of secure tag values, which should be matched at the source
-  /// [srcThreatIntelligences] Names of Network Threat Intelligence lists.
-  const NetworkFirewallPolicyWithRulesPredefinedRuleMatch({
-    this.destAddressGroups,
-    this.destFqdns,
-    this.destIpRanges,
-    this.destRegionCodes,
-    this.destThreatIntelligences,
-    this.layer4Configs,
-    this.srcAddressGroups,
-    this.srcFqdns,
-    this.srcIpRanges,
-    this.srcRegionCodes,
-    this.srcSecureTags,
-    this.srcThreatIntelligences,
-  });
-
+  final pulumi.Input<List<String>?>? srcThreatIntelligences,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destAddressGroups': ?destAddressGroups,
@@ -88,30 +78,94 @@ class NetworkFirewallPolicyWithRulesPredefinedRuleMatch {
       'destIpRanges': ?destIpRanges,
       'destRegionCodes': ?destRegionCodes,
       'destThreatIntelligences': ?destThreatIntelligences,
-      'layer4Configs': ?pulumi.Input.mapOptionalInputValue<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config>, List<Map<String, dynamic>>>(layer4Configs, (value) => pulumi.Input.encodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'layer4Configs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config>,
+            List<Map<String, dynamic>>
+          >(
+            layer4Configs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'srcAddressGroups': ?srcAddressGroups,
       'srcFqdns': ?srcFqdns,
       'srcIpRanges': ?srcIpRanges,
       'srcRegionCodes': ?srcRegionCodes,
-      'srcSecureTags': ?pulumi.Input.mapOptionalInputValue<List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag>, List<Map<String, dynamic>>>(srcSecureTags, (value) => pulumi.Input.encodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'srcSecureTags':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag>,
+            List<Map<String, dynamic>>
+          >(
+            srcSecureTags,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'srcThreatIntelligences': ?srcThreatIntelligences,
     };
   }
 
-  factory NetworkFirewallPolicyWithRulesPredefinedRuleMatch.fromMap(Map<String, dynamic> map) {
-    return NetworkFirewallPolicyWithRulesPredefinedRuleMatch(
-      destAddressGroups: (() { final guardedValue = map['destAddressGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destFqdns: (() { final guardedValue = map['destFqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destIpRanges: (() { final guardedValue = map['destIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destRegionCodes: (() { final guardedValue = map['destRegionCodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destThreatIntelligences: (() { final guardedValue = map['destThreatIntelligences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      layer4Configs: (() { final guardedValue = map['layer4Configs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config>(guardedValue, (value) => NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      srcAddressGroups: (() { final guardedValue = map['srcAddressGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      srcFqdns: (() { final guardedValue = map['srcFqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      srcIpRanges: (() { final guardedValue = map['srcIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      srcRegionCodes: (() { final guardedValue = map['srcRegionCodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      srcSecureTags: (() { final guardedValue = map['srcSecureTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag>(guardedValue, (value) => NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      srcThreatIntelligences: (() { final guardedValue = map['srcThreatIntelligences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destAddressGroups: pulumi.decodeOptionalInput(
+        map['destAddressGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destFqdns: pulumi.decodeOptionalInput(
+        map['destFqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destIpRanges: pulumi.decodeOptionalInput(
+        map['destIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destRegionCodes: pulumi.decodeOptionalInput(
+        map['destRegionCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destThreatIntelligences: pulumi.decodeOptionalInput(
+        map['destThreatIntelligences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      layer4Configs: pulumi.decodeOptionalInput(
+        map['layer4Configs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkFirewallPolicyWithRulesPredefinedRuleMatchLayer4Config.fromMap,
+        ),
+      ),
+      srcAddressGroups: pulumi.decodeOptionalInput(
+        map['srcAddressGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      srcFqdns: pulumi.decodeOptionalInput(
+        map['srcFqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      srcIpRanges: pulumi.decodeOptionalInput(
+        map['srcIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      srcRegionCodes: pulumi.decodeOptionalInput(
+        map['srcRegionCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      srcSecureTags: pulumi.decodeOptionalInput(
+        map['srcSecureTags'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkFirewallPolicyWithRulesPredefinedRuleMatchSrcSecureTag.fromMap,
+        ),
+      ),
+      srcThreatIntelligences: pulumi.decodeOptionalInput(
+        map['srcThreatIntelligences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

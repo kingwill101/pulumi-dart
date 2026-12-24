@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZoneTenantUnit {
+class const GetZoneTenantUnit({
   /// Identifier
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetZoneTenantUnit].
-  /// [id] Identifier
-  const GetZoneTenantUnit({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetZoneTenantUnit.fromMap(Map<String, dynamic> map) {
-    return GetZoneTenantUnit(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

@@ -1,58 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_casb_webhooks_result_header.dart';
 
-class GetZeroTrustCasbWebhooksResult {
+class const GetZeroTrustCasbWebhooksResult({
   /// Type of authentication used for the webhook.
   /// Available values: "Basic Auth", "None", "Bearer Auth", "Static Headers", "HMAC-Signing".
-  final pulumi.Input<String> authenticationType;
+  required final pulumi.Input<String> authenticationType,
+
   /// Timestamp when the webhook configuration was created.
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Target URL for the webhook configuration. Where resulting data will be sent.
-  final pulumi.Input<String> destinationUrl;
+  required final pulumi.Input<String> destinationUrl,
+
   /// List of header keys configured for this webhook. Values are not included for security reasons.
-  final pulumi.Input<List<GetZeroTrustCasbWebhooksResultHeader>> headers;
+  required final pulumi.Input<List<GetZeroTrustCasbWebhooksResultHeader>>
+  headers,
+
   /// Unique identifier for the specific webhook configuration.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Account-specified display label for the webhook configuration.
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// Current status of the webhook configuration. If disabled, data cannot be sent through this configuration.
   /// Available values: "enabled", "disabled".
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Timestamp when the webhook configuration was last updated.
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// Version number of the configuration.
-  final pulumi.Input<int> version;
-
-  /// Creates a new [GetZeroTrustCasbWebhooksResult].
-  /// [authenticationType] Type of authentication used for the webhook.
-  /// [createdAt] Timestamp when the webhook configuration was created.
-  /// [destinationUrl] Target URL for the webhook configuration. Where resulting data will be sent.
-  /// [headers] List of header keys configured for this webhook. Values are not included for security reasons.
-  /// [id] Unique identifier for the specific webhook configuration.
-  /// [label] Account-specified display label for the webhook configuration.
-  /// [status] Current status of the webhook configuration. If disabled, data cannot be sent through this configuration.
-  /// [updatedAt] Timestamp when the webhook configuration was last updated.
-  /// [version] Version number of the configuration.
-  const GetZeroTrustCasbWebhooksResult({
-    required this.authenticationType,
-    required this.createdAt,
-    required this.destinationUrl,
-    required this.headers,
-    required this.id,
-    required this.label,
-    required this.status,
-    required this.updatedAt,
-    required this.version,
-  });
-
+  required final pulumi.Input<int> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': authenticationType,
       'createdAt': createdAt,
       'destinationUrl': destinationUrl,
-      'headers': pulumi.Input.mapInputValue<List<GetZeroTrustCasbWebhooksResultHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<GetZeroTrustCasbWebhooksResultHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'headers':
+          pulumi.Input.mapInputValue<
+            List<GetZeroTrustCasbWebhooksResultHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetZeroTrustCasbWebhooksResultHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'id': id,
       'label': label,
       'status': status,
@@ -61,17 +60,29 @@ class GetZeroTrustCasbWebhooksResult {
     };
   }
 
-  factory GetZeroTrustCasbWebhooksResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCasbWebhooksResult(
-      authenticationType: pulumi.Input.fromValue(map['authenticationType'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      destinationUrl: pulumi.Input.fromValue(map['destinationUrl'] as String),
-      headers: pulumi.Input.fromValue(pulumi.Input.decodeList<GetZeroTrustCasbWebhooksResultHeader>(map['headers']!, (value) => GetZeroTrustCasbWebhooksResultHeader.fromMap((value as Map).cast<String, dynamic>()))),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      label: pulumi.Input.fromValue(map['label'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      version: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['version'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationType: pulumi.decodeInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      destinationUrl: pulumi.decodeInput(
+        map['destinationUrl'],
+        pulumi.decodeString,
+      ),
+      headers: pulumi.decodeInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustCasbWebhooksResultHeader.fromMap,
+        ),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeInt),
     );
   }
 }

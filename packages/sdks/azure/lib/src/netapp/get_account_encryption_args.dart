@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountEncryption.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_account_encryption_get_account_encryption_args_doc}
-class GetAccountEncryptionArgs {
+class const GetAccountEncryptionArgs({
   /// The ID of the NetApp account where customer managed keys-based encryption is enabled.
-  final pulumi.Input<String> netappAccountId;
-
-  /// Creates a new [GetAccountEncryptionArgs].
-  /// [netappAccountId] The ID of the NetApp account where customer managed keys-based encryption is enabled.
-  const GetAccountEncryptionArgs({
-    required this.netappAccountId,
-  });
-
+  required final pulumi.Input<String> netappAccountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'netappAccountId': netappAccountId,
-    };
+    return <String, dynamic>{'netappAccountId': netappAccountId};
   }
 
-  factory GetAccountEncryptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountEncryptionArgs(
-      netappAccountId: pulumi.Input.fromValue(map['netappAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      netappAccountId: pulumi.decodeInput(
+        map['netappAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

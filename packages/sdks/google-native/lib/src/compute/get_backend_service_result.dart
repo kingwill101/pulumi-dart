@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_response.dart';
 import 'backend_service_cdn_policy_response.dart';
 import 'backend_service_connection_tracking_policy_response.dart';
@@ -18,188 +19,144 @@ import 'security_settings_response.dart';
 import 'subsetting_response.dart';
 
 /// Result data returned by getBackendService.
-class GetBackendServiceResult {
+class const GetBackendServiceResult({
   /// Lifetime of cookies in seconds. This setting is applicable to external and internal HTTP(S) load balancers and Traffic Director and requires GENERATED_COOKIE or HTTP_COOKIE session affinity. If set to 0, the cookie is non-persistent and lasts only until the end of the browser session (or equivalent). The maximum allowed value is two weeks (1,209,600). Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  final int? affinityCookieTtlSec;
+  final int? affinityCookieTtlSec,
+
   /// The list of backends that serve this BackendService.
-  final List<BackendResponse>? backends;
+  final List<BackendResponse>? backends,
+
   /// Cloud CDN configuration for this BackendService. Only available for specified load balancer types.
-  final BackendServiceCdnPolicyResponse? cdnPolicy;
-  final CircuitBreakersResponse? circuitBreakers;
+  final BackendServiceCdnPolicyResponse? cdnPolicy,
+  final CircuitBreakersResponse? circuitBreakers,
+
   /// Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
-  final String? compressionMode;
-  final ConnectionDrainingResponse? connectionDraining;
+  final String? compressionMode,
+  final ConnectionDrainingResponse? connectionDraining,
+
   /// Connection Tracking configuration for this BackendService. Connection tracking policy settings are only available for Network Load Balancing and Internal TCP/UDP Load Balancing.
-  final BackendServiceConnectionTrackingPolicyResponse? connectionTrackingPolicy;
+  final BackendServiceConnectionTrackingPolicyResponse?
+  connectionTrackingPolicy,
+
   /// Consistent Hash-based load balancing can be used to provide soft session affinity based on HTTP headers, cookies or other properties. This load balancing policy is applicable only for HTTP connections. The affinity to a particular destination host will be lost when one or more hosts are added/removed from the destination service. This field specifies parameters that control consistent hashing. This field is only applicable when localityLbPolicy is set to MAGLEV or RING_HASH. This field is applicable to either: - A regional backend service with the service_protocol set to HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to INTERNAL_MANAGED. - A global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED.
-  final ConsistentHashLoadBalancerSettingsResponse? consistentHash;
+  final ConsistentHashLoadBalancerSettingsResponse? consistentHash,
+
   /// Creation timestamp in RFC3339 text format.
-  final String? creationTimestamp;
+  final String? creationTimestamp,
+
   /// Headers that the load balancer adds to proxied requests. See [Creating custom headers](https://cloud.google.com/load-balancing/docs/custom-headers).
-  final List<String>? customRequestHeaders;
+  final List<String>? customRequestHeaders,
+
   /// Headers that the load balancer adds to proxied responses. See [Creating custom headers](https://cloud.google.com/load-balancing/docs/custom-headers).
-  final List<String>? customResponseHeaders;
+  final List<String>? customResponseHeaders,
+
   /// An optional description of this resource. Provide this property when you create the resource.
-  final String? description;
+  final String? description,
+
   /// The resource URL for the edge security policy associated with this backend service.
-  final String? edgeSecurityPolicy;
+  final String? edgeSecurityPolicy,
+
   /// If true, enables Cloud CDN for the backend service of an external HTTP(S) load balancer.
-  final bool? enableCDN;
+  final bool? enableCDN,
+
   /// Requires at least one backend instance group to be defined as a backup (failover) backend. For load balancers that have configurable failover: [Internal TCP/UDP Load Balancing](https://cloud.google.com/load-balancing/docs/internal/failover-overview) and [external TCP/UDP Load Balancing](https://cloud.google.com/load-balancing/docs/network/networklb-failover-overview).
-  final BackendServiceFailoverPolicyResponse? failoverPolicy;
+  final BackendServiceFailoverPolicyResponse? failoverPolicy,
+
   /// Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a BackendService. An up-to-date fingerprint must be provided in order to update the BackendService, otherwise the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve a BackendService.
-  final String? fingerprint;
+  final String? fingerprint,
+
   /// The list of URLs to the healthChecks, httpHealthChecks (legacy), or httpsHealthChecks (legacy) resource for health checking this backend service. Not all backend services support legacy health checks. See Load balancer guide. Currently, at most one health check can be specified for each backend service. Backend services with instance group or zonal NEG backends must have a health check. Backend services with internet or serverless NEG backends must not have a health check.
-  final List<String>? healthChecks;
+  final List<String>? healthChecks,
+
   /// The configurations for Identity-Aware Proxy on this resource. Not available for Internal TCP/UDP Load Balancing and Network Load Balancing.
-  final BackendServiceIAPResponse? iap;
+  final BackendServiceIAPResponse? iap,
+
   /// Specifies a preference for traffic sent from the proxy to the backend (or from the client to the backend for proxyless gRPC). The possible values are: - IPV4_ONLY: Only send IPv4 traffic to the backends of the backend service (Instance Group, Managed Instance Group, Network Endpoint Group), regardless of traffic from the client to the proxy. Only IPv4 health checks are used to check the health of the backends. This is the default setting. - PREFER_IPV6: Prioritize the connection to the endpoint's IPv6 address over its IPv4 address (provided there is a healthy IPv6 address). - IPV6_ONLY: Only send IPv6 traffic to the backends of the backend service (Instance Group, Managed Instance Group, Network Endpoint Group), regardless of traffic from the client to the proxy. Only IPv6 health checks are used to check the health of the backends. This field is applicable to either: - Advanced Global External HTTPS Load Balancing (load balancing scheme EXTERNAL_MANAGED), - Regional External HTTPS Load Balancing, - Internal TCP Proxy (load balancing scheme INTERNAL_MANAGED), - Regional Internal HTTPS Load Balancing (load balancing scheme INTERNAL_MANAGED), - Traffic Director with Envoy proxies and proxyless gRPC (load balancing scheme INTERNAL_SELF_MANAGED).
-  final String? ipAddressSelectionPolicy;
+  final String? ipAddressSelectionPolicy,
+
   /// Type of resource. Always compute#backendService for backend services.
-  final String? kind;
+  final String? kind,
+
   /// Specifies the load balancer type. A backend service created for one type of load balancer cannot be used with another. For more information, refer to Choosing a load balancer.
-  final String? loadBalancingScheme;
+  final String? loadBalancingScheme,
+
   /// A list of locality load-balancing policies to be used in order of preference. When you use localityLbPolicies, you must set at least one value for either the localityLbPolicies[].policy or the localityLbPolicies[].customPolicy field. localityLbPolicies overrides any value set in the localityLbPolicy field. For an example of how to use this field, see Define a list of preferred policies. Caution: This field and its children are intended for use in a service mesh that includes gRPC clients only. Envoy proxies can't use backend services that have this configuration.
-  final List<BackendServiceLocalityLoadBalancingPolicyConfigResponse>? localityLbPolicies;
+  final List<BackendServiceLocalityLoadBalancingPolicyConfigResponse>?
+  localityLbPolicies,
+
   /// The load balancing algorithm used within the scope of the locality. The possible values are: - ROUND_ROBIN: This is a simple policy in which each healthy backend is selected in round robin order. This is the default. - LEAST_REQUEST: An O(1) algorithm which selects two random healthy hosts and picks the host which has fewer active requests. - RING_HASH: The ring/modulo hash load balancer implements consistent hashing to backends. The algorithm has the property that the addition/removal of a host from a set of N hosts only affects 1/N of the requests. - RANDOM: The load balancer selects a random healthy host. - ORIGINAL_DESTINATION: Backend host is selected based on the client connection metadata, i.e., connections are opened to the same address as the destination address of the incoming connection before the connection was redirected to the load balancer. - MAGLEV: used as a drop in replacement for the ring hash load balancer. Maglev is not as stable as ring hash but has faster table lookup build times and host selection times. For more information about Maglev, see https://ai.google/research/pubs/pub44824 This field is applicable to either: - A regional backend service with the service_protocol set to HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to INTERNAL_MANAGED. - A global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED, INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is not NONE, and this field is not set to MAGLEV or RING_HASH, session affinity settings will not take effect. Only ROUND_ROBIN and RING_HASH are supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  final String? localityLbPolicy;
+  final String? localityLbPolicy,
+
   /// This field denotes the logging options for the load balancer traffic served by this backend service. If logging is enabled, logs will be exported to Stackdriver.
-  final BackendServiceLogConfigResponse? logConfig;
+  final BackendServiceLogConfigResponse? logConfig,
+
   /// Specifies the default maximum duration (timeout) for streams to this service. Duration is computed from the beginning of the stream until the response has been completely processed, including all retries. A stream that does not complete in this duration is closed. If not specified, there will be no timeout limit, i.e. the maximum duration is infinite. This value can be overridden in the PathMatcher configuration of the UrlMap that references this backend service. This field is only allowed when the loadBalancingScheme of the backend service is INTERNAL_SELF_MANAGED.
-  final DurationResponse? maxStreamDuration;
+  final DurationResponse? maxStreamDuration,
+
   /// Deployment metadata associated with the resource to be set by a GKE hub controller and read by the backend RCTH
-  final Map<String, String>? metadatas;
+  final Map<String, String>? metadatas,
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  final String? name;
+  final String? name,
+
   /// The URL of the network to which this backend service belongs. This field can only be specified when the load balancing scheme is set to INTERNAL.
-  final String? network;
+  final String? network,
+
   /// Settings controlling the ejection of unhealthy backend endpoints from the load balancing pool of each individual proxy instance that processes the traffic for the given backend service. If not set, this feature is considered disabled. Results of the outlier detection algorithm (ejection of endpoints from the load balancing pool and returning them back to the pool) are executed independently by each proxy instance of the load balancer. In most cases, more than one proxy instance handles the traffic received by a backend service. Thus, it is possible that an unhealthy endpoint is detected and ejected by only some of the proxies, and while this happens, other proxies may continue to send requests to the same unhealthy endpoint until they detect and eject the unhealthy endpoint. Applicable backend endpoints can be: - VM instances in an Instance Group - Endpoints in a Zonal NEG (GCE_VM_IP, GCE_VM_IP_PORT) - Endpoints in a Hybrid Connectivity NEG (NON_GCP_PRIVATE_IP_PORT) - Serverless NEGs, that resolve to Cloud Run, App Engine, or Cloud Functions Services - Private Service Connect NEGs, that resolve to Google-managed regional API endpoints or managed services published using Private Service Connect Applicable backend service types can be: - A global backend service with the loadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL_MANAGED. - A regional backend service with the serviceProtocol set to HTTP, HTTPS, or HTTP2, and loadBalancingScheme set to INTERNAL_MANAGED or EXTERNAL_MANAGED. Not supported for Serverless NEGs. Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  final OutlierDetectionResponse? outlierDetection;
+  final OutlierDetectionResponse? outlierDetection,
+
   /// Deprecated in favor of portName. The TCP port to connect on the backend. The default value is 80. For Internal TCP/UDP Load Balancing and Network Load Balancing, omit port.
-  final int? port;
+  final int? port,
+
   /// A named port on a backend instance group representing the port for communication to the backend VMs in that group. The named port must be [defined on each backend instance group](https://cloud.google.com/load-balancing/docs/backend-service#named_ports). This parameter has no meaning if the backends are NEGs. For Internal TCP/UDP Load Balancing and Network Load Balancing, omit port_name.
-  final String? portName;
+  final String? portName,
+
   /// The protocol this BackendService uses to communicate with backends. Possible values are HTTP, HTTPS, HTTP2, TCP, SSL, UDP or GRPC. depending on the chosen load balancer or Traffic Director configuration. Refer to the documentation for the load balancers or for Traffic Director for more information. Must be set to GRPC when the backend service is referenced by a URL map that is bound to target gRPC proxy.
-  final String? protocol;
+  final String? protocol,
+
   /// URL of the region where the regional backend service resides. This field is not applicable to global backend services. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body.
-  final String? region;
+  final String? region,
+
   /// The resource URL for the security policy associated with this backend service.
-  final String? securityPolicy;
+  final String? securityPolicy,
+
   /// This field specifies the security settings that apply to this backend service. This field is applicable to a global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED.
-  final SecuritySettingsResponse? securitySettings;
+  final SecuritySettingsResponse? securitySettings,
+
   /// Server-defined URL for the resource.
-  final String? selfLink;
+  final String? selfLink,
+
   /// Server-defined URL for this resource with the resource id.
-  final String? selfLinkWithId;
+  final String? selfLinkWithId,
+
   /// URLs of networkservices.ServiceBinding resources. Can only be set if load balancing scheme is INTERNAL_SELF_MANAGED. If set, lists of backends and health checks must be both empty.
-  final List<String>? serviceBindings;
+  final List<String>? serviceBindings,
+
   /// URL to networkservices.ServiceLbPolicy resource. Can only be set if load balancing scheme is EXTERNAL, EXTERNAL_MANAGED, INTERNAL_MANAGED or INTERNAL_SELF_MANAGED and the scope is global.
-  final String? serviceLbPolicy;
+  final String? serviceLbPolicy,
+
   /// Type of session affinity to use. The default is NONE. Only NONE and HEADER_FIELD are supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true. For more details, see: [Session Affinity](https://cloud.google.com/load-balancing/docs/backend-service#session_affinity).
-  final String? sessionAffinity;
-  final SubsettingResponse? subsetting;
+  final String? sessionAffinity,
+  final SubsettingResponse? subsetting,
+
   /// The backend service timeout has a different meaning depending on the type of load balancer. For more information see, Backend service settings. The default is 30 seconds. The full range of timeout values allowed goes from 1 through 2,147,483,647 seconds. This value can be overridden in the PathMatcher configuration of the UrlMap that references this backend service. Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true. Instead, use maxStreamDuration.
-  final int? timeoutSec;
-  final List<BackendServiceUsedByResponse>? usedBy;
+  final int? timeoutSec,
+  final List<BackendServiceUsedByResponse>? usedBy,
+
   /// The network scope of the backends that can be added to the backend service. This field can be either GLOBAL_VPC_NETWORK or REGIONAL_VPC_NETWORK. A backend service with the VPC scope set to GLOBAL_VPC_NETWORK is only allowed to have backends in global VPC networks. When the VPC scope is set to REGIONAL_VPC_NETWORK the backend service is only allowed to have backends in regional networks in the same scope as the backend service. Note: if not specified then GLOBAL_VPC_NETWORK will be used.
-  final String? vpcNetworkScope;
-
-  /// Creates a new [GetBackendServiceResult].
-  /// [affinityCookieTtlSec] Lifetime of cookies in seconds. This setting is applicable to external and internal HTTP(S) load balancers and Traffic Director and requires GENERATED_COOKIE or HTTP_COOKIE session affinity. If set to 0, the cookie is non-persistent and lasts only until the end of the browser session (or equivalent). The maximum allowed value is two weeks (1,209,600). Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  /// [backends] The list of backends that serve this BackendService.
-  /// [cdnPolicy] Cloud CDN configuration for this BackendService. Only available for specified load balancer types.
-  /// [circuitBreakers] Optional.
-  /// [compressionMode] Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
-  /// [connectionDraining] Optional.
-  /// [connectionTrackingPolicy] Connection Tracking configuration for this BackendService. Connection tracking policy settings are only available for Network Load Balancing and Internal TCP/UDP Load Balancing.
-  /// [consistentHash] Consistent Hash-based load balancing can be used to provide soft session affinity based on HTTP headers, cookies or other properties. This load balancing policy is applicable only for HTTP connections. The affinity to a particular destination host will be lost when one or more hosts are added/removed from the destination service. This field specifies parameters that control consistent hashing. This field is only applicable when localityLbPolicy is set to MAGLEV or RING_HASH. This field is applicable to either: - A regional backend service with the service_protocol set to HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to INTERNAL_MANAGED. - A global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED.
-  /// [creationTimestamp] Creation timestamp in RFC3339 text format.
-  /// [customRequestHeaders] Headers that the load balancer adds to proxied requests. See [Creating custom headers](https://cloud.google.com/load-balancing/docs/custom-headers).
-  /// [customResponseHeaders] Headers that the load balancer adds to proxied responses. See [Creating custom headers](https://cloud.google.com/load-balancing/docs/custom-headers).
-  /// [description] An optional description of this resource. Provide this property when you create the resource.
-  /// [edgeSecurityPolicy] The resource URL for the edge security policy associated with this backend service.
-  /// [enableCDN] If true, enables Cloud CDN for the backend service of an external HTTP(S) load balancer.
-  /// [failoverPolicy] Requires at least one backend instance group to be defined as a backup (failover) backend. For load balancers that have configurable failover: [Internal TCP/UDP Load Balancing](https://cloud.google.com/load-balancing/docs/internal/failover-overview) and [external TCP/UDP Load Balancing](https://cloud.google.com/load-balancing/docs/network/networklb-failover-overview).
-  /// [fingerprint] Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a BackendService. An up-to-date fingerprint must be provided in order to update the BackendService, otherwise the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve a BackendService.
-  /// [healthChecks] The list of URLs to the healthChecks, httpHealthChecks (legacy), or httpsHealthChecks (legacy) resource for health checking this backend service. Not all backend services support legacy health checks. See Load balancer guide. Currently, at most one health check can be specified for each backend service. Backend services with instance group or zonal NEG backends must have a health check. Backend services with internet or serverless NEG backends must not have a health check.
-  /// [iap] The configurations for Identity-Aware Proxy on this resource. Not available for Internal TCP/UDP Load Balancing and Network Load Balancing.
-  /// [ipAddressSelectionPolicy] Specifies a preference for traffic sent from the proxy to the backend (or from the client to the backend for proxyless gRPC). The possible values are: - IPV4_ONLY: Only send IPv4 traffic to the backends of the backend service (Instance Group, Managed Instance Group, Network Endpoint Group), regardless of traffic from the client to the proxy. Only IPv4 health checks are used to check the health of the backends. This is the default setting. - PREFER_IPV6: Prioritize the connection to the endpoint's IPv6 address over its IPv4 address (provided there is a healthy IPv6 address). - IPV6_ONLY: Only send IPv6 traffic to the backends of the backend service (Instance Group, Managed Instance Group, Network Endpoint Group), regardless of traffic from the client to the proxy. Only IPv6 health checks are used to check the health of the backends. This field is applicable to either: - Advanced Global External HTTPS Load Balancing (load balancing scheme EXTERNAL_MANAGED), - Regional External HTTPS Load Balancing, - Internal TCP Proxy (load balancing scheme INTERNAL_MANAGED), - Regional Internal HTTPS Load Balancing (load balancing scheme INTERNAL_MANAGED), - Traffic Director with Envoy proxies and proxyless gRPC (load balancing scheme INTERNAL_SELF_MANAGED).
-  /// [kind] Type of resource. Always compute#backendService for backend services.
-  /// [loadBalancingScheme] Specifies the load balancer type. A backend service created for one type of load balancer cannot be used with another. For more information, refer to Choosing a load balancer.
-  /// [localityLbPolicies] A list of locality load-balancing policies to be used in order of preference. When you use localityLbPolicies, you must set at least one value for either the localityLbPolicies[].policy or the localityLbPolicies[].customPolicy field. localityLbPolicies overrides any value set in the localityLbPolicy field. For an example of how to use this field, see Define a list of preferred policies. Caution: This field and its children are intended for use in a service mesh that includes gRPC clients only. Envoy proxies can't use backend services that have this configuration.
-  /// [localityLbPolicy] The load balancing algorithm used within the scope of the locality. The possible values are: - ROUND_ROBIN: This is a simple policy in which each healthy backend is selected in round robin order. This is the default. - LEAST_REQUEST: An O(1) algorithm which selects two random healthy hosts and picks the host which has fewer active requests. - RING_HASH: The ring/modulo hash load balancer implements consistent hashing to backends. The algorithm has the property that the addition/removal of a host from a set of N hosts only affects 1/N of the requests. - RANDOM: The load balancer selects a random healthy host. - ORIGINAL_DESTINATION: Backend host is selected based on the client connection metadata, i.e., connections are opened to the same address as the destination address of the incoming connection before the connection was redirected to the load balancer. - MAGLEV: used as a drop in replacement for the ring hash load balancer. Maglev is not as stable as ring hash but has faster table lookup build times and host selection times. For more information about Maglev, see https://ai.google/research/pubs/pub44824 This field is applicable to either: - A regional backend service with the service_protocol set to HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to INTERNAL_MANAGED. - A global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED, INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is not NONE, and this field is not set to MAGLEV or RING_HASH, session affinity settings will not take effect. Only ROUND_ROBIN and RING_HASH are supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  /// [logConfig] This field denotes the logging options for the load balancer traffic served by this backend service. If logging is enabled, logs will be exported to Stackdriver.
-  /// [maxStreamDuration] Specifies the default maximum duration (timeout) for streams to this service. Duration is computed from the beginning of the stream until the response has been completely processed, including all retries. A stream that does not complete in this duration is closed. If not specified, there will be no timeout limit, i.e. the maximum duration is infinite. This value can be overridden in the PathMatcher configuration of the UrlMap that references this backend service. This field is only allowed when the loadBalancingScheme of the backend service is INTERNAL_SELF_MANAGED.
-  /// [metadatas] Deployment metadata associated with the resource to be set by a GKE hub controller and read by the backend RCTH
-  /// [name] Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  /// [network] The URL of the network to which this backend service belongs. This field can only be specified when the load balancing scheme is set to INTERNAL.
-  /// [outlierDetection] Settings controlling the ejection of unhealthy backend endpoints from the load balancing pool of each individual proxy instance that processes the traffic for the given backend service. If not set, this feature is considered disabled. Results of the outlier detection algorithm (ejection of endpoints from the load balancing pool and returning them back to the pool) are executed independently by each proxy instance of the load balancer. In most cases, more than one proxy instance handles the traffic received by a backend service. Thus, it is possible that an unhealthy endpoint is detected and ejected by only some of the proxies, and while this happens, other proxies may continue to send requests to the same unhealthy endpoint until they detect and eject the unhealthy endpoint. Applicable backend endpoints can be: - VM instances in an Instance Group - Endpoints in a Zonal NEG (GCE_VM_IP, GCE_VM_IP_PORT) - Endpoints in a Hybrid Connectivity NEG (NON_GCP_PRIVATE_IP_PORT) - Serverless NEGs, that resolve to Cloud Run, App Engine, or Cloud Functions Services - Private Service Connect NEGs, that resolve to Google-managed regional API endpoints or managed services published using Private Service Connect Applicable backend service types can be: - A global backend service with the loadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL_MANAGED. - A regional backend service with the serviceProtocol set to HTTP, HTTPS, or HTTP2, and loadBalancingScheme set to INTERNAL_MANAGED or EXTERNAL_MANAGED. Not supported for Serverless NEGs. Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true.
-  /// [port] Deprecated in favor of portName. The TCP port to connect on the backend. The default value is 80. For Internal TCP/UDP Load Balancing and Network Load Balancing, omit port.
-  /// [portName] A named port on a backend instance group representing the port for communication to the backend VMs in that group. The named port must be [defined on each backend instance group](https://cloud.google.com/load-balancing/docs/backend-service#named_ports). This parameter has no meaning if the backends are NEGs. For Internal TCP/UDP Load Balancing and Network Load Balancing, omit port_name.
-  /// [protocol] The protocol this BackendService uses to communicate with backends. Possible values are HTTP, HTTPS, HTTP2, TCP, SSL, UDP or GRPC. depending on the chosen load balancer or Traffic Director configuration. Refer to the documentation for the load balancers or for Traffic Director for more information. Must be set to GRPC when the backend service is referenced by a URL map that is bound to target gRPC proxy.
-  /// [region] URL of the region where the regional backend service resides. This field is not applicable to global backend services. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body.
-  /// [securityPolicy] The resource URL for the security policy associated with this backend service.
-  /// [securitySettings] This field specifies the security settings that apply to this backend service. This field is applicable to a global backend service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED.
-  /// [selfLink] Server-defined URL for the resource.
-  /// [selfLinkWithId] Server-defined URL for this resource with the resource id.
-  /// [serviceBindings] URLs of networkservices.ServiceBinding resources. Can only be set if load balancing scheme is INTERNAL_SELF_MANAGED. If set, lists of backends and health checks must be both empty.
-  /// [serviceLbPolicy] URL to networkservices.ServiceLbPolicy resource. Can only be set if load balancing scheme is EXTERNAL, EXTERNAL_MANAGED, INTERNAL_MANAGED or INTERNAL_SELF_MANAGED and the scope is global.
-  /// [sessionAffinity] Type of session affinity to use. The default is NONE. Only NONE and HEADER_FIELD are supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true. For more details, see: [Session Affinity](https://cloud.google.com/load-balancing/docs/backend-service#session_affinity).
-  /// [subsetting] Optional.
-  /// [timeoutSec] The backend service timeout has a different meaning depending on the type of load balancer. For more information see, Backend service settings. The default is 30 seconds. The full range of timeout values allowed goes from 1 through 2,147,483,647 seconds. This value can be overridden in the PathMatcher configuration of the UrlMap that references this backend service. Not supported when the backend service is referenced by a URL map that is bound to target gRPC proxy that has validateForProxyless field set to true. Instead, use maxStreamDuration.
-  /// [usedBy] Optional.
-  /// [vpcNetworkScope] The network scope of the backends that can be added to the backend service. This field can be either GLOBAL_VPC_NETWORK or REGIONAL_VPC_NETWORK. A backend service with the VPC scope set to GLOBAL_VPC_NETWORK is only allowed to have backends in global VPC networks. When the VPC scope is set to REGIONAL_VPC_NETWORK the backend service is only allowed to have backends in regional networks in the same scope as the backend service. Note: if not specified then GLOBAL_VPC_NETWORK will be used.
-  const GetBackendServiceResult({
-    this.affinityCookieTtlSec,
-    this.backends,
-    this.cdnPolicy,
-    this.circuitBreakers,
-    this.compressionMode,
-    this.connectionDraining,
-    this.connectionTrackingPolicy,
-    this.consistentHash,
-    this.creationTimestamp,
-    this.customRequestHeaders,
-    this.customResponseHeaders,
-    this.description,
-    this.edgeSecurityPolicy,
-    this.enableCDN,
-    this.failoverPolicy,
-    this.fingerprint,
-    this.healthChecks,
-    this.iap,
-    this.ipAddressSelectionPolicy,
-    this.kind,
-    this.loadBalancingScheme,
-    this.localityLbPolicies,
-    this.localityLbPolicy,
-    this.logConfig,
-    this.maxStreamDuration,
-    this.metadatas,
-    this.name,
-    this.network,
-    this.outlierDetection,
-    this.port,
-    this.portName,
-    this.protocol,
-    this.region,
-    this.securityPolicy,
-    this.securitySettings,
-    this.selfLink,
-    this.selfLinkWithId,
-    this.serviceBindings,
-    this.serviceLbPolicy,
-    this.sessionAffinity,
-    this.subsetting,
-    this.timeoutSec,
-    this.usedBy,
-    this.vpcNetworkScope,
-  });
-
+  final String? vpcNetworkScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affinityCookieTtlSec': ?affinityCookieTtlSec,
-      'backends': ?(() { final guardedValue = backends; if (guardedValue == null) return null; return pulumi.Input.encodeList<BackendResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'backends': ?switch (backends) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<BackendResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'cdnPolicy': ?cdnPolicy?.toMap(),
       'circuitBreakers': ?circuitBreakers?.toMap(),
       'compressionMode': ?compressionMode,
@@ -219,7 +176,14 @@ class GetBackendServiceResult {
       'ipAddressSelectionPolicy': ?ipAddressSelectionPolicy,
       'kind': ?kind,
       'loadBalancingScheme': ?loadBalancingScheme,
-      'localityLbPolicies': ?(() { final guardedValue = localityLbPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<BackendServiceLocalityLoadBalancingPolicyConfigResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'localityLbPolicies': ?switch (localityLbPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            BackendServiceLocalityLoadBalancingPolicyConfigResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'localityLbPolicy': ?localityLbPolicy,
       'logConfig': ?logConfig?.toMap(),
       'maxStreamDuration': ?maxStreamDuration?.toMap(),
@@ -240,57 +204,172 @@ class GetBackendServiceResult {
       'sessionAffinity': ?sessionAffinity,
       'subsetting': ?subsetting?.toMap(),
       'timeoutSec': ?timeoutSec,
-      'usedBy': ?(() { final guardedValue = usedBy; if (guardedValue == null) return null; return pulumi.Input.encodeList<BackendServiceUsedByResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'usedBy': ?switch (usedBy) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            BackendServiceUsedByResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'vpcNetworkScope': ?vpcNetworkScope,
     };
   }
 
-  factory GetBackendServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetBackendServiceResult(
-      affinityCookieTtlSec: (() { final guardedValue = map['affinityCookieTtlSec']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      backends: (() { final guardedValue = map['backends']; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendResponse>(guardedValue, (value) => BackendResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      cdnPolicy: (() { final guardedValue = map['cdnPolicy']; if (guardedValue == null) return null; return BackendServiceCdnPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      circuitBreakers: (() { final guardedValue = map['circuitBreakers']; if (guardedValue == null) return null; return CircuitBreakersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      compressionMode: (() { final guardedValue = map['compressionMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionDraining: (() { final guardedValue = map['connectionDraining']; if (guardedValue == null) return null; return ConnectionDrainingResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      connectionTrackingPolicy: (() { final guardedValue = map['connectionTrackingPolicy']; if (guardedValue == null) return null; return BackendServiceConnectionTrackingPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      consistentHash: (() { final guardedValue = map['consistentHash']; if (guardedValue == null) return null; return ConsistentHashLoadBalancerSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customRequestHeaders: (() { final guardedValue = map['customRequestHeaders']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      customResponseHeaders: (() { final guardedValue = map['customResponseHeaders']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      edgeSecurityPolicy: (() { final guardedValue = map['edgeSecurityPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableCDN: (() { final guardedValue = map['enableCDN']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      failoverPolicy: (() { final guardedValue = map['failoverPolicy']; if (guardedValue == null) return null; return BackendServiceFailoverPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      healthChecks: (() { final guardedValue = map['healthChecks']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      iap: (() { final guardedValue = map['iap']; if (guardedValue == null) return null; return BackendServiceIAPResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ipAddressSelectionPolicy: (() { final guardedValue = map['ipAddressSelectionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      loadBalancingScheme: (() { final guardedValue = map['loadBalancingScheme']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localityLbPolicies: (() { final guardedValue = map['localityLbPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendServiceLocalityLoadBalancingPolicyConfigResponse>(guardedValue, (value) => BackendServiceLocalityLoadBalancingPolicyConfigResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      localityLbPolicy: (() { final guardedValue = map['localityLbPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      logConfig: (() { final guardedValue = map['logConfig']; if (guardedValue == null) return null; return BackendServiceLogConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      maxStreamDuration: (() { final guardedValue = map['maxStreamDuration']; if (guardedValue == null) return null; return DurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      metadatas: (() { final guardedValue = map['metadatas']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outlierDetection: (() { final guardedValue = map['outlierDetection']; if (guardedValue == null) return null; return OutlierDetectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      portName: (() { final guardedValue = map['portName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityPolicy: (() { final guardedValue = map['securityPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securitySettings: (() { final guardedValue = map['securitySettings']; if (guardedValue == null) return null; return SecuritySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfLinkWithId: (() { final guardedValue = map['selfLinkWithId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceBindings: (() { final guardedValue = map['serviceBindings']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      serviceLbPolicy: (() { final guardedValue = map['serviceLbPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sessionAffinity: (() { final guardedValue = map['sessionAffinity']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subsetting: (() { final guardedValue = map['subsetting']; if (guardedValue == null) return null; return SubsettingResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      timeoutSec: (() { final guardedValue = map['timeoutSec']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      usedBy: (() { final guardedValue = map['usedBy']; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendServiceUsedByResponse>(guardedValue, (value) => BackendServiceUsedByResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      vpcNetworkScope: (() { final guardedValue = map['vpcNetworkScope']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinityCookieTtlSec: pulumi.decodeOptional(
+        map['affinityCookieTtlSec'],
+        pulumi.decodeInt,
+      ),
+      backends: pulumi.decodeOptional(
+        map['backends'],
+        (value) => pulumi.decodeObjectList(value, BackendResponse.fromMap),
+      ),
+      cdnPolicy: pulumi.decodeNullableObject(
+        map['cdnPolicy'],
+        BackendServiceCdnPolicyResponse.fromMap,
+      ),
+      circuitBreakers: pulumi.decodeNullableObject(
+        map['circuitBreakers'],
+        CircuitBreakersResponse.fromMap,
+      ),
+      compressionMode: pulumi.decodeOptional(
+        map['compressionMode'],
+        pulumi.decodeString,
+      ),
+      connectionDraining: pulumi.decodeNullableObject(
+        map['connectionDraining'],
+        ConnectionDrainingResponse.fromMap,
+      ),
+      connectionTrackingPolicy: pulumi.decodeNullableObject(
+        map['connectionTrackingPolicy'],
+        BackendServiceConnectionTrackingPolicyResponse.fromMap,
+      ),
+      consistentHash: pulumi.decodeNullableObject(
+        map['consistentHash'],
+        ConsistentHashLoadBalancerSettingsResponse.fromMap,
+      ),
+      creationTimestamp: pulumi.decodeOptional(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      customRequestHeaders: pulumi.decodeOptional(
+        map['customRequestHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      customResponseHeaders: pulumi.decodeOptional(
+        map['customResponseHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      edgeSecurityPolicy: pulumi.decodeOptional(
+        map['edgeSecurityPolicy'],
+        pulumi.decodeString,
+      ),
+      enableCDN: pulumi.decodeOptional(map['enableCDN'], pulumi.decodeBool),
+      failoverPolicy: pulumi.decodeNullableObject(
+        map['failoverPolicy'],
+        BackendServiceFailoverPolicyResponse.fromMap,
+      ),
+      fingerprint: pulumi.decodeOptional(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      healthChecks: pulumi.decodeOptional(
+        map['healthChecks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      iap: pulumi.decodeNullableObject(
+        map['iap'],
+        BackendServiceIAPResponse.fromMap,
+      ),
+      ipAddressSelectionPolicy: pulumi.decodeOptional(
+        map['ipAddressSelectionPolicy'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      loadBalancingScheme: pulumi.decodeOptional(
+        map['loadBalancingScheme'],
+        pulumi.decodeString,
+      ),
+      localityLbPolicies: pulumi.decodeOptional(
+        map['localityLbPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackendServiceLocalityLoadBalancingPolicyConfigResponse.fromMap,
+        ),
+      ),
+      localityLbPolicy: pulumi.decodeOptional(
+        map['localityLbPolicy'],
+        pulumi.decodeString,
+      ),
+      logConfig: pulumi.decodeNullableObject(
+        map['logConfig'],
+        BackendServiceLogConfigResponse.fromMap,
+      ),
+      maxStreamDuration: pulumi.decodeNullableObject(
+        map['maxStreamDuration'],
+        DurationResponse.fromMap,
+      ),
+      metadatas: pulumi.decodeOptional(
+        map['metadatas'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      network: pulumi.decodeOptional(map['network'], pulumi.decodeString),
+      outlierDetection: pulumi.decodeNullableObject(
+        map['outlierDetection'],
+        OutlierDetectionResponse.fromMap,
+      ),
+      port: pulumi.decodeOptional(map['port'], pulumi.decodeInt),
+      portName: pulumi.decodeOptional(map['portName'], pulumi.decodeString),
+      protocol: pulumi.decodeOptional(map['protocol'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      securityPolicy: pulumi.decodeOptional(
+        map['securityPolicy'],
+        pulumi.decodeString,
+      ),
+      securitySettings: pulumi.decodeNullableObject(
+        map['securitySettings'],
+        SecuritySettingsResponse.fromMap,
+      ),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
+      selfLinkWithId: pulumi.decodeOptional(
+        map['selfLinkWithId'],
+        pulumi.decodeString,
+      ),
+      serviceBindings: pulumi.decodeOptional(
+        map['serviceBindings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceLbPolicy: pulumi.decodeOptional(
+        map['serviceLbPolicy'],
+        pulumi.decodeString,
+      ),
+      sessionAffinity: pulumi.decodeOptional(
+        map['sessionAffinity'],
+        pulumi.decodeString,
+      ),
+      subsetting: pulumi.decodeNullableObject(
+        map['subsetting'],
+        SubsettingResponse.fromMap,
+      ),
+      timeoutSec: pulumi.decodeOptional(map['timeoutSec'], pulumi.decodeInt),
+      usedBy: pulumi.decodeOptional(
+        map['usedBy'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BackendServiceUsedByResponse.fromMap,
+        ),
+      ),
+      vpcNetworkScope: pulumi.decodeOptional(
+        map['vpcNetworkScope'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

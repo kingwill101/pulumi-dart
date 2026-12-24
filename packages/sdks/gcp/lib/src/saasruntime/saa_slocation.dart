@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SaaSLocation {
+class const SaaSLocation({
   /// Name of location.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SaaSLocation].
-  /// [name] Name of location.
-  const SaaSLocation({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory SaaSLocation.fromMap(Map<String, dynamic> map) {
-    return SaaSLocation(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

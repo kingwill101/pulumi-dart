@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes {
-  final pulumi.Input<List<String>> hostnames;
-
-  /// Creates a new [ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes].
-  /// [hostnames] Required.
-  const ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes({
-    required this.hostnames,
-  });
-
+class const ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes({
+  required final pulumi.Input<List<String>> hostnames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostnames': hostnames,
-    };
+    return <String, dynamic>{'hostnames': hostnames};
   }
 
-  factory ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessApplicationTargetCriteriaExcludeTargetAttributes(
-      hostnames: pulumi.Input.fromValue((map['hostnames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostnames: pulumi.decodeInput(
+        map['hostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

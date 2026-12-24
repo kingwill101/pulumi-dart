@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linux_function_app_args.dart';
 import 'linux_function_app_auth_settings.dart';
 import 'linux_function_app_auth_settings_v2.dart';
@@ -356,108 +357,154 @@ class LinuxFunctionApp extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Please create a predefined share if you are restricting your storage account to a virtual network by setting `WEBSITE_CONTENTOVERVNET` to 1 in app_setting.
   late final pulumi.Output<Map<String, String>?> appSettings;
+
   /// A `authSettings` block as defined below.
   late final pulumi.Output<LinuxFunctionAppAuthSettings?> authSettings;
+
   /// An `authSettingsV2` block as defined below.
   late final pulumi.Output<LinuxFunctionAppAuthSettingsV2?> authSettingsV2;
+
   /// A `backup` block as defined below.
   late final pulumi.Output<LinuxFunctionAppBackup?> backup;
+
   /// Should built in logging be enabled. Configures `AzureWebJobsDashboard` app setting based on the configured storage setting. Defaults to `true`.
   ///
   /// &gt; **Note:** `builtinLoggingEnabled` is only supported for function app whose function runtime is running on version 1.x.
   late final pulumi.Output<bool?> builtinLoggingEnabled;
+
   /// Should the function app use Client Certificates.
   late final pulumi.Output<bool?> clientCertificateEnabled;
+
   /// Paths to exclude when using client certificates, separated by ;
   ///
   /// &gt; **Note:** TLS 1.3 and HTTP 2.0 don't support TLS renegotiation. These protocols will not work if your app is configured with client certificate settings that use TLS renegotiation. Either set `clientCertificateEnabled` to `false`, or set `clientCertificateMode` to `Optional` or `Required` and remove all `clientCertificateExclusionPaths`.
   late final pulumi.Output<String?> clientCertificateExclusionPaths;
+
   /// The mode of the Function App's client certificates requirement for incoming requests. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. Defaults to `Optional`.
   late final pulumi.Output<String?> clientCertificateMode;
+
   /// One or more `connectionString` blocks as defined below.
-  late final pulumi.Output<List<LinuxFunctionAppConnectionString>?> connectionStrings;
+  late final pulumi.Output<List<LinuxFunctionAppConnectionString>?>
+  connectionStrings;
+
   /// Should the settings for linking the Function App to storage be suppressed.
   late final pulumi.Output<bool?> contentShareForceDisabled;
+
   /// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
   late final pulumi.Output<String> customDomainVerificationId;
+
   /// The amount of memory in gigabyte-seconds that your application is allowed to consume per day. Setting this value only affects function apps under the consumption plan. Defaults to `0`.
   late final pulumi.Output<int?> dailyMemoryTimeQuota;
+
   /// The default hostname of the Linux Function App.
   late final pulumi.Output<String> defaultHostname;
+
   /// Is the Function App enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
   late final pulumi.Output<bool?> ftpPublishBasicAuthenticationEnabled;
+
   /// The runtime version associated with the Function App. Defaults to `~4`.
   late final pulumi.Output<String?> functionsExtensionVersion;
+
   /// The ID of the App Service Environment used by Function App.
   late final pulumi.Output<String> hostingEnvironmentId;
+
   /// Can the Function App only be accessed via HTTPS? Defaults to `false`.
   late final pulumi.Output<bool?> httpsOnly;
+
   /// A `identity` block as defined below.
   late final pulumi.Output<LinuxFunctionAppIdentity?> identity;
+
   /// The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
   late final pulumi.Output<String> keyVaultReferenceIdentityId;
+
   /// The Kind value for this Linux Function App.
   late final pulumi.Output<String> kind;
+
   /// The Azure Region where the Linux Function App should exist. Changing this forces a new Linux Function App to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Linux Function App. Changing this forces a new Linux Function App to be created. Limit the function name to 32 characters to avoid naming collisions. For more information about [Function App naming rule](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules#microsoftweb) and [Host ID Collisions](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-collisions)
   late final pulumi.Output<String> name;
+
   /// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`
   late final pulumi.Output<List<String>> outboundIpAddressLists;
+
   /// A comma separated list of outbound IP addresses as a string. For example `52.23.25.3,52.143.43.12`.
   late final pulumi.Output<String> outboundIpAddresses;
+
   /// A list of possible outbound IP addresses, not all of which are necessarily in use. This is a superset of `outboundIpAddressList`. For example `["52.23.25.3", "52.143.43.12"]`.
   late final pulumi.Output<List<String>> possibleOutboundIpAddressLists;
+
   /// A comma separated list of possible outbound IP addresses as a string. For example `52.23.25.3,52.143.43.12,52.143.43.17`. This is a superset of `outboundIpAddresses`.
   late final pulumi.Output<String> possibleOutboundIpAddresses;
+
   /// Should public network access be enabled for the Function App. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the Resource Group where the Linux Function App should exist. Changing this forces a new Linux Function App to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the App Service Plan within which to create this Function App.
   late final pulumi.Output<String> servicePlanId;
+
   /// A `siteConfig` block as defined below.
   late final pulumi.Output<LinuxFunctionAppSiteConfig> siteConfig;
+
   /// A `siteCredential` block as defined below.
-  late final pulumi.Output<List<LinuxFunctionAppSiteCredential>> siteCredentials;
+  late final pulumi.Output<List<LinuxFunctionAppSiteCredential>>
+  siteCredentials;
+
   /// A `stickySettings` block as defined below.
   late final pulumi.Output<LinuxFunctionAppStickySettings?> stickySettings;
+
   /// The access key which will be used to access the backend storage account for the Function App. Conflicts with `storageUsesManagedIdentity`.
   late final pulumi.Output<String?> storageAccountAccessKey;
+
   /// The backend storage account name which will be used by this Function App.
   late final pulumi.Output<String?> storageAccountName;
+
   /// One or more `storageAccount` blocks as defined below.
-  late final pulumi.Output<List<LinuxFunctionAppStorageAccount>?> storageAccounts;
+  late final pulumi.Output<List<LinuxFunctionAppStorageAccount>?>
+  storageAccounts;
+
   /// The Key Vault Secret ID, optionally including version, that contains the Connection String to connect to the storage account for this Function App.
   ///
   /// &gt; **Note:** `storageKeyVaultSecretId` cannot be used with `storageAccountName`.
   ///
   /// &gt; **Note:** `storageKeyVaultSecretId` used without a version will use the latest version of the secret, however, the service can take up to 24h to pick up a rotation of the latest version. See the [official docs](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#rotation) for more information.
   late final pulumi.Output<String?> storageKeyVaultSecretId;
+
   /// Should the Function App use Managed Identity to access the storage account. Conflicts with `storageAccountAccessKey`.
   ///
   /// &gt; **Note:** One of `storageAccountAccessKey` or `storageUsesManagedIdentity` must be specified when using `storageAccountName`.
   late final pulumi.Output<bool?> storageUsesManagedIdentity;
+
   /// A mapping of tags which should be assigned to the Linux Function App.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
   late final pulumi.Output<bool?> virtualNetworkBackupRestoreEnabled;
+
   /// The subnet id which will be used by this Function App for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
   ///
   /// &gt; **Note:** The AzureRM Terraform provider provides regional virtual network integration via the standalone resource appServiceVirtualNetworkSwiftConnection and in-line within this resource using the `virtualNetworkSubnetId` property. You cannot use both methods simultaneously. If the virtual network is set via the resource `appServiceVirtualNetworkSwiftConnection` then `ignoreChanges` should be used in the function app configuration.
   ///
   /// &gt; **Note:** Assigning the `virtualNetworkSubnetId` property requires [RBAC permissions on the subnet](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#permissions)
   late final pulumi.Output<String?> virtualNetworkSubnetId;
+
   /// Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`.
   ///
   /// &gt; **Note:** The feature can also be enabled via the app setting `WEBSITE_PULL_IMAGE_OVER_VNET`. Must be set to `true` when running in an App Service Environment.
   late final pulumi.Output<bool?> vnetImagePullEnabled;
+
   /// Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
   ///
   /// &gt; **Note:** Setting this value to true will disable the ability to use `zipDeployFile` which currently relies on the default publishing profile.
   late final pulumi.Output<bool?> webdeployPublishBasicAuthenticationEnabled;
+
   /// The local path and filename of the Zip packaged application to deploy to this Linux Function App.
   ///
   /// &gt; **Note:** Using this value requires either `WEBSITE_RUN_FROM_PACKAGE=1` or `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to be set on the App in `appSettings`. Refer to the [Azure docs](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies) for further details.
@@ -472,55 +519,171 @@ class LinuxFunctionApp extends pulumi.CustomResource {
     LinuxFunctionAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/linuxFunctionApp:LinuxFunctionApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['customDomainVerificationId', 'siteCredentials', 'storageAccountAccessKey'],
-        ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<LinuxFunctionAppBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appservice/linuxFunctionApp:LinuxFunctionApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'customDomainVerificationId',
+           'siteCredentials',
+           'storageAccountAccessKey',
+         ],
+       ) {
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<LinuxFunctionAppBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppBackup.fromMap),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppConnectionString>(guardedValue, (value) => LinuxFunctionAppConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppConnectionString.fromMap,
+        ),
+      ),
+    );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<LinuxFunctionAppIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<LinuxFunctionAppIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     servicePlanId = registerOutput<String>('servicePlanId');
-    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppSiteCredential>(guardedValue, (value) => LinuxFunctionAppSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>('stickySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppStickySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppSiteCredential.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
+    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>(
+      'stickySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppStickySettings.fromMap,
+      ),
+    );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppStorageAccount>(guardedValue, (value) => LinuxFunctionAppStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppStorageAccount.fromMap,
+        ),
+      ),
+    );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
     zipDeployFile = registerOutput<String>('zipDeployFile');
   }
 
@@ -543,54 +706,166 @@ class LinuxFunctionApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/linuxFunctionApp:LinuxFunctionApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<LinuxFunctionAppBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appservice/linuxFunctionApp:LinuxFunctionApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<LinuxFunctionAppBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppBackup.fromMap),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppConnectionString>(guardedValue, (value) => LinuxFunctionAppConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppConnectionString.fromMap,
+        ),
+      ),
+    );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<LinuxFunctionAppIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<LinuxFunctionAppIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     servicePlanId = registerOutput<String>('servicePlanId');
-    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppSiteCredential>(guardedValue, (value) => LinuxFunctionAppSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>('stickySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppStickySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppSiteCredential.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
+    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>(
+      'stickySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppStickySettings.fromMap,
+      ),
+    );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppStorageAccount>(guardedValue, (value) => LinuxFunctionAppStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppStorageAccount.fromMap,
+        ),
+      ),
+    );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
     zipDeployFile = registerOutput<String>('zipDeployFile');
   }
 
@@ -601,52 +876,168 @@ class LinuxFunctionApp extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['customDomainVerificationId', 'siteCredentials', 'storageAccountAccessKey'],
+        additionalSecretOutputs: const [
+          'customDomainVerificationId',
+          'siteCredentials',
+          'storageAccountAccessKey',
+        ],
         isResourceReference: true,
       ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<LinuxFunctionAppBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<LinuxFunctionAppAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<LinuxFunctionAppAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<LinuxFunctionAppBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppBackup.fromMap),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppConnectionString>(guardedValue, (value) => LinuxFunctionAppConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings = registerOutput<List<LinuxFunctionAppConnectionString>?>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppConnectionString.fromMap,
+        ),
+      ),
+    );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<LinuxFunctionAppIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<LinuxFunctionAppIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     servicePlanId = registerOutput<String>('servicePlanId');
-    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppSiteCredential>(guardedValue, (value) => LinuxFunctionAppSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>('stickySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxFunctionAppStickySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<LinuxFunctionAppSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinuxFunctionAppSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<LinuxFunctionAppSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppSiteCredential.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
+    stickySettings = registerOutput<LinuxFunctionAppStickySettings?>(
+      'stickySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxFunctionAppStickySettings.fromMap,
+      ),
+    );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxFunctionAppStorageAccount>(guardedValue, (value) => LinuxFunctionAppStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts = registerOutput<List<LinuxFunctionAppStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxFunctionAppStorageAccount.fromMap,
+        ),
+      ),
+    );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
     zipDeployFile = registerOutput<String>('zipDeployFile');
   }
 }

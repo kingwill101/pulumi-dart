@@ -4,24 +4,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'entry.dart';
 
 /// Result data returned by someData.
-class SomeDataResult {
-  final List<Map<String, Entry>>? nestedOutput;
-
-  /// Creates a new [SomeDataResult].
-  /// [nestedOutput] Optional.
-  const SomeDataResult({
-    this.nestedOutput,
-  });
-
+class const SomeDataResult({
+  final List<Map<String, Entry>>? nestedOutput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'nested_output': ?(() { final guardedValue = nestedOutput; if (guardedValue == null) return null; return pulumi.Input.encodeList<Map<String, Entry>, Map<String, Map<String, dynamic>>>(guardedValue, (value) => pulumi.Input.encodeMapValues<Entry, Map<String, dynamic>>(value, (value) => value.toMap())); })(),
+      'nested_output': ?switch (nestedOutput) { null => null, final guardedValue => pulumi.Input.encodeList<Map<String, Entry>, Map<String, Map<String, dynamic>>>(guardedValue, (value) => pulumi.Input.encodeMapValues<Entry, Map<String, dynamic>>(value, (value) => value.toMap())) },
     };
   }
 
-  factory SomeDataResult.fromMap(Map<String, dynamic> map) {
-    return SomeDataResult(
-      nestedOutput: (() { final guardedValue = map['nested_output']; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, Entry>>(guardedValue, (value) => pulumi.Input.decodeMapValues<Entry>(value, (value) => Entry.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nestedOutput: pulumi.decodeOptional(map['nested_output'], (value) => pulumi.decodeList(value, (value) => pulumi.decodeObjectMap(value, Entry.fromMap))),
     );
   }
 }

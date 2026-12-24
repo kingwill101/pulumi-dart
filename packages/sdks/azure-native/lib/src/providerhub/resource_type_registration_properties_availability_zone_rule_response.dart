@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The availability zone rule.
-class ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse {
-  final pulumi.Input<String?>? availabilityZonePolicy;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse].
-  /// [availabilityZonePolicy] Optional.
-  const ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse({
-    this.availabilityZonePolicy,
-  });
-
+class const ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse({
+  final pulumi.Input<String?>? availabilityZonePolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'availabilityZonePolicy': ?availabilityZonePolicy,
-    };
+    return <String, dynamic>{'availabilityZonePolicy': ?availabilityZonePolicy};
   }
 
-  factory ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesAvailabilityZoneRuleResponse(
-      availabilityZonePolicy: (() { final guardedValue = map['availabilityZonePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZonePolicy: pulumi.decodeOptionalInput(
+        map['availabilityZonePolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

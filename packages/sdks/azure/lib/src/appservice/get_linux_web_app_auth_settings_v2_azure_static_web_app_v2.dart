@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2 {
+class const GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2({
   /// The OAuth 2.0 client ID used by the app for authentication.
-  final pulumi.Input<String> clientId;
-
-  /// Creates a new [GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2].
-  /// [clientId] The OAuth 2.0 client ID used by the app for authentication.
-  const GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2({
-    required this.clientId,
-  });
-
+  required final pulumi.Input<String> clientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': clientId,
-    };
+    return <String, dynamic>{'clientId': clientId};
   }
 
-  factory GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppAuthSettingsV2AzureStaticWebAppV2(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
     );
   }
 }

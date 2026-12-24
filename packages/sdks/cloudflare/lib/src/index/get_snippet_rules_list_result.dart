@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSnippetRulesListResult {
+class const GetSnippetRulesListResult({
   /// Provide an informative description of the rule.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Indicate whether to execute the rule.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Define the expression that determines which traffic matches the rule.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// Specify the unique ID of the rule.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Specify the timestamp of when the rule was last modified.
-  final pulumi.Input<String> lastUpdated;
+  required final pulumi.Input<String> lastUpdated,
+
   /// Identify the snippet.
-  final pulumi.Input<String> snippetName;
-
-  /// Creates a new [GetSnippetRulesListResult].
-  /// [description] Provide an informative description of the rule.
-  /// [enabled] Indicate whether to execute the rule.
-  /// [expression] Define the expression that determines which traffic matches the rule.
-  /// [id] Specify the unique ID of the rule.
-  /// [lastUpdated] Specify the timestamp of when the rule was last modified.
-  /// [snippetName] Identify the snippet.
-  const GetSnippetRulesListResult({
-    required this.description,
-    required this.enabled,
-    required this.expression,
-    required this.id,
-    required this.lastUpdated,
-    required this.snippetName,
-  });
-
+  required final pulumi.Input<String> snippetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -43,14 +32,14 @@ class GetSnippetRulesListResult {
     };
   }
 
-  factory GetSnippetRulesListResult.fromMap(Map<String, dynamic> map) {
-    return GetSnippetRulesListResult(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      lastUpdated: pulumi.Input.fromValue(map['lastUpdated'] as String),
-      snippetName: pulumi.Input.fromValue(map['snippetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      lastUpdated: pulumi.decodeInput(map['lastUpdated'], pulumi.decodeString),
+      snippetName: pulumi.decodeInput(map['snippetName'], pulumi.decodeString),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network status for the sessions.
-enum SessionNetworkStatus implements pulumi.PulumiEnum<String> {
+enum SessionNetworkStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEgressEnabled("EgressEnabled"),
   valueEgressDisabled("EgressDisabled");
 
-  const SessionNetworkStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SessionNetworkStatus fromValue(String value) {
-    for (final item in SessionNetworkStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SessionNetworkStatus value: $value');
-  }
+  static SessionNetworkStatus fromValue(String value) => switch (value) {
+    "EgressEnabled" => .valueEgressEnabled,
+    "EgressDisabled" => .valueEgressDisabled,
+    _ => throw ArgumentError('Unknown SessionNetworkStatus value: $value'),
+  };
 }

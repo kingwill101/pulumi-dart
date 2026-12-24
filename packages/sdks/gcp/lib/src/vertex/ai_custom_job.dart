@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_custom_job_args.dart';
 import 'ai_custom_job_encryption_spec.dart';
 import 'ai_custom_job_error.dart';
@@ -2158,6 +2159,7 @@ import 'ai_custom_job_state.dart';
 class AiCustomJob extends pulumi.CustomResource {
   /// Time when the CustomJob was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2165,44 +2167,59 @@ class AiCustomJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the CustomJob.
   /// The name can be up to 128 characters long and can consist of any UTF-8 characters.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Customer-managed encryption key options for a CustomJob.
   /// Structure is documented below.
   late final pulumi.Output<AiCustomJobEncryptionSpec?> encryptionSpec;
+
   /// Time when the CustomJob entered any of the following states: `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED`.
   late final pulumi.Output<String> endTime;
+
   /// Only populated when job's state is `JOB_STATE_FAILED` or `JOB_STATE_CANCELLED`.
   /// Structure is documented below.
   late final pulumi.Output<List<AiCustomJobError>> errors;
+
   /// Job spec.
   /// Structure is documented below.
   late final pulumi.Output<AiCustomJobJobSpec> jobSpec;
+
   /// The labels with user-defined metadata to organize CustomJobs.
   /// Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed.
   /// See https://goo.gl/xmQnxf for more information and examples of labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource name of the CustomJob.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The Google Cloud region to run the custom job in.
   late final pulumi.Output<String> region;
+
   /// Time when the CustomJob for the first time entered the `JOB_STATE_RUNNING` state.
   late final pulumi.Output<String> startTime;
+
   /// The detailed state of the job.
   late final pulumi.Output<String> state;
+
   /// Time when the CustomJob was most recently updated.
   late final pulumi.Output<String> updateTime;
+
   /// URIs for accessing interactive shells (one URI for each training node).
   late final pulumi.Output<Map<String, String>> webAccessUris;
 
@@ -2215,29 +2232,69 @@ class AiCustomJob extends pulumi.CustomResource {
     AiCustomJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiCustomJob:AiCustomJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:vertex/aiCustomJob:AiCustomJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiCustomJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiCustomJobError>(guardedValue, (value) => AiCustomJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobSpec = registerOutput<AiCustomJobJobSpec>('jobSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobJobSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiCustomJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiCustomJobError.fromMap),
+      ),
+    );
+    jobSpec = registerOutput<AiCustomJobJobSpec>(
+      'jobSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobJobSpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    webAccessUris = registerOutput<Map<String, String>>('webAccessUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    webAccessUris = registerOutput<Map<String, String>>(
+      'webAccessUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AiCustomJob] resource's state with the given [name] and [id].
@@ -2259,28 +2316,68 @@ class AiCustomJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiCustomJob:AiCustomJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiCustomJob:AiCustomJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiCustomJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiCustomJobError>(guardedValue, (value) => AiCustomJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobSpec = registerOutput<AiCustomJobJobSpec>('jobSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobJobSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiCustomJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiCustomJobError.fromMap),
+      ),
+    );
+    jobSpec = registerOutput<AiCustomJobJobSpec>(
+      'jobSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobJobSpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    webAccessUris = registerOutput<Map<String, String>>('webAccessUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    webAccessUris = registerOutput<Map<String, String>>(
+      'webAccessUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AiCustomJob] resource.
@@ -2290,25 +2387,65 @@ class AiCustomJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiCustomJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiCustomJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiCustomJobError>(guardedValue, (value) => AiCustomJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobSpec = registerOutput<AiCustomJobJobSpec>('jobSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiCustomJobJobSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    errors = registerOutput<List<AiCustomJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiCustomJobError.fromMap),
+      ),
+    );
+    jobSpec = registerOutput<AiCustomJobJobSpec>(
+      'jobSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiCustomJobJobSpec.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    webAccessUris = registerOutput<Map<String, String>>('webAccessUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    webAccessUris = registerOutput<Map<String, String>>(
+      'webAccessUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

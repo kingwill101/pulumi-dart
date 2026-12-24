@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'list_meta_patch.dart';
 import 'status_details_patch.dart';
 
@@ -8,61 +9,66 @@ import 'status_details_patch.dart';
 /// The set of arguments for StatusPatch.
 /// {@endtemplate}
 /// {@macro pulumi_meta_v1_status_patch_args_doc}
-class StatusPatchArgs {
+class const StatusPatchArgs({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Suggested HTTP return code for this status, 0 if not set.
-  final pulumi.Input<int?>? code;
+  final pulumi.Input<int?>? code,
+
   /// Extended data associated with the reason.  Each reason may define its own extended details. This field is optional and the data returned is not guaranteed to conform to any schema except that defined by the reason type.
-  final pulumi.Input<StatusDetailsPatch?>? details;
+  final pulumi.Input<StatusDetailsPatch?>? details,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// A human-readable description of the status of this operation.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<ListMetaPatch?>? metadata;
+  final pulumi.Input<ListMetaPatch?>? metadata,
+
   /// A machine-readable description of why this operation is in the "Failure" status. If this value is empty there is no information available. A Reason clarifies an HTTP status code but does not override it.
-  final pulumi.Input<String?>? reason;
-
-  /// Creates a new [StatusPatchArgs].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [code] Suggested HTTP return code for this status, 0 if not set.
-  /// [details] Extended data associated with the reason.  Each reason may define its own extended details. This field is optional and the data returned is not guaranteed to conform to any schema except that defined by the reason type.
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [message] A human-readable description of the status of this operation.
-  /// [metadata] Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [reason] A machine-readable description of why this operation is in the "Failure" status. If this value is empty there is no information available. A Reason clarifies an HTTP status code but does not override it.
-  const StatusPatchArgs({
-    this.apiVersion,
-    this.code,
-    this.details,
-    this.kind,
-    this.message,
-    this.metadata,
-    this.reason,
-  });
-
+  final pulumi.Input<String?>? reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'code': ?code,
-      'details': ?pulumi.Input.mapOptionalInputValue<StatusDetailsPatch, Map<String, dynamic>>(details, (value) => value.toMap()),
+      'details':
+          ?pulumi.Input.mapOptionalInputValue<
+            StatusDetailsPatch,
+            Map<String, dynamic>
+          >(details, (value) => value.toMap()),
       'kind': ?kind,
       'message': ?message,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ListMetaPatch, Map<String, dynamic>>(metadata, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListMetaPatch,
+            Map<String, dynamic>
+          >(metadata, (value) => value.toMap()),
       'reason': ?reason,
     };
   }
 
-  factory StatusPatchArgs.fromMap(Map<String, dynamic> map) {
-    return StatusPatchArgs(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StatusDetailsPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeInt),
+      details: pulumi.decodeOptionalObjectInput(
+        map['details'],
+        StatusDetailsPatch.fromMap,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ListMetaPatch.fromMap,
+      ),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
     );
   }
 }

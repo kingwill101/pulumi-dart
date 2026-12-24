@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_args.dart';
 import 'schema_state.dart';
 
@@ -155,30 +156,43 @@ import 'schema_state.dart';
 class Schema extends pulumi.CustomResource {
   /// ARN of the schema.
   late final pulumi.Output<String> arn;
+
   /// Compatibility mode of the schema. Values values are: `NONE`, `DISABLED`, `BACKWARD`, `BACKWARD_ALL`, `FORWARD`, `FORWARD_ALL`, `FULL`, and `FULL_ALL`.
   late final pulumi.Output<String> compatibility;
+
   /// Data format of the schema definition. Valid values are `AVRO`, `JSON` and `PROTOBUF`.
   late final pulumi.Output<String> dataFormat;
+
   /// Description of the schema.
   late final pulumi.Output<String?> description;
+
   /// Latest version of the schema associated with the returned schema definition.
   late final pulumi.Output<int> latestSchemaVersion;
+
   /// Next version of the schema associated with the returned schema definition.
   late final pulumi.Output<int> nextSchemaVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the Glue Registry to create the schema in.
   late final pulumi.Output<String> registryArn;
+
   /// Name of the Glue Registry.
   late final pulumi.Output<String> registryName;
+
   /// Version number of the checkpoint (the last time the compatibility mode was changed).
   late final pulumi.Output<int> schemaCheckpoint;
+
   /// Schema definition using the `dataFormat` setting for `schemaName`.
   late final pulumi.Output<String> schemaDefinition;
+
   /// Name of the schema.
   late final pulumi.Output<String> schemaName;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -186,16 +200,13 @@ class Schema extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Schema]. {@macro pulumi_glue_schema_schema_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Schema(
-    String name, {
-    SchemaArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:glue/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Schema(String name, {SchemaArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:glue/schema:Schema',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     compatibility = registerOutput<String>('compatibility');
     dataFormat = registerOutput<String>('dataFormat');
@@ -208,8 +219,20 @@ class Schema extends pulumi.CustomResource {
     schemaCheckpoint = registerOutput<int>('schemaCheckpoint');
     schemaDefinition = registerOutput<String>('schemaDefinition');
     schemaName = registerOutput<String>('schemaName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Schema] resource's state with the given [name] and [id].
@@ -231,11 +254,11 @@ class Schema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/schema:Schema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     compatibility = registerOutput<String>('compatibility');
     dataFormat = registerOutput<String>('dataFormat');
@@ -248,8 +271,20 @@ class Schema extends pulumi.CustomResource {
     schemaCheckpoint = registerOutput<int>('schemaCheckpoint');
     schemaDefinition = registerOutput<String>('schemaDefinition');
     schemaName = registerOutput<String>('schemaName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Schema] resource.
@@ -273,7 +308,19 @@ class Schema extends pulumi.CustomResource {
     schemaCheckpoint = registerOutput<int>('schemaCheckpoint');
     schemaDefinition = registerOutput<String>('schemaDefinition');
     schemaName = registerOutput<String>('schemaName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

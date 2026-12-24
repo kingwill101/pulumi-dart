@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_engine_service_args.dart';
 import 'get_app_engine_service_result.dart';
 import 'get_cluster_istio_service_args.dart';
@@ -396,11 +397,13 @@ pulumi.Output<GetAppEngineServiceResult> getAppEngineServiceOutput(
   GetAppEngineServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getAppEngineService:getAppEngineService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppEngineServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getAppEngineService:getAppEngineService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppEngineServiceResult.fromMap);
 }
 
 /// A Monitoring Service is the root resource under which operational aspects of a
@@ -570,11 +573,13 @@ pulumi.Output<GetClusterIstioServiceResult> getClusterIstioServiceOutput(
   GetClusterIstioServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getClusterIstioService:getClusterIstioService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterIstioServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getClusterIstioService:getClusterIstioService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterIstioServiceResult.fromMap);
 }
 
 /// A Monitoring Service is the root resource under which operational aspects of a
@@ -737,11 +742,13 @@ pulumi.Output<GetIstioCanonicalServiceResult> getIstioCanonicalServiceOutput(
   GetIstioCanonicalServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getIstioCanonicalService:getIstioCanonicalService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIstioCanonicalServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getIstioCanonicalService:getIstioCanonicalService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIstioCanonicalServiceResult.fromMap);
 }
 
 /// A Monitoring Service is the root resource under which operational aspects of a
@@ -904,11 +911,13 @@ pulumi.Output<GetMeshIstioServiceResult> getMeshIstioServiceOutput(
   GetMeshIstioServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getMeshIstioService:getMeshIstioService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMeshIstioServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getMeshIstioService:getMeshIstioService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMeshIstioServiceResult.fromMap);
 }
 
 /// A NotificationChannel is a medium through which an alert is delivered
@@ -1200,11 +1209,13 @@ pulumi.Output<GetNotificationChannelResult> getNotificationChannelOutput(
   GetNotificationChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getNotificationChannel:getNotificationChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getNotificationChannel:getNotificationChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationChannelResult.fromMap);
 }
 
 /// Get the value and metadata from a Secret Manager secret version. For more information see the [official documentation](https://cloud.google.com/secret-manager/docs/) and [API](https://cloud.google.com/secret-manager/docs/reference/rest/v1/projects.secrets.versions). If you don't need the metadata (i.e., if you want to use a more limited role to access the secret version only), see also the gcp.secretmanager.getSecretVersionAccess datasource.
@@ -1329,11 +1340,13 @@ pulumi.Output<GetSecretVersionResult> getSecretVersionOutput(
   GetSecretVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getSecretVersion:getSecretVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getSecretVersion:getSecretVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretVersionResult.fromMap);
 }
 
 /// Returns the list of IP addresses that checkers run from. For more information see
@@ -1443,8 +1456,7 @@ pulumi.Output<GetSecretVersionResult> getSecretVersionOutput(
 ///   ipList: ${ips.uptimeCheckIps}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetUptimeCheckIPsResult> getUptimeCheckIPs(
-  {
+Future<GetUptimeCheckIPsResult> getUptimeCheckIPs({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1456,13 +1468,14 @@ Future<GetUptimeCheckIPsResult> getUptimeCheckIPs(
   return GetUptimeCheckIPsResult.fromMap(result);
 }
 
-pulumi.Output<GetUptimeCheckIPsResult> getUptimeCheckIPsOutput(
-  {
+pulumi.Output<GetUptimeCheckIPsResult> getUptimeCheckIPsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:monitoring/getUptimeCheckIPs:getUptimeCheckIPs',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetUptimeCheckIPsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:monitoring/getUptimeCheckIPs:getUptimeCheckIPs',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetUptimeCheckIPsResult.fromMap);
 }

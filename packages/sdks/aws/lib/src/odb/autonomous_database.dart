@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autonomous_database_admin_password_source.dart';
 import 'autonomous_database_args.dart';
 import 'autonomous_database_customer_contacts_to_send_to_oci.dart';
@@ -502,150 +503,229 @@ import 'autonomous_database_transportable_tablespace.dart';
 class AutonomousDatabase extends pulumi.CustomResource {
   /// Actual data storage currently in use, in TB.
   late final pulumi.Output<double> actualUsedDataStorageSizeInTbs;
+
   /// Sensitive password for the `ADMIN` user. Must be between 12 and 30 characters. This value is stored in Terraform state. Conflicts with `adminPasswordSource` and `adminPasswordWo`.
   late final pulumi.Output<String?> adminPassword;
+
   /// Source of the `ADMIN` password. Conflicts with `adminPassword` and `adminPasswordWo`. See `adminPasswordSource` Block below.
-  late final pulumi.Output<AutonomousDatabaseAdminPasswordSource?> adminPasswordSource;
+  late final pulumi.Output<AutonomousDatabaseAdminPasswordSource?>
+  adminPasswordSource;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Sensitive write-only password for the `ADMIN` user. Must be between 12 and 30 characters. The value is sent to AWS but is never stored in pulumi preview or state. Requires Terraform 1.11 or later. Set `adminPasswordWoVersion` with this argument. Conflicts with `adminPassword` and `adminPasswordSource`.
   late final pulumi.Output<String?> adminPasswordWo;
+
   /// Arbitrary integer stored in state. Change this value together with `adminPasswordWo` to rotate the ADMIN password.
   late final pulumi.Output<int?> adminPasswordWoVersion;
+
   /// Storage currently allocated, in TB.
   late final pulumi.Output<double> allocatedStorageSizeInTbs;
+
   /// List of between 1 and 1024 IP addresses allowed to access the database.
   late final pulumi.Output<List<String>> allowlistedIps;
+
   /// ARN of the Autonomous Database.
   late final pulumi.Output<String> arn;
+
   /// Automatic refresh frequency, in seconds, for a refreshable clone.
   late final pulumi.Output<int> autoRefreshFrequencyInSeconds;
+
   /// Refresh lag, in seconds, between a refreshable clone and its source.
   late final pulumi.Output<int> autoRefreshPointLagInSeconds;
+
   /// Maintenance schedule type. Valid values are `EARLY` and `REGULAR`.
   late final pulumi.Output<String> autonomousMaintenanceScheduleType;
+
   /// Availability Zone of the database.
   late final pulumi.Output<String> availabilityZone;
+
   /// Availability Zone ID of the database.
   late final pulumi.Output<String> availabilityZoneId;
+
   /// Oracle Database versions available for upgrade.
   late final pulumi.Output<List<String>> availableUpgradeVersions;
+
   /// Automatic backup retention period, in days.
   late final pulumi.Output<int> backupRetentionPeriodInDays;
+
   /// Maximum compute capacity under the bring-your-own-license model. Minimum value is `2`.
   late final pulumi.Output<double> byolComputeCountLimit;
+
   /// Database character set. Changing this value creates a new resource.
   late final pulumi.Output<String> characterSet;
+
   /// Compute capacity in ECPUs or OCPUs. Valid values are from `0.1` through `512`.
   late final pulumi.Output<double> computeCount;
+
   /// Compute model, either `ECPU` or `OCPU`.
   late final pulumi.Output<String> computeModel;
+
   /// Allocated CPU core count. Valid values are from `1` through `128`.
   late final pulumi.Output<int> cpuCoreCount;
+
   /// Creation date and time.
   late final pulumi.Output<String> createdAt;
+
   /// Customer contacts that receive operational notifications from OCI. See `customerContactsToSendToOci` Block below.
-  late final pulumi.Output<List<AutonomousDatabaseCustomerContactsToSendToOci>?> customerContactsToSendToOcis;
+  late final pulumi.Output<List<AutonomousDatabaseCustomerContactsToSendToOci>?>
+  customerContactsToSendToOcis;
+
   /// Data volume size in GB. Valid values are from `20` through `393216`.
   late final pulumi.Output<int> dataStorageSizeInGbs;
+
   /// Data volume size in TB. Configured values must be whole numbers from `1` through `384`. When this argument is omitted, AWS can return a fractional value, for example when storage is configured in GB.
   late final pulumi.Output<double> dataStorageSizeInTbs;
+
   /// Oracle Database edition. Valid values are `STANDARD_EDITION` and `ENTERPRISE_EDITION`.
   late final pulumi.Output<String> databaseEdition;
+
   /// Autonomous Database type.
   late final pulumi.Output<String> databaseType;
+
   /// Database name. Must begin with a letter, contain only alphanumeric characters, and contain at most 30 characters.
   late final pulumi.Output<String> dbName;
+
   /// Database management tools to enable. See `dbToolsDetails` Block below.
-  late final pulumi.Output<List<AutonomousDatabaseDbToolsDetail>?> dbToolsDetails;
+  late final pulumi.Output<List<AutonomousDatabaseDbToolsDetail>?>
+  dbToolsDetails;
+
   /// Oracle Database software version.
   late final pulumi.Output<String> dbVersion;
+
   /// Database workload. Valid values are `OLTP`, `AJD`, `APEX`, and `LH`.
   late final pulumi.Output<String> dbWorkload;
+
   /// User-friendly database name.
   late final pulumi.Output<String> displayName;
+
   /// Encryption key provider. Valid configurable values are `ORACLE_MANAGED` and `AWS_KMS`.
   late final pulumi.Output<String> encryptionKeyProvider;
+
   /// Whether automatic compute scaling is enabled.
   late final pulumi.Output<bool> isAutoScalingEnabled;
+
   /// Whether automatic storage scaling is enabled.
   late final pulumi.Output<bool> isAutoScalingForStorageEnabled;
+
   /// Whether the backup retention period is locked against shortening.
   late final pulumi.Output<bool> isBackupRetentionLocked;
+
   /// Whether local Oracle Data Guard is enabled.
   late final pulumi.Output<bool> isLocalDataGuardEnabled;
+
   /// Whether mutual TLS is required for database connections.
   late final pulumi.Output<bool> isMtlsConnectionRequired;
+
   /// Whether the database is a refreshable clone.
   late final pulumi.Output<bool> isRefreshableClone;
+
   /// ARN of the AWS KMS key used when `encryptionKeyProvider` is `AWS_KMS`.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Oracle license model. Valid values are `BRING_YOUR_OWN_LICENSE` and `LICENSE_INCLUDED`.
   late final pulumi.Output<String> licenseModel;
+
   /// Maximum data-loss limit, in seconds, for automatic local Data Guard failover.
   late final pulumi.Output<int> localAdgAutoFailoverMaxDataLossLimit;
+
   /// Long-term backup schedule. See `longTermBackupSchedule` Block below.
-  late final pulumi.Output<AutonomousDatabaseLongTermBackupSchedule?> longTermBackupSchedule;
+  late final pulumi.Output<AutonomousDatabaseLongTermBackupSchedule?>
+  longTermBackupSchedule;
+
   /// National character set. Changing this value creates a new resource.
   late final pulumi.Output<String> ncharacterSet;
+
   /// OCI resource anchor name.
   late final pulumi.Output<String> ociResourceAnchorName;
+
   /// OCI console URL.
   late final pulumi.Output<String> ociUrl;
+
   /// Oracle Cloud Identifier.
   late final pulumi.Output<String> ocid;
+
   /// ARN of the associated ODB network.
   late final pulumi.Output<String> odbNetworkArn;
+
   /// ID of the ODB network used by the database. Changing this value creates a new resource.
   late final pulumi.Output<String> odbNetworkId;
+
   /// Database open mode.
   late final pulumi.Output<String> openMode;
+
   /// Progress of the current operation.
   late final pulumi.Output<double> percentProgress;
+
   /// Database permission level.
   late final pulumi.Output<String> permissionLevel;
+
   /// Private endpoint hostname.
   late final pulumi.Output<String> privateEndpoint;
+
   /// Private endpoint IP address.
   late final pulumi.Output<String> privateEndpointIp;
+
   /// Private endpoint label.
   late final pulumi.Output<String> privateEndpointLabel;
+
   /// Refresh mode for a refreshable clone.
   late final pulumi.Output<String> refreshableMode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the resource-pool leader Autonomous Database.
   late final pulumi.Output<String> resourcePoolLeaderId;
+
   /// Resource pool configuration. See `resourcePoolSummary` Block below.
-  late final pulumi.Output<AutonomousDatabaseResourcePoolSummary?> resourcePoolSummary;
+  late final pulumi.Output<AutonomousDatabaseResourcePoolSummary?>
+  resourcePoolSummary;
+
   /// Scheduled database start and stop times. See `scheduledOperations` Block below.
-  late final pulumi.Output<List<AutonomousDatabaseScheduledOperation>?> scheduledOperations;
+  late final pulumi.Output<List<AutonomousDatabaseScheduledOperation>?>
+  scheduledOperations;
+
   /// Oracle service console URL.
   late final pulumi.Output<String> serviceConsoleUrl;
+
   /// Source from which to create the database. Valid values are `NONE`, `DATABASE`, `BACKUP_FROM_ID`, `BACKUP_FROM_TIMESTAMP`, `CROSS_REGION_DATAGUARD`, `CROSS_REGION_DISASTER_RECOVERY`, and `CLONE_TO_REFRESHABLE`. Changing this value creates a new resource.
   late final pulumi.Output<String?> source;
+
   /// Source-specific configuration used during creation. See `sourceConfiguration` Block below. Changing this value creates a new resource.
-  late final pulumi.Output<AutonomousDatabaseSourceConfiguration?> sourceConfiguration;
+  late final pulumi.Output<AutonomousDatabaseSourceConfiguration?>
+  sourceConfiguration;
+
   /// ID of the source database or backup.
   late final pulumi.Output<String> sourceId;
+
   /// Oracle SQL Developer Web URL.
   late final pulumi.Output<String> sqlWebDeveloperUrl;
+
   /// List of between 1 and 1024 IP addresses allowed to access the standby database.
   late final pulumi.Output<List<String>> standbyAllowlistedIps;
+
   /// Source of the standby allowlist. Valid values are `PRIMARY`, `SEPARATE`, and `NOT_APPLICABLE`.
   late final pulumi.Output<String> standbyAllowlistedIpsSource;
+
   /// Current database lifecycle status.
   late final pulumi.Output<String> status;
+
   /// Additional lifecycle status information.
   late final pulumi.Output<String> statusReason;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// RFC3339 timestamp at which automatic refresh begins.
   late final pulumi.Output<String> timeOfAutoRefreshStart;
   late final pulumi.Output<AutonomousDatabaseTimeouts?> timeouts;
+
   /// Transportable tablespace configuration. See `transportableTablespace` Block below. Changing this value creates a new resource.
-  late final pulumi.Output<AutonomousDatabaseTransportableTablespace?> transportableTablespace;
+  late final pulumi.Output<AutonomousDatabaseTransportableTablespace?>
+  transportableTablespace;
 
   /// Creates a new [AutonomousDatabase].
   /// [name] The Pulumi resource name.
@@ -656,54 +736,118 @@ class AutonomousDatabase extends pulumi.CustomResource {
     AutonomousDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/autonomousDatabase:AutonomousDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['adminPassword', 'adminPasswordWo'],
-        ) {
-    actualUsedDataStorageSizeInTbs = registerOutput<double>('actualUsedDataStorageSizeInTbs');
+         'aws:odb/autonomousDatabase:AutonomousDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['adminPassword', 'adminPasswordWo'],
+       ) {
+    actualUsedDataStorageSizeInTbs = registerOutput<double>(
+      'actualUsedDataStorageSizeInTbs',
+    );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminPasswordSource = registerOutput<AutonomousDatabaseAdminPasswordSource?>('adminPasswordSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseAdminPasswordSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    adminPasswordWo = registerOutput<String?>('adminPasswordWo', isSecret: true);
+    adminPasswordSource =
+        registerOutput<AutonomousDatabaseAdminPasswordSource?>(
+          'adminPasswordSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseAdminPasswordSource.fromMap,
+          ),
+        );
+    adminPasswordWo = registerOutput<String?>(
+      'adminPasswordWo',
+      isSecret: true,
+    );
     adminPasswordWoVersion = registerOutput<int?>('adminPasswordWoVersion');
-    allocatedStorageSizeInTbs = registerOutput<double>('allocatedStorageSizeInTbs');
-    allowlistedIps = registerOutput<List<String>>('allowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allocatedStorageSizeInTbs = registerOutput<double>(
+      'allocatedStorageSizeInTbs',
+    );
+    allowlistedIps = registerOutput<List<String>>(
+      'allowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    autoRefreshFrequencyInSeconds = registerOutput<int>('autoRefreshFrequencyInSeconds');
-    autoRefreshPointLagInSeconds = registerOutput<int>('autoRefreshPointLagInSeconds');
-    autonomousMaintenanceScheduleType = registerOutput<String>('autonomousMaintenanceScheduleType');
+    autoRefreshFrequencyInSeconds = registerOutput<int>(
+      'autoRefreshFrequencyInSeconds',
+    );
+    autoRefreshPointLagInSeconds = registerOutput<int>(
+      'autoRefreshPointLagInSeconds',
+    );
+    autonomousMaintenanceScheduleType = registerOutput<String>(
+      'autonomousMaintenanceScheduleType',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
-    availableUpgradeVersions = registerOutput<List<String>>('availableUpgradeVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    backupRetentionPeriodInDays = registerOutput<int>('backupRetentionPeriodInDays');
+    availableUpgradeVersions = registerOutput<List<String>>(
+      'availableUpgradeVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    backupRetentionPeriodInDays = registerOutput<int>(
+      'backupRetentionPeriodInDays',
+    );
     byolComputeCountLimit = registerOutput<double>('byolComputeCountLimit');
     characterSet = registerOutput<String>('characterSet');
     computeCount = registerOutput<double>('computeCount');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    customerContactsToSendToOcis = registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>('customerContactsToSendToOcis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseCustomerContactsToSendToOci>(guardedValue, (value) => AutonomousDatabaseCustomerContactsToSendToOci.fromMap((value as Map).cast<String, dynamic>())); });
+    customerContactsToSendToOcis =
+        registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>(
+          'customerContactsToSendToOcis',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseCustomerContactsToSendToOci.fromMap,
+            ),
+          ),
+        );
     dataStorageSizeInGbs = registerOutput<int>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     databaseEdition = registerOutput<String>('databaseEdition');
     databaseType = registerOutput<String>('databaseType');
     dbName = registerOutput<String>('dbName');
-    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>('dbToolsDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseDbToolsDetail>(guardedValue, (value) => AutonomousDatabaseDbToolsDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>(
+      'dbToolsDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutonomousDatabaseDbToolsDetail.fromMap,
+        ),
+      ),
+    );
     dbVersion = registerOutput<String>('dbVersion');
     dbWorkload = registerOutput<String>('dbWorkload');
     displayName = registerOutput<String>('displayName');
     encryptionKeyProvider = registerOutput<String>('encryptionKeyProvider');
     isAutoScalingEnabled = registerOutput<bool>('isAutoScalingEnabled');
-    isAutoScalingForStorageEnabled = registerOutput<bool>('isAutoScalingForStorageEnabled');
+    isAutoScalingForStorageEnabled = registerOutput<bool>(
+      'isAutoScalingForStorageEnabled',
+    );
     isBackupRetentionLocked = registerOutput<bool>('isBackupRetentionLocked');
     isLocalDataGuardEnabled = registerOutput<bool>('isLocalDataGuardEnabled');
     isMtlsConnectionRequired = registerOutput<bool>('isMtlsConnectionRequired');
     isRefreshableClone = registerOutput<bool>('isRefreshableClone');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     licenseModel = registerOutput<String>('licenseModel');
-    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>('localAdgAutoFailoverMaxDataLossLimit');
-    longTermBackupSchedule = registerOutput<AutonomousDatabaseLongTermBackupSchedule?>('longTermBackupSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseLongTermBackupSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>(
+      'localAdgAutoFailoverMaxDataLossLimit',
+    );
+    longTermBackupSchedule =
+        registerOutput<AutonomousDatabaseLongTermBackupSchedule?>(
+          'longTermBackupSchedule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseLongTermBackupSchedule.fromMap,
+          ),
+        );
     ncharacterSet = registerOutput<String>('ncharacterSet');
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
@@ -719,22 +863,77 @@ class AutonomousDatabase extends pulumi.CustomResource {
     refreshableMode = registerOutput<String>('refreshableMode');
     region = registerOutput<String>('region');
     resourcePoolLeaderId = registerOutput<String>('resourcePoolLeaderId');
-    resourcePoolSummary = registerOutput<AutonomousDatabaseResourcePoolSummary?>('resourcePoolSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseResourcePoolSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduledOperations = registerOutput<List<AutonomousDatabaseScheduledOperation>?>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseScheduledOperation>(guardedValue, (value) => AutonomousDatabaseScheduledOperation.fromMap((value as Map).cast<String, dynamic>())); });
+    resourcePoolSummary =
+        registerOutput<AutonomousDatabaseResourcePoolSummary?>(
+          'resourcePoolSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseResourcePoolSummary.fromMap,
+          ),
+        );
+    scheduledOperations =
+        registerOutput<List<AutonomousDatabaseScheduledOperation>?>(
+          'scheduledOperations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseScheduledOperation.fromMap,
+            ),
+          ),
+        );
     serviceConsoleUrl = registerOutput<String>('serviceConsoleUrl');
     source = registerOutput<String?>('source');
-    sourceConfiguration = registerOutput<AutonomousDatabaseSourceConfiguration?>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration =
+        registerOutput<AutonomousDatabaseSourceConfiguration?>(
+          'sourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSourceConfiguration.fromMap,
+          ),
+        );
     sourceId = registerOutput<String>('sourceId');
     sqlWebDeveloperUrl = registerOutput<String>('sqlWebDeveloperUrl');
-    standbyAllowlistedIps = registerOutput<List<String>>('standbyAllowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standbyAllowlistedIpsSource = registerOutput<String>('standbyAllowlistedIpsSource');
+    standbyAllowlistedIps = registerOutput<List<String>>(
+      'standbyAllowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standbyAllowlistedIpsSource = registerOutput<String>(
+      'standbyAllowlistedIpsSource',
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeOfAutoRefreshStart = registerOutput<String>('timeOfAutoRefreshStart');
-    timeouts = registerOutput<AutonomousDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transportableTablespace = registerOutput<AutonomousDatabaseTransportableTablespace?>('transportableTablespace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTransportableTablespace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AutonomousDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutonomousDatabaseTimeouts.fromMap),
+    );
+    transportableTablespace =
+        registerOutput<AutonomousDatabaseTransportableTablespace?>(
+          'transportableTablespace',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseTransportableTablespace.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [AutonomousDatabase] resource's state with the given [name] and [id].
@@ -756,53 +955,117 @@ class AutonomousDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/autonomousDatabase:AutonomousDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actualUsedDataStorageSizeInTbs = registerOutput<double>('actualUsedDataStorageSizeInTbs');
+         'aws:odb/autonomousDatabase:AutonomousDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actualUsedDataStorageSizeInTbs = registerOutput<double>(
+      'actualUsedDataStorageSizeInTbs',
+    );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminPasswordSource = registerOutput<AutonomousDatabaseAdminPasswordSource?>('adminPasswordSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseAdminPasswordSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    adminPasswordWo = registerOutput<String?>('adminPasswordWo', isSecret: true);
+    adminPasswordSource =
+        registerOutput<AutonomousDatabaseAdminPasswordSource?>(
+          'adminPasswordSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseAdminPasswordSource.fromMap,
+          ),
+        );
+    adminPasswordWo = registerOutput<String?>(
+      'adminPasswordWo',
+      isSecret: true,
+    );
     adminPasswordWoVersion = registerOutput<int?>('adminPasswordWoVersion');
-    allocatedStorageSizeInTbs = registerOutput<double>('allocatedStorageSizeInTbs');
-    allowlistedIps = registerOutput<List<String>>('allowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allocatedStorageSizeInTbs = registerOutput<double>(
+      'allocatedStorageSizeInTbs',
+    );
+    allowlistedIps = registerOutput<List<String>>(
+      'allowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    autoRefreshFrequencyInSeconds = registerOutput<int>('autoRefreshFrequencyInSeconds');
-    autoRefreshPointLagInSeconds = registerOutput<int>('autoRefreshPointLagInSeconds');
-    autonomousMaintenanceScheduleType = registerOutput<String>('autonomousMaintenanceScheduleType');
+    autoRefreshFrequencyInSeconds = registerOutput<int>(
+      'autoRefreshFrequencyInSeconds',
+    );
+    autoRefreshPointLagInSeconds = registerOutput<int>(
+      'autoRefreshPointLagInSeconds',
+    );
+    autonomousMaintenanceScheduleType = registerOutput<String>(
+      'autonomousMaintenanceScheduleType',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
-    availableUpgradeVersions = registerOutput<List<String>>('availableUpgradeVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    backupRetentionPeriodInDays = registerOutput<int>('backupRetentionPeriodInDays');
+    availableUpgradeVersions = registerOutput<List<String>>(
+      'availableUpgradeVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    backupRetentionPeriodInDays = registerOutput<int>(
+      'backupRetentionPeriodInDays',
+    );
     byolComputeCountLimit = registerOutput<double>('byolComputeCountLimit');
     characterSet = registerOutput<String>('characterSet');
     computeCount = registerOutput<double>('computeCount');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    customerContactsToSendToOcis = registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>('customerContactsToSendToOcis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseCustomerContactsToSendToOci>(guardedValue, (value) => AutonomousDatabaseCustomerContactsToSendToOci.fromMap((value as Map).cast<String, dynamic>())); });
+    customerContactsToSendToOcis =
+        registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>(
+          'customerContactsToSendToOcis',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseCustomerContactsToSendToOci.fromMap,
+            ),
+          ),
+        );
     dataStorageSizeInGbs = registerOutput<int>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     databaseEdition = registerOutput<String>('databaseEdition');
     databaseType = registerOutput<String>('databaseType');
     dbName = registerOutput<String>('dbName');
-    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>('dbToolsDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseDbToolsDetail>(guardedValue, (value) => AutonomousDatabaseDbToolsDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>(
+      'dbToolsDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutonomousDatabaseDbToolsDetail.fromMap,
+        ),
+      ),
+    );
     dbVersion = registerOutput<String>('dbVersion');
     dbWorkload = registerOutput<String>('dbWorkload');
     displayName = registerOutput<String>('displayName');
     encryptionKeyProvider = registerOutput<String>('encryptionKeyProvider');
     isAutoScalingEnabled = registerOutput<bool>('isAutoScalingEnabled');
-    isAutoScalingForStorageEnabled = registerOutput<bool>('isAutoScalingForStorageEnabled');
+    isAutoScalingForStorageEnabled = registerOutput<bool>(
+      'isAutoScalingForStorageEnabled',
+    );
     isBackupRetentionLocked = registerOutput<bool>('isBackupRetentionLocked');
     isLocalDataGuardEnabled = registerOutput<bool>('isLocalDataGuardEnabled');
     isMtlsConnectionRequired = registerOutput<bool>('isMtlsConnectionRequired');
     isRefreshableClone = registerOutput<bool>('isRefreshableClone');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     licenseModel = registerOutput<String>('licenseModel');
-    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>('localAdgAutoFailoverMaxDataLossLimit');
-    longTermBackupSchedule = registerOutput<AutonomousDatabaseLongTermBackupSchedule?>('longTermBackupSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseLongTermBackupSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>(
+      'localAdgAutoFailoverMaxDataLossLimit',
+    );
+    longTermBackupSchedule =
+        registerOutput<AutonomousDatabaseLongTermBackupSchedule?>(
+          'longTermBackupSchedule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseLongTermBackupSchedule.fromMap,
+          ),
+        );
     ncharacterSet = registerOutput<String>('ncharacterSet');
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
@@ -818,22 +1081,77 @@ class AutonomousDatabase extends pulumi.CustomResource {
     refreshableMode = registerOutput<String>('refreshableMode');
     region = registerOutput<String>('region');
     resourcePoolLeaderId = registerOutput<String>('resourcePoolLeaderId');
-    resourcePoolSummary = registerOutput<AutonomousDatabaseResourcePoolSummary?>('resourcePoolSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseResourcePoolSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduledOperations = registerOutput<List<AutonomousDatabaseScheduledOperation>?>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseScheduledOperation>(guardedValue, (value) => AutonomousDatabaseScheduledOperation.fromMap((value as Map).cast<String, dynamic>())); });
+    resourcePoolSummary =
+        registerOutput<AutonomousDatabaseResourcePoolSummary?>(
+          'resourcePoolSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseResourcePoolSummary.fromMap,
+          ),
+        );
+    scheduledOperations =
+        registerOutput<List<AutonomousDatabaseScheduledOperation>?>(
+          'scheduledOperations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseScheduledOperation.fromMap,
+            ),
+          ),
+        );
     serviceConsoleUrl = registerOutput<String>('serviceConsoleUrl');
     source = registerOutput<String?>('source');
-    sourceConfiguration = registerOutput<AutonomousDatabaseSourceConfiguration?>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration =
+        registerOutput<AutonomousDatabaseSourceConfiguration?>(
+          'sourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSourceConfiguration.fromMap,
+          ),
+        );
     sourceId = registerOutput<String>('sourceId');
     sqlWebDeveloperUrl = registerOutput<String>('sqlWebDeveloperUrl');
-    standbyAllowlistedIps = registerOutput<List<String>>('standbyAllowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standbyAllowlistedIpsSource = registerOutput<String>('standbyAllowlistedIpsSource');
+    standbyAllowlistedIps = registerOutput<List<String>>(
+      'standbyAllowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standbyAllowlistedIpsSource = registerOutput<String>(
+      'standbyAllowlistedIpsSource',
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeOfAutoRefreshStart = registerOutput<String>('timeOfAutoRefreshStart');
-    timeouts = registerOutput<AutonomousDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transportableTablespace = registerOutput<AutonomousDatabaseTransportableTablespace?>('transportableTablespace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTransportableTablespace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AutonomousDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutonomousDatabaseTimeouts.fromMap),
+    );
+    transportableTablespace =
+        registerOutput<AutonomousDatabaseTransportableTablespace?>(
+          'transportableTablespace',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseTransportableTablespace.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AutonomousDatabase] resource.
@@ -843,51 +1161,115 @@ class AutonomousDatabase extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['adminPassword', 'adminPasswordWo'],
+        additionalSecretOutputs: const ['adminPassword', 'adminPasswordWo'],
         isResourceReference: true,
       ) {
-    actualUsedDataStorageSizeInTbs = registerOutput<double>('actualUsedDataStorageSizeInTbs');
+    actualUsedDataStorageSizeInTbs = registerOutput<double>(
+      'actualUsedDataStorageSizeInTbs',
+    );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminPasswordSource = registerOutput<AutonomousDatabaseAdminPasswordSource?>('adminPasswordSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseAdminPasswordSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    adminPasswordWo = registerOutput<String?>('adminPasswordWo', isSecret: true);
+    adminPasswordSource =
+        registerOutput<AutonomousDatabaseAdminPasswordSource?>(
+          'adminPasswordSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseAdminPasswordSource.fromMap,
+          ),
+        );
+    adminPasswordWo = registerOutput<String?>(
+      'adminPasswordWo',
+      isSecret: true,
+    );
     adminPasswordWoVersion = registerOutput<int?>('adminPasswordWoVersion');
-    allocatedStorageSizeInTbs = registerOutput<double>('allocatedStorageSizeInTbs');
-    allowlistedIps = registerOutput<List<String>>('allowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allocatedStorageSizeInTbs = registerOutput<double>(
+      'allocatedStorageSizeInTbs',
+    );
+    allowlistedIps = registerOutput<List<String>>(
+      'allowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    autoRefreshFrequencyInSeconds = registerOutput<int>('autoRefreshFrequencyInSeconds');
-    autoRefreshPointLagInSeconds = registerOutput<int>('autoRefreshPointLagInSeconds');
-    autonomousMaintenanceScheduleType = registerOutput<String>('autonomousMaintenanceScheduleType');
+    autoRefreshFrequencyInSeconds = registerOutput<int>(
+      'autoRefreshFrequencyInSeconds',
+    );
+    autoRefreshPointLagInSeconds = registerOutput<int>(
+      'autoRefreshPointLagInSeconds',
+    );
+    autonomousMaintenanceScheduleType = registerOutput<String>(
+      'autonomousMaintenanceScheduleType',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
-    availableUpgradeVersions = registerOutput<List<String>>('availableUpgradeVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    backupRetentionPeriodInDays = registerOutput<int>('backupRetentionPeriodInDays');
+    availableUpgradeVersions = registerOutput<List<String>>(
+      'availableUpgradeVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    backupRetentionPeriodInDays = registerOutput<int>(
+      'backupRetentionPeriodInDays',
+    );
     byolComputeCountLimit = registerOutput<double>('byolComputeCountLimit');
     characterSet = registerOutput<String>('characterSet');
     computeCount = registerOutput<double>('computeCount');
     computeModel = registerOutput<String>('computeModel');
     cpuCoreCount = registerOutput<int>('cpuCoreCount');
     createdAt = registerOutput<String>('createdAt');
-    customerContactsToSendToOcis = registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>('customerContactsToSendToOcis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseCustomerContactsToSendToOci>(guardedValue, (value) => AutonomousDatabaseCustomerContactsToSendToOci.fromMap((value as Map).cast<String, dynamic>())); });
+    customerContactsToSendToOcis =
+        registerOutput<List<AutonomousDatabaseCustomerContactsToSendToOci>?>(
+          'customerContactsToSendToOcis',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseCustomerContactsToSendToOci.fromMap,
+            ),
+          ),
+        );
     dataStorageSizeInGbs = registerOutput<int>('dataStorageSizeInGbs');
     dataStorageSizeInTbs = registerOutput<double>('dataStorageSizeInTbs');
     databaseEdition = registerOutput<String>('databaseEdition');
     databaseType = registerOutput<String>('databaseType');
     dbName = registerOutput<String>('dbName');
-    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>('dbToolsDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseDbToolsDetail>(guardedValue, (value) => AutonomousDatabaseDbToolsDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    dbToolsDetails = registerOutput<List<AutonomousDatabaseDbToolsDetail>?>(
+      'dbToolsDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AutonomousDatabaseDbToolsDetail.fromMap,
+        ),
+      ),
+    );
     dbVersion = registerOutput<String>('dbVersion');
     dbWorkload = registerOutput<String>('dbWorkload');
     displayName = registerOutput<String>('displayName');
     encryptionKeyProvider = registerOutput<String>('encryptionKeyProvider');
     isAutoScalingEnabled = registerOutput<bool>('isAutoScalingEnabled');
-    isAutoScalingForStorageEnabled = registerOutput<bool>('isAutoScalingForStorageEnabled');
+    isAutoScalingForStorageEnabled = registerOutput<bool>(
+      'isAutoScalingForStorageEnabled',
+    );
     isBackupRetentionLocked = registerOutput<bool>('isBackupRetentionLocked');
     isLocalDataGuardEnabled = registerOutput<bool>('isLocalDataGuardEnabled');
     isMtlsConnectionRequired = registerOutput<bool>('isMtlsConnectionRequired');
     isRefreshableClone = registerOutput<bool>('isRefreshableClone');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     licenseModel = registerOutput<String>('licenseModel');
-    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>('localAdgAutoFailoverMaxDataLossLimit');
-    longTermBackupSchedule = registerOutput<AutonomousDatabaseLongTermBackupSchedule?>('longTermBackupSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseLongTermBackupSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    localAdgAutoFailoverMaxDataLossLimit = registerOutput<int>(
+      'localAdgAutoFailoverMaxDataLossLimit',
+    );
+    longTermBackupSchedule =
+        registerOutput<AutonomousDatabaseLongTermBackupSchedule?>(
+          'longTermBackupSchedule',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseLongTermBackupSchedule.fromMap,
+          ),
+        );
     ncharacterSet = registerOutput<String>('ncharacterSet');
     ociResourceAnchorName = registerOutput<String>('ociResourceAnchorName');
     ociUrl = registerOutput<String>('ociUrl');
@@ -903,21 +1285,76 @@ class AutonomousDatabase extends pulumi.CustomResource {
     refreshableMode = registerOutput<String>('refreshableMode');
     region = registerOutput<String>('region');
     resourcePoolLeaderId = registerOutput<String>('resourcePoolLeaderId');
-    resourcePoolSummary = registerOutput<AutonomousDatabaseResourcePoolSummary?>('resourcePoolSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseResourcePoolSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduledOperations = registerOutput<List<AutonomousDatabaseScheduledOperation>?>('scheduledOperations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AutonomousDatabaseScheduledOperation>(guardedValue, (value) => AutonomousDatabaseScheduledOperation.fromMap((value as Map).cast<String, dynamic>())); });
+    resourcePoolSummary =
+        registerOutput<AutonomousDatabaseResourcePoolSummary?>(
+          'resourcePoolSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseResourcePoolSummary.fromMap,
+          ),
+        );
+    scheduledOperations =
+        registerOutput<List<AutonomousDatabaseScheduledOperation>?>(
+          'scheduledOperations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AutonomousDatabaseScheduledOperation.fromMap,
+            ),
+          ),
+        );
     serviceConsoleUrl = registerOutput<String>('serviceConsoleUrl');
     source = registerOutput<String?>('source');
-    sourceConfiguration = registerOutput<AutonomousDatabaseSourceConfiguration?>('sourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceConfiguration =
+        registerOutput<AutonomousDatabaseSourceConfiguration?>(
+          'sourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSourceConfiguration.fromMap,
+          ),
+        );
     sourceId = registerOutput<String>('sourceId');
     sqlWebDeveloperUrl = registerOutput<String>('sqlWebDeveloperUrl');
-    standbyAllowlistedIps = registerOutput<List<String>>('standbyAllowlistedIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    standbyAllowlistedIpsSource = registerOutput<String>('standbyAllowlistedIpsSource');
+    standbyAllowlistedIps = registerOutput<List<String>>(
+      'standbyAllowlistedIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    standbyAllowlistedIpsSource = registerOutput<String>(
+      'standbyAllowlistedIpsSource',
+    );
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeOfAutoRefreshStart = registerOutput<String>('timeOfAutoRefreshStart');
-    timeouts = registerOutput<AutonomousDatabaseTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    transportableTablespace = registerOutput<AutonomousDatabaseTransportableTablespace?>('transportableTablespace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseTransportableTablespace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AutonomousDatabaseTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutonomousDatabaseTimeouts.fromMap),
+    );
+    transportableTablespace =
+        registerOutput<AutonomousDatabaseTransportableTablespace?>(
+          'transportableTablespace',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseTransportableTablespace.fromMap,
+          ),
+        );
   }
 }

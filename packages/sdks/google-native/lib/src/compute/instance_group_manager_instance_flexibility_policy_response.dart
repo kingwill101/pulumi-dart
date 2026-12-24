@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerInstanceFlexibilityPolicyResponse {
+class const InstanceGroupManagerInstanceFlexibilityPolicyResponse({
   /// Named instance selections configuring properties that the group will use when creating new VMs.
-  final pulumi.Input<Map<String, String>> instanceSelectionLists;
+  required final pulumi.Input<Map<String, String>> instanceSelectionLists,
+
   /// Named instance selections configuring properties that the group will use when creating new VMs.
-  final pulumi.Input<Map<String, String>> instanceSelections;
-
-  /// Creates a new [InstanceGroupManagerInstanceFlexibilityPolicyResponse].
-  /// [instanceSelectionLists] Named instance selections configuring properties that the group will use when creating new VMs.
-  /// [instanceSelections] Named instance selections configuring properties that the group will use when creating new VMs.
-  const InstanceGroupManagerInstanceFlexibilityPolicyResponse({
-    required this.instanceSelectionLists,
-    required this.instanceSelections,
-  });
-
+  required final pulumi.Input<Map<String, String>> instanceSelections,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceSelectionLists': instanceSelectionLists,
@@ -23,10 +16,16 @@ class InstanceGroupManagerInstanceFlexibilityPolicyResponse {
     };
   }
 
-  factory InstanceGroupManagerInstanceFlexibilityPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerInstanceFlexibilityPolicyResponse(
-      instanceSelectionLists: pulumi.Input.fromValue((map['instanceSelectionLists'] as Map).cast<String, String>()),
-      instanceSelections: pulumi.Input.fromValue((map['instanceSelections'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceSelectionLists: pulumi.decodeInput(
+        map['instanceSelectionLists'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      instanceSelections: pulumi.decodeInput(
+        map['instanceSelections'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

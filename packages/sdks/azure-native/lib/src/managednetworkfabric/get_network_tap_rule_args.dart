@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkTapRule.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_tap_rule_args_doc}
-class GetNetworkTapRuleArgs {
+class const GetNetworkTapRuleArgs({
   /// Name of the Network Tap Rule.
-  final pulumi.Input<String> networkTapRuleName;
+  required final pulumi.Input<String> networkTapRuleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkTapRuleArgs].
-  /// [networkTapRuleName] Name of the Network Tap Rule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkTapRuleArgs({
-    required this.networkTapRuleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkTapRuleName': networkTapRuleName,
@@ -27,10 +20,16 @@ class GetNetworkTapRuleArgs {
     };
   }
 
-  factory GetNetworkTapRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkTapRuleArgs(
-      networkTapRuleName: pulumi.Input.fromValue(map['networkTapRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkTapRuleName: pulumi.decodeInput(
+        map['networkTapRuleName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

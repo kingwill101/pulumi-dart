@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_folder_intelligence_config_args.dart';
 import 'control_folder_intelligence_config_effective_intelligence_config.dart';
 import 'control_folder_intelligence_config_filter.dart';
@@ -241,17 +242,26 @@ import 'control_folder_intelligence_config_trial_config.dart';
 class ControlFolderIntelligenceConfig extends pulumi.CustomResource {
   /// Edition configuration of the Storage Intelligence resource. Valid values are INHERIT, TRIAL, DISABLED and STANDARD.
   late final pulumi.Output<String> editionConfig;
+
   /// The Intelligence config that is effective for the resource.
   /// Structure is documented below.
-  late final pulumi.Output<List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>> effectiveIntelligenceConfigs;
+  late final pulumi.Output<
+    List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>
+  >
+  effectiveIntelligenceConfigs;
+
   /// Filter over location and bucket using include or exclude semantics. Resources that match the include or exclude filter are exclusively included or excluded from the Storage Intelligence plan.
   /// Structure is documented below.
   late final pulumi.Output<ControlFolderIntelligenceConfigFilter?> filter;
+
   /// Identifier of the GCP Folder. For GCP Folder, this field can be folder number.
   late final pulumi.Output<String> name;
+
   /// The trial configuration of the Storage Intelligence resource.
   /// Structure is documented below.
-  late final pulumi.Output<List<ControlFolderIntelligenceConfigTrialConfig>> trialConfigs;
+  late final pulumi.Output<List<ControlFolderIntelligenceConfigTrialConfig>>
+  trialConfigs;
+
   /// The time at which the Storage Intelligence Config resource is last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -264,16 +274,45 @@ class ControlFolderIntelligenceConfig extends pulumi.CustomResource {
     ControlFolderIntelligenceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlFolderIntelligenceConfig:ControlFolderIntelligenceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/controlFolderIntelligenceConfig:ControlFolderIntelligenceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlFolderIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlFolderIntelligenceConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trialConfigs =
+        registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -296,16 +335,45 @@ class ControlFolderIntelligenceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlFolderIntelligenceConfig:ControlFolderIntelligenceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/controlFolderIntelligenceConfig:ControlFolderIntelligenceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlFolderIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlFolderIntelligenceConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trialConfigs =
+        registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -319,10 +387,39 @@ class ControlFolderIntelligenceConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlFolderIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlFolderIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlFolderIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlFolderIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlFolderIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlFolderIntelligenceConfigFilter.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    trialConfigs =
+        registerOutput<List<ControlFolderIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlFolderIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

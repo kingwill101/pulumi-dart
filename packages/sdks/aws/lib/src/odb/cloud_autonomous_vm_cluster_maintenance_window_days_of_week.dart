@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek {
+class const CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek({
   /// Name of the day of the week. Valid values are `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, and `SUNDAY`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek].
-  /// [name] Name of the day of the week. Valid values are `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, and `SUNDAY`.
-  const CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek.fromMap(Map<String, dynamic> map) {
-    return CloudAutonomousVmClusterMaintenanceWindowDaysOfWeek(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

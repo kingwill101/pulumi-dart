@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_rag_corpus_args.dart';
 import 'ai_rag_corpus_corpus_status.dart';
 import 'ai_rag_corpus_encryption_spec.dart';
@@ -1889,8 +1890,10 @@ class AiRagCorpus extends pulumi.CustomResource {
   /// Output only. RagCorpus state.
   /// Structure is documented below.
   late final pulumi.Output<List<AiRagCorpusCorpusStatus>> corpusStatuses;
+
   /// Output only. Timestamp when this RagCorpus was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1898,33 +1901,43 @@ class AiRagCorpus extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. The description of the RagCorpus.
   late final pulumi.Output<String?> description;
+
   /// Required. The display name of the RagCorpus. The name can be up to 128
   /// characters long and can consist of any UTF-8 characters.
   late final pulumi.Output<String> displayName;
+
   /// Optional. Immutable. The CMEK key name used to encrypt at-rest data
   /// related to this corpus. Only applicable to RagManagedDb option for Vector
   /// DB. This field can only be set at corpus creation time, and cannot be
   /// updated or deleted.
   /// Structure is documented below.
   late final pulumi.Output<AiRagCorpusEncryptionSpec?> encryptionSpec;
+
   /// The generated name of the RagCorpus, in the format
   /// projects/{project}/locations/{location}/ragCorpora/{rag_corpus}.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the RagCorpus. eg europe-west4
   late final pulumi.Output<String> region;
+
   /// Output only. Timestamp when this RagCorpus was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// Optional. Immutable. The config for the RAG-managed Vector DB.
   /// Structure is documented below.
   late final pulumi.Output<AiRagCorpusVectorDbConfig?> vectorDbConfig;
+
   /// Optional. Immutable. The config for the Vertex AI Search.
   /// Structure is documented below.
-  late final pulumi.Output<AiRagCorpusVertexAiSearchConfig?> vertexAiSearchConfig;
+  late final pulumi.Output<AiRagCorpusVertexAiSearchConfig?>
+  vertexAiSearchConfig;
 
   /// Creates a new [AiRagCorpus].
   /// [name] The Pulumi resource name.
@@ -1935,23 +1948,44 @@ class AiRagCorpus extends pulumi.CustomResource {
     AiRagCorpusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagCorpus:AiRagCorpus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>('corpusStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagCorpusCorpusStatus>(guardedValue, (value) => AiRagCorpusCorpusStatus.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:vertex/aiRagCorpus:AiRagCorpus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>(
+      'corpusStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiRagCorpusCorpusStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusEncryptionSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
-    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>('vectorDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVectorDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>('vertexAiSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVertexAiSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>(
+      'vectorDbConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusVectorDbConfig.fromMap),
+    );
+    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>(
+      'vertexAiSearchConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagCorpusVertexAiSearchConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AiRagCorpus] resource's state with the given [name] and [id].
@@ -1973,23 +2007,44 @@ class AiRagCorpus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagCorpus:AiRagCorpus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>('corpusStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagCorpusCorpusStatus>(guardedValue, (value) => AiRagCorpusCorpusStatus.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:vertex/aiRagCorpus:AiRagCorpus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>(
+      'corpusStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiRagCorpusCorpusStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusEncryptionSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
-    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>('vectorDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVectorDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>('vertexAiSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVertexAiSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>(
+      'vectorDbConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusVectorDbConfig.fromMap),
+    );
+    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>(
+      'vertexAiSearchConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagCorpusVertexAiSearchConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AiRagCorpus] resource.
@@ -2001,17 +2056,38 @@ class AiRagCorpus extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>('corpusStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagCorpusCorpusStatus>(guardedValue, (value) => AiRagCorpusCorpusStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    corpusStatuses = registerOutput<List<AiRagCorpusCorpusStatus>>(
+      'corpusStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiRagCorpusCorpusStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptionSpec = registerOutput<AiRagCorpusEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusEncryptionSpec.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
-    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>('vectorDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVectorDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>('vertexAiSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagCorpusVertexAiSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorDbConfig = registerOutput<AiRagCorpusVectorDbConfig?>(
+      'vectorDbConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagCorpusVectorDbConfig.fromMap),
+    );
+    vertexAiSearchConfig = registerOutput<AiRagCorpusVertexAiSearchConfig?>(
+      'vertexAiSearchConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagCorpusVertexAiSearchConfig.fromMap,
+      ),
+    );
   }
 }

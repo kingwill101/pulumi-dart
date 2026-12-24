@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An artifact that can be deployed in some runtime.
-class DeploymentNoteResponse {
+class const DeploymentNoteResponse({
   /// Resource URI for the artifact being deployed.
-  final pulumi.Input<List<String>> resourceUri;
-
-  /// Creates a new [DeploymentNoteResponse].
-  /// [resourceUri] Resource URI for the artifact being deployed.
-  const DeploymentNoteResponse({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<List<String>> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory DeploymentNoteResponse.fromMap(Map<String, dynamic> map) {
-    return DeploymentNoteResponse(
-      resourceUri: pulumi.Input.fromValue((map['resourceUri'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(
+        map['resourceUri'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

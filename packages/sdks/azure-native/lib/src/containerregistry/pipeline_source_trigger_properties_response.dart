@@ -8,19 +8,14 @@ class PipelineSourceTriggerPropertiesResponse {
 
   /// Creates a new [PipelineSourceTriggerPropertiesResponse].
   /// [status] The current status of the source trigger.
-  PipelineSourceTriggerPropertiesResponse({
-    pulumi.Input<String>? status,
-  }) : status = status ?? pulumi.Input.fromValue('Enabled');
+  new({pulumi.Input<String>? status})
+    : status = status ?? pulumi.Input.fromValue('Enabled');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': status,
-    };
+    return <String, dynamic>{'status': status};
   }
 
-  factory PipelineSourceTriggerPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return PipelineSourceTriggerPropertiesResponse(
-      status: pulumi.Input.fromValue(map['status'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(status: pulumi.decodeInput(map['status'], pulumi.decodeString));
   }
 }

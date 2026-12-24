@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_policy_fileshare_args.dart';
 import 'get_policy_fileshare_result.dart';
 import 'get_policy_vmargs.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetPolicyFileshareResult> getPolicyFileshareOutput(
   GetPolicyFileshareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:backup/getPolicyFileshare:getPolicyFileshare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyFileshareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:backup/getPolicyFileshare:getPolicyFileshare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyFileshareResult.fromMap);
 }
 
 /// Use this data source to access information about an existing VM Backup Policy.
@@ -283,9 +286,11 @@ pulumi.Output<GetPolicyVMResult> getPolicyVMOutput(
   GetPolicyVMArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:backup/getPolicyVM:getPolicyVM',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyVMResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:backup/getPolicyVM:getPolicyVM',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyVMResult.fromMap);
 }

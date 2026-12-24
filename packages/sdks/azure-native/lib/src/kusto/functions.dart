@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attached_database_configuration_args.dart';
 import 'get_attached_database_configuration_result.dart';
 import 'get_cluster_args.dart';
@@ -58,15 +59,18 @@ Future<GetAttachedDatabaseConfigurationResult> getAttachedDatabaseConfiguration(
   return GetAttachedDatabaseConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetAttachedDatabaseConfigurationResult> getAttachedDatabaseConfigurationOutput(
+pulumi.Output<GetAttachedDatabaseConfigurationResult>
+getAttachedDatabaseConfigurationOutput(
   GetAttachedDatabaseConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getAttachedDatabaseConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttachedDatabaseConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getAttachedDatabaseConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttachedDatabaseConfigurationResult.fromMap);
 }
 
 /// Gets a Kusto cluster.
@@ -93,11 +97,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets a Kusto cluster principalAssignment.
@@ -120,15 +126,18 @@ Future<GetClusterPrincipalAssignmentResult> getClusterPrincipalAssignment(
   return GetClusterPrincipalAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetClusterPrincipalAssignmentResult> getClusterPrincipalAssignmentOutput(
+pulumi.Output<GetClusterPrincipalAssignmentResult>
+getClusterPrincipalAssignmentOutput(
   GetClusterPrincipalAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getClusterPrincipalAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterPrincipalAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getClusterPrincipalAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterPrincipalAssignmentResult.fromMap);
 }
 
 /// Returns a data connection.
@@ -153,11 +162,13 @@ pulumi.Output<GetCosmosDbDataConnectionResult> getCosmosDbDataConnectionOutput(
   GetCosmosDbDataConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getCosmosDbDataConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCosmosDbDataConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getCosmosDbDataConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCosmosDbDataConnectionResult.fromMap);
 }
 
 /// Gets a Kusto cluster database principalAssignment.
@@ -180,15 +191,18 @@ Future<GetDatabasePrincipalAssignmentResult> getDatabasePrincipalAssignment(
   return GetDatabasePrincipalAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabasePrincipalAssignmentResult> getDatabasePrincipalAssignmentOutput(
+pulumi.Output<GetDatabasePrincipalAssignmentResult>
+getDatabasePrincipalAssignmentOutput(
   GetDatabasePrincipalAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getDatabasePrincipalAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabasePrincipalAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getDatabasePrincipalAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabasePrincipalAssignmentResult.fromMap);
 }
 
 /// Returns a data connection.
@@ -209,15 +223,18 @@ Future<GetEventGridDataConnectionResult> getEventGridDataConnection(
   return GetEventGridDataConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetEventGridDataConnectionResult> getEventGridDataConnectionOutput(
+pulumi.Output<GetEventGridDataConnectionResult>
+getEventGridDataConnectionOutput(
   GetEventGridDataConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getEventGridDataConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventGridDataConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getEventGridDataConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventGridDataConnectionResult.fromMap);
 }
 
 /// Returns an Event Hub connection.
@@ -242,11 +259,13 @@ pulumi.Output<GetEventHubConnectionResult> getEventHubConnectionOutput(
   GetEventHubConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getEventHubConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getEventHubConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubConnectionResult.fromMap);
 }
 
 /// Returns a data connection.
@@ -271,11 +290,13 @@ pulumi.Output<GetEventHubDataConnectionResult> getEventHubDataConnectionOutput(
   GetEventHubDataConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getEventHubDataConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubDataConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getEventHubDataConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubDataConnectionResult.fromMap);
 }
 
 /// Returns a data connection.
@@ -300,11 +321,13 @@ pulumi.Output<GetIotHubDataConnectionResult> getIotHubDataConnectionOutput(
   GetIotHubDataConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getIotHubDataConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIotHubDataConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getIotHubDataConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIotHubDataConnectionResult.fromMap);
 }
 
 /// Gets a managed private endpoint.
@@ -331,11 +354,13 @@ pulumi.Output<GetManagedPrivateEndpointResult> getManagedPrivateEndpointOutput(
   GetManagedPrivateEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getManagedPrivateEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedPrivateEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getManagedPrivateEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedPrivateEndpointResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -358,15 +383,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns a database.
@@ -387,15 +415,18 @@ Future<GetReadOnlyFollowingDatabaseResult> getReadOnlyFollowingDatabase(
   return GetReadOnlyFollowingDatabaseResult.fromMap(result);
 }
 
-pulumi.Output<GetReadOnlyFollowingDatabaseResult> getReadOnlyFollowingDatabaseOutput(
+pulumi.Output<GetReadOnlyFollowingDatabaseResult>
+getReadOnlyFollowingDatabaseOutput(
   GetReadOnlyFollowingDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getReadOnlyFollowingDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReadOnlyFollowingDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getReadOnlyFollowingDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReadOnlyFollowingDatabaseResult.fromMap);
 }
 
 /// Returns a database.
@@ -420,11 +451,13 @@ pulumi.Output<GetReadWriteDatabaseResult> getReadWriteDatabaseOutput(
   GetReadWriteDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getReadWriteDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReadWriteDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getReadWriteDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReadWriteDatabaseResult.fromMap);
 }
 
 /// Returns a sandbox custom image
@@ -451,11 +484,13 @@ pulumi.Output<GetSandboxCustomImageResult> getSandboxCustomImageOutput(
   GetSandboxCustomImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getSandboxCustomImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSandboxCustomImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getSandboxCustomImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSandboxCustomImageResult.fromMap);
 }
 
 /// Gets a Kusto cluster database script.
@@ -482,11 +517,13 @@ pulumi.Output<GetScriptResult> getScriptOutput(
   GetScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:getScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:getScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScriptResult.fromMap);
 }
 
 /// Returns the allowed callout policies for the specified service.
@@ -509,15 +546,18 @@ Future<ListClusterCalloutPoliciesResult> listClusterCalloutPolicies(
   return ListClusterCalloutPoliciesResult.fromMap(result);
 }
 
-pulumi.Output<ListClusterCalloutPoliciesResult> listClusterCalloutPoliciesOutput(
+pulumi.Output<ListClusterCalloutPoliciesResult>
+listClusterCalloutPoliciesOutput(
   ListClusterCalloutPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:listClusterCalloutPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClusterCalloutPoliciesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:listClusterCalloutPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClusterCalloutPoliciesResult.fromMap);
 }
 
 /// Returns a list of databases that are owned by this cluster and were followed by another cluster.
@@ -540,15 +580,18 @@ Future<ListClusterFollowerDatabasesResult> listClusterFollowerDatabases(
   return ListClusterFollowerDatabasesResult.fromMap(result);
 }
 
-pulumi.Output<ListClusterFollowerDatabasesResult> listClusterFollowerDatabasesOutput(
+pulumi.Output<ListClusterFollowerDatabasesResult>
+listClusterFollowerDatabasesOutput(
   ListClusterFollowerDatabasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:listClusterFollowerDatabases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClusterFollowerDatabasesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:listClusterFollowerDatabases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClusterFollowerDatabasesResult.fromMap);
 }
 
 /// Returns a list of language extensions that can run within KQL queries.
@@ -571,15 +614,18 @@ Future<ListClusterLanguageExtensionsResult> listClusterLanguageExtensions(
   return ListClusterLanguageExtensionsResult.fromMap(result);
 }
 
-pulumi.Output<ListClusterLanguageExtensionsResult> listClusterLanguageExtensionsOutput(
+pulumi.Output<ListClusterLanguageExtensionsResult>
+listClusterLanguageExtensionsOutput(
   ListClusterLanguageExtensionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:listClusterLanguageExtensions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClusterLanguageExtensionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:listClusterLanguageExtensions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClusterLanguageExtensionsResult.fromMap);
 }
 
 /// Returns a list of database principals of the given Kusto cluster and database.
@@ -606,9 +652,11 @@ pulumi.Output<ListDatabasePrincipalsResult> listDatabasePrincipalsOutput(
   ListDatabasePrincipalsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:kusto:listDatabasePrincipals',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDatabasePrincipalsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:kusto:listDatabasePrincipals',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDatabasePrincipalsResult.fromMap);
 }

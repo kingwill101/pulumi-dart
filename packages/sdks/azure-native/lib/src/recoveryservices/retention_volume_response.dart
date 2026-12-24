@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The retention details of the MT.
-class RetentionVolumeResponse {
+class const RetentionVolumeResponse({
   /// The volume capacity.
-  final pulumi.Input<double?>? capacityInBytes;
+  final pulumi.Input<double?>? capacityInBytes,
+
   /// The free space available in this volume.
-  final pulumi.Input<double?>? freeSpaceInBytes;
+  final pulumi.Input<double?>? freeSpaceInBytes,
+
   /// The threshold percentage.
-  final pulumi.Input<int?>? thresholdPercentage;
+  final pulumi.Input<int?>? thresholdPercentage,
+
   /// The volume name.
-  final pulumi.Input<String?>? volumeName;
-
-  /// Creates a new [RetentionVolumeResponse].
-  /// [capacityInBytes] The volume capacity.
-  /// [freeSpaceInBytes] The free space available in this volume.
-  /// [thresholdPercentage] The threshold percentage.
-  /// [volumeName] The volume name.
-  const RetentionVolumeResponse({
-    this.capacityInBytes,
-    this.freeSpaceInBytes,
-    this.thresholdPercentage,
-    this.volumeName,
-  });
-
+  final pulumi.Input<String?>? volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityInBytes': ?capacityInBytes,
@@ -34,12 +25,24 @@ class RetentionVolumeResponse {
     };
   }
 
-  factory RetentionVolumeResponse.fromMap(Map<String, dynamic> map) {
-    return RetentionVolumeResponse(
-      capacityInBytes: (() { final guardedValue = map['capacityInBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      freeSpaceInBytes: (() { final guardedValue = map['freeSpaceInBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      thresholdPercentage: (() { final guardedValue = map['thresholdPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      volumeName: (() { final guardedValue = map['volumeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityInBytes: pulumi.decodeOptionalInput(
+        map['capacityInBytes'],
+        pulumi.decodeNumber,
+      ),
+      freeSpaceInBytes: pulumi.decodeOptionalInput(
+        map['freeSpaceInBytes'],
+        pulumi.decodeNumber,
+      ),
+      thresholdPercentage: pulumi.decodeOptionalInput(
+        map['thresholdPercentage'],
+        pulumi.decodeInt,
+      ),
+      volumeName: pulumi.decodeOptionalInput(
+        map['volumeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

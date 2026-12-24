@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBotnetFeedConfigAsn.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_botnet_feed_config_asn_get_botnet_feed_config_asn_args_doc}
-class GetBotnetFeedConfigAsnArgs {
+class const GetBotnetFeedConfigAsnArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetBotnetFeedConfigAsnArgs].
-  /// [accountId] Identifier.
-  const GetBotnetFeedConfigAsnArgs({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetBotnetFeedConfigAsnArgs.fromMap(Map<String, dynamic> map) {
-    return GetBotnetFeedConfigAsnArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

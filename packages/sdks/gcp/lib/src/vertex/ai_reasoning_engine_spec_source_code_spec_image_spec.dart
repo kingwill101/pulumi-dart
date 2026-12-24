@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineSpecSourceCodeSpecImageSpec {
+class const AiReasoningEngineSpecSourceCodeSpecImageSpec({
   /// Build arguments to be used. They will be passed through --build-arg flags.
-  final pulumi.Input<Map<String, String>?>? buildArgs;
-
-  /// Creates a new [AiReasoningEngineSpecSourceCodeSpecImageSpec].
-  /// [buildArgs] Build arguments to be used. They will be passed through --build-arg flags.
-  const AiReasoningEngineSpecSourceCodeSpecImageSpec({
-    this.buildArgs,
-  });
-
+  final pulumi.Input<Map<String, String>?>? buildArgs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'buildArgs': ?buildArgs,
-    };
+    return <String, dynamic>{'buildArgs': ?buildArgs};
   }
 
-  factory AiReasoningEngineSpecSourceCodeSpecImageSpec.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineSpecSourceCodeSpecImageSpec(
-      buildArgs: (() { final guardedValue = map['buildArgs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildArgs: pulumi.decodeOptionalInput(
+        map['buildArgs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getShare.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_share_get_share_args_doc}
-class GetShareArgs {
+class const GetShareArgs({
   /// The ID of the Data Share account in which the Data Share is created.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The name of this Data Share.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetShareArgs].
-  /// [accountId] The ID of the Data Share account in which the Data Share is created.
-  /// [name] The name of this Data Share.
-  const GetShareArgs({
-    required this.accountId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'name': name,
-    };
+    return <String, dynamic>{'accountId': accountId, 'name': name};
   }
 
-  factory GetShareArgs.fromMap(Map<String, dynamic> map) {
-    return GetShareArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

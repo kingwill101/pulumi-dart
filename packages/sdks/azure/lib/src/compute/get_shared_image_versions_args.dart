@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedImageVersions.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_shared_image_versions_get_shared_image_versions_args_doc}
-class GetSharedImageVersionsArgs {
+class const GetSharedImageVersionsArgs({
   /// The name of the Shared Image in which the Shared Image exists.
-  final pulumi.Input<String> galleryName;
+  required final pulumi.Input<String> galleryName,
+
   /// The name of the Shared Image in which this Version exists.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The name of the Resource Group in which the Shared Image Gallery exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A mapping of tags to filter the list of images against.
-  final pulumi.Input<Map<String, String>?>? tagsFilter;
-
-  /// Creates a new [GetSharedImageVersionsArgs].
-  /// [galleryName] The name of the Shared Image in which the Shared Image exists.
-  /// [imageName] The name of the Shared Image in which this Version exists.
-  /// [resourceGroupName] The name of the Resource Group in which the Shared Image Gallery exists.
-  /// [tagsFilter] A mapping of tags to filter the list of images against.
-  const GetSharedImageVersionsArgs({
-    required this.galleryName,
-    required this.imageName,
-    required this.resourceGroupName,
-    this.tagsFilter,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsFilter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'galleryName': galleryName,
@@ -37,12 +28,18 @@ class GetSharedImageVersionsArgs {
     };
   }
 
-  factory GetSharedImageVersionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedImageVersionsArgs(
-      galleryName: pulumi.Input.fromValue(map['galleryName'] as String),
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tagsFilter: (() { final guardedValue = map['tagsFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      galleryName: pulumi.decodeInput(map['galleryName'], pulumi.decodeString),
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tagsFilter: pulumi.decodeOptionalInput(
+        map['tagsFilter'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

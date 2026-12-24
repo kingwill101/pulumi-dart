@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_access_args.dart';
 import 'dataset_access_authorized_dataset.dart';
 import 'dataset_access_condition.dart';
@@ -1133,17 +1134,21 @@ import 'dataset_access_view.dart';
 class DatasetAccessBigquery extends pulumi.CustomResource {
   /// If true, represents that that the iamMember in the config was translated to a different member type by the API, and is stored in state as a different member type
   late final pulumi.Output<bool> apiUpdatedMember;
+
   /// Grants all resources of particular types in a particular dataset read access to the current dataset.
   /// Structure is documented below.
   late final pulumi.Output<DatasetAccessAuthorizedDataset?> authorizedDataset;
+
   /// Condition for the binding. If CEL expression in this field is true, this
   /// access binding will be considered.
   /// Structure is documented below.
   late final pulumi.Output<DatasetAccessCondition?> condition;
+
   /// A unique ID for this dataset, without the project name. The ID
   /// must contain only letters (a-z, A-Z), numbers (0-9), or
   /// underscores (_). The maximum length is 1,024 characters.
   late final pulumi.Output<String> datasetId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1151,17 +1156,22 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A domain to grant access to. Any users signed in with the
   /// domain specified will be granted the specified access
   late final pulumi.Output<String?> domain;
+
   /// An email address of a Google Group to grant access to.
   late final pulumi.Output<String?> groupByEmail;
+
   /// Some other type of member that appears in the IAM Policy but isn't a user,
   /// group, domain, or special group. For example: `allUsers`
   late final pulumi.Output<String?> iamMember;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Describes the rights granted to the user specified by the other
   /// member of the access object. Basic, predefined, and custom roles are
   /// supported. Predefined roles that have equivalent basic roles are
@@ -1169,6 +1179,7 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
   /// post-create. See
   /// [official docs](https://cloud.google.com/bigquery/docs/access-control).
   late final pulumi.Output<String?> role;
+
   /// A routine from a different dataset to grant access to. Queries
   /// executed against that routine will have read access to tables in
   /// this dataset. The role field is not required when this field is
@@ -1176,15 +1187,18 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
   /// needs to be granted again via an update operation.
   /// Structure is documented below.
   late final pulumi.Output<DatasetAccessRoutine?> routine;
+
   /// A special group to grant access to. Possible values include:
   /// * `projectOwners`: Owners of the enclosing project.
   /// * `projectReaders`: Readers of the enclosing project.
   /// * `projectWriters`: Writers of the enclosing project.
   /// * `allAuthenticatedUsers`: All authenticated BigQuery users.
   late final pulumi.Output<String?> specialGroup;
+
   /// An email address of a user to grant access to. For example:
   /// fred@example.com
   late final pulumi.Output<String?> userByEmail;
+
   /// A view from a different dataset to grant access to. Queries
   /// executed against that view will have read access to tables in
   /// this dataset. The role field is not required when this field is
@@ -1202,14 +1216,24 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
     DatasetAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/datasetAccess:DatasetAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigquery/datasetAccess:DatasetAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     apiUpdatedMember = registerOutput<bool>('apiUpdatedMember');
-    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>('authorizedDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessAuthorizedDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    condition = registerOutput<DatasetAccessCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>(
+      'authorizedDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetAccessAuthorizedDataset.fromMap,
+      ),
+    );
+    condition = registerOutput<DatasetAccessCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String?>('domain');
@@ -1217,10 +1241,18 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
     iamMember = registerOutput<String?>('iamMember');
     project = registerOutput<String>('project');
     role = registerOutput<String?>('role');
-    routine = registerOutput<DatasetAccessRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<DatasetAccessRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessRoutine.fromMap),
+    );
     specialGroup = registerOutput<String?>('specialGroup');
     userByEmail = registerOutput<String?>('userByEmail');
-    view = registerOutput<DatasetAccessView?>('view', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    view = registerOutput<DatasetAccessView?>(
+      'view',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessView.fromMap),
+    );
   }
 
   /// Gets an existing [DatasetAccessBigquery] resource's state with the given [name] and [id].
@@ -1242,14 +1274,24 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/datasetAccess:DatasetAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigquery/datasetAccess:DatasetAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiUpdatedMember = registerOutput<bool>('apiUpdatedMember');
-    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>('authorizedDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessAuthorizedDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    condition = registerOutput<DatasetAccessCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>(
+      'authorizedDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetAccessAuthorizedDataset.fromMap,
+      ),
+    );
+    condition = registerOutput<DatasetAccessCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String?>('domain');
@@ -1257,10 +1299,18 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
     iamMember = registerOutput<String?>('iamMember');
     project = registerOutput<String>('project');
     role = registerOutput<String?>('role');
-    routine = registerOutput<DatasetAccessRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<DatasetAccessRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessRoutine.fromMap),
+    );
     specialGroup = registerOutput<String?>('specialGroup');
     userByEmail = registerOutput<String?>('userByEmail');
-    view = registerOutput<DatasetAccessView?>('view', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    view = registerOutput<DatasetAccessView?>(
+      'view',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessView.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DatasetAccessBigquery] resource.
@@ -1273,8 +1323,18 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiUpdatedMember = registerOutput<bool>('apiUpdatedMember');
-    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>('authorizedDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessAuthorizedDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    condition = registerOutput<DatasetAccessCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedDataset = registerOutput<DatasetAccessAuthorizedDataset?>(
+      'authorizedDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatasetAccessAuthorizedDataset.fromMap,
+      ),
+    );
+    condition = registerOutput<DatasetAccessCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessCondition.fromMap),
+    );
     datasetId = registerOutput<String>('datasetId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String?>('domain');
@@ -1282,9 +1342,17 @@ class DatasetAccessBigquery extends pulumi.CustomResource {
     iamMember = registerOutput<String?>('iamMember');
     project = registerOutput<String>('project');
     role = registerOutput<String?>('role');
-    routine = registerOutput<DatasetAccessRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<DatasetAccessRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessRoutine.fromMap),
+    );
     specialGroup = registerOutput<String?>('specialGroup');
     userByEmail = registerOutput<String?>('userByEmail');
-    view = registerOutput<DatasetAccessView?>('view', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetAccessView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    view = registerOutput<DatasetAccessView?>(
+      'view',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetAccessView.fromMap),
+    );
   }
 }

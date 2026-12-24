@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_profile_args.dart';
 import 'connector_profile_connector_profile_config.dart';
 import 'connector_profile_state.dart';
@@ -552,20 +553,29 @@ import 'connector_profile_state.dart';
 class ConnectorProfile extends pulumi.CustomResource {
   /// ARN of the connector profile.
   late final pulumi.Output<String> arn;
+
   /// Connection mode and specifies whether it is public or private. Private flows use AWS PrivateLink to route data over AWS infrastructure without exposing it to the public internet. One of: `Public`, `Private`.
   late final pulumi.Output<String> connectionMode;
+
   /// Label of the connector. The label is unique for each `ConnectorRegistration` in your AWS account. Only needed if calling for the `CustomConnector` connector type.
   late final pulumi.Output<String?> connectorLabel;
+
   /// Connector-specific configuration and credentials. See `connectorProfileConfig` Block for details.
-  late final pulumi.Output<ConnectorProfileConnectorProfileConfig> connectorProfileConfig;
+  late final pulumi.Output<ConnectorProfileConnectorProfileConfig>
+  connectorProfileConfig;
+
   /// Type of connector. One of: `Amplitude`, `CustomConnector`, `CustomerProfiles`, `Datadog`, `Dynatrace`, `EventBridge`, `Googleanalytics`, `Honeycode`, `Infornexus`, `LookoutMetrics`, `Marketo`, `Redshift`, `S3`, `Salesforce`, `SAPOData`, `Servicenow`, `Singular`, `Slack`, `Snowflake`, `Trendmicro`, `Upsolver`, `Veeva`, `Zendesk`.
   late final pulumi.Output<String> connectorType;
+
   /// ARN of the connector profile credentials.
   late final pulumi.Output<String> credentialsArn;
+
   /// ARN of the KMS key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key.
   late final pulumi.Output<String> kmsArn;
+
   /// Name of the connector profile. The name is unique for each `ConnectorProfile` in your AWS account.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -578,15 +588,22 @@ class ConnectorProfile extends pulumi.CustomResource {
     ConnectorProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appflow/connectorProfile:ConnectorProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appflow/connectorProfile:ConnectorProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     connectionMode = registerOutput<String>('connectionMode');
     connectorLabel = registerOutput<String?>('connectorLabel');
-    connectorProfileConfig = registerOutput<ConnectorProfileConnectorProfileConfig>('connectorProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorProfileConnectorProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProfileConfig =
+        registerOutput<ConnectorProfileConnectorProfileConfig>(
+          'connectorProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorProfileConnectorProfileConfig.fromMap,
+          ),
+        );
     connectorType = registerOutput<String>('connectorType');
     credentialsArn = registerOutput<String>('credentialsArn');
     kmsArn = registerOutput<String>('kmsArn');
@@ -613,15 +630,22 @@ class ConnectorProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appflow/connectorProfile:ConnectorProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appflow/connectorProfile:ConnectorProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     connectionMode = registerOutput<String>('connectionMode');
     connectorLabel = registerOutput<String?>('connectorLabel');
-    connectorProfileConfig = registerOutput<ConnectorProfileConnectorProfileConfig>('connectorProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorProfileConnectorProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProfileConfig =
+        registerOutput<ConnectorProfileConnectorProfileConfig>(
+          'connectorProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorProfileConnectorProfileConfig.fromMap,
+          ),
+        );
     connectorType = registerOutput<String>('connectorType');
     credentialsArn = registerOutput<String>('credentialsArn');
     kmsArn = registerOutput<String>('kmsArn');
@@ -641,11 +665,18 @@ class ConnectorProfile extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     connectionMode = registerOutput<String>('connectionMode');
     connectorLabel = registerOutput<String?>('connectorLabel');
-    connectorProfileConfig = registerOutput<ConnectorProfileConnectorProfileConfig>('connectorProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorProfileConnectorProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorProfileConfig =
+        registerOutput<ConnectorProfileConnectorProfileConfig>(
+          'connectorProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorProfileConnectorProfileConfig.fromMap,
+          ),
+        );
     connectorType = registerOutput<String>('connectorType');
     credentialsArn = registerOutput<String>('credentialsArn');
     kmsArn = registerOutput<String>('kmsArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

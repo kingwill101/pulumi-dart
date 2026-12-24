@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventId.
 /// {@endtemplate}
 /// {@macro pulumi_resourcehealth_list_security_advisory_impacted_resource_by_subscription_id_and_event_id_args_doc}
-class ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs {
+class const ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs({
   /// Event Id which uniquely identifies ServiceHealth event.
-  final pulumi.Input<String> eventTrackingId;
+  required final pulumi.Input<String> eventTrackingId,
+
   /// The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
-  final pulumi.Input<String?>? filter;
-
-  /// Creates a new [ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs].
-  /// [eventTrackingId] Event Id which uniquely identifies ServiceHealth event.
-  /// [filter] The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
-  const ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs({
-    required this.eventTrackingId,
-    this.filter,
-  });
-
+  final pulumi.Input<String?>? filter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventTrackingId': eventTrackingId,
@@ -27,10 +20,13 @@ class ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs {
     };
   }
 
-  factory ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs.fromMap(Map<String, dynamic> map) {
-    return ListSecurityAdvisoryImpactedResourceBySubscriptionIdAndEventIdArgs(
-      eventTrackingId: pulumi.Input.fromValue(map['eventTrackingId'] as String),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventTrackingId: pulumi.decodeInput(
+        map['eventTrackingId'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
     );
   }
 }

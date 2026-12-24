@@ -1,17 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iceberg_namespace_iam_binding_condition.dart';
 
 /// {@template pulumi_biglake_iceberg_namespace_iam_binding_iceberg_namespace_iam_binding_args_doc}
 /// The set of arguments for IcebergNamespaceIamBinding.
 /// {@endtemplate}
 /// {@macro pulumi_biglake_iceberg_namespace_iam_binding_iceberg_namespace_iam_binding_args_doc}
-class IcebergNamespaceIamBindingArgs {
+class const IcebergNamespaceIamBindingArgs({
   /// The name of the IcebergCatalog.
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> catalog;
-  final pulumi.Input<IcebergNamespaceIamBindingCondition?>? condition;
+  required final pulumi.Input<String> catalog,
+  final pulumi.Input<IcebergNamespaceIamBindingCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -24,37 +26,28 @@ class IcebergNamespaceIamBindingArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<List<String>> members;
+  required final pulumi.Input<List<String>> members,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> namespaceId;
+  required final pulumi.Input<String> namespaceId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.biglake.IcebergNamespaceIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [IcebergNamespaceIamBindingArgs].
-  /// [catalog] The name of the IcebergCatalog.
-  /// [condition] Optional.
-  /// [members] Identities that will be granted the privilege in `role`.
-  /// [namespaceId] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const IcebergNamespaceIamBindingArgs({
-    required this.catalog,
-    this.condition,
-    required this.members,
-    required this.namespaceId,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalog': catalog,
-      'condition': ?pulumi.Input.mapOptionalInputValue<IcebergNamespaceIamBindingCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            IcebergNamespaceIamBindingCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'members': members,
       'namespaceId': namespaceId,
       'project': ?project,
@@ -62,14 +55,20 @@ class IcebergNamespaceIamBindingArgs {
     };
   }
 
-  factory IcebergNamespaceIamBindingArgs.fromMap(Map<String, dynamic> map) {
-    return IcebergNamespaceIamBindingArgs(
-      catalog: pulumi.Input.fromValue(map['catalog'] as String),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IcebergNamespaceIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      members: pulumi.Input.fromValue((map['members'] as List).cast<String>()),
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalog: pulumi.decodeInput(map['catalog'], pulumi.decodeString),
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        IcebergNamespaceIamBindingCondition.fromMap,
+      ),
+      members: pulumi.decodeInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

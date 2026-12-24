@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesVirtualMachineScaleSet {
-  final pulumi.Input<bool?>? forceDelete;
-  final pulumi.Input<bool?>? reimageOnManualUpgrade;
-  final pulumi.Input<bool?>? rollInstancesWhenRequired;
-  final pulumi.Input<bool?>? scaleToZeroBeforeDeletion;
-
-  /// Creates a new [FeaturesVirtualMachineScaleSet].
-  /// [forceDelete] Optional.
-  /// [reimageOnManualUpgrade] Optional.
-  /// [rollInstancesWhenRequired] Optional.
-  /// [scaleToZeroBeforeDeletion] Optional.
-  const FeaturesVirtualMachineScaleSet({
-    this.forceDelete,
-    this.reimageOnManualUpgrade,
-    this.rollInstancesWhenRequired,
-    this.scaleToZeroBeforeDeletion,
-  });
-
+class const FeaturesVirtualMachineScaleSet({
+  final pulumi.Input<bool?>? forceDelete,
+  final pulumi.Input<bool?>? reimageOnManualUpgrade,
+  final pulumi.Input<bool?>? rollInstancesWhenRequired,
+  final pulumi.Input<bool?>? scaleToZeroBeforeDeletion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forceDelete': ?forceDelete,
@@ -29,12 +17,24 @@ class FeaturesVirtualMachineScaleSet {
     };
   }
 
-  factory FeaturesVirtualMachineScaleSet.fromMap(Map<String, dynamic> map) {
-    return FeaturesVirtualMachineScaleSet(
-      forceDelete: (() { final guardedValue = map['forceDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      reimageOnManualUpgrade: (() { final guardedValue = map['reimageOnManualUpgrade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      rollInstancesWhenRequired: (() { final guardedValue = map['rollInstancesWhenRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      scaleToZeroBeforeDeletion: (() { final guardedValue = map['scaleToZeroBeforeDeletion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forceDelete: pulumi.decodeOptionalInput(
+        map['forceDelete'],
+        pulumi.decodeBool,
+      ),
+      reimageOnManualUpgrade: pulumi.decodeOptionalInput(
+        map['reimageOnManualUpgrade'],
+        pulumi.decodeBool,
+      ),
+      rollInstancesWhenRequired: pulumi.decodeOptionalInput(
+        map['rollInstancesWhenRequired'],
+        pulumi.decodeBool,
+      ),
+      scaleToZeroBeforeDeletion: pulumi.decodeOptionalInput(
+        map['scaleToZeroBeforeDeletion'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

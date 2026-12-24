@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoriesRepository {
+class const GetRepositoriesRepository({
   /// The time when the repository was created.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// The user-provided description of the repository.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The format of packages that are stored in the repository. Supported formats can be found [here](https://cloud.google.com/artifact-registry/docs/supported-formats).
-  final pulumi.Input<String> format;
+  required final pulumi.Input<String> format,
+
   /// An identifier for the resource with format `projects/{{project}}/locations/{{location}}/repositories/{{repository_id}}`
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The last part of the repository name, for example: `"repo1"`
-  final pulumi.Input<String> repositoryId;
+  required final pulumi.Input<String> repositoryId,
+
   /// The time when the repository was last updated.
-  final pulumi.Input<String> updateTime;
-
-  /// Creates a new [GetRepositoriesRepository].
-  /// [createTime] The time when the repository was created.
-  /// [description] The user-provided description of the repository.
-  /// [format] The format of packages that are stored in the repository. Supported formats can be found [here](https://cloud.google.com/artifact-registry/docs/supported-formats).
-  /// [id] An identifier for the resource with format `projects/{{project}}/locations/{{location}}/repositories/{{repository_id}}`
-  /// [repositoryId] The last part of the repository name, for example: `"repo1"`
-  /// [updateTime] The time when the repository was last updated.
-  const GetRepositoriesRepository({
-    required this.createTime,
-    required this.description,
-    required this.format,
-    required this.id,
-    required this.repositoryId,
-    required this.updateTime,
-  });
-
+  required final pulumi.Input<String> updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': createTime,
@@ -43,14 +32,17 @@ class GetRepositoriesRepository {
     };
   }
 
-  factory GetRepositoriesRepository.fromMap(Map<String, dynamic> map) {
-    return GetRepositoriesRepository(
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      format: pulumi.Input.fromValue(map['format'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      format: pulumi.decodeInput(map['format'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
     );
   }
 }

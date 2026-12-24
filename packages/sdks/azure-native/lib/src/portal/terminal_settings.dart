@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for terminal appearance.
-class TerminalSettings {
+class const TerminalSettings({
   /// Size of terminal font.
-  final pulumi.Input<dynamic>? fontSize;
+  final pulumi.Input<dynamic>? fontSize,
+
   /// Style of terminal font.
-  final pulumi.Input<dynamic>? fontStyle;
-
-  /// Creates a new [TerminalSettings].
-  /// [fontSize] Size of terminal font.
-  /// [fontStyle] Style of terminal font.
-  const TerminalSettings({
-    this.fontSize,
-    this.fontStyle,
-  });
-
+  final pulumi.Input<dynamic>? fontStyle,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fontSize': ?fontSize,
-      'fontStyle': ?fontStyle,
-    };
+    return <String, dynamic>{'fontSize': ?fontSize, 'fontStyle': ?fontStyle};
   }
 
-  factory TerminalSettings.fromMap(Map<String, dynamic> map) {
-    return TerminalSettings(
-      fontSize: (() { final guardedValue = map['fontSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      fontStyle: (() { final guardedValue = map['fontStyle']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fontSize: pulumi.decodeOptionalInput(map['fontSize'], (value) => value),
+      fontStyle: pulumi.decodeOptionalInput(map['fontStyle'], (value) => value),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationBackupSchedulePolicy {
+class const ConfigurationBackupSchedulePolicy({
   /// The schedule policy type of the backup policy. Possible value is `SimpleSchedulePolicy`. Defaults to `SimpleSchedulePolicy`.
-  final pulumi.Input<String?>? schedulePolicyType;
+  final pulumi.Input<String?>? schedulePolicyType,
+
   /// The schedule run days of the backup policy. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` and `Saturday`.
-  final pulumi.Input<List<String>?>? scheduleRunDays;
+  final pulumi.Input<List<String>?>? scheduleRunDays,
+
   /// The schedule run frequency of the backup policy. Possible values are `Daily` and `Weekly`. Defaults to `Daily`.
-  final pulumi.Input<String?>? scheduleRunFrequency;
+  final pulumi.Input<String?>? scheduleRunFrequency,
+
   /// The schedule run times of the backup policy.
-  final pulumi.Input<List<String>?>? scheduleRunTimes;
-
-  /// Creates a new [ConfigurationBackupSchedulePolicy].
-  /// [schedulePolicyType] The schedule policy type of the backup policy. Possible value is `SimpleSchedulePolicy`. Defaults to `SimpleSchedulePolicy`.
-  /// [scheduleRunDays] The schedule run days of the backup policy. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` and `Saturday`.
-  /// [scheduleRunFrequency] The schedule run frequency of the backup policy. Possible values are `Daily` and `Weekly`. Defaults to `Daily`.
-  /// [scheduleRunTimes] The schedule run times of the backup policy.
-  const ConfigurationBackupSchedulePolicy({
-    this.schedulePolicyType,
-    this.scheduleRunDays,
-    this.scheduleRunFrequency,
-    this.scheduleRunTimes,
-  });
-
+  final pulumi.Input<List<String>?>? scheduleRunTimes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'schedulePolicyType': ?schedulePolicyType,
@@ -33,12 +24,24 @@ class ConfigurationBackupSchedulePolicy {
     };
   }
 
-  factory ConfigurationBackupSchedulePolicy.fromMap(Map<String, dynamic> map) {
-    return ConfigurationBackupSchedulePolicy(
-      schedulePolicyType: (() { final guardedValue = map['schedulePolicyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduleRunDays: (() { final guardedValue = map['scheduleRunDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      scheduleRunFrequency: (() { final guardedValue = map['scheduleRunFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduleRunTimes: (() { final guardedValue = map['scheduleRunTimes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schedulePolicyType: pulumi.decodeOptionalInput(
+        map['schedulePolicyType'],
+        pulumi.decodeString,
+      ),
+      scheduleRunDays: pulumi.decodeOptionalInput(
+        map['scheduleRunDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scheduleRunFrequency: pulumi.decodeOptionalInput(
+        map['scheduleRunFrequency'],
+        pulumi.decodeString,
+      ),
+      scheduleRunTimes: pulumi.decodeOptionalInput(
+        map['scheduleRunTimes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

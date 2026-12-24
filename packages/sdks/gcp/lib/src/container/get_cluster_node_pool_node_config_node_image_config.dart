@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolNodeConfigNodeImageConfig {
+class const GetClusterNodePoolNodeConfigNodeImageConfig({
   /// The Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature.
-  final pulumi.Input<String> image;
+  required final pulumi.Input<String> image,
+
   /// The GCP project storing the Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature.
-  final pulumi.Input<String> imageProject;
-
-  /// Creates a new [GetClusterNodePoolNodeConfigNodeImageConfig].
-  /// [image] The Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature.
-  /// [imageProject] The GCP project storing the Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature.
-  const GetClusterNodePoolNodeConfigNodeImageConfig({
-    required this.image,
-    required this.imageProject,
-  });
-
+  required final pulumi.Input<String> imageProject,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'image': image,
-      'imageProject': imageProject,
-    };
+    return <String, dynamic>{'image': image, 'imageProject': imageProject};
   }
 
-  factory GetClusterNodePoolNodeConfigNodeImageConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolNodeConfigNodeImageConfig(
-      image: pulumi.Input.fromValue(map['image'] as String),
-      imageProject: pulumi.Input.fromValue(map['imageProject'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
+      imageProject: pulumi.decodeInput(
+        map['imageProject'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

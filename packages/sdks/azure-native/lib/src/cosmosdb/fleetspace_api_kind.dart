@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kind of API this fleetspace belongs to. Acceptable values: 'NoSQL'
-enum FleetspaceApiKind implements pulumi.PulumiEnum<String> {
+enum FleetspaceApiKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNoSQL("NoSQL");
 
-  const FleetspaceApiKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FleetspaceApiKind fromValue(String value) {
-    for (final item in FleetspaceApiKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FleetspaceApiKind value: $value');
-  }
+  static FleetspaceApiKind fromValue(String value) => switch (value) {
+    "NoSQL" => .valueNoSQL,
+    _ => throw ArgumentError('Unknown FleetspaceApiKind value: $value'),
+  };
 }

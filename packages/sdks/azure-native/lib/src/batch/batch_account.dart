@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_storage_properties_response.dart';
 import 'batch_account_args.dart';
 import 'batch_account_identity_response.dart';
@@ -743,50 +744,75 @@ import 'virtual_machine_family_core_quota_response.dart';
 class BatchAccount extends pulumi.CustomResource {
   /// The account endpoint used to interact with the Batch service.
   late final pulumi.Output<String> accountEndpoint;
+
   /// The active job and job schedule quota for the Batch account.
   late final pulumi.Output<int> activeJobAndJobScheduleQuota;
+
   /// List of allowed authentication modes for the Batch account that can be used to authenticate with the data plane. This does not affect authentication with the control plane.
   late final pulumi.Output<List<String>> allowedAuthenticationModes;
+
   /// Contains information about the auto-storage account associated with a Batch account.
   late final pulumi.Output<AutoStoragePropertiesResponse> autoStorage;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// For accounts with PoolAllocationMode set to UserSubscription, quota is managed on the subscription so this value is not returned.
   late final pulumi.Output<int> dedicatedCoreQuota;
+
   /// A list of the dedicated core quota per Virtual Machine family for the Batch account. For accounts with PoolAllocationMode set to UserSubscription, quota is managed on the subscription so this value is not returned.
-  late final pulumi.Output<List<VirtualMachineFamilyCoreQuotaResponse>> dedicatedCoreQuotaPerVMFamily;
+  late final pulumi.Output<List<VirtualMachineFamilyCoreQuotaResponse>>
+  dedicatedCoreQuotaPerVMFamily;
+
   /// If this flag is true, dedicated core quota is enforced via both the dedicatedCoreQuotaPerVMFamily and dedicatedCoreQuota properties on the account. If this flag is false, dedicated core quota is enforced only via the dedicatedCoreQuota property on the account and does not consider Virtual Machine family.
   late final pulumi.Output<bool> dedicatedCoreQuotaPerVMFamilyEnforced;
+
   /// Configures how customer data is encrypted inside the Batch account. By default, accounts are encrypted using a Microsoft managed key. For additional control, a customer-managed key can be used instead.
   late final pulumi.Output<EncryptionPropertiesResponse> encryption;
+
   /// The identity of the Batch account.
   late final pulumi.Output<BatchAccountIdentityResponse?> identity;
+
   /// Identifies the Azure key vault associated with a Batch account.
   late final pulumi.Output<KeyVaultReferenceResponse> keyVaultReference;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// For accounts with PoolAllocationMode set to UserSubscription, quota is managed on the subscription so this value is not returned.
   late final pulumi.Output<int> lowPriorityCoreQuota;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The network profile only takes effect when publicNetworkAccess is enabled.
   late final pulumi.Output<NetworkProfileResponse?> networkProfile;
+
   /// The endpoint used by compute node to connect to the Batch node management service.
   late final pulumi.Output<String> nodeManagementEndpoint;
+
   /// The allocation mode for creating pools in the Batch account.
   late final pulumi.Output<String> poolAllocationMode;
+
   /// The pool quota for the Batch account.
   late final pulumi.Output<int> poolQuota;
+
   /// List of private endpoint connections associated with the Batch account
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// The provisioned state of the resource
   late final pulumi.Output<String> provisioningState;
+
   /// The network access type for operating on the resources in the Batch account.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -799,34 +825,100 @@ class BatchAccount extends pulumi.CustomResource {
     BatchAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:batch:BatchAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:batch:BatchAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountEndpoint = registerOutput<String>('accountEndpoint');
-    activeJobAndJobScheduleQuota = registerOutput<int>('activeJobAndJobScheduleQuota');
-    allowedAuthenticationModes = registerOutput<List<String>>('allowedAuthenticationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    autoStorage = registerOutput<AutoStoragePropertiesResponse>('autoStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoStoragePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activeJobAndJobScheduleQuota = registerOutput<int>(
+      'activeJobAndJobScheduleQuota',
+    );
+    allowedAuthenticationModes = registerOutput<List<String>>(
+      'allowedAuthenticationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    autoStorage = registerOutput<AutoStoragePropertiesResponse>(
+      'autoStorage',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutoStoragePropertiesResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dedicatedCoreQuota = registerOutput<int>('dedicatedCoreQuota');
-    dedicatedCoreQuotaPerVMFamily = registerOutput<List<VirtualMachineFamilyCoreQuotaResponse>>('dedicatedCoreQuotaPerVMFamily', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineFamilyCoreQuotaResponse>(guardedValue, (value) => VirtualMachineFamilyCoreQuotaResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    dedicatedCoreQuotaPerVMFamilyEnforced = registerOutput<bool>('dedicatedCoreQuotaPerVMFamilyEnforced');
-    encryption = registerOutput<EncryptionPropertiesResponse>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<BatchAccountIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchAccountIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReference = registerOutput<KeyVaultReferenceResponse>('keyVaultReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dedicatedCoreQuotaPerVMFamily =
+        registerOutput<List<VirtualMachineFamilyCoreQuotaResponse>>(
+          'dedicatedCoreQuotaPerVMFamily',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineFamilyCoreQuotaResponse.fromMap,
+            ),
+          ),
+        );
+    dedicatedCoreQuotaPerVMFamilyEnforced = registerOutput<bool>(
+      'dedicatedCoreQuotaPerVMFamilyEnforced',
+    );
+    encryption = registerOutput<EncryptionPropertiesResponse>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<BatchAccountIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BatchAccountIdentityResponse.fromMap,
+      ),
+    );
+    keyVaultReference = registerOutput<KeyVaultReferenceResponse>(
+      'keyVaultReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultReferenceResponse.fromMap),
+    );
     location = registerOutput<String>('location');
     lowPriorityCoreQuota = registerOutput<int>('lowPriorityCoreQuota');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     nodeManagementEndpoint = registerOutput<String>('nodeManagementEndpoint');
     poolAllocationMode = registerOutput<String>('poolAllocationMode');
     poolQuota = registerOutput<int>('poolQuota');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -840,28 +932,94 @@ class BatchAccount extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountEndpoint = registerOutput<String>('accountEndpoint');
-    activeJobAndJobScheduleQuota = registerOutput<int>('activeJobAndJobScheduleQuota');
-    allowedAuthenticationModes = registerOutput<List<String>>('allowedAuthenticationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    autoStorage = registerOutput<AutoStoragePropertiesResponse>('autoStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutoStoragePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activeJobAndJobScheduleQuota = registerOutput<int>(
+      'activeJobAndJobScheduleQuota',
+    );
+    allowedAuthenticationModes = registerOutput<List<String>>(
+      'allowedAuthenticationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    autoStorage = registerOutput<AutoStoragePropertiesResponse>(
+      'autoStorage',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutoStoragePropertiesResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dedicatedCoreQuota = registerOutput<int>('dedicatedCoreQuota');
-    dedicatedCoreQuotaPerVMFamily = registerOutput<List<VirtualMachineFamilyCoreQuotaResponse>>('dedicatedCoreQuotaPerVMFamily', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineFamilyCoreQuotaResponse>(guardedValue, (value) => VirtualMachineFamilyCoreQuotaResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    dedicatedCoreQuotaPerVMFamilyEnforced = registerOutput<bool>('dedicatedCoreQuotaPerVMFamilyEnforced');
-    encryption = registerOutput<EncryptionPropertiesResponse>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<BatchAccountIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchAccountIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReference = registerOutput<KeyVaultReferenceResponse>('keyVaultReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dedicatedCoreQuotaPerVMFamily =
+        registerOutput<List<VirtualMachineFamilyCoreQuotaResponse>>(
+          'dedicatedCoreQuotaPerVMFamily',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachineFamilyCoreQuotaResponse.fromMap,
+            ),
+          ),
+        );
+    dedicatedCoreQuotaPerVMFamilyEnforced = registerOutput<bool>(
+      'dedicatedCoreQuotaPerVMFamilyEnforced',
+    );
+    encryption = registerOutput<EncryptionPropertiesResponse>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<BatchAccountIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BatchAccountIdentityResponse.fromMap,
+      ),
+    );
+    keyVaultReference = registerOutput<KeyVaultReferenceResponse>(
+      'keyVaultReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultReferenceResponse.fromMap),
+    );
     location = registerOutput<String>('location');
     lowPriorityCoreQuota = registerOutput<int>('lowPriorityCoreQuota');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     nodeManagementEndpoint = registerOutput<String>('nodeManagementEndpoint');
     poolAllocationMode = registerOutput<String>('poolAllocationMode');
     poolQuota = registerOutput<int>('poolQuota');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

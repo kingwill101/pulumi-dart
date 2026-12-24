@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pool_args.dart';
 import 'get_pool_result.dart';
 import 'get_snapshot_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetPoolResult> getPoolOutput(
   GetPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerstorage:getPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerstorage:getPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoolResult.fromMap);
 }
 
 /// Get a Snapshot
@@ -57,11 +60,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerstorage:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerstorage:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Get a Volume
@@ -86,9 +91,11 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerstorage:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerstorage:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyDns64ConfigScope {
+class const PolicyDns64ConfigScope({
   /// Controls whether DNS64 is enabled globally at the network level.
-  final pulumi.Input<bool?>? allQueries;
-
-  /// Creates a new [PolicyDns64ConfigScope].
-  /// [allQueries] Controls whether DNS64 is enabled globally at the network level.
-  const PolicyDns64ConfigScope({
-    this.allQueries,
-  });
-
+  final pulumi.Input<bool?>? allQueries,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allQueries': ?allQueries,
-    };
+    return <String, dynamic>{'allQueries': ?allQueries};
   }
 
-  factory PolicyDns64ConfigScope.fromMap(Map<String, dynamic> map) {
-    return PolicyDns64ConfigScope(
-      allQueries: (() { final guardedValue = map['allQueries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allQueries: pulumi.decodeOptionalInput(
+        map['allQueries'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

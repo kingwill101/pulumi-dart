@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the user's elastic account.
-class ElasticCloudUserResponse {
+class const ElasticCloudUserResponse({
   /// Elastic cloud default dashboard sso URL of the Elastic user account.
-  final pulumi.Input<String> elasticCloudSsoDefaultUrl;
+  required final pulumi.Input<String> elasticCloudSsoDefaultUrl,
+
   /// Email of the Elastic User Account.
-  final pulumi.Input<String> emailAddress;
+  required final pulumi.Input<String> emailAddress,
+
   /// User Id of the elastic account of the User.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ElasticCloudUserResponse].
-  /// [elasticCloudSsoDefaultUrl] Elastic cloud default dashboard sso URL of the Elastic user account.
-  /// [emailAddress] Email of the Elastic User Account.
-  /// [id] User Id of the elastic account of the User.
-  const ElasticCloudUserResponse({
-    required this.elasticCloudSsoDefaultUrl,
-    required this.emailAddress,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticCloudSsoDefaultUrl': elasticCloudSsoDefaultUrl,
@@ -29,11 +21,17 @@ class ElasticCloudUserResponse {
     };
   }
 
-  factory ElasticCloudUserResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticCloudUserResponse(
-      elasticCloudSsoDefaultUrl: pulumi.Input.fromValue(map['elasticCloudSsoDefaultUrl'] as String),
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticCloudSsoDefaultUrl: pulumi.decodeInput(
+        map['elasticCloudSsoDefaultUrl'],
+        pulumi.decodeString,
+      ),
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

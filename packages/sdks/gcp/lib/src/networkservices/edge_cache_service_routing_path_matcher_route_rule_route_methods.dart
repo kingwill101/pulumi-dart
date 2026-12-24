@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods {
+class const EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods({
   /// The non-empty set of HTTP methods that are allowed for this route.
   /// Any combination of "GET", "HEAD", "OPTIONS", "PUT", "POST", "DELETE", and "PATCH".
-  final pulumi.Input<List<String>?>? allowedMethods;
-
-  /// Creates a new [EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods].
-  /// [allowedMethods] The non-empty set of HTTP methods that are allowed for this route.
-  const EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods({
-    this.allowedMethods,
-  });
-
+  final pulumi.Input<List<String>?>? allowedMethods,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedMethods': ?allowedMethods,
-    };
+    return <String, dynamic>{'allowedMethods': ?allowedMethods};
   }
 
-  factory EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods.fromMap(Map<String, dynamic> map) {
-    return EdgeCacheServiceRoutingPathMatcherRouteRuleRouteMethods(
-      allowedMethods: (() { final guardedValue = map['allowedMethods']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedMethods: pulumi.decodeOptionalInput(
+        map['allowedMethods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

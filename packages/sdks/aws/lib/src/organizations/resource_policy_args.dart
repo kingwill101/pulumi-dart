@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourcePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_resource_policy_resource_policy_args_doc}
-class ResourcePolicyArgs {
+class const ResourcePolicyArgs({
   /// Content for the resource policy. The text must be correctly formatted JSON that complies with the syntax for the resource policy's type. See the [_AWS Organizations User Guide_](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_delegate_examples.html) for examples.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ResourcePolicyArgs].
-  /// [content] Content for the resource policy. The text must be correctly formatted JSON that complies with the syntax for the resource policy's type. See the [_AWS Organizations User Guide_](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_delegate_examples.html) for examples.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ResourcePolicyArgs({
-    required this.content,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'content': content, 'tags': ?tags};
   }
 
-  factory ResourcePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyArgs(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

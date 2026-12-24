@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rolls back a `Rollout`.
-class Rollback {
+class const Rollback({
   /// Optional. The starting phase ID for the `Rollout`. If unspecified, the `Rollout` will start in the stable phase.
-  final pulumi.Input<String?>? destinationPhase;
-
-  /// Creates a new [Rollback].
-  /// [destinationPhase] Optional. The starting phase ID for the `Rollout`. If unspecified, the `Rollout` will start in the stable phase.
-  const Rollback({
-    this.destinationPhase,
-  });
-
+  final pulumi.Input<String?>? destinationPhase,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'destinationPhase': ?destinationPhase,
-    };
+    return <String, dynamic>{'destinationPhase': ?destinationPhase};
   }
 
-  factory Rollback.fromMap(Map<String, dynamic> map) {
-    return Rollback(
-      destinationPhase: (() { final guardedValue = map['destinationPhase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationPhase: pulumi.decodeOptionalInput(
+        map['destinationPhase'],
+        pulumi.decodeString,
+      ),
     );
   }
 }
